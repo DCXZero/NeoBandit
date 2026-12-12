@@ -104,6 +104,40 @@ class StatesPreviewManager(
         index: Int,
     ) = "${game.fileName}.slot${index + 1}.jpg"
 
+    /**
+     * Lemuroid-S: deletes previews nothing uses any more: of games no longer in the library ([games]), and
+     * of states that were deleted. States are only judged deleted when their folder could be read.
+     */
+    fun removeUnused(
+        games: List<Game>,
+        statesManager: StatesManager,
+    ) {
+        val gamesByFile = games.groupBy { it.fileName }
+        // One listing per system and core (previews are kept per core, state folders per system).
+        val stateNames = mutableMapOf<Pair<String, String>, Set<String>?>()
+        val root = directoriesManager.getStatesPreviewDirectory()
+        root.listFiles()?.filter { it.isDirectory }?.forEach { coreFolder ->
+            val coreName = coreFolder.name
+            coreFolder.listFiles()?.forEach { file ->
+                val match = PREVIEW_NAME.matchEntire(file.name) ?: return@forEach
+                val fileName = match.groupValues[1]
+                val slot = match.groupValues[2].toInt()
+                val owners = gamesByFile[fileName].orEmpty()
+                val unused =
+                    owners.isEmpty() ||
+                        owners.all { game ->
+                            val names =
+                                stateNames.getOrPut(game.systemId to coreName) {
+                                    statesManager.stateFileNames(game, coreName)
+                                } ?: return@all false
+                            val stateName = statesManager.stateFileNameForPreviewSlot(game, slot)
+                            stateName !in names
+                        }
+                if (unused) file.delete()
+            }
+        }
+    }
+
     companion object {
         val PREVIEW_SIZE_DP = 96f
 
@@ -112,5 +146,8 @@ class StatesPreviewManager(
 
         /** Above this, a preview is from an earlier version (new ones are well below). */
         private const val OLD_PREVIEW_MIN_BYTES = 16 * 1024
+
+        /** "<game file name>.slot<N>.jpg" (N = 0 for Autosave). */
+        private val PREVIEW_NAME = Regex("""^(.+)\.slot(\d+)\.jpg$""")
     }
 }

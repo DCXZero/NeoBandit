@@ -74,6 +74,27 @@ class StatesManager(
             stateInfos(game, coreID.coreName, (0 until MAX_STATES).map { getSlotSaveFileName(game, it) })
         }
 
+    /**
+     * Lemuroid-S: names of [game]'s system's state files (Lemuroid-S folder and app storage), or null when
+     * the folder can't be read, so nothing is judged missing by mistake.
+     */
+    fun stateFileNames(
+        game: Game,
+        coreName: String,
+    ): Set<String>? {
+        val storage = externalSavesStorage ?: return null
+        val folder = ExternalSavesStorage.safely("open states") { storage.statesFolder(game, coreName) } ?: return null
+        val names = ExternalSavesStorage.safely("list states") { folder.lastModifiedTimes().keys } ?: return null
+        val fallback = File(directoriesManager.getStatesDirectory(), coreName).list()?.toSet() ?: emptySet()
+        return names + fallback
+    }
+
+    /** Lemuroid-S: state file name of a slot, as previews number them (0 = Autosave, 1.. = slots). */
+    fun stateFileNameForPreviewSlot(
+        game: Game,
+        previewSlot: Int,
+    ): String = if (previewSlot == 0) getAutoSaveFileName(game) else getSlotSaveFileName(game, previewSlot - 1)
+
     /** Moves [game]'s states from app storage into the SAVES folder, if any are left there. */
     suspend fun moveFallbackToFolder(
         game: Game,

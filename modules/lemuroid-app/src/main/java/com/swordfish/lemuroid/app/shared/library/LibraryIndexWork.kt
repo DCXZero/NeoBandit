@@ -13,6 +13,7 @@ import com.swordfish.lemuroid.app.utils.android.createSyncForegroundInfo
 import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjection
 import com.swordfish.lemuroid.lib.library.LemuroidLibrary
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
+import com.swordfish.lemuroid.lib.saves.StatesManager
 import com.swordfish.lemuroid.lib.saves.StatesPreviewManager
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import com.swordfish.lemuroid.lib.storage.MainFolder
@@ -34,6 +35,16 @@ class LibraryIndexWork(
 
     @Inject
     lateinit var retrogradeDatabase: RetrogradeDatabase
+
+    @Inject
+    lateinit var statesManager: StatesManager
+
+    private suspend fun removeUnusedPreviews() {
+        runCatching {
+            val games = retrogradeDatabase.gameDao().selectAll()
+            StatesPreviewManager(DirectoriesManager(applicationContext)).removeUnused(games, statesManager)
+        }.onFailure { Timber.w(it, "State previews cleanup failed") }
+    }
 
     override suspend fun doWork(): Result {
         AndroidWorkerInjection.inject(this)
@@ -57,7 +68,10 @@ class LibraryIndexWork(
                 runCatching { RomsFolder.ensureNoMedia(applicationContext) }
                 runCatching { RomsFolder.createMissingSystemFolders(applicationContext) }
                 runCatching { StatesPreviewManager(DirectoriesManager(applicationContext)).shrinkOldPreviews() }
-                kotlin.runCatching { lemuroidLibrary.indexLibrary() }
+                kotlin.runCatching { lemuroidLibrary.indexLibrary() }.also {
+                    // Lemuroid-S: after a complete scan only, so the library is up to date.
+                    if (it.isSuccess) removeUnusedPreviews()
+                }
             }
         if (result.isSuccess) {
             val gamesAfter = runCatching { retrogradeDatabase.gameDao().count() }.getOrDefault(0)
