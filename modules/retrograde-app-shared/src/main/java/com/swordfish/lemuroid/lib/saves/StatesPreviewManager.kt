@@ -10,6 +10,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
+import kotlin.math.roundToInt
 
 class StatesPreviewManager(
     private val directoriesManager: DirectoriesManager,
@@ -35,9 +36,58 @@ class StatesPreviewManager(
     ) = withContext(Dispatchers.IO) {
         val screenshotName = getSlotScreenshotName(game, index)
         val file = getPreviewFile(screenshotName, coreID.coreName)
-        FileOutputStream(file).use {
-            bitmap.compress(Bitmap.CompressFormat.JPEG, 90, it)
+        writePreview(file, bitmap)
+    }
+
+    /**
+     * Lemuroid-S: previews are shown small (96 dp, cropped), and one is kept per slot of every game played,
+     * so they're stored small: long side at most [MAX_STORED_SIZE_PX], JPEG quality [JPEG_QUALITY]
+     * (a few KB each instead of 25-40 KB).
+     */
+    private fun writePreview(
+        file: File,
+        bitmap: Bitmap,
+    ) {
+        val scaled = scaledDown(bitmap)
+        // Written next to it first, so an interrupted write never leaves a broken preview.
+        val temp = File(file.parentFile, file.name + ".tmp")
+        FileOutputStream(temp).use { scaled.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, it) }
+        if (scaled !== bitmap) scaled.recycle()
+        if (!temp.renameTo(file)) {
+            file.delete()
+            temp.renameTo(file)
         }
+    }
+
+    private fun scaledDown(bitmap: Bitmap): Bitmap {
+        val longSide = maxOf(bitmap.width, bitmap.height)
+        if (longSide <= MAX_STORED_SIZE_PX) return bitmap
+        val scale = MAX_STORED_SIZE_PX / longSide.toFloat()
+        return Bitmap.createScaledBitmap(
+            bitmap,
+            (bitmap.width * scale).roundToInt().coerceAtLeast(1),
+            (bitmap.height * scale).roundToInt().coerceAtLeast(1),
+            true,
+        )
+    }
+
+    /**
+     * Lemuroid-S: shrinks previews saved by earlier versions (bigger, quality 90) the same way. Files
+     * already small are skipped by size, so after the first run this only lists the folder.
+     */
+    fun shrinkOldPreviews() {
+        val root = directoriesManager.getStatesPreviewDirectory()
+        root
+            .walkTopDown()
+            .filter {
+                it.isFile && it.length() > OLD_PREVIEW_MIN_BYTES && it.extension == "jpg"
+            }.forEach {
+                runCatching {
+                    val bitmap = BitmapFactory.decodeFile(it.absolutePath) ?: return@runCatching
+                    writePreview(it, bitmap)
+                    bitmap.recycle()
+                }
+            }
     }
 
     private fun getPreviewFile(
@@ -56,5 +106,11 @@ class StatesPreviewManager(
 
     companion object {
         val PREVIEW_SIZE_DP = 96f
+
+        private const val MAX_STORED_SIZE_PX = 256
+        private const val JPEG_QUALITY = 70
+
+        /** Above this, a preview is from an earlier version (new ones are well below). */
+        private const val OLD_PREVIEW_MIN_BYTES = 16 * 1024
     }
 }

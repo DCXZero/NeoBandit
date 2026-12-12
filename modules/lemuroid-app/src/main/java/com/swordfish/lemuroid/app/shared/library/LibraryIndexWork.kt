@@ -13,6 +13,8 @@ import com.swordfish.lemuroid.app.utils.android.createSyncForegroundInfo
 import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjection
 import com.swordfish.lemuroid.lib.library.LemuroidLibrary
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
+import com.swordfish.lemuroid.lib.saves.StatesPreviewManager
+import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import com.swordfish.lemuroid.lib.storage.MainFolder
 import dagger.Binds
 import dagger.android.AndroidInjector
@@ -54,6 +56,7 @@ class LibraryIndexWork(
                 runCatching { MainFolder(applicationContext).ensureNoMedia() }
                 runCatching { RomsFolder.ensureNoMedia(applicationContext) }
                 runCatching { RomsFolder.createMissingSystemFolders(applicationContext) }
+                runCatching { StatesPreviewManager(DirectoriesManager(applicationContext)).shrinkOldPreviews() }
                 kotlin.runCatching { lemuroidLibrary.indexLibrary() }
             }
         if (result.isSuccess) {
