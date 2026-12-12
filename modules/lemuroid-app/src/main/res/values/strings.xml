@@ -24,6 +24,7 @@
 
     <string name="settings_category_general">General</string>
     <string name="settings_category_input">Input</string>
+    <string name="settings_category_touch_controls">Touch controls</string>
     <string name="settings_category_misc">Miscellaneous</string>
     <string name="settings_category_fast_forward">Fast Forward</string>
     <string name="settings_title_fast_forward_speed">Fast-forward speed</string>

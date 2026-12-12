@@ -469,6 +469,9 @@ abstract class BaseGameActivity : ImmersiveActivity() {
             if (data?.getBooleanExtra(GameMenuContract.RESULT_TURBO_BUTTON_CHANGED, false) == true) {
                 baseGameScreenViewModel.refreshTurboButton()
             }
+            if (data?.getBooleanExtra(GameMenuContract.RESULT_FAST_FORWARD_BUTTON_CHANGED, false) == true) {
+                baseGameScreenViewModel.refreshFastForwardButton()
+            }
             if (data?.getBooleanExtra(GameMenuContract.RESULT_CHEATS_CHANGED, false) == true) {
                 baseGameScreenViewModel.applyCheats()
             }

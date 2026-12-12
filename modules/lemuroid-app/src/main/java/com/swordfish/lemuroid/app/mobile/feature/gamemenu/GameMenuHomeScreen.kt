@@ -31,6 +31,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -66,8 +68,8 @@ fun GameMenuHomeScreen(
     onSetting: KFunction1<Intent.() -> Unit, Unit>,
 ) {
     Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-        // Lemuroid-S: grouped as the game (save, load, disk, restart, quit), play (sound, speed), the
-        // picture, controls, then cheats and the core's own settings.
+        // Lemuroid-S: grouped as the game (save, load, disk, restart, quit), sound and picture,
+        // fast-forward and the touch controls, then cheats and the core's own settings.
         if (gameMenuRequest.coreConfig.statesSupported) {
             LemuroidSettingsMenuLink(
                 title = { Text(text = stringResource(id = R.string.game_menu_save)) },
@@ -138,6 +140,8 @@ fun GameMenuHomeScreen(
 
         MenuGroupDivider()
 
+        MenuGroupDivider()
+
         // Lemuroid-S: Volume opens a dialog with the volume (the same setting as in Settings) and Mute.
         var showVolumeDialog by remember { mutableStateOf(false) }
         var audioEnabled by remember { mutableStateOf(gameMenuRequest.audioEnabled) }
@@ -161,59 +165,6 @@ fun GameMenuHomeScreen(
                 },
             )
         }
-
-        if (gameMenuRequest.fastForwardSupported) {
-            // Shared with the speed choice below, which turns fast-forward on.
-            val fastForwardState = rememberMemoryBooleanSettingState(gameMenuRequest.fastForwardEnabled)
-            LemuroidSettingsSwitch(
-                title = { Text(text = stringResource(id = R.string.game_menu_fast_forward)) },
-                icon = {
-                    Icon(
-                        painterResource(R.drawable.ic_menu_fast_forward),
-                        contentDescription = stringResource(id = R.string.game_menu_fast_forward),
-                    )
-                },
-                state = fastForwardState,
-                onCheckedChange = {
-                    onSetting { putExtra(GameMenuContract.RESULT_ENABLE_FAST_FORWARD, it) }
-                },
-            )
-
-            // Picking a speed saves it as the default (same setting as in the main Settings)
-            // and turns fast-forward on at that speed.
-            val context = LocalContext.current
-            val speedKey = stringResource(id = R.string.pref_key_fast_forward_speed)
-            val speedValues = stringListResource(R.array.pref_key_fast_forward_speed_values)
-            LemuroidSettingsList(
-                title = { Text(text = stringResource(id = R.string.game_menu_fast_forward_speed)) },
-                items = stringListResource(R.array.pref_key_fast_forward_speed_display_names),
-                // Lemuroid-S: no value next to the title: rows stay aligned and leave room for it.
-                useSelectedValueAsSubtitle = false,
-                icon = {
-                    Icon(
-                        painterResource(R.drawable.ic_menu_fast_forward),
-                        contentDescription = stringResource(id = R.string.game_menu_fast_forward_speed),
-                    )
-                },
-                state =
-                    indexPreferenceState(
-                        speedKey,
-                        SettingsManager.DEFAULT_FAST_FORWARD_SPEED,
-                        speedValues,
-                    ),
-                onItemSelected = { index, _ ->
-                    SharedPreferencesHelper
-                        .getSharedPreferences(context)
-                        .edit()
-                        .putString(speedKey, speedValues[index])
-                        .apply()
-                    fastForwardState.value = true
-                    onSetting { putExtra(GameMenuContract.RESULT_ENABLE_FAST_FORWARD, true) }
-                },
-            )
-        }
-
-        MenuGroupDivider()
 
         // Lemuroid-S: Video filter opens its own page (this console's filter or the general one).
         val filterContext = LocalContext.current
@@ -329,9 +280,13 @@ fun GameMenuHomeScreen(
 
         // Lemuroid-S: TVs don't rotate and have no touch controls or tilt sensor.
         val isTV = rememberIsTV()
-        if (!isTV) {
-            PhoneOnlyItems(gameMenuRequest, onResult, onSetting)
-        }
+        if (!isTV) OrientationItem(onSetting)
+
+        // Lemuroid-S: fast-forward, then the touch controls (phones): the on-screen fast-forward and turbo
+        // buttons for this console, editing the controls, tilt.
+        if (gameMenuRequest.fastForwardSupported || !isTV) MenuGroupDivider()
+        if (gameMenuRequest.fastForwardSupported) FastForwardItem(gameMenuRequest, onSetting)
+        if (!isTV) TouchControlsItems(gameMenuRequest, onResult, onSetting)
 
         // Lemuroid-S: the last group: cheats (for cores that apply them), then the core's settings.
         val showCheats = CheatStore.supports(gameMenuRequest.coreConfig.coreID)
@@ -438,14 +393,9 @@ private fun VolumeDialog(
     )
 }
 
-/** Lemuroid-S: rotation, touch controls, the on-screen turbo button and tilt: phones only. */
+/** Lemuroid-S: screen orientation for all games (phones); portrait/landscape work with auto-rotate locked. */
 @Composable
-private fun PhoneOnlyItems(
-    gameMenuRequest: GameMenuActivity.GameMenuRequest,
-    onResult: KFunction1<Intent.() -> Unit, Unit>,
-    onSetting: KFunction1<Intent.() -> Unit, Unit>,
-) {
-    // Screen orientation for all games; portrait/landscape work even with auto-rotate locked.
+private fun OrientationItem(onSetting: KFunction1<Intent.() -> Unit, Unit>) {
     val orientationContext = LocalContext.current
     val orientationKey = stringResource(id = R.string.pref_key_game_orientation)
     val orientationValues = stringListResource(R.array.pref_key_game_orientation_values)
@@ -470,8 +420,69 @@ private fun PhoneOnlyItems(
             onSetting { putExtra(GameMenuContract.RESULT_ORIENTATION_CHANGED, true) }
         },
     )
+}
 
-    MenuGroupDivider()
+/**
+ * Lemuroid-S: Fast forward as one list: Off or a speed. Picking a speed saves it as the default (same
+ * setting as in Settings) and turns fast-forward on at that speed.
+ */
+@Composable
+private fun FastForwardItem(
+    gameMenuRequest: GameMenuActivity.GameMenuRequest,
+    onSetting: KFunction1<Intent.() -> Unit, Unit>,
+) {
+    val context = LocalContext.current
+    val speedKey = stringResource(id = R.string.pref_key_fast_forward_speed)
+    val speedValues = stringListResource(R.array.pref_key_fast_forward_speed_values)
+    val speedState = indexPreferenceState(speedKey, SettingsManager.DEFAULT_FAST_FORWARD_SPEED, speedValues)
+    val state =
+        rememberMemoryIntSettingState(
+            if (gameMenuRequest.fastForwardEnabled) speedState.value + 1 else 0,
+        )
+    LemuroidSettingsList(
+        title = { Text(text = stringResource(id = R.string.game_menu_fast_forward)) },
+        items =
+            listOf(stringResource(com.swordfish.lemuroid.lib.R.string.value_disabled)) +
+                stringListResource(R.array.pref_key_fast_forward_speed_display_names),
+        useSelectedValueAsSubtitle = false,
+        icon = {
+            Icon(
+                painterResource(R.drawable.ic_menu_fast_forward),
+                contentDescription = stringResource(id = R.string.game_menu_fast_forward),
+            )
+        },
+        state = state,
+        onItemSelected = { index, _ ->
+            if (index > 0) {
+                SharedPreferencesHelper
+                    .getSharedPreferences(context)
+                    .edit()
+                    .putString(speedKey, speedValues[index - 1])
+                    .apply()
+            }
+            onSetting { putExtra(GameMenuContract.RESULT_ENABLE_FAST_FORWARD, index > 0) }
+        },
+    )
+}
+
+/** Lemuroid-S: the on-screen fast-forward and turbo buttons for this console, editing the controls, tilt. */
+@Composable
+private fun TouchControlsItems(
+    gameMenuRequest: GameMenuActivity.GameMenuRequest,
+    onResult: KFunction1<Intent.() -> Unit, Unit>,
+    onSetting: KFunction1<Intent.() -> Unit, Unit>,
+) {
+    val context = LocalContext.current
+    val systemId = gameMenuRequest.game.systemId
+    if (gameMenuRequest.fastForwardSupported) {
+        // The same per-console choice as Settings > Touch controls > Fast-forward button per system.
+        ButtonShownSwitch(
+            title = R.string.settings_title_fast_forward_button,
+            icon = painterResource(R.drawable.ic_menu_fast_forward),
+            shown = remember { SettingsManager.fastForwardButtonShown(context, systemId) },
+            key = SettingsManager.fastForwardButtonSystemKey(context, systemId),
+        ) { onSetting { putExtra(GameMenuContract.RESULT_FAST_FORWARD_BUTTON_CHANGED, true) } }
+    }
 
     LemuroidSettingsMenuLink(
         title = { Text(text = stringResource(id = R.string.game_menu_edit_touch_controls)) },
@@ -486,35 +497,13 @@ private fun PhoneOnlyItems(
         },
     )
 
-    // Lemuroid-S: the on-screen turbo button for this console (Settings > Turbo button per system).
-    val turboContext = LocalContext.current
-    LemuroidSettingsSwitch(
-        title = { Text(text = stringResource(id = R.string.settings_title_turbo_button)) },
-        icon = {
-            Icon(
-                imageVector = Icons.Filled.Bolt,
-                contentDescription = stringResource(id = R.string.settings_title_turbo_button),
-            )
-        },
-        state =
-            rememberMemoryBooleanSettingState(
-                remember { SettingsManager.turboButtonShown(turboContext, gameMenuRequest.game.systemId) },
-            ),
-        onCheckedChange = { shown ->
-            SharedPreferencesHelper
-                .getSharedPreferences(turboContext)
-                .edit()
-                .putString(
-                    SettingsManager.turboButtonSystemKey(turboContext, gameMenuRequest.game.systemId),
-                    if (shown) {
-                        SettingsManager.FAST_FORWARD_BUTTON_SHOW
-                    } else {
-                        SettingsManager.FAST_FORWARD_BUTTON_HIDE
-                    },
-                ).apply()
-            onSetting { putExtra(GameMenuContract.RESULT_TURBO_BUTTON_CHANGED, true) }
-        },
-    )
+    // The same per-console choice as Settings > Touch controls > Turbo button per system.
+    ButtonShownSwitch(
+        title = R.string.settings_title_turbo_button,
+        icon = rememberVectorPainter(Icons.Filled.Bolt),
+        shown = remember { SettingsManager.turboButtonShown(context, systemId) },
+        key = SettingsManager.turboButtonSystemKey(context, systemId),
+    ) { onSetting { putExtra(GameMenuContract.RESULT_TURBO_BUTTON_CHANGED, true) } }
 
     if (gameMenuRequest.allTiltConfigurations.isNotEmpty()) {
         val tiltConfigurationEntries =
@@ -546,4 +535,31 @@ private fun PhoneOnlyItems(
             },
         )
     }
+}
+
+/** Lemuroid-S: shows or hides an on-screen button for this console (stored as that console's choice). */
+@Composable
+private fun ButtonShownSwitch(
+    title: Int,
+    icon: Painter,
+    shown: Boolean,
+    key: String,
+    onChanged: () -> Unit,
+) {
+    val context = LocalContext.current
+    LemuroidSettingsSwitch(
+        title = { Text(text = stringResource(id = title)) },
+        icon = { Icon(icon, contentDescription = stringResource(id = title)) },
+        state = rememberMemoryBooleanSettingState(shown),
+        onCheckedChange = { show ->
+            SharedPreferencesHelper
+                .getSharedPreferences(context)
+                .edit()
+                .putString(
+                    key,
+                    if (show) SettingsManager.FAST_FORWARD_BUTTON_SHOW else SettingsManager.FAST_FORWARD_BUTTON_HIDE,
+                ).apply()
+            onChanged()
+        },
+    )
 }

@@ -293,10 +293,20 @@ class BaseGameScreenViewModel(
         applyCheats(onlyIfAnyEnabled = true)
     }
 
-    fun isFastForwardButtonVisible(): Flow<Boolean> =
-        flow {
-            emit(system.fastForwardSupport && settingsManager.showFastForwardButton(system.id.dbname))
+    // Lemuroid-S: per system, and refreshed when it's switched in the in-game menu (like the turbo button).
+    private val fastForwardButtonVisibleState = MutableStateFlow(false)
+
+    fun isFastForwardButtonVisible(): StateFlow<Boolean> {
+        refreshFastForwardButton()
+        return fastForwardButtonVisibleState
+    }
+
+    fun refreshFastForwardButton() {
+        viewModelScope.launch {
+            fastForwardButtonVisibleState.value =
+                system.fastForwardSupport && settingsManager.showFastForwardButton(system.id.dbname)
         }
+    }
 
     // Lemuroid-S: per system, and refreshed when it's switched in the in-game menu.
     private val turboButtonVisibleState = MutableStateFlow(false)

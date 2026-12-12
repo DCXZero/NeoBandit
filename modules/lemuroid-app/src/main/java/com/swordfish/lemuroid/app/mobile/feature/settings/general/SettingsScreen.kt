@@ -93,7 +93,9 @@ fun SettingsScreen(
         DisplaySettings(navController)
         SoundSettings()
         InputSettings(navController = navController)
-        FastForwardSettings(navController)
+        // Lemuroid-S: TVs have no touch controls.
+        if (!rememberIsTV()) TouchControlsSettings(navController)
+        FastForwardSettings()
         SavesSettings(isSaveSyncSupported = state.isSaveSyncSupported, navController = navController)
         DownloadsSettings(navController)
         EmulationSettings(
@@ -190,7 +192,7 @@ private fun MiscSettings(navController: NavController) {
 }
 
 @Composable
-private fun FastForwardSettings(navController: NavController) {
+private fun FastForwardSettings() {
     val audioModeValues = stringListResource(R.array.pref_key_fast_forward_audio_values)
     val audioMode =
         indexPreferenceState(
@@ -235,22 +237,6 @@ private fun FastForwardSettings(navController: NavController) {
                 },
             )
         }
-        // The on-screen button: TVs have no touch controls.
-        if (rememberIsTV()) return@LemuroidCardSettingsGroup
-        LemuroidSettingsSwitch(
-            state = booleanPreferenceState(R.string.pref_key_fast_forward_button, true),
-            title = { Text(text = stringResource(id = R.string.settings_title_fast_forward_button)) },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_fast_forward_button)) },
-        )
-        LemuroidSettingsMenuLink(
-            title = { Text(text = stringResource(id = R.string.settings_title_fast_forward_button_per_system)) },
-            subtitle = {
-                Text(
-                    text = stringResource(id = R.string.settings_description_fast_forward_button_per_system),
-                )
-            },
-            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_FAST_FORWARD_BUTTON) },
-        )
     }
 }
 
@@ -336,25 +322,11 @@ internal fun ArtworkTypeSetting() {
 
 @Composable
 private fun InputSettings(navController: NavController) {
-    // Lemuroid-S: TVs have no touch controls, vibration or tilt sensor.
+    // Lemuroid-S: physical controllers and rumble; TVs have no phone vibration.
     val isTV = rememberIsTV()
     LemuroidCardSettingsGroup(
         title = { Text(text = stringResource(id = R.string.settings_category_input)) },
     ) {
-        if (!isTV) {
-            LemuroidSettingsList(
-                state =
-                    indexPreferenceState(
-                        R.string.pref_key_haptic_feedback_mode,
-                        "press",
-                        stringListResource(R.array.pref_key_haptic_feedback_mode_values),
-                    ),
-                title = {
-                    Text(text = stringResource(id = R.string.settings_title_enable_touch_feedback))
-                },
-                items = stringListResource(R.array.pref_key_haptic_feedback_mode_display_names),
-            )
-        }
         LemuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.settings_title_gamepad_settings)) },
             subtitle = {
@@ -376,6 +348,27 @@ private fun InputSettings(navController: NavController) {
             title = { Text(text = stringResource(id = R.string.settings_title_enable_device_rumble)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_enable_device_rumble)) },
         )
+    }
+}
+
+/** Lemuroid-S: phones' on-screen controls: touch feedback, tilt, and the fast-forward and turbo buttons. */
+@Composable
+private fun TouchControlsSettings(navController: NavController) {
+    LemuroidCardSettingsGroup(
+        title = { Text(text = stringResource(id = R.string.settings_category_touch_controls)) },
+    ) {
+        LemuroidSettingsList(
+            state =
+                indexPreferenceState(
+                    R.string.pref_key_haptic_feedback_mode,
+                    "press",
+                    stringListResource(R.array.pref_key_haptic_feedback_mode_values),
+                ),
+            title = {
+                Text(text = stringResource(id = R.string.settings_title_enable_touch_feedback))
+            },
+            items = stringListResource(R.array.pref_key_haptic_feedback_mode_display_names),
+        )
         LemuroidSettingsSlider(
             state =
                 intPreferenceState(
@@ -386,6 +379,20 @@ private fun InputSettings(navController: NavController) {
             valueRange = 0f..10f,
             enabled = true,
             title = { Text(text = stringResource(R.string.settings_title_tilt_sensitivity)) },
+        )
+        LemuroidSettingsSwitch(
+            state = booleanPreferenceState(R.string.pref_key_fast_forward_button, true),
+            title = { Text(text = stringResource(id = R.string.settings_title_fast_forward_button)) },
+            subtitle = { Text(text = stringResource(id = R.string.settings_description_fast_forward_button)) },
+        )
+        LemuroidSettingsMenuLink(
+            title = { Text(text = stringResource(id = R.string.settings_title_fast_forward_button_per_system)) },
+            subtitle = {
+                Text(
+                    text = stringResource(id = R.string.settings_description_fast_forward_button_per_system),
+                )
+            },
+            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_FAST_FORWARD_BUTTON) },
         )
         LemuroidSettingsSwitch(
             state = booleanPreferenceState(R.string.pref_key_turbo_button, true),

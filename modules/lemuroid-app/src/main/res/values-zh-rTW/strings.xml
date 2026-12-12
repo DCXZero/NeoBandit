@@ -22,6 +22,7 @@
     <string name="game_page_search_suggestion">搜尋遊戲</string>
     <string name="settings_category_general">一般設定</string>
     <string name="settings_category_input">輸入設定</string>
+    <string name="settings_category_touch_controls">觸控按鍵</string>
     <string name="settings_category_misc">其他設定</string>
     <string name="settings_title_enable_autosave">自動儲存</string>
     <string name="settings_description_enable_autosave">透過遊戲選單退出時保存狀態</string>

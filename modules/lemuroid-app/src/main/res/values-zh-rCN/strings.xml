@@ -22,6 +22,7 @@
     <string name="game_page_search_suggestion">搜索游戏</string>
     <string name="settings_category_general">常规</string>
     <string name="settings_category_input">输入</string>
+    <string name="settings_category_touch_controls">触控按键</string>
     <string name="settings_category_misc">其它</string>
     <string name="settings_title_enable_autosave">自动保存</string>
     <string name="settings_description_enable_autosave">通过游戏菜单退出时保存进度</string>

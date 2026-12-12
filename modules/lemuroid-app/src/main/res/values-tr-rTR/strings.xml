@@ -22,6 +22,7 @@
     <string name="game_page_search_suggestion">Oyun ara</string>
     <string name="settings_category_general">Genel</string>
     <string name="settings_category_input">Giriş</string>
+    <string name="settings_category_touch_controls">Dokunmatik kontroller</string>
     <string name="settings_category_misc">Çeşitli</string>
     <string name="settings_title_enable_autosave">Durumu otomatik kaydet</string>
     <string name="settings_description_enable_autosave">Oyun menüsü aracılığıyla çıkıldığında durumu kaydet</string>

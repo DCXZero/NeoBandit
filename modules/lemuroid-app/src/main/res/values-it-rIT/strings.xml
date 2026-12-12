@@ -22,6 +22,7 @@
     <string name="game_page_search_suggestion">Cerca giochi</string>
     <string name="settings_category_general">Generale</string>
     <string name="settings_category_input">Input</string>
+    <string name="settings_category_touch_controls">Controlli touch</string>
     <string name="settings_category_misc">Altro</string>
     <string name="settings_title_enable_autosave">Salvataggio automatico stato</string>
     <string name="settings_description_enable_autosave">Salva stato all\'uscita dal menu della partita</string>

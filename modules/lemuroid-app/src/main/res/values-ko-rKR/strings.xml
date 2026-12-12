@@ -22,6 +22,7 @@
     <string name="game_page_search_suggestion">게임 검색</string>
     <string name="settings_category_general">일반</string>
     <string name="settings_category_input">입력</string>
+    <string name="settings_category_touch_controls">터치 컨트롤</string>
     <string name="settings_category_misc">기타</string>
     <string name="settings_title_enable_autosave">상태 자동 저장</string>
     <string name="settings_description_enable_autosave">게임 메뉴를 통해 종료 시 상태저장 생성</string>

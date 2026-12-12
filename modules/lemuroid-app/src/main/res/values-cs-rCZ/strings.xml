@@ -22,6 +22,7 @@
     <string name="game_page_search_suggestion">Hledat hry</string>
     <string name="settings_category_general">Obecné</string>
     <string name="settings_category_input">Vstup</string>
+    <string name="settings_category_touch_controls">Dotykové ovládání</string>
     <string name="settings_category_misc">Ostatní</string>
     <string name="settings_title_enable_autosave">Stav automatického uložení</string>
     <string name="settings_description_enable_autosave">Uložit stav při ukončení v nabídce hry</string>

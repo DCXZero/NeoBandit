@@ -208,6 +208,24 @@ class SettingsManager(
             systemDbName: String,
         ) = context.getString(R.string.pref_key_turbo_button_system_prefix) + systemDbName
 
+        /** Whether the fast-forward button shows for [systemDbName] (its own choice, or the global one). */
+        fun fastForwardButtonShown(
+            context: Context,
+            systemDbName: String,
+        ): Boolean {
+            val preferences = SharedPreferencesHelper.getSharedPreferences(context)
+            return when (
+                preferences.getString(
+                    fastForwardButtonSystemKey(context, systemDbName),
+                    FAST_FORWARD_BUTTON_DEFAULT,
+                )
+            ) {
+                FAST_FORWARD_BUTTON_SHOW -> true
+                FAST_FORWARD_BUTTON_HIDE -> false
+                else -> preferences.getBoolean(context.getString(R.string.pref_key_fast_forward_button), true)
+            }
+        }
+
         /** Whether the turbo button shows for [systemDbName] (its own choice, or the global one). */
         fun turboButtonShown(
             context: Context,

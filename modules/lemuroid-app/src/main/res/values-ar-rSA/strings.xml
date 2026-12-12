@@ -22,6 +22,7 @@
     <string name="game_page_search_suggestion">البحث عن الألعاب</string>
     <string name="settings_category_general">عام</string>
     <string name="settings_category_input">إدخال</string>
+    <string name="settings_category_touch_controls">أزرار اللمس</string>
     <string name="settings_category_misc">متفرقات</string>
     <string name="settings_title_enable_autosave">حفظ تلقائي للحالة</string>
     <string name="settings_description_enable_autosave">حفظ الحالة عند الخروج من قائمة اللعبة</string>

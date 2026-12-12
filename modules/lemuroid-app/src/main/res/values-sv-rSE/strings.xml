@@ -22,6 +22,7 @@
     <string name="game_page_search_suggestion">Sök efter spel</string>
     <string name="settings_category_general">Allmänt</string>
     <string name="settings_category_input">Inmatning</string>
+    <string name="settings_category_touch_controls">Pekkontroller</string>
     <string name="settings_category_misc">Övrigt</string>
     <string name="settings_title_enable_autosave">Automatisk lägessparning</string>
     <string name="settings_description_enable_autosave">Spara tillståndet vid avslutning från spelmenyn</string>

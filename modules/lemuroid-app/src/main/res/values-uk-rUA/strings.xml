@@ -22,6 +22,7 @@
     <string name="game_page_search_suggestion">Пошук ігор</string>
     <string name="settings_category_general">Загальне</string>
     <string name="settings_category_input">Введення</string>
+    <string name="settings_category_touch_controls">Сенсорне керування</string>
     <string name="settings_category_misc">Інші налаштування</string>
     <string name="settings_title_enable_autosave">Стан автозбереження</string>
     <string name="settings_description_enable_autosave">Зберігати стан при виході з ігрового меню</string>

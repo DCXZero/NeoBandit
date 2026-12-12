@@ -176,6 +176,7 @@
     <string name="game_page_search_suggestion">Soek speletjies</string>
     <string name="settings_category_general">Algemeen</string>
     <string name="settings_category_input">Invoer</string>
+    <string name="settings_category_touch_controls">Raakkontroles</string>
     <string name="settings_category_misc">Diverse</string>
     <string name="settings_title_enable_autosave">Outostoor by uitgaan</string>
     <string name="settings_description_enable_autosave">Stoor outomaties wanneer jy die speletjie toemaak of Lemuroid-S verlaat</string>

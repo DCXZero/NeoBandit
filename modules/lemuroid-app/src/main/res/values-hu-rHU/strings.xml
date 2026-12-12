@@ -19,6 +19,7 @@
     <string name="show_all">Összes</string>
     <string name="settings_category_general">Általános</string>
     <string name="settings_category_input">Bemenet</string>
+    <string name="settings_category_touch_controls">Érintős vezérlők</string>
     <string name="settings_category_misc">Egyéb</string>
     <string name="settings_title_enable_autosave">Automatikus mentés</string>
     <string name="settings_title_enable_touch_feedback">Érintéskor vibrálás</string>
