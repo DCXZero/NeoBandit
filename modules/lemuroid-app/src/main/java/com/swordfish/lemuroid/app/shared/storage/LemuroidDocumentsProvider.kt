@@ -123,7 +123,8 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
                 // Its saves and states folders, created if missing (so saves can be copied in before the first
                 // game). Found through the app's own folder lookup, whatever ids the storage uses.
                 parentDocumentId == MAIN -> {
-                    if (mainFolder() != null) {
+                    val main = mainFolder()
+                    if (main != null) {
                         MAIN_SHOWN.forEach { name ->
                             runCatching {
                                 val uri = MainFolder(appContext).folder(name)?.uri ?: return@runCatching
@@ -136,6 +137,11 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
                                 }
                             }
                         }
+                        // Rows are copied, so the Lemuroid-S folder's own listing stays open (showing nothing)
+                        // just to pass on its changes: saves or states created or removed outside this entry.
+                        val notifier =
+                            runCatching { tree { queryChildren(main, arrayOf(Document.COLUMN_DOCUMENT_ID)) } }
+                        notifier.getOrNull()?.let { return MergeCursor(arrayOf(result, NotifyOnlyCursor(it))) }
                     }
                     null
                 }
@@ -509,6 +515,19 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
             }
         }
         return copy
+    }
+
+    /** Shows no rows; kept only so the wrapped cursor's change notifications reach the listing. */
+    private class NotifyOnlyCursor(
+        cursor: Cursor,
+    ) : CursorWrapper(cursor) {
+        override fun getCount(): Int = 0
+
+        override fun moveToPosition(position: Int): Boolean = false
+
+        override fun moveToFirst(): Boolean = false
+
+        override fun moveToNext(): Boolean = false
     }
 
     private class TreeCursor(
