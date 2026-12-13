@@ -35,6 +35,7 @@
     <string name="settings_gamepad_category_enabled">有効なデバイス</string>
     <string name="settings_gamepad_category_general">全般</string>
     <string name="settings_gamepad_title_reset_bindings">バインディングをリセット</string>
+    <string name="settings_gamepad_reset_bindings_message">すべてのコントローラーの割り当てを初期値に戻しますか？</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">検出され、サポートされている BIOS ファイルを表示します</string>
     <string name="settings_bios_category_detected">検出済み</string>
@@ -166,9 +167,9 @@
     <string name="settings_title_fast_forward_speed">早送りの速度</string>
     <string name="settings_title_fast_forward_audio">早送り中の音声</string>
     <string name="settings_title_fast_forward_volume">早送り中の音量</string>
-    <string name="settings_title_fast_forward_button">早送りボタンを表示</string>
+    <string name="settings_title_fast_forward_button">早送りボタン</string>
     <string name="settings_description_fast_forward_button">画面上のコントローラーに早送りボタンを表示します</string>
-    <string name="settings_title_turbo_button">ターボボタンを表示</string>
+    <string name="settings_title_turbo_button">ターボボタン</string>
     <string name="settings_description_turbo_button">押したまま別のボタンを押すと、そのボタンの連射をオン・オフします</string>
     <string name="settings_title_start_screen">起動時の画面</string>
     <string name="settings_title_update_frequency">アップデートの確認</string>
@@ -338,7 +339,6 @@
     <string name="core_downloading">%1$s コアをダウンロード中…</string>
     <string name="core_download_failed">コアをダウンロードできませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="shader_filter_names_scale2x">より細かいピクセル（Scale2x）</string>
-    <string name="shader_filter_names_xbr">xBR（高負荷！）</string>
     <string name="setup_data_saver_message">Lemuroid-S はゲームのカバーとエミュレーターのコアを必要になったときにダウンロードします。データセーバーがオンの場合は Wi-Fi 接続時のみダウンロードするので、モバイルデータを使いません。あとで設定から変更できます。</string>
     <string name="data_saver_turn_on">オンにする</string>
     <string name="data_saver_turn_off">オフにする</string>
@@ -490,11 +490,11 @@
     <string name="documents_app_data">アプリのデータ</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">詳細</string>
-    <string name="framerate_detailed_note">詳細ではCPU、GPU、RAM、温度、サーマルスロットリングも表示します。すべての端末でアプリが読み取れるわけではなく、読み取れない値はNAと表示されます。</string>
+    <string name="framerate_detailed_note">一部のデバイスではすべての値を読み取れません。</string>
     <string name="performance_speed">速度</string>
     <string name="performance_app">アプリ</string>
     <string name="performance_device">端末</string>
-    <string name="performance_throttling">スロットリング</string>
+    <string name="performance_throttling">熱による性能制限</string>
     <string name="performance_yes">はい</string>
     <string name="performance_no">いいえ</string>
     <string name="performance_na">NA</string>

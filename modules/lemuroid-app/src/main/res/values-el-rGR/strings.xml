@@ -35,6 +35,7 @@
     <string name="settings_gamepad_category_enabled">Ενεργοποιημένες συσκευές</string>
     <string name="settings_gamepad_category_general">Γενικά</string>
     <string name="settings_gamepad_title_reset_bindings">Επαναφορά Συντομεύσεων Πληκτρολογίου</string>
+    <string name="settings_gamepad_reset_bindings_message">Επαναφορά όλων των αντιστοιχίσεων χειριστηρίων στις προεπιλογές;</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Εμφάνιση εντοπισμένων και υποστηριζόμενων αρχείων BIOS</string>
     <string name="settings_bios_category_detected">Ανιχνεύθηκαν</string>
@@ -165,9 +166,9 @@
     <string name="settings_title_fast_forward_speed">Ταχύτητα γρήγορης προώθησης</string>
     <string name="settings_title_fast_forward_audio">Ήχος κατά τη γρήγορη προώθηση</string>
     <string name="settings_title_fast_forward_volume">Ένταση κατά τη γρήγορη προώθηση</string>
-    <string name="settings_title_fast_forward_button">Εμφάνιση κουμπιού γρήγορης κίνησης</string>
+    <string name="settings_title_fast_forward_button">Κουμπί γρήγορης κίνησης</string>
     <string name="settings_description_fast_forward_button">Εμφανίζει κουμπί γρήγορης προώθησης στα χειριστήρια της οθόνης</string>
-    <string name="settings_title_turbo_button">Εμφάνιση κουμπιού turbo</string>
+    <string name="settings_title_turbo_button">Κουμπί turbo</string>
     <string name="settings_description_turbo_button">Κρατήστε το πατημένο και πατήστε ένα κουμπί για να ενεργοποιήσετε ή να απενεργοποιήσετε το turbo του</string>
     <string name="settings_title_start_screen">Οθόνη έναρξης</string>
     <string name="settings_title_update_frequency">Έλεγχος για ενημερώσεις</string>
@@ -335,7 +336,6 @@
     <string name="core_downloading">Λήψη του πυρήνα %1$s…</string>
     <string name="core_download_failed">Δεν ήταν δυνατή η λήψη του πυρήνα. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
     <string name="shader_filter_names_scale2x">Λεπτότερα pixel (Scale2x)</string>
-    <string name="shader_filter_names_xbr">xBR (Απαιτητικό!)</string>
     <string name="setup_data_saver_message">Το Lemuroid-S κατεβάζει εξώφυλλα παιχνιδιών και πυρήνες εξομοιωτών όταν χρειάζονται. Με την εξοικονόμηση δεδομένων ενεργή, τα κατεβάζει μόνο μέσω Wi-Fi, ώστε να μη χρησιμοποιούνται δεδομένα κινητής. Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις.</string>
     <string name="data_saver_turn_on">Ενεργοποίηση</string>
     <string name="data_saver_turn_off">Απενεργοποίηση</string>
@@ -488,7 +488,7 @@
     <string name="documents_app_data">Δεδομένα εφαρμογής</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Λεπτομερές</string>
-    <string name="framerate_detailed_note">Το λεπτομερές προσθέτει CPU, GPU, RAM, θερμοκρασίες και θερμικό περιορισμό. Δεν επιτρέπουν όλες οι συσκευές στις εφαρμογές να τα διαβάσουν όλα· αυτά εμφανίζονται ως NA.</string>
+    <string name="framerate_detailed_note">Ορισμένες συσκευές δεν επιτρέπουν την ανάγνωση όλων των τιμών.</string>
     <string name="performance_speed">Ταχύτητα</string>
     <string name="performance_app">Εφαρμογή</string>
     <string name="performance_device">Συσκευή</string>

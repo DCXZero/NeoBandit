@@ -35,6 +35,7 @@
     <string name="settings_gamepad_category_enabled">활성화된 장치</string>
     <string name="settings_gamepad_category_general">일반</string>
     <string name="settings_gamepad_title_reset_bindings">매핑 초기화</string>
+    <string name="settings_gamepad_reset_bindings_message">모든 컨트롤러 키 설정을 기본값으로 초기화할까요?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">인식된 BIOS 파일을 표시합니다</string>
     <string name="settings_bios_category_detected">감지됨</string>
@@ -167,9 +168,9 @@
     <string name="settings_title_fast_forward_speed">빨리 감기 속도</string>
     <string name="settings_title_fast_forward_audio">빨리 감기 중 오디오</string>
     <string name="settings_title_fast_forward_volume">빨리 감기 볼륨</string>
-    <string name="settings_title_fast_forward_button">빨리 감기 버튼 표시</string>
+    <string name="settings_title_fast_forward_button">빨리 감기 버튼</string>
     <string name="settings_description_fast_forward_button">화면 컨트롤에 빨리 감기 버튼을 표시합니다</string>
-    <string name="settings_title_turbo_button">터보 버튼 표시</string>
+    <string name="settings_title_turbo_button">터보 버튼</string>
     <string name="settings_description_turbo_button">누른 채로 다른 버튼을 누르면 그 버튼의 연사를 켜거나 끕니다</string>
     <string name="settings_title_start_screen">시작 화면</string>
     <string name="settings_title_update_frequency">업데이트 확인</string>
@@ -335,7 +336,6 @@
     <string name="core_downloading">%1$s 코어를 다운로드하는 중…</string>
     <string name="core_download_failed">코어를 다운로드하지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
     <string name="shader_filter_names_scale2x">더 고운 픽셀 (Scale2x)</string>
-    <string name="shader_filter_names_xbr">xBR (고사양!)</string>
     <string name="setup_data_saver_message">Lemuroid-S는 게임 커버와 에뮬레이터 코어를 필요할 때 다운로드합니다. 데이터 절약을 켜면 Wi-Fi에서만 다운로드하므로 모바일 데이터를 쓰지 않습니다. 나중에 설정에서 바꿀 수 있습니다.</string>
     <string name="data_saver_turn_on">켜기</string>
     <string name="data_saver_turn_off">끄기</string>
@@ -487,11 +487,11 @@
     <string name="documents_app_data">앱 데이터</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">자세히</string>
-    <string name="framerate_detailed_note">자세히는 CPU, GPU, RAM, 온도, 스로틀링도 표시합니다. 모든 기기가 앱이 이 값을 읽도록 허용하지는 않으며, 읽을 수 없는 값은 NA로 표시됩니다.</string>
+    <string name="framerate_detailed_note">일부 기기에서는 모든 값을 읽을 수 없습니다.</string>
     <string name="performance_speed">속도</string>
     <string name="performance_app">앱</string>
     <string name="performance_device">기기</string>
-    <string name="performance_throttling">스로틀링</string>
+    <string name="performance_throttling">발열 스로틀링</string>
     <string name="performance_yes">예</string>
     <string name="performance_no">아니요</string>
     <string name="performance_na">NA</string>

@@ -35,6 +35,7 @@
     <string name="settings_gamepad_category_enabled">Dispositivos habilitados</string>
     <string name="settings_gamepad_category_general">General</string>
     <string name="settings_gamepad_title_reset_bindings">Restablecer asociaciones</string>
+    <string name="settings_gamepad_reset_bindings_message">¿Restablecer todas las asignaciones de los mandos?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Mostrar archivos de BIOS detectados y admitidos</string>
     <string name="settings_bios_category_detected">Detectados</string>
@@ -166,9 +167,9 @@
     <string name="settings_title_fast_forward_speed">Velocidad de avance rápido</string>
     <string name="settings_title_fast_forward_audio">Audio durante el avance rápido</string>
     <string name="settings_title_fast_forward_volume">Volumen en avance rápido</string>
-    <string name="settings_title_fast_forward_button">Mostrar botón de avance rápido</string>
+    <string name="settings_title_fast_forward_button">Botón de avance rápido</string>
     <string name="settings_description_fast_forward_button">Muestra un botón de avance rápido en los controles táctiles</string>
-    <string name="settings_title_turbo_button">Mostrar botón turbo</string>
+    <string name="settings_title_turbo_button">Botón turbo</string>
     <string name="settings_description_turbo_button">Mantenlo pulsado y pulsa un botón para activar o desactivar el turbo de ese botón</string>
     <string name="settings_title_start_screen">Pantalla de inicio</string>
     <string name="settings_title_update_frequency">Buscar actualizaciones</string>
@@ -335,7 +336,6 @@
     <string name="core_downloading">Descargando el núcleo %1$s…</string>
     <string name="core_download_failed">No se pudo descargar el núcleo. Comprueba la conexión e inténtalo de nuevo.</string>
     <string name="shader_filter_names_scale2x">Píxeles más finos (Scale2x)</string>
-    <string name="shader_filter_names_xbr">xBR (Exigente!)</string>
     <string name="setup_data_saver_message">Lemuroid-S descarga las portadas de los juegos y los núcleos de los emuladores cuando hacen falta. Con el ahorro de datos activado, solo los descarga con Wi-Fi para no usar datos móviles. Puedes cambiarlo más tarde en Ajustes.</string>
     <string name="data_saver_turn_on">Activar</string>
     <string name="data_saver_turn_off">Desactivar</string>
@@ -489,7 +489,7 @@
     <string name="documents_app_data">Datos de la app</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Detallado</string>
-    <string name="framerate_detailed_note">El modo detallado añade CPU, GPU, RAM, temperaturas y limitación térmica. No todos los dispositivos permiten leerlo todo; lo que no se puede leer aparece como NA.</string>
+    <string name="framerate_detailed_note">Algunos dispositivos no permiten leer todos los valores.</string>
     <string name="performance_speed">Velocidad</string>
     <string name="performance_app">App</string>
     <string name="performance_device">Dispositivo</string>

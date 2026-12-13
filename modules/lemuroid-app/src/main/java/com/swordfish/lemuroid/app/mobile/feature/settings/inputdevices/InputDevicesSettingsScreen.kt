@@ -19,6 +19,7 @@ import androidx.compose.ui.res.stringResource
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.input.GamePadBindingActivity
 import com.swordfish.lemuroid.app.mobile.feature.input.GamePadShortcutBindingActivity
+import com.swordfish.lemuroid.app.mobile.feature.settings.cores.ResetDialog
 import com.swordfish.lemuroid.app.shared.input.InputBindingUpdater
 import com.swordfish.lemuroid.app.shared.input.InputKey
 import com.swordfish.lemuroid.app.shared.input.ShortcutBindingUpdater
@@ -219,9 +220,20 @@ private fun EnabledDeviceCategory(state: InputDevicesSettingsViewModel.State) {
 @Composable
 private fun GeneralOptionsCategory(viewModel: InputDevicesSettingsViewModel) {
     LemuroidCardSettingsGroup(title = { Text(text = stringResource(R.string.settings_gamepad_category_general)) }) {
+        var confirmReset by rememberSaveable { mutableStateOf(false) }
         LemuroidSettingsMenuLink(
             title = { Text(text = stringResource(R.string.settings_gamepad_title_reset_bindings)) },
-            onClick = { viewModel.resetAllBindings() },
+            onClick = { confirmReset = true },
         )
+        if (confirmReset) {
+            ResetDialog(
+                message = stringResource(R.string.settings_gamepad_reset_bindings_message),
+                onDismiss = { confirmReset = false },
+                onConfirm = {
+                    confirmReset = false
+                    viewModel.resetAllBindings()
+                },
+            )
+        }
     }
 }

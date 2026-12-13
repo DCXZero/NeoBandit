@@ -35,6 +35,7 @@
     <string name="settings_gamepad_category_enabled">Käytössä olevat laitteet</string>
     <string name="settings_gamepad_category_general">Yleiset</string>
     <string name="settings_gamepad_title_reset_bindings">Nollaa sidokset</string>
+    <string name="settings_gamepad_reset_bindings_message">Palautetaanko kaikkien ohjainten näppäinmääritykset oletuksiin?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Näytä havaitut ja tuetut BIOS-tiedostot</string>
     <string name="settings_bios_category_detected">Havaittu</string>
@@ -159,9 +160,9 @@
     <string name="settings_title_fast_forward_speed">Pikakelauksen nopeus</string>
     <string name="settings_title_fast_forward_audio">Ääni pikakelauksen aikana</string>
     <string name="settings_title_fast_forward_volume">Äänenvoimakkuus pikakelauksessa</string>
-    <string name="settings_title_fast_forward_button">Näytä pikakelauspainike</string>
+    <string name="settings_title_fast_forward_button">Pikakelauspainike</string>
     <string name="settings_description_fast_forward_button">Näyttää pikakelauspainikkeen näytön ohjaimissa</string>
-    <string name="settings_title_turbo_button">Näytä turbopainike</string>
+    <string name="settings_title_turbo_button">Turbopainike</string>
     <string name="settings_description_turbo_button">Pidä sitä painettuna ja paina painiketta ottaaksesi sen turbon käyttöön tai pois</string>
     <string name="settings_title_start_screen">Aloitusnäkymä</string>
     <string name="settings_title_update_frequency">Tarkista päivitykset</string>
@@ -331,7 +332,6 @@
     <string name="core_downloading">Ladataan ydintä %1$s…</string>
     <string name="core_download_failed">Ydintä ei voitu ladata. Tarkista yhteys ja yritä uudelleen.</string>
     <string name="shader_filter_names_scale2x">Hienommat pikselit (Scale2x)</string>
-    <string name="shader_filter_names_xbr">xBR (Raskas!)</string>
     <string name="setup_data_saver_message">Lemuroid-S lataa pelien kansikuvat ja emulaattorien ytimet, kun niitä tarvitaan. Kun datansäästö on päällä, ne ladataan vain Wi-Fin kautta, jotta mobiilidataa ei kulu. Voit muuttaa tätä myöhemmin asetuksissa.</string>
     <string name="data_saver_turn_on">Ota käyttöön</string>
     <string name="data_saver_turn_off">Poista käytöstä</string>
@@ -484,7 +484,7 @@
     <string name="documents_app_data">Sovelluksen tiedot</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Tarkka</string>
-    <string name="framerate_detailed_note">Tarkka näyttää myös suorittimen, näytönohjaimen, muistin, lämpötilat ja lämpörajoituksen. Kaikki laitteet eivät anna sovellusten lukea kaikkea; ne näkyvät NA.</string>
+    <string name="framerate_detailed_note">Kaikki laitteet eivät salli kaikkien arvojen lukemista.</string>
     <string name="performance_speed">Nopeus</string>
     <string name="performance_app">Sovellus</string>
     <string name="performance_device">Laite</string>

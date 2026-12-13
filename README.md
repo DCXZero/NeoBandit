@@ -49,7 +49,7 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 - Cheats
 - Game volume slider
 - 30 FPS mode to save battery and run games lighter
-- New video filters: Scale2x and xBR
+- New video filter: Scale2x
 - More screen orientation options
 - Redesigned home screen and in-game menu
 - Light, dark, pure black and wallpaper color themes (Material 3)

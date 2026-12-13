@@ -37,7 +37,6 @@ object ShaderChooser {
                     "smooth" -> ShaderConfig.Default
                     "sharp" -> ShaderConfig.Sharp
                     "scale2x" -> ShaderConfig.Scale2x
-                    "xbr" -> ShaderConfig.XBR
                     else -> getDefaultShaderForSystem(system)
                 }
             }
@@ -47,7 +46,6 @@ object ShaderChooser {
     /**
      * The filter "Auto" uses. Lemuroid-S: home consoles of the CRT era get scanlines, handhelds the
      * LCD pixel grid; Dreamcast's 480-line picture and Vectrex's vector lines look best smooth.
-     * The demanding xBR filter is never picked here.
      */
     private fun getDefaultShaderForSystem(system: GameSystem): ShaderConfig =
         when (system.id) {

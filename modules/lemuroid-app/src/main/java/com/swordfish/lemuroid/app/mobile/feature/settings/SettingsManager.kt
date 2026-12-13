@@ -2,6 +2,7 @@ package com.swordfish.lemuroid.app.mobile.feature.settings
 
 import android.content.Context
 import android.content.SharedPreferences
+import androidx.core.content.edit
 import com.fredporciuncula.flow.preferences.FlowSharedPreferences
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.settings.HDModeQuality
@@ -198,6 +199,19 @@ class SettingsManager(
 
         /** Stored for a system that follows the general setting (per-system filter...). */
         const val SYSTEM_DEFAULT = "default"
+
+        /** Lemuroid-S: xBR was removed; HD mode looks the same at a much lower cost. */
+        fun migrateRemovedFilters(context: Context) {
+            val prefs = SharedPreferencesHelper.getSharedPreferences(context)
+            val generalKey = context.getString(R.string.pref_key_shader_filter)
+            val systemPrefix = context.getString(R.string.pref_key_shader_filter_system_prefix)
+            val keys =
+                prefs.all
+                    .filter { (key, value) -> (key == generalKey || key.startsWith(systemPrefix)) && value == "xbr" }
+                    .keys
+            if (keys.isEmpty()) return
+            prefs.edit { keys.forEach { putString(it, HD_FILTER) } }
+        }
 
         fun screenFilterSystemKey(
             context: Context,

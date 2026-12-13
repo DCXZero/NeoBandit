@@ -35,6 +35,7 @@
     <string name="settings_gamepad_category_enabled">Aktiverede enheder</string>
     <string name="settings_gamepad_category_general">Generelt</string>
     <string name="settings_gamepad_title_reset_bindings">Nulstil bindinger</string>
+    <string name="settings_gamepad_reset_bindings_message">Nulstil alle controllertildelinger til standard?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Vis registrerede og understøttede BIOS-filer</string>
     <string name="settings_bios_category_detected">Registreret</string>
@@ -165,9 +166,9 @@
     <string name="settings_title_fast_forward_speed">Hastighed for hurtig fremspoling</string>
     <string name="settings_title_fast_forward_audio">Lyd under hurtig fremspoling</string>
     <string name="settings_title_fast_forward_volume">Lydstyrke under hurtig fremspoling</string>
-    <string name="settings_title_fast_forward_button">Vis spol frem-knap</string>
+    <string name="settings_title_fast_forward_button">Spol frem-knap</string>
     <string name="settings_description_fast_forward_button">Viser en knap til hurtig fremspoling i skærmkontrollerne</string>
-    <string name="settings_title_turbo_button">Vis turboknap</string>
+    <string name="settings_title_turbo_button">Turboknap</string>
     <string name="settings_description_turbo_button">Hold den nede, og tryk på en knap for at slå turbo til eller fra for den knap</string>
     <string name="settings_title_start_screen">Startskærm</string>
     <string name="settings_title_update_frequency">Søg efter opdateringer</string>
@@ -335,7 +336,6 @@
     <string name="core_downloading">Downloader kernen %1$s…</string>
     <string name="core_download_failed">Kernen kunne ikke downloades. Tjek din forbindelse, og prøv igen.</string>
     <string name="shader_filter_names_scale2x">Finere pixels (Scale2x)</string>
-    <string name="shader_filter_names_xbr">xBR (Krævende!)</string>
     <string name="setup_data_saver_message">Lemuroid-S downloader spilcovers og emulatorkerner, når der er brug for dem. Med datasparer slået til downloades de kun over Wi-Fi, så der ikke bruges mobildata. Du kan ændre det senere i Indstillinger.</string>
     <string name="data_saver_turn_on">Slå til</string>
     <string name="data_saver_turn_off">Slå fra</string>
@@ -488,11 +488,11 @@
     <string name="documents_app_data">Appdata</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Detaljeret</string>
-    <string name="framerate_detailed_note">Detaljeret tilføjer CPU, GPU, RAM, temperaturer og termisk begrænsning. Ikke alle enheder lader apps læse det hele; det vises som NA.</string>
+    <string name="framerate_detailed_note">Nogle enheder tillader ikke, at alle værdier aflæses.</string>
     <string name="performance_speed">Hastighed</string>
     <string name="performance_app">App</string>
     <string name="performance_device">Enhed</string>
-    <string name="performance_throttling">Termisk begrænsning</string>
+    <string name="performance_throttling">Termisk drosling</string>
     <string name="performance_yes">Ja</string>
     <string name="performance_no">Nej</string>
     <string name="performance_na">NA</string>

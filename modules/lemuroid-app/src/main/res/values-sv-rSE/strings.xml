@@ -35,6 +35,7 @@
     <string name="settings_gamepad_category_enabled">Aktiverade enheter</string>
     <string name="settings_gamepad_category_general">Allmänt</string>
     <string name="settings_gamepad_title_reset_bindings">Återställ bindningar</string>
+    <string name="settings_gamepad_reset_bindings_message">Återställ alla kontrollertilldelningar till standard?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Visa upptäckta och supporterade BIOS-filer</string>
     <string name="settings_bios_category_detected">Upptäckta</string>
@@ -166,9 +167,9 @@
     <string name="settings_title_fast_forward_speed">Snabbspolningshastighet</string>
     <string name="settings_title_fast_forward_audio">Ljud vid snabbspolning</string>
     <string name="settings_title_fast_forward_volume">Volym vid snabbspolning</string>
-    <string name="settings_title_fast_forward_button">Visa snabbspolningsknapp</string>
+    <string name="settings_title_fast_forward_button">Snabbspolningsknapp</string>
     <string name="settings_description_fast_forward_button">Visar en snabbspolningsknapp i skärmkontrollerna</string>
-    <string name="settings_title_turbo_button">Visa turboknapp</string>
+    <string name="settings_title_turbo_button">Turboknapp</string>
     <string name="settings_description_turbo_button">Håll in den och tryck på en knapp för att slå på eller av turbo för den knappen</string>
     <string name="settings_title_start_screen">Startskärm</string>
     <string name="settings_title_update_frequency">Sök efter uppdateringar</string>
@@ -335,7 +336,6 @@
     <string name="core_downloading">Laddar ned kärnan %1$s…</string>
     <string name="core_download_failed">Det gick inte att ladda ned kärnan. Kontrollera anslutningen och försök igen.</string>
     <string name="shader_filter_names_scale2x">Finare pixlar (Scale2x)</string>
-    <string name="shader_filter_names_xbr">xBR (Krävande!)</string>
     <string name="setup_data_saver_message">Lemuroid-S laddar ned spelomslag och emulatorkärnor när de behövs. Med databesparing på sker det bara via wifi, så att mobildata inte används. Du kan ändra detta senare i Inställningar.</string>
     <string name="data_saver_turn_on">Slå på</string>
     <string name="data_saver_turn_off">Stäng av</string>
@@ -488,7 +488,7 @@
     <string name="documents_app_data">Appdata</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Detaljerad</string>
-    <string name="framerate_detailed_note">Detaljerad visar även CPU, GPU, RAM, temperaturer och termisk strypning. Alla enheter låter inte appar läsa allt; sådana värden visas som NA.</string>
+    <string name="framerate_detailed_note">Vissa enheter tillåter inte att alla värden läses.</string>
     <string name="performance_speed">Hastighet</string>
     <string name="performance_app">App</string>
     <string name="performance_device">Enhet</string>

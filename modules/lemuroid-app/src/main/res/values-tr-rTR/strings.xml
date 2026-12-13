@@ -35,6 +35,7 @@
     <string name="settings_gamepad_category_enabled">Etkin cihazlar</string>
     <string name="settings_gamepad_category_general">Genel</string>
     <string name="settings_gamepad_title_reset_bindings">Bağlantıları sıfırla</string>
+    <string name="settings_gamepad_reset_bindings_message">Tüm kumanda atamaları varsayılana sıfırlansın mı?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Algılanan ve desteklenen BIOS dosyalarını göster</string>
     <string name="settings_bios_category_detected">Algılanan</string>
@@ -166,9 +167,9 @@ $SYSTEMS.
     <string name="settings_title_fast_forward_speed">Hızlı ileri sarma hızı</string>
     <string name="settings_title_fast_forward_audio">Hızlı ileri sarmada ses</string>
     <string name="settings_title_fast_forward_volume">Hızlı ileri sarma ses düzeyi</string>
-    <string name="settings_title_fast_forward_button">Hızlı ileri düğmesini göster</string>
+    <string name="settings_title_fast_forward_button">Hızlı ileri düğmesi</string>
     <string name="settings_description_fast_forward_button">Ekran kontrollerinde hızlı ileri sarma düğmesi gösterir</string>
-    <string name="settings_title_turbo_button">Turbo düğmesini göster</string>
+    <string name="settings_title_turbo_button">Turbo düğmesi</string>
     <string name="settings_description_turbo_button">Basılı tutup bir düğmeye basarak o düğmenin turbosunu açın veya kapatın</string>
     <string name="settings_title_start_screen">Başlangıç ekranı</string>
     <string name="settings_title_update_frequency">Güncellemeleri denetle</string>
@@ -336,7 +337,6 @@ $SYSTEMS.
     <string name="core_downloading">%1$s çekirdeği indiriliyor…</string>
     <string name="core_download_failed">Çekirdek indirilemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="shader_filter_names_scale2x">Daha ince pikseller (Scale2x)</string>
-    <string name="shader_filter_names_xbr">xBR (Zorlayıcı!)</string>
     <string name="setup_data_saver_message">Lemuroid-S oyun kapaklarını ve emülatör çekirdeklerini gerektiğinde indirir. Veri tasarrufu açıkken bunları yalnızca Wi-Fi ile indirir, böylece mobil veri kullanılmaz. Bunu daha sonra Ayarlar\'dan değiştirebilirsiniz.</string>
     <string name="data_saver_turn_on">Aç</string>
     <string name="data_saver_turn_off">Kapat</string>
@@ -489,11 +489,11 @@ $SYSTEMS.
     <string name="documents_app_data">Uygulama verileri</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Ayrıntılı</string>
-    <string name="framerate_detailed_note">Ayrıntılı mod CPU, GPU, RAM, sıcaklıklar ve termal kısıtlamayı da gösterir. Her cihaz uygulamaların hepsini okumasına izin vermez; bunlar NA olarak görünür.</string>
+    <string name="framerate_detailed_note">Bazı cihazlar tüm değerlerin okunmasına izin vermez.</string>
     <string name="performance_speed">Hız</string>
     <string name="performance_app">Uygulama</string>
     <string name="performance_device">Cihaz</string>
-    <string name="performance_throttling">Termal kısıtlama</string>
+    <string name="performance_throttling">Termal kısma</string>
     <string name="performance_yes">Evet</string>
     <string name="performance_no">Hayır</string>
     <string name="performance_na">NA</string>

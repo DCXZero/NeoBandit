@@ -36,6 +36,7 @@
     <string name="settings_gamepad_category_enabled">Dispositivi abilitati</string>
     <string name="settings_gamepad_category_general">Generale</string>
     <string name="settings_gamepad_title_reset_bindings">Resetta associazioni</string>
+    <string name="settings_gamepad_reset_bindings_message">Ripristinare tutte le assegnazioni dei controller?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Visualizza i file BIOS rilevati e supportati</string>
     <string name="settings_bios_category_detected">Rilevato</string>
@@ -170,9 +171,9 @@
     <string name="settings_title_fast_forward_speed">Velocità dell\'avanti veloce</string>
     <string name="settings_title_fast_forward_audio">Audio durante l\'avanti veloce</string>
     <string name="settings_title_fast_forward_volume">Volume nell\'avanti veloce</string>
-    <string name="settings_title_fast_forward_button">Mostra pulsante avanti veloce</string>
+    <string name="settings_title_fast_forward_button">Pulsante avanti veloce</string>
     <string name="settings_description_fast_forward_button">Mostra un pulsante di avanti veloce nei controlli su schermo</string>
-    <string name="settings_title_turbo_button">Mostra pulsante turbo</string>
+    <string name="settings_title_turbo_button">Pulsante turbo</string>
     <string name="settings_description_turbo_button">Tienilo premuto e premi un pulsante per attivare o disattivare il turbo per quel pulsante</string>
     <string name="settings_title_start_screen">Schermata iniziale</string>
     <string name="settings_title_update_frequency">Controlla aggiornamenti</string>
@@ -335,7 +336,6 @@
     <string name="core_downloading">Download del core %1$s…</string>
     <string name="core_download_failed">Impossibile scaricare il core. Controlla la connessione e riprova.</string>
     <string name="shader_filter_names_scale2x">Pixel più fini (Scale2x)</string>
-    <string name="shader_filter_names_xbr">xBR (Impegnativo!)</string>
     <string name="setup_data_saver_message">Lemuroid-S scarica le copertine dei giochi e i core degli emulatori quando servono. Con il risparmio dati attivo li scarica solo in Wi-Fi, così non usa i dati mobili. Puoi cambiarlo più tardi nelle Impostazioni.</string>
     <string name="data_saver_turn_on">Attiva</string>
     <string name="data_saver_turn_off">Disattiva</string>
@@ -489,11 +489,11 @@
     <string name="documents_app_data">Dati dell\'app</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Dettagliato</string>
-    <string name="framerate_detailed_note">La modalità dettagliata aggiunge CPU, GPU, RAM, temperature e throttling termico. Non tutti i dispositivi consentono alle app di leggere tutto; questi valori appaiono come NA.</string>
+    <string name="framerate_detailed_note">Alcuni dispositivi non consentono di leggere tutti i valori.</string>
     <string name="performance_speed">Velocità</string>
     <string name="performance_app">App</string>
     <string name="performance_device">Dispositivo</string>
-    <string name="performance_throttling">Throttling termico</string>
+    <string name="performance_throttling">Limitazione termica</string>
     <string name="performance_yes">Sì</string>
     <string name="performance_no">No</string>
     <string name="performance_na">NA</string>

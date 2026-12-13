@@ -81,9 +81,9 @@
     <string name="settings_title_fast_forward_speed">Velocitat d\'avançament ràpid</string>
     <string name="settings_title_fast_forward_audio">So durant l\'avançament ràpid</string>
     <string name="settings_title_fast_forward_volume">Volum en avançament ràpid</string>
-    <string name="settings_title_fast_forward_button">Mostra el botó d\'avançament ràpid</string>
+    <string name="settings_title_fast_forward_button">Botó d\'avançament ràpid</string>
     <string name="settings_description_fast_forward_button">Mostra un botó d\'avançament ràpid als controls de la pantalla</string>
-    <string name="settings_title_turbo_button">Mostra el botó turbo</string>
+    <string name="settings_title_turbo_button">Botó turbo</string>
     <string name="settings_description_turbo_button">Mantén-lo premut i prem un botó per activar o desactivar el turbo d\'aquest botó</string>
     <string name="settings_title_start_screen">Pantalla d\'inici</string>
     <string name="settings_title_update_frequency">Cerca actualitzacions</string>
@@ -228,6 +228,7 @@
     <string name="settings_title_immersive_mode">Mode immersiu</string>
     <string name="settings_description_immersive_mode">Acoloreix dinàmicament el fons del joc amb els colors de la pantalla</string>
     <string name="settings_gamepad_title_reset_bindings">Restableix les assignacions</string>
+    <string name="settings_gamepad_reset_bindings_message">Vols restablir totes les assignacions dels comandaments?</string>
     <string name="settings_description_display_bios_info">Mostra els fitxers BIOS detectats i compatibles</string>
     <string name="settings_description_reset_settings">Restableix la configuració de fàbrica de Lemuroid</string>
     <string name="settings_title_low_latency_audio">Prefereix àudio de baixa latència</string>
@@ -314,7 +315,6 @@
     <string name="core_downloading">S\'està baixant el nucli %1$s…</string>
     <string name="core_download_failed">No s\'ha pogut baixar el nucli. Comprova la connexió i torna-ho a provar.</string>
     <string name="shader_filter_names_scale2x">Píxels més fins (Scale2x)</string>
-    <string name="shader_filter_names_xbr">xBR (Exigent!)</string>
     <string name="shader_filter_names_crt">CRT (Línies d\'escaneig)</string>
     <string name="shader_filter_names_lcd">LCD (Graella de píxels)</string>
     <string name="setup_data_saver_message">Lemuroid-S baixa les portades dels jocs i els nuclis dels emuladors quan calen. Amb l\'estalvi de dades activat, només els baixa amb Wi-Fi, per no fer servir dades mòbils. Ho pots canviar més endavant a Configuració.</string>
@@ -470,7 +470,7 @@
     <string name="documents_app_data">Dades de l\'app</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Detallat</string>
-    <string name="framerate_detailed_note">El mode detallat afegeix CPU, GPU, RAM, temperatures i limitació tèrmica. No tots els dispositius permeten llegir-ho tot; el que no es pot llegir es mostra com a NA.</string>
+    <string name="framerate_detailed_note">Alguns dispositius no permeten llegir tots els valors.</string>
     <string name="performance_speed">Velocitat</string>
     <string name="performance_app">App</string>
     <string name="performance_device">Dispositiu</string>

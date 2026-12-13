@@ -6,9 +6,9 @@
     <string name="settings_title_fast_forward_speed">Spoed van vinnig vorentoe</string>
     <string name="settings_title_fast_forward_audio">Klank tydens vinnig vorentoe</string>
     <string name="settings_title_fast_forward_volume">Volume tydens vinnig vorentoe</string>
-    <string name="settings_title_fast_forward_button">Wys snelvorentoe-knoppie</string>
+    <string name="settings_title_fast_forward_button">Snelvorentoe-knoppie</string>
     <string name="settings_description_fast_forward_button">Wys \'n vinnig-vorentoe-knoppie in die skermkontroles</string>
-    <string name="settings_title_turbo_button">Wys turbo-knoppie</string>
+    <string name="settings_title_turbo_button">Turbo-knoppie</string>
     <string name="settings_description_turbo_button">Hou dit in en druk \'n knoppie om turbo vir daardie knoppie aan of af te skakel</string>
     <string name="settings_title_start_screen">Beginskerm</string>
     <string name="settings_title_update_frequency">Kyk vir opdaterings</string>
@@ -180,6 +180,7 @@
     <string name="settings_gamepad_category_enabled">Geaktiveerde toestelle</string>
     <string name="settings_gamepad_category_general">Algemeen</string>
     <string name="settings_gamepad_title_reset_bindings">Stel knoppietoewysings terug</string>
+    <string name="settings_gamepad_reset_bindings_message">Stel alle beheerderbindings terug na verstek?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Wys gevonde en ondersteunde BIOS-lêers</string>
     <string name="settings_bios_category_detected">Gevind</string>
@@ -314,7 +315,6 @@
     <string name="core_downloading">Laai die %1$s-kern af…</string>
     <string name="core_download_failed">Kon nie die kern aflaai nie. Gaan jou verbinding na en probeer weer.</string>
     <string name="shader_filter_names_scale2x">Fyner pieksels (Scale2x)</string>
-    <string name="shader_filter_names_xbr">xBR (Veeleisend!)</string>
     <string name="shader_filter_names_crt">CRT (Skandeerlyne)</string>
     <string name="shader_filter_names_lcd">LCD (Pieksel-rooster)</string>
     <string name="setup_data_saver_message">Lemuroid-S laai speletjie-omslae en emulatorkerne af wanneer hulle nodig is. Met databespaarder aan laai dit hulle net oor Wi-Fi af, sodat jou mobiele data nie gebruik word nie. Jy kan dit later in Instellings verander.</string>
@@ -469,11 +469,11 @@
     <string name="documents_app_data">Programdata</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Gedetailleerd</string>
-    <string name="framerate_detailed_note">Gedetailleerd wys ook SVE, GVE, RAM, temperature en termiese beperking. Nie elke toestel laat programme toe om alles te lees nie; dié wys NA.</string>
+    <string name="framerate_detailed_note">Sommige toestelle laat nie toe dat alle waardes gelees word nie.</string>
     <string name="performance_speed">Spoed</string>
     <string name="performance_app">App</string>
     <string name="performance_device">Toestel</string>
-    <string name="performance_throttling">Termiese beperking</string>
+    <string name="performance_throttling">Termiese smoring</string>
     <string name="performance_yes">Ja</string>
     <string name="performance_no">Nee</string>
     <string name="performance_na">NA</string>

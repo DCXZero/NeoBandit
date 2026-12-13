@@ -35,6 +35,7 @@
     <string name="settings_gamepad_category_enabled">Aktywne urządzenia</string>
     <string name="settings_gamepad_category_general">Ogólne</string>
     <string name="settings_gamepad_title_reset_bindings">Zresetuj powiązania klawiszy</string>
+    <string name="settings_gamepad_reset_bindings_message">Przywrócić domyślne przypisania wszystkich kontrolerów?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Wyświetl wykryte i obsługiwane pliki BIOS</string>
     <string name="settings_bios_category_detected">Wykryte</string>
@@ -165,9 +166,9 @@
     <string name="settings_title_fast_forward_speed">Szybkość przewijania</string>
     <string name="settings_title_fast_forward_audio">Dźwięk podczas przewijania</string>
     <string name="settings_title_fast_forward_volume">Głośność podczas przewijania</string>
-    <string name="settings_title_fast_forward_button">Pokaż przycisk przewijania</string>
+    <string name="settings_title_fast_forward_button">Przycisk przewijania</string>
     <string name="settings_description_fast_forward_button">Pokazuje przycisk przewijania w sterowaniu ekranowym</string>
-    <string name="settings_title_turbo_button">Pokaż przycisk turbo</string>
+    <string name="settings_title_turbo_button">Przycisk turbo</string>
     <string name="settings_description_turbo_button">Przytrzymaj go i naciśnij przycisk, aby włączyć lub wyłączyć dla niego turbo</string>
     <string name="settings_title_start_screen">Ekran startowy</string>
     <string name="settings_title_update_frequency">Sprawdzaj aktualizacje</string>
@@ -335,7 +336,6 @@
     <string name="core_downloading">Pobieranie rdzenia %1$s…</string>
     <string name="core_download_failed">Nie udało się pobrać rdzenia. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="shader_filter_names_scale2x">Drobniejsze piksele (Scale2x)</string>
-    <string name="shader_filter_names_xbr">xBR (Wymagający!)</string>
     <string name="setup_data_saver_message">Lemuroid-S pobiera okładki gier i rdzenie emulatorów, gdy są potrzebne. Przy włączonym oszczędzaniu danych pobiera je tylko przez Wi-Fi, aby nie zużywać danych komórkowych. Możesz to zmienić później w Ustawieniach.</string>
     <string name="data_saver_turn_on">Włącz</string>
     <string name="data_saver_turn_off">Wyłącz</string>
@@ -490,7 +490,7 @@
     <string name="documents_app_data">Dane aplikacji</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Szczegółowy</string>
-    <string name="framerate_detailed_note">Tryb szczegółowy dodaje CPU, GPU, RAM, temperatury i dławienie termiczne. Nie każde urządzenie pozwala aplikacjom odczytać wszystko; takie wartości są pokazywane jako NA.</string>
+    <string name="framerate_detailed_note">Niektóre urządzenia nie pozwalają odczytać wszystkich wartości.</string>
     <string name="performance_speed">Prędkość</string>
     <string name="performance_app">Aplikacja</string>
     <string name="performance_device">Urządzenie</string>

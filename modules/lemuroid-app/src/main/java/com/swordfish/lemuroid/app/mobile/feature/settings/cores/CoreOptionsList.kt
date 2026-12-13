@@ -360,7 +360,7 @@ private fun DSUsernameRow(resetAll: Int) {
 }
 
 @Composable
-private fun ResetDialog(
+internal fun ResetDialog(
     message: String,
     onDismiss: () -> Unit,
     onConfirm: () -> Unit,

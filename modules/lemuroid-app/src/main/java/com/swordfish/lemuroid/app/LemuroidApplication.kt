@@ -7,6 +7,7 @@ import androidx.work.ListenableWorker
 import coil.ImageLoader
 import coil.ImageLoaderFactory
 import com.google.android.material.color.DynamicColors
+import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.shared.covers.CoverUtils
 import com.swordfish.lemuroid.app.shared.startup.GameProcessInitializer
 import com.swordfish.lemuroid.app.shared.startup.MainProcessInitializer
@@ -48,7 +49,10 @@ class LemuroidApplication :
 
         AppInitializer.getInstance(this).initializeComponent(initializeComponent)
 
-        if (isMainProcess()) removeHiddenSystemsGames()
+        if (isMainProcess()) {
+            removeHiddenSystemsGames()
+            GlobalScope.safeLaunch(Dispatchers.IO) { SettingsManager.migrateRemovedFilters(this@LemuroidApplication) }
+        }
         // Lemuroid-S: the main process runs the file manager entry and clears its own folder cache.
         if (!isMainProcess()) LemuroidDocumentsProvider.watchFolderChanges(this)
 

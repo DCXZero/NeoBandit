@@ -27,6 +27,7 @@
     <string name="settings_gamepad_category_enabled">Eszközök engedélyezése</string>
     <string name="settings_gamepad_category_general">Általános</string>
     <string name="settings_gamepad_title_reset_bindings">Alaphelyzetbe állítás</string>
+    <string name="settings_gamepad_reset_bindings_message">Visszaállítod az összes kontroller-kiosztást alapértelmezettre?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="haptic_feedback_mode_names_none">Semmi</string>
     <string name="haptic_feedback_mode_names_press">Nyomd</string>
@@ -36,9 +37,9 @@
     <string name="settings_title_fast_forward_speed">Gyorsítás sebessége</string>
     <string name="settings_title_fast_forward_audio">Hang gyorsításkor</string>
     <string name="settings_title_fast_forward_volume">Hangerő gyorsításkor</string>
-    <string name="settings_title_fast_forward_button">Gyorsítás gomb megjelenítése</string>
+    <string name="settings_title_fast_forward_button">Gyorsítás gomb</string>
     <string name="settings_description_fast_forward_button">Gyorsítás gombot jelenít meg a képernyős vezérlőn</string>
-    <string name="settings_title_turbo_button">Turbó gomb megjelenítése</string>
+    <string name="settings_title_turbo_button">Turbó gomb</string>
     <string name="settings_description_turbo_button">Tartsd lenyomva, és nyomj meg egy gombot a turbó be- vagy kikapcsolásához azon a gombon</string>
     <string name="settings_title_start_screen">Kezdőképernyő</string>
     <string name="settings_title_update_frequency">Frissítések keresése</string>
@@ -314,7 +315,6 @@
     <string name="core_downloading">A(z) %1$s mag letöltése…</string>
     <string name="core_download_failed">Nem sikerült letölteni a magot. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
     <string name="shader_filter_names_scale2x">Finomabb pixelek (Scale2x)</string>
-    <string name="shader_filter_names_xbr">xBR (Erőforrásigényes!)</string>
     <string name="shader_filter_names_crt">CRT (Pásztázó sorok)</string>
     <string name="shader_filter_names_lcd">LCD (Pixelrács)</string>
     <string name="setup_data_saver_message">A Lemuroid-S akkor tölti le a játékborítókat és emulátormagokat, amikor szükség van rájuk. Bekapcsolt adatforgalom-csökkentővel csak Wi-Fin tölti le őket, így nem fogy a mobiladat. Később a Beállításokban módosíthatod.</string>
@@ -469,11 +469,11 @@
     <string name="documents_app_data">Alkalmazásadatok</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Részletes</string>
-    <string name="framerate_detailed_note">A részletes mód CPU-, GPU-, RAM-használatot, hőmérsékletet és hőfojtást is mutat. Nem minden eszköz engedi ezeket kiolvasni; ilyenkor NA látszik.</string>
+    <string name="framerate_detailed_note">Egyes eszközök nem engedik az összes érték kiolvasását.</string>
     <string name="performance_speed">Sebesség</string>
     <string name="performance_app">Alkalmazás</string>
     <string name="performance_device">Eszköz</string>
-    <string name="performance_throttling">Hőfojtás</string>
+    <string name="performance_throttling">Hőmérsékleti korlátozás</string>
     <string name="performance_yes">Igen</string>
     <string name="performance_no">Nem</string>
     <string name="performance_na">NA</string>

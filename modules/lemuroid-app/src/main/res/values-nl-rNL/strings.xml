@@ -35,6 +35,7 @@
     <string name="settings_gamepad_category_enabled">Ingeschakelde apparaten</string>
     <string name="settings_gamepad_category_general">Algemeen</string>
     <string name="settings_gamepad_title_reset_bindings">Toetsencombinaties herstellen</string>
+    <string name="settings_gamepad_reset_bindings_message">Alle controllertoewijzingen terugzetten naar standaard?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Gedetecteerde en ondersteunde BIOS-bestanden</string>
     <string name="settings_bios_category_detected">Gedetecteerd</string>
@@ -167,9 +168,9 @@
     <string name="settings_title_fast_forward_speed">Snelheid vooruitspoelen</string>
     <string name="settings_title_fast_forward_audio">Geluid tijdens vooruitspoelen</string>
     <string name="settings_title_fast_forward_volume">Volume tijdens vooruitspoelen</string>
-    <string name="settings_title_fast_forward_button">Snel vooruit-knop tonen</string>
+    <string name="settings_title_fast_forward_button">Snel vooruit-knop</string>
     <string name="settings_description_fast_forward_button">Toont een vooruitspoelknop in de schermbediening</string>
-    <string name="settings_title_turbo_button">Turboknop tonen</string>
+    <string name="settings_title_turbo_button">Turboknop</string>
     <string name="settings_description_turbo_button">Houd hem ingedrukt en druk op een knop om turbo voor die knop aan of uit te zetten</string>
     <string name="settings_title_start_screen">Startscherm</string>
     <string name="settings_title_update_frequency">Controleren op updates</string>
@@ -335,7 +336,6 @@
     <string name="core_downloading">Core %1$s downloaden…</string>
     <string name="core_download_failed">Kan de core niet downloaden. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="shader_filter_names_scale2x">Fijnere pixels (Scale2x)</string>
-    <string name="shader_filter_names_xbr">xBR (Zwaar!)</string>
     <string name="setup_data_saver_message">Lemuroid-S downloadt gamecovers en emulatorcores wanneer ze nodig zijn. Met databesparing aan gebeurt dat alleen via wifi, zodat je geen mobiele data gebruikt. Je kunt dit later wijzigen in Instellingen.</string>
     <string name="data_saver_turn_on">Aanzetten</string>
     <string name="data_saver_turn_off">Uitzetten</string>
@@ -488,7 +488,7 @@
     <string name="documents_app_data">App-gegevens</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Gedetailleerd</string>
-    <string name="framerate_detailed_note">Gedetailleerd toont ook CPU, GPU, RAM, temperaturen en thermische beperking. Niet elk apparaat laat apps alles uitlezen; zulke waarden tonen NA.</string>
+    <string name="framerate_detailed_note">Sommige apparaten staan niet toe dat alle waarden worden gelezen.</string>
     <string name="performance_speed">Snelheid</string>
     <string name="performance_app">App</string>
     <string name="performance_device">Apparaat</string>

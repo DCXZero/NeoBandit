@@ -27,6 +27,7 @@
     <string name="settings_gamepad_category_enabled">מכשירים מופעלים</string>
     <string name="settings_gamepad_category_general">כללי</string>
     <string name="settings_gamepad_title_reset_bindings">אפס את התאמת המקשים בבקר המשחק</string>
+    <string name="settings_gamepad_reset_bindings_message">לאפס את כל מיפויי הבקרים לברירת המחדל?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">הצג קבצי BIOS שזוהו ונמצאו מתאימים</string>
     <string name="settings_bios_category_detected">זוהה</string>
@@ -112,9 +113,9 @@
     <string name="settings_title_fast_forward_speed">מהירות הרצה מהירה</string>
     <string name="settings_title_fast_forward_audio">שמע בזמן הרצה מהירה</string>
     <string name="settings_title_fast_forward_volume">עוצמת שמע בהרצה מהירה</string>
-    <string name="settings_title_fast_forward_button">הצג כפתור הרצה מהירה</string>
+    <string name="settings_title_fast_forward_button">כפתור הרצה מהירה</string>
     <string name="settings_description_fast_forward_button">מציג כפתור הרצה מהירה בפקדים שעל המסך</string>
-    <string name="settings_title_turbo_button">הצג כפתור טורבו</string>
+    <string name="settings_title_turbo_button">כפתור טורבו</string>
     <string name="settings_description_turbo_button">יש להחזיק אותו וללחוץ על כפתור כדי להפעיל או לכבות טורבו עבור אותו כפתור</string>
     <string name="settings_title_start_screen">מסך פתיחה</string>
     <string name="settings_title_update_frequency">בדיקת עדכונים</string>
@@ -325,7 +326,6 @@
     <string name="core_downloading">מוריד את הליבה %1$s…</string>
     <string name="core_download_failed">לא ניתן היה להוריד את הליבה. בדקו את החיבור ונסו שוב.</string>
     <string name="shader_filter_names_scale2x">פיקסלים עדינים יותר (Scale2x)</string>
-    <string name="shader_filter_names_xbr">xBR (תובעני!)</string>
     <string name="shader_filter_names_crt">CRT (קווי סריקה)</string>
     <string name="shader_filter_names_lcd">LCD (רשת פיקסלים)</string>
     <string name="setup_data_saver_message">Lemuroid-S מוריד עטיפות משחקים וליבות אמולטור כשהן נחוצות. כשחיסכון בנתונים מופעל, ההורדה מתבצעת רק ב-Wi-Fi כדי לא להשתמש בחבילת הגלישה. אפשר לשנות זאת מאוחר יותר בהגדרות.</string>
@@ -481,11 +481,11 @@
     <string name="documents_app_data">נתוני האפליקציה</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">מפורט</string>
-    <string name="framerate_detailed_note">המצב המפורט מוסיף מעבד, מעבד גרפי, זיכרון, טמפרטורות והאטה תרמית. לא כל מכשיר מאפשר לאפליקציות לקרוא את כולם; ערכים כאלה מוצגים כ-NA.</string>
+    <string name="framerate_detailed_note">חלק מהמכשירים לא מאפשרים לקרוא את כל הערכים.</string>
     <string name="performance_speed">מהירות</string>
     <string name="performance_app">אפליקציה</string>
     <string name="performance_device">מכשיר</string>
-    <string name="performance_throttling">האטה תרמית</string>
+    <string name="performance_throttling">הגבלה תרמית</string>
     <string name="performance_yes">כן</string>
     <string name="performance_no">לא</string>
     <string name="performance_na">NA</string>

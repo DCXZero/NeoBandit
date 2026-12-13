@@ -149,10 +149,10 @@ fun GameMenuVideoFilterScreen(
                         modifier = Modifier.padding(start = 16.dp),
                     )
                 }
-                // Lemuroid-S: HD mode's quality (the same setting as in Settings), under HD mode while
-                // it's the filter.
-                if (value == SettingsManager.HD_FILTER && value == current) {
-                    HdQualityRow(preferences, onFilterSelected)
+                // Lemuroid-S: HD mode's quality (the same setting as in Settings), always under HD mode;
+                // greyed out while another filter is chosen.
+                if (value == SettingsManager.HD_FILTER) {
+                    HdQualityRow(preferences, enabled = value == current, onChanged = onFilterSelected)
                 }
             }
         }
@@ -162,6 +162,7 @@ fun GameMenuVideoFilterScreen(
 @Composable
 private fun HdQualityRow(
     preferences: SharedPreferences,
+    enabled: Boolean,
     onChanged: () -> Unit,
 ) {
     val key = stringResource(R.string.pref_key_hd_mode_quality)
@@ -180,13 +181,13 @@ private fun HdQualityRow(
             Text(
                 text = stringResource(R.string.settings_title_hd_quality),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (enabled) 1f else DISABLED_ALPHA),
                 modifier = Modifier.weight(1f),
             )
             Text(
                 text = names[quality],
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary,
+                color = MaterialTheme.colorScheme.primary.copy(alpha = if (enabled) 1f else DISABLED_ALPHA),
             )
         }
         SlimSlider(
@@ -202,10 +203,12 @@ private fun HdQualityRow(
             },
             valueRange = 0f..names.lastIndex.toFloat(),
             steps = names.size - 2,
-            enabled = true,
+            enabled = enabled,
         )
     }
 }
+
+private const val DISABLED_ALPHA = 0.38f
 
 private const val LAST_SUFFIX = "_last"
 

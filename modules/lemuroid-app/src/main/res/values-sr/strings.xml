@@ -35,6 +35,7 @@
     <string name="settings_gamepad_category_enabled">Омогућени уређаји</string>
     <string name="settings_gamepad_category_general">Опште</string>
     <string name="settings_gamepad_title_reset_bindings">Ресетуј контроле</string>
+    <string name="settings_gamepad_reset_bindings_message">Вратити сва додељивања контролера на подразумевано?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Прикажи детектоване и подржане BIOS датотеке</string>
     <string name="settings_bios_category_detected">Детектовано</string>
@@ -165,9 +166,9 @@
     <string name="settings_title_fast_forward_speed">Брзина убрзавања</string>
     <string name="settings_title_fast_forward_audio">Звук током убрзавања</string>
     <string name="settings_title_fast_forward_volume">Јачина звука током убрзавања</string>
-    <string name="settings_title_fast_forward_button">Прикажи дугме за премотавање</string>
+    <string name="settings_title_fast_forward_button">Дугме за премотавање</string>
     <string name="settings_description_fast_forward_button">Приказује дугме за убрзавање у контролама на екрану</string>
-    <string name="settings_title_turbo_button">Прикажи турбо дугме</string>
+    <string name="settings_title_turbo_button">Турбо дугме</string>
     <string name="settings_description_turbo_button">Држите га и притисните дугме да бисте укључили или искључили турбо за то дугме</string>
     <string name="settings_title_start_screen">Почетни екран</string>
     <string name="settings_title_update_frequency">Провера ажурирања</string>
@@ -335,7 +336,6 @@
     <string name="core_downloading">Преузима се језгро %1$s…</string>
     <string name="core_download_failed">Језгро није могло да се преузме. Провери везу и покушај поново.</string>
     <string name="shader_filter_names_scale2x">Финији пиксели (Scale2x)</string>
-    <string name="shader_filter_names_xbr">xBR (Захтевно!)</string>
     <string name="setup_data_saver_message">Lemuroid-S преузима омоте игара и језгра емулатора када затребају. Са укљученом уштедом података преузима их само преко Wi-Fi мреже, да се не би трошили мобилни подаци. Ово можеш касније да промениш у Подешавањима.</string>
     <string name="data_saver_turn_on">Укључи</string>
     <string name="data_saver_turn_off">Искључи</string>
@@ -489,11 +489,11 @@
     <string name="documents_app_data">Подаци апликације</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Детаљно</string>
-    <string name="framerate_detailed_note">Детаљни режим додаје CPU, GPU, RAM, температуре и термално ограничавање. Не дозвољава сваки уређај апликацијама да све прочитају; те вредности се приказују као NA.</string>
+    <string name="framerate_detailed_note">Неки уређаји не дозвољавају читање свих вредности.</string>
     <string name="performance_speed">Брзина</string>
     <string name="performance_app">Апликација</string>
     <string name="performance_device">Уређај</string>
-    <string name="performance_throttling">Термално ограничавање</string>
+    <string name="performance_throttling">Термално ограничење</string>
     <string name="performance_yes">Да</string>
     <string name="performance_no">Не</string>
     <string name="performance_na">NA</string>

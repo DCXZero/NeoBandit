@@ -10,6 +10,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.BatterySaver
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Code
@@ -153,6 +154,30 @@ fun GameMenuHomeScreen(
             onClick = { navController.navigateToRoute(GameMenuRoute.VIDEO_FILTER) },
         )
 
+        // Lemuroid-S: Volume opens a dialog with the volume (the same setting as in Settings) and Mute.
+        var showVolumeDialog by remember { mutableStateOf(false) }
+        var audioEnabled by remember { mutableStateOf(gameMenuRequest.audioEnabled) }
+        LemuroidSettingsMenuLink(
+            title = { Text(text = stringResource(id = R.string.settings_title_volume)) },
+            icon = {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                    contentDescription = stringResource(id = R.string.settings_title_volume),
+                )
+            },
+            onClick = { showVolumeDialog = true },
+        )
+        if (showVolumeDialog) {
+            VolumeDialog(
+                muted = !audioEnabled,
+                onDismiss = { showVolumeDialog = false },
+                onDone = { muted ->
+                    audioEnabled = !muted
+                    onSetting { putExtra(GameMenuContract.RESULT_ENABLE_AUDIO, !muted) }
+                },
+            )
+        }
+
         // Lemuroid-S: TVs don't rotate and have no touch controls or tilt sensor.
         val isTV = rememberIsTV()
         if (!isTV) OrientationItem(onSetting)
@@ -190,30 +215,6 @@ fun GameMenuHomeScreen(
                 onSetting { putExtra(GameMenuContract.RESULT_HALF_FRAME_RATE_CHANGED, true) }
             },
         )
-
-        // Lemuroid-S: Volume opens a dialog with the volume (the same setting as in Settings) and Mute.
-        var showVolumeDialog by remember { mutableStateOf(false) }
-        var audioEnabled by remember { mutableStateOf(gameMenuRequest.audioEnabled) }
-        LemuroidSettingsMenuLink(
-            title = { Text(text = stringResource(id = R.string.settings_title_volume)) },
-            icon = {
-                Icon(
-                    painterResource(R.drawable.ic_menu_mute),
-                    contentDescription = stringResource(id = R.string.settings_title_volume),
-                )
-            },
-            onClick = { showVolumeDialog = true },
-        )
-        if (showVolumeDialog) {
-            VolumeDialog(
-                muted = !audioEnabled,
-                onDismiss = { showVolumeDialog = false },
-                onDone = { muted ->
-                    audioEnabled = !muted
-                    onSetting { putExtra(GameMenuContract.RESULT_ENABLE_AUDIO, !muted) }
-                },
-            )
-        }
 
         // Lemuroid-S: controls: fast-forward (on/off, its on-screen button on phones, speed), then on
         // phones the turbo button for this console, editing the touch controls and tilt.

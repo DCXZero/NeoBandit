@@ -33,6 +33,7 @@
     <string name="settings_gamepad_category_enabled">啟用的設備</string>
     <string name="settings_gamepad_category_general">一般設定</string>
     <string name="settings_gamepad_title_reset_bindings">重新綁定</string>
+    <string name="settings_gamepad_reset_bindings_message">將所有控制器按鍵對應恢復為預設？</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">顯示偵測到能支援的 BIOS 檔</string>
     <string name="settings_bios_category_detected">已偵測到</string>
@@ -150,9 +151,9 @@
     <string name="settings_title_fast_forward_speed">快轉速度</string>
     <string name="settings_title_fast_forward_audio">快轉時的聲音</string>
     <string name="settings_title_fast_forward_volume">快轉音量</string>
-    <string name="settings_title_fast_forward_button">顯示快轉按鍵</string>
+    <string name="settings_title_fast_forward_button">快轉按鍵</string>
     <string name="settings_description_fast_forward_button">在螢幕按鍵中顯示快轉按鈕</string>
-    <string name="settings_title_turbo_button">顯示連發按鍵</string>
+    <string name="settings_title_turbo_button">連發按鍵</string>
     <string name="settings_description_turbo_button">按住它再按某個按鈕，即可開啟或關閉該按鈕的連發</string>
     <string name="settings_title_start_screen">啟動畫面</string>
     <string name="settings_title_update_frequency">檢查更新</string>
@@ -332,7 +333,6 @@
     <string name="core_downloading">正在下載 %1$s 核心…</string>
     <string name="core_download_failed">無法下載核心。請檢查網路連線後再試一次。</string>
     <string name="shader_filter_names_scale2x">更細緻的像素（Scale2x）</string>
-    <string name="shader_filter_names_xbr">xBR（高負載！）</string>
     <string name="setup_data_saver_message">Lemuroid-S 會在需要時下載遊戲封面和模擬器核心。開啟數據節省後，僅在 Wi-Fi 下下載，不會使用行動數據。你可以稍後在設定中變更。</string>
     <string name="data_saver_turn_on">開啟</string>
     <string name="data_saver_turn_off">關閉</string>
@@ -484,11 +484,11 @@
     <string name="documents_app_data">應用程式資料</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">詳細</string>
-    <string name="framerate_detailed_note">詳細模式還會顯示 CPU、GPU、記憶體、溫度與溫控降頻。並非所有裝置都允許應用程式讀取全部數值；無法讀取的會顯示為 NA。</string>
+    <string name="framerate_detailed_note">部分裝置不允許讀取所有數值。</string>
     <string name="performance_speed">速度</string>
     <string name="performance_app">應用程式</string>
     <string name="performance_device">裝置</string>
-    <string name="performance_throttling">溫控降頻</string>
+    <string name="performance_throttling">過熱降頻</string>
     <string name="performance_yes">是</string>
     <string name="performance_no">否</string>
     <string name="performance_na">NA</string>

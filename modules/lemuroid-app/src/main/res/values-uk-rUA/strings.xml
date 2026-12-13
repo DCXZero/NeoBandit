@@ -35,6 +35,7 @@
     <string name="settings_gamepad_category_enabled">Активні пристрої</string>
     <string name="settings_gamepad_category_general">Загальні</string>
     <string name="settings_gamepad_title_reset_bindings">Скинути прив\'язки клавіш</string>
+    <string name="settings_gamepad_reset_bindings_message">Скинути призначення кнопок усіх контролерів?</string>
     <string name="settings_title_display_bios_info">БІОС</string>
     <string name="settings_description_display_bios_info">Відображати знайдені та підтримувані файли BIOS</string>
     <string name="settings_bios_category_detected">Знайдено</string>
@@ -165,9 +166,9 @@
     <string name="settings_title_fast_forward_speed">Швидкість прискорення</string>
     <string name="settings_title_fast_forward_audio">Звук під час прискорення</string>
     <string name="settings_title_fast_forward_volume">Гучність під час прискорення</string>
-    <string name="settings_title_fast_forward_button">Показувати кнопку перемотування</string>
+    <string name="settings_title_fast_forward_button">Кнопка перемотування</string>
     <string name="settings_description_fast_forward_button">Показувати кнопку прискорення на екранному керуванні</string>
-    <string name="settings_title_turbo_button">Показувати кнопку турбо</string>
+    <string name="settings_title_turbo_button">Кнопка турбо</string>
     <string name="settings_description_turbo_button">Утримуйте її й натисніть кнопку, щоб увімкнути або вимкнути для неї турбо</string>
     <string name="settings_title_start_screen">Початковий екран</string>
     <string name="settings_title_update_frequency">Перевіряти оновлення</string>
@@ -334,7 +335,6 @@
     <string name="core_downloading">Завантаження ядра %1$s…</string>
     <string name="core_download_failed">Не вдалося завантажити ядро. Перевірте з\'єднання та спробуйте ще раз.</string>
     <string name="shader_filter_names_scale2x">Тонші пікселі (Scale2x)</string>
-    <string name="shader_filter_names_xbr">xBR (Вимогливий!)</string>
     <string name="setup_data_saver_message">Lemuroid-S завантажує обкладинки ігор і ядра емуляторів, коли вони потрібні. Коли заощадження трафіку ввімкнено, завантаження відбувається лише через Wi-Fi, щоб не витрачати мобільний трафік. Це можна змінити пізніше в налаштуваннях.</string>
     <string name="data_saver_turn_on">Увімкнути</string>
     <string name="data_saver_turn_off">Вимкнути</string>
@@ -489,11 +489,11 @@
     <string name="documents_app_data">Дані застосунку</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Детально</string>
-    <string name="framerate_detailed_note">Детальний режим додає ЦП, ГП, ОЗП, температури й тротлінг. Не кожен пристрій дозволяє застосункам читати все; такі значення показано як NA.</string>
+    <string name="framerate_detailed_note">Деякі пристрої не дозволяють прочитати всі значення.</string>
     <string name="performance_speed">Швидкість</string>
     <string name="performance_app">Застосунок</string>
     <string name="performance_device">Пристрій</string>
-    <string name="performance_throttling">Тротлінг</string>
+    <string name="performance_throttling">Тепловий тротлінг</string>
     <string name="performance_yes">Так</string>
     <string name="performance_no">Ні</string>
     <string name="performance_na">NA</string>

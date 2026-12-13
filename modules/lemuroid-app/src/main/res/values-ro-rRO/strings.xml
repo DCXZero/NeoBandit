@@ -35,6 +35,7 @@
     <string name="settings_gamepad_category_enabled">Dispozitive activate</string>
     <string name="settings_gamepad_category_general">Setări generale</string>
     <string name="settings_gamepad_title_reset_bindings">Resetare legături</string>
+    <string name="settings_gamepad_reset_bindings_message">Resetezi toate asocierile controlerelor la valorile implicite?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Afișează fișierele BIOS detectate și suportate</string>
     <string name="settings_bios_category_detected">Detectat</string>
@@ -153,9 +154,9 @@
     <string name="settings_title_fast_forward_speed">Viteza derulării rapide</string>
     <string name="settings_title_fast_forward_audio">Sunet în timpul derulării rapide</string>
     <string name="settings_title_fast_forward_volume">Volum la derulare rapidă</string>
-    <string name="settings_title_fast_forward_button">Afișează butonul de derulare rapidă</string>
+    <string name="settings_title_fast_forward_button">Buton de derulare rapidă</string>
     <string name="settings_description_fast_forward_button">Afișează un buton de derulare rapidă în comenzile de pe ecran</string>
-    <string name="settings_title_turbo_button">Afișează butonul turbo</string>
+    <string name="settings_title_turbo_button">Buton turbo</string>
     <string name="settings_description_turbo_button">Ține-l apăsat și apasă un buton pentru a activa sau dezactiva turbo pentru acel buton</string>
     <string name="settings_title_start_screen">Ecran de pornire</string>
     <string name="settings_title_update_frequency">Caută actualizări</string>
@@ -323,7 +324,6 @@
     <string name="core_downloading">Se descarcă nucleul %1$s…</string>
     <string name="core_download_failed">Nucleul nu a putut fi descărcat. Verifică conexiunea și încearcă din nou.</string>
     <string name="shader_filter_names_scale2x">Pixeli mai fini (Scale2x)</string>
-    <string name="shader_filter_names_xbr">xBR (Solicitant!)</string>
     <string name="setup_data_saver_message">Lemuroid-S descarcă copertele jocurilor și nucleele emulatoarelor când sunt necesare. Cu economizorul de date activat, le descarcă doar prin Wi-Fi, ca să nu folosească datele mobile. Poți schimba asta mai târziu din Setări.</string>
     <string name="data_saver_turn_on">Activează</string>
     <string name="data_saver_turn_off">Dezactivează</string>
@@ -477,7 +477,7 @@
     <string name="documents_app_data">Date aplicație</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Detaliat</string>
-    <string name="framerate_detailed_note">Modul detaliat adaugă CPU, GPU, RAM, temperaturi și limitare termică. Nu toate dispozitivele permit aplicațiilor să le citească pe toate; acestea apar ca NA.</string>
+    <string name="framerate_detailed_note">Unele dispozitive nu permit citirea tuturor valorilor.</string>
     <string name="performance_speed">Viteză</string>
     <string name="performance_app">Aplicație</string>
     <string name="performance_device">Dispozitiv</string>

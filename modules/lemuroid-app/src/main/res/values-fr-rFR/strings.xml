@@ -35,6 +35,7 @@
     <string name="settings_gamepad_category_enabled">Périphériques activés</string>
     <string name="settings_gamepad_category_general">Général</string>
     <string name="settings_gamepad_title_reset_bindings">Remettre par défaut</string>
+    <string name="settings_gamepad_reset_bindings_message">Réinitialiser toutes les assignations des manettes ?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Affichage des fichiers BIOS détectés et pris en charge</string>
     <string name="settings_bios_category_detected">Détecté</string>
@@ -165,9 +166,9 @@
     <string name="settings_title_fast_forward_speed">Vitesse d’avance rapide</string>
     <string name="settings_title_fast_forward_audio">Son pendant l’avance rapide</string>
     <string name="settings_title_fast_forward_volume">Volume en avance rapide</string>
-    <string name="settings_title_fast_forward_button">Afficher le bouton d\'avance rapide</string>
+    <string name="settings_title_fast_forward_button">Bouton d\'avance rapide</string>
     <string name="settings_description_fast_forward_button">Affiche un bouton d’avance rapide dans les commandes à l’écran</string>
-    <string name="settings_title_turbo_button">Afficher le bouton turbo</string>
+    <string name="settings_title_turbo_button">Bouton turbo</string>
     <string name="settings_description_turbo_button">Maintenez-le et appuyez sur un bouton pour activer ou désactiver le turbo de ce bouton</string>
     <string name="settings_title_start_screen">Écran de démarrage</string>
     <string name="settings_title_update_frequency">Rechercher des mises à jour</string>
@@ -335,7 +336,6 @@
     <string name="core_downloading">Téléchargement du cœur %1$s…</string>
     <string name="core_download_failed">Impossible de télécharger le cœur. Vérifiez votre connexion et réessayez.</string>
     <string name="shader_filter_names_scale2x">Pixels affinés (Scale2x)</string>
-    <string name="shader_filter_names_xbr">xBR (Exigeant!)</string>
     <string name="setup_data_saver_message">Lemuroid-S télécharge les jaquettes des jeux et les cœurs d\'émulation quand ils sont nécessaires. Avec l\'économiseur de données, il ne les télécharge qu\'en Wi-Fi, pour ne pas utiliser vos données mobiles. Vous pourrez le modifier plus tard dans les Paramètres.</string>
     <string name="data_saver_turn_on">Activer</string>
     <string name="data_saver_turn_off">Désactiver</string>
@@ -489,7 +489,7 @@
     <string name="documents_app_data">Données de l\'app</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Détaillé</string>
-    <string name="framerate_detailed_note">Le mode détaillé ajoute CPU, GPU, RAM, températures et bridage thermique. Tous les appareils ne permettent pas aux applis de tout lire ; ces valeurs s\'affichent NA.</string>
+    <string name="framerate_detailed_note">Certains appareils ne permettent pas de lire toutes les valeurs.</string>
     <string name="performance_speed">Vitesse</string>
     <string name="performance_app">Appli</string>
     <string name="performance_device">Appareil</string>

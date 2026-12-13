@@ -35,6 +35,7 @@
     <string name="settings_gamepad_category_enabled">Aktivierte Geräte</string>
     <string name="settings_gamepad_category_general">Allgemein</string>
     <string name="settings_gamepad_title_reset_bindings">Zuordnungen zurücksetzen</string>
+    <string name="settings_gamepad_reset_bindings_message">Alle Controller-Belegungen auf Standard zurücksetzen?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Zeige erkannte und unterstützte BIOS-Dateien</string>
     <string name="settings_bios_category_detected">Detected</string>
@@ -165,9 +166,9 @@
     <string name="settings_title_fast_forward_speed">Vorspul-Geschwindigkeit</string>
     <string name="settings_title_fast_forward_audio">Ton beim Vorspulen</string>
     <string name="settings_title_fast_forward_volume">Lautstärke beim Vorspulen</string>
-    <string name="settings_title_fast_forward_button">Vorspul-Taste anzeigen</string>
+    <string name="settings_title_fast_forward_button">Vorspul-Taste</string>
     <string name="settings_description_fast_forward_button">Zeigt eine Vorspul-Taste in der Bildschirmsteuerung</string>
-    <string name="settings_title_turbo_button">Turbo-Taste anzeigen</string>
+    <string name="settings_title_turbo_button">Turbo-Taste</string>
     <string name="settings_description_turbo_button">Gedrückt halten und eine Taste drücken, um Turbo für diese Taste ein- oder auszuschalten</string>
     <string name="settings_title_start_screen">Startbildschirm</string>
     <string name="settings_title_update_frequency">Nach Updates suchen</string>
@@ -335,7 +336,6 @@
     <string name="core_downloading">Core %1$s wird heruntergeladen…</string>
     <string name="core_download_failed">Der Core konnte nicht heruntergeladen werden. Prüfe deine Verbindung und versuche es erneut.</string>
     <string name="shader_filter_names_scale2x">Feinere Pixel (Scale2x)</string>
-    <string name="shader_filter_names_xbr">xBR (Anspruchsvoll!)</string>
     <string name="setup_data_saver_message">Lemuroid-S lädt Spielcover und Emulator-Cores herunter, wenn sie gebraucht werden. Mit dem Datensparmodus geschieht das nur über WLAN, damit keine mobilen Daten verbraucht werden. Du kannst das später in den Einstellungen ändern.</string>
     <string name="data_saver_turn_on">Einschalten</string>
     <string name="data_saver_turn_off">Ausschalten</string>
@@ -488,11 +488,11 @@
     <string name="documents_app_data">App-Daten</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Detailliert</string>
-    <string name="framerate_detailed_note">Detailliert zeigt zusätzlich CPU, GPU, RAM, Temperaturen und Drosselung. Nicht jedes Gerät lässt Apps alles auslesen; solche Werte erscheinen als NA.</string>
+    <string name="framerate_detailed_note">Manche Geräte erlauben nicht, alle Werte auszulesen.</string>
     <string name="performance_speed">Tempo</string>
     <string name="performance_app">App</string>
     <string name="performance_device">Gerät</string>
-    <string name="performance_throttling">Drosselung</string>
+    <string name="performance_throttling">Thermische Drosselung</string>
     <string name="performance_yes">Ja</string>
     <string name="performance_no">Nein</string>
     <string name="performance_na">NA</string>

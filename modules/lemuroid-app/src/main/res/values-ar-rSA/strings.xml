@@ -35,6 +35,7 @@
     <string name="settings_gamepad_category_enabled">الأجهزة المفعلة</string>
     <string name="settings_gamepad_category_general">عام</string>
     <string name="settings_gamepad_title_reset_bindings">إعادة ضبط الارتباطات</string>
+    <string name="settings_gamepad_reset_bindings_message">هل تريد إعادة تعيين جميع ربط أزرار وحدات التحكم إلى الافتراضي؟</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">عرض ملفات BIOS المكتشفة والمدعومة</string>
     <string name="settings_bios_category_detected">تم الكشف</string>
@@ -164,9 +165,9 @@
     <string name="settings_title_fast_forward_speed">سرعة التقديم السريع</string>
     <string name="settings_title_fast_forward_audio">الصوت أثناء التقديم السريع</string>
     <string name="settings_title_fast_forward_volume">مستوى الصوت أثناء التقديم السريع</string>
-    <string name="settings_title_fast_forward_button">إظهار زر التسريع</string>
+    <string name="settings_title_fast_forward_button">زر التسريع</string>
     <string name="settings_description_fast_forward_button">يعرض زر التقديم السريع في عناصر التحكم على الشاشة</string>
-    <string name="settings_title_turbo_button">إظهار زر التوربو</string>
+    <string name="settings_title_turbo_button">زر التوربو</string>
     <string name="settings_description_turbo_button">اضغط عليه مطولًا ثم اضغط زرًا لتشغيل التوربو لذلك الزر أو إيقافه</string>
     <string name="settings_title_start_screen">شاشة البدء</string>
     <string name="settings_title_update_frequency">البحث عن تحديثات</string>
@@ -334,7 +335,6 @@
     <string name="core_downloading">جارٍ تنزيل نواة %1$s…</string>
     <string name="core_download_failed">تعذّر تنزيل النواة. تحقّق من الاتصال وحاول مرة أخرى.</string>
     <string name="shader_filter_names_scale2x">بكسلات أدق (Scale2x)</string>
-    <string name="shader_filter_names_xbr">xBR (متطلب!)</string>
     <string name="setup_data_saver_message">يقوم Lemuroid-S بتنزيل أغلفة الألعاب ونوى المحاكيات عند الحاجة إليها. عند تشغيل توفير البيانات، يتم تنزيلها عبر Wi-Fi فقط حتى لا تُستخدم بيانات الجوال. يمكنك تغيير ذلك لاحقًا من الإعدادات.</string>
     <string name="data_saver_turn_on">تشغيل</string>
     <string name="data_saver_turn_off">إيقاف</string>
@@ -491,11 +491,11 @@
     <string name="documents_app_data">بيانات التطبيق</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">مفصّل</string>
-    <string name="framerate_detailed_note">يضيف الوضع المفصّل المعالج ومعالج الرسوميات والذاكرة ودرجات الحرارة والاختناق الحراري. لا تسمح كل الأجهزة للتطبيقات بقراءتها كلها؛ وتظهر هذه كـ NA.</string>
+    <string name="framerate_detailed_note">بعض الأجهزة لا تسمح بقراءة جميع القيم.</string>
     <string name="performance_speed">السرعة</string>
     <string name="performance_app">التطبيق</string>
     <string name="performance_device">الجهاز</string>
-    <string name="performance_throttling">اختناق حراري</string>
+    <string name="performance_throttling">الخنق الحراري</string>
     <string name="performance_yes">نعم</string>
     <string name="performance_no">لا</string>
     <string name="performance_na">NA</string>
