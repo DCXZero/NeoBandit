@@ -22,7 +22,6 @@
     <string name="game_page_search_suggestion">Spellen zoeken</string>
     <string name="settings_category_general">Algemeen</string>
     <string name="settings_category_input">Besturing</string>
-    <string name="settings_category_touch_controls">Aanraakbediening</string>
     <string name="settings_category_misc">Overig</string>
     <string name="settings_title_enable_autosave">Status automatisch opslaan</string>
     <string name="settings_description_enable_autosave">Sla voortgang op bij het afsluiten via het spelmenu</string>
@@ -316,7 +315,6 @@
     <string name="view_layout_large_tiles">Grote tegels</string>
     <string name="view_layout_small_tiles">Kleine tegels</string>
     <string name="view_layout_list">Lijst</string>
-    <string name="settings_category_emulation">Emulatie</string>
     <string name="downloads_title">Bronnen downloaden</string>
     <string name="downloads_description">Download nu emulatorcores, covers en cheats voor je spellen</string>
     <string name="downloads_message">Lemuroid-S downloadt emulatorcores, covers en cheats wanneer ze nodig zijn. Je kunt ze nu downloaden, via wifi zodat er geen mobiele data wordt gebruikt.</string>
@@ -359,7 +357,6 @@
     <string name="setup_theme_message">Kies een donker of licht uiterlijk, of volg de instelling van je telefoon. Je kunt dit later wijzigen in Instellingen.</string>
     <string name="update_mobile_data_message">Mobiele data is in gebruik en Databesparing staat aan. Wil je de update via mobiele data downloaden?</string>
     <string name="update_download_anyway">Downloaden</string>
-    <string name="settings_category_downloads">Downloads</string>
     <string name="video_filter_only_for_system">Alleen voor %1$s</string>
     <string name="settings_category_sound">Geluid</string>
     <string name="settings_title_volume">Volume</string>
@@ -505,8 +502,12 @@
     <string name="performance_yes">Ja</string>
     <string name="performance_no">Nee</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Aanraakknoppen</string>
+    <string name="touch_buttons_title">FF- en turboknoppen</string>
     <string name="touch_buttons_description">Snel vooruit- en turboknoppen, voor alle systemen of per systeem</string>
     <string name="touch_buttons_all_systems">Alle systemen</string>
     <string name="touch_buttons_per_system">Per systeem</string>
+    <string name="settings_category_appearance">Weergave</string>
+    <string name="settings_category_video_and_sound">Beeld en geluid</string>
+    <string name="settings_category_controls">Besturing</string>
+    <string name="settings_category_more">Meer</string>
 </resources>

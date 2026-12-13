@@ -22,7 +22,6 @@
     <string name="game_page_search_suggestion">Αναζήτηση παιχνιδιών</string>
     <string name="settings_category_general">Γενικά</string>
     <string name="settings_category_input">Είσοδος</string>
-    <string name="settings_category_touch_controls">Χειριστήρια αφής</string>
     <string name="settings_category_misc">Διάφορα</string>
     <string name="settings_title_enable_autosave">Κατάσταση Αυτόματης Αποθήκευσης</string>
     <string name="settings_description_enable_autosave">Αποθήκευση κατάστασης κατά την έξοδο από το μενού παιχνιδιού</string>
@@ -316,7 +315,6 @@
     <string name="view_layout_large_tiles">Μεγάλα πλακίδια</string>
     <string name="view_layout_small_tiles">Μικρά πλακίδια</string>
     <string name="view_layout_list">Λίστα</string>
-    <string name="settings_category_emulation">Εξομοίωση</string>
     <string name="downloads_title">Λήψη πόρων</string>
     <string name="downloads_description">Λήψη τώρα πυρήνων εξομοίωσης, εξωφύλλων και κωδικών για τα παιχνίδια σας</string>
     <string name="downloads_message">Το Lemuroid-S κατεβάζει πυρήνες εξομοίωσης, εξώφυλλα και κωδικούς όταν χρειάζονται. Μπορείτε να τα κατεβάσετε τώρα, μέσω Wi-Fi ώστε να μη χρησιμοποιούνται δεδομένα κινητής.</string>
@@ -359,7 +357,6 @@
     <string name="setup_theme_message">Επιλέξτε σκούρα ή ανοιχτή εμφάνιση ή ακολουθήστε τη ρύθμιση του τηλεφώνου. Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις.</string>
     <string name="update_mobile_data_message">Χρησιμοποιούνται δεδομένα κινητής και η Εξοικονόμηση δεδομένων είναι ενεργή. Θέλετε να κατεβάσετε την ενημέρωση με δεδομένα κινητής;</string>
     <string name="update_download_anyway">Λήψη</string>
-    <string name="settings_category_downloads">Λήψεις</string>
     <string name="video_filter_only_for_system">Μόνο για %1$s</string>
     <string name="settings_category_sound">Ήχος</string>
     <string name="settings_title_volume">Ένταση</string>
@@ -505,8 +502,12 @@
     <string name="performance_yes">Ναι</string>
     <string name="performance_no">Όχι</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Κουμπιά αφής</string>
+    <string name="touch_buttons_title">Κουμπιά FF και turbo</string>
     <string name="touch_buttons_description">Κουμπιά γρήγορης κίνησης και turbo, για όλα τα συστήματα ή για καθένα</string>
     <string name="touch_buttons_all_systems">Όλα τα συστήματα</string>
     <string name="touch_buttons_per_system">Ανά σύστημα</string>
+    <string name="settings_category_appearance">Εμφάνιση</string>
+    <string name="settings_category_video_and_sound">Βίντεο και ήχος</string>
+    <string name="settings_category_controls">Χειρισμός</string>
+    <string name="settings_category_more">Περισσότερα</string>
 </resources>

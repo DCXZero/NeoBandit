@@ -22,7 +22,6 @@
     <string name="game_page_search_suggestion">게임 검색</string>
     <string name="settings_category_general">일반</string>
     <string name="settings_category_input">입력</string>
-    <string name="settings_category_touch_controls">터치 컨트롤</string>
     <string name="settings_category_misc">기타</string>
     <string name="settings_title_enable_autosave">상태 자동 저장</string>
     <string name="settings_description_enable_autosave">게임 메뉴를 통해 종료 시 상태저장 생성</string>
@@ -316,7 +315,6 @@
     <string name="view_layout_large_tiles">큰 타일</string>
     <string name="view_layout_small_tiles">작은 타일</string>
     <string name="view_layout_list">목록</string>
-    <string name="settings_category_emulation">에뮬레이션</string>
     <string name="downloads_title">리소스 다운로드</string>
     <string name="downloads_description">게임용 에뮬레이터 코어, 커버, 치트를 지금 다운로드</string>
     <string name="downloads_message">Lemuroid-S는 에뮬레이터 코어, 커버, 치트를 필요할 때 다운로드합니다. 지금 다운로드할 수도 있으며, 모바일 데이터를 쓰지 않도록 Wi-Fi로 받습니다.</string>
@@ -359,7 +357,6 @@
     <string name="setup_theme_message">어두운 화면이나 밝은 화면을 선택하거나 휴대전화 설정을 따릅니다. 나중에 설정에서 바꿀 수 있습니다.</string>
     <string name="update_mobile_data_message">모바일 데이터를 사용 중이며 데이터 절약 모드가 켜져 있습니다. 모바일 데이터로 업데이트를 다운로드할까요?</string>
     <string name="update_download_anyway">다운로드</string>
-    <string name="settings_category_downloads">다운로드</string>
     <string name="video_filter_only_for_system">%1$s 전용</string>
     <string name="settings_category_sound">사운드</string>
     <string name="settings_title_volume">볼륨</string>
@@ -504,8 +501,12 @@
     <string name="performance_yes">예</string>
     <string name="performance_no">아니요</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">터치 버튼</string>
+    <string name="touch_buttons_title">FF·터보 버튼</string>
     <string name="touch_buttons_description">빨리 감기·터보 버튼(모든 시스템 또는 시스템별)</string>
     <string name="touch_buttons_all_systems">모든 시스템</string>
     <string name="touch_buttons_per_system">시스템별</string>
+    <string name="settings_category_appearance">모양</string>
+    <string name="settings_category_video_and_sound">비디오 및 사운드</string>
+    <string name="settings_category_controls">조작</string>
+    <string name="settings_category_more">더보기</string>
 </resources>

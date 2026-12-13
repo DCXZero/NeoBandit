@@ -22,7 +22,6 @@
     <string name="game_page_search_suggestion">Cerca giochi</string>
     <string name="settings_category_general">Generale</string>
     <string name="settings_category_input">Input</string>
-    <string name="settings_category_touch_controls">Controlli touch</string>
     <string name="settings_category_misc">Altro</string>
     <string name="settings_title_enable_autosave">Salvataggio automatico stato</string>
     <string name="settings_description_enable_autosave">Salva stato all\'uscita dal menu della partita</string>
@@ -316,7 +315,6 @@
     <string name="view_layout_large_tiles">Riquadri grandi</string>
     <string name="view_layout_small_tiles">Riquadri piccoli</string>
     <string name="view_layout_list">Elenco</string>
-    <string name="settings_category_emulation">Emulazione</string>
     <string name="downloads_title">Scarica risorse</string>
     <string name="downloads_description">Scarica ora i core di emulazione, le copertine e i trucchi dei tuoi giochi</string>
     <string name="downloads_message">Lemuroid-S scarica i core di emulazione, le copertine e i trucchi quando servono. Puoi scaricarli ora, tramite Wi-Fi per non usare i dati mobili.</string>
@@ -359,7 +357,6 @@
     <string name="setup_theme_message">Scegli un aspetto scuro o chiaro, oppure segui l\'impostazione del telefono. Puoi cambiarlo più tardi nelle Impostazioni.</string>
     <string name="update_mobile_data_message">Stai usando i dati mobili e il Risparmio dati è attivo. Vuoi scaricare l\'aggiornamento con i dati mobili?</string>
     <string name="update_download_anyway">Scarica</string>
-    <string name="settings_category_downloads">Download</string>
     <string name="video_filter_only_for_system">Solo per %1$s</string>
     <string name="settings_category_sound">Audio</string>
     <string name="settings_title_volume">Volume</string>
@@ -506,8 +503,12 @@
     <string name="performance_yes">Sì</string>
     <string name="performance_no">No</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Pulsanti touch</string>
+    <string name="touch_buttons_title">Pulsanti FF e turbo</string>
     <string name="touch_buttons_description">Pulsanti avanti veloce e turbo, per tutti i sistemi o per ciascuno</string>
     <string name="touch_buttons_all_systems">Tutti i sistemi</string>
     <string name="touch_buttons_per_system">Per sistema</string>
+    <string name="settings_category_appearance">Aspetto</string>
+    <string name="settings_category_video_and_sound">Video e audio</string>
+    <string name="settings_category_controls">Controlli</string>
+    <string name="settings_category_more">Altro</string>
 </resources>

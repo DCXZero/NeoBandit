@@ -81,6 +81,12 @@ enum class MainRoute(
         parent = SETTINGS,
         showBottomNavigation = false,
     ),
+    SETTINGS_FAST_FORWARD(
+        route = "settings/fastforward",
+        titleId = R.string.settings_category_fast_forward,
+        parent = SETTINGS,
+        showBottomNavigation = false,
+    ),
     SETTINGS_TOUCH_BUTTONS(
         route = "settings/touchbuttons",
         titleId = R.string.touch_buttons_title,

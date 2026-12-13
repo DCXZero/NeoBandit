@@ -68,7 +68,6 @@ fun SettingsScreen(
     viewModel: SettingsViewModel,
     navController: NavController,
 ) {
-    val context = LocalContext.current
     val state =
         viewModel.uiState
             .collectAsState(SettingsViewModel.State())
@@ -84,38 +83,31 @@ fun SettingsScreen(
             .collectAsState(false)
             .value
 
+    // Lemuroid-S: Library, Appearance, Video and Sound, Saves, Controls, More.
     LemuroidSettingsPage(modifier = modifier) {
-        RomsSettings(
+        LibrarySettings(
             state = state,
             indexingInProgress = indexingInProgress,
             scanInProgress = scanInProgress,
-        )
-        InterfaceSettings(navController)
-        ArtworkSettings(navController = navController)
-        DisplaySettings(navController)
-        SoundSettings()
-        InputSettings(navController = navController)
-        // Lemuroid-S: TVs have no touch controls.
-        if (!rememberIsTV()) TouchControlsSettings(navController)
-        FastForwardSettings()
-        SavesSettings(isSaveSyncSupported = state.isSaveSyncSupported, navController = navController)
-        DownloadsSettings(navController)
-        EmulationSettings(
-            indexingInProgress = indexingInProgress,
             navController = navController,
         )
-        MiscSettings(navController = navController)
+        AppearanceSettings(navController)
+        VideoAndSoundSettings(navController)
+        SavesSettings(isSaveSyncSupported = state.isSaveSyncSupported, navController = navController)
+        ControlsSettings(navController)
+        MoreSettings(indexingInProgress = indexingInProgress, navController = navController)
     }
 }
 
-/** Lemuroid-S: the emulator cores: their settings and BIOS files. */
+/** Lemuroid-S: the emulator cores (BIOS files, their settings), advanced settings, app updates, About. */
 @Composable
-private fun EmulationSettings(
+private fun MoreSettings(
     indexingInProgress: Boolean,
     navController: NavController,
 ) {
+    val context = LocalContext.current
     LemuroidCardSettingsGroup(
-        title = { Text(text = stringResource(id = R.string.settings_category_emulation)) },
+        title = { Text(text = stringResource(id = R.string.settings_category_more)) },
     ) {
         LemuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.settings_title_display_bios_info)) },
@@ -130,26 +122,12 @@ private fun EmulationSettings(
             subtitle = { Text(text = stringResource(id = R.string.settings_description_core_settings)) },
             onClick = { navController.navigateToRoute(MainRoute.SETTINGS_CORES) },
         )
-    }
-}
-
-/** Lemuroid-S: downloading cores and covers, Data saver and app updates. */
-@Composable
-private fun DownloadsSettings(navController: NavController) {
-    LemuroidCardSettingsGroup(
-        title = { Text(text = stringResource(id = R.string.settings_category_downloads)) },
-    ) {
-        DownloadsSetting(navController)
-        val context = LocalContext.current
-        LemuroidSettingsSwitch(
-            state = booleanPreferenceState(DownloadSettings.PREF_WIFI_ONLY, DownloadSettings.DEFAULT_WIFI_ONLY),
-            title = { Text(text = stringResource(id = R.string.settings_title_downloads_wifi_only)) },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_downloads_wifi_only)) },
-            onCheckedChange = {
-                // A core download waiting for Wi-Fi is scheduled again with the new choice.
-                LibraryIndexScheduler.cancelCoreUpdate(context.applicationContext)
-                LibraryIndexScheduler.scheduleCoreUpdate(context.applicationContext)
+        LemuroidSettingsMenuLink(
+            title = { Text(text = stringResource(id = R.string.settings_title_advanced_settings)) },
+            subtitle = {
+                Text(text = stringResource(id = R.string.settings_description_advanced_settings))
             },
+            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_ADVANCED) },
         )
         // Lemuroid-S: GitHub version only (Google Play updates the app itself).
         val updater = remember { AppUpdater(context.applicationContext) }
@@ -170,21 +148,6 @@ private fun DownloadsSettings(navController: NavController) {
                 items = stringListResource(R.array.pref_key_update_frequency_display_names),
             )
         }
-    }
-}
-
-@Composable
-private fun MiscSettings(navController: NavController) {
-    LemuroidCardSettingsGroup(
-        title = { Text(text = stringResource(id = R.string.settings_category_misc)) },
-    ) {
-        LemuroidSettingsMenuLink(
-            title = { Text(text = stringResource(id = R.string.settings_title_advanced_settings)) },
-            subtitle = {
-                Text(text = stringResource(id = R.string.settings_description_advanced_settings))
-            },
-            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_ADVANCED) },
-        )
         LemuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.settings_title_about)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_about)) },
@@ -193,52 +156,79 @@ private fun MiscSettings(navController: NavController) {
     }
 }
 
+/**
+ * Lemuroid-S: controllers, rumble and fast-forward (its own page), then on phones the touch controls: the
+ * fast-forward and turbo buttons (their own page), touch vibration and tilt.
+ */
 @Composable
-private fun FastForwardSettings() {
-    val audioModeValues = stringListResource(R.array.pref_key_fast_forward_audio_values)
-    val audioMode =
-        indexPreferenceState(
-            R.string.pref_key_fast_forward_audio,
-            SettingsManager.DEFAULT_FAST_FORWARD_AUDIO,
-            audioModeValues,
-        )
-    val volume =
-        intPreferenceState(
-            key = stringResource(id = R.string.pref_key_fast_forward_volume),
-            default = SettingsManager.DEFAULT_FAST_FORWARD_VOLUME_STEPS,
-        )
-    val isLowerVolumeMode = audioModeValues.getOrNull(audioMode.value) == SettingsManager.FAST_FORWARD_AUDIO_LOWER
-
+private fun ControlsSettings(navController: NavController) {
     LemuroidCardSettingsGroup(
-        title = { Text(text = stringResource(id = R.string.settings_category_fast_forward)) },
+        title = { Text(text = stringResource(id = R.string.settings_category_controls)) },
     ) {
+        LemuroidSettingsMenuLink(
+            title = { Text(text = stringResource(id = R.string.settings_title_gamepad_settings)) },
+            subtitle = {
+                Text(text = stringResource(id = R.string.settings_description_gamepad_settings))
+            },
+            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_INPUT_DEVICES) },
+        )
+        // Controllers that can rumble vibrate; with no controller connected, the phone does.
+        LemuroidSettingsSwitch(
+            state = booleanPreferenceState(R.string.pref_key_enable_rumble, false),
+            title = { Text(text = stringResource(id = R.string.settings_title_enable_rumble)) },
+            subtitle = { Text(text = stringResource(id = R.string.settings_description_enable_rumble)) },
+        )
+        val speedNames = stringListResource(R.array.pref_key_fast_forward_speed_display_names)
+        val speed =
+            indexPreferenceState(
+                R.string.pref_key_fast_forward_speed,
+                SettingsManager.DEFAULT_FAST_FORWARD_SPEED,
+                stringListResource(R.array.pref_key_fast_forward_speed_values),
+            )
+        val audioNames = stringListResource(R.array.pref_key_fast_forward_audio_display_names)
+        val audio =
+            indexPreferenceState(
+                R.string.pref_key_fast_forward_audio,
+                SettingsManager.DEFAULT_FAST_FORWARD_AUDIO,
+                stringListResource(R.array.pref_key_fast_forward_audio_values),
+            )
+        LemuroidSettingsMenuLink(
+            title = { Text(text = stringResource(id = R.string.settings_category_fast_forward)) },
+            subtitle = {
+                Text(text = "${speedNames.getOrElse(speed.value) { "" }} · ${audioNames.getOrElse(audio.value) { "" }}")
+            },
+            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_FAST_FORWARD) },
+        )
+        // TVs have no touch controls.
+        if (rememberIsTV()) return@LemuroidCardSettingsGroup
+        LemuroidSettingsMenuLink(
+            title = { Text(text = stringResource(id = R.string.touch_buttons_title)) },
+            subtitle = { Text(text = stringResource(id = R.string.touch_buttons_description)) },
+            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_TOUCH_BUTTONS) },
+        )
         LemuroidSettingsList(
             state =
                 indexPreferenceState(
-                    R.string.pref_key_fast_forward_speed,
-                    SettingsManager.DEFAULT_FAST_FORWARD_SPEED,
-                    stringListResource(R.array.pref_key_fast_forward_speed_values),
+                    R.string.pref_key_haptic_feedback_mode,
+                    "press",
+                    stringListResource(R.array.pref_key_haptic_feedback_mode_values),
                 ),
-            title = { Text(text = stringResource(id = R.string.settings_title_fast_forward_speed)) },
-            items = stringListResource(R.array.pref_key_fast_forward_speed_display_names),
+            title = {
+                Text(text = stringResource(id = R.string.settings_title_enable_touch_feedback))
+            },
+            items = stringListResource(R.array.pref_key_haptic_feedback_mode_display_names),
         )
-        LemuroidSettingsList(
-            state = audioMode,
-            title = { Text(text = stringResource(id = R.string.settings_title_fast_forward_audio)) },
-            items = stringListResource(R.array.pref_key_fast_forward_audio_display_names),
+        LemuroidSettingsSlider(
+            state =
+                intPreferenceState(
+                    key = stringResource(id = R.string.pref_key_tilt_sensitivity_index),
+                    default = 6,
+                ),
+            steps = 9,
+            valueRange = 0f..10f,
+            enabled = true,
+            title = { Text(text = stringResource(R.string.settings_title_tilt_sensitivity)) },
         )
-        if (isLowerVolumeMode) {
-            LemuroidSettingsSlider(
-                enabled = true,
-                state = volume,
-                steps = 9,
-                valueRange = 0f..10f,
-                title = { Text(text = stringResource(R.string.settings_title_fast_forward_volume)) },
-                subtitle = {
-                    Text(text = stringResource(R.string.settings_description_fast_forward_volume, volume.value * 10))
-                },
-            )
-        }
     }
 }
 
@@ -294,21 +284,6 @@ private fun SavesSettings(
 }
 
 @Composable
-private fun ArtworkSettings(navController: NavController) {
-    LemuroidCardSettingsGroup(
-        title = { Text(text = stringResource(id = R.string.settings_category_artwork)) },
-    ) {
-        ArtworkTypeSetting()
-        LemuroidSettingsMenuLink(
-            title = { Text(text = stringResource(id = R.string.settings_title_artwork_per_system)) },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_artwork_per_system)) },
-            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_ARTWORK) },
-        )
-        ImportRetroArchCoversSetting()
-    }
-}
-
-@Composable
 internal fun ArtworkTypeSetting() {
     LemuroidSettingsList(
         state =
@@ -322,98 +297,19 @@ internal fun ArtworkTypeSetting() {
     )
 }
 
+/** Lemuroid-S: how the app looks and opens, and the games' artwork. */
 @Composable
-private fun InputSettings(navController: NavController) {
-    // Lemuroid-S: physical controllers and rumble.
+private fun AppearanceSettings(navController: NavController) {
     LemuroidCardSettingsGroup(
-        title = { Text(text = stringResource(id = R.string.settings_category_input)) },
+        title = { Text(text = stringResource(id = R.string.settings_category_appearance)) },
     ) {
-        LemuroidSettingsMenuLink(
-            title = { Text(text = stringResource(id = R.string.settings_title_gamepad_settings)) },
-            subtitle = {
-                Text(text = stringResource(id = R.string.settings_description_gamepad_settings))
-            },
-            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_INPUT_DEVICES) },
-        )
-        // Lemuroid-S: moved here from Advanced settings. Controllers with rumble vibrate, else the phone.
-        LemuroidSettingsSwitch(
-            state = booleanPreferenceState(R.string.pref_key_enable_rumble, false),
-            title = { Text(text = stringResource(id = R.string.settings_title_enable_rumble)) },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_enable_rumble)) },
-        )
-    }
-}
-
-/** Lemuroid-S: phones' on-screen controls: touch feedback, tilt, and the fast-forward and turbo buttons. */
-@Composable
-private fun TouchControlsSettings(navController: NavController) {
-    LemuroidCardSettingsGroup(
-        title = { Text(text = stringResource(id = R.string.settings_category_touch_controls)) },
-    ) {
-        LemuroidSettingsList(
-            state =
-                indexPreferenceState(
-                    R.string.pref_key_haptic_feedback_mode,
-                    "press",
-                    stringListResource(R.array.pref_key_haptic_feedback_mode_values),
-                ),
-            title = {
-                Text(text = stringResource(id = R.string.settings_title_enable_touch_feedback))
-            },
-            items = stringListResource(R.array.pref_key_haptic_feedback_mode_display_names),
-        )
-        LemuroidSettingsSlider(
-            state =
-                intPreferenceState(
-                    key = stringResource(id = R.string.pref_key_tilt_sensitivity_index),
-                    default = 6,
-                ),
-            steps = 9,
-            valueRange = 0f..10f,
-            enabled = true,
-            title = { Text(text = stringResource(R.string.settings_title_tilt_sensitivity)) },
-        )
-        // Lemuroid-S: the fast-forward and turbo buttons, for all consoles and per console, on one page.
-        LemuroidSettingsMenuLink(
-            title = { Text(text = stringResource(id = R.string.touch_buttons_title)) },
-            subtitle = { Text(text = stringResource(id = R.string.touch_buttons_description)) },
-            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_TOUCH_BUTTONS) },
-        )
-    }
-}
-
-/** Lemuroid-S: the games' volume (the in-game menu's Volume changes the same setting). */
-@Composable
-private fun SoundSettings() {
-    LemuroidCardSettingsGroup(
-        title = { Text(text = stringResource(id = R.string.settings_category_sound)) },
-    ) {
-        val volume =
-            intPreferenceState(
-                key = stringResource(id = R.string.pref_key_game_volume),
-                default = SettingsManager.DEFAULT_GAME_VOLUME_STEPS,
-            )
-        LemuroidSettingsSlider(
-            enabled = true,
-            state = volume,
-            steps = 9,
-            valueRange = 0f..10f,
-            title = { Text(text = stringResource(R.string.settings_title_volume)) },
-            subtitle = {
-                Text(text = stringResource(R.string.settings_description_fast_forward_volume, volume.value * 10))
-            },
-        )
-    }
-}
-
-/** Lemuroid-S: how the app itself looks and opens. */
-@Composable
-private fun InterfaceSettings(navController: NavController) {
-    LemuroidCardSettingsGroup(
-        title = { Text(text = stringResource(id = R.string.settings_category_interface)) },
-    ) {
-        // Lemuroid-S: the TV interface has no portrait mode.
+        // Lemuroid-S: the TV interface has no portrait mode or system bars to hide.
         val isTV = rememberIsTV()
+        LemuroidSettingsSwitch(
+            state = booleanPreferenceState(R.string.pref_key_open_last_game, false),
+            title = { Text(text = stringResource(id = R.string.settings_title_open_last_game)) },
+            subtitle = { Text(text = stringResource(id = R.string.settings_description_open_last_game)) },
+        )
         LemuroidSettingsList(
             state =
                 indexPreferenceState(
@@ -424,13 +320,20 @@ private fun InterfaceSettings(navController: NavController) {
             title = { Text(text = stringResource(id = R.string.settings_title_start_screen)) },
             items = stringListResource(R.array.pref_key_start_screen_display_names),
         )
-        LemuroidSettingsSwitch(
-            state = booleanPreferenceState(R.string.pref_key_open_last_game, false),
-            title = { Text(text = stringResource(id = R.string.settings_title_open_last_game)) },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_open_last_game)) },
-        )
         ThemeSetting(navController)
+        ArtworkTypeSetting()
+        LemuroidSettingsMenuLink(
+            title = { Text(text = stringResource(id = R.string.settings_title_artwork_per_system)) },
+            subtitle = { Text(text = stringResource(id = R.string.settings_description_artwork_per_system)) },
+            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_ARTWORK) },
+        )
+        ImportRetroArchCoversSetting()
         if (!isTV) {
+            LemuroidSettingsSwitch(
+                state = booleanPreferenceState(R.string.pref_key_enable_immersive_mode, false),
+                title = { Text(text = stringResource(id = R.string.settings_title_immersive_mode)) },
+                subtitle = { Text(text = stringResource(id = R.string.settings_description_immersive_mode)) },
+            )
             LemuroidSettingsSwitch(
                 state = booleanPreferenceState(R.string.pref_key_menus_portrait, true),
                 title = { Text(text = stringResource(id = R.string.settings_title_menus_portrait)) },
@@ -482,11 +385,11 @@ private fun ThemeSetting(navController: NavController) {
     )
 }
 
-/** How games are shown: display filter (HD mode included), position on screen. */
+/** Lemuroid-S: how games look and sound: filter (HD mode included), volume, FPS, orientation, position. */
 @Composable
-private fun DisplaySettings(navController: NavController) {
+private fun VideoAndSoundSettings(navController: NavController) {
     LemuroidCardSettingsGroup(
-        title = { Text(text = stringResource(id = R.string.settings_category_display)) },
+        title = { Text(text = stringResource(id = R.string.settings_category_video_and_sound)) },
     ) {
         val filterNames = stringListResource(R.array.pref_key_shader_filter_display_names)
         val filter =
@@ -501,42 +404,21 @@ private fun DisplaySettings(navController: NavController) {
             subtitle = { Text(text = filterNames.getOrElse(filter.value) { "" }) },
             onClick = { navController.navigateToRoute(MainRoute.SETTINGS_VIDEO_FILTER) },
         )
-        // Lemuroid-S: on a TV the game is centred, filling the screen.
-        if (!rememberIsTV()) {
-            LemuroidSettingsList(
-                state =
-                    indexPreferenceState(
-                        R.string.pref_key_viewport_alignment,
-                        "center",
-                        stringListResource(R.array.pref_key_viewport_alignment_values).toList(),
-                    ),
-                title = { Text(text = stringResource(id = R.string.settings_title_viewport_alignment)) },
-                items = stringListResource(R.array.pref_key_viewport_alignment_display_names),
+        // Lemuroid-S: the games' volume (the in-game menu's Volume changes the same setting).
+        val volume =
+            intPreferenceState(
+                key = stringResource(id = R.string.pref_key_game_volume),
+                default = SettingsManager.DEFAULT_GAME_VOLUME_STEPS,
             )
-        }
-        // Lemuroid-S: a TV doesn't rotate and has no system bars to hide.
-        val isTV = rememberIsTV()
-        if (!isTV) {
-            LemuroidSettingsList(
-                state =
-                    indexPreferenceState(
-                        R.string.pref_key_game_orientation,
-                        OrientationSettings.SYSTEM,
-                        stringListResource(R.array.pref_key_game_orientation_values),
-                    ),
-                title = { Text(text = stringResource(id = R.string.settings_title_game_orientation)) },
-                items = stringListResource(R.array.pref_key_game_orientation_display_names),
-            )
-            LemuroidSettingsSwitch(
-                state = booleanPreferenceState(R.string.pref_key_enable_immersive_mode, false),
-                title = { Text(text = stringResource(id = R.string.settings_title_immersive_mode)) },
-                subtitle = { Text(text = stringResource(id = R.string.settings_description_immersive_mode)) },
-            )
-        }
-        LemuroidSettingsSwitch(
-            state = booleanPreferenceState(R.string.pref_key_half_frame_rate, false),
-            title = { Text(text = stringResource(id = R.string.settings_title_half_frame_rate)) },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_half_frame_rate)) },
+        LemuroidSettingsSlider(
+            enabled = true,
+            state = volume,
+            steps = 9,
+            valueRange = 0f..10f,
+            title = { Text(text = stringResource(R.string.settings_title_volume)) },
+            subtitle = {
+                Text(text = stringResource(R.string.settings_description_fast_forward_volume, volume.value * 10))
+            },
         )
         // Lemuroid-S: Off, FPS or Detailed; the choices come with a note on values devices hide.
         val framerateContext = LocalContext.current
@@ -546,6 +428,33 @@ private fun DisplaySettings(navController: NavController) {
             items = framerateModeNames(),
             dialogHeader = { Text(text = stringResource(R.string.framerate_detailed_note)) },
             onItemSelected = { index, _ -> SettingsManager.setFramerateMode(framerateContext, index) },
+        )
+        LemuroidSettingsSwitch(
+            state = booleanPreferenceState(R.string.pref_key_half_frame_rate, false),
+            title = { Text(text = stringResource(id = R.string.settings_title_half_frame_rate)) },
+            subtitle = { Text(text = stringResource(id = R.string.settings_description_half_frame_rate)) },
+        )
+        // Lemuroid-S: a TV doesn't rotate, and the game is centred filling its screen.
+        if (rememberIsTV()) return@LemuroidCardSettingsGroup
+        LemuroidSettingsList(
+            state =
+                indexPreferenceState(
+                    R.string.pref_key_game_orientation,
+                    OrientationSettings.SYSTEM,
+                    stringListResource(R.array.pref_key_game_orientation_values),
+                ),
+            title = { Text(text = stringResource(id = R.string.settings_title_game_orientation)) },
+            items = stringListResource(R.array.pref_key_game_orientation_display_names),
+        )
+        LemuroidSettingsList(
+            state =
+                indexPreferenceState(
+                    R.string.pref_key_viewport_alignment,
+                    "center",
+                    stringListResource(R.array.pref_key_viewport_alignment_values).toList(),
+                ),
+            title = { Text(text = stringResource(id = R.string.settings_title_viewport_alignment)) },
+            items = stringListResource(R.array.pref_key_viewport_alignment_display_names),
         )
     }
 }
@@ -605,11 +514,13 @@ private fun volumeName(
     return volume?.getDescription(context)?.takeIf { it.isNotBlank() } ?: uuid
 }
 
+/** Lemuroid-S: the games: rescanning, the ROMs folder, downloading cores and covers, Data saver. */
 @Composable
-private fun RomsSettings(
+private fun LibrarySettings(
     state: SettingsViewModel.State,
     indexingInProgress: Boolean,
     scanInProgress: Boolean,
+    navController: NavController,
 ) {
     val context = LocalContext.current
 
@@ -624,7 +535,6 @@ private fun RomsSettings(
         }
 
     LemuroidCardSettingsGroup(title = { Text(text = stringResource(id = R.string.settings_category_library)) }) {
-        RomsFolderSettings(enabled = !indexingInProgress, currentCustomFolderName = currentDirectoryName)
         if (scanInProgress) {
             LemuroidSettingsMenuLink(
                 title = { Text(text = stringResource(id = R.string.stop)) },
@@ -637,6 +547,18 @@ private fun RomsSettings(
                 enabled = !indexingInProgress,
             )
         }
+        RomsFolderSettings(enabled = !indexingInProgress, currentCustomFolderName = currentDirectoryName)
+        DownloadsSetting(navController)
+        LemuroidSettingsSwitch(
+            state = booleanPreferenceState(DownloadSettings.PREF_WIFI_ONLY, DownloadSettings.DEFAULT_WIFI_ONLY),
+            title = { Text(text = stringResource(id = R.string.settings_title_downloads_wifi_only)) },
+            subtitle = { Text(text = stringResource(id = R.string.settings_description_downloads_wifi_only)) },
+            onCheckedChange = {
+                // A core download waiting for Wi-Fi is scheduled again with the new choice.
+                LibraryIndexScheduler.cancelCoreUpdate(context.applicationContext)
+                LibraryIndexScheduler.scheduleCoreUpdate(context.applicationContext)
+            },
+        )
     }
 }
 

@@ -22,7 +22,6 @@
     <string name="game_page_search_suggestion">البحث عن الألعاب</string>
     <string name="settings_category_general">عام</string>
     <string name="settings_category_input">إدخال</string>
-    <string name="settings_category_touch_controls">أزرار اللمس</string>
     <string name="settings_category_misc">متفرقات</string>
     <string name="settings_title_enable_autosave">حفظ تلقائي للحالة</string>
     <string name="settings_description_enable_autosave">حفظ الحالة عند الخروج من قائمة اللعبة</string>
@@ -315,7 +314,6 @@
     <string name="view_layout_large_tiles">مربعات كبيرة</string>
     <string name="view_layout_small_tiles">مربعات صغيرة</string>
     <string name="view_layout_list">قائمة</string>
-    <string name="settings_category_emulation">المحاكاة</string>
     <string name="downloads_title">تنزيل الموارد</string>
     <string name="downloads_description">نزّل الآن أنوية المحاكاة والأغلفة وأكواد الغش لألعابك</string>
     <string name="downloads_message">يُنزّل Lemuroid-S أنوية المحاكاة والأغلفة وأكواد الغش عند الحاجة إليها. يمكنك تنزيلها الآن عبر Wi-Fi حتى لا تُستخدم بيانات الجوال.</string>
@@ -358,7 +356,6 @@
     <string name="setup_theme_message">اختر مظهرًا داكنًا أو فاتحًا، أو اتبع إعداد هاتفك. يمكنك تغيير ذلك لاحقًا من الإعدادات.</string>
     <string name="update_mobile_data_message">بيانات الجوال قيد الاستخدام وموفّر البيانات مفعّل، هل تريد تنزيل التحديث عبر بيانات الجوال؟</string>
     <string name="update_download_anyway">تنزيل</string>
-    <string name="settings_category_downloads">التنزيلات</string>
     <string name="video_filter_only_for_system">لـ %1$s فقط</string>
     <string name="settings_category_sound">الصوت</string>
     <string name="settings_title_volume">مستوى الصوت</string>
@@ -508,8 +505,12 @@
     <string name="performance_yes">نعم</string>
     <string name="performance_no">لا</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">أزرار اللمس</string>
+    <string name="touch_buttons_title">زرّا FF والتوربو</string>
     <string name="touch_buttons_description">زرّا التسريع والتوربو، لكل الأنظمة أو لكل نظام</string>
     <string name="touch_buttons_all_systems">كل الأنظمة</string>
     <string name="touch_buttons_per_system">لكل نظام</string>
+    <string name="settings_category_appearance">المظهر</string>
+    <string name="settings_category_video_and_sound">الفيديو والصوت</string>
+    <string name="settings_category_controls">التحكم</string>
+    <string name="settings_category_more">المزيد</string>
 </resources>

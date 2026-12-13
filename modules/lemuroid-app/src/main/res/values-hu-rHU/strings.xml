@@ -19,7 +19,6 @@
     <string name="show_all">Összes</string>
     <string name="settings_category_general">Általános</string>
     <string name="settings_category_input">Bemenet</string>
-    <string name="settings_category_touch_controls">Érintős vezérlők</string>
     <string name="settings_category_misc">Egyéb</string>
     <string name="settings_title_enable_autosave">Automatikus mentés</string>
     <string name="settings_title_enable_touch_feedback">Érintéskor vibrálás</string>
@@ -295,7 +294,6 @@
     <string name="view_layout_large_tiles">Nagy csempék</string>
     <string name="view_layout_small_tiles">Kis csempék</string>
     <string name="view_layout_list">Lista</string>
-    <string name="settings_category_emulation">Emuláció</string>
     <string name="downloads_title">Erőforrások letöltése</string>
     <string name="downloads_description">Az emulátormagok, borítók és csalások letöltése most a játékaidhoz</string>
     <string name="downloads_message">A Lemuroid-S akkor tölti le az emulátormagokat, borítókat és csalásokat, amikor szükség van rájuk. Most is letöltheted őket, Wi-Fin keresztül, hogy ne fogyjon a mobiladat.</string>
@@ -340,7 +338,6 @@
     <string name="setup_theme_message">Válassz sötét vagy világos megjelenést, vagy kövesd a telefon beállítását. Később a Beállításokban módosíthatod.</string>
     <string name="update_mobile_data_message">Mobiladatot használsz, és az Adatforgalom-csökkentő be van kapcsolva. Letöltöd a frissítést mobiladaton?</string>
     <string name="update_download_anyway">Letöltés</string>
-    <string name="settings_category_downloads">Letöltések</string>
     <string name="video_filter_only_for_system">Csak ehhez: %1$s</string>
     <string name="settings_category_sound">Hang</string>
     <string name="settings_title_volume">Hangerő</string>
@@ -486,8 +483,12 @@
     <string name="performance_yes">Igen</string>
     <string name="performance_no">Nem</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Érintőgombok</string>
+    <string name="touch_buttons_title">FF és turbó gombok</string>
     <string name="touch_buttons_description">Gyorsítás és turbó gomb minden rendszerhez vagy rendszerenként</string>
     <string name="touch_buttons_all_systems">Minden rendszer</string>
     <string name="touch_buttons_per_system">Rendszerenként</string>
+    <string name="settings_category_appearance">Megjelenés</string>
+    <string name="settings_category_video_and_sound">Videó és hang</string>
+    <string name="settings_category_controls">Irányítás</string>
+    <string name="settings_category_more">Továbbiak</string>
 </resources>

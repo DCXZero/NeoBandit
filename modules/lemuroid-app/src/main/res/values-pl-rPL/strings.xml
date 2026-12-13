@@ -22,7 +22,6 @@
     <string name="game_page_search_suggestion">Szukaj gry</string>
     <string name="settings_category_general">Ogólne</string>
     <string name="settings_category_input">Wejście</string>
-    <string name="settings_category_touch_controls">Sterowanie dotykowe</string>
     <string name="settings_category_misc">Inne</string>
     <string name="settings_title_enable_autosave">Auto-zapis stanu</string>
     <string name="settings_description_enable_autosave">Zapisz stan podczas zamykania przez menu gry</string>
@@ -316,7 +315,6 @@
     <string name="view_layout_large_tiles">Duże kafelki</string>
     <string name="view_layout_small_tiles">Małe kafelki</string>
     <string name="view_layout_list">Lista</string>
-    <string name="settings_category_emulation">Emulacja</string>
     <string name="downloads_title">Pobierz zasoby</string>
     <string name="downloads_description">Pobierz teraz rdzenie emulatorów, okładki i kody do swoich gier</string>
     <string name="downloads_message">Lemuroid-S pobiera rdzenie emulatorów, okładki i kody, gdy są potrzebne. Możesz pobrać je teraz, przez Wi-Fi, aby nie zużywać danych komórkowych.</string>
@@ -359,7 +357,6 @@
     <string name="setup_theme_message">Wybierz ciemny lub jasny wygląd albo ustawienie telefonu. Możesz to zmienić później w Ustawieniach.</string>
     <string name="update_mobile_data_message">Używasz danych komórkowych, a Oszczędzanie danych jest włączone. Pobrać aktualizację przez dane komórkowe?</string>
     <string name="update_download_anyway">Pobierz</string>
-    <string name="settings_category_downloads">Pobieranie</string>
     <string name="video_filter_only_for_system">Tylko dla: %1$s</string>
     <string name="settings_category_sound">Dźwięk</string>
     <string name="settings_title_volume">Głośność</string>
@@ -507,8 +504,12 @@
     <string name="performance_yes">Tak</string>
     <string name="performance_no">Nie</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Przyciski dotykowe</string>
+    <string name="touch_buttons_title">Przyciski FF i turbo</string>
     <string name="touch_buttons_description">Przyciski przewijania i turbo dla wszystkich systemów lub każdego osobno</string>
     <string name="touch_buttons_all_systems">Wszystkie systemy</string>
     <string name="touch_buttons_per_system">Dla systemu</string>
+    <string name="settings_category_appearance">Wygląd</string>
+    <string name="settings_category_video_and_sound">Obraz i dźwięk</string>
+    <string name="settings_category_controls">Sterowanie</string>
+    <string name="settings_category_more">Więcej</string>
 </resources>

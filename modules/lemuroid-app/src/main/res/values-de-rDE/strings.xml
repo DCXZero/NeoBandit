@@ -22,7 +22,6 @@
     <string name="game_page_search_suggestion">Spielsuche</string>
     <string name="settings_category_general">Allgemein</string>
     <string name="settings_category_input">Eingabe</string>
-    <string name="settings_category_touch_controls">Touch-Steuerung</string>
     <string name="settings_category_misc">Sonstiges</string>
     <string name="settings_title_enable_autosave">Zustand automatisch speichern</string>
     <string name="settings_description_enable_autosave">Status beim Beenden über das Spielmenü speichern</string>
@@ -316,7 +315,6 @@
     <string name="view_layout_large_tiles">Große Kacheln</string>
     <string name="view_layout_small_tiles">Kleine Kacheln</string>
     <string name="view_layout_list">Liste</string>
-    <string name="settings_category_emulation">Emulation</string>
     <string name="downloads_title">Ressourcen herunterladen</string>
     <string name="downloads_description">Emulator-Cores, Cover und Cheats für deine Spiele jetzt herunterladen</string>
     <string name="downloads_message">Lemuroid-S lädt Emulator-Cores, Cover und Cheats herunter, wenn sie gebraucht werden. Du kannst sie jetzt herunterladen, über WLAN, damit keine mobilen Daten verbraucht werden.</string>
@@ -359,7 +357,6 @@
     <string name="setup_theme_message">Wähle ein dunkles oder helles Design oder folge der Einstellung deines Handys. Du kannst das später in den Einstellungen ändern.</string>
     <string name="update_mobile_data_message">Mobile Daten werden genutzt und der Datensparmodus ist an. Möchtest du das Update über mobile Daten herunterladen?</string>
     <string name="update_download_anyway">Herunterladen</string>
-    <string name="settings_category_downloads">Downloads</string>
     <string name="video_filter_only_for_system">Nur für %1$s</string>
     <string name="settings_category_sound">Ton</string>
     <string name="settings_title_volume">Lautstärke</string>
@@ -505,8 +502,12 @@
     <string name="performance_yes">Ja</string>
     <string name="performance_no">Nein</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Touch-Tasten</string>
+    <string name="touch_buttons_title">FF- und Turbo-Tasten</string>
     <string name="touch_buttons_description">Vorspul- und Turbo-Taste für alle Systeme oder je System</string>
     <string name="touch_buttons_all_systems">Alle Systeme</string>
     <string name="touch_buttons_per_system">Pro System</string>
+    <string name="settings_category_appearance">Darstellung</string>
+    <string name="settings_category_video_and_sound">Video und Ton</string>
+    <string name="settings_category_controls">Steuerung</string>
+    <string name="settings_category_more">Mehr</string>
 </resources>

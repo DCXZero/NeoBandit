@@ -22,7 +22,6 @@
     <string name="game_page_search_suggestion">Hledat hry</string>
     <string name="settings_category_general">Obecné</string>
     <string name="settings_category_input">Vstup</string>
-    <string name="settings_category_touch_controls">Dotykové ovládání</string>
     <string name="settings_category_misc">Ostatní</string>
     <string name="settings_title_enable_autosave">Stav automatického uložení</string>
     <string name="settings_description_enable_autosave">Uložit stav při ukončení v nabídce hry</string>
@@ -315,7 +314,6 @@
     <string name="view_layout_large_tiles">Velké dlaždice</string>
     <string name="view_layout_small_tiles">Malé dlaždice</string>
     <string name="view_layout_list">Seznam</string>
-    <string name="settings_category_emulation">Emulace</string>
     <string name="downloads_title">Stáhnout zdroje</string>
     <string name="downloads_description">Stáhnout teď jádra emulátorů, obaly a cheaty pro tvé hry</string>
     <string name="downloads_message">Lemuroid-S stahuje jádra emulátorů, obaly a cheaty, když jsou potřeba. Můžeš je stáhnout teď, přes Wi-Fi, aby se nespotřebovala mobilní data.</string>
@@ -358,7 +356,6 @@
     <string name="setup_theme_message">Vyberte tmavý nebo světlý vzhled, nebo nastavení telefonu. Později to můžete změnit v Nastavení.</string>
     <string name="update_mobile_data_message">Používáte mobilní data a Spořič dat je zapnutý. Chcete aktualizaci stáhnout přes mobilní data?</string>
     <string name="update_download_anyway">Stáhnout</string>
-    <string name="settings_category_downloads">Stahování</string>
     <string name="video_filter_only_for_system">Jen pro %1$s</string>
     <string name="settings_category_sound">Zvuk</string>
     <string name="settings_title_volume">Hlasitost</string>
@@ -506,8 +503,12 @@
     <string name="performance_yes">Ano</string>
     <string name="performance_no">Ne</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Dotyková tlačítka</string>
+    <string name="touch_buttons_title">Tlačítka FF a turbo</string>
     <string name="touch_buttons_description">Tlačítka zrychlení a turbo pro všechny systémy nebo pro každý zvlášť</string>
     <string name="touch_buttons_all_systems">Všechny systémy</string>
     <string name="touch_buttons_per_system">Podle systému</string>
+    <string name="settings_category_appearance">Vzhled</string>
+    <string name="settings_category_video_and_sound">Obraz a zvuk</string>
+    <string name="settings_category_controls">Ovládání</string>
+    <string name="settings_category_more">Další</string>
 </resources>

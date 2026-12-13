@@ -22,7 +22,6 @@
     <string name="game_page_search_suggestion">Caută jocuri</string>
     <string name="settings_category_general">Setări generale</string>
     <string name="settings_category_input">Intrări</string>
-    <string name="settings_category_touch_controls">Comenzi tactile</string>
     <string name="settings_category_misc">Diverse</string>
     <string name="settings_title_enable_autosave">Autosalvare in curs</string>
     <string name="settings_description_enable_autosave">Salvează starea la ieșirea din meniul jocului</string>
@@ -304,7 +303,6 @@
     <string name="view_layout_large_tiles">Dale mari</string>
     <string name="view_layout_small_tiles">Dale mici</string>
     <string name="view_layout_list">Listă</string>
-    <string name="settings_category_emulation">Emulare</string>
     <string name="downloads_title">Descarcă resurse</string>
     <string name="downloads_description">Descarcă acum nucleele de emulare, copertele și trucurile pentru jocurile tale</string>
     <string name="downloads_message">Lemuroid-S descarcă nucleele de emulare, copertele și trucurile când sunt necesare. Le poți descărca acum, prin Wi-Fi, ca să nu folosești date mobile.</string>
@@ -347,7 +345,6 @@
     <string name="setup_theme_message">Alege un aspect întunecat sau luminos ori urmează setarea telefonului. Poți schimba asta mai târziu din Setări.</string>
     <string name="update_mobile_data_message">Folosești date mobile și Economizorul de date este activat. Vrei să descarci actualizarea prin date mobile?</string>
     <string name="update_download_anyway">Descarcă</string>
-    <string name="settings_category_downloads">Descărcări</string>
     <string name="video_filter_only_for_system">Doar pentru %1$s</string>
     <string name="settings_category_sound">Sunet</string>
     <string name="settings_title_volume">Volum</string>
@@ -494,8 +491,12 @@
     <string name="performance_yes">Da</string>
     <string name="performance_no">Nu</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Butoane tactile</string>
+    <string name="touch_buttons_title">Butoane FF și turbo</string>
     <string name="touch_buttons_description">Butoanele de derulare rapidă și turbo, pentru toate sistemele sau fiecare</string>
     <string name="touch_buttons_all_systems">Toate sistemele</string>
     <string name="touch_buttons_per_system">Pe sistem</string>
+    <string name="settings_category_appearance">Aspect</string>
+    <string name="settings_category_video_and_sound">Video și sunet</string>
+    <string name="settings_category_controls">Comenzi</string>
+    <string name="settings_category_more">Mai mult</string>
 </resources>

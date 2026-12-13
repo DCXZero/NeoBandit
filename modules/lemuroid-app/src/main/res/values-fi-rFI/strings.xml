@@ -22,7 +22,6 @@
     <string name="game_page_search_suggestion">Etsi pelejä</string>
     <string name="settings_category_general">Yleiset</string>
     <string name="settings_category_input">Input</string>
-    <string name="settings_category_touch_controls">Kosketusohjaimet</string>
     <string name="settings_category_misc">Sekalaiset</string>
     <string name="settings_title_enable_autosave">Autosave state</string>
     <string name="settings_description_enable_autosave">Tallenna tila poistuttaessa pelivalikosta</string>
@@ -312,7 +311,6 @@
     <string name="view_layout_large_tiles">Suuret ruudut</string>
     <string name="view_layout_small_tiles">Pienet ruudut</string>
     <string name="view_layout_list">Luettelo</string>
-    <string name="settings_category_emulation">Emulointi</string>
     <string name="downloads_title">Lataa resursseja</string>
     <string name="downloads_description">Lataa nyt emulaattoriytimet, kansikuvat ja huijauskoodit peleillesi</string>
     <string name="downloads_message">Lemuroid-S lataa emulaattoriytimet, kansikuvat ja huijauskoodit tarvittaessa. Voit ladata ne nyt, Wi-Fin kautta, jotta mobiilidataa ei kulu.</string>
@@ -355,7 +353,6 @@
     <string name="setup_theme_message">Valitse tumma tai vaalea ulkoasu tai puhelimen asetus. Voit muuttaa tätä myöhemmin asetuksissa.</string>
     <string name="update_mobile_data_message">Mobiilidata on käytössä ja Datan säästö on päällä. Haluatko ladata päivityksen mobiilidatalla?</string>
     <string name="update_download_anyway">Lataa</string>
-    <string name="settings_category_downloads">Lataukset</string>
     <string name="video_filter_only_for_system">Vain: %1$s</string>
     <string name="settings_category_sound">Ääni</string>
     <string name="settings_title_volume">Äänenvoimakkuus</string>
@@ -501,8 +498,12 @@
     <string name="performance_yes">Kyllä</string>
     <string name="performance_no">Ei</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Kosketuspainikkeet</string>
+    <string name="touch_buttons_title">FF- ja turbopainikkeet</string>
     <string name="touch_buttons_description">Pikakelaus- ja turbopainikkeet kaikille järjestelmille tai kullekin erikseen</string>
     <string name="touch_buttons_all_systems">Kaikki järjestelmät</string>
     <string name="touch_buttons_per_system">Järjestelmittäin</string>
+    <string name="settings_category_appearance">Ulkoasu</string>
+    <string name="settings_category_video_and_sound">Kuva ja ääni</string>
+    <string name="settings_category_controls">Ohjaimet</string>
+    <string name="settings_category_more">Lisää</string>
 </resources>

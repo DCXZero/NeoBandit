@@ -21,7 +21,6 @@
     <string name="close">Tanca</string>
     <string name="settings_category_general">General</string>
     <string name="settings_category_input">Entrada</string>
-    <string name="settings_category_touch_controls">Controls tàctils</string>
     <string name="settings_category_misc">Altres</string>
     <string name="settings_title_enable_autosave">Estat de desat automàtic</string>
     <string name="settings_title_enable_touch_feedback">Vibrar en tocar</string>
@@ -295,7 +294,6 @@
     <string name="view_layout_large_tiles">Mosaic gran</string>
     <string name="view_layout_small_tiles">Mosaic petit</string>
     <string name="view_layout_list">Llista</string>
-    <string name="settings_category_emulation">Emulació</string>
     <string name="downloads_title">Baixa recursos</string>
     <string name="downloads_description">Baixa ara els nuclis d\'emulació, les caràtules i els trucs dels teus jocs</string>
     <string name="downloads_message">Lemuroid-S baixa els nuclis d\'emulació, les caràtules i els trucs quan calen. Pots baixar-los ara, per Wi-Fi per no fer servir dades mòbils.</string>
@@ -340,7 +338,6 @@
     <string name="setup_theme_message">Tria un aspecte fosc o clar, o segueix la configuració del telèfon. Ho pots canviar més endavant a Configuració.</string>
     <string name="update_mobile_data_message">S\'estan fent servir dades mòbils i l\'estalvi de dades està activat. Vols baixar l\'actualització amb dades mòbils?</string>
     <string name="update_download_anyway">Baixa</string>
-    <string name="settings_category_downloads">Baixades</string>
     <string name="video_filter_only_for_system">Només per a %1$s</string>
     <string name="settings_category_sound">So</string>
     <string name="settings_title_volume">Volum</string>
@@ -487,8 +484,12 @@
     <string name="performance_yes">Sí</string>
     <string name="performance_no">No</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Botons tàctils</string>
+    <string name="touch_buttons_title">Botons FF i turbo</string>
     <string name="touch_buttons_description">Botons d\'avançament ràpid i turbo, per a tots els sistemes o per a cadascun</string>
     <string name="touch_buttons_all_systems">Tots els sistemes</string>
     <string name="touch_buttons_per_system">Per sistema</string>
+    <string name="settings_category_appearance">Aparença</string>
+    <string name="settings_category_video_and_sound">Vídeo i so</string>
+    <string name="settings_category_controls">Controls</string>
+    <string name="settings_category_more">Més</string>
 </resources>

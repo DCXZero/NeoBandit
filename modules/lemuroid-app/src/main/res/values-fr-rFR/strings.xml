@@ -22,7 +22,6 @@
     <string name="game_page_search_suggestion">Rechercher des jeux</string>
     <string name="settings_category_general">Général</string>
     <string name="settings_category_input">Systèmes d\'interaction</string>
-    <string name="settings_category_touch_controls">Commandes tactiles</string>
     <string name="settings_category_misc">Autre</string>
     <string name="settings_title_enable_autosave">Sauvegarde automatique</string>
     <string name="settings_description_enable_autosave">Enregistrer l\'état lors de la sortie via le menu de jeu</string>
@@ -316,7 +315,6 @@
     <string name="view_layout_large_tiles">Grandes vignettes</string>
     <string name="view_layout_small_tiles">Petites vignettes</string>
     <string name="view_layout_list">Liste</string>
-    <string name="settings_category_emulation">Émulation</string>
     <string name="downloads_title">Télécharger les ressources</string>
     <string name="downloads_description">Téléchargez maintenant les cœurs d\'émulation, les jaquettes et les codes de triche de vos jeux</string>
     <string name="downloads_message">Lemuroid-S télécharge les cœurs d\'émulation, les jaquettes et les codes de triche quand ils sont nécessaires. Vous pouvez les télécharger maintenant, en Wi-Fi pour ne pas utiliser de données mobiles.</string>
@@ -359,7 +357,6 @@
     <string name="setup_theme_message">Choisissez un affichage sombre ou clair, ou suivez le réglage du téléphone. Vous pourrez le modifier plus tard dans les Paramètres.</string>
     <string name="update_mobile_data_message">Les données mobiles sont utilisées et l\'Économiseur de données est activé. Voulez-vous télécharger la mise à jour avec les données mobiles ?</string>
     <string name="update_download_anyway">Télécharger</string>
-    <string name="settings_category_downloads">Téléchargements</string>
     <string name="video_filter_only_for_system">Uniquement pour %1$s</string>
     <string name="settings_category_sound">Son</string>
     <string name="settings_title_volume">Volume</string>
@@ -506,8 +503,12 @@
     <string name="performance_yes">Oui</string>
     <string name="performance_no">Non</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Boutons tactiles</string>
+    <string name="touch_buttons_title">Boutons FF et turbo</string>
     <string name="touch_buttons_description">Boutons d\'avance rapide et turbo, pour tous les systèmes ou chacun</string>
     <string name="touch_buttons_all_systems">Tous les systèmes</string>
     <string name="touch_buttons_per_system">Par système</string>
+    <string name="settings_category_appearance">Apparence</string>
+    <string name="settings_category_video_and_sound">Vidéo et son</string>
+    <string name="settings_category_controls">Commandes</string>
+    <string name="settings_category_more">Plus</string>
 </resources>

@@ -22,7 +22,6 @@
     <string name="game_page_search_suggestion">Tìm trò chơi</string>
     <string name="settings_category_general">Cài đặt chung</string>
     <string name="settings_category_input">Đầu vào</string>
-    <string name="settings_category_touch_controls">Điều khiển cảm ứng</string>
     <string name="settings_category_misc">Khác</string>
     <string name="settings_title_enable_autosave">Tự động lưu trạng thái</string>
     <string name="settings_description_enable_autosave">Lưu trạng thái khi thoát bằng menu trò chơi</string>
@@ -314,7 +313,6 @@
     <string name="view_layout_large_tiles">Ô lớn</string>
     <string name="view_layout_small_tiles">Ô nhỏ</string>
     <string name="view_layout_list">Danh sách</string>
-    <string name="settings_category_emulation">Giả lập</string>
     <string name="downloads_title">Tải tài nguyên</string>
     <string name="downloads_description">Tải ngay lõi giả lập, ảnh bìa và mã gian lận cho các trò chơi của bạn</string>
     <string name="downloads_message">Lemuroid-S tải lõi giả lập, ảnh bìa và mã gian lận khi cần. Bạn có thể tải chúng ngay bây giờ, qua Wi-Fi để không dùng dữ liệu di động.</string>
@@ -357,7 +355,6 @@
     <string name="setup_theme_message">Chọn giao diện tối hoặc sáng, hoặc theo cài đặt của điện thoại. Bạn có thể thay đổi sau trong Cài đặt.</string>
     <string name="update_mobile_data_message">Đang dùng dữ liệu di động và Trình tiết kiệm dữ liệu đang bật. Bạn có muốn tải bản cập nhật bằng dữ liệu di động không?</string>
     <string name="update_download_anyway">Tải xuống</string>
-    <string name="settings_category_downloads">Tải xuống</string>
     <string name="video_filter_only_for_system">Chỉ cho %1$s</string>
     <string name="settings_category_sound">Âm thanh</string>
     <string name="settings_title_volume">Âm lượng</string>
@@ -502,8 +499,12 @@
     <string name="performance_yes">Có</string>
     <string name="performance_no">Không</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Nút cảm ứng</string>
+    <string name="touch_buttons_title">Nút FF và turbo</string>
     <string name="touch_buttons_description">Nút tua nhanh và turbo, cho mọi hệ máy hoặc từng hệ máy</string>
     <string name="touch_buttons_all_systems">Mọi hệ máy</string>
     <string name="touch_buttons_per_system">Theo hệ máy</string>
+    <string name="settings_category_appearance">Giao diện</string>
+    <string name="settings_category_video_and_sound">Hình ảnh và âm thanh</string>
+    <string name="settings_category_controls">Điều khiển</string>
+    <string name="settings_category_more">Thêm</string>
 </resources>

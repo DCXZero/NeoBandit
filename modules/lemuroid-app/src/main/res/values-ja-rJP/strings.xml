@@ -22,7 +22,6 @@
     <string name="game_page_search_suggestion">ゲームを検索</string>
     <string name="settings_category_general">全般</string>
     <string name="settings_category_input">入力</string>
-    <string name="settings_category_touch_controls">タッチ操作</string>
     <string name="settings_category_misc">その他</string>
     <string name="settings_title_enable_autosave">状態の自動保存</string>
     <string name="settings_description_enable_autosave">ゲームメニューから終了する際にプレイ中の状態を保存する</string>
@@ -319,7 +318,6 @@
     <string name="view_layout_large_tiles">大きいタイル</string>
     <string name="view_layout_small_tiles">小さいタイル</string>
     <string name="view_layout_list">リスト</string>
-    <string name="settings_category_emulation">エミュレーション</string>
     <string name="downloads_title">リソースをダウンロード</string>
     <string name="downloads_description">ゲーム用のエミュレーターコア、カバー、チートを今すぐダウンロード</string>
     <string name="downloads_message">Lemuroid-S はエミュレーターコア、カバー、チートを必要なときにダウンロードします。今すぐダウンロードすることもできます。モバイルデータを使わないよう Wi-Fi 経由で行います。</string>
@@ -362,7 +360,6 @@
     <string name="setup_theme_message">ダークかライト、またはスマートフォンの設定に従うかを選びます。あとで設定から変更できます。</string>
     <string name="update_mobile_data_message">モバイルデータを使用中で、データセーバーがオンです。モバイルデータでアップデートをダウンロードしますか？</string>
     <string name="update_download_anyway">ダウンロード</string>
-    <string name="settings_category_downloads">ダウンロード</string>
     <string name="video_filter_only_for_system">%1$s のみ</string>
     <string name="settings_category_sound">サウンド</string>
     <string name="settings_title_volume">音量</string>
@@ -507,8 +504,12 @@
     <string name="performance_yes">はい</string>
     <string name="performance_no">いいえ</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">タッチボタン</string>
+    <string name="touch_buttons_title">FF・ターボボタン</string>
     <string name="touch_buttons_description">早送りボタンとターボボタン（全システム共通またはシステムごと）</string>
     <string name="touch_buttons_all_systems">すべてのシステム</string>
     <string name="touch_buttons_per_system">システムごと</string>
+    <string name="settings_category_appearance">外観</string>
+    <string name="settings_category_video_and_sound">映像とサウンド</string>
+    <string name="settings_category_controls">操作</string>
+    <string name="settings_category_more">その他</string>
 </resources>

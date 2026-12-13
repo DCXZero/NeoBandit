@@ -55,6 +55,7 @@ import com.swordfish.lemuroid.app.mobile.feature.settings.artwork.ArtworkSetting
 import com.swordfish.lemuroid.app.mobile.feature.settings.bios.BiosScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.bios.BiosSettingsViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.cores.CoreSettingsScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.fastforward.FastForwardSettingsScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.fastforward.TouchButtonsSettingsScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.CoreDownloads
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.LocalCoreDownloads
@@ -423,6 +424,9 @@ class MainActivity :
                     }
                     composable(MainRoute.SETTINGS_CORES) {
                         CoreSettingsScreen(modifier = Modifier.padding(padding))
+                    }
+                    composable(MainRoute.SETTINGS_FAST_FORWARD) {
+                        FastForwardSettingsScreen(modifier = Modifier.padding(padding))
                     }
                     composable(MainRoute.SETTINGS_TOUCH_BUTTONS) {
                         TouchButtonsSettingsScreen(modifier = Modifier.padding(padding))

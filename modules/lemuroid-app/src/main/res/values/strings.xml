@@ -24,7 +24,6 @@
 
     <string name="settings_category_general">General</string>
     <string name="settings_category_input">Input</string>
-    <string name="settings_category_touch_controls">Touch controls</string>
     <string name="settings_category_misc">Miscellaneous</string>
     <string name="settings_category_fast_forward">Fast Forward</string>
     <string name="settings_title_fast_forward_speed">Fast-forward speed</string>
@@ -386,7 +385,6 @@
     <string name="view_layout_large_tiles">Large tiles</string>
     <string name="view_layout_small_tiles">Small tiles</string>
     <string name="view_layout_list">List</string>
-    <string name="settings_category_emulation">Emulation</string>
     <string name="downloads_title">Download resources</string>
     <string name="downloads_description">Download emulator cores, covers and cheats for your games now</string>
     <string name="downloads_message">Lemuroid-S downloads emulator cores, covers and cheats when they\'re needed. You can download them now, over Wi-Fi so mobile data isn\'t used.</string>
@@ -427,7 +425,6 @@
     <string name="setup_theme_message">Choose a dark or light look, or follow your phone\'s setting. You can change this later in Settings.</string>
     <string name="update_mobile_data_message">Mobile data is in use and Data saver is on, do you want to download the update on mobile data?</string>
     <string name="update_download_anyway">Download</string>
-    <string name="settings_category_downloads">Downloads</string>
     <string name="video_filter_only_for_system">Only for %1$s</string>
     <string name="settings_category_sound">Sound</string>
     <string name="settings_title_volume">Volume</string>
@@ -557,8 +554,12 @@
     <string name="performance_yes">Yes</string>
     <string name="performance_no">No</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Touch buttons</string>
+    <string name="touch_buttons_title">FF and Turbo buttons</string>
     <string name="touch_buttons_description">Fast-forward and turbo buttons, for all systems or each one</string>
     <string name="touch_buttons_all_systems">All systems</string>
     <string name="touch_buttons_per_system">Per system</string>
+    <string name="settings_category_appearance">Appearance</string>
+    <string name="settings_category_video_and_sound">Video and Sound</string>
+    <string name="settings_category_controls">Controls</string>
+    <string name="settings_category_more">More</string>
 </resources>

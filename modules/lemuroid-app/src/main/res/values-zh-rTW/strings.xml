@@ -22,7 +22,6 @@
     <string name="game_page_search_suggestion">搜尋遊戲</string>
     <string name="settings_category_general">一般設定</string>
     <string name="settings_category_input">輸入設定</string>
-    <string name="settings_category_touch_controls">觸控按鍵</string>
     <string name="settings_category_misc">其他設定</string>
     <string name="settings_title_enable_autosave">自動儲存</string>
     <string name="settings_description_enable_autosave">透過遊戲選單退出時保存狀態</string>
@@ -313,7 +312,6 @@
     <string name="view_layout_large_tiles">大圖塊</string>
     <string name="view_layout_small_tiles">小圖塊</string>
     <string name="view_layout_list">清單</string>
-    <string name="settings_category_emulation">模擬</string>
     <string name="downloads_title">下載資源</string>
     <string name="downloads_description">立即下載遊戲所需的模擬器核心、封面和金手指</string>
     <string name="downloads_message">Lemuroid-S 會在需要時下載模擬器核心、封面和金手指。你也可以現在下載，透過 Wi-Fi 下載以免使用行動數據。</string>
@@ -356,7 +354,6 @@
     <string name="setup_theme_message">選擇深色或淺色外觀，或跟隨手機設定。你可以稍後在設定中變更。</string>
     <string name="update_mobile_data_message">正在使用行動數據，且數據節省模式已開啟。要使用行動數據下載更新嗎？</string>
     <string name="update_download_anyway">下載</string>
-    <string name="settings_category_downloads">下載</string>
     <string name="video_filter_only_for_system">僅限 %1$s</string>
     <string name="settings_category_sound">聲音</string>
     <string name="settings_title_volume">音量</string>
@@ -501,8 +498,12 @@
     <string name="performance_yes">是</string>
     <string name="performance_no">否</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">觸控按鍵</string>
+    <string name="touch_buttons_title">FF 與連發按鍵</string>
     <string name="touch_buttons_description">快轉與連發按鍵，可全域設定或依系統設定</string>
     <string name="touch_buttons_all_systems">所有系統</string>
     <string name="touch_buttons_per_system">依系統</string>
+    <string name="settings_category_appearance">外觀</string>
+    <string name="settings_category_video_and_sound">視訊與音效</string>
+    <string name="settings_category_controls">控制</string>
+    <string name="settings_category_more">更多</string>
 </resources>

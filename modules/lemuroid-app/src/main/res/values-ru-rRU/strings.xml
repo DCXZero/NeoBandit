@@ -22,7 +22,6 @@
     <string name="game_page_search_suggestion">Поиск игр</string>
     <string name="settings_category_general">Общие</string>
     <string name="settings_category_input">Ввод</string>
-    <string name="settings_category_touch_controls">Сенсорное управление</string>
     <string name="settings_category_misc">Прочее</string>
     <string name="settings_title_enable_autosave">Автосохранение</string>
     <string name="settings_description_enable_autosave">Сохранять состояние при выходе через меню игры</string>
@@ -316,7 +315,6 @@
     <string name="view_layout_large_tiles">Крупные плитки</string>
     <string name="view_layout_small_tiles">Мелкие плитки</string>
     <string name="view_layout_list">Список</string>
-    <string name="settings_category_emulation">Эмуляция</string>
     <string name="downloads_title">Скачать ресурсы</string>
     <string name="downloads_description">Скачать сейчас ядра эмуляторов, обложки и читы для ваших игр</string>
     <string name="downloads_message">Lemuroid-S скачивает ядра эмуляторов, обложки и читы, когда они нужны. Вы можете скачать их сейчас, по Wi-Fi, чтобы не тратить мобильный трафик.</string>
@@ -359,7 +357,6 @@
     <string name="setup_theme_message">Выберите тёмное или светлое оформление либо настройку телефона. Это можно изменить позже в настройках.</string>
     <string name="update_mobile_data_message">Используется мобильный интернет, и включена экономия трафика. Скачать обновление через мобильный интернет?</string>
     <string name="update_download_anyway">Скачать</string>
-    <string name="settings_category_downloads">Загрузки</string>
     <string name="video_filter_only_for_system">Только для %1$s</string>
     <string name="settings_category_sound">Звук</string>
     <string name="settings_title_volume">Громкость</string>
@@ -507,8 +504,12 @@
     <string name="performance_yes">Да</string>
     <string name="performance_no">Нет</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Сенсорные кнопки</string>
+    <string name="touch_buttons_title">Кнопки FF и турбо</string>
     <string name="touch_buttons_description">Кнопки перемотки и турбо для всех систем или для каждой</string>
     <string name="touch_buttons_all_systems">Все системы</string>
     <string name="touch_buttons_per_system">По системам</string>
+    <string name="settings_category_appearance">Оформление</string>
+    <string name="settings_category_video_and_sound">Видео и звук</string>
+    <string name="settings_category_controls">Управление</string>
+    <string name="settings_category_more">Ещё</string>
 </resources>

@@ -22,7 +22,6 @@
     <string name="game_page_search_suggestion">Sök efter spel</string>
     <string name="settings_category_general">Allmänt</string>
     <string name="settings_category_input">Inmatning</string>
-    <string name="settings_category_touch_controls">Pekkontroller</string>
     <string name="settings_category_misc">Övrigt</string>
     <string name="settings_title_enable_autosave">Automatisk lägessparning</string>
     <string name="settings_description_enable_autosave">Spara tillståndet vid avslutning från spelmenyn</string>
@@ -316,7 +315,6 @@
     <string name="view_layout_large_tiles">Stora rutor</string>
     <string name="view_layout_small_tiles">Små rutor</string>
     <string name="view_layout_list">Lista</string>
-    <string name="settings_category_emulation">Emulering</string>
     <string name="downloads_title">Ladda ner resurser</string>
     <string name="downloads_description">Ladda ner emulatorkärnor, omslag och fusk för dina spel nu</string>
     <string name="downloads_message">Lemuroid-S laddar ner emulatorkärnor, omslag och fusk när de behövs. Du kan ladda ner dem nu, via Wi-Fi så att mobildata inte används.</string>
@@ -359,7 +357,6 @@
     <string name="setup_theme_message">Välj ett mörkt eller ljust utseende, eller följ telefonens inställning. Du kan ändra detta senare i Inställningar.</string>
     <string name="update_mobile_data_message">Mobildata används och Databesparing är på. Vill du ladda ned uppdateringen via mobildata?</string>
     <string name="update_download_anyway">Ladda ned</string>
-    <string name="settings_category_downloads">Nedladdningar</string>
     <string name="video_filter_only_for_system">Endast för %1$s</string>
     <string name="settings_category_sound">Ljud</string>
     <string name="settings_title_volume">Volym</string>
@@ -505,8 +502,12 @@
     <string name="performance_yes">Ja</string>
     <string name="performance_no">Nej</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Pekknappar</string>
+    <string name="touch_buttons_title">FF- och turboknappar</string>
     <string name="touch_buttons_description">Snabbspolnings- och turboknappar för alla system eller vart och ett</string>
     <string name="touch_buttons_all_systems">Alla system</string>
     <string name="touch_buttons_per_system">Per system</string>
+    <string name="settings_category_appearance">Utseende</string>
+    <string name="settings_category_video_and_sound">Video och ljud</string>
+    <string name="settings_category_controls">Kontroller</string>
+    <string name="settings_category_more">Mer</string>
 </resources>

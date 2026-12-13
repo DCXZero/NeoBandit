@@ -22,7 +22,6 @@
     <string name="game_page_search_suggestion">Претражите игре</string>
     <string name="settings_category_general">Опште</string>
     <string name="settings_category_input">Улаз</string>
-    <string name="settings_category_touch_controls">Контроле на додир</string>
     <string name="settings_category_misc">Разно</string>
     <string name="settings_title_enable_autosave">Стање аутоматског чувања</string>
     <string name="settings_description_enable_autosave">Сачувај стање када излазим преко менија игре</string>
@@ -316,7 +315,6 @@
     <string name="view_layout_large_tiles">Велике плочице</string>
     <string name="view_layout_small_tiles">Мале плочице</string>
     <string name="view_layout_list">Листа</string>
-    <string name="settings_category_emulation">Емулација</string>
     <string name="downloads_title">Преузми ресурсе</string>
     <string name="downloads_description">Преузмите сада језгра емулатора, омоте и варалице за своје игре</string>
     <string name="downloads_message">Lemuroid-S преузима језгра емулатора, омоте и варалице када су потребни. Можете их преузети сада, преко Wi-Fi мреже да се не троше мобилни подаци.</string>
@@ -359,7 +357,6 @@
     <string name="setup_theme_message">Изабери тамни или светли изглед или подешавање телефона. Ово можеш касније да промениш у Подешавањима.</string>
     <string name="update_mobile_data_message">Користе се мобилни подаци и Уштеда података је укључена. Да ли желиш да преузмеш ажурирање преко мобилних података?</string>
     <string name="update_download_anyway">Преузми</string>
-    <string name="settings_category_downloads">Преузимања</string>
     <string name="video_filter_only_for_system">Само за %1$s</string>
     <string name="settings_category_sound">Звук</string>
     <string name="settings_title_volume">Јачина звука</string>
@@ -506,8 +503,12 @@
     <string name="performance_yes">Да</string>
     <string name="performance_no">Не</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Дугмад на додир</string>
+    <string name="touch_buttons_title">FF и турбо дугмад</string>
     <string name="touch_buttons_description">Дугмад за премотавање и турбо, за све системе или сваки посебно</string>
     <string name="touch_buttons_all_systems">Сви системи</string>
     <string name="touch_buttons_per_system">По систему</string>
+    <string name="settings_category_appearance">Изглед</string>
+    <string name="settings_category_video_and_sound">Видео и звук</string>
+    <string name="settings_category_controls">Контроле</string>
+    <string name="settings_category_more">Још</string>
 </resources>

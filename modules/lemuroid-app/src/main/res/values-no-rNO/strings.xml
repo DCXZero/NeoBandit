@@ -22,7 +22,6 @@
     <string name="game_page_search_suggestion">Søk etter spill</string>
     <string name="settings_category_general">Generelt</string>
     <string name="settings_category_input">Inndata</string>
-    <string name="settings_category_touch_controls">Berøringskontroller</string>
     <string name="settings_category_misc">Diverse</string>
     <string name="settings_title_enable_autosave">Automatisk lagring av tilstand</string>
     <string name="settings_description_enable_autosave">Lagre status når du avslutter via spillmenyen</string>
@@ -316,7 +315,6 @@
     <string name="view_layout_large_tiles">Store fliser</string>
     <string name="view_layout_small_tiles">Små fliser</string>
     <string name="view_layout_list">Liste</string>
-    <string name="settings_category_emulation">Emulering</string>
     <string name="downloads_title">Last ned ressurser</string>
     <string name="downloads_description">Last ned emulatorkjerner, omslag og juksekoder for spillene dine nå</string>
     <string name="downloads_message">Lemuroid-S laster ned emulatorkjerner, omslag og juksekoder når de trengs. Du kan laste dem ned nå, via Wi-Fi så mobildata ikke brukes.</string>
@@ -359,7 +357,6 @@
     <string name="setup_theme_message">Velg et mørkt eller lyst utseende, eller følg telefonens innstilling. Du kan endre dette senere i Innstillinger.</string>
     <string name="update_mobile_data_message">Mobildata er i bruk og Datasparing er på. Vil du laste ned oppdateringen over mobildata?</string>
     <string name="update_download_anyway">Last ned</string>
-    <string name="settings_category_downloads">Nedlastinger</string>
     <string name="video_filter_only_for_system">Bare for %1$s</string>
     <string name="settings_category_sound">Lyd</string>
     <string name="settings_title_volume">Volum</string>
@@ -505,8 +502,12 @@
     <string name="performance_yes">Ja</string>
     <string name="performance_no">Nei</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Berøringsknapper</string>
+    <string name="touch_buttons_title">FF- og turboknapper</string>
     <string name="touch_buttons_description">Spol fremover- og turboknapper for alle systemer eller hvert enkelt</string>
     <string name="touch_buttons_all_systems">Alle systemer</string>
     <string name="touch_buttons_per_system">Per system</string>
+    <string name="settings_category_appearance">Utseende</string>
+    <string name="settings_category_video_and_sound">Video og lyd</string>
+    <string name="settings_category_controls">Kontroller</string>
+    <string name="settings_category_more">Mer</string>
 </resources>
