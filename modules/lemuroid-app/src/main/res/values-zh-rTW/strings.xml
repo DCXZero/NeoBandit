@@ -47,7 +47,7 @@
     <string name="settings_title_low_latency_audio">偏好低延遲音頻</string>
     <string name="settings_description_low_latency_audio">在支持的設備上減少音頻延遲，可能會增加音頻閃爍</string>
     <string name="settings_title_enable_rumble">震動</string>
-    <string name="settings_description_enable_rumble">在支援震動的遊戲中：支援震動的手把會震動，否則由手機震動</string>
+    <string name="settings_description_enable_rumble">在支援的遊戲和控制器中啟用振動</string>
     <string name="reset_settings_warning_message_title">是否確定？</string>
     <string name="reset_settings_warning_message_description">這會將 Lemuroid-S 還原為預設設定。你的存檔和即時存檔會保留。</string>
     <string name="settings_title_save_sync">雲端存檔</string>

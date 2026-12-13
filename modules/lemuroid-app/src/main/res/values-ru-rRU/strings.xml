@@ -49,7 +49,7 @@
     <string name="settings_title_low_latency_audio">Звук с низкой задержкой</string>
     <string name="settings_description_low_latency_audio">Снижает задержку звука на поддерживаемых устройствах; может увеличить искажения звука</string>
     <string name="settings_title_enable_rumble">Вибрация</string>
-    <string name="settings_description_enable_rumble">В играх с вибрацией: вибрирует контроллер, если поддерживает, иначе телефон</string>
+    <string name="settings_description_enable_rumble">Включить отдачу для поддерживаемых игр и контроллеров</string>
     <string name="reset_settings_warning_message_title">Вы уверены?</string>
     <string name="reset_settings_warning_message_description">Настройки Lemuroid-S будут сброшены до стандартных. Ваши сохранения и состояния останутся.</string>
     <string name="settings_title_save_sync">Облачные сохранения</string>

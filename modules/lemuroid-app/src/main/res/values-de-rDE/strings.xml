@@ -49,7 +49,7 @@
     <string name="settings_title_low_latency_audio">Bevorzuge latenzarmen Ton</string>
     <string name="settings_description_low_latency_audio">Reduziert die Audio-Latenz auf unterstützten Geräten; erhöht möglicherweise Audiofehler</string>
     <string name="settings_title_enable_rumble">Rumble</string>
-    <string name="settings_description_enable_rumble">In Spielen mit Vibration: Ein Controller, der es unterstützt, vibriert, sonst das Handy</string>
+    <string name="settings_description_enable_rumble">Rumble in unterstützten Spielen und Controllern aktivieren</string>
     <string name="reset_settings_warning_message_title">Bist du sicher?</string>
     <string name="reset_settings_warning_message_description">Dadurch wird Lemuroid-S auf die Standardeinstellungen zurückgesetzt. Deine Spielstände und Zustände bleiben erhalten.</string>
     <string name="settings_title_save_sync">Cloud Speicherung</string>

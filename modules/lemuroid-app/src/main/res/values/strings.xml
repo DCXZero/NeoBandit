@@ -181,7 +181,7 @@
 
 
     <string name="settings_title_enable_rumble">Rumble</string>
-    <string name="settings_description_enable_rumble">In games with rumble: a controller that supports it vibrates, otherwise the phone does</string>
+    <string name="settings_description_enable_rumble">Enable rumble in supported games and controllers</string>
 
 
     <string name="reset_settings_warning_message_title">Are you sure?</string>

@@ -49,7 +49,7 @@
     <string name="settings_title_low_latency_audio">Föredra ljud med låg fördröjning</string>
     <string name="settings_description_low_latency_audio">Minska ljudets fördröjning på enheter som stödjer detta; kan öka ljudbuggar</string>
     <string name="settings_title_enable_rumble">Vibration</string>
-    <string name="settings_description_enable_rumble">I spel med vibration: en handkontroll som stöder det vibrerar, annars telefonen</string>
+    <string name="settings_description_enable_rumble">Aktivera vibration i spel och styrenheter som stöds</string>
     <string name="reset_settings_warning_message_title">Är du säker?</string>
     <string name="reset_settings_warning_message_description">Detta återställer Lemuroid-S till standardinställningarna. Dina sparade spel och lägen behålls.</string>
     <string name="settings_title_save_sync">Spara till molnet</string>

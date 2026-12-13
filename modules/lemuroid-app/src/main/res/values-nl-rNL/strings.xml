@@ -49,7 +49,7 @@
     <string name="settings_title_low_latency_audio">Audio met lage latentie</string>
     <string name="settings_description_low_latency_audio">Vermindert audiovertraging op ondersteunde apparaten, maar kan zorgen voor audio-glitches</string>
     <string name="settings_title_enable_rumble">Trilling</string>
-    <string name="settings_description_enable_rumble">In games met trilling: een controller die het ondersteunt trilt, anders de telefoon</string>
+    <string name="settings_description_enable_rumble">Schakel trilling in voor ondersteunde games en controllers</string>
     <string name="reset_settings_warning_message_title">Weet u het zeker?</string>
     <string name="reset_settings_warning_message_description">Hiermee worden de standaardinstellingen van Lemuroid-S hersteld. Je opgeslagen spellen en states blijven bewaard.</string>
     <string name="settings_title_save_sync">Cloud-saves</string>

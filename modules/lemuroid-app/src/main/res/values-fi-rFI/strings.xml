@@ -49,7 +49,7 @@
     <string name="settings_title_low_latency_audio">Suosi alhaisen latenssin ääntä</string>
     <string name="settings_description_low_latency_audio">Vähentää äänilatenssia tuetuissa laitteissa; voi lisätä ääniglitches</string>
     <string name="settings_title_enable_rumble">Kelaa</string>
-    <string name="settings_description_enable_rumble">Tärinää tukevissa peleissä: ohjain värisee, jos se tukee sitä, muuten puhelin</string>
+    <string name="settings_description_enable_rumble">Ota rumble käyttöön tuetuissa peleissä ja ohjaimissa</string>
     <string name="reset_settings_warning_message_title">Oletko varma?</string>
     <string name="reset_settings_warning_message_description">Tämä palauttaa Lemuroid-S:n oletusasetukset. Tallennuksesi ja tilasi säilyvät.</string>
     <string name="settings_title_save_sync">Pilvi tallentaa</string>

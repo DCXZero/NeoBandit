@@ -49,7 +49,7 @@
     <string name="settings_title_low_latency_audio">저지연 오디오 선호</string>
     <string name="settings_description_low_latency_audio">지원되는 기기에서 오디오 레이턴시를 줄입니다. 오디오 문제가 발생할 수 있습니다</string>
     <string name="settings_title_enable_rumble">진동</string>
-    <string name="settings_description_enable_rumble">진동을 지원하는 게임에서 지원하는 컨트롤러가 진동하고, 없으면 휴대폰이 진동합니다</string>
+    <string name="settings_description_enable_rumble">지원되는 게임과 컨트롤러에서 진동을 사용합니다</string>
     <string name="reset_settings_warning_message_title">확실한가요?</string>
     <string name="reset_settings_warning_message_description">Lemuroid-S를 기본 설정으로 초기화합니다. 저장 데이터와 상태는 유지됩니다.</string>
     <string name="settings_title_save_sync">클라우드 저장</string>

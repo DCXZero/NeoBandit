@@ -49,7 +49,7 @@
     <string name="settings_title_low_latency_audio">低遅延音声を優先</string>
     <string name="settings_description_low_latency_audio">対応デバイスで音声の遅延を軽減します。音声の乱れが発生する場合があります</string>
     <string name="settings_title_enable_rumble">振動</string>
-    <string name="settings_description_enable_rumble">振動対応のゲームでは、対応するコントローラーが振動し、ない場合はスマホが振動します</string>
+    <string name="settings_description_enable_rumble">対応しているゲームおよびコントローラーで振動機能を有効にする</string>
     <string name="reset_settings_warning_message_title">本当によろしいですか？</string>
     <string name="reset_settings_warning_message_description">Lemuroid-S の設定を初期状態に戻します。セーブデータとステートはそのまま残ります。</string>
     <string name="settings_title_save_sync">クラウドセーブ</string>

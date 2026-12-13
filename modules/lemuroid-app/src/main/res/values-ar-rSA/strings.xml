@@ -49,7 +49,7 @@
     <string name="settings_title_low_latency_audio">تفضيل صوت مباشر</string>
     <string name="settings_description_low_latency_audio">تقليل تأخير الصوت على الأجهزة المدعومة، قد يؤدي ذلك إلى زيادة اخطاء في الصوت</string>
     <string name="settings_title_enable_rumble">الاهتزاز</string>
-    <string name="settings_description_enable_rumble">في الألعاب التي تدعم الاهتزاز: تهتز وحدة التحكم إن كانت تدعمه، وإلا يهتز الهاتف</string>
+    <string name="settings_description_enable_rumble">تمكين الاهتزاز في الألعاب المدعومة والتحكم</string>
     <string name="reset_settings_warning_message_title">هل أنت متأكد؟</string>
     <string name="reset_settings_warning_message_description">سيؤدي هذا إلى إعادة Lemuroid-S إلى إعداداته الافتراضية. سيتم الاحتفاظ بملفات الحفظ والحالات.</string>
     <string name="settings_title_save_sync">الحفظ السحابي</string>

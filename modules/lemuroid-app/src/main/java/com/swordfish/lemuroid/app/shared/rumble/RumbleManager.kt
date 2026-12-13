@@ -61,17 +61,15 @@ class RumbleManager(
     }
 
     /**
-     * Lemuroid-S: one vibrator per player: a controller that can rumble vibrates itself; without one
-     * (no controller, or one that can't rumble) the phone vibrates. TVs have no vibrator: nothing then.
+     * Lemuroid-S: with controllers connected, each player's controller vibrates (if it can) and never the
+     * phone, which isn't being held then; with none, the phone vibrates. TVs have no vibrator.
      */
     private fun getVibrators(gamePads: List<InputDevice>): List<Vibrator?> {
-        val device = deviceVibrator.takeIf { runCatching { it.hasVibrator() }.getOrDefault(false) }
-        if (gamePads.isEmpty()) return listOf(device)
-        return gamePads.map { pad ->
-            pad.vibrator.takeIf { runCatching { it.hasVibrator() }.getOrDefault(false) }
-                ?: device
-        }
+        if (gamePads.isEmpty()) return listOf(deviceVibrator.takeIf { it.canVibrate() })
+        return gamePads.map { pad -> pad.vibrator.takeIf { it.canVibrate() } }
     }
+
+    private fun Vibrator.canVibrate() = runCatching { hasVibrator() }.getOrDefault(false)
 
     private fun vibrate(
         vibrator: Vibrator?,

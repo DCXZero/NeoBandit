@@ -49,7 +49,7 @@
     <string name="settings_title_low_latency_audio">Preferir audio de baja latencia</string>
     <string name="settings_description_low_latency_audio">Reduce la latencia de audio en los dispositivos compatibles; puede aumentar los fallos de audio</string>
     <string name="settings_title_enable_rumble">Vibración</string>
-    <string name="settings_description_enable_rumble">En juegos con vibración: vibra el mando si lo admite; si no, el teléfono</string>
+    <string name="settings_description_enable_rumble">Habilita la vibración en juegos y controladores compatibles</string>
     <string name="reset_settings_warning_message_title">¿Estás seguro?</string>
     <string name="reset_settings_warning_message_description">Esto restablecerá Lemuroid-S a su configuración predeterminada. Tus partidas y estados guardados se conservan.</string>
     <string name="settings_title_save_sync">Guardados en la nube</string>

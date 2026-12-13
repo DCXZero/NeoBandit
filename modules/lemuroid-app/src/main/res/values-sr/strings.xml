@@ -49,7 +49,7 @@
     <string name="settings_title_low_latency_audio">Преферирај звук ниске латенције</string>
     <string name="settings_description_low_latency_audio">Смањи звучну латенцију на подржаним уређајима; може повећати звучне кварове</string>
     <string name="settings_title_enable_rumble">Тутњава</string>
-    <string name="settings_description_enable_rumble">У играма са вибрацијом: вибрира контролер ако то подржава, иначе телефон</string>
+    <string name="settings_description_enable_rumble">Омогући тутњаву на подржаним играма и контролерима</string>
     <string name="reset_settings_warning_message_title">Јесте ли сигурни?</string>
     <string name="reset_settings_warning_message_description">Ово ће вратити Lemuroid-S на подразумевана подешавања. Ваша сачувања и стања се задржавају.</string>
     <string name="settings_title_save_sync">Чувања на облаку</string>
