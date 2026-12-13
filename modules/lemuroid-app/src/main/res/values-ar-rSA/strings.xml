@@ -21,8 +21,6 @@
     <string name="close">إغلاق</string>
     <string name="game_page_search_suggestion">البحث عن الألعاب</string>
     <string name="settings_category_general">عام</string>
-    <string name="settings_category_input">إدخال</string>
-    <string name="settings_category_misc">متفرقات</string>
     <string name="settings_title_enable_autosave">حفظ تلقائي للحالة</string>
     <string name="settings_description_enable_autosave">حفظ الحالة عند الخروج من قائمة اللعبة</string>
     <string name="settings_title_enable_touch_feedback">اهتزاز عند اللمس</string>
@@ -195,10 +193,7 @@
     <string name="fast_forward_audio_names_mute">كتم الصوت</string>
     <string name="fast_forward_audio_names_lower">خفض الصوت</string>
     <string name="game_menu_fast_forward_speed">سرعة التقديم السريع</string>
-    <string name="settings_category_artwork">الأغلفة</string>
     <string name="settings_category_library">المكتبة</string>
-    <string name="settings_category_interface">الواجهة</string>
-    <string name="settings_category_display">العرض</string>
     <string name="settings_category_saves">الحفظ</string>
     <string name="main_folder_not_set">غير محدد: اختر مكان مجلد Lemuroid-S</string>
     <string name="main_folder_setting_title">مجلد Lemuroid-S</string>
@@ -357,7 +352,6 @@
     <string name="update_mobile_data_message">بيانات الجوال قيد الاستخدام وموفّر البيانات مفعّل، هل تريد تنزيل التحديث عبر بيانات الجوال؟</string>
     <string name="update_download_anyway">تنزيل</string>
     <string name="video_filter_only_for_system">لـ %1$s فقط</string>
-    <string name="settings_category_sound">الصوت</string>
     <string name="settings_title_volume">مستوى الصوت</string>
     <string name="settings_title_about">حول</string>
     <string name="settings_description_about">الإصدار والشكر والتراخيص</string>

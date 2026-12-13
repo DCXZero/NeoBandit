@@ -564,7 +564,7 @@ private fun LibrarySettings(
 
 /** Lemuroid-S: shown when "Autosave on exit" is turned on. */
 @Composable
-private fun AutosaveWarningDialog(onDismiss: () -> Unit) {
+internal fun AutosaveWarningDialog(onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(text = stringResource(id = R.string.settings_title_enable_autosave)) },

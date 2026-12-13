@@ -21,8 +21,6 @@
     <string name="close">閉じる</string>
     <string name="game_page_search_suggestion">ゲームを検索</string>
     <string name="settings_category_general">全般</string>
-    <string name="settings_category_input">入力</string>
-    <string name="settings_category_misc">その他</string>
     <string name="settings_title_enable_autosave">状態の自動保存</string>
     <string name="settings_description_enable_autosave">ゲームメニューから終了する際にプレイ中の状態を保存する</string>
     <string name="settings_title_enable_touch_feedback">タッチ時に振動</string>
@@ -197,10 +195,7 @@
     <string name="fast_forward_audio_names_mute">ミュート</string>
     <string name="fast_forward_audio_names_lower">音量を下げる</string>
     <string name="game_menu_fast_forward_speed">早送りの速度</string>
-    <string name="settings_category_artwork">カバー画像</string>
     <string name="settings_category_library">ライブラリ</string>
-    <string name="settings_category_interface">インターフェース</string>
-    <string name="settings_category_display">表示</string>
     <string name="settings_category_saves">セーブデータ</string>
     <string name="main_folder_not_set">未設定です：Lemuroid-S フォルダの場所を選んでください</string>
     <string name="main_folder_setting_title">Lemuroid-S フォルダ</string>
@@ -361,7 +356,6 @@
     <string name="update_mobile_data_message">モバイルデータを使用中で、データセーバーがオンです。モバイルデータでアップデートをダウンロードしますか？</string>
     <string name="update_download_anyway">ダウンロード</string>
     <string name="video_filter_only_for_system">%1$s のみ</string>
-    <string name="settings_category_sound">サウンド</string>
     <string name="settings_title_volume">音量</string>
     <string name="settings_title_about">このアプリについて</string>
     <string name="settings_description_about">バージョン、クレジット、ライセンス</string>

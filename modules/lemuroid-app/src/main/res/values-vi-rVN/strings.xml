@@ -21,8 +21,6 @@
     <string name="close">Đóng</string>
     <string name="game_page_search_suggestion">Tìm trò chơi</string>
     <string name="settings_category_general">Cài đặt chung</string>
-    <string name="settings_category_input">Đầu vào</string>
-    <string name="settings_category_misc">Khác</string>
     <string name="settings_title_enable_autosave">Tự động lưu trạng thái</string>
     <string name="settings_description_enable_autosave">Lưu trạng thái khi thoát bằng menu trò chơi</string>
     <string name="settings_title_enable_touch_feedback">Rung khi chạm</string>
@@ -180,10 +178,7 @@
     <string name="fast_forward_audio_names_mute">Tắt tiếng</string>
     <string name="fast_forward_audio_names_lower">Giảm âm lượng</string>
     <string name="game_menu_fast_forward_speed">Tốc độ tua nhanh</string>
-    <string name="settings_category_artwork">Ảnh bìa</string>
     <string name="settings_category_library">Thư viện</string>
-    <string name="settings_category_interface">Giao diện</string>
-    <string name="settings_category_display">Hiển thị</string>
     <string name="settings_category_saves">Dữ liệu lưu</string>
     <string name="main_folder_not_set">Chưa đặt: hãy chọn nơi đặt thư mục Lemuroid-S</string>
     <string name="main_folder_setting_title">Thư mục Lemuroid-S</string>
@@ -356,7 +351,6 @@
     <string name="update_mobile_data_message">Đang dùng dữ liệu di động và Trình tiết kiệm dữ liệu đang bật. Bạn có muốn tải bản cập nhật bằng dữ liệu di động không?</string>
     <string name="update_download_anyway">Tải xuống</string>
     <string name="video_filter_only_for_system">Chỉ cho %1$s</string>
-    <string name="settings_category_sound">Âm thanh</string>
     <string name="settings_title_volume">Âm lượng</string>
     <string name="settings_title_about">Giới thiệu</string>
     <string name="settings_description_about">Phiên bản, ghi công và giấy phép</string>

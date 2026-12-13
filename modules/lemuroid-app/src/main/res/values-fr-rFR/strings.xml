@@ -21,8 +21,6 @@
     <string name="close">Fermer</string>
     <string name="game_page_search_suggestion">Rechercher des jeux</string>
     <string name="settings_category_general">Général</string>
-    <string name="settings_category_input">Systèmes d\'interaction</string>
-    <string name="settings_category_misc">Autre</string>
     <string name="settings_title_enable_autosave">Sauvegarde automatique</string>
     <string name="settings_description_enable_autosave">Enregistrer l\'état lors de la sortie via le menu de jeu</string>
     <string name="settings_title_enable_touch_feedback">Vibrer au toucher</string>
@@ -196,10 +194,7 @@
     <string name="fast_forward_audio_names_mute">Muet</string>
     <string name="fast_forward_audio_names_lower">Volume réduit</string>
     <string name="game_menu_fast_forward_speed">Vitesse d’avance rapide</string>
-    <string name="settings_category_artwork">Jaquettes</string>
     <string name="settings_category_library">Bibliothèque</string>
-    <string name="settings_category_interface">Interface</string>
-    <string name="settings_category_display">Affichage</string>
     <string name="settings_category_saves">Sauvegardes</string>
     <string name="main_folder_not_set">Non défini: choisissez l’emplacement du dossier Lemuroid-S</string>
     <string name="main_folder_setting_title">Dossier Lemuroid-S</string>
@@ -358,7 +353,6 @@
     <string name="update_mobile_data_message">Les données mobiles sont utilisées et l\'Économiseur de données est activé. Voulez-vous télécharger la mise à jour avec les données mobiles ?</string>
     <string name="update_download_anyway">Télécharger</string>
     <string name="video_filter_only_for_system">Uniquement pour %1$s</string>
-    <string name="settings_category_sound">Son</string>
     <string name="settings_title_volume">Volume</string>
     <string name="settings_title_about">À propos</string>
     <string name="settings_description_about">Version, crédits et licences</string>

@@ -21,8 +21,6 @@
     <string name="close">Kapat</string>
     <string name="game_page_search_suggestion">Oyun ara</string>
     <string name="settings_category_general">Genel</string>
-    <string name="settings_category_input">Giriş</string>
-    <string name="settings_category_misc">Çeşitli</string>
     <string name="settings_title_enable_autosave">Durumu otomatik kaydet</string>
     <string name="settings_description_enable_autosave">Oyun menüsü aracılığıyla çıkıldığında durumu kaydet</string>
     <string name="settings_title_enable_touch_feedback">Dokunurken titret</string>
@@ -197,10 +195,7 @@ $SYSTEMS.
     <string name="fast_forward_audio_names_mute">Sessiz</string>
     <string name="fast_forward_audio_names_lower">Sesi kıs</string>
     <string name="game_menu_fast_forward_speed">Hızlı ileri sarma hızı</string>
-    <string name="settings_category_artwork">Kapak görselleri</string>
     <string name="settings_category_library">Kitaplık</string>
-    <string name="settings_category_interface">Arayüz</string>
-    <string name="settings_category_display">Görüntü</string>
     <string name="settings_category_saves">Kayıtlar</string>
     <string name="main_folder_not_set">Ayarlanmadı: lemuroid-S klasörünün yerini seçin</string>
     <string name="main_folder_setting_title">Lemuroid-S klasörü</string>
@@ -359,7 +354,6 @@ $SYSTEMS.
     <string name="update_mobile_data_message">Mobil veri kullanılıyor ve Veri tasarrufu açık. Güncelleme mobil veriyle indirilsin mi?</string>
     <string name="update_download_anyway">İndir</string>
     <string name="video_filter_only_for_system">Yalnızca %1$s için</string>
-    <string name="settings_category_sound">Ses</string>
     <string name="settings_title_volume">Ses düzeyi</string>
     <string name="settings_title_about">Hakkında</string>
     <string name="settings_description_about">Sürüm, emeği geçenler ve lisanslar</string>

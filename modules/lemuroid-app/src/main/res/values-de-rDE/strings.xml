@@ -21,8 +21,6 @@
     <string name="close">Schließen</string>
     <string name="game_page_search_suggestion">Spielsuche</string>
     <string name="settings_category_general">Allgemein</string>
-    <string name="settings_category_input">Eingabe</string>
-    <string name="settings_category_misc">Sonstiges</string>
     <string name="settings_title_enable_autosave">Zustand automatisch speichern</string>
     <string name="settings_description_enable_autosave">Status beim Beenden über das Spielmenü speichern</string>
     <string name="settings_title_enable_touch_feedback">Vibrieren bei Berührung</string>
@@ -196,10 +194,7 @@
     <string name="fast_forward_audio_names_mute">Stumm</string>
     <string name="fast_forward_audio_names_lower">Leiser</string>
     <string name="game_menu_fast_forward_speed">Vorspul-Geschwindigkeit</string>
-    <string name="settings_category_artwork">Cover</string>
     <string name="settings_category_library">Bibliothek</string>
-    <string name="settings_category_interface">Oberfläche</string>
-    <string name="settings_category_display">Anzeige</string>
     <string name="settings_category_saves">Spielstände</string>
     <string name="main_folder_not_set">Nicht festgelegt: wähle, wo der Lemuroid-S-Ordner liegen soll</string>
     <string name="main_folder_setting_title">Lemuroid-S-Ordner</string>
@@ -358,7 +353,6 @@
     <string name="update_mobile_data_message">Mobile Daten werden genutzt und der Datensparmodus ist an. Möchtest du das Update über mobile Daten herunterladen?</string>
     <string name="update_download_anyway">Herunterladen</string>
     <string name="video_filter_only_for_system">Nur für %1$s</string>
-    <string name="settings_category_sound">Ton</string>
     <string name="settings_title_volume">Lautstärke</string>
     <string name="settings_title_about">Über</string>
     <string name="settings_description_about">Version, Danksagungen und Lizenzen</string>

@@ -35,10 +35,7 @@
     <string name="fast_forward_audio_names_mute">Stil</string>
     <string name="fast_forward_audio_names_lower">Sagter</string>
     <string name="game_menu_fast_forward_speed">Spoed van vinnig vorentoe</string>
-    <string name="settings_category_artwork">Omslae</string>
     <string name="settings_category_library">Biblioteek</string>
-    <string name="settings_category_interface">Koppelvlak</string>
-    <string name="settings_category_display">Skerm</string>
     <string name="settings_category_saves">Gestoorde speletjies</string>
     <string name="main_folder_not_set">Nie gestel nie: kies waar die Lemuroid-S-vouer moet wees</string>
     <string name="main_folder_setting_title">Lemuroid-S-vouer</string>
@@ -169,8 +166,6 @@
     <string name="close">Maak toe</string>
     <string name="game_page_search_suggestion">Soek speletjies</string>
     <string name="settings_category_general">Algemeen</string>
-    <string name="settings_category_input">Invoer</string>
-    <string name="settings_category_misc">Diverse</string>
     <string name="settings_title_enable_autosave">Outostoor by uitgaan</string>
     <string name="settings_description_enable_autosave">Stoor outomaties wanneer jy die speletjie toemaak of Lemuroid-S verlaat</string>
     <string name="settings_title_enable_touch_feedback">Vibreer by aanraking</string>
@@ -339,7 +334,6 @@
     <string name="update_mobile_data_message">Mobiele data word gebruik en Datatbespaarder is aan. Wil jy die opdatering oor mobiele data aflaai?</string>
     <string name="update_download_anyway">Laai af</string>
     <string name="video_filter_only_for_system">Net vir %1$s</string>
-    <string name="settings_category_sound">Klank</string>
     <string name="settings_title_volume">Volume</string>
     <string name="settings_title_about">Oor</string>
     <string name="settings_description_about">Weergawe, erkennings en lisensies</string>

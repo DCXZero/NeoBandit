@@ -21,8 +21,6 @@
     <string name="close">Κλείσιμο</string>
     <string name="game_page_search_suggestion">Αναζήτηση παιχνιδιών</string>
     <string name="settings_category_general">Γενικά</string>
-    <string name="settings_category_input">Είσοδος</string>
-    <string name="settings_category_misc">Διάφορα</string>
     <string name="settings_title_enable_autosave">Κατάσταση Αυτόματης Αποθήκευσης</string>
     <string name="settings_description_enable_autosave">Αποθήκευση κατάστασης κατά την έξοδο από το μενού παιχνιδιού</string>
     <string name="settings_title_enable_touch_feedback">Δόνηση κατά το άγγιγμα</string>
@@ -196,10 +194,7 @@
     <string name="fast_forward_audio_names_mute">Σίγαση</string>
     <string name="fast_forward_audio_names_lower">Χαμηλότερη ένταση</string>
     <string name="game_menu_fast_forward_speed">Ταχύτητα γρήγορης προώθησης</string>
-    <string name="settings_category_artwork">Εξώφυλλα</string>
     <string name="settings_category_library">Βιβλιοθήκη</string>
-    <string name="settings_category_interface">Διεπαφή</string>
-    <string name="settings_category_display">Εικόνα</string>
     <string name="settings_category_saves">Αποθηκεύσεις</string>
     <string name="main_folder_not_set">Δεν έχει οριστεί: επιλέξτε πού θα είναι ο φάκελος Lemuroid-S</string>
     <string name="main_folder_setting_title">Φάκελος Lemuroid-S</string>
@@ -358,7 +353,6 @@
     <string name="update_mobile_data_message">Χρησιμοποιούνται δεδομένα κινητής και η Εξοικονόμηση δεδομένων είναι ενεργή. Θέλετε να κατεβάσετε την ενημέρωση με δεδομένα κινητής;</string>
     <string name="update_download_anyway">Λήψη</string>
     <string name="video_filter_only_for_system">Μόνο για %1$s</string>
-    <string name="settings_category_sound">Ήχος</string>
     <string name="settings_title_volume">Ένταση</string>
     <string name="settings_title_about">Σχετικά</string>
     <string name="settings_description_about">Έκδοση, ευχαριστίες και άδειες</string>

@@ -21,8 +21,6 @@
     <string name="close">Închide</string>
     <string name="game_page_search_suggestion">Caută jocuri</string>
     <string name="settings_category_general">Setări generale</string>
-    <string name="settings_category_input">Intrări</string>
-    <string name="settings_category_misc">Diverse</string>
     <string name="settings_title_enable_autosave">Autosalvare in curs</string>
     <string name="settings_description_enable_autosave">Salvează starea la ieșirea din meniul jocului</string>
     <string name="settings_title_enable_touch_feedback">Vibrează la atingere</string>
@@ -184,10 +182,7 @@
     <string name="fast_forward_audio_names_mute">Fără sunet</string>
     <string name="fast_forward_audio_names_lower">Volum redus</string>
     <string name="game_menu_fast_forward_speed">Viteza derulării rapide</string>
-    <string name="settings_category_artwork">Coperți</string>
     <string name="settings_category_library">Bibliotecă</string>
-    <string name="settings_category_interface">Interfață</string>
-    <string name="settings_category_display">Afișaj</string>
     <string name="settings_category_saves">Salvări</string>
     <string name="main_folder_not_set">Nesetat: alege unde va fi dosarul Lemuroid-S</string>
     <string name="main_folder_setting_title">Dosarul Lemuroid-S</string>
@@ -346,7 +341,6 @@
     <string name="update_mobile_data_message">Folosești date mobile și Economizorul de date este activat. Vrei să descarci actualizarea prin date mobile?</string>
     <string name="update_download_anyway">Descarcă</string>
     <string name="video_filter_only_for_system">Doar pentru %1$s</string>
-    <string name="settings_category_sound">Sunet</string>
     <string name="settings_title_volume">Volum</string>
     <string name="settings_title_about">Despre</string>
     <string name="settings_description_about">Versiune, mulțumiri și licențe</string>

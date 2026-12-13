@@ -20,8 +20,6 @@
     <string name="back">Torna</string>
     <string name="close">Tanca</string>
     <string name="settings_category_general">General</string>
-    <string name="settings_category_input">Entrada</string>
-    <string name="settings_category_misc">Altres</string>
     <string name="settings_title_enable_autosave">Estat de desat automàtic</string>
     <string name="settings_title_enable_touch_feedback">Vibrar en tocar</string>
     <string name="settings_title_gamepad_settings">Comandaments físics</string>
@@ -112,10 +110,7 @@
     <string name="fast_forward_audio_names_mute">Silenci</string>
     <string name="fast_forward_audio_names_lower">Volum més baix</string>
     <string name="game_menu_fast_forward_speed">Velocitat d\'avançament ràpid</string>
-    <string name="settings_category_artwork">Caràtules</string>
     <string name="settings_category_library">Biblioteca</string>
-    <string name="settings_category_interface">Interfície</string>
-    <string name="settings_category_display">Pantalla</string>
     <string name="settings_category_saves">Partides desades</string>
     <string name="main_folder_not_set">No definida: tria on va la carpeta Lemuroid-S</string>
     <string name="main_folder_setting_title">Carpeta Lemuroid-S</string>
@@ -339,7 +334,6 @@
     <string name="update_mobile_data_message">S\'estan fent servir dades mòbils i l\'estalvi de dades està activat. Vols baixar l\'actualització amb dades mòbils?</string>
     <string name="update_download_anyway">Baixa</string>
     <string name="video_filter_only_for_system">Només per a %1$s</string>
-    <string name="settings_category_sound">So</string>
     <string name="settings_title_volume">Volum</string>
     <string name="settings_title_about">Quant a</string>
     <string name="settings_description_about">Versió, crèdits i llicències</string>

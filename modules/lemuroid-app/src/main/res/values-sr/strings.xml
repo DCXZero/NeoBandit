@@ -21,8 +21,6 @@
     <string name="close">Затвори</string>
     <string name="game_page_search_suggestion">Претражите игре</string>
     <string name="settings_category_general">Опште</string>
-    <string name="settings_category_input">Улаз</string>
-    <string name="settings_category_misc">Разно</string>
     <string name="settings_title_enable_autosave">Стање аутоматског чувања</string>
     <string name="settings_description_enable_autosave">Сачувај стање када излазим преко менија игре</string>
     <string name="settings_title_enable_touch_feedback">Вибрирај на додир</string>
@@ -196,10 +194,7 @@
     <string name="fast_forward_audio_names_mute">Без звука</string>
     <string name="fast_forward_audio_names_lower">Тише</string>
     <string name="game_menu_fast_forward_speed">Брзина убрзавања</string>
-    <string name="settings_category_artwork">Омоти</string>
     <string name="settings_category_library">Библиотека</string>
-    <string name="settings_category_interface">Интерфејс</string>
-    <string name="settings_category_display">Приказ</string>
     <string name="settings_category_saves">Сачуване игре</string>
     <string name="main_folder_not_set">Није подешено: изаберите где ће бити фасцикла Lemuroid-S</string>
     <string name="main_folder_setting_title">Фасцикла Lemuroid-S</string>
@@ -358,7 +353,6 @@
     <string name="update_mobile_data_message">Користе се мобилни подаци и Уштеда података је укључена. Да ли желиш да преузмеш ажурирање преко мобилних података?</string>
     <string name="update_download_anyway">Преузми</string>
     <string name="video_filter_only_for_system">Само за %1$s</string>
-    <string name="settings_category_sound">Звук</string>
     <string name="settings_title_volume">Јачина звука</string>
     <string name="settings_title_about">О апликацији</string>
     <string name="settings_description_about">Верзија, захвалнице и лиценце</string>

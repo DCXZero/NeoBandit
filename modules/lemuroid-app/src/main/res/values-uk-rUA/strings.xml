@@ -21,8 +21,6 @@
     <string name="close">Закрити</string>
     <string name="game_page_search_suggestion">Пошук ігор</string>
     <string name="settings_category_general">Загальне</string>
-    <string name="settings_category_input">Введення</string>
-    <string name="settings_category_misc">Інші налаштування</string>
     <string name="settings_title_enable_autosave">Стан автозбереження</string>
     <string name="settings_description_enable_autosave">Зберігати стан при виході з ігрового меню</string>
     <string name="settings_title_enable_touch_feedback">Вібрувати при дотику</string>
@@ -196,10 +194,7 @@
     <string name="fast_forward_audio_names_mute">Без звуку</string>
     <string name="fast_forward_audio_names_lower">Тихіше</string>
     <string name="game_menu_fast_forward_speed">Швидкість прискорення</string>
-    <string name="settings_category_artwork">Обкладинки</string>
     <string name="settings_category_library">Бібліотека</string>
-    <string name="settings_category_interface">Інтерфейс</string>
-    <string name="settings_category_display">Зображення</string>
     <string name="settings_category_saves">Збереження</string>
     <string name="main_folder_not_set">Не задано: виберіть, де буде папка Lemuroid-S</string>
     <string name="main_folder_setting_title">Папка Lemuroid-S</string>
@@ -357,7 +352,6 @@
     <string name="update_mobile_data_message">Використовується мобільний інтернет, і ввімкнено заощадження трафіку. Завантажити оновлення через мобільний інтернет?</string>
     <string name="update_download_anyway">Завантажити</string>
     <string name="video_filter_only_for_system">Лише для %1$s</string>
-    <string name="settings_category_sound">Звук</string>
     <string name="settings_title_volume">Гучність</string>
     <string name="settings_title_about">Про застосунок</string>
     <string name="settings_description_about">Версія, подяки та ліцензії</string>

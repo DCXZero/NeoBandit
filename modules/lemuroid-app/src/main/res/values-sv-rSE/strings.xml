@@ -21,8 +21,6 @@
     <string name="close">Stäng</string>
     <string name="game_page_search_suggestion">Sök efter spel</string>
     <string name="settings_category_general">Allmänt</string>
-    <string name="settings_category_input">Inmatning</string>
-    <string name="settings_category_misc">Övrigt</string>
     <string name="settings_title_enable_autosave">Automatisk lägessparning</string>
     <string name="settings_description_enable_autosave">Spara tillståndet vid avslutning från spelmenyn</string>
     <string name="settings_title_enable_touch_feedback">Vibrera vid tryck</string>
@@ -197,10 +195,7 @@
     <string name="fast_forward_audio_names_mute">Tyst</string>
     <string name="fast_forward_audio_names_lower">Lägre volym</string>
     <string name="game_menu_fast_forward_speed">Snabbspolningshastighet</string>
-    <string name="settings_category_artwork">Omslag</string>
     <string name="settings_category_library">Bibliotek</string>
-    <string name="settings_category_interface">Gränssnitt</string>
-    <string name="settings_category_display">Bild</string>
     <string name="settings_category_saves">Sparfiler</string>
     <string name="main_folder_not_set">Inte vald: välj var Lemuroid-S-mappen ska ligga</string>
     <string name="main_folder_setting_title">Lemuroid-S-mappen</string>
@@ -358,7 +353,6 @@
     <string name="update_mobile_data_message">Mobildata används och Databesparing är på. Vill du ladda ned uppdateringen via mobildata?</string>
     <string name="update_download_anyway">Ladda ned</string>
     <string name="video_filter_only_for_system">Endast för %1$s</string>
-    <string name="settings_category_sound">Ljud</string>
     <string name="settings_title_volume">Volym</string>
     <string name="settings_title_about">Om</string>
     <string name="settings_description_about">Version, tack och licenser</string>

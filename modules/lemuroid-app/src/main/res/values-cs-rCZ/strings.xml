@@ -21,8 +21,6 @@
     <string name="close">Zavřít</string>
     <string name="game_page_search_suggestion">Hledat hry</string>
     <string name="settings_category_general">Obecné</string>
-    <string name="settings_category_input">Vstup</string>
-    <string name="settings_category_misc">Ostatní</string>
     <string name="settings_title_enable_autosave">Stav automatického uložení</string>
     <string name="settings_description_enable_autosave">Uložit stav při ukončení v nabídce hry</string>
     <string name="settings_title_enable_touch_feedback">Vibrace při dotyku</string>
@@ -195,10 +193,7 @@
     <string name="fast_forward_audio_names_mute">Ztlumit</string>
     <string name="fast_forward_audio_names_lower">Snížit hlasitost</string>
     <string name="game_menu_fast_forward_speed">Rychlost zrychlení</string>
-    <string name="settings_category_artwork">Obaly</string>
     <string name="settings_category_library">Knihovna</string>
-    <string name="settings_category_interface">Rozhraní</string>
-    <string name="settings_category_display">Zobrazení</string>
     <string name="settings_category_saves">Uložené hry</string>
     <string name="main_folder_not_set">Nenastaveno: zvolte, kde bude složka Lemuroid-S</string>
     <string name="main_folder_setting_title">Složka Lemuroid-S</string>
@@ -357,7 +352,6 @@
     <string name="update_mobile_data_message">Používáte mobilní data a Spořič dat je zapnutý. Chcete aktualizaci stáhnout přes mobilní data?</string>
     <string name="update_download_anyway">Stáhnout</string>
     <string name="video_filter_only_for_system">Jen pro %1$s</string>
-    <string name="settings_category_sound">Zvuk</string>
     <string name="settings_title_volume">Hlasitost</string>
     <string name="settings_title_about">O aplikaci</string>
     <string name="settings_description_about">Verze, poděkování a licence</string>

@@ -18,8 +18,6 @@
     <string name="save_sync">Mentés szinkronizáció</string>
     <string name="show_all">Összes</string>
     <string name="settings_category_general">Általános</string>
-    <string name="settings_category_input">Bemenet</string>
-    <string name="settings_category_misc">Egyéb</string>
     <string name="settings_title_enable_autosave">Automatikus mentés</string>
     <string name="settings_title_enable_touch_feedback">Érintéskor vibrálás</string>
     <string name="settings_title_tilt_sensitivity">Döntés-szenzor érzékenység</string>
@@ -67,10 +65,7 @@
     <string name="fast_forward_audio_names_mute">Némítás</string>
     <string name="fast_forward_audio_names_lower">Halkabb</string>
     <string name="game_menu_fast_forward_speed">Gyorsítás sebessége</string>
-    <string name="settings_category_artwork">Borítók</string>
     <string name="settings_category_library">Könyvtár</string>
-    <string name="settings_category_interface">Felület</string>
-    <string name="settings_category_display">Megjelenítés</string>
     <string name="settings_category_saves">Mentések</string>
     <string name="main_folder_not_set">Nincs beállítva: válaszd ki, hol legyen a Lemuroid-S mappa</string>
     <string name="main_folder_setting_title">Lemuroid-S mappa</string>
@@ -339,7 +334,6 @@
     <string name="update_mobile_data_message">Mobiladatot használsz, és az Adatforgalom-csökkentő be van kapcsolva. Letöltöd a frissítést mobiladaton?</string>
     <string name="update_download_anyway">Letöltés</string>
     <string name="video_filter_only_for_system">Csak ehhez: %1$s</string>
-    <string name="settings_category_sound">Hang</string>
     <string name="settings_title_volume">Hangerő</string>
     <string name="settings_title_about">Névjegy</string>
     <string name="settings_description_about">Verzió, köszönetnyilvánítás és licencek</string>

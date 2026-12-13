@@ -18,8 +18,6 @@
     <string name="save_sync">שמור סנכרון</string>
     <string name="show_all">הראה הכל</string>
     <string name="settings_category_general">כללי</string>
-    <string name="settings_category_input">קלט</string>
-    <string name="settings_category_misc">שונות</string>
     <string name="settings_title_enable_autosave">מצב שמירה אוטומטית</string>
     <string name="settings_title_enable_touch_feedback">רטט במגע</string>
     <string name="settings_title_tilt_sensitivity">רגישות חיישן ההטייה</string>
@@ -143,10 +141,7 @@
     <string name="fast_forward_audio_names_mute">השתקה</string>
     <string name="fast_forward_audio_names_lower">עוצמה נמוכה יותר</string>
     <string name="game_menu_fast_forward_speed">מהירות הרצה מהירה</string>
-    <string name="settings_category_artwork">עטיפות</string>
     <string name="settings_category_library">ספרייה</string>
-    <string name="settings_category_interface">ממשק</string>
-    <string name="settings_category_display">תצוגה</string>
     <string name="settings_category_saves">שמירות</string>
     <string name="main_folder_not_set">לא הוגדרה: יש לבחור היכן תהיה תיקיית Lemuroid-S</string>
     <string name="main_folder_setting_title">תיקיית Lemuroid-S</string>
@@ -350,7 +345,6 @@
     <string name="update_mobile_data_message">נעשה שימוש בחבילת גלישה וחוסך הנתונים פועל. להוריד את העדכון בחבילת הגלישה?</string>
     <string name="update_download_anyway">הורדה</string>
     <string name="video_filter_only_for_system">רק עבור %1$s</string>
-    <string name="settings_category_sound">צליל</string>
     <string name="settings_title_volume">עוצמת קול</string>
     <string name="settings_title_about">אודות</string>
     <string name="settings_description_about">גרסה, קרדיטים ורישיונות</string>

@@ -21,8 +21,6 @@
     <string name="close">Sulje</string>
     <string name="game_page_search_suggestion">Etsi pelejä</string>
     <string name="settings_category_general">Yleiset</string>
-    <string name="settings_category_input">Input</string>
-    <string name="settings_category_misc">Sekalaiset</string>
     <string name="settings_title_enable_autosave">Autosave state</string>
     <string name="settings_description_enable_autosave">Tallenna tila poistuttaessa pelivalikosta</string>
     <string name="settings_title_enable_touch_feedback">Värinä kosketettaessa</string>
@@ -190,10 +188,7 @@
     <string name="fast_forward_audio_names_mute">Mykistetty</string>
     <string name="fast_forward_audio_names_lower">Hiljaisempi</string>
     <string name="game_menu_fast_forward_speed">Pikakelauksen nopeus</string>
-    <string name="settings_category_artwork">Kansikuvat</string>
     <string name="settings_category_library">Kirjasto</string>
-    <string name="settings_category_interface">Käyttöliittymä</string>
-    <string name="settings_category_display">Näyttö</string>
     <string name="settings_category_saves">Tallennukset</string>
     <string name="main_folder_not_set">Ei asetettu: valitse Lemuroid-S-kansion sijainti</string>
     <string name="main_folder_setting_title">Lemuroid-S-kansio</string>
@@ -354,7 +349,6 @@
     <string name="update_mobile_data_message">Mobiilidata on käytössä ja Datan säästö on päällä. Haluatko ladata päivityksen mobiilidatalla?</string>
     <string name="update_download_anyway">Lataa</string>
     <string name="video_filter_only_for_system">Vain: %1$s</string>
-    <string name="settings_category_sound">Ääni</string>
     <string name="settings_title_volume">Äänenvoimakkuus</string>
     <string name="settings_title_about">Tietoja</string>
     <string name="settings_description_about">Versio, kiitokset ja lisenssit</string>

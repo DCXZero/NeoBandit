@@ -49,12 +49,16 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.BatterySaver
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.Contrast
 import androidx.compose.material.icons.filled.DarkMode
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.FastForward
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Folder
@@ -66,6 +70,8 @@ import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.RestartAlt
+import androidx.compose.material.icons.filled.Save
+import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Speed
@@ -73,6 +79,7 @@ import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.Vibration
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -145,6 +152,7 @@ import com.swordfish.lemuroid.app.mobile.feature.main.CustomNameDialog
 import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
 import com.swordfish.lemuroid.app.mobile.feature.main.softCornerLight
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
+import com.swordfish.lemuroid.app.mobile.feature.settings.general.AutosaveWarningDialog
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_DEFAULT
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_PRESETS
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER
@@ -1456,14 +1464,9 @@ private fun SettingsScreen(
                 modifier = Modifier.padding(start = 8.dp, bottom = 8.dp),
             )
         }
+        // Lemuroid-S: the same cards, in the same order, as All settings; only what's worth changing
+        // from the sofa (the rest is in All settings).
         settingsCategory(R.string.settings_category_library)
-        item("roms") {
-            TVListRow(
-                stringResource(R.string.tv_choose_roms_folder),
-                actions.chooseRomsFolder,
-                icon = Icons.Filled.Folder,
-            )
-        }
         item("rescan") {
             if (home.scanInProgress) {
                 TVListRow(
@@ -1479,18 +1482,31 @@ private fun SettingsScreen(
                 )
             }
         }
-        if (actions.saveSyncManager.isSupported() && actions.saveSyncManager.isConfigured()) {
-            item("sync") {
-                TVListRow(
-                    stringResource(R.string.save_sync),
-                    { SaveSyncWork.enqueueManualWork(actions.appContext) },
-                    icon = Icons.Filled.CloudSync,
-                    enabled = !home.indexInProgress,
-                )
-            }
+        item("roms") {
+            TVListRow(
+                stringResource(R.string.tv_choose_roms_folder),
+                actions.chooseRomsFolder,
+                icon = Icons.Filled.Folder,
+            )
+        }
+        item("downloads") {
+            TVListRow(
+                stringResource(R.string.downloads_title),
+                { actions.openSettings(MainRoute.SETTINGS_DOWNLOADS) },
+                supporting = stringResource(R.string.downloads_description),
+                icon = Icons.Filled.Download,
+            )
         }
 
-        settingsCategory(R.string.settings_category_interface)
+        settingsCategory(R.string.settings_category_appearance)
+        item("last") {
+            SwitchRow(
+                R.string.pref_key_open_last_game,
+                R.string.settings_title_open_last_game,
+                R.string.settings_description_open_last_game,
+                Icons.Filled.PlayArrow,
+            )
+        }
         item("start") {
             val state =
                 indexPreferenceState(
@@ -1517,8 +1533,6 @@ private fun SettingsScreen(
                 enabled = LocalDarkTheme.current,
             )
         }
-
-        settingsCategory(R.string.settings_category_artwork)
         item("artwork") {
             val state =
                 indexPreferenceState(
@@ -1535,15 +1549,23 @@ private fun SettingsScreen(
             ) { state.value = it }
         }
 
-        settingsCategory(R.string.settings_category_display)
-        item("half") {
-            SwitchRow(
-                R.string.pref_key_half_frame_rate,
-                R.string.settings_title_half_frame_rate,
-                R.string.settings_description_half_frame_rate,
-                Icons.Filled.Speed,
+        settingsCategory(R.string.settings_category_video_and_sound)
+        item("filter") {
+            val filterNames = stringListResource(R.array.pref_key_shader_filter_display_names)
+            val filter =
+                indexPreferenceState(
+                    R.string.pref_key_shader_filter,
+                    SettingsManager.DEFAULT_SHADER_FILTER,
+                    stringListResource(R.array.pref_key_shader_filter_values),
+                )
+            TVListRow(
+                stringResource(R.string.display_filter),
+                { actions.openSettings(MainRoute.SETTINGS_VIDEO_FILTER) },
+                supporting = filterNames.getOrNull(filter.value),
+                icon = Icons.Filled.AutoAwesome,
             )
         }
+        item("volume") { VolumeRow() }
         item("fps") {
             // Off, FPS or Detailed, with a note on values devices don't let apps read.
             val context = LocalContext.current
@@ -1560,11 +1582,54 @@ private fun SettingsScreen(
                 SettingsManager.setFramerateMode(context, it)
             }
         }
+        item("half") {
+            SwitchRow(
+                R.string.pref_key_half_frame_rate,
+                R.string.settings_title_half_frame_rate,
+                R.string.settings_description_half_frame_rate,
+                Icons.Filled.BatterySaver,
+            )
+        }
 
-        settingsCategory(R.string.settings_category_sound)
-        item("volume") { VolumeRow() }
+        settingsCategory(R.string.settings_category_saves)
+        item("autosave") {
+            var showWarning by remember { mutableStateOf(false) }
+            SwitchRow(
+                R.string.pref_key_autosave,
+                R.string.settings_title_enable_autosave,
+                R.string.settings_description_enable_autosave,
+                Icons.Filled.Save,
+                default = true,
+            ) { if (it) showWarning = true }
+            if (showWarning) AutosaveWarningDialog { showWarning = false }
+        }
+        item("periodic") {
+            val state =
+                indexPreferenceState(
+                    R.string.pref_key_periodic_autosave_minutes,
+                    "30",
+                    stringListResource(R.array.pref_key_periodic_autosave_values),
+                )
+            ChoiceRow(
+                stringResource(R.string.settings_title_periodic_autosave),
+                stringListResource(R.array.pref_key_periodic_autosave_display_names),
+                state.value,
+                Icons.Filled.Schedule,
+                { choice = it },
+            ) { state.value = it }
+        }
+        if (actions.saveSyncManager.isSupported() && actions.saveSyncManager.isConfigured()) {
+            item("sync") {
+                TVListRow(
+                    stringResource(R.string.save_sync),
+                    { SaveSyncWork.enqueueManualWork(actions.appContext) },
+                    icon = Icons.Filled.CloudSync,
+                    enabled = !home.indexInProgress,
+                )
+            }
+        }
 
-        settingsCategory(R.string.settings_category_input)
+        settingsCategory(R.string.settings_category_controls)
         item("mapping") {
             TVListRow(
                 stringResource(R.string.settings_title_gamepad_settings),
@@ -1572,8 +1637,31 @@ private fun SettingsScreen(
                 icon = Icons.Filled.Gamepad,
             )
         }
+        item("rumble") {
+            SwitchRow(
+                R.string.pref_key_enable_rumble,
+                R.string.settings_title_enable_rumble,
+                R.string.settings_description_enable_rumble,
+                Icons.Filled.Vibration,
+            )
+        }
+        item("ffspeed") {
+            val state =
+                indexPreferenceState(
+                    R.string.pref_key_fast_forward_speed,
+                    SettingsManager.DEFAULT_FAST_FORWARD_SPEED,
+                    stringListResource(R.array.pref_key_fast_forward_speed_values),
+                )
+            ChoiceRow(
+                stringResource(R.string.settings_title_fast_forward_speed),
+                stringListResource(R.array.pref_key_fast_forward_speed_display_names),
+                state.value,
+                Icons.Filled.FastForward,
+                { choice = it },
+            ) { state.value = it }
+        }
 
-        settingsCategory(R.string.settings_category_misc)
+        settingsCategory(R.string.settings_category_more)
         item("all") {
             TVListRow(
                 stringResource(R.string.tv_all_settings),
@@ -1731,14 +1819,19 @@ private fun SwitchRow(
     description: Int,
     icon: ImageVector,
     enabled: Boolean = true,
+    default: Boolean = false,
+    onChange: ((Boolean) -> Unit)? = null,
 ) {
-    val state = booleanPreferenceState(key, false)
+    val state = booleanPreferenceState(key, default)
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
     val colors = MaterialTheme.colorScheme
     TVListRow(
         stringResource(title),
-        { state.value = !state.value },
+        {
+            state.value = !state.value
+            onChange?.invoke(state.value)
+        },
         supporting = stringResource(description),
         icon = icon,
         enabled = enabled,

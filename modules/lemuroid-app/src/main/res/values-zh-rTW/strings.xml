@@ -21,8 +21,6 @@
     <string name="close">關閉</string>
     <string name="game_page_search_suggestion">搜尋遊戲</string>
     <string name="settings_category_general">一般設定</string>
-    <string name="settings_category_input">輸入設定</string>
-    <string name="settings_category_misc">其他設定</string>
     <string name="settings_title_enable_autosave">自動儲存</string>
     <string name="settings_description_enable_autosave">透過遊戲選單退出時保存狀態</string>
     <string name="settings_title_enable_touch_feedback">觸控時震動</string>
@@ -181,10 +179,7 @@
     <string name="fast_forward_audio_names_mute">靜音</string>
     <string name="fast_forward_audio_names_lower">降低音量</string>
     <string name="game_menu_fast_forward_speed">快轉速度</string>
-    <string name="settings_category_artwork">封面</string>
     <string name="settings_category_library">遊戲庫</string>
-    <string name="settings_category_interface">介面</string>
-    <string name="settings_category_display">顯示</string>
     <string name="settings_category_saves">存檔</string>
     <string name="main_folder_not_set">尚未設定：請選擇 Lemuroid-S 資料夾的位置</string>
     <string name="main_folder_setting_title">Lemuroid-S 資料夾</string>
@@ -355,7 +350,6 @@
     <string name="update_mobile_data_message">正在使用行動數據，且數據節省模式已開啟。要使用行動數據下載更新嗎？</string>
     <string name="update_download_anyway">下載</string>
     <string name="video_filter_only_for_system">僅限 %1$s</string>
-    <string name="settings_category_sound">聲音</string>
     <string name="settings_title_volume">音量</string>
     <string name="settings_title_about">關於</string>
     <string name="settings_description_about">版本、致謝與授權</string>
