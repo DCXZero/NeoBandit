@@ -73,17 +73,26 @@ void Environment::deinitialize() {
 }
 
 void Environment::updateVariable(const std::string& key, const std::string& value) {
-    auto current = variables[key];
-    current.key = key;
+    std::lock_guard<std::mutex> lock(variablesLock);
+    pendingVariables[key] = value;
+}
 
-    if (value != current.value) {
-        current.value = value;
-        variables[key] = current;
-        dirtyVariables = true;
+// Lemuroid-S: called with variablesLock held, on the emulation thread.
+void Environment::applyPendingVariables() {
+    for (auto& pending : pendingVariables) {
+        auto& current = variables[pending.first];
+        current.key = pending.first;
+        if (pending.second != current.value) {
+            current.value = pending.second;
+            dirtyVariables = true;
+        }
     }
+    pendingVariables.clear();
 }
 
 bool Environment::environment_handle_set_variables(const struct retro_variable* received) {
+    std::lock_guard<std::mutex> lock(variablesLock);
+    applyPendingVariables();
     unsigned count = 0;
     while (received[count].key != nullptr) {
         LOGD("Received variable %s: %s", received[count].key, received[count].value);
@@ -115,6 +124,8 @@ bool Environment::environment_handle_set_variables(const struct retro_variable* 
 
 bool Environment::environment_handle_get_variable(struct retro_variable* requested) {
     LOGD("Variable requested %s", requested->key);
+    std::lock_guard<std::mutex> lock(variablesLock);
+    applyPendingVariables();
     auto foundVariable = variables.find(std::string(requested->key));
 
     if (foundVariable == variables.end()) {
@@ -269,6 +280,8 @@ bool Environment::handle_callback_environment(unsigned cmd, void *data) {
             return environment_handle_set_variables(static_cast<const struct retro_variable*>(data));
 
         case RETRO_ENVIRONMENT_GET_VARIABLE_UPDATE: {
+            std::lock_guard<std::mutex> lock(variablesLock);
+            applyPendingVariables();
             LOGD("Called RETRO_ENVIRONMENT_GET_VARIABLE_UPDATE. Is dirty?: %d", dirtyVariables);
             *((bool*) data) = dirtyVariables;
             dirtyVariables = false;
@@ -472,13 +485,26 @@ float Environment::getGameGeometryAspectRatio() const {
 const std::vector<struct Variable> Environment::getVariables() const {
     std::vector<struct Variable> result;
 
+    // Lemuroid-S: read from the app's thread: a copy, with the values still waiting for the core.
+    std::lock_guard<std::mutex> lock(variablesLock);
     std::for_each(
         variables.begin(),
         variables.end(),
-        [&](std::pair<std::string, struct Variable> item) {
-            result.push_back(item.second);
+        [&](const std::pair<const std::string, struct Variable>& item) {
+            struct Variable variable = item.second;
+            auto pending = pendingVariables.find(item.first);
+            if (pending != pendingVariables.end()) variable.value = pending->second;
+            result.push_back(variable);
         }
     );
+    for (auto& pending : pendingVariables) {
+        if (variables.find(pending.first) == variables.end()) {
+            struct Variable variable;
+            variable.key = pending.first;
+            variable.value = pending.second;
+            result.push_back(variable);
+        }
+    }
 
     std::sort(
         result.begin(),

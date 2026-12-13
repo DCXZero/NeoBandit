@@ -159,6 +159,11 @@ private:
 
     std::unordered_map<std::string, struct Variable> variables;
     bool dirtyVariables = false;
+    // Lemuroid-S: values set from the app's thread wait here; the emulation thread moves them into
+    // [variables] (applyPendingVariables), so the core never reads a value while it's being changed.
+    std::unordered_map<std::string, std::string> pendingVariables;
+    mutable std::mutex variablesLock;
+    void applyPendingVariables();
 
     std::vector<std::vector<struct Controller>> controllers;
 

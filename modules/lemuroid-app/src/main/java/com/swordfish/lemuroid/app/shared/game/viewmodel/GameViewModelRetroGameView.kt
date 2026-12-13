@@ -246,7 +246,10 @@ class GameViewModelRetroGameView(
 
         // Lemuroid-S: FBNeo reads the game's cheat file as the game loads, so it's fetched first.
         if (FbneoCheats.supports(systemCoreConfig.coreID)) {
-            withContext(Dispatchers.IO) { FbneoCheats.downloadIfMissing(applicationContext, game) }
+            withContext(Dispatchers.IO) {
+                runCatching { FbneoCheats.downloadIfMissing(applicationContext, game) }
+                    .onFailure { Timber.w(it, "FBNeo cheats not saved") }
+            }
         }
 
         val loadingStatesFlow =

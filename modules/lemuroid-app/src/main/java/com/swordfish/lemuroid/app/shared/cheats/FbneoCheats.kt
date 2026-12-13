@@ -6,11 +6,13 @@ import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
+import com.swordfish.lemuroid.lib.storage.LowStorage
 import com.swordfish.libretrodroid.Variable
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import timber.log.Timber
 import java.io.File
+import java.io.IOException
 import java.util.concurrent.TimeUnit
 
 /**
@@ -48,44 +50,106 @@ object FbneoCheats {
         }.getOrDefault(false)
 
     /**
-     * Downloads [game]'s cheat file into the core's folder if it isn't there yet. Games without one are
-     * remembered for a while, so their loading isn't slowed down each time. Returns true when a file
-     * was downloaded. Blocks: call it off the main thread.
+     * Downloads [game]'s cheat file into the core's folder if it isn't there yet, with the files it
+     * includes (a clone's file can be just `include "parent"`). Games without one are remembered for a
+     * while, so their loading isn't slowed down each time; [ignoreMissingMarker] (Download resources)
+     * asks again anyway. Returns true when a file was downloaded. Blocks: call it off the main thread.
+     * Throws only when the storage is full.
      */
     fun downloadIfMissing(
         context: Context,
         game: Game,
+        ignoreMissingMarker: Boolean = false,
     ): Boolean {
         val romset = romset(game) ?: return false
-        val file = File(cheatsFolder(context), "$romset.ini")
-        if (file.exists()) return false
+        val folder = cheatsFolder(context)
+        if (File(folder, "$romset.ini").exists()) return false
         val missingMarker = File(File(context.cacheDir, MISSING_FOLDER), romset)
-        if (System.currentTimeMillis() - missingMarker.lastModified() < MISSING_RETRY_MILLIS) return false
-        return runCatching {
-            val request = Request.Builder().url("$DATABASE_URL$romset.ini").build()
+        val recentlyMissing = System.currentTimeMillis() - missingMarker.lastModified() < MISSING_RETRY_MILLIS
+        if (!ignoreMissingMarker && recentlyMissing) return false
+        return try {
+            when (val result = fetch(romset)) {
+                is Fetch.Found -> {
+                    save(folder, romset, result.bytes, depth = 0)
+                    true
+                }
+
+                Fetch.NotFound -> {
+                    missingMarker.parentFile?.mkdirs()
+                    missingMarker.writeText("")
+                    missingMarker.setLastModified(System.currentTimeMillis())
+                    false
+                }
+
+                Fetch.Failed -> {
+                    false
+                }
+            }
+        } catch (e: IOException) {
+            if (LowStorage.isCause(e)) throw e
+            Timber.w(e, "Could not save FBNeo cheats of $romset")
+            false
+        }
+    }
+
+    private sealed interface Fetch {
+        class Found(
+            val bytes: ByteArray,
+        ) : Fetch
+
+        object NotFound : Fetch
+
+        object Failed : Fetch
+    }
+
+    /** Downloads one cheat file; an answer that isn't one (a Wi-Fi login page...) is a failure. */
+    private fun fetch(name: String): Fetch =
+        try {
+            val request = Request.Builder().url("$DATABASE_URL$name.ini").build()
             httpClient.newCall(request).execute().use { response ->
                 when {
                     response.isSuccessful -> {
-                        val bytes = response.body?.bytes() ?: return@use false
-                        file.parentFile?.mkdirs()
-                        file.writeBytesAtomic(bytes)
-                        true
+                        val bytes = response.body?.bytes()
+                        if (bytes != null && CHEAT_FILE.containsMatchIn(String(bytes, Charsets.ISO_8859_1))) {
+                            Fetch.Found(bytes)
+                        } else {
+                            Fetch.Failed
+                        }
                     }
 
                     response.code == HTTP_NOT_FOUND -> {
-                        missingMarker.parentFile?.mkdirs()
-                        missingMarker.writeText("")
-                        missingMarker.setLastModified(System.currentTimeMillis())
-                        false
+                        Fetch.NotFound
                     }
 
                     else -> {
-                        false
+                        Fetch.Failed
                     }
                 }
             }
-        }.onFailure { Timber.w(it, "Could not download FBNeo cheats of $romset") }
-            .getOrDefault(false)
+        } catch (e: IOException) {
+            Timber.w(e, "Could not download FBNeo cheats $name")
+            Fetch.Failed
+        }
+
+    /** Saves a file after the files it includes, so a game's file is only there once complete. */
+    private fun save(
+        folder: File,
+        name: String,
+        bytes: ByteArray,
+        depth: Int,
+    ) {
+        if (depth < MAX_INCLUDE_DEPTH) {
+            INCLUDE
+                .findAll(String(bytes, Charsets.ISO_8859_1))
+                .map { it.groupValues[1] }
+                .filter { isValidName(it) && !File(folder, "$it.ini").exists() && !File(folder, "$it.dat").exists() }
+                .toList()
+                .forEach { included ->
+                    (fetch(included) as? Fetch.Found)?.let { save(folder, included, it.bytes, depth + 1) }
+                }
+        }
+        folder.mkdirs()
+        File(folder, "$name.ini").writeBytesAtomic(bytes)
     }
 
     /** The cheats among the core's options, in the file's order. */
@@ -116,7 +180,10 @@ object FbneoCheats {
     private fun romset(game: Game): String? =
         game.fileName
             .substringBeforeLast('.')
-            .takeIf { it.isNotBlank() && it.all { c -> c.isLetterOrDigit() || c == '_' || c == '-' } }
+            .takeIf { isValidName(it) }
+
+    private fun isValidName(name: String) =
+        name.isNotBlank() && name.all { it.isLetterOrDigit() || it == '_' || it == '-' }
 
     private fun cheatsFolder(context: Context) =
         File(File(DirectoriesManager(context).getSystemDirectory(), "fbneo"), "cheats")
@@ -137,6 +204,9 @@ object FbneoCheats {
     private const val MISSING_FOLDER = "fbneo-cheats-missing"
     private const val MISSING_RETRY_MILLIS = 14L * 24 * 60 * 60 * 1000
     private const val HTTP_NOT_FOUND = 404
+    private const val MAX_INCLUDE_DEPTH = 2
+    private val CHEAT_FILE = Regex("^\\s*(cheat|include)\\s*\"", setOf(RegexOption.IGNORE_CASE, RegexOption.MULTILINE))
+    private val INCLUDE = Regex("^\\s*include\\s*\"([^\"]+)\"", setOf(RegexOption.IGNORE_CASE, RegexOption.MULTILINE))
 }
 
 /**

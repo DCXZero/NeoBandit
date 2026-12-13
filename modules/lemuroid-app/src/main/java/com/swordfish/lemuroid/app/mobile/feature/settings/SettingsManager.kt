@@ -32,7 +32,7 @@ class SettingsManager(
      * Lemuroid-S: HD mode is one of the display filters ("hd"), instead of a switch that hid the
      * filters; its quality slider is used while it's the chosen filter.
      */
-    suspend fun screenFilter() = stringPreference(R.string.pref_key_shader_filter, DEFAULT_SHADER_FILTER)
+    suspend fun screenFilter() = migrated(stringPreference(R.string.pref_key_shader_filter, DEFAULT_SHADER_FILTER))
 
     suspend fun hdMode() = screenFilter() == HD_FILTER
 
@@ -45,8 +45,11 @@ class SettingsManager(
                     .asFlow()
                     .first()
             }
-        return if (own == SYSTEM_DEFAULT) screenFilter() else own
+        return if (own == SYSTEM_DEFAULT) screenFilter() else migrated(own)
     }
+
+    /** Lemuroid-S: a removed filter read before its stored value is migrated (xBR is now HD). */
+    private fun migrated(filter: String) = if (filter == REMOVED_XBR_FILTER) HD_FILTER else filter
 
     suspend fun hdMode(systemDbName: String) = screenFilter(systemDbName) == HD_FILTER
 
@@ -189,6 +192,7 @@ class SettingsManager(
         const val DEFAULT_FAST_FORWARD_VOLUME_STEPS = 2
         const val DEFAULT_FAST_FORWARD_AUDIO = "lower"
         const val HD_FILTER = "hd"
+        private const val REMOVED_XBR_FILTER = "xbr"
 
         /** Lemuroid-S: Sharp: faithful, the lightest, and right at any resolution. */
         const val DEFAULT_SHADER_FILTER = "sharp"
@@ -210,8 +214,10 @@ class SettingsManager(
             val systemPrefix = context.getString(R.string.pref_key_shader_filter_system_prefix)
             val keys =
                 prefs.all
-                    .filter { (key, value) -> (key == generalKey || key.startsWith(systemPrefix)) && value == "xbr" }
-                    .keys
+                    .filter { (key, value) ->
+                        (key == generalKey || key.startsWith(systemPrefix)) &&
+                            value == REMOVED_XBR_FILTER
+                    }.keys
             if (keys.isEmpty()) return
             prefs.edit { keys.forEach { putString(it, HD_FILTER) } }
         }

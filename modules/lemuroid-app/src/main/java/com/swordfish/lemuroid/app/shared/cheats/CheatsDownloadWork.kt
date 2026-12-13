@@ -59,7 +59,7 @@ class CheatsDownloadWork(
                 // Lemuroid-S: FBNeo games get FBNeo's own cheat file (the core reads it as the game loads).
                 val got =
                     if (FbneoCheats.supports(game)) {
-                        FbneoCheats.downloadIfMissing(applicationContext, game)
+                        FbneoCheats.downloadIfMissing(applicationContext, game, ignoreMissingMarker = true)
                     } else {
                         store.downloadIfMissing(game)
                     }
