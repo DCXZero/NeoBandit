@@ -385,6 +385,7 @@
     <string name="cheats_warning">Huijauskoodit voivat vioittaa tallennuksiasi. Tee tilan tallennus ennen kuin otat koodin käyttöön.</string>
     <string name="cheats_loading">Etsitään huijauskoodeja…</string>
     <string name="cheats_none">Tälle pelille ei löytynyt huijauskoodeja. Voit lisätä omia.</string>
+    <string name="cheats_none_short">Ei huijauskoodeja</string>
     <string name="cheats_download_failed">Tämän pelin huijauskoodeja ei voitu ladata. Tarkista yhteys ja yritä uudelleen.</string>
     <string name="cheats_retry">Yritä uudelleen</string>
     <string name="cheats_add">Lisää huijauskoodi</string>

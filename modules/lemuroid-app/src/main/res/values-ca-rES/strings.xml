@@ -370,6 +370,7 @@
     <string name="cheats_warning">Els trucs poden malmetre les teves partides desades. Crea un desament ràpid abans d\'activar-ne un.</string>
     <string name="cheats_loading">Cercant trucs…</string>
     <string name="cheats_none">No s\'han trobat trucs per a aquest joc. Pots afegir-ne de teus.</string>
+    <string name="cheats_none_short">Sense trucs</string>
     <string name="cheats_download_failed">No s\'han pogut baixar els trucs d\'aquest joc. Comprova la connexió i torna-ho a provar.</string>
     <string name="cheats_retry">Torna-ho a provar</string>
     <string name="cheats_add">Afegeix un truc</string>

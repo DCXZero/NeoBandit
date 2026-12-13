@@ -389,6 +389,7 @@
     <string name="cheats_warning">Cheats kunnen je opgeslagen spellen beschadigen. Maak een savestate voordat je er een aanzet.</string>
     <string name="cheats_loading">Cheats zoeken…</string>
     <string name="cheats_none">Geen cheats gevonden voor dit spel. Je kunt je eigen cheats toevoegen.</string>
+    <string name="cheats_none_short">Geen cheats</string>
     <string name="cheats_download_failed">De cheats voor dit spel konden niet worden gedownload. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="cheats_retry">Opnieuw proberen</string>
     <string name="cheats_add">Cheat toevoegen</string>

@@ -370,6 +370,7 @@
     <string name="cheats_warning">Kullerkodes kan jou gestoorde speletjies beskadig. Maak \'n toestandstoring voordat jy een aanskakel.</string>
     <string name="cheats_loading">Soek na kullerkodes…</string>
     <string name="cheats_none">Geen kullerkodes vir hierdie speletjie gevind nie. Jy kan jou eie byvoeg.</string>
+    <string name="cheats_none_short">Geen kullery</string>
     <string name="cheats_download_failed">Kon nie die kullerkodes vir hierdie speletjie aflaai nie. Gaan jou verbinding na en probeer weer.</string>
     <string name="cheats_retry">Probeer weer</string>
     <string name="cheats_add">Voeg kullerkode by</string>

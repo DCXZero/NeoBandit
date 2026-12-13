@@ -389,6 +389,7 @@
     <string name="cheats_warning">Les codes de triche peuvent corrompre vos sauvegardes. Faites une sauvegarde d\'état avant d\'en activer un.</string>
     <string name="cheats_loading">Recherche de codes de triche…</string>
     <string name="cheats_none">Aucun code de triche trouvé pour ce jeu. Vous pouvez ajouter les vôtres.</string>
+    <string name="cheats_none_short">Aucun code de triche</string>
     <string name="cheats_download_failed">Impossible de télécharger les codes de triche de ce jeu. Vérifiez votre connexion et réessayez.</string>
     <string name="cheats_retry">Réessayer</string>
     <string name="cheats_add">Ajouter un code</string>

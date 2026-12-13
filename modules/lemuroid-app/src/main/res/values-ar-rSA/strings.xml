@@ -388,6 +388,7 @@
     <string name="cheats_warning">قد تُتلف أكواد الغش ملفات الحفظ. أنشئ حفظ حالة قبل تفعيل أي كود.</string>
     <string name="cheats_loading">جارٍ البحث عن أكواد الغش…</string>
     <string name="cheats_none">لم يُعثر على أكواد غش لهذه اللعبة. يمكنك إضافة أكوادك الخاصة.</string>
+    <string name="cheats_none_short">لا توجد غشّات</string>
     <string name="cheats_download_failed">تعذّر تنزيل أكواد الغش لهذه اللعبة. تحقق من اتصالك وحاول مرة أخرى.</string>
     <string name="cheats_retry">إعادة المحاولة</string>
     <string name="cheats_add">إضافة كود غش</string>

@@ -3,6 +3,7 @@ package com.swordfish.lemuroid.app.shared.cheats
 import android.content.Context
 import com.swordfish.lemuroid.common.kotlin.writeBytesAtomic
 import com.swordfish.lemuroid.lib.library.CoreID
+import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import com.swordfish.libretrodroid.Variable
@@ -34,38 +35,57 @@ object FbneoCheats {
 
     fun supports(coreID: CoreID) = coreID == CoreID.FBNEO
 
+    /** Whether [game] runs on FBNeo. */
+    fun supports(game: Game) =
+        runCatching {
+            supports(
+                GameSystem
+                    .findById(game.systemId)
+                    .systemCoreConfigs
+                    .first()
+                    .coreID,
+            )
+        }.getOrDefault(false)
+
     /**
      * Downloads [game]'s cheat file into the core's folder if it isn't there yet. Games without one are
-     * remembered for a while, so their loading isn't slowed down each time. Blocks: call it off the
-     * main thread.
+     * remembered for a while, so their loading isn't slowed down each time. Returns true when a file
+     * was downloaded. Blocks: call it off the main thread.
      */
     fun downloadIfMissing(
         context: Context,
         game: Game,
-    ) {
-        val romset = romset(game) ?: return
+    ): Boolean {
+        val romset = romset(game) ?: return false
         val file = File(cheatsFolder(context), "$romset.ini")
-        if (file.exists()) return
+        if (file.exists()) return false
         val missingMarker = File(File(context.cacheDir, MISSING_FOLDER), romset)
-        if (System.currentTimeMillis() - missingMarker.lastModified() < MISSING_RETRY_MILLIS) return
-        runCatching {
+        if (System.currentTimeMillis() - missingMarker.lastModified() < MISSING_RETRY_MILLIS) return false
+        return runCatching {
             val request = Request.Builder().url("$DATABASE_URL$romset.ini").build()
             httpClient.newCall(request).execute().use { response ->
                 when {
                     response.isSuccessful -> {
-                        val bytes = response.body?.bytes() ?: return@use
+                        val bytes = response.body?.bytes() ?: return@use false
                         file.parentFile?.mkdirs()
                         file.writeBytesAtomic(bytes)
+                        true
                     }
 
                     response.code == HTTP_NOT_FOUND -> {
                         missingMarker.parentFile?.mkdirs()
                         missingMarker.writeText("")
                         missingMarker.setLastModified(System.currentTimeMillis())
+                        false
+                    }
+
+                    else -> {
+                        false
                     }
                 }
             }
         }.onFailure { Timber.w(it, "Could not download FBNeo cheats of $romset") }
+            .getOrDefault(false)
     }
 
     /** The cheats among the core's options, in the file's order. */

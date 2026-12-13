@@ -389,6 +389,7 @@
     <string name="cheats_warning">Читы могут повредить ваши сохранения. Перед включением чита сделайте сохранение состояния.</string>
     <string name="cheats_loading">Поиск читов…</string>
     <string name="cheats_none">Для этой игры читы не найдены. Вы можете добавить свои.</string>
+    <string name="cheats_none_short">Нет читов</string>
     <string name="cheats_download_failed">Не удалось скачать читы для этой игры. Проверьте подключение и попробуйте ещё раз.</string>
     <string name="cheats_retry">Повторить</string>
     <string name="cheats_add">Добавить чит</string>

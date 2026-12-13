@@ -389,6 +389,7 @@
     <string name="cheats_warning">Kody mogą uszkodzić twoje zapisy gry. Zrób zapis stanu przed włączeniem kodu.</string>
     <string name="cheats_loading">Szukanie kodów…</string>
     <string name="cheats_none">Nie znaleziono kodów do tej gry. Możesz dodać własne.</string>
+    <string name="cheats_none_short">Brak kodów</string>
     <string name="cheats_download_failed">Nie udało się pobrać kodów do tej gry. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="cheats_retry">Spróbuj ponownie</string>
     <string name="cheats_add">Dodaj kod</string>

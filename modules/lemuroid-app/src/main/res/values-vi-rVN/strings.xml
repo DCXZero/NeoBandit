@@ -387,6 +387,7 @@
     <string name="cheats_warning">Mã gian lận có thể làm hỏng dữ liệu lưu. Hãy lưu trạng thái trước khi bật mã.</string>
     <string name="cheats_loading">Đang tìm mã gian lận…</string>
     <string name="cheats_none">Không tìm thấy mã gian lận cho trò chơi này. Bạn có thể tự thêm.</string>
+    <string name="cheats_none_short">Không có mã gian lận</string>
     <string name="cheats_download_failed">Không thể tải mã gian lận cho trò chơi này. Hãy kiểm tra kết nối và thử lại.</string>
     <string name="cheats_retry">Thử lại</string>
     <string name="cheats_add">Thêm mã gian lận</string>

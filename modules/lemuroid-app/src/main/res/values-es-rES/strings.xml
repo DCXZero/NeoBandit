@@ -389,6 +389,7 @@
     <string name="cheats_warning">Los trucos pueden dañar tus partidas guardadas. Crea un guardado rápido antes de activar uno.</string>
     <string name="cheats_loading">Buscando trucos…</string>
     <string name="cheats_none">No se encontraron trucos para este juego. Puedes añadir los tuyos.</string>
+    <string name="cheats_none_short">Sin trucos</string>
     <string name="cheats_download_failed">No se pudieron descargar los trucos de este juego. Revisa tu conexión e inténtalo de nuevo.</string>
     <string name="cheats_retry">Reintentar</string>
     <string name="cheats_add">Añadir truco</string>

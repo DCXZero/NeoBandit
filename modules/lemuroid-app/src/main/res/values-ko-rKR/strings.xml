@@ -389,6 +389,7 @@
     <string name="cheats_warning">치트는 저장 데이터를 손상시킬 수 있습니다. 치트를 켜기 전에 상태를 저장하세요.</string>
     <string name="cheats_loading">치트 찾는 중…</string>
     <string name="cheats_none">이 게임의 치트를 찾지 못했습니다. 직접 추가할 수 있습니다.</string>
+    <string name="cheats_none_short">치트 없음</string>
     <string name="cheats_download_failed">이 게임의 치트를 다운로드하지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
     <string name="cheats_retry">다시 시도</string>
     <string name="cheats_add">치트 추가</string>

@@ -392,6 +392,7 @@
     <string name="cheats_warning">チートはセーブデータを壊すことがあります。チートをオンにする前にステートセーブしてください。</string>
     <string name="cheats_loading">チートを検索中…</string>
     <string name="cheats_none">このゲームのチートは見つかりませんでした。自分で追加できます。</string>
+    <string name="cheats_none_short">チートなし</string>
     <string name="cheats_download_failed">このゲームのチートをダウンロードできませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="cheats_retry">再試行</string>
     <string name="cheats_add">チートを追加</string>

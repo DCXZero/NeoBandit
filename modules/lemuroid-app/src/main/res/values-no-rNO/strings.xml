@@ -389,6 +389,7 @@
     <string name="cheats_warning">Juksekoder kan ødelegge lagrede spill. Lag en hurtiglagring før du slår på en.</string>
     <string name="cheats_loading">Ser etter juksekoder…</string>
     <string name="cheats_none">Fant ingen juksekoder for dette spillet. Du kan legge til dine egne.</string>
+    <string name="cheats_none_short">Ingen juksekoder</string>
     <string name="cheats_download_failed">Kunne ikke laste ned juksekodene for dette spillet. Sjekk tilkoblingen og prøv igjen.</string>
     <string name="cheats_retry">Prøv igjen</string>
     <string name="cheats_add">Legg til juksekode</string>

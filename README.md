@@ -129,7 +129,7 @@ Swordfish90, [RetroArch](https://github.com/libretro/RetroArch) and the [libretr
 authors of every emulator core and video filter. Each core keeps its own license. Game scores for Home's Discover row
 come from [Wikidata](https://www.wikidata.org/) (CC0).
 Cheats: libretro's cheat database ([libretro-database](https://github.com/libretro/libretro-database)), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-FBNeo cheats: [FBNeo-cheats](https://github.com/finalburnneo/FBNeo-cheats), downloaded per game while it loads.
+FBNeo cheats: [FBNeo-cheats](https://github.com/finalburnneo/FBNeo-cheats), downloaded per game while it loads or from Download resources.
 System icons: the Retrosystem theme from [RetroArch's assets](https://github.com/libretro/retroarch-assets) (libretro),
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), rendered from its SVG sources (the logo removed from the Atari 2600 icon). Retrosystem is based on BAXY Square's
 [Retroactive and Systematic themes](https://github.com/baxysquare/baxy-retroarch-themes) (MIT License). Full notices: 

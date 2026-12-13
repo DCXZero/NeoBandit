@@ -389,6 +389,7 @@
     <string name="cheats_warning">I trucchi possono danneggiare i tuoi salvataggi. Crea uno stato di salvataggio prima di attivarne uno.</string>
     <string name="cheats_loading">Ricerca dei trucchi…</string>
     <string name="cheats_none">Nessun trucco trovato per questo gioco. Puoi aggiungerne di tuoi.</string>
+    <string name="cheats_none_short">Nessun trucco</string>
     <string name="cheats_download_failed">Impossibile scaricare i trucchi di questo gioco. Controlla la connessione e riprova.</string>
     <string name="cheats_retry">Riprova</string>
     <string name="cheats_add">Aggiungi trucco</string>

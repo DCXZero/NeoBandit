@@ -389,6 +389,7 @@
     <string name="cheats_warning">Οι κωδικοί μπορεί να καταστρέψουν τις αποθηκεύσεις σας. Κάντε αποθήκευση κατάστασης πριν ενεργοποιήσετε κάποιον.</string>
     <string name="cheats_loading">Αναζήτηση κωδικών…</string>
     <string name="cheats_none">Δεν βρέθηκαν κωδικοί για αυτό το παιχνίδι. Μπορείτε να προσθέσετε δικούς σας.</string>
+    <string name="cheats_none_short">Χωρίς κόλπα</string>
     <string name="cheats_download_failed">Δεν ήταν δυνατή η λήψη των κωδικών για αυτό το παιχνίδι. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
     <string name="cheats_retry">Δοκιμή ξανά</string>
     <string name="cheats_add">Προσθήκη κωδικού</string>

@@ -456,6 +456,7 @@
     <string name="cheats_warning">Cheats can corrupt your saves. Make a save state before turning one on.</string>
     <string name="cheats_loading">Looking for cheats…</string>
     <string name="cheats_none">No cheats found for this game. You can add your own.</string>
+    <string name="cheats_none_short">No cheats</string>
     <string name="cheats_download_failed">Couldn\'t download the cheats for this game. Check your connection and try again.</string>
     <string name="cheats_retry">Try again</string>
     <string name="cheats_add">Add cheat</string>

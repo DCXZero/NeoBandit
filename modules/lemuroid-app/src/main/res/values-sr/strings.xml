@@ -389,6 +389,7 @@
     <string name="cheats_warning">Варалице могу оштетити ваша чувања. Пре укључивања варалице направите чување стања.</string>
     <string name="cheats_loading">Тражење варалица…</string>
     <string name="cheats_none">Нису пронађене варалице за ову игру. Можете додати своје.</string>
+    <string name="cheats_none_short">Нема варања</string>
     <string name="cheats_download_failed">Варалице за ову игру нису могле да се преузму. Проверите везу и покушајте поново.</string>
     <string name="cheats_retry">Покушај поново</string>
     <string name="cheats_add">Додај варалицу</string>

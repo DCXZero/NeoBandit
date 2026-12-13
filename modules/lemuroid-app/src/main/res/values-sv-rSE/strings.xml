@@ -389,6 +389,7 @@
     <string name="cheats_warning">Fusk kan förstöra dina sparfiler. Gör en snabbsparning innan du slår på ett.</string>
     <string name="cheats_loading">Letar efter fusk…</string>
     <string name="cheats_none">Inget fusk hittades för det här spelet. Du kan lägga till egna.</string>
+    <string name="cheats_none_short">Inga fusk</string>
     <string name="cheats_download_failed">Det gick inte att ladda ner fusket för det här spelet. Kontrollera anslutningen och försök igen.</string>
     <string name="cheats_retry">Försök igen</string>
     <string name="cheats_add">Lägg till fusk</string>

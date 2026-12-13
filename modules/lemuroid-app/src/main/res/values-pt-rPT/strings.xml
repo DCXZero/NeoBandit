@@ -389,6 +389,7 @@
     <string name="cheats_warning">As batotas podem corromper os teus jogos guardados. Cria um estado guardado antes de ativar uma.</string>
     <string name="cheats_loading">A procurar batotas…</string>
     <string name="cheats_none">Não foram encontradas batotas para este jogo. Podes adicionar as tuas.</string>
+    <string name="cheats_none_short">Sem truques</string>
     <string name="cheats_download_failed">Não foi possível transferir as batotas deste jogo. Verifica a ligação e tenta novamente.</string>
     <string name="cheats_retry">Tentar novamente</string>
     <string name="cheats_add">Adicionar batota</string>

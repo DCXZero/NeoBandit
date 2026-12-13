@@ -389,6 +389,7 @@
     <string name="cheats_warning">Trapaças podem corromper seus saves. Crie um save state antes de ativar uma.</string>
     <string name="cheats_loading">Procurando trapaças…</string>
     <string name="cheats_none">Nenhuma trapaça encontrada para este jogo. Você pode adicionar as suas.</string>
+    <string name="cheats_none_short">Sem trapaças</string>
     <string name="cheats_download_failed">Não foi possível baixar as trapaças deste jogo. Verifique sua conexão e tente novamente.</string>
     <string name="cheats_retry">Tentar novamente</string>
     <string name="cheats_add">Adicionar trapaça</string>

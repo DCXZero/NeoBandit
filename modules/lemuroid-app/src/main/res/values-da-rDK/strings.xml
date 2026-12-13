@@ -389,6 +389,7 @@
     <string name="cheats_warning">Snydekoder kan ødelægge dine gemte spil. Lav en hurtiggemning, før du slår en til.</string>
     <string name="cheats_loading">Leder efter snydekoder…</string>
     <string name="cheats_none">Der blev ikke fundet snydekoder til dette spil. Du kan tilføje dine egne.</string>
+    <string name="cheats_none_short">Ingen snydekoder</string>
     <string name="cheats_download_failed">Snydekoderne til dette spil kunne ikke downloades. Tjek din forbindelse, og prøv igen.</string>
     <string name="cheats_retry">Prøv igen</string>
     <string name="cheats_add">Tilføj snydekode</string>

@@ -381,6 +381,7 @@
     <string name="cheats_warning">צ\'יטים עלולים להשחית את השמירות שלך. צור שמירת מצב לפני שאתה מפעיל צ\'יט.</string>
     <string name="cheats_loading">מחפש צ\'יטים…</string>
     <string name="cheats_none">לא נמצאו צ\'יטים למשחק הזה. אפשר להוסיף צ\'יטים משלך.</string>
+    <string name="cheats_none_short">אין צ\'יטים</string>
     <string name="cheats_download_failed">לא ניתן היה להוריד את הצ\'יטים למשחק הזה. בדוק את החיבור ונסה שוב.</string>
     <string name="cheats_retry">נסה שוב</string>
     <string name="cheats_add">הוסף צ\'יט</string>

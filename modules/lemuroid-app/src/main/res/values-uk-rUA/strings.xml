@@ -388,6 +388,7 @@
     <string name="cheats_warning">Чити можуть пошкодити ваші збереження. Перед увімкненням чита зробіть збереження стану.</string>
     <string name="cheats_loading">Пошук читів…</string>
     <string name="cheats_none">Для цієї гри читів не знайдено. Ви можете додати власні.</string>
+    <string name="cheats_none_short">Немає читів</string>
     <string name="cheats_download_failed">Не вдалося завантажити чити для цієї гри. Перевірте з\'єднання та спробуйте ще раз.</string>
     <string name="cheats_retry">Повторити</string>
     <string name="cheats_add">Додати чит</string>

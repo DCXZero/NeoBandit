@@ -386,6 +386,7 @@
     <string name="cheats_warning">金手指可能損壞你的存檔。開啟前請先儲存即時存檔。</string>
     <string name="cheats_loading">正在尋找金手指…</string>
     <string name="cheats_none">找不到此遊戲的金手指。你可以自行新增。</string>
+    <string name="cheats_none_short">無金手指</string>
     <string name="cheats_download_failed">無法下載此遊戲的金手指。請檢查網路連線後再試一次。</string>
     <string name="cheats_retry">重試</string>
     <string name="cheats_add">新增金手指</string>

@@ -231,15 +231,17 @@ fun GameMenuHomeScreen(
 
         // Lemuroid-S: the last group: cheats (for cores that apply them), then the core's settings.
         val coreID = gameMenuRequest.coreConfig.coreID
-        val showCheats =
-            CheatStore.supports(coreID) ||
-                (FbneoCheats.supports(coreID) && FbneoCheatSession.options().isNotEmpty())
+        val showCheats = CheatStore.supports(coreID) || FbneoCheats.supports(coreID)
+        // FBNeo games without a cheat file: the row stays, greyed, saying so.
+        val noCheats = FbneoCheats.supports(coreID) && FbneoCheatSession.options().isEmpty()
         val showCoreSettings =
             gameMenuRequest.advancedCoreOptions.isNotEmpty() || gameMenuRequest.coreOptions.isNotEmpty()
         if (showCheats || showCoreSettings) MenuGroupDivider()
         if (showCheats) {
             LemuroidSettingsMenuLink(
+                enabled = !noCheats,
                 title = { Text(text = stringResource(id = R.string.game_menu_cheats)) },
+                subtitle = if (noCheats) ({ Text(text = stringResource(id = R.string.cheats_none_short)) }) else null,
                 icon = {
                     Icon(
                         imageVector = Icons.Filled.Code,

@@ -388,6 +388,7 @@
     <string name="cheats_warning">Cheaty mohou poškodit tvé uložené hry. Před zapnutím cheatu si ulož stav hry.</string>
     <string name="cheats_loading">Hledám cheaty…</string>
     <string name="cheats_none">Pro tuto hru nebyly nalezeny žádné cheaty. Můžeš přidat vlastní.</string>
+    <string name="cheats_none_short">Žádné cheaty</string>
     <string name="cheats_download_failed">Cheaty pro tuto hru se nepodařilo stáhnout. Zkontroluj připojení a zkus to znovu.</string>
     <string name="cheats_retry">Zkusit znovu</string>
     <string name="cheats_add">Přidat cheat</string>

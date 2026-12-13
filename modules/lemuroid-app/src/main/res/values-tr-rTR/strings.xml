@@ -390,6 +390,7 @@ $SYSTEMS.
     <string name="cheats_warning">Hileler kayıtlarınızı bozabilir. Bir hileyi açmadan önce durum kaydı alın.</string>
     <string name="cheats_loading">Hileler aranıyor…</string>
     <string name="cheats_none">Bu oyun için hile bulunamadı. Kendi hilelerinizi ekleyebilirsiniz.</string>
+    <string name="cheats_none_short">Hile yok</string>
     <string name="cheats_download_failed">Bu oyunun hileleri indirilemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="cheats_retry">Tekrar dene</string>
     <string name="cheats_add">Hile ekle</string>

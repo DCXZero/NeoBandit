@@ -23,7 +23,8 @@ import javax.inject.Inject
 
 /**
  * Lemuroid-S: downloads the cheat files of the games in the library that have cheats in libretro's
- * database and don't have them on the device yet (from "Download resources"). Only the library's
+ * database (FBNeo games: FBNeo's cheat files) and don't have them on the device yet (from
+ * "Download resources"). Only the library's
  * games: the whole database is about 40 MB, mostly for games the user doesn't have.
  */
 class CheatsDownloadWork(
@@ -55,7 +56,14 @@ class CheatsDownloadWork(
                     noStorage = true
                     break
                 }
-                if (store.downloadIfMissing(game)) downloaded++
+                // Lemuroid-S: FBNeo games get FBNeo's own cheat file (the core reads it as the game loads).
+                val got =
+                    if (FbneoCheats.supports(game)) {
+                        FbneoCheats.downloadIfMissing(applicationContext, game)
+                    } else {
+                        store.downloadIfMissing(game)
+                    }
+                if (got) downloaded++
             }
         }.onFailure {
             noStorage = noStorage || LowStorage.isCause(it)

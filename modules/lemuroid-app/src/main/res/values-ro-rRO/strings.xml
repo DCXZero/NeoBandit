@@ -377,6 +377,7 @@
     <string name="cheats_warning">Trucurile pot corupe salvările. Fă o salvare de stare înainte să activezi unul.</string>
     <string name="cheats_loading">Se caută trucuri…</string>
     <string name="cheats_none">Nu s-au găsit trucuri pentru acest joc. Poți adăuga propriile trucuri.</string>
+    <string name="cheats_none_short">Fără trucuri</string>
     <string name="cheats_download_failed">Trucurile pentru acest joc nu au putut fi descărcate. Verifică conexiunea și încearcă din nou.</string>
     <string name="cheats_retry">Încearcă din nou</string>
     <string name="cheats_add">Adaugă truc</string>

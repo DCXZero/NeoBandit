@@ -370,6 +370,7 @@
     <string name="cheats_warning">A csalások tönkretehetik a mentéseidet. Bekapcsolás előtt készíts állapotmentést.</string>
     <string name="cheats_loading">Csalások keresése…</string>
     <string name="cheats_none">Ehhez a játékhoz nem található csalás. Hozzáadhatod a sajátjaidat.</string>
+    <string name="cheats_none_short">Nincs csalás</string>
     <string name="cheats_download_failed">Nem sikerült letölteni a játék csalásait. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
     <string name="cheats_retry">Újra</string>
     <string name="cheats_add">Csalás hozzáadása</string>
