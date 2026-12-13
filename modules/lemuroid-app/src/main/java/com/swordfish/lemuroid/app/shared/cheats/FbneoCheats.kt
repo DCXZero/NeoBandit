@@ -52,19 +52,25 @@ object FbneoCheats {
             )
         }.getOrDefault(false)
 
-    /** Whether [game]'s cheat file is on the device (the core can offer its cheats). */
+    /**
+     * Whether [game]'s cheats are on the device: its own file, or its parent's (FBNeo uses a parent's
+     * file for a clone without one).
+     */
     fun isDownloaded(
         context: Context,
         game: Game,
-    ): Boolean = romset(game)?.let { File(cheatsFolder(context), "$it.ini").exists() } ?: false
+    ): Boolean {
+        val romset = romset(game) ?: return false
+        return hasFile(cheatsFolder(context), romset, parentOf(context, romset))
+    }
 
     /**
-     * Gets [game]'s cheat file into the core's folder if it isn't there yet, with the files it includes
-     * (a clone's file can be just `include "parent"`): from the kept archive of all FBNeo cheats if
-     * there is one, otherwise downloaded on its own. Games without cheats are remembered for 14 days,
-     * failed downloads for an hour, so loading a game isn't slowed down each time; [explicit] (Download
-     * resources) asks again anyway. Returns true when a file was added. Blocks: call it off the main
-     * thread. Throws only when the storage is full.
+     * Gets [game]'s cheat file into the core's folder if it isn't there yet (or its parent's, for a
+     * clone without one), with the files it includes (a clone's file can be just `include "parent"`):
+     * from the kept archive of all FBNeo cheats if there is one, otherwise downloaded on its own. Games
+     * without cheats are remembered for 30 days, failed downloads for an hour, so loading a game isn't
+     * slowed down each time; [explicit] (Download resources) asks again anyway. Returns true when a file
+     * was added. Blocks: call it off the main thread. Throws only when the storage is full.
      */
     fun downloadIfMissing(
         context: Context,
@@ -73,7 +79,8 @@ object FbneoCheats {
     ): Boolean {
         val romset = romset(game) ?: return false
         val folder = cheatsFolder(context)
-        if (File(folder, "$romset.ini").exists()) return false
+        val parent = parentOf(context, romset)
+        if (hasFile(folder, romset, parent)) return false
         val missingMarker = marker(context, romset, MISSING_SUFFIX)
         val failedMarker = marker(context, romset, FAILED_SUFFIX)
         if (!explicit &&
@@ -90,9 +97,8 @@ object FbneoCheats {
                     { name -> fetch(name) }
                 }
             try {
-                when (val result = source(romset)) {
+                when (obtain(folder, romset, parent, source)) {
                     is Fetch.Found -> {
-                        save(folder, romset, result.bytes, source, depth = 0)
                         failedMarker.delete()
                         true
                     }
@@ -133,22 +139,15 @@ object FbneoCheats {
         try {
             for (game in games) {
                 val romset = romset(game) ?: continue
-                if (File(folder, "$romset.ini").exists()) continue
-                val added1 =
+                val parent = parentOf(context, romset)
+                if (hasFile(folder, romset, parent)) continue
+                val gotCheats =
                     guardStorage(romset) {
-                        when (val result = archive.read(romset)) {
-                            is Fetch.Found -> {
-                                save(folder, romset, result.bytes, archive::read, depth = 0)
-                                true
-                            }
-
-                            else -> {
-                                touch(marker(context, romset, MISSING_SUFFIX))
-                                false
-                            }
-                        }
+                        val result = obtain(folder, romset, parent, archive::read)
+                        if (result !is Fetch.Found) touch(marker(context, romset, MISSING_SUFFIX))
+                        result is Fetch.Found
                     }
-                if (added1) added++
+                if (gotCheats) added++
             }
         } finally {
             archive.close()
@@ -157,11 +156,59 @@ object FbneoCheats {
         return added
     }
 
-    /** How many of [games] (all FBNeo) still miss their cheat file. */
-    fun countMissing(
+    /**
+     * Saves [romset]'s cheat file from [source], or else its [parent]'s (which FBNeo then uses).
+     * Found: a file was saved; NotFound: neither has one; Failed: couldn't tell.
+     */
+    private fun obtain(
+        folder: File,
+        romset: String,
+        parent: String?,
+        source: (String) -> Fetch,
+    ): Fetch {
+        val own = source(romset)
+        if (own is Fetch.Found) {
+            save(folder, romset, own.bytes, source, depth = 0)
+            return own
+        }
+        if (own is Fetch.Failed || parent == null) return own
+        val parents = source(parent)
+        if (parents is Fetch.Found) save(folder, parent, parents.bytes, source, depth = 0)
+        return parents
+    }
+
+    private fun hasFile(
+        folder: File,
+        romset: String,
+        parent: String?,
+    ) = File(folder, "$romset.ini").exists() || (parent != null && File(folder, "$parent.ini").exists())
+
+    @Volatile
+    private var parents: Map<String, String>? = null
+
+    /** The parent of an FBNeo clone (assets/fbneo-parents.txt, from libretro's FBNeo DAT), or null. */
+    private fun parentOf(
         context: Context,
-        games: List<Game>,
-    ): Int = games.count { !isDownloaded(context, it) }
+        romset: String,
+    ): String? {
+        val map =
+            parents ?: runCatching {
+                context.assets
+                    .open(PARENTS_ASSET)
+                    .bufferedReader()
+                    .useLines { lines ->
+                        lines
+                            .mapNotNull { line ->
+                                val parts = line.split(' ')
+                                if (parts.size == 2) parts[0] to parts[1] else null
+                            }.toMap()
+                    }
+            }.getOrElse {
+                Timber.w(it, "Could not read FBNeo parents")
+                emptyMap()
+            }.also { parents = it }
+        return map[romset]?.takeIf { isValidName(it) }
+    }
 
     private fun downloadArchive(file: File): Boolean =
         try {
@@ -363,6 +410,7 @@ object FbneoCheats {
     private val NAME_PREFIX = Regex("^\\[Cheat]\\[[^]]*]\\s*")
     private const val ARCHIVE_URL = "https://github.com/finalburnneo/FBNeo-cheats/archive/refs/heads/master.zip"
     private const val ARCHIVE_NAME = "fbneo-cheats.zip"
+    private const val PARENTS_ASSET = "fbneo-parents.txt"
     private const val ARCHIVE_MAX_AGE_MILLIS = 30L * 24 * 60 * 60 * 1000
     private const val MIN_ARCHIVE_FILES = 1000
     private const val KEEP_ARCHIVE_MIN_FREE_BYTES = 2L * 1024 * 1024 * 1024
@@ -372,7 +420,7 @@ object FbneoCheats {
     private const val MARKERS_FOLDER = "fbneo-cheats-missing"
     private const val MISSING_SUFFIX = ""
     private const val FAILED_SUFFIX = ".failed"
-    private const val MISSING_RETRY_MILLIS = 14L * 24 * 60 * 60 * 1000
+    private const val MISSING_RETRY_MILLIS = 30L * 24 * 60 * 60 * 1000
     private const val FAILED_RETRY_MILLIS = 60L * 60 * 1000
     private const val HTTP_NOT_FOUND = 404
     private const val MAX_INCLUDE_DEPTH = 2
