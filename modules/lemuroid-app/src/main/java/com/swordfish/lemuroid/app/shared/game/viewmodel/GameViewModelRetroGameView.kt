@@ -3,6 +3,7 @@ package com.swordfish.lemuroid.app.shared.game.viewmodel
 import android.content.Context
 import android.content.pm.PackageManager
 import android.content.res.Configuration
+import android.os.SystemClock
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.Lifecycle
@@ -57,6 +58,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import timber.log.Timber
 import java.io.File
 import kotlin.time.Duration.Companion.seconds
@@ -244,13 +246,19 @@ class GameViewModelRetroGameView(
             withContext(Dispatchers.IO) { ButtonRemaps.load(applicationContext, game, systemCoreConfig.coreID) }
         buttonRemapsFlow.value = buttonRemaps
 
-        // Lemuroid-S: FBNeo reads the game's cheat file as the game loads, so it's fetched first.
-        if (FbneoCheats.supports(systemCoreConfig.coreID)) {
-            withContext(Dispatchers.IO) {
-                runCatching { FbneoCheats.downloadIfMissing(applicationContext, game) }
-                    .onFailure { Timber.w(it, "FBNeo cheats not saved") }
+        // Lemuroid-S: FBNeo reads the game's cheat file only as the game loads. Usually it's already
+        // there (library scan, Download resources); if not, it's fetched alongside the loading, which
+        // waits for it at most FBNEO_CHEATS_WAIT_MILLIS. One that comes later is there next time.
+        val cheatsDeadline = SystemClock.elapsedRealtime() + FBNEO_CHEATS_WAIT_MILLIS
+        val cheatsDownload =
+            if (FbneoCheats.supports(systemCoreConfig.coreID)) {
+                scope.launch(Dispatchers.IO) {
+                    runCatching { FbneoCheats.downloadIfMissing(applicationContext, game) }
+                        .onFailure { Timber.w(it, "FBNeo cheats not saved") }
+                }
+            } else {
+                null
             }
-        }
 
         val loadingStatesFlow =
             gameLoader.load(
@@ -274,6 +282,10 @@ class GameViewModelRetroGameView(
             .collect { loadingState ->
                 gameState.value =
                     if (loadingState is GameLoader.LoadingState.Ready) {
+                        cheatsDownload?.let { download ->
+                            val wait = cheatsDeadline - SystemClock.elapsedRealtime()
+                            if (wait > 0) withTimeoutOrNull(wait) { download.join() }
+                        }
                         Timber.i("Setting state to loaded")
                         detectAutomaticController(loadingState.gameData)
                         val retroViewData =
@@ -560,3 +572,6 @@ private val DS_SECOND_LAYOUT =
         "largescreen-top" to "largescreen-bottom",
         "top" to "bottom",
     )
+
+/** Lemuroid-S: the longest an FBNeo game's loading waits for its cheat file to download. */
+private const val FBNEO_CHEATS_WAIT_MILLIS = 2000L

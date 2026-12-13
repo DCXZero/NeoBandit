@@ -6,6 +6,7 @@ import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import androidx.work.workDataOf
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
 import com.swordfish.lemuroid.app.shared.library.DownloadSettings
@@ -36,6 +37,7 @@ class CheatsDownloadWork(
 
     override suspend fun doWork(): Result {
         AndroidWorkerInjection.inject(this)
+        if (inputData.getBoolean(KEY_FBNEO_AFTER_SCAN, false)) return fbneoAfterScan()
 
         val notifications = NotificationsManager(applicationContext)
         setForegroundAsync(
@@ -49,21 +51,41 @@ class CheatsDownloadWork(
         var downloaded = 0
         var noStorage = false
         runCatching {
-            for (game in retrogradeDatabase.gameDao().selectAll()) {
+            val (fbneoGames, otherGames) =
+                retrogradeDatabase.gameDao().selectAll().partition {
+                    FbneoCheats.supports(
+                        it,
+                    )
+                }
+            for (game in otherGames) {
                 if (isStopped) break
                 // Lemuroid-S: stop once the storage is full, and say so.
                 if (LowStorage.isLow(applicationContext)) {
                     noStorage = true
                     break
                 }
-                // Lemuroid-S: FBNeo games get FBNeo's own cheat file (the core reads it as the game loads).
-                val got =
-                    if (FbneoCheats.supports(game)) {
-                        FbneoCheats.downloadIfMissing(applicationContext, game, ignoreMissingMarker = true)
-                    } else {
-                        store.downloadIfMissing(game)
+                if (store.downloadIfMissing(game)) downloaded++
+            }
+            // FBNeo games get FBNeo's own cheat files (the core reads them as the game loads): many at
+            // once come from FBNeo's whole collection, downloaded once.
+            val missing = fbneoGames.filter { !FbneoCheats.isDownloaded(applicationContext, it) }
+            val fromArchive =
+                if (!isStopped && !noStorage && missing.size >= FbneoCheats.ARCHIVE_THRESHOLD) {
+                    FbneoCheats.downloadFromArchive(applicationContext, missing)
+                } else {
+                    null
+                }
+            if (fromArchive != null) {
+                downloaded += fromArchive
+            } else {
+                for (game in missing) {
+                    if (isStopped || noStorage) break
+                    if (LowStorage.isLow(applicationContext)) {
+                        noStorage = true
+                        break
                     }
-                if (got) downloaded++
+                    if (FbneoCheats.downloadIfMissing(applicationContext, game, explicit = true)) downloaded++
+                }
             }
         }.onFailure {
             noStorage = noStorage || LowStorage.isCause(it)
@@ -79,6 +101,20 @@ class CheatsDownloadWork(
             applicationContext.getString(R.string.cheats_download_result, downloaded) +
                 if (noStorage) "\n" + applicationContext.getString(R.string.storage_full_cheats) else "",
         )
+        return Result.success()
+    }
+
+    /**
+     * After a library scan: the cheat files of FBNeo games that don't have one yet, quietly (about
+     * 10 KB each), so their cheats are there from the first launch.
+     */
+    private suspend fun fbneoAfterScan(): Result {
+        runCatching {
+            for (game in retrogradeDatabase.gameDao().selectAll()) {
+                if (isStopped || LowStorage.isLow(applicationContext)) break
+                if (FbneoCheats.supports(game)) FbneoCheats.downloadIfMissing(applicationContext, game)
+            }
+        }.onFailure { Timber.w(it, "FBNeo cheats download after scan failed") }
         return Result.success()
     }
 
@@ -98,6 +134,22 @@ class CheatsDownloadWork(
 
     companion object {
         val UNIQUE_WORK_ID: String = CheatsDownloadWork::class.java.simpleName
+        private val FBNEO_AFTER_SCAN_WORK_ID: String = UNIQUE_WORK_ID + "FbneoAfterScan"
+        private const val KEY_FBNEO_AFTER_SCAN = "fbneo_after_scan"
+
+        /** After a library scan: FBNeo games' cheat files, quietly (they're tiny, never waiting for Wi-Fi). */
+        fun startFbneoAfterScan(context: Context) {
+            val request =
+                OneTimeWorkRequestBuilder<CheatsDownloadWork>()
+                    .setConstraints(LibraryIndexScheduler.networkConstraints(wifiOnly = false))
+                    .setInputData(workDataOf(KEY_FBNEO_AFTER_SCAN to true))
+                    .build()
+            WorkManager.getInstance(context.applicationContext).enqueueUniqueWork(
+                FBNEO_AFTER_SCAN_WORK_ID,
+                ExistingWorkPolicy.REPLACE,
+                request,
+            )
+        }
 
         fun start(
             context: Context,

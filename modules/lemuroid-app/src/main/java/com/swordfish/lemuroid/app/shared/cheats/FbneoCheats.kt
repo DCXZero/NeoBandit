@@ -14,12 +14,15 @@ import timber.log.Timber
 import java.io.File
 import java.io.IOException
 import java.util.concurrent.TimeUnit
+import java.util.zip.ZipEntry
+import java.util.zip.ZipFile
 
 /**
  * Lemuroid-S: FBNeo's own cheats. The core ignores the usual libretro cheat codes: it reads the game's
  * cheat file (system/fbneo/cheats/<romset>.ini) when the game loads and offers each cheat as a core
- * option ("fbneo-cheat-..."). The file is downloaded from FBNeo's cheat repository while the game
- * loads; the in-game Cheats page lists those options and changes them.
+ * option ("fbneo-cheat-..."). The files come from FBNeo's cheat repository: after a library scan,
+ * from Download resources (the whole collection at once for many games) or while the game loads; the
+ * in-game Cheats page lists those options and changes them.
  */
 object FbneoCheats {
     /** One cheat: off (its first value) or one of its other values. */
@@ -49,47 +52,163 @@ object FbneoCheats {
             )
         }.getOrDefault(false)
 
+    /** Whether [game]'s cheat file is on the device (the core can offer its cheats). */
+    fun isDownloaded(
+        context: Context,
+        game: Game,
+    ): Boolean = romset(game)?.let { File(cheatsFolder(context), "$it.ini").exists() } ?: false
+
     /**
-     * Downloads [game]'s cheat file into the core's folder if it isn't there yet, with the files it
-     * includes (a clone's file can be just `include "parent"`). Games without one are remembered for a
-     * while, so their loading isn't slowed down each time; [ignoreMissingMarker] (Download resources)
-     * asks again anyway. Returns true when a file was downloaded. Blocks: call it off the main thread.
-     * Throws only when the storage is full.
+     * Gets [game]'s cheat file into the core's folder if it isn't there yet, with the files it includes
+     * (a clone's file can be just `include "parent"`): from the kept archive of all FBNeo cheats if
+     * there is one, otherwise downloaded on its own. Games without cheats are remembered for 14 days,
+     * failed downloads for an hour, so loading a game isn't slowed down each time; [explicit] (Download
+     * resources) asks again anyway. Returns true when a file was added. Blocks: call it off the main
+     * thread. Throws only when the storage is full.
      */
     fun downloadIfMissing(
         context: Context,
         game: Game,
-        ignoreMissingMarker: Boolean = false,
+        explicit: Boolean = false,
     ): Boolean {
         val romset = romset(game) ?: return false
         val folder = cheatsFolder(context)
         if (File(folder, "$romset.ini").exists()) return false
-        val missingMarker = File(File(context.cacheDir, MISSING_FOLDER), romset)
-        val recentlyMissing = System.currentTimeMillis() - missingMarker.lastModified() < MISSING_RETRY_MILLIS
-        if (!ignoreMissingMarker && recentlyMissing) return false
-        return try {
-            when (val result = fetch(romset)) {
-                is Fetch.Found -> {
-                    save(folder, romset, result.bytes, depth = 0)
-                    true
+        val missingMarker = marker(context, romset, MISSING_SUFFIX)
+        val failedMarker = marker(context, romset, FAILED_SUFFIX)
+        if (!explicit &&
+            (isRecent(missingMarker, MISSING_RETRY_MILLIS) || isRecent(failedMarker, FAILED_RETRY_MILLIS))
+        ) {
+            return false
+        }
+        return guardStorage(romset) {
+            val archive = keptArchive(context)
+            val source: (String) -> Fetch =
+                if (archive != null) {
+                    { name -> archive.read(name) }
+                } else {
+                    { name -> fetch(name) }
                 }
+            try {
+                when (val result = source(romset)) {
+                    is Fetch.Found -> {
+                        save(folder, romset, result.bytes, source, depth = 0)
+                        failedMarker.delete()
+                        true
+                    }
 
-                Fetch.NotFound -> {
-                    missingMarker.parentFile?.mkdirs()
-                    missingMarker.writeText("")
-                    missingMarker.setLastModified(System.currentTimeMillis())
-                    false
-                }
+                    Fetch.NotFound -> {
+                        touch(missingMarker)
+                        false
+                    }
 
-                Fetch.Failed -> {
-                    false
+                    Fetch.Failed -> {
+                        touch(failedMarker)
+                        false
+                    }
                 }
+            } finally {
+                archive?.close()
+            }
+        }
+    }
+
+    /**
+     * Download resources, many FBNeo games missing their cheats: downloads FBNeo's whole cheat
+     * collection once (about 5 MB, refreshed when older than [ARCHIVE_MAX_AGE_MILLIS]) and takes the
+     * files of [games] from it. The archive is kept while the storage has plenty of room, so games
+     * added later get their cheats without downloading. Returns how many games got cheats, or null when
+     * the archive couldn't be downloaded (the caller downloads them one by one instead).
+     */
+    fun downloadFromArchive(
+        context: Context,
+        games: List<Game>,
+    ): Int? {
+        val file = archiveFile(context)
+        val stale = !file.exists() || System.currentTimeMillis() - file.lastModified() > ARCHIVE_MAX_AGE_MILLIS
+        if (stale && !downloadArchive(file)) return null
+        val archive = runCatching { Archive(file) }.getOrNull() ?: return null
+        val folder = cheatsFolder(context)
+        var added = 0
+        try {
+            for (game in games) {
+                val romset = romset(game) ?: continue
+                if (File(folder, "$romset.ini").exists()) continue
+                val added1 =
+                    guardStorage(romset) {
+                        when (val result = archive.read(romset)) {
+                            is Fetch.Found -> {
+                                save(folder, romset, result.bytes, archive::read, depth = 0)
+                                true
+                            }
+
+                            else -> {
+                                touch(marker(context, romset, MISSING_SUFFIX))
+                                false
+                            }
+                        }
+                    }
+                if (added1) added++
+            }
+        } finally {
+            archive.close()
+        }
+        if (LowStorage.freeBytes(context) < KEEP_ARCHIVE_MIN_FREE_BYTES) file.delete()
+        return added
+    }
+
+    /** How many of [games] (all FBNeo) still miss their cheat file. */
+    fun countMissing(
+        context: Context,
+        games: List<Game>,
+    ): Int = games.count { !isDownloaded(context, it) }
+
+    private fun downloadArchive(file: File): Boolean =
+        try {
+            val request = Request.Builder().url(ARCHIVE_URL).build()
+            archiveClient.newCall(request).execute().use { response ->
+                val body = response.body
+                if (!response.isSuccessful || body == null) return@use false
+                val temp = File(file.parentFile, file.name + ".part")
+                temp.outputStream().use { body.byteStream().copyTo(it) }
+                // Only a real archive of cheat files replaces the kept one.
+                val valid = runCatching { Archive(temp).use { it.size > MIN_ARCHIVE_FILES } }.getOrDefault(false)
+                if (valid) temp.renameTo(file) else temp.delete()
+                valid
             }
         } catch (e: IOException) {
             if (LowStorage.isCause(e)) throw e
-            Timber.w(e, "Could not save FBNeo cheats of $romset")
+            Timber.w(e, "Could not download FBNeo cheats archive")
             false
         }
+
+    private fun keptArchive(context: Context): Archive? =
+        archiveFile(context).takeIf { it.exists() }?.let { runCatching { Archive(it) }.getOrNull() }
+
+    private fun archiveFile(context: Context) = File(context.filesDir, ARCHIVE_NAME)
+
+    /** FBNeo's cheat collection as downloaded from GitHub: the files under "cheats/", by name. */
+    private class Archive(
+        file: File,
+    ) : AutoCloseable {
+        private val zip = ZipFile(file)
+        private val entries: Map<String, ZipEntry> =
+            zip
+                .entries()
+                .asSequence()
+                .filter { !it.isDirectory && it.name.contains("/cheats/") && it.name.endsWith(".ini") }
+                .associateBy { it.name.substringAfterLast('/').removeSuffix(".ini") }
+
+        val size: Int get() = entries.size
+
+        fun read(name: String): Fetch {
+            val entry = entries[name] ?: return Fetch.NotFound
+            return runCatching { zip.getInputStream(entry).use { it.readBytes() } }
+                .map { Fetch.Found(it) }
+                .getOrDefault(Fetch.Failed)
+        }
+
+        override fun close() = zip.close()
     }
 
     private sealed interface Fetch {
@@ -136,6 +255,7 @@ object FbneoCheats {
         folder: File,
         name: String,
         bytes: ByteArray,
+        source: (String) -> Fetch,
         depth: Int,
     ) {
         if (depth < MAX_INCLUDE_DEPTH) {
@@ -145,11 +265,43 @@ object FbneoCheats {
                 .filter { isValidName(it) && !File(folder, "$it.ini").exists() && !File(folder, "$it.dat").exists() }
                 .toList()
                 .forEach { included ->
-                    (fetch(included) as? Fetch.Found)?.let { save(folder, included, it.bytes, depth + 1) }
+                    (source(included) as? Fetch.Found)?.let { save(folder, included, it.bytes, source, depth + 1) }
                 }
         }
         folder.mkdirs()
         File(folder, "$name.ini").writeBytesAtomic(bytes)
+    }
+
+    /** Runs [block]; a full storage is passed on (to be reported), other write errors are logged. */
+    private fun guardStorage(
+        romset: String,
+        block: () -> Boolean,
+    ): Boolean =
+        try {
+            block()
+        } catch (e: IOException) {
+            if (LowStorage.isCause(e)) throw e
+            Timber.w(e, "Could not save FBNeo cheats of $romset")
+            false
+        }
+
+    private fun marker(
+        context: Context,
+        romset: String,
+        suffix: String,
+    ) = File(File(context.cacheDir, MARKERS_FOLDER), romset + suffix)
+
+    private fun isRecent(
+        file: File,
+        millis: Long,
+    ) = System.currentTimeMillis() - file.lastModified() < millis
+
+    private fun touch(file: File) {
+        runCatching {
+            file.parentFile?.mkdirs()
+            file.writeText("")
+            file.setLastModified(System.currentTimeMillis())
+        }
     }
 
     /** The cheats among the core's options, in the file's order. */
@@ -188,6 +340,14 @@ object FbneoCheats {
     private fun cheatsFolder(context: Context) =
         File(File(DirectoriesManager(context).getSystemDirectory(), "fbneo"), "cheats")
 
+    private val archiveClient by lazy {
+        OkHttpClient
+            .Builder()
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(30, TimeUnit.SECONDS)
+            .build()
+    }
+
     private val httpClient by lazy {
         // Short: this runs while the game loads.
         OkHttpClient
@@ -201,8 +361,19 @@ object FbneoCheats {
     private const val DATABASE_URL = "https://raw.githubusercontent.com/finalburnneo/FBNeo-cheats/master/cheats/"
     private const val KEY_PREFIX = "fbneo-cheat-"
     private val NAME_PREFIX = Regex("^\\[Cheat]\\[[^]]*]\\s*")
-    private const val MISSING_FOLDER = "fbneo-cheats-missing"
+    private const val ARCHIVE_URL = "https://github.com/finalburnneo/FBNeo-cheats/archive/refs/heads/master.zip"
+    private const val ARCHIVE_NAME = "fbneo-cheats.zip"
+    private const val ARCHIVE_MAX_AGE_MILLIS = 30L * 24 * 60 * 60 * 1000
+    private const val MIN_ARCHIVE_FILES = 1000
+    private const val KEEP_ARCHIVE_MIN_FREE_BYTES = 2L * 1024 * 1024 * 1024
+
+    /** With this many FBNeo games missing cheats, Download resources takes the whole archive. */
+    const val ARCHIVE_THRESHOLD = 15
+    private const val MARKERS_FOLDER = "fbneo-cheats-missing"
+    private const val MISSING_SUFFIX = ""
+    private const val FAILED_SUFFIX = ".failed"
     private const val MISSING_RETRY_MILLIS = 14L * 24 * 60 * 60 * 1000
+    private const val FAILED_RETRY_MILLIS = 60L * 60 * 1000
     private const val HTTP_NOT_FOUND = 404
     private const val MAX_INCLUDE_DEPTH = 2
     private val CHEAT_FILE = Regex("^\\s*(cheat|include)\\s*\"", setOf(RegexOption.IGNORE_CASE, RegexOption.MULTILINE))

@@ -8,6 +8,7 @@ import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
+import com.swordfish.lemuroid.app.shared.cheats.CheatsDownloadWork
 import com.swordfish.lemuroid.app.shared.settings.RomsFolder
 import com.swordfish.lemuroid.app.utils.android.createSyncForegroundInfo
 import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjection
@@ -74,6 +75,10 @@ class LibraryIndexWork(
                 }
             }
         if (result.isSuccess) {
+            // Lemuroid-S: FBNeo reads a game's cheats only as it loads: get them before the first launch.
+            if (!DownloadSettings.isChoicePending(applicationContext)) {
+                CheatsDownloadWork.startFbneoAfterScan(applicationContext)
+            }
             val gamesAfter = runCatching { retrogradeDatabase.gameDao().count() }.getOrDefault(0)
             notificationsManager.showResult(
                 NotificationsManager.LIBRARY_RESULT_NOTIFICATION_ID,
