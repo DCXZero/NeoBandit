@@ -68,8 +68,8 @@ fun GameMenuHomeScreen(
     onSetting: KFunction1<Intent.() -> Unit, Unit>,
 ) {
     Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-        // Lemuroid-S: grouped as the game (save, load, disk, restart, quit), sound and picture,
-        // fast-forward and the touch controls, then cheats and the core's own settings.
+        // Lemuroid-S: grouped as the game (save, load, disk, restart, quit), picture and sound, the
+        // controls, then cheats and the core's own settings.
         if (gameMenuRequest.coreConfig.statesSupported) {
             LemuroidSettingsMenuLink(
                 title = { Text(text = stringResource(id = R.string.game_menu_save)) },
@@ -140,51 +140,8 @@ fun GameMenuHomeScreen(
 
         MenuGroupDivider()
 
-        MenuGroupDivider()
-
-        // Lemuroid-S: Volume opens a dialog with the volume (the same setting as in Settings) and Mute.
-        var showVolumeDialog by remember { mutableStateOf(false) }
-        var audioEnabled by remember { mutableStateOf(gameMenuRequest.audioEnabled) }
-        LemuroidSettingsMenuLink(
-            title = { Text(text = stringResource(id = R.string.settings_title_volume)) },
-            icon = {
-                Icon(
-                    painterResource(R.drawable.ic_menu_mute),
-                    contentDescription = stringResource(id = R.string.settings_title_volume),
-                )
-            },
-            onClick = { showVolumeDialog = true },
-        )
-        if (showVolumeDialog) {
-            VolumeDialog(
-                muted = !audioEnabled,
-                onDismiss = { showVolumeDialog = false },
-                onDone = { muted ->
-                    audioEnabled = !muted
-                    onSetting { putExtra(GameMenuContract.RESULT_ENABLE_AUDIO, !muted) }
-                },
-            )
-        }
-
-        // Lemuroid-S: Video filter opens its own page (this console's filter or the general one).
-        val filterContext = LocalContext.current
-        val filterValues = stringListResource(R.array.pref_key_shader_filter_values)
-        val globalFilterState =
-            indexPreferenceState(R.string.pref_key_shader_filter, SettingsManager.DEFAULT_SHADER_FILTER, filterValues)
-        val systemFilterKey = SettingsManager.screenFilterSystemKey(filterContext, gameMenuRequest.game.systemId)
-        val systemFilterState =
-            indexPreferenceState(
-                systemFilterKey,
-                SettingsManager.SYSTEM_DEFAULT,
-                listOf(SettingsManager.SYSTEM_DEFAULT) + filterValues,
-            )
-        val effectiveFilter =
-            if (systemFilterState.value > 0) {
-                filterValues.getOrNull(systemFilterState.value - 1)
-            } else {
-                filterValues.getOrNull(globalFilterState.value)
-            }
-        val hdQualityKey = stringResource(id = R.string.pref_key_hd_mode_quality)
+        // Lemuroid-S: Video filter opens its own page (this console's filter or the general one, and
+        // HD mode quality).
         LemuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.display_filter)) },
             icon = {
@@ -196,29 +153,11 @@ fun GameMenuHomeScreen(
             onClick = { navController.navigateToRoute(GameMenuRoute.VIDEO_FILTER) },
         )
 
-        // HD mode quality (same setting as in Settings), usable while HD mode is the filter; its
-        // choices open as a page like the other settings.
-        LemuroidSettingsList(
-            enabled = effectiveFilter == SettingsManager.HD_FILTER,
-            state = intPreferenceState(hdQualityKey, SettingsManager.DEFAULT_HD_MODE_QUALITY),
-            title = { Text(text = stringResource(R.string.settings_title_hd_quality)) },
-            items =
-                listOf(
-                    stringResource(R.string.settings_hd_quality_low),
-                    stringResource(R.string.settings_hd_quality_mid),
-                    stringResource(R.string.settings_hd_quality_high),
-                ),
-            useSelectedValueAsSubtitle = false,
-            icon = {
-                Icon(
-                    imageVector = Icons.Filled.HighQuality,
-                    contentDescription = stringResource(R.string.settings_title_hd_quality),
-                )
-            },
-            onItemSelected = { _, _ -> onSetting { putExtra(GameMenuContract.RESULT_SHADER_CHANGED, true) } },
-        )
+        // Lemuroid-S: TVs don't rotate and have no touch controls or tilt sensor.
+        val isTV = rememberIsTV()
+        if (!isTV) OrientationItem(onSetting)
 
-        // Lemuroid-S: FPS counter and 30 fps mode, with the display options after HD quality.
+        // Lemuroid-S: FPS counter and 30 fps mode.
         val frameRateContext = LocalContext.current
         // FPS counter (the same setting as in Settings > Display).
         val showFramerateKey = stringResource(id = R.string.pref_key_show_framerate)
@@ -278,14 +217,35 @@ fun GameMenuHomeScreen(
             },
         )
 
-        // Lemuroid-S: TVs don't rotate and have no touch controls or tilt sensor.
-        val isTV = rememberIsTV()
-        if (!isTV) OrientationItem(onSetting)
+        // Lemuroid-S: Volume opens a dialog with the volume (the same setting as in Settings) and Mute.
+        var showVolumeDialog by remember { mutableStateOf(false) }
+        var audioEnabled by remember { mutableStateOf(gameMenuRequest.audioEnabled) }
+        LemuroidSettingsMenuLink(
+            title = { Text(text = stringResource(id = R.string.settings_title_volume)) },
+            icon = {
+                Icon(
+                    painterResource(R.drawable.ic_menu_mute),
+                    contentDescription = stringResource(id = R.string.settings_title_volume),
+                )
+            },
+            onClick = { showVolumeDialog = true },
+        )
+        if (showVolumeDialog) {
+            VolumeDialog(
+                muted = !audioEnabled,
+                onDismiss = { showVolumeDialog = false },
+                onDone = { muted ->
+                    audioEnabled = !muted
+                    onSetting { putExtra(GameMenuContract.RESULT_ENABLE_AUDIO, !muted) }
+                },
+            )
+        }
 
-        // Lemuroid-S: fast-forward, then the touch controls (phones): the on-screen fast-forward and turbo
-        // buttons for this console, editing the controls, tilt.
+        // Lemuroid-S: controls: the on-screen turbo and fast-forward buttons for this console (phones),
+        // fast-forward speed, editing the touch controls and tilt (phones).
         if (gameMenuRequest.fastForwardSupported || !isTV) MenuGroupDivider()
-        if (gameMenuRequest.fastForwardSupported) FastForwardItem(gameMenuRequest, onSetting)
+        if (!isTV) OnScreenButtonsItems(gameMenuRequest, onSetting)
+        if (gameMenuRequest.fastForwardSupported) FastForwardItem(gameMenuRequest, isTV, onSetting)
         if (!isTV) TouchControlsItems(gameMenuRequest, onResult, onSetting)
 
         // Lemuroid-S: the last group: cheats (for cores that apply them), then the core's settings.
@@ -423,57 +383,74 @@ private fun OrientationItem(onSetting: KFunction1<Intent.() -> Unit, Unit>) {
 }
 
 /**
- * Lemuroid-S: Fast forward as one list: Off or a speed. Picking a speed saves it as the default (same
- * setting as in Settings) and turns fast-forward on at that speed.
+ * Lemuroid-S: Fast-forward speed (the same setting as in Settings); it applies when the menu closes if
+ * fast-forward is on. Phones turn fast-forward on and off with the on-screen button; TVs have none, so
+ * there the list also has Off and picking a speed turns fast-forward on.
  */
 @Composable
 private fun FastForwardItem(
     gameMenuRequest: GameMenuActivity.GameMenuRequest,
+    isTV: Boolean,
     onSetting: KFunction1<Intent.() -> Unit, Unit>,
 ) {
     val context = LocalContext.current
     val speedKey = stringResource(id = R.string.pref_key_fast_forward_speed)
     val speedValues = stringListResource(R.array.pref_key_fast_forward_speed_values)
+    val speedNames = stringListResource(R.array.pref_key_fast_forward_speed_display_names)
     val speedState = indexPreferenceState(speedKey, SettingsManager.DEFAULT_FAST_FORWARD_SPEED, speedValues)
+    val offOption = if (isTV) 1 else 0
+    val title =
+        stringResource(id = if (isTV) R.string.game_menu_fast_forward else R.string.game_menu_fast_forward_speed)
     val state =
         rememberMemoryIntSettingState(
-            if (gameMenuRequest.fastForwardEnabled) speedState.value + 1 else 0,
+            if (isTV && !gameMenuRequest.fastForwardEnabled) 0 else speedState.value + offOption,
         )
     LemuroidSettingsList(
-        title = { Text(text = stringResource(id = R.string.game_menu_fast_forward)) },
+        title = { Text(text = title) },
         items =
-            listOf(stringResource(com.swordfish.lemuroid.lib.R.string.value_disabled)) +
-                stringListResource(R.array.pref_key_fast_forward_speed_display_names),
+            if (isTV) {
+                listOf(stringResource(com.swordfish.lemuroid.lib.R.string.value_disabled)) + speedNames
+            } else {
+                speedNames
+            },
         useSelectedValueAsSubtitle = false,
         icon = {
             Icon(
                 painterResource(R.drawable.ic_menu_fast_forward),
-                contentDescription = stringResource(id = R.string.game_menu_fast_forward),
+                contentDescription = title,
             )
         },
         state = state,
         onItemSelected = { index, _ ->
-            if (index > 0) {
+            val speed = index - offOption
+            if (speed >= 0) {
                 SharedPreferencesHelper
                     .getSharedPreferences(context)
                     .edit()
-                    .putString(speedKey, speedValues[index - 1])
+                    .putString(speedKey, speedValues[speed])
                     .apply()
             }
-            onSetting { putExtra(GameMenuContract.RESULT_ENABLE_FAST_FORWARD, index > 0) }
+            if (isTV) onSetting { putExtra(GameMenuContract.RESULT_ENABLE_FAST_FORWARD, speed >= 0) }
         },
     )
 }
 
-/** Lemuroid-S: the on-screen fast-forward and turbo buttons for this console, editing the controls, tilt. */
+/** Lemuroid-S: shows or hides the on-screen turbo and fast-forward buttons for this console (phones). */
 @Composable
-private fun TouchControlsItems(
+private fun OnScreenButtonsItems(
     gameMenuRequest: GameMenuActivity.GameMenuRequest,
-    onResult: KFunction1<Intent.() -> Unit, Unit>,
     onSetting: KFunction1<Intent.() -> Unit, Unit>,
 ) {
     val context = LocalContext.current
     val systemId = gameMenuRequest.game.systemId
+    // The same per-console choice as Settings > Touch controls > Turbo button per system.
+    ButtonShownSwitch(
+        title = R.string.settings_title_turbo_button,
+        icon = rememberVectorPainter(Icons.Filled.Bolt),
+        shown = remember { SettingsManager.turboButtonShown(context, systemId) },
+        key = SettingsManager.turboButtonSystemKey(context, systemId),
+    ) { onSetting { putExtra(GameMenuContract.RESULT_TURBO_BUTTON_CHANGED, true) } }
+
     if (gameMenuRequest.fastForwardSupported) {
         // The same per-console choice as Settings > Touch controls > Fast-forward button per system.
         ButtonShownSwitch(
@@ -483,7 +460,15 @@ private fun TouchControlsItems(
             key = SettingsManager.fastForwardButtonSystemKey(context, systemId),
         ) { onSetting { putExtra(GameMenuContract.RESULT_FAST_FORWARD_BUTTON_CHANGED, true) } }
     }
+}
 
+/** Lemuroid-S: editing the touch controls and tilt (phones). */
+@Composable
+private fun TouchControlsItems(
+    gameMenuRequest: GameMenuActivity.GameMenuRequest,
+    onResult: KFunction1<Intent.() -> Unit, Unit>,
+    onSetting: KFunction1<Intent.() -> Unit, Unit>,
+) {
     LemuroidSettingsMenuLink(
         title = { Text(text = stringResource(id = R.string.game_menu_edit_touch_controls)) },
         icon = {
@@ -496,14 +481,6 @@ private fun TouchControlsItems(
             onResult { putExtra(GameMenuContract.RESULT_EDIT_TOUCH_CONTROLS, true) }
         },
     )
-
-    // The same per-console choice as Settings > Touch controls > Turbo button per system.
-    ButtonShownSwitch(
-        title = R.string.settings_title_turbo_button,
-        icon = rememberVectorPainter(Icons.Filled.Bolt),
-        shown = remember { SettingsManager.turboButtonShown(context, systemId) },
-        key = SettingsManager.turboButtonSystemKey(context, systemId),
-    ) { onSetting { putExtra(GameMenuContract.RESULT_TURBO_BUTTON_CHANGED, true) } }
 
     if (gameMenuRequest.allTiltConfigurations.isNotEmpty()) {
         val tiltConfigurationEntries =

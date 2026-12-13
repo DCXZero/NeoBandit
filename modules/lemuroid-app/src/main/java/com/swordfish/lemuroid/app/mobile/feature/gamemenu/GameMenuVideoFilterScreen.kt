@@ -1,6 +1,7 @@
 package com.swordfish.lemuroid.app.mobile.feature.gamemenu
 
 import android.content.Context
+import android.content.SharedPreferences
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,10 +15,14 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -144,6 +149,53 @@ fun GameMenuVideoFilterScreen(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(start = 16.dp),
                     )
+                }
+                // Lemuroid-S: HD mode's quality (the same setting as in Settings), under HD mode while
+                // it's the filter.
+                if (value == SettingsManager.HD_FILTER && value == current) {
+                    HdQualityRow(preferences, onFilterSelected)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HdQualityRow(
+    preferences: SharedPreferences,
+    onChanged: () -> Unit,
+) {
+    val key = stringResource(R.string.pref_key_hd_mode_quality)
+    var quality by remember {
+        mutableIntStateOf(preferences.getInt(key, SettingsManager.DEFAULT_HD_MODE_QUALITY))
+    }
+    val names =
+        listOf(
+            stringResource(R.string.settings_hd_quality_low),
+            stringResource(R.string.settings_hd_quality_mid),
+            stringResource(R.string.settings_hd_quality_high),
+        )
+    Column(modifier = Modifier.padding(start = 56.dp, end = 16.dp, bottom = 8.dp)) {
+        Text(
+            text = stringResource(R.string.settings_title_hd_quality),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
+            names.forEachIndexed { index, name ->
+                SegmentedButton(
+                    selected = quality == index,
+                    onClick = {
+                        if (quality != index) {
+                            quality = index
+                            preferences.edit { putInt(key, index) }
+                            onChanged()
+                        }
+                    },
+                    shape = SegmentedButtonDefaults.itemShape(index, names.size),
+                    icon = {},
+                ) {
+                    Text(text = name, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
