@@ -6,9 +6,9 @@
     <string name="settings_title_fast_forward_speed">Spoed van vinnig vorentoe</string>
     <string name="settings_title_fast_forward_audio">Klank tydens vinnig vorentoe</string>
     <string name="settings_title_fast_forward_volume">Volume tydens vinnig vorentoe</string>
-    <string name="settings_title_fast_forward_button">Vinnig-vorentoe-knoppie</string>
+    <string name="settings_title_fast_forward_button">Wys snelvorentoe-knoppie</string>
     <string name="settings_description_fast_forward_button">Wys \'n vinnig-vorentoe-knoppie in die skermkontroles</string>
-    <string name="settings_title_turbo_button">Turboknoppie</string>
+    <string name="settings_title_turbo_button">Wys turbo-knoppie</string>
     <string name="settings_description_turbo_button">Hou dit in en druk \'n knoppie om turbo vir daardie knoppie aan of af te skakel</string>
     <string name="settings_title_start_screen">Beginskerm</string>
     <string name="settings_title_update_frequency">Kyk vir opdaterings</string>
@@ -101,7 +101,6 @@
     <string name="import_saves_result">%1$d gestoorde speletjies en %2$d toestande ingevoer. %3$d oorgeslaan (reeds op datum of onleesbaar).</string>
     <string name="import_saves_failed">Geen gestoorde speletjies daar gevind nie, of die Lemuroid-S-vouer is nie opgestel nie.</string>
     <string name="settings_title_show_framerate">Wys FPS</string>
-    <string name="settings_description_show_framerate">Wys die speletjie se FPS en spoed bo-oor die beeld</string>
     <string name="settings_title_periodic_autosave">Outomaties stoor tydens speel</string>
     <string name="periodic_autosave_names_off">Af</string>
     <string name="periodic_autosave_names_5">Elke 5 minute</string>
@@ -385,7 +384,7 @@
     <string name="settings_gamepad_forget">Vergeet hierdie beheerder</string>
     <string name="about_credits_icons">Stelselikone: RetroArch se Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Kullerkodes</string>
-    <string name="video_filter_warning">Matige impak op werkverrigting\nVideofilters kan speletjies stadiger maak op swakker toestelle en TV\'s.\nSommige filters is swaarder as ander.</string>
+    <string name="video_filter_warning">Matige impak op werkverrigting\nVideofilters kan speletjies stadiger maak op swakker toestelle.</string>
     <string name="cheats_warning">Kullerkodes kan jou gestoorde speletjies beskadig. Maak \'n toestandstoring voordat jy een aanskakel.</string>
     <string name="cheats_loading">Soek na kullerkodes…</string>
     <string name="cheats_none">Geen kullerkodes vir hierdie speletjie gevind nie. Jy kan jou eie byvoeg.</string>
@@ -486,4 +485,14 @@
     <string name="documents_root_title">Lemuroid-S-stoorlêers</string>
     <string name="documents_main_folder">Lemuroid-S-vouer</string>
     <string name="documents_app_data">Programdata</string>
+    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_detailed">Gedetailleerd</string>
+    <string name="framerate_detailed_note">Gedetailleerd wys ook SVE, GVE, RAM, temperature en termiese beperking. Nie elke toestel laat programme toe om alles te lees nie; dié wys NA.</string>
+    <string name="performance_speed">Spoed</string>
+    <string name="performance_app">App</string>
+    <string name="performance_device">Toestel</string>
+    <string name="performance_throttling">Termiese beperking</string>
+    <string name="performance_yes">Ja</string>
+    <string name="performance_no">Nee</string>
+    <string name="performance_na">NA</string>
 </resources>

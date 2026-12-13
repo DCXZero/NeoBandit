@@ -15,9 +15,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,9 +34,11 @@ import androidx.core.content.edit
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.WarningBox
+import com.swordfish.lemuroid.app.utils.android.settings.SlimSlider
 import com.swordfish.lemuroid.app.utils.android.stringListResource
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
+import kotlin.math.roundToInt
 
 /**
  * Lemuroid-S: the in-game Video filter. "Only for <console>" on top chooses whether the filters below
@@ -167,7 +166,7 @@ private fun HdQualityRow(
 ) {
     val key = stringResource(R.string.pref_key_hd_mode_quality)
     var quality by remember {
-        mutableIntStateOf(preferences.getInt(key, SettingsManager.DEFAULT_HD_MODE_QUALITY))
+        mutableIntStateOf(preferences.getInt(key, SettingsManager.DEFAULT_HD_MODE_QUALITY).coerceIn(0, 2))
     }
     val names =
         listOf(
@@ -175,30 +174,36 @@ private fun HdQualityRow(
             stringResource(R.string.settings_hd_quality_mid),
             stringResource(R.string.settings_hd_quality_high),
         )
+    // A slim slider like the one in Settings > Video filter, with the chosen quality next to the title.
     Column(modifier = Modifier.padding(start = 56.dp, end = 16.dp, bottom = 8.dp)) {
-        Text(
-            text = stringResource(R.string.settings_title_hd_quality),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
-            names.forEachIndexed { index, name ->
-                SegmentedButton(
-                    selected = quality == index,
-                    onClick = {
-                        if (quality != index) {
-                            quality = index
-                            preferences.edit { putInt(key, index) }
-                            onChanged()
-                        }
-                    },
-                    shape = SegmentedButtonDefaults.itemShape(index, names.size),
-                    icon = {},
-                ) {
-                    Text(text = name, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-            }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = stringResource(R.string.settings_title_hd_quality),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                text = names[quality],
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
         }
+        SlimSlider(
+            modifier = Modifier.fillMaxWidth(),
+            value = quality.toFloat(),
+            onValueChange = {
+                val index = it.roundToInt().coerceIn(0, names.lastIndex)
+                if (index != quality) {
+                    quality = index
+                    preferences.edit { putInt(key, index) }
+                    onChanged()
+                }
+            },
+            valueRange = 0f..names.lastIndex.toFloat(),
+            steps = names.size - 2,
+            enabled = true,
+        )
     }
 }
 

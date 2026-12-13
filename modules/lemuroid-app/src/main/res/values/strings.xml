@@ -31,9 +31,9 @@
     <string name="settings_title_fast_forward_audio">Audio while fast-forwarding</string>
     <string name="settings_title_fast_forward_volume">Fast-forward volume</string>
     <string name="settings_description_fast_forward_volume">%1$d%%</string>
-    <string name="settings_title_fast_forward_button">Fast-forward button</string>
+    <string name="settings_title_fast_forward_button">Show fast-forward button</string>
     <string name="settings_description_fast_forward_button">Show a fast-forward button in the on-screen controls</string>
-    <string name="settings_title_turbo_button">Turbo button</string>
+    <string name="settings_title_turbo_button">Show turbo button</string>
     <string name="settings_description_turbo_button">Hold it and press a button to turn turbo on or off for that button</string>
     <string name="settings_title_start_screen">Start screen</string>
     <string name="settings_title_open_last_game">Open last game on launch</string>
@@ -129,7 +129,6 @@
     <string name="import_saves_result">Imported %1$d battery saves and %2$d save states. %3$d skipped (already up to date or not readable).</string>
     <string name="import_saves_failed">No saves found there, or the Lemuroid-S folder isn\'t set up.</string>
     <string name="settings_title_show_framerate">Show FPS</string>
-    <string name="settings_description_show_framerate">Show game FPS and speed overlay</string>
     <string name="framerate_overlay">%1$d FPS (%2$d%%)</string>
     <string name="settings_title_periodic_autosave">Autosave while playing</string>
     <string name="periodic_autosave_names_off">Off</string>
@@ -472,7 +471,7 @@
     <string name="settings_gamepad_forget">Forget this controller</string>
     <string name="about_credits_icons">System icons: RetroArch\'s Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Cheats</string>
-    <string name="video_filter_warning">Moderate performance impact\nVideo filters can make games slower on weaker devices and TVs.\nSome filters are heavier than others.</string>
+    <string name="video_filter_warning">Moderate performance impact\nVideo filters can make games slower on weaker devices.</string>
     <string name="cheats_warning">Cheats can corrupt your saves. Make a save state before turning one on.</string>
     <string name="cheats_loading">Looking for cheats…</string>
     <string name="cheats_none">No cheats found for this game. You can add your own.</string>
@@ -557,4 +556,14 @@
     <string name="documents_root_title">Lemuroid-S Saves</string>
     <string name="documents_main_folder">Lemuroid-S folder</string>
     <string name="documents_app_data">App data</string>
+    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_detailed">Detailed</string>
+    <string name="framerate_detailed_note">Detailed also shows CPU, GPU, RAM, temperatures and throttling. Not every device lets apps read all of them; those show NA.</string>
+    <string name="performance_speed">Speed</string>
+    <string name="performance_app">App</string>
+    <string name="performance_device">Device</string>
+    <string name="performance_throttling">Throttling</string>
+    <string name="performance_yes">Yes</string>
+    <string name="performance_no">No</string>
+    <string name="performance_na">NA</string>
 </resources>

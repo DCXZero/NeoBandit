@@ -171,9 +171,9 @@
     <string name="settings_title_fast_forward_speed">Snabbspolningshastighet</string>
     <string name="settings_title_fast_forward_audio">Ljud vid snabbspolning</string>
     <string name="settings_title_fast_forward_volume">Volym vid snabbspolning</string>
-    <string name="settings_title_fast_forward_button">Snabbspolningsknapp</string>
+    <string name="settings_title_fast_forward_button">Visa snabbspolningsknapp</string>
     <string name="settings_description_fast_forward_button">Visar en snabbspolningsknapp i skärmkontrollerna</string>
-    <string name="settings_title_turbo_button">Turboknapp</string>
+    <string name="settings_title_turbo_button">Visa turboknapp</string>
     <string name="settings_description_turbo_button">Håll in den och tryck på en knapp för att slå på eller av turbo för den knappen</string>
     <string name="settings_title_start_screen">Startskärm</string>
     <string name="settings_title_update_frequency">Sök efter uppdateringar</string>
@@ -266,7 +266,6 @@
     <string name="import_saves_result">%1$d sparfiler och %2$d states importerades. %3$d hoppades över (redan aktuella eller oläsbara).</string>
     <string name="import_saves_failed">Inga sparfiler hittades där, eller så är Lemuroid-S-mappen inte konfigurerad.</string>
     <string name="settings_title_show_framerate">Visa FPS</string>
-    <string name="settings_description_show_framerate">Visar spelets FPS och hastighet ovanpå bilden</string>
     <string name="settings_title_periodic_autosave">Autospara under spel</string>
     <string name="periodic_autosave_names_off">Av</string>
     <string name="periodic_autosave_names_5">Var 5:e minut</string>
@@ -404,7 +403,7 @@
     <string name="settings_gamepad_forget">Glöm den här handkontrollen</string>
     <string name="about_credits_icons">Systemikoner: RetroArchs Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Fusk</string>
-    <string name="video_filter_warning">Måttlig påverkan på prestandan\nVideofilter kan göra spel långsammare på svagare enheter och tv-apparater.\nVissa filter är tyngre än andra.</string>
+    <string name="video_filter_warning">Måttlig påverkan på prestandan\nVideofilter kan göra spel långsammare på svagare enheter.</string>
     <string name="cheats_warning">Fusk kan förstöra dina sparfiler. Gör en snabbsparning innan du slår på ett.</string>
     <string name="cheats_loading">Letar efter fusk…</string>
     <string name="cheats_none">Inget fusk hittades för det här spelet. Du kan lägga till egna.</string>
@@ -505,4 +504,14 @@
     <string name="documents_root_title">Lemuroid-S sparfiler</string>
     <string name="documents_main_folder">Lemuroid-S-mapp</string>
     <string name="documents_app_data">Appdata</string>
+    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_detailed">Detaljerad</string>
+    <string name="framerate_detailed_note">Detaljerad visar även CPU, GPU, RAM, temperaturer och termisk strypning. Alla enheter låter inte appar läsa allt; sådana värden visas som NA.</string>
+    <string name="performance_speed">Hastighet</string>
+    <string name="performance_app">App</string>
+    <string name="performance_device">Enhet</string>
+    <string name="performance_throttling">Termisk strypning</string>
+    <string name="performance_yes">Ja</string>
+    <string name="performance_no">Nej</string>
+    <string name="performance_na">NA</string>
 </resources>

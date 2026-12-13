@@ -170,9 +170,9 @@
     <string name="settings_title_fast_forward_speed">Ταχύτητα γρήγορης προώθησης</string>
     <string name="settings_title_fast_forward_audio">Ήχος κατά τη γρήγορη προώθηση</string>
     <string name="settings_title_fast_forward_volume">Ένταση κατά τη γρήγορη προώθηση</string>
-    <string name="settings_title_fast_forward_button">Κουμπί γρήγορης προώθησης</string>
+    <string name="settings_title_fast_forward_button">Εμφάνιση κουμπιού γρήγορης κίνησης</string>
     <string name="settings_description_fast_forward_button">Εμφανίζει κουμπί γρήγορης προώθησης στα χειριστήρια της οθόνης</string>
-    <string name="settings_title_turbo_button">Κουμπί turbo</string>
+    <string name="settings_title_turbo_button">Εμφάνιση κουμπιού turbo</string>
     <string name="settings_description_turbo_button">Κρατήστε το πατημένο και πατήστε ένα κουμπί για να ενεργοποιήσετε ή να απενεργοποιήσετε το turbo του</string>
     <string name="settings_title_start_screen">Οθόνη έναρξης</string>
     <string name="settings_title_update_frequency">Έλεγχος για ενημερώσεις</string>
@@ -265,7 +265,6 @@
     <string name="import_saves_result">Εισήχθησαν %1$d αποθηκεύσεις και %2$d καταστάσεις. Παραλείφθηκαν %3$d (ήδη ενημερωμένες ή μη αναγνώσιμες).</string>
     <string name="import_saves_failed">Δεν βρέθηκαν αποθηκεύσεις εκεί ή ο φάκελος Lemuroid-S δεν έχει ρυθμιστεί.</string>
     <string name="settings_title_show_framerate">Εμφάνιση FPS</string>
-    <string name="settings_description_show_framerate">Εμφανίζει τα FPS και την ταχύτητα του παιχνιδιού πάνω στην εικόνα</string>
     <string name="settings_title_periodic_autosave">Αυτόματη αποθήκευση κατά το παιχνίδι</string>
     <string name="periodic_autosave_names_off">Ανενεργή</string>
     <string name="periodic_autosave_names_5">Κάθε 5 λεπτά</string>
@@ -404,7 +403,7 @@
     <string name="settings_gamepad_forget">Διαγραφή αυτού του χειριστηρίου</string>
     <string name="about_credits_icons">Εικονίδια συστημάτων: Retrosystem (libretro), CC BY 4.0 του RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Κωδικοί</string>
-    <string name="video_filter_warning">Μέτρια επίπτωση στην απόδοση\nΤα φίλτρα βίντεο μπορεί να κάνουν τα παιχνίδια πιο αργά σε πιο αδύναμες συσκευές και τηλεοράσεις.\nΜερικά φίλτρα είναι πιο βαριά από άλλα.</string>
+    <string name="video_filter_warning">Μέτρια επίδραση στην απόδοση\nΤα φίλτρα βίντεο μπορεί να κάνουν τα παιχνίδια πιο αργά σε πιο αδύναμες συσκευές.</string>
     <string name="cheats_warning">Οι κωδικοί μπορεί να καταστρέψουν τις αποθηκεύσεις σας. Κάντε αποθήκευση κατάστασης πριν ενεργοποιήσετε κάποιον.</string>
     <string name="cheats_loading">Αναζήτηση κωδικών…</string>
     <string name="cheats_none">Δεν βρέθηκαν κωδικοί για αυτό το παιχνίδι. Μπορείτε να προσθέσετε δικούς σας.</string>
@@ -505,4 +504,14 @@
     <string name="documents_root_title">Αποθηκεύσεις Lemuroid-S</string>
     <string name="documents_main_folder">Φάκελος Lemuroid-S</string>
     <string name="documents_app_data">Δεδομένα εφαρμογής</string>
+    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_detailed">Λεπτομερές</string>
+    <string name="framerate_detailed_note">Το λεπτομερές προσθέτει CPU, GPU, RAM, θερμοκρασίες και θερμικό περιορισμό. Δεν επιτρέπουν όλες οι συσκευές στις εφαρμογές να τα διαβάσουν όλα· αυτά εμφανίζονται ως NA.</string>
+    <string name="performance_speed">Ταχύτητα</string>
+    <string name="performance_app">Εφαρμογή</string>
+    <string name="performance_device">Συσκευή</string>
+    <string name="performance_throttling">Θερμικός περιορισμός</string>
+    <string name="performance_yes">Ναι</string>
+    <string name="performance_no">Όχι</string>
+    <string name="performance_na">NA</string>
 </resources>

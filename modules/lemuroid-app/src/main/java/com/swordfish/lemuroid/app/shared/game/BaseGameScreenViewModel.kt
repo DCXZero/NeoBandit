@@ -323,16 +323,16 @@ class BaseGameScreenViewModel(
     /** The first player's buttons with turbo on, for the halo on the touch controls. */
     val turboKeys: Flow<Set<Int>> = turbo.firstPlayerTurboKeys
 
-    private val framerateCounterState = MutableStateFlow(false)
+    // Lemuroid-S: Off, FPS or Detailed (SettingsManager.FRAMERATE_*).
+    private val framerateCounterState = MutableStateFlow(SettingsManager.FRAMERATE_OFF)
 
-    fun isFramerateCounterEnabled(): StateFlow<Boolean> {
+    fun framerateCounterMode(): StateFlow<Int> {
         refreshFramerateCounter()
         return framerateCounterState
     }
 
-    /** Lemuroid-S: re-reads the FPS counter setting (it can be switched from the in-game menu). */
     fun refreshFramerateCounter() {
-        viewModelScope.launch { framerateCounterState.value = settingsManager.showFramerate() }
+        viewModelScope.launch { framerateCounterState.value = settingsManager.framerateMode() }
     }
 
     /** Total (frames run by the core, new pictures shown) since the game started. */

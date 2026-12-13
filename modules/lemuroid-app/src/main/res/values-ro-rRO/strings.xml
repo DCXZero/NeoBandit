@@ -158,9 +158,9 @@
     <string name="settings_title_fast_forward_speed">Viteza derulării rapide</string>
     <string name="settings_title_fast_forward_audio">Sunet în timpul derulării rapide</string>
     <string name="settings_title_fast_forward_volume">Volum la derulare rapidă</string>
-    <string name="settings_title_fast_forward_button">Buton de derulare rapidă</string>
+    <string name="settings_title_fast_forward_button">Afișează butonul de derulare rapidă</string>
     <string name="settings_description_fast_forward_button">Afișează un buton de derulare rapidă în comenzile de pe ecran</string>
-    <string name="settings_title_turbo_button">Buton turbo</string>
+    <string name="settings_title_turbo_button">Afișează butonul turbo</string>
     <string name="settings_description_turbo_button">Ține-l apăsat și apasă un buton pentru a activa sau dezactiva turbo pentru acel buton</string>
     <string name="settings_title_start_screen">Ecran de pornire</string>
     <string name="settings_title_update_frequency">Caută actualizări</string>
@@ -253,7 +253,6 @@
     <string name="import_saves_result">Au fost importate %1$d salvări și %2$d stări. %3$d omise (deja actualizate sau ilizibile).</string>
     <string name="import_saves_failed">Nu s-au găsit salvări acolo sau dosarul Lemuroid-S nu este configurat.</string>
     <string name="settings_title_show_framerate">Afișează FPS</string>
-    <string name="settings_description_show_framerate">Afișează FPS-ul și viteza jocului peste imagine</string>
     <string name="settings_title_periodic_autosave">Salvare automată în timpul jocului</string>
     <string name="periodic_autosave_names_off">Dezactivat</string>
     <string name="periodic_autosave_names_5">La fiecare 5 minute</string>
@@ -392,7 +391,7 @@
     <string name="settings_gamepad_forget">Uită acest controller</string>
     <string name="about_credits_icons">Pictogramele sistemelor: Retrosystem (libretro), CC BY 4.0 din RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Trucuri</string>
-    <string name="video_filter_warning">Impact moderat asupra performanței\nFiltrele video pot încetini jocurile pe dispozitivele mai slabe și pe televizoare.\nUnele filtre sunt mai solicitante decât altele.</string>
+    <string name="video_filter_warning">Impact moderat asupra performanței\nFiltrele video pot încetini jocurile pe dispozitivele mai slabe.</string>
     <string name="cheats_warning">Trucurile pot corupe salvările. Fă o salvare de stare înainte să activezi unul.</string>
     <string name="cheats_loading">Se caută trucuri…</string>
     <string name="cheats_none">Nu s-au găsit trucuri pentru acest joc. Poți adăuga propriile trucuri.</string>
@@ -494,4 +493,14 @@
     <string name="documents_root_title">Salvări Lemuroid-S</string>
     <string name="documents_main_folder">Dosar Lemuroid-S</string>
     <string name="documents_app_data">Date aplicație</string>
+    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_detailed">Detaliat</string>
+    <string name="framerate_detailed_note">Modul detaliat adaugă CPU, GPU, RAM, temperaturi și limitare termică. Nu toate dispozitivele permit aplicațiilor să le citească pe toate; acestea apar ca NA.</string>
+    <string name="performance_speed">Viteză</string>
+    <string name="performance_app">Aplicație</string>
+    <string name="performance_device">Dispozitiv</string>
+    <string name="performance_throttling">Limitare termică</string>
+    <string name="performance_yes">Da</string>
+    <string name="performance_no">Nu</string>
+    <string name="performance_na">NA</string>
 </resources>

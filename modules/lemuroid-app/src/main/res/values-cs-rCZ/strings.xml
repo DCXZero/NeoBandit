@@ -169,9 +169,9 @@
     <string name="settings_title_fast_forward_speed">Rychlost zrychlení</string>
     <string name="settings_title_fast_forward_audio">Zvuk při zrychlení</string>
     <string name="settings_title_fast_forward_volume">Hlasitost při zrychlení</string>
-    <string name="settings_title_fast_forward_button">Tlačítko zrychlení</string>
+    <string name="settings_title_fast_forward_button">Zobrazit tlačítko zrychlení</string>
     <string name="settings_description_fast_forward_button">Zobrazí tlačítko zrychlení v ovládání na obrazovce</string>
-    <string name="settings_title_turbo_button">Tlačítko turbo</string>
+    <string name="settings_title_turbo_button">Zobrazit tlačítko turbo</string>
     <string name="settings_description_turbo_button">Podržte ho a stiskněte tlačítko, abyste pro něj zapnuli nebo vypnuli turbo</string>
     <string name="settings_title_start_screen">Úvodní obrazovka</string>
     <string name="settings_title_update_frequency">Kontrolovat aktualizace</string>
@@ -264,7 +264,6 @@
     <string name="import_saves_result">Importováno uložených her: %1$d a stavů: %2$d. Přeskočeno: %3$d (už aktuální nebo nečitelné).</string>
     <string name="import_saves_failed">Nebyly tam nalezeny žádné uložené hry, nebo složka Lemuroid-S není nastavená.</string>
     <string name="settings_title_show_framerate">Zobrazit FPS</string>
-    <string name="settings_description_show_framerate">Zobrazí FPS a rychlost hry přes obraz</string>
     <string name="settings_title_periodic_autosave">Automatické ukládání během hraní</string>
     <string name="periodic_autosave_names_off">Vypnuto</string>
     <string name="periodic_autosave_names_5">Každých 5 minut</string>
@@ -403,7 +402,7 @@
     <string name="settings_gamepad_forget">Zapomenout tento ovladač</string>
     <string name="about_credits_icons">Ikony systémů: Retrosystem (libretro), CC BY 4.0 z RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Cheaty</string>
-    <string name="video_filter_warning">Mírný dopad na výkon\nVideo filtry mohou zpomalit hry na slabších zařízeních a televizorech.\nNěkteré filtry jsou náročnější než jiné.</string>
+    <string name="video_filter_warning">Mírný dopad na výkon\nVideo filtry mohou na slabších zařízeních zpomalit hry.</string>
     <string name="cheats_warning">Cheaty mohou poškodit tvé uložené hry. Před zapnutím cheatu si ulož stav hry.</string>
     <string name="cheats_loading">Hledám cheaty…</string>
     <string name="cheats_none">Pro tuto hru nebyly nalezeny žádné cheaty. Můžeš přidat vlastní.</string>
@@ -506,4 +505,14 @@
     <string name="documents_root_title">Uložené hry Lemuroid-S</string>
     <string name="documents_main_folder">Složka Lemuroid-S</string>
     <string name="documents_app_data">Data aplikace</string>
+    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_detailed">Podrobně</string>
+    <string name="framerate_detailed_note">Podrobný režim přidává CPU, GPU, RAM, teploty a tepelné omezení. Ne každé zařízení dovolí aplikacím vše přečíst; takové hodnoty se zobrazí jako NA.</string>
+    <string name="performance_speed">Rychlost</string>
+    <string name="performance_app">Aplikace</string>
+    <string name="performance_device">Zařízení</string>
+    <string name="performance_throttling">Tepelné omezení</string>
+    <string name="performance_yes">Ano</string>
+    <string name="performance_no">Ne</string>
+    <string name="performance_na">NA</string>
 </resources>

@@ -170,9 +170,9 @@
     <string name="settings_title_fast_forward_speed">Vorspul-Geschwindigkeit</string>
     <string name="settings_title_fast_forward_audio">Ton beim Vorspulen</string>
     <string name="settings_title_fast_forward_volume">Lautstärke beim Vorspulen</string>
-    <string name="settings_title_fast_forward_button">Vorspul-Taste</string>
+    <string name="settings_title_fast_forward_button">Vorspul-Taste anzeigen</string>
     <string name="settings_description_fast_forward_button">Zeigt eine Vorspul-Taste in der Bildschirmsteuerung</string>
-    <string name="settings_title_turbo_button">Turbo-Taste</string>
+    <string name="settings_title_turbo_button">Turbo-Taste anzeigen</string>
     <string name="settings_description_turbo_button">Gedrückt halten und eine Taste drücken, um Turbo für diese Taste ein- oder auszuschalten</string>
     <string name="settings_title_start_screen">Startbildschirm</string>
     <string name="settings_title_update_frequency">Nach Updates suchen</string>
@@ -265,7 +265,6 @@
     <string name="import_saves_result">%1$d Spielstände und %2$d Zustände importiert. %3$d übersprungen (bereits aktuell oder nicht lesbar).</string>
     <string name="import_saves_failed">Dort wurden keine Spielstände gefunden, oder der Lemuroid-S-Ordner ist nicht eingerichtet.</string>
     <string name="settings_title_show_framerate">FPS anzeigen</string>
-    <string name="settings_description_show_framerate">Zeigt FPS und Spielgeschwindigkeit als Einblendung</string>
     <string name="settings_title_periodic_autosave">Automatisch speichern beim Spielen</string>
     <string name="periodic_autosave_names_off">Aus</string>
     <string name="periodic_autosave_names_5">Alle 5 Minuten</string>
@@ -404,7 +403,7 @@
     <string name="settings_gamepad_forget">Diesen Controller vergessen</string>
     <string name="about_credits_icons">Systemsymbole: Retrosystem (libretro), CC BY 4.0 von RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Cheats</string>
-    <string name="video_filter_warning">Mäßige Auswirkung auf die Leistung\nVideofilter können Spiele auf schwächeren Geräten und Fernsehern verlangsamen.\nManche Filter sind aufwendiger als andere.</string>
+    <string name="video_filter_warning">Mäßige Auswirkung auf die Leistung\nVideofilter können Spiele auf schwächeren Geräten verlangsamen.</string>
     <string name="cheats_warning">Cheats können deine Spielstände beschädigen. Erstelle einen Speicherstand, bevor du einen aktivierst.</string>
     <string name="cheats_loading">Cheats werden gesucht…</string>
     <string name="cheats_none">Keine Cheats für dieses Spiel gefunden. Du kannst eigene hinzufügen.</string>
@@ -505,4 +504,14 @@
     <string name="documents_root_title">Lemuroid-S-Spielstände</string>
     <string name="documents_main_folder">Lemuroid-S-Ordner</string>
     <string name="documents_app_data">App-Daten</string>
+    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_detailed">Detailliert</string>
+    <string name="framerate_detailed_note">Detailliert zeigt zusätzlich CPU, GPU, RAM, Temperaturen und Drosselung. Nicht jedes Gerät lässt Apps alles auslesen; solche Werte erscheinen als NA.</string>
+    <string name="performance_speed">Tempo</string>
+    <string name="performance_app">App</string>
+    <string name="performance_device">Gerät</string>
+    <string name="performance_throttling">Drosselung</string>
+    <string name="performance_yes">Ja</string>
+    <string name="performance_no">Nein</string>
+    <string name="performance_na">NA</string>
 </resources>

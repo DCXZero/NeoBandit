@@ -172,9 +172,9 @@
     <string name="settings_title_fast_forward_speed">Snelheid vooruitspoelen</string>
     <string name="settings_title_fast_forward_audio">Geluid tijdens vooruitspoelen</string>
     <string name="settings_title_fast_forward_volume">Volume tijdens vooruitspoelen</string>
-    <string name="settings_title_fast_forward_button">Vooruitspoelknop</string>
+    <string name="settings_title_fast_forward_button">Snel vooruit-knop tonen</string>
     <string name="settings_description_fast_forward_button">Toont een vooruitspoelknop in de schermbediening</string>
-    <string name="settings_title_turbo_button">Turboknop</string>
+    <string name="settings_title_turbo_button">Turboknop tonen</string>
     <string name="settings_description_turbo_button">Houd hem ingedrukt en druk op een knop om turbo voor die knop aan of uit te zetten</string>
     <string name="settings_title_start_screen">Startscherm</string>
     <string name="settings_title_update_frequency">Controleren op updates</string>
@@ -267,7 +267,6 @@
     <string name="import_saves_result">%1$d opslagbestanden en %2$d states geïmporteerd. %3$d overgeslagen (al actueel of onleesbaar).</string>
     <string name="import_saves_failed">Daar zijn geen opslagbestanden gevonden, of de Lemuroid-S-map is niet ingesteld.</string>
     <string name="settings_title_show_framerate">FPS tonen</string>
-    <string name="settings_description_show_framerate">Toont de FPS en snelheid van de game in beeld</string>
     <string name="settings_title_periodic_autosave">Automatisch opslaan tijdens het spelen</string>
     <string name="periodic_autosave_names_off">Uit</string>
     <string name="periodic_autosave_names_5">Elke 5 minuten</string>
@@ -404,7 +403,7 @@
     <string name="settings_gamepad_forget">Deze controller vergeten</string>
     <string name="about_credits_icons">Systeempictogrammen: Retrosystem (libretro), CC BY 4.0 van RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Cheats</string>
-    <string name="video_filter_warning">Matige invloed op de prestaties\nVideofilters kunnen games trager maken op minder krachtige apparaten en tv\'s.\nSommige filters zijn zwaarder dan andere.</string>
+    <string name="video_filter_warning">Matige invloed op prestaties\nVideofilters kunnen games trager maken op minder krachtige apparaten.</string>
     <string name="cheats_warning">Cheats kunnen je opgeslagen spellen beschadigen. Maak een savestate voordat je er een aanzet.</string>
     <string name="cheats_loading">Cheats zoeken…</string>
     <string name="cheats_none">Geen cheats gevonden voor dit spel. Je kunt je eigen cheats toevoegen.</string>
@@ -505,4 +504,14 @@
     <string name="documents_root_title">Lemuroid-S-saves</string>
     <string name="documents_main_folder">Lemuroid-S-map</string>
     <string name="documents_app_data">App-gegevens</string>
+    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_detailed">Gedetailleerd</string>
+    <string name="framerate_detailed_note">Gedetailleerd toont ook CPU, GPU, RAM, temperaturen en thermische beperking. Niet elk apparaat laat apps alles uitlezen; zulke waarden tonen NA.</string>
+    <string name="performance_speed">Snelheid</string>
+    <string name="performance_app">App</string>
+    <string name="performance_device">Apparaat</string>
+    <string name="performance_throttling">Thermische beperking</string>
+    <string name="performance_yes">Ja</string>
+    <string name="performance_no">Nee</string>
+    <string name="performance_na">NA</string>
 </resources>

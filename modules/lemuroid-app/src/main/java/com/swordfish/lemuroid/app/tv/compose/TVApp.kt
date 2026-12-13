@@ -140,6 +140,7 @@ import androidx.tv.material3.NavigationDrawerItemDefaults
 import androidx.tv.material3.Text
 import androidx.tv.material3.darkColorScheme
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.mobile.feature.gamemenu.framerateModeNames
 import com.swordfish.lemuroid.app.mobile.feature.main.CustomNameDialog
 import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
 import com.swordfish.lemuroid.app.mobile.feature.main.softCornerLight
@@ -1428,6 +1429,8 @@ private class TVChoice(
     val selected: Int,
     val leading: (@Composable (Int) -> Unit)? = null,
     val onSelect: (Int) -> Unit,
+    /** Lemuroid-S: a note above the options. */
+    val note: String? = null,
 )
 
 /**
@@ -1542,12 +1545,20 @@ private fun SettingsScreen(
             )
         }
         item("fps") {
-            SwitchRow(
-                R.string.pref_key_show_framerate,
-                R.string.settings_title_show_framerate,
-                R.string.settings_description_show_framerate,
+            // Off, FPS or Detailed, with a note on values devices don't let apps read.
+            val context = LocalContext.current
+            var mode by remember { mutableIntStateOf(SettingsManager.framerateMode(context)) }
+            ChoiceRow(
+                stringResource(R.string.settings_title_show_framerate),
+                framerateModeNames(),
+                mode,
                 Icons.Filled.Timer,
-            )
+                { choice = it },
+                note = stringResource(R.string.framerate_detailed_note),
+            ) {
+                mode = it
+                SettingsManager.setFramerateMode(context, it)
+            }
         }
 
         settingsCategory(R.string.settings_category_sound)
@@ -1641,11 +1652,12 @@ private fun ChoiceRow(
     icon: ImageVector,
     onChoice: (TVChoice) -> Unit,
     leading: (@Composable (Int) -> Unit)? = null,
+    note: String? = null,
     onSelect: (Int) -> Unit,
 ) {
     TVListRow(
         title,
-        { onChoice(TVChoice(title, options, selected, leading, onSelect)) },
+        { onChoice(TVChoice(title, options, selected, leading, onSelect, note)) },
         supporting = options.getOrNull(selected),
         icon = icon,
     )
@@ -1770,6 +1782,9 @@ private fun ChoiceDialog(
                     modifier = Modifier.verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
+                    choice.note?.let {
+                        M3Text(it, modifier = Modifier.padding(bottom = 8.dp))
+                    }
                     choice.options.forEachIndexed { index, name ->
                         val isSelected = index == choice.selected
                         TVListRow(

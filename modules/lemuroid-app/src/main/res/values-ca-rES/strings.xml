@@ -85,9 +85,9 @@
     <string name="settings_title_fast_forward_speed">Velocitat d\'avançament ràpid</string>
     <string name="settings_title_fast_forward_audio">So durant l\'avançament ràpid</string>
     <string name="settings_title_fast_forward_volume">Volum en avançament ràpid</string>
-    <string name="settings_title_fast_forward_button">Botó d\'avançament ràpid</string>
+    <string name="settings_title_fast_forward_button">Mostra el botó d\'avançament ràpid</string>
     <string name="settings_description_fast_forward_button">Mostra un botó d\'avançament ràpid als controls de la pantalla</string>
-    <string name="settings_title_turbo_button">Botó turbo</string>
+    <string name="settings_title_turbo_button">Mostra el botó turbo</string>
     <string name="settings_description_turbo_button">Mantén-lo premut i prem un botó per activar o desactivar el turbo d\'aquest botó</string>
     <string name="settings_title_start_screen">Pantalla d\'inici</string>
     <string name="settings_title_update_frequency">Cerca actualitzacions</string>
@@ -180,7 +180,6 @@
     <string name="import_saves_result">S\'han importat %1$d partides desades i %2$d estats. %3$d omesos (ja actualitzats o il·legibles).</string>
     <string name="import_saves_failed">No s\'hi han trobat partides, o la carpeta Lemuroid-S no està configurada.</string>
     <string name="settings_title_show_framerate">Mostra els FPS</string>
-    <string name="settings_description_show_framerate">Mostra els FPS i la velocitat del joc a la pantalla</string>
     <string name="settings_title_periodic_autosave">Desament automàtic mentre jugues</string>
     <string name="periodic_autosave_names_off">Desactivat</string>
     <string name="periodic_autosave_names_5">Cada 5 minuts</string>
@@ -385,7 +384,7 @@
     <string name="settings_gamepad_forget">Oblida aquest comandament</string>
     <string name="about_credits_icons">Icones dels sistemes: Retrosystem (libretro), CC BY 4.0 de RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Trucs</string>
-    <string name="video_filter_warning">Impacte moderat en el rendiment\nEls filtres de vídeo poden alentir els jocs en dispositius menys potents i televisors.\nAlguns filtres són més pesants que d\'altres.</string>
+    <string name="video_filter_warning">Impacte moderat en el rendiment\nEls filtres de vídeo poden alentir els jocs en dispositius menys potents.</string>
     <string name="cheats_warning">Els trucs poden malmetre les teves partides desades. Crea un desament ràpid abans d\'activar-ne un.</string>
     <string name="cheats_loading">Cercant trucs…</string>
     <string name="cheats_none">No s\'han trobat trucs per a aquest joc. Pots afegir-ne de teus.</string>
@@ -487,4 +486,14 @@
     <string name="documents_root_title">Partides de Lemuroid-S</string>
     <string name="documents_main_folder">Carpeta Lemuroid-S</string>
     <string name="documents_app_data">Dades de l\'app</string>
+    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_detailed">Detallat</string>
+    <string name="framerate_detailed_note">El mode detallat afegeix CPU, GPU, RAM, temperatures i limitació tèrmica. No tots els dispositius permeten llegir-ho tot; el que no es pot llegir es mostra com a NA.</string>
+    <string name="performance_speed">Velocitat</string>
+    <string name="performance_app">App</string>
+    <string name="performance_device">Dispositiu</string>
+    <string name="performance_throttling">Limitació tèrmica</string>
+    <string name="performance_yes">Sí</string>
+    <string name="performance_no">No</string>
+    <string name="performance_na">NA</string>
 </resources>

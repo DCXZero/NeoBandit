@@ -175,9 +175,9 @@
     <string name="settings_title_fast_forward_speed">Velocità dell\'avanti veloce</string>
     <string name="settings_title_fast_forward_audio">Audio durante l\'avanti veloce</string>
     <string name="settings_title_fast_forward_volume">Volume nell\'avanti veloce</string>
-    <string name="settings_title_fast_forward_button">Pulsante avanti veloce</string>
+    <string name="settings_title_fast_forward_button">Mostra pulsante avanti veloce</string>
     <string name="settings_description_fast_forward_button">Mostra un pulsante di avanti veloce nei controlli su schermo</string>
-    <string name="settings_title_turbo_button">Pulsante turbo</string>
+    <string name="settings_title_turbo_button">Mostra pulsante turbo</string>
     <string name="settings_description_turbo_button">Tienilo premuto e premi un pulsante per attivare o disattivare il turbo per quel pulsante</string>
     <string name="settings_title_start_screen">Schermata iniziale</string>
     <string name="settings_title_update_frequency">Controlla aggiornamenti</string>
@@ -270,7 +270,6 @@
     <string name="import_saves_result">Importati %1$d salvataggi e %2$d stati. %3$d saltati (già aggiornati o non leggibili).</string>
     <string name="import_saves_failed">Nessun salvataggio trovato lì, oppure la cartella Lemuroid-S non è configurata.</string>
     <string name="settings_title_show_framerate">Mostra FPS</string>
-    <string name="settings_description_show_framerate">Mostra FPS e velocità del gioco in sovrimpressione</string>
     <string name="settings_title_periodic_autosave">Salvataggio automatico durante il gioco</string>
     <string name="periodic_autosave_names_off">Disattivato</string>
     <string name="periodic_autosave_names_5">Ogni 5 minuti</string>
@@ -404,7 +403,7 @@
     <string name="settings_gamepad_forget">Dimentica questo controller</string>
     <string name="about_credits_icons">Icone dei sistemi: Retrosystem (libretro), CC BY 4.0 di RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Trucchi</string>
-    <string name="video_filter_warning">Impatto moderato sulle prestazioni\nI filtri video possono rallentare i giochi sui dispositivi meno potenti e sulle TV.\nAlcuni filtri sono più pesanti di altri.</string>
+    <string name="video_filter_warning">Impatto moderato sulle prestazioni\nI filtri video possono rallentare i giochi sui dispositivi meno potenti.</string>
     <string name="cheats_warning">I trucchi possono danneggiare i tuoi salvataggi. Crea uno stato di salvataggio prima di attivarne uno.</string>
     <string name="cheats_loading">Ricerca dei trucchi…</string>
     <string name="cheats_none">Nessun trucco trovato per questo gioco. Puoi aggiungerne di tuoi.</string>
@@ -506,4 +505,14 @@
     <string name="documents_root_title">Salvataggi Lemuroid-S</string>
     <string name="documents_main_folder">Cartella Lemuroid-S</string>
     <string name="documents_app_data">Dati dell\'app</string>
+    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_detailed">Dettagliato</string>
+    <string name="framerate_detailed_note">La modalità dettagliata aggiunge CPU, GPU, RAM, temperature e throttling termico. Non tutti i dispositivi consentono alle app di leggere tutto; questi valori appaiono come NA.</string>
+    <string name="performance_speed">Velocità</string>
+    <string name="performance_app">App</string>
+    <string name="performance_device">Dispositivo</string>
+    <string name="performance_throttling">Throttling termico</string>
+    <string name="performance_yes">Sì</string>
+    <string name="performance_no">No</string>
+    <string name="performance_na">NA</string>
 </resources>

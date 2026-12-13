@@ -154,9 +154,9 @@
     <string name="settings_title_fast_forward_speed">Tốc độ tua nhanh</string>
     <string name="settings_title_fast_forward_audio">Âm thanh khi tua nhanh</string>
     <string name="settings_title_fast_forward_volume">Âm lượng khi tua nhanh</string>
-    <string name="settings_title_fast_forward_button">Nút tua nhanh</string>
+    <string name="settings_title_fast_forward_button">Hiện nút tua nhanh</string>
     <string name="settings_description_fast_forward_button">Hiển thị nút tua nhanh trong bộ điều khiển trên màn hình</string>
-    <string name="settings_title_turbo_button">Nút turbo</string>
+    <string name="settings_title_turbo_button">Hiện nút turbo</string>
     <string name="settings_description_turbo_button">Giữ nút này và nhấn một nút để bật hoặc tắt turbo cho nút đó</string>
     <string name="settings_title_start_screen">Màn hình khởi động</string>
     <string name="settings_title_update_frequency">Kiểm tra bản cập nhật</string>
@@ -249,7 +249,6 @@
     <string name="import_saves_result">Đã nhập %1$d dữ liệu lưu và %2$d trạng thái. Bỏ qua %3$d (đã mới nhất hoặc không đọc được).</string>
     <string name="import_saves_failed">Không tìm thấy dữ liệu lưu ở đó, hoặc thư mục Lemuroid-S chưa được thiết lập.</string>
     <string name="settings_title_show_framerate">Hiển thị FPS</string>
-    <string name="settings_description_show_framerate">Hiển thị FPS và tốc độ trò chơi trên màn hình</string>
     <string name="settings_title_periodic_autosave">Tự động lưu khi chơi</string>
     <string name="periodic_autosave_names_off">Tắt</string>
     <string name="periodic_autosave_names_5">Mỗi 5 phút</string>
@@ -402,7 +401,7 @@
     <string name="settings_gamepad_forget">Quên tay cầm này</string>
     <string name="about_credits_icons">Biểu tượng hệ máy: Retrosystem (libretro), CC BY 4.0 của RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Mã gian lận</string>
-    <string name="video_filter_warning">Ảnh hưởng vừa phải đến hiệu năng\nBộ lọc video có thể làm trò chơi chạy chậm hơn trên thiết bị yếu và TV.\nMột số bộ lọc nặng hơn các bộ lọc khác.</string>
+    <string name="video_filter_warning">Ảnh hưởng hiệu năng ở mức vừa\nBộ lọc video có thể làm trò chơi chậm hơn trên thiết bị yếu.</string>
     <string name="cheats_warning">Mã gian lận có thể làm hỏng dữ liệu lưu. Hãy lưu trạng thái trước khi bật mã.</string>
     <string name="cheats_loading">Đang tìm mã gian lận…</string>
     <string name="cheats_none">Không tìm thấy mã gian lận cho trò chơi này. Bạn có thể tự thêm.</string>
@@ -502,4 +501,14 @@
     <string name="documents_root_title">Bản lưu Lemuroid-S</string>
     <string name="documents_main_folder">Thư mục Lemuroid-S</string>
     <string name="documents_app_data">Dữ liệu ứng dụng</string>
+    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_detailed">Chi tiết</string>
+    <string name="framerate_detailed_note">Chế độ chi tiết thêm CPU, GPU, RAM, nhiệt độ và giảm xung do nhiệt. Không phải thiết bị nào cũng cho ứng dụng đọc tất cả; các giá trị đó hiện NA.</string>
+    <string name="performance_speed">Tốc độ</string>
+    <string name="performance_app">Ứng dụng</string>
+    <string name="performance_device">Thiết bị</string>
+    <string name="performance_throttling">Giảm xung nhiệt</string>
+    <string name="performance_yes">Có</string>
+    <string name="performance_no">Không</string>
+    <string name="performance_na">NA</string>
 </resources>

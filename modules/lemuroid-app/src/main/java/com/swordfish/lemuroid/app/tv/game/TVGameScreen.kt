@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.shared.game.BaseGameScreenViewModel
 
 @Composable
@@ -26,10 +27,12 @@ fun TVGameScreen(viewModel: BaseGameScreenViewModel) {
     )
 
     // Lemuroid-S: Settings > Show framerate, as on phones.
-    val framerateCounterEnabled = remember { viewModel.isFramerateCounterEnabled() }.collectAsState()
-    if (framerateCounterEnabled.value) {
-        com.swordfish.lemuroid.app.mobile.feature.game
-            .FramerateCounter(viewModel)
+    val framerateCounterMode = remember { viewModel.framerateCounterMode() }.collectAsState()
+    if (framerateCounterMode.value != SettingsManager.FRAMERATE_OFF) {
+        com.swordfish.lemuroid.app.mobile.feature.game.FramerateCounter(
+            viewModel,
+            detailed = framerateCounterMode.value == SettingsManager.FRAMERATE_DETAILED,
+        )
     }
 
     val isLoading =

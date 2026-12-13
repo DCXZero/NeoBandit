@@ -170,9 +170,9 @@
     <string name="settings_title_fast_forward_speed">Vitesse d’avance rapide</string>
     <string name="settings_title_fast_forward_audio">Son pendant l’avance rapide</string>
     <string name="settings_title_fast_forward_volume">Volume en avance rapide</string>
-    <string name="settings_title_fast_forward_button">Bouton d’avance rapide</string>
+    <string name="settings_title_fast_forward_button">Afficher le bouton d\'avance rapide</string>
     <string name="settings_description_fast_forward_button">Affiche un bouton d’avance rapide dans les commandes à l’écran</string>
-    <string name="settings_title_turbo_button">Bouton turbo</string>
+    <string name="settings_title_turbo_button">Afficher le bouton turbo</string>
     <string name="settings_description_turbo_button">Maintenez-le et appuyez sur un bouton pour activer ou désactiver le turbo de ce bouton</string>
     <string name="settings_title_start_screen">Écran de démarrage</string>
     <string name="settings_title_update_frequency">Rechercher des mises à jour</string>
@@ -265,7 +265,6 @@
     <string name="import_saves_result">%1$d sauvegardes et %2$d états importés. %3$d ignorés (déjà à jour ou illisibles).</string>
     <string name="import_saves_failed">Aucune sauvegarde trouvée à cet endroit, ou le dossier Lemuroid-S n’est pas configuré.</string>
     <string name="settings_title_show_framerate">Afficher les FPS</string>
-    <string name="settings_description_show_framerate">Affiche les FPS et la vitesse du jeu à l’écran</string>
     <string name="settings_title_periodic_autosave">Sauvegarde auto pendant le jeu</string>
     <string name="periodic_autosave_names_off">Désactivée</string>
     <string name="periodic_autosave_names_5">Toutes les 5 minutes</string>
@@ -404,7 +403,7 @@
     <string name="settings_gamepad_forget">Oublier cette manette</string>
     <string name="about_credits_icons">Icônes des systèmes : Retrosystem (libretro), CC BY 4.0 de RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Codes de triche</string>
-    <string name="video_filter_warning">Impact modéré sur les performances\nLes filtres vidéo peuvent ralentir les jeux sur les appareils moins puissants et les téléviseurs.\nCertains filtres sont plus lourds que d\'autres.</string>
+    <string name="video_filter_warning">Impact modéré sur les performances\nLes filtres vidéo peuvent ralentir les jeux sur les appareils moins puissants.</string>
     <string name="cheats_warning">Les codes de triche peuvent corrompre vos sauvegardes. Faites une sauvegarde d\'état avant d\'en activer un.</string>
     <string name="cheats_loading">Recherche de codes de triche…</string>
     <string name="cheats_none">Aucun code de triche trouvé pour ce jeu. Vous pouvez ajouter les vôtres.</string>
@@ -506,4 +505,14 @@
     <string name="documents_root_title">Sauvegardes Lemuroid-S</string>
     <string name="documents_main_folder">Dossier Lemuroid-S</string>
     <string name="documents_app_data">Données de l\'app</string>
+    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_detailed">Détaillé</string>
+    <string name="framerate_detailed_note">Le mode détaillé ajoute CPU, GPU, RAM, températures et bridage thermique. Tous les appareils ne permettent pas aux applis de tout lire ; ces valeurs s\'affichent NA.</string>
+    <string name="performance_speed">Vitesse</string>
+    <string name="performance_app">Appli</string>
+    <string name="performance_device">Appareil</string>
+    <string name="performance_throttling">Bridage thermique</string>
+    <string name="performance_yes">Oui</string>
+    <string name="performance_no">Non</string>
+    <string name="performance_na">NA</string>
 </resources>

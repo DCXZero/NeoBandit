@@ -170,9 +170,9 @@
     <string name="settings_title_fast_forward_speed">Hastighet for hurtigspoling</string>
     <string name="settings_title_fast_forward_audio">Lyd under hurtigspoling</string>
     <string name="settings_title_fast_forward_volume">Volum under hurtigspoling</string>
-    <string name="settings_title_fast_forward_button">Knapp for hurtigspoling</string>
+    <string name="settings_title_fast_forward_button">Vis spol fremover-knapp</string>
     <string name="settings_description_fast_forward_button">Viser en knapp for hurtigspoling i skjermkontrollene</string>
-    <string name="settings_title_turbo_button">Turboknapp</string>
+    <string name="settings_title_turbo_button">Vis turboknapp</string>
     <string name="settings_description_turbo_button">Hold den inne og trykk på en knapp for å slå turbo på eller av for den knappen</string>
     <string name="settings_title_start_screen">Startskjerm</string>
     <string name="settings_title_update_frequency">Se etter oppdateringer</string>
@@ -265,7 +265,6 @@
     <string name="import_saves_result">%1$d lagrede spill og %2$d states ble importert. %3$d ble hoppet over (allerede oppdatert eller uleselig).</string>
     <string name="import_saves_failed">Fant ingen lagrede spill der, eller Lemuroid-S-mappen er ikke konfigurert.</string>
     <string name="settings_title_show_framerate">Vis FPS</string>
-    <string name="settings_description_show_framerate">Viser spillets FPS og hastighet oppå bildet</string>
     <string name="settings_title_periodic_autosave">Autolagring under spilling</string>
     <string name="periodic_autosave_names_off">Av</string>
     <string name="periodic_autosave_names_5">Hvert 5. minutt</string>
@@ -404,7 +403,7 @@
     <string name="settings_gamepad_forget">Glem denne kontrolleren</string>
     <string name="about_credits_icons">Systemikoner: RetroArchs Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Juksekoder</string>
-    <string name="video_filter_warning">Moderat påvirkning på ytelsen\nVideofiltre kan gjøre spill tregere på svakere enheter og TV-er.\nNoen filtre er tyngre enn andre.</string>
+    <string name="video_filter_warning">Moderat påvirkning på ytelsen\nVideofiltre kan gjøre spill tregere på svakere enheter.</string>
     <string name="cheats_warning">Juksekoder kan ødelegge lagrede spill. Lag en hurtiglagring før du slår på en.</string>
     <string name="cheats_loading">Ser etter juksekoder…</string>
     <string name="cheats_none">Fant ingen juksekoder for dette spillet. Du kan legge til dine egne.</string>
@@ -505,4 +504,14 @@
     <string name="documents_root_title">Lemuroid-S lagrede spill</string>
     <string name="documents_main_folder">Lemuroid-S-mappe</string>
     <string name="documents_app_data">Appdata</string>
+    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_detailed">Detaljert</string>
+    <string name="framerate_detailed_note">Detaljert viser også CPU, GPU, RAM, temperaturer og termisk struping. Ikke alle enheter lar apper lese alt; slike verdier vises som NA.</string>
+    <string name="performance_speed">Hastighet</string>
+    <string name="performance_app">App</string>
+    <string name="performance_device">Enhet</string>
+    <string name="performance_throttling">Termisk struping</string>
+    <string name="performance_yes">Ja</string>
+    <string name="performance_no">Nei</string>
+    <string name="performance_na">NA</string>
 </resources>

@@ -16,7 +16,9 @@ import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.HighQuality
 import androidx.compose.material.icons.filled.ScreenRotation
 import androidx.compose.material.icons.filled.Sensors
+import androidx.compose.material.icons.filled.SmartButton
 import androidx.compose.material.icons.filled.Speed
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
@@ -159,34 +161,8 @@ fun GameMenuHomeScreen(
 
         // Lemuroid-S: FPS counter and 30 fps mode.
         val frameRateContext = LocalContext.current
-        // FPS counter (the same setting as in Settings > Display).
-        val showFramerateKey = stringResource(id = R.string.pref_key_show_framerate)
-        LemuroidSettingsSwitch(
-            title = { Text(text = stringResource(id = R.string.settings_title_show_framerate)) },
-            icon = {
-                Icon(
-                    imageVector = Icons.Filled.Speed,
-                    contentDescription = stringResource(id = R.string.settings_title_show_framerate),
-                )
-            },
-            state =
-                rememberMemoryBooleanSettingState(
-                    remember {
-                        SharedPreferencesHelper
-                            .getSharedPreferences(
-                                frameRateContext,
-                            ).getBoolean(showFramerateKey, false)
-                    },
-                ),
-            onCheckedChange = { enabled ->
-                SharedPreferencesHelper
-                    .getSharedPreferences(frameRateContext)
-                    .edit()
-                    .putBoolean(showFramerateKey, enabled)
-                    .apply()
-                onSetting { putExtra(GameMenuContract.RESULT_SHOW_FRAMERATE_CHANGED, true) }
-            },
-        )
+        // FPS overlay: Off, FPS or Detailed (the same setting as in Settings > Display).
+        FramerateModeItem(onSetting)
 
         // Lemuroid-S: 30 fps mode (the same setting as in Settings > Display).
         val halfFrameRateKey = stringResource(id = R.string.pref_key_half_frame_rate)
@@ -241,11 +217,10 @@ fun GameMenuHomeScreen(
             )
         }
 
-        // Lemuroid-S: controls: the on-screen turbo and fast-forward buttons for this console (phones),
-        // fast-forward speed, editing the touch controls and tilt (phones).
+        // Lemuroid-S: controls: fast-forward (on/off, its on-screen button on phones, speed), then on
+        // phones the turbo button for this console, editing the touch controls and tilt.
         if (gameMenuRequest.fastForwardSupported || !isTV) MenuGroupDivider()
-        if (!isTV) OnScreenButtonsItems(gameMenuRequest, onSetting)
-        if (gameMenuRequest.fastForwardSupported) FastForwardItem(gameMenuRequest, isTV, onSetting)
+        if (gameMenuRequest.fastForwardSupported) FastForwardItems(gameMenuRequest, isTV, onSetting)
         if (!isTV) TouchControlsItems(gameMenuRequest, onResult, onSetting)
 
         // Lemuroid-S: the last group: cheats (for cores that apply them), then the core's settings.
@@ -383,62 +358,64 @@ private fun OrientationItem(onSetting: KFunction1<Intent.() -> Unit, Unit>) {
 }
 
 /**
- * Lemuroid-S: Fast-forward speed (the same setting as in Settings); it applies when the menu closes if
- * fast-forward is on. Phones turn fast-forward on and off with the on-screen button; TVs have none, so
- * there the list also has Off and picking a speed turns fast-forward on.
+ * Lemuroid-S: fast-forward on/off, the on-screen fast-forward button for this console (phones; TVs have
+ * no touch controls) and the speed (the same setting as in Settings), used whenever fast-forward is on.
  */
 @Composable
-private fun FastForwardItem(
+private fun FastForwardItems(
     gameMenuRequest: GameMenuActivity.GameMenuRequest,
     isTV: Boolean,
     onSetting: KFunction1<Intent.() -> Unit, Unit>,
 ) {
     val context = LocalContext.current
-    val speedKey = stringResource(id = R.string.pref_key_fast_forward_speed)
-    val speedValues = stringListResource(R.array.pref_key_fast_forward_speed_values)
-    val speedNames = stringListResource(R.array.pref_key_fast_forward_speed_display_names)
-    val speedState = indexPreferenceState(speedKey, SettingsManager.DEFAULT_FAST_FORWARD_SPEED, speedValues)
-    val offOption = if (isTV) 1 else 0
-    val title =
-        stringResource(id = if (isTV) R.string.game_menu_fast_forward else R.string.game_menu_fast_forward_speed)
-    val state =
-        rememberMemoryIntSettingState(
-            if (isTV && !gameMenuRequest.fastForwardEnabled) 0 else speedState.value + offOption,
-        )
-    LemuroidSettingsList(
-        title = { Text(text = title) },
-        items =
-            if (isTV) {
-                listOf(stringResource(com.swordfish.lemuroid.lib.R.string.value_disabled)) + speedNames
-            } else {
-                speedNames
-            },
-        useSelectedValueAsSubtitle = false,
+    LemuroidSettingsSwitch(
+        title = { Text(text = stringResource(id = R.string.game_menu_fast_forward)) },
         icon = {
             Icon(
                 painterResource(R.drawable.ic_menu_fast_forward),
-                contentDescription = title,
+                contentDescription = stringResource(id = R.string.game_menu_fast_forward),
             )
         },
-        state = state,
-        onItemSelected = { index, _ ->
-            val speed = index - offOption
-            if (speed >= 0) {
-                SharedPreferencesHelper
-                    .getSharedPreferences(context)
-                    .edit()
-                    .putString(speedKey, speedValues[speed])
-                    .apply()
-            }
-            if (isTV) onSetting { putExtra(GameMenuContract.RESULT_ENABLE_FAST_FORWARD, speed >= 0) }
+        state = rememberMemoryBooleanSettingState(gameMenuRequest.fastForwardEnabled),
+        onCheckedChange = { enabled ->
+            onSetting { putExtra(GameMenuContract.RESULT_ENABLE_FAST_FORWARD, enabled) }
         },
+    )
+
+    if (!isTV) {
+        val systemId = gameMenuRequest.game.systemId
+        // The same per-console choice as Settings > Touch controls > Fast-forward button per system.
+        ButtonShownSwitch(
+            title = R.string.settings_title_fast_forward_button,
+            icon = rememberVectorPainter(Icons.Filled.SmartButton),
+            shown = remember { SettingsManager.fastForwardButtonShown(context, systemId) },
+            key = SettingsManager.fastForwardButtonSystemKey(context, systemId),
+        ) { onSetting { putExtra(GameMenuContract.RESULT_FAST_FORWARD_BUTTON_CHANGED, true) } }
+    }
+
+    val speedKey = stringResource(id = R.string.pref_key_fast_forward_speed)
+    val speedValues = stringListResource(R.array.pref_key_fast_forward_speed_values)
+    LemuroidSettingsList(
+        title = { Text(text = stringResource(id = R.string.game_menu_fast_forward_speed)) },
+        items = stringListResource(R.array.pref_key_fast_forward_speed_display_names),
+        useSelectedValueAsSubtitle = false,
+        icon = {
+            Icon(
+                imageVector = Icons.Filled.Speed,
+                contentDescription = stringResource(id = R.string.game_menu_fast_forward_speed),
+            )
+        },
+        state = indexPreferenceState(speedKey, SettingsManager.DEFAULT_FAST_FORWARD_SPEED, speedValues),
+        // Saved by the list; the game picks the new speed up when the menu closes.
+        onItemSelected = { _, _ -> },
     )
 }
 
-/** Lemuroid-S: shows or hides the on-screen turbo and fast-forward buttons for this console (phones). */
+/** Lemuroid-S: the turbo button for this console, editing the touch controls and tilt (phones). */
 @Composable
-private fun OnScreenButtonsItems(
+private fun TouchControlsItems(
     gameMenuRequest: GameMenuActivity.GameMenuRequest,
+    onResult: KFunction1<Intent.() -> Unit, Unit>,
     onSetting: KFunction1<Intent.() -> Unit, Unit>,
 ) {
     val context = LocalContext.current
@@ -451,24 +428,6 @@ private fun OnScreenButtonsItems(
         key = SettingsManager.turboButtonSystemKey(context, systemId),
     ) { onSetting { putExtra(GameMenuContract.RESULT_TURBO_BUTTON_CHANGED, true) } }
 
-    if (gameMenuRequest.fastForwardSupported) {
-        // The same per-console choice as Settings > Touch controls > Fast-forward button per system.
-        ButtonShownSwitch(
-            title = R.string.settings_title_fast_forward_button,
-            icon = painterResource(R.drawable.ic_menu_fast_forward),
-            shown = remember { SettingsManager.fastForwardButtonShown(context, systemId) },
-            key = SettingsManager.fastForwardButtonSystemKey(context, systemId),
-        ) { onSetting { putExtra(GameMenuContract.RESULT_FAST_FORWARD_BUTTON_CHANGED, true) } }
-    }
-}
-
-/** Lemuroid-S: editing the touch controls and tilt (phones). */
-@Composable
-private fun TouchControlsItems(
-    gameMenuRequest: GameMenuActivity.GameMenuRequest,
-    onResult: KFunction1<Intent.() -> Unit, Unit>,
-    onSetting: KFunction1<Intent.() -> Unit, Unit>,
-) {
     LemuroidSettingsMenuLink(
         title = { Text(text = stringResource(id = R.string.game_menu_edit_touch_controls)) },
         icon = {
@@ -540,3 +499,35 @@ private fun ButtonShownSwitch(
         },
     )
 }
+
+/** Lemuroid-S: the FPS overlay: Off, FPS and speed, or Detailed (with a note on values devices hide). */
+@Composable
+private fun FramerateModeItem(onSetting: KFunction1<Intent.() -> Unit, Unit>) {
+    val context = LocalContext.current
+    LemuroidSettingsList(
+        title = { Text(text = stringResource(id = R.string.settings_title_show_framerate)) },
+        items = framerateModeNames(),
+        useSelectedValueAsSubtitle = false,
+        icon = {
+            Icon(
+                imageVector = Icons.Filled.Timer,
+                contentDescription = stringResource(id = R.string.settings_title_show_framerate),
+            )
+        },
+        state = rememberMemoryIntSettingState(remember { SettingsManager.framerateMode(context) }),
+        dialogHeader = { Text(text = stringResource(R.string.framerate_detailed_note)) },
+        onItemSelected = { index, _ ->
+            SettingsManager.setFramerateMode(context, index)
+            onSetting { putExtra(GameMenuContract.RESULT_SHOW_FRAMERATE_CHANGED, true) }
+        },
+    )
+}
+
+/** Lemuroid-S: Off, FPS, Detailed, in the order of SettingsManager.FRAMERATE_*. */
+@Composable
+internal fun framerateModeNames() =
+    listOf(
+        stringResource(com.swordfish.lemuroid.lib.R.string.value_disabled),
+        stringResource(R.string.framerate_mode_fps),
+        stringResource(R.string.framerate_mode_detailed),
+    )

@@ -171,9 +171,9 @@
     <string name="settings_title_fast_forward_speed">早送りの速度</string>
     <string name="settings_title_fast_forward_audio">早送り中の音声</string>
     <string name="settings_title_fast_forward_volume">早送り中の音量</string>
-    <string name="settings_title_fast_forward_button">早送りボタン</string>
+    <string name="settings_title_fast_forward_button">早送りボタンを表示</string>
     <string name="settings_description_fast_forward_button">画面上のコントローラーに早送りボタンを表示します</string>
-    <string name="settings_title_turbo_button">連射ボタン</string>
+    <string name="settings_title_turbo_button">ターボボタンを表示</string>
     <string name="settings_description_turbo_button">押したまま別のボタンを押すと、そのボタンの連射をオン・オフします</string>
     <string name="settings_title_start_screen">起動時の画面</string>
     <string name="settings_title_update_frequency">アップデートの確認</string>
@@ -266,7 +266,6 @@
     <string name="import_saves_result">セーブデータ %1$d 件とステート %2$d 件をインポートしました。%3$d 件はスキップしました (最新または読み取り不可)。</string>
     <string name="import_saves_failed">セーブデータが見つからないか、Lemuroid-S フォルダが設定されていません。</string>
     <string name="settings_title_show_framerate">FPS を表示</string>
-    <string name="settings_description_show_framerate">ゲームの FPS と速度を画面に重ねて表示します</string>
     <string name="settings_title_periodic_autosave">プレイ中の自動セーブ</string>
     <string name="periodic_autosave_names_off">オフ</string>
     <string name="periodic_autosave_names_5">5 分ごと</string>
@@ -407,7 +406,7 @@
     <string name="settings_gamepad_forget">このコントローラーを削除</string>
     <string name="about_credits_icons">システムアイコン: RetroArch の Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">チート</string>
-    <string name="video_filter_warning">パフォーマンスへの影響：中\nビデオフィルターは、性能の低い端末やテレビでゲームを遅くすることがあります。\nフィルターによって負荷が異なります。</string>
+    <string name="video_filter_warning">パフォーマンスへの影響：中\nビデオフィルターは性能の低い端末でゲームを遅くすることがあります。</string>
     <string name="cheats_warning">チートはセーブデータを壊すことがあります。チートをオンにする前にステートセーブしてください。</string>
     <string name="cheats_loading">チートを検索中…</string>
     <string name="cheats_none">このゲームのチートは見つかりませんでした。自分で追加できます。</string>
@@ -507,4 +506,14 @@
     <string name="documents_root_title">Lemuroid-S セーブデータ</string>
     <string name="documents_main_folder">Lemuroid-S フォルダ</string>
     <string name="documents_app_data">アプリのデータ</string>
+    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_detailed">詳細</string>
+    <string name="framerate_detailed_note">詳細ではCPU、GPU、RAM、温度、サーマルスロットリングも表示します。すべての端末でアプリが読み取れるわけではなく、読み取れない値はNAと表示されます。</string>
+    <string name="performance_speed">速度</string>
+    <string name="performance_app">アプリ</string>
+    <string name="performance_device">端末</string>
+    <string name="performance_throttling">スロットリング</string>
+    <string name="performance_yes">はい</string>
+    <string name="performance_no">いいえ</string>
+    <string name="performance_na">NA</string>
 </resources>

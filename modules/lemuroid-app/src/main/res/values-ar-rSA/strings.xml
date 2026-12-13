@@ -169,9 +169,9 @@
     <string name="settings_title_fast_forward_speed">سرعة التقديم السريع</string>
     <string name="settings_title_fast_forward_audio">الصوت أثناء التقديم السريع</string>
     <string name="settings_title_fast_forward_volume">مستوى الصوت أثناء التقديم السريع</string>
-    <string name="settings_title_fast_forward_button">زر التقديم السريع</string>
+    <string name="settings_title_fast_forward_button">إظهار زر التسريع</string>
     <string name="settings_description_fast_forward_button">يعرض زر التقديم السريع في عناصر التحكم على الشاشة</string>
-    <string name="settings_title_turbo_button">زر التوربو</string>
+    <string name="settings_title_turbo_button">إظهار زر التوربو</string>
     <string name="settings_description_turbo_button">اضغط عليه مطولًا ثم اضغط زرًا لتشغيل التوربو لذلك الزر أو إيقافه</string>
     <string name="settings_title_start_screen">شاشة البدء</string>
     <string name="settings_title_update_frequency">البحث عن تحديثات</string>
@@ -264,7 +264,6 @@
     <string name="import_saves_result">تم استيراد %1$d ملف حفظ و%2$d حالة. تم تخطي %3$d (محدّثة بالفعل أو غير قابلة للقراءة).</string>
     <string name="import_saves_failed">لم يُعثر على ملفات حفظ هناك، أو لم يتم إعداد مجلد Lemuroid-S.</string>
     <string name="settings_title_show_framerate">عرض FPS</string>
-    <string name="settings_description_show_framerate">يعرض معدل الإطارات وسرعة اللعبة فوق الصورة</string>
     <string name="settings_title_periodic_autosave">الحفظ التلقائي أثناء اللعب</string>
     <string name="periodic_autosave_names_off">متوقف</string>
     <string name="periodic_autosave_names_5">كل 5 دقائق</string>
@@ -403,7 +402,7 @@
     <string name="settings_gamepad_forget">نسيان ذراع التحكم هذا</string>
     <string name="about_credits_icons">أيقونات الأنظمة: Retrosystem (libretro), CC BY 4.0 من RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">الغش</string>
-    <string name="video_filter_warning">تأثير متوسط على الأداء\nقد تجعل مرشحات الفيديو الألعاب أبطأ على الأجهزة الأضعف وأجهزة التلفاز.\nبعض المرشحات أثقل من غيرها.</string>
+    <string name="video_filter_warning">تأثير متوسط على الأداء\nقد تجعل فلاتر الفيديو الألعاب أبطأ على الأجهزة الأضعف.</string>
     <string name="cheats_warning">قد تُتلف أكواد الغش ملفات الحفظ. أنشئ حفظ حالة قبل تفعيل أي كود.</string>
     <string name="cheats_loading">جارٍ البحث عن أكواد الغش…</string>
     <string name="cheats_none">لم يُعثر على أكواد غش لهذه اللعبة. يمكنك إضافة أكوادك الخاصة.</string>
@@ -508,4 +507,14 @@
     <string name="documents_root_title">حفظ Lemuroid-S</string>
     <string name="documents_main_folder">مجلد Lemuroid-S</string>
     <string name="documents_app_data">بيانات التطبيق</string>
+    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_detailed">مفصّل</string>
+    <string name="framerate_detailed_note">يضيف الوضع المفصّل المعالج ومعالج الرسوميات والذاكرة ودرجات الحرارة والاختناق الحراري. لا تسمح كل الأجهزة للتطبيقات بقراءتها كلها؛ وتظهر هذه كـ NA.</string>
+    <string name="performance_speed">السرعة</string>
+    <string name="performance_app">التطبيق</string>
+    <string name="performance_device">الجهاز</string>
+    <string name="performance_throttling">اختناق حراري</string>
+    <string name="performance_yes">نعم</string>
+    <string name="performance_no">لا</string>
+    <string name="performance_na">NA</string>
 </resources>

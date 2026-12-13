@@ -171,9 +171,9 @@ $SYSTEMS.
     <string name="settings_title_fast_forward_speed">Hızlı ileri sarma hızı</string>
     <string name="settings_title_fast_forward_audio">Hızlı ileri sarmada ses</string>
     <string name="settings_title_fast_forward_volume">Hızlı ileri sarma ses düzeyi</string>
-    <string name="settings_title_fast_forward_button">Hızlı ileri sarma düğmesi</string>
+    <string name="settings_title_fast_forward_button">Hızlı ileri düğmesini göster</string>
     <string name="settings_description_fast_forward_button">Ekran kontrollerinde hızlı ileri sarma düğmesi gösterir</string>
-    <string name="settings_title_turbo_button">Turbo düğmesi</string>
+    <string name="settings_title_turbo_button">Turbo düğmesini göster</string>
     <string name="settings_description_turbo_button">Basılı tutup bir düğmeye basarak o düğmenin turbosunu açın veya kapatın</string>
     <string name="settings_title_start_screen">Başlangıç ekranı</string>
     <string name="settings_title_update_frequency">Güncellemeleri denetle</string>
@@ -266,7 +266,6 @@ $SYSTEMS.
     <string name="import_saves_result">%1$d pil kaydı ve %2$d durum kaydı içe aktarıldı. %3$d atlandı (zaten güncel veya okunamıyor).</string>
     <string name="import_saves_failed">Orada kayıt bulunamadı veya Lemuroid-S klasörü ayarlanmadı.</string>
     <string name="settings_title_show_framerate">FPS\'yi göster</string>
-    <string name="settings_description_show_framerate">Oyunun FPS ve hız bilgisini ekranda gösterir</string>
     <string name="settings_title_periodic_autosave">Oynarken otomatik kayıt</string>
     <string name="periodic_autosave_names_off">Kapalı</string>
     <string name="periodic_autosave_names_5">5 dakikada bir</string>
@@ -405,7 +404,7 @@ $SYSTEMS.
     <string name="settings_gamepad_forget">Bu kumandayı unut</string>
     <string name="about_credits_icons">Sistem simgeleri: RetroArch\'ın Retrosystem (libretro), CC BY 4.0 teması · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Hileler</string>
-    <string name="video_filter_warning">Orta düzeyde performans etkisi\nVideo filtreleri, daha zayıf cihazlarda ve televizyonlarda oyunları yavaşlatabilir.\nBazı filtreler diğerlerinden daha ağırdır.</string>
+    <string name="video_filter_warning">Orta düzeyde performans etkisi\nVideo filtreleri zayıf cihazlarda oyunları yavaşlatabilir.</string>
     <string name="cheats_warning">Hileler kayıtlarınızı bozabilir. Bir hileyi açmadan önce durum kaydı alın.</string>
     <string name="cheats_loading">Hileler aranıyor…</string>
     <string name="cheats_none">Bu oyun için hile bulunamadı. Kendi hilelerinizi ekleyebilirsiniz.</string>
@@ -506,4 +505,14 @@ $SYSTEMS.
     <string name="documents_root_title">Lemuroid-S kayıtları</string>
     <string name="documents_main_folder">Lemuroid-S klasörü</string>
     <string name="documents_app_data">Uygulama verileri</string>
+    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_detailed">Ayrıntılı</string>
+    <string name="framerate_detailed_note">Ayrıntılı mod CPU, GPU, RAM, sıcaklıklar ve termal kısıtlamayı da gösterir. Her cihaz uygulamaların hepsini okumasına izin vermez; bunlar NA olarak görünür.</string>
+    <string name="performance_speed">Hız</string>
+    <string name="performance_app">Uygulama</string>
+    <string name="performance_device">Cihaz</string>
+    <string name="performance_throttling">Termal kısıtlama</string>
+    <string name="performance_yes">Evet</string>
+    <string name="performance_no">Hayır</string>
+    <string name="performance_na">NA</string>
 </resources>

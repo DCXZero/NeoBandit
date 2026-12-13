@@ -39,9 +39,9 @@
     <string name="settings_title_fast_forward_speed">Gyorsítás sebessége</string>
     <string name="settings_title_fast_forward_audio">Hang gyorsításkor</string>
     <string name="settings_title_fast_forward_volume">Hangerő gyorsításkor</string>
-    <string name="settings_title_fast_forward_button">Gyorsítás gomb</string>
+    <string name="settings_title_fast_forward_button">Gyorsítás gomb megjelenítése</string>
     <string name="settings_description_fast_forward_button">Gyorsítás gombot jelenít meg a képernyős vezérlőn</string>
-    <string name="settings_title_turbo_button">Turbó gomb</string>
+    <string name="settings_title_turbo_button">Turbó gomb megjelenítése</string>
     <string name="settings_description_turbo_button">Tartsd lenyomva, és nyomj meg egy gombot a turbó be- vagy kikapcsolásához azon a gombon</string>
     <string name="settings_title_start_screen">Kezdőképernyő</string>
     <string name="settings_title_update_frequency">Frissítések keresése</string>
@@ -134,7 +134,6 @@
     <string name="import_saves_result">%1$d mentés és %2$d állapot importálva. %3$d kihagyva (már naprakész vagy olvashatatlan).</string>
     <string name="import_saves_failed">Nem található ott mentés, vagy nincs beállítva a Lemuroid-S mappa.</string>
     <string name="settings_title_show_framerate">FPS megjelenítése</string>
-    <string name="settings_description_show_framerate">Megjeleníti a játék FPS-ét és sebességét a kép fölött</string>
     <string name="settings_title_periodic_autosave">Automatikus mentés játék közben</string>
     <string name="periodic_autosave_names_off">Ki</string>
     <string name="periodic_autosave_names_5">5 percenként</string>
@@ -385,7 +384,7 @@
     <string name="settings_gamepad_forget">Kontroller elfelejtése</string>
     <string name="about_credits_icons">Rendszerikonok: a RetroArch Retrosystem (libretro), CC BY 4.0 témája · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Csalások</string>
-    <string name="video_filter_warning">Mérsékelt hatás a teljesítményre\nA videószűrők lelassíthatják a játékokat a gyengébb eszközökön és tévéken.\nEgyes szűrők nagyobb terhelést jelentenek, mint mások.</string>
+    <string name="video_filter_warning">Mérsékelt hatás a teljesítményre\nA videószűrők lelassíthatják a játékokat gyengébb eszközökön.</string>
     <string name="cheats_warning">A csalások tönkretehetik a mentéseidet. Bekapcsolás előtt készíts állapotmentést.</string>
     <string name="cheats_loading">Csalások keresése…</string>
     <string name="cheats_none">Ehhez a játékhoz nem található csalás. Hozzáadhatod a sajátjaidat.</string>
@@ -486,4 +485,14 @@
     <string name="documents_root_title">Lemuroid-S mentések</string>
     <string name="documents_main_folder">Lemuroid-S mappa</string>
     <string name="documents_app_data">Alkalmazásadatok</string>
+    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_detailed">Részletes</string>
+    <string name="framerate_detailed_note">A részletes mód CPU-, GPU-, RAM-használatot, hőmérsékletet és hőfojtást is mutat. Nem minden eszköz engedi ezeket kiolvasni; ilyenkor NA látszik.</string>
+    <string name="performance_speed">Sebesség</string>
+    <string name="performance_app">Alkalmazás</string>
+    <string name="performance_device">Eszköz</string>
+    <string name="performance_throttling">Hőfojtás</string>
+    <string name="performance_yes">Igen</string>
+    <string name="performance_no">Nem</string>
+    <string name="performance_na">NA</string>
 </resources>

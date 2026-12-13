@@ -172,9 +172,9 @@
     <string name="settings_title_fast_forward_speed">Скорость ускорения</string>
     <string name="settings_title_fast_forward_audio">Звук при ускорении</string>
     <string name="settings_title_fast_forward_volume">Громкость при ускорении</string>
-    <string name="settings_title_fast_forward_button">Кнопка ускорения</string>
+    <string name="settings_title_fast_forward_button">Показывать кнопку перемотки</string>
     <string name="settings_description_fast_forward_button">Показывать кнопку ускорения на экранном геймпаде</string>
-    <string name="settings_title_turbo_button">Кнопка турбо</string>
+    <string name="settings_title_turbo_button">Показывать кнопку турбо</string>
     <string name="settings_description_turbo_button">Удерживайте её и нажмите кнопку, чтобы включить или выключить для неё турбо</string>
     <string name="settings_title_start_screen">Начальный экран</string>
     <string name="settings_title_update_frequency">Проверять обновления</string>
@@ -267,7 +267,6 @@
     <string name="import_saves_result">Импортировано сохранений: %1$d, состояний: %2$d. Пропущено: %3$d (уже актуальны или не читаются).</string>
     <string name="import_saves_failed">Сохранения там не найдены, или папка Lemuroid-S не настроена.</string>
     <string name="settings_title_show_framerate">Показывать FPS</string>
-    <string name="settings_description_show_framerate">Показывать FPS и скорость игры поверх изображения</string>
     <string name="settings_title_periodic_autosave">Автосохранение во время игры</string>
     <string name="periodic_autosave_names_off">Выключено</string>
     <string name="periodic_autosave_names_5">Каждые 5 минут</string>
@@ -404,7 +403,7 @@
     <string name="settings_gamepad_forget">Забыть этот контроллер</string>
     <string name="about_credits_icons">Значки систем: Retrosystem (libretro), CC BY 4.0 из RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Читы</string>
-    <string name="video_filter_warning">Умеренное влияние на производительность\nВидеофильтры могут замедлять игры на слабых устройствах и телевизорах.\nНекоторые фильтры тяжелее других.</string>
+    <string name="video_filter_warning">Умеренное влияние на производительность\nВидеофильтры могут замедлять игры на слабых устройствах.</string>
     <string name="cheats_warning">Читы могут повредить ваши сохранения. Перед включением чита сделайте сохранение состояния.</string>
     <string name="cheats_loading">Поиск читов…</string>
     <string name="cheats_none">Для этой игры читы не найдены. Вы можете добавить свои.</string>
@@ -507,4 +506,14 @@
     <string name="documents_root_title">Сохранения Lemuroid-S</string>
     <string name="documents_main_folder">Папка Lemuroid-S</string>
     <string name="documents_app_data">Данные приложения</string>
+    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_detailed">Подробно</string>
+    <string name="framerate_detailed_note">Подробный режим добавляет ЦП, ГП, ОЗУ, температуры и троттлинг. Не каждое устройство позволяет приложениям читать всё; такие значения показаны как NA.</string>
+    <string name="performance_speed">Скорость</string>
+    <string name="performance_app">Приложение</string>
+    <string name="performance_device">Устройство</string>
+    <string name="performance_throttling">Троттлинг</string>
+    <string name="performance_yes">Да</string>
+    <string name="performance_no">Нет</string>
+    <string name="performance_na">NA</string>
 </resources>

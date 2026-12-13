@@ -170,9 +170,9 @@
     <string name="settings_title_fast_forward_speed">Брзина убрзавања</string>
     <string name="settings_title_fast_forward_audio">Звук током убрзавања</string>
     <string name="settings_title_fast_forward_volume">Јачина звука током убрзавања</string>
-    <string name="settings_title_fast_forward_button">Дугме за убрзавање</string>
+    <string name="settings_title_fast_forward_button">Прикажи дугме за премотавање</string>
     <string name="settings_description_fast_forward_button">Приказује дугме за убрзавање у контролама на екрану</string>
-    <string name="settings_title_turbo_button">Турбо дугме</string>
+    <string name="settings_title_turbo_button">Прикажи турбо дугме</string>
     <string name="settings_description_turbo_button">Држите га и притисните дугме да бисте укључили или искључили турбо за то дугме</string>
     <string name="settings_title_start_screen">Почетни екран</string>
     <string name="settings_title_update_frequency">Провера ажурирања</string>
@@ -265,7 +265,6 @@
     <string name="import_saves_result">Увезено сачуваних игара: %1$d, стања: %2$d. Прескочено: %3$d (већ ажурно или нечитљиво).</string>
     <string name="import_saves_failed">Тамо нису пронађене сачуване игре или фасцикла Lemuroid-S није подешена.</string>
     <string name="settings_title_show_framerate">Прикажи FPS</string>
-    <string name="settings_description_show_framerate">Приказује FPS и брзину игре преко слике</string>
     <string name="settings_title_periodic_autosave">Аутоматско чување током игре</string>
     <string name="periodic_autosave_names_off">Искључено</string>
     <string name="periodic_autosave_names_5">Сваких 5 минута</string>
@@ -404,7 +403,7 @@
     <string name="settings_gamepad_forget">Заборави овај контролер</string>
     <string name="about_credits_icons">Иконе система: Retrosystem (libretro), CC BY 4.0 из RetroArch-а · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Варалице</string>
-    <string name="video_filter_warning">Umeren uticaj na performanse\nVideo filteri mogu da uspore igre na slabijim uređajima i televizorima.\nNeki filteri su zahtevniji od drugih.</string>
+    <string name="video_filter_warning">Умерен утицај на перформансе\nВидео филтери могу успорити игре на слабијим уређајима.</string>
     <string name="cheats_warning">Варалице могу оштетити ваша чувања. Пре укључивања варалице направите чување стања.</string>
     <string name="cheats_loading">Тражење варалица…</string>
     <string name="cheats_none">Нису пронађене варалице за ову игру. Можете додати своје.</string>
@@ -506,4 +505,14 @@
     <string name="documents_root_title">Lemuroid-S сачувано</string>
     <string name="documents_main_folder">Lemuroid-S фасцикла</string>
     <string name="documents_app_data">Подаци апликације</string>
+    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_detailed">Детаљно</string>
+    <string name="framerate_detailed_note">Детаљни режим додаје CPU, GPU, RAM, температуре и термално ограничавање. Не дозвољава сваки уређај апликацијама да све прочитају; те вредности се приказују као NA.</string>
+    <string name="performance_speed">Брзина</string>
+    <string name="performance_app">Апликација</string>
+    <string name="performance_device">Уређај</string>
+    <string name="performance_throttling">Термално ограничавање</string>
+    <string name="performance_yes">Да</string>
+    <string name="performance_no">Не</string>
+    <string name="performance_na">NA</string>
 </resources>

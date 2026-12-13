@@ -170,9 +170,9 @@
     <string name="settings_title_fast_forward_speed">Hastighed for hurtig fremspoling</string>
     <string name="settings_title_fast_forward_audio">Lyd under hurtig fremspoling</string>
     <string name="settings_title_fast_forward_volume">Lydstyrke under hurtig fremspoling</string>
-    <string name="settings_title_fast_forward_button">Knap til hurtig fremspoling</string>
+    <string name="settings_title_fast_forward_button">Vis spol frem-knap</string>
     <string name="settings_description_fast_forward_button">Viser en knap til hurtig fremspoling i skærmkontrollerne</string>
-    <string name="settings_title_turbo_button">Turboknap</string>
+    <string name="settings_title_turbo_button">Vis turboknap</string>
     <string name="settings_description_turbo_button">Hold den nede, og tryk på en knap for at slå turbo til eller fra for den knap</string>
     <string name="settings_title_start_screen">Startskærm</string>
     <string name="settings_title_update_frequency">Søg efter opdateringer</string>
@@ -265,7 +265,6 @@
     <string name="import_saves_result">%1$d gemte spil og %2$d states importeret. %3$d sprunget over (allerede opdateret eller ulæselig).</string>
     <string name="import_saves_failed">Der blev ikke fundet gemte spil der, eller Lemuroid-S-mappen er ikke konfigureret.</string>
     <string name="settings_title_show_framerate">Vis FPS</string>
-    <string name="settings_description_show_framerate">Viser spillets FPS og hastighed oven på billedet</string>
     <string name="settings_title_periodic_autosave">Automatisk gem under spil</string>
     <string name="periodic_autosave_names_off">Fra</string>
     <string name="periodic_autosave_names_5">Hvert 5. minut</string>
@@ -404,7 +403,7 @@
     <string name="settings_gamepad_forget">Glem denne controller</string>
     <string name="about_credits_icons">Systemikoner: RetroArchs Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Snydekoder</string>
-    <string name="video_filter_warning">Moderat påvirkning af ydeevnen\nVideofiltre kan gøre spil langsommere på svagere enheder og tv\'er.\nNogle filtre er tungere end andre.</string>
+    <string name="video_filter_warning">Moderat påvirkning af ydeevnen\nVideofiltre kan gøre spil langsommere på svagere enheder.</string>
     <string name="cheats_warning">Snydekoder kan ødelægge dine gemte spil. Lav en hurtiggemning, før du slår en til.</string>
     <string name="cheats_loading">Leder efter snydekoder…</string>
     <string name="cheats_none">Der blev ikke fundet snydekoder til dette spil. Du kan tilføje dine egne.</string>
@@ -505,4 +504,14 @@
     <string name="documents_root_title">Lemuroid-S gemte spil</string>
     <string name="documents_main_folder">Lemuroid-S-mappe</string>
     <string name="documents_app_data">Appdata</string>
+    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_detailed">Detaljeret</string>
+    <string name="framerate_detailed_note">Detaljeret tilføjer CPU, GPU, RAM, temperaturer og termisk begrænsning. Ikke alle enheder lader apps læse det hele; det vises som NA.</string>
+    <string name="performance_speed">Hastighed</string>
+    <string name="performance_app">App</string>
+    <string name="performance_device">Enhed</string>
+    <string name="performance_throttling">Termisk begrænsning</string>
+    <string name="performance_yes">Ja</string>
+    <string name="performance_no">Nej</string>
+    <string name="performance_na">NA</string>
 </resources>

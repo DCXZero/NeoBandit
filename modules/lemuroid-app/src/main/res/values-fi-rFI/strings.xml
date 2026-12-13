@@ -164,9 +164,9 @@
     <string name="settings_title_fast_forward_speed">Pikakelauksen nopeus</string>
     <string name="settings_title_fast_forward_audio">Ääni pikakelauksen aikana</string>
     <string name="settings_title_fast_forward_volume">Äänenvoimakkuus pikakelauksessa</string>
-    <string name="settings_title_fast_forward_button">Pikakelauspainike</string>
+    <string name="settings_title_fast_forward_button">Näytä pikakelauspainike</string>
     <string name="settings_description_fast_forward_button">Näyttää pikakelauspainikkeen näytön ohjaimissa</string>
-    <string name="settings_title_turbo_button">Turbopainike</string>
+    <string name="settings_title_turbo_button">Näytä turbopainike</string>
     <string name="settings_description_turbo_button">Pidä sitä painettuna ja paina painiketta ottaaksesi sen turbon käyttöön tai pois</string>
     <string name="settings_title_start_screen">Aloitusnäkymä</string>
     <string name="settings_title_update_frequency">Tarkista päivitykset</string>
@@ -259,7 +259,6 @@
     <string name="import_saves_result">Tuotiin %1$d tallennusta ja %2$d tilaa. %3$d ohitettiin (jo ajan tasalla tai lukukelvoton).</string>
     <string name="import_saves_failed">Sieltä ei löytynyt tallennuksia, tai Lemuroid-S-kansiota ei ole asetettu.</string>
     <string name="settings_title_show_framerate">Näytä FPS</string>
-    <string name="settings_description_show_framerate">Näyttää pelin FPS:n ja nopeuden kuvan päällä</string>
     <string name="settings_title_periodic_autosave">Automaattinen tallennus pelatessa</string>
     <string name="periodic_autosave_names_off">Pois</string>
     <string name="periodic_autosave_names_5">5 minuutin välein</string>
@@ -400,7 +399,7 @@
     <string name="settings_gamepad_forget">Unohda tämä ohjain</string>
     <string name="about_credits_icons">Järjestelmäkuvakkeet: RetroArchin Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Huijauskoodit</string>
-    <string name="video_filter_warning">Kohtalainen vaikutus suorituskykyyn\nVideosuodattimet voivat hidastaa pelejä heikommissa laitteissa ja televisioissa.\nJotkin suodattimet ovat raskaampia kuin toiset.</string>
+    <string name="video_filter_warning">Kohtalainen vaikutus suorituskykyyn\nVideosuodattimet voivat hidastaa pelejä heikommilla laitteilla.</string>
     <string name="cheats_warning">Huijauskoodit voivat vioittaa tallennuksiasi. Tee tilan tallennus ennen kuin otat koodin käyttöön.</string>
     <string name="cheats_loading">Etsitään huijauskoodeja…</string>
     <string name="cheats_none">Tälle pelille ei löytynyt huijauskoodeja. Voit lisätä omia.</string>
@@ -501,4 +500,14 @@
     <string name="documents_root_title">Lemuroid-S-tallennukset</string>
     <string name="documents_main_folder">Lemuroid-S-kansio</string>
     <string name="documents_app_data">Sovelluksen tiedot</string>
+    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_detailed">Tarkka</string>
+    <string name="framerate_detailed_note">Tarkka näyttää myös suorittimen, näytönohjaimen, muistin, lämpötilat ja lämpörajoituksen. Kaikki laitteet eivät anna sovellusten lukea kaikkea; ne näkyvät NA.</string>
+    <string name="performance_speed">Nopeus</string>
+    <string name="performance_app">Sovellus</string>
+    <string name="performance_device">Laite</string>
+    <string name="performance_throttling">Lämpörajoitus</string>
+    <string name="performance_yes">Kyllä</string>
+    <string name="performance_no">Ei</string>
+    <string name="performance_na">NA</string>
 </resources>

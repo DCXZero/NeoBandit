@@ -26,7 +26,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.alorma.compose.settings.storage.memory.rememberMemoryIntSettingState
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.mobile.feature.gamemenu.framerateModeNames
 import com.swordfish.lemuroid.app.mobile.feature.main.AppUpdateRequests
 import com.swordfish.lemuroid.app.mobile.feature.main.FirstLaunchSetup
 import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
@@ -563,10 +565,14 @@ private fun DisplaySettings(navController: NavController) {
             title = { Text(text = stringResource(id = R.string.settings_title_half_frame_rate)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_half_frame_rate)) },
         )
-        LemuroidSettingsSwitch(
-            state = booleanPreferenceState(R.string.pref_key_show_framerate, false),
+        // Lemuroid-S: Off, FPS or Detailed; the choices come with a note on values devices hide.
+        val framerateContext = LocalContext.current
+        LemuroidSettingsList(
+            state = rememberMemoryIntSettingState(remember { SettingsManager.framerateMode(framerateContext) }),
             title = { Text(text = stringResource(id = R.string.settings_title_show_framerate)) },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_show_framerate)) },
+            items = framerateModeNames(),
+            dialogHeader = { Text(text = stringResource(R.string.framerate_detailed_note)) },
+            onItemSelected = { index, _ -> SettingsManager.setFramerateMode(framerateContext, index) },
         )
     }
 }

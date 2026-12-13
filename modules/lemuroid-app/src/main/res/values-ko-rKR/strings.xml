@@ -172,9 +172,9 @@
     <string name="settings_title_fast_forward_speed">빨리 감기 속도</string>
     <string name="settings_title_fast_forward_audio">빨리 감기 중 오디오</string>
     <string name="settings_title_fast_forward_volume">빨리 감기 볼륨</string>
-    <string name="settings_title_fast_forward_button">빨리 감기 버튼</string>
+    <string name="settings_title_fast_forward_button">빨리 감기 버튼 표시</string>
     <string name="settings_description_fast_forward_button">화면 컨트롤에 빨리 감기 버튼을 표시합니다</string>
-    <string name="settings_title_turbo_button">연사 버튼</string>
+    <string name="settings_title_turbo_button">터보 버튼 표시</string>
     <string name="settings_description_turbo_button">누른 채로 다른 버튼을 누르면 그 버튼의 연사를 켜거나 끕니다</string>
     <string name="settings_title_start_screen">시작 화면</string>
     <string name="settings_title_update_frequency">업데이트 확인</string>
@@ -267,7 +267,6 @@
     <string name="import_saves_result">배터리 세이브 %1$d개와 세이브 스테이트 %2$d개를 가져왔습니다. %3$d개는 건너뛰었습니다(이미 최신이거나 읽을 수 없음).</string>
     <string name="import_saves_failed">그곳에서 세이브를 찾을 수 없거나 Lemuroid-S 폴더가 설정되지 않았습니다.</string>
     <string name="settings_title_show_framerate">FPS 표시</string>
-    <string name="settings_description_show_framerate">게임 FPS와 속도를 화면에 표시합니다</string>
     <string name="settings_title_periodic_autosave">플레이 중 자동 저장</string>
     <string name="periodic_autosave_names_off">끄기</string>
     <string name="periodic_autosave_names_5">5분마다</string>
@@ -404,7 +403,7 @@
     <string name="settings_gamepad_forget">이 컨트롤러 삭제</string>
     <string name="about_credits_icons">시스템 아이콘: RetroArch의 Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">치트</string>
-    <string name="video_filter_warning">성능에 중간 정도의 영향\n비디오 필터는 성능이 낮은 기기와 TV에서 게임을 느리게 만들 수 있습니다.\n일부 필터는 다른 필터보다 무겁습니다.</string>
+    <string name="video_filter_warning">성능에 보통 수준의 영향\n비디오 필터는 성능이 낮은 기기에서 게임을 느리게 할 수 있습니다.</string>
     <string name="cheats_warning">치트는 저장 데이터를 손상시킬 수 있습니다. 치트를 켜기 전에 상태를 저장하세요.</string>
     <string name="cheats_loading">치트 찾는 중…</string>
     <string name="cheats_none">이 게임의 치트를 찾지 못했습니다. 직접 추가할 수 있습니다.</string>
@@ -504,4 +503,14 @@
     <string name="documents_root_title">Lemuroid-S 저장 데이터</string>
     <string name="documents_main_folder">Lemuroid-S 폴더</string>
     <string name="documents_app_data">앱 데이터</string>
+    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_detailed">자세히</string>
+    <string name="framerate_detailed_note">자세히는 CPU, GPU, RAM, 온도, 스로틀링도 표시합니다. 모든 기기가 앱이 이 값을 읽도록 허용하지는 않으며, 읽을 수 없는 값은 NA로 표시됩니다.</string>
+    <string name="performance_speed">속도</string>
+    <string name="performance_app">앱</string>
+    <string name="performance_device">기기</string>
+    <string name="performance_throttling">스로틀링</string>
+    <string name="performance_yes">예</string>
+    <string name="performance_no">아니요</string>
+    <string name="performance_na">NA</string>
 </resources>

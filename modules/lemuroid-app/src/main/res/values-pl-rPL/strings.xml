@@ -170,9 +170,9 @@
     <string name="settings_title_fast_forward_speed">Szybkość przewijania</string>
     <string name="settings_title_fast_forward_audio">Dźwięk podczas przewijania</string>
     <string name="settings_title_fast_forward_volume">Głośność podczas przewijania</string>
-    <string name="settings_title_fast_forward_button">Przycisk przewijania</string>
+    <string name="settings_title_fast_forward_button">Pokaż przycisk przewijania</string>
     <string name="settings_description_fast_forward_button">Pokazuje przycisk przewijania w sterowaniu ekranowym</string>
-    <string name="settings_title_turbo_button">Przycisk turbo</string>
+    <string name="settings_title_turbo_button">Pokaż przycisk turbo</string>
     <string name="settings_description_turbo_button">Przytrzymaj go i naciśnij przycisk, aby włączyć lub wyłączyć dla niego turbo</string>
     <string name="settings_title_start_screen">Ekran startowy</string>
     <string name="settings_title_update_frequency">Sprawdzaj aktualizacje</string>
@@ -265,7 +265,6 @@
     <string name="import_saves_result">Zaimportowano zapisy: %1$d i stany: %2$d. Pominięto: %3$d (już aktualne lub nieczytelne).</string>
     <string name="import_saves_failed">Nie znaleziono tam zapisów lub folder Lemuroid-S nie jest ustawiony.</string>
     <string name="settings_title_show_framerate">Pokaż FPS</string>
-    <string name="settings_description_show_framerate">Pokazuje FPS i szybkość gry na ekranie</string>
     <string name="settings_title_periodic_autosave">Autozapis podczas gry</string>
     <string name="periodic_autosave_names_off">Wyłączony</string>
     <string name="periodic_autosave_names_5">Co 5 minut</string>
@@ -404,7 +403,7 @@
     <string name="settings_gamepad_forget">Zapomnij ten kontroler</string>
     <string name="about_credits_icons">Ikony systemów: Retrosystem (libretro), CC BY 4.0 z RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Kody</string>
-    <string name="video_filter_warning">Umiarkowany wpływ na wydajność\nFiltry wideo mogą spowalniać gry na słabszych urządzeniach i telewizorach.\nNiektóre filtry są bardziej wymagające niż inne.</string>
+    <string name="video_filter_warning">Umiarkowany wpływ na wydajność\nFiltry wideo mogą spowalniać gry na słabszych urządzeniach.</string>
     <string name="cheats_warning">Kody mogą uszkodzić twoje zapisy gry. Zrób zapis stanu przed włączeniem kodu.</string>
     <string name="cheats_loading">Szukanie kodów…</string>
     <string name="cheats_none">Nie znaleziono kodów do tej gry. Możesz dodać własne.</string>
@@ -507,4 +506,14 @@
     <string name="documents_root_title">Zapisy Lemuroid-S</string>
     <string name="documents_main_folder">Folder Lemuroid-S</string>
     <string name="documents_app_data">Dane aplikacji</string>
+    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_detailed">Szczegółowy</string>
+    <string name="framerate_detailed_note">Tryb szczegółowy dodaje CPU, GPU, RAM, temperatury i dławienie termiczne. Nie każde urządzenie pozwala aplikacjom odczytać wszystko; takie wartości są pokazywane jako NA.</string>
+    <string name="performance_speed">Prędkość</string>
+    <string name="performance_app">Aplikacja</string>
+    <string name="performance_device">Urządzenie</string>
+    <string name="performance_throttling">Dławienie termiczne</string>
+    <string name="performance_yes">Tak</string>
+    <string name="performance_no">Nie</string>
+    <string name="performance_na">NA</string>
 </resources>

@@ -114,6 +114,14 @@ class SettingsManager(
 
     suspend fun showFramerate() = booleanPreference(R.string.pref_key_show_framerate, false)
 
+    /** Lemuroid-S: the FPS overlay: [FRAMERATE_OFF], [FRAMERATE_FPS] or [FRAMERATE_DETAILED]. */
+    suspend fun framerateMode(): Int =
+        when {
+            !showFramerate() -> FRAMERATE_OFF
+            booleanPreference(R.string.pref_key_show_framerate_detailed, false) -> FRAMERATE_DETAILED
+            else -> FRAMERATE_FPS
+        }
+
     /** Lemuroid-S: 30 fps mode, to save battery. */
     suspend fun halfFrameRate() = booleanPreference(R.string.pref_key_half_frame_rate, false)
 
@@ -207,6 +215,40 @@ class SettingsManager(
             context: Context,
             systemDbName: String,
         ) = context.getString(R.string.pref_key_turbo_button_system_prefix) + systemDbName
+
+        const val FRAMERATE_OFF = 0
+        const val FRAMERATE_FPS = 1
+        const val FRAMERATE_DETAILED = 2
+
+        /** Lemuroid-S: the FPS overlay choice (Off, FPS, Detailed), kept as the old switch plus "detailed". */
+        fun framerateMode(context: Context): Int {
+            val preferences = SharedPreferencesHelper.getSharedPreferences(context)
+            return when {
+                !preferences.getBoolean(context.getString(R.string.pref_key_show_framerate), false) -> {
+                    FRAMERATE_OFF
+                }
+
+                preferences.getBoolean(context.getString(R.string.pref_key_show_framerate_detailed), false) -> {
+                    FRAMERATE_DETAILED
+                }
+
+                else -> {
+                    FRAMERATE_FPS
+                }
+            }
+        }
+
+        fun setFramerateMode(
+            context: Context,
+            mode: Int,
+        ) {
+            SharedPreferencesHelper
+                .getSharedPreferences(context)
+                .edit()
+                .putBoolean(context.getString(R.string.pref_key_show_framerate), mode != FRAMERATE_OFF)
+                .putBoolean(context.getString(R.string.pref_key_show_framerate_detailed), mode == FRAMERATE_DETAILED)
+                .apply()
+        }
 
         /** Whether the fast-forward button shows for [systemDbName] (its own choice, or the global one). */
         fun fastForwardButtonShown(

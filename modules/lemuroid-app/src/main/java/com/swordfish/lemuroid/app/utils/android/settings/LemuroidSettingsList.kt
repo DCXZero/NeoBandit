@@ -156,7 +156,7 @@ fun LemuroidSettingsList(
                             if (index != state.value) state.value = index
                             onItemSelected?.invoke(index, items[index])
                         },
-                        description = subtitle,
+                        description = dialogHeader ?: subtitle,
                     ),
                 )
             } else {

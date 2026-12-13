@@ -155,9 +155,9 @@
     <string name="settings_title_fast_forward_speed">快轉速度</string>
     <string name="settings_title_fast_forward_audio">快轉時的聲音</string>
     <string name="settings_title_fast_forward_volume">快轉音量</string>
-    <string name="settings_title_fast_forward_button">快轉按鈕</string>
+    <string name="settings_title_fast_forward_button">顯示快轉按鍵</string>
     <string name="settings_description_fast_forward_button">在螢幕按鍵中顯示快轉按鈕</string>
-    <string name="settings_title_turbo_button">連發按鈕</string>
+    <string name="settings_title_turbo_button">顯示連發按鍵</string>
     <string name="settings_description_turbo_button">按住它再按某個按鈕，即可開啟或關閉該按鈕的連發</string>
     <string name="settings_title_start_screen">啟動畫面</string>
     <string name="settings_title_update_frequency">檢查更新</string>
@@ -250,7 +250,6 @@
     <string name="import_saves_result">已匯入 %1$d 個遊戲存檔和 %2$d 個即時存檔。略過 %3$d 個（已是最新或無法讀取）。</string>
     <string name="import_saves_failed">那裡找不到存檔，或尚未設定 Lemuroid-S 資料夾。</string>
     <string name="settings_title_show_framerate">顯示 FPS</string>
-    <string name="settings_description_show_framerate">在畫面上顯示遊戲 FPS 和速度</string>
     <string name="settings_title_periodic_autosave">遊戲中自動存檔</string>
     <string name="periodic_autosave_names_off">關閉</string>
     <string name="periodic_autosave_names_5">每 5 分鐘</string>
@@ -401,7 +400,7 @@
     <string name="settings_gamepad_forget">忘記這個控制器</string>
     <string name="about_credits_icons">系統圖示：RetroArch 的 Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">金手指</string>
-    <string name="video_filter_warning">對效能有中等影響\n影像濾鏡可能會讓遊戲在效能較弱的裝置和電視上執行變慢。\n有些濾鏡比其他濾鏡更耗費效能。</string>
+    <string name="video_filter_warning">中等效能影響\n視訊濾鏡可能會讓遊戲在效能較弱的裝置上變慢。</string>
     <string name="cheats_warning">金手指可能損壞你的存檔。開啟前請先儲存即時存檔。</string>
     <string name="cheats_loading">正在尋找金手指…</string>
     <string name="cheats_none">找不到此遊戲的金手指。你可以自行新增。</string>
@@ -501,4 +500,14 @@
     <string name="documents_root_title">Lemuroid-S 存檔</string>
     <string name="documents_main_folder">Lemuroid-S 資料夾</string>
     <string name="documents_app_data">應用程式資料</string>
+    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_detailed">詳細</string>
+    <string name="framerate_detailed_note">詳細模式還會顯示 CPU、GPU、記憶體、溫度與溫控降頻。並非所有裝置都允許應用程式讀取全部數值；無法讀取的會顯示為 NA。</string>
+    <string name="performance_speed">速度</string>
+    <string name="performance_app">應用程式</string>
+    <string name="performance_device">裝置</string>
+    <string name="performance_throttling">溫控降頻</string>
+    <string name="performance_yes">是</string>
+    <string name="performance_no">否</string>
+    <string name="performance_na">NA</string>
 </resources>
