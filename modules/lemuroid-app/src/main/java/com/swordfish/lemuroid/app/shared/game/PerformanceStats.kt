@@ -45,7 +45,7 @@ class PerformanceStats(
     private val cpuSensors: List<File>
     private val gpuSensors: List<File>
     private var gpuSource: GpuSource? = null
-    private var gpuSearched = false
+    private var gpuSearchWait = 0
 
     init {
         // Temperature sensors with what they measure: thermal zones (their type), then hwmon sensors (the
@@ -132,23 +132,34 @@ class PerformanceStats(
     /** One temperature per part: its hottest readable sensor. */
     private fun maxTemperature(sensors: List<File>): Float? = sensors.mapNotNull { readTemperature(it) }.maxOrNull()
 
-    /** Sensors give millidegrees on most devices, tenths or whole degrees on some. */
+    /** Each sensor's unit (its divisor), fixed by its first reading so a hot sensor can't change scale. */
+    private val sensorDivisors = HashMap<File, Float>()
+
+    /**
+     * Sensors give millidegrees (the kernel's unit, used by most devices), some old ones tenths or whole
+     * degrees. A first reading of at least 10000 is millidegrees (a device isn't below 10 °C), one over
+     * 150 tenths, otherwise whole degrees.
+     */
     private fun readTemperature(file: File): Float? {
-        val raw = readText(file)?.toLongOrNull() ?: return null
-        val celsius =
-            when {
-                raw > 1000 -> raw / 1000f
-                raw > 200 -> raw / 10f
-                else -> raw.toFloat()
+        val raw = readText(file)?.toLongOrNull()?.takeIf { it > 0 } ?: return null
+        val divisor =
+            sensorDivisors.getOrPut(file) {
+                when {
+                    raw >= 10_000 -> 1000f
+                    raw > 150 -> 10f
+                    else -> 1f
+                }
             }
-        return celsius.takeIf { it in 1f..150f }
+        return (raw / divisor).takeIf { it in 1f..150f }
     }
 
     /** The first GPU source that can be read: a load file, or else the clock speed against the top speed. */
     private fun gpuUsage(): Float? {
         gpuSource?.let { return it.read() }
-        if (gpuSearched) return null
-        gpuSearched = true
+        // Searched again every few samples while none is found: a file can be empty or out of range
+        // for a moment (e.g. while the GPU is idle).
+        if (gpuSearchWait-- > 0) return null
+        gpuSearchWait = GPU_SEARCH_INTERVAL
         val found = (GPU_LOAD_SOURCES + gpuClockSources()).firstOrNull { it.read() != null } ?: return null
         gpuSource = found
         return found.read()
@@ -199,7 +210,8 @@ class PerformanceStats(
                     maxPath != null -> {
                         val current = numbers.firstOrNull() ?: return null
                         val max = readNumbers(maxPath)?.firstOrNull()?.takeIf { it > 0 } ?: return null
-                        current * 100f / max
+                        // A boost clock can go a little over the listed top speed.
+                        (current * 100f / max).coerceAtMost(100f)
                     }
 
                     busyAndTotal -> {
@@ -222,6 +234,7 @@ class PerformanceStats(
     companion object {
         private const val THERMAL_DIR = "/sys/class/thermal"
         private const val HWMON_DIR = "/sys/class/hwmon"
+        private const val GPU_SEARCH_INTERVAL = 10
         private const val DEVFREQ_DIR = "/sys/class/devfreq"
 
         private val GPU_DEVFREQ_WORDS = listOf("gpu", "mali", "kgsl", "g3d", "sgx", "pvr")
