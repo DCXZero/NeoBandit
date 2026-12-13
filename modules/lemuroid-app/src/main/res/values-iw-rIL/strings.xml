@@ -41,9 +41,7 @@
     <string name="settings_title_low_latency_audio">תעדף שמע מופחת השהייה (Low-latency)</string>
     <string name="settings_description_low_latency_audio">הפחת השהיית שמע במכשירים נתמכים; עשוי להגביר את השיבושים בשמע</string>
     <string name="settings_title_enable_rumble">רטט</string>
-    <string name="settings_description_enable_rumble">הפעל רטט במשחקים ובקרים המאפשרים זאת</string>
-    <string name="settings_title_enable_device_rumble">רטט מכשיר</string>
-    <string name="settings_description_enable_device_rumble">הפעל רטט ישירות דרך הטלפון כאשר בקר חיצוני אינו מחובר</string>
+    <string name="settings_description_enable_rumble">במשחקים עם רטט: בקר שתומך בכך רוטט, אחרת הטלפון</string>
     <string name="reset_settings_warning_message_title">האם אתה בטוח?</string>
     <string name="reset_settings_warning_message_description">פעולה זו תאפס את Lemuroid-S להגדרות ברירת המחדל. השמירות והמצבים שלך יישמרו.</string>
     <string name="settings_title_save_sync">שמירות בענן</string>
@@ -142,11 +140,6 @@
     <string name="settings_description_wallpaper_colors">מתאים את צבעי האפליקציה לטפט שלך (Android 12 ואילך)</string>
     <string name="settings_title_pure_black">שחור מלא</string>
     <string name="settings_description_pure_black">רקעים שחורים, למסכי OLED</string>
-    <string name="settings_title_fast_forward_button_per_system">כפתור הרצה מהירה לפי מערכת</string>
-    <string name="settings_description_fast_forward_button_per_system">הצגה או הסתרה של כפתור ההרצה המהירה במערכות מסוימות</string>
-    <string name="fast_forward_button_names_show">הצגה</string>
-    <string name="fast_forward_button_names_hide">הסתרה</string>
-    <string name="fast_forward_button_not_supported">לא נתמך</string>
     <string name="fast_forward_audio_names_normal">רגיל</string>
     <string name="fast_forward_audio_names_mute">השתקה</string>
     <string name="fast_forward_audio_names_lower">עוצמה נמוכה יותר</string>
@@ -362,8 +355,6 @@
     <string name="video_filter_only_for_system">רק עבור %1$s</string>
     <string name="settings_category_sound">צליל</string>
     <string name="settings_title_volume">עוצמת קול</string>
-    <string name="settings_title_turbo_button_per_system">כפתור טורבו לפי מערכת</string>
-    <string name="settings_description_turbo_button_per_system">הצגה או הסתרה של כפתור הטורבו במערכות מסוימות</string>
     <string name="settings_title_about">אודות</string>
     <string name="settings_description_about">גרסה, קרדיטים ורישיונות</string>
     <string name="about_version">גרסה %1$s</string>
@@ -507,4 +498,8 @@
     <string name="performance_yes">כן</string>
     <string name="performance_no">לא</string>
     <string name="performance_na">NA</string>
+    <string name="touch_buttons_title">כפתורי מגע</string>
+    <string name="touch_buttons_description">כפתורי הרצה מהירה וטורבו, לכל המערכות או לכל אחת</string>
+    <string name="touch_buttons_all_systems">כל המערכות</string>
+    <string name="touch_buttons_per_system">לפי מערכת</string>
 </resources>

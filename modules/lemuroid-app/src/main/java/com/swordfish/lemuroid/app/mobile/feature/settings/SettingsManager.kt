@@ -64,8 +64,6 @@ class SettingsManager(
 
     suspend fun enableRumble() = booleanPreference(R.string.pref_key_enable_rumble, false)
 
-    suspend fun enableDeviceRumble() = booleanPreference(R.string.pref_key_enable_device_rumble, false)
-
     suspend fun enableImmersiveMode() = booleanPreference(R.string.pref_key_enable_immersive_mode, false)
 
     suspend fun fastForwardSpeed(): Int =

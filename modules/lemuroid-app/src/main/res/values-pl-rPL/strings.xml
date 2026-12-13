@@ -49,9 +49,7 @@
     <string name="settings_title_low_latency_audio">Preferuj dźwięk o niskim opóźnieniu</string>
     <string name="settings_description_low_latency_audio">Zmniejsza opóźnienie dźwięku na obsługiwanych urządzeniach; może zwiększyć występowanie błędów dźwięku</string>
     <string name="settings_title_enable_rumble">Wibracje</string>
-    <string name="settings_description_enable_rumble">Włącz wibracje w obsługiwanych grach i kontrolerach</string>
-    <string name="settings_title_enable_device_rumble">Wibracje urządzenia</string>
-    <string name="settings_description_enable_device_rumble">Jeśli kontroler nie jest podłączony, wibruj urządzeniem</string>
+    <string name="settings_description_enable_rumble">W grach z wibracjami: wibruje kontroler, jeśli to obsługuje, w przeciwnym razie telefon</string>
     <string name="reset_settings_warning_message_title">Jesteś pewien?</string>
     <string name="reset_settings_warning_message_description">Spowoduje to przywrócenie domyślnych ustawień Lemuroid-S. Twoje zapisy i stany zostaną zachowane.</string>
     <string name="settings_title_save_sync">Zapisy w chmurze</string>
@@ -195,11 +193,6 @@
     <string name="settings_description_wallpaper_colors">Dopasowuje kolory aplikacji do tapety (Android 12 i nowszy)</string>
     <string name="settings_title_pure_black">Czysta czerń</string>
     <string name="settings_description_pure_black">Czarne tła dla ekranów OLED</string>
-    <string name="settings_title_fast_forward_button_per_system">Przycisk przewijania dla systemu</string>
-    <string name="settings_description_fast_forward_button_per_system">Pokaż lub ukryj przycisk przewijania dla wybranych systemów</string>
-    <string name="fast_forward_button_names_show">Pokaż</string>
-    <string name="fast_forward_button_names_hide">Ukryj</string>
-    <string name="fast_forward_button_not_supported">Nieobsługiwane</string>
     <string name="fast_forward_audio_names_normal">Normalny</string>
     <string name="fast_forward_audio_names_mute">Wyciszony</string>
     <string name="fast_forward_audio_names_lower">Ciszej</string>
@@ -370,8 +363,6 @@
     <string name="video_filter_only_for_system">Tylko dla: %1$s</string>
     <string name="settings_category_sound">Dźwięk</string>
     <string name="settings_title_volume">Głośność</string>
-    <string name="settings_title_turbo_button_per_system">Przycisk turbo dla systemu</string>
-    <string name="settings_description_turbo_button_per_system">Pokaż lub ukryj przycisk turbo dla wybranych systemów</string>
     <string name="settings_title_about">O aplikacji</string>
     <string name="settings_description_about">Wersja, podziękowania i licencje</string>
     <string name="about_version">Wersja %1$s</string>
@@ -516,4 +507,8 @@
     <string name="performance_yes">Tak</string>
     <string name="performance_no">Nie</string>
     <string name="performance_na">NA</string>
+    <string name="touch_buttons_title">Przyciski dotykowe</string>
+    <string name="touch_buttons_description">Przyciski przewijania i turbo dla wszystkich systemów lub każdego osobno</string>
+    <string name="touch_buttons_all_systems">Wszystkie systemy</string>
+    <string name="touch_buttons_per_system">Dla systemu</string>
 </resources>

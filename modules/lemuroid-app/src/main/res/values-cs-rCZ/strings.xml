@@ -49,9 +49,7 @@
     <string name="settings_title_low_latency_audio">Preferovat zvuk s nízkou latencí</string>
     <string name="settings_description_low_latency_audio">Snížit latenci zvuku na podporovaných zařízeních; může způsobit nepříjemné zvuky</string>
     <string name="settings_title_enable_rumble">Vibrace</string>
-    <string name="settings_description_enable_rumble">Povolit vybrace v podporovaných hrách a ovladačích</string>
-    <string name="settings_title_enable_device_rumble">Vybrace zařízení</string>
-    <string name="settings_description_enable_device_rumble">Pokud není připojen žádný ovladač, vibrujte tímto zařízením</string>
+    <string name="settings_description_enable_rumble">Ve hrách s vibracemi: vibruje ovladač, který to podporuje, jinak telefon</string>
     <string name="reset_settings_warning_message_title">Jste si jisti?</string>
     <string name="reset_settings_warning_message_description">Tímto obnovíte výchozí nastavení Lemuroid-S. Vaše uložené hry a stavy zůstanou zachovány.</string>
     <string name="settings_title_save_sync">Ukládání do cloudu</string>
@@ -194,11 +192,6 @@
     <string name="settings_description_wallpaper_colors">Přizpůsobí barvy aplikace vaší tapetě (Android 12 a novější)</string>
     <string name="settings_title_pure_black">Čistě černá</string>
     <string name="settings_description_pure_black">Černé pozadí pro OLED displeje</string>
-    <string name="settings_title_fast_forward_button_per_system">Tlačítko zrychlení podle systému</string>
-    <string name="settings_description_fast_forward_button_per_system">Zobrazit nebo skrýt tlačítko zrychlení pro vybrané systémy</string>
-    <string name="fast_forward_button_names_show">Zobrazit</string>
-    <string name="fast_forward_button_names_hide">Skrýt</string>
-    <string name="fast_forward_button_not_supported">Nepodporováno</string>
     <string name="fast_forward_audio_names_normal">Normální</string>
     <string name="fast_forward_audio_names_mute">Ztlumit</string>
     <string name="fast_forward_audio_names_lower">Snížit hlasitost</string>
@@ -369,8 +362,6 @@
     <string name="video_filter_only_for_system">Jen pro %1$s</string>
     <string name="settings_category_sound">Zvuk</string>
     <string name="settings_title_volume">Hlasitost</string>
-    <string name="settings_title_turbo_button_per_system">Tlačítko turbo pro každý systém</string>
-    <string name="settings_description_turbo_button_per_system">Zobrazit nebo skrýt tlačítko turbo pro konkrétní systémy</string>
     <string name="settings_title_about">O aplikaci</string>
     <string name="settings_description_about">Verze, poděkování a licence</string>
     <string name="about_version">Verze %1$s</string>
@@ -515,4 +506,8 @@
     <string name="performance_yes">Ano</string>
     <string name="performance_no">Ne</string>
     <string name="performance_na">NA</string>
+    <string name="touch_buttons_title">Dotyková tlačítka</string>
+    <string name="touch_buttons_description">Tlačítka zrychlení a turbo pro všechny systémy nebo pro každý zvlášť</string>
+    <string name="touch_buttons_all_systems">Všechny systémy</string>
+    <string name="touch_buttons_per_system">Podle systému</string>
 </resources>

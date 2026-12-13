@@ -58,11 +58,6 @@
     <string name="settings_description_wallpaper_colors">Match the app\'s colors to your wallpaper (Android 12 and newer)</string>
     <string name="settings_title_pure_black">Pure black</string>
     <string name="settings_description_pure_black">Black backgrounds, for OLED screens</string>
-    <string name="settings_title_fast_forward_button_per_system">Fast-forward button per system</string>
-    <string name="settings_description_fast_forward_button_per_system">Show or hide the fast-forward button for specific systems</string>
-    <string name="fast_forward_button_names_show">Show</string>
-    <string name="fast_forward_button_names_hide">Hide</string>
-    <string name="fast_forward_button_not_supported">Not supported</string>
     <string name="fast_forward_audio_names_normal">Normal</string>
     <string name="fast_forward_audio_names_mute">Mute</string>
     <string name="fast_forward_audio_names_lower">Lower volume</string>
@@ -186,10 +181,8 @@
 
 
     <string name="settings_title_enable_rumble">Rumble</string>
-    <string name="settings_description_enable_rumble">Enable rumble in supported games and controllers</string>
+    <string name="settings_description_enable_rumble">In games with rumble: a controller that supports it vibrates, otherwise the phone does</string>
 
-    <string name="settings_title_enable_device_rumble">Device rumble</string>
-    <string name="settings_description_enable_device_rumble">When no controller is connected vibrate the device instead</string>
 
     <string name="reset_settings_warning_message_title">Are you sure?</string>
     <string name="reset_settings_warning_message_description">This will reset Lemuroid-S to its default settings. Your saves and states are kept.</string>
@@ -438,8 +431,6 @@
     <string name="video_filter_only_for_system">Only for %1$s</string>
     <string name="settings_category_sound">Sound</string>
     <string name="settings_title_volume">Volume</string>
-    <string name="settings_title_turbo_button_per_system">Turbo button per system</string>
-    <string name="settings_description_turbo_button_per_system">Show or hide the turbo button for specific systems</string>
     <string name="settings_title_about">About</string>
     <string name="settings_description_about">Version, credits and licenses</string>
     <string name="about_version">Version %1$s</string>
@@ -566,4 +557,8 @@
     <string name="performance_yes">Yes</string>
     <string name="performance_no">No</string>
     <string name="performance_na">NA</string>
+    <string name="touch_buttons_title">Touch buttons</string>
+    <string name="touch_buttons_description">Fast-forward and turbo buttons, for all systems or each one</string>
+    <string name="touch_buttons_all_systems">All systems</string>
+    <string name="touch_buttons_per_system">Per system</string>
 </resources>

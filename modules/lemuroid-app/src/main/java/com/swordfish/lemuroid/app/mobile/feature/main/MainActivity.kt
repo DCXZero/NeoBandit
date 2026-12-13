@@ -55,7 +55,7 @@ import com.swordfish.lemuroid.app.mobile.feature.settings.artwork.ArtworkSetting
 import com.swordfish.lemuroid.app.mobile.feature.settings.bios.BiosScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.bios.BiosSettingsViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.cores.CoreSettingsScreen
-import com.swordfish.lemuroid.app.mobile.feature.settings.fastforward.FastForwardButtonSettingsScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.fastforward.TouchButtonsSettingsScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.CoreDownloads
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.LocalCoreDownloads
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.SettingsScreen
@@ -424,13 +424,8 @@ class MainActivity :
                     composable(MainRoute.SETTINGS_CORES) {
                         CoreSettingsScreen(modifier = Modifier.padding(padding))
                     }
-                    composable(MainRoute.SETTINGS_FAST_FORWARD_BUTTON) {
-                        FastForwardButtonSettingsScreen(modifier = Modifier.padding(padding))
-                    }
-                    composable(MainRoute.SETTINGS_TURBO_BUTTON) {
-                        com.swordfish.lemuroid.app.mobile.feature.settings.fastforward.TurboButtonSettingsScreen(
-                            modifier = Modifier.padding(padding),
-                        )
+                    composable(MainRoute.SETTINGS_TOUCH_BUTTONS) {
+                        TouchButtonsSettingsScreen(modifier = Modifier.padding(padding))
                     }
                     composable(MainRoute.SETTINGS_ARTWORK) {
                         ArtworkSettingsScreen(modifier = Modifier.padding(padding))

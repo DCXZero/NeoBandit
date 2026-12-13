@@ -64,11 +64,6 @@
     <string name="settings_description_wallpaper_colors">Az alkalmazás színeit a háttérképhez igazítja (Android 12 és újabb)</string>
     <string name="settings_title_pure_black">Tiszta fekete</string>
     <string name="settings_description_pure_black">Fekete hátterek OLED kijelzőkhöz</string>
-    <string name="settings_title_fast_forward_button_per_system">Gyorsítás gomb rendszerenként</string>
-    <string name="settings_description_fast_forward_button_per_system">A gyorsítás gomb megjelenítése vagy elrejtése adott rendszereknél</string>
-    <string name="fast_forward_button_names_show">Megjelenítés</string>
-    <string name="fast_forward_button_names_hide">Elrejtés</string>
-    <string name="fast_forward_button_not_supported">Nem támogatott</string>
     <string name="fast_forward_audio_names_normal">Normál</string>
     <string name="fast_forward_audio_names_mute">Némítás</string>
     <string name="fast_forward_audio_names_lower">Halkabb</string>
@@ -204,9 +199,7 @@
     <string name="settings_title_low_latency_audio">Alacsony késleltetésű hang előnyben</string>
     <string name="settings_description_low_latency_audio">Csökkenti a hang késleltetését a támogatott eszközökön; több hanghibát okozhat</string>
     <string name="settings_title_enable_rumble">Rezgés</string>
-    <string name="settings_description_enable_rumble">Rezgés bekapcsolása a támogatott játékokban és kontrollereken</string>
-    <string name="settings_title_enable_device_rumble">Eszköz rezgése</string>
-    <string name="settings_description_enable_device_rumble">Ha nincs csatlakoztatva kontroller, az eszköz rezeg helyette</string>
+    <string name="settings_description_enable_rumble">Rezgést támogató játékokban: a kontroller rezeg, ha tud, különben a telefon</string>
     <string name="reset_settings_warning_message_title">Biztos vagy benne?</string>
     <string name="reset_settings_warning_message_description">Ez visszaállítja a Lemuroid-S alapértelmezett beállításait. A mentéseid és állapotaid megmaradnak.</string>
     <string name="settings_title_save_sync">Felhőmentések</string>
@@ -351,8 +344,6 @@
     <string name="video_filter_only_for_system">Csak ehhez: %1$s</string>
     <string name="settings_category_sound">Hang</string>
     <string name="settings_title_volume">Hangerő</string>
-    <string name="settings_title_turbo_button_per_system">Turbó gomb rendszerenként</string>
-    <string name="settings_description_turbo_button_per_system">A turbó gomb megjelenítése vagy elrejtése adott rendszereknél</string>
     <string name="settings_title_about">Névjegy</string>
     <string name="settings_description_about">Verzió, köszönetnyilvánítás és licencek</string>
     <string name="about_version">Verzió: %1$s</string>
@@ -495,4 +486,8 @@
     <string name="performance_yes">Igen</string>
     <string name="performance_no">Nem</string>
     <string name="performance_na">NA</string>
+    <string name="touch_buttons_title">Érintőgombok</string>
+    <string name="touch_buttons_description">Gyorsítás és turbó gomb minden rendszerhez vagy rendszerenként</string>
+    <string name="touch_buttons_all_systems">Minden rendszer</string>
+    <string name="touch_buttons_per_system">Rendszerenként</string>
 </resources>

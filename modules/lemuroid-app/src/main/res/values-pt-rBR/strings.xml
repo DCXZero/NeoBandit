@@ -49,9 +49,7 @@
     <string name="settings_title_low_latency_audio">Preferir áudio com baixa latência</string>
     <string name="settings_description_low_latency_audio">Reduzir a latência do áudio nos dispositivos suportados; pode aumentar as falhas no áudio</string>
     <string name="settings_title_enable_rumble">Vibração</string>
-    <string name="settings_description_enable_rumble">Ativar vibração em jogos e controles suportados</string>
-    <string name="settings_title_enable_device_rumble">Vibração do dispositivo</string>
-    <string name="settings_description_enable_device_rumble">Quando nenhum controle estiver conectado vibrar o dispositivo</string>
+    <string name="settings_description_enable_rumble">Em jogos com vibração: o controle vibra se suportar; senão, o celular</string>
     <string name="reset_settings_warning_message_title">Você tem certeza?</string>
     <string name="reset_settings_warning_message_description">Isso vai redefinir o Lemuroid-S para as configurações padrão. Seus saves e estados são mantidos.</string>
     <string name="settings_title_save_sync">Salvamento em Nuvem</string>
@@ -195,11 +193,6 @@
     <string name="settings_description_wallpaper_colors">Combina as cores do app com o seu plano de fundo (Android 12 ou mais recente)</string>
     <string name="settings_title_pure_black">Preto puro</string>
     <string name="settings_description_pure_black">Fundos pretos, para telas OLED</string>
-    <string name="settings_title_fast_forward_button_per_system">Botão de avanço rápido por sistema</string>
-    <string name="settings_description_fast_forward_button_per_system">Mostrar ou ocultar o botão de avanço rápido em sistemas específicos</string>
-    <string name="fast_forward_button_names_show">Mostrar</string>
-    <string name="fast_forward_button_names_hide">Ocultar</string>
-    <string name="fast_forward_button_not_supported">Não compatível</string>
     <string name="fast_forward_audio_names_normal">Normal</string>
     <string name="fast_forward_audio_names_mute">Sem som</string>
     <string name="fast_forward_audio_names_lower">Volume baixo</string>
@@ -370,8 +363,6 @@
     <string name="video_filter_only_for_system">Só para %1$s</string>
     <string name="settings_category_sound">Som</string>
     <string name="settings_title_volume">Volume</string>
-    <string name="settings_title_turbo_button_per_system">Botão turbo por sistema</string>
-    <string name="settings_description_turbo_button_per_system">Mostrar ou ocultar o botão turbo em sistemas específicos</string>
     <string name="settings_title_about">Sobre</string>
     <string name="settings_description_about">Versão, créditos e licenças</string>
     <string name="about_version">Versão %1$s</string>
@@ -515,4 +506,8 @@
     <string name="performance_yes">Sim</string>
     <string name="performance_no">Não</string>
     <string name="performance_na">NA</string>
+    <string name="touch_buttons_title">Botões de toque</string>
+    <string name="touch_buttons_description">Botões de avanço rápido e turbo, para todos os sistemas ou cada um</string>
+    <string name="touch_buttons_all_systems">Todos os sistemas</string>
+    <string name="touch_buttons_per_system">Por sistema</string>
 </resources>

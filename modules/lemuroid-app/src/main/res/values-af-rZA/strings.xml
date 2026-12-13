@@ -31,11 +31,6 @@
     <string name="settings_description_wallpaper_colors">Pas die app se kleure by jou muurpapier aan (Android 12 en nuwer)</string>
     <string name="settings_title_pure_black">Suiwer swart</string>
     <string name="settings_description_pure_black">Swart agtergronde, vir OLED-skerms</string>
-    <string name="settings_title_fast_forward_button_per_system">Vinnig-vorentoe-knoppie per stelsel</string>
-    <string name="settings_description_fast_forward_button_per_system">Wys of versteek die vinnig-vorentoe-knoppie vir spesifieke stelsels</string>
-    <string name="fast_forward_button_names_show">Wys</string>
-    <string name="fast_forward_button_names_hide">Versteek</string>
-    <string name="fast_forward_button_not_supported">Nie ondersteun nie</string>
     <string name="fast_forward_audio_names_normal">Normaal</string>
     <string name="fast_forward_audio_names_mute">Stil</string>
     <string name="fast_forward_audio_names_lower">Sagter</string>
@@ -202,9 +197,7 @@
     <string name="settings_title_low_latency_audio">Verkies lae-latensie-klank</string>
     <string name="settings_description_low_latency_audio">Verminder klankvertraging op ondersteunde toestelle; kan meer klankfoute veroorsaak</string>
     <string name="settings_title_enable_rumble">Vibrasie</string>
-    <string name="settings_description_enable_rumble">Aktiveer vibrasie in ondersteunde speletjies en beheerders</string>
-    <string name="settings_title_enable_device_rumble">Toestelvibrasie</string>
-    <string name="settings_description_enable_device_rumble">Vibreer die toestel as geen beheerder gekoppel is nie</string>
+    <string name="settings_description_enable_rumble">In speletjies met vibrasie: \'n beheerder wat dit ondersteun vibreer, anders die foon</string>
     <string name="reset_settings_warning_message_title">Is jy seker?</string>
     <string name="reset_settings_warning_message_description">Dit stel Lemuroid-S terug na sy verstekinstellings. Jou stoorlêers en toestande word behou.</string>
     <string name="settings_title_save_sync">Wolkstoor</string>
@@ -351,8 +344,6 @@
     <string name="video_filter_only_for_system">Net vir %1$s</string>
     <string name="settings_category_sound">Klank</string>
     <string name="settings_title_volume">Volume</string>
-    <string name="settings_title_turbo_button_per_system">Turbo-knoppie per stelsel</string>
-    <string name="settings_description_turbo_button_per_system">Wys of versteek die turbo-knoppie vir spesifieke stelsels</string>
     <string name="settings_title_about">Oor</string>
     <string name="settings_description_about">Weergawe, erkennings en lisensies</string>
     <string name="about_version">Weergawe %1$s</string>
@@ -495,4 +486,8 @@
     <string name="performance_yes">Ja</string>
     <string name="performance_no">Nee</string>
     <string name="performance_na">NA</string>
+    <string name="touch_buttons_title">Raakknoppies</string>
+    <string name="touch_buttons_description">Snelvorentoe- en turbo-knoppies, vir alle stelsels of elkeen</string>
+    <string name="touch_buttons_all_systems">Alle stelsels</string>
+    <string name="touch_buttons_per_system">Per stelsel</string>
 </resources>

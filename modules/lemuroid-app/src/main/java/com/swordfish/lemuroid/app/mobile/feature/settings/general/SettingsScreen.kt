@@ -324,8 +324,7 @@ internal fun ArtworkTypeSetting() {
 
 @Composable
 private fun InputSettings(navController: NavController) {
-    // Lemuroid-S: physical controllers and rumble; TVs have no phone vibration.
-    val isTV = rememberIsTV()
+    // Lemuroid-S: physical controllers and rumble.
     LemuroidCardSettingsGroup(
         title = { Text(text = stringResource(id = R.string.settings_category_input)) },
     ) {
@@ -336,19 +335,11 @@ private fun InputSettings(navController: NavController) {
             },
             onClick = { navController.navigateToRoute(MainRoute.SETTINGS_INPUT_DEVICES) },
         )
-        // Lemuroid-S: moved here from Advanced settings.
-        val rumbleEnabled = booleanPreferenceState(R.string.pref_key_enable_rumble, false)
+        // Lemuroid-S: moved here from Advanced settings. Controllers with rumble vibrate, else the phone.
         LemuroidSettingsSwitch(
-            state = rumbleEnabled,
+            state = booleanPreferenceState(R.string.pref_key_enable_rumble, false),
             title = { Text(text = stringResource(id = R.string.settings_title_enable_rumble)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_enable_rumble)) },
-        )
-        if (isTV) return@LemuroidCardSettingsGroup
-        LemuroidSettingsSwitch(
-            enabled = rumbleEnabled.value,
-            state = booleanPreferenceState(R.string.pref_key_enable_device_rumble, false),
-            title = { Text(text = stringResource(id = R.string.settings_title_enable_device_rumble)) },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_enable_device_rumble)) },
         )
     }
 }
@@ -382,29 +373,11 @@ private fun TouchControlsSettings(navController: NavController) {
             enabled = true,
             title = { Text(text = stringResource(R.string.settings_title_tilt_sensitivity)) },
         )
-        LemuroidSettingsSwitch(
-            state = booleanPreferenceState(R.string.pref_key_fast_forward_button, true),
-            title = { Text(text = stringResource(id = R.string.settings_title_fast_forward_button)) },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_fast_forward_button)) },
-        )
+        // Lemuroid-S: the fast-forward and turbo buttons, for all consoles and per console, on one page.
         LemuroidSettingsMenuLink(
-            title = { Text(text = stringResource(id = R.string.settings_title_fast_forward_button_per_system)) },
-            subtitle = {
-                Text(
-                    text = stringResource(id = R.string.settings_description_fast_forward_button_per_system),
-                )
-            },
-            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_FAST_FORWARD_BUTTON) },
-        )
-        LemuroidSettingsSwitch(
-            state = booleanPreferenceState(R.string.pref_key_turbo_button, true),
-            title = { Text(text = stringResource(id = R.string.settings_title_turbo_button)) },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_turbo_button)) },
-        )
-        LemuroidSettingsMenuLink(
-            title = { Text(text = stringResource(id = R.string.settings_title_turbo_button_per_system)) },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_turbo_button_per_system)) },
-            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_TURBO_BUTTON) },
+            title = { Text(text = stringResource(id = R.string.touch_buttons_title)) },
+            subtitle = { Text(text = stringResource(id = R.string.touch_buttons_description)) },
+            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_TOUCH_BUTTONS) },
         )
     }
 }

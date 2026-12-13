@@ -49,9 +49,7 @@
     <string name="settings_title_low_latency_audio">Audio met lage latentie</string>
     <string name="settings_description_low_latency_audio">Vermindert audiovertraging op ondersteunde apparaten, maar kan zorgen voor audio-glitches</string>
     <string name="settings_title_enable_rumble">Trilling</string>
-    <string name="settings_description_enable_rumble">Schakel trilling in voor ondersteunde games en controllers</string>
-    <string name="settings_title_enable_device_rumble">Trilling van apparaat</string>
-    <string name="settings_description_enable_device_rumble">Gebruik apparaattrilling indien er geen controller is aangesloten</string>
+    <string name="settings_description_enable_rumble">In games met trilling: een controller die het ondersteunt trilt, anders de telefoon</string>
     <string name="reset_settings_warning_message_title">Weet u het zeker?</string>
     <string name="reset_settings_warning_message_description">Hiermee worden de standaardinstellingen van Lemuroid-S hersteld. Je opgeslagen spellen en states blijven bewaard.</string>
     <string name="settings_title_save_sync">Cloud-saves</string>
@@ -197,11 +195,6 @@
     <string name="settings_description_wallpaper_colors">Past de kleuren van de app aan je achtergrond aan (Android 12 en nieuwer)</string>
     <string name="settings_title_pure_black">Puur zwart</string>
     <string name="settings_description_pure_black">Zwarte achtergronden, voor OLED-schermen</string>
-    <string name="settings_title_fast_forward_button_per_system">Vooruitspoelknop per systeem</string>
-    <string name="settings_description_fast_forward_button_per_system">De vooruitspoelknop tonen of verbergen voor bepaalde systemen</string>
-    <string name="fast_forward_button_names_show">Tonen</string>
-    <string name="fast_forward_button_names_hide">Verbergen</string>
-    <string name="fast_forward_button_not_supported">Niet ondersteund</string>
     <string name="fast_forward_audio_names_normal">Normaal</string>
     <string name="fast_forward_audio_names_mute">Gedempt</string>
     <string name="fast_forward_audio_names_lower">Zachter</string>
@@ -370,8 +363,6 @@
     <string name="video_filter_only_for_system">Alleen voor %1$s</string>
     <string name="settings_category_sound">Geluid</string>
     <string name="settings_title_volume">Volume</string>
-    <string name="settings_title_turbo_button_per_system">Turboknop per systeem</string>
-    <string name="settings_description_turbo_button_per_system">De turboknop tonen of verbergen voor specifieke systemen</string>
     <string name="settings_title_about">Over</string>
     <string name="settings_description_about">Versie, dankwoord en licenties</string>
     <string name="about_version">Versie %1$s</string>
@@ -514,4 +505,8 @@
     <string name="performance_yes">Ja</string>
     <string name="performance_no">Nee</string>
     <string name="performance_na">NA</string>
+    <string name="touch_buttons_title">Aanraakknoppen</string>
+    <string name="touch_buttons_description">Snel vooruit- en turboknoppen, voor alle systemen of per systeem</string>
+    <string name="touch_buttons_all_systems">Alle systemen</string>
+    <string name="touch_buttons_per_system">Per systeem</string>
 </resources>

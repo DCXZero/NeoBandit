@@ -81,21 +81,15 @@ enum class MainRoute(
         parent = SETTINGS,
         showBottomNavigation = false,
     ),
-    SETTINGS_FAST_FORWARD_BUTTON(
-        route = "settings/fastforwardbutton",
-        titleId = R.string.settings_title_fast_forward_button_per_system,
+    SETTINGS_TOUCH_BUTTONS(
+        route = "settings/touchbuttons",
+        titleId = R.string.touch_buttons_title,
         parent = SETTINGS,
         showBottomNavigation = false,
     ),
     SETTINGS_ABOUT(
         route = "settings/about",
         titleId = R.string.settings_title_about,
-        parent = SETTINGS,
-        showBottomNavigation = false,
-    ),
-    SETTINGS_TURBO_BUTTON(
-        route = "settings/turbobutton",
-        titleId = R.string.settings_title_turbo_button_per_system,
         parent = SETTINGS,
         showBottomNavigation = false,
     ),

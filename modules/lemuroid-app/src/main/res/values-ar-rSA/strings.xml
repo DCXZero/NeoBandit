@@ -49,9 +49,7 @@
     <string name="settings_title_low_latency_audio">تفضيل صوت مباشر</string>
     <string name="settings_description_low_latency_audio">تقليل تأخير الصوت على الأجهزة المدعومة، قد يؤدي ذلك إلى زيادة اخطاء في الصوت</string>
     <string name="settings_title_enable_rumble">الاهتزاز</string>
-    <string name="settings_description_enable_rumble">تمكين الاهتزاز في الألعاب المدعومة والتحكم</string>
-    <string name="settings_title_enable_device_rumble">اهتزاز الجهاز</string>
-    <string name="settings_description_enable_device_rumble">عندما لا يتم توصيل أي وحدة تحكم يهتز الجهاز بدلاً من ذلك</string>
+    <string name="settings_description_enable_rumble">في الألعاب التي تدعم الاهتزاز: تهتز وحدة التحكم إن كانت تدعمه، وإلا يهتز الهاتف</string>
     <string name="reset_settings_warning_message_title">هل أنت متأكد؟</string>
     <string name="reset_settings_warning_message_description">سيؤدي هذا إلى إعادة Lemuroid-S إلى إعداداته الافتراضية. سيتم الاحتفاظ بملفات الحفظ والحالات.</string>
     <string name="settings_title_save_sync">الحفظ السحابي</string>
@@ -194,11 +192,6 @@
     <string name="settings_description_wallpaper_colors">يطابق ألوان التطبيق مع خلفية الشاشة (Android 12 والإصدارات الأحدث)</string>
     <string name="settings_title_pure_black">أسود خالص</string>
     <string name="settings_description_pure_black">خلفيات سوداء لشاشات OLED</string>
-    <string name="settings_title_fast_forward_button_per_system">زر التقديم السريع لكل نظام</string>
-    <string name="settings_description_fast_forward_button_per_system">إظهار زر التقديم السريع أو إخفاؤه لأنظمة معينة</string>
-    <string name="fast_forward_button_names_show">إظهار</string>
-    <string name="fast_forward_button_names_hide">إخفاء</string>
-    <string name="fast_forward_button_not_supported">غير مدعوم</string>
     <string name="fast_forward_audio_names_normal">عادي</string>
     <string name="fast_forward_audio_names_mute">كتم الصوت</string>
     <string name="fast_forward_audio_names_lower">خفض الصوت</string>
@@ -369,8 +362,6 @@
     <string name="video_filter_only_for_system">لـ %1$s فقط</string>
     <string name="settings_category_sound">الصوت</string>
     <string name="settings_title_volume">مستوى الصوت</string>
-    <string name="settings_title_turbo_button_per_system">زر التيربو لكل نظام</string>
-    <string name="settings_description_turbo_button_per_system">إظهار زر التيربو أو إخفاؤه لأنظمة معيّنة</string>
     <string name="settings_title_about">حول</string>
     <string name="settings_description_about">الإصدار والشكر والتراخيص</string>
     <string name="about_version">الإصدار %1$s</string>
@@ -517,4 +508,8 @@
     <string name="performance_yes">نعم</string>
     <string name="performance_no">لا</string>
     <string name="performance_na">NA</string>
+    <string name="touch_buttons_title">أزرار اللمس</string>
+    <string name="touch_buttons_description">زرّا التسريع والتوربو، لكل الأنظمة أو لكل نظام</string>
+    <string name="touch_buttons_all_systems">كل الأنظمة</string>
+    <string name="touch_buttons_per_system">لكل نظام</string>
 </resources>

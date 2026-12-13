@@ -49,9 +49,7 @@
     <string name="settings_title_low_latency_audio">Bevorzuge latenzarmen Ton</string>
     <string name="settings_description_low_latency_audio">Reduziert die Audio-Latenz auf unterstützten Geräten; erhöht möglicherweise Audiofehler</string>
     <string name="settings_title_enable_rumble">Rumble</string>
-    <string name="settings_description_enable_rumble">Rumble in unterstützten Spielen und Controllern aktivieren</string>
-    <string name="settings_title_enable_device_rumble">Gerät-Rumble</string>
-    <string name="settings_description_enable_device_rumble">Wenn kein Controller angeschlossen ist, stattdessen Gerät vibrieren lassen</string>
+    <string name="settings_description_enable_rumble">In Spielen mit Vibration: Ein Controller, der es unterstützt, vibriert, sonst das Handy</string>
     <string name="reset_settings_warning_message_title">Bist du sicher?</string>
     <string name="reset_settings_warning_message_description">Dadurch wird Lemuroid-S auf die Standardeinstellungen zurückgesetzt. Deine Spielstände und Zustände bleiben erhalten.</string>
     <string name="settings_title_save_sync">Cloud Speicherung</string>
@@ -195,11 +193,6 @@
     <string name="settings_description_wallpaper_colors">Passt die Farben der App an dein Hintergrundbild an (ab Android 12)</string>
     <string name="settings_title_pure_black">Reines Schwarz</string>
     <string name="settings_description_pure_black">Schwarze Hintergründe für OLED-Bildschirme</string>
-    <string name="settings_title_fast_forward_button_per_system">Vorspul-Taste pro System</string>
-    <string name="settings_description_fast_forward_button_per_system">Vorspul-Taste für bestimmte Systeme ein- oder ausblenden</string>
-    <string name="fast_forward_button_names_show">Anzeigen</string>
-    <string name="fast_forward_button_names_hide">Ausblenden</string>
-    <string name="fast_forward_button_not_supported">Nicht unterstützt</string>
     <string name="fast_forward_audio_names_normal">Normal</string>
     <string name="fast_forward_audio_names_mute">Stumm</string>
     <string name="fast_forward_audio_names_lower">Leiser</string>
@@ -370,8 +363,6 @@
     <string name="video_filter_only_for_system">Nur für %1$s</string>
     <string name="settings_category_sound">Ton</string>
     <string name="settings_title_volume">Lautstärke</string>
-    <string name="settings_title_turbo_button_per_system">Turbo-Taste pro System</string>
-    <string name="settings_description_turbo_button_per_system">Turbo-Taste für bestimmte Systeme ein- oder ausblenden</string>
     <string name="settings_title_about">Über</string>
     <string name="settings_description_about">Version, Danksagungen und Lizenzen</string>
     <string name="about_version">Version %1$s</string>
@@ -514,4 +505,8 @@
     <string name="performance_yes">Ja</string>
     <string name="performance_no">Nein</string>
     <string name="performance_na">NA</string>
+    <string name="touch_buttons_title">Touch-Tasten</string>
+    <string name="touch_buttons_description">Vorspul- und Turbo-Taste für alle Systeme oder je System</string>
+    <string name="touch_buttons_all_systems">Alle Systeme</string>
+    <string name="touch_buttons_per_system">Pro System</string>
 </resources>

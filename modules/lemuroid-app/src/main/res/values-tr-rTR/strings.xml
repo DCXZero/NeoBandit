@@ -49,9 +49,7 @@
     <string name="settings_title_low_latency_audio">Düşük gecikmeli sesi tercih et</string>
     <string name="settings_description_low_latency_audio">Desteklenen cihazlarda ses gecikmesini azaltır ancak ses sorunları artabilir</string>
     <string name="settings_title_enable_rumble">Titreşim</string>
-    <string name="settings_description_enable_rumble">Destekleyen oyunlar ve kontrolcülerde titreşimi aç</string>
-    <string name="settings_title_enable_device_rumble">Cihaz titreşimi</string>
-    <string name="settings_description_enable_device_rumble">Kontrolcü bağlı değilken cihazı titret</string>
+    <string name="settings_description_enable_rumble">Titreşimli oyunlarda: destekliyorsa kumanda titrer, yoksa telefon</string>
     <string name="reset_settings_warning_message_title">Emin misiniz?</string>
     <string name="reset_settings_warning_message_description">Bu işlem Lemuroid-S\'i varsayılan ayarlarına sıfırlar. Kayıtlarınız ve durumlarınız korunur.</string>
     <string name="settings_title_save_sync">Bulut Depolama</string>
@@ -196,11 +194,6 @@ $SYSTEMS.
     <string name="settings_description_wallpaper_colors">Uygulamanın renklerini duvar kağıdınıza uydurur (Android 12 ve sonrası)</string>
     <string name="settings_title_pure_black">Saf siyah</string>
     <string name="settings_description_pure_black">OLED ekranlar için siyah arka planlar</string>
-    <string name="settings_title_fast_forward_button_per_system">Sisteme göre hızlı ileri düğmesi</string>
-    <string name="settings_description_fast_forward_button_per_system">Belirli sistemler için hızlı ileri düğmesini göster veya gizle</string>
-    <string name="fast_forward_button_names_show">Göster</string>
-    <string name="fast_forward_button_names_hide">Gizle</string>
-    <string name="fast_forward_button_not_supported">Desteklenmiyor</string>
     <string name="fast_forward_audio_names_normal">Normal</string>
     <string name="fast_forward_audio_names_mute">Sessiz</string>
     <string name="fast_forward_audio_names_lower">Sesi kıs</string>
@@ -371,8 +364,6 @@ $SYSTEMS.
     <string name="video_filter_only_for_system">Yalnızca %1$s için</string>
     <string name="settings_category_sound">Ses</string>
     <string name="settings_title_volume">Ses düzeyi</string>
-    <string name="settings_title_turbo_button_per_system">Sisteme göre turbo düğmesi</string>
-    <string name="settings_description_turbo_button_per_system">Belirli sistemlerde turbo düğmesini göster veya gizle</string>
     <string name="settings_title_about">Hakkında</string>
     <string name="settings_description_about">Sürüm, emeği geçenler ve lisanslar</string>
     <string name="about_version">Sürüm %1$s</string>
@@ -515,4 +506,8 @@ $SYSTEMS.
     <string name="performance_yes">Evet</string>
     <string name="performance_no">Hayır</string>
     <string name="performance_na">NA</string>
+    <string name="touch_buttons_title">Dokunmatik düğmeler</string>
+    <string name="touch_buttons_description">Hızlı ileri ve turbo düğmeleri, tüm sistemler veya her biri için</string>
+    <string name="touch_buttons_all_systems">Tüm sistemler</string>
+    <string name="touch_buttons_per_system">Sisteme göre</string>
 </resources>

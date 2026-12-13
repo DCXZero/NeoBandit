@@ -47,9 +47,7 @@
     <string name="settings_title_low_latency_audio">偏好低延遲音頻</string>
     <string name="settings_description_low_latency_audio">在支持的設備上減少音頻延遲，可能會增加音頻閃爍</string>
     <string name="settings_title_enable_rumble">震動</string>
-    <string name="settings_description_enable_rumble">在支援的遊戲和控制器中啟用振動</string>
-    <string name="settings_title_enable_device_rumble">設備振動</string>
-    <string name="settings_description_enable_device_rumble">當沒有連接控制器時，請振動設備</string>
+    <string name="settings_description_enable_rumble">在支援震動的遊戲中：支援震動的手把會震動，否則由手機震動</string>
     <string name="reset_settings_warning_message_title">是否確定？</string>
     <string name="reset_settings_warning_message_description">這會將 Lemuroid-S 還原為預設設定。你的存檔和即時存檔會保留。</string>
     <string name="settings_title_save_sync">雲端存檔</string>
@@ -180,11 +178,6 @@
     <string name="settings_description_wallpaper_colors">讓應用程式的顏色配合桌布（Android 12 以上版本）</string>
     <string name="settings_title_pure_black">純黑</string>
     <string name="settings_description_pure_black">黑色背景，適合 OLED 螢幕</string>
-    <string name="settings_title_fast_forward_button_per_system">依系統設定快轉按鈕</string>
-    <string name="settings_description_fast_forward_button_per_system">為特定系統顯示或隱藏快轉按鈕</string>
-    <string name="fast_forward_button_names_show">顯示</string>
-    <string name="fast_forward_button_names_hide">隱藏</string>
-    <string name="fast_forward_button_not_supported">不支援</string>
     <string name="fast_forward_audio_names_normal">正常</string>
     <string name="fast_forward_audio_names_mute">靜音</string>
     <string name="fast_forward_audio_names_lower">降低音量</string>
@@ -367,8 +360,6 @@
     <string name="video_filter_only_for_system">僅限 %1$s</string>
     <string name="settings_category_sound">聲音</string>
     <string name="settings_title_volume">音量</string>
-    <string name="settings_title_turbo_button_per_system">依系統設定連發按鈕</string>
-    <string name="settings_description_turbo_button_per_system">為特定系統顯示或隱藏連發按鈕</string>
     <string name="settings_title_about">關於</string>
     <string name="settings_description_about">版本、致謝與授權</string>
     <string name="about_version">版本 %1$s</string>
@@ -510,4 +501,8 @@
     <string name="performance_yes">是</string>
     <string name="performance_no">否</string>
     <string name="performance_na">NA</string>
+    <string name="touch_buttons_title">觸控按鍵</string>
+    <string name="touch_buttons_description">快轉與連發按鍵，可全域設定或依系統設定</string>
+    <string name="touch_buttons_all_systems">所有系統</string>
+    <string name="touch_buttons_per_system">依系統</string>
 </resources>

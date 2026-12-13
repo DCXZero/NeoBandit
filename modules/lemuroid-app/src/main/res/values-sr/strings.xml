@@ -49,9 +49,7 @@
     <string name="settings_title_low_latency_audio">Преферирај звук ниске латенције</string>
     <string name="settings_description_low_latency_audio">Смањи звучну латенцију на подржаним уређајима; може повећати звучне кварове</string>
     <string name="settings_title_enable_rumble">Тутњава</string>
-    <string name="settings_description_enable_rumble">Омогући тутњаву на подржаним играма и контролерима</string>
-    <string name="settings_title_enable_device_rumble">Тутњава уређаја</string>
-    <string name="settings_description_enable_device_rumble">Када контролер није повезан уместо њега вибрирај уређај</string>
+    <string name="settings_description_enable_rumble">У играма са вибрацијом: вибрира контролер ако то подржава, иначе телефон</string>
     <string name="reset_settings_warning_message_title">Јесте ли сигурни?</string>
     <string name="reset_settings_warning_message_description">Ово ће вратити Lemuroid-S на подразумевана подешавања. Ваша сачувања и стања се задржавају.</string>
     <string name="settings_title_save_sync">Чувања на облаку</string>
@@ -195,11 +193,6 @@
     <string name="settings_description_wallpaper_colors">Прилагођава боје апликације вашој позадини (Android 12 и новији)</string>
     <string name="settings_title_pure_black">Потпуно црна</string>
     <string name="settings_description_pure_black">Црне позадине за OLED екране</string>
-    <string name="settings_title_fast_forward_button_per_system">Дугме за убрзавање по систему</string>
-    <string name="settings_description_fast_forward_button_per_system">Прикажи или сакриј дугме за убрзавање за одређене системе</string>
-    <string name="fast_forward_button_names_show">Прикажи</string>
-    <string name="fast_forward_button_names_hide">Сакриј</string>
-    <string name="fast_forward_button_not_supported">Није подржано</string>
     <string name="fast_forward_audio_names_normal">Нормално</string>
     <string name="fast_forward_audio_names_mute">Без звука</string>
     <string name="fast_forward_audio_names_lower">Тише</string>
@@ -370,8 +363,6 @@
     <string name="video_filter_only_for_system">Само за %1$s</string>
     <string name="settings_category_sound">Звук</string>
     <string name="settings_title_volume">Јачина звука</string>
-    <string name="settings_title_turbo_button_per_system">Турбо дугме по систему</string>
-    <string name="settings_description_turbo_button_per_system">Прикажи или сакриј турбо дугме за одређене системе</string>
     <string name="settings_title_about">О апликацији</string>
     <string name="settings_description_about">Верзија, захвалнице и лиценце</string>
     <string name="about_version">Верзија %1$s</string>
@@ -515,4 +506,8 @@
     <string name="performance_yes">Да</string>
     <string name="performance_no">Не</string>
     <string name="performance_na">NA</string>
+    <string name="touch_buttons_title">Дугмад на додир</string>
+    <string name="touch_buttons_description">Дугмад за премотавање и турбо, за све системе или сваки посебно</string>
+    <string name="touch_buttons_all_systems">Сви системи</string>
+    <string name="touch_buttons_per_system">По систему</string>
 </resources>

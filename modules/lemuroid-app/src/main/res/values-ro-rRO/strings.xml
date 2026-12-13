@@ -49,9 +49,7 @@
     <string name="settings_title_low_latency_audio">Preferă audio cu latență mică</string>
     <string name="settings_description_low_latency_audio">Reduceți latența audio pe dispozitivele acceptate; poate crește numărul de glitch-uri</string>
     <string name="settings_title_enable_rumble">Vibrație de Controler</string>
-    <string name="settings_description_enable_rumble">Activează vibrarea in jocurile și controlerele care suporta</string>
-    <string name="settings_title_enable_device_rumble">Vibrare dispozitiv</string>
-    <string name="settings_description_enable_device_rumble">Când nu este conectat nici un controler, folosește vibrarea dispozitivului</string>
+    <string name="settings_description_enable_rumble">În jocurile cu vibrații: vibrează controlerul dacă suportă, altfel telefonul</string>
     <string name="reset_settings_warning_message_title">Ești sigur?</string>
     <string name="reset_settings_warning_message_description">Aceasta va readuce Lemuroid-S la setările implicite. Salvările și stările tale sunt păstrate.</string>
     <string name="settings_title_save_sync">Salvare în cloud</string>
@@ -183,11 +181,6 @@
     <string name="settings_description_wallpaper_colors">Potrivește culorile aplicației cu imaginea de fundal (Android 12 și mai nou)</string>
     <string name="settings_title_pure_black">Negru pur</string>
     <string name="settings_description_pure_black">Fundaluri negre, pentru ecrane OLED</string>
-    <string name="settings_title_fast_forward_button_per_system">Buton de derulare rapidă pe sistem</string>
-    <string name="settings_description_fast_forward_button_per_system">Afișează sau ascunde butonul de derulare rapidă pentru anumite sisteme</string>
-    <string name="fast_forward_button_names_show">Afișează</string>
-    <string name="fast_forward_button_names_hide">Ascunde</string>
-    <string name="fast_forward_button_not_supported">Neacceptat</string>
     <string name="fast_forward_audio_names_normal">Normal</string>
     <string name="fast_forward_audio_names_mute">Fără sunet</string>
     <string name="fast_forward_audio_names_lower">Volum redus</string>
@@ -358,8 +351,6 @@
     <string name="video_filter_only_for_system">Doar pentru %1$s</string>
     <string name="settings_category_sound">Sunet</string>
     <string name="settings_title_volume">Volum</string>
-    <string name="settings_title_turbo_button_per_system">Buton turbo pe sistem</string>
-    <string name="settings_description_turbo_button_per_system">Afișează sau ascunde butonul turbo pentru anumite sisteme</string>
     <string name="settings_title_about">Despre</string>
     <string name="settings_description_about">Versiune, mulțumiri și licențe</string>
     <string name="about_version">Versiunea %1$s</string>
@@ -503,4 +494,8 @@
     <string name="performance_yes">Da</string>
     <string name="performance_no">Nu</string>
     <string name="performance_na">NA</string>
+    <string name="touch_buttons_title">Butoane tactile</string>
+    <string name="touch_buttons_description">Butoanele de derulare rapidă și turbo, pentru toate sistemele sau fiecare</string>
+    <string name="touch_buttons_all_systems">Toate sistemele</string>
+    <string name="touch_buttons_per_system">Pe sistem</string>
 </resources>

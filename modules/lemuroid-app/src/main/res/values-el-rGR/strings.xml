@@ -49,9 +49,7 @@
     <string name="settings_title_low_latency_audio">Προτιμήστε low-latency ήχο</string>
     <string name="settings_description_low_latency_audio">Μείωση καθυστέρησης ήχου σε υποστηριζόμενες συσκευές; μπορεί να αυξήσει τα glitches στον ήχο</string>
     <string name="settings_title_enable_rumble">Δόνηση</string>
-    <string name="settings_description_enable_rumble">Ενεργοποίηση δόνησης σε υποστηριζόμενα παιχνίδια και χειριστήρια</string>
-    <string name="settings_title_enable_device_rumble">Δόνηση συσκευής</string>
-    <string name="settings_description_enable_device_rumble">Όταν κανένας controller δεν είναι συνδεδεμένος, δονείται η συσκευή</string>
+    <string name="settings_description_enable_rumble">Σε παιχνίδια με δόνηση: δονείται το χειριστήριο αν την υποστηρίζει, αλλιώς το τηλέφωνο</string>
     <string name="reset_settings_warning_message_title">Είστε σίγουρος/η;</string>
     <string name="reset_settings_warning_message_description">Αυτό θα επαναφέρει το Lemuroid-S στις προεπιλεγμένες ρυθμίσεις. Οι αποθηκεύσεις και οι καταστάσεις σας διατηρούνται.</string>
     <string name="settings_title_save_sync">Αποθηκευμένα στο Cloud</string>
@@ -195,11 +193,6 @@
     <string name="settings_description_wallpaper_colors">Προσαρμόζει τα χρώματα της εφαρμογής στην ταπετσαρία σας (Android 12 και νεότερα)</string>
     <string name="settings_title_pure_black">Καθαρό μαύρο</string>
     <string name="settings_description_pure_black">Μαύρα φόντα για οθόνες OLED</string>
-    <string name="settings_title_fast_forward_button_per_system">Κουμπί γρήγορης κίνησης ανά σύστημα</string>
-    <string name="settings_description_fast_forward_button_per_system">Εμφάνιση ή απόκρυψη του κουμπιού γρήγορης κίνησης για συγκεκριμένα συστήματα</string>
-    <string name="fast_forward_button_names_show">Εμφάνιση</string>
-    <string name="fast_forward_button_names_hide">Απόκρυψη</string>
-    <string name="fast_forward_button_not_supported">Δεν υποστηρίζεται</string>
     <string name="fast_forward_audio_names_normal">Κανονικός</string>
     <string name="fast_forward_audio_names_mute">Σίγαση</string>
     <string name="fast_forward_audio_names_lower">Χαμηλότερη ένταση</string>
@@ -370,8 +363,6 @@
     <string name="video_filter_only_for_system">Μόνο για %1$s</string>
     <string name="settings_category_sound">Ήχος</string>
     <string name="settings_title_volume">Ένταση</string>
-    <string name="settings_title_turbo_button_per_system">Κουμπί turbo ανά σύστημα</string>
-    <string name="settings_description_turbo_button_per_system">Εμφάνιση ή απόκρυψη του κουμπιού turbo για συγκεκριμένα συστήματα</string>
     <string name="settings_title_about">Σχετικά</string>
     <string name="settings_description_about">Έκδοση, ευχαριστίες και άδειες</string>
     <string name="about_version">Έκδοση %1$s</string>
@@ -514,4 +505,8 @@
     <string name="performance_yes">Ναι</string>
     <string name="performance_no">Όχι</string>
     <string name="performance_na">NA</string>
+    <string name="touch_buttons_title">Κουμπιά αφής</string>
+    <string name="touch_buttons_description">Κουμπιά γρήγορης κίνησης και turbo, για όλα τα συστήματα ή για καθένα</string>
+    <string name="touch_buttons_all_systems">Όλα τα συστήματα</string>
+    <string name="touch_buttons_per_system">Ανά σύστημα</string>
 </resources>

@@ -49,9 +49,7 @@
     <string name="settings_title_low_latency_audio">Föredra ljud med låg fördröjning</string>
     <string name="settings_description_low_latency_audio">Minska ljudets fördröjning på enheter som stödjer detta; kan öka ljudbuggar</string>
     <string name="settings_title_enable_rumble">Vibration</string>
-    <string name="settings_description_enable_rumble">Aktivera vibration i spel och styrenheter som stöds</string>
-    <string name="settings_title_enable_device_rumble">Enhetsvibration</string>
-    <string name="settings_description_enable_device_rumble">När ingen styrenhet är ansluten vibrera enheten istället</string>
+    <string name="settings_description_enable_rumble">I spel med vibration: en handkontroll som stöder det vibrerar, annars telefonen</string>
     <string name="reset_settings_warning_message_title">Är du säker?</string>
     <string name="reset_settings_warning_message_description">Detta återställer Lemuroid-S till standardinställningarna. Dina sparade spel och lägen behålls.</string>
     <string name="settings_title_save_sync">Spara till molnet</string>
@@ -196,11 +194,6 @@
     <string name="settings_description_wallpaper_colors">Anpassar appens färger efter din bakgrundsbild (Android 12 och senare)</string>
     <string name="settings_title_pure_black">Helsvart</string>
     <string name="settings_description_pure_black">Svarta bakgrunder, för OLED-skärmar</string>
-    <string name="settings_title_fast_forward_button_per_system">Snabbspolningsknapp per system</string>
-    <string name="settings_description_fast_forward_button_per_system">Visa eller dölj snabbspolningsknappen för vissa system</string>
-    <string name="fast_forward_button_names_show">Visa</string>
-    <string name="fast_forward_button_names_hide">Dölj</string>
-    <string name="fast_forward_button_not_supported">Stöds inte</string>
     <string name="fast_forward_audio_names_normal">Normalt</string>
     <string name="fast_forward_audio_names_mute">Tyst</string>
     <string name="fast_forward_audio_names_lower">Lägre volym</string>
@@ -370,8 +363,6 @@
     <string name="video_filter_only_for_system">Endast för %1$s</string>
     <string name="settings_category_sound">Ljud</string>
     <string name="settings_title_volume">Volym</string>
-    <string name="settings_title_turbo_button_per_system">Turboknapp per system</string>
-    <string name="settings_description_turbo_button_per_system">Visa eller dölj turboknappen för vissa system</string>
     <string name="settings_title_about">Om</string>
     <string name="settings_description_about">Version, tack och licenser</string>
     <string name="about_version">Version %1$s</string>
@@ -514,4 +505,8 @@
     <string name="performance_yes">Ja</string>
     <string name="performance_no">Nej</string>
     <string name="performance_na">NA</string>
+    <string name="touch_buttons_title">Pekknappar</string>
+    <string name="touch_buttons_description">Snabbspolnings- och turboknappar för alla system eller vart och ett</string>
+    <string name="touch_buttons_all_systems">Alla system</string>
+    <string name="touch_buttons_per_system">Per system</string>
 </resources>

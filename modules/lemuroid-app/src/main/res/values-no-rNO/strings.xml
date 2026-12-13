@@ -49,9 +49,7 @@
     <string name="settings_title_low_latency_audio">Foretrekk lyd med lav forsinkelse</string>
     <string name="settings_description_low_latency_audio">Reduser lydforsinkelse på støttede enheter; kan øke lydfeil</string>
     <string name="settings_title_enable_rumble">Vibrasjon</string>
-    <string name="settings_description_enable_rumble">Aktiver vibrasjon på støttede spill og kontrollere</string>
-    <string name="settings_title_enable_device_rumble">Enhets vibrasjon</string>
-    <string name="settings_description_enable_device_rumble">Bruk vibrasjon på enheten når ingen kontroller er koblet til</string>
+    <string name="settings_description_enable_rumble">I spill med vibrasjon: en kontroller som støtter det vibrerer, ellers telefonen</string>
     <string name="reset_settings_warning_message_title">Er du sikker?</string>
     <string name="reset_settings_warning_message_description">Dette tilbakestiller Lemuroid-S til standardinnstillingene. Lagringene og tilstandene dine beholdes.</string>
     <string name="settings_title_save_sync">Sky lagring</string>
@@ -195,11 +193,6 @@
     <string name="settings_description_wallpaper_colors">Tilpasser fargene i appen til bakgrunnsbildet (Android 12 og nyere)</string>
     <string name="settings_title_pure_black">Helsvart</string>
     <string name="settings_description_pure_black">Svarte bakgrunner for OLED-skjermer</string>
-    <string name="settings_title_fast_forward_button_per_system">Spol fremover-knapp per system</string>
-    <string name="settings_description_fast_forward_button_per_system">Vis eller skjul spol fremover-knappen for bestemte systemer</string>
-    <string name="fast_forward_button_names_show">Vis</string>
-    <string name="fast_forward_button_names_hide">Skjul</string>
-    <string name="fast_forward_button_not_supported">Støttes ikke</string>
     <string name="fast_forward_audio_names_normal">Normal</string>
     <string name="fast_forward_audio_names_mute">Lydløs</string>
     <string name="fast_forward_audio_names_lower">Lavere volum</string>
@@ -370,8 +363,6 @@
     <string name="video_filter_only_for_system">Bare for %1$s</string>
     <string name="settings_category_sound">Lyd</string>
     <string name="settings_title_volume">Volum</string>
-    <string name="settings_title_turbo_button_per_system">Turboknapp per system</string>
-    <string name="settings_description_turbo_button_per_system">Vis eller skjul turboknappen for bestemte systemer</string>
     <string name="settings_title_about">Om</string>
     <string name="settings_description_about">Versjon, takk og lisenser</string>
     <string name="about_version">Versjon %1$s</string>
@@ -514,4 +505,8 @@
     <string name="performance_yes">Ja</string>
     <string name="performance_no">Nei</string>
     <string name="performance_na">NA</string>
+    <string name="touch_buttons_title">Berøringsknapper</string>
+    <string name="touch_buttons_description">Spol fremover- og turboknapper for alle systemer eller hvert enkelt</string>
+    <string name="touch_buttons_all_systems">Alle systemer</string>
+    <string name="touch_buttons_per_system">Per system</string>
 </resources>

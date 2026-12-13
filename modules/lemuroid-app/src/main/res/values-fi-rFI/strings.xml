@@ -49,9 +49,7 @@
     <string name="settings_title_low_latency_audio">Suosi alhaisen latenssin ääntä</string>
     <string name="settings_description_low_latency_audio">Vähentää äänilatenssia tuetuissa laitteissa; voi lisätä ääniglitches</string>
     <string name="settings_title_enable_rumble">Kelaa</string>
-    <string name="settings_description_enable_rumble">Ota rumble käyttöön tuetuissa peleissä ja ohjaimissa</string>
-    <string name="settings_title_enable_device_rumble">Laitteen rumble</string>
-    <string name="settings_description_enable_device_rumble">Kun ohjainta ei ole kytketty, värise laite sen sijaan</string>
+    <string name="settings_description_enable_rumble">Tärinää tukevissa peleissä: ohjain värisee, jos se tukee sitä, muuten puhelin</string>
     <string name="reset_settings_warning_message_title">Oletko varma?</string>
     <string name="reset_settings_warning_message_description">Tämä palauttaa Lemuroid-S:n oletusasetukset. Tallennuksesi ja tilasi säilyvät.</string>
     <string name="settings_title_save_sync">Pilvi tallentaa</string>
@@ -189,11 +187,6 @@
     <string name="settings_description_wallpaper_colors">Sovittaa sovelluksen värit taustakuvaasi (Android 12 ja uudemmat)</string>
     <string name="settings_title_pure_black">Täysin musta</string>
     <string name="settings_description_pure_black">Mustat taustat OLED-näytöille</string>
-    <string name="settings_title_fast_forward_button_per_system">Pikakelauspainike järjestelmittäin</string>
-    <string name="settings_description_fast_forward_button_per_system">Näytä tai piilota pikakelauspainike tietyille järjestelmille</string>
-    <string name="fast_forward_button_names_show">Näytä</string>
-    <string name="fast_forward_button_names_hide">Piilota</string>
-    <string name="fast_forward_button_not_supported">Ei tuettu</string>
     <string name="fast_forward_audio_names_normal">Normaali</string>
     <string name="fast_forward_audio_names_mute">Mykistetty</string>
     <string name="fast_forward_audio_names_lower">Hiljaisempi</string>
@@ -366,8 +359,6 @@
     <string name="video_filter_only_for_system">Vain: %1$s</string>
     <string name="settings_category_sound">Ääni</string>
     <string name="settings_title_volume">Äänenvoimakkuus</string>
-    <string name="settings_title_turbo_button_per_system">Turbopainike järjestelmittäin</string>
-    <string name="settings_description_turbo_button_per_system">Näytä tai piilota turbopainike tietyissä järjestelmissä</string>
     <string name="settings_title_about">Tietoja</string>
     <string name="settings_description_about">Versio, kiitokset ja lisenssit</string>
     <string name="about_version">Versio %1$s</string>
@@ -510,4 +501,8 @@
     <string name="performance_yes">Kyllä</string>
     <string name="performance_no">Ei</string>
     <string name="performance_na">NA</string>
+    <string name="touch_buttons_title">Kosketuspainikkeet</string>
+    <string name="touch_buttons_description">Pikakelaus- ja turbopainikkeet kaikille järjestelmille tai kullekin erikseen</string>
+    <string name="touch_buttons_all_systems">Kaikki järjestelmät</string>
+    <string name="touch_buttons_per_system">Järjestelmittäin</string>
 </resources>

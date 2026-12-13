@@ -38,7 +38,7 @@ class RumbleManager(
         val enableRumble = settingsManager.enableRumble()
         val rumbleSupported = systemCoreConfig.rumbleSupported
 
-        if (!enableRumble && rumbleSupported) {
+        if (!enableRumble || !rumbleSupported) {
             return
         }
 
@@ -47,26 +47,29 @@ class RumbleManager(
             .map { getVibrators(it) }
             .flatMapLatest { vibrators ->
                 rumbleEventsObservable
-                    .onEach { kotlin.runCatching { vibrate(vibrators[it.port], it) } }
+                    .onEach { kotlin.runCatching { vibrate(vibrators.getOrNull(it.port), it) } }
                     .onStart { stopAllVibrators(vibrators) }
                     .onCompletion { stopAllVibrators(vibrators) }
                     .flowOn(rumbleContext)
             }.safeCollect { }
     }
 
-    private fun stopAllVibrators(vibrators: List<Vibrator>) {
+    private fun stopAllVibrators(vibrators: List<Vibrator?>) {
         vibrators.forEach {
-            kotlin.runCatching { it.cancel() }
+            kotlin.runCatching { it?.cancel() }
         }
     }
 
-    private suspend fun getVibrators(gamePads: List<InputDevice>): List<Vibrator> {
-        val enableDeviceRumble = settingsManager.enableDeviceRumble()
-
-        return if (gamePads.isEmpty() && enableDeviceRumble) {
-            listOf(deviceVibrator)
-        } else {
-            gamePads.map { it.vibrator }
+    /**
+     * Lemuroid-S: one vibrator per player: a controller that can rumble vibrates itself; without one
+     * (no controller, or one that can't rumble) the phone vibrates. TVs have no vibrator: nothing then.
+     */
+    private fun getVibrators(gamePads: List<InputDevice>): List<Vibrator?> {
+        val device = deviceVibrator.takeIf { runCatching { it.hasVibrator() }.getOrDefault(false) }
+        if (gamePads.isEmpty()) return listOf(device)
+        return gamePads.map { pad ->
+            pad.vibrator.takeIf { runCatching { it.hasVibrator() }.getOrDefault(false) }
+                ?: device
         }
     }
 

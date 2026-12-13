@@ -49,9 +49,7 @@
     <string name="settings_title_low_latency_audio">Надавати перевагу звуку з низькою затримкою</string>
     <string name="settings_description_low_latency_audio">Зменшення затримки аудіо на підтримуваних пристроях; може збільшити збої аудіо</string>
     <string name="settings_title_enable_rumble">Вібрація</string>
-    <string name="settings_description_enable_rumble">Увімкнення вібрації для сумісних ігор та контролерів</string>
-    <string name="settings_title_enable_device_rumble">Вібрація пристрою</string>
-    <string name="settings_description_enable_device_rumble">Якщо контролер не під\'єднаний, замість нього вібрує пристрій</string>
+    <string name="settings_description_enable_rumble">В іграх із вібрацією: вібрує контролер, якщо підтримує, інакше телефон</string>
     <string name="reset_settings_warning_message_title">Ви впевнені?</string>
     <string name="reset_settings_warning_message_description">Налаштування Lemuroid-S буде скинуто до стандартних. Ваші збереження й стани залишаться.</string>
     <string name="settings_title_save_sync">Зберігати в хмарі</string>
@@ -195,11 +193,6 @@
     <string name="settings_description_wallpaper_colors">Підлаштовує кольори застосунку під шпалери (Android 12 і новіші)</string>
     <string name="settings_title_pure_black">Чисто чорний</string>
     <string name="settings_description_pure_black">Чорне тло для OLED-екранів</string>
-    <string name="settings_title_fast_forward_button_per_system">Кнопка перемотування для кожної системи</string>
-    <string name="settings_description_fast_forward_button_per_system">Показувати або приховувати кнопку перемотування для окремих систем</string>
-    <string name="fast_forward_button_names_show">Показувати</string>
-    <string name="fast_forward_button_names_hide">Приховувати</string>
-    <string name="fast_forward_button_not_supported">Не підтримується</string>
     <string name="fast_forward_audio_names_normal">Звичайний</string>
     <string name="fast_forward_audio_names_mute">Без звуку</string>
     <string name="fast_forward_audio_names_lower">Тихіше</string>
@@ -369,8 +362,6 @@
     <string name="video_filter_only_for_system">Лише для %1$s</string>
     <string name="settings_category_sound">Звук</string>
     <string name="settings_title_volume">Гучність</string>
-    <string name="settings_title_turbo_button_per_system">Кнопка турбо для систем</string>
-    <string name="settings_description_turbo_button_per_system">Показати або приховати кнопку турбо для окремих систем</string>
     <string name="settings_title_about">Про застосунок</string>
     <string name="settings_description_about">Версія, подяки та ліцензії</string>
     <string name="about_version">Версія %1$s</string>
@@ -515,4 +506,8 @@
     <string name="performance_yes">Так</string>
     <string name="performance_no">Ні</string>
     <string name="performance_na">NA</string>
+    <string name="touch_buttons_title">Сенсорні кнопки</string>
+    <string name="touch_buttons_description">Кнопки перемотування й турбо для всіх систем або для кожної</string>
+    <string name="touch_buttons_all_systems">Усі системи</string>
+    <string name="touch_buttons_per_system">За системою</string>
 </resources>

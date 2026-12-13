@@ -49,9 +49,7 @@
     <string name="settings_title_low_latency_audio">저지연 오디오 선호</string>
     <string name="settings_description_low_latency_audio">지원되는 기기에서 오디오 레이턴시를 줄입니다. 오디오 문제가 발생할 수 있습니다</string>
     <string name="settings_title_enable_rumble">진동</string>
-    <string name="settings_description_enable_rumble">지원되는 게임과 컨트롤러에서 진동을 사용합니다</string>
-    <string name="settings_title_enable_device_rumble">장치 진동</string>
-    <string name="settings_description_enable_device_rumble">연결된 컨트롤러가 없을 경우 장치를 진동합니다</string>
+    <string name="settings_description_enable_rumble">진동을 지원하는 게임에서 지원하는 컨트롤러가 진동하고, 없으면 휴대폰이 진동합니다</string>
     <string name="reset_settings_warning_message_title">확실한가요?</string>
     <string name="reset_settings_warning_message_description">Lemuroid-S를 기본 설정으로 초기화합니다. 저장 데이터와 상태는 유지됩니다.</string>
     <string name="settings_title_save_sync">클라우드 저장</string>
@@ -197,11 +195,6 @@
     <string name="settings_description_wallpaper_colors">앱 색상을 배경화면에 맞춥니다 (Android 12 이상)</string>
     <string name="settings_title_pure_black">완전한 검정</string>
     <string name="settings_description_pure_black">OLED 화면용 검정 배경</string>
-    <string name="settings_title_fast_forward_button_per_system">시스템별 빨리 감기 버튼</string>
-    <string name="settings_description_fast_forward_button_per_system">특정 시스템에서 빨리 감기 버튼을 표시하거나 숨깁니다</string>
-    <string name="fast_forward_button_names_show">표시</string>
-    <string name="fast_forward_button_names_hide">숨기기</string>
-    <string name="fast_forward_button_not_supported">지원 안 됨</string>
     <string name="fast_forward_audio_names_normal">보통</string>
     <string name="fast_forward_audio_names_mute">음소거</string>
     <string name="fast_forward_audio_names_lower">볼륨 낮추기</string>
@@ -370,8 +363,6 @@
     <string name="video_filter_only_for_system">%1$s 전용</string>
     <string name="settings_category_sound">사운드</string>
     <string name="settings_title_volume">볼륨</string>
-    <string name="settings_title_turbo_button_per_system">시스템별 터보 버튼</string>
-    <string name="settings_description_turbo_button_per_system">특정 시스템에서 터보 버튼을 표시하거나 숨깁니다</string>
     <string name="settings_title_about">정보</string>
     <string name="settings_description_about">버전, 크레딧 및 라이선스</string>
     <string name="about_version">버전 %1$s</string>
@@ -513,4 +504,8 @@
     <string name="performance_yes">예</string>
     <string name="performance_no">아니요</string>
     <string name="performance_na">NA</string>
+    <string name="touch_buttons_title">터치 버튼</string>
+    <string name="touch_buttons_description">빨리 감기·터보 버튼(모든 시스템 또는 시스템별)</string>
+    <string name="touch_buttons_all_systems">모든 시스템</string>
+    <string name="touch_buttons_per_system">시스템별</string>
 </resources>
