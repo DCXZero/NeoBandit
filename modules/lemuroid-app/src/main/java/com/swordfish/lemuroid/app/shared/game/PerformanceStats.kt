@@ -24,6 +24,8 @@ class PerformanceStats(
         val cpuTemp: Float?,
         /** The whole device's GPU load (no device reports a single app's), in percent. */
         val gpuUsage: Float?,
+        /** [gpuUsage] is estimated from the GPU's clock speed against its top speed (no load file). */
+        val gpuUsageEstimated: Boolean,
         val gpuTemp: Float?,
         /** This app's memory against the device's total memory, in percent. */
         val appRam: Float?,
@@ -40,32 +42,53 @@ class PerformanceStats(
     private var lastCpuMs = -1L
     private var lastWallMs = 0L
 
-    private val cpuZones: List<File>
-    private val gpuZones: List<File>
+    private val cpuSensors: List<File>
+    private val gpuSensors: List<File>
     private var gpuSource: GpuSource? = null
     private var gpuSearched = false
 
     init {
-        val zones =
-            runCatching {
-                File(THERMAL_DIR)
-                    .listFiles { file -> file.name.startsWith("thermal_zone") }
-                    ?.mapNotNull { zone -> readText(File(zone, "type"))?.lowercase()?.let { zone to it } }
-            }.getOrNull().orEmpty()
-        gpuZones = zones.filter { (_, type) -> "gpu" in type }.map { File(it.first, "temp") }
-        cpuZones =
-            zones
-                .filter { (_, type) ->
-                    CPU_ZONE_WORDS.any { it in type } && NOT_CPU_ZONE_WORDS.none { it in type } && "gpu" !in type
-                }.map { File(it.first, "temp") }
+        // Temperature sensors with what they measure: thermal zones (their type), then hwmon sensors (the
+        // chip's name and the sensor's label), for devices that only have one of the two.
+        val sensors = thermalZones() + hwmonSensors()
+        gpuSensors = sensors.filter { (_, name) -> "gpu" in name || "mali" in name }.map { it.first }
+        cpuSensors =
+            sensors
+                .filter { (_, name) ->
+                    CPU_SENSOR_WORDS.any { it in name } &&
+                        NOT_CPU_SENSOR_WORDS.none { it in name } &&
+                        "gpu" !in name &&
+                        "mali" !in name
+                }.map { it.first }
     }
+
+    private fun thermalZones(): List<Pair<File, String>> =
+        runCatching {
+            File(THERMAL_DIR)
+                .listFiles { file -> file.name.startsWith("thermal_zone") }
+                ?.mapNotNull { zone -> readText(File(zone, "type"))?.lowercase()?.let { File(zone, "temp") to it } }
+        }.getOrNull().orEmpty()
+
+    private fun hwmonSensors(): List<Pair<File, String>> =
+        runCatching {
+            File(HWMON_DIR).listFiles()?.flatMap { chip ->
+                val chipName = readText(File(chip, "name"))?.lowercase().orEmpty()
+                chip
+                    .listFiles { file -> file.name.startsWith("temp") && file.name.endsWith("_input") }
+                    ?.map { input ->
+                        val label = readText(File(chip, input.name.replace("_input", "_label")))?.lowercase().orEmpty()
+                        input to "$chipName $label"
+                    }.orEmpty()
+            }
+        }.getOrNull().orEmpty()
 
     fun sample(): Sample =
         Sample(
             appCpu = appCpu(),
-            cpuTemp = maxTemperature(cpuZones),
+            cpuTemp = maxTemperature(cpuSensors),
             gpuUsage = gpuUsage(),
-            gpuTemp = maxTemperature(gpuZones),
+            gpuUsageEstimated = gpuSource?.fromClock == true,
+            gpuTemp = maxTemperature(gpuSensors),
             appRam = appRam(),
             deviceRam = deviceRam(),
             throttling = throttling(),
@@ -106,9 +129,10 @@ class PerformanceStats(
         return status >= PowerManager.THERMAL_STATUS_LIGHT
     }
 
-    private fun maxTemperature(zones: List<File>): Float? = zones.mapNotNull { readTemperature(it) }.maxOrNull()
+    /** One temperature per part: its hottest readable sensor. */
+    private fun maxTemperature(sensors: List<File>): Float? = sensors.mapNotNull { readTemperature(it) }.maxOrNull()
 
-    /** Thermal zones give millidegrees on most devices, tenths or whole degrees on some. */
+    /** Sensors give millidegrees on most devices, tenths or whole degrees on some. */
     private fun readTemperature(file: File): Float? {
         val raw = readText(file)?.toLongOrNull() ?: return null
         val celsius =
@@ -120,46 +144,94 @@ class PerformanceStats(
         return celsius.takeIf { it in 1f..150f }
     }
 
+    /** The first GPU source that can be read: a load file, or else the clock speed against the top speed. */
     private fun gpuUsage(): Float? {
         gpuSource?.let { return it.read() }
         if (gpuSearched) return null
         gpuSearched = true
-        val found = GPU_SOURCES.firstOrNull { it.read() != null } ?: return null
+        val found = (GPU_LOAD_SOURCES + gpuClockSources()).firstOrNull { it.read() != null } ?: return null
         gpuSource = found
         return found.read()
     }
 
-    /** A vendor file with the GPU's load: Adreno (kgsl), Mali, MediaTek (ged), Samsung. */
+    /**
+     * GPU clock files, for when no load file can be read. A GPU's clock follows its load closely (unlike
+     * a CPU's), so its speed against its top speed is a fair estimate; the overlay marks it with "~".
+     */
+    private fun gpuClockSources(): List<GpuSource> {
+        val devfreq =
+            runCatching {
+                File(DEVFREQ_DIR)
+                    .listFiles()
+                    ?.filter { dir ->
+                        dir.name.lowercase().let { name ->
+                            GPU_DEVFREQ_WORDS.any { it in name } &&
+                                "bus" !in name
+                        }
+                    }?.map { GpuSource("${it.path}/cur_freq", maxPath = "${it.path}/max_freq") }
+            }.getOrNull().orEmpty()
+        return listOf(
+            GpuSource(
+                "/sys/class/kgsl/kgsl-3d0/devfreq/cur_freq",
+                maxPath = "/sys/class/kgsl/kgsl-3d0/devfreq/max_freq",
+            ),
+            GpuSource("/sys/class/kgsl/kgsl-3d0/gpuclk", maxPath = "/sys/class/kgsl/kgsl-3d0/max_gpuclk"),
+            // Amlogic (many Android TVs).
+            GpuSource("/sys/class/mpgpu/cur_freq", maxPath = "/sys/class/mpgpu/max_freq"),
+        ) + devfreq
+    }
+
+    /**
+     * A vendor file with the GPU's load (Adreno/kgsl, Mali, MediaTek/ged, Samsung), or with its clock when
+     * [maxPath] names the file with its top clock.
+     */
     private class GpuSource(
         private val path: String,
         private val busyAndTotal: Boolean = false,
+        private val maxPath: String? = null,
     ) {
+        val fromClock = maxPath != null
+
         fun read(): Float? {
-            val numbers =
-                readText(File(path))
-                    ?.split(' ', '%', '\t')
-                    ?.mapNotNull { it.trim().toLongOrNull() }
-                    ?: return null
+            val numbers = readNumbers(path) ?: return null
             val percent =
-                if (busyAndTotal) {
-                    val busy = numbers.getOrNull(0) ?: return null
-                    val total = numbers.getOrNull(1) ?: return null
-                    if (total > 0) busy * 100f / total else 0f
-                } else {
-                    numbers.firstOrNull()?.toFloat() ?: return null
+                when {
+                    maxPath != null -> {
+                        val current = numbers.firstOrNull() ?: return null
+                        val max = readNumbers(maxPath)?.firstOrNull()?.takeIf { it > 0 } ?: return null
+                        current * 100f / max
+                    }
+
+                    busyAndTotal -> {
+                        val busy = numbers.getOrNull(0) ?: return null
+                        val total = numbers.getOrNull(1) ?: return null
+                        if (total > 0) busy * 100f / total else 0f
+                    }
+
+                    else -> {
+                        numbers.firstOrNull()?.toFloat() ?: return null
+                    }
                 }
             return percent.takeIf { it in 0f..100f }
         }
+
+        private fun readNumbers(file: String) =
+            readText(File(file))?.split(' ', '%', '\t', '\n')?.mapNotNull { it.trim().toLongOrNull() }
     }
 
     companion object {
         private const val THERMAL_DIR = "/sys/class/thermal"
+        private const val HWMON_DIR = "/sys/class/hwmon"
+        private const val DEVFREQ_DIR = "/sys/class/devfreq"
 
-        private val CPU_ZONE_WORDS = listOf("cpu", "soc", "cluster", "tsens", "mtktscpu", "apc", "big", "little")
-        private val NOT_CPU_ZONE_WORDS =
+        private val GPU_DEVFREQ_WORDS = listOf("gpu", "mali", "kgsl", "g3d", "sgx", "pvr")
+
+        private val CPU_SENSOR_WORDS =
+            listOf("cpu", "soc", "cluster", "tsens", "mtktscpu", "apc", "big", "little", "coretemp", "core ")
+        private val NOT_CPU_SENSOR_WORDS =
             listOf("battery", "skin", "charger", "usb", "modem", "pa_", "xo", "bms", "case", "quiet", "wifi", "socd")
 
-        private val GPU_SOURCES =
+        private val GPU_LOAD_SOURCES =
             listOf(
                 GpuSource("/sys/class/kgsl/kgsl-3d0/gpu_busy_percentage"),
                 GpuSource("/sys/class/kgsl/kgsl-3d0/gpubusy", busyAndTotal = true),

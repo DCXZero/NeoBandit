@@ -579,7 +579,8 @@ private fun detailedOverlayText(
         append(" · ")
         value(temperature(stats?.cpuTemp))
         append("\nGPU ")
-        value(percent(stats?.gpuUsage))
+        // "~": estimated from the GPU's clock speed (the device has no load file apps can read).
+        value(percent(stats?.gpuUsage)?.let { if (stats?.gpuUsageEstimated == true) "~$it" else it })
         append(" · ")
         value(temperature(stats?.gpuTemp))
         append("\nRAM $app ")
