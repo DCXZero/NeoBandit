@@ -46,6 +46,7 @@ class PerformanceStats(
     private val gpuSensors: List<File>
     private var gpuSource: GpuSource? = null
     private var gpuSearchWait = 0
+    private var gpuSearchesLeft = GPU_SEARCHES
 
     init {
         // Temperature sensors with what they measure: thermal zones (their type), then hwmon sensors (the
@@ -156,10 +157,12 @@ class PerformanceStats(
     /** The first GPU source that can be read: a load file, or else the clock speed against the top speed. */
     private fun gpuUsage(): Float? {
         gpuSource?.let { return it.read() }
-        // Searched again every few samples while none is found: a file can be empty or out of range
-        // for a moment (e.g. while the GPU is idle).
-        if (gpuSearchWait-- > 0) return null
+        // Searched again every 10 samples (about 10 s) for the first 2 minutes of each game while none
+        // is found (a file can be empty or out of range for a moment, e.g. while the GPU is idle), then
+        // not again until the next game.
+        if (gpuSearchesLeft <= 0 || gpuSearchWait-- > 0) return null
         gpuSearchWait = GPU_SEARCH_INTERVAL
+        gpuSearchesLeft--
         val found = (GPU_LOAD_SOURCES + gpuClockSources()).firstOrNull { it.read() != null } ?: return null
         gpuSource = found
         return found.read()
@@ -235,6 +238,7 @@ class PerformanceStats(
         private const val THERMAL_DIR = "/sys/class/thermal"
         private const val HWMON_DIR = "/sys/class/hwmon"
         private const val GPU_SEARCH_INTERVAL = 10
+        private const val GPU_SEARCHES = 12
         private const val DEVFREQ_DIR = "/sys/class/devfreq"
 
         private val GPU_DEVFREQ_WORDS = listOf("gpu", "mali", "kgsl", "g3d", "sgx", "pvr")
