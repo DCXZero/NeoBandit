@@ -331,8 +331,16 @@ class BaseGameScreenViewModel(
         return framerateCounterState
     }
 
+    private val framerateCounterRightState = MutableStateFlow(false)
+
+    /** The FPS overlay's corner: top right, or top left. */
+    val framerateCounterRight: StateFlow<Boolean> = framerateCounterRightState
+
     fun refreshFramerateCounter() {
-        viewModelScope.launch { framerateCounterState.value = settingsManager.framerateMode() }
+        viewModelScope.launch {
+            framerateCounterState.value = settingsManager.framerateMode()
+            framerateCounterRightState.value = settingsManager.framerateRight()
+        }
     }
 
     /** Total (frames run by the core, new pictures shown) since the game started. */

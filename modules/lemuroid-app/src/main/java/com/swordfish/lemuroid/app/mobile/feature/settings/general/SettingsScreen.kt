@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.alorma.compose.settings.storage.memory.rememberMemoryIntSettingState
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.mobile.feature.gamemenu.FramerateDialogHeader
 import com.swordfish.lemuroid.app.mobile.feature.gamemenu.framerateModeNames
 import com.swordfish.lemuroid.app.mobile.feature.main.AppUpdateRequests
 import com.swordfish.lemuroid.app.mobile.feature.main.FirstLaunchSetup
@@ -426,7 +427,7 @@ private fun VideoAndSoundSettings(navController: NavController) {
             state = rememberMemoryIntSettingState(remember { SettingsManager.framerateMode(framerateContext) }),
             title = { Text(text = stringResource(id = R.string.settings_title_show_framerate)) },
             items = framerateModeNames(),
-            dialogHeader = { Text(text = stringResource(R.string.framerate_detailed_note)) },
+            dialogHeader = { FramerateDialogHeader() },
             onItemSelected = { index, _ -> SettingsManager.setFramerateMode(framerateContext, index) },
         )
         LemuroidSettingsSwitch(

@@ -471,6 +471,9 @@
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Detallat</string>
     <string name="framerate_detailed_note">Alguns dispositius no permeten llegir tots els valors.</string>
+    <string name="framerate_position">Posició</string>
+    <string name="framerate_position_left">A dalt a l\'esquerra</string>
+    <string name="framerate_position_right">A dalt a la dreta</string>
     <string name="performance_speed">Velocitat</string>
     <string name="performance_app">App</string>
     <string name="performance_device">Dispositiu</string>

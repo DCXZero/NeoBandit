@@ -488,6 +488,9 @@
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">자세히</string>
     <string name="framerate_detailed_note">일부 기기에서는 모든 값을 읽을 수 없습니다.</string>
+    <string name="framerate_position">위치</string>
+    <string name="framerate_position_left">왼쪽 위</string>
+    <string name="framerate_position_right">오른쪽 위</string>
     <string name="performance_speed">속도</string>
     <string name="performance_app">앱</string>
     <string name="performance_device">기기</string>

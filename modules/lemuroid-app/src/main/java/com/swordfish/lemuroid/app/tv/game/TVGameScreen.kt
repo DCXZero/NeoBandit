@@ -28,10 +28,12 @@ fun TVGameScreen(viewModel: BaseGameScreenViewModel) {
 
     // Lemuroid-S: Settings > Show framerate, as on phones.
     val framerateCounterMode = remember { viewModel.framerateCounterMode() }.collectAsState()
+    val framerateRight = viewModel.framerateCounterRight.collectAsState()
     if (framerateCounterMode.value != SettingsManager.FRAMERATE_OFF) {
         com.swordfish.lemuroid.app.mobile.feature.game.FramerateCounter(
             viewModel,
             detailed = framerateCounterMode.value == SettingsManager.FRAMERATE_DETAILED,
+            right = framerateRight.value,
         )
     }
 

@@ -490,6 +490,9 @@
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Детаљно</string>
     <string name="framerate_detailed_note">Неки уређаји не дозвољавају читање свих вредности.</string>
+    <string name="framerate_position">Положај</string>
+    <string name="framerate_position_left">Горе лево</string>
+    <string name="framerate_position_right">Горе десно</string>
     <string name="performance_speed">Брзина</string>
     <string name="performance_app">Апликација</string>
     <string name="performance_device">Уређај</string>

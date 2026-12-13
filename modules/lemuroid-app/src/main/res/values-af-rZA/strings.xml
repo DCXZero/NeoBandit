@@ -470,6 +470,9 @@
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Gedetailleerd</string>
     <string name="framerate_detailed_note">Sommige toestelle laat nie toe dat alle waardes gelees word nie.</string>
+    <string name="framerate_position">Posisie</string>
+    <string name="framerate_position_left">Links bo</string>
+    <string name="framerate_position_right">Regs bo</string>
     <string name="performance_speed">Spoed</string>
     <string name="performance_app">App</string>
     <string name="performance_device">Toestel</string>

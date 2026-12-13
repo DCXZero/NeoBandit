@@ -72,6 +72,7 @@ import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberIsTV
 import com.swordfish.lemuroid.app.shared.GameMenuContract
+import com.swordfish.lemuroid.app.shared.cheats.FbneoCheats
 import com.swordfish.lemuroid.app.shared.coreoptions.LemuroidCoreOption
 import com.swordfish.lemuroid.app.shared.game.GameSystemBars
 import com.swordfish.lemuroid.app.shared.input.InputDeviceManager
@@ -274,8 +275,13 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                             }
                         }
                         composable(GameMenuRoute.CHEATS) {
-                            GameMenuCheatsScreen(gameMenuRequest.game) {
+                            val onCheatsChanged = {
                                 onSetting { putExtra(GameMenuContract.RESULT_CHEATS_CHANGED, true) }
+                            }
+                            if (FbneoCheats.supports(gameMenuRequest.coreConfig.coreID)) {
+                                GameMenuFbneoCheatsScreen(onCheatsChanged)
+                            } else {
+                                GameMenuCheatsScreen(gameMenuRequest.game, onCheatsChanged)
                             }
                         }
                         composable(GameMenuRoute.HOME) {

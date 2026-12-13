@@ -118,7 +118,6 @@
     <string name="import_saves_result">Imported %1$d battery saves and %2$d save states. %3$d skipped (already up to date or not readable).</string>
     <string name="import_saves_failed">No saves found there, or the Lemuroid-S folder isn\'t set up.</string>
     <string name="settings_title_show_framerate">Show FPS</string>
-    <string name="framerate_overlay">%1$d FPS (%2$d%%)</string>
     <string name="settings_title_periodic_autosave">Autosave while playing</string>
     <string name="periodic_autosave_names_off">Off</string>
     <string name="periodic_autosave_names_5">Every 5 minutes</string>
@@ -541,6 +540,9 @@
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Detailed</string>
     <string name="framerate_detailed_note">Some devices don\'t allow all values to be read.</string>
+    <string name="framerate_position">Position</string>
+    <string name="framerate_position_left">Top left</string>
+    <string name="framerate_position_right">Top right</string>
     <string name="performance_speed">Speed</string>
     <string name="performance_app">App</string>
     <string name="performance_device">Device</string>

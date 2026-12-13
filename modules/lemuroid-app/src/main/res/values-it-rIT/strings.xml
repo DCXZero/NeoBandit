@@ -490,6 +490,9 @@
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Dettagliato</string>
     <string name="framerate_detailed_note">Alcuni dispositivi non consentono di leggere tutti i valori.</string>
+    <string name="framerate_position">Posizione</string>
+    <string name="framerate_position_left">In alto a sinistra</string>
+    <string name="framerate_position_right">In alto a destra</string>
     <string name="performance_speed">Velocità</string>
     <string name="performance_app">App</string>
     <string name="performance_device">Dispositivo</string>

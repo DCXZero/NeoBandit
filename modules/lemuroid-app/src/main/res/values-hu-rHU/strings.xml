@@ -470,6 +470,9 @@
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Részletes</string>
     <string name="framerate_detailed_note">Egyes eszközök nem engedik az összes érték kiolvasását.</string>
+    <string name="framerate_position">Elhelyezés</string>
+    <string name="framerate_position_left">Bal felső</string>
+    <string name="framerate_position_right">Jobb felső</string>
     <string name="performance_speed">Sebesség</string>
     <string name="performance_app">Alkalmazás</string>
     <string name="performance_device">Eszköz</string>

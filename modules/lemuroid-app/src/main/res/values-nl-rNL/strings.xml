@@ -489,6 +489,9 @@
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Gedetailleerd</string>
     <string name="framerate_detailed_note">Sommige apparaten staan niet toe dat alle waarden worden gelezen.</string>
+    <string name="framerate_position">Positie</string>
+    <string name="framerate_position_left">Linksboven</string>
+    <string name="framerate_position_right">Rechtsboven</string>
     <string name="performance_speed">Snelheid</string>
     <string name="performance_app">App</string>
     <string name="performance_device">Apparaat</string>

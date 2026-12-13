@@ -490,6 +490,9 @@ $SYSTEMS.
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Ayrıntılı</string>
     <string name="framerate_detailed_note">Bazı cihazlar tüm değerlerin okunmasına izin vermez.</string>
+    <string name="framerate_position">Konum</string>
+    <string name="framerate_position_left">Sol üst</string>
+    <string name="framerate_position_right">Sağ üst</string>
     <string name="performance_speed">Hız</string>
     <string name="performance_app">Uygulama</string>
     <string name="performance_device">Cihaz</string>

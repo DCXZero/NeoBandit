@@ -48,6 +48,7 @@
     <string name="pref_key_periodic_autosave_minutes" translatable="false">periodic_autosave_minutes</string>
     <string name="pref_key_show_framerate" translatable="false">show_framerate</string>
     <string name="pref_key_show_framerate_detailed" translatable="false">show_framerate_detailed</string>
+    <string name="pref_key_framerate_right" translatable="false">framerate_right</string>
     <string name="pref_key_half_frame_rate" translatable="false">half_frame_rate</string>
     <string name="pref_key_artwork_type_system_prefix" translatable="false">artwork_type_system_</string>
     <string name="pref_key_shader_filter_system_prefix" translatable="false">shader_filter_system_</string>

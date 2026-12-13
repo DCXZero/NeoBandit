@@ -478,6 +478,9 @@
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Detaliat</string>
     <string name="framerate_detailed_note">Unele dispozitive nu permit citirea tuturor valorilor.</string>
+    <string name="framerate_position">Poziție</string>
+    <string name="framerate_position_left">Stânga sus</string>
+    <string name="framerate_position_right">Dreapta sus</string>
     <string name="performance_speed">Viteză</string>
     <string name="performance_app">Aplicație</string>
     <string name="performance_device">Dispozitiv</string>

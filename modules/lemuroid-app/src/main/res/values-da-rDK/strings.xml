@@ -489,6 +489,9 @@
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Detaljeret</string>
     <string name="framerate_detailed_note">Nogle enheder tillader ikke, at alle værdier aflæses.</string>
+    <string name="framerate_position">Placering</string>
+    <string name="framerate_position_left">Øverst til venstre</string>
+    <string name="framerate_position_right">Øverst til højre</string>
     <string name="performance_speed">Hastighed</string>
     <string name="performance_app">App</string>
     <string name="performance_device">Enhed</string>

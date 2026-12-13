@@ -485,6 +485,9 @@
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">詳細</string>
     <string name="framerate_detailed_note">部分裝置不允許讀取所有數值。</string>
+    <string name="framerate_position">位置</string>
+    <string name="framerate_position_left">左上角</string>
+    <string name="framerate_position_right">右上角</string>
     <string name="performance_speed">速度</string>
     <string name="performance_app">應用程式</string>
     <string name="performance_device">裝置</string>

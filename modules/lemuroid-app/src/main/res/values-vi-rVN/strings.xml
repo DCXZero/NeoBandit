@@ -486,6 +486,9 @@
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Chi tiết</string>
     <string name="framerate_detailed_note">Một số thiết bị không cho phép đọc mọi giá trị.</string>
+    <string name="framerate_position">Vị trí</string>
+    <string name="framerate_position_left">Trên cùng bên trái</string>
+    <string name="framerate_position_right">Trên cùng bên phải</string>
     <string name="performance_speed">Tốc độ</string>
     <string name="performance_app">Ứng dụng</string>
     <string name="performance_device">Thiết bị</string>

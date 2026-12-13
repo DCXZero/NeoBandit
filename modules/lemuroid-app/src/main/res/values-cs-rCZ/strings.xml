@@ -490,6 +490,9 @@
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Podrobně</string>
     <string name="framerate_detailed_note">Některá zařízení nedovolují přečíst všechny hodnoty.</string>
+    <string name="framerate_position">Umístění</string>
+    <string name="framerate_position_left">Vlevo nahoře</string>
+    <string name="framerate_position_right">Vpravo nahoře</string>
     <string name="performance_speed">Rychlost</string>
     <string name="performance_app">Aplikace</string>
     <string name="performance_device">Zařízení</string>

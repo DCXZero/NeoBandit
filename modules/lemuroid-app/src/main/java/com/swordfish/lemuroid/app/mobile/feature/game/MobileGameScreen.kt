@@ -301,8 +301,13 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
         }
 
         val framerateCounterMode = remember { viewModel.framerateCounterMode() }.collectAsState()
+        val framerateRight = viewModel.framerateCounterRight.collectAsState()
         if (framerateCounterMode.value != SettingsManager.FRAMERATE_OFF) {
-            FramerateCounter(viewModel, detailed = framerateCounterMode.value == SettingsManager.FRAMERATE_DETAILED)
+            FramerateCounter(
+                viewModel,
+                detailed = framerateCounterMode.value == SettingsManager.FRAMERATE_DETAILED,
+                right = framerateRight.value,
+            )
         }
 
         val isLoading =
@@ -480,115 +485,6 @@ private fun MenuEditTouchControlRow(
             Text(text = label, style = MaterialTheme.typography.labelLarge)
             slider()
         }
-    }
-}
-
-/**
- * Lemuroid-S: small overlay with the new pictures put on screen per second (lower in 30 fps mode and
- * fast-forward) and the game's speed in percent (frames the core runs per second against its normal
- * framerate). Detailed adds CPU, GPU, RAM, temperatures and throttling from [PerformanceStats]; values
- * the device doesn't let apps read show a greyed NA. Updated once a second. Settings > Display > Show FPS.
- */
-@Composable
-internal fun FramerateCounter(
-    viewModel: BaseGameScreenViewModel,
-    detailed: Boolean = false,
-) {
-    var fps by remember { mutableStateOf<Pair<Int, Int>?>(null) }
-    var stats by remember { mutableStateOf<PerformanceStats.Sample?>(null) }
-    val context = LocalContext.current
-    val format = stringResource(com.swordfish.lemuroid.R.string.framerate_overlay)
-
-    LaunchedEffect(detailed) {
-        val performanceStats = if (detailed) withContext(Dispatchers.IO) { PerformanceStats(context) } else null
-        var previous = viewModel.getFrameCounters()
-        var previousTime = SystemClock.elapsedRealtime()
-        performanceStats?.let { withContext(Dispatchers.IO) { it.sample() } }
-        while (true) {
-            delay(1000)
-            val current = viewModel.getFrameCounters()
-            val now = SystemClock.elapsedRealtime()
-            val seconds = (now - previousTime).coerceAtLeast(1) / 1000f
-            if (current != null && previous != null) {
-                val gameFps = (current[0] - previous[0]) / seconds
-                val normalFps = current.getOrNull(2)?.let { it / 1000f } ?: 0f
-                val speedPercent = if (normalFps > 0f) (gameFps / normalFps * 100).roundToInt() else 0
-                val screenFps = (current[1] - previous[1]) / seconds
-                fps = screenFps.roundToInt() to speedPercent
-            }
-            stats = performanceStats?.let { withContext(Dispatchers.IO) { it.sample() } }
-            previous = current
-            previousTime = now
-        }
-    }
-
-    val (screenFps, speedPercent) = fps ?: return
-    val text =
-        if (!detailed) {
-            AnnotatedString(String.format(format, screenFps, speedPercent))
-        } else {
-            detailedOverlayText(screenFps, speedPercent, stats)
-        }
-    Box(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.displayCutout).padding(8.dp)) {
-        Text(
-            text = text,
-            color = androidx.compose.ui.graphics.Color.White,
-            style = MaterialTheme.typography.labelSmall,
-            modifier =
-                Modifier
-                    .background(
-                        androidx.compose.ui.graphics.Color.Black
-                            .copy(alpha = 0.6f),
-                    ).padding(horizontal = 6.dp, vertical = 2.dp),
-        )
-    }
-}
-
-/** Lemuroid-S: the detailed overlay's lines; a value that can't be read is a greyed NA. */
-@Composable
-private fun detailedOverlayText(
-    screenFps: Int,
-    speedPercent: Int,
-    stats: PerformanceStats.Sample?,
-): AnnotatedString {
-    val na = stringResource(com.swordfish.lemuroid.R.string.performance_na)
-    val speed = stringResource(com.swordfish.lemuroid.R.string.performance_speed)
-    val app = stringResource(com.swordfish.lemuroid.R.string.performance_app)
-    val device = stringResource(com.swordfish.lemuroid.R.string.performance_device)
-    val throttling = stringResource(com.swordfish.lemuroid.R.string.performance_throttling)
-    val yes = stringResource(com.swordfish.lemuroid.R.string.performance_yes)
-    val no = stringResource(com.swordfish.lemuroid.R.string.performance_no)
-    val greyed =
-        SpanStyle(
-            color =
-                androidx.compose.ui.graphics.Color.White
-                    .copy(alpha = 0.45f),
-        )
-
-    fun percent(value: Float?) = value?.let { "${it.roundToInt()}%" }
-
-    fun temperature(value: Float?) = value?.let { "${it.roundToInt()}°C" }
-
-    return buildAnnotatedString {
-        fun value(text: String?) {
-            if (text != null) append(text) else withStyle(greyed) { append(na) }
-        }
-        append("FPS $screenFps · $speed $speedPercent%\n")
-        append("CPU ")
-        value(percent(stats?.appCpu))
-        append(" · ")
-        value(temperature(stats?.cpuTemp))
-        append("\nGPU ")
-        // "~": estimated from the GPU's clock speed (the device has no load file apps can read).
-        value(percent(stats?.gpuUsage)?.let { if (stats?.gpuUsageEstimated == true) "~$it" else it })
-        append(" · ")
-        value(temperature(stats?.gpuTemp))
-        append("\nRAM $app ")
-        value(percent(stats?.appRam))
-        append(" · $device ")
-        value(percent(stats?.deviceRam))
-        append("\n$throttling ")
-        value(stats?.throttling?.let { if (it) yes else no })
     }
 }
 

@@ -489,6 +489,9 @@
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Λεπτομερές</string>
     <string name="framerate_detailed_note">Ορισμένες συσκευές δεν επιτρέπουν την ανάγνωση όλων των τιμών.</string>
+    <string name="framerate_position">Θέση</string>
+    <string name="framerate_position_left">Πάνω αριστερά</string>
+    <string name="framerate_position_right">Πάνω δεξιά</string>
     <string name="performance_speed">Ταχύτητα</string>
     <string name="performance_app">Εφαρμογή</string>
     <string name="performance_device">Συσκευή</string>

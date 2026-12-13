@@ -490,6 +490,9 @@
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Детально</string>
     <string name="framerate_detailed_note">Деякі пристрої не дозволяють прочитати всі значення.</string>
+    <string name="framerate_position">Розташування</string>
+    <string name="framerate_position_left">Ліворуч угорі</string>
+    <string name="framerate_position_right">Праворуч угорі</string>
     <string name="performance_speed">Швидкість</string>
     <string name="performance_app">Застосунок</string>
     <string name="performance_device">Пристрій</string>

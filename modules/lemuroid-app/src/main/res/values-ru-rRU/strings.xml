@@ -491,6 +491,9 @@
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Подробно</string>
     <string name="framerate_detailed_note">Некоторые устройства не позволяют прочитать все значения.</string>
+    <string name="framerate_position">Положение</string>
+    <string name="framerate_position_left">Слева вверху</string>
+    <string name="framerate_position_right">Справа вверху</string>
     <string name="performance_speed">Скорость</string>
     <string name="performance_app">Приложение</string>
     <string name="performance_device">Устройство</string>

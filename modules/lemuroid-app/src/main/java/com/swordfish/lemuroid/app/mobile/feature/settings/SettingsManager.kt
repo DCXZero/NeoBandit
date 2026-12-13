@@ -121,6 +121,9 @@ class SettingsManager(
             else -> FRAMERATE_FPS
         }
 
+    /** Lemuroid-S: the FPS overlay in the top right corner instead of the top left. */
+    suspend fun framerateRight() = booleanPreference(R.string.pref_key_framerate_right, false)
+
     /** Lemuroid-S: 30 fps mode, to save battery. */
     suspend fun halfFrameRate() = booleanPreference(R.string.pref_key_half_frame_rate, false)
 
@@ -259,6 +262,22 @@ class SettingsManager(
                 .edit()
                 .putBoolean(context.getString(R.string.pref_key_show_framerate), mode != FRAMERATE_OFF)
                 .putBoolean(context.getString(R.string.pref_key_show_framerate_detailed), mode == FRAMERATE_DETAILED)
+                .apply()
+        }
+
+        fun framerateRight(context: Context): Boolean =
+            SharedPreferencesHelper
+                .getSharedPreferences(context)
+                .getBoolean(context.getString(R.string.pref_key_framerate_right), false)
+
+        fun setFramerateRight(
+            context: Context,
+            right: Boolean,
+        ) {
+            SharedPreferencesHelper
+                .getSharedPreferences(context)
+                .edit()
+                .putBoolean(context.getString(R.string.pref_key_framerate_right), right)
                 .apply()
         }
 

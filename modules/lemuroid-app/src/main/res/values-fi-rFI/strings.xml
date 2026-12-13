@@ -485,6 +485,9 @@
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Tarkka</string>
     <string name="framerate_detailed_note">Kaikki laitteet eivät salli kaikkien arvojen lukemista.</string>
+    <string name="framerate_position">Sijainti</string>
+    <string name="framerate_position_left">Ylhäällä vasemmalla</string>
+    <string name="framerate_position_right">Ylhäällä oikealla</string>
     <string name="performance_speed">Nopeus</string>
     <string name="performance_app">Sovellus</string>
     <string name="performance_device">Laite</string>

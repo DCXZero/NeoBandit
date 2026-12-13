@@ -482,6 +482,9 @@
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">מפורט</string>
     <string name="framerate_detailed_note">חלק מהמכשירים לא מאפשרים לקרוא את כל הערכים.</string>
+    <string name="framerate_position">מיקום</string>
+    <string name="framerate_position_left">למעלה משמאל</string>
+    <string name="framerate_position_right">למעלה מימין</string>
     <string name="performance_speed">מהירות</string>
     <string name="performance_app">אפליקציה</string>
     <string name="performance_device">מכשיר</string>

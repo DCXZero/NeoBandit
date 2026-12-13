@@ -491,6 +491,9 @@
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">詳細</string>
     <string name="framerate_detailed_note">一部のデバイスではすべての値を読み取れません。</string>
+    <string name="framerate_position">位置</string>
+    <string name="framerate_position_left">左上</string>
+    <string name="framerate_position_right">右上</string>
     <string name="performance_speed">速度</string>
     <string name="performance_app">アプリ</string>
     <string name="performance_device">端末</string>

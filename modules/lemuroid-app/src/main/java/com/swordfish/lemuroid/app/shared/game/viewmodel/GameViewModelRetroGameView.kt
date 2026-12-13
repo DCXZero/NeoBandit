@@ -10,6 +10,7 @@ import androidx.lifecycle.LifecycleOwner
 import com.swordfish.lemuroid.BuildConfig
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
+import com.swordfish.lemuroid.app.shared.cheats.FbneoCheats
 import com.swordfish.lemuroid.app.shared.coreoptions.CoreOptionsCache
 import com.swordfish.lemuroid.app.shared.coreoptions.DSUsername
 import com.swordfish.lemuroid.app.shared.game.AutomaticControllerDetector
@@ -242,6 +243,11 @@ class GameViewModelRetroGameView(
         buttonRemaps =
             withContext(Dispatchers.IO) { ButtonRemaps.load(applicationContext, game, systemCoreConfig.coreID) }
         buttonRemapsFlow.value = buttonRemaps
+
+        // Lemuroid-S: FBNeo reads the game's cheat file as the game loads, so it's fetched first.
+        if (FbneoCheats.supports(systemCoreConfig.coreID)) {
+            withContext(Dispatchers.IO) { FbneoCheats.downloadIfMissing(applicationContext, game) }
+        }
 
         val loadingStatesFlow =
             gameLoader.load(

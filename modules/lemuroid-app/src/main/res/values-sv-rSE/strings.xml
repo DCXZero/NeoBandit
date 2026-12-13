@@ -489,6 +489,9 @@
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Detaljerad</string>
     <string name="framerate_detailed_note">Vissa enheter tillåter inte att alla värden läses.</string>
+    <string name="framerate_position">Placering</string>
+    <string name="framerate_position_left">Uppe till vänster</string>
+    <string name="framerate_position_right">Uppe till höger</string>
     <string name="performance_speed">Hastighet</string>
     <string name="performance_app">App</string>
     <string name="performance_device">Enhet</string>

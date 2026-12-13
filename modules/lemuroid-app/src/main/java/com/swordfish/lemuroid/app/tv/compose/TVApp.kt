@@ -67,6 +67,7 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.PictureInPicture
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.RestartAlt
@@ -1438,6 +1439,8 @@ private class TVChoice(
     val onSelect: (Int) -> Unit,
     /** Lemuroid-S: a note above the options. */
     val note: String? = null,
+    /** Lemuroid-S: rows above the options, under the note (e.g. a second setting). */
+    val extra: (@Composable () -> Unit)? = null,
 )
 
 /**
@@ -1576,6 +1579,7 @@ private fun SettingsScreen(
                 Icons.Filled.Timer,
                 { choice = it },
                 note = stringResource(R.string.framerate_detailed_note),
+                extra = { FrameratePositionRow() },
             ) {
                 mode = it
                 SettingsManager.setFramerateMode(context, it)
@@ -1740,11 +1744,12 @@ private fun ChoiceRow(
     onChoice: (TVChoice) -> Unit,
     leading: (@Composable (Int) -> Unit)? = null,
     note: String? = null,
+    extra: (@Composable () -> Unit)? = null,
     onSelect: (Int) -> Unit,
 ) {
     TVListRow(
         title,
-        { onChoice(TVChoice(title, options, selected, leading, onSelect, note)) },
+        { onChoice(TVChoice(title, options, selected, leading, onSelect, note, extra)) },
         supporting = options.getOrNull(selected),
         icon = icon,
     )
@@ -1877,6 +1882,7 @@ private fun ChoiceDialog(
                     choice.note?.let {
                         M3Text(it, modifier = Modifier.padding(bottom = 8.dp))
                     }
+                    choice.extra?.invoke()
                     choice.options.forEachIndexed { index, name ->
                         val isSelected = index == choice.selected
                         TVListRow(
@@ -1905,6 +1911,22 @@ private fun ChoiceDialog(
 }
 
 private val SETTINGS_WIDTH = 560.dp
+
+/** The FPS overlay's corner, in the Show FPS dialog: OK switches between top left and top right. */
+@Composable
+private fun FrameratePositionRow() {
+    val context = LocalContext.current
+    var right by remember { mutableStateOf(SettingsManager.framerateRight(context)) }
+    TVListRow(
+        stringResource(R.string.framerate_position),
+        {
+            right = !right
+            SettingsManager.setFramerateRight(context, right)
+        },
+        supporting = stringResource(if (right) R.string.framerate_position_right else R.string.framerate_position_left),
+        icon = Icons.Filled.PictureInPicture,
+    )
+}
 
 @Composable
 private fun GameOptionsDialog(

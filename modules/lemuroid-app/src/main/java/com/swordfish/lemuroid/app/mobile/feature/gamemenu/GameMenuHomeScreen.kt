@@ -21,8 +21,13 @@ import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -49,6 +54,8 @@ import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberIsTV
 import com.swordfish.lemuroid.app.shared.GameMenuContract
 import com.swordfish.lemuroid.app.shared.cheats.CheatStore
+import com.swordfish.lemuroid.app.shared.cheats.FbneoCheatSession
+import com.swordfish.lemuroid.app.shared.cheats.FbneoCheats
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsList
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsSwitch
@@ -223,7 +230,10 @@ fun GameMenuHomeScreen(
         if (!isTV) TouchControlsItems(gameMenuRequest, onResult, onSetting)
 
         // Lemuroid-S: the last group: cheats (for cores that apply them), then the core's settings.
-        val showCheats = CheatStore.supports(gameMenuRequest.coreConfig.coreID)
+        val coreID = gameMenuRequest.coreConfig.coreID
+        val showCheats =
+            CheatStore.supports(coreID) ||
+                (FbneoCheats.supports(coreID) && FbneoCheatSession.options().isNotEmpty())
         val showCoreSettings =
             gameMenuRequest.advancedCoreOptions.isNotEmpty() || gameMenuRequest.coreOptions.isNotEmpty()
         if (showCheats || showCoreSettings) MenuGroupDivider()
@@ -514,12 +524,58 @@ private fun FramerateModeItem(onSetting: KFunction1<Intent.() -> Unit, Unit>) {
             )
         },
         state = rememberMemoryIntSettingState(remember { SettingsManager.framerateMode(context) }),
-        dialogHeader = { Text(text = stringResource(R.string.framerate_detailed_note)) },
+        dialogHeader = {
+            FramerateDialogHeader {
+                onSetting { putExtra(GameMenuContract.RESULT_SHOW_FRAMERATE_CHANGED, true) }
+            }
+        },
         onItemSelected = { index, _ ->
             SettingsManager.setFramerateMode(context, index)
             onSetting { putExtra(GameMenuContract.RESULT_SHOW_FRAMERATE_CHANGED, true) }
         },
     )
+}
+
+/**
+ * Lemuroid-S: the top of the Show FPS choices: the note on values devices hide, and the overlay's
+ * corner (top left or top right), changed right there.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun FramerateDialogHeader(onPositionChanged: () -> Unit = {}) {
+    val context = LocalContext.current
+    var right by remember { mutableStateOf(SettingsManager.framerateRight(context)) }
+    Column {
+        Text(text = stringResource(R.string.framerate_detailed_note))
+        Text(
+            text = stringResource(R.string.framerate_position),
+            style = MaterialTheme.typography.labelLarge,
+            modifier = Modifier.padding(top = 12.dp, bottom = 6.dp),
+        )
+        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+            listOf(false, true).forEachIndexed { index, isRight ->
+                SegmentedButton(
+                    selected = right == isRight,
+                    onClick = {
+                        if (right != isRight) {
+                            right = isRight
+                            SettingsManager.setFramerateRight(context, isRight)
+                            onPositionChanged()
+                        }
+                    },
+                    shape = SegmentedButtonDefaults.itemShape(index = index, count = 2),
+                ) {
+                    Text(
+                        text =
+                            stringResource(
+                                if (isRight) R.string.framerate_position_right else R.string.framerate_position_left,
+                            ),
+                        maxLines = 1,
+                    )
+                }
+            }
+        }
+    }
 }
 
 /** Lemuroid-S: Off, FPS, Detailed, in the order of SettingsManager.FRAMERATE_*. */

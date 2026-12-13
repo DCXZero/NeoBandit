@@ -21,6 +21,8 @@ import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
 import com.swordfish.lemuroid.app.shared.GameMenuContract
 import com.swordfish.lemuroid.app.shared.ImmersiveActivity
 import com.swordfish.lemuroid.app.shared.cheats.CheatSession
+import com.swordfish.lemuroid.app.shared.cheats.FbneoCheatSession
+import com.swordfish.lemuroid.app.shared.cheats.FbneoCheats
 import com.swordfish.lemuroid.app.shared.coreoptions.CoreOption
 import com.swordfish.lemuroid.app.shared.coreoptions.LemuroidCoreOption
 import com.swordfish.lemuroid.app.shared.game.viewmodel.GameViewModelSideEffects
@@ -237,6 +239,11 @@ abstract class BaseGameActivity : ImmersiveActivity() {
         }
 
         val coreOptions = getCoreOptions()
+
+        // Lemuroid-S: FBNeo's cheats are core options; the menu's Cheats page shows them.
+        if (FbneoCheats.supports(systemCoreConfig.coreID)) {
+            FbneoCheatSession.load(baseGameScreenViewModel.retroGameView.retroGameView?.getVariables() ?: emptyArray())
+        }
 
         val options =
             systemCoreConfig.exposedSettings
@@ -473,7 +480,14 @@ abstract class BaseGameActivity : ImmersiveActivity() {
                 baseGameScreenViewModel.refreshFastForwardButton()
             }
             if (data?.getBooleanExtra(GameMenuContract.RESULT_CHEATS_CHANGED, false) == true) {
-                baseGameScreenViewModel.applyCheats()
+                if (FbneoCheats.supports(systemCoreConfig.coreID)) {
+                    val changes = FbneoCheatSession.takeChanges()
+                    if (changes.isNotEmpty()) {
+                        baseGameScreenViewModel.retroGameView.retroGameView?.updateVariables(*changes.toTypedArray())
+                    }
+                } else {
+                    baseGameScreenViewModel.applyCheats()
+                }
             }
             if (data?.getBooleanExtra(GameMenuContract.RESULT_SHOW_FRAMERATE_CHANGED, false) == true) {
                 baseGameScreenViewModel.refreshFramerateCounter()

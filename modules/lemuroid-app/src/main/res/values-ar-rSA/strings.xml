@@ -492,6 +492,9 @@
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">مفصّل</string>
     <string name="framerate_detailed_note">بعض الأجهزة لا تسمح بقراءة جميع القيم.</string>
+    <string name="framerate_position">الموضع</string>
+    <string name="framerate_position_left">أعلى اليسار</string>
+    <string name="framerate_position_right">أعلى اليمين</string>
     <string name="performance_speed">السرعة</string>
     <string name="performance_app">التطبيق</string>
     <string name="performance_device">الجهاز</string>
