@@ -1,6 +1,7 @@
 package com.swordfish.lemuroid.app.shared.cheats
 
 import android.content.Context
+import com.swordfish.lemuroid.app.shared.library.FbneoRomsets
 import com.swordfish.lemuroid.common.kotlin.writeBytesAtomic
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.library.GameSystem
@@ -172,9 +173,9 @@ object FbneoCheats {
             return own
         }
         if (own is Fetch.Failed || parent == null) return own
-        val parents = source(parent)
-        if (parents is Fetch.Found) save(folder, parent, parents.bytes, source, depth = 0)
-        return parents
+        val parentFile = source(parent)
+        if (parentFile is Fetch.Found) save(folder, parent, parentFile.bytes, source, depth = 0)
+        return parentFile
     }
 
     private fun hasFile(
@@ -183,32 +184,10 @@ object FbneoCheats {
         parent: String?,
     ) = File(folder, "$romset.ini").exists() || (parent != null && File(folder, "$parent.ini").exists())
 
-    @Volatile
-    private var parents: Map<String, String>? = null
-
-    /** The parent of an FBNeo clone (assets/fbneo-parents.txt, from libretro's FBNeo DAT), or null. */
     private fun parentOf(
         context: Context,
         romset: String,
-    ): String? {
-        val map =
-            parents ?: runCatching {
-                context.assets
-                    .open(PARENTS_ASSET)
-                    .bufferedReader()
-                    .useLines { lines ->
-                        lines
-                            .mapNotNull { line ->
-                                val parts = line.split(' ')
-                                if (parts.size == 2) parts[0] to parts[1] else null
-                            }.toMap()
-                    }
-            }.getOrElse {
-                Timber.w(it, "Could not read FBNeo parents")
-                emptyMap()
-            }.also { parents = it }
-        return map[romset]?.takeIf { isValidName(it) }
-    }
+    ): String? = FbneoRomsets.parentOf(context, romset)?.takeIf { isValidName(it) }
 
     private fun downloadArchive(file: File): Boolean =
         try {
@@ -410,7 +389,6 @@ object FbneoCheats {
     private val NAME_PREFIX = Regex("^\\[Cheat]\\[[^]]*]\\s*")
     private const val ARCHIVE_URL = "https://github.com/finalburnneo/FBNeo-cheats/archive/refs/heads/master.zip"
     private const val ARCHIVE_NAME = "fbneo-cheats.zip"
-    private const val PARENTS_ASSET = "fbneo-parents.txt"
     private const val ARCHIVE_MAX_AGE_MILLIS = 30L * 24 * 60 * 60 * 1000
     private const val MIN_ARCHIVE_FILES = 1000
     private const val KEEP_ARCHIVE_MIN_FREE_BYTES = 2L * 1024 * 1024 * 1024
