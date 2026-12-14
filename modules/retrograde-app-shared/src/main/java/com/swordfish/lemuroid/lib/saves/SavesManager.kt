@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.lib.saves
 
+import com.swordfish.lemuroid.common.kotlin.readBytesAtomic
 import com.swordfish.lemuroid.common.kotlin.runCatchingWithRetry
 import com.swordfish.lemuroid.common.kotlin.writeBytesAtomic
 import com.swordfish.lemuroid.lib.library.SystemCoreConfig
@@ -34,7 +35,9 @@ class SavesManager(
                         savesMigrator?.loadPreviousSaveForGame(game, directoriesManager)
                     }
                 }
-            result.getOrNull()
+            // Lemuroid-S: a save that couldn't be read must stop the game from loading: starting with
+            // no save would later overwrite the real one.
+            result.getOrThrow()
         }
 
     suspend fun setSaveRAM(
@@ -89,17 +92,23 @@ class SavesManager(
         val savName = fileName.removeSuffix(".srm") + ".sav"
         val fallbackFile = getFallbackFile(fileName)
 
+        // Lemuroid-S: read errors are thrown, not treated as "no save" (see getSaveRAM).
         val fromFolder =
-            ExternalSavesStorage.safely("read save") {
-                val folder = externalSavesStorage.savesFolder(game) ?: return@safely null
-                moveFallbackToFolder(fallbackFile, folder)
-                listOfNotNull(folder, externalSavesStorage.importedSavesFolder())
-                    .firstNotNullOfOrNull { it.find(fileName, readData) ?: it.find(savName, readData) }
+            try {
+                externalSavesStorage.savesFolder(game)?.let { folder ->
+                    moveFallbackToFolder(fallbackFile, folder)
+                    listOfNotNull(folder, externalSavesStorage.importedSavesFolder())
+                        .firstNotNullOfOrNull { it.find(fileName, readData) ?: it.find(savName, readData) }
+                }
+            } catch (e: Exception) {
+                com.swordfish.lemuroid.lib.storage.DocumentFolder
+                    .clearKnownFolders()
+                throw e
             }
         if (fromFolder != null) return fromFolder
 
         if (!fallbackFile.exists() || fallbackFile.length() == 0L) return null
-        val data = if (readData) fallbackFile.readBytes() else ByteArray(0)
+        val data = if (readData) fallbackFile.readBytesAtomic() else ByteArray(0)
         return ExternalSavesStorage.ExternalFile(data, fallbackFile.lastModified())
     }
 
@@ -123,7 +132,10 @@ class SavesManager(
             // The copy in app storage exists because a write to the folder failed, so it wins unless
             // the folder's copy is clearly newer.
             if (folderTime == null || folderTime <= file.lastModified() + SYNC_TOLERANCE_MS) {
-                folder.write(file.name, file.readBytes())
+                // Lemuroid-S: the app copy may come from a session played while the folder couldn't be
+                // reached: keep the folder's copy as "<name>.backupN" rather than losing it.
+                if (folderTime != null) folder.backup(file.name)
+                folder.write(file.name, file.readBytesAtomic())
             }
         }
         file.delete()

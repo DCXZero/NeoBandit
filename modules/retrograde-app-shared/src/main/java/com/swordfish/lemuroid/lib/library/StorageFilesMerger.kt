@@ -24,29 +24,17 @@ object StorageFilesMerger {
         return allFiles.map { GroupedStorageFiles(it.key, it.value) }
     }
 
+    /**
+     * Lemuroid-S: a playlist is merged only when every disc it lists is there; otherwise only the
+     * .m3u is dropped and its discs stay as games of their own (they used to disappear with it).
+     */
     private fun removeInvalidM3UPlaylists(
         allFiles: MutableMap<BaseStorageFile, List<BaseStorageFile>>,
         storageProvider: StorageProvider,
     ) {
-        val toBeRemoved = mutableListOf<BaseStorageFile>()
-
         allFiles.keys
-            .asSequence()
-            .filter { it.extension == "m3u" }
-            .forEach { m3uFile ->
-                val m3uFiles: List<String> =
-                    runCatching {
-                        storageProvider.getInputStream(m3uFile.uri)?.readLines()
-                    }.getOrNull() ?: listOf()
-
-                val filesNames = allFiles[m3uFile]?.map { it.name } ?: listOf()
-
-                if (!filesNames.containsAll(m3uFiles)) {
-                    toBeRemoved.add(m3uFile)
-                }
-            }
-
-        toBeRemoved.forEach { allFiles.remove(it) }
+            .filter { it.extension == "m3u" && allFiles[it].isNullOrEmpty() }
+            .forEach { allFiles.remove(it) }
     }
 
     private fun mergeM3UPlaylists(
@@ -56,15 +44,11 @@ object StorageFilesMerger {
         val toBeRemoved = mutableListOf<BaseStorageFile>()
 
         allFiles.keys
-            .asSequence()
             .filter { it.extension == "m3u" }
             .forEach { m3uFile ->
-                val m3uFiles =
-                    runCatching {
-                        storageProvider.getInputStream(m3uFile.uri)?.readLines()
-                    }.getOrNull() ?: listOf()
-
-                val dataFiles = allFiles.filter { it.key.name in m3uFiles }
+                val entries = readM3UEntries(storageProvider, m3uFile)
+                val dataFiles = allFiles.filter { it.key.name in entries }
+                if (entries.isEmpty() || dataFiles.keys.map { it.name }.toSet() != entries.toSet()) return@forEach
 
                 allFiles[m3uFile] = allFiles[m3uFile]!! +
                     dataFiles.flatMap {
@@ -75,6 +59,24 @@ object StorageFilesMerger {
 
         toBeRemoved.forEach { allFiles.remove(it) }
     }
+
+    /** File names listed by an .m3u, without comments ("#EXTM3U"), blank lines, folders or "|label". */
+    private fun readM3UEntries(
+        storageProvider: StorageProvider,
+        m3uFile: BaseStorageFile,
+    ): List<String> =
+        runCatching { storageProvider.getInputStream(m3uFile.uri)?.readLines() }
+            .getOrNull()
+            .orEmpty()
+            .map { it.trim().removePrefix("\uFEFF") }
+            .filter { it.isNotEmpty() && !it.startsWith("#") }
+            .map {
+                it
+                    .substringBefore("|")
+                    .trim()
+                    .substringAfterLast('/')
+                    .substringAfterLast('\\')
+            }.filter { it.isNotEmpty() }
 
     private fun removeInvalidBinCuePairs(
         allFiles: MutableMap<BaseStorageFile, List<BaseStorageFile>>,

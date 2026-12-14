@@ -78,11 +78,15 @@ class LocalStorageProvider(
 
             while (directories.isNotEmpty()) {
                 val directory = directories.removeAt(0)
+                // Lemuroid-S: an unreadable folder (unmounted storage, folder removed) must stop the
+                // scan rather than look empty, or the library would be emptied.
+                val listed =
+                    directory.listFiles()
+                        ?: throw java.io.IOException("Could not list ${directory.path}")
                 val groups =
-                    directory
-                        .listFiles()
-                        ?.filterNot { it.name.startsWith(".") }
-                        ?.groupBy { it.isDirectory } ?: mapOf()
+                    listed
+                        .filterNot { it.name.startsWith(".") }
+                        .groupBy { it.isDirectory }
 
                 val newDirectories = groups[true] ?: listOf()
                 val newFiles = groups[false] ?: listOf()

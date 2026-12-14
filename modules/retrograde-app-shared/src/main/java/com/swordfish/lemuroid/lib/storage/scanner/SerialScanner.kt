@@ -151,7 +151,7 @@ object SerialScanner {
         Timber.d("Extracting disk info for $fileName")
         inputStream.buffered(READ_BUFFER_SIZE).use {
             return when (FileUtils.extractExtension(fileName)) {
-                "pbp" -> extractInfoForPBP(it)
+                "pbp" -> runCatching { extractInfoForPBP(it) }.getOrDefault(DiskInfo(null, null))
                 "iso", "bin" -> standardExtractInfo(it)
                 "3ds" -> extractInfoFor3DS(it)
                 else -> DiskInfo(null, null)
@@ -166,7 +166,9 @@ object SerialScanner {
         val detectedSystem =
             MAGIC_NUMBERS
                 .firstOrNull {
-                    header.copyOfRange(it.offset, it.offset + it.numbers.size).contentEquals(it.numbers)
+                    // Lemuroid-S: small .bin files (Atari ROMs, BIOS files) are shorter than these offsets.
+                    header.size >= it.offset + it.numbers.size &&
+                        header.copyOfRange(it.offset, it.offset + it.numbers.size).contentEquals(it.numbers)
                 }?.systemID
 
         Timber.d("SystemID detected via magic numbers: $detectedSystem")
@@ -316,7 +318,7 @@ object SerialScanner {
                 byteQueries
                     .asSequence()
                     .map { serial.indexOf(it) }
-                    .filter { it >= 0 }
+                    .filter { it >= 0 && it + resultSize <= serial.size }
                     .map { serial to it }
             }.map { (bytes, index) ->
                 val serialBytes = bytes.copyOfRange(index, index + resultSize)
@@ -343,7 +345,7 @@ object SerialScanner {
     ): ByteArray {
         val readBytes = inputStream.read(byteArray)
         return if (readBytes < byteArray.size) {
-            byteArray.copyOf(readBytes)
+            byteArray.copyOf(readBytes.coerceAtLeast(0))
         } else {
             byteArray
         }

@@ -62,24 +62,27 @@ object NativeLibraries {
      * Library entries ("lib/<abi>/<name>") stored uncompressed in [apk], for the first processor type
      * of this device the APK has libraries for.
      */
-    private fun entries(apk: String): List<String> =
-        cache.getOrPut(apk) {
-            runCatching {
-                ZipFile(apk).use { zip ->
-                    val libraries =
-                        zip
-                            .entries()
-                            .asSequence()
-                            .filter {
-                                it.name.startsWith("lib/") && it.name.endsWith(".so") &&
-                                    it.method == ZipEntry.STORED
-                            }.map { it.name }
-                            .toList()
-                    val abi = Build.SUPPORTED_ABIS.firstOrNull { abi -> libraries.any { it.startsWith("lib/$abi/") } }
-                    libraries.filter { abi != null && it.startsWith("lib/$abi/") }
-                }
-            }.getOrDefault(emptyList())
-        }
+    private fun entries(apk: String): List<String> {
+        cache[apk]?.let { return it }
+        // Lemuroid-S: only a successful read is remembered; a failed one (e.g. a split being installed)
+        // is tried again next time instead of hiding that APK's cores until the app restarts.
+        return runCatching {
+            ZipFile(apk).use { zip ->
+                val libraries =
+                    zip
+                        .entries()
+                        .asSequence()
+                        .filter {
+                            it.name.startsWith("lib/") && it.name.endsWith(".so") &&
+                                it.method == ZipEntry.STORED
+                        }.map { it.name }
+                        .toList()
+                val abi = Build.SUPPORTED_ABIS.firstOrNull { abi -> libraries.any { it.startsWith("lib/$abi/") } }
+                libraries.filter { abi != null && it.startsWith("lib/$abi/") }
+            }
+        }.onSuccess { cache[apk] = it }
+            .getOrDefault(emptyList())
+    }
 
     /** The base APK and its splits, read fresh so Play modules installed meanwhile are included. */
     private fun apks(context: Context): List<String> {

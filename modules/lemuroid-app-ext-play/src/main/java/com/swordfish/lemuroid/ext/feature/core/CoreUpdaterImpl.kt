@@ -5,11 +5,12 @@ import android.util.Log
 import com.google.android.play.core.ktx.hasTerminalStatus
 import com.google.android.play.core.ktx.requestCancelInstall
 import com.google.android.play.core.ktx.requestInstall
-import com.google.android.play.core.ktx.requestProgressFlow
+import com.google.android.play.core.ktx.requestSessionState
 import com.google.android.play.core.ktx.requestSessionStates
 import com.google.android.play.core.ktx.sessionId
 import com.google.android.play.core.splitinstall.SplitInstallManager
 import com.google.android.play.core.splitinstall.SplitInstallManagerFactory
+import com.google.android.play.core.splitinstall.model.SplitInstallSessionStatus
 import com.swordfish.lemuroid.common.coroutines.retry
 import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.lib.core.CoresRelease
@@ -17,14 +18,14 @@ import com.swordfish.lemuroid.lib.core.NativeLibraries
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.flow.takeWhile
+import kotlinx.coroutines.withTimeoutOrNull
 import retrofit2.Retrofit
 import java.io.File
 import kotlin.time.Duration.Companion.seconds
@@ -83,11 +84,11 @@ class CoreUpdaterImpl(
     ): Int? {
         val installSession = requestCoresInstall(installManager, coreIDs)
 
+        // Lemuroid-S: a failed install is reported (it used to look like a success).
         if (installSession != null) {
-            try {
-                waitForCompletion(installSession, installManager)
-            } catch (e: Throwable) {
-                log("Error while waiting for core install: ${e.message}")
+            val status = waitForCompletion(installSession, installManager)
+            if (status != SplitInstallSessionStatus.INSTALLED) {
+                throw java.io.IOException("Core install ended with status $status")
             }
         }
 
@@ -100,19 +101,24 @@ class CoreUpdaterImpl(
 
     private fun computePlayModuleName(it: CoreID) = "lemuroid_core_${it.coreName}"
 
+    /**
+     * Lemuroid-S: the session's state is polled rather than only listened to: a session that ended
+     * before the listener was registered (an instant install or failure) waited forever.
+     */
     private suspend fun waitForCompletion(
         sessionId: Int,
         installManager: SplitInstallManager,
-    ) {
-        installManager
-            .requestProgressFlow()
-            .filter { it.sessionId() == sessionId }
-            .onEach { log("Session status for id $sessionId updated to $it") }
-            .takeWhile { !it.hasTerminalStatus }
-            .catch { log("Error while waitingForCompletion $it") }
-            .onCompletion { log("Terminating waitingForCompletion for session: $sessionId") }
-            .collect()
-    }
+    ): Int? =
+        withTimeoutOrNull(INSTALL_TIMEOUT) {
+            while (true) {
+                val state = runCatching { installManager.requestSessionState(sessionId) }.getOrNull()
+                log("Session status for id $sessionId updated to $state")
+                if (state != null && state.hasTerminalStatus) return@withTimeoutOrNull state.status()
+                delay(INSTALL_POLL_INTERVAL)
+            }
+            @Suppress("UNREACHABLE_CODE")
+            null
+        }
 
     private suspend fun requestCoresInstall(
         installManager: SplitInstallManager,
@@ -134,7 +140,7 @@ class CoreUpdaterImpl(
                 installManager.requestInstall(modulesToInstall)
             }
 
-        return result.getOrNull()
+        return result.getOrThrow()
     }
 
     private suspend fun installAssets(
@@ -198,6 +204,8 @@ class CoreUpdaterImpl(
         private const val TAG_LOG = "CoreUpdaterImpl"
         private const val VERBOSE = true
         private const val RETRY_ATTEMPTS = 5
+        private val INSTALL_TIMEOUT = kotlin.time.Duration.parse("30m")
+        private val INSTALL_POLL_INTERVAL = 1.seconds
         private val RETRY_DELAY = 2.seconds
     }
 }

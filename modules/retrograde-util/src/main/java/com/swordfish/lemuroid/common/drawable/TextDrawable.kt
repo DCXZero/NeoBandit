@@ -38,7 +38,7 @@ class TextDrawable(
         canvas.drawText(text, xPos, yPos, mPaint)
     }
 
-    override fun getOpacity(): Int = mPaint.alpha
+    override fun getOpacity(): Int = android.graphics.PixelFormat.TRANSLUCENT
 
     override fun getIntrinsicWidth(): Int = -1
 

@@ -64,8 +64,8 @@ private fun InputStream.uncompressedInputStream(): InputStream {
     val pb = PushbackInputStream(this, 2)
     val signature = ByteArray(2)
     val len = pb.read(signature)
-    pb.unread(signature, 0, len)
-    return if (signature[0] == 0x1f.toByte() && signature[1] == 0x8b.toByte()) {
+    if (len > 0) pb.unread(signature, 0, len)
+    return if (len == 2 && signature[0] == 0x1f.toByte() && signature[1] == 0x8b.toByte()) {
         GZIPInputStream(pb, GZIP_INPUT_STREAM_BUFFER_SIZE)
     } else {
         pb
@@ -91,13 +91,18 @@ fun File.writeBytesAtomic(data: ByteArray) {
     val atomicFile = AtomicFile(this)
     val outputStream = atomicFile.startWrite()
     try {
-        outputStream.use { it.write(data) }
+        // Lemuroid-S: finishWrite syncs the data to disk and closes the stream; closing it first
+        // made that sync fail silently.
+        outputStream.write(data)
         atomicFile.finishWrite(outputStream)
     } catch (e: Throwable) {
         atomicFile.failWrite(outputStream)
         throw e
     }
 }
+
+/** Lemuroid-S: reads a file written with [writeBytesAtomic], recovering an interrupted write's backup. */
+fun File.readBytesAtomic(): ByteArray = AtomicFile(this).readFully()
 
 /** Read text from file using AtomicFile. */
 fun File.readTextAtomic(): String {
@@ -110,7 +115,9 @@ fun File.writeTextAtomic(text: String) {
     val atomicFile = AtomicFile(this)
     val outputStream = atomicFile.startWrite()
     try {
-        outputStream.writer().use { it.write(text) }
+        val writer = outputStream.writer()
+        writer.write(text)
+        writer.flush()
         atomicFile.finishWrite(outputStream)
     } catch (e: Throwable) {
         atomicFile.failWrite(outputStream)
@@ -123,11 +130,10 @@ fun File.writeBytesCompressedAtomic(array: ByteArray) {
     val atomicFile = AtomicFile(this)
     val outputStream = atomicFile.startWrite()
     try {
-        ByteArrayInputStream(array).use { input ->
-            GZIPOutputStream(outputStream).use { usedOutput ->
-                input.copyTo(usedOutput)
-            }
-        }
+        val gzip = GZIPOutputStream(outputStream)
+        ByteArrayInputStream(array).use { input -> input.copyTo(gzip) }
+        gzip.finish()
+        gzip.flush()
         atomicFile.finishWrite(outputStream)
     } catch (e: Throwable) {
         atomicFile.failWrite(outputStream)

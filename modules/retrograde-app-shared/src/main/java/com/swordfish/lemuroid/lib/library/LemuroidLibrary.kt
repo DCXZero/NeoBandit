@@ -70,6 +70,7 @@ class LemuroidLibrary(
         // folder or file that failed to read would otherwise look like BIOS the user deleted.
         val biosFolderRead: Boolean
         try {
+            runCatching { retrogradedb.dataFileDao().deleteDuplicates() }
             biosFolderRead = indexBiosFolder(startedAtMs)
             indexProviders(startedAtMs)
         } catch (e: Throwable) {
@@ -235,6 +236,14 @@ class LemuroidLibrary(
                 coverFrontUrl = metadata.thumbnail,
                 score = metadata.score,
             )
+        retrogradedb.gameDao().updateSystemMetadata(
+            updatedGame.id,
+            updatedGame.systemId,
+            updatedGame.title,
+            updatedGame.developer,
+            updatedGame.coverFrontUrl,
+            updatedGame.score,
+        )
         return entry.copy(game = updatedGame)
     }
 
@@ -268,29 +277,28 @@ class LemuroidLibrary(
         entries: List<ScanEntry.GameFile>,
         startedAtMs: Long,
     ) {
-        val updatedGames =
-            entries
-                .map { it.game.copy(lastIndexedAt = startedAtMs) }
-
-        updatedGames
-            .forEach { Timber.d("Updating game: $it") }
-
-        retrogradedb.gameDao().update(updatedGames)
+        // Lemuroid-S: only lastIndexedAt is written; writing whole rows read at the start of the batch
+        // undid favorites, names and play time saved while the scan ran.
+        entries
+            .map { it.game.id }
+            .chunked(SQL_VARIABLES_CHUNK)
+            .forEach { retrogradedb.gameDao().updateLastIndexedAt(it, startedAtMs) }
     }
 
     private fun updateDataFiles(
         entries: List<ScanEntry.GameFile>,
         startedAtMs: Long,
     ) {
-        val dataFiles =
+        // Lemuroid-S: known data files are updated in place; inserting them again on every scan left
+        // copies behind whenever a scan stopped before its clean-up.
+        val dao = retrogradedb.dataFileDao()
+        val newDataFiles =
             entries.flatMap { (storageFile, game) ->
-                storageFile.dataFiles.map { convertIntoDataFile(game.id, it, startedAtMs) }
+                storageFile.dataFiles
+                    .map { convertIntoDataFile(game.id, it, startedAtMs) }
+                    .filter { dao.touch(it.gameId, it.fileUri, it.fileName, it.path, startedAtMs) == 0 }
             }
-
-        dataFiles
-            .forEach { Timber.d("Updating data file: $it") }
-
-        retrogradedb.dataFileDao().insert(dataFiles)
+        dao.insert(newDataFiles)
     }
 
     private fun convertIntoDataFile(
@@ -353,13 +361,14 @@ class LemuroidLibrary(
         files: List<BaseStorageFile>,
         startedAtMs: Long,
     ) {
+        // Lemuroid-S: streams are closed, and one unreadable file no longer stops the scan.
         files.forEach { baseStorageFile ->
-            val storageFile = safeStorageFile(provider, baseStorageFile)
-            val inputStream = storageFile?.uri?.let { provider.getInputStream(it) }
-
-            if (storageFile != null && inputStream != null) {
-                biosManager.tryAddBiosAfter(storageFile, inputStream, startedAtMs)
-            }
+            runCatching {
+                val storageFile = safeStorageFile(provider, baseStorageFile) ?: return@runCatching
+                provider.getInputStream(storageFile.uri)?.use { inputStream ->
+                    biosManager.tryAddBiosAfter(storageFile, inputStream, startedAtMs)
+                }
+            }.onFailure { Timber.w(it, "Could not check ${baseStorageFile.name}") }
         }
     }
 
@@ -374,6 +383,11 @@ class LemuroidLibrary(
                 .asFlow()
                 .mapNotNull { safeStorageFile(provider, it) }
                 .mapNotNull { storageFile ->
+                    // Lemuroid-S: a known BIOS (by CRC) dropped among the games stays a BIOS: matched
+                    // by its folder or extension first, it became a bogus game and was never imported.
+                    if (groupedStorageFile.dataFiles.isEmpty() && biosManager.isKnownBios(storageFile)) {
+                        return@mapNotNull null
+                    }
                     val metadata = metadataProvider.retrieveMetadata(storageFile)
                     convertGameMetadataToGame(groupedStorageFile, storageFile, metadata, startedAtMs)
                 }.firstOrNull()
@@ -490,6 +504,7 @@ class LemuroidLibrary(
 
         // We batch database updates to avoid unnecessary UI updates.
         const val MAX_BUFFER_SIZE = 200
+        private const val SQL_VARIABLES_CHUNK = 500
         const val MAX_TIME = 5000
 
         private const val MAX_BIOS_DEPTH = 2

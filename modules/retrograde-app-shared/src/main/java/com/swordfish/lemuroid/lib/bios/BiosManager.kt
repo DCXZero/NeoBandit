@@ -104,6 +104,9 @@ class BiosManager(
 
     private fun findByCRC(storageFile: StorageFile): Bios? = crcLookup[storageFile.crc]
 
+    /** Lemuroid-S: whether [storageFile] is a BIOS Lemuroid-S knows, by CRC. */
+    fun isKnownBios(storageFile: StorageFile): Boolean = findByCRC(storageFile) != null
+
     private fun findByName(storageFile: StorageFile): Bios? = nameLookup[storageFile.name]
 
     private fun normalizeTimestamp(timestamp: Long) = (timestamp / 1000) * 1000

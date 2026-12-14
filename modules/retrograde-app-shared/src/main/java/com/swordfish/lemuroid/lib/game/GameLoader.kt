@@ -95,10 +95,17 @@ class GameLoader(
                         lemuroidLibrary.getGameFiles(game, dataFiles)
                     }.getOrElse { throw it }
 
+                // Lemuroid-S: the game's files are open from here: close them if loading stops.
+                fun closeGameFiles() =
+                    (gameFiles as? RomFiles.Virtual)?.files?.forEach { runCatching { it.fd.close() } }
+
                 val saveRAMData =
                     runCatching {
                         savesManager.getSaveRAM(game, systemCoreConfig)
-                    }.getOrElse { throw GameLoaderException(GameLoaderError.Saves) }
+                    }.getOrElse {
+                        closeGameFiles()
+                        throw GameLoaderException(GameLoaderError.Saves)
+                    }
 
                 val quickSaveData =
                     runCatching {
@@ -113,7 +120,10 @@ class GameLoader(
                         } else {
                             null
                         }
-                    }.getOrElse { throw GameLoaderException(GameLoaderError.Saves) }
+                    }.getOrElse {
+                        closeGameFiles()
+                        throw GameLoaderException(GameLoaderError.Saves)
+                    }
 
                 val coreVariables =
                     coreVariablesManager

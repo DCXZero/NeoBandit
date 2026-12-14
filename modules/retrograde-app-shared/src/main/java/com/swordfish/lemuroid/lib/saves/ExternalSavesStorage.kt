@@ -166,7 +166,7 @@ class ExternalSavesStorage(
             override fun read(fileName: String): ExternalFile? {
                 val children = children()
                 val child = children[fileName] ?: children[fileName + DocumentFolder.TEMP_SUFFIX] ?: return null
-                val data = folder.read(child) ?: return null
+                val data = folder.read(child) ?: throw java.io.IOException("Could not read $fileName")
                 return ExternalFile(data, child.lastModified)
             }
 
@@ -206,6 +206,16 @@ class ExternalSavesStorage(
     companion object {
         /** Ending of the backups kept when imported saves replace existing ones (".backup1", ".backup2"...). */
         const val BACKUP_SUFFIX = ".backup"
+
+        /** Lemuroid-S: like [safely] but rethrows, for reads where an error must not look like "no file". */
+        inline fun <T> orThrow(block: () -> T): T =
+            try {
+                block()
+            } catch (e: Exception) {
+                com.swordfish.lemuroid.lib.storage.DocumentFolder
+                    .clearKnownFolders()
+                throw e
+            }
 
         /** Logs and swallows errors (callers fall back to app storage). */
         inline fun <T> safely(

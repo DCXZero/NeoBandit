@@ -20,23 +20,30 @@ class DirectoriesManager(
             mkdirs()
         }
 
+    /**
+     * Lemuroid-S: app storage on shared storage. When it's unavailable, getExternalFilesDir returns
+     * null and File(null, "saves") became the relative path "saves": fail instead.
+     */
+    private fun externalFilesDir(): File =
+        appContext.getExternalFilesDir(null) ?: throw java.io.IOException("App storage is unavailable")
+
     fun getSystemDirectory(): File =
         File(appContext.filesDir, "system").apply {
             mkdirs()
         }
 
     fun getStatesDirectory(): File =
-        File(appContext.getExternalFilesDir(null), "states").apply {
+        File(externalFilesDir(), "states").apply {
             mkdirs()
         }
 
     fun getStatesPreviewDirectory(): File =
-        File(appContext.getExternalFilesDir(null), "state-previews").apply {
+        File(externalFilesDir(), "state-previews").apply {
             mkdirs()
         }
 
     fun getSavesDirectory(): File =
-        File(appContext.getExternalFilesDir(null), "saves").apply {
+        File(externalFilesDir(), "saves").apply {
             mkdirs()
         }
 

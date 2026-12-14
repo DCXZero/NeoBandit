@@ -114,18 +114,24 @@ class GameSearchDao(
         }
     }
 
-    fun search(query: String): PagingSource<Int, Game> =
-        internalDao.rawSearch(
+    fun search(query: String): PagingSource<Int, Game> {
+        // Lemuroid-S: the typed text isn't passed as FTS syntax (quotes, brackets or a trailing AND
+        // made the query fail). Each word is matched as a prefix, so "zel" finds Zelda; lowercase
+        // words are never read as AND/OR/NOT.
+        val tokens = query.split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotEmpty() }
+        val match = tokens.joinToString(" ") { it.lowercase() + "*" }
+        return internalDao.rawSearch(
             SimpleSQLiteQuery(
                 """
                 SELECT games.*
                     FROM fts_games
                     JOIN games ON games.id = fts_games.docid
-                    WHERE fts_games MATCH ?
+                    WHERE ${if (tokens.isEmpty()) "0" else "fts_games MATCH ?"}
                 """,
-                arrayOf(query),
+                if (tokens.isEmpty()) emptyArray() else arrayOf(match),
             ),
         )
+    }
 
     @Dao
     interface Internal {

@@ -172,7 +172,9 @@ class MainFolder(
                                 ) { it + 1 }.map { "${child.name}.backup$it" }.first { it !in existing }
                             if (!to.rename(current, backupName)) return@runCatching false
                         }
-                        to.write(child.name, data, null)
+                        // Lemuroid-S: if the rename fell back to a copy, the old file is still there and
+                        // is overwritten in place (creating it again gave "name (1)").
+                        to.write(child.name, data, if (current != null) to.children()[child.name] else null)
                         true
                     }
                 }.getOrDefault(false)

@@ -107,7 +107,12 @@ class StorageAccessFrameworkProvider(
                 DocumentsContract.Document.COLUMN_SIZE,
                 DocumentsContract.Document.COLUMN_MIME_TYPE,
             )
-        context.contentResolver.query(childrenUri, projection, null, null, null)?.use {
+        // Lemuroid-S: a missing cursor means the folder can't be read (storage removed, folder gone),
+        // not that it's empty: failing here keeps the library from being emptied.
+        val cursor =
+            context.contentResolver.query(childrenUri, projection, null, null, null)
+                ?: throw java.io.IOException("Could not list $childrenUri")
+        cursor.use {
             while (it.moveToNext()) {
                 val documentId = it.getString(0)
                 val documentName = it.getString(1)
@@ -188,7 +193,7 @@ class StorageAccessFrameworkProvider(
         )
 
     private companion object {
-        val SKIPPED_FOLDERS = setOf("covers", "saves", "states")
+        val SKIPPED_FOLDERS = setOf("covers", "saves", "states", "cheats")
     }
 
     override fun getInputStream(uri: Uri): InputStream? = context.contentResolver.openInputStream(uri)

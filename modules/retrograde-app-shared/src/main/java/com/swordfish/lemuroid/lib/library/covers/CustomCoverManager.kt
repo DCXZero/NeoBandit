@@ -23,7 +23,10 @@ class CustomCoverManager(
 ) {
     /** Returns (and creates if necessary) the directory for custom covers. */
     fun getCoversDirectory(): File =
-        File(appContext.getExternalFilesDir(null), "custom-covers").apply {
+        File(
+            appContext.getExternalFilesDir(null) ?: throw java.io.IOException("App storage is unavailable"),
+            "custom-covers",
+        ).apply {
             mkdirs()
         }
 

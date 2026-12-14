@@ -22,9 +22,34 @@ class ActivateGoogleDriveActivity : ComponentActivity() {
             onAuthorizeResult(result.data)
         }
 
+    // Lemuroid-S: what this screen is doing, kept across recreation (e.g. rotating while Google
+    // answers): the request started by the previous instance can't reach this one.
+    private var action: String? = null
+    private var awaitingResult = false
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(STATE_ACTION, action)
+        outState.putBoolean(STATE_AWAITING, awaitingResult)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (savedInstanceState != null) return
+        if (savedInstanceState != null) {
+            action = savedInstanceState.getString(STATE_ACTION)
+            awaitingResult = savedInstanceState.getBoolean(STATE_AWAITING)
+            when {
+                awaitingResult -> Unit
+
+                // The account picker's result comes to this instance.
+                action == ACTION_CONNECT -> connect()
+
+                action == ACTION_DISCONNECT -> disconnect()
+
+                else -> finish()
+            }
+            return
+        }
 
         val apiAvailability = GoogleApiAvailability.getInstance()
         val errorCode = apiAvailability.isGooglePlayServicesAvailable(this)
@@ -45,6 +70,7 @@ class ActivateGoogleDriveActivity : ComponentActivity() {
     }
 
     private fun connect() {
+        action = ACTION_CONNECT
         DriveAuth
             .authorize(this, email = null)
             .addOnSuccessListener { result ->
@@ -53,6 +79,7 @@ class ActivateGoogleDriveActivity : ComponentActivity() {
                     // The user picks an account and allows access.
                     runCatching {
                         authorizeLauncher.launch(IntentSenderRequest.Builder(pendingIntent.intentSender).build())
+                        awaitingResult = true
                     }.onFailure { onFailed(it) }
                 } else {
                     onConnected(result)
@@ -61,6 +88,7 @@ class ActivateGoogleDriveActivity : ComponentActivity() {
     }
 
     private fun onAuthorizeResult(data: Intent?) {
+        awaitingResult = false
         runCatching { Identity.getAuthorizationClient(this).getAuthorizationResultFromIntent(data) }
             .onSuccess { onConnected(it) }
             .onFailure { onFailed(it) }
@@ -100,10 +128,18 @@ class ActivateGoogleDriveActivity : ComponentActivity() {
     }
 
     private fun disconnect() {
+        action = ACTION_DISCONNECT
         DriveAuth.disconnect(this).addOnCompleteListener {
             if (!it.isSuccessful) Timber.e(it.exception, "Could not revoke Google Drive access")
             Toast.makeText(this, R.string.gdrive_sign_out_success, Toast.LENGTH_SHORT).show()
             finish()
         }
+    }
+
+    private companion object {
+        const val STATE_ACTION = "action"
+        const val STATE_AWAITING = "awaiting"
+        const val ACTION_CONNECT = "connect"
+        const val ACTION_DISCONNECT = "disconnect"
     }
 }

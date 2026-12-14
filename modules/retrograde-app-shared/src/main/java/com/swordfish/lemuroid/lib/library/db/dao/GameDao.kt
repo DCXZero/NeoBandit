@@ -149,6 +149,26 @@ interface GameDao {
 
     @Update
     fun update(games: List<Game>)
+
+    /** Lemuroid-S: scans only touch lastIndexedAt, so a favorite or play time saved meanwhile isn't undone. */
+    @Query("UPDATE games SET lastIndexedAt = :lastIndexedAt WHERE id IN (:ids)")
+    fun updateLastIndexedAt(
+        ids: List<Int>,
+        lastIndexedAt: Long,
+    )
+
+    @Query(
+        "UPDATE games SET systemId = :systemId, title = :title, developer = :developer, " +
+            "coverFrontUrl = :coverFrontUrl, score = :score WHERE id = :id",
+    )
+    fun updateSystemMetadata(
+        id: Int,
+        systemId: String,
+        title: String,
+        developer: String?,
+        coverFrontUrl: String?,
+        score: Int?,
+    )
 }
 
 data class SystemCount(

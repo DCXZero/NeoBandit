@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.lib.saves
 
+import com.swordfish.lemuroid.common.kotlin.readBytesAtomic
 import com.swordfish.lemuroid.common.kotlin.readBytesUncompressedAtomic
 import com.swordfish.lemuroid.common.kotlin.readTextAtomic
 import com.swordfish.lemuroid.common.kotlin.runCatchingWithRetry
@@ -149,28 +150,29 @@ class StatesManager(
         val folder = openFolder(game, coreName)
         val fromFolder =
             folder?.let {
-                ExternalSavesStorage.safely("read state") {
-                    val state = it.read(fileName)?.data?.takeIf { data -> data.isNotEmpty() } ?: return@safely null
-                    val raw = RetroArchStates.decode(state) ?: return@safely null
+                ExternalSavesStorage.orThrow {
+                    val state = it.read(fileName)?.data?.takeIf { data -> data.isNotEmpty() } ?: return@orThrow null
+                    val raw = RetroArchStates.decode(state) ?: return@orThrow null
                     // A state from RetroArch has no metadata file: assume it fits the current core.
                     val metadata =
                         it.read(metadataName(fileName))?.data?.let { data -> decodeMetadata(data) }
                             ?: SaveState.Metadata(0, statesVersion(game, coreName), coreName)
                     // States are kept per system: one made by another core (e.g. after switching the
                     // system's core) can't be loaded by this one, and some cores crash trying.
-                    if (metadata.coreName != null && metadata.coreName != coreName) return@safely null
+                    if (metadata.coreName != null && metadata.coreName != coreName) return@orThrow null
                     SaveState(raw, metadata)
                 }
             }
         if (fromFolder != null) return fromFolder
 
+        // Lemuroid-S: an unreadable state is an error, not "no state" (the autosave would be replaced).
         return runCatchingWithRetry(FILE_ACCESS_RETRIES) {
             val stateFile = getFallbackStateFile(fileName, coreName)
             if (!stateFile.exists()) return@runCatchingWithRetry null
             val metadataFile = getFallbackStateFile(metadataName(fileName), coreName)
             val metadata = if (metadataFile.exists()) metadataFile.readTextAtomic().toByteArray() else null
             SaveState(stateFile.readBytesUncompressedAtomic(), decodeMetadata(metadata))
-        }.getOrNull()
+        }.getOrThrow()
     }
 
     private suspend fun setSaveState(
@@ -252,10 +254,10 @@ class StatesManager(
             if (file.length() > 0 &&
                 (folderTime == null || folderTime <= file.lastModified() + SavesManager.SYNC_TOLERANCE_MS)
             ) {
-                val raw = RetroArchStates.decode(file.readBytes())
+                val raw = RetroArchStates.decode(file.readBytesAtomic())
                 if (raw != null) {
                     val metadata =
-                        metadataFile.takeIf { it.exists() }?.readBytes()?.let { decodeMetadata(it) }
+                        metadataFile.takeIf { it.exists() }?.readBytesAtomic()?.let { decodeMetadata(it) }
                             ?: SaveState.Metadata(0, statesVersion(game, coreName), coreName)
                     writeToFolder(folder, name, raw, metadata)
                 }

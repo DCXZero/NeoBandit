@@ -317,8 +317,10 @@ class SaveSyncManagerImpl(
     ): Map<String, com.google.api.services.drive.model.File> =
         remoteFiles
             .filter { it.appProperties?.get(GDRIVE_PROPERTY_LOCAL_PATH) != null }
-            .map { it.appProperties?.get(GDRIVE_PROPERTY_LOCAL_PATH)!! to it }
-            .toMap()
+            .groupBy { it.appProperties?.get(GDRIVE_PROPERTY_LOCAL_PATH)!! }
+            // Lemuroid-S: two devices (or a retried upload) can leave two copies of one save: the
+            // newest is used, not whichever Drive listed last.
+            .mapValues { (_, files) -> files.maxBy { it.modifiedTime?.value ?: 0L } }
 
     private fun md5(data: ByteArray): String =
         MessageDigest.getInstance("MD5").digest(data).joinToString("") {
@@ -450,13 +452,22 @@ class SaveSyncManagerImpl(
                 depth: Int,
                 result: MutableMap<String, Entry>,
             ) {
-                for (child in folder.children().values) {
+                val children = folder.children()
+                for (child in children.values) {
+                    // Lemuroid-S: a write interrupted before its last step leaves only "<name>.tmp",
+                    // which holds the newest data: it stands for "<name>".
+                    val name =
+                        child.name
+                            .takeIf { it.endsWith(DocumentFolder.TEMP_SUFFIX) }
+                            ?.removeSuffix(DocumentFolder.TEMP_SUFFIX)
+                            ?.takeIf { it !in children }
+                            ?: child.name
                     if (child.isDirectory) {
                         if (depth >= MAX_DEPTH) continue
                         val subFolder = folder.subFolder(child.name, create = false) ?: continue
                         collect(subFolder, "$prefix${child.name}/", depth + 1, result)
-                    } else if (child.size > 0 && !child.name.endsWith(DocumentFolder.TEMP_SUFFIX)) {
-                        val path = prefix + child.name
+                    } else if (child.size > 0 && !name.endsWith(DocumentFolder.TEMP_SUFFIX)) {
+                        val path = prefix + name
                         result[path] =
                             // A file that can't be read is skipped this time (never sent as empty).
                             Entry(path, child.lastModified, child.size) {
