@@ -179,6 +179,37 @@ private fun ControlsSettings(navController: NavController) {
             title = { Text(text = stringResource(id = R.string.settings_title_enable_rumble)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_enable_rumble)) },
         )
+        // TVs have no touch controls.
+        if (!rememberIsTV()) {
+            LemuroidSettingsList(
+                state =
+                    indexPreferenceState(
+                        R.string.pref_key_haptic_feedback_mode,
+                        "press",
+                        stringListResource(R.array.pref_key_haptic_feedback_mode_values),
+                    ),
+                title = {
+                    Text(text = stringResource(id = R.string.settings_title_enable_touch_feedback))
+                },
+                items = stringListResource(R.array.pref_key_haptic_feedback_mode_display_names),
+            )
+            LemuroidSettingsSlider(
+                state =
+                    intPreferenceState(
+                        key = stringResource(id = R.string.pref_key_tilt_sensitivity_index),
+                        default = 6,
+                    ),
+                steps = 9,
+                valueRange = 0f..10f,
+                enabled = true,
+                title = { Text(text = stringResource(R.string.settings_title_tilt_sensitivity)) },
+            )
+            LemuroidSettingsMenuLink(
+                title = { Text(text = stringResource(id = R.string.touch_buttons_title)) },
+                subtitle = { Text(text = stringResource(id = R.string.touch_buttons_description)) },
+                onClick = { navController.navigateToRoute(MainRoute.SETTINGS_TOUCH_BUTTONS) },
+            )
+        }
         val speedNames = stringListResource(R.array.pref_key_fast_forward_speed_display_names)
         val speed =
             indexPreferenceState(
@@ -199,36 +230,6 @@ private fun ControlsSettings(navController: NavController) {
                 Text(text = "${speedNames.getOrElse(speed.value) { "" }} · ${audioNames.getOrElse(audio.value) { "" }}")
             },
             onClick = { navController.navigateToRoute(MainRoute.SETTINGS_FAST_FORWARD) },
-        )
-        // TVs have no touch controls.
-        if (rememberIsTV()) return@LemuroidCardSettingsGroup
-        LemuroidSettingsMenuLink(
-            title = { Text(text = stringResource(id = R.string.touch_buttons_title)) },
-            subtitle = { Text(text = stringResource(id = R.string.touch_buttons_description)) },
-            onClick = { navController.navigateToRoute(MainRoute.SETTINGS_TOUCH_BUTTONS) },
-        )
-        LemuroidSettingsList(
-            state =
-                indexPreferenceState(
-                    R.string.pref_key_haptic_feedback_mode,
-                    "press",
-                    stringListResource(R.array.pref_key_haptic_feedback_mode_values),
-                ),
-            title = {
-                Text(text = stringResource(id = R.string.settings_title_enable_touch_feedback))
-            },
-            items = stringListResource(R.array.pref_key_haptic_feedback_mode_display_names),
-        )
-        LemuroidSettingsSlider(
-            state =
-                intPreferenceState(
-                    key = stringResource(id = R.string.pref_key_tilt_sensitivity_index),
-                    default = 6,
-                ),
-            steps = 9,
-            valueRange = 0f..10f,
-            enabled = true,
-            title = { Text(text = stringResource(R.string.settings_title_tilt_sensitivity)) },
         )
     }
 }
