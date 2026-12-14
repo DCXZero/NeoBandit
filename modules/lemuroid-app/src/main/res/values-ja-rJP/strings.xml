@@ -502,8 +502,8 @@
     <string name="performance_yes">はい</string>
     <string name="performance_no">いいえ</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">FF・ターボボタン</string>
-    <string name="touch_buttons_description">早送りボタンとターボボタン（全システム共通またはシステムごと）</string>
+    <string name="touch_buttons_title">早送り・ターボのタッチボタン</string>
+    <string name="touch_buttons_description">ゲーム中の表示・非表示（全システム共通またはシステムごと）</string>
     <string name="touch_buttons_all_systems">すべてのシステム</string>
     <string name="touch_buttons_per_system">システムごと</string>
     <string name="settings_category_appearance">外観</string>

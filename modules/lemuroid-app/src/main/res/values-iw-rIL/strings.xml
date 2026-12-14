@@ -493,8 +493,8 @@
     <string name="performance_yes">כן</string>
     <string name="performance_no">לא</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">כפתורי FF וטורבו</string>
-    <string name="touch_buttons_description">כפתורי הרצה מהירה וטורבו, לכל המערכות או לכל אחת</string>
+    <string name="touch_buttons_title">כפתורי מגע להרצה מהירה וטורבו</string>
+    <string name="touch_buttons_description">הצגה או הסתרה במשחק, לכל המערכות או לכל אחת</string>
     <string name="touch_buttons_all_systems">כל המערכות</string>
     <string name="touch_buttons_per_system">לפי מערכת</string>
     <string name="settings_category_appearance">מראה</string>

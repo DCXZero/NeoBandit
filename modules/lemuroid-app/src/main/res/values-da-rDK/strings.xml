@@ -500,8 +500,8 @@
     <string name="performance_yes">Ja</string>
     <string name="performance_no">Nej</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">FF- og turboknapper</string>
-    <string name="touch_buttons_description">Spol frem- og turboknapper for alle systemer eller hvert enkelt</string>
+    <string name="touch_buttons_title">Spol frem- og turbo-touchknapper</string>
+    <string name="touch_buttons_description">Vis eller skjul dem i spillet, for alle systemer eller hvert enkelt</string>
     <string name="touch_buttons_all_systems">Alle systemer</string>
     <string name="touch_buttons_per_system">Pr. system</string>
     <string name="settings_category_appearance">Udseende</string>

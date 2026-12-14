@@ -500,8 +500,8 @@
     <string name="performance_yes">Ja</string>
     <string name="performance_no">Nee</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">FF- en turboknoppen</string>
-    <string name="touch_buttons_description">Snel vooruit- en turboknoppen, voor alle systemen of per systeem</string>
+    <string name="touch_buttons_title">Aanraakknoppen voor snel vooruit en turbo</string>
+    <string name="touch_buttons_description">Tonen of verbergen in het spel, voor alle systemen of per systeem</string>
     <string name="touch_buttons_all_systems">Alle systemen</string>
     <string name="touch_buttons_per_system">Per systeem</string>
     <string name="settings_category_appearance">Weergave</string>

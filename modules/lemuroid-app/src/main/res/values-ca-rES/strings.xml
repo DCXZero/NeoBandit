@@ -482,8 +482,8 @@
     <string name="performance_yes">Sí</string>
     <string name="performance_no">No</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Botons FF i turbo</string>
-    <string name="touch_buttons_description">Botons d\'avançament ràpid i turbo, per a tots els sistemes o per a cadascun</string>
+    <string name="touch_buttons_title">Botons tàctils d\'avançament ràpid i turbo</string>
+    <string name="touch_buttons_description">Mostra\'ls o amaga\'ls en joc, per a tots els sistemes o per a cadascun</string>
     <string name="touch_buttons_all_systems">Tots els sistemes</string>
     <string name="touch_buttons_per_system">Per sistema</string>
     <string name="settings_category_appearance">Aparença</string>

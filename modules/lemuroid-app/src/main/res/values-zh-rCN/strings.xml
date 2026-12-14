@@ -499,8 +499,8 @@
     <string name="performance_yes">是</string>
     <string name="performance_no">否</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">FF 和连发按键</string>
-    <string name="touch_buttons_description">快进和连发按键，可全局设置或按系统设置</string>
+    <string name="touch_buttons_title">快进和连发触屏按键</string>
+    <string name="touch_buttons_description">在游戏中显示或隐藏，可全局设置或按系统设置</string>
     <string name="touch_buttons_all_systems">所有系统</string>
     <string name="touch_buttons_per_system">按系统</string>
     <string name="settings_category_appearance">外观</string>

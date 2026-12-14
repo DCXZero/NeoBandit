@@ -496,8 +496,8 @@
     <string name="performance_yes">Kyllä</string>
     <string name="performance_no">Ei</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">FF- ja turbopainikkeet</string>
-    <string name="touch_buttons_description">Pikakelaus- ja turbopainikkeet kaikille järjestelmille tai kullekin erikseen</string>
+    <string name="touch_buttons_title">Pikakelauksen ja turbon kosketuspainikkeet</string>
+    <string name="touch_buttons_description">Näytä tai piilota pelissä, kaikille järjestelmille tai kullekin erikseen</string>
     <string name="touch_buttons_all_systems">Kaikki järjestelmät</string>
     <string name="touch_buttons_per_system">Järjestelmittäin</string>
     <string name="settings_category_appearance">Ulkoasu</string>

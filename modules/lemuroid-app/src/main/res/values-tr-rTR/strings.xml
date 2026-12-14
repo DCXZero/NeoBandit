@@ -501,8 +501,8 @@ $SYSTEMS.
     <string name="performance_yes">Evet</string>
     <string name="performance_no">Hayır</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">FF ve turbo düğmeleri</string>
-    <string name="touch_buttons_description">Hızlı ileri ve turbo düğmeleri, tüm sistemler veya her biri için</string>
+    <string name="touch_buttons_title">Hızlı ileri ve turbo dokunmatik düğmeleri</string>
+    <string name="touch_buttons_description">Oyunda göster veya gizle, tüm sistemler veya her biri için</string>
     <string name="touch_buttons_all_systems">Tüm sistemler</string>
     <string name="touch_buttons_per_system">Sisteme göre</string>
     <string name="settings_category_appearance">Görünüm</string>

@@ -496,8 +496,8 @@
     <string name="performance_yes">是</string>
     <string name="performance_no">否</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">FF 與連發按鍵</string>
-    <string name="touch_buttons_description">快轉與連發按鍵，可全域設定或依系統設定</string>
+    <string name="touch_buttons_title">快轉與連發觸控按鍵</string>
+    <string name="touch_buttons_description">在遊戲中顯示或隱藏，可全域設定或依系統設定</string>
     <string name="touch_buttons_all_systems">所有系統</string>
     <string name="touch_buttons_per_system">依系統</string>
     <string name="settings_category_appearance">外觀</string>

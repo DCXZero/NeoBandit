@@ -501,8 +501,8 @@
     <string name="performance_yes">Да</string>
     <string name="performance_no">Не</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">FF и турбо дугмад</string>
-    <string name="touch_buttons_description">Дугмад за премотавање и турбо, за све системе или сваки посебно</string>
+    <string name="touch_buttons_title">Дугмад на додир за премотавање и турбо</string>
+    <string name="touch_buttons_description">Прикажи или сакриј у игри, за све системе или сваки посебно</string>
     <string name="touch_buttons_all_systems">Сви системи</string>
     <string name="touch_buttons_per_system">По систему</string>
     <string name="settings_category_appearance">Изглед</string>

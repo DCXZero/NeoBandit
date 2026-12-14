@@ -502,8 +502,8 @@
     <string name="performance_yes">Tak</string>
     <string name="performance_no">Nie</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Przyciski FF i turbo</string>
-    <string name="touch_buttons_description">Przyciski przewijania i turbo dla wszystkich systemów lub każdego osobno</string>
+    <string name="touch_buttons_title">Dotykowe przyciski przewijania i turbo</string>
+    <string name="touch_buttons_description">Pokaż lub ukryj w grze, dla wszystkich systemów lub każdego osobno</string>
     <string name="touch_buttons_all_systems">Wszystkie systemy</string>
     <string name="touch_buttons_per_system">Dla systemu</string>
     <string name="settings_category_appearance">Wygląd</string>

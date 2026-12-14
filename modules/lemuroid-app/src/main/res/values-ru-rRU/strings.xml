@@ -502,8 +502,8 @@
     <string name="performance_yes">Да</string>
     <string name="performance_no">Нет</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Кнопки FF и турбо</string>
-    <string name="touch_buttons_description">Кнопки перемотки и турбо для всех систем или для каждой</string>
+    <string name="touch_buttons_title">Сенсорные кнопки перемотки и турбо</string>
+    <string name="touch_buttons_description">Показывать или скрывать в игре, для всех систем или для каждой</string>
     <string name="touch_buttons_all_systems">Все системы</string>
     <string name="touch_buttons_per_system">По системам</string>
     <string name="settings_category_appearance">Оформление</string>

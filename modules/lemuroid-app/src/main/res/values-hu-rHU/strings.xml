@@ -481,8 +481,8 @@
     <string name="performance_yes">Igen</string>
     <string name="performance_no">Nem</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">FF és turbó gombok</string>
-    <string name="touch_buttons_description">Gyorsítás és turbó gomb minden rendszerhez vagy rendszerenként</string>
+    <string name="touch_buttons_title">Gyorsítás és turbó érintőgombok</string>
+    <string name="touch_buttons_description">Megjelenítés vagy elrejtés játék közben, minden rendszerhez vagy rendszerenként</string>
     <string name="touch_buttons_all_systems">Minden rendszer</string>
     <string name="touch_buttons_per_system">Rendszerenként</string>
     <string name="settings_category_appearance">Megjelenés</string>

@@ -551,8 +551,8 @@
     <string name="performance_yes">Yes</string>
     <string name="performance_no">No</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">FF and Turbo buttons</string>
-    <string name="touch_buttons_description">Fast-forward and turbo buttons, for all systems or each one</string>
+    <string name="touch_buttons_title">Fast-forward and turbo touch buttons</string>
+    <string name="touch_buttons_description">Show or hide them in-game, for all systems or each one</string>
     <string name="touch_buttons_all_systems">All systems</string>
     <string name="touch_buttons_per_system">Per system</string>
     <string name="settings_category_appearance">Appearance</string>

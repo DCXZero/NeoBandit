@@ -503,8 +503,8 @@
     <string name="performance_yes">نعم</string>
     <string name="performance_no">لا</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">زرّا FF والتوربو</string>
-    <string name="touch_buttons_description">زرّا التسريع والتوربو، لكل الأنظمة أو لكل نظام</string>
+    <string name="touch_buttons_title">زرّا اللمس للتسريع والتوربو</string>
+    <string name="touch_buttons_description">إظهارهما أو إخفاؤهما أثناء اللعب، لكل الأنظمة أو لكل نظام</string>
     <string name="touch_buttons_all_systems">كل الأنظمة</string>
     <string name="touch_buttons_per_system">لكل نظام</string>
     <string name="settings_category_appearance">المظهر</string>

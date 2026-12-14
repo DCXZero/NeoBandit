@@ -497,8 +497,8 @@
     <string name="performance_yes">Có</string>
     <string name="performance_no">Không</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Nút FF và turbo</string>
-    <string name="touch_buttons_description">Nút tua nhanh và turbo, cho mọi hệ máy hoặc từng hệ máy</string>
+    <string name="touch_buttons_title">Nút cảm ứng tua nhanh và turbo</string>
+    <string name="touch_buttons_description">Hiện hoặc ẩn trong game, cho mọi hệ máy hoặc từng hệ máy</string>
     <string name="touch_buttons_all_systems">Mọi hệ máy</string>
     <string name="touch_buttons_per_system">Theo hệ máy</string>
     <string name="settings_category_appearance">Giao diện</string>

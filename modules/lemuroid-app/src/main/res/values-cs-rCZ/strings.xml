@@ -501,8 +501,8 @@
     <string name="performance_yes">Ano</string>
     <string name="performance_no">Ne</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Tlačítka FF a turbo</string>
-    <string name="touch_buttons_description">Tlačítka zrychlení a turbo pro všechny systémy nebo pro každý zvlášť</string>
+    <string name="touch_buttons_title">Dotyková tlačítka zrychlení a turbo</string>
+    <string name="touch_buttons_description">Zobrazit nebo skrýt ve hře, pro všechny systémy nebo pro každý zvlášť</string>
     <string name="touch_buttons_all_systems">Všechny systémy</string>
     <string name="touch_buttons_per_system">Podle systému</string>
     <string name="settings_category_appearance">Vzhled</string>

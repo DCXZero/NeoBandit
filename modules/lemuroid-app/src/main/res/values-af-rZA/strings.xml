@@ -481,8 +481,8 @@
     <string name="performance_yes">Ja</string>
     <string name="performance_no">Nee</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">FF- en turbo-knoppies</string>
-    <string name="touch_buttons_description">Snelvorentoe- en turbo-knoppies, vir alle stelsels of elkeen</string>
+    <string name="touch_buttons_title">Snelvorentoe- en turbo-raakknoppies</string>
+    <string name="touch_buttons_description">Wys of versteek hulle in speletjies, vir alle stelsels of elkeen</string>
     <string name="touch_buttons_all_systems">Alle stelsels</string>
     <string name="touch_buttons_per_system">Per stelsel</string>
     <string name="settings_category_appearance">Voorkoms</string>

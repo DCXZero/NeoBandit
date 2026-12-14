@@ -500,8 +500,8 @@
     <string name="performance_yes">Ναι</string>
     <string name="performance_no">Όχι</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Κουμπιά FF και turbo</string>
-    <string name="touch_buttons_description">Κουμπιά γρήγορης κίνησης και turbo, για όλα τα συστήματα ή για καθένα</string>
+    <string name="touch_buttons_title">Κουμπιά αφής γρήγορης κίνησης και turbo</string>
+    <string name="touch_buttons_description">Εμφάνιση ή απόκρυψη στο παιχνίδι, για όλα τα συστήματα ή για καθένα</string>
     <string name="touch_buttons_all_systems">Όλα τα συστήματα</string>
     <string name="touch_buttons_per_system">Ανά σύστημα</string>
     <string name="settings_category_appearance">Εμφάνιση</string>

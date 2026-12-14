@@ -489,8 +489,8 @@
     <string name="performance_yes">Da</string>
     <string name="performance_no">Nu</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Butoane FF și turbo</string>
-    <string name="touch_buttons_description">Butoanele de derulare rapidă și turbo, pentru toate sistemele sau fiecare</string>
+    <string name="touch_buttons_title">Butoane tactile de derulare rapidă și turbo</string>
+    <string name="touch_buttons_description">Afișează sau ascunde-le în joc, pentru toate sistemele sau fiecare</string>
     <string name="touch_buttons_all_systems">Toate sistemele</string>
     <string name="touch_buttons_per_system">Pe sistem</string>
     <string name="settings_category_appearance">Aspect</string>

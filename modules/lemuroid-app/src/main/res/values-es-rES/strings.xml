@@ -501,8 +501,8 @@
     <string name="performance_yes">Sí</string>
     <string name="performance_no">No</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Botones FF y turbo</string>
-    <string name="touch_buttons_description">Botones de avance rápido y turbo, para todos los sistemas o para cada uno</string>
+    <string name="touch_buttons_title">Botones táctiles de avance rápido y turbo</string>
+    <string name="touch_buttons_description">Muéstralos u ocúltalos en el juego, para todos los sistemas o para cada uno</string>
     <string name="touch_buttons_all_systems">Todos los sistemas</string>
     <string name="touch_buttons_per_system">Por sistema</string>
     <string name="settings_category_appearance">Apariencia</string>

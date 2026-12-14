@@ -500,8 +500,8 @@
     <string name="performance_yes">Ja</string>
     <string name="performance_no">Nein</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">FF- und Turbo-Tasten</string>
-    <string name="touch_buttons_description">Vorspul- und Turbo-Taste für alle Systeme oder je System</string>
+    <string name="touch_buttons_title">Touch-Tasten für Vorspulen und Turbo</string>
+    <string name="touch_buttons_description">Im Spiel ein- oder ausblenden, für alle Systeme oder je System</string>
     <string name="touch_buttons_all_systems">Alle Systeme</string>
     <string name="touch_buttons_per_system">Pro System</string>
     <string name="settings_category_appearance">Darstellung</string>

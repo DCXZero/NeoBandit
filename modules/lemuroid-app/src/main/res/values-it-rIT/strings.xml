@@ -501,8 +501,8 @@
     <string name="performance_yes">Sì</string>
     <string name="performance_no">No</string>
     <string name="performance_na">NA</string>
-    <string name="touch_buttons_title">Pulsanti FF e turbo</string>
-    <string name="touch_buttons_description">Pulsanti avanti veloce e turbo, per tutti i sistemi o per ciascuno</string>
+    <string name="touch_buttons_title">Pulsanti touch avanti veloce e turbo</string>
+    <string name="touch_buttons_description">Mostrali o nascondili in gioco, per tutti i sistemi o per ciascuno</string>
     <string name="touch_buttons_all_systems">Tutti i sistemi</string>
     <string name="touch_buttons_per_system">Per sistema</string>
     <string name="settings_category_appearance">Aspetto</string>
