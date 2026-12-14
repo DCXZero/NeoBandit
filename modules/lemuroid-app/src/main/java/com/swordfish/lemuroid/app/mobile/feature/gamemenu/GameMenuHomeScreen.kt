@@ -393,17 +393,6 @@ private fun FastForwardItems(
         },
     )
 
-    if (!isTV) {
-        val systemId = gameMenuRequest.game.systemId
-        // The same per-console choice as Settings > Touch controls > Fast-forward button per system.
-        ButtonShownSwitch(
-            title = R.string.settings_title_fast_forward_button,
-            icon = rememberVectorPainter(Icons.Filled.SmartButton),
-            shown = remember { SettingsManager.fastForwardButtonShown(context, systemId) },
-            key = SettingsManager.fastForwardButtonSystemKey(context, systemId),
-        ) { onSetting { putExtra(GameMenuContract.RESULT_FAST_FORWARD_BUTTON_CHANGED, true) } }
-    }
-
     val speedKey = stringResource(id = R.string.pref_key_fast_forward_speed)
     val speedValues = stringListResource(R.array.pref_key_fast_forward_speed_values)
     LemuroidSettingsList(
@@ -420,6 +409,17 @@ private fun FastForwardItems(
         // Saved by the list; the game picks the new speed up when the menu closes.
         onItemSelected = { _, _ -> },
     )
+
+    if (!isTV) {
+        val systemId = gameMenuRequest.game.systemId
+        // The same per-console choice as Settings > Controls > FF and Turbo buttons.
+        ButtonShownSwitch(
+            title = R.string.settings_title_fast_forward_button,
+            icon = rememberVectorPainter(Icons.Filled.SmartButton),
+            shown = remember { SettingsManager.fastForwardButtonShown(context, systemId) },
+            key = SettingsManager.fastForwardButtonSystemKey(context, systemId),
+        ) { onSetting { putExtra(GameMenuContract.RESULT_FAST_FORWARD_BUTTON_CHANGED, true) } }
+    }
 }
 
 /** Lemuroid-S: the turbo button for this console, editing the touch controls and tilt (phones). */
