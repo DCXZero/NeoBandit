@@ -38,7 +38,7 @@ class NotificationsManager(
 
         val builder =
             NotificationCompat
-                .Builder(applicationContext, RESULTS_CHANNEL_ID)
+                .Builder(applicationContext, DEFAULT_CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_lemuroid_tiny)
                 .setContentTitle(title)
                 .setContentText(applicationContext.getString(R.string.game_running_notification_message))
