@@ -379,8 +379,11 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
             isCoreFolder(documentId) ||
             isMainFolderChild(documentId)
 
-    private fun isMainFolderChild(documentId: String): Boolean =
-        documentId.startsWith(TREE) && documentId.removePrefix(TREE) in mainShownIds()
+    private fun isMainFolderChild(documentId: String): Boolean {
+        if (!documentId.startsWith(TREE)) return false
+        val id = documentId.removePrefix(TREE).trimEnd('/')
+        return mainShownIds().any { it.equals(id, ignoreCase = true) }
+    }
 
     /** Through a temporary name; put back if the second step fails. */
     private fun renameCaseOnly(
@@ -401,6 +404,9 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
         isDirectory: Boolean,
     ): String {
         if (isDirectory || name.substringAfterLast('.', "").isNotEmpty()) return name
+        // Lemuroid-S: binary files (saves without an extension, e.g. 3DS extdata) keep their name;
+        // Android maps this type to "bin" and the core wouldn't find "<name>.bin".
+        if (mimeType == "application/octet-stream") return name
         val extension = MimeTypeMap.getSingleton().getExtensionFromMimeType(mimeType) ?: return name
         return "$name.$extension"
     }
@@ -426,6 +432,12 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
         // No access check here (one query less per file): a folder that can't be reached fails anyway.
         val main = MainFolder(appContext).getRoot()?.uri ?: throw FileNotFoundException(documentId)
         val id = documentId.removePrefix(TREE)
+        // Lemuroid-S: "saves/../ROMS", "saves/." or "saves/" would pass the path check below while the
+        // storage resolves them to another folder.
+        val segments = id.substringAfter(':').split('/')
+        if (id.endsWith("/") || segments.any { it == "." || it == ".." } || segments.drop(1).any { it.isEmpty() }) {
+            throw FileNotFoundException(documentId)
+        }
         if (!isInsideShown(id, DocumentsContract.getDocumentId(main))) throw FileNotFoundException(documentId)
         return DocumentsContract.buildDocumentUriUsingTree(main, id)
     }

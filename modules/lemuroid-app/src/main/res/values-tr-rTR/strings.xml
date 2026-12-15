@@ -509,4 +509,5 @@ $SYSTEMS.
     <string name="settings_category_video_and_sound">Video ve ses</string>
     <string name="settings_category_controls">Kontroller</string>
     <string name="settings_category_more">Daha fazla</string>
+    <string name="cheats_read_failed">Bu oyunun hile dosyası okunamadı. Tekrar deneyin.</string>
 </resources>

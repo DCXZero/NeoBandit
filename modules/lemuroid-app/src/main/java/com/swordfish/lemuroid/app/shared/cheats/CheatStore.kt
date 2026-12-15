@@ -33,6 +33,12 @@ class CheatStore(
 
         /** The game's cheats are in the database, but couldn't be downloaded (no connection...). */
         object DownloadFailed : Result()
+
+        /**
+         * Lemuroid-S: the game's cheat file may be there but couldn't be read: nothing may be
+         * written over it (the user's own cheats would be lost).
+         */
+        object Unreadable : Result()
     }
 
     private val httpClient by lazy {
@@ -49,8 +55,8 @@ class CheatStore(
         when (val local = readLocal(system, game)) {
             is Local.Found -> return Result.Found(ChtFile.parse(local.text))
 
-            // Lemuroid-S: the file may be there: never download over it (the user's cheats would go).
-            Local.Unreadable -> return Result.Found(emptyList())
+            // Lemuroid-S: the file may be there: never download or write over it.
+            Local.Unreadable -> return Result.Unreadable
 
             Local.Missing -> Unit
         }
@@ -195,7 +201,14 @@ class CheatStore(
         val merged = LinkedHashMap<String, Cheat>()
         var anyDownloaded = false
         for (name in sources) {
-            val text = fetch(system.libretroFullName, name) ?: continue
+            // Lemuroid-S: one source failing (not missing) fails the whole download, so a partial list
+            // isn't saved as if it were complete (it would never be downloaded again).
+            val text =
+                when (val fetched = fetch(system.libretroFullName, name)) {
+                    Fetched.Missing -> continue
+                    Fetched.Failed -> return null
+                    is Fetched.Text -> fetched.text
+                }
             anyDownloaded = true
             for (cheat in ChtFile.parse(text)) {
                 // The same code from two files (e.g. "(USA)" and "(USA, Europe)") is shown once.
@@ -205,20 +218,31 @@ class CheatStore(
         return if (anyDownloaded) merged.values.toList() else null
     }
 
+    private sealed class Fetched {
+        class Text(
+            val text: String,
+        ) : Fetched()
+
+        object Missing : Fetched()
+
+        object Failed : Fetched()
+    }
+
     private fun fetch(
         systemFolder: String,
         name: String,
-    ): String? {
+    ): Fetched {
         val url = "$DATABASE_URL/${Uri.encode(systemFolder)}/${Uri.encode("$name.cht")}"
         return runCatching {
             httpClient.newCall(Request.Builder().url(url).build()).execute().use { response ->
+                if (response.code == HTTP_NOT_FOUND) return@use Fetched.Missing
                 if (!response.isSuccessful) throw IOException("HTTP ${response.code}")
-                val text = response.body?.string() ?: throw IOException("Empty response")
+                val text = response.body.string()
                 // A Wi-Fi login page answered with "OK" isn't a cheat file.
                 if (!text.contains("cheat0_")) throw IOException("Not a cheat file")
-                text
+                Fetched.Text(text)
             }
-        }.onFailure { Timber.w(it, "Could not download cheats $name") }.getOrNull()
+        }.onFailure { Timber.w(it, "Could not download cheats $name") }.getOrDefault(Fetched.Failed)
     }
 
     private fun normalizedCode(code: String): String = code.uppercase().replace(" ", "")
@@ -257,12 +281,13 @@ class CheatStore(
         system: GameSystem,
         game: Game,
     ): Local {
-        val local = readFolderOrLocal(system, game)
-        if (local is Local.Found || !mainFolderIsSet()) return local
         // Lemuroid-S: a list saved in app storage (before the Lemuroid-S folder was chosen, or while
-        // it couldn't be written) is used until it's saved in the folder.
-        val file = localFile(system, game)
-        return runCatching { if (file.exists()) Local.Found(file.readText()) else null }.getOrNull() ?: local
+        // it couldn't be written) is the newest one: it's removed once the folder copy is written.
+        if (mainFolderIsSet()) {
+            val file = localFile(system, game)
+            runCatching { if (file.exists()) return Local.Found(file.readText()) }
+        }
+        return readFolderOrLocal(system, game)
     }
 
     private fun readFolderOrLocal(
@@ -301,21 +326,26 @@ class CheatStore(
     ) {
         val bytes = ChtFile.write(cheats).toByteArray(Charsets.UTF_8)
         val folder = if (mainFolderIsSet()) runCatching { mainFolder(system, create = true) }.getOrNull() else null
-        runCatching {
-            if (folder != null) {
-                folder.writeSafely(fileName(game), bytes)
-                // Saved in the folder: an app-storage copy would no longer be current.
-                localFile(system, game).delete()
-            } else {
-                localFile(system, game).apply { parentFile?.mkdirs() }.writeBytesAtomic(bytes)
-            }
-        }.onFailure { Timber.w(it, "Could not save cheats of ${game.title}") }
+        val savedInFolder =
+            folder != null &&
+                runCatching {
+                    folder.writeSafely(fileName(game), bytes)
+                    // Saved in the folder: an app-storage copy would no longer be current.
+                    localFile(system, game).delete()
+                }.onFailure { Timber.w(it, "Could not save cheats of ${game.title} in the folder") }.isSuccess
+        // Lemuroid-S: when the folder couldn't be written, the list is kept in app storage
+        // (it used to be lost).
+        if (!savedInFolder) {
+            runCatching { localFile(system, game).apply { parentFile?.mkdirs() }.writeBytesAtomic(bytes) }
+                .onFailure { Timber.w(it, "Could not save cheats of ${game.title}") }
+        }
     }
 
     companion object {
         private const val DATABASE_URL = "https://raw.githubusercontent.com/libretro/libretro-database/master/cht"
         private const val EXTENSION = ".cht"
         private const val TIMEOUT_SECONDS = 20L
+        private const val HTTP_NOT_FOUND = 404
         private val FORBIDDEN_CHARACTERS = Regex("[&*/:`<>?\\\\|\"]")
 
         /**

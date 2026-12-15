@@ -509,4 +509,5 @@
     <string name="settings_category_video_and_sound">Vídeo e som</string>
     <string name="settings_category_controls">Controlos</string>
     <string name="settings_category_more">Mais</string>
+    <string name="cheats_read_failed">Não foi possível ler o ficheiro de batotas deste jogo. Tenta novamente.</string>
 </resources>

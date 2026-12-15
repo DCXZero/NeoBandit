@@ -509,4 +509,5 @@
     <string name="settings_category_video_and_sound">Video e audio</string>
     <string name="settings_category_controls">Controlli</string>
     <string name="settings_category_more">Altro</string>
+    <string name="cheats_read_failed">Impossibile leggere il file dei trucchi di questo gioco. Riprova.</string>
 </resources>

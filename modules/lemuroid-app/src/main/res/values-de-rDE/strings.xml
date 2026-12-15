@@ -508,4 +508,5 @@
     <string name="settings_category_video_and_sound">Video und Ton</string>
     <string name="settings_category_controls">Steuerung</string>
     <string name="settings_category_more">Mehr</string>
+    <string name="cheats_read_failed">Die Cheat-Datei dieses Spiels konnte nicht gelesen werden. Versuche es erneut.</string>
 </resources>

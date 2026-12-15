@@ -123,11 +123,9 @@ class SavesImporter(
     // region Sources
 
     private fun isZip(uri: Uri): Boolean {
-        // A picked folder (tree), not a file. isTreeUri needs Android 7, so check the path on Android 6.
-        if (uri.pathSegments.firstOrNull() == "tree") return false
-        val type = appContext.contentResolver.getType(uri)
-        return type == "application/zip" || type == "application/x-zip-compressed" ||
-            uri.lastPathSegment?.endsWith(".zip", ignoreCase = true) == true
+        // Lemuroid-S: anything that isn't a picked folder (tree) is a file: the ZIP picker's result.
+        // Some providers report ZIPs as application/octet-stream under an id without ".zip".
+        return !android.provider.DocumentsContract.isTreeUri(uri)
     }
 
     private fun collectFromZip(
@@ -272,20 +270,23 @@ class SavesImporter(
             }
             // Lemuroid-S: imported saves replace Lemuroid-S's whatever their dates; the replaced file
             // is kept next to it as "<name>.backup1" (".backup2"... when there are older backups).
+            // Lemuroid-S: the replaced file is copied (not moved) to its backup before the write, and
+            // the other files are moved aside only once the new one is written: a failed write
+            // leaves everything as it was.
             if (importedTime == null) {
-                target.folder.backup(targetName)
+                if (!file.isState) backupFallbackSave(targetName)
+                target.folder.keepCopy(targetName)
+            }
+            target.folder.write(targetName, converted)
+            if (importedTime == null) {
                 // A state's info file (disk, state version) belongs to the state it replaces; keep it
                 // with that one, unless this import brought its own.
                 val metadataName = "$targetName.metadata"
                 if (file.isState && !file.name.endsWith(".metadata") && metadataName !in target.imported) {
                     target.folder.backup(metadataName)
                 }
-                if (!file.isState) {
-                    backupFallbackSave(targetName)
-                    backupAutoSaveState(targetName, statesTarget())
-                }
+                if (!file.isState) backupAutoSaveState(targetName, statesTarget())
             }
-            target.folder.write(targetName, converted)
             target.imported[targetName] = file.lastModified
             if (file.isState) counters.states++ else counters.saves++
         }.onFailure { Timber.w(it, "Could not import ${file.name}") }
@@ -415,7 +416,12 @@ class SavesImporter(
             generateSequence(1) { it + 1 }
                 .map { File(current.parentFile, "$saveName${ExternalSavesStorage.BACKUP_SUFFIX}$it") }
                 .first { !it.exists() }
-        if (!current.renameTo(backup)) current.delete()
+        // Lemuroid-S: never deleted: it may be the newest progress. If it can't be kept, this save
+        // isn't imported (the error skips it).
+        if (!current.renameTo(backup)) {
+            current.copyTo(backup)
+            current.delete()
+        }
     }
 
     companion object {

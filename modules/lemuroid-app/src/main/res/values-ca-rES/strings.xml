@@ -490,4 +490,5 @@
     <string name="settings_category_video_and_sound">Vídeo i so</string>
     <string name="settings_category_controls">Controls</string>
     <string name="settings_category_more">Més</string>
+    <string name="cheats_read_failed">No s\'ha pogut llegir el fitxer de trucs d\'aquest joc. Torna-ho a provar.</string>
 </resources>

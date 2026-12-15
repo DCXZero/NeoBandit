@@ -508,4 +508,5 @@
     <string name="settings_category_video_and_sound">Beeld en geluid</string>
     <string name="settings_category_controls">Besturing</string>
     <string name="settings_category_more">Meer</string>
+    <string name="cheats_read_failed">Kan het cheatbestand van deze game niet lezen. Probeer het opnieuw.</string>
 </resources>

@@ -501,4 +501,5 @@
     <string name="settings_category_video_and_sound">וידאו וצליל</string>
     <string name="settings_category_controls">שליטה</string>
     <string name="settings_category_more">עוד</string>
+    <string name="cheats_read_failed">לא ניתן לקרוא את קובץ הצ\'יטים של המשחק. נסה שוב.</string>
 </resources>

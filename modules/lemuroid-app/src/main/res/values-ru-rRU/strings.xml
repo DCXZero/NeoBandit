@@ -510,4 +510,5 @@
     <string name="settings_category_video_and_sound">Видео и звук</string>
     <string name="settings_category_controls">Управление</string>
     <string name="settings_category_more">Ещё</string>
+    <string name="cheats_read_failed">Не удалось прочитать файл читов этой игры. Попробуйте ещё раз.</string>
 </resources>

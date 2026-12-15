@@ -106,6 +106,22 @@ class ExternalSavesStorage(
             return if (rename(fileName, backupName)) backupName else null
         }
 
+        /**
+         * Lemuroid-S: like [backup] but copies, so [fileName] stays in place until it's replaced:
+         * a write that then fails leaves it as it was.
+         */
+        fun keepCopy(fileName: String): String? {
+            val names = lastModifiedTimes().keys
+            if (fileName !in names) return null
+            val backupName =
+                generateSequence(1) { it + 1 }
+                    .map { "$fileName$BACKUP_SUFFIX$it" }
+                    .first { it !in names }
+            val data = read(fileName)?.data ?: throw java.io.IOException("Could not read $fileName")
+            write(backupName, data)
+            return backupName
+        }
+
         class Local(
             private val directory: File,
         ) : SaveFolder {

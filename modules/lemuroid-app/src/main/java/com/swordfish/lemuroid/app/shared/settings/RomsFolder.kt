@@ -52,10 +52,12 @@ object RomsFolder {
     }
 
     /**
-     * Lemuroid-S: a ".nomedia" file in the ROMs folder (Lemuroid-S/ROMS or a custom one), so media apps
-     * skip it and its system folders. Once per folder (run before each library scan).
+     * Lemuroid-S: a ".nomedia" file in Lemuroid-S/ROMS, so media apps skip it and its system folders.
+     * Once per folder (run before each library scan). Never in a custom ROMs folder: it could be the
+     * root of a memory card, and every photo and video below it would disappear from the gallery.
      */
     fun ensureNoMedia(context: Context) {
+        if (!isMainLocation(context)) return
         val folder = romsDocumentFolder(context) ?: return
         MainFolder.ensureNoMedia(context, folder, PREF_NOMEDIA_DONE)
     }

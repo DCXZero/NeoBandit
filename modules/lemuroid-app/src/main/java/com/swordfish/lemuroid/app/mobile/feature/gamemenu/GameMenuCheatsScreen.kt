@@ -125,6 +125,7 @@ fun GameMenuCheatsScreen(
 
     var cheats by remember { mutableStateOf<List<Cheat>?>(null) }
     var failed by remember { mutableStateOf(false) }
+    var unreadable by remember { mutableStateOf(false) }
     var noStorage by remember { mutableStateOf(false) }
     var attempt by remember { mutableIntStateOf(0) }
     var showAdd by remember { mutableStateOf(false) }
@@ -141,6 +142,7 @@ fun GameMenuCheatsScreen(
 
     LaunchedEffect(attempt) {
         failed = false
+        unreadable = false
         cheats = null
         val known = CheatSession.cheats(game.id)
         val result =
@@ -159,6 +161,14 @@ fun GameMenuCheatsScreen(
 
             CheatStore.Result.DownloadFailed -> {
                 noStorage = withContext(Dispatchers.IO) { LowStorage.isLow(context) }
+                failed = true
+                cheats = emptyList()
+            }
+
+            // Lemuroid-S: the file may be there: adding, importing or restoring would replace it.
+            CheatStore.Result.Unreadable -> {
+                noStorage = false
+                unreadable = true
                 failed = true
                 cheats = emptyList()
             }
@@ -320,10 +330,10 @@ fun GameMenuCheatsScreen(
                             Column {
                                 Message(
                                     stringResource(
-                                        if (noStorage) {
-                                            R.string.storage_full_cheats
-                                        } else {
-                                            R.string.cheats_download_failed
+                                        when {
+                                            unreadable -> R.string.cheats_read_failed
+                                            noStorage -> R.string.storage_full_cheats
+                                            else -> R.string.cheats_download_failed
                                         },
                                     ),
                                 )
@@ -398,7 +408,7 @@ fun GameMenuCheatsScreen(
                             ButtonRow {
                                 GridButton(
                                     text = stringResource(R.string.cheats_import),
-                                    enabled = cheats != null,
+                                    enabled = cheats != null && !unreadable,
                                     onClick = { importLauncher.launch(arrayOf("*/*")) },
                                 )
                                 GridButton(
@@ -410,12 +420,12 @@ fun GameMenuCheatsScreen(
                             ButtonRow {
                                 GridButton(
                                     text = stringResource(R.string.cheats_add),
-                                    enabled = cheats != null,
+                                    enabled = cheats != null && !unreadable,
                                     onClick = { showAdd = true },
                                 )
                                 GridButton(
                                     text = stringResource(R.string.cheats_restore),
-                                    enabled = cheats != null && hasDatabase && !restoring,
+                                    enabled = cheats != null && !unreadable && hasDatabase && !restoring,
                                     onClick = {
                                         restoring = true
                                         scope.launch {
