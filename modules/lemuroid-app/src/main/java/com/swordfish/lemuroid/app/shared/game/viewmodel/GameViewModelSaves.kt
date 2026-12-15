@@ -35,6 +35,15 @@ class GameViewModelSaves(
 ) {
     private var currentQuickSave: SaveState? = null
 
+    // True until the Autosave is back in the core: a state taken before then (Home or Quit while
+    // loading) is the game's boot state and mustn't replace the real Autosave.
+    @Volatile
+    private var autoSaveRestorePending = false
+
+    fun markAutoSaveRestorePending() {
+        autoSaveRestorePending = true
+    }
+
     data class SaveSnapshot(
         val sram: ByteArray,
         val autoSave: SaveState?,
@@ -90,7 +99,8 @@ class GameViewModelSaves(
     ): SaveSnapshot? {
         val retroGameView = retroGameView.retroGameView ?: return null
         val sramState = retroGameView.serializeSRAM(useEmulationThread)
-        val withState = systemCoreConfig.statesSupported && (includeAutoSave ?: isAutoSaveEnabled())
+        val withState =
+            systemCoreConfig.statesSupported && !autoSaveRestorePending && (includeAutoSave ?: isAutoSaveEnabled())
         val autoSaveState = if (withState) getCurrentSaveState(useEmulationThread) else null
         if (autoSaveState != null && useEmulationThread) {
             // Preview for the Autosave slot in the Load menu (not possible while in the background).
@@ -116,13 +126,14 @@ class GameViewModelSaves(
     suspend fun restoreAutoSaveAsync(saveState: SaveState) {
         // PPSSPP and Mupen64 initialize some state while rendering the first frame, so we have to wait before restoring
         // the autosave. Do not change thread here. Stick to the GL one to avoid issues with PPSSPP.
-        if (!isAutoSaveEnabled()) return
-
         try {
+            if (!isAutoSaveEnabled()) return
             retroGameView.waitGLEvent<GLRetroView.GLRetroEvents.FrameRendered>()
             restoreQuickSave(saveState)
         } catch (e: Throwable) {
             Timber.e(e, "Error while loading auto-save")
+        } finally {
+            autoSaveRestorePending = false
         }
     }
 
@@ -179,12 +190,19 @@ class GameViewModelSaves(
     }
 
     fun saveQuickSave() {
-        currentQuickSave = getCurrentSaveState()
+        val state = runCatching { getCurrentSaveState() }.getOrNull()
+        if (state == null || state.state.isEmpty()) {
+            sideEffects.showToast(appContext.getString(R.string.game_toast_save_state_failed))
+            return
+        }
+        currentQuickSave = state
         sideEffects.showToast(appContext.getString(R.string.game_toast_quick_save_saved))
     }
 
     fun loadQuickSave() {
-        loadSaveState(currentQuickSave ?: return)
-        sideEffects.showToast(appContext.getString(R.string.game_toast_quick_save_loaded))
+        val state = currentQuickSave ?: return
+        val loaded = runCatching { loadSaveState(state) }.getOrDefault(false)
+        val message = if (loaded) R.string.game_toast_quick_save_loaded else R.string.game_toast_load_state_failed
+        sideEffects.showToast(appContext.getString(message))
     }
 }

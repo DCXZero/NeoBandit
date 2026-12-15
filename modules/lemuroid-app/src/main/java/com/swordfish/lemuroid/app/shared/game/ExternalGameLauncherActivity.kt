@@ -51,7 +51,12 @@ class ExternalGameLauncherActivity :
 
         setContentView(R.layout.activity_loading)
         if (savedInstanceState == null) {
-            val gameId = intent.data?.pathSegments?.let { it[it.size - 1].toInt() }!!
+            val gameId = intent.data?.lastPathSegment?.toIntOrNull()
+            if (gameId == null) {
+                // A broken shortcut or link.
+                displayErrorMessage()
+                return
+            }
 
             lifecycleScope.launch {
                 loadingState.value = true
@@ -90,6 +95,7 @@ class ExternalGameLauncherActivity :
                 game,
                 true,
                 TVHelper.isTV(applicationContext),
+                onAborted = { if (!isFinishing) finish() },
             )
 
         if (!gameLaunchSuccessful) {

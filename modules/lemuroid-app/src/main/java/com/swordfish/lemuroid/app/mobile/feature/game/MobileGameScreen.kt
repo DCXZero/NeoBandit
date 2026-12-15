@@ -102,11 +102,14 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
             viewModel.onScreenOrientationChanged(orientation)
         }
 
-        val controllerConfigState = viewModel.getTouchControllerConfig().collectAsState(null)
-        val touchControlsVisibleState = viewModel.isTouchControllerVisible().collectAsState(false)
+        // Flows are made once (remember): a new flow on each recomposition starts over, e.g. tilt
+        // recalibrating.
+        val controllerConfigState = remember { viewModel.getTouchControllerConfig() }.collectAsState(null)
+        val touchControlsVisibleState = remember { viewModel.isTouchControllerVisible() }.collectAsState(false)
+        val density = LocalDensity.current
+        val cutout = WindowInsets.displayCutout
         val touchControllerSettingsState =
-            viewModel
-                .getTouchControlsSettings(LocalDensity.current, WindowInsets.displayCutout)
+            remember(density, cutout) { viewModel.getTouchControlsSettings(density, cutout) }
                 .collectAsState(null)
 
         val fastForwardButtonVisible = remember { viewModel.isFastForwardButtonVisible() }.collectAsState(false)
@@ -119,8 +122,9 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
         val touchControllerSettings = touchControllerSettingsState.value
         val currentControllerConfig = controllerConfigState.value
 
-        val tiltConfiguration = viewModel.getTiltConfiguration().collectAsState(TiltConfiguration.Disabled)
-        val tiltSimulatedStates = viewModel.getSimulatedTiltEvents().collectAsState(InputState())
+        val tiltConfiguration =
+            remember { viewModel.getTiltConfiguration() }.collectAsState(TiltConfiguration.Disabled)
+        val tiltSimulatedStates = remember { viewModel.getSimulatedTiltEvents() }.collectAsState(InputState())
         val tiltSimulatedControls = remember { derivedStateOf { tiltConfiguration.value.controlIds() } }
 
         val touchGamePads = currentControllerConfig?.getTouchControllerConfig()

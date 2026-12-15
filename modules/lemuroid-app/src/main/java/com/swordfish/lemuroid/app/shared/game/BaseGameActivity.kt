@@ -109,8 +109,10 @@ abstract class BaseGameActivity : ImmersiveActivity() {
             @Suppress("DEPRECATION")
             val display = windowManager.defaultDisplay
             val current = display.mode
-            // Nothing to save on a 60 Hz screen unless 30 fps mode might find a 30 Hz mode.
-            if (!halfFrameRate && current.refreshRate < HIGH_REFRESH_RATE) {
+            // Nothing to save on a 60 Hz screen unless 30 fps mode might find a 30 Hz mode. The
+            // fastest mode is checked, not the current one: that may be the 30 Hz asked for before.
+            val fastest = display.supportedModes.maxOfOrNull { it.refreshRate } ?: current.refreshRate
+            if (!halfFrameRate && fastest < HIGH_REFRESH_RATE) {
                 window.attributes = window.attributes.apply { preferredDisplayModeId = 0 }
                 return
             }
@@ -217,8 +219,14 @@ abstract class BaseGameActivity : ImmersiveActivity() {
     }
 
     private fun setUpExceptionsHandler() {
-        Thread.setDefaultUncaughtExceptionHandler { thread, exception ->
-            performUnexpectedErrorFinish(exception)
+        Thread.setDefaultUncaughtExceptionHandler { _, exception ->
+            runCatching { performUnexpectedErrorFinish(exception) }
+            // When the main thread crashed nothing runs on it any more, not even the clean exit
+            // above: end the game process (only the game's) so the game lock goes with it.
+            kotlin.concurrent.thread(isDaemon = true) {
+                Thread.sleep(CRASH_EXIT_DELAY_MS)
+                android.os.Process.killProcess(android.os.Process.myPid())
+            }
         }
     }
 
@@ -234,7 +242,8 @@ abstract class BaseGameActivity : ImmersiveActivity() {
         currentTiltConfiguration: TiltConfiguration,
         tiltConfigurations: List<TiltConfiguration>,
     ) {
-        if (baseGameScreenViewModel.loadingState.value) {
+        // Not while the game is still starting (a controller's menu button could open it then).
+        if (baseGameScreenViewModel.loadingState.value || baseGameScreenViewModel.isStarting()) {
             return
         }
 
@@ -532,6 +541,7 @@ abstract class BaseGameActivity : ImmersiveActivity() {
     }
 
     companion object {
+        private const val CRASH_EXIT_DELAY_MS = 1500L
         private const val REFRESH_RATE_TOLERANCE = 1.5f
         private const val HIGH_REFRESH_RATE = 61f
 

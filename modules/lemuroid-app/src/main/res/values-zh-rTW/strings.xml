@@ -506,4 +506,5 @@
     <string name="settings_category_more">更多</string>
     <string name="cheats_read_failed">無法讀取此遊戲的金手指檔案。請再試一次。</string>
     <string name="no_document_picker">此裝置沒有可用來選擇檔案或資料夾的應用程式。</string>
+    <string name="game_toast_save_state_failed">目前無法儲存狀態</string>
 </resources>

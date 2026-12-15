@@ -324,7 +324,8 @@ class GLRetroView(
     }
 
     fun setControllerType(port: Int, type: Int) {
-        LibretroDroid.setControllerType(port, type)
+        // On the emulation thread, like every other call into the running core.
+        queueEvent { LibretroDroid.setControllerType(port, type) }
     }
 
     /**

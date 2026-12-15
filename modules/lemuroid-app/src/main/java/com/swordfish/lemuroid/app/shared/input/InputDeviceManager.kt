@@ -325,7 +325,8 @@ class InputDeviceManager(
                 .filterNotNull()
                 .filter { it.getLemuroidInputDevice().isSupported() }
                 .filter { it.name !in BLACKLISTED_DEVICES }
-                .sortedBy { it.controllerNumber }
+                // Keyboards and remotes have no controller number (0): they come after the numbered pads.
+                .sortedBy { if (it.controllerNumber > 0) it.controllerNumber else Int.MAX_VALUE }
         }.getOrNull() ?: listOf()
 
     private data class DeviceStatus(

@@ -52,5 +52,10 @@ object InputClassGamePad : InputClass {
             KeyEvent.KEYCODE_BUTTON_16,
             KeyEvent.KEYCODE_BUTTON_MODE,
             KeyEvent.KEYCODE_BACK,
+            // Some controllers send their d-pad as keys rather than as a hat axis.
+            KeyEvent.KEYCODE_DPAD_UP,
+            KeyEvent.KEYCODE_DPAD_DOWN,
+            KeyEvent.KEYCODE_DPAD_LEFT,
+            KeyEvent.KEYCODE_DPAD_RIGHT,
         )
 }

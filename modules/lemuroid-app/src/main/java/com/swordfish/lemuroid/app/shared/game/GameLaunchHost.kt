@@ -4,6 +4,8 @@ import android.app.Activity
 import android.app.Application
 import android.content.Intent
 import android.os.Bundle
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
 import java.lang.ref.WeakReference
 
 /**
@@ -61,5 +63,9 @@ object GameLaunchHosts {
     fun alive(preferred: Activity): Activity? =
         preferred.takeIf { it.isUsable() } ?: current?.get()?.takeIf { it.isUsable() }
 
-    private fun Activity.isUsable(): Boolean = !isFinishing && !isDestroyed
+    // A stopped screen (the user went to another app) doesn't count: the game would start behind their back.
+    private fun Activity.isUsable(): Boolean =
+        !isFinishing &&
+            !isDestroyed &&
+            (this !is LifecycleOwner || lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED))
 }

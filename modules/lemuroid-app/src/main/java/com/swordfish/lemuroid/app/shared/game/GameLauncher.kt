@@ -22,6 +22,7 @@ import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -42,6 +43,7 @@ class GameLauncher(
         game: Game,
         loadSave: Boolean,
         leanback: Boolean,
+        onAborted: (() -> Unit)? = null,
     ): Boolean {
         // Saves live in the Lemuroid-S folder: no playing while Android doesn't let us in.
         if (MainFolder(activity.applicationContext).checkAccess() == MainFolder.Access.LOST) {
@@ -58,25 +60,46 @@ class GameLauncher(
 
         pendingLaunch =
             GlobalScope.launch {
-                // Lemuroid-S: a game that was just closed may still be writing its saves; wait for it.
-                if (previousGameRunning && !waitForPreviousGame(activity)) {
-                    toast(activity, R.string.game_process_another_game_running)
-                    return@launch
+                var started = false
+                try {
+                    started = launch(activity, game, loadSave, leanback, previousGameRunning)
+                } finally {
+                    if (!started && onAborted != null) {
+                        withContext(NonCancellable + Dispatchers.Main) { onAborted() }
+                    }
                 }
-                if (!waitForSavesWork(activity)) {
-                    toast(activity, R.string.game_interactory_busy)
-                    return@launch
-                }
-                val system = GameSystem.findById(game.systemId)
-                val coreConfig = coresSelection.getCoreConfigForSystem(system)
-                if (!ensureCoreDownloaded(activity, system, coreConfig.coreID)) return@launch
-                // The screen may have been recreated (rotation) while waiting: use the current one.
-                // None means the user left the app meanwhile: the game isn't started behind their back.
-                val host = withContext(Dispatchers.Main) { GameLaunchHosts.alive(activity) } ?: return@launch
-                gameLaunchTaskHandler.handleGameStart(host.applicationContext)
-                BaseGameActivity.launchGame(host, coreConfig, game, loadSave, leanback)
             }
 
+        return true
+    }
+
+    /** Returns true once the game screen was asked for. */
+    private suspend fun launch(
+        activity: Activity,
+        game: Game,
+        loadSave: Boolean,
+        leanback: Boolean,
+        previousGameRunning: Boolean,
+    ): Boolean {
+        // Lemuroid-S: a game that was just closed may still be writing its saves; wait for it.
+        if (previousGameRunning && !waitForPreviousGame(activity)) {
+            toast(activity, R.string.game_process_another_game_running)
+            return false
+        }
+        if (!waitForSavesWork(activity)) {
+            toast(activity, R.string.game_interactory_busy)
+            return false
+        }
+        val system = GameSystem.findById(game.systemId)
+        val coreConfig = coresSelection.getCoreConfigForSystem(system)
+        if (!ensureCoreDownloaded(activity, system, coreConfig.coreID)) return false
+        // The screen may have been recreated (rotation) while waiting: use the current one.
+        // None means the user left the app meanwhile: the game isn't started behind their back.
+        val host = withContext(Dispatchers.Main) { GameLaunchHosts.alive(activity) } ?: return false
+        gameLaunchTaskHandler.handleGameStart(host.applicationContext)
+        withContext(
+            Dispatchers.Main,
+        ) { BaseGameActivity.launchGame(host, coreConfig, game, loadSave, leanback) }
         return true
     }
 

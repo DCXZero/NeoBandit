@@ -75,7 +75,8 @@ class TouchControllerSettingsManager(
                 val currentSettings =
                     sharedPreferences
                         .getString(settingsKey, null)
-                        ?.let { Json.decodeFromString(Settings.serializer(), it) }
+                        // Settings from another version (or damaged) fall back to the defaults.
+                        ?.let { runCatching { lenientJson.decodeFromString(Settings.serializer(), it) }.getOrNull() }
 
                 MutableStateFlow(currentSettings)
             }
@@ -122,6 +123,8 @@ class TouchControllerSettingsManager(
     }
 
     companion object {
+        private val lenientJson = Json { ignoreUnknownKeys = true }
+
         const val DEFAULT_SCALE = 0.5f
         const val DEFAULT_ROTATION = 0.0f
         const val DEFAULT_MARGIN_X = 0.0f

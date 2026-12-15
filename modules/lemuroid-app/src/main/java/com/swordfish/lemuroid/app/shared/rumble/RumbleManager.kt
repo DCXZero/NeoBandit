@@ -13,6 +13,7 @@ import com.swordfish.libretrodroid.RumbleEvent
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
@@ -42,19 +43,20 @@ class RumbleManager(
             return
         }
 
-        inputDeviceManager
-            .getEnabledInputsObservable()
-            .map { getVibrators(it) }
+        combine(
+            inputDeviceManager.getEnabledInputsObservable(),
+            inputDeviceManager.getGamePadsPortMapperObservable(),
+        ) { pads, ports -> getVibrators(pads, ports) }
             .flatMapLatest { vibrators ->
                 rumbleEventsObservable
-                    .onEach { kotlin.runCatching { vibrate(vibrators.getOrNull(it.port), it) } }
-                    .onStart { stopAllVibrators(vibrators) }
-                    .onCompletion { stopAllVibrators(vibrators) }
+                    .onEach { kotlin.runCatching { vibrate(vibrators[it.port], it) } }
+                    .onStart { stopAllVibrators(vibrators.values) }
+                    .onCompletion { stopAllVibrators(vibrators.values) }
                     .flowOn(rumbleContext)
             }.safeCollect { }
     }
 
-    private fun stopAllVibrators(vibrators: List<Vibrator?>) {
+    private fun stopAllVibrators(vibrators: Collection<Vibrator?>) {
         vibrators.forEach {
             kotlin.runCatching { it?.cancel() }
         }
@@ -64,9 +66,17 @@ class RumbleManager(
      * Lemuroid-S: with controllers connected, each player's controller vibrates (if it can) and never the
      * phone, which isn't being held then; with none, the phone vibrates. TVs have no vibrator.
      */
-    private fun getVibrators(gamePads: List<InputDevice>): List<Vibrator?> {
-        if (gamePads.isEmpty()) return listOf(deviceVibrator.takeIf { it.canVibrate() })
-        return gamePads.map { pad -> pad.vibrator.takeIf { it.canVibrate() } }
+    private fun getVibrators(
+        gamePads: List<InputDevice>,
+        ports: (InputDevice?) -> Int?,
+    ): Map<Int, Vibrator?> {
+        if (gamePads.isEmpty()) return mapOf(0 to deviceVibrator.takeIf { it.canVibrate() })
+        // By player (port), as the core tells rumble: a TV remote plays as player 1 too, so the
+        // first controller that can vibrate wins that port.
+        return gamePads
+            .mapNotNull { pad -> ports(pad)?.let { port -> port to pad.vibrator.takeIf { it.canVibrate() } } }
+            .groupBy({ it.first }, { it.second })
+            .mapValues { (_, vibrators) -> vibrators.firstOrNull { it != null } }
     }
 
     private fun Vibrator.canVibrate() = runCatching { hasVibrator() }.getOrDefault(false)

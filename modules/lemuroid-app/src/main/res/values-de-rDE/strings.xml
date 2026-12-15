@@ -510,4 +510,5 @@
     <string name="settings_category_more">Mehr</string>
     <string name="cheats_read_failed">Die Cheat-Datei dieses Spiels konnte nicht gelesen werden. Versuche es erneut.</string>
     <string name="no_document_picker">Dieses Gerät hat keine App zum Auswählen von Dateien oder Ordnern.</string>
+    <string name="game_toast_save_state_failed">Spielstand kann gerade nicht gespeichert werden</string>
 </resources>

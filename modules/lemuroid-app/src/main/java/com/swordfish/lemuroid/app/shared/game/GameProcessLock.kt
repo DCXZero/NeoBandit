@@ -18,8 +18,15 @@ object GameProcessLock {
     fun acquire(appContext: Context) {
         if (lock != null) return
         val lockFile = File(appContext.filesDir, LOCK_FILE_NAME)
-        channel = RandomAccessFile(lockFile, "rw").channel
-        lock = channel?.tryLock()
+        val newChannel = RandomAccessFile(lockFile, "rw").channel
+        val newLock = runCatching { newChannel.tryLock() }.getOrNull()
+        if (newLock == null) {
+            // Held elsewhere: the file isn't kept open for nothing.
+            runCatching { newChannel.close() }
+            return
+        }
+        channel = newChannel
+        lock = newLock
     }
 
     fun isHeldByAnotherProcess(appContext: Context): Boolean {

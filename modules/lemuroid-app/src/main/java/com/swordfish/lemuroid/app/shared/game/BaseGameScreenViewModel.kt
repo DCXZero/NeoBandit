@@ -199,6 +199,7 @@ class BaseGameScreenViewModel(
         lifecycle: LifecycleOwner,
     ): GLRetroView {
         val (gameData, result) = retroGameView.createRetroView(context, lifecycle)
+        if (gameData.quickSaveData != null) saves.markAutoSaveRestorePending()
         viewModelScope.launch {
             gameData.quickSaveData?.let {
                 saves.restoreAutoSaveAsync(it)
@@ -506,12 +507,12 @@ class BaseGameScreenViewModel(
         runCatching {
             // In-game save (SRAM) plus a state in the Autosave slot, whether or not
             // "Autosave on exit" is on (the slot is shared; the newest autosave wins).
-            val snapshot = saves.captureSaveSnapshot(true, includeAutoSave = true)
-            saves.writeSaveSnapshot(snapshot)
+            val snapshot = saves.captureSaveSnapshot(true, includeAutoSave = true) ?: return@runCatching
+            // Written in GameService's queue like the other saves, so an older snapshot can't be
+            // written after a newer one.
+            GameService.schedule { saves.writeSaveSnapshot(snapshot) }
         }.onFailure {
             Timber.e(it, "Timed auto-save failed")
-        }.onSuccess {
-            Timber.i("Timed auto-save completed")
         }
     }
 

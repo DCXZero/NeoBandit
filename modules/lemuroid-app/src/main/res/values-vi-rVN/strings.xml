@@ -507,4 +507,5 @@
     <string name="settings_category_more">Thêm</string>
     <string name="cheats_read_failed">Không thể đọc tệp mã gian lận của trò chơi này. Hãy thử lại.</string>
     <string name="no_document_picker">Thiết bị này không có ứng dụng để chọn tệp hoặc thư mục.</string>
+    <string name="game_toast_save_state_failed">Không thể lưu trạng thái lúc này</string>
 </resources>

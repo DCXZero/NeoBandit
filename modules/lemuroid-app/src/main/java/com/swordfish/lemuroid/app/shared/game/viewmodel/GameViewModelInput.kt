@@ -193,8 +193,13 @@ class GameViewModelInput(
     }
 
     fun sendMotionEvent(event: MotionEvent): Boolean {
+        if (!event.isFromSource(InputDevice.SOURCE_JOYSTICK) && !event.isFromSource(InputDevice.SOURCE_GAMEPAD)) {
+            return false
+        }
+        // A copy: Android recycles the event once this returns, before the flow reads it.
+        val copy = MotionEvent.obtain(event)
         scope.launch {
-            motionEventsFlow.emit(event)
+            motionEventsFlow.emit(copy)
         }
         return true
     }
@@ -243,9 +248,16 @@ class GameViewModelInput(
         java.util.concurrent.atomic
             .AtomicInteger()
 
+    /** Buttons sent to the core as pressed (port to key), released when the game pauses. */
+    private val heldInCore = java.util.Collections.synchronizedSet(mutableSetOf<Pair<Int, Int>>())
+
     override fun onPause(owner: LifecycleOwner) {
         super.onPause(owner)
         pauses.incrementAndGet()
+        // Their release happens in the menu or another app and never reaches the game: let go now,
+        // or the button stays held when the game resumes.
+        val held = synchronized(heldInCore) { heldInCore.toList().also { heldInCore.clear() } }
+        held.forEach { (port, key) -> retroGameView.retroGameView?.sendKeyEvent(KeyEvent.ACTION_UP, key, port) }
     }
 
     override fun onCreate(owner: LifecycleOwner) {
@@ -310,7 +322,6 @@ class GameViewModelInput(
                 .filterNotNull()
                 .filter { it.repeatCount == 0 }
                 .map { Triple(it.device, it.action, it.keyCode) }
-                .distinctUntilChanged()
                 // Numbered, so an event combine sends again (when a setting below changes) is ignored.
                 .withIndex()
 
@@ -390,6 +401,8 @@ class GameViewModelInput(
                 if (isButtonEvent && !isTurboKey && turbo.onButton(port, bindKeyCode, action == KeyEvent.ACTION_DOWN)) {
                     return@safeCollect
                 }
+                if (action == KeyEvent.ACTION_DOWN) heldInCore.add(port to bindKeyCode)
+                if (action == KeyEvent.ACTION_UP) heldInCore.remove(port to bindKeyCode)
                 retroGameView.retroGameView?.sendKeyEvent(action, bindKeyCode, port)
             }
     }

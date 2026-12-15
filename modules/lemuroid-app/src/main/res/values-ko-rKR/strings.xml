@@ -509,4 +509,5 @@
     <string name="settings_category_more">더보기</string>
     <string name="cheats_read_failed">이 게임의 치트 파일을 읽을 수 없습니다. 다시 시도하세요.</string>
     <string name="no_document_picker">이 기기에는 파일이나 폴더를 선택할 앱이 없습니다.</string>
+    <string name="game_toast_save_state_failed">지금은 상태를 저장할 수 없습니다</string>
 </resources>

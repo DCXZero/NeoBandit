@@ -511,4 +511,5 @@
     <string name="settings_category_more">Mais</string>
     <string name="cheats_read_failed">Não foi possível ler o arquivo de trapaças deste jogo. Tente novamente.</string>
     <string name="no_document_picker">Este dispositivo não tem um app para escolher arquivos ou pastas.</string>
+    <string name="game_toast_save_state_failed">Não é possível salvar um estado agora</string>
 </resources>

@@ -499,4 +499,5 @@
     <string name="settings_category_more">Mai mult</string>
     <string name="cheats_read_failed">Fișierul de coduri al acestui joc nu a putut fi citit. Încearcă din nou.</string>
     <string name="no_document_picker">Acest dispozitiv nu are o aplicație pentru alegerea fișierelor sau a folderelor.</string>
+    <string name="game_toast_save_state_failed">Nu se poate salva o stare acum</string>
 </resources>

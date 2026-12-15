@@ -511,4 +511,5 @@ $SYSTEMS.
     <string name="settings_category_more">Daha fazla</string>
     <string name="cheats_read_failed">Bu oyunun hile dosyası okunamadı. Tekrar deneyin.</string>
     <string name="no_document_picker">Bu cihazda dosya veya klasör seçecek bir uygulama yok.</string>
+    <string name="game_toast_save_state_failed">Şu anda durum kaydedilemiyor</string>
 </resources>
