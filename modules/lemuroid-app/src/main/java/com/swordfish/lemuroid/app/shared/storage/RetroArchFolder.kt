@@ -7,6 +7,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.shared.settings.launchPicker
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 
 /**
@@ -61,6 +62,6 @@ fun rememberRetroArchFolderAccess(onReady: (Uri) -> Unit): () -> Unit {
         }
     return {
         val saved = RetroArchFolder.savedFolder(context)
-        if (saved != null) onReady(saved) else launcher.launch(RetroArchFolder.DEFAULT_LOCATION)
+        if (saved != null) onReady(saved) else launcher.launchPicker(context, RetroArchFolder.DEFAULT_LOCATION)
     }
 }

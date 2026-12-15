@@ -21,6 +21,7 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.saves.SavesMoveWork
 import com.swordfish.lemuroid.app.shared.settings.RomsFolder
 import com.swordfish.lemuroid.app.shared.settings.StorageFrameworkPickerLauncher
+import com.swordfish.lemuroid.app.shared.settings.launchPicker
 import com.swordfish.lemuroid.app.shared.storage.FolderPickerContract
 import com.swordfish.lemuroid.app.utils.android.ComposableLifecycle
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsList
@@ -70,7 +71,7 @@ fun rememberMainFolderPicker(
                 TextButton(
                     onClick = {
                         showExplanation = false
-                        launcher.launch(STORAGE_ROOT)
+                        launcher.launchPicker(context, STORAGE_ROOT)
                     },
                 ) {
                     Text(text = stringResource(R.string.main_folder_dialog_ok))
@@ -79,7 +80,7 @@ fun rememberMainFolderPicker(
         )
     }
     return {
-        if (explainFirst) showExplanation = true else launcher.launch(STORAGE_ROOT)
+        if (explainFirst) showExplanation = true else launcher.launchPicker(context, STORAGE_ROOT)
     }
 }
 

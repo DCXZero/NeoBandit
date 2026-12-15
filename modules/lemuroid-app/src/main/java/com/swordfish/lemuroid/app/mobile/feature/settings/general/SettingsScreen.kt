@@ -352,12 +352,12 @@ private fun AppearanceSettings(navController: NavController) {
                 title = { Text(text = stringResource(id = R.string.settings_title_language)) },
                 subtitle = { Text(text = stringResource(id = R.string.settings_description_language)) },
                 onClick = {
-                    context.startActivity(
-                        Intent(
-                            Settings.ACTION_APP_LOCALE_SETTINGS,
-                            Uri.fromParts("package", context.packageName, null),
-                        ),
-                    )
+                    val pkg = Uri.fromParts("package", context.packageName, null)
+                    // Some Android 13 builds (TV, Go) lack the per-app language page.
+                    runCatching { context.startActivity(Intent(Settings.ACTION_APP_LOCALE_SETTINGS, pkg)) }
+                        .recoverCatching {
+                            context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, pkg))
+                        }
                 },
             )
         }

@@ -509,4 +509,5 @@
     <string name="settings_category_controls">Styring</string>
     <string name="settings_category_more">Mere</string>
     <string name="cheats_read_failed">Kunne ikke læse spillets snydefil. Prøv igen.</string>
+    <string name="no_document_picker">Denne enhed har ingen app til at vælge filer eller mapper.</string>
 </resources>

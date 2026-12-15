@@ -490,4 +490,5 @@
     <string name="settings_category_controls">Irányítás</string>
     <string name="settings_category_more">Továbbiak</string>
     <string name="cheats_read_failed">Nem sikerült beolvasni a játék csalásfájlját. Próbáld újra.</string>
+    <string name="no_document_picker">Ezen az eszközön nincs alkalmazás fájlok vagy mappák kiválasztásához.</string>
 </resources>

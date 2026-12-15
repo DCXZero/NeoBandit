@@ -53,7 +53,7 @@ class CacheCleanerWork(
 
             WorkManager.getInstance(applicationContext).enqueueUniqueWork(
                 UNIQUE_WORK_ID,
-                ExistingWorkPolicy.APPEND,
+                ExistingWorkPolicy.APPEND_OR_REPLACE,
                 OneTimeWorkRequestBuilder<CacheCleanerWork>()
                     .setInputData(inputData)
                     .build(),

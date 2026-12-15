@@ -509,4 +509,5 @@
     <string name="settings_category_controls">Kontroller</string>
     <string name="settings_category_more">Mer</string>
     <string name="cheats_read_failed">Kunne ikke lese juksefilen for dette spillet. Prøv igjen.</string>
+    <string name="no_document_picker">Denne enheten har ingen app for å velge filer eller mapper.</string>
 </resources>

@@ -61,15 +61,22 @@ class CoreUpdateWork(
                 inputData
                     .getStringArray(KEY_CORES)
                     ?.mapNotNull { name -> runCatching { CoreID.valueOf(name) }.getOrNull() }
-            cores =
-                requested ?: retrogradeDatabase
-                    .gameDao()
-                    .selectSystems()
-                    .asFlow()
-                    .map { GameSystem.findById(it) }
-                    .map { coresSelection.getCoreConfigForSystem(it) }
-                    .map { it.coreID }
-                    .toList()
+            // Requests replaced by a newer one, or that failed earlier, are included again.
+            val pending = LibraryIndexScheduler.PendingCoreRequests.get(applicationContext)
+            val library =
+                if (requested != null) {
+                    emptyList()
+                } else {
+                    retrogradeDatabase
+                        .gameDao()
+                        .selectSystems()
+                        .asFlow()
+                        .map { GameSystem.findById(it) }
+                        .map { coresSelection.getCoreConfigForSystem(it) }
+                        .map { it.coreID }
+                        .toList()
+                }
+            cores = (library + requested.orEmpty() + pending).distinct()
 
             coreUpdater.downloadCores(applicationContext, cores)
         } catch (e: Throwable) {
@@ -86,14 +93,30 @@ class CoreUpdateWork(
         }
 
         // Lemuroid-S: cores left out for lack of storage get a notification saying so.
-        val missing =
-            runCatching { coreUpdater.coreStatus(applicationContext, cores).values.count { !it.installed } }
-                .getOrDefault(0)
+        val status = runCatching { coreUpdater.coreStatus(applicationContext, cores) }.getOrNull()
+        status?.let {
+            LibraryIndexScheduler.PendingCoreRequests.remove(
+                applicationContext,
+                it
+                    .filterValues { s ->
+                        s.installed
+                    }.keys,
+            )
+        }
+        val missing = status?.values?.count { !it.installed } ?: 0
+        val askedFor = !inputData.getStringArray(KEY_CORES).isNullOrEmpty()
         if (missing > 0 && LowStorage.explains(applicationContext, error)) {
             notificationsManager.showResult(
                 NotificationsManager.CORE_INSTALL_RESULT_NOTIFICATION_ID,
                 applicationContext.getString(R.string.storage_full_title),
                 applicationContext.getString(R.string.storage_full_cores),
+            )
+        } else if (askedFor && (error != null || missing > 0)) {
+            // Cores the user asked for: say they didn't download (they're tried again next time).
+            notificationsManager.showResult(
+                NotificationsManager.CORE_INSTALL_RESULT_NOTIFICATION_ID,
+                applicationContext.getString(com.swordfish.lemuroid.ext.R.string.installing_core_notification_title),
+                applicationContext.getString(R.string.core_download_failed),
             )
         }
 

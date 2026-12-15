@@ -1,6 +1,7 @@
 package com.swordfish.lemuroid.app.shared.library
 
 import android.content.Context
+import androidx.work.NetworkType
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import com.swordfish.lemuroid.app.shared.covers.CoversImportWork
@@ -79,10 +80,15 @@ class PendingOperationsMonitor(
             .map { if (operation.isPeriodic) isPeriodicJobRunning(it) else isJobRunning(it) }
 
     private fun isJobRunning(workInfos: List<WorkInfo>): Boolean {
-        // Lemuroid-S: downloads waiting for Wi-Fi aren't running: they mustn't block games meanwhile.
+        // Lemuroid-S: work waiting for a network (Wi-Fi, or offline) isn't running and mustn't
+        // show as busy or block games meanwhile.
         return workInfos.any {
             it.state == WorkInfo.State.RUNNING ||
-                (it.state == WorkInfo.State.ENQUEUED && DownloadSettings.WAITS_FOR_WIFI_TAG !in it.tags)
+                (
+                    it.state == WorkInfo.State.ENQUEUED &&
+                        DownloadSettings.WAITS_FOR_WIFI_TAG !in it.tags &&
+                        it.constraints.requiredNetworkType == NetworkType.NOT_REQUIRED
+                )
         }
     }
 

@@ -97,14 +97,16 @@ class CoverStore(
             mainFolderListingsRoot = rootValue
         }
         val key = "${target.mainFolderSystem}/${target.artworkType.folderName}"
-        return mainFolderListings.getOrPut(key) {
-            val folder =
-                runCatching {
-                    mainFolder.folder(MainFolder.COVERS, target.mainFolderSystem, target.artworkType.folderName)
-                }.getOrNull()
-            val files = runCatching { folder?.children()?.mapValues { it.value.uri } }.getOrNull() ?: emptyMap()
-            MainFolderListing(folder, ConcurrentHashMap(files))
-        }
+        mainFolderListings[key]?.let { return it }
+        val folder =
+            runCatching {
+                mainFolder.folder(MainFolder.COVERS, target.mainFolderSystem, target.artworkType.folderName)
+            }.getOrNull()
+        val files = runCatching { folder?.children()?.mapValues { it.value.uri } ?: emptyMap() }.getOrNull()
+        // A listing that failed (folder briefly unavailable) isn't kept: it's tried again next time.
+        if (files == null) return MainFolderListing(null, ConcurrentHashMap())
+        val listing = MainFolderListing(folder, ConcurrentHashMap(files))
+        return mainFolderListings.putIfAbsent(key, listing) ?: listing
     }
 
     private fun findInMainFolder(target: CoverTarget): Uri? {
@@ -123,7 +125,9 @@ class CoverStore(
         // otherwise both create it ("Game.png" and "Game (1).png").
         synchronized(listing) {
             listing.files[fileName]?.let { return it }
-            return runCatching { folder.write(fileName, bytes, null) }
+            // Written over a copy the cached listing doesn't know about, instead of a second file.
+            val existing = runCatching { folder.children()[fileName] }.getOrNull()
+            return runCatching { folder.write(fileName, bytes, existing) }
                 .onSuccess { listing.files[fileName] = it }
                 .onFailure { Timber.w(it, "Could not store artwork $fileName in the Lemuroid-S folder") }
                 .getOrNull()

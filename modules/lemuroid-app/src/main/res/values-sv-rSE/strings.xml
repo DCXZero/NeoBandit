@@ -509,4 +509,5 @@
     <string name="settings_category_controls">Kontroller</string>
     <string name="settings_category_more">Mer</string>
     <string name="cheats_read_failed">Det gick inte att läsa spelets fuskfil. Försök igen.</string>
+    <string name="no_document_picker">Den här enheten har ingen app för att välja filer eller mappar.</string>
 </resources>

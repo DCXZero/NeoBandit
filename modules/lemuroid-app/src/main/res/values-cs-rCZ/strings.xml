@@ -510,4 +510,5 @@
     <string name="settings_category_controls">Ovládání</string>
     <string name="settings_category_more">Další</string>
     <string name="cheats_read_failed">Soubor s cheaty této hry nelze přečíst. Zkuste to znovu.</string>
+    <string name="no_document_picker">Toto zařízení nemá aplikaci pro výběr souborů nebo složek.</string>
 </resources>

@@ -95,6 +95,7 @@ import com.swordfish.lemuroid.app.shared.cheats.CheatFileImport
 import com.swordfish.lemuroid.app.shared.cheats.CheatSession
 import com.swordfish.lemuroid.app.shared.cheats.CheatStore
 import com.swordfish.lemuroid.app.shared.cheats.GameCrc
+import com.swordfish.lemuroid.app.shared.settings.launchPicker
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import com.swordfish.lemuroid.lib.storage.LowStorage
@@ -409,12 +410,12 @@ fun GameMenuCheatsScreen(
                                 GridButton(
                                     text = stringResource(R.string.cheats_import),
                                     enabled = cheats != null && !unreadable,
-                                    onClick = { importLauncher.launch(arrayOf("*/*")) },
+                                    onClick = { importLauncher.launchPicker(context, arrayOf("*/*")) },
                                 )
                                 GridButton(
                                     text = stringResource(R.string.cheats_export),
                                     enabled = !cheats.isNullOrEmpty(),
-                                    onClick = { exportLauncher.launch(store.exportFileName(game)) },
+                                    onClick = { exportLauncher.launchPicker(context, store.exportFileName(game)) },
                                 )
                             }
                             ButtonRow {

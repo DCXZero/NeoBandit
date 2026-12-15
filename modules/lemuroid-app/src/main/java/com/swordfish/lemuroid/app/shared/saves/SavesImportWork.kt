@@ -1,6 +1,7 @@
 package com.swordfish.lemuroid.app.shared.saves
 
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
@@ -42,12 +43,20 @@ class SavesImportWork(
         setForegroundAsync(createSyncForegroundInfo(NotificationsManager.SAVES_IMPORT_NOTIFICATION_ID, notification))
 
         val result =
-            runCatching { savesImporter.importFrom(folder) }
-                .onFailure { Timber.e(it, "Saves import failed") }
-                .getOrNull()
+            try {
+                runCatching { savesImporter.importFrom(folder) }
+                    .onFailure { Timber.e(it, "Saves import failed") }
+                    .getOrNull()
+            } finally {
+                if (inputData.getBoolean(KEY_RELEASE_PERMISSION, false)) releasePermission(folder)
+            }
 
         showResult(result)
         return Result.success()
+    }
+
+    private fun releasePermission(uri: Uri) {
+        runCatching { applicationContext.contentResolver.releasePersistableUriPermission(uri, READ) }
     }
 
     private fun showResult(result: SavesImporter.Result?) {
@@ -86,16 +95,24 @@ class SavesImportWork(
     companion object {
         val UNIQUE_WORK_ID: String = SavesImportWork::class.java.simpleName
         private const val KEY_FOLDER = "folder"
+        private const val KEY_RELEASE_PERMISSION = "release_permission"
+        private const val READ = Intent.FLAG_GRANT_READ_URI_PERMISSION
 
         fun start(
             context: Context,
             folder: Uri,
         ) {
+            // The picker's access ends with the screen that asked: kept for the import, then given back
+            // (unless the app already kept it, e.g. it's the Lemuroid-S folder).
+            val resolver = context.contentResolver
+            val alreadyKept = resolver.persistedUriPermissions.any { it.uri == folder && it.isReadPermission }
+            val taken = !alreadyKept && runCatching { resolver.takePersistableUriPermission(folder, READ) }.isSuccess
             WorkManager.getInstance(context.applicationContext).enqueueUniqueWork(
                 UNIQUE_WORK_ID,
-                ExistingWorkPolicy.KEEP,
+                // A second import runs after the first one instead of being dropped.
+                ExistingWorkPolicy.APPEND_OR_REPLACE,
                 OneTimeWorkRequestBuilder<SavesImportWork>()
-                    .setInputData(workDataOf(KEY_FOLDER to folder.toString()))
+                    .setInputData(workDataOf(KEY_FOLDER to folder.toString(), KEY_RELEASE_PERMISSION to taken))
                     .build(),
             )
         }

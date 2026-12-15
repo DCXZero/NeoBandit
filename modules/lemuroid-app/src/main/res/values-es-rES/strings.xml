@@ -510,4 +510,5 @@
     <string name="settings_category_controls">Controles</string>
     <string name="settings_category_more">Más</string>
     <string name="cheats_read_failed">No se pudo leer el archivo de trucos de este juego. Inténtalo de nuevo.</string>
+    <string name="no_document_picker">Este dispositivo no tiene ninguna aplicación para elegir archivos o carpetas.</string>
 </resources>

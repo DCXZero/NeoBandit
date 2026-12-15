@@ -510,4 +510,5 @@
     <string name="settings_category_controls">Controlos</string>
     <string name="settings_category_more">Mais</string>
     <string name="cheats_read_failed">Não foi possível ler o ficheiro de batotas deste jogo. Tenta novamente.</string>
+    <string name="no_document_picker">Este dispositivo não tem nenhuma aplicação para escolher ficheiros ou pastas.</string>
 </resources>

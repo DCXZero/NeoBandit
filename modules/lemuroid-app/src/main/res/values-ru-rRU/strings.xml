@@ -511,4 +511,5 @@
     <string name="settings_category_controls">Управление</string>
     <string name="settings_category_more">Ещё</string>
     <string name="cheats_read_failed">Не удалось прочитать файл читов этой игры. Попробуйте ещё раз.</string>
+    <string name="no_document_picker">На этом устройстве нет приложения для выбора файлов или папок.</string>
 </resources>

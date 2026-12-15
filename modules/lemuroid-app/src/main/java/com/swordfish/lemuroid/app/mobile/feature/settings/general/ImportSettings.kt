@@ -30,6 +30,7 @@ import com.swordfish.lemuroid.app.mobile.shared.compose.ui.WarningBox
 import com.swordfish.lemuroid.app.shared.covers.CoversImportWork
 import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor
 import com.swordfish.lemuroid.app.shared.saves.SavesImportWork
+import com.swordfish.lemuroid.app.shared.settings.launchPicker
 import com.swordfish.lemuroid.app.shared.storage.FolderPickerContract
 import com.swordfish.lemuroid.app.shared.storage.RetroArchFolder
 import com.swordfish.lemuroid.app.shared.storage.rememberRetroArchFolderAccess
@@ -95,9 +96,9 @@ fun ImportSavesDialog(
                     titleId = R.string.import_source_retroarch,
                     descriptionId = R.string.import_source_retroarch_description.takeIf { retroArchNeedsPicker },
                 ) { choose { retroArch() } }
-                ImportSourceButton(R.string.import_source_folder) { choose { folder.launch(null) } }
+                ImportSourceButton(R.string.import_source_folder) { choose { folder.launchPicker(context, null) } }
                 ImportSourceButton(R.string.import_source_zip) {
-                    choose { zipFile.launch(arrayOf("application/zip", "application/x-zip-compressed")) }
+                    choose { zipFile.launchPicker(context, arrayOf("application/zip", "application/x-zip-compressed")) }
                 }
             }
         },

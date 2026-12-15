@@ -490,4 +490,5 @@
     <string name="settings_category_controls">Kontroles</string>
     <string name="settings_category_more">Meer</string>
     <string name="cheats_read_failed">Kon nie hierdie speletjie se kullerylêer lees nie. Probeer weer.</string>
+    <string name="no_document_picker">Hierdie toestel het geen program om lêers of vouers te kies nie.</string>
 </resources>
