@@ -44,6 +44,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -158,10 +159,10 @@ internal fun FirstLaunchSetupScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var status by remember { mutableStateOf(readStatus(context)) }
-    var importStarted by remember { mutableStateOf(false) }
-    var importSkipped by remember { mutableStateOf(false) }
-    var microphoneSkipped by remember { mutableStateOf(false) }
-    var showImportDialog by remember { mutableStateOf(false) }
+    var importStarted by rememberSaveable { mutableStateOf(false) }
+    var importSkipped by rememberSaveable { mutableStateOf(false) }
+    var microphoneSkipped by rememberSaveable { mutableStateOf(false) }
+    var showImportDialog by rememberSaveable { mutableStateOf(false) }
     val refresh = { status = readStatus(context) }
 
     // Lemuroid-S: no scanning or downloading until the Data saver card is answered.

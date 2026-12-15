@@ -53,7 +53,7 @@ object OrientationSettings {
         val key = activity.getString(R.string.pref_key_menus_portrait)
         val listener =
             SharedPreferences.OnSharedPreferenceChangeListener { _, changedKey ->
-                if (changedKey == key) apply(activity)
+                if (changedKey == key || changedKey == null) apply(activity)
             }
         preferences(activity).registerOnSharedPreferenceChangeListener(listener)
         return listener

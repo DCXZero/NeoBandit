@@ -493,4 +493,5 @@
     <string name="cheats_read_failed">No s\'ha pogut llegir el fitxer de trucs d\'aquest joc. Torna-ho a provar.</string>
     <string name="no_document_picker">Aquest dispositiu no té cap aplicació per triar fitxers o carpetes.</string>
     <string name="game_toast_save_state_failed">Ara no es pot desar un estat</string>
+    <string name="notification_channel_results">Resultats</string>
 </resources>

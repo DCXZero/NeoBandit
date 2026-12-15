@@ -13,7 +13,8 @@ val TILT_CONFIGURATION_CROSS = TiltConfiguration.Cross(0)
 val TILT_CONFIGURATION_ANALOG_LEFT = TiltConfiguration.Analog(1)
 val TILT_CONFIGURATION_ANALOG_RIGHT = TiltConfiguration.Analog(2)
 val TILT_CONFIGURATION_L_R = TiltConfiguration.ButtonPair(KeyEvent.KEYCODE_BUTTON_L1, KeyEvent.KEYCODE_BUTTON_R1)
-val TILT_CONFIGURATION_L1_R1 = TiltConfiguration.ButtonPair(KeyEvent.KEYCODE_BUTTON_L1, KeyEvent.KEYCODE_BUTTON_R1)
+val TILT_CONFIGURATION_L1_R1 =
+    TiltConfiguration.ButtonPair(KeyEvent.KEYCODE_BUTTON_L1, KeyEvent.KEYCODE_BUTTON_R1, numbered = true)
 val TILT_CONFIGURATION_L2_R2 = TiltConfiguration.ButtonPair(KeyEvent.KEYCODE_BUTTON_L2, KeyEvent.KEYCODE_BUTTON_R2)
 
 sealed interface TiltConfiguration : Serializable {
@@ -52,6 +53,8 @@ sealed interface TiltConfiguration : Serializable {
     data class ButtonPair(
         val leftButtonId: Int,
         val rightButtonId: Int,
+        // Only tells "L/R" and "L1/R1" apart in the menu (same buttons, named after the console).
+        val numbered: Boolean = false,
     ) : TiltConfiguration {
         override fun process(values: FloatArray): InputState {
             val xTilt = values[0]

@@ -60,6 +60,7 @@ import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidGameTexts
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidSmallGameImage
+import com.swordfish.lemuroid.app.shared.settings.launchPicker
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import timber.log.Timber
 
@@ -129,7 +130,8 @@ private fun ContextActionContent(
 
     val imagePickerLauncher =
         rememberLauncherForActivityResult(
-            contract = ActivityResultContracts.GetContent(),
+            // OpenDocument: its access can be kept (GetContent's ends with the app).
+            contract = ActivityResultContracts.OpenDocument(),
         ) { uri: Uri? ->
             if (uri != null) {
                 try {
@@ -235,7 +237,7 @@ private fun ContextActionContent(
                 label = stringResource(id = R.string.game_context_menu_add_custom_artwork),
                 icon = Icons.Default.Image,
                 onClick = {
-                    imagePickerLauncher.launch("image/*")
+                    imagePickerLauncher.launchPicker(context, arrayOf("image/*"))
                 },
             )
         }
@@ -243,7 +245,7 @@ private fun ContextActionContent(
 
     if (showCustomNameDialog) {
         CustomNameDialog(
-            initialName = selectedGame.fileName,
+            initialName = selectedGame.customName ?: selectedGame.fileName.substringBeforeLast('.'),
             onDismiss = { showCustomNameDialog = false },
             onConfirm = { newName ->
                 showCustomNameDialog = false

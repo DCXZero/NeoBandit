@@ -512,4 +512,5 @@
     <string name="cheats_read_failed">Soubor s cheaty této hry nelze přečíst. Zkuste to znovu.</string>
     <string name="no_document_picker">Toto zařízení nemá aplikaci pro výběr souborů nebo složek.</string>
     <string name="game_toast_save_state_failed">Stav teď nelze uložit</string>
+    <string name="notification_channel_results">Výsledky</string>
 </resources>

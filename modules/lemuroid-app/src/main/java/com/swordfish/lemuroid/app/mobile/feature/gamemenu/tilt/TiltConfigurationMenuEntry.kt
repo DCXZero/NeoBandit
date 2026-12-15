@@ -29,7 +29,7 @@ enum class TiltConfigurationMenuEntry(
         R.string.tilt_configuration_buttons_l_r,
     ),
     TILT_CONFIGURATION_L1_R1(
-        TiltConfiguration.ButtonPair(KeyEvent.KEYCODE_BUTTON_L1, KeyEvent.KEYCODE_BUTTON_R1),
+        TiltConfiguration.ButtonPair(KeyEvent.KEYCODE_BUTTON_L1, KeyEvent.KEYCODE_BUTTON_R1, numbered = true),
         R.string.tilt_configuration_buttons_l1_r1,
     ),
     TILT_CONFIGURATION_L2_R2(

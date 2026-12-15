@@ -3,8 +3,10 @@ package com.swordfish.lemuroid.app.mobile.feature.search
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import androidx.paging.Pager
+import androidx.paging.PagingConfig
 import androidx.paging.PagingData
-import com.swordfish.lemuroid.common.paging.buildFlowPaging
+import androidx.paging.cachedIn
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -37,10 +39,10 @@ class SearchViewModel(
         queryString
             .debounce(400.milliseconds)
             .flatMapLatest {
-                buildFlowPaging(20, viewModelScope) {
-                    retrogradeDb.gameSearchDao().search(it)
-                }
-            }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), PagingData.empty())
+                // Cached once below, not per query: each query's cache would stay alive.
+                Pager(PagingConfig(20)) { retrogradeDb.gameSearchDao().search(it) }.flow
+            }.cachedIn(viewModelScope)
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), PagingData.empty())
 
     val searchState: Flow<UIState> =
         queryString

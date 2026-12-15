@@ -54,10 +54,10 @@ fun SaveSyncSettingsScreen(
                 },
                 subtitle = { Text(text = saveSyncState.configInfo) },
                 enabled = !isSyncInProgress,
-                onClick = { context.startActivity(Intent(context, saveSyncState.settingsActivity)) },
+                onClick = { saveSyncState.settingsActivity?.let { context.startActivity(Intent(context, it)) } },
             )
             LemuroidSettingsSwitch(
-                state = booleanPreferenceState(R.string.pref_key_save_sync_enable, default = false),
+                state = booleanPreferenceState(R.string.pref_key_save_sync_enable, default = true),
                 title = { Text(text = stringResource(id = R.string.settings_save_sync_include_saves)) },
                 subtitle = {
                     Text(

@@ -22,10 +22,11 @@ fun MetaSystemsScreen(
     navController: NavController,
     viewModel: MetaSystemsViewModel,
 ) {
-    val metaSystems = viewModel.availableMetaSystems.collectAsState(emptyList())
+    // null until loaded: "no games" isn't shown while the list is still loading.
+    val metaSystems = viewModel.availableMetaSystems.collectAsState(null).value ?: return
     MetaSystemsScreen(
         modifier = modifier,
-        metaSystems = metaSystems.value,
+        metaSystems = metaSystems,
         onSystemClicked = { navController.navigate("systems/${it.metaSystem.name}") },
     )
 }
@@ -37,7 +38,7 @@ private fun MetaSystemsScreen(
     onSystemClicked: (MetaSystemInfo) -> Unit,
 ) {
     if (metaSystems.isEmpty()) {
-        LemuroidEmptyView()
+        LemuroidEmptyView(modifier = modifier)
         return
     }
 

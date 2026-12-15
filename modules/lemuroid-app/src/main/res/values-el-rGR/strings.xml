@@ -511,4 +511,5 @@
     <string name="cheats_read_failed">Δεν ήταν δυνατή η ανάγνωση του αρχείου κόλπων αυτού του παιχνιδιού. Δοκίμασε ξανά.</string>
     <string name="no_document_picker">Αυτή η συσκευή δεν έχει εφαρμογή για επιλογή αρχείων ή φακέλων.</string>
     <string name="game_toast_save_state_failed">Δεν είναι δυνατή η αποθήκευση κατάστασης τώρα</string>
+    <string name="notification_channel_results">Αποτελέσματα</string>
 </resources>

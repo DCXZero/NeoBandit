@@ -492,4 +492,5 @@
     <string name="cheats_read_failed">Nem sikerült beolvasni a játék csalásfájlját. Próbáld újra.</string>
     <string name="no_document_picker">Ezen az eszközön nincs alkalmazás fájlok vagy mappák kiválasztásához.</string>
     <string name="game_toast_save_state_failed">Most nem lehet állapotot menteni</string>
+    <string name="notification_channel_results">Eredmények</string>
 </resources>

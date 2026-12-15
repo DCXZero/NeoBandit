@@ -38,7 +38,7 @@ class NotificationsManager(
 
         val builder =
             NotificationCompat
-                .Builder(applicationContext, DEFAULT_CHANNEL_ID)
+                .Builder(applicationContext, RESULTS_CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_lemuroid_tiny)
                 .setContentTitle(title)
                 .setContentText(applicationContext.getString(R.string.game_running_notification_message))
@@ -115,7 +115,7 @@ class NotificationsManager(
         ) {
             return
         }
-        createDefaultNotificationChannel()
+        createResultsNotificationChannel()
         val openApp =
             applicationContext.packageManager.getLaunchIntentForPackage(applicationContext.packageName)?.let {
                 // Lemuroid-S: opening the app from a notification never starts the last game.
@@ -124,7 +124,7 @@ class NotificationsManager(
             }
         val notification =
             NotificationCompat
-                .Builder(applicationContext, DEFAULT_CHANNEL_ID)
+                .Builder(applicationContext, RESULTS_CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_lemuroid_tiny)
                 .setContentTitle(title)
                 .setContentText(message)
@@ -219,6 +219,17 @@ class NotificationsManager(
         return builder.build()
     }
 
+    /** Results stay visible in the status bar (the progress channel is the quietest kind), without sound. */
+    private fun createResultsNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val name = applicationContext.getString(R.string.notification_channel_results)
+            val channel = NotificationChannel(RESULTS_CHANNEL_ID, name, NotificationManager.IMPORTANCE_LOW)
+            ContextCompat
+                .getSystemService(applicationContext, NotificationManager::class.java)
+                ?.createNotificationChannel(channel)
+        }
+    }
+
     private fun createDefaultNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val name = applicationContext.getString(R.string.notification_channel_name)
@@ -235,6 +246,7 @@ class NotificationsManager(
         /** Lemuroid-S: set on the intent of a notification's tap ("Open last game on start" skips it). */
         const val EXTRA_FROM_NOTIFICATION = "from_notification"
         const val DEFAULT_CHANNEL_ID = "DEFAULT_CHANNEL_ID"
+        const val RESULTS_CHANNEL_ID = "RESULTS_CHANNEL_ID"
 
         const val LIBRARY_INDEXING_NOTIFICATION_ID = 1
         const val SAVE_SYNC_NOTIFICATION_ID = 2

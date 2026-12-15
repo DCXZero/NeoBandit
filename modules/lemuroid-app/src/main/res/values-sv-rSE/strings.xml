@@ -511,4 +511,5 @@
     <string name="cheats_read_failed">Det gick inte att läsa spelets fuskfil. Försök igen.</string>
     <string name="no_document_picker">Den här enheten har ingen app för att välja filer eller mappar.</string>
     <string name="game_toast_save_state_failed">Kan inte spara ett tillstånd nu</string>
+    <string name="notification_channel_results">Resultat</string>
 </resources>

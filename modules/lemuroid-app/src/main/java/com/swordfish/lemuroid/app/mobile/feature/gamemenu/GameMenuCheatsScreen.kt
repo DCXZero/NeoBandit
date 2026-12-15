@@ -100,6 +100,7 @@ import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import com.swordfish.lemuroid.lib.storage.LowStorage
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -190,8 +191,11 @@ fun GameMenuCheatsScreen(
     suspend fun <T> withCheats(block: suspend (List<Cheat>) -> T): T =
         storeLock.withLock { block(cheats ?: emptyList()) }
 
+    // Once written, the game's cheats list is updated even if the page closes meanwhile.
     suspend fun changeCheats(op: (List<Cheat>) -> List<Cheat>) =
-        withCheats { current -> update(withContext(Dispatchers.IO) { op(current) }) }
+        withCheats { current ->
+            withContext(NonCancellable) { update(withContext(Dispatchers.IO) { op(current) }) }
+        }
 
     val systemName =
         remember(game.systemId) { runCatching { GameSystem.findById(game.systemId).titleResId }.getOrNull() }

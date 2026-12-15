@@ -163,3 +163,17 @@ enum class MainNavigationRoutes(
     SYSTEMS(MainRoute.SYSTEMS, R.string.title_systems, Icons.Filled.VideogameAsset, Icons.Outlined.VideogameAsset),
     SEARCH(MainRoute.SEARCH, R.string.title_search, Icons.Filled.Search, Icons.Outlined.Search),
 }
+
+/**
+ * Lemuroid-S: back one page, never leaving an empty screen. A page opened on its own (e.g. straight
+ * from the TV home) has nothing under it: it goes to its parent page instead.
+ */
+fun NavController.goBack(current: MainRoute) {
+    if (previousBackStackEntry != null) {
+        popBackStack()
+        return
+    }
+    val parent = current.parent ?: return
+    val currentId = currentDestination?.id ?: return
+    navigate(parent.route) { popUpTo(currentId) { inclusive = true } }
+}

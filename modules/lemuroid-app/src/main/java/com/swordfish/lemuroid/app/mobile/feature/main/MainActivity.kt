@@ -442,7 +442,7 @@ class MainActivity :
                     composable(MainRoute.SETTINGS_DOWNLOADS) {
                         com.swordfish.lemuroid.app.mobile.feature.settings.general.DownloadsScreen(
                             modifier = Modifier.padding(padding),
-                            onStarted = { navController.popBackStack() },
+                            onStarted = { navController.goBack(MainRoute.SETTINGS_DOWNLOADS) },
                         )
                     }
                     composable(MainRoute.SETTINGS_VIDEO_FILTER) {

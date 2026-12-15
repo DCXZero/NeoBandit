@@ -343,7 +343,8 @@ fun rememberStringPreference(
     DisposableEffect(key) {
         val listener =
             SharedPreferences.OnSharedPreferenceChangeListener { prefs, changedKey ->
-                if (changedKey == key) state.value = prefs.getString(key, default) ?: default
+                // null: all settings were cleared (Reset settings).
+                if (changedKey == key || changedKey == null) state.value = prefs.getString(key, default) ?: default
             }
         preferences.registerOnSharedPreferenceChangeListener(listener)
         onDispose { preferences.unregisterOnSharedPreferenceChangeListener(listener) }
@@ -363,7 +364,8 @@ fun rememberBooleanPreference(
     DisposableEffect(key) {
         val listener =
             SharedPreferences.OnSharedPreferenceChangeListener { prefs, changedKey ->
-                if (changedKey == key) state.value = prefs.getBoolean(key, default)
+                // null: all settings were cleared (Reset settings).
+                if (changedKey == key || changedKey == null) state.value = prefs.getBoolean(key, default)
             }
         preferences.registerOnSharedPreferenceChangeListener(listener)
         onDispose { preferences.unregisterOnSharedPreferenceChangeListener(listener) }

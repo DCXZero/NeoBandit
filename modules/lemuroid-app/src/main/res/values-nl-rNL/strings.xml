@@ -511,4 +511,5 @@
     <string name="cheats_read_failed">Kan het cheatbestand van deze game niet lezen. Probeer het opnieuw.</string>
     <string name="no_document_picker">Dit apparaat heeft geen app om bestanden of mappen te kiezen.</string>
     <string name="game_toast_save_state_failed">Kan nu geen status opslaan</string>
+    <string name="notification_channel_results">Resultaten</string>
 </resources>

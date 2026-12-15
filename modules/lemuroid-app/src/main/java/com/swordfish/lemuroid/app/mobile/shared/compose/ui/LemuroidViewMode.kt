@@ -71,7 +71,7 @@ enum class LemuroidViewMode(
         DisposableEffect(this) {
             val listener =
                 SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
-                    if (key == preferenceKey) state.value = read(prefs)
+                    if (key == preferenceKey || key == null) state.value = read(prefs)
                 }
             preferences.registerOnSharedPreferenceChangeListener(listener)
             onDispose { preferences.unregisterOnSharedPreferenceChangeListener(listener) }

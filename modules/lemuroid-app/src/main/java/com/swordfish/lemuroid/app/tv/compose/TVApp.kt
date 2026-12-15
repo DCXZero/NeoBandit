@@ -1096,7 +1096,7 @@ private fun rememberTVLayout(key: TVLayoutKey): LemuroidLayout {
     DisposableEffect(key) {
         val listener =
             SharedPreferences.OnSharedPreferenceChangeListener { prefs, changed ->
-                if (changed == key.preferenceKey) layout = read(prefs)
+                if (changed == key.preferenceKey || changed == null) layout = read(prefs)
             }
         preferences.registerOnSharedPreferenceChangeListener(listener)
         onDispose { preferences.unregisterOnSharedPreferenceChangeListener(listener) }
@@ -1948,7 +1948,7 @@ private fun GameOptionsDialog(
         }
     if (renaming) {
         CustomNameDialog(
-            initialName = game.fileName,
+            initialName = game.customName ?: game.fileName.substringBeforeLast('.'),
             onDismiss = { renaming = false },
             onConfirm = { name ->
                 gameInteractor.onSetCustomName(game, name)

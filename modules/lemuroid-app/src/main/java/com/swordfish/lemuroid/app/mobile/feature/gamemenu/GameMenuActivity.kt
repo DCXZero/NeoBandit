@@ -222,7 +222,16 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                             enter = fadeIn(tween(SCREEN_FADE_MS)),
                             exit = fadeOut(tween(SCREEN_FADE_MS)),
                         ) {
-                            IconButton(onClick = { navController.popBackStack() }) {
+                            IconButton(
+                                // Two quick taps mustn't go back past the first page (an empty menu).
+                                onClick = {
+                                    if (navController.previousBackStackEntry !=
+                                        null
+                                    ) {
+                                        navController.popBackStack()
+                                    }
+                                },
+                            ) {
                                 Icon(
                                     Icons.AutoMirrored.Filled.ArrowBack,
                                     stringResource(R.string.back),
@@ -264,9 +273,12 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                         composable(GameMenuRoute.CHOICE) {
                             val choice = pendingChoice.value
                             if (choice != null) {
-                                SettingsChoicePage(choice, onDone = { navController.popBackStack() })
+                                SettingsChoicePage(
+                                    choice,
+                                    onDone = { navController.popBackStack(GameMenuRoute.CHOICE.route, true) },
+                                )
                             } else {
-                                LaunchedEffect(Unit) { navController.popBackStack() }
+                                LaunchedEffect(Unit) { navController.popBackStack(GameMenuRoute.CHOICE.route, true) }
                             }
                         }
                         composable(GameMenuRoute.VIDEO_FILTER) {
