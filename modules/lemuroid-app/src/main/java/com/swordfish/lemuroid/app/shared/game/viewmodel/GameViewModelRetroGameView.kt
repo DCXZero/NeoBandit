@@ -473,7 +473,7 @@ class GameViewModelRetroGameView(
     private suspend fun initializeCoreVariablesFlow() {
         try {
             waitRetroGameViewInitialized()
-            val options = coreVariablesManager.getOptionsForCore(system.id, systemCoreConfig, loadedGameFileName)
+            val options = coreVariablesManager.getOptionsForCore(systemCoreConfig, loadedGameFileName)
             automaticControllerActive = controllerConfigsManager.usesAutomatic(system.id, systemCoreConfig)
             updateCoreVariables(withScreenLayout(options, landscape ?: isLandscape()))
         } catch (e: Exception) {

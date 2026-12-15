@@ -38,7 +38,7 @@ object LibraryIndexScheduler {
                 CORE_UPDATE_WORK_ID,
                 // One queued update is enough; asked-for cores are kept in PendingCoreRequests.
                 ExistingWorkPolicy.KEEP,
-                coreWorkRequest(applicationContext, null, DownloadSettings.wifiOnly(applicationContext)),
+                coreWorkRequest(null, DownloadSettings.wifiOnly(applicationContext)),
             ).enqueue()
     }
 
@@ -56,7 +56,7 @@ object LibraryIndexScheduler {
                 .beginUniqueWork(
                     CORE_UPDATE_WORK_ID,
                     ExistingWorkPolicy.APPEND_OR_REPLACE,
-                    coreWorkRequest(applicationContext, cores, true),
+                    coreWorkRequest(cores, true),
                 ).enqueue()
             return
         }
@@ -67,13 +67,12 @@ object LibraryIndexScheduler {
             .beginUniqueWork(
                 CORE_UPDATE_WORK_ID,
                 ExistingWorkPolicy.REPLACE,
-                coreWorkRequest(applicationContext, cores, false),
-            ).then(coreWorkRequest(applicationContext, null, DownloadSettings.wifiOnly(applicationContext)))
+                coreWorkRequest(cores, false),
+            ).then(coreWorkRequest(null, DownloadSettings.wifiOnly(applicationContext)))
             .enqueue()
     }
 
     private fun coreWorkRequest(
-        applicationContext: Context,
         cores: List<CoreID>?,
         wifiOnly: Boolean,
     ): OneTimeWorkRequest {

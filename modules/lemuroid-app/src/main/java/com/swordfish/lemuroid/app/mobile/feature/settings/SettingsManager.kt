@@ -48,8 +48,7 @@ class SettingsManager(
         return if (own == SYSTEM_DEFAULT) screenFilter() else migrated(own)
     }
 
-    /** Lemuroid-S: a removed filter read before its stored value is migrated (xBR is now HD). */
-    private fun migrated(filter: String) = if (filter == REMOVED_XBR_FILTER) HD_FILTER else filter
+    private fun migrated(filter: String) = migratedFilter(filter)
 
     suspend fun hdMode(systemDbName: String) = screenFilter(systemDbName) == HD_FILTER
 
@@ -206,6 +205,9 @@ class SettingsManager(
 
         /** Stored for a system that follows the general setting (per-system filter...). */
         const val SYSTEM_DEFAULT = "default"
+
+        /** Lemuroid-S: a removed filter read before its stored value is migrated (xBR is now HD). */
+        fun migratedFilter(filter: String) = if (filter == REMOVED_XBR_FILTER) HD_FILTER else filter
 
         /** Lemuroid-S: xBR was removed; HD mode looks the same at a much lower cost. */
         fun migrateRemovedFilters(context: Context) {

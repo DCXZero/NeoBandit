@@ -81,7 +81,8 @@ object FbneoCheats {
         val romset = romset(game) ?: return false
         val folder = cheatsFolder(context)
         val parent = parentOf(context, romset)
-        if (hasFile(folder, romset, parent)) return false
+        // A clone with its parent's file may still have its own (FBNeo prefers it): look for it too.
+        if (hasOwnFile(folder, romset)) return false
         val missingMarker = marker(context, romset, MISSING_SUFFIX)
         val failedMarker = marker(context, romset, FAILED_SUFFIX)
         if (!explicit &&
@@ -90,18 +91,21 @@ object FbneoCheats {
             return false
         }
         return guardStorage(romset) {
+            val archiveFile = archiveFile(context)
             val archive = keptArchive(context)
+            // An old kept archive may lack newer files: those are asked for online.
+            val archiveStale = archive != null && isStale(archiveFile)
             val source: (String) -> Fetch =
                 if (archive != null) {
-                    { name -> archive.read(name) }
+                    { name -> archive.read(name).let { if (it is Fetch.NotFound && archiveStale) fetch(name) else it } }
                 } else {
                     { name -> fetch(name) }
                 }
             try {
-                when (obtain(folder, romset, parent, source)) {
+                when (val result = obtain(folder, romset, parent, source)) {
                     is Fetch.Found -> {
                         failedMarker.delete()
-                        true
+                        result.added
                     }
 
                     Fetch.NotFound -> {
@@ -132,8 +136,8 @@ object FbneoCheats {
         games: List<Game>,
     ): Int? {
         val file = archiveFile(context)
-        val stale = !file.exists() || System.currentTimeMillis() - file.lastModified() > ARCHIVE_MAX_AGE_MILLIS
-        if (stale && !downloadArchive(file)) return null
+        // A failed refresh keeps using the archive already there.
+        if (isStale(file) && !downloadArchive(file) && !file.exists()) return null
         val archive = runCatching { Archive(file) }.getOrNull() ?: return null
         val folder = cheatsFolder(context)
         var added = 0
@@ -141,19 +145,33 @@ object FbneoCheats {
             for (game in games) {
                 val romset = romset(game) ?: continue
                 val parent = parentOf(context, romset)
-                if (hasFile(folder, romset, parent)) continue
+                if (hasOwnFile(folder, romset)) continue
                 val gotCheats =
                     guardStorage(romset) {
-                        val result = obtain(folder, romset, parent, archive::read)
-                        if (result !is Fetch.Found) touch(marker(context, romset, MISSING_SUFFIX))
-                        result is Fetch.Found
+                        when (val result = obtain(folder, romset, parent, archive::read)) {
+                            is Fetch.Found -> {
+                                result.added
+                            }
+
+                            Fetch.NotFound -> {
+                                touch(marker(context, romset, MISSING_SUFFIX))
+                                false
+                            }
+
+                            // A read error isn't "no cheats": try again soon, not in 30 days.
+                            Fetch.Failed -> {
+                                touch(marker(context, romset, FAILED_SUFFIX))
+                                false
+                            }
+                        }
                     }
                 if (gotCheats) added++
             }
         } finally {
             archive.close()
+            // Kept only while the storage has plenty of room (also when it just filled up).
+            if (LowStorage.freeBytes(context) < KEEP_ARCHIVE_MIN_FREE_BYTES) file.delete()
         }
-        if (LowStorage.freeBytes(context) < KEEP_ARCHIVE_MIN_FREE_BYTES) file.delete()
         return added
     }
 
@@ -169,14 +187,40 @@ object FbneoCheats {
     ): Fetch {
         val own = source(romset)
         if (own is Fetch.Found) {
-            save(folder, romset, own.bytes, source, depth = 0)
-            return own
+            return if (save(
+                    folder,
+                    romset,
+                    own.bytes,
+                    source,
+                    depth = 0,
+                )
+            ) {
+                Fetch.Found(own.bytes, added = true)
+            } else {
+                Fetch.Failed
+            }
         }
         if (own is Fetch.Failed || parent == null) return own
+        // The parent's file is already there: FBNeo uses it, nothing to add.
+        if (File(folder, "$parent.ini").exists()) return Fetch.NotFound
         val parentFile = source(parent)
-        if (parentFile is Fetch.Found) save(folder, parent, parentFile.bytes, source, depth = 0)
+        if (parentFile is Fetch.Found) {
+            return if (save(folder, parent, parentFile.bytes, source, depth = 0)) {
+                Fetch.Found(parentFile.bytes, added = true)
+            } else {
+                Fetch.Failed
+            }
+        }
         return parentFile
     }
+
+    private fun hasOwnFile(
+        folder: File,
+        romset: String,
+    ) = File(folder, "$romset.ini").exists()
+
+    private fun isStale(file: File) =
+        !file.exists() || System.currentTimeMillis() - file.lastModified() > ARCHIVE_MAX_AGE_MILLIS
 
     private fun hasFile(
         folder: File,
@@ -194,8 +238,8 @@ object FbneoCheats {
             val request = Request.Builder().url(ARCHIVE_URL).build()
             archiveClient.newCall(request).execute().use { response ->
                 val body = response.body
-                if (!response.isSuccessful || body == null) return@use false
-                val temp = File(file.parentFile, file.name + ".part")
+                if (!response.isSuccessful) return@use false
+                val temp = archivePartFile(file)
                 temp.outputStream().use { body.byteStream().copyTo(it) }
                 // Only a real archive of cheat files replaces the kept one.
                 val valid = runCatching { Archive(temp).use { it.size > MIN_ARCHIVE_FILES } }.getOrDefault(false)
@@ -203,10 +247,14 @@ object FbneoCheats {
                 valid
             }
         } catch (e: IOException) {
+            // A half-written download (full storage, lost connection) only takes room.
+            archivePartFile(file).delete()
             if (LowStorage.isCause(e)) throw e
             Timber.w(e, "Could not download FBNeo cheats archive")
             false
         }
+
+    private fun archivePartFile(file: File) = File(file.parentFile, file.name + ".part")
 
     private fun keptArchive(context: Context): Archive? =
         archiveFile(context).takeIf { it.exists() }?.let { runCatching { Archive(it) }.getOrNull() }
@@ -240,6 +288,8 @@ object FbneoCheats {
     private sealed interface Fetch {
         class Found(
             val bytes: ByteArray,
+            /** Whether a file was saved (set by [obtain]). */
+            val added: Boolean = false,
         ) : Fetch
 
         object NotFound : Fetch
@@ -254,8 +304,8 @@ object FbneoCheats {
             httpClient.newCall(request).execute().use { response ->
                 when {
                     response.isSuccessful -> {
-                        val bytes = response.body?.bytes()
-                        if (bytes != null && CHEAT_FILE.containsMatchIn(String(bytes, Charsets.ISO_8859_1))) {
+                        val bytes = response.body.bytes()
+                        if (CHEAT_FILE.containsMatchIn(String(bytes, Charsets.ISO_8859_1))) {
                             Fetch.Found(bytes)
                         } else {
                             Fetch.Failed
@@ -276,26 +326,36 @@ object FbneoCheats {
             Fetch.Failed
         }
 
-    /** Saves a file after the files it includes, so a game's file is only there once complete. */
+    /**
+     * Saves a file after the files it includes, so a game's file is only there once complete. Returns
+     * false (saving nothing) when an included file couldn't be got: a clone's file that is only
+     * `include "parent"` would give no cheats, and would stop them from being looked for again.
+     */
     private fun save(
         folder: File,
         name: String,
         bytes: ByteArray,
         source: (String) -> Fetch,
         depth: Int,
-    ) {
+    ): Boolean {
         if (depth < MAX_INCLUDE_DEPTH) {
-            INCLUDE
-                .findAll(String(bytes, Charsets.ISO_8859_1))
-                .map { it.groupValues[1] }
-                .filter { isValidName(it) && !File(folder, "$it.ini").exists() && !File(folder, "$it.dat").exists() }
-                .toList()
-                .forEach { included ->
-                    (source(included) as? Fetch.Found)?.let { save(folder, included, it.bytes, source, depth + 1) }
-                }
+            val missing =
+                INCLUDE
+                    .findAll(String(bytes, Charsets.ISO_8859_1))
+                    .map { it.groupValues[1] }
+                    .filter {
+                        isValidName(
+                            it,
+                        ) && !File(folder, "$it.ini").exists() && !File(folder, "$it.dat").exists()
+                    }.toList()
+            for (included in missing) {
+                val fetched = source(included) as? Fetch.Found ?: return false
+                if (!save(folder, included, fetched.bytes, source, depth + 1)) return false
+            }
         }
         folder.mkdirs()
         File(folder, "$name.ini").writeBytesAtomic(bytes)
+        return true
     }
 
     /** Runs [block]; a full storage is passed on (to be reported), other write errors are logged. */

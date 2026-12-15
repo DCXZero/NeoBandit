@@ -62,12 +62,18 @@ fun GameMenuVideoFilterScreen(
     val systemName = systemTitle?.let { stringResource(it) } ?: systemId
 
     fun global() =
-        preferences.getString(globalKey, SettingsManager.DEFAULT_SHADER_FILTER)?.takeIf { it in values }
+        preferences
+            .getString(globalKey, SettingsManager.DEFAULT_SHADER_FILTER)
+            ?.let(SettingsManager::migratedFilter)
+            ?.takeIf { it in values }
             ?: SettingsManager.DEFAULT_SHADER_FILTER
 
     // A filter that no longer exists (e.g. one removed in an update) counts as not set.
     fun own() =
-        preferences.getString(systemKey, SettingsManager.SYSTEM_DEFAULT)?.takeIf { it in values }
+        preferences
+            .getString(systemKey, SettingsManager.SYSTEM_DEFAULT)
+            ?.let(SettingsManager::migratedFilter)
+            ?.takeIf { it in values }
             ?: SettingsManager.SYSTEM_DEFAULT
 
     var perSystem by remember { mutableStateOf(own() != SettingsManager.SYSTEM_DEFAULT) }
@@ -237,5 +243,5 @@ fun videoFilterSignature(
             context.getString(R.string.pref_key_hd_mode_quality),
             SettingsManager.DEFAULT_HD_MODE_QUALITY,
         )
-    return "$filter|$quality"
+    return "${filter?.let(SettingsManager::migratedFilter)}|$quality"
 }

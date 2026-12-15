@@ -127,7 +127,7 @@ class GameLoader(
 
                 val coreVariables =
                     coreVariablesManager
-                        .getOptionsForCore(system.id, systemCoreConfig, game.fileName)
+                        .getOptionsForCore(systemCoreConfig, game.fileName)
                         .toTypedArray()
 
                 val systemDirectory = directoriesManager.getSystemDirectory()

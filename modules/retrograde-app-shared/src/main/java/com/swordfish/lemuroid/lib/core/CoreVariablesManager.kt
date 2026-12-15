@@ -3,7 +3,6 @@ package com.swordfish.lemuroid.lib.core
 import android.content.SharedPreferences
 import com.swordfish.lemuroid.lib.library.ExposedSetting
 import com.swordfish.lemuroid.lib.library.SystemCoreConfig
-import com.swordfish.lemuroid.lib.library.SystemID
 import dagger.Lazy
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -13,12 +12,11 @@ class CoreVariablesManager(
     private val sharedPreferences: Lazy<SharedPreferences>,
 ) {
     suspend fun getOptionsForCore(
-        systemID: SystemID,
         systemCoreConfig: SystemCoreConfig,
         gameFileName: String? = null,
     ): List<CoreVariable> {
         val defaultMap = convertCoreVariablesToMap(systemCoreConfig.defaultSettings)
-        val coreVariables = retrieveCustomCoreVariables(systemID, systemCoreConfig)
+        val coreVariables = retrieveCustomCoreVariables(systemCoreConfig)
         val chosenMap = defaultMap + convertCoreVariablesToMap(coreVariables)
         val linked =
             systemCoreConfig.linkedSettings
@@ -42,10 +40,7 @@ class CoreVariablesManager(
             it.key to it.value
         }
 
-    private suspend fun retrieveCustomCoreVariables(
-        systemID: SystemID,
-        systemCoreConfig: SystemCoreConfig,
-    ): List<CoreVariable> =
+    private suspend fun retrieveCustomCoreVariables(systemCoreConfig: SystemCoreConfig): List<CoreVariable> =
         withContext(Dispatchers.IO) {
             val exposedKeys = systemCoreConfig.exposedSettings
             val exposedAdvancedKeys = systemCoreConfig.exposedAdvancedSettings

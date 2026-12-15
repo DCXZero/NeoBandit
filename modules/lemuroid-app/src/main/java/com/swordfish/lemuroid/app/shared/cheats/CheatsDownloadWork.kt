@@ -19,6 +19,8 @@ import dagger.Binds
 import dagger.android.AndroidInjector
 import dagger.multibindings.ClassKey
 import dagger.multibindings.IntoMap
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -35,7 +37,10 @@ class CheatsDownloadWork(
     @Inject
     lateinit var retrogradeDatabase: RetrogradeDatabase
 
-    override suspend fun doWork(): Result {
+    // Downloads and file writes block: run them on the IO threads, not the CPU ones.
+    override suspend fun doWork(): Result = withContext(Dispatchers.IO) { download() }
+
+    private suspend fun download(): Result {
         AndroidWorkerInjection.inject(this)
         if (inputData.getBoolean(KEY_FBNEO_AFTER_SCAN, false)) return fbneoAfterScan()
 
@@ -110,9 +115,22 @@ class CheatsDownloadWork(
      */
     private suspend fun fbneoAfterScan(): Result {
         runCatching {
-            for (game in retrogradeDatabase.gameDao().selectAll()) {
-                if (isStopped || LowStorage.isLow(applicationContext)) break
-                if (FbneoCheats.supports(game)) FbneoCheats.downloadIfMissing(applicationContext, game)
+            val missing =
+                retrogradeDatabase.gameDao().selectAll().filter {
+                    FbneoCheats.supports(it) && !FbneoCheats.isDownloaded(applicationContext, it)
+                }
+            // Many at once (a new romset folder): FBNeo's whole collection, like Download resources.
+            val fromArchive =
+                if (missing.size >= FbneoCheats.ARCHIVE_THRESHOLD && !LowStorage.isLow(applicationContext)) {
+                    FbneoCheats.downloadFromArchive(applicationContext, missing)
+                } else {
+                    null
+                }
+            if (fromArchive == null) {
+                for (game in missing) {
+                    if (isStopped || LowStorage.isLow(applicationContext)) break
+                    FbneoCheats.downloadIfMissing(applicationContext, game)
+                }
             }
         }.onFailure { Timber.w(it, "FBNeo cheats download after scan failed") }
         return Result.success()

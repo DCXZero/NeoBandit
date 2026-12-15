@@ -82,6 +82,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
@@ -122,6 +123,7 @@ fun GameMenuCheatsScreen(
     onCheatsChanged: () -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val store = remember { CheatStore(context.applicationContext) }
 
@@ -228,7 +230,7 @@ fun GameMenuCheatsScreen(
                         Toast
                             .makeText(
                                 context,
-                                context.getString(R.string.cheats_imported, result.second),
+                                resources.getString(R.string.cheats_imported, result.second),
                                 Toast.LENGTH_SHORT,
                             ).show()
                     }
@@ -468,7 +470,7 @@ fun GameMenuCheatsScreen(
                                                         Toast
                                                             .makeText(
                                                                 context,
-                                                                context.getString(
+                                                                resources.getString(
                                                                     R.string.cheats_restored,
                                                                     result.second,
                                                                 ),

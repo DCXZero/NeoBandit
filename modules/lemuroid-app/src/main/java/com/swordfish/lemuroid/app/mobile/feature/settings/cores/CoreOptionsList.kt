@@ -1,6 +1,7 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings.cores
 
 import android.content.Context
+import android.content.res.Resources
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,6 +22,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
@@ -223,18 +225,19 @@ private object ResolutionFilter {
                         SettingsManager.screenFilterSystemKey(context, system.id.dbname),
                         SettingsManager.SYSTEM_DEFAULT,
                     )
-                system to (if (own == SettingsManager.SYSTEM_DEFAULT || own == null) general else own)
+                val filter = if (own == SettingsManager.SYSTEM_DEFAULT || own == null) general else own
+                system to SettingsManager.migratedFilter(filter)
             }.filter { (_, filter) -> filter !in ANY_RESOLUTION }
     }
 
     fun isAutomatic(filter: String) = filter in AUTOMATIC
 
     fun displayName(
-        context: Context,
+        resources: Resources,
         filter: String,
     ): String {
-        val values = context.resources.getStringArray(R.array.pref_key_shader_filter_values)
-        val names = context.resources.getStringArray(R.array.pref_key_shader_filter_display_names)
+        val values = resources.getStringArray(R.array.pref_key_shader_filter_values)
+        val names = resources.getStringArray(R.array.pref_key_shader_filter_display_names)
         return names.getOrNull(values.indexOf(filter)) ?: filter
     }
 
@@ -255,8 +258,9 @@ private fun ResolutionFilterDialog(
     onDone: () -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val systems = systemFilters.map { it.first }
-    val names = systems.joinToString(", ") { context.getString(it.shortTitleResId) }
+    val names = systems.joinToString(", ") { resources.getString(it.shortTitleResId) }
     // A filter the user chose (CRT, LCD...) can be kept; the automatic ones are replaced.
     val chosen = systemFilters.map { it.second }.firstOrNull { !ResolutionFilter.isAutomatic(it) }
     val choose = { filter: String ->
@@ -274,7 +278,7 @@ private fun ResolutionFilterDialog(
                     } else {
                         stringResource(
                             R.string.video_filter_resolution_message_chosen,
-                            ResolutionFilter.displayName(context, chosen),
+                            ResolutionFilter.displayName(resources, chosen),
                             names,
                         )
                     },

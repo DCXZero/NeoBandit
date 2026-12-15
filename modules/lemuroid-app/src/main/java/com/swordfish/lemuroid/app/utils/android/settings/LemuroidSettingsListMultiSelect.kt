@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.app.utils.android.settings
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -47,14 +48,16 @@ fun LemuroidSettingsListMultiSelect(
     var showDialog by remember { mutableStateOf(false) }
     val scrollState = rememberScrollState()
 
-    LemuroidSettingsMenuLink(
-        enabled = enabled,
-        icon = icon,
-        title = title,
-        subtitle = subtitle,
-        action = action,
-        onClick = { showDialog = true },
-    )
+    Box(modifier = modifier) {
+        LemuroidSettingsMenuLink(
+            enabled = enabled,
+            icon = icon,
+            title = title,
+            subtitle = subtitle,
+            action = action,
+            onClick = { showDialog = true },
+        )
+    }
 
     if (!showDialog) return
 
