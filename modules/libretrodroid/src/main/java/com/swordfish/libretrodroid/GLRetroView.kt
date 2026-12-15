@@ -36,7 +36,6 @@ import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.coroutineScope
-import com.swordfish.libretrodroid.KtUtils.awaitUninterruptibly
 import com.swordfish.libretrodroid.gamepad.GamepadsManager
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.flow.Flow
@@ -46,6 +45,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import java.util.Locale
 import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import javax.microedition.khronos.egl.EGLConfig
 import javax.microedition.khronos.opengles.GL10
 import kotlin.properties.Delegates
@@ -100,7 +100,8 @@ class GLRetroView(
         }
 
     var shader: ShaderConfig by Delegates.observable(data.shader) { _, _, value ->
-        LibretroDroid.setShaderConfig(buildShader(value))
+        // On the GL thread: the renderer reads the shader config while drawing.
+        queueEvent { catchExceptions { LibretroDroid.setShaderConfig(buildShader(value)) } }
     }
 
     var viewport: RectF by Delegates.observable(RectF(0f, 0f, 1f, 1f)) { _, _, value ->
@@ -110,7 +111,7 @@ class GLRetroView(
     }
 
     var viewportAlignment: ViewportAlignment by Delegates.observable(ViewportAlignment.CENTER) { _, _, value ->
-        LibretroDroid.setViewportAlignment(value.value)
+        queueEvent { catchExceptions { LibretroDroid.setViewportAlignment(value.value) } }
     }
 
     private val openGLESVersion: Int
@@ -160,13 +161,18 @@ class GLRetroView(
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)
-    fun onDestroy() = catchExceptions {
+    fun onDestroy() {
+        // Also after an error (isAborted): the native side must still free the core and its memory.
         displayManager.unregisterDisplayListener(displayListener)
-        LibretroDroid.destroy()
         lifecycle = null
+        try {
+            LibretroDroid.destroy()
+        } catch (e: Exception) {
+            Log.e(TAG_LOG, "Error destroying GLRetroView", e)
+        }
     }
 
-    private fun getDeviceLanguage() = Locale.getDefault().language
+    private fun getDeviceLanguage() = Locale.getDefault().toLanguageTag()
 
     private fun getDefaultRefreshRate(): Float {
         return (context.getSystemService(Context.WINDOW_SERVICE) as WindowManager).defaultDisplay.refreshRate
@@ -534,7 +540,10 @@ class GLRetroView(
             }
         }
 
-        latch.awaitUninterruptibly()
+        // A GL thread that is paused or stuck would otherwise block the caller (often the UI) forever.
+        if (!latch.await(EMULATION_THREAD_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
+            throw IllegalStateException("The emulation thread didn't answer in time")
+        }
         return result!!.getOrThrow()
     }
 
@@ -638,6 +647,7 @@ class GLRetroView(
 
     companion object {
         private val TAG_LOG = GLRetroView::class.java.simpleName
+        private const val EMULATION_THREAD_TIMEOUT_SECONDS = 10L
 
         const val MOTION_SOURCE_DPAD = LibretroDroid.MOTION_SOURCE_DPAD
         const val MOTION_SOURCE_ANALOG_LEFT = LibretroDroid.MOTION_SOURCE_ANALOG_LEFT

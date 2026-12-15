@@ -52,11 +52,14 @@ class GameViewModelSaves(
     suspend fun saveSlot(index: Int) {
         // The Autosave slot is written only by the autosaves, never by hand.
         if (index == GameMenuHelper.AUTOSAVE_SLOT) return
-        getCurrentSaveState()?.let {
-            statesManager.setSlotSave(game, it, systemCoreConfig.coreID, index)
-            runCatching {
-                takeScreenshotPreview(index)
-            }
+        val state = getCurrentSaveState()
+        if (state == null) {
+            sideEffects.showToast(appContext.getString(R.string.game_toast_save_state_failed))
+            return
+        }
+        statesManager.setSlotSave(game, state, systemCoreConfig.coreID, index)
+        runCatching {
+            takeScreenshotPreview(index)
         }
     }
 
@@ -145,8 +148,10 @@ class GameViewModelSaves(
             } else {
                 0
             }
+        // An empty state means the core couldn't save one: don't write it over a good save.
+        val state = retroGameView.serializeState(useEmulationThread).takeIf { it.isNotEmpty() } ?: return null
         return SaveState(
-            retroGameView.serializeState(useEmulationThread),
+            state,
             SaveState.Metadata(currentDisk, systemCoreConfig.statesVersion),
         )
     }

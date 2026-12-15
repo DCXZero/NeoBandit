@@ -50,23 +50,23 @@ bool Microphone::open() {
     builder.setCallback(this);
 
     oboe::Result result = builder.openStream(inputStream);
-    if (result != oboe::Result::OK) {
+    if (result != oboe::Result::OK || inputStream == nullptr) {
         LOGE("Failed to open microphone stream");
+        inputStream = nullptr;
         return false;
     }
 
-    result = inputStream->requestStart();
-    if (result != oboe::Result::OK) {
-        LOGE("Failed to start stream");
-        return false;
-    }
-
+    // Per the libretro API a microphone starts paused: the core turns it on with set_mic_state.
     return true;
 }
 
 bool Microphone::close() {
-    std::lock_guard<std::mutex> l(lock);
-    oboe::Result result = inputStream->close();
+    // Not under [lock]: stopping waits for the audio callback, which takes [lock] (deadlock).
+    std::shared_ptr<oboe::AudioStream> stream = std::move(inputStream);
+    mIsRunning = false;
+    if (stream == nullptr) return true;
+    stream->stop();
+    oboe::Result result = stream->close();
     if (result != oboe::Result::OK) {
         LOGE("Failed to close stream");
         return false;
@@ -74,13 +74,12 @@ bool Microphone::close() {
     return true;
 }
 
-void Microphone::setRunning(bool shouldRun) {
-    if (shouldRun) {
-        inputStream->requestStart();
-    } else {
-        inputStream->requestStop();
-    }
+bool Microphone::setRunning(bool shouldRun) {
+    if (inputStream == nullptr) return false;
+    oboe::Result result = shouldRun ? inputStream->requestStart() : inputStream->requestStop();
+    if (result != oboe::Result::OK) return false;
     mIsRunning = shouldRun;
+    return true;
 }
 
 bool Microphone::isRunning() const {
@@ -88,6 +87,7 @@ bool Microphone::isRunning() const {
 }
 
 int Microphone::read(int16_t* samples, int numSamples) {
+    if (!mIsRunning) return -1;
     std::lock_guard<std::mutex> l(lock);
     return fifoBuffer->readNow(samples, numSamples);
 }

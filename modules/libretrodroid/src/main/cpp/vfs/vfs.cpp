@@ -201,7 +201,8 @@ int64_t VFS::truncate(struct retro_vfs_file_handle* stream, int64_t length) {
 }
 
 retro_vfs_interface * VFS::getInterface() {
-    return new retro_vfs_interface {
+    // One shared table: the core keeps the pointer, so a new one per call would only leak.
+    static retro_vfs_interface interface {
         /* Introduced in VFS API v1 */
         &VFS::path,
         &VFS::open,
@@ -227,6 +228,7 @@ retro_vfs_interface * VFS::getInterface() {
         &VFS::direntIsDir,
         &VFS::closedir
     };
+    return &interface;
 }
 
 void VFS::initialize(std::vector<VFSFile> files) {
@@ -235,6 +237,14 @@ void VFS::initialize(std::vector<VFSFile> files) {
 
 void VFS::deinitialize() {
     virtualFiles.clear();
+    // Called after the core is unloaded: close the handles it never closed.
+    std::lock_guard<std::mutex> lock(handlesLock);
+    for (auto& entry : virtualHandles) {
+        ::close(entry.second.fd);
+        free(const_cast<char*>(entry.first->orig_path));
+        delete entry.first;
+    }
+    virtualHandles.clear();
 }
 
 struct retro_vfs_file_handle* VFS::virtualOpen(const char *path, unsigned int mode, unsigned int hints) {

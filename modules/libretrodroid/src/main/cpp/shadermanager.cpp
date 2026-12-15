@@ -31,7 +31,7 @@ const std::string ShaderManager::defaultShaderVertex =
     "attribute vec2 vCoordinate;\n"
     "uniform mediump float screenDensity;\n"
     "uniform lowp sampler2D texture;\n"
-    "uniform vec2 textureSize;\n"
+    "uniform HIGHP vec2 textureSize;\n"
     "\n"
     "varying mediump float screenMaskStrength;\n"
     "varying HIGHP vec2 coords;\n"

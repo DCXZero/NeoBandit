@@ -141,7 +141,7 @@ private:
     bool enableMicrophone = false;
     bool videoEnabled = true;
 
-    int pixelFormat = RETRO_PIXEL_FORMAT_RGB565;
+    int pixelFormat = RETRO_PIXEL_FORMAT_0RGB1555;
     bool useHWAcceleration = false;
     bool useDepth = false;
     bool useStencil = false;

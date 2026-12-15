@@ -20,6 +20,7 @@
 
 #include <array>
 #include <atomic>
+#include <mutex>
 #include <unistd.h>
 #include <oboe/Oboe.h>
 #include <oboe/FifoBuffer.h>
@@ -75,6 +76,11 @@ private:
     LinearResampler resampler;
     std::unique_ptr<oboe::FifoBuffer> fifoBuffer = nullptr;
     std::unique_ptr<int16_t[]> temporaryAudioBuffer = nullptr;
+    // Stereo frames temporaryAudioBuffer holds (the most read from the FIFO in one callback).
+    int32_t temporaryAudioBufferFrames = 0;
+    // Lemuroid-S: guards the buffers, which a reconnecting stream (e.g. Bluetooth) replaces while
+    // the emulation thread writes to them.
+    std::mutex buffersMutex;
 
     oboe::ManagedStream stream = nullptr;
     std::unique_ptr<oboe::LatencyTuner> latencyTuner = nullptr;

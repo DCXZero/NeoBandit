@@ -30,10 +30,17 @@ void ImageRendererES2::onNewFrame(const void *data, unsigned width, unsigned hei
 
     glPixelStorei(GL_UNPACK_ALIGNMENT, bytesPerPixel);
 
-    if (pixelFormat == RETRO_PIXEL_FORMAT_XRGB8888) {
-        convertDataFromRGB8888(data, pitch * height);
-    } else if (pixelFormat == RETRO_PIXEL_FORMAT_0RGB1555) {
-        convertDataFrom0RGB1555(data, width, height, pitch);
+    // Lemuroid-S: converted into our own buffer. The frame is the core's memory: changing it in
+    // place broke cores that draw only part of the next frame over it (colors swapped every frame).
+    const void* source = data;
+    if (pixelFormat == RETRO_PIXEL_FORMAT_XRGB8888 || pixelFormat == RETRO_PIXEL_FORMAT_0RGB1555) {
+        convertedFrame.resize(pitch * height);
+        if (pixelFormat == RETRO_PIXEL_FORMAT_XRGB8888) {
+            convertDataFromRGB8888(data, convertedFrame.data(), pitch * height);
+        } else {
+            convertDataFrom0RGB1555(data, convertedFrame.data(), pitch * height);
+        }
+        data = convertedFrame.data();
     }
 
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, linear ? GL_LINEAR : GL_NEAREST);
@@ -58,17 +65,18 @@ void ImageRendererES2::onNewFrame(const void *data, unsigned width, unsigned hei
 
     glBindTexture(GL_TEXTURE_2D, 0);
 
-    Renderer::onNewFrame(data, width, height, pitch);
+    Renderer::onNewFrame(source, width, height, pitch);
 }
 
-void ImageRendererES2::convertDataFromRGB8888(const void *data, size_t size) {
-    char* pixelData = (char*) data;
+void ImageRendererES2::convertDataFromRGB8888(const void *source, uint8_t *target, size_t size) {
+    auto pixelData = (const uint8_t*) source;
 
-    for (int i = 0; i < size - 4; i += 4) {
-        auto currentRed = pixelData[i + 0];
-        auto currentBlue = pixelData[i + 2];
-        pixelData[i + 0] = currentBlue;
-        pixelData[i + 2] = currentRed;
+    // Every pixel, the last one too.
+    for (size_t i = 0; i + 3 < size; i += 4) {
+        target[i + 0] = pixelData[i + 2];
+        target[i + 1] = pixelData[i + 1];
+        target[i + 2] = pixelData[i + 0];
+        target[i + 3] = pixelData[i + 3];
     }
 }
 
@@ -102,13 +110,15 @@ void ImageRendererES2::setPixelFormat(int pixelFormat) {
     }
 }
 
-void ImageRendererES2::convertDataFrom0RGB1555(const void *data, unsigned int width, unsigned int height, size_t pitch) const {
-    auto castData = (uint16_t*) data;
+void ImageRendererES2::convertDataFrom0RGB1555(const void *source, uint8_t *target, size_t size) const {
+    auto sourceData = (const uint16_t*) source;
+    auto targetData = (uint16_t*) target;
 
-    for (int i = 0; i < height * pitch / bytesPerPixel; ++i) {
-         castData[i] = ((0x1Fu) & castData[i])
-            | (((0x1Fu << 5) & castData[i]) << 1)
-            | (((0x1Fu << 10) & castData[i]) << 1);
+    for (size_t i = 0; i < size / 2; ++i) {
+        uint16_t pixel = sourceData[i];
+        targetData[i] = ((0x1Fu) & pixel)
+            | (((0x1Fu << 5) & pixel) << 1)
+            | (((0x1Fu << 10) & pixel) << 1);
     }
 }
 

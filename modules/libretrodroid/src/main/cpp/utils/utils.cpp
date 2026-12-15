@@ -42,11 +42,20 @@ Utils::ReadResult Utils::readFileAsBytes(const std::string &filePath) {
 
 Utils::ReadResult Utils::readFileAsBytes(const int fileDescriptor) {
     FILE* file = fdopen(fileDescriptor, "r");
+    if (file == nullptr) {
+        close(fileDescriptor);
+        throw std::runtime_error("Cannot open game file");
+    }
     size_t size = getFileSize(file);
 
     char* bytes = new char[size];
-    fread(bytes, sizeof(char), size, file);
-    close(fileDescriptor);
+    size_t read = fread(bytes, sizeof(char), size, file);
+    // fclose also closes the descriptor (closing only the descriptor leaked the FILE).
+    fclose(file);
+    if (read != size) {
+        delete[] bytes;
+        throw std::runtime_error("Cannot read game file");
+    }
     return ReadResult { size, bytes };
 }
 

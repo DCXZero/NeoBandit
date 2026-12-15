@@ -153,8 +153,11 @@ void unpack(int fd, const Entry& entry, const std::function<bool(const uint8_t*,
     if (inflateInit2(&stream, -MAX_WBITS) != Z_OK) throw std::runtime_error("Cannot start unzip");
     std::vector<uint8_t> output(CHUNK);
     int status = Z_OK;
+    // inflate may hold pending output after consuming all input; only ask for more input once the
+    // last call left room in the output buffer, otherwise the end of the data reads as truncated.
+    bool outputFull = false;
     while (status != Z_STREAM_END) {
-        if (stream.avail_in == 0) {
+        if (stream.avail_in == 0 && !outputFull) {
             size_t count = static_cast<size_t>(std::min<uint64_t>(remaining, CHUNK));
             if (count == 0 || !readAt(fd, input.data(), count, offset)) {
                 inflateEnd(&stream);
@@ -168,6 +171,10 @@ void unpack(int fd, const Entry& entry, const std::function<bool(const uint8_t*,
         stream.next_out = output.data();
         stream.avail_out = static_cast<uInt>(output.size());
         status = inflate(&stream, Z_NO_FLUSH);
+        outputFull = stream.avail_out == 0;
+        if (status == Z_BUF_ERROR && stream.avail_in == 0 && !outputFull) {
+            status = Z_OK;
+        }
         if (status != Z_OK && status != Z_STREAM_END) {
             inflateEnd(&stream);
             throw std::runtime_error("Broken zip data");

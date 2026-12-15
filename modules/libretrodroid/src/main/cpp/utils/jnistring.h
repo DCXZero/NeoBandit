@@ -36,6 +36,7 @@ private:
     JNIEnv* env;
     jstring javaString;
     const char* nativeString;
+    bool owned = false;
 };
 
 

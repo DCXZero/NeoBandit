@@ -21,6 +21,7 @@
 #include <cstdint>
 #include <unordered_set>
 #include <array>
+#include <mutex>
 
 namespace libretrodroid {
 
@@ -56,6 +57,8 @@ public:
 
     void onKeyEvent(unsigned int port, int action, int keyCode);
     void onMotionEvent(int port, int motionSource, float xAxis, float yAxis);
+    /** Releases every key and centers every axis. */
+    void reset();
 
 private:
     const int UNKNOWN_KEY = -1;
@@ -67,6 +70,8 @@ private:
 
     static constexpr int MAX_PORTS = 4;
     GamePadState pads[MAX_PORTS];
+    // Events come from the UI thread while the core reads the state on the GL thread.
+    std::mutex lock;
 };
 
 }

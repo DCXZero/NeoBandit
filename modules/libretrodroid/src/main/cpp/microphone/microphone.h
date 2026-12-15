@@ -22,6 +22,9 @@
 #include <mutex>
 
 #include "libretro.h"
+#include <atomic>
+#include <memory>
+#include <mutex>
 #include "oboe/AudioStreamCallback.h"
 #include "oboe/FifoBuffer.h"
 
@@ -43,13 +46,13 @@ public:
     bool close();
     int read(int16_t* samples, int numSamples);
 
-    void setRunning(bool shouldRun);
+    bool setRunning(bool shouldRun);
     bool isRunning() const;
 
     int sampleRate() const;
 
 private:
-    bool mIsRunning = false;
+    std::atomic<bool> mIsRunning { false };
     int mSampleRate = 44100;
     std::mutex lock;
     std::unique_ptr<oboe::FifoBuffer> fifoBuffer = nullptr;

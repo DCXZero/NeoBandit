@@ -18,6 +18,7 @@
 #define MODULE_NAME_CORE "Libretro Core"
 
 #include <algorithm>
+#include <cctype>
 #include <utility>
 #include <vector>
 #include <string>
@@ -54,7 +55,7 @@ void Environment::deinitialize() {
     systemDirectory = std::string();
     language = RETRO_LANGUAGE_ENGLISH;
 
-    pixelFormat = RETRO_PIXEL_FORMAT_RGB565;
+    pixelFormat = RETRO_PIXEL_FORMAT_0RGB1555;
     useHWAcceleration = false;
     useDepth = false;
     useStencil = false;
@@ -346,7 +347,10 @@ bool Environment::handle_callback_environment(unsigned cmd, void *data) {
             // TODO... RETRO_ENVIRONMENT_SET_SYSTEM_AV_INFO can also change frame-rate
         case RETRO_ENVIRONMENT_SET_SYSTEM_AV_INFO:
         case RETRO_ENVIRONMENT_SET_GEOMETRY: {
-            struct retro_game_geometry *geometry = static_cast<struct retro_game_geometry *>(data);
+            if (data == nullptr) return false;
+            const struct retro_game_geometry *geometry = cmd == RETRO_ENVIRONMENT_SET_SYSTEM_AV_INFO
+                ? &static_cast<const struct retro_system_av_info *>(data)->geometry
+                : static_cast<const struct retro_game_geometry *>(data);
             gameGeometryHeight = geometry->base_height;
             gameGeometryWidth = geometry->base_width;
             gameGeometryAspectRatio = geometry->aspect_ratio;
@@ -397,28 +401,76 @@ void Environment::setUsername(const std::string& value) {
 }
 
 void Environment::setLanguage(const std::string& androidLanguage) {
-    std::unordered_map<std::string, unsigned> languages {
-            { "en", RETRO_LANGUAGE_ENGLISH },
+    // androidLanguage is a BCP 47 tag (e.g. "pt-BR", "zh-Hans-CN") or a bare language code.
+    std::vector<std::string> parts;
+    size_t start = 0;
+    while (start <= androidLanguage.size()) {
+        size_t end = androidLanguage.find_first_of("-_", start);
+        if (end == std::string::npos) end = androidLanguage.size();
+        std::string part = androidLanguage.substr(start, end - start);
+        for (auto& c : part) c = static_cast<char>(tolower(static_cast<unsigned char>(c)));
+        parts.push_back(part);
+        start = end + 1;
+    }
+    if (parts.empty() || parts[0].empty()) return;
+
+    const std::string& primary = parts[0];
+    auto hasSubtag = [&parts](const std::string& value) {
+        for (size_t i = 1; i < parts.size(); i++) {
+            if (parts[i] == value) return true;
+        }
+        return false;
+    };
+
+    if (primary == "zh") {
+        bool simplified = hasSubtag("hans") || (!hasSubtag("hant") && (hasSubtag("cn") || hasSubtag("sg")));
+        language = simplified ? RETRO_LANGUAGE_CHINESE_SIMPLIFIED : RETRO_LANGUAGE_CHINESE_TRADITIONAL;
+        return;
+    }
+    if (primary == "pt") {
+        language = hasSubtag("br") ? RETRO_LANGUAGE_PORTUGUESE_BRAZIL : RETRO_LANGUAGE_PORTUGUESE_PORTUGAL;
+        return;
+    }
+    if (primary == "en") {
+        language = hasSubtag("gb") ? RETRO_LANGUAGE_BRITISH_ENGLISH : RETRO_LANGUAGE_ENGLISH;
+        return;
+    }
+
+    static const std::unordered_map<std::string, unsigned> languages {
+            { "ja", RETRO_LANGUAGE_JAPANESE },
             { "jp", RETRO_LANGUAGE_JAPANESE },
             { "fr", RETRO_LANGUAGE_FRENCH },
             { "es", RETRO_LANGUAGE_SPANISH },
             { "de", RETRO_LANGUAGE_GERMAN },
             { "it", RETRO_LANGUAGE_ITALIAN },
             { "nl", RETRO_LANGUAGE_DUTCH },
-            { "pt", RETRO_LANGUAGE_PORTUGUESE_PORTUGAL },
             { "ru", RETRO_LANGUAGE_RUSSIAN },
             { "ko", RETRO_LANGUAGE_KOREAN },
-            { "zh", RETRO_LANGUAGE_CHINESE_TRADITIONAL },
             { "eo", RETRO_LANGUAGE_ESPERANTO },
             { "pl", RETRO_LANGUAGE_POLISH },
             { "vi", RETRO_LANGUAGE_VIETNAMESE },
             { "ar", RETRO_LANGUAGE_ARABIC },
             { "el", RETRO_LANGUAGE_GREEK },
-            { "tr", RETRO_LANGUAGE_TURKISH }
+            { "tr", RETRO_LANGUAGE_TURKISH },
+            { "sk", RETRO_LANGUAGE_SLOVAK },
+            { "fa", RETRO_LANGUAGE_PERSIAN },
+            { "he", RETRO_LANGUAGE_HEBREW },
+            { "iw", RETRO_LANGUAGE_HEBREW },
+            { "ast", RETRO_LANGUAGE_ASTURIAN },
+            { "fi", RETRO_LANGUAGE_FINNISH },
+            { "id", RETRO_LANGUAGE_INDONESIAN },
+            { "in", RETRO_LANGUAGE_INDONESIAN },
+            { "sv", RETRO_LANGUAGE_SWEDISH },
+            { "uk", RETRO_LANGUAGE_UKRAINIAN },
+            { "cs", RETRO_LANGUAGE_CZECH },
+            { "ca", RETRO_LANGUAGE_CATALAN },
+            { "hu", RETRO_LANGUAGE_HUNGARIAN },
+            { "be", RETRO_LANGUAGE_BELARUSIAN },
     };
 
-    if (languages.find(androidLanguage) != languages.end()) {
-        language = languages[androidLanguage];
+    auto it = languages.find(primary);
+    if (it != languages.end()) {
+        language = it->second;
     }
 }
 

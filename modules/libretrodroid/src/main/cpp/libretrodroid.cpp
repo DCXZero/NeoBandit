@@ -17,6 +17,7 @@
 
 #include <algorithm>
 #include <chrono>
+#include <cstdlib>
 #include <cstring>
 #include <cmath>
 #include <jni.h>
@@ -34,6 +35,7 @@
 #include <unistd.h>
 #include <sys/syscall.h>
 #include <linux/memfd.h>
+#include <sys/system_properties.h>
 
 #include "libretrodroid.h"
 #include "utils/libretrodroidexception.h"
@@ -162,12 +164,14 @@ void LibretroDroid::setControllerType(unsigned int port, unsigned int type) {
 bool LibretroDroid::unserializeState(int8_t *data, size_t size) {
     std::lock_guard<std::mutex> lock(coreLock);
 
+    if (!core || size == 0) return false;
     return core->retro_unserialize(data, size);
 }
 
 JNIEXPORT jboolean JNICALL LibretroDroid::unserializeSRAM(int8_t* data, size_t size) {
     std::lock_guard<std::mutex> lock(coreLock);
 
+    if (!core) return false;
     size_t sramSize = core->retro_get_memory_size(RETRO_MEMORY_SAVE_RAM);
     void *sramState = core->retro_get_memory_data(RETRO_MEMORY_SAVE_RAM);
 
@@ -191,8 +195,8 @@ JNIEXPORT jboolean JNICALL LibretroDroid::unserializeSRAM(int8_t* data, size_t s
 std::pair<int8_t*, size_t> LibretroDroid::serializeSRAM() {
     std::lock_guard<std::mutex> lock(coreLock);
 
-    size_t size = core->retro_get_memory_size(RETRO_MEMORY_SAVE_RAM);
-    auto* source = (int8_t*) core->retro_get_memory_data(RETRO_MEMORY_SAVE_RAM);
+    size_t size = core ? core->retro_get_memory_size(RETRO_MEMORY_SAVE_RAM) : 0;
+    auto* source = core ? (int8_t*) core->retro_get_memory_data(RETRO_MEMORY_SAVE_RAM) : nullptr;
     if (source == nullptr) {
         // Some cores report a size before their save memory exists: nothing to save yet.
         size = 0;
@@ -522,6 +526,19 @@ static std::string extractedDirectoryFor(const std::string& linkDirectory) {
     return parent + "/extracted";
 }
 
+/**
+ * Lemuroid-S: memfd_create is only on the app seccomp allow list from Android 11 (API 30); on older
+ * releases the call can kill the process with SIGSYS instead of failing, so it isn't tried there.
+ */
+static bool memoryFilesSupported() {
+    static const bool supported = [] {
+        char value[PROP_VALUE_MAX] = {0};
+        if (__system_property_get("ro.build.version.sdk", value) <= 0) return false;
+        return atoi(value) >= 30;
+    }();
+    return supported;
+}
+
 bool LibretroDroid::unpackToMemoryFile(
     int zipFd,
     const std::string& entryName,
@@ -529,6 +546,7 @@ bool LibretroDroid::unpackToMemoryFile(
     const std::string& linkPath
 ) {
 #ifdef __NR_memfd_create
+    if (!memoryFilesSupported()) return false;
     // Big files (e.g. zipped disc images) would take too much memory on weak phones.
     if (ZipReader::entrySize(zipFd, entryName) > MAX_MEMORY_FILE_SIZE) return false;
     int memoryFd = static_cast<int>(syscall(__NR_memfd_create, romName.c_str(), MFD_CLOEXEC));
@@ -614,13 +632,16 @@ void LibretroDroid::destroy() {
 
     LOGD("Performing libretrodroid destroy");
 
-    if (Environment::getInstance().getHwContextDestroy() != nullptr) {
-        Environment::getInstance().getHwContextDestroy()();
+    // core is null when create failed or destroy already ran (also called after errors).
+    if (core) {
+        if (Environment::getInstance().getHwContextDestroy() != nullptr) {
+            Environment::getInstance().getHwContextDestroy()();
+        }
+        core->retro_unload_game();
     }
-
-    core->retro_unload_game();
+    gameBytes = nullptr;
     linkedGameFiles.clear();
-    core->retro_deinit();
+    if (core) core->retro_deinit();
 
     video = nullptr;
     core = nullptr;
@@ -635,18 +656,23 @@ void LibretroDroid::destroy() {
 void LibretroDroid::resume() {
     LOGD("Performing libretrodroid resume");
 
-    input = std::make_unique<Input>();
+    // The same Input is kept for the whole session: replacing it here raced with the GL thread.
+    if (input) {
+        input->reset();
+    } else {
+        input = std::make_unique<Input>();
+    }
 
-    fpsSync->reset();
-    audio->start();
+    if (fpsSync) fpsSync->reset();
+    if (audio) audio->start();
     refreshAspectRatio();
 }
 
 void LibretroDroid::pause() {
     LOGD("Performing libretrodroid pause");
-    audio->stop();
+    if (audio) audio->stop();
 
-    input = nullptr;
+    if (input) input->reset();
 }
 
 namespace {
@@ -1013,10 +1039,15 @@ void LibretroDroid::reset() {
 std::pair<int8_t*, size_t> LibretroDroid::serializeState() {
     std::lock_guard<std::mutex> lock(coreLock);
 
-    size_t size = core->retro_serialize_size();
+    // Lemuroid-S: a core that can't save a state now (size 0, or retro_serialize failing) gives an
+    // empty state, which the app treats as a failure, instead of a state full of garbage.
+    size_t size = core ? core->retro_serialize_size() : 0;
     auto data = new int8_t[size];
 
-    core->retro_serialize(data, size);
+    if (size == 0 || !core->retro_serialize(data, size)) {
+        LOGE("Cannot save state: the core gave no state");
+        return std::pair(data, (size_t) 0);
+    }
 
     return std::pair(data, size);
 }

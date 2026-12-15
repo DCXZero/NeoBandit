@@ -17,6 +17,8 @@
 
 #include "input.h"
 
+#include <algorithm>
+
 #include <cmath>
 
 #include <android/input.h>
@@ -26,8 +28,14 @@
 
 namespace libretrodroid {
 
+static int16_t pointerCoordinate(float screenPosition) {
+    double value = 2.0 * (screenPosition - 0.5f) * Input::MAX_RANGE_MOTION;
+    return (int16_t) std::clamp(value, (double) -Input::MAX_RANGE_MOTION, (double) Input::MAX_RANGE_MOTION);
+}
+
 int16_t Input::getInputState(unsigned port, unsigned device, unsigned index, unsigned id) {
     if (port >= 4 || port < 0) return 0;
+    std::lock_guard<std::mutex> guard(lock);
 
     switch (device) {
         case RETRO_DEVICE_JOYPAD: {
@@ -115,11 +123,13 @@ int16_t Input::getInputState(unsigned port, unsigned device, unsigned index, uns
                     return (int16_t) (isXActive && isYActive ? 1 : 0);
                 }
 
+                // Lemuroid-S: kept in range: a released pointer (far off screen) overflowed int16
+                // and could read as a touch somewhere on screen.
                 case RETRO_DEVICE_ID_POINTER_X:
-                    return (int16_t) (2.0 * (pads[port].pointerScreenXAxis - 0.5f) * MAX_RANGE_MOTION);
+                    return pointerCoordinate(pads[port].pointerScreenXAxis);
 
                 case RETRO_DEVICE_ID_POINTER_Y:
-                    return (int16_t) (2.0 * (pads[port].pointerScreenYAxis - 0.5f) * MAX_RANGE_MOTION);
+                    return pointerCoordinate(pads[port].pointerScreenYAxis);
 
                 default:
                     return 0;
@@ -129,6 +139,11 @@ int16_t Input::getInputState(unsigned port, unsigned device, unsigned index, uns
         default:
             return 0;
     }
+}
+
+void Input::reset() {
+    std::lock_guard<std::mutex> guard(lock);
+    for (auto& pad : pads) pad = GamePadState {};
 }
 
 int Input::convertAndroidToLibretroKey(int keyCode) const {
@@ -182,6 +197,7 @@ void Input::onKeyEvent(unsigned int port, int action, int keyCode) {
     if (port >= MAX_PORTS) {
         return;
     }
+    std::lock_guard<std::mutex> guard(lock);
     int retroKeyCode = convertAndroidToLibretroKey(keyCode);
     if (retroKeyCode == UNKNOWN_KEY) {
         return;
@@ -198,6 +214,7 @@ void Input::onMotionEvent(int port, int motionSource, float xAxis, float yAxis) 
     if (port < 0 || port >= MAX_PORTS) {
         return;
     }
+    std::lock_guard<std::mutex> guard(lock);
     switch (motionSource) {
         case Input::MOTION_SOURCE_DPAD:
             pads[port].dpadXAxis = (int) round(xAxis);

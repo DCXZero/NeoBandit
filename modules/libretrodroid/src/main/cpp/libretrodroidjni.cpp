@@ -116,14 +116,20 @@ JNIEXPORT jobjectArray JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_ge
             "Ljava/lang/String;"
         );
 
-        env->SetObjectField(jVariable, jKeyField, env->NewStringUTF(variables[i].key.data()));
-        env->SetObjectField(jVariable, jValueField, env->NewStringUTF(variables[i].value.data()));
-        env->SetObjectField(
-            jVariable,
-            jDescriptionField,
-            env->NewStringUTF(variables[i].description.data()));
+        // Lemuroid-S: local references freed as they're used: cores with hundreds of options went
+        // past the local reference limit (a crash on older Android).
+        jstring jKey = env->NewStringUTF(variables[i].key.data());
+        jstring jValue = env->NewStringUTF(variables[i].value.data());
+        jstring jDescription = env->NewStringUTF(variables[i].description.data());
+        env->SetObjectField(jVariable, jKeyField, jKey);
+        env->SetObjectField(jVariable, jValueField, jValue);
+        env->SetObjectField(jVariable, jDescriptionField, jDescription);
 
         env->SetObjectArrayElement(result, i, jVariable);
+        env->DeleteLocalRef(jKey);
+        env->DeleteLocalRef(jValue);
+        env->DeleteLocalRef(jDescription);
+        env->DeleteLocalRef(jVariable);
     }
     return result;
 }
@@ -157,15 +163,17 @@ JNIEXPORT jobjectArray JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_ge
             );
 
             env->SetIntField(jController, jIdField, (int) controllers[i][j].id);
-            env->SetObjectField(
-                jController,
-                jDescriptionField,
-                env->NewStringUTF(controllers[i][j].description.data()));
+            jstring jDescription = env->NewStringUTF(controllers[i][j].description.data());
+            env->SetObjectField(jController, jDescriptionField, jDescription);
 
             env->SetObjectArrayElement(controllerArray, j, jController);
+            env->DeleteLocalRef(jDescription);
+            env->DeleteLocalRef(jController);
         }
 
         env->SetObjectArrayElement(result, i, controllerArray);
+        env->DeleteLocalRef(controllerArray);
+        env->DeleteLocalRef(variableClass2);
     }
     return result;
 }
@@ -260,17 +268,16 @@ JNIEXPORT jboolean JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_unseri
         jbyte* data = env->GetByteArrayElements(sram, &isCopy);
         jsize size = env->GetArrayLength(sram);
 
-        LibretroDroid::getInstance().unserializeSRAM(data, size);
+        bool loaded = LibretroDroid::getInstance().unserializeSRAM(data, size);
 
         env->ReleaseByteArrayElements(sram, data, JNI_ABORT);
+        return loaded ? JNI_TRUE : JNI_FALSE;
 
     } catch (std::exception &exception) {
         LOGE("Error in unserializeSRAM: %s", exception.what());
         JavaUtils::throwRetroException(env, ERROR_SERIALIZATION);
         return JNI_FALSE;
     }
-
-    return JNI_TRUE;
 }
 
 JNIEXPORT jbyteArray JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_serializeSRAM(
@@ -312,14 +319,26 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_onSurfaceC
     jint width,
     jint height
 ) {
-    LibretroDroid::getInstance().onSurfaceChanged(width, height);
+    try {
+        LibretroDroid::getInstance().onSurfaceChanged(width, height);
+    } catch (std::exception &exception) {
+        // Lemuroid-S: a C++ exception reaching Java's frame would end the app with no message.
+        LOGE("Error in onSurfaceChanged: %s", exception.what());
+        JavaUtils::throwRetroException(env, ERROR_GENERIC);
+    }
 }
 
 JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_onSurfaceCreated(
     JNIEnv* env,
     jclass obj
 ) {
-    LibretroDroid::getInstance().onSurfaceCreated();
+    try {
+        LibretroDroid::getInstance().onSurfaceCreated();
+    } catch (std::exception &exception) {
+        // Lemuroid-S: a C++ exception reaching Java's frame would end the app with no message.
+        LOGE("Error in onSurfaceCreated: %s", exception.what());
+        JavaUtils::throwRetroException(env, ERROR_GENERIC);
+    }
 }
 
 JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_onMotionEvent(
@@ -391,6 +410,7 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_create(
             auto jVariable = (jobject) env->GetObjectArrayElement(jVariables, i);
             auto variable = JavaUtils::variableFromJava(env, jVariable);
             variables.push_back(variable);
+            env->DeleteLocalRef(jVariable);
         }
 
         std::optional<ImmersiveMode::Config> parsedConfig = std::nullopt;
@@ -460,14 +480,12 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_loadGameFr
 ) {
     try {
         size_t size = env->GetArrayLength(gameFileBytes);
-        auto* data = new int8_t[size];
-        env->GetByteArrayRegion(
-            gameFileBytes,
-            0,
-            size,
-            reinterpret_cast<int8_t*>(data)
-        );
-        LibretroDroid::getInstance().loadGameFromBytes(data, size);
+        // Lemuroid-S: the core may read the game from this memory while it runs: kept until the
+        // game is unloaded (it was never freed), and freed at once if loading fails.
+        std::unique_ptr<int8_t[]> data(new int8_t[size]);
+        env->GetByteArrayRegion(gameFileBytes, 0, size, data.get());
+        LibretroDroid::getInstance().loadGameFromBytes(data.get(), size);
+        LibretroDroid::getInstance().keepGameBytes(std::move(data));
     } catch (std::exception &exception) {
         LOGE("Error in loadGameFromBytes: %s", exception.what());
         JavaUtils::throwRetroException(env, ERROR_LOAD_GAME);
@@ -571,21 +589,34 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_step(
     jclass obj,
     jobject glRetroView
 ) {
-    LibretroDroid::getInstance().step();
+    try {
+        LibretroDroid::getInstance().step();
+    } catch (std::exception &exception) {
+        // Lemuroid-S: a C++ exception reaching Java's frame would end the app with no message.
+        LOGE("Error in step: %s", exception.what());
+        JavaUtils::throwRetroException(env, ERROR_GENERIC);
+        return;
+    }
 
     if (LibretroDroid::getInstance().requiresVideoRefresh()) {
         LibretroDroid::getInstance().clearRequiresVideoRefresh();
         jclass cls = env->GetObjectClass(glRetroView);
         jmethodID requestAspectRatioUpdate = env->GetMethodID(cls, "refreshAspectRatio", "()V");
         env->CallVoidMethod(glRetroView, requestAspectRatioUpdate);
+        env->DeleteLocalRef(cls);
     }
 
     if (LibretroDroid::getInstance().isRumbleEnabled()) {
+        jclass cls = nullptr;
+        jmethodID sendRumbleStrengthMethodID = nullptr;
         LibretroDroid::getInstance().handleRumbleUpdates([&](int port, float weak, float strong) {
-            jclass cls = env->GetObjectClass(glRetroView);
-            jmethodID sendRumbleStrengthMethodID = env->GetMethodID(cls, "sendRumbleEvent", "(IFF)V");
+            if (cls == nullptr) {
+                cls = env->GetObjectClass(glRetroView);
+                sendRumbleStrengthMethodID = env->GetMethodID(cls, "sendRumbleEvent", "(IFF)V");
+            }
             env->CallVoidMethod(glRetroView, sendRumbleStrengthMethodID, port, weak, strong);
         });
+        if (cls != nullptr) env->DeleteLocalRef(cls);
     }
 }
 
@@ -672,7 +703,13 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_setShaderC
     jclass obj,
     jobject shaderConfig
 ) {
-    LibretroDroid::getInstance().setShaderConfig(JavaUtils::shaderFromJava(env, shaderConfig));
+    try {
+        LibretroDroid::getInstance().setShaderConfig(JavaUtils::shaderFromJava(env, shaderConfig));
+    } catch (std::exception &exception) {
+        // Lemuroid-S: a C++ exception reaching Java's frame would end the app with no message.
+        LOGE("Error in setShaderConfig: %s", exception.what());
+        JavaUtils::throwRetroException(env, ERROR_GENERIC);
+    }
 }
 
 JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_setViewport(
@@ -683,7 +720,13 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_setViewpor
     jfloat width,
     jfloat height
 ) {
-    LibretroDroid::getInstance().setViewport(Rect(x, y, width, height));
+    try {
+        LibretroDroid::getInstance().setViewport(Rect(x, y, width, height));
+    } catch (std::exception &exception) {
+        // Lemuroid-S: a C++ exception reaching Java's frame would end the app with no message.
+        LOGE("Error in setViewport: %s", exception.what());
+        JavaUtils::throwRetroException(env, ERROR_GENERIC);
+    }
 }
 
 JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_setViewportAlignment(

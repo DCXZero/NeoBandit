@@ -18,6 +18,7 @@
 #include "log.h"
 
 #include "audio.h"
+#include <algorithm>
 #include <cmath>
 #include <memory>
 
@@ -51,16 +52,21 @@ bool Audio::initializeStream() {
     }
 
     oboe::Result result = builder.openManagedStream(stream);
+    std::lock_guard<std::mutex> lock(buffersMutex);
     if (result == oboe::Result::OK) {
         baseConversionFactor = (double) inputSampleRate / stream->getSampleRate();
         fifoBuffer = std::make_unique<oboe::FifoBuffer>(2, audioBufferSize);
         temporaryAudioBuffer = std::unique_ptr<int16_t[]>(new int16_t[audioBufferSize]);
+        temporaryAudioBufferFrames = audioBufferSize / 2;
         latencyTuner = std::make_unique<oboe::LatencyTuner>(*stream);
         return true;
     } else {
         LOGE("Failed to create stream. Error: %s", oboe::convertToText(result));
         stream = nullptr;
         latencyTuner = nullptr;
+        fifoBuffer = nullptr;
+        temporaryAudioBuffer = nullptr;
+        temporaryAudioBufferFrames = 0;
         return false;
     }
 }
@@ -98,6 +104,9 @@ void Audio::stop() {
 }
 
 void Audio::write(const int16_t *data, size_t frames) {
+    std::lock_guard<std::mutex> lock(buffersMutex);
+    // No stream (it couldn't be opened): the sound is dropped.
+    if (fifoBuffer == nullptr) return;
     fifoBuffer->write(data, frames * 2);
 }
 
@@ -110,6 +119,15 @@ void Audio::setVolume(float newVolume) {
 }
 
 oboe::DataCallbackResult Audio::onAudioReady(oboe::AudioStream *oboeStream, void *audioData, int32_t numFrames) {
+    auto outputArray = reinterpret_cast<int16_t *>(audioData);
+
+    // The audio thread never waits: while the buffers are being replaced this callback is silent.
+    std::unique_lock<std::mutex> lock(buffersMutex, std::try_to_lock);
+    if (!lock.owns_lock() || fifoBuffer == nullptr || temporaryAudioBuffer == nullptr) {
+        std::fill(outputArray, outputArray + numFrames * 2, 0);
+        return oboe::DataCallbackResult::Continue;
+    }
+
     double dynamicBufferFactor = computeDynamicBufferConversionFactor(0.001 * numFrames);
     double finalConversionFactor = baseConversionFactor * dynamicBufferFactor * playbackSpeed;
 
@@ -119,9 +137,17 @@ oboe::DataCallbackResult Audio::onAudioReady(oboe::AudioStream *oboeStream, void
     int32_t currentFramesToSubmit = std::round(framesToSubmit);
     framesToSubmit -= currentFramesToSubmit;
 
+    // Lemuroid-S: at high fast-forward speeds (x6, x8) more frames are asked for than the buffer
+    // holds: the rest is skipped (it was written past the buffer's end before).
+    currentFramesToSubmit = std::clamp(currentFramesToSubmit, 0, temporaryAudioBufferFrames);
+    if (currentFramesToSubmit == 0) {
+        // Nothing to resample from (the resampler needs at least one frame).
+        std::fill(outputArray, outputArray + numFrames * 2, 0);
+        return oboe::DataCallbackResult::Continue;
+    }
+
     fifoBuffer->readNow(temporaryAudioBuffer.get(), currentFramesToSubmit * 2);
 
-    auto outputArray = reinterpret_cast<int16_t *>(audioData);
     resampler.resample(temporaryAudioBuffer.get(), currentFramesToSubmit, outputArray, numFrames);
 
     float currentVolume = volume.load();
@@ -131,7 +157,7 @@ oboe::DataCallbackResult Audio::onAudioReady(oboe::AudioStream *oboeStream, void
         }
     }
 
-    latencyTuner->tune();
+    if (latencyTuner != nullptr) latencyTuner->tune();
 
     return oboe::DataCallbackResult::Continue;
 }
@@ -145,7 +171,9 @@ double Audio::computeDynamicBufferConversionFactor(double dt) {
     // Error is represented by normalized distance to half buffer utilization. Range [-1.0, 1.0]
     double errorMeasure = (framesCapacityInBuffer - 2.0f * framesAvailableInBuffer) / framesCapacityInBuffer;
 
-    errorIntegral += errorMeasure * dt;
+    // Kept within what the integral term can use, so a long stall (e.g. a pause) doesn't wind it
+    // up and skew the speed for a long while after.
+    errorIntegral = std::clamp(errorIntegral + errorMeasure * dt, -maxi / ki, maxi / ki);
 
     // Wikipedia states that human ear resolution is around 3.6 Hz within the octave of 1000–2000 Hz.
     // This changes continuously, so we should try to keep it a very low value.

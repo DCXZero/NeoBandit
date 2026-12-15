@@ -24,6 +24,7 @@ namespace libretrodroid {
 
 class MicrophoneInterface {
 public:
+    static constexpr int DEFAULT_SAMPLE_RATE = 44100;
     static retro_microphone_interface* getInterface();
 
     static retro_microphone_t* libretroOpenMicrophone(const retro_microphone_params_t* params);

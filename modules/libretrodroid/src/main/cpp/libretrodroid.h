@@ -76,6 +76,7 @@ public:
 
     std::pair<int8_t *, size_t> serializeSRAM();
     jboolean unserializeSRAM(int8_t *data, size_t size);
+    void keepGameBytes(std::unique_ptr<int8_t[]> bytes) { gameBytes = std::move(bytes); }
 
     void onSurfaceCreated();
     void onSurfaceChanged(unsigned int width, unsigned int height);
@@ -220,6 +221,8 @@ private:
     std::unordered_map<unsigned, std::string> cheatCodes;
 
     std::unique_ptr<Core> core;
+    // Lemuroid-S: a game loaded from memory, kept while the core runs it.
+    std::unique_ptr<int8_t[]> gameBytes;
     std::unique_ptr<Audio> audio;
     std::unique_ptr<Video> video;
     std::unique_ptr<FPSSync> fpsSync;

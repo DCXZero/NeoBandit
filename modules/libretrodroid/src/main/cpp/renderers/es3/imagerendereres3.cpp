@@ -27,8 +27,12 @@ ImageRendererES3::ImageRendererES3() {
 }
 
 void ImageRendererES3::onNewFrame(const void *data, unsigned width, unsigned height, size_t pitch) {
+    // Lemuroid-S: converted into our own buffer, never in the core's frame memory (see ES2).
+    const void* source = data;
     if (pixelFormat == RETRO_PIXEL_FORMAT_0RGB1555) {
-        convertDataFrom0RGB1555(data, width, height, pitch);
+        convertedFrame.resize(pitch * height);
+        convertDataFrom0RGB1555(data, convertedFrame.data(), pitch * height);
+        data = convertedFrame.data();
     }
 
     if (lastFrameSize.first != width || lastFrameSize.second != height || isDirty) {
@@ -46,7 +50,7 @@ void ImageRendererES3::onNewFrame(const void *data, unsigned width, unsigned hei
 
     glBindTexture(GL_TEXTURE_2D, 0);
 
-    Renderer::onNewFrame(data, width, height, pitch);
+    Renderer::onNewFrame(source, width, height, pitch);
 }
 
 void ImageRendererES3::initializeTextures(unsigned int width, unsigned int height) {
@@ -113,13 +117,15 @@ void ImageRendererES3::setPixelFormat(int pixelFormat) {
     }
 }
 
-void ImageRendererES3::convertDataFrom0RGB1555(const void *data, unsigned int width, unsigned int height, size_t pitch) const {
-    auto castData = (uint16_t*) data;
+void ImageRendererES3::convertDataFrom0RGB1555(const void *source, uint8_t *target, size_t size) const {
+    auto sourceData = (const uint16_t*) source;
+    auto targetData = (uint16_t*) target;
 
-    for (int i = 0; i < height * pitch / bytesPerPixel; ++i) {
-        castData[i] = ((0x1Fu) & castData[i])
-            | (((0x1Fu << 5) & castData[i]) << 1)
-            | (((0x1Fu << 10) & castData[i]) << 1);
+    for (size_t i = 0; i < size / 2; ++i) {
+        uint16_t pixel = sourceData[i];
+        targetData[i] = ((0x1Fu) & pixel)
+            | (((0x1Fu << 5) & pixel) << 1)
+            | (((0x1Fu << 10) & pixel) << 1);
     }
 }
 

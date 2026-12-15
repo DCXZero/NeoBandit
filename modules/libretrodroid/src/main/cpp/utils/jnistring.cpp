@@ -19,11 +19,14 @@
 
 JniString::JniString(JNIEnv *env, jstring javaString) :
     env(env), javaString(javaString) {
-    nativeString = env->GetStringUTFChars(javaString, 0);
+    // Lemuroid-S: a null Java string reads as "" (GetStringUTFChars on null crashes).
+    const char* chars = javaString != nullptr ? env->GetStringUTFChars(javaString, 0) : nullptr;
+    owned = chars != nullptr;
+    nativeString = owned ? chars : "";
 }
 
 JniString::~JniString() {
-    env->ReleaseStringUTFChars(javaString, nativeString);
+    if (owned) env->ReleaseStringUTFChars(javaString, nativeString);
 }
 
 const char* JniString::cString() {
