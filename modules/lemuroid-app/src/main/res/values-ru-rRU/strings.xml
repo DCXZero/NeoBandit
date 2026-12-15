@@ -514,4 +514,5 @@
     <string name="no_document_picker">На этом устройстве нет приложения для выбора файлов или папок.</string>
     <string name="game_toast_save_state_failed">Сейчас нельзя сохранить состояние</string>
     <string name="notification_channel_results">Результаты</string>
+    <string name="storage_permission_denied">Без доступа к хранилищу можно найти только игры в собственной папке приложения.</string>
 </resources>

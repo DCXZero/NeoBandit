@@ -30,19 +30,17 @@ import com.swordfish.lemuroid.app.tv.shared.BaseTVActivity
 import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.app.tv.shared.TVUpdateDialogs
 import com.swordfish.lemuroid.common.coroutines.safeLaunch
+import com.swordfish.lemuroid.common.displayToast
 import com.swordfish.lemuroid.lib.injection.PerActivity
 import com.swordfish.lemuroid.lib.library.covers.CustomCoverManager
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import com.swordfish.lemuroid.lib.savesync.SaveSyncManager
 import dagger.Provides
-import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
-@OptIn(DelicateCoroutinesApi::class)
 class MainTVActivity :
     BaseTVActivity(),
     BusyActivity,
@@ -68,6 +66,13 @@ class MainTVActivity :
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        // A home screen channel link while the app is already open: the open screen is used, not
+        // a second copy on top of it (or of a game).
+        if (!isTaskRoot && intent?.action == Intent.ACTION_VIEW) {
+            finish()
+            return
+        }
+
         val factory = MainTVViewModel.Factory(applicationContext)
         val viewModel = ViewModelProvider(this, factory).get(MainTVViewModel::class.java)
         mainViewModel = viewModel
@@ -83,7 +88,8 @@ class MainTVActivity :
             )
         setContent { TVApp(retrogradeDb, actions, viewModel.inProgress) }
 
-        ensureLegacyStoragePermissionsIfNeeded()
+        // Asked once, not again each time the screen is recreated.
+        if (savedInstanceState == null) ensureLegacyStoragePermissionsIfNeeded()
         TVUpdateDialogs.attach(this)
 
         // Lemuroid-S: first launch on a TV opens the TV setup.
@@ -122,9 +128,10 @@ class MainTVActivity :
         resultCode: Int,
         data: Intent?,
     ) {
-        GlobalScope.safeLaunch {
+        ChannelUpdateWork.enqueue(applicationContext)
+        // Tied to this screen: the work needs it (dialogs) and mustn't keep it alive once closed.
+        lifecycleScope.safeLaunch {
             gameLaunchTaskHandler.handleGameFinish(false, this@MainTVActivity, resultCode, data)
-            ChannelUpdateWork.enqueue(applicationContext)
         }
     }
 
@@ -138,9 +145,8 @@ class MainTVActivity :
         val requestPermission = ActivityResultContracts.RequestPermission()
         val requestPermissionLauncher =
             registerForActivityResult(requestPermission) { isGranted ->
-                if (!isGranted) {
-                    finish()
-                }
+                // The app stays open: games in its own folder still work.
+                if (!isGranted) displayToast(R.string.storage_permission_denied)
             }
         requestPermissionLauncher.launch(Manifest.permission.READ_EXTERNAL_STORAGE)
     }

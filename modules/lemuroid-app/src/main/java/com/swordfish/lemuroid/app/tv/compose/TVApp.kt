@@ -85,6 +85,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -126,7 +127,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.paging.LoadState
 import androidx.paging.PagingData
 import androidx.paging.PagingSource
 import androidx.paging.compose.LazyPagingItems
@@ -175,6 +178,7 @@ import com.swordfish.lemuroid.app.shared.savesync.SaveSyncWork
 import com.swordfish.lemuroid.app.shared.systems.MetaSystemInfo
 import com.swordfish.lemuroid.app.tv.home.TVHomeViewModel
 import com.swordfish.lemuroid.app.tv.shared.TVHelper
+import com.swordfish.lemuroid.app.utils.android.ComposableLifecycle
 import com.swordfish.lemuroid.app.utils.android.settings.booleanPreferenceState
 import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
 import com.swordfish.lemuroid.app.utils.android.settings.intPreferenceState
@@ -576,7 +580,8 @@ private fun SideMenu(
             }
         }
     }
-    focus.selected = selected
+    // After composing, not during it (composition may run more than once, or be thrown away).
+    SideEffect { focus.selected = selected }
     LaunchedEffect(Unit) {
         focus.focusMenu()
         // Another start screen (Settings): its page takes the focus, as Home's first game does.
@@ -849,8 +854,14 @@ private fun GameRow(
     trailing: (@Composable () -> Unit)? = null,
 ) {
     RowSection(title, trailing) {
+        // A game played moves to the front of its row (Recents): the row follows, so the focus that
+        // went with it stays on screen.
+        val rowState = rememberLazyListState()
+        val firstId = games.firstOrNull()?.id
+        LaunchedEffect(firstId) { if (firstId != null) rowState.scrollToItem(0) }
         LazyRow(
             modifier = Modifier.focusRestorer(),
+            state = rowState,
             contentPadding = ROW_PADDING,
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
@@ -1143,8 +1154,12 @@ private fun GamesPage(
     var focusedOnce by remember { mutableStateOf(false) }
     LaunchedEffect(games.itemCount > 0) {
         if (autoFocus && !focusedOnce && games.itemCount > 0) {
-            runCatching { firstGame.requestFocus() }
             focusedOnce = true
+            // The first card is laid out a frame or more after the games arrive (slow TVs: later).
+            repeat(FIRST_GAME_FOCUS_TRIES) {
+                if (runCatching { firstGame.requestFocus() }.isSuccess) return@LaunchedEffect
+                delay(FIRST_GAME_FOCUS_DELAY_MS)
+            }
         }
     }
 
@@ -1167,7 +1182,8 @@ private fun GamesPage(
             }
             ViewButton(layoutKey)
         }
-        if (games.itemCount == 0) {
+        // Not while the games are still loading ("no games" would flash first).
+        if (games.itemCount == 0 && games.loadState.refresh is LoadState.NotLoading) {
             Text(
                 text = stringResource(R.string.empty_view_default),
                 modifier = Modifier.padding(32.dp),
@@ -1470,19 +1486,19 @@ private fun SettingsScreen(
         // from the sofa (the rest is in All settings).
         settingsCategory(R.string.settings_category_library)
         item("rescan") {
-            if (home.scanInProgress) {
-                TVListRow(
-                    stringResource(R.string.stop),
-                    { LibraryIndexScheduler.cancelLibrarySync(actions.appContext) },
-                    icon = Icons.Filled.Stop,
-                )
-            } else {
-                TVListRow(
-                    stringResource(R.string.rescan),
-                    { LibraryIndexScheduler.scheduleLibrarySync(actions.appContext) },
-                    icon = Icons.Filled.Refresh,
-                )
-            }
+            // One row that changes, not two: the focus stays on it when the scan starts or ends.
+            val scanning = home.scanInProgress
+            TVListRow(
+                stringResource(if (scanning) R.string.stop else R.string.rescan),
+                {
+                    if (scanning) {
+                        LibraryIndexScheduler.cancelLibrarySync(actions.appContext)
+                    } else {
+                        LibraryIndexScheduler.scheduleLibrarySync(actions.appContext)
+                    }
+                },
+                icon = if (scanning) Icons.Filled.Stop else Icons.Filled.Refresh,
+            )
         }
         item("roms") {
             TVListRow(
@@ -1572,6 +1588,10 @@ private fun SettingsScreen(
             // Off, FPS or Detailed, with a note on values devices don't let apps read.
             val context = LocalContext.current
             var mode by remember { mutableIntStateOf(SettingsManager.framerateMode(context)) }
+            // Also changed from the game menu: read again when coming back.
+            ComposableLifecycle { _, event ->
+                if (event == Lifecycle.Event.ON_RESUME) mode = SettingsManager.framerateMode(context)
+            }
             ChoiceRow(
                 stringResource(R.string.settings_title_show_framerate),
                 framerateModeNames(),
@@ -1623,11 +1643,11 @@ private fun SettingsScreen(
         }
         if (actions.saveSyncManager.isSupported() && actions.saveSyncManager.isConfigured()) {
             item("sync") {
+                // Never disabled (a disabled row drops the focus): ignored while work is running.
                 TVListRow(
                     stringResource(R.string.save_sync),
-                    { SaveSyncWork.enqueueManualWork(actions.appContext) },
+                    { if (!home.indexInProgress) SaveSyncWork.enqueueManualWork(actions.appContext) },
                     icon = Icons.Filled.CloudSync,
-                    enabled = !home.indexInProgress,
                 )
             }
         }
@@ -2053,3 +2073,6 @@ private const val PREFETCH_AHEAD = 12
 private const val LOW_END_PREFETCH_AHEAD = 6
 private const val BIG_COVER_PREFETCH_AHEAD = 3
 private const val COVER_CROSSFADE_MS = 150
+
+private const val FIRST_GAME_FOCUS_TRIES = 10
+private const val FIRST_GAME_FOCUS_DELAY_MS = 100L

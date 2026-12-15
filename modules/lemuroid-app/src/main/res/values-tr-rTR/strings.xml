@@ -513,4 +513,5 @@ $SYSTEMS.
     <string name="no_document_picker">Bu cihazda dosya veya klasör seçecek bir uygulama yok.</string>
     <string name="game_toast_save_state_failed">Şu anda durum kaydedilemiyor</string>
     <string name="notification_channel_results">Sonuçlar</string>
+    <string name="storage_permission_denied">Depolama erişimi olmadan yalnızca uygulamanın kendi klasöründeki oyunlar bulunabilir.</string>
 </resources>

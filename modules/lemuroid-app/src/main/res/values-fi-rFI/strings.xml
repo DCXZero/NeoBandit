@@ -508,4 +508,5 @@
     <string name="no_document_picker">Tässä laitteessa ei ole sovellusta tiedostojen tai kansioiden valitsemiseen.</string>
     <string name="game_toast_save_state_failed">Tilaa ei voi tallentaa nyt</string>
     <string name="notification_channel_results">Tulokset</string>
+    <string name="storage_permission_denied">Ilman tallennustilan käyttöoikeutta löytyvät vain sovelluksen oman kansion pelit.</string>
 </resources>

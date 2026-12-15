@@ -9,6 +9,7 @@ import android.graphics.Canvas
 import android.graphics.drawable.VectorDrawable
 import android.media.tv.TvContract
 import android.net.Uri
+import android.os.Build
 import androidx.tvprovider.media.tv.Channel
 import androidx.tvprovider.media.tv.ChannelLogoUtils
 import androidx.tvprovider.media.tv.PreviewProgram
@@ -95,7 +96,10 @@ class ChannelHandler(
     }
 
     suspend fun update() {
+        // Home screen channels came with Android 8: nothing to fetch or build before that.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val recentGames = retrogradeDatabase.gameDao().asyncSelectFirstRecents(10)
+        runCatching { PlaceholderPosterProvider.keepOnly(appContext, recentGames.map { it.id }.toSet()) }
 
         val channelEntries =
             recentGames

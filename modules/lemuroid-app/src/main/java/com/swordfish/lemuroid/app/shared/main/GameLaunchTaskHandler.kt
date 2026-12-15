@@ -35,7 +35,8 @@ class GameLaunchTaskHandler(
             BaseGameActivity.RESULT_ERROR -> {
                 handleUnsuccessfulGameFinish(
                     activity,
-                    data?.getStringExtra(BaseGameActivity.PLAY_GAME_RESULT_ERROR)!!,
+                    data?.getStringExtra(BaseGameActivity.PLAY_GAME_RESULT_ERROR)
+                        ?: activity.getString(R.string.lemuroid_crash_disclamer),
                     null,
                 )
             }

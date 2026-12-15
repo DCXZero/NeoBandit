@@ -112,7 +112,7 @@ class TVHomeViewModel(
     private fun favoriteGames(retrogradeDb: RetrogradeDatabase) =
         retrogradeDb
             .gameDao()
-            .selectFirstFavoritesRecents(CAROUSEL_MAX_ITEMS + 1)
+            .selectFirstFavoritesRecents(CAROUSEL_MAX_ITEMS)
 
     private fun recentGames(retrogradeDb: RetrogradeDatabase) =
         retrogradeDb

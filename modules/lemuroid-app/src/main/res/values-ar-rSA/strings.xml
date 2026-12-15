@@ -515,4 +515,5 @@
     <string name="no_document_picker">لا يحتوي هذا الجهاز على تطبيق لاختيار الملفات أو المجلدات.</string>
     <string name="game_toast_save_state_failed">لا يمكن حفظ حالة الآن</string>
     <string name="notification_channel_results">النتائج</string>
+    <string name="storage_permission_denied">بدون الوصول إلى التخزين، لا يمكن العثور إلا على الألعاب الموجودة في مجلد التطبيق.</string>
 </resources>

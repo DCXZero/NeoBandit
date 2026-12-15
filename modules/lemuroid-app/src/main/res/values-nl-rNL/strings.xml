@@ -512,4 +512,5 @@
     <string name="no_document_picker">Dit apparaat heeft geen app om bestanden of mappen te kiezen.</string>
     <string name="game_toast_save_state_failed">Kan nu geen status opslaan</string>
     <string name="notification_channel_results">Resultaten</string>
+    <string name="storage_permission_denied">Zonder toegang tot opslag worden alleen games in de eigen map van de app gevonden.</string>
 </resources>

@@ -493,4 +493,5 @@
     <string name="no_document_picker">Hierdie toestel het geen program om lêers of vouers te kies nie.</string>
     <string name="game_toast_save_state_failed">Kan nie nou \'n toestand stoor nie</string>
     <string name="notification_channel_results">Resultate</string>
+    <string name="storage_permission_denied">Sonder toegang tot berging kan slegs speletjies in die program se eie vouer gevind word.</string>
 </resources>

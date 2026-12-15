@@ -511,4 +511,5 @@
     <string name="no_document_picker">此设备没有可用于选择文件或文件夹的应用。</string>
     <string name="game_toast_save_state_failed">现在无法保存状态</string>
     <string name="notification_channel_results">结果</string>
+    <string name="storage_permission_denied">没有存储权限时，只能找到应用自身文件夹中的游戏。</string>
 </resources>

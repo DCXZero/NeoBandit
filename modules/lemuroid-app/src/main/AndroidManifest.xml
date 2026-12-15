@@ -110,6 +110,7 @@
         <!-- TV activities -->
         <activity
             android:name=".app.tv.main.MainTVActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
             android:exported="true"
             android:theme="@style/LemuroidMaterialTheme">
             <intent-filter>
@@ -150,6 +151,14 @@
 
         <receiver android:name=".app.shared.library.LibraryIndexBroadcastReceiver" />
         <receiver android:name=".app.shared.library.CoreUpdateBroadcastReceiver" />
+        <!-- Lemuroid-S: Android TV asks for the home screen channel right after install. -->
+        <receiver
+            android:name=".app.tv.channel.ChannelInitReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.media.tv.action.INITIALIZE_PROGRAMS" />
+            </intent-filter>
+        </receiver>
 
         <!-- Lemuroid-S: placeholder posters for the Android TV home screen (read-only). -->
         <provider

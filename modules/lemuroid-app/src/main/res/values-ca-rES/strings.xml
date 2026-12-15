@@ -494,4 +494,5 @@
     <string name="no_document_picker">Aquest dispositiu no té cap aplicació per triar fitxers o carpetes.</string>
     <string name="game_toast_save_state_failed">Ara no es pot desar un estat</string>
     <string name="notification_channel_results">Resultats</string>
+    <string name="storage_permission_denied">Sense accés a l\'emmagatzematge, només es poden trobar els jocs de la carpeta pròpia de l\'aplicació.</string>
 </resources>

@@ -508,4 +508,5 @@
     <string name="no_document_picker">此裝置沒有可用來選擇檔案或資料夾的應用程式。</string>
     <string name="game_toast_save_state_failed">目前無法儲存狀態</string>
     <string name="notification_channel_results">結果</string>
+    <string name="storage_permission_denied">沒有儲存空間權限時，只能找到應用程式自身資料夾中的遊戲。</string>
 </resources>

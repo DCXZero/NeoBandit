@@ -512,4 +512,5 @@
     <string name="no_document_picker">Den här enheten har ingen app för att välja filer eller mappar.</string>
     <string name="game_toast_save_state_failed">Kan inte spara ett tillstånd nu</string>
     <string name="notification_channel_results">Resultat</string>
+    <string name="storage_permission_denied">Utan åtkomst till lagring kan bara spel i appens egen mapp hittas.</string>
 </resources>

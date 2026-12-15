@@ -512,4 +512,5 @@
     <string name="no_document_picker">Denne enhed har ingen app til at vælge filer eller mapper.</string>
     <string name="game_toast_save_state_failed">Kan ikke gemme en tilstand nu</string>
     <string name="notification_channel_results">Resultater</string>
+    <string name="storage_permission_denied">Uden adgang til lagerplads kan kun spil i appens egen mappe findes.</string>
 </resources>

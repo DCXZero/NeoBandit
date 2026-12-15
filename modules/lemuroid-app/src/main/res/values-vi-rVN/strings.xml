@@ -509,4 +509,5 @@
     <string name="no_document_picker">Thiết bị này không có ứng dụng để chọn tệp hoặc thư mục.</string>
     <string name="game_toast_save_state_failed">Không thể lưu trạng thái lúc này</string>
     <string name="notification_channel_results">Kết quả</string>
+    <string name="storage_permission_denied">Không có quyền truy cập bộ nhớ, chỉ tìm được trò chơi trong thư mục riêng của ứng dụng.</string>
 </resources>

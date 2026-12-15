@@ -513,4 +513,5 @@
     <string name="no_document_picker">Toto zařízení nemá aplikaci pro výběr souborů nebo složek.</string>
     <string name="game_toast_save_state_failed">Stav teď nelze uložit</string>
     <string name="notification_channel_results">Výsledky</string>
+    <string name="storage_permission_denied">Bez přístupu k úložišti lze najít jen hry ve vlastní složce aplikace.</string>
 </resources>

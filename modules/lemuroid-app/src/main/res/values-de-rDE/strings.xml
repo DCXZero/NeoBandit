@@ -512,4 +512,5 @@
     <string name="no_document_picker">Dieses Gerät hat keine App zum Auswählen von Dateien oder Ordnern.</string>
     <string name="game_toast_save_state_failed">Spielstand kann gerade nicht gespeichert werden</string>
     <string name="notification_channel_results">Ergebnisse</string>
+    <string name="storage_permission_denied">Ohne Speicherzugriff werden nur Spiele im eigenen Ordner der App gefunden.</string>
 </resources>

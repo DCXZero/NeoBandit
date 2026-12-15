@@ -14,6 +14,9 @@ object TVUpdateDialogs {
     fun attach(activity: ComponentActivity) {
         val view =
             ComposeView(activity).apply {
+                // Never takes the remote's focus from the screen (older Android gives it to any view).
+                isFocusable = false
+                descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
                 setContent { AppTheme(darkTheme = true) { AppUpdateDialogs() } }
             }
         activity.addContentView(view, ViewGroup.LayoutParams(0, 0))

@@ -513,4 +513,5 @@
     <string name="no_document_picker">Овај уређај нема апликацију за избор датотека или фасцикли.</string>
     <string name="game_toast_save_state_failed">Стање тренутно не може да се сачува</string>
     <string name="notification_channel_results">Резултати</string>
+    <string name="storage_permission_denied">Без приступа складишту могу да се пронађу само игре у фасцикли апликације.</string>
 </resources>

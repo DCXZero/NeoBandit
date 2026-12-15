@@ -513,4 +513,5 @@
     <string name="no_document_picker">Cet appareil n\'a aucune application pour choisir des fichiers ou des dossiers.</string>
     <string name="game_toast_save_state_failed">Impossible d\'enregistrer un état maintenant</string>
     <string name="notification_channel_results">Résultats</string>
+    <string name="storage_permission_denied">Sans accès au stockage, seuls les jeux du dossier de l\'application peuvent être trouvés.</string>
 </resources>

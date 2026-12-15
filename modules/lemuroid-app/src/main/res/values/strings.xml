@@ -563,4 +563,5 @@
     <string name="no_document_picker">This device has no app to choose files or folders.</string>
     <string name="game_toast_save_state_failed">Cannot save a state now</string>
     <string name="notification_channel_results">Results</string>
+    <string name="storage_permission_denied">Without storage access, only games in the app\'s own folder can be found.</string>
 </resources>

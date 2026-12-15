@@ -505,4 +505,5 @@
     <string name="no_document_picker">אין במכשיר הזה אפליקציה לבחירת קבצים או תיקיות.</string>
     <string name="game_toast_save_state_failed">לא ניתן לשמור מצב כעת</string>
     <string name="notification_channel_results">תוצאות</string>
+    <string name="storage_permission_denied">ללא גישה לאחסון, ניתן למצוא רק משחקים בתיקייה של האפליקציה.</string>
 </resources>

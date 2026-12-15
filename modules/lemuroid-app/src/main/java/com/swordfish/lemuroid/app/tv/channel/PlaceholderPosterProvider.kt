@@ -8,6 +8,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.ParcelFileDescriptor
+import android.provider.DocumentsContract
 import com.swordfish.lemuroid.app.shared.covers.CoverUtils
 import com.swordfish.lemuroid.common.bitmap.toBitmap
 import com.swordfish.lemuroid.lib.library.db.entity.Game
@@ -88,6 +89,36 @@ class PlaceholderPosterProvider : ContentProvider() {
             return file
         }
 
+        private fun modifiedStamp(
+            context: Context,
+            coverUri: String,
+        ): Long =
+            runCatching {
+                val uri = Uri.parse(coverUri)
+                if (uri.scheme == "file" || uri.scheme == null) {
+                    File(uri.path ?: coverUri).lastModified()
+                } else {
+                    context.contentResolver
+                        .query(uri, arrayOf(DocumentsContract.Document.COLUMN_LAST_MODIFIED), null, null, null)
+                        ?.use { if (it.moveToFirst()) it.getLong(0) else 0L } ?: 0L
+                }
+            }.getOrDefault(0L)
+
+        /** Removes the posters of games no longer in the channel (played less recently, or deleted). */
+        fun keepOnly(
+            context: Context,
+            gameIds: Set<Int>,
+        ) {
+            directory(context)
+                .listFiles()
+                ?.filter {
+                    it.name
+                        .substringBefore('-')
+                        .substringBefore('.')
+                        .toIntOrNull() !in gameIds
+                }?.forEach { it.delete() }
+        }
+
         /**
          * Draws the placeholder poster for [game] (again when its name changes) and returns a uri the
          * TV launcher can read.
@@ -114,7 +145,9 @@ class PlaceholderPosterProvider : ContentProvider() {
             coverUri: String,
         ): Uri? =
             runCatching {
-                val file = posterFile(context, game, coverUri, prefix = "c")
+                // The same cover address can hold a new image (a custom cover picked again): its date
+                // is part of the name, so a changed image makes a new poster.
+                val file = posterFile(context, game, coverUri + modifiedStamp(context, coverUri), prefix = "c")
                 if (!file.exists()) {
                     val source = Uri.parse(coverUri)
                     val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }

@@ -21,6 +21,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -39,6 +41,8 @@ import com.swordfish.lemuroid.app.tv.folderpicker.TVFolderPickerLauncher
 import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import com.swordfish.lemuroid.lib.storage.MainFolder
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.io.File
 
 /**
@@ -77,7 +81,11 @@ class TVSetupActivity : ComponentActivity() {
 
     @Composable
     private fun AppFolderScreen(onDone: () -> Unit) {
-        val romsFolder = remember { prepareAppRomsFolder(this) }
+        // Folders are made off the main thread; the path shows once they exist.
+        val romsFolder by produceState<File?>(null) {
+            value =
+                withContext(Dispatchers.IO) { runCatching { prepareAppRomsFolder(this@TVSetupActivity) }.getOrNull() }
+        }
         val canBrowse = Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q
         val focus = remember { FocusRequester() }
         LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
@@ -93,7 +101,9 @@ class TVSetupActivity : ComponentActivity() {
                     style = MaterialTheme.typography.bodyLarge,
                 )
                 Text(
-                    text = romsFolder.absolutePath + "/<" + stringResource(R.string.tv_setup_console_folder) + ">",
+                    text =
+                        (romsFolder?.absolutePath ?: "…") + "/<" + stringResource(R.string.tv_setup_console_folder) +
+                            ">",
                     style = MaterialTheme.typography.bodyLarge,
                     fontFamily = FontFamily.Monospace,
                 )

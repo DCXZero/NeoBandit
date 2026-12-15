@@ -13,6 +13,8 @@ import com.swordfish.lemuroid.app.tv.setup.TVSetupActivity
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 
 object TVHelper {
+    private val PICKER_STUB_PACKAGES = setOf("com.android.tv.frameworkpackagestubs")
+
     fun isSAFSupported(context: Context): Boolean {
         val packageManager = context.packageManager
 
@@ -26,8 +28,9 @@ object TVHelper {
         // Lemuroid-S: many TVs have no folder picker at all; check that one exists. TVs that have one
         // (even on Android 7) get the phone setup: the Lemuroid-S and ROMs folders can each go on the
         // device's own storage or a USB drive.
-        val hasFolderPicker =
-            Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).resolveActivity(packageManager) != null
+        // Android TV's stand-in package answers the picker intent with a "not supported" screen.
+        val picker = Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).resolveActivity(packageManager)
+        val hasFolderPicker = picker != null && picker.packageName !in PICKER_STUB_PACKAGES
 
         return isStandardHardware || hasFolderPicker
     }

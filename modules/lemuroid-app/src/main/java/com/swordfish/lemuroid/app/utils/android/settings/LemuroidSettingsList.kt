@@ -19,6 +19,7 @@ import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -28,6 +29,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -170,7 +173,19 @@ fun LemuroidSettingsList(
     val coroutineScope = rememberCoroutineScope()
     val scrollState = rememberScrollState()
     // Lemuroid-S: on TV the rows get some room inside, so the focus outline stays clear of the radio buttons.
-    val tvRowPadding = if (rememberIsTV()) Modifier.padding(horizontal = 12.dp) else Modifier
+    val isTV = rememberIsTV()
+    val tvRowPadding = if (isTV) Modifier.padding(horizontal = 12.dp) else Modifier
+    // With a remote, the chosen value takes the focus when the dialog opens.
+    val selectedFocus = remember { FocusRequester() }
+    val initialIndex = remember { state.value }
+    if (isTV) {
+        LaunchedEffect(Unit) {
+            repeat(DIALOG_FOCUS_TRIES) {
+                delay(DIALOG_FOCUS_DELAY_MS)
+                if (runCatching { selectedFocus.requestFocus() }.isSuccess) return@LaunchedEffect
+            }
+        }
+    }
     val onSelected: (Int, Boolean) -> Unit = { selectedIndex, updateState ->
         coroutineScope.launch {
             if (updateState) state.value = selectedIndex
@@ -212,7 +227,16 @@ fun LemuroidSettingsList(
                                         onSelected(index, !isSelected)
                                         onItemSelected?.invoke(index, items[index])
                                     },
-                                ).then(tvRowPadding),
+                                ).then(tvRowPadding)
+                                .then(
+                                    if (isTV &&
+                                        index == initialIndex
+                                    ) {
+                                        Modifier.focusRequester(selectedFocus)
+                                    } else {
+                                        Modifier
+                                    },
+                                ),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         RadioButton(
@@ -257,7 +281,19 @@ fun SettingsRadioRows(
     itemLeading: (@Composable (Int) -> Unit)? = null,
     onItemSelected: ((Int) -> Unit)? = null,
 ) {
-    val tvRowPadding = if (rememberIsTV()) Modifier.padding(horizontal = 12.dp) else Modifier
+    val isTV = rememberIsTV()
+    val tvRowPadding = if (isTV) Modifier.padding(horizontal = 12.dp) else Modifier
+    // With a remote, the chosen value takes the focus when the dialog opens.
+    val selectedFocus = remember { FocusRequester() }
+    val initialIndex = remember { state.value }
+    if (isTV) {
+        LaunchedEffect(Unit) {
+            repeat(DIALOG_FOCUS_TRIES) {
+                delay(DIALOG_FOCUS_DELAY_MS)
+                if (runCatching { selectedFocus.requestFocus() }.isSuccess) return@LaunchedEffect
+            }
+        }
+    }
     Column(modifier = Modifier.fillMaxWidth().selectableGroup()) {
         items.forEachIndexed { index, item ->
             Row(
@@ -298,3 +334,6 @@ fun SettingsRadioRows(
         }
     }
 }
+
+private const val DIALOG_FOCUS_TRIES = 5
+private const val DIALOG_FOCUS_DELAY_MS = 50L

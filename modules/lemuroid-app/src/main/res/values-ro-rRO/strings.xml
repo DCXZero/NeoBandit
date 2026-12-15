@@ -501,4 +501,5 @@
     <string name="no_document_picker">Acest dispozitiv nu are o aplicație pentru alegerea fișierelor sau a folderelor.</string>
     <string name="game_toast_save_state_failed">Nu se poate salva o stare acum</string>
     <string name="notification_channel_results">Rezultate</string>
+    <string name="storage_permission_denied">Fără acces la stocare, pot fi găsite doar jocurile din folderul aplicației.</string>
 </resources>
