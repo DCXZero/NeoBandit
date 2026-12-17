@@ -164,7 +164,14 @@ class GameLoader(
                     AutoSaveStartGuard.onStarting(appContext, game.id)
                     when (backup) {
                         null -> {
-                            statesManager.getAutoSave(game, systemCoreConfig.coreID)
+                            val read = statesManager.readAutoSave(game, systemCoreConfig.coreID)
+                            if (read.backupIndex != null) {
+                                autoSaveFromBackup = true
+                                // Couldn't be read (not damaged): it's kept from being replaced.
+                                autoSaveUnreadable =
+                                    read.mainError != null && read.mainError !is CorruptStateException
+                            }
+                            read.state
                         }
 
                         0 -> {

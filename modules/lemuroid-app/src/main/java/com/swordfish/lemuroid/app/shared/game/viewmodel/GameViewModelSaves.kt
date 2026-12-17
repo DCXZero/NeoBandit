@@ -51,12 +51,12 @@ class GameViewModelSaves(
     private var autoSaveProtected = false
 
     /** The autosave couldn't be read: it's kept as it is (it may be fine next time) and the user told. */
-    fun onAutoSaveUnreadable() {
+    fun onAutoSaveUnreadable(notify: Boolean = true) {
         autoSaveProtected = true
-        sideEffects.showToast(appContext.getString(R.string.game_toast_autosave_unreadable))
+        if (notify) sideEffects.showToast(appContext.getString(R.string.game_toast_autosave_unreadable))
     }
 
-    /** Lemuroid-S: the autosave kept crashing the game: a backup was loaded instead (the user is told). */
+    /** Lemuroid-S: the autosave was damaged or kept crashing the game: a backup was loaded instead. */
     fun onAutoSaveFromBackup() {
         sideEffects.showToast(appContext.getString(R.string.game_toast_autosave_backup_loaded))
     }

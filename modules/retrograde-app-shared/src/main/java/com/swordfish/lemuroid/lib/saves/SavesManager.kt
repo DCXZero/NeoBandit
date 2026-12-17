@@ -103,7 +103,7 @@ class SavesManager(
         if (backupName(fileName, MAX_BACKUPS) in names) folder.delete(backupName(fileName, MAX_BACKUPS))
         for (index in MAX_BACKUPS - 1 downTo 1) {
             val from = backupName(fileName, index)
-            if (from in names) folder.rename(from, backupName(fileName, index + 1))
+            if (from in names) folder.move(from, backupName(fileName, index + 1))
         }
         folder.write(newest, data)
     }
@@ -116,7 +116,12 @@ class SavesManager(
         if (newest.exists() && newest.readBytesAtomic().contentEquals(data)) return
         getFallbackFile(backupName(fileName, MAX_BACKUPS)).delete()
         for (index in MAX_BACKUPS - 1 downTo 1) {
-            getFallbackFile(backupName(fileName, index)).renameTo(getFallbackFile(backupName(fileName, index + 1)))
+            val from = getFallbackFile(backupName(fileName, index))
+            val to = getFallbackFile(backupName(fileName, index + 1))
+            if (from.exists() && !from.renameTo(to)) {
+                to.writeBytesAtomic(from.readBytesAtomic())
+                from.delete()
+            }
         }
         newest.writeBytesAtomic(data)
     }

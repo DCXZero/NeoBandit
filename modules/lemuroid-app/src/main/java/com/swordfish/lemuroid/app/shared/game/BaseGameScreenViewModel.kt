@@ -200,7 +200,8 @@ class BaseGameScreenViewModel(
     ): GLRetroView {
         val (gameData, result) = retroGameView.createRetroView(context, lifecycle)
         if (gameData.quickSaveData != null) saves.markAutoSaveRestorePending()
-        if (gameData.autoSaveUnreadable) saves.onAutoSaveUnreadable()
+        // With a backup loaded, its message says enough.
+        if (gameData.autoSaveUnreadable) saves.onAutoSaveUnreadable(notify = !gameData.autoSaveFromBackup)
         if (gameData.autoSaveFromBackup) saves.onAutoSaveFromBackup()
         viewModelScope.launch { saves.watchStart() }
         viewModelScope.launch {

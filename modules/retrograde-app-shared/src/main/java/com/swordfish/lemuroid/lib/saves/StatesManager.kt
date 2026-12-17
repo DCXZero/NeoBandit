@@ -63,17 +63,34 @@ class StatesManager(
     suspend fun getAutoSave(
         game: Game,
         coreID: CoreID,
-    ): SaveState? =
+    ): SaveState? = readAutoSave(game, coreID).state
+
+    /**
+     * Lemuroid-S: the autosave as [getAutoSave] finds it, with where it came from: [backupIndex] is
+     * set when a backup stood in, and [mainError] is why the autosave itself couldn't be used.
+     */
+    data class AutoSaveRead(
+        val state: SaveState?,
+        val backupIndex: Int? = null,
+        val mainError: Throwable? = null,
+    )
+
+    suspend fun readAutoSave(
+        game: Game,
+        coreID: CoreID,
+    ): AutoSaveRead =
         withContext(Dispatchers.IO) {
             val name = getAutoSaveFileName(game)
             val main = runCatching { getSaveState(game, name, coreID.coreName) }
             // No autosave but a backup: the app stopped between keeping the backup and writing the
             // new autosave.
-            main.getOrNull()?.let { return@withContext it }
+            main.getOrNull()?.let { return@withContext AutoSaveRead(it) }
             if (main.isFailure) Timber.w(main.exceptionOrNull(), "Autosave of ${game.title} can't be used")
             (1..MAX_AUTOSAVE_BACKUPS).firstNotNullOfOrNull { index ->
-                runCatching { getSaveState(game, backupName(name, index), coreID.coreName) }.getOrNull()
-            } ?: main.getOrThrow()
+                runCatching { getSaveState(game, backupName(name, index), coreID.coreName) }
+                    .getOrNull()
+                    ?.let { AutoSaveRead(it, index, main.exceptionOrNull()) }
+            } ?: AutoSaveRead(main.getOrThrow())
         }
 
     /** Lemuroid-S: the [index]th previous autosave (1 = newest), kept as the autosave was replaced. */
@@ -139,13 +156,15 @@ class StatesManager(
     ) {
         val folder = openFolder(game, coreName)
         if (folder != null) {
+            // The size decides first: a large state (up to hundreds of MB) is never read just for this.
+            val keep = backupsToKeep(folder.sizeOf(fileName) ?: return)
+            if (keep == 0) return
             val data = folder.read(fileName)?.data ?: return
             if (!isSoundState(data)) return
-            val keep = backupsToKeep(data.size.toLong())
             val names = folder.lastModifiedTimes().keys
             val files = listOf(fileName) + (1..MAX_AUTOSAVE_BACKUPS).map { backupName(fileName, it) }
-            // Renaming onto an existing name would give "name (1)": the ones pushed out go first.
-            for (index in maxOf(keep, 1)..MAX_AUTOSAVE_BACKUPS) {
+            // Moving onto an existing name would give "name (1)": the ones pushed out go first.
+            for (index in keep..MAX_AUTOSAVE_BACKUPS) {
                 val name = files[index]
                 if (name in names) folder.delete(name)
                 if (metadataName(name) in names) folder.delete(metadataName(name))
@@ -153,18 +172,18 @@ class StatesManager(
             for (index in keep - 1 downTo 0) {
                 val from = files[index]
                 val to = files[index + 1]
-                if (from in names) folder.rename(from, to)
-                if (metadataName(from) in names) folder.rename(metadataName(from), metadataName(to))
+                if (from in names) folder.move(from, to)
+                if (metadataName(from) in names) folder.move(metadataName(from), metadataName(to))
             }
             return
         }
         val file = getFallbackStateFile(fileName, coreName)
         if (!file.exists()) return
-        val data = file.readBytesAtomic()
-        if (!isSoundState(data)) return
-        val keep = backupsToKeep(data.size.toLong())
+        val keep = backupsToKeep(file.length())
+        if (keep == 0) return
+        if (!isSoundState(file.readBytesAtomic())) return
         val files = listOf(fileName) + (1..MAX_AUTOSAVE_BACKUPS).map { backupName(fileName, it) }
-        for (index in maxOf(keep, 1)..MAX_AUTOSAVE_BACKUPS) {
+        for (index in keep..MAX_AUTOSAVE_BACKUPS) {
             getFallbackStateFile(files[index], coreName).delete()
             getFallbackStateFile(metadataName(files[index]), coreName).delete()
         }
@@ -179,7 +198,7 @@ class StatesManager(
 
     /**
      * Lemuroid-S: 5 backups of states up to 1 MB (most systems), 2 up to 5 MB, 1 up to 20 MB and
-     * none of larger ones (PSP, 3DS...): their old backups are removed.
+     * none of larger ones (PSP, 3DS...). Backups made while a state was smaller are left as they are.
      */
     private fun backupsToKeep(stateFileSize: Long): Int =
         when {

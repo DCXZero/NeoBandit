@@ -81,6 +81,21 @@ class ExternalSavesStorage(
         /** Lemuroid-S: free bytes on the folder's storage; null when it can't be known. */
         fun freeBytes(): Long?
 
+        /** Lemuroid-S: [fileName]'s size in bytes, without reading it; null when it isn't there. */
+        fun sizeOf(fileName: String): Long?
+
+        /**
+         * Lemuroid-S: moves [fileName] to [newName]. Unlike [rename], [fileName] never stays behind
+         * (a storage that can't rename gets a copy, then the original is deleted).
+         */
+        fun move(
+            fileName: String,
+            newName: String,
+        ) {
+            if (!rename(fileName, newName)) return
+            if (fileName in lastModifiedTimes()) delete(fileName)
+        }
+
         /** Writes [fileName] so an interrupted write never leaves a half-written file. */
         fun write(
             fileName: String,
@@ -136,6 +151,8 @@ class ExternalSavesStorage(
             override fun freeBytes(): Long? =
                 runCatching { android.os.StatFs(directory.path).availableBytes }.getOrNull()
 
+            override fun sizeOf(fileName: String): Long? = File(directory, fileName).takeIf { it.exists() }?.length()
+
             override fun read(fileName: String): ExternalFile? {
                 val file = File(directory, fileName)
                 return if (file.exists()) ExternalFile(file.readBytes(), file.lastModified()) else null
@@ -186,6 +203,11 @@ class ExternalSavesStorage(
             }
 
             override fun freeBytes(): Long? = folder.freeBytes()
+
+            override fun sizeOf(fileName: String): Long? {
+                val children = children()
+                return (children[fileName] ?: children[fileName + DocumentFolder.TEMP_SUFFIX])?.size
+            }
 
             override fun read(fileName: String): ExternalFile? {
                 val children = children()
