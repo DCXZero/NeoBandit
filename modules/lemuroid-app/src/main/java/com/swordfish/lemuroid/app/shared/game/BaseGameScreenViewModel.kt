@@ -118,7 +118,7 @@ class BaseGameScreenViewModel(
             viewModelScope,
         )
     private val tilt = GameViewModelTilt(appContext, settingsManager)
-    private val turbo = GameViewModelTurbo(retroGameView, viewModelScope)
+    private val turbo = GameViewModelTurbo(appContext, game.id, retroGameView, viewModelScope)
     private val inputs =
         GameViewModelInput(
             appContext,
@@ -316,13 +316,23 @@ class BaseGameScreenViewModel(
     // Lemuroid-S: per system, and refreshed when it's switched in the in-game menu.
     private val turboButtonVisibleState = MutableStateFlow(false)
 
+    init {
+        // Also on TV, where no touch controls ask for it: it restores the game's turbo buttons.
+        refreshTurboButton()
+    }
+
     fun isTurboButtonVisible(): StateFlow<Boolean> {
         refreshTurboButton()
         return turboButtonVisibleState
     }
 
     fun refreshTurboButton() {
-        viewModelScope.launch { turboButtonVisibleState.value = settingsManager.showTurboButton(system.id.dbname) }
+        viewModelScope.launch {
+            val shown = settingsManager.showTurboButton(system.id.dbname)
+            turboButtonVisibleState.value = shown
+            // Lemuroid-S: the game's turbo buttons are remembered only while the turbo button is shown.
+            if (shown) turbo.restoreSaved() else turbo.clear()
+        }
     }
 
     /** The first player's buttons with turbo on, for the halo on the touch controls. */
