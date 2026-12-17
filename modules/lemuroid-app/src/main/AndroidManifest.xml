@@ -38,6 +38,8 @@
     <application
         android:name="com.swordfish.lemuroid.app.LemuroidApplication"
         android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:banner="@mipmap/ic_banner"
         android:icon="@mipmap/lemuroid_launcher"
         android:enableOnBackInvokedCallback="false"

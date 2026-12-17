@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -93,6 +94,46 @@ fun GameMenuStatesScreen(
 }
 
 /**
+ * Lemuroid-S: holding OK on a TV remote (or A on a controller) does [onLongClick], like holding a
+ * finger on the row. The release that follows doesn't also click.
+ */
+@Composable
+private fun Modifier.longPressKey(onLongClick: (() -> Unit)?): Modifier {
+    if (onLongClick == null) return this
+    var held by remember { mutableStateOf(false) }
+    return onPreviewKeyEvent { event ->
+        val key = event.nativeKeyEvent
+        if (key.keyCode !in SELECT_KEYS) return@onPreviewKeyEvent false
+        when {
+            key.action == android.view.KeyEvent.ACTION_DOWN && key.repeatCount > 0 -> {
+                if (!held) {
+                    held = true
+                    onLongClick()
+                }
+                true
+            }
+
+            key.action == android.view.KeyEvent.ACTION_UP && held -> {
+                held = false
+                true
+            }
+
+            else -> {
+                false
+            }
+        }
+    }
+}
+
+private val SELECT_KEYS =
+    setOf(
+        android.view.KeyEvent.KEYCODE_DPAD_CENTER,
+        android.view.KeyEvent.KEYCODE_ENTER,
+        android.view.KeyEvent.KEYCODE_NUMPAD_ENTER,
+        android.view.KeyEvent.KEYCODE_BUTTON_A,
+    )
+
+/**
  * Lemuroid-S: a state slot: its preview, name and date. The row grows with its text (and the
  * font size setting), so nothing is cut off.
  */
@@ -109,6 +150,7 @@ private fun StateSlotRow(
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = 72.dp)
+                .longPressKey(onLongClick)
                 .combinedClickable(enabled = entry.enabled, onClick = onClick, onLongClick = onLongClick)
                 .padding(horizontal = 16.dp, vertical = 8.dp)
                 .alpha(alpha),

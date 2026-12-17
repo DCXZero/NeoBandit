@@ -50,6 +50,10 @@ class LemuroidApplication :
         AppInitializer.getInstance(this).initializeComponent(initializeComponent)
 
         if (isMainProcess()) {
+            // Lemuroid-S: the screen in front is known from the start (e.g. for Google Play's
+            // confirmation of a large core download, which can start before any game is played).
+            com.swordfish.lemuroid.app.shared.game.GameLaunchHosts
+                .register(this)
             removeHiddenSystemsGames()
             GlobalScope.safeLaunch(Dispatchers.IO) { SettingsManager.migrateRemovedFilters(this@LemuroidApplication) }
         }

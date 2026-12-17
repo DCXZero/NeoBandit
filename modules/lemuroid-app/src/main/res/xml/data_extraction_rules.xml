@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lemuroid-S: Android 12 and newer; same rules as backup_rules.xml, for cloud backups and for
+     moving to a new device. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="." />
+        <include domain="database" path="." />
+        <exclude domain="sharedpref" path="autosave_start_guard.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="." />
+        <include domain="database" path="." />
+        <exclude domain="sharedpref" path="autosave_start_guard.xml" />
+    </device-transfer>
+</data-extraction-rules>

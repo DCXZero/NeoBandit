@@ -91,7 +91,8 @@ class GameService : DaggerService() {
             val terminate: Boolean = false,
         )
 
-        private val tasks = Channel<GameProcessTask>(capacity = Channel.BUFFERED)
+        // Lemuroid-S: unlimited, so a save task is never dropped.
+        private val tasks = Channel<GameProcessTask>(capacity = Channel.UNLIMITED)
 
         fun startService(
             context: Context,

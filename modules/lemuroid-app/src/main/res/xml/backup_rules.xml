@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lemuroid-S: Android 11 and older. Only settings and the library are backed up: cores and BIOS
+     (app storage) would go over Android's 25 MB limit, and then nothing would be backed up at all.
+     Saves live in the Lemuroid-S folder the user picked, outside the app. -->
+<full-backup-content>
+    <include domain="sharedpref" path="." />
+    <include domain="database" path="." />
+    <!-- Counts game starts on this device only. -->
+    <exclude domain="sharedpref" path="autosave_start_guard.xml" />
+</full-backup-content>

@@ -160,10 +160,20 @@ class SaveSyncManagerImpl(
         val remoteFilesMap = buildRemoteFileMap(remoteFiles)
         val localFilesMap = localTree.files()
 
-        getFilteredKeys(remoteFilesMap.keys + localFilesMap.keys, prefixes).forEach {
+        // Lemuroid-S: backups stay on the device (they change at every game session); ones synced by
+        // earlier versions are removed from Drive.
+        remoteFilesMap
+            .filterKeys { isLocalBackup(it) }
+            .values
+            .forEach { file -> runCatching { drive.files().delete(file.id).execute() } }
+
+        getFilteredKeys(remoteFilesMap.keys + localFilesMap.keys, prefixes).filterNot { isLocalBackup(it) }.forEach {
             handleFileSync(drive, remoteFolderId, localTree, it, remoteFilesMap[it], localFilesMap[it])
         }
     }
+
+    /** Backups of saves ("Game.srm.bak1", "Game.state.auto.bak2.metadata", "Game.srm.backup1"...). */
+    private fun isLocalBackup(path: String): Boolean = LOCAL_BACKUP.containsMatchIn(path)
 
     private fun getFilteredKeys(
         keys: Set<String>,
@@ -498,5 +508,6 @@ class SaveSyncManagerImpl(
         private const val UNKNOWN_DATE = -1L
         const val GDRIVE_PROPERTY_LOCAL_PATH = "localPath"
         private val SYNC_LOCK = Object()
+        private val LOCAL_BACKUP = Regex("""\.(bak|backup)\d+(\.metadata)?$""")
     }
 }
