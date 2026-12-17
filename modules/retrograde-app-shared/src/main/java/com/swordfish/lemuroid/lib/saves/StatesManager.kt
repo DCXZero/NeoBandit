@@ -132,7 +132,7 @@ class StatesManager(
             val names = folder.lastModifiedTimes().keys
             val files = listOf(fileName) + (1..MAX_AUTOSAVE_BACKUPS).map { backupName(fileName, it) }
             // Renaming onto an existing name would give "name (1)": the ones pushed out go first.
-            for (index in keep..MAX_AUTOSAVE_BACKUPS) {
+            for (index in maxOf(keep, 1)..MAX_AUTOSAVE_BACKUPS) {
                 val name = files[index]
                 if (name in names) folder.delete(name)
                 if (metadataName(name) in names) folder.delete(metadataName(name))
@@ -151,7 +151,7 @@ class StatesManager(
         if (!isSoundState(data)) return
         val keep = backupsToKeep(data.size.toLong())
         val files = listOf(fileName) + (1..MAX_AUTOSAVE_BACKUPS).map { backupName(fileName, it) }
-        for (index in keep..MAX_AUTOSAVE_BACKUPS) {
+        for (index in maxOf(keep, 1)..MAX_AUTOSAVE_BACKUPS) {
             getFallbackStateFile(files[index], coreName).delete()
             getFallbackStateFile(metadataName(files[index]), coreName).delete()
         }
@@ -164,12 +164,16 @@ class StatesManager(
         }
     }
 
-    /** Lemuroid-S: 5 backups of small states (most systems), 3 of medium, 1 of large ones (PSP, 3DS...). */
+    /**
+     * Lemuroid-S: 5 backups of states under 1 MB (most systems), 2 under 10 MB, 1 under 20 MB and
+     * none of larger ones (PSP, 3DS...): their old backups are removed.
+     */
     private fun backupsToKeep(stateFileSize: Long): Int =
         when {
-            stateFileSize <= SMALL_STATE_BYTES -> MAX_AUTOSAVE_BACKUPS
-            stateFileSize <= MEDIUM_STATE_BYTES -> MEDIUM_STATE_BACKUPS
-            else -> 1
+            stateFileSize < SMALL_STATE_BYTES -> MAX_AUTOSAVE_BACKUPS
+            stateFileSize < MEDIUM_STATE_BYTES -> MEDIUM_STATE_BACKUPS
+            stateFileSize < LARGE_STATE_BYTES -> 1
+            else -> 0
         }
 
     private fun moveFile(
@@ -469,9 +473,10 @@ class StatesManager(
         /** Lemuroid-S: automatic backups of the autosave, newest first ("<name>.bak1"...). */
         const val MAX_AUTOSAVE_BACKUPS = 5
         const val AUTO_BACKUP_SUFFIX = ".bak"
-        private const val MEDIUM_STATE_BACKUPS = 3
-        private const val SMALL_STATE_BYTES = 4L * 1024 * 1024
-        private const val MEDIUM_STATE_BYTES = 16L * 1024 * 1024
+        private const val MEDIUM_STATE_BACKUPS = 2
+        private const val SMALL_STATE_BYTES = 1L * 1024 * 1024
+        private const val MEDIUM_STATE_BYTES = 10L * 1024 * 1024
+        private const val LARGE_STATE_BYTES = 20L * 1024 * 1024
         private const val FILE_ACCESS_RETRIES = 3
     }
 }
