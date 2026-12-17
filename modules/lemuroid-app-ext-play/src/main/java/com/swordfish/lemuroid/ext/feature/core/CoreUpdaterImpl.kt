@@ -12,12 +12,14 @@ import com.google.android.play.core.splitinstall.SplitInstallManager
 import com.google.android.play.core.splitinstall.SplitInstallManagerFactory
 import com.google.android.play.core.splitinstall.model.SplitInstallSessionStatus
 import com.swordfish.lemuroid.common.coroutines.retry
+import com.swordfish.lemuroid.lib.android.ForegroundActivity
 import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.lib.core.CoresRelease
 import com.swordfish.lemuroid.lib.core.NativeLibraries
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.catch
@@ -25,6 +27,7 @@ import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import retrofit2.Retrofit
 import java.io.File
@@ -108,17 +111,38 @@ class CoreUpdaterImpl(
     private suspend fun waitForCompletion(
         sessionId: Int,
         installManager: SplitInstallManager,
-    ): Int? =
-        withTimeoutOrNull(INSTALL_TIMEOUT) {
+    ): Int? {
+        // Id 0: nothing needed installing (the modules were there already).
+        if (sessionId == 0) return SplitInstallSessionStatus.INSTALLED
+        var confirmationShown = false
+        return withTimeoutOrNull(INSTALL_TIMEOUT) {
             while (true) {
                 val state = runCatching { installManager.requestSessionState(sessionId) }.getOrNull()
                 log("Session status for id $sessionId updated to $state")
                 if (state != null && state.hasTerminalStatus) return@withTimeoutOrNull state.status()
+                // Lemuroid-S: Google Play asks the user to approve large downloads. The dialog needs a
+                // screen: it's shown on the one in front, or once the app is opened again.
+                if (state?.status() == SplitInstallSessionStatus.REQUIRES_USER_CONFIRMATION && !confirmationShown) {
+                    val activity = ForegroundActivity.get()
+                    if (activity != null) {
+                        confirmationShown =
+                            withContext(Dispatchers.Main) {
+                                runCatching {
+                                    installManager.startConfirmationDialogForResult(
+                                        state,
+                                        activity,
+                                        CONFIRMATION_REQUEST,
+                                    )
+                                }.isSuccess
+                            }
+                    }
+                }
                 delay(INSTALL_POLL_INTERVAL)
             }
             @Suppress("UNREACHABLE_CODE")
             null
         }
+    }
 
     private suspend fun requestCoresInstall(
         installManager: SplitInstallManager,
@@ -206,6 +230,7 @@ class CoreUpdaterImpl(
         private const val RETRY_ATTEMPTS = 5
         private val INSTALL_TIMEOUT = kotlin.time.Duration.parse("30m")
         private val INSTALL_POLL_INTERVAL = 1.seconds
+        private const val CONFIRMATION_REQUEST = 4210
         private val RETRY_DELAY = 2.seconds
     }
 }

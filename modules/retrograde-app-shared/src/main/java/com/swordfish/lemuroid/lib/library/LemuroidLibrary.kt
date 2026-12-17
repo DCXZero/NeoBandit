@@ -269,8 +269,11 @@ class LemuroidLibrary(
         entries: List<ScanEntry.GameFile>,
         startedAtMs: Long,
     ) {
-        updateGames(entries, startedAtMs)
-        updateDataFiles(entries, startedAtMs)
+        // One transaction: an update per data file, each committed alone, slowed big scans.
+        retrogradedb.runInTransaction {
+            updateGames(entries, startedAtMs)
+            updateDataFiles(entries, startedAtMs)
+        }
     }
 
     private fun updateGames(

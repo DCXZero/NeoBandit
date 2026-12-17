@@ -510,4 +510,9 @@
     <string name="game_toast_save_state_failed">Không thể lưu trạng thái lúc này</string>
     <string name="notification_channel_results">Kết quả</string>
     <string name="storage_permission_denied">Không có quyền truy cập bộ nhớ, chỉ tìm được trò chơi trong thư mục riêng của ứng dụng.</string>
+    <string name="game_menu_state_autosave_backup">Bản tự động lưu trước %1$d</string>
+    <string name="game_toast_autosave_unreadable">Không đọc được bản tự động lưu. Bản này được giữ nguyên và lần này sẽ không bị thay thế.</string>
+    <string name="game_toast_autosave_backup_loaded">Không tải được bản tự động lưu: đã tải một bản trước đó thay thế</string>
+    <string name="game_toast_autosave_failed">Không tải được bản tự động lưu</string>
+    <string name="game_menu_autosave_backups_title">Các bản tự động lưu trước</string>
 </resources>

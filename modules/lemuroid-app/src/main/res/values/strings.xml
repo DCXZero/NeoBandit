@@ -564,4 +564,9 @@
     <string name="game_toast_save_state_failed">Cannot save a state now</string>
     <string name="notification_channel_results">Results</string>
     <string name="storage_permission_denied">Without storage access, only games in the app\'s own folder can be found.</string>
+    <string name="game_menu_state_autosave_backup">Earlier autosave %1$d</string>
+    <string name="game_toast_autosave_unreadable">The autosave couldn\'t be read. It\'s kept as it is and won\'t be replaced this time.</string>
+    <string name="game_toast_autosave_backup_loaded">The autosave couldn\'t be loaded: an earlier one was loaded instead</string>
+    <string name="game_toast_autosave_failed">The autosave couldn\'t be loaded</string>
+    <string name="game_menu_autosave_backups_title">Earlier autosaves</string>
 </resources>

@@ -494,4 +494,9 @@
     <string name="game_toast_save_state_failed">Most nem lehet állapotot menteni</string>
     <string name="notification_channel_results">Eredmények</string>
     <string name="storage_permission_denied">Tárhely-hozzáférés nélkül csak az alkalmazás saját mappájában lévő játékok találhatók meg.</string>
+    <string name="game_menu_state_autosave_backup">Korábbi automatikus mentés %1$d</string>
+    <string name="game_toast_autosave_unreadable">Az automatikus mentés nem olvasható. Megmarad, és most nem lesz felülírva.</string>
+    <string name="game_toast_autosave_backup_loaded">Az automatikus mentés nem tölthető be: helyette egy korábbi lett betöltve</string>
+    <string name="game_toast_autosave_failed">Az automatikus mentés nem tölthető be</string>
+    <string name="game_menu_autosave_backups_title">Korábbi automatikus mentések</string>
 </resources>

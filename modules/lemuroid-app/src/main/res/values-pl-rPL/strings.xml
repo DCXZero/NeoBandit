@@ -515,4 +515,9 @@
     <string name="game_toast_save_state_failed">Nie można teraz zapisać stanu</string>
     <string name="notification_channel_results">Wyniki</string>
     <string name="storage_permission_denied">Bez dostępu do pamięci można znaleźć tylko gry w folderze aplikacji.</string>
+    <string name="game_menu_state_autosave_backup">Wcześniejszy autozapis %1$d</string>
+    <string name="game_toast_autosave_unreadable">Nie można odczytać autozapisu. Zostaje zachowany i tym razem nie zostanie zastąpiony.</string>
+    <string name="game_toast_autosave_backup_loaded">Nie można wczytać autozapisu: zamiast niego wczytano wcześniejszy</string>
+    <string name="game_toast_autosave_failed">Nie można wczytać autozapisu</string>
+    <string name="game_menu_autosave_backups_title">Wcześniejsze autozapisy</string>
 </resources>

@@ -45,4 +45,10 @@ object GameMenuHelper {
 
     /** Slot index used for the Autosave slot in the Save/Load menus (regular slots are 0 and up). */
     const val AUTOSAVE_SLOT = -1
+
+    /** Lemuroid-S: slot of the [index]th previous autosave (1 = newest): -2, -3... (Load menu only). */
+    fun autoSaveBackupSlot(index: Int) = AUTOSAVE_SLOT - index
+
+    /** The backup index (1 = newest) of [slot], or null if it isn't an autosave backup's slot. */
+    fun autoSaveBackupIndex(slot: Int): Int? = (AUTOSAVE_SLOT - slot).takeIf { it >= 1 }
 }

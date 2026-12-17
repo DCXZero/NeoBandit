@@ -513,4 +513,9 @@
     <string name="game_toast_save_state_failed">Kan ikke lagre en tilstand nå</string>
     <string name="notification_channel_results">Resultater</string>
     <string name="storage_permission_denied">Uten tilgang til lagring kan bare spill i appens egen mappe finnes.</string>
+    <string name="game_menu_state_autosave_backup">Tidligere autolagring %1$d</string>
+    <string name="game_toast_autosave_unreadable">Autolagringen kunne ikke leses. Den beholdes og blir ikke erstattet denne gangen.</string>
+    <string name="game_toast_autosave_backup_loaded">Autolagringen kunne ikke lastes inn: en tidligere ble lastet inn i stedet</string>
+    <string name="game_toast_autosave_failed">Autolagringen kunne ikke lastes inn</string>
+    <string name="game_menu_autosave_backups_title">Tidligere autolagringer</string>
 </resources>

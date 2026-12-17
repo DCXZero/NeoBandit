@@ -9,6 +9,7 @@ import com.swordfish.lemuroid.lib.saves.migrators.getSavesMigrator
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import timber.log.Timber
 import java.io.File
 
 /**
@@ -40,9 +41,15 @@ class SavesManager(
             result.getOrThrow()
         }
 
+    /**
+     * Writes [game]'s battery save. Lemuroid-S: an unchanged save isn't written again, and the current
+     * save is kept as a backup ("<name>.srm.bak1", up to five) when [keepBackup] is true (a game session's first write)
+     * or when a blank save would replace one with progress in it.
+     */
     suspend fun setSaveRAM(
         game: Game,
         data: ByteArray,
+        keepBackup: Boolean = false,
     ) {
         if (data.isEmpty()) return
         withContext(Dispatchers.IO) {
@@ -51,17 +58,77 @@ class SavesManager(
             val savedToFolder =
                 ExternalSavesStorage.safely("write save") {
                     val folder = externalSavesStorage.savesFolder(game) ?: return@safely false
-                    folder.write(fileName, data)
+                    // Moved in first, so it's the save compared and kept below.
+                    moveFallbackToFolder(fallbackFile, folder)
+                    val current = runCatching { folder.read(fileName)?.data }.getOrNull()
+                    // Kept even when unchanged: the backup is the save as it was when the session began.
+                    if (current != null && shouldKeepBackup(current, data, keepBackup)) {
+                        runCatching { keepBackup(folder, fileName, current) }
+                            .onFailure { Timber.w(it, "Could not keep the previous save of ${game.title}") }
+                    }
+                    if (current == null || !current.contentEquals(data)) folder.write(fileName, data)
                     true
                 } == true
 
             if (savedToFolder) {
                 fallbackFile.delete()
             } else {
-                runCatchingWithRetry(FILE_ACCESS_RETRIES) { fallbackFile.writeBytesAtomic(data) }
+                runCatchingWithRetry(FILE_ACCESS_RETRIES) {
+                    val current = fallbackFile.takeIf { it.exists() }?.readBytesAtomic()
+                    if (current != null && shouldKeepBackup(current, data, keepBackup)) {
+                        runCatching { keepFallbackBackup(fileName, current) }
+                    }
+                    if (current == null || !current.contentEquals(data)) fallbackFile.writeBytesAtomic(data)
+                }
             }
         }
     }
+
+    /** Keeps [data] as "<name>.bak1", older backups moving down a place (up to [MAX_BACKUPS]). */
+    private fun keepBackup(
+        folder: ExternalSavesStorage.SaveFolder,
+        fileName: String,
+        data: ByteArray,
+    ) {
+        val names = folder.lastModifiedTimes().keys
+        val newest = backupName(fileName, 1)
+        // Nothing new to keep: the newest backup already holds it.
+        if (newest in names && folder.read(newest)?.data?.contentEquals(data) == true) return
+        if (backupName(fileName, MAX_BACKUPS) in names) folder.delete(backupName(fileName, MAX_BACKUPS))
+        for (index in MAX_BACKUPS - 1 downTo 1) {
+            val from = backupName(fileName, index)
+            if (from in names) folder.rename(from, backupName(fileName, index + 1))
+        }
+        folder.write(newest, data)
+    }
+
+    private fun keepFallbackBackup(
+        fileName: String,
+        data: ByteArray,
+    ) {
+        val newest = getFallbackFile(backupName(fileName, 1))
+        if (newest.exists() && newest.readBytesAtomic().contentEquals(data)) return
+        getFallbackFile(backupName(fileName, MAX_BACKUPS)).delete()
+        for (index in MAX_BACKUPS - 1 downTo 1) {
+            getFallbackFile(backupName(fileName, index)).renameTo(getFallbackFile(backupName(fileName, index + 1)))
+        }
+        newest.writeBytesAtomic(data)
+    }
+
+    /** "Game.srm.bak1" (newest) to ".bak5"; import backups are ".backup1"... */
+    private fun backupName(
+        fileName: String,
+        index: Int,
+    ) = "$fileName${StatesManager.AUTO_BACKUP_SUFFIX}$index"
+
+    private fun shouldKeepBackup(
+        current: ByteArray,
+        new: ByteArray,
+        keepBackup: Boolean,
+    ): Boolean = current.isNotEmpty() && !current.isBlank() && (keepBackup || new.isBlank())
+
+    /** All bytes the same (0x00 or 0xFF): a save memory with nothing in it. */
+    private fun ByteArray.isBlank(): Boolean = all { it == this[0] }
 
     suspend fun getSaveRAMInfo(game: Game): SaveInfo =
         withContext(Dispatchers.IO) {
@@ -150,6 +217,7 @@ class SavesManager(
 
     companion object {
         private const val FILE_ACCESS_RETRIES = 3
+        private const val MAX_BACKUPS = 5
         const val SYNC_TOLERANCE_MS = 10_000L
     }
 }

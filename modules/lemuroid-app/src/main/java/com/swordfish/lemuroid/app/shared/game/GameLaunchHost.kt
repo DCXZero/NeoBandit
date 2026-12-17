@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
+import com.swordfish.lemuroid.lib.android.ForegroundActivity
 import java.lang.ref.WeakReference
 
 /**
@@ -37,9 +38,12 @@ object GameLaunchHosts {
 
                 override fun onActivityStarted(activity: Activity) = track(activity)
 
-                override fun onActivityResumed(activity: Activity) = track(activity)
+                override fun onActivityResumed(activity: Activity) {
+                    track(activity)
+                    ForegroundActivity.onResumed(activity)
+                }
 
-                override fun onActivityPaused(activity: Activity) = Unit
+                override fun onActivityPaused(activity: Activity) = ForegroundActivity.onPaused(activity)
 
                 override fun onActivityStopped(activity: Activity) = Unit
 

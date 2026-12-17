@@ -9,6 +9,7 @@ import com.swordfish.lemuroid.common.graphics.takeScreenshot
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.SystemCoreConfig
 import com.swordfish.lemuroid.lib.library.db.entity.Game
+import com.swordfish.lemuroid.lib.saves.AutoSaveStartGuard
 import com.swordfish.lemuroid.lib.saves.IncompatibleStateException
 import com.swordfish.lemuroid.lib.saves.SaveState
 import com.swordfish.lemuroid.lib.saves.SavesManager
@@ -44,14 +45,53 @@ class GameViewModelSaves(
         autoSaveRestorePending = true
     }
 
+    // Lemuroid-S: an autosave that exists but couldn't be read at start is never replaced this session.
+    @Volatile
+    private var autoSaveProtected = false
+
+    /** The autosave couldn't be read: it's kept as it is (it may be fine next time) and the user told. */
+    fun onAutoSaveUnreadable() {
+        autoSaveProtected = true
+        sideEffects.showToast(appContext.getString(R.string.game_toast_autosave_unreadable))
+    }
+
+    /** Lemuroid-S: the autosave kept crashing the game: a backup was loaded instead (the user is told). */
+    fun onAutoSaveFromBackup() {
+        sideEffects.showToast(appContext.getString(R.string.game_toast_autosave_backup_loaded))
+    }
+
+    /**
+     * Lemuroid-S: once the game has run a few seconds, or is closed normally, its start counts as
+     * good (see AutoSaveStartGuard).
+     */
+    suspend fun watchStart() {
+        runCatching {
+            retroGameView.waitGLEvent<GLRetroView.GLRetroEvents.FrameRendered>()
+            delay(STABLE_START_MS)
+            onClosedNormally()
+        }
+    }
+
+    fun onClosedNormally() {
+        runCatching { AutoSaveStartGuard.onStarted(appContext, game.id) }
+    }
+
+    // Lemuroid-S: the first write of a session keeps the save it replaces as a backup (the progress
+    // from before this session); later writes in the same session don't touch the backup.
+    @Volatile
+    private var sramBackupKept = false
+
+    @Volatile
+    private var autoSaveBackupKept = false
+
     data class SaveSnapshot(
         val sram: ByteArray,
         val autoSave: SaveState?,
     )
 
     suspend fun saveSlot(index: Int) {
-        // The Autosave slot is written only by the autosaves, never by hand.
-        if (index == GameMenuHelper.AUTOSAVE_SLOT) return
+        // The Autosave slot (and its backup) is written only by the autosaves, never by hand.
+        if (index < 0) return
         val state = getCurrentSaveState()
         if (state == null) {
             sideEffects.showToast(appContext.getString(R.string.game_toast_save_state_failed))
@@ -65,11 +105,20 @@ class GameViewModelSaves(
 
     suspend fun loadSlot(index: Int) {
         try {
+            val backupIndex = GameMenuHelper.autoSaveBackupIndex(index)
             val state =
-                if (index == GameMenuHelper.AUTOSAVE_SLOT) {
-                    statesManager.getAutoSave(game, systemCoreConfig.coreID)
-                } else {
-                    statesManager.getSlotSave(game, systemCoreConfig.coreID, index)
+                when {
+                    index == GameMenuHelper.AUTOSAVE_SLOT -> {
+                        statesManager.getAutoSave(game, systemCoreConfig.coreID)
+                    }
+
+                    backupIndex != null -> {
+                        statesManager.getAutoSaveBackup(game, systemCoreConfig.coreID, backupIndex)
+                    }
+
+                    else -> {
+                        statesManager.getSlotSave(game, systemCoreConfig.coreID, index)
+                    }
                 }
             state?.let {
                 val loaded =
@@ -103,7 +152,10 @@ class GameViewModelSaves(
         val retroGameView = retroGameView.retroGameView ?: return null
         val sramState = retroGameView.serializeSRAM(useEmulationThread)
         val withState =
-            systemCoreConfig.statesSupported && !autoSaveRestorePending && (includeAutoSave ?: isAutoSaveEnabled())
+            systemCoreConfig.statesSupported &&
+                !autoSaveRestorePending &&
+                !autoSaveProtected &&
+                (includeAutoSave ?: isAutoSaveEnabled())
         val autoSaveState = if (withState) getCurrentSaveState(useEmulationThread) else null
         if (autoSaveState != null && useEmulationThread) {
             // Preview for the Autosave slot in the Load menu (not possible while in the background).
@@ -121,8 +173,12 @@ class GameViewModelSaves(
             true,
             snapshot.autoSave != null,
         )
-        savesManager.setSaveRAM(game, snapshot.sram)
-        snapshot.autoSave?.let { statesManager.setAutoSave(game, systemCoreConfig.coreID, it) }
+        savesManager.setSaveRAM(game, snapshot.sram, keepBackup = !sramBackupKept)
+        sramBackupKept = true
+        snapshot.autoSave?.let {
+            statesManager.setAutoSave(game, systemCoreConfig.coreID, it, keepBackup = !autoSaveBackupKept)
+            autoSaveBackupKept = true
+        }
     }
 
     // On some cores unserialize fails with no reason. So we need to try multiple times.
@@ -132,7 +188,20 @@ class GameViewModelSaves(
         try {
             if (!isAutoSaveEnabled()) return
             retroGameView.waitGLEvent<GLRetroView.GLRetroEvents.FrameRendered>()
-            restoreQuickSave(saveState)
+            if (restoreQuickSave(saveState)) return
+            // Lemuroid-S: the core refused the autosave: its backups are tried, newest first.
+            // The refused one isn't made the backup when this session's autosave replaces it.
+            autoSaveBackupKept = true
+            val restored =
+                (1..StatesManager.MAX_AUTOSAVE_BACKUPS).any { backupIndex ->
+                    val backup =
+                        runCatching { statesManager.getAutoSaveBackup(game, systemCoreConfig.coreID, backupIndex) }
+                            .getOrNull()
+                    backup != null && restoreQuickSave(backup)
+                }
+            val message =
+                if (restored) R.string.game_toast_autosave_backup_loaded else R.string.game_toast_autosave_failed
+            sideEffects.showToast(appContext.getString(message))
         } catch (e: Throwable) {
             Timber.e(e, "Error while loading auto-save")
         } finally {
@@ -168,13 +237,18 @@ class GameViewModelSaves(
     }
 
     // Now that we wait for the first rendered frame this is probably no longer needed, but we'll keep it just to be sure
-    private suspend fun restoreQuickSave(saveState: SaveState) {
-        var times = 10
 
-        while (!loadSaveState(saveState) && times > 0) {
-            delay(200)
-            times--
+    /** Returns whether the core took [saveState] (it's asked a few times: some refuse at first). */
+    private suspend fun restoreQuickSave(saveState: SaveState): Boolean {
+        repeat(RESTORE_ATTEMPTS) {
+            val loaded =
+                runCatching { loadSaveState(saveState) }
+                    .onFailure { e -> if (e is IncompatibleStateException) return false }
+                    .getOrDefault(false)
+            if (loaded) return true
+            delay(RESTORE_RETRY_DELAY_MS)
         }
+        return false
     }
 
     private fun loadSaveState(saveState: SaveState): Boolean {
@@ -209,5 +283,11 @@ class GameViewModelSaves(
         val loaded = runCatching { loadSaveState(state) }.getOrDefault(false)
         val message = if (loaded) R.string.game_toast_quick_save_loaded else R.string.game_toast_load_state_failed
         sideEffects.showToast(appContext.getString(message))
+    }
+
+    private companion object {
+        const val RESTORE_ATTEMPTS = 10
+        const val RESTORE_RETRY_DELAY_MS = 200L
+        const val STABLE_START_MS = 10_000L
     }
 }

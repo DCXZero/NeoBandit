@@ -514,4 +514,9 @@
     <string name="game_toast_save_state_failed">Стање тренутно не може да се сачува</string>
     <string name="notification_channel_results">Резултати</string>
     <string name="storage_permission_denied">Без приступа складишту могу да се пронађу само игре у фасцикли апликације.</string>
+    <string name="game_menu_state_autosave_backup">Раније аутоматско чување %1$d</string>
+    <string name="game_toast_autosave_unreadable">Аутоматско чување није могло да се прочита. Задржава се и овај пут неће бити замењено.</string>
+    <string name="game_toast_autosave_backup_loaded">Аутоматско чување није могло да се учита: учитано је раније</string>
+    <string name="game_toast_autosave_failed">Аутоматско чување није могло да се учита</string>
+    <string name="game_menu_autosave_backups_title">Ранија аутоматска чувања</string>
 </resources>

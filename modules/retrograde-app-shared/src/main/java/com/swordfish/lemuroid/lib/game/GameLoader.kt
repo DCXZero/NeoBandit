@@ -26,11 +26,12 @@ import com.swordfish.lemuroid.lib.core.CoreVariable
 import com.swordfish.lemuroid.lib.core.CoreVariablesManager
 import com.swordfish.lemuroid.lib.core.NativeLibraries
 import com.swordfish.lemuroid.lib.library.CoreID
-import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.LemuroidLibrary
 import com.swordfish.lemuroid.lib.library.SystemCoreConfig
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import com.swordfish.lemuroid.lib.library.db.entity.Game
+import com.swordfish.lemuroid.lib.saves.AutoSaveStartGuard
+import com.swordfish.lemuroid.lib.saves.CorruptStateException
 import com.swordfish.lemuroid.lib.saves.SaveState
 import com.swordfish.lemuroid.lib.saves.SavesCoherencyEngine
 import com.swordfish.lemuroid.lib.saves.SavesManager
@@ -72,8 +73,6 @@ class GameLoader(
             try {
                 emit(LoadingState.LoadingCore)
 
-                val system = GameSystem.findById(game.systemId)
-
                 if (!isArchitectureSupported(systemCoreConfig)) {
                     throw GameLoaderException(GameLoaderError.UnsupportedArchitecture)
                 }
@@ -96,42 +95,13 @@ class GameLoader(
                     }.getOrElse { throw it }
 
                 // Lemuroid-S: the game's files are open from here: close them if loading stops.
-                fun closeGameFiles() =
-                    (gameFiles as? RomFiles.Virtual)?.files?.forEach { runCatching { it.fd.close() } }
-
-                val saveRAMData =
-                    runCatching {
-                        savesManager.getSaveRAM(game, systemCoreConfig)
-                    }.getOrElse {
-                        closeGameFiles()
-                        throw GameLoaderException(GameLoaderError.Saves)
+                val prepared =
+                    try {
+                        prepare(appContext, game, loadSave, systemCoreConfig)
+                    } catch (e: Throwable) {
+                        (gameFiles as? RomFiles.Virtual)?.files?.forEach { runCatching { it.fd.close() } }
+                        throw e
                     }
-
-                val quickSaveData =
-                    runCatching {
-                        val shouldDiscardSave =
-                            !savesCoherencyEngine.shouldDiscardAutoSaveState(
-                                game,
-                                systemCoreConfig.coreID,
-                            )
-
-                        if (systemCoreConfig.statesSupported && loadSave && shouldDiscardSave) {
-                            statesManager.getAutoSave(game, systemCoreConfig.coreID)
-                        } else {
-                            null
-                        }
-                    }.getOrElse {
-                        closeGameFiles()
-                        throw GameLoaderException(GameLoaderError.Saves)
-                    }
-
-                val coreVariables =
-                    coreVariablesManager
-                        .getOptionsForCore(systemCoreConfig, game.fileName)
-                        .toTypedArray()
-
-                val systemDirectory = directoriesManager.getSystemDirectory()
-                val savesDirectory = directoriesManager.getSavesDirectory()
 
                 emit(
                     LoadingState.Ready(
@@ -139,11 +109,13 @@ class GameLoader(
                             game,
                             coreLibrary,
                             gameFiles,
-                            quickSaveData,
-                            saveRAMData,
-                            coreVariables,
-                            systemDirectory,
-                            savesDirectory,
+                            prepared.quickSaveData,
+                            prepared.saveRAMData,
+                            prepared.coreVariables,
+                            prepared.systemDirectory,
+                            prepared.savesDirectory,
+                            prepared.autoSaveUnreadable,
+                            prepared.autoSaveFromBackup,
                         ),
                     ),
                 )
@@ -155,6 +127,87 @@ class GameLoader(
                 throw GameLoaderException(GameLoaderError.Generic)
             }
         }
+
+    private class Prepared(
+        val saveRAMData: ByteArray?,
+        val quickSaveData: SaveState?,
+        val autoSaveUnreadable: Boolean,
+        val autoSaveFromBackup: Boolean,
+        val coreVariables: Array<CoreVariable>,
+        val systemDirectory: File,
+        val savesDirectory: File,
+    )
+
+    private suspend fun prepare(
+        appContext: Context,
+        game: Game,
+        loadSave: Boolean,
+        systemCoreConfig: SystemCoreConfig,
+    ): Prepared {
+        // A battery save that can't be read stops the game: starting without it would later
+        // overwrite the real one.
+        val saveRAMData =
+            runCatching { savesManager.getSaveRAM(game, systemCoreConfig) }
+                .getOrElse { throw GameLoaderException(GameLoaderError.Saves) }
+
+        // Lemuroid-S: an autosave (and its backup) that can't be read doesn't stop the game: it
+        // starts from the beginning and the game screen keeps the autosave from being replaced.
+        var autoSaveUnreadable = false
+        var autoSaveFromBackup = false
+        val quickSaveData =
+            runCatching {
+                val shouldLoad = !savesCoherencyEngine.shouldDiscardAutoSaveState(game, systemCoreConfig.coreID)
+                if (systemCoreConfig.statesSupported && loadSave && shouldLoad) {
+                    // Lemuroid-S: after starts that crashed while loading the autosave, its backups
+                    // are used (the autosave itself is kept: it becomes a backup when replaced).
+                    val backup = AutoSaveStartGuard.backupToUse(appContext, game.id)
+                    AutoSaveStartGuard.onStarting(appContext, game.id)
+                    when (backup) {
+                        null -> {
+                            statesManager.getAutoSave(game, systemCoreConfig.coreID)
+                        }
+
+                        0 -> {
+                            autoSaveUnreadable = true
+                            null
+                        }
+
+                        else -> {
+                            autoSaveFromBackup = true
+                            val state =
+                                runCatching { statesManager.getAutoSaveBackup(game, systemCoreConfig.coreID, backup) }
+                                    .getOrNull()
+                            // No such backup: the next start tries the one after.
+                            if (state == null) autoSaveUnreadable = true
+                            state
+                        }
+                    }
+                } else {
+                    null
+                }
+            }.getOrElse {
+                Timber.e(it, "Could not read the autosave")
+                // A damaged one (with no usable backup) may be replaced; one that couldn't be read
+                // (storage briefly unavailable) may be fine and is kept.
+                autoSaveUnreadable = it !is CorruptStateException
+                null
+            }
+
+        val coreVariables =
+            coreVariablesManager
+                .getOptionsForCore(systemCoreConfig, game.fileName)
+                .toTypedArray()
+
+        return Prepared(
+            saveRAMData,
+            quickSaveData,
+            autoSaveUnreadable,
+            autoSaveFromBackup && quickSaveData != null,
+            coreVariables,
+            directoriesManager.getSystemDirectory(),
+            directoriesManager.getSavesDirectory(),
+        )
+    }
 
     private fun isArchitectureSupported(systemCoreConfig: SystemCoreConfig): Boolean {
         val supportedOnlyArchitectures = systemCoreConfig.supportedOnlyArchitectures ?: return true
@@ -174,5 +227,9 @@ class GameLoader(
         val coreVariables: Array<CoreVariable>,
         val systemDirectory: File,
         val savesDirectory: File,
+        /** Lemuroid-S: the autosave exists but couldn't be read: it mustn't be replaced this time. */
+        val autoSaveUnreadable: Boolean = false,
+        /** Lemuroid-S: the autosave kept crashing the game, so a backup of it was loaded instead. */
+        val autoSaveFromBackup: Boolean = false,
     )
 }

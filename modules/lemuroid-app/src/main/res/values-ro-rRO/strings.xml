@@ -502,4 +502,9 @@
     <string name="game_toast_save_state_failed">Nu se poate salva o stare acum</string>
     <string name="notification_channel_results">Rezultate</string>
     <string name="storage_permission_denied">Fără acces la stocare, pot fi găsite doar jocurile din folderul aplicației.</string>
+    <string name="game_menu_state_autosave_backup">Salvare automată anterioară %1$d</string>
+    <string name="game_toast_autosave_unreadable">Salvarea automată nu a putut fi citită. Este păstrată și nu va fi înlocuită de data aceasta.</string>
+    <string name="game_toast_autosave_backup_loaded">Salvarea automată nu a putut fi încărcată: a fost încărcată una anterioară</string>
+    <string name="game_toast_autosave_failed">Salvarea automată nu a putut fi încărcată</string>
+    <string name="game_menu_autosave_backups_title">Salvări automate anterioare</string>
 </resources>

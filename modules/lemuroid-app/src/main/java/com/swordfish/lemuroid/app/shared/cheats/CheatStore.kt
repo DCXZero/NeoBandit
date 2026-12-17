@@ -283,9 +283,19 @@ class CheatStore(
     ): Local {
         // Lemuroid-S: a list saved in app storage (before the Lemuroid-S folder was chosen, or while
         // it couldn't be written) is the newest one: it's removed once the folder copy is written.
+        // A folder copy written after it wins (the app-storage copy couldn't be removed then).
         if (mainFolderIsSet()) {
             val file = localFile(system, game)
-            runCatching { if (file.exists()) return Local.Found(file.readText()) }
+            if (file.exists()) {
+                val folderTime =
+                    runCatching { mainFolder(system, create = false)?.children()?.get(fileName(game))?.lastModified }
+                        .getOrNull()
+                if (folderTime == null || folderTime <= file.lastModified()) {
+                    runCatching { return Local.Found(file.readText()) }
+                } else {
+                    file.delete()
+                }
+            }
         }
         return readFolderOrLocal(system, game)
     }

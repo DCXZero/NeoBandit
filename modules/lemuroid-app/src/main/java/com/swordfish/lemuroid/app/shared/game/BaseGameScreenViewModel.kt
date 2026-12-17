@@ -200,6 +200,9 @@ class BaseGameScreenViewModel(
     ): GLRetroView {
         val (gameData, result) = retroGameView.createRetroView(context, lifecycle)
         if (gameData.quickSaveData != null) saves.markAutoSaveRestorePending()
+        if (gameData.autoSaveUnreadable) saves.onAutoSaveUnreadable()
+        if (gameData.autoSaveFromBackup) saves.onAutoSaveFromBackup()
+        viewModelScope.launch { saves.watchStart() }
         viewModelScope.launch {
             gameData.quickSaveData?.let {
                 saves.restoreAutoSaveAsync(it)
@@ -420,6 +423,7 @@ class BaseGameScreenViewModel(
      * and its save (still loading) mustn't be overwritten.
      */
     fun finishWhileStarting() {
+        saves.onClosedNormally()
         sideEffects.requestSuccessfulFinish()
     }
 
@@ -434,6 +438,7 @@ class BaseGameScreenViewModel(
                 // With no game running (it failed to start) there's nothing to save: just close.
                 val snapshot = saves.captureSaveSnapshot(true)
                 if (snapshot != null) GameService.schedule { saves.writeSaveSnapshot(snapshot) }
+                saves.onClosedNormally()
                 sideEffects.requestSuccessfulFinish()
             }
         }

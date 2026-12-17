@@ -494,4 +494,9 @@
     <string name="game_toast_save_state_failed">Kan nie nou \'n toestand stoor nie</string>
     <string name="notification_channel_results">Resultate</string>
     <string name="storage_permission_denied">Sonder toegang tot berging kan slegs speletjies in die program se eie vouer gevind word.</string>
+    <string name="game_menu_state_autosave_backup">Vroeëre outostoor %1$d</string>
+    <string name="game_toast_autosave_unreadable">Die outostoor kon nie gelees word nie. Dit word behou en hierdie keer nie vervang nie.</string>
+    <string name="game_toast_autosave_backup_loaded">Die outostoor kon nie gelaai word nie: \'n vroeëre een is eerder gelaai</string>
+    <string name="game_toast_autosave_failed">Die outostoor kon nie gelaai word nie</string>
+    <string name="game_menu_autosave_backups_title">Vroeëre outostore</string>
 </resources>

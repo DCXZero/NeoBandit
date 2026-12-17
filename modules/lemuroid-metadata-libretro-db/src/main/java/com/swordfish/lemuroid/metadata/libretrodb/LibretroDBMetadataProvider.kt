@@ -106,7 +106,8 @@ class LibretroDBMetadataProvider(
         // Lemuroid-S: PS2 discs have the same "PLAYSTATION" header (and serials like SLUS/SLES) as
         // PS1 discs, so they'd be listed as PS1 games. A "PS1" disc bigger than any CD is a DVD:
         // a PS2 game, which isn't supported.
-        // Multi-disc .pbp/.m3u/.chd sets can be larger, so only single-disc images are checked.
+        // Multi-disc .pbp/.m3u sets can be larger, and a .cue is only a track list, so only single
+        // disc images are checked (a CHD is compressed: a PS1 one is always well under 1 GB).
         if (metadata?.system == SystemID.PSX.dbname &&
             storageFile.extensionLowercase() in PSX_SINGLE_DISC_EXTENSIONS &&
             storageFile.size > PSX_MAX_DISC_SIZE
@@ -295,4 +296,4 @@ class LibretroDBMetadataProvider(
 
 /** Lemuroid-S: a full 80-minute CD as a raw image is ~847 MB; anything above 1 GB is a DVD. */
 private const val PSX_MAX_DISC_SIZE = 1_000_000_000L
-private val PSX_SINGLE_DISC_EXTENSIONS = setOf("iso", "bin", "img", "chd", "cue")
+private val PSX_SINGLE_DISC_EXTENSIONS = setOf("iso", "bin", "img", "chd")

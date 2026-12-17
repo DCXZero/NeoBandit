@@ -513,4 +513,9 @@
     <string name="game_toast_save_state_failed">Kan inte spara ett tillstånd nu</string>
     <string name="notification_channel_results">Resultat</string>
     <string name="storage_permission_denied">Utan åtkomst till lagring kan bara spel i appens egen mapp hittas.</string>
+    <string name="game_menu_state_autosave_backup">Tidigare autosparning %1$d</string>
+    <string name="game_toast_autosave_unreadable">Autosparningen kunde inte läsas. Den behålls och ersätts inte den här gången.</string>
+    <string name="game_toast_autosave_backup_loaded">Autosparningen kunde inte läsas in: en tidigare lästes in i stället</string>
+    <string name="game_toast_autosave_failed">Autosparningen kunde inte läsas in</string>
+    <string name="game_menu_autosave_backups_title">Tidigare autosparningar</string>
 </resources>

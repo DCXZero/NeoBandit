@@ -514,4 +514,9 @@
     <string name="game_toast_save_state_failed">Impossible d\'enregistrer un état maintenant</string>
     <string name="notification_channel_results">Résultats</string>
     <string name="storage_permission_denied">Sans accès au stockage, seuls les jeux du dossier de l\'application peuvent être trouvés.</string>
+    <string name="game_menu_state_autosave_backup">Sauvegarde auto précédente %1$d</string>
+    <string name="game_toast_autosave_unreadable">La sauvegarde auto n\'a pas pu être lue. Elle est conservée et ne sera pas remplacée cette fois.</string>
+    <string name="game_toast_autosave_backup_loaded">La sauvegarde auto n\'a pas pu être chargée : une précédente a été chargée à la place</string>
+    <string name="game_toast_autosave_failed">La sauvegarde auto n\'a pas pu être chargée</string>
+    <string name="game_menu_autosave_backups_title">Sauvegardes auto précédentes</string>
 </resources>

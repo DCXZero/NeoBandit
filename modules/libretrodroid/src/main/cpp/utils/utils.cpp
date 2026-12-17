@@ -21,6 +21,7 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <stdexcept>
+#include <cstring>
 #include <strings.h>
 
 #include "utils.h"
@@ -46,7 +47,13 @@ Utils::ReadResult Utils::readFileAsBytes(const int fileDescriptor) {
         close(fileDescriptor);
         throw std::runtime_error("Cannot open game file");
     }
-    size_t size = getFileSize(file);
+    size_t size;
+    try {
+        size = getFileSize(file);
+    } catch (...) {
+        fclose(file);
+        throw;
+    }
 
     char* bytes = new char[size];
     size_t read = fread(bytes, sizeof(char), size, file);
@@ -116,16 +123,16 @@ bool Utils::hasExtension(const char* extensions, const std::string& extension) {
 }
 
 size_t Utils::getFileSize(FILE* file) {
-    fseek(file, 0, SEEK_SET);
-    fseek(file, 0, SEEK_END);
-    size_t size = ftell(file);
-    fseek(file, 0, SEEK_SET);
-    return size;
+    // Lemuroid-S: a file whose size can't be read (seek or tell failing) is an error, not a huge size.
+    if (fseek(file, 0, SEEK_END) != 0) throw std::runtime_error("Cannot seek game file");
+    long size = ftell(file);
+    if (size < 0 || fseek(file, 0, SEEK_SET) != 0) throw std::runtime_error("Cannot read game file size");
+    return (size_t) size;
 }
 
 const char* Utils::cloneToCString(const std::string &input) {
     char* result = new char[input.length() + 1];
-    std::strcpy(result, input.c_str());
+    std::memcpy(result, input.c_str(), input.length() + 1);
     return result;
 }
 

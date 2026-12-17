@@ -515,4 +515,9 @@
     <string name="game_toast_save_state_failed">今はステートを保存できません</string>
     <string name="notification_channel_results">結果</string>
     <string name="storage_permission_denied">ストレージへのアクセスがないと、アプリ専用フォルダー内のゲームしか見つかりません。</string>
+    <string name="game_menu_state_autosave_backup">以前の自動セーブ %1$d</string>
+    <string name="game_toast_autosave_unreadable">自動セーブを読み込めませんでした。そのまま保持され、今回は上書きされません。</string>
+    <string name="game_toast_autosave_backup_loaded">自動セーブを読み込めなかったため、以前のものを読み込みました</string>
+    <string name="game_toast_autosave_failed">自動セーブを読み込めませんでした</string>
+    <string name="game_menu_autosave_backups_title">以前の自動セーブ</string>
 </resources>

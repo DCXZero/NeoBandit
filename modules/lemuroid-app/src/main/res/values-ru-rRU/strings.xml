@@ -515,4 +515,9 @@
     <string name="game_toast_save_state_failed">Сейчас нельзя сохранить состояние</string>
     <string name="notification_channel_results">Результаты</string>
     <string name="storage_permission_denied">Без доступа к хранилищу можно найти только игры в собственной папке приложения.</string>
+    <string name="game_menu_state_autosave_backup">Предыдущее автосохранение %1$d</string>
+    <string name="game_toast_autosave_unreadable">Не удалось прочитать автосохранение. Оно сохранено и в этот раз не будет заменено.</string>
+    <string name="game_toast_autosave_backup_loaded">Не удалось загрузить автосохранение: вместо него загружено предыдущее</string>
+    <string name="game_toast_autosave_failed">Не удалось загрузить автосохранение</string>
+    <string name="game_menu_autosave_backups_title">Предыдущие автосохранения</string>
 </resources>

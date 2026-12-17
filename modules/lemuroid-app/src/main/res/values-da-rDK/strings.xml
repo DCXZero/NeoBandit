@@ -513,4 +513,9 @@
     <string name="game_toast_save_state_failed">Kan ikke gemme en tilstand nu</string>
     <string name="notification_channel_results">Resultater</string>
     <string name="storage_permission_denied">Uden adgang til lagerplads kan kun spil i appens egen mappe findes.</string>
+    <string name="game_menu_state_autosave_backup">Tidligere autogem %1$d</string>
+    <string name="game_toast_autosave_unreadable">Autogemmet kunne ikke læses. Det bevares og bliver ikke erstattet denne gang.</string>
+    <string name="game_toast_autosave_backup_loaded">Autogemmet kunne ikke indlæses: et tidligere blev indlæst i stedet</string>
+    <string name="game_toast_autosave_failed">Autogemmet kunne ikke indlæses</string>
+    <string name="game_menu_autosave_backups_title">Tidligere autogem</string>
 </resources>

@@ -509,4 +509,9 @@
     <string name="game_toast_save_state_failed">Tilaa ei voi tallentaa nyt</string>
     <string name="notification_channel_results">Tulokset</string>
     <string name="storage_permission_denied">Ilman tallennustilan käyttöoikeutta löytyvät vain sovelluksen oman kansion pelit.</string>
+    <string name="game_menu_state_autosave_backup">Aiempi automaattitallennus %1$d</string>
+    <string name="game_toast_autosave_unreadable">Automaattitallennusta ei voitu lukea. Se säilytetään eikä sitä korvata tällä kertaa.</string>
+    <string name="game_toast_autosave_backup_loaded">Automaattitallennusta ei voitu ladata: sen sijaan ladattiin aiempi</string>
+    <string name="game_toast_autosave_failed">Automaattitallennusta ei voitu ladata</string>
+    <string name="game_menu_autosave_backups_title">Aiemmat automaattitallennukset</string>
 </resources>

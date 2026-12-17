@@ -155,10 +155,21 @@ class DocumentFolder(
         children[tempName]?.let { deleteFile(it.uri) }
         val existing = children[name]
         if (existing == null) {
-            write(name, data, null)
+            val fileUri = write(name, data, null)
+            // A short file is removed: the caller keeps the data elsewhere (app storage).
+            if (!isComplete(fileUri, data.size)) {
+                deleteFile(fileUri)
+                throw java.io.IOException("$name was not written completely")
+            }
             return
         }
         val tempUri = write(tempName, data, null)
+        // Lemuroid-S: the old file is only removed once the new one is known to be complete (a full
+        // storage or a provider error can leave it short without an error).
+        if (!isComplete(tempUri, data.size)) {
+            deleteFile(tempUri)
+            throw java.io.IOException("$name was not written completely")
+        }
         if (!deleteFile(existing.uri)) {
             // The old file stays (a rename would get another name, e.g. "Game (1).srm", never read):
             // write over it, then drop the temporary copy.
@@ -172,6 +183,35 @@ class DocumentFolder(
             write(name, data, null)
             deleteFile(tempUri)
         }
+    }
+
+    /**
+     * Whether the file at [fileUri] holds [expectedSize] bytes. The size the storage reports is
+     * checked first; only when it differs (some providers report it late) is the file read back.
+     */
+    private fun isComplete(
+        fileUri: Uri,
+        expectedSize: Int,
+    ): Boolean {
+        val reported =
+            runCatching {
+                contentResolver
+                    .query(fileUri, arrayOf(DocumentsContract.Document.COLUMN_SIZE), null, null, null)
+                    ?.use { if (it.moveToFirst() && !it.isNull(0)) it.getLong(0) else null }
+            }.getOrNull()
+        if (reported == expectedSize.toLong()) return true
+        return runCatching {
+            contentResolver.openInputStream(fileUri)?.use { input ->
+                val buffer = ByteArray(BUFFER_SIZE)
+                var total = 0L
+                while (true) {
+                    val count = input.read(buffer)
+                    if (count < 0) break
+                    total += count
+                }
+                total == expectedSize.toLong()
+            }
+        }.getOrNull() == true
     }
 
     /** Renames [child] to [newName] in place; copies it under that name when the storage can't rename. */
@@ -193,6 +233,7 @@ class DocumentFolder(
     companion object {
         const val MIME_TYPE_BINARY = "application/octet-stream"
         const val TEMP_SUFFIX = ".tmp"
+        private const val BUFFER_SIZE = 64 * 1024
 
         private val folderLock = Any()
         private val writeLocks = java.util.concurrent.ConcurrentHashMap<String, Any>()

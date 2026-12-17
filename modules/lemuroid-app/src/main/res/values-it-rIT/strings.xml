@@ -514,4 +514,9 @@
     <string name="game_toast_save_state_failed">Impossibile salvare uno stato ora</string>
     <string name="notification_channel_results">Risultati</string>
     <string name="storage_permission_denied">Senza accesso alla memoria, si trovano solo i giochi nella cartella dell\'app.</string>
+    <string name="game_menu_state_autosave_backup">Salvataggio automatico precedente %1$d</string>
+    <string name="game_toast_autosave_unreadable">Impossibile leggere il salvataggio automatico. Viene conservato e questa volta non sarà sostituito.</string>
+    <string name="game_toast_autosave_backup_loaded">Impossibile caricare il salvataggio automatico: ne è stato caricato uno precedente</string>
+    <string name="game_toast_autosave_failed">Impossibile caricare il salvataggio automatico</string>
+    <string name="game_menu_autosave_backups_title">Salvataggi automatici precedenti</string>
 </resources>

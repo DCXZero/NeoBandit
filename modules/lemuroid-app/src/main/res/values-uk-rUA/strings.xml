@@ -514,4 +514,9 @@
     <string name="game_toast_save_state_failed">Зараз неможливо зберегти стан</string>
     <string name="notification_channel_results">Результати</string>
     <string name="storage_permission_denied">Без доступу до сховища можна знайти лише ігри у власній папці застосунку.</string>
+    <string name="game_menu_state_autosave_backup">Попереднє автозбереження %1$d</string>
+    <string name="game_toast_autosave_unreadable">Не вдалося прочитати автозбереження. Його збережено, і цього разу воно не буде замінене.</string>
+    <string name="game_toast_autosave_backup_loaded">Не вдалося завантажити автозбереження: натомість завантажено попереднє</string>
+    <string name="game_toast_autosave_failed">Не вдалося завантажити автозбереження</string>
+    <string name="game_menu_autosave_backups_title">Попередні автозбереження</string>
 </resources>

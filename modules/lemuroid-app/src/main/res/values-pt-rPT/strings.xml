@@ -514,4 +514,9 @@
     <string name="game_toast_save_state_failed">Não é possível guardar um estado agora</string>
     <string name="notification_channel_results">Resultados</string>
     <string name="storage_permission_denied">Sem acesso ao armazenamento, só os jogos da pasta da própria aplicação podem ser encontrados.</string>
+    <string name="game_menu_state_autosave_backup">Gravação automática anterior %1$d</string>
+    <string name="game_toast_autosave_unreadable">Não foi possível ler a gravação automática. É mantida e não será substituída desta vez.</string>
+    <string name="game_toast_autosave_backup_loaded">Não foi possível carregar a gravação automática: foi carregada uma anterior</string>
+    <string name="game_toast_autosave_failed">Não foi possível carregar a gravação automática</string>
+    <string name="game_menu_autosave_backups_title">Gravações automáticas anteriores</string>
 </resources>

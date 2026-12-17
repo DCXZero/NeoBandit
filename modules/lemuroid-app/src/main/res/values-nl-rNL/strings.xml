@@ -513,4 +513,9 @@
     <string name="game_toast_save_state_failed">Kan nu geen status opslaan</string>
     <string name="notification_channel_results">Resultaten</string>
     <string name="storage_permission_denied">Zonder toegang tot opslag worden alleen games in de eigen map van de app gevonden.</string>
+    <string name="game_menu_state_autosave_backup">Eerdere autosave %1$d</string>
+    <string name="game_toast_autosave_unreadable">De autosave kon niet worden gelezen. Hij blijft bewaard en wordt deze keer niet vervangen.</string>
+    <string name="game_toast_autosave_backup_loaded">De autosave kon niet worden geladen: in plaats daarvan is een eerdere geladen</string>
+    <string name="game_toast_autosave_failed">De autosave kon niet worden geladen</string>
+    <string name="game_menu_autosave_backups_title">Eerdere autosaves</string>
 </resources>

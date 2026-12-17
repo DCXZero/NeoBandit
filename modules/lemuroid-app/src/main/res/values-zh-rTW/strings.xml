@@ -509,4 +509,9 @@
     <string name="game_toast_save_state_failed">目前無法儲存狀態</string>
     <string name="notification_channel_results">結果</string>
     <string name="storage_permission_denied">沒有儲存空間權限時，只能找到應用程式自身資料夾中的遊戲。</string>
+    <string name="game_menu_state_autosave_backup">較早的自動存檔 %1$d</string>
+    <string name="game_toast_autosave_unreadable">無法讀取自動存檔。它會原樣保留，這次不會被覆蓋。</string>
+    <string name="game_toast_autosave_backup_loaded">無法載入自動存檔：已改為載入較早的存檔</string>
+    <string name="game_toast_autosave_failed">無法載入自動存檔</string>
+    <string name="game_menu_autosave_backups_title">較早的自動存檔</string>
 </resources>

@@ -513,4 +513,9 @@
     <string name="game_toast_save_state_failed">Spielstand kann gerade nicht gespeichert werden</string>
     <string name="notification_channel_results">Ergebnisse</string>
     <string name="storage_permission_denied">Ohne Speicherzugriff werden nur Spiele im eigenen Ordner der App gefunden.</string>
+    <string name="game_menu_state_autosave_backup">Früherer Autosave %1$d</string>
+    <string name="game_toast_autosave_unreadable">Der Autosave konnte nicht gelesen werden. Er bleibt erhalten und wird diesmal nicht ersetzt.</string>
+    <string name="game_toast_autosave_backup_loaded">Der Autosave konnte nicht geladen werden: Stattdessen wurde ein früherer geladen</string>
+    <string name="game_toast_autosave_failed">Der Autosave konnte nicht geladen werden</string>
+    <string name="game_menu_autosave_backups_title">Frühere Autosaves</string>
 </resources>

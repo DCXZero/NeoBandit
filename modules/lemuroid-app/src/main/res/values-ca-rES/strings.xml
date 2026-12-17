@@ -495,4 +495,9 @@
     <string name="game_toast_save_state_failed">Ara no es pot desar un estat</string>
     <string name="notification_channel_results">Resultats</string>
     <string name="storage_permission_denied">Sense accés a l\'emmagatzematge, només es poden trobar els jocs de la carpeta pròpia de l\'aplicació.</string>
+    <string name="game_menu_state_autosave_backup">Desament automàtic anterior %1$d</string>
+    <string name="game_toast_autosave_unreadable">No s\'ha pogut llegir el desament automàtic. Es conserva tal com és i aquesta vegada no se substituirà.</string>
+    <string name="game_toast_autosave_backup_loaded">No s\'ha pogut carregar el desament automàtic: s\'ha carregat un d\'anterior</string>
+    <string name="game_toast_autosave_failed">No s\'ha pogut carregar el desament automàtic</string>
+    <string name="game_menu_autosave_backups_title">Desaments automàtics anteriors</string>
 </resources>

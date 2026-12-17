@@ -506,4 +506,9 @@
     <string name="game_toast_save_state_failed">לא ניתן לשמור מצב כעת</string>
     <string name="notification_channel_results">תוצאות</string>
     <string name="storage_permission_denied">ללא גישה לאחסון, ניתן למצוא רק משחקים בתיקייה של האפליקציה.</string>
+    <string name="game_menu_state_autosave_backup">שמירה אוטומטית קודמת %1$d</string>
+    <string name="game_toast_autosave_unreadable">לא ניתן לקרוא את השמירה האוטומטית. היא נשמרת כפי שהיא ולא תוחלף הפעם.</string>
+    <string name="game_toast_autosave_backup_loaded">לא ניתן לטעון את השמירה האוטומטית: נטענה שמירה קודמת במקומה</string>
+    <string name="game_toast_autosave_failed">לא ניתן לטעון את השמירה האוטומטית</string>
+    <string name="game_menu_autosave_backups_title">שמירות אוטומטיות קודמות</string>
 </resources>

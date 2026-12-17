@@ -514,4 +514,9 @@ $SYSTEMS.
     <string name="game_toast_save_state_failed">Şu anda durum kaydedilemiyor</string>
     <string name="notification_channel_results">Sonuçlar</string>
     <string name="storage_permission_denied">Depolama erişimi olmadan yalnızca uygulamanın kendi klasöründeki oyunlar bulunabilir.</string>
+    <string name="game_menu_state_autosave_backup">Önceki otomatik kayıt %1$d</string>
+    <string name="game_toast_autosave_unreadable">Otomatik kayıt okunamadı. Olduğu gibi korunuyor ve bu sefer değiştirilmeyecek.</string>
+    <string name="game_toast_autosave_backup_loaded">Otomatik kayıt yüklenemedi: yerine önceki bir kayıt yüklendi</string>
+    <string name="game_toast_autosave_failed">Otomatik kayıt yüklenemedi</string>
+    <string name="game_menu_autosave_backups_title">Önceki otomatik kayıtlar</string>
 </resources>

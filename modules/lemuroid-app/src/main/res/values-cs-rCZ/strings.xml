@@ -514,4 +514,9 @@
     <string name="game_toast_save_state_failed">Stav teď nelze uložit</string>
     <string name="notification_channel_results">Výsledky</string>
     <string name="storage_permission_denied">Bez přístupu k úložišti lze najít jen hry ve vlastní složce aplikace.</string>
+    <string name="game_menu_state_autosave_backup">Starší automatické uložení %1$d</string>
+    <string name="game_toast_autosave_unreadable">Automatické uložení nelze přečíst. Zůstane zachováno a tentokrát nebude nahrazeno.</string>
+    <string name="game_toast_autosave_backup_loaded">Automatické uložení nelze načíst: místo něj bylo načteno starší</string>
+    <string name="game_toast_autosave_failed">Automatické uložení nelze načíst</string>
+    <string name="game_menu_autosave_backups_title">Starší automatická uložení</string>
 </resources>

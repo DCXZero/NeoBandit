@@ -514,4 +514,9 @@
     <string name="game_toast_save_state_failed">No se puede guardar un estado ahora</string>
     <string name="notification_channel_results">Resultados</string>
     <string name="storage_permission_denied">Sin acceso al almacenamiento, solo se encontrarán los juegos de la carpeta propia de la aplicación.</string>
+    <string name="game_menu_state_autosave_backup">Autoguardado anterior %1$d</string>
+    <string name="game_toast_autosave_unreadable">No se pudo leer el autoguardado. Se conserva tal cual y esta vez no se reemplazará.</string>
+    <string name="game_toast_autosave_backup_loaded">No se pudo cargar el autoguardado: se cargó uno anterior</string>
+    <string name="game_toast_autosave_failed">No se pudo cargar el autoguardado</string>
+    <string name="game_menu_autosave_backups_title">Autoguardados anteriores</string>
 </resources>

@@ -4,6 +4,7 @@ import com.swordfish.lemuroid.common.kotlin.readBytesAtomic
 import com.swordfish.lemuroid.common.kotlin.readBytesUncompressedAtomic
 import com.swordfish.lemuroid.common.kotlin.readTextAtomic
 import com.swordfish.lemuroid.common.kotlin.runCatchingWithRetry
+import com.swordfish.lemuroid.common.kotlin.writeBytesAtomic
 import com.swordfish.lemuroid.common.kotlin.writeBytesCompressedAtomic
 import com.swordfish.lemuroid.common.kotlin.writeTextAtomic
 import com.swordfish.lemuroid.lib.library.CoreID
@@ -13,6 +14,7 @@ import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
+import timber.log.Timber
 import java.io.File
 
 /**
@@ -52,20 +54,138 @@ class StatesManager(
             stateInfos(game, coreID.coreName, listOf(getAutoSaveFileName(game))).first()
         }
 
+    /**
+     * The Autosave slot's state. Lemuroid-S: when it's damaged or can't be read, its newest backup
+     * that can be read is used instead; the first error is thrown if none can.
+     */
     suspend fun getAutoSave(
         game: Game,
         coreID: CoreID,
-    ) = withContext(Dispatchers.IO) {
-        getSaveState(game, getAutoSaveFileName(game), coreID.coreName)
-    }
+    ): SaveState? =
+        withContext(Dispatchers.IO) {
+            val name = getAutoSaveFileName(game)
+            val main = runCatching { getSaveState(game, name, coreID.coreName) }
+            // No autosave but a backup: the app stopped between keeping the backup and writing the
+            // new autosave.
+            main.getOrNull()?.let { return@withContext it }
+            if (main.isFailure) Timber.w(main.exceptionOrNull(), "Autosave of ${game.title} can't be used")
+            (1..MAX_AUTOSAVE_BACKUPS).firstNotNullOfOrNull { index ->
+                runCatching { getSaveState(game, backupName(name, index), coreID.coreName) }.getOrNull()
+            } ?: main.getOrThrow()
+        }
 
+    /** Lemuroid-S: the [index]th previous autosave (1 = newest), kept as the autosave was replaced. */
+    suspend fun getAutoSaveBackup(
+        game: Game,
+        coreID: CoreID,
+        index: Int,
+    ): SaveState? =
+        withContext(Dispatchers.IO) {
+            getSaveState(game, backupName(getAutoSaveFileName(game), index), coreID.coreName)
+        }
+
+    /** Lemuroid-S: info on each autosave backup, newest first. */
+    suspend fun getAutoSaveBackupsInfo(
+        game: Game,
+        coreID: CoreID,
+    ): List<SaveInfo> =
+        withContext(Dispatchers.IO) {
+            val name = getAutoSaveFileName(game)
+            stateInfos(game, coreID.coreName, (1..MAX_AUTOSAVE_BACKUPS).map { backupName(name, it) })
+        }
+
+    /**
+     * Writes the Autosave slot. With [keepBackup] (a game session's first autosave), the current
+     * autosave becomes the newest backup, if it's a sound state: a damaged one never pushes out a
+     * good backup.
+     */
     suspend fun setAutoSave(
         game: Game,
         coreID: CoreID,
         saveState: SaveState,
+        keepBackup: Boolean = false,
     ) = withContext(Dispatchers.IO) {
-        setSaveState(game, getAutoSaveFileName(game), coreID.coreName, saveState)
+        val name = getAutoSaveFileName(game)
+        if (keepBackup) {
+            runCatching { keepBackup(game, name, coreID.coreName) }
+                .onFailure { Timber.w(it, "Could not keep the previous autosave of ${game.title}") }
+        }
+        setSaveState(game, name, coreID.coreName, saveState)
     }
+
+    /**
+     * Turns state [fileName] (and its metadata) into backup 1, older backups moving down a place.
+     * Small states keep more backups than large ones (see [backupsToKeep]). Files are moved
+     * (renamed), not copied: states can be tens of MB. Until the new state is written only the
+     * backups exist, and [getAutoSave] uses the newest.
+     */
+    private fun keepBackup(
+        game: Game,
+        fileName: String,
+        coreName: String,
+    ) {
+        val folder = openFolder(game, coreName)
+        if (folder != null) {
+            val data = folder.read(fileName)?.data ?: return
+            if (!isSoundState(data)) return
+            val keep = backupsToKeep(data.size.toLong())
+            val names = folder.lastModifiedTimes().keys
+            val files = listOf(fileName) + (1..MAX_AUTOSAVE_BACKUPS).map { backupName(fileName, it) }
+            // Renaming onto an existing name would give "name (1)": the ones pushed out go first.
+            for (index in keep..MAX_AUTOSAVE_BACKUPS) {
+                val name = files[index]
+                if (name in names) folder.delete(name)
+                if (metadataName(name) in names) folder.delete(metadataName(name))
+            }
+            for (index in keep - 1 downTo 0) {
+                val from = files[index]
+                val to = files[index + 1]
+                if (from in names) folder.rename(from, to)
+                if (metadataName(from) in names) folder.rename(metadataName(from), metadataName(to))
+            }
+            return
+        }
+        val file = getFallbackStateFile(fileName, coreName)
+        if (!file.exists()) return
+        val data = file.readBytesAtomic()
+        if (!isSoundState(data)) return
+        val keep = backupsToKeep(data.size.toLong())
+        val files = listOf(fileName) + (1..MAX_AUTOSAVE_BACKUPS).map { backupName(fileName, it) }
+        for (index in keep..MAX_AUTOSAVE_BACKUPS) {
+            getFallbackStateFile(files[index], coreName).delete()
+            getFallbackStateFile(metadataName(files[index]), coreName).delete()
+        }
+        for (index in keep - 1 downTo 0) {
+            moveFile(getFallbackStateFile(files[index], coreName), getFallbackStateFile(files[index + 1], coreName))
+            moveFile(
+                getFallbackStateFile(metadataName(files[index]), coreName),
+                getFallbackStateFile(metadataName(files[index + 1]), coreName),
+            )
+        }
+    }
+
+    /** Lemuroid-S: 5 backups of small states (most systems), 3 of medium, 1 of large ones (PSP, 3DS...). */
+    private fun backupsToKeep(stateFileSize: Long): Int =
+        when {
+            stateFileSize <= SMALL_STATE_BYTES -> MAX_AUTOSAVE_BACKUPS
+            stateFileSize <= MEDIUM_STATE_BYTES -> MEDIUM_STATE_BACKUPS
+            else -> 1
+        }
+
+    private fun moveFile(
+        from: File,
+        to: File,
+    ) {
+        to.delete()
+        if (!from.exists()) return
+        if (!from.renameTo(to)) {
+            to.writeBytesAtomic(from.readBytesAtomic())
+            from.delete()
+        }
+    }
+
+    private fun isSoundState(data: ByteArray): Boolean =
+        data.isNotEmpty() && runCatching { RetroArchStates.decode(data) }.getOrNull()?.isNotEmpty() == true
 
     suspend fun getSavedSlotsInfo(
         game: Game,
@@ -151,8 +271,12 @@ class StatesManager(
         val fromFolder =
             folder?.let {
                 ExternalSavesStorage.orThrow {
-                    val state = it.read(fileName)?.data?.takeIf { data -> data.isNotEmpty() } ?: return@orThrow null
-                    val raw = RetroArchStates.decode(state) ?: return@orThrow null
+                    val state = it.read(fileName)?.data ?: return@orThrow null
+                    // Lemuroid-S: a damaged state is an error (its backup can be tried), not "no state".
+                    if (state.isEmpty()) throw CorruptStateException("$fileName is empty")
+                    val raw =
+                        runCatching { RetroArchStates.decode(state) }.getOrNull()?.takeIf { raw -> raw.isNotEmpty() }
+                            ?: throw CorruptStateException("$fileName is damaged")
                     // A state from RetroArch has no metadata file: assume it fits the current core.
                     val metadata =
                         it.read(metadataName(fileName))?.data?.let { data -> decodeMetadata(data) }
@@ -171,7 +295,19 @@ class StatesManager(
             if (!stateFile.exists()) return@runCatchingWithRetry null
             val metadataFile = getFallbackStateFile(metadataName(fileName), coreName)
             val metadata = if (metadataFile.exists()) metadataFile.readTextAtomic().toByteArray() else null
-            SaveState(stateFile.readBytesUncompressedAtomic(), decodeMetadata(metadata))
+            val raw =
+                runCatching { stateFile.readBytesUncompressedAtomic() }
+                    .getOrElse { e ->
+                        if (e is java.io.EOFException ||
+                            e is java.util.zip.ZipException
+                        ) {
+                            null
+                        } else {
+                            throw e
+                        }
+                    }?.takeIf { it.isNotEmpty() }
+                    ?: throw CorruptStateException("${stateFile.name} is damaged")
+            SaveState(raw, decodeMetadata(metadata))
         }.getOrThrow()
     }
 
@@ -241,7 +377,10 @@ class StatesManager(
         coreName: String,
         folder: ExternalSavesStorage.SaveFolder,
     ) {
-        val states = (listOf(getAutoSaveFileName(game)) + (0 until MAX_STATES).map { getSlotSaveFileName(game, it) })
+        val states =
+            listOf(getAutoSaveFileName(game)) +
+                (1..MAX_AUTOSAVE_BACKUPS).map { backupName(getAutoSaveFileName(game), it) } +
+                (0 until MAX_STATES).map { getSlotSaveFileName(game, it) }
         val folderTimes by lazy { folder.lastModifiedTimes() }
         for (name in states) {
             val file = getFallbackStateFile(name, coreName)
@@ -312,6 +451,12 @@ class StatesManager(
 
     private fun getAutoSaveFileName(game: Game) = "${romName(game)}.state.auto"
 
+    /** Lemuroid-S: "Game.state.auto.bak1" (newest) to ".bak5" (import backups are ".backup1"...). */
+    private fun backupName(
+        fileName: String,
+        index: Int,
+    ) = "$fileName$AUTO_BACKUP_SUFFIX$index"
+
     private fun getSlotSaveFileName(
         game: Game,
         index: Int,
@@ -320,6 +465,13 @@ class StatesManager(
     companion object {
         // Lemuroid-S: 8 slots (4 before): with the autosave, they fit on a phone screen without scrolling.
         const val MAX_STATES = 8
+
+        /** Lemuroid-S: automatic backups of the autosave, newest first ("<name>.bak1"...). */
+        const val MAX_AUTOSAVE_BACKUPS = 5
+        const val AUTO_BACKUP_SUFFIX = ".bak"
+        private const val MEDIUM_STATE_BACKUPS = 3
+        private const val SMALL_STATE_BYTES = 4L * 1024 * 1024
+        private const val MEDIUM_STATE_BYTES = 16L * 1024 * 1024
         private const val FILE_ACCESS_RETRIES = 3
     }
 }

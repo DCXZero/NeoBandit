@@ -41,6 +41,13 @@ class GameMenuStatesViewModel(
         val description: String,
         val enabled: Boolean,
         val preview: Bitmap?,
+        /** Lemuroid-S: earlier autosaves, listed when the Autosave row is held. */
+        val backups: List<BackupEntry> = emptyList(),
+    )
+
+    data class BackupEntry(
+        val slot: Int,
+        val description: String,
     )
 
     data class State(
@@ -101,6 +108,25 @@ class GameMenuStatesViewModel(
                     StateEntry(index, title, description, isEnabled, preview)
                 }
 
-            emit(State(listOf(autoSaveEntry) + entries))
+            // Lemuroid-S: earlier autosaves (Load menu only), offered by holding the Autosave row.
+            val backups =
+                if (disableMissingEntries) {
+                    runCatching { statesManager.getAutoSaveBackupsInfo(game, coreID) }
+                        .getOrDefault(emptyList())
+                        .mapIndexedNotNull { index, info ->
+                            if (!info.exists) return@mapIndexedNotNull null
+                            BackupEntry(
+                                slot = GameMenuHelper.autoSaveBackupSlot(index + 1),
+                                description = GameMenuHelper.getSaveStateDescription(info),
+                            )
+                        }
+                } else {
+                    emptyList()
+                }
+
+            // A missing autosave with backups left can still be held to reach them.
+            val autoSaveWithBackups =
+                autoSaveEntry.copy(backups = backups, enabled = autoSaveEntry.enabled || backups.isNotEmpty())
+            emit(State(listOf(autoSaveWithBackups) + entries))
         }
 }

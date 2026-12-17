@@ -516,4 +516,9 @@
     <string name="game_toast_save_state_failed">لا يمكن حفظ حالة الآن</string>
     <string name="notification_channel_results">النتائج</string>
     <string name="storage_permission_denied">بدون الوصول إلى التخزين، لا يمكن العثور إلا على الألعاب الموجودة في مجلد التطبيق.</string>
+    <string name="game_menu_state_autosave_backup">حفظ تلقائي سابق %1$d</string>
+    <string name="game_toast_autosave_unreadable">تعذرت قراءة الحفظ التلقائي. سيُحتفظ به كما هو ولن يُستبدل هذه المرة.</string>
+    <string name="game_toast_autosave_backup_loaded">تعذر تحميل الحفظ التلقائي: تم تحميل حفظ سابق بدلاً منه</string>
+    <string name="game_toast_autosave_failed">تعذر تحميل الحفظ التلقائي</string>
+    <string name="game_menu_autosave_backups_title">حفظ تلقائي سابق</string>
 </resources>

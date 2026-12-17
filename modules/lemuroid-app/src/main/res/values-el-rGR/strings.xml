@@ -513,4 +513,9 @@
     <string name="game_toast_save_state_failed">Δεν είναι δυνατή η αποθήκευση κατάστασης τώρα</string>
     <string name="notification_channel_results">Αποτελέσματα</string>
     <string name="storage_permission_denied">Χωρίς πρόσβαση στον αποθηκευτικό χώρο, βρίσκονται μόνο παιχνίδια στον φάκελο της εφαρμογής.</string>
+    <string name="game_menu_state_autosave_backup">Προηγούμενη αυτόματη αποθήκευση %1$d</string>
+    <string name="game_toast_autosave_unreadable">Δεν ήταν δυνατή η ανάγνωση της αυτόματης αποθήκευσης. Διατηρείται ως έχει και δεν θα αντικατασταθεί αυτή τη φορά.</string>
+    <string name="game_toast_autosave_backup_loaded">Δεν ήταν δυνατή η φόρτωση της αυτόματης αποθήκευσης: φορτώθηκε μια προηγούμενη</string>
+    <string name="game_toast_autosave_failed">Δεν ήταν δυνατή η φόρτωση της αυτόματης αποθήκευσης</string>
+    <string name="game_menu_autosave_backups_title">Προηγούμενες αυτόματες αποθηκεύσεις</string>
 </resources>
