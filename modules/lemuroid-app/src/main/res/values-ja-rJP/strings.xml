@@ -520,4 +520,5 @@
     <string name="game_toast_autosave_backup_loaded">自動セーブを読み込めなかったため、以前のものを読み込みました</string>
     <string name="game_toast_autosave_failed">自動セーブを読み込めませんでした</string>
     <string name="game_menu_autosave_backups_title">以前の自動セーブ</string>
+    <string name="game_toast_save_no_storage">ストレージがいっぱいです: 進行状況は保存されませんでした。前回のセーブは残っています。</string>
 </resources>

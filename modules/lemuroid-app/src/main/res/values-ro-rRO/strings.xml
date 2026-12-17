@@ -507,4 +507,5 @@
     <string name="game_toast_autosave_backup_loaded">Salvarea automată nu a putut fi încărcată: a fost încărcată una anterioară</string>
     <string name="game_toast_autosave_failed">Salvarea automată nu a putut fi încărcată</string>
     <string name="game_menu_autosave_backups_title">Salvări automate anterioare</string>
+    <string name="game_toast_save_no_storage">Spațiu de stocare plin: progresul nu a fost salvat. Salvarea anterioară este păstrată.</string>
 </resources>

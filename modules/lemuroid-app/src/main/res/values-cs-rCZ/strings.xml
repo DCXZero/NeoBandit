@@ -519,4 +519,5 @@
     <string name="game_toast_autosave_backup_loaded">Automatické uložení nelze načíst: místo něj bylo načteno starší</string>
     <string name="game_toast_autosave_failed">Automatické uložení nelze načíst</string>
     <string name="game_menu_autosave_backups_title">Starší automatická uložení</string>
+    <string name="game_toast_save_no_storage">Úložiště je plné: postup nebyl uložen. Předchozí uložení zůstává.</string>
 </resources>

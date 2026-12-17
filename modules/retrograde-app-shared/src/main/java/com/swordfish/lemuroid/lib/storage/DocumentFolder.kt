@@ -2,7 +2,11 @@ package com.swordfish.lemuroid.lib.storage
 
 import android.content.ContentResolver
 import android.net.Uri
+import android.os.Environment
+import android.os.StatFs
 import android.provider.DocumentsContract
+import java.io.File
+import java.io.FileOutputStream
 
 /**
  * A folder the user granted access to through Android's folder picker (Storage Access Framework).
@@ -127,10 +131,39 @@ class DocumentFolder(
             existing?.uri
                 ?: DocumentsContract.createDocument(contentResolver, uri, MIME_TYPE_BINARY, name)
                 ?: throw IllegalStateException("Could not create $name")
-        contentResolver.openOutputStream(fileUri, "wt")?.use { it.write(data) }
-            ?: throw IllegalStateException("Could not open $name")
+        // Lemuroid-S: through a file descriptor where the storage gives one, so the data can be
+        // flushed to the disk before the file counts as written (a power loss can't then lose it).
+        val descriptor = runCatching { contentResolver.openFileDescriptor(fileUri, "wt") }.getOrNull()
+        if (descriptor != null) {
+            descriptor.use {
+                val output = FileOutputStream(it.fileDescriptor)
+                output.write(data)
+                output.flush()
+                runCatching { it.fileDescriptor.sync() }
+            }
+        } else {
+            contentResolver.openOutputStream(fileUri, "wt")?.use { it.write(data) }
+                ?: throw IllegalStateException("Could not open $name")
+        }
         return fileUri
     }
+
+    /**
+     * Lemuroid-S: free bytes on the storage holding this folder, when it's on the device's own
+     * storage or an SD card; null when it can't be known (e.g. a cloud folder).
+     */
+    fun freeBytes(): Long? =
+        runCatching {
+            if (uri.authority != EXTERNAL_STORAGE_AUTHORITY) return null
+            val volume = documentId.substringBefore(':')
+            val root =
+                if (volume.equals("primary", ignoreCase = true)) {
+                    Environment.getExternalStorageDirectory()
+                } else {
+                    File("/storage/$volume")
+                }
+            StatFs(root.path).availableBytes
+        }.getOrNull()
 
     /**
      * Writes [name] so that an interrupted write never leaves a half-written file in its place: the
@@ -153,20 +186,25 @@ class DocumentFolder(
     ) {
         val tempName = name + TEMP_SUFFIX
         children[tempName]?.let { deleteFile(it.uri) }
+        // Lemuroid-S: with too little room the write isn't tried: the old file stays as it is.
+        freeBytes()?.let { free ->
+            if (free < data.size + LowStorage.SAVE_MARGIN_BYTES) throw NoStorageException("No room to write $name")
+        }
         val existing = children[name]
         if (existing == null) {
             val fileUri = write(name, data, null)
-            // A short file is removed: the caller keeps the data elsewhere (app storage).
-            if (!isComplete(fileUri, data.size)) {
+            // A file that doesn't read back as written is removed: the caller keeps the data
+            // elsewhere (app storage).
+            if (!isWritten(fileUri, data)) {
                 deleteFile(fileUri)
                 throw java.io.IOException("$name was not written completely")
             }
             return
         }
         val tempUri = write(tempName, data, null)
-        // Lemuroid-S: the old file is only removed once the new one is known to be complete (a full
-        // storage or a provider error can leave it short without an error).
-        if (!isComplete(tempUri, data.size)) {
+        // Lemuroid-S: the old file is only removed once the new one reads back exactly as written (a
+        // full storage or a provider error can leave it short or damaged without an error).
+        if (!isWritten(tempUri, data)) {
             deleteFile(tempUri)
             throw java.io.IOException("$name was not written completely")
         }
@@ -185,34 +223,27 @@ class DocumentFolder(
         }
     }
 
-    /**
-     * Whether the file at [fileUri] holds [expectedSize] bytes. The size the storage reports is
-     * checked first; only when it differs (some providers report it late) is the file read back.
-     */
-    private fun isComplete(
+    /** Whether the file at [fileUri] reads back byte for byte as [expected]. */
+    private fun isWritten(
         fileUri: Uri,
-        expectedSize: Int,
-    ): Boolean {
-        val reported =
-            runCatching {
-                contentResolver
-                    .query(fileUri, arrayOf(DocumentsContract.Document.COLUMN_SIZE), null, null, null)
-                    ?.use { if (it.moveToFirst() && !it.isNull(0)) it.getLong(0) else null }
-            }.getOrNull()
-        if (reported == expectedSize.toLong()) return true
-        return runCatching {
+        expected: ByteArray,
+    ): Boolean =
+        runCatching {
             contentResolver.openInputStream(fileUri)?.use { input ->
                 val buffer = ByteArray(BUFFER_SIZE)
-                var total = 0L
+                var offset = 0
                 while (true) {
                     val count = input.read(buffer)
                     if (count < 0) break
-                    total += count
+                    if (offset + count > expected.size) return@use false
+                    for (i in 0 until count) {
+                        if (buffer[i] != expected[offset + i]) return@use false
+                    }
+                    offset += count
                 }
-                total == expectedSize.toLong()
+                offset == expected.size
             }
         }.getOrNull() == true
-    }
 
     /** Renames [child] to [newName] in place; copies it under that name when the storage can't rename. */
     fun rename(
@@ -233,6 +264,7 @@ class DocumentFolder(
     companion object {
         const val MIME_TYPE_BINARY = "application/octet-stream"
         const val TEMP_SUFFIX = ".tmp"
+        private const val EXTERNAL_STORAGE_AUTHORITY = "com.android.externalstorage.documents"
         private const val BUFFER_SIZE = 64 * 1024
 
         private val folderLock = Any()

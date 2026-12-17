@@ -520,4 +520,5 @@
     <string name="game_toast_autosave_backup_loaded">Nie można wczytać autozapisu: zamiast niego wczytano wcześniejszy</string>
     <string name="game_toast_autosave_failed">Nie można wczytać autozapisu</string>
     <string name="game_menu_autosave_backups_title">Wcześniejsze autozapisy</string>
+    <string name="game_toast_save_no_storage">Pamięć pełna: postęp nie został zapisany. Poprzedni zapis zostaje zachowany.</string>
 </resources>

@@ -519,4 +519,5 @@
     <string name="game_toast_autosave_backup_loaded">Не вдалося завантажити автозбереження: натомість завантажено попереднє</string>
     <string name="game_toast_autosave_failed">Не вдалося завантажити автозбереження</string>
     <string name="game_menu_autosave_backups_title">Попередні автозбереження</string>
+    <string name="game_toast_save_no_storage">Пам\'ять заповнена: прогрес не збережено. Попереднє збереження залишилося.</string>
 </resources>

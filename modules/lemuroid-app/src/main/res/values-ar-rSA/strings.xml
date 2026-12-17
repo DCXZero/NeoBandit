@@ -521,4 +521,5 @@
     <string name="game_toast_autosave_backup_loaded">تعذر تحميل الحفظ التلقائي: تم تحميل حفظ سابق بدلاً منه</string>
     <string name="game_toast_autosave_failed">تعذر تحميل الحفظ التلقائي</string>
     <string name="game_menu_autosave_backups_title">حفظ تلقائي سابق</string>
+    <string name="game_toast_save_no_storage">مساحة التخزين ممتلئة: لم يتم حفظ التقدم. تم الاحتفاظ بالحفظ السابق.</string>
 </resources>

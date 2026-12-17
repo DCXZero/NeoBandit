@@ -500,4 +500,5 @@
     <string name="game_toast_autosave_backup_loaded">No s\'ha pogut carregar el desament automàtic: s\'ha carregat un d\'anterior</string>
     <string name="game_toast_autosave_failed">No s\'ha pogut carregar el desament automàtic</string>
     <string name="game_menu_autosave_backups_title">Desaments automàtics anteriors</string>
+    <string name="game_toast_save_no_storage">Emmagatzematge ple: no s\'ha desat el progrés. Es conserva la desada anterior.</string>
 </resources>

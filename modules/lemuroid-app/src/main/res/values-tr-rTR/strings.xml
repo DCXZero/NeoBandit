@@ -519,4 +519,5 @@ $SYSTEMS.
     <string name="game_toast_autosave_backup_loaded">Otomatik kayıt yüklenemedi: yerine önceki bir kayıt yüklendi</string>
     <string name="game_toast_autosave_failed">Otomatik kayıt yüklenemedi</string>
     <string name="game_menu_autosave_backups_title">Önceki otomatik kayıtlar</string>
+    <string name="game_toast_save_no_storage">Depolama dolu: ilerleme kaydedilmedi. Önceki kayıt korunuyor.</string>
 </resources>

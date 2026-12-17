@@ -518,4 +518,5 @@
     <string name="game_toast_autosave_backup_loaded">Autosparningen kunde inte läsas in: en tidigare lästes in i stället</string>
     <string name="game_toast_autosave_failed">Autosparningen kunde inte läsas in</string>
     <string name="game_menu_autosave_backups_title">Tidigare autosparningar</string>
+    <string name="game_toast_save_no_storage">Lagringen är full: framsteg sparades inte. Den tidigare sparningen behålls.</string>
 </resources>

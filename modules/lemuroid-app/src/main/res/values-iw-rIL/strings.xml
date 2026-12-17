@@ -511,4 +511,5 @@
     <string name="game_toast_autosave_backup_loaded">לא ניתן לטעון את השמירה האוטומטית: נטענה שמירה קודמת במקומה</string>
     <string name="game_toast_autosave_failed">לא ניתן לטעון את השמירה האוטומטית</string>
     <string name="game_menu_autosave_backups_title">שמירות אוטומטיות קודמות</string>
+    <string name="game_toast_save_no_storage">האחסון מלא: ההתקדמות לא נשמרה. השמירה הקודמת נשמרת.</string>
 </resources>

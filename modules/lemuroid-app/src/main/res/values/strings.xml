@@ -569,4 +569,5 @@
     <string name="game_toast_autosave_backup_loaded">The autosave couldn\'t be loaded: an earlier one was loaded instead</string>
     <string name="game_toast_autosave_failed">The autosave couldn\'t be loaded</string>
     <string name="game_menu_autosave_backups_title">Earlier autosaves</string>
+    <string name="game_toast_save_no_storage">Storage full: progress not saved. The previous save is kept.</string>
 </resources>

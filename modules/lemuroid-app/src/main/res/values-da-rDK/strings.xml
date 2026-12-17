@@ -518,4 +518,5 @@
     <string name="game_toast_autosave_backup_loaded">Autogemmet kunne ikke indlæses: et tidligere blev indlæst i stedet</string>
     <string name="game_toast_autosave_failed">Autogemmet kunne ikke indlæses</string>
     <string name="game_menu_autosave_backups_title">Tidligere autogem</string>
+    <string name="game_toast_save_no_storage">Lageret er fuldt: fremskridt ikke gemt. Den forrige gemning beholdes.</string>
 </resources>

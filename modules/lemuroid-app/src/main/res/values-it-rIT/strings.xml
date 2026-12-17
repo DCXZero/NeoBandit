@@ -519,4 +519,5 @@
     <string name="game_toast_autosave_backup_loaded">Impossibile caricare il salvataggio automatico: ne è stato caricato uno precedente</string>
     <string name="game_toast_autosave_failed">Impossibile caricare il salvataggio automatico</string>
     <string name="game_menu_autosave_backups_title">Salvataggi automatici precedenti</string>
+    <string name="game_toast_save_no_storage">Memoria piena: progressi non salvati. Il salvataggio precedente viene mantenuto.</string>
 </resources>

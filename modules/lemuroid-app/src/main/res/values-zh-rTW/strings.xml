@@ -514,4 +514,5 @@
     <string name="game_toast_autosave_backup_loaded">無法載入自動存檔：已改為載入較早的存檔</string>
     <string name="game_toast_autosave_failed">無法載入自動存檔</string>
     <string name="game_menu_autosave_backups_title">較早的自動存檔</string>
+    <string name="game_toast_save_no_storage">儲存空間已滿：進度未儲存。先前的存檔已保留。</string>
 </resources>

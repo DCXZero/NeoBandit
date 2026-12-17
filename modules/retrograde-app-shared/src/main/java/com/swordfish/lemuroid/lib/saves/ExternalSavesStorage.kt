@@ -78,6 +78,9 @@ class ExternalSavesStorage(
 
         fun read(fileName: String): ExternalFile?
 
+        /** Lemuroid-S: free bytes on the folder's storage; null when it can't be known. */
+        fun freeBytes(): Long?
+
         /** Writes [fileName] so an interrupted write never leaves a half-written file. */
         fun write(
             fileName: String,
@@ -130,6 +133,9 @@ class ExternalSavesStorage(
                     it.name to it.lastModified()
                 } ?: emptyMap()
 
+            override fun freeBytes(): Long? =
+                runCatching { android.os.StatFs(directory.path).availableBytes }.getOrNull()
+
             override fun read(fileName: String): ExternalFile? {
                 val file = File(directory, fileName)
                 return if (file.exists()) ExternalFile(file.readBytes(), file.lastModified()) else null
@@ -178,6 +184,8 @@ class ExternalSavesStorage(
                     .forEach { times[it] = children.getValue(it + DocumentFolder.TEMP_SUFFIX).lastModified }
                 return times
             }
+
+            override fun freeBytes(): Long? = folder.freeBytes()
 
             override fun read(fileName: String): ExternalFile? {
                 val children = children()

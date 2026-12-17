@@ -520,4 +520,5 @@
     <string name="game_toast_autosave_backup_loaded">Не удалось загрузить автосохранение: вместо него загружено предыдущее</string>
     <string name="game_toast_autosave_failed">Не удалось загрузить автосохранение</string>
     <string name="game_menu_autosave_backups_title">Предыдущие автосохранения</string>
+    <string name="game_toast_save_no_storage">Память заполнена: прогресс не сохранён. Предыдущее сохранение осталось.</string>
 </resources>

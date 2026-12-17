@@ -515,4 +515,5 @@
     <string name="game_toast_autosave_backup_loaded">Không tải được bản tự động lưu: đã tải một bản trước đó thay thế</string>
     <string name="game_toast_autosave_failed">Không tải được bản tự động lưu</string>
     <string name="game_menu_autosave_backups_title">Các bản tự động lưu trước</string>
+    <string name="game_toast_save_no_storage">Bộ nhớ đầy: tiến trình chưa được lưu. Bản lưu trước vẫn được giữ.</string>
 </resources>

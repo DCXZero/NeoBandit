@@ -518,4 +518,5 @@
     <string name="game_toast_autosave_backup_loaded">Δεν ήταν δυνατή η φόρτωση της αυτόματης αποθήκευσης: φορτώθηκε μια προηγούμενη</string>
     <string name="game_toast_autosave_failed">Δεν ήταν δυνατή η φόρτωση της αυτόματης αποθήκευσης</string>
     <string name="game_menu_autosave_backups_title">Προηγούμενες αυτόματες αποθηκεύσεις</string>
+    <string name="game_toast_save_no_storage">Ο χώρος αποθήκευσης είναι πλήρης: η πρόοδος δεν αποθηκεύτηκε. Η προηγούμενη αποθήκευση διατηρείται.</string>
 </resources>

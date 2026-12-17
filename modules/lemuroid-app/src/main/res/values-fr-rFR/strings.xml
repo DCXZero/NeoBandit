@@ -519,4 +519,5 @@
     <string name="game_toast_autosave_backup_loaded">La sauvegarde auto n\'a pas pu être chargée : une précédente a été chargée à la place</string>
     <string name="game_toast_autosave_failed">La sauvegarde auto n\'a pas pu être chargée</string>
     <string name="game_menu_autosave_backups_title">Sauvegardes auto précédentes</string>
+    <string name="game_toast_save_no_storage">Stockage plein : progression non sauvegardée. La sauvegarde précédente est conservée.</string>
 </resources>

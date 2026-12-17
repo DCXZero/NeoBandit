@@ -15,6 +15,7 @@ import com.swordfish.lemuroid.lib.saves.SaveState
 import com.swordfish.lemuroid.lib.saves.SavesManager
 import com.swordfish.lemuroid.lib.saves.StatesManager
 import com.swordfish.lemuroid.lib.saves.StatesPreviewManager
+import com.swordfish.lemuroid.lib.storage.NoStorageException
 import com.swordfish.libretrodroid.GLRetroView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -97,7 +98,13 @@ class GameViewModelSaves(
             sideEffects.showToast(appContext.getString(R.string.game_toast_save_state_failed))
             return
         }
-        statesManager.setSlotSave(game, state, systemCoreConfig.coreID, index)
+        try {
+            statesManager.setSlotSave(game, state, systemCoreConfig.coreID, index)
+        } catch (e: NoStorageException) {
+            Timber.w(e)
+            sideEffects.showToast(appContext.getString(R.string.game_toast_save_no_storage))
+            return
+        }
         runCatching {
             takeScreenshotPreview(index)
         }
@@ -173,12 +180,25 @@ class GameViewModelSaves(
             true,
             snapshot.autoSave != null,
         )
-        savesManager.setSaveRAM(game, snapshot.sram, keepBackup = !sramBackupKept)
-        sramBackupKept = true
-        snapshot.autoSave?.let {
-            statesManager.setAutoSave(game, systemCoreConfig.coreID, it, keepBackup = !autoSaveBackupKept)
-            autoSaveBackupKept = true
+        // Lemuroid-S: a full storage skips the write (the old save is kept) and the player is told.
+        var noStorage = false
+        try {
+            savesManager.setSaveRAM(game, snapshot.sram, keepBackup = !sramBackupKept)
+            sramBackupKept = true
+        } catch (e: NoStorageException) {
+            Timber.w(e)
+            noStorage = true
         }
+        snapshot.autoSave?.let {
+            try {
+                statesManager.setAutoSave(game, systemCoreConfig.coreID, it, keepBackup = !autoSaveBackupKept)
+                autoSaveBackupKept = true
+            } catch (e: NoStorageException) {
+                Timber.w(e)
+                noStorage = true
+            }
+        }
+        if (noStorage) sideEffects.showToast(appContext.getString(R.string.game_toast_save_no_storage))
     }
 
     // On some cores unserialize fails with no reason. So we need to try multiple times.

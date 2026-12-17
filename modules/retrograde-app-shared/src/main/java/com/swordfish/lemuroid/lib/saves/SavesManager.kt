@@ -7,6 +7,8 @@ import com.swordfish.lemuroid.lib.library.SystemCoreConfig
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import com.swordfish.lemuroid.lib.saves.migrators.getSavesMigrator
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
+import com.swordfish.lemuroid.lib.storage.LowStorage
+import com.swordfish.lemuroid.lib.storage.NoStorageException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import timber.log.Timber
@@ -73,6 +75,10 @@ class SavesManager(
             if (savedToFolder) {
                 fallbackFile.delete()
             } else {
+                // Lemuroid-S: with too little room nothing is written: the old save stays as it is.
+                if (!LowStorage.hasRoomForSave(fallbackFile.parentFile ?: fallbackFile, data.size.toLong())) {
+                    throw NoStorageException("No room to write $fileName")
+                }
                 runCatchingWithRetry(FILE_ACCESS_RETRIES) {
                     val current = fallbackFile.takeIf { it.exists() }?.readBytesAtomic()
                     if (current != null && shouldKeepBackup(current, data, keepBackup)) {

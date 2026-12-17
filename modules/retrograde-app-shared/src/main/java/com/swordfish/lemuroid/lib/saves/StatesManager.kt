@@ -11,6 +11,8 @@ import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
+import com.swordfish.lemuroid.lib.storage.LowStorage
+import com.swordfish.lemuroid.lib.storage.NoStorageException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -106,11 +108,22 @@ class StatesManager(
         keepBackup: Boolean = false,
     ) = withContext(Dispatchers.IO) {
         val name = getAutoSaveFileName(game)
-        if (keepBackup) {
+        // Lemuroid-S: no backup is made when the folder is nearly full: the new autosave would then
+        // go to app storage while the folder's autosave had already become a backup.
+        if (keepBackup && hasRoomInFolder(game, coreID.coreName, saveState.state.size.toLong())) {
             runCatching { keepBackup(game, name, coreID.coreName) }
                 .onFailure { Timber.w(it, "Could not keep the previous autosave of ${game.title}") }
         }
         setSaveState(game, name, coreID.coreName, saveState)
+    }
+
+    private fun hasRoomInFolder(
+        game: Game,
+        coreName: String,
+        bytes: Long,
+    ): Boolean {
+        val free = runCatching { openFolder(game, coreName)?.freeBytes() }.getOrNull() ?: return true
+        return free >= bytes + LowStorage.SAVE_MARGIN_BYTES
     }
 
     /**
@@ -165,14 +178,14 @@ class StatesManager(
     }
 
     /**
-     * Lemuroid-S: 5 backups of states under 1 MB (most systems), 2 under 10 MB, 1 under 20 MB and
+     * Lemuroid-S: 5 backups of states up to 1 MB (most systems), 2 up to 5 MB, 1 up to 20 MB and
      * none of larger ones (PSP, 3DS...): their old backups are removed.
      */
     private fun backupsToKeep(stateFileSize: Long): Int =
         when {
-            stateFileSize < SMALL_STATE_BYTES -> MAX_AUTOSAVE_BACKUPS
-            stateFileSize < MEDIUM_STATE_BYTES -> MEDIUM_STATE_BACKUPS
-            stateFileSize < LARGE_STATE_BYTES -> 1
+            stateFileSize <= SMALL_STATE_BYTES -> MAX_AUTOSAVE_BACKUPS
+            stateFileSize <= MEDIUM_STATE_BYTES -> MEDIUM_STATE_BACKUPS
+            stateFileSize <= LARGE_STATE_BYTES -> 1
             else -> 0
         }
 
@@ -337,6 +350,10 @@ class StatesManager(
             metadataFile.delete()
             return
         }
+        // Lemuroid-S: with too little room nothing is written: the old state stays as it is.
+        if (!LowStorage.hasRoomForSave(stateFile.parentFile ?: stateFile, saveState.state.size.toLong())) {
+            throw NoStorageException("No room to write ${stateFile.name}")
+        }
         runCatchingWithRetry(FILE_ACCESS_RETRIES) {
             stateFile.parentFile?.mkdirs()
             stateFile.writeBytesCompressedAtomic(saveState.state)
@@ -475,7 +492,7 @@ class StatesManager(
         const val AUTO_BACKUP_SUFFIX = ".bak"
         private const val MEDIUM_STATE_BACKUPS = 2
         private const val SMALL_STATE_BYTES = 1L * 1024 * 1024
-        private const val MEDIUM_STATE_BYTES = 10L * 1024 * 1024
+        private const val MEDIUM_STATE_BYTES = 5L * 1024 * 1024
         private const val LARGE_STATE_BYTES = 20L * 1024 * 1024
         private const val FILE_ACCESS_RETRIES = 3
     }

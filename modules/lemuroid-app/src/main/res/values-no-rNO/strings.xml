@@ -518,4 +518,5 @@
     <string name="game_toast_autosave_backup_loaded">Autolagringen kunne ikke lastes inn: en tidligere ble lastet inn i stedet</string>
     <string name="game_toast_autosave_failed">Autolagringen kunne ikke lastes inn</string>
     <string name="game_menu_autosave_backups_title">Tidligere autolagringer</string>
+    <string name="game_toast_save_no_storage">Lagringen er full: fremgang ikke lagret. Den forrige lagringen beholdes.</string>
 </resources>

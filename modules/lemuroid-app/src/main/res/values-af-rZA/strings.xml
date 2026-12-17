@@ -499,4 +499,5 @@
     <string name="game_toast_autosave_backup_loaded">Die outostoor kon nie gelaai word nie: \'n vroeëre een is eerder gelaai</string>
     <string name="game_toast_autosave_failed">Die outostoor kon nie gelaai word nie</string>
     <string name="game_menu_autosave_backups_title">Vroeëre outostore</string>
+    <string name="game_toast_save_no_storage">Berging vol: vordering nie gestoor nie. Die vorige stoor word behou.</string>
 </resources>

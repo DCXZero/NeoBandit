@@ -519,4 +519,5 @@
     <string name="game_toast_autosave_backup_loaded">No se pudo cargar el autoguardado: se cargó uno anterior</string>
     <string name="game_toast_autosave_failed">No se pudo cargar el autoguardado</string>
     <string name="game_menu_autosave_backups_title">Autoguardados anteriores</string>
+    <string name="game_toast_save_no_storage">Almacenamiento lleno: no se guardó el progreso. Se conserva el guardado anterior.</string>
 </resources>

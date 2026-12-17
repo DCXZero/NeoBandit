@@ -519,4 +519,5 @@
     <string name="game_toast_autosave_backup_loaded">Não foi possível carregar a gravação automática: foi carregada uma anterior</string>
     <string name="game_toast_autosave_failed">Não foi possível carregar a gravação automática</string>
     <string name="game_menu_autosave_backups_title">Gravações automáticas anteriores</string>
+    <string name="game_toast_save_no_storage">Armazenamento cheio: progresso não guardado. O jogo guardado anterior é mantido.</string>
 </resources>

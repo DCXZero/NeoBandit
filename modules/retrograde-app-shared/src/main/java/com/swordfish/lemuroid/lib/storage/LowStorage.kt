@@ -46,4 +46,20 @@ object LowStorage {
 
     /** Free space below which nothing can be saved any more. */
     private const val NO_ROOM_BYTES = 10L * 1024 * 1024
+
+    /** Room left free on top of a save being written, so the system and other apps aren't starved. */
+    const val SAVE_MARGIN_BYTES = 5L * 1024 * 1024
+
+    /** Whether [directory]'s storage has room for a save of [bytes] (true when it can't be told). */
+    fun hasRoomForSave(
+        directory: java.io.File,
+        bytes: Long,
+    ): Boolean {
+        val free =
+            runCatching {
+                directory.mkdirs()
+                StatFs(directory.path).availableBytes
+            }.getOrNull() ?: return true
+        return free >= bytes + SAVE_MARGIN_BYTES
+    }
 }

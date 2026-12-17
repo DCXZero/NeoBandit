@@ -518,4 +518,5 @@
     <string name="game_toast_autosave_backup_loaded">De autosave kon niet worden geladen: in plaats daarvan is een eerdere geladen</string>
     <string name="game_toast_autosave_failed">De autosave kon niet worden geladen</string>
     <string name="game_menu_autosave_backups_title">Eerdere autosaves</string>
+    <string name="game_toast_save_no_storage">Opslag vol: voortgang niet opgeslagen. De vorige save blijft bewaard.</string>
 </resources>
