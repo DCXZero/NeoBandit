@@ -11,19 +11,20 @@ import timber.log.Timber
 import java.io.File
 
 /**
- * Lemuroid-S: keeps a copy of the saves cores write themselves (PSP SAVEDATA, 3DS saves, FBNeo and
- * MAME high scores and NVRAM, DOS, Dreamcast VMUs...) in Lemuroid-S/saves/core-saves, laid out like
- * the app's saves folder (and RetroArch's). Cores can only write to real folders, so they keep
- * writing to app storage; this copies both ways when a game starts and when it closes.
+ * Lemuroid-S: a backup copy of the saves cores write themselves in app storage (PSP SAVEDATA, 3DS
+ * saves, DOS, Dreamcast VMUs...), in Lemuroid-S/saves/core-saves-backup, laid out like the app's
+ * saves folder. Those files are only used where they are: the file manager's "Core saves" folder
+ * shows them in place (see LemuroidDocumentsProvider), and this copy only goes one way.
  *
- * Which copy wins goes by what changed since the last copy, not by date: a file placed in the folder
- * by hand (even an older one) replaces the app's copy at the next start, and a save the game wrote
- * replaces the folder's. Only when both changed is the newer one kept. Files are never deleted.
+ * It's brought back into app storage only when the app has no record of it at all: after Lemuroid-S
+ * was installed again or its data cleared. A file deleted in app storage is deleted from the copy.
+ * FBNeo and MAME 2003-Plus write straight in the Lemuroid-S folder (see CoreSaveFolders): nothing
+ * of theirs is in app storage unless the folder couldn't be used for them.
  *
  * Only save data is copied: installed content and system files (3DS titles, PSP SYSTEM, shaders...)
  * stay out, and so does any file over [MAX_FILE_BYTES].
  */
-class CoreSavesMirror(
+class CoreSavesBackup(
     private val appContext: Context,
     private val directoriesManager: DirectoriesManager,
     private val externalSavesStorage: ExternalSavesStorage,
@@ -31,113 +32,120 @@ class CoreSavesMirror(
     private val records by lazy { appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE) }
 
     /**
-     * Copies changed save files of [coreID] (or, for most cores, every core's) between both places.
-     * With [toFolderOnly] (when a game closes: its core may still have files open) nothing is copied
-     * into app storage.
+     * Brings the copy up to date with the save files of [coreID] (or, for most cores, every core's).
+     * With [restore] (before a game starts), a fresh install first gets its files back from the copy.
      */
-    suspend fun sync(
+    suspend fun update(
         coreID: CoreID,
-        toFolderOnly: Boolean = false,
+        restore: Boolean,
     ) = withContext(Dispatchers.IO) {
         synchronized(LOCK) {
-            runCatching { syncLocked(coreID, toFolderOnly) }.onFailure { Timber.w(it, "Core saves mirror failed") }
+            runCatching { updateLocked(coreID, restore) }.onFailure { Timber.w(it, "Core saves backup failed") }
         }
     }
 
-    private fun syncLocked(
+    private fun updateLocked(
         coreID: CoreID,
-        toFolderOnly: Boolean,
+        restore: Boolean,
     ) {
         val localRoot = directoriesManager.getSavesDirectory()
         val folderRoot = externalSavesStorage.mainFolder.folder(MainFolder.SAVES, FOLDER) ?: return
         val owned = OWNED_ROOTS[coreID]
+
+        // Never backed up from this install: whatever the copy has (from before) comes back first.
+        if (restore && !records.getBoolean(KEY_STARTED, false)) {
+            restoreAll(localRoot, folderRoot)
+            records.edit().putBoolean(KEY_STARTED, true).commit()
+        }
 
         // Paired ignoring case: phone storage ignores it, so "psp/" in the folder is the app's "PSP/".
         val local =
             localFiles(localRoot)
                 .filterKeys { inScope(it, owned) }
                 .mapKeys { it.key.lowercase() }
-        val remote =
-            folderFiles(folderRoot, owned)
-                .filter { (path, file) -> inScope(path, owned) && isMirrored(path, file.child.size) }
-                .mapKeys { it.key.lowercase() }
+        val recorded =
+            records.all.keys
+                .filter { it != KEY_STARTED && inScope(it, owned) }
+                .toSet()
 
         val editor = records.edit()
-        for (path in local.keys + remote.keys) {
-            val localFile = local[path]
-            val remoteFile = remote[path]
+        for ((path, file) in local) {
             runCatching {
-                val record = records.getString(path, null)?.let { Record.parse(it) }
-                val localStamp = localFile?.let { Stamp(it.length(), it.lastModified()) }
-                val remoteStamp = remoteFile?.let { Stamp(it.child.size, it.child.lastModified) }
-                val localChanged = localStamp != null && localStamp != record?.local
-                val remoteChanged = remoteStamp != null && remoteStamp != record?.remote
-                // An empty file is a write cut short (cores truncate before writing): it never replaces
-                // the folder's copy, and the folder's copy replaces it at the next start.
-                val localEmpty = localStamp?.size == 0L
-                val remoteEmpty = remoteStamp?.size == 0L
-
-                val copyToFolder =
-                    when {
-                        localStamp == null -> false
-                        localEmpty -> false
-                        remoteEmpty -> true
-                        remoteStamp == null -> true
-                        localChanged && !remoteChanged -> true
-                        localChanged && remoteChanged -> localStamp.modified > remoteStamp.modified
-                        else -> false
-                    }
-                val copyToLocal =
-                    !copyToFolder && !toFolderOnly &&
-                        remoteStamp != null &&
-                        !remoteEmpty &&
-                        (
-                            localStamp == null ||
-                                localEmpty ||
-                                (remoteChanged && (!localChanged || remoteStamp.modified > localStamp.modified))
-                        )
-
-                when {
-                    copyToFolder -> {
-                        if (localStamp!!.size > MAX_FILE_BYTES) return@runCatching
-                        val realPath = localFile!!.relativeTo(localRoot).invariantSeparatorsPath
-                        val written = writeToFolder(folderRoot, realPath, localFile.readBytes())
-                        editor.putString(path, Record(localStamp, written).encode())
-                    }
-
-                    copyToLocal -> {
-                        val data = remoteFile!!.folder.read(remoteFile.child) ?: return@runCatching
-                        val target = File(localRoot, remoteFile.path)
-                        writeLocal(target, data)
-                        editor.putString(
-                            path,
-                            Record(Stamp(target.length(), target.lastModified()), remoteStamp).encode(),
-                        )
-                    }
-
-                    !toFolderOnly && localStamp != null && remoteStamp != null && (localChanged || remoteChanged) -> {
-                        // Both changed at the same time: nothing is copied, both are remembered as
-                        // they are now.
-                        editor.putString(path, Record(localStamp, remoteStamp).encode())
-                    }
-                }
-            }.onFailure { Timber.w(it, "Could not mirror $path") }
+                val stamp = Stamp(file.length(), file.lastModified())
+                // An empty file is a write cut short (cores truncate before writing): the copy keeps
+                // the last good one. Files grown too big stay out (their last copy is kept).
+                if (stamp.size == 0L || stamp.size > MAX_FILE_BYTES) return@runCatching
+                if (records.getString(path, null) == stamp.encode()) return@runCatching
+                val realPath = file.relativeTo(localRoot).invariantSeparatorsPath
+                if (writeToFolder(folderRoot, realPath, file.readBytes())) editor.putString(path, stamp.encode())
+            }.onFailure { Timber.w(it, "Could not back up $path") }
+        }
+        // Deleted in app storage (by the game or in the file manager): gone from the copy too. Not
+        // when all of them seem gone at once: more likely app storage that couldn't be read.
+        val deleted = recorded - local.keys
+        if (deleted.size > 1 && deleted.size == recorded.size) {
+            Timber.w("Core saves all missing: backup kept")
+            editor.commit()
+            return
+        }
+        for (path in deleted) {
+            runCatching {
+                if (deleteFromFolder(folderRoot, path)) editor.remove(path)
+            }.onFailure { Timber.w(it, "Could not remove $path from the backup") }
         }
         editor.commit()
     }
 
-    /** Writes [data] to [path] inside [root] and returns the written file's size and date. */
+    /** Copies every file of the backup that app storage doesn't have, and records it as backed up. */
+    private fun restoreAll(
+        localRoot: File,
+        folderRoot: DocumentFolder,
+    ) {
+        val editor = records.edit()
+        for ((path, remote) in folderFiles(folderRoot)) {
+            runCatching {
+                if (!isCoreSave(path, remote.child.size) || remote.child.size == 0L) return@runCatching
+                val target = File(localRoot, path)
+                if (target.exists()) return@runCatching
+                val data = remote.folder.read(remote.child) ?: return@runCatching
+                writeLocal(target, data)
+                editor.putString(path.lowercase(), Stamp(target.length(), target.lastModified()).encode())
+            }.onFailure { Timber.w(it, "Could not restore $path") }
+        }
+        editor.commit()
+    }
+
+    /** Deletes the copy of [path] (and its .bak files). True if nothing of it is left. */
+    private fun deleteFromFolder(
+        root: DocumentFolder,
+        path: String,
+    ): Boolean {
+        val parts = path.split('/')
+        val folder = root.subFolder(parts.dropLast(1), create = false) ?: return true
+        val name = parts.last()
+        val children = folder.children()
+        var ok = true
+        for ((childName, child) in children) {
+            val lower = childName.lowercase()
+            if (lower == name || (lower.startsWith(name + BACKUP_SUFFIX) && BACKUP.containsMatchIn(lower))) {
+                if (!folder.deleteFile(child.uri)) ok = false
+            }
+        }
+        return ok
+    }
+
+    /** Writes [data] to [path] inside [root], keeping its previous version as a .bak file. */
     private fun writeToFolder(
         root: DocumentFolder,
         path: String,
         data: ByteArray,
-    ): Stamp? {
+    ): Boolean {
         val parts = path.split('/')
-        val folder = root.subFolder(parts.dropLast(1), create = true) ?: return null
+        val folder = root.subFolder(parts.dropLast(1), create = true) ?: return false
         val name = parts.last()
         runCatching { keepBackups(folder, name, data) }.onFailure { Timber.w(it, "No backup of $path") }
         folder.writeSafely(name, data)
-        return folder.children()[name]?.let { Stamp(it.size, it.lastModified) }
+        return folder.children()[name] != null
     }
 
     /**
@@ -197,10 +205,10 @@ class CoreSavesMirror(
     private fun localFiles(root: File): Map<String, File> =
         root
             .walkTopDown()
-            .onEnter { dir -> dir == root || isMirroredFolder(dir.relativeTo(root).invariantSeparatorsPath) }
+            .onEnter { dir -> dir == root || isCoreSaveFolder(dir.relativeTo(root).invariantSeparatorsPath) }
             .filter { it.isFile }
             .associateBy { it.relativeTo(root).invariantSeparatorsPath }
-            .filter { (path, file) -> isMirrored(path, file.length()) }
+            .filter { (path, _) -> isCoreSave(path, 0) }
 
     private class RemoteFile(
         val path: String,
@@ -208,10 +216,7 @@ class CoreSavesMirror(
         val child: DocumentFolder.Child,
     )
 
-    private fun folderFiles(
-        root: DocumentFolder,
-        owned: String?,
-    ): Map<String, RemoteFile> {
+    private fun folderFiles(root: DocumentFolder): Map<String, RemoteFile> {
         val result = mutableMapOf<String, RemoteFile>()
 
         fun walk(
@@ -221,7 +226,7 @@ class CoreSavesMirror(
             for (child in folder.children().values) {
                 val path = prefix + child.name
                 if (child.isDirectory) {
-                    if (!inScope("$path/", owned) || !isMirroredFolder(path)) continue
+                    if (!isCoreSaveFolder(path)) continue
                     walk(DocumentFolder(appContext.contentResolver, child.uri), "$path/")
                 } else {
                     result[path] = RemoteFile(path, folder, child)
@@ -235,42 +240,23 @@ class CoreSavesMirror(
     private data class Stamp(
         val size: Long,
         val modified: Long,
-    )
-
-    private data class Record(
-        val local: Stamp?,
-        val remote: Stamp?,
     ) {
-        fun encode() =
-            listOf(local?.size, local?.modified, remote?.size, remote?.modified).joinToString(",") {
-                it?.toString()
-                    ?: ""
-            }
-
-        companion object {
-            fun parse(value: String): Record? {
-                val parts = value.split(',').map { it.toLongOrNull() }
-                if (parts.size != 4) return null
-
-                fun stamp(
-                    size: Long?,
-                    modified: Long?,
-                ) = if (size != null && modified != null) Stamp(size, modified) else null
-                return Record(stamp(parts[0], parts[1]), stamp(parts[2], parts[3]))
-            }
-        }
+        fun encode() = "$size,$modified"
     }
 
     companion object {
-        /** Lemuroid-S/saves/core-saves. */
-        const val FOLDER = "core-saves"
+        /** Lemuroid-S/saves/core-saves-backup. */
+        const val FOLDER = "core-saves-backup"
 
         const val MAX_FILE_BYTES = 50L * 1024 * 1024
 
         private const val BACKUP_SUFFIX = ".bak"
         private val BACKUP = Regex("""\.bak\d+$""")
 
-        private const val PREFS = "core_saves_mirror"
+        private const val PREFS = "core_saves_backup"
+
+        /** Set once this install has backed up (or restored) anything: no restoring after that. */
+        private const val KEY_STARTED = "#started"
         private val LOCK = Any()
 
         /** Cores whose files all sit in one folder of their own: only that folder is looked at for them. */
@@ -303,7 +289,7 @@ class CoreSavesMirror(
         }
 
         /** Whether the folder [path] can hold save data (for walking: parents of save folders count). */
-        private fun isMirroredFolder(path: String): Boolean {
+        fun isCoreSaveFolder(path: String): Boolean {
             val lower = path.lowercase()
             if (lower.split('/').any { it in SKIPPED_FOLDERS }) return false
             return when {
@@ -331,9 +317,9 @@ class CoreSavesMirror(
 
         /**
          * Whether the file [path] (relative to the app's saves folder, "/"-separated) is save data to
-         * mirror, at [size] bytes (0 when not known yet).
+         * back up (and show in the file manager), at [size] bytes (0 when not known yet).
          */
-        fun isMirrored(
+        fun isCoreSave(
             path: String,
             size: Long,
         ): Boolean {
@@ -345,7 +331,7 @@ class CoreSavesMirror(
             // couldn't be reached: they move into the folder by themselves.
             if (!lower.contains('/') && name.contains(".srm")) return false
             val parent = lower.substringBeforeLast('/', "")
-            if (parent.isNotEmpty() && !isMirroredFolder(parent)) return false
+            if (parent.isNotEmpty() && !isCoreSaveFolder(parent)) return false
             return when {
                 lower.startsWith("psp/") -> lower.startsWith("psp/savedata/")
                 lower.startsWith("azahar/") -> AZAHAR_SAVES.containsMatchIn(lower)

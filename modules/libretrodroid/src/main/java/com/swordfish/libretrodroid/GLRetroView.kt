@@ -148,7 +148,9 @@ class GLRetroView(
             buildShader(data.shader),
             getDefaultRefreshRate(),
             data.preferLowLatencyAudio,
-            data.gameVirtualFiles.isNotEmpty() && data.gameSupportsVirtualFileSystem,
+            // Lemuroid-S: also for saves in a saf:// folder, which only the VFS can open.
+            (data.gameVirtualFiles.isNotEmpty() && data.gameSupportsVirtualFileSystem) ||
+                data.savesDirectory.startsWith("saf://"),
             data.enableMicrophone,
             data.skipDuplicateFrames,
             data.immersiveMode,
@@ -496,7 +498,13 @@ class GLRetroView(
     private fun loadGameFromVirtualFiles(virtualFiles: List<VirtualFile>) {
         val detachedVirtualFiles = virtualFiles
             .map { DetachedVirtualFile(it.virtualPath, it.fileDescriptor.detachFd()) }
-        LibretroDroid.loadGameFromVirtualFiles(detachedVirtualFiles, data.gameLinkDirectory, data.gameArchiveEntry, data.gameContentUri)
+        LibretroDroid.loadGameFromVirtualFiles(
+            detachedVirtualFiles,
+            data.gameLinkDirectory,
+            data.gameArchiveEntry,
+            data.gameContentUri,
+            data.gameSupportsVirtualFileSystem,
+        )
     }
 
     private fun loadGameFromBytes(gameFileBytes: ByteArray) {

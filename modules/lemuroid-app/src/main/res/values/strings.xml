@@ -536,6 +536,7 @@
     <string name="controller_automatic">Automatic (per game)</string>
     <!-- Lemuroid-S: the system file manager entry (saves and states only) -->
     <string name="documents_root_title">Lemuroid-S Saves</string>
+    <string name="documents_core_saves">Core saves</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Detailed</string>
     <string name="framerate_detailed_note">Some devices don\'t allow all values to be read.</string>

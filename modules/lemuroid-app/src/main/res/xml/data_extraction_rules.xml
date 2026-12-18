@@ -13,7 +13,7 @@
         <include domain="file" path="harmony_prefs/" />
         <!-- Counts game starts on this device only. -->
         <exclude domain="sharedpref" path="autosave_start_guard.xml" />
-        <exclude domain="sharedpref" path="core_saves_mirror.xml" />
+        <exclude domain="sharedpref" path="core_saves_backup.xml" />
         <!-- What Drive sync last agreed on with this device's files: wrong on another device. -->
         <exclude domain="file" path="harmony_prefs/save_sync_state/" />
     </cloud-backup>
@@ -28,7 +28,7 @@
         <include domain="file" path="harmony_prefs/" />
         <!-- Counts game starts on this device only. -->
         <exclude domain="sharedpref" path="autosave_start_guard.xml" />
-        <exclude domain="sharedpref" path="core_saves_mirror.xml" />
+        <exclude domain="sharedpref" path="core_saves_backup.xml" />
         <!-- What Drive sync last agreed on with this device's files: wrong on another device. -->
         <exclude domain="file" path="harmony_prefs/save_sync_state/" />
     </device-transfer>

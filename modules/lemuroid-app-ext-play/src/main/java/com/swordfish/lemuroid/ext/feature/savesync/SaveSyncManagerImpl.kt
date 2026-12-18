@@ -11,7 +11,7 @@ import com.swordfish.lemuroid.ext.R
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
-import com.swordfish.lemuroid.lib.saves.CoreSavesMirror
+import com.swordfish.lemuroid.lib.saves.CoreSavesBackup
 import com.swordfish.lemuroid.lib.saves.ExternalSavesStorage
 import com.swordfish.lemuroid.lib.savesync.SaveSyncManager
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
@@ -91,17 +91,17 @@ class SaveSyncManagerImpl(
     private fun performSaveSyncForCores(cores: Set<CoreID>) {
         val drive = DriveFactory(appContext).create() ?: return
 
-        // Battery saves and states live in the Lemuroid-S folder (saves/<system>, states/<system>).
-        // Lemuroid-S: saves/core-saves is left out: it's the copy of the core-written saves synced below.
+        // Battery saves and states live in the Lemuroid-S folder (saves/<system>, states/<system>), and
+        // so do FBNeo's and MAME 2003-Plus's own save files (saves/fbneo, saves/mame/hi...).
+        // Lemuroid-S: saves/core-saves-backup is left out: it's a copy of the core saves synced below.
         mainFolderTree(MainFolder.SAVES)?.let {
             syncLocalAndRemoteFolder(drive, getOrCreateAppDataFolder("saves"), it, null) { path ->
-                !path.startsWith("${CoreSavesMirror.FOLDER}/")
+                !path.startsWith("${CoreSavesBackup.FOLDER}/")
             }
         }
 
-        // Saves that cores write themselves (PSP SAVEDATA, 3DS, DOS...) stay in app storage, as cores
-        // can only write to real folders.
-        // Only save data, as in the Lemuroid-S folder's copy: not Lemuroid's own fallback saves
+        // Saves that the other cores write themselves (PSP SAVEDATA, 3DS, DOS...) are in app storage.
+        // Only save data, as in the Lemuroid-S folder's backup: not Lemuroid's own fallback saves
         // (*.srm, they move to the Lemuroid-S folder), installed 3DS titles, PSP system files or files
         // over 50 MB.
         val coreSavesRoot = directoriesManager.getSavesDirectory()
@@ -109,10 +109,10 @@ class SaveSyncManagerImpl(
             drive,
             getOrCreateAppDataFolder("core-saves"),
             LocalTree.Files(coreSavesRoot) {
-                CoreSavesMirror.isMirrored(it.relativeTo(coreSavesRoot).invariantSeparatorsPath, it.length())
+                CoreSavesBackup.isCoreSave(it.relativeTo(coreSavesRoot).invariantSeparatorsPath, it.length())
             },
             null,
-        ) { path -> CoreSavesMirror.isMirrored(path, 0) }
+        ) { path -> CoreSavesBackup.isCoreSave(path, 0) }
 
         if (cores.isNotEmpty()) {
             mainFolderTree(MainFolder.STATES)?.let {
@@ -452,7 +452,10 @@ class SaveSyncManagerImpl(
             }
         }
 
-        /** The Lemuroid-S saves/states folder: files at the top and one folder per system. */
+        /**
+         * The Lemuroid-S saves/states folder: files at the top and one folder per system, with one
+         * more level for MAME 2003-Plus (saves/mame/hi, saves/mame/nvram...).
+         */
         class Documents(
             private val root: DocumentFolder,
         ) : LocalTree {
@@ -504,7 +507,7 @@ class SaveSyncManagerImpl(
             }
 
             companion object {
-                private const val MAX_DEPTH = 1
+                private const val MAX_DEPTH = 2
             }
         }
     }

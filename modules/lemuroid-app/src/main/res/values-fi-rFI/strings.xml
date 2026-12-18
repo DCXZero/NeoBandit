@@ -481,6 +481,7 @@
     </plurals>
     <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">Lemuroid-S-tallennukset</string>
+    <string name="documents_core_saves">Ytimien tallennukset</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Tarkka</string>
     <string name="framerate_detailed_note">Kaikki laitteet eivät salli kaikkien arvojen lukemista.</string>

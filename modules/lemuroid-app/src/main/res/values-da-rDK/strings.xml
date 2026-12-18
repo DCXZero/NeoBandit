@@ -485,6 +485,7 @@
     </plurals>
     <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">Lemuroid-S gemte spil</string>
+    <string name="documents_core_saves">Kernernes gemte spil</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Detaljeret</string>
     <string name="framerate_detailed_note">Nogle enheder tillader ikke, at alle værdier aflæses.</string>

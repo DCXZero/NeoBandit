@@ -8,15 +8,20 @@ import android.database.MatrixCursor
 import android.database.MergeCursor
 import android.net.Uri
 import android.os.CancellationSignal
+import android.os.Handler
+import android.os.Looper
 import android.os.ParcelFileDescriptor
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import android.provider.DocumentsContract.Root
 import android.provider.DocumentsProvider
+import android.webkit.MimeTypeMap
 import com.swordfish.lemuroid.R
-import com.swordfish.lemuroid.lib.saves.CoreSavesMirror
+import com.swordfish.lemuroid.lib.saves.CoreSavesBackup
+import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import com.swordfish.lemuroid.lib.storage.DocumentFolder
 import com.swordfish.lemuroid.lib.storage.MainFolder
+import java.io.File
 import java.io.FileNotFoundException
 
 /**
@@ -25,12 +30,14 @@ import java.io.FileNotFoundException
  * whole folder (no FLAG_SUPPORTS_IS_CHILD), so it can't be chosen as the ROMs or Lemuroid-S folder itself.
  *
  * Only saves and states: the Lemuroid-S folder's saves and states folders, wherever it was picked
- * (internal storage, SD card, USB). Nothing is copied: every request is passed on with the access
- * Lemuroid-S already has. Saves the cores write themselves (PSP, 3DS, DOS, arcade high scores...) are
- * in saves/core-saves, copied both ways when their games start and end ([CoreSavesMirror]).
+ * (internal storage, SD card, USB), and "Core saves": the save files that cores other than FBNeo and
+ * MAME 2003-Plus write themselves in app storage (PSP, 3DS, DOS...), only the save data among them.
+ * Nothing is copied: every request is passed on with the access Lemuroid-S already has, or opens the
+ * real file. The Lemuroid-S folder's backup of the core saves (saves/core-saves-backup,
+ * [CoreSavesBackup]) is left out.
  *
- * ROMs, BIOS, covers, cheats, cores, app storage and other files are not shown (also not by their id:
- * only ids inside saves and states are served). Protected by MANAGE_DOCUMENTS, which only the system
+ * ROMs, BIOS, covers, cheats, cores, other app storage and other files are not shown (also not by their
+ * id: only ids inside saves, states and core saves are served). Protected by MANAGE_DOCUMENTS, which only the system
  * holds: other apps reach it only through files the user picks.
  */
 class LemuroidDocumentsProvider : DocumentsProvider() {
@@ -69,6 +76,10 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
         when {
             documentId == ROOT_DOCUMENT -> {
                 addRoot(result)
+            }
+
+            documentId.startsWith(CORE) -> {
+                addCoreRow(result, documentId, coreFile(documentId))
             }
 
             isMainFolderChild(documentId) -> {
@@ -127,6 +138,8 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
                                 }
                             }
                         }
+                        // App storage can be unavailable (shared storage being checked): no row then.
+                        runCatching { addCoreRow(result, CORE, coreRoot()) }
                         // Rows are copied, so the Lemuroid-S folder's own listing stays open (showing nothing)
                         // just to pass on its changes: saves or states created or removed outside this entry.
                         val notifier =
@@ -134,6 +147,22 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
                         notifier.getOrNull()?.let { return MergeCursor(arrayOf(result, NotifyOnlyCursor(it))) }
                     }
                     null
+                }
+
+                parentDocumentId.startsWith(CORE) -> {
+                    addCoreChildren(result, parentDocumentId)
+                    null
+                }
+
+                // The saves folder, without the core saves backup (a copy, not to be edited).
+                isMainFolderChild(parentDocumentId) -> {
+                    tree {
+                        val source = queryChildren(treeUri(parentDocumentId), withNeeded(columns))
+                        copyRows(source, result, PASSED_FLAGS, close = false) { name ->
+                            !name.equals(CoreSavesBackup.FOLDER, ignoreCase = true)
+                        }
+                        source?.let { NotifyOnlyCursor(it) }
+                    }
                 }
 
                 else -> {
@@ -147,16 +176,28 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
         documentId: String,
         mode: String,
         signal: CancellationSignal?,
-    ): ParcelFileDescriptor =
-        tree {
+    ): ParcelFileDescriptor {
+        if (documentId.startsWith(CORE)) {
+            val file = coreFile(documentId)
+            if (!file.isFile) throw FileNotFoundException(documentId)
+            // A change written through the file manager refreshes the listing (size, date) when closed.
+            return ParcelFileDescriptor.open(
+                file,
+                ParcelFileDescriptor.parseMode(mode),
+                Handler(Looper.getMainLooper()),
+            ) { notifyChanged() }
+        }
+        return tree {
             resolver.openFileDescriptor(treeUri(documentId), mode, signal) ?: throw FileNotFoundException(documentId)
         }
+    }
 
     override fun createDocument(
         parentDocumentId: String,
         mimeType: String,
         displayName: String,
     ): String {
+        if (parentDocumentId.startsWith(CORE)) return createCoreDocument(parentDocumentId, mimeType, displayName)
         // Nothing new at the top: only inside saves and states.
         val parent = treeUri(parentDocumentId)
         val id =
@@ -171,6 +212,15 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
     }
 
     override fun deleteDocument(documentId: String) {
+        if (documentId.startsWith(CORE)) {
+            val file = coreFile(documentId)
+            if (!isCoreRemovable(documentId, file)) throw UnsupportedOperationException()
+            if (!(if (file.isDirectory) file.deleteRecursively() else file.delete())) {
+                throw FileNotFoundException(documentId)
+            }
+            notifyChanged()
+            return
+        }
         if (isKept(documentId)) throw UnsupportedOperationException()
         tree {
             if (!DocumentsContract.deleteDocument(resolver, treeUri(documentId))) {
@@ -184,6 +234,7 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
         documentId: String,
         displayName: String,
     ): String? {
+        if (documentId.startsWith(CORE)) return renameCoreDocument(documentId, displayName)
         if (isKept(documentId)) throw UnsupportedOperationException()
         val newId =
             tree {
@@ -284,8 +335,13 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
             return !id.startsWith(mainId) &&
                 mainShownIds().none { it.startsWith("$mainId/") }
         }
-        val first = id.removePrefix("$mainId/").substringBefore('/')
-        return first.lowercase() in MAIN_SHOWN
+        val parts = id.removePrefix("$mainId/").split('/')
+        if (parts.size >= 2 && parts[0].equals(MainFolder.SAVES, ignoreCase = true) &&
+            parts[1].equals(CoreSavesBackup.FOLDER, ignoreCase = true)
+        ) {
+            return false
+        }
+        return parts[0].lowercase() in MAIN_SHOWN
     }
 
     private fun treeId(uri: Uri) = TREE + DocumentsContract.getDocumentId(uri)
@@ -305,18 +361,26 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
             null,
         )
 
-    /** Rows of the Lemuroid-S folder's provider with our ids, flags limited to [flagsMask]. */
+    /**
+     * Rows of the Lemuroid-S folder's provider with our ids, flags limited to [flagsMask], only those
+     * whose name passes [keep]. [source] is closed unless [close] is false.
+     */
     private fun copyRows(
         source: Cursor?,
         result: MatrixCursor,
         flagsMask: Int,
+        close: Boolean = true,
+        keep: (String) -> Boolean = { true },
     ) {
         if (source == null) return
-        TreeCursor(source).use { cursor ->
+        val cursor = TreeCursor(source)
+        try {
             val columns = result.columnNames
             val indexes = columns.map { cursor.getColumnIndex(it) }
             val flagsIndex = cursor.getColumnIndex(Document.COLUMN_FLAGS)
+            val nameIndex = cursor.getColumnIndex(Document.COLUMN_DISPLAY_NAME)
             while (cursor.moveToNext()) {
+                if (nameIndex >= 0 && !keep(cursor.getString(nameIndex) ?: "")) continue
                 val row = result.newRow()
                 indexes.forEach { index ->
                     when {
@@ -327,6 +391,8 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
                     }
                 }
             }
+        } finally {
+            if (close) cursor.close() else cursor.moveToPosition(-1)
         }
     }
 
@@ -391,6 +457,190 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
             }
     }
 
+    private fun coreRoot(): File = DirectoriesManager(appContext).getSavesDirectory()
+
+    /** The app-storage file of a "core:" id (that may not exist yet), if it is save data or a folder for it. */
+    private fun coreFile(documentId: String): File {
+        if (!documentId.startsWith(CORE)) throw FileNotFoundException(documentId)
+        val path = documentId.removePrefix(CORE)
+        if (path.isEmpty()) return coreRoot()
+        val segments = path.split('/')
+        if (segments.any { it.isEmpty() || it == "." || it == ".." }) throw FileNotFoundException(documentId)
+        val file = File(coreRoot(), path)
+        val allowed =
+            if (file.isDirectory) {
+                CoreSavesBackup.isCoreSaveFolder(path)
+            } else {
+                CoreSavesBackup.isCoreSave(path, if (file.exists()) file.length() else 0)
+            }
+        if (!allowed) throw FileNotFoundException(documentId)
+        return file
+    }
+
+    /** "Core saves" (the top) or one of its files and folders. */
+    private fun addCoreRow(
+        result: MatrixCursor,
+        documentId: String,
+        file: File,
+    ) {
+        if (!file.exists()) throw FileNotFoundException(documentId)
+        val isTop = documentId == CORE
+        val isFolder = file.isDirectory
+        val flags =
+            when {
+                isTop -> {
+                    Document.FLAG_DIR_SUPPORTS_CREATE
+                }
+
+                isFolder -> {
+                    Document.FLAG_DIR_SUPPORTS_CREATE or
+                        (if (isCoreRemovable(documentId, file)) EDIT_FLAGS else 0)
+                }
+
+                else -> {
+                    Document.FLAG_SUPPORTS_WRITE or EDIT_FLAGS
+                }
+            }
+        result.newRow().apply {
+            add(Document.COLUMN_DOCUMENT_ID, documentId)
+            add(
+                Document.COLUMN_DISPLAY_NAME,
+                if (isTop) appContext.getString(R.string.documents_core_saves) else file.name,
+            )
+            add(Document.COLUMN_MIME_TYPE, if (isFolder) Document.MIME_TYPE_DIR else mimeType(file.name))
+            add(Document.COLUMN_FLAGS, flags)
+            add(Document.COLUMN_SIZE, if (isFolder) null else file.length())
+            add(Document.COLUMN_LAST_MODIFIED, file.lastModified())
+        }
+    }
+
+    /**
+     * The save files and save folders in a "core:" folder. Folders with no saves in them (cores' own
+     * cache folders...) are left out, unless they are empty (just made in the file manager).
+     */
+    private fun addCoreChildren(
+        result: MatrixCursor,
+        parentId: String,
+    ) {
+        val folder = coreFile(parentId)
+        if (!folder.isDirectory) throw FileNotFoundException(parentId)
+        val prefix = parentId.removePrefix(CORE).let { if (it.isEmpty()) "" else "$it/" }
+        for (child in folder.listFiles().orEmpty().sortedBy { it.name.lowercase() }) {
+            val path = prefix + child.name
+            val shown =
+                if (child.isDirectory) {
+                    CoreSavesBackup.isCoreSaveFolder(path) &&
+                        (child.list().isNullOrEmpty() || hasCoreSaves(child, path))
+                } else {
+                    CoreSavesBackup.isCoreSave(path, child.length())
+                }
+            if (shown) addCoreRow(result, CORE + path, child)
+        }
+    }
+
+    private fun hasCoreSaves(
+        folder: File,
+        path: String,
+    ): Boolean =
+        folder.listFiles().orEmpty().any { child ->
+            val childPath = "$path/${child.name}"
+            if (child.isDirectory) {
+                CoreSavesBackup.isCoreSaveFolder(childPath) && hasCoreSaves(child, childPath)
+            } else {
+                CoreSavesBackup.isCoreSave(childPath, child.length())
+            }
+        }
+
+    /**
+     * Whether a "core:" file or folder may be deleted or renamed: a folder only if everything in it is
+     * save data (not "PSP", which also holds PSP system files, or a 3DS folder holding installed titles).
+     */
+    private fun isCoreRemovable(
+        documentId: String,
+        file: File,
+    ): Boolean {
+        val path = documentId.removePrefix(CORE)
+        if (path.isEmpty()) return false
+        if (!file.isDirectory) return true
+        return file.walkTopDown().all { child ->
+            val childPath = child.relativeTo(coreRoot()).invariantSeparatorsPath
+            if (child.isDirectory) {
+                CoreSavesBackup.isCoreSaveFolder(childPath)
+            } else {
+                CoreSavesBackup.isCoreSave(childPath, child.length())
+            }
+        }
+    }
+
+    private fun createCoreDocument(
+        parentId: String,
+        mimeType: String,
+        displayName: String,
+    ): String {
+        val parent = coreFile(parentId)
+        if (!parent.isDirectory) throw FileNotFoundException(parentId)
+        val prefix = parentId.removePrefix(CORE).let { if (it.isEmpty()) "" else "$it/" }
+        val isFolder = mimeType == Document.MIME_TYPE_DIR
+        val name = uniqueName(parent, validName(displayName))
+        val path = prefix + name
+        val allowed = if (isFolder) CoreSavesBackup.isCoreSaveFolder(path) else CoreSavesBackup.isCoreSave(path, 0)
+        if (!allowed) throw UnsupportedOperationException()
+        val file = File(parent, name)
+        val created = if (isFolder) file.mkdir() else file.createNewFile()
+        if (!created) throw FileNotFoundException(path)
+        notifyChanged()
+        return CORE + path
+    }
+
+    private fun renameCoreDocument(
+        documentId: String,
+        displayName: String,
+    ): String? {
+        val file = coreFile(documentId)
+        if (!isCoreRemovable(documentId, file)) throw UnsupportedOperationException()
+        val path = documentId.removePrefix(CORE)
+        val name = validName(displayName)
+        if (name == file.name) return null
+        val newPath = path.substringBeforeLast('/', "").let { if (it.isEmpty()) name else "$it/$name" }
+        val target = File(file.parentFile, name)
+        val allowed =
+            if (file.isDirectory) {
+                CoreSavesBackup.isCoreSaveFolder(newPath)
+            } else {
+                CoreSavesBackup.isCoreSave(newPath, file.length())
+            }
+        if (!allowed || target.exists()) throw UnsupportedOperationException()
+        if (!file.renameTo(target)) throw FileNotFoundException(documentId)
+        notifyChanged()
+        return CORE + newPath
+    }
+
+    private fun validName(displayName: String): String {
+        val name = displayName.trim()
+        if (name.isEmpty() || name == "." || name == ".." || name.contains('/') || name.contains('\u0000')) {
+            throw UnsupportedOperationException()
+        }
+        return name
+    }
+
+    /** [name], or "name (1).ext"... when it's taken, as Android's own storage does. */
+    private fun uniqueName(
+        folder: File,
+        name: String,
+    ): String {
+        if (!File(folder, name).exists()) return name
+        val base = name.substringBeforeLast('.').ifEmpty { name }
+        val extension = if (base == name) "" else "." + name.substringAfterLast('.')
+        return (1..999).map { "$base ($it)$extension" }.firstOrNull { !File(folder, it).exists() }
+            ?: throw FileNotFoundException(name)
+    }
+
+    private fun mimeType(name: String): String =
+        MimeTypeMap
+            .getSingleton()
+            .getMimeTypeFromExtension(name.substringAfterLast('.', "").lowercase())
+            ?: "application/octet-stream"
+
     /** The entry's top folder: nothing is created there. */
     private fun addRoot(result: MatrixCursor) {
         result.newRow().apply {
@@ -420,6 +670,9 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
         private const val ROOT_ID = "lemuroid-s"
         private const val ROOT_DOCUMENT = "root"
         private const val TREE = "tree:"
+
+        /** Core saves in app storage: "core:" then the path inside the app's saves folder. */
+        private const val CORE = "core:"
 
         /** The Lemuroid-S folder's folders shown. */
         private val MAIN_SHOWN = setOf(MainFolder.SAVES, MainFolder.STATES)

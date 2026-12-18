@@ -486,6 +486,7 @@ $SYSTEMS.
     </plurals>
     <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">Lemuroid-S kayıtları</string>
+    <string name="documents_core_saves">Çekirdek kayıtları</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Ayrıntılı</string>
     <string name="framerate_detailed_note">Bazı cihazlar tüm değerlerin okunmasına izin vermez.</string>

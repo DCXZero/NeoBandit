@@ -287,10 +287,10 @@ class GameViewModelRetroGameView(
                             if (wait > 0) withTimeoutOrNull(wait) { download.join() }
                         }
                         Timber.i("Setting state to loaded")
-                        // Lemuroid-S: saves the core wrote during the game are copied to the
-                        // Lemuroid-S folder when the game process closes, after the pending saves.
+                        // Lemuroid-S: saves the core wrote in app storage during the game are backed
+                        // up to the Lemuroid-S folder when the game process closes, after the pending saves.
                         com.swordfish.lemuroid.app.mobile.feature.game.GameService.setExitTask {
-                            gameLoader.coreSavesMirror.sync(systemCoreConfig.coreID, toFolderOnly = true)
+                            gameLoader.coreSavesBackup.update(systemCoreConfig.coreID, restore = false)
                         }
                         detectAutomaticController(loadingState.gameData)
                         val retroViewData =
@@ -401,7 +401,7 @@ class GameViewModelRetroGameView(
             gameLinkDirectory = File(appContext.cacheDir, "game-links").absolutePath
 
             systemDirectory = gameData.systemDirectory.absolutePath
-            savesDirectory = gameData.savesDirectory.absolutePath
+            savesDirectory = gameData.savesDirectory
             variables =
                 withScreenLayout(gameData.coreVariables.toList(), isLandscape())
                     .map { Variable(it.key, it.value) }

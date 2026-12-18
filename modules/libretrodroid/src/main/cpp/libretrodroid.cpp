@@ -417,7 +417,8 @@ void LibretroDroid::loadGameFromVirtualFiles(
     std::vector<VFSFile> virtualFiles,
     const std::string& linkDirectory,
     const std::string& archiveEntry,
-    const std::string& contentUri
+    const std::string& contentUri,
+    bool useVirtualFileSystem
 ) {
     LOGD("Performing libretrodroid loadGameFromVirtualFiles");
     struct retro_system_info system_info {};
@@ -480,7 +481,9 @@ void LibretroDroid::loadGameFromVirtualFiles(
         return;
     }
     bool readContents = !system_info.need_fullpath && singleFile;
-    bool useVFS = !readContents && Environment::getInstance().isVirtualFileSystemEnabled();
+    // Lemuroid-S: the VFS can be on only for saves in a saf:// folder (MAME 2003-Plus): the game is
+    // then still given through file links.
+    bool useVFS = !readContents && useVirtualFileSystem && Environment::getInstance().isVirtualFileSystemEnabled();
 
     struct retro_game_info game_info {};
     game_info.meta = nullptr;

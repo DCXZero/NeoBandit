@@ -1,0 +1,18 @@
+diff --git a/src/burn/drv/nes/nes.cpp b/src/burn/drv/nes/nes.cpp
+index 1fe6d101b..a000a92b5 100644
+--- a/src/burn/drv/nes/nes.cpp
++++ b/src/burn/drv/nes/nes.cpp
+@@ -721,7 +721,12 @@ static INT32 filediff(TCHAR *file1, TCHAR *file2)
+ 
+ static INT32 ips_make(UINT8 *orig_data, UINT8 *new_data, INT32 size_data, TCHAR *ips_dir, TCHAR *ips_fn)
+ {
+-	#ifndef BUILD_WIN32
++	#if defined(__LIBRETRO__)
++	// Lemuroid-S: through the libretro VFS, so this also works when saves are in a folder
++	// reached through Android's folder access (saf:// paths), not only in plain directories.
++	#define _wunlink filestream_delete
++	#define _wrename filestream_rename
++	#elif !defined(BUILD_WIN32)
+ 	#define _wunlink unlink
+ 	#define _wrename rename
+ 	#endif

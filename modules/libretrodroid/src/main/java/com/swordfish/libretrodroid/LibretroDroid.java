@@ -101,7 +101,7 @@ public class LibretroDroid {
 
     public static native void loadGameFromPath(String gameFilePath);
     public static native void loadGameFromBytes(byte[] gameFileBytes);
-    public static native void loadGameFromVirtualFiles(List<DetachedVirtualFile> virtualFiles, String linkDirectory, String archiveEntry, String contentUri);
+    public static native void loadGameFromVirtualFiles(List<DetachedVirtualFile> virtualFiles, String linkDirectory, String archiveEntry, String contentUri, boolean useVirtualFileSystem);
 
     /** Lemuroid-S: enables saf:// paths for cores (RetroArch's SAF layer). */
     public static native boolean initSaf(android.content.Context context);

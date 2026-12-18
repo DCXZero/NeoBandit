@@ -466,6 +466,7 @@
     </plurals>
     <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">Lemuroid-S mentések</string>
+    <string name="documents_core_saves">Magok mentései</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Részletes</string>
     <string name="framerate_detailed_note">Egyes eszközök nem engedik az összes érték kiolvasását.</string>

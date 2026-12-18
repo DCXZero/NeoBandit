@@ -4,10 +4,11 @@ package com.swordfish.lemuroid.lib.core
  * Where the GitHub build of Lemuroid-S downloads its on-demand cores: the "cores" branch of the
  * Lemuroid-S repository, one folder per tested snapshot of libretro's nightly Android builds
  * (buildbot.libretro.com), zipped, one file per ABI and core: "<abi>-lib<core>_libretro_android.so.zip".
+ * FBNeo and MAME 2003-Plus are built here with small patches (scripts/build-patched-cores.sh).
  * Change [VERSION] to move every user to a new snapshot (old cores are deleted on the next download).
  */
 object CoresRelease {
-    const val VERSION = "2026.11.24"
+    const val VERSION = "2026.12.18"
 
     private const val BASE_URL = "https://github.com/DCaedus/Lemuroid-S/raw/cores/$VERSION/"
 
@@ -38,13 +39,13 @@ object CoresRelease {
             "arm64-v8a-liba5200_libretro_android.so" to 97164L,
             "arm64-v8a-libazahar_libretro_android.so" to 11995344L,
             "arm64-v8a-libdosbox_pure_libretro_android.so" to 1565047L,
-            "arm64-v8a-libfbneo_libretro_android.so" to 17291416L,
+            "arm64-v8a-libfbneo_libretro_android.so" to 17100638L,
             "arm64-v8a-libflycast_libretro_android.so" to 4910844L,
             "arm64-v8a-libfreeintv_libretro_android.so" to 499832L,
             "arm64-v8a-libgearcoleco_libretro_android.so" to 309102L,
             "arm64-v8a-libgenesis_plus_gx_libretro_android.so" to 1134047L,
             "arm64-v8a-libhandy_libretro_android.so" to 141020L,
-            "arm64-v8a-libmame2003_plus_libretro_android.so" to 9899921L,
+            "arm64-v8a-libmame2003_plus_libretro_android.so" to 10085071L,
             "arm64-v8a-libmednafen_ngp_libretro_android.so" to 152520L,
             "arm64-v8a-libmednafen_pce_fast_libretro_android.so" to 374270L,
             "arm64-v8a-libmednafen_vb_libretro_android.so" to 129196L,
@@ -60,13 +61,13 @@ object CoresRelease {
             "arm64-v8a-libvecx_libretro_android.so" to 39653L,
             "armeabi-v7a-liba5200_libretro_android.so" to 74176L,
             "armeabi-v7a-libdosbox_pure_libretro_android.so" to 1531199L,
-            "armeabi-v7a-libfbneo_libretro_android.so" to 16006965L,
+            "armeabi-v7a-libfbneo_libretro_android.so" to 15977345L,
             "armeabi-v7a-libflycast_libretro_android.so" to 4946946L,
             "armeabi-v7a-libfreeintv_libretro_android.so" to 463155L,
             "armeabi-v7a-libgearcoleco_libretro_android.so" to 258983L,
             "armeabi-v7a-libgenesis_plus_gx_libretro_android.so" to 1078109L,
             "armeabi-v7a-libhandy_libretro_android.so" to 113799L,
-            "armeabi-v7a-libmame2003_plus_libretro_android.so" to 7937363L,
+            "armeabi-v7a-libmame2003_plus_libretro_android.so" to 8017178L,
             "armeabi-v7a-libmednafen_ngp_libretro_android.so" to 124934L,
             "armeabi-v7a-libmednafen_pce_fast_libretro_android.so" to 301157L,
             "armeabi-v7a-libmednafen_vb_libretro_android.so" to 101149L,
@@ -82,13 +83,13 @@ object CoresRelease {
             "armeabi-v7a-libvecx_libretro_android.so" to 33125L,
             "x86-liba5200_libretro_android.so" to 95761L,
             "x86-libdosbox_pure_libretro_android.so" to 1577487L,
-            "x86-libfbneo_libretro_android.so" to 15688522L,
+            "x86-libfbneo_libretro_android.so" to 15589558L,
             "x86-libflycast_libretro_android.so" to 4996109L,
             "x86-libfreeintv_libretro_android.so" to 500546L,
             "x86-libgearcoleco_libretro_android.so" to 324793L,
             "x86-libgenesis_plus_gx_libretro_android.so" to 1056215L,
             "x86-libhandy_libretro_android.so" to 141230L,
-            "x86-libmame2003_plus_libretro_android.so" to 9424754L,
+            "x86-libmame2003_plus_libretro_android.so" to 9513551L,
             "x86-libmednafen_ngp_libretro_android.so" to 152948L,
             "x86-libmednafen_pce_fast_libretro_android.so" to 371274L,
             "x86-libmednafen_vb_libretro_android.so" to 130126L,
@@ -103,13 +104,13 @@ object CoresRelease {
             "x86-libvecx_libretro_android.so" to 38314L,
             "x86_64-liba5200_libretro_android.so" to 97987L,
             "x86_64-libdosbox_pure_libretro_android.so" to 1637239L,
-            "x86_64-libfbneo_libretro_android.so" to 18386011L,
+            "x86_64-libfbneo_libretro_android.so" to 18059577L,
             "x86_64-libflycast_libretro_android.so" to 5067035L,
             "x86_64-libfreeintv_libretro_android.so" to 503631L,
             "x86_64-libgearcoleco_libretro_android.so" to 319931L,
             "x86_64-libgenesis_plus_gx_libretro_android.so" to 1167084L,
             "x86_64-libhandy_libretro_android.so" to 142939L,
-            "x86_64-libmame2003_plus_libretro_android.so" to 10383307L,
+            "x86_64-libmame2003_plus_libretro_android.so" to 10529521L,
             "x86_64-libmednafen_ngp_libretro_android.so" to 157727L,
             "x86_64-libmednafen_pce_fast_libretro_android.so" to 408044L,
             "x86_64-libmednafen_vb_libretro_android.so" to 129485L,

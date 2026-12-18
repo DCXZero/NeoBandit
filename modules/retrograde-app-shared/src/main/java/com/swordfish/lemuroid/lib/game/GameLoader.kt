@@ -31,7 +31,8 @@ import com.swordfish.lemuroid.lib.library.SystemCoreConfig
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import com.swordfish.lemuroid.lib.saves.AutoSaveStartGuard
-import com.swordfish.lemuroid.lib.saves.CoreSavesMirror
+import com.swordfish.lemuroid.lib.saves.CoreSaveFolders
+import com.swordfish.lemuroid.lib.saves.CoreSavesBackup
 import com.swordfish.lemuroid.lib.saves.CorruptStateException
 import com.swordfish.lemuroid.lib.saves.SaveState
 import com.swordfish.lemuroid.lib.saves.SavesCoherencyEngine
@@ -53,8 +54,8 @@ class GameLoader(
     private val savesCoherencyEngine: SavesCoherencyEngine,
     private val directoriesManager: DirectoriesManager,
     private val biosManager: BiosManager,
-    /** Lemuroid-S: copies of the saves cores write themselves, in the Lemuroid-S folder. */
-    val coreSavesMirror: CoreSavesMirror,
+    /** Lemuroid-S: backup of the saves cores write themselves in app storage, in the Lemuroid-S folder. */
+    val coreSavesBackup: CoreSavesBackup,
 ) {
     sealed class LoadingState {
         object LoadingCore : LoadingState()
@@ -138,7 +139,7 @@ class GameLoader(
         val autoSaveFromBackup: Boolean,
         val coreVariables: Array<CoreVariable>,
         val systemDirectory: File,
-        val savesDirectory: File,
+        val savesDirectory: String,
     )
 
     private suspend fun prepare(
@@ -147,9 +148,9 @@ class GameLoader(
         loadSave: Boolean,
         systemCoreConfig: SystemCoreConfig,
     ): Prepared {
-        // Lemuroid-S: saves the core writes itself, changed in the Lemuroid-S folder since the last
-        // copy (e.g. placed there by hand or by Drive), are brought in before the core starts.
-        coreSavesMirror.sync(systemCoreConfig.coreID)
+        // Lemuroid-S: the backup of the saves cores write in app storage (and, on a fresh install,
+        // those saves brought back from it).
+        coreSavesBackup.update(systemCoreConfig.coreID, restore = true)
         if (systemCoreConfig.coreID == CoreID.FBNEO) installFbneoHiscores(appContext)
 
         // A battery save that can't be read stops the game: starting without it would later
@@ -220,7 +221,7 @@ class GameLoader(
             autoSaveFromBackup && quickSaveData != null,
             coreVariables,
             directoriesManager.getSystemDirectory(),
-            directoriesManager.getSavesDirectory(),
+            CoreSaveFolders(appContext, directoriesManager).savesDirectoryFor(systemCoreConfig.coreID),
         )
     }
 
@@ -257,7 +258,8 @@ class GameLoader(
         val saveRAMData: ByteArray?,
         val coreVariables: Array<CoreVariable>,
         val systemDirectory: File,
-        val savesDirectory: File,
+        /** Lemuroid-S: a path, or a "saf://" one in the Lemuroid-S folder (see CoreSaveFolders). */
+        val savesDirectory: String,
         /** Lemuroid-S: the autosave exists but couldn't be read: it mustn't be replaced this time. */
         val autoSaveUnreadable: Boolean = false,
         /** Lemuroid-S: the autosave kept crashing the game, so a backup of it was loaded instead. */

@@ -498,7 +498,8 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_loadGameFr
         jobject virtualFileList,
         jstring linkDirectory,
         jstring archiveEntry,
-        jstring contentUri
+        jstring contentUri,
+        jboolean useVirtualFileSystem
 ) {
 
     try {
@@ -532,7 +533,8 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_loadGameFr
             std::move(virtualFiles),
             linkDirectoryPath.stdString(),
             entryName,
-            gameUri
+            gameUri,
+            useVirtualFileSystem
         );
     } catch (std::exception &exception) {
         LOGE("Error in loadGameFromDescriptors: %s", exception.what());

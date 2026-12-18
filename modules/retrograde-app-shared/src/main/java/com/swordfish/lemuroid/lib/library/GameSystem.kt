@@ -1201,6 +1201,9 @@ data class GameSystem(
                         SystemCoreConfig(
                             CoreID.MAME2003PLUS,
                             statesSupported = false,
+                            // Lemuroid-S: its save files go straight in Lemuroid-S/saves/mame (see
+                            // CoreSaveFolders): hi/, nvram/... there, not in another subfolder.
+                            defaultSettings = listOf(CoreVariable("mame2003-plus_core_save_subfolder", "disabled")),
                             controllerConfigs =
                                 hashMapOf(
                                     0 to

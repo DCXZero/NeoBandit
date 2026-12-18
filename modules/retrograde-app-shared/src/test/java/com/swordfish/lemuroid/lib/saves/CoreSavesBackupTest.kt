@@ -4,7 +4,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-class CoreSavesMirrorTest {
+class CoreSavesBackupTest {
     private val id = "0123456789abcdef0123456789abcdef"
 
     @Test
@@ -17,7 +17,7 @@ class CoreSavesMirrorTest {
             "fbneo/sf2.nv",
             "DOSBox-pure/Game.pure.zip",
             "Game.A1.bin",
-        ).forEach { assertTrue(it, CoreSavesMirror.isMirrored(it, 1000)) }
+        ).forEach { assertTrue(it, CoreSavesBackup.isCoreSave(it, 1000)) }
     }
 
     @Test
@@ -33,11 +33,11 @@ class CoreSavesMirrorTest {
             "Azahar/nand/data/$id/sysdata/00010011/00000000",
             "Azahar/shaders/opengl/transferable/00040000.bin",
             "mame2003-plus/cache/x.bin",
-        ).forEach { assertFalse(it, CoreSavesMirror.isMirrored(it, 1000)) }
+        ).forEach { assertFalse(it, CoreSavesBackup.isCoreSave(it, 1000)) }
     }
 
     @Test
     fun bigFilesAreNot() {
-        assertFalse(CoreSavesMirror.isMirrored("DOSBox-pure/Game.pure.zip", CoreSavesMirror.MAX_FILE_BYTES + 1))
+        assertFalse(CoreSavesBackup.isCoreSave("DOSBox-pure/Game.pure.zip", CoreSavesBackup.MAX_FILE_BYTES + 1))
     }
 }
