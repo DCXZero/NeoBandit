@@ -330,8 +330,13 @@ class BaseGameScreenViewModel(
         viewModelScope.launch {
             val shown = settingsManager.showTurboButton(system.id.dbname)
             turboButtonVisibleState.value = shown
-            // Lemuroid-S: the game's turbo buttons are remembered only while the turbo button is shown.
-            if (shown) turbo.restoreSaved() else turbo.clear()
+            // Lemuroid-S: the game's turbo buttons apply only while the turbo button is shown. Hidden for
+            // this system, they're forgotten; hidden for all systems, they're kept for when it's back.
+            if (shown) {
+                turbo.restoreSaved()
+            } else {
+                turbo.clear(forget = settingsManager.turboButtonHiddenForSystem(system.id.dbname))
+            }
         }
     }
 

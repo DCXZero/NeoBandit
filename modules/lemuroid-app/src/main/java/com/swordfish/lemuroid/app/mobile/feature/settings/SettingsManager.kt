@@ -109,6 +109,15 @@ class SettingsManager(
     suspend fun showTurboButton(systemDbName: String): Boolean =
         withContext(Dispatchers.IO) { turboButtonShown(context, systemDbName) }
 
+    /** Lemuroid-S: whether the turbo button is hidden by [systemDbName]'s own choice (not the global one). */
+    suspend fun turboButtonHiddenForSystem(systemDbName: String): Boolean =
+        withContext(Dispatchers.IO) {
+            SharedPreferencesHelper
+                .getSharedPreferences(context)
+                .getString(turboButtonSystemKey(context, systemDbName), FAST_FORWARD_BUTTON_DEFAULT) ==
+                FAST_FORWARD_BUTTON_HIDE
+        }
+
     /** Minutes between timed auto-saves while playing. 0 means off. */
     suspend fun periodicAutoSaveMinutes(): Int =
         stringPreference(R.string.pref_key_periodic_autosave_minutes, "30").toIntOrNull() ?: 0

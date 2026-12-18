@@ -52,18 +52,25 @@ class GameViewModelTurbo(
     }
 
     /**
-     * Turbo off for every button, and forgotten for the game (the turbo button was hidden, so it
-     * couldn't be turned off any more).
+     * Turbo off for every button (the turbo button was hidden, so it couldn't be turned off any more).
+     * With [forget], the game's remembered buttons go too; without, they come back once the turbo
+     * button is shown again.
      */
-    fun clear() {
-        savedRestored = true
+    fun clear(forget: Boolean) {
         repeaters.forEach { (key, job) ->
             job.cancel()
             send(KeyEvent.ACTION_UP, key)
         }
         repeaters.clear()
-        if (turboKeys.value.isNotEmpty()) turboKeys.value = emptyMap()
-        save()
+        if (forget) {
+            savedRestored = true
+            if (turboKeys.value.isNotEmpty()) turboKeys.value = emptyMap()
+            save()
+        } else {
+            // Not remembered as "no turbo": the next restore brings the game's buttons back.
+            savedRestored = false
+            turboKeys.value = emptyMap()
+        }
     }
 
     private fun save() {
