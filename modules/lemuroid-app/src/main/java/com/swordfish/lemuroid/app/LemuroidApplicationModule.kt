@@ -56,6 +56,7 @@ import com.swordfish.lemuroid.lib.library.db.dao.GameSearchDao
 import com.swordfish.lemuroid.lib.library.db.dao.Migrations
 import com.swordfish.lemuroid.lib.library.metadata.GameMetadataProvider
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
+import com.swordfish.lemuroid.lib.saves.CoreSavesMirror
 import com.swordfish.lemuroid.lib.saves.ExternalSavesStorage
 import com.swordfish.lemuroid.lib.saves.SavesCoherencyEngine
 import com.swordfish.lemuroid.lib.saves.SavesFallbackMover
@@ -299,6 +300,7 @@ abstract class LemuroidApplicationModule {
             savesCoherencyEngine: SavesCoherencyEngine,
             directoriesManager: DirectoriesManager,
             biosManager: BiosManager,
+            coreSavesMirror: CoreSavesMirror,
         ) = GameLoader(
             lemuroidLibrary,
             statesManager,
@@ -308,7 +310,17 @@ abstract class LemuroidApplicationModule {
             savesCoherencyEngine,
             directoriesManager,
             biosManager,
+            coreSavesMirror,
         )
+
+        @Provides
+        @PerApp
+        @JvmStatic
+        fun coreSavesMirror(
+            context: Context,
+            directoriesManager: DirectoriesManager,
+            externalSavesStorage: ExternalSavesStorage,
+        ) = CoreSavesMirror(context, directoriesManager, externalSavesStorage)
 
         @Provides
         @PerApp

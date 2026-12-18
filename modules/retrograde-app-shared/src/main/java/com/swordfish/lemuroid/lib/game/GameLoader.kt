@@ -31,6 +31,7 @@ import com.swordfish.lemuroid.lib.library.SystemCoreConfig
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import com.swordfish.lemuroid.lib.saves.AutoSaveStartGuard
+import com.swordfish.lemuroid.lib.saves.CoreSavesMirror
 import com.swordfish.lemuroid.lib.saves.CorruptStateException
 import com.swordfish.lemuroid.lib.saves.SaveState
 import com.swordfish.lemuroid.lib.saves.SavesCoherencyEngine
@@ -52,6 +53,8 @@ class GameLoader(
     private val savesCoherencyEngine: SavesCoherencyEngine,
     private val directoriesManager: DirectoriesManager,
     private val biosManager: BiosManager,
+    /** Lemuroid-S: copies of the saves cores write themselves, in the Lemuroid-S folder. */
+    val coreSavesMirror: CoreSavesMirror,
 ) {
     sealed class LoadingState {
         object LoadingCore : LoadingState()
@@ -144,6 +147,11 @@ class GameLoader(
         loadSave: Boolean,
         systemCoreConfig: SystemCoreConfig,
     ): Prepared {
+        // Lemuroid-S: saves the core writes itself, changed in the Lemuroid-S folder since the last
+        // copy (e.g. placed there by hand or by Drive), are brought in before the core starts.
+        coreSavesMirror.sync(systemCoreConfig.coreID)
+        if (systemCoreConfig.coreID == CoreID.FBNEO) installFbneoHiscores(appContext)
+
         // A battery save that can't be read stops the game: starting without it would later
         // overwrite the real one.
         val saveRAMData =
@@ -216,6 +224,22 @@ class GameLoader(
         )
     }
 
+    /**
+     * Lemuroid-S: FBNeo keeps high scores (its "Hiscores" option, on by default) only with
+     * system/fbneo/hiscore.dat, which RetroArch users download themselves. It ships in the app.
+     */
+    private fun installFbneoHiscores(appContext: Context) {
+        runCatching {
+            val data = appContext.assets.open(HISCORE_ASSET).use { it.readBytes() }
+            val target = File(directoriesManager.getSystemDirectory(), "fbneo/hiscore.dat")
+            if (target.length() == data.size.toLong()) return
+            target.parentFile?.mkdirs()
+            val temp = File(target.parentFile, target.name + ".tmp")
+            temp.writeBytes(data)
+            if (!temp.renameTo(target)) temp.delete()
+        }.onFailure { Timber.w(it, "Could not install hiscore.dat") }
+    }
+
     private fun isArchitectureSupported(systemCoreConfig: SystemCoreConfig): Boolean {
         val supportedOnlyArchitectures = systemCoreConfig.supportedOnlyArchitectures ?: return true
         return Build.SUPPORTED_ABIS
@@ -239,4 +263,8 @@ class GameLoader(
         /** Lemuroid-S: the autosave kept crashing the game, so a backup of it was loaded instead. */
         val autoSaveFromBackup: Boolean = false,
     )
+
+    companion object {
+        private const val HISCORE_ASSET = "fbneo/hiscore.dat"
+    }
 }

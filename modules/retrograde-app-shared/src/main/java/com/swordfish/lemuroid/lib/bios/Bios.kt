@@ -9,6 +9,8 @@ data class Bios(
     val systemID: SystemID,
     val externalCRC32: String? = null,
     val externalName: String? = null,
+    /** Lemuroid-S: other names the same file goes by (other emulators' names for it). */
+    val aliases: List<String> = emptyList(),
 ) {
     fun displayName() = externalName ?: libretroFileName
 }

@@ -21,7 +21,12 @@ class BiosManager(
 
     // Lemuroid-S: BIOS filenames are standard, so every BIOS is also found by name (case-insensitive),
     // not only the arcade sets known by name alone. None of these names is a game in the database.
-    private val nameLookup = SUPPORTED_BIOS.associateBy { it.displayName().substringAfterLast('/').lowercase() }
+    private val nameLookup =
+        SUPPORTED_BIOS
+            .flatMap { bios ->
+                (listOfNotNull(bios.libretroFileName.substringAfterLast('/'), bios.externalName) + bios.aliases)
+                    .map { it.lowercase() to bios }
+            }.toMap()
 
     fun getMissingBiosFiles(
         coreConfig: SystemCoreConfig,
@@ -213,6 +218,7 @@ class BiosManager(
                     "Nintendo DS ARM7",
                     SystemID.NDS,
                     "1280F0D5",
+                    aliases = listOf("nds7.bin", "biosnds7.rom", "nds_bios_arm7.bin", "drastic_bios_arm7.bin"),
                 ),
                 Bios(
                     "bios9.bin",
@@ -220,6 +226,7 @@ class BiosManager(
                     "Nintendo DS ARM9",
                     SystemID.NDS,
                     "2AB23573",
+                    aliases = listOf("nds9.bin", "biosnds9.rom", "nds_bios_arm9.bin", "drastic_bios_arm9.bin"),
                 ),
                 Bios(
                     "firmware.bin",
@@ -228,6 +235,7 @@ class BiosManager(
                     SystemID.NDS,
                     "945F9DC9",
                     "nds_firmware.bin",
+                    aliases = listOf("firmware.bin", "nds_firmware.rom", "firmware.nds"),
                 ),
                 // Arcade BIOS sets: FBNeo also looks in system/fbneo/, which works however the game
                 // itself is loaded. Matched by name (zip checksums depend on how the set was packed).

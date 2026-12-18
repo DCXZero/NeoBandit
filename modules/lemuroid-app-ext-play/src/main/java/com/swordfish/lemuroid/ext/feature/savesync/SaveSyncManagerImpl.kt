@@ -11,6 +11,7 @@ import com.swordfish.lemuroid.ext.R
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
+import com.swordfish.lemuroid.lib.saves.CoreSavesMirror
 import com.swordfish.lemuroid.lib.saves.ExternalSavesStorage
 import com.swordfish.lemuroid.lib.savesync.SaveSyncManager
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
@@ -91,20 +92,27 @@ class SaveSyncManagerImpl(
         val drive = DriveFactory(appContext).create() ?: return
 
         // Battery saves and states live in the Lemuroid-S folder (saves/<system>, states/<system>).
+        // Lemuroid-S: saves/core-saves is left out: it's the copy of the core-written saves synced below.
         mainFolderTree(MainFolder.SAVES)?.let {
-            syncLocalAndRemoteFolder(drive, getOrCreateAppDataFolder("saves"), it, null)
+            syncLocalAndRemoteFolder(drive, getOrCreateAppDataFolder("saves"), it, null) { path ->
+                !path.startsWith("${CoreSavesMirror.FOLDER}/")
+            }
         }
 
         // Saves that cores write themselves (PSP SAVEDATA, 3DS, DOS...) stay in app storage, as cores
         // can only write to real folders.
+        // Only save data, as in the Lemuroid-S folder's copy: not Lemuroid's own fallback saves
+        // (*.srm, they move to the Lemuroid-S folder), installed 3DS titles, PSP system files or files
+        // over 50 MB (ones synced by earlier versions stay on Drive but aren't downloaded).
+        val coreSavesRoot = directoriesManager.getSavesDirectory()
         syncLocalAndRemoteFolder(
             drive,
             getOrCreateAppDataFolder("core-saves"),
-            // Lemuroid's own fallback saves (*.srm) are left out: they move to the Lemuroid-S folder
-            // once it can be reached, and syncing them would bring old copies back.
-            LocalTree.Files(directoriesManager.getSavesDirectory()) { !it.name.endsWith(".srm") },
+            LocalTree.Files(coreSavesRoot) {
+                CoreSavesMirror.isMirrored(it.relativeTo(coreSavesRoot).invariantSeparatorsPath, it.length())
+            },
             null,
-        )
+        ) { path -> CoreSavesMirror.isMirrored(path, 0) }
 
         if (cores.isNotEmpty()) {
             mainFolderTree(MainFolder.STATES)?.let {
@@ -155,6 +163,7 @@ class SaveSyncManagerImpl(
         remoteFolderId: String,
         localTree: LocalTree,
         prefixes: Set<String>?,
+        include: (String) -> Boolean = { true },
     ) {
         val remoteFiles = getRemoteFiles(drive, remoteFolderId)
         val remoteFilesMap = buildRemoteFileMap(remoteFiles)
@@ -167,9 +176,12 @@ class SaveSyncManagerImpl(
             .values
             .forEach { file -> runCatching { drive.files().delete(file.id).execute() } }
 
-        getFilteredKeys(remoteFilesMap.keys + localFilesMap.keys, prefixes).filterNot { isLocalBackup(it) }.forEach {
-            handleFileSync(drive, remoteFolderId, localTree, it, remoteFilesMap[it], localFilesMap[it])
-        }
+        getFilteredKeys(remoteFilesMap.keys + localFilesMap.keys, prefixes)
+            .filter {
+                !isLocalBackup(it) && include(it)
+            }.forEach {
+                handleFileSync(drive, remoteFolderId, localTree, it, remoteFilesMap[it], localFilesMap[it])
+            }
     }
 
     /** Backups of saves ("Game.srm.bak1", "Game.state.auto.bak2.metadata", "Game.srm.backup1"...). */

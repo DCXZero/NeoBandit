@@ -110,6 +110,14 @@ class GameService : DaggerService() {
             Timber.i("GameService.schedule sent=%s", result.isSuccess)
         }
 
+        /** Lemuroid-S: run once when the game process closes, after every pending task. */
+        @Volatile
+        private var exitTask: (suspend () -> Unit)? = null
+
+        fun setExitTask(task: suspend () -> Unit) {
+            exitTask = task
+        }
+
         fun requestTermination() {
             val result = tasks.trySend(GameProcessTask(terminate = true))
             Timber.i("GameService.requestTermination sent=%s", result.isSuccess)
@@ -121,6 +129,10 @@ class GameService : DaggerService() {
                     .onFailure { Timber.e(it, "GameService task failed") }
 
                 if (task.terminate) {
+                    exitTask?.let { exit ->
+                        exitTask = null
+                        runCatching { exit() }.onFailure { Timber.e(it, "GameService exit task failed") }
+                    }
                     return
                 }
             }
