@@ -69,10 +69,16 @@ class CoreSavesMirror(
                 val remoteStamp = remoteFile?.let { Stamp(it.child.size, it.child.lastModified) }
                 val localChanged = localStamp != null && localStamp != record?.local
                 val remoteChanged = remoteStamp != null && remoteStamp != record?.remote
+                // An empty file is a write cut short (cores truncate before writing): it never replaces
+                // the folder's copy, and the folder's copy replaces it at the next start.
+                val localEmpty = localStamp?.size == 0L
+                val remoteEmpty = remoteStamp?.size == 0L
 
                 val copyToFolder =
                     when {
                         localStamp == null -> false
+                        localEmpty -> false
+                        remoteEmpty -> true
                         remoteStamp == null -> true
                         localChanged && !remoteChanged -> true
                         localChanged && remoteChanged -> localStamp.modified > remoteStamp.modified
@@ -81,8 +87,10 @@ class CoreSavesMirror(
                 val copyToLocal =
                     !copyToFolder && !toFolderOnly &&
                         remoteStamp != null &&
+                        !remoteEmpty &&
                         (
                             localStamp == null ||
+                                localEmpty ||
                                 (remoteChanged && (!localChanged || remoteStamp.modified > localStamp.modified))
                         )
 
@@ -123,8 +131,47 @@ class CoreSavesMirror(
         val parts = path.split('/')
         val folder = root.subFolder(parts.dropLast(1), create = true) ?: return null
         val name = parts.last()
+        runCatching { keepBackups(folder, name, data) }.onFailure { Timber.w(it, "No backup of $path") }
         folder.writeSafely(name, data)
         return folder.children()[name]?.let { Stamp(it.size, it.lastModified) }
+    }
+
+    /**
+     * Keeps the folder's copy of [name] as "<name>.bak1" before [data] replaces it, older backups
+     * moving down a place, like battery saves: 5 for files up to 1 MB, 2 up to 5 MB, 1 up to 20 MB,
+     * none above. Backups stay in the Lemuroid-S folder only (never copied back or synced).
+     */
+    private fun keepBackups(
+        folder: DocumentFolder,
+        name: String,
+        data: ByteArray,
+    ) {
+        val children = folder.children()
+        val current = children[name]?.takeIf { it.size > 0 } ?: return
+        val keep =
+            when {
+                current.size <= 1024L * 1024 -> 5
+                current.size <= 5L * 1024 * 1024 -> 2
+                current.size <= 20L * 1024 * 1024 -> 1
+                else -> 0
+            }
+        if (keep == 0) return
+        val currentData = folder.read(current) ?: return
+        if (currentData.contentEquals(data)) return
+
+        fun backup(index: Int) = "$name$BACKUP_SUFFIX$index"
+        children[backup(1)]?.let { newest -> if (folder.read(newest)?.contentEquals(currentData) == true) return }
+        children[backup(keep)]?.let { folder.deleteFile(it.uri) }
+        for (index in keep - 1 downTo 1) {
+            val from = children[backup(index)] ?: continue
+            val to = backup(index + 1)
+            folder.children()[to]?.let { folder.deleteFile(it.uri) }
+            if (!folder.rename(from, to) || folder.children().containsKey(backup(index))) {
+                // Storage that can't rename copied it: the old name goes.
+                folder.children()[backup(index)]?.let { folder.deleteFile(it.uri) }
+            }
+        }
+        folder.write(backup(1), currentData, folder.children()[backup(1)])
     }
 
     private fun writeLocal(
@@ -215,6 +262,9 @@ class CoreSavesMirror(
 
         const val MAX_FILE_BYTES = 50L * 1024 * 1024
 
+        private const val BACKUP_SUFFIX = ".bak"
+        private val BACKUP = Regex("""\.bak\d+$""")
+
         private const val PREFS = "core_saves_mirror"
         private val LOCK = Any()
 
@@ -285,7 +335,7 @@ class CoreSavesMirror(
             if (size > MAX_FILE_BYTES) return false
             val lower = path.lowercase()
             val name = lower.substringAfterLast('/')
-            if (name.endsWith(".tmp")) return false
+            if (name.endsWith(".tmp") || BACKUP.containsMatchIn(name)) return false
             // Lemuroid's own battery saves (and their backups) kept here while the Lemuroid-S folder
             // couldn't be reached: they move into the folder by themselves.
             if (!lower.contains('/') && name.contains(".srm")) return false

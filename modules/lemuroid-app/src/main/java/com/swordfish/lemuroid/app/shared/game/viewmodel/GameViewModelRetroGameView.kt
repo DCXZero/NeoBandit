@@ -341,6 +341,10 @@ class GameViewModelRetroGameView(
         result.buttonRemaps = buttonRemaps
 
         lifecycle.lifecycle.addObserver(result)
+        // Lemuroid-S: the core is unloaded (its files written) before the game process ends, even if
+        // the screen hasn't been destroyed yet. Unloading twice is harmless.
+        com.swordfish.lemuroid.app.mobile.feature.game.GameService
+            .setReleaseCore { LibretroDroid.destroy() }
 
         loadedGameFileName = currentState.gameData.game.fileName
         // Lemuroid-S: always, so Settings > Core settings learns the core's settings (not only in debug).

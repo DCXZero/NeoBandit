@@ -28,6 +28,7 @@ class CoreSavesMirrorTest {
             "PSP/SYSTEM/ppsspp.ini",
             "PSP/GAME/HOMEBREW/EBOOT.PBP",
             "PSP/SAVEDATA/X/DATA.BIN.tmp",
+            "fbneo/sf2.hi.bak1",
             "Azahar/sdmc/Nintendo 3DS/$id/$id/title/00040000/00055d00/content/00000000.app",
             "Azahar/nand/data/$id/sysdata/00010011/00000000",
             "Azahar/shaders/opengl/transferable/00040000.bin",

@@ -118,6 +118,17 @@ class GameService : DaggerService() {
             exitTask = task
         }
 
+        /**
+         * Lemuroid-S: unloads the core before the process ends. Some cores write their files only then
+         * (FBNeo and MAME high scores and NVRAM...): ending the process first would lose them.
+         */
+        @Volatile
+        private var releaseCore: (() -> Unit)? = null
+
+        fun setReleaseCore(release: () -> Unit) {
+            releaseCore = release
+        }
+
         fun requestTermination() {
             val result = tasks.trySend(GameProcessTask(terminate = true))
             Timber.i("GameService.requestTermination sent=%s", result.isSuccess)
@@ -129,6 +140,12 @@ class GameService : DaggerService() {
                     .onFailure { Timber.e(it, "GameService task failed") }
 
                 if (task.terminate) {
+                    releaseCore?.let { release ->
+                        releaseCore = null
+                        withContext(Dispatchers.Main) {
+                            runCatching { release() }.onFailure { Timber.e(it, "Could not unload the core") }
+                        }
+                    }
                     exitTask?.let { exit ->
                         exitTask = null
                         runCatching { exit() }.onFailure { Timber.e(it, "GameService exit task failed") }

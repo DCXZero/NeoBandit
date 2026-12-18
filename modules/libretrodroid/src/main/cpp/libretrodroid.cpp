@@ -783,6 +783,10 @@ private:
 void LibretroDroid::step() {
     std::lock_guard<std::mutex> lock(coreLock);
 
+    // Lemuroid-S: the core can be unloaded before the view stops drawing (the game process unloads it
+    // before ending, so cores write their files): no frame runs then.
+    if (!core) return;
+
     LOGD("Stepping into retro_run()");
 
     unsigned frames = 1;
