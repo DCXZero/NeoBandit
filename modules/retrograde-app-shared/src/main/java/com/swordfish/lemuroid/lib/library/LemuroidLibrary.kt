@@ -250,6 +250,14 @@ class LemuroidLibrary(
     private fun fetchEntriesFromDatabase(storageFile: GroupedStorageFiles): ScanEntry {
         Timber.d("Retrieving scan entry for uri: ${storageFile.primaryFile}")
         val game = retrogradedb.gameDao().selectByFileUri(storageFile.primaryFile.uri.toString())
+        // Lemuroid-S: a BIOS listed as a game before it was recognised (e.g. neogeo.zip) is handled as a
+        // new file: imported as a BIOS, and its game entry removed at the end of the scan.
+        if (game != null &&
+            storageFile.dataFiles.isEmpty() &&
+            biosManager.isKnownBiosName(storageFile.primaryFile.name, storageFile.primaryFile.size)
+        ) {
+            return ScanEntry.File(storageFile)
+        }
         return buildScanEntry(storageFile, game)
     }
 

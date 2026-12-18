@@ -122,10 +122,21 @@ class BiosManager(
     fun isKnownBios(storageFile: StorageFile): Boolean =
         findByCRC(storageFile) != null || findByName(storageFile) != null
 
-    private fun findByName(storageFile: StorageFile): Bios? =
-        nameLookup[storageFile.name.lowercase()]?.takeIf { bios ->
-            bios.sizes == null || storageFile.size in bios.sizes
-        }
+    private fun findByName(storageFile: StorageFile): Bios? = findByName(storageFile.name, storageFile.size)
+
+    private fun findByName(
+        name: String,
+        size: Long,
+    ): Bios? = nameLookup[name.lowercase()]?.takeIf { bios -> bios.sizes == null || size in bios.sizes }
+
+    /**
+     * Lemuroid-S: whether a file named [name] of [size] bytes is a BIOS by its name, without reading it
+     * (for files already in the library, checked on every scan).
+     */
+    fun isKnownBiosName(
+        name: String,
+        size: Long,
+    ): Boolean = findByName(name, size) != null
 
     private fun hasCrc(
         file: File,
