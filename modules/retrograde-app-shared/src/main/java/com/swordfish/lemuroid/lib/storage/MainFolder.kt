@@ -108,81 +108,6 @@ class MainFolder(
         ensureNoMedia(appContext, root, PREF_NOMEDIA_DONE)
     }
 
-    /**
-     * Older test builds could create duplicate folders like "gba (1)". Moves their files into the
-     * original folder and removes the duplicate. Only for folders Lemuroid-S manages (thumbnails,
-     * saves, states), never ROMs.
-     */
-    fun mergeDuplicateFolders() {
-        val root = getRoot() ?: return
-        for (name in listOf(COVERS, SAVES, STATES)) {
-            val folder = runCatching { root.subFolder(name, create = false) }.getOrNull() ?: continue
-            runCatching { mergeDuplicates(folder, depth = 0) }
-        }
-    }
-
-    private fun mergeDuplicates(
-        folder: DocumentFolder,
-        depth: Int,
-    ) {
-        val children = folder.children()
-        for (duplicate in children.values.filter { it.isDirectory }) {
-            val baseName = DUPLICATE_NAME.matchEntire(duplicate.name)?.groupValues?.get(1) ?: continue
-            val original = children[baseName]?.takeIf { it.isDirectory } ?: continue
-            val complete =
-                copyMissing(
-                    DocumentFolder(appContext.contentResolver, duplicate.uri),
-                    DocumentFolder(appContext.contentResolver, original.uri),
-                )
-            // Only once everything in it is safe in the original folder.
-            if (complete) folder.delete(duplicate)
-        }
-        if (depth >= MAX_MERGE_DEPTH) return
-        folder
-            .children()
-            .values
-            .filter { it.isDirectory }
-            .forEach { mergeDuplicates(DocumentFolder(appContext.contentResolver, it.uri), depth + 1) }
-    }
-
-    /**
-     * Copies [from]'s files into [to]: missing ones, and newer ones (the older copy is kept as a
-     * backup). Returns false if anything couldn't be copied, so the duplicate isn't deleted.
-     */
-    private fun copyMissing(
-        from: DocumentFolder,
-        to: DocumentFolder,
-    ): Boolean {
-        var complete = true
-        val existing = to.children()
-        for (child in from.children().values) {
-            val copied =
-                runCatching {
-                    if (child.isDirectory) {
-                        val target = to.subFolder(child.name) ?: return@runCatching false
-                        copyMissing(DocumentFolder(appContext.contentResolver, child.uri), target)
-                    } else {
-                        val current = existing[child.name]
-                        if (current != null && current.lastModified >= child.lastModified) return@runCatching true
-                        val data = from.read(child) ?: return@runCatching false
-                        if (current != null) {
-                            val backupName =
-                                generateSequence(
-                                    1,
-                                ) { it + 1 }.map { "${child.name}.backup$it" }.first { it !in existing }
-                            if (!to.rename(current, backupName)) return@runCatching false
-                        }
-                        // Lemuroid-S: if the rename fell back to a copy, the old file is still there and
-                        // is overwritten in place (creating it again gave "name (1)").
-                        to.write(child.name, data, if (current != null) to.children()[child.name] else null)
-                        true
-                    }
-                }.getOrDefault(false)
-            if (!copied) complete = false
-        }
-        return complete
-    }
-
     fun folder(
         vararg path: String,
         create: Boolean = true,
@@ -195,8 +120,6 @@ class MainFolder(
         const val FOLDER_NAME = "Lemuroid-S"
         private const val NOMEDIA = ".nomedia"
         private const val PREF_NOMEDIA_DONE = "main_folder_nomedia_done"
-        private val DUPLICATE_NAME = Regex("""^(.+) \(\d+\)$""")
-        private const val MAX_MERGE_DEPTH = 2
 
         /**
          * Lemuroid-S: in capitals since 1.1.3. A "roms" folder made by earlier versions keeps being
