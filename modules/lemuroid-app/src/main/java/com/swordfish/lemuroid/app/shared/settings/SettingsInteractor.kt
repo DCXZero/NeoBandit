@@ -65,7 +65,6 @@ class SettingsInteractor(
                 com.swordfish.lemuroid.R.string.pref_key_retroarch_folder,
                 com.swordfish.lemuroid.R.string.pref_key_first_launch_setup_done,
                 com.swordfish.lemuroid.R.string.pref_key_tv_first_launch_setup,
-                com.swordfish.lemuroid.R.string.pref_key_duplicate_folders_merged,
             )
         val KEPT_RAW_KEYS = setOf("roms_folder_nomedia_done")
     }

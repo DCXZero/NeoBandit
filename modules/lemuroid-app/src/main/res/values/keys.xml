@@ -44,7 +44,6 @@
     <string name="pref_key_artwork_type" translatable="false">artwork_type</string>
     <string name="pref_key_retroarch_folder" translatable="false">retroarch_folder</string>
     <string name="pref_key_first_launch_setup_done" translatable="false">first_launch_setup_done</string>
-    <string name="pref_key_duplicate_folders_merged" translatable="false">duplicate_folders_merged_v1</string>
     <string name="pref_key_periodic_autosave_minutes" translatable="false">periodic_autosave_minutes</string>
     <string name="pref_key_show_framerate" translatable="false">show_framerate</string>
     <string name="pref_key_show_framerate_detailed" translatable="false">show_framerate_detailed</string>
