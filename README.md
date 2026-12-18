@@ -2,7 +2,9 @@
 
 Emulator cores that the GitHub build of Lemuroid-S downloads when a system is first used. Each folder is one tested snapshot; the app reads the folder named in `CoresRelease.VERSION`.
 
-**Snapshot:** libretro nightly Android builds from 2026-11-24 (32-bit x86 builds of the new cores from 2026-11-23) ([buildbot.libretro.com](https://buildbot.libretro.com/nightly/android/)), unmodified and zipped. File names: `<abi>-lib<core>_libretro_android.so.zip`.
+**Snapshot (2026.12.18):** as 2026.11.24, except FinalBurn Neo and MAME 2003-Plus, built here from pinned commits with small patches so their own save files can go through the frontend's folder access (`scripts/build-patched-cores.sh` and `scripts/core-patches/` on master). FBNeo: libretro/FBNeo d426fa939; MAME 2003-Plus: a5b964d7.
+
+**Snapshot (2026.11.24):** libretro nightly Android builds from 2026-11-24 (32-bit x86 builds of the new cores from 2026-11-23) ([buildbot.libretro.com](https://buildbot.libretro.com/nightly/android/)), unmodified and zipped. File names: `<abi>-lib<core>_libretro_android.so.zip`.
 
 Azahar isn't built by libretro: it was built here from Azahar's tag `2127.0` with its official libretro build settings (NDK 29, `-DENABLE_LIBRETRO=ON`, stripped).
 
