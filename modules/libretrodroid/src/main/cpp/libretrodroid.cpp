@@ -211,11 +211,14 @@ std::pair<int8_t*, size_t> LibretroDroid::serializeSRAM() {
 
 void LibretroDroid::onSurfaceChanged(unsigned int width, unsigned int height) {
     LOGD("Performing libretrodroid onSurfaceChanged");
-    video->updateScreenSize(width, height);
+    // Lemuroid-S: not after the core was unloaded (see step()).
+    if (video) video->updateScreenSize(width, height);
 }
 
 void LibretroDroid::onSurfaceCreated() {
     LOGD("Performing libretrodroid onSurfaceCreated");
+    // Lemuroid-S: not after the core was unloaded (see step()).
+    if (!core) return;
 
     struct retro_system_av_info system_av_info {};
     core->retro_get_system_av_info(&system_av_info);
@@ -907,7 +910,7 @@ float LibretroDroid::getDisplayAspectRatio() {
 }
 
 void LibretroDroid::refreshAspectRatio() {
-    video->updateAspectRatio(getAspectRatio());
+    if (video) video->updateAspectRatio(getAspectRatio());
 }
 
 void LibretroDroid::setRumbleEnabled(bool enabled) {

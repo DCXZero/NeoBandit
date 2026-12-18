@@ -122,7 +122,10 @@ class BiosManager(
     fun isKnownBios(storageFile: StorageFile): Boolean =
         findByCRC(storageFile) != null || findByName(storageFile) != null
 
-    private fun findByName(storageFile: StorageFile): Bios? = nameLookup[storageFile.name.lowercase()]
+    private fun findByName(storageFile: StorageFile): Bios? =
+        nameLookup[storageFile.name.lowercase()]?.takeIf { bios ->
+            bios.sizes == null || storageFile.size in bios.sizes
+        }
 
     private fun hasCrc(
         file: File,
@@ -162,6 +165,7 @@ class BiosManager(
                     "PS One 4.5 NTSC-U/C",
                     SystemID.PSX,
                     "171BDCEC",
+                    sizes = setOf(512L * 1024),
                 ),
                 Bios(
                     "scph7001.bin",
@@ -169,6 +173,7 @@ class BiosManager(
                     "PS Original 4.1 NTSC-U/C",
                     SystemID.PSX,
                     "502224B6",
+                    sizes = setOf(512L * 1024),
                 ),
                 Bios(
                     "scph5501.bin",
@@ -176,6 +181,7 @@ class BiosManager(
                     "PS Original 3.0 NTSC-U/C",
                     SystemID.PSX,
                     "8D8CB7E4",
+                    sizes = setOf(512L * 1024),
                 ),
                 Bios(
                     "scph1001.bin",
@@ -183,6 +189,7 @@ class BiosManager(
                     "PS Original 2.2 NTSC-U/C",
                     SystemID.PSX,
                     "37157331",
+                    sizes = setOf(512L * 1024),
                 ),
                 Bios(
                     "lynxboot.img",
@@ -190,6 +197,7 @@ class BiosManager(
                     "Lynx Boot Image",
                     SystemID.LYNX,
                     "0D973C9D",
+                    sizes = setOf(512L),
                 ),
                 Bios(
                     "bios_CD_E.bin",
@@ -197,6 +205,7 @@ class BiosManager(
                     "Sega CD E",
                     SystemID.SEGACD,
                     "529AC15A",
+                    sizes = setOf(128L * 1024),
                 ),
                 Bios(
                     "bios_CD_J.bin",
@@ -204,6 +213,7 @@ class BiosManager(
                     "Sega CD J",
                     SystemID.SEGACD,
                     "9D2DA8F2",
+                    sizes = setOf(128L * 1024),
                 ),
                 Bios(
                     "bios_CD_U.bin",
@@ -211,6 +221,7 @@ class BiosManager(
                     "Sega CD U",
                     SystemID.SEGACD,
                     "C6D10268",
+                    sizes = setOf(128L * 1024),
                 ),
                 Bios(
                     "bios7.bin",
@@ -219,6 +230,7 @@ class BiosManager(
                     SystemID.NDS,
                     "1280F0D5",
                     aliases = listOf("nds7.bin", "biosnds7.rom", "nds_bios_arm7.bin", "drastic_bios_arm7.bin"),
+                    sizes = setOf(16L * 1024),
                 ),
                 Bios(
                     "bios9.bin",
@@ -227,6 +239,7 @@ class BiosManager(
                     SystemID.NDS,
                     "2AB23573",
                     aliases = listOf("nds9.bin", "biosnds9.rom", "nds_bios_arm9.bin", "drastic_bios_arm9.bin"),
+                    sizes = setOf(4L * 1024),
                 ),
                 Bios(
                     "firmware.bin",
@@ -236,6 +249,7 @@ class BiosManager(
                     "945F9DC9",
                     "nds_firmware.bin",
                     aliases = listOf("firmware.bin", "nds_firmware.rom", "firmware.nds"),
+                    sizes = setOf(128L * 1024, 256L * 1024, 512L * 1024),
                 ),
                 // Arcade BIOS sets: FBNeo also looks in system/fbneo/, which works however the game
                 // itself is loaded. Matched by name (zip checksums depend on how the set was packed).
@@ -262,6 +276,7 @@ class BiosManager(
                     SystemID.ATARI5200,
                     "4248D3E3",
                     "5200.rom",
+                    sizes = setOf(2L * 1024),
                 ),
                 Bios(
                     "colecovision.rom",
@@ -270,6 +285,7 @@ class BiosManager(
                     SystemID.COLECOVISION,
                     "3AA93EF3",
                     "colecovision.rom",
+                    sizes = setOf(8L * 1024),
                 ),
                 Bios(
                     "exec.bin",
@@ -278,6 +294,7 @@ class BiosManager(
                     SystemID.INTELLIVISION,
                     "CBCE86F7",
                     "exec.bin",
+                    sizes = setOf(8L * 1024),
                 ),
                 Bios(
                     "grom.bin",
@@ -286,6 +303,7 @@ class BiosManager(
                     SystemID.INTELLIVISION,
                     "683A4158",
                     "grom.bin",
+                    sizes = setOf(2L * 1024),
                 ),
                 Bios(
                     "bios.min",
@@ -294,6 +312,7 @@ class BiosManager(
                     SystemID.POKEMINI,
                     "AED3C14D",
                     "bios.min",
+                    sizes = setOf(4L * 1024),
                 ),
                 Bios(
                     "dc/dc_boot.bin",
@@ -302,6 +321,7 @@ class BiosManager(
                     SystemID.DREAMCAST,
                     "89F2B1A1",
                     "dc_boot.bin",
+                    sizes = setOf(2L * 1024 * 1024),
                 ),
                 Bios(
                     "neocd/000-lo.lo",

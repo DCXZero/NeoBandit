@@ -52,12 +52,15 @@ class CoreSavesMirror(
         val folderRoot = externalSavesStorage.mainFolder.folder(MainFolder.SAVES, FOLDER) ?: return
         val owned = OWNED_ROOTS[coreID]
 
+        // Paired ignoring case: phone storage ignores it, so "psp/" in the folder is the app's "PSP/".
         val local =
             localFiles(localRoot)
                 .filterKeys { inScope(it, owned) }
+                .mapKeys { it.key.lowercase() }
         val remote =
             folderFiles(folderRoot, owned)
                 .filter { (path, file) -> inScope(path, owned) && isMirrored(path, file.child.size) }
+                .mapKeys { it.key.lowercase() }
 
         val editor = records.edit()
         for (path in local.keys + remote.keys) {
@@ -97,13 +100,14 @@ class CoreSavesMirror(
                 when {
                     copyToFolder -> {
                         if (localStamp!!.size > MAX_FILE_BYTES) return@runCatching
-                        val written = writeToFolder(folderRoot, path, localFile!!.readBytes())
+                        val realPath = localFile!!.relativeTo(localRoot).invariantSeparatorsPath
+                        val written = writeToFolder(folderRoot, realPath, localFile.readBytes())
                         editor.putString(path, Record(localStamp, written).encode())
                     }
 
                     copyToLocal -> {
                         val data = remoteFile!!.folder.read(remoteFile.child) ?: return@runCatching
-                        val target = File(localRoot, path)
+                        val target = File(localRoot, remoteFile.path)
                         writeLocal(target, data)
                         editor.putString(
                             path,
@@ -165,8 +169,9 @@ class CoreSavesMirror(
             val from = children[backup(index)] ?: continue
             val to = backup(index + 1)
             folder.children()[to]?.let { folder.deleteFile(it.uri) }
-            if (!folder.rename(from, to) || folder.children().containsKey(backup(index))) {
-                // Storage that can't rename copied it: the old name goes.
+            // Storage that can't rename copies instead: the old name then goes. If it couldn't do
+            // either, the backup stays where it is (and is replaced below).
+            if (folder.rename(from, to) && folder.children().containsKey(backup(index))) {
                 folder.children()[backup(index)]?.let { folder.deleteFile(it.uri) }
             }
         }
@@ -198,6 +203,7 @@ class CoreSavesMirror(
             .filter { (path, file) -> isMirrored(path, file.length()) }
 
     private class RemoteFile(
+        val path: String,
         val folder: DocumentFolder,
         val child: DocumentFolder.Child,
     )
@@ -218,7 +224,7 @@ class CoreSavesMirror(
                     if (!inScope("$path/", owned) || !isMirroredFolder(path)) continue
                     walk(DocumentFolder(appContext.contentResolver, child.uri), "$path/")
                 } else {
-                    result[path] = RemoteFile(folder, child)
+                    result[path] = RemoteFile(path, folder, child)
                 }
             }
         }
