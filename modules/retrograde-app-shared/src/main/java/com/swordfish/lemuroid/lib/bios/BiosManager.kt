@@ -18,7 +18,10 @@ class BiosManager(
     private val directoriesManager: DirectoriesManager,
 ) {
     private val crcLookup = SUPPORTED_BIOS.associateByNotNull { it.externalCRC32 }
-    private val nameLookup = SUPPORTED_BIOS.associateByNotNull { it.externalName }
+
+    // Lemuroid-S: BIOS filenames are standard, so every BIOS is also found by name (case-insensitive),
+    // not only the arcade sets known by name alone. None of these names is a game in the database.
+    private val nameLookup = SUPPORTED_BIOS.associateBy { it.displayName().substringAfterLast('/').lowercase() }
 
     fun getMissingBiosFiles(
         coreConfig: SystemCoreConfig,
@@ -79,12 +82,15 @@ class BiosManager(
         inputStream: InputStream,
         timestampMs: Long,
     ): Boolean {
-        val bios = findByCRC(storageFile) ?: findByName(storageFile) ?: return false
+        val byCrc = findByCRC(storageFile)
+        val bios = byCrc ?: findByName(storageFile) ?: return false
 
         Timber.i("Importing bios file: $bios")
 
         val biosFile = File(directoriesManager.getSystemDirectory(), bios.libretroFileName)
-        if (biosFile.exists() && biosFile.setLastModified(normalizeTimestamp(timestampMs))) {
+        // A copy taken by name alone gives way to a file whose checksum matches.
+        val replaceUnverified = byCrc != null && biosFile.exists() && !hasCrc(biosFile, byCrc.externalCRC32)
+        if (!replaceUnverified && biosFile.exists() && biosFile.setLastModified(normalizeTimestamp(timestampMs))) {
             Timber.d("Bios file already present. Updated last modification date.")
         } else {
             Timber.d("Bios file not available. Copying new file.")
@@ -104,10 +110,36 @@ class BiosManager(
 
     private fun findByCRC(storageFile: StorageFile): Bios? = crcLookup[storageFile.crc]
 
-    /** Lemuroid-S: whether [storageFile] is a BIOS Lemuroid-S knows, by CRC. */
-    fun isKnownBios(storageFile: StorageFile): Boolean = findByCRC(storageFile) != null
+    /**
+     * Lemuroid-S: whether [storageFile] is a BIOS Lemuroid-S knows, by CRC or by its standard name.
+     * Such a file in the ROMs folder is imported as a BIOS and not listed as a game.
+     */
+    fun isKnownBios(storageFile: StorageFile): Boolean =
+        findByCRC(storageFile) != null || findByName(storageFile) != null
 
-    private fun findByName(storageFile: StorageFile): Bios? = nameLookup[storageFile.name]
+    private fun findByName(storageFile: StorageFile): Bios? = nameLookup[storageFile.name.lowercase()]
+
+    private fun hasCrc(
+        file: File,
+        crc: String?,
+    ): Boolean {
+        if (crc == null) return true
+        val checksum = java.util.zip.CRC32()
+        runCatching {
+            file.inputStream().use { input ->
+                val buffer = ByteArray(64 * 1024)
+                while (true) {
+                    val read = input.read(buffer)
+                    if (read < 0) break
+                    checksum.update(buffer, 0, read)
+                }
+            }
+        }.onFailure { return false }
+        return checksum.value
+            .toString(16)
+            .padStart(8, '0')
+            .equals(crc, ignoreCase = true)
+    }
 
     private fun normalizeTimestamp(timestamp: Long) = (timestamp / 1000) * 1000
 
