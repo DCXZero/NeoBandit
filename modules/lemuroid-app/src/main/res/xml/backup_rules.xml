@@ -5,6 +5,14 @@
 <full-backup-content>
     <include domain="sharedpref" path="." />
     <include domain="database" path="." />
+    <!-- Game info shipped with the app (14 MB): copied again from the app when missing. -->
+    <exclude domain="database" path="libretro-db" />
+    <exclude domain="database" path="libretro-db-shm" />
+    <exclude domain="database" path="libretro-db-wal" />
+    <!-- Most settings: kept by the Harmony library in files/harmony_prefs (multi-process safe). -->
+    <include domain="file" path="harmony_prefs/" />
     <!-- Counts game starts on this device only. -->
     <exclude domain="sharedpref" path="autosave_start_guard.xml" />
+    <!-- What Drive sync last agreed on with this device's files: wrong on another device. -->
+    <exclude domain="file" path="harmony_prefs/save_sync_state/" />
 </full-backup-content>
