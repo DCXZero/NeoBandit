@@ -17,6 +17,31 @@ class GameSearchDao(
             super.onCreate(db)
             createSearchTable(db)
         }
+
+        /**
+         * Lemuroid-S: a schema change without a migration rebuilds the database. Room drops only its own
+         * tables (the triggers go with "games"), so the old search index is dropped here and rebuilt
+         * when the database opens: [onCreate] isn't called then, and search would stop working.
+         */
+        override fun onDestructiveMigration(db: SupportSQLiteDatabase) {
+            super.onDestructiveMigration(db)
+            db.execSQL("DROP TABLE IF EXISTS fts_games")
+        }
+
+        override fun onOpen(db: SupportSQLiteDatabase) {
+            super.onOpen(db)
+            val exists =
+                db.query("SELECT 1 FROM sqlite_master WHERE name = 'fts_games'").use { it.moveToFirst() }
+            if (exists) return
+            // In one transaction: an index left without its triggers would never be repaired.
+            db.beginTransaction()
+            try {
+                createSearchTable(db)
+                db.setTransactionSuccessful()
+            } finally {
+                db.endTransaction()
+            }
+        }
     }
 
     companion object {
