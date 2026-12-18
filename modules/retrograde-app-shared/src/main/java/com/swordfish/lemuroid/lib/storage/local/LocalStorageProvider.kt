@@ -51,16 +51,8 @@ class LocalStorageProvider(
     override val enabledByDefault = true
 
     override fun listBaseStorageFiles(): Flow<List<BaseStorageFile>> {
-        val root = getExternalFolder() ?: directoriesManager.getInternalRomsDirectory().also { removeIfEmpty(it) }
+        val root = getExternalFolder() ?: directoriesManager.getInternalRomsDirectory()
         return walkDirectory(root)
-    }
-
-    /**
-     * Lemuroid-S: earlier versions created an empty Android/data/.../roms folder on every phone; it's
-     * removed when it holds nothing at all (a TV's, with its console folders, is kept).
-     */
-    private fun removeIfEmpty(directory: File) {
-        runCatching { if (directory.isDirectory && directory.list().isNullOrEmpty()) directory.delete() }
     }
 
     override fun getStorageFile(baseStorageFile: BaseStorageFile): StorageFile? =

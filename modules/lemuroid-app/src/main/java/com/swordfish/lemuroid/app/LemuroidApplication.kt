@@ -55,7 +55,6 @@ class LemuroidApplication :
             com.swordfish.lemuroid.app.shared.game.GameLaunchHosts
                 .register(this)
             removeHiddenSystemsGames()
-            GlobalScope.safeLaunch(Dispatchers.IO) { SettingsManager.migrateRemovedFilters(this@LemuroidApplication) }
         }
         // Lemuroid-S: the main process runs the file manager entry and clears its own folder cache.
         if (!isMainProcess()) LemuroidDocumentsProvider.watchFolderChanges(this)

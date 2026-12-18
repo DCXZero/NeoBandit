@@ -197,13 +197,12 @@ class StatesManager(
     }
 
     /**
-     * Lemuroid-S: 5 backups of states up to 1 MB (most systems), 2 up to 5 MB, 1 up to 20 MB and
-     * none of larger ones (PSP, 3DS...). Backups made while a state was smaller are left as they are.
+     * Lemuroid-S: 2 backups of states up to 5 MB (most systems), 1 up to 20 MB and none of larger
+     * ones (PSP, 3DS...). Backups made while a state was smaller are left as they are.
      */
     private fun backupsToKeep(stateFileSize: Long): Int =
         when {
-            stateFileSize <= SMALL_STATE_BYTES -> MAX_AUTOSAVE_BACKUPS
-            stateFileSize <= MEDIUM_STATE_BYTES -> MEDIUM_STATE_BACKUPS
+            stateFileSize <= MEDIUM_STATE_BYTES -> MAX_AUTOSAVE_BACKUPS
             stateFileSize <= LARGE_STATE_BYTES -> 1
             else -> 0
         }
@@ -491,7 +490,7 @@ class StatesManager(
 
     private fun getAutoSaveFileName(game: Game) = "${romName(game)}.state.auto"
 
-    /** Lemuroid-S: "Game.state.auto.bak1" (newest) to ".bak5" (import backups are ".backup1"...). */
+    /** Lemuroid-S: "Game.state.auto.bak1" (newest) and ".bak2" (import backups are ".backup1"...). */
     private fun backupName(
         fileName: String,
         index: Int,
@@ -507,10 +506,8 @@ class StatesManager(
         const val MAX_STATES = 8
 
         /** Lemuroid-S: automatic backups of the autosave, newest first ("<name>.bak1"...). */
-        const val MAX_AUTOSAVE_BACKUPS = 5
+        const val MAX_AUTOSAVE_BACKUPS = 2
         const val AUTO_BACKUP_SUFFIX = ".bak"
-        private const val MEDIUM_STATE_BACKUPS = 2
-        private const val SMALL_STATE_BYTES = 1L * 1024 * 1024
         private const val MEDIUM_STATE_BYTES = 5L * 1024 * 1024
         private const val LARGE_STATE_BYTES = 20L * 1024 * 1024
         private const val FILE_ACCESS_RETRIES = 3

@@ -103,7 +103,7 @@ class SaveSyncManagerImpl(
         // can only write to real folders.
         // Only save data, as in the Lemuroid-S folder's copy: not Lemuroid's own fallback saves
         // (*.srm, they move to the Lemuroid-S folder), installed 3DS titles, PSP system files or files
-        // over 50 MB (ones synced by earlier versions stay on Drive but aren't downloaded).
+        // over 50 MB.
         val coreSavesRoot = directoriesManager.getSavesDirectory()
         syncLocalAndRemoteFolder(
             drive,
@@ -169,13 +169,7 @@ class SaveSyncManagerImpl(
         val remoteFilesMap = buildRemoteFileMap(remoteFiles)
         val localFilesMap = localTree.files()
 
-        // Lemuroid-S: backups stay on the device (they change at every game session); ones synced by
-        // earlier versions are removed from Drive.
-        remoteFilesMap
-            .filterKeys { isLocalBackup(it) }
-            .values
-            .forEach { file -> runCatching { drive.files().delete(file.id).execute() } }
-
+        // Lemuroid-S: backups stay on the device (they change at every game session).
         getFilteredKeys(remoteFilesMap.keys + localFilesMap.keys, prefixes)
             .filter {
                 !isLocalBackup(it) && include(it)

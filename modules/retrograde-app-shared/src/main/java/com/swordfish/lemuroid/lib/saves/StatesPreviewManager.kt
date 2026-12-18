@@ -71,25 +71,6 @@ class StatesPreviewManager(
         )
     }
 
-    /**
-     * Lemuroid-S: shrinks previews saved by earlier versions (bigger, quality 90) the same way. Files
-     * already small are skipped by size, so after the first run this only lists the folder.
-     */
-    fun shrinkOldPreviews() {
-        val root = directoriesManager.getStatesPreviewDirectory()
-        root
-            .walkTopDown()
-            .filter {
-                it.isFile && it.length() > OLD_PREVIEW_MIN_BYTES && it.extension == "jpg"
-            }.forEach {
-                runCatching {
-                    val bitmap = BitmapFactory.decodeFile(it.absolutePath) ?: return@runCatching
-                    writePreview(it, bitmap)
-                    bitmap.recycle()
-                }
-            }
-    }
-
     private fun getPreviewFile(
         fileName: String,
         coreName: String,
@@ -145,7 +126,6 @@ class StatesPreviewManager(
         private const val JPEG_QUALITY = 70
 
         /** Above this, a preview is from an earlier version (new ones are well below). */
-        private const val OLD_PREVIEW_MIN_BYTES = 16 * 1024
 
         /** "<game file name>.slot<N>.jpg" (N = 0 for Autosave). */
         private val PREVIEW_NAME = Regex("""^(.+)\.slot(\d+)\.jpg$""")

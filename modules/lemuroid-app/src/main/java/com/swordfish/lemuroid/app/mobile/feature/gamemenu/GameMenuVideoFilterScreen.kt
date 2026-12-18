@@ -64,7 +64,6 @@ fun GameMenuVideoFilterScreen(
     fun global() =
         preferences
             .getString(globalKey, SettingsManager.DEFAULT_SHADER_FILTER)
-            ?.let(SettingsManager::migratedFilter)
             ?.takeIf { it in values }
             ?: SettingsManager.DEFAULT_SHADER_FILTER
 
@@ -72,7 +71,6 @@ fun GameMenuVideoFilterScreen(
     fun own() =
         preferences
             .getString(systemKey, SettingsManager.SYSTEM_DEFAULT)
-            ?.let(SettingsManager::migratedFilter)
             ?.takeIf { it in values }
             ?: SettingsManager.SYSTEM_DEFAULT
 
@@ -243,5 +241,5 @@ fun videoFilterSignature(
             context.getString(R.string.pref_key_hd_mode_quality),
             SettingsManager.DEFAULT_HD_MODE_QUALITY,
         )
-    return "${filter?.let(SettingsManager::migratedFilter)}|$quality"
+    return "$filter|$quality"
 }

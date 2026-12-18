@@ -4,7 +4,6 @@ import androidx.paging.PagingSource
 import androidx.room.Dao
 import androidx.room.RawQuery
 import androidx.room.RoomDatabase
-import androidx.room.migration.Migration
 import androidx.sqlite.db.SimpleSQLiteQuery
 import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.sqlite.db.SupportSQLiteQuery
@@ -16,12 +15,13 @@ class GameSearchDao(
     object CALLBACK : RoomDatabase.Callback() {
         override fun onCreate(db: SupportSQLiteDatabase) {
             super.onCreate(db)
-            MIGRATION.migrate(db)
+            createSearchTable(db)
         }
     }
 
-    object MIGRATION : Migration(7, 8) {
-        override fun migrate(database: SupportSQLiteDatabase) {
+    companion object {
+        /** The search index over game titles (custom names first), kept up to date by triggers. */
+        private fun createSearchTable(database: SupportSQLiteDatabase) {
             database.execSQL(
                 """
                 CREATE VIRTUAL TABLE fts_games USING FTS4(
@@ -62,54 +62,6 @@ class GameSearchDao(
                 """
                 INSERT INTO fts_games(docid, title) SELECT id, COALESCE(customName, title) FROM games;
                 """,
-            )
-        }
-    }
-
-    companion object {
-        internal fun migrateFtsForVersion10(database: SupportSQLiteDatabase) {
-            database.execSQL("DROP TRIGGER IF EXISTS games_bu")
-            database.execSQL("DROP TRIGGER IF EXISTS games_bd")
-            database.execSQL("DROP TRIGGER IF EXISTS games_au")
-            database.execSQL("DROP TRIGGER IF EXISTS games_ai")
-
-            database.execSQL(
-                """
-                CREATE TRIGGER games_bu BEFORE UPDATE ON games BEGIN
-                  DELETE FROM fts_games WHERE docid = old.id;
-                END;
-                """.trimIndent(),
-            )
-            database.execSQL(
-                """
-                CREATE TRIGGER games_bd BEFORE DELETE ON games BEGIN
-                  DELETE FROM fts_games WHERE docid = old.id;
-                END;
-                """.trimIndent(),
-            )
-            database.execSQL(
-                """
-                CREATE TRIGGER games_au AFTER UPDATE ON games BEGIN
-                  INSERT INTO fts_games(docid, title)
-                  VALUES(new.id, COALESCE(new.customName, new.title));
-                END;
-                """.trimIndent(),
-            )
-            database.execSQL(
-                """
-                CREATE TRIGGER games_ai AFTER INSERT ON games BEGIN
-                  INSERT INTO fts_games(docid, title)
-                  VALUES(new.id, COALESCE(new.customName, new.title));
-                END;
-                """.trimIndent(),
-            )
-
-            database.execSQL("DELETE FROM fts_games")
-            database.execSQL(
-                """
-                INSERT INTO fts_games(docid, title)
-                SELECT id, COALESCE(customName, title) FROM games
-                """.trimIndent(),
             )
         }
     }

@@ -138,7 +138,7 @@ class CoreSavesMirror(
 
     /**
      * Keeps the folder's copy of [name] as "<name>.bak1" before [data] replaces it, older backups
-     * moving down a place, like battery saves: 5 for files up to 1 MB, 2 up to 5 MB, 1 up to 20 MB,
+     * moving down a place, like battery saves and autosaves: 2 for files up to 5 MB, 1 up to 20 MB,
      * none above. Backups stay in the Lemuroid-S folder only (never copied back or synced).
      */
     private fun keepBackups(
@@ -150,7 +150,6 @@ class CoreSavesMirror(
         val current = children[name]?.takeIf { it.size > 0 } ?: return
         val keep =
             when {
-                current.size <= 1024L * 1024 -> 5
                 current.size <= 5L * 1024 * 1024 -> 2
                 current.size <= 20L * 1024 * 1024 -> 1
                 else -> 0

@@ -5,7 +5,6 @@ import com.swordfish.lemuroid.common.kotlin.runCatchingWithRetry
 import com.swordfish.lemuroid.common.kotlin.writeBytesAtomic
 import com.swordfish.lemuroid.lib.library.SystemCoreConfig
 import com.swordfish.lemuroid.lib.library.db.entity.Game
-import com.swordfish.lemuroid.lib.saves.migrators.getSavesMigrator
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import com.swordfish.lemuroid.lib.storage.LowStorage
 import com.swordfish.lemuroid.lib.storage.NoStorageException
@@ -30,13 +29,7 @@ class SavesManager(
         withContext(Dispatchers.IO) {
             val result =
                 runCatchingWithRetry(FILE_ACCESS_RETRIES) {
-                    val save = findSave(game, readData = true)
-                    if (save != null && save.data.isNotEmpty()) {
-                        save.data
-                    } else {
-                        val savesMigrator = systemCoreConfig.getSavesMigrator()
-                        savesMigrator?.loadPreviousSaveForGame(game, directoriesManager)
-                    }
+                    findSave(game, readData = true)?.data?.takeIf { it.isNotEmpty() }
                 }
             // Lemuroid-S: a save that couldn't be read must stop the game from loading: starting with
             // no save would later overwrite the real one.
@@ -45,7 +38,7 @@ class SavesManager(
 
     /**
      * Writes [game]'s battery save. Lemuroid-S: an unchanged save isn't written again, and the current
-     * save is kept as a backup ("<name>.srm.bak1", up to five) when [keepBackup] is true (a game session's first write)
+     * save is kept as a backup ("<name>.srm.bak1", up to two) when [keepBackup] is true (a game session's first write)
      * or when a blank save would replace one with progress in it.
      */
     suspend fun setSaveRAM(
@@ -126,7 +119,7 @@ class SavesManager(
         newest.writeBytesAtomic(data)
     }
 
-    /** "Game.srm.bak1" (newest) to ".bak5"; import backups are ".backup1"... */
+    /** "Game.srm.bak1" (newest) and ".bak2"; import backups are ".backup1"... */
     private fun backupName(
         fileName: String,
         index: Int,
@@ -228,7 +221,7 @@ class SavesManager(
 
     companion object {
         private const val FILE_ACCESS_RETRIES = 3
-        private const val MAX_BACKUPS = 5
+        private const val MAX_BACKUPS = 2
         const val SYNC_TOLERANCE_MS = 10_000L
     }
 }

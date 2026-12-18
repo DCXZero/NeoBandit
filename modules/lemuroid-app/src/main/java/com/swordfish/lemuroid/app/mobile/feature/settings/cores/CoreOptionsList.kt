@@ -226,7 +226,7 @@ private object ResolutionFilter {
                         SettingsManager.SYSTEM_DEFAULT,
                     )
                 val filter = if (own == SettingsManager.SYSTEM_DEFAULT || own == null) general else own
-                system to SettingsManager.migratedFilter(filter)
+                system to filter
             }.filter { (_, filter) -> filter !in ANY_RESOLUTION }
     }
 
