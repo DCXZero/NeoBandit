@@ -168,7 +168,7 @@
             android:authorities="${applicationId}.placeholders"
             android:exported="true" />
 
-        <!-- Lemuroid-S: "Lemuroid-S" entry in the system file manager (Lemuroid-S folder + App saves). -->
+        <!-- Lemuroid-S: "Lemuroid-S Saves" entry in the system file manager (the Lemuroid-S folder's saves and states). -->
         <provider
             android:name=".app.shared.storage.LemuroidDocumentsProvider"
             android:authorities="${applicationId}.documents"

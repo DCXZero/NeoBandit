@@ -45,6 +45,10 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
 
     override fun queryRoots(projection: Array<out String>?): Cursor {
         val result = MatrixCursor(projection ?: ROOT_PROJECTION)
+        // Lemuroid-S: no entry until the Lemuroid-S folder is chosen (it would be empty). Choosing it
+        // refreshes the sidebar (MainFolder.setFromPickedTree).
+        result.setNotificationUri(resolver, changesUri)
+        if (!MainFolder(appContext).isSet()) return result
         result.newRow().apply {
             add(Root.COLUMN_ROOT_ID, ROOT_ID)
             add(Root.COLUMN_DOCUMENT_ID, ROOT_DOCUMENT)
@@ -143,12 +147,10 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
         documentId: String,
         mode: String,
         signal: CancellationSignal?,
-    ): ParcelFileDescriptor {
-        if (!documentId.startsWith(TREE)) throw FileNotFoundException(documentId)
-        return tree {
+    ): ParcelFileDescriptor =
+        tree {
             resolver.openFileDescriptor(treeUri(documentId), mode, signal) ?: throw FileNotFoundException(documentId)
         }
-    }
 
     override fun createDocument(
         parentDocumentId: String,
@@ -169,53 +171,37 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
     }
 
     override fun deleteDocument(documentId: String) {
-        when {
-            isVirtualOrBase(documentId) -> {
-                throw UnsupportedOperationException()
-            }
-
-            else -> {
-                tree {
-                    if (!DocumentsContract.deleteDocument(resolver, treeUri(documentId))) {
-                        throw FileNotFoundException(documentId)
-                    }
-                }
-                folderChanged()
+        if (isKept(documentId)) throw UnsupportedOperationException()
+        tree {
+            if (!DocumentsContract.deleteDocument(resolver, treeUri(documentId))) {
+                throw FileNotFoundException(documentId)
             }
         }
+        folderChanged()
     }
 
     override fun renameDocument(
         documentId: String,
         displayName: String,
     ): String? {
+        if (isKept(documentId)) throw UnsupportedOperationException()
         val newId =
-            when {
-                isVirtualOrBase(documentId) -> {
-                    throw UnsupportedOperationException()
-                }
+            tree {
+                val uri = treeUri(documentId)
+                val oldName = MainFolder.displayName(appContext, uri)
+                val renamed = DocumentsContract.renameDocument(resolver, uri, displayName)
+                val newName = if (renamed == null) MainFolder.displayName(appContext, uri) else null
+                when {
+                    renamed != null -> treeId(renamed)
 
-                else -> {
-                    val renamedId =
-                        tree {
-                            val uri = treeUri(documentId)
-                            val oldName = MainFolder.displayName(appContext, uri)
-                            val renamed = DocumentsContract.renameDocument(resolver, uri, displayName)
-                            val newName = if (renamed == null) MainFolder.displayName(appContext, uri) else null
-                            when {
-                                renamed != null -> treeId(renamed)
+                    // Null is also "renamed, same id" (and a failure on Android 9 and older); the
+                    // storage may have adjusted the name (e.g. ':' on SD cards), so any change counts.
+                    newName != null && newName != oldName -> documentId
 
-                                // Null is also "renamed, same id" (and a failure on Android 9 and older); the
-                                // storage may have adjusted the name (e.g. ':' on SD cards), so any change counts.
-                                newName != null && newName != oldName -> documentId
-
-                                else -> throw FileNotFoundException(displayName)
-                            }
-                        }
-                    folderChanged()
-                    renamedId
+                    else -> throw FileNotFoundException(displayName)
                 }
             }
+        folderChanged()
         return newId.takeIf { it != documentId }
     }
 
@@ -254,8 +240,7 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
             }.map { DocumentsContract.getDocumentId(it) }
 
     /** The entry's top folder and the Lemuroid-S folder's saves/states folders: kept as they are. */
-    private fun isVirtualOrBase(documentId: String): Boolean =
-        documentId == ROOT_DOCUMENT || isMainFolderChild(documentId)
+    private fun isKept(documentId: String): Boolean = documentId == ROOT_DOCUMENT || isMainFolderChild(documentId)
 
     private fun isMainFolderChild(documentId: String): Boolean {
         if (!documentId.startsWith(TREE)) return false

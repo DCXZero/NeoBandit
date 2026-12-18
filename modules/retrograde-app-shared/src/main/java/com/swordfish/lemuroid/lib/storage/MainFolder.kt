@@ -94,6 +94,14 @@ class MainFolder(
             .putString(appContext.getString(R.string.pref_key_main_folder_tree), treeUri.toString())
             .apply()
         ensureNoMedia()
+        // Lemuroid-S: the file manager's "Lemuroid-S Saves" entry appears once the folder is chosen.
+        runCatching {
+            appContext.contentResolver.notifyChange(
+                DocumentsContract.buildRootsUri("${appContext.packageName}.documents"),
+                null,
+                false,
+            )
+        }
         return true
     }
 
