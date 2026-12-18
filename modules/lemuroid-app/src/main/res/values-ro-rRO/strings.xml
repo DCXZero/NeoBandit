@@ -474,8 +474,6 @@
     </plurals>
     <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">Salvări Lemuroid-S</string>
-    <string name="documents_main_folder">Dosar Lemuroid-S</string>
-    <string name="documents_app_data">Date aplicație</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Detaliat</string>
     <string name="framerate_detailed_note">Unele dispozitive nu permit citirea tuturor valorilor.</string>

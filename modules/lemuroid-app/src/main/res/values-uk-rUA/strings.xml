@@ -486,8 +486,6 @@
     </plurals>
     <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">Збереження Lemuroid-S</string>
-    <string name="documents_main_folder">Папка Lemuroid-S</string>
-    <string name="documents_app_data">Дані застосунку</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Детально</string>
     <string name="framerate_detailed_note">Деякі пристрої не дозволяють прочитати всі значення.</string>

@@ -485,8 +485,6 @@
     </plurals>
     <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">Lemuroid-S lagrede spill</string>
-    <string name="documents_main_folder">Lemuroid-S-mappe</string>
-    <string name="documents_app_data">Appdata</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Detaljert</string>
     <string name="framerate_detailed_note">Noen enheter tillater ikke at alle verdier leses.</string>

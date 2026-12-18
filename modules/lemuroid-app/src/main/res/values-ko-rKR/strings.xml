@@ -484,8 +484,6 @@
     </plurals>
     <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">Lemuroid-S 저장 데이터</string>
-    <string name="documents_main_folder">Lemuroid-S 폴더</string>
-    <string name="documents_app_data">앱 데이터</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">자세히</string>
     <string name="framerate_detailed_note">일부 기기에서는 모든 값을 읽을 수 없습니다.</string>

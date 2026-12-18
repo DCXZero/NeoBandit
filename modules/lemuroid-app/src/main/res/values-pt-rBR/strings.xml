@@ -486,8 +486,6 @@
     </plurals>
     <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">Saves do Lemuroid-S</string>
-    <string name="documents_main_folder">Pasta Lemuroid-S</string>
-    <string name="documents_app_data">Dados do app</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Detalhado</string>
     <string name="framerate_detailed_note">Alguns dispositivos não permitem ler todos os valores.</string>

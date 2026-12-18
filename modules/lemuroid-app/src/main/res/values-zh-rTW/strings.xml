@@ -481,8 +481,6 @@
     </plurals>
     <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">Lemuroid-S 存檔</string>
-    <string name="documents_main_folder">Lemuroid-S 資料夾</string>
-    <string name="documents_app_data">應用程式資料</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">詳細</string>
     <string name="framerate_detailed_note">部分裝置不允許讀取所有數值。</string>

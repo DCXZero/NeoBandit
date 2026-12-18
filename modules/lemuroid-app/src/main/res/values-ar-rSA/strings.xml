@@ -488,8 +488,6 @@
     </plurals>
     <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">حفظ Lemuroid-S</string>
-    <string name="documents_main_folder">مجلد Lemuroid-S</string>
-    <string name="documents_app_data">بيانات التطبيق</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">مفصّل</string>
     <string name="framerate_detailed_note">بعض الأجهزة لا تسمح بقراءة جميع القيم.</string>

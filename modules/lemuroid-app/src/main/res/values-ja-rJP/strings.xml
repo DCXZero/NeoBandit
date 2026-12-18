@@ -487,8 +487,6 @@
     </plurals>
     <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">Lemuroid-S セーブデータ</string>
-    <string name="documents_main_folder">Lemuroid-S フォルダ</string>
-    <string name="documents_app_data">アプリのデータ</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">詳細</string>
     <string name="framerate_detailed_note">一部のデバイスではすべての値を読み取れません。</string>

@@ -482,8 +482,6 @@
     </plurals>
     <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">Bản lưu Lemuroid-S</string>
-    <string name="documents_main_folder">Thư mục Lemuroid-S</string>
-    <string name="documents_app_data">Dữ liệu ứng dụng</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Chi tiết</string>
     <string name="framerate_detailed_note">Một số thiết bị không cho phép đọc mọi giá trị.</string>
