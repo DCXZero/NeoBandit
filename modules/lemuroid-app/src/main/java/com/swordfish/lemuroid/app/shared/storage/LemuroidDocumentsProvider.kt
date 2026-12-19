@@ -169,7 +169,9 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
                     tree { treeCursor(queryChildren(treeUri(parentDocumentId), columns), columns) }
                 }
             }
-        return if (folder == null) result else MergeCursor(arrayOf(folder, result))
+        // Ours first: a merged cursor reports the first one's columns, and the folder's listing kept
+        // open for its notifications also has the id and flags columns, which may not have been asked for.
+        return if (folder == null) result else MergeCursor(arrayOf(result, folder))
     }
 
     override fun openDocument(
