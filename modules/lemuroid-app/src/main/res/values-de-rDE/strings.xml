@@ -415,6 +415,9 @@
     <string name="cheats_find_online">Weitere Cheats auf GameHacking.org finden</string>
     <string name="cheats_imported">%1$d Cheats importiert</string>
     <string name="cheats_import_none">Keine neuen Cheats in dieser Datei</string>
+    <string name="cheats_import_invalid">Keine gültigen Cheat-Codes in dieser Datei gefunden</string>
+    <string name="cheats_imported_skipped">%1$d Cheats importiert. %2$d ungültige Codes übersprungen.</string>
+    <string name="cheats_add_code_invalid">Kein gültiger Cheat-Code</string>
     <string name="cheats_exported">Cheats exportiert</string>
     <string name="cheats_export_failed">Die Cheats konnten nicht exportiert werden</string>
     <string name="cheats_no_browser">Kein Browser zum Öffnen der Seite gefunden</string>

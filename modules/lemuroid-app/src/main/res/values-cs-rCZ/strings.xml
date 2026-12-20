@@ -414,6 +414,9 @@
     <string name="cheats_find_online">Najít další cheaty na GameHacking.org</string>
     <string name="cheats_imported">Importováno cheatů: %1$d</string>
     <string name="cheats_import_none">V tomto souboru nejsou žádné nové cheaty</string>
+    <string name="cheats_import_invalid">V tomto souboru nebyly nalezeny žádné platné cheaty</string>
+    <string name="cheats_imported_skipped">Importováno cheatů: %1$d. Přeskočeno %2$d neplatných kódů.</string>
+    <string name="cheats_add_code_invalid">Neplatný kód cheatu</string>
     <string name="cheats_exported">Cheaty exportovány</string>
     <string name="cheats_export_failed">Cheaty se nepodařilo exportovat</string>
     <string name="cheats_no_browser">Nebyl nalezen prohlížeč pro otevření stránky</string>

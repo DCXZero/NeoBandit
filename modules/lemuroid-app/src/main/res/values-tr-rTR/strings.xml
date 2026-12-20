@@ -416,6 +416,9 @@ $SYSTEMS.
     <string name="cheats_find_online">GameHacking.org\'da daha fazla hile bul</string>
     <string name="cheats_imported">%1$d hile içe aktarıldı</string>
     <string name="cheats_import_none">Bu dosyada yeni hile yok</string>
+    <string name="cheats_import_invalid">Bu dosyada geçerli hile kodu bulunamadı</string>
+    <string name="cheats_imported_skipped">%1$d hile içe aktarıldı. Geçerli kod olmayan %2$d hile atlandı.</string>
+    <string name="cheats_add_code_invalid">Geçerli bir hile kodu değil</string>
     <string name="cheats_exported">Hileler dışa aktarıldı</string>
     <string name="cheats_export_failed">Hileler dışa aktarılamadı</string>
     <string name="cheats_no_browser">Sayfayı açacak tarayıcı bulunamadı</string>

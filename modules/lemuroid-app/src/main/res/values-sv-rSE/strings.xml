@@ -415,6 +415,9 @@
     <string name="cheats_find_online">Hitta mer fusk på GameHacking.org</string>
     <string name="cheats_imported">%1$d fusk importerade</string>
     <string name="cheats_import_none">Inget nytt fusk i den här filen</string>
+    <string name="cheats_import_invalid">Inga giltiga fuskkoder hittades i den här filen</string>
+    <string name="cheats_imported_skipped">Importerade %1$d fusk. Hoppade över %2$d som inte är giltiga koder.</string>
+    <string name="cheats_add_code_invalid">Inte en giltig fuskkod</string>
     <string name="cheats_exported">Fusk exporterat</string>
     <string name="cheats_export_failed">Det gick inte att exportera fusket</string>
     <string name="cheats_no_browser">Ingen webbläsare hittades för att öppna sidan</string>

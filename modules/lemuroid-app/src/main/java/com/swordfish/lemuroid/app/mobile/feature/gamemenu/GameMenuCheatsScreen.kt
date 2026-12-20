@@ -99,6 +99,7 @@ import com.swordfish.lemuroid.app.shared.cheats.GameCrc
 import com.swordfish.lemuroid.app.shared.settings.launchPicker
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.db.entity.Game
+import com.swordfish.lemuroid.lib.nativelib.NativeCheats
 import com.swordfish.lemuroid.lib.storage.LowStorage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -204,36 +205,57 @@ fun GameMenuCheatsScreen(
             ?.let { stringResource(it) }
             ?: game.systemId
 
-    // Lemuroid-S: Import reads RetroArch (.cht) and mGBA (.cheats) files; Export writes a .cht file.
+    // Lemuroid-S: Import reads RetroArch (.cht), mGBA (.cheats) and GameHacking.org (.xml) files, keeping
+    // only valid codes; Export writes a .cht file.
     val importLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             if (uri == null) return@rememberLauncherForActivityResult
             scope.launch {
                 withCheats { current ->
-                    val result =
+                    val outcome =
                         withContext(Dispatchers.IO) {
                             runCatching {
-                                val text =
-                                    context.contentResolver
-                                        .openInputStream(
-                                            uri,
-                                        )?.use { it.readBytes().toString(Charsets.UTF_8) }
-                                        .orEmpty()
-                                val imported = CheatFileImport.parse(text)
-                                if (imported.isEmpty()) null else store.importCheats(game, imported, current)
+                                // Reading stops once past the limit (readNBytes needs Android 13).
+                                val bytes =
+                                    context.contentResolver.openInputStream(uri)?.use { input ->
+                                        val buffer = java.io.ByteArrayOutputStream()
+                                        val chunk = ByteArray(64 * 1024)
+                                        while (buffer.size() <= CheatFileImport.MAX_FILE_BYTES) {
+                                            val read = input.read(chunk)
+                                            if (read < 0) break
+                                            buffer.write(chunk, 0, read)
+                                        }
+                                        buffer.toByteArray()
+                                    } ?: ByteArray(0)
+                                if (bytes.size > CheatFileImport.MAX_FILE_BYTES) {
+                                    null
+                                } else {
+                                    val parsed = CheatFileImport.parse(bytes.toString(Charsets.UTF_8))
+                                    if (parsed.cheats.isEmpty()) {
+                                        null
+                                    } else {
+                                        store.importCheats(game, parsed.cheats, current) to parsed.skipped
+                                    }
+                                }
                             }.getOrNull()
                         }
-                    if (result == null) {
-                        Toast.makeText(context, R.string.cheats_import_none, Toast.LENGTH_LONG).show()
-                    } else {
-                        update(result.first)
-                        Toast
-                            .makeText(
-                                context,
-                                resources.getString(R.string.cheats_imported, result.second),
-                                Toast.LENGTH_SHORT,
-                            ).show()
+                    if (outcome == null) {
+                        Toast.makeText(context, R.string.cheats_import_invalid, Toast.LENGTH_LONG).show()
+                        return@withCheats
                     }
+                    val (result, skipped) = outcome
+                    if (result.second == 0) {
+                        Toast.makeText(context, R.string.cheats_import_none, Toast.LENGTH_LONG).show()
+                        return@withCheats
+                    }
+                    update(result.first)
+                    val message =
+                        if (skipped > 0) {
+                            resources.getString(R.string.cheats_imported_skipped, result.second, skipped)
+                        } else {
+                            resources.getString(R.string.cheats_imported, result.second)
+                        }
+                    Toast.makeText(context, message, if (skipped > 0) Toast.LENGTH_LONG else Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -886,6 +908,9 @@ private fun CheatDialog(
     var name by remember { mutableStateOf(initial?.description.orEmpty()) }
     var code by remember { mutableStateOf(initial?.let { Cheat.codeLines(it.code).joinToString("\n") }.orEmpty()) }
     val joinedCode = Cheat.codeFromLines(code)
+    // Lemuroid-S: only real codes (hex, Game Genie, CWCheat) can be saved, checked in shared C++.
+    val validCode = remember(joinedCode) { joinedCode.isNotEmpty() && NativeCheats.isValidCode(joinedCode) }
+    val showInvalid = joinedCode.isNotEmpty() && !validCode
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
@@ -902,7 +927,14 @@ private fun CheatDialog(
                     value = code,
                     onValueChange = { code = it },
                     label = { Text(stringResource(R.string.cheats_add_code)) },
-                    supportingText = { Text(stringResource(R.string.cheats_add_code_hint)) },
+                    supportingText = {
+                        Text(
+                            stringResource(
+                                if (showInvalid) R.string.cheats_add_code_invalid else R.string.cheats_add_code_hint,
+                            ),
+                        )
+                    },
+                    isError = showInvalid,
                     minLines = 3,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -910,9 +942,10 @@ private fun CheatDialog(
         },
         confirmButton = {
             TextButton(
-                enabled = joinedCode.isNotEmpty(),
+                enabled = validCode,
                 onClick = {
-                    val cheat = Cheat(name.trim().ifEmpty { joinedCode }, joinedCode, custom = true)
+                    val cheat =
+                        Cheat(NativeCheats.cleanDescription(name).ifEmpty { joinedCode }, joinedCode, custom = true)
                     // An edited cheat keeps its section and pin.
                     onAdd(
                         if (initial !=

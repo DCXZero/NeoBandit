@@ -4,6 +4,7 @@
 #ifndef LEMUROID_SHARED_CHEATS_H
 #define LEMUROID_SHARED_CHEATS_H
 
+#include <cstddef>
 #include <string>
 #include <vector>
 
@@ -47,6 +48,32 @@ std::string writeCht(const std::vector<Cheat>& cheats);
 std::vector<Cheat> parseImport(const std::string& text);
 /** True if downloaded text is a .cht file (not, say, a Wi-Fi login page). */
 bool looksLikeCht(const std::string& text);
+
+/**
+ * Whether [code] (lines joined with '+') looks like real cheat codes: every line is made of hex numbers
+ * (optionally 0x- or $-prefixed; ? * # or X for digits the user fills in), Game Genie letters or PSP
+ * CWCheat markers, separated by spaces, ':', ';', '-', ',' or '.'. Checked against RetroArch's whole
+ * cheat database: every format of the systems Lemuroid-S runs passes.
+ */
+bool isValidCode(const std::string& code);
+bool isValidCodeLine(const std::string& line);
+
+constexpr size_t MAX_CODE_LINES = 8192;
+constexpr size_t MAX_CODE_LINE_LENGTH = 4096;
+constexpr size_t MAX_DESCRIPTION_LENGTH = 200;
+constexpr size_t MAX_IMPORTED_CHEATS = 5000;
+
+/** [description] on one line, without control characters, at most MAX_DESCRIPTION_LENGTH bytes. */
+std::string cleanDescription(const std::string& description);
+
+struct ImportResult {
+    std::vector<Cheat> cheats;
+    /** Cheats left out: codes that aren't valid, or past MAX_IMPORTED_CHEATS. */
+    int skipped = 0;
+};
+
+/** A file picked by the user: [parseImport], keeping only valid cheats (see [isValidCode]). */
+ImportResult importCheats(const std::string& text);
 
 /** A game's .cht file name, from its title. */
 std::string chtFileName(const std::string& gameTitle);

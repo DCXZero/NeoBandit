@@ -413,6 +413,9 @@
     <string name="cheats_find_online">Tìm thêm mã gian lận trên GameHacking.org</string>
     <string name="cheats_imported">Đã nhập %1$d mã gian lận</string>
     <string name="cheats_import_none">Không có mã gian lận mới trong tệp này</string>
+    <string name="cheats_import_invalid">Không tìm thấy mã gian lận hợp lệ trong tệp này</string>
+    <string name="cheats_imported_skipped">Đã nhập %1$d mã gian lận. Bỏ qua %2$d mã không hợp lệ.</string>
+    <string name="cheats_add_code_invalid">Không phải mã gian lận hợp lệ</string>
     <string name="cheats_exported">Đã xuất mã gian lận</string>
     <string name="cheats_export_failed">Không thể xuất mã gian lận</string>
     <string name="cheats_no_browser">Không tìm thấy trình duyệt để mở trang</string>

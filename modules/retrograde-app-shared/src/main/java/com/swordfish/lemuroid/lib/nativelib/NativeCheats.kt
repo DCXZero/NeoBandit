@@ -30,6 +30,23 @@ object NativeCheats {
 
     fun parseImport(text: String): List<Entry> = fromFlat(nativeParseImport(text))
 
+    /** A file picked by the user: its valid cheats, and how many were left out as not valid codes. */
+    data class ImportResult(
+        val cheats: List<Entry>,
+        val skipped: Int,
+    )
+
+    fun import(text: String): ImportResult {
+        val flat = nativeImport(text)
+        return ImportResult(fromFlat(flat.copyOfRange(1, flat.size)), flat[0].toInt())
+    }
+
+    /** Whether [code] (lines joined with '+') looks like real cheat codes. */
+    fun isValidCode(code: String): Boolean = nativeIsValidCode(code)
+
+    /** [description] on one line, without control characters, not too long. */
+    fun cleanDescription(description: String): String = nativeCleanDescription(description)
+
     fun looksLikeCht(text: String): Boolean = nativeLooksLikeCht(text)
 
     fun codeFromLines(text: String): String = nativeCodeFromLines(text)
@@ -144,6 +161,12 @@ object NativeCheats {
     @JvmStatic private external fun nativeParseImport(text: String): Array<String>
 
     @JvmStatic private external fun nativeLooksLikeCht(text: String): Boolean
+
+    @JvmStatic private external fun nativeImport(text: String): Array<String>
+
+    @JvmStatic private external fun nativeIsValidCode(code: String): Boolean
+
+    @JvmStatic private external fun nativeCleanDescription(description: String): String
 
     @JvmStatic private external fun nativeCodeFromLines(text: String): String
 

@@ -53,6 +53,39 @@ TEST_CASE("Imported files: GameHacking.org XML") {
     CHECK(parseImport("<cheat name=\"&#xFFFFFFFFFF;&#55296;&;\"><code>1</code></cheat>")[0].description == "&#xFFFFFFFFFF;&#55296;&;");
 }
 
+TEST_CASE("Only valid codes are imported") {
+    // Every format of RetroArch's database.
+    for (const char* code : {"02023C64 0001", "0200F3A8:FFFF", "7E0DBE09", "DD62-6DAD", "SXIOPO", "AEKPGZAA",
+                             "ABCD-EFGH", "00A-17B-C49", "8009C6E4 03E7", "D00EBE53 0000;800EBE53 03E7",
+                             "_L 0x20123456 0x00000063", "7E1EBA??", "FF1295:XX", "**65-4FAD", "$0D2A2D96",
+                             "FFE01F:000?+FF8747:00??"}) {
+        CHECK_MESSAGE(isValidCode(code), std::string(code));
+    }
+    for (const char* code : {"", "Hello world", "N/A", "idkfa", "<html>", "02023C64 0001+Hello", "80899999999999999475712.00",
+                             "\"02023C64", "02023C64 0001 (Streets of Rage)"}) {
+        CHECK_MESSAGE(!isValidCode(code), std::string(code));
+    }
+    CHECK(!isValidCode(std::string(MAX_CODE_LINE_LENGTH + 1, 'A')));
+    std::string many;
+    for (size_t i = 0; i <= MAX_CODE_LINES; i++) many += "00000000+";
+    CHECK(!isValidCode(many));
+
+    auto mixed = importCheats("# Good\n02023C64 0001\n# Text\nJust some words here\n# Also good\nSXIOPO\n");
+    REQUIRE(mixed.cheats.size() == 2);
+    CHECK(mixed.skipped == 1);
+    CHECK(mixed.cheats[1].description == "Also good");
+    CHECK(importCheats("Dear diary, today I played games.\nIt was fun.").cheats.empty());
+    CHECK(importCheats("<html><body>Not cheats</body></html>").cheats.empty());
+    CHECK(importCheats(std::string("# Binary\n0000\0\x01\x02", 14)).cheats.empty());
+    CHECK(importCheats("cheats = 1\ncheat0_desc = \"A\\tB\"\ncheat0_code = \"7E0DBE09\"").cheats.size() == 1);
+
+    CHECK(cleanDescription(" A\tB\x01 ") == "A B");
+    CHECK(cleanDescription(std::string(300, 'a')).size() == MAX_DESCRIPTION_LENGTH);
+    std::string accents;
+    for (int i = 0; i < 150; i++) accents += "\xC3\xA9"; // 300 bytes of "é"
+    CHECK(cleanDescription(accents).size() == MAX_DESCRIPTION_LENGTH); // cut between characters
+}
+
 TEST_CASE("Code lines") {
     CHECK(codeFromLines(" A \r\n\nB\rC ") == "A+B+C");
     CHECK(codeLines("A + B++") == std::vector<std::string>{"A", "B"});

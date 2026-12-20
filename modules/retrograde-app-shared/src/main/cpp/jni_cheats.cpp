@@ -66,6 +66,32 @@ JNIEXPORT jobjectArray JNICALL CHEATS(nativeParseImport)(JNIEnv* env, jclass, js
     });
 }
 
+// The skipped count first, then the cheats (flat, as cheatsToJava).
+JNIEXPORT jobjectArray JNICALL CHEATS(nativeImport)(JNIEnv* env, jclass, jstring text) {
+    return jni::guarded(env, static_cast<jobjectArray>(nullptr), [&]() -> jobjectArray {
+        auto result = cheats::importCheats(jni::fromJava(env, text));
+        std::vector<std::string> flat { std::to_string(result.skipped) };
+        for (const auto& cheat : result.cheats) {
+            flat.push_back(cheat.description);
+            flat.push_back(cheat.code);
+            flat.push_back(std::string(cheat.custom ? "c" : "") + (cheat.pinned ? "p" : ""));
+        }
+        return jni::stringsToJava(env, flat);
+    });
+}
+
+JNIEXPORT jboolean JNICALL CHEATS(nativeIsValidCode)(JNIEnv* env, jclass, jstring code) {
+    return jni::guarded(env, JNI_FALSE, [&]() -> jboolean {
+        return cheats::isValidCode(jni::fromJava(env, code)) ? JNI_TRUE : JNI_FALSE;
+    });
+}
+
+JNIEXPORT jstring JNICALL CHEATS(nativeCleanDescription)(JNIEnv* env, jclass, jstring description) {
+    return jni::guarded(env, static_cast<jstring>(nullptr), [&]() -> jstring {
+        return jni::toJava(env, cheats::cleanDescription(jni::fromJava(env, description)));
+    });
+}
+
 JNIEXPORT jboolean JNICALL CHEATS(nativeLooksLikeCht)(JNIEnv* env, jclass, jstring text) {
     return jni::guarded(env, JNI_FALSE, [&]() -> jboolean {
         return cheats::looksLikeCht(jni::fromJava(env, text)) ? JNI_TRUE : JNI_FALSE;

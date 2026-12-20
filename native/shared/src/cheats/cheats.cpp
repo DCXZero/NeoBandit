@@ -497,6 +497,100 @@ bool looksLikeXml(const std::string& text) {
 
 } // namespace
 
+namespace {
+
+/** A placeholder the user fills in ("7E0DBE??", "FF1295:XX", "**65-4FAD"). */
+bool isPlaceholder(char c) {
+    return std::string_view("?*#xX").find(c) != std::string_view::npos;
+}
+
+bool isHexDigit(char c) {
+    return ascii::isDigit(c) || isPlaceholder(c) || std::string_view("abcdefABCDEF").find(c) != std::string_view::npos;
+}
+
+bool inAlphabet(const std::string& token, std::string_view alphabet) {
+    return std::all_of(token.begin(), token.end(), [&](char c) {
+        return isPlaceholder(c) || alphabet.find(ascii::upper(c)) != std::string_view::npos;
+    });
+}
+
+/** One piece of a code line, between spaces, ':' '-' ',' or '.'. */
+bool isValidToken(const std::string& token) {
+    if (token.empty() || token.size() > 16) return false;
+    std::string_view digits = token;
+    if (digits.size() > 1 && digits[0] == '$') digits.remove_prefix(1);
+    if (digits.size() > 2 && digits[0] == '0' && (digits[1] == 'x' || digits[1] == 'X')) digits.remove_prefix(2);
+    if (std::all_of(digits.begin(), digits.end(), isHexDigit)) return true;
+    // PSP CWCheat line markers (_L, _M, _C0...).
+    if (token[0] == '_' && token.size() <= 3 && std::all_of(token.begin() + 1, token.end(), ascii::isAlnum)) return true;
+    // Game Genie: NES (6 or 8 letters), Genesis / Mega Drive and Game Gear (4 or 8, e.g. "ABCD-EFGH").
+    if ((token.size() == 6 || token.size() == 8) && inAlphabet(token, "APZLGITYEOXUKSVN")) return true;
+    if ((token.size() == 4 || token.size() == 8) && inAlphabet(token, "ABCDEFGHJKLMNPRSTVWXYZ0123456789")) return true;
+    return false;
+}
+
+} // namespace
+
+bool isValidCodeLine(const std::string& line) {
+    std::string trimmed = trim(line);
+    if (trimmed.empty() || trimmed.size() > MAX_CODE_LINE_LENGTH) return false;
+    std::string token;
+    size_t tokens = 0;
+    auto flush = [&] {
+        if (token.empty()) return true;
+        tokens++;
+        bool valid = isValidToken(token);
+        token.clear();
+        return valid;
+    };
+    for (char c : trimmed) {
+        if (isSpace(c) || c == ':' || c == ';' || c == '-' || c == ',' || c == '.') {
+            if (!flush()) return false;
+        } else {
+            token += c;
+        }
+    }
+    return flush() && tokens > 0;
+}
+
+bool isValidCode(const std::string& code) {
+    auto lines = codeLines(code);
+    if (lines.empty() || lines.size() > MAX_CODE_LINES) return false;
+    return std::all_of(lines.begin(), lines.end(), isValidCodeLine);
+}
+
+std::string cleanDescription(const std::string& description) {
+    std::string cleaned;
+    for (char c : description) cleaned += static_cast<unsigned char>(c) < 0x20 || c == 0x7F ? ' ' : c;
+    cleaned = trim(cleaned);
+    if (cleaned.size() > MAX_DESCRIPTION_LENGTH) {
+        size_t cut = MAX_DESCRIPTION_LENGTH;
+        // Never inside a UTF-8 character.
+        while (cut > 0 && (static_cast<unsigned char>(cleaned[cut]) & 0xC0) == 0x80) cut--;
+        cleaned = trim(cleaned.substr(0, cut));
+    }
+    return cleaned;
+}
+
+ImportResult importCheats(const std::string& text) {
+    ImportResult result;
+    if (text.find('\0') != std::string::npos) return result; // not a text file
+    for (auto& cheat : parseImport(text)) {
+        if (!isValidCode(cheat.code)) {
+            result.skipped++;
+            continue;
+        }
+        std::string description = cleanDescription(cheat.description);
+        cheat.description = description.empty() ? cheat.code : description;
+        if (result.cheats.size() >= MAX_IMPORTED_CHEATS) {
+            result.skipped++;
+            continue;
+        }
+        result.cheats.push_back(std::move(cheat));
+    }
+    return result;
+}
+
 std::vector<Cheat> parseImport(const std::string& text) {
     std::string cleaned = startsWith(text, "\xEF\xBB\xBF") ? text.substr(3) : text;
     if (looksLikeXml(cleaned)) return parseXml(cleaned);

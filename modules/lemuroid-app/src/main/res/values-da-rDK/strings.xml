@@ -415,6 +415,9 @@
     <string name="cheats_find_online">Find flere snydekoder på GameHacking.org</string>
     <string name="cheats_imported">%1$d snydekoder importeret</string>
     <string name="cheats_import_none">Ingen nye snydekoder i denne fil</string>
+    <string name="cheats_import_invalid">Ingen gyldige snydekoder fundet i denne fil</string>
+    <string name="cheats_imported_skipped">Importerede %1$d snydekoder. Sprang %2$d over, som ikke er gyldige koder.</string>
+    <string name="cheats_add_code_invalid">Ikke en gyldig snydekode</string>
     <string name="cheats_exported">Snydekoder eksporteret</string>
     <string name="cheats_export_failed">Snydekoderne kunne ikke eksporteres</string>
     <string name="cheats_no_browser">Der blev ikke fundet en browser til at åbne siden</string>

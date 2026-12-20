@@ -407,6 +407,9 @@
     <string name="cheats_find_online">מצא עוד צ\'יטים ב-GameHacking.org</string>
     <string name="cheats_imported">יובאו %1$d צ\'יטים</string>
     <string name="cheats_import_none">אין צ\'יטים חדשים בקובץ הזה</string>
+    <string name="cheats_import_invalid">לא נמצאו קודי צ\'יטים תקינים בקובץ זה</string>
+    <string name="cheats_imported_skipped">יובאו %1$d צ\'יטים. דולגו %2$d שאינם קודים תקינים.</string>
+    <string name="cheats_add_code_invalid">קוד צ\'יט לא תקין</string>
     <string name="cheats_exported">הצ\'יטים יוצאו</string>
     <string name="cheats_export_failed">לא ניתן היה לייצא את הצ\'יטים</string>
     <string name="cheats_no_browser">לא נמצא דפדפן לפתיחת הדף</string>

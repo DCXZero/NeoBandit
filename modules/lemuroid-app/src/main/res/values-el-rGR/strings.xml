@@ -415,6 +415,9 @@
     <string name="cheats_find_online">Βρείτε περισσότερους κωδικούς στο GameHacking.org</string>
     <string name="cheats_imported">Εισήχθησαν %1$d κωδικοί</string>
     <string name="cheats_import_none">Δεν υπάρχουν νέοι κωδικοί σε αυτό το αρχείο</string>
+    <string name="cheats_import_invalid">Δεν βρέθηκαν έγκυροι κωδικοί cheat σε αυτό το αρχείο</string>
+    <string name="cheats_imported_skipped">Εισήχθησαν %1$d cheats. Παραλείφθηκαν %2$d μη έγκυροι κωδικοί.</string>
+    <string name="cheats_add_code_invalid">Μη έγκυρος κωδικός cheat</string>
     <string name="cheats_exported">Οι κωδικοί εξήχθησαν</string>
     <string name="cheats_export_failed">Δεν ήταν δυνατή η εξαγωγή των κωδικών</string>
     <string name="cheats_no_browser">Δεν βρέθηκε πρόγραμμα περιήγησης για το άνοιγμα της σελίδας</string>

@@ -414,6 +414,9 @@
     <string name="cheats_find_online">ابحث عن المزيد من أكواد الغش في GameHacking.org</string>
     <string name="cheats_imported">تم استيراد %1$d من أكواد الغش</string>
     <string name="cheats_import_none">لا توجد أكواد غش جديدة في هذا الملف</string>
+    <string name="cheats_import_invalid">لم يتم العثور على رموز غش صالحة في هذا الملف</string>
+    <string name="cheats_imported_skipped">تم استيراد %1$d غش. تم تخطي %2$d لأنها ليست رموزًا صالحة.</string>
+    <string name="cheats_add_code_invalid">ليس رمز غش صالحًا</string>
     <string name="cheats_exported">تم تصدير أكواد الغش</string>
     <string name="cheats_export_failed">تعذّر تصدير أكواد الغش</string>
     <string name="cheats_no_browser">لا يوجد متصفح لفتح الصفحة</string>

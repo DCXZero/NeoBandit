@@ -403,6 +403,9 @@
     <string name="cheats_find_online">Găsește mai multe trucuri pe GameHacking.org</string>
     <string name="cheats_imported">S-au importat %1$d trucuri</string>
     <string name="cheats_import_none">Nu există trucuri noi în acest fișier</string>
+    <string name="cheats_import_invalid">Nu s-au găsit coduri de cheat valide în acest fișier</string>
+    <string name="cheats_imported_skipped">Au fost importate %1$d cheat-uri. Au fost omise %2$d coduri nevalide.</string>
+    <string name="cheats_add_code_invalid">Cod de cheat nevalid</string>
     <string name="cheats_exported">Trucuri exportate</string>
     <string name="cheats_export_failed">Trucurile nu au putut fi exportate</string>
     <string name="cheats_no_browser">Nu s-a găsit niciun browser pentru a deschide pagina</string>

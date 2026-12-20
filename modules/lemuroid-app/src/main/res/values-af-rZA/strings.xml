@@ -396,6 +396,9 @@
     <string name="cheats_find_online">Vind meer kullerkodes op GameHacking.org</string>
     <string name="cheats_imported">%1$d kullerkodes ingevoer</string>
     <string name="cheats_import_none">Geen nuwe kullerkodes in hierdie lêer nie</string>
+    <string name="cheats_import_invalid">Geen geldige kullkodes in hierdie lêer nie</string>
+    <string name="cheats_imported_skipped">%1$d kulle ingevoer. %2$d oorgeslaan wat nie geldige kodes is nie.</string>
+    <string name="cheats_add_code_invalid">Nie \'n geldige kullkode nie</string>
     <string name="cheats_exported">Kullerkodes uitgevoer</string>
     <string name="cheats_export_failed">Kon nie die kullerkodes uitvoer nie</string>
     <string name="cheats_no_browser">Geen blaaier gevind om die bladsy oop te maak nie</string>

@@ -418,6 +418,9 @@
     <string name="cheats_find_online">GameHacking.org でチートを探す</string>
     <string name="cheats_imported">%1$d 件のチートをインポートしました</string>
     <string name="cheats_import_none">このファイルに新しいチートはありません</string>
+    <string name="cheats_import_invalid">このファイルに有効なチートコードがありません</string>
+    <string name="cheats_imported_skipped">%1$d 件のチートを読み込みました。無効なコード %2$d 件はスキップしました。</string>
+    <string name="cheats_add_code_invalid">有効なチートコードではありません</string>
     <string name="cheats_exported">チートをエクスポートしました</string>
     <string name="cheats_export_failed">チートをエクスポートできませんでした</string>
     <string name="cheats_no_browser">ページを開くブラウザが見つかりません</string>
