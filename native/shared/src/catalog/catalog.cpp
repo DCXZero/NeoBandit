@@ -113,6 +113,8 @@ void writeSystem(json::Writer& w, const GameSystem& system) {
     w.beginObject();
     w.key("id").string(system.id);
     w.key("dbName").string(system.dbName);
+    w.key("folder").string(system.folder);
+    w.key("romFolder").string(system.romFolder);
     w.key("libretroFullName").string(system.libretroFullName);
     w.key("title").string(system.title);
     w.key("shortTitle").string(system.shortTitle);

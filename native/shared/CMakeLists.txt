@@ -11,6 +11,8 @@ add_library(lemuroid_shared STATIC
         src/util/files.cpp
         src/bios/bios.cpp
         src/bios/biosdata.cpp
+        src/library/metadata.cpp
+        src/library/filegroups.cpp
 )
 
 set_target_properties(lemuroid_shared PROPERTIES POSITION_INDEPENDENT_CODE ON)
@@ -26,6 +28,8 @@ if (LEMUROID_SHARED_TESTS)
             tests/serialscanner_test.cpp
             tests/catalog_test.cpp
             tests/bios_test.cpp
+            tests/metadata_test.cpp
+            tests/filegroups_test.cpp
     )
     target_include_directories(lemuroid_shared_tests PRIVATE third_party)
     target_link_libraries(lemuroid_shared_tests lemuroid_shared)

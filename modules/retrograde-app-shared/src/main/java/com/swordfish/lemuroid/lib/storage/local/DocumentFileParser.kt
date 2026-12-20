@@ -11,10 +11,6 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 
 object DocumentFileParser {
-    private const val MAX_CHECKED_ENTRIES = 3
-    private const val SINGLE_ARCHIVE_THRESHOLD = 0.9
-    private const val MAX_SIZE_CRC32 = 1_000_000_000
-
     fun parseDocumentFile(
         context: Context,
         baseStorageFile: BaseStorageFile,
@@ -74,7 +70,7 @@ object DocumentFileParser {
                 ?.let { inputStream -> SerialScanner.extractInfo(baseStorageFile.name, inputStream) }
 
         val crc32 =
-            if (baseStorageFile.size < MAX_SIZE_CRC32 && diskInfo?.serial == null) {
+            if (SerialScanner.needsCrc(baseStorageFile.size, diskInfo?.serial != null)) {
                 context.contentResolver.openInputStream(baseStorageFile.uri)?.calculateCrc32()
             } else {
                 null
@@ -93,27 +89,15 @@ object DocumentFileParser {
         )
     }
 
-    /* Finds a zip entry which we assume is a game. Lemuroid only supports single archive games,
-       so we are looking for an entry which occupies a large percentage of the archive space.
-       This is very fast heuristic to compute and avoids reading the whole stream in most
-       scenarios.*/
+    /** Finds the zip entry which is the game (rules in shared C++: SerialScanner.isGameEntry). */
     fun findGameEntry(
         openedInputStream: ZipInputStream,
         fileSize: Long = -1,
     ): ZipEntry? {
-        for (i in 0..MAX_CHECKED_ENTRIES) {
-            val entry = openedInputStream.nextEntry ?: break
-            if (!isGameEntry(entry, fileSize)) continue
-            return entry
+        repeat(SerialScanner.maxCheckedZipEntries) {
+            val entry = openedInputStream.nextEntry ?: return null
+            if (SerialScanner.isGameEntry(entry.compressedSize, fileSize)) return entry
         }
         return null
-    }
-
-    private fun isGameEntry(
-        entry: ZipEntry,
-        fileSize: Long,
-    ): Boolean {
-        if (fileSize <= 0 || entry.compressedSize <= 0) return false
-        return (entry.compressedSize.toFloat() / fileSize.toFloat()) > SINGLE_ARCHIVE_THRESHOLD
     }
 }

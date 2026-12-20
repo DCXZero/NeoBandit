@@ -41,6 +41,33 @@ object SerialScanner {
         }
     }
 
+    /** True if a zip entry is the game (it takes most of the archive). */
+    fun isGameEntry(
+        compressedSize: Long,
+        archiveSize: Long,
+    ): Boolean = nativeIsGameEntry(compressedSize, archiveSize)
+
+    /** How many zip entries are checked with [isGameEntry]. */
+    val maxCheckedZipEntries: Int by lazy { nativeMaxCheckedZipEntries() }
+
+    /** True if a file's CRC should be computed. */
+    fun needsCrc(
+        size: Long,
+        hasSerial: Boolean,
+    ): Boolean = nativeNeedsCrc(size, hasSerial)
+
+    private external fun nativeIsGameEntry(
+        compressedSize: Long,
+        archiveSize: Long,
+    ): Boolean
+
+    private external fun nativeMaxCheckedZipEntries(): Int
+
+    private external fun nativeNeedsCrc(
+        size: Long,
+        hasSerial: Boolean,
+    ): Boolean
+
     private external fun nativeBytesNeeded(fileName: String): Int
 
     /** { serial, system's database name }, each null when unknown. */

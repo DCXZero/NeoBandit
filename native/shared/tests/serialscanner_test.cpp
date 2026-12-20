@@ -108,3 +108,13 @@ TEST_CASE("PBP picks the system from the serial") {
     info = extractInfo("game.pbp", small.data(), small.size());
     CHECK_FALSE(info.serial.has_value());
 }
+
+TEST_CASE("Zip game entry and CRC rules") {
+    CHECK(isGameEntry(95, 100));
+    CHECK(!isGameEntry(90, 100));
+    CHECK(!isGameEntry(0, 100));
+    CHECK(!isGameEntry(95, -1));
+    CHECK(needsCrc(999'999'999LL, false));
+    CHECK(!needsCrc(1'000'000'000LL, false));
+    CHECK(!needsCrc(10, true));
+}

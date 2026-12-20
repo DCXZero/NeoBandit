@@ -282,6 +282,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "ATARI2600",
             .dbName = "atari2600",
+            .folder = "atari2600",
+            .romFolder = "Atari2600",
             .libretroFullName = "Atari - 2600",
             .title = "game_system_title_atari2600",
             .shortTitle = "game_system_abbr_atari2600",
@@ -315,6 +317,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "NES",
             .dbName = "nes",
+            .folder = "nes",
+            .romFolder = "NES",
             .libretroFullName = "Nintendo - Nintendo Entertainment System",
             .title = "game_system_title_nes",
             .shortTitle = "game_system_abbr_nes",
@@ -369,6 +373,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "SNES",
             .dbName = "snes",
+            .folder = "snes",
+            .romFolder = "SNES",
             .libretroFullName = "Nintendo - Super Nintendo Entertainment System",
             .title = "game_system_title_snes",
             .shortTitle = "game_system_abbr_snes",
@@ -411,6 +417,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "SMS",
             .dbName = "sms",
+            .folder = "mastersystem",
+            .romFolder = "MasterSystem",
             .libretroFullName = "Sega - Master System - Mark III",
             .title = "game_system_title_sms",
             .shortTitle = "game_system_abbr_sms",
@@ -465,6 +473,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "GENESIS",
             .dbName = "md",
+            .folder = "genesis",
+            .romFolder = "Genesis",
             .libretroFullName = "Sega - Mega Drive - Genesis",
             .title = "game_system_title_genesis",
             .shortTitle = "game_system_abbr_genesis",
@@ -522,6 +532,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "SEGACD",
             .dbName = "scd",
+            .folder = "segacd",
+            .romFolder = "SegaCD",
             .libretroFullName = "Sega - Mega-CD - Sega CD",
             .title = "game_system_title_scd",
             .shortTitle = "game_system_abbr_scd",
@@ -586,6 +598,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "GG",
             .dbName = "gg",
+            .folder = "gamegear",
+            .romFolder = "GameGear",
             .libretroFullName = "Sega - Game Gear",
             .title = "game_system_title_gg",
             .shortTitle = "game_system_abbr_gg",
@@ -633,6 +647,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "GB",
             .dbName = "gb",
+            .folder = "gb",
+            .romFolder = "GB",
             .libretroFullName = "Nintendo - Game Boy",
             .title = "game_system_title_gb",
             .shortTitle = "game_system_abbr_gb",
@@ -700,6 +716,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "GBC",
             .dbName = "gbc",
+            .folder = "gbc",
+            .romFolder = "GBC",
             .libretroFullName = "Nintendo - Game Boy Color",
             .title = "game_system_title_gbc",
             .shortTitle = "game_system_abbr_gbc",
@@ -750,6 +768,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "GBA",
             .dbName = "gba",
+            .folder = "gba",
+            .romFolder = "GBA",
             .libretroFullName = "Nintendo - Game Boy Advance",
             .title = "game_system_title_gba",
             .shortTitle = "game_system_abbr_gba",
@@ -822,6 +842,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "N64",
             .dbName = "n64",
+            .folder = "n64",
+            .romFolder = "N64",
             .libretroFullName = "Nintendo - Nintendo 64",
             .title = "game_system_title_n64",
             .shortTitle = "game_system_abbr_n64",
@@ -921,6 +943,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "PSX",
             .dbName = "psx",
+            .folder = "psx",
+            .romFolder = "PSX",
             .libretroFullName = "Sony - PlayStation",
             .title = "game_system_title_psx",
             .shortTitle = "game_system_abbr_psx",
@@ -983,6 +1007,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "PSP",
             .dbName = "psp",
+            .folder = "psp",
+            .romFolder = "PSP",
             .libretroFullName = "Sony - PlayStation Portable",
             .title = "game_system_title_psp",
             .shortTitle = "game_system_abbr_psp",
@@ -1046,6 +1072,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "FBNEO",
             .dbName = "fbneo",
+            .folder = "fbneo",
+            .romFolder = "FBNeo",
             .libretroFullName = "FBNeo - Arcade Games",
             .title = "game_system_title_arcade_fbneo",
             .shortTitle = "game_system_abbr_arcade_fbneo",
@@ -1101,6 +1129,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "MAME2003PLUS",
             .dbName = "mame2003plus",
+            .folder = "mame",
+            .romFolder = "MAME",
             .libretroFullName = "MAME 2003-Plus",
             .title = "game_system_title_arcade_mame2003_plus",
             .shortTitle = "game_system_abbr_arcade_mame2003_plus",
@@ -1130,6 +1160,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "NDS",
             .dbName = "nds",
+            .folder = "nds",
+            .romFolder = "NDS",
             .libretroFullName = "Nintendo - Nintendo DS",
             .title = "game_system_title_nds",
             .shortTitle = "game_system_abbr_nds",
@@ -1233,6 +1265,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "ATARI7800",
             .dbName = "atari7800",
+            .folder = "atari7800",
+            .romFolder = "Atari7800",
             .libretroFullName = "Atari - 7800",
             .title = "game_system_title_atari7800",
             .shortTitle = "game_system_abbr_atari7800",
@@ -1250,6 +1284,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "LYNX",
             .dbName = "lynx",
+            .folder = "atarilynx",
+            .romFolder = "AtariLynx",
             .libretroFullName = "Atari - Lynx",
             .title = "game_system_title_lynx",
             .shortTitle = "game_system_abbr_lynx",
@@ -1271,6 +1307,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "PC_ENGINE",
             .dbName = "pce",
+            .folder = "pcengine",
+            .romFolder = "PCEngine",
             .libretroFullName = "NEC - PC Engine - TurboGrafx 16",
             .title = "game_system_title_pce",
             .shortTitle = "game_system_abbr_pce",
@@ -1294,6 +1332,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "NGP",
             .dbName = "ngp",
+            .folder = "ngp",
+            .romFolder = "NGP",
             .libretroFullName = "SNK - Neo Geo Pocket",
             .title = "game_system_title_ngp",
             .shortTitle = "game_system_abbr_ngp",
@@ -1320,6 +1360,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "NGC",
             .dbName = "ngc",
+            .folder = "ngpc",
+            .romFolder = "NGPC",
             .libretroFullName = "SNK - Neo Geo Pocket Color",
             .title = "game_system_title_ngc",
             .shortTitle = "game_system_abbr_ngc",
@@ -1346,6 +1388,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "WS",
             .dbName = "ws",
+            .folder = "wonderswan",
+            .romFolder = "WonderSwan",
             .libretroFullName = "Bandai - WonderSwan",
             .title = "game_system_title_ws",
             .shortTitle = "game_system_abbr_ws",
@@ -1380,6 +1424,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "WSC",
             .dbName = "wsc",
+            .folder = "wonderswancolor",
+            .romFolder = "WonderSwanColor",
             .libretroFullName = "Bandai - WonderSwan Color",
             .title = "game_system_title_wsc",
             .shortTitle = "game_system_abbr_wsc",
@@ -1409,6 +1455,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "DOS",
             .dbName = "dos",
+            .folder = "dos",
+            .romFolder = "DOS",
             .libretroFullName = "DOS",
             .title = "game_system_title_dos",
             .shortTitle = "game_system_abbr_dos",
@@ -1451,6 +1499,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "SG1000",
             .dbName = "sg1000",
+            .folder = "sg-1000",
+            .romFolder = "SG-1000",
             .libretroFullName = "Sega - SG-1000",
             .title = "game_system_title_sg1000",
             .shortTitle = "game_system_abbr_sg1000",
@@ -1472,6 +1522,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "SEGA32X",
             .dbName = "sega32x",
+            .folder = "sega32x",
+            .romFolder = "Sega32X",
             .libretroFullName = "Sega - 32X",
             .title = "game_system_title_sega32x",
             .shortTitle = "game_system_abbr_sega32x",
@@ -1489,6 +1541,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "ATARI5200",
             .dbName = "atari5200",
+            .folder = "atari5200",
+            .romFolder = "Atari5200",
             .libretroFullName = "Atari - 5200",
             .title = "game_system_title_atari5200",
             .shortTitle = "game_system_abbr_atari5200",
@@ -1507,6 +1561,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "DREAMCAST",
             .dbName = "dreamcast",
+            .folder = "dreamcast",
+            .romFolder = "Dreamcast",
             .libretroFullName = "Sega - Dreamcast",
             .title = "game_system_title_dreamcast",
             .shortTitle = "game_system_abbr_dreamcast",
@@ -1547,6 +1603,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "NEOGEOCD",
             .dbName = "neogeocd",
+            .folder = "neogeocd",
+            .romFolder = "NeoGeoCD",
             .libretroFullName = "SNK - Neo Geo CD",
             .title = "game_system_title_neogeocd",
             .shortTitle = "game_system_abbr_neogeocd",
@@ -1584,6 +1642,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "VIRTUALBOY",
             .dbName = "virtualboy",
+            .folder = "virtualboy",
+            .romFolder = "VirtualBoy",
             .libretroFullName = "Nintendo - Virtual Boy",
             .title = "game_system_title_virtualboy",
             .shortTitle = "game_system_abbr_virtualboy",
@@ -1601,6 +1661,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "POKEMINI",
             .dbName = "pokemini",
+            .folder = "pokemini",
+            .romFolder = "PokeMini",
             .libretroFullName = "Nintendo - Pokemon Mini",
             .title = "game_system_title_pokemini",
             .shortTitle = "game_system_abbr_pokemini",
@@ -1641,6 +1703,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "VECTREX",
             .dbName = "vectrex",
+            .folder = "vectrex",
+            .romFolder = "Vectrex",
             .libretroFullName = "GCE - Vectrex",
             .title = "game_system_title_vectrex",
             .shortTitle = "game_system_abbr_vectrex",
@@ -1659,6 +1723,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "COLECOVISION",
             .dbName = "colecovision",
+            .folder = "colecovision",
+            .romFolder = "ColecoVision",
             .libretroFullName = "Coleco - ColecoVision",
             .title = "game_system_title_colecovision",
             .shortTitle = "game_system_abbr_colecovision",
@@ -1678,6 +1744,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "INTELLIVISION",
             .dbName = "intellivision",
+            .folder = "intellivision",
+            .romFolder = "Intellivision",
             .libretroFullName = "Mattel - Intellivision",
             .title = "game_system_title_intellivision",
             .shortTitle = "game_system_abbr_intellivision",
@@ -1697,6 +1765,8 @@ const std::vector<GameSystem>& allSystems() {
         {
             .id = "NINTENDO_3DS",
             .dbName = "3ds",
+            .folder = "n3ds",
+            .romFolder = "N3DS",
             .libretroFullName = "Nintendo - Nintendo 3DS",
             .title = "game_system_title_3ds",
             .shortTitle = "game_system_abbr_3ds",

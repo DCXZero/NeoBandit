@@ -34,4 +34,20 @@ JNIEXPORT jobjectArray JNICALL Java_com_swordfish_lemuroid_lib_storage_scanner_S
     return result;
 }
 
+JNIEXPORT jboolean JNICALL Java_com_swordfish_lemuroid_lib_storage_scanner_SerialScanner_nativeIsGameEntry(
+    JNIEnv*, jobject, jlong compressedSize, jlong archiveSize
+) {
+    return scanner::isGameEntry(compressedSize, archiveSize) ? JNI_TRUE : JNI_FALSE;
+}
+
+JNIEXPORT jint JNICALL Java_com_swordfish_lemuroid_lib_storage_scanner_SerialScanner_nativeMaxCheckedZipEntries(JNIEnv*, jobject) {
+    return scanner::maxCheckedZipEntries();
+}
+
+JNIEXPORT jboolean JNICALL Java_com_swordfish_lemuroid_lib_storage_scanner_SerialScanner_nativeNeedsCrc(
+    JNIEnv*, jobject, jlong size, jboolean hasSerial
+) {
+    return scanner::needsCrc(size, hasSerial == JNI_TRUE) ? JNI_TRUE : JNI_FALSE;
+}
+
 }

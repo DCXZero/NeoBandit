@@ -236,4 +236,17 @@ DiskInfo extractInfo(const std::string& fileName, const uint8_t* data, size_t si
     return {};
 }
 
+bool isGameEntry(int64_t compressedSize, int64_t archiveSize) {
+    if (archiveSize <= 0 || compressedSize <= 0) return false;
+    return static_cast<float>(compressedSize) / static_cast<float>(archiveSize) > 0.9f;
+}
+
+int maxCheckedZipEntries() {
+    return 4;
+}
+
+bool needsCrc(int64_t size, bool hasSerial) {
+    return size < 1'000'000'000LL && !hasSerial;
+}
+
 } // namespace lemuroid::scanner

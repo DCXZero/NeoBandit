@@ -28,6 +28,19 @@ size_t bytesNeeded(const std::string& fileName);
 /** Reads the serial and system from the start of a game file ([size] bytes of it). */
 DiskInfo extractInfo(const std::string& fileName, const uint8_t* data, size_t size);
 
+/**
+ * True if a zip entry is the game in a zip of [archiveSize] bytes: only single-game archives are
+ * supported, so the game is an entry taking most of the archive (a fast check that avoids reading
+ * the whole zip). Callers check the first few entries (maxCheckedZipEntries()).
+ */
+bool isGameEntry(int64_t compressedSize, int64_t archiveSize);
+
+/** How many zip entries are checked with isGameEntry() before the zip is taken as a plain file. */
+int maxCheckedZipEntries();
+
+/** True if a file's CRC should be computed: no serial found, and small enough to read quickly. */
+bool needsCrc(int64_t size, bool hasSerial);
+
 } // namespace lemuroid::scanner
 
 #endif //LEMUROID_SHARED_SERIALSCANNER_H

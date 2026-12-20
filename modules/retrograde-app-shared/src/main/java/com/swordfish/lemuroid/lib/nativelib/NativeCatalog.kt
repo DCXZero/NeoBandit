@@ -45,6 +45,8 @@ internal object NativeCatalog {
     private class SystemData(
         val id: String,
         val dbName: String,
+        val folder: String,
+        val romFolder: String,
         val libretroFullName: String,
         val title: String,
         val shortTitle: String,
@@ -151,6 +153,12 @@ internal object NativeCatalog {
 
     /** Every system, hidden ones included, in the catalog's order. */
     val systems: List<GameSystem> by lazy { data.systems.map { it.toGameSystem() } }
+
+    /** ES-DE folder names (saves, states, covers, cheats), in catalog order. */
+    val systemFolders: Map<SystemID, String> by lazy { data.systems.associate { SystemID.valueOf(it.id) to it.folder } }
+
+    /** Folder names created in the ROMs folder, in catalog order. */
+    val romFolders: Map<SystemID, String> by lazy { data.systems.associate { SystemID.valueOf(it.id) to it.romFolder } }
 
     val hiddenSystems: Set<SystemID> by lazy { data.hidden.map { SystemID.valueOf(it) }.toSet() }
 

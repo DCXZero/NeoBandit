@@ -6,6 +6,7 @@ import android.provider.DocumentsContract
 import com.swordfish.lemuroid.lib.R
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.SystemID
+import com.swordfish.lemuroid.lib.nativelib.NativeCatalog
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 
 /**
@@ -141,45 +142,8 @@ class MainFolder(
         const val COVERS = "covers"
         const val CHEATS = "cheats"
 
-        /** ROM folder names per system, following ES-DE's naming. */
-        val SYSTEM_FOLDERS: Map<SystemID, String> =
-            mapOf(
-                SystemID.ATARI2600 to "atari2600",
-                SystemID.ATARI7800 to "atari7800",
-                SystemID.LYNX to "atarilynx",
-                SystemID.NES to "nes",
-                SystemID.SNES to "snes",
-                SystemID.GB to "gb",
-                SystemID.GBC to "gbc",
-                SystemID.GBA to "gba",
-                SystemID.GENESIS to "genesis",
-                SystemID.SEGACD to "segacd",
-                SystemID.SMS to "mastersystem",
-                SystemID.GG to "gamegear",
-                SystemID.N64 to "n64",
-                SystemID.PSX to "psx",
-                SystemID.PSP to "psp",
-                SystemID.FBNEO to "fbneo",
-                SystemID.MAME2003PLUS to "mame",
-                SystemID.NDS to "nds",
-                SystemID.PC_ENGINE to "pcengine",
-                SystemID.NGP to "ngp",
-                SystemID.NGC to "ngpc",
-                SystemID.WS to "wonderswan",
-                SystemID.WSC to "wonderswancolor",
-                SystemID.DOS to "dos",
-                SystemID.NINTENDO_3DS to "n3ds",
-                SystemID.SG1000 to "sg-1000",
-                SystemID.SEGA32X to "sega32x",
-                SystemID.ATARI5200 to "atari5200",
-                SystemID.DREAMCAST to "dreamcast",
-                SystemID.NEOGEOCD to "neogeocd",
-                SystemID.VIRTUALBOY to "virtualboy",
-                SystemID.POKEMINI to "pokemini",
-                SystemID.VECTREX to "vectrex",
-                SystemID.COLECOVISION to "colecovision",
-                SystemID.INTELLIVISION to "intellivision",
-            )
+        /** ROM folder names per system, following ES-DE's naming (defined in the shared C++ catalog). */
+        val SYSTEM_FOLDERS: Map<SystemID, String> by lazy { NativeCatalog.systemFolders }
 
         /**
          * Lemuroid-S: names of the system folders created inside the ROMs folder (Lemuroid-S/ROMS or a
@@ -188,44 +152,7 @@ class MainFolder(
          * recognized ignoring case. Saves, states, covers and cheats keep [SYSTEM_FOLDERS] (lowercase),
          * so existing files and Google Drive save sync aren't affected.
          */
-        val ROM_FOLDERS: Map<SystemID, String> =
-            mapOf(
-                SystemID.ATARI2600 to "Atari2600",
-                SystemID.ATARI7800 to "Atari7800",
-                SystemID.LYNX to "AtariLynx",
-                SystemID.NES to "NES",
-                SystemID.SNES to "SNES",
-                SystemID.GB to "GB",
-                SystemID.GBC to "GBC",
-                SystemID.GBA to "GBA",
-                SystemID.GENESIS to "Genesis",
-                SystemID.SEGACD to "SegaCD",
-                SystemID.SMS to "MasterSystem",
-                SystemID.GG to "GameGear",
-                SystemID.N64 to "N64",
-                SystemID.PSX to "PSX",
-                SystemID.PSP to "PSP",
-                SystemID.FBNEO to "FBNeo",
-                SystemID.MAME2003PLUS to "MAME",
-                SystemID.NDS to "NDS",
-                SystemID.PC_ENGINE to "PCEngine",
-                SystemID.NGP to "NGP",
-                SystemID.NGC to "NGPC",
-                SystemID.WS to "WonderSwan",
-                SystemID.WSC to "WonderSwanColor",
-                SystemID.DOS to "DOS",
-                SystemID.NINTENDO_3DS to "N3DS",
-                SystemID.SG1000 to "SG-1000",
-                SystemID.SEGA32X to "Sega32X",
-                SystemID.ATARI5200 to "Atari5200",
-                SystemID.DREAMCAST to "Dreamcast",
-                SystemID.NEOGEOCD to "NeoGeoCD",
-                SystemID.VIRTUALBOY to "VirtualBoy",
-                SystemID.POKEMINI to "PokeMini",
-                SystemID.VECTREX to "Vectrex",
-                SystemID.COLECOVISION to "ColecoVision",
-                SystemID.INTELLIVISION to "Intellivision",
-            )
+        val ROM_FOLDERS: Map<SystemID, String> by lazy { NativeCatalog.romFolders }
 
         /**
          * Lemuroid-S: puts an empty ".nomedia" file in [folder] once (remembered under [prefKey] for

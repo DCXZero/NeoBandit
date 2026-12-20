@@ -118,6 +118,10 @@ struct ScanOptions {
 struct GameSystem {
     std::string id;       // e.g. "NES"
     std::string dbName;   // game database name, e.g. "nes"
+    /** Folder name for the system's saves, states, covers and cheats (ES-DE's name, e.g. "genesis"). */
+    std::string folder;
+    /** Folder name created in the ROMs folder (ES-DE's, capitalized for reading, e.g. "Genesis"). */
+    std::string romFolder;
     std::string libretroFullName;
     std::string title;
     std::string shortTitle;

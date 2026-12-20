@@ -2,6 +2,7 @@
 
 #include "jniutils.h"
 
+#include <cstdint>
 #include <vector>
 
 namespace lemuroid::jni {
