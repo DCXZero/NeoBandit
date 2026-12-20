@@ -3,8 +3,11 @@
 
 #include <jni.h>
 
+#include <cstdio>
+
 #include "jniutils.h"
 #include "input/controllers.h"
+#include "input/keypad.h"
 #include "input/remaps.h"
 #include "input/turbo.h"
 
@@ -45,6 +48,15 @@ jbyteArray bytesToJava(JNIEnv* env, const std::string& bytes) {
     if (!bytes.empty()) env->SetByteArrayRegion(result, 0, static_cast<jsize>(bytes.size()), reinterpret_cast<const jbyte*>(bytes.data()));
     return result;
 }
+
+/** A float as text that reads back as the same float. */
+std::string exactFloat(float value) {
+    char text[32];
+    std::snprintf(text, sizeof(text), "%.9g", static_cast<double>(value));
+    return text;
+}
+
+using KeypadState = std::pair<std::vector<input::KeypadKey>, input::KeypadSticks>;
 
 input::Turbo* turbo(jlong handle) {
     return reinterpret_cast<input::Turbo*>(handle);
@@ -186,6 +198,46 @@ JNIEXPORT jintArray JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeInpu
 JNIEXPORT jstring JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeInput_nativeTurboEncode(
         JNIEnv* env, jclass, jlong handle) {
     return jni::toJava(env, turbo(handle)->encode());
+}
+
+} // extern "C"
+
+extern "C" {
+
+/** { label, kind (0 button, 1 stick, 2 keyboard), code, x, y } per key. */
+JNIEXPORT jobjectArray JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeInput_nativeKeypadFor(
+        JNIEnv* env, jclass, jstring coreId) {
+    std::vector<std::string> flat;
+    for (const auto& key : input::keypadFor(jni::fromJava(env, coreId))) {
+        flat.push_back(key.label);
+        flat.push_back(std::to_string(static_cast<int>(key.kind)));
+        flat.push_back(std::to_string(key.code));
+        flat.push_back(exactFloat(key.x));
+        flat.push_back(exactFloat(key.y));
+    }
+    return jni::stringsToJava(env, flat);
+}
+
+JNIEXPORT jlong JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeInput_nativeKeypadSticksCreate(
+        JNIEnv* env, jclass, jstring coreId) {
+    return reinterpret_cast<jlong>(new KeypadState(
+            input::keypadFor(jni::fromJava(env, coreId)), input::KeypadSticks()));
+}
+
+JNIEXPORT void JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeInput_nativeKeypadSticksDestroy(
+        JNIEnv*, jclass, jlong handle) {
+    delete reinterpret_cast<KeypadState*>(handle);
+}
+
+/** Where the key's stick points now: { x, y }. */
+JNIEXPORT jfloatArray JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeInput_nativeKeypadSticksOnKey(
+        JNIEnv* env, jclass, jlong handle, jint index, jboolean pressed) {
+    auto* state = reinterpret_cast<KeypadState*>(handle);
+    auto [x, y] = state->second.onKey(state->first, index, pressed);
+    jfloat values[2] = {x, y};
+    jfloatArray result = env->NewFloatArray(2);
+    env->SetFloatArrayRegion(result, 0, 2, values);
+    return result;
 }
 
 } // extern "C"

@@ -123,6 +123,59 @@ object NativeInput {
         private fun pairs(flat: IntArray) = (0 until flat.size / 2).map { flat[it * 2] to flat[it * 2 + 1] }
     }
 
+    /** A keypad key: [code] is a RetroPad id, a stick (0 left, 1 right) or a libretro key code, by [kind]. */
+    class KeypadKey(
+        val label: String,
+        val kind: Kind,
+        val code: Int,
+        val x: Float,
+        val y: Float,
+    ) {
+        enum class Kind { BUTTON, STICK, KEYBOARD }
+    }
+
+    const val STICK_LEFT = 0
+    const val STICK_RIGHT = 1
+
+    /** The 12 keys of [coreId]'s keypad, in rows of 3, or null: no keypad. */
+    fun keypadFor(coreId: String): List<KeypadKey>? {
+        val flat = nativeKeypadFor(coreId)
+        if (flat.isEmpty()) return null
+        return (0 until flat.size / 5).map {
+            KeypadKey(
+                flat[it * 5],
+                KeypadKey.Kind.entries[flat[it * 5 + 1].toInt()],
+                flat[it * 5 + 2].toInt(),
+                flat[it * 5 + 3].toFloat(),
+                flat[it * 5 + 4].toFloat(),
+            )
+        }
+    }
+
+    /** Where the keypad's stick keys put each stick. [close] it when the session ends. */
+    class KeypadSticks(
+        coreId: String,
+    ) : AutoCloseable {
+        private var handle = nativeKeypadSticksCreate(coreId)
+
+        /** Key [index] pressed or released: where its stick points now (x, y). */
+        @Synchronized
+        fun onKey(
+            index: Int,
+            pressed: Boolean,
+        ): Pair<Float, Float> {
+            if (handle == 0L) return 0f to 0f
+            val xy = nativeKeypadSticksOnKey(handle, index, pressed)
+            return xy[0] to xy[1]
+        }
+
+        @Synchronized
+        override fun close() {
+            if (handle != 0L) nativeKeypadSticksDestroy(handle)
+            handle = 0L
+        }
+    }
+
     private fun Boolean?.toInt() =
         when (this) {
             null -> -1
@@ -215,4 +268,16 @@ object NativeInput {
     ): IntArray
 
     @JvmStatic private external fun nativeTurboEncode(handle: Long): String
+
+    @JvmStatic private external fun nativeKeypadFor(coreId: String): Array<String>
+
+    @JvmStatic private external fun nativeKeypadSticksCreate(coreId: String): Long
+
+    @JvmStatic private external fun nativeKeypadSticksDestroy(handle: Long)
+
+    @JvmStatic private external fun nativeKeypadSticksOnKey(
+        handle: Long,
+        index: Int,
+        pressed: Boolean,
+    ): FloatArray
 }

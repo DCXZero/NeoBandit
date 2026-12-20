@@ -483,6 +483,7 @@ class BaseGameScreenViewModel(
 
     override fun onCleared() {
         turbo.close()
+        keypad.close()
         super.onCleared()
     }
 

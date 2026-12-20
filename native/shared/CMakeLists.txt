@@ -22,6 +22,7 @@ add_library(lemuroid_shared STATIC
         src/input/controllers.cpp
         src/input/remaps.cpp
         src/input/turbo.cpp
+        src/input/keypad.cpp
 )
 
 set_target_properties(lemuroid_shared PROPERTIES POSITION_INDEPENDENT_CODE ON)

@@ -156,3 +156,29 @@ TEST_CASE("Turbo") {
     CHECK(Turbo::decode("0:8,9,3,x;2:0;bad;3") == std::map<int, std::set<int>>{{0, {8, 9}}, {2, {0}}, {3, {}}});
     CHECK(Turbo::decode("").empty());
 }
+
+#include "input/keypad.h"
+
+TEST_CASE("Keypads") {
+    CHECK(keypadFor("FCEUMM").empty());
+    auto coleco = keypadFor("GEARCOLECO");
+    REQUIRE(coleco.size() == 12);
+    CHECK(coleco[0].label == "1");
+    CHECK(coleco[0].kind == KeypadKey::Kind::Button);
+    CHECK(coleco[0].code == 1);
+    CHECK(coleco[8].kind == KeypadKey::Kind::Stick);
+    CHECK(keypadFor("FREEINTV")[9].code == '[');
+    auto a5200 = keypadFor("A5200");
+    REQUIRE(a5200.size() == 12);
+
+    KeypadSticks sticks;
+    CHECK(sticks.onKey(a5200, 1, true) == std::pair<float, float>{0, -1});
+    CHECK(sticks.onKey(a5200, 3, true) == std::pair<float, float>{-1, 0});
+    // Letting the last go goes back to the one still held.
+    CHECK(sticks.onKey(a5200, 3, false) == std::pair<float, float>{0, -1});
+    CHECK(sticks.onKey(a5200, 1, false) == std::pair<float, float>{0, 0});
+    // Another stick doesn't mix in.
+    CHECK(sticks.onKey(coleco, 8, true) == std::pair<float, float>{0, 1});
+    CHECK(sticks.onKey(a5200, 5, true) == std::pair<float, float>{1, 0});
+    CHECK(sticks.onKey(coleco, 8, false) == std::pair<float, float>{0, 0});
+}
