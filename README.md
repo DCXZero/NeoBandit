@@ -42,15 +42,19 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 - Main Lemuroid-S folder stores games, saves and covers
 - Import saves from RetroArch and other emulators
 - Autosave when you exit a game and every 5–30 minutes
+- Save backups: earlier versions of your saves are kept, in case one gets damaged
 - Google Drive save sync updated (Google Play version)
 - Fast-forward at x2, x4, x6 or x8 speed, with normal, lower or muted sound
 - Turbo button
 - Added buttons for fast-forward, turbo and quick save/load
 - Cheats (FBNeo games too, from FBNeo's own cheat files)
+- High scores saved in FBNeo arcade games
+- FPS / performance overlay
 - Game volume slider
 - 30 FPS mode to save battery and run games lighter
 - New video filter: Scale2x
 - More screen orientation options
+- Full Android TV / Google TV interface, made for the remote
 - Redesigned home screen and in-game menu
 - Light, dark, pure black and wallpaper color themes (Material 3)
 - New console icons
