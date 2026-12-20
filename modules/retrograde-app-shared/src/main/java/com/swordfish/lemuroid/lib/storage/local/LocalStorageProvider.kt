@@ -35,6 +35,7 @@ import com.swordfish.lemuroid.lib.storage.StorageFile
 import com.swordfish.lemuroid.lib.storage.StorageProvider
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import java.io.File
 import java.io.InputStream
 
@@ -51,7 +52,12 @@ class LocalStorageProvider(
     override val enabledByDefault = true
 
     override fun listBaseStorageFiles(): Flow<List<BaseStorageFile>> {
-        val root = getExternalFolder() ?: directoriesManager.getInternalRomsDirectory()
+        val externalFolder = getExternalFolder()
+        val root = externalFolder ?: directoriesManager.getInternalRomsDirectory()
+        // Lemuroid-S: the app's own roms folder only exists where the user was told to copy games into
+        // it (TVs without a folder picker): missing, it simply holds no games. A missing external
+        // folder still stops the scan (see walkDirectory).
+        if (externalFolder == null && !root.exists()) return flowOf(emptyList())
         return walkDirectory(root)
     }
 
