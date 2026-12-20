@@ -1,0 +1,37 @@
+# Lemuroid-S: the portable LibretroDroid engine. No system headers (JNI, EGL, Oboe, Android): each
+# platform links this library and implements platform.h (see ../android for Android).
+cmake_minimum_required(VERSION 3.13.2)
+
+add_library(libretrodroid_core STATIC
+        libretrodroid.cpp
+        core.cpp
+        video.cpp
+        immersivemode.cpp
+        videolayout.cpp
+        renderers/renderer.cpp
+        renderers/es3/es3utils.cpp
+        renderers/es3/framebufferrenderer.cpp
+        renderers/es2/imagerendereres2.cpp
+        renderers/es3/imagerendereres3.cpp
+        audio.cpp
+        resamplers/linearresampler.cpp
+        resamplers/sincresampler.cpp
+        fpssync.cpp
+        environment.cpp
+        input.cpp
+        shadermanager.cpp
+        rumble.cpp
+        rumblestate.cpp
+        utils/utils.cpp
+        utils/libretrodroidexception.cpp
+        utils/rect.cpp
+        errorcodes.cpp
+)
+
+set_target_properties(libretrodroid_core PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_compile_features(libretrodroid_core PUBLIC cxx_std_17)
+target_compile_options(libretrodroid_core PRIVATE -Wall)
+target_include_directories(libretrodroid_core PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}
+        ${CMAKE_CURRENT_SOURCE_DIR}/../libretro/libretro-common/include
+)
