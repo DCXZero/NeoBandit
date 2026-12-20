@@ -1,0 +1,83 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+#include "doctest.h"
+#include "bios/bios.h"
+#include "util/files.h"
+
+#include <filesystem>
+#include <fstream>
+
+using namespace lemuroid;
+
+namespace {
+
+std::string tempDirectory() {
+    auto path = std::filesystem::temp_directory_path() / "lemuroid_bios_test";
+    std::filesystem::remove_all(path);
+    std::filesystem::create_directories(path);
+    return path.string();
+}
+
+void writeFile(const std::string& path, const std::string& content) {
+    std::ofstream(path, std::ios::binary) << content;
+}
+
+}
+
+TEST_CASE("CRC32 matches zip's") {
+    std::string text = "123456789";
+    CHECK(files::crc32(0, reinterpret_cast<const uint8_t*>(text.data()), text.size()) == 0xCBF43926u);
+    CHECK(files::crcToHex(0x0D973C9Du) == "0d973c9d");
+}
+
+TEST_CASE("BIOS found by CRC, then by name and size") {
+    auto byCrc = bios::find("whatever.bin", 1, std::string("8D8CB7E4"));
+    REQUIRE(byCrc);
+    CHECK(byCrc->byCrc);
+    CHECK(bios::supportedBios()[byCrc->index].libretroFileName == "scph5501.bin");
+
+    auto byName = bios::find("SCPH5501.BIN", 512 * 1024, std::nullopt);
+    REQUIRE(byName);
+    CHECK_FALSE(byName->byCrc);
+
+    CHECK_FALSE(bios::find("scph5501.bin", 1000, std::nullopt));
+    CHECK(bios::isKnownBiosName("nds7.bin", 16 * 1024));
+    CHECK(bios::isKnownBiosName("NeoGeo.zip", 123456));
+    CHECK_FALSE(bios::isKnownBiosName("mario.nes", 40976));
+}
+
+TEST_CASE("missing BIOS follow the game's region") {
+    const auto* segaCd = catalog::findSystemById("SEGACD");
+    REQUIRE(segaCd);
+    const auto& core = segaCd->cores.front();
+    std::string directory = tempDirectory();
+
+    auto missing = bios::missingBiosFiles(core, "Sonic CD (Europe)", directory);
+    REQUIRE(missing.size() == 1);
+    CHECK(missing[0] == "bios_CD_E.bin");
+
+    CHECK(bios::missingBiosFiles(core, "Sonic CD", directory).size() == 3);
+
+    writeFile(files::join(directory, "bios_CD_E.bin"), "x");
+    CHECK(bios::missingBiosFiles(core, "Sonic CD (Europe)", directory).empty());
+}
+
+TEST_CASE("import keeps a present copy and replaces an unverified one") {
+    std::string directory = tempDirectory();
+    auto byName = bios::find("lynxboot.img", 512, std::nullopt);
+    REQUIRE(byName);
+    std::string path = files::join(directory, "lynxboot.img");
+
+    CHECK(bios::planImport(directory, *byName, 5000).value() == path);
+
+    writeFile(path, "not the real bios");
+    CHECK_FALSE(bios::planImport(directory, *byName, 7300).has_value());
+    CHECK(files::modifiedTimeMs(path) == 7000);
+
+    auto byCrc = bios::find("lynxboot.img", 512, std::string("0D973C9D"));
+    REQUIRE(byCrc);
+    CHECK(bios::planImport(directory, *byCrc, 9000).value() == path);
+
+    bios::deleteBiosBefore(directory, 8000);
+    CHECK_FALSE(files::exists(path));
+}

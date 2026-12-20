@@ -1,0 +1,144 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Lemuroid-S, based on Lemuroid by Filippo Scognamiglio (BiosManager.kt).
+
+#include "bios.h"
+
+#include <algorithm>
+#include <regex>
+#include <unordered_map>
+
+#include "util/files.h"
+
+namespace lemuroid::bios {
+
+namespace {
+
+int64_t normalizeTimestamp(int64_t timestampMs) {
+    return (timestampMs / 1000) * 1000;
+}
+
+std::string baseName(const std::string& path) {
+    size_t slash = path.find_last_of('/');
+    return slash == std::string::npos ? path : path.substr(slash + 1);
+}
+
+const std::unordered_map<std::string, size_t>& crcLookup() {
+    static const auto lookup = [] {
+        std::unordered_map<std::string, size_t> result;
+        const auto& all = supportedBios();
+        for (size_t i = 0; i < all.size(); i++) {
+            if (all[i].externalCRC32) result.emplace(*all[i].externalCRC32, i);
+        }
+        return result;
+    }();
+    return lookup;
+}
+
+// BIOS filenames are standard, so every BIOS is also found by name (case-insensitive). None of these
+// names is a game in the database. A later entry with the same name wins, as in the original map.
+const std::unordered_map<std::string, size_t>& nameLookup() {
+    static const auto lookup = [] {
+        std::unordered_map<std::string, size_t> result;
+        const auto& all = supportedBios();
+        for (size_t i = 0; i < all.size(); i++) {
+            std::vector<std::string> names { baseName(all[i].libretroFileName) };
+            if (all[i].externalName) names.push_back(*all[i].externalName);
+            names.insert(names.end(), all[i].aliases.begin(), all[i].aliases.end());
+            for (const auto& name : names) result[files::lowercase(name)] = i;
+        }
+        return result;
+    }();
+    return lookup;
+}
+
+std::optional<size_t> findByName(const std::string& name, int64_t size) {
+    auto found = nameLookup().find(files::lowercase(name));
+    if (found == nameLookup().end()) return std::nullopt;
+    const auto& sizes = supportedBios()[found->second].sizes;
+    if (sizes && std::find(sizes->begin(), sizes->end(), size) == sizes->end()) return std::nullopt;
+    return found->second;
+}
+
+bool hasCrc(const std::string& path, const std::optional<std::string>& crc) {
+    if (!crc) return true;
+    auto actual = files::crc32Of(path);
+    return actual && files::crcToHex(*actual) == files::lowercase(*crc);
+}
+
+} // namespace
+
+std::optional<Match> find(const std::string& name, int64_t size, const std::optional<std::string>& crc) {
+    if (crc) {
+        auto found = crcLookup().find(*crc);
+        if (found != crcLookup().end()) return Match { found->second, true };
+    }
+    if (auto index = findByName(name, size)) return Match { *index, false };
+    return std::nullopt;
+}
+
+bool isKnownBiosName(const std::string& name, int64_t size) {
+    return findByName(name, size).has_value();
+}
+
+std::vector<std::string> missingBiosFiles(
+    const catalog::SystemCoreConfig& core,
+    const std::string& gameTitle,
+    const std::string& systemDirectory
+) {
+    // Labels in the title, e.g. "(Europe)" -> "Europe", in order, without repeats.
+    static const std::regex LABEL_REGEX("\\(([A-Za-z]+)\\)");
+    std::vector<std::string> labels;
+    for (auto it = std::sregex_iterator(gameTitle.begin(), gameTitle.end(), LABEL_REGEX);
+         it != std::sregex_iterator(); ++it) {
+        std::string label = (*it)[1].str();
+        if (std::find(labels.begin(), labels.end(), label) == labels.end()) labels.push_back(label);
+    }
+
+    std::vector<std::string> regional;
+    for (const auto& label : labels) {
+        for (const auto& bios : core.regionalBIOSFiles) {
+            if (bios.region == label) regional.push_back(bios.file);
+        }
+    }
+    if (regional.empty()) {
+        for (const auto& bios : core.regionalBIOSFiles) regional.push_back(bios.file);
+    }
+
+    std::vector<std::string> needed = core.requiredBIOSFiles;
+    needed.insert(needed.end(), regional.begin(), regional.end());
+
+    std::vector<std::string> missing;
+    for (const auto& file : needed) {
+        if (!files::exists(files::join(systemDirectory, file))) missing.push_back(file);
+    }
+    return missing;
+}
+
+std::vector<bool> detected(const std::string& systemDirectory) {
+    std::vector<bool> result;
+    for (const auto& bios : supportedBios()) {
+        result.push_back(files::exists(files::join(systemDirectory, bios.libretroFileName)));
+    }
+    return result;
+}
+
+void deleteBiosBefore(const std::string& systemDirectory, int64_t timestampMs) {
+    for (const auto& bios : supportedBios()) {
+        std::string path = files::join(systemDirectory, bios.libretroFileName);
+        if (files::modifiedTimeMs(path) < normalizeTimestamp(timestampMs)) files::remove(path);
+    }
+}
+
+std::optional<std::string> planImport(const std::string& systemDirectory, const Match& match, int64_t timestampMs) {
+    const auto& bios = supportedBios()[match.index];
+    std::string path = files::join(systemDirectory, bios.libretroFileName);
+    bool present = files::exists(path);
+    // A copy taken by name alone gives way to a file whose checksum matches.
+    bool replaceUnverified = match.byCrc && present && !hasCrc(path, bios.externalCRC32);
+    if (!replaceUnverified && present && files::setModifiedTimeMs(path, normalizeTimestamp(timestampMs))) {
+        return std::nullopt;
+    }
+    return path;
+}
+
+} // namespace lemuroid::bios

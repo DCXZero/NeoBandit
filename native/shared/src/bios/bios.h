@@ -1,0 +1,79 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Lemuroid-S, based on Lemuroid by Filippo Scognamiglio (Bios.kt, BiosManager.kt).
+
+#ifndef LEMUROID_SHARED_BIOS_H
+#define LEMUROID_SHARED_BIOS_H
+
+#include <cstdint>
+#include <optional>
+#include <string>
+#include <vector>
+
+#include "catalog/catalog.h"
+
+/** The BIOS files the cores need: which ones the app knows, finds and is missing. */
+namespace lemuroid::bios {
+
+struct Bios {
+    /** Its path in the system (BIOS) folder, e.g. "scph5501.bin" or "fbneo/neogeo.zip". */
+    std::string libretroFileName;
+    std::string md5;
+    std::string description;
+    /** The system's catalog id, e.g. "PSX". */
+    std::string systemId;
+    /** Uppercase CRC32 of a good dump; unknown for files matched by name only. */
+    std::optional<std::string> externalCRC32 = std::nullopt;
+    std::optional<std::string> externalName = std::nullopt;
+    /** Other names the same file goes by (other emulators' names for it). */
+    std::vector<std::string> aliases = {};
+    /**
+     * The sizes a good dump has, when known. A file matched by name only must have one of them, so an
+     * unrelated file with a common name ("firmware.bin") isn't taken.
+     */
+    std::optional<std::vector<int64_t>> sizes = std::nullopt;
+
+    const std::string& displayName() const { return externalName ? *externalName : libretroFileName; }
+};
+
+/** Every BIOS the app knows, in display order. */
+const std::vector<Bios>& supportedBios();
+
+struct Match {
+    /** Index in supportedBios(). */
+    size_t index;
+    /** Matched by checksum (else by name and size). */
+    bool byCrc;
+};
+
+/** The known BIOS a file is: by its CRC ("0D973C9D"), else by its standard name and size. */
+std::optional<Match> find(const std::string& name, int64_t size, const std::optional<std::string>& crc);
+
+/** Whether a file is a known BIOS by its name and size alone (without reading it). */
+bool isKnownBiosName(const std::string& name, int64_t size);
+
+/**
+ * BIOS files missing from [systemDirectory] to run a game named [gameTitle] with [core]. A core's
+ * regional files are needed for the regions in the title ("(Europe)"), or all of them when none.
+ */
+std::vector<std::string> missingBiosFiles(
+    const catalog::SystemCoreConfig& core,
+    const std::string& gameTitle,
+    const std::string& systemDirectory
+);
+
+/** For each of supportedBios(), whether it's in [systemDirectory]. */
+std::vector<bool> detected(const std::string& systemDirectory);
+
+/** Deletes known BIOS files last seen before [timestampMs] (a scan touches the ones it finds). */
+void deleteBiosBefore(const std::string& systemDirectory, int64_t timestampMs);
+
+/**
+ * Imports a found BIOS (a scan found [match] at [timestampMs]). Returns the path to copy the file to
+ * (the platform writes it to "<path>.tmp" and renames it), or nothing when the copy there is kept
+ * and was only marked as seen.
+ */
+std::optional<std::string> planImport(const std::string& systemDirectory, const Match& match, int64_t timestampMs);
+
+} // namespace lemuroid::bios
+
+#endif //LEMUROID_SHARED_BIOS_H
