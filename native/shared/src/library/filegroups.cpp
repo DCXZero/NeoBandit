@@ -2,9 +2,9 @@
 // Lemuroid-S, based on Lemuroid by Filippo Scognamiglio (StorageFilesMerger.kt).
 
 #include "filegroups.h"
+#include "../util/ascii.h"
 
 #include <algorithm>
-#include <regex>
 #include <set>
 
 namespace lemuroid::filegroups {
@@ -52,17 +52,59 @@ std::string trim(const std::string& text) {
     return text.substr(begin, end - begin + 1);
 }
 
-std::vector<std::string> firstGroupMatches(const std::string& text, const std::regex& pattern) {
+bool isRegexSpace(char c) {
+    return c == ' ' || c == '\t' || c == '\n' || c == '\v' || c == '\f' || c == '\r';
+}
+
+/** FILE "(.*)" in a line: from the first FILE " that has a closing quote, to the line's last quote. */
+std::optional<std::string> cueFile(const std::string& line) {
+    const std::string keyword = "FILE \"";
+    size_t at = 0;
+    while ((at = line.find(keyword, at)) != std::string::npos) {
+        size_t start = at + keyword.size();
+        // "." stops at line breaks.
+        size_t end = line.find_first_of("\r\n", start);
+        std::string rest = line.substr(start, end == std::string::npos ? std::string::npos : end - start);
+        size_t quote = rest.rfind('"');
+        if (quote != std::string::npos) return rest.substr(0, quote);
+        at++;
+    }
+    return std::nullopt;
+}
+
+/** ^\s*\d+\s+\d+\s+\d+\s+\d+\s+(?:"([^"]+)"|(\S+)) in a line: the track's file name. */
+std::optional<std::string> gdiFile(const std::string& line) {
+    size_t at = 0;
+    auto spaces = [&] {
+        size_t from = at;
+        while (at < line.size() && isRegexSpace(line[at])) at++;
+        return at > from;
+    };
+    auto digits = [&] {
+        size_t from = at;
+        while (at < line.size() && ascii::isDigit(line[at])) at++;
+        return at > from;
+    };
+    spaces();
+    for (int field = 0; field < 4; field++) {
+        if (!digits() || !spaces()) return std::nullopt;
+    }
+    if (at >= line.size()) return std::nullopt;
+    if (line[at] == '"') {
+        size_t close = line.find('"', at + 1);
+        if (close != std::string::npos && close > at + 1) return line.substr(at + 1, close - at - 1);
+    }
+    size_t end = at;
+    while (end < line.size() && !isRegexSpace(line[end])) end++;
+    return line.substr(at, end - at);
+}
+
+template <typename Match>
+std::vector<std::string> fileNames(const std::string& text, Match match) {
     std::vector<std::string> result;
     for (const auto& line : lines(text)) {
-        std::smatch match;
-        if (!std::regex_search(line, match, pattern)) continue;
-        for (size_t group = 1; group < match.size(); group++) {
-            if (match[group].matched && match[group].length() > 0) {
-                result.push_back(match[group].str());
-                break;
-            }
-        }
+        auto name = match(line);
+        if (name && !name->empty()) result.push_back(*name);
     }
     return result;
 }
@@ -111,13 +153,11 @@ bool isListFile(const std::string& name) {
 }
 
 std::vector<std::string> cueTracks(const std::string& text) {
-    static const std::regex pattern("FILE \"(.*)\"");
-    return firstGroupMatches(text, pattern);
+    return fileNames(text, cueFile);
 }
 
 std::vector<std::string> gdiTracks(const std::string& text) {
-    static const std::regex pattern(R"re(^\s*\d+\s+\d+\s+\d+\s+\d+\s+(?:"([^"]+)"|(\S+)))re");
-    return firstGroupMatches(text, pattern);
+    return fileNames(text, gdiFile);
 }
 
 std::vector<std::string> m3uEntries(const std::string& text) {

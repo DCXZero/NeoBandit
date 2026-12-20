@@ -86,17 +86,17 @@ std::vector<fs::path> entries(const std::string& root, const fs::path& folder) {
 
 } // namespace
 
-LinuxSensors::LinuxSensors(std::string root) : root(std::move(root)), gpuSearchesLeft(GPU_SEARCHES) {
+LinuxSensors::LinuxSensors(std::string rootPath) : root(std::move(rootPath)), gpuSearchesLeft(GPU_SEARCHES) {
     // Temperature sensors with what they measure: thermal zones (their type), then hwmon sensors (the
     // chip's name and the sensor's label), for devices that only have one of the two.
     std::vector<std::pair<std::string, std::string>> sensors;
-    for (const auto& zone : entries(this->root, THERMAL_DIR)) {
+    for (const auto& zone : entries(root, THERMAL_DIR)) {
         if (zone.filename().string().rfind("thermal_zone", 0) != 0) continue;
         if (auto type = readText((zone / "type").string())) sensors.emplace_back((zone / "temp").string(), lowercase(*type));
     }
-    for (const auto& chip : entries(this->root, HWMON_DIR)) {
+    for (const auto& chip : entries(root, HWMON_DIR)) {
         std::string chipName = lowercase(readText((chip / "name").string()).value_or(""));
-        for (const auto& input : entries(this->root, chip)) {
+        for (const auto& input : entries(root, chip)) {
             std::string name = input.filename().string();
             const std::string suffix = "_input";
             if (name.rfind("temp", 0) != 0 || name.size() < suffix.size() ||

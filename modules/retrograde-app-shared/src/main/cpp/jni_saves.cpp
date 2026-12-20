@@ -14,29 +14,9 @@ using namespace lemuroid;
 
 namespace {
 
-/** Byte array contents, released when it goes out of scope. */
-class Bytes {
-public:
-    Bytes(JNIEnv* env, jbyteArray array) : env(env), array(array) {
-        size = array != nullptr ? static_cast<size_t>(env->GetArrayLength(array)) : 0;
-        data = array != nullptr ? static_cast<uint8_t*>(env->GetPrimitiveArrayCritical(array, nullptr)) : nullptr;
-    }
-    ~Bytes() {
-        if (data != nullptr) env->ReleasePrimitiveArrayCritical(array, data, JNI_ABORT);
-    }
-    Bytes(const Bytes&) = delete;
-    Bytes& operator=(const Bytes&) = delete;
-
-    uint8_t* data;
-    size_t size;
-
-private:
-    JNIEnv* env;
-    jbyteArray array;
-};
-
 /** A copy of a byte array (for work that calls back into Java or takes long). */
 std::vector<uint8_t> copyBytes(JNIEnv* env, jbyteArray array) {
+    if (array == nullptr) return {};
     std::vector<uint8_t> result(static_cast<size_t>(env->GetArrayLength(array)));
     env->GetByteArrayRegion(array, 0, static_cast<jsize>(result.size()), reinterpret_cast<jbyte*>(result.data()));
     return result;
@@ -164,13 +144,10 @@ JNIEXPORT jobjectArray JNICALL SAVES(nativeSaveBackupPlan)(JNIEnv* env, jclass, 
 
 JNIEXPORT jboolean JNICALL SAVES(nativeShouldKeepSaveBackup)(JNIEnv* env, jclass, jbyteArray current, jbyteArray next, jboolean keepBackup) {
     return jni::guarded(env, JNI_FALSE, [&]() -> jboolean {
-        bool result;
-        {
-            Bytes currentBytes(env, current);
-            Bytes nextBytes(env, next);
-            result = saves::shouldKeepSaveBackup(currentBytes.data, currentBytes.size, nextBytes.data, nextBytes.size, keepBackup == JNI_TRUE);
-        }
-        return result ? JNI_TRUE : JNI_FALSE;
+        auto currentBytes = copyBytes(env, current);
+        auto nextBytes = copyBytes(env, next);
+        return saves::shouldKeepSaveBackup(currentBytes.data(), currentBytes.size(), nextBytes.data(), nextBytes.size(),
+                                           keepBackup == JNI_TRUE) ? JNI_TRUE : JNI_FALSE;
     });
 }
 

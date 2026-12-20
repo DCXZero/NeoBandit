@@ -5,6 +5,7 @@
 #include "numbers.h"
 
 #include <cerrno>
+#include <cstdint>
 #include <cstdlib>
 #include <limits>
 
@@ -14,7 +15,7 @@ namespace {
 
 class Parser {
 public:
-    explicit Parser(const std::string& text) : text(text) {}
+    explicit Parser(const std::string& source) : text(source) {}
 
     std::optional<Value> document() {
         Value result;

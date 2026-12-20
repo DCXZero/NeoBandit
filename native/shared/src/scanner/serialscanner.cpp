@@ -2,11 +2,11 @@
 // Lemuroid-S, based on Lemuroid by Filippo Scognamiglio (SerialScanner.kt).
 
 #include "serialscanner.h"
+#include "../util/ascii.h"
 
 #include <algorithm>
-#include <cctype>
+#include <array>
 #include <cstring>
-#include <regex>
 #include <vector>
 
 namespace lemuroid::scanner {
@@ -53,11 +53,7 @@ constexpr size_t SEGACD_REGION_OFFSET = 0x200;
 std::string extensionOf(const std::string& fileName) {
     size_t dot = fileName.find_last_of('.');
     if (dot == std::string::npos) return "";
-    std::string extension = fileName.substr(dot + 1);
-    std::transform(extension.begin(), extension.end(), extension.begin(), [](unsigned char c) {
-        return static_cast<char>(std::tolower(c));
-    });
-    return extension;
+    return ascii::lowercase(fileName.substr(dot + 1));
 }
 
 /** [size] bytes from [offset] as text, like Kotlin's US-ASCII decoding (other bytes become U+FFFD). */
@@ -123,38 +119,70 @@ std::vector<std::string> textSearch(
     return results;
 }
 
-std::optional<std::string> parsePSXSerial(const std::string& serial) {
-    static const std::regex PS_SERIAL_REGEX("^([A-Z]+)-?([0-9]+)");
-    static const std::regex PS_SERIAL_REGEX2("^([A-Z]+)_?([0-9]{3})\\.([0-9]{2})");
+bool isUpper(char c) { return c >= 'A' && c <= 'Z'; }
 
-    std::smatch match;
-    if (std::regex_search(serial, match, PS_SERIAL_REGEX)) {
-        return match[1].str() + "-" + match[2].str();
+/** The end of the run of characters from [at] that pass [test]. */
+template <typename Test>
+size_t runEnd(const std::string& text, size_t at, Test test) {
+    while (at < text.size() && test(text[at])) at++;
+    return at;
+}
+
+}
+
+std::optional<std::string> parsePSXSerial(const std::string& serial) {
+    // ^([A-Z]+)-?([0-9]+)
+    size_t lettersEnd = runEnd(serial, 0, isUpper);
+    if (lettersEnd == 0) return std::nullopt;
+    std::string letters = serial.substr(0, lettersEnd);
+    size_t at = lettersEnd < serial.size() && serial[lettersEnd] == '-' ? lettersEnd + 1 : lettersEnd;
+    size_t digitsEnd = runEnd(serial, at, ascii::isDigit);
+    if (digitsEnd > at) return letters + "-" + serial.substr(at, digitsEnd - at);
+    // ^([A-Z]+)_?([0-9]{3})\.([0-9]{2})
+    at = lettersEnd < serial.size() && serial[lettersEnd] == '_' ? lettersEnd + 1 : lettersEnd;
+    if (at + 6 > serial.size()) return std::nullopt;
+    for (size_t i : {0, 1, 2, 4, 5}) {
+        if (!ascii::isDigit(serial[at + i])) return std::nullopt;
     }
-    if (std::regex_search(serial, match, PS_SERIAL_REGEX2)) {
-        return match[1].str() + "-" + match[2].str() + match[3].str();
+    if (serial[at + 3] != '.') return std::nullopt;
+    return letters + "-" + serial.substr(at, 3) + serial.substr(at + 4, 2);
+}
+
+/** The first match of ([A-Z]+)?-?([0-9]+) ?-?([0-9]*) in [text]: prefix, number, postfix. */
+std::optional<std::array<std::string, 3>> segaCdSerialParts(const std::string& text) {
+    for (size_t start = 0; start < text.size(); start++) {
+        size_t lettersEnd = runEnd(text, start, isUpper);
+        size_t at = lettersEnd < text.size() && text[lettersEnd] == '-' ? lettersEnd + 1 : lettersEnd;
+        size_t numberEnd = runEnd(text, at, ascii::isDigit);
+        if (numberEnd == at) continue;
+        size_t next = numberEnd;
+        if (next < text.size() && text[next] == ' ') next++;
+        if (next < text.size() && text[next] == '-') next++;
+        size_t postfixEnd = runEnd(text, next, ascii::isDigit);
+        return std::array<std::string, 3> {
+            text.substr(start, lettersEnd - start),
+            text.substr(at, numberEnd - at),
+            text.substr(next, postfixEnd - next),
+        };
     }
     return std::nullopt;
 }
+
+namespace {
 
 DiskInfo extractInfoFor3DS(const uint8_t* data, size_t size) {
     return { asciiAt(data, size, N3DS_SERIAL_OFFSET, N3DS_SERIAL_SIZE), "3ds" };
 }
 
 DiskInfo extractInfoForSegaCD(const uint8_t* data, size_t size) {
-    static const std::regex SEGA_CD_REGEX("([A-Z]+)?-?([0-9]+) ?-?([0-9]*)");
-
     std::string rawSerial = asciiAt(data, size, SEGACD_SERIAL_OFFSET, SEGACD_SERIAL_SIZE);
     std::string regionId = asciiAt(data, size, SEGACD_REGION_OFFSET, 1);
 
     // The following rules come from here: https://github.com/libretro/RetroArch/pull/11719/files
     // and some guess work. They are by no means complete.
     std::vector<std::string> parts;
-    std::smatch match;
-    if (std::regex_search(rawSerial, match, SEGA_CD_REGEX)) {
-        std::string prefix = match[1].str();
-        std::string number = match[2].str();
-        std::string postfix = match[3].str();
+    if (auto match = segaCdSerialParts(rawSerial)) {
+        auto [prefix, number, postfix] = *match;
         if (regionId == "E") postfix = "50";
         if (postfix == "00") postfix = "";
         for (const auto& part : { prefix, number, postfix }) {

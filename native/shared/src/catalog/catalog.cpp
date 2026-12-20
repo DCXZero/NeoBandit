@@ -2,9 +2,10 @@
 // Lemuroid-S, based on Retrograde/Lemuroid by Filippo Scognamiglio (GameSystem.kt).
 
 #include "catalog.h"
+#include "../util/ascii.h"
 
 #include <algorithm>
-#include <cctype>
+#include <utility>
 
 #include "util/json.h"
 
@@ -13,10 +14,7 @@ namespace lemuroid::catalog {
 namespace {
 
 std::string lowercase(std::string text) {
-    std::transform(text.begin(), text.end(), text.begin(), [](unsigned char c) {
-        return static_cast<char>(std::tolower(c));
-    });
-    return text;
+    return ascii::lowercase(std::move(text));
 }
 
 bool isHidden(const GameSystem& system) {

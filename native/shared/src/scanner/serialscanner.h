@@ -6,6 +6,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <array>
 #include <optional>
 #include <string>
 
@@ -40,6 +41,12 @@ int maxCheckedZipEntries();
 
 /** True if a file's CRC should be computed: no serial found, and small enough to read quickly. */
 bool needsCrc(int64_t size, bool hasSerial);
+
+/** A PlayStation serial as the database writes it ("SLUS_012.34" -> "SLUS-01234"), if it is one. */
+std::optional<std::string> parsePSXSerial(const std::string& serial);
+
+/** The first ([A-Z]+)?-?([0-9]+) ?-?([0-9]*) in a Sega CD header's serial: prefix, number, postfix. */
+std::optional<std::array<std::string, 3>> segaCdSerialParts(const std::string& text);
 
 } // namespace lemuroid::scanner
 

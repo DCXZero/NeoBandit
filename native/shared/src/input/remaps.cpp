@@ -2,7 +2,6 @@
 
 #include "remaps.h"
 
-#include <cctype>
 #include <optional>
 
 #include "catalog/catalog.h"

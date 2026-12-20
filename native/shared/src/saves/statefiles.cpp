@@ -138,6 +138,7 @@ std::optional<std::vector<uint8_t>> findRastateBlock(const std::vector<uint8_t>&
 } // namespace
 
 std::vector<uint8_t> encodeRzip(const uint8_t* state, size_t size) {
+    if (size > MAX_STATE_SIZE) return {};
     std::vector<uint8_t> out;
     out.reserve(size / 2 + RZIP_HEADER_SIZE);
     out.insert(out.end(), RZIP_MAGIC, RZIP_MAGIC + 6);
@@ -160,6 +161,8 @@ std::vector<uint8_t> encodeRzip(const uint8_t* state, size_t size) {
 }
 
 std::optional<std::vector<uint8_t>> decode(const uint8_t* data, size_t size) {
+    // zlib takes 32-bit sizes; no state file is this big.
+    if (size > 0xFFFFFFFFu) return std::nullopt;
     std::optional<std::vector<uint8_t>> unpacked;
     if (startsWith(data, size, RZIP_MAGIC)) {
         unpacked = decodeRzip(data, size);

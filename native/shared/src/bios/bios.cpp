@@ -2,9 +2,9 @@
 // Lemuroid-S, based on Lemuroid by Filippo Scognamiglio (BiosManager.kt).
 
 #include "bios.h"
+#include "../util/ascii.h"
 
 #include <algorithm>
-#include <regex>
 #include <unordered_map>
 
 #include "util/files.h"
@@ -80,17 +80,31 @@ bool isKnownBiosName(const std::string& name, int64_t size) {
     return findByName(name, size).has_value();
 }
 
+std::vector<std::string> titleLabels(const std::string& title) {
+    // \(([A-Za-z]+)\)
+    std::vector<std::string> labels;
+    size_t at = 0;
+    while ((at = title.find('(', at)) != std::string::npos) {
+        size_t end = at + 1;
+        while (end < title.size() && ascii::isAlpha(title[end])) end++;
+        if (end > at + 1 && end < title.size() && title[end] == ')') {
+            labels.push_back(title.substr(at + 1, end - at - 1));
+            at = end + 1;
+        } else {
+            at++;
+        }
+    }
+    return labels;
+}
+
 std::vector<std::string> missingBiosFiles(
     const catalog::SystemCoreConfig& core,
     const std::string& gameTitle,
     const std::string& systemDirectory
 ) {
     // Labels in the title, e.g. "(Europe)" -> "Europe", in order, without repeats.
-    static const std::regex LABEL_REGEX("\\(([A-Za-z]+)\\)");
     std::vector<std::string> labels;
-    for (auto it = std::sregex_iterator(gameTitle.begin(), gameTitle.end(), LABEL_REGEX);
-         it != std::sregex_iterator(); ++it) {
-        std::string label = (*it)[1].str();
+    for (const auto& label : titleLabels(gameTitle)) {
         if (std::find(labels.begin(), labels.end(), label) == labels.end()) labels.push_back(label);
     }
 

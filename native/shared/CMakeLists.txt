@@ -46,6 +46,7 @@ if (LEMUROID_SHARED_TESTS)
             tests/main.cpp
             tests/numbers_test.cpp
             tests/video_stats_test.cpp
+            tests/regex_parity_test.cpp
             tests/serialscanner_test.cpp
             tests/catalog_test.cpp
             tests/bios_test.cpp

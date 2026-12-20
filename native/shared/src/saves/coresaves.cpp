@@ -2,8 +2,8 @@
 // Lemuroid-S: CoreSavesBackup.kt.
 
 #include "coresaves.h"
+#include "../util/ascii.h"
 
-#include <regex>
 #include <set>
 #include <vector>
 
@@ -12,16 +12,6 @@
 namespace lemuroid::coresaves {
 
 namespace {
-
-const std::regex& azaharSaves() {
-    static const std::regex pattern(R"(^azahar/sdmc/nintendo 3ds/[^/]+/[^/]+/(title/[^/]+/[^/]+/data|extdata)(/|$))");
-    return pattern;
-}
-
-const std::regex& backupSuffix() {
-    static const std::regex pattern(R"(\.bak\d+$)");
-    return pattern;
-}
 
 const std::set<std::string> SKIPPED_FOLDERS = {"cache", "shaders", "shadercache", "textures", "screenshots"};
 
@@ -38,6 +28,26 @@ std::vector<std::string> split(const std::string& path) {
 
 bool startsWith(const std::string& text, const std::string& prefix) {
     return text.compare(0, prefix.size(), prefix) == 0;
+}
+
+/**
+ * ^azahar/sdmc/nintendo 3ds/[^/]+/[^/]+/(title/[^/]+/[^/]+/data|extdata)(/|$): a 3DS save folder
+ * (or something in one).
+ */
+bool isAzaharSave(const std::string& path) {
+    auto parts = split(path);
+    auto named = [&](size_t index) { return index < parts.size() && !parts[index].empty(); };
+    if (parts.size() < 6 || parts[0] != "azahar" || parts[1] != "sdmc" || parts[2] != "nintendo 3ds") return false;
+    if (!named(3) || !named(4)) return false;
+    if (parts[5] == "extdata") return true;
+    return parts[5] == "title" && named(6) && named(7) && parts.size() >= 9 && parts[8] == "data";
+}
+
+/** \.bak\d+$ */
+bool hasBackupSuffix(const std::string& name) {
+    size_t end = name.size();
+    while (end > 0 && ascii::isDigit(name[end - 1])) end--;
+    return end < name.size() && end >= 4 && name.compare(end - 4, 4, ".bak") == 0;
 }
 
 /** "azahar", "azahar/sdmc", ".../title/<high>/<low>"... on the way to the 3DS save folders. */
@@ -74,7 +84,7 @@ bool isCoreSaveFolder(const std::string& path) {
     }
     if (lower == "psp") return true;
     if (startsWith(lower, "psp/")) return lower == "psp/savedata" || startsWith(lower, "psp/savedata/");
-    if (startsWith(lower, "azahar")) return std::regex_search(lower + "/", azaharSaves()) || isAzaharParent(lower);
+    if (startsWith(lower, "azahar")) return isAzaharSave(lower + "/") || isAzaharParent(lower);
     return true;
 }
 
@@ -83,7 +93,7 @@ bool isCoreSave(const std::string& path, int64_t size) {
     std::string lower = files::lowercase(path);
     auto slash = lower.rfind('/');
     std::string name = slash == std::string::npos ? lower : lower.substr(slash + 1);
-    if ((name.size() >= 4 && name.compare(name.size() - 4, 4, ".tmp") == 0) || std::regex_search(name, backupSuffix())) {
+    if ((name.size() >= 4 && name.compare(name.size() - 4, 4, ".tmp") == 0) || hasBackupSuffix(name)) {
         return false;
     }
     // Lemuroid's own battery saves (and their backups) kept here while the Lemuroid-S folder
@@ -92,12 +102,12 @@ bool isCoreSave(const std::string& path, int64_t size) {
     std::string parent = slash == std::string::npos ? std::string() : lower.substr(0, slash);
     if (!parent.empty() && !isCoreSaveFolder(parent)) return false;
     if (startsWith(lower, "psp/")) return startsWith(lower, "psp/savedata/");
-    if (startsWith(lower, "azahar/")) return std::regex_search(lower, azaharSaves());
+    if (startsWith(lower, "azahar/")) return isAzaharSave(lower);
     return true;
 }
 
 bool isFileOrBackup(const std::string& name, const std::string& file) {
-    return name == file || (startsWith(name, file + ".bak") && std::regex_search(name, backupSuffix()));
+    return name == file || (startsWith(name, file + ".bak") && hasBackupSuffix(name));
 }
 
 int backupsToKeep(int64_t size) {

@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "files.h"
+#include "ascii.h"
 
 #include <algorithm>
+#include <chrono>
+#include <utility>
 #include <array>
-#include <cctype>
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
@@ -52,26 +54,48 @@ bool setModifiedTimeMs(const std::string& path, int64_t timeMs) {
     return utimensat(AT_FDCWD, path.c_str(), times, 0) == 0;
 }
 #else
-// Windows: through std::filesystem, whose clock there counts from 1601 in 100 ns steps.
+// Windows: through std::filesystem. Its file clock differs between standard libraries (MSVC's counts
+// from 1601 in 100 ns steps; MinGW's libstdc++ converts with to_sys/from_sys).
 namespace {
+
+#ifdef _MSC_VER
 constexpr int64_t WINDOWS_TO_UNIX_MS = 11644473600000LL;
+
+int64_t toUnixMs(std::filesystem::file_time_type time) {
+    return std::chrono::duration_cast<std::chrono::milliseconds>(time.time_since_epoch()).count() - WINDOWS_TO_UNIX_MS;
 }
+
+std::filesystem::file_time_type fromUnixMs(int64_t timeMs) {
+    return std::filesystem::file_time_type {
+        std::chrono::duration_cast<std::filesystem::file_time_type::duration>(
+            std::chrono::milliseconds(timeMs + WINDOWS_TO_UNIX_MS))
+    };
+}
+#else
+int64_t toUnixMs(std::filesystem::file_time_type time) {
+    auto system = std::filesystem::file_time_type::clock::to_sys(time);
+    return std::chrono::duration_cast<std::chrono::milliseconds>(system.time_since_epoch()).count();
+}
+
+std::filesystem::file_time_type fromUnixMs(int64_t timeMs) {
+    std::chrono::sys_time<std::chrono::milliseconds> system {std::chrono::milliseconds(timeMs)};
+    return std::chrono::time_point_cast<std::filesystem::file_time_type::duration>(
+        std::filesystem::file_time_type::clock::from_sys(system));
+}
+#endif
+
+} // namespace
 
 int64_t modifiedTimeMs(const std::string& path) {
     std::error_code error;
     auto time = std::filesystem::last_write_time(pathOf(path), error);
     if (error) return 0;
-    auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(time.time_since_epoch()).count();
-    return ms - WINDOWS_TO_UNIX_MS;
+    return toUnixMs(time);
 }
 
 bool setModifiedTimeMs(const std::string& path, int64_t timeMs) {
     std::error_code error;
-    std::filesystem::file_time_type time {
-        std::chrono::duration_cast<std::filesystem::file_time_type::duration>(
-            std::chrono::milliseconds(timeMs + WINDOWS_TO_UNIX_MS))
-    };
-    std::filesystem::last_write_time(pathOf(path), time, error);
+    std::filesystem::last_write_time(pathOf(path), fromUnixMs(timeMs), error);
     return !error;
 }
 #endif
@@ -126,10 +150,7 @@ std::string crcToHex(uint32_t crc) {
 }
 
 std::string lowercase(std::string text) {
-    std::transform(text.begin(), text.end(), text.begin(), [](unsigned char c) {
-        return static_cast<char>(std::tolower(c));
-    });
-    return text;
+    return ascii::lowercase(std::move(text));
 }
 
 } // namespace lemuroid::files

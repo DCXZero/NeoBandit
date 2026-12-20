@@ -2,9 +2,9 @@
 // Lemuroid-S, based on Lemuroid by Filippo Scognamiglio (SavesManager.kt, StatesManager.kt).
 
 #include "saves.h"
+#include "../util/ascii.h"
 
 #include <algorithm>
-#include <regex>
 
 #include "../util/json.h"
 #include "../util/jsonreader.h"
@@ -65,15 +65,22 @@ std::vector<std::string> retroArchStateNames(const std::string& romFileName) {
 }
 
 std::optional<std::string> stateStem(const std::string& fileName) {
-    static const std::regex suffix(R"(\.state(\d|\.auto)$)");
     std::string name = fileName;
     const std::string metadata = ".metadata";
     if (name.size() >= metadata.size() && name.compare(name.size() - metadata.size(), metadata.size(), metadata) == 0) {
         name.resize(name.size() - metadata.size());
     }
-    std::smatch match;
-    if (!std::regex_search(name, match, suffix)) return std::nullopt;
-    return name.substr(0, static_cast<size_t>(match.position(0)));
+    // \.state(\d|\.auto)$
+    const std::string state = ".state";
+    const std::string autoState = ".state.auto";
+    if (name.size() >= autoState.size() && name.compare(name.size() - autoState.size(), autoState.size(), autoState) == 0) {
+        return name.substr(0, name.size() - autoState.size());
+    }
+    if (name.size() >= state.size() + 1 && ascii::isDigit(name.back()) &&
+        name.compare(name.size() - state.size() - 1, state.size(), state) == 0) {
+        return name.substr(0, name.size() - state.size() - 1);
+    }
+    return std::nullopt;
 }
 
 int backupsToKeep(int64_t stateFileSize) {

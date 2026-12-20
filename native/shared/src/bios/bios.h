@@ -55,6 +55,9 @@ bool isKnownBiosName(const std::string& name, int64_t size);
  * BIOS files missing from [systemDirectory] to run a game named [gameTitle] with [core]. A core's
  * regional files are needed for the regions in the title ("(Europe)"), or all of them when none.
  */
+/** The one-word labels in parentheses of a title, in order: "Game (Europe) (Rev 1)" -> {"Europe"}. */
+std::vector<std::string> titleLabels(const std::string& title);
+
 std::vector<std::string> missingBiosFiles(
     const catalog::SystemCoreConfig& core,
     const std::string& gameTitle,

@@ -2,9 +2,9 @@
 // Lemuroid-S: Cheat.kt, ChtFile.kt, CheatFileImport.kt, CheatIndex.kt, CheatStore.kt, FbneoCheats.kt.
 
 #include "cheats.h"
+#include "../util/ascii.h"
 
 #include <algorithm>
-#include <cctype>
 #include <charconv>
 #include <climits>
 #include <map>
@@ -103,7 +103,7 @@ std::string quote(const std::string& value) {
     for (char c : value) {
         if (c == '\\') result += "\\\\";
         else if (c == '"') result += "\\\"";
-        else if (c == '\n') result += ' ';
+        else if (c == '\n' || c == '\r') result += ' '; // a line break would split the line
         else result += c;
     }
     return result + "\"";
@@ -114,7 +114,7 @@ bool parseLine(const std::string& line, std::string& key, std::string& value) {
     size_t i = 0;
     while (i < line.size() && isSpace(line[i])) i++;
     size_t keyStart = i;
-    while (i < line.size() && (std::isalnum(static_cast<unsigned char>(line[i])) || line[i] == '_')) i++;
+    while (i < line.size() && (ascii::isAlnum(line[i]) || line[i] == '_')) i++;
     if (i == keyStart) return false;
     key = line.substr(keyStart, i - keyStart);
     while (i < line.size() && isSpace(line[i])) i++;

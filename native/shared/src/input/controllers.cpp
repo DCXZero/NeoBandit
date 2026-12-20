@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "controllers.h"
+#include "../util/ascii.h"
 
 #include <algorithm>
-#include <cctype>
 #include <set>
 
 namespace lemuroid::input {
@@ -25,7 +25,7 @@ bool textAt(const std::vector<uint8_t>& head, size_t at, const std::string& valu
 bool endsWithIgnoreCase(const std::string& text, const std::string& suffix) {
     if (text.size() < suffix.size()) return false;
     return std::equal(suffix.begin(), suffix.end(), text.end() - static_cast<long>(suffix.size()), [](char a, char b) {
-        return std::tolower(static_cast<unsigned char>(a)) == std::tolower(static_cast<unsigned char>(b));
+        return ascii::lower(a) == ascii::lower(b);
     });
 }
 
@@ -59,7 +59,7 @@ std::string normalize(const std::string& title) {
     }
     std::string result;
     for (char c : withoutTags) {
-        auto lower = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+        char lower = ascii::lower(c);
         if ((lower >= 'a' && lower <= 'z') || (lower >= '0' && lower <= '9')) result.push_back(lower);
     }
     return result;
