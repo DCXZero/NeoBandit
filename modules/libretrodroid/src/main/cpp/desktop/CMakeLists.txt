@@ -1,0 +1,33 @@
+# Lemuroid-S: LibretroDroid on Linux = the portable engine (../core) + a Linux platform layer.
+# Today it builds the headless runner (lemuroid-headless), which runs real libretro cores offscreen
+# through OpenGL ES (Mesa EGL) and checks pictures, sound, input, states and save memory.
+#
+#   cmake -S modules/libretrodroid/src/main/cpp/desktop -B build-desktop -G Ninja
+#   ninja -C build-desktop && build-desktop/lemuroid-headless --help
+cmake_minimum_required(VERSION 3.13.2)
+project(lemuroid_desktop CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE RelWithDebInfo)
+endif()
+
+add_subdirectory(../core core)
+
+find_library(EGL_LIBRARY EGL REQUIRED)
+find_library(GLES_LIBRARY GLESv2 REQUIRED)
+
+add_executable(lemuroid-headless
+        headless/main.cpp
+        platform_linux.cpp
+)
+target_include_directories(lemuroid-headless PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_options(lemuroid-headless PRIVATE -Wall -Wextra)
+target_link_libraries(lemuroid-headless
+        libretrodroid_core
+        ${EGL_LIBRARY}
+        ${GLES_LIBRARY}
+        ${CMAKE_DL_LIBS}
+        pthread
+)

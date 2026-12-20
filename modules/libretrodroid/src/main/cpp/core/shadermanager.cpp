@@ -1781,7 +1781,10 @@ ShaderManager::Chain ShaderManager::getShader(const ShaderManager::Config& confi
             false
         };
     }
-}
+    }
+    // Lemuroid-S: an unknown type (the number comes from the app) draws with the default shader
+    // instead of running off the end of the function.
+    return { { { defaultShaderVertex, defaultShaderFragment, true, 1.0 } }, true };
 }
 
 std::string ShaderManager::buildDefines(

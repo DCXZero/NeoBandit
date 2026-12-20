@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# Lemuroid-S: builds the headless runner, downloads a few Linux libretro cores from the libretro
+# buildbot, makes the test ROMs and runs every check (pictures, sound, input, states, save memory,
+# all shaders on OpenGL ES 2 and 3). Needs cmake, ninja, python3, curl, unzip and Mesa EGL/GLES.
+#
+#   modules/libretrodroid/src/main/cpp/desktop/headless/run-tests.sh [WORK_DIR]
+#
+# SANITIZE=1 builds with AddressSanitizer and UndefinedBehaviorSanitizer (clang).
+set -euo pipefail
+
+HERE="$(cd "$(dirname "$0")" && pwd)"
+WORK="$(mkdir -p "${1:-${TMPDIR:-/tmp}/lemuroid-headless}" && cd "${1:-${TMPDIR:-/tmp}/lemuroid-headless}" && pwd)"
+BUILD="$WORK/build"
+mkdir -p "$WORK/cores" "$WORK/roms" "$WORK/out"
+
+CMAKE_ARGS=(-G Ninja)
+if [[ "${SANITIZE:-0}" == 1 ]]; then
+    CMAKE_ARGS+=(-DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_COMPILER=clang++
+        "-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer")
+    export ASAN_OPTIONS=detect_leaks=0
+fi
+cmake -S "$HERE/.." -B "$BUILD" "${CMAKE_ARGS[@]}" > /dev/null
+ninja -C "$BUILD" > /dev/null
+RUNNER="$BUILD/lemuroid-headless"
+
+for core in fceumm gambatte mgba 2048; do
+    if [[ ! -f "$WORK/cores/${core}_libretro.so" ]]; then
+        curl -sfL -o "$WORK/cores/$core.zip" \
+            "https://buildbot.libretro.com/nightly/linux/x86_64/latest/${core}_libretro.so.zip"
+        unzip -oq "$WORK/cores/$core.zip" -d "$WORK/cores" && rm "$WORK/cores/$core.zip"
+    fi
+done
+python3 "$HERE/testroms/make_nes.py" "$WORK/roms/test.nes"
+python3 "$HERE/testroms/make_gb.py" "$WORK/roms/test.gb"
+
+failures=0
+check() {
+    local name="$1"; shift
+    if output=$(LEMUROID_LOG=error "$RUNNER" --system "$WORK/out" --saves "$WORK/out" "$@" 2>&1); then
+        echo "ok    $name"
+    else
+        echo "FAIL  $name"; echo "$output" | sed 's/^/      /'
+        failures=$((failures + 1))
+    fi
+}
+
+ALL=(--frames 300 --press 100:a:30 --expect-picture --expect-audio --expect-input --check-state --check-sram)
+check "fceumm (NES)" --core "$WORK/cores/fceumm_libretro.so" --game "$WORK/roms/test.nes" "${ALL[@]}"
+check "gambatte (GB)" --core "$WORK/cores/gambatte_libretro.so" --game "$WORK/roms/test.gb" "${ALL[@]}"
+check "mgba (GB)" --core "$WORK/cores/mgba_libretro.so" --game "$WORK/roms/test.gb" "${ALL[@]}"
+# 2048 runs without a game. No state check: it seeds its random tiles from the clock.
+check "2048 (no game)" --core "$WORK/cores/2048_libretro.so" --frames 200 --press 30:start:5 --press 90:right:5 \
+    --expect-picture --expect-input
+for shader in default crt lcd sharp cut cut2 cut3 scale2x xbr; do
+    for gles in 3 2; do
+        check "shader $shader, OpenGL ES $gles" --core "$WORK/cores/fceumm_libretro.so" \
+            --game "$WORK/roms/test.nes" --frames 60 --shader "$shader" --gles "$gles" --expect-picture
+    done
+done
+
+if (( failures > 0 )); then echo "$failures check(s) failed"; exit 1; fi
+echo "all checks passed"
