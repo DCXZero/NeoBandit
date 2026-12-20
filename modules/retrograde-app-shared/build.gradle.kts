@@ -51,6 +51,8 @@ android {
     namespace = "com.swordfish.lemuroid.lib"
 
     defaultConfig {
+        consumerProguardFiles("consumer-rules.pro")
+
         externalNativeBuild {
             cmake {
                 arguments += "-DANDROID_STL=c++_static"

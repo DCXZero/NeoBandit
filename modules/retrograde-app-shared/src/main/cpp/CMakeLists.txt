@@ -7,6 +7,7 @@ add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../../../../native/shared lemuro
 add_library(lemuroidshared SHARED
         jniutils.cpp
         jni_scanner.cpp
+        jni_catalog.cpp
 )
 
 target_compile_options(lemuroidshared PRIVATE -Wall)

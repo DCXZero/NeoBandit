@@ -5,10 +5,13 @@ project(lemuroid_shared CXX)
 
 add_library(lemuroid_shared STATIC
         src/scanner/serialscanner.cpp
+        src/catalog/catalog.cpp
+        src/catalog/systems.cpp
+        src/util/json.cpp
 )
 
 set_target_properties(lemuroid_shared PROPERTIES POSITION_INDEPENDENT_CODE ON)
-target_compile_features(lemuroid_shared PUBLIC cxx_std_17)
+target_compile_features(lemuroid_shared PUBLIC cxx_std_20)
 target_compile_options(lemuroid_shared PRIVATE -Wall -Wextra)
 target_include_directories(lemuroid_shared PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
@@ -18,6 +21,7 @@ if (LEMUROID_SHARED_TESTS)
     add_executable(lemuroid_shared_tests
             tests/main.cpp
             tests/serialscanner_test.cpp
+            tests/catalog_test.cpp
     )
     target_include_directories(lemuroid_shared_tests PRIVATE third_party)
     target_link_libraries(lemuroid_shared_tests lemuroid_shared)

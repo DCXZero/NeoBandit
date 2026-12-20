@@ -4,154 +4,47 @@ import android.content.SharedPreferences
 import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.lib.core.assetsmanager.NoAssetsManager
 import com.swordfish.lemuroid.lib.core.assetsmanager.PPSSPPAssetsManager
+import com.swordfish.lemuroid.lib.nativelib.NativeCatalog
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 
-enum class CoreID(
-    val coreName: String,
-    val coreDisplayName: String,
-    val libretroFileName: String,
-) {
-    STELLA(
-        "stella",
-        "Stella",
-        "libstella_libretro_android.so",
-    ),
-    FCEUMM(
-        "fceumm",
-        "FCEUmm",
-        "libfceumm_libretro_android.so",
-    ),
-    SNES9X(
-        "snes9x",
-        "Snes9x",
-        "libsnes9x_libretro_android.so",
-    ),
-    GENESIS_PLUS_GX(
-        "genesis_plus_gx",
-        "Genesis Plus GX",
-        "libgenesis_plus_gx_libretro_android.so",
-    ),
-    GAMBATTE(
-        "gambatte",
-        "Gambatte",
-        "libgambatte_libretro_android.so",
-    ),
-    MGBA(
-        "mgba",
-        "mGBA",
-        "libmgba_libretro_android.so",
-    ),
-    MUPEN64_PLUS_NEXT(
-        "mupen64plus_next_gles3",
-        "Mupen64Plus",
-        "libmupen64plus_next_gles3_libretro_android.so",
-    ),
-    PCSX_REARMED(
-        "pcsx_rearmed",
-        "PCSXReARMed",
-        "libpcsx_rearmed_libretro_android.so",
-    ),
-    PPSSPP(
-        "ppsspp",
-        "PPSSPP",
-        "libppsspp_libretro_android.so",
-    ),
-    FBNEO(
-        "fbneo",
-        "FBNeo",
-        "libfbneo_libretro_android.so",
-    ),
-    MAME2003PLUS(
-        "mame2003_plus",
-        "MAME2003 Plus",
-        "libmame2003_plus_libretro_android.so",
-    ),
-    MELONDS(
-        "melondsds",
-        "melonDS DS",
-        "libmelondsds_libretro_android.so",
-    ),
-    HANDY(
-        "handy",
-        "Handy",
-        "libhandy_libretro_android.so",
-    ),
-    MEDNAFEN_PCE_FAST(
-        "mednafen_pce_fast",
-        "PCEFast",
-        "libmednafen_pce_fast_libretro_android.so",
-    ),
-    PROSYSTEM(
-        "prosystem",
-        "ProSystem",
-        "libprosystem_libretro_android.so",
-    ),
-    MEDNAFEN_NGP(
-        "mednafen_ngp",
-        "Mednafen NGP",
-        "libmednafen_ngp_libretro_android.so",
-    ),
-    MEDNAFEN_WSWAN(
-        "mednafen_wswan",
-        "Beetle Cygne",
-        "libmednafen_wswan_libretro_android.so",
-    ),
-    CITRA(
-        "azahar",
-        "Azahar",
-        "libazahar_libretro_android.so",
-    ),
-    DOSBOX_PURE(
-        "dosbox_pure",
-        "DosBox Pure",
-        "libdosbox_pure_libretro_android.so",
-    ),
-    PICODRIVE(
-        "picodrive",
-        "PicoDrive",
-        "libpicodrive_libretro_android.so",
-    ),
-    A5200(
-        "a5200",
-        "a5200",
-        "liba5200_libretro_android.so",
-    ),
-    FLYCAST(
-        "flycast",
-        "Flycast",
-        "libflycast_libretro_android.so",
-    ),
-    NEOCD(
-        "neocd",
-        "NeoCD",
-        "libneocd_libretro_android.so",
-    ),
-    MEDNAFEN_VB(
-        "mednafen_vb",
-        "Beetle VB",
-        "libmednafen_vb_libretro_android.so",
-    ),
-    POKEMINI(
-        "pokemini",
-        "PokeMini",
-        "libpokemini_libretro_android.so",
-    ),
-    VECX(
-        "vecx",
-        "vecx",
-        "libvecx_libretro_android.so",
-    ),
-    GEARCOLECO(
-        "gearcoleco",
-        "Gearcoleco",
-        "libgearcoleco_libretro_android.so",
-    ),
-    FREEINTV(
-        "freeintv",
-        "FreeIntv",
-        "libfreeintv_libretro_android.so",
-    ),
+/**
+ * The cores. Lemuroid-S: their details are in the shared C++ catalog
+ * (native/shared/src/catalog/systems.cpp); the names here must match its core ids.
+ */
+enum class CoreID {
+    STELLA,
+    FCEUMM,
+    SNES9X,
+    GENESIS_PLUS_GX,
+    GAMBATTE,
+    MGBA,
+    MUPEN64_PLUS_NEXT,
+    PCSX_REARMED,
+    PPSSPP,
+    FBNEO,
+    MAME2003PLUS,
+    MELONDS,
+    HANDY,
+    MEDNAFEN_PCE_FAST,
+    PROSYSTEM,
+    MEDNAFEN_NGP,
+    MEDNAFEN_WSWAN,
+    CITRA,
+    DOSBOX_PURE,
+    PICODRIVE,
+    A5200,
+    FLYCAST,
+    NEOCD,
+    MEDNAFEN_VB,
+    POKEMINI,
+    VECX,
+    GEARCOLECO,
+    FREEINTV,
     ;
+
+    val coreName: String get() = NativeCatalog.core(this).coreName
+    val coreDisplayName: String get() = NativeCatalog.core(this).displayName
+    val libretroFileName: String get() = NativeCatalog.core(this).libretroFileName
 
     companion object {
         fun getAssetManager(coreID: CoreID): AssetsManager =
