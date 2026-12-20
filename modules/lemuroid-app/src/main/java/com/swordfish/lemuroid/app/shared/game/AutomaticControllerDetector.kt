@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.app.shared.game
 
+import com.swordfish.lemuroid.lib.nativelib.NativeInput
 import com.swordfish.lemuroid.lib.storage.RomFiles
 import timber.log.Timber
 import java.io.FileInputStream
@@ -19,35 +20,19 @@ import java.util.zip.ZipInputStream
  * - WonderSwan: the cartridge footer says whether the game is played held vertically.
  */
 object AutomaticControllerDetector {
-    /** Sega header: controllers the game supports (16 bytes from 0x190). */
-    private const val IO_SUPPORT_OFFSET = 0x190
-    private const val IO_SUPPORT_LENGTH = 16
-    private const val SMD_HEADER = 512
-    private const val SMD_BLOCK = 16384
-    private const val READ_BYTES = SMD_HEADER + SMD_BLOCK
+    /** Read from the start of the game: enough for a .smd's header and first block. */
+    private const val READ_BYTES = NativeInput.SEGA_HEAD_BYTES
 
     fun segaSixButtons(
         gameFiles: RomFiles,
         title: String,
     ): Boolean {
-        if (normalize(title) in SIX_BUTTON_TITLES) return true
         val io = runCatching { readIoSupport(gameFiles) }.onFailure { Timber.w(it) }.getOrNull()
-        return when {
-            io == null -> true
-            '6' in io -> true
-            'J' in io -> false
-            else -> true
-        }
+        return NativeInput.segaSixButtons(title, io)
     }
-
-    /** RETRO_DEVICE_ID_JOYPAD_ B, Y, A, X, L, R: the six buttons an arcade game can use. */
-    private val ARCADE_BUTTONS = setOf(0, 1, 8, 9, 10, 11)
 
     /** null when the core said nothing about the game's buttons. */
-    fun arcadeSixButtons(joypadButtons: IntArray): Boolean? {
-        if (joypadButtons.isEmpty()) return null
-        return joypadButtons.count { it in ARCADE_BUTTONS } >= 5
-    }
+    fun arcadeSixButtons(joypadButtons: IntArray): Boolean? = NativeInput.arcadeSixButtons(joypadButtons)
 
     /**
      * WonderSwan: the last 10 bytes of the ROM are its footer; bit 0 of its 7th byte is set for games
@@ -68,10 +53,10 @@ object AutomaticControllerDetector {
                     channel.read(buffer, size - WS_FOOTER)
                     buffer.array().takeIf { buffer.position() == WS_FOOTER }
                 }
-            tail?.let { it[6].toInt() and 1 == 1 }
+            tail?.let { NativeInput.wonderSwanVertical(it) }
         }.onFailure { Timber.w(it) }.getOrNull()
 
-    private const val WS_FOOTER = 10
+    private const val WS_FOOTER = NativeInput.WONDERSWAN_FOOTER_BYTES
 
     private fun readZipEntryTail(
         channel: FileChannel,
@@ -97,7 +82,7 @@ object AutomaticControllerDetector {
         }
     }
 
-    private fun readIoSupport(gameFiles: RomFiles): String? {
+    private fun readIoSupport(gameFiles: RomFiles): ByteArray? {
         val virtual = gameFiles as? RomFiles.Virtual ?: return null
         virtual.files.forEach { entry ->
             val channel = FileInputStream(entry.fd.fileDescriptor).channel
@@ -108,51 +93,9 @@ object AutomaticControllerDetector {
                 } else {
                     readHead(channel)
                 }
-            if (head != null) ioSupportOf(head, entry.filePath)?.let { return it }
+            if (head != null) NativeInput.segaIoSupport(head, entry.filePath)?.let { return it }
         }
         return null
-    }
-
-    private fun ioSupportOf(
-        head: ByteArray,
-        name: String,
-    ): String? {
-        fun text(
-            at: Int,
-            value: String,
-        ) = head.size >= at + value.length && String(head, at, value.length, Charsets.ISO_8859_1) == value
-
-        val base =
-            when {
-                text(0x100, "SEGA") -> 0
-
-                text(0x0, "SEGADISCSYSTEM") -> 0
-
-                // A raw CD sector (2352 bytes) starts with 16 bytes of sync and address.
-                text(0x10, "SEGADISCSYSTEM") -> 0x10
-
-                name.endsWith(".smd", ignoreCase = true) || isSmd(head) -> return smdIoSupport(head)
-
-                else -> return null
-            }
-        val start = base + IO_SUPPORT_OFFSET
-        if (head.size < start + IO_SUPPORT_LENGTH) return null
-        return String(head, start, IO_SUPPORT_LENGTH, Charsets.ISO_8859_1)
-    }
-
-    private fun isSmd(head: ByteArray) = head.size > 9 && head[8] == 0xAA.toByte() && head[9] == 0xBB.toByte()
-
-    /** .smd ROMs are interleaved in 16 KB blocks: odd bytes in the first half, even ones in the second. */
-    private fun smdIoSupport(head: ByteArray): String? {
-        if (head.size < READ_BYTES) return null
-        val bytes =
-            ByteArray(IO_SUPPORT_LENGTH) { i ->
-                val offset = IO_SUPPORT_OFFSET + i
-                val half = SMD_BLOCK / 2
-                val index = if (offset % 2 == 0) half + offset / 2 else offset / 2
-                head[SMD_HEADER + index]
-            }
-        return String(bytes, Charsets.ISO_8859_1)
     }
 
     private fun readHead(channel: FileChannel): ByteArray? {
@@ -210,41 +153,4 @@ object AutomaticControllerDetector {
         // The channel belongs to the game's file: left open.
         override fun close() = Unit
     }
-
-    private fun normalize(title: String) =
-        title
-            .replace(Regex("\\(.*?\\)|\\[.*?]"), "")
-            .lowercase()
-            .replace(Regex("[^a-z0-9]"), "")
-
-    /**
-     * 6-button games whose header doesn't list the 6-button pad (from OpenEmu's Genesis Plus GX core).
-     * Compared without regions, punctuation or case.
-     */
-    private val SIX_BUTTON_TITLES =
-        listOf(
-            "Batman Forever",
-            "Boogerman - A Pick and Flick Adventure",
-            "Coach K College Basketball",
-            "Comix Zone",
-            "Davis Cup Tennis ~ Davis Cup World Tour",
-            "Davis Cup World Tour",
-            "Davis Cup II",
-            "Dragon Ball Z - Buyuu Retsuden",
-            "Dragon Ball Z - L'Appel du Destin",
-            "Duke Nukem 3D",
-            "Greatest Heavyweights",
-            "Lost Vikings, The",
-            "Marsupilami",
-            "Mortal Kombat",
-            "Nightmare Circus",
-            "Shaq-Fu",
-            "Shinobi III - Return of the Ninja Master",
-            "Super Shinobi II, The",
-            "Skeleton Krew",
-            "Street Racer",
-            "TechnoClash",
-            "Urban Strike",
-            "WWF Royal Rumble",
-        ).map(::normalize).toSet()
 }

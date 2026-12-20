@@ -41,6 +41,7 @@ import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
 import com.swordfish.lemuroid.lib.core.CoreVariablesManager
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.library.GameSystem
+import com.swordfish.lemuroid.lib.nativelib.NativeCoreOptions
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 
 /**
@@ -119,7 +120,7 @@ private fun CoreOptionRow(
     // Two choices, one of them "disabled" (Genesis "low-pass"): a switch, stored as the core's value.
     val onIndex = values.indexOfFirst { it != "disabled" }
     val onOff = option.getKey() in ON_OFF_OPTIONS && values.size == 2 && "disabled" in values
-    if (description == null && values.toSet() == CoreOptionsPreferenceHelper.BOOLEAN_SET) {
+    if (description == null && NativeCoreOptions.isSwitch(values)) {
         val booleanState = booleanPreferenceState(key, default == "enabled")
         LemuroidSettingsSwitch(
             state = booleanState,

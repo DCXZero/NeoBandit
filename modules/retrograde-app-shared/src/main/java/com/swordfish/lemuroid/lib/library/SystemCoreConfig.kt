@@ -5,6 +5,8 @@ import com.swordfish.lemuroid.lib.core.CoreVariable
 import java.io.Serializable
 
 data class SystemCoreConfig(
+    /** Lemuroid-S: the system this config belongs to (its SystemID name, e.g. "NES"). */
+    val systemID: String,
     val coreID: CoreID,
     val controllerConfigs: HashMap<Int, ArrayList<ControllerConfig>>,
     val exposedSettings: List<ExposedSetting> = listOf(),

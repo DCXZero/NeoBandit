@@ -196,7 +196,7 @@ internal object NativeCatalog {
             libretroFullName = libretroFullName,
             titleResId = stringId(title),
             shortTitleResId = stringId(shortTitle),
-            systemCoreConfigs = cores.map { it.toSystemCoreConfig() },
+            systemCoreConfigs = cores.map { it.toSystemCoreConfig(id) },
             uniqueExtensions = uniqueExtensions,
             scanOptions =
                 GameSystem.Companion.ScanOptions(
@@ -212,8 +212,9 @@ internal object NativeCatalog {
             hasTouchScreen = hasTouchScreen,
         )
 
-    private fun CoreConfigData.toSystemCoreConfig() =
+    private fun CoreConfigData.toSystemCoreConfig(systemId: String) =
         SystemCoreConfig(
+            systemID = systemId,
             coreID = CoreID.valueOf(coreID),
             controllerConfigs =
                 HashMap(

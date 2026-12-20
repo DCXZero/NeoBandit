@@ -1,6 +1,7 @@
 package com.swordfish.lemuroid.app.shared.coreoptions
 
 import com.swordfish.lemuroid.lib.core.CoreVariable
+import com.swordfish.lemuroid.lib.nativelib.NativeCoreOptions
 import com.swordfish.libretrodroid.Variable
 import java.io.Serializable
 
@@ -13,13 +14,7 @@ data class CoreOption(
 ) : Serializable {
     companion object {
         fun fromLibretroDroidVariable(variable: Variable): CoreOption {
-            val name = variable.description?.split(";")?.get(0)!!
-            val values =
-                variable.description
-                    ?.split(";")
-                    ?.get(1)
-                    ?.trim()
-                    ?.split('|') ?: listOf()
+            val (name, values) = NativeCoreOptions.parseDescription(variable.description!!)!!
             val coreVariable = CoreVariable(variable.key!!, variable.value!!)
             return CoreOption(coreVariable, name, values)
         }

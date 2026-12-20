@@ -1,6 +1,7 @@
 package com.swordfish.lemuroid.app.shared.coreoptions
 
 import android.content.Context
+import com.swordfish.lemuroid.lib.nativelib.NativeCoreOptions
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 
 /**
@@ -27,7 +28,7 @@ object DSUsername {
         SharedPreferencesHelper
             .getSharedPreferences(context)
             .edit()
-            .putString(PREFERENCE_KEY, value.trim().take(MAX_LENGTH))
+            .putString(PREFERENCE_KEY, NativeCoreOptions.dsUsername(value))
             .apply()
     }
 }

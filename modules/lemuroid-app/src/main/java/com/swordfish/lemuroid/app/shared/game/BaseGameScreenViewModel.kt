@@ -481,6 +481,11 @@ class BaseGameScreenViewModel(
     private var periodicAutoSaveJob: Job? = null
     private var periodicAutoSaveRemainingMs: Long? = null
 
+    override fun onCleared() {
+        turbo.close()
+        super.onCleared()
+    }
+
     override fun onResume(owner: LifecycleOwner) {
         super.onResume(owner)
         startPeriodicAutoSave()

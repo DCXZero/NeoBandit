@@ -2,6 +2,7 @@ package com.swordfish.lemuroid.app.shared.coreoptions
 
 import android.content.Context
 import com.swordfish.lemuroid.lib.library.ExposedSetting
+import com.swordfish.lemuroid.lib.nativelib.NativeCoreOptions
 import java.io.Serializable
 
 data class LemuroidCoreOption(
@@ -16,25 +17,25 @@ data class LemuroidCoreOption(
     fun getDisplayName(context: Context): String = context.getString(exposedSetting.titleId)
 
     fun getEntries(context: Context): List<String> {
+        val values = getEntriesValues()
         if (exposedSetting.values.isEmpty()) {
-            return offeredCoreValues().map { value -> value.replaceFirstChar { it.uppercaseChar() } }
+            return values.map { value ->
+                value.replaceFirstChar { it.uppercaseChar() }
+            }
         }
-
-        return getCorrectExposedSettings().map { context.getString(it.titleId) }
+        val titles = exposedSetting.values.associate { it.key to it.titleId }
+        return values.map { context.getString(titles.getValue(it)) }
     }
 
-    fun getEntriesValues(): List<String> {
-        if (exposedSetting.values.isEmpty()) {
-            return offeredCoreValues()
-        }
-
-        return getCorrectExposedSettings().map { it.key }
-    }
+    fun getEntriesValues(): List<String> =
+        NativeCoreOptions.entryValues(
+            exposedSetting.values.map { it.key },
+            exposedSetting.offeredValues,
+            exposedSetting.appValues,
+            coreOption.optionValues,
+        )
 
     fun getCurrentValue(): String = coreOption.variable.value
-
-    /** Lemuroid-S: the values offered: [ExposedSetting.offeredValues], else the core's. */
-    private fun offeredCoreValues(): List<String> = exposedSetting.offeredValues ?: coreOption.optionValues
 
     /** Lemuroid-S: shown with the choices (e.g. a warning), if any. */
     fun getDescription(context: Context): String? = exposedSetting.descriptionId?.let { context.getString(it) }
@@ -52,17 +53,13 @@ data class LemuroidCoreOption(
      * Lemuroid-S: the value a reset goes back to: the one Lemuroid-S sets ([lemuroidDefaults]),
      * otherwise the core's own default.
      */
-    fun getDefaultValue(lemuroidDefaults: Map<String, String>): String {
-        val values = getEntriesValues()
-        return lemuroidDefaults[getKey()]?.takeIf { it in values }
-            ?: coreOption.coreDefault?.takeIf { it in values }
-            ?: values.firstOrNull()
-            ?: getCurrentValue()
-    }
+    fun getDefaultValue(lemuroidDefaults: Map<String, String>): String =
+        NativeCoreOptions.defaultValue(
+            getEntriesValues(),
+            lemuroidDefaults[getKey()],
+            coreOption.coreDefault,
+            getCurrentValue(),
+        )
 
-    fun getCurrentIndex(): Int = maxOf(getEntriesValues().indexOf(getCurrentValue()), 0)
-
-    private fun getCorrectExposedSettings(): List<ExposedSetting.Value> =
-        exposedSetting.values
-            .filter { it.key in coreOption.optionValues || it.key in exposedSetting.appValues }
+    fun getCurrentIndex(): Int = NativeCoreOptions.currentIndex(getEntriesValues(), getCurrentValue())
 }

@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.lib.library
 
+import com.swordfish.lemuroid.lib.nativelib.NativeCoreOptions
 import java.io.Serializable
 
 /**
@@ -40,28 +41,12 @@ data class ExposedSetting(
     val isPerGame: Boolean get() = GAME in key
 
     /** Whether the core option [coreKey] is this setting. */
-    fun matches(coreKey: String): Boolean {
-        if (!isPerGame) return coreKey == key
-        val (prefix, suffix) = key.split(GAME, limit = 2)
-        return coreKey.length > prefix.length + suffix.length &&
-            coreKey.startsWith(prefix) &&
-            coreKey.endsWith(suffix)
-    }
+    fun matches(coreKey: String): Boolean = NativeCoreOptions.matches(key, coreKey)
 
     companion object {
         const val GAME = "{game}"
 
         /** Lemuroid-S: the DS's and 3DS's screens layout value that follows the screen's orientation. */
         const val SCREENS_LAYOUT_AUTO = "auto"
-
-        /** [key] for the game whose file is [gameFileName]. */
-        fun resolveKey(
-            key: String,
-            gameFileName: String?,
-        ): String {
-            if (GAME !in key) return key
-            val romset = gameFileName?.substringBeforeLast('.') ?: return key
-            return key.replace(GAME, romset)
-        }
     }
 }

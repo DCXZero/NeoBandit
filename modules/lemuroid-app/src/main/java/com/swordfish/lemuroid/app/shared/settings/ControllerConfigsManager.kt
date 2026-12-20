@@ -5,6 +5,7 @@ import com.swordfish.lemuroid.lib.controller.ControllerConfig
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.library.SystemCoreConfig
 import com.swordfish.lemuroid.lib.library.SystemID
+import com.swordfish.lemuroid.lib.nativelib.NativeInput
 import dagger.Lazy
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -32,27 +33,15 @@ class ControllerConfigsManager(
                             null,
                         )
 
-                    val automatic = supportsAutomatic(port, controllers)
-                    val chosen = currentName ?: if (automatic) AUTOMATIC else null
-
-                    val currentController =
-                        if (automatic && chosen == AUTOMATIC) {
-                            when {
-                                controllers.any { it.name == PORTRAIT } -> {
-                                    controllers.firstOrNull { (it.name == PORTRAIT) == (vertical == true) }
-                                }
-
-                                sixButtons != null -> {
-                                    controllers.firstOrNull { (it.name == SIX_BUTTONS) == sixButtons }
-                                }
-
-                                else -> {
-                                    null
-                                }
-                            } ?: controllers.first()
-                        } else {
-                            controllers.firstOrNull { it.name == chosen } ?: controllers.first()
-                        }
+                    val index =
+                        NativeInput.chooseController(
+                            port,
+                            controllers.map { it.name },
+                            currentName,
+                            sixButtons,
+                            vertical,
+                        )
+                    val currentController = controllers.getOrElse(index) { controllers.first() }
 
                     port to currentController
                 }
@@ -65,20 +54,17 @@ class ControllerConfigsManager(
     ): Boolean =
         withContext(Dispatchers.IO) {
             val controllers = systemCoreConfig.controllerConfigs[0] ?: return@withContext false
-            if (!supportsAutomatic(0, controllers)) return@withContext false
             val name =
                 sharedPreferences.get().getString(
                     getSharedPreferencesId(systemId.dbname, systemCoreConfig.coreID, 0),
                     null,
                 )
-            name == null || name == AUTOMATIC
+            NativeInput.usesAutomatic(controllers.map { it.name }, name)
         }
 
     companion object {
         /** Lemuroid-S: the controller type picking 4/3 or 6 buttons per game (see AutomaticControllerDetector). */
-        const val AUTOMATIC = "automatic"
-        private const val SIX_BUTTONS = "default_6"
-        private const val PORTRAIT = "portrait"
+        const val AUTOMATIC = NativeInput.AUTOMATIC
 
         /**
          * Genesis, Mega-CD, 32X and arcade (a 6-button choice) and WonderSwan (a portrait choice):
@@ -87,14 +73,12 @@ class ControllerConfigsManager(
         fun supportsAutomatic(
             port: Int,
             controllers: List<ControllerConfig>,
-        ): Boolean =
-            port == 0 && controllers.size == 2 &&
-                controllers.any { it.name == SIX_BUTTONS || it.name == PORTRAIT }
+        ): Boolean = NativeInput.supportsAutomatic(port, controllers.map { it.name })
 
         fun getSharedPreferencesId(
             systemId: String,
             coreID: CoreID,
             port: Int,
-        ) = "pref_key_controller_type_${systemId}_${coreID.coreName}_$port"
+        ) = NativeInput.controllerPreferenceKey(systemId, coreID.coreName, port)
     }
 }

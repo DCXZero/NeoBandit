@@ -82,4 +82,49 @@ std::string fromJava(JNIEnv* env, jstring text) {
     return result;
 }
 
+std::optional<std::string> optionalFromJava(JNIEnv* env, jstring text) {
+    if (text == nullptr) return std::nullopt;
+    return fromJava(env, text);
+}
+
+std::vector<std::string> stringsFromJava(JNIEnv* env, jobjectArray array) {
+    std::vector<std::string> result;
+    if (array == nullptr) return result;
+    jsize count = env->GetArrayLength(array);
+    result.reserve(count);
+    for (jsize i = 0; i < count; i++) {
+        auto text = static_cast<jstring>(env->GetObjectArrayElement(array, i));
+        result.push_back(fromJava(env, text));
+        if (text != nullptr) env->DeleteLocalRef(text);
+    }
+    return result;
+}
+
+jobjectArray stringsToJava(JNIEnv* env, const std::vector<std::string>& values) {
+    jclass stringClass = env->FindClass("java/lang/String");
+    jobjectArray result = env->NewObjectArray(static_cast<jsize>(values.size()), stringClass, nullptr);
+    for (size_t i = 0; i < values.size(); i++) {
+        jstring text = toJava(env, values[i]);
+        env->SetObjectArrayElement(result, static_cast<jsize>(i), text);
+        env->DeleteLocalRef(text);
+    }
+    env->DeleteLocalRef(stringClass);
+    return result;
+}
+
+std::vector<int> intsFromJava(JNIEnv* env, jintArray array) {
+    std::vector<int> result;
+    if (array == nullptr) return result;
+    jsize count = env->GetArrayLength(array);
+    result.resize(count);
+    if (count > 0) env->GetIntArrayRegion(array, 0, count, reinterpret_cast<jint*>(result.data()));
+    return result;
+}
+
+jintArray intsToJava(JNIEnv* env, const std::vector<int>& values) {
+    jintArray result = env->NewIntArray(static_cast<jsize>(values.size()));
+    if (!values.empty()) env->SetIntArrayRegion(result, 0, static_cast<jsize>(values.size()), reinterpret_cast<const jint*>(values.data()));
+    return result;
+}
+
 }

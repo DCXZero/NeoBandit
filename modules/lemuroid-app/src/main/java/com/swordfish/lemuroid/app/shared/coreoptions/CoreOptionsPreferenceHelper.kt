@@ -12,10 +12,9 @@ import com.swordfish.lemuroid.app.shared.settings.ControllerConfigsManager
 import com.swordfish.lemuroid.lib.controller.ControllerConfig
 import com.swordfish.lemuroid.lib.core.CoreVariablesManager
 import com.swordfish.lemuroid.lib.library.CoreID
+import com.swordfish.lemuroid.lib.nativelib.NativeCoreOptions
 
 object CoreOptionsPreferenceHelper {
-    val BOOLEAN_SET = setOf("enabled", "disabled")
-
     fun addPreferences(
         preferenceScreen: PreferenceScreen,
         systemID: String,
@@ -85,7 +84,7 @@ object CoreOptionsPreferenceHelper {
         it: LemuroidCoreOption,
         systemID: String,
     ): Preference =
-        if (it.getEntriesValues().toSet() == BOOLEAN_SET) {
+        if (NativeCoreOptions.isSwitch(it.getEntriesValues())) {
             buildSwitchPreference(context, it, systemID)
         } else {
             buildListPreference(context, it, systemID)

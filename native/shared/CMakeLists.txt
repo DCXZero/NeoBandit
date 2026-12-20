@@ -18,6 +18,10 @@ add_library(lemuroid_shared STATIC
         src/saves/statefiles.cpp
         src/saves/coresaves.cpp
         src/cheats/cheats.cpp
+        src/coreoptions/coreoptions.cpp
+        src/input/controllers.cpp
+        src/input/remaps.cpp
+        src/input/turbo.cpp
 )
 
 set_target_properties(lemuroid_shared PROPERTIES POSITION_INDEPENDENT_CODE ON)
@@ -41,6 +45,8 @@ if (LEMUROID_SHARED_TESTS)
             tests/filegroups_test.cpp
             tests/saves_test.cpp
             tests/cheats_test.cpp
+            tests/coreoptions_test.cpp
+            tests/input_test.cpp
     )
     target_include_directories(lemuroid_shared_tests PRIVATE third_party)
     target_link_libraries(lemuroid_shared_tests lemuroid_shared)
