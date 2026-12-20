@@ -49,6 +49,22 @@ dependencies {
 
 android {
     namespace = "com.swordfish.lemuroid.lib"
+
+    defaultConfig {
+        externalNativeBuild {
+            cmake {
+                arguments += "-DANDROID_STL=c++_static"
+            }
+        }
+    }
+
+    // Lemuroid-S: the shared C++ app logic (native/shared), see src/main/cpp.
+    externalNativeBuild {
+        cmake {
+            version = "3.22.1"
+            path = file("src/main/cpp/CMakeLists.txt")
+        }
+    }
 }
 
 ksp {

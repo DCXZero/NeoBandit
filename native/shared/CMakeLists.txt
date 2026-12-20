@@ -1,0 +1,24 @@
+# Lemuroid-S shared app logic: everything that isn't UI or hardware, written once in C++ and used
+# by every platform (Android through JNI, desktop and consoles directly).
+cmake_minimum_required(VERSION 3.13.2)
+project(lemuroid_shared CXX)
+
+add_library(lemuroid_shared STATIC
+        src/scanner/serialscanner.cpp
+)
+
+set_target_properties(lemuroid_shared PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_compile_features(lemuroid_shared PUBLIC cxx_std_17)
+target_compile_options(lemuroid_shared PRIVATE -Wall -Wextra)
+target_include_directories(lemuroid_shared PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+
+# Unit tests (desktop only): cmake -DLEMUROID_SHARED_TESTS=ON, then run lemuroid_shared_tests.
+option(LEMUROID_SHARED_TESTS "Build the unit tests" OFF)
+if (LEMUROID_SHARED_TESTS)
+    add_executable(lemuroid_shared_tests
+            tests/main.cpp
+            tests/serialscanner_test.cpp
+    )
+    target_include_directories(lemuroid_shared_tests PRIVATE third_party)
+    target_link_libraries(lemuroid_shared_tests lemuroid_shared)
+endif ()
