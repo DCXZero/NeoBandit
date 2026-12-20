@@ -61,6 +61,29 @@ object NativeCheats {
         return fromFlat(nativeRestoreDatabase(toFlat(current), toFlat(downloaded), count)) to count[0]
     }
 
+    /** [current] without [removed]. */
+    fun remove(
+        current: List<Entry>,
+        removed: Collection<Entry>,
+    ): List<Entry> = fromFlat(nativeRemove(toFlat(current), toFlat(removed.toList())))
+
+    /** [current] with [old] replaced by [edited], in the same place. */
+    fun edit(
+        current: List<Entry>,
+        old: Entry,
+        edited: Entry,
+    ): List<Entry> = fromFlat(nativeEdit(toFlat(current), toFlat(listOf(old, edited))))
+
+    /** [current] with [which] pinned, or unpinned. */
+    fun setPinned(
+        current: List<Entry>,
+        which: Collection<Entry>,
+        pinned: Boolean,
+    ): List<Entry> = fromFlat(nativeSetPinned(toFlat(current), toFlat(which.toList()), pinned))
+
+    /** Whether the core really applies cheats. */
+    fun coreAppliesCheats(coreId: String): Boolean = nativeCoreAppliesCheats(coreId)
+
     /** Loads the cheat database index once, from [text] when it isn't loaded yet. */
     @Synchronized
     fun ensureIndex(text: () -> String) {
@@ -143,6 +166,24 @@ object NativeCheats {
         downloaded: Array<String>,
         count: IntArray,
     ): Array<String>
+
+    @JvmStatic private external fun nativeRemove(
+        current: Array<String>,
+        removed: Array<String>,
+    ): Array<String>
+
+    @JvmStatic private external fun nativeEdit(
+        current: Array<String>,
+        oldAndEdited: Array<String>,
+    ): Array<String>
+
+    @JvmStatic private external fun nativeSetPinned(
+        current: Array<String>,
+        which: Array<String>,
+        pinned: Boolean,
+    ): Array<String>
+
+    @JvmStatic private external fun nativeCoreAppliesCheats(coreId: String): Boolean
 
     @JvmStatic private external fun nativeHasIndex(): Boolean
 

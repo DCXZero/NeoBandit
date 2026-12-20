@@ -129,8 +129,12 @@ class CheatStore(
         current: List<Cheat>,
     ): List<Cheat> {
         val system = systemOf(game) ?: return current
-        val ids = cheats.map { it.key to it.custom }.toSet()
-        val updated = current.filterNot { (it.key to it.custom) in ids }
+        val updated =
+            NativeCheats
+                .remove(
+                    current.map { it.toEntry() },
+                    cheats.map { it.toEntry() },
+                ).map { Cheat.fromEntry(it) }
         writeLocal(system, game, updated)
         return updated
     }
@@ -143,7 +147,8 @@ class CheatStore(
         current: List<Cheat>,
     ): List<Cheat> {
         val system = systemOf(game) ?: return current
-        val updated = current.map { if (it.key == old.key && it.custom == old.custom) edited else it }
+        val updated =
+            NativeCheats.edit(current.map { it.toEntry() }, old.toEntry(), edited.toEntry()).map { Cheat.fromEntry(it) }
         writeLocal(system, game, updated)
         return updated
     }
@@ -156,8 +161,10 @@ class CheatStore(
         current: List<Cheat>,
     ): List<Cheat> {
         val system = systemOf(game) ?: return current
-        val ids = cheats.map { it.key to it.custom }.toSet()
-        val updated = current.map { if ((it.key to it.custom) in ids) it.copy(pinned = pinned) else it }
+        val updated =
+            NativeCheats
+                .setPinned(current.map { it.toEntry() }, cheats.map { it.toEntry() }, pinned)
+                .map { Cheat.fromEntry(it) }
         writeLocal(system, game, updated)
         return updated
     }
@@ -350,27 +357,8 @@ class CheatStore(
         private const val TIMEOUT_SECONDS = 20L
         private const val HTTP_NOT_FOUND = 404
 
-        /**
-         * Cores that really apply cheats (their retro_cheat_set does something; in the others it's
-         * empty). Checked in the core libraries of the cores snapshot (CoresRelease.VERSION).
-         */
-        private val CORES_WITH_CHEATS =
-            setOf(
-                CoreID.FCEUMM,
-                CoreID.SNES9X,
-                CoreID.GAMBATTE,
-                CoreID.MGBA,
-                CoreID.MUPEN64_PLUS_NEXT,
-                CoreID.MELONDS,
-                CoreID.GENESIS_PLUS_GX,
-                CoreID.PICODRIVE,
-                CoreID.PCSX_REARMED,
-                CoreID.PPSSPP,
-                CoreID.MEDNAFEN_PCE_FAST,
-                CoreID.MEDNAFEN_WSWAN,
-            )
-
-        fun supports(coreID: CoreID): Boolean = coreID in CORES_WITH_CHEATS
+        /** Whether the core really applies cheats (shared C++ list). */
+        fun supports(coreID: CoreID): Boolean = NativeCheats.coreAppliesCheats(coreID.name)
 
         fun supports(system: GameSystem): Boolean = supports(system.systemCoreConfigs.first().coreID)
     }

@@ -4,10 +4,11 @@ import android.content.Context
 import com.swordfish.lemuroid.app.shared.settings.HDModeQuality
 import com.swordfish.lemuroid.app.utils.android.getGLSLVersion
 import com.swordfish.lemuroid.lib.library.GameSystem
-import com.swordfish.lemuroid.lib.library.SystemID
+import com.swordfish.lemuroid.lib.nativelib.NativeVideo
 import com.swordfish.libretrodroid.ShaderConfig
 import timber.log.Timber
 
+/** The shader for a game. The rules are in shared C++ (NativeVideo); this maps them to LibretroDroid's. */
 object ShaderChooser {
     fun getShaderForSystem(
         context: Context,
@@ -19,301 +20,60 @@ object ShaderChooser {
         Timber.i(
             "Choosing shader for this config: screenFilter= $screenFilter hdMode=$hdMode hdModeQuality=$requestedHdModeQuality",
         )
-        val hdModeQuality =
-            if (context.getGLSLVersion() >= 3) {
-                requestedHdModeQuality
-            } else {
-                HDModeQuality.LOW
+        val choice =
+            NativeVideo.chooseShader(
+                systemId = system.id.name,
+                hdMode = hdMode,
+                hdQuality = requestedHdModeQuality.ordinal,
+                screenFilter = screenFilter,
+                glsl3 = context.getGLSLVersion() >= 3,
+            )
+        return when (choice.shader) {
+            NativeVideo.Shader.DEFAULT -> {
+                ShaderConfig.Default
             }
-        return when {
-            hdMode -> {
-                getHDShaderForSystem(system, hdModeQuality)
+
+            NativeVideo.Shader.CRT -> {
+                ShaderConfig.CRT
             }
 
-            else -> {
-                when (screenFilter) {
-                    "crt" -> ShaderConfig.CRT
-                    "lcd" -> ShaderConfig.LCD
-                    "smooth" -> ShaderConfig.Default
-                    "sharp" -> ShaderConfig.Sharp
-                    "scale2x" -> ShaderConfig.Scale2x
-                    else -> getDefaultShaderForSystem(system)
-                }
+            NativeVideo.Shader.LCD -> {
+                ShaderConfig.LCD
+            }
+
+            NativeVideo.Shader.SHARP -> {
+                ShaderConfig.Sharp
+            }
+
+            NativeVideo.Shader.SCALE2X -> {
+                ShaderConfig.Scale2x
+            }
+
+            NativeVideo.Shader.CUT -> {
+                ShaderConfig.CUT(
+                    blendMinContrastEdge = choice.blendMinContrastEdge,
+                    blendMaxContrastEdge = choice.blendMaxContrastEdge,
+                    blendMaxSharpness = choice.blendMaxSharpness,
+                )
+            }
+
+            NativeVideo.Shader.CUT2 -> {
+                ShaderConfig.CUT2(
+                    blendMinContrastEdge = choice.blendMinContrastEdge,
+                    blendMaxContrastEdge = choice.blendMaxContrastEdge,
+                    blendMaxSharpness = choice.blendMaxSharpness,
+                    hardEdgesSearchMaxError = choice.hardEdgesSearchMaxError,
+                )
+            }
+
+            NativeVideo.Shader.CUT3 -> {
+                ShaderConfig.CUT3(
+                    blendMinContrastEdge = choice.blendMinContrastEdge,
+                    blendMaxContrastEdge = choice.blendMaxContrastEdge,
+                    blendMaxSharpness = choice.blendMaxSharpness,
+                    hardEdgesSearchMaxError = choice.hardEdgesSearchMaxError,
+                )
             }
         }
     }
-
-    /**
-     * The filter "Auto" uses. Lemuroid-S: home consoles of the CRT era get scanlines, handhelds the
-     * LCD pixel grid; Dreamcast's 480-line picture and Vectrex's vector lines look best smooth.
-     */
-    private fun getDefaultShaderForSystem(system: GameSystem): ShaderConfig =
-        when (system.id) {
-            SystemID.GBA -> ShaderConfig.LCD
-            SystemID.GBC -> ShaderConfig.LCD
-            SystemID.GB -> ShaderConfig.LCD
-            SystemID.N64 -> ShaderConfig.CRT
-            SystemID.GENESIS -> ShaderConfig.CRT
-            SystemID.SEGACD -> ShaderConfig.CRT
-            SystemID.NES -> ShaderConfig.CRT
-            SystemID.SNES -> ShaderConfig.CRT
-            SystemID.FBNEO -> ShaderConfig.CRT
-            SystemID.SMS -> ShaderConfig.CRT
-            SystemID.PSP -> ShaderConfig.LCD
-            SystemID.NDS -> ShaderConfig.LCD
-            SystemID.GG -> ShaderConfig.LCD
-            SystemID.ATARI2600 -> ShaderConfig.CRT
-            SystemID.PSX -> ShaderConfig.CRT
-            SystemID.MAME2003PLUS -> ShaderConfig.CRT
-            SystemID.ATARI7800 -> ShaderConfig.CRT
-            SystemID.PC_ENGINE -> ShaderConfig.CRT
-            SystemID.LYNX -> ShaderConfig.LCD
-            SystemID.DOS -> ShaderConfig.CRT
-            SystemID.NGP -> ShaderConfig.LCD
-            SystemID.NGC -> ShaderConfig.LCD
-            SystemID.WS -> ShaderConfig.LCD
-            SystemID.WSC -> ShaderConfig.LCD
-            SystemID.NINTENDO_3DS -> ShaderConfig.LCD
-            SystemID.SG1000 -> ShaderConfig.CRT
-            SystemID.SEGA32X -> ShaderConfig.CRT
-            SystemID.ATARI5200 -> ShaderConfig.CRT
-            SystemID.DREAMCAST -> ShaderConfig.Default
-            SystemID.NEOGEOCD -> ShaderConfig.CRT
-            SystemID.VIRTUALBOY -> ShaderConfig.Sharp
-            SystemID.POKEMINI -> ShaderConfig.LCD
-            SystemID.VECTREX -> ShaderConfig.Default
-            SystemID.COLECOVISION -> ShaderConfig.CRT
-            SystemID.INTELLIVISION -> ShaderConfig.CRT
-        }
-
-    private fun getHDShaderForSystem(
-        system: GameSystem,
-        hdModeQuality: HDModeQuality,
-    ): ShaderConfig =
-        when (hdModeQuality) {
-            HDModeQuality.LOW -> getLowQualityHdMode(system)
-            HDModeQuality.MEDIUM -> getMediumQualityHdMode(system)
-            HDModeQuality.HIGH -> getHighQualityHdMode(system)
-        }
-
-    private fun getLowQualityHdMode(system: GameSystem): ShaderConfig {
-        val upscale8BitsMobile =
-            ShaderConfig.CUT(
-                blendMinContrastEdge = 0.00f,
-                blendMaxContrastEdge = 0.50f,
-                blendMaxSharpness = 0.85f,
-            )
-
-        val upscale8Bits =
-            ShaderConfig.CUT(
-                blendMinContrastEdge = 0.00f,
-                blendMaxContrastEdge = 0.50f,
-                blendMaxSharpness = 0.75f,
-            )
-
-        val upscale16BitsMobile =
-            ShaderConfig.CUT(
-                blendMinContrastEdge = 0.10f,
-                blendMaxContrastEdge = 0.60f,
-                blendMaxSharpness = 0.85f,
-            )
-
-        val upscale16Bits =
-            ShaderConfig.CUT(
-                blendMinContrastEdge = 0.10f,
-                blendMaxContrastEdge = 0.60f,
-                blendMaxSharpness = 0.75f,
-            )
-
-        val upscale32Bits =
-            ShaderConfig.CUT(
-                blendMinContrastEdge = 0.25f,
-                blendMaxContrastEdge = 0.75f,
-                blendMaxSharpness = 0.75f,
-            )
-
-        val modern =
-            ShaderConfig.CUT(
-                blendMinContrastEdge = 0.25f,
-                blendMaxContrastEdge = 0.75f,
-                blendMaxSharpness = 0.50f,
-            )
-
-        return getConfigForSystem(
-            system,
-            upscale16BitsMobile,
-            upscale8BitsMobile,
-            upscale32Bits,
-            upscale16Bits,
-            upscale8Bits,
-            modern,
-        )
-    }
-
-    private fun getMediumQualityHdMode(system: GameSystem): ShaderConfig {
-        val upscale8BitsMobile =
-            ShaderConfig.CUT2(
-                blendMinContrastEdge = 0.00f,
-                blendMaxContrastEdge = 0.30f,
-                blendMaxSharpness = 0.75f,
-                hardEdgesSearchMaxError = 0.50f,
-            )
-
-        val upscale8Bits =
-            ShaderConfig.CUT2(
-                blendMinContrastEdge = 0.00f,
-                blendMaxContrastEdge = 0.30f,
-                blendMaxSharpness = 0.75f,
-                hardEdgesSearchMaxError = 0.50f,
-            )
-
-        val upscale16BitsMobile =
-            ShaderConfig.CUT2(
-                blendMinContrastEdge = 0.10f,
-                blendMaxContrastEdge = 0.50f,
-                blendMaxSharpness = 0.75f,
-                hardEdgesSearchMaxError = 0.75f,
-            )
-
-        val upscale16Bits =
-            ShaderConfig.CUT2(
-                blendMinContrastEdge = 0.10f,
-                blendMaxContrastEdge = 0.50f,
-                blendMaxSharpness = 0.75f,
-                hardEdgesSearchMaxError = 0.25f,
-            )
-
-        val upscale32Bits =
-            ShaderConfig.CUT2(
-                blendMinContrastEdge = 0.10f,
-                blendMaxContrastEdge = 0.50f,
-                blendMaxSharpness = 0.75f,
-                hardEdgesSearchMaxError = 0.25f,
-            )
-
-        val modern =
-            ShaderConfig.CUT2(
-                blendMinContrastEdge = 0.10f,
-                blendMaxContrastEdge = 0.50f,
-                blendMaxSharpness = 0.50f,
-                hardEdgesSearchMaxError = 0.25f,
-            )
-
-        return getConfigForSystem(
-            system,
-            upscale16BitsMobile,
-            upscale8BitsMobile,
-            upscale32Bits,
-            upscale16Bits,
-            upscale8Bits,
-            modern,
-        )
-    }
-
-    private fun getHighQualityHdMode(system: GameSystem): ShaderConfig {
-        val upscale8BitsMobile =
-            ShaderConfig.CUT3(
-                blendMinContrastEdge = 0.00f,
-                blendMaxContrastEdge = 0.30f,
-                blendMaxSharpness = 0.75f,
-                hardEdgesSearchMaxError = 0.50f,
-            )
-
-        val upscale8Bits =
-            ShaderConfig.CUT3(
-                blendMinContrastEdge = 0.00f,
-                blendMaxContrastEdge = 0.30f,
-                blendMaxSharpness = 0.75f,
-                hardEdgesSearchMaxError = 0.50f,
-            )
-
-        val upscale16BitsMobile =
-            ShaderConfig.CUT3(
-                blendMinContrastEdge = 0.10f,
-                blendMaxContrastEdge = 0.50f,
-                blendMaxSharpness = 0.75f,
-                hardEdgesSearchMaxError = 0.25f,
-            )
-
-        val upscale16Bits =
-            ShaderConfig.CUT3(
-                blendMinContrastEdge = 0.10f,
-                blendMaxContrastEdge = 0.50f,
-                blendMaxSharpness = 0.75f,
-                hardEdgesSearchMaxError = 0.25f,
-            )
-
-        val upscale32Bits =
-            ShaderConfig.CUT3(
-                blendMinContrastEdge = 0.10f,
-                blendMaxContrastEdge = 0.50f,
-                blendMaxSharpness = 0.75f,
-                hardEdgesSearchMaxError = 0.25f,
-            )
-
-        val modern =
-            ShaderConfig.CUT3(
-                blendMinContrastEdge = 0.10f,
-                blendMaxContrastEdge = 0.50f,
-                blendMaxSharpness = 0.75f,
-                hardEdgesSearchMaxError = 0.25f,
-            )
-
-        return getConfigForSystem(
-            system,
-            upscale16BitsMobile,
-            upscale8BitsMobile,
-            upscale32Bits,
-            upscale16Bits,
-            upscale8Bits,
-            modern,
-        )
-    }
-
-    private fun getConfigForSystem(
-        system: GameSystem,
-        upscale16BitsMobile: ShaderConfig,
-        upscale8BitsMobile: ShaderConfig,
-        upscale32Bits: ShaderConfig,
-        upscale16Bits: ShaderConfig,
-        upscale8Bits: ShaderConfig,
-        modern: ShaderConfig,
-    ): ShaderConfig =
-        when (system.id) {
-            SystemID.GBA -> upscale16BitsMobile
-            SystemID.GBC -> upscale8BitsMobile
-            SystemID.GB -> upscale8BitsMobile
-            SystemID.N64 -> upscale32Bits
-            SystemID.GENESIS -> upscale16Bits
-            SystemID.SEGACD -> upscale16Bits
-            SystemID.NES -> upscale8Bits
-            SystemID.SNES -> upscale16Bits
-            SystemID.FBNEO -> upscale32Bits
-            SystemID.SMS -> upscale8Bits
-            SystemID.PSP -> modern
-            SystemID.NDS -> upscale32Bits
-            SystemID.GG -> upscale8BitsMobile
-            SystemID.ATARI2600 -> upscale8Bits
-            SystemID.PSX -> upscale32Bits
-            SystemID.MAME2003PLUS -> upscale32Bits
-            SystemID.ATARI7800 -> upscale8Bits
-            SystemID.PC_ENGINE -> upscale16Bits
-            SystemID.LYNX -> upscale8BitsMobile
-            SystemID.DOS -> upscale32Bits
-            SystemID.NGP -> upscale8BitsMobile
-            SystemID.NGC -> upscale8BitsMobile
-            SystemID.WS -> upscale16BitsMobile
-            SystemID.WSC -> upscale16BitsMobile
-            SystemID.NINTENDO_3DS -> modern
-            SystemID.SG1000 -> upscale8Bits
-            SystemID.SEGA32X -> upscale32Bits
-            SystemID.ATARI5200 -> upscale8Bits
-            SystemID.DREAMCAST -> modern
-            SystemID.NEOGEOCD -> upscale32Bits
-            SystemID.VIRTUALBOY -> upscale8BitsMobile
-            SystemID.POKEMINI -> upscale8BitsMobile
-            SystemID.VECTREX -> modern
-            SystemID.COLECOVISION -> upscale8Bits
-            SystemID.INTELLIVISION -> upscale8Bits
-        }
 }

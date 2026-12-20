@@ -11,6 +11,7 @@
 #include <optional>
 #include <set>
 #include <string_view>
+#include <tuple>
 
 #include "../util/files.h"
 
@@ -434,6 +435,62 @@ std::vector<std::string> Index::match(const std::string& system, const std::stri
         if (value == best && result.size() < MAX_INDEX_FILES) result.push_back(name);
     }
     return result;
+}
+
+bool sameCheat(const Cheat& a, const Cheat& b) {
+    return a.custom == b.custom && a.description == b.description && a.code == b.code;
+}
+
+namespace {
+
+/** Cheats looked up by identity (see sameCheat). */
+class CheatSet {
+public:
+    explicit CheatSet(const std::vector<Cheat>& cheats) {
+        for (const auto& cheat : cheats) keys.insert(key(cheat));
+    }
+    bool contains(const Cheat& cheat) const { return keys.count(key(cheat)) > 0; }
+
+private:
+    static std::tuple<bool, std::string, std::string> key(const Cheat& cheat) {
+        return {cheat.custom, cheat.description, cheat.code};
+    }
+    std::set<std::tuple<bool, std::string, std::string>> keys;
+};
+
+} // namespace
+
+std::vector<Cheat> removeCheats(const std::vector<Cheat>& current, const std::vector<Cheat>& removed) {
+    CheatSet removedSet(removed);
+    std::vector<Cheat> result;
+    for (const auto& cheat : current) {
+        if (!removedSet.contains(cheat)) result.push_back(cheat);
+    }
+    return result;
+}
+
+std::vector<Cheat> editCheat(const std::vector<Cheat>& current, const Cheat& old, const Cheat& edited) {
+    std::vector<Cheat> result;
+    result.reserve(current.size());
+    for (const auto& cheat : current) result.push_back(sameCheat(cheat, old) ? edited : cheat);
+    return result;
+}
+
+std::vector<Cheat> setPinned(const std::vector<Cheat>& current, const std::vector<Cheat>& which, bool pinned) {
+    CheatSet whichSet(which);
+    std::vector<Cheat> result = current;
+    for (auto& cheat : result) {
+        if (whichSet.contains(cheat)) cheat.pinned = pinned;
+    }
+    return result;
+}
+
+bool coreAppliesCheats(const std::string& coreId) {
+    static const char* const cores[] = {
+        "FCEUMM", "SNES9X", "GAMBATTE", "MGBA", "MUPEN64_PLUS_NEXT", "MELONDS", "GENESIS_PLUS_GX",
+        "PICODRIVE", "PCSX_REARMED", "PPSSPP", "MEDNAFEN_PCE_FAST", "MEDNAFEN_WSWAN",
+    };
+    return std::any_of(std::begin(cores), std::end(cores), [&](const char* core) { return coreId == core; });
 }
 
 namespace fbneo {

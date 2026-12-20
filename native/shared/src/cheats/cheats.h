@@ -67,6 +67,21 @@ std::vector<Cheat> addImported(const std::vector<Cheat>& current, const std::vec
  */
 std::vector<Cheat> restoreDatabase(const std::vector<Cheat>& current, const std::vector<Cheat>& downloaded, int& restored);
 
+/** The same cheat while the game runs: same description, code and origin (pinning aside). */
+bool sameCheat(const Cheat& a, const Cheat& b);
+/** [current] without [removed] (the user's own are gone for good; database ones can be restored). */
+std::vector<Cheat> removeCheats(const std::vector<Cheat>& current, const std::vector<Cheat>& removed);
+/** [current] with [old] replaced by [edited], in the same place. */
+std::vector<Cheat> editCheat(const std::vector<Cheat>& current, const Cheat& old, const Cheat& edited);
+/** [current] with [which] pinned to the top of their section, or unpinned. */
+std::vector<Cheat> setPinned(const std::vector<Cheat>& current, const std::vector<Cheat>& which, bool pinned);
+
+/**
+ * Whether a core really applies cheats (its retro_cheat_set does something; in the others it's
+ * empty). Checked in the core libraries of the cores snapshot. [coreId]: e.g. "SNES9X".
+ */
+bool coreAppliesCheats(const std::string& coreId);
+
 /**
  * The libretro database's cheat file names (cht/<system>/<name>.cht), from the index shipped with
  * the app: "#<system>" lines, each followed by its files' names.

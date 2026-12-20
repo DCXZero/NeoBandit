@@ -26,6 +26,8 @@ add_library(lemuroid_shared STATIC
         src/input/keypad.cpp
         src/touch/touchsettings.cpp
         src/touch/tilt.cpp
+        src/video/shaders.cpp
+        src/stats/sensors.cpp
 )
 
 set_target_properties(lemuroid_shared PROPERTIES POSITION_INDEPENDENT_CODE ON)
@@ -43,6 +45,7 @@ if (LEMUROID_SHARED_TESTS)
     add_executable(lemuroid_shared_tests
             tests/main.cpp
             tests/numbers_test.cpp
+            tests/video_stats_test.cpp
             tests/serialscanner_test.cpp
             tests/catalog_test.cpp
             tests/bios_test.cpp

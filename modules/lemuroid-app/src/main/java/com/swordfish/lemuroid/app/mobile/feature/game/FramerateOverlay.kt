@@ -63,25 +63,30 @@ internal fun FramerateCounter(
     val context = LocalContext.current
 
     LaunchedEffect(detailed) {
-        val performanceStats = if (detailed) withContext(Dispatchers.IO) { PerformanceStats(context) } else null
-        var previous = viewModel.getFrameCounters()
-        var previousTime = SystemClock.elapsedRealtime()
-        performanceStats?.let { withContext(Dispatchers.IO) { it.sample() } }
-        while (true) {
-            delay(1000)
-            val current = viewModel.getFrameCounters()
-            val now = SystemClock.elapsedRealtime()
-            val seconds = (now - previousTime).coerceAtLeast(1) / 1000f
-            if (current != null && previous != null) {
-                val gameFps = (current[0] - previous[0]) / seconds
-                val normalFps = current.getOrNull(2)?.let { it / 1000f } ?: 0f
-                val speedPercent = if (normalFps > 0f) (gameFps / normalFps * 100).roundToInt() else 0
-                val screenFps = (current[1] - previous[1]) / seconds
-                fps = screenFps.roundToInt() to speedPercent
+        var performanceStats: PerformanceStats? = null
+        try {
+            if (detailed) performanceStats = withContext(Dispatchers.IO) { PerformanceStats(context) }
+            var previous = viewModel.getFrameCounters()
+            var previousTime = SystemClock.elapsedRealtime()
+            performanceStats?.let { withContext(Dispatchers.IO) { it.sample() } }
+            while (true) {
+                delay(1000)
+                val current = viewModel.getFrameCounters()
+                val now = SystemClock.elapsedRealtime()
+                val seconds = (now - previousTime).coerceAtLeast(1) / 1000f
+                if (current != null && previous != null) {
+                    val gameFps = (current[0] - previous[0]) / seconds
+                    val normalFps = current.getOrNull(2)?.let { it / 1000f } ?: 0f
+                    val speedPercent = if (normalFps > 0f) (gameFps / normalFps * 100).roundToInt() else 0
+                    val screenFps = (current[1] - previous[1]) / seconds
+                    fps = screenFps.roundToInt() to speedPercent
+                }
+                stats = performanceStats?.let { withContext(Dispatchers.IO) { it.sample() } }
+                previous = current
+                previousTime = now
             }
-            stats = performanceStats?.let { withContext(Dispatchers.IO) { it.sample() } }
-            previous = current
-            previousTime = now
+        } finally {
+            performanceStats?.close()
         }
     }
 
