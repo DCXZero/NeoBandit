@@ -36,6 +36,9 @@ class GameViewModelTilt(
         tiltSensor.isAllowedToRun = false
     }
 
+    /** The session ended: the sensor and its state are released. */
+    fun close() = tiltSensor.close()
+
     fun changeTiltConfiguration(configuration: TiltConfiguration) {
         tiltConfiguration.value = configuration
     }

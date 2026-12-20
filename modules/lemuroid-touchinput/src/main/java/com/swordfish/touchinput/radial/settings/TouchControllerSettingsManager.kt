@@ -8,13 +8,13 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.max
 import androidx.core.content.edit
 import com.swordfish.lemuroid.common.compose.pxToDp
+import com.swordfish.touchinput.nativelib.NativeTouch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
 import timber.log.Timber
 
 class TouchControllerSettingsManager(
@@ -63,12 +63,12 @@ class TouchControllerSettingsManager(
             )
         val verticalPadding = paddings.calculateBottomPadding()
         val defaultSettings =
-            Settings(
-                scale = DEFAULT_SCALE,
-                rotation = DEFAULT_ROTATION,
-                marginX = horizontalPadding.value / MAX_MARGINS,
-                marginY = verticalPadding.value / MAX_MARGINS,
-            )
+            NativeTouch
+                .defaultSettings(
+                    horizontalPadding.value,
+                    horizontalPadding.value,
+                    verticalPadding.value,
+                ).toSettings()
         val settingsKey = getPreferenceString(touchControllerID, orientation)
         val cachedStateFlow =
             cachedSettings.getOrPut(settingsKey) {
@@ -76,7 +76,7 @@ class TouchControllerSettingsManager(
                     sharedPreferences
                         .getString(settingsKey, null)
                         // Settings from another version (or damaged) fall back to the defaults.
-                        ?.let { runCatching { lenientJson.decodeFromString(Settings.serializer(), it) }.getOrNull() }
+                        ?.let { NativeTouch.decode(it)?.toSettings() }
 
                 MutableStateFlow(currentSettings)
             }
@@ -94,7 +94,9 @@ class TouchControllerSettingsManager(
             sharedPreferences.edit {
                 putString(
                     getPreferenceString(touchControllerID, orientation),
-                    Json.encodeToString(Settings.serializer(), settings),
+                    NativeTouch.encode(
+                        NativeTouch.Placement(settings.scale, settings.rotation, settings.marginX, settings.marginY),
+                    ),
                 )
             }
         }
@@ -123,7 +125,7 @@ class TouchControllerSettingsManager(
     }
 
     companion object {
-        private val lenientJson = Json { ignoreUnknownKeys = true }
+        private fun NativeTouch.Placement.toSettings() = Settings(scale, rotation, marginX, marginY)
 
         const val DEFAULT_SCALE = 0.5f
         const val DEFAULT_ROTATION = 0.0f
@@ -140,5 +142,5 @@ class TouchControllerSettingsManager(
     private fun getPreferenceString(
         controllerID: TouchControllerID,
         orientation: Orientation,
-    ): String = "touch_controller_settings_${controllerID}_${orientation.ordinal}"
+    ): String = NativeTouch.preferenceKey(controllerID.name, orientation.ordinal)
 }

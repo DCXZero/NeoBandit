@@ -23,6 +23,8 @@ add_library(lemuroid_shared STATIC
         src/input/remaps.cpp
         src/input/turbo.cpp
         src/input/keypad.cpp
+        src/touch/touchsettings.cpp
+        src/touch/tilt.cpp
 )
 
 set_target_properties(lemuroid_shared PROPERTIES POSITION_INDEPENDENT_CODE ON)
@@ -48,6 +50,7 @@ if (LEMUROID_SHARED_TESTS)
             tests/cheats_test.cpp
             tests/coreoptions_test.cpp
             tests/input_test.cpp
+            tests/touch_test.cpp
     )
     target_include_directories(lemuroid_shared_tests PRIVATE third_party)
     target_link_libraries(lemuroid_shared_tests lemuroid_shared)

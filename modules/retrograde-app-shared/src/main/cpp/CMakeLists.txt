@@ -14,6 +14,7 @@ add_library(lemuroidshared SHARED
         jni_cheats.cpp
         jni_coreoptions.cpp
         jni_input.cpp
+        jni_touch.cpp
 )
 
 target_compile_options(lemuroidshared PRIVATE -Wall)

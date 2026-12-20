@@ -8,13 +8,10 @@ import android.hardware.SensorManager
 import android.view.Surface
 import android.view.WindowManager
 import com.swordfish.lemuroid.common.kotlin.CustomDelegates
-import com.swordfish.lemuroid.common.math.linearInterpolation
+import com.swordfish.touchinput.nativelib.NativeTouch
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.filterNotNull
-import timber.log.Timber
-import kotlin.math.abs
-import kotlin.math.sign
 
 class TiltSensor(
     context: Context,
@@ -22,17 +19,14 @@ class TiltSensor(
     private val sensorManager = context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
     private val primaryDisplay = (context.getSystemService(Context.WINDOW_SERVICE) as WindowManager).defaultDisplay
 
-    private val restOrientationsBuffer = mutableListOf<FloatArray>()
-    private var restOrientation: FloatArray? = null
+    /** The shared C++ rules: resting position, dead zone and sensitivity. */
+    private val filter = NativeTouch.TiltFilter()
 
     private val tiltEvents = MutableStateFlow<FloatArray?>(null)
 
     private val rotationMatrix = FloatArray(9)
     private val remappedRotationMatrix = FloatArray(9)
     private val orientationAngles = FloatArray(3)
-
-    private var maxRotation: Float = MAX_MAX_ROTATION
-    private var deadZone: Float = 0.1f * maxRotation
 
     var shouldRun: Boolean by CustomDelegates.onChangeObservable(false) { onRunStateChanged() }
 
@@ -67,15 +61,16 @@ class TiltSensor(
 
     private fun stop() {
         pause()
-        restOrientation = null
-        restOrientationsBuffer.clear()
+        filter.reset()
         sendRestPosition()
     }
 
-    fun setSensitivity(sensitivity: Float) {
-        maxRotation = linearInterpolation(sensitivity, MAX_MAX_ROTATION, MIN_MAX_ROTATION)
-        deadZone = maxRotation * 0.1f
-        Timber.d("Setting tilt sensitivity max angle: ${Math.toDegrees(maxRotation.toDouble())}")
+    fun setSensitivity(sensitivity: Float) = filter.setSensitivity(sensitivity)
+
+    /** Releases the shared C++ state: the sensor isn't used any more. */
+    fun close() {
+        shouldRun = false
+        filter.close()
     }
 
     fun isAvailable(): Boolean = sensorManager.getDefaultSensor(Sensor.TYPE_GAME_ROTATION_VECTOR) != null
@@ -105,22 +100,8 @@ class TiltSensor(
         SensorManager.remapCoordinateSystem(rotationMatrix, xAxis, yAxis, remappedRotationMatrix)
         SensorManager.getOrientation(remappedRotationMatrix, orientationAngles)
 
-        val xRotation = chooseBestAngleRepresentation(orientationAngles[1], PI)
-        val yRotation = chooseBestAngleRepresentation(orientationAngles[2], PI)
-
-        if (restOrientation == null && restOrientationsBuffer.size < MEASUREMENTS_BUFFER_SIZE) {
-            restOrientationsBuffer.add(floatArrayOf(yRotation, xRotation))
-        } else if (restOrientation == null && restOrientationsBuffer.size >= MEASUREMENTS_BUFFER_SIZE) {
-            val restMeasurements = restOrientationsBuffer.drop(1)
-            restOrientation =
-                floatArrayOf(
-                    restMeasurements.map { it[0] }.sum() / restMeasurements.size,
-                    restMeasurements.map { it[1] }.sum() / restMeasurements.size,
-                )
-        } else {
-            val x = clamp(applyDeadZone(yRotation - restOrientation!![0], deadZone) / (maxRotation))
-            val y = clamp(-applyDeadZone(xRotation - restOrientation!![1], deadZone) / (maxRotation))
-            tiltEvents.value = (floatArrayOf(x, y))
+        filter.onOrientation(orientationAngles[1], orientationAngles[2])?.let { (x, y) ->
+            tiltEvents.value = floatArrayOf(x, y)
         }
     }
 
@@ -132,29 +113,4 @@ class TiltSensor(
             Surface.ROTATION_180 -> SensorManager.AXIS_MINUS_X to SensorManager.AXIS_MINUS_Y
             else -> SensorManager.AXIS_X to SensorManager.AXIS_Y
         }
-
-    private fun chooseBestAngleRepresentation(
-        x: Float,
-        offset: Float,
-    ): Float = sequenceOf(x, x + offset, x - offset).minByOrNull { abs(it) }!!
-
-    private fun applyDeadZone(
-        x: Float,
-        deadzone: Float,
-    ): Float =
-        if (abs(x) < deadzone) {
-            0f
-        } else {
-            x - sign(x) * deadzone
-        }
-
-    private fun clamp(x: Float): Float = maxOf(minOf(x, 1f), -1f)
-
-    companion object {
-        const val SKIPPED_MEASUREMENTS = 1
-        const val MEASUREMENTS_BUFFER_SIZE = 5
-        val MAX_MAX_ROTATION = Math.toRadians(20.0).toFloat()
-        val MIN_MAX_ROTATION = Math.toRadians(2.5).toFloat()
-        val PI = Math.PI.toFloat()
-    }
 }

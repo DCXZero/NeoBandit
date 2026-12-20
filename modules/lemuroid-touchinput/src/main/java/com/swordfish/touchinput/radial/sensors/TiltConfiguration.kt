@@ -2,8 +2,7 @@ package com.swordfish.touchinput.radial.sensors
 
 import android.view.KeyEvent
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.unit.round
-import androidx.compose.ui.unit.toOffset
+import com.swordfish.touchinput.nativelib.NativeTouch
 import gg.padkit.ids.Id
 import gg.padkit.inputstate.InputState
 import java.io.Serializable
@@ -32,8 +31,9 @@ sealed interface TiltConfiguration : Serializable {
         val directionId: Int,
     ) : TiltConfiguration {
         override fun process(values: FloatArray): InputState {
-            val offset = Offset(values[0], -values[1]).round()
-            return InputState().setDiscreteDirection(Id.DiscreteDirection(directionId), offset.toOffset())
+            val tilt = NativeTouch.tiltControls(values[0], values[1])
+            val offset = Offset(tilt.crossX.toFloat(), tilt.crossY.toFloat())
+            return InputState().setDiscreteDirection(Id.DiscreteDirection(directionId), offset)
         }
 
         override fun controlIds(): Set<Id> = setOf(Id.DiscreteDirection(directionId))
@@ -43,7 +43,8 @@ sealed interface TiltConfiguration : Serializable {
         val directionId: Int,
     ) : TiltConfiguration {
         override fun process(values: FloatArray): InputState {
-            val offset = Offset(values[0], -values[1])
+            val tilt = NativeTouch.tiltControls(values[0], values[1])
+            val offset = Offset(tilt.stickX, tilt.stickY)
             return InputState().setContinuousDirection(Id.ContinuousDirection(directionId), offset)
         }
 
@@ -57,16 +58,10 @@ sealed interface TiltConfiguration : Serializable {
         val numbered: Boolean = false,
     ) : TiltConfiguration {
         override fun process(values: FloatArray): InputState {
-            val xTilt = values[0]
-            val yTilt = values[1]
-
-            val leftPressed = xTilt < -0.75f
-            val rightPressed = xTilt > 0.75f
-            val bothPressed = !leftPressed && !rightPressed && yTilt < -0.9f
-
+            val tilt = NativeTouch.tiltControls(values[0], values[1])
             return InputState()
-                .setDigitalKey(Id.Key(leftButtonId), leftPressed || bothPressed)
-                .setDigitalKey(Id.Key(rightButtonId), rightPressed || bothPressed)
+                .setDigitalKey(Id.Key(leftButtonId), tilt.left)
+                .setDigitalKey(Id.Key(rightButtonId), tilt.right)
         }
 
         override fun controlIds(): Set<Id> = setOf(Id.Key(leftButtonId), Id.Key(rightButtonId))
