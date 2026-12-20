@@ -1,6 +1,7 @@
 package com.swordfish.lemuroid.lib.saves
 
 import android.content.Context
+import com.swordfish.lemuroid.lib.nativelib.NativeSaves
 
 /**
  * Lemuroid-S: counts a game's starts from its autosave that never got going (the game crashed or
@@ -11,7 +12,7 @@ import android.content.Context
  * main process) are never rewritten from a stale copy.
  */
 object AutoSaveStartGuard {
-    const val FAILURES_BEFORE_BACKUP = 2
+    val FAILURES_BEFORE_BACKUP: Int get() = NativeSaves.failuresBeforeBackup
     private const val PREFS_NAME = "autosave_start_guard"
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -46,10 +47,5 @@ object AutoSaveStartGuard {
     fun backupToUse(
         context: Context,
         gameId: Int,
-    ): Int? {
-        val failed = failedStarts(context, gameId)
-        if (failed < FAILURES_BEFORE_BACKUP) return null
-        val index = failed - FAILURES_BEFORE_BACKUP + 1
-        return if (index <= StatesManager.MAX_AUTOSAVE_BACKUPS) index else 0
-    }
+    ): Int? = NativeSaves.backupToUse(failedStarts(context, gameId))
 }

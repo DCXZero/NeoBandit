@@ -48,7 +48,14 @@ class LibretroDBMetadataProvider(
                     serial = serial,
                     path = storageFile.path,
                     systemDbName = storageFile.systemID?.dbname,
-                    byCrc = if (crc != null && NativeLibraryScan.needsCrcLookup(crc)) dao.findByCRC(crc)?.toRom() else null,
+                    byCrc =
+                        if (crc != null &&
+                            NativeLibraryScan.needsCrcLookup(crc)
+                        ) {
+                            dao.findByCRC(crc)?.toRom()
+                        } else {
+                            null
+                        },
                     bySerial = serial?.let { dao.findBySerial(it) }?.toRom(),
                     byFileName = dao.findByFileName(storageFile.name)?.toRom(),
                     arcade = arcade.map { it.toRom() },

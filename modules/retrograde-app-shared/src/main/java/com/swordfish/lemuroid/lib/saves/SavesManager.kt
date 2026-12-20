@@ -5,6 +5,7 @@ import com.swordfish.lemuroid.common.kotlin.runCatchingWithRetry
 import com.swordfish.lemuroid.common.kotlin.writeBytesAtomic
 import com.swordfish.lemuroid.lib.library.SystemCoreConfig
 import com.swordfish.lemuroid.lib.library.db.entity.Game
+import com.swordfish.lemuroid.lib.nativelib.NativeSaves
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import com.swordfish.lemuroid.lib.storage.LowStorage
 import com.swordfish.lemuroid.lib.storage.NoStorageException
@@ -83,7 +84,7 @@ class SavesManager(
         }
     }
 
-    /** Keeps [data] as "<name>.bak1", older backups moving down a place (up to [MAX_BACKUPS]). */
+    /** Keeps [data] as "<name>.bak1", older backups moving down a place (up to two). */
     private fun keepBackup(
         folder: ExternalSavesStorage.SaveFolder,
         fileName: String,
@@ -93,10 +94,11 @@ class SavesManager(
         val newest = backupName(fileName, 1)
         // Nothing new to keep: the newest backup already holds it.
         if (newest in names && folder.read(newest)?.data?.contentEquals(data) == true) return
-        if (backupName(fileName, MAX_BACKUPS) in names) folder.delete(backupName(fileName, MAX_BACKUPS))
-        for (index in MAX_BACKUPS - 1 downTo 1) {
-            val from = backupName(fileName, index)
-            if (from in names) folder.move(from, backupName(fileName, index + 1))
+        for (operation in NativeSaves.saveBackupPlan(fileName, names)) {
+            when (operation) {
+                is NativeSaves.Operation.Delete -> folder.delete(operation.name)
+                is NativeSaves.Operation.Move -> folder.move(operation.from, operation.to)
+            }
         }
         folder.write(newest, data)
     }
@@ -107,13 +109,21 @@ class SavesManager(
     ) {
         val newest = getFallbackFile(backupName(fileName, 1))
         if (newest.exists() && newest.readBytesAtomic().contentEquals(data)) return
-        getFallbackFile(backupName(fileName, MAX_BACKUPS)).delete()
-        for (index in MAX_BACKUPS - 1 downTo 1) {
-            val from = getFallbackFile(backupName(fileName, index))
-            val to = getFallbackFile(backupName(fileName, index + 1))
-            if (from.exists() && !from.renameTo(to)) {
-                to.writeBytesAtomic(from.readBytesAtomic())
-                from.delete()
+        val names = directoriesManager.getSavesDirectory().list()?.toSet() ?: emptySet()
+        for (operation in NativeSaves.saveBackupPlan(fileName, names)) {
+            when (operation) {
+                is NativeSaves.Operation.Delete -> {
+                    getFallbackFile(operation.name).delete()
+                }
+
+                is NativeSaves.Operation.Move -> {
+                    val from = getFallbackFile(operation.from)
+                    val to = getFallbackFile(operation.to)
+                    if (!from.renameTo(to)) {
+                        to.writeBytesAtomic(from.readBytesAtomic())
+                        from.delete()
+                    }
+                }
             }
         }
         newest.writeBytesAtomic(data)
@@ -123,16 +133,14 @@ class SavesManager(
     private fun backupName(
         fileName: String,
         index: Int,
-    ) = "$fileName${StatesManager.AUTO_BACKUP_SUFFIX}$index"
+    ) = NativeSaves.backupName(fileName, index)
 
+    /** Kept when it has progress, and it's a session's first write or the new save is blank. */
     private fun shouldKeepBackup(
         current: ByteArray,
         new: ByteArray,
         keepBackup: Boolean,
-    ): Boolean = current.isNotEmpty() && !current.isBlank() && (keepBackup || new.isBlank())
-
-    /** All bytes the same (0x00 or 0xFF): a save memory with nothing in it. */
-    private fun ByteArray.isBlank(): Boolean = all { it == this[0] }
+    ): Boolean = NativeSaves.shouldKeepSaveBackup(current, new, keepBackup)
 
     suspend fun getSaveRAMInfo(game: Game): SaveInfo =
         withContext(Dispatchers.IO) {
@@ -160,7 +168,7 @@ class SavesManager(
         readData: Boolean,
     ): ExternalSavesStorage.ExternalFile? {
         val fileName = getSaveRAMFileName(game)
-        val savName = fileName.removeSuffix(".srm") + ".sav"
+        val savName = NativeSaves.savName(game.fileName)
         val fallbackFile = getFallbackFile(fileName)
 
         // Lemuroid-S: read errors are thrown, not treated as "no save" (see getSaveRAM).
@@ -202,7 +210,7 @@ class SavesManager(
             val folderTime = folder.lastModifiedTimes()[file.name]
             // The copy in app storage exists because a write to the folder failed, so it wins unless
             // the folder's copy is clearly newer.
-            if (folderTime == null || folderTime <= file.lastModified() + SYNC_TOLERANCE_MS) {
+            if (NativeSaves.fallbackWins(folderTime, file.lastModified())) {
                 // Lemuroid-S: the app copy may come from a session played while the folder couldn't be
                 // reached: keep the folder's copy as "<name>.backupN" rather than losing it.
                 if (folderTime != null) folder.backup(file.name)
@@ -217,11 +225,10 @@ class SavesManager(
     private fun getFallbackFile(fileName: String): File = File(directoriesManager.getSavesDirectory(), fileName)
 
     /** This name should make it compatible with RetroArch so that users can freely sync saves across the two application. */
-    private fun getSaveRAMFileName(game: Game) = "${game.fileName.substringBeforeLast(".")}.srm"
+    private fun getSaveRAMFileName(game: Game) = NativeSaves.saveRamName(game.fileName)
 
     companion object {
         private const val FILE_ACCESS_RETRIES = 3
-        private const val MAX_BACKUPS = 2
-        const val SYNC_TOLERANCE_MS = 10_000L
+        val SYNC_TOLERANCE_MS: Long get() = NativeSaves.syncToleranceMs
     }
 }

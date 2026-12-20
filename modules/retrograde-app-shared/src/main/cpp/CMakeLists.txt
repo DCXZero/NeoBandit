@@ -10,6 +10,7 @@ add_library(lemuroidshared SHARED
         jni_catalog.cpp
         jni_bios.cpp
         jni_library.cpp
+        jni_saves.cpp
 )
 
 target_compile_options(lemuroidshared PRIVATE -Wall)

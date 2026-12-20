@@ -51,8 +51,15 @@ object NativeLibraryScan {
     ): GameMetadata? {
         val result =
             nativeIdentify(
-                name, size, crc, serial, path, systemDbName,
-                byCrc?.toArray(), bySerial?.toArray(), byFileName?.toArray(),
+                name,
+                size,
+                crc,
+                serial,
+                path,
+                systemDbName,
+                byCrc?.toArray(),
+                bySerial?.toArray(),
+                byFileName?.toArray(),
                 arcade.map { it.toArray() }.toTypedArray(),
             ) ?: return null
         return GameMetadata(

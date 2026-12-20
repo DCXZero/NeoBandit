@@ -1,0 +1,253 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Lemuroid-S: JNI bridge for saves/ (Kotlin: lib.nativelib.NativeSaves).
+
+#include <jni.h>
+
+#include <set>
+
+#include "jniutils.h"
+#include "saves/coresaves.h"
+#include "saves/saves.h"
+#include "saves/statefiles.h"
+
+using namespace lemuroid;
+
+namespace {
+
+/** Byte array contents, released when it goes out of scope. */
+class Bytes {
+public:
+    Bytes(JNIEnv* env, jbyteArray array) : env(env), array(array) {
+        size = array != nullptr ? static_cast<size_t>(env->GetArrayLength(array)) : 0;
+        data = array != nullptr ? static_cast<uint8_t*>(env->GetPrimitiveArrayCritical(array, nullptr)) : nullptr;
+    }
+    ~Bytes() {
+        if (data != nullptr) env->ReleasePrimitiveArrayCritical(array, data, JNI_ABORT);
+    }
+    Bytes(const Bytes&) = delete;
+    Bytes& operator=(const Bytes&) = delete;
+
+    uint8_t* data;
+    size_t size;
+
+private:
+    JNIEnv* env;
+    jbyteArray array;
+};
+
+/** A copy of a byte array (for work that calls back into Java or takes long). */
+std::vector<uint8_t> copyBytes(JNIEnv* env, jbyteArray array) {
+    std::vector<uint8_t> result(static_cast<size_t>(env->GetArrayLength(array)));
+    env->GetByteArrayRegion(array, 0, static_cast<jsize>(result.size()), reinterpret_cast<jbyte*>(result.data()));
+    return result;
+}
+
+jbyteArray toJava(JNIEnv* env, const std::vector<uint8_t>& bytes) {
+    jbyteArray result = env->NewByteArray(static_cast<jsize>(bytes.size()));
+    if (result == nullptr) return nullptr; // OutOfMemoryError pending
+    env->SetByteArrayRegion(result, 0, static_cast<jsize>(bytes.size()), reinterpret_cast<const jbyte*>(bytes.data()));
+    return result;
+}
+
+jobjectArray strings(JNIEnv* env, const std::vector<std::optional<std::string>>& values) {
+    jclass stringClass = env->FindClass("java/lang/String");
+    jobjectArray result = env->NewObjectArray(static_cast<jsize>(values.size()), stringClass, nullptr);
+    for (size_t i = 0; i < values.size(); i++) {
+        if (!values[i]) continue;
+        jstring text = jni::toJava(env, *values[i]);
+        env->SetObjectArrayElement(result, static_cast<jsize>(i), text);
+        env->DeleteLocalRef(text);
+    }
+    env->DeleteLocalRef(stringClass);
+    return result;
+}
+
+jobjectArray strings(JNIEnv* env, const std::vector<std::string>& values) {
+    return strings(env, std::vector<std::optional<std::string>>(values.begin(), values.end()));
+}
+
+std::set<std::string> stringSet(JNIEnv* env, jobjectArray array) {
+    std::set<std::string> result;
+    jsize count = env->GetArrayLength(array);
+    for (jsize i = 0; i < count; i++) {
+        auto text = static_cast<jstring>(env->GetObjectArrayElement(array, i));
+        result.insert(jni::fromJava(env, text));
+        env->DeleteLocalRef(text);
+    }
+    return result;
+}
+
+/** A plan as { kind ("delete"/"move"), from, to } triples. */
+jobjectArray planToJava(JNIEnv* env, const std::vector<saves::Operation>& plan) {
+    std::vector<std::optional<std::string>> flat;
+    for (const auto& operation : plan) {
+        flat.emplace_back(operation.kind == saves::Operation::Kind::Delete ? "delete" : "move");
+        flat.emplace_back(operation.from);
+        flat.emplace_back(operation.to);
+    }
+    return strings(env, flat);
+}
+
+std::optional<std::string> optionalString(JNIEnv* env, jstring text) {
+    if (text == nullptr) return std::nullopt;
+    return jni::fromJava(env, text);
+}
+
+}
+
+#define SAVES(name) Java_com_swordfish_lemuroid_lib_nativelib_NativeSaves_##name
+
+extern "C" {
+
+/** { MAX_STATES, MAX_AUTOSAVE_BACKUPS, MAX_SAVE_BACKUPS, FAILURES_BEFORE_BACKUP }. */
+JNIEXPORT jintArray JNICALL SAVES(nativeConstants)(JNIEnv* env, jclass) {
+    jint values[4] = {saves::MAX_STATES, saves::MAX_AUTOSAVE_BACKUPS, saves::MAX_SAVE_BACKUPS, saves::FAILURES_BEFORE_BACKUP};
+    jintArray result = env->NewIntArray(4);
+    env->SetIntArrayRegion(result, 0, 4, values);
+    return result;
+}
+
+JNIEXPORT jlong JNICALL SAVES(nativeSyncToleranceMs)(JNIEnv*, jclass) {
+    return saves::SYNC_TOLERANCE_MS;
+}
+
+JNIEXPORT jstring JNICALL SAVES(nativeAutoBackupSuffix)(JNIEnv* env, jclass) {
+    return jni::toJava(env, std::string(saves::AUTO_BACKUP_SUFFIX));
+}
+
+/** kind: 0 save RAM, 1 .sav, 2 autosave, 3 slot [slot], 4 preview slot [slot]. */
+JNIEXPORT jstring JNICALL SAVES(nativeFileName)(JNIEnv* env, jclass, jint kind, jstring romFileName, jint slot) {
+    auto rom = jni::fromJava(env, romFileName);
+    switch (kind) {
+        case 0: return jni::toJava(env, saves::saveRamName(rom));
+        case 1: return jni::toJava(env, saves::savName(rom));
+        case 2: return jni::toJava(env, saves::autoSaveName(rom));
+        case 3: return jni::toJava(env, saves::slotName(rom, slot));
+        default: return jni::toJava(env, saves::previewSlotName(rom, slot));
+    }
+}
+
+JNIEXPORT jstring JNICALL SAVES(nativeBackupName)(JNIEnv* env, jclass, jstring fileName, jint index) {
+    return jni::toJava(env, saves::backupName(jni::fromJava(env, fileName), index));
+}
+
+JNIEXPORT jstring JNICALL SAVES(nativeMetadataName)(JNIEnv* env, jclass, jstring fileName) {
+    return jni::toJava(env, saves::metadataName(jni::fromJava(env, fileName)));
+}
+
+/** retroArchOnly: the autosave and slots; otherwise the autosave backups too. */
+JNIEXPORT jobjectArray JNICALL SAVES(nativeStateNames)(JNIEnv* env, jclass, jstring romFileName, jboolean retroArchOnly) {
+    auto rom = jni::fromJava(env, romFileName);
+    return strings(env, retroArchOnly ? saves::retroArchStateNames(rom) : saves::allStateNames(rom));
+}
+
+JNIEXPORT jstring JNICALL SAVES(nativeStateStem)(JNIEnv* env, jclass, jstring fileName) {
+    auto stem = saves::stateStem(jni::fromJava(env, fileName));
+    return stem ? jni::toJava(env, *stem) : nullptr;
+}
+
+JNIEXPORT jint JNICALL SAVES(nativeBackupsToKeep)(JNIEnv*, jclass, jlong size) {
+    return saves::backupsToKeep(size);
+}
+
+JNIEXPORT jobjectArray JNICALL SAVES(nativeStateBackupPlan)(JNIEnv* env, jclass, jstring fileName, jint keep, jobjectArray existing) {
+    return planToJava(env, saves::stateBackupPlan(jni::fromJava(env, fileName), keep, stringSet(env, existing)));
+}
+
+JNIEXPORT jobjectArray JNICALL SAVES(nativeSaveBackupPlan)(JNIEnv* env, jclass, jstring fileName, jobjectArray existing) {
+    return planToJava(env, saves::saveBackupPlan(jni::fromJava(env, fileName), stringSet(env, existing)));
+}
+
+JNIEXPORT jboolean JNICALL SAVES(nativeShouldKeepSaveBackup)(JNIEnv* env, jclass, jbyteArray current, jbyteArray next, jboolean keepBackup) {
+    bool result;
+    {
+        Bytes currentBytes(env, current);
+        Bytes nextBytes(env, next);
+        result = saves::shouldKeepSaveBackup(currentBytes.data, currentBytes.size, nextBytes.data, nextBytes.size, keepBackup == JNI_TRUE);
+    }
+    return result ? JNI_TRUE : JNI_FALSE;
+}
+
+JNIEXPORT jboolean JNICALL SAVES(nativeFallbackWins)(JNIEnv*, jclass, jboolean hasFolderTime, jlong folderTime, jlong fallbackTime) {
+    std::optional<int64_t> folder;
+    if (hasFolderTime == JNI_TRUE) folder = folderTime;
+    return saves::fallbackWins(folder, fallbackTime) ? JNI_TRUE : JNI_FALSE;
+}
+
+JNIEXPORT jboolean JNICALL SAVES(nativeIsCurrent)(JNIEnv*, jclass, jlong time, jlong otherTime) {
+    return saves::isCurrent(time, otherTime) ? JNI_TRUE : JNI_FALSE;
+}
+
+/** -1: the autosave itself. */
+JNIEXPORT jint JNICALL SAVES(nativeBackupToUse)(JNIEnv*, jclass, jint failedStarts) {
+    return saves::backupToUse(failedStarts).value_or(-1);
+}
+
+JNIEXPORT jstring JNICALL SAVES(nativeEncodeMetadata)(JNIEnv* env, jclass, jint diskIndex, jint version, jstring coreName) {
+    return jni::toJava(env, saves::encodeMetadata({diskIndex, version, optionalString(env, coreName)}));
+}
+
+/** { diskIndex, version, coreName }. */
+JNIEXPORT jobjectArray JNICALL SAVES(nativeDecodeMetadata)(JNIEnv* env, jclass, jstring json) {
+    auto metadata = saves::decodeMetadata(jni::fromJava(env, json));
+    return strings(env, {std::to_string(metadata.diskIndex), std::to_string(metadata.version), metadata.coreName});
+}
+
+JNIEXPORT jbyteArray JNICALL SAVES(nativeEncodeRzip)(JNIEnv* env, jclass, jbyteArray state) {
+    auto input = copyBytes(env, state);
+    auto encoded = statefiles::encodeRzip(input.data(), input.size());
+    if (encoded.empty()) return nullptr;
+    return toJava(env, encoded);
+}
+
+JNIEXPORT jbyteArray JNICALL SAVES(nativeDecodeState)(JNIEnv* env, jclass, jbyteArray data) {
+    auto input = copyBytes(env, data);
+    auto decoded = statefiles::decode(input.data(), input.size());
+    if (!decoded) return nullptr;
+    return toJava(env, *decoded);
+}
+
+JNIEXPORT jboolean JNICALL SAVES(nativeIsSoundState)(JNIEnv* env, jclass, jbyteArray data) {
+    auto input = copyBytes(env, data);
+    return statefiles::isSoundState(input.data(), input.size()) ? JNI_TRUE : JNI_FALSE;
+}
+
+JNIEXPORT jstring JNICALL SAVES(nativeCoreSavesInMainFolder)(JNIEnv* env, jclass, jstring coreId) {
+    auto folder = saves::coreSavesInMainFolder(jni::fromJava(env, coreId));
+    return folder ? jni::toJava(env, *folder) : nullptr;
+}
+
+JNIEXPORT jstring JNICALL SAVES(nativeOwnedRoot)(JNIEnv* env, jclass, jstring coreId) {
+    auto root = coresaves::ownedRoot(jni::fromJava(env, coreId));
+    return root ? jni::toJava(env, *root) : nullptr;
+}
+
+JNIEXPORT jboolean JNICALL SAVES(nativeInScope)(JNIEnv* env, jclass, jstring path, jstring owned) {
+    return coresaves::inScope(jni::fromJava(env, path), optionalString(env, owned)) ? JNI_TRUE : JNI_FALSE;
+}
+
+JNIEXPORT jboolean JNICALL SAVES(nativeIsCoreSaveFolder)(JNIEnv* env, jclass, jstring path) {
+    return coresaves::isCoreSaveFolder(jni::fromJava(env, path)) ? JNI_TRUE : JNI_FALSE;
+}
+
+JNIEXPORT jboolean JNICALL SAVES(nativeIsCoreSave)(JNIEnv* env, jclass, jstring path, jlong size) {
+    return coresaves::isCoreSave(jni::fromJava(env, path), size) ? JNI_TRUE : JNI_FALSE;
+}
+
+JNIEXPORT jboolean JNICALL SAVES(nativeIsFileOrBackup)(JNIEnv* env, jclass, jstring name, jstring file) {
+    return coresaves::isFileOrBackup(jni::fromJava(env, name), jni::fromJava(env, file)) ? JNI_TRUE : JNI_FALSE;
+}
+
+JNIEXPORT jint JNICALL SAVES(nativeCoreBackupsToKeep)(JNIEnv*, jclass, jlong size) {
+    return coresaves::backupsToKeep(size);
+}
+
+JNIEXPORT jlong JNICALL SAVES(nativeCoreSaveMaxBytes)(JNIEnv*, jclass) {
+    return coresaves::MAX_FILE_BYTES;
+}
+
+JNIEXPORT jstring JNICALL SAVES(nativeCoreSavesBackupFolder)(JNIEnv* env, jclass) {
+    return jni::toJava(env, std::string(coresaves::BACKUP_FOLDER));
+}
+
+}

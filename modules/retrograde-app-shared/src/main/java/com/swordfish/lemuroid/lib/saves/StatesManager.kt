@@ -10,12 +10,12 @@ import com.swordfish.lemuroid.common.kotlin.writeTextAtomic
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.db.entity.Game
+import com.swordfish.lemuroid.lib.nativelib.NativeSaves
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import com.swordfish.lemuroid.lib.storage.LowStorage
 import com.swordfish.lemuroid.lib.storage.NoStorageException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.json.Json
 import timber.log.Timber
 import java.io.File
 
@@ -161,19 +161,12 @@ class StatesManager(
             if (keep == 0) return
             val data = folder.read(fileName)?.data ?: return
             if (!isSoundState(data)) return
-            val names = folder.lastModifiedTimes().keys
-            val files = listOf(fileName) + (1..MAX_AUTOSAVE_BACKUPS).map { backupName(fileName, it) }
-            // Moving onto an existing name would give "name (1)": the ones pushed out go first.
-            for (index in keep..MAX_AUTOSAVE_BACKUPS) {
-                val name = files[index]
-                if (name in names) folder.delete(name)
-                if (metadataName(name) in names) folder.delete(metadataName(name))
-            }
-            for (index in keep - 1 downTo 0) {
-                val from = files[index]
-                val to = files[index + 1]
-                if (from in names) folder.move(from, to)
-                if (metadataName(from) in names) folder.move(metadataName(from), metadataName(to))
+            // Moving onto an existing name would give "name (1)": the plan deletes those first.
+            for (operation in NativeSaves.stateBackupPlan(fileName, keep, folder.lastModifiedTimes().keys)) {
+                when (operation) {
+                    is NativeSaves.Operation.Delete -> folder.delete(operation.name)
+                    is NativeSaves.Operation.Move -> folder.move(operation.from, operation.to)
+                }
             }
             return
         }
@@ -182,17 +175,20 @@ class StatesManager(
         val keep = backupsToKeep(file.length())
         if (keep == 0) return
         if (!isSoundState(file.readBytesAtomic())) return
-        val files = listOf(fileName) + (1..MAX_AUTOSAVE_BACKUPS).map { backupName(fileName, it) }
-        for (index in keep..MAX_AUTOSAVE_BACKUPS) {
-            getFallbackStateFile(files[index], coreName).delete()
-            getFallbackStateFile(metadataName(files[index]), coreName).delete()
-        }
-        for (index in keep - 1 downTo 0) {
-            moveFile(getFallbackStateFile(files[index], coreName), getFallbackStateFile(files[index + 1], coreName))
-            moveFile(
-                getFallbackStateFile(metadataName(files[index]), coreName),
-                getFallbackStateFile(metadataName(files[index + 1]), coreName),
-            )
+        val names = file.parentFile?.list()?.toSet() ?: emptySet()
+        for (operation in NativeSaves.stateBackupPlan(fileName, keep, names)) {
+            when (operation) {
+                is NativeSaves.Operation.Delete -> {
+                    getFallbackStateFile(operation.name, coreName).delete()
+                }
+
+                is NativeSaves.Operation.Move -> {
+                    moveFile(
+                        getFallbackStateFile(operation.from, coreName),
+                        getFallbackStateFile(operation.to, coreName),
+                    )
+                }
+            }
         }
     }
 
@@ -200,12 +196,7 @@ class StatesManager(
      * Lemuroid-S: 2 backups of states up to 5 MB (most systems), 1 up to 20 MB and none of larger
      * ones (PSP, 3DS...). Backups made while a state was smaller are left as they are.
      */
-    private fun backupsToKeep(stateFileSize: Long): Int =
-        when {
-            stateFileSize <= MEDIUM_STATE_BYTES -> MAX_AUTOSAVE_BACKUPS
-            stateFileSize <= LARGE_STATE_BYTES -> 1
-            else -> 0
-        }
+    private fun backupsToKeep(stateFileSize: Long): Int = NativeSaves.backupsToKeep(stateFileSize)
 
     private fun moveFile(
         from: File,
@@ -219,8 +210,7 @@ class StatesManager(
         }
     }
 
-    private fun isSoundState(data: ByteArray): Boolean =
-        data.isNotEmpty() && runCatching { RetroArchStates.decode(data) }.getOrNull()?.isNotEmpty() == true
+    private fun isSoundState(data: ByteArray): Boolean = NativeSaves.isSoundState(data)
 
     suspend fun getSavedSlotsInfo(
         game: Game,
@@ -249,7 +239,7 @@ class StatesManager(
     fun stateFileNameForPreviewSlot(
         game: Game,
         previewSlot: Int,
-    ): String = if (previewSlot == 0) getAutoSaveFileName(game) else getSlotSaveFileName(game, previewSlot - 1)
+    ): String = NativeSaves.previewSlotName(game.fileName, previewSlot)
 
     /** Moves [game]'s states from app storage into the SAVES folder, if any are left there. */
     suspend fun moveFallbackToFolder(
@@ -392,15 +382,12 @@ class StatesManager(
 
     private fun decodeMetadata(data: ByteArray?): SaveState.Metadata {
         if (data == null) return SaveState.Metadata()
-        return runCatching {
-            Json.Default.decodeFromString(SaveState.Metadata.serializer(), data.decodeToString())
-        }.getOrDefault(SaveState.Metadata())
+        return NativeSaves.decodeMetadata(data.decodeToString())
     }
 
-    private fun encodeMetadata(metadata: SaveState.Metadata): String =
-        Json.encodeToString(SaveState.Metadata.serializer(), metadata)
+    private fun encodeMetadata(metadata: SaveState.Metadata): String = NativeSaves.encodeMetadata(metadata)
 
-    private fun metadataName(stateFileName: String) = "$stateFileName.metadata"
+    private fun metadataName(stateFileName: String) = NativeSaves.metadataName(stateFileName)
 
     private fun getFallbackStateFile(
         fileName: String,
@@ -416,10 +403,7 @@ class StatesManager(
         coreName: String,
         folder: ExternalSavesStorage.SaveFolder,
     ) {
-        val states =
-            listOf(getAutoSaveFileName(game)) +
-                (1..MAX_AUTOSAVE_BACKUPS).map { backupName(getAutoSaveFileName(game), it) } +
-                (0 until MAX_STATES).map { getSlotSaveFileName(game, it) }
+        val states = NativeSaves.allStateNames(game.fileName)
         val folderTimes by lazy { folder.lastModifiedTimes() }
         for (name in states) {
             val file = getFallbackStateFile(name, coreName)
@@ -430,7 +414,7 @@ class StatesManager(
             // folder's copy is clearly newer. A state and its metadata move together, and the state is
             // written in the folder's format (RetroArch's rzip).
             if (file.length() > 0 &&
-                (folderTime == null || folderTime <= file.lastModified() + SavesManager.SYNC_TOLERANCE_MS)
+                NativeSaves.fallbackWins(folderTime, file.lastModified())
             ) {
                 val raw = RetroArchStates.decode(file.readBytesAtomic())
                 if (raw != null) {
@@ -455,7 +439,7 @@ class StatesManager(
         source: ExternalSavesStorage.SaveFolder,
         target: ExternalSavesStorage.SaveFolder,
     ) {
-        val names = listOf(getAutoSaveFileName(game)) + (0 until MAX_STATES).map { getSlotSaveFileName(game, it) }
+        val names = NativeSaves.retroArchStateNames(game.fileName)
         val sourceTimes = source.lastModifiedTimes()
         if (names.none { it in sourceTimes }) return
         val targetTimes = target.lastModifiedTimes()
@@ -474,7 +458,7 @@ class StatesManager(
     private fun isCurrent(
         time: Long,
         otherTime: Long,
-    ): Boolean = time + SavesManager.SYNC_TOLERANCE_MS >= otherTime
+    ): Boolean = NativeSaves.isCurrent(time, otherTime)
 
     private fun statesVersion(
         game: Game,
@@ -486,30 +470,25 @@ class StatesManager(
 
     // Lemuroid-S: RetroArch's state names, so states can be shared with RetroArch:
     // the Autosave slot is RetroArch's auto state, slots 1-4 are its slots 1-4.
-    private fun romName(game: Game) = game.fileName.substringBeforeLast(".")
-
-    private fun getAutoSaveFileName(game: Game) = "${romName(game)}.state.auto"
+    private fun getAutoSaveFileName(game: Game) = NativeSaves.autoSaveName(game.fileName)
 
     /** Lemuroid-S: "Game.state.auto.bak1" (newest) and ".bak2" (import backups are ".backup1"...). */
     private fun backupName(
         fileName: String,
         index: Int,
-    ) = "$fileName$AUTO_BACKUP_SUFFIX$index"
+    ) = NativeSaves.backupName(fileName, index)
 
     private fun getSlotSaveFileName(
         game: Game,
         index: Int,
-    ) = "${romName(game)}.state${index + 1}"
+    ) = NativeSaves.slotName(game.fileName, index)
 
     companion object {
         // Lemuroid-S: 8 slots (4 before): with the autosave, they fit on a phone screen without scrolling.
-        const val MAX_STATES = 8
+        val MAX_STATES: Int get() = NativeSaves.maxStates
 
         /** Lemuroid-S: automatic backups of the autosave, newest first ("<name>.bak1"...). */
-        const val MAX_AUTOSAVE_BACKUPS = 2
-        const val AUTO_BACKUP_SUFFIX = ".bak"
-        private const val MEDIUM_STATE_BYTES = 5L * 1024 * 1024
-        private const val LARGE_STATE_BYTES = 20L * 1024 * 1024
+        val MAX_AUTOSAVE_BACKUPS: Int get() = NativeSaves.maxAutosaveBackups
         private const val FILE_ACCESS_RETRIES = 3
     }
 }

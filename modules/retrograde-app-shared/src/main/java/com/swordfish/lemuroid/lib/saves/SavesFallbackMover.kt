@@ -1,6 +1,7 @@
 package com.swordfish.lemuroid.lib.saves
 
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
+import com.swordfish.lemuroid.lib.nativelib.NativeSaves
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -68,13 +69,9 @@ class SavesFallbackMover(
         }
 
     /** "Game.state2.metadata" / "Game.state.auto" -> "Game" (the ROM's name without extension). */
-    private fun stateStem(file: File): String? {
-        val name = file.name.removeSuffix(".metadata")
-        return STATE_SUFFIX.find(name)?.let { name.substring(0, it.range.first) }
-    }
+    private fun stateStem(file: File): String? = NativeSaves.stateStem(file.name)
 
     companion object {
         private const val SRM = ".srm"
-        private val STATE_SUFFIX = Regex("""\.state(\d|\.auto)$""")
     }
 }

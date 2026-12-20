@@ -25,7 +25,6 @@ import kotlinx.serialization.json.Json
  * names, turned into this module's resource ids.
  */
 internal object NativeCatalog {
-
     @Serializable
     private class CatalogData(
         val systems: List<SystemData>,
@@ -164,8 +163,7 @@ internal object NativeCatalog {
 
     private val coresById: Map<String, CoreData> by lazy { data.cores.associateBy { it.id } }
 
-    fun core(id: CoreID): CoreData =
-        coresById[id.name] ?: error("Core ${id.name} missing from the shared catalog")
+    fun core(id: CoreID): CoreData = coresById[id.name] ?: error("Core ${id.name} missing from the shared catalog")
 
     private val stringIds = HashMap<String, Int>()
 
@@ -190,7 +188,11 @@ internal object NativeCatalog {
 
     private fun SystemData.toGameSystem() =
         GameSystem(
-            id = SystemID.valueOf(id).also { check(it.dbname == dbName) { "System $id: database name $dbName differs" } },
+            id =
+                SystemID
+                    .valueOf(
+                        id,
+                    ).also { check(it.dbname == dbName) { "System $id: database name $dbName differs" } },
             libretroFullName = libretroFullName,
             titleResId = stringId(title),
             shortTitleResId = stringId(shortTitle),
@@ -214,13 +216,19 @@ internal object NativeCatalog {
         SystemCoreConfig(
             coreID = CoreID.valueOf(coreID),
             controllerConfigs =
-                HashMap(controllers.associate { port -> port.port to ArrayList(port.configs.map { it.toControllerConfig() }) }),
+                HashMap(
+                    controllers.associate { port ->
+                        port.port to
+                            ArrayList(port.configs.map { it.toControllerConfig() })
+                    },
+                ),
             exposedSettings = exposedSettings.map { it.toExposedSetting() },
             exposedAdvancedSettings = exposedAdvancedSettings.map { it.toExposedSetting() },
             defaultSettings = defaultSettings.map { CoreVariable(it.key, it.value) },
             linkedSettings =
                 linkedSettings.associate { linked ->
-                    CoreVariable(linked.`when`.key, linked.`when`.value) to linked.set.map { CoreVariable(it.key, it.value) }
+                    CoreVariable(linked.`when`.key, linked.`when`.value) to
+                        linked.set.map { CoreVariable(it.key, it.value) }
                 },
             statesSupported = statesSupported,
             rumbleSupported = rumbleSupported,

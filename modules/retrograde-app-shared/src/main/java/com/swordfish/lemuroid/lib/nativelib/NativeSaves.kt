@@ -1,0 +1,248 @@
+package com.swordfish.lemuroid.lib.nativelib
+
+import com.swordfish.lemuroid.lib.saves.SaveState
+
+/**
+ * Lemuroid-S: rules for battery saves, save states and core saves, in shared C++
+ * (native/shared/src/saves). The files are read and written here; these decide names, backups,
+ * which copy wins, and the state file formats.
+ */
+object NativeSaves {
+    init {
+        SharedNative.load()
+    }
+
+    private val constants by lazy { nativeConstants() }
+
+    val maxStates: Int get() = constants[0]
+    val maxAutosaveBackups: Int get() = constants[1]
+    val maxSaveBackups: Int get() = constants[2]
+    val failuresBeforeBackup: Int get() = constants[3]
+    val syncToleranceMs: Long by lazy { nativeSyncToleranceMs() }
+    val autoBackupSuffix: String by lazy { nativeAutoBackupSuffix() }
+
+    fun saveRamName(romFileName: String): String = nativeFileName(0, romFileName, 0)
+
+    fun savName(romFileName: String): String = nativeFileName(1, romFileName, 0)
+
+    fun autoSaveName(romFileName: String): String = nativeFileName(2, romFileName, 0)
+
+    fun slotName(
+        romFileName: String,
+        slot: Int,
+    ): String = nativeFileName(3, romFileName, slot)
+
+    fun previewSlotName(
+        romFileName: String,
+        previewSlot: Int,
+    ): String = nativeFileName(4, romFileName, previewSlot)
+
+    fun backupName(
+        fileName: String,
+        index: Int,
+    ): String = nativeBackupName(fileName, index)
+
+    fun metadataName(stateFileName: String): String = nativeMetadataName(stateFileName)
+
+    /** The autosave, its backups and the slots. */
+    fun allStateNames(romFileName: String): List<String> = nativeStateNames(romFileName, false).toList()
+
+    /** The autosave and the slots. */
+    fun retroArchStateNames(romFileName: String): List<String> = nativeStateNames(romFileName, true).toList()
+
+    fun stateStem(fileName: String): String? = nativeStateStem(fileName)
+
+    fun backupsToKeep(stateFileSize: Long): Int = nativeBackupsToKeep(stateFileSize)
+
+    /** A file operation of a backup plan. */
+    sealed class Operation {
+        data class Delete(
+            val name: String,
+        ) : Operation()
+
+        data class Move(
+            val from: String,
+            val to: String,
+        ) : Operation()
+    }
+
+    fun stateBackupPlan(
+        fileName: String,
+        keep: Int,
+        existing: Set<String>,
+    ): List<Operation> = decodePlan(nativeStateBackupPlan(fileName, keep, existing.toTypedArray()))
+
+    fun saveBackupPlan(
+        fileName: String,
+        existing: Set<String>,
+    ): List<Operation> = decodePlan(nativeSaveBackupPlan(fileName, existing.toTypedArray()))
+
+    private fun decodePlan(flat: Array<String?>): List<Operation> =
+        flat.toList().chunked(3).map { (kind, from, to) ->
+            if (kind == "delete") Operation.Delete(from!!) else Operation.Move(from!!, to!!)
+        }
+
+    fun shouldKeepSaveBackup(
+        current: ByteArray,
+        next: ByteArray,
+        keepBackup: Boolean,
+    ): Boolean = nativeShouldKeepSaveBackup(current, next, keepBackup)
+
+    /** True if a copy in app storage goes into the folder (unless the folder's is clearly newer). */
+    fun fallbackWins(
+        folderTime: Long?,
+        fallbackTime: Long,
+    ): Boolean = nativeFallbackWins(folderTime != null, folderTime ?: 0, fallbackTime)
+
+    /** True if a file dated [time] is at least as new as one dated [otherTime]. */
+    fun isCurrent(
+        time: Long,
+        otherTime: Long,
+    ): Boolean = nativeIsCurrent(time, otherTime)
+
+    /** Autosave backup to start from (1 = newest; 0: none left), or null for the autosave. */
+    fun backupToUse(failedStarts: Int): Int? = nativeBackupToUse(failedStarts).takeIf { it >= 0 }
+
+    fun encodeMetadata(metadata: SaveState.Metadata): String =
+        nativeEncodeMetadata(metadata.diskIndex, metadata.version, metadata.coreName)
+
+    fun decodeMetadata(json: String): SaveState.Metadata {
+        val (diskIndex, version, coreName) = nativeDecodeMetadata(json)
+        return SaveState.Metadata(diskIndex!!.toInt(), version!!.toInt(), coreName)
+    }
+
+    /** A core's state in RetroArch's rzip format. */
+    fun encodeRzip(state: ByteArray): ByteArray = nativeEncodeRzip(state) ?: error("Could not compress state")
+
+    /** The core's state in a state file (rzip, RASTATE, gzip or raw), or null if it's damaged. */
+    fun decodeState(data: ByteArray): ByteArray? = nativeDecodeState(data)
+
+    fun isSoundState(data: ByteArray): Boolean = nativeIsSoundState(data)
+
+    /** Inside saves/ in the Lemuroid-S folder, where a core writes its own files; null: app storage. */
+    fun coreSavesInMainFolder(coreId: String): List<String>? =
+        nativeCoreSavesInMainFolder(coreId)?.let { folder -> if (folder.isEmpty()) emptyList() else folder.split('/') }
+
+    fun ownedRoot(coreId: String): String? = nativeOwnedRoot(coreId)
+
+    fun inScope(
+        path: String,
+        owned: String?,
+    ): Boolean = nativeInScope(path, owned)
+
+    fun isCoreSaveFolder(path: String): Boolean = nativeIsCoreSaveFolder(path)
+
+    fun isCoreSave(
+        path: String,
+        size: Long,
+    ): Boolean = nativeIsCoreSave(path, size)
+
+    fun isFileOrBackup(
+        name: String,
+        file: String,
+    ): Boolean = nativeIsFileOrBackup(name, file)
+
+    fun coreBackupsToKeep(size: Long): Int = nativeCoreBackupsToKeep(size)
+
+    val coreSaveMaxBytes: Long by lazy { nativeCoreSaveMaxBytes() }
+    val coreSavesBackupFolder: String by lazy { nativeCoreSavesBackupFolder() }
+
+    @JvmStatic private external fun nativeConstants(): IntArray
+
+    @JvmStatic private external fun nativeSyncToleranceMs(): Long
+
+    @JvmStatic private external fun nativeAutoBackupSuffix(): String
+
+    @JvmStatic private external fun nativeFileName(
+        kind: Int,
+        romFileName: String,
+        slot: Int,
+    ): String
+
+    @JvmStatic private external fun nativeBackupName(
+        fileName: String,
+        index: Int,
+    ): String
+
+    @JvmStatic private external fun nativeMetadataName(fileName: String): String
+
+    @JvmStatic private external fun nativeStateNames(
+        romFileName: String,
+        retroArchOnly: Boolean,
+    ): Array<String>
+
+    @JvmStatic private external fun nativeStateStem(fileName: String): String?
+
+    @JvmStatic private external fun nativeBackupsToKeep(size: Long): Int
+
+    @JvmStatic private external fun nativeStateBackupPlan(
+        fileName: String,
+        keep: Int,
+        existing: Array<String>,
+    ): Array<String?>
+
+    @JvmStatic private external fun nativeSaveBackupPlan(
+        fileName: String,
+        existing: Array<String>,
+    ): Array<String?>
+
+    @JvmStatic private external fun nativeShouldKeepSaveBackup(
+        current: ByteArray,
+        next: ByteArray,
+        keepBackup: Boolean,
+    ): Boolean
+
+    @JvmStatic private external fun nativeFallbackWins(
+        hasFolderTime: Boolean,
+        folderTime: Long,
+        fallbackTime: Long,
+    ): Boolean
+
+    @JvmStatic private external fun nativeIsCurrent(
+        time: Long,
+        otherTime: Long,
+    ): Boolean
+
+    @JvmStatic private external fun nativeBackupToUse(failedStarts: Int): Int
+
+    @JvmStatic private external fun nativeEncodeMetadata(
+        diskIndex: Int,
+        version: Int,
+        coreName: String?,
+    ): String
+
+    @JvmStatic private external fun nativeDecodeMetadata(json: String): Array<String?>
+
+    @JvmStatic private external fun nativeEncodeRzip(state: ByteArray): ByteArray?
+
+    @JvmStatic private external fun nativeDecodeState(data: ByteArray): ByteArray?
+
+    @JvmStatic private external fun nativeIsSoundState(data: ByteArray): Boolean
+
+    @JvmStatic private external fun nativeCoreSavesInMainFolder(coreId: String): String?
+
+    @JvmStatic private external fun nativeOwnedRoot(coreId: String): String?
+
+    @JvmStatic private external fun nativeInScope(
+        path: String,
+        owned: String?,
+    ): Boolean
+
+    @JvmStatic private external fun nativeIsCoreSaveFolder(path: String): Boolean
+
+    @JvmStatic private external fun nativeIsCoreSave(
+        path: String,
+        size: Long,
+    ): Boolean
+
+    @JvmStatic private external fun nativeIsFileOrBackup(
+        name: String,
+        file: String,
+    ): Boolean
+
+    @JvmStatic private external fun nativeCoreBackupsToKeep(size: Long): Int
+
+    @JvmStatic private external fun nativeCoreSaveMaxBytes(): Long
+
+    @JvmStatic private external fun nativeCoreSavesBackupFolder(): String
+}

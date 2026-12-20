@@ -79,7 +79,8 @@ class BiosManager(
         return true
     }
 
-    private fun find(storageFile: StorageFile): IntArray? = nativeFind(storageFile.name, storageFile.size, storageFile.crc)
+    private fun find(storageFile: StorageFile): IntArray? =
+        nativeFind(storageFile.name, storageFile.size, storageFile.crc)
 
     /**
      * Lemuroid-S: whether [storageFile] is a BIOS Lemuroid-S knows, by CRC or by its standard name.

@@ -13,12 +13,20 @@ add_library(lemuroid_shared STATIC
         src/bios/biosdata.cpp
         src/library/metadata.cpp
         src/library/filegroups.cpp
+        src/util/jsonreader.cpp
+        src/saves/saves.cpp
+        src/saves/statefiles.cpp
+        src/saves/coresaves.cpp
 )
 
 set_target_properties(lemuroid_shared PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_compile_features(lemuroid_shared PUBLIC cxx_std_20)
 target_compile_options(lemuroid_shared PRIVATE -Wall -Wextra)
 target_include_directories(lemuroid_shared PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+
+# zlib: save states (RetroArch's rzip). Android has it in the system; desktops have it too.
+find_package(ZLIB REQUIRED)
+target_link_libraries(lemuroid_shared PUBLIC ZLIB::ZLIB)
 
 # Unit tests (desktop only): cmake -DLEMUROID_SHARED_TESTS=ON, then run lemuroid_shared_tests.
 option(LEMUROID_SHARED_TESTS "Build the unit tests" OFF)
@@ -30,6 +38,7 @@ if (LEMUROID_SHARED_TESTS)
             tests/bios_test.cpp
             tests/metadata_test.cpp
             tests/filegroups_test.cpp
+            tests/saves_test.cpp
     )
     target_include_directories(lemuroid_shared_tests PRIVATE third_party)
     target_link_libraries(lemuroid_shared_tests lemuroid_shared)

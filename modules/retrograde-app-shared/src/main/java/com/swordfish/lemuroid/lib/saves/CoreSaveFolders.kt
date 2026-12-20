@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import android.provider.DocumentsContract
 import com.swordfish.lemuroid.lib.library.CoreID
+import com.swordfish.lemuroid.lib.nativelib.NativeSaves
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import com.swordfish.lemuroid.lib.storage.MainFolder
 import timber.log.Timber
@@ -26,7 +27,8 @@ class CoreSaveFolders(
     private val directoriesManager: DirectoriesManager,
 ) {
     fun savesDirectoryFor(coreID: CoreID): String {
-        val subPath = IN_MAIN_FOLDER[coreID] ?: return directoriesManager.getSavesDirectory().absolutePath
+        val subPath =
+            NativeSaves.coreSavesInMainFolder(coreID.name) ?: return directoriesManager.getSavesDirectory().absolutePath
         return inMainFolder(subPath)
             ?: File(directoriesManager.getSavesDirectory(), subPath.joinToString("/")).apply { mkdirs() }.absolutePath
     }
@@ -71,13 +73,6 @@ class CoreSaveFolders(
 
         /** Room left for "/fbneo/<romset>.memcard" and the like within FBNeo's 260 bytes. */
         private const val MAX_PATH_BYTES = 200
-
-        /** Cores whose own save files live in the Lemuroid-S folder, and where inside saves/. */
-        private val IN_MAIN_FOLDER =
-            mapOf(
-                CoreID.FBNEO to emptyList(),
-                CoreID.MAME2003PLUS to listOf("mame"),
-            )
 
         /** As LibretroDroid's retro_vfs_path_join_saf: "%" and "/" escaped, so the tree stays one segment. */
         internal fun encodeTree(treeUri: String): String = treeUri.replace("%", "%25").replace("/", "%2F")

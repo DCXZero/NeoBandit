@@ -2,6 +2,7 @@ package com.swordfish.lemuroid.lib.saves
 
 import android.content.Context
 import com.swordfish.lemuroid.lib.library.CoreID
+import com.swordfish.lemuroid.lib.nativelib.NativeSaves
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import com.swordfish.lemuroid.lib.storage.DocumentFolder
 import com.swordfish.lemuroid.lib.storage.MainFolder
@@ -50,7 +51,7 @@ class CoreSavesBackup(
     ) {
         val localRoot = directoriesManager.getSavesDirectory()
         val folderRoot = externalSavesStorage.mainFolder.folder(MainFolder.SAVES, FOLDER) ?: return
-        val owned = OWNED_ROOTS[coreID]
+        val owned = NativeSaves.ownedRoot(coreID.name)
 
         // Never backed up from this install: whatever the copy has (from before) comes back first.
         if (restore && !records.getBoolean(KEY_STARTED, false)) {
@@ -127,7 +128,7 @@ class CoreSavesBackup(
         var ok = true
         for ((childName, child) in children) {
             val lower = childName.lowercase()
-            if (lower == name || (lower.startsWith(name + BACKUP_SUFFIX) && BACKUP.containsMatchIn(lower))) {
+            if (NativeSaves.isFileOrBackup(lower, name)) {
                 if (!folder.deleteFile(child.uri)) ok = false
             }
         }
@@ -160,17 +161,12 @@ class CoreSavesBackup(
     ) {
         val children = folder.children()
         val current = children[name]?.takeIf { it.size > 0 } ?: return
-        val keep =
-            when {
-                current.size <= 5L * 1024 * 1024 -> 2
-                current.size <= 20L * 1024 * 1024 -> 1
-                else -> 0
-            }
+        val keep = NativeSaves.coreBackupsToKeep(current.size)
         if (keep == 0) return
         val currentData = folder.read(current) ?: return
         if (currentData.contentEquals(data)) return
 
-        fun backup(index: Int) = "$name$BACKUP_SUFFIX$index"
+        fun backup(index: Int) = NativeSaves.backupName(name, index)
         children[backup(1)]?.let { newest -> if (folder.read(newest)?.contentEquals(currentData) == true) return }
         children[backup(keep)]?.let { folder.deleteFile(it.uri) }
         for (index in keep - 1 downTo 1) {
@@ -246,30 +242,15 @@ class CoreSavesBackup(
 
     companion object {
         /** Lemuroid-S/saves/core-saves-backup. */
-        const val FOLDER = "core-saves-backup"
+        val FOLDER: String get() = NativeSaves.coreSavesBackupFolder
 
-        const val MAX_FILE_BYTES = 50L * 1024 * 1024
-
-        private const val BACKUP_SUFFIX = ".bak"
-        private val BACKUP = Regex("""\.bak\d+$""")
+        val MAX_FILE_BYTES: Long get() = NativeSaves.coreSaveMaxBytes
 
         private const val PREFS = "core_saves_backup"
 
         /** Set once this install has backed up (or restored) anything: no restoring after that. */
         private const val KEY_STARTED = "#started"
         private val LOCK = Any()
-
-        /** Cores whose files all sit in one folder of their own: only that folder is looked at for them. */
-        private val OWNED_ROOTS =
-            mapOf(
-                CoreID.PPSSPP to "psp",
-                CoreID.CITRA to "azahar",
-            )
-
-        private val AZAHAR_SAVES =
-            Regex("""^azahar/sdmc/nintendo 3ds/[^/]+/[^/]+/(title/[^/]+/[^/]+/data|extdata)(/|$)""")
-
-        private val SKIPPED_FOLDERS = setOf("cache", "shaders", "shadercache", "textures", "screenshots")
 
         /**
          * Whether [path] (inside the app's saves folder) is in scope for a core: its own folder for
@@ -278,42 +259,10 @@ class CoreSavesBackup(
         private fun inScope(
             path: String,
             owned: String?,
-        ): Boolean {
-            val top = path.substringBefore('/').lowercase()
-            val isFolder = path.contains('/')
-            return if (owned != null) {
-                isFolder && top == owned
-            } else {
-                !isFolder || top !in OWNED_ROOTS.values
-            }
-        }
+        ): Boolean = NativeSaves.inScope(path, owned)
 
-        /** Whether the folder [path] can hold save data (for walking: parents of save folders count). */
-        fun isCoreSaveFolder(path: String): Boolean {
-            val lower = path.lowercase()
-            if (lower.split('/').any { it in SKIPPED_FOLDERS }) return false
-            return when {
-                lower == "psp" -> true
-                lower.startsWith("psp/") -> lower == "psp/savedata" || lower.startsWith("psp/savedata/")
-                lower.startsWith("azahar") -> AZAHAR_SAVES.containsMatchIn("$lower/") || isAzaharParent(lower)
-                else -> true
-            }
-        }
-
-        /** "azahar", "azahar/sdmc", ".../title/<high>/<low>"... on the way to the 3DS save folders. */
-        private fun isAzaharParent(path: String): Boolean {
-            val parts = path.split('/')
-            if (parts[0] != "azahar") return false
-            if (parts.size == 1) return true
-            if (parts[1] != "sdmc") return false
-            if (parts.size == 2) return true
-            if (parts[2] != "nintendo 3ds") return false
-            if (parts.size <= 5) return true
-            return when (parts[5]) {
-                "title" -> parts.size <= 8
-                else -> false
-            }
-        }
+        /** Whether the folder [path] can hold save data (rules in native/shared/src/saves/coresaves.cpp). */
+        fun isCoreSaveFolder(path: String): Boolean = NativeSaves.isCoreSaveFolder(path)
 
         /**
          * Whether the file [path] (relative to the app's saves folder, "/"-separated) is save data to
@@ -322,21 +271,6 @@ class CoreSavesBackup(
         fun isCoreSave(
             path: String,
             size: Long,
-        ): Boolean {
-            if (size > MAX_FILE_BYTES) return false
-            val lower = path.lowercase()
-            val name = lower.substringAfterLast('/')
-            if (name.endsWith(".tmp") || BACKUP.containsMatchIn(name)) return false
-            // Lemuroid's own battery saves (and their backups) kept here while the Lemuroid-S folder
-            // couldn't be reached: they move into the folder by themselves.
-            if (!lower.contains('/') && name.contains(".srm")) return false
-            val parent = lower.substringBeforeLast('/', "")
-            if (parent.isNotEmpty() && !isCoreSaveFolder(parent)) return false
-            return when {
-                lower.startsWith("psp/") -> lower.startsWith("psp/savedata/")
-                lower.startsWith("azahar/") -> AZAHAR_SAVES.containsMatchIn(lower)
-                else -> true
-            }
-        }
+        ): Boolean = NativeSaves.isCoreSave(path, size)
     }
 }
