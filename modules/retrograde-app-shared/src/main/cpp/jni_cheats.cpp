@@ -76,19 +76,27 @@ std::unique_ptr<cheats::Index> index;
 extern "C" {
 
 JNIEXPORT jobjectArray JNICALL CHEATS(nativeParseCht)(JNIEnv* env, jclass, jstring text) {
-    return cheatsToJava(env, cheats::parseCht(jni::fromJava(env, text)));
+    return jni::guarded(env, static_cast<jobjectArray>(nullptr), [&]() -> jobjectArray {
+        return cheatsToJava(env, cheats::parseCht(jni::fromJava(env, text)));
+    });
 }
 
 JNIEXPORT jstring JNICALL CHEATS(nativeWriteCht)(JNIEnv* env, jclass, jobjectArray list) {
-    return jni::toJava(env, cheats::writeCht(cheatsFromJava(env, list)));
+    return jni::guarded(env, static_cast<jstring>(nullptr), [&]() -> jstring {
+        return jni::toJava(env, cheats::writeCht(cheatsFromJava(env, list)));
+    });
 }
 
 JNIEXPORT jobjectArray JNICALL CHEATS(nativeParseImport)(JNIEnv* env, jclass, jstring text) {
-    return cheatsToJava(env, cheats::parseImport(jni::fromJava(env, text)));
+    return jni::guarded(env, static_cast<jobjectArray>(nullptr), [&]() -> jobjectArray {
+        return cheatsToJava(env, cheats::parseImport(jni::fromJava(env, text)));
+    });
 }
 
 JNIEXPORT jboolean JNICALL CHEATS(nativeLooksLikeCht)(JNIEnv* env, jclass, jstring text) {
-    return cheats::looksLikeCht(jni::fromJava(env, text)) ? JNI_TRUE : JNI_FALSE;
+    return jni::guarded(env, JNI_FALSE, [&]() -> jboolean {
+        return cheats::looksLikeCht(jni::fromJava(env, text)) ? JNI_TRUE : JNI_FALSE;
+    });
 }
 
 JNIEXPORT jstring JNICALL CHEATS(nativeCodeFromLines)(JNIEnv* env, jclass, jstring text) {
@@ -108,31 +116,37 @@ JNIEXPORT jstring JNICALL CHEATS(nativeChtFileName)(JNIEnv* env, jclass, jstring
 }
 
 JNIEXPORT jobjectArray JNICALL CHEATS(nativeMergeDownloaded)(JNIEnv* env, jclass, jobjectArray files) {
-    std::vector<std::vector<cheats::Cheat>> lists;
-    jsize count = env->GetArrayLength(files);
-    for (jsize i = 0; i < count; i++) {
-        auto list = static_cast<jobjectArray>(env->GetObjectArrayElement(files, i));
-        lists.push_back(cheatsFromJava(env, list));
-        env->DeleteLocalRef(list);
-    }
-    return cheatsToJava(env, cheats::mergeDownloaded(lists));
+    return jni::guarded(env, static_cast<jobjectArray>(nullptr), [&]() -> jobjectArray {
+        std::vector<std::vector<cheats::Cheat>> lists;
+        jsize count = env->GetArrayLength(files);
+        for (jsize i = 0; i < count; i++) {
+            auto list = static_cast<jobjectArray>(env->GetObjectArrayElement(files, i));
+            lists.push_back(cheatsFromJava(env, list));
+            env->DeleteLocalRef(list);
+        }
+        return cheatsToJava(env, cheats::mergeDownloaded(lists));
+    });
 }
 
 /** The new list; how many were added goes in count[0]. */
 JNIEXPORT jobjectArray JNICALL CHEATS(nativeAddImported)(JNIEnv* env, jclass, jobjectArray current, jobjectArray imported, jintArray count) {
-    int added = 0;
-    auto result = cheats::addImported(cheatsFromJava(env, current), cheatsFromJava(env, imported), added);
-    jint value = added;
-    env->SetIntArrayRegion(count, 0, 1, &value);
-    return cheatsToJava(env, result);
+    return jni::guarded(env, static_cast<jobjectArray>(nullptr), [&]() -> jobjectArray {
+        int added = 0;
+        auto result = cheats::addImported(cheatsFromJava(env, current), cheatsFromJava(env, imported), added);
+        jint value = added;
+        env->SetIntArrayRegion(count, 0, 1, &value);
+        return cheatsToJava(env, result);
+    });
 }
 
 JNIEXPORT jobjectArray JNICALL CHEATS(nativeRestoreDatabase)(JNIEnv* env, jclass, jobjectArray current, jobjectArray downloaded, jintArray count) {
-    int restored = 0;
-    auto result = cheats::restoreDatabase(cheatsFromJava(env, current), cheatsFromJava(env, downloaded), restored);
-    jint value = restored;
-    env->SetIntArrayRegion(count, 0, 1, &value);
-    return cheatsToJava(env, result);
+    return jni::guarded(env, static_cast<jobjectArray>(nullptr), [&]() -> jobjectArray {
+        int restored = 0;
+        auto result = cheats::restoreDatabase(cheatsFromJava(env, current), cheatsFromJava(env, downloaded), restored);
+        jint value = restored;
+        env->SetIntArrayRegion(count, 0, 1, &value);
+        return cheatsToJava(env, result);
+    });
 }
 
 JNIEXPORT jboolean JNICALL CHEATS(nativeHasIndex)(JNIEnv*, jclass) {
@@ -141,34 +155,41 @@ JNIEXPORT jboolean JNICALL CHEATS(nativeHasIndex)(JNIEnv*, jclass) {
 }
 
 JNIEXPORT void JNICALL CHEATS(nativeLoadIndex)(JNIEnv* env, jclass, jstring text) {
-    auto loaded = std::make_unique<cheats::Index>(jni::fromJava(env, text));
-    std::lock_guard<std::mutex> guard(indexLock);
-    index = std::move(loaded);
+    jni::guarded(env, 0, [&]() -> int {
+        auto loaded = std::make_unique<cheats::Index>(jni::fromJava(env, text));
+        std::lock_guard<std::mutex> guard(indexLock);
+        index = std::move(loaded);
+        return 0;
+    });
 }
 
 JNIEXPORT jobjectArray JNICALL CHEATS(nativeMatchIndex)(JNIEnv* env, jclass, jstring system, jstring gameName) {
-    std::vector<std::string> result;
-    {
-        std::lock_guard<std::mutex> guard(indexLock);
-        if (index) result = index->match(jni::fromJava(env, system), jni::fromJava(env, gameName));
-    }
-    return stringsToJava(env, result);
+    return jni::guarded(env, static_cast<jobjectArray>(nullptr), [&]() -> jobjectArray {
+        std::vector<std::string> result;
+        {
+            std::lock_guard<std::mutex> guard(indexLock);
+            if (index) result = index->match(jni::fromJava(env, system), jni::fromJava(env, gameName));
+        }
+        return stringsToJava(env, result);
+    });
 }
 
 /** Options as { key, name, value count, values... } one after the other. */
 JNIEXPORT jobjectArray JNICALL CHEATS(nativeFbneoParseOptions)(JNIEnv* env, jclass, jobjectArray keys, jobjectArray descriptions) {
-    std::vector<cheats::fbneo::Variable> variables;
-    auto keyList = stringsFromJava(env, keys);
-    auto descriptionList = stringsFromJava(env, descriptions);
-    for (size_t i = 0; i < keyList.size() && i < descriptionList.size(); i++) variables.push_back({keyList[i], descriptionList[i]});
-    std::vector<std::string> flat;
-    for (const auto& option : cheats::fbneo::parseOptions(variables)) {
-        flat.push_back(option.key);
-        flat.push_back(option.name);
-        flat.push_back(std::to_string(option.values.size()));
-        flat.insert(flat.end(), option.values.begin(), option.values.end());
-    }
-    return stringsToJava(env, flat);
+    return jni::guarded(env, static_cast<jobjectArray>(nullptr), [&]() -> jobjectArray {
+        std::vector<cheats::fbneo::Variable> variables;
+        auto keyList = stringsFromJava(env, keys);
+        auto descriptionList = stringsFromJava(env, descriptions);
+        for (size_t i = 0; i < keyList.size() && i < descriptionList.size(); i++) variables.push_back({keyList[i], descriptionList[i]});
+        std::vector<std::string> flat;
+        for (const auto& option : cheats::fbneo::parseOptions(variables)) {
+            flat.push_back(option.key);
+            flat.push_back(option.name);
+            flat.push_back(std::to_string(option.values.size()));
+            flat.insert(flat.end(), option.values.begin(), option.values.end());
+        }
+        return stringsToJava(env, flat);
+    });
 }
 
 JNIEXPORT jstring JNICALL CHEATS(nativeFbneoLabel)(JNIEnv* env, jclass, jstring value) {
@@ -176,11 +197,15 @@ JNIEXPORT jstring JNICALL CHEATS(nativeFbneoLabel)(JNIEnv* env, jclass, jstring 
 }
 
 JNIEXPORT jobjectArray JNICALL CHEATS(nativeFbneoIncludes)(JNIEnv* env, jclass, jstring text) {
-    return stringsToJava(env, cheats::fbneo::includes(jni::fromJava(env, text)));
+    return jni::guarded(env, static_cast<jobjectArray>(nullptr), [&]() -> jobjectArray {
+        return stringsToJava(env, cheats::fbneo::includes(jni::fromJava(env, text)));
+    });
 }
 
 JNIEXPORT jboolean JNICALL CHEATS(nativeFbneoLooksLikeCheatFile)(JNIEnv* env, jclass, jstring text) {
-    return cheats::fbneo::looksLikeCheatFile(jni::fromJava(env, text)) ? JNI_TRUE : JNI_FALSE;
+    return jni::guarded(env, JNI_FALSE, [&]() -> jboolean {
+        return cheats::fbneo::looksLikeCheatFile(jni::fromJava(env, text)) ? JNI_TRUE : JNI_FALSE;
+    });
 }
 
 JNIEXPORT jboolean JNICALL CHEATS(nativeFbneoIsValidName)(JNIEnv* env, jclass, jstring name) {

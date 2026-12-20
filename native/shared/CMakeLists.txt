@@ -14,6 +14,7 @@ add_library(lemuroid_shared STATIC
         src/library/metadata.cpp
         src/library/filegroups.cpp
         src/util/jsonreader.cpp
+        src/util/numbers.cpp
         src/saves/saves.cpp
         src/saves/statefiles.cpp
         src/saves/coresaves.cpp
@@ -41,6 +42,7 @@ option(LEMUROID_SHARED_TESTS "Build the unit tests" OFF)
 if (LEMUROID_SHARED_TESTS)
     add_executable(lemuroid_shared_tests
             tests/main.cpp
+            tests/numbers_test.cpp
             tests/serialscanner_test.cpp
             tests/catalog_test.cpp
             tests/bios_test.cpp

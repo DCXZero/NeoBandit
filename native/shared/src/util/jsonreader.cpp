@@ -2,6 +2,8 @@
 
 #include "jsonreader.h"
 
+#include "numbers.h"
+
 #include <cerrno>
 #include <cstdlib>
 #include <limits>
@@ -89,7 +91,7 @@ private:
             if (!consume(':')) return false;
             Value member;
             if (!value(member, depth + 1)) return false;
-            out.members.emplace_back(std::move(name), std::move(member));
+            out.members.push_back(Member{std::move(name), std::move(member)});
         } while (consume(','));
         return consume('}');
     }
@@ -232,7 +234,7 @@ std::optional<int> Value::asInt() const {
 
 std::optional<double> Value::asDouble() const {
     if (type != Type::Number) return std::nullopt;
-    return std::strtod(text.c_str(), nullptr);
+    return numbers::parseDouble(text);
 }
 
 std::optional<Value> parse(const std::string& text) {

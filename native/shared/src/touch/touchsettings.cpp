@@ -3,10 +3,9 @@
 #include "touchsettings.h"
 
 #include <algorithm>
-#include <cstdio>
-#include <cstdlib>
 
 #include "util/jsonreader.h"
+#include "util/numbers.h"
 
 namespace lemuroid::touch {
 
@@ -14,12 +13,7 @@ namespace {
 
 /** The shortest text that reads back as [value]. */
 std::string number(float value) {
-    char text[32];
-    for (int precision = 1; precision <= 9; precision++) {
-        std::snprintf(text, sizeof(text), "%.*g", precision, static_cast<double>(value));
-        if (std::strtof(text, nullptr) == value) break;
-    }
-    return text;
+    return numbers::shortestFloat(value);
 }
 
 } // namespace

@@ -125,8 +125,6 @@ class StatesPreviewManager(
         private const val MAX_STORED_SIZE_PX = 256
         private const val JPEG_QUALITY = 70
 
-        /** Above this, a preview is from an earlier version (new ones are well below). */
-
         /** "<game file name>.slot<N>.jpg" (N = 0 for Autosave). */
         private val PREVIEW_NAME = Regex("""^(.+)\.slot(\d+)\.jpg$""")
     }

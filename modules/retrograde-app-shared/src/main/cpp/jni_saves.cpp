@@ -151,21 +151,27 @@ JNIEXPORT jint JNICALL SAVES(nativeBackupsToKeep)(JNIEnv*, jclass, jlong size) {
 }
 
 JNIEXPORT jobjectArray JNICALL SAVES(nativeStateBackupPlan)(JNIEnv* env, jclass, jstring fileName, jint keep, jobjectArray existing) {
-    return planToJava(env, saves::stateBackupPlan(jni::fromJava(env, fileName), keep, stringSet(env, existing)));
+    return jni::guarded(env, static_cast<jobjectArray>(nullptr), [&]() -> jobjectArray {
+        return planToJava(env, saves::stateBackupPlan(jni::fromJava(env, fileName), keep, stringSet(env, existing)));
+    });
 }
 
 JNIEXPORT jobjectArray JNICALL SAVES(nativeSaveBackupPlan)(JNIEnv* env, jclass, jstring fileName, jobjectArray existing) {
-    return planToJava(env, saves::saveBackupPlan(jni::fromJava(env, fileName), stringSet(env, existing)));
+    return jni::guarded(env, static_cast<jobjectArray>(nullptr), [&]() -> jobjectArray {
+        return planToJava(env, saves::saveBackupPlan(jni::fromJava(env, fileName), stringSet(env, existing)));
+    });
 }
 
 JNIEXPORT jboolean JNICALL SAVES(nativeShouldKeepSaveBackup)(JNIEnv* env, jclass, jbyteArray current, jbyteArray next, jboolean keepBackup) {
-    bool result;
-    {
-        Bytes currentBytes(env, current);
-        Bytes nextBytes(env, next);
-        result = saves::shouldKeepSaveBackup(currentBytes.data, currentBytes.size, nextBytes.data, nextBytes.size, keepBackup == JNI_TRUE);
-    }
-    return result ? JNI_TRUE : JNI_FALSE;
+    return jni::guarded(env, JNI_FALSE, [&]() -> jboolean {
+        bool result;
+        {
+            Bytes currentBytes(env, current);
+            Bytes nextBytes(env, next);
+            result = saves::shouldKeepSaveBackup(currentBytes.data, currentBytes.size, nextBytes.data, nextBytes.size, keepBackup == JNI_TRUE);
+        }
+        return result ? JNI_TRUE : JNI_FALSE;
+    });
 }
 
 JNIEXPORT jboolean JNICALL SAVES(nativeFallbackWins)(JNIEnv*, jclass, jboolean hasFolderTime, jlong folderTime, jlong fallbackTime) {
@@ -189,27 +195,35 @@ JNIEXPORT jstring JNICALL SAVES(nativeEncodeMetadata)(JNIEnv* env, jclass, jint 
 
 /** { diskIndex, version, coreName }. */
 JNIEXPORT jobjectArray JNICALL SAVES(nativeDecodeMetadata)(JNIEnv* env, jclass, jstring json) {
-    auto metadata = saves::decodeMetadata(jni::fromJava(env, json));
-    return strings(env, {std::to_string(metadata.diskIndex), std::to_string(metadata.version), metadata.coreName});
+    return jni::guarded(env, static_cast<jobjectArray>(nullptr), [&]() -> jobjectArray {
+        auto metadata = saves::decodeMetadata(jni::fromJava(env, json));
+        return strings(env, {std::to_string(metadata.diskIndex), std::to_string(metadata.version), metadata.coreName});
+    });
 }
 
 JNIEXPORT jbyteArray JNICALL SAVES(nativeEncodeRzip)(JNIEnv* env, jclass, jbyteArray state) {
-    auto input = copyBytes(env, state);
-    auto encoded = statefiles::encodeRzip(input.data(), input.size());
-    if (encoded.empty()) return nullptr;
-    return toJava(env, encoded);
+    return jni::guarded(env, static_cast<jbyteArray>(nullptr), [&]() -> jbyteArray {
+        auto input = copyBytes(env, state);
+        auto encoded = statefiles::encodeRzip(input.data(), input.size());
+        if (encoded.empty()) return nullptr;
+        return toJava(env, encoded);
+    });
 }
 
 JNIEXPORT jbyteArray JNICALL SAVES(nativeDecodeState)(JNIEnv* env, jclass, jbyteArray data) {
-    auto input = copyBytes(env, data);
-    auto decoded = statefiles::decode(input.data(), input.size());
-    if (!decoded) return nullptr;
-    return toJava(env, *decoded);
+    return jni::guarded(env, static_cast<jbyteArray>(nullptr), [&]() -> jbyteArray {
+        auto input = copyBytes(env, data);
+        auto decoded = statefiles::decode(input.data(), input.size());
+        if (!decoded) return nullptr;
+        return toJava(env, *decoded);
+    });
 }
 
 JNIEXPORT jboolean JNICALL SAVES(nativeIsSoundState)(JNIEnv* env, jclass, jbyteArray data) {
-    auto input = copyBytes(env, data);
-    return statefiles::isSoundState(input.data(), input.size()) ? JNI_TRUE : JNI_FALSE;
+    return jni::guarded(env, JNI_FALSE, [&]() -> jboolean {
+        auto input = copyBytes(env, data);
+        return statefiles::isSoundState(input.data(), input.size()) ? JNI_TRUE : JNI_FALSE;
+    });
 }
 
 JNIEXPORT jstring JNICALL SAVES(nativeCoreSavesInMainFolder)(JNIEnv* env, jclass, jstring coreId) {

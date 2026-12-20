@@ -3,6 +3,7 @@
 
 #include "statefiles.h"
 
+#include <algorithm>
 #include <cstring>
 #include <string>
 #include <zlib.h>
@@ -71,7 +72,8 @@ std::optional<std::vector<uint8_t>> decodeRzip(const uint8_t* data, size_t size)
     uint64_t totalSize = readU64(data + 12);
     if (totalSize > MAX_STATE_SIZE) return std::nullopt;
     std::vector<uint8_t> out;
-    out.reserve(static_cast<size_t>(totalSize));
+    // Not more than the data could hold (a damaged header can claim gigabytes): it grows as it inflates.
+    out.reserve(static_cast<size_t>(std::min<uint64_t>(totalSize, uint64_t(size) * 4)));
     size_t position = RZIP_HEADER_SIZE;
     while (size - position >= 4) {
         uint32_t compressedSize = readU32(data + position);

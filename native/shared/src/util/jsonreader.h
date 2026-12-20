@@ -12,6 +12,8 @@
 
 namespace lemuroid::json {
 
+struct Member;
+
 /** A parsed JSON value. Numbers keep their text, so integers stay exact. */
 struct Value {
     enum class Type { Null, Boolean, Number, String, Array, Object };
@@ -20,7 +22,7 @@ struct Value {
     bool boolean = false;
     std::string text; // a string's text, or a number as written
     std::vector<Value> items;
-    std::vector<std::pair<std::string, Value>> members; // in file order
+    std::vector<Member> members; // in file order
 
     bool isNull() const { return type == Type::Null; }
     const Value* member(const std::string& name) const;
@@ -28,6 +30,12 @@ struct Value {
     std::optional<int> asInt() const;
     std::optional<long long> asLong() const;
     std::optional<double> asDouble() const;
+};
+
+/** An object's member. (Not a std::pair: Value isn't complete inside itself, which only some standard libraries accept.) */
+struct Member {
+    std::string name;
+    Value value;
 };
 
 /** Parses a whole JSON text; nothing if it isn't valid JSON. */

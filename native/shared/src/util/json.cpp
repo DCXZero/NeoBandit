@@ -2,6 +2,8 @@
 
 #include "json.h"
 
+#include "numbers.h"
+
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -11,22 +13,15 @@ namespace lemuroid::json {
 Writer& Writer::number(double number) {
     value();
     if (!std::isfinite(number)) { out += "null"; return *this; }
-    char buffer[32];
-    std::snprintf(buffer, sizeof(buffer), "%.9g", number);
-    out += buffer;
+    out += numbers::format(number, 9);
     return *this;
 }
 
 Writer& Writer::number(float number) {
     value();
     if (!std::isfinite(number)) { out += "null"; return *this; }
-    char buffer[32];
     // The shortest text that reads back as the same float.
-    for (int precision = 6; precision <= 9; precision++) {
-        std::snprintf(buffer, sizeof(buffer), "%.*g", precision, static_cast<double>(number));
-        if (std::strtof(buffer, nullptr) == number) break;
-    }
-    out += buffer;
+    out += numbers::shortestFloat(number, 6);
     return *this;
 }
 

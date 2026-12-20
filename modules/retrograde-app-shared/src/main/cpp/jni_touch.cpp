@@ -47,9 +47,11 @@ JNIEXPORT jstring JNICALL Java_com_swordfish_touchinput_nativelib_NativeTouch_na
 /** { scale, rotation, marginX, marginY }, or null if damaged. */
 JNIEXPORT jfloatArray JNICALL Java_com_swordfish_touchinput_nativelib_NativeTouch_nativeDecode(
         JNIEnv* env, jclass, jstring json) {
-    auto settings = touch::decode(jni::fromJava(env, json));
-    if (!settings) return nullptr;
-    return floatsToJava(env, {settings->scale, settings->rotation, settings->marginX, settings->marginY});
+    return jni::guarded(env, static_cast<jfloatArray>(nullptr), [&]() -> jfloatArray {
+        auto settings = touch::decode(jni::fromJava(env, json));
+        if (!settings) return nullptr;
+        return floatsToJava(env, {settings->scale, settings->rotation, settings->marginX, settings->marginY});
+    });
 }
 
 JNIEXPORT jlong JNICALL Java_com_swordfish_touchinput_nativelib_NativeTouch_nativeTiltCreate(JNIEnv*, jclass) {

@@ -10,6 +10,7 @@
 #include "input/keypad.h"
 #include "input/remaps.h"
 #include "input/turbo.h"
+#include "util/numbers.h"
 
 using namespace lemuroid;
 
@@ -51,9 +52,7 @@ jbyteArray bytesToJava(JNIEnv* env, const std::string& bytes) {
 
 /** A float as text that reads back as the same float. */
 std::string exactFloat(float value) {
-    char text[32];
-    std::snprintf(text, sizeof(text), "%.9g", static_cast<double>(value));
-    return text;
+    return numbers::format(static_cast<double>(value), 9);
 }
 
 using KeypadState = std::pair<std::vector<input::KeypadKey>, input::KeypadSticks>;
@@ -98,8 +97,10 @@ JNIEXPORT jboolean JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeInput
 
 JNIEXPORT jbyteArray JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeInput_nativeSegaIoSupport(
         JNIEnv* env, jclass, jbyteArray head, jstring fileName) {
-    auto io = input::segaIoSupport(bytesFromJava(env, head), jni::fromJava(env, fileName));
-    return io ? bytesToJava(env, *io) : nullptr;
+    return jni::guarded(env, static_cast<jbyteArray>(nullptr), [&]() -> jbyteArray {
+        auto io = input::segaIoSupport(bytesFromJava(env, head), jni::fromJava(env, fileName));
+        return io ? bytesToJava(env, *io) : nullptr;
+    });
 }
 
 JNIEXPORT jboolean JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeInput_nativeSegaSixButtons(
@@ -125,15 +126,17 @@ JNIEXPORT jint JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeInput_nat
 /** { port, button, target } triples. */
 JNIEXPORT jintArray JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeInput_nativeParseRemaps(
         JNIEnv* env, jclass, jstring text) {
-    std::vector<int> flat;
-    for (const auto& [port, buttons] : input::parseRemaps(jni::fromJava(env, text))) {
-        for (const auto& [source, target] : buttons) {
-            flat.push_back(port);
-            flat.push_back(source);
-            flat.push_back(target);
+    return jni::guarded(env, static_cast<jintArray>(nullptr), [&]() -> jintArray {
+        std::vector<int> flat;
+        for (const auto& [port, buttons] : input::parseRemaps(jni::fromJava(env, text))) {
+            for (const auto& [source, target] : buttons) {
+                flat.push_back(port);
+                flat.push_back(source);
+                flat.push_back(target);
+            }
         }
-    }
-    return jni::intsToJava(env, flat);
+        return jni::intsToJava(env, flat);
+    });
 }
 
 JNIEXPORT jobjectArray JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeInput_nativeRemapFolders(

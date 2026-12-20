@@ -3,6 +3,9 @@
 
 #include <jni.h>
 
+#include <algorithm>
+#include <vector>
+
 #include "jniutils.h"
 #include "scanner/serialscanner.h"
 
@@ -20,18 +23,20 @@ JNIEXPORT jint JNICALL Java_com_swordfish_lemuroid_lib_storage_scanner_SerialSca
 JNIEXPORT jobjectArray JNICALL Java_com_swordfish_lemuroid_lib_storage_scanner_SerialScanner_nativeExtractInfo(
     JNIEnv* env, jobject, jstring fileName, jbyteArray data, jint size
 ) {
-    jbyte* bytes = env->GetByteArrayElements(data, nullptr);
-    auto info = scanner::extractInfo(
-        jni::fromJava(env, fileName),
-        reinterpret_cast<const uint8_t*>(bytes),
-        static_cast<size_t>(size)
-    );
-    env->ReleaseByteArrayElements(data, bytes, JNI_ABORT);
+    return jni::guarded(env, static_cast<jobjectArray>(nullptr), [&]() -> jobjectArray {
+        // Never past the array, whatever [size] says.
+        jsize length = std::min<jsize>(std::max<jint>(size, 0), env->GetArrayLength(data));
+        std::vector<uint8_t> bytes(static_cast<size_t>(length));
+        if (length > 0) env->GetByteArrayRegion(data, 0, length, reinterpret_cast<jbyte*>(bytes.data()));
+        auto info = scanner::extractInfo(jni::fromJava(env, fileName), bytes.data(), bytes.size());
 
-    jobjectArray result = env->NewObjectArray(2, env->FindClass("java/lang/String"), nullptr);
-    env->SetObjectArrayElement(result, 0, jni::toJava(env, info.serial));
-    env->SetObjectArrayElement(result, 1, jni::toJava(env, info.systemId));
-    return result;
+        jclass stringClass = env->FindClass("java/lang/String");
+        jobjectArray result = env->NewObjectArray(2, stringClass, nullptr);
+        env->DeleteLocalRef(stringClass);
+        env->SetObjectArrayElement(result, 0, jni::toJava(env, info.serial));
+        env->SetObjectArrayElement(result, 1, jni::toJava(env, info.systemId));
+        return result;
+    });
 }
 
 JNIEXPORT jboolean JNICALL Java_com_swordfish_lemuroid_lib_storage_scanner_SerialScanner_nativeIsGameEntry(

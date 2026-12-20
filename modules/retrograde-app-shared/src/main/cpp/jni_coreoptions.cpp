@@ -52,21 +52,23 @@ JNIEXPORT jstring JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeCoreOp
 /** stored: { preference key, value, "t" text / "b" switch } triples. Returns { key, value } pairs; null for an unknown config. */
 JNIEXPORT jobjectArray JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeCoreOptions_nativeOptionsForCore(
         JNIEnv* env, jclass, jstring systemId, jstring coreId, jobjectArray stored, jstring gameFileName) {
-    const auto* system = catalog::findSystemById(jni::fromJava(env, systemId));
-    if (system == nullptr) return nullptr;
-    std::string core = jni::fromJava(env, coreId);
-    const catalog::SystemCoreConfig* config = nullptr;
-    for (const auto& it : system->cores) {
-        if (it.coreId == core) config = &it;
-    }
-    if (config == nullptr) return nullptr;
+    return jni::guarded(env, static_cast<jobjectArray>(nullptr), [&]() -> jobjectArray {
+        const auto* system = catalog::findSystemById(jni::fromJava(env, systemId));
+        if (system == nullptr) return nullptr;
+        std::string core = jni::fromJava(env, coreId);
+        const catalog::SystemCoreConfig* config = nullptr;
+        for (const auto& it : system->cores) {
+            if (it.coreId == core) config = &it;
+        }
+        if (config == nullptr) return nullptr;
 
-    auto flat = jni::stringsFromJava(env, stored);
-    std::vector<coreoptions::StoredValue> values;
-    for (size_t i = 0; i + 2 < flat.size(); i += 3) {
-        values.push_back({.preferenceKey = flat[i], .value = flat[i + 1], .isText = flat[i + 2] == "t"});
-    }
-    return variablesToJava(env, coreoptions::optionsForCore(*config, values, jni::optionalFromJava(env, gameFileName)));
+        auto flat = jni::stringsFromJava(env, stored);
+        std::vector<coreoptions::StoredValue> values;
+        for (size_t i = 0; i + 2 < flat.size(); i += 3) {
+            values.push_back({.preferenceKey = flat[i], .value = flat[i + 1], .isText = flat[i + 2] == "t"});
+        }
+        return variablesToJava(env, coreoptions::optionsForCore(*config, values, jni::optionalFromJava(env, gameFileName)));
+    });
 }
 
 JNIEXPORT jobjectArray JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeCoreOptions_nativeLemuroidDefaults(
@@ -115,15 +117,17 @@ JNIEXPORT jboolean JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeCoreO
 /** { key, current, core default, value count, values... } per setting. */
 JNIEXPORT jobjectArray JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeCoreOptions_nativeSnapshotOptions(
         JNIEnv* env, jclass, jstring coreId, jstring snapshotJson) {
-    std::vector<std::string> flat;
-    for (const auto& option : coreoptions::snapshotOptions(jni::fromJava(env, coreId), jni::fromJava(env, snapshotJson))) {
-        flat.push_back(option.key);
-        flat.push_back(option.current);
-        flat.push_back(option.coreDefault);
-        flat.push_back(std::to_string(option.values.size()));
-        flat.insert(flat.end(), option.values.begin(), option.values.end());
-    }
-    return jni::stringsToJava(env, flat);
+    return jni::guarded(env, static_cast<jobjectArray>(nullptr), [&]() -> jobjectArray {
+        std::vector<std::string> flat;
+        for (const auto& option : coreoptions::snapshotOptions(jni::fromJava(env, coreId), jni::fromJava(env, snapshotJson))) {
+            flat.push_back(option.key);
+            flat.push_back(option.current);
+            flat.push_back(option.coreDefault);
+            flat.push_back(std::to_string(option.values.size()));
+            flat.insert(flat.end(), option.values.begin(), option.values.end());
+        }
+        return jni::stringsToJava(env, flat);
+    });
 }
 
 JNIEXPORT jstring JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeCoreOptions_nativeDsUsername(

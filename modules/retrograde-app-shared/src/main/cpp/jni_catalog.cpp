@@ -13,7 +13,9 @@ extern "C" {
 JNIEXPORT jstring JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeCatalog_nativeCatalogJson(
     JNIEnv* env, jobject
 ) {
-    return jni::toJava(env, catalog::toJson());
+    return jni::guarded(env, static_cast<jstring>(nullptr), [&]() -> jstring {
+        return jni::toJava(env, catalog::toJson());
+    });
 }
 
 }

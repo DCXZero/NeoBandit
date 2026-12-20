@@ -70,9 +70,13 @@ JNIEXPORT jobjectArray JNICALL Java_com_swordfish_lemuroid_lib_bios_BiosManager_
             break;
         }
     }
-    jobjectArray result = env->NewObjectArray(static_cast<jsize>(missing.size()), env->FindClass("java/lang/String"), nullptr);
+    jclass stringClass = env->FindClass("java/lang/String");
+    jobjectArray result = env->NewObjectArray(static_cast<jsize>(missing.size()), stringClass, nullptr);
+    env->DeleteLocalRef(stringClass);
     for (size_t i = 0; i < missing.size(); i++) {
-        env->SetObjectArrayElement(result, static_cast<jsize>(i), jni::toJava(env, missing[i]));
+        jstring text = jni::toJava(env, missing[i]);
+        env->SetObjectArrayElement(result, static_cast<jsize>(i), text);
+        env->DeleteLocalRef(text);
     }
     return result;
 }

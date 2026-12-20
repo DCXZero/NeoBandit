@@ -284,7 +284,7 @@ std::vector<Cheat> parseCht(const std::string& text) {
     std::map<int, std::map<std::string, std::string>> values;
     for (const auto& line : allLines(text)) {
         std::string key, value, field;
-        int index;
+        int index = 0;
         if (!parseLine(line, key, value) || !parseCheatKey(key, index, field)) continue;
         values[index][field] = unquote(value);
     }

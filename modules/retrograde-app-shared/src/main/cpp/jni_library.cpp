@@ -92,25 +92,27 @@ JNIEXPORT jobjectArray JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeL
     jstring name, jlong size, jstring crc, jstring serial, jstring path, jstring systemDbName,
     jobjectArray byCrc, jobjectArray bySerial, jobjectArray byFileName, jobjectArray arcade
 ) {
-    auto file = fileFromJava(env, name, size, crc, serial, path, systemDbName);
-    metadata::Candidates candidates{
-        .byCrc = romFromJava(env, byCrc),
-        .bySerial = romFromJava(env, bySerial),
-        .byFileName = romFromJava(env, byFileName),
-        .arcade = {},
-    };
-    jsize arcadeCount = arcade != nullptr ? env->GetArrayLength(arcade) : 0;
-    for (jsize i = 0; i < arcadeCount; i++) {
-        auto row = static_cast<jobjectArray>(env->GetObjectArrayElement(arcade, i));
-        if (auto rom = romFromJava(env, row)) candidates.arcade.push_back(*rom);
-        if (row != nullptr) env->DeleteLocalRef(row);
-    }
+    return jni::guarded(env, static_cast<jobjectArray>(nullptr), [&]() -> jobjectArray {
+        auto file = fileFromJava(env, name, size, crc, serial, path, systemDbName);
+        metadata::Candidates candidates{
+            .byCrc = romFromJava(env, byCrc),
+            .bySerial = romFromJava(env, bySerial),
+            .byFileName = romFromJava(env, byFileName),
+            .arcade = {},
+        };
+        jsize arcadeCount = arcade != nullptr ? env->GetArrayLength(arcade) : 0;
+        for (jsize i = 0; i < arcadeCount; i++) {
+            auto row = static_cast<jobjectArray>(env->GetObjectArrayElement(arcade, i));
+            if (auto rom = romFromJava(env, row)) candidates.arcade.push_back(*rom);
+            if (row != nullptr) env->DeleteLocalRef(row);
+        }
 
-    auto metadata = metadata::identify(file, candidates);
-    if (!metadata) return nullptr;
-    std::optional<std::string> score;
-    if (metadata->score) score = std::to_string(*metadata->score);
-    return strings(env, {metadata->name, metadata->system, metadata->romName, metadata->developer, metadata->thumbnail, score});
+        auto metadata = metadata::identify(file, candidates);
+        if (!metadata) return nullptr;
+        std::optional<std::string> score;
+        if (metadata->score) score = std::to_string(*metadata->score);
+        return strings(env, {metadata->name, metadata->system, metadata->romName, metadata->developer, metadata->thumbnail, score});
+    });
 }
 
 JNIEXPORT jboolean JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeLibraryScan_nativeIsListFile(
@@ -123,20 +125,22 @@ JNIEXPORT jboolean JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeLibra
 JNIEXPORT jintArray JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeLibraryScan_nativeMergeFiles(
     JNIEnv* env, jclass, jobjectArray names, jobjectArray contents
 ) {
-    std::vector<filegroups::File> files;
-    jsize count = env->GetArrayLength(names);
-    for (jsize i = 0; i < count; i++) {
-        files.push_back(filegroups::File{.name = element(env, names, i).value_or(""), .contents = element(env, contents, i)});
-    }
-    std::vector<jint> encoded;
-    for (const auto& group : filegroups::merge(files)) {
-        encoded.push_back(static_cast<jint>(group.primary));
-        encoded.push_back(static_cast<jint>(group.data.size()));
-        for (size_t index : group.data) encoded.push_back(static_cast<jint>(index));
-    }
-    jintArray result = env->NewIntArray(static_cast<jsize>(encoded.size()));
-    env->SetIntArrayRegion(result, 0, static_cast<jsize>(encoded.size()), encoded.data());
-    return result;
+    return jni::guarded(env, static_cast<jintArray>(nullptr), [&]() -> jintArray {
+        std::vector<filegroups::File> files;
+        jsize count = env->GetArrayLength(names);
+        for (jsize i = 0; i < count; i++) {
+            files.push_back(filegroups::File{.name = element(env, names, i).value_or(""), .contents = element(env, contents, i)});
+        }
+        std::vector<jint> encoded;
+        for (const auto& group : filegroups::merge(files)) {
+            encoded.push_back(static_cast<jint>(group.primary));
+            encoded.push_back(static_cast<jint>(group.data.size()));
+            for (size_t index : group.data) encoded.push_back(static_cast<jint>(index));
+        }
+        jintArray result = env->NewIntArray(static_cast<jsize>(encoded.size()));
+        env->SetIntArrayRegion(result, 0, static_cast<jsize>(encoded.size()), encoded.data());
+        return result;
+    });
 }
 
 }

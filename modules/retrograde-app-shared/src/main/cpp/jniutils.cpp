@@ -127,4 +127,12 @@ jintArray intsToJava(JNIEnv* env, const std::vector<int>& values) {
     return result;
 }
 
+void throwJava(JNIEnv* env, const char* className, const char* message) {
+    if (env->ExceptionCheck()) return;
+    jclass type = env->FindClass(className);
+    if (type == nullptr) return;
+    env->ThrowNew(type, message);
+    env->DeleteLocalRef(type);
+}
+
 }
