@@ -33,6 +33,26 @@ TEST_CASE("Imported files: .cht and mGBA") {
     CHECK(mgba[1] == Cheat{"12345678+loose", "12345678+loose"});
 }
 
+TEST_CASE("Imported files: GameHacking.org XML") {
+    auto xml = parseImport(
+        "\xEF\xBB\xBF<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<cheats>\n"
+        " <!-- <cheat name=\"commented\"><code>1</code></cheat> -->\n"
+        " <cheat type=\"cb\" name=\"Battle: 1 Hit Kills\">\n  <code>02023C64 0001</code>\n  <code>32023C64 0001</code>\n </cheat>\n"
+        " <cheat type='gs3' name='Tom &amp; Jerry &#233;&#x41;'><code>\n 00000000 18010E3D \n0000243F 00000000</code></cheat>\n"
+        " <cheat><name>From element</name><code><![CDATA[A<B]]></code></cheat>\n"
+        " <cheat name=\"No code\"></cheat>\n"
+        " <cheat><code>C1</code><codes/></cheat>\n"
+        "</cheats>\n");
+    REQUIRE(xml.size() == 4);
+    CHECK(xml[0] == Cheat{"Battle: 1 Hit Kills", "02023C64 0001+32023C64 0001"});
+    CHECK(xml[1] == Cheat{"Tom & Jerry \xC3\xA9" "A", "00000000 18010E3D+0000243F 00000000"});
+    CHECK(xml[2] == Cheat{"From element", "A<B"});
+    CHECK(xml[3] == Cheat{"C1", "C1"});
+    // Broken files give what can be read, never crash.
+    CHECK(parseImport("<cheats><cheat name=\"x\"><code>1").empty());
+    CHECK(parseImport("<cheat name=\"&#xFFFFFFFFFF;&#55296;&;\"><code>1</code></cheat>")[0].description == "&#xFFFFFFFFFF;&#55296;&;");
+}
+
 TEST_CASE("Code lines") {
     CHECK(codeFromLines(" A \r\n\nB\rC ") == "A+B+C");
     CHECK(codeLines("A + B++") == std::vector<std::string>{"A", "B"});

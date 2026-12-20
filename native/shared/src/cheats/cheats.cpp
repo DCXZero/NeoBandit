@@ -322,8 +322,184 @@ std::string writeCht(const std::vector<Cheat>& cheats) {
     return out;
 }
 
+namespace {
+
+/** Replaces XML's character references (&amp; &lt; &#65; &#x41;...) with their characters (UTF-8). */
+std::string xmlText(const std::string& text) {
+    std::string out;
+    size_t i = 0;
+    while (i < text.size()) {
+        size_t end = text[i] == '&' ? text.find(';', i) : std::string::npos;
+        if (end == std::string::npos || end - i > 10) {
+            out += text[i++];
+            continue;
+        }
+        std::string name = text.substr(i + 1, end - i - 1);
+        static const std::pair<const char*, const char*> named[] = {
+            { "amp", "&" }, { "lt", "<" }, { "gt", ">" }, { "quot", "\"" }, { "apos", "'" },
+        };
+        std::optional<std::string> replacement;
+        for (const auto& [key, value] : named) {
+            if (name == key) replacement = value;
+        }
+        if (!replacement && name.size() > 1 && name[0] == '#') {
+            bool hex = name[1] == 'x' || name[1] == 'X';
+            std::string digits = name.substr(hex ? 2 : 1);
+            bool valid = !digits.empty() && digits.size() <= 6 && std::all_of(digits.begin(), digits.end(), [&](char c) {
+                return ascii::isDigit(c) || (hex && std::string_view("abcdefABCDEF").find(c) != std::string_view::npos);
+            });
+            unsigned long point = valid ? std::stoul(digits, nullptr, hex ? 16 : 10) : 0;
+            if (valid && point > 0 && point <= 0x10FFFF && (point < 0xD800 || point > 0xDFFF)) {
+                std::string utf8;
+                if (point < 0x80) {
+                    utf8 += char(point);
+                } else if (point < 0x800) {
+                    utf8 += char(0xC0 | (point >> 6));
+                    utf8 += char(0x80 | (point & 0x3F));
+                } else if (point < 0x10000) {
+                    utf8 += char(0xE0 | (point >> 12));
+                    utf8 += char(0x80 | ((point >> 6) & 0x3F));
+                    utf8 += char(0x80 | (point & 0x3F));
+                } else {
+                    utf8 += char(0xF0 | (point >> 18));
+                    utf8 += char(0x80 | ((point >> 12) & 0x3F));
+                    utf8 += char(0x80 | ((point >> 6) & 0x3F));
+                    utf8 += char(0x80 | (point & 0x3F));
+                }
+                replacement = utf8;
+            }
+        }
+        if (replacement) {
+            out += *replacement;
+            i = end + 1;
+        } else {
+            out += text[i++];
+        }
+    }
+    return out;
+}
+
+/** The value of attribute [name] in the start tag [tag] (e.g. `cheat type="cb" name="..."`). */
+std::optional<std::string> xmlAttribute(const std::string& tag, const std::string& name) {
+    size_t i = 0;
+    while (i < tag.size()) {
+        size_t found = tag.find(name, i);
+        if (found == std::string::npos) return std::nullopt;
+        size_t after = found + name.size();
+        bool startsWord = found > 0 && isSpace(tag[found - 1]);
+        size_t equals = after;
+        while (equals < tag.size() && isSpace(tag[equals])) equals++;
+        if (startsWord && equals < tag.size() && tag[equals] == '=') {
+            size_t quote = equals + 1;
+            while (quote < tag.size() && isSpace(tag[quote])) quote++;
+            if (quote < tag.size() && (tag[quote] == '"' || tag[quote] == '\'')) {
+                size_t close = tag.find(tag[quote], quote + 1);
+                if (close == std::string::npos) return std::nullopt;
+                return xmlText(tag.substr(quote + 1, close - quote - 1));
+            }
+        }
+        i = after;
+    }
+    return std::nullopt;
+}
+
+/** The text of every <[element]>...</[element]> directly in [body], in order. */
+std::vector<std::string> xmlElements(const std::string& body, const std::string& element) {
+    std::vector<std::string> values;
+    const std::string open = "<" + element;
+    const std::string close = "</" + element + ">";
+    size_t i = 0;
+    while ((i = body.find(open, i)) != std::string::npos) {
+        size_t nameEnd = i + open.size();
+        size_t tagEnd = body.find('>', nameEnd);
+        if (tagEnd == std::string::npos) break;
+        if (nameEnd < body.size() && body[nameEnd] != '>' && !isSpace(body[nameEnd]) && body[nameEnd] != '/') {
+            i = nameEnd; // another element starting with the same letters (e.g. <codes>)
+            continue;
+        }
+        if (body[tagEnd - 1] == '/') { // <code/>
+            values.emplace_back();
+            i = tagEnd + 1;
+            continue;
+        }
+        size_t end = body.find(close, tagEnd + 1);
+        if (end == std::string::npos) break;
+        std::string value = body.substr(tagEnd + 1, end - tagEnd - 1);
+        if (startsWith(value, "<![CDATA[") && value.size() >= 12 && value.compare(value.size() - 3, 3, "]]>") == 0) {
+            value = value.substr(9, value.size() - 12);
+        } else {
+            value = xmlText(value);
+        }
+        values.push_back(value);
+        i = end + close.size();
+    }
+    return values;
+}
+
+/**
+ * GameHacking.org's XML export: <cheat name="..."><code>...</code>...</cheat>. The name may also be a
+ * <name> or <description> element. Comments are skipped.
+ */
+std::vector<Cheat> parseXml(const std::string& text) {
+    std::string xml;
+    for (size_t i = 0; i < text.size();) {
+        if (text.compare(i, 4, "<!--") == 0) {
+            size_t end = text.find("-->", i + 4);
+            if (end == std::string::npos) break;
+            i = end + 3;
+        } else {
+            xml += text[i++];
+        }
+    }
+    std::vector<Cheat> cheats;
+    size_t i = 0;
+    while ((i = xml.find("<cheat", i)) != std::string::npos) {
+        size_t nameEnd = i + 6;
+        size_t tagEnd = xml.find('>', nameEnd);
+        if (tagEnd == std::string::npos) break;
+        if (xml[nameEnd] != '>' && !isSpace(xml[nameEnd])) {
+            i = nameEnd; // <cheats>
+            continue;
+        }
+        size_t end = xml.find("</cheat>", tagEnd + 1);
+        if (end == std::string::npos) break;
+        std::string tag = xml.substr(nameEnd, tagEnd - nameEnd);
+        std::string body = xml.substr(tagEnd + 1, end - tagEnd - 1);
+        i = end + 8;
+
+        std::vector<std::string> lines;
+        for (const auto& code : xmlElements(body, "code")) {
+            for (const auto& line : allLines(code)) {
+                std::string trimmed = trim(line);
+                if (!trimmed.empty()) lines.push_back(trimmed);
+            }
+        }
+        if (lines.empty()) continue;
+        std::string code;
+        for (size_t l = 0; l < lines.size(); l++) code += (l > 0 ? CODE_SEPARATOR : "") + lines[l];
+
+        std::string name = trim(xmlAttribute(tag, "name").value_or(""));
+        for (const char* element : { "name", "description" }) {
+            if (!name.empty()) break;
+            auto values = xmlElements(body, element);
+            if (!values.empty()) name = trim(values.front());
+        }
+        cheats.push_back(Cheat{.description = name.empty() ? code : name, .code = code});
+    }
+    return cheats;
+}
+
+bool looksLikeXml(const std::string& text) {
+    size_t first = 0;
+    while (first < text.size() && isSpace(text[first])) first++;
+    return first < text.size() && text[first] == '<' && text.find("<cheat", first) != std::string::npos;
+}
+
+} // namespace
+
 std::vector<Cheat> parseImport(const std::string& text) {
     std::string cleaned = startsWith(text, "\xEF\xBB\xBF") ? text.substr(3) : text;
+    if (looksLikeXml(cleaned)) return parseXml(cleaned);
     for (const auto& line : allLines(cleaned)) {
         if (isChtLine(line)) return parseCht(cleaned);
     }
