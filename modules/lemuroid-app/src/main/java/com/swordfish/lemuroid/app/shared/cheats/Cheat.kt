@@ -1,5 +1,7 @@
 package com.swordfish.lemuroid.app.shared.cheats
 
+import com.swordfish.lemuroid.lib.nativelib.NativeCheats
+
 /**
  * Lemuroid-S: one cheat, as in RetroArch's .cht files. A cheat with several code lines is still one
  * cheat: its lines are joined with "+" in [code], and the core applies them together.
@@ -18,18 +20,17 @@ data class Cheat(
      */
     val key: String = "$description\u0000$code"
 
+    fun toEntry() = NativeCheats.Entry(description, code, custom, pinned)
+
     companion object {
         /** A code typed by the user, one line per code line, as stored in .cht files ("line+line"). */
-        fun codeFromLines(text: String): String =
-            text
-                .lines()
-                .map { it.trim() }
-                .filter { it.isNotEmpty() }
-                .joinToString(CODE_SEPARATOR)
+        fun codeFromLines(text: String): String = NativeCheats.codeFromLines(text)
 
         /** [code]'s lines, for showing it. */
-        fun codeLines(code: String): List<String> =
-            code.split(CODE_SEPARATOR).map { it.trim() }.filter { it.isNotEmpty() }
+        fun codeLines(code: String): List<String> = NativeCheats.codeLines(code)
+
+        /** Lemuroid-S: to and from the shared C++ cheats code (native/shared/src/cheats). */
+        fun fromEntry(entry: NativeCheats.Entry) = Cheat(entry.description, entry.code, entry.custom, entry.pinned)
 
         const val CODE_SEPARATOR = "+"
     }

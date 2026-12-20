@@ -1,0 +1,96 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+#include "doctest.h"
+#include "cheats/cheats.h"
+
+using namespace lemuroid::cheats;
+
+TEST_CASE(".cht parse and write") {
+    std::string text =
+        "cheats = 3\r\n\r\n"
+        "cheat0_desc = \"Infinite \\\"lives\\\"\"\r\n"
+        "cheat0_code = \"00A1B2C3+00000063\"\r\n"
+        "cheat0_enable = true\r\n"
+        "cheat1_desc = \"Memory search\"\n"
+        "cheat1_address = 1234\n"
+        "cheat2_code = 7E0DBE09\n"
+        "cheat2_lemuroids_custom = true\n"
+        "cheat2_lemuroids_pinned = true\n";
+    auto cheats = parseCht(text);
+    REQUIRE(cheats.size() == 2);
+    CHECK(cheats[0] == Cheat{"Infinite \"lives\"", "00A1B2C3+00000063", false, false});
+    CHECK(cheats[1] == Cheat{"7E0DBE09", "7E0DBE09", true, true});
+    CHECK(parseCht(writeCht(cheats)) == cheats);
+    CHECK(writeCht({{"A\nB", "C", true, false}}) ==
+          "cheats = 1\n\ncheat0_desc = \"A B\"\ncheat0_code = \"C\"\ncheat0_enable = false\ncheat0_lemuroids_custom = true\n\n");
+}
+
+TEST_CASE("Imported files: .cht and mGBA") {
+    CHECK(parseImport("\xEF\xBB\xBF  cheat0_code = \"X\"").size() == 1);
+    auto mgba = parseImport("!disabled\n# Max money\n0200F3A8:FFFF\n0200F3AC:FF\n\n# \n12345678\nloose\n");
+    REQUIRE(mgba.size() == 2);
+    CHECK(mgba[0] == Cheat{"Max money", "0200F3A8:FFFF+0200F3AC:FF"});
+    CHECK(mgba[1] == Cheat{"12345678+loose", "12345678+loose"});
+}
+
+TEST_CASE("Code lines") {
+    CHECK(codeFromLines(" A \r\n\nB\rC ") == "A+B+C");
+    CHECK(codeLines("A + B++") == std::vector<std::string>{"A", "B"});
+    CHECK(normalizedCode("ab 12") == "AB12");
+    CHECK(chtFileName(" Zelda: A Link? ") == "Zelda_ A Link_.cht");
+}
+
+TEST_CASE("Merging, importing and restoring") {
+    auto merged = mergeDownloaded({{{"a", "x1"}, {"b", "x2"}}, {{"c", "X 1", true}, {"d", "x3", true}}});
+    REQUIRE(merged.size() == 3);
+    CHECK(merged[2] == Cheat{"d", "x3", false, false});
+
+    int added = 0;
+    auto withImported = addImported({{"a", "x1"}}, {{"dup", "X1"}, {"new", "y"}, {"new2", "y"}}, added);
+    CHECK(added == 1);
+    CHECK(withImported.back() == Cheat{"new", "y", true, false});
+
+    std::vector<Cheat> current = {{"mine", "m", true}, {"old", "o"}, {"b", "x2", false, true}};
+    int restored = 0;
+    auto result = restoreDatabase(current, {{"a", "x1"}, {"b", "x2"}}, restored);
+    CHECK(restored == 1);
+    REQUIRE(result.size() == 4);
+    CHECK(result[0].description == "mine");
+    CHECK(result[1].description == "a");
+    CHECK((result[2].description == "b" && result[2].pinned));
+    CHECK(result[3].description == "old");
+}
+
+TEST_CASE("Cheat index matching") {
+    Index index("#Nintendo - Game Boy Advance\nPokemon - Emerald Version (USA, Europe)\nPokemon - Emerald Version (Japan)\n"
+                "Pokemon - Emerald Version (World) (Action Replay)\nOther (USA)\n#Sega - Mega Drive - Genesis\nSonic (World)\n");
+    CHECK(index.match("Nintendo - Game Boy Advance", "Other (USA)") == std::vector<std::string>{"Other (USA)"});
+    CHECK(index.match("Nintendo - Game Boy Advance", "Pokemon - Emerald Version (USA)") ==
+          std::vector<std::string>{"Pokemon - Emerald Version (USA, Europe)"});
+    CHECK(index.match("Nintendo - Game Boy Advance", "Pokemon - Emerald Version (Korea)") ==
+          std::vector<std::string>{"Pokemon - Emerald Version (World) (Action Replay)"});
+    CHECK(index.match("Nintendo - Game Boy Advance", "Pokémon & Co").empty());
+    CHECK(index.match("Unknown", "Sonic (World)").empty());
+}
+
+TEST_CASE("FBNeo cheats") {
+    auto options = fbneo::parseOptions({
+        {"fbneo-cheat-10-x", "[Cheat][Lives] Infinite lives; 1 - Enabled|0 - Disabled"},
+        {"fbneo-cheat-2-y", "Select level; 0 - Disabled|2 - Level 2|1 - Level 1"},
+        {"fbneo-cheat-3-z", "Broken; 0 - Disabled"},
+        {"fbneo-dipswitch", "x; 0 - a|1 - b"},
+    });
+    REQUIRE(options.size() == 2);
+    CHECK(options[0].name == "Select level");
+    CHECK(options[0].values == std::vector<std::string>{"0 - Disabled", "1 - Level 1", "2 - Level 2"});
+    CHECK(options[1].name == "Infinite lives");
+    CHECK(options[1].values[0] == "0 - Disabled");
+    CHECK(fbneo::label("1 - Level 1") == "Level 1");
+    CHECK(fbneo::includes("; x\n  INCLUDE \"sf2\"\ninclude \"\"\ncheat \"Lives\"") == std::vector<std::string>{"sf2"});
+    CHECK(fbneo::looksLikeCheatFile("<html>\n Cheat \"x\""));
+    CHECK(!fbneo::looksLikeCheatFile("<html>cheat \"x\""));
+    CHECK(fbneo::romset("sf2ce.zip") == "sf2ce");
+    CHECK(fbneo::romset("bad name.zip").empty());
+    CHECK(fbneo::archiveEntryName("FBNeo-cheats-master/cheats/sf2.ini") == "sf2");
+    CHECK(fbneo::archiveEntryName("FBNeo-cheats-master/README.ini").empty());
+}

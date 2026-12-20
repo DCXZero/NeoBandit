@@ -6,6 +6,7 @@ import com.swordfish.lemuroid.common.kotlin.writeBytesAtomic
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.db.entity.Game
+import com.swordfish.lemuroid.lib.nativelib.NativeCheats
 import com.swordfish.lemuroid.lib.storage.DocumentFolder
 import com.swordfish.lemuroid.lib.storage.MainFolder
 import okhttp3.OkHttpClient
@@ -105,12 +106,11 @@ class CheatStore(
         current: List<Cheat>,
     ): Pair<List<Cheat>, Int> {
         val system = systemOf(game) ?: return current to 0
-        val known = current.map { normalizedCode(it.code) }.toMutableSet()
-        val added = imported.filter { known.add(normalizedCode(it.code)) }.map { it.copy(custom = true) }
-        if (added.isEmpty()) return current to 0
-        val updated = current + added
+        val (merged, added) = NativeCheats.addImported(current.map { it.toEntry() }, imported.map { it.toEntry() })
+        if (added == 0) return current to 0
+        val updated = merged.map { Cheat.fromEntry(it) }
         writeLocal(system, game, updated)
-        return updated to added.size
+        return updated to added
     }
 
     /** [game]'s cheats as a RetroArch .cht file, for "Export". */
@@ -181,13 +181,13 @@ class CheatStore(
         val sources = CheatIndex.match(appContext, system.libretroFullName, game.title)
         if (sources.isEmpty()) return current to 0
         val downloaded = download(system, sources) ?: return null
-        val existing = current.filter { !it.custom }.associateBy { normalizedCode(it.code) }
-        val restored = downloaded.map { cheat -> existing[normalizedCode(cheat.code)] ?: cheat }
-        val restoredCodes = restored.map { normalizedCode(it.code) }.toSet()
-        // Database cheats from an older version of the file that aren't in the database any more stay.
-        val kept = current.filter { !it.custom && normalizedCode(it.code) !in restoredCodes }
-        val added = restored.count { normalizedCode(it.code) !in existing }
-        val updated = current.filter { it.custom } + restored + kept
+        // Rules in shared C++: deleted ones come back, pinned stay pinned, the user's own are kept.
+        val (restored, added) =
+            NativeCheats.restoreDatabase(
+                current.map { it.toEntry() },
+                downloaded.map { it.toEntry() },
+            )
+        val updated = restored.map { Cheat.fromEntry(it) }
         writeLocal(system, game, updated)
         return updated to added
     }
@@ -198,8 +198,7 @@ class CheatStore(
         system: GameSystem,
         sources: List<String>,
     ): List<Cheat>? {
-        val merged = LinkedHashMap<String, Cheat>()
-        var anyDownloaded = false
+        val files = mutableListOf<List<NativeCheats.Entry>>()
         for (name in sources) {
             // Lemuroid-S: one source failing (not missing) fails the whole download, so a partial list
             // isn't saved as if it were complete (it would never be downloaded again).
@@ -209,13 +208,10 @@ class CheatStore(
                     Fetched.Failed -> return null
                     is Fetched.Text -> fetched.text
                 }
-            anyDownloaded = true
-            for (cheat in ChtFile.parse(text)) {
-                // The same code from two files (e.g. "(USA)" and "(USA, Europe)") is shown once.
-                merged.putIfAbsent(normalizedCode(cheat.code), cheat.copy(custom = false))
-            }
+            files += NativeCheats.parseCht(text)
         }
-        return if (anyDownloaded) merged.values.toList() else null
+        // The same code from two files (e.g. "(USA)" and "(USA, Europe)") is shown once.
+        return if (files.isNotEmpty()) NativeCheats.mergeDownloaded(files).map { Cheat.fromEntry(it) } else null
     }
 
     private sealed class Fetched {
@@ -239,15 +235,13 @@ class CheatStore(
                 if (!response.isSuccessful) throw IOException("HTTP ${response.code}")
                 val text = response.body.string()
                 // A Wi-Fi login page answered with "OK" isn't a cheat file.
-                if (!text.contains("cheat0_")) throw IOException("Not a cheat file")
+                if (!NativeCheats.looksLikeCht(text)) throw IOException("Not a cheat file")
                 Fetched.Text(text)
             }
         }.onFailure { Timber.w(it, "Could not download cheats $name") }.getOrDefault(Fetched.Failed)
     }
 
-    private fun normalizedCode(code: String): String = code.uppercase().replace(" ", "")
-
-    private fun fileName(game: Game): String = game.title.replace(FORBIDDEN_CHARACTERS, "_").trim() + EXTENSION
+    private fun fileName(game: Game): String = NativeCheats.chtFileName(game.title)
 
     /** Lemuroid-S/cheats/<system>; only created when a file is written ([create]). */
     private fun mainFolder(
@@ -353,10 +347,8 @@ class CheatStore(
 
     companion object {
         private const val DATABASE_URL = "https://raw.githubusercontent.com/libretro/libretro-database/master/cht"
-        private const val EXTENSION = ".cht"
         private const val TIMEOUT_SECONDS = 20L
         private const val HTTP_NOT_FOUND = 404
-        private val FORBIDDEN_CHARACTERS = Regex("[&*/:`<>?\\\\|\"]")
 
         /**
          * Cores that really apply cheats (their retro_cheat_set does something; in the others it's

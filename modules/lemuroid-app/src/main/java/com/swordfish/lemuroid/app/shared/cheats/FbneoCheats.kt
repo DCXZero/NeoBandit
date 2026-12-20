@@ -6,6 +6,7 @@ import com.swordfish.lemuroid.common.kotlin.writeBytesAtomic
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.db.entity.Game
+import com.swordfish.lemuroid.lib.nativelib.NativeCheats
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import com.swordfish.lemuroid.lib.storage.LowStorage
 import com.swordfish.libretrodroid.Variable
@@ -36,7 +37,7 @@ object FbneoCheats {
         /** A plain on/off cheat, shown as a switch. */
         val isSwitch: Boolean get() = values.size == 2
 
-        fun label(value: String): String = value.substringAfter(" - ", value)
+        fun label(value: String): String = NativeCheats.fbneoLabel(value)
     }
 
     fun supports(coreID: CoreID) = coreID == CoreID.FBNEO
@@ -270,8 +271,9 @@ object FbneoCheats {
             zip
                 .entries()
                 .asSequence()
-                .filter { !it.isDirectory && it.name.contains("/cheats/") && it.name.endsWith(".ini") }
-                .associateBy { it.name.substringAfterLast('/').removeSuffix(".ini") }
+                .filter { !it.isDirectory }
+                .mapNotNull { entry -> NativeCheats.fbneoArchiveEntryName(entry.name)?.let { it to entry } }
+                .toMap()
 
         val size: Int get() = entries.size
 
@@ -305,7 +307,7 @@ object FbneoCheats {
                 when {
                     response.isSuccessful -> {
                         val bytes = response.body.bytes()
-                        if (CHEAT_FILE.containsMatchIn(String(bytes, Charsets.ISO_8859_1))) {
+                        if (NativeCheats.fbneoLooksLikeCheatFile(String(bytes, Charsets.ISO_8859_1))) {
                             Fetch.Found(bytes)
                         } else {
                             Fetch.Failed
@@ -340,14 +342,13 @@ object FbneoCheats {
     ): Boolean {
         if (depth < MAX_INCLUDE_DEPTH) {
             val missing =
-                INCLUDE
-                    .findAll(String(bytes, Charsets.ISO_8859_1))
-                    .map { it.groupValues[1] }
+                NativeCheats
+                    .fbneoIncludes(String(bytes, Charsets.ISO_8859_1))
                     .filter {
                         isValidName(
                             it,
                         ) && !File(folder, "$it.ini").exists() && !File(folder, "$it.dat").exists()
-                    }.toList()
+                    }
             for (included in missing) {
                 val fetched = source(included) as? Fetch.Found ?: return false
                 if (!save(folder, included, fetched.bytes, source, depth + 1)) return false
@@ -390,38 +391,20 @@ object FbneoCheats {
         }
     }
 
-    /** The cheats among the core's options, in the file's order. */
+    /** The cheats among the core's options, in the file's order (parsed in shared C++). */
     fun parse(variables: Array<Variable>): List<Option> =
-        variables
-            .filter { it.key?.startsWith(KEY_PREFIX) == true }
-            .mapNotNull { variable ->
-                val key = variable.key ?: return@mapNotNull null
-                val description = variable.description ?: return@mapNotNull null
-                val separator = description.indexOf("; ")
-                if (separator < 0) return@mapNotNull null
-                val name = description.substring(0, separator).replace(NAME_PREFIX, "").trim()
-                // The core lists its default first; every value starts with its number ("0 - Disabled").
-                val values =
-                    description
-                        .substring(separator + 2)
-                        .split("|")
-                        .sortedBy { it.substringBefore(" - ").trim().toIntOrNull() ?: Int.MAX_VALUE }
-                if (values.size < 2) return@mapNotNull null
-                Option(key, name, values)
-            }.sortedBy {
-                it.key
-                    .removePrefix(KEY_PREFIX)
-                    .substringBefore("-")
-                    .toIntOrNull() ?: Int.MAX_VALUE
-            }
+        NativeCheats
+            .fbneoParseOptions(
+                variables.mapNotNull { variable ->
+                    val key = variable.key ?: return@mapNotNull null
+                    val description = variable.description ?: return@mapNotNull null
+                    key to description
+                },
+            ).map { Option(it.key, it.name, it.values) }
 
-    private fun romset(game: Game): String? =
-        game.fileName
-            .substringBeforeLast('.')
-            .takeIf { isValidName(it) }
+    private fun romset(game: Game): String? = NativeCheats.fbneoRomset(game.fileName)
 
-    private fun isValidName(name: String) =
-        name.isNotBlank() && name.all { it.isLetterOrDigit() || it == '_' || it == '-' }
+    private fun isValidName(name: String) = NativeCheats.fbneoIsValidName(name)
 
     private fun cheatsFolder(context: Context) =
         File(File(DirectoriesManager(context).getSystemDirectory(), "fbneo"), "cheats")
@@ -445,8 +428,6 @@ object FbneoCheats {
     }
 
     private const val DATABASE_URL = "https://raw.githubusercontent.com/finalburnneo/FBNeo-cheats/master/cheats/"
-    private const val KEY_PREFIX = "fbneo-cheat-"
-    private val NAME_PREFIX = Regex("^\\[Cheat]\\[[^]]*]\\s*")
     private const val ARCHIVE_URL = "https://github.com/finalburnneo/FBNeo-cheats/archive/refs/heads/master.zip"
     private const val ARCHIVE_NAME = "fbneo-cheats.zip"
     private const val ARCHIVE_MAX_AGE_MILLIS = 30L * 24 * 60 * 60 * 1000
@@ -462,8 +443,6 @@ object FbneoCheats {
     private const val FAILED_RETRY_MILLIS = 60L * 60 * 1000
     private const val HTTP_NOT_FOUND = 404
     private const val MAX_INCLUDE_DEPTH = 2
-    private val CHEAT_FILE = Regex("^\\s*(cheat|include)\\s*\"", setOf(RegexOption.IGNORE_CASE, RegexOption.MULTILINE))
-    private val INCLUDE = Regex("^\\s*include\\s*\"([^\"]+)\"", setOf(RegexOption.IGNORE_CASE, RegexOption.MULTILINE))
 }
 
 /**

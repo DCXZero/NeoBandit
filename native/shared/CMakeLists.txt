@@ -17,6 +17,7 @@ add_library(lemuroid_shared STATIC
         src/saves/saves.cpp
         src/saves/statefiles.cpp
         src/saves/coresaves.cpp
+        src/cheats/cheats.cpp
 )
 
 set_target_properties(lemuroid_shared PROPERTIES POSITION_INDEPENDENT_CODE ON)
@@ -39,6 +40,7 @@ if (LEMUROID_SHARED_TESTS)
             tests/metadata_test.cpp
             tests/filegroups_test.cpp
             tests/saves_test.cpp
+            tests/cheats_test.cpp
     )
     target_include_directories(lemuroid_shared_tests PRIVATE third_party)
     target_link_libraries(lemuroid_shared_tests lemuroid_shared)
