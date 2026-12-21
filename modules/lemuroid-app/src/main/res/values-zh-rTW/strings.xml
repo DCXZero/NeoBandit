@@ -384,7 +384,7 @@
     <string name="game_menu_cheats">金手指</string>
     <string name="video_filter_warning">中等效能影響\n視訊濾鏡可能會讓遊戲在效能較弱的裝置上變慢。</string>
     <string name="core_settings_needs_restart">重新啟動遊戲後生效</string>
-    <string name="cheats_warning">金手指可能會損壞存檔。\n開啟金手指前請先建立即時存檔。\n建議一次只開啟一個。\n部分金手指可能在重新啟動遊戲前一直有效。</string>
+    <string name="cheats_warning">金手指可能會損壞存檔。\n開啟前請先建立即時存檔。\n建議一次只開啟一個。\n部分金手指可能在重新啟動遊戲前一直有效。</string>
     <string name="cheats_loading">正在尋找金手指…</string>
     <string name="cheats_none">找不到此遊戲的金手指。你可以自行新增。</string>
     <string name="cheats_none_short">無金手指</string>

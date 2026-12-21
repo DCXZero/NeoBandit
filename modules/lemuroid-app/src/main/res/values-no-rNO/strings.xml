@@ -387,7 +387,7 @@
     <string name="game_menu_cheats">Juksekoder</string>
     <string name="video_filter_warning">Moderat påvirkning på ytelsen\nVideofiltre kan gjøre spill tregere på svakere enheter.</string>
     <string name="core_settings_needs_restart">Gjelder etter omstart av spillet</string>
-    <string name="cheats_warning">Juksekoder kan ødelegge lagringene dine.\nLag en lagret tilstand før du slår på en juksekode.\nDet anbefales å slå på én om gangen.\nNoen juksekoder kan være aktive til du starter spillet på nytt.</string>
+    <string name="cheats_warning">Juksekoder kan ødelegge lagringene dine.\nLag en lagret tilstand før du slår på en.\nDet anbefales å bare slå på én om gangen.\nNoen juksekoder kan være aktive til du starter spillet på nytt.</string>
     <string name="cheats_loading">Ser etter juksekoder…</string>
     <string name="cheats_none">Fant ingen juksekoder for dette spillet. Du kan legge til dine egne.</string>
     <string name="cheats_none_short">Ingen juksekoder</string>

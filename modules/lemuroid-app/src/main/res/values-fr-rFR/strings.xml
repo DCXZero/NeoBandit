@@ -387,7 +387,7 @@
     <string name="game_menu_cheats">Codes de triche</string>
     <string name="video_filter_warning">Impact modéré sur les performances\nLes filtres vidéo peuvent ralentir les jeux sur les appareils moins puissants.</string>
     <string name="core_settings_needs_restart">S\'applique au redémarrage du jeu</string>
-    <string name="cheats_warning">Les codes peuvent corrompre vos sauvegardes.\nFaites une sauvegarde d\'état avant d\'activer un code.\nIl est conseillé d\'en activer un à la fois.\nCertains codes peuvent rester actifs jusqu\'au redémarrage du jeu.</string>
+    <string name="cheats_warning">Les codes peuvent corrompre vos sauvegardes.\nFaites une sauvegarde d\'état avant d\'en activer un.\nIl est conseillé de n\'en activer qu\'un à la fois.\nCertains codes peuvent rester actifs jusqu\'au redémarrage du jeu.</string>
     <string name="cheats_loading">Recherche de codes de triche…</string>
     <string name="cheats_none">Aucun code de triche trouvé pour ce jeu. Vous pouvez ajouter les vôtres.</string>
     <string name="cheats_none_short">Aucun code de triche</string>

@@ -387,7 +387,7 @@
     <string name="game_menu_cheats">Batotas</string>
     <string name="video_filter_warning">Impacto moderado no desempenho\nOs filtros de vídeo podem tornar os jogos mais lentos em dispositivos menos potentes.</string>
     <string name="core_settings_needs_restart">Aplica-se ao reiniciar o jogo</string>
-    <string name="cheats_warning">Os truques podem corromper os teus jogos guardados.\nFaz um estado guardado antes de ligar um truque.\nRecomenda-se ligar um de cada vez.\nAlguns truques podem continuar ativos até reiniciares o jogo.</string>
+    <string name="cheats_warning">Os truques podem corromper os teus jogos guardados.\nFaz um estado guardado antes de ligar um.\nRecomenda-se ligar apenas um de cada vez.\nAlguns truques podem continuar ativos até reiniciares o jogo.</string>
     <string name="cheats_loading">A procurar batotas…</string>
     <string name="cheats_none">Não foram encontradas batotas para este jogo. Podes adicionar as tuas.</string>
     <string name="cheats_none_short">Sem truques</string>
