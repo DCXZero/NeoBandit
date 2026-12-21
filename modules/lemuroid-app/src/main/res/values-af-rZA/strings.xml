@@ -210,7 +210,7 @@
     <string name="game_context_menu_remove_from_favorites">Verwyder uit gunstelinge</string>
     <string name="game_context_menu_resume">Hervat</string>
     <string name="game_context_menu_restart">Begin oor</string>
-    <string name="game_context_menu_create_shortcut">Speld aan tuisskerm vas</string>
+    <string name="game_context_menu_create_shortcut">Voeg by tuisskerm</string>
     <string name="home_notification_title">Aktiveer kennisgewings</string>
     <string name="home_notification_message">Lemuroid gebruik kennisgewings om jou te laat weet wanneer \'n speletjie of bewerking in die agtergrond loop.</string>
     <string name="home_notification_action">Aktiveer</string>

@@ -65,7 +65,7 @@
     <string name="game_context_menu_remove_from_favorites">Supprimer des favoris</string>
     <string name="game_context_menu_resume">Reprendre</string>
     <string name="game_context_menu_restart">Redémarrer</string>
-    <string name="game_context_menu_create_shortcut">Épingler à l\'accueil</string>
+    <string name="game_context_menu_create_shortcut">Ajouter à l\'écran d\'accueil</string>
     <string name="home_notification_title">Activer les notifications</string>
     <string name="home_notification_message">Lemuroid utilise des notifications pour vous informer lorsqu\'un jeu ou une opération est en cours d\'exécution en arrière-plan.</string>
     <string name="home_notification_action">Activer</string>

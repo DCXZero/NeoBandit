@@ -240,7 +240,7 @@
     <string name="settings_save_sync_enable_auto_description">Sincronitza automàticament abans i després de cada sessió de joc amb connexió Wi-Fi</string>
     <string name="settings_save_sync_include_saves">Sincronitza les partides desades del joc</string>
     <string name="settings_save_sync_include_states_description">Més còmode, però més pesat i menys fiable; tria quins nuclis/sistemes vols sincronitzar</string>
-    <string name="game_context_menu_create_shortcut">Fixa a la pantalla d\'inici</string>
+    <string name="game_context_menu_create_shortcut">Afegeix a la pantalla d\'inici</string>
     <string name="home_notification_title">Activa les notificacions</string>
     <string name="home_notification_message">Lemuroid fa servir notificacions per avisar-te quan un joc o una operació s\'executa en segon pla.</string>
     <string name="home_notification_action">Activa</string>

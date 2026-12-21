@@ -65,7 +65,7 @@
     <string name="game_context_menu_remove_from_favorites">Αφαίρεση από τα αγαπημένα</string>
     <string name="game_context_menu_resume">Συνέχεια</string>
     <string name="game_context_menu_restart">Επανεκκίνηση</string>
-    <string name="game_context_menu_create_shortcut">Καρφίτσωμα στον launcher</string>
+    <string name="game_context_menu_create_shortcut">Προσθήκη στην αρχική οθόνη</string>
     <string name="home_notification_title">Ενεργοποίηση ειδοποιήσεων</string>
     <string name="home_notification_message">Το Lemuroid χρησιμοποιεί ειδοποιήσεις για να σας ενημερώνει όταν ένα παιχνίδι ή μια λειτουργία τρέχει στο παρασκήνιο.</string>
     <string name="home_notification_action">Ενεργοποίηση</string>

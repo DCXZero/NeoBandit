@@ -40,6 +40,10 @@ class ShortcutsGenerator(
                 .setIcon(Icon.createWithBitmap(bitmap))
                 .build()
 
+        // Lemuroid-S: one already on the home screen (e.g. with the placeholder icon) gets the new icon.
+        if (shortcutManager.pinnedShortcuts.any { it.id == shortcutInfo.id }) {
+            runCatching { shortcutManager.updateShortcuts(listOf(shortcutInfo)) }
+        }
         shortcutManager.requestPinShortcut(shortcutInfo, null)
     }
 
@@ -77,7 +81,9 @@ class ShortcutsGenerator(
      */
     private fun decodeSampled(open: () -> InputStream?): Bitmap? {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        open()?.use { BitmapFactory.decodeStream(it, null, bounds) } ?: return null
+        // A bounds-only decode always returns null: success is told by the size it found.
+        (open() ?: return null).use { BitmapFactory.decodeStream(it, null, bounds) }
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
         val target = getDesiredIconSize() * 2
         var sample = 1
         while (minOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= target) sample *= 2

@@ -197,7 +197,7 @@
     <string name="game_context_menu_remove_from_favorites">Remove from favorites</string>
     <string name="game_context_menu_resume">Resume</string>
     <string name="game_context_menu_restart">Restart</string>
-    <string name="game_context_menu_create_shortcut">Pin to launcher</string>
+    <string name="game_context_menu_create_shortcut">Add to home screen</string>
 
     <string name="game_context_menu_add_custom_name">Add custom name</string>
     <string name="game_context_menu_remove_custom_name">Remove custom name</string>

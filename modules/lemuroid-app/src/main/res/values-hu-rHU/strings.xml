@@ -212,7 +212,7 @@
     <string name="game_context_menu_remove_from_favorites">Eltávolítás a kedvencek közül</string>
     <string name="game_context_menu_resume">Folytatás</string>
     <string name="game_context_menu_restart">Újrakezdés</string>
-    <string name="game_context_menu_create_shortcut">Rögzítés a kezdőképernyőre</string>
+    <string name="game_context_menu_create_shortcut">Hozzáadás a kezdőképernyőhöz</string>
     <string name="home_notification_title">Értesítések bekapcsolása</string>
     <string name="home_notification_message">A Lemuroid értesítésekkel jelzi, ha egy játék vagy művelet fut a háttérben.</string>
     <string name="home_notification_action">Bekapcsolás</string>

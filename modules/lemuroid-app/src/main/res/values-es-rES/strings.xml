@@ -65,7 +65,7 @@
     <string name="game_context_menu_remove_from_favorites">Remover de favoritos</string>
     <string name="game_context_menu_resume">Continuar</string>
     <string name="game_context_menu_restart">Reiniciar</string>
-    <string name="game_context_menu_create_shortcut">Fijar al lanzador</string>
+    <string name="game_context_menu_create_shortcut">Añadir a la pantalla de inicio</string>
     <string name="home_notification_title">Habilitar notificaciones</string>
     <string name="home_notification_message">Lemuroid utiliza notificaciones para informarte cuando un juego u operación se está ejecutando en segundo plano.</string>
     <string name="home_notification_action">Habilitar</string>

@@ -65,7 +65,7 @@
     <string name="game_context_menu_remove_from_favorites">Odebrat z oblíbených</string>
     <string name="game_context_menu_resume">Pokračovat</string>
     <string name="game_context_menu_restart">Restartovat</string>
-    <string name="game_context_menu_create_shortcut">Připnout do launcheru</string>
+    <string name="game_context_menu_create_shortcut">Přidat na plochu</string>
     <string name="home_notification_title">Povolit oznámení</string>
     <string name="home_notification_message">Lemuroid používá oznámení, aby informoval, zda hra nebo operace běží v pozadí.</string>
     <string name="home_notification_action">Povolit</string>

@@ -65,7 +65,7 @@
     <string name="game_context_menu_remove_from_favorites">Fjern fra favoritter</string>
     <string name="game_context_menu_resume">Fortsett</string>
     <string name="game_context_menu_restart">Start på nytt</string>
-    <string name="game_context_menu_create_shortcut">Fest til hjemskjermen</string>
+    <string name="game_context_menu_create_shortcut">Legg til på startskjermen</string>
     <string name="home_notification_title">Aktiver varsler</string>
     <string name="home_notification_message">Lemuroid bruker varsler for å fortelle deg når et spill eller en operasjon kjører i bakgrunnen.</string>
     <string name="home_notification_action">Aktiver</string>

@@ -65,7 +65,7 @@
     <string name="game_context_menu_remove_from_favorites">Ta bort från Favoriter</string>
     <string name="game_context_menu_resume">Återuppta</string>
     <string name="game_context_menu_restart">Starta om</string>
-    <string name="game_context_menu_create_shortcut">Fäst på startskärmen</string>
+    <string name="game_context_menu_create_shortcut">Lägg till på startskärmen</string>
     <string name="home_notification_title">Aktivera aviseringar</string>
     <string name="home_notification_message">Lemuroid använder aviseringar för att informera dig om när ett spel eller åtgärd körs i bakgrunden.</string>
     <string name="home_notification_action">Aktivera</string>

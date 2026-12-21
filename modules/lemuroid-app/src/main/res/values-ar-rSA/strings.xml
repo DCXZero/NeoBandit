@@ -65,7 +65,7 @@
     <string name="game_context_menu_remove_from_favorites">إزالة من المفضلة</string>
     <string name="game_context_menu_resume">استئناف</string>
     <string name="game_context_menu_restart">إعادة التشغيل</string>
-    <string name="game_context_menu_create_shortcut">تثبيت على الشاشة الرئيسية</string>
+    <string name="game_context_menu_create_shortcut">إضافة إلى الشاشة الرئيسية</string>
     <string name="home_notification_title">تمكين الإشعارات</string>
     <string name="home_notification_message">يستخدم Lemuroid الإشعارات لإعلامك عندما تكون اللعبة أو العملية قيد التشغيل في الخلفية.</string>
     <string name="home_notification_action">تمكين</string>
