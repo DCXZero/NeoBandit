@@ -189,4 +189,22 @@ TEST_CASE("Cheats split for cores with fixed buffers") {
     for (int i = 0; i < 130; i++) chain += "D0000000 0001+";
     CHECK(codesForCore("MUPEN64_PLUS_NEXT", {chain + "81000000 0002+81000004 0003"}) ==
           std::vector<std::string>{"81000004 0003"});
+
+    // Only N64 GameShark lines starting with D or 50 work on the next line: a long SNES Game Genie
+    // cheat made of "DD..." codes is split like any other, nothing left out.
+    std::string genie;
+    for (int i = 0; i < 30; i++) genie += (i ? "+" : "") + std::string("DD62-3B1") + char('A' + i % 6);
+    auto geniePieces = codesForCore("SNES9X", {genie});
+    std::string genieRejoined;
+    for (const auto& piece : geniePieces) genieRejoined += (genieRejoined.empty() ? "" : "+") + piece;
+    CHECK(genieRejoined == genie);
+
+    // A line too long for the core takes its condition with it, so the condition can't end up on
+    // the next line; a too-long condition takes the line it works on.
+    std::string tooLong;
+    for (int i = 0; i < 300; i++) tooLong += "81 ";
+    CHECK(codesForCore("MUPEN64_PLUS_NEXT", {"D0000000 0001+" + tooLong + "+81000000 0002"}) ==
+          std::vector<std::string>{"81000000 0002"});
+    CHECK(codesForCore("MUPEN64_PLUS_NEXT", {"D0 " + tooLong + "+81000000 0002+81000004 0003"}) ==
+          std::vector<std::string>{"81000004 0003"});
 }

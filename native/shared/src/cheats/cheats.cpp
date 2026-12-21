@@ -770,6 +770,8 @@ namespace {
 struct CheatLimit {
     size_t bytes = 0;
     size_t numbers = 0;
+    /** N64 GameShark: some lines work on the line after them (see needsNextLine). */
+    bool conditionals = false;
 };
 
 CheatLimit cheatLimit(const std::string& coreId) {
@@ -778,7 +780,7 @@ CheatLimit cheatLimit(const std::string& coreId) {
         return {.bytes = 255};
     }
     if (coreId == "FCEUMM") return {.bytes = 1023};
-    if (coreId == "MUPEN64_PLUS_NEXT") return {.numbers = 254};
+    if (coreId == "MUPEN64_PLUS_NEXT") return {.numbers = 254, .conditionals = true};
     return {};
 }
 
@@ -793,8 +795,10 @@ size_t hexNumbers(const std::string& line) {
     return count;
 }
 
-// N64 GameShark: a conditional (D0-D3) or repeat (50) line works on the line after it.
-bool needsNextLine(const std::string& line) {
+// N64 GameShark: a conditional (D0-D3) or repeat (50) line works on the line after it. Other
+// systems' codes may start the same way (a SNES Game Genie "DD62-3B1D") without meaning that.
+bool needsNextLine(const std::string& line, const CheatLimit& limit) {
+    if (!limit.conditionals) return false;
     auto text = trim(line);
     if (text.empty()) return false;
     char first = ascii::upper(text[0]);
@@ -826,17 +830,29 @@ void splitForLimit(const std::string& code, const CheatLimit& limit, std::vector
     bool skipping = false; // leaving out the rest of a conditional chain, up to the line it works on
     for (const auto& line : lines) {
         if (skipping) {
-            skipping = needsNextLine(line);
+            skipping = needsNextLine(line, limit);
             continue;
         }
         size_t lineSize = limit.bytes > 0 ? line.size() : hexNumbers(line);
         size_t max = limit.bytes > 0 ? limit.bytes : limit.numbers;
-        if (lineSize > max) continue; // the core can't take it at all
+        if (lineSize > max) {
+            // The core can't take it at all. Its conditions go too (they would work on the next
+            // line instead), and so does the line it works on if it is a condition itself.
+            size_t keep = piece.size();
+            while (keep > 0 && needsNextLine(piece[keep - 1], limit)) keep--;
+            if (keep < piece.size()) {
+                flush(keep);
+                piece.clear();
+                size = 0;
+            }
+            skipping = needsNextLine(line, limit);
+            continue;
+        }
         size_t added = limit.bytes > 0 && !piece.empty() ? lineSize + 1 : lineSize;
         if (size + added > max) {
             // Cut after the last line that doesn't need the one after it.
             size_t cut = piece.size();
-            while (cut > 0 && needsNextLine(piece[cut - 1])) cut--;
+            while (cut > 0 && needsNextLine(piece[cut - 1], limit)) cut--;
             flush(cut);
             added = limit.bytes > 0 && !piece.empty() ? lineSize + 1 : lineSize;
             if (size + added > max) {
@@ -844,7 +860,7 @@ void splitForLimit(const std::string& code, const CheatLimit& limit, std::vector
                 // on (without its condition, that line would always apply).
                 piece.clear();
                 size = 0;
-                skipping = needsNextLine(line);
+                skipping = needsNextLine(line, limit);
                 continue;
             }
         }

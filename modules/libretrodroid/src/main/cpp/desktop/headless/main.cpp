@@ -391,7 +391,8 @@ public:
     explicit Runner(const Options& runOptions) : options(runOptions) {}
 
     int run() {
-        OffscreenContext context(options.width, options.height, options.glesVersion);
+        // A member, so the context outlives ~Runner's engine teardown when a check throws.
+        context.emplace(options.width, options.height, options.glesVersion);
         auto& engine = LibretroDroid::getInstance();
 
         engine.create(
@@ -628,6 +629,7 @@ private:
     }
 
     const Options& options;
+    std::optional<OffscreenContext> context;
     bool destroyAtExit = false;
     std::set<uint64_t> pictureHashes;
     std::map<size_t, uint64_t> beforePress;
