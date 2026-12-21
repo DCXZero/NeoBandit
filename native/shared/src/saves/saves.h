@@ -118,6 +118,19 @@ StateMetadata decodeMetadata(const std::string& json);
  */
 std::optional<std::string> coreSavesInMainFolder(const std::string& coreId);
 
+/** A core's compiled-shader cache: the option that turns it on and its folder in the saves folder. */
+struct ShaderCache {
+    std::string option;
+    std::string folder;
+};
+
+/**
+ * The core's shader cache, if it keeps one there (Azahar: saves/Azahar/shaders). It's deleted when
+ * the option is turned off, to free the space. A core update needs nothing: Azahar marks the cache
+ * with its version and rebuilds what an older version made.
+ */
+std::optional<ShaderCache> shaderCache(const std::string& coreId);
+
 } // namespace lemuroid::saves
 
 #endif //LEMUROID_SHARED_SAVES_H

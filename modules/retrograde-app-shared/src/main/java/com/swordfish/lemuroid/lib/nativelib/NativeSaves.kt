@@ -123,6 +123,9 @@ object NativeSaves {
     fun coreSavesInMainFolder(coreId: String): List<String>? =
         nativeCoreSavesInMainFolder(coreId)?.let { folder -> if (folder.isEmpty()) emptyList() else folder.split('/') }
 
+    /** The core's shader cache: the option that turns it on, and its folder in the saves folder. */
+    fun shaderCache(coreId: String): Pair<String, String>? = nativeShaderCache(coreId)?.let { it[0] to it[1] }
+
     fun ownedRoot(coreId: String): String? = nativeOwnedRoot(coreId)
 
     fun inScope(
@@ -220,6 +223,8 @@ object NativeSaves {
     @JvmStatic private external fun nativeIsSoundState(data: ByteArray): Boolean
 
     @JvmStatic private external fun nativeCoreSavesInMainFolder(coreId: String): String?
+
+    @JvmStatic private external fun nativeShaderCache(coreId: String): Array<String>?
 
     @JvmStatic private external fun nativeOwnedRoot(coreId: String): String?
 

@@ -164,3 +164,11 @@ TEST_CASE("Core saves (as CoreSavesBackupTest)") {
     CHECK(!coresaves::isFileOrBackup("sf2.hi.bakx", "sf2.hi"));
     CHECK(coresaves::stamp(12, 34) == "12,34");
 }
+
+TEST_CASE("Shader caches") {
+    auto azahar = lemuroid::saves::shaderCache("CITRA");
+    REQUIRE(azahar);
+    CHECK(azahar->option == "citra_use_disk_shader_cache");
+    CHECK(azahar->folder == "Azahar/shaders");
+    CHECK_FALSE(lemuroid::saves::shaderCache("PPSSPP"));
+}

@@ -208,6 +208,13 @@ JNIEXPORT jstring JNICALL SAVES(nativeCoreSavesInMainFolder)(JNIEnv* env, jclass
     return folder ? jni::toJava(env, *folder) : nullptr;
 }
 
+JNIEXPORT jobjectArray JNICALL SAVES(nativeShaderCache)(JNIEnv* env, jclass, jstring coreId) {
+    return jni::guarded(env, static_cast<jobjectArray>(nullptr), [&]() -> jobjectArray {
+        auto cache = saves::shaderCache(jni::fromJava(env, coreId));
+        return cache ? jni::stringsToJava(env, {cache->option, cache->folder}) : nullptr;
+    });
+}
+
 JNIEXPORT jstring JNICALL SAVES(nativeOwnedRoot)(JNIEnv* env, jclass, jstring coreId) {
     auto root = coresaves::ownedRoot(jni::fromJava(env, coreId));
     return root ? jni::toJava(env, *root) : nullptr;

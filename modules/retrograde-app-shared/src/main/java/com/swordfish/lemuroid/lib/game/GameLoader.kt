@@ -37,6 +37,7 @@ import com.swordfish.lemuroid.lib.saves.CorruptStateException
 import com.swordfish.lemuroid.lib.saves.SaveState
 import com.swordfish.lemuroid.lib.saves.SavesCoherencyEngine
 import com.swordfish.lemuroid.lib.saves.SavesManager
+import com.swordfish.lemuroid.lib.saves.ShaderCaches
 import com.swordfish.lemuroid.lib.saves.StatesManager
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import com.swordfish.lemuroid.lib.storage.RomFiles
@@ -213,6 +214,7 @@ class GameLoader(
             coreVariablesManager
                 .getOptionsForCore(systemCoreConfig, game.fileName)
                 .toTypedArray()
+        ShaderCaches.deleteIfOff(directoriesManager, systemCoreConfig.coreID, coreVariables)
 
         return Prepared(
             saveRAMData,

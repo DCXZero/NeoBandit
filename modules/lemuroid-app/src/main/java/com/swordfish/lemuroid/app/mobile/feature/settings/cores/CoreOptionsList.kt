@@ -21,6 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
@@ -44,6 +45,11 @@ import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.nativelib.NativeCoreOptions
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
+import com.swordfish.lemuroid.lib.saves.ShaderCaches
+import com.swordfish.lemuroid.lib.storage.DirectoriesManager
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.withContext
 
 /**
  * Lemuroid-S: a core's settings, in sections (a line between them), then "Reset to defaults".
@@ -123,6 +129,7 @@ private fun CoreOptionRow(
     val onOff = option.getKey() in ON_OFF_OPTIONS && values.size == 2 && "disabled" in values
     if (description == null && NativeCoreOptions.isSwitch(values)) {
         val booleanState = booleanPreferenceState(key, default == "enabled")
+        DeleteShaderCacheWhenOff(coreID, option, booleanState)
         LemuroidSettingsSwitch(
             state = booleanState,
             title = { OptionTitle(option) },
@@ -176,6 +183,28 @@ private fun CoreOptionRow(
                 reset()
             },
         )
+    }
+}
+
+/** Lemuroid-S: turning a core's shader cache off deletes it (see [ShaderCaches]). */
+@Composable
+private fun DeleteShaderCacheWhenOff(
+    coreID: CoreID,
+    option: LemuroidCoreOption,
+    state: SettingValueState<Boolean>,
+) {
+    if (option.getKey() != ShaderCaches.option(coreID)) return
+    val context = LocalContext.current
+    LaunchedEffect(state) {
+        snapshotFlow { state.value }
+            .drop(1) // only a change, not the value shown when the page opens
+            .collect { on ->
+                if (!on) {
+                    withContext(
+                        Dispatchers.IO,
+                    ) { ShaderCaches.delete(DirectoriesManager(context.applicationContext), coreID) }
+                }
+            }
     }
 }
 

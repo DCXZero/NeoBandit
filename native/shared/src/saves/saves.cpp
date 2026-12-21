@@ -188,4 +188,9 @@ std::optional<std::string> coreSavesInMainFolder(const std::string& coreId) {
     return std::nullopt;
 }
 
+std::optional<ShaderCache> shaderCache(const std::string& coreId) {
+    if (coreId == "CITRA") return ShaderCache{"citra_use_disk_shader_cache", "Azahar/shaders"};
+    return std::nullopt;
+}
+
 } // namespace lemuroid::saves
