@@ -85,6 +85,8 @@
     <string name="game_menu_fast_forward">Vorspulen</string>
     <string name="game_menu_change_disk_disk">Disk %1$s</string>
     <string name="game_menu_tilt_sensor">Neigungssensor</string>
+    <string name="game_menu_center_tilt">Neigung zentrieren</string>
+    <string name="game_menu_center_tilt_description">Halte das Gerät wie beim Spielen und tippe. Das Spiel läuft weiter, diese Haltung ist dann die Mitte.</string>
     <string name="game_loading_preparing_game">Spiel wird vorbereitet…</string>
     <string name="game_toast_settings_button_using_gamepad">Controller erkannt. Zugriffseinstellungen mit %1$s.</string>
     <string name="game_toast_load_state_failed">Dieser Zustand kann nicht geladen werden</string>

@@ -85,6 +85,8 @@
     <string name="game_menu_fast_forward">Rychlý posun vpřed</string>
     <string name="game_menu_change_disk_disk">Disk %1$s</string>
     <string name="game_menu_tilt_sensor">Senzor naklonění</string>
+    <string name="game_menu_center_tilt">Vycentrovat náklon</string>
+    <string name="game_menu_center_tilt_description">Držte zařízení tak, jak hrajete, a klepněte. Hra pokračuje a tato poloha bude středem.</string>
     <string name="game_loading_preparing_game">Připravuji hru…</string>
     <string name="game_toast_settings_button_using_gamepad">Gamepad byl detekován. Můžete přistoupit do menu pomocí %1$s.</string>
     <string name="game_toast_load_state_failed">Nelze načíst tento stav</string>

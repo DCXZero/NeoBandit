@@ -251,6 +251,9 @@ class BaseGameScreenViewModel(
         tilt.changeTiltConfiguration(tiltConfig)
     }
 
+    /** Lemuroid-S: the tilt's resting position is measured again. */
+    fun centerTilt() = tilt.center()
+
     fun isMenuPressed(): Flow<Boolean> = touchControls.isMenuPressed()
 
     /**

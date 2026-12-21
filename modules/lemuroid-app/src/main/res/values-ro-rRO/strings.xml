@@ -85,6 +85,8 @@
     <string name="game_menu_fast_forward">Derulați rapid înainte</string>
     <string name="game_menu_change_disk_disk">Discul %1$s</string>
     <string name="game_menu_tilt_sensor">Senzor de înclinare</string>
+    <string name="game_menu_center_tilt">Centrează înclinarea</string>
+    <string name="game_menu_center_tilt_description">Ține dispozitivul cum joci, apoi atinge. Jocul continuă cu acea poziție drept centru.</string>
     <string name="game_loading_preparing_game">Se pregătește jocul…</string>
     <string name="game_toast_settings_button_using_gamepad">Gamepad detectat. Acces la meniul Setări cu %1$s.</string>
     <string name="game_toast_load_state_failed">Nu se poate încărca această stare</string>

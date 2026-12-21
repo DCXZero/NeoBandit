@@ -294,6 +294,8 @@
     <string name="home_microphone_title">Bật micrô</string>
     <string name="home_microphone_action">Bật</string>
     <string name="game_menu_tilt_sensor">Cảm biến nghiêng</string>
+    <string name="game_menu_center_tilt">Căn giữa độ nghiêng</string>
+    <string name="game_menu_center_tilt_description">Cầm thiết bị như khi chơi rồi chạm. Trò chơi tiếp tục với vị trí đó làm tâm.</string>
     <string name="game_toast_quick_save_loaded">Đã tải nhanh</string>
     <string name="game_toast_quick_save_saved">Đã lưu nhanh</string>
     <string name="gamepad_binding_update_title">Gán \"RetroPad %1$s\"</string>

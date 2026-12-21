@@ -67,6 +67,12 @@ class TiltSensor(
 
     fun setSensitivity(sensitivity: Float) = filter.setSensitivity(sensitivity)
 
+    /** Lemuroid-S: the resting position is measured again from the next readings. */
+    fun recenter() {
+        filter.reset()
+        sendRestPosition()
+    }
+
     /** Releases the shared C++ state: the sensor isn't used any more. */
     fun close() {
         shouldRun = false

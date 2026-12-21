@@ -85,6 +85,8 @@
     <string name="game_menu_fast_forward">التقديم السريع</string>
     <string name="game_menu_change_disk_disk">القرص %1$s</string>
     <string name="game_menu_tilt_sensor">مستشعر الميل</string>
+    <string name="game_menu_center_tilt">توسيط الإمالة</string>
+    <string name="game_menu_center_tilt_description">أمسك الجهاز بالطريقة التي تلعب بها ثم انقر. تستأنف اللعبة وتصبح تلك الوضعية هي المركز.</string>
     <string name="game_loading_preparing_game">جاري إعداد اللعبة…</string>
     <string name="game_toast_settings_button_using_gamepad">تم اكتشاف لوحة التحكم. الوصول إلى قائمة الإعدادات مع %1$s.</string>
     <string name="game_toast_load_state_failed">لا يمكن تحميل هذه الحالة</string>

@@ -43,6 +43,9 @@ class GameViewModelTilt(
         tiltConfiguration.value = configuration
     }
 
+    /** Lemuroid-S: measures the resting position again, from how the device is held next. */
+    fun center() = tiltSensor.recenter()
+
     fun getTiltConfiguration(): Flow<TiltConfiguration> = tiltConfiguration
 
     fun getSimulatedTiltEvents(): Flow<InputState> {

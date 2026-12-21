@@ -85,6 +85,8 @@
     <string name="game_menu_fast_forward">Spol fremover</string>
     <string name="game_menu_change_disk_disk">Disk %1$s</string>
     <string name="game_menu_tilt_sensor">Vipp sensor</string>
+    <string name="game_menu_center_tilt">Sentrer helning</string>
+    <string name="game_menu_center_tilt_description">Hold enheten slik du spiller, og trykk. Spillet fortsetter med den posisjonen som midten.</string>
     <string name="game_loading_preparing_game">Klargjør spill…</string>
     <string name="game_toast_settings_button_using_gamepad">Spillkontroller oppdaget. Gå til innstillings meny med %1$s.</string>
     <string name="game_toast_load_state_failed">Kunne ikke laste inn denne hurtiglagringen</string>

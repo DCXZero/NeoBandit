@@ -85,6 +85,8 @@
     <string name="game_menu_fast_forward">Hızlı-İleri</string>
     <string name="game_menu_change_disk_disk">%1$s Diski</string>
     <string name="game_menu_tilt_sensor">Hareket Sensörü</string>
+    <string name="game_menu_center_tilt">Eğimi ortala</string>
+    <string name="game_menu_center_tilt_description">Cihazı oynadığınız gibi tutun ve dokunun. Oyun devam eder ve bu konum merkez olur.</string>
     <string name="game_loading_preparing_game">Oyun hazırlanıyor… </string>
     <string name="game_toast_settings_button_using_gamepad">Gamepad tespit edildi. %1$s ile ayarlar menüsüne erişin.</string>
     <string name="game_toast_load_state_failed">Bu kayıt yüklenemiyor</string>

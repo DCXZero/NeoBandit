@@ -86,6 +86,8 @@
     <string name="game_menu_fast_forward">Avanzamento Veloce</string>
     <string name="game_menu_change_disk_disk">Disco %1$s</string>
     <string name="game_menu_tilt_sensor">Sensore Di Inclinazione</string>
+    <string name="game_menu_center_tilt">Centra inclinazione</string>
+    <string name="game_menu_center_tilt_description">Tieni il dispositivo come quando giochi, poi tocca. Il gioco riprende con quella posizione come centro.</string>
     <string name="game_loading_preparing_game">Preparazione del gioco…</string>
     <string name="game_toast_settings_button_using_gamepad">Controller rilevato. Accedi al menu di gioco con %1$s.</string>
     <string name="game_toast_load_state_failed">Impossibile caricare questo stato</string>

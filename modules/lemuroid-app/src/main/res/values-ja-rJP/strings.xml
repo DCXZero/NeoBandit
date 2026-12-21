@@ -86,6 +86,8 @@
     <string name="game_menu_fast_forward">早送り</string>
     <string name="game_menu_change_disk_disk">ディスク %1$s</string>
     <string name="game_menu_tilt_sensor">傾斜センサー</string>
+    <string name="game_menu_center_tilt">傾きを中央に合わせる</string>
+    <string name="game_menu_center_tilt_description">プレイする時の持ち方でタップしてください。ゲームが再開し、その姿勢が中央になります。</string>
     <string name="game_toast_settings_button_using_gamepad">ゲームパッドが検出されました。 %1$s の設定メニューにアクセスします。</string>
     <string name="game_toast_load_state_failed">この一時保存データを読み込めません</string>
     <string name="game_toast_quick_save_loaded">クイック読み込み中</string>

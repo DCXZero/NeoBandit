@@ -85,6 +85,8 @@
     <string name="game_menu_fast_forward">Avance rapide</string>
     <string name="game_menu_change_disk_disk">Disque %1$s</string>
     <string name="game_menu_tilt_sensor">Capteur d\'inclinaison</string>
+    <string name="game_menu_center_tilt">Centrer l\'inclinaison</string>
+    <string name="game_menu_center_tilt_description">Tenez l\'appareil comme pour jouer, puis touchez. Le jeu reprend avec cette position comme centre.</string>
     <string name="game_loading_preparing_game">Préparation du jeu…</string>
     <string name="game_toast_settings_button_using_gamepad">La manette a été détectée. Accédez au menu des paramètres avec %1$s.</string>
     <string name="game_toast_load_state_failed">Impossible de charger cet état de sauvegarde</string>

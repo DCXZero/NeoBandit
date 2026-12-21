@@ -266,6 +266,8 @@
     <string name="home_microphone_title">הפעלת המיקרופון</string>
     <string name="home_microphone_action">הפעלה</string>
     <string name="game_menu_tilt_sensor">חיישן הטיה</string>
+    <string name="game_menu_center_tilt">מרכוז הטיה</string>
+    <string name="game_menu_center_tilt_description">החזיקו את המכשיר כמו בזמן משחק והקישו. המשחק ימשיך והמיקום הזה יהיה המרכז.</string>
     <string name="game_toast_quick_save_loaded">נטען במהירות</string>
     <string name="game_toast_quick_save_saved">נשמר במהירות</string>
     <string name="library_index_notification_title">מתבצעת סריקה של קובצי ROM</string>

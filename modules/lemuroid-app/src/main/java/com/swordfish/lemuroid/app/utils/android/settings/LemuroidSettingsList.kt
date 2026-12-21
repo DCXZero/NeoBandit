@@ -47,6 +47,8 @@ class SettingsChoice(
     val onSelect: (Int) -> Unit,
     /** Shown above the choices (e.g. a warning). */
     val description: (@Composable () -> Unit)? = null,
+    /** Lemuroid-S: shown under the choices (e.g. an action button). */
+    val footer: (@Composable () -> Unit)? = null,
 )
 
 /** When set (the in-game menu), list settings open their choices with it instead of a dialog. */
@@ -98,6 +100,7 @@ fun SettingsChoicePage(
                 )
             }
         }
+        choice.footer?.invoke()
     }
 }
 
@@ -120,6 +123,8 @@ fun LemuroidSettingsList(
     dialogHeader: (@Composable () -> Unit)? = null,
     /** Lemuroid-S: a second, smaller line under an item's name (e.g. the chosen folder). */
     itemSubtitles: List<String?>? = null,
+    /** Lemuroid-S: shown under the choices on the in-game choice page (e.g. an action button). */
+    choiceFooter: (@Composable () -> Unit)? = null,
 ) {
     if (state.value >= items.size) {
         throw IndexOutOfBoundsException("Current value for $title list setting cannot be grater than items size")
@@ -160,6 +165,7 @@ fun LemuroidSettingsList(
                             onItemSelected?.invoke(index, items[index])
                         },
                         description = dialogHeader ?: subtitle,
+                        footer = choiceFooter,
                     ),
                 )
             } else {

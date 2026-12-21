@@ -248,6 +248,8 @@
     <string name="home_microphone_action">Activa</string>
     <string name="home_empty_message">Fes servir la carpeta Lemuroid-S per defecte o tria la teva carpeta de ROM.</string>
     <string name="game_menu_tilt_sensor">Sensor d\'inclinació</string>
+    <string name="game_menu_center_tilt">Centra la inclinació</string>
+    <string name="game_menu_center_tilt_description">Agafa el dispositiu com quan jugues i toca. El joc continua amb aquesta posició com a centre.</string>
     <string name="game_toast_quick_save_loaded">Càrrega ràpida feta</string>
     <string name="game_toast_quick_save_saved">Desament ràpid fet</string>
     <string name="save_sync_notification_title">Sincronització al núvol en curs</string>

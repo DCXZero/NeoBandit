@@ -293,6 +293,8 @@
     <string name="settings_title_immersive_mode">沉浸模式</string>
     <string name="settings_description_immersive_mode">依照遊戲畫面上的顏色動態為遊戲背景上色</string>
     <string name="game_menu_tilt_sensor">傾斜感應器</string>
+    <string name="game_menu_center_tilt">傾斜置中</string>
+    <string name="game_menu_center_tilt_description">以你玩遊戲時的姿勢拿好裝置再輕觸。遊戲繼續後，該姿勢即為中心。</string>
     <string name="game_toast_quick_save_loaded">已快速讀取</string>
     <string name="game_toast_quick_save_saved">已快速儲存</string>
     <string name="shortcut_binding_update_title">設定「快捷鍵 %1$s」</string>

@@ -85,6 +85,8 @@
     <string name="game_menu_fast_forward">Spol frem</string>
     <string name="game_menu_change_disk_disk">Disk %1$s</string>
     <string name="game_menu_tilt_sensor">Vippe Sensor</string>
+    <string name="game_menu_center_tilt">Centrér hældning</string>
+    <string name="game_menu_center_tilt_description">Hold enheden, som du spiller, og tryk. Spillet fortsætter med den position som midten.</string>
     <string name="game_loading_preparing_game">Forbereder spillet…</string>
     <string name="game_toast_settings_button_using_gamepad">Gamepad registreret. Ændre indstillingerne med %1$s.</string>
     <string name="game_toast_load_state_failed">Kan ikke indlæse denne status</string>

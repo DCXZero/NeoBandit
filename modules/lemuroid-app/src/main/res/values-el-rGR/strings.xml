@@ -85,6 +85,8 @@
     <string name="game_menu_fast_forward">Γρήγορη κίνηση</string>
     <string name="game_menu_change_disk_disk">Δίσκος %1$s</string>
     <string name="game_menu_tilt_sensor">Αισθητήρας Κλίσης</string>
+    <string name="game_menu_center_tilt">Κεντράρισμα κλίσης</string>
+    <string name="game_menu_center_tilt_description">Κρατήστε τη συσκευή όπως παίζετε και πατήστε. Το παιχνίδι συνεχίζει με αυτή τη θέση ως κέντρο.</string>
     <string name="game_loading_preparing_game">Προετοιμασία παιχνιδιού…</string>
     <string name="game_toast_settings_button_using_gamepad">Εντοπίστηκε Gamepad. Πρόσβαση στο μενού ρυθμίσεων με %1$s.</string>
     <string name="game_toast_load_state_failed">Αδυναμία φόρτωσης αυτού του state</string>

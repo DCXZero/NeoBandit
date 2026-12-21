@@ -232,6 +232,8 @@
     <string name="game_menu_fast_forward">Gyorsítás</string>
     <string name="game_menu_change_disk_disk">%1$s. lemez</string>
     <string name="game_menu_tilt_sensor">Döntésérzékelő</string>
+    <string name="game_menu_center_tilt">Döntés középre állítása</string>
+    <string name="game_menu_center_tilt_description">Tartsd úgy az eszközt, ahogy játszol, majd koppints. A játék folytatódik, és ez a helyzet lesz a közép.</string>
     <string name="game_loading_preparing_game">Játék előkészítése…</string>
     <string name="game_toast_settings_button_using_gamepad">Kontroller észlelve. A beállítások menüt ezzel nyithatod meg: %1$s.</string>
     <string name="game_toast_load_state_failed">Ez az állapot nem tölthető be</string>

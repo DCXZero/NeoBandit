@@ -537,6 +537,9 @@ abstract class BaseGameActivity : ImmersiveActivity() {
                 val tiltConfig = data.serializable<TiltConfiguration>(GameMenuContract.RESULT_CHANGE_TILT_CONFIG)
                 baseGameScreenViewModel.changeTiltConfiguration(tiltConfig!!)
             }
+            if (data?.getBooleanExtra(GameMenuContract.RESULT_CENTER_TILT, false) == true) {
+                baseGameScreenViewModel.centerTilt()
+            }
         }
     }
 

@@ -85,6 +85,8 @@
     <string name="game_menu_fast_forward">Vooruitspoelen</string>
     <string name="game_menu_change_disk_disk">Schijf %1$s</string>
     <string name="game_menu_tilt_sensor">Kantelen Sensor</string>
+    <string name="game_menu_center_tilt">Kanteling centreren</string>
+    <string name="game_menu_center_tilt_description">Houd het apparaat vast zoals je speelt en tik. Het spel gaat verder met die positie als midden.</string>
     <string name="game_loading_preparing_game">Spel voorbereiden…</string>
     <string name="game_toast_settings_button_using_gamepad">Gamepad gedetecteerd. Open instellingenmenu met %1$s.</string>
     <string name="game_toast_load_state_failed">Kan deze status niet laden</string>

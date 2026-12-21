@@ -22,6 +22,7 @@ import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -64,6 +65,7 @@ import com.swordfish.lemuroid.app.utils.android.settings.booleanPreferenceState
 import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
 import com.swordfish.lemuroid.app.utils.android.stringListResource
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
+import com.swordfish.touchinput.radial.sensors.TiltConfiguration
 import kotlin.math.roundToInt
 import kotlin.reflect.KFunction1
 
@@ -472,6 +474,12 @@ private fun TouchControlsItems(
                 )
             },
             state = rememberMemoryIntSettingState(selectedIndex),
+            choiceFooter =
+                if (gameMenuRequest.currentTiltConfiguration != TiltConfiguration.Disabled) {
+                    { CenterTiltButton { onResult { putExtra(GameMenuContract.RESULT_CENTER_TILT, true) } } }
+                } else {
+                    null
+                },
             onItemSelected = { index, _ ->
                 onSetting {
                     putExtra(
@@ -480,6 +488,22 @@ private fun TouchControlsItems(
                     )
                 }
             },
+        )
+    }
+}
+
+/** Lemuroid-S: measures the tilt's resting position again, from how the device is held when the game resumes. */
+@Composable
+private fun CenterTiltButton(onClick: () -> Unit) {
+    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
+        FilledTonalButton(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+            Text(text = stringResource(id = R.string.game_menu_center_tilt))
+        }
+        Text(
+            text = stringResource(id = R.string.game_menu_center_tilt_description),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 8.dp),
         )
     }
 }

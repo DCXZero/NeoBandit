@@ -239,6 +239,8 @@
     <string name="game_menu_fast_forward">Fast-Forward</string>
     <string name="game_menu_change_disk_disk">Disk %1$s</string>
     <string name="game_menu_tilt_sensor">Tilt Sensor</string>
+    <string name="game_menu_center_tilt">Center tilt</string>
+    <string name="game_menu_center_tilt_description">Hold the device the way you play, then tap. The game resumes with that position as the center.</string>
 
     <string name="game_loading_preparing_game">Preparing game…</string>
 

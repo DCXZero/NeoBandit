@@ -85,6 +85,8 @@
     <string name="game_menu_fast_forward">Ускорение</string>
     <string name="game_menu_change_disk_disk">Диск %1$s</string>
     <string name="game_menu_tilt_sensor">Датчик наклона</string>
+    <string name="game_menu_center_tilt">Центрировать наклон</string>
+    <string name="game_menu_center_tilt_description">Держите устройство так, как играете, и нажмите. Игра продолжится, и это положение станет центром.</string>
     <string name="game_loading_preparing_game">Подготовка игры…</string>
     <string name="game_toast_settings_button_using_gamepad">Обнаружен геймпад. Войдите в меню настроек с помощью %1$s.</string>
     <string name="game_toast_load_state_failed">Не удалось загрузить состояние</string>
