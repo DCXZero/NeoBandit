@@ -387,7 +387,7 @@
     <string name="game_menu_cheats">Codes de triche</string>
     <string name="video_filter_warning">Impact modéré sur les performances\nLes filtres vidéo peuvent ralentir les jeux sur les appareils moins puissants.</string>
     <string name="cheats_warning">Les codes de triche peuvent corrompre vos sauvegardes. Faites une sauvegarde d\'état avant d\'en activer un.</string>
-    <string name="cheats_warning_nds">Désactiver un code nécessite un redémarrage\nSur DS, un code reste actif après l\'avoir désactivé, jusqu\'au redémarrage du jeu.</string>
+    <string name="cheats_warning_nds">Certains codes durent jusqu\'au redémarrage\nSur DS, désactiver un code l\'arrête, mais certains codes modifient le code du jeu, et cela reste jusqu\'au redémarrage du jeu.</string>
     <string name="cheats_warning_gba">Ne mélangez pas les types de codes\nActiver en même temps des codes CodeBreaker et GameShark/Action Replay peut provoquer des bugs ou des plantages.</string>
     <string name="cheats_loading">Recherche de codes de triche…</string>
     <string name="cheats_none">Aucun code de triche trouvé pour ce jeu. Vous pouvez ajouter les vôtres.</string>

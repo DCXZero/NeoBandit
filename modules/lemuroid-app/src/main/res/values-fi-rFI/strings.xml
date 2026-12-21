@@ -383,7 +383,7 @@
     <string name="game_menu_cheats">Huijauskoodit</string>
     <string name="video_filter_warning">Kohtalainen vaikutus suorituskykyyn\nVideosuodattimet voivat hidastaa pelejä heikommilla laitteilla.</string>
     <string name="cheats_warning">Huijauskoodit voivat vioittaa tallennuksiasi. Tee tilan tallennus ennen kuin otat koodin käyttöön.</string>
-    <string name="cheats_warning_nds">Huijausten poistaminen vaatii uudelleenkäynnistyksen\nDS:llä huijaus toimii pois kytkemisen jälkeen, kunnes käynnistät pelin uudelleen.</string>
+    <string name="cheats_warning_nds">Jotkin huijaukset pysyvät uudelleenkäynnistykseen asti\nDS:llä huijauksen poistaminen pysäyttää sen, mutta jotkin huijaukset muuttavat pelin koodia, ja se pysyy, kunnes käynnistät pelin uudelleen.</string>
     <string name="cheats_warning_gba">Älä sekoita huijaustyyppejä\nCodeBreaker- ja GameShark/Action Replay -huijausten käyttö yhtä aikaa voi aiheuttaa virheitä tai kaatumisia.</string>
     <string name="cheats_loading">Etsitään huijauskoodeja…</string>
     <string name="cheats_none">Tälle pelille ei löytynyt huijauskoodeja. Voit lisätä omia.</string>

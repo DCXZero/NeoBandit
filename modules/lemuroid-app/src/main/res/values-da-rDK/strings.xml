@@ -387,7 +387,7 @@
     <string name="game_menu_cheats">Snydekoder</string>
     <string name="video_filter_warning">Moderat påvirkning af ydeevnen\nVideofiltre kan gøre spil langsommere på svagere enheder.</string>
     <string name="cheats_warning">Snydekoder kan ødelægge dine gemte spil. Lav en hurtiggemning, før du slår en til.</string>
-    <string name="cheats_warning_nds">Slå snydekoder fra kræver genstart\nPå DS virker en snydekode stadig, efter du slår den fra, indtil du genstarter spillet.</string>
+    <string name="cheats_warning_nds">Nogle snydekoder varer til genstart\nPå DS stopper en snydekode, når du slår den fra, men nogle ændrer spillets kode, og det bliver ved, til du genstarter spillet.</string>
     <string name="cheats_warning_gba">Bland ikke typer af snydekoder\nAt slå CodeBreaker- og GameShark/Action Replay-koder til samtidig kan få spillet til at fejle eller gå ned.</string>
     <string name="cheats_loading">Leder efter snydekoder…</string>
     <string name="cheats_none">Der blev ikke fundet snydekoder til dette spil. Du kan tilføje dine egne.</string>

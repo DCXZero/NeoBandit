@@ -388,7 +388,7 @@ $SYSTEMS.
     <string name="game_menu_cheats">Hileler</string>
     <string name="video_filter_warning">Orta düzeyde performans etkisi\nVideo filtreleri zayıf cihazlarda oyunları yavaşlatabilir.</string>
     <string name="cheats_warning">Hileler kayıtlarınızı bozabilir. Bir hileyi açmadan önce durum kaydı alın.</string>
-    <string name="cheats_warning_nds">Hileleri kapatmak yeniden başlatma gerektirir\nDS\'de bir hile, kapattıktan sonra oyunu yeniden başlatana kadar çalışmaya devam eder.</string>
+    <string name="cheats_warning_nds">Bazı hileler yeniden başlatana kadar kalır\nDS\'te bir hileyi kapatmak onu durdurur, ancak bazı hileler oyunun kodunu değiştirir ve bu, oyunu yeniden başlatana kadar kalır.</string>
     <string name="cheats_warning_gba">Hile türlerini karıştırmayın\nCodeBreaker ve GameShark/Action Replay hilelerini aynı anda açmak hatalara veya çökmelere neden olabilir.</string>
     <string name="cheats_loading">Hileler aranıyor…</string>
     <string name="cheats_none">Bu oyun için hile bulunamadı. Kendi hilelerinizi ekleyebilirsiniz.</string>

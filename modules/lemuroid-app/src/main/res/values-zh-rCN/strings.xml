@@ -387,7 +387,7 @@
     <string name="game_menu_cheats">金手指</string>
     <string name="video_filter_warning">中等性能影响\n视频滤镜可能会让游戏在性能较弱的设备上变慢。</string>
     <string name="cheats_warning">金手指可能损坏你的存档。开启前请先保存即时存档。</string>
-    <string name="cheats_warning_nds">关闭金手指需要重启\n在 DS 上，金手指关闭后仍会生效，直到重启游戏。</string>
+    <string name="cheats_warning_nds">部分金手指会保留到重启\n在 DS 上，关闭金手指会停止它，但部分金手指会修改游戏代码，这些修改会保留到你重启游戏。</string>
     <string name="cheats_warning_gba">不要混用金手指类型\n同时开启 CodeBreaker 和 GameShark/Action Replay 金手指可能导致游戏出错或崩溃。</string>
     <string name="cheats_loading">正在查找金手指…</string>
     <string name="cheats_none">未找到此游戏的金手指。你可以自己添加。</string>

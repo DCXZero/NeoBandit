@@ -387,7 +387,7 @@
     <string name="game_menu_cheats">Cheats</string>
     <string name="video_filter_warning">Matige invloed op prestaties\nVideofilters kunnen games trager maken op minder krachtige apparaten.</string>
     <string name="cheats_warning">Cheats kunnen je opgeslagen spellen beschadigen. Maak een savestate voordat je er een aanzet.</string>
-    <string name="cheats_warning_nds">Cheats uitzetten vereist een herstart\nOp de DS blijft een cheat werken nadat je hem uitzet, tot je het spel herstart.</string>
+    <string name="cheats_warning_nds">Sommige cheats blijven tot je herstart\nOp DS stopt een cheat als je hem uitzet, maar sommige cheats veranderen de code van het spel, en dat blijft tot je het spel herstart.</string>
     <string name="cheats_warning_gba">Meng geen cheattypes\nCodeBreaker- en GameShark/Action Replay-cheats tegelijk aanzetten kan fouten of crashes veroorzaken.</string>
     <string name="cheats_loading">Cheats zoeken…</string>
     <string name="cheats_none">Geen cheats gevonden voor dit spel. Je kunt je eigen cheats toevoegen.</string>

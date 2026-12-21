@@ -387,7 +387,7 @@
     <string name="game_menu_cheats">Читы</string>
     <string name="video_filter_warning">Умеренное влияние на производительность\nВидеофильтры могут замедлять игры на слабых устройствах.</string>
     <string name="cheats_warning">Читы могут повредить ваши сохранения. Перед включением чита сделайте сохранение состояния.</string>
-    <string name="cheats_warning_nds">Для отключения читов нужен перезапуск\nНа DS чит продолжает действовать после отключения, пока вы не перезапустите игру.</string>
+    <string name="cheats_warning_nds">Некоторые читы действуют до перезапуска\nНа DS выключение чита останавливает его, но некоторые читы меняют код игры, и это остаётся до перезапуска игры.</string>
     <string name="cheats_warning_gba">Не смешивайте типы читов\nОдновременное включение читов CodeBreaker и GameShark/Action Replay может вызвать сбои или вылеты.</string>
     <string name="cheats_loading">Поиск читов…</string>
     <string name="cheats_none">Для этой игры читы не найдены. Вы можете добавить свои.</string>

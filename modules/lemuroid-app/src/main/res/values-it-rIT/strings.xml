@@ -387,7 +387,7 @@
     <string name="game_menu_cheats">Trucchi</string>
     <string name="video_filter_warning">Impatto moderato sulle prestazioni\nI filtri video possono rallentare i giochi sui dispositivi meno potenti.</string>
     <string name="cheats_warning">I trucchi possono danneggiare i tuoi salvataggi. Crea uno stato di salvataggio prima di attivarne uno.</string>
-    <string name="cheats_warning_nds">Per disattivare i trucchi serve un riavvio\nSu DS un trucco resta attivo dopo averlo disattivato, finché non riavvii il gioco.</string>
+    <string name="cheats_warning_nds">Alcuni trucchi restano fino al riavvio\nSu DS, disattivare un trucco lo ferma, ma alcuni trucchi modificano il codice del gioco e questo resta finché non riavvii il gioco.</string>
     <string name="cheats_warning_gba">Non mescolare tipi di trucchi\nAttivare insieme trucchi CodeBreaker e GameShark/Action Replay può causare errori o blocchi.</string>
     <string name="cheats_loading">Ricerca dei trucchi…</string>
     <string name="cheats_none">Nessun trucco trovato per questo gioco. Puoi aggiungerne di tuoi.</string>

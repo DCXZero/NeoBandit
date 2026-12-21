@@ -375,7 +375,7 @@
     <string name="game_menu_cheats">Trucuri</string>
     <string name="video_filter_warning">Impact moderat asupra performanței\nFiltrele video pot încetini jocurile pe dispozitivele mai slabe.</string>
     <string name="cheats_warning">Trucurile pot corupe salvările. Fă o salvare de stare înainte să activezi unul.</string>
-    <string name="cheats_warning_nds">Oprirea cheat-urilor necesită repornire\nPe DS, un cheat continuă să funcționeze după ce îl oprești, până repornești jocul.</string>
+    <string name="cheats_warning_nds">Unele coduri rămân până la repornire\nPe DS, oprirea unui cod îl oprește, dar unele coduri schimbă codul jocului, iar asta rămâne până repornești jocul.</string>
     <string name="cheats_warning_gba">Nu amesteca tipurile de cheat-uri\nPornirea simultană a cheat-urilor CodeBreaker și GameShark/Action Replay poate provoca erori sau blocări.</string>
     <string name="cheats_loading">Se caută trucuri…</string>
     <string name="cheats_none">Nu s-au găsit trucuri pentru acest joc. Poți adăuga propriile trucuri.</string>

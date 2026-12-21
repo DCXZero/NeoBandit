@@ -385,7 +385,7 @@
     <string name="game_menu_cheats">Mã gian lận</string>
     <string name="video_filter_warning">Ảnh hưởng hiệu năng ở mức vừa\nBộ lọc video có thể làm trò chơi chậm hơn trên thiết bị yếu.</string>
     <string name="cheats_warning">Mã gian lận có thể làm hỏng dữ liệu lưu. Hãy lưu trạng thái trước khi bật mã.</string>
-    <string name="cheats_warning_nds">Tắt mã gian lận cần khởi động lại\nTrên DS, mã vẫn hoạt động sau khi tắt cho đến khi bạn khởi động lại trò chơi.</string>
+    <string name="cheats_warning_nds">Một số mã gian lận tồn tại đến khi khởi động lại\nTrên DS, tắt mã sẽ dừng nó, nhưng một số mã thay đổi mã của trò chơi và thay đổi đó còn lại cho đến khi bạn khởi động lại trò chơi.</string>
     <string name="cheats_warning_gba">Đừng trộn các loại mã\nBật cùng lúc mã CodeBreaker và GameShark/Action Replay có thể gây lỗi hoặc treo trò chơi.</string>
     <string name="cheats_loading">Đang tìm mã gian lận…</string>
     <string name="cheats_none">Không tìm thấy mã gian lận cho trò chơi này. Bạn có thể tự thêm.</string>
