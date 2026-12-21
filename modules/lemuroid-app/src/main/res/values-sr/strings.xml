@@ -387,6 +387,8 @@
     <string name="game_menu_cheats">Варалице</string>
     <string name="video_filter_warning">Умерен утицај на перформансе\nВидео филтери могу успорити игре на слабијим уређајима.</string>
     <string name="cheats_warning">Варалице могу оштетити ваша чувања. Пре укључивања варалице направите чување стања.</string>
+    <string name="cheats_warning_nds">Искључивање читова захтева поновно покретање\nНа DS-у чит наставља да ради после искључивања, док поново не покренете игру.</string>
+    <string name="cheats_warning_gba">Не мешајте типове читова\nИстовремено укључивање CodeBreaker и GameShark/Action Replay читова може изазвати грешке или рушење.</string>
     <string name="cheats_loading">Тражење варалица…</string>
     <string name="cheats_none">Нису пронађене варалице за ову игру. Можете додати своје.</string>
     <string name="cheats_none_short">Нема варања</string>

@@ -386,6 +386,8 @@
     <string name="game_menu_cheats">الغش</string>
     <string name="video_filter_warning">تأثير متوسط على الأداء\nقد تجعل فلاتر الفيديو الألعاب أبطأ على الأجهزة الأضعف.</string>
     <string name="cheats_warning">قد تُتلف أكواد الغش ملفات الحفظ. أنشئ حفظ حالة قبل تفعيل أي كود.</string>
+    <string name="cheats_warning_nds">إيقاف الغش يتطلب إعادة التشغيل\nفي DS، يظل الغش يعمل بعد إيقافه حتى تعيد تشغيل اللعبة.</string>
+    <string name="cheats_warning_gba">لا تخلط أنواع الغش\nتشغيل غش CodeBreaker وGameShark/Action Replay معًا قد يسبب أخطاء أو توقف اللعبة.</string>
     <string name="cheats_loading">جارٍ البحث عن أكواد الغش…</string>
     <string name="cheats_none">لم يُعثر على أكواد غش لهذه اللعبة. يمكنك إضافة أكوادك الخاصة.</string>
     <string name="cheats_none_short">لا توجد غشّات</string>

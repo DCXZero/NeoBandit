@@ -387,6 +387,8 @@
     <string name="game_menu_cheats">Batotas</string>
     <string name="video_filter_warning">Impacto moderado no desempenho\nOs filtros de vídeo podem tornar os jogos mais lentos em dispositivos menos potentes.</string>
     <string name="cheats_warning">As batotas podem corromper os teus jogos guardados. Cria um estado guardado antes de ativar uma.</string>
+    <string name="cheats_warning_nds">Desligar batotas exige reiniciar\nNa DS, uma batota continua ativa depois de desligada, até reiniciares o jogo.</string>
+    <string name="cheats_warning_gba">Não mistures tipos de batota\nLigar batotas CodeBreaker e GameShark/Action Replay ao mesmo tempo pode causar falhas ou bloqueios.</string>
     <string name="cheats_loading">A procurar batotas…</string>
     <string name="cheats_none">Não foram encontradas batotas para este jogo. Podes adicionar as tuas.</string>
     <string name="cheats_none_short">Sem truques</string>

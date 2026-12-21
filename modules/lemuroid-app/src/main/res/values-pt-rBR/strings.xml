@@ -387,6 +387,8 @@
     <string name="game_menu_cheats">Trapaças</string>
     <string name="video_filter_warning">Impacto moderado no desempenho\nFiltros de vídeo podem deixar os jogos mais lentos em aparelhos mais fracos.</string>
     <string name="cheats_warning">Trapaças podem corromper seus saves. Crie um save state antes de ativar uma.</string>
+    <string name="cheats_warning_nds">Desligar trapaças exige reiniciar\nNo DS, uma trapaça continua ativa depois de desligada, até você reiniciar o jogo.</string>
+    <string name="cheats_warning_gba">Não misture tipos de trapaça\nLigar trapaças CodeBreaker e GameShark/Action Replay ao mesmo tempo pode causar falhas ou travamentos.</string>
     <string name="cheats_loading">Procurando trapaças…</string>
     <string name="cheats_none">Nenhuma trapaça encontrada para este jogo. Você pode adicionar as suas.</string>
     <string name="cheats_none_short">Sem trapaças</string>

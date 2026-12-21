@@ -98,6 +98,7 @@ import com.swordfish.lemuroid.app.shared.cheats.CheatStore
 import com.swordfish.lemuroid.app.shared.cheats.GameCrc
 import com.swordfish.lemuroid.app.shared.settings.launchPicker
 import com.swordfish.lemuroid.lib.library.GameSystem
+import com.swordfish.lemuroid.lib.library.SystemID
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import com.swordfish.lemuroid.lib.nativelib.NativeCheats
 import com.swordfish.lemuroid.lib.storage.LowStorage
@@ -331,7 +332,7 @@ fun GameMenuCheatsScreen(
                 modifier = Modifier.fillMaxWidth(),
                 state = listState,
             ) {
-                item(key = "warning") { CheatsWarning() }
+                item(key = "warning") { CheatsWarning(game.systemId) }
 
                 when {
                     loaded == null -> {
@@ -600,8 +601,24 @@ fun GameMenuCheatsScreen(
 }
 
 @Composable
-private fun CheatsWarning() {
-    WarningBox(text = stringResource(R.string.cheats_warning), modifier = Modifier.padding(16.dp))
+private fun CheatsWarning(systemId: String) {
+    Column {
+        WarningBox(text = stringResource(R.string.cheats_warning), modifier = Modifier.padding(16.dp))
+        // Lemuroid-S: limits of the core itself (melonDS can't remove cheats; mGBA reads every cheat
+        // that is on as one set, of a single code type).
+        val coreLimit =
+            when (systemId) {
+                SystemID.NDS.dbname -> R.string.cheats_warning_nds
+                SystemID.GBA.dbname -> R.string.cheats_warning_gba
+                else -> null
+            }
+        if (coreLimit != null) {
+            WarningBox(
+                text = stringResource(coreLimit),
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+            )
+        }
+    }
 }
 
 @Composable

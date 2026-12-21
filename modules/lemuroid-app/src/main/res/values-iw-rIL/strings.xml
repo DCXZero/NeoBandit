@@ -379,6 +379,8 @@
     <string name="game_menu_cheats">צ\'יטים</string>
     <string name="video_filter_warning">השפעה בינונית על הביצועים\nמסנני וידאו עלולים להאט משחקים במכשירים חלשים יותר.</string>
     <string name="cheats_warning">צ\'יטים עלולים להשחית את השמירות שלך. צור שמירת מצב לפני שאתה מפעיל צ\'יט.</string>
+    <string name="cheats_warning_nds">כיבוי צ\'יטים דורש הפעלה מחדש\nב-DS צ\'יט ממשיך לפעול אחרי שכיבית אותו, עד שתפעיל מחדש את המשחק.</string>
+    <string name="cheats_warning_gba">אל תערבב סוגי צ\'יטים\nהפעלת צ\'יטים של CodeBreaker ושל GameShark/Action Replay יחד עלולה לגרום לתקלות או לקריסה.</string>
     <string name="cheats_loading">מחפש צ\'יטים…</string>
     <string name="cheats_none">לא נמצאו צ\'יטים למשחק הזה. אפשר להוסיף צ\'יטים משלך.</string>
     <string name="cheats_none_short">אין צ\'יטים</string>
