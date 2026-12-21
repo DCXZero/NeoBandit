@@ -385,9 +385,7 @@
     <string name="about_credits_icons">أيقونات الأنظمة: Retrosystem (libretro), CC BY 4.0 من RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">الغش</string>
     <string name="video_filter_warning">تأثير متوسط على الأداء\nقد تجعل فلاتر الفيديو الألعاب أبطأ على الأجهزة الأضعف.</string>
-    <string name="cheats_warning">قد تُتلف أكواد الغش ملفات الحفظ. أنشئ حفظ حالة قبل تفعيل أي كود.</string>
-    <string name="cheats_warning_nds">بعض الغشّات تبقى حتى إعادة التشغيل\nعلى DS، إيقاف الغشّ يوقفه، لكن بعض الغشّات تغيّر شيفرة اللعبة، ويبقى ذلك حتى تعيد تشغيل اللعبة.</string>
-    <string name="cheats_warning_gba">لا تخلط أنواع الغش\nتشغيل غش CodeBreaker وGameShark/Action Replay معًا قد يسبب أخطاء أو توقف اللعبة.</string>
+    <string name="cheats_warning">قد تُفسد الغشّات ملفات الحفظ\nأنشئ حالة حفظ قبل تفعيل أي غشّ، وفعّل غشًّا واحدًا في كل مرة. بعض التغييرات التي يحدثها الغشّ تبقى حتى تعيد تشغيل اللعبة.</string>
     <string name="cheats_loading">جارٍ البحث عن أكواد الغش…</string>
     <string name="cheats_none">لم يُعثر على أكواد غش لهذه اللعبة. يمكنك إضافة أكوادك الخاصة.</string>
     <string name="cheats_none_short">لا توجد غشّات</string>

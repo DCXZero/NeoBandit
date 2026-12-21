@@ -389,9 +389,7 @@
     <string name="about_credits_icons">システムアイコン: RetroArch の Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">チート</string>
     <string name="video_filter_warning">パフォーマンスへの影響：中\nビデオフィルターは性能の低い端末でゲームを遅くすることがあります。</string>
-    <string name="cheats_warning">チートはセーブデータを壊すことがあります。チートをオンにする前にステートセーブしてください。</string>
-    <string name="cheats_warning_nds">再起動まで残るチートがあります\nDSでは、チートをオフにすると止まりますが、ゲームのコードを書き換えるチートもあり、その変更はゲームを再起動するまで残ります。</string>
-    <string name="cheats_warning_gba">チートの種類を混ぜないでください\nCodeBreakerとGameShark/Action Replayのチートを同時にオンにすると、不具合やクラッシュの原因になります。</string>
+    <string name="cheats_warning">チートでセーブデータが壊れることがあります\nチートをオンにする前にステートセーブを作成し、一度に1つずつオンにしてください。チートによる変更の一部はゲームを再起動するまで残ります。</string>
     <string name="cheats_loading">チートを検索中…</string>
     <string name="cheats_none">このゲームのチートは見つかりませんでした。自分で追加できます。</string>
     <string name="cheats_none_short">チートなし</string>

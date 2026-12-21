@@ -386,9 +386,7 @@
     <string name="about_credits_icons">Systemikoner: RetroArchs Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Fusk</string>
     <string name="video_filter_warning">Måttlig påverkan på prestandan\nVideofilter kan göra spel långsammare på svagare enheter.</string>
-    <string name="cheats_warning">Fusk kan förstöra dina sparfiler. Gör en snabbsparning innan du slår på ett.</string>
-    <string name="cheats_warning_nds">Vissa fusk varar tills du startar om\nPå DS stoppas ett fusk när du stänger av det, men vissa fusk ändrar spelets kod, och det finns kvar tills du startar om spelet.</string>
-    <string name="cheats_warning_gba">Blanda inte fusktyper\nAtt slå på CodeBreaker- och GameShark/Action Replay-fusk samtidigt kan orsaka fel eller krascher.</string>
+    <string name="cheats_warning">Fusk kan förstöra dina sparfiler\nGör ett sparat läge innan du slår på ett fusk, och slå på ett åt gången. Vissa ändringar från ett fusk finns kvar tills du startar om spelet.</string>
     <string name="cheats_loading">Letar efter fusk…</string>
     <string name="cheats_none">Inget fusk hittades för det här spelet. Du kan lägga till egna.</string>
     <string name="cheats_none_short">Inga fusk</string>

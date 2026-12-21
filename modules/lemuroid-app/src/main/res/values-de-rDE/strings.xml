@@ -386,9 +386,7 @@
     <string name="about_credits_icons">Systemsymbole: Retrosystem (libretro), CC BY 4.0 von RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Cheats</string>
     <string name="video_filter_warning">Mäßige Auswirkung auf die Leistung\nVideofilter können Spiele auf schwächeren Geräten verlangsamen.</string>
-    <string name="cheats_warning">Cheats können deine Spielstände beschädigen. Erstelle einen Speicherstand, bevor du einen aktivierst.</string>
-    <string name="cheats_warning_nds">Manche Cheats wirken bis zum Neustart\nAuf dem DS stoppt das Ausschalten einen Cheat, aber manche Cheats ändern den Spielcode, und das bleibt, bis du das Spiel neu startest.</string>
-    <string name="cheats_warning_gba">Cheat-Typen nicht mischen\nCodeBreaker- und GameShark/Action-Replay-Cheats gleichzeitig einzuschalten kann Fehler oder Abstürze verursachen.</string>
+    <string name="cheats_warning">Cheats können Spielstände beschädigen\nErstelle einen Speicherstand, bevor du einen Cheat einschaltest, und schalte immer nur einen ein. Manche Änderungen eines Cheats bleiben bis zum Neustart des Spiels.</string>
     <string name="cheats_loading">Cheats werden gesucht…</string>
     <string name="cheats_none">Keine Cheats für dieses Spiel gefunden. Du kannst eigene hinzufügen.</string>
     <string name="cheats_none_short">Keine Cheats</string>

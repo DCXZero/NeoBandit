@@ -385,9 +385,7 @@
     <string name="about_credits_icons">Значки систем: Retrosystem (libretro), CC BY 4.0 з RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Чити</string>
     <string name="video_filter_warning">Помірний вплив на продуктивність\nВідеофільтри можуть сповільнювати ігри на слабших пристроях.</string>
-    <string name="cheats_warning">Чити можуть пошкодити ваші збереження. Перед увімкненням чита зробіть збереження стану.</string>
-    <string name="cheats_warning_nds">Деякі чити діють до перезапуску\nНа DS вимкнення чита зупиняє його, але деякі чити змінюють код гри, і це лишається до перезапуску гри.</string>
-    <string name="cheats_warning_gba">Не змішуйте типи читів\nОдночасне ввімкнення читів CodeBreaker і GameShark/Action Replay може спричинити збої або вильоти.</string>
+    <string name="cheats_warning">Чити можуть пошкодити збереження\nЗробіть збереження стану перед увімкненням чита й вмикайте по одному. Деякі зміни чита лишаються до перезапуску гри.</string>
     <string name="cheats_loading">Пошук читів…</string>
     <string name="cheats_none">Для цієї гри читів не знайдено. Ви можете додати власні.</string>
     <string name="cheats_none_short">Немає читів</string>

@@ -385,9 +385,7 @@
     <string name="about_credits_icons">Ikony systémů: Retrosystem (libretro), CC BY 4.0 z RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Cheaty</string>
     <string name="video_filter_warning">Mírný dopad na výkon\nVideo filtry mohou na slabších zařízeních zpomalit hry.</string>
-    <string name="cheats_warning">Cheaty mohou poškodit tvé uložené hry. Před zapnutím cheatu si ulož stav hry.</string>
-    <string name="cheats_warning_nds">Některé cheaty platí až do restartu\nNa DS vypnutí cheat zastaví, ale některé cheaty mění kód hry a to zůstane, dokud hru nerestartuješ.</string>
-    <string name="cheats_warning_gba">Nekombinujte typy cheatů\nZapnutí cheatů CodeBreaker a GameShark/Action Replay zároveň může způsobit chyby nebo pád hry.</string>
+    <string name="cheats_warning">Cheaty mohou poškodit uložené hry\nNež cheat zapneš, vytvoř uložený stav a zapínej je po jednom. Některé změny cheatu zůstanou, dokud hru nerestartuješ.</string>
     <string name="cheats_loading">Hledám cheaty…</string>
     <string name="cheats_none">Pro tuto hru nebyly nalezeny žádné cheaty. Můžeš přidat vlastní.</string>
     <string name="cheats_none_short">Žádné cheaty</string>

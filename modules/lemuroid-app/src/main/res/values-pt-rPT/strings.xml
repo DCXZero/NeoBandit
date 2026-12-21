@@ -386,9 +386,7 @@
     <string name="about_credits_icons">Ícones dos sistemas: Retrosystem (libretro), CC BY 4.0 do RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Batotas</string>
     <string name="video_filter_warning">Impacto moderado no desempenho\nOs filtros de vídeo podem tornar os jogos mais lentos em dispositivos menos potentes.</string>
-    <string name="cheats_warning">As batotas podem corromper os teus jogos guardados. Cria um estado guardado antes de ativar uma.</string>
-    <string name="cheats_warning_nds">Alguns truques duram até reiniciar\nNa DS, desligar um truque pára-o, mas alguns truques alteram o código do jogo, e isso mantém-se até reiniciares o jogo.</string>
-    <string name="cheats_warning_gba">Não mistures tipos de batota\nLigar batotas CodeBreaker e GameShark/Action Replay ao mesmo tempo pode causar falhas ou bloqueios.</string>
+    <string name="cheats_warning">Os truques podem corromper os teus jogos guardados\nFaz um estado guardado antes de ligar um truque e liga um de cada vez. Algumas alterações de um truque mantêm-se até reiniciares o jogo.</string>
     <string name="cheats_loading">A procurar batotas…</string>
     <string name="cheats_none">Não foram encontradas batotas para este jogo. Podes adicionar as tuas.</string>
     <string name="cheats_none_short">Sem truques</string>

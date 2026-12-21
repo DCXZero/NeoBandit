@@ -387,9 +387,7 @@ $SYSTEMS.
     <string name="about_credits_icons">Sistem simgeleri: RetroArch\'ın Retrosystem (libretro), CC BY 4.0 teması · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Hileler</string>
     <string name="video_filter_warning">Orta düzeyde performans etkisi\nVideo filtreleri zayıf cihazlarda oyunları yavaşlatabilir.</string>
-    <string name="cheats_warning">Hileler kayıtlarınızı bozabilir. Bir hileyi açmadan önce durum kaydı alın.</string>
-    <string name="cheats_warning_nds">Bazı hileler yeniden başlatana kadar kalır\nDS\'te bir hileyi kapatmak onu durdurur, ancak bazı hileler oyunun kodunu değiştirir ve bu, oyunu yeniden başlatana kadar kalır.</string>
-    <string name="cheats_warning_gba">Hile türlerini karıştırmayın\nCodeBreaker ve GameShark/Action Replay hilelerini aynı anda açmak hatalara veya çökmelere neden olabilir.</string>
+    <string name="cheats_warning">Hileler kayıtlarını bozabilir\nBir hileyi açmadan önce durum kaydı al ve hileleri teker teker aç. Bir hilenin yaptığı bazı değişiklikler oyunu yeniden başlatana kadar kalır.</string>
     <string name="cheats_loading">Hileler aranıyor…</string>
     <string name="cheats_none">Bu oyun için hile bulunamadı. Kendi hilelerinizi ekleyebilirsiniz.</string>
     <string name="cheats_none_short">Hile yok</string>
