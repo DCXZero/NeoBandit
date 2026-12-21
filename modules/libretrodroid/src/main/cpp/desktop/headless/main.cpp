@@ -71,6 +71,7 @@ struct Options {
     std::vector<Press> presses;
     std::vector<std::string> cheats;
     std::optional<std::pair<unsigned, int>> expectSram;
+    std::vector<std::pair<unsigned, int>> expectRam;
     std::optional<std::string> screenshot;
     std::optional<std::string> sramIn;
     std::optional<std::string> sramOut;
@@ -98,6 +99,7 @@ struct Options {
         "                         buttons: a b x y l r l2 r2 l3 r3 start select up down left right\n"
         "  --cheat CODE           turns on a cheat (libretro format, lines joined with +), repeatable\n"
         "  --expect-sram OFFSET=BYTE  fail unless save memory holds BYTE (hex) at OFFSET after the run\n"
+        "  --expect-ram OFFSET=BYTE   the same for system RAM, OFFSET in hex (repeatable)\n"
         "  --screenshot FILE.ppm  saves the last picture\n"
         "  --sram-in FILE         loads save memory before the first frame\n"
         "  --sram-out FILE        writes save memory after the last frame\n"
@@ -214,6 +216,15 @@ Options parseOptions(int argc, char** argv) {
                 options.expectSram = std::make_pair(parseUnsigned(parts[0], "offset"), std::stoi(parts[1], nullptr, 16));
             } catch (const std::exception&) {
                 usage("--expect-sram takes OFFSET=BYTE (hex)");
+            }
+        }
+        else if (arg == "--expect-ram") {
+            auto parts = split(value(), '=');
+            if (parts.size() != 2) usage("--expect-ram takes OFFSET=BYTE");
+            try {
+                options.expectRam.emplace_back(unsigned(std::stoul(parts[0], nullptr, 16)), std::stoi(parts[1], nullptr, 16));
+            } catch (const std::exception&) {
+                usage("--expect-ram takes OFFSET=BYTE (hex)");
             }
         }
         else if (arg == "--screenshot") options.screenshot = value();
@@ -472,6 +483,19 @@ public:
                         offset < sram.size() ? ([&] { static char hex[3]; std::snprintf(hex, 3, "%02X", uint8_t(sram[offset])); return hex; })() : "none",
                         expected);
             passed &= ok;
+        }
+
+        if (!options.expectRam.empty()) {
+            auto ram = engine.readMemory(RETRO_MEMORY_SYSTEM_RAM);
+            for (auto [offset, expected] : options.expectRam) {
+                bool ok = offset < ram.size() && ram[offset] == expected;
+                if (offset < ram.size()) {
+                    std::printf("check RAM byte %X: %s (%02X, expected %02X)\n", offset, ok ? "ok" : "FAILED", ram[offset], expected);
+                } else {
+                    std::printf("check RAM byte %X: FAILED (RAM is %zu bytes)\n", offset, ram.size());
+                }
+                passed &= ok;
+            }
         }
 
         if (options.screenshot) {

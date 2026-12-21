@@ -147,3 +147,46 @@ TEST_CASE("FBNeo cheats") {
     CHECK(fbneo::archiveEntryName("FBNeo-cheats-master/cheats/sf2.ini") == "sf2");
     CHECK(fbneo::archiveEntryName("FBNeo-cheats-master/README.ini").empty());
 }
+
+TEST_CASE("Cheats split for cores with fixed buffers") {
+    using lemuroid::cheats::codesForCore;
+    // Cores without a limit get the codes as they are; empty ones are left out.
+    CHECK(codesForCore("MGBA", {"A B+C D", "", "  "}) == std::vector<std::string>{"A B+C D"});
+
+    // snes9x: 255 bytes, split between lines only.
+    std::vector<std::string> lines;
+    std::string code;
+    for (int i = 0; i < 40; i++) {
+        auto line = "7E" + std::to_string(1000 + i) + ":01";
+        lines.push_back(line);
+        code += (i ? "+" : "") + line;
+    }
+    auto pieces = codesForCore("SNES9X", {code});
+    REQUIRE(pieces.size() > 1);
+    std::string rejoined;
+    for (const auto& piece : pieces) {
+        CHECK(piece.size() <= 255);
+        rejoined += (rejoined.empty() ? "" : "+") + piece;
+    }
+    CHECK(rejoined == code);
+    CHECK(codesForCore("SNES9X", {"7E0000:01"}) == std::vector<std::string>{"7E0000:01"});
+    // A line too long for the core on its own is left out, the rest kept.
+    CHECK(codesForCore("PICODRIVE", {std::string(300, 'A') + "+FF0000:0001"}) ==
+          std::vector<std::string>{"FF0000:0001"});
+
+    // Mupen64Plus: at most 254 numbers, never cut after a conditional line.
+    std::string n64;
+    for (int i = 0; i < 126; i++) n64 += "8100000" + std::to_string(i % 10) + " 0001+";
+    n64 += "D0000000 0001+81000000 0002+D0000001 0003+81000001 0004";
+    auto n64Pieces = codesForCore("MUPEN64_PLUS_NEXT", {n64});
+    REQUIRE(n64Pieces.size() == 2);
+    // 252 numbers, then the conditional that would be cut from its line moves with it.
+    CHECK(n64Pieces[0].find('D') == std::string::npos);
+    CHECK(n64Pieces[1] == "D0000000 0001+81000000 0002+D0000001 0003+81000001 0004");
+
+    // A chain too long for the core goes with the line it works on.
+    std::string chain;
+    for (int i = 0; i < 130; i++) chain += "D0000000 0001+";
+    CHECK(codesForCore("MUPEN64_PLUS_NEXT", {chain + "81000000 0002+81000004 0003"}) ==
+          std::vector<std::string>{"81000004 0003"});
+}

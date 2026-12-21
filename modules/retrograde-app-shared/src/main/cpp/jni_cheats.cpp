@@ -246,6 +246,12 @@ JNIEXPORT jobjectArray JNICALL CHEATS(nativeSetPinned)(JNIEnv* env, jclass, jobj
     });
 }
 
+JNIEXPORT jobjectArray JNICALL CHEATS(nativeCodesForCore)(JNIEnv* env, jclass, jstring coreId, jobjectArray codes) {
+    return jni::guarded(env, static_cast<jobjectArray>(nullptr), [&]() -> jobjectArray {
+        return jni::stringsToJava(env, cheats::codesForCore(jni::fromJava(env, coreId), jni::stringsFromJava(env, codes)));
+    });
+}
+
 JNIEXPORT jboolean JNICALL CHEATS(nativeCoreAppliesCheats)(JNIEnv* env, jclass, jstring coreId) {
     return cheats::coreAppliesCheats(jni::fromJava(env, coreId)) ? JNI_TRUE : JNI_FALSE;
 }

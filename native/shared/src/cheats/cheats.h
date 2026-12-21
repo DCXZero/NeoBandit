@@ -110,6 +110,15 @@ std::vector<Cheat> setPinned(const std::vector<Cheat>& current, const std::vecto
 bool coreAppliesCheats(const std::string& coreId);
 
 /**
+ * The cheats that are on ([codes]), as the core [coreId] can take them, one string per
+ * retro_cheat_set call. Some cores copy a cheat into a fixed buffer (snes9x and PicoDrive overflow
+ * it, Genesis Plus GX, PCE Fast and FCEUmm cut it off; Mupen64Plus takes at most 256 numbers), so
+ * longer cheats are split between their lines ('+'), never inside one. A line too long for the
+ * core on its own is left out. Other cores get the codes as they are.
+ */
+std::vector<std::string> codesForCore(const std::string& coreId, const std::vector<std::string>& codes);
+
+/**
  * The libretro database's cheat file names (cht/<system>/<name>.cht), from the index shipped with
  * the app: "#<system>" lines, each followed by its files' names.
  */

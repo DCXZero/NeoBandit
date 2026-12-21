@@ -763,6 +763,113 @@ bool coreAppliesCheats(const std::string& coreId) {
     return std::any_of(std::begin(cores), std::end(cores), [&](const char* core) { return coreId == core; });
 }
 
+namespace {
+
+// The most a core's retro_cheat_set takes: bytes (a fixed buffer, with its terminating zero) or
+// numbers (runs of hex digits, Mupen64Plus).
+struct CheatLimit {
+    size_t bytes = 0;
+    size_t numbers = 0;
+};
+
+CheatLimit cheatLimit(const std::string& coreId) {
+    if (coreId == "SNES9X" || coreId == "PICODRIVE" || coreId == "GENESIS_PLUS_GX" ||
+        coreId == "MEDNAFEN_PCE_FAST") {
+        return {.bytes = 255};
+    }
+    if (coreId == "FCEUMM") return {.bytes = 1023};
+    if (coreId == "MUPEN64_PLUS_NEXT") return {.numbers = 254};
+    return {};
+}
+
+size_t hexNumbers(const std::string& line) {
+    size_t count = 0;
+    bool inNumber = false;
+    for (char c : line) {
+        bool hex = isHexDigit(c);
+        if (hex && !inNumber) count++;
+        inNumber = hex;
+    }
+    return count;
+}
+
+// N64 GameShark: a conditional (D0-D3) or repeat (50) line works on the line after it.
+bool needsNextLine(const std::string& line) {
+    auto text = trim(line);
+    if (text.empty()) return false;
+    char first = ascii::upper(text[0]);
+    return first == 'D' || (text.size() > 1 && first == '5' && text[1] == '0');
+}
+
+void splitForLimit(const std::string& code, const CheatLimit& limit, std::vector<std::string>& out) {
+    std::vector<std::string> lines;
+    for (auto& line : split(code, '+')) {
+        auto text = trim(line);
+        if (!text.empty()) lines.push_back(text);
+    }
+    std::vector<std::string> piece;
+    size_t size = 0;
+    auto flush = [&](size_t count) {
+        if (count == 0) return;
+        std::string joined;
+        for (size_t i = 0; i < count; i++) {
+            if (i > 0) joined += CODE_SEPARATOR;
+            joined += piece[i];
+        }
+        out.push_back(joined);
+        piece.erase(piece.begin(), piece.begin() + static_cast<std::ptrdiff_t>(count));
+        size = 0;
+        for (size_t i = 0; i < piece.size(); i++) {
+            size += limit.bytes > 0 ? piece[i].size() + (i > 0 ? 1 : 0) : hexNumbers(piece[i]);
+        }
+    };
+    bool skipping = false; // leaving out the rest of a conditional chain, up to the line it works on
+    for (const auto& line : lines) {
+        if (skipping) {
+            skipping = needsNextLine(line);
+            continue;
+        }
+        size_t lineSize = limit.bytes > 0 ? line.size() : hexNumbers(line);
+        size_t max = limit.bytes > 0 ? limit.bytes : limit.numbers;
+        if (lineSize > max) continue; // the core can't take it at all
+        size_t added = limit.bytes > 0 && !piece.empty() ? lineSize + 1 : lineSize;
+        if (size + added > max) {
+            // Cut after the last line that doesn't need the one after it.
+            size_t cut = piece.size();
+            while (cut > 0 && needsNextLine(piece[cut - 1])) cut--;
+            flush(cut);
+            added = limit.bytes > 0 && !piece.empty() ? lineSize + 1 : lineSize;
+            if (size + added > max) {
+                // A conditional chain too long for the core: leave it out with the line it works
+                // on (without its condition, that line would always apply).
+                piece.clear();
+                size = 0;
+                skipping = needsNextLine(line);
+                continue;
+            }
+        }
+        piece.push_back(line);
+        size += added;
+    }
+    flush(piece.size());
+}
+
+} // namespace
+
+std::vector<std::string> codesForCore(const std::string& coreId, const std::vector<std::string>& codes) {
+    auto limit = cheatLimit(coreId);
+    std::vector<std::string> out;
+    for (const auto& code : codes) {
+        if (trim(code).empty()) continue;
+        if (limit.bytes == 0 && limit.numbers == 0) {
+            out.push_back(code);
+        } else {
+            splitForLimit(code, limit, out);
+        }
+    }
+    return out;
+}
+
 namespace fbneo {
 
 namespace {

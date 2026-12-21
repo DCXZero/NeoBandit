@@ -34,6 +34,7 @@ import com.swordfish.lemuroid.lib.game.GameLoader
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.SystemCoreConfig
 import com.swordfish.lemuroid.lib.library.db.entity.Game
+import com.swordfish.lemuroid.lib.nativelib.NativeCheats
 import com.swordfish.lemuroid.lib.saves.SavesManager
 import com.swordfish.lemuroid.lib.saves.StatesManager
 import com.swordfish.lemuroid.lib.saves.StatesPreviewManager
@@ -62,7 +63,7 @@ class BaseGameScreenViewModel(
     inputDeviceManager: InputDeviceManager,
     controllerConfigsManager: ControllerConfigsManager,
     private val system: GameSystem,
-    systemCoreConfig: SystemCoreConfig,
+    private val systemCoreConfig: SystemCoreConfig,
     sharedPreferences: SharedPreferences,
     savesManager: SavesManager,
     statesManager: StatesManager,
@@ -260,8 +261,9 @@ class BaseGameScreenViewModel(
         if (onlyIfAnyEnabled && !CheatSession.anyEnabled()) return
         // Only the cheats that are on (some cores apply every cheat they get). An empty list still
         // resets the core, so cheats turned off or deleted from the menu stop.
-        val cheats = CheatSession.snapshot().filter { (_, on) -> on }.map { (cheat, _) -> cheat.code }
+        val enabled = CheatSession.snapshot().filter { (_, on) -> on }.map { (cheat, _) -> cheat.code }
         viewModelScope.launch(Dispatchers.Default) {
+            val cheats = NativeCheats.codesForCore(systemCoreConfig.coreID.name, enabled)
             runCatching { retroGameView.retroGameViewFlow().setCheats(cheats) }
                 .onFailure { Timber.e(it, "Could not apply cheats") }
         }

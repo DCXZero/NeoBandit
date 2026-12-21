@@ -179,6 +179,15 @@ bool LibretroDroid::unserializeSRAM(int8_t* data, size_t size) {
     return true;
 }
 
+std::vector<uint8_t> LibretroDroid::readMemory(unsigned id) {
+    std::lock_guard<std::mutex> lock(coreLock);
+    if (!core) return {};
+    auto* data = static_cast<const uint8_t*>(core->retro_get_memory_data(id));
+    size_t size = core->retro_get_memory_size(id);
+    if (data == nullptr) return {};
+    return {data, data + size};
+}
+
 std::pair<int8_t*, size_t> LibretroDroid::serializeSRAM() {
     std::lock_guard<std::mutex> lock(coreLock);
 

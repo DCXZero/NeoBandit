@@ -77,6 +77,8 @@ public:
     bool unserializeState(int8_t *data, size_t size);
 
     std::pair<int8_t *, size_t> serializeSRAM();
+    // A copy of one of the core's memories (RETRO_MEMORY_*); empty when the core has none.
+    std::vector<uint8_t> readMemory(unsigned id);
     bool unserializeSRAM(int8_t *data, size_t size);
     void keepGameBytes(std::unique_ptr<int8_t[]> bytes) { gameBytes = std::move(bytes); }
 

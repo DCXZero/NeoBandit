@@ -23,7 +23,8 @@ cmake -S "$HERE/.." -B "$BUILD" "${CMAKE_ARGS[@]}" > /dev/null
 ninja -C "$BUILD" > /dev/null
 RUNNER="$BUILD/lemuroid-headless"
 
-for core in fceumm gambatte mgba 2048; do
+for core in fceumm gambatte mgba 2048 snes9x genesis_plus_gx picodrive mednafen_pce_fast mednafen_wswan \
+    pcsx_rearmed; do
     if [[ ! -f "$WORK/cores/${core}_libretro.so" ]]; then
         curl -sfL -o "$WORK/cores/$core.zip" \
             "https://buildbot.libretro.com/nightly/linux/x86_64/latest/${core}_libretro.so.zip"
@@ -32,6 +33,9 @@ for core in fceumm gambatte mgba 2048; do
 done
 python3 "$HERE/testroms/make_nes.py" "$WORK/roms/test.nes"
 python3 "$HERE/testroms/make_gb.py" "$WORK/roms/test.gb"
+for rom in snes:sfc md:md pce:pce ws:ws psx:exe; do
+    python3 "$HERE/testroms/make_${rom%%:*}.py" "$WORK/roms/test.${rom##*:}"
+done
 
 failures=0
 check() {
@@ -56,6 +60,24 @@ check "cheat gambatte (GameShark)" --core "$WORK/cores/gambatte_libretro.so" --g
     --frames 120 --cheat 014200A0 --expect-sram 0=42
 check "cheat mgba (GameShark)" --core "$WORK/cores/mgba_libretro.so" --game "$WORK/roms/test.gb" \
     --frames 120 --cheat 014200A0 --expect-sram 0=42
+# The other cores' cheats write system RAM (the test ROMs only loop), checked after 60 frames.
+check "cheat snes9x (raw)" --core "$WORK/cores/snes9x_libretro.so" --game "$WORK/roms/test.sfc" \
+    --frames 60 --cheat 7E0010:42 --expect-ram 10=42
+# snes9x copies a cheat into a 256-byte buffer: longer ones are sent in pieces (cheats::codesForCore).
+LONG_SNES=$(for i in $(seq 0 19); do printf '7E%04X:42+' $((0x100 + i)); done)
+check "cheat snes9x (split long cheat)" --core "$WORK/cores/snes9x_libretro.so" --game "$WORK/roms/test.sfc" \
+    --frames 60 --cheat "${LONG_SNES%+}" --cheat "${LONG_SNES//7E01/7E02}7E0010:42" \
+    --expect-ram 100=42 --expect-ram 213=42 --expect-ram 10=42
+check "cheat genesis_plus_gx (raw)" --core "$WORK/cores/genesis_plus_gx_libretro.so" --game "$WORK/roms/test.md" \
+    --frames 60 --cheat FF0010:4242 --expect-ram 10=42 --expect-ram 11=42
+check "cheat picodrive (raw)" --core "$WORK/cores/picodrive_libretro.so" --game "$WORK/roms/test.md" \
+    --frames 60 --cheat FF0010:4242 --expect-ram 10=42 --expect-ram 11=42
+check "cheat mednafen_pce_fast (raw)" --core "$WORK/cores/mednafen_pce_fast_libretro.so" \
+    --game "$WORK/roms/test.pce" --frames 60 --cheat 1F0010:42 --expect-ram 10=42
+check "cheat mednafen_wswan (raw)" --core "$WORK/cores/mednafen_wswan_libretro.so" --game "$WORK/roms/test.ws" \
+    --frames 60 --cheat 00010:42 --expect-ram 10=42
+check "cheat pcsx_rearmed (GameShark)" --core "$WORK/cores/pcsx_rearmed_libretro.so" --game "$WORK/roms/test.exe" \
+    --frames 60 --cheat "80010010 4242" --expect-ram 10010=42
 # 2048 runs without a game. No state check: it seeds its random tiles from the clock.
 check "2048 (no game)" --core "$WORK/cores/2048_libretro.so" --frames 200 --press 30:start:5 --press 90:right:5 \
     --expect-picture --expect-input

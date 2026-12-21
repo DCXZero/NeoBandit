@@ -98,6 +98,15 @@ object NativeCheats {
         pinned: Boolean,
     ): List<Entry> = fromFlat(nativeSetPinned(toFlat(current), toFlat(which.toList()), pinned))
 
+    /**
+     * The cheats that are on, as [coreId] can take them: cheats too long for a core's buffer are
+     * split between their lines.
+     */
+    fun codesForCore(
+        coreId: String,
+        codes: List<String>,
+    ): List<String> = nativeCodesForCore(coreId, codes.toTypedArray())?.toList() ?: codes
+
     /** Whether the core really applies cheats. */
     fun coreAppliesCheats(coreId: String): Boolean = nativeCoreAppliesCheats(coreId)
 
@@ -205,6 +214,11 @@ object NativeCheats {
         which: Array<String>,
         pinned: Boolean,
     ): Array<String>
+
+    @JvmStatic private external fun nativeCodesForCore(
+        coreId: String,
+        codes: Array<String>,
+    ): Array<String>?
 
     @JvmStatic private external fun nativeCoreAppliesCheats(coreId: String): Boolean
 
