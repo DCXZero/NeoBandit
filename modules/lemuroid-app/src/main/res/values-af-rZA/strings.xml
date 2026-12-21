@@ -367,7 +367,7 @@
     <string name="about_credits_icons">Stelselikone: RetroArch se Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Kullerkodes</string>
     <string name="video_filter_warning">Matige impak op werkverrigting\nVideofilters kan speletjies stadiger maak op swakker toestelle.</string>
-    <string name="core_settings_needs_restart">Werk nadat jy die speletjie herbegin</string>
+    <string name="core_settings_needs_restart">Speletjie moet herbegin word</string>
     <string name="cheats_warning">Kodes kan jou stoorlêers beskadig.\nMaak \'n stoorstaat voordat jy een aanskakel.\nDit word aanbeveel om net een op \'n slag aan te skakel.\nSommige kodes kan aktief bly tot jy die speletjie herbegin.</string>
     <string name="cheats_loading">Soek na kullerkodes…</string>
     <string name="cheats_none">Geen kullerkodes vir hierdie speletjie gevind nie. Jy kan jou eie byvoeg.</string>

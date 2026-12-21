@@ -385,7 +385,7 @@
     <string name="about_credits_icons">Ikony systémů: Retrosystem (libretro), CC BY 4.0 z RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Cheaty</string>
     <string name="video_filter_warning">Mírný dopad na výkon\nVideo filtry mohou na slabších zařízeních zpomalit hry.</string>
-    <string name="core_settings_needs_restart">Projeví se po restartu hry</string>
+    <string name="core_settings_needs_restart">Vyžaduje restart hry</string>
     <string name="cheats_warning">Cheaty mohou poškodit uložené hry.\nNež nějaký zapneš, vytvoř uložený stav.\nDoporučujeme zapínat vždy jen jeden.\nNěkteré cheaty mohou zůstat aktivní, dokud hru nerestartuješ.</string>
     <string name="cheats_loading">Hledám cheaty…</string>
     <string name="cheats_none">Pro tuto hru nebyly nalezeny žádné cheaty. Můžeš přidat vlastní.</string>

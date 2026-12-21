@@ -367,7 +367,7 @@
     <string name="about_credits_icons">Rendszerikonok: a RetroArch Retrosystem (libretro), CC BY 4.0 témája · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Csalások</string>
     <string name="video_filter_warning">Mérsékelt hatás a teljesítményre\nA videószűrők lelassíthatják a játékokat gyengébb eszközökön.</string>
-    <string name="core_settings_needs_restart">A játék újraindítása után érvényes</string>
+    <string name="core_settings_needs_restart">A játék újraindítása szükséges</string>
     <string name="cheats_warning">A csalások tönkretehetik a mentéseidet.\nKészíts állapotmentést, mielőtt bekapcsolsz egyet.\nAjánlott egyszerre csak egyet bekapcsolni.\nEgyes csalások a játék újraindításáig aktívak maradhatnak.</string>
     <string name="cheats_loading">Csalások keresése…</string>
     <string name="cheats_none">Ehhez a játékhoz nem található csalás. Hozzáadhatod a sajátjaidat.</string>

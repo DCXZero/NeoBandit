@@ -367,7 +367,7 @@
     <string name="about_credits_icons">Icones dels sistemes: Retrosystem (libretro), CC BY 4.0 de RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Trucs</string>
     <string name="video_filter_warning">Impacte moderat en el rendiment\nEls filtres de vídeo poden alentir els jocs en dispositius menys potents.</string>
-    <string name="core_settings_needs_restart">S\'aplica en reiniciar el joc</string>
+    <string name="core_settings_needs_restart">Cal reiniciar el joc</string>
     <string name="cheats_warning">Els trucs poden corrompre les partides.\nFes un estat desat abans d\'activar-ne un.\nEs recomana activar-ne només un cada vegada.\nAlguns trucs poden seguir actius fins que reinicies el joc.</string>
     <string name="cheats_loading">Cercant trucs…</string>
     <string name="cheats_none">No s\'han trobat trucs per a aquest joc. Pots afegir-ne de teus.</string>

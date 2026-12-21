@@ -386,7 +386,7 @@
     <string name="about_credits_icons">Значки систем: Retrosystem (libretro), CC BY 4.0 из RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Читы</string>
     <string name="video_filter_warning">Умеренное влияние на производительность\nВидеофильтры могут замедлять игры на слабых устройствах.</string>
-    <string name="core_settings_needs_restart">Применится после перезапуска игры</string>
+    <string name="core_settings_needs_restart">Требуется перезапуск игры</string>
     <string name="cheats_warning">Читы могут повредить сохранения.\nСделайте сохранение состояния перед включением.\nРекомендуется включать только один за раз.\nНекоторые читы могут действовать до перезапуска игры.</string>
     <string name="cheats_loading">Поиск читов…</string>
     <string name="cheats_none">Для этой игры читы не найдены. Вы можете добавить свои.</string>

@@ -386,7 +386,7 @@
     <string name="about_credits_icons">Iconos de sistemas: Retrosystem (libretro), CC BY 4.0 de RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Trucos</string>
     <string name="video_filter_warning">Impacto moderado en el rendimiento\nLos filtros de vídeo pueden hacer los juegos más lentos en dispositivos menos potentes.</string>
-    <string name="core_settings_needs_restart">Se aplica al reiniciar el juego</string>
+    <string name="core_settings_needs_restart">Requiere reiniciar el juego</string>
     <string name="cheats_warning">Los trucos pueden dañar tus partidas.\nHaz un estado guardado antes de activar uno.\nSe recomienda activar solo uno a la vez.\nAlgunos trucos pueden seguir activos hasta que reinicies el juego.</string>
     <string name="cheats_loading">Buscando trucos…</string>
     <string name="cheats_none">No se encontraron trucos para este juego. Puedes añadir los tuyos.</string>

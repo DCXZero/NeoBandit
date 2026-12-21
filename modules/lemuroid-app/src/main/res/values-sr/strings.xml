@@ -386,7 +386,7 @@
     <string name="about_credits_icons">Иконе система: Retrosystem (libretro), CC BY 4.0 из RetroArch-а · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Варалице</string>
     <string name="video_filter_warning">Умерен утицај на перформансе\nВидео филтери могу успорити игре на слабијим уређајима.</string>
-    <string name="core_settings_needs_restart">Примењује се након поновног покретања игре</string>
+    <string name="core_settings_needs_restart">Потребно је поново покренути игру</string>
     <string name="cheats_warning">Читови могу оштетити сачуване игре.\nНаправи сачувано стање пре него што укључиш неки.\nПрепоручује се да укључујеш само један по један.\nНеки читови могу остати активни док поново не покренеш игру.</string>
     <string name="cheats_loading">Тражење варалица…</string>
     <string name="cheats_none">Нису пронађене варалице за ову игру. Можете додати своје.</string>

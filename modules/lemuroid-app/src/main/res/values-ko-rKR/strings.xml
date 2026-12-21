@@ -386,7 +386,7 @@
     <string name="about_credits_icons">시스템 아이콘: RetroArch의 Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">치트</string>
     <string name="video_filter_warning">성능에 보통 수준의 영향\n비디오 필터는 성능이 낮은 기기에서 게임을 느리게 할 수 있습니다.</string>
-    <string name="core_settings_needs_restart">게임을 다시 시작하면 적용됩니다</string>
+    <string name="core_settings_needs_restart">게임을 다시 시작해야 합니다</string>
     <string name="cheats_warning">치트로 저장 데이터가 손상될 수 있습니다.\n켜기 전에 상태 저장을 만드세요.\n한 번에 하나만 켜는 것을 권장합니다.\n일부 치트는 게임을 다시 시작할 때까지 켜져 있을 수 있습니다.</string>
     <string name="cheats_loading">치트 찾는 중…</string>
     <string name="cheats_none">이 게임의 치트를 찾지 못했습니다. 직접 추가할 수 있습니다.</string>

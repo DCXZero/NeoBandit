@@ -82,8 +82,7 @@ private val TV_SETTINGS_MAX_WIDTH = 880.dp
 
 /**
  * Lemuroid-S: when set (the in-game menu), every settings row has at least this height, whether it
- * shows a subtitle or not (a row with a note under its title, like "applies after restarting the
- * game", grows to fit it), and the slider becomes a single row.
+ * shows a subtitle or not (a row with a note under its title, like "needs a game restart", grows to fit it), and the slider becomes a single row.
  */
 val LocalCompactSettingsRowHeight = compositionLocalOf<Dp?> { null }
 
