@@ -384,7 +384,8 @@
     <string name="about_credits_icons">Biểu tượng hệ máy: Retrosystem (libretro), CC BY 4.0 của RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Mã gian lận</string>
     <string name="video_filter_warning">Ảnh hưởng hiệu năng ở mức vừa\nBộ lọc video có thể làm trò chơi chậm hơn trên thiết bị yếu.</string>
-    <string name="cheats_warning">Mã gian lận có thể làm hỏng dữ liệu lưu\nHãy tạo bản lưu trạng thái trước khi bật mã, và bật từng mã một. Một số thay đổi do mã tạo ra còn lại cho đến khi bạn khởi động lại trò chơi.</string>
+    <string name="core_settings_needs_restart">Áp dụng sau khi khởi động lại trò chơi</string>
+    <string name="cheats_warning">Mã gian lận có thể làm hỏng dữ liệu lưu.\nHãy tạo bản lưu trạng thái trước khi bật mã.\nNên bật từng mã một.\nMột số mã có thể vẫn hoạt động cho đến khi bạn khởi động lại trò chơi.</string>
     <string name="cheats_loading">Đang tìm mã gian lận…</string>
     <string name="cheats_none">Không tìm thấy mã gian lận cho trò chơi này. Bạn có thể tự thêm.</string>
     <string name="cheats_none_short">Không có mã gian lận</string>

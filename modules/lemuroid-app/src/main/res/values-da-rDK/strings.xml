@@ -386,7 +386,8 @@
     <string name="about_credits_icons">Systemikoner: RetroArchs Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Snydekoder</string>
     <string name="video_filter_warning">Moderat påvirkning af ydeevnen\nVideofiltre kan gøre spil langsommere på svagere enheder.</string>
-    <string name="cheats_warning">Snydekoder kan ødelægge dine gemte spil\nLav en gemt tilstand, før du slår en snydekode til, og slå én til ad gangen. Nogle ændringer fra en snydekode bliver ved, til du genstarter spillet.</string>
+    <string name="core_settings_needs_restart">Gælder efter genstart af spillet</string>
+    <string name="cheats_warning">Snydekoder kan ødelægge dine gemte spil.\nLav en gemt tilstand, før du slår en snydekode til.\nDet anbefales at slå én til ad gangen.\nNogle snydekoder kan forblive aktive, til du genstarter spillet.</string>
     <string name="cheats_loading">Leder efter snydekoder…</string>
     <string name="cheats_none">Der blev ikke fundet snydekoder til dette spil. Du kan tilføje dine egne.</string>
     <string name="cheats_none_short">Ingen snydekoder</string>

@@ -861,6 +861,7 @@ const std::vector<GameSystem>& allSystems() {
                                 {"4:3", "value_mupen64plus_aspect_original"},
                                 {"16:9 adjusted", "value_mupen64plus_aspect_wide"},
                             },
+                            .needsRestart = true,
                         },
                         {
                             .key = "mupen64plus-BilinearMode",
@@ -869,6 +870,7 @@ const std::vector<GameSystem>& allSystems() {
                                 {"standard", "value_mupen64plus_bilinearmode_standard"},
                                 {"3point", "value_mupen64plus_bilinearmode_3point"},
                             },
+                            .needsRestart = true,
                         },
                         {
                             .key = "mupen64plus-43screensize",
@@ -880,6 +882,7 @@ const std::vector<GameSystem>& allSystems() {
                             },
                             .description = "setting_description_internal_resolution_reopen",
                             .raisesResolution = true,
+                            .needsRestart = true,
                         },
                         {
                             .key = "mupen64plus-MultiSampling",
@@ -890,6 +893,7 @@ const std::vector<GameSystem>& allSystems() {
                                 {"4", "value_scale_4x"},
                             },
                             .description = "setting_description_demanding_reopen",
+                            .needsRestart = true,
                         },
                         {
                             .key = "mupen64plus-pak1",
@@ -1094,11 +1098,13 @@ const std::vector<GameSystem>& allSystems() {
                             .key = "fbneo-dipswitch-{game}-BIOS",
                             .title = "setting_fbneo_neogeo_bios",
                             .section = 1,
+                            .needsRestart = true,
                         },
                         {
                             .key = "fbneo-dipswitch-{game}-Unibios_mode",
                             .title = "setting_fbneo_unibios_mode",
                             .section = 1,
+                            .needsRestart = true,
                         },
                         {
                             .key = "fbneo-lowpass-filter",
@@ -1227,6 +1233,7 @@ const std::vector<GameSystem>& allSystems() {
                                 {"1", "value_ds_color_1"},
                             },
                             .section = 1,
+                            .needsRestart = true,
                         },
                     },
                     .exposedAdvancedSettings = {
@@ -1351,6 +1358,7 @@ const std::vector<GameSystem>& allSystems() {
                                 {"english", "value_language_english"},
                                 {"japanese", "value_language_japanese"},
                             },
+                            .needsRestart = true,
                         },
                     },
                 },
@@ -1379,6 +1387,7 @@ const std::vector<GameSystem>& allSystems() {
                                 {"english", "value_language_english"},
                                 {"japanese", "value_language_japanese"},
                             },
+                            .needsRestart = true,
                         },
                     },
                 },
@@ -1577,6 +1586,7 @@ const std::vector<GameSystem>& allSystems() {
                         {
                             .key = "reicast_widescreen_cheats",
                             .title = "setting_reicast_widescreen_cheats",
+                            .needsRestart = true,
                         },
                         {
                             .key = "reicast_internal_resolution",

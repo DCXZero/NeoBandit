@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -124,21 +125,21 @@ private fun CoreOptionRow(
         val booleanState = booleanPreferenceState(key, default == "enabled")
         LemuroidSettingsSwitch(
             state = booleanState,
-            title = { Text(text = option.getDisplayName(context)) },
+            title = { OptionTitle(option) },
             onLongClick = { confirmReset = true },
         )
     } else if (description == null && onOff) {
         val indexState = indexPreferenceState(key, default, values)
         LemuroidSettingsSwitch(
             state = remember(indexState, onIndex) { OnOffState(indexState, onIndex) },
-            title = { Text(text = option.getDisplayName(context)) },
+            title = { OptionTitle(option) },
             onLongClick = { confirmReset = true },
         )
     } else {
         val indexState = indexPreferenceState(key, default, values)
         val shownIndex = indexState.value
         LemuroidSettingsList(
-            title = { Text(text = option.getDisplayName(context)) },
+            title = { OptionTitle(option) },
             items = option.getEntries(context),
             state = indexState,
             subtitle = description?.let { { WarningBox(text = it) } },
@@ -175,6 +176,22 @@ private fun CoreOptionRow(
                 reset()
             },
         )
+    }
+}
+
+/** The setting's name, with a note under it when a change shows only after a restart. */
+@Composable
+private fun OptionTitle(option: LemuroidCoreOption) {
+    val context = LocalContext.current
+    Column {
+        Text(text = option.getDisplayName(context))
+        if (option.needsRestart()) {
+            Text(
+                text = stringResource(R.string.core_settings_needs_restart),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 

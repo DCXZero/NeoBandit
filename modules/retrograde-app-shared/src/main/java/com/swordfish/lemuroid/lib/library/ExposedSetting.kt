@@ -32,6 +32,8 @@ data class ExposedSetting(
      * offered although the core doesn't list them.
      */
     val appValues: Set<String> = emptySet(),
+    /** Lemuroid-S: the core reads it only when a game starts: a change shows after a restart. */
+    val needsRestart: Boolean = false,
 ) : Serializable {
     data class Value(
         val key: String,

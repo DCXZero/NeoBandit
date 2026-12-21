@@ -102,7 +102,14 @@ object CoreOptionsPreferenceHelper {
         preference.entryValues = it.getEntriesValues().toTypedArray()
         preference.setDefaultValue(it.getCurrentValue())
         preference.setValueIndex(it.getCurrentIndex())
-        preference.summaryProvider = ListPreference.SimpleSummaryProvider.getInstance()
+        if (it.needsRestart()) {
+            // Lemuroid-S: the choice, then a note that it applies after a restart.
+            val note = context.getString(R.string.core_settings_needs_restart)
+            preference.summaryProvider =
+                Preference.SummaryProvider<ListPreference> { list -> "${list.entry ?: ""}\n$note" }
+        } else {
+            preference.summaryProvider = ListPreference.SimpleSummaryProvider.getInstance()
+        }
         preference.isIconSpaceReserved = false
         return preference
     }
@@ -117,6 +124,7 @@ object CoreOptionsPreferenceHelper {
         preference.title = it.getDisplayName(context)
         preference.setDefaultValue(it.getCurrentValue() == "enabled")
         preference.isChecked = it.getCurrentValue() == "enabled"
+        if (it.needsRestart()) preference.summary = context.getString(R.string.core_settings_needs_restart)
         preference.isIconSpaceReserved = false
         return preference
     }

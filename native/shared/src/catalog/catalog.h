@@ -53,6 +53,8 @@ struct ExposedSetting {
     bool raisesResolution = false;
     /** Values the app turns into core values itself (the screens layout's "auto"). */
     std::vector<std::string> appValues = {};
+    /** The core reads it only when a game starts: a change shows after a restart. */
+    bool needsRestart = false;
 };
 
 /** When a setting has a value, other core options are set too. */

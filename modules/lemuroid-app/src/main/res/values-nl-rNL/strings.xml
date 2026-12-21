@@ -386,7 +386,8 @@
     <string name="about_credits_icons">Systeempictogrammen: Retrosystem (libretro), CC BY 4.0 van RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Cheats</string>
     <string name="video_filter_warning">Matige invloed op prestaties\nVideofilters kunnen games trager maken op minder krachtige apparaten.</string>
-    <string name="cheats_warning">Cheats kunnen je opslagbestanden beschadigen\nMaak een savestate voordat je een cheat aanzet, en zet er één tegelijk aan. Sommige wijzigingen van een cheat blijven tot je het spel herstart.</string>
+    <string name="core_settings_needs_restart">Geldt na het herstarten van het spel</string>
+    <string name="cheats_warning">Cheats kunnen je opslagbestanden beschadigen.\nMaak een savestate voordat je een cheat aanzet.\nZet er bij voorkeur één tegelijk aan.\nSommige cheats kunnen actief blijven tot je het spel herstart.</string>
     <string name="cheats_loading">Cheats zoeken…</string>
     <string name="cheats_none">Geen cheats gevonden voor dit spel. Je kunt je eigen cheats toevoegen.</string>
     <string name="cheats_none_short">Geen cheats</string>

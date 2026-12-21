@@ -41,6 +41,7 @@ void writeSetting(json::Writer& w, const ExposedSetting& setting) {
     if (setting.offeredValues) w.strings(*setting.offeredValues); else w.null();
     w.key("raisesResolution").boolean(setting.raisesResolution);
     w.key("appValues").strings(setting.appValues);
+    w.key("needsRestart").boolean(setting.needsRestart);
     w.endObject();
 }
 

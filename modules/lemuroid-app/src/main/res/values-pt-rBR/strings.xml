@@ -386,7 +386,8 @@
     <string name="about_credits_icons">Ícones dos sistemas: Retrosystem (libretro), CC BY 4.0 do RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Trapaças</string>
     <string name="video_filter_warning">Impacto moderado no desempenho\nFiltros de vídeo podem deixar os jogos mais lentos em aparelhos mais fracos.</string>
-    <string name="cheats_warning">Cheats podem corromper seus saves\nFaça um save state antes de ligar um cheat e ligue um de cada vez. Algumas mudanças de um cheat continuam até você reiniciar o jogo.</string>
+    <string name="core_settings_needs_restart">Vale após reiniciar o jogo</string>
+    <string name="cheats_warning">Cheats podem corromper seus saves.\nFaça um save state antes de ligar um cheat.\nRecomendado ligar um de cada vez.\nAlguns cheats podem continuar ativos até você reiniciar o jogo.</string>
     <string name="cheats_loading">Procurando trapaças…</string>
     <string name="cheats_none">Nenhuma trapaça encontrada para este jogo. Você pode adicionar as suas.</string>
     <string name="cheats_none_short">Sem trapaças</string>

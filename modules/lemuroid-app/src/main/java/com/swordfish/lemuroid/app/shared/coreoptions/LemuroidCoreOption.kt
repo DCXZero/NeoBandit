@@ -43,6 +43,9 @@ data class LemuroidCoreOption(
     /** Lemuroid-S: an internal resolution, whose first value is the native one. */
     fun raisesResolution(): Boolean = exposedSetting.raisesResolution
 
+    /** Lemuroid-S: a change shows after the game is restarted. */
+    fun needsRestart(): Boolean = exposedSetting.needsRestart
+
     /** Lemuroid-S: groups settings in the menus. */
     fun getSection(): Int = exposedSetting.section
 

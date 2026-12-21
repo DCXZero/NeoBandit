@@ -117,6 +117,7 @@ internal object NativeCatalog {
         val offeredValues: List<String>?,
         val raisesResolution: Boolean,
         val appValues: List<String>,
+        val needsRestart: Boolean,
     )
 
     @Serializable
@@ -267,6 +268,7 @@ internal object NativeCatalog {
             offeredValues = offeredValues?.let { ArrayList(it) },
             raisesResolution = raisesResolution,
             appValues = appValues.toSet(),
+            needsRestart = needsRestart,
         )
 
     private external fun nativeCatalogJson(): String
