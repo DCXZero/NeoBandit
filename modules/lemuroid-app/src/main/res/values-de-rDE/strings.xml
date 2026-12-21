@@ -49,7 +49,7 @@
     <string name="settings_title_enable_rumble">Rumble</string>
     <string name="settings_description_enable_rumble">Rumble in unterstützten Spielen und Controllern aktivieren</string>
     <string name="reset_settings_warning_message_title">Bist du sicher?</string>
-    <string name="reset_settings_warning_message_description">Dadurch wird Lemuroid-S auf die Standardeinstellungen zurückgesetzt. Deine Spielstände und Zustände bleiben erhalten.</string>
+    <string name="reset_settings_warning_message_description">Dadurch wird Lemuroid-S auf die Standardeinstellungen zurückgesetzt. Deine Spielstände und Zustände bleiben erhalten. Favoriten, Spielverlauf, eigene Namen und eigene Cover werden gelöscht.</string>
     <string name="settings_title_save_sync">Cloud Speicherung</string>
     <string name="settings_description_save_sync">Sichern und synchronisieren Sie Ihre Speicherstände in der Cloud</string>
     <string name="settings_save_sync_refresh">Manuelle Synchronisation</string>

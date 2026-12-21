@@ -49,7 +49,7 @@
     <string name="settings_title_enable_rumble">Kelaa</string>
     <string name="settings_description_enable_rumble">Ota rumble käyttöön tuetuissa peleissä ja ohjaimissa</string>
     <string name="reset_settings_warning_message_title">Oletko varma?</string>
-    <string name="reset_settings_warning_message_description">Tämä palauttaa Lemuroid-S:n oletusasetukset. Tallennuksesi ja tilasi säilyvät.</string>
+    <string name="reset_settings_warning_message_description">Tämä palauttaa Lemuroid-S:n oletusasetukset. Tallennuksesi ja tilasi säilyvät. Suosikit, pelihistoria, omat nimet ja omat kansikuvat poistetaan.</string>
     <string name="settings_title_save_sync">Pilvi tallentaa</string>
     <string name="settings_description_save_sync">Varmuuskopioi ja synkronoi tallenteet pilvessä</string>
     <string name="settings_save_sync_refresh">Manuaalinen Synkronointi</string>

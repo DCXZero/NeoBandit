@@ -88,9 +88,34 @@ interface GameDao {
         customName: String?,
     )
 
+    /** Lemuroid-S: Factory reset clears favorites, play history, custom names and covers. */
+    @Query(
+        "UPDATE games SET isFavorite = 0, lastPlayedAt = NULL, playTimeMillis = 0, " +
+            "customName = NULL, customCoverUri = NULL",
+    )
+    fun clearUserData()
+
     @Query("UPDATE games SET customCoverUri = :customCoverUri WHERE id = :id")
     suspend fun updateCustomCoverUri(
         id: Int,
+        customCoverUri: String?,
+    )
+
+    @Query("SELECT * FROM games WHERE id = :id")
+    fun selectByIdBlocking(id: Int): Game?
+
+    /** Lemuroid-S: gives back a game's kept user data, see KeptGameData. */
+    @Query(
+        "UPDATE games SET isFavorite = :isFavorite, lastPlayedAt = :lastPlayedAt, " +
+            "playTimeMillis = :playTimeMillis, customName = :customName, customCoverUri = :customCoverUri " +
+            "WHERE id = :id",
+    )
+    fun restoreUserData(
+        id: Int,
+        isFavorite: Boolean,
+        lastPlayedAt: Long?,
+        playTimeMillis: Long,
+        customName: String?,
         customCoverUri: String?,
     )
 

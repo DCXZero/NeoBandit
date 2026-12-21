@@ -194,7 +194,7 @@
     <string name="settings_title_enable_rumble">Vibrasie</string>
     <string name="settings_description_enable_rumble">Aktiveer vibrasie in ondersteunde speletjies en beheerders</string>
     <string name="reset_settings_warning_message_title">Is jy seker?</string>
-    <string name="reset_settings_warning_message_description">Dit stel Lemuroid-S terug na sy verstekinstellings. Jou stoorlêers en toestande word behou.</string>
+    <string name="reset_settings_warning_message_description">Dit stel Lemuroid-S terug na sy verstekinstellings. Jou stoorlêers en toestande word behou. Gunstelinge, speelgeskiedenis, eie name en eie omslae word uitgevee.</string>
     <string name="settings_title_save_sync">Wolkstoor</string>
     <string name="settings_description_save_sync">Rugsteun en sinkroniseer jou gestoorde speletjies in die wolk</string>
     <string name="settings_save_sync_refresh">Sinkroniseer nou</string>

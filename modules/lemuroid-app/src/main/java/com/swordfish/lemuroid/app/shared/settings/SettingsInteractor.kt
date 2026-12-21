@@ -4,6 +4,8 @@ import android.content.Context
 import android.content.SharedPreferences
 import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
 import com.swordfish.lemuroid.app.shared.storage.cache.CacheCleanerWork
+import com.swordfish.lemuroid.lib.library.covers.CustomCoverManager
+import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import kotlin.concurrent.thread
@@ -11,6 +13,8 @@ import kotlin.concurrent.thread
 class SettingsInteractor(
     private val context: Context,
     private val directoriesManager: DirectoriesManager,
+    private val retrogradeDb: RetrogradeDatabase,
+    private val customCoverManager: CustomCoverManager,
 ) {
     fun changeLocalStorageFolder() {
         StorageFrameworkPickerLauncher.pickFolder(context)
@@ -26,6 +30,19 @@ class SettingsInteractor(
         CacheCleanerWork.enqueueCleanCacheAll(context.applicationContext)
         // Hundreds of MB: not on the main thread.
         thread(name = "delete-cores") { deleteDownloadedCores() }
+        // Lemuroid-S: the only place favorites, play history, custom names and covers are cleared,
+        // kept ones of games no longer in the library included.
+        thread(name = "clear-user-data") { clearGamesUserData() }
+    }
+
+    private fun clearGamesUserData() {
+        runCatching {
+            retrogradeDb.runInTransaction {
+                retrogradeDb.gameDao().clearUserData()
+                retrogradeDb.keptGameDataDao().deleteAll()
+            }
+            customCoverManager.deleteAllCovers()
+        }
     }
 
     private fun resetKeeping(preferences: SharedPreferences) {

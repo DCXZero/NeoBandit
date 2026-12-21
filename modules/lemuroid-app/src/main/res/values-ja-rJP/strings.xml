@@ -49,7 +49,7 @@
     <string name="settings_title_enable_rumble">振動</string>
     <string name="settings_description_enable_rumble">対応しているゲームおよびコントローラーで振動機能を有効にする</string>
     <string name="reset_settings_warning_message_title">本当によろしいですか？</string>
-    <string name="reset_settings_warning_message_description">Lemuroid-S の設定を初期状態に戻します。セーブデータとステートはそのまま残ります。</string>
+    <string name="reset_settings_warning_message_description">Lemuroid-S の設定を初期状態に戻します。セーブデータとステートはそのまま残ります。お気に入り、プレイ履歴、カスタム名、カスタムカバーは消去されます。</string>
     <string name="settings_title_save_sync">クラウドセーブ</string>
     <string name="settings_description_save_sync">セーブデータをクラウドにバックアップして同期する</string>
     <string name="settings_save_sync_refresh">手動同期</string>

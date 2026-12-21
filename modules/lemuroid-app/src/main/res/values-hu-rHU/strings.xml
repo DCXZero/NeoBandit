@@ -196,7 +196,7 @@
     <string name="settings_title_enable_rumble">Rezgés</string>
     <string name="settings_description_enable_rumble">Rezgés bekapcsolása a támogatott játékokban és kontrollereken</string>
     <string name="reset_settings_warning_message_title">Biztos vagy benne?</string>
-    <string name="reset_settings_warning_message_description">Ez visszaállítja a Lemuroid-S alapértelmezett beállításait. A mentéseid és állapotaid megmaradnak.</string>
+    <string name="reset_settings_warning_message_description">Ez visszaállítja a Lemuroid-S alapértelmezett beállításait. A mentéseid és állapotaid megmaradnak. A kedvencek, a játékelőzmények, az egyéni nevek és borítók törlődnek.</string>
     <string name="settings_title_save_sync">Felhőmentések</string>
     <string name="settings_description_save_sync">Mentéseid biztonsági mentése és szinkronizálása a felhőben</string>
     <string name="settings_save_sync_refresh">Kézi szinkronizálás</string>

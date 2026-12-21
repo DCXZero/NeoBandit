@@ -50,7 +50,7 @@
     <string name="settings_title_enable_rumble">Vibrazione</string>
     <string name="settings_description_enable_rumble">Abilita vibrazione per giochi e controller supportati</string>
     <string name="reset_settings_warning_message_title">Sei sicuro?</string>
-    <string name="reset_settings_warning_message_description">Lemuroid-S tornerà alle impostazioni predefinite. I tuoi salvataggi e stati vengono mantenuti.</string>
+    <string name="reset_settings_warning_message_description">Lemuroid-S tornerà alle impostazioni predefinite. I tuoi salvataggi e stati vengono mantenuti. Preferiti, cronologia di gioco, nomi e copertine personalizzati vengono cancellati.</string>
     <string name="settings_title_save_sync">Salvataggi Cloud</string>
     <string name="settings_description_save_sync">Backup e sincronizzazione dei tuoi salvataggi sul Cloud</string>
     <string name="settings_save_sync_refresh">Sincronizzazione Manuale</string>

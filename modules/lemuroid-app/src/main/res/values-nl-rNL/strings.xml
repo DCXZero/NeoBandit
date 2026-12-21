@@ -49,7 +49,7 @@
     <string name="settings_title_enable_rumble">Trilling</string>
     <string name="settings_description_enable_rumble">Schakel trilling in voor ondersteunde games en controllers</string>
     <string name="reset_settings_warning_message_title">Weet u het zeker?</string>
-    <string name="reset_settings_warning_message_description">Hiermee worden de standaardinstellingen van Lemuroid-S hersteld. Je opgeslagen spellen en states blijven bewaard.</string>
+    <string name="reset_settings_warning_message_description">Hiermee worden de standaardinstellingen van Lemuroid-S hersteld. Je opgeslagen spellen en states blijven bewaard. Favorieten, speelgeschiedenis, eigen namen en eigen covers worden gewist.</string>
     <string name="settings_title_save_sync">Cloud-saves</string>
     <string name="settings_description_save_sync">Maak een back-up en synchroniseer uw saves in de cloud</string>
     <string name="settings_save_sync_refresh">Handmatig synchroniseren</string>

@@ -49,7 +49,7 @@
     <string name="settings_title_enable_rumble">Titreşim</string>
     <string name="settings_description_enable_rumble">Destekleyen oyunlar ve kontrolcülerde titreşimi aç</string>
     <string name="reset_settings_warning_message_title">Emin misiniz?</string>
-    <string name="reset_settings_warning_message_description">Bu işlem Lemuroid-S\'i varsayılan ayarlarına sıfırlar. Kayıtlarınız ve durumlarınız korunur.</string>
+    <string name="reset_settings_warning_message_description">Bu işlem Lemuroid-S\'i varsayılan ayarlarına sıfırlar. Kayıtlarınız ve durumlarınız korunur. Favoriler, oyun geçmişi, özel adlar ve özel kapaklar silinir.</string>
     <string name="settings_title_save_sync">Bulut Depolama</string>
     <string name="settings_description_save_sync">Kayıtlarınızı, buluta yedekleyin ve eşitleyin</string>
     <string name="settings_save_sync_refresh">Manuel Eşitleme</string>

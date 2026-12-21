@@ -49,7 +49,7 @@
     <string name="settings_title_enable_rumble">Тутњава</string>
     <string name="settings_description_enable_rumble">Омогући тутњаву на подржаним играма и контролерима</string>
     <string name="reset_settings_warning_message_title">Јесте ли сигурни?</string>
-    <string name="reset_settings_warning_message_description">Ово ће вратити Lemuroid-S на подразумевана подешавања. Ваша сачувања и стања се задржавају.</string>
+    <string name="reset_settings_warning_message_description">Ово ће вратити Lemuroid-S на подразумевана подешавања. Ваша сачувања и стања се задржавају. Омиљене, историја играња, прилагођена имена и омоти се бришу.</string>
     <string name="settings_title_save_sync">Чувања на облаку</string>
     <string name="settings_description_save_sync">Прави и синхронизуј резервне копије чувања на облаку</string>
     <string name="settings_save_sync_refresh">Ручна синхронизација</string>

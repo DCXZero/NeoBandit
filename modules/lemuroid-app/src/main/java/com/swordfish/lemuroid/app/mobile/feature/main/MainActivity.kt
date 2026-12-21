@@ -579,7 +579,9 @@ class MainActivity :
             fun settingsInteractor(
                 activity: MainActivity,
                 directoriesManager: DirectoriesManager,
-            ) = SettingsInteractor(activity, directoriesManager)
+                retrogradeDb: RetrogradeDatabase,
+                customCoverManager: CustomCoverManager,
+            ) = SettingsInteractor(activity, directoriesManager, retrogradeDb, customCoverManager)
 
             @Provides
             @PerActivity

@@ -47,7 +47,7 @@
     <string name="settings_title_enable_rumble">Rumble</string>
     <string name="settings_description_enable_rumble">Bật rumble ở các trò chơi và tay cầm điều khiển được hỗ trợ</string>
     <string name="reset_settings_warning_message_title">Bạn có chắc không?</string>
-    <string name="reset_settings_warning_message_description">Thao tác này sẽ đặt lại Lemuroid-S về cài đặt mặc định. Các bản lưu và trạng thái của bạn được giữ lại.</string>
+    <string name="reset_settings_warning_message_description">Thao tác này sẽ đặt lại Lemuroid-S về cài đặt mặc định. Các bản lưu và trạng thái của bạn được giữ lại. Mục yêu thích, lịch sử chơi, tên và ảnh bìa tùy chỉnh sẽ bị xóa.</string>
     <string name="settings_title_save_sync">Bản lưu trên đám mây</string>
     <string name="settings_description_save_sync">Sao lưu và Đồng bộ các bản lưu của bạn trên đám mây</string>
     <string name="settings_save_sync_refresh">Đồng bộ thủ công</string>

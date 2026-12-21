@@ -47,7 +47,7 @@
     <string name="settings_title_enable_rumble">震動</string>
     <string name="settings_description_enable_rumble">在支援的遊戲和控制器中啟用振動</string>
     <string name="reset_settings_warning_message_title">是否確定？</string>
-    <string name="reset_settings_warning_message_description">這會將 Lemuroid-S 還原為預設設定。你的存檔和即時存檔會保留。</string>
+    <string name="reset_settings_warning_message_description">這會將 Lemuroid-S 還原為預設設定。你的存檔和即時存檔會保留。收藏、遊玩紀錄、自訂名稱和封面將被清除。</string>
     <string name="settings_title_save_sync">雲端存檔</string>
     <string name="settings_description_save_sync">備份和同步您的遊戲存檔到雲端硬碟</string>
     <string name="settings_save_sync_refresh">手動同步</string>

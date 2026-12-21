@@ -179,7 +179,7 @@
 
 
     <string name="reset_settings_warning_message_title">Are you sure?</string>
-    <string name="reset_settings_warning_message_description">This will reset Lemuroid-S to its default settings. Your saves and states are kept.</string>
+    <string name="reset_settings_warning_message_description">This will reset Lemuroid-S to its default settings. Your saves and states are kept. Favorites, play history, custom names and custom covers are cleared.</string>
 
     <string name="settings_title_save_sync">Cloud saves</string>
     <string name="settings_description_save_sync">Back up and Sync your saves on the cloud</string>

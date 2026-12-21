@@ -49,7 +49,7 @@
     <string name="settings_title_enable_rumble">Vibrace</string>
     <string name="settings_description_enable_rumble">Povolit vybrace v podporovaných hrách a ovladačích</string>
     <string name="reset_settings_warning_message_title">Jste si jisti?</string>
-    <string name="reset_settings_warning_message_description">Tímto obnovíte výchozí nastavení Lemuroid-S. Vaše uložené hry a stavy zůstanou zachovány.</string>
+    <string name="reset_settings_warning_message_description">Tímto obnovíte výchozí nastavení Lemuroid-S. Vaše uložené hry a stavy zůstanou zachovány. Oblíbené, historie hraní, vlastní názvy a vlastní obaly budou smazány.</string>
     <string name="settings_title_save_sync">Ukládání do cloudu</string>
     <string name="settings_description_save_sync">Zálohovat a synchronizovat vaše uložené pozice na cloudu</string>
     <string name="settings_save_sync_refresh">Manuální synchronizace</string>

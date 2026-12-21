@@ -26,6 +26,7 @@ import com.swordfish.lemuroid.lib.library.covers.CustomCoverManager
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import com.swordfish.lemuroid.lib.library.db.entity.DataFile
 import com.swordfish.lemuroid.lib.library.db.entity.Game
+import com.swordfish.lemuroid.lib.library.db.entity.KeptGameData
 import com.swordfish.lemuroid.lib.library.metadata.GameMetadata
 import com.swordfish.lemuroid.lib.library.metadata.GameMetadataProvider
 import com.swordfish.lemuroid.lib.storage.BaseStorageFile
@@ -426,6 +427,9 @@ class LemuroidLibrary(
             removeDeletedGames(startedAtMs)
         }
         kotlin.runCatching {
+            restoreKeptData()
+        }
+        kotlin.runCatching {
             removeDeletedDataFiles(startedAtMs)
         }
     }
@@ -481,10 +485,38 @@ class LemuroidLibrary(
         Timber.d("Deleting games from db before: $startedAtMs")
         val games = retrogradedb.gameDao().selectByLastIndexedAtLessThan(startedAtMs)
 
-        // Clean up custom cover files before removing the database rows
-        customCoverManager.deleteCoversForGames(games)
+        // Lemuroid-S: the user's data (custom cover file included) is kept for when the game is
+        // found again, e.g. in a new ROMs folder; only Factory reset clears it.
+        retrogradedb.runInTransaction {
+            retrogradedb.keptGameDataDao().insert(games.mapNotNull { KeptGameData.of(it) })
+            retrogradedb.gameDao().delete(games)
+        }
+    }
 
-        retrogradedb.gameDao().delete(games)
+    /**
+     * Lemuroid-S: games found again (same system and file name, e.g. in a new ROMs folder) get back
+     * the favorite, play time, last played, custom name and cover kept when they left the library.
+     * Runs after [removeDeletedGames], since a folder change inserts the new games first.
+     */
+    private fun restoreKeptData() {
+        val gameDao = retrogradedb.gameDao()
+        val keptDao = retrogradedb.keptGameDataDao()
+        keptDao.selectFound().forEach { found ->
+            val game = gameDao.selectByIdBlocking(found.gameId) ?: return@forEach
+            val kept = found.data
+            val coverUri =
+                game.customCoverUri
+                    ?: kept.customCoverUri?.let { customCoverManager.moveCover(it, game.id) }
+            gameDao.restoreUserData(
+                id = game.id,
+                isFavorite = game.isFavorite || kept.isFavorite,
+                lastPlayedAt = listOfNotNull(game.lastPlayedAt, kept.lastPlayedAt).maxOrNull(),
+                playTimeMillis = game.playTimeMillis + kept.playTimeMillis,
+                customName = game.customName ?: kept.customName,
+                customCoverUri = coverUri,
+            )
+            keptDao.delete(kept.systemId, kept.fileName)
+        }
     }
 
     fun getGameFiles(

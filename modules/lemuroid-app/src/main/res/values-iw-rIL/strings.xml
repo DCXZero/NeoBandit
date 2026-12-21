@@ -41,7 +41,7 @@
     <string name="settings_title_enable_rumble">רטט</string>
     <string name="settings_description_enable_rumble">הפעל רטט במשחקים ובקרים המאפשרים זאת</string>
     <string name="reset_settings_warning_message_title">האם אתה בטוח?</string>
-    <string name="reset_settings_warning_message_description">פעולה זו תאפס את Lemuroid-S להגדרות ברירת המחדל. השמירות והמצבים שלך יישמרו.</string>
+    <string name="reset_settings_warning_message_description">פעולה זו תאפס את Lemuroid-S להגדרות ברירת המחדל. השמירות והמצבים שלך יישמרו. המועדפים, היסטוריית המשחק, השמות והעטיפות המותאמים יימחקו.</string>
     <string name="settings_title_save_sync">שמירות בענן</string>
     <string name="settings_description_save_sync">גבה וסנכרן את השמירות שלך אל הענן</string>
     <string name="settings_save_sync_refresh">סנכרון ידני</string>

@@ -49,7 +49,7 @@
     <string name="settings_title_enable_rumble">Vibration</string>
     <string name="settings_description_enable_rumble">Aktivera vibration i spel och styrenheter som stöds</string>
     <string name="reset_settings_warning_message_title">Är du säker?</string>
-    <string name="reset_settings_warning_message_description">Detta återställer Lemuroid-S till standardinställningarna. Dina sparade spel och lägen behålls.</string>
+    <string name="reset_settings_warning_message_description">Detta återställer Lemuroid-S till standardinställningarna. Dina sparade spel och lägen behålls. Favoriter, spelhistorik, egna namn och egna omslag rensas.</string>
     <string name="settings_title_save_sync">Spara till molnet</string>
     <string name="settings_description_save_sync">Säkerhetskopiera och synkronisera dina sparningar i molnet</string>
     <string name="settings_save_sync_refresh">Manuell synkronisering</string>

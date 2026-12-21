@@ -49,7 +49,7 @@
     <string name="settings_title_enable_rumble">Rumble</string>
     <string name="settings_description_enable_rumble">Aktiver rumble i understøttede spil og controllere</string>
     <string name="reset_settings_warning_message_title">Er du sikker?</string>
-    <string name="reset_settings_warning_message_description">Dette nulstiller Lemuroid-S til standardindstillingerne. Dine gemte spil og tilstande bevares.</string>
+    <string name="reset_settings_warning_message_description">Dette nulstiller Lemuroid-S til standardindstillingerne. Dine gemte spil og tilstande bevares. Favoritter, spilhistorik, egne navne og egne covers slettes.</string>
     <string name="settings_title_save_sync">Cloud-lagring</string>
     <string name="settings_description_save_sync">Sikkerhedskopier og synkroniserer dine gemte spil i Cloud</string>
     <string name="settings_save_sync_refresh">Manuel synkronisering</string>

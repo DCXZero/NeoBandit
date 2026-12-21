@@ -49,7 +49,7 @@
     <string name="settings_title_enable_rumble">Вібрація</string>
     <string name="settings_description_enable_rumble">Увімкнення вібрації для сумісних ігор та контролерів</string>
     <string name="reset_settings_warning_message_title">Ви впевнені?</string>
-    <string name="reset_settings_warning_message_description">Налаштування Lemuroid-S буде скинуто до стандартних. Ваші збереження й стани залишаться.</string>
+    <string name="reset_settings_warning_message_description">Налаштування Lemuroid-S буде скинуто до стандартних. Ваші збереження й стани залишаться. Обране, історію ігор, власні назви й обкладинки буде видалено.</string>
     <string name="settings_title_save_sync">Зберігати в хмарі</string>
     <string name="settings_description_save_sync">Резервне копіювання і синхронізація збереження в хмарі</string>
     <string name="settings_save_sync_refresh">Ручна синхронізація</string>
