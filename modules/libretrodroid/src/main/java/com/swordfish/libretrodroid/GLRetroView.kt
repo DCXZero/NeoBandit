@@ -276,13 +276,12 @@ class GLRetroView(
     }
 
     /**
-     * Lemuroid-S: replaces the core's cheats with [cheats] (on/off, code), in one go on the emulation
-     * thread: index i is cheats[i]. Cores that can't remove cheats get the disabled ones as "off".
+     * Lemuroid-S: replaces the core's cheats with [codes], the cheats that are on, in one go on the
+     * emulation thread (see LibretroDroid::setCheats: cheats that are off are never sent).
      */
-    fun setCheats(cheats: List<Pair<Boolean, String>>, useEmulationThread: Boolean = true) {
+    fun setCheats(codes: List<String>, useEmulationThread: Boolean = true) {
         runOnEmulationThread(useEmulationThread) {
-            LibretroDroid.resetCheat()
-            cheats.forEachIndexed { index, (enabled, code) -> LibretroDroid.setCheat(index, enabled, code) }
+            LibretroDroid.setCheats(codes.toTypedArray())
         }
     }
 

@@ -48,6 +48,14 @@ ALL=(--frames 300 --press 100:a:30 --expect-picture --expect-audio --expect-inpu
 check "fceumm (NES)" --core "$WORK/cores/fceumm_libretro.so" --game "$WORK/roms/test.nes" "${ALL[@]}"
 check "gambatte (GB)" --core "$WORK/cores/gambatte_libretro.so" --game "$WORK/roms/test.gb" "${ALL[@]}"
 check "mgba (GB)" --core "$WORK/cores/mgba_libretro.so" --game "$WORK/roms/test.gb" "${ALL[@]}"
+# Cheats (only cheats that are on are sent, see LibretroDroid::setCheats): each sets the test ROM's
+# save-memory counter. fceumm's cheat replaces reads, so the game's increment stores one more.
+check "cheat fceumm (NES raw)" --core "$WORK/cores/fceumm_libretro.so" --game "$WORK/roms/test.nes" \
+    --frames 120 --cheat 6000:42 --expect-sram 0=43
+check "cheat gambatte (GameShark)" --core "$WORK/cores/gambatte_libretro.so" --game "$WORK/roms/test.gb" \
+    --frames 120 --cheat 014200A0 --expect-sram 0=42
+check "cheat mgba (GameShark)" --core "$WORK/cores/mgba_libretro.so" --game "$WORK/roms/test.gb" \
+    --frames 120 --cheat 014200A0 --expect-sram 0=42
 # 2048 runs without a game. No state check: it seeds its random tiles from the clock.
 check "2048 (no game)" --core "$WORK/cores/2048_libretro.so" --frames 200 --press 30:start:5 --press 90:right:5 \
     --expect-picture --expect-input

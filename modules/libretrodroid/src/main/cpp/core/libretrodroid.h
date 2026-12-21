@@ -66,6 +66,12 @@ private:
 public:
     void setCheat(unsigned index, bool enabled, const std::string& code);
     void resetCheat();
+    /**
+     * Lemuroid-S: replaces the core's cheats with [codes], the cheats that are on, as RetroArch does:
+     * a reset, then each code with index 0, 1, 2... and enabled = true. Cheats that are off are never
+     * sent: some cores (mGBA, FCEUmm) ignore the enabled flag and would apply them anyway.
+     */
+    void setCheats(const std::vector<std::string>& codes);
 
     std::pair<int8_t*, size_t> serializeState();
     bool unserializeState(int8_t *data, size_t size);

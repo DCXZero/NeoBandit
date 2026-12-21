@@ -849,6 +849,22 @@ void LibretroDroid::setCheat(unsigned index, bool enabled, const std::string& co
     core->retro_cheat_set(index, enabled, stored.c_str());
 }
 
+void LibretroDroid::setCheats(const std::vector<std::string>& codes) {
+    std::lock_guard<std::mutex> lock(coreLock);
+    if (!core) return;
+
+    core->retro_cheat_reset();
+    cheatCodes.clear();
+    unsigned index = 0;
+    for (const auto& code : codes) {
+        if (code.empty()) continue;
+        auto& stored = cheatCodes[index];
+        stored = code;
+        core->retro_cheat_set(index, true, stored.c_str());
+        index++;
+    }
+}
+
 bool LibretroDroid::requiresVideoRefresh() const {
     return dirtyVideo;
 }

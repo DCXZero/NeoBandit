@@ -248,6 +248,28 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_setCheat(
     }
 }
 
+JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_setCheats(
+    JNIEnv* env,
+    jclass obj,
+    jobjectArray codes
+) {
+    try {
+        std::vector<std::string> list;
+        jsize count = codes != nullptr ? env->GetArrayLength(codes) : 0;
+        for (jsize i = 0; i < count; i++) {
+            auto code = static_cast<jstring>(env->GetObjectArrayElement(codes, i));
+            if (code != nullptr) {
+                list.push_back(JniString(env, code).stdString());
+                env->DeleteLocalRef(code);
+            }
+        }
+        LibretroDroid::getInstance().setCheats(list);
+    } catch (std::exception &exception) {
+        LOGE("Error in setCheats: %s", exception.what());
+        JavaUtils::throwRetroException(env, ERROR_CHEAT);
+    }
+}
+
 JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_resetCheat(
     JNIEnv* env,
     jclass obj

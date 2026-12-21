@@ -69,6 +69,8 @@ struct Options {
     libretrodroid::ShaderManager::Type shader = libretrodroid::ShaderManager::Type::SHADER_DEFAULT;
     std::vector<Variable> variables;
     std::vector<Press> presses;
+    std::vector<std::string> cheats;
+    std::optional<std::pair<unsigned, int>> expectSram;
     std::optional<std::string> screenshot;
     std::optional<std::string> sramIn;
     std::optional<std::string> sramOut;
@@ -94,6 +96,8 @@ struct Options {
         "  --option KEY=VALUE     core option, repeatable\n"
         "  --press F:BUTTON[:N[:PORT]]  hold BUTTON from frame F for N frames (default 1), repeatable;\n"
         "                         buttons: a b x y l r l2 r2 l3 r3 start select up down left right\n"
+        "  --cheat CODE           turns on a cheat (libretro format, lines joined with +), repeatable\n"
+        "  --expect-sram OFFSET=BYTE  fail unless save memory holds BYTE (hex) at OFFSET after the run\n"
         "  --screenshot FILE.ppm  saves the last picture\n"
         "  --sram-in FILE         loads save memory before the first frame\n"
         "  --sram-out FILE        writes save memory after the last frame\n"
@@ -201,6 +205,16 @@ Options parseOptions(int argc, char** argv) {
             if (parts.size() > 3) press.port = parseUnsigned(parts[3], "press port");
             if (press.port > 3) usage("--press port is 0 to 3");
             options.presses.push_back(press);
+        }
+        else if (arg == "--cheat") options.cheats.push_back(value());
+        else if (arg == "--expect-sram") {
+            auto parts = split(value(), '=');
+            if (parts.size() != 2) usage("--expect-sram takes OFFSET=BYTE");
+            try {
+                options.expectSram = std::make_pair(parseUnsigned(parts[0], "offset"), std::stoi(parts[1], nullptr, 16));
+            } catch (const std::exception&) {
+                usage("--expect-sram takes OFFSET=BYTE (hex)");
+            }
         }
         else if (arg == "--screenshot") options.screenshot = value();
         else if (arg == "--sram-in") options.sramIn = value();
@@ -404,6 +418,8 @@ public:
             if (!engine.unserializeSRAM(bytes->data(), bytes->size())) return fail("the core refused the save memory");
         }
 
+        if (!options.cheats.empty()) engine.setCheats(options.cheats);
+
         const unsigned stateFrame = options.frames / 2;
         const unsigned replayFrames = std::min(30u, options.frames - stateFrame);
         std::vector<int8_t> state;
@@ -448,6 +464,15 @@ public:
         }
         if (options.checkState) passed &= checkState(state, recorded, stateFrame);
         if (options.checkSram) passed &= checkSram();
+        if (options.expectSram) {
+            auto sram = takeBytes(engine.serializeSRAM());
+            auto [offset, expected] = *options.expectSram;
+            bool ok = offset < sram.size() && (uint8_t(sram[offset]) == expected);
+            std::printf("check save memory byte %u: %s (%s, expected %02X)\n", offset, ok ? "ok" : "FAILED",
+                        offset < sram.size() ? ([&] { static char hex[3]; std::snprintf(hex, 3, "%02X", uint8_t(sram[offset])); return hex; })() : "none",
+                        expected);
+            passed &= ok;
+        }
 
         if (options.screenshot) {
             bool ok = last.writePpm(*options.screenshot);

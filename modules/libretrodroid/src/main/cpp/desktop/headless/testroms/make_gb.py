@@ -1,6 +1,6 @@
 # Lemuroid-S headless runner test ROM (generated, no third-party code or data).
 # Tiny Game Boy test ROM: black/white stripes, square tone on channel 1, A inverts the palette,
-# a frame counter in battery RAM at $A000 (MBC1+RAM+BATTERY).
+# a frame counter in battery RAM at $A000 (MBC1+RAM+BATTERY), vblank interrupt enabled.
 import sys
 rom = bytearray(0x8000); code = bytearray(); labels = {}; fix = []
 ORG = 0x150
@@ -17,6 +17,7 @@ ldh(0x47, 0xE4); ldh(0x26, 0x80); ldh(0x24, 0x77); ldh(0x25, 0x11)
 ldh(0x11, 0x80); ldh(0x12, 0xF0); ldh(0x13, 0x00); ldh(0x14, 0x87)
 b(0x3E, 0x0A, 0xEA, 0x00, 0x00)
 ldh(0x40, 0x91)
+ldh(0xFF, 0x01); b(0xFB)          # vblank interrupt on, ei (cores apply GameShark codes there)
 lab('main'); ldh(0x00, 0x10); b(0xF0, 0x00, 0xF0, 0x00, 0xE6, 0x01); jr(0x20, 'up')
 ldh(0x47, 0x1B); jr(0x18, 'cont')
 lab('up'); ldh(0x47, 0xE4)
@@ -26,6 +27,7 @@ lab('w2'); b(0xF0, 0x44, 0xFE, 0x90); jr(0x28, 'w2')
 b(0xC3, labels['main'] & 0xFF, labels['main'] >> 8)
 for pos, n in fix:
     d = labels[n] - (ORG + pos + 1); assert -128 <= d < 128; code[pos] = d & 0xFF
+rom[0x40] = 0xD9                   # vblank handler: reti
 rom[0x100:0x104] = bytes([0x00, 0xC3, 0x50, 0x01])
 rom[0x104:0x108] = bytes([0xCE, 0xED, 0x66, 0x66])  # mGBA checks these logo bytes
 rom[0x134:0x13F] = b'LEMUROIDTST'
