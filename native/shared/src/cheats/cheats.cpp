@@ -381,24 +381,32 @@ std::string xmlText(const std::string& text) {
 
 /** The value of attribute [name] in the start tag [tag] (e.g. `cheat type="cb" name="..."`). */
 std::optional<std::string> xmlAttribute(const std::string& tag, const std::string& name) {
+    // Attribute by attribute, so text inside another attribute's value never matches.
     size_t i = 0;
     while (i < tag.size()) {
-        size_t found = tag.find(name, i);
-        if (found == std::string::npos) return std::nullopt;
-        size_t after = found + name.size();
-        bool startsWord = found > 0 && isSpace(tag[found - 1]);
-        size_t equals = after;
-        while (equals < tag.size() && isSpace(tag[equals])) equals++;
-        if (startsWord && equals < tag.size() && tag[equals] == '=') {
-            size_t quote = equals + 1;
-            while (quote < tag.size() && isSpace(tag[quote])) quote++;
-            if (quote < tag.size() && (tag[quote] == '"' || tag[quote] == '\'')) {
-                size_t close = tag.find(tag[quote], quote + 1);
-                if (close == std::string::npos) return std::nullopt;
-                return xmlText(tag.substr(quote + 1, close - quote - 1));
-            }
+        while (i < tag.size() && (isSpace(tag[i]) || tag[i] == '/')) i++;
+        size_t nameStart = i;
+        while (i < tag.size() && !isSpace(tag[i]) && tag[i] != '=' && tag[i] != '/') i++;
+        std::string attribute = tag.substr(nameStart, i - nameStart);
+        while (i < tag.size() && isSpace(tag[i])) i++;
+        if (i >= tag.size() || tag[i] != '=') {
+            if (i == nameStart) i++; // a stray character
+            continue;                // an attribute without a value
         }
-        i = after;
+        i++;
+        while (i < tag.size() && isSpace(tag[i])) i++;
+        std::string value;
+        if (i < tag.size() && (tag[i] == '"' || tag[i] == '\'')) {
+            size_t close = tag.find(tag[i], i + 1);
+            if (close == std::string::npos) return std::nullopt;
+            value = tag.substr(i + 1, close - i - 1);
+            i = close + 1;
+        } else {
+            size_t valueStart = i;
+            while (i < tag.size() && !isSpace(tag[i])) i++;
+            value = tag.substr(valueStart, i - valueStart);
+        }
+        if (attribute == name) return xmlText(value);
     }
     return std::nullopt;
 }
@@ -443,7 +451,13 @@ std::vector<std::string> xmlElements(const std::string& body, const std::string&
 std::vector<Cheat> parseXml(const std::string& text) {
     std::string xml;
     for (size_t i = 0; i < text.size();) {
-        if (text.compare(i, 4, "<!--") == 0) {
+        if (text.compare(i, 9, "<![CDATA[") == 0) {
+            // Kept as it is: "<!--" inside it is text, not a comment.
+            size_t end = text.find("]]>", i + 9);
+            size_t stop = end == std::string::npos ? text.size() : end + 3;
+            xml.append(text, i, stop - i);
+            i = stop;
+        } else if (text.compare(i, 4, "<!--") == 0) {
             size_t end = text.find("-->", i + 4);
             if (end == std::string::npos) break;
             i = end + 3;

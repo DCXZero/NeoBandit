@@ -148,6 +148,25 @@ TEST_CASE("FBNeo cheats") {
     CHECK(fbneo::archiveEntryName("FBNeo-cheats-master/README.ini").empty());
 }
 
+TEST_CASE("Cheats XML import: attributes and CDATA") {
+    using lemuroid::cheats::parseImport;
+    // "name" inside another attribute's value is not the name.
+    auto cheats = parseImport(R"(<cheats><cheat desc="x name='wrong'" name="Right"><code>7E0DBE:FF</code></cheat></cheats>)");
+    REQUIRE(cheats.size() == 1);
+    CHECK(cheats[0].description == "Right");
+    // Attributes with single quotes, spaces around '=' and no name at all.
+    cheats = parseImport("<cheats><cheat type='cb' name = 'Spaced'><code>7E0DBE:FF</code></cheat>"
+                         "<cheat type=\"x\"><code>7E0DBF:01</code></cheat></cheats>");
+    REQUIRE(cheats.size() == 2);
+    CHECK(cheats[0].description == "Spaced");
+    CHECK(cheats[1].description == "7E0DBF:01");
+    // "<!--" inside CDATA is text; a real comment is still skipped.
+    cheats = parseImport("<cheats><!-- <cheat name=\"Hidden\"><code>00</code></cheat> -->"
+                         "<cheat><name><![CDATA[A <!-- B]]></name><code>7E0DBE:FF</code></cheat></cheats>");
+    REQUIRE(cheats.size() == 1);
+    CHECK(cheats[0].description == "A <!-- B");
+}
+
 TEST_CASE("Cheats split for cores with fixed buffers") {
     using lemuroid::cheats::codesForCore;
     // Cores without a limit get the codes as they are; empty ones are left out.

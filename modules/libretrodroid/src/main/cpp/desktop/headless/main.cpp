@@ -242,6 +242,11 @@ Options parseOptions(int argc, char** argv) {
     if (options.core.empty()) usage("--core is required");
     if (options.frames == 0) usage("--frames must be at least 1");
     if (options.expectInput && options.presses.empty()) usage("--expect-input needs a --press");
+    // The check compares with the picture before the press: there is none before frame 0.
+    if (options.expectInput && std::any_of(options.presses.begin(), options.presses.end(),
+                                           [](const Press& press) { return press.frame == 0; })) {
+        usage("--expect-input needs presses from frame 1 on");
+    }
     return options;
 }
 
