@@ -159,10 +159,10 @@
     <string name="setting_ppsspp_button_preference">Botão de confirmar</string>
     <string name="value_psp_button_cross">✕ Xis</string>
     <string name="value_psp_button_circle">○ Círculo</string>
-    <string name="setting_description_internal_resolution">Exigente! Precisa de um aparelho potente!\nOs jogos podem ficar lentos ou travar, gastar mais bateria e superaquecer o aparelho.\nEm telas pequenas, a diferença pode ser menos perceptível.</string>
-    <string name="setting_description_internal_resolution_reopen">Exigente! Precisa de um aparelho potente!\nOs jogos podem ficar lentos ou travar, gastar mais bateria e superaquecer o aparelho.\nEm telas pequenas, a diferença pode ser menos perceptível.\nVale depois de fechar e abrir o jogo de novo.</string>
-    <string name="setting_description_demanding">Exigente! Precisa de um aparelho potente!</string>
-    <string name="setting_description_demanding_reopen">Exigente! Precisa de um aparelho potente!\nVale depois de fechar e abrir o jogo de novo.</string>
+    <string name="setting_description_internal_resolution">Exigente!\nPrecisa de um aparelho potente!\nOs jogos podem ficar lentos, gastar mais bateria e esquentar o aparelho.</string>
+    <string name="setting_description_internal_resolution_reopen">Exigente!\nPrecisa de um aparelho potente!\nOs jogos podem ficar lentos, gastar mais bateria e esquentar o aparelho.\nVale depois de fechar e abrir o jogo de novo.</string>
+    <string name="setting_description_demanding">Exigente!\nPrecisa de um aparelho potente!</string>
+    <string name="setting_description_demanding_reopen">Exigente!\nPrecisa de um aparelho potente!\nVale depois de fechar e abrir o jogo de novo.</string>
     <string name="value_resolution_native_240p">Nativa (240p)</string>
     <string name="value_resolution_native_272p">Nativa (272p)</string>
     <string name="value_resolution_native_480p">Nativa (480p)</string>

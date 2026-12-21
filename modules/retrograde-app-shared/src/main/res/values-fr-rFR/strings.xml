@@ -159,10 +159,10 @@
     <string name="setting_ppsspp_button_preference">Bouton de validation</string>
     <string name="value_psp_button_cross">✕ Croix</string>
     <string name="value_psp_button_circle">○ Rond</string>
-    <string name="setting_description_internal_resolution">Exigeant ! Nécessite un appareil puissant !\nLes jeux peuvent ralentir ou saccader, consommer plus de batterie et faire surchauffer l\'appareil.\nSur les petits écrans, la différence peut être moins visible.</string>
-    <string name="setting_description_internal_resolution_reopen">Exigeant ! Nécessite un appareil puissant !\nLes jeux peuvent ralentir ou saccader, consommer plus de batterie et faire surchauffer l\'appareil.\nSur les petits écrans, la différence peut être moins visible.\nS\'applique après avoir fermé et rouvert le jeu.</string>
-    <string name="setting_description_demanding">Exigeant ! Nécessite un appareil puissant !</string>
-    <string name="setting_description_demanding_reopen">Exigeant ! Nécessite un appareil puissant !\nS\'applique après avoir fermé et rouvert le jeu.</string>
+    <string name="setting_description_internal_resolution">Exigeant !\nNécessite un appareil puissant !\nLes jeux peuvent ralentir, consommer plus de batterie et faire chauffer l\'appareil.</string>
+    <string name="setting_description_internal_resolution_reopen">Exigeant !\nNécessite un appareil puissant !\nLes jeux peuvent ralentir, consommer plus de batterie et faire chauffer l\'appareil.\nS\'applique après avoir fermé et rouvert le jeu.</string>
+    <string name="setting_description_demanding">Exigeant !\nNécessite un appareil puissant !</string>
+    <string name="setting_description_demanding_reopen">Exigeant !\nNécessite un appareil puissant !\nS\'applique après avoir fermé et rouvert le jeu.</string>
     <string name="value_resolution_native_240p">Native (240p)</string>
     <string name="value_resolution_native_272p">Native (272p)</string>
     <string name="value_resolution_native_480p">Native (480p)</string>

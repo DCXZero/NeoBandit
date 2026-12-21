@@ -159,10 +159,10 @@
     <string name="setting_ppsspp_button_preference">Przycisk potwierdzenia</string>
     <string name="value_psp_button_cross">✕ Krzyżyk</string>
     <string name="value_psp_button_circle">○ Kółko</string>
-    <string name="setting_description_internal_resolution">Wymagające! Potrzebne wydajne urządzenie!\nGry mogą zwalniać lub się zacinać, zużywać więcej baterii i przegrzewać urządzenie.\nNa małych ekranach różnica może być mniej widoczna.</string>
-    <string name="setting_description_internal_resolution_reopen">Wymagające! Potrzebne wydajne urządzenie!\nGry mogą zwalniać lub się zacinać, zużywać więcej baterii i przegrzewać urządzenie.\nNa małych ekranach różnica może być mniej widoczna.\nDziała po zamknięciu i ponownym otwarciu gry.</string>
-    <string name="setting_description_demanding">Wymagające! Potrzebne wydajne urządzenie!</string>
-    <string name="setting_description_demanding_reopen">Wymagające! Potrzebne wydajne urządzenie!\nDziała po zamknięciu i ponownym otwarciu gry.</string>
+    <string name="setting_description_internal_resolution">Wymagające!\nPotrzebne wydajne urządzenie!\nGry mogą zwolnić, zużywać więcej baterii i przegrzewać urządzenie.</string>
+    <string name="setting_description_internal_resolution_reopen">Wymagające!\nPotrzebne wydajne urządzenie!\nGry mogą zwolnić, zużywać więcej baterii i przegrzewać urządzenie.\nDziała po zamknięciu i ponownym otwarciu gry.</string>
+    <string name="setting_description_demanding">Wymagające!\nPotrzebne wydajne urządzenie!</string>
+    <string name="setting_description_demanding_reopen">Wymagające!\nPotrzebne wydajne urządzenie!\nDziała po zamknięciu i ponownym otwarciu gry.</string>
     <string name="value_resolution_native_240p">Natywna (240p)</string>
     <string name="value_resolution_native_272p">Natywna (272p)</string>
     <string name="value_resolution_native_480p">Natywna (480p)</string>

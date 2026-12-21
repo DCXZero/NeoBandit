@@ -159,10 +159,10 @@
     <string name="setting_ppsspp_button_preference">Κουμπί επιβεβαίωσης</string>
     <string name="value_psp_button_cross">✕ Σταυρός</string>
     <string name="value_psp_button_circle">○ Κύκλος</string>
-    <string name="setting_description_internal_resolution">Απαιτητικό! Χρειάζεται ισχυρή συσκευή!\nΤα παιχνίδια μπορεί να καθυστερούν ή να κολλάνε, να καταναλώνουν περισσότερη μπαταρία και να υπερθερμαίνουν τη συσκευή.\nΣε μικρές οθόνες η διαφορά μπορεί να είναι λιγότερο αισθητή.</string>
-    <string name="setting_description_internal_resolution_reopen">Απαιτητικό! Χρειάζεται ισχυρή συσκευή!\nΤα παιχνίδια μπορεί να καθυστερούν ή να κολλάνε, να καταναλώνουν περισσότερη μπαταρία και να υπερθερμαίνουν τη συσκευή.\nΣε μικρές οθόνες η διαφορά μπορεί να είναι λιγότερο αισθητή.\nΙσχύει αφού κλείσετε και ανοίξετε ξανά το παιχνίδι.</string>
-    <string name="setting_description_demanding">Απαιτητικό! Χρειάζεται ισχυρή συσκευή!</string>
-    <string name="setting_description_demanding_reopen">Απαιτητικό! Χρειάζεται ισχυρή συσκευή!\nΙσχύει αφού κλείσετε και ανοίξετε ξανά το παιχνίδι.</string>
+    <string name="setting_description_internal_resolution">Απαιτητικό!\nΧρειάζεται ισχυρή συσκευή!\nΤα παιχνίδια μπορεί να καθυστερούν, να καταναλώνουν περισσότερη μπαταρία και να υπερθερμαίνουν τη συσκευή.</string>
+    <string name="setting_description_internal_resolution_reopen">Απαιτητικό!\nΧρειάζεται ισχυρή συσκευή!\nΤα παιχνίδια μπορεί να καθυστερούν, να καταναλώνουν περισσότερη μπαταρία και να υπερθερμαίνουν τη συσκευή.\nΙσχύει αφού κλείσετε και ανοίξετε ξανά το παιχνίδι.</string>
+    <string name="setting_description_demanding">Απαιτητικό!\nΧρειάζεται ισχυρή συσκευή!</string>
+    <string name="setting_description_demanding_reopen">Απαιτητικό!\nΧρειάζεται ισχυρή συσκευή!\nΙσχύει αφού κλείσετε και ανοίξετε ξανά το παιχνίδι.</string>
     <string name="value_resolution_native_240p">Εγγενής (240p)</string>
     <string name="value_resolution_native_272p">Εγγενής (272p)</string>
     <string name="value_resolution_native_480p">Εγγενής (480p)</string>

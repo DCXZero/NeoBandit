@@ -159,10 +159,10 @@
     <string name="setting_ppsspp_button_preference">決定ボタン</string>
     <string name="value_psp_button_cross">✕ バツ</string>
     <string name="value_psp_button_circle">○ マル</string>
-    <string name="setting_description_internal_resolution">高負荷！高性能な端末が必要です！\nゲームが遅くなったりカクついたりし、バッテリーの消費が増え、端末が過熱することがあります。\n小さな画面では違いがわかりにくい場合があります。</string>
-    <string name="setting_description_internal_resolution_reopen">高負荷！高性能な端末が必要です！\nゲームが遅くなったりカクついたりし、バッテリーの消費が増え、端末が過熱することがあります。\n小さな画面では違いがわかりにくい場合があります。\nゲームを閉じて開き直すと反映されます。</string>
-    <string name="setting_description_demanding">高負荷！高性能な端末が必要です！</string>
-    <string name="setting_description_demanding_reopen">高負荷！高性能な端末が必要です！\nゲームを閉じて開き直すと反映されます。</string>
+    <string name="setting_description_internal_resolution">高負荷！\n高性能な端末が必要です！\nゲームが遅くなったり、バッテリー消費が増えたり、端末が熱くなったりすることがあります。</string>
+    <string name="setting_description_internal_resolution_reopen">高負荷！\n高性能な端末が必要です！\nゲームが遅くなったり、バッテリー消費が増えたり、端末が熱くなったりすることがあります。\nゲームを閉じて開き直すと反映されます。</string>
+    <string name="setting_description_demanding">高負荷！\n高性能な端末が必要です！</string>
+    <string name="setting_description_demanding_reopen">高負荷！\n高性能な端末が必要です！\nゲームを閉じて開き直すと反映されます。</string>
     <string name="value_resolution_native_240p">ネイティブ (240p)</string>
     <string name="value_resolution_native_272p">ネイティブ (272p)</string>
     <string name="value_resolution_native_480p">ネイティブ (480p)</string>

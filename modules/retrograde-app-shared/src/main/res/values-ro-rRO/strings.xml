@@ -159,10 +159,10 @@
     <string name="setting_ppsspp_button_preference">Butonul de confirmare</string>
     <string name="value_psp_button_cross">✕ Cruce</string>
     <string name="value_psp_button_circle">○ Cerc</string>
-    <string name="setting_description_internal_resolution">Solicitant! Necesită un dispozitiv puternic!\nJocurile pot încetini sau merge sacadat, consuma mai multă baterie și supraîncălzi dispozitivul.\nPe ecrane mici, diferența poate fi mai puțin vizibilă.</string>
-    <string name="setting_description_internal_resolution_reopen">Solicitant! Necesită un dispozitiv puternic!\nJocurile pot încetini sau merge sacadat, consuma mai multă baterie și supraîncălzi dispozitivul.\nPe ecrane mici, diferența poate fi mai puțin vizibilă.\nSe aplică după închiderea și redeschiderea jocului.</string>
-    <string name="setting_description_demanding">Solicitant! Necesită un dispozitiv puternic!</string>
-    <string name="setting_description_demanding_reopen">Solicitant! Necesită un dispozitiv puternic!\nSe aplică după închiderea și redeschiderea jocului.</string>
+    <string name="setting_description_internal_resolution">Solicitant!\nNecesită un dispozitiv puternic!\nJocurile pot încetini, consuma mai multă baterie și supraîncălzi dispozitivul.</string>
+    <string name="setting_description_internal_resolution_reopen">Solicitant!\nNecesită un dispozitiv puternic!\nJocurile pot încetini, consuma mai multă baterie și supraîncălzi dispozitivul.\nSe aplică după închiderea și redeschiderea jocului.</string>
+    <string name="setting_description_demanding">Solicitant!\nNecesită un dispozitiv puternic!</string>
+    <string name="setting_description_demanding_reopen">Solicitant!\nNecesită un dispozitiv puternic!\nSe aplică după închiderea și redeschiderea jocului.</string>
     <string name="value_resolution_native_240p">Nativă (240p)</string>
     <string name="value_resolution_native_272p">Nativă (272p)</string>
     <string name="value_resolution_native_480p">Nativă (480p)</string>

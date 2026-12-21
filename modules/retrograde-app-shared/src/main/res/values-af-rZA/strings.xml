@@ -142,10 +142,10 @@
     <string name="setting_ppsspp_button_preference">Bevestigknoppie</string>
     <string name="value_psp_button_cross">✕ Kruis</string>
     <string name="value_psp_button_circle">○ Sirkel</string>
-    <string name="setting_description_internal_resolution">Veeleisend! Het \'n kragtige toestel nodig!\nSpeletjies kan stadiger loop of hakkel, meer battery gebruik en die toestel laat oorverhit.\nOp klein skerms is die verskil dalk minder merkbaar.</string>
-    <string name="setting_description_internal_resolution_reopen">Veeleisend! Het \'n kragtige toestel nodig!\nSpeletjies kan stadiger loop of hakkel, meer battery gebruik en die toestel laat oorverhit.\nOp klein skerms is die verskil dalk minder merkbaar.\nGeld nadat die speletjie gesluit en weer oopgemaak is.</string>
-    <string name="setting_description_demanding">Veeleisend! Het \'n kragtige toestel nodig!</string>
-    <string name="setting_description_demanding_reopen">Veeleisend! Het \'n kragtige toestel nodig!\nGeld nadat die speletjie gesluit en weer oopgemaak is.</string>
+    <string name="setting_description_internal_resolution">Veeleisend!\nHet \'n kragtige toestel nodig!\nSpeletjies kan stadiger loop, meer battery gebruik en die toestel oorverhit.</string>
+    <string name="setting_description_internal_resolution_reopen">Veeleisend!\nHet \'n kragtige toestel nodig!\nSpeletjies kan stadiger loop, meer battery gebruik en die toestel oorverhit.\nGeld nadat die speletjie gesluit en weer oopgemaak is.</string>
+    <string name="setting_description_demanding">Veeleisend!\nHet \'n kragtige toestel nodig!</string>
+    <string name="setting_description_demanding_reopen">Veeleisend!\nHet \'n kragtige toestel nodig!\nGeld nadat die speletjie gesluit en weer oopgemaak is.</string>
     <string name="value_resolution_native_240p">Oorspronklik (240p)</string>
     <string name="value_resolution_native_272p">Oorspronklik (272p)</string>
     <string name="value_resolution_native_480p">Oorspronklik (480p)</string>

@@ -159,10 +159,10 @@
     <string name="setting_ppsspp_button_preference">زر التأكيد</string>
     <string name="value_psp_button_cross">✕ إكس</string>
     <string name="value_psp_button_circle">○ دائرة</string>
-    <string name="setting_description_internal_resolution">متطلّب! يحتاج إلى جهاز قوي!\nقد تتباطأ الألعاب أو تتقطع، وتستهلك بطارية أكثر وتسبب ارتفاع حرارة الجهاز.\nعلى الشاشات الصغيرة قد يكون الفرق أقل وضوحًا.</string>
-    <string name="setting_description_internal_resolution_reopen">متطلّب! يحتاج إلى جهاز قوي!\nقد تتباطأ الألعاب أو تتقطع، وتستهلك بطارية أكثر وتسبب ارتفاع حرارة الجهاز.\nعلى الشاشات الصغيرة قد يكون الفرق أقل وضوحًا.\nيُطبَّق بعد إغلاق اللعبة وإعادة فتحها.</string>
-    <string name="setting_description_demanding">متطلّب! يحتاج إلى جهاز قوي!</string>
-    <string name="setting_description_demanding_reopen">متطلّب! يحتاج إلى جهاز قوي!\nيُطبَّق بعد إغلاق اللعبة وإعادة فتحها.</string>
+    <string name="setting_description_internal_resolution">متطلّب!\nيحتاج إلى جهاز قوي!\nقد تتباطأ الألعاب وتستهلك بطارية أكثر وتسبب سخونة الجهاز.</string>
+    <string name="setting_description_internal_resolution_reopen">متطلّب!\nيحتاج إلى جهاز قوي!\nقد تتباطأ الألعاب وتستهلك بطارية أكثر وتسبب سخونة الجهاز.\nيُطبَّق بعد إغلاق اللعبة وإعادة فتحها.</string>
+    <string name="setting_description_demanding">متطلّب!\nيحتاج إلى جهاز قوي!</string>
+    <string name="setting_description_demanding_reopen">متطلّب!\nيحتاج إلى جهاز قوي!\nيُطبَّق بعد إغلاق اللعبة وإعادة فتحها.</string>
     <string name="value_resolution_native_240p">الأصلية (240p)</string>
     <string name="value_resolution_native_272p">الأصلية (272p)</string>
     <string name="value_resolution_native_480p">الأصلية (480p)</string>

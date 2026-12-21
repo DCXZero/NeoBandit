@@ -219,10 +219,10 @@
     <string name="setting_ppsspp_button_preference">Confirm button</string>
     <string name="value_psp_button_cross">✕ Cross</string>
     <string name="value_psp_button_circle">○ Circle</string>
-    <string name="setting_description_internal_resolution">Demanding! Needs a powerful device!\nGames may slow down or stutter, use more battery and overheat the device.\nOn small screens the difference may be less noticeable.</string>
-    <string name="setting_description_internal_resolution_reopen">Demanding! Needs a powerful device!\nGames may slow down or stutter, use more battery and overheat the device.\nOn small screens the difference may be less noticeable.\nApplies after closing and reopening the game.</string>
-    <string name="setting_description_demanding">Demanding! Needs a powerful device!</string>
-    <string name="setting_description_demanding_reopen">Demanding! Needs a powerful device!\nApplies after closing and reopening the game.</string>
+    <string name="setting_description_internal_resolution">Demanding!\nNeeds a powerful device!\nGames may slow down, use more battery and overheat the device.</string>
+    <string name="setting_description_internal_resolution_reopen">Demanding!\nNeeds a powerful device!\nGames may slow down, use more battery and overheat the device.\nApplies after closing and reopening the game.</string>
+    <string name="setting_description_demanding">Demanding!\nNeeds a powerful device!</string>
+    <string name="setting_description_demanding_reopen">Demanding!\nNeeds a powerful device!\nApplies after closing and reopening the game.</string>
     <string name="value_resolution_native_240p">Native (240p)</string>
     <string name="value_resolution_native_272p">Native (272p)</string>
     <string name="value_resolution_native_480p">Native (480p)</string>

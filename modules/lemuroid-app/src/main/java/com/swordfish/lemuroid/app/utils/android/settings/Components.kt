@@ -81,14 +81,15 @@ fun LemuroidSettingsPage(
 private val TV_SETTINGS_MAX_WIDTH = 880.dp
 
 /**
- * Lemuroid-S: when set (the in-game menu), every settings row has this height, whether it shows a
- * subtitle or not, and the slider becomes a single row.
+ * Lemuroid-S: when set (the in-game menu), every settings row has at least this height, whether it
+ * shows a subtitle or not (a row with a note under its title, like "applies after restarting the
+ * game", grows to fit it), and the slider becomes a single row.
  */
 val LocalCompactSettingsRowHeight = compositionLocalOf<Dp?> { null }
 
 @Composable
 private fun compactRowModifier(): Modifier =
-    LocalCompactSettingsRowHeight.current?.let { Modifier.height(it) } ?: Modifier
+    LocalCompactSettingsRowHeight.current?.let { Modifier.heightIn(min = it) } ?: Modifier
 
 /**
  * Lemuroid-S: on a game controller, Start on a focused row does what holding it does (e.g. offer
@@ -146,7 +147,7 @@ fun LemuroidSettingsMenuLink(
         ListItem(
             modifier =
                 Modifier
-                    .height(compactHeight)
+                    .heightIn(min = compactHeight)
                     .startButtonClick(onLongClick)
                     .combinedClickable(enabled = enabled, onLongClick = onLongClick, onClick = onClick),
             colors = lemuroidSettingsColor(enabled),

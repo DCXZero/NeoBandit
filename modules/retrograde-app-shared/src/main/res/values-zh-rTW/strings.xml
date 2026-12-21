@@ -159,10 +159,10 @@
     <string name="setting_ppsspp_button_preference">確認按鈕</string>
     <string name="value_psp_button_cross">✕ 叉</string>
     <string name="value_psp_button_circle">○ 圈</string>
-    <string name="setting_description_internal_resolution">高負載！需要效能強的裝置！\n遊戲可能變慢或卡頓、更耗電，並導致裝置過熱。\n在小螢幕上，差別可能不太明顯。</string>
-    <string name="setting_description_internal_resolution_reopen">高負載！需要效能強的裝置！\n遊戲可能變慢或卡頓、更耗電，並導致裝置過熱。\n在小螢幕上，差別可能不太明顯。\n關閉並重新開啟遊戲後生效。</string>
-    <string name="setting_description_demanding">高負載！需要效能強的裝置！</string>
-    <string name="setting_description_demanding_reopen">高負載！需要效能強的裝置！\n關閉並重新開啟遊戲後生效。</string>
+    <string name="setting_description_internal_resolution">高負載！\n需要效能強的裝置！\n遊戲可能變慢、更耗電並導致裝置過熱。</string>
+    <string name="setting_description_internal_resolution_reopen">高負載！\n需要效能強的裝置！\n遊戲可能變慢、更耗電並導致裝置過熱。\n關閉並重新開啟遊戲後生效。</string>
+    <string name="setting_description_demanding">高負載！\n需要效能強的裝置！</string>
+    <string name="setting_description_demanding_reopen">高負載！\n需要效能強的裝置！\n關閉並重新開啟遊戲後生效。</string>
     <string name="value_resolution_native_240p">原生 (240p)</string>
     <string name="value_resolution_native_272p">原生 (272p)</string>
     <string name="value_resolution_native_480p">原生 (480p)</string>

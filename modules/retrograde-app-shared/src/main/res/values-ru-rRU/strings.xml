@@ -159,10 +159,10 @@
     <string name="setting_ppsspp_button_preference">Кнопка подтверждения</string>
     <string name="value_psp_button_cross">✕ Крест</string>
     <string name="value_psp_button_circle">○ Круг</string>
-    <string name="setting_description_internal_resolution">Ресурсоёмко! Нужно мощное устройство!\nИгры могут тормозить или дёргаться, расходовать больше заряда и перегревать устройство.\nНа небольших экранах разница может быть менее заметна.</string>
-    <string name="setting_description_internal_resolution_reopen">Ресурсоёмко! Нужно мощное устройство!\nИгры могут тормозить или дёргаться, расходовать больше заряда и перегревать устройство.\nНа небольших экранах разница может быть менее заметна.\nПрименяется после закрытия и повторного открытия игры.</string>
-    <string name="setting_description_demanding">Ресурсоёмко! Нужно мощное устройство!</string>
-    <string name="setting_description_demanding_reopen">Ресурсоёмко! Нужно мощное устройство!\nПрименяется после закрытия и повторного открытия игры.</string>
+    <string name="setting_description_internal_resolution">Ресурсоёмко!\nНужно мощное устройство!\nИгры могут замедляться, сильнее расходовать батарею и перегревать устройство.</string>
+    <string name="setting_description_internal_resolution_reopen">Ресурсоёмко!\nНужно мощное устройство!\nИгры могут замедляться, сильнее расходовать батарею и перегревать устройство.\nПрименяется после закрытия и повторного открытия игры.</string>
+    <string name="setting_description_demanding">Ресурсоёмко!\nНужно мощное устройство!</string>
+    <string name="setting_description_demanding_reopen">Ресурсоёмко!\nНужно мощное устройство!\nПрименяется после закрытия и повторного открытия игры.</string>
     <string name="value_resolution_native_240p">Родное (240p)</string>
     <string name="value_resolution_native_272p">Родное (272p)</string>
     <string name="value_resolution_native_480p">Родное (480p)</string>

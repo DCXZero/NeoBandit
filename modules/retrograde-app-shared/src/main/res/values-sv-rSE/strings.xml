@@ -159,10 +159,10 @@
     <string name="setting_ppsspp_button_preference">Bekräftelseknapp</string>
     <string name="value_psp_button_cross">✕ Kryss</string>
     <string name="value_psp_button_circle">○ Cirkel</string>
-    <string name="setting_description_internal_resolution">Krävande! Kräver en kraftfull enhet!\nSpel kan bli långsamma eller hacka, dra mer batteri och överhetta enheten.\nPå små skärmar kan skillnaden vara mindre märkbar.</string>
-    <string name="setting_description_internal_resolution_reopen">Krävande! Kräver en kraftfull enhet!\nSpel kan bli långsamma eller hacka, dra mer batteri och överhetta enheten.\nPå små skärmar kan skillnaden vara mindre märkbar.\nGäller när spelet har stängts och öppnats igen.</string>
-    <string name="setting_description_demanding">Krävande! Kräver en kraftfull enhet!</string>
-    <string name="setting_description_demanding_reopen">Krävande! Kräver en kraftfull enhet!\nGäller när spelet har stängts och öppnats igen.</string>
+    <string name="setting_description_internal_resolution">Krävande!\nKräver en kraftfull enhet!\nSpel kan gå långsammare, dra mer batteri och överhetta enheten.</string>
+    <string name="setting_description_internal_resolution_reopen">Krävande!\nKräver en kraftfull enhet!\nSpel kan gå långsammare, dra mer batteri och överhetta enheten.\nGäller när spelet har stängts och öppnats igen.</string>
+    <string name="setting_description_demanding">Krävande!\nKräver en kraftfull enhet!</string>
+    <string name="setting_description_demanding_reopen">Krävande!\nKräver en kraftfull enhet!\nGäller när spelet har stängts och öppnats igen.</string>
     <string name="value_resolution_native_240p">Ursprunglig (240p)</string>
     <string name="value_resolution_native_272p">Ursprunglig (272p)</string>
     <string name="value_resolution_native_480p">Ursprunglig (480p)</string>

@@ -142,10 +142,10 @@
     <string name="setting_ppsspp_button_preference">Megerősítő gomb</string>
     <string name="value_psp_button_cross">✕ Kereszt</string>
     <string name="value_psp_button_circle">○ Kör</string>
-    <string name="setting_description_internal_resolution">Erőforrásigényes! Erős eszköz kell hozzá!\nA játékok lelassulhatnak vagy akadozhatnak, jobban meríthetik az akkumulátort, és túlmelegíthetik az eszközt.\nKis képernyőn a különbség kevésbé észrevehető.</string>
-    <string name="setting_description_internal_resolution_reopen">Erőforrásigényes! Erős eszköz kell hozzá!\nA játékok lelassulhatnak vagy akadozhatnak, jobban meríthetik az akkumulátort, és túlmelegíthetik az eszközt.\nKis képernyőn a különbség kevésbé észrevehető.\nA játék bezárása és újbóli megnyitása után lép életbe.</string>
-    <string name="setting_description_demanding">Erőforrásigényes! Erős eszköz kell hozzá!</string>
-    <string name="setting_description_demanding_reopen">Erőforrásigényes! Erős eszköz kell hozzá!\nA játék bezárása és újbóli megnyitása után lép életbe.</string>
+    <string name="setting_description_internal_resolution">Erőforrásigényes!\nErős eszköz kell hozzá!\nA játékok lelassulhatnak, több akkumulátort fogyaszthatnak és túlmelegíthetik az eszközt.</string>
+    <string name="setting_description_internal_resolution_reopen">Erőforrásigényes!\nErős eszköz kell hozzá!\nA játékok lelassulhatnak, több akkumulátort fogyaszthatnak és túlmelegíthetik az eszközt.\nA játék bezárása és újbóli megnyitása után lép életbe.</string>
+    <string name="setting_description_demanding">Erőforrásigényes!\nErős eszköz kell hozzá!</string>
+    <string name="setting_description_demanding_reopen">Erőforrásigényes!\nErős eszköz kell hozzá!\nA játék bezárása és újbóli megnyitása után lép életbe.</string>
     <string name="value_resolution_native_240p">Natív (240p)</string>
     <string name="value_resolution_native_272p">Natív (272p)</string>
     <string name="value_resolution_native_480p">Natív (480p)</string>

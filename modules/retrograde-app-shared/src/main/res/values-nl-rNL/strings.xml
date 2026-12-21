@@ -159,10 +159,10 @@
     <string name="setting_ppsspp_button_preference">Bevestigingsknop</string>
     <string name="value_psp_button_cross">✕ Kruis</string>
     <string name="value_psp_button_circle">○ Cirkel</string>
-    <string name="setting_description_internal_resolution">Zwaar! Vereist een krachtig apparaat!\nGames kunnen vertragen of haperen, meer batterij verbruiken en het apparaat oververhitten.\nOp kleine schermen is het verschil minder goed te zien.</string>
-    <string name="setting_description_internal_resolution_reopen">Zwaar! Vereist een krachtig apparaat!\nGames kunnen vertragen of haperen, meer batterij verbruiken en het apparaat oververhitten.\nOp kleine schermen is het verschil minder goed te zien.\nGeldt nadat de game is gesloten en opnieuw geopend.</string>
-    <string name="setting_description_demanding">Zwaar! Vereist een krachtig apparaat!</string>
-    <string name="setting_description_demanding_reopen">Zwaar! Vereist een krachtig apparaat!\nGeldt nadat de game is gesloten en opnieuw geopend.</string>
+    <string name="setting_description_internal_resolution">Zwaar!\nVereist een krachtig apparaat!\nGames kunnen trager lopen, meer batterij verbruiken en het apparaat oververhitten.</string>
+    <string name="setting_description_internal_resolution_reopen">Zwaar!\nVereist een krachtig apparaat!\nGames kunnen trager lopen, meer batterij verbruiken en het apparaat oververhitten.\nGeldt nadat de game is gesloten en opnieuw geopend.</string>
+    <string name="setting_description_demanding">Zwaar!\nVereist een krachtig apparaat!</string>
+    <string name="setting_description_demanding_reopen">Zwaar!\nVereist een krachtig apparaat!\nGeldt nadat de game is gesloten en opnieuw geopend.</string>
     <string name="value_resolution_native_240p">Native (240p)</string>
     <string name="value_resolution_native_272p">Native (272p)</string>
     <string name="value_resolution_native_480p">Native (480p)</string>

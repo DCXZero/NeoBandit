@@ -159,10 +159,10 @@
     <string name="setting_ppsspp_button_preference">Vahvistuspainike</string>
     <string name="value_psp_button_cross">✕ Risti</string>
     <string name="value_psp_button_circle">○ Ympyrä</string>
-    <string name="setting_description_internal_resolution">Raskas! Vaatii tehokkaan laitteen!\nPelit voivat hidastua tai nykiä, kuluttaa enemmän akkua ja ylikuumentaa laitteen.\nPienillä näytöillä ero voi olla vähemmän huomattava.</string>
-    <string name="setting_description_internal_resolution_reopen">Raskas! Vaatii tehokkaan laitteen!\nPelit voivat hidastua tai nykiä, kuluttaa enemmän akkua ja ylikuumentaa laitteen.\nPienillä näytöillä ero voi olla vähemmän huomattava.\nTulee voimaan, kun peli suljetaan ja avataan uudelleen.</string>
-    <string name="setting_description_demanding">Raskas! Vaatii tehokkaan laitteen!</string>
-    <string name="setting_description_demanding_reopen">Raskas! Vaatii tehokkaan laitteen!\nTulee voimaan, kun peli suljetaan ja avataan uudelleen.</string>
+    <string name="setting_description_internal_resolution">Raskas!\nVaatii tehokkaan laitteen!\nPelit voivat hidastua, kuluttaa enemmän akkua ja ylikuumentaa laitteen.</string>
+    <string name="setting_description_internal_resolution_reopen">Raskas!\nVaatii tehokkaan laitteen!\nPelit voivat hidastua, kuluttaa enemmän akkua ja ylikuumentaa laitteen.\nTulee voimaan, kun peli suljetaan ja avataan uudelleen.</string>
+    <string name="setting_description_demanding">Raskas!\nVaatii tehokkaan laitteen!</string>
+    <string name="setting_description_demanding_reopen">Raskas!\nVaatii tehokkaan laitteen!\nTulee voimaan, kun peli suljetaan ja avataan uudelleen.</string>
     <string name="value_resolution_native_240p">Alkuperäinen (240p)</string>
     <string name="value_resolution_native_272p">Alkuperäinen (272p)</string>
     <string name="value_resolution_native_480p">Alkuperäinen (480p)</string>

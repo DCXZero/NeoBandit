@@ -159,10 +159,10 @@
     <string name="setting_ppsspp_button_preference">Potvrzovací tlačítko</string>
     <string name="value_psp_button_cross">✕ Křížek</string>
     <string name="value_psp_button_circle">○ Kolečko</string>
-    <string name="setting_description_internal_resolution">Náročné! Vyžaduje výkonné zařízení!\nHry se mohou zpomalit nebo trhat, více vybíjet baterii a přehřívat zařízení.\nNa malých displejích může být rozdíl méně znatelný.</string>
-    <string name="setting_description_internal_resolution_reopen">Náročné! Vyžaduje výkonné zařízení!\nHry se mohou zpomalit nebo trhat, více vybíjet baterii a přehřívat zařízení.\nNa malých displejích může být rozdíl méně znatelný.\nProjeví se po zavření a opětovném otevření hry.</string>
-    <string name="setting_description_demanding">Náročné! Vyžaduje výkonné zařízení!</string>
-    <string name="setting_description_demanding_reopen">Náročné! Vyžaduje výkonné zařízení!\nProjeví se po zavření a opětovném otevření hry.</string>
+    <string name="setting_description_internal_resolution">Náročné!\nVyžaduje výkonné zařízení!\nHry se mohou zpomalit, víc vybíjet baterii a přehřívat zařízení.</string>
+    <string name="setting_description_internal_resolution_reopen">Náročné!\nVyžaduje výkonné zařízení!\nHry se mohou zpomalit, víc vybíjet baterii a přehřívat zařízení.\nProjeví se po zavření a opětovném otevření hry.</string>
+    <string name="setting_description_demanding">Náročné!\nVyžaduje výkonné zařízení!</string>
+    <string name="setting_description_demanding_reopen">Náročné!\nVyžaduje výkonné zařízení!\nProjeví se po zavření a opětovném otevření hry.</string>
     <string name="value_resolution_native_240p">Nativní (240p)</string>
     <string name="value_resolution_native_272p">Nativní (272p)</string>
     <string name="value_resolution_native_480p">Nativní (480p)</string>

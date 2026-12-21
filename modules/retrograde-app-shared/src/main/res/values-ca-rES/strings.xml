@@ -147,10 +147,10 @@
     <string name="setting_ppsspp_button_preference">Botó de confirmació</string>
     <string name="value_psp_button_cross">✕ Creu</string>
     <string name="value_psp_button_circle">○ Cercle</string>
-    <string name="setting_description_internal_resolution">Exigent! Cal un dispositiu potent!\nEls jocs poden anar lents o a batzegades, gastar més bateria i sobreescalfar el dispositiu.\nEn pantalles petites, la diferència pot ser menys visible.</string>
-    <string name="setting_description_internal_resolution_reopen">Exigent! Cal un dispositiu potent!\nEls jocs poden anar lents o a batzegades, gastar més bateria i sobreescalfar el dispositiu.\nEn pantalles petites, la diferència pot ser menys visible.\nS\'aplica després de tancar i tornar a obrir el joc.</string>
-    <string name="setting_description_demanding">Exigent! Cal un dispositiu potent!</string>
-    <string name="setting_description_demanding_reopen">Exigent! Cal un dispositiu potent!\nS\'aplica després de tancar i tornar a obrir el joc.</string>
+    <string name="setting_description_internal_resolution">Exigent!\nCal un dispositiu potent!\nEls jocs poden anar més lents, gastar més bateria i escalfar el dispositiu.</string>
+    <string name="setting_description_internal_resolution_reopen">Exigent!\nCal un dispositiu potent!\nEls jocs poden anar més lents, gastar més bateria i escalfar el dispositiu.\nS\'aplica després de tancar i tornar a obrir el joc.</string>
+    <string name="setting_description_demanding">Exigent!\nCal un dispositiu potent!</string>
+    <string name="setting_description_demanding_reopen">Exigent!\nCal un dispositiu potent!\nS\'aplica després de tancar i tornar a obrir el joc.</string>
     <string name="value_resolution_native_240p">Nativa (240p)</string>
     <string name="value_resolution_native_272p">Nativa (272p)</string>
     <string name="value_resolution_native_480p">Nativa (480p)</string>

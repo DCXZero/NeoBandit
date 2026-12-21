@@ -159,10 +159,10 @@
     <string name="setting_ppsspp_button_preference">Bestätigungstaste</string>
     <string name="value_psp_button_cross">✕ Kreuz</string>
     <string name="value_psp_button_circle">○ Kreis</string>
-    <string name="setting_description_internal_resolution">Anspruchsvoll! Braucht ein leistungsstarkes Gerät!\nSpiele können langsamer laufen oder ruckeln, mehr Akku verbrauchen und das Gerät überhitzen.\nAuf kleinen Bildschirmen fällt der Unterschied weniger auf.</string>
-    <string name="setting_description_internal_resolution_reopen">Anspruchsvoll! Braucht ein leistungsstarkes Gerät!\nSpiele können langsamer laufen oder ruckeln, mehr Akku verbrauchen und das Gerät überhitzen.\nAuf kleinen Bildschirmen fällt der Unterschied weniger auf.\nWirkt erst, nachdem das Spiel geschlossen und wieder geöffnet wurde.</string>
-    <string name="setting_description_demanding">Anspruchsvoll! Braucht ein leistungsstarkes Gerät!</string>
-    <string name="setting_description_demanding_reopen">Anspruchsvoll! Braucht ein leistungsstarkes Gerät!\nWirkt erst, nachdem das Spiel geschlossen und wieder geöffnet wurde.</string>
+    <string name="setting_description_internal_resolution">Anspruchsvoll!\nBraucht ein leistungsstarkes Gerät!\nSpiele können langsamer laufen, mehr Akku verbrauchen und das Gerät überhitzen.</string>
+    <string name="setting_description_internal_resolution_reopen">Anspruchsvoll!\nBraucht ein leistungsstarkes Gerät!\nSpiele können langsamer laufen, mehr Akku verbrauchen und das Gerät überhitzen.\nWirkt erst, nachdem das Spiel geschlossen und wieder geöffnet wurde.</string>
+    <string name="setting_description_demanding">Anspruchsvoll!\nBraucht ein leistungsstarkes Gerät!</string>
+    <string name="setting_description_demanding_reopen">Anspruchsvoll!\nBraucht ein leistungsstarkes Gerät!\nWirkt erst, nachdem das Spiel geschlossen und wieder geöffnet wurde.</string>
     <string name="value_resolution_native_240p">Nativ (240p)</string>
     <string name="value_resolution_native_272p">Nativ (272p)</string>
     <string name="value_resolution_native_480p">Nativ (480p)</string>
