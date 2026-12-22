@@ -45,6 +45,10 @@ FramebufferRenderer::FramebufferRenderer(
 void FramebufferRenderer::onNewFrame(const void *data, unsigned width, unsigned height, size_t pitch) {
     Renderer::onNewFrame(data, width, height, pitch);
 
+    // Lemuroid-S: some cores draw a bigger picture than the size they announce (vecx: the announced
+    // one is its software picture's): without this it's cut off, from the next frame on it isn't.
+    if (width > this->width || height > this->height) updateRenderedResolution(width, height);
+
     if (isDirty) {
         initializeBuffers();
         isDirty = false;
