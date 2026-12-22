@@ -208,6 +208,8 @@ void retro_reset() {}
 size_t retro_serialize_size() { return sizeof(frame); }
 bool retro_serialize(void* data, size_t) {
     std::memcpy(data, &frame, sizeof(frame));
+    // 4 bytes too many, as vecx does where long is 32 bits: caught when the runner has sanitizers.
+    std::memset(static_cast<char*>(data) + sizeof(frame), 0x55, 4);
     return true;
 }
 bool retro_unserialize(const void* data, size_t size) {
