@@ -103,7 +103,8 @@ std::set<std::string> namesIn(const std::string& folder) {
 
 } // namespace
 
-Session::Session(GameFile game, const DataFolder& data, const std::string& coresFolder, const std::string& filter,
+Session::Session(GameFile game, const DataFolder& data, const std::string& coresFolder,
+                 const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const std::string& filter,
                  float refreshRate, int width, int height)
         : file(std::move(game)), data(data), savesFolder(data.saves(file.system->folder)),
           statesFolder(data.states(file.system->folder)) {
@@ -114,7 +115,7 @@ Session::Session(GameFile game, const DataFolder& data, const std::string& cores
         throw std::runtime_error("This game needs BIOS files:" + list + "\n\nPut them in\n" + native(data.bios()));
     }
     try {
-        startCore(coresFolder, filter, refreshRate, width, height);
+        startCore(coresFolder, extraOptions, filter, refreshRate, width, height);
     } catch (const std::exception& error) {
         engine().destroy();
         startIsGood();
@@ -123,7 +124,8 @@ Session::Session(GameFile game, const DataFolder& data, const std::string& cores
     }
 }
 
-void Session::startCore(const std::string& coresFolder, const std::string& filter, float refreshRate, int width, int height) {
+void Session::startCore(const std::string& coresFolder,
+                        const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const std::string& filter, float refreshRate, int width, int height) {
     const auto corePath = files::join(coresFolder, coreFileName(*file.core));
     if (!files::exists(corePath)) throw std::runtime_error("The core is missing: " + native(corePath));
     logLine("Game: " + file.fileName + " (" + file.system->id + ", " + file.core->coreName + ")");
@@ -132,6 +134,7 @@ void Session::startCore(const std::string& coresFolder, const std::string& filte
     for (const auto& option : lemuroid::coreoptions::optionsForCore(*file.config, {}, file.fileName)) {
         variables.push_back({option.key, option.value, ""});
     }
+    for (const auto& option : extraOptions) variables.push_back({option.key, option.value, ""});
     // Cores with their own save files: arcade ones share the saves folder with the others.
     const auto own = saves::coreSavesInMainFolder(file.config->coreId);
     const auto coreSaves = own ? data.saves(*own) : data.saves("cores");

@@ -172,7 +172,7 @@ void App::open(const std::string& path) {
         createContext();
         int width = 0, height = 0;
         SDL_GetWindowSizeInPixels(window, &width, &height);
-        session = std::make_unique<Session>(std::move(*game), *data, coresFolder, filter, vsync ? refreshRate : 0, width, height);
+        session = std::make_unique<Session>(std::move(*game), *data, coresFolder, options.coreOptions, filter, vsync ? refreshRate : 0, width, height);
         controls.setGame(session->game().system, session->game().config);
         SDL_SetWindowTitle(window, (session->game().title() + " - " + NAME).c_str());
         pausedByUser = paused = fastForward = false;

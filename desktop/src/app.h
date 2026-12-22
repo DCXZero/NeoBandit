@@ -23,6 +23,8 @@ struct Options {
     /** For automatic tests: quit after this many frames, with no windows to click. */
     std::optional<unsigned> frames;
     std::string screenshot;
+    /** Core options set over the app's. */
+    std::vector<lemuroid::catalog::CoreVariable> coreOptions;
 };
 
 /** The window: opens games, runs them and answers the keys. */

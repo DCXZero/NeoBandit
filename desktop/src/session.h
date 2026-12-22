@@ -19,7 +19,8 @@ namespace app {
 class Session {
 public:
     /** Starts the game. Throws, with a message for the user, if it can't. */
-    Session(GameFile game, const DataFolder& data, const std::string& coresFolder, const std::string& filter,
+    Session(GameFile game, const DataFolder& data, const std::string& coresFolder,
+            const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const std::string& filter,
             float refreshRate, int width, int height);
     /** Saves and unloads the game. */
     ~Session();
@@ -43,7 +44,8 @@ public:
     std::string takeMessage();
 
 private:
-    void startCore(const std::string& coresFolder, const std::string& filter, float refreshRate, int width, int height);
+    void startCore(const std::string& coresFolder,
+                   const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const std::string& filter, float refreshRate, int width, int height);
     void chooseControllers();
     void loadBatterySave();
     void writeBatterySave();

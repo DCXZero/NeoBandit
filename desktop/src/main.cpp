@@ -45,7 +45,11 @@ int main(int argc, char** argv) {
         if (argument == "--data" && hasValue) options.dataFolder = argv[++i];
         else if (argument == "--cores" && hasValue) options.coresFolder = argv[++i];
         else if (argument == "--frames" && hasValue) options.frames = unsigned(std::strtoul(argv[++i], nullptr, 10));
-        else if (argument == "--check-cores" && hasValue) return checkCores(argv[++i]);
+        else if (argument == "--option" && hasValue) {
+            const std::string option = argv[++i];
+            const auto equals = option.find('=');
+            if (equals != std::string::npos) options.coreOptions.push_back({option.substr(0, equals), option.substr(equals + 1)});
+        } else if (argument == "--check-cores" && hasValue) return checkCores(argv[++i]);
         else if (argument == "--screenshot" && hasValue) options.screenshot = argv[++i];
         else options.game = argument;
     }
