@@ -117,6 +117,11 @@ void GameDelegate::paint(QPainter* painter, const QStyleOptionViewItem& option, 
         painter->setOpacity(0.6);
         painter->drawPixmap(QRect(box.center().x() - side / 2, box.center().y() - side / 2, side, side), icon);
         painter->setOpacity(1);
+        if (covers.isDownloading(game)) {
+            painter->setPen(palette.color(QPalette::PlaceholderText));
+            painter->drawText(box.adjusted(4, 0, -4, -6), Qt::AlignBottom | Qt::AlignHCenter,
+                              option.fontMetrics.elidedText("Downloading...", Qt::ElideRight, box.width() - 8));
+        }
     }
     if (game.favorite) {
         auto font = option.font;

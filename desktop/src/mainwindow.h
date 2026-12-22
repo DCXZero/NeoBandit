@@ -85,11 +85,15 @@ private:
     /** True if the key was for the app or the game, and nothing else should see it. */
     bool gameKey(const QKeyEvent& event, bool down);
     bool shortcut(const QKeyEvent& event);
+    /** F11 and Alt+Enter, or Escape in full screen. */
+    bool fullscreenKey(const QKeyEvent& event);
     void run(Action action, bool down);
     void setPaused(bool pause);
     void updateBackground();
     void updateCursor();
     void setFilter(const QString& filter);
+    void updateFilter();
+    void showCoversProgress(int done, int all);
     void nextFilter();
     void setFullscreen(bool full);
     void setCoverSize(int size);
@@ -123,6 +127,9 @@ private:
     QAction* fpsAction = nullptr;
     QAction* fullscreenAction = nullptr;
     QActionGroup* filterActions = nullptr;
+    QActionGroup* qualityActions = nullptr;
+    QMenu* qualityMenu = nullptr;
+    QWidget* coversPanel = nullptr;
     QActionGroup* slotActions = nullptr;
     /** Menu entries that show their key, with their text without it. */
     std::vector<std::pair<QAction*, Action>> keyedActions;
@@ -132,6 +139,8 @@ private:
     int launches = 0;
     bool playing = false, keyboardGame = false, touchGame = false;
     bool paused = false, wasMaximized = false, behindDialog = false, closing = false, anyFailed = false;
+    /** Ours: on Windows Qt can lose track of it, and then neither its keys nor showNormal() leave it. */
+    bool fullscreen = false;
     int slot = 0;
     Bindings keyboard;
     std::vector<Controls::Gamepad> gamepads;

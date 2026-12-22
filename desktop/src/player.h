@@ -37,7 +37,7 @@ struct Launch {
     QOpenGLContext* context = nullptr;
     int width = 0, height = 0;
     float refreshRate = 60;
-    std::string filter = "auto";
+    VideoFilter filter;
     float volume = 1;
     /** The user's core settings, every core's. */
     std::vector<lemuroid::coreoptions::StoredValue> choices;
@@ -80,7 +80,7 @@ public:
     /** The app isn't in front: the game waits. */
     void setInBackground(bool background);
     void setFastForward(bool fast);
-    void setFilter(const std::string& filter);
+    void setFilter(const VideoFilter& filter);
     void setVolume(float volume);
     void setShowFps(bool show);
     void setOption(const std::string& coreId, const lemuroid::catalog::CoreVariable& option);
@@ -96,8 +96,8 @@ public:
     /** The window was uncovered: a paused game has no next picture to fill it with. */
     void drawAgain();
     void setRefreshRate(float rate);
-    /** Shows a line of text over the picture for a moment. */
-    void tell(const std::string& text);
+    /** Shows a line of text over the picture for a moment. [hint]: only if nothing else is being told. */
+    void tell(const std::string& text, bool hint = false);
 
     /** Saves and closes the game, waiting for it at most this long: the computer is turning off. */
     void closeNow(int milliseconds);

@@ -40,6 +40,11 @@ const std::vector<std::pair<QString, QString>>& videoFilters() {
     return filters;
 }
 
+const QStringList& hdQualities() {
+    static const QStringList names = {"Low", "Medium", "High"};
+    return names;
+}
+
 namespace {
 
 QString native(const std::string& path) { return QDir::toNativeSeparators(QString::fromStdString(path)); }
@@ -151,8 +156,18 @@ QWidget* SettingsDialog::videoPage() {
     auto* filter = new QComboBox;
     for (const auto& [id, name] : videoFilters()) filter->addItem(name, id);
     filter->setCurrentIndex(std::max(0, filter->findData(settings.filter())));
-    connect(filter, &QComboBox::activated, this, [this, filter] { settings.setFilter(filter->currentData().toString()); emit filterChanged(); });
+    auto* quality = new QComboBox;
+    quality->addItems(hdQualities());
+    quality->setCurrentIndex(settings.hdQuality());
+    quality->setEnabled(settings.filter() == "hd");
+    connect(filter, &QComboBox::activated, this, [this, filter, quality] {
+        settings.setFilter(filter->currentData().toString());
+        quality->setEnabled(settings.filter() == "hd");
+        emit filterChanged();
+    });
+    connect(quality, &QComboBox::activated, this, [this](int chosen) { settings.setHdQuality(chosen); emit filterChanged(); });
     form->addRow("Video filter", filter);
+    form->addRow("HD mode quality", quality);
 
     auto check = [&](const QString& name, bool value, auto change) {
         auto* box = new QCheckBox(name);

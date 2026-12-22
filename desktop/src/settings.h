@@ -10,6 +10,7 @@
 
 #include "bindings.h"
 #include "coreoptions/coreoptions.h"
+#include "session.h"
 
 namespace app {
 
@@ -27,14 +28,18 @@ public:
 
     QString filter() const { return store.value("video/filter", "auto").toString(); }
     void setFilter(const QString& filter) { store.setValue("video/filter", filter); }
-    bool startFullscreen() const { return store.value("video/fullscreen", false).toBool(); }
+    /** 0 (low) to 2 (high): how much work HD mode gives the graphics card. */
+    int hdQuality() const { return qBound(0, store.value("video/hdQuality", 2).toInt(), 2); }
+    void setHdQuality(int quality) { store.setValue("video/hdQuality", quality); }
+    VideoFilter videoFilter() const { return {filter().toStdString(), lemuroid::video::HdQuality(hdQuality())}; }
+    bool startFullscreen() const { return store.value("video/fullscreen", true).toBool(); }
     void setStartFullscreen(bool on) { store.setValue("video/fullscreen", on); }
     bool showFps() const { return store.value("video/fps", false).toBool(); }
     void setShowFps(bool on) { store.setValue("video/fps", on); }
-    bool pauseInBackground() const { return store.value("video/pauseInBackground", true).toBool(); }
+    bool pauseInBackground() const { return store.value("video/pauseInBackground", false).toBool(); }
     void setPauseInBackground(bool on) { store.setValue("video/pauseInBackground", on); }
     /** 0 to 100. */
-    int volume() const { return qBound(0, store.value("audio/volume", 100).toInt(), 100); }
+    int volume() const { return qBound(0, store.value("audio/volume", 50).toInt(), 100); }
     void setVolume(int volume) { store.setValue("audio/volume", volume); }
 
     /** Core settings, under the same keys as on Android. */

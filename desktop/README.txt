@@ -10,6 +10,7 @@ Needs 64-bit Windows 10 or 11 and a graphics driver with OpenGL 3 or newer.
 Double-click a game to play it. Ctrl+O, or dropping a file on the window, opens a game that isn't in the library.
 Right-click a game to add it to your favorites. F1 shows the keys. The settings are in File > Settings.
 Keys and gamepad buttons can be changed in the settings, under Controls.
+Games start in full screen: F11 or Escape leaves it, and shows the menus. File > Settings > Video and sound turns it off.
 Gamepads work when plugged in, before or during a game.
 
 Cheats: F4 during a game, or Game > Cheats. RetroArch's are downloaded, and you can add or import your own.

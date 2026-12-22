@@ -12,11 +12,20 @@
 #include "coreoptions/coreoptions.h"
 #include "datafolder.h"
 #include "gamefile.h"
+#include "video/shaders.h"
 
 namespace app {
 
 /** Called once the core says which OpenGL it needs, before anything is drawn. */
 using PrepareGraphics = std::function<void(bool coreProfile, std::pair<unsigned, unsigned> version)>;
+
+/** What draws the game's picture. */
+struct VideoFilter {
+    /** "auto", "hd", "crt"... */
+    std::string id = "auto";
+    /** Only for "hd". */
+    lemuroid::video::HdQuality hdQuality = lemuroid::video::HdQuality::High;
+};
 
 /**
  * A running game: its core, battery save, save states and autosave. Files have the names and format
@@ -27,7 +36,7 @@ public:
     /** Starts the game. Throws, with a message for the user, if it can't. */
     Session(GameFile game, const DataFolder& data, const std::string& coresFolder,
             const std::vector<lemuroid::coreoptions::StoredValue>& choices,
-            const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const std::string& filter,
+            const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const VideoFilter& filter,
             float refreshRate, int width, int height, const PrepareGraphics& prepareGraphics);
     /** Saves and unloads the game. */
     ~Session();
@@ -40,7 +49,7 @@ public:
     void pause();
     void resume();
 
-    void setFilter(const std::string& filter);
+    void setFilter(const VideoFilter& filter);
     bool saveState(int slot);
     bool loadState(int slot);
     /** The next disc's number (from 1), or nothing if there's only one. */
@@ -53,7 +62,7 @@ public:
 private:
     void startCore(const std::string& coresFolder,
                    const std::vector<lemuroid::coreoptions::StoredValue>& choices,
-                   const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const std::string& filter,
+                   const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const VideoFilter& filter,
                    float refreshRate, int width, int height, const PrepareGraphics& prepareGraphics);
     void chooseControllers();
     void loadBatterySave();

@@ -19,7 +19,6 @@
 #include "saves/saves.h"
 #include "saves/statefiles.h"
 #include "util/files.h"
-#include "video/shaders.h"
 
 namespace saves = lemuroid::saves;
 namespace files = lemuroid::files;
@@ -55,10 +54,10 @@ std::string native(const std::string& path) {
     return {text.begin(), text.end()};
 }
 
-ShaderManager::Config shaderConfig(const std::string& systemId, const std::string& filter) {
+ShaderManager::Config shaderConfig(const std::string& systemId, const VideoFilter& filter) {
     using Type = ShaderManager::Type;
-    const bool hd = filter == "hd";
-    const auto choice = video::chooseShader(systemId, hd, video::HdQuality::High, hd ? "auto" : filter, true);
+    const bool hd = filter.id == "hd";
+    const auto choice = video::chooseShader(systemId, hd, filter.hdQuality, hd ? "auto" : filter.id, true);
     std::unordered_map<std::string, std::string> params;
     auto upscaler = [&](bool newer) {
         params["BLEND_MIN_CONTRAST_EDGE"] = std::to_string(choice.blendMinContrastEdge);
@@ -108,7 +107,7 @@ std::set<std::string> namesIn(const std::string& folder) {
 
 Session::Session(GameFile game, const DataFolder& data, const std::string& coresFolder,
                  const std::vector<lemuroid::coreoptions::StoredValue>& choices,
-                 const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const std::string& filter,
+                 const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const VideoFilter& filter,
                  float refreshRate, int width, int height, const PrepareGraphics& prepareGraphics)
         : file(std::move(game)), data(data), savesFolder(data.saves(file.system->folder)),
           statesFolder(data.states(file.system->folder)) {
@@ -130,7 +129,7 @@ Session::Session(GameFile game, const DataFolder& data, const std::string& cores
 
 void Session::startCore(const std::string& coresFolder,
                         const std::vector<lemuroid::coreoptions::StoredValue>& choices,
-                        const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const std::string& filter,
+                        const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const VideoFilter& filter,
                         float refreshRate, int width, int height, const PrepareGraphics& prepareGraphics) {
     const auto corePath = files::join(coresFolder, coreFileName(*file.core));
     if (!files::exists(corePath)) throw std::runtime_error("The core is missing: " + native(corePath));
@@ -214,7 +213,7 @@ void Session::pause() {
 
 void Session::resume() { engine().resume(); }
 
-void Session::setFilter(const std::string& filter) { engine().setShaderConfig(shaderConfig(file.system->id, filter)); }
+void Session::setFilter(const VideoFilter& filter) { engine().setShaderConfig(shaderConfig(file.system->id, filter)); }
 
 std::string Session::takeMessage() { return std::exchange(message, {}); }
 

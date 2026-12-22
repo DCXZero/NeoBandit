@@ -20,6 +20,7 @@
 #include <QMessageBox>
 #include <QMimeData>
 #include <QOpenGLContext>
+#include <QProgressBar>
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QScrollBar>
@@ -89,6 +90,17 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     setCentralWidget(pages);
     createMenus();
     statusBar()->setSizeGripEnabled(false);
+    coversPanel = new QWidget;
+    auto* coversLayout = new QHBoxLayout(coversPanel);
+    coversLayout->setContentsMargins(0, 0, 8, 0);
+    coversLayout->addStretch();
+    coversLayout->addWidget(new QLabel);
+    auto* coversBar = new QProgressBar;
+    coversBar->setFixedSize(140, 12);
+    coversBar->setTextVisible(false);
+    coversLayout->addWidget(coversBar);
+    statusBar()->addPermanentWidget(coversPanel);
+    coversPanel->hide();
 
     const std::string cores = options.coresFolder.empty() ? (programFolder + "/cores").toStdString() : options.coresFolder;
     player = std::make_unique<Player>(data, cores, view, [this](const std::string& name, const std::vector<const catalog::GameSystem*>& systems) {
@@ -116,6 +128,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         if (playing && ((!behindDialog && QApplication::activePopupWidget() == nullptr) || !down)) run(action, down);
     });
     updateControls();
+    updateFilter();
     player->setShowFps(settings.showFps());
     if (options.frames) player->stopAfter(*options.frames, options.screenshot);
 
@@ -140,7 +153,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         }
         player->input(event);
     });
-    connect(view, &GameView::doubleClicked, this, [this] { if (playing && !touchGame) setFullscreen(!isFullScreen()); });
+    connect(view, &GameView::doubleClicked, this, [this] { if (playing && !touchGame) setFullscreen(!fullscreen); });
     connect(view, &QWindow::screenChanged, this, [this](QScreen* screen) {
         if (screen != nullptr) player->setRefreshRate(float(screen->refreshRate()));
     });
@@ -156,6 +169,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         statusBar()->showMessage(problem.isEmpty() ? QString("%1 games").arg(count) : "This folder can't be read: " + QDir::toNativeSeparators(problem));
         updateEmptyText();
     });
+    connect(&covers, &Covers::progress, this, &MainWindow::showCoversProgress);
     connect(&covers, &Covers::ready, grid->viewport(), qOverload<>(&QWidget::update));
     covers.setDownloads(settings.downloadCovers());
 
@@ -227,8 +241,14 @@ void MainWindow::createMenus() {
         auto* action = filterMenu->addAction(name, this, [this, id = id] { setFilter(id); });
         action->setCheckable(true);
         action->setData(id);
-        action->setChecked(id == settings.filter());
         filterActions->addAction(action);
+    }
+    qualityMenu = viewMenu->addMenu("&HD mode quality");
+    qualityActions = new QActionGroup(this);
+    for (int i = 0; i < int(hdQualities().size()); i++) {
+        auto* action = qualityMenu->addAction(hdQualities()[i], this, [this, i] { settings.setHdQuality(i); updateFilter(); });
+        action->setCheckable(true);
+        qualityActions->addAction(action);
     }
     fpsAction = keyed(viewMenu->addAction("Show &FPS", this, [this](bool on) {
         settings.setShowFps(on);
@@ -240,7 +260,7 @@ void MainWindow::createMenus() {
     viewMenu->addAction("&Bigger covers", QKeySequence("Ctrl++"), this, [this] { setCoverSize(settings.coverSize() + 20); });
     viewMenu->addAction("S&maller covers", QKeySequence("Ctrl+-"), this, [this] { setCoverSize(settings.coverSize() - 20); });
     viewMenu->addSeparator();
-    fullscreenAction = keyed(viewMenu->addAction("F&ull screen", this, [this] { setFullscreen(!isFullScreen()); }), Action::FullScreen);
+    fullscreenAction = keyed(viewMenu->addAction("F&ull screen", this, [this] { setFullscreen(!fullscreen); }), Action::FullScreen);
     fullscreenAction->setCheckable(true);
 
     auto* help = menuBar()->addMenu("&Help");
@@ -425,7 +445,7 @@ void MainWindow::updateActions() {
     pauseAction->setChecked(paused);
     // DOS games get F1 too.
     keysAction->setShortcut(keyboardGame ? QKeySequence() : QKeySequence(Qt::Key_F1));
-    fullscreenAction->setChecked(isFullScreen());
+    fullscreenAction->setChecked(fullscreen);
 }
 
 void MainWindow::rescan() {
@@ -469,7 +489,7 @@ void MainWindow::showSettings() {
     connect(player.get(), &Player::gamepadsChanged, &controls, &ControlsPage::setGamepads);
     connect(&dialog, &SettingsDialog::foldersChanged, this, [this] { library.scan(settings.gameFolders()); updateEmptyText(); });
     connect(&dialog, &SettingsDialog::coversChanged, this, [this] { covers.setDownloads(settings.downloadCovers()); });
-    connect(&dialog, &SettingsDialog::filterChanged, this, [this] { setFilter(settings.filter()); });
+    connect(&dialog, &SettingsDialog::filterChanged, this, &MainWindow::updateFilter);
     connect(&dialog, &SettingsDialog::showFpsChanged, this, [this] {
         fpsAction->setChecked(settings.showFps());
         player->setShowFps(settings.showFps());
@@ -586,7 +606,7 @@ void MainWindow::openGame(const QString& path, const catalog::GameSystem* system
     Launch launch;
     launch.path = QDir::fromNativeSeparators(path).toStdString();
     launch.system = system;
-    launch.filter = settings.filter().toStdString();
+    launch.filter = settings.videoFilter();
     launch.volume = float(settings.volume()) / 100;
     launch.choices = settings.coreChoices();
     launch.extraOptions = options.coreOptions;
@@ -631,7 +651,17 @@ void MainWindow::gameStarted(const QString& path, const QString& systemId, const
     setWindowTitle(title + " - " + NAME);
     statusBar()->hide();
     if (!playingPath.isEmpty()) library.setPlayed(playingPath);
-    if (settings.startFullscreen() && !options.frames && !closing) setFullscreen(true);
+    if (settings.startFullscreen() && !options.frames && !closing) {
+        setFullscreen(true);
+        // The menus went away with no hint of how to get them back.
+        const auto& keys = keyboard.of(Action::FullScreen);
+        QStringList names;
+        // DOS games keep it for themselves.
+        if (!keyboardGame) names << "Escape";
+        if (!keys.empty()) names << QString::fromStdString(keyName(keys.front()));
+        if (names.isEmpty()) names << "Alt+Enter";
+        player->tell(("Leave full screen: " + names.join(" or ")).toStdString(), true);
+    }
     updateCursor();
     updateActions();
     updateBackground();
@@ -660,7 +690,7 @@ void MainWindow::gameStopped(qint64 seconds) {
         close();
         return;
     }
-    if (isFullScreen()) setFullscreen(false);
+    setFullscreen(false);
     setWindowTitle(NAME);
     statusBar()->show();
     statusBar()->clearMessage();
@@ -686,6 +716,10 @@ bool MainWindow::eventFilter(QObject* object, QEvent* event) {
     if ((type == QEvent::KeyPress || type == QEvent::KeyRelease) && object->isWindowType() && pages->currentWidget() == gamePage &&
         QApplication::activeModalWidget() == nullptr && QApplication::activePopupWidget() == nullptr) {
         if (gameKey(*static_cast<QKeyEvent*>(event), type == QEvent::KeyPress)) return true;
+    } else if (type == QEvent::KeyPress && object->isWindowType() && !playing && QApplication::activeModalWidget() == nullptr &&
+               QApplication::activePopupWidget() == nullptr) {
+        // The library, or a game that is starting.
+        if (fullscreenKey(*static_cast<QKeyEvent*>(event))) return true;
     } else if (type == QEvent::KeyRelease && object->isWindowType() && playing) {
         // Pressed in the game, let go over a menu.
         gameKey(*static_cast<QKeyEvent*>(event), false);
@@ -698,6 +732,8 @@ bool MainWindow::gameKey(const QKeyEvent& event, bool down) {
     const bool control = (event.modifiers() & Qt::ControlModifier) != 0, alt = (event.modifiers() & Qt::AltModifier) != 0;
     // DOS games get them all, unless Ctrl is held.
     const bool everyKey = keyboardGame && !control && !paused;
+    // Except the one that leaves full screen; their Escape is their own.
+    if (down && (!everyKey || event.key() != Qt::Key_Escape) && fullscreenKey(event)) return true;
     if (down && !event.isAutoRepeat() && !everyKey && shortcut(event)) return true;
     // Whatever is let go reaches the game: Ctrl or Alt may not have been held when it was pressed.
     const auto pressed = toSdl(event, down);
@@ -708,12 +744,20 @@ bool MainWindow::gameKey(const QKeyEvent& event, bool down) {
     return !forMenu;
 }
 
+bool MainWindow::fullscreenKey(const QKeyEvent& event) {
+    const bool enter = event.key() == Qt::Key_Return || event.key() == Qt::Key_Enter;
+    const bool alt = (event.modifiers() & Qt::AltModifier) != 0;
+    const auto* action = keyboard.find(toSdl(event, true).key.scancode);
+    // A letter chosen for it is also for writing, in the search and in DOS.
+    const bool chosen = !alt && action != nullptr && *action == Action::FullScreen &&
+                        ((playing && !keyboardGame) || event.text().isEmpty() || !event.text().front().isPrint());
+    if (!(alt && enter) && !chosen && !(event.key() == Qt::Key_Escape && fullscreen)) return false;
+    if (!event.isAutoRepeat()) setFullscreen(event.key() == Qt::Key_Escape ? false : !fullscreen);
+    return true;
+}
+
 bool MainWindow::shortcut(const QKeyEvent& event) {
-    if ((event.modifiers() & Qt::AltModifier) != 0) {
-        if (event.key() != Qt::Key_Return && event.key() != Qt::Key_Enter) return false;
-        setFullscreen(!isFullScreen());
-        return true;
-    }
+    if ((event.modifiers() & Qt::AltModifier) != 0) return false;
     if ((event.modifiers() & Qt::ControlModifier) != 0) {
         // The picture is a window of its own: the menus' shortcuts may not see its keys.
         const QKeySequence keys(event.keyCombination());
@@ -726,10 +770,6 @@ bool MainWindow::shortcut(const QKeyEvent& event) {
     }
     if (event.key() == Qt::Key_F1) {
         showKeys();
-        return true;
-    }
-    if (event.key() == Qt::Key_Escape && isFullScreen()) {
-        setFullscreen(false);
         return true;
     }
     const auto* action = keyboard.find(toSdl(event, true).key.scancode);
@@ -759,7 +799,7 @@ void MainWindow::run(Action action, bool down) {
         case Action::NextDisc: player->nextDisk(); break;
         case Action::Reset: player->reset(); break;
         case Action::Cheats: showCheats(); break;
-        case Action::FullScreen: setFullscreen(!isFullScreen()); break;
+        case Action::FullScreen: setFullscreen(!fullscreen); break;
         default: break;
     }
 }
@@ -783,7 +823,16 @@ void MainWindow::changeEvent(QEvent* event) {
     QMainWindow::changeEvent(event);
     if (event->type() == QEvent::WindowStateChange) {
         updateBackground();
-        if (fullscreenAction != nullptr) fullscreenAction->setChecked(isFullScreen());
+#ifndef _WIN32
+        // The window manager has its own keys for it.
+        if (fullscreen != isFullScreen() && !isMinimized()) {
+            fullscreen = isFullScreen();
+            menuBar()->setVisible(!fullscreen);
+            statusBar()->setVisible(!fullscreen && !playing);
+            updateCursor();
+        }
+#endif
+        if (fullscreenAction != nullptr) fullscreenAction->setChecked(fullscreen);
     }
 }
 
@@ -797,8 +846,25 @@ void MainWindow::updateBackground() {
 
 void MainWindow::setFilter(const QString& chosen) {
     settings.setFilter(chosen);
-    for (auto* action : filterActions->actions()) if (action->data().toString() == chosen) action->setChecked(true);
-    player->setFilter(chosen.toStdString());
+    updateFilter();
+}
+
+/** The filter in the settings, to the game and the menus. */
+void MainWindow::updateFilter() {
+    for (auto* action : filterActions->actions()) if (action->data().toString() == settings.filter()) action->setChecked(true);
+    qualityActions->actions().at(settings.hdQuality())->setChecked(true);
+    qualityMenu->setEnabled(settings.filter() == "hd");
+    player->setFilter(settings.videoFilter());
+}
+
+void MainWindow::showCoversProgress(int done, int all) {
+    coversPanel->findChild<QLabel*>()->setText(QString("Downloading covers: %1 of %2").arg(done).arg(all));
+    auto* bar = coversPanel->findChild<QProgressBar*>();
+    bar->setRange(0, std::max(1, all));
+    bar->setValue(done);
+    coversPanel->setVisible(done < all);
+    // Their places in the grid say it too.
+    grid->viewport()->update();
 }
 
 void MainWindow::nextFilter() {
@@ -810,8 +876,12 @@ void MainWindow::nextFilter() {
 }
 
 void MainWindow::setFullscreen(bool full) {
-    if (full == isFullScreen()) return;
+    if (full == fullscreen) return;
+    fullscreen = full;
+    const bool known = isFullScreen();
     if (full) {
+        // The app may be closed from here.
+        if (!options.frames) settings.setWindowGeometry(saveGeometry());
         wasMaximized = isMaximized();
         menuBar()->hide();
         statusBar()->hide();
@@ -819,18 +889,27 @@ void MainWindow::setFullscreen(bool full) {
     } else {
         menuBar()->show();
         statusBar()->setVisible(!playing);
+        // Qt thinks that it already left, and would do nothing: this reminds it.
+        if (!known) showFullScreen();
         if (wasMaximized) showMaximized();
         else showNormal();
     }
+    // The menu bar may have had the keyboard.
+    if (playing && !behindDialog) {
+        gamePage->setFocus();
+        view->requestActivate();
+    }
+    logLine(std::string("Full screen ") + (full ? "on" : "off") + ": " + std::to_string(width()) + "x" + std::to_string(height()) +
+            (full == isFullScreen() ? "" : ", but Qt says otherwise") + (full || known ? "" : " (Qt had lost track of it)"));
     updateCursor();
     updateActions();
 }
 
 /** Hidden in full screen, except for touch screens. */
-void MainWindow::updateCursor() { view->setCursor(isFullScreen() && !touchGame ? Qt::BlankCursor : Qt::ArrowCursor); }
+void MainWindow::updateCursor() { view->setCursor(fullscreen && !touchGame ? Qt::BlankCursor : Qt::ArrowCursor); }
 
 void MainWindow::closeEvent(QCloseEvent* event) {
-    if (!isFullScreen() && !options.frames) settings.setWindowGeometry(saveGeometry());
+    if (!fullscreen && !options.frames) settings.setWindowGeometry(saveGeometry());
     settings.setSplitter(splitter->saveState());
     // Closes once the game is saved: a frozen core can't stop the window from answering.
     if (launches > 0) {

@@ -68,8 +68,10 @@ void Covers::setDownloads(bool on) {
     for (const auto& request : waiting) {
         pending.remove(request.key);
         missing.insert(request.key);
+        online.remove(request.key);
     }
     waiting.clear();
+    tellProgress();
 }
 
 void Covers::retry() {
@@ -147,6 +149,9 @@ void Covers::queueDownload(Request request) {
         missing.insert(request.key);
         return;
     }
+    online.insert(request.key);
+    asked++;
+    tellProgress();
     // The last ones asked for are the ones on the screen.
     waiting.push_front(std::move(request));
     startDownloads();
@@ -161,13 +166,26 @@ void Covers::startDownloads() {
     }
 }
 
+void Covers::downloadEnded(const QString& key) {
+    downloading--;
+    online.remove(key);
+    tellProgress();
+}
+
+void Covers::tellProgress() {
+    emit progress(asked - int(online.size()), asked);
+    if (online.isEmpty()) asked = 0;
+}
+
 void Covers::download(Request request) {
     if (request.urls.isEmpty()) {
         logLine("No cover: " + request.title.toStdString() + " (" + request.system + ")" +
                 (request.problem.isEmpty() ? "" : ", " + request.problem.toStdString()));
-        downloading--;
         pending.remove(request.key);
         missing.insert(request.key);
+        downloadEnded(request.key);
+        // Its picture no longer says that it's on its way.
+        emit ready();
         startDownloads();
         return;
     }
@@ -194,7 +212,7 @@ void Covers::download(Request request) {
             if (image.width() > LARGEST.width() || image.height() > LARGEST.height()) {
                 image = image.scaled(LARGEST, Qt::KeepAspectRatio, Qt::SmoothTransformation);
             }
-            downloading--;
+            downloadEnded(request.key);
             show(request.key, image);
             startDownloads();
             return;

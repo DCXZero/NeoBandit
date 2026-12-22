@@ -73,7 +73,7 @@ QString keysHelp(const Bindings& keys) {
     row("Leave full screen", "Escape");
     row("Touch screen", "Mouse");
     return text + "</table><p>On N64, 3DS and Dreamcast the d-pad's keys move the stick, and the stick's the d-pad.<br>"
-                  "DOS games get every key: hold Ctrl for the app's.<br>"
+                  "DOS games get every key except the full screen one: hold Ctrl for the app's.<br>"
                   "Change them in File &gt; Settings &gt; Controls.</p>";
 }
 

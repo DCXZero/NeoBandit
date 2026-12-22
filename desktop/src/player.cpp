@@ -104,7 +104,7 @@ void Player::setFastForward(bool fast) {
     });
 }
 
-void Player::setFilter(const std::string& filter) {
+void Player::setFilter(const VideoFilter& filter) {
     post([this, filter] {
         if (!session) return;
         session->setFilter(filter);
@@ -201,8 +201,9 @@ void Player::reset() {
     tell("Reset");
 }
 
-void Player::tell(const std::string& text) {
-    post([this, text] {
+void Player::tell(const std::string& text, bool hint) {
+    post([this, text, hint] {
+        if (hint && !message.empty()) return;
         message = text;
         messageEnd = steady_clock::now() + std::chrono::seconds(3);
         redraw = true;

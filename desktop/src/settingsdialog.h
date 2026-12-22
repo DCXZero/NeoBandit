@@ -15,6 +15,8 @@ namespace app {
 
 /** Video filters: what's stored and its name. */
 const std::vector<std::pair<QString, QString>>& videoFilters();
+/** Their names, from 0 (low). */
+const QStringList& hdQualities();
 
 /** The settings. Each change is kept at once; the signals tell the parts that show it now. */
 class SettingsDialog : public QDialog {
