@@ -121,10 +121,29 @@ std::optional<GameMetadata> findArcadeGame(const File& file, const Candidates& c
     return std::nullopt;
 }
 
-std::optional<GameMetadata> findByFilename(const Candidates& candidates) {
+/**
+ * The game of a row found by its file's name. The database has hacks and translations under the name
+ * of the game they're made from ("Pokemon Glazed [Hack by ...]", in "Pokemon - Emerald Version (USA,
+ * Europe).gba"): a file with that name is the original.
+ */
+GameMetadata fromFileName(const File& file, const Rom& rom) {
+    const std::string original = withoutExtension(file.name);
+    const auto has = [](const std::string& text, std::string_view part) { return text.find(part) != std::string::npos; };
+    const bool changed = rom.name && *rom.name != original && (has(*rom.name, "[Hack by ") || has(*rom.name, "[T-") || has(*rom.name, "[T+"));
+    // Named after a region, with none of the tags of what was changed.
+    if (!changed || !has(original, "(") || has(original, "[")) return fromRom(rom);
+    // Whoever made the hack didn't make the original.
+    Rom game;
+    game.name = original;
+    game.system = rom.system;
+    game.romName = rom.romName;
+    return fromRom(game);
+}
+
+std::optional<GameMetadata> findByFilename(const File& file, const Candidates& candidates) {
     const auto& rom = candidates.byFileName;
     if (!rom || !systemOf(*rom).scanOptions.scanByFilename) return std::nullopt;
-    return fromRom(*rom);
+    return fromFileName(file, *rom);
 }
 
 std::optional<GameMetadata> findByPathAndFilename(const File& file, const Candidates& candidates) {
@@ -132,7 +151,7 @@ std::optional<GameMetadata> findByPathAndFilename(const File& file, const Candid
     if (!rom) return std::nullopt;
     const auto& system = systemOf(*rom);
     if (!system.scanOptions.scanByPathAndFilename || !parentContainsSystem(file.path, system)) return std::nullopt;
-    return fromRom(*rom);
+    return fromFileName(file, *rom);
 }
 
 std::optional<GameMetadata> findByUniqueExtension(const File& file) {
@@ -192,7 +211,7 @@ std::optional<GameMetadata> identify(const File& file, const Candidates& candida
         if (needsCrcLookup(file) && candidates.byCrc) metadata = fromRom(*candidates.byCrc);
         if (!metadata && file.serial && candidates.bySerial) metadata = fromRom(*candidates.bySerial);
         if (!metadata) metadata = findArcadeGame(file, candidates);
-        if (!metadata) metadata = findByFilename(candidates);
+        if (!metadata) metadata = findByFilename(file, candidates);
         if (!metadata) metadata = findByPathAndFilename(file, candidates);
         if (!metadata) metadata = findByUniqueExtension(file);
         if (!metadata) metadata = findByKnownSystem(file);

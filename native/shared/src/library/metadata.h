@@ -46,6 +46,7 @@ struct Candidates {
     std::optional<Rom> byCrc;
     /** The row with the file's serial (when it has one). */
     std::optional<Rom> bySerial;
+    /** Of several, the one with the file's own name: the others are hacks and translations of it. */
     /** The first row whose romName is the file's name. */
     std::optional<Rom> byFileName;
     /** Rows whose romName is the file's name in arcadeSystems() (only when needsArcadeLookup()). */

@@ -9,7 +9,11 @@ interface GameDao {
     @Query("SELECT * FROM games WHERE romName LIKE :romName")
     suspend fun findByName(romName: String): List<LibretroRom>?
 
-    @Query("SELECT * FROM games WHERE romName = :romName LIMIT 1")
+    /** Lemuroid-S: hacks and translations have the original's file name too: the original first. */
+    @Query(
+        "SELECT * FROM games WHERE romName = :romName " +
+            "ORDER BY substr(romName, 1, length(name) + 1) = name || '.' DESC, id LIMIT 1",
+    )
     suspend fun findByFileName(romName: String): LibretroRom?
 
     @Query("SELECT * FROM games WHERE romName = :romName AND system IN (:systems)")
