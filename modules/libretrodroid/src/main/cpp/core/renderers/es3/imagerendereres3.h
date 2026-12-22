@@ -48,6 +48,7 @@ public:
 
 private:
     void initializeTextures(unsigned int width, unsigned int height);
+    void buildPasses(unsigned int width, unsigned int height);
     void applyGLSwizzle(int r, int g, int b, int a);
     void convertDataFrom0RGB1555(const void *source, uint8_t *target, size_t size) const;
 

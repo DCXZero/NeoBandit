@@ -54,15 +54,10 @@ void ImageRendererES3::onNewFrame(const void *data, unsigned width, unsigned hei
 }
 
 void ImageRendererES3::initializeTextures(unsigned int width, unsigned int height) {
-    for (auto& i : *framebuffers) {
-        ES3Utils::deleteFramebuffer(std::move(i));
-    }
-    framebuffers = libretrodroid::ES3Utils::buildShaderPasses(width, height, shaders);
+    buildPasses(width, height);
 
     glBindTexture(GL_TEXTURE_2D, currentTexture);
     glTexImage2D(GL_TEXTURE_2D, 0, glInternalFormat, width, height, 0, glFormat, glType, nullptr);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, shaders.linearTexture ? GL_LINEAR : GL_NEAREST);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, shaders.linearTexture ? GL_LINEAR : GL_NEAREST);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 
@@ -75,6 +70,18 @@ void ImageRendererES3::initializeTextures(unsigned int width, unsigned int heigh
     glBindTexture(GL_TEXTURE_2D, 0);
 
     isDirty = false;
+}
+
+void ImageRendererES3::buildPasses(unsigned int width, unsigned int height) {
+    for (auto& i : *framebuffers) {
+        ES3Utils::deleteFramebuffer(std::move(i));
+    }
+    framebuffers = libretrodroid::ES3Utils::buildShaderPasses(width, height, shaders);
+
+    glBindTexture(GL_TEXTURE_2D, currentTexture);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, shaders.linearTexture ? GL_LINEAR : GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, shaders.linearTexture ? GL_LINEAR : GL_NEAREST);
+    glBindTexture(GL_TEXTURE_2D, 0);
 }
 
 void ImageRendererES3::applyGLSwizzle(int r, int g, int b, int a) {
@@ -136,8 +143,11 @@ bool ImageRendererES3::rendersInVideoCallback() {
 }
 
 void ImageRendererES3::setShaders(ShaderManager::Chain newShaders) {
-    this->shaders = newShaders;
-    this->isDirty = true;
+    this->shaders = std::move(newShaders);
+    // Lemuroid-S: right away, not with the core's next picture: on a still screen there may be none for
+    // a long time, and the new filter was then drawn without its passes. Before the first picture
+    // there's nothing to draw and onNewFrame makes them.
+    if (!isDirty) buildPasses(lastFrameSize.first, lastFrameSize.second);
 }
 
 Renderer::PassData ImageRendererES3::getPassData(unsigned int layer) {

@@ -130,6 +130,11 @@ bool ImageRendererES2::rendersInVideoCallback() {
 
 void ImageRendererES2::setShaders(ShaderManager::Chain shaders) {
     this->linear = shaders.linearTexture;
+    // Lemuroid-S: for the picture on screen too, there may be no new one for a while.
+    glBindTexture(GL_TEXTURE_2D, currentTexture);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, linear ? GL_LINEAR : GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, linear ? GL_LINEAR : GL_NEAREST);
+    glBindTexture(GL_TEXTURE_2D, 0);
 }
 
 // ES2 Renderer doesn't currently support multiple passes.
