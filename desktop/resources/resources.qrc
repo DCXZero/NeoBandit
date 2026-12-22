@@ -1,0 +1,44 @@
+<RCC>
+    <qresource prefix="/">
+        <file>app.png</file>
+        <file>systems/3ds.png</file>
+        <file>systems/arcade.png</file>
+        <file>systems/atari2600.png</file>
+        <file>systems/atari5200.png</file>
+        <file>systems/atari7800.png</file>
+        <file>systems/colecovision.png</file>
+        <file>systems/dos.png</file>
+        <file>systems/dreamcast.png</file>
+        <file>systems/ds.png</file>
+        <file>systems/gb.png</file>
+        <file>systems/gba.png</file>
+        <file>systems/gbc.png</file>
+        <file>systems/genesis.png</file>
+        <file>systems/gg.png</file>
+        <file>systems/intellivision.png</file>
+        <file>systems/lynx.png</file>
+        <file>systems/n64.png</file>
+        <file>systems/neogeocd.png</file>
+        <file>systems/nes.png</file>
+        <file>systems/ngp.png</file>
+        <file>systems/pce.png</file>
+        <file>systems/pokemini.png</file>
+        <file>systems/psp.png</file>
+        <file>systems/psx.png</file>
+        <file>systems/sega32x.png</file>
+        <file>systems/sg1000.png</file>
+        <file>systems/sms.png</file>
+        <file>systems/snes.png</file>
+        <file>systems/vectrex.png</file>
+        <file>systems/virtualboy.png</file>
+        <file>systems/ws.png</file>
+    </qresource>
+    <qresource prefix="/texts">
+        <file alias="systems.xml">../../modules/retrograde-app-shared/src/main/res/values/strings-game-system.xml</file>
+        <file alias="shared.xml">../../modules/retrograde-app-shared/src/main/res/values/strings.xml</file>
+        <file alias="app.xml">../../modules/lemuroid-app/src/main/res/values/strings.xml</file>
+    </qresource>
+    <qresource prefix="/data">
+        <file alias="core_options_snapshot.json">../../modules/lemuroid-app/src/main/assets/core_options_snapshot.json</file>
+    </qresource>
+</RCC>

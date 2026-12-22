@@ -1,0 +1,75 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Lemuroid-S.
+#include "texts.h"
+
+#include <QFile>
+#include <QHash>
+#include <QXmlStreamReader>
+
+namespace app {
+
+namespace {
+
+/** Android's way of writing them: \' \" \n and text in quotes. */
+QString unescaped(QString text) {
+    text = text.simplified();
+    if (text.size() > 1 && text.startsWith('"') && text.endsWith('"')) text = text.mid(1, text.size() - 2);
+    QString result;
+    for (qsizetype i = 0; i < text.size(); i++) {
+        if (text[i] == '\\' && i + 1 < text.size()) {
+            i++;
+            result += text[i] == 'n' ? QChar('\n') : text[i];
+        } else {
+            result += text[i];
+        }
+    }
+    return result;
+}
+
+QHash<QString, QString> load() {
+    QHash<QString, QString> texts;
+    for (const auto* name : {":/texts/systems.xml", ":/texts/shared.xml", ":/texts/app.xml"}) {
+        QFile file(name);
+        if (!file.open(QIODevice::ReadOnly)) continue;
+        QXmlStreamReader xml(&file);
+        while (!xml.atEnd()) {
+            if (xml.readNext() != QXmlStreamReader::StartElement || xml.name() != u"string") continue;
+            const auto id = xml.attributes().value("name").toString();
+            texts.insert(id, unescaped(xml.readElementText(QXmlStreamReader::IncludeChildElements)));
+        }
+    }
+    return texts;
+}
+
+} // namespace
+
+QString text(const std::string& id) {
+    static const auto texts = load();
+    return texts.value(QString::fromStdString(id));
+}
+
+QString systemName(const lemuroid::catalog::GameSystem& system) {
+    const auto name = text(system.title);
+    return name.isEmpty() ? QString::fromStdString(system.libretroFullName) : name;
+}
+
+QString systemGroup(const lemuroid::catalog::GameSystem& system) {
+    auto group = QString::fromStdString(system.title);
+    group.remove("game_system_title_");
+    if (group.startsWith("arcade")) return "arcade";
+    if (group == "scd") return "genesis";
+    if (group == "nds") return "ds";
+    if (group == "ngc") return "ngp";
+    if (group == "wsc") return "ws";
+    return group;
+}
+
+QString groupName(const QString& group) {
+    if (group == "arcade") return "Arcade";
+    for (const auto* system : lemuroid::catalog::visibleSystems()) {
+        if (systemGroup(*system) == group) return systemName(*system);
+    }
+    return group;
+}
+
+} // namespace app

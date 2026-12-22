@@ -7,8 +7,7 @@
 namespace app {
 
 /**
- * Draws plain text over the picture (or on an empty window) with SDL's built-in letters. A stand-in
- * for the real interface. Leaves the OpenGL state as it was, for the core.
+ * Draws short messages over the game's picture. Leaves the OpenGL state as it was, for the core.
  */
 class Overlay {
 public:
@@ -19,13 +18,11 @@ public:
     void forget() { texture = framebuffer = 0; shown.clear(); }
 
 private:
-    bool upload(const std::string& text);
+    bool upload(const std::string& text, int fontSize);
 
     std::string shown;
-    int textWidth = 0, textHeight = 0;
+    int textWidth = 0, textHeight = 0, shownSize = 0;
     unsigned texture = 0, framebuffer = 0;
 };
-
-void clearWindow(int width, int height);
 
 } // namespace app

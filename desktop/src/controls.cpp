@@ -175,12 +175,10 @@ void Controls::onKey(const SDL_KeyboardEvent& key) {
     }
 }
 
-void Controls::onMouse(float x, float y, bool pressed, SDL_Window* window) {
-    int width = 0, height = 0;
-    SDL_GetWindowSize(window, &width, &height);
-    if (!pressed || width <= 0 || height <= 0) return releaseTouch();
+void Controls::onMouse(float x, float y, bool pressed) {
+    if (!pressed) return releaseTouch();
     touching = true;
-    LibretroDroid::getInstance().onTouchEvent(x / float(width) * 2 - 1, y / float(height) * 2 - 1);
+    LibretroDroid::getInstance().onTouchEvent(x * 2 - 1, y * 2 - 1);
 }
 
 void Controls::releaseTouch() {
@@ -189,7 +187,7 @@ void Controls::releaseTouch() {
     LibretroDroid::getInstance().onTouchEvent(-10, -10);
 }
 
-void Controls::handle(const SDL_Event& event, SDL_Window* window) {
+void Controls::handle(const SDL_Event& event) {
     switch (event.type) {
         case SDL_EVENT_KEY_DOWN:
         case SDL_EVENT_KEY_UP:
@@ -197,10 +195,10 @@ void Controls::handle(const SDL_Event& event, SDL_Window* window) {
             break;
         case SDL_EVENT_MOUSE_BUTTON_DOWN:
         case SDL_EVENT_MOUSE_BUTTON_UP:
-            if (event.button.button == SDL_BUTTON_LEFT) onMouse(event.button.x, event.button.y, event.button.down, window);
+            if (event.button.button == SDL_BUTTON_LEFT) onMouse(event.button.x, event.button.y, event.button.down);
             break;
         case SDL_EVENT_MOUSE_MOTION:
-            if (touching) onMouse(event.motion.x, event.motion.y, (event.motion.state & SDL_BUTTON_LMASK) != 0, window);
+            if (touching) onMouse(event.motion.x, event.motion.y, (event.motion.state & SDL_BUTTON_LMASK) != 0);
             break;
         case SDL_EVENT_GAMEPAD_ADDED:
             addGamepad(event.gdevice.which);

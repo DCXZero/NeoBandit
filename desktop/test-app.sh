@@ -29,6 +29,17 @@ echo "== Cores"
 "$EXE" --check-cores "$APP/cores" 2>&1 | tee cores.log
 grep -q "^ok " cores.log && ! grep -q "^FAILED" cores.log || fail "cores"
 
+echo "== Library"
+mkdir -p "library/Mis juegos ñ/PSX" "library/Mis juegos ñ/bios"
+"$PYTHON" "$ROMS/make_nes.py" "library/Mis juegos ñ/test.nes"
+head -c 300000 /dev/zero > "library/Mis juegos ñ/PSX/Crash Bandicoot - Warped (USA).chd"
+head -c 100 /dev/zero > "library/Mis juegos ñ/notes.txt"
+for try in new known; do
+    timeout 60 "$EXE" --data libdata --list-games "library/Mis juegos ñ" 2>&1 | tr -d '\r' | tee library.log
+    found=$(grep -c "^game " library.log)
+    [[ $found == 2 ]] && grep -q "^game PSX | Crash" library.log || fail "library ($try): $found games found instead of 2"
+done
+
 echo "== Games"
 "$PYTHON" "$ROMS/make_nes.py" games/test.nes
 "$PYTHON" "$ROMS/make_gb.py" games/test.gb

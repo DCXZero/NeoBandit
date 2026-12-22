@@ -3,10 +3,13 @@
 #pragma once
 
 #include <chrono>
+#include <functional>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
+#include "coreoptions/coreoptions.h"
 #include "datafolder.h"
 #include "gamefile.h"
 
@@ -16,12 +19,16 @@ namespace app {
  * A running game: its core, battery save, save states and autosave. Files have the names and format
  * they have on Android. Everything runs on the thread that has the OpenGL context.
  */
+/** Called once the core says which OpenGL it needs, before anything is drawn. */
+using PrepareGraphics = std::function<void(bool coreProfile, std::pair<unsigned, unsigned> version)>;
+
 class Session {
 public:
     /** Starts the game. Throws, with a message for the user, if it can't. */
     Session(GameFile game, const DataFolder& data, const std::string& coresFolder,
+            const std::vector<lemuroid::coreoptions::StoredValue>& choices,
             const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const std::string& filter,
-            float refreshRate, int width, int height);
+            float refreshRate, int width, int height, const PrepareGraphics& prepareGraphics);
     /** Saves and unloads the game. */
     ~Session();
     Session(const Session&) = delete;
@@ -45,7 +52,9 @@ public:
 
 private:
     void startCore(const std::string& coresFolder,
-                   const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const std::string& filter, float refreshRate, int width, int height);
+                   const std::vector<lemuroid::coreoptions::StoredValue>& choices,
+                   const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const std::string& filter,
+                   float refreshRate, int width, int height, const PrepareGraphics& prepareGraphics);
     void chooseControllers();
     void loadBatterySave();
     void writeBatterySave();

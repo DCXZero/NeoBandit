@@ -1,0 +1,154 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Lemuroid-S.
+#pragma once
+
+#include <SDL3/SDL.h>
+
+#include <QMutex>
+#include <QThread>
+#include <QWaitCondition>
+
+#include <chrono>
+#include <deque>
+#include <functional>
+#include <memory>
+#include <optional>
+#include <string>
+#include <vector>
+
+#include "controls.h"
+#include "coreoptions/coreoptions.h"
+#include "datafolder.h"
+#include "overlay.h"
+#include "session.h"
+
+class QOpenGLContext;
+class QWindow;
+
+namespace app {
+
+/** What a game needs to start. */
+struct Launch {
+    std::string path;
+    /** Known from the library; null: found from the file. */
+    const lemuroid::catalog::GameSystem* system = nullptr;
+    /** New for each game, so nothing one core leaves behind reaches the next. The player deletes it. */
+    QOpenGLContext* context = nullptr;
+    int width = 0, height = 0;
+    float refreshRate = 60;
+    std::string filter = "auto";
+    float volume = 1;
+    /** The user's core settings, every core's. */
+    std::vector<lemuroid::coreoptions::StoredValue> choices;
+    /** Set over everything, for tests. */
+    std::vector<lemuroid::catalog::CoreVariable> extraOptions;
+};
+
+/**
+ * Makes another OpenGL context for the window, on the window's thread, and gives it to the player's:
+ * a "core" one, of at least [version]. Null if the driver can't.
+ */
+using NewContext = std::function<QOpenGLContext*(std::pair<unsigned, unsigned> version)>;
+
+/**
+ * The thread games run on: the core, its picture, sound and controllers are only touched here. The
+ * window's thread asks for things with the functions below, which return at once, and hears back
+ * through the signals.
+ */
+class Player : public QThread {
+    Q_OBJECT
+
+public:
+    Player(const DataFolder& data, std::string coresFolder, QWindow* surface, AskSystem ask, NewContext newContext);
+    /** Saves the running game and ends the thread. */
+    ~Player() override;
+
+    void open(Launch launch);
+    void closeGame();
+
+    /** A key, or the mouse with its place in the window from 0 to 1. */
+    void input(const SDL_Event& event);
+    void setPaused(bool paused);
+    /** The app isn't in front: the game waits. */
+    void setInBackground(bool background);
+    void setFastForward(bool fast);
+    void setFilter(const std::string& filter);
+    void setVolume(float volume);
+    void setShowFps(bool show);
+    void setOption(const std::string& coreId, const lemuroid::catalog::CoreVariable& option);
+    void saveState(int slot);
+    void loadState(int slot);
+    void nextDisk();
+    void reset();
+    void resize(int width, int height);
+    /** The window was uncovered: a paused game has no next picture to fill it with. */
+    void drawAgain();
+    void setRefreshRate(float rate);
+    /** Shows a line of text over the picture for a moment. */
+    void tell(const std::string& text);
+
+    /** For tests: ends each game after this many frames, saving its picture. */
+    void stopAfter(unsigned frames, const std::string& screenshot);
+
+signals:
+    /** The picture is about to show. */
+    void started(const QString& systemId, const QString& title, bool usesKeyboard, bool fastForwards);
+    /** The game ended, or never started. [seconds]: time played. */
+    void stopped(qint64 seconds);
+    void failed(const QString& message);
+
+protected:
+    void run() override;
+
+private:
+    void post(std::function<void()> command);
+    void runCommands(bool wait);
+    void doOpen(Launch launch);
+    void doClose();
+    void useContext();
+    void updatePause();
+    void drawFrame();
+    void drawTexts();
+    void present();
+    void takeScreenshot();
+
+    const DataFolder& data;
+    const std::string coresFolder;
+    QWindow* const surface;
+    const AskSystem ask;
+    const NewContext newContext;
+
+    QMutex lock;
+    QWaitCondition wake;
+    std::deque<std::function<void()>> commands;
+
+    // Only for the player's thread from here on.
+    bool quit = false;
+    std::unique_ptr<QOpenGLContext> context;
+    std::unique_ptr<Session> session;
+    std::unique_ptr<Controls> controls;
+    Overlay messageText, centerText, fpsText;
+    int width = 0, height = 0;
+
+    bool pausedByUser = false, inBackground = false, paused = false, redraw = false;
+    bool fastForward = false, showFps = false;
+    std::string message;
+    std::chrono::steady_clock::time_point messageEnd;
+
+    std::chrono::steady_clock::time_point playingSince;
+    std::chrono::steady_clock::duration played {};
+
+    /** Watches that the screen really sets the pace. */
+    float refreshRate = 60;
+    bool vsync = true;
+    unsigned framesTimed = 0;
+    uint32_t emulatedBefore = 0;
+    std::string fpsLine;
+    std::chrono::steady_clock::time_point timingStart;
+
+    std::optional<unsigned> frameLimit;
+    unsigned framesRun = 0;
+    std::string screenshot;
+};
+
+} // namespace app

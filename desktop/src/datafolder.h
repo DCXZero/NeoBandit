@@ -26,7 +26,6 @@ public:
     std::string states(const std::string& system) const;
     /** An empty folder for a game taken out of its zip. */
     std::string newCache() const;
-    std::string settingsFile() const;
     std::string logFile() const;
     /** Says that a game is starting from its autosave (see Session). */
     std::string startFile() const;

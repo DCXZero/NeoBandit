@@ -27,9 +27,22 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -yq --no-install-recommends ninja-build g++-mingw-w64-x86-64-posix libz-mingw-w64-dev
+      # Half an hour the first time; kept until its script changes.
+      - name: Qt from the last time
+        id: qt
+        uses: actions/cache@v4
+        with:
+          path: |
+            qt/linux
+            qt/windows
+          key: qt-${{ hashFiles('desktop/build-qt.sh', 'desktop/mingw-toolchain.cmake') }}
+      - name: Build Qt
+        if: steps.qt.outputs.cache-hit != 'true'
+        run: desktop/build-qt.sh qt windows-only
       - name: Build
         run: |
-          cmake -S desktop -B build-desktop -G Ninja -DCMAKE_TOOLCHAIN_FILE="$PWD/desktop/mingw-toolchain.cmake"
+          cmake -S desktop -B build-desktop -G Ninja -DCMAKE_TOOLCHAIN_FILE="$PWD/desktop/mingw-toolchain.cmake" \
+            -DQt6_DIR="$PWD/qt/windows/lib/cmake/Qt6" -DQT_HOST_PATH="$PWD/qt/linux"
           ninja -C build-desktop lemuroid
           x86_64-w64-mingw32-strip build-desktop/lemuroid.exe
       - name: Add the cores

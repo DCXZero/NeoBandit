@@ -26,8 +26,8 @@ public:
     /** A game starts: its controllers decide what the d-pad and the stick do. */
     void setGame(const lemuroid::catalog::GameSystem* system, const lemuroid::catalog::SystemCoreConfig* config);
 
-    /** Takes [event] if it's for the game. [picture]: where the window's points are, for the mouse. */
-    void handle(const SDL_Event& event, SDL_Window* window);
+    /** Takes [event] if it's for the game. The mouse's place goes from 0 to 1 across the window. */
+    void handle(const SDL_Event& event);
 
     /** Sends what changed to the engine; call before each frame. */
     void send();
@@ -54,7 +54,7 @@ private:
     };
 
     void onKey(const SDL_KeyboardEvent& key);
-    void onMouse(float x, float y, bool pressed, SDL_Window* window);
+    void onMouse(float x, float y, bool pressed);
     void addGamepad(SDL_JoystickID id);
     void sendMotion(int player, unsigned source, Stick value, Stick& sent);
     void releaseTouch();

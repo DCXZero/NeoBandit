@@ -10,6 +10,7 @@
 
 #include "bios/bios.h"
 #include "coreoptions/coreoptions.h"
+#include "environment.h"
 #include "libretro.h"
 #include "libretrodroid.h"
 #include "platform_sdl.h"
@@ -72,8 +73,8 @@ ShaderManager::Config shaderConfig(const std::string& systemId, const std::strin
         }
     };
     switch (choice.shader) {
-        case video::Shader::CRT: return {Type::SHADER_CRT, {}};
-        case video::Shader::LCD: return {Type::SHADER_LCD, {}};
+        case video::Shader::CRT: return {Type::SHADER_CRT, {{"CONSOLE_SIZES", video::consoleSizes(systemId)}}};
+        case video::Shader::LCD: return {Type::SHADER_LCD, {{"CONSOLE_SIZES", video::consoleSizes(systemId)}}};
         case video::Shader::Sharp: return {Type::SHADER_SHARP, {}};
         case video::Shader::Scale2x: return {Type::SHADER_SCALE2X, {}};
         case video::Shader::CUT: upscaler(false); return {Type::SHADER_UPSCALE_CUT, params};
@@ -104,8 +105,9 @@ std::set<std::string> namesIn(const std::string& folder) {
 } // namespace
 
 Session::Session(GameFile game, const DataFolder& data, const std::string& coresFolder,
+                 const std::vector<lemuroid::coreoptions::StoredValue>& choices,
                  const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const std::string& filter,
-                 float refreshRate, int width, int height)
+                 float refreshRate, int width, int height, const PrepareGraphics& prepareGraphics)
         : file(std::move(game)), data(data), savesFolder(data.saves(file.system->folder)),
           statesFolder(data.states(file.system->folder)) {
     const auto missing = lemuroid::bios::missingBiosFiles(*file.config, file.title(), data.bios());
@@ -115,7 +117,7 @@ Session::Session(GameFile game, const DataFolder& data, const std::string& cores
         throw std::runtime_error("This game needs BIOS files:" + list + "\n\nPut them in\n" + native(data.bios()));
     }
     try {
-        startCore(coresFolder, extraOptions, filter, refreshRate, width, height);
+        startCore(coresFolder, choices, extraOptions, filter, refreshRate, width, height, prepareGraphics);
     } catch (const std::exception& error) {
         engine().destroy();
         startIsGood();
@@ -125,13 +127,15 @@ Session::Session(GameFile game, const DataFolder& data, const std::string& cores
 }
 
 void Session::startCore(const std::string& coresFolder,
-                        const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const std::string& filter, float refreshRate, int width, int height) {
+                        const std::vector<lemuroid::coreoptions::StoredValue>& choices,
+                        const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const std::string& filter,
+                        float refreshRate, int width, int height, const PrepareGraphics& prepareGraphics) {
     const auto corePath = files::join(coresFolder, coreFileName(*file.core));
     if (!files::exists(corePath)) throw std::runtime_error("The core is missing: " + native(corePath));
     logLine("Game: " + file.fileName + " (" + file.system->id + ", " + file.core->coreName + ")");
 
     std::vector<Variable> variables;
-    for (const auto& option : lemuroid::coreoptions::optionsForCore(*file.config, {}, file.fileName)) {
+    for (const auto& option : lemuroid::coreoptions::optionsForCore(*file.config, choices, file.fileName)) {
         variables.push_back({option.key, option.value, ""});
     }
     for (const auto& option : extraOptions) variables.push_back({option.key, option.value, ""});
@@ -148,6 +152,8 @@ void Session::startCore(const std::string& coresFolder,
     engine().loadGameFromPath(native(file.path));
     engine().setRumbleEnabled(file.config->rumbleSupported);
     loadBatterySave();
+    const auto& environment = ::Environment::getInstance();
+    prepareGraphics(environment.wantsCoreProfile(), environment.wantedGLVersion());
     engine().onSurfaceCreated();
     engine().onSurfaceChanged(unsigned(width), unsigned(height));
     chooseControllers();

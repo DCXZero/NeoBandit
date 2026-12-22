@@ -32,9 +32,10 @@ using AskSystem = std::function<const lemuroid::catalog::GameSystem*(
 /**
  * Finds the game's system: from the folders it's in (named after a system, as in the ROMs folder on
  * Android), its extension, its header, and else by asking. Throws, with a message for the user, if it
- * can't be opened; nothing if the user picked no system.
+ * can't be opened; nothing if the user picked no system. [known]: the system, when the library knows it.
  */
-std::optional<GameFile> openGameFile(const std::string& path, const DataFolder& data, const AskSystem& ask);
+std::optional<GameFile> openGameFile(const std::string& path, const DataFolder& data, const AskSystem& ask,
+                                     const lemuroid::catalog::GameSystem* known = nullptr);
 
 /** The core's file: "fceumm_libretro.dll" (Windows) or ".so". */
 std::string coreFileName(const lemuroid::catalog::Core& core);

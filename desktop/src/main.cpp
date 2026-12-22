@@ -1,20 +1,36 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Lemuroid-S.
 
-// SDL gives Windows' WinMain and UTF-8 arguments.
-#include <SDL3/SDL.h>
+// SDL runs without its own main().
+#define SDL_MAIN_HANDLED
 #include <SDL3/SDL_main.h>
 
-#include <cstdlib>
-#include <exception>
-#include <string>
+#include <QApplication>
+#include <QDir>
+#include <QIcon>
+#include <QMessageBox>
+#include <QStandardPaths>
+#include <QStyleFactory>
+#include <QStyleHints>
+#include <QSurfaceFormat>
 
-#include "app.h"
+#include <exception>
+#include <memory>
+
 #include "catalog/catalog.h"
 #include "core.h"
 #include "gamefile.h"
+#include "mainwindow.h"
 #include "platform_sdl.h"
 #include "util/files.h"
+
+#ifdef _WIN32
+// Laptops with two graphics cards: the fast one. The drivers look for these in the .exe.
+extern "C" {
+__declspec(dllexport) unsigned long NvOptimusEnablement = 1;
+__declspec(dllexport) int AmdPowerXpressRequestHighPerformance = 1;
+}
+#endif
 
 namespace {
 
@@ -35,32 +51,93 @@ int checkCores(const std::string& folder) {
     return missing == 0 ? 0 : 1;
 }
 
+/** For automatic tests: the games found in a folder. */
+int listGames(const std::string& folder, const app::DataFolder& data, const QString& program) {
+    app::Library library(QString::fromStdString(lemuroid::files::join(data.root(), "library.sqlite")), program + "/data/libretro-db.sqlite",
+                         QString::fromStdString(data.bios()));
+    QObject::connect(&library, &app::Library::scanFinished, qApp, [&](const QString& problem) {
+        for (const auto& game : library.games()) {
+            app::logLine("game " + game.system->id + " | " + game.title.toStdString() + " | " + game.fileName.toStdString());
+        }
+        QCoreApplication::exit(problem.isEmpty() ? 0 : 1);
+    });
+    library.scan({QDir::fromNativeSeparators(QString::fromStdString(folder))});
+    return QCoreApplication::exec();
+}
+
+std::string clean(const QString& path) {
+    return QDir::cleanPath(QDir::fromNativeSeparators(path)).toStdString();
+}
+
+const char* const STYLE = R"(
+    QListWidget#sidebar { background: palette(window); font-size: 10pt; outline: 0; padding: 6px; }
+    QListWidget#sidebar::item { padding: 6px 8px; border-radius: 6px; }
+    QListWidget#sidebar::item:selected { background: palette(highlight); color: palette(highlighted-text); }
+    QSplitter::handle { background: palette(mid); }
+    QLineEdit { padding: 5px 8px; }
+)";
+
 } // namespace
 
 int main(int argc, char** argv) {
+    SDL_SetMainReady();
+    QCoreApplication::setApplicationName("Lemuroid-S");
+    QCoreApplication::setOrganizationName("DCXZero");
+    // What every core's OpenGL needs; the version is chosen for each game.
+    QSurfaceFormat format;
+    format.setProfile(QSurfaceFormat::CompatibilityProfile);
+    // Without it Qt asks for a "forward compatible" one, which has nothing old either.
+    format.setOption(QSurfaceFormat::DeprecatedFunctions);
+    format.setSwapBehavior(QSurfaceFormat::DoubleBuffer);
+    format.setDepthBufferSize(0);
+    format.setStencilBufferSize(0);
+    format.setSwapInterval(1);
+    QSurfaceFormat::setDefaultFormat(format);
+    QApplication application(argc, argv);
+    // The same on every Windows and Linux, light or dark as the system is.
+    QApplication::setStyle(QStyleFactory::create("Fusion"));
+    application.setStyleSheet(STYLE);
+    QApplication::setWindowIcon(QIcon(":/app.png"));
+
     app::Options options;
-    for (int i = 1; i < argc; i++) {
-        const std::string argument = argv[i];
-        const bool hasValue = i + 1 < argc;
-        if (argument == "--data" && hasValue) options.dataFolder = argv[++i];
-        else if (argument == "--cores" && hasValue) options.coresFolder = argv[++i];
-        else if (argument == "--frames" && hasValue) options.frames = unsigned(std::strtoul(argv[++i], nullptr, 10));
+    std::string gamesToList;
+    const auto arguments = QCoreApplication::arguments();
+    for (qsizetype i = 1; i < arguments.size(); i++) {
+        const auto& argument = arguments[i];
+        const bool hasValue = i + 1 < arguments.size();
+        if (argument == "--data" && hasValue) options.dataFolder = clean(arguments[++i]);
+        else if (argument == "--cores" && hasValue) options.coresFolder = clean(arguments[++i]);
+        else if (argument == "--frames" && hasValue) options.frames = arguments[++i].toUInt();
         else if (argument == "--option" && hasValue) {
-            const std::string option = argv[++i];
+            const auto option = arguments[++i].toStdString();
             const auto equals = option.find('=');
             if (equals != std::string::npos) options.coreOptions.push_back({option.substr(0, equals), option.substr(equals + 1)});
-        } else if (argument == "--check-cores" && hasValue) return checkCores(argv[++i]);
-        else if (argument == "--screenshot" && hasValue) options.screenshot = argv[++i];
-        else options.game = argument;
+        } else if (argument == "--check-cores" && hasValue) return checkCores(clean(arguments[++i]));
+        else if (argument == "--list-games" && hasValue) gamesToList = clean(arguments[++i]);
+        else if (argument == "--library" && hasValue) options.library = clean(arguments[++i]);
+        else if (argument == "--screenshot" && hasValue) options.screenshot = arguments[++i].toStdString();
+        else options.game = argument.toStdString();
     }
-    int result = 1;
+
     try {
-        app::App app(options);
-        result = app.run();
+        const auto program = QCoreApplication::applicationDirPath();
+        std::unique_ptr<app::DataFolder> data;
+        try {
+            data = std::make_unique<app::DataFolder>(options.dataFolder.empty() ? program.toStdString() : options.dataFolder);
+        } catch (const std::exception&) {
+            if (!options.dataFolder.empty()) throw;
+            // Put where programs can't write (Program Files): the user's own folder.
+            data = std::make_unique<app::DataFolder>(clean(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)));
+        }
+        app::openLog(data->logFile());
+        if (!gamesToList.empty()) return listGames(gamesToList, *data, program);
+        app::MainWindow window(options, *data, program);
+        window.show();
+        if (!options.game.empty()) window.openGame(QString::fromStdString(options.game));
+        return QCoreApplication::exec();
     } catch (const std::exception& problem) {
         app::logLine(std::string("Error: ") + problem.what());
-        if (!options.frames) SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Lemuroid-S", problem.what(), nullptr);
+        if (!options.frames) QMessageBox::critical(nullptr, "Lemuroid-S", QString::fromUtf8(problem.what()));
+        return 1;
     }
-    SDL_Quit();
-    return result;
 }

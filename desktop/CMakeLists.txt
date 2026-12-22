@@ -1,9 +1,11 @@
 # Lemuroid-S for desktop (Windows, Linux): the engine (LibretroDroid's core/), the shared app logic
-# (native/shared) and SDL3 for the window, sound and controllers. Today a plain window that plays a
-# game; the Qt app comes next.
+# (native/shared), Qt 6 for the windows and SDL3 for sound and controllers.
 #
-#   Linux:                 cmake -S desktop -B build-desktop -G Ninja && ninja -C build-desktop
-#   Windows, from Linux:   the same with -DCMAKE_TOOLCHAIN_FILE=<repo>/desktop/mingw-toolchain.cmake
+#   Qt, once:              desktop/build-qt.sh QT_FOLDER
+#   Linux:                 cmake -S desktop -B build-desktop -G Ninja -DQt6_DIR=QT_FOLDER/linux/lib/cmake/Qt6
+#                          ninja -C build-desktop
+#   Windows, from Linux:   the same with -DQt6_DIR=QT_FOLDER/windows/lib/cmake/Qt6 -DQT_HOST_PATH=QT_FOLDER/linux
+#                          -DCMAKE_TOOLCHAIN_FILE=<repo>/desktop/mingw-toolchain.cmake
 #                          (Ubuntu: g++-mingw-w64-x86-64-posix and libz-mingw-w64-dev)
 cmake_minimum_required(VERSION 3.24)
 project(lemuroid_app C CXX)
@@ -16,6 +18,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(REPO ${CMAKE_CURRENT_SOURCE_DIR}/..)
 
 include(FetchContent)
+# Only sound and controllers.
+set(SDL_VIDEO OFF CACHE BOOL "" FORCE)
+set(SDL_RENDER OFF CACHE BOOL "" FORCE)
+set(SDL_GPU OFF CACHE BOOL "" FORCE)
+set(SDL_CAMERA OFF CACHE BOOL "" FORCE)
+set(SDL_UNIX_CONSOLE_BUILD ON CACHE BOOL "" FORCE)
 set(SDL_SHARED OFF CACHE BOOL "" FORCE)
 set(SDL_STATIC ON CACHE BOOL "" FORCE)
 set(SDL_TESTS OFF CACHE BOOL "" FORCE)
@@ -32,18 +40,32 @@ include_directories(SYSTEM third_party/khronos)
 add_subdirectory(${REPO}/modules/libretrodroid/src/main/cpp/core core)
 add_subdirectory(${REPO}/native/shared shared)
 
-add_executable(lemuroid WIN32
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Network Sql)
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)
+
+qt_add_executable(lemuroid WIN32
+        resources/resources.qrc
         src/main.cpp
-        src/app.cpp
         src/controls.cpp
+        src/covers.cpp
         src/datafolder.cpp
         src/gamefile.cpp
+        src/gamelist.cpp
+        src/gameview.cpp
+        src/keys.cpp
+        src/library.cpp
+        src/mainwindow.cpp
         src/overlay.cpp
         src/platform_sdl.cpp
+        src/player.cpp
         src/session.cpp
+        src/settingsdialog.cpp
+        src/texts.cpp
 )
 target_compile_options(lemuroid PRIVATE -Wall -Wextra)
-target_link_libraries(lemuroid PRIVATE libretrodroid_core lemuroid_shared SDL3::SDL3-static ${CMAKE_DL_LIBS})
+target_link_libraries(lemuroid PRIVATE libretrodroid_core lemuroid_shared SDL3::SDL3-static
+        Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network Qt6::Sql ${CMAKE_DL_LIBS})
 if(WIN32)
     # One .exe, with no other files needed.
     target_link_options(lemuroid PRIVATE -static)
@@ -52,3 +74,9 @@ else()
     find_package(Threads REQUIRED)
     target_link_libraries(lemuroid PRIVATE Threads::Threads)
 endif()
+
+# The game database, next to the app as in the zip.
+add_custom_command(TARGET lemuroid POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E make_directory $<TARGET_FILE_DIR:lemuroid>/data
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different ${REPO}/modules/lemuroid-metadata-libretro-db/src/main/assets/libretro-db.sqlite
+                $<TARGET_FILE_DIR:lemuroid>/data/libretro-db.sqlite)

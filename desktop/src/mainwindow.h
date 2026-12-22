@@ -1,0 +1,131 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Lemuroid-S.
+#pragma once
+
+#include <QMainWindow>
+
+#include <memory>
+#include <optional>
+#include <string>
+#include <vector>
+
+#include "covers.h"
+#include "gamelist.h"
+#include "gameview.h"
+#include "library.h"
+#include "player.h"
+#include "settings.h"
+
+class QActionGroup;
+class QKeyEvent;
+class QLabel;
+class QLineEdit;
+class QListWidget;
+class QSplitter;
+class QStackedWidget;
+
+namespace app {
+
+struct Options {
+    std::string game;
+    /** Empty: next to the program. */
+    std::string dataFolder, coresFolder;
+    /** For automatic tests: ends after this many frames, with no windows to click. */
+    std::optional<unsigned> frames;
+    std::string screenshot;
+    /** For tests: uses this games folder. */
+    std::string library;
+    /** Core options set over the app's. */
+    std::vector<lemuroid::catalog::CoreVariable> coreOptions;
+};
+
+/** The app's window: the library, and the game when one is running. */
+class MainWindow : public QMainWindow {
+    Q_OBJECT
+
+public:
+    MainWindow(Options options, const DataFolder& data, const QString& programFolder);
+    ~MainWindow() override;
+
+    void openGame(const QString& path, const lemuroid::catalog::GameSystem* system = nullptr);
+    bool failed() const { return anyFailed; }
+
+protected:
+    void closeEvent(QCloseEvent* event) override;
+    void dragEnterEvent(QDragEnterEvent* event) override;
+    void dropEvent(QDropEvent* event) override;
+    void changeEvent(QEvent* event) override;
+    bool event(QEvent* event) override;
+    bool eventFilter(QObject* object, QEvent* event) override;
+
+private:
+    void createMenus();
+    QWidget* createLibraryPage();
+    void updateLibrary();
+    void updateSidebar();
+    void updateEmptyText();
+    void updateActions();
+    void rescan();
+    void addGamesFolder();
+    void chooseGame();
+    void showSettings();
+    void showGameMenu(const QPoint& place);
+    void showAbout();
+
+    void gameStarted(const QString& systemId, const QString& title, bool usesKeyboard, bool fastForwards);
+    void gameStopped(qint64 seconds);
+    const lemuroid::catalog::GameSystem* askSystem(const QString& fileName, const std::vector<const lemuroid::catalog::GameSystem*>& systems);
+
+    /** True if the key was for the app or the game, and nothing else should see it. */
+    bool gameKey(const QKeyEvent& event, bool down);
+    bool shortcut(const QKeyEvent& event);
+    void setPaused(bool pause);
+    void updateBackground();
+    void updateCursor();
+    void setFilter(const QString& filter);
+    void nextFilter();
+    void setFullscreen(bool full);
+    void setCoverSize(int size);
+
+    Options options;
+    const DataFolder& data;
+    Settings settings;
+    Library library;
+    Covers covers;
+
+    QStackedWidget* pages = nullptr;
+    QWidget* gamePage = nullptr;
+    GameView* view = nullptr;
+    QListWidget* sidebar = nullptr;
+    QSplitter* splitter = nullptr;
+    QLineEdit* search = nullptr;
+    QListView* grid = nullptr;
+    QLabel* empty = nullptr;
+    QWidget* emptyPage = nullptr;
+    QStackedWidget* gridOrEmpty = nullptr;
+    GameModel* model = nullptr;
+    GameFilter* filter = nullptr;
+    GameDelegate* delegate = nullptr;
+
+    QMenu* gameMenu = nullptr;
+    QMenu* saveMenu = nullptr;
+    QMenu* loadMenu = nullptr;
+    QAction* pauseAction = nullptr;
+    QAction* fpsAction = nullptr;
+    QAction* fullscreenAction = nullptr;
+    QActionGroup* filterActions = nullptr;
+    QActionGroup* slotActions = nullptr;
+
+    /** Games asked for that haven't ended. */
+    int launches = 0;
+    bool playing = false, keyboardGame = false, touchGame = false;
+    bool paused = false, wasMaximized = false, behindDialog = false, closing = false, anyFailed = false;
+    int slot = 0;
+    /** The library's game that is running. */
+    QString playingPath, nextPath;
+
+    /** Last: it uses the view, and ends first. */
+    std::unique_ptr<Player> player;
+};
+
+} // namespace app

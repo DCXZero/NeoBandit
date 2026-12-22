@@ -115,7 +115,7 @@ std::vector<std::string> gameExtensions() {
     return extensions;
 }
 
-std::optional<GameFile> openGameFile(const std::string& path, const DataFolder& data, const AskSystem& ask) {
+std::optional<GameFile> openGameFile(const std::string& path, const DataFolder& data, const AskSystem& ask, const GameSystem* known) {
     const auto file = pathOf(path);
     std::error_code error;
     if (!fs::is_regular_file(file, error)) throw std::runtime_error("This file can't be opened:\n" + path);
@@ -124,7 +124,7 @@ std::optional<GameFile> openGameFile(const std::string& path, const DataFolder& 
     game.fileName = utf8(file.filename());
     game.path = path;
     auto extension = extensionOf(game.fileName);
-    const GameSystem* system = systemFromFolders(file);
+    const GameSystem* system = known != nullptr ? known : systemFromFolders(file);
 
     if (extension == "zip" && (system == nullptr || !opens(*system, "zip"))) {
         const auto entries = lemuroid::zip::list(path);

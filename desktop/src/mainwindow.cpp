@@ -1,0 +1,725 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Lemuroid-S.
+#include "mainwindow.h"
+
+#include <QAction>
+#include <QActionGroup>
+#include <QApplication>
+#include <QCloseEvent>
+#include <QDesktopServices>
+#include <QDir>
+#include <QFileDialog>
+#include <QFileInfo>
+#include <QFontDatabase>
+#include <QHBoxLayout>
+#include <QInputDialog>
+#include <QLabel>
+#include <QLineEdit>
+#include <QListWidget>
+#include <QMenuBar>
+#include <QMessageBox>
+#include <QMimeData>
+#include <QOpenGLContext>
+#include <QPushButton>
+#include <QScrollBar>
+#include <QScreen>
+#include <QSlider>
+#include <QSplitter>
+#include <QStackedWidget>
+#include <QStatusBar>
+#include <QTimer>
+#include <QVBoxLayout>
+
+#include "keys.h"
+#include "platform_sdl.h"
+#include "saves/saves.h"
+#include "settingsdialog.h"
+#include "texts.h"
+#include "util/files.h"
+
+namespace catalog = lemuroid::catalog;
+namespace files = lemuroid::files;
+
+namespace app {
+
+namespace {
+
+constexpr const char* NAME = "Lemuroid-S";
+constexpr int KIND_ROLE = Qt::UserRole, GROUP_ROLE = Qt::UserRole + 1;
+
+/** The driver gives its newest version compatible with the one asked for; some only give the newest
+ *  features when asked, so from the top. */
+QOpenGLContext* createContext(QWindow* window, bool coreProfile, std::pair<int, int> atLeast) {
+    for (const auto& [major, minor] : {std::pair{4, 6}, {4, 5}, {4, 3}, {3, 3}, {3, 0}}) {
+        if (std::pair(major, minor) < atLeast) break;
+        auto context = std::make_unique<QOpenGLContext>();
+        auto format = window->requestedFormat();
+        format.setVersion(major, minor);
+        if (coreProfile) format.setProfile(QSurfaceFormat::CoreProfile);
+        context->setFormat(format);
+        if (context->create() && context->format().version() >= atLeast) return context.release();
+    }
+    return nullptr;
+}
+
+} // namespace
+
+MainWindow::MainWindow(Options given, const DataFolder& data, const QString& programFolder)
+        : options(std::move(given)), data(data), settings(QString::fromStdString(files::join(data.root(), "settings.ini"))),
+          library(QString::fromStdString(files::join(data.root(), "library.sqlite")), programFolder + "/data/libretro-db.sqlite",
+                  QString::fromStdString(data.bios())),
+          covers(QString::fromStdString(files::join(data.root(), "covers"))) {
+    setWindowTitle(NAME);
+    setAcceptDrops(true);
+    if (!options.library.empty()) settings.setGameFolders({QDir::fromNativeSeparators(QString::fromStdString(options.library))});
+
+    view = new GameView;
+    gamePage = QWidget::createWindowContainer(view);
+    gamePage->setFocusPolicy(Qt::StrongFocus);
+    pages = new QStackedWidget;
+    pages->addWidget(createLibraryPage());
+    pages->addWidget(gamePage);
+    setCentralWidget(pages);
+    createMenus();
+    statusBar()->setSizeGripEnabled(false);
+
+    const std::string cores = options.coresFolder.empty() ? (programFolder + "/cores").toStdString() : options.coresFolder;
+    player = std::make_unique<Player>(data, cores, view, [this](const std::string& name, const std::vector<const catalog::GameSystem*>& systems) {
+        // On the player's thread, which waits for the answer.
+        const catalog::GameSystem* chosen = nullptr;
+        QMetaObject::invokeMethod(this, [&] { chosen = askSystem(QString::fromStdString(name), systems); }, Qt::BlockingQueuedConnection);
+        return chosen;
+    }, [this](std::pair<unsigned, unsigned> version) {
+        QOpenGLContext* made = nullptr;
+        QMetaObject::invokeMethod(this, [&] {
+            made = createContext(view, true, std::max(std::pair(3, 2), std::pair(int(version.first), int(version.second))));
+            if (made != nullptr) made->moveToThread(player.get());
+        }, Qt::BlockingQueuedConnection);
+        return made;
+    });
+    connect(player.get(), &Player::started, this, &MainWindow::gameStarted);
+    connect(player.get(), &Player::stopped, this, &MainWindow::gameStopped);
+    connect(player.get(), &Player::failed, this, [this](const QString& message) {
+        anyFailed = true;
+        if (!options.frames) QMessageBox::warning(this, NAME, message);
+    });
+    player->setShowFps(settings.showFps());
+    if (options.frames) player->stopAfter(*options.frames, options.screenshot);
+
+    connect(view, &GameView::uncovered, this, [this] { player->drawAgain(); });
+    connect(view, &GameView::resized, this, [this] {
+        const auto size = view->pixels();
+        player->resize(size.width(), size.height());
+    });
+    connect(view, &GameView::mouse, this, [this](float x, float y, bool down, bool moved) {
+        SDL_Event event {};
+        if (moved) {
+            event.type = SDL_EVENT_MOUSE_MOTION;
+            event.motion.x = x;
+            event.motion.y = y;
+            event.motion.state = down ? SDL_BUTTON_LMASK : 0;
+        } else {
+            event.type = down ? SDL_EVENT_MOUSE_BUTTON_DOWN : SDL_EVENT_MOUSE_BUTTON_UP;
+            event.button.button = SDL_BUTTON_LEFT;
+            event.button.down = down;
+            event.button.x = x;
+            event.button.y = y;
+        }
+        player->input(event);
+    });
+    connect(view, &GameView::doubleClicked, this, [this] { if (playing && !touchGame) setFullscreen(!isFullScreen()); });
+    connect(view, &QWindow::screenChanged, this, [this](QScreen* screen) {
+        if (screen != nullptr) player->setRefreshRate(float(screen->refreshRate()));
+    });
+    connect(qApp, &QGuiApplication::applicationStateChanged, this, &MainWindow::updateBackground);
+    qApp->installEventFilter(this);
+
+    connect(&library, &Library::changed, this, &MainWindow::updateLibrary);
+    connect(&library, &Library::scanProgress, this, [this](int found) { statusBar()->showMessage(QString("Looking for games: %1").arg(found)); });
+    connect(&library, &Library::scanFinished, this, [this](const QString& problem) {
+        const auto count = library.games().size();
+        statusBar()->showMessage(problem.isEmpty() ? QString("%1 games").arg(count) : "This folder can't be read: " + QDir::toNativeSeparators(problem));
+        updateEmptyText();
+    });
+    connect(&covers, &Covers::ready, grid->viewport(), qOverload<>(&QWidget::update));
+    covers.setDownloads(settings.downloadCovers());
+
+    if (!restoreGeometry(settings.windowGeometry())) resize(1100, 740);
+    if (isFullScreen()) showNormal();
+    if (!splitter->restoreState(settings.splitter())) splitter->setSizes({220, 880});
+    updateLibrary();
+    updateActions();
+    if (!settings.gameFolders().isEmpty()) rescan();
+}
+
+MainWindow::~MainWindow() {
+    qApp->removeEventFilter(this);
+    // Saves the game, while the window it draws in is still there.
+    player.reset();
+}
+
+// The window
+
+void MainWindow::createMenus() {
+    // Keys during a game are answered in shortcut(): menus only show them ("\tF5").
+    auto* file = menuBar()->addMenu("&File");
+    file->addAction("&Open game...", QKeySequence::Open, this, &MainWindow::chooseGame);
+    file->addAction("&Add games folder...", this, &MainWindow::addGamesFolder);
+    file->addAction("&Refresh library", QKeySequence("Ctrl+R"), this, &MainWindow::rescan);
+    file->addSeparator();
+    file->addAction("&Settings...", QKeySequence("Ctrl+,"), this, &MainWindow::showSettings);
+    file->addAction("Open the app's &folder", this, [this] {
+        QDesktopServices::openUrl(QUrl::fromLocalFile(QString::fromStdString(data.root())));
+    });
+    file->addSeparator();
+    file->addAction("E&xit", this, &QWidget::close);
+
+    gameMenu = menuBar()->addMenu("&Game");
+    pauseAction = gameMenu->addAction("&Pause\tP", this, [this] { setPaused(!paused); });
+    pauseAction->setCheckable(true);
+    gameMenu->addSeparator();
+    saveMenu = gameMenu->addMenu("&Save state");
+    loadMenu = gameMenu->addMenu("&Load state");
+    auto* slotMenu = gameMenu->addMenu("State sl&ot for F5 and F8");
+    slotActions = new QActionGroup(this);
+    for (int i = 0; i < lemuroid::saves::MAX_STATES; i++) {
+        const auto name = QString("State %1").arg(i + 1);
+        saveMenu->addAction(name, this, [this, i] { player->saveState(i); });
+        loadMenu->addAction(name, this, [this, i] { player->loadState(i); });
+        auto* action = slotMenu->addAction(name, this, [this, i] { slot = i; });
+        action->setCheckable(true);
+        action->setChecked(i == 0);
+        slotActions->addAction(action);
+    }
+    gameMenu->addSeparator();
+    gameMenu->addAction("&Next disc\tF6", this, [this] { player->nextDisk(); });
+    gameMenu->addAction("&Reset\tF9", this, [this] { player->reset(); });
+    gameMenu->addSeparator();
+    gameMenu->addAction("&Close game", QKeySequence("Ctrl+W"), this, [this] { player->closeGame(); });
+
+    auto* viewMenu = menuBar()->addMenu("&View");
+    auto* filterMenu = viewMenu->addMenu("&Video filter");
+    filterActions = new QActionGroup(this);
+    for (const auto& [id, name] : videoFilters()) {
+        auto* action = filterMenu->addAction(name, this, [this, id = id] { setFilter(id); });
+        action->setCheckable(true);
+        action->setData(id);
+        action->setChecked(id == settings.filter());
+        filterActions->addAction(action);
+    }
+    fpsAction = viewMenu->addAction("Show &FPS\tF3", this, [this](bool on) {
+        settings.setShowFps(on);
+        player->setShowFps(on);
+    });
+    fpsAction->setCheckable(true);
+    fpsAction->setChecked(settings.showFps());
+    viewMenu->addSeparator();
+    viewMenu->addAction("&Bigger covers", QKeySequence("Ctrl++"), this, [this] { setCoverSize(settings.coverSize() + 20); });
+    viewMenu->addAction("S&maller covers", QKeySequence("Ctrl+-"), this, [this] { setCoverSize(settings.coverSize() - 20); });
+    viewMenu->addSeparator();
+    fullscreenAction = viewMenu->addAction("F&ull screen\tF11", this, [this] { setFullscreen(!isFullScreen()); });
+    fullscreenAction->setCheckable(true);
+
+    auto* help = menuBar()->addMenu("&Help");
+    help->addAction("&Keys\tF1", this, [this] {
+        QMessageBox box(this);
+        box.setWindowTitle("Keys");
+        box.setText(KEYS_HELP);
+        box.setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
+        box.exec();
+    });
+    help->addAction("&About", this, &MainWindow::showAbout);
+    // With the menu bar hidden (full screen) their shortcuts still work.
+    for (auto* menu : {file, gameMenu, viewMenu}) for (auto* action : menu->actions()) if (!action->shortcut().isEmpty()) addAction(action);
+}
+
+QWidget* MainWindow::createLibraryPage() {
+    sidebar = new QListWidget;
+    sidebar->setObjectName("sidebar");
+    sidebar->setIconSize({24, 24});
+    sidebar->setFrameShape(QFrame::NoFrame);
+    connect(sidebar, &QListWidget::currentItemChanged, this, [this](QListWidgetItem* item) {
+        if (item == nullptr) return;
+        filter->show(GameFilter::Kind(item->data(KIND_ROLE).toInt()), item->data(GROUP_ROLE).toString());
+        grid->scrollToTop();
+        updateEmptyText();
+    });
+
+    search = new QLineEdit;
+    search->setPlaceholderText("Search");
+    search->setClearButtonEnabled(true);
+    search->setMaximumWidth(360);
+    auto* size = new QSlider(Qt::Horizontal);
+    size->setObjectName("coverSize");
+    size->setRange(100, 280);
+    size->setValue(settings.coverSize());
+    size->setFixedWidth(130);
+    size->setToolTip("Size of the covers");
+    connect(size, &QSlider::valueChanged, this, &MainWindow::setCoverSize);
+    auto* bar = new QHBoxLayout;
+    bar->setContentsMargins(12, 10, 12, 4);
+    bar->addWidget(search, 1);
+    bar->addStretch();
+    bar->addWidget(size);
+
+    model = new GameModel(library, this);
+    filter = new GameFilter(this);
+    filter->setSourceModel(model);
+    delegate = new GameDelegate(covers, this);
+    delegate->setCoverSize(settings.coverSize());
+    grid = new QListView;
+    grid->setViewMode(QListView::IconMode);
+    grid->setResizeMode(QListView::Adjust);
+    grid->setMovement(QListView::Static);
+    grid->setUniformItemSizes(true);
+    grid->setLayoutMode(QListView::Batched);
+    grid->setBatchSize(500);
+    grid->setSpacing(4);
+    grid->setFrameShape(QFrame::NoFrame);
+    grid->setMouseTracking(true);
+    grid->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
+    grid->setContextMenuPolicy(Qt::CustomContextMenu);
+    grid->setModel(filter);
+    grid->setItemDelegate(delegate);
+    connect(grid, &QListView::activated, this, [this](const QModelIndex& index) {
+        const auto& game = model->game(filter->mapToSource(index).row());
+        openGame(game.path, game.system);
+    });
+    connect(grid, &QWidget::customContextMenuRequested, this, &MainWindow::showGameMenu);
+    connect(search, &QLineEdit::textChanged, this, [this](const QString& text) {
+        filter->search(text);
+        grid->scrollToTop();
+        updateEmptyText();
+    });
+    connect(search, &QLineEdit::returnPressed, this, [this] {
+        if (filter->rowCount() == 0) return;
+        grid->setFocus();
+        grid->setCurrentIndex(filter->index(0, 0));
+    });
+
+    empty = new QLabel;
+    empty->setAlignment(Qt::AlignCenter);
+    empty->setWordWrap(true);
+    auto* add = new QPushButton("Choose your games folder...");
+    add->setObjectName("addFolder");
+    connect(add, &QPushButton::clicked, this, &MainWindow::addGamesFolder);
+    emptyPage = new QWidget;
+    auto* emptyLayout = new QVBoxLayout(emptyPage);
+    emptyLayout->addStretch();
+    emptyLayout->addWidget(empty);
+    emptyLayout->addSpacing(12);
+    emptyLayout->addWidget(add, 0, Qt::AlignCenter);
+    emptyLayout->addStretch();
+    gridOrEmpty = new QStackedWidget;
+    gridOrEmpty->addWidget(grid);
+    gridOrEmpty->addWidget(emptyPage);
+
+    auto* right = new QWidget;
+    auto* rightLayout = new QVBoxLayout(right);
+    rightLayout->setContentsMargins(0, 0, 0, 0);
+    rightLayout->setSpacing(0);
+    rightLayout->addLayout(bar);
+    rightLayout->addWidget(gridOrEmpty, 1);
+    splitter = new QSplitter;
+    splitter->setHandleWidth(1);
+    splitter->addWidget(sidebar);
+    splitter->addWidget(right);
+    splitter->setStretchFactor(1, 1);
+    splitter->setCollapsible(0, false);
+    splitter->setCollapsible(1, false);
+    return splitter;
+}
+
+void MainWindow::updateLibrary() {
+    const auto selected = grid->currentIndex().data(GameModel::PathRole).toString();
+    const auto* scrollBar = grid->verticalScrollBar();
+    const int scrolled = scrollBar->value();
+    model->reload();
+    updateSidebar();
+    if (!selected.isEmpty()) {
+        for (int row = 0; row < filter->rowCount(); row++) {
+            const auto index = filter->index(row, 0);
+            if (index.data(GameModel::PathRole).toString() == selected) {
+                grid->setCurrentIndex(index);
+                break;
+            }
+        }
+    }
+    // Laid out after this returns.
+    QTimer::singleShot(0, grid, [this, scrolled] { grid->verticalScrollBar()->setValue(scrolled); });
+    updateEmptyText();
+}
+
+void MainWindow::updateSidebar() {
+    int favorites = 0, recent = 0;
+    QHash<QString, int> counts;
+    for (const auto& game : library.games()) {
+        favorites += game.favorite;
+        recent += game.lastPlayed.isValid();
+        counts[systemGroup(*game.system)]++;
+    }
+    auto kind = GameFilter::Kind::All;
+    QString group;
+    if (const auto* item = sidebar->currentItem()) {
+        kind = GameFilter::Kind(item->data(KIND_ROLE).toInt());
+        group = item->data(GROUP_ROLE).toString();
+    }
+    const QSignalBlocker quiet(sidebar);
+    sidebar->clear();
+    auto add = [&](const QString& name, GameFilter::Kind itemKind, const QString& itemGroup, int count) {
+        auto* item = new QListWidgetItem(QString("%1  (%2)").arg(name).arg(count), sidebar);
+        item->setData(KIND_ROLE, int(itemKind));
+        item->setData(GROUP_ROLE, itemGroup);
+        if (!itemGroup.isEmpty()) item->setIcon(QIcon(":/systems/" + itemGroup + ".png"));
+        if (itemKind == kind && itemGroup == group) sidebar->setCurrentItem(item);
+    };
+    add("All games", GameFilter::Kind::All, {}, int(library.games().size()));
+    add("Favorites", GameFilter::Kind::Favorites, {}, favorites);
+    add("Recent", GameFilter::Kind::Recent, {}, recent);
+    QStringList shown;
+    for (const auto* system : catalog::visibleSystems()) {
+        const auto itemGroup = systemGroup(*system);
+        if (counts.value(itemGroup) == 0 || shown.contains(itemGroup)) continue;
+        shown << itemGroup;
+        add(groupName(itemGroup), GameFilter::Kind::Group, itemGroup, counts.value(itemGroup));
+    }
+    // The system's last game is gone.
+    if (sidebar->currentItem() == nullptr) {
+        sidebar->setCurrentRow(0);
+        filter->show(GameFilter::Kind::All);
+    }
+}
+
+void MainWindow::updateEmptyText() {
+    const bool noFolders = settings.gameFolders().isEmpty();
+    const bool noGames = library.games().empty();
+    if (noFolders && noGames) empty->setText("<h2>Welcome to Lemuroid-S</h2>Choose the folder with your games, or drop a game here to play it.");
+    else if (library.scanning() && noGames) empty->setText("Looking for games...");
+    else if (noGames) empty->setText("No games were found in your folder.");
+    else if (!search->text().isEmpty()) empty->setText("Nothing matches \"" + search->text().toHtmlEscaped() + "\".");
+    else empty->setText("Nothing here yet.");
+    emptyPage->findChild<QPushButton*>("addFolder")->setVisible(noGames && !library.scanning());
+    gridOrEmpty->setCurrentIndex(filter->rowCount() == 0 ? 1 : 0);
+}
+
+void MainWindow::updateActions() {
+    for (auto* action : gameMenu->actions()) action->setEnabled(playing);
+    gameMenu->setEnabled(playing);
+    pauseAction->setChecked(paused);
+    fullscreenAction->setChecked(isFullScreen());
+}
+
+void MainWindow::rescan() {
+    if (settings.gameFolders().isEmpty()) return addGamesFolder();
+    library.scan(settings.gameFolders());
+    updateEmptyText();
+}
+
+void MainWindow::addGamesFolder() {
+    const auto folder = QFileDialog::getExistingDirectory(this, "Choose your games folder");
+    if (folder.isEmpty()) return;
+    auto folders = settings.gameFolders();
+    if (!folders.contains(folder, Qt::CaseInsensitive)) folders << folder;
+    settings.setGameFolders(folders);
+    rescan();
+}
+
+void MainWindow::chooseGame() {
+    QStringList patterns;
+    for (const auto& extension : gameExtensions()) patterns << "*." + QString::fromStdString(extension);
+    const auto path = QFileDialog::getOpenFileName(this, "Open a game", {}, "Games (" + patterns.join(' ') + ");;All files (*)");
+    if (!path.isEmpty()) openGame(path);
+}
+
+void MainWindow::showSettings() {
+    SettingsDialog dialog(settings, data, this);
+    connect(&dialog, &SettingsDialog::foldersChanged, this, [this] { library.scan(settings.gameFolders()); updateEmptyText(); });
+    connect(&dialog, &SettingsDialog::coversChanged, this, [this] { covers.setDownloads(settings.downloadCovers()); });
+    connect(&dialog, &SettingsDialog::filterChanged, this, [this] { setFilter(settings.filter()); });
+    connect(&dialog, &SettingsDialog::showFpsChanged, this, [this] {
+        fpsAction->setChecked(settings.showFps());
+        player->setShowFps(settings.showFps());
+    });
+    connect(&dialog, &SettingsDialog::volumeChanged, this, [this](int volume) { player->setVolume(float(volume) / 100); });
+    connect(&dialog, &SettingsDialog::coreOptionChanged, this, [this](const QString& core, const QString& key, const QString& value) {
+        player->setOption(core.toStdString(), {key.toStdString(), value.toStdString()});
+    });
+    dialog.exec();
+}
+
+void MainWindow::showGameMenu(const QPoint& place) {
+    const auto index = grid->indexAt(place);
+    if (!index.isValid()) return;
+    const auto game = model->game(filter->mapToSource(index).row());
+    QMenu menu;
+    menu.setDefaultAction(menu.addAction("Play", this, [this, game] { openGame(game.path, game.system); }));
+    menu.addAction(game.favorite ? "Remove from favorites" : "Add to favorites", this, [this, game] { library.setFavorite(game.path, !game.favorite); });
+    menu.addSeparator();
+    menu.addAction("Show in its folder", this, [game] { QDesktopServices::openUrl(QUrl::fromLocalFile(QFileInfo(game.path).absolutePath())); });
+    menu.exec(grid->viewport()->mapToGlobal(place));
+}
+
+void MainWindow::showAbout() {
+    QMessageBox::about(this, "About Lemuroid-S",
+        "<h3>Lemuroid-S 0.2 (test version)</h3>"
+        "<p>Free software (GNU GPL version 3): <a href=\"https://github.com/DCaedus/Lemuroid-S\">github.com/DCaedus/Lemuroid-S</a></p>"
+        "<p>Based on Lemuroid by Filippo Scognamiglio. The emulators are libretro's cores. Built with Qt, SDL and SQLite.</p>");
+}
+
+void MainWindow::setCoverSize(int size) {
+    size = std::clamp(size, 100, 280);
+    settings.setCoverSize(size);
+    delegate->setCoverSize(size);
+    const QSignalBlocker quiet(findChild<QSlider*>("coverSize"));
+    findChild<QSlider*>("coverSize")->setValue(size);
+    // Asks for the sizes again.
+    grid->doItemsLayout();
+    grid->setSpacing(grid->spacing());
+}
+
+// Games
+
+void MainWindow::openGame(const QString& path, const catalog::GameSystem* system) {
+    Launch launch;
+    launch.path = QDir::fromNativeSeparators(path).toStdString();
+    launch.system = system;
+    launch.filter = settings.filter().toStdString();
+    launch.volume = float(settings.volume()) / 100;
+    launch.choices = settings.coreChoices();
+    launch.extraOptions = options.coreOptions;
+    pages->setCurrentWidget(gamePage);
+    gamePage->setFocus();
+    view->create();
+    launch.context = createContext(view, false, {3, 0});
+    const auto size = view->pixels();
+    launch.width = size.width();
+    launch.height = size.height();
+    if (const auto* screen = view->screen(); screen != nullptr && screen->refreshRate() > 0) launch.refreshRate = float(screen->refreshRate());
+    if (launch.context == nullptr) {
+        anyFailed = true;
+        if (!playing) pages->setCurrentIndex(0);
+        const QString message = "This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.";
+        logLine(message.toStdString());
+        if (!options.frames) QMessageBox::warning(this, NAME, message);
+        return;
+    }
+    launches++;
+    player->open(std::move(launch));
+    // Its first picture may be in the way of a dialog: the window tells what's going on.
+    statusBar()->showMessage("Starting " + QFileInfo(path).fileName());
+    // [playingPath] belongs to the game that is ending until then.
+    nextPath = library.find(path) != nullptr ? path : QString();
+}
+
+void MainWindow::gameStarted(const QString& systemId, const QString& title, bool usesKeyboard, bool) {
+    playing = true;
+    paused = false;
+    keyboardGame = usesKeyboard;
+    const auto* system = catalog::findSystemById(systemId.toStdString());
+    touchGame = system != nullptr && system->hasTouchScreen;
+    playingPath = nextPath;
+    slot = 0;
+    slotActions->actions().first()->setChecked(true);
+    setWindowTitle(title + " - " + NAME);
+    statusBar()->hide();
+    if (!playingPath.isEmpty()) library.setPlayed(playingPath);
+    if (settings.startFullscreen() && !options.frames) setFullscreen(true);
+    updateCursor();
+    updateActions();
+    updateBackground();
+    view->requestActivate();
+}
+
+void MainWindow::gameStopped(qint64 seconds) {
+    if (playing && !playingPath.isEmpty()) library.addPlayTime(playingPath, seconds);
+    if (!playing || launches > 0) launches--;
+    playing = paused = keyboardGame = touchGame = false;
+    playingPath.clear();
+    updateActions();
+    // Another game is starting in its place.
+    if (launches > 0) return;
+    if (options.frames || closing) {
+        close();
+        return;
+    }
+    if (isFullScreen()) setFullscreen(false);
+    setWindowTitle(NAME);
+    statusBar()->show();
+    statusBar()->clearMessage();
+    pages->setCurrentIndex(0);
+    grid->setFocus();
+}
+
+const catalog::GameSystem* MainWindow::askSystem(const QString& fileName, const std::vector<const catalog::GameSystem*>& systems) {
+    if (options.frames) return nullptr;
+    QStringList names;
+    for (const auto* system : systems) names << systemName(*system);
+    bool ok = false;
+    const auto chosen = QInputDialog::getItem(this, NAME, "Which system is this game for?\n" + fileName +
+            "\n\nGames in a folder named after their system (\"PSX\", \"Dreamcast\") open without asking.", names, 0, false, &ok);
+    return ok ? systems[size_t(names.indexOf(chosen))] : nullptr;
+}
+
+// Keys
+
+bool MainWindow::eventFilter(QObject* object, QEvent* event) {
+    const auto type = event->type();
+    // Keys arrive at a window first, then at the part of it that has the focus: once is enough.
+    if ((type == QEvent::KeyPress || type == QEvent::KeyRelease) && object->isWindowType() && pages->currentWidget() == gamePage &&
+        QApplication::activeModalWidget() == nullptr && QApplication::activePopupWidget() == nullptr) {
+        if (gameKey(*static_cast<QKeyEvent*>(event), type == QEvent::KeyPress)) return true;
+    }
+    return QMainWindow::eventFilter(object, event);
+}
+
+bool MainWindow::gameKey(const QKeyEvent& event, bool down) {
+    if (!playing) return false;
+    const bool control = (event.modifiers() & Qt::ControlModifier) != 0, alt = (event.modifiers() & Qt::AltModifier) != 0;
+    // DOS games get them all, unless Ctrl is held.
+    const bool everyKey = keyboardGame && !control && !paused;
+    if (down && !event.isAutoRepeat() && !everyKey && shortcut(event)) return true;
+    if (!down && event.key() == Qt::Key_Space && !event.isAutoRepeat() && !everyKey) {
+        player->setFastForward(false);
+        return true;
+    }
+    // The menu's letters.
+    if (alt && !everyKey) return false;
+    if (!event.isAutoRepeat()) player->input(toSdl(event, down));
+    return true;
+}
+
+bool MainWindow::shortcut(const QKeyEvent& event) {
+    if ((event.modifiers() & Qt::AltModifier) != 0) {
+        if (event.key() != Qt::Key_Return && event.key() != Qt::Key_Enter) return false;
+        setFullscreen(!isFullScreen());
+        return true;
+    }
+    if ((event.modifiers() & Qt::ControlModifier) != 0) {
+        // The picture is a window of its own: the menus' shortcuts may not see its keys.
+        const QKeySequence keys(event.keyCombination());
+        for (auto* action : actions()) {
+            if (!action->shortcut().isEmpty() && action->shortcut() == keys && action->isEnabled()) {
+                action->trigger();
+                return true;
+            }
+        }
+    }
+    switch (event.key()) {
+        case Qt::Key_Space: if (!paused) player->setFastForward(true); return true;
+        case Qt::Key_P: setPaused(!paused); return true;
+        case Qt::Key_F2: nextFilter(); return true;
+        case Qt::Key_F3: fpsAction->trigger(); return true;
+        case Qt::Key_F5: player->saveState(slot); return true;
+        case Qt::Key_F6: player->nextDisk(); return true;
+        case Qt::Key_F7:
+            slot = (slot + 1) % lemuroid::saves::MAX_STATES;
+            slotActions->actions().at(slot)->setChecked(true);
+            player->tell("State slot " + std::to_string(slot + 1));
+            return true;
+        case Qt::Key_F8: player->loadState(slot); return true;
+        case Qt::Key_F9: player->reset(); return true;
+        case Qt::Key_F11: setFullscreen(!isFullScreen()); return true;
+        case Qt::Key_Escape:
+            if (!isFullScreen()) return false;
+            setFullscreen(false);
+            return true;
+        default: return false;
+    }
+}
+
+void MainWindow::setPaused(bool pause) {
+    paused = pause;
+    player->setPaused(pause);
+    updateActions();
+}
+
+bool MainWindow::event(QEvent* event) {
+    // A dialog opened or closed over it.
+    if (event->type() == QEvent::WindowBlocked || event->type() == QEvent::WindowUnblocked) {
+        behindDialog = event->type() == QEvent::WindowBlocked;
+        updateBackground();
+    }
+    return QMainWindow::event(event);
+}
+
+void MainWindow::changeEvent(QEvent* event) {
+    QMainWindow::changeEvent(event);
+    if (event->type() == QEvent::WindowStateChange) {
+        updateBackground();
+        if (fullscreenAction != nullptr) fullscreenAction->setChecked(isFullScreen());
+    }
+}
+
+void MainWindow::updateBackground() {
+    if (!player) return;
+    const bool away = QGuiApplication::applicationState() != Qt::ApplicationActive && settings.pauseInBackground();
+    // A game that keeps running behind doesn't keep keys held that were let go elsewhere.
+    player->setInBackground(away || behindDialog || isMinimized());
+}
+
+void MainWindow::setFilter(const QString& chosen) {
+    settings.setFilter(chosen);
+    for (auto* action : filterActions->actions()) if (action->data().toString() == chosen) action->setChecked(true);
+    player->setFilter(chosen.toStdString());
+}
+
+void MainWindow::nextFilter() {
+    const auto& all = videoFilters();
+    size_t next = 0;
+    for (size_t i = 0; i < all.size(); i++) if (all[i].first == settings.filter()) next = (i + 1) % all.size();
+    setFilter(all[next].first);
+    player->tell("Video filter: " + all[next].second.toStdString());
+}
+
+void MainWindow::setFullscreen(bool full) {
+    if (full == isFullScreen()) return;
+    if (full) {
+        wasMaximized = isMaximized();
+        menuBar()->hide();
+        statusBar()->hide();
+        showFullScreen();
+    } else {
+        menuBar()->show();
+        statusBar()->setVisible(!playing);
+        if (wasMaximized) showMaximized();
+        else showNormal();
+    }
+    updateCursor();
+    updateActions();
+}
+
+/** Hidden in full screen, except for touch screens. */
+void MainWindow::updateCursor() { view->setCursor(isFullScreen() && !touchGame ? Qt::BlankCursor : Qt::ArrowCursor); }
+
+void MainWindow::closeEvent(QCloseEvent* event) {
+    if (!isFullScreen() && !options.frames) settings.setWindowGeometry(saveGeometry());
+    settings.setSplitter(splitter->saveState());
+    // Closes once the game is saved: a frozen core can't stop the window from answering.
+    if (launches > 0) {
+        event->ignore();
+        if (!closing) {
+            closing = true;
+            player->closeGame();
+        }
+        return;
+    }
+    event->accept();
+    QCoreApplication::exit(anyFailed ? 1 : 0);
+}
+
+void MainWindow::dragEnterEvent(QDragEnterEvent* event) {
+    if (event->mimeData()->hasUrls()) event->acceptProposedAction();
+}
+
+void MainWindow::dropEvent(QDropEvent* event) {
+    const auto urls = event->mimeData()->urls();
+    if (urls.isEmpty() || !urls.first().isLocalFile()) return;
+    const auto path = urls.first().toLocalFile();
+    if (!QFileInfo(path).isDir()) return openGame(path);
+    auto folders = settings.gameFolders();
+    if (!folders.contains(path, Qt::CaseInsensitive)) folders << path;
+    settings.setGameFolders(folders);
+    rescan();
+}
+
+} // namespace app

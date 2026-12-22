@@ -1,0 +1,80 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Lemuroid-S.
+#pragma once
+
+#include <QDateTime>
+#include <QObject>
+#include <QStringList>
+#include <QThread>
+
+#include <atomic>
+#include <memory>
+#include <vector>
+
+#include "catalog/catalog.h"
+
+namespace app {
+
+struct Game {
+    QString path;
+    const lemuroid::catalog::GameSystem* system = nullptr;
+    /** The file's name, which also names its saves. */
+    QString fileName;
+    QString title;
+    QString developer;
+    /** What libretro's covers call it; empty: the title. */
+    QString coverName;
+    qint64 size = 0, modified = 0;
+
+    bool favorite = false;
+    /** Invalid: never. */
+    QDateTime lastPlayed;
+    qint64 secondsPlayed = 0;
+};
+
+/**
+ * The games in the user's folders, found with the same rules and database as on Android. Kept in
+ * library.sqlite. Favorites and play time are kept apart, by system and file name: moving games to
+ * another folder, or taking a folder away for a while, doesn't lose them.
+ */
+class Library : public QObject {
+    Q_OBJECT
+
+public:
+    /** [database]: the game database that comes with the app. */
+    Library(QString file, QString database, QString biosFolder);
+    ~Library() override;
+
+    const std::vector<Game>& games() const { return list; }
+
+    /** Looks for new, changed and missing games, on another thread. */
+    void scan(const QStringList& folders);
+    bool scanning() const { return worker != nullptr; }
+    /** Waits for it: for tests. */
+    void waitForScan();
+
+    void setFavorite(const QString& path, bool favorite);
+    void addPlayTime(const QString& path, qint64 seconds);
+    void setPlayed(const QString& path);
+    const Game* find(const QString& path) const;
+
+signals:
+    void changed();
+    void scanProgress(int found);
+    /** [problem]: a folder that couldn't be read, or empty. */
+    void scanFinished(const QString& problem);
+
+private:
+    void load();
+    void saveStats(const Game& game);
+    void runScan(const QStringList& folders);
+
+    const QString file, database, biosFolder;
+    std::vector<Game> list;
+    std::unique_ptr<QThread> worker;
+    std::atomic<bool> cancelled { false };
+    QStringList nextFolders;
+    bool scanAgain = false;
+};
+
+} // namespace app

@@ -6,6 +6,8 @@
 
 #include <SDL3/SDL.h>
 
+#include <QOpenGLContext>
+
 #include <cstdio>
 #include <filesystem>
 #include <memory>
@@ -59,6 +61,14 @@ void openLog(const std::string& path) {
 #endif
 }
 
+void keepScreenOn(bool on) {
+#ifdef _WIN32
+    SetThreadExecutionState(on ? ES_CONTINUOUS | ES_DISPLAY_REQUIRED | ES_SYSTEM_REQUIRED : ES_CONTINUOUS);
+#else
+    (void)on;
+#endif
+}
+
 void logLine(const std::string& text) {
     std::lock_guard<std::mutex> guard(logLock);
     for (auto* output : {logFile, stderr}) {
@@ -84,6 +94,9 @@ public:
     }
 
     bool lowLatencyRecommended() const override { return false; }
+
+    // As RetroArch on computers.
+    double bufferMilliseconds() const override { return 64; }
 
     int32_t open(AudioSource* audioSource, bool, int32_t) override {
         source = audioSource;
@@ -144,7 +157,7 @@ void log(LogLevel level, const char* tag, const char* format, va_list args) {
     app::logLine(line);
 }
 
-retro_proc_address_t glProcAddress(const char* symbol) { return SDL_GL_GetProcAddress(symbol); }
+retro_proc_address_t glProcAddress(const char* symbol) { return QOpenGLContext::currentContext()->getProcAddress(symbol); }
 
 std::unique_ptr<AudioOutput> createAudioOutput() { return std::make_unique<SdlAudioOutput>(); }
 

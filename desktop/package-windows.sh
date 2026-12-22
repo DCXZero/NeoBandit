@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Makes the Windows zip: the app, every core and the readme.
+# Makes the Windows zip: the app, every core, the game database and the readme.
 #   desktop/package-windows.sh LEMUROID.EXE OUTPUT.zip [CORES_FOLDER]
 # Cores come from libretro's build server (kept in CORES_FOLDER, if given, for the next time).
 set -euo pipefail
@@ -29,9 +29,10 @@ for name in "${names[@]}"; do
 done
 
 APP="$WORK/Lemuroid-S"
-mkdir -p "$APP/cores" "$APP/bios"
+mkdir -p "$APP/cores" "$APP/bios" "$APP/data"
 cp "$EXE" "$APP/lemuroid.exe"
 for name in "${names[@]}"; do cp "$CORES/${name}_libretro.dll" "$APP/cores/"; done
+cp "$REPO/modules/lemuroid-metadata-libretro-db/src/main/assets/libretro-db.sqlite" "$APP/data/"
 cp "$REPO/COPYING" "$APP/COPYING.txt"
 sed 's/$/\r/' "$REPO/desktop/README.txt" > "$APP/README.txt"
 rm -f "$OUTPUT"
