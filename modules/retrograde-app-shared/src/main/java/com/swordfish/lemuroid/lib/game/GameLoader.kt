@@ -121,6 +121,7 @@ class GameLoader(
                             prepared.savesDirectory,
                             prepared.autoSaveUnreadable,
                             prepared.autoSaveFromBackup,
+                            prepared.autoSaveCrashed,
                         ),
                     ),
                 )
@@ -138,6 +139,7 @@ class GameLoader(
         val quickSaveData: SaveState?,
         val autoSaveUnreadable: Boolean,
         val autoSaveFromBackup: Boolean,
+        val autoSaveCrashed: Boolean,
         val coreVariables: Array<CoreVariable>,
         val systemDirectory: File,
         val savesDirectory: String,
@@ -164,6 +166,7 @@ class GameLoader(
         // starts from the beginning and the game screen keeps the autosave from being replaced.
         var autoSaveUnreadable = false
         var autoSaveFromBackup = false
+        var autoSaveCrashed = false
         val quickSaveData =
             runCatching {
                 val shouldLoad = !savesCoherencyEngine.shouldDiscardAutoSaveState(game, systemCoreConfig.coreID)
@@ -184,18 +187,19 @@ class GameLoader(
                             read.state
                         }
 
-                        0 -> {
-                            autoSaveUnreadable = true
-                            null
-                        }
-
                         else -> {
-                            autoSaveFromBackup = true
+                            // 0: every backup crashed too.
                             val state =
-                                runCatching { statesManager.getAutoSaveBackup(game, systemCoreConfig.coreID, backup) }
-                                    .getOrNull()
-                            // No such backup: the next start tries the one after.
-                            if (state == null) autoSaveUnreadable = true
+                                (if (backup == 0) IntRange.EMPTY else backup..StatesManager.MAX_AUTOSAVE_BACKUPS)
+                                    .firstNotNullOfOrNull { index ->
+                                        runCatching {
+                                            statesManager.getAutoSaveBackup(game, systemCoreConfig.coreID, index)
+                                        }.getOrNull()
+                                    }
+                            // With none left, the game starts from the beginning. This session's
+                            // autosave then replaces the one that crashes, or it would crash the next
+                            // starts again.
+                            if (state == null) autoSaveCrashed = true else autoSaveFromBackup = true
                             state
                         }
                     }
@@ -221,6 +225,7 @@ class GameLoader(
             quickSaveData,
             autoSaveUnreadable,
             autoSaveFromBackup && quickSaveData != null,
+            autoSaveCrashed,
             coreVariables,
             directoriesManager.getSystemDirectory(),
             CoreSaveFolders(appContext, directoriesManager).savesDirectoryFor(systemCoreConfig.coreID),
@@ -266,6 +271,8 @@ class GameLoader(
         val autoSaveUnreadable: Boolean = false,
         /** Lemuroid-S: the autosave kept crashing the game, so a backup of it was loaded instead. */
         val autoSaveFromBackup: Boolean = false,
+        /** Lemuroid-S: it kept crashing the game and no backup is left: the game starts without it. */
+        val autoSaveCrashed: Boolean = false,
     )
 
     companion object {

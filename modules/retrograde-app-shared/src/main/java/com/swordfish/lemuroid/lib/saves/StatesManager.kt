@@ -116,19 +116,20 @@ class StatesManager(
     /**
      * Writes the Autosave slot. With [keepBackup] (a game session's first autosave), the current
      * autosave becomes the newest backup, if it's a sound state: a damaged one never pushes out a
-     * good backup.
+     * good backup. [evenLarge]: also when its size normally gets no backup.
      */
     suspend fun setAutoSave(
         game: Game,
         coreID: CoreID,
         saveState: SaveState,
         keepBackup: Boolean = false,
+        evenLarge: Boolean = false,
     ) = withContext(Dispatchers.IO) {
         val name = getAutoSaveFileName(game)
         // Lemuroid-S: no backup is made when the folder is nearly full: the new autosave would then
         // go to app storage while the folder's autosave had already become a backup.
         if (keepBackup && hasRoomInFolder(game, coreID.coreName, saveState.state.size.toLong())) {
-            runCatching { keepBackup(game, name, coreID.coreName) }
+            runCatching { keepBackup(game, name, coreID.coreName, if (evenLarge) 1 else 0) }
                 .onFailure { Timber.w(it, "Could not keep the previous autosave of ${game.title}") }
         }
         setSaveState(game, name, coreID.coreName, saveState)
@@ -153,11 +154,12 @@ class StatesManager(
         game: Game,
         fileName: String,
         coreName: String,
+        atLeast: Int,
     ) {
         val folder = openFolder(game, coreName)
         if (folder != null) {
             // The size decides first: a large state (up to hundreds of MB) is never read just for this.
-            val keep = backupsToKeep(folder.sizeOf(fileName) ?: return)
+            val keep = backupsToKeep(folder.sizeOf(fileName) ?: return).coerceAtLeast(atLeast)
             if (keep == 0) return
             val data = folder.read(fileName)?.data ?: return
             if (!isSoundState(data)) return
@@ -172,7 +174,7 @@ class StatesManager(
         }
         val file = getFallbackStateFile(fileName, coreName)
         if (!file.exists()) return
-        val keep = backupsToKeep(file.length())
+        val keep = backupsToKeep(file.length()).coerceAtLeast(atLeast)
         if (keep == 0) return
         if (!isSoundState(file.readBytesAtomic())) return
         val names = file.parentFile?.list()?.toSet() ?: emptySet()

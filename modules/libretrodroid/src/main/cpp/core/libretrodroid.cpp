@@ -165,6 +165,19 @@ bool LibretroDroid::unserializeState(int8_t *data, size_t size) {
     std::lock_guard<std::mutex> lock(coreLock);
 
     if (!core || size == 0) return false;
+
+    // Lemuroid-S: FinalBurn Neo reads its states without checking them. One made by a version that
+    // keeps other data in them (November 2026 added some for the sound chips) went to the wrong places
+    // and crashed the game. A state that fits has the size the core would save now.
+    retro_system_info info {};
+    core->retro_get_system_info(&info);
+    if (info.library_name != nullptr && std::strncmp(info.library_name, "FinalBurn Neo", 13) == 0) {
+        const size_t expected = core->retro_serialize_size();
+        if (size != expected) {
+            LOGE("Save state refused: %zu bytes, this version of the core uses %zu", size, expected);
+            return false;
+        }
+    }
     return core->retro_unserialize(data, size);
 }
 
