@@ -83,3 +83,20 @@ TEST_CASE("PS1 entries over 1 GB in single-disc images are PS2 games") {
 TEST_CASE("Unknown database system skips the file") {
     CHECK(!identify(File{.name = "x.nes", .crc = "1"}, Candidates{.byCrc = rom("unknown", "X")}));
 }
+
+TEST_CASE("A file with the original's name isn't the hack or translation made from it") {
+    const auto named = [](const std::string& name, const std::string& file) {
+        auto metadata = identify(File{.name = file}, {.byFileName = Rom{.name = name, .system = "gba", .romName = file, .developer = "Dev"}});
+        REQUIRE(metadata);
+        CHECK(metadata->system == "gba");
+        return *metadata->name;
+    };
+    CHECK(named("Pokemon Glazed [Hack by Redriders180]", "Pokemon - Emerald Version (USA, Europe).gba") == "Pokemon - Emerald Version (USA, Europe)");
+    CHECK(named("Noobow (Japan) [T-En by Somebody]", "Noobow (Japan).gba") == "Noobow (Japan)");
+    CHECK(named("Crystal Clear [Hack by ShockSlayer]", "Crystal_Clear.gba") == "Crystal Clear [Hack by ShockSlayer]");
+    CHECK(named("Noobow (Japan) [T-En by Somebody]", "Noobow (Japan) [T-En].gba") == "Noobow (Japan) [T-En by Somebody]");
+    CHECK(named("Jimmy (World)", "Jimmy (World) (Unl).gba") == "Jimmy (World)");
+    // Its contents say that it's the hack, whatever its name.
+    const Rom glazed{.name = "Pokemon Glazed [Hack by Redriders180]", .system = "gba"};
+    CHECK(identify(File{.name = "Pokemon - Emerald Version (USA, Europe).gba", .crc = "B56D1A8A"}, {.byCrc = glazed, .byFileName = glazed})->name == glazed.name);
+}
