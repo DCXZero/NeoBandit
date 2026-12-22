@@ -500,7 +500,8 @@ void MainWindow::openGame(const QString& path, const catalog::GameSystem* system
         if (!playing) pages->setCurrentIndex(0);
         const QString message = "This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.";
         logLine(message.toStdString());
-        if (!options.frames) QMessageBox::warning(this, NAME, message);
+        if (options.frames) QTimer::singleShot(0, this, &QWidget::close);
+        else QMessageBox::warning(this, NAME, message);
         return;
     }
     launches++;
