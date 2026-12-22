@@ -8,4 +8,5 @@
 - Better cheats: import GameHacking.org files, long codes work
 - Center tilt button
 - Redesigned settings and in-game menu
+- New icon
 - Many fixes
