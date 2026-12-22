@@ -2,6 +2,7 @@
 // Lemuroid-S.
 #include "library.h"
 
+#include <QCoreApplication>
 #include <QDirIterator>
 #include <QElapsedTimer>
 #include <QFileInfo>
@@ -119,6 +120,9 @@ private:
 void createTables(Database& database) {
     database.query("CREATE TABLE IF NOT EXISTS games (path TEXT PRIMARY KEY, system TEXT NOT NULL, title TEXT NOT NULL, "
                    "developer TEXT, coverName TEXT, size INTEGER NOT NULL, modified INTEGER NOT NULL)");
+    // Files that aren't games, for a scan not to read them all again. [rules]: what decided it.
+    database.query("CREATE TABLE IF NOT EXISTS notGames (path TEXT PRIMARY KEY, size INTEGER NOT NULL, modified INTEGER NOT NULL, "
+                   "rules TEXT NOT NULL)");
     database.query("CREATE TABLE IF NOT EXISTS stats (system TEXT NOT NULL, fileName TEXT NOT NULL, favorite INTEGER NOT NULL DEFAULT 0, "
                    "lastPlayed INTEGER, seconds INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (system, fileName))");
 }
@@ -310,6 +314,14 @@ QString Library::lookForGames(const QStringList& folders) {
         auto rows = library.query("SELECT path, size, modified FROM games");
         while (rows.next()) known.insert(rows.value(0).toString(), {rows.value(1).toLongLong(), rows.value(2).toLongLong()});
         rows.finish();
+        QHash<QString, Known> notGames;
+        // The app and its database say what's a game; the folder names below the user's, sometimes of which system.
+        const auto changed = [](const QString& path) { return QString::number(QFileInfo(path).lastModified().toMSecsSinceEpoch()); };
+        const auto rules = QStringList({changed(QCoreApplication::applicationFilePath()), changed(this->database), folders.join('|')}).join(' ');
+        auto others = library.query("SELECT path, size, modified FROM notGames WHERE rules = ?", {rules});
+        while (others.next()) notGames.insert(others.value(0).toString(), {others.value(1).toLongLong(), others.value(2).toLongLong()});
+        others.finish();
+        std::vector<QVariantList> newNotGames;
 
         QSet<QString> extensions;
         for (const auto& extension : catalog::supportedExtensions()) extensions.insert(QString::fromStdString(extension));
@@ -361,6 +373,7 @@ QString Library::lookForGames(const QStringList& folders) {
                         emit scanProgress(++found);
                         continue;
                     }
+                    if (const auto old = notGames.constFind(gamePath); old != notGames.constEnd() && old->size == size && old->modified == modified) continue;
                     auto relative = gamePath.mid(above.size());
                     while (relative.startsWith('/')) relative.remove(0, 1);
                     const auto described = describe(gamePath, relative, size);
@@ -384,7 +397,10 @@ QString Library::lookForGames(const QStringList& folders) {
                     const auto identified = database.identify(described);
                     const auto* system = identified && identified->system ? catalog::findSystemByDbName(*identified->system) : nullptr;
                     const auto visible = catalog::visibleSystems();
-                    if (system == nullptr || std::find(visible.begin(), visible.end(), system) == visible.end()) continue;
+                    if (system == nullptr || std::find(visible.begin(), visible.end(), system) == visible.end()) {
+                        newNotGames.push_back({gamePath, size, modified, rules});
+                        continue;
+                    }
 
                     auto title = toQt(identified->name);
                     if (title.isEmpty()) title = info.completeBaseName();
@@ -398,6 +414,8 @@ QString Library::lookForGames(const QStringList& folders) {
             }
         }
         library.begin();
+        if (notGames.isEmpty()) library.query("DELETE FROM notGames");
+        for (const auto& one : newNotGames) library.query("INSERT OR REPLACE INTO notGames (path, size, modified, rules) VALUES (?, ?, ?, ?)", one);
         for (const auto& game : games) {
             library.query("INSERT OR REPLACE INTO games (path, system, title, developer, coverName, size, modified) VALUES (?, ?, ?, ?, ?, ?, ?)", game);
         }

@@ -70,7 +70,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         : options(std::move(given)), data(data), settings(QString::fromStdString(files::join(data.root(), "settings.ini"))),
           library(QString::fromStdString(files::join(data.root(), "library.sqlite")), programFolder + "/data/libretro-db.sqlite",
                   QString::fromStdString(data.bios())),
-          covers(QString::fromStdString(files::join(data.root(), "covers"))) {
+          covers(QString::fromStdString(files::join(data.root(), "covers")), programFolder + "/data/covers.txt") {
     setWindowTitle(NAME);
     setAcceptDrops(true);
     if (!options.library.empty()) settings.setGameFolders({QDir::fromNativeSeparators(QString::fromStdString(options.library))});

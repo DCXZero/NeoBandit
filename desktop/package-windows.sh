@@ -32,7 +32,7 @@ APP="$WORK/Lemuroid-S"
 mkdir -p "$APP/cores" "$APP/bios" "$APP/data"
 cp "$EXE" "$APP/lemuroid.exe"
 for name in "${names[@]}"; do cp "$CORES/${name}_libretro.dll" "$APP/cores/"; done
-cp "$REPO/modules/lemuroid-metadata-libretro-db/src/main/assets/libretro-db.sqlite" "$APP/data/"
+cp "$REPO/modules/lemuroid-metadata-libretro-db/src/main/assets/"{libretro-db.sqlite,covers.txt} "$APP/data/"
 cp "$REPO/COPYING" "$APP/COPYING.txt"
 sed 's/$/\r/' "$REPO/desktop/README.txt" > "$APP/README.txt"
 rm -f "$OUTPUT"

@@ -11,6 +11,9 @@
 #include <QSaveFile>
 #include <QUrl>
 
+#include "catalog/catalog.h"
+#include "platform_sdl.h"
+
 namespace app {
 
 namespace {
@@ -47,7 +50,8 @@ QImage scaledDown(QImageReader& reader) {
 
 } // namespace
 
-Covers::Covers(QString folder, QObject* parent) : QObject(parent), root(std::move(folder)), network(new QNetworkAccessManager(this)) {
+Covers::Covers(QString folder, QString list, QObject* parent)
+        : QObject(parent), root(std::move(folder)), listFile(std::move(list)), network(new QNetworkAccessManager(this)) {
     // In KB.
     cache.setMaxCost(200 * 1024);
     readers.setMaxThreadCount(2);
@@ -80,25 +84,48 @@ QPixmap Covers::get(const Game& game) {
 
     Request request;
     request.key = game.path;
+    request.title = game.title;
+    request.system = game.system->dbName;
     request.folder = root + '/' + QString::fromStdString(game.system->folder) + "/boxarts";
     request.names = nameVariants(game.title);
     for (const auto& name : nameVariants(game.coverName)) if (!request.names.contains(name)) request.names << name;
     // The database's name first: it's the one libretro uses.
-    auto online = nameVariants(game.coverName);
-    for (const auto& name : nameVariants(game.title)) if (!online.contains(name)) online << name;
-    // The MAME version used has no folder of its own there.
-    const auto system = game.system->id == "MAME2003PLUS" ? QString("MAME") : QString::fromStdString(game.system->libretroFullName);
-    for (const auto& name : online) {
-        request.urls << "https://thumbnails.libretro.com/" + encoded(system) + "/Named_Boxarts/" + encoded(name) + ".png";
-        request.urls << "https://raw.githubusercontent.com/libretro-thumbnails/" + encoded(QString(system).replace(' ', '_')) +
-                        "/master/Named_Boxarts/" + encoded(name) + ".png";
-    }
+    for (const auto& name : {game.coverName, game.title}) if (!name.isEmpty() && !request.online.contains(name)) request.online << name;
     read(std::move(request));
     return {};
 }
 
-void Covers::read(Request request) {
-    readers.start([this, request = std::move(request)] {
+QStringList Covers::addresses(const Request& request) {
+    QStringList urls;
+    const auto add = [&](const std::string& console, const QString& folder, const QString& name) {
+        const auto system = QString::fromStdString(console);
+        for (const auto& url : {"https://thumbnails.libretro.com/" + encoded(system) + '/' + folder + '/' + encoded(name) + ".png",
+                                "https://raw.githubusercontent.com/libretro-thumbnails/" + encoded(QString(system).replace(' ', '_')) +
+                                    "/master/" + folder + '/' + encoded(name) + ".png"}) {
+            if (!urls.contains(url)) urls << url;
+        }
+    };
+    const auto* info = lemuroid::catalog::findSystemByDbName(request.system);
+    // The MAME version used has no folder of its own there.
+    const auto system = request.system == "mame2003plus" ? std::string("MAME") : info ? info->libretroFullName : request.system;
+
+    std::call_once(listRead, [this] {
+        QFile file(listFile);
+        if (!file.open(QIODevice::ReadOnly)) logLine("Names of covers: " + file.errorString().toStdString());
+        list = std::make_unique<lemuroid::covers::CoverList>(file.readAll().toStdString());
+    });
+    std::vector<std::string> names;
+    for (const auto& name : request.online) names.push_back(name.toStdString());
+    const auto closest = list->find(request.system, names);
+    // The list may be older than the server.
+    for (const auto& name : request.online) add(system, "Named_Boxarts", nameVariants(name).value(0));
+    if (closest) add(closest->system, QString::fromStdString(closest->folder), QString::fromStdString(closest->name));
+    else for (const auto& name : request.online) for (const auto& variant : nameVariants(name)) add(system, "Named_Boxarts", variant);
+    return urls;
+}
+
+void Covers::read(Request given) {
+    readers.start([this, request = std::move(given)]() mutable {
         QImage image;
         for (const auto& name : request.names) {
             for (const auto* extension : {".png", ".jpg"}) {
@@ -106,9 +133,10 @@ void Covers::read(Request request) {
                 if (image.isNull() && QFile::exists(reader.fileName())) image = scaledDown(reader);
             }
         }
-        QMetaObject::invokeMethod(this, [this, request, image] {
+        if (image.isNull()) request.urls = addresses(request);
+        QMetaObject::invokeMethod(this, [this, request = std::move(request), image]() mutable {
             if (!image.isNull()) show(request.key, image);
-            else queueDownload(request);
+            else queueDownload(std::move(request));
         }, Qt::QueuedConnection);
     });
 }
@@ -135,6 +163,8 @@ void Covers::startDownloads() {
 
 void Covers::download(Request request) {
     if (request.urls.isEmpty()) {
+        logLine("No cover: " + request.title.toStdString() + " (" + request.system + ")" +
+                (request.problem.isEmpty() ? "" : ", " + request.problem.toStdString()));
         downloading--;
         pending.remove(request.key);
         missing.insert(request.key);
@@ -147,6 +177,7 @@ void Covers::download(Request request) {
     connect(reply, &QNetworkReply::finished, this, [this, reply, request = std::move(request)]() mutable {
         reply->deleteLater();
         const auto bytes = reply->readAll();
+        if (reply->error() != QNetworkReply::NoError && reply->error() != QNetworkReply::ContentNotFoundError) request.problem = reply->errorString();
         // libretro's "links": a small text file with another cover's name instead of a picture.
         if (reply->error() == QNetworkReply::NoError && !bytes.startsWith("\x89PNG") && bytes.size() < 300 && bytes.trimmed().endsWith(".png")) {
             const auto target = QString::fromUtf8(bytes).trimmed();

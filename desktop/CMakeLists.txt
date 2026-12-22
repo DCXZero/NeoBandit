@@ -75,8 +75,9 @@ else()
     target_link_libraries(lemuroid PRIVATE Threads::Threads)
 endif()
 
-# The game database, next to the app as in the zip.
+# The game database and the names of the covers, next to the app as in the zip.
 add_custom_command(TARGET lemuroid POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E make_directory $<TARGET_FILE_DIR:lemuroid>/data
         COMMAND ${CMAKE_COMMAND} -E copy_if_different ${REPO}/modules/lemuroid-metadata-libretro-db/src/main/assets/libretro-db.sqlite
-                $<TARGET_FILE_DIR:lemuroid>/data/libretro-db.sqlite)
+                ${REPO}/modules/lemuroid-metadata-libretro-db/src/main/assets/covers.txt
+                $<TARGET_FILE_DIR:lemuroid>/data)
