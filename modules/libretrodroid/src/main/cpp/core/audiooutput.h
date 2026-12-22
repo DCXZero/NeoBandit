@@ -43,6 +43,9 @@ public:
     /** Whether a low-latency stream works well on this device. */
     virtual bool lowLatencyRecommended() const = 0;
 
+    /** How much sound to keep ready, in milliseconds (half of it on average); 0: the engine's default. */
+    virtual double bufferMilliseconds() const { return 0; }
+
     /**
      * Opens the output. [framesPerCallback] is a hint (0: the system's choice). Returns the output's
      * sample rate, or 0 if it couldn't be opened (the game then plays silently).

@@ -26,7 +26,9 @@
 namespace libretrodroid {
 
 static void compileShader(GLuint shader, const char* source) {
-    const char* sources[] = { glsl::HEADER, source };
+    GLint type = 0;
+    glGetShaderiv(shader, GL_SHADER_TYPE, &type);
+    const char* sources[] = { glsl::header(static_cast<GLenum>(type)), source };
     glShaderSource(shader, 2, sources, nullptr);
     glCompileShader(shader);
 }

@@ -20,8 +20,8 @@
 // and desktop OpenGL share, so the ES header describes them; the driver's functions are looked up when
 // the graphics context is made (Windows only links OpenGL 1.1).
 //
-// The context must be a compatibility one: pictures are drawn from client memory, and cores asking for
-// old or new OpenGL both work in it.
+// The context is the kind the core asks for (Environment::wantsCoreProfile): most work in a
+// compatibility one, but some draw nothing in it (N64's GLideN64, which doesn't use vertex attribute 0).
 #define GL_GLES_PROTOTYPES 0
 #include <GLES3/gl3.h>
 
@@ -44,6 +44,7 @@ void load();
     X(PFNGLBINDTEXTUREPROC, glBindTexture) \
     X(PFNGLBINDVERTEXARRAYPROC, glBindVertexArray) \
     X(PFNGLBLITFRAMEBUFFERPROC, glBlitFramebuffer) \
+    X(PFNGLBUFFERDATAPROC, glBufferData) \
     X(PFNGLCHECKFRAMEBUFFERSTATUSPROC, glCheckFramebufferStatus) \
     X(PFNGLCLEARPROC, glClear) \
     X(PFNGLCLEARCOLORPROC, glClearColor) \
@@ -64,9 +65,11 @@ void load();
     X(PFNGLFINISHPROC, glFinish) \
     X(PFNGLFRAMEBUFFERRENDERBUFFERPROC, glFramebufferRenderbuffer) \
     X(PFNGLFRAMEBUFFERTEXTURE2DPROC, glFramebufferTexture2D) \
+    X(PFNGLGENBUFFERSPROC, glGenBuffers) \
     X(PFNGLGENFRAMEBUFFERSPROC, glGenFramebuffers) \
     X(PFNGLGENRENDERBUFFERSPROC, glGenRenderbuffers) \
     X(PFNGLGENTEXTURESPROC, glGenTextures) \
+    X(PFNGLGENVERTEXARRAYSPROC, glGenVertexArrays) \
     X(PFNGLGETATTRIBLOCATIONPROC, glGetAttribLocation) \
     X(PFNGLGETBOOLEANVPROC, glGetBooleanv) \
     X(PFNGLGETERRORPROC, glGetError) \
@@ -113,6 +116,7 @@ LEMUROID_GL_FUNCTIONS(LEMUROID_GL_DECLARE)
 #define glBindTexture lemuroid_glBindTexture
 #define glBindVertexArray lemuroid_glBindVertexArray
 #define glBlitFramebuffer lemuroid_glBlitFramebuffer
+#define glBufferData lemuroid_glBufferData
 #define glCheckFramebufferStatus lemuroid_glCheckFramebufferStatus
 #define glClear lemuroid_glClear
 #define glClearColor lemuroid_glClearColor
@@ -133,9 +137,11 @@ LEMUROID_GL_FUNCTIONS(LEMUROID_GL_DECLARE)
 #define glFinish lemuroid_glFinish
 #define glFramebufferRenderbuffer lemuroid_glFramebufferRenderbuffer
 #define glFramebufferTexture2D lemuroid_glFramebufferTexture2D
+#define glGenBuffers lemuroid_glGenBuffers
 #define glGenFramebuffers lemuroid_glGenFramebuffers
 #define glGenRenderbuffers lemuroid_glGenRenderbuffers
 #define glGenTextures lemuroid_glGenTextures
+#define glGenVertexArrays lemuroid_glGenVertexArrays
 #define glGetAttribLocation lemuroid_glGetAttribLocation
 #define glGetBooleanv lemuroid_glGetBooleanv
 #define glGetError lemuroid_glGetError

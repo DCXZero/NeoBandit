@@ -94,6 +94,9 @@ TEST_CASE("zip: lists and extracts stored and deflated entries") {
     CHECK(zip::extract(path, entries->at(0), folder.file("0")));
     CHECK(read(folder.file("0")) == "hello");
     CHECK(zip::extract(path, entries->at(1), folder.file("1")));
+    // Only the beginning.
+    CHECK(zip::start(path, entries->at(0), 3).size() == 3);
+    CHECK(zip::start(path, entries->at(1), 1 << 20).size() == entries->at(1).size);
     CHECK(read(folder.file("1")) == game);
 
     // More contents than announced, or other ones: refused, and no file is left.

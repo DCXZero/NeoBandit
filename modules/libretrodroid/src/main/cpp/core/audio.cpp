@@ -77,6 +77,7 @@ int32_t Audio::computeAudioBufferSize() {
 }
 
 double Audio::computeMaximumLatency() const {
+    if (const double wanted = output->bufferMilliseconds(); wanted > 0) return wanted;
     double maxLatency = (audioLatencySettings.bufferSizeInVideoFrames / contentRefreshRate) * 1000;
     return std::max(maxLatency, 32.0);
 }

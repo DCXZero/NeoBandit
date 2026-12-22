@@ -3,6 +3,7 @@
 #ifndef LEMUROID_SHARED_ZIP_H
 #define LEMUROID_SHARED_ZIP_H
 
+#include <cstddef>
 #include <cstdint>
 #include <optional>
 #include <string>
@@ -29,6 +30,9 @@ std::optional<std::vector<Entry>> list(const std::string& path);
 
 /** Writes [entry]'s contents to the file [target]. False (and no file) if it's damaged or can't be written. */
 bool extract(const std::string& path, const Entry& entry, const std::string& target);
+
+/** The first [size] bytes of [entry], or fewer if it's shorter or damaged. */
+std::vector<uint8_t> start(const std::string& path, const Entry& entry, size_t size);
 
 } // namespace lemuroid::zip
 

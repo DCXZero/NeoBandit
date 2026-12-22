@@ -104,7 +104,9 @@ std::optional<std::vector<Entry>> list(const std::string& path) {
     return entries;
 }
 
-static bool extractTo(std::ifstream& file, const Entry& entry, std::ofstream& output) {
+/** Gives [write] the entry's contents, piece by piece, until it returns false. */
+template <typename Write>
+static bool extractTo(std::ifstream& file, const Entry& entry, Write write) {
     constexpr uint16_t ENCRYPTED = 1, STORED = 0, DEFLATED = 8;
     if ((entry.flags & ENCRYPTED) != 0 || (entry.method != STORED && entry.method != DEFLATED)) return false;
     uint8_t header[LOCAL_SIZE];
@@ -123,7 +125,7 @@ static bool extractTo(std::ifstream& file, const Entry& entry, std::ofstream& ou
         written += size;
         if (written > entry.size) return false;
         crc = files::crc32(crc, data, size);
-        return bool(output.write(reinterpret_cast<const char*>(data), std::streamsize(size)));
+        return write(data, size);
     };
     while (ok && !ended) {
         const auto size = size_t(std::min<uint64_t>(left, input.size()));
@@ -158,13 +160,26 @@ bool extract(const std::string& path, const Entry& entry, const std::string& tar
     {
         std::ofstream output(files::pathOf(target), std::ios::binary | std::ios::trunc);
         if (!output) return false;
-        ok = extractTo(file, entry, output);
+        ok = extractTo(file, entry, [&](const uint8_t* data, size_t size) {
+            return bool(output.write(reinterpret_cast<const char*>(data), std::streamsize(size)));
+        });
         output.close();
         // A full disk may only show when closing.
         ok = ok && !output.fail();
     }
     if (!ok) files::remove(target);
     return ok;
+}
+
+std::vector<uint8_t> start(const std::string& path, const Entry& entry, size_t size) {
+    std::vector<uint8_t> result;
+    std::ifstream file(files::pathOf(path), std::ios::binary);
+    if (!file || size == 0) return result;
+    extractTo(file, entry, [&](const uint8_t* data, size_t count) {
+        result.insert(result.end(), data, data + std::min(count, size - result.size()));
+        return result.size() < size;
+    });
+    return result;
 }
 
 } // namespace lemuroid::zip

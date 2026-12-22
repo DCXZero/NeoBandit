@@ -43,7 +43,7 @@ GLuint loadShader(GLenum shaderType, const char* pSource) {
     GLuint shader = glCreateShader(shaderType);
     if (!shader) return 0;
 
-    const char* sources[] = { glsl::HEADER, pSource };
+    const char* sources[] = { glsl::header(shaderType), pSource };
     glShaderSource(shader, 2, sources, nullptr);
     glCompileShader(shader);
     GLint compiled = 0;
@@ -107,6 +107,7 @@ static std::vector<Video::ShaderChainEntry> buildPrograms(const ShaderManager::C
         shader.gTextureHandle = glGetUniformLocation(shader.gProgram, glsl::TEXTURE);
         shader.gPreviousPassTextureHandle = glGetUniformLocation(shader.gProgram, "previousPass");
         shader.gTextureSizeHandle = glGetUniformLocation(shader.gProgram, "textureSize");
+        shader.gConsoleSizeHandle = glGetUniformLocation(shader.gProgram, "consoleSize");
         shader.gScreenDensityHandle = glGetUniformLocation(shader.gProgram, "screenDensity");
         result.push_back(shader);
     }
@@ -132,9 +133,64 @@ void Video::updateProgram() {
     deletePrograms(shadersChain);
     shadersChain = std::move(programs);
     loadedShaderType = requestedShaderConfig;
+    consoleSizes.clear();
+    if (const auto sizes = requestedShaderConfig.params.find("CONSOLE_SIZES"); sizes != requestedShaderConfig.params.end()) {
+        std::istringstream text(sizes->second);
+        float width, height;
+        char separator;
+        while (text >> width >> separator >> height) {
+            if (width > 0 && height > 0) consoleSizes.emplace_back(width, height);
+            text >> separator;
+        }
+    }
 
     renderer->setShaders(shaders);
 }
+
+/** Points the filter's two inputs at the picture's corners. */
+#ifdef LEMUROID_DESKTOP_GL
+class Video::Corners {
+public:
+    // In a vertex array of our own: "core" contexts don't draw from the app's memory, and what the core
+    // left in its own stays as it was.
+    explicit Corners(Video& video) : video(video) {
+        glGetIntegerv(GL_VERTEX_ARRAY_BINDING, &vertexArray);
+        glGetIntegerv(GL_ARRAY_BUFFER_BINDING, &arrayBuffer);
+        if (video.vertexArray == 0) {
+            glGenVertexArrays(1, &video.vertexArray);
+            glGenBuffers(1, &video.vertexBuffer);
+        }
+        glBindVertexArray(video.vertexArray);
+        glBindBuffer(GL_ARRAY_BUFFER, video.vertexBuffer);
+    }
+    ~Corners() {
+        glBindVertexArray(GLuint(vertexArray));
+        glBindBuffer(GL_ARRAY_BUFFER, GLuint(arrayBuffer));
+    }
+
+    void set(const ShaderChainEntry& shader, const std::array<float, 12>& vertices, const std::array<float, 12>& coordinates) {
+        std::array<float, 24> both {};
+        std::copy(vertices.begin(), vertices.end(), both.begin());
+        std::copy(coordinates.begin(), coordinates.end(), both.begin() + 12);
+        glBufferData(GL_ARRAY_BUFFER, sizeof(both), both.data(), GL_STREAM_DRAW);
+        glVertexAttribPointer(shader.gvPositionHandle, 2, GL_FLOAT, GL_FALSE, 0, nullptr);
+        glVertexAttribPointer(shader.gvCoordinateHandle, 2, GL_FLOAT, GL_FALSE, 0, reinterpret_cast<const void*>(12 * sizeof(float)));
+    }
+
+private:
+    Video& video;
+    GLint vertexArray = 0, arrayBuffer = 0;
+};
+#else
+class Video::Corners {
+public:
+    explicit Corners(Video&) {}
+    void set(const ShaderChainEntry& shader, const std::array<float, 12>& vertices, const std::array<float, 12>& coordinates) {
+        glVertexAttribPointer(shader.gvPositionHandle, 2, GL_FLOAT, GL_FALSE, 0, vertices.data());
+        glVertexAttribPointer(shader.gvCoordinateHandle, 2, GL_FLOAT, GL_FALSE, 0, coordinates.data());
+    }
+};
+#endif
 
 void Video::renderFrame(bool force) {
     // [force]: draw the last picture again even if it didn't change (fast-forward steps without a new
@@ -160,6 +216,7 @@ void Video::renderFrame(bool force) {
     }
 
     updateProgram();
+    Corners corners(*this);
     for (int i = 0; i < shadersChain.size(); ++i) {
         auto shader = shadersChain[i];
         auto passData = renderer->getPassData(i);
@@ -176,12 +233,9 @@ void Video::renderFrame(bool force) {
 
         glUseProgram(shader.gProgram);
 
-        auto vertices = isLastPass ? videoLayout.getForegroundVertices() : videoLayout.getFramebufferVertices();
-        glVertexAttribPointer(shader.gvPositionHandle, 2, GL_FLOAT, GL_FALSE, 0, vertices.data());
+        const auto& vertices = isLastPass ? videoLayout.getForegroundVertices() : videoLayout.getFramebufferVertices();
+        corners.set(shader, vertices, videoLayout.getTextureCoordinates());
         glEnableVertexAttribArray(shader.gvPositionHandle);
-
-        auto coordinates = videoLayout.getTextureCoordinates();
-        glVertexAttribPointer(shader.gvCoordinateHandle, 2, GL_FLOAT, GL_FALSE, 0, coordinates.data());
         glEnableVertexAttribArray(shader.gvCoordinateHandle);
 
         glActiveTexture(GL_TEXTURE0);
@@ -195,6 +249,9 @@ void Video::renderFrame(bool force) {
         }
 
         glUniform2f(shader.gTextureSizeHandle, getTextureWidth(), getTextureHeight());
+
+        const float consoleScale = getConsoleScale();
+        glUniform2f(shader.gConsoleSizeHandle, getTextureWidth() / consoleScale, getTextureHeight() / consoleScale);
 
         glUniform1f(shader.gScreenDensityHandle, getScreenDensity());
 
@@ -216,6 +273,19 @@ void Video::renderFrame(bool force) {
 
 float Video::getScreenDensity() {
     return std::min(videoLayout.getScreenWidth() / getTextureWidth(), videoLayout.getScreenHeight() / getTextureHeight());
+}
+
+float Video::getConsoleScale() {
+    const float width = getTextureWidth(), height = getTextureHeight();
+    if (consoleSizes.empty() || width <= 0 || height <= 0) return 1;
+    // Consoles with two screens have several layouts: the one with this picture's shape.
+    auto difference = [&](const std::pair<float, float>& size) {
+        return std::abs(std::log((width / height) / (size.first / size.second)));
+    };
+    const auto closest = std::min_element(consoleSizes.begin(), consoleSizes.end(), [&](const auto& a, const auto& b) {
+        return difference(a) < difference(b);
+    });
+    return std::max(1.0F, std::round(height / closest->second));
 }
 
 float Video::getTextureWidth() {

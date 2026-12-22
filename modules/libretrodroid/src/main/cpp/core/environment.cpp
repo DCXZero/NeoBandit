@@ -56,6 +56,8 @@ void Environment::deinitialize() {
     pixelFormat = RETRO_PIXEL_FORMAT_0RGB1555;
     useHWAcceleration = false;
     useDepth = false;
+    coreProfile = false;
+    glVersion = { 0, 0 };
     useStencil = false;
     bottomLeftOrigin = false;
     screenRotation = 0;
@@ -202,6 +204,9 @@ bool Environment::environment_handle_set_hw_render(struct retro_hw_render_callba
 
     useHWAcceleration = true;
     useDepth = hw_render_callback->depth;
+    coreProfile = hw_render_callback->context_type == RETRO_HW_CONTEXT_OPENGL_CORE;
+    glVersion = { hw_render_callback->version_major, hw_render_callback->version_minor };
+    LOGI("The core draws with OpenGL %u.%u%s", glVersion.first, glVersion.second, coreProfile ? " (core)" : "");
     useStencil = hw_render_callback->stencil;
     bottomLeftOrigin = hw_render_callback->bottom_left_origin;
 

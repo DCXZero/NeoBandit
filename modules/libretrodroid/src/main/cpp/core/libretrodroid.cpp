@@ -543,6 +543,7 @@ public:
             glDisable(CAP_LIST[i]);
         }
 
+#ifndef LEMUROID_DESKTOP_GL
         glBindVertexArray(0);
         // Vertex array 0's attributes, which renderFrame points at its own memory and turns off:
         // a core drawing with vertex array 0 relies on them staying as it left them.
@@ -557,11 +558,13 @@ public:
             glGetVertexAttribiv(i, GL_VERTEX_ATTRIB_ARRAY_BUFFER_BINDING, &a.buffer);
             glGetVertexAttribPointerv(i, GL_VERTEX_ATTRIB_ARRAY_POINTER, &a.pointer);
         }
+#endif
         glBindBuffer(GL_ARRAY_BUFFER, 0);
         glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
     }
 
     ~CoreGLStateGuard() {
+#ifndef LEMUROID_DESKTOP_GL
         glBindVertexArray(0);
         for (GLuint i = 0; i < ATTRIBS; i++) {
             const Attrib& a = attribs[i];
@@ -573,6 +576,7 @@ public:
             }
             if (a.enabled) glEnableVertexAttribArray(i); else glDisableVertexAttribArray(i);
         }
+#endif
         glClearColor(clearColor[0], clearColor[1], clearColor[2], clearColor[3]);
         for (int i = 0; i < CAPS; i++) {
             if (enabled[i]) glEnable(CAP_LIST[i]);
@@ -599,6 +603,7 @@ private:
         GL_BLEND, GL_SCISSOR_TEST, GL_STENCIL_TEST, GL_DEPTH_TEST, GL_CULL_FACE, GL_DITHER,
         GL_RASTERIZER_DISCARD, GL_SAMPLE_ALPHA_TO_COVERAGE, GL_POLYGON_OFFSET_FILL
     };
+#ifndef LEMUROID_DESKTOP_GL
     // Enough for renderFrame's two attributes wherever its shaders put them.
     static constexpr GLuint ATTRIBS = 4;
     struct Attrib {
@@ -606,6 +611,7 @@ private:
         void* pointer = nullptr;
     };
     Attrib attribs[ATTRIBS] = {};
+#endif
     GLfloat clearColor[4] = {0.0f, 0.0f, 0.0f, 0.0f};
 
     GLint vertexArray = 0, arrayBuffer = 0, program = 0;

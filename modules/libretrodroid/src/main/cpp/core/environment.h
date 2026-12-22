@@ -27,6 +27,7 @@
 #include <cstring>
 #include <cmath>
 #include <unordered_map>
+#include <utility>
 #include <array>
 
 #include "libretro.h"
@@ -110,6 +111,10 @@ public:
     int getPixelFormat() const;
     bool isUseHwAcceleration() const;
     bool isUseDepth() const;
+    /** Desktop OpenGL: the core asked for a "core" context, known once the game is loaded. */
+    bool wantsCoreProfile() const { return useHWAcceleration && coreProfile; }
+    /** The OpenGL version it asked for. */
+    std::pair<unsigned, unsigned> wantedGLVersion() const { return glVersion; }
     bool isUseStencil() const;
     bool isBottomLeftOrigin() const;
 
@@ -161,6 +166,8 @@ private:
     int pixelFormat = RETRO_PIXEL_FORMAT_0RGB1555;
     bool useHWAcceleration = false;
     bool useDepth = false;
+    bool coreProfile = false;
+    std::pair<unsigned, unsigned> glVersion { 0, 0 };
     bool useStencil = false;
     bool bottomLeftOrigin = false;
 
