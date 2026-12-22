@@ -22,59 +22,29 @@ constexpr uint32_t bit(unsigned button) { return 1u << button; }
 constexpr float DEAD_ZONE = 0.15f;
 constexpr float PRESSED = 0.5f;
 
-/** By place, as on the original controllers (B is the bottom button, A the right one). */
-std::optional<unsigned> buttonOf(int gamepadButton) {
-    switch (gamepadButton) {
-        case SDL_GAMEPAD_BUTTON_SOUTH: return RETRO_DEVICE_ID_JOYPAD_B;
-        case SDL_GAMEPAD_BUTTON_EAST: return RETRO_DEVICE_ID_JOYPAD_A;
-        case SDL_GAMEPAD_BUTTON_WEST: return RETRO_DEVICE_ID_JOYPAD_Y;
-        case SDL_GAMEPAD_BUTTON_NORTH: return RETRO_DEVICE_ID_JOYPAD_X;
-        case SDL_GAMEPAD_BUTTON_BACK: return RETRO_DEVICE_ID_JOYPAD_SELECT;
-        case SDL_GAMEPAD_BUTTON_START: return RETRO_DEVICE_ID_JOYPAD_START;
-        case SDL_GAMEPAD_BUTTON_LEFT_STICK: return RETRO_DEVICE_ID_JOYPAD_L3;
-        case SDL_GAMEPAD_BUTTON_RIGHT_STICK: return RETRO_DEVICE_ID_JOYPAD_R3;
-        case SDL_GAMEPAD_BUTTON_LEFT_SHOULDER: return RETRO_DEVICE_ID_JOYPAD_L;
-        case SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER: return RETRO_DEVICE_ID_JOYPAD_R;
-        case SDL_GAMEPAD_BUTTON_DPAD_UP: return RETRO_DEVICE_ID_JOYPAD_UP;
-        case SDL_GAMEPAD_BUTTON_DPAD_DOWN: return RETRO_DEVICE_ID_JOYPAD_DOWN;
-        case SDL_GAMEPAD_BUTTON_DPAD_LEFT: return RETRO_DEVICE_ID_JOYPAD_LEFT;
-        case SDL_GAMEPAD_BUTTON_DPAD_RIGHT: return RETRO_DEVICE_ID_JOYPAD_RIGHT;
-        default: return std::nullopt;
+constexpr std::array DPAD = {Action::Left, Action::Right, Action::Up, Action::Down};
+constexpr std::array LEFT_STICK = {Action::LeftStickLeft, Action::LeftStickRight, Action::LeftStickUp, Action::LeftStickDown};
+constexpr std::array RIGHT_STICK = {Action::RightStickLeft, Action::RightStickRight, Action::RightStickUp, Action::RightStickDown};
+
+float axisAmount(SDL_Gamepad* gamepad, int code) {
+    const int index = code - FIRST_AXIS_CODE;
+    const auto value = float(SDL_GetGamepadAxis(gamepad, SDL_GamepadAxis(index / 2))) / 32767.0f;
+    return std::clamp(index % 2 != 0 ? value : -value, 0.0f, 1.0f);
+}
+
+/** The same for every gamepad of a model, by cable or not. */
+std::string idOf(SDL_Gamepad* gamepad) {
+    const auto maker = SDL_GetGamepadVendor(gamepad), model = SDL_GetGamepadProduct(gamepad);
+    if (maker != 0 || model != 0) {
+        char text[16];
+        SDL_snprintf(text, sizeof text, "%04x-%04x", unsigned(maker), unsigned(model));
+        return text;
     }
+    std::string id;
+    const char* name = SDL_GetGamepadName(gamepad);
+    for (const char* c = name != nullptr ? name : "gamepad"; *c != 0; c++) id += SDL_isalnum(*c) ? *c : '_';
+    return id;
 }
-
-/** By place on the keyboard, so other layouts (AZERTY) keep the shape. */
-std::optional<unsigned> buttonOf(SDL_Scancode key) {
-    switch (key) {
-        case SDL_SCANCODE_Z: return RETRO_DEVICE_ID_JOYPAD_B;
-        case SDL_SCANCODE_X: return RETRO_DEVICE_ID_JOYPAD_A;
-        case SDL_SCANCODE_A: return RETRO_DEVICE_ID_JOYPAD_Y;
-        case SDL_SCANCODE_S: return RETRO_DEVICE_ID_JOYPAD_X;
-        case SDL_SCANCODE_Q: return RETRO_DEVICE_ID_JOYPAD_L;
-        case SDL_SCANCODE_W: return RETRO_DEVICE_ID_JOYPAD_R;
-        case SDL_SCANCODE_1: return RETRO_DEVICE_ID_JOYPAD_L2;
-        case SDL_SCANCODE_2: return RETRO_DEVICE_ID_JOYPAD_R2;
-        case SDL_SCANCODE_3: return RETRO_DEVICE_ID_JOYPAD_L3;
-        case SDL_SCANCODE_4: return RETRO_DEVICE_ID_JOYPAD_R3;
-        case SDL_SCANCODE_RETURN: case SDL_SCANCODE_KP_ENTER: return RETRO_DEVICE_ID_JOYPAD_START;
-        case SDL_SCANCODE_RSHIFT: case SDL_SCANCODE_BACKSPACE: return RETRO_DEVICE_ID_JOYPAD_SELECT;
-        default: return std::nullopt;
-    }
-}
-
-/** 0-3: left, right, up, down of a cross of four keys. */
-std::optional<int> directionOf(SDL_Scancode key, const std::array<SDL_Scancode, 4>& cross) {
-    const auto found = std::find(cross.begin(), cross.end(), key);
-    if (found == cross.end()) return std::nullopt;
-    return int(found - cross.begin());
-}
-
-constexpr std::array ARROWS = {SDL_SCANCODE_LEFT, SDL_SCANCODE_RIGHT, SDL_SCANCODE_UP, SDL_SCANCODE_DOWN};
-constexpr std::array IJKL = {SDL_SCANCODE_J, SDL_SCANCODE_L, SDL_SCANCODE_I, SDL_SCANCODE_K};
-constexpr std::array NUMPAD = {SDL_SCANCODE_KP_4, SDL_SCANCODE_KP_6, SDL_SCANCODE_KP_8, SDL_SCANCODE_KP_2};
-constexpr std::array DPAD_BUTTONS = {
-    RETRO_DEVICE_ID_JOYPAD_LEFT, RETRO_DEVICE_ID_JOYPAD_RIGHT, RETRO_DEVICE_ID_JOYPAD_UP, RETRO_DEVICE_ID_JOYPAD_DOWN
-};
 
 /** SDL's keys are libretro's for the characters; the others need this. */
 unsigned retroKey(SDL_Keycode key) {
@@ -119,8 +89,10 @@ Controls::~Controls() {
     for (auto& pad : pads) if (pad.gamepad != nullptr) SDL_CloseGamepad(pad.gamepad);
 }
 
-void Controls::setGame(const lemuroid::catalog::GameSystem* system, const lemuroid::catalog::SystemCoreConfig* config) {
+void Controls::setGame(const lemuroid::catalog::GameSystem* system, const lemuroid::catalog::SystemCoreConfig* config,
+                       lemuroid::input::Remaps gameRemaps) {
     releaseAll();
+    remaps = std::move(gameRemaps);
     sent = {};
     controllers = {};
     if (config != nullptr) {
@@ -133,18 +105,121 @@ void Controls::setGame(const lemuroid::catalog::GameSystem* system, const lemuro
     arrowsAreStick = system != nullptr && (system->id == "N64" || system->id == "DREAMCAST" || system->id == "NINTENDO_3DS");
 }
 
+void Controls::setConfig(ControlsConfig given) {
+    releaseAll();
+    config = std::move(given);
+    config.keyboardPlayer = std::clamp(config.keyboardPlayer, 0, PLAYERS - 1);
+}
+
+std::vector<Controls::Gamepad> Controls::gamepads() const {
+    std::vector<Gamepad> list;
+    for (int player = 0; player < PLAYERS; player++) {
+        const auto& pad = pads[size_t(player)];
+        if (pad.gamepad == nullptr) continue;
+        const char* name = SDL_GetGamepadName(pad.gamepad);
+        list.push_back({player, pad.id, name != nullptr ? name : "Gamepad"});
+    }
+    return list;
+}
+
+Controls::Pad* Controls::padOf(SDL_JoystickID id) {
+    for (auto& pad : pads) if (pad.gamepad != nullptr && SDL_GetGamepadID(pad.gamepad) == id) return &pad;
+    return nullptr;
+}
+
+const Bindings& Controls::bindingsOf(const Pad& pad) const {
+    const auto own = config.gamepads.find(pad.id);
+    return own != config.gamepads.end() ? own->second : defaultButtons();
+}
+
+float Controls::amount(const Pad& pad, Action action) const {
+    float most = 0;
+    for (const int code : bindingsOf(pad).of(action)) {
+        if (code >= FIRST_AXIS_CODE) most = std::max(most, axisAmount(pad.gamepad, code));
+        else if (code < 64 && (pad.held >> code & 1) != 0) most = 1;
+    }
+    return most;
+}
+
+float Controls::amount(Action action) const {
+    for (const int code : config.keyboard.of(action)) if (size_t(code) < keys.size() && keys[size_t(code)]) return 1;
+    return 0;
+}
+
+uint32_t Controls::remapped(int player, uint32_t buttons) const {
+    const auto own = remaps.find(player);
+    if (own == remaps.end()) return buttons;
+    uint32_t result = 0;
+    for (int button = 0; button < RETROPAD_BUTTONS; button++) {
+        if ((buttons & bit(unsigned(button))) == 0) continue;
+        const auto other = own->second.find(button);
+        const int target = other != own->second.end() ? other->second : button;
+        if (target != lemuroid::input::NO_BUTTON) result |= bit(unsigned(target));
+    }
+    return result;
+}
+
+std::optional<std::pair<int, bool>> Controls::crossed(Pad& pad, const SDL_GamepadAxisEvent& event) {
+    for (const bool positive : {false, true}) {
+        const int code = axisCode(event.axis, positive);
+        const auto mask = bit(unsigned(code - FIRST_AXIS_CODE));
+        const float value = std::clamp(float(positive ? event.value : -event.value) / 32767.0f, 0.0f, 1.0f);
+        const bool was = (pad.axes & mask) != 0;
+        // Held around half way, it doesn't press itself again and again.
+        const bool is = value > (was ? PRESSED - 0.1f : PRESSED + 0.1f);
+        if (was == is) continue;
+        pad.axes ^= mask;
+        return std::pair(code, is);
+    }
+    return std::nullopt;
+}
+
+std::optional<std::pair<Action, bool>> Controls::shortcut(const SDL_Event& event) {
+    std::optional<std::pair<int, bool>> change;
+    Pad* pad = nullptr;
+    if (event.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN || event.type == SDL_EVENT_GAMEPAD_BUTTON_UP) {
+        pad = padOf(event.gbutton.which);
+        change = std::pair(int(event.gbutton.button), event.gbutton.down);
+    } else if (event.type == SDL_EVENT_GAMEPAD_AXIS_MOTION && (pad = padOf(event.gaxis.which)) != nullptr) {
+        change = crossed(*pad, event.gaxis);
+    }
+    if (pad == nullptr || !change) return std::nullopt;
+    const auto* action = bindingsOf(*pad).find(change->first);
+    if (action == nullptr || !isShortcut(*action)) return std::nullopt;
+    return std::pair(*action, change->second);
+}
+
+void Controls::listen(const std::string& id) { listened = id; }
+
+std::optional<int> Controls::pressed(const SDL_Event& event) {
+    if (event.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN) {
+        const auto* pad = padOf(event.gbutton.which);
+        if (pad != nullptr && pad->id == listened) return int(event.gbutton.button);
+    } else if (event.type == SDL_EVENT_GAMEPAD_AXIS_MOTION) {
+        auto* pad = padOf(event.gaxis.which);
+        if (pad == nullptr) return std::nullopt;
+        const auto change = crossed(*pad, event.gaxis);
+        if (change && change->second && pad->id == listened) return change->first;
+    }
+    return std::nullopt;
+}
+
 void Controls::addGamepad(SDL_JoystickID id) {
     for (int player = 0; player < PLAYERS; player++) {
         auto& pad = pads[size_t(player)];
         if (pad.gamepad != nullptr) continue;
-        pad = { SDL_OpenGamepad(id), 0 };
+        pad = {};
+        pad.gamepad = SDL_OpenGamepad(id);
         if (pad.gamepad != nullptr) {
+            pad.id = idOf(pad.gamepad);
             const char* name = SDL_GetGamepadName(pad.gamepad);
             logLine("Player " + std::to_string(player + 1) + ": " + (name != nullptr ? name : "gamepad"));
         }
         return;
     }
 }
+
+bool Controls::swapped(Action action) const { return arrowsAreStick && action >= Action::Up && action <= Action::Right; }
 
 void Controls::onKey(const SDL_KeyboardEvent& key) {
     if (keyboardGame) {
@@ -158,22 +233,11 @@ void Controls::onKey(const SDL_KeyboardEvent& key) {
         LibretroDroid::getInstance().onKeyboardEvent(key.down, code, code < 128 ? code : 0);
         return;
     }
-    uint32_t button = 0, stick = 0;
-    const auto dpad = directionOf(key.scancode, arrowsAreStick ? IJKL : ARROWS);
-    const auto left = directionOf(key.scancode, arrowsAreStick ? ARROWS : IJKL);
-    const auto right = directionOf(key.scancode, NUMPAD);
-    if (dpad) button = bit(DPAD_BUTTONS[size_t(*dpad)]);
-    else if (left) stick = bit(unsigned(*left));
-    else if (right) stick = bit(unsigned(*right) + 4);
-    else if (const auto other = buttonOf(key.scancode)) button = bit(*other);
-    if (key.down) {
-        keys |= button;
-        stickKeys |= stick;
-        tapped[0] |= button;
-    } else {
-        keys &= ~button;
-        stickKeys &= ~stick;
-    }
+    if (key.scancode <= SDL_SCANCODE_UNKNOWN || key.scancode >= SDL_SCANCODE_COUNT) return;
+    keys[size_t(key.scancode)] = key.down;
+    if (!key.down) return;
+    const auto* action = config.keyboard.find(key.scancode);
+    if (action != nullptr && int(*action) < RETROPAD_BUTTONS && !swapped(*action)) tapped[size_t(config.keyboardPlayer)] |= bit(unsigned(*action));
 }
 
 void Controls::onMouse(float x, float y, bool pressed) {
@@ -215,15 +279,11 @@ void Controls::handle(const SDL_Event& event) {
         case SDL_EVENT_GAMEPAD_BUTTON_UP:
             for (size_t player = 0; player < pads.size(); player++) {
                 auto& pad = pads[player];
-                if (pad.gamepad == nullptr || SDL_GetGamepadID(pad.gamepad) != event.gbutton.which) continue;
-                const auto button = buttonOf(event.gbutton.button);
-                if (!button) continue;
-                if (event.gbutton.down) {
-                    pad.held |= bit(*button);
-                    tapped[player] |= bit(*button);
-                } else {
-                    pad.held &= ~bit(*button);
-                }
+                if (pad.gamepad == nullptr || SDL_GetGamepadID(pad.gamepad) != event.gbutton.which || event.gbutton.button >= 64) continue;
+                const auto mask = uint64_t(1) << event.gbutton.button;
+                pad.held = event.gbutton.down ? pad.held | mask : pad.held & ~mask;
+                const auto* action = bindingsOf(pad).find(event.gbutton.button);
+                if (event.gbutton.down && action != nullptr && int(*action) < RETROPAD_BUTTONS) tapped[player] |= bit(unsigned(*action));
             }
             break;
         default:
@@ -241,32 +301,30 @@ void Controls::send() {
     auto& engine = LibretroDroid::getInstance();
     for (int player = 0; player < PLAYERS; player++) {
         const auto index = size_t(player);
-        auto& pad = pads[index];
-        uint32_t buttons = pad.held | tapped[index] | (player == 0 ? keys : 0);
+        const auto& pad = pads[index];
+        uint32_t buttons = tapped[index];
         tapped[index] = 0;
         Stick left, right;
+        auto stick = [](const auto& amountOf, const std::array<Action, 4>& cross) {
+            const Stick value { amountOf(cross[1]) - amountOf(cross[0]), amountOf(cross[3]) - amountOf(cross[2]) };
+            return std::hypot(value.x, value.y) < DEAD_ZONE ? Stick {} : value;
+        };
         if (pad.gamepad != nullptr) {
-            auto axis = [&](SDL_GamepadAxis which) {
-                return std::clamp(float(SDL_GetGamepadAxis(pad.gamepad, which)) / 32767.0f, -1.0f, 1.0f);
-            };
-            auto stick = [&](SDL_GamepadAxis x, SDL_GamepadAxis y) {
-                const Stick value { axis(x), axis(y) };
-                return std::hypot(value.x, value.y) < DEAD_ZONE ? Stick {} : value;
-            };
-            left = stick(SDL_GAMEPAD_AXIS_LEFTX, SDL_GAMEPAD_AXIS_LEFTY);
-            right = stick(SDL_GAMEPAD_AXIS_RIGHTX, SDL_GAMEPAD_AXIS_RIGHTY);
-            if (axis(SDL_GAMEPAD_AXIS_LEFT_TRIGGER) > PRESSED) buttons |= bit(RETRO_DEVICE_ID_JOYPAD_L2);
-            if (axis(SDL_GAMEPAD_AXIS_RIGHT_TRIGGER) > PRESSED) buttons |= bit(RETRO_DEVICE_ID_JOYPAD_R2);
+            const auto ofPad = [&](Action action) { return amount(pad, action); };
+            for (int button = 0; button < RETROPAD_BUTTONS; button++) if (ofPad(Action(button)) > PRESSED) buttons |= bit(unsigned(button));
+            left = stick(ofPad, LEFT_STICK);
+            right = stick(ofPad, RIGHT_STICK);
         }
-        if (player == 0) {
-            auto fromKeys = [&](Stick value, unsigned first) {
-                auto on = [&](unsigned key) { return (stickKeys & bit(first + key)) != 0 ? 1.0f : 0.0f; };
-                const Stick key { on(1) - on(0), on(3) - on(2) };
-                return key.x != 0 || key.y != 0 ? key : value;
-            };
-            left = fromKeys(left, 0);
-            right = fromKeys(right, 4);
+        if (player == config.keyboardPlayer) {
+            const auto ofKeys = [&](Action action) { return amount(action); };
+            for (int button = 0; button < RETROPAD_BUTTONS; button++) {
+                if (!swapped(Action(button)) && ofKeys(Action(button)) > 0) buttons |= bit(unsigned(button));
+            }
+            if (arrowsAreStick) for (size_t i = 0; i < DPAD.size(); i++) if (ofKeys(LEFT_STICK[i]) > 0) buttons |= bit(unsigned(DPAD[i]));
+            if (const auto keyed = stick(ofKeys, arrowsAreStick ? DPAD : LEFT_STICK); keyed.x != 0 || keyed.y != 0) left = keyed;
+            if (const auto keyed = stick(ofKeys, RIGHT_STICK); keyed.x != 0 || keyed.y != 0) right = keyed;
         }
+        buttons = remapped(player, buttons);
 
         // As on Android: on controllers with a single cross or stick, either of the gamepad's moves it.
         Stick dpad;
@@ -294,7 +352,7 @@ void Controls::send() {
 }
 
 void Controls::releaseKeys() {
-    keys = stickKeys = 0;
+    keys.reset();
     auto& engine = LibretroDroid::getInstance();
     for (const auto& [place, key] : gameKeys) engine.onKeyboardEvent(false, retroKey(key), 0);
     gameKeys.clear();

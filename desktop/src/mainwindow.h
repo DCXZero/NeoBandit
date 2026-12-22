@@ -10,6 +10,8 @@
 #include <string>
 #include <vector>
 
+#include "bindings.h"
+#include "cheatstore.h"
 #include "covers.h"
 #include "gamelist.h"
 #include "gameview.h"
@@ -72,6 +74,9 @@ private:
     void showSettings();
     void showGameMenu(const QPoint& place);
     void showAbout();
+    void showKeys();
+    void showCheats();
+    void updateControls();
 
     void gameStarted(const QString& path, const QString& systemId, const QString& title, bool usesKeyboard, bool fastForwards);
     void gameStopped(qint64 seconds);
@@ -80,6 +85,7 @@ private:
     /** True if the key was for the app or the game, and nothing else should see it. */
     bool gameKey(const QKeyEvent& event, bool down);
     bool shortcut(const QKeyEvent& event);
+    void run(Action action, bool down);
     void setPaused(bool pause);
     void updateBackground();
     void updateCursor();
@@ -111,19 +117,31 @@ private:
     QMenu* gameMenu = nullptr;
     QMenu* saveMenu = nullptr;
     QMenu* loadMenu = nullptr;
+    QMenu* slotMenu = nullptr;
+    QAction* keysAction = nullptr;
     QAction* pauseAction = nullptr;
     QAction* fpsAction = nullptr;
     QAction* fullscreenAction = nullptr;
     QActionGroup* filterActions = nullptr;
     QActionGroup* slotActions = nullptr;
+    /** Menu entries that show their key, with their text without it. */
+    std::vector<std::pair<QAction*, Action>> keyedActions;
+    QStringList keyedTexts;
 
     /** Games asked for that haven't ended. */
     int launches = 0;
     bool playing = false, keyboardGame = false, touchGame = false;
     bool paused = false, wasMaximized = false, behindDialog = false, closing = false, anyFailed = false;
     int slot = 0;
+    Bindings keyboard;
+    std::vector<Controls::Gamepad> gamepads;
     /** The library's game that is running. */
     QString playingPath;
+    const lemuroid::catalog::GameSystem* playingSystem = nullptr;
+    /** What the library or its file calls it. */
+    QString playingTitle;
+    std::unique_ptr<CheatStore> cheatStore;
+    CheatList cheatsOn;
     QElapsedTimer closingFor;
 
     /** Last: it uses the view, and ends first. */

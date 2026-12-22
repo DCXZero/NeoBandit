@@ -1,0 +1,264 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Lemuroid-S.
+// The keyboard and a made-up gamepad through Controls, with the engine's functions replaced by ones
+// that write down what the game would get.
+#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
+#include "doctest.h"
+
+#include <SDL3/SDL.h>
+
+#include <cstdarg>
+#include <map>
+#include <set>
+
+#include "bindings.h"
+#include "controls.h"
+#include "input.h"
+#include "keys.h"
+#include "libretro.h"
+#include "libretrodroid.h"
+#include "platform.h"
+#include "platform_sdl.h"
+
+namespace {
+
+std::map<unsigned, std::set<int>> held;
+std::map<std::pair<unsigned, unsigned>, std::pair<float, float>> sticks;
+
+} // namespace
+
+namespace libretrodroid {
+void LibretroDroid::onButton(unsigned port, int button, bool pressed) {
+    if (pressed) held[port].insert(button);
+    else held[port].erase(button);
+}
+void LibretroDroid::onMotionEvent(unsigned port, unsigned source, float x, float y) { sticks[{port, source}] = {x, y}; }
+void LibretroDroid::onTouchEvent(float, float) {}
+void LibretroDroid::onKeyboardEvent(bool, unsigned, unsigned) {}
+void platform::log(platform::LogLevel, const char*, const char*, va_list) {}
+} // namespace libretrodroid
+
+namespace app {
+void logLine(const std::string&) {}
+std::string writtenOn(SDL_Scancode) { return {}; }
+} // namespace app
+
+using namespace app;
+using Set = std::set<int>;
+
+namespace {
+
+SDL_Event key(SDL_Scancode place, bool down) {
+    SDL_Event event {};
+    event.type = down ? SDL_EVENT_KEY_DOWN : SDL_EVENT_KEY_UP;
+    event.key.scancode = place;
+    event.key.down = down;
+    return event;
+}
+
+struct Fixture {
+    Controls controls;
+    Fixture() {
+        held.clear();
+        sticks.clear();
+        controls.setGame(lemuroid::catalog::findSystemById("SNES"), nullptr);
+    }
+    void press(SDL_Scancode place, bool down = true) {
+        controls.handle(key(place, down));
+        controls.send();
+    }
+};
+
+/** A gamepad SDL takes for a real one. */
+struct Pad {
+    SDL_JoystickID id = 0;
+    SDL_Joystick* joystick = nullptr;
+    Pad() {
+        SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1");
+        REQUIRE(SDL_Init(SDL_INIT_GAMEPAD));
+        SDL_VirtualJoystickDesc desc;
+        SDL_INIT_INTERFACE(&desc);
+        desc.type = SDL_JOYSTICK_TYPE_GAMEPAD;
+        desc.vendor_id = 0x1234;
+        desc.product_id = 0x5678;
+        desc.naxes = SDL_GAMEPAD_AXIS_COUNT;
+        desc.nbuttons = SDL_GAMEPAD_BUTTON_COUNT;
+        desc.name = "Test pad";
+        id = SDL_AttachVirtualJoystick(&desc);
+        REQUIRE(id != 0);
+        joystick = SDL_OpenJoystick(id);
+    }
+    ~Pad() {
+        SDL_CloseJoystick(joystick);
+        SDL_DetachVirtualJoystick(id);
+        SDL_Quit();
+    }
+    void button(int button, bool down) const { SDL_SetJoystickVirtualButton(joystick, button, down); }
+    /** Triggers go from -1 to 1 before SDL makes them 0 to 1. */
+    void trigger(int which, float value) const { axis(which, value * 2 - 1); }
+    void axis(int axis, float value) const { SDL_SetJoystickVirtualAxis(joystick, axis, Sint16(value * 32767)); }
+};
+
+template<typename Take> void eachEvent(Take take) {
+    SDL_UpdateJoysticks();
+    SDL_Event event;
+    while (SDL_PollEvent(&event)) take(event);
+}
+
+} // namespace
+
+TEST_CASE("bindings: kept as text") {
+    CHECK(encodeCodes({29, 40}) == "29,40");
+    CHECK(decodeCodes("29,40") == std::vector {29, 40});
+    CHECK(decodeCodes("").empty());
+    CHECK(decodeCodes("x,-3,29,,29,99999,7,8") == std::vector {29, 7});
+}
+
+TEST_CASE("bindings: a key does one thing") {
+    for (const auto& defaults : {defaultKeys(), defaultButtons()}) {
+        std::set<int> seen;
+        for (const auto& codes : defaults.codes) for (const int code : codes) CHECK(seen.insert(code).second);
+    }
+    auto keys = defaultKeys();
+    const auto* loser = keys.set(Action::A, 0, SDL_SCANCODE_P);
+    REQUIRE(loser != nullptr);
+    CHECK(*loser == Action::Pause);
+    CHECK(keys.of(Action::Pause).empty());
+    CHECK(keys.of(Action::A) == std::vector<int> {SDL_SCANCODE_P});
+    CHECK(keys.set(Action::A, 1, SDL_SCANCODE_X) == nullptr);
+    CHECK(keys.of(Action::A) == std::vector<int> {SDL_SCANCODE_P, SDL_SCANCODE_X});
+    CHECK(keys.set(Action::A, 0, SDL_SCANCODE_X) == nullptr);
+    CHECK(keys.of(Action::A) == std::vector<int> {SDL_SCANCODE_X});
+}
+
+TEST_CASE_FIXTURE(Fixture, "keyboard: the default keys") {
+    press(SDL_SCANCODE_Z);
+    CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_B});
+    // Two keys of the same button: it's held until both are let go.
+    press(SDL_SCANCODE_Z, false);
+    press(SDL_SCANCODE_RETURN);
+    press(SDL_SCANCODE_KP_ENTER);
+    press(SDL_SCANCODE_RETURN, false);
+    CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_START});
+    press(SDL_SCANCODE_KP_ENTER, false);
+    CHECK(held[0].empty());
+    press(SDL_SCANCODE_LEFT);
+    CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_LEFT});
+    press(SDL_SCANCODE_I);
+    CHECK(sticks[{0, libretrodroid::Input::MOTION_SOURCE_ANALOG_LEFT}] == std::pair(0.0f, -1.0f));
+    // The app's shortcuts aren't the game's.
+    press(SDL_SCANCODE_LEFT, false);
+    press(SDL_SCANCODE_P);
+    CHECK(held[0].empty());
+}
+
+TEST_CASE_FIXTURE(Fixture, "keyboard: shorter than a frame") {
+    controls.handle(key(SDL_SCANCODE_X, true));
+    controls.handle(key(SDL_SCANCODE_X, false));
+    controls.send();
+    CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_A});
+    controls.send();
+    CHECK(held[0].empty());
+}
+
+TEST_CASE_FIXTURE(Fixture, "keyboard: the arrows are the stick on N64") {
+    controls.setGame(lemuroid::catalog::findSystemById("N64"), nullptr);
+    press(SDL_SCANCODE_RIGHT);
+    CHECK(held[0].empty());
+    CHECK(sticks[{0, libretrodroid::Input::MOTION_SOURCE_ANALOG_LEFT}] == std::pair(1.0f, 0.0f));
+    press(SDL_SCANCODE_K);
+    CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_DOWN});
+}
+
+TEST_CASE_FIXTURE(Fixture, "keyboard: changed keys, for player 2") {
+    ControlsConfig config;
+    config.keyboard.set(Action::B, 0, SDL_SCANCODE_SPACE);
+    config.keyboardPlayer = 1;
+    controls.setConfig(config);
+    press(SDL_SCANCODE_SPACE);
+    press(SDL_SCANCODE_Z);
+    CHECK(held[0].empty());
+    CHECK(held[1] == Set {RETRO_DEVICE_ID_JOYPAD_B});
+}
+
+TEST_CASE_FIXTURE(Fixture, "a game's .rmp file") {
+    controls.setGame(lemuroid::catalog::findSystemById("SNES"), nullptr,
+                     lemuroid::input::parseRemaps("input_player1_btn_b = \"8\"\ninput_player1_btn_a = \"0\"\ninput_player1_btn_y = \"-1\"\n"));
+    press(SDL_SCANCODE_Z);
+    CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_A});
+    press(SDL_SCANCODE_A);
+    CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_A});
+    press(SDL_SCANCODE_X);
+    CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_A, RETRO_DEVICE_ID_JOYPAD_B});
+}
+
+TEST_CASE("gamepad") {
+    Pad pad;
+    Fixture fixture;
+    auto& controls = fixture.controls;
+    const auto play = [&] {
+        eachEvent([&](const SDL_Event& event) { controls.handle(event); });
+        controls.send();
+    };
+    pad.trigger(SDL_GAMEPAD_AXIS_LEFT_TRIGGER, 0);
+    pad.trigger(SDL_GAMEPAD_AXIS_RIGHT_TRIGGER, 0);
+    play();
+    REQUIRE(controls.gamepads().size() == 1);
+    CHECK(controls.gamepads().front().id == "1234-5678");
+    CHECK(controls.gamepads().front().player == 0);
+
+    SUBCASE("the default buttons") {
+        pad.button(SDL_GAMEPAD_BUTTON_SOUTH, true);
+        pad.trigger(SDL_GAMEPAD_AXIS_RIGHT_TRIGGER, 1);
+        pad.axis(SDL_GAMEPAD_AXIS_LEFTX, -0.5f);
+        pad.axis(SDL_GAMEPAD_AXIS_RIGHTY, 0.1f);
+        play();
+        CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_B, RETRO_DEVICE_ID_JOYPAD_R2});
+        CHECK(sticks[{0, libretrodroid::Input::MOTION_SOURCE_ANALOG_LEFT}].first == doctest::Approx(-0.5).epsilon(0.01));
+        // Too little to count.
+        CHECK(sticks[{0, libretrodroid::Input::MOTION_SOURCE_ANALOG_RIGHT}] == std::pair(0.0f, 0.0f));
+        pad.button(SDL_GAMEPAD_BUTTON_SOUTH, false);
+        play();
+        CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_R2});
+    }
+    SUBCASE("changed buttons: a stick as a button, a button as the stick, a shortcut") {
+        ControlsConfig config;
+        auto& own = config.gamepads["1234-5678"] = defaultButtons();
+        own.set(Action::X, 0, axisCode(SDL_GAMEPAD_AXIS_RIGHTX, true));
+        own.set(Action::LeftStickRight, 0, SDL_GAMEPAD_BUTTON_NORTH);
+        own.set(Action::FastForward, 0, axisCode(SDL_GAMEPAD_AXIS_LEFT_TRIGGER, true));
+        controls.setConfig(config);
+        pad.axis(SDL_GAMEPAD_AXIS_RIGHTX, 1);
+        pad.button(SDL_GAMEPAD_BUTTON_NORTH, true);
+        play();
+        CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_X});
+        CHECK(sticks[{0, libretrodroid::Input::MOTION_SOURCE_ANALOG_LEFT}] == std::pair(1.0f, 0.0f));
+
+        std::vector<std::pair<Action, bool>> asked;
+        const auto look = [&] { eachEvent([&](const SDL_Event& event) { if (const auto one = controls.shortcut(event)) asked.push_back(*one); }); };
+        for (const float value : {0.3f, 0.7f, 0.55f, 1.0f, 0.0f}) {
+            pad.trigger(SDL_GAMEPAD_AXIS_LEFT_TRIGGER, value);
+            look();
+        }
+        CHECK(asked == std::vector {std::pair(Action::FastForward, true), std::pair(Action::FastForward, false)});
+    }
+    SUBCASE("asking for a button") {
+        const auto next = [&] {
+            std::optional<int> found;
+            eachEvent([&](const SDL_Event& event) { if (const auto code = controls.pressed(event)) found = code; });
+            return found;
+        };
+        controls.listen("1234-5678");
+        pad.axis(SDL_GAMEPAD_AXIS_LEFTY, -0.4f);
+        CHECK_FALSE(next().has_value());
+        pad.axis(SDL_GAMEPAD_AXIS_LEFTY, -1);
+        CHECK(next() == axisCode(SDL_GAMEPAD_AXIS_LEFTY, false));
+        pad.axis(SDL_GAMEPAD_AXIS_LEFTY, 0);
+        CHECK_FALSE(next().has_value());
+        pad.button(SDL_GAMEPAD_BUTTON_GUIDE, true);
+        CHECK(next() == SDL_GAMEPAD_BUTTON_GUIDE);
+        controls.listen("another");
+        pad.button(SDL_GAMEPAD_BUTTON_BACK, true);
+        CHECK_FALSE(next().has_value());
+    }
+}

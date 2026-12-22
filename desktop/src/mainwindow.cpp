@@ -7,10 +7,10 @@
 #include <QApplication>
 #include <QCloseEvent>
 #include <QDesktopServices>
+#include <QDialogButtonBox>
 #include <QDir>
 #include <QFileDialog>
 #include <QFileInfo>
-#include <QFontDatabase>
 #include <QHBoxLayout>
 #include <QInputDialog>
 #include <QLabel>
@@ -21,17 +21,22 @@
 #include <QMimeData>
 #include <QOpenGLContext>
 #include <QPushButton>
+#include <QRegularExpression>
 #include <QScrollBar>
 #include <QScreen>
 #include <QSlider>
 #include <QSplitter>
 #include <QStackedWidget>
 #include <QStatusBar>
+#include <QTextBrowser>
 #include <QTimer>
 #include <QVBoxLayout>
 
+#include <algorithm>
 #include <cstdlib>
 
+#include "cheatsdialog.h"
+#include "controlspage.h"
 #include "keys.h"
 #include "platform_sdl.h"
 #include "saves/saves.h"
@@ -105,6 +110,12 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         anyFailed = true;
         if (!options.frames && !closing) QMessageBox::warning(this, NAME, message);
     });
+    connect(player.get(), &Player::gamepadsChanged, this, [this](const std::vector<Controls::Gamepad>& now) { gamepads = now; });
+    connect(player.get(), &Player::shortcut, this, [this](Action action, bool down) {
+        // A dialog is in front.
+        if (playing && (!behindDialog || !down)) run(action, down);
+    });
+    updateControls();
     player->setShowFps(settings.showFps());
     if (options.frames) player->stopAfter(*options.frames, options.screenshot);
 
@@ -166,7 +177,12 @@ MainWindow::~MainWindow() {
 // The window
 
 void MainWindow::createMenus() {
-    // Keys during a game are answered in shortcut(): menus only show them ("\tF5").
+    // Keys during a game are answered in shortcut(): menus only show them (see updateControls).
+    const auto keyed = [this](QAction* action, Action does) {
+        keyedActions.emplace_back(action, does);
+        keyedTexts << action->text();
+        return action;
+    };
     auto* file = menuBar()->addMenu("&File");
     file->addAction("&Open game...", QKeySequence::Open, this, &MainWindow::chooseGame);
     file->addAction("&Add games folder...", this, &MainWindow::addGamesFolder);
@@ -180,12 +196,12 @@ void MainWindow::createMenus() {
     file->addAction("E&xit", this, &QWidget::close);
 
     gameMenu = menuBar()->addMenu("&Game");
-    pauseAction = gameMenu->addAction("&Pause\tP", this, [this] { setPaused(!paused); });
+    pauseAction = keyed(gameMenu->addAction("&Pause", this, [this] { setPaused(!paused); }), Action::Pause);
     pauseAction->setCheckable(true);
     gameMenu->addSeparator();
     saveMenu = gameMenu->addMenu("&Save state");
     loadMenu = gameMenu->addMenu("&Load state");
-    auto* slotMenu = gameMenu->addMenu("State sl&ot for F5 and F8");
+    slotMenu = gameMenu->addMenu("");
     slotActions = new QActionGroup(this);
     for (int i = 0; i < lemuroid::saves::MAX_STATES; i++) {
         const auto name = QString("State %1").arg(i + 1);
@@ -197,8 +213,10 @@ void MainWindow::createMenus() {
         slotActions->addAction(action);
     }
     gameMenu->addSeparator();
-    gameMenu->addAction("&Next disc\tF6", this, [this] { player->nextDisk(); });
-    gameMenu->addAction("&Reset\tF9", this, [this] { player->reset(); });
+    keyed(gameMenu->addAction("C&heats...", this, &MainWindow::showCheats), Action::Cheats);
+    gameMenu->addSeparator();
+    keyed(gameMenu->addAction("&Next disc", this, [this] { player->nextDisk(); }), Action::NextDisc);
+    keyed(gameMenu->addAction("&Reset", this, [this] { player->reset(); }), Action::Reset);
     gameMenu->addSeparator();
     gameMenu->addAction("&Close game", QKeySequence("Ctrl+W"), this, [this] { player->closeGame(); });
 
@@ -212,27 +230,21 @@ void MainWindow::createMenus() {
         action->setChecked(id == settings.filter());
         filterActions->addAction(action);
     }
-    fpsAction = viewMenu->addAction("Show &FPS\tF3", this, [this](bool on) {
+    fpsAction = keyed(viewMenu->addAction("Show &FPS", this, [this](bool on) {
         settings.setShowFps(on);
         player->setShowFps(on);
-    });
+    }), Action::ShowFps);
     fpsAction->setCheckable(true);
     fpsAction->setChecked(settings.showFps());
     viewMenu->addSeparator();
     viewMenu->addAction("&Bigger covers", QKeySequence("Ctrl++"), this, [this] { setCoverSize(settings.coverSize() + 20); });
     viewMenu->addAction("S&maller covers", QKeySequence("Ctrl+-"), this, [this] { setCoverSize(settings.coverSize() - 20); });
     viewMenu->addSeparator();
-    fullscreenAction = viewMenu->addAction("F&ull screen\tF11", this, [this] { setFullscreen(!isFullScreen()); });
+    fullscreenAction = keyed(viewMenu->addAction("F&ull screen", this, [this] { setFullscreen(!isFullScreen()); }), Action::FullScreen);
     fullscreenAction->setCheckable(true);
 
     auto* help = menuBar()->addMenu("&Help");
-    help->addAction("&Keys\tF1", this, [this] {
-        QMessageBox box(this);
-        box.setWindowTitle("Keys");
-        box.setText(KEYS_HELP);
-        box.setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
-        box.exec();
-    });
+    keysAction = help->addAction("&Keys", QKeySequence(Qt::Key_F1), this, &MainWindow::showKeys);
     help->addAction("&About", this, &MainWindow::showAbout);
     // With the menu bar hidden (full screen) their shortcuts still work.
     for (auto* menu : {file, gameMenu, viewMenu}) for (auto* action : menu->actions()) if (!action->shortcut().isEmpty()) addAction(action);
@@ -411,6 +423,8 @@ void MainWindow::updateActions() {
     for (auto* action : gameMenu->actions()) action->setEnabled(playing);
     gameMenu->setEnabled(playing);
     pauseAction->setChecked(paused);
+    // DOS games get F1 too.
+    keysAction->setShortcut(keyboardGame ? QKeySequence() : QKeySequence(Qt::Key_F1));
     fullscreenAction->setChecked(isFullScreen());
 }
 
@@ -447,7 +461,12 @@ void MainWindow::chooseGame() {
 }
 
 void MainWindow::showSettings() {
-    SettingsDialog dialog(settings, data, this);
+    SettingsDialog dialog(settings, data, gamepads, this);
+    auto& controls = dialog.controls();
+    connect(&controls, &ControlsPage::changed, this, &MainWindow::updateControls);
+    connect(&controls, &ControlsPage::listen, this, [this](const QString& gamepad) { player->listenTo(gamepad.toStdString()); });
+    connect(player.get(), &Player::gamepadPressed, &controls, &ControlsPage::gamepadPressed);
+    connect(player.get(), &Player::gamepadsChanged, &controls, &ControlsPage::setGamepads);
     connect(&dialog, &SettingsDialog::foldersChanged, this, [this] { library.scan(settings.gameFolders()); updateEmptyText(); });
     connect(&dialog, &SettingsDialog::coversChanged, this, [this] { covers.setDownloads(settings.downloadCovers()); });
     connect(&dialog, &SettingsDialog::filterChanged, this, [this] { setFilter(settings.filter()); });
@@ -458,6 +477,72 @@ void MainWindow::showSettings() {
     connect(&dialog, &SettingsDialog::volumeChanged, this, [this](int volume) { player->setVolume(float(volume) / 100); });
     connect(&dialog, &SettingsDialog::coreOptionChanged, this, [this](const QString& core, const QString& key, const QString& value) {
         player->setOption(core.toStdString(), {key.toStdString(), value.toStdString()});
+    });
+    dialog.exec();
+}
+
+/** The keys and buttons in the settings, to the game and the menus. */
+void MainWindow::updateControls() {
+    keyboard = settings.keyboard();
+    player->setControls(settings.controls());
+    for (size_t i = 0; i < keyedActions.size(); i++) {
+        const auto& [action, does] = keyedActions[i];
+        const auto& codes = keyboard.of(does);
+        action->setText(keyedTexts[qsizetype(i)] + (codes.empty() ? QString() : '\t' + QString::fromStdString(keyName(codes.front())).replace('&', "&&")));
+    }
+    QStringList names;
+    for (const auto does : {Action::SaveState, Action::LoadState}) {
+        if (!keyboard.of(does).empty()) names << QString::fromStdString(keyName(keyboard.of(does).front())).replace('&', "&&");
+    }
+    slotMenu->setTitle(names.isEmpty() ? "State sl&ot for gamepads" : "State sl&ot for " + names.join(" and "));
+}
+
+void MainWindow::showKeys() {
+    QDialog dialog(this);
+    dialog.setWindowTitle("Keys");
+    auto* text = new QTextBrowser;
+    text->setHtml(keysHelp(keyboard));
+    auto* buttons = new QDialogButtonBox(QDialogButtonBox::Close);
+    connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::close);
+    auto* layout = new QVBoxLayout(&dialog);
+    layout->addWidget(text);
+    layout->addWidget(buttons);
+    dialog.resize(460, 620);
+    dialog.exec();
+}
+
+void MainWindow::showCheats() {
+    if (!playing || playingSystem == nullptr) return;
+    const auto& core = playingSystem->cores.front().coreId;
+    if (core == "FBNEO") {
+        FbneoCheatsDialog dialog(this);
+        connect(player.get(), &Player::options, &dialog, &FbneoCheatsDialog::show);
+        connect(&dialog, &FbneoCheatsDialog::changed, this, [this, core](const QString& key, const QString& value) {
+            player->setOption(core, {key.toStdString(), value.toStdString()});
+        });
+        player->askOptions();
+        dialog.exec();
+        return;
+    }
+    if (!lemuroid::cheats::coreAppliesCheats(core)) {
+        QMessageBox::information(this, NAME, "The " + systemName(*playingSystem) + " core has no cheats.");
+        return;
+    }
+    if (!cheatStore) {
+        const auto* game = library.find(playingPath);
+        cheatStore = std::make_unique<CheatStore>(data, *playingSystem, playingTitle, game != nullptr ? QStringList(game->coverName) : QStringList());
+    }
+    static const QRegularExpression tags("\\s*[(\\[][^)\\]]*[)\\]]");
+    const auto name = QString(playingTitle).remove(tags).trimmed();
+    const auto page = "https://duckduckgo.com/?q=" + QString::fromLatin1(QUrl::toPercentEncoding("!ducky site:gamehacking.org " + name + ' ' + systemName(*playingSystem)));
+    CheatsDialog dialog(*cheatStore, cheatsOn, page, this);
+    connect(&dialog, &CheatsDialog::changed, this, [this] {
+        std::vector<std::string> codes;
+        // In the list's order, however they were turned on.
+        for (const auto& cheat : cheatStore->cheats()) {
+            if (std::ranges::any_of(cheatsOn, [&](const auto& on) { return lemuroid::cheats::sameCheat(on, cheat); })) codes.push_back(cheat.code);
+        }
+        player->setCheats(std::move(codes));
     });
     dialog.exec();
 }
@@ -476,7 +561,7 @@ void MainWindow::showGameMenu(const QPoint& place) {
 
 void MainWindow::showAbout() {
     QMessageBox::about(this, "About Lemuroid-S",
-        "<h3>Lemuroid-S 0.2 (test version)</h3>"
+        "<h3>Lemuroid-S 0.3 (test version)</h3>"
         "<p>Free software (GNU GPL version 3): <a href=\"https://github.com/DCaedus/Lemuroid-S\">github.com/DCaedus/Lemuroid-S</a></p>"
         "<p>Based on Lemuroid by Filippo Scognamiglio. The emulators are libretro's cores. Built with Qt, SDL and SQLite.</p>");
 }
@@ -502,6 +587,7 @@ void MainWindow::openGame(const QString& path, const catalog::GameSystem* system
     launch.volume = float(settings.volume()) / 100;
     launch.choices = settings.coreChoices();
     launch.extraOptions = options.coreOptions;
+    if (!options.frames) launch.prepare = [this](const GameFile& game) { getFbneoCheats(game, data); };
     pages->setCurrentWidget(gamePage);
     gamePage->setFocus();
     view->create();
@@ -531,7 +617,10 @@ void MainWindow::gameStarted(const QString& path, const QString& systemId, const
     keyboardGame = usesKeyboard;
     const auto* system = catalog::findSystemById(systemId.toStdString());
     touchGame = system != nullptr && system->hasTouchScreen;
-    playingPath = library.find(path) != nullptr ? path : QString();
+    playingSystem = system;
+    const auto* game = library.find(path);
+    playingPath = game != nullptr ? path : QString();
+    playingTitle = game != nullptr ? game->title : title;
     slot = 0;
     slotActions->actions().first()->setChecked(true);
     setWindowTitle(title + " - " + NAME);
@@ -549,6 +638,14 @@ void MainWindow::gameStopped(qint64 seconds) {
     launches--;
     playing = paused = keyboardGame = touchGame = false;
     playingPath.clear();
+    playingSystem = nullptr;
+    // Every game starts with its cheats off.
+    cheatsOn.clear();
+    // A dialog may still be using it.
+    if (cheatStore) cheatStore.release()->deleteLater();
+    // Its questions and lists have nothing to change any more.
+    if (auto* dialog = findChild<CheatsDialog*>()) dialog->close();
+    if (auto* dialog = findChild<FbneoCheatsDialog*>()) dialog->close();
     updateActions();
     // Another game is starting in its place.
     if (launches > 0) return;
@@ -596,9 +693,11 @@ bool MainWindow::gameKey(const QKeyEvent& event, bool down) {
     const bool everyKey = keyboardGame && !control && !paused;
     if (down && !event.isAutoRepeat() && !everyKey && shortcut(event)) return true;
     // Whatever is let go reaches the game: Ctrl or Alt may not have been held when it was pressed.
-    if (!down && event.key() == Qt::Key_Space && !event.isAutoRepeat()) player->setFastForward(false);
+    const auto pressed = toSdl(event, down);
+    const auto* action = keyboard.find(pressed.key.scancode);
+    if (!down && !event.isAutoRepeat() && action != nullptr && *action == Action::FastForward) run(*action, false);
     const bool forMenu = alt && !everyKey;
-    if (!event.isAutoRepeat() && !(down && forMenu)) player->input(toSdl(event, down));
+    if (!event.isAutoRepeat() && !(down && forMenu)) player->input(pressed);
     return !forMenu;
 }
 
@@ -618,26 +717,43 @@ bool MainWindow::shortcut(const QKeyEvent& event) {
             }
         }
     }
-    switch (event.key()) {
-        case Qt::Key_Space: if (!paused) player->setFastForward(true); return true;
-        case Qt::Key_P: setPaused(!paused); return true;
-        case Qt::Key_F2: nextFilter(); return true;
-        case Qt::Key_F3: fpsAction->trigger(); return true;
-        case Qt::Key_F5: player->saveState(slot); return true;
-        case Qt::Key_F6: player->nextDisk(); return true;
-        case Qt::Key_F7:
+    if (event.key() == Qt::Key_F1) {
+        showKeys();
+        return true;
+    }
+    if (event.key() == Qt::Key_Escape && isFullScreen()) {
+        setFullscreen(false);
+        return true;
+    }
+    const auto* action = keyboard.find(toSdl(event, true).key.scancode);
+    if (action == nullptr || !isShortcut(*action)) return false;
+    run(*action, true);
+    return true;
+}
+
+/** One of the app's shortcuts, from the keyboard or a gamepad. */
+void MainWindow::run(Action action, bool down) {
+    if (action == Action::FastForward) {
+        if (!down || !paused) player->setFastForward(down);
+        return;
+    }
+    if (!down) return;
+    switch (action) {
+        case Action::Pause: setPaused(!paused); break;
+        case Action::SaveState: player->saveState(slot); break;
+        case Action::LoadState: player->loadState(slot); break;
+        case Action::NextSlot:
             slot = (slot + 1) % lemuroid::saves::MAX_STATES;
             slotActions->actions().at(slot)->setChecked(true);
             player->tell("State slot " + std::to_string(slot + 1));
-            return true;
-        case Qt::Key_F8: player->loadState(slot); return true;
-        case Qt::Key_F9: player->reset(); return true;
-        case Qt::Key_F11: setFullscreen(!isFullScreen()); return true;
-        case Qt::Key_Escape:
-            if (!isFullScreen()) return false;
-            setFullscreen(false);
-            return true;
-        default: return false;
+            break;
+        case Action::NextFilter: nextFilter(); break;
+        case Action::ShowFps: fpsAction->trigger(); break;
+        case Action::NextDisc: player->nextDisk(); break;
+        case Action::Reset: player->reset(); break;
+        case Action::Cheats: showCheats(); break;
+        case Action::FullScreen: setFullscreen(!isFullScreen()); break;
+        default: break;
     }
 }
 

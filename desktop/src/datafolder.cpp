@@ -37,6 +37,7 @@ DataFolder::DataFolder(std::string root) : path(std::move(root)) {
 std::string DataFolder::bios() const { return join(path, "bios"); }
 std::string DataFolder::saves(const std::string& system) const { return created(join(join(path, "saves"), system)); }
 std::string DataFolder::states(const std::string& system) const { return created(join(join(path, "states"), system)); }
+std::string DataFolder::cheats(const std::string& system) const { return created(join(join(path, "cheats"), system)); }
 std::string DataFolder::logFile() const { return join(path, "log.txt"); }
 std::string DataFolder::startFile() const { return join(path, "starting.txt"); }
 

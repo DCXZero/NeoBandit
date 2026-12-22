@@ -24,6 +24,8 @@ public:
     std::string saves(const std::string& system) const;
     /** states/<system>, created. */
     std::string states(const std::string& system) const;
+    /** cheats/<system>, created. */
+    std::string cheats(const std::string& system) const;
     /** An empty folder for a game taken out of its zip. */
     std::string newCache() const;
     std::string logFile() const;

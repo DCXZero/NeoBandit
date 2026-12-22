@@ -16,6 +16,7 @@
 #include <string>
 #include <vector>
 
+#include "cheats/cheats.h"
 #include "controls.h"
 #include "coreoptions/coreoptions.h"
 #include "datafolder.h"
@@ -42,6 +43,8 @@ struct Launch {
     std::vector<lemuroid::coreoptions::StoredValue> choices;
     /** Set over everything, for tests. */
     std::vector<lemuroid::catalog::CoreVariable> extraOptions;
+    /** Before the game starts, on the player's thread (it gets FBNeo's cheats). */
+    std::function<void(const GameFile&)> prepare;
 };
 
 /**
@@ -68,6 +71,9 @@ public:
 
     /** A key, or the mouse with its place in the window from 0 to 1. */
     void input(const SDL_Event& event);
+    void setControls(ControlsConfig config);
+    /** gamepadPressed() tells the next button of this kind of gamepad; empty: enough. The game gets none meanwhile. */
+    void listenTo(const std::string& gamepadId);
     void setPaused(bool paused);
     /** The keyboard went elsewhere: nothing stays held. */
     void releaseKeys();
@@ -78,6 +84,10 @@ public:
     void setVolume(float volume);
     void setShowFps(bool show);
     void setOption(const std::string& coreId, const lemuroid::catalog::CoreVariable& option);
+    /** The cheats that are on, for as long as the game runs. */
+    void setCheats(std::vector<std::string> codes);
+    /** Asks for the core's options: they come in options(). */
+    void askOptions();
     void saveState(int slot);
     void loadState(int slot);
     void nextDisk();
@@ -101,13 +111,21 @@ signals:
     /** The game ended, or never started. [seconds]: time played. */
     void stopped(qint64 seconds);
     void failed(const QString& message);
+    /** A gamepad was plugged in or taken out. */
+    void gamepadsChanged(const std::vector<app::Controls::Gamepad>& gamepads);
+    void gamepadPressed(int code);
+    /** One of the app's shortcuts, on a gamepad. */
+    void shortcut(app::Action action, bool down);
+    void options(const std::vector<lemuroid::cheats::fbneo::Variable>& variables, const std::vector<lemuroid::catalog::CoreVariable>& values);
 
 protected:
     void run() override;
 
 private:
     void post(std::function<void()> command);
-    void runCommands(bool wait);
+    void runCommands(int wait);
+    void handleGamepads();
+    void sendCheats();
     void doOpen(const Launch& launch);
     void doClose();
     void useContext();
@@ -135,6 +153,8 @@ private:
     Overlay messageText, centerText, fpsText;
     int width = 0, height = 0;
 
+    bool listening = false;
+    std::vector<std::string> cheats;
     bool pausedByUser = false, inBackground = false, paused = false, redraw = false;
     /** Paused, but the game changed (a state was loaded): one frame shows it. */
     bool runOnce = false;

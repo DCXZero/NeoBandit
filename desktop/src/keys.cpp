@@ -4,8 +4,13 @@
 
 #include <QKeyEvent>
 
+#include <algorithm>
 #include <array>
 #include <utility>
+
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 namespace app {
 
@@ -70,6 +75,19 @@ SDL_Event toSdl(const QKeyEvent& event, bool down) {
     // writes with Shift ("!" isn't a key, 1 is).
     if (const int key = event.key(); key >= 'A' && key <= 'Z') result.key.key = SDL_Keycode(key + ('a' - 'A'));
     return result;
+}
+
+std::string writtenOn([[maybe_unused]] SDL_Scancode place) {
+#ifdef _WIN32
+    // Not the numeric keypad's: their digits would look like the others.
+    const auto found = std::find(PLACES.begin(), PLACES.end(), place);
+    if (found == PLACES.end() || place == SDL_SCANCODE_UNKNOWN || (place >= SDL_SCANCODE_KP_DIVIDE && place <= SDL_SCANCODE_KP_PERIOD)) return {};
+    const UINT key = MapVirtualKeyW(UINT(found - PLACES.begin()), MAPVK_VSC_TO_VK);
+    // The high bit marks accents waiting for their letter.
+    const auto letter = char16_t(MapVirtualKeyW(key, MAPVK_VK_TO_CHAR) & 0x7FFF);
+    if (letter > u' ') return QString(QChar(letter)).toUpper().toStdString();
+#endif
+    return {};
 }
 
 } // namespace app

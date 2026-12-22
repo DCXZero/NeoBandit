@@ -9,7 +9,6 @@
 #include <QDir>
 #include <QFile>
 #include <QFileDialog>
-#include <QFontDatabase>
 #include <QFormLayout>
 #include <QFrame>
 #include <QHBoxLayout>
@@ -33,31 +32,6 @@ namespace catalog = lemuroid::catalog;
 namespace coreoptions = lemuroid::coreoptions;
 
 namespace app {
-
-const char* const KEYS_HELP =
-    "Arrows        D-pad (stick on N64, 3DS, Dreamcast)\n"
-    "Z X A S       B A Y X\n"
-    "Q W, 1 2      L R, L2 R2\n"
-    "3 4           L3 R3\n"
-    "Enter         Start\n"
-    "Right Shift   Select\n"
-    "I J K L       The other of D-pad and left stick\n"
-    "Numpad 8462   Right stick, N64 C buttons\n"
-    "Mouse         Touch screen\n"
-    "\n"
-    "Space (hold)  Fast-forward\n"
-    "P             Pause\n"
-    "F2            Next video filter\n"
-    "F3            FPS\n"
-    "F5, F8        Save state, load state\n"
-    "F6            Next disc\n"
-    "F7            Next state slot\n"
-    "F9            Reset the game\n"
-    "F11           Full screen\n"
-    "Esc           Leave full screen\n"
-    "\n"
-    "DOS games get every key: hold Ctrl for the ones above.\n"
-    "Gamepads work when plugged in, before or during a game.";
 
 const std::vector<std::pair<QString, QString>>& videoFilters() {
     static const std::vector<std::pair<QString, QString>> filters = {
@@ -96,8 +70,9 @@ const std::string& snapshot() {
 
 } // namespace
 
-SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, QWidget* parent)
-        : QDialog(parent), settings(settings), data(data) {
+SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, const std::vector<Controls::Gamepad>& gamepads,
+                               QWidget* parent)
+        : QDialog(parent), settings(settings), data(data), controlsPage(new ControlsPage(settings, gamepads)) {
     setWindowTitle("Settings");
     resize(820, 560);
     auto* pages = new QStackedWidget;
@@ -112,7 +87,7 @@ SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, QWidg
     add("Video and sound", videoPage());
     add("Systems", systemsPage());
     add("BIOS files", biosPage());
-    add("Controls", controlsPage());
+    add("Controls", controlsPage);
     connect(names, &QListWidget::currentRowChanged, pages, &QStackedWidget::setCurrentIndex);
     names->setCurrentRow(0);
 
@@ -343,16 +318,6 @@ QWidget* SettingsDialog::biosPage() {
     auto* open = new QPushButton("Open the BIOS folder");
     connect(open, &QPushButton::clicked, this, [this] { QDesktopServices::openUrl(QUrl::fromLocalFile(QString::fromStdString(data.bios()))); });
     layout->addWidget(open, 0, Qt::AlignLeft);
-    return page;
-}
-
-QWidget* SettingsDialog::controlsPage() {
-    auto* page = new QWidget;
-    auto* layout = new QVBoxLayout(page);
-    auto* keys = new QLabel(KEYS_HELP);
-    keys->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
-    layout->addWidget(keys);
-    layout->addStretch();
     return page;
 }
 

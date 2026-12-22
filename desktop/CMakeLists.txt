@@ -47,7 +47,11 @@ set(CMAKE_AUTORCC ON)
 qt_add_executable(lemuroid WIN32
         resources/resources.qrc
         src/main.cpp
+        src/bindings.cpp
+        src/cheatsdialog.cpp
+        src/cheatstore.cpp
         src/controls.cpp
+        src/controlspage.cpp
         src/covers.cpp
         src/datafolder.cpp
         src/gamefile.cpp
@@ -59,6 +63,7 @@ qt_add_executable(lemuroid WIN32
         src/overlay.cpp
         src/platform_sdl.cpp
         src/player.cpp
+        src/remapfile.cpp
         src/session.cpp
         src/settingsdialog.cpp
         src/texts.cpp
@@ -81,3 +86,11 @@ add_custom_command(TARGET lemuroid POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_if_different ${REPO}/modules/lemuroid-metadata-libretro-db/src/main/assets/libretro-db.sqlite
                 ${REPO}/modules/lemuroid-metadata-libretro-db/src/main/assets/covers.txt
                 $<TARGET_FILE_DIR:lemuroid>/data)
+
+# cmake -DLEMUROID_APP_TESTS=ON, then run lemuroid_app_tests.
+option(LEMUROID_APP_TESTS "Build the controls' tests" OFF)
+if(LEMUROID_APP_TESTS)
+    add_executable(lemuroid_app_tests tests/controls_test.cpp src/bindings.cpp src/controls.cpp)
+    target_include_directories(lemuroid_app_tests PRIVATE src ${REPO}/native/shared/third_party)
+    target_link_libraries(lemuroid_app_tests PRIVATE libretrodroid_core lemuroid_shared SDL3::SDL3-static Qt6::Core)
+endif()

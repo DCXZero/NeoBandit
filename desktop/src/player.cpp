@@ -14,6 +14,7 @@
 #include "gl.h"
 #include "libretrodroid.h"
 #include "platform_sdl.h"
+#include "remapfile.h"
 
 using libretrodroid::LibretroDroid;
 using std::chrono::steady_clock;
@@ -73,6 +74,19 @@ void Player::input(const SDL_Event& event) {
     post([this, event] { if (session && !paused) controls->handle(event); });
 }
 
+void Player::setControls(ControlsConfig config) {
+    post([this, config = std::move(config)] { controls->setConfig(config); });
+}
+
+void Player::listenTo(const std::string& gamepadId) {
+    post([this, gamepadId] {
+        controls->listen(gamepadId);
+        // What was pressed until now isn't the answer.
+        SDL_FlushEvents(SDL_EVENT_GAMEPAD_AXIS_MOTION, SDL_EVENT_GAMEPAD_BUTTON_UP);
+        listening = !gamepadId.empty();
+    });
+}
+
 void Player::setPaused(bool pause) {
     post([this, pause] { pausedByUser = pause; updatePause(); });
 }
@@ -114,6 +128,34 @@ void Player::setOption(const std::string& coreId, const lemuroid::catalog::CoreV
     });
 }
 
+void Player::setCheats(std::vector<std::string> codes) {
+    post([this, codes = std::move(codes)] {
+        if (!session) return;
+        cheats = codes;
+        sendCheats();
+    });
+}
+
+void Player::sendCheats() {
+    const auto taken = lemuroid::cheats::codesForCore(session->game().core->id, cheats);
+    engine().setCheats(taken);
+    logLine("Cheats on: " + std::to_string(cheats.size()));
+}
+
+void Player::askOptions() {
+    post([this] {
+        std::vector<lemuroid::cheats::fbneo::Variable> variables;
+        std::vector<lemuroid::catalog::CoreVariable> values;
+        if (session) {
+            for (const auto& variable : engine().getVariables()) {
+                variables.push_back({variable.key, variable.description});
+                values.push_back({variable.key, variable.value});
+            }
+        }
+        emit options(variables, values);
+    });
+}
+
 void Player::saveState(int slot) {
     post([this, slot] {
         if (!session) return;
@@ -130,6 +172,8 @@ void Player::loadState(int slot) {
         if (!session) return;
         const auto name = std::to_string(slot + 1);
         const bool loaded = session->loadState(slot);
+        // Some cores forget them.
+        if (loaded && !cheats.empty()) sendCheats();
         runOnce = loaded;
         message = loaded ? "Loaded state " + name : "No state " + name + " that can be loaded";
         messageEnd = steady_clock::now() + std::chrono::seconds(3);
@@ -151,6 +195,7 @@ void Player::reset() {
     post([this] {
         if (!session) return;
         engine().reset();
+        if (!cheats.empty()) sendCheats();
         runOnce = true;
     });
     tell("Reset");
@@ -208,13 +253,10 @@ void Player::run() {
 
     while (!quit) {
         const bool idle = !session || (paused && !redraw && message.empty());
-        runCommands(idle);
+        // Wakes now and then for gamepads that come and go; often when a button of theirs can do something.
+        runCommands(!idle ? 0 : listening ? 10 : session && !inBackground ? 30 : 1000);
         if (quit) break;
-        SDL_Event event;
-        while (SDL_PollEvent(&event)) {
-            const bool device = event.type == SDL_EVENT_GAMEPAD_ADDED || event.type == SDL_EVENT_GAMEPAD_REMOVED;
-            if (device || (session && !paused)) controls->handle(event);
-        }
+        handleGamepads();
         if (!session) continue;
         if (!paused || redraw) {
             redraw = false;
@@ -237,12 +279,30 @@ void Player::run() {
     SDL_Quit();
 }
 
-void Player::runCommands(bool waitForOne) {
+void Player::handleGamepads() {
+    SDL_Event event;
+    while (SDL_PollEvent(&event)) {
+        if (event.type == SDL_EVENT_GAMEPAD_ADDED || event.type == SDL_EVENT_GAMEPAD_REMOVED) {
+            controls->handle(event);
+            emit gamepadsChanged(controls->gamepads());
+        } else if (listening) {
+            if (const auto code = controls->pressed(event)) {
+                listening = false;
+                emit gamepadPressed(*code);
+            }
+        } else if (session) {
+            // Pause also works while paused, but not with another window in front.
+            if (const auto known = controls->shortcut(event); known && !(paused && inBackground)) emit shortcut(known->first, known->second);
+            else if (!paused) controls->handle(event);
+        }
+    }
+}
+
+void Player::runCommands(int wait) {
     std::deque<std::function<void()>> batch;
     {
         QMutexLocker guard(&lock);
-        // Wakes now and then for gamepads that come and go.
-        if (waitForOne && commands.empty()) wake.wait(&lock, 1000);
+        if (wait > 0 && commands.empty()) wake.wait(&lock, static_cast<unsigned long>(wait));
         batch.swap(commands);
     }
     for (auto& command : batch) command();
@@ -261,6 +321,7 @@ void Player::doOpen(const Launch& launch) {
             return;
         }
         if (!own || !own->makeCurrent(surface)) throw std::runtime_error("The game's picture can't be drawn: OpenGL doesn't start.");
+        if (launch.prepare) launch.prepare(*game);
         context = std::move(own);
         useContext();
         vsync = context->format().swapInterval() > 0;
@@ -284,7 +345,8 @@ void Player::doOpen(const Launch& launch) {
             useContext();
         });
         engine().setAudioVolume(launch.volume);
-        controls->setGame(session->game().system, session->game().config);
+        controls->setGame(session->game().system, session->game().config, readRemaps(session->game(), data));
+        cheats.clear();
         pausedByUser = paused = fastForward = runOnce = false;
         message.clear();
         framesTimed = framesRun = 0;

@@ -8,6 +8,7 @@
 
 #include <vector>
 
+#include "bindings.h"
 #include "coreoptions/coreoptions.h"
 
 namespace app {
@@ -50,6 +51,26 @@ public:
     void setCoreChoice(const QString& key, const QString& value) { store.setValue("cores/" + key, value); }
     void clearCoreChoice(const QString& key) { store.remove("cores/" + key); }
 
+    Bindings keyboard() const { return bindings("controls/keyboard/", defaultKeys()); }
+    void setKeyboard(const Bindings& keys) { setBindings("controls/keyboard/", keys, defaultKeys()); }
+    Bindings gamepad(const QString& id) const { return bindings("controls/gamepad-" + id + '/', defaultButtons()); }
+    void setGamepad(const QString& id, const Bindings& buttons) { setBindings("controls/gamepad-" + id + '/', buttons, defaultButtons()); }
+    int keyboardPlayer() const { return qBound(0, store.value("controls/keyboardPlayer", 0).toInt(), 3); }
+    void setKeyboardPlayer(int player) { store.setValue("controls/keyboardPlayer", player); }
+    ControlsConfig controls() {
+        ControlsConfig config;
+        config.keyboard = keyboard();
+        config.keyboardPlayer = keyboardPlayer();
+        store.beginGroup("controls");
+        const auto groups = store.childGroups();
+        store.endGroup();
+        const QString prefix = "gamepad-";
+        for (const auto& group : groups) {
+            if (group.startsWith(prefix)) config.gamepads[group.mid(prefix.size()).toStdString()] = gamepad(group.mid(prefix.size()));
+        }
+        return config;
+    }
+
     QByteArray windowGeometry() const { return store.value("window/geometry").toByteArray(); }
     void setWindowGeometry(const QByteArray& geometry) { store.setValue("window/geometry", geometry); }
     QByteArray splitter() const { return store.value("window/splitter").toByteArray(); }
@@ -59,6 +80,24 @@ public:
     void save() { store.sync(); }
 
 private:
+    /** Only what isn't the default is kept, so better defaults reach everyone. */
+    Bindings bindings(const QString& group, const Bindings& defaults) const {
+        auto result = defaults;
+        for (int i = 0; i < ACTIONS; i++) {
+            const auto key = group + actionId(Action(i));
+            if (store.contains(key)) result.codes[size_t(i)] = decodeCodes(store.value(key).toString().toStdString());
+        }
+        return result;
+    }
+    void setBindings(const QString& group, const Bindings& chosen, const Bindings& defaults) {
+        for (int i = 0; i < ACTIONS; i++) {
+            const auto key = group + actionId(Action(i));
+            const auto& codes = chosen.of(Action(i));
+            if (codes == defaults.of(Action(i))) store.remove(key);
+            else store.setValue(key, QString::fromStdString(encodeCodes(codes)));
+        }
+    }
+
     QSettings store;
 };
 

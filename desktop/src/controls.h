@@ -5,26 +5,50 @@
 #include <SDL3/SDL.h>
 
 #include <array>
+#include <bitset>
 #include <cstdint>
 #include <optional>
+#include <string>
+#include <utility>
 #include <vector>
 
+#include "bindings.h"
 #include "catalog/catalog.h"
+#include "input/remaps.h"
 
 namespace app {
 
 /**
  * Keyboard, gamepads and mouse to the game's controllers. Up to four gamepads, player 1 first; the
- * keyboard is player 1's too. The keys are RetroArch's: arrows, Z X A S, Q W, Enter and right Shift.
+ * keyboard is a player's too. What each key and button does is the user's choice (see bindings.h).
  */
 class Controls {
 public:
     static constexpr int PLAYERS = 4;
 
+    /** A gamepad that is plugged in. */
+    struct Gamepad {
+        int player = 0;
+        /** Its maker and model: the same for the same kind of gamepad, by cable or not. */
+        std::string id, name;
+    };
+
     ~Controls();
 
-    /** A game starts: its controllers decide what the d-pad and the stick do. */
-    void setGame(const lemuroid::catalog::GameSystem* system, const lemuroid::catalog::SystemCoreConfig* config);
+    void setConfig(ControlsConfig config);
+    std::vector<Gamepad> gamepads() const;
+
+    /** A game starts: its controllers decide what the d-pad and the stick do. [remaps]: from its .rmp file. */
+    void setGame(const lemuroid::catalog::GameSystem* system, const lemuroid::catalog::SystemCoreConfig* config,
+                 lemuroid::input::Remaps remaps = {});
+
+    /** The app's shortcut that a gamepad's button does in [event], and whether it was pressed or let go. */
+    std::optional<std::pair<Action, bool>> shortcut(const SDL_Event& event);
+
+    /** From now on pressed() looks for a button of this kind of gamepad. */
+    void listen(const std::string& id);
+    /** The code of the button or axis pressed in [event], if it's what listen() waits for. */
+    std::optional<int> pressed(const SDL_Event& event);
 
     /** Takes [event] if it's for the game. The mouse's place goes from 0 to 1 across the window. */
     void handle(const SDL_Event& event);
@@ -48,7 +72,11 @@ private:
     };
     struct Pad {
         SDL_Gamepad* gamepad = nullptr;
-        uint32_t held = 0;
+        std::string id;
+        /** Buttons held, by SDL's number. */
+        uint64_t held = 0;
+        /** Axes pushed past half way, by axisCode() - FIRST_AXIS_CODE. */
+        uint32_t axes = 0;
     };
     struct Sent {
         uint32_t buttons = 0;
@@ -58,6 +86,16 @@ private:
     void onKey(const SDL_KeyboardEvent& key);
     void onMouse(float x, float y, bool pressed);
     void addGamepad(SDL_JoystickID id);
+    Pad* padOf(SDL_JoystickID id);
+    const Bindings& bindingsOf(const Pad& pad) const;
+    /** 0 to 1: how far the keys or buttons of [action] are pressed. */
+    float amount(const Pad& pad, Action action) const;
+    float amount(Action action) const;
+    /** The keys of a d-pad button that move the stick in this game. */
+    bool swapped(Action action) const;
+    uint32_t remapped(int player, uint32_t buttons) const;
+    /** The axis code that has just gone past half way, or come back. */
+    std::optional<std::pair<int, bool>> crossed(Pad& pad, const SDL_GamepadAxisEvent& event);
     void sendMotion(int player, unsigned source, Stick value, Stick& sent);
     void releaseTouch();
 
@@ -66,9 +104,11 @@ private:
     std::array<const lemuroid::catalog::ControllerConfig*, PLAYERS> controllers {};
     /** Pressed since the last frame: a press shorter than a frame still reaches the game. */
     std::array<uint32_t, PLAYERS> tapped {};
-    uint32_t keys = 0;
-    /** Keyboard as sticks: left, right, up, down of the left stick, then of the right one. */
-    uint32_t stickKeys = 0;
+    ControlsConfig config;
+    lemuroid::input::Remaps remaps;
+    /** The kind of gamepad listen() waits for. */
+    std::string listened;
+    std::bitset<SDL_SCANCODE_COUNT> keys;
     bool keyboardGame = false;
     bool arrowsAreStick = false;
     bool touching = false;
