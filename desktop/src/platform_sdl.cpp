@@ -1,0 +1,133 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Lemuroid-S.
+
+// platform.h (what the engine needs from the system) with SDL: sound, log, OpenGL functions.
+#include "platform_sdl.h"
+
+#include <SDL3/SDL.h>
+
+#include <cstdio>
+#include <filesystem>
+#include <memory>
+#include <mutex>
+#include <vector>
+
+#include "audiooutput.h"
+#include "platform.h"
+#include "util/files.h"
+
+namespace {
+
+std::mutex logLock;
+std::FILE* logFile = nullptr;
+
+} // namespace
+
+namespace app {
+
+void openLog(const std::string& path) {
+    std::lock_guard<std::mutex> guard(logLock);
+#ifdef _WIN32
+    logFile = _wfopen(lemuroid::files::pathOf(path).c_str(), L"w");
+#else
+    logFile = std::fopen(path.c_str(), "w");
+#endif
+}
+
+void logLine(const std::string& text) {
+    std::lock_guard<std::mutex> guard(logLock);
+    for (auto* output : {logFile, stderr}) {
+        if (output == nullptr) continue;
+        std::fprintf(output, "%s\n", text.c_str());
+        // A crash loses nothing.
+        std::fflush(output);
+    }
+}
+
+} // namespace app
+
+namespace libretrodroid {
+
+namespace {
+
+/** The computer's default sound output; SDL converts and follows it when it changes (headphones). */
+class SdlAudioOutput : public AudioOutput {
+public:
+    ~SdlAudioOutput() override {
+        // Waits for a running callback.
+        if (stream != nullptr) SDL_DestroyAudioStream(stream);
+    }
+
+    bool lowLatencyRecommended() const override { return false; }
+
+    int32_t open(AudioSource* audioSource, bool, int32_t) override {
+        source = audioSource;
+        SDL_AudioSpec spec { SDL_AUDIO_S16, 2, 48000 };
+        SDL_AudioSpec device {};
+        // Its own rate: one conversion less.
+        if (SDL_GetAudioDeviceFormat(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &device, nullptr) &&
+            device.freq >= 32000 && device.freq <= 192000) {
+            spec.freq = device.freq;
+        }
+        stream = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec, &SdlAudioOutput::fill, this);
+        if (stream == nullptr) {
+            app::logLine(std::string("No sound: ") + SDL_GetError());
+            return 0;
+        }
+        app::logLine("Sound: " + std::to_string(spec.freq) + " Hz");
+        return spec.freq;
+    }
+
+    void start() override {
+        if (stream != nullptr) SDL_ResumeAudioStreamDevice(stream);
+    }
+
+    void stop() override {
+        if (stream == nullptr) return;
+        SDL_PauseAudioStreamDevice(stream);
+        SDL_ClearAudioStream(stream);
+    }
+
+private:
+    static void SDLCALL fill(void* self, SDL_AudioStream* stream, int needed, int) {
+        auto& output = *static_cast<SdlAudioOutput*>(self);
+        constexpr int FRAME = 2 * sizeof(int16_t);
+        const int frames = (needed + FRAME - 1) / FRAME;
+        if (frames <= 0) return;
+        output.buffer.assign(size_t(frames) * 2, 0);
+        output.source->render(output.buffer.data(), frames);
+        SDL_PutAudioStreamData(stream, output.buffer.data(), frames * FRAME);
+    }
+
+    AudioSource* source = nullptr;
+    SDL_AudioStream* stream = nullptr;
+    std::vector<int16_t> buffer;
+};
+
+} // namespace
+
+namespace platform {
+
+void log(LogLevel level, const char* tag, const char* format, va_list args) {
+    // Debug lines come every frame.
+    if (level == LogLevel::Debug) return;
+    static const char* const names[] = { "D", "I", "W", "E" };
+    char text[2048];
+    std::vsnprintf(text, sizeof(text), format, args);
+    std::string line = std::string(names[int(level)]) + "/" + tag + ": " + text;
+    while (line.ends_with('\n')) line.pop_back();
+    app::logLine(line);
+}
+
+retro_proc_address_t glProcAddress(const char* symbol) { return SDL_GL_GetProcAddress(symbol); }
+
+std::unique_ptr<AudioOutput> createAudioOutput() { return std::make_unique<SdlAudioOutput>(); }
+
+// Desktop cores open files themselves.
+bool vfsInterface(retro_vfs_interface_info*) { return false; }
+
+bool microphoneInterface(retro_microphone_interface*) { return false; }
+
+} // namespace platform
+
+} // namespace libretrodroid

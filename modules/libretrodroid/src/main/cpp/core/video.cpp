@@ -43,7 +43,8 @@ GLuint loadShader(GLenum shaderType, const char* pSource) {
     GLuint shader = glCreateShader(shaderType);
     if (!shader) return 0;
 
-    glShaderSource(shader, 1, &pSource, nullptr);
+    const char* sources[] = { glsl::HEADER, pSource };
+    glShaderSource(shader, 2, sources, nullptr);
     glCompileShader(shader);
     GLint compiled = 0;
     glGetShaderiv(shader, GL_COMPILE_STATUS, &compiled);
@@ -103,7 +104,7 @@ static std::vector<Video::ShaderChainEntry> buildPrograms(const ShaderManager::C
 
         shader.gvPositionHandle = glGetAttribLocation(shader.gProgram, "vPosition");
         shader.gvCoordinateHandle = glGetAttribLocation(shader.gProgram, "vCoordinate");
-        shader.gTextureHandle = glGetUniformLocation(shader.gProgram, "texture");
+        shader.gTextureHandle = glGetUniformLocation(shader.gProgram, glsl::TEXTURE);
         shader.gPreviousPassTextureHandle = glGetUniformLocation(shader.gProgram, "previousPass");
         shader.gTextureSizeHandle = glGetUniformLocation(shader.gProgram, "textureSize");
         shader.gScreenDensityHandle = glGetUniformLocation(shader.gProgram, "screenDensity");

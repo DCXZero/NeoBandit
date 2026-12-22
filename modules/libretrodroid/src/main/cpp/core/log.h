@@ -19,6 +19,7 @@
 #define LIBRETRODROID_LOG_H
 
 #include <cstdarg>
+#include <cstdio>
 
 #include "platform.h"
 
@@ -27,12 +28,19 @@
 #define VERBOSE_LOGGING false
 #define GLES_LOGGING false
 
+// MinGW checks formats against Windows' old printf unless told that the standard one is used.
+#ifdef __MINGW_PRINTF_FORMAT
+#define LEMUROID_PRINTF __MINGW_PRINTF_FORMAT
+#else
+#define LEMUROID_PRINTF printf
+#endif
+
 namespace libretrodroid {
 
 /** Lemuroid-S: printf-style logging through the platform (logcat on Android, stderr elsewhere). */
 inline void logf(platform::LogLevel level, const char* format, ...)
 #if defined(__GNUC__) || defined(__clang__)
-    __attribute__((format(printf, 2, 3)))
+    __attribute__((format(LEMUROID_PRINTF, 2, 3)))
 #endif
 ;
 

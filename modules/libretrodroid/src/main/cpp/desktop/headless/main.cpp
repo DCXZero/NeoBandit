@@ -289,7 +289,15 @@ Options parseOptions(int argc, char** argv) {
     return options;
 }
 
-/** An offscreen OpenGL ES context with a WxH pixel buffer as its screen (framebuffer 0). */
+#ifdef LEMUROID_DESKTOP_GL
+constexpr EGLenum GL_API = EGL_OPENGL_API;
+constexpr const char* GL_API_NAME = "OpenGL";
+#else
+constexpr EGLenum GL_API = EGL_OPENGL_ES_API;
+constexpr const char* GL_API_NAME = "OpenGL ES";
+#endif
+
+/** An offscreen OpenGL ES (or desktop OpenGL) context with a WxH pixel buffer as its screen (framebuffer 0). */
 class OffscreenContext {
 public:
     OffscreenContext(unsigned width, unsigned height, unsigned glesVersion) {
@@ -302,11 +310,12 @@ public:
         if (display == EGL_NO_DISPLAY || !eglInitialize(display, nullptr, nullptr)) {
             throw std::runtime_error("no EGL display");
         }
-        if (!eglBindAPI(EGL_OPENGL_ES_API)) throw std::runtime_error("no OpenGL ES API");
+        if (!eglBindAPI(GL_API)) throw std::runtime_error(std::string("no ") + GL_API_NAME + " API");
 
         const EGLint configAttributes[] = {
             EGL_SURFACE_TYPE, EGL_PBUFFER_BIT,
-            EGL_RENDERABLE_TYPE, glesVersion >= 3 ? EGL_OPENGL_ES3_BIT : EGL_OPENGL_ES2_BIT,
+            EGL_RENDERABLE_TYPE, GL_API == EGL_OPENGL_API ? EGL_OPENGL_BIT
+                : glesVersion >= 3 ? EGL_OPENGL_ES3_BIT : EGL_OPENGL_ES2_BIT,
             EGL_RED_SIZE, 8, EGL_GREEN_SIZE, 8, EGL_BLUE_SIZE, 8, EGL_ALPHA_SIZE, 8,
             EGL_DEPTH_SIZE, 24, EGL_STENCIL_SIZE, 8,
             EGL_NONE
@@ -321,14 +330,25 @@ public:
         };
         surface = eglCreatePbufferSurface(display, config, surfaceAttributes);
         if (surface == EGL_NO_SURFACE) throw std::runtime_error("cannot create the pixel buffer");
+#ifdef LEMUROID_DESKTOP_GL
+        // Compatibility, as in the desktop apps (see core/desktopgl.h).
+        const EGLint contextAttributes[] = {
+            EGL_CONTEXT_MAJOR_VERSION, 4, EGL_CONTEXT_MINOR_VERSION, 3,
+            EGL_CONTEXT_OPENGL_PROFILE_MASK, EGL_CONTEXT_OPENGL_COMPATIBILITY_PROFILE_BIT, EGL_NONE
+        };
+#else
         const EGLint contextAttributes[] = {
             EGL_CONTEXT_MAJOR_VERSION, static_cast<EGLint>(glesVersion), EGL_NONE
         };
+#endif
         context = eglCreateContext(display, config, EGL_NO_CONTEXT, contextAttributes);
         if (context == EGL_NO_CONTEXT) throw std::runtime_error("cannot create the OpenGL ES context");
         if (!eglMakeCurrent(display, surface, surface, context)) {
             throw std::runtime_error("cannot make the OpenGL ES context current");
         }
+#ifdef LEMUROID_DESKTOP_GL
+        libretrodroid::desktopgl::load();
+#endif
     }
 
     ~OffscreenContext() {

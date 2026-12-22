@@ -1,0 +1,168 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Lemuroid-S.
+#include "gamefile.h"
+
+#include <algorithm>
+#include <filesystem>
+#include <fstream>
+#include <stdexcept>
+
+#include "saves/saves.h"
+#include "scanner/serialscanner.h"
+#include "util/files.h"
+#include "util/zip.h"
+
+namespace fs = std::filesystem;
+using lemuroid::catalog::GameSystem;
+using lemuroid::files::lowercase;
+using lemuroid::files::pathOf;
+
+namespace app {
+
+namespace {
+
+std::string utf8(const fs::path& path) {
+    const auto text = path.u8string();
+    return {text.begin(), text.end()};
+}
+
+std::string extensionOf(const std::string& name) {
+    const auto dot = name.rfind('.');
+    return dot == std::string::npos ? "" : lowercase(name.substr(dot + 1));
+}
+
+bool contains(const std::vector<std::string>& list, const std::string& value) {
+    return std::find(list.begin(), list.end(), value) != list.end();
+}
+
+bool opens(const GameSystem& system, const std::string& extension) {
+    return contains(system.extensions(), extension) || contains(system.uniqueExtensions, extension);
+}
+
+/** The system a folder above the game is named after, the closest one first. */
+const GameSystem* systemFromFolders(const fs::path& path) {
+    auto folder = path.parent_path();
+    for (int level = 0; level < 4 && folder.has_filename(); level++, folder = folder.parent_path()) {
+        const auto name = lowercase(utf8(folder.filename()));
+        for (const auto* system : lemuroid::catalog::visibleSystems()) {
+            if (name == lowercase(system->folder) || name == lowercase(system->romFolder) || name == lowercase(system->dbName)) {
+                return system;
+            }
+        }
+    }
+    return nullptr;
+}
+
+const GameSystem* systemFromHeader(const std::string& path, const std::string& name) {
+    const size_t needed = lemuroid::scanner::bytesNeeded(name);
+    if (needed == 0) return nullptr;
+    std::ifstream file(pathOf(path), std::ios::binary);
+    std::vector<uint8_t> head(needed);
+    file.read(reinterpret_cast<char*>(head.data()), std::streamsize(head.size()));
+    const auto info = lemuroid::scanner::extractInfo(name, head.data(), size_t(file.gcount()));
+    return info.systemId ? lemuroid::catalog::findSystemByDbName(*info.systemId) : nullptr;
+}
+
+/** The disc image a .cue names: its header tells the system, the .cue doesn't. */
+std::string firstTrack(const fs::path& cue) {
+    std::ifstream file(cue);
+    std::string line;
+    for (int i = 0; i < 100 && std::getline(file, line); i++) {
+        const auto start = line.find('"'), end = line.rfind('"');
+        if (start == std::string::npos || end <= start || lowercase(line).find("file") == std::string::npos) continue;
+        const auto track = cue.parent_path() / pathOf(line.substr(start + 1, end - start - 1));
+        std::error_code error;
+        if (fs::is_regular_file(track, error)) return utf8(track);
+    }
+    return "";
+}
+
+/**
+ * A zip's game, for systems whose cores don't open zips themselves (arcade and DOS do): the only entry
+ * that is a game, or the biggest.
+ */
+const lemuroid::zip::Entry* gameIn(const std::vector<lemuroid::zip::Entry>& entries, const GameSystem* known) {
+    const lemuroid::zip::Entry* best = nullptr;
+    for (const auto& entry : entries) {
+        if (entry.isFolder()) continue;
+        const auto extension = extensionOf(entry.name);
+        const bool isGame = known != nullptr ? opens(*known, extension)
+                : lemuroid::catalog::findByUniqueExtension(extension) != nullptr;
+        if (isGame && (best == nullptr || entry.size > best->size)) best = &entry;
+    }
+    return best;
+}
+
+} // namespace
+
+std::string GameFile::title() const { return lemuroid::saves::romStem(fileName); }
+
+std::string coreFileName(const lemuroid::catalog::Core& core) {
+    auto name = core.coreName;
+    // Android's build of it; desktops have one for all graphics drivers.
+    const std::string gles = "_gles3";
+    if (name.ends_with(gles)) name.resize(name.size() - gles.size());
+#ifdef _WIN32
+    return name + "_libretro.dll";
+#else
+    return name + "_libretro.so";
+#endif
+}
+
+std::vector<std::string> gameExtensions() {
+    auto extensions = lemuroid::catalog::supportedExtensions();
+    if (!contains(extensions, "zip")) extensions.emplace_back("zip");
+    return extensions;
+}
+
+std::optional<GameFile> openGameFile(const std::string& path, const DataFolder& data, const AskSystem& ask) {
+    const auto file = pathOf(path);
+    std::error_code error;
+    if (!fs::is_regular_file(file, error)) throw std::runtime_error("This file can't be opened:\n" + path);
+
+    GameFile game;
+    game.fileName = utf8(file.filename());
+    game.path = path;
+    auto extension = extensionOf(game.fileName);
+    const GameSystem* system = systemFromFolders(file);
+
+    if (extension == "zip" && (system == nullptr || !opens(*system, "zip"))) {
+        const auto entries = lemuroid::zip::list(path);
+        if (!entries) throw std::runtime_error("This zip is damaged:\n" + game.fileName);
+        if (const auto* entry = gameIn(*entries, system)) {
+            // Only its name: a zip can't choose where its files go.
+            const auto name = utf8(pathOf(entry->name).filename());
+            const auto target = lemuroid::files::join(data.newCache(), name);
+            if (!lemuroid::zip::extract(path, *entry, target)) {
+                throw std::runtime_error("The game couldn't be taken out of this zip:\n" + game.fileName);
+            }
+            game.path = target;
+            extension = extensionOf(name);
+        }
+    }
+
+    if (system != nullptr && !opens(*system, extension)) system = nullptr;
+    if (system == nullptr) system = lemuroid::catalog::findByUniqueExtension(extension);
+    if (system == nullptr) system = systemFromHeader(game.path, utf8(pathOf(game.path).filename()));
+    if (system == nullptr && extension == "cue") {
+        const auto track = firstTrack(pathOf(game.path));
+        if (!track.empty()) system = systemFromHeader(track, utf8(pathOf(track).filename()));
+    }
+    if (system == nullptr) {
+        std::vector<const GameSystem*> candidates;
+        for (const auto* candidate : lemuroid::catalog::visibleSystems()) {
+            if (opens(*candidate, extension)) candidates.push_back(candidate);
+        }
+        if (candidates.empty()) throw std::runtime_error("This isn't a game Lemuroid-S can open:\n" + game.fileName);
+        system = candidates.size() == 1 ? candidates.front() : ask(game.fileName, candidates);
+        if (system == nullptr) return std::nullopt;
+    }
+
+    game.system = system;
+    game.config = &system->cores.front();
+    game.core = lemuroid::catalog::findCore(game.config->coreId);
+    if (game.core == nullptr) throw std::runtime_error("No core for " + system->libretroFullName);
+    return game;
+}
+
+} // namespace app

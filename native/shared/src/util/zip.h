@@ -1,0 +1,35 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Lemuroid-S.
+#ifndef LEMUROID_SHARED_ZIP_H
+#define LEMUROID_SHARED_ZIP_H
+
+#include <cstdint>
+#include <optional>
+#include <string>
+#include <vector>
+
+/** Reads zip files (stored and deflated entries, zip64 included; no encryption). Paths are UTF-8. */
+namespace lemuroid::zip {
+
+struct Entry {
+    std::string name;
+    uint64_t compressedSize = 0;
+    uint64_t size = 0;
+    uint32_t crc = 0;
+    /** Internal: where the entry is and how it's compressed. */
+    uint64_t headerOffset = 0;
+    uint16_t method = 0;
+    uint16_t flags = 0;
+
+    bool isFolder() const { return !name.empty() && name.back() == '/'; }
+};
+
+/** The entries, in the zip's order; nothing if [path] isn't a zip that can be read. */
+std::optional<std::vector<Entry>> list(const std::string& path);
+
+/** Writes [entry]'s contents to the file [target]. False (and no file) if it's damaged or can't be written. */
+bool extract(const std::string& path, const Entry& entry, const std::string& target);
+
+} // namespace lemuroid::zip
+
+#endif //LEMUROID_SHARED_ZIP_H

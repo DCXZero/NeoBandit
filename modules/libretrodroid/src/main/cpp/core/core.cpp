@@ -16,7 +16,12 @@
  */
 
 #include <stdexcept>
+#ifdef _WIN32
+#include <filesystem>
+#include <windows.h>
+#else
 #include <dlfcn.h>
+#endif
 #include "core.h"
 
 #include "log.h"
@@ -27,8 +32,43 @@ Core::Core(const std::string& soCorePath) {
     open(soCorePath);
 }
 
+namespace {
+
+#ifdef _WIN32
+
+void* openLibrary(const std::string& path) {
+    // A core's own libraries are looked for next to it first. No system error windows.
+    const auto file = std::filesystem::absolute(std::filesystem::path(std::u8string(path.begin(), path.end()))).make_preferred();
+    SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOOPENFILEERRORBOX);
+    HMODULE library = LoadLibraryExW(file.c_str(), nullptr, LOAD_WITH_ALTERED_SEARCH_PATH);
+    if (!library) LOGE("Cannot load %s: Windows error %lu", path.c_str(), GetLastError());
+    return library;
+}
+
+void* findSymbol(void* library, const char* symbol) {
+    return reinterpret_cast<void*>(GetProcAddress(static_cast<HMODULE>(library), symbol));
+}
+
+void closeLibrary(void* library) { FreeLibrary(static_cast<HMODULE>(library)); }
+
+#else
+
+void* openLibrary(const std::string& path) {
+    void* library = dlopen(path.c_str(), RTLD_LOCAL | RTLD_LAZY);
+    if (!library) LOGE("Cannot load %s: %s", path.c_str(), dlerror());
+    return library;
+}
+
+void* findSymbol(void* library, const char* symbol) { return dlsym(library, symbol); }
+
+void closeLibrary(void* library) { dlclose(library); }
+
+#endif
+
+} // namespace
+
 void* get_symbol(void* handle, const char* symbol) {
-    void* result = dlsym(handle, symbol);
+    void* result = findSymbol(handle, symbol);
     if (!result) {
         LOGE("Cannot get symbol %s... Quitting", symbol);
         throw std::runtime_error("Missing libretro core symbol");
@@ -37,9 +77,8 @@ void* get_symbol(void* handle, const char* symbol) {
 }
 
 void Core::open(const std::string& soCorePath) {
-    libHandle = dlopen(soCorePath.c_str(), RTLD_LOCAL | RTLD_LAZY);
+    libHandle = openLibrary(soCorePath);
     if (!libHandle) {
-        LOGE("Cannot dlopen library, closing");
         throw std::runtime_error("Cannot dlopen library");
     }
     retro_cheat_reset = (void (*)()) get_symbol(libHandle, "retro_cheat_reset");
@@ -69,7 +108,7 @@ void Core::open(const std::string& soCorePath) {
 
 void Core::close() {
     if (libHandle) {
-        dlclose(libHandle);
+        closeLibrary(libHandle);
         libHandle = nullptr;
     }
 }

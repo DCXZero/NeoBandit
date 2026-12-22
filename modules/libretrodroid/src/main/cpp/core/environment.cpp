@@ -188,10 +188,13 @@ bool Environment::environment_handle_set_hw_render(struct retro_hw_render_callba
     switch (hw_render_callback->context_type) {
         case RETRO_HW_CONTEXT_OPENGL:
         case RETRO_HW_CONTEXT_OPENGL_CORE:
+            break;
+#ifndef LEMUROID_DESKTOP_GL
         case RETRO_HW_CONTEXT_OPENGLES2:
         case RETRO_HW_CONTEXT_OPENGLES3:
         case RETRO_HW_CONTEXT_OPENGLES_VERSION:
             break;
+#endif
         default:
             LOGW("The core asked for a renderer that isn't supported: %d", hw_render_callback->context_type);
             return false;
@@ -324,7 +327,11 @@ bool Environment::handle_callback_environment(unsigned cmd, void *data) {
 
         case RETRO_ENVIRONMENT_GET_PREFERRED_HW_RENDER: {
             LOGD("Called RETRO_ENVIRONMENT_GET_PREFERRED_HW_RENDER");
+#ifdef LEMUROID_DESKTOP_GL
+            *((unsigned*) data) = retro_hw_context_type::RETRO_HW_CONTEXT_OPENGL;
+#else
             *((unsigned*) data) = retro_hw_context_type::RETRO_HW_CONTEXT_OPENGLES3;
+#endif
             return true;
         }
 

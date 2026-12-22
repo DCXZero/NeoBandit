@@ -1,0 +1,356 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Lemuroid-S.
+#include "session.h"
+
+#include <algorithm>
+#include <filesystem>
+#include <memory>
+#include <set>
+#include <stdexcept>
+
+#include "bios/bios.h"
+#include "coreoptions/coreoptions.h"
+#include "libretro.h"
+#include "libretrodroid.h"
+#include "platform_sdl.h"
+#include "saves/saves.h"
+#include "saves/statefiles.h"
+#include "util/files.h"
+#include "video/shaders.h"
+
+namespace saves = lemuroid::saves;
+namespace files = lemuroid::files;
+namespace video = lemuroid::video;
+using libretrodroid::LibretroDroid;
+using libretrodroid::ShaderManager;
+using std::chrono::steady_clock;
+
+namespace app {
+
+namespace {
+
+constexpr auto BATTERY_SAVE_INTERVAL = std::chrono::seconds(10);
+constexpr auto STABLE_START = std::chrono::seconds(10);
+constexpr int RESTORE_ATTEMPTS = 10, FRAMES_BETWEEN_ATTEMPTS = 12;
+
+LibretroDroid& engine() { return LibretroDroid::getInstance(); }
+
+/** Takes what the engine allocated. */
+std::vector<uint8_t> takeBytes(std::pair<int8_t*, size_t> bytes) {
+    std::unique_ptr<int8_t[]> owner(bytes.first);
+    if (bytes.first == nullptr) return {};
+    const auto* start = reinterpret_cast<const uint8_t*>(bytes.first);
+    return {start, start + bytes.second};
+}
+
+/** As the system writes it: Windows cores look for backslashes. */
+std::string native(const std::string& path) {
+    std::error_code error;
+    auto absolute = std::filesystem::absolute(files::pathOf(path), error);
+    if (error) return path;
+    const auto text = absolute.make_preferred().u8string();
+    return {text.begin(), text.end()};
+}
+
+ShaderManager::Config shaderConfig(const std::string& systemId, const std::string& filter) {
+    using Type = ShaderManager::Type;
+    const bool hd = filter == "hd";
+    const auto choice = video::chooseShader(systemId, hd, video::HdQuality::High, hd ? "auto" : filter, true);
+    std::unordered_map<std::string, std::string> params;
+    auto upscaler = [&](bool newer) {
+        params["BLEND_MIN_CONTRAST_EDGE"] = std::to_string(choice.blendMinContrastEdge);
+        params["BLEND_MAX_CONTRAST_EDGE"] = std::to_string(choice.blendMaxContrastEdge);
+        params["BLEND_MAX_SHARPNESS"] = std::to_string(choice.blendMaxSharpness);
+        // The rest as in the Android app (ShaderConfig.kt).
+        params["STATIC_BLEND_SHARPNESS"] = newer ? "0.75" : "0.5";
+        if (newer) {
+            params["HARD_EDGES_SEARCH_MAX_ERROR"] = std::to_string(choice.hardEdgesSearchMaxError);
+            params["SOFT_EDGES_SHARPENING_AMOUNT"] = "1.0";
+        } else {
+            params["EDGE_USE_FAST_LUMA"] = "1";
+            params["EDGE_MIN_VALUE"] = "0.05";
+        }
+    };
+    switch (choice.shader) {
+        case video::Shader::CRT: return {Type::SHADER_CRT, {}};
+        case video::Shader::LCD: return {Type::SHADER_LCD, {}};
+        case video::Shader::Sharp: return {Type::SHADER_SHARP, {}};
+        case video::Shader::Scale2x: return {Type::SHADER_SCALE2X, {}};
+        case video::Shader::CUT: upscaler(false); return {Type::SHADER_UPSCALE_CUT, params};
+        case video::Shader::CUT2: upscaler(true); return {Type::SHADER_UPSCALE_CUT2, params};
+        case video::Shader::CUT3: upscaler(true); return {Type::SHADER_UPSCALE_CUT3, params};
+        case video::Shader::Default: break;
+    }
+    return {Type::SHADER_DEFAULT, {}};
+}
+
+void run(const std::string& folder, const std::vector<saves::Operation>& plan) {
+    for (const auto& operation : plan) {
+        const auto from = files::join(folder, operation.from);
+        if (operation.kind == saves::Operation::Kind::Delete) {
+            files::remove(from);
+        } else {
+            std::error_code error;
+            std::filesystem::rename(files::pathOf(from), files::pathOf(files::join(folder, operation.to)), error);
+        }
+    }
+}
+
+std::set<std::string> namesIn(const std::string& folder) {
+    const auto names = fileNames(folder);
+    return {names.begin(), names.end()};
+}
+
+} // namespace
+
+Session::Session(GameFile game, const DataFolder& data, const std::string& coresFolder, const std::string& filter,
+                 float refreshRate, int width, int height)
+        : file(std::move(game)), data(data), savesFolder(data.saves(file.system->folder)),
+          statesFolder(data.states(file.system->folder)) {
+    const auto missing = lemuroid::bios::missingBiosFiles(*file.config, file.title(), data.bios());
+    if (!missing.empty()) {
+        std::string list;
+        for (const auto& name : missing) list += "\n    " + name;
+        throw std::runtime_error("This game needs BIOS files:" + list + "\n\nPut them in\n" + native(data.bios()));
+    }
+    try {
+        startCore(coresFolder, filter, refreshRate, width, height);
+    } catch (const std::exception& error) {
+        engine().destroy();
+        startIsGood();
+        logLine(std::string("The game didn't start: ") + error.what());
+        throw std::runtime_error("This game couldn't be started:\n" + file.fileName + "\n\n" + error.what());
+    }
+}
+
+void Session::startCore(const std::string& coresFolder, const std::string& filter, float refreshRate, int width, int height) {
+    const auto corePath = files::join(coresFolder, coreFileName(*file.core));
+    if (!files::exists(corePath)) throw std::runtime_error("The core is missing: " + native(corePath));
+    logLine("Game: " + file.fileName + " (" + file.system->id + ", " + file.core->coreName + ")");
+
+    std::vector<Variable> variables;
+    for (const auto& option : lemuroid::coreoptions::optionsForCore(*file.config, {}, file.fileName)) {
+        variables.push_back({option.key, option.value, ""});
+    }
+    // Cores with their own save files: arcade ones share the saves folder with the others.
+    const auto own = saves::coreSavesInMainFolder(file.config->coreId);
+    const auto coreSaves = own ? data.saves(*own) : data.saves("cores");
+
+    // Before anything of the core runs: a start that crashes is noticed by the next one.
+    prepareAutoSave();
+
+    engine().create(3, native(corePath), native(data.bios()), native(coreSaves), variables,
+                    shaderConfig(file.system->id, filter), refreshRate, false, false, false,
+                    file.config->skipDuplicateFrames, std::nullopt, "en");
+    engine().loadGameFromPath(native(file.path));
+    engine().setRumbleEnabled(file.config->rumbleSupported);
+    loadBatterySave();
+    engine().onSurfaceCreated();
+    engine().onSurfaceChanged(unsigned(width), unsigned(height));
+    chooseControllers();
+    started = lastBatteryCheck = steady_clock::now();
+    engine().resume();
+}
+
+Session::~Session() {
+    if (frames > 0) {
+        writeBatterySave();
+        writeAutoSave();
+        startIsGood();
+    }
+    engine().pause();
+    engine().destroy();
+    logLine("Game closed");
+}
+
+void Session::chooseControllers() {
+    const auto offered = engine().getControllers();
+    for (const auto& port : file.config->controllers) {
+        if (port.configs.empty() || port.port < 0 || size_t(port.port) >= offered.size()) continue;
+        const auto& wanted = port.configs.front();
+        for (const auto& type : offered[size_t(port.port)]) {
+            if ((wanted.libretroId && int(type.id) == *wanted.libretroId) ||
+                (wanted.libretroDescriptor && type.description == *wanted.libretroDescriptor)) {
+                engine().setControllerType(unsigned(port.port), type.id);
+                break;
+            }
+        }
+    }
+}
+
+void Session::step() {
+    if (!pendingState.empty() && frames > 0 && frames % FRAMES_BETWEEN_ATTEMPTS == 1) restoreAutoSave();
+    engine().step();
+    frames++;
+    const auto now = steady_clock::now();
+    if (startWatched && now - started > STABLE_START) startIsGood();
+    if (now - lastBatteryCheck > BATTERY_SAVE_INTERVAL) {
+        lastBatteryCheck = now;
+        writeBatterySave();
+    }
+}
+
+void Session::pause() {
+    // The user may be about to turn the computer off.
+    writeBatterySave();
+    engine().pause();
+}
+
+void Session::resume() { engine().resume(); }
+
+void Session::setFilter(const std::string& filter) { engine().setShaderConfig(shaderConfig(file.system->id, filter)); }
+
+std::string Session::takeMessage() { return std::exchange(message, {}); }
+
+std::optional<int> Session::nextDisk() {
+    const int disks = engine().availableDisks();
+    if (disks < 2) return std::nullopt;
+    const int next = (engine().currentDisk() + 1) % disks;
+    engine().changeDisk(unsigned(next));
+    return next + 1;
+}
+
+// Battery save
+
+void Session::loadBatterySave() {
+    const auto name = files::exists(files::join(savesFolder, saves::saveRamName(file.fileName)))
+            ? saves::saveRamName(file.fileName) : saves::savName(file.fileName);
+    if (auto save = readFile(files::join(savesFolder, name)); save && !save->empty()) {
+        engine().unserializeSRAM(reinterpret_cast<int8_t*>(save->data()), save->size());
+        batterySave = std::move(*save);
+        return;
+    }
+    // Nothing to write until the game changes it.
+    batterySave = takeBytes(engine().serializeSRAM());
+}
+
+void Session::writeBatterySave() {
+    auto save = takeBytes(engine().serializeSRAM());
+    if (save.empty() || save == batterySave) return;
+    const auto name = saves::saveRamName(file.fileName);
+    const auto path = files::join(savesFolder, name);
+    if (const auto current = readFile(path);
+        current && saves::shouldKeepSaveBackup(current->data(), current->size(), save.data(), save.size(), !batteryBackupKept)) {
+        run(savesFolder, saves::saveBackupPlan(name, namesIn(savesFolder)));
+        writeFile(files::join(savesFolder, saves::backupName(name, 1)), current->data(), current->size());
+        batteryBackupKept = true;
+    }
+    if (writeFile(path, save.data(), save.size())) batterySave = std::move(save);
+    else message = "The game's save couldn't be written!";
+}
+
+// Save states
+
+bool Session::writeState(const std::string& name) {
+    const auto state = takeBytes(engine().serializeState());
+    if (state.empty()) return false;
+    const auto encoded = lemuroid::statefiles::encodeRzip(state.data(), state.size());
+    const auto metadata = saves::encodeMetadata({
+        .diskIndex = engine().currentDisk(), .version = file.config->statesVersion, .coreName = file.core->coreName,
+    });
+    return writeFile(files::join(statesFolder, name), encoded.data(), encoded.size()) &&
+           writeFile(files::join(statesFolder, saves::metadataName(name)), metadata.data(), metadata.size());
+}
+
+std::optional<std::vector<uint8_t>> Session::readState(const std::string& name, int& disk) {
+    const auto bytes = readFile(files::join(statesFolder, name));
+    if (!bytes) return std::nullopt;
+    disk = 0;
+    if (const auto text = readFile(files::join(statesFolder, saves::metadataName(name)))) {
+        const auto metadata = saves::decodeMetadata(std::string(text->begin(), text->end()));
+        // Another core's, or an older version's: loading it could crash the game.
+        if (metadata.coreName && *metadata.coreName != file.core->coreName) return std::nullopt;
+        if (metadata.version != file.config->statesVersion) return std::nullopt;
+        disk = metadata.diskIndex;
+    }
+    auto state = lemuroid::statefiles::decode(bytes->data(), bytes->size());
+    if (state && state->empty()) return std::nullopt;
+    return state;
+}
+
+bool Session::restore(std::vector<uint8_t>& state, int disk) {
+    if (file.system->hasMultiDiskSupport && engine().availableDisks() > 1 && engine().currentDisk() != disk) {
+        engine().changeDisk(unsigned(disk));
+    }
+    return engine().unserializeState(reinterpret_cast<int8_t*>(state.data()), state.size());
+}
+
+bool Session::saveState(int slot) {
+    return file.config->statesSupported && writeState(saves::slotName(file.fileName, slot));
+}
+
+bool Session::loadState(int slot) {
+    int disk = 0;
+    auto state = readState(saves::slotName(file.fileName, slot), disk);
+    // The autosave no longer matters: the user chose another point.
+    if (state) pendingState.clear();
+    return state && restore(*state, disk);
+}
+
+// Autosave
+
+void Session::prepareAutoSave() {
+    if (!file.config->statesSupported) return;
+    const auto name = saves::autoSaveName(file.fileName);
+    const auto id = file.system->folder + "/" + file.fileName;
+
+    // Starts of this same game that never got going: "<count> <game>".
+    int failures = 0;
+    if (const auto note = readFile(data.startFile())) {
+        const std::string text(note->begin(), note->end());
+        const auto space = text.find(' ');
+        if (space != std::string::npos && text.substr(space + 1) == id) failures = std::atoi(text.c_str());
+    }
+
+    std::optional<std::vector<uint8_t>> state;
+    const auto backup = saves::backupToUse(failures);
+    if (!backup) {
+        state = readState(name, pendingDisk);
+        // Damaged, or an interrupted write left only backups.
+        for (int i = 1; !state && i <= saves::MAX_AUTOSAVE_BACKUPS; i++) state = readState(saves::backupName(name, i), pendingDisk);
+    } else if (*backup > 0) {
+        state = readState(saves::backupName(name, *backup), pendingDisk);
+    }
+    autoSaveUnused = backup.has_value() || !state;
+    if (backup) message = state ? "The autosave kept crashing: loading an older one" : "The autosave kept crashing: starting without it";
+    if (state) {
+        pendingState = std::move(*state);
+        const auto text = std::to_string(failures + 1) + " " + id;
+        startWatched = writeFile(data.startFile(), text.data(), text.size());
+    }
+}
+
+void Session::startIsGood() {
+    if (!startWatched) return;
+    startWatched = false;
+    files::remove(data.startFile());
+}
+
+void Session::restoreAutoSave() {
+    if (restore(pendingState, pendingDisk)) {
+        logLine("Autosave loaded");
+        pendingState.clear();
+    } else if (++restoreAttempts >= RESTORE_ATTEMPTS) {
+        message = "The autosave couldn't be loaded";
+        logLine(message);
+        pendingState.clear();
+        autoSaveUnused = true;
+    }
+}
+
+void Session::keepAutoSave(bool whateverItsSize) {
+    const auto name = saves::autoSaveName(file.fileName);
+    const auto current = readFile(files::join(statesFolder, name));
+    if (!current || !lemuroid::statefiles::isSoundState(current->data(), current->size())) return;
+    const int keep = std::max(saves::backupsToKeep(int64_t(current->size())), whateverItsSize ? 1 : 0);
+    if (keep > 0) run(statesFolder, saves::stateBackupPlan(name, keep, namesIn(statesFolder)));
+}
+
+void Session::writeAutoSave() {
+    // Closed before the autosave was even loaded: it's still the newest.
+    if (!file.config->statesSupported || !pendingState.empty()) return;
+    keepAutoSave(autoSaveUnused);
+    logLine(writeState(saves::autoSaveName(file.fileName)) ? "Autosave written" : "The autosave couldn't be written");
+}
+
+} // namespace app

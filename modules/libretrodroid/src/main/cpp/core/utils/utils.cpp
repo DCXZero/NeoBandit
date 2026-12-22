@@ -18,9 +18,13 @@
 #include <cerrno>
 #include <fstream>
 #include <memory>
+#ifndef _WIN32
 #include <unistd.h>
 #include <fcntl.h>
 #include <sys/stat.h>
+#else
+#include <filesystem>
+#endif
 #include <stdexcept>
 #include <cstring>
 #include <strings.h>
@@ -32,7 +36,12 @@ namespace libretrodroid {
 
 Utils::ReadResult Utils::readFileAsBytes(const std::string &filePath) {
     // Lemuroid-S: a missing or unreadable file is an error, not a huge or half-empty game.
+#ifdef _WIN32
+    // Paths are UTF-8 everywhere in the engine.
+    std::ifstream fileStream(std::filesystem::path(std::u8string(filePath.begin(), filePath.end())), std::ios::binary | std::ios::ate);
+#else
     std::ifstream fileStream(filePath, std::ios::binary | std::ios::ate);
+#endif
     const std::streamoff size = fileStream ? static_cast<std::streamoff>(fileStream.tellg()) : -1;
     if (size < 0) throw std::runtime_error("Cannot open game file");
 
@@ -43,6 +52,8 @@ Utils::ReadResult Utils::readFileAsBytes(const std::string &filePath) {
     return ReadResult { static_cast<size_t>(size), bytes.release() };
 }
 
+// File descriptors: how Android hands over files.
+#ifndef _WIN32
 Utils::ReadResult Utils::readFileAsBytes(const int fileDescriptor) {
     FILE* file = fdopen(fileDescriptor, "r");
     if (file == nullptr) {
@@ -113,6 +124,7 @@ bool Utils::copyFileDescriptorToPath(const int fileDescriptor, const std::string
     if (close(output) != 0) ok = false;
     return ok;
 }
+#endif
 
 bool Utils::hasExtension(const char* extensions, const std::string& extension) {
     if (extensions == nullptr) return false;

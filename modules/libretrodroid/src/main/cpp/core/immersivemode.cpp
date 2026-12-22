@@ -25,16 +25,20 @@
 
 namespace libretrodroid {
 
+static void compileShader(GLuint shader, const char* source) {
+    const char* sources[] = { glsl::HEADER, source };
+    glShaderSource(shader, 2, sources, nullptr);
+    glCompileShader(shader);
+}
+
 void ImmersiveMode::initializeShaders() {
     if (blendShaderProgram != 0) return;
 
     GLuint blendingVertexShader = glCreateShader(GL_VERTEX_SHADER);
-    glShaderSource(blendingVertexShader, 1, &blendingVertexShaderSource, nullptr);
-    glCompileShader(blendingVertexShader);
+    compileShader(blendingVertexShader, blendingVertexShaderSource);
 
     GLuint blendingFragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
-    glShaderSource(blendingFragmentShader, 1, &blendingFragmentShaderSource, nullptr);
-    glCompileShader(blendingFragmentShader);
+    compileShader(blendingFragmentShader, blendingFragmentShaderSource);
 
     blendShaderProgram = glCreateProgram();
     glAttachShader(blendShaderProgram, blendingVertexShader);
@@ -53,13 +57,11 @@ void ImmersiveMode::initializeShaders() {
     std::string fragmentShaderSource = generateBlurShader();
 
     GLuint vertexShader = glCreateShader(GL_VERTEX_SHADER);
-    glShaderSource(vertexShader, 1, &defaultVertexShaderSource, nullptr);
-    glCompileShader(vertexShader);
+    compileShader(vertexShader, defaultVertexShaderSource);
 
     GLuint fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
     const char* c_str = fragmentShaderSource.c_str();
-    glShaderSource(fragmentShader, 1, &c_str, nullptr);
-    glCompileShader(fragmentShader);
+    compileShader(fragmentShader, c_str);
 
     blurShaderProgram = glCreateProgram();
     glAttachShader(blurShaderProgram, vertexShader);
@@ -73,16 +75,14 @@ void ImmersiveMode::initializeShaders() {
 
     blurPositionHandle = glGetAttribLocation(blurShaderProgram, "aPosition");
     blurTextureCoordinatesHandle = glGetAttribLocation(blurShaderProgram, "aTexCoord");
-    blurTextureHandle = glGetUniformLocation(blurShaderProgram, "texture");
+    blurTextureHandle = glGetUniformLocation(blurShaderProgram, glsl::TEXTURE);
     blurDirectionHandle = glGetUniformLocation(blurShaderProgram, "direction");
 
     GLuint displayVertexShader = glCreateShader(GL_VERTEX_SHADER);
-    glShaderSource(displayVertexShader, 1, &defaultVertexShaderSource, nullptr);
-    glCompileShader(displayVertexShader);
+    compileShader(displayVertexShader, defaultVertexShaderSource);
 
     GLuint displayFragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
-    glShaderSource(displayFragmentShader, 1, &displayFragmentShaderSource, nullptr);
-    glCompileShader(displayFragmentShader);
+    compileShader(displayFragmentShader, displayFragmentShaderSource);
 
     displayShaderProgram = glCreateProgram();
     glAttachShader(displayShaderProgram, displayVertexShader);
@@ -97,7 +97,7 @@ void ImmersiveMode::initializeShaders() {
     displayPositionHandle = glGetAttribLocation(blurShaderProgram, "aPosition");
     displayForegroundBoundsHandle = glGetUniformLocation(displayShaderProgram, "foregroundBounds");
     displayTextureCoordinatesHandle = glGetAttribLocation(blurShaderProgram, "aTexCoord");
-    displayTextureHandle = glGetUniformLocation(displayShaderProgram, "texture");
+    displayTextureHandle = glGetUniformLocation(displayShaderProgram, glsl::TEXTURE);
 }
 
 void ImmersiveMode::initializeFramebuffers() {

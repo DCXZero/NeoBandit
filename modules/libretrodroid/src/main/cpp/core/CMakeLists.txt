@@ -35,3 +35,10 @@ target_include_directories(libretrodroid_core PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}
         ${CMAKE_CURRENT_SOURCE_DIR}/../libretro/libretro-common/include
 )
+
+# Desktop OpenGL instead of OpenGL ES (see desktopgl.h). The app gives the headers' folder.
+option(LEMUROID_DESKTOP_GL "Draw with desktop OpenGL" OFF)
+if(LEMUROID_DESKTOP_GL)
+    target_sources(libretrodroid_core PRIVATE desktopgl.cpp)
+    target_compile_definitions(libretrodroid_core PUBLIC LEMUROID_DESKTOP_GL=1)
+endif()

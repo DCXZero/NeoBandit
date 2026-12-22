@@ -16,9 +16,28 @@
 #ifndef LIBRETRODROID_GL_H
 #define LIBRETRODROID_GL_H
 
-// Lemuroid-S: the one place core/ gets its OpenGL declarations from. Today every platform draws with
-// OpenGL ES 3 (Android, and Linux through Mesa); other graphics APIs plug in here later.
+// Lemuroid-S: the one place core/ gets its OpenGL declarations from: OpenGL ES 3 (Android, and the
+// headless runner through Mesa) or desktop OpenGL; other graphics APIs plug in here later.
+#ifdef LEMUROID_DESKTOP_GL
+#include "desktopgl.h"
+#else
 #include <GLES3/gl3.h>
 #include <GLES3/gl3ext.h>
+#endif
+
+namespace libretrodroid::glsl {
+
+// The shaders are written in OpenGL ES 2's language (no version line). Desktop OpenGL understands
+// their precision words from version 1.30 on, where "texture" is also a function: the picture's
+// uniform gets another name, so no driver mixes them up.
+#ifdef LEMUROID_DESKTOP_GL
+inline constexpr const char* HEADER = "#version 130\n#define texture sourceTexture\n";
+inline constexpr const char* TEXTURE = "sourceTexture";
+#else
+inline constexpr const char* HEADER = "";
+inline constexpr const char* TEXTURE = "texture";
+#endif
+
+} // namespace libretrodroid::glsl
 
 #endif //LIBRETRODROID_GL_H

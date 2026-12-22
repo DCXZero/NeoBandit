@@ -13,6 +13,10 @@ if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE RelWithDebInfo)
 endif()
 
+# -DLEMUROID_DESKTOP_GL=ON: desktop OpenGL, as on Windows, instead of OpenGL ES.
+if(LEMUROID_DESKTOP_GL)
+    include_directories(SYSTEM ${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../desktop/third_party/khronos)
+endif()
 add_subdirectory(../core core)
 
 find_library(EGL_LIBRARY EGL REQUIRED)

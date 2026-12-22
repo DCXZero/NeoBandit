@@ -1,0 +1,79 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Lemuroid-S.
+#pragma once
+
+#include <chrono>
+#include <optional>
+#include <string>
+#include <vector>
+
+#include "datafolder.h"
+#include "gamefile.h"
+
+namespace app {
+
+/**
+ * A running game: its core, battery save, save states and autosave. Files have the names and format
+ * they have on Android. Everything runs on the thread that has the OpenGL context.
+ */
+class Session {
+public:
+    /** Starts the game. Throws, with a message for the user, if it can't. */
+    Session(GameFile game, const DataFolder& data, const std::string& coresFolder, const std::string& filter,
+            float refreshRate, int width, int height);
+    /** Saves and unloads the game. */
+    ~Session();
+    Session(const Session&) = delete;
+    Session& operator=(const Session&) = delete;
+
+    /** Runs and draws a frame. */
+    void step();
+
+    void pause();
+    void resume();
+
+    void setFilter(const std::string& filter);
+    bool saveState(int slot);
+    bool loadState(int slot);
+    /** The next disc's number (from 1), or nothing if there's only one. */
+    std::optional<int> nextDisk();
+
+    const GameFile& game() const { return file; }
+    /** Something to tell the user, once. */
+    std::string takeMessage();
+
+private:
+    void startCore(const std::string& coresFolder, const std::string& filter, float refreshRate, int width, int height);
+    void chooseControllers();
+    void loadBatterySave();
+    void writeBatterySave();
+    void prepareAutoSave();
+    void restoreAutoSave();
+    void writeAutoSave();
+    void startIsGood();
+    bool writeState(const std::string& name);
+    std::optional<std::vector<uint8_t>> readState(const std::string& name, int& disk);
+    bool restore(std::vector<uint8_t>& state, int disk);
+    void keepAutoSave(bool whateverItsSize);
+
+    GameFile file;
+    const DataFolder& data;
+    std::string savesFolder, statesFolder;
+    std::string message;
+
+    /** What the battery save's file holds, or held when the game started. */
+    std::vector<uint8_t> batterySave;
+    bool batteryBackupKept = false;
+    std::chrono::steady_clock::time_point lastBatteryCheck, started;
+
+    /** The autosave, until the core takes it: some refuse it during their first frames. */
+    std::vector<uint8_t> pendingState;
+    int pendingDisk = 0;
+    int restoreAttempts = 0;
+    /** This session's autosave can't replace the old one without a copy: it didn't load. */
+    bool autoSaveUnused = false;
+    bool startWatched = false;
+    unsigned frames = 0;
+};
+
+} // namespace app

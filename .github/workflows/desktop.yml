@@ -1,0 +1,64 @@
+# Lemuroid-S: builds the Windows test zip and tries it on Windows, on each push to the desktop branch
+# or by hand (GitHub > Actions > "Windows app" > "Run workflow").
+name: Windows app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [desktop]
+    paths:
+      - 'desktop/**'
+      - 'native/shared/**'
+      - 'modules/libretrodroid/src/main/cpp/**'
+      - '.github/workflows/desktop.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch the engine's headers
+        run: git submodule update --init --depth 1 modules/libretrodroid/src/main/cpp/libretro/libretro-common
+      - name: Install the compiler
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends ninja-build g++-mingw-w64-x86-64-posix libz-mingw-w64-dev
+      - name: Build
+        run: |
+          cmake -S desktop -B build-desktop -G Ninja -DCMAKE_TOOLCHAIN_FILE="$PWD/desktop/mingw-toolchain.cmake"
+          ninja -C build-desktop lemuroid
+          x86_64-w64-mingw32-strip build-desktop/lemuroid.exe
+      - name: Add the cores
+        run: desktop/package-windows.sh build-desktop/lemuroid.exe lemuroid-s-windows.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lemuroid-s-windows
+          path: lemuroid-s-windows.zip
+
+  test:
+    name: Test on Windows
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
+        with:
+          name: lemuroid-s-windows
+      - name: Run the app
+        shell: bash
+        run: |
+          unzip -q lemuroid-s-windows.zip
+          # The test machine has no graphics card: Mesa draws with the processor.
+          curl -sfL -o mesa.7z https://github.com/pal1000/mesa-dist-win/releases/download/26.3.2/mesa3d-26.3.2-release-msvc.7z
+          7z x -y -omesa mesa.7z x64/opengl32.dll x64/libgallium_wgl.dll > /dev/null
+          cp mesa/x64/*.dll Lemuroid-S/
+          desktop/test-app.sh Lemuroid-S results
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: test-results
+          path: results

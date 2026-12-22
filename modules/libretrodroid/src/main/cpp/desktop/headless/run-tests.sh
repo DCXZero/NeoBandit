@@ -5,6 +5,7 @@
 #
 #   modules/libretrodroid/src/main/cpp/desktop/headless/run-tests.sh [WORK_DIR]
 #
+# DESKTOP_GL=1 draws with desktop OpenGL (as on Windows) instead of OpenGL ES.
 # SANITIZE=1 builds with AddressSanitizer and UndefinedBehaviorSanitizer (clang).
 set -euo pipefail
 
@@ -14,6 +15,7 @@ BUILD="$WORK/build"
 mkdir -p "$WORK/cores" "$WORK/roms" "$WORK/out"
 
 CMAKE_ARGS=(-G Ninja)
+[[ "${DESKTOP_GL:-0}" == 1 ]] && CMAKE_ARGS+=(-DLEMUROID_DESKTOP_GL=ON)
 if [[ "${SANITIZE:-0}" == 1 ]]; then
     CMAKE_ARGS+=(-DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_COMPILER=clang++
         "-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer")
@@ -74,6 +76,7 @@ TEST=(--core "$BUILD/lemuroid-test-core.so" --frames 120 --expect-picture --expe
 printf 'game' > "$WORK/roms/test.bin"
 cp "$WORK/roms/test.bin" "$WORK/roms/refuse.bin"
 cp "$WORK/roms/test.bin" "$WORK/roms/hardware.bin"
+cp "$WORK/roms/test.bin" "$WORK/roms/hardware-bigger.bin"
 cp "$WORK/roms/test.bin" "$WORK/roms/still.bin"
 printf 'a longer state' > "$WORK/roms/test.bin.long"
 check "test core" "${TEST[@]}" --game "$WORK/roms/test.bin"
@@ -92,6 +95,9 @@ for start in default cut3 xbr; do
     check "hardware core, lost graphics context, $start" "${HARDWARE[@]}" --shader "$start" \
         --new-shader 30:cut2 --new-shader 40:default --new-surface 60
 done
+# Only the part of the picture beyond the announced size has a second colour.
+check "hardware core, picture bigger than announced" --core "$BUILD/lemuroid-test-core.so" \
+    --game "$WORK/roms/hardware-bigger.bin" --frames 20 --expect-picture
 # A filter changed while the game repeats its picture looks as if it had been on from the start.
 STILL=(--core "$BUILD/lemuroid-test-core.so" --game "$WORK/roms/still.bin" --frames 30 --expect-picture)
 STILL_NAMES=()

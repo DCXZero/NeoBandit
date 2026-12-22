@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# Tries the app with small test games, in Git Bash on Windows or on Linux:
+#   desktop/test-app.sh APP_FOLDER RESULTS_FOLDER
+# Every core must load; each game must draw a picture, write its autosave and start from it the next
+# time. RESULTS gets the logs and pictures.
+set -uo pipefail
+
+APP="$(realpath "$1")"
+RESULTS="$(realpath -m "$2")"
+ROMS="$(cd "$(dirname "$0")/.." && pwd)/modules/libretrodroid/src/main/cpp/desktop/headless/testroms"
+PYTHON="$(command -v python3 || command -v python)"
+EXE="$APP/lemuroid"; [[ -f "$EXE.exe" ]] && EXE="$EXE.exe"
+mkdir -p "$RESULTS/games"
+cd "$RESULTS"
+failures=0
+fail() { echo "FAIL  $1"; failures=$((failures + 1)); }
+
+# Colours in a picture (32-bit BMP).
+colours() {
+    "$PYTHON" - "$1" <<'PY'
+import struct, sys
+data = open(sys.argv[1], "rb").read()
+start = struct.unpack_from("<I", data, 10)[0]
+print(len({data[i:i + 3] for i in range(start, len(data) - 3, struct.unpack_from("<H", data, 28)[0] // 8)}))
+PY
+}
+
+echo "== Cores"
+"$EXE" --check-cores "$APP/cores" 2>&1 | tee cores.log
+grep -q "^ok " cores.log && ! grep -q "^FAILED" cores.log || fail "cores"
+
+echo "== Games"
+"$PYTHON" "$ROMS/make_nes.py" games/test.nes
+"$PYTHON" "$ROMS/make_gb.py" games/test.gb
+"$PYTHON" "$ROMS/make_ws.py" games/test.ws
+# An empty cartridge: the console's own screen, drawn with OpenGL by the core.
+head -c 4096 /dev/zero > games/empty.vec
+# Zipped, and a name with accents.
+"$PYTHON" -c 'import zipfile; z = zipfile.ZipFile("games/Pokémon (test).zip", "w", zipfile.ZIP_DEFLATED); z.write("games/test.nes", "folder/tést.nes")'
+
+for game in test.nes test.gb test.ws empty.vec "Pokémon (test).zip"; do
+    for try in 1 2; do
+        rm -f picture.bmp
+        timeout 100 "$EXE" --data dáta --cores "$APP/cores" --frames 400 --screenshot picture.bmp "games/$game" > /dev/null 2>&1
+        status=$?
+        cp dáta/log.txt "$game-$try.log"
+        [[ -f picture.bmp ]] && cp picture.bmp "$game-$try.bmp"
+        count=$([[ -f picture.bmp ]] && colours picture.bmp || echo 0)
+        if [[ $status != 0 ]]; then fail "$game, run $try: exit code $status"; tail -5 dáta/log.txt
+        elif [[ $count -lt 2 ]]; then fail "$game, run $try: no picture"
+        elif ! grep -q "Autosave written" dáta/log.txt; then fail "$game, run $try: no autosave"
+        elif [[ $try == 2 ]] && ! grep -q "Autosave loaded" dáta/log.txt; then fail "$game: autosave not loaded"
+        else echo "ok    $game, run $try ($count colours)"; fi
+    done
+done
+grep -h "Graphics:\|Sound:\|Screen:" "test.nes-1.log"
+rm -f picture.bmp
+[[ $failures == 0 ]] && echo "all checks passed"
+exit $((failures > 0))
