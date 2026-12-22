@@ -13,6 +13,7 @@ add_library(lemuroid_shared STATIC
         src/bios/biosdata.cpp
         src/library/metadata.cpp
         src/library/filegroups.cpp
+        src/library/covers.cpp
         src/util/jsonreader.cpp
         src/util/numbers.cpp
         src/saves/saves.cpp
@@ -55,6 +56,7 @@ if (LEMUROID_SHARED_TESTS)
             tests/bios_test.cpp
             tests/metadata_test.cpp
             tests/filegroups_test.cpp
+            tests/covers_test.cpp
             tests/saves_test.cpp
             tests/cheats_test.cpp
             tests/coreoptions_test.cpp
