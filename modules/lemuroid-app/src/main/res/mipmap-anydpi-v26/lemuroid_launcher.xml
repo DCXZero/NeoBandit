@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Lemuroid-S icon: Lemuroid's icon on a blue background, with Lemuroid's shape for themed icons. -->
+<!-- Made by scripts/icon/make.py. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@mipmap/lemuroid_launcher_background"/>
     <foreground android:drawable="@drawable/lemuroid_launcher_foreground"/>
