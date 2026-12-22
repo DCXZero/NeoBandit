@@ -50,6 +50,10 @@
 
 namespace libretrodroid {
 
+/** Bytes kept after a save state for cores that use more than they said. */
+static constexpr size_t STATE_PADDING = 1024;
+static constexpr size_t MAX_PADDED_STATE = 1024 * 1024;
+
 uintptr_t LibretroDroid::callback_get_current_framebuffer() {
     return LibretroDroid::getInstance().handleGetCurrentFrameBuffer();
 }
@@ -165,7 +169,12 @@ bool LibretroDroid::unserializeState(int8_t *data, size_t size) {
             return false;
         }
     }
-    return core->retro_unserialize(data, size);
+    // Big states aren't copied: that would need twice their memory.
+    if (size > MAX_PADDED_STATE) return core->retro_unserialize(data, size);
+    // With zeros after it, for the same cores as in serializeState.
+    std::vector<int8_t> padded(size + STATE_PADDING);
+    std::memcpy(padded.data(), data, size);
+    return core->retro_unserialize(padded.data(), size);
 }
 
 bool LibretroDroid::unserializeSRAM(int8_t* data, size_t size) {
@@ -846,7 +855,9 @@ std::pair<int8_t*, size_t> LibretroDroid::serializeState() {
     // Lemuroid-S: a core that can't save a state now (size 0, or retro_serialize failing) gives an
     // empty state, which the app treats as a failure, instead of a state full of garbage.
     size_t size = core ? core->retro_serialize_size() : 0;
-    auto data = new int8_t[size];
+    // Some cores write more than the size they gave: vecx goes 4 bytes over where long is 32 bits
+    // (32-bit Android, Windows), which damaged the memory after the state.
+    auto data = new int8_t[size + STATE_PADDING]();
 
     if (size == 0 || !core->retro_serialize(data, size)) {
         LOGE("Cannot save state: the core gave no state");
