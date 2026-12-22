@@ -4,9 +4,11 @@
 
 #include <QImage>
 #include <QOpenGLContext>
+#include <QSemaphore>
 #include <QWindow>
 
 #include <cmath>
+#include <memory>
 #include <stdexcept>
 
 #include "gl.h"
@@ -48,10 +50,24 @@ void Player::post(std::function<void()> command) {
 
 void Player::open(Launch launch) {
     if (launch.context != nullptr) launch.context->moveToThread(this);
-    post([this, launch = std::move(launch)]() mutable { doOpen(std::move(launch)); });
+    post([this, launch = std::move(launch)] { doOpen(launch); });
 }
 
 void Player::closeGame() { post([this] { doClose(); }); }
+
+void Player::closeNow(int milliseconds) {
+    const auto done = std::make_shared<QSemaphore>();
+    post([this, done] {
+        doClose();
+        done->release();
+    });
+    done->tryAcquire(1, milliseconds);
+}
+
+void Player::releaseKeys() {
+    post([this] { if (session) controls->releaseKeys(); });
+    setFastForward(false);
+}
 
 void Player::input(const SDL_Event& event) {
     post([this, event] { if (session && !paused) controls->handle(event); });
@@ -67,7 +83,7 @@ void Player::setInBackground(bool background) {
 
 void Player::setFastForward(bool fast) {
     post([this, fast] {
-        if (!session || paused || !session->game().system->fastForwardSupport) return;
+        if (!session || paused || fast == fastForward || !session->game().system->fastForwardSupport) return;
         fastForward = fast;
         framesTimed = 0;
         engine().setFrameSpeed(fast ? FAST_FORWARD_SPEED : 1);
@@ -114,6 +130,7 @@ void Player::loadState(int slot) {
         if (!session) return;
         const auto name = std::to_string(slot + 1);
         const bool loaded = session->loadState(slot);
+        runOnce = loaded;
         message = loaded ? "Loaded state " + name : "No state " + name + " that can be loaded";
         messageEnd = steady_clock::now() + std::chrono::seconds(3);
         redraw = true;
@@ -131,7 +148,11 @@ void Player::nextDisk() {
 }
 
 void Player::reset() {
-    post([this] { if (session) engine().reset(); });
+    post([this] {
+        if (!session) return;
+        engine().reset();
+        runOnce = true;
+    });
     tell("Reset");
 }
 
@@ -144,6 +165,7 @@ void Player::tell(const std::string& text) {
 }
 
 void Player::resize(int newWidth, int newHeight) {
+    if (newWidth <= 0 || newHeight <= 0) return;
     post([this, newWidth, newHeight] {
         width = newWidth;
         height = newHeight;
@@ -226,7 +248,7 @@ void Player::runCommands(bool waitForOne) {
     for (auto& command : batch) command();
 }
 
-void Player::doOpen(Launch launch) {
+void Player::doOpen(const Launch& launch) {
     doClose();
     // Whatever happens, it ends here.
     std::unique_ptr<QOpenGLContext> own(launch.context);
@@ -263,23 +285,24 @@ void Player::doOpen(Launch launch) {
         });
         engine().setAudioVolume(launch.volume);
         controls->setGame(session->game().system, session->game().config);
-        pausedByUser = paused = fastForward = false;
+        pausedByUser = paused = fastForward = runOnce = false;
         message.clear();
         framesTimed = framesRun = 0;
         played = {};
         playingSince = steady_clock::now();
-        keepScreenOn(true);
-        emit started(QString::fromStdString(session->game().system->id), QString::fromStdString(session->game().title()),
+        keepScreenOn(true, surface->winId());
+        emit started(QString::fromStdString(launch.path), QString::fromStdString(session->game().system->id), QString::fromStdString(session->game().title()),
                      controls->usesKeyboard(), session->game().system->fastForwardSupport);
         updatePause();
     } catch (const std::exception& problem) {
         logLine(std::string("Error: ") + problem.what());
-        doClose();
+        emit failed(QString::fromUtf8(problem.what()));
+        // It says that it stopped.
+        if (session) return doClose();
         if (context) {
             context->doneCurrent();
             context.reset();
         }
-        emit failed(QString::fromUtf8(problem.what()));
         emit stopped(0);
     }
 }
@@ -298,7 +321,7 @@ void Player::doClose() {
     if (!session) return;
     if (!paused) played += steady_clock::now() - playingSince;
     controls->releaseAll();
-    keepScreenOn(false);
+    keepScreenOn(false, surface->winId());
     session.reset();
     controls->setGame(nullptr, nullptr);
     for (auto* overlay : {&messageText, &centerText, &fpsText}) overlay->forget();
@@ -313,7 +336,7 @@ void Player::updatePause() {
     const bool pause = session && (pausedByUser || (inBackground && !frameLimit));
     if (pause == paused || !session) return;
     paused = pause;
-    keepScreenOn(!paused);
+    keepScreenOn(!paused, surface->winId());
     redraw = true;
     controls->releaseAll();
     if (paused) {
@@ -329,15 +352,21 @@ void Player::updatePause() {
 }
 
 void Player::drawFrame() {
-    controls->send();
-    session->step();
+    // Paused: the same picture again (another size or filter, a message), without the game moving on.
+    if (paused && !runOnce && framesRun > 0) {
+        engine().redraw();
+    } else {
+        runOnce = false;
+        controls->send();
+        session->step();
+        framesRun++;
+    }
     if (auto news = session->takeMessage(); !news.empty()) {
         message = std::move(news);
         messageEnd = steady_clock::now() + std::chrono::seconds(3);
     }
     engine().handleRumbleUpdates([this](int player, float weak, float strong) { controls->rumble(player, weak, strong); });
     drawTexts();
-    framesRun++;
     present();
 }
 
@@ -350,11 +379,17 @@ void Player::drawTexts() {
 
 void Player::present() {
     // Not on the screen (minimized, or not there yet): nothing to show, and no screen to wait for.
-    if (surface->isExposed()) context->swapBuffers(surface);
-    else QThread::msleep(10);
+    if (surface->isExposed()) {
+        context->swapBuffers(surface);
+    } else if (vsync) {
+        const auto due = lastPresent + std::chrono::duration_cast<steady_clock::duration>(std::chrono::duration<double>(1 / refreshRate));
+        if (const auto left = due - steady_clock::now(); left.count() > 0) {
+            SDL_DelayPrecise(Uint64(std::chrono::duration_cast<std::chrono::nanoseconds>(left).count()));
+        }
+    }
+    const auto now = lastPresent = steady_clock::now();
     if (paused) return;
 
-    const auto now = steady_clock::now();
     uint32_t emulated = 0, pictures = 0;
     double gameFps = 0;
     engine().getFrameCounters(&emulated, &pictures, &gameFps);

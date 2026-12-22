@@ -32,8 +32,10 @@ public:
     /** Sends what changed to the engine; call before each frame. */
     void send();
 
-    /** Lets everything go (pause, lost focus). */
+    /** Lets everything go (pause). */
     void releaseAll();
+    /** Lets the keyboard and the mouse go: they were taken to another window. */
+    void releaseKeys();
 
     void rumble(int player, float weak, float strong);
 
@@ -70,7 +72,8 @@ private:
     bool keyboardGame = false;
     bool arrowsAreStick = false;
     bool touching = false;
-    std::vector<SDL_Keycode> gameKeys;
+    /** Held in a DOS game, with what each was when pressed: Shift may change it before it's let go. */
+    std::vector<std::pair<SDL_Scancode, SDL_Keycode>> gameKeys;
 };
 
 } // namespace app

@@ -22,6 +22,10 @@ QString playTime(qint64 seconds) {
 
 } // namespace
 
+bool isRecent(const Game& game) {
+    return game.lastPlayed.isValid() && game.lastPlayed.daysTo(QDateTime::currentDateTime()) <= RECENT_GAMES_DAYS;
+}
+
 QVariant GameModel::data(const QModelIndex& index, int role) const {
     if (!index.isValid() || size_t(index.row()) >= library.games().size()) return {};
     const auto& game = this->game(index.row());
@@ -57,7 +61,7 @@ bool GameFilter::filterAcceptsRow(int row, const QModelIndex&) const {
         case Kind::All: break;
         case Kind::Favorites: if (!game.favorite) return false; break;
         case Kind::Recent:
-            if (!game.lastPlayed.isValid() || game.lastPlayed.daysTo(QDateTime::currentDateTime()) > RECENT_GAMES_DAYS) return false;
+            if (!isRecent(game)) return false;
             break;
         case Kind::Group: if (systemGroup(*game.system) != group) return false; break;
     }

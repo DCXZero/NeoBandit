@@ -30,6 +30,8 @@
 #include <QTimer>
 #include <QVBoxLayout>
 
+#include <cstdlib>
+
 #include "keys.h"
 #include "platform_sdl.h"
 #include "saves/saves.h"
@@ -101,7 +103,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     connect(player.get(), &Player::stopped, this, &MainWindow::gameStopped);
     connect(player.get(), &Player::failed, this, [this](const QString& message) {
         anyFailed = true;
-        if (!options.frames) QMessageBox::warning(this, NAME, message);
+        if (!options.frames && !closing) QMessageBox::warning(this, NAME, message);
     });
     player->setShowFps(settings.showFps());
     if (options.frames) player->stopAfter(*options.frames, options.screenshot);
@@ -132,6 +134,8 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         if (screen != nullptr) player->setRefreshRate(float(screen->refreshRate()));
     });
     connect(qApp, &QGuiApplication::applicationStateChanged, this, &MainWindow::updateBackground);
+    // The computer is turning off, or the user signs out: the last chance to save.
+    connect(qApp, &QCoreApplication::aboutToQuit, this, [this] { if (launches > 0) player->closeNow(4000); });
     qApp->installEventFilter(this);
 
     connect(&library, &Library::changed, this, &MainWindow::updateLibrary);
@@ -154,6 +158,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
 
 MainWindow::~MainWindow() {
     qApp->removeEventFilter(this);
+    view->disconnect(this);
     // Saves the game, while the window it draws in is still there.
     player.reset();
 }
@@ -355,7 +360,7 @@ void MainWindow::updateSidebar() {
     QHash<QString, int> counts;
     for (const auto& game : library.games()) {
         favorites += game.favorite;
-        recent += game.lastPlayed.isValid();
+        recent += isRecent(game);
         counts[systemGroup(*game.system)]++;
     }
     auto kind = GameFilter::Kind::All;
@@ -412,16 +417,26 @@ void MainWindow::updateActions() {
 void MainWindow::rescan() {
     if (settings.gameFolders().isEmpty()) return addGamesFolder();
     library.scan(settings.gameFolders());
+    // There may be a connection now.
+    covers.retry();
     updateEmptyText();
+}
+
+void MainWindow::addFolder(const QString& folder) {
+#ifdef _WIN32
+    constexpr auto LETTERS = Qt::CaseInsensitive;
+#else
+    constexpr auto LETTERS = Qt::CaseSensitive;
+#endif
+    auto folders = settings.gameFolders();
+    if (!folders.contains(folder, LETTERS)) folders << folder;
+    settings.setGameFolders(folders);
+    rescan();
 }
 
 void MainWindow::addGamesFolder() {
     const auto folder = QFileDialog::getExistingDirectory(this, "Choose your games folder");
-    if (folder.isEmpty()) return;
-    auto folders = settings.gameFolders();
-    if (!folders.contains(folder, Qt::CaseInsensitive)) folders << folder;
-    settings.setGameFolders(folders);
-    rescan();
+    if (!folder.isEmpty()) addFolder(folder);
 }
 
 void MainWindow::chooseGame() {
@@ -508,23 +523,21 @@ void MainWindow::openGame(const QString& path, const catalog::GameSystem* system
     player->open(std::move(launch));
     // Its first picture may be in the way of a dialog: the window tells what's going on.
     statusBar()->showMessage("Starting " + QFileInfo(path).fileName());
-    // [playingPath] belongs to the game that is ending until then.
-    nextPath = library.find(path) != nullptr ? path : QString();
 }
 
-void MainWindow::gameStarted(const QString& systemId, const QString& title, bool usesKeyboard, bool) {
+void MainWindow::gameStarted(const QString& path, const QString& systemId, const QString& title, bool usesKeyboard, bool) {
     playing = true;
     paused = false;
     keyboardGame = usesKeyboard;
     const auto* system = catalog::findSystemById(systemId.toStdString());
     touchGame = system != nullptr && system->hasTouchScreen;
-    playingPath = nextPath;
+    playingPath = library.find(path) != nullptr ? path : QString();
     slot = 0;
     slotActions->actions().first()->setChecked(true);
     setWindowTitle(title + " - " + NAME);
     statusBar()->hide();
     if (!playingPath.isEmpty()) library.setPlayed(playingPath);
-    if (settings.startFullscreen() && !options.frames) setFullscreen(true);
+    if (settings.startFullscreen() && !options.frames && !closing) setFullscreen(true);
     updateCursor();
     updateActions();
     updateBackground();
@@ -533,7 +546,7 @@ void MainWindow::gameStarted(const QString& systemId, const QString& title, bool
 
 void MainWindow::gameStopped(qint64 seconds) {
     if (playing && !playingPath.isEmpty()) library.addPlayTime(playingPath, seconds);
-    if (!playing || launches > 0) launches--;
+    launches--;
     playing = paused = keyboardGame = touchGame = false;
     playingPath.clear();
     updateActions();
@@ -552,7 +565,7 @@ void MainWindow::gameStopped(qint64 seconds) {
 }
 
 const catalog::GameSystem* MainWindow::askSystem(const QString& fileName, const std::vector<const catalog::GameSystem*>& systems) {
-    if (options.frames) return nullptr;
+    if (options.frames || closing) return nullptr;
     QStringList names;
     for (const auto* system : systems) names << systemName(*system);
     bool ok = false;
@@ -569,6 +582,9 @@ bool MainWindow::eventFilter(QObject* object, QEvent* event) {
     if ((type == QEvent::KeyPress || type == QEvent::KeyRelease) && object->isWindowType() && pages->currentWidget() == gamePage &&
         QApplication::activeModalWidget() == nullptr && QApplication::activePopupWidget() == nullptr) {
         if (gameKey(*static_cast<QKeyEvent*>(event), type == QEvent::KeyPress)) return true;
+    } else if (type == QEvent::KeyRelease && object->isWindowType() && playing) {
+        // Pressed in the game, let go over a menu.
+        gameKey(*static_cast<QKeyEvent*>(event), false);
     }
     return QMainWindow::eventFilter(object, event);
 }
@@ -579,14 +595,11 @@ bool MainWindow::gameKey(const QKeyEvent& event, bool down) {
     // DOS games get them all, unless Ctrl is held.
     const bool everyKey = keyboardGame && !control && !paused;
     if (down && !event.isAutoRepeat() && !everyKey && shortcut(event)) return true;
-    if (!down && event.key() == Qt::Key_Space && !event.isAutoRepeat() && !everyKey) {
-        player->setFastForward(false);
-        return true;
-    }
-    // The menu's letters.
-    if (alt && !everyKey) return false;
-    if (!event.isAutoRepeat()) player->input(toSdl(event, down));
-    return true;
+    // Whatever is let go reaches the game: Ctrl or Alt may not have been held when it was pressed.
+    if (!down && event.key() == Qt::Key_Space && !event.isAutoRepeat()) player->setFastForward(false);
+    const bool forMenu = alt && !everyKey;
+    if (!event.isAutoRepeat() && !(down && forMenu)) player->input(toSdl(event, down));
+    return !forMenu;
 }
 
 bool MainWindow::shortcut(const QKeyEvent& event) {
@@ -653,9 +666,10 @@ void MainWindow::changeEvent(QEvent* event) {
 
 void MainWindow::updateBackground() {
     if (!player) return;
-    const bool away = QGuiApplication::applicationState() != Qt::ApplicationActive && settings.pauseInBackground();
+    const bool away = QGuiApplication::applicationState() != Qt::ApplicationActive;
     // A game that keeps running behind doesn't keep keys held that were let go elsewhere.
-    player->setInBackground(away || behindDialog || isMinimized());
+    if (away) player->releaseKeys();
+    player->setInBackground((away && settings.pauseInBackground()) || behindDialog || isMinimized());
 }
 
 void MainWindow::setFilter(const QString& chosen) {
@@ -700,7 +714,15 @@ void MainWindow::closeEvent(QCloseEvent* event) {
         event->ignore();
         if (!closing) {
             closing = true;
+            closingFor.start();
             player->closeGame();
+            // A question about the game that was starting.
+            if (auto* dialog = QApplication::activeModalWidget()) dialog->close();
+        } else if (closingFor.elapsed() > 5000 && QMessageBox::question(this, NAME,
+                       "The game isn't answering. Close it without saving?") == QMessageBox::Yes && launches > 0) {
+            logLine("Closed by the user: the game didn't answer");
+            settings.save();
+            std::_Exit(1);
         }
         return;
     }
@@ -716,11 +738,8 @@ void MainWindow::dropEvent(QDropEvent* event) {
     const auto urls = event->mimeData()->urls();
     if (urls.isEmpty() || !urls.first().isLocalFile()) return;
     const auto path = urls.first().toLocalFile();
-    if (!QFileInfo(path).isDir()) return openGame(path);
-    auto folders = settings.gameFolders();
-    if (!folders.contains(path, Qt::CaseInsensitive)) folders << path;
-    settings.setGameFolders(folders);
-    rescan();
+    if (QFileInfo(path).isDir()) addFolder(path);
+    else openGame(path);
 }
 
 } // namespace app

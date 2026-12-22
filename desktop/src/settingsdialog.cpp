@@ -145,7 +145,7 @@ QWidget* SettingsDialog::libraryPage() {
     connect(folders, &QListWidget::currentRowChanged, removeButton, [removeButton](int row) { removeButton->setEnabled(row >= 0); });
     connect(addButton, &QPushButton::clicked, this, [this, folders, save] {
         const auto folder = QFileDialog::getExistingDirectory(this, "Choose a games folder");
-        if (folder.isEmpty() || !folders->findItems(QDir::toNativeSeparators(folder), Qt::MatchFixedString).isEmpty()) return;
+        if (folder.isEmpty() || !folders->findItems(QDir::toNativeSeparators(folder), Qt::MatchExactly).isEmpty()) return;
         folders->addItem(QDir::toNativeSeparators(folder));
         save();
     });
@@ -288,7 +288,8 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
             anyRestart = true;
         }
         if (coreoptions::isSwitch(values)) {
-            auto* box = new QCheckBox(name);
+            // A single "&" would underline the next letter.
+            auto* box = new QCheckBox(QString(name).replace('&', "&&"));
             box->setChecked(current == "enabled");
             connect(box, &QCheckBox::toggled, this, [store](bool on) { store(on ? "enabled" : "disabled"); });
             page->addWidget(box);

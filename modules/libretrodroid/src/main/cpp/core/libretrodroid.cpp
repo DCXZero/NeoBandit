@@ -624,6 +624,18 @@ private:
 
 } // namespace
 
+void LibretroDroid::redraw() {
+    std::lock_guard<std::mutex> lock(coreLock);
+    if (!core || !video) return;
+    if (video->rendersInVideoCallback()) {
+        // As in step(): the core gets its OpenGL state back.
+        CoreGLStateGuard guard;
+        video->renderFrame(true);
+    } else {
+        video->renderFrame(true);
+    }
+}
+
 void LibretroDroid::step() {
     std::lock_guard<std::mutex> lock(coreLock);
 

@@ -7,6 +7,7 @@
 #include <SDL3/SDL.h>
 
 #include <QOpenGLContext>
+#include <QProcess>
 
 #include <cstdio>
 #include <filesystem>
@@ -61,11 +62,21 @@ void openLog(const std::string& path) {
 #endif
 }
 
-void keepScreenOn(bool on) {
+void keepScreenOn(bool on, unsigned long long window) {
 #ifdef _WIN32
+    (void)window;
     SetThreadExecutionState(on ? ES_CONTINUOUS | ES_DISPLAY_REQUIRED | ES_SYSTEM_REQUIRED : ES_CONTINUOUS);
 #else
-    (void)on;
+    // As RetroArch: the desktops' common tool, which also stops by itself when the window is gone.
+    static bool was = false;
+    if (on == was) return;
+    was = on;
+    QProcess tool;
+    tool.setProgram("xdg-screensaver");
+    tool.setArguments({on ? "suspend" : "resume", QString::number(window)});
+    tool.setStandardOutputFile(QProcess::nullDevice());
+    tool.setStandardErrorFile(QProcess::nullDevice());
+    tool.startDetached();
 #endif
 }
 

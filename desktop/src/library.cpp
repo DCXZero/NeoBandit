@@ -12,6 +12,7 @@
 #include <QSqlQuery>
 
 #include <algorithm>
+#include <atomic>
 #include <map>
 #include <optional>
 #include <stdexcept>
@@ -138,7 +139,8 @@ metadata::File describe(const QString& path, const QString& relativePath, qint64
 
     if (name.endsWith(".zip", Qt::CaseInsensitive)) {
         const auto entries = lemuroid::zip::list(fullPath);
-        const auto count = entries ? std::min(entries->size(), size_t(lemuroid::scanner::maxCheckedZipEntries())) : 0;
+        if (!entries) return file;
+        const auto count = std::min(entries->size(), size_t(lemuroid::scanner::maxCheckedZipEntries()));
         for (size_t i = 0; i < count; i++) {
             const auto& entry = (*entries)[i];
             if (entry.isFolder() || !lemuroid::scanner::isGameEntry(int64_t(entry.compressedSize), size)) continue;
@@ -161,6 +163,11 @@ metadata::File describe(const QString& path, const QString& relativePath, qint64
         if (const auto crc = files::crc32Of(fullPath)) file.crc = files::crcToHex(*crc);
     }
     return file;
+}
+
+bool isIn(const QString& path, const QString& folder) {
+    // A whole drive ("D:/") already ends in one.
+    return path.startsWith(folder.endsWith('/') ? folder : folder + '/');
 }
 
 } // namespace
@@ -264,12 +271,30 @@ void Library::scan(const QStringList& folders) {
     worker->start(QThread::LowPriority);
 }
 
-void Library::waitForScan() {
-    if (worker) worker->wait();
-}
-
 /** On its own thread. */
 void Library::runScan(const QStringList& folders) {
+    QString problem;
+    try {
+        problem = lookForGames(folders);
+    } catch (const std::exception& error) {
+        logLine(std::string("The games couldn't be looked for: ") + error.what());
+    }
+    QMetaObject::invokeMethod(this, [this, problem] {
+        worker->wait();
+        worker.reset();
+        load();
+        emit changed();
+        if (scanAgain) {
+            scanAgain = false;
+            scan(nextFolders);
+        } else {
+            emit scanFinished(problem);
+        }
+    }, Qt::QueuedConnection);
+}
+
+/** Returns a folder that couldn't be read, or nothing. */
+QString Library::lookForGames(const QStringList& folders) {
     QElapsedTimer time;
     time.start();
     QString problem;
@@ -291,7 +316,8 @@ void Library::runScan(const QStringList& folders) {
         extensions.insert("zip");
 
         QSet<QString> seen;
-        library.begin();
+        // Written at the end, all at once: a game that starts meanwhile can note its time.
+        std::vector<QVariantList> games;
         for (const auto& folder : folders) {
             const QFileInfo root(folder);
             if (!root.isDir() || !root.isReadable()) {
@@ -301,7 +327,8 @@ void Library::runScan(const QStringList& folders) {
             // Folder names inside the user's folder, and its own, tell the system; those above it don't.
             const auto above = root.absolutePath();
             std::map<QString, std::vector<QFileInfo>> byFolder;
-            QDirIterator walk(root.absoluteFilePath(), QDir::Files | QDir::NoDotAndDotDot, QDirIterator::Subdirectories);
+            QDirIterator walk(root.absoluteFilePath(), QDir::Files | QDir::NoDotAndDotDot,
+                              QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
             while (walk.hasNext() && !cancelled) {
                 const auto info = walk.nextFileInfo();
                 const auto name = info.fileName();
@@ -326,6 +353,8 @@ void Library::runScan(const QStringList& folders) {
                     if (cancelled) break;
                     const auto& info = infos[game.primary];
                     const auto gamePath = info.absoluteFilePath();
+                    // A folder inside another of the list.
+                    if (seen.contains(gamePath)) continue;
                     const qint64 size = info.size(), modified = info.lastModified().toMSecsSinceEpoch();
                     if (const auto old = known.constFind(gamePath); old != known.constEnd() && old->size == size && old->modified == modified) {
                         seen.insert(gamePath);
@@ -360,15 +389,17 @@ void Library::runScan(const QStringList& folders) {
                     auto title = toQt(identified->name);
                     if (title.isEmpty()) title = info.completeBaseName();
                     // "https://.../Named_Boxarts/<name>.png"
-                    auto cover = toQt(identified->thumbnail);
-                    cover = cover.mid(cover.lastIndexOf("/Named_Boxarts/") + 15).chopped(cover.isEmpty() ? 0 : 4);
-                    if (!identified->thumbnail) cover.clear();
-                    library.query("INSERT OR REPLACE INTO games (path, system, title, developer, coverName, size, modified) VALUES (?, ?, ?, ?, ?, ?, ?)",
-                                  {gamePath, QString::fromStdString(system->id), title, toQt(identified->developer), cover, size, modified});
+                    const auto address = toQt(identified->thumbnail);
+                    const auto cover = address.section("/Named_Boxarts/", 1).section(".png", 0, -2);
+                    games.push_back({gamePath, QString::fromStdString(system->id), title, toQt(identified->developer), cover, size, modified});
                     seen.insert(gamePath);
                     emit scanProgress(++found);
                 }
             }
+        }
+        library.begin();
+        for (const auto& game : games) {
+            library.query("INSERT OR REPLACE INTO games (path, system, title, developer, coverName, size, modified) VALUES (?, ?, ?, ?, ?, ?, ?)", game);
         }
         // Games that are gone. Those of a folder that can't be read now (a drive that isn't plugged in)
         // stay; those of a folder the user took out of the list don't.
@@ -376,7 +407,8 @@ void Library::runScan(const QStringList& folders) {
             for (auto old = known.constBegin(); old != known.constEnd(); ++old) {
                 if (seen.contains(old.key())) continue;
                 const bool unreadable = std::any_of(folders.begin(), folders.end(), [&](const QString& folder) {
-                    return !QFileInfo(folder).isDir() && old.key().startsWith(folder + '/');
+                    const QFileInfo info(folder);
+                    return isIn(old.key(), folder) && !(info.isDir() && info.isReadable());
                 });
                 if (!unreadable) library.query("DELETE FROM games WHERE path = ?", {old.key()});
             }
@@ -384,18 +416,7 @@ void Library::runScan(const QStringList& folders) {
         library.commit();
     }
     logLine("Library: " + std::to_string(found) + " games, " + std::to_string(read) + " files read, " + std::to_string(time.elapsed()) + " ms");
-    QMetaObject::invokeMethod(this, [this, problem] {
-        worker->wait();
-        worker.reset();
-        load();
-        emit changed();
-        if (scanAgain) {
-            scanAgain = false;
-            scan(nextFolders);
-        } else {
-            emit scanFinished(problem);
-        }
-    }, Qt::QueuedConnection);
+    return problem;
 }
 
 } // namespace app

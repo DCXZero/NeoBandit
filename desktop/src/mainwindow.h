@@ -2,6 +2,7 @@
 // Lemuroid-S.
 #pragma once
 
+#include <QElapsedTimer>
 #include <QMainWindow>
 
 #include <memory>
@@ -48,7 +49,6 @@ public:
     ~MainWindow() override;
 
     void openGame(const QString& path, const lemuroid::catalog::GameSystem* system = nullptr);
-    bool failed() const { return anyFailed; }
 
 protected:
     void closeEvent(QCloseEvent* event) override;
@@ -67,12 +67,13 @@ private:
     void updateActions();
     void rescan();
     void addGamesFolder();
+    void addFolder(const QString& folder);
     void chooseGame();
     void showSettings();
     void showGameMenu(const QPoint& place);
     void showAbout();
 
-    void gameStarted(const QString& systemId, const QString& title, bool usesKeyboard, bool fastForwards);
+    void gameStarted(const QString& path, const QString& systemId, const QString& title, bool usesKeyboard, bool fastForwards);
     void gameStopped(qint64 seconds);
     const lemuroid::catalog::GameSystem* askSystem(const QString& fileName, const std::vector<const lemuroid::catalog::GameSystem*>& systems);
 
@@ -122,7 +123,8 @@ private:
     bool paused = false, wasMaximized = false, behindDialog = false, closing = false, anyFailed = false;
     int slot = 0;
     /** The library's game that is running. */
-    QString playingPath, nextPath;
+    QString playingPath;
+    QElapsedTimer closingFor;
 
     /** Last: it uses the view, and ends first. */
     std::unique_ptr<Player> player;

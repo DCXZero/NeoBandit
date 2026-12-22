@@ -3,10 +3,12 @@
 #include "session.h"
 
 #include <algorithm>
+#include <cstdlib>
 #include <filesystem>
 #include <memory>
 #include <set>
 #include <stdexcept>
+#include <utility>
 
 #include "bios/bios.h"
 #include "coreoptions/coreoptions.h"
@@ -162,10 +164,15 @@ void Session::startCore(const std::string& coresFolder,
 }
 
 Session::~Session() {
-    if (frames > 0) {
-        writeBatterySave();
-        writeAutoSave();
+    try {
+        if (frames > 0) {
+            writeBatterySave();
+            writeAutoSave();
+        }
         startIsGood();
+    } catch (const std::exception& problem) {
+        // Out of memory, or of disk.
+        logLine(std::string("The game wasn't saved: ") + problem.what());
     }
     engine().pause();
     engine().destroy();
@@ -291,9 +298,10 @@ bool Session::saveState(int slot) {
 bool Session::loadState(int slot) {
     int disk = 0;
     auto state = readState(saves::slotName(file.fileName, slot), disk);
+    if (!state || !restore(*state, disk)) return false;
     // The autosave no longer matters: the user chose another point.
-    if (state) pendingState.clear();
-    return state && restore(*state, disk);
+    pendingState.clear();
+    return true;
 }
 
 // Autosave

@@ -55,6 +55,9 @@ public:
     QByteArray splitter() const { return store.value("window/splitter").toByteArray(); }
     void setSplitter(const QByteArray& state) { store.setValue("window/splitter", state); }
 
+    /** Now, not in a moment. */
+    void save() { store.sync(); }
+
 private:
     QSettings store;
 };

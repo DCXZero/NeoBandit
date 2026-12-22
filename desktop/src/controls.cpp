@@ -139,7 +139,8 @@ void Controls::addGamepad(SDL_JoystickID id) {
         if (pad.gamepad != nullptr) continue;
         pad = { SDL_OpenGamepad(id), 0 };
         if (pad.gamepad != nullptr) {
-            logLine("Player " + std::to_string(player + 1) + ": " + SDL_GetGamepadName(pad.gamepad));
+            const char* name = SDL_GetGamepadName(pad.gamepad);
+            logLine("Player " + std::to_string(player + 1) + ": " + (name != nullptr ? name : "gamepad"));
         }
         return;
     }
@@ -148,11 +149,11 @@ void Controls::addGamepad(SDL_JoystickID id) {
 void Controls::onKey(const SDL_KeyboardEvent& key) {
     if (keyboardGame) {
         if (key.repeat) return;
-        const unsigned code = retroKey(key.key);
-        if (code == RETROK_UNKNOWN) return;
-        const auto held = std::find(gameKeys.begin(), gameKeys.end(), key.key);
+        const auto held = std::find_if(gameKeys.begin(), gameKeys.end(), [&](const auto& one) { return one.first == key.scancode; });
         if (key.down == (held != gameKeys.end())) return;
-        if (key.down) gameKeys.push_back(key.key);
+        const unsigned code = retroKey(key.down ? key.key : held->second);
+        if (code == RETROK_UNKNOWN) return;
+        if (key.down) gameKeys.emplace_back(key.scancode, key.key);
         else gameKeys.erase(held);
         LibretroDroid::getInstance().onKeyboardEvent(key.down, code, code < 128 ? code : 0);
         return;
@@ -292,14 +293,21 @@ void Controls::send() {
     }
 }
 
-void Controls::releaseAll() {
+void Controls::releaseKeys() {
     keys = stickKeys = 0;
-    tapped = {};
-    for (auto& pad : pads) pad.held = 0;
     auto& engine = LibretroDroid::getInstance();
-    for (const auto key : gameKeys) engine.onKeyboardEvent(false, retroKey(key), 0);
+    for (const auto& [place, key] : gameKeys) engine.onKeyboardEvent(false, retroKey(key), 0);
     gameKeys.clear();
     releaseTouch();
+}
+
+void Controls::releaseAll() {
+    releaseKeys();
+    tapped = {};
+    for (auto& pad : pads) {
+        pad.held = 0;
+        if (pad.gamepad != nullptr) SDL_RumbleGamepad(pad.gamepad, 0, 0, 0);
+    }
     // The engine's side is cleared by its pause: start from nothing there too.
     sent = {};
 }

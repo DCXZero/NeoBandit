@@ -110,6 +110,8 @@ public:
     );
     void resume();
     void step();
+    /** Lemuroid-S: draws the last picture again without running the game (paused). */
+    void redraw();
     void pause();
     void destroy();
 

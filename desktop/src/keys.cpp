@@ -27,13 +27,13 @@ constexpr std::array<SDL_Scancode, 89> PLACES = {
     SDL_SCANCODE_F12,
 };
 
-/** The others have a number of their own on each system. */
+/** The others have a number of their own on each system. Windows': 0x100 and the code after 0xE0. */
 constexpr std::pair<quint32, SDL_Scancode> OTHERS[] = {
 #ifdef _WIN32
     {0x11C, SDL_SCANCODE_KP_ENTER}, {0x11D, SDL_SCANCODE_RCTRL}, {0x135, SDL_SCANCODE_KP_DIVIDE}, {0x137, SDL_SCANCODE_PRINTSCREEN},
     {0x138, SDL_SCANCODE_RALT}, {0x145, SDL_SCANCODE_NUMLOCKCLEAR}, {0x147, SDL_SCANCODE_HOME}, {0x148, SDL_SCANCODE_UP},
     {0x149, SDL_SCANCODE_PAGEUP}, {0x14B, SDL_SCANCODE_LEFT}, {0x14D, SDL_SCANCODE_RIGHT}, {0x14F, SDL_SCANCODE_END},
-    {0x150, SDL_SCANCODE_DOWN}, {0x151, SDL_SCANCODE_PAGEDOWN}, {0x152, SDL_SCANCODE_INSERT}, {0x153, SDL_SCANCODE_DELETE},
+    {0x136, SDL_SCANCODE_RSHIFT}, {0x150, SDL_SCANCODE_DOWN}, {0x151, SDL_SCANCODE_PAGEDOWN}, {0x152, SDL_SCANCODE_INSERT}, {0x153, SDL_SCANCODE_DELETE},
 #else
     {96, SDL_SCANCODE_KP_ENTER}, {97, SDL_SCANCODE_RCTRL}, {98, SDL_SCANCODE_KP_DIVIDE}, {99, SDL_SCANCODE_PRINTSCREEN},
     {100, SDL_SCANCODE_RALT}, {102, SDL_SCANCODE_HOME}, {103, SDL_SCANCODE_UP}, {104, SDL_SCANCODE_PAGEUP},
@@ -43,7 +43,10 @@ constexpr std::pair<quint32, SDL_Scancode> OTHERS[] = {
 };
 
 SDL_Scancode placeOf(quint32 native) {
-#ifndef _WIN32
+#ifdef _WIN32
+    // Qt gives both bytes (0xE048), or only a mark (0x148).
+    if (native > 0xFF) native = 0x100 | (native & 0xFF);
+#else
     // X11 and Wayland count from 8.
     native = native >= 8 ? native - 8 : 0;
 #endif
@@ -60,12 +63,12 @@ SDL_Event toSdl(const QKeyEvent& event, bool down) {
     result.key.down = down;
     result.key.repeat = event.isAutoRepeat();
     result.key.scancode = placeOf(event.nativeScanCode());
+    // On Windows it has Num Lock's code.
+    if (event.key() == Qt::Key_Pause) result.key.scancode = SDL_SCANCODE_PAUSE;
     result.key.key = SDL_GetKeyFromScancode(result.key.scancode, SDL_KMOD_NONE, false);
-    // The user's layout for letters and signs, except on the number pad.
-    const bool pad = (event.modifiers() & Qt::KeypadModifier) != 0;
-    if (const int key = event.key(); !pad && key > 0x20 && key < 0x7F) {
-        result.key.key = SDL_Keycode(key >= 'A' && key <= 'Z' ? key + ('a' - 'A') : key);
-    }
+    // The user's layout for letters. The rest go by place: games look for the key, not for what it
+    // writes with Shift ("!" isn't a key, 1 is).
+    if (const int key = event.key(); key >= 'A' && key <= 'Z') result.key.key = SDL_Keycode(key + ('a' - 'A'));
     return result;
 }
 

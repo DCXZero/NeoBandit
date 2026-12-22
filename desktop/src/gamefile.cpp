@@ -2,6 +2,8 @@
 // Lemuroid-S.
 #include "gamefile.h"
 
+#include <QUtf8StringView>
+
 #include <algorithm>
 #include <filesystem>
 #include <fstream>
@@ -63,14 +65,36 @@ const GameSystem* systemFromHeader(const std::string& path, const std::string& n
     return info.systemId ? lemuroid::catalog::findSystemByDbName(*info.systemId) : nullptr;
 }
 
+bool isUtf8(const std::string& text) { return QUtf8StringView(text.data(), qsizetype(text.size())).isValidUtf8(); }
+
+/** The name of a zip's file, as one that can be written: old zips have other alphabets, and any sign. */
+std::string safeName(const std::string& entryName) {
+    auto name = entryName.substr(entryName.find_last_of("/\\") + 1);
+    const bool readable = isUtf8(name);
+    for (auto& letter : name) {
+        const auto code = static_cast<unsigned char>(letter);
+        if (code < 0x20 || (code >= 0x80 && !readable) || std::string_view("<>:\"|?*").find(letter) != std::string_view::npos) letter = '_';
+    }
+    return name;
+}
+
 /** The disc image a .cue names: its header tells the system, the .cue doesn't. */
 std::string firstTrack(const fs::path& cue) {
     std::ifstream file(cue);
     std::string line;
     for (int i = 0; i < 100 && std::getline(file, line); i++) {
-        const auto start = line.find('"'), end = line.rfind('"');
-        if (start == std::string::npos || end <= start || lowercase(line).find("file") == std::string::npos) continue;
-        const auto track = cue.parent_path() / pathOf(line.substr(start + 1, end - start - 1));
+        // FILE "name.bin" BINARY, or without quotes.
+        const auto word = lowercase(line).find("file ");
+        if (word == std::string::npos) continue;
+        auto start = line.find('"'), end = line.rfind('"');
+        if (start == std::string::npos) {
+            start = word + 4;
+            end = line.rfind(' ');
+        }
+        if (end <= start) continue;
+        const auto name = line.substr(start + 1, end - start - 1);
+        if (!isUtf8(name)) continue;
+        const auto track = cue.parent_path() / pathOf(name);
         std::error_code error;
         if (fs::is_regular_file(track, error)) return utf8(track);
     }
@@ -131,7 +155,7 @@ std::optional<GameFile> openGameFile(const std::string& path, const DataFolder& 
         if (!entries) throw std::runtime_error("This zip is damaged:\n" + game.fileName);
         if (const auto* entry = gameIn(*entries, system)) {
             // Only its name: a zip can't choose where its files go.
-            const auto name = utf8(pathOf(entry->name).filename());
+            const auto name = safeName(entry->name);
             const auto target = lemuroid::files::join(data.newCache(), name);
             if (!lemuroid::zip::extract(path, *entry, target)) {
                 throw std::runtime_error("The game couldn't be taken out of this zip:\n" + game.fileName);

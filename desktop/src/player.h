@@ -69,6 +69,8 @@ public:
     /** A key, or the mouse with its place in the window from 0 to 1. */
     void input(const SDL_Event& event);
     void setPaused(bool paused);
+    /** The keyboard went elsewhere: nothing stays held. */
+    void releaseKeys();
     /** The app isn't in front: the game waits. */
     void setInBackground(bool background);
     void setFastForward(bool fast);
@@ -87,12 +89,15 @@ public:
     /** Shows a line of text over the picture for a moment. */
     void tell(const std::string& text);
 
+    /** Saves and closes the game, waiting for it at most this long: the computer is turning off. */
+    void closeNow(int milliseconds);
+
     /** For tests: ends each game after this many frames, saving its picture. */
     void stopAfter(unsigned frames, const std::string& screenshot);
 
 signals:
     /** The picture is about to show. */
-    void started(const QString& systemId, const QString& title, bool usesKeyboard, bool fastForwards);
+    void started(const QString& path, const QString& systemId, const QString& title, bool usesKeyboard, bool fastForwards);
     /** The game ended, or never started. [seconds]: time played. */
     void stopped(qint64 seconds);
     void failed(const QString& message);
@@ -103,7 +108,7 @@ protected:
 private:
     void post(std::function<void()> command);
     void runCommands(bool wait);
-    void doOpen(Launch launch);
+    void doOpen(const Launch& launch);
     void doClose();
     void useContext();
     void updatePause();
@@ -131,6 +136,8 @@ private:
     int width = 0, height = 0;
 
     bool pausedByUser = false, inBackground = false, paused = false, redraw = false;
+    /** Paused, but the game changed (a state was loaded): one frame shows it. */
+    bool runOnce = false;
     bool fastForward = false, showFps = false;
     std::string message;
     std::chrono::steady_clock::time_point messageEnd;
@@ -144,6 +151,7 @@ private:
     unsigned framesTimed = 0;
     uint32_t emulatedBefore = 0;
     std::string fpsLine;
+    std::chrono::steady_clock::time_point lastPresent;
     std::chrono::steady_clock::time_point timingStart;
 
     std::optional<unsigned> frameLimit;

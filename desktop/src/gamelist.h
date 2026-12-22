@@ -12,6 +12,9 @@
 
 namespace app {
 
+/** Played not long ago: it goes in "Recent". */
+bool isRecent(const Game& game);
+
 /** The library's games, for the grid. */
 class GameModel : public QAbstractListModel {
     Q_OBJECT

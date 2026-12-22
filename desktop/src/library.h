@@ -50,8 +50,6 @@ public:
     /** Looks for new, changed and missing games, on another thread. */
     void scan(const QStringList& folders);
     bool scanning() const { return worker != nullptr; }
-    /** Waits for it: for tests. */
-    void waitForScan();
 
     void setFavorite(const QString& path, bool favorite);
     void addPlayTime(const QString& path, qint64 seconds);
@@ -68,6 +66,7 @@ private:
     void load();
     void saveStats(const Game& game);
     void runScan(const QStringList& folders);
+    QString lookForGames(const QStringList& folders);
 
     const QString file, database, biosFolder;
     std::vector<Game> list;

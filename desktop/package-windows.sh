@@ -23,7 +23,7 @@ download() {
     curl -sfL --retry 4 -o "$3/$1.zip" "$4/$1_libretro.dll.zip" && unzip -oq "$3/$1.zip" -d "$2"
 }
 export -f download
-printf '%s\n' "${names[@]}" | xargs -P 8 -I{} bash -c 'download "$@"' _ {} "$CORES" "$WORK/zips" "$SERVER"
+printf '%s\n' "${names[@]}" | xargs -P 8 -I{} bash -c 'download "$@"' _ {} "$CORES" "$WORK/zips" "$SERVER" || true
 for name in "${names[@]}"; do
     [[ -f "$CORES/${name}_libretro.dll" ]] || { echo "Missing core: $name" >&2; exit 1; }
 done

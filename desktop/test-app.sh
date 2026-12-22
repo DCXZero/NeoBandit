@@ -46,8 +46,8 @@ echo "== Games"
 "$PYTHON" "$ROMS/make_ws.py" games/test.ws
 # An empty cartridge: the console's own screen, drawn with OpenGL by the core.
 head -c 4096 /dev/zero > games/empty.vec
-# Zipped, and a name with accents.
-"$PYTHON" -c 'import zipfile; z = zipfile.ZipFile("games/Pokémon (test).zip", "w", zipfile.ZIP_DEFLATED); z.write("games/test.nes", "folder/tést.nes")'
+# Zipped, and names with accents and with a sign Windows has no files with.
+"$PYTHON" -c 'import zipfile; z = zipfile.ZipFile("games/Pokémon (test).zip", "w", zipfile.ZIP_DEFLATED); z.write("games/test.nes", "folder/tést?.nes")'
 
 for game in test.nes test.gb test.ws empty.vec "Pokémon (test).zip"; do
     for try in 1 2; do

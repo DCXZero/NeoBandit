@@ -14,6 +14,7 @@
 #include <QStyleHints>
 #include <QSurfaceFormat>
 
+#include <clocale>
 #include <exception>
 #include <memory>
 
@@ -65,8 +66,9 @@ int listGames(const std::string& folder, const app::DataFolder& data, const QStr
     return QCoreApplication::exec();
 }
 
+/** The whole path: a core may change the folder the program is in. */
 std::string clean(const QString& path) {
-    return QDir::cleanPath(QDir::fromNativeSeparators(path)).toStdString();
+    return QDir::cleanPath(QDir::current().absoluteFilePath(QDir::fromNativeSeparators(path))).toStdString();
 }
 
 const char* const STYLE = R"(
@@ -94,6 +96,8 @@ int main(int argc, char** argv) {
     format.setSwapInterval(1);
     QSurfaceFormat::setDefaultFormat(format);
     QApplication application(argc, argv);
+    // Qt takes the system's language for everything on Linux: numbers in filters and cores need their point.
+    std::setlocale(LC_NUMERIC, "C");
     // The same on every Windows and Linux, light or dark as the system is.
     QApplication::setStyle(QStyleFactory::create("Fusion"));
     application.setStyleSheet(STYLE);
@@ -115,8 +119,8 @@ int main(int argc, char** argv) {
         } else if (argument == "--check-cores" && hasValue) return checkCores(clean(arguments[++i]));
         else if (argument == "--list-games" && hasValue) gamesToList = clean(arguments[++i]);
         else if (argument == "--library" && hasValue) options.library = clean(arguments[++i]);
-        else if (argument == "--screenshot" && hasValue) options.screenshot = arguments[++i].toStdString();
-        else options.game = argument.toStdString();
+        else if (argument == "--screenshot" && hasValue) options.screenshot = clean(arguments[++i]);
+        else options.game = clean(argument);
     }
 
     try {

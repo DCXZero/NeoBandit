@@ -15,13 +15,13 @@
 
 namespace app {
 
+/** Called once the core says which OpenGL it needs, before anything is drawn. */
+using PrepareGraphics = std::function<void(bool coreProfile, std::pair<unsigned, unsigned> version)>;
+
 /**
  * A running game: its core, battery save, save states and autosave. Files have the names and format
  * they have on Android. Everything runs on the thread that has the OpenGL context.
  */
-/** Called once the core says which OpenGL it needs, before anything is drawn. */
-using PrepareGraphics = std::function<void(bool coreProfile, std::pair<unsigned, unsigned> version)>;
-
 class Session {
 public:
     /** Starts the game. Throws, with a message for the user, if it can't. */
