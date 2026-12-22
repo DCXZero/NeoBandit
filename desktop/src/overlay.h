@@ -15,14 +15,15 @@ public:
 
     void draw(const std::string& text, Place place, int width, int height);
     /** The OpenGL context is gone, or going. */
-    void forget() { texture = framebuffer = 0; shown.clear(); }
+    void forget() { texture = program = vertices = corners = 0; shown.clear(); }
 
 private:
-    bool upload(const std::string& text, int fontSize);
+    void prepare();
+    void upload(const std::string& text, int fontSize);
 
     std::string shown;
     int textWidth = 0, textHeight = 0, shownSize = 0;
-    unsigned texture = 0, framebuffer = 0;
+    unsigned texture = 0, program = 0, vertices = 0, corners = 0;
 };
 
 } // namespace app

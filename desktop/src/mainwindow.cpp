@@ -579,7 +579,7 @@ void MainWindow::updateSidebar() {
     add("Favorites", GameFilter::Kind::Favorites, {}, favorites);
     add("Recent", GameFilter::Kind::Recent, {}, recent);
     QStringList shown;
-    for (const auto* system : catalog::visibleSystems()) {
+    for (const auto& maker : systemsByMaker()) for (const auto* system : maker.systems) {
         const auto itemGroup = systemGroup(*system);
         if (counts.value(itemGroup) == 0 || shown.contains(itemGroup)) continue;
         if (shown.isEmpty()) {

@@ -5,6 +5,7 @@
 #include <condition_variable>
 #include <mutex>
 #include <optional>
+#include <string>
 #include <thread>
 
 namespace app {
@@ -23,12 +24,13 @@ struct SystemLoad {
 class SystemStats {
 public:
     ~SystemStats() { stop(); }
-    void start();
+    /** [graphicsVendor]: who made its driver, as OpenGL says it. */
+    void start(const std::string& graphicsVendor);
     void stop();
     SystemLoad latest();
 
 private:
-    void run();
+    void run(bool nvidia);
 
     std::thread thread;
     std::mutex lock;

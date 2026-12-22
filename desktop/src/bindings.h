@@ -15,6 +15,8 @@ enum class Action {
     B, Y, Select, Start, Up, Down, Left, Right, A, X, L, R, L2, R2, L3, R3,
     LeftStickLeft, LeftStickRight, LeftStickUp, LeftStickDown,
     RightStickLeft, RightStickRight, RightStickUp, RightStickDown,
+    /** The keys of B, A, Y and X on PlayStation; gamepads have them in the same places. */
+    Cross, Circle, Square, Triangle,
     Menu, FastForward, FastForwardToggle, Turbo, Pause, SaveState, LoadState, NextSlot, NextFilter, ShowFps, NextDisc, Reset, Cheats, FullScreen,
 };
 constexpr int ACTIONS = int(Action::FullScreen) + 1;
@@ -22,6 +24,24 @@ constexpr int RETROPAD_BUTTONS = 16;
 constexpr int FIRST_SHORTCUT = int(Action::Menu);
 
 constexpr bool isShortcut(Action action) { return int(action) >= FIRST_SHORTCUT; }
+
+/** The action whose keys press a console's [button] (the RetroPad's). */
+constexpr Action keyedAs(Action button, bool playStation) {
+    if (!playStation) return button;
+    switch (button) {
+        case Action::B: return Action::Cross;
+        case Action::A: return Action::Circle;
+        case Action::Y: return Action::Square;
+        case Action::X: return Action::Triangle;
+        default: return button;
+    }
+}
+/** Never used in the same game: they can have the same keys. */
+constexpr bool canShareKeys(Action a, Action b) {
+    const auto face = [](Action action) { return action == Action::B || action == Action::A || action == Action::Y || action == Action::X; };
+    const auto sony = [](Action action) { return action >= Action::Cross && action <= Action::Triangle; };
+    return (face(a) && sony(b)) || (sony(a) && face(b));
+}
 
 /** The name kept in the settings, and the one shown. */
 const char* actionId(Action action);
@@ -45,8 +65,8 @@ struct Bindings {
     bool operator==(const Bindings&) const = default;
 };
 
-/** WASD moves: the left stick, or the d-pad if the console has no stick (see Controls::send). The buttons are PCSX2's and
- *  DuckStation's, and RetroArch's for the arrows. */
+/** WASD moves: the left stick, or the d-pad if the console has no stick (see Controls::send). The buttons are in a row
+ *  for the arrows, and as on a controller for WASD. */
 const Bindings& defaultKeys();
 /** By place, as on the original controllers: B is the bottom button, A the right one. */
 const Bindings& defaultButtons();

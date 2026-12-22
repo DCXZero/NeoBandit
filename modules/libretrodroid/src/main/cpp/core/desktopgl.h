@@ -43,6 +43,8 @@ void load();
     X(PFNGLBINDSAMPLERPROC, glBindSampler) \
     X(PFNGLBINDTEXTUREPROC, glBindTexture) \
     X(PFNGLBINDVERTEXARRAYPROC, glBindVertexArray) \
+    X(PFNGLBLENDEQUATIONSEPARATEPROC, glBlendEquationSeparate) \
+    X(PFNGLBLENDFUNCSEPARATEPROC, glBlendFuncSeparate) \
     X(PFNGLBLITFRAMEBUFFERPROC, glBlitFramebuffer) \
     X(PFNGLBUFFERDATAPROC, glBufferData) \
     X(PFNGLCHECKFRAMEBUFFERSTATUSPROC, glCheckFramebufferStatus) \
@@ -115,6 +117,8 @@ LEMUROID_GL_FUNCTIONS(LEMUROID_GL_DECLARE)
 #define glBindSampler lemuroid_glBindSampler
 #define glBindTexture lemuroid_glBindTexture
 #define glBindVertexArray lemuroid_glBindVertexArray
+#define glBlendEquationSeparate lemuroid_glBlendEquationSeparate
+#define glBlendFuncSeparate lemuroid_glBlendFuncSeparate
 #define glBlitFramebuffer lemuroid_glBlitFramebuffer
 #define glBufferData lemuroid_glBufferData
 #define glCheckFramebufferStatus lemuroid_glCheckFramebufferStatus

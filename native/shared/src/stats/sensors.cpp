@@ -22,7 +22,9 @@ constexpr const char* DEVFREQ_DIR = "/sys/class/devfreq";
 constexpr int GPU_SEARCH_INTERVAL = 10;
 constexpr int GPU_SEARCHES = 12;
 
-const char* const CPU_SENSOR_WORDS[] = {"cpu", "soc", "cluster", "tsens", "mtktscpu", "apc", "big", "little", "coretemp", "core "};
+const char* const CPU_SENSOR_WORDS[] = {"cpu", "soc", "cluster", "tsens", "mtktscpu", "apc", "big", "little", "coretemp", "core ",
+    // AMD and Intel processors on desktop Linux.
+    "k10temp", "zenpower", "x86_pkg_temp"};
 const char* const NOT_CPU_SENSOR_WORDS[] = {"battery", "skin", "charger", "usb", "modem", "pa_", "xo", "bms", "case", "quiet", "wifi", "socd"};
 const char* const GPU_DEVFREQ_WORDS[] = {"gpu", "mali", "kgsl", "g3d", "sgx", "pvr"};
 

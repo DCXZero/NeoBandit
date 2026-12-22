@@ -84,6 +84,9 @@ TEST_CASE("Linux sensors") {
     using stats::LinuxSensors;
     CHECK(LinuxSensors::isCpuSensor("cpu-0-0-usr"));
     CHECK(LinuxSensors::isCpuSensor("coretemp core 0"));
+    // AMD, and Intel's whole processor.
+    CHECK(LinuxSensors::isCpuSensor("k10temp tctl"));
+    CHECK(LinuxSensors::isCpuSensor("x86_pkg_temp"));
     CHECK_FALSE(LinuxSensors::isCpuSensor("battery"));
     CHECK_FALSE(LinuxSensors::isCpuSensor("socd"));
     CHECK_FALSE(LinuxSensors::isCpuSensor("gpu-cpu"));

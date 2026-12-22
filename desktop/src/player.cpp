@@ -115,7 +115,7 @@ void Player::updateFastForward() {
 void Player::setPlay(PlaySettings settings) {
     post([this, settings = std::move(settings)] {
         const auto before = std::exchange(play, settings);
-        if (play.fps == PlaySettings::Fps::Detailed && session) stats.start();
+        if (play.fps == PlaySettings::Fps::Detailed && session) stats.start(graphicsVendor);
         else stats.stop();
         if (play.fps != before.fps) fpsLine.clear();
         redraw = true;
@@ -373,7 +373,7 @@ void Player::doOpen(const Launch& launch) {
         applySound();
         applyRumble();
         fpsLine.clear();
-        if (play.fps == PlaySettings::Fps::Detailed) stats.start();
+        if (play.fps == PlaySettings::Fps::Detailed) stats.start(graphicsVendor);
         message.clear();
         framesTimed = framesRun = 0;
         played = {};
@@ -402,6 +402,7 @@ void Player::useContext() {
         const auto* value = reinterpret_cast<const char*>(glGetString(name));
         return std::string(value != nullptr ? value : "?");
     };
+    graphicsVendor = text(GL_VENDOR);
     logLine("Graphics: " + text(GL_RENDERER) + ", OpenGL " + text(GL_VERSION));
 }
 

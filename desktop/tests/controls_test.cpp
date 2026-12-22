@@ -116,23 +116,27 @@ TEST_CASE("bindings: kept as text") {
 
 TEST_CASE("bindings: a key does one thing") {
     for (const auto& defaults : {defaultKeys(), defaultButtons()}) {
-        std::set<int> seen;
-        for (const auto& codes : defaults.codes) for (const int code : codes) CHECK(seen.insert(code).second);
+        for (int a = 0; a < ACTIONS; a++) for (int b = 0; b < a; b++) {
+            if (canShareKeys(Action(a), Action(b))) continue;
+            for (const int code : defaults.of(Action(a))) CHECK(std::ranges::count(defaults.of(Action(b)), code) == 0);
+        }
     }
     auto keys = defaultKeys();
     const auto* loser = keys.set(Action::A, 0, SDL_SCANCODE_P);
     REQUIRE(loser != nullptr);
     CHECK(*loser == Action::Pause);
     CHECK(keys.of(Action::Pause).empty());
-    CHECK(keys.of(Action::A) == std::vector<int> {SDL_SCANCODE_P, SDL_SCANCODE_X});
-    CHECK(keys.set(Action::A, 1, SDL_SCANCODE_X) == nullptr);
+    CHECK(keys.of(Action::A) == std::vector<int> {SDL_SCANCODE_P, SDL_SCANCODE_L});
+    CHECK(*keys.set(Action::A, 1, SDL_SCANCODE_X) == Action::B);
+    // Still the PlayStation's.
+    CHECK(keys.of(Action::Square).front() == SDL_SCANCODE_X);
     CHECK(keys.set(Action::A, 0, SDL_SCANCODE_X) == nullptr);
     CHECK(keys.of(Action::A) == std::vector<int> {SDL_SCANCODE_X});
 }
 
 TEST_CASE_FIXTURE(Fixture, "keyboard: the default keys") {
     press(SDL_SCANCODE_Z);
-    CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_B});
+    CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_A});
     // Two keys of the same button: it's held until both are let go.
     press(SDL_SCANCODE_Z, false);
     press(SDL_SCANCODE_RETURN);
@@ -152,12 +156,31 @@ TEST_CASE_FIXTURE(Fixture, "keyboard: the default keys") {
 }
 
 TEST_CASE_FIXTURE(Fixture, "keyboard: shorter than a frame") {
-    controls.handle(key(SDL_SCANCODE_X, true));
-    controls.handle(key(SDL_SCANCODE_X, false));
+    controls.handle(key(SDL_SCANCODE_Z, true));
+    controls.handle(key(SDL_SCANCODE_Z, false));
     controls.send();
     CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_A});
     controls.send();
     CHECK(held[0].empty());
+}
+
+TEST_CASE_FIXTURE(Fixture, "keyboard: Z X C V on PlayStation and on the others") {
+    const std::array keys = {SDL_SCANCODE_Z, SDL_SCANCODE_X, SDL_SCANCODE_C, SDL_SCANCODE_V, SDL_SCANCODE_K, SDL_SCANCODE_J, SDL_SCANCODE_L, SDL_SCANCODE_I};
+    const auto buttons = [&](const char* id) {
+        controls.setGame(lemuroid::catalog::findSystemById(id), nullptr);
+        std::vector<int> pressed;
+        for (const auto place : keys) {
+            press(place);
+            CHECK(held[0].size() == 1);
+            pressed.push_back(int(*held[0].begin()));
+            press(place, false);
+        }
+        return pressed;
+    };
+    constexpr int A = RETRO_DEVICE_ID_JOYPAD_A, B = RETRO_DEVICE_ID_JOYPAD_B, X = RETRO_DEVICE_ID_JOYPAD_X, Y = RETRO_DEVICE_ID_JOYPAD_Y;
+    CHECK(buttons("SNES") == std::vector {A, B, Y, X, B, Y, A, X});
+    // Cross, Square, Circle, Triangle.
+    for (const char* id : {"PSX", "PSP"}) CHECK(buttons(id) == std::vector {B, Y, A, X, B, Y, A, X});
 }
 
 TEST_CASE_FIXTURE(Fixture, "keyboard: WASD is the stick, or the d-pad on consoles without one") {
@@ -201,7 +224,7 @@ TEST_CASE_FIXTURE(Fixture, "keyboard: changed keys, for player 2") {
     config.keyboardPlayer = 1;
     controls.setConfig(config);
     press(SDL_SCANCODE_SPACE);
-    press(SDL_SCANCODE_Z);
+    press(SDL_SCANCODE_X);
     CHECK(held[0].empty());
     CHECK(held[1] == Set {RETRO_DEVICE_ID_JOYPAD_B});
 }
@@ -209,11 +232,11 @@ TEST_CASE_FIXTURE(Fixture, "keyboard: changed keys, for player 2") {
 TEST_CASE_FIXTURE(Fixture, "a game's .rmp file") {
     controls.setGame(lemuroid::catalog::findSystemById("SNES"), nullptr,
                      lemuroid::input::parseRemaps("input_player1_btn_b = \"8\"\ninput_player1_btn_a = \"0\"\ninput_player1_btn_y = \"-1\"\n"));
-    press(SDL_SCANCODE_Z);
+    press(SDL_SCANCODE_X);
     CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_A});
     press(SDL_SCANCODE_J);
     CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_A});
-    press(SDL_SCANCODE_X);
+    press(SDL_SCANCODE_Z);
     CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_A, RETRO_DEVICE_ID_JOYPAD_B});
 }
 
@@ -318,7 +341,7 @@ TEST_CASE("Turbo: held with a button, it turns that button's on; then it repeats
         controls.send();
     };
     press(SDL_SCANCODE_T, true);
-    press(SDL_SCANCODE_X, true);
+    press(SDL_SCANCODE_Z, true);
     // The game doesn't get the press that turns it on.
     CHECK(held[0].empty());
     CHECK(controls.takeMessage() == "Turbo on: A");
@@ -326,12 +349,12 @@ TEST_CASE("Turbo: held with a button, it turns that button's on; then it repeats
     REQUIRE(kept);
     CHECK(*kept == "0:8");
     CHECK_FALSE(controls.turboChanged());
-    press(SDL_SCANCODE_X, false);
+    press(SDL_SCANCODE_Z, false);
     press(SDL_SCANCODE_T, false);
 
     // Another button is as always; this one comes and goes.
-    press(SDL_SCANCODE_Z, true);
     press(SDL_SCANCODE_X, true);
+    press(SDL_SCANCODE_Z, true);
     int changes = 0;
     bool was = held[0].count(8) > 0;
     CHECK(was);
@@ -345,14 +368,14 @@ TEST_CASE("Turbo: held with a button, it turns that button's on; then it repeats
     }
     CHECK(changes >= 4);
     CHECK(changes <= 10);
-    press(SDL_SCANCODE_X, false);
-    CHECK(held[0] == Set {0});
     press(SDL_SCANCODE_Z, false);
+    CHECK(held[0] == Set {0});
+    press(SDL_SCANCODE_X, false);
 
     // The next time it's still on, and can be turned off.
     controls.setGame(nullptr, nullptr, {}, *kept);
     press(SDL_SCANCODE_T, true);
-    press(SDL_SCANCODE_X, true);
+    press(SDL_SCANCODE_Z, true);
     CHECK(controls.takeMessage() == "Turbo off: A");
     CHECK(controls.turboChanged() == std::string());
 }

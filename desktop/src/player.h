@@ -185,6 +185,8 @@ private:
     PlaySettings play;
     QString path;
     SystemStats stats;
+    /** Who made the graphics card's driver, as OpenGL says it. */
+    std::string graphicsVendor;
     int width = 0, height = 0;
 
     bool listening = false, listeningToAll = false;

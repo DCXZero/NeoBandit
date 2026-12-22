@@ -2,6 +2,8 @@
 // Lemuroid-S.
 #include "texts.h"
 
+#include <algorithm>
+
 #include <QFile>
 #include <QHash>
 #include <QXmlStreamReader>
@@ -70,6 +72,36 @@ QString groupName(const QString& group) {
         if (systemGroup(*system) == group) return systemName(*system);
     }
     return group;
+}
+
+const std::vector<Maker>& systemsByMaker() {
+    static const auto all = [] {
+        const std::vector<std::pair<const char*, std::vector<const char*>>> order = {
+            {"Nintendo", {"NES", "SNES", "N64", "VIRTUALBOY", "GB", "GBC", "GBA", "NDS", "NINTENDO_3DS", "POKEMINI"}},
+            {"Sony", {"PSX", "PSP"}},
+            {"Sega", {"SG1000", "SMS", "GENESIS", "SEGACD", "SEGA32X", "DREAMCAST", "GG"}},
+            {"Arcade", {"FBNEO", "MAME2003PLUS"}},
+            {"SNK", {"NEOGEOCD", "NGP", "NGC"}},
+            {"Atari", {"ATARI2600", "ATARI5200", "ATARI7800", "LYNX"}},
+            {"Others", {"PC_ENGINE", "WS", "WSC", "COLECOVISION", "INTELLIVISION", "VECTREX", "DOS"}},
+        };
+        auto left = lemuroid::catalog::visibleSystems();
+        std::vector<Maker> makers;
+        for (const auto& [name, ids] : order) {
+            Maker maker {name, {}};
+            for (const char* id : ids) {
+                const auto found = std::ranges::find_if(left, [&](const auto* system) { return system->id == id; });
+                if (found == left.end()) continue;
+                maker.systems.push_back(*found);
+                left.erase(found);
+            }
+            makers.push_back(std::move(maker));
+        }
+        // New ones, until they get a place above.
+        makers.back().systems.insert(makers.back().systems.end(), left.begin(), left.end());
+        return makers;
+    }();
+    return all;
 }
 
 } // namespace app

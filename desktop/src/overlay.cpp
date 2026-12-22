@@ -10,12 +10,13 @@
 
 #include <algorithm>
 #include <cmath>
+#include <iterator>
 
 #include "gl.h"
 
 namespace app {
 
-bool Overlay::upload(const std::string& text, int fontSize) {
+void Overlay::upload(const std::string& text, int fontSize) {
     QFont font;
     font.setPixelSize(fontSize);
     // Digits of one width: numbers that change don't move the rest.
@@ -28,8 +29,9 @@ bool Overlay::upload(const std::string& text, int fontSize) {
     else document.setPlainText(QString::fromStdString(text));
     textWidth = int(std::ceil(document.size().width())) + 2 * margin;
     textHeight = int(std::ceil(document.size().height())) + margin;
-    QImage picture(textWidth, textHeight, QImage::Format_RGBA8888);
-    picture.fill(QColor(24, 24, 28));
+    QImage picture(textWidth, textHeight, QImage::Format_RGBA8888_Premultiplied);
+    // Nearly black, and 2% of the game.
+    picture.fill(QColor(6, 6, 8, 250));
     {
         QPainter painter(&picture);
         painter.translate(margin, margin / 2);
@@ -37,56 +39,117 @@ bool Overlay::upload(const std::string& text, int fontSize) {
         context.palette.setColor(QPalette::Text, QColor(240, 240, 240));
         document.documentLayout()->draw(&painter, context);
     }
-    if (texture == 0) {
-        glGenTextures(1, &texture);
-        glGenFramebuffers(1, &framebuffer);
-    }
+    if (texture == 0) glGenTextures(1, &texture);
     glBindTexture(GL_TEXTURE_2D, texture);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
     glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
     glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, textWidth, textHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, picture.constBits());
-    glBindFramebuffer(GL_READ_FRAMEBUFFER, framebuffer);
-    glFramebufferTexture2D(GL_READ_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture, 0);
     shown = text;
     shownSize = fontSize;
-    return true;
+}
+
+void Overlay::prepare() {
+    const auto compiled = [this](GLenum type, const char* source) {
+        const GLuint shader = glCreateShader(type);
+        const char* parts[] = {libretrodroid::glsl::header(type), source};
+        glShaderSource(shader, 2, parts, nullptr);
+        glCompileShader(shader);
+        glAttachShader(program, shader);
+        // It goes with the program.
+        glDeleteShader(shader);
+    };
+    program = glCreateProgram();
+    compiled(GL_VERTEX_SHADER, R"(
+attribute vec2 corner;
+varying vec2 place;
+void main() {
+    // The text's first row is its top; the window's is its bottom.
+    place = vec2(corner.x, 1.0 - corner.y);
+    gl_Position = vec4(corner * 2.0 - 1.0, 0.0, 1.0);
+}
+)");
+    compiled(GL_FRAGMENT_SHADER, R"(
+varying vec2 place;
+uniform sampler2D letters;
+void main() { gl_FragColor = texture2D(letters, place); }
+)");
+    glBindAttribLocation(program, 0, "corner");
+    glLinkProgram(program);
+    glUseProgram(program);
+    glUniform1i(glGetUniformLocation(program, "letters"), 0);
+    glGenVertexArrays(1, &vertices);
+    glGenBuffers(1, &corners);
+    glBindVertexArray(vertices);
+    glBindBuffer(GL_ARRAY_BUFFER, corners);
+    constexpr GLfloat SQUARE[] = {0, 0, 1, 0, 0, 1, 1, 1};
+    glBufferData(GL_ARRAY_BUFFER, sizeof SQUARE, SQUARE, GL_STATIC_DRAW);
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 0, nullptr);
 }
 
 void Overlay::draw(const std::string& text, Place place, int width, int height) {
     if (text.empty() || width <= 0 || height <= 0) return;
-    GLint unit = 0, bound = 0, alignment = 0, rowLength = 0, unpack = 0, reads = 0, draws = 0;
-    glGetIntegerv(GL_ACTIVE_TEXTURE, &unit);
+    const auto number = [](GLenum name) { GLint value = 0; glGetIntegerv(name, &value); return value; };
+    const GLint unit = number(GL_ACTIVE_TEXTURE);
     glActiveTexture(GL_TEXTURE0);
-    glGetIntegerv(GL_TEXTURE_BINDING_2D, &bound);
-    glGetIntegerv(GL_UNPACK_ALIGNMENT, &alignment);
-    glGetIntegerv(GL_UNPACK_ROW_LENGTH, &rowLength);
-    glGetIntegerv(GL_PIXEL_UNPACK_BUFFER_BINDING, &unpack);
-    glGetIntegerv(GL_READ_FRAMEBUFFER_BINDING, &reads);
-    glGetIntegerv(GL_DRAW_FRAMEBUFFER_BINDING, &draws);
-    const bool scissor = glIsEnabled(GL_SCISSOR_TEST);
+    const GLint bound = number(GL_TEXTURE_BINDING_2D), sampler = number(GL_SAMPLER_BINDING);
+    const GLint alignment = number(GL_UNPACK_ALIGNMENT), rowLength = number(GL_UNPACK_ROW_LENGTH), unpack = number(GL_PIXEL_UNPACK_BUFFER_BINDING);
+    const GLint draws = number(GL_DRAW_FRAMEBUFFER_BINDING), used = number(GL_CURRENT_PROGRAM);
+    const GLint vertexArray = number(GL_VERTEX_ARRAY_BINDING), buffer = number(GL_ARRAY_BUFFER_BINDING);
+    const GLint sourceColor = number(GL_BLEND_SRC_RGB), targetColor = number(GL_BLEND_DST_RGB);
+    const GLint sourceAlpha = number(GL_BLEND_SRC_ALPHA), targetAlpha = number(GL_BLEND_DST_ALPHA);
+    const GLint colorEquation = number(GL_BLEND_EQUATION_RGB), alphaEquation = number(GL_BLEND_EQUATION_ALPHA);
+    GLint viewport[4] = {};
+    glGetIntegerv(GL_VIEWPORT, viewport);
+    GLboolean mask[4] = {};
+    glGetBooleanv(GL_COLOR_WRITEMASK, mask);
+    // The last three aren't in the ES header: logic operations, sRGB, and the old alpha test (an error in newer contexts).
+    constexpr GLenum SWITCHES[] = {GL_SCISSOR_TEST, GL_CULL_FACE, GL_DEPTH_TEST, GL_STENCIL_TEST, 0x0BF2, 0x8DB9, 0x0BC0};
+    bool on[std::size(SWITCHES)];
+    for (size_t i = 0; i < std::size(SWITCHES); i++) {
+        on[i] = glIsEnabled(SWITCHES[i]);
+        if (on[i]) glDisable(SWITCHES[i]);
+    }
+    const bool blends = glIsEnabled(GL_BLEND);
+    while (glGetError() != GL_NO_ERROR) {}
 
     glBindBuffer(GL_PIXEL_UNPACK_BUFFER, 0);
-    glDisable(GL_SCISSOR_TEST);
+    if (program == 0) prepare();
     const int fontSize = std::clamp(height / 32, 14, 48);
-    if ((text == shown && fontSize == shownSize) || upload(text, fontSize)) {
-        const int w = textWidth, h = textHeight;
-        const int edge = fontSize / 2;
-        const int x = place == Place::Center ? (width - w) / 2 : place == Place::TopRight ? width - w - edge : edge;
-        const int y = place == Place::Center ? (height - h) / 2 : place == Place::Bottom ? edge : height - h - edge;
-        glBindFramebuffer(GL_READ_FRAMEBUFFER, framebuffer);
-        glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
-        // The text's first row is its top; the window's is its bottom.
-        glBlitFramebuffer(0, 0, textWidth, textHeight, x, y + h, x + w, y, GL_COLOR_BUFFER_BIT, GL_NEAREST);
-    }
+    if (text != shown || fontSize != shownSize) upload(text, fontSize);
+    const int w = textWidth, h = textHeight;
+    const int edge = fontSize / 2;
+    const int x = place == Place::Center ? (width - w) / 2 : place == Place::TopRight ? width - w - edge : edge;
+    const int y = place == Place::Center ? (height - h) / 2 : place == Place::Bottom ? edge : height - h - edge;
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+    glViewport(x, y, w, h);
+    glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+    glEnable(GL_BLEND);
+    glBlendEquationSeparate(GL_FUNC_ADD, GL_FUNC_ADD);
+    // The window itself stays opaque.
+    glBlendFuncSeparate(GL_ONE, GL_ONE_MINUS_SRC_ALPHA, GL_ZERO, GL_ONE);
+    glUseProgram(program);
+    glBindVertexArray(vertices);
+    glBindTexture(GL_TEXTURE_2D, texture);
+    glBindSampler(0, 0);
+    glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
 
-    if (scissor) glEnable(GL_SCISSOR_TEST);
-    glBindFramebuffer(GL_READ_FRAMEBUFFER, GLuint(reads));
+    if (!blends) glDisable(GL_BLEND);
+    for (size_t i = 0; i < std::size(SWITCHES); i++) if (on[i]) glEnable(SWITCHES[i]);
+    glBlendEquationSeparate(GLenum(colorEquation), GLenum(alphaEquation));
+    glBlendFuncSeparate(GLenum(sourceColor), GLenum(targetColor), GLenum(sourceAlpha), GLenum(targetAlpha));
+    glColorMask(mask[0], mask[1], mask[2], mask[3]);
+    glViewport(viewport[0], viewport[1], viewport[2], viewport[3]);
+    glUseProgram(GLuint(used));
+    glBindVertexArray(GLuint(vertexArray));
+    glBindBuffer(GL_ARRAY_BUFFER, GLuint(buffer));
     glBindFramebuffer(GL_DRAW_FRAMEBUFFER, GLuint(draws));
     glBindBuffer(GL_PIXEL_UNPACK_BUFFER, GLuint(unpack));
     glPixelStorei(GL_UNPACK_ALIGNMENT, alignment);
     glPixelStorei(GL_UNPACK_ROW_LENGTH, rowLength);
+    glBindSampler(0, GLuint(sampler));
     glBindTexture(GL_TEXTURE_2D, GLuint(bound));
     glActiveTexture(GLenum(unit));
 }

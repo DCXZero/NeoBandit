@@ -27,6 +27,7 @@ struct Section {
 const std::vector<Section>& sections() {
     static const std::vector<Section> all = {
         {"Buttons", {Action::A, Action::B, Action::X, Action::Y, Action::L, Action::R, Action::L2, Action::R2, Action::L3, Action::R3, Action::Start, Action::Select}},
+        {"Buttons on PlayStation and PSP", {Action::Cross, Action::Circle, Action::Square, Action::Triangle}},
         {"D-pad", {Action::Up, Action::Down, Action::Left, Action::Right}},
         {"Left stick", {Action::LeftStickUp, Action::LeftStickDown, Action::LeftStickLeft, Action::LeftStickRight}},
         {"Right stick", {Action::RightStickUp, Action::RightStickDown, Action::RightStickLeft, Action::RightStickRight}},
@@ -61,7 +62,7 @@ QString keysHelp(const Bindings& keys) {
         text += "<tr><td>" + what + "&nbsp;&nbsp;&nbsp;&nbsp;</td><td><b>" + how + "</b></td></tr>";
     };
     for (const auto& section : sections()) {
-        const bool cross = section.actions.size() == 4;
+        const bool cross = section.actions.front() != Action::Cross && section.actions.size() == 4;
         if (cross) {
             QStringList all;
             for (const auto action : section.actions) all << namesOf(action);
@@ -114,9 +115,15 @@ ControlsPage::ControlsPage(Settings& settings, const std::vector<Controls::Gamep
     removers.resize(size_t(ACTIONS));
     int row = 0;
     for (const auto& section : sections()) {
-        grid->addWidget(new QLabel(QString("<b>%1</b>").arg(section.title)), row++, 0, 1, 4);
+        const bool keyboardOnly = section.actions.front() == Action::Cross;
+        const auto put = [&](QWidget* widget, int column, int columns = 1) {
+            grid->addWidget(widget, row, column, 1, columns);
+            if (keyboardOnly) onlyKeyboard.push_back(widget);
+        };
+        put(new QLabel(QString("<b>%1</b>").arg(section.title)), 0, 4);
+        row++;
         for (const auto action : section.actions) {
-            grid->addWidget(new QLabel(actionName(action)), row, 0);
+            put(new QLabel(actionName(action)), 0);
             for (size_t i = 0; i < Bindings::MOST; i++) {
                 auto* place = new QPushButton;
                 place->setObjectName(QString("%1-%2").arg(actionId(action)).arg(i));
@@ -124,7 +131,7 @@ ControlsPage::ControlsPage(Settings& settings, const std::vector<Controls::Gamep
                 // Enter in the dialog isn't for them.
                 place->setAutoDefault(false);
                 connect(place, &QPushButton::clicked, this, [this, action, i] { wait(action, i); });
-                grid->addWidget(place, row, int(i) + 1);
+                put(place, int(i) + 1);
                 places[size_t(action) * Bindings::MOST + i] = place;
             }
             auto* remove = new QPushButton("\u2715");
@@ -138,7 +145,7 @@ ControlsPage::ControlsPage(Settings& settings, const std::vector<Controls::Gamep
                 bindings.codes[size_t(action)].clear();
                 store();
             });
-            grid->addWidget(remove, row, 3);
+            put(remove, 3);
             removers[size_t(action)] = remove;
             row++;
         }
@@ -194,6 +201,7 @@ void ControlsPage::showDevice() {
     const auto id = device();
     bindings = id.isEmpty() ? settings.keyboard() : settings.gamepad(id);
     playerRow->setVisible(id.isEmpty());
+    for (auto* widget : onlyKeyboard) widget->setVisible(id.isEmpty());
     message->setText(id.isEmpty() ? "Click a button, then press the key for it. On consoles without a stick, the left stick's keys move the d-pad."
                                   : "Click a button, then press the gamepad's button for it, or move its stick. Other gamepads of this kind get the same controls.");
     showCodes();

@@ -62,6 +62,7 @@ qt_add_executable(lemuroid WIN32
         src/gameview.cpp
         src/keys.cpp
         src/library.cpp
+        src/linuxgpu.cpp
         src/mainwindow.cpp
         src/overlay.cpp
         src/platform_sdl.cpp
@@ -98,7 +99,7 @@ add_custom_command(TARGET lemuroid POST_BUILD
 # cmake -DLEMUROID_APP_TESTS=ON, then run lemuroid_app_tests.
 option(LEMUROID_APP_TESTS "Build the controls' tests" OFF)
 if(LEMUROID_APP_TESTS)
-    add_executable(lemuroid_app_tests tests/controls_test.cpp src/bindings.cpp src/controls.cpp)
+    add_executable(lemuroid_app_tests tests/controls_test.cpp tests/linuxgpu_test.cpp src/bindings.cpp src/controls.cpp src/linuxgpu.cpp)
     target_include_directories(lemuroid_app_tests PRIVATE src ${REPO}/native/shared/third_party)
     target_link_libraries(lemuroid_app_tests PRIVATE libretrodroid_core lemuroid_shared SDL3::SDL3-static Qt6::Core)
 endif()

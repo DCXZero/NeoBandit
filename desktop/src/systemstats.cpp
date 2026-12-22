@@ -10,18 +10,21 @@
 #include <pdh.h>
 #include <pdhmsg.h>
 #include <psapi.h>
+#include <winioctl.h>
 
 #include <cwchar>
 #include <map>
 #include <string>
 #include <vector>
 #else
+#include <dlfcn.h>
 #include <unistd.h>
 
 #include <ctime>
 #include <fstream>
 #include <string>
 
+#include "linuxgpu.h"
 #include "stats/sensors.h"
 #endif
 
@@ -125,10 +128,84 @@ private:
     PDH_HCOUNTER counter = nullptr;
 };
 
+/**
+ * The processor's temperature. Its own sensor can only be read by a driver, which this app won't install; but the
+ * computer's firmware often tells it too. As G-Helper does: first from the driver Asus' laptops come with, then from
+ * Windows' thermal zones.
+ */
+class CpuTemperature {
+public:
+    CpuTemperature() {
+        asus = CreateFileW(L"\\\\.\\ATKACPI", GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+        if (fromAsus()) return;
+        if (PdhOpenQueryW(nullptr, 0, &query) != ERROR_SUCCESS) query = nullptr;
+        // In kelvins.
+        if (query != nullptr && PdhAddEnglishCounterW(query, L"\\Thermal Zone Information(*)\\Temperature", 0, &counter) != ERROR_SUCCESS) counter = nullptr;
+    }
+    ~CpuTemperature() {
+        if (asus != INVALID_HANDLE_VALUE) CloseHandle(asus);
+        if (query != nullptr) PdhCloseQuery(query);
+    }
+    CpuTemperature(const CpuTemperature&) = delete;
+    CpuTemperature& operator=(const CpuTemperature&) = delete;
+
+    std::optional<float> read() {
+        if (const auto value = fromAsus()) return value;
+        return fromZones();
+    }
+
+private:
+    static std::optional<float> possible(double celsius) { return celsius > 5 && celsius < 120 ? std::optional(float(celsius)) : std::nullopt; }
+
+    std::optional<float> fromAsus() const {
+        if (asus == INVALID_HANDLE_VALUE) return std::nullopt;
+        // "DSTS": only asks. Then the size of what follows, and what's asked: the processor's temperature.
+        const uint32_t question[4] = {0x53545344, 8, 0x00120094, 0};
+        uint32_t answer[4] = {};
+        DWORD size = 0;
+        if (!DeviceIoControl(asus, 0x0022240C, const_cast<uint32_t*>(question), sizeof question, answer, sizeof answer, &size, nullptr)) return std::nullopt;
+        // With a mark that the laptop has it.
+        return answer[0] < 0x10000 ? std::nullopt : possible(double(answer[0]) - 0x10000);
+    }
+
+    std::optional<float> fromZones() {
+        if (counter == nullptr || PdhCollectQueryData(query) != ERROR_SUCCESS) return std::nullopt;
+        DWORD size = 0, count = 0;
+        if (PdhGetFormattedCounterArrayW(counter, PDH_FMT_DOUBLE, &size, &count, nullptr) != PDH_STATUS(PDH_MORE_DATA)) return std::nullopt;
+        std::vector<uint64_t> bytes(size / 8 + 1);
+        auto* items = reinterpret_cast<PDH_FMT_COUNTERVALUE_ITEM_W*>(bytes.data());
+        if (PdhGetFormattedCounterArrayW(counter, PDH_FMT_DOUBLE, &size, &count, items) != ERROR_SUCCESS) return std::nullopt;
+        std::optional<float> hottest;
+        for (DWORD i = 0; i < count; i++) {
+            if (items[i].FmtValue.CStatus != ERROR_SUCCESS) continue;
+            const std::wstring name = items[i].szName;
+            const auto has = [&](const wchar_t* word) { return name.find(word) != std::wstring::npos; };
+            // The usual names of the processor's; others are the battery's, the case's...
+            if (!has(L"CPU") && !has(L"THRM") && !has(L"THM") && !has(L"TZ0")) continue;
+            const double value = items[i].FmtValue.doubleValue - 273.15;
+            auto& zone = zones.try_emplace(name, Zone {value, false}).first->second;
+            // Some computers only have a number that never changes.
+            zone.alive = zone.alive || value != zone.first;
+            if (const auto celsius = possible(value); zone.alive && celsius && (!hottest || *celsius > *hottest)) hottest = celsius;
+        }
+        return hottest;
+    }
+
+    struct Zone { double first; bool alive; };
+    std::map<std::wstring, Zone> zones;
+    HANDLE asus = INVALID_HANDLE_VALUE;
+    PDH_HQUERY query = nullptr;
+    PDH_HCOUNTER counter = nullptr;
+};
+
 struct Sources {
+    explicit Sources(bool) {}
     Gpu gpu;
-    // Windows gives programs no processor temperature.
-    void read(SystemLoad& load) { gpu.read(load); }
+    CpuTemperature cpu;
+    void read(SystemLoad& load) {
+        load.cpuTemperature = cpu.read();
+        gpu.read(load);
+    }
 };
 
 #else
@@ -152,12 +229,57 @@ void readMemory(SystemLoad& load) {
     if (const auto pages = lemuroid::stats::LinuxSensors().residentPages()) load.appMemory = float(double(*pages) * double(sysconf(_SC_PAGESIZE)) * 100 / total);
 }
 
+/** NVIDIA's own driver tells nothing in /sys: only through the library that comes with it. */
+class Nvidia {
+public:
+    Nvidia() {
+        library = dlopen("libnvidia-ml.so.1", RTLD_LAZY | RTLD_LOCAL);
+        if (library == nullptr) return;
+        const auto start = find<int()>("nvmlInit_v2");
+        const auto first = find<int(unsigned, void**)>("nvmlDeviceGetHandleByIndex_v2");
+        utilization = find<int(void*, unsigned*)>("nvmlDeviceGetUtilizationRates");
+        temperature = find<int(void*, int, unsigned*)>("nvmlDeviceGetTemperature");
+        if (start == nullptr || first == nullptr || start() != 0) return;
+        started = true;
+        if (first(0, &card) != 0) card = nullptr;
+    }
+    ~Nvidia() {
+        const auto end = started ? find<int()>("nvmlShutdown") : nullptr;
+        if (end != nullptr) end();
+        if (library != nullptr) dlclose(library);
+    }
+    Nvidia(const Nvidia&) = delete;
+    Nvidia& operator=(const Nvidia&) = delete;
+
+    void read(SystemLoad& load) const {
+        if (card == nullptr) return;
+        // The chip's work and its memory's.
+        unsigned rates[2] = {}, celsius = 0;
+        if (utilization != nullptr && utilization(card, rates) == 0) load.gpu = float(rates[0]);
+        if (temperature != nullptr && temperature(card, 0, &celsius) == 0) load.gpuTemperature = float(celsius);
+    }
+
+private:
+    template<typename Function> Function* find(const char* name) const { return reinterpret_cast<Function*>(dlsym(library, name)); }
+
+    void* library = nullptr;
+    void* card = nullptr;
+    bool started = false;
+    int (*utilization)(void*, unsigned*) = nullptr;
+    int (*temperature)(void*, int, unsigned*) = nullptr;
+};
+
 struct Sources {
+    explicit Sources(bool isNvidia) { if (isNvidia) nvidia.emplace(); }
     lemuroid::stats::LinuxSensors sensors;
+    LinuxGpu gpu;
+    std::optional<Nvidia> nvidia;
     void read(SystemLoad& load) {
         load.cpuTemperature = sensors.cpuTemperature();
-        load.gpu = sensors.gpuUsage();
-        load.gpuTemperature = sensors.gpuTemperature();
+        if (nvidia) return nvidia->read(load);
+        const auto card = gpu.read();
+        load.gpu = card.usage ? card.usage : sensors.gpuUsage();
+        load.gpuTemperature = card.temperature ? card.temperature : sensors.gpuTemperature();
     }
 };
 
@@ -165,10 +287,10 @@ struct Sources {
 
 } // namespace
 
-void SystemStats::start() {
+void SystemStats::start(const std::string& graphicsVendor) {
     if (thread.joinable()) return;
     ending = false;
-    thread = std::thread([this] { run(); });
+    thread = std::thread([this, nvidia = graphicsVendor.starts_with("NVIDIA")] { run(nvidia); });
 }
 
 void SystemStats::stop() {
@@ -187,8 +309,8 @@ SystemLoad SystemStats::latest() {
     return load;
 }
 
-void SystemStats::run() {
-    Sources sources;
+void SystemStats::run(bool nvidia) {
+    Sources sources(nvidia);
     const auto cores = std::max(1u, std::thread::hardware_concurrency());
     auto usedBefore = processSeconds();
     auto before = steady_clock::now();

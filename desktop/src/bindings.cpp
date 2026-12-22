@@ -22,6 +22,7 @@ constexpr std::array<Name, ACTIONS> NAMES = {{
     {"a", "A"}, {"x", "X"}, {"l", "L"}, {"r", "R"}, {"l2", "L2"}, {"r2", "R2"}, {"l3", "L3"}, {"r3", "R3"},
     {"left_stick_left", "Left"}, {"left_stick_right", "Right"}, {"left_stick_up", "Up"}, {"left_stick_down", "Down"},
     {"right_stick_left", "Left"}, {"right_stick_right", "Right"}, {"right_stick_up", "Up"}, {"right_stick_down", "Down"},
+    {"playstation_cross", "Cross"}, {"playstation_circle", "Circle"}, {"playstation_square", "Square"}, {"playstation_triangle", "Triangle"},
     {"menu", "Game menu"}, {"fast_forward", "Fast-forward (hold)"}, {"fast_forward_toggle", "Fast-forward on/off"}, {"turbo", "Turbo (hold)"}, {"pause", "Pause"}, {"save_state", "Save state"}, {"load_state", "Load state"},
     {"next_slot", "Next state slot"}, {"next_filter", "Next video filter"}, {"show_fps", "Show FPS"}, {"next_disc", "Next disc"},
     {"reset", "Reset the game"}, {"cheats", "Cheats"}, {"full_screen", "Full screen"},
@@ -38,30 +39,35 @@ Bindings make(std::initializer_list<std::pair<Action, std::vector<int>>> list) {
 const char* actionId(Action action) { return NAMES[size_t(action)].id; }
 const char* actionName(Action action) { return NAMES[size_t(action)].name; }
 
+static const auto ALL = [] {
+    std::array<Action, ACTIONS> actions {};
+    for (int i = 0; i < ACTIONS; i++) actions[size_t(i)] = Action(i);
+    return actions;
+}();
+
 const Action* Bindings::find(int code) const {
-    static const auto all = [] {
-        std::array<Action, ACTIONS> actions {};
-        for (int i = 0; i < ACTIONS; i++) actions[size_t(i)] = Action(i);
-        return actions;
-    }();
-    for (const auto& action : all) if (std::ranges::count(of(action), code) > 0) return &action;
+    for (const auto& action : ALL) if (std::ranges::count(of(action), code) > 0) return &action;
     return nullptr;
 }
 
 const Action* Bindings::set(Action action, size_t index, int code) {
-    const auto* before = find(code);
-    if (before != nullptr) std::erase(codes[size_t(*before)], code);
+    const Action* before = nullptr;
+    for (const auto& other : ALL) {
+        if (!canShareKeys(action, other) && std::erase(codes[size_t(other)], code) > 0 && other != action) before = &other;
+    }
     auto& own = codes[size_t(action)];
     if (index < own.size()) own[index] = code;
     else if (own.size() < MOST) own.push_back(code);
     else own.back() = code;
-    return before != nullptr && *before != action ? before : nullptr;
+    return before;
 }
 
 const Bindings& defaultKeys() {
     static const auto keys = make({
-        {Action::B, {SDL_SCANCODE_K, SDL_SCANCODE_Z}}, {Action::A, {SDL_SCANCODE_L, SDL_SCANCODE_X}},
-        {Action::Y, {SDL_SCANCODE_J, SDL_SCANCODE_C}}, {Action::X, {SDL_SCANCODE_I, SDL_SCANCODE_V}},
+        {Action::A, {SDL_SCANCODE_Z, SDL_SCANCODE_L}}, {Action::B, {SDL_SCANCODE_X, SDL_SCANCODE_K}},
+        {Action::Y, {SDL_SCANCODE_C, SDL_SCANCODE_J}}, {Action::X, {SDL_SCANCODE_V, SDL_SCANCODE_I}},
+        {Action::Cross, {SDL_SCANCODE_Z, SDL_SCANCODE_K}}, {Action::Square, {SDL_SCANCODE_X, SDL_SCANCODE_J}},
+        {Action::Circle, {SDL_SCANCODE_C, SDL_SCANCODE_L}}, {Action::Triangle, {SDL_SCANCODE_V, SDL_SCANCODE_I}},
         {Action::L, {SDL_SCANCODE_Q}}, {Action::R, {SDL_SCANCODE_E}}, {Action::L2, {SDL_SCANCODE_1}}, {Action::R2, {SDL_SCANCODE_2}},
         {Action::L3, {SDL_SCANCODE_3}}, {Action::R3, {SDL_SCANCODE_4}},
         {Action::Start, {SDL_SCANCODE_RETURN, SDL_SCANCODE_KP_ENTER}}, {Action::Select, {SDL_SCANCODE_RSHIFT, SDL_SCANCODE_BACKSPACE}},

@@ -104,6 +104,7 @@ void Controls::setGame(const lemuroid::catalog::GameSystem* system, const lemuro
         }
     }
     keyboardGame = system != nullptr && system->id == "DOS";
+    playStation = system != nullptr && (system->id == "PSX" || system->id == "PSP");
 }
 
 void Controls::setConfig(ControlsConfig given) {
@@ -362,7 +363,7 @@ void Controls::send() {
         }
         if (player == config.keyboardPlayer) {
             const auto ofKeys = [&](Action action) { return amount(action); };
-            for (int button = 0; button < RETROPAD_BUTTONS; button++) if (ofKeys(Action(button)) > 0) buttons |= bit(unsigned(button));
+            for (int button = 0; button < RETROPAD_BUTTONS; button++) if (ofKeys(keyedAs(Action(button), playStation)) > 0) buttons |= bit(unsigned(button));
             if (const auto keyed = stick(ofKeys, LEFT_STICK); keyed.x != 0 || keyed.y != 0) left = keyed;
             if (const auto keyed = stick(ofKeys, RIGHT_STICK); keyed.x != 0 || keyed.y != 0) right = keyed;
         }

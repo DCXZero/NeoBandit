@@ -302,19 +302,25 @@ QWidget* SettingsDialog::systemsPage() {
     auto* scroll = new QScrollArea;
     scroll->setWidgetResizable(true);
     scroll->setFrameShape(QFrame::NoFrame);
+    // By row; none for the makers' names.
     std::vector<const catalog::GameSystem*> systems;
-    for (const auto* system : catalog::visibleSystems()) {
-        systems.push_back(system);
-        list->addItem(new QListWidgetItem(QIcon(":/systems/" + systemGroup(*system) + ".png"), systemName(*system)));
+    for (const auto& maker : systemsByMaker()) {
+        auto* title = new QListWidgetItem(maker.name, list);
+        title->setFlags(Qt::NoItemFlags);
+        systems.push_back(nullptr);
+        for (const auto* system : maker.systems) {
+            systems.push_back(system);
+            list->addItem(new QListWidgetItem(QIcon(":/systems/" + systemGroup(*system) + ".png"), systemName(*system)));
+        }
     }
     connect(list, &QListWidget::currentRowChanged, this, [this, scroll, systems](int row) {
         auto* content = new QWidget;
         auto* contentLayout = new QVBoxLayout(content);
-        if (row >= 0) showSystem(*systems[size_t(row)], contentLayout);
+        if (row >= 0 && systems[size_t(row)] != nullptr) showSystem(*systems[size_t(row)], contentLayout);
         contentLayout->addStretch();
         scroll->setWidget(content);
     });
-    list->setCurrentRow(0);
+    list->setCurrentRow(1);
     layout->addWidget(list);
     layout->addWidget(scroll, 1);
     return page;

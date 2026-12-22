@@ -11,7 +11,8 @@ Double-click a game to play it. Ctrl+O, or dropping a file on the window, opens 
 Right-click a game to add it to your favorites. F1 shows the keys, and during a game it opens the menu. The settings are in File > Settings.
 Keys and gamepad buttons can be changed in the settings, under Controls.
 Games start in full screen: F11 or Escape leaves it, and shows the menus. File > Settings > Video and sound turns it off.
-Keyboard: WASD or the arrows to move, K L J I (or Z X C V) for B A Y X, Enter is Start and Backspace is Select.
+Keyboard: WASD or the arrows to move, Z X C V for A B Y X (on PlayStation: Cross,
+Square, Circle, Triangle), or J K L I in their places on the controller, Enter is Start and Backspace is Select.
 Space held is fast-forward, and Tab turns it on and off.
 Gamepads work when plugged in, before or during a game: Xbox and others with XInput, PlayStation and
 Switch (not Switch 2). Their Guide, PS or Home button opens the game's menu.

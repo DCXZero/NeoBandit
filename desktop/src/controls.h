@@ -129,7 +129,7 @@ private:
     std::string listened;
     /** Held; and pressed since the last frame, even if they were let go. */
     std::bitset<SDL_SCANCODE_COUNT> keys, tappedKeys;
-    bool keyboardGame = false;
+    bool keyboardGame = false, playStation = false;
     bool touching = false;
     /** Held in a DOS game, with what each was when pressed: Shift may change it before it's let go. */
     std::vector<std::pair<SDL_Scancode, SDL_Keycode>> gameKeys;

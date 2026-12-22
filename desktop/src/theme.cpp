@@ -109,7 +109,7 @@ const char* const STYLE = R"(
 
     QListWidget#sidebar { background: @window; outline: 0; padding: 8px; }
     QListWidget#sidebar::item { padding: 7px 8px; border-radius: 6px; }
-    QListWidget#sidebar::item:hover:enabled { background: @hover; }
+    QListWidget#sidebar::item:hover:enabled:!selected { background: @hover; }
     QListWidget#sidebar::item:selected { background: @highlight; color: @highlightedText; }
     QSplitter::handle { background: @line; }
     QStatusBar { background: @window; color: @muted; border-top: 1px solid @line; }

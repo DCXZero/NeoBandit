@@ -60,6 +60,8 @@ private:
     QWidget* playerRow;
     QScrollArea* list;
     QLabel* message;
+    /** The PlayStation's own keys: gamepads don't need them. */
+    std::vector<QWidget*> onlyKeyboard;
     /** Two for each action. */
     std::vector<QPushButton*> places;
     std::vector<QPushButton*> removers;
