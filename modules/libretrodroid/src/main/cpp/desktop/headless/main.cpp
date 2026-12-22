@@ -81,6 +81,7 @@ struct Options {
     std::optional<unsigned> expectFps;
     std::optional<unsigned> expectDisks;
     std::optional<std::string> screenshot;
+    bool skipDuplicates = false;
     std::optional<std::string> sramIn;
     std::optional<std::string> sramOut;
     std::optional<std::string> stateOut;
@@ -116,6 +117,7 @@ struct Options {
         "  --cheat CODE           turns on a cheat (libretro format, lines joined with +), repeatable\n"
         "  --expect-sram OFFSET=BYTE  fail unless save memory holds BYTE (hex) at OFFSET after the run\n"
         "  --expect-ram OFFSET=BYTE   the same for system RAM, OFFSET in hex (repeatable)\n"
+        "  --skip-duplicates      a repeated picture isn't drawn again, as in the app\n"
         "  --screenshot FILE.ppm  saves the last picture\n"
         "  --sram-in FILE         loads save memory before the first frame\n"
         "  --sram-out FILE        writes save memory after the last frame\n"
@@ -267,6 +269,7 @@ Options parseOptions(int argc, char** argv) {
         else if (arg == "--sram-in") options.sramIn = value();
         else if (arg == "--sram-out") options.sramOut = value();
         else if (arg == "--state-out") options.stateOut = value();
+        else if (arg == "--skip-duplicates") options.skipDuplicates = true;
         else if (arg == "--expect-picture") options.expectPicture = true;
         else if (arg == "--expect-audio") options.expectAudio = true;
         else if (arg == "--expect-input") options.expectInput = true;
@@ -439,7 +442,7 @@ public:
         engine.create(
             options.glesVersion, options.core, options.systemDir, options.savesDir, options.variables,
             libretrodroid::ShaderManager::Config { options.shader, {} },
-            60.0f, false, false, false, false, std::nullopt, "en"
+            60.0f, false, false, false, options.skipDuplicates, std::nullopt, "en"
         );
         destroyAtExit = true;
 

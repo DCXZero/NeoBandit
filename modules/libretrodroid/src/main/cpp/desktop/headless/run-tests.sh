@@ -38,14 +38,30 @@ for rom in snes:sfc md:md pce:pce ws:ws psx:exe; do
 done
 
 failures=0
-check() {
-    local name="$1"; shift
-    if output=$(LEMUROID_LOG=error "$RUNNER" --system "$WORK/out" --saves "$WORK/out" "$@" 2>&1); then
-        echo "ok    $name"
+# Checks run side by side, one per processor, each with its own folder; finish_checks prints them.
+CHECKS="$WORK/checks"
+rm -rf "$CHECKS" && mkdir -p "$CHECKS"
+checks=0
+run_check() {
+    local dir="$1" name="$2" output; shift 2
+    if output=$(LEMUROID_LOG=error "$RUNNER" --system "$dir" --saves "$dir" "$@" 2>&1); then
+        echo "ok    $name" > "$dir/result"
     else
-        echo "FAIL  $name"; echo "$output" | sed 's/^/      /'
-        failures=$((failures + 1))
+        { echo "FAIL  $name"; echo "$output" | sed 's/^/      /'; } > "$dir/result"
     fi
+}
+check() {
+    checks=$((checks + 1))
+    local dir; dir="$CHECKS/$(printf '%03d' "$checks")"
+    mkdir "$dir"
+    while (( $(jobs -rp | wc -l) >= $(nproc) )); do wait -n; done
+    run_check "$dir" "$@" &
+}
+finish_checks() {
+    wait
+    cat "$CHECKS"/*/result
+    # A check that ended without a result counts as failed too.
+    failures=$((failures + checks - $(cat "$CHECKS"/*/result | grep -c '^ok ')))
 }
 
 if output=$("$BUILD/input-test" 2>&1); then echo "ok    input"; else
@@ -58,6 +74,7 @@ TEST=(--core "$BUILD/lemuroid-test-core.so" --frames 120 --expect-picture --expe
 printf 'game' > "$WORK/roms/test.bin"
 cp "$WORK/roms/test.bin" "$WORK/roms/refuse.bin"
 cp "$WORK/roms/test.bin" "$WORK/roms/hardware.bin"
+cp "$WORK/roms/test.bin" "$WORK/roms/still.bin"
 printf 'a longer state' > "$WORK/roms/test.bin.long"
 check "test core" "${TEST[@]}" --game "$WORK/roms/test.bin"
 check "test core, OpenGL ES 2" "${TEST[@]}" --gles 2
@@ -74,6 +91,21 @@ for start in default cut3 xbr; do
         --new-shader 20:crt --new-shader 30:cut3 --new-shader 40:default --new-shader 50:cut2 --new-shader 100:sharp
     check "hardware core, lost graphics context, $start" "${HARDWARE[@]}" --shader "$start" \
         --new-shader 30:cut2 --new-shader 40:default --new-surface 60
+done
+# A filter changed while the game repeats its picture looks as if it had been on from the start.
+STILL=(--core "$BUILD/lemuroid-test-core.so" --game "$WORK/roms/still.bin" --frames 30 --expect-picture)
+STILL_NAMES=()
+for change in "default cut3 3" "cut3 xbr 3" "cut3 default 3" "xbr crt 3" "sharp default 2" "default crt 2"; do
+    read -r from to gles <<< "$change"
+    for drawing in "--speed 1" "--speed 2" "--skip-duplicates"; do
+        name="still picture, filter $from to $to, OpenGL ES $gles, $drawing"
+        file="$WORK/out/still-${#STILL_NAMES[@]}"
+        rm -f "$file".*
+        STILL_NAMES+=("$name")
+        check "$name" "${STILL[@]}" --gles "$gles" --shader "$to" $drawing --screenshot "$file.start.ppm"
+        check "$name (changed)" "${STILL[@]}" --gles "$gles" --shader "$from" --new-shader "20:$to" \
+            $drawing --screenshot "$file.changed.ppm"
+    done
 done
 for game in refuse missing; do
     output=$("$RUNNER" --core "$BUILD/lemuroid-test-core.so" --game "$WORK/roms/$game.bin" 2>&1) && status=0 || status=$?
@@ -123,6 +155,13 @@ for shader in default crt lcd sharp cut cut2 cut3 scale2x xbr; do
         check "shader $shader, OpenGL ES $gles" --core "$WORK/cores/fceumm_libretro.so" \
             --game "$WORK/roms/test.nes" --frames 60 --shader "$shader" --gles "$gles" --expect-picture
     done
+done
+
+finish_checks
+for i in "${!STILL_NAMES[@]}"; do
+    if ! cmp "$WORK/out/still-$i.start.ppm" "$WORK/out/still-$i.changed.ppm"; then
+        echo "FAIL  ${STILL_NAMES[$i]}: another picture"; failures=$((failures + 1))
+    fi
 done
 
 if (( failures > 0 )); then echo "$failures check(s) failed"; exit 1; fi

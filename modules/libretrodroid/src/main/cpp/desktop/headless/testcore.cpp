@@ -4,7 +4,8 @@
 // game. What it finds goes in its system RAM (see run-tests.sh); a call that must not happen aborts.
 //
 // A game whose file name contains "refuse" isn't loaded. One containing "hardware" is drawn with OpenGL
-// ES 3 into the framebuffer asked for once, at the start, as mupen64plus does. TEST_CORE_NAME changes the
+// ES 3 into the framebuffer asked for once, at the start, as mupen64plus does. One containing "still"
+// draws its picture once and then repeats it (no new data), as many cores do. TEST_CORE_NAME changes the
 // core's name; a state of the wrong size aborts. Compiled against libretro.h only.
 
 #include <sys/mman.h>
@@ -33,6 +34,7 @@ uint8_t* memory = nullptr;
 size_t memorySize = 0;
 uint16_t* picture = nullptr;
 bool hardware = false;
+bool still = false;
 retro_hw_render_callback hw {};
 unsigned hwFramebuffer = 0;
 void (*bindFramebuffer)(unsigned, unsigned) = nullptr;
@@ -150,6 +152,7 @@ bool retro_load_game(const retro_game_info* game) {
     vulkan.context_type = RETRO_HW_CONTEXT_VULKAN;
     ram[2] = !environment(RETRO_ENVIRONMENT_SET_HW_RENDER, &vulkan);
     hardware = game != nullptr && game->path != nullptr && std::strstr(game->path, "hardware");
+    still = game != nullptr && game->path != nullptr && std::strstr(game->path, "still");
     if (hardware) {
         hw.context_type = RETRO_HW_CONTEXT_OPENGLES3;
         hw.context_reset = contextReset;
@@ -187,7 +190,7 @@ void retro_run() {
             picture[y * PITCH_PIXELS + x] = uint16_t(((x + frame) & 31) << 10 | (y & 31) << 5 | 8);
         }
     }
-    if (!hardware) videoRefresh(picture, WIDTH, HEIGHT, PITCH_PIXELS * 2);
+    if (!hardware) videoRefresh(still && frame > 1 ? nullptr : picture, WIDTH, HEIGHT, PITCH_PIXELS * 2);
     const int samples = frame < 60 ? 44100 / 60 : 32000 / 50;
     for (int i = 0; i < samples; i++) {
         const auto value = int16_t(8000 * std::sin(i * 0.06));
