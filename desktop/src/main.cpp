@@ -82,14 +82,6 @@ std::string clean(const QString& path) {
     return QDir::cleanPath(QDir::current().absoluteFilePath(QDir::fromNativeSeparators(path))).toStdString();
 }
 
-const char* const STYLE = R"(
-    QListWidget#sidebar { background: palette(window); font-size: 10pt; outline: 0; padding: 6px; }
-    QListWidget#sidebar::item { padding: 6px 8px; border-radius: 6px; }
-    QListWidget#sidebar::item:selected { background: palette(highlight); color: palette(highlighted-text); }
-    QSplitter::handle { background: palette(mid); }
-    QLineEdit { padding: 5px 8px; }
-)";
-
 } // namespace
 
 int main(int argc, char** argv) {
@@ -109,9 +101,8 @@ int main(int argc, char** argv) {
     QApplication application(argc, argv);
     // Qt takes the system's language for everything on Linux: numbers in filters and cores need their point.
     std::setlocale(LC_NUMERIC, "C");
-    // The same on every Windows and Linux, light or dark as the system is.
+    // The same on every Windows and Linux. Its colours: applyTheme().
     QApplication::setStyle(QStyleFactory::create("Fusion"));
-    application.setStyleSheet(STYLE);
     QApplication::setWindowIcon(QIcon(":/app.png"));
 
     app::Options options;

@@ -1,0 +1,55 @@
+# The app
+Lemuroid	Filippo Scognamiglio (Swordfish90)	What this app is based on	GPL-3.0	https://github.com/Swordfish90/Lemuroid
+LibretroDroid	Filippo Scognamiglio (Swordfish90)	Runs the cores; HD mode, CRT and LCD filters	GPL-3.0	https://github.com/Swordfish90/LibretroDroid
+libretro	The libretro team	The way cores and app talk	MIT	https://www.libretro.com/
+RetroArch	The RetroArch team	Formats of saves, states and remaps, and the reference for much more	GPL-3.0	https://github.com/libretro/RetroArch
+# Emulators
+a5200	Petr Stehlik, Alekmaul, wavemotion-dave	Atari 5200	GPL-2.0	https://github.com/libretro/a5200
+Azahar	Azahar Emulator, from Citra and Lime3DS	Nintendo 3DS	GPL-2.0	https://github.com/azahar-emu/azahar
+Beetle Cygne	Dox, Mednafen Team	WonderSwan	GPL-2.0	https://github.com/libretro/beetle-wswan-libretro
+Beetle NeoPop	neopop_uk, Mednafen Team	Neo Geo Pocket	GPL-2.0	https://github.com/libretro/beetle-ngp-libretro
+Beetle PCE Fast	Mednafen Team	PC Engine	GPL-2.0	https://github.com/libretro/beetle-pce-fast-libretro
+Beetle VB	Mednafen Team	Virtual Boy	GPL-2.0	https://github.com/libretro/beetle-vb-libretro
+DOSBox Pure	DOSBox Team, Bernhard Schelling	DOS	GPL-2.0	https://github.com/schellingb/dosbox-pure
+FCEUmm	FCEU Team, CaH4e3	NES	GPL-2.0	https://github.com/libretro/libretro-fceumm
+FinalBurn Neo	Team FBNeo	Arcade	Non-commercial	https://github.com/libretro/FBNeo
+Flycast	flyinghead	Dreamcast	GPL-2.0	https://github.com/flyinghead/flycast
+FreeIntv	David Richardson	Intellivision	GPL-3.0	https://github.com/libretro/FreeIntv
+Gambatte	Sinamas	Game Boy, Game Boy Color	GPL-2.0	https://github.com/libretro/gambatte-libretro
+Gearcoleco	Ignacio Sanchez (drhelius)	ColecoVision	GPL-3.0	https://github.com/drhelius/Gearcoleco
+Genesis Plus GX	Charles MacDonald, Eke-Eke	Genesis, Sega CD, Master System, Game Gear, SG-1000	Non-commercial	https://github.com/libretro/Genesis-Plus-GX
+Handy	K. Wilkins	Atari Lynx	zlib	https://github.com/libretro/libretro-handy
+MAME 2003-Plus	MAMEdev, MAME 2003-Plus Team	Arcade	MAME (non-commercial)	https://github.com/libretro/mame2003-plus-libretro
+melonDS DS	Jesse Talavera, The melonDS Team	Nintendo DS	GPL-3.0	https://github.com/JesseTG/melonds-ds
+mGBA	endrift	Game Boy Advance	MPL-2.0	https://github.com/libretro/mgba
+Mupen64Plus-Next	m4xw, Mupen64Plus Team, gonetz and GLideN64's contributors	Nintendo 64	GPL-2.0	https://github.com/libretro/mupen64plus-libretro-nx
+NeoCD	Fabrice Martinez	Neo Geo CD	LGPL-3.0	https://github.com/libretro/neocd_libretro
+PCSX-ReARMed	PCSX Team, notaz, Exophase	PlayStation	GPL-2.0	https://github.com/libretro/pcsx_rearmed
+PicoDrive	notaz, fdave, irixxxx	Sega 32X	Non-commercial	https://github.com/libretro/picodrive
+PokeMini	JustBurn	Pokémon Mini	GPL-3.0	https://github.com/libretro/PokeMini
+PPSSPP	Henrik Rydgård	PSP	GPL-2.0	https://github.com/hrydgard/ppsspp
+ProSystem	Greg Stanton, Brian Berlin, Leonis, Greg DeMent	Atari 7800	GPL-2.0	https://github.com/libretro/prosystem-libretro
+Snes9x	Snes9x Team	SNES	Non-commercial	https://github.com/libretro/snes9x
+Stella	Stephen Anthony, Bradford Mott, Eckhard Stolberg, Brian Watson	Atari 2600	GPL-2.0	https://github.com/stella-emu/stella
+vecx	Valavan Manohararajah, John Hawthorn, Nikita Zimin	Vectrex	GPL-3.0	https://github.com/libretro/libretro-vecx
+# Libraries
+Qt	The Qt Company and contributors	Windows, menus, network	LGPL-3.0	https://www.qt.io/
+SDL	Sam Lantinga and contributors	Sound and gamepads	zlib	https://www.libsdl.org/
+SQLite	D. Richard Hipp and contributors	The library's database	Public domain	https://www.sqlite.org/
+zlib	Jean-loup Gailly, Mark Adler	Compressed states and ZIP files	zlib	https://zlib.net/
+FreeType	David Turner, Robert Wilhelm, Werner Lemberg	Text, in Qt	FreeType License	https://freetype.org/
+HarfBuzz	Behdad Esfahbod and contributors	Text, in Qt	MIT	https://github.com/harfbuzz/harfbuzz
+libpng	The PNG Reference Library Authors	Pictures, in Qt	libpng	http://www.libpng.org/pub/png/libpng.html
+libjpeg-turbo	The libjpeg-turbo Project, Independent JPEG Group	Pictures, in Qt	IJG, BSD	https://libjpeg-turbo.org/
+PCRE2	Philip Hazel and contributors	Text searches, in Qt	BSD	https://github.com/PCRE2Project/pcre2
+OpenGL headers	The Khronos Group	Graphics	MIT	https://registry.khronos.org/OpenGL/
+# Data and pictures
+libretro-database	libretro and contributors	Names of games, cheats	CC BY-SA 4.0	https://github.com/libretro/libretro-database
+libretro-thumbnails	libretro and contributors	Covers and screenshots	Of their owners	https://github.com/libretro-thumbnails
+FBNeo-cheats	finalburnneo and contributors	Arcade cheats	See its page	https://github.com/finalburnneo/FBNeo-cheats
+Retrosystem	libretro, from BAXY Square's themes	Icons of the systems (changed: size, one logo removed)	CC BY 4.0, MIT	https://github.com/libretro/retroarch-assets
+Material Symbols	Google	Icons of the buttons	Apache-2.0	https://github.com/google/material-design-icons
+# Ideas for this app's design
+DuckStation	Connor McLaughlin (stenzek)	Colours, About window	Nothing copied	https://github.com/stenzek/duckstation
+PCSX2	PCSX2 Dev Team	Toolbar	GPL-3.0	https://github.com/PCSX2/pcsx2
+Eden	Eden Emulator Project	This window	GPL-3.0	https://git.eden-emu.dev/eden-emu/eden

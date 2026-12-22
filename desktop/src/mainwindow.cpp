@@ -32,12 +32,16 @@
 #include <QStackedWidget>
 #include <QStatusBar>
 #include <QTextBrowser>
+#include <QStyleHints>
 #include <QTimer>
+#include <QToolBar>
+#include <QToolButton>
 #include <QVBoxLayout>
 
 #include <algorithm>
 #include <cstdlib>
 
+#include "aboutdialog.h"
 #include "cheatsdialog.h"
 #include "controlspage.h"
 #include "keys.h"
@@ -46,6 +50,7 @@
 #include "savesimport.h"
 #include "settingsdialog.h"
 #include "texts.h"
+#include "theme.h"
 #include "util/files.h"
 
 namespace catalog = lemuroid::catalog;
@@ -82,16 +87,27 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
           covers(QString::fromStdString(files::join(data.root(), "covers")), programFolder + "/data/covers.txt") {
     setWindowTitle(NAME);
     setAcceptDrops(true);
+    // Right-clicking the toolbar would hide it: View does.
+    setContextMenuPolicy(Qt::NoContextMenu);
+    applyTheme(settings.theme());
+    connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, [this] { applyTheme(settings.theme()); }, Qt::QueuedConnection);
     if (!options.library.empty()) settings.setGameFolders({QDir::fromNativeSeparators(QString::fromStdString(options.library))});
 
     view = new GameView;
     gamePage = QWidget::createWindowContainer(view);
     gamePage->setFocusPolicy(Qt::StrongFocus);
     pages = new QStackedWidget;
+    gridAction = new QAction(icon("covers"), "&Grid of covers", this);
+    listAction = new QAction(icon("list"), "&List", this);
+    detailsAction = new QAction("&Details next to the list", this);
+    detailsAction->setCheckable(true);
+    detailsAction->setChecked(settings.details());
+    connect(detailsAction, &QAction::toggled, this, [this](bool on) { settings.setDetails(on); updateView(); });
     pages->addWidget(createLibraryPage());
     pages->addWidget(gamePage);
     setCentralWidget(pages);
     createMenus();
+    createToolbar();
     statusBar()->setSizeGripEnabled(false);
     coversPanel = new QWidget;
     auto* coversLayout = new QHBoxLayout(coversPanel);
@@ -176,6 +192,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     });
     connect(&covers, &Covers::progress, this, &MainWindow::showCoversProgress);
     connect(&covers, &Covers::ready, grid->viewport(), qOverload<>(&QWidget::update));
+    connect(&covers, &Covers::ready, this, &MainWindow::updateDetails);
     covers.setDownloads(settings.downloadCovers());
     covers.setArtwork(settings.artwork());
     connect(&updates, &Updates::checked, this, [this](const QString& version, const QString& page) {
@@ -197,8 +214,9 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
 
     if (!restoreGeometry(settings.windowGeometry())) resize(1100, 740);
     if (isFullScreen()) showNormal();
-    if (!splitter->restoreState(settings.splitter())) splitter->setSizes({220, 880});
+    if (!splitter->restoreState(settings.splitter())) splitter->setSizes({220, 590, 290});
     updateLibrary();
+    sidebar->setCurrentRow(settings.startScreen());
     updateActions();
     if (!settings.gameFolders().isEmpty()) rescan();
     if (!options.frames && options.game.empty() && settings.openLastGame()) QTimer::singleShot(0, this, &MainWindow::openLastGame);
@@ -313,9 +331,25 @@ void MainWindow::createMenus() {
     halfRateAction = viewMenu->addAction("&30 FPS mode", this, [this](bool on) { settings.setHalfFrameRate(on); updatePlay(); });
     halfRateAction->setCheckable(true);
     viewMenu->addSeparator();
-    viewMenu->addAction("&Bigger covers", QKeySequence("Ctrl++"), this, [this] { setCoverSize(settings.coverSize() + 20); });
-    viewMenu->addAction("S&maller covers", QKeySequence("Ctrl+-"), this, [this] { setCoverSize(settings.coverSize() - 20); });
+    auto* views = new QActionGroup(this);
+    for (auto* action : {gridAction, listAction}) {
+        action->setCheckable(true);
+        // Its place there tells which one is on.
+        action->setIconVisibleInMenu(false);
+        views->addAction(action);
+        viewMenu->addAction(action);
+        connect(action, &QAction::triggered, this, [this, action] { setListView(action == listAction); });
+    }
+    viewMenu->addAction(detailsAction);
+    viewMenu->addAction("&Bigger covers", QKeySequence("Ctrl++"), this, [this] { changeCoverSize(20); });
+    viewMenu->addAction("S&maller covers", QKeySequence("Ctrl+-"), this, [this] { changeCoverSize(-20); });
     viewMenu->addSeparator();
+    auto* showToolbar = viewMenu->addAction("&Toolbar", this, [this](bool on) {
+        settings.setToolbar(on);
+        toolbar->setVisible(on && !fullscreen);
+    });
+    showToolbar->setCheckable(true);
+    showToolbar->setChecked(settings.toolbar());
     fullscreenAction = keyed(viewMenu->addAction("F&ull screen", this, [this] { setFullscreen(!fullscreen); }), Action::FullScreen);
     fullscreenAction->setCheckable(true);
 
@@ -327,8 +361,46 @@ void MainWindow::createMenus() {
     for (auto* menu : {file, gameMenu, viewMenu}) for (auto* action : menu->actions()) if (!action->shortcut().isEmpty()) addAction(action);
 }
 
+/** What's used most, for the library or for the game that is running; the same for both at the other end. */
+void MainWindow::createToolbar() {
+    toolbar = addToolBar("Toolbar");
+    toolbar->setMovable(false);
+    toolbar->setIconSize({24, 24});
+    toolbar->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
+    const auto button = [this](const char* picture, const QString& name, const QString& tip, auto does) {
+        auto* action = toolbar->addAction(icon(picture), name, this, does);
+        action->setToolTip(tip);
+        return action;
+    };
+    continueButton = button("play", "Continue", {}, [this] { openLastGame(); });
+    libraryButtons << continueButton
+                   << button("open", "Open game", "Play a game from anywhere", [this] { chooseGame(); })
+                   << button("refresh", "Refresh", "Look for new games in your folders", [this] { rescan(); });
+    pauseButton = button("pause", "Pause", "Pause", [this] { setPaused(!paused); });
+    gameButtons << pauseButton;
+    for (auto* menu : {saveMenu, loadMenu}) {
+        auto* action = menu == saveMenu ? button("save", "Save state", "Save state", [] {}) : button("load", "Load state", "Load state", [] {});
+        auto* shown = qobject_cast<QToolButton*>(toolbar->widgetForAction(action));
+        shown->setMenu(menu);
+        shown->setPopupMode(QToolButton::InstantPopup);
+        gameButtons << action;
+    }
+    gameButtons << button("cheats", "Cheats", "Cheats", [this] { showCheats(); })
+                << button("reset", "Reset", "Start the game again", [this] { player->reset(); })
+                << button("close", "Close game", "Close the game", [this] { player->closeGame(); });
+    auto* space = new QWidget;
+    space->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+    toolbar->addWidget(space);
+    button("controls", "Controls", "Keys and gamepad buttons", [this] { showSettings(true); });
+    button("settings", "Settings", "Settings", [this] { showSettings(); });
+    button("fullscreen", "Full screen", "Full screen", [this] { setFullscreen(!fullscreen); });
+    toolbar->setVisible(settings.toolbar());
+}
+
 QWidget* MainWindow::createLibraryPage() {
     sidebar = new QListWidget;
+    sidebar->setItemDelegate(new SidebarDelegate(sidebar));
+    sidebar->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     sidebar->setObjectName("sidebar");
     sidebar->setIconSize({24, 24});
     sidebar->setFrameShape(QFrame::NoFrame);
@@ -342,39 +414,44 @@ QWidget* MainWindow::createLibraryPage() {
     search = new QLineEdit;
     search->setPlaceholderText("Search");
     search->setClearButtonEnabled(true);
-    search->setMaximumWidth(360);
-    auto* size = new QSlider(Qt::Horizontal);
-    size->setObjectName("coverSize");
-    size->setRange(100, 280);
-    size->setValue(settings.coverSize());
-    size->setFixedWidth(130);
-    size->setToolTip("Size of the covers");
-    connect(size, &QSlider::valueChanged, this, &MainWindow::setCoverSize);
+    search->addAction(icon("search"), QLineEdit::LeadingPosition);
+    search->setMinimumWidth(110);
+    search->setMaximumWidth(260);
+    sizeSlider = new QSlider(Qt::Horizontal);
+    sizeSlider->setFixedWidth(120);
+    sizeSlider->setToolTip("Size of the covers");
+    connect(sizeSlider, &QSlider::valueChanged, this, &MainWindow::setCoverSize);
+    heading = new QLabel;
+    heading->setMinimumWidth(60);
+    heading->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
     auto* bar = new QHBoxLayout;
-    bar->setContentsMargins(12, 10, 12, 4);
-    bar->addWidget(search, 1);
-    bar->addStretch();
-    bar->addWidget(size);
+    bar->setContentsMargins(18, 10, 14, 8);
+    bar->setSpacing(6);
+    bar->addWidget(heading, 3);
+    for (auto* action : {gridAction, listAction}) {
+        auto* button = new QToolButton;
+        button->setDefaultAction(action);
+        button->setIconSize({20, 20});
+        bar->addWidget(button);
+    }
+    bar->addSpacing(6);
+    bar->addWidget(sizeSlider);
+    bar->addSpacing(12);
+    bar->addWidget(search, 2);
 
     model = new GameModel(library, this);
     filter = new GameFilter(this);
     filter->setSourceModel(model);
     delegate = new GameDelegate(covers, this);
-    delegate->setCoverSize(settings.coverSize());
-    grid = new QListView;
-    grid->setViewMode(QListView::IconMode);
-    grid->setResizeMode(QListView::Adjust);
-    grid->setMovement(QListView::Static);
+    grid = new GameGrid(delegate);
     grid->setUniformItemSizes(true);
     grid->setLayoutMode(QListView::Batched);
     grid->setBatchSize(500);
-    grid->setSpacing(4);
     grid->setFrameShape(QFrame::NoFrame);
     grid->setMouseTracking(true);
     grid->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
     grid->setContextMenuPolicy(Qt::CustomContextMenu);
     grid->setModel(filter);
-    grid->setItemDelegate(delegate);
     connect(grid, &QListView::activated, this, [this](const QModelIndex& index) {
         const auto& game = model->game(filter->mapToSource(index).row());
         openGame(game.path, game.system);
@@ -409,6 +486,8 @@ QWidget* MainWindow::createLibraryPage() {
     gridOrEmpty->addWidget(emptyPage);
 
     auto* right = new QWidget;
+    right->setBackgroundRole(QPalette::Base);
+    right->setAutoFillBackground(true);
     auto* rightLayout = new QVBoxLayout(right);
     rightLayout->setContentsMargins(0, 0, 0, 0);
     rightLayout->setSpacing(0);
@@ -418,9 +497,16 @@ QWidget* MainWindow::createLibraryPage() {
     splitter->setHandleWidth(1);
     splitter->addWidget(sidebar);
     splitter->addWidget(right);
+    details = new DetailsPanel(covers);
+    connect(details, &DetailsPanel::play, this, [this](const QString& path) {
+        if (const auto* game = library.find(path)) openGame(path, game->system);
+    });
+    connect(details, &DetailsPanel::favorite, &library, &Library::setFavorite);
+    connect(grid->selectionModel(), &QItemSelectionModel::currentChanged, this, &MainWindow::updateDetails);
+    splitter->addWidget(details);
     splitter->setStretchFactor(1, 1);
-    splitter->setCollapsible(0, false);
-    splitter->setCollapsible(1, false);
+    for (int i = 0; i < splitter->count(); i++) splitter->setCollapsible(i, false);
+    updateView();
     return splitter;
 }
 
@@ -442,6 +528,7 @@ void MainWindow::updateLibrary() {
     // Laid out after this returns.
     QTimer::singleShot(0, grid, [this, scrolled] { grid->verticalScrollBar()->setValue(scrolled); });
     updateEmptyText();
+    updateActions();
 }
 
 void MainWindow::updateSidebar() {
@@ -461,10 +548,12 @@ void MainWindow::updateSidebar() {
     const QSignalBlocker quiet(sidebar);
     sidebar->clear();
     auto add = [&](const QString& name, GameFilter::Kind itemKind, const QString& itemGroup, int count) {
-        auto* item = new QListWidgetItem(QString("%1  (%2)").arg(name).arg(count), sidebar);
+        auto* item = new QListWidgetItem(name, sidebar);
+        item->setData(SidebarDelegate::CountRole, QString::number(count));
         item->setData(KIND_ROLE, int(itemKind));
         item->setData(GROUP_ROLE, itemGroup);
         if (!itemGroup.isEmpty()) item->setIcon(QIcon(":/systems/" + itemGroup + ".png"));
+        else item->setIcon(icon(itemKind == GameFilter::Kind::All ? "games" : itemKind == GameFilter::Kind::Favorites ? "favorite" : "recent"));
         if (itemKind == kind && itemGroup == group) sidebar->setCurrentItem(item);
     };
     add("All games", GameFilter::Kind::All, {}, int(library.games().size()));
@@ -474,6 +563,11 @@ void MainWindow::updateSidebar() {
     for (const auto* system : catalog::visibleSystems()) {
         const auto itemGroup = systemGroup(*system);
         if (counts.value(itemGroup) == 0 || shown.contains(itemGroup)) continue;
+        if (shown.isEmpty()) {
+            // Only a title.
+            auto* title = new QListWidgetItem("Systems", sidebar);
+            title->setFlags(Qt::NoItemFlags);
+        }
         shown << itemGroup;
         add(groupName(itemGroup), GameFilter::Kind::Group, itemGroup, counts.value(itemGroup));
     }
@@ -493,7 +587,13 @@ void MainWindow::updateEmptyText() {
     else if (!search->text().isEmpty()) empty->setText("Nothing matches \"" + search->text().toHtmlEscaped() + "\".");
     else empty->setText("Nothing here yet.");
     emptyPage->findChild<QPushButton*>("addFolder")->setVisible(noGames && !library.scanning());
-    gridOrEmpty->setCurrentIndex(filter->rowCount() == 0 ? 1 : 0);
+    const int shown = filter->rowCount();
+    gridOrEmpty->setCurrentIndex(shown == 0 ? 1 : 0);
+    updateDetails();
+    if (const auto* item = sidebar->currentItem()) {
+        heading->setText(QString("<span style='font-size:13pt; font-weight:600'>%1</span>&nbsp;&nbsp;<span style='color:%2'>%3</span>")
+                .arg(item->text().toHtmlEscaped(), palette().color(QPalette::PlaceholderText).name(), shown == 1 ? QString("1 game") : QString("%1 games").arg(shown)));
+    }
 }
 
 void MainWindow::updateActions() {
@@ -503,6 +603,14 @@ void MainWindow::updateActions() {
     // DOS games get F1 too.
     keysAction->setShortcut(keyboardGame ? QKeySequence() : QKeySequence(Qt::Key_F1));
     fullscreenAction->setChecked(fullscreen);
+    for (auto* button : libraryButtons) button->setVisible(!playing);
+    for (auto* button : gameButtons) button->setVisible(playing);
+    pauseButton->setIcon(icon(paused ? "play" : "pause"));
+    pauseButton->setIconText(paused ? "Resume" : "Pause");
+    pauseButton->setToolTip(paused ? "Resume" : "Pause");
+    const auto* last = library.lastPlayed();
+    continueButton->setEnabled(last != nullptr);
+    continueButton->setToolTip(last != nullptr ? "Play " + last->title : "Play the last game again");
 }
 
 void MainWindow::rescan() {
@@ -595,8 +703,10 @@ void MainWindow::chooseGame() {
     if (!path.isEmpty()) openGame(path);
 }
 
-void MainWindow::showSettings() {
+void MainWindow::showSettings(bool atControls) {
     SettingsDialog dialog(settings, data, gamepads, this);
+    if (atControls) dialog.showControls();
+    connect(&dialog, &SettingsDialog::themeChanged, this, [this] { applyTheme(settings.theme()); updateEmptyText(); });
     auto& controls = dialog.controls();
     connect(&controls, &ControlsPage::changed, this, &MainWindow::updateControls);
     connect(&controls, &ControlsPage::listen, this, [this](const QString& gamepad) { player->listenTo(gamepad.toStdString()); });
@@ -616,7 +726,9 @@ void MainWindow::showSettings() {
         updateControls();
         updatePlay();
         updateCovers();
-        setCoverSize(settings.coverSize());
+        applyTheme(settings.theme());
+        updateView();
+        updateEmptyText();
     });
     connect(&dialog, &SettingsDialog::coreOptionChanged, this, [this](const QString& core, const QString& key, const QString& value) {
         player->setOption(core.toStdString(), {key.toStdString(), value.toStdString()});
@@ -706,21 +818,46 @@ void MainWindow::showGameMenu(const QPoint& place) {
 }
 
 void MainWindow::showAbout() {
-    QMessageBox::about(this, "About Lemuroid-S",
-        "<h3>Lemuroid-S " + QString(APP_VERSION) + " (test version)</h3>"
-        "<p>Free software (GNU GPL version 3): <a href=\"https://github.com/DCaedus/Lemuroid-S\">github.com/DCaedus/Lemuroid-S</a></p>"
-        "<p>Based on Lemuroid by Filippo Scognamiglio. The emulators are libretro's cores. Built with Qt, SDL and SQLite.</p>");
+    AboutDialog(this).exec();
 }
 
 void MainWindow::setCoverSize(int size) {
-    size = std::clamp(size, 100, 280);
-    settings.setCoverSize(size);
-    delegate->setCoverSize(size);
-    const QSignalBlocker quiet(findChild<QSlider*>("coverSize"));
-    findChild<QSlider*>("coverSize")->setValue(size);
-    // Asks for the sizes again.
-    grid->doItemsLayout();
-    grid->setSpacing(grid->spacing());
+    if (settings.listView()) settings.setListCoverSize(size);
+    else settings.setCoverSize(size);
+    updateView();
+}
+
+void MainWindow::changeCoverSize(int by) { sizeSlider->setValue(sizeSlider->value() + by); }
+
+void MainWindow::setListView(bool on) {
+    settings.setListView(on);
+    updateView();
+    if (grid->currentIndex().isValid()) grid->scrollTo(grid->currentIndex());
+}
+
+/** The grid or the list, with the covers of its size. */
+void MainWindow::updateView() {
+    const bool list = settings.listView();
+    (list ? listAction : gridAction)->setChecked(true);
+    const int size = list ? settings.listCoverSize() : settings.coverSize();
+    {
+        const QSignalBlocker quiet(sizeSlider);
+        if (list) sizeSlider->setRange(50, 230);
+        else sizeSlider->setRange(100, 280);
+        sizeSlider->setValue(size);
+    }
+    grid->setView(list, size);
+    detailsAction->setEnabled(list);
+    details->setVisible(list && settings.details());
+    updateDetails();
+}
+
+void MainWindow::updateDetails() {
+    if (!settings.listView() || !settings.details()) return;
+    // There's always one to show.
+    auto index = grid->currentIndex();
+    if (!index.isValid()) index = filter->index(0, 0);
+    details->show(index.isValid() ? &model->game(filter->mapToSource(index).row()) : nullptr);
 }
 
 // Games
@@ -953,6 +1090,7 @@ void MainWindow::changeEvent(QEvent* event) {
         if (fullscreen != isFullScreen() && !isMinimized()) {
             fullscreen = isFullScreen();
             menuBar()->setVisible(!fullscreen);
+            toolbar->setVisible(!fullscreen && settings.toolbar());
             statusBar()->setVisible(!fullscreen && !playing);
             updateCursor();
         }
@@ -1030,10 +1168,12 @@ void MainWindow::setFullscreen(bool full) {
         if (!options.frames) settings.setWindowGeometry(saveGeometry());
         wasMaximized = isMaximized();
         menuBar()->hide();
+        toolbar->hide();
         statusBar()->hide();
         showFullScreen();
     } else {
         menuBar()->show();
+        toolbar->setVisible(settings.toolbar());
         statusBar()->setVisible(!playing);
         // Qt thinks that it already left, and would do nothing: this reminds it.
         if (!known) showFullScreen();

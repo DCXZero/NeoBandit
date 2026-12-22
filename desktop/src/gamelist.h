@@ -14,6 +14,8 @@ namespace app {
 
 /** Played not long ago: it goes in "Recent". */
 bool isRecent(const Game& game);
+/** When it was played last, and how much. Empty: never. */
+QStringList playedTexts(const Game& game);
 
 /** The library's games, for the grid. */
 class GameModel : public QAbstractListModel {
@@ -55,19 +57,55 @@ private:
     QStringList words;
 };
 
-/** A game's cover with its name under it. */
+/** A game's cover with its name under it, or a row with its cover and what's known of it. */
 class GameDelegate : public QStyledItemDelegate {
     Q_OBJECT
 
 public:
     GameDelegate(Covers& covers, QObject* parent) : QStyledItemDelegate(parent), covers(covers) {}
-    void setCoverSize(int size) { coverSize = size; }
+    void setView(bool asList, int size) { list = asList; coverSize = size; }
+    /** Shares this width between the grid's columns. True: their size changed. */
+    bool fit(int width, int spacing);
     void paint(QPainter* painter, const QStyleOptionViewItem& option, const QModelIndex& index) const override;
     QSize sizeHint(const QStyleOptionViewItem& option, const QModelIndex& index) const override;
 
 private:
+    void paintCover(QPainter& painter, const QStyleOptionViewItem& option, const QRect& area, const Game& game) const;
+    void paintRow(QPainter& painter, const QStyleOptionViewItem& option, const QRect& text, const Game& game) const;
+
     Covers& covers;
     int coverSize = 160;
+    /** More room for each column. */
+    int extra = 0;
+    bool list = false;
+};
+
+/** The games, as a GameDelegate shows them. */
+class GameGrid : public QListView {
+    Q_OBJECT
+
+public:
+    explicit GameGrid(GameDelegate* delegate) : delegate(delegate) { setItemDelegate(delegate); }
+    void setView(bool list, int coverSize);
+
+protected:
+    void resizeEvent(QResizeEvent* event) override;
+
+private:
+    bool fit();
+
+    GameDelegate* delegate;
+};
+
+/** The sidebar's entries, with their number of games at the end. */
+class SidebarDelegate : public QStyledItemDelegate {
+    Q_OBJECT
+
+public:
+    enum Role { CountRole = Qt::UserRole + 10 };
+
+    using QStyledItemDelegate::QStyledItemDelegate;
+    void paint(QPainter* painter, const QStyleOptionViewItem& option, const QModelIndex& index) const override;
 };
 
 } // namespace app

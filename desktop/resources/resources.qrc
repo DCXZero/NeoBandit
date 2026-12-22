@@ -1,6 +1,30 @@
 <RCC>
     <qresource prefix="/">
         <file>app.png</file>
+        <file>icons/arrow.png</file>
+        <file>icons/cheats.png</file>
+        <file>icons/check-dark.png</file>
+        <file>icons/check-light.png</file>
+        <file>icons/close.png</file>
+        <file>icons/controls.png</file>
+        <file>icons/copy.png</file>
+        <file>icons/covers.png</file>
+        <file>icons/credits.png</file>
+        <file>icons/favorite.png</file>
+        <file>icons/fullscreen.png</file>
+        <file>icons/games.png</file>
+        <file>icons/license.png</file>
+        <file>icons/list.png</file>
+        <file>icons/load.png</file>
+        <file>icons/open.png</file>
+        <file>icons/pause.png</file>
+        <file>icons/play.png</file>
+        <file>icons/recent.png</file>
+        <file>icons/refresh.png</file>
+        <file>icons/reset.png</file>
+        <file>icons/save.png</file>
+        <file>icons/search.png</file>
+        <file>icons/settings.png</file>
         <file>systems/3ds.png</file>
         <file>systems/arcade.png</file>
         <file>systems/atari2600.png</file>
@@ -39,6 +63,8 @@
         <file alias="app.xml">../../modules/lemuroid-app/src/main/res/values/strings.xml</file>
     </qresource>
     <qresource prefix="/data">
+        <file>credits.tsv</file>
+        <file alias="COPYING">../../COPYING</file>
         <file alias="core_options_snapshot.json">../../modules/lemuroid-app/src/main/assets/core_options_snapshot.json</file>
         <file alias="cheats-index.txt">../../modules/lemuroid-app/src/main/assets/cheats-index.txt</file>
         <file alias="fbneo-romsets.tsv">../../modules/lemuroid-app/src/main/assets/fbneo-romsets.tsv</file>

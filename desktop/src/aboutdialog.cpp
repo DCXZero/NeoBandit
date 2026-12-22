@@ -1,0 +1,177 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Lemuroid-S.
+#include "aboutdialog.h"
+
+#include <QApplication>
+#include <QClipboard>
+#include <QDesktopServices>
+#include <QDialogButtonBox>
+#include <QFile>
+#include <QFontDatabase>
+#include <QHBoxLayout>
+#include <QHeaderView>
+#include <QLabel>
+#include <QPlainTextEdit>
+#include <QPushButton>
+#include <QSysInfo>
+#include <QToolButton>
+#include <QTreeWidget>
+#include <QUrl>
+#include <QVBoxLayout>
+
+#include "theme.h"
+#include "updates.h"
+
+namespace app {
+
+namespace {
+
+constexpr const char* PAGE = "https://github.com/DCaedus/Lemuroid-S";
+constexpr int URL_ROLE = Qt::UserRole;
+
+QString resource(const QString& name) {
+    QFile file(name);
+    return file.open(QIODevice::ReadOnly) ? QString::fromUtf8(file.readAll()) : QString();
+}
+
+QLabel* paragraph(const QString& text) {
+    auto* label = new QLabel(text);
+    label->setWordWrap(true);
+    label->setOpenExternalLinks(true);
+    return label;
+}
+
+/** A window with something to read. */
+void showWindow(QWidget* parent, const QString& title, QWidget* content, QSize size, const QString& above = {}) {
+    QDialog dialog(parent);
+    dialog.setWindowTitle(title);
+    auto* layout = new QVBoxLayout(&dialog);
+    if (!above.isEmpty()) layout->addWidget(paragraph(above));
+    layout->addWidget(content, 1);
+    auto* buttons = new QDialogButtonBox(QDialogButtonBox::Close);
+    QObject::connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::close);
+    layout->addWidget(buttons);
+    dialog.resize(size);
+    dialog.exec();
+}
+
+} // namespace
+
+AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
+    setWindowTitle("About Lemuroid-S");
+    auto* picture = new QLabel;
+    const QPixmap raccoon(":/app.png");
+    const auto ratio = devicePixelRatioF();
+    auto scaled = raccoon.scaled(QSize(210, 210) * ratio, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+    scaled.setDevicePixelRatio(ratio);
+    picture->setPixmap(scaled);
+
+    auto* name = new QLabel("Lemuroid-S");
+    auto font = name->font();
+    font.setPointSizeF(font.pointSizeF() * 2);
+    font.setBold(true);
+    name->setFont(font);
+    const QString version = QString("Version ") + APP_VERSION + " (test version)";
+    auto* versionText = new QLabel(version);
+    versionText->setForegroundRole(QPalette::PlaceholderText);
+    auto* copy = new QToolButton;
+    copy->setIcon(icon("copy"));
+    copy->setToolTip("Copy the version, to report a problem");
+    connect(copy, &QToolButton::clicked, this, [version] {
+        QApplication::clipboard()->setText("Lemuroid-S, " + version + ", " + QSysInfo::prettyProductName() + ", Qt " + qVersion());
+    });
+    auto* versionRow = new QHBoxLayout;
+    versionRow->addWidget(versionText);
+    versionRow->addWidget(copy);
+    versionRow->addStretch();
+
+    auto* texts = new QVBoxLayout;
+    texts->setSpacing(10);
+    texts->addStretch();
+    texts->addWidget(name);
+    texts->addLayout(versionRow);
+    texts->addWidget(paragraph("A light emulator for many systems. Free software, under the GNU General Public License version 3."));
+    texts->addWidget(paragraph("Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors."));
+    auto* disclaimer = paragraph("Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.");
+    disclaimer->setForegroundRole(QPalette::PlaceholderText);
+    texts->addWidget(disclaimer);
+    texts->addStretch();
+
+    auto* top = new QHBoxLayout;
+    top->setSpacing(28);
+    top->addWidget(picture, 0, Qt::AlignCenter);
+    top->addLayout(texts, 1);
+
+    auto* bottom = new QHBoxLayout;
+    const auto button = [&](const QString& iconName, const QString& text, auto does) {
+        auto* made = new QPushButton(text);
+        if (!iconName.isEmpty()) made->setIcon(icon(iconName));
+        made->setAutoDefault(false);
+        connect(made, &QPushButton::clicked, this, does);
+        bottom->addWidget(made);
+        return made;
+    };
+    button("credits", "Credits", [this] { showCredits(); });
+    button("license", "License", [this] { showLicense(); });
+    button("", "GitHub", [] { QDesktopServices::openUrl(QUrl(PAGE)); });
+    bottom->addStretch();
+    button("", "Close", [this] { close(); })->setDefault(true);
+
+    auto* layout = new QVBoxLayout(this);
+    layout->setContentsMargins(24, 24, 24, 18);
+    layout->setSpacing(20);
+    layout->addLayout(top, 1);
+    layout->addLayout(bottom);
+    setMinimumSize(660, 390);
+    resize(minimumSize());
+}
+
+void AboutDialog::showLicense() {
+    auto* text = new QPlainTextEdit(resource(":/data/COPYING"));
+    text->setReadOnly(true);
+    text->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
+    showWindow(this, "License", text, {720, 600});
+}
+
+void AboutDialog::showCredits() {
+    auto* tree = new QTreeWidget;
+    tree->setHeaderLabels({"Project", "By", "Used for", "License"});
+    tree->setRootIsDecorated(false);
+    tree->setItemsExpandable(false);
+    tree->setIndentation(0);
+    tree->setAlternatingRowColors(false);
+    tree->setFrameShape(QFrame::NoFrame);
+    QTreeWidgetItem* section = nullptr;
+    // "# Section", or: project, authors, use, licence and page, with tabs between them.
+    for (const auto& line : resource(":/data/credits.tsv").split('\n', Qt::SkipEmptyParts)) {
+        if (line.startsWith("# ")) {
+            section = new QTreeWidgetItem(tree, {line.mid(2)});
+            auto font = tree->font();
+            font.setBold(true);
+            section->setFont(0, font);
+            section->setFlags(Qt::ItemIsEnabled);
+            section->setFirstColumnSpanned(true);
+            section->setExpanded(true);
+            section->setSizeHint(1, {0, tree->fontMetrics().height() + 20});
+            continue;
+        }
+        const auto fields = line.split('\t');
+        if (section == nullptr || fields.size() != 5) continue;
+        auto* item = new QTreeWidgetItem(section, fields.mid(0, 4));
+        item->setForeground(0, tree->palette().link());
+        item->setData(0, URL_ROLE, fields[4]);
+        for (int column = 0; column < 4; column++) item->setToolTip(column, column == 0 ? fields[4] : fields[column]);
+        item->setSizeHint(1, {0, tree->fontMetrics().height() + 10});
+    }
+    tree->expandAll();
+    tree->header()->setStretchLastSection(false);
+    for (const int column : {0, 3}) tree->header()->setSectionResizeMode(column, QHeaderView::ResizeToContents);
+    for (const int column : {1, 2}) tree->header()->setSectionResizeMode(column, QHeaderView::Stretch);
+    const auto open = [](QTreeWidgetItem* item) {
+        if (const auto url = item->data(0, URL_ROLE).toString(); !url.isEmpty()) QDesktopServices::openUrl(QUrl(url));
+    };
+    connect(tree, &QTreeWidget::itemClicked, tree, [open](QTreeWidgetItem* item, int column) { if (column == 0) open(item); });
+    showWindow(this, "Credits", tree, {900, 640}, "Thank you to everyone behind these projects. Lemuroid-S wouldn't exist without them.");
+}
+
+} // namespace app

@@ -47,6 +47,7 @@ set(CMAKE_AUTORCC ON)
 qt_add_executable(lemuroid WIN32
         resources/resources.qrc
         src/main.cpp
+        src/aboutdialog.cpp
         src/bindings.cpp
         src/cheatsdialog.cpp
         src/cheatstore.cpp
@@ -54,6 +55,7 @@ qt_add_executable(lemuroid WIN32
         src/controlspage.cpp
         src/covers.cpp
         src/datafolder.cpp
+        src/detailspanel.cpp
         src/gamefile.cpp
         src/gamelist.cpp
         src/gameview.cpp
@@ -69,6 +71,7 @@ qt_add_executable(lemuroid WIN32
         src/settingsdialog.cpp
         src/systemstats.cpp
         src/texts.cpp
+        src/theme.cpp
         src/updates.cpp
 )
 target_compile_options(lemuroid PRIVATE -Wall -Wextra)

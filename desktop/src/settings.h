@@ -26,10 +26,26 @@ public:
     void setDownloadCovers(bool on) { store.setValue("library/covers", on); }
     int coverSize() const { return qBound(100, store.value("library/coverSize", 160).toInt(), 280); }
     void setCoverSize(int size) { store.setValue("library/coverSize", size); }
+    /** One game per row, instead of a grid of covers. */
+    bool listView() const { return store.value("library/listView", false).toBool(); }
+    void setListView(bool on) { store.setValue("library/listView", on); }
+    /** The chosen game's art and details, next to the list. */
+    bool details() const { return store.value("library/details", true).toBool(); }
+    void setDetails(bool on) { store.setValue("library/details", on); }
+    int listCoverSize() const { return qBound(50, store.value("library/listCoverSize", 110).toInt(), 230); }
+    void setListCoverSize(int size) { store.setValue("library/listCoverSize", size); }
 
     /** One of artworks(). */
     QString artwork() const { return store.value("library/artwork", "boxart").toString(); }
     void setArtwork(const QString& id) { store.setValue("library/artwork", id); }
+    /** "system", "dark" or "light". */
+    QString theme() const { return store.value("app/theme", "system").toString(); }
+    void setTheme(const QString& theme) { store.setValue("app/theme", theme); }
+    /** The part of the library shown first: a GameFilter::Kind other than Group. */
+    int startScreen() const { return qBound(0, store.value("app/startScreen", 0).toInt(), 2); }
+    void setStartScreen(int kind) { store.setValue("app/startScreen", kind); }
+    bool toolbar() const { return store.value("app/toolbar", true).toBool(); }
+    void setToolbar(bool on) { store.setValue("app/toolbar", on); }
     bool openLastGame() const { return store.value("app/openLastGame", false).toBool(); }
     void setOpenLastGame(bool on) { store.setValue("app/openLastGame", on); }
     /** Days between checks for updates; 0: never. */

@@ -15,6 +15,7 @@
 
 class QCheckBox;
 class QComboBox;
+class QListWidget;
 class QVBoxLayout;
 
 namespace app {
@@ -34,6 +35,8 @@ public:
     SettingsDialog(Settings& settings, const DataFolder& data, const std::vector<Controls::Gamepad>& gamepads, QWidget* parent);
 
     ControlsPage& controls() { return *controlsPage; }
+    /** Goes to their page. */
+    void showControls();
 
 signals:
     void foldersChanged();
@@ -41,6 +44,7 @@ signals:
     void downloadAllCovers();
     /** What the game that runs uses. */
     void playChanged();
+    void themeChanged();
     void checkForUpdates();
     void resetAll();
     /** [value]: empty when it went back to its default. */
@@ -61,6 +65,7 @@ private:
     Settings& settings;
     const DataFolder& data;
     ControlsPage* controlsPage;
+    QListWidget* names;
 };
 
 } // namespace app

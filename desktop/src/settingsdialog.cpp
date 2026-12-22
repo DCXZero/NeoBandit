@@ -88,9 +88,12 @@ SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, const
     setWindowTitle("Settings");
     resize(820, 560);
     auto* pages = new QStackedWidget;
-    auto* names = new QListWidget;
+    names = new QListWidget;
     names->setFixedWidth(150);
     names->setObjectName("sidebar");
+    names->setFrameShape(QFrame::NoFrame);
+    // Its rows are measured before it's shown, and the style makes them taller.
+    names->ensurePolished();
     auto add = [&](const QString& name, QWidget* page) {
         names->addItem(name);
         pages->addWidget(page);
@@ -101,6 +104,7 @@ SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, const
     add("Games", gamesPage());
     add("Systems", systemsPage());
     add("BIOS files", biosPage());
+    // Last: see showControls().
     add("Controls", controlsPage);
     connect(names, &QListWidget::currentRowChanged, pages, &QStackedWidget::setCurrentIndex);
     names->setCurrentRow(0);
@@ -116,6 +120,8 @@ SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, const
     layout->addLayout(middle, 1);
     layout->addWidget(buttons);
 }
+
+void SettingsDialog::showControls() { names->setCurrentRow(names->count() - 1); }
 
 QWidget* SettingsDialog::libraryPage() {
     auto* page = new QWidget;
@@ -213,6 +219,13 @@ QWidget* SettingsDialog::generalPage() {
     auto* page = new QWidget;
     auto* layout = new QVBoxLayout(page);
     auto* form = new QFormLayout;
+    form->setLabelAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+    form->addRow("Theme", choice({{"system", "Follow system"}, {"dark", "Dark"}, {"light", "Light"}}, settings.theme(), [this](const QVariant& theme) {
+        settings.setTheme(theme.toString());
+        emit themeChanged();
+    }));
+    form->addRow("Start screen", choice({{0, "All games"}, {1, "Favorites"}, {2, "Recent"}}, settings.startScreen(),
+                                        [this](const QVariant& kind) { settings.setStartScreen(kind.toInt()); }));
     form->addRow("", check("Open the last game when the app starts", settings.openLastGame(), [this](bool on) { settings.setOpenLastGame(on); }));
     form->addRow("Check for updates", choice({{0, "Never"}, {1, "Daily"}, {7, "Weekly"}, {30, "Monthly"}}, settings.updateDays(),
                                              [this](const QVariant& days) { settings.setUpdateDays(days.toInt()); }));
@@ -238,6 +251,7 @@ QWidget* SettingsDialog::generalPage() {
 QWidget* SettingsDialog::gamesPage() {
     auto* page = new QWidget;
     auto* form = new QFormLayout(page);
+    form->setLabelAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     form->addRow("Fast-forward speed", choice({{2, "x2"}, {4, "x4"}, {6, "x6"}, {8, "x8"}}, settings.fastForwardSpeed(),
                                               [this](const QVariant& speed) { settings.setFastForwardSpeed(speed.toInt()); }));
     auto* lower = percentage(settings.fastForwardVolume(), [this](int volume) { settings.setFastForwardVolume(volume); });
@@ -261,6 +275,7 @@ QWidget* SettingsDialog::gamesPage() {
 QWidget* SettingsDialog::videoPage() {
     auto* page = new QWidget;
     auto* form = new QFormLayout(page);
+    form->setLabelAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     std::vector<std::pair<QVariant, QString>> filters, qualities;
     for (const auto& [id, name] : videoFilters()) filters.emplace_back(id, name);
     for (int i = 0; i < int(hdQualities().size()); i++) qualities.emplace_back(i, hdQualities()[i]);

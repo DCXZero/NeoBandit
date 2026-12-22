@@ -1,0 +1,176 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Lemuroid-S.
+#include "theme.h"
+
+#include <QApplication>
+#include <QIconEngine>
+#include <QPainter>
+#include <QPalette>
+#include <QStyleHints>
+
+namespace app {
+
+namespace {
+
+struct Colors {
+    QRgb window, base, raised, hover, line, text, muted, disabled, highlight, highlightedText, accent;
+};
+
+// Neutral greys, so that the covers stand out; blue only for what's on, the focus and links.
+constexpr Colors DARK {0xff1f1f1f, 0xff191919, 0xff282828, 0xff333333, 0xff2e2e2e, 0xffececec, 0xff9c9c9c, 0xff646464, 0xff404040, 0xffffffff, 0xff4bb2ff};
+constexpr Colors LIGHT {0xfff3f3f3, 0xffffffff, 0xffffffff, 0xffe6e6e6, 0xffdadada, 0xff1c1c1c, 0xff666666, 0xffa6a6a6, 0xffd6e6f2, 0xff10202c, 0xff006399};
+
+QPalette paletteOf(const Colors& c) {
+    QPalette palette;
+    const auto set = [&](QPalette::ColorRole role, QRgb color) { palette.setColor(role, QColor::fromRgb(color)); };
+    set(QPalette::Window, c.window);
+    set(QPalette::WindowText, c.text);
+    set(QPalette::Base, c.base);
+    set(QPalette::AlternateBase, c.raised);
+    set(QPalette::Text, c.text);
+    set(QPalette::PlaceholderText, c.muted);
+    set(QPalette::Button, c.raised);
+    set(QPalette::ButtonText, c.text);
+    set(QPalette::BrightText, c.accent);
+    set(QPalette::ToolTipBase, c.raised);
+    set(QPalette::ToolTipText, c.text);
+    set(QPalette::Highlight, c.highlight);
+    set(QPalette::HighlightedText, c.highlightedText);
+    set(QPalette::Link, c.accent);
+    set(QPalette::LinkVisited, c.accent);
+    set(QPalette::Accent, c.accent);
+    set(QPalette::Light, c.hover);
+    set(QPalette::Midlight, c.hover);
+    set(QPalette::Mid, c.line);
+    set(QPalette::Dark, c.line);
+    set(QPalette::Shadow, c.base);
+    for (const auto role : {QPalette::WindowText, QPalette::Text, QPalette::ButtonText, QPalette::HighlightedText}) {
+        palette.setColor(QPalette::Disabled, role, QColor::fromRgb(c.disabled));
+    }
+    palette.setColor(QPalette::Disabled, QPalette::Highlight, QColor::fromRgb(c.hover));
+    palette.setColor(QPalette::Disabled, QPalette::Accent, QColor::fromRgb(c.disabled));
+    return palette;
+}
+
+// @names are the colours above.
+const char* const STYLE = R"(
+    QToolTip { background: @raised; color: @text; border: 1px solid @line; padding: 4px; }
+    QMenuBar { background: @window; padding: 2px 6px; }
+    QMenuBar::item { padding: 5px 10px; border-radius: 5px; background: transparent; }
+    QMenuBar::item:selected { background: @hover; }
+    QMenu { background: @window; border: 1px solid @line; padding: 5px; }
+    QMenu::item { padding: 6px 28px 6px 10px; border-radius: 5px; }
+    QMenu::item:selected { background: @highlight; color: @highlightedText; }
+    QMenu::item:disabled { color: @disabled; background: transparent; }
+    QMenu::separator { height: 1px; background: @line; margin: 5px 8px; }
+    QMenu::icon { padding-left: 8px; }
+    QMenu::indicator { width: 14px; height: 14px; left: 8px; }
+
+    QToolBar { background: @window; border: 0; border-bottom: 1px solid @line; padding: 4px 8px; spacing: 2px; }
+    QToolButton { border: 0; border-radius: 6px; padding: 5px 8px; background: transparent; color: @text; }
+    QToolBar QToolButton { min-width: 58px; }
+    QToolButton:hover { background: @hover; }
+    QToolButton:pressed, QToolButton:checked { background: @raised; }
+    QToolButton:disabled { color: @disabled; }
+    QToolButton::menu-indicator { image: none; }
+
+    QListWidget#sidebar { background: @window; outline: 0; padding: 8px; }
+    QListWidget#sidebar::item { padding: 7px 8px; border-radius: 6px; }
+    QListWidget#sidebar::item:hover:enabled { background: @raised; }
+    QListWidget#sidebar::item:selected { background: @highlight; color: @highlightedText; }
+    QSplitter::handle { background: @line; }
+    QStatusBar { background: @window; color: @muted; border-top: 1px solid @line; }
+    QStatusBar::item { border: 0; }
+
+    QPushButton { background: @raised; border: 1px solid @line; border-radius: 6px; padding: 6px 14px; }
+    QPushButton:hover { background: @hover; }
+    QPushButton:pressed { background: @base; }
+    QPushButton:focus { border-color: @accent; }
+    QPushButton:disabled { color: @disabled; }
+    QPushButton#narrow { padding: 6px 0; }
+    QDialogButtonBox { dialogbuttonbox-buttons-have-icons: 0; }
+    QCheckBox { spacing: 8px; }
+    QCheckBox::indicator, QTreeView::indicator, QListView::indicator { width: 16px; height: 16px; border: 1px solid @disabled; border-radius: 4px; background: @base; }
+    QCheckBox::indicator:hover { border-color: @accent; }
+    QCheckBox::indicator:checked, QTreeView::indicator:checked, QListView::indicator:checked { background: @accent; border-color: @accent; image: url(:/icons/@check.png); }
+    QCheckBox::indicator:disabled { border-color: @line; }
+    QLineEdit, QComboBox { background: @raised; border: 1px solid @line; border-radius: 6px; padding: 5px 8px; }
+    QLineEdit:focus, QComboBox:focus { border-color: @accent; }
+    QComboBox:hover { background: @hover; }
+    QComboBox::drop-down { border: 0; width: 24px; }
+    QComboBox::down-arrow { image: url(:/icons/arrow.png); width: 18px; height: 18px; }
+    QHeaderView::section { background: @window; color: @muted; border: 0; border-bottom: 1px solid @line; padding: 6px 8px; }
+
+    QSlider { min-height: 20px; }
+    QSlider::groove:horizontal { height: 4px; border-radius: 2px; background: @highlight; }
+    QSlider::sub-page:horizontal { border-radius: 2px; background: @accent; }
+    QSlider::sub-page:horizontal:disabled { background: @disabled; }
+    QSlider::handle:horizontal { width: 14px; height: 14px; margin: -5px 0; border-radius: 7px; background: @accent; }
+    QSlider::handle:horizontal:disabled { background: @disabled; }
+
+    QScrollBar:vertical { background: transparent; width: 12px; }
+    QScrollBar:horizontal { background: transparent; height: 12px; }
+    QScrollBar::handle { background: @hover; border-radius: 4px; margin: 2px; }
+    QScrollBar::handle:vertical { min-height: 32px; }
+    QScrollBar::handle:horizontal { min-width: 32px; }
+    QScrollBar::handle:hover { background: @disabled; }
+    QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; }
+    QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
+)";
+
+QString styleOf(const Colors& c) {
+    // The longer names first: one may start like another.
+    const std::pair<const char*, QRgb> names[] = {
+        {"@highlightedText", c.highlightedText}, {"@highlight", c.highlight}, {"@window", c.window}, {"@base", c.base}, {"@raised", c.raised},
+        {"@hover", c.hover}, {"@line", c.line}, {"@text", c.text}, {"@muted", c.muted}, {"@disabled", c.disabled}, {"@accent", c.accent},
+    };
+    QString style = STYLE;
+    for (const auto& [name, color] : names) style.replace(name, QColor::fromRgb(color).name());
+    return style.replace("@check", &c == &DARK ? "check-dark" : "check-light");
+}
+
+/** A white picture, painted in the palette's colour of the moment. */
+class TintedIcon : public QIconEngine {
+public:
+    explicit TintedIcon(const QString& file) : mask(file) {}
+
+    void paint(QPainter* painter, const QRect& place, QIcon::Mode mode, QIcon::State state) override {
+        const auto ratio = painter->device()->devicePixelRatio();
+        painter->drawPixmap(place, scaledPixmap(place.size() * ratio, mode, state, ratio));
+    }
+    QPixmap pixmap(const QSize& size, QIcon::Mode mode, QIcon::State state) override { return scaledPixmap(size, mode, state, 1); }
+    /** [size]: in real pixels. */
+    QPixmap scaledPixmap(const QSize& size, QIcon::Mode mode, QIcon::State, qreal ratio) override {
+        auto image = mask.scaled(size, Qt::KeepAspectRatio, Qt::SmoothTransformation).convertToFormat(QImage::Format_ARGB32_Premultiplied);
+        const auto role = mode == QIcon::Selected ? QPalette::HighlightedText : QPalette::ButtonText;
+        QPainter painter(&image);
+        painter.setCompositionMode(QPainter::CompositionMode_SourceIn);
+        painter.fillRect(image.rect(), QApplication::palette().color(mode == QIcon::Disabled ? QPalette::Disabled : QPalette::Active, role));
+        painter.end();
+        auto result = QPixmap::fromImage(std::move(image));
+        result.setDevicePixelRatio(ratio);
+        return result;
+    }
+    QIconEngine* clone() const override { return new TintedIcon(*this); }
+
+private:
+    QImage mask;
+};
+
+} // namespace
+
+void applyTheme(const QString& theme) {
+    auto* hints = QGuiApplication::styleHints();
+    // Also the windows' title bars.
+    if (theme == "dark") hints->setColorScheme(Qt::ColorScheme::Dark);
+    else if (theme == "light") hints->setColorScheme(Qt::ColorScheme::Light);
+    else hints->unsetColorScheme();
+    // Some Linux desktops don't say.
+    const auto& colors = theme == "light" || (theme != "dark" && hints->colorScheme() == Qt::ColorScheme::Light) ? LIGHT : DARK;
+    QApplication::setPalette(paletteOf(colors));
+    qApp->setStyleSheet(styleOf(colors));
+}
+
+QIcon icon(const QString& name) { return QIcon(new TintedIcon(":/icons/" + name + ".png")); }
+
+} // namespace app

@@ -2,8 +2,10 @@
 // Lemuroid-S.
 #include "gamelist.h"
 
+#include <QLocale>
 #include <QPainter>
 #include <QPainterPath>
+#include <QScrollBar>
 
 #include "texts.h"
 
@@ -24,6 +26,13 @@ QString playTime(qint64 seconds) {
 
 bool isRecent(const Game& game) {
     return game.lastPlayed.isValid() && game.lastPlayed.daysTo(QDateTime::currentDateTime()) <= RECENT_GAMES_DAYS;
+}
+
+QStringList playedTexts(const Game& game) {
+    QStringList texts;
+    if (game.lastPlayed.isValid()) texts << "Last played " + QLocale().toString(game.lastPlayed.date(), QLocale::ShortFormat);
+    if (const auto time = playTime(game.secondsPlayed); !time.isEmpty()) texts << "Played " + time;
+    return texts;
 }
 
 QVariant GameModel::data(const QModelIndex& index, int role) const {
@@ -76,8 +85,34 @@ bool GameFilter::lessThan(const QModelIndex& left, const QModelIndex& right) con
     return left.row() < right.row();
 }
 
+bool GameDelegate::fit(int width, int spacing) {
+    const int cell = coverSize + 2 * PADDING + spacing;
+    const int columns = std::max(1, (width - spacing) / cell);
+    return std::exchange(extra, list ? 0 : std::max(0, (width - spacing) / columns - cell)) != extra;
+}
+
+void GameGrid::setView(bool list, int coverSize) {
+    delegate->setView(list, coverSize);
+    setViewMode(list ? ListMode : IconMode);
+    setResizeMode(Adjust);
+    setMovement(Static);
+    // Also asks for the sizes again.
+    setSpacing(list ? 1 : 4);
+    if (fit()) scheduleDelayedItemsLayout();
+}
+
+void GameGrid::resizeEvent(QResizeEvent* event) {
+    if (fit()) scheduleDelayedItemsLayout();
+    QListView::resizeEvent(event);
+}
+
+/** With room for the scroll bar even when there's none: it would come and go. */
+bool GameGrid::fit() { return delegate->fit(maximumViewportSize().width() - verticalScrollBar()->sizeHint().width(), spacing()); }
+
 QSize GameDelegate::sizeHint(const QStyleOptionViewItem& option, const QModelIndex&) const {
-    return {coverSize + 2 * PADDING, coverSize + 2 * PADDING + 6 + option.fontMetrics.height() * 3};
+    // As wide as the window: the view sees to it.
+    if (list) return {200, std::max(coverSize, option.fontMetrics.height() * 4) + 2 * PADDING};
+    return {coverSize + 2 * PADDING + extra, coverSize + 2 * PADDING + 6 + option.fontMetrics.height() * 3};
 }
 
 void GameDelegate::paint(QPainter* painter, const QStyleOptionViewItem& option, const QModelIndex& index) const {
@@ -90,49 +125,20 @@ void GameDelegate::paint(QPainter* painter, const QStyleOptionViewItem& option, 
     const auto cell = option.rect.adjusted(2, 2, -2, -2);
     const bool selected = option.state & QStyle::State_Selected, hovered = option.state & QStyle::State_MouseOver;
     if (selected || hovered) {
-        auto color = palette.color(QPalette::Highlight);
-        color.setAlpha(selected ? 90 : 35);
         painter->setPen(Qt::NoPen);
-        painter->setBrush(color);
+        painter->setBrush(palette.color(selected ? QPalette::Highlight : QPalette::AlternateBase));
         painter->drawRoundedRect(cell, 8, 8);
     }
 
+    if (list) {
+        const QRect area(option.rect.left() + 2 * PADDING, option.rect.top() + (option.rect.height() - coverSize) / 2, coverSize, coverSize);
+        paintCover(*painter, option, area, game);
+        paintRow(*painter, option, option.rect.adjusted(coverSize + 4 * PADDING, 0, -3 * PADDING, 0), game);
+        painter->restore();
+        return;
+    }
     const QRect area(option.rect.left() + (option.rect.width() - coverSize) / 2, option.rect.top() + PADDING, coverSize, coverSize);
-    if (const auto cover = covers.get(game); !cover.isNull()) {
-        // Standing on the same line, whatever their shape.
-        const auto size = cover.size().scaled(area.size(), Qt::KeepAspectRatio);
-        const QRect place(area.left() + (area.width() - size.width()) / 2, area.bottom() + 1 - size.height(), size.width(), size.height());
-        QPainterPath shape;
-        shape.addRoundedRect(place, 5, 5);
-        painter->setClipPath(shape);
-        painter->drawPixmap(place, cover);
-        painter->setClipping(false);
-    } else {
-        const auto box = area.adjusted(area.width() / 10, area.height() / 10, -area.width() / 10, 0);
-        painter->setPen(Qt::NoPen);
-        painter->setBrush(palette.color(QPalette::AlternateBase));
-        painter->drawRoundedRect(box, 6, 6);
-        const int side = coverSize * 2 / 5;
-        const QPixmap icon(":/systems/" + systemGroup(*game.system) + ".png");
-        painter->setOpacity(0.6);
-        painter->drawPixmap(QRect(box.center().x() - side / 2, box.center().y() - side / 2, side, side), icon);
-        painter->setOpacity(1);
-        if (covers.isDownloading(game)) {
-            painter->setPen(palette.color(QPalette::PlaceholderText));
-            painter->drawText(box.adjusted(4, 0, -4, -6), Qt::AlignBottom | Qt::AlignHCenter,
-                              option.fontMetrics.elidedText("Downloading...", Qt::ElideRight, box.width() - 8));
-        }
-    }
-    if (game.favorite) {
-        auto font = option.font;
-        font.setPixelSize(std::max(14, coverSize / 8));
-        painter->setFont(font);
-        painter->setPen(QPen(QColor(0, 0, 0, 160)));
-        painter->drawText(area.adjusted(0, 1, -4, 0), Qt::AlignTop | Qt::AlignRight, "\u2605");
-        painter->setPen(QColor(255, 200, 60));
-        painter->drawText(area.adjusted(0, 0, -5, 0), Qt::AlignTop | Qt::AlignRight, "\u2605");
-        painter->setFont(option.font);
-    }
+    paintCover(*painter, option, area, game);
 
     // Up to two lines of name, then the system.
     const int line = option.fontMetrics.height();
@@ -158,6 +164,95 @@ void GameDelegate::paint(QPainter* painter, const QStyleOptionViewItem& option, 
     painter->setPen(palette.color(QPalette::PlaceholderText));
     painter->drawText(text.translated(0, second.isEmpty() ? line : 2 * line), Qt::AlignCenter,
                       option.fontMetrics.elidedText(systemName(*game.system), Qt::ElideRight, text.width()));
+    painter->restore();
+}
+
+void GameDelegate::paintCover(QPainter& painter, const QStyleOptionViewItem& option, const QRect& area, const Game& game) const {
+    const auto& palette = option.palette;
+    if (const auto cover = covers.get(game); !cover.isNull()) {
+        // In the grid, standing on the same line whatever their shape.
+        const auto size = cover.size().scaled(area.size(), Qt::KeepAspectRatio);
+        const QRect place(area.left() + (area.width() - size.width()) / 2, list ? area.top() + (area.height() - size.height()) / 2 : area.bottom() + 1 - size.height(), size.width(), size.height());
+        QPainterPath shape;
+        shape.addRoundedRect(place, 5, 5);
+        painter.setClipPath(shape);
+        painter.drawPixmap(place, cover);
+        painter.setClipping(false);
+    } else {
+        const auto box = area.adjusted(area.width() / 10, area.height() / 10, -area.width() / 10, list ? -area.height() / 10 : 0);
+        painter.setPen(Qt::NoPen);
+        painter.setBrush(palette.color(QPalette::AlternateBase));
+        painter.drawRoundedRect(box, 6, 6);
+        const int side = coverSize * 2 / 5;
+        const QPixmap icon(":/systems/" + systemGroup(*game.system) + ".png");
+        painter.setOpacity(0.6);
+        painter.drawPixmap(QRect(box.center().x() - side / 2, box.center().y() - side / 2, side, side), icon);
+        painter.setOpacity(1);
+        if (covers.isDownloading(game)) {
+            painter.setPen(palette.color(QPalette::PlaceholderText));
+            painter.drawText(box.adjusted(4, 0, -4, -6), Qt::AlignBottom | Qt::AlignHCenter,
+                              option.fontMetrics.elidedText("Downloading...", Qt::ElideRight, box.width() - 8));
+        }
+    }
+    if (game.favorite) {
+        auto font = option.font;
+        font.setPixelSize(std::max(14, coverSize / 8));
+        painter.setFont(font);
+        painter.setPen(QPen(QColor(0, 0, 0, 160)));
+        painter.drawText(area.adjusted(0, 1, -4, 0), Qt::AlignTop | Qt::AlignRight, "\u2605");
+        painter.setPen(QColor(255, 200, 60));
+        painter.drawText(area.adjusted(0, 0, -5, 0), Qt::AlignTop | Qt::AlignRight, "\u2605");
+        painter.setFont(option.font);
+    }
+}
+
+/** The name with its system and developer; and on the other side, when it was played. */
+void GameDelegate::paintRow(QPainter& painter, const QStyleOptionViewItem& option, const QRect& place, const Game& game) const {
+    auto titleFont = option.font;
+    titleFont.setPointSizeF(option.font.pointSizeF() * 1.25);
+    titleFont.setBold(true);
+    const QFontMetrics titleSize(titleFont);
+    const int line = option.fontMetrics.height();
+
+    const auto played = playedTexts(game);
+    int playedWidth = 0;
+    for (const auto& text : played) playedWidth = std::max(playedWidth, option.fontMetrics.horizontalAdvance(text));
+    // The name matters more.
+    if (playedWidth > place.width() / 3) playedWidth = 0;
+
+    painter.setFont(titleFont);
+    painter.setPen(option.palette.color(QPalette::Text));
+    const int width = place.width() - (playedWidth > 0 ? playedWidth + 24 : 0);
+    const int top = place.center().y() - (titleSize.height() + 6 + line) / 2;
+    painter.drawText(QRect(place.left(), top, width, titleSize.height()), Qt::AlignLeft | Qt::AlignVCenter,
+                     titleSize.elidedText(game.title, Qt::ElideRight, width));
+    painter.setFont(option.font);
+    painter.setPen(option.palette.color(QPalette::PlaceholderText));
+    auto about = systemName(*game.system);
+    if (!game.developer.isEmpty()) about += "  \u2022  " + game.developer;
+    painter.drawText(QRect(place.left(), top + titleSize.height() + 6, width, line), Qt::AlignLeft | Qt::AlignVCenter,
+                     option.fontMetrics.elidedText(about, Qt::ElideRight, width));
+    if (playedWidth == 0) return;
+    const int height = int(played.size()) * line + int(played.size() - 1) * 6;
+    QRect row(place.right() - playedWidth, place.center().y() - height / 2, playedWidth + 1, line);
+    for (const auto& text : played) {
+        painter.drawText(row, Qt::AlignRight | Qt::AlignVCenter, text);
+        row.translate(0, line + 6);
+    }
+}
+
+void SidebarDelegate::paint(QPainter* painter, const QStyleOptionViewItem& given, const QModelIndex& index) const {
+    const auto count = index.data(CountRole).toString();
+    if (count.isEmpty()) return QStyledItemDelegate::paint(painter, given, index);
+    auto option = given;
+    initStyleOption(&option, index);
+    const int margin = 10;
+    const int room = option.rect.width() - option.decorationSize.width() - option.fontMetrics.horizontalAdvance(count) - 4 * margin;
+    option.text = option.fontMetrics.elidedText(option.text, Qt::ElideRight, room);
+    option.widget->style()->drawControl(QStyle::CE_ItemViewItem, &option, painter, option.widget);
+    painter->save();
+    painter->setPen(option.palette.color(option.state & QStyle::State_Selected ? QPalette::HighlightedText : QPalette::PlaceholderText));
+    painter->drawText(option.rect.adjusted(0, 0, -margin, 0), Qt::AlignRight | Qt::AlignVCenter, count);
     painter->restore();
 }
 

@@ -13,6 +13,7 @@
 #include "bindings.h"
 #include "cheatstore.h"
 #include "covers.h"
+#include "detailspanel.h"
 #include "gamelist.h"
 #include "gameview.h"
 #include "library.h"
@@ -25,8 +26,10 @@ class QKeyEvent;
 class QLabel;
 class QLineEdit;
 class QListWidget;
+class QSlider;
 class QSplitter;
 class QStackedWidget;
+class QToolBar;
 
 namespace app {
 
@@ -63,6 +66,7 @@ protected:
 
 private:
     void createMenus();
+    void createToolbar();
     QWidget* createLibraryPage();
     void updateLibrary();
     void updateSidebar();
@@ -76,7 +80,7 @@ private:
     void addGamesFolder();
     void addFolder(const QString& folder);
     void chooseGame();
-    void showSettings();
+    void showSettings(bool atControls = false);
     void showGameMenu(const QPoint& place);
     void showAbout();
     void showKeys();
@@ -105,6 +109,10 @@ private:
     void setFpsMode(int mode);
     void setFullscreen(bool full);
     void setCoverSize(int size);
+    void changeCoverSize(int by);
+    void setListView(bool on);
+    void updateView();
+    void updateDetails();
 
     Options options;
     const DataFolder& data;
@@ -120,8 +128,17 @@ private:
     GameView* view = nullptr;
     QListWidget* sidebar = nullptr;
     QSplitter* splitter = nullptr;
+    QToolBar* toolbar = nullptr;
+    /** Its buttons for the library, and for a game. */
+    QList<QAction*> libraryButtons, gameButtons;
+    QAction* continueButton = nullptr;
+    QAction* pauseButton = nullptr;
+    QLabel* heading = nullptr;
+    DetailsPanel* details = nullptr;
+    QAction* detailsAction = nullptr;
+    QSlider* sizeSlider = nullptr;
     QLineEdit* search = nullptr;
-    QListView* grid = nullptr;
+    GameGrid* grid = nullptr;
     QLabel* empty = nullptr;
     QWidget* emptyPage = nullptr;
     QStackedWidget* gridOrEmpty = nullptr;
@@ -139,6 +156,8 @@ private:
     QAction* halfRateAction = nullptr;
     QAction* fpsRightAction = nullptr;
     QAction* fullscreenAction = nullptr;
+    QAction* gridAction = nullptr;
+    QAction* listAction = nullptr;
     QActionGroup* filterActions = nullptr;
     QActionGroup* qualityActions = nullptr;
     QActionGroup* fpsActions = nullptr;

@@ -130,6 +130,7 @@ ControlsPage::ControlsPage(Settings& settings, const std::vector<Controls::Gamep
             auto* remove = new QPushButton("\u2715");
             remove->setAutoDefault(false);
             remove->setFixedWidth(30);
+            remove->setObjectName("narrow");
             remove->setToolTip("Leave it with none");
             remove->setAccessibleName("Leave " + fullName(action) + " with none");
             connect(remove, &QPushButton::clicked, this, [this, action] {
