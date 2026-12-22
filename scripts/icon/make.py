@@ -75,9 +75,9 @@ def banner(w,h,isz,ix,tx,ts,sub=None):
     if sub: d.text((tx+2,h//2+ts*.58),sub,font=f('Medium',round(ts*.37)),fill='#c9d3e6',anchor='lm')
     return b.convert('RGB')
 I=ROOT+'fastlane/metadata/android/en-US/images/'
-save(banner(320,180,140,6,150,28).resize((320,180)),R+'main/res/mipmap-xhdpi/ic_banner.png',optimize=True)
-save(banner(1280,720,560,24,600,112),I+'tvBanner.png',optimize=True)
-save(banner(1024,500,440,20,475,92,'Retro games, made simple'),I+'featureGraphic.png',optimize=True)
+save(banner(320,180,126,18,148,24).resize((320,180)),R+'main/res/mipmap-xhdpi/ic_banner.png',optimize=True)
+save(banner(1280,720,504,72,592,96),I+'tvBanner.png',optimize=True)
+save(banner(1024,500,400,56,470,78,'Retro games, made simple'),I+'featureGraphic.png',optimize=True)
 
 # Windows and Linux: transparent, without the glow in the small sizes, where it only blurs.
 if os.path.isdir(ROOT+'desktop'):
