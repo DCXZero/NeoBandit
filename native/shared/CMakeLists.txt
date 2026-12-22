@@ -26,6 +26,9 @@ add_library(lemuroid_shared STATIC
         src/input/keypad.cpp
         src/touch/touchsettings.cpp
         src/touch/tilt.cpp
+        src/touch/layout.cpp
+        src/touch/engine.cpp
+        src/touch/skin.cpp
         src/video/shaders.cpp
         src/stats/sensors.cpp
 )
@@ -57,6 +60,7 @@ if (LEMUROID_SHARED_TESTS)
             tests/coreoptions_test.cpp
             tests/input_test.cpp
             tests/touch_test.cpp
+            tests/touch_controls_test.cpp
     )
     target_include_directories(lemuroid_shared_tests PRIVATE third_party)
     target_link_libraries(lemuroid_shared_tests lemuroid_shared)

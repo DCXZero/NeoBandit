@@ -9,7 +9,7 @@
 
 /**
  * The user's placement of a touch controller (per controller and screen orientation): its size,
- * rotation and margins. Drawing the controls is up to each platform.
+ * rotation, margins and opacity.
  */
 namespace lemuroid::touch {
 
@@ -17,6 +17,10 @@ inline constexpr float DEFAULT_SCALE = 0.5f;
 inline constexpr float DEFAULT_ROTATION = 0.0f;
 inline constexpr float DEFAULT_MARGIN_X = 0.0f;
 inline constexpr float DEFAULT_MARGIN_Y = 0.0f;
+/** The skin's own see-through look. */
+inline constexpr float DEFAULT_OPACITY = 1.0f;
+/** The controls can fade, but never disappear. */
+inline constexpr float MIN_OPACITY = 0.1f;
 
 /** rotation 1 turns the dials by MAX_ROTATION degrees. */
 inline constexpr float MAX_ROTATION = 45.0f;
@@ -33,6 +37,7 @@ struct Settings {
     float rotation = DEFAULT_ROTATION;
     float marginX = DEFAULT_MARGIN_X;
     float marginY = DEFAULT_MARGIN_Y;
+    float opacity = DEFAULT_OPACITY;
 
     bool operator==(const Settings&) const = default;
 };
