@@ -106,6 +106,7 @@ static std::vector<Video::ShaderChainEntry> buildPrograms(const ShaderManager::C
         shader.gTextureHandle = glGetUniformLocation(shader.gProgram, "texture");
         shader.gPreviousPassTextureHandle = glGetUniformLocation(shader.gProgram, "previousPass");
         shader.gTextureSizeHandle = glGetUniformLocation(shader.gProgram, "textureSize");
+        shader.gConsoleSizeHandle = glGetUniformLocation(shader.gProgram, "consoleSize");
         shader.gScreenDensityHandle = glGetUniformLocation(shader.gProgram, "screenDensity");
         result.push_back(shader);
     }
@@ -131,6 +132,16 @@ void Video::updateProgram() {
     deletePrograms(shadersChain);
     shadersChain = std::move(programs);
     loadedShaderType = requestedShaderConfig;
+    consoleSizes.clear();
+    if (const auto sizes = requestedShaderConfig.params.find("CONSOLE_SIZES"); sizes != requestedShaderConfig.params.end()) {
+        std::istringstream text(sizes->second);
+        float width, height;
+        char separator;
+        while (text >> width >> separator >> height) {
+            if (width > 0 && height > 0) consoleSizes.emplace_back(width, height);
+            text >> separator;
+        }
+    }
 
     renderer->setShaders(shaders);
 }
@@ -175,12 +186,11 @@ void Video::renderFrame(bool force) {
 
         glUseProgram(shader.gProgram);
 
-        auto vertices = isLastPass ? videoLayout.getForegroundVertices() : videoLayout.getFramebufferVertices();
+        const auto& vertices = isLastPass ? videoLayout.getForegroundVertices() : videoLayout.getFramebufferVertices();
+        const auto& coordinates = videoLayout.getTextureCoordinates();
         glVertexAttribPointer(shader.gvPositionHandle, 2, GL_FLOAT, GL_FALSE, 0, vertices.data());
-        glEnableVertexAttribArray(shader.gvPositionHandle);
-
-        auto coordinates = videoLayout.getTextureCoordinates();
         glVertexAttribPointer(shader.gvCoordinateHandle, 2, GL_FLOAT, GL_FALSE, 0, coordinates.data());
+        glEnableVertexAttribArray(shader.gvPositionHandle);
         glEnableVertexAttribArray(shader.gvCoordinateHandle);
 
         glActiveTexture(GL_TEXTURE0);
@@ -194,6 +204,9 @@ void Video::renderFrame(bool force) {
         }
 
         glUniform2f(shader.gTextureSizeHandle, getTextureWidth(), getTextureHeight());
+
+        const float consoleScale = getConsoleScale();
+        glUniform2f(shader.gConsoleSizeHandle, getTextureWidth() / consoleScale, getTextureHeight() / consoleScale);
 
         glUniform1f(shader.gScreenDensityHandle, getScreenDensity());
 
@@ -215,6 +228,19 @@ void Video::renderFrame(bool force) {
 
 float Video::getScreenDensity() {
     return std::min(videoLayout.getScreenWidth() / getTextureWidth(), videoLayout.getScreenHeight() / getTextureHeight());
+}
+
+float Video::getConsoleScale() {
+    const float width = getTextureWidth(), height = getTextureHeight();
+    if (consoleSizes.empty() || width <= 0 || height <= 0) return 1;
+    // Consoles with two screens have several layouts: the one with this picture's shape.
+    auto difference = [&](const std::pair<float, float>& size) {
+        return std::abs(std::log((width / height) / (size.first / size.second)));
+    };
+    const auto closest = std::min_element(consoleSizes.begin(), consoleSizes.end(), [&](const auto& a, const auto& b) {
+        return difference(a) < difference(b);
+    });
+    return std::max(1.0F, std::round(height / closest->second));
 }
 
 float Video::getTextureWidth() {

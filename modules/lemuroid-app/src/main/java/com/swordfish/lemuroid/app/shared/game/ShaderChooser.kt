@@ -34,11 +34,11 @@ object ShaderChooser {
             }
 
             NativeVideo.Shader.CRT -> {
-                ShaderConfig.CRT
+                ShaderConfig.CRT(NativeVideo.consoleSizes(system.id.name))
             }
 
             NativeVideo.Shader.LCD -> {
-                ShaderConfig.LCD
+                ShaderConfig.LCD(NativeVideo.consoleSizes(system.id.name))
             }
 
             NativeVideo.Shader.SHARP -> {

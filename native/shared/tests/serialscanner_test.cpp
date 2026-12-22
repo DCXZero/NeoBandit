@@ -29,6 +29,7 @@ TEST_CASE("bytes needed cover the whole search") {
     CHECK(bytesNeeded("GAME.BIN") == 73632);
     CHECK(bytesNeeded("game.pbp") == 2102272);
     CHECK(bytesNeeded("game.3ds") == 0x1150 + 10);
+    CHECK(bytesNeeded("game.cci") == 0x1150 + 10);
 }
 
 TEST_CASE("PlayStation serial") {
