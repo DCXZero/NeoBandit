@@ -257,6 +257,18 @@ TEST_CASE("gamepad") {
         CHECK_FALSE(next().has_value());
         pad.button(SDL_GAMEPAD_BUTTON_GUIDE, true);
         CHECK(next() == SDL_GAMEPAD_BUTTON_GUIDE);
+        // Let go while nobody was looking: it can be pressed again.
+        pad.axis(SDL_GAMEPAD_AXIS_LEFTY, -1);
+        CHECK(next() == axisCode(SDL_GAMEPAD_AXIS_LEFTY, false));
+        pad.axis(SDL_GAMEPAD_AXIS_LEFTY, 0);
+        eachEvent([](const SDL_Event&) {});
+        controls.listen("1234-5678");
+        pad.axis(SDL_GAMEPAD_AXIS_LEFTY, -1);
+        CHECK(next() == axisCode(SDL_GAMEPAD_AXIS_LEFTY, false));
+        // Still pushed when asked: it isn't the answer.
+        controls.listen("1234-5678");
+        pad.axis(SDL_GAMEPAD_AXIS_LEFTY, -0.9f);
+        CHECK_FALSE(next().has_value());
         controls.listen("another");
         pad.button(SDL_GAMEPAD_BUTTON_BACK, true);
         CHECK_FALSE(next().has_value());

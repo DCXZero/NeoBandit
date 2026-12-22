@@ -91,8 +91,9 @@ bool CheatStore::change(CheatList changed) {
 void CheatStore::restore() {
     download([this](CheatList found) {
         int count = 0;
-        change(cheats::restoreDatabase(list, found, count));
+        const bool saved = change(cheats::restoreDatabase(list, found, count));
         emit restored(count);
+        if (!saved) emit failed("The cheats couldn't be saved. They'll be here until the game is closed.");
     });
 }
 

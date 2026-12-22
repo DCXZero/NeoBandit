@@ -92,6 +92,7 @@ Controls::~Controls() {
 void Controls::setGame(const lemuroid::catalog::GameSystem* system, const lemuroid::catalog::SystemCoreConfig* config,
                        lemuroid::input::Remaps gameRemaps) {
     releaseAll();
+    lookAtAxes();
     remaps = std::move(gameRemaps);
     sent = {};
     controllers = {};
@@ -189,7 +190,20 @@ std::optional<std::pair<Action, bool>> Controls::shortcut(const SDL_Event& event
     return std::pair(*action, change->second);
 }
 
-void Controls::listen(const std::string& id) { listened = id; }
+void Controls::lookAtAxes() {
+    for (auto& pad : pads) {
+        pad.axes = 0;
+        if (pad.gamepad == nullptr) continue;
+        for (int code = FIRST_AXIS_CODE; code < axisCode(SDL_GAMEPAD_AXIS_COUNT, false); code++) {
+            if (axisAmount(pad.gamepad, code) > PRESSED + 0.1f) pad.axes |= bit(unsigned(code - FIRST_AXIS_CODE));
+        }
+    }
+}
+
+void Controls::listen(const std::string& id) {
+    listened = id;
+    lookAtAxes();
+}
 
 std::optional<int> Controls::pressed(const SDL_Event& event) {
     if (event.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN) {

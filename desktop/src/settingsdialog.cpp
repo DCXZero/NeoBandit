@@ -92,6 +92,8 @@ SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, const
     names->setCurrentRow(0);
 
     auto* buttons = new QDialogButtonBox(QDialogButtonBox::Close);
+    // Enter on a button of the controls would close the window.
+    buttons->button(QDialogButtonBox::Close)->setAutoDefault(false);
     connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::close);
     auto* middle = new QHBoxLayout;
     middle->addWidget(names);

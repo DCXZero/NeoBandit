@@ -80,9 +80,9 @@ void Player::setControls(ControlsConfig config) {
 
 void Player::listenTo(const std::string& gamepadId) {
     post([this, gamepadId] {
-        controls->listen(gamepadId);
         // What was pressed until now isn't the answer.
         SDL_FlushEvents(SDL_EVENT_GAMEPAD_AXIS_MOTION, SDL_EVENT_GAMEPAD_BUTTON_UP);
+        controls->listen(gamepadId);
         listening = !gamepadId.empty();
     });
 }

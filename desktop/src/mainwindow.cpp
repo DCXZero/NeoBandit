@@ -112,8 +112,8 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     });
     connect(player.get(), &Player::gamepadsChanged, this, [this](const std::vector<Controls::Gamepad>& now) { gamepads = now; });
     connect(player.get(), &Player::shortcut, this, [this](Action action, bool down) {
-        // A dialog is in front.
-        if (playing && (!behindDialog || !down)) run(action, down);
+        // A dialog or a menu is in front.
+        if (playing && ((!behindDialog && QApplication::activePopupWidget() == nullptr) || !down)) run(action, down);
     });
     updateControls();
     player->setShowFps(settings.showFps());
@@ -530,16 +530,19 @@ void MainWindow::showCheats() {
     }
     if (!cheatStore) {
         const auto* game = library.find(playingPath);
-        cheatStore = std::make_unique<CheatStore>(data, *playingSystem, playingTitle, game != nullptr ? QStringList(game->coverName) : QStringList());
+        cheatStore = std::make_shared<CheatStore>(data, *playingSystem, playingTitle, game != nullptr ? QStringList(game->coverName) : QStringList());
     }
     static const QRegularExpression tags("\\s*[(\\[][^)\\]]*[)\\]]");
     const auto name = QString(playingTitle).remove(tags).trimmed();
     const auto page = "https://duckduckgo.com/?q=" + QString::fromLatin1(QUrl::toPercentEncoding("!ducky site:gamehacking.org " + name + ' ' + systemName(*playingSystem)));
-    CheatsDialog dialog(*cheatStore, cheatsOn, page, this);
-    connect(&dialog, &CheatsDialog::changed, this, [this] {
+    const auto store = cheatStore;
+    CheatsDialog dialog(*store, cheatsOn, page, this);
+    connect(&dialog, &CheatsDialog::changed, this, [this, store] {
+        // The game ended with the window open.
+        if (store != cheatStore) return;
         std::vector<std::string> codes;
         // In the list's order, however they were turned on.
-        for (const auto& cheat : cheatStore->cheats()) {
+        for (const auto& cheat : store->cheats()) {
             if (std::ranges::any_of(cheatsOn, [&](const auto& on) { return lemuroid::cheats::sameCheat(on, cheat); })) codes.push_back(cheat.code);
         }
         player->setCheats(std::move(codes));
@@ -621,6 +624,8 @@ void MainWindow::gameStarted(const QString& path, const QString& systemId, const
     const auto* game = library.find(path);
     playingPath = game != nullptr ? path : QString();
     playingTitle = game != nullptr ? game->title : title;
+    // Every game starts with its cheats off.
+    cheatsOn.clear();
     slot = 0;
     slotActions->actions().first()->setChecked(true);
     setWindowTitle(title + " - " + NAME);
@@ -639,13 +644,15 @@ void MainWindow::gameStopped(qint64 seconds) {
     playing = paused = keyboardGame = touchGame = false;
     playingPath.clear();
     playingSystem = nullptr;
-    // Every game starts with its cheats off.
-    cheatsOn.clear();
-    // A dialog may still be using it.
-    if (cheatStore) cheatStore.release()->deleteLater();
+    cheatStore.reset();
     // Its questions and lists have nothing to change any more.
-    if (auto* dialog = findChild<CheatsDialog*>()) dialog->close();
-    if (auto* dialog = findChild<FbneoCheatsDialog*>()) dialog->close();
+    const auto closeAll = [](QDialog* dialog) {
+        if (dialog == nullptr) return;
+        for (auto* question : dialog->findChildren<QDialog*>()) question->close();
+        dialog->close();
+    };
+    closeAll(findChild<CheatsDialog*>());
+    closeAll(findChild<FbneoCheatsDialog*>());
     updateActions();
     // Another game is starting in its place.
     if (launches > 0) return;

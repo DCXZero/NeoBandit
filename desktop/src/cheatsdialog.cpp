@@ -18,6 +18,7 @@
 #include <QPlainTextEdit>
 #include <QPushButton>
 #include <QSaveFile>
+#include <QScrollBar>
 #include <QTreeWidget>
 #include <QUrl>
 #include <QVBoxLayout>
@@ -64,6 +65,8 @@ QTreeWidget* cheatTree(int columns) {
 
 QDialogButtonBox* closeButton(QDialog* dialog) {
     auto* buttons = new QDialogButtonBox(QDialogButtonBox::Close);
+    // Enter in the search line would close the window.
+    buttons->button(QDialogButtonBox::Close)->setAutoDefault(false);
     QObject::connect(buttons, &QDialogButtonBox::rejected, dialog, &QDialog::close);
     return buttons;
 }
@@ -189,7 +192,7 @@ CheatsDialog::CheatsDialog(CheatStore& store, CheatList& on, const QString& game
     });
     connect(&store, &CheatStore::restored, this, [this](int count) {
         show();
-        message->setText(count == 0 ? QString("All of RetroArch's cheats are already here.") : QString("Restored %1 cheats.").arg(count));
+        message->setText(count == 0 ? QString("All of RetroArch's cheats are already here.") : count == 1 ? QString("Restored 1 cheat.") : QString("Restored %1 cheats.").arg(count));
     });
     updateButtons();
     message->setText("Looking for cheats...");
@@ -198,6 +201,7 @@ CheatsDialog::CheatsDialog(CheatStore& store, CheatList& on, const QString& game
 
 void CheatsDialog::show() {
     const QSignalBlocker quiet(tree);
+    const int scrolled = tree->verticalScrollBar()->value();
     tree->clear();
     const auto& list = store.cheats();
     for (const bool own : {true, false}) {
@@ -224,6 +228,9 @@ void CheatsDialog::show() {
     if (list.empty()) message->setText("No cheats found for this game. You can add your own.");
     filter();
     updateButtons();
+    // Where it was: the list may be long.
+    tree->doItemsLayout();
+    tree->verticalScrollBar()->setValue(scrolled);
 }
 
 void CheatsDialog::filter() {
@@ -293,7 +300,10 @@ void CheatsDialog::add() {
     auto list = store.cheats();
     if (contains(list, cheat)) return message->setText("This cheat is already here.");
     list.push_back(std::move(cheat));
+    // The new one is seen.
+    search->clear();
     change(std::move(list));
+    tree->scrollToTop();
 }
 
 void CheatsDialog::edit() {
@@ -327,9 +337,11 @@ void CheatsDialog::importFile() {
     int added = 0;
     auto list = cheats::addImported(store.cheats(), result.cheats, added);
     if (added == 0) return message->setText("No new cheats found in this file.");
+    search->clear();
     change(std::move(list));
+    tree->scrollToTop();
     if (!message->text().isEmpty()) return;
-    message->setText(QString("Imported %1 cheats.").arg(added) +
+    message->setText((added == 1 ? QString("Imported 1 cheat.") : QString("Imported %1 cheats.").arg(added)) +
                      (result.skipped > 0 ? QString(" Skipped %1 that aren't valid codes.").arg(result.skipped) : QString()));
 }
 
@@ -377,15 +389,17 @@ FbneoCheatsDialog::FbneoCheatsDialog(QWidget* parent) : QDialog(parent) {
     layout->addWidget(search);
     layout->addWidget(tree, 1);
     layout->addLayout(bottom);
-    connect(search, &QLineEdit::textChanged, this, [this](const QString& text) {
-        for (int i = 0; i < tree->topLevelItemCount(); i++) {
-            tree->topLevelItem(i)->setHidden(!tree->topLevelItem(i)->text(0).contains(text.trimmed(), Qt::CaseInsensitive));
-        }
-    });
+    connect(search, &QLineEdit::textChanged, this, &FbneoCheatsDialog::filter);
     connect(tree, &QTreeWidget::itemChanged, this, [this](QTreeWidgetItem* item) {
         const auto values = item->data(0, NUMBER_ROLE + 1).toStringList();
         if (values.size() == 2) emit changed(item->data(0, NUMBER_ROLE).toString(), values[item->checkState(0) == Qt::Checked ? 1 : 0]);
     });
+}
+
+void FbneoCheatsDialog::filter() {
+    for (int i = 0; i < tree->topLevelItemCount(); i++) {
+        tree->topLevelItem(i)->setHidden(!tree->topLevelItem(i)->text(0).contains(search->text().trimmed(), Qt::CaseInsensitive));
+    }
 }
 
 void FbneoCheatsDialog::show(const std::vector<cheats::fbneo::Variable>& variables,
@@ -415,6 +429,7 @@ void FbneoCheatsDialog::show(const std::vector<cheats::fbneo::Variable>& variabl
             tree->setItemWidget(item, 1, box);
         }
     }
+    filter();
     message->setText(options.empty() ? "FBNeo has no cheats for this game, or they couldn't be downloaded when it started." : "");
 }
 

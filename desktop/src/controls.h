@@ -96,6 +96,8 @@ private:
     uint32_t remapped(int player, uint32_t buttons) const;
     /** The axis code that has just gone past half way, or come back. */
     std::optional<std::pair<int, bool>> crossed(Pad& pad, const SDL_GamepadAxisEvent& event);
+    /** Looks at where the axes are: they may have moved while nobody took their events. */
+    void lookAtAxes();
     void sendMotion(int player, unsigned source, Stick value, Stick& sent);
     void releaseTouch();
 

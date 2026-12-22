@@ -140,7 +140,8 @@ private:
     const lemuroid::catalog::GameSystem* playingSystem = nullptr;
     /** What the library or its file calls it. */
     QString playingTitle;
-    std::unique_ptr<CheatStore> cheatStore;
+    /** Its window keeps it too: the game may end first. */
+    std::shared_ptr<CheatStore> cheatStore;
     CheatList cheatsOn;
     QElapsedTimer closingFor;
 

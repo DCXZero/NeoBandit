@@ -65,6 +65,8 @@ signals:
     void changed(const QString& key, const QString& value);
 
 private:
+    void filter();
+
     QLineEdit* search;
     QTreeWidget* tree;
     QLabel* message;
