@@ -56,6 +56,16 @@ class GameViewModelSaves(
         if (notify) sideEffects.showToast(appContext.getString(R.string.game_toast_autosave_unreadable))
     }
 
+    // Lemuroid-S: the autosave kept crashing the game: this session's replaces it.
+    @Volatile
+    private var autoSaveCrashed = false
+
+    /** It's kept as a backup whatever its size: the crashes may have had another cause. */
+    fun onAutoSaveCrashed() {
+        autoSaveCrashed = true
+        sideEffects.showToast(appContext.getString(R.string.game_toast_autosave_failed))
+    }
+
     /** Lemuroid-S: the autosave was damaged or kept crashing the game: a backup was loaded instead. */
     fun onAutoSaveFromBackup() {
         sideEffects.showToast(appContext.getString(R.string.game_toast_autosave_backup_loaded))
@@ -191,7 +201,13 @@ class GameViewModelSaves(
         }
         snapshot.autoSave?.let {
             try {
-                statesManager.setAutoSave(game, systemCoreConfig.coreID, it, keepBackup = !autoSaveBackupKept)
+                statesManager.setAutoSave(
+                    game,
+                    systemCoreConfig.coreID,
+                    it,
+                    keepBackup = !autoSaveBackupKept,
+                    evenLarge = autoSaveCrashed,
+                )
                 autoSaveBackupKept = true
             } catch (e: NoStorageException) {
                 Timber.w(e)

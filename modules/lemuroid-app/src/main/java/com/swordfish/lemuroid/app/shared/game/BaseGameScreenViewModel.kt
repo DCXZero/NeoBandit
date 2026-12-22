@@ -204,6 +204,7 @@ class BaseGameScreenViewModel(
         // With a backup loaded, its message says enough.
         if (gameData.autoSaveUnreadable) saves.onAutoSaveUnreadable(notify = !gameData.autoSaveFromBackup)
         if (gameData.autoSaveFromBackup) saves.onAutoSaveFromBackup()
+        if (gameData.autoSaveCrashed) saves.onAutoSaveCrashed()
         viewModelScope.launch { saves.watchStart() }
         viewModelScope.launch {
             gameData.quickSaveData?.let {
