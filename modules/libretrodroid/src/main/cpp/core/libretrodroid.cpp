@@ -73,7 +73,8 @@ size_t LibretroDroid::callback_set_audio_sample_batch(const int16_t *data, size_
 }
 
 void LibretroDroid::callback_retro_set_input_poll() {
-    // Do nothing in here...
+    auto& engine = LibretroDroid::getInstance();
+    if (engine.input) engine.input->poll();
 }
 
 int16_t LibretroDroid::callback_set_input_state(
@@ -268,6 +269,10 @@ void LibretroDroid::onTouchEvent(float xAxis, float yAxis) {
         auto [x, y] = video->getLayout().getRelativePosition(xAxis, yAxis);
         input->onMotionEvent(0, Input::MOTION_SOURCE_POINTER, x, y);
     }
+}
+
+void LibretroDroid::setTouchPad(uint32_t buttons, float leftX, float leftY, float rightX, float rightY) {
+    if (input) input->setTouchPad(buttons, leftX, leftY, rightX, rightY);
 }
 
 void LibretroDroid::onButton(unsigned int port, int retroId, bool pressed) {
@@ -624,6 +629,7 @@ void LibretroDroid::step() {
             (fastForwarding && (!showNewPicture || i + 1 < totalRuns)) ||
             (!fastForwarding && halfFrameRate && i + 1 < totalRuns);
         Environment::getInstance().setVideoEnabled(!skipVideoForCurrentRun);
+        if (input) input->startRun();
         core->retro_run();
         emulatedFrames++;
     }

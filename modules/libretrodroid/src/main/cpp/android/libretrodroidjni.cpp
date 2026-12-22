@@ -385,6 +385,18 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_onTouchEve
     LibretroDroid::getInstance().onTouchEvent(xAxis, yAxis);
 }
 
+JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_setTouchPad(
+    JNIEnv* env,
+    jclass obj,
+    jint buttons,
+    jfloat leftX,
+    jfloat leftY,
+    jfloat rightX,
+    jfloat rightY
+) {
+    LibretroDroid::getInstance().setTouchPad(static_cast<uint32_t>(buttons), leftX, leftY, rightX, rightY);
+}
+
 JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_onKeyboardEvent(
     JNIEnv* env,
     jclass obj,

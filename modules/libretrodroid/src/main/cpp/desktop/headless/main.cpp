@@ -55,6 +55,8 @@ struct Press {
     unsigned duration = 1;
     unsigned port = 0;
     int button = 0;
+    /** A touch pressed and let go before the core sees the frame (--tap). */
+    bool tap = false;
 };
 
 struct Options {
@@ -97,6 +99,8 @@ struct Options {
         "  --option KEY=VALUE     core option, repeatable\n"
         "  --press F:BUTTON[:N[:PORT]]  hold BUTTON from frame F for N frames (default 1), repeatable;\n"
         "                         buttons: a b x y l r l2 r2 l3 r3 start select up down left right\n"
+        "  --tap F:BUTTON         taps the touch controls between frame F-1 and F, too short to be seen\n"
+        "                         held (the engine must still count it), repeatable\n"
         "  --cheat CODE           turns on a cheat (libretro format, lines joined with +), repeatable\n"
         "  --expect-sram OFFSET=BYTE  fail unless save memory holds BYTE (hex) at OFFSET after the run\n"
         "  --expect-ram OFFSET=BYTE   the same for system RAM, OFFSET in hex (repeatable)\n"
@@ -206,6 +210,16 @@ Options parseOptions(int argc, char** argv) {
             if (parts.size() > 2) press.duration = std::max(1u, parseUnsigned(parts[2], "press frames"));
             if (parts.size() > 3) press.port = parseUnsigned(parts[3], "press port");
             if (press.port > 3) usage("--press port is 0 to 3");
+            options.presses.push_back(press);
+        }
+        else if (arg == "--tap") {
+            auto parts = split(value(), ':');
+            if (parts.size() != 2) usage("--tap takes FRAME:BUTTON");
+            Press press;
+            press.frame = parseUnsigned(parts[0], "tap frame");
+            press.button = buttonId(parts[1]);
+            press.duration = 2;
+            press.tap = true;
             options.presses.push_back(press);
         }
         else if (arg == "--cheat") options.cheats.push_back(value());
@@ -572,6 +586,12 @@ private:
     void applyInput(unsigned frame) {
         auto& engine = LibretroDroid::getInstance();
         for (const Press& press : options.presses) {
+            if (press.tap) {
+                if (frame != press.frame) continue;
+                engine.setTouchPad(1u << press.button, 0, 0, 0, 0);
+                engine.setTouchPad(0, 0, 0, 0, 0);
+                continue;
+            }
             if (frame == press.frame) engine.onButton(press.port, press.button, true);
             if (frame == press.frame + press.duration) engine.onButton(press.port, press.button, false);
         }
@@ -591,7 +611,7 @@ private:
         // Input is released, then replayed from the state's frame exactly as in the first run.
         for (const Press& press : options.presses) engine.onButton(press.port, press.button, false);
         for (const Press& press : options.presses) {
-            if (press.frame < stateFrame && stateFrame < press.frame + press.duration) {
+            if (!press.tap && press.frame < stateFrame && stateFrame < press.frame + press.duration) {
                 engine.onButton(press.port, press.button, true);
             }
         }

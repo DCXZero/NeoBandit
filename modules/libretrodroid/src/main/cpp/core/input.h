@@ -58,6 +58,22 @@ public:
     /** [retroId]: a RETRO_DEVICE_ID_JOYPAD_* id, or one of the diagonal ids above. */
     void onButton(unsigned int port, int retroId, bool pressed);
     void onMotionEvent(int port, int motionSource, float xAxis, float yAxis);
+
+    /**
+     * Lemuroid-S: everything the touch controls hold right now, on the first port, on top of what a
+     * gamepad holds there. [buttons]: one bit per RETRO_DEVICE_ID_JOYPAD_*; sticks: -1..1, y down.
+     * Any thread. A tap the core had no time to see still counts (see [startRun]).
+     */
+    void setTouchPad(uint32_t buttons, float leftX, float leftY, float rightX, float rightY);
+
+    /**
+     * Before every retro_run: takes in what the touch controls did since the last one. A new press
+     * stays visible for two runs even when it's let go sooner: a quick tap can begin and end
+     * between two frames, and many games only read the buttons every other frame.
+     */
+    void startRun();
+    /** When the core asks for fresh input: takes in what was pressed since the run started. */
+    void poll();
     /** Releases every key and centers every axis. */
     void reset();
 
@@ -68,6 +84,32 @@ private:
 
     static constexpr int MAX_PORTS = 4;
     GamePadState pads[MAX_PORTS];
+
+    struct Stick {
+        float x = 0, y = 0;
+        bool pushed() const { return x != 0 || y != 0; }
+    };
+
+    /** The touch controls and the touchscreen. Bits after the buttons' stand for what else is held. */
+    struct TouchState {
+        static constexpr uint32_t LEFT_STICK = 1u << 16;
+        static constexpr uint32_t RIGHT_STICK = 1u << 17;
+        static constexpr uint32_t POINTER = 1u << 18;
+
+        /** Held now. */
+        uint32_t live = 0;
+        /** Newly pressed since the core last looked; seen by the current run; seen by the one before. */
+        uint32_t pending = 0, current = 0, previous = 0;
+        /** What the core sees until it looks again. */
+        uint32_t visible = 0;
+        /** Where each stick and the pointer are, or were last when let go. */
+        Stick left, right, pointer;
+        Stick visibleLeft, visibleRight, visiblePointer;
+    };
+    TouchState touch;
+
+    void setTouchHeld(uint32_t held, uint32_t of);
+    void showTouch();
     // Events come from the UI thread while the core reads the state on the GL thread.
     std::mutex lock;
 };

@@ -234,6 +234,26 @@ class GLRetroView(
         queueEvent { LibretroDroid.onMotionEvent(port, source, xAxis, yAxis) }
     }
 
+    /**
+     * Lemuroid-S: everything the on-screen controls hold right now: a bit per libretro button
+     * (RETRO_DEVICE_ID_JOYPAD_*, remaps already applied) and both sticks (-1..1, y down). It goes
+     * straight to the emulator without waiting for its thread, so the next frame has it.
+     */
+    fun setTouchPad(buttons: Int, leftX: Float, leftY: Float, rightX: Float, rightY: Float) {
+        LibretroDroid.setTouchPad(buttons, leftX, leftY, rightX, rightY)
+    }
+
+    /** Lemuroid-S: a touch on the game's own touchscreen, in this view's pixels. */
+    fun touchScreen(x: Float, y: Float) {
+        val position = normalizeTouchCoordinates(x, y)
+        LibretroDroid.onTouchEvent(position.x, position.y)
+    }
+
+    /** Lemuroid-S: the finger is off the game's touchscreen. */
+    fun releaseScreen() {
+        LibretroDroid.onTouchEvent(TOUCH_EVENT_OUTSIDE.x, TOUCH_EVENT_OUTSIDE.y)
+    }
+
     override fun onTouchEvent(event: MotionEvent?): Boolean {
         val position = when (event?.actionMasked) {
             MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE -> {

@@ -48,10 +48,17 @@ check() {
     fi
 }
 
+if output=$("$BUILD/input-test" 2>&1); then echo "ok    input"; else
+    echo "FAIL  input"; echo "$output"; failures=$((failures + 1))
+fi
+
 ALL=(--frames 300 --press 100:a:30 --expect-picture --expect-audio --expect-input --check-state --check-sram)
 check "fceumm (NES)" --core "$WORK/cores/fceumm_libretro.so" --game "$WORK/roms/test.nes" "${ALL[@]}"
 check "gambatte (GB)" --core "$WORK/cores/gambatte_libretro.so" --game "$WORK/roms/test.gb" "${ALL[@]}"
 check "mgba (GB)" --core "$WORK/cores/mgba_libretro.so" --game "$WORK/roms/test.gb" "${ALL[@]}"
+# A tap of the touch controls that starts and ends between two frames.
+check "touch tap (NES)" --core "$WORK/cores/fceumm_libretro.so" --game "$WORK/roms/test.nes" \
+    --frames 150 --tap 100:a --expect-input
 # Cheats (only cheats that are on are sent, see LibretroDroid::setCheats): each sets the test ROM's
 # save-memory counter. fceumm's cheat replaces reads, so the game's increment stores one more.
 check "cheat fceumm (NES raw)" --core "$WORK/cores/fceumm_libretro.so" --game "$WORK/roms/test.nes" \

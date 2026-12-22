@@ -118,6 +118,8 @@ public:
     void onKeyboardEvent(bool down, unsigned int keycode, unsigned int character);
     void onMotionEvent(unsigned int port, unsigned int source, float xAxis, float yAxis);
     void onTouchEvent(float xAxis, float yAxis);
+    /** Lemuroid-S: what the touch controls hold (see Input::setTouchPad). From the UI thread. */
+    void setTouchPad(uint32_t buttons, float leftX, float leftY, float rightX, float rightY);
 
     void refreshAspectRatio();
     float getAspectRatio();
