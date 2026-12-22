@@ -49,7 +49,7 @@ private:
     void start();
 
     TimePoint lastFrame = MIN_TIME;
-    Duration sampleInterval;
+    Duration sampleInterval {};
 };
 
 }

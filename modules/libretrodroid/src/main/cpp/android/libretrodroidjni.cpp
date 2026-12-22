@@ -105,7 +105,8 @@ JNIEXPORT jobjectArray JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_ge
     jmethodID variableMethodID = env->GetMethodID(variableClass, "<init>", "()V");
 
     auto variables = Environment::getInstance().getVariables();
-    jobjectArray result = env->NewObjectArray(variables.size(), variableClass, nullptr);
+    jobjectArray result = env->NewObjectArray(static_cast<jsize>(variables.size()), variableClass, nullptr);
+    if (result == nullptr) return nullptr;
 
     for (int i = 0; i < variables.size(); i++) {
         jobject jVariable = env->NewObject(variableClass, variableMethodID);
@@ -143,7 +144,8 @@ JNIEXPORT jobjectArray JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_ge
     jclass variableClass = env->FindClass("[Lcom/swordfish/libretrodroid/Controller;");
 
     auto controllers = Environment::getInstance().getControllers();
-    jobjectArray result = env->NewObjectArray(controllers.size(), variableClass, nullptr);
+    jobjectArray result = env->NewObjectArray(static_cast<jsize>(controllers.size()), variableClass, nullptr);
+    if (result == nullptr) return nullptr;
 
     for (int i = 0; i < controllers.size(); i++) {
         jclass variableClass2 = env->FindClass("com/swordfish/libretrodroid/Controller");
@@ -152,6 +154,7 @@ JNIEXPORT jobjectArray JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_ge
             variableClass2,
             nullptr
         );
+        if (controllerArray == nullptr) return nullptr;
         jmethodID variableMethodID = env->GetMethodID(variableClass2, "<init>", "()V");
 
         for (int j = 0; j < controllers[i].size(); j++) {
@@ -197,6 +200,7 @@ JNIEXPORT jboolean JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_unseri
     try {
         jboolean isCopy = JNI_FALSE;
         jbyte* data = env->GetByteArrayElements(state, &isCopy);
+        if (data == nullptr) throw std::bad_alloc();
         jsize size = env->GetArrayLength(state);
 
         bool result = LibretroDroid::getInstance().unserializeState(data, size);
@@ -219,7 +223,9 @@ JNIEXPORT jbyteArray JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_seri
         auto [data, size] = LibretroDroid::getInstance().serializeState();
         std::unique_ptr<int8_t[]> owned(data);
 
-        jbyteArray result = env->NewByteArray(size);
+        // Lemuroid-S: a big state may not fit in Java's memory: an error, not a crash.
+        jbyteArray result = env->NewByteArray(static_cast<jsize>(size));
+        if (result == nullptr) throw std::bad_alloc();
         env->SetByteArrayRegion(result, 0, size, owned.get());
 
         return result;
@@ -290,6 +296,7 @@ JNIEXPORT jboolean JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_unseri
     try {
         jboolean isCopy = JNI_FALSE;
         jbyte* data = env->GetByteArrayElements(sram, &isCopy);
+        if (data == nullptr) throw std::bad_alloc();
         jsize size = env->GetArrayLength(sram);
 
         bool loaded = LibretroDroid::getInstance().unserializeSRAM(data, size);
@@ -312,7 +319,9 @@ JNIEXPORT jbyteArray JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_seri
         auto [data, size] = LibretroDroid::getInstance().serializeSRAM();
         std::unique_ptr<int8_t[]> owned(data);
 
-        jbyteArray result = env->NewByteArray(size);
+        // Lemuroid-S: a big state may not fit in Java's memory: an error, not a crash.
+        jbyteArray result = env->NewByteArray(static_cast<jsize>(size));
+        if (result == nullptr) throw std::bad_alloc();
         env->SetByteArrayRegion(result, 0, size, (jbyte *) owned.get());
 
         return result;
@@ -526,6 +535,8 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_loadGameFr
         // game is unloaded (it was never freed), and freed at once if loading fails.
         std::unique_ptr<int8_t[]> data(new int8_t[size]);
         env->GetByteArrayRegion(gameFileBytes, 0, size, data.get());
+        // One step for whoever unloads the core meanwhile.
+        auto loading = LibretroDroid::getInstance().lockLoading();
         LibretroDroid::getInstance().loadGameFromBytes(data.get(), size);
         LibretroDroid::getInstance().keepGameBytes(std::move(data));
     } catch (std::exception &exception) {
@@ -565,7 +576,7 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_loadGameFr
             ));
 
             int fileDescriptor = env->CallIntMethod(item, getFileDescriptorMethodID);
-            virtualFiles.emplace_back(VFSFile(virtualFileName.stdString(), fileDescriptor));
+            virtualFiles.emplace_back(virtualFileName.stdString(), fileDescriptor);
         });
 
         JniString linkDirectoryPath(env, linkDirectory);
@@ -714,6 +725,7 @@ JNIEXPORT jlongArray JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_getF
         static_cast<jlong>(fps * 1000.0 + 0.5),
     };
     jlongArray result = env->NewLongArray(3);
+    if (result == nullptr) return nullptr;
     env->SetLongArrayRegion(result, 0, 3, values);
     return result;
 }
@@ -725,6 +737,7 @@ JNIEXPORT jintArray JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_getJo
     const auto& buttons = Environment::getInstance().getJoypadButtons();
     std::vector<jint> values(buttons.begin(), buttons.end());
     jintArray result = env->NewIntArray(static_cast<jsize>(values.size()));
+    if (result == nullptr) return nullptr;
     env->SetIntArrayRegion(result, 0, static_cast<jsize>(values.size()), values.data());
     return result;
 }

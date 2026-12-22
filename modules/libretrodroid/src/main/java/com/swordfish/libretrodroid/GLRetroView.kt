@@ -496,7 +496,12 @@ class GLRetroView(
 
     // These functions are called from the GL thread.
     private fun initializeCore() = catchExceptions {
-        if (isGameLoaded) return@catchExceptions
+        if (isGameLoaded) {
+            // Lemuroid-S: Android took the graphics context away while the game was in the background:
+            // everything drawn with is made again (the screen stayed black).
+            LibretroDroid.onSurfaceCreated()
+            return@catchExceptions
+        }
         when {
             data.gameFilePath != null -> loadGameFromPath(data.gameFilePath!!)
             data.gameFileBytes != null -> loadGameFromBytes(data.gameFileBytes!!)

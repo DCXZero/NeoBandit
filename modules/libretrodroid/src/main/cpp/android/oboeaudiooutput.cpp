@@ -37,6 +37,7 @@ int32_t OboeAudioOutput::open(AudioSource* newSource, bool newLowLatency, int32_
 }
 
 int32_t OboeAudioOutput::openStream() {
+    std::lock_guard<std::mutex> lock(streamLock);
     oboe::AudioStreamBuilder builder;
     builder.setChannelCount(2);
     builder.setDirection(oboe::Direction::Output);
@@ -62,10 +63,12 @@ int32_t OboeAudioOutput::openStream() {
 }
 
 void OboeAudioOutput::start() {
+    std::lock_guard<std::mutex> lock(streamLock);
     if (stream != nullptr) stream->requestStart();
 }
 
 void OboeAudioOutput::stop() {
+    std::lock_guard<std::mutex> lock(streamLock);
     if (stream != nullptr) stream->requestStop();
 }
 

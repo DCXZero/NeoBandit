@@ -139,7 +139,7 @@ JNIEXPORT jintArray JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeLibr
             for (size_t index : group.data) encoded.push_back(static_cast<jint>(index));
         }
         jintArray result = env->NewIntArray(static_cast<jsize>(encoded.size()));
-    if (result == nullptr) return nullptr; // OutOfMemoryError pending
+        if (result == nullptr) return nullptr; // OutOfMemoryError pending
         env->SetIntArrayRegion(result, 0, static_cast<jsize>(encoded.size()), encoded.data());
         return result;
     });

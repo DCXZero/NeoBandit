@@ -16,6 +16,9 @@
  */
 
 #include "framebufferrenderer.h"
+
+#include <algorithm>
+
 #include "es3utils.h"
 #include "../../log.h"
 
@@ -30,8 +33,8 @@ FramebufferRenderer::FramebufferRenderer(
 ) {
     this->depth = depth;
     this->stencil = stencil;
-    this->width = width;
-    this->height = height;
+    this->width = std::max(width, 1u);
+    this->height = std::max(height, 1u);
     this->shaders = std::move(shaders);
 
     initializeBuffers();
@@ -47,6 +50,10 @@ void FramebufferRenderer::onNewFrame(const void *data, unsigned width, unsigned 
 }
 
 void FramebufferRenderer::initializeBuffers() {
+    // Lemuroid-S: the old ones are freed, or every change of resolution or filter kept their memory.
+    if (framebuffers) {
+        for (auto& pass : *framebuffers) ES3Utils::deleteFramebuffer(std::move(pass));
+    }
     framebuffers = ES3Utils::buildShaderPasses(width, height, shaders);
 
     ES3Utils::deleteFramebuffer(std::move(framebuffer));
@@ -73,6 +80,8 @@ void FramebufferRenderer::setPixelFormat(int pixelFormat) {
 }
 
 void FramebufferRenderer::updateRenderedResolution(unsigned int width, unsigned int height) {
+    // A picture without a size can't have a framebuffer: the last one stays.
+    if (width == 0 || height == 0) return;
     if (this->width != width || this->height != height) {
         this->width = width;
         this->height = height;

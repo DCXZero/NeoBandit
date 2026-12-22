@@ -23,6 +23,7 @@
 
 #include "vfs/vfs_implementation.h"
 #include "saf/vfs_implementation_saf.h"
+#include <cerrno>
 #include <cstring>
 #include <pthread.h>
 #include "log.h"
@@ -109,6 +110,7 @@ int64_t VFS::read(struct retro_vfs_file_handle *stream, void *s, uint64_t len) {
         uint64_t done = 0;
         while (done < len) {
             ssize_t count = pread(handle.fd, static_cast<uint8_t*>(s) + done, len - done, handle.position + done);
+            if (count < 0 && errno == EINTR) continue;
             if (count < 0) return -1;
             if (count == 0) break;
             done += static_cast<uint64_t>(count);
@@ -131,6 +133,7 @@ int64_t VFS::write(struct retro_vfs_file_handle *stream, const void *s, uint64_t
         uint64_t done = 0;
         while (done < len) {
             ssize_t count = pwrite(handle.fd, static_cast<const uint8_t*>(s) + done, len - done, handle.position + done);
+            if (count < 0 && errno == EINTR) continue;
             if (count <= 0) return -1;
             done += static_cast<uint64_t>(count);
         }
@@ -464,6 +467,7 @@ bool VFS::isSafDirectory(struct retro_vfs_dir_handle* dir) {
 }
 
 VFSFile* VFS::findVirtualFile(const char *path) {
+    if (path == nullptr) return nullptr;
     for (auto& virtualFile : virtualFiles) {
         if (strcmp(path, virtualFile.getFileName().data()) == 0) {
             return &virtualFile;

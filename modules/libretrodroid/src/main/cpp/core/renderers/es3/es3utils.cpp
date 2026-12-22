@@ -15,6 +15,7 @@
  *     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <algorithm>
 #include <cmath>
 #include <stdexcept>
 #include "es3utils.h"
@@ -103,10 +104,10 @@ std::unique_ptr<ES3Utils::Framebuffers> ES3Utils::buildShaderPasses(
     auto result = std::make_unique<std::vector<std::unique_ptr<ES3Utils::Framebuffer>>>();
     auto passes = shaders.passes;
 
-    for (int i = 0; i < passes.size() - 1; ++i) {
+    for (size_t i = 0; i + 1 < passes.size(); ++i) {
         auto pass = passes[i];
-        unsigned int passWidth = std::lround(width * pass.scale);
-        unsigned int passHeight = std::lround(height * pass.scale);
+        unsigned int passWidth = std::max(std::lround(width * pass.scale), 1L);
+        unsigned int passHeight = std::max(std::lround(height * pass.scale), 1L);
 
         std::unique_ptr<ES3Utils::Framebuffer> data = ES3Utils::createFramebuffer(
             passWidth,

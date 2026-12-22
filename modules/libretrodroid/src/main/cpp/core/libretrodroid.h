@@ -80,6 +80,14 @@ public:
     // A copy of one of the core's memories (RETRO_MEMORY_*); empty when the core has none.
     std::vector<uint8_t> readMemory(unsigned id);
     bool unserializeSRAM(int8_t *data, size_t size);
+    /**
+     * Lemuroid-S: held while a core is created, loads a game or is unloaded, which happen on different
+     * threads. Kept apart from coreLock, so nothing else waits for a slow load.
+     */
+    std::unique_lock<std::recursive_mutex> lockLoading() {
+        return std::unique_lock<std::recursive_mutex>(loadingLock);
+    }
+
     void keepGameBytes(std::unique_ptr<int8_t[]> bytes) { gameBytes = std::move(bytes); }
 
     void onSurfaceCreated();
@@ -166,6 +174,9 @@ private:
     void updateAudioSampleRateMultiplier();
     float findDefaultAspectRatio(const retro_system_av_info &system_av_info);
     void afterGameLoad();
+    void openAudio(const retro_system_timing& timing);
+    /** Lemuroid-S: a new frame rate or sound rate during the game. On the emulation thread. */
+    void applyTiming(const retro_system_timing& timing);
 
 protected:
     static void callback_hw_video_refresh(const void *data, unsigned width, unsigned height, size_t pitch);
@@ -176,12 +187,13 @@ protected:
     static void callback_retro_set_input_poll();
 
 private:
-    unsigned int frameSpeed = 1;
+    // Set from the UI thread, read on the emulation thread (this and the next atomics).
+    std::atomic<unsigned int> frameSpeed { 1 };
     // Lemuroid-S: 30 fps mode: one picture every two frames.
     bool halfFrameRate = false;
     void rebuildFpsSync();
-    bool audioEnabled = true;
-    float audioVolume = 1.0f;
+    std::atomic<bool> audioEnabled { true };
+    std::atomic<float> audioVolume { 1.0f };
     bool skipVideoForCurrentRun = false;
     // Lemuroid-S fast-forward pacing (see step()).
     static constexpr double FAST_FORWARD_PICTURE_SECONDS = 1.0 / 30.0;
@@ -204,7 +216,7 @@ private:
     // The core's normal framerate (e.g. 60.0988 for NES), used for the speed percentage.
     std::atomic<double> targetFps { 0.0 };
     bool preferLowLatencyAudio = false;
-    bool rumbleEnabled = false;
+    std::atomic<bool> rumbleEnabled { false };
 
     ShaderManager::Config fragmentShaderConfig = ShaderManager::Config {
         ShaderManager::Type::SHADER_DEFAULT, { }
@@ -222,6 +234,13 @@ private:
     bool dirtyVideo = false;
 
     std::mutex coreLock;
+    std::recursive_mutex loadingLock;
+    // Guards replacing [audio]; the sound itself never waits for it. Taken after coreLock.
+    std::mutex audioLock;
+    bool audioRunning = false;
+    double coreSampleRate = 0.0;
+    // The core accepted a game (retro_unload_game is only for those).
+    bool gameLoaded = false;
 
     // Lemuroid-S: cheat codes stay alive while set (cores may keep the pointer they are given).
     std::unordered_map<unsigned, std::string> cheatCodes;
@@ -229,6 +248,9 @@ private:
     std::unique_ptr<Core> core;
     // Lemuroid-S: a game loaded from memory, kept while the core runs it.
     std::unique_ptr<int8_t[]> gameBytes;
+    // The same for a game read from a path.
+    std::unique_ptr<char[]> gameContents;
+    std::string gameFilePath;
     std::unique_ptr<Audio> audio;
     std::unique_ptr<Video> video;
     std::unique_ptr<FPSSync> fpsSync;

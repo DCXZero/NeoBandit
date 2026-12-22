@@ -46,6 +46,7 @@ std::vector<uint8_t> bytesFromJava(JNIEnv* env, jbyteArray array) {
 
 jbyteArray bytesToJava(JNIEnv* env, const std::string& bytes) {
     jbyteArray result = env->NewByteArray(static_cast<jsize>(bytes.size()));
+    if (result == nullptr) return nullptr; // OutOfMemoryError pending
     if (!bytes.empty()) env->SetByteArrayRegion(result, 0, static_cast<jsize>(bytes.size()), reinterpret_cast<const jbyte*>(bytes.data()));
     return result;
 }

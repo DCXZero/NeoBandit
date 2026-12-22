@@ -79,7 +79,9 @@ std::vector<fs::path> entries(const std::string& root, const fs::path& folder) {
     std::error_code error;
     fs::directory_iterator it(root + folder.string(), error);
     if (error) return result;
-    for (const auto& entry : it) result.push_back(folder / entry.path().filename());
+    for (; !error && it != fs::directory_iterator(); it.increment(error)) {
+        result.push_back(folder / it->path().filename());
+    }
     std::sort(result.begin(), result.end());
     return result;
 }

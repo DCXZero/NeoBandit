@@ -30,8 +30,8 @@ void ImageRendererES3::onNewFrame(const void *data, unsigned width, unsigned hei
     // Lemuroid-S: converted into our own buffer, never in the core's frame memory (see ES2).
     const void* source = data;
     if (pixelFormat == RETRO_PIXEL_FORMAT_0RGB1555) {
-        convertedFrame.resize(pitch * height);
-        convertDataFrom0RGB1555(data, convertedFrame.data(), pitch * height);
+        convertedFrame.resize(frameSize(width, height, pitch, bytesPerPixel));
+        convertDataFrom0RGB1555(data, convertedFrame.data(), convertedFrame.size());
         data = convertedFrame.data();
     }
 

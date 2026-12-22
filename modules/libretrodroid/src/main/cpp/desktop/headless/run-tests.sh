@@ -52,6 +52,22 @@ if output=$("$BUILD/input-test" 2>&1); then echo "ok    input"; else
     echo "FAIL  input"; echo "$output"; failures=$((failures + 1))
 fi
 
+# The test core (testcore.cpp): unusual but allowed behaviour, at normal speed and fast-forward.
+TEST=(--core "$BUILD/lemuroid-test-core.so" --frames 120 --expect-picture --expect-audio --expect-fps 50
+    --expect-disks 3 --expect-ram 0=1 --expect-ram 1=1 --expect-ram 2=1)
+printf 'game' > "$WORK/roms/test.bin"
+cp "$WORK/roms/test.bin" "$WORK/roms/refuse.bin"
+check "test core" "${TEST[@]}" --game "$WORK/roms/test.bin"
+check "test core, OpenGL ES 2" "${TEST[@]}" --gles 2
+check "test core, fast-forward" "${TEST[@]}" --speed 4
+check "test core, lost graphics context" "${TEST[@]}" --new-surface 60
+for game in refuse missing; do
+    output=$("$RUNNER" --core "$BUILD/lemuroid-test-core.so" --game "$WORK/roms/$game.bin" 2>&1) && status=0 || status=$?
+    if [[ $status == 1 && "$output" == *"error: Cannot"* ]]; then echo "ok    test core, $game game"; else
+        echo "FAIL  test core, $game game"; echo "$output"; failures=$((failures + 1))
+    fi
+done
+
 ALL=(--frames 300 --press 100:a:30 --expect-picture --expect-audio --expect-input --check-state --check-sram)
 check "fceumm (NES)" --core "$WORK/cores/fceumm_libretro.so" --game "$WORK/roms/test.nes" "${ALL[@]}"
 check "gambatte (GB)" --core "$WORK/cores/gambatte_libretro.so" --game "$WORK/roms/test.gb" "${ALL[@]}"

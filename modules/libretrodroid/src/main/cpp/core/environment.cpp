@@ -46,7 +46,7 @@ void Environment::deinitialize() {
     hw_context_reset = nullptr;
     hw_context_destroy = nullptr;
 
-    retro_disk_control_callback = nullptr;
+    diskControl.reset();
     keyboardCallback = nullptr;
 
     savesDirectory = std::string();
@@ -59,11 +59,26 @@ void Environment::deinitialize() {
     useStencil = false;
     bottomLeftOrigin = false;
     screenRotation = 0;
+    screenRotationUpdated = false;
+    videoEnabled = true;
 
     gameGeometryUpdated = false;
     gameGeometryWidth = 0;
     gameGeometryHeight = 0;
     gameGeometryAspectRatio = -1.0f;
+    updatedTiming.reset();
+
+    {
+        // Another game starts from its own options and controllers.
+        std::lock_guard<std::mutex> lock(variablesLock);
+        variables.clear();
+        pendingVariables.clear();
+        dirtyVariables = false;
+    }
+    {
+        std::lock_guard<std::mutex> lock(controllersLock);
+        controllers.clear();
+    }
 
     rumbleStates.fill(libretrodroid::RumbleState {});
 
@@ -90,19 +105,22 @@ void Environment::applyPendingVariables() {
 }
 
 bool Environment::environment_handle_set_variables(const struct retro_variable* received) {
+    if (received == nullptr) return true;
     std::lock_guard<std::mutex> lock(variablesLock);
     applyPendingVariables();
     unsigned count = 0;
     while (received[count].key != nullptr) {
-        LOGD("Received variable %s: %s", received[count].key, received[count].value);
-
         std::string key(received[count].key);
-        std::string description(received[count].value);
-        std::string value(received[count].value);
+        std::string description(received[count].value != nullptr ? received[count].value : "");
+        LOGD("Received variable %s: %s", key.c_str(), description.c_str());
 
-        auto firstValueStart = value.find(';') + 2;
-        auto firstValueEnd = value.find('|', firstValueStart);
-        value = value.substr(firstValueStart, firstValueEnd - firstValueStart);
+        // "Description; first value|second value|...": the first one is the default.
+        std::string value;
+        auto separator = description.find(';');
+        if (separator != std::string::npos) {
+            auto start = description.find_first_not_of(' ', separator + 1);
+            if (start != std::string::npos) value = description.substr(start, description.find('|', start) - start);
+        }
 
         auto currentVariable = variables[key];
         currentVariable.key = key;
@@ -122,6 +140,7 @@ bool Environment::environment_handle_set_variables(const struct retro_variable* 
 }
 
 bool Environment::environment_handle_get_variable(struct retro_variable* requested) {
+    if (requested == nullptr || requested->key == nullptr) return false;
     LOGD("Variable requested %s", requested->key);
     std::lock_guard<std::mutex> lock(variablesLock);
     applyPendingVariables();
@@ -136,7 +155,9 @@ bool Environment::environment_handle_get_variable(struct retro_variable* request
 }
 
 bool Environment::environment_handle_set_controller_info(const struct retro_controller_info* received) {
+    std::lock_guard<std::mutex> lock(controllersLock);
     controllers.clear();
+    if (received == nullptr) return true;
 
     unsigned player = 0;
     while (received[player].types != nullptr) {
@@ -161,6 +182,21 @@ bool Environment::environment_handle_set_controller_info(const struct retro_cont
 }
 
 bool Environment::environment_handle_set_hw_render(struct retro_hw_render_callback* hw_render_callback) {
+    if (hw_render_callback == nullptr) return false;
+    // Lemuroid-S: only OpenGL is drawn here. Saying no lets the core try its next renderer (accepting
+    // Vulkan or Direct3D would crash it at its first frame).
+    switch (hw_render_callback->context_type) {
+        case RETRO_HW_CONTEXT_OPENGL:
+        case RETRO_HW_CONTEXT_OPENGL_CORE:
+        case RETRO_HW_CONTEXT_OPENGLES2:
+        case RETRO_HW_CONTEXT_OPENGLES3:
+        case RETRO_HW_CONTEXT_OPENGLES_VERSION:
+            break;
+        default:
+            LOGW("The core asked for a renderer that isn't supported: %d", hw_render_callback->context_type);
+            return false;
+    }
+
     useHWAcceleration = true;
     useDepth = hw_render_callback->depth;
     useStencil = hw_render_callback->stencil;
@@ -325,8 +361,9 @@ bool Environment::handle_callback_environment(unsigned cmd, void *data) {
         }
 
         case RETRO_ENVIRONMENT_SET_DISK_CONTROL_INTERFACE: {
-            LOGD("Called RETRO_ENVIRONMENT_SET_ROTATION");
-            retro_disk_control_callback = static_cast<struct retro_disk_control_callback*>(data);
+            LOGD("Called RETRO_ENVIRONMENT_SET_DISK_CONTROL_INTERFACE");
+            diskControl.reset();
+            if (data != nullptr) diskControl = *static_cast<const struct retro_disk_control_callback*>(data);
             return true;
         }
 
@@ -341,7 +378,6 @@ bool Environment::handle_callback_environment(unsigned cmd, void *data) {
             LOGD("Called RETRO_ENVIRONMENT_GET_PERF_INTERFACE");
             return false;
 
-            // TODO... RETRO_ENVIRONMENT_SET_SYSTEM_AV_INFO can also change frame-rate
         case RETRO_ENVIRONMENT_SET_SYSTEM_AV_INFO:
         case RETRO_ENVIRONMENT_SET_GEOMETRY: {
             if (data == nullptr) return false;
@@ -352,6 +388,9 @@ bool Environment::handle_callback_environment(unsigned cmd, void *data) {
             gameGeometryWidth = geometry->base_width;
             gameGeometryAspectRatio = geometry->aspect_ratio;
             gameGeometryUpdated = true;
+            if (cmd == RETRO_ENVIRONMENT_SET_SYSTEM_AV_INFO) {
+                updatedTiming = static_cast<const struct retro_system_av_info *>(data)->timing;
+            }
             return true;
         }
 
@@ -483,8 +522,15 @@ retro_keyboard_event_t Environment::getKeyboardCallback() const {
     return keyboardCallback;
 }
 
-struct retro_disk_control_callback* Environment::getRetroDiskControlCallback() const {
-    return retro_disk_control_callback;
+const struct retro_disk_control_callback* Environment::getRetroDiskControlCallback() const {
+    return diskControl ? &*diskControl : nullptr;
+}
+
+bool Environment::takeUpdatedTiming(struct retro_system_timing* timing) {
+    if (!updatedTiming) return false;
+    *timing = *updatedTiming;
+    updatedTiming.reset();
+    return true;
 }
 
 int Environment::getPixelFormat() const {
@@ -531,7 +577,7 @@ float Environment::getGameGeometryAspectRatio() const {
     return gameGeometryAspectRatio;
 }
 
-const std::vector<struct Variable> Environment::getVariables() const {
+std::vector<struct Variable> Environment::getVariables() const {
     std::vector<struct Variable> result;
 
     // Lemuroid-S: read from the app's thread: a copy, with the values still waiting for the core.
@@ -558,7 +604,7 @@ const std::vector<struct Variable> Environment::getVariables() const {
     std::sort(
         result.begin(),
         result.end(),
-        [](struct Variable v1, struct Variable v2) {
+        [](const struct Variable& v1, const struct Variable& v2) {
             return v1.key < v2.key;
         }
     );
@@ -566,7 +612,8 @@ const std::vector<struct Variable> Environment::getVariables() const {
     return result;
 }
 
-const std::vector<std::vector<struct Controller>> &Environment::getControllers() const {
+std::vector<std::vector<struct Controller>> Environment::getControllers() const {
+    std::lock_guard<std::mutex> lock(controllersLock);
     return controllers;
 }
 

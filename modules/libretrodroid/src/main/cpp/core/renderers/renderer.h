@@ -18,6 +18,8 @@
 #ifndef LIBRETRODROID_RENDERER_H
 #define LIBRETRODROID_RENDERER_H
 
+#include <algorithm>
+#include <cstddef>
 #include <cstdint>
 #include <utility>
 #include <vector>
@@ -37,6 +39,15 @@ public:
     };
 
 public:
+    /**
+     * Lemuroid-S: the bytes of a core's picture. The last row ends with its last pixel: a core that
+     * shows part of a bigger picture has no memory for the rest of it (reading it could crash).
+     */
+    static size_t frameSize(unsigned width, unsigned height, size_t pitch, size_t bytesPerPixel) {
+        if (width == 0 || height == 0) return 0;
+        return pitch * (height - 1) + std::min(pitch, width * bytesPerPixel);
+    }
+
     virtual uintptr_t getFramebuffer() = 0;
     virtual uintptr_t getTexture() = 0;
     virtual void updateRenderedResolution(unsigned width, unsigned height) = 0;

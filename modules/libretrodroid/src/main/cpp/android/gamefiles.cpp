@@ -60,6 +60,8 @@ void GameFiles::load(
     bool useVirtualFileSystem
 ) {
     LOGD("Performing libretrodroid loadGameFromVirtualFiles");
+    // The core stays loaded until this ends, also when the player leaves in the middle.
+    auto loading = LibretroDroid::getInstance().lockLoading();
     struct retro_system_info system_info = LibretroDroid::getInstance().getSystemInfo();
 
     if (virtualFiles.empty()) {
@@ -261,6 +263,7 @@ static std::string linkGameFiles(std::vector<VFSFile>& files, const std::string&
 }
 
 void GameFiles::release() {
+    auto loading = LibretroDroid::getInstance().lockLoading();
     linkedGameFiles.clear();
     VFS::getInstance().deinitialize();
 }

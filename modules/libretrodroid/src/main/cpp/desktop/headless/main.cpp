@@ -74,6 +74,10 @@ struct Options {
     std::vector<std::string> cheats;
     std::optional<std::pair<unsigned, int>> expectSram;
     std::vector<std::pair<unsigned, int>> expectRam;
+    unsigned speed = 1;
+    std::optional<unsigned> newSurface;
+    std::optional<unsigned> expectFps;
+    std::optional<unsigned> expectDisks;
     std::optional<std::string> screenshot;
     std::optional<std::string> sramIn;
     std::optional<std::string> sramOut;
@@ -93,7 +97,11 @@ struct Options {
         "  --frames N             frames to run (default 300)\n"
         "  --size WxH             screen size (default 640x480)\n"
         "  --gles 2|3             OpenGL ES version given to the engine (default 3)\n"
-"  --shader NAME          default crt lcd sharp cut cut2 cut3 scale2x xbr (default: default)\n"
+        "  --shader NAME          default crt lcd sharp cut cut2 cut3 scale2x xbr (default: default)\n"
+        "  --speed N              fast-forward speed (default 1)\n"
+        "  --new-surface F        before frame F, the screen is made again as after a lost graphics context\n"
+        "  --expect-fps N         fail unless the game ends at N frames per second (rounded)\n"
+        "  --expect-disks N       fail unless the core offers N disks\n"
         "  --system DIR           system (BIOS) folder (default .)\n"
         "  --saves DIR            saves folder (default .)\n"
         "  --option KEY=VALUE     core option, repeatable\n"
@@ -189,6 +197,10 @@ Options parseOptions(int argc, char** argv) {
             options.glesVersion = parseUnsigned(value(), "--gles");
             if (options.glesVersion != 2 && options.glesVersion != 3) usage("--gles takes 2 or 3");
         }
+        else if (arg == "--speed") options.speed = std::max(1u, parseUnsigned(value(), "--speed"));
+        else if (arg == "--new-surface") options.newSurface = parseUnsigned(value(), "--new-surface");
+        else if (arg == "--expect-fps") options.expectFps = parseUnsigned(value(), "--expect-fps");
+        else if (arg == "--expect-disks") options.expectDisks = parseUnsigned(value(), "--expect-disks");
         else if (arg == "--shader") options.shader = shaderType(value());
         else if (arg == "--system") options.systemDir = value();
         else if (arg == "--saves") options.savesDir = value();
@@ -442,6 +454,7 @@ public:
         engine.onSurfaceCreated();
         engine.onSurfaceChanged(options.width, options.height);
         engine.resume();
+        engine.setFrameSpeed(options.speed);
 
         if (options.sramIn) {
             auto bytes = readFile(*options.sramIn);
@@ -460,6 +473,10 @@ public:
         for (unsigned frame = 0; frame < options.frames; frame++) {
             if (options.checkState && frame == stateFrame) {
                 state = takeBytes(engine.serializeState());
+            }
+            if (options.newSurface == frame) {
+                engine.onSurfaceCreated();
+                engine.onSurfaceChanged(options.width, options.height);
             }
             last = runFrame(frame);
             if (options.checkState && !state.empty() && frame >= stateFrame && frame < stateFrame + replayFrames) {
@@ -492,6 +509,17 @@ public:
                         pressesChangingPicture > 0 ? "ok" : "FAILED", pressesChangingPicture,
                         unsigned(options.presses.size()));
             passed &= pressesChangingPicture > 0;
+        }
+        if (options.expectFps) {
+            bool ok = std::lround(fps) == long(*options.expectFps);
+            std::printf("check frame rate: %s (%.2f)\n", ok ? "ok" : "FAILED", fps);
+            passed &= ok;
+        }
+        if (options.expectDisks) {
+            int disks = engine.availableDisks();
+            bool ok = disks == int(*options.expectDisks);
+            std::printf("check disks: %s (%d)\n", ok ? "ok" : "FAILED", disks);
+            passed &= ok;
         }
         if (options.checkState) passed &= checkState(state, recorded, stateFrame);
         if (options.checkSram) passed &= checkSram();
