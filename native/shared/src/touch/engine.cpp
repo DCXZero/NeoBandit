@@ -274,6 +274,8 @@ Engine::Changes Engine::update() {
             looks[i].pressed = pressed;
             if (movesDpad) pad.buttons |= pressed;
             if (control.direction != Direction::Dpad) {
+                const int stick = control.direction == Direction::RightStick ? 2 : 1;
+                if (finger != nullptr && stick == tilt_.stick) stickTilted = false;
                 moveStick(control.direction != Direction::RightStick, directionVector(pressed));
             }
         } else {
@@ -281,9 +283,8 @@ Engine::Changes Engine::update() {
             if (finger != nullptr) {
                 sticks++;
                 const float radius = std::max(control.rect.width() / 2, 1.0f);
-                auto limit = [](float value) { return std::clamp(value, -1.0f, 1.0f); };
-                const Point value = circleToSquare({limit((finger->x - finger->startX) / radius),
-                                                    limit((finger->startY - finger->y) / radius)});
+                const Point value = circleToSquare({(finger->x - finger->startX) / radius,
+                                                    (finger->startY - finger->y) / radius});
                 looks[i].stick = value;
                 if (finger->stickPressed) held |= control.stickButton;
                 if (stick == tilt_.stick) stickTilted = false;

@@ -22,22 +22,26 @@ import kotlin.math.roundToInt
 internal class TouchShapePainter(
     private val context: Context,
 ) {
-    private data class MaskKey(
+    /** A picture of an icon, or of a shadow ([icon] 0). */
+    private class Mask(
         val icon: Int,
         val width: Int,
         val height: Int,
-        val radius: Float = 0f,
-        val blur: Float = 0f,
+        val radius: Float,
+        val blur: Float,
+        val bitmap: Bitmap,
     )
 
-    private data class HaloKey(
+    private class Halo(
         val radius: Float,
         val blur: Float,
         val color: Int,
+        val shader: Shader,
     )
 
-    private val masks = HashMap<MaskKey, Bitmap>()
-    private val halos = HashMap<HaloKey, Shader>()
+    // Lists: there are only a handful of each, and looking through them makes no garbage.
+    private val masks = ArrayList<Mask>()
+    private val halos = ArrayList<Halo>()
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { strokeCap = Paint.Cap.ROUND }
     private val picture = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
@@ -102,7 +106,7 @@ internal class TouchShapePainter(
                 }
 
                 HALO -> {
-                    halo.shader = halos.getOrPut(HaloKey(radius, blur, color)) { light(radius, blur, color) }
+                    halo.shader = light(radius, blur, color)
                     val x = (left + right) / 2
                     val y = (top + bottom) / 2
                     canvas.translate(x, y)
@@ -131,22 +135,25 @@ internal class TouchShapePainter(
         height: Int,
         radius: Float,
         blur: Float,
-    ): Bitmap =
-        masks.getOrPut(MaskKey(0, width, height, radius, blur)) {
-            val padding = ceil(blur)
-            val size = 2 * padding.toInt()
-            val bitmap =
-                Bitmap.createBitmap(
-                    width.coerceAtLeast(1) + size,
-                    height.coerceAtLeast(1) + size,
-                    Bitmap.Config.ALPHA_8,
-                )
-            val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-            paint.maskFilter = BlurMaskFilter(blur, BlurMaskFilter.Blur.NORMAL)
-            Canvas(bitmap)
-                .drawRoundRect(padding, padding, padding + width, padding + height, radius, radius, paint)
-            bitmap
+    ): Bitmap {
+        for (i in masks.indices) {
+            val mask = masks[i]
+            if (mask.icon == 0 && mask.width == width && mask.height == height && mask.radius == radius &&
+                mask.blur == blur
+            ) {
+                return mask.bitmap
+            }
         }
+        val padding = ceil(blur)
+        val size = 2 * padding.toInt()
+        val bitmap =
+            Bitmap.createBitmap(width.coerceAtLeast(1) + size, height.coerceAtLeast(1) + size, Bitmap.Config.ALPHA_8)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        if (blur > 0f) paint.maskFilter = BlurMaskFilter(blur, BlurMaskFilter.Blur.NORMAL)
+        Canvas(bitmap).drawRoundRect(padding, padding, padding + width, padding + height, radius, radius, paint)
+        masks += Mask(0, width, height, radius, blur, bitmap)
+        return bitmap
+    }
 
     private fun icon(
         icon: Int,
@@ -154,13 +161,18 @@ internal class TouchShapePainter(
     ): Bitmap? {
         val resource = ICONS.getOrNull(icon) ?: return null
         if (size <= 0) return null
-        return masks.getOrPut(MaskKey(icon, size, size)) {
-            val drawable = AppCompatResources.getDrawable(context, resource) ?: return null
-            val drawn = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
-            drawable.setBounds(0, 0, size, size)
-            drawable.draw(Canvas(drawn))
-            drawn.extractAlpha().also { drawn.recycle() }
+        for (i in masks.indices) {
+            val mask = masks[i]
+            if (mask.icon == icon && mask.width == size) return mask.bitmap
         }
+        val drawable = AppCompatResources.getDrawable(context, resource) ?: return null
+        val drawn = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        drawable.setBounds(0, 0, size, size)
+        drawable.draw(Canvas(drawn))
+        val bitmap = drawn.extractAlpha()
+        drawn.recycle()
+        masks += Mask(icon, size, size, 0f, 0f, bitmap)
+        return bitmap
     }
 
     /** Strongest at the button's edge ([radius]), fading in just inside it and out over [blur]. */
@@ -169,16 +181,23 @@ internal class TouchShapePainter(
         blur: Float,
         color: Int,
     ): Shader {
+        for (i in halos.indices) {
+            val halo = halos[i]
+            if (halo.radius == radius && halo.blur == blur && halo.color == color) return halo.shader
+        }
         val edge = radius / (radius + blur)
         val clear = Color.TRANSPARENT
-        return RadialGradient(
-            0f,
-            0f,
-            radius + blur,
-            intArrayOf(clear, clear, color, clear),
-            floatArrayOf(0f, edge * 0.85f, edge, 1f),
-            Shader.TileMode.CLAMP,
-        )
+        val shader =
+            RadialGradient(
+                0f,
+                0f,
+                radius + blur,
+                intArrayOf(clear, clear, color, clear),
+                floatArrayOf(0f, edge * 0.85f, edge, 1f),
+                Shader.TileMode.CLAMP,
+            )
+        halos += Halo(radius, blur, color, shader)
+        return shader
     }
 
     companion object {

@@ -658,7 +658,7 @@ private:
             int id = 0;
             while (id < 15 && mask(id) != spot.buttons) id++;
             const int target = screen_.remaps[id];
-            auto name = target < 0 ? names.end() : names.find(mask(target));
+            auto name = target < 0 || target > 15 ? names.end() : names.find(mask(target));
             spot.label = name == names.end() ? "" : name->second;
         }
     }
@@ -688,6 +688,23 @@ void addKeypad(Layout& layout, const Screen& screen) {
 
 } // namespace
 
+namespace {
+
+/** Settings from a damaged file can be anything; margins may start past the slider's end (cutouts). */
+Settings sane(const Settings& settings) {
+    auto within = [](float value, float most, float otherwise) {
+        return std::isfinite(value) ? std::clamp(value, 0.0f, most) : otherwise;
+    };
+    Settings result = settings;
+    result.scale = within(settings.scale, 1, DEFAULT_SCALE);
+    result.rotation = within(settings.rotation, 1, DEFAULT_ROTATION);
+    result.marginX = within(settings.marginX, 2, DEFAULT_MARGIN_X);
+    result.marginY = within(settings.marginY, 2, DEFAULT_MARGIN_Y);
+    return result;
+}
+
+} // namespace
+
 const std::vector<std::string>& controllerNames() {
     static const auto names = [] {
         std::vector<std::string> result;
@@ -704,7 +721,12 @@ Layout layOut(const std::string& controller, const Screen& screen) {
     if (definition == definitions().end()) return layout;
     layout.touchscreen = definition->second.touchscreen;
     if (!screen.controlsVisible || screen.width <= 0 || screen.height <= 0) return layout;
-    layout = Solver(definition->second, screen).solve();
+    Screen checked = screen;
+    checked.settings = sane(screen.settings);
+    layout = Solver(definition->second, checked).solve();
+    // Windows too small for the controls leave the game no room: never less than none.
+    layout.viewport.right = std::max(layout.viewport.right, layout.viewport.left);
+    layout.viewport.bottom = std::max(layout.viewport.bottom, layout.viewport.top);
     if (!screen.keypad.empty()) addKeypad(layout, screen);
     return layout;
 }

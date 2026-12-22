@@ -232,7 +232,11 @@ private:
     std::unique_ptr<Audio> audio;
     std::unique_ptr<Video> video;
     std::unique_ptr<FPSSync> fpsSync;
-    std::unique_ptr<Input> input;
+    /** Never replaced: the UI thread presses buttons at any time. */
+    Input input;
+    /** Where the game picture is, for touches (from the UI thread); as of the last step. */
+    std::mutex pictureLock;
+    VideoLayout::Bounds picture;
     std::unique_ptr<Rumble> rumble;
 };
 

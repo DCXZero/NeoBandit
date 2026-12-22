@@ -294,6 +294,10 @@ TEST_CASE("Touch: sticks centre where they're touched") {
     engine.move(0, start.x + radius * 2, start.y - radius * 2);
     CHECK(engine.pad().leftX == doctest::Approx(1).epsilon(0.01));
     CHECK(engine.pad().leftY == doctest::Approx(-1).epsilon(0.01));
+    // Far outside, the direction stays the finger's own.
+    engine.move(0, start.x + radius * 9, start.y - radius * 2);
+    CHECK(engine.pad().leftX > 0.95f);
+    CHECK(engine.pad().leftY > -0.35f);
     engine.up(0);
     CHECK(engine.pad() == Engine::Pad{});
 
@@ -395,6 +399,41 @@ TEST_CASE("Touch: tilt plays the controls, and a finger wins over it") {
     changes = engine.setTilt({});
     CHECK(engine.pad() == Engine::Pad{});
     CHECK_FALSE(changes.releaseFeedback);
+}
+
+TEST_CASE("Touch: a finger on an arcade d-pad wins over a stick's tilt") {
+    auto engine = engineFor("ARCADE_4");
+    engine.setTilt({.stick = 1, .x = 1});
+    CHECK(engine.pad().leftX == doctest::Approx(1));
+    const auto left = middle(engine, mask(b::LEFT));
+    engine.down(0, left.x, left.y, 0);
+    CHECK(engine.pad().leftX == doctest::Approx(-1));
+    engine.up(0);
+    CHECK(engine.pad().leftX == doctest::Approx(1));
+}
+
+TEST_CASE("Touch layouts: tiny windows and damaged settings give finite layouts") {
+    const float nan = std::nanf(""), inf = INFINITY;
+    for (const auto& name : controllerNames()) {
+        for (const bool landscape : {false, true}) {
+            for (const float size : {1.0f, 90.0f, 400.0f, 1200.0f}) {
+                for (const float bad : {0.5f, -7.0f, 1e30f, nan, inf}) {
+                    Screen screen = phone(landscape);
+                    screen.width = size;
+                    screen.height = landscape ? size / 2 : size * 2;
+                    screen.topInset = 80;
+                    screen.overGame = false;
+                    screen.settings = {.scale = bad, .rotation = bad, .marginX = bad, .marginY = bad};
+                    const auto layout = layOut(name, screen);
+                    CHECK(layout.viewport.width() >= 0);
+                    CHECK(layout.viewport.height() >= 0);
+                    for (const auto& c : layout.controls) {
+                        CHECK(std::isfinite(c.rect.left + c.rect.top + c.rect.right + c.rect.bottom));
+                    }
+                }
+            }
+        }
+    }
 }
 
 TEST_CASE("Touch: the layout can change under held fingers") {

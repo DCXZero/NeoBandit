@@ -73,8 +73,7 @@ size_t LibretroDroid::callback_set_audio_sample_batch(const int16_t *data, size_
 }
 
 void LibretroDroid::callback_retro_set_input_poll() {
-    auto& engine = LibretroDroid::getInstance();
-    if (engine.input) engine.input->poll();
+    LibretroDroid::getInstance().input.poll();
 }
 
 int16_t LibretroDroid::callback_set_input_state(
@@ -99,7 +98,11 @@ void LibretroDroid::resetGlobalVariables() {
     audio = nullptr;
     video = nullptr;
     fpsSync = nullptr;
-    input = nullptr;
+    input.clear();
+    {
+        std::lock_guard<std::mutex> guard(pictureLock);
+        picture = {};
+    }
     rumble = nullptr;
 }
 
@@ -258,28 +261,28 @@ void LibretroDroid::onMotionEvent(
     float yAxis
 ) {
     LOGD("Received motion event: %d %.2f, %.2f", source, xAxis, yAxis);
-    if (input) {
-        input->onMotionEvent(port, source, xAxis, yAxis);
-    }
+    input.onMotionEvent(port, source, xAxis, yAxis);
 }
 
 void LibretroDroid::onTouchEvent(float xAxis, float yAxis) {
     LOGD("Received touch event: %.2f, %.2f", xAxis, yAxis);
-    if (input && video) {
-        auto [x, y] = video->getLayout().getRelativePosition(xAxis, yAxis);
-        input->onMotionEvent(0, Input::MOTION_SOURCE_POINTER, x, y);
+    // On the UI thread: the video itself belongs to the GL thread, which may be replacing it.
+    VideoLayout::Bounds bounds;
+    {
+        std::lock_guard<std::mutex> guard(pictureLock);
+        bounds = picture;
     }
+    auto [x, y] = bounds.getRelativePosition(xAxis, yAxis);
+    input.onMotionEvent(0, Input::MOTION_SOURCE_POINTER, x, y);
 }
 
 void LibretroDroid::setTouchPad(uint32_t buttons, float leftX, float leftY, float rightX, float rightY) {
-    if (input) input->setTouchPad(buttons, leftX, leftY, rightX, rightY);
+    input.setTouchPad(buttons, leftX, leftY, rightX, rightY);
 }
 
 void LibretroDroid::onButton(unsigned int port, int retroId, bool pressed) {
     LOGD("Received button %d (pressed: %d)", retroId, pressed);
-    if (input) {
-        input->onButton(port, retroId, pressed);
-    }
+    input.onButton(port, retroId, pressed);
 }
 
 // Sends a key to the core's keyboard callback, if it registered one. Called on the emulation thread.
@@ -448,12 +451,7 @@ void LibretroDroid::destroy() {
 void LibretroDroid::resume() {
     LOGD("Performing libretrodroid resume");
 
-    // The same Input is kept for the whole session: replacing it here raced with the GL thread.
-    if (input) {
-        input->reset();
-    } else {
-        input = std::make_unique<Input>();
-    }
+    input.reset();
 
     if (fpsSync) fpsSync->reset();
     if (audio) audio->start();
@@ -464,7 +462,7 @@ void LibretroDroid::pause() {
     LOGD("Performing libretrodroid pause");
     if (audio) audio->stop();
 
-    if (input) input->reset();
+    input.reset();
 }
 
 namespace {
@@ -594,6 +592,11 @@ void LibretroDroid::step() {
     // about 30 fps whatever the speed (x2 to x8) and with or without 30 fps mode. All other frames
     // run with video disabled, which saves GPU work and battery. On steps without a new picture the
     // screen simply shows the previous one again.
+    if (video) {
+        std::lock_guard<std::mutex> guard(pictureLock);
+        picture = video->getLayout().getBounds();
+    }
+
     const bool fastForwarding = frameSpeed > 1;
     const auto stepStart = std::chrono::steady_clock::now();
     size_t totalRuns = frames * frameSpeed;
@@ -629,7 +632,7 @@ void LibretroDroid::step() {
             (fastForwarding && (!showNewPicture || i + 1 < totalRuns)) ||
             (!fastForwarding && halfFrameRate && i + 1 < totalRuns);
         Environment::getInstance().setVideoEnabled(!skipVideoForCurrentRun);
-        if (input) input->startRun();
+        input.startRun();
         core->retro_run();
         emulatedFrames++;
     }
@@ -814,10 +817,7 @@ int16_t LibretroDroid::handleSetInputState(
     unsigned int index,
     unsigned int id
 ) {
-    if (input) {
-        return input->getInputState(port, device, index, id);
-    }
-    return 0;
+    return input.getInputState(port, device, index, id);
 }
 
 uintptr_t LibretroDroid::handleGetCurrentFrameBuffer() {

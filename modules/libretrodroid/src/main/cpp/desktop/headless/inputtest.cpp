@@ -90,6 +90,44 @@ int main() {
         CHECK(!pressed(input, RIGHT));
     }
     {
+        Input input; // Two quick taps are two presses, even when the core never saw the release.
+        touch(input, 1 << LEFT);
+        run(input);
+        CHECK(pressed(input, LEFT));
+        touch(input, 0);
+        touch(input, 1 << LEFT);
+        run(input);
+        CHECK(!pressed(input, LEFT));
+        run(input);
+        CHECK(pressed(input, LEFT));
+        run(input);
+        CHECK(pressed(input, LEFT)); // Still held.
+        // The same while a frame runs, and let go before the next one.
+        input.startRun();
+        touch(input, 0);
+        touch(input, 1 << LEFT);
+        touch(input, 0);
+        input.poll();
+        CHECK(!pressed(input, LEFT)); // This one shows the release already.
+        run(input);
+        CHECK(pressed(input, LEFT));
+        run(input);
+        CHECK(pressed(input, LEFT));
+        run(input);
+        CHECK(!pressed(input, LEFT));
+    }
+    {
+        Input input; // Pausing lets go of the gamepad; what the touch controls still hold stays.
+        touch(input, 1 << A);
+        input.onButton(0, B, true);
+        run(input);
+        input.reset();
+        run(input);
+        CHECK(pressed(input, A) && !pressed(input, B));
+        input.clear();
+        CHECK(!pressed(input, A));
+    }
+    {
         Input input; // A quick push of a stick (N64's C-buttons).
         input.setTouchPad(0, 0, 0, 0, -1);
         input.setTouchPad(0, 0, 0, 0, 0);

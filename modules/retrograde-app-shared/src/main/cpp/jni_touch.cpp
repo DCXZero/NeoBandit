@@ -27,6 +27,9 @@ struct Controls {
     touch::Engine engine;
     float density = 1, opacity = 1;
     std::vector<touch::Shape> shapes;
+    /** The shapes as Kotlin gets them. */
+    std::vector<jfloat> shapeFloats;
+    std::vector<jint> shapeInts;
 };
 
 Controls* controls(jlong handle) {
@@ -50,6 +53,7 @@ void report(JNIEnv* env, const Controls& controls, const touch::Engine::Changes&
 jfloatArray floatsToJava(JNIEnv* env, std::initializer_list<float> values) {
     std::vector<jfloat> data(values.begin(), values.end());
     jfloatArray result = env->NewFloatArray(static_cast<jsize>(data.size()));
+    if (result == nullptr) return nullptr; // OutOfMemoryError pending
     env->SetFloatArrayRegion(result, 0, static_cast<jsize>(data.size()), data.data());
     return result;
 }
@@ -122,8 +126,8 @@ JNIEXPORT jfloatArray JNICALL Java_com_swordfish_touchinput_nativelib_NativeTouc
             left ? 1.0f : 0.0f, right ? 1.0f : 0.0f});
 }
 
-JNIEXPORT jlong JNICALL Java_com_swordfish_touchinput_nativelib_NativeTouch_nativeControlsCreate(JNIEnv*, jclass) {
-    return reinterpret_cast<jlong>(new Controls());
+JNIEXPORT jlong JNICALL Java_com_swordfish_touchinput_nativelib_NativeTouch_nativeControlsCreate(JNIEnv* env, jclass) {
+    return jni::guarded(env, jlong{0}, [] { return reinterpret_cast<jlong>(new Controls()); });
 }
 
 JNIEXPORT void JNICALL Java_com_swordfish_touchinput_nativelib_NativeTouch_nativeControlsDestroy(JNIEnv*, jclass, jlong handle) {
@@ -235,15 +239,16 @@ JNIEXPORT jint JNICALL Java_com_swordfish_touchinput_nativelib_NativeTouch_nativ
                     {.turbo = static_cast<uint32_t>(turbo), .active = static_cast<uint32_t>(active)}, c.shapes);
         const auto count = static_cast<jsize>(c.shapes.size());
         if (env->GetArrayLength(floats) < count * 6 || env->GetArrayLength(ints) < count * 3) return count;
-        // Not critical: a copy of a few hundred bytes is cheaper than stopping the garbage collector.
-        for (jsize i = 0; i < count; i++) {
-            const auto& shape = c.shapes[static_cast<size_t>(i)];
-            const std::array<jfloat, 6> f = {shape.rect.left, shape.rect.top, shape.rect.right, shape.rect.bottom,
-                                             shape.radius, shape.blur};
-            const std::array<jint, 3> n = {static_cast<jint>(shape.kind), static_cast<jint>(shape.color), shape.asset};
-            env->SetFloatArrayRegion(floats, i * 6, f.size(), f.data());
-            env->SetIntArrayRegion(ints, i * 3, n.size(), n.data());
+        c.shapeFloats.clear();
+        c.shapeInts.clear();
+        for (const auto& shape : c.shapes) {
+            c.shapeFloats.insert(c.shapeFloats.end(), {shape.rect.left, shape.rect.top, shape.rect.right,
+                                                       shape.rect.bottom, shape.radius, shape.blur});
+            c.shapeInts.insert(c.shapeInts.end(), {static_cast<jint>(shape.kind), static_cast<jint>(shape.color),
+                                                   shape.asset});
         }
+        env->SetFloatArrayRegion(floats, 0, count * 6, c.shapeFloats.data());
+        env->SetIntArrayRegion(ints, 0, count * 3, c.shapeInts.data());
         return count;
     });
 }

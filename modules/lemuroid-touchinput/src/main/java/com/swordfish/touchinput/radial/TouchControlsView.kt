@@ -96,6 +96,9 @@ class TouchControlsView(
     private var appButtons = 0
     private var screenTouched = false
 
+    /** The fingers on screen came down here (else the gesture is someone else's until it ends). */
+    private var inGesture = false
+
     var vibration = Vibration.NONE
 
     /** null: not known yet, nothing is shown. */
@@ -110,6 +113,7 @@ class TouchControlsView(
         set(value) {
             if (field == value) return
             field = value
+            updateAppButtons()
             controls.setTilt(value.buttons, value.dpad, value.stick, value.x, value.y)
             applyChanges()
         }
@@ -193,9 +197,10 @@ class TouchControlsView(
      * them, once the game is on screen).
      */
     fun handleTouch(event: MotionEvent): Boolean {
-        if (!laidOut || closed || !isShown) return false
         val action = event.actionMasked
         val index = event.actionIndex
+        if (action == MotionEvent.ACTION_DOWN) inGesture = laidOut && !closed && isShown
+        if (!inGesture || closed) return false
         if (action == MotionEvent.ACTION_DOWN) {
             // Every sample as it comes, instead of once per frame.
             requestUnbufferedDispatch(event)
@@ -203,10 +208,7 @@ class TouchControlsView(
             // A new gesture starts clean, whatever happened to the last one.
             release()
         }
-        if (listener.appButtons != appButtons) {
-            appButtons = listener.appButtons
-            controls.setAppButtons(appButtons)
-        }
+        updateAppButtons()
         when (action) {
             MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN -> {
                 touch(Controls.DOWN, event, index)
@@ -229,6 +231,13 @@ class TouchControlsView(
             }
         }
         return true
+    }
+
+    private fun updateAppButtons() {
+        val buttons = listener.appButtons
+        if (buttons == appButtons) return
+        appButtons = buttons
+        controls.setAppButtons(buttons)
     }
 
     private fun touch(

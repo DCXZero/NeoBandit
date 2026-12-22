@@ -69,13 +69,19 @@ public:
     /**
      * Before every retro_run: takes in what the touch controls did since the last one. A new press
      * stays visible for two runs even when it's let go sooner: a quick tap can begin and end
-     * between two frames, and many games only read the buttons every other frame.
+     * between two frames, and many games only read the buttons every other frame. A button pressed
+     * again before the core saw it let go is shown released for one run first: two taps stay two.
      */
     void startRun();
     /** When the core asks for fresh input: takes in what was pressed since the run started. */
     void poll();
-    /** Releases every key and centers every axis. */
+    /**
+     * Releases every key and centers every axis of the gamepads. What the touch controls hold stays:
+     * they say themselves when they let go, and only tell changes.
+     */
     void reset();
+    /** Forgets everything, for a new game. */
+    void clear();
 
 private:
     template<typename ...T>
@@ -100,6 +106,8 @@ private:
         uint32_t live = 0;
         /** Newly pressed since the core last looked; seen by the current run; seen by the one before. */
         uint32_t pending = 0, current = 0, previous = 0;
+        /** Pressed again too soon: shown released during this run. */
+        uint32_t gap = 0;
         /** What the core sees until it looks again. */
         uint32_t visible = 0;
         /** Where each stick and the pointer are, or were last when let go. */
@@ -108,6 +116,7 @@ private:
     };
     TouchState touch;
 
+    static constexpr uint32_t TOUCH_TAPS = 0xFFFF | TouchState::POINTER;
     void setTouchHeld(uint32_t held, uint32_t of);
     void showTouch();
     // Events come from the UI thread while the core reads the state on the GL thread.

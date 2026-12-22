@@ -206,31 +206,23 @@ void VideoLayout::updateRotation(float rotation) {
     updateBuffers();
 }
 
-std::pair<float, float> VideoLayout::getRelativePosition(float touchX, float touchY) {
-    float xMin = std::numeric_limits<float>::max();
-    float xMax = std::numeric_limits<float>::lowest();
-    float yMin = std::numeric_limits<float>::max();
-    float yMax = std::numeric_limits<float>::lowest();
-
-    for (size_t i = 0; i < foregroundVertices.size(); i += 2) {
-        float x = foregroundVertices[i];
-        float y = foregroundVertices[i + 1];
-        xMin = std::min(xMin, x);
-        xMax = std::max(xMax, x);
-        yMin = std::min(yMin, -y);
-        yMax = std::max(yMax, -y);
+VideoLayout::Bounds VideoLayout::getBounds() const {
+    Bounds bounds {foregroundVertices[0], -foregroundVertices[1], foregroundVertices[0], -foregroundVertices[1]};
+    for (size_t i = 2; i < foregroundVertices.size(); i += 2) {
+        bounds.left = std::min(bounds.left, foregroundVertices[i]);
+        bounds.right = std::max(bounds.right, foregroundVertices[i]);
+        bounds.top = std::min(bounds.top, -foregroundVertices[i + 1]);
+        bounds.bottom = std::max(bounds.bottom, -foregroundVertices[i + 1]);
     }
+    return bounds;
+}
 
-    if (touchX < xMin || touchX > xMax || touchY < yMin || touchY > yMax) {
-        return {-10.0f, -10.0f};
-    }
-
-    float relativeX = (touchX - xMin) / (xMax - xMin);
-    float relativeY = (touchY - yMin) / (yMax - yMin);
-
-    LOGD("Computed relative touch position: %.2f, %.2f", relativeX, relativeY);
-
-    return {relativeX, relativeY};
+std::pair<float, float> VideoLayout::Bounds::getRelativePosition(float touchX, float touchY) const {
+    // Written so that a picture without a size (nothing drawn yet) has no inside.
+    const bool inside = right > left && bottom > top && touchX >= left && touchX <= right && touchY >= top &&
+                        touchY <= bottom;
+    if (!inside) return {-10.0f, -10.0f};
+    return {(touchX - left) / (right - left), (touchY - top) / (bottom - top)};
 }
 
 void VideoLayout::updateRelativeForegroundBounds() {

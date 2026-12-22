@@ -32,6 +32,7 @@ jbyteArray toJava(JNIEnv* env, const std::vector<uint8_t>& bytes) {
 jobjectArray strings(JNIEnv* env, const std::vector<std::optional<std::string>>& values) {
     jclass stringClass = env->FindClass("java/lang/String");
     jobjectArray result = env->NewObjectArray(static_cast<jsize>(values.size()), stringClass, nullptr);
+    if (result == nullptr) return nullptr; // OutOfMemoryError pending
     for (size_t i = 0; i < values.size(); i++) {
         if (!values[i]) continue;
         jstring text = jni::toJava(env, *values[i]);
@@ -83,6 +84,7 @@ extern "C" {
 JNIEXPORT jintArray JNICALL SAVES(nativeConstants)(JNIEnv* env, jclass) {
     jint values[4] = {saves::MAX_STATES, saves::MAX_AUTOSAVE_BACKUPS, saves::MAX_SAVE_BACKUPS, saves::FAILURES_BEFORE_BACKUP};
     jintArray result = env->NewIntArray(4);
+    if (result == nullptr) return nullptr; // OutOfMemoryError pending
     env->SetIntArrayRegion(result, 0, 4, values);
     return result;
 }

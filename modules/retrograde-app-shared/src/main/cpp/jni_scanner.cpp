@@ -32,6 +32,7 @@ JNIEXPORT jobjectArray JNICALL Java_com_swordfish_lemuroid_lib_storage_scanner_S
 
         jclass stringClass = env->FindClass("java/lang/String");
         jobjectArray result = env->NewObjectArray(2, stringClass, nullptr);
+    if (result == nullptr) return nullptr; // OutOfMemoryError pending
         env->DeleteLocalRef(stringClass);
         env->SetObjectArrayElement(result, 0, jni::toJava(env, info.serial));
         env->SetObjectArrayElement(result, 1, jni::toJava(env, info.systemId));

@@ -239,6 +239,7 @@ JNIEXPORT jfloatArray JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeIn
     auto [x, y] = state->second.onKey(state->first, index, pressed);
     jfloat values[2] = {x, y};
     jfloatArray result = env->NewFloatArray(2);
+    if (result == nullptr) return nullptr; // OutOfMemoryError pending
     env->SetFloatArrayRegion(result, 0, 2, values);
     return result;
 }

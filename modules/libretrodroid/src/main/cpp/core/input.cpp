@@ -18,9 +18,7 @@
 #include "input.h"
 
 #include <algorithm>
-
 #include <cmath>
-
 
 #include "libretro.h"
 
@@ -164,6 +162,14 @@ int16_t Input::getInputState(unsigned port, unsigned device, unsigned index, uns
 void Input::reset() {
     std::lock_guard<std::mutex> guard(lock);
     for (auto& pad : pads) pad = GamePadState {};
+    // Taps from before a pause are over.
+    touch.pending = touch.current = touch.previous = touch.gap = 0;
+    showTouch();
+}
+
+void Input::clear() {
+    std::lock_guard<std::mutex> guard(lock);
+    for (auto& pad : pads) pad = GamePadState {};
     touch = TouchState {};
 }
 
@@ -199,7 +205,7 @@ void Input::showTouch() {
     } else if ((touch.current & DIRECTIONS) != 0) {
         tapped &= ~(DIRECTIONS & ~touch.current);
     }
-    touch.visible = touch.live | tapped;
+    touch.visible = (touch.live | tapped) & ~touch.gap;
     touch.visibleLeft = touch.left;
     touch.visibleRight = touch.right;
     touch.visiblePointer = touch.pointer;
@@ -208,15 +214,18 @@ void Input::showTouch() {
 void Input::startRun() {
     std::lock_guard<std::mutex> guard(lock);
     touch.previous = touch.current;
-    touch.current = touch.pending;
-    touch.pending = 0;
+    touch.gap = touch.pending & touch.visible & TOUCH_TAPS;
+    touch.current = touch.pending & ~touch.gap;
+    touch.pending = touch.gap;
     showTouch();
 }
 
 void Input::poll() {
     std::lock_guard<std::mutex> guard(lock);
-    touch.current |= touch.pending;
-    touch.pending = 0;
+    // What this run has shown already waits for the next one: it was let go in between.
+    const uint32_t waits = touch.pending & (touch.visible | touch.gap) & TOUCH_TAPS;
+    touch.current |= touch.pending & ~waits;
+    touch.pending = waits;
     showTouch();
 }
 
