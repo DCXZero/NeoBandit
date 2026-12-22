@@ -4,7 +4,8 @@
 // game. What it finds goes in its system RAM (see run-tests.sh); a call that must not happen aborts.
 //
 // A game whose file name contains "refuse" isn't loaded. One containing "hardware" is drawn with OpenGL
-// ES 3 into the framebuffer asked for once, at the start, as mupen64plus does. One containing "still"
+// ES 3 into the framebuffer asked for once, at the start, as mupen64plus does; with "bigger" too,
+// at twice the size it announced, as vecx does. One containing "still"
 // draws its picture once and then repeats it (no new data), as many cores do. TEST_CORE_NAME changes the
 // core's name; a state of the wrong size aborts. Compiled against libretro.h only.
 
@@ -34,6 +35,7 @@ uint8_t* memory = nullptr;
 size_t memorySize = 0;
 uint16_t* picture = nullptr;
 bool hardware = false;
+bool bigger = false;
 bool still = false;
 retro_hw_render_callback hw {};
 unsigned hwFramebuffer = 0;
@@ -77,11 +79,12 @@ void drawHardware() {
     clearColor(float(frame % 50 + 50) / 100.0f, 0.2f, 0.1f, 1.0f);
     clearBuffers(COLOR_BIT);
     enableGl(SCISSOR_TEST);
-    scissor(20, 20, 60, 60);
+    if (bigger) scissor(170, 130, 100, 80);
+    else scissor(20, 20, 60, 60);
     clearColor(0.1f, 0.9f, float(frame % 50 + 50) / 100.0f, 1.0f);
     clearBuffers(COLOR_BIT);
     disableGl(SCISSOR_TEST);
-    videoRefresh(RETRO_HW_FRAME_BUFFER_VALID, WIDTH, HEIGHT, 0);
+    videoRefresh(RETRO_HW_FRAME_BUFFER_VALID, WIDTH * (bigger ? 2 : 1), HEIGHT * (bigger ? 2 : 1), 0);
 }
 
 } // namespace
@@ -153,8 +156,11 @@ bool retro_load_game(const retro_game_info* game) {
     ram[2] = !environment(RETRO_ENVIRONMENT_SET_HW_RENDER, &vulkan);
     hardware = game != nullptr && game->path != nullptr && std::strstr(game->path, "hardware");
     still = game != nullptr && game->path != nullptr && std::strstr(game->path, "still");
+    bigger = hardware && std::strstr(game->path, "bigger") != nullptr;
     if (hardware) {
-        hw.context_type = RETRO_HW_CONTEXT_OPENGLES3;
+        unsigned preferred = RETRO_HW_CONTEXT_OPENGLES3;
+        environment(RETRO_ENVIRONMENT_GET_PREFERRED_HW_RENDER, &preferred);
+        hw.context_type = retro_hw_context_type(preferred);
         hw.context_reset = contextReset;
         hw.context_destroy = contextDestroy;
         hw.bottom_left_origin = true;
@@ -179,7 +185,7 @@ void retro_run() {
         info.timing = { 50.0, 32000.0 };
         environment(RETRO_ENVIRONMENT_SET_SYSTEM_AV_INFO, &info);
     }
-    if (hardware && frame == 80) {
+    if (hardware && !bigger && frame == 80) {
         // A new picture size during the game.
         retro_game_geometry geometry { WIDTH * 2, HEIGHT * 2, WIDTH * 2, HEIGHT * 2, 0.0f };
         environment(RETRO_ENVIRONMENT_SET_GEOMETRY, &geometry);
