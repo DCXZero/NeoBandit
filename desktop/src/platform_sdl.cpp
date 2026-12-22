@@ -12,6 +12,10 @@
 #include <mutex>
 #include <vector>
 
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 #include "audiooutput.h"
 #include "platform.h"
 #include "util/files.h"
@@ -21,6 +25,26 @@ namespace {
 std::mutex logLock;
 std::FILE* logFile = nullptr;
 
+#ifdef _WIN32
+/** A crash: which file (the app, a core, the graphics driver) and where in it. */
+LONG WINAPI logCrash(EXCEPTION_POINTERS* info) {
+    const auto* record = info->ExceptionRecord;
+    HMODULE module = nullptr;
+    char name[MAX_PATH] = "?";
+    if (GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+                           static_cast<LPCSTR>(record->ExceptionAddress), &module)) {
+        GetModuleFileNameA(module, name, sizeof(name));
+    }
+    // No lock: the thread that crashed may hold it.
+    if (logFile != nullptr) {
+        std::fprintf(logFile, "CRASH 0x%08lX in %s at +0x%llX\n", record->ExceptionCode, name,
+                     static_cast<unsigned long long>(static_cast<char*>(record->ExceptionAddress) - reinterpret_cast<char*>(module)));
+        std::fflush(logFile);
+    }
+    return EXCEPTION_CONTINUE_SEARCH;
+}
+#endif
+
 } // namespace
 
 namespace app {
@@ -29,6 +53,7 @@ void openLog(const std::string& path) {
     std::lock_guard<std::mutex> guard(logLock);
 #ifdef _WIN32
     logFile = _wfopen(lemuroid::files::pathOf(path).c_str(), L"w");
+    SetUnhandledExceptionFilter(logCrash);
 #else
     logFile = std::fopen(path.c_str(), "w");
 #endif
