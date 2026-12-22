@@ -57,10 +57,24 @@ TEST=(--core "$BUILD/lemuroid-test-core.so" --frames 120 --expect-picture --expe
     --expect-disks 3 --expect-ram 0=1 --expect-ram 1=1 --expect-ram 2=1)
 printf 'game' > "$WORK/roms/test.bin"
 cp "$WORK/roms/test.bin" "$WORK/roms/refuse.bin"
+cp "$WORK/roms/test.bin" "$WORK/roms/hardware.bin"
+printf 'a longer state' > "$WORK/roms/test.bin.long"
 check "test core" "${TEST[@]}" --game "$WORK/roms/test.bin"
 check "test core, OpenGL ES 2" "${TEST[@]}" --gles 2
 check "test core, fast-forward" "${TEST[@]}" --speed 4
 check "test core, lost graphics context" "${TEST[@]}" --new-surface 60
+# FinalBurn Neo doesn't check its states: the engine refuses one of another size.
+# (Stops before the frame rate changes, so the state check replays the same frames.)
+TEST_CORE_NAME="FinalBurn Neo" check "state from another FBNeo version" --core "$BUILD/lemuroid-test-core.so" \
+    --frames 50 --check-state --refused-state "$WORK/roms/test.bin.long"
+# A core that draws with OpenGL and asks for its framebuffer once: it must stay the same one.
+HARDWARE=(--core "$BUILD/lemuroid-test-core.so" --game "$WORK/roms/hardware.bin" --frames 120 --expect-picture)
+for start in default cut3 xbr; do
+    check "hardware core, filter changes from $start" "${HARDWARE[@]}" --shader "$start" \
+        --new-shader 20:crt --new-shader 30:cut3 --new-shader 40:default --new-shader 50:cut2 --new-shader 100:sharp
+    check "hardware core, lost graphics context, $start" "${HARDWARE[@]}" --shader "$start" \
+        --new-shader 30:cut2 --new-shader 40:default --new-surface 60
+done
 for game in refuse missing; do
     output=$("$RUNNER" --core "$BUILD/lemuroid-test-core.so" --game "$WORK/roms/$game.bin" 2>&1) && status=0 || status=$?
     if [[ $status == 1 && "$output" == *"error: Cannot"* ]]; then echo "ok    test core, $game game"; else

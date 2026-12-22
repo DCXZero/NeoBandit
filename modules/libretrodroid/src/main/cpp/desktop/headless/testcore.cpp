@@ -3,7 +3,9 @@
 // Vulkan request, options without values, a disk interface from the stack, a new frame rate during the
 // game. What it finds goes in its system RAM (see run-tests.sh); a call that must not happen aborts.
 //
-// A game whose file name contains "refuse" isn't loaded. Compiled against libretro.h only.
+// A game whose file name contains "refuse" isn't loaded. One containing "hardware" is drawn with OpenGL
+// ES 3 into the framebuffer asked for once, at the start, as mupen64plus does. TEST_CORE_NAME changes the
+// core's name; a state of the wrong size aborts. Compiled against libretro.h only.
 
 #include <sys/mman.h>
 #include <unistd.h>
@@ -30,6 +32,15 @@ unsigned frame = 0;
 uint8_t* memory = nullptr;
 size_t memorySize = 0;
 uint16_t* picture = nullptr;
+bool hardware = false;
+retro_hw_render_callback hw {};
+unsigned hwFramebuffer = 0;
+void (*bindFramebuffer)(unsigned, unsigned) = nullptr;
+void (*clearColor)(float, float, float, float) = nullptr;
+void (*clearBuffers)(unsigned) = nullptr;
+void (*enableGl)(unsigned) = nullptr;
+void (*disableGl)(unsigned) = nullptr;
+void (*scissor)(int, int, int, int) = nullptr;
 
 void fail(const char* what) {
     std::fprintf(stderr, "test core: %s\n", what);
@@ -38,6 +49,38 @@ void fail(const char* what) {
 
 unsigned numImages() { return 3; }
 unsigned imageIndex() { return 0; }
+
+template <typename T>
+void glFunction(T& function, const char* name) {
+    function = reinterpret_cast<T>(hw.get_proc_address(name));
+    if (function == nullptr) fail(name);
+}
+
+void contextReset() {
+    glFunction(bindFramebuffer, "glBindFramebuffer");
+    glFunction(clearColor, "glClearColor");
+    glFunction(clearBuffers, "glClear");
+    glFunction(enableGl, "glEnable");
+    glFunction(disableGl, "glDisable");
+    glFunction(scissor, "glScissor");
+    // Only once, also after a lost graphics context.
+    if (hwFramebuffer == 0) hwFramebuffer = unsigned(hw.get_current_framebuffer());
+}
+void contextDestroy() {}
+
+/** Two colours that change every frame. */
+void drawHardware() {
+    constexpr unsigned FRAMEBUFFER = 0x8D40, COLOR_BIT = 0x4000, SCISSOR_TEST = 0x0C11;
+    bindFramebuffer(FRAMEBUFFER, hwFramebuffer);
+    clearColor(float(frame % 50 + 50) / 100.0f, 0.2f, 0.1f, 1.0f);
+    clearBuffers(COLOR_BIT);
+    enableGl(SCISSOR_TEST);
+    scissor(20, 20, 60, 60);
+    clearColor(0.1f, 0.9f, float(frame % 50 + 50) / 100.0f, 1.0f);
+    clearBuffers(COLOR_BIT);
+    disableGl(SCISSOR_TEST);
+    videoRefresh(RETRO_HW_FRAME_BUFFER_VALID, WIDTH, HEIGHT, 0);
+}
 
 } // namespace
 
@@ -90,7 +133,8 @@ void retro_deinit() {
 
 void retro_get_system_info(retro_system_info* info) {
     *info = {};
-    info->library_name = "Lemuroid-S test core";
+    const char* name = std::getenv("TEST_CORE_NAME");
+    info->library_name = name != nullptr ? name : "Lemuroid-S test core";
     info->library_version = "1";
     info->valid_extensions = "bin";
 }
@@ -105,6 +149,15 @@ bool retro_load_game(const retro_game_info* game) {
     retro_hw_render_callback vulkan {};
     vulkan.context_type = RETRO_HW_CONTEXT_VULKAN;
     ram[2] = !environment(RETRO_ENVIRONMENT_SET_HW_RENDER, &vulkan);
+    hardware = game != nullptr && game->path != nullptr && std::strstr(game->path, "hardware");
+    if (hardware) {
+        hw.context_type = RETRO_HW_CONTEXT_OPENGLES3;
+        hw.context_reset = contextReset;
+        hw.context_destroy = contextDestroy;
+        hw.bottom_left_origin = true;
+        hw.depth = hw.stencil = true;
+        if (!environment(RETRO_ENVIRONMENT_SET_HW_RENDER, &hw)) return false;
+    }
     loaded = true;
     return true;
 }
@@ -123,12 +176,18 @@ void retro_run() {
         info.timing = { 50.0, 32000.0 };
         environment(RETRO_ENVIRONMENT_SET_SYSTEM_AV_INFO, &info);
     }
-    for (unsigned y = 0; y < HEIGHT; y++) {
+    if (hardware && frame == 80) {
+        // A new picture size during the game.
+        retro_game_geometry geometry { WIDTH * 2, HEIGHT * 2, WIDTH * 2, HEIGHT * 2, 0.0f };
+        environment(RETRO_ENVIRONMENT_SET_GEOMETRY, &geometry);
+    }
+    if (hardware) drawHardware();
+    for (unsigned y = 0; y < HEIGHT && !hardware; y++) {
         for (unsigned x = 0; x < WIDTH; x++) {
             picture[y * PITCH_PIXELS + x] = uint16_t(((x + frame) & 31) << 10 | (y & 31) << 5 | 8);
         }
     }
-    videoRefresh(picture, WIDTH, HEIGHT, PITCH_PIXELS * 2);
+    if (!hardware) videoRefresh(picture, WIDTH, HEIGHT, PITCH_PIXELS * 2);
     const int samples = frame < 60 ? 44100 / 60 : 32000 / 50;
     for (int i = 0; i < samples; i++) {
         const auto value = int16_t(8000 * std::sin(i * 0.06));
@@ -137,9 +196,16 @@ void retro_run() {
 }
 
 void retro_reset() {}
-size_t retro_serialize_size() { return 0; }
-bool retro_serialize(void*, size_t) { return false; }
-bool retro_unserialize(const void*, size_t) { return false; }
+size_t retro_serialize_size() { return sizeof(frame); }
+bool retro_serialize(void* data, size_t) {
+    std::memcpy(data, &frame, sizeof(frame));
+    return true;
+}
+bool retro_unserialize(const void* data, size_t size) {
+    if (size != sizeof(frame)) fail("a state of the wrong size");
+    std::memcpy(&frame, data, sizeof(frame));
+    return true;
+}
 void retro_cheat_reset() {}
 void retro_cheat_set(unsigned, bool, const char*) {}
 size_t retro_get_memory_size(unsigned id) { return id == RETRO_MEMORY_SYSTEM_RAM ? sizeof(ram) : 0; }

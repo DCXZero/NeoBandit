@@ -76,6 +76,8 @@ struct Options {
     std::vector<std::pair<unsigned, int>> expectRam;
     unsigned speed = 1;
     std::optional<unsigned> newSurface;
+    std::vector<std::pair<unsigned, libretrodroid::ShaderManager::Type>> newShaders;
+    std::optional<std::string> refusedState;
     std::optional<unsigned> expectFps;
     std::optional<unsigned> expectDisks;
     std::optional<std::string> screenshot;
@@ -100,6 +102,8 @@ struct Options {
         "  --shader NAME          default crt lcd sharp cut cut2 cut3 scale2x xbr (default: default)\n"
         "  --speed N              fast-forward speed (default 1)\n"
         "  --new-surface F        before frame F, the screen is made again as after a lost graphics context\n"
+        "  --new-shader F:NAME    before frame F, the video filter changes, repeatable\n"
+        "  --refused-state FILE   fail unless this save state is refused, before the first frame\n"
         "  --expect-fps N         fail unless the game ends at N frames per second (rounded)\n"
         "  --expect-disks N       fail unless the core offers N disks\n"
         "  --system DIR           system (BIOS) folder (default .)\n"
@@ -199,6 +203,12 @@ Options parseOptions(int argc, char** argv) {
         }
         else if (arg == "--speed") options.speed = std::max(1u, parseUnsigned(value(), "--speed"));
         else if (arg == "--new-surface") options.newSurface = parseUnsigned(value(), "--new-surface");
+        else if (arg == "--new-shader") {
+            auto parts = split(value(), ':');
+            if (parts.size() != 2) usage("--new-shader takes FRAME:NAME");
+            options.newShaders.emplace_back(parseUnsigned(parts[0], "shader frame"), shaderType(parts[1]));
+        }
+        else if (arg == "--refused-state") options.refusedState = value();
         else if (arg == "--expect-fps") options.expectFps = parseUnsigned(value(), "--expect-fps");
         else if (arg == "--expect-disks") options.expectDisks = parseUnsigned(value(), "--expect-disks");
         else if (arg == "--shader") options.shader = shaderType(value());
@@ -462,6 +472,12 @@ public:
             if (!engine.unserializeSRAM(bytes->data(), bytes->size())) return fail("the core refused the save memory");
         }
 
+        if (options.refusedState) {
+            auto bytes = readFile(*options.refusedState);
+            if (!bytes) return fail("cannot read " + *options.refusedState);
+            if (engine.unserializeState(bytes->data(), bytes->size())) return fail("the save state wasn't refused");
+        }
+
         if (!options.cheats.empty()) engine.setCheats(options.cheats);
 
         const unsigned stateFrame = options.frames / 2;
@@ -475,10 +491,21 @@ public:
                 state = takeBytes(engine.serializeState());
             }
             if (options.newSurface == frame) {
+                // A really new context: everything made in the old one is gone.
+                context.emplace(options.width, options.height, options.glesVersion);
                 engine.onSurfaceCreated();
                 engine.onSurfaceChanged(options.width, options.height);
             }
+            for (const auto& [changeFrame, shader] : options.newShaders) {
+                if (changeFrame == frame) engine.setShaderConfig({ shader, {} });
+            }
             last = runFrame(frame);
+            // The game's picture must be there at once: a filter change shows no black frame.
+            for (const auto& [changeFrame, shader] : options.newShaders) {
+                if (options.expectPicture && changeFrame == frame && last.colours() < 2) {
+                    return fail("no picture after the filter change at frame " + std::to_string(frame));
+                }
+            }
             if (options.checkState && !state.empty() && frame >= stateFrame && frame < stateFrame + replayFrames) {
                 recorded.push_back(last.hash());
             }
