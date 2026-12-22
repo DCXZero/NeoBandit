@@ -1,4 +1,11 @@
-- New TV interface
+- New TV interface, made for the remote
 - Can play games with TV remote, not recommended but funny
-- Redesigned settings: Theme, Video filter and Download pages
-- Many fixes and improvements
+- Safer saves: backups of saves and autosaves
+- FBNeo arcade: cheats and saved high scores
+- Detailed performance overlay (CPU, GPU, temperature)
+- Turbo buttons remembered for each game
+- Favorites and play time kept when changing ROMs folder
+- Better cheats: import GameHacking.org files, long codes work
+- Center tilt button
+- Redesigned settings and in-game menu
+- Many fixes
