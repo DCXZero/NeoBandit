@@ -18,6 +18,7 @@
 #include "library.h"
 #include "player.h"
 #include "settings.h"
+#include "updates.h"
 
 class QActionGroup;
 class QKeyEvent;
@@ -68,6 +69,10 @@ private:
     void updateEmptyText();
     void updateActions();
     void rescan();
+    void rebuildLibrary();
+    void openLastGame();
+    void importSaves(const QString& source);
+    void checkForUpdates(bool asked);
     void addGamesFolder();
     void addFolder(const QString& folder);
     void chooseGame();
@@ -92,9 +97,12 @@ private:
     void updateBackground();
     void updateCursor();
     void setFilter(const QString& filter);
-    void updateFilter();
+    QString currentFilter() const;
+    /** The settings, to the player and the menus. */
+    void updatePlay();
     void showCoversProgress(int done, int all);
     void nextFilter();
+    void setFpsMode(int mode);
     void setFullscreen(bool full);
     void setCoverSize(int size);
 
@@ -103,6 +111,9 @@ private:
     Settings settings;
     Library library;
     Covers covers;
+    Updates updates;
+    /** The user asked for the check that is running. */
+    bool updateAsked = false;
 
     QStackedWidget* pages = nullptr;
     QWidget* gamePage = nullptr;
@@ -124,10 +135,13 @@ private:
     QMenu* slotMenu = nullptr;
     QAction* keysAction = nullptr;
     QAction* pauseAction = nullptr;
-    QAction* fpsAction = nullptr;
+    QAction* systemFilterAction = nullptr;
+    QAction* halfRateAction = nullptr;
+    QAction* fpsRightAction = nullptr;
     QAction* fullscreenAction = nullptr;
     QActionGroup* filterActions = nullptr;
     QActionGroup* qualityActions = nullptr;
+    QActionGroup* fpsActions = nullptr;
     QMenu* qualityMenu = nullptr;
     QWidget* coversPanel = nullptr;
     QActionGroup* slotActions = nullptr;

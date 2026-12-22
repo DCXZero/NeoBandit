@@ -15,7 +15,7 @@ enum class Action {
     B, Y, Select, Start, Up, Down, Left, Right, A, X, L, R, L2, R2, L3, R3,
     LeftStickLeft, LeftStickRight, LeftStickUp, LeftStickDown,
     RightStickLeft, RightStickRight, RightStickUp, RightStickDown,
-    FastForward, Pause, SaveState, LoadState, NextSlot, NextFilter, ShowFps, NextDisc, Reset, Cheats, FullScreen,
+    FastForward, Turbo, Pause, SaveState, LoadState, NextSlot, NextFilter, ShowFps, NextDisc, Reset, Cheats, FullScreen,
 };
 constexpr int ACTIONS = int(Action::FullScreen) + 1;
 constexpr int RETROPAD_BUTTONS = 16;

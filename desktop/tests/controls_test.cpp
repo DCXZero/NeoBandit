@@ -274,3 +274,51 @@ TEST_CASE("gamepad") {
         CHECK_FALSE(next().has_value());
     }
 }
+
+TEST_CASE("Turbo: held with a button, it turns that button's on; then it repeats while held") {
+    held.clear();
+    Controls controls;
+    controls.setGame(nullptr, nullptr);
+    const auto press = [&](SDL_Scancode place, bool down) {
+        controls.handle(key(place, down));
+        controls.send();
+    };
+    press(SDL_SCANCODE_T, true);
+    press(SDL_SCANCODE_X, true);
+    // The game doesn't get the press that turns it on.
+    CHECK(held[0].empty());
+    CHECK(controls.takeMessage() == "Turbo on: A");
+    const auto kept = controls.turboChanged();
+    REQUIRE(kept);
+    CHECK(*kept == "0:8");
+    CHECK_FALSE(controls.turboChanged());
+    press(SDL_SCANCODE_X, false);
+    press(SDL_SCANCODE_T, false);
+
+    // Another button is as always; this one comes and goes.
+    press(SDL_SCANCODE_Z, true);
+    press(SDL_SCANCODE_X, true);
+    int changes = 0;
+    bool was = held[0].count(8) > 0;
+    CHECK(was);
+    for (int i = 0; i < 40; i++) {
+        SDL_Delay(10);
+        controls.send();
+        CHECK(held[0].count(0) == 1);
+        const bool is = held[0].count(8) > 0;
+        changes += is != was;
+        was = is;
+    }
+    CHECK(changes >= 4);
+    CHECK(changes <= 10);
+    press(SDL_SCANCODE_X, false);
+    CHECK(held[0] == Set {0});
+    press(SDL_SCANCODE_Z, false);
+
+    // The next time it's still on, and can be turned off.
+    controls.setGame(nullptr, nullptr, {}, *kept);
+    press(SDL_SCANCODE_T, true);
+    press(SDL_SCANCODE_X, true);
+    CHECK(controls.takeMessage() == "Turbo off: A");
+    CHECK(controls.turboChanged() == std::string());
+}

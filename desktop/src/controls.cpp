@@ -90,10 +90,13 @@ Controls::~Controls() {
 }
 
 void Controls::setGame(const lemuroid::catalog::GameSystem* system, const lemuroid::catalog::SystemCoreConfig* config,
-                       lemuroid::input::Remaps gameRemaps) {
+                       lemuroid::input::Remaps gameRemaps, const std::string& turboButtons) {
     releaseAll();
     lookAtAxes();
     remaps = std::move(gameRemaps);
+    turbo = {};
+    turbo.restore(lemuroid::input::Turbo::decode(turboButtons));
+    message.clear();
     sent = {};
     controllers = {};
     if (config != nullptr) {
@@ -160,6 +163,40 @@ uint32_t Controls::remapped(int player, uint32_t buttons) const {
     return result;
 }
 
+uint32_t Controls::withTurbo(int player, uint32_t buttons) {
+    using Does = lemuroid::input::Turbo::Action;
+    auto& own = repeats[size_t(player)];
+    const auto now = std::chrono::steady_clock::now();
+    for (int button = 0; button < RETROPAD_BUTTONS; button++) {
+        const auto mask = bit(unsigned(button));
+        if (((buttons ^ own.held) & mask) == 0) continue;
+        const bool pressed = (buttons & mask) != 0;
+        const auto does = turbo.onButton(player, button, pressed);
+        own.plain &= ~mask;
+        own.repeating &= ~mask;
+        if (does == Does::StartRepeat) {
+            own.repeating |= mask;
+            own.since[size_t(button)] = now;
+        } else if (does == Does::Pass && pressed) {
+            own.plain |= mask;
+        } else if (does == Does::Consumed && pressed) {
+            message = std::string(turbo.buttons(player).contains(button) ? "Turbo on: " : "Turbo off: ") + actionName(Action(button));
+        }
+    }
+    own.held = buttons;
+    uint32_t result = own.plain;
+    for (int button = 0; own.repeating != 0 && button < RETROPAD_BUTTONS; button++) {
+        if ((own.repeating & bit(unsigned(button))) == 0) continue;
+        const auto time = std::chrono::duration_cast<std::chrono::milliseconds>(now - own.since[size_t(button)]).count();
+        if (time % (lemuroid::input::TURBO_PRESS_MS + lemuroid::input::TURBO_RELEASE_MS) < lemuroid::input::TURBO_PRESS_MS) result |= bit(unsigned(button));
+    }
+    return result;
+}
+
+std::optional<std::string> Controls::turboChanged() {
+    return turbo.takeChanged() ? std::optional(turbo.encode()) : std::nullopt;
+}
+
 std::optional<std::pair<int, bool>> Controls::crossed(Pad& pad, const SDL_GamepadAxisEvent& event) {
     for (const bool positive : {false, true}) {
         const int code = axisCode(event.axis, positive);
@@ -186,7 +223,8 @@ std::optional<std::pair<Action, bool>> Controls::shortcut(const SDL_Event& event
     }
     if (pad == nullptr || !change) return std::nullopt;
     const auto* action = bindingsOf(*pad).find(change->first);
-    if (action == nullptr || !isShortcut(*action)) return std::nullopt;
+    // Turbo is held together with the game's buttons.
+    if (action == nullptr || !isShortcut(*action) || *action == Action::Turbo) return std::nullopt;
     return std::pair(*action, change->second);
 }
 
@@ -338,7 +376,9 @@ void Controls::send() {
             if (const auto keyed = stick(ofKeys, arrowsAreStick ? DPAD : LEFT_STICK); keyed.x != 0 || keyed.y != 0) left = keyed;
             if (const auto keyed = stick(ofKeys, RIGHT_STICK); keyed.x != 0 || keyed.y != 0) right = keyed;
         }
-        buttons = remapped(player, buttons);
+        turbo.setTurboHeld(player, (pad.gamepad != nullptr && amount(pad, Action::Turbo) > PRESSED) ||
+                                   (player == config.keyboardPlayer && amount(Action::Turbo) > 0));
+        buttons = withTurbo(player, remapped(player, buttons));
 
         // As on Android: on controllers with a single cross or stick, either of the gamepad's moves it.
         Stick dpad;
@@ -380,6 +420,8 @@ void Controls::releaseAll() {
         pad.held = 0;
         if (pad.gamepad != nullptr) SDL_RumbleGamepad(pad.gamepad, 0, 0, 0);
     }
+    turbo.releaseAll();
+    repeats = {};
     // The engine's side is cleared by its pause: start from nothing there too.
     sent = {};
 }

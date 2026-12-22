@@ -4,6 +4,8 @@
 
 #include <chrono>
 #include <functional>
+#include <future>
+#include <map>
 #include <optional>
 #include <string>
 #include <utility>
@@ -22,9 +24,19 @@ using PrepareGraphics = std::function<void(bool coreProfile, std::pair<unsigned,
 /** What draws the game's picture. */
 struct VideoFilter {
     /** "auto", "hd", "crt"... */
-    std::string id = "auto";
+    std::string id = "sharp";
     /** Only for "hd". */
     lemuroid::video::HdQuality hdQuality = lemuroid::video::HdQuality::Medium;
+
+    bool operator==(const VideoFilter&) const = default;
+};
+
+/** When the game is saved to continue from there. */
+struct AutoSave {
+    /** Also whether the game continues from it when it starts. */
+    bool onExit = true;
+    /** Minutes of play; 0: never. */
+    int every = 30;
 };
 
 /**
@@ -37,7 +49,7 @@ public:
     Session(GameFile game, const DataFolder& data, const std::string& coresFolder,
             const std::vector<lemuroid::coreoptions::StoredValue>& choices,
             const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const VideoFilter& filter,
-            float refreshRate, int width, int height, const PrepareGraphics& prepareGraphics);
+            const AutoSave& autoSave, float refreshRate, int width, int height, const PrepareGraphics& prepareGraphics);
     /** Saves and unloads the game. */
     ~Session();
     Session(const Session&) = delete;
@@ -50,8 +62,11 @@ public:
     void resume();
 
     void setFilter(const VideoFilter& filter);
+    void setAutoSave(const AutoSave& choice) { autoSave = choice; }
     bool saveState(int slot);
+    /** [slot]: or AUTOSAVE. */
     bool loadState(int slot);
+    static constexpr int AUTOSAVE = -1;
     /** The next disc's number (from 1), or nothing if there's only one. */
     std::optional<int> nextDisk();
 
@@ -69,9 +84,12 @@ private:
     void writeBatterySave();
     void prepareAutoSave();
     void restoreAutoSave();
-    void writeAutoSave();
+    /** [wait]: until it's in its file. */
+    void writeAutoSave(bool wait);
+    void finishWriting();
     void startIsGood();
-    bool writeState(const std::string& name);
+    /** The state's file and its information, ready to be written, from any thread; nothing if the core gives none. */
+    std::function<bool()> takeState(const std::string& name);
     std::optional<std::vector<uint8_t>> readState(const std::string& name, int& disk);
     bool restore(std::vector<uint8_t>& state, int disk);
     void keepAutoSave(bool whateverItsSize);
@@ -93,6 +111,15 @@ private:
     /** This session's autosave can't replace the old one without a copy: it didn't load. */
     bool autoSaveUnused = false;
     bool startWatched = false;
+
+    AutoSave autoSave;
+    /** The one from before this session has its copy. */
+    bool autoSaveKept = false;
+    /** Time played since the last one. */
+    std::chrono::steady_clock::duration sinceAutoSave {};
+    std::chrono::steady_clock::time_point lastStep;
+    /** An autosave being compressed and written, on another thread. */
+    std::future<bool> writing;
     unsigned frames = 0;
 };
 

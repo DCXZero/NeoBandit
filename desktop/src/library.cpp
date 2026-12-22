@@ -37,9 +37,6 @@ namespace {
 /** Track lists and playlists are a few KB; anything this big isn't one. */
 constexpr qint64 MAX_LIST_SIZE = 4 * 1024 * 1024;
 
-/** One more each time games would be recognized better: those in the library are then looked at again. */
-constexpr int GAMES_VERSION = 1;
-
 /** Hacks and translations have the original's file name too: the original first. */
 constexpr const char* ORIGINAL_FIRST = " ORDER BY substr(romName, 1, length(name) + 1) = name || '.' DESC, id";
 
@@ -235,6 +232,25 @@ const Game* Library::find(const QString& path) const {
     return found == list.end() ? nullptr : &*found;
 }
 
+const Game* Library::lastPlayed() const {
+    const Game* last = nullptr;
+    for (const auto& game : list) if (game.lastPlayed.isValid() && (last == nullptr || game.lastPlayed > last->lastPlayed)) last = &game;
+    return last;
+}
+
+QHash<QString, QString> Library::systemsOf(const QSet<QString>& names) const {
+    QHash<QString, QString> systems;
+    if (names.isEmpty()) return systems;
+    Database games(database, true);
+    auto rows = games.query("SELECT romName, system FROM games");
+    while (rows.next()) {
+        const auto name = rows.value(0).toString();
+        const auto stem = name.left(name.lastIndexOf('.'));
+        if (names.contains(stem) && !systems.contains(stem)) systems.insert(stem, rows.value(1).toString());
+    }
+    return systems;
+}
+
 void Library::saveStats(const Game& game) {
     Database library(file, false);
     library.query("INSERT OR REPLACE INTO stats (system, fileName, favorite, lastPlayed, seconds) VALUES (?, ?, ?, ?, ?)",
@@ -267,25 +283,26 @@ void Library::addPlayTime(const QString& path, qint64 seconds) {
     }
 }
 
-void Library::scan(const QStringList& folders) {
+void Library::scan(const QStringList& folders, bool everything) {
     if (worker) {
         // Started over with the new folders once the running one stops.
         nextFolders = folders;
+        nextEverything = everything;
         scanAgain = true;
         cancelled = true;
         return;
     }
     cancelled = false;
-    worker.reset(QThread::create([this, folders] { runScan(folders); }));
+    worker.reset(QThread::create([this, folders, everything] { runScan(folders, everything); }));
     worker->setObjectName("Library scan");
     worker->start(QThread::LowPriority);
 }
 
 /** On its own thread. */
-void Library::runScan(const QStringList& folders) {
+void Library::runScan(const QStringList& folders, bool everything) {
     QString problem;
     try {
-        problem = lookForGames(folders);
+        problem = lookForGames(folders, everything);
     } catch (const std::exception& error) {
         logLine(std::string("The games couldn't be looked for: ") + error.what());
     }
@@ -296,7 +313,7 @@ void Library::runScan(const QStringList& folders) {
         emit changed();
         if (scanAgain) {
             scanAgain = false;
-            scan(nextFolders);
+            scan(nextFolders, nextEverything);
         } else {
             emit scanFinished(problem);
         }
@@ -304,7 +321,7 @@ void Library::runScan(const QStringList& folders) {
 }
 
 /** Returns a folder that couldn't be read, or nothing. */
-QString Library::lookForGames(const QStringList& folders) {
+QString Library::lookForGames(const QStringList& folders, bool everything) {
     QElapsedTimer time;
     time.start();
     QString problem;
@@ -317,12 +334,9 @@ QString Library::lookForGames(const QStringList& folders) {
             qint64 size, modified;
         };
         QHash<QString, Known> known;
-        auto version = library.query("PRAGMA user_version");
-        const bool current = version.next() && version.value(0).toInt() == GAMES_VERSION;
-        version.finish();
         auto rows = library.query("SELECT path, size, modified FROM games");
-        // No file has a size below 0: they're all read again.
-        while (rows.next()) known.insert(rows.value(0).toString(), {current ? rows.value(1).toLongLong() : -1, rows.value(2).toLongLong()});
+        // No file has a size below 0: with [everything], all are read again.
+        while (rows.next()) known.insert(rows.value(0).toString(), {everything ? -1 : rows.value(1).toLongLong(), rows.value(2).toLongLong()});
         rows.finish();
         QHash<QString, Known> notGames;
         // The app and its database say what's a game; the folder names below the user's, sometimes of which system.
@@ -429,7 +443,6 @@ QString Library::lookForGames(const QStringList& folders) {
         for (const auto& game : games) {
             library.query("INSERT OR REPLACE INTO games (path, system, title, developer, coverName, size, modified) VALUES (?, ?, ?, ?, ?, ?, ?)", game);
         }
-        if (!cancelled && problem.isEmpty() && !current) library.query("PRAGMA user_version = " + QString::number(GAMES_VERSION));
         // Games that are gone. Those of a folder that can't be read now (a drive that isn't plugged in)
         // stay; those of a folder the user took out of the list don't.
         if (!cancelled) {

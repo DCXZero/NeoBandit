@@ -22,7 +22,7 @@ constexpr std::array<Name, ACTIONS> NAMES = {{
     {"a", "A"}, {"x", "X"}, {"l", "L"}, {"r", "R"}, {"l2", "L2"}, {"r2", "R2"}, {"l3", "L3"}, {"r3", "R3"},
     {"left_stick_left", "Left"}, {"left_stick_right", "Right"}, {"left_stick_up", "Up"}, {"left_stick_down", "Down"},
     {"right_stick_left", "Left"}, {"right_stick_right", "Right"}, {"right_stick_up", "Up"}, {"right_stick_down", "Down"},
-    {"fast_forward", "Fast-forward (hold)"}, {"pause", "Pause"}, {"save_state", "Save state"}, {"load_state", "Load state"},
+    {"fast_forward", "Fast-forward (hold)"}, {"turbo", "Turbo (hold)"}, {"pause", "Pause"}, {"save_state", "Save state"}, {"load_state", "Load state"},
     {"next_slot", "Next state slot"}, {"next_filter", "Next video filter"}, {"show_fps", "Show FPS"}, {"next_disc", "Next disc"},
     {"reset", "Reset the game"}, {"cheats", "Cheats"}, {"full_screen", "Full screen"},
 }};
@@ -69,7 +69,7 @@ const Bindings& defaultKeys() {
         {Action::LeftStickUp, {SDL_SCANCODE_I}}, {Action::LeftStickDown, {SDL_SCANCODE_K}},
         {Action::RightStickLeft, {SDL_SCANCODE_KP_4}}, {Action::RightStickRight, {SDL_SCANCODE_KP_6}},
         {Action::RightStickUp, {SDL_SCANCODE_KP_8}}, {Action::RightStickDown, {SDL_SCANCODE_KP_2}},
-        {Action::FastForward, {SDL_SCANCODE_SPACE}}, {Action::Pause, {SDL_SCANCODE_P}}, {Action::SaveState, {SDL_SCANCODE_F5}},
+        {Action::FastForward, {SDL_SCANCODE_SPACE}}, {Action::Turbo, {SDL_SCANCODE_T}}, {Action::Pause, {SDL_SCANCODE_P}}, {Action::SaveState, {SDL_SCANCODE_F5}},
         {Action::LoadState, {SDL_SCANCODE_F8}}, {Action::NextSlot, {SDL_SCANCODE_F7}}, {Action::NextFilter, {SDL_SCANCODE_F2}},
         {Action::ShowFps, {SDL_SCANCODE_F3}}, {Action::NextDisc, {SDL_SCANCODE_F6}}, {Action::Reset, {SDL_SCANCODE_F9}},
         {Action::Cheats, {SDL_SCANCODE_F4}}, {Action::FullScreen, {SDL_SCANCODE_F11}},

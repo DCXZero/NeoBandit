@@ -2,12 +2,14 @@
 // Lemuroid-S.
 #include "overlay.h"
 
+#include <QAbstractTextDocumentLayout>
 #include <QFont>
-#include <QFontMetrics>
 #include <QImage>
 #include <QPainter>
+#include <QTextDocument>
 
 #include <algorithm>
+#include <cmath>
 
 #include "gl.h"
 
@@ -16,18 +18,24 @@ namespace app {
 bool Overlay::upload(const std::string& text, int fontSize) {
     QFont font;
     font.setPixelSize(fontSize);
-    const auto shownText = QString::fromStdString(text);
+    // Digits of one width: numbers that change don't move the rest.
+    font.setFeature("tnum", 1);
     const int margin = fontSize / 2;
-    const auto bounds = QFontMetrics(font).boundingRect(QRect(0, 0, 10000, 10000), Qt::AlignLeft | Qt::AlignTop, shownText);
-    textWidth = bounds.width() + 2 * margin;
-    textHeight = bounds.height() + margin;
+    QTextDocument document;
+    document.setDefaultFont(font);
+    document.setDocumentMargin(0);
+    if (text.starts_with('<')) document.setHtml(QString::fromStdString(text));
+    else document.setPlainText(QString::fromStdString(text));
+    textWidth = int(std::ceil(document.size().width())) + 2 * margin;
+    textHeight = int(std::ceil(document.size().height())) + margin;
     QImage picture(textWidth, textHeight, QImage::Format_RGBA8888);
     picture.fill(QColor(24, 24, 28));
     {
         QPainter painter(&picture);
-        painter.setFont(font);
-        painter.setPen(QColor(240, 240, 240));
-        painter.drawText(QRect(margin, margin / 2, bounds.width() + 1, bounds.height() + 1), Qt::AlignLeft | Qt::AlignTop, shownText);
+        painter.translate(margin, margin / 2);
+        QAbstractTextDocumentLayout::PaintContext context;
+        context.palette.setColor(QPalette::Text, QColor(240, 240, 240));
+        document.documentLayout()->draw(&painter, context);
     }
     if (texture == 0) {
         glGenTextures(1, &texture);
@@ -64,8 +72,9 @@ void Overlay::draw(const std::string& text, Place place, int width, int height) 
     const int fontSize = std::clamp(height / 32, 14, 48);
     if ((text == shown && fontSize == shownSize) || upload(text, fontSize)) {
         const int w = textWidth, h = textHeight;
-        const int x = place == Place::Center ? (width - w) / 2 : fontSize / 2;
-        const int y = place == Place::Center ? (height - h) / 2 : fontSize / 2;
+        const int edge = fontSize / 2;
+        const int x = place == Place::Center ? (width - w) / 2 : place == Place::TopRight ? width - w - edge : edge;
+        const int y = place == Place::Center ? (height - h) / 2 : place == Place::Bottom ? edge : height - h - edge;
         glBindFramebuffer(GL_READ_FRAMEBUFFER, framebuffer);
         glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
         // The text's first row is its top; the window's is its bottom.

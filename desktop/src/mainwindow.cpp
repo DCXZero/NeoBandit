@@ -9,6 +9,7 @@
 #include <QDesktopServices>
 #include <QDialogButtonBox>
 #include <QDir>
+#include <QEventLoop>
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QHBoxLayout>
@@ -21,6 +22,7 @@
 #include <QMimeData>
 #include <QOpenGLContext>
 #include <QProgressBar>
+#include <QProgressDialog>
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QScrollBar>
@@ -41,6 +43,7 @@
 #include "keys.h"
 #include "platform_sdl.h"
 #include "saves/saves.h"
+#include "savesimport.h"
 #include "settingsdialog.h"
 #include "texts.h"
 #include "util/files.h"
@@ -128,8 +131,10 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         if (playing && ((!behindDialog && QApplication::activePopupWidget() == nullptr) || !down)) run(action, down);
     });
     updateControls();
-    updateFilter();
-    player->setShowFps(settings.showFps());
+    updatePlay();
+    connect(player.get(), &Player::turboChanged, this, [this](const QString& path, const QString& buttons) {
+        settings.setTurbo(QFileInfo(path).fileName(), buttons);
+    });
     if (options.frames) player->stopAfter(*options.frames, options.screenshot);
 
     connect(view, &GameView::uncovered, this, [this] { player->drawAgain(); });
@@ -172,6 +177,23 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     connect(&covers, &Covers::progress, this, &MainWindow::showCoversProgress);
     connect(&covers, &Covers::ready, grid->viewport(), qOverload<>(&QWidget::update));
     covers.setDownloads(settings.downloadCovers());
+    covers.setArtwork(settings.artwork());
+    connect(&updates, &Updates::checked, this, [this](const QString& version, const QString& page) {
+        settings.setLastUpdateCheck(QDateTime::currentDateTime());
+        auto* parent = QApplication::activeModalWidget() != nullptr ? QApplication::activeModalWidget() : this;
+        if (version.isEmpty()) {
+            if (updateAsked) QMessageBox::information(parent, NAME, "This is the latest version.");
+        } else if ((updateAsked || (launches == 0 && QApplication::activeModalWidget() == nullptr)) &&
+                   QMessageBox::question(parent, NAME, "Lemuroid-S " + version + " is available. Open its page to download it?") == QMessageBox::Yes) {
+            QDesktopServices::openUrl(QUrl(page));
+        }
+        updateAsked = false;
+    });
+    connect(&updates, &Updates::failed, this, [this](const QString& problem) {
+        logLine("Updates: " + problem.toStdString());
+        auto* parent = QApplication::activeModalWidget() != nullptr ? QApplication::activeModalWidget() : this;
+        if (std::exchange(updateAsked, false)) QMessageBox::warning(parent, NAME, "Updates couldn't be checked:\n" + problem);
+    });
 
     if (!restoreGeometry(settings.windowGeometry())) resize(1100, 740);
     if (isFullScreen()) showNormal();
@@ -179,6 +201,11 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     updateLibrary();
     updateActions();
     if (!settings.gameFolders().isEmpty()) rescan();
+    if (!options.frames && options.game.empty() && settings.openLastGame()) QTimer::singleShot(0, this, &MainWindow::openLastGame);
+    const auto last = settings.lastUpdateCheck();
+    if (!options.frames && settings.updateDays() > 0 && (!last.isValid() || last.daysTo(QDateTime::currentDateTime()) >= settings.updateDays())) {
+        QTimer::singleShot(3000, this, [this] { checkForUpdates(false); });
+    }
 }
 
 MainWindow::~MainWindow() {
@@ -201,6 +228,17 @@ void MainWindow::createMenus() {
     file->addAction("&Open game...", QKeySequence::Open, this, &MainWindow::chooseGame);
     file->addAction("&Add games folder...", this, &MainWindow::addGamesFolder);
     file->addAction("&Refresh library", QKeySequence("Ctrl+R"), this, &MainWindow::rescan);
+    file->addAction("Re&build library", this, &MainWindow::rebuildLibrary);
+    file->addAction("&Download all covers", this, [this] { covers.downloadAll(library.games()); });
+    auto* importMenu = file->addMenu("&Import saves");
+    importMenu->addAction("From a &folder...", this, [this] {
+        const auto folder = QFileDialog::getExistingDirectory(this, "Choose the other emulator's folder, or the one with its saves");
+        if (!folder.isEmpty()) importSaves(folder);
+    });
+    importMenu->addAction("From a &ZIP file...", this, [this] {
+        const auto zip = QFileDialog::getOpenFileName(this, "Choose the ZIP file with the saves", {}, "ZIP files (*.zip)");
+        if (!zip.isEmpty()) importSaves(zip);
+    });
     file->addSeparator();
     file->addAction("&Settings...", QKeySequence("Ctrl+,"), this, &MainWindow::showSettings);
     file->addAction("Open the app's &folder", this, [this] {
@@ -226,6 +264,8 @@ void MainWindow::createMenus() {
         action->setChecked(i == 0);
         slotActions->addAction(action);
     }
+    loadMenu->addSeparator();
+    loadMenu->addAction("&Autosave", this, [this] { player->loadState(Session::AUTOSAVE); });
     gameMenu->addSeparator();
     keyed(gameMenu->addAction("C&heats...", this, &MainWindow::showCheats), Action::Cheats);
     gameMenu->addSeparator();
@@ -243,19 +283,35 @@ void MainWindow::createMenus() {
         action->setData(id);
         filterActions->addAction(action);
     }
+    filterMenu->addSeparator();
+    // Its text and whether it's there: see updatePlay().
+    systemFilterAction = filterMenu->addAction("", this, [this](bool on) {
+        const auto system = QString::fromStdString(playingSystem->dbName);
+        // From the general one, or back to it.
+        settings.setSystemFilter(system, on ? settings.filter() : QString());
+        updatePlay();
+    });
+    systemFilterAction->setCheckable(true);
     qualityMenu = viewMenu->addMenu("&HD mode quality");
     qualityActions = new QActionGroup(this);
     for (int i = 0; i < int(hdQualities().size()); i++) {
-        auto* action = qualityMenu->addAction(hdQualities()[i], this, [this, i] { settings.setHdQuality(i); updateFilter(); });
+        auto* action = qualityMenu->addAction(hdQualities()[i], this, [this, i] { settings.setHdQuality(i); updatePlay(); });
         action->setCheckable(true);
         qualityActions->addAction(action);
     }
-    fpsAction = keyed(viewMenu->addAction("Show &FPS", this, [this](bool on) {
-        settings.setShowFps(on);
-        player->setShowFps(on);
-    }), Action::ShowFps);
-    fpsAction->setCheckable(true);
-    fpsAction->setChecked(settings.showFps());
+    auto* fpsMenu = viewMenu->addMenu("Show &FPS");
+    fpsActions = new QActionGroup(this);
+    for (int i = 0; i < int(fpsModes().size()); i++) {
+        auto* action = fpsMenu->addAction(fpsModes()[i], this, [this, i] { setFpsMode(i); });
+        action->setCheckable(true);
+        fpsActions->addAction(action);
+    }
+    fpsMenu->addSeparator();
+    keyed(fpsMenu->addAction("&Next", this, [this] { setFpsMode((settings.fpsMode() + 1) % int(fpsModes().size())); }), Action::ShowFps);
+    fpsRightAction = fpsMenu->addAction("On the &right", this, [this](bool on) { settings.setFpsOnRight(on); updatePlay(); });
+    fpsRightAction->setCheckable(true);
+    halfRateAction = viewMenu->addAction("&30 FPS mode", this, [this](bool on) { settings.setHalfFrameRate(on); updatePlay(); });
+    halfRateAction->setCheckable(true);
     viewMenu->addSeparator();
     viewMenu->addAction("&Bigger covers", QKeySequence("Ctrl++"), this, [this] { setCoverSize(settings.coverSize() + 20); });
     viewMenu->addAction("S&maller covers", QKeySequence("Ctrl+-"), this, [this] { setCoverSize(settings.coverSize() - 20); });
@@ -265,6 +321,7 @@ void MainWindow::createMenus() {
 
     auto* help = menuBar()->addMenu("&Help");
     keysAction = help->addAction("&Keys", QKeySequence(Qt::Key_F1), this, &MainWindow::showKeys);
+    help->addAction("Check for &updates", this, [this] { checkForUpdates(true); });
     help->addAction("&About", this, &MainWindow::showAbout);
     // With the menu bar hidden (full screen) their shortcuts still work.
     for (auto* menu : {file, gameMenu, viewMenu}) for (auto* action : menu->actions()) if (!action->shortcut().isEmpty()) addAction(action);
@@ -456,6 +513,64 @@ void MainWindow::rescan() {
     updateEmptyText();
 }
 
+void MainWindow::rebuildLibrary() {
+    if (settings.gameFolders().isEmpty()) return addGamesFolder();
+    library.scan(settings.gameFolders(), true);
+    covers.retry();
+    updateEmptyText();
+}
+
+void MainWindow::openLastGame() {
+    const auto* game = library.lastPlayed();
+    if (game != nullptr && launches == 0 && QFileInfo::exists(game->path)) openGame(game->path, game->system);
+}
+
+void MainWindow::checkForUpdates(bool asked) {
+    updateAsked = asked;
+    updates.check();
+}
+
+void MainWindow::importSaves(const QString& source) {
+    if (launches > 0) {
+        // It would write its own over them when it closes.
+        QMessageBox::information(this, NAME, "Close the game first.");
+        return;
+    }
+    QProgressDialog waiting("Importing saves...", QString(), 0, 0, this);
+    waiting.setWindowTitle(NAME);
+    waiting.setWindowModality(Qt::ApplicationModal);
+    waiting.setMinimumDuration(0);
+    // Nothing else may start meanwhile: only the work's end closes it.
+    waiting.setWindowFlags(Qt::Dialog | Qt::CustomizeWindowHint | Qt::WindowTitleHint);
+    ImportResult result;
+    const auto games = library.games();
+    const std::unique_ptr<QThread> work(QThread::create([&] {
+        try {
+            result = app::importSaves(source, data, library, games);
+        } catch (const std::exception& problem) {
+            logLine(std::string("Import: ") + problem.what());
+            result.failed = true;
+        }
+    }));
+    QEventLoop loop;
+    connect(work.get(), &QThread::finished, &loop, &QEventLoop::quit);
+    work->start();
+    waiting.show();
+    loop.exec();
+    work->wait();
+    waiting.reset();
+
+    QStringList lines;
+    if (result.failed) lines << "Some saves couldn't be written. Is the disk full?";
+    if (result.saves + result.states == 0) lines << "No saves were imported.";
+    else lines << QString("Imported: %1 saves and %2 states.").arg(result.saves).arg(result.states);
+    if (result.unknown > 0) lines << QString("%1 files are of no known system: put them in a folder named after it (\"gba\", \"psx\"...).").arg(result.unknown);
+    if (result.skipped > 0) lines << QString("%1 files were skipped: older copies, or a format that can't be used.").arg(result.skipped);
+    if (result.saves + result.states > 0) lines << "The saves they replaced are kept next to them, as \".backup1\".";
+    if (result.failed) QMessageBox::warning(this, NAME, lines.join("\n\n"));
+    else QMessageBox::information(this, NAME, lines.join("\n\n"));
+}
+
 void MainWindow::addFolder(const QString& folder) {
 #ifdef _WIN32
     constexpr auto LETTERS = Qt::CaseInsensitive;
@@ -488,13 +603,21 @@ void MainWindow::showSettings() {
     connect(player.get(), &Player::gamepadPressed, &controls, &ControlsPage::gamepadPressed);
     connect(player.get(), &Player::gamepadsChanged, &controls, &ControlsPage::setGamepads);
     connect(&dialog, &SettingsDialog::foldersChanged, this, [this] { library.scan(settings.gameFolders()); updateEmptyText(); });
-    connect(&dialog, &SettingsDialog::coversChanged, this, [this] { covers.setDownloads(settings.downloadCovers()); });
-    connect(&dialog, &SettingsDialog::filterChanged, this, &MainWindow::updateFilter);
-    connect(&dialog, &SettingsDialog::showFpsChanged, this, [this] {
-        fpsAction->setChecked(settings.showFps());
-        player->setShowFps(settings.showFps());
+    const auto updateCovers = [this] {
+        covers.setArtwork(settings.artwork());
+        covers.setDownloads(settings.downloadCovers());
+    };
+    connect(&dialog, &SettingsDialog::coversChanged, this, updateCovers);
+    connect(&dialog, &SettingsDialog::downloadAllCovers, this, [this] { covers.downloadAll(library.games()); });
+    connect(&dialog, &SettingsDialog::playChanged, this, &MainWindow::updatePlay);
+    connect(&dialog, &SettingsDialog::checkForUpdates, this, [this] { checkForUpdates(true); });
+    connect(&dialog, &SettingsDialog::resetAll, this, [this, updateCovers] {
+        settings.reset();
+        updateControls();
+        updatePlay();
+        updateCovers();
+        setCoverSize(settings.coverSize());
     });
-    connect(&dialog, &SettingsDialog::volumeChanged, this, [this](int volume) { player->setVolume(float(volume) / 100); });
     connect(&dialog, &SettingsDialog::coreOptionChanged, this, [this](const QString& core, const QString& key, const QString& value) {
         player->setOption(core.toStdString(), {key.toStdString(), value.toStdString()});
     });
@@ -584,7 +707,7 @@ void MainWindow::showGameMenu(const QPoint& place) {
 
 void MainWindow::showAbout() {
     QMessageBox::about(this, "About Lemuroid-S",
-        "<h3>Lemuroid-S 0.3 (test version)</h3>"
+        "<h3>Lemuroid-S " + QString(APP_VERSION) + " (test version)</h3>"
         "<p>Free software (GNU GPL version 3): <a href=\"https://github.com/DCaedus/Lemuroid-S\">github.com/DCaedus/Lemuroid-S</a></p>"
         "<p>Based on Lemuroid by Filippo Scognamiglio. The emulators are libretro's cores. Built with Qt, SDL and SQLite.</p>");
 }
@@ -606,8 +729,7 @@ void MainWindow::openGame(const QString& path, const catalog::GameSystem* system
     Launch launch;
     launch.path = QDir::fromNativeSeparators(path).toStdString();
     launch.system = system;
-    launch.filter = settings.videoFilter();
-    launch.volume = float(settings.volume()) / 100;
+    launch.turbo = settings.turbo(QFileInfo(path).fileName()).toStdString();
     launch.choices = settings.coreChoices();
     launch.extraOptions = options.coreOptions;
     if (!options.frames) launch.prepare = [this](const GameFile& game) { getFbneoCheats(game, data); };
@@ -664,6 +786,7 @@ void MainWindow::gameStarted(const QString& path, const QString& systemId, const
     }
     updateCursor();
     updateActions();
+    updatePlay();
     updateBackground();
     view->requestActivate();
 }
@@ -684,6 +807,7 @@ void MainWindow::gameStopped(qint64 seconds) {
     closeAll(findChild<CheatsDialog*>());
     closeAll(findChild<FbneoCheatsDialog*>());
     updateActions();
+    updatePlay();
     // Another game is starting in its place.
     if (launches > 0) return;
     if (options.frames || closing) {
@@ -773,7 +897,8 @@ bool MainWindow::shortcut(const QKeyEvent& event) {
         return true;
     }
     const auto* action = keyboard.find(toSdl(event, true).key.scancode);
-    if (action == nullptr || !isShortcut(*action)) return false;
+    // Turbo is held together with the game's keys: they look at it (see Controls).
+    if (action == nullptr || !isShortcut(*action) || *action == Action::Turbo) return false;
     run(*action, true);
     return true;
 }
@@ -795,7 +920,7 @@ void MainWindow::run(Action action, bool down) {
             player->tell("State slot " + std::to_string(slot + 1));
             break;
         case Action::NextFilter: nextFilter(); break;
-        case Action::ShowFps: fpsAction->trigger(); break;
+        case Action::ShowFps: setFpsMode((settings.fpsMode() + 1) % int(fpsModes().size())); break;
         case Action::NextDisc: player->nextDisk(); break;
         case Action::Reset: player->reset(); break;
         case Action::Cheats: showCheats(); break;
@@ -844,17 +969,38 @@ void MainWindow::updateBackground() {
     player->setInBackground((away && settings.pauseInBackground()) || behindDialog || isMinimized());
 }
 
+/** The filter in use: of the system that is being played, if it has its own. */
 void MainWindow::setFilter(const QString& chosen) {
-    settings.setFilter(chosen);
-    updateFilter();
+    const auto system = playingSystem != nullptr ? QString::fromStdString(playingSystem->dbName) : QString();
+    if (!system.isEmpty() && !settings.systemFilter(system).isEmpty()) settings.setSystemFilter(system, chosen);
+    else settings.setFilter(chosen);
+    updatePlay();
 }
 
-/** The filter in the settings, to the game and the menus. */
-void MainWindow::updateFilter() {
-    for (auto* action : filterActions->actions()) if (action->data().toString() == settings.filter()) action->setChecked(true);
+QString MainWindow::currentFilter() const {
+    const auto own = playingSystem != nullptr ? settings.systemFilter(QString::fromStdString(playingSystem->dbName)) : QString();
+    return own.isEmpty() ? settings.filter() : own;
+}
+
+void MainWindow::setFpsMode(int mode) {
+    settings.setFpsMode(mode);
+    updatePlay();
+}
+
+void MainWindow::updatePlay() {
+    const auto filter = currentFilter();
+    for (auto* action : filterActions->actions()) if (action->data().toString() == filter) action->setChecked(true);
+    systemFilterAction->setVisible(playingSystem != nullptr);
+    if (playingSystem != nullptr) {
+        systemFilterAction->setText("&Only for " + systemName(*playingSystem).replace('&', "&&"));
+        systemFilterAction->setChecked(!settings.systemFilter(QString::fromStdString(playingSystem->dbName)).isEmpty());
+    }
     qualityActions->actions().at(settings.hdQuality())->setChecked(true);
-    qualityMenu->setEnabled(settings.filter() == "hd");
-    player->setFilter(settings.videoFilter());
+    qualityMenu->setEnabled(filter == "hd");
+    fpsActions->actions().at(settings.fpsMode())->setChecked(true);
+    fpsRightAction->setChecked(settings.fpsOnRight());
+    halfRateAction->setChecked(settings.halfFrameRate());
+    player->setPlay(settings.play());
 }
 
 void MainWindow::showCoversProgress(int done, int all) {
@@ -870,7 +1016,7 @@ void MainWindow::showCoversProgress(int done, int all) {
 void MainWindow::nextFilter() {
     const auto& all = videoFilters();
     size_t next = 0;
-    for (size_t i = 0; i < all.size(); i++) if (all[i].first == settings.filter()) next = (i + 1) % all.size();
+    for (size_t i = 0; i < all.size(); i++) if (all[i].first == currentFilter()) next = (i + 1) % all.size();
     setFilter(all[next].first);
     player->tell("Video filter: " + all[next].second.toStdString());
 }

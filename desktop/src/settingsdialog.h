@@ -3,12 +3,18 @@
 #pragma once
 
 #include <QDialog>
+#include <QVariant>
+
+#include <functional>
+#include <utility>
+#include <vector>
 
 #include "controlspage.h"
 #include "datafolder.h"
 #include "settings.h"
 
-class QListWidget;
+class QCheckBox;
+class QComboBox;
 class QVBoxLayout;
 
 namespace app {
@@ -17,6 +23,8 @@ namespace app {
 const std::vector<std::pair<QString, QString>>& videoFilters();
 /** Their names, from 0 (low). */
 const QStringList& hdQualities();
+/** By PlaySettings::Fps. */
+const QStringList& fpsModes();
 
 /** The settings. Each change is kept at once; the signals tell the parts that show it now. */
 class SettingsDialog : public QDialog {
@@ -30,17 +38,24 @@ public:
 signals:
     void foldersChanged();
     void coversChanged();
-    void filterChanged();
-    void showFpsChanged();
-    void volumeChanged(int volume);
+    void downloadAllCovers();
+    /** What the game that runs uses. */
+    void playChanged();
+    void checkForUpdates();
+    void resetAll();
     /** [value]: empty when it went back to its default. */
     void coreOptionChanged(const QString& coreId, const QString& key, const QString& value);
 
 private:
+    QWidget* generalPage();
     QWidget* libraryPage();
+    QWidget* gamesPage();
     QWidget* videoPage();
     QWidget* systemsPage();
     QWidget* biosPage();
+    QWidget* percentage(int value, const std::function<void(int)>& change);
+    QComboBox* choice(const std::vector<std::pair<QVariant, QString>>& all, const QVariant& now, const std::function<void(const QVariant&)>& change);
+    QCheckBox* check(const QString& name, bool on, const std::function<void(bool)>& change);
     void showSystem(const lemuroid::catalog::GameSystem& system, QVBoxLayout* page);
 
     Settings& settings;

@@ -3,6 +3,7 @@
 #pragma once
 
 #include <QByteArray>
+#include <QDateTime>
 #include <QSettings>
 #include <QStringList>
 
@@ -10,7 +11,7 @@
 
 #include "bindings.h"
 #include "coreoptions/coreoptions.h"
-#include "session.h"
+#include "player.h"
 
 namespace app {
 
@@ -26,21 +27,95 @@ public:
     int coverSize() const { return qBound(100, store.value("library/coverSize", 160).toInt(), 280); }
     void setCoverSize(int size) { store.setValue("library/coverSize", size); }
 
-    QString filter() const { return store.value("video/filter", "auto").toString(); }
+    /** One of artworks(). */
+    QString artwork() const { return store.value("library/artwork", "boxart").toString(); }
+    void setArtwork(const QString& id) { store.setValue("library/artwork", id); }
+    bool openLastGame() const { return store.value("app/openLastGame", false).toBool(); }
+    void setOpenLastGame(bool on) { store.setValue("app/openLastGame", on); }
+    /** Days between checks for updates; 0: never. */
+    int updateDays() const { return qMax(0, store.value("app/updateDays", 7).toInt()); }
+    void setUpdateDays(int days) { store.setValue("app/updateDays", days); }
+    QDateTime lastUpdateCheck() const { return store.value("app/lastUpdateCheck").toDateTime(); }
+    void setLastUpdateCheck(const QDateTime& time) { store.setValue("app/lastUpdateCheck", time); }
+
+    // Defaults as on Android, except for full screen, the volume and HD mode's quality.
+    QString filter() const { return store.value("video/filter", "sharp").toString(); }
     void setFilter(const QString& filter) { store.setValue("video/filter", filter); }
+    /** Of a system (its database name); empty: the general one. */
+    QString systemFilter(const QString& system) const { return store.value("video/filters/" + system).toString(); }
+    void setSystemFilter(const QString& system, const QString& filter) {
+        if (filter.isEmpty()) store.remove("video/filters/" + system);
+        else store.setValue("video/filters/" + system, filter);
+    }
     /** 0 (low) to 2 (high): how much work HD mode gives the graphics card. */
     int hdQuality() const { return qBound(0, store.value("video/hdQuality", 1).toInt(), 2); }
     void setHdQuality(int quality) { store.setValue("video/hdQuality", quality); }
-    VideoFilter videoFilter() const { return {filter().toStdString(), lemuroid::video::HdQuality(hdQuality())}; }
     bool startFullscreen() const { return store.value("video/fullscreen", true).toBool(); }
     void setStartFullscreen(bool on) { store.setValue("video/fullscreen", on); }
-    bool showFps() const { return store.value("video/fps", false).toBool(); }
-    void setShowFps(bool on) { store.setValue("video/fps", on); }
+    /** PlaySettings::Fps. */
+    int fpsMode() const { return qBound(0, store.value("video/fpsMode", 0).toInt(), 2); }
+    void setFpsMode(int mode) { store.setValue("video/fpsMode", mode); }
+    bool fpsOnRight() const { return store.value("video/fpsOnRight", false).toBool(); }
+    void setFpsOnRight(bool on) { store.setValue("video/fpsOnRight", on); }
+    bool halfFrameRate() const { return store.value("video/halfFrameRate", false).toBool(); }
+    void setHalfFrameRate(bool on) { store.setValue("video/halfFrameRate", on); }
     bool pauseInBackground() const { return store.value("video/pauseInBackground", false).toBool(); }
     void setPauseInBackground(bool on) { store.setValue("video/pauseInBackground", on); }
     /** 0 to 100. */
     int volume() const { return qBound(0, store.value("audio/volume", 50).toInt(), 100); }
     void setVolume(int volume) { store.setValue("audio/volume", volume); }
+
+    int fastForwardSpeed() const { return qBound(2, store.value("play/fastForwardSpeed", 4).toInt(), 8); }
+    void setFastForwardSpeed(int speed) { store.setValue("play/fastForwardSpeed", speed); }
+    /** "normal", "lower" or "mute". */
+    QString fastForwardSound() const { return store.value("play/fastForwardSound", "lower").toString(); }
+    void setFastForwardSound(const QString& sound) { store.setValue("play/fastForwardSound", sound); }
+    /** 0 to 100, for "lower". */
+    int fastForwardVolume() const { return qBound(0, store.value("play/fastForwardVolume", 20).toInt(), 100); }
+    void setFastForwardVolume(int volume) { store.setValue("play/fastForwardVolume", volume); }
+    bool autoSave() const { return store.value("play/autoSave", true).toBool(); }
+    void setAutoSave(bool on) { store.setValue("play/autoSave", on); }
+    int autoSaveMinutes() const { return qMax(0, store.value("play/autoSaveMinutes", 30).toInt()); }
+    void setAutoSaveMinutes(int minutes) { store.setValue("play/autoSaveMinutes", minutes); }
+    bool rumble() const { return store.value("play/rumble", false).toBool(); }
+    void setRumble(bool on) { store.setValue("play/rumble", on); }
+    /** Of a game, by its file's name (see Player::turboChanged). */
+    QString turbo(const QString& fileName) const { return store.value("turbo/" + fileName).toString(); }
+    void setTurbo(const QString& fileName, const QString& buttons) {
+        if (buttons.isEmpty()) store.remove("turbo/" + fileName);
+        else store.setValue("turbo/" + fileName, buttons);
+    }
+
+    /** What the player needs of all this. */
+    PlaySettings play() {
+        PlaySettings result;
+        const auto withQuality = [this](const QString& id) { return VideoFilter {id.toStdString(), lemuroid::video::HdQuality(hdQuality())}; };
+        result.filter = withQuality(filter());
+        store.beginGroup("video/filters");
+        const auto systems = store.childKeys();
+        store.endGroup();
+        for (const auto& system : systems) result.systemFilters[system.toStdString()] = withQuality(systemFilter(system));
+        result.halfFrameRate = halfFrameRate();
+        result.volume = float(volume()) / 100;
+        const auto sound = fastForwardSound();
+        result.fastForwardVolume = sound == "mute" ? 0.0f : sound == "lower" ? float(fastForwardVolume()) / 100 : 1.0f;
+        result.fastForwardSpeed = unsigned(fastForwardSpeed());
+        result.rumble = rumble();
+        result.autoSave = {autoSave(), autoSaveMinutes()};
+        result.fps = PlaySettings::Fps(fpsMode());
+        result.fpsOnRight = fpsOnRight();
+        return result;
+    }
+
+    /** Everything as it came, except the games folders and the window. */
+    void reset() {
+        const auto folders = gameFolders();
+        const auto window = windowGeometry(), sizes = splitter();
+        store.clear();
+        if (!folders.isEmpty()) setGameFolders(folders);
+        setWindowGeometry(window);
+        setSplitter(sizes);
+    }
 
     /** Core settings, under the same keys as on Android. */
     std::vector<lemuroid::coreoptions::StoredValue> coreChoices() {

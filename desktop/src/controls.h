@@ -6,6 +6,7 @@
 
 #include <array>
 #include <bitset>
+#include <chrono>
 #include <cstdint>
 #include <optional>
 #include <string>
@@ -15,6 +16,7 @@
 #include "bindings.h"
 #include "catalog/catalog.h"
 #include "input/remaps.h"
+#include "input/turbo.h"
 
 namespace app {
 
@@ -38,9 +40,10 @@ public:
     void setConfig(ControlsConfig config);
     std::vector<Gamepad> gamepads() const;
 
-    /** A game starts: its controllers decide what the d-pad and the stick do. [remaps]: from its .rmp file. */
+    /** A game starts: its controllers decide what the d-pad and the stick do. [remaps]: from its .rmp file.
+     *  [turbo]: its buttons with turbo on, as turboChanged() gave them. */
     void setGame(const lemuroid::catalog::GameSystem* system, const lemuroid::catalog::SystemCoreConfig* config,
-                 lemuroid::input::Remaps remaps = {});
+                 lemuroid::input::Remaps remaps = {}, const std::string& turbo = {});
 
     /** The app's shortcut that a gamepad's button does in [event], and whether it was pressed or let go. */
     std::optional<std::pair<Action, bool>> shortcut(const SDL_Event& event);
@@ -55,6 +58,11 @@ public:
 
     /** Sends what changed to the engine; call before each frame. */
     void send();
+
+    /** What to keep of the game's turbo buttons, when a player has just changed them. */
+    std::optional<std::string> turboChanged();
+    /** Something to tell the user, once. */
+    std::string takeMessage() { return std::exchange(message, {}); }
 
     /** Lets everything go (pause). */
     void releaseAll();
@@ -94,6 +102,8 @@ private:
     /** The keys of a d-pad button that move the stick in this game. */
     bool swapped(Action action) const;
     uint32_t remapped(int player, uint32_t buttons) const;
+    /** The buttons with turbo on, pressed and let go again and again. */
+    uint32_t withTurbo(int player, uint32_t buttons);
     /** The axis code that has just gone past half way, or come back. */
     std::optional<std::pair<int, bool>> crossed(Pad& pad, const SDL_GamepadAxisEvent& event);
     /** Looks at where the axes are: they may have moved while nobody took their events. */
@@ -108,6 +118,14 @@ private:
     std::array<uint32_t, PLAYERS> tapped {};
     ControlsConfig config;
     lemuroid::input::Remaps remaps;
+    lemuroid::input::Turbo turbo;
+    struct Repeats {
+        /** Held; held and sent as they are; held and repeating. */
+        uint32_t held = 0, plain = 0, repeating = 0;
+        std::array<std::chrono::steady_clock::time_point, RETROPAD_BUTTONS> since;
+    };
+    std::array<Repeats, PLAYERS> repeats;
+    std::string message;
     /** The kind of gamepad listen() waits for. */
     std::string listened;
     std::bitset<SDL_SCANCODE_COUNT> keys;

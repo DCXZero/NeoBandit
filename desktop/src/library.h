@@ -3,7 +3,9 @@
 #pragma once
 
 #include <QDateTime>
+#include <QHash>
 #include <QObject>
+#include <QSet>
 #include <QStringList>
 #include <QThread>
 
@@ -47,14 +49,18 @@ public:
 
     const std::vector<Game>& games() const { return list; }
 
-    /** Looks for new, changed and missing games, on another thread. */
-    void scan(const QStringList& folders);
+    /** Looks for new, changed and missing games, on another thread. [everything]: reads the games it knows again too. */
+    void scan(const QStringList& folders, bool everything = false);
     bool scanning() const { return worker != nullptr; }
 
     void setFavorite(const QString& path, bool favorite);
     void addPlayTime(const QString& path, qint64 seconds);
     void setPlayed(const QString& path);
     const Game* find(const QString& path) const;
+    /** Null: none was. */
+    const Game* lastPlayed() const;
+    /** The system (its database name) of these file names, without extensions, in the game database. From any thread. */
+    QHash<QString, QString> systemsOf(const QSet<QString>& names) const;
 
 signals:
     void changed();
@@ -65,15 +71,15 @@ signals:
 private:
     void load();
     void saveStats(const Game& game);
-    void runScan(const QStringList& folders);
-    QString lookForGames(const QStringList& folders);
+    void runScan(const QStringList& folders, bool everything);
+    QString lookForGames(const QStringList& folders, bool everything);
 
     const QString file, database, biosFolder;
     std::vector<Game> list;
     std::unique_ptr<QThread> worker;
     std::atomic<bool> cancelled { false };
     QStringList nextFolders;
-    bool scanAgain = false;
+    bool scanAgain = false, nextEverything = false;
 };
 
 } // namespace app

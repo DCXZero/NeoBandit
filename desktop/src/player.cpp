@@ -23,8 +23,6 @@ namespace app {
 
 namespace {
 
-constexpr unsigned FAST_FORWARD_SPEED = 4;
-
 LibretroDroid& engine() { return LibretroDroid::getInstance(); }
 
 } // namespace
@@ -100,24 +98,36 @@ void Player::setFastForward(bool fast) {
         if (!session || paused || fast == fastForward || !session->game().system->fastForwardSupport) return;
         fastForward = fast;
         framesTimed = 0;
-        engine().setFrameSpeed(fast ? FAST_FORWARD_SPEED : 1);
+        engine().setFrameSpeed(fast ? play.fastForwardSpeed : 1);
+        applySound();
     });
 }
 
-void Player::setFilter(const VideoFilter& filter) {
-    post([this, filter] {
-        if (!session) return;
-        session->setFilter(filter);
+void Player::setPlay(PlaySettings settings) {
+    post([this, settings = std::move(settings)] {
+        const auto before = std::exchange(play, settings);
+        if (play.fps == PlaySettings::Fps::Detailed && session) stats.start();
+        else stats.stop();
+        if (play.fps != before.fps) fpsLine.clear();
         redraw = true;
+        if (!session) return;
+        const auto& system = *session->game().system;
+        if (play.filterFor(system) != before.filterFor(system)) session->setFilter(play.filterFor(system));
+        session->setAutoSave(play.autoSave);
+        engine().setHalfFrameRate(play.halfFrameRate);
+        if (play.halfFrameRate != before.halfFrameRate) framesTimed = 0;
+        if (fastForward) engine().setFrameSpeed(play.fastForwardSpeed);
+        applySound();
+        applyRumble();
     });
 }
 
-void Player::setVolume(float volume) {
-    post([volume] { engine().setAudioVolume(volume); });
-}
+void Player::applySound() { engine().setAudioVolume(play.volume * (fastForward ? play.fastForwardVolume : 1)); }
 
-void Player::setShowFps(bool show) {
-    post([this, show] { showFps = show; redraw = true; });
+void Player::applyRumble() {
+    const bool on = play.rumble && session->game().config->rumbleSupported;
+    engine().setRumbleEnabled(on);
+    if (!on) for (int player = 0; player < Controls::PLAYERS; player++) controls->rumble(player, 0, 0);
 }
 
 void Player::setOption(const std::string& coreId, const lemuroid::catalog::CoreVariable& option) {
@@ -170,12 +180,12 @@ void Player::saveState(int slot) {
 void Player::loadState(int slot) {
     post([this, slot] {
         if (!session) return;
-        const auto name = std::to_string(slot + 1);
+        const auto name = slot == Session::AUTOSAVE ? std::string("autosave") : "state " + std::to_string(slot + 1);
         const bool loaded = session->loadState(slot);
         // Some cores forget them.
         if (loaded && !cheats.empty()) sendCheats();
         runOnce = loaded;
-        message = loaded ? "Loaded state " + name : "No state " + name + " that can be loaded";
+        message = loaded ? "Loaded " + name : "No " + name + " that can be loaded";
         messageEnd = steady_clock::now() + std::chrono::seconds(3);
         redraw = true;
     });
@@ -329,8 +339,9 @@ void Player::doOpen(const Launch& launch) {
         refreshRate = launch.refreshRate;
         logLine("Screen: " + std::to_string(refreshRate) + " Hz, vsync " + (vsync ? "on" : "off"));
 
+        const auto* system = game->system;
         session = std::make_unique<Session>(std::move(*game), data, coresFolder, launch.choices, launch.extraOptions,
-                                            launch.filter, vsync ? refreshRate : 0, width, height,
+                                            play.filterFor(*system), play.autoSave, vsync ? refreshRate : 0, width, height,
                                             [this](bool coreProfile, std::pair<unsigned, unsigned> version) {
             if (!coreProfile) return;
             // Some cores only draw right in the kind they ask for. Without it, the first is the best there is.
@@ -345,10 +356,15 @@ void Player::doOpen(const Launch& launch) {
             context = std::move(better);
             useContext();
         });
-        engine().setAudioVolume(launch.volume);
-        controls->setGame(session->game().system, session->game().config, readRemaps(session->game(), data));
+        controls->setGame(session->game().system, session->game().config, readRemaps(session->game(), data), launch.turbo);
+        path = QString::fromStdString(launch.path);
         cheats.clear();
         pausedByUser = paused = fastForward = runOnce = false;
+        engine().setHalfFrameRate(play.halfFrameRate);
+        applySound();
+        applyRumble();
+        fpsLine.clear();
+        if (play.fps == PlaySettings::Fps::Detailed) stats.start();
         message.clear();
         framesTimed = framesRun = 0;
         played = {};
@@ -387,7 +403,8 @@ void Player::doClose() {
     keepScreenOn(false, surface->winId());
     session.reset();
     controls->setGame(nullptr, nullptr);
-    for (auto* overlay : {&messageText, &centerText, &fpsText}) overlay->forget();
+    stats.stop();
+    for (auto* overlay : {&messageText, &centerText, &fpsOverlay}) overlay->forget();
     message.clear();
     context->doneCurrent();
     context.reset();
@@ -406,6 +423,7 @@ void Player::updatePause() {
         played += steady_clock::now() - playingSince;
         if (fastForward) engine().setFrameSpeed(1);
         fastForward = false;
+        applySound();
         session->pause();
     } else {
         playingSince = steady_clock::now();
@@ -424,7 +442,9 @@ void Player::drawFrame() {
         session->step();
         framesRun++;
     }
-    if (auto news = session->takeMessage(); !news.empty()) {
+    if (const auto buttons = controls->turboChanged()) emit turboChanged(path, QString::fromStdString(*buttons));
+    for (auto news : {controls->takeMessage(), session->takeMessage()}) {
+        if (news.empty()) continue;
         message = std::move(news);
         messageEnd = steady_clock::now() + std::chrono::seconds(3);
     }
@@ -437,7 +457,7 @@ void Player::drawTexts() {
     if (!message.empty() && steady_clock::now() > messageEnd) message.clear();
     if (paused) centerText.draw("Paused", Overlay::Place::Center, width, height);
     if (!message.empty()) messageText.draw(message, Overlay::Place::Bottom, width, height);
-    else if (showFps) fpsText.draw(fpsLine, Overlay::Place::Bottom, width, height);
+    if (play.fps != PlaySettings::Fps::Off) fpsOverlay.draw(fpsLine, play.fpsOnRight ? Overlay::Place::TopRight : Overlay::Place::TopLeft, width, height);
 }
 
 void Player::present() {
@@ -459,11 +479,12 @@ void Player::present() {
     if (framesTimed == 0) {
         timingStart = now;
         emulatedBefore = emulated;
+        picturesBefore = pictures;
     } else if (const std::chrono::duration<double> spent = now - timingStart; spent.count() >= 1) {
         const double rate = framesTimed / spent.count();
-        fpsLine = std::to_string(std::lround((emulated - emulatedBefore) / spent.count())) + " FPS";
+        if (play.fps != PlaySettings::Fps::Off) fpsLine = fpsText(spent.count(), emulated - emulatedBefore, pictures - picturesBefore, gameFps);
         // Vertical sync turned off in the driver's settings, or not working: the clock sets the pace.
-        if (vsync && !fastForward && rate > refreshRate * 1.1) {
+        if (vsync && !fastForward && !play.halfFrameRate && rate > refreshRate * 1.1) {
             logLine("The screen doesn't set the pace (" + std::to_string(rate) + " frames per second)");
             vsync = false;
             engine().setScreenRefreshRate(0);
@@ -472,6 +493,35 @@ void Player::present() {
         return;
     }
     framesTimed++;
+}
+
+/** As on Android: new pictures a second and the game's speed; and how busy the computer is. */
+std::string Player::fpsText(double seconds, uint32_t emulated, uint32_t pictures, double gameFps) {
+    constexpr const char *WHITE = "#f0f0f0", *GREEN = "#81c784", *YELLOW = "#ffd54f", *RED = "#ff7070", *DIM = "#a0a0a4";
+    const auto colored = [](const std::string& text, const char* color) { return "<span style=\"color:" + std::string(color) + "\">" + text + "</span>"; };
+    const auto fps = std::lround(pictures / seconds);
+    const auto speed = gameFps > 0 ? std::lround(emulated / seconds / gameFps * 100) : 0;
+    const auto* speedColor = speed >= 95 ? GREEN : speed >= 80 ? YELLOW : RED;
+    const auto fpsNumber = colored(std::to_string(fps), speedColor), speedNumber = colored(std::to_string(speed), speedColor) + colored("%", DIM);
+    if (play.fps == PlaySettings::Fps::Simple) return fpsNumber + colored(" FPS&nbsp;&nbsp;", DIM) + speedNumber;
+
+    const auto load = stats.latest();
+    const auto number = [&](const std::optional<float>& value, const char* unit, float high, float tooHigh) {
+        if (!value) return std::string();
+        return colored(std::to_string(std::lround(*value)), *value < high ? WHITE : *value < tooHigh ? YELLOW : RED) + colored(unit, DIM);
+    };
+    std::string table = "<table cellspacing=\"0\" cellpadding=\"0\">";
+    const auto row = [&](const char* name, const std::string& values) {
+        if (!values.empty()) table += "<tr><td>" + colored(name, DIM) + "&nbsp;&nbsp;&nbsp;</td><td align=\"right\">" + values + "</td></tr>";
+    };
+    const auto pair = [](const std::string& a, const std::string& b) { return a + (a.empty() || b.empty() ? "" : "&nbsp;&nbsp;") + b; };
+    row("FPS", fpsNumber);
+    row("Speed", speedNumber);
+    row("CPU", pair(number(load.cpu, "%", 75, 90), number(load.cpuTemperature, "\u00b0C", 80, 95)));
+    row("GPU", pair(number(load.gpu, "%", 75, 90), number(load.gpuTemperature, "\u00b0C", 80, 95)));
+    row("RAM, app", number(load.appMemory, "%", 75, 90));
+    row("RAM, all", number(load.allMemory, "%", 75, 90));
+    return table + "</table>";
 }
 
 void Player::takeScreenshot() {

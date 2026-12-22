@@ -20,6 +20,7 @@ add_library(lemuroid_shared STATIC
         src/saves/saves.cpp
         src/saves/statefiles.cpp
         src/saves/coresaves.cpp
+        src/saves/importnames.cpp
         src/cheats/cheats.cpp
         src/coreoptions/coreoptions.cpp
         src/input/controllers.cpp
@@ -60,6 +61,7 @@ if (LEMUROID_SHARED_TESTS)
             tests/filegroups_test.cpp
             tests/covers_test.cpp
             tests/saves_test.cpp
+            tests/importnames_test.cpp
             tests/cheats_test.cpp
             tests/coreoptions_test.cpp
             tests/input_test.cpp

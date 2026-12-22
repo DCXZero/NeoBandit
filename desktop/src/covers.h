@@ -10,6 +10,7 @@
 #include <QSet>
 #include <QThreadPool>
 
+#include <array>
 #include <deque>
 #include <memory>
 #include <mutex>
@@ -21,8 +22,14 @@ class QNetworkAccessManager;
 
 namespace app {
 
+/** What the library shows of each game: what's stored, its name, and its folder here and on libretro's server. */
+struct Artwork {
+    const char *id, *name, *folder, *onlineFolder;
+};
+const std::array<Artwork, 3>& artworks();
+
 /**
- * Box art, in covers/<system>/boxarts/<game>.png as on Android: read from there, else downloaded from
+ * Box art, screenshots or title screens, in covers/<system>/boxarts/<game>.png as on Android: read from there, else downloaded from
  * libretro (its server, then its copy on GitHub), the closest one it has. Everything slow happens elsewhere: get() returns at
  * once, and ready() tells when there's something to draw.
  */
@@ -37,10 +44,14 @@ public:
     /** The game's cover, or null: it's on its way, or there's none. */
     QPixmap get(const Game& game);
     void setDownloads(bool on);
+    /** One of artworks(). */
+    void setArtwork(const QString& id);
+    /** Downloads the ones that aren't in the folder, without waiting for each to be on the screen. */
+    void downloadAll(const std::vector<Game>& games);
     /** Tries again what wasn't found. */
     void retry();
     /** Waiting for its turn, or on its way. */
-    bool isDownloading(const Game& game) const { return online.contains(game.path); }
+    bool isDownloading(const Game& game) const { return online.contains(keyOf(game)); }
 
 signals:
     void ready();
@@ -57,11 +68,16 @@ private:
         /** What went wrong, other than there being none. */
         QString problem;
         int links = 0;
+        /** Not for the screen: it only has to be in the folder. */
+        bool onlyDownload = false;
     };
+
+    QString keyOf(const Game& game) const { return QString(artwork->folder) + ':' + game.path; }
+    Request requestFor(const Game& game) const;
 
     void read(Request request);
     /** Where to download it from, the best first. */
-    QStringList addresses(const Request& request);
+    QStringList addresses(const Request& request, const Artwork& kind);
     void queueDownload(Request request);
     void startDownloads();
     void download(Request request);
@@ -70,6 +86,7 @@ private:
     void show(const QString& key, const QImage& image);
 
     const QString root, listFile;
+    const Artwork* artwork = artworks().data();
     /** Read the first time a cover is missing. */
     std::unique_ptr<lemuroid::covers::CoverList> list;
     std::once_flag listRead;

@@ -64,9 +64,12 @@ qt_add_executable(lemuroid WIN32
         src/platform_sdl.cpp
         src/player.cpp
         src/remapfile.cpp
+        src/savesimport.cpp
         src/session.cpp
         src/settingsdialog.cpp
+        src/systemstats.cpp
         src/texts.cpp
+        src/updates.cpp
 )
 target_compile_options(lemuroid PRIVATE -Wall -Wextra)
 target_link_libraries(lemuroid PRIVATE libretrodroid_core lemuroid_shared SDL3::SDL3-static
@@ -74,6 +77,7 @@ target_link_libraries(lemuroid PRIVATE libretrodroid_core lemuroid_shared SDL3::
 if(WIN32)
     # One .exe, with no other files needed.
     target_link_options(lemuroid PRIVATE -static)
+    target_link_libraries(lemuroid PRIVATE pdh)
     target_sources(lemuroid PRIVATE src/windows/lemuroid.rc)
 else()
     find_package(Threads REQUIRED)

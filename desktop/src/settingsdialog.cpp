@@ -15,6 +15,7 @@
 #include <QHeaderView>
 #include <QLabel>
 #include <QListWidget>
+#include <QMessageBox>
 #include <QPushButton>
 #include <QScrollArea>
 #include <QSlider>
@@ -26,6 +27,7 @@
 
 #include "bios/bios.h"
 #include "coreoptions/coreoptions.h"
+#include "covers.h"
 #include "texts.h"
 
 namespace catalog = lemuroid::catalog;
@@ -42,6 +44,11 @@ const std::vector<std::pair<QString, QString>>& videoFilters() {
 
 const QStringList& hdQualities() {
     static const QStringList names = {"Low", "Medium", "High"};
+    return names;
+}
+
+const QStringList& fpsModes() {
+    static const QStringList names = {"Off", "FPS and speed", "Detailed"};
     return names;
 }
 
@@ -88,8 +95,10 @@ SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, const
         names->addItem(name);
         pages->addWidget(page);
     };
+    add("General", generalPage());
     add("Library", libraryPage());
     add("Video and sound", videoPage());
+    add("Games", gamesPage());
     add("Systems", systemsPage());
     add("BIOS files", biosPage());
     add("Controls", controlsPage);
@@ -142,57 +151,130 @@ QWidget* SettingsDialog::libraryPage() {
     layout->addLayout(row);
     layout->addWidget(note("Folders inside are included. Games in a folder named after their system (\"PSX\", \"Dreamcast\", \"FBNeo\"...) are "
                            "always recognized. Removing a folder here doesn't delete any file, and favorites and play time are kept."));
-    auto* covers = new QCheckBox("Download covers");
-    covers->setChecked(settings.downloadCovers());
-    connect(covers, &QCheckBox::toggled, this, [this](bool on) { settings.setDownloadCovers(on); emit coversChanged(); });
     layout->addSpacing(8);
-    layout->addWidget(covers);
+    std::vector<std::pair<QVariant, QString>> kinds;
+    for (const auto& kind : artworks()) kinds.emplace_back(kind.id, kind.name);
+    auto* artwork = new QHBoxLayout;
+    artwork->addWidget(new QLabel("Artwork"));
+    artwork->addWidget(choice(kinds, settings.artwork(), [this](const QVariant& id) { settings.setArtwork(id.toString()); emit coversChanged(); }));
+    artwork->addStretch();
+    layout->addLayout(artwork);
+    layout->addWidget(check("Download it as games are shown", settings.downloadCovers(), [this](bool on) { settings.setDownloadCovers(on); emit coversChanged(); }));
+    auto* all = new QPushButton("Download it for every game");
+    all->setAutoDefault(false);
+    connect(all, &QPushButton::clicked, this, &SettingsDialog::downloadAllCovers);
+    layout->addWidget(all, 0, Qt::AlignLeft);
+    return page;
+}
+
+/** A slider from 0 to 100, with its number. */
+QWidget* SettingsDialog::percentage(int value, const std::function<void(int)>& change) {
+    auto* slider = new QSlider(Qt::Horizontal);
+    slider->setRange(0, 100);
+    slider->setValue(value);
+    auto* number = new QLabel(QString::number(value) + " %");
+    number->setMinimumWidth(number->fontMetrics().horizontalAdvance("100 %"));
+    connect(slider, &QSlider::valueChanged, this, [this, number, change](int chosen) {
+        number->setText(QString::number(chosen) + " %");
+        change(chosen);
+        emit playChanged();
+    });
+    auto* widget = new QWidget;
+    auto* row = new QHBoxLayout(widget);
+    row->setContentsMargins(0, 0, 0, 0);
+    row->addWidget(slider, 1);
+    row->addWidget(number);
+    return widget;
+}
+
+/** A list of choices: what's stored and its name. */
+QComboBox* SettingsDialog::choice(const std::vector<std::pair<QVariant, QString>>& all, const QVariant& now, const std::function<void(const QVariant&)>& change) {
+    auto* box = new QComboBox;
+    for (const auto& [value, name] : all) box->addItem(name, value);
+    box->setCurrentIndex(std::max(0, box->findData(now)));
+    connect(box, &QComboBox::activated, this, [this, box, change] {
+        change(box->currentData());
+        emit playChanged();
+    });
+    return box;
+}
+
+QCheckBox* SettingsDialog::check(const QString& name, bool on, const std::function<void(bool)>& change) {
+    auto* box = new QCheckBox(name);
+    box->setChecked(on);
+    connect(box, &QCheckBox::toggled, this, [this, change](bool now) {
+        change(now);
+        emit playChanged();
+    });
+    return box;
+}
+
+QWidget* SettingsDialog::generalPage() {
+    auto* page = new QWidget;
+    auto* layout = new QVBoxLayout(page);
+    auto* form = new QFormLayout;
+    form->addRow("", check("Open the last game when the app starts", settings.openLastGame(), [this](bool on) { settings.setOpenLastGame(on); }));
+    form->addRow("Check for updates", choice({{0, "Never"}, {1, "Daily"}, {7, "Weekly"}, {30, "Monthly"}}, settings.updateDays(),
+                                             [this](const QVariant& days) { settings.setUpdateDays(days.toInt()); }));
+    layout->addLayout(form);
+    auto* now = new QPushButton("Check now");
+    now->setAutoDefault(false);
+    connect(now, &QPushButton::clicked, this, &SettingsDialog::checkForUpdates);
+    layout->addWidget(now, 0, Qt::AlignLeft);
+    layout->addStretch();
+    auto* reset = new QPushButton("Reset all settings...");
+    reset->setAutoDefault(false);
+    connect(reset, &QPushButton::clicked, this, [this] {
+        if (QMessageBox::question(this, "Reset all settings", "Set every setting back to its default, the controls and the systems' included?\n\n"
+                "Your games folders, favorites, play time, saves and covers are kept.") != QMessageBox::Yes) return;
+        emit resetAll();
+        // It still shows the old ones.
+        close();
+    });
+    layout->addWidget(reset, 0, Qt::AlignLeft);
+    return page;
+}
+
+QWidget* SettingsDialog::gamesPage() {
+    auto* page = new QWidget;
+    auto* form = new QFormLayout(page);
+    form->addRow("Fast-forward speed", choice({{2, "x2"}, {4, "x4"}, {6, "x6"}, {8, "x8"}}, settings.fastForwardSpeed(),
+                                              [this](const QVariant& speed) { settings.setFastForwardSpeed(speed.toInt()); }));
+    auto* lower = percentage(settings.fastForwardVolume(), [this](int volume) { settings.setFastForwardVolume(volume); });
+    lower->setEnabled(settings.fastForwardSound() == "lower");
+    form->addRow("Sound in fast-forward", choice({{"normal", "Normal"}, {"lower", "Lower volume"}, {"mute", "Mute"}}, settings.fastForwardSound(),
+                                                 [this, lower](const QVariant& sound) {
+        settings.setFastForwardSound(sound.toString());
+        lower->setEnabled(sound == "lower");
+    }));
+    form->addRow("Lower volume", lower);
+    form->addRow("", check("Autosave on exit", settings.autoSave(), [this](bool on) { settings.setAutoSave(on); }));
+    form->addRow("", note("Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept."));
+    form->addRow("Autosave while playing", choice({{0, "Off"}, {5, "Every 5 minutes"}, {10, "Every 10 minutes"}, {15, "Every 15 minutes"},
+                                                   {20, "Every 20 minutes"}, {25, "Every 25 minutes"}, {30, "Every 30 minutes"}}, settings.autoSaveMinutes(),
+                                                  [this](const QVariant& minutes) { settings.setAutoSaveMinutes(minutes.toInt()); }));
+    form->addRow("", check("Rumble", settings.rumble(), [this](bool on) { settings.setRumble(on); }));
+    form->addRow("", check("Pause when another window is in front", settings.pauseInBackground(), [this](bool on) { settings.setPauseInBackground(on); }));
     return page;
 }
 
 QWidget* SettingsDialog::videoPage() {
     auto* page = new QWidget;
     auto* form = new QFormLayout(page);
-    auto* filter = new QComboBox;
-    for (const auto& [id, name] : videoFilters()) filter->addItem(name, id);
-    filter->setCurrentIndex(std::max(0, filter->findData(settings.filter())));
-    auto* quality = new QComboBox;
-    quality->addItems(hdQualities());
-    quality->setCurrentIndex(settings.hdQuality());
-    quality->setEnabled(settings.filter() == "hd");
-    connect(filter, &QComboBox::activated, this, [this, filter, quality] {
-        settings.setFilter(filter->currentData().toString());
-        quality->setEnabled(settings.filter() == "hd");
-        emit filterChanged();
-    });
-    connect(quality, &QComboBox::activated, this, [this](int chosen) { settings.setHdQuality(chosen); emit filterChanged(); });
-    form->addRow("Video filter", filter);
-    form->addRow("HD mode quality", quality);
-
-    auto check = [&](const QString& name, bool value, auto change) {
-        auto* box = new QCheckBox(name);
-        box->setChecked(value);
-        connect(box, &QCheckBox::toggled, this, change);
-        form->addRow("", box);
-    };
-    check("Start games in full screen", settings.startFullscreen(), [this](bool on) { settings.setStartFullscreen(on); });
-    check("Show FPS", settings.showFps(), [this](bool on) { settings.setShowFps(on); emit showFpsChanged(); });
-    check("Pause when another window is in front", settings.pauseInBackground(), [this](bool on) { settings.setPauseInBackground(on); });
-
-    auto* volume = new QSlider(Qt::Horizontal);
-    volume->setRange(0, 100);
-    volume->setValue(settings.volume());
-    auto* number = new QLabel(QString::number(settings.volume()) + " %");
-    number->setMinimumWidth(number->fontMetrics().horizontalAdvance("100 %"));
-    connect(volume, &QSlider::valueChanged, this, [this, number](int value) {
-        number->setText(QString::number(value) + " %");
-        settings.setVolume(value);
-        emit volumeChanged(value);
-    });
-    auto* row = new QHBoxLayout;
-    row->addWidget(volume, 1);
-    row->addWidget(number);
-    form->addRow("Volume", row);
+    std::vector<std::pair<QVariant, QString>> filters, qualities;
+    for (const auto& [id, name] : videoFilters()) filters.emplace_back(id, name);
+    for (int i = 0; i < int(hdQualities().size()); i++) qualities.emplace_back(i, hdQualities()[i]);
+    form->addRow("Video filter", choice(filters, settings.filter(), [this](const QVariant& filter) { settings.setFilter(filter.toString()); }));
+    form->addRow("HD mode quality", choice(qualities, settings.hdQuality(), [this](const QVariant& quality) { settings.setHdQuality(quality.toInt()); }));
+    form->addRow("", note("Each system can have a filter of its own, in Systems."));
+    form->addRow("", check("Start games in full screen", settings.startFullscreen(), [this](bool on) { settings.setStartFullscreen(on); }));
+    form->addRow("", check("30 FPS mode: lighter, and saves battery", settings.halfFrameRate(), [this](bool on) { settings.setHalfFrameRate(on); }));
+    std::vector<std::pair<QVariant, QString>> modes;
+    for (int i = 0; i < int(fpsModes().size()); i++) modes.emplace_back(i, fpsModes()[i]);
+    form->addRow("Show FPS", choice(modes, settings.fpsMode(), [this](const QVariant& mode) { settings.setFpsMode(mode.toInt()); }));
+    form->addRow("Place of the FPS", choice({{false, "Top left"}, {true, "Top right"}}, settings.fpsOnRight(),
+                                            [this](const QVariant& right) { settings.setFpsOnRight(right.toBool()); }));
+    form->addRow("Volume", percentage(settings.volume(), [this](int volume) { settings.setVolume(volume); }));
     return page;
 }
 
@@ -207,8 +289,6 @@ QWidget* SettingsDialog::systemsPage() {
     scroll->setFrameShape(QFrame::NoFrame);
     std::vector<const catalog::GameSystem*> systems;
     for (const auto* system : catalog::visibleSystems()) {
-        const auto& config = system->cores.front();
-        if (config.exposedSettings.empty() && config.exposedAdvancedSettings.empty()) continue;
         systems.push_back(system);
         list->addItem(new QListWidgetItem(QIcon(":/systems/" + systemGroup(*system) + ".png"), systemName(*system)));
     }
@@ -231,6 +311,28 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
     if (core == nullptr) return;
     const auto coreId = QString::fromStdString(core->id);
     page->addWidget(new QLabel("<b>" + systemName(system).toHtmlEscaped() + "</b>"));
+
+    const auto dbName = QString::fromStdString(system.dbName);
+    auto* filter = new ChoiceBox;
+    QString general;
+    for (const auto& [id, name] : videoFilters()) if (id == settings.filter()) general = name;
+    filter->addItem("Default (" + general + ")", QString());
+    for (const auto& [id, name] : videoFilters()) filter->addItem(name, id);
+    filter->setCurrentIndex(std::max(0, filter->findData(settings.systemFilter(dbName))));
+    connect(filter, &QComboBox::activated, this, [this, filter, dbName] {
+        settings.setSystemFilter(dbName, filter->currentData().toString());
+        emit playChanged();
+    });
+    auto* filterRow = new QHBoxLayout;
+    filterRow->addWidget(new QLabel("Video filter"), 1);
+    filterRow->addWidget(filter);
+    page->addLayout(filterRow);
+    if (!config.exposedSettings.empty() || !config.exposedAdvancedSettings.empty()) {
+        auto* line = new QFrame;
+        line->setFrameShape(QFrame::HLine);
+        line->setForegroundRole(QPalette::Mid);
+        page->addWidget(line);
+    }
 
     const auto known = coreoptions::snapshotOptions(core->id, snapshot());
     const auto defaults = coreoptions::lemuroidDefaults(core->id, system.id);

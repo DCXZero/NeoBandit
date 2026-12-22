@@ -7,11 +7,11 @@
 namespace app {
 
 /**
- * Draws short messages over the game's picture. Leaves the OpenGL state as it was, for the core.
+ * Draws short messages (or HTML, for colours and tables) over the game's picture. Leaves the OpenGL state as it was, for the core.
  */
 class Overlay {
 public:
-    enum class Place { Bottom, Center };
+    enum class Place { Bottom, Center, TopLeft, TopRight };
 
     void draw(const std::string& text, Place place, int width, int height);
     /** The OpenGL context is gone, or going. */

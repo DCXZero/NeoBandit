@@ -23,6 +23,7 @@
 #include "gamefile.h"
 #include "mainwindow.h"
 #include "platform_sdl.h"
+#include "savesimport.h"
 #include "util/files.h"
 
 #ifdef _WIN32
@@ -66,6 +67,16 @@ int listGames(const std::string& folder, const app::DataFolder& data, const QStr
     return QCoreApplication::exec();
 }
 
+/** For automatic tests: imports the saves in a folder or zip, for the games of the last --list-games. */
+int importSaves(const std::string& source, const app::DataFolder& data, const QString& program) {
+    const app::Library library(QString::fromStdString(lemuroid::files::join(data.root(), "library.sqlite")), program + "/data/libretro-db.sqlite",
+                               QString::fromStdString(data.bios()));
+    const auto result = app::importSaves(QString::fromStdString(source), data, library, library.games());
+    app::logLine("imported " + std::to_string(result.saves) + " saves, " + std::to_string(result.states) + " states, skipped " +
+                 std::to_string(result.skipped) + ", unknown " + std::to_string(result.unknown));
+    return result.failed ? 1 : 0;
+}
+
 /** The whole path: a core may change the folder the program is in. */
 std::string clean(const QString& path) {
     return QDir::cleanPath(QDir::current().absoluteFilePath(QDir::fromNativeSeparators(path))).toStdString();
@@ -104,7 +115,7 @@ int main(int argc, char** argv) {
     QApplication::setWindowIcon(QIcon(":/app.png"));
 
     app::Options options;
-    std::string gamesToList;
+    std::string gamesToList, savesToImport;
     const auto arguments = QCoreApplication::arguments();
     for (qsizetype i = 1; i < arguments.size(); i++) {
         const auto& argument = arguments[i];
@@ -118,6 +129,7 @@ int main(int argc, char** argv) {
             if (equals != std::string::npos) options.coreOptions.push_back({option.substr(0, equals), option.substr(equals + 1)});
         } else if (argument == "--check-cores" && hasValue) return checkCores(clean(arguments[++i]));
         else if (argument == "--list-games" && hasValue) gamesToList = clean(arguments[++i]);
+        else if (argument == "--import-saves" && hasValue) savesToImport = clean(arguments[++i]);
         else if (argument == "--library" && hasValue) options.library = clean(arguments[++i]);
         else if (argument == "--screenshot" && hasValue) options.screenshot = clean(arguments[++i]);
         else options.game = clean(argument);
@@ -135,6 +147,7 @@ int main(int argc, char** argv) {
         }
         app::openLog(data->logFile());
         if (!gamesToList.empty()) return listGames(gamesToList, *data, program);
+        if (!savesToImport.empty()) return importSaves(savesToImport, *data, program);
         app::MainWindow window(options, *data, program);
         window.show();
         if (!options.game.empty()) window.openGame(QString::fromStdString(options.game));

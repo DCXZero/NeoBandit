@@ -108,9 +108,9 @@ std::set<std::string> namesIn(const std::string& folder) {
 Session::Session(GameFile game, const DataFolder& data, const std::string& coresFolder,
                  const std::vector<lemuroid::coreoptions::StoredValue>& choices,
                  const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const VideoFilter& filter,
-                 float refreshRate, int width, int height, const PrepareGraphics& prepareGraphics)
+                 const AutoSave& autoSave, float refreshRate, int width, int height, const PrepareGraphics& prepareGraphics)
         : file(std::move(game)), data(data), savesFolder(data.saves(file.system->folder)),
-          statesFolder(data.states(file.system->folder)) {
+          statesFolder(data.states(file.system->folder)), autoSave(autoSave) {
     const auto missing = lemuroid::bios::missingBiosFiles(*file.config, file.title(), data.bios());
     if (!missing.empty()) {
         std::string list;
@@ -151,7 +151,6 @@ void Session::startCore(const std::string& coresFolder,
                     shaderConfig(file.system->id, filter), refreshRate, false, false, false,
                     file.config->skipDuplicateFrames, std::nullopt, "en");
     engine().loadGameFromPath(native(file.path));
-    engine().setRumbleEnabled(file.config->rumbleSupported);
     loadBatterySave();
     const auto& environment = ::Environment::getInstance();
     prepareGraphics(environment.wantsCoreProfile(), environment.wantedGLVersion());
@@ -166,8 +165,9 @@ Session::~Session() {
     try {
         if (frames > 0) {
             writeBatterySave();
-            writeAutoSave();
+            if (autoSave.onExit) writeAutoSave(true);
         }
+        finishWriting();
         startIsGood();
     } catch (const std::exception& problem) {
         // Out of memory, or of disk.
@@ -202,6 +202,13 @@ void Session::step() {
     if (now - lastBatteryCheck > BATTERY_SAVE_INTERVAL) {
         lastBatteryCheck = now;
         writeBatterySave();
+    }
+    // Pauses don't count.
+    if (lastStep != steady_clock::time_point()) sinceAutoSave += std::min<steady_clock::duration>(now - lastStep, std::chrono::seconds(1));
+    lastStep = now;
+    if (autoSave.every > 0 && sinceAutoSave >= std::chrono::minutes(autoSave.every)) {
+        sinceAutoSave = {};
+        writeAutoSave(false);
     }
 }
 
@@ -256,15 +263,17 @@ void Session::writeBatterySave() {
 
 // Save states
 
-bool Session::writeState(const std::string& name) {
-    const auto state = takeBytes(engine().serializeState());
-    if (state.empty()) return false;
-    const auto encoded = lemuroid::statefiles::encodeRzip(state.data(), state.size());
-    const auto metadata = saves::encodeMetadata({
+std::function<bool()> Session::takeState(const std::string& name) {
+    auto state = takeBytes(engine().serializeState());
+    if (state.empty()) return {};
+    auto metadata = saves::encodeMetadata({
         .diskIndex = engine().currentDisk(), .version = file.config->statesVersion, .coreName = file.core->coreName,
     });
-    return writeFile(files::join(statesFolder, name), encoded.data(), encoded.size()) &&
-           writeFile(files::join(statesFolder, saves::metadataName(name)), metadata.data(), metadata.size());
+    return [state = std::move(state), metadata = std::move(metadata), folder = statesFolder, name] {
+        const auto encoded = lemuroid::statefiles::encodeRzip(state.data(), state.size());
+        return writeFile(files::join(folder, name), encoded.data(), encoded.size()) &&
+               writeFile(files::join(folder, saves::metadataName(name)), metadata.data(), metadata.size());
+    };
 }
 
 std::optional<std::vector<uint8_t>> Session::readState(const std::string& name, int& disk) {
@@ -291,12 +300,15 @@ bool Session::restore(std::vector<uint8_t>& state, int disk) {
 }
 
 bool Session::saveState(int slot) {
-    return file.config->statesSupported && writeState(saves::slotName(file.fileName, slot));
+    if (!file.config->statesSupported) return false;
+    const auto write = takeState(saves::slotName(file.fileName, slot));
+    return write && write();
 }
 
 bool Session::loadState(int slot) {
+    finishWriting();
     int disk = 0;
-    auto state = readState(saves::slotName(file.fileName, slot), disk);
+    auto state = readState(slot == AUTOSAVE ? saves::autoSaveName(file.fileName) : saves::slotName(file.fileName, slot), disk);
     if (!state || !restore(*state, disk)) return false;
     // The autosave no longer matters: the user chose another point.
     pendingState.clear();
@@ -308,6 +320,11 @@ bool Session::loadState(int slot) {
 void Session::prepareAutoSave() {
     if (!file.config->statesSupported) return;
     const auto name = saves::autoSaveName(file.fileName);
+    if (!autoSave.onExit) {
+        // The game starts from the beginning: one written while playing doesn't take its place without a copy.
+        autoSaveUnused = true;
+        return;
+    }
     const auto id = file.system->folder + "/" + file.fileName;
 
     // Starts of this same game that never got going: "<count> <game>".
@@ -362,11 +379,21 @@ void Session::keepAutoSave(bool whateverItsSize) {
     if (keep > 0) run(statesFolder, saves::stateBackupPlan(name, keep, namesIn(statesFolder)));
 }
 
-void Session::writeAutoSave() {
+void Session::finishWriting() {
+    if (writing.valid()) logLine(writing.get() ? "Autosave written" : "The autosave couldn't be written");
+}
+
+void Session::writeAutoSave(bool wait) {
     // Closed before the autosave was even loaded: it's still the newest.
     if (!file.config->statesSupported || !pendingState.empty()) return;
-    keepAutoSave(autoSaveUnused);
-    logLine(writeState(saves::autoSaveName(file.fileName)) ? "Autosave written" : "The autosave couldn't be written");
+    finishWriting();
+    auto write = takeState(saves::autoSaveName(file.fileName));
+    if (!write) return logLine("The autosave couldn't be written");
+    // Later ones of the same session replace this one's.
+    if (!autoSaveKept) keepAutoSave(autoSaveUnused);
+    autoSaveKept = true;
+    writing = std::async(std::launch::async, std::move(write));
+    if (wait) finishWriting();
 }
 
 } // namespace app

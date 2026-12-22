@@ -11,6 +11,7 @@
 #include <chrono>
 #include <deque>
 #include <functional>
+#include <map>
 #include <memory>
 #include <optional>
 #include <string>
@@ -22,11 +23,32 @@
 #include "datafolder.h"
 #include "overlay.h"
 #include "session.h"
+#include "systemstats.h"
 
 class QOpenGLContext;
 class QWindow;
 
 namespace app {
+
+/** The user's choices for every game, at any moment. */
+struct PlaySettings {
+    VideoFilter filter;
+    /** By system (its database name): those with a filter of their own. */
+    std::map<std::string, VideoFilter> systemFilters;
+    bool halfFrameRate = false;
+    /** 0 to 1; and how much of it is left in fast-forward. */
+    float volume = 1, fastForwardVolume = 1;
+    unsigned fastForwardSpeed = 4;
+    bool rumble = false;
+    AutoSave autoSave;
+    enum class Fps { Off, Simple, Detailed } fps = Fps::Off;
+    bool fpsOnRight = false;
+
+    const VideoFilter& filterFor(const lemuroid::catalog::GameSystem& system) const {
+        const auto own = systemFilters.find(system.dbName);
+        return own != systemFilters.end() ? own->second : filter;
+    }
+};
 
 /** What a game needs to start. */
 struct Launch {
@@ -37,8 +59,8 @@ struct Launch {
     QOpenGLContext* context = nullptr;
     int width = 0, height = 0;
     float refreshRate = 60;
-    VideoFilter filter;
-    float volume = 1;
+    /** Its buttons with turbo on (see turboChanged). */
+    std::string turbo;
     /** The user's core settings, every core's. */
     std::vector<lemuroid::coreoptions::StoredValue> choices;
     /** Set over everything, for tests. */
@@ -80,15 +102,15 @@ public:
     /** The app isn't in front: the game waits. */
     void setInBackground(bool background);
     void setFastForward(bool fast);
-    void setFilter(const VideoFilter& filter);
-    void setVolume(float volume);
-    void setShowFps(bool show);
+    /** For the game that runs and the next ones. */
+    void setPlay(PlaySettings settings);
     void setOption(const std::string& coreId, const lemuroid::catalog::CoreVariable& option);
     /** The cheats that are on, for as long as the game runs. */
     void setCheats(std::vector<std::string> codes);
     /** Asks for the core's options: they come in options(). */
     void askOptions();
     void saveState(int slot);
+    /** [slot]: or Session::AUTOSAVE. */
     void loadState(int slot);
     void nextDisk();
     void reset();
@@ -116,6 +138,8 @@ signals:
     void gamepadPressed(int code);
     /** One of the app's shortcuts, on a gamepad. */
     void shortcut(app::Action action, bool down);
+    /** The game's buttons with turbo on, to give them back the next time. */
+    void turboChanged(const QString& path, const QString& buttons);
     void options(const std::vector<lemuroid::cheats::fbneo::Variable>& variables, const std::vector<lemuroid::catalog::CoreVariable>& values);
 
 protected:
@@ -132,6 +156,9 @@ private:
     void updatePause();
     void drawFrame();
     void drawTexts();
+    void applySound();
+    void applyRumble();
+    std::string fpsText(double seconds, uint32_t emulated, uint32_t pictures, double gameFps);
     void present();
     void takeScreenshot();
 
@@ -150,7 +177,10 @@ private:
     std::unique_ptr<QOpenGLContext> context;
     std::unique_ptr<Session> session;
     std::unique_ptr<Controls> controls;
-    Overlay messageText, centerText, fpsText;
+    Overlay messageText, centerText, fpsOverlay;
+    PlaySettings play;
+    QString path;
+    SystemStats stats;
     int width = 0, height = 0;
 
     bool listening = false;
@@ -158,7 +188,7 @@ private:
     bool pausedByUser = false, inBackground = false, paused = false, redraw = false;
     /** Paused, but the game changed (a state was loaded): one frame shows it. */
     bool runOnce = false;
-    bool fastForward = false, showFps = false;
+    bool fastForward = false;
     std::string message;
     std::chrono::steady_clock::time_point messageEnd;
 
@@ -169,7 +199,7 @@ private:
     float refreshRate = 60;
     bool vsync = true;
     unsigned framesTimed = 0;
-    uint32_t emulatedBefore = 0;
+    uint32_t emulatedBefore = 0, picturesBefore = 0;
     std::string fpsLine;
     std::chrono::steady_clock::time_point lastPresent;
     std::chrono::steady_clock::time_point timingStart;

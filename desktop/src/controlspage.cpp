@@ -30,7 +30,7 @@ const std::vector<Section>& sections() {
         {"D-pad", {Action::Up, Action::Down, Action::Left, Action::Right}},
         {"Left stick", {Action::LeftStickUp, Action::LeftStickDown, Action::LeftStickLeft, Action::LeftStickRight}},
         {"Right stick", {Action::RightStickUp, Action::RightStickDown, Action::RightStickLeft, Action::RightStickRight}},
-        {"App", {Action::FastForward, Action::Pause, Action::SaveState, Action::LoadState, Action::NextSlot, Action::Cheats, Action::NextFilter,
+        {"App", {Action::FastForward, Action::Turbo, Action::Pause, Action::SaveState, Action::LoadState, Action::NextSlot, Action::Cheats, Action::NextFilter,
                  Action::ShowFps, Action::NextDisc, Action::Reset, Action::FullScreen}},
     };
     return all;

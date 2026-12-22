@@ -40,6 +40,22 @@ for try in new known; do
     [[ $found == 2 ]] && grep -q "^game PSX | Crash" library.log || fail "library ($try): $found games found instead of 2"
 done
 
+echo "== Saves of another emulator"
+rm -rf other libdata/saves libdata/states
+mkdir -p other/saves other/states/fceumm libdata/saves/nes
+head -c 8192 /dev/urandom > other/saves/TEST.sav
+head -c 5000 /dev/urandom > other/states/fceumm/test.nes.slot1
+head -c 100 /dev/urandom > other/states/fceumm/test.stat
+head -c 100 /dev/urandom > other/saves/nobodyknows.srm
+echo old > libdata/saves/nes/test.srm
+"$PYTHON" -c 'import zipfile; z = zipfile.ZipFile("other.zip", "w"); z.write("other/saves/TEST.sav", "a/saves/Test (Europe).srm")'
+for source in other other.zip; do
+    timeout 60 "$EXE" --data libdata --import-saves $source 2>&1 | tr -d '\r' | tee import.log
+    grep -q "^imported 1 saves" import.log || fail "importing $source"
+done
+cmp -s other/saves/TEST.sav libdata/saves/nes/test.srm && [[ -f libdata/states/nes/test.state1 ]] &&
+    [[ "$(cat libdata/saves/nes/test.srm.backup1)" == old ]] || fail "imported saves"
+
 echo "== Games"
 "$PYTHON" "$ROMS/make_nes.py" games/test.nes
 "$PYTHON" "$ROMS/make_gb.py" games/test.gb

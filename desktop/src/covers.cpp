@@ -50,6 +50,15 @@ QImage scaledDown(QImageReader& reader) {
 
 } // namespace
 
+const std::array<Artwork, 3>& artworks() {
+    static const std::array<Artwork, 3> all = {{
+        {"boxart", "Game cover", "boxarts", "Named_Boxarts"},
+        {"snap", "In-game screenshot", "screenshots", "Named_Snaps"},
+        {"title", "Title screen", "titles", "Named_Titles"},
+    }};
+    return all;
+}
+
 Covers::Covers(QString folder, QString list, QObject* parent)
         : QObject(parent), root(std::move(folder)), listFile(std::move(list)), network(new QNetworkAccessManager(this)) {
     // In KB.
@@ -74,30 +83,51 @@ void Covers::setDownloads(bool on) {
     tellProgress();
 }
 
+void Covers::setArtwork(const QString& id) {
+    for (const auto& kind : artworks()) if (id == kind.id) artwork = &kind;
+    emit ready();
+}
+
+void Covers::downloadAll(const std::vector<Game>& games) {
+    missing.clear();
+    for (const auto& game : games) {
+        const auto key = keyOf(game);
+        if (cache.contains(key) || pending.contains(key)) continue;
+        pending.insert(key);
+        auto request = requestFor(game);
+        request.onlyDownload = true;
+        read(std::move(request));
+    }
+}
+
 void Covers::retry() {
     missing.clear();
     emit ready();
 }
 
 QPixmap Covers::get(const Game& game) {
-    if (const auto* cached = cache.object(game.path)) return *cached;
-    if (pending.contains(game.path) || missing.contains(game.path)) return {};
-    pending.insert(game.path);
+    const auto key = keyOf(game);
+    if (const auto* cached = cache.object(key)) return *cached;
+    if (pending.contains(key) || missing.contains(key)) return {};
+    pending.insert(key);
+    read(requestFor(game));
+    return {};
+}
 
+Covers::Request Covers::requestFor(const Game& game) const {
     Request request;
-    request.key = game.path;
+    request.key = keyOf(game);
     request.title = game.title;
     request.system = game.system->dbName;
-    request.folder = root + '/' + QString::fromStdString(game.system->folder) + "/boxarts";
+    request.folder = root + '/' + QString::fromStdString(game.system->folder) + '/' + artwork->folder;
     request.names = nameVariants(game.title);
     for (const auto& name : nameVariants(game.coverName)) if (!request.names.contains(name)) request.names << name;
     // The database's name first: it's the one libretro uses.
     for (const auto& name : {game.coverName, game.title}) if (!name.isEmpty() && !request.online.contains(name)) request.online << name;
-    read(std::move(request));
-    return {};
+    return request;
 }
 
-QStringList Covers::addresses(const Request& request) {
+QStringList Covers::addresses(const Request& request, const Artwork& kind) {
     QStringList urls;
     const auto add = [&](const std::string& console, const QString& folder, const QString& name) {
         const auto system = QString::fromStdString(console);
@@ -120,31 +150,41 @@ QStringList Covers::addresses(const Request& request) {
     for (const auto& name : request.online) names.push_back(name.toStdString());
     const auto closest = list->find(request.system, names);
     // The list may be older than the server.
-    for (const auto& name : request.online) add(system, "Named_Boxarts", nameVariants(name).value(0));
-    if (closest) add(closest->system, QString::fromStdString(closest->folder), QString::fromStdString(closest->name));
-    else for (const auto& name : request.online) for (const auto& variant : nameVariants(name)) add(system, "Named_Boxarts", variant);
+    for (const auto& name : request.online) add(system, kind.onlineFolder, nameVariants(name).value(0));
+    if (closest) add(closest->system, &kind == artworks().data() ? QString::fromStdString(closest->folder) : kind.onlineFolder, QString::fromStdString(closest->name));
+    else for (const auto& name : request.online) for (const auto& variant : nameVariants(name)) add(system, kind.onlineFolder, variant);
     return urls;
 }
 
 void Covers::read(Request given) {
-    readers.start([this, request = std::move(given)]() mutable {
+    readers.start([this, request = std::move(given), kind = artwork]() mutable {
         QImage image;
+        bool there = false;
         for (const auto& name : request.names) {
             for (const auto* extension : {".png", ".jpg"}) {
                 QImageReader reader(request.folder + '/' + name + extension);
-                if (image.isNull() && QFile::exists(reader.fileName())) image = scaledDown(reader);
+                if (there || !QFile::exists(reader.fileName())) continue;
+                if (request.onlyDownload) {
+                    there = true;
+                } else {
+                    image = scaledDown(reader);
+                    there = !image.isNull();
+                }
             }
         }
-        if (image.isNull()) request.urls = addresses(request);
-        QMetaObject::invokeMethod(this, [this, request = std::move(request), image]() mutable {
-            if (!image.isNull()) show(request.key, image);
+        if (!there) request.urls = addresses(request, *kind);
+        QMetaObject::invokeMethod(this, [this, request = std::move(request), image, there]() mutable {
+            if (there && image.isNull()) {
+                pending.remove(request.key);
+                emit ready();
+            } else if (there) show(request.key, image);
             else queueDownload(std::move(request));
         }, Qt::QueuedConnection);
     });
 }
 
 void Covers::queueDownload(Request request) {
-    if (!downloads) {
+    if (!downloads && !request.onlyDownload) {
         pending.remove(request.key);
         missing.insert(request.key);
         return;
@@ -153,7 +193,8 @@ void Covers::queueDownload(Request request) {
     asked++;
     tellProgress();
     // The last ones asked for are the ones on the screen.
-    waiting.push_front(std::move(request));
+    if (request.onlyDownload) waiting.push_back(std::move(request));
+    else waiting.push_front(std::move(request));
     startDownloads();
 }
 
