@@ -29,7 +29,7 @@ public:
     QString filter() const { return store.value("video/filter", "auto").toString(); }
     void setFilter(const QString& filter) { store.setValue("video/filter", filter); }
     /** 0 (low) to 2 (high): how much work HD mode gives the graphics card. */
-    int hdQuality() const { return qBound(0, store.value("video/hdQuality", 2).toInt(), 2); }
+    int hdQuality() const { return qBound(0, store.value("video/hdQuality", 1).toInt(), 2); }
     void setHdQuality(int quality) { store.setValue("video/hdQuality", quality); }
     VideoFilter videoFilter() const { return {filter().toStdString(), lemuroid::video::HdQuality(hdQuality())}; }
     bool startFullscreen() const { return store.value("video/fullscreen", true).toBool(); }

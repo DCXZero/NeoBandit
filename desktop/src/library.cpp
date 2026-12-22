@@ -37,6 +37,12 @@ namespace {
 /** Track lists and playlists are a few KB; anything this big isn't one. */
 constexpr qint64 MAX_LIST_SIZE = 4 * 1024 * 1024;
 
+/** One more each time games would be recognized better: those in the library are then looked at again. */
+constexpr int GAMES_VERSION = 1;
+
+/** Hacks and translations have the original's file name too: the original first. */
+constexpr const char* ORIGINAL_FIRST = " ORDER BY substr(romName, 1, length(name) + 1) = name || '.' DESC, id";
+
 /** An open database, closed at the end. One per thread. */
 class Database {
 public:
@@ -88,7 +94,7 @@ public:
         metadata::Candidates candidates;
         if (metadata::needsCrcLookup(file)) candidates.byCrc = one("crc32 = ?", *file.crc);
         if (file.serial) candidates.bySerial = one("serial = ?", *file.serial);
-        candidates.byFileName = one("romName = ?", file.name);
+        candidates.byFileName = one("romName = ?" + QString(ORIGINAL_FIRST), file.name);
         if (metadata::needsArcadeLookup(file)) {
             for (const auto& system : metadata::arcadeSystems()) {
                 if (auto rom = one("system = '" + QString::fromStdString(system) + "' AND romName = ?", file.name)) {
@@ -311,8 +317,12 @@ QString Library::lookForGames(const QStringList& folders) {
             qint64 size, modified;
         };
         QHash<QString, Known> known;
+        auto version = library.query("PRAGMA user_version");
+        const bool current = version.next() && version.value(0).toInt() == GAMES_VERSION;
+        version.finish();
         auto rows = library.query("SELECT path, size, modified FROM games");
-        while (rows.next()) known.insert(rows.value(0).toString(), {rows.value(1).toLongLong(), rows.value(2).toLongLong()});
+        // No file has a size below 0: they're all read again.
+        while (rows.next()) known.insert(rows.value(0).toString(), {current ? rows.value(1).toLongLong() : -1, rows.value(2).toLongLong()});
         rows.finish();
         QHash<QString, Known> notGames;
         // The app and its database say what's a game; the folder names below the user's, sometimes of which system.
@@ -419,6 +429,7 @@ QString Library::lookForGames(const QStringList& folders) {
         for (const auto& game : games) {
             library.query("INSERT OR REPLACE INTO games (path, system, title, developer, coverName, size, modified) VALUES (?, ?, ?, ?, ?, ?, ?)", game);
         }
+        if (!cancelled && problem.isEmpty() && !current) library.query("PRAGMA user_version = " + QString::number(GAMES_VERSION));
         // Games that are gone. Those of a folder that can't be read now (a drive that isn't plugged in)
         // stay; those of a folder the user took out of the list don't.
         if (!cancelled) {
