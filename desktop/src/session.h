@@ -26,7 +26,7 @@ struct VideoFilter {
     /** "auto", "hd", "crt"... */
     std::string id = "hd";
     /** Only for "hd". */
-    lemuroid::video::HdQuality hdQuality = lemuroid::video::HdQuality::High;
+    lemuroid::video::HdQuality hdQuality = lemuroid::video::HdQuality::Medium;
 
     bool operator==(const VideoFilter&) const = default;
 };

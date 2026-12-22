@@ -64,7 +64,7 @@ public:
         else store.setValue("video/filters/" + system, filter);
     }
     /** 0 (low) to 2 (high): how much work HD mode gives the graphics card. */
-    int hdQuality() const { return qBound(0, store.value("video/hdQuality", 2).toInt(), 2); }
+    int hdQuality() const { return qBound(0, store.value("video/hdQuality", 1).toInt(), 2); }
     void setHdQuality(int quality) { store.setValue("video/hdQuality", quality); }
     bool startFullscreen() const { return store.value("video/fullscreen", true).toBool(); }
     void setStartFullscreen(bool on) { store.setValue("video/fullscreen", on); }
