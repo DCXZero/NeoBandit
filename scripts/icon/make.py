@@ -79,14 +79,23 @@ save(banner(320,180,126,18,148,24).resize((320,180)),R+'main/res/mipmap-xhdpi/ic
 save(banner(1280,720,504,72,592,96),I+'tvBanner.png',optimize=True)
 save(banner(1024,500,400,56,470,78,'Retro games, made simple'),I+'featureGraphic.png',optimize=True)
 
-# Windows and Linux: transparent, without the glow in the small sizes, where it only blurs.
+# Windows and Linux: transparent, the head from side to side, as big as the other apps' icons. The glow only
+# above and below it, and not in the small sizes, where it only blurs.
 if os.path.isdir(ROOT+'desktop'):
     glow,small=Image.open(HERE+'raccoon.png'),Image.open(HERE+'raccoon-small.png')
+    # The head in raccoon.png.
+    box=(27,27,741,741)
+    glow=glow.crop(box)
+    # The glow fades out before the sides, instead of being cut.
+    a=np.array(glow).astype(float); side=np.minimum(np.arange(714),np.arange(714)[::-1])/60
+    head=nd.gaussian_filter((a[...,3]>250).astype(float),1)
+    a[...,3]*=np.maximum(np.clip(side,0,1)[None,:],np.clip(head*1.6,0,1)); glow=Image.fromarray(a.round().astype('uint8'),'RGBA')
     fit=lambda i,z:i.resize((z,z),Image.LANCZOS)
     fit(glow,256).save(ROOT+'desktop/resources/app.png',optimize=True)
     data=[]
-    for z in (16,20,24,32,40,48,64,128,256):
-        b=io.BytesIO(); fit(small if z<=32 else glow,z).save(b,'PNG',optimize=True); data.append((z,b.getvalue()))
+    # Also what Windows asks for at 125%, 150% and so on: it would blur another.
+    for z in (16,20,24,30,32,36,40,48,60,64,72,96,128,256):
+        b=io.BytesIO(); fit(small if z<=48 else glow,z).save(b,'PNG',optimize=True); data.append((z,b.getvalue()))
     o=struct.pack('<HHH',0,1,len(data)); at=6+16*len(data)
     for z,b in data: o+=struct.pack('<BBBBHHII',z%256,z%256,0,0,1,32,len(b),at); at+=len(b)
     open(ROOT+'desktop/src/windows/lemuroid.ico','wb').write(o+b''.join(b for _,b in data))

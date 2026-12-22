@@ -1,0 +1,67 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Lemuroid-S.
+#pragma once
+
+#include <QDialog>
+
+#include <functional>
+#include <vector>
+
+class QLabel;
+class QListWidget;
+
+namespace app {
+
+struct MenuItem {
+    /** From resources/icons; may be empty. */
+    QString icon;
+    QString text;
+    /** At the other end of the row. */
+    QString detail;
+    /** Another page of the menu, instead of doing something. */
+    std::function<std::vector<MenuItem>()> page = {};
+    std::function<void()> does = {};
+    /** The menu stays, to see what changed. */
+    bool stays = false;
+    /** Where the page starts. */
+    bool chosen = false;
+};
+
+/** The menu over the game, for the keyboard, the mouse and gamepads. The game waits while it's open. */
+class GameMenu : public QDialog {
+    Q_OBJECT
+
+public:
+    /** [place]: the game's, on the screen. */
+    GameMenu(const QString& title, const QString& system, std::function<std::vector<MenuItem>()> first, const QRect& place, QWidget* parent);
+
+    /** What was chosen, once the menu is closed. */
+    std::function<void()> takeChosen() { return std::exchange(chosen, {}); }
+
+public slots:
+    /** A gamepad's button or stick, as in Bindings. */
+    void gamepadPressed(int code);
+
+protected:
+    bool eventFilter(QObject* object, QEvent* event) override;
+
+private:
+    struct Page {
+        QString title;
+        std::function<std::vector<MenuItem>()> items;
+        int row = 0;
+    };
+
+    void show(int row);
+    void move(int by);
+    void choose();
+    void back();
+
+    QLabel* heading;
+    QListWidget* list;
+    std::vector<Page> pages;
+    std::vector<MenuItem> items;
+    std::function<void()> chosen;
+};
+
+} // namespace app

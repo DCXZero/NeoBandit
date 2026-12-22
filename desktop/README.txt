@@ -8,10 +8,13 @@ Needs 64-bit Windows 10 or 11 and a graphics driver with OpenGL 3 or newer.
 3. Choose your games folder. The library finds the games in it, and in the folders inside.
 
 Double-click a game to play it. Ctrl+O, or dropping a file on the window, opens a game that isn't in the library.
-Right-click a game to add it to your favorites. F1 shows the keys. The settings are in File > Settings.
+Right-click a game to add it to your favorites. F1 shows the keys, and during a game it opens the menu. The settings are in File > Settings.
 Keys and gamepad buttons can be changed in the settings, under Controls.
 Games start in full screen: F11 or Escape leaves it, and shows the menus. File > Settings > Video and sound turns it off.
-Gamepads work when plugged in, before or during a game.
+Keyboard: WASD or the arrows to move, K L J I (or Z X C V) for B A Y X, Enter is Start and Backspace is Select.
+Space held is fast-forward, and Tab turns it on and off.
+Gamepads work when plugged in, before or during a game: Xbox and others with XInput, PlayStation and
+Switch (not Switch 2). Their Guide, PS or Home button opens the game's menu.
 
 Cheats: F4 during a game, or Game > Cheats. RetroArch's are downloaded, and you can add or import your own.
 

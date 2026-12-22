@@ -48,7 +48,8 @@ public:
     /** The app's shortcut that a gamepad's button does in [event], and whether it was pressed or let go. */
     std::optional<std::pair<Action, bool>> shortcut(const SDL_Event& event);
 
-    /** From now on pressed() looks for a button of this kind of gamepad. */
+    /** From now on pressed() looks for a button of this kind of gamepad, or of ANY. */
+    static constexpr const char* ANY = "*";
     void listen(const std::string& id);
     /** The code of the button or axis pressed in [event], if it's what listen() waits for. */
     std::optional<int> pressed(const SDL_Event& event);
@@ -99,8 +100,6 @@ private:
     /** 0 to 1: how far the keys or buttons of [action] are pressed. */
     float amount(const Pad& pad, Action action) const;
     float amount(Action action) const;
-    /** The keys of a d-pad button that move the stick in this game. */
-    bool swapped(Action action) const;
     uint32_t remapped(int player, uint32_t buttons) const;
     /** The buttons with turbo on, pressed and let go again and again. */
     uint32_t withTurbo(int player, uint32_t buttons);
@@ -114,7 +113,7 @@ private:
     std::array<Pad, PLAYERS> pads;
     std::array<Sent, PLAYERS> sent;
     std::array<const lemuroid::catalog::ControllerConfig*, PLAYERS> controllers {};
-    /** Pressed since the last frame: a press shorter than a frame still reaches the game. */
+    /** Of the gamepads, pressed since the last frame: a press shorter than a frame still reaches the game. */
     std::array<uint32_t, PLAYERS> tapped {};
     ControlsConfig config;
     lemuroid::input::Remaps remaps;
@@ -128,9 +127,9 @@ private:
     std::string message;
     /** The kind of gamepad listen() waits for. */
     std::string listened;
-    std::bitset<SDL_SCANCODE_COUNT> keys;
+    /** Held; and pressed since the last frame, even if they were let go. */
+    std::bitset<SDL_SCANCODE_COUNT> keys, tappedKeys;
     bool keyboardGame = false;
-    bool arrowsAreStick = false;
     bool touching = false;
     /** Held in a DOS game, with what each was when pressed: Shift may change it before it's let go. */
     std::vector<std::pair<SDL_Scancode, SDL_Keycode>> gameKeys;

@@ -22,7 +22,6 @@ constexpr uint32_t bit(unsigned button) { return 1u << button; }
 constexpr float DEAD_ZONE = 0.15f;
 constexpr float PRESSED = 0.5f;
 
-constexpr std::array DPAD = {Action::Left, Action::Right, Action::Up, Action::Down};
 constexpr std::array LEFT_STICK = {Action::LeftStickLeft, Action::LeftStickRight, Action::LeftStickUp, Action::LeftStickDown};
 constexpr std::array RIGHT_STICK = {Action::RightStickLeft, Action::RightStickRight, Action::RightStickUp, Action::RightStickDown};
 
@@ -105,8 +104,6 @@ void Controls::setGame(const lemuroid::catalog::GameSystem* system, const lemuro
         }
     }
     keyboardGame = system != nullptr && system->id == "DOS";
-    // Their games are played with the stick: the arrows are it, and I J K L the d-pad.
-    arrowsAreStick = system != nullptr && (system->id == "N64" || system->id == "DREAMCAST" || system->id == "NINTENDO_3DS");
 }
 
 void Controls::setConfig(ControlsConfig given) {
@@ -146,7 +143,7 @@ float Controls::amount(const Pad& pad, Action action) const {
 }
 
 float Controls::amount(Action action) const {
-    for (const int code : config.keyboard.of(action)) if (size_t(code) < keys.size() && keys[size_t(code)]) return 1;
+    for (const int code : config.keyboard.of(action)) if (size_t(code) < keys.size() && (keys[size_t(code)] || tappedKeys[size_t(code)])) return 1;
     return 0;
 }
 
@@ -246,12 +243,12 @@ void Controls::listen(const std::string& id) {
 std::optional<int> Controls::pressed(const SDL_Event& event) {
     if (event.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN) {
         const auto* pad = padOf(event.gbutton.which);
-        if (pad != nullptr && pad->id == listened) return int(event.gbutton.button);
+        if (pad != nullptr && (listened == ANY || pad->id == listened)) return int(event.gbutton.button);
     } else if (event.type == SDL_EVENT_GAMEPAD_AXIS_MOTION) {
         auto* pad = padOf(event.gaxis.which);
         if (pad == nullptr) return std::nullopt;
         const auto change = crossed(*pad, event.gaxis);
-        if (change && change->second && pad->id == listened) return change->first;
+        if (change && change->second && (listened == ANY || pad->id == listened)) return change->first;
     }
     return std::nullopt;
 }
@@ -271,8 +268,6 @@ void Controls::addGamepad(SDL_JoystickID id) {
     }
 }
 
-bool Controls::swapped(Action action) const { return arrowsAreStick && action >= Action::Up && action <= Action::Right; }
-
 void Controls::onKey(const SDL_KeyboardEvent& key) {
     if (keyboardGame) {
         if (key.repeat) return;
@@ -287,9 +282,7 @@ void Controls::onKey(const SDL_KeyboardEvent& key) {
     }
     if (key.scancode <= SDL_SCANCODE_UNKNOWN || key.scancode >= SDL_SCANCODE_COUNT) return;
     keys[size_t(key.scancode)] = key.down;
-    if (!key.down) return;
-    const auto* action = config.keyboard.find(key.scancode);
-    if (action != nullptr && int(*action) < RETROPAD_BUTTONS && !swapped(*action)) tapped[size_t(config.keyboardPlayer)] |= bit(unsigned(*action));
+    if (key.down) tappedKeys.set(size_t(key.scancode));
 }
 
 void Controls::onMouse(float x, float y, bool pressed) {
@@ -369,18 +362,15 @@ void Controls::send() {
         }
         if (player == config.keyboardPlayer) {
             const auto ofKeys = [&](Action action) { return amount(action); };
-            for (int button = 0; button < RETROPAD_BUTTONS; button++) {
-                if (!swapped(Action(button)) && ofKeys(Action(button)) > 0) buttons |= bit(unsigned(button));
-            }
-            if (arrowsAreStick) for (size_t i = 0; i < DPAD.size(); i++) if (ofKeys(LEFT_STICK[i]) > 0) buttons |= bit(unsigned(DPAD[i]));
-            if (const auto keyed = stick(ofKeys, arrowsAreStick ? DPAD : LEFT_STICK); keyed.x != 0 || keyed.y != 0) left = keyed;
+            for (int button = 0; button < RETROPAD_BUTTONS; button++) if (ofKeys(Action(button)) > 0) buttons |= bit(unsigned(button));
+            if (const auto keyed = stick(ofKeys, LEFT_STICK); keyed.x != 0 || keyed.y != 0) left = keyed;
             if (const auto keyed = stick(ofKeys, RIGHT_STICK); keyed.x != 0 || keyed.y != 0) right = keyed;
         }
         turbo.setTurboHeld(player, (pad.gamepad != nullptr && amount(pad, Action::Turbo) > PRESSED) ||
                                    (player == config.keyboardPlayer && amount(Action::Turbo) > 0));
         buttons = withTurbo(player, remapped(player, buttons));
 
-        // As on Android: on controllers with a single cross or stick, either of the gamepad's moves it.
+        // As on Android: on controllers with a single cross or stick, either of the gamepad's or the keyboard's moves it.
         Stick dpad;
         if (const auto* controller = controllers[index]; controller != nullptr && controller->mergeDPADAndLeftStickEvents) {
             if (left.x == 0 && left.y == 0) {
@@ -403,10 +393,12 @@ void Controls::send() {
         }
         last.buttons = buttons;
     }
+    tappedKeys.reset();
 }
 
 void Controls::releaseKeys() {
     keys.reset();
+    tappedKeys.reset();
     auto& engine = LibretroDroid::getInstance();
     for (const auto& [place, key] : gameKeys) engine.onKeyboardEvent(false, retroKey(key), 0);
     gameKeys.clear();

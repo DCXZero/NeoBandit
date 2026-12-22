@@ -81,7 +81,7 @@ private:
     void addFolder(const QString& folder);
     void chooseGame();
     void showSettings(bool atControls = false);
-    void showGameMenu(const QPoint& place);
+    void showContextMenu(const QPoint& place);
     void showAbout();
     void showKeys();
     void showCheats();
@@ -104,7 +104,9 @@ private:
     QString currentFilter() const;
     /** The settings, to the player and the menus. */
     void updatePlay();
-    void showCoversProgress(int done, int all);
+    void showActivity();
+    void showGameMenu();
+    void lockFastForward(bool lock);
     void nextFilter();
     void setFpsMode(int mode);
     void setFullscreen(bool full);
@@ -156,13 +158,16 @@ private:
     QAction* halfRateAction = nullptr;
     QAction* fpsRightAction = nullptr;
     QAction* fullscreenAction = nullptr;
+    QAction* fastForwardAction = nullptr;
     QAction* gridAction = nullptr;
     QAction* listAction = nullptr;
     QActionGroup* filterActions = nullptr;
     QActionGroup* qualityActions = nullptr;
     QActionGroup* fpsActions = nullptr;
     QMenu* qualityMenu = nullptr;
-    QWidget* coversPanel = nullptr;
+    /** What the app is busy with, at the right of the status bar. */
+    QWidget* activity = nullptr;
+    int gamesFound = 0, coversDone = 0, coversAll = 0;
     QActionGroup* slotActions = nullptr;
     /** Menu entries that show their key, with their text without it. */
     std::vector<std::pair<QAction*, Action>> keyedActions;
@@ -175,6 +180,9 @@ private:
     /** Ours: on Windows Qt can lose track of it, and then neither its keys nor showNormal() leave it. */
     bool fullscreen = false;
     int slot = 0;
+    bool fastForwardLocked = false, canFastForward = false;
+    /** The game's file, whether or not it's in the library. */
+    QString playingFile;
     Bindings keyboard;
     std::vector<Controls::Gamepad> gamepads;
     /** The library's game that is running. */

@@ -124,9 +124,8 @@ TEST_CASE("bindings: a key does one thing") {
     REQUIRE(loser != nullptr);
     CHECK(*loser == Action::Pause);
     CHECK(keys.of(Action::Pause).empty());
-    CHECK(keys.of(Action::A) == std::vector<int> {SDL_SCANCODE_P});
-    CHECK(keys.set(Action::A, 1, SDL_SCANCODE_X) == nullptr);
     CHECK(keys.of(Action::A) == std::vector<int> {SDL_SCANCODE_P, SDL_SCANCODE_X});
+    CHECK(keys.set(Action::A, 1, SDL_SCANCODE_X) == nullptr);
     CHECK(keys.set(Action::A, 0, SDL_SCANCODE_X) == nullptr);
     CHECK(keys.of(Action::A) == std::vector<int> {SDL_SCANCODE_X});
 }
@@ -144,7 +143,7 @@ TEST_CASE_FIXTURE(Fixture, "keyboard: the default keys") {
     CHECK(held[0].empty());
     press(SDL_SCANCODE_LEFT);
     CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_LEFT});
-    press(SDL_SCANCODE_I);
+    press(SDL_SCANCODE_W);
     CHECK(sticks[{0, libretrodroid::Input::MOTION_SOURCE_ANALOG_LEFT}] == std::pair(0.0f, -1.0f));
     // The app's shortcuts aren't the game's.
     press(SDL_SCANCODE_LEFT, false);
@@ -161,13 +160,39 @@ TEST_CASE_FIXTURE(Fixture, "keyboard: shorter than a frame") {
     CHECK(held[0].empty());
 }
 
-TEST_CASE_FIXTURE(Fixture, "keyboard: the arrows are the stick on N64") {
-    controls.setGame(lemuroid::catalog::findSystemById("N64"), nullptr);
-    press(SDL_SCANCODE_RIGHT);
-    CHECK(held[0].empty());
-    CHECK(sticks[{0, libretrodroid::Input::MOTION_SOURCE_ANALOG_LEFT}] == std::pair(1.0f, 0.0f));
-    press(SDL_SCANCODE_K);
-    CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_DOWN});
+TEST_CASE_FIXTURE(Fixture, "keyboard: WASD is the stick, or the d-pad on consoles without one") {
+    const auto start = [&](const char* id) {
+        const auto* system = lemuroid::catalog::findSystemById(id);
+        controls.setGame(system, &system->cores.front());
+        sticks.clear();
+    };
+    using libretrodroid::Input;
+    for (const auto* id : {"N64", "PSP", "NINTENDO_3DS", "DREAMCAST"}) {
+        CAPTURE(id);
+        start(id);
+        press(SDL_SCANCODE_D);
+        CHECK(sticks[{0, Input::MOTION_SOURCE_ANALOG_LEFT}] == std::pair(1.0f, 0.0f));
+        CHECK(sticks.count({0, Input::MOTION_SOURCE_DPAD}) == 0);
+        press(SDL_SCANCODE_D, false);
+        press(SDL_SCANCODE_DOWN);
+        CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_DOWN});
+        press(SDL_SCANCODE_DOWN, false);
+    }
+    for (const auto* id : {"NES", "SNES", "GBA", "PSX", "NDS", "FBNEO"}) {
+        CAPTURE(id);
+        start(id);
+        press(SDL_SCANCODE_W);
+        CHECK(sticks[{0, Input::MOTION_SOURCE_DPAD}] == std::pair(0.0f, -1.0f));
+        press(SDL_SCANCODE_W, false);
+        CHECK(sticks[{0, Input::MOTION_SOURCE_DPAD}] == std::pair(0.0f, 0.0f));
+        // Shorter than a frame.
+        controls.handle(key(SDL_SCANCODE_A, true));
+        controls.handle(key(SDL_SCANCODE_A, false));
+        controls.send();
+        CHECK(sticks[{0, Input::MOTION_SOURCE_DPAD}] == std::pair(-1.0f, 0.0f));
+        controls.send();
+        CHECK(sticks[{0, Input::MOTION_SOURCE_DPAD}] == std::pair(0.0f, 0.0f));
+    }
 }
 
 TEST_CASE_FIXTURE(Fixture, "keyboard: changed keys, for player 2") {
@@ -186,7 +211,7 @@ TEST_CASE_FIXTURE(Fixture, "a game's .rmp file") {
                      lemuroid::input::parseRemaps("input_player1_btn_b = \"8\"\ninput_player1_btn_a = \"0\"\ninput_player1_btn_y = \"-1\"\n"));
     press(SDL_SCANCODE_Z);
     CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_A});
-    press(SDL_SCANCODE_A);
+    press(SDL_SCANCODE_J);
     CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_A});
     press(SDL_SCANCODE_X);
     CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_A, RETRO_DEVICE_ID_JOYPAD_B});
@@ -242,6 +267,12 @@ TEST_CASE("gamepad") {
         }
         CHECK(asked == std::vector {std::pair(Action::FastForward, true), std::pair(Action::FastForward, false)});
     }
+    SUBCASE("the guide button opens the menu") {
+        pad.button(SDL_GAMEPAD_BUTTON_GUIDE, true);
+        std::vector<std::pair<Action, bool>> asked;
+        eachEvent([&](const SDL_Event& event) { if (const auto one = controls.shortcut(event)) asked.push_back(*one); });
+        CHECK(asked == std::vector {std::pair(Action::Menu, true)});
+    }
     SUBCASE("asking for a button") {
         const auto next = [&] {
             std::optional<int> found;
@@ -272,6 +303,9 @@ TEST_CASE("gamepad") {
         controls.listen("another");
         pad.button(SDL_GAMEPAD_BUTTON_BACK, true);
         CHECK_FALSE(next().has_value());
+        controls.listen(Controls::ANY);
+        pad.button(SDL_GAMEPAD_BUTTON_EAST, true);
+        CHECK(next() == SDL_GAMEPAD_BUTTON_EAST);
     }
 }
 

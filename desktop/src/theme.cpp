@@ -7,6 +7,9 @@
 #include <QPainter>
 #include <QPalette>
 #include <QStyleHints>
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 namespace app {
 
@@ -16,9 +19,39 @@ struct Colors {
     QRgb window, base, raised, hover, line, text, muted, disabled, highlight, highlightedText, accent;
 };
 
-// Neutral greys, so that the covers stand out; blue only for what's on, the focus and links.
-constexpr Colors DARK {0xff1f1f1f, 0xff191919, 0xff282828, 0xff333333, 0xff2e2e2e, 0xffececec, 0xff9c9c9c, 0xff646464, 0xff404040, 0xffffffff, 0xff4bb2ff};
-constexpr Colors LIGHT {0xfff3f3f3, 0xffffffff, 0xffffffff, 0xffe6e6e6, 0xffdadada, 0xff1c1c1c, 0xff666666, 0xffa6a6a6, 0xffd6e6f2, 0xff10202c, 0xff006399};
+// Neutral greys, so that the covers stand out; the accent (see accentOf) for what's chosen or on, the focus and links.
+constexpr Colors DARK {0xff1f1f1f, 0xff191919, 0xff282828, 0xff333333, 0xff2e2e2e, 0xffececec, 0xff9c9c9c, 0xff646464, 0xff0067b8, 0xffffffff, 0xff4bb2ff};
+constexpr Colors LIGHT {0xfff3f3f3, 0xffffffff, 0xffffffff, 0xffe6e6e6, 0xffdadada, 0xff1c1c1c, 0xff666666, 0xffa6a6a6, 0xff0067b8, 0xffffffff, 0xff006399};
+
+/** The user's colour in Windows: as chosen, and lighter and darker, to be seen on dark and on light. */
+struct Accent {
+    QRgb base = 0, light = 0, dark = 0;
+    bool operator==(const Accent&) const = default;
+};
+
+/** Nothing: the system doesn't say, and the app's own is used. */
+Accent systemAccent() {
+#ifdef _WIN32
+    // Eight colours, from the lightest: red, green, blue and nothing. (QSettings would take them for text.)
+    uchar shades[32] = {};
+    DWORD size = sizeof shades;
+    const auto shade = [&](int i) { return qRgb(shades[i * 4], shades[i * 4 + 1], shades[i * 4 + 2]); };
+    if (RegGetValueW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Accent", L"AccentPalette",
+                     RRF_RT_REG_BINARY, nullptr, shades, &size) == ERROR_SUCCESS && size == sizeof shades) return {shade(3), shade(1), shade(4)};
+#endif
+    return {};
+}
+
+Accent accentInUse;
+
+Colors withAccent(Colors colors, const Accent& accent, bool dark) {
+    if (accent == Accent {}) return colors;
+    colors.highlight = accent.base;
+    // Some colours are too light for white letters.
+    colors.highlightedText = qGray(accent.base) > 150 ? 0xff000000 : 0xffffffff;
+    colors.accent = dark ? accent.light : accent.dark;
+    return colors;
+}
 
 QPalette paletteOf(const Colors& c) {
     QPalette palette;
@@ -60,7 +93,7 @@ const char* const STYLE = R"(
     QMenuBar::item:selected { background: @hover; }
     QMenu { background: @window; border: 1px solid @line; padding: 5px; }
     QMenu::item { padding: 6px 28px 6px 10px; border-radius: 5px; }
-    QMenu::item:selected { background: @highlight; color: @highlightedText; }
+    QMenu::item:selected { background: @hover; }
     QMenu::item:disabled { color: @disabled; background: transparent; }
     QMenu::separator { height: 1px; background: @line; margin: 5px 8px; }
     QMenu::icon { padding-left: 8px; }
@@ -76,7 +109,7 @@ const char* const STYLE = R"(
 
     QListWidget#sidebar { background: @window; outline: 0; padding: 8px; }
     QListWidget#sidebar::item { padding: 7px 8px; border-radius: 6px; }
-    QListWidget#sidebar::item:hover:enabled { background: @raised; }
+    QListWidget#sidebar::item:hover:enabled { background: @hover; }
     QListWidget#sidebar::item:selected { background: @highlight; color: @highlightedText; }
     QSplitter::handle { background: @line; }
     QStatusBar { background: @window; color: @muted; border-top: 1px solid @line; }
@@ -99,10 +132,13 @@ const char* const STYLE = R"(
     QComboBox:hover { background: @hover; }
     QComboBox::drop-down { border: 0; width: 24px; }
     QComboBox::down-arrow { image: url(:/icons/arrow.png); width: 18px; height: 18px; }
+    QComboBox QAbstractItemView { selection-background-color: @hover; selection-color: @text; }
     QHeaderView::section { background: @window; color: @muted; border: 0; border-bottom: 1px solid @line; padding: 6px 8px; }
 
     QSlider { min-height: 20px; }
-    QSlider::groove:horizontal { height: 4px; border-radius: 2px; background: @highlight; }
+    QProgressBar { border: 0; border-radius: 3px; background: @hover; }
+    QProgressBar::chunk { border-radius: 3px; background: @accent; }
+    QSlider::groove:horizontal { height: 4px; border-radius: 2px; background: @hover; }
     QSlider::sub-page:horizontal { border-radius: 2px; background: @accent; }
     QSlider::sub-page:horizontal:disabled { background: @disabled; }
     QSlider::handle:horizontal { width: 14px; height: 14px; margin: -5px 0; border-radius: 7px; background: @accent; }
@@ -118,7 +154,7 @@ const char* const STYLE = R"(
     QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
 )";
 
-QString styleOf(const Colors& c) {
+QString styleOf(const Colors& c, bool dark) {
     // The longer names first: one may start like another.
     const std::pair<const char*, QRgb> names[] = {
         {"@highlightedText", c.highlightedText}, {"@highlight", c.highlight}, {"@window", c.window}, {"@base", c.base}, {"@raised", c.raised},
@@ -126,7 +162,7 @@ QString styleOf(const Colors& c) {
     };
     QString style = STYLE;
     for (const auto& [name, color] : names) style.replace(name, QColor::fromRgb(color).name());
-    return style.replace("@check", &c == &DARK ? "check-dark" : "check-light");
+    return style.replace("@check", dark ? "check-dark" : "check-light");
 }
 
 /** A white picture, painted in the palette's colour of the moment. */
@@ -166,10 +202,14 @@ void applyTheme(const QString& theme) {
     else if (theme == "light") hints->setColorScheme(Qt::ColorScheme::Light);
     else hints->unsetColorScheme();
     // Some Linux desktops don't say.
-    const auto& colors = theme == "light" || (theme != "dark" && hints->colorScheme() == Qt::ColorScheme::Light) ? LIGHT : DARK;
+    const bool dark = theme == "dark" || (theme != "light" && hints->colorScheme() != Qt::ColorScheme::Light);
+    accentInUse = systemAccent();
+    const auto colors = withAccent(dark ? DARK : LIGHT, accentInUse, dark);
     QApplication::setPalette(paletteOf(colors));
-    qApp->setStyleSheet(styleOf(colors));
+    qApp->setStyleSheet(styleOf(colors, dark));
 }
+
+bool accentChanged() { return systemAccent() != accentInUse; }
 
 QIcon icon(const QString& name) { return QIcon(new TintedIcon(":/icons/" + name + ".png")); }
 

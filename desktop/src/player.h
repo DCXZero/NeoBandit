@@ -94,14 +94,17 @@ public:
     /** A key, or the mouse with its place in the window from 0 to 1. */
     void input(const SDL_Event& event);
     void setControls(ControlsConfig config);
-    /** gamepadPressed() tells the next button of this kind of gamepad; empty: enough. The game gets none meanwhile. */
+    /** gamepadPressed() tells the next button of this kind of gamepad; empty: enough. The game gets none
+     *  meanwhile. Controls::ANY: of any gamepad, and all of them until told otherwise. */
     void listenTo(const std::string& gamepadId);
     void setPaused(bool paused);
     /** The keyboard went elsewhere: nothing stays held. */
     void releaseKeys();
     /** The app isn't in front: the game waits. */
     void setInBackground(bool background);
-    void setFastForward(bool fast);
+    /** While its key is held; and [lock]: until it's turned off, or the game ends. */
+    void setFastForward(bool held);
+    void lockFastForward(bool lock);
     /** For the game that runs and the next ones. */
     void setPlay(PlaySettings settings);
     void setOption(const std::string& coreId, const lemuroid::catalog::CoreVariable& option);
@@ -154,6 +157,7 @@ private:
     void doClose();
     void useContext();
     void updatePause();
+    void updateFastForward();
     void drawFrame();
     void drawTexts();
     void applySound();
@@ -183,12 +187,12 @@ private:
     SystemStats stats;
     int width = 0, height = 0;
 
-    bool listening = false;
+    bool listening = false, listeningToAll = false;
     std::vector<std::string> cheats;
     bool pausedByUser = false, inBackground = false, paused = false, redraw = false;
     /** Paused, but the game changed (a state was loaded): one frame shows it. */
     bool runOnce = false;
-    bool fastForward = false;
+    bool fastForward = false, fastHeld = false, fastLocked = false;
     std::string message;
     std::chrono::steady_clock::time_point messageEnd;
 

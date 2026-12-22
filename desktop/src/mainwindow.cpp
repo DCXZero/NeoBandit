@@ -44,6 +44,7 @@
 #include "aboutdialog.h"
 #include "cheatsdialog.h"
 #include "controlspage.h"
+#include "gamemenu.h"
 #include "keys.h"
 #include "platform_sdl.h"
 #include "saves/saves.h"
@@ -109,17 +110,18 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     createMenus();
     createToolbar();
     statusBar()->setSizeGripEnabled(false);
-    coversPanel = new QWidget;
-    auto* coversLayout = new QHBoxLayout(coversPanel);
-    coversLayout->setContentsMargins(0, 0, 8, 0);
-    coversLayout->addStretch();
-    coversLayout->addWidget(new QLabel);
-    auto* coversBar = new QProgressBar;
-    coversBar->setFixedSize(140, 12);
-    coversBar->setTextVisible(false);
-    coversLayout->addWidget(coversBar);
-    statusBar()->addPermanentWidget(coversPanel);
-    coversPanel->hide();
+    activity = new QWidget;
+    auto* activityLayout = new QHBoxLayout(activity);
+    activityLayout->setContentsMargins(0, 0, 12, 0);
+    activityLayout->setSpacing(10);
+    activityLayout->addStretch();
+    activityLayout->addWidget(new QLabel);
+    auto* activityBar = new QProgressBar;
+    activityBar->setFixedSize(160, 6);
+    activityBar->setTextVisible(false);
+    activityLayout->addWidget(activityBar);
+    statusBar()->addPermanentWidget(activity);
+    activity->hide();
 
     const std::string cores = options.coresFolder.empty() ? (programFolder + "/cores").toStdString() : options.coresFolder;
     player = std::make_unique<Player>(data, cores, view, [this](const std::string& name, const std::vector<const catalog::GameSystem*>& systems) {
@@ -178,19 +180,33 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     connect(view, &QWindow::screenChanged, this, [this](QScreen* screen) {
         if (screen != nullptr) player->setRefreshRate(float(screen->refreshRate()));
     });
-    connect(qApp, &QGuiApplication::applicationStateChanged, this, &MainWindow::updateBackground);
+    connect(qApp, &QGuiApplication::applicationStateChanged, this, [this](Qt::ApplicationState state) {
+        updateBackground();
+        // Its colour may have been changed in the system's settings.
+        if (state == Qt::ApplicationActive && accentChanged()) {
+            applyTheme(settings.theme());
+            updateEmptyText();
+        }
+    });
     // The computer is turning off, or the user signs out: the last chance to save.
     connect(qApp, &QCoreApplication::aboutToQuit, this, [this] { if (launches > 0) player->closeNow(4000); });
     qApp->installEventFilter(this);
 
     connect(&library, &Library::changed, this, &MainWindow::updateLibrary);
-    connect(&library, &Library::scanProgress, this, [this](int found) { statusBar()->showMessage(QString("Looking for games: %1").arg(found)); });
+    connect(&library, &Library::scanProgress, this, [this](int found) { gamesFound = found; showActivity(); });
     connect(&library, &Library::scanFinished, this, [this](const QString& problem) {
         const auto count = library.games().size();
-        statusBar()->showMessage(problem.isEmpty() ? QString("%1 games").arg(count) : "This folder can't be read: " + QDir::toNativeSeparators(problem));
+        showActivity();
+        statusBar()->showMessage(problem.isEmpty() ? count == 1 ? QString("1 game") : QString("%1 games").arg(count) : "This folder can't be read: " + QDir::toNativeSeparators(problem));
         updateEmptyText();
     });
-    connect(&covers, &Covers::progress, this, &MainWindow::showCoversProgress);
+    connect(&covers, &Covers::progress, this, [this](int done, int all) {
+        coversDone = done;
+        coversAll = all;
+        showActivity();
+        // Their places in the grid say it too.
+        grid->viewport()->update();
+    });
     connect(&covers, &Covers::ready, grid->viewport(), qOverload<>(&QWidget::update));
     connect(&covers, &Covers::ready, this, &MainWindow::updateDetails);
     covers.setDownloads(settings.downloadCovers());
@@ -266,8 +282,11 @@ void MainWindow::createMenus() {
     file->addAction("E&xit", this, &QWidget::close);
 
     gameMenu = menuBar()->addMenu("&Game");
+    keyed(gameMenu->addAction("Game &menu", this, &MainWindow::showGameMenu), Action::Menu);
     pauseAction = keyed(gameMenu->addAction("&Pause", this, [this] { setPaused(!paused); }), Action::Pause);
     pauseAction->setCheckable(true);
+    fastForwardAction = keyed(gameMenu->addAction("&Fast-forward", this, &MainWindow::lockFastForward), Action::FastForwardToggle);
+    fastForwardAction->setCheckable(true);
     gameMenu->addSeparator();
     saveMenu = gameMenu->addMenu("&Save state");
     loadMenu = gameMenu->addMenu("&Load state");
@@ -456,7 +475,7 @@ QWidget* MainWindow::createLibraryPage() {
         const auto& game = model->game(filter->mapToSource(index).row());
         openGame(game.path, game.system);
     });
-    connect(grid, &QWidget::customContextMenuRequested, this, &MainWindow::showGameMenu);
+    connect(grid, &QWidget::customContextMenuRequested, this, &MainWindow::showContextMenu);
     connect(search, &QLineEdit::textChanged, this, [this](const QString& text) {
         filter->search(text);
         grid->scrollToTop();
@@ -592,7 +611,7 @@ void MainWindow::updateEmptyText() {
     updateDetails();
     if (const auto* item = sidebar->currentItem()) {
         heading->setText(QString("<span style='font-size:13pt; font-weight:600'>%1</span>&nbsp;&nbsp;<span style='color:%2'>%3</span>")
-                .arg(item->text().toHtmlEscaped(), palette().color(QPalette::PlaceholderText).name(), shown == 1 ? QString("1 game") : QString("%1 games").arg(shown)));
+                .arg(item->text().toHtmlEscaped(), QApplication::palette().color(QPalette::PlaceholderText).name(), shown == 1 ? QString("1 game") : QString("%1 games").arg(shown)));
     }
 }
 
@@ -600,8 +619,10 @@ void MainWindow::updateActions() {
     for (auto* action : gameMenu->actions()) action->setEnabled(playing);
     gameMenu->setEnabled(playing);
     pauseAction->setChecked(paused);
-    // DOS games get F1 too.
-    keysAction->setShortcut(keyboardGame ? QKeySequence() : QKeySequence(Qt::Key_F1));
+    fastForwardAction->setChecked(fastForwardLocked);
+    if (!canFastForward) fastForwardAction->setEnabled(false);
+    // In a game it's for the menu.
+    keysAction->setShortcut(playing ? QKeySequence() : QKeySequence(Qt::Key_F1));
     fullscreenAction->setChecked(fullscreen);
     for (auto* button : libraryButtons) button->setVisible(!playing);
     for (auto* button : gameButtons) button->setVisible(playing);
@@ -805,7 +826,7 @@ void MainWindow::showCheats() {
     dialog.exec();
 }
 
-void MainWindow::showGameMenu(const QPoint& place) {
+void MainWindow::showContextMenu(const QPoint& place) {
     const auto index = grid->indexAt(place);
     if (!index.isValid()) return;
     const auto game = model->game(filter->mapToSource(index).row());
@@ -893,10 +914,13 @@ void MainWindow::openGame(const QString& path, const catalog::GameSystem* system
     statusBar()->showMessage("Starting " + QFileInfo(path).fileName());
 }
 
-void MainWindow::gameStarted(const QString& path, const QString& systemId, const QString& title, bool usesKeyboard, bool) {
+void MainWindow::gameStarted(const QString& path, const QString& systemId, const QString& title, bool usesKeyboard, bool fastForwards) {
     playing = true;
     paused = false;
     keyboardGame = usesKeyboard;
+    canFastForward = fastForwards;
+    fastForwardLocked = false;
+    playingFile = QFileInfo(path).fileName();
     const auto* system = catalog::findSystemById(systemId.toStdString());
     touchGame = system != nullptr && system->hasTouchScreen;
     playingSystem = system;
@@ -941,6 +965,7 @@ void MainWindow::gameStopped(qint64 seconds) {
         for (auto* question : dialog->findChildren<QDialog*>()) question->close();
         dialog->close();
     };
+    closeAll(findChild<GameMenu*>());
     closeAll(findChild<CheatsDialog*>());
     closeAll(findChild<FbneoCheatsDialog*>());
     updateActions();
@@ -1029,10 +1054,6 @@ bool MainWindow::shortcut(const QKeyEvent& event) {
             }
         }
     }
-    if (event.key() == Qt::Key_F1) {
-        showKeys();
-        return true;
-    }
     const auto* action = keyboard.find(toSdl(event, true).key.scancode);
     // Turbo is held together with the game's keys: they look at it (see Controls).
     if (action == nullptr || !isShortcut(*action) || *action == Action::Turbo) return false;
@@ -1048,6 +1069,8 @@ void MainWindow::run(Action action, bool down) {
     }
     if (!down) return;
     switch (action) {
+        case Action::Menu: showGameMenu(); break;
+        case Action::FastForwardToggle: lockFastForward(!fastForwardLocked); break;
         case Action::Pause: setPaused(!paused); break;
         case Action::SaveState: player->saveState(slot); break;
         case Action::LoadState: player->loadState(slot); break;
@@ -1064,6 +1087,90 @@ void MainWindow::run(Action action, bool down) {
         case Action::FullScreen: setFullscreen(!fullscreen); break;
         default: break;
     }
+}
+
+void MainWindow::lockFastForward(bool lock) {
+    fastForwardLocked = lock && canFastForward;
+    player->lockFastForward(fastForwardLocked);
+    player->tell(!canFastForward ? "This system has no fast-forward" : fastForwardLocked ? "Fast-forward on" : "Fast-forward off");
+    updateActions();
+}
+
+/** Everything a game may need, without leaving full screen or the gamepad. */
+void MainWindow::showGameMenu() {
+    if (!playing || playingSystem == nullptr || findChild<GameMenu*>() != nullptr) return;
+    const auto states = QString::fromStdString(data.states(playingSystem->folder));
+    const auto savedOn = [states](const std::string& name) {
+        const QFileInfo file(states + '/' + QString::fromStdString(name));
+        return file.exists() ? QLocale().toString(file.lastModified(), QLocale::ShortFormat) : QString("Empty");
+    };
+    const auto stateItems = [this, savedOn](bool saving) {
+        std::vector<MenuItem> items;
+        const auto file = playingFile.toStdString();
+        for (int i = 0; i < lemuroid::saves::MAX_STATES; i++) {
+            items.push_back({.icon = {}, .text = QString("State %1").arg(i + 1), .detail = savedOn(lemuroid::saves::slotName(file, i)),
+                             .does = [this, i, saving] { saving ? player->saveState(i) : player->loadState(i); }});
+        }
+        if (!saving) items.push_back({.icon = {}, .text = "Autosave", .detail = savedOn(lemuroid::saves::autoSaveName(file)),
+                                      .does = [this] { player->loadState(Session::AUTOSAVE); }});
+        return items;
+    };
+    const auto filterItems = [this] {
+        std::vector<MenuItem> items;
+        for (const auto& [id, name] : videoFilters()) {
+            items.push_back({.icon = {}, .text = name, .detail = {}, .does = [this, id = id] { setFilter(id); }, .stays = true, .chosen = id == currentFilter()});
+        }
+        return items;
+    };
+    const auto qualityItems = [this] {
+        std::vector<MenuItem> items;
+        for (int i = 0; i < int(hdQualities().size()); i++) {
+            items.push_back({.icon = {}, .text = hdQualities()[i], .detail = {}, .does = [this, i] { settings.setHdQuality(i); updatePlay(); },
+                             .stays = true, .chosen = i == settings.hdQuality()});
+        }
+        return items;
+    };
+    const auto first = [=, this] {
+        std::vector<MenuItem> items;
+        items.push_back({.icon = "play", .text = "Resume", .detail = {}, .does = [this] { if (paused) setPaused(false); }});
+        items.push_back({.icon = "save", .text = "Save state", .detail = {}, .page = [stateItems] { return stateItems(true); }});
+        items.push_back({.icon = "load", .text = "Load state", .detail = {}, .page = [stateItems] { return stateItems(false); }});
+        if (canFastForward) items.push_back({.icon = "fast", .text = "Fast-forward", .detail = fastForwardLocked ? "On" : "Off",
+                                             .does = [this] { lockFastForward(!fastForwardLocked); }});
+        items.push_back({.icon = "cheats", .text = "Cheats", .detail = {}, .does = [this] { showCheats(); }});
+        QString filterName;
+        for (const auto& [id, name] : videoFilters()) if (id == currentFilter()) filterName = name;
+        items.push_back({.icon = "filter", .text = "Video filter", .detail = filterName, .page = filterItems});
+        if (currentFilter() == "hd") items.push_back({.icon = "quality", .text = "HD mode quality", .detail = hdQualities()[settings.hdQuality()], .page = qualityItems});
+        if (playingSystem->hasMultiDiskSupport) items.push_back({.icon = "disc", .text = "Next disc", .detail = {}, .does = [this] { player->nextDisk(); }});
+        items.push_back({.icon = "controls", .text = "Controls", .detail = {}, .does = [this] { showSettings(true); }});
+        items.push_back({.icon = "settings", .text = "Settings", .detail = {}, .does = [this] { showSettings(); }});
+        items.push_back({.icon = "fullscreen", .text = fullscreen ? "Leave full screen" : "Full screen", .detail = {}, .does = [this] { setFullscreen(!fullscreen); }});
+        items.push_back({.icon = "reset", .text = "Reset", .detail = {}, .does = [this] { player->reset(); }});
+        items.push_back({.icon = "close", .text = "Close game", .detail = {}, .does = [this] { player->closeGame(); }});
+        return items;
+    };
+    std::function<void()> chosen;
+    {
+        GameMenu menu(playingTitle, systemName(*playingSystem), first, {view->mapToGlobal(QPoint(0, 0)), view->size()}, this);
+        // What opens it closes it too.
+        auto* close = new QAction(&menu);
+        close->setShortcut(QKeySequence(Qt::Key_F1));
+        connect(close, &QAction::triggered, &menu, &QDialog::reject);
+        menu.addAction(close);
+        connect(player.get(), &Player::gamepadPressed, &menu, [this, &menu](int code) {
+            for (const auto& gamepad : gamepads) {
+                const auto* does = settings.gamepad(QString::fromStdString(gamepad.id)).find(code);
+                if (does != nullptr && *does == Action::Menu) return menu.reject();
+            }
+            menu.gamepadPressed(code);
+        });
+        player->listenTo(Controls::ANY);
+        menu.exec();
+        player->listenTo({});
+        chosen = menu.takeChosen();
+    }
+    if (chosen && playing) chosen();
 }
 
 void MainWindow::setPaused(bool pause) {
@@ -1141,14 +1248,20 @@ void MainWindow::updatePlay() {
     player->setPlay(settings.play());
 }
 
-void MainWindow::showCoversProgress(int done, int all) {
-    coversPanel->findChild<QLabel*>()->setText(QString("Downloading covers: %1 of %2").arg(done).arg(all));
-    auto* bar = coversPanel->findChild<QProgressBar*>();
-    bar->setRange(0, std::max(1, all));
-    bar->setValue(done);
-    coversPanel->setVisible(done < all);
-    // Their places in the grid say it too.
-    grid->viewport()->update();
+void MainWindow::showActivity() {
+    auto* text = activity->findChild<QLabel*>();
+    auto* bar = activity->findChild<QProgressBar*>();
+    const bool scanning = library.scanning();
+    if (scanning) {
+        text->setText(gamesFound > 0 ? QString("Looking for games: %1").arg(gamesFound) : QString("Looking for games"));
+        // It isn't known how many there are.
+        bar->setRange(0, 0);
+    } else {
+        text->setText(QString("Downloading covers: %1 of %2").arg(coversDone).arg(coversAll));
+        bar->setRange(0, std::max(1, coversAll));
+        bar->setValue(coversDone);
+    }
+    activity->setVisible(scanning || coversDone < coversAll);
 }
 
 void MainWindow::nextFilter() {

@@ -58,6 +58,7 @@ qt_add_executable(lemuroid WIN32
         src/detailspanel.cpp
         src/gamefile.cpp
         src/gamelist.cpp
+        src/gamemenu.cpp
         src/gameview.cpp
         src/keys.cpp
         src/library.cpp

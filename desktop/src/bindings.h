@@ -15,11 +15,11 @@ enum class Action {
     B, Y, Select, Start, Up, Down, Left, Right, A, X, L, R, L2, R2, L3, R3,
     LeftStickLeft, LeftStickRight, LeftStickUp, LeftStickDown,
     RightStickLeft, RightStickRight, RightStickUp, RightStickDown,
-    FastForward, Turbo, Pause, SaveState, LoadState, NextSlot, NextFilter, ShowFps, NextDisc, Reset, Cheats, FullScreen,
+    Menu, FastForward, FastForwardToggle, Turbo, Pause, SaveState, LoadState, NextSlot, NextFilter, ShowFps, NextDisc, Reset, Cheats, FullScreen,
 };
 constexpr int ACTIONS = int(Action::FullScreen) + 1;
 constexpr int RETROPAD_BUTTONS = 16;
-constexpr int FIRST_SHORTCUT = int(Action::FastForward);
+constexpr int FIRST_SHORTCUT = int(Action::Menu);
 
 constexpr bool isShortcut(Action action) { return int(action) >= FIRST_SHORTCUT; }
 
@@ -45,7 +45,8 @@ struct Bindings {
     bool operator==(const Bindings&) const = default;
 };
 
-/** RetroArch's keys. */
+/** WASD moves: the left stick, or the d-pad if the console has no stick (see Controls::send). The buttons are PCSX2's and
+ *  DuckStation's, and RetroArch's for the arrows. */
 const Bindings& defaultKeys();
 /** By place, as on the original controllers: B is the bottom button, A the right one. */
 const Bindings& defaultButtons();

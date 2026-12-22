@@ -24,9 +24,9 @@ using PrepareGraphics = std::function<void(bool coreProfile, std::pair<unsigned,
 /** What draws the game's picture. */
 struct VideoFilter {
     /** "auto", "hd", "crt"... */
-    std::string id = "sharp";
+    std::string id = "hd";
     /** Only for "hd". */
-    lemuroid::video::HdQuality hdQuality = lemuroid::video::HdQuality::Medium;
+    lemuroid::video::HdQuality hdQuality = lemuroid::video::HdQuality::High;
 
     bool operator==(const VideoFilter&) const = default;
 };

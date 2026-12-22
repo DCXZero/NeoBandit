@@ -30,7 +30,7 @@ const std::vector<Section>& sections() {
         {"D-pad", {Action::Up, Action::Down, Action::Left, Action::Right}},
         {"Left stick", {Action::LeftStickUp, Action::LeftStickDown, Action::LeftStickLeft, Action::LeftStickRight}},
         {"Right stick", {Action::RightStickUp, Action::RightStickDown, Action::RightStickLeft, Action::RightStickRight}},
-        {"App", {Action::FastForward, Action::Turbo, Action::Pause, Action::SaveState, Action::LoadState, Action::NextSlot, Action::Cheats, Action::NextFilter,
+        {"App", {Action::Menu, Action::FastForward, Action::FastForwardToggle, Action::Turbo, Action::Pause, Action::SaveState, Action::LoadState, Action::NextSlot, Action::Cheats, Action::NextFilter,
                  Action::ShowFps, Action::NextDisc, Action::Reset, Action::FullScreen}},
     };
     return all;
@@ -72,7 +72,7 @@ QString keysHelp(const Bindings& keys) {
     }
     row("Leave full screen", "Escape");
     row("Touch screen", "Mouse");
-    return text + "</table><p>On N64, 3DS and Dreamcast the d-pad's keys move the stick, and the stick's the d-pad.<br>"
+    return text + "</table><p>On consoles without a stick, the left stick's keys move the d-pad.<br>"
                   "DOS games get every key except the full screen one: hold Ctrl for the app's.<br>"
                   "Change them in File &gt; Settings &gt; Controls.</p>";
 }
@@ -194,7 +194,7 @@ void ControlsPage::showDevice() {
     const auto id = device();
     bindings = id.isEmpty() ? settings.keyboard() : settings.gamepad(id);
     playerRow->setVisible(id.isEmpty());
-    message->setText(id.isEmpty() ? "Click a button, then press the key for it. On N64, 3DS and Dreamcast the d-pad's keys move the stick, and the stick's the d-pad."
+    message->setText(id.isEmpty() ? "Click a button, then press the key for it. On consoles without a stick, the left stick's keys move the d-pad."
                                   : "Click a button, then press the gamepad's button for it, or move its stick. Other gamepads of this kind get the same controls.");
     showCodes();
 }
@@ -273,7 +273,6 @@ bool ControlsPage::eventFilter(QObject* object, QEvent* event) {
     } else if (device().isEmpty()) {
         const auto place = toSdl(key, true).key.scancode;
         if (place == SDL_SCANCODE_UNKNOWN) message->setText("This key can't be used. Press another, or Escape.");
-        else if (place == SDL_SCANCODE_F1) message->setText("F1 is for the help. Press another key, or Escape.");
         else if (place == SDL_SCANCODE_LCTRL || place == SDL_SCANCODE_RCTRL || place == SDL_SCANCODE_LALT || place == SDL_SCANCODE_RALT)
             message->setText("Ctrl and Alt are for the menus. Press another key, or Escape.");
         else choose(place);

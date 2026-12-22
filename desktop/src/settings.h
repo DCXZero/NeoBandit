@@ -54,8 +54,8 @@ public:
     QDateTime lastUpdateCheck() const { return store.value("app/lastUpdateCheck").toDateTime(); }
     void setLastUpdateCheck(const QDateTime& time) { store.setValue("app/lastUpdateCheck", time); }
 
-    // Defaults as on Android, except for full screen, the volume and HD mode's quality.
-    QString filter() const { return store.value("video/filter", "sharp").toString(); }
+    // Defaults as on Android, except for full screen, the volume, the filter and HD mode's quality.
+    QString filter() const { return store.value("video/filter", "hd").toString(); }
     void setFilter(const QString& filter) { store.setValue("video/filter", filter); }
     /** Of a system (its database name); empty: the general one. */
     QString systemFilter(const QString& system) const { return store.value("video/filters/" + system).toString(); }
@@ -64,7 +64,7 @@ public:
         else store.setValue("video/filters/" + system, filter);
     }
     /** 0 (low) to 2 (high): how much work HD mode gives the graphics card. */
-    int hdQuality() const { return qBound(0, store.value("video/hdQuality", 1).toInt(), 2); }
+    int hdQuality() const { return qBound(0, store.value("video/hdQuality", 2).toInt(), 2); }
     void setHdQuality(int quality) { store.setValue("video/hdQuality", quality); }
     bool startFullscreen() const { return store.value("video/fullscreen", true).toBool(); }
     void setStartFullscreen(bool on) { store.setValue("video/fullscreen", on); }

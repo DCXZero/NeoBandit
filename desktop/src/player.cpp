@@ -82,6 +82,7 @@ void Player::listenTo(const std::string& gamepadId) {
         SDL_FlushEvents(SDL_EVENT_GAMEPAD_AXIS_MOTION, SDL_EVENT_GAMEPAD_BUTTON_UP);
         controls->listen(gamepadId);
         listening = !gamepadId.empty();
+        listeningToAll = gamepadId == Controls::ANY;
     });
 }
 
@@ -93,14 +94,22 @@ void Player::setInBackground(bool background) {
     post([this, background] { inBackground = background; updatePause(); });
 }
 
-void Player::setFastForward(bool fast) {
-    post([this, fast] {
-        if (!session || paused || fast == fastForward || !session->game().system->fastForwardSupport) return;
-        fastForward = fast;
-        framesTimed = 0;
-        engine().setFrameSpeed(fast ? play.fastForwardSpeed : 1);
-        applySound();
-    });
+void Player::setFastForward(bool held) {
+    post([this, held] { fastHeld = held; updateFastForward(); });
+}
+
+void Player::lockFastForward(bool lock) {
+    post([this, lock] { fastLocked = lock; updateFastForward(); });
+}
+
+void Player::updateFastForward() {
+    if (!session) return;
+    const bool fast = (fastHeld || fastLocked) && !paused && session->game().system->fastForwardSupport;
+    if (fast == fastForward) return;
+    fastForward = fast;
+    framesTimed = 0;
+    engine().setFrameSpeed(fast ? play.fastForwardSpeed : 1);
+    applySound();
 }
 
 void Player::setPlay(PlaySettings settings) {
@@ -298,7 +307,7 @@ void Player::handleGamepads() {
             emit gamepadsChanged(controls->gamepads());
         } else if (listening) {
             if (const auto code = controls->pressed(event)) {
-                listening = false;
+                listening = listeningToAll;
                 emit gamepadPressed(*code);
             }
         } else if (session) {
@@ -359,7 +368,7 @@ void Player::doOpen(const Launch& launch) {
         controls->setGame(session->game().system, session->game().config, readRemaps(session->game(), data), launch.turbo);
         path = QString::fromStdString(launch.path);
         cheats.clear();
-        pausedByUser = paused = fastForward = runOnce = false;
+        pausedByUser = paused = fastForward = fastHeld = fastLocked = runOnce = false;
         engine().setHalfFrameRate(play.halfFrameRate);
         applySound();
         applyRumble();
@@ -421,14 +430,14 @@ void Player::updatePause() {
     controls->releaseAll();
     if (paused) {
         played += steady_clock::now() - playingSince;
-        if (fastForward) engine().setFrameSpeed(1);
-        fastForward = false;
-        applySound();
+        fastHeld = false;
+        updateFastForward();
         session->pause();
     } else {
         playingSince = steady_clock::now();
         session->resume();
         framesTimed = 0;
+        updateFastForward();
     }
 }
 

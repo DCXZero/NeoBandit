@@ -115,18 +115,26 @@ QSize GameDelegate::sizeHint(const QStyleOptionViewItem& option, const QModelInd
     return {coverSize + 2 * PADDING + extra, coverSize + 2 * PADDING + 6 + option.fontMetrics.height() * 3};
 }
 
-void GameDelegate::paint(QPainter* painter, const QStyleOptionViewItem& option, const QModelIndex& index) const {
+void GameDelegate::paint(QPainter* painter, const QStyleOptionViewItem& given, const QModelIndex& index) const {
     const auto* filter = static_cast<const QSortFilterProxyModel*>(index.model());
     const auto& game = static_cast<const GameModel*>(filter->sourceModel())->game(filter->mapToSource(index).row());
-    const auto& palette = option.palette;
     painter->save();
     painter->setRenderHints(QPainter::Antialiasing | QPainter::SmoothPixmapTransform);
 
-    const auto cell = option.rect.adjusted(2, 2, -2, -2);
-    const bool selected = option.state & QStyle::State_Selected, hovered = option.state & QStyle::State_MouseOver;
+    const auto cell = given.rect.adjusted(2, 2, -2, -2);
+    const bool selected = given.state & QStyle::State_Selected, hovered = given.state & QStyle::State_MouseOver;
+    auto option = given;
+    if (selected) {
+        // What's written over the accent.
+        auto weaker = given.palette.color(QPalette::HighlightedText);
+        option.palette.setColor(QPalette::Text, weaker);
+        weaker.setAlphaF(0.75f);
+        option.palette.setColor(QPalette::PlaceholderText, weaker);
+    }
+    const auto& palette = option.palette;
     if (selected || hovered) {
         painter->setPen(Qt::NoPen);
-        painter->setBrush(palette.color(selected ? QPalette::Highlight : QPalette::AlternateBase));
+        painter->setBrush(palette.color(selected ? QPalette::Highlight : QPalette::Midlight));
         painter->drawRoundedRect(cell, 8, 8);
     }
 
