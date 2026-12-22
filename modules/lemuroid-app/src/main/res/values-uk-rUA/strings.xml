@@ -447,6 +447,7 @@
     <string name="storage_full_covers">Не вдалося завантажити деякі обкладинки: недостатньо вільного місця. Звільніть місце та спробуйте ще раз.</string>
     <string name="storage_full_cheats">Не вдалося завантажити чити: недостатньо вільного місця. Звільніть місце та спробуйте ще раз.</string>
     <string name="touch_edit_size">Розмір</string>
+    <string name="touch_edit_opacity">Непрозорість</string>
     <string name="touch_edit_margin_x">Відступ від країв</string>
     <string name="touch_edit_margin_y">Відступ знизу</string>
     <string name="touch_edit_rotation">Поворот</string>

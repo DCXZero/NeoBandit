@@ -7,18 +7,15 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
+import com.swordfish.lemuroid.app.shared.input.RetroPadKeys
 import com.swordfish.lemuroid.app.shared.settings.HapticFeedbackMode
 import com.swordfish.lemuroid.common.coroutines.launchOnState
 import com.swordfish.lemuroid.common.coroutines.safeCollect
 import com.swordfish.lemuroid.lib.controller.ControllerConfig
-import com.swordfish.libretrodroid.GLRetroView
-import com.swordfish.libretrodroid.GLRetroView.Companion.MOTION_SOURCE_ANALOG_LEFT
-import com.swordfish.libretrodroid.GLRetroView.Companion.MOTION_SOURCE_ANALOG_RIGHT
-import com.swordfish.libretrodroid.GLRetroView.Companion.MOTION_SOURCE_DPAD
-import com.swordfish.touchinput.radial.layouts.shared.ComposeTouchLayouts
+import com.swordfish.touchinput.radial.TouchButtons
+import com.swordfish.touchinput.radial.TouchControlsListener
 import com.swordfish.touchinput.radial.settings.TouchControllerID
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
-import gg.padkit.inputevents.InputEvent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -45,7 +42,8 @@ class GameViewModelTouchControls(
     private val keypad: GameViewModelKeypad,
     private val sideEffects: GameViewModelSideEffects,
     private val scope: CoroutineScope,
-) : DefaultLifecycleObserver {
+) : DefaultLifecycleObserver,
+    TouchControlsListener {
     private val touchControlId = MutableStateFlow(TouchControllerID.GB)
     private val screenOrientation = MutableStateFlow(TouchControllerSettingsManager.Orientation.PORTRAIT)
     private val menuPressed = MutableStateFlow(false)
@@ -116,36 +114,63 @@ class GameViewModelTouchControls(
             .filterNotNull()
             .distinctUntilChanged()
 
-    fun handleVirtualInputEvent(events: List<InputEvent>) {
-        val menuEvent = events.firstOrNull { it is InputEvent.Button && it.id == KeyEvent.KEYCODE_BUTTON_MODE }
-        if (menuEvent != null) {
-            onMenuPressed((menuEvent as InputEvent.Button).pressed)
-        }
+    override val appButtons: Int
+        get() = turbo.touchButtons
 
-        events.forEach { event ->
-            when (event) {
-                is InputEvent.Button -> {
-                    if (event.id == ComposeTouchLayouts.KEYCODE_FAST_FORWARD) {
-                        // On-screen fast-forward button: tap to toggle. Not sent to the core.
-                        if (event.pressed) sideEffects.toggleFastForward()
-                    } else if (event.id == ComposeTouchLayouts.KEYCODE_KEYPAD) {
-                        // On-screen keypad button: tap to show or hide the keypad. Not sent to the core.
-                        if (event.pressed) keypad.toggle()
-                    } else if (event.id == ComposeTouchLayouts.KEYCODE_TURBO) {
-                        // On-screen turbo button: hold it and press a button to turn turbo on or off.
-                        turbo.setTurboHeld(0, event.pressed)
-                    } else if (!turbo.onButton(0, event.id, event.pressed)) {
-                        handleVirtualInputButton(event)
-                    }
-                }
+    override fun onPad(
+        buttons: Int,
+        leftX: Float,
+        leftY: Float,
+        rightX: Float,
+        rightY: Float,
+    ) {
+        retroGameView.retroGameView?.setTouchPad(buttons, leftX, leftY, rightX, rightY)
+    }
 
-                is InputEvent.DiscreteDirection -> {
-                    handleVirtualInputDirection(event.id, event.direction.x, -event.direction.y)
-                }
+    override fun onScreenTouch(
+        x: Float,
+        y: Float,
+    ) {
+        retroGameView.retroGameView?.touchScreen(x, y)
+    }
 
-                is InputEvent.ContinuousDirection -> {
-                    handleVirtualInputDirection(event.id, event.direction.x, -event.direction.y)
-                }
+    override fun onScreenRelease() {
+        retroGameView.retroGameView?.releaseScreen()
+    }
+
+    override fun onAppButton(
+        button: Int,
+        pressed: Boolean,
+    ) {
+        when {
+            button < TouchButtons.GAME_BUTTONS -> {
+                val keyCode = RetroPadKeys.keyCode(button) ?: return
+                if (turbo.onButton(0, keyCode, pressed)) return
+                // Turbo changed its mind since the button was pressed: it's an ordinary button.
+                val action = if (pressed) KeyEvent.ACTION_DOWN else KeyEvent.ACTION_UP
+                retroGameView.retroGameView?.sendKeyEvent(action, keyCode)
+            }
+
+            // Tap to switch on and off.
+            button == TouchButtons.FAST_FORWARD -> {
+                if (pressed) sideEffects.toggleFastForward()
+            }
+
+            button == TouchButtons.KEYPAD -> {
+                if (pressed) keypad.toggle()
+            }
+
+            // Hold it and press a button to turn turbo on or off for that one.
+            button == TouchButtons.TURBO -> {
+                turbo.setTurboHeld(0, pressed)
+            }
+
+            button == TouchButtons.MENU -> {
+                onMenuPressed(pressed)
+            }
+
+            else -> {
+                keypad.keys?.getOrNull(button - TouchButtons.KEYPAD_FIRST)?.let { keypad.onKey(it, pressed) }
             }
         }
     }
@@ -172,56 +197,6 @@ class GameViewModelTouchControls(
 
     fun showEditControls(show: Boolean) {
         showEditControls.value = show
-    }
-
-    private fun handleVirtualInputButton(event: InputEvent.Button) {
-        val action = if (event.pressed) KeyEvent.ACTION_DOWN else KeyEvent.ACTION_UP
-        retroGameView.retroGameView?.sendKeyEvent(action, event.id)
-    }
-
-    private fun handleVirtualInputDirection(
-        id: Int,
-        xAxis: Float,
-        yAxis: Float,
-    ) {
-        when (id) {
-            ComposeTouchLayouts.MOTION_SOURCE_DPAD -> {
-                retroGameView.retroGameView?.sendMotionEvent(GLRetroView.MOTION_SOURCE_DPAD, xAxis, yAxis)
-            }
-
-            ComposeTouchLayouts.MOTION_SOURCE_LEFT_STICK -> {
-                retroGameView.retroGameView?.sendMotionEvent(
-                    MOTION_SOURCE_ANALOG_LEFT,
-                    xAxis,
-                    yAxis,
-                )
-            }
-
-            ComposeTouchLayouts.MOTION_SOURCE_RIGHT_STICK -> {
-                retroGameView.retroGameView?.sendMotionEvent(
-                    MOTION_SOURCE_ANALOG_RIGHT,
-                    xAxis,
-                    yAxis,
-                )
-            }
-
-            ComposeTouchLayouts.MOTION_SOURCE_DPAD_AND_LEFT_STICK -> {
-                retroGameView.retroGameView?.sendMotionEvent(
-                    MOTION_SOURCE_ANALOG_LEFT,
-                    xAxis,
-                    yAxis,
-                )
-                retroGameView.retroGameView?.sendMotionEvent(MOTION_SOURCE_DPAD, xAxis, yAxis)
-            }
-
-            ComposeTouchLayouts.MOTION_SOURCE_RIGHT_DPAD -> {
-                retroGameView.retroGameView?.sendMotionEvent(
-                    MOTION_SOURCE_ANALOG_RIGHT,
-                    xAxis,
-                    yAxis,
-                )
-            }
-        }
     }
 
     companion object {

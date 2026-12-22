@@ -444,6 +444,7 @@
     <string name="storage_full_covers">Joitakin kansikuvia ei voitu ladata: vapaa tila ei riitä. Vapauta tilaa ja yritä uudelleen.</string>
     <string name="storage_full_cheats">Koodeja ei voitu ladata: vapaa tila ei riitä. Vapauta tilaa ja yritä uudelleen.</string>
     <string name="touch_edit_size">Koko</string>
+    <string name="touch_edit_opacity">Peittävyys</string>
     <string name="touch_edit_margin_x">Etäisyys reunoista</string>
     <string name="touch_edit_margin_y">Etäisyys alareunasta</string>
     <string name="touch_edit_rotation">Kierto</string>

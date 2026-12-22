@@ -448,6 +448,7 @@
     <string name="storage_full_covers">Nie udało się pobrać niektórych okładek: za mało wolnego miejsca. Zwolnij trochę miejsca i spróbuj ponownie.</string>
     <string name="storage_full_cheats">Nie udało się pobrać kodów: za mało wolnego miejsca. Zwolnij trochę miejsca i spróbuj ponownie.</string>
     <string name="touch_edit_size">Rozmiar</string>
+    <string name="touch_edit_opacity">Krycie</string>
     <string name="touch_edit_margin_x">Odległość od boków</string>
     <string name="touch_edit_margin_y">Odległość od dołu</string>
     <string name="touch_edit_rotation">Obrót</string>

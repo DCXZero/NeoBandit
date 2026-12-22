@@ -447,6 +447,7 @@
     <string name="storage_full_covers">Některé obaly se nepodařilo stáhnout: není dost volného místa. Uvolněte místo a zkuste to znovu.</string>
     <string name="storage_full_cheats">Cheaty se nepodařilo stáhnout: není dost volného místa. Uvolněte místo a zkuste to znovu.</string>
     <string name="touch_edit_size">Velikost</string>
+    <string name="touch_edit_opacity">Krytí</string>
     <string name="touch_edit_margin_x">Vzdálenost od stran</string>
     <string name="touch_edit_margin_y">Vzdálenost od spodního okraje</string>
     <string name="touch_edit_rotation">Otočení</string>

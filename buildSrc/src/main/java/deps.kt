@@ -26,7 +26,6 @@ object deps {
         const val activity        = "1.13.0"
         const val libretrodroid   = "0.14.0"
         const val composeBom      = "2026.12.00"
-        const val padkit          = "1.0.0"
         const val coroutines      = "1.11.0"
 
         // Make sure this is compatible with current bom versions:
@@ -95,7 +94,6 @@ object deps {
                 const val toolingPreview = "androidx.compose.ui:ui-tooling-preview"
                 const val geometry = "androidx.compose.ui:ui-geometry"
                 const val runtime = "androidx.compose.runtime:runtime"
-                const val constraintLayout = "androidx.constraintlayout:constraintlayout-compose:1.1.2"
                 const val unit = "androidx.compose.ui:ui-unit-android"
                 const val ui = "androidx.compose.ui:ui"
 
@@ -161,8 +159,6 @@ object deps {
         const val guava                    = "com.google.guava:guava:33.8.0-android"
         const val harmony                  = "com.frybits.harmony:harmony:1.2.7"
         const val startup                  = "androidx.startup:startup-runtime:1.2.0"
-        const val collectionsImmutable     = "org.jetbrains.kotlinx:kotlinx-collections-immutable:0.5.2"
-        const val padkit                   = "io.github.swordfish90:padkit:${versions.padkit}"
         const val libretrodroid            = "com.github.Swordfish90:LibretroDroid:${versions.libretrodroid}"
 //        const val libretrodroid            = "com.swordfish:libretrodroid:unspecified"
     }

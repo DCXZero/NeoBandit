@@ -448,6 +448,7 @@
     <string name="storage_full_covers">일부 커버를 다운로드하지 못했습니다: 여유 공간이 부족합니다. 공간을 확보한 후 다시 시도하세요.</string>
     <string name="storage_full_cheats">치트를 다운로드하지 못했습니다: 여유 공간이 부족합니다. 공간을 확보한 후 다시 시도하세요.</string>
     <string name="touch_edit_size">크기</string>
+    <string name="touch_edit_opacity">불투명도</string>
     <string name="touch_edit_margin_x">양옆 가장자리와의 거리</string>
     <string name="touch_edit_margin_y">아래쪽 가장자리와의 거리</string>
     <string name="touch_edit_rotation">회전</string>

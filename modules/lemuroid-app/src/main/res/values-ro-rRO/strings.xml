@@ -436,6 +436,7 @@
     <string name="storage_full_covers">Unele coperți nu au putut fi descărcate: nu există suficient spațiu liber. Eliberează spațiu și încearcă din nou.</string>
     <string name="storage_full_cheats">Codurile nu au putut fi descărcate: nu există suficient spațiu liber. Eliberează spațiu și încearcă din nou.</string>
     <string name="touch_edit_size">Dimensiune</string>
+    <string name="touch_edit_opacity">Opacitate</string>
     <string name="touch_edit_margin_x">Distanța față de margini</string>
     <string name="touch_edit_margin_y">Distanța față de partea de jos</string>
     <string name="touch_edit_rotation">Rotire</string>

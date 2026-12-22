@@ -24,6 +24,4 @@ data class ControllerConfig(
     val libretroDescriptor: String? = null,
     val libretroId: Int? = null,
     val tiltConfigurations: List<TiltConfiguration> = emptyList(),
-) : Serializable {
-    fun getTouchControllerConfig(): TouchControllerID.Config = TouchControllerID.getConfig(touchControllerID)
-}
+) : Serializable

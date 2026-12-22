@@ -448,6 +448,7 @@
     <string name="storage_full_covers">Ορισμένα εξώφυλλα δεν ήταν δυνατό να ληφθούν: δεν υπάρχει αρκετός ελεύθερος χώρος. Ελευθερώστε χώρο και δοκιμάστε ξανά.</string>
     <string name="storage_full_cheats">Δεν ήταν δυνατή η λήψη των cheats: δεν υπάρχει αρκετός ελεύθερος χώρος. Ελευθερώστε χώρο και δοκιμάστε ξανά.</string>
     <string name="touch_edit_size">Μέγεθος</string>
+    <string name="touch_edit_opacity">Αδιαφάνεια</string>
     <string name="touch_edit_margin_x">Απόσταση από τα πλάγια</string>
     <string name="touch_edit_margin_y">Απόσταση από το κάτω μέρος</string>
     <string name="touch_edit_rotation">Περιστροφή</string>

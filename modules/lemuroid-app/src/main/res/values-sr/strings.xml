@@ -448,6 +448,7 @@
     <string name="storage_full_covers">Неке насловнице нису могле да се преузму: нема довољно слободног простора. Ослободите простор и покушајте поново.</string>
     <string name="storage_full_cheats">Читови нису могли да се преузму: нема довољно слободног простора. Ослободите простор и покушајте поново.</string>
     <string name="touch_edit_size">Величина</string>
+    <string name="touch_edit_opacity">Непрозирност</string>
     <string name="touch_edit_margin_x">Удаљеност од ивица</string>
     <string name="touch_edit_margin_y">Удаљеност од дна</string>
     <string name="touch_edit_rotation">Ротација</string>

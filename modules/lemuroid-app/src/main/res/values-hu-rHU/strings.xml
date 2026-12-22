@@ -429,6 +429,7 @@
     <string name="storage_full_covers">Néhány borítót nem sikerült letölteni: nincs elég szabad tárhely. Szabadíts fel helyet, és próbáld újra.</string>
     <string name="storage_full_cheats">Nem sikerült letölteni a csalásokat: nincs elég szabad tárhely. Szabadíts fel helyet, és próbáld újra.</string>
     <string name="touch_edit_size">Méret</string>
+    <string name="touch_edit_opacity">Átlátszatlanság</string>
     <string name="touch_edit_margin_x">Távolság az oldalaktól</string>
     <string name="touch_edit_margin_y">Távolság az aljától</string>
     <string name="touch_edit_rotation">Forgatás</string>

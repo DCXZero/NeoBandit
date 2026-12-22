@@ -1,69 +1,72 @@
 package com.swordfish.touchinput.radial.sensors
 
-import android.view.KeyEvent
-import androidx.compose.ui.geometry.Offset
 import com.swordfish.touchinput.nativelib.NativeTouch
-import gg.padkit.ids.Id
-import gg.padkit.inputstate.InputState
+import com.swordfish.touchinput.radial.TouchButtons
 import java.io.Serializable
 
 val TILT_CONFIGURATION_DISABLED = TiltConfiguration.Disabled
-val TILT_CONFIGURATION_CROSS = TiltConfiguration.Cross(0)
-val TILT_CONFIGURATION_ANALOG_LEFT = TiltConfiguration.Analog(1)
-val TILT_CONFIGURATION_ANALOG_RIGHT = TiltConfiguration.Analog(2)
-val TILT_CONFIGURATION_L_R = TiltConfiguration.ButtonPair(KeyEvent.KEYCODE_BUTTON_L1, KeyEvent.KEYCODE_BUTTON_R1)
-val TILT_CONFIGURATION_L1_R1 =
-    TiltConfiguration.ButtonPair(KeyEvent.KEYCODE_BUTTON_L1, KeyEvent.KEYCODE_BUTTON_R1, numbered = true)
-val TILT_CONFIGURATION_L2_R2 = TiltConfiguration.ButtonPair(KeyEvent.KEYCODE_BUTTON_L2, KeyEvent.KEYCODE_BUTTON_R2)
+val TILT_CONFIGURATION_CROSS = TiltConfiguration.Cross
+val TILT_CONFIGURATION_ANALOG_LEFT = TiltConfiguration.Analog(TiltState.STICK_LEFT)
+val TILT_CONFIGURATION_ANALOG_RIGHT = TiltConfiguration.Analog(TiltState.STICK_RIGHT)
+val TILT_CONFIGURATION_L_R = TiltConfiguration.ButtonPair(TouchButtons.L1, TouchButtons.R1)
+val TILT_CONFIGURATION_L1_R1 = TiltConfiguration.ButtonPair(TouchButtons.L1, TouchButtons.R1, numbered = true)
+val TILT_CONFIGURATION_L2_R2 = TiltConfiguration.ButtonPair(TouchButtons.L2, TouchButtons.R2)
+
+/** What the tilt plays on the controls right now. */
+data class TiltState(
+    /** A bit per button (see TouchButtons). */
+    val buttons: Int = 0,
+    val dpad: Boolean = false,
+    /** [STICK_LEFT], [STICK_RIGHT], or 0: none. */
+    val stick: Int = 0,
+    /** -1..1, y up. */
+    val x: Float = 0f,
+    val y: Float = 0f,
+) {
+    companion object {
+        const val STICK_LEFT = 1
+        const val STICK_RIGHT = 2
+    }
+}
 
 sealed interface TiltConfiguration : Serializable {
-    fun process(values: FloatArray): InputState
-
-    fun controlIds(): Set<Id>
+    fun process(values: FloatArray): TiltState
 
     data object Disabled : TiltConfiguration {
-        override fun process(values: FloatArray): InputState = InputState()
+        private fun readResolve(): Any = Disabled
 
-        override fun controlIds(): Set<Id> = emptySet()
+        override fun process(values: FloatArray) = TiltState()
     }
 
-    data class Cross(
-        val directionId: Int,
-    ) : TiltConfiguration {
-        override fun process(values: FloatArray): InputState {
-            val tilt = NativeTouch.tiltControls(values[0], values[1])
-            val offset = Offset(tilt.crossX.toFloat(), tilt.crossY.toFloat())
-            return InputState().setDiscreteDirection(Id.DiscreteDirection(directionId), offset)
-        }
+    data object Cross : TiltConfiguration {
+        private fun readResolve(): Any = Cross
 
-        override fun controlIds(): Set<Id> = setOf(Id.DiscreteDirection(directionId))
+        override fun process(values: FloatArray): TiltState {
+            val tilt = NativeTouch.tiltControls(values[0], values[1])
+            return TiltState(dpad = true, x = tilt.crossX.toFloat(), y = tilt.crossY.toFloat())
+        }
     }
 
     data class Analog(
-        val directionId: Int,
+        val stick: Int,
     ) : TiltConfiguration {
-        override fun process(values: FloatArray): InputState {
+        override fun process(values: FloatArray): TiltState {
             val tilt = NativeTouch.tiltControls(values[0], values[1])
-            val offset = Offset(tilt.stickX, tilt.stickY)
-            return InputState().setContinuousDirection(Id.ContinuousDirection(directionId), offset)
+            return TiltState(stick = stick, x = tilt.stickX, y = tilt.stickY)
         }
-
-        override fun controlIds(): Set<Id> = setOf(Id.ContinuousDirection(directionId))
     }
 
     data class ButtonPair(
-        val leftButtonId: Int,
-        val rightButtonId: Int,
+        val leftButton: Int,
+        val rightButton: Int,
         // Only tells "L/R" and "L1/R1" apart in the menu (same buttons, named after the console).
         val numbered: Boolean = false,
     ) : TiltConfiguration {
-        override fun process(values: FloatArray): InputState {
+        override fun process(values: FloatArray): TiltState {
             val tilt = NativeTouch.tiltControls(values[0], values[1])
-            return InputState()
-                .setDigitalKey(Id.Key(leftButtonId), tilt.left)
-                .setDigitalKey(Id.Key(rightButtonId), tilt.right)
+            val left = if (tilt.left) TouchButtons.mask(leftButton) else 0
+            val right = if (tilt.right) TouchButtons.mask(rightButton) else 0
+            return TiltState(buttons = left or right)
         }
-
-        override fun controlIds(): Set<Id> = setOf(Id.Key(leftButtonId), Id.Key(rightButtonId))
     }
 }

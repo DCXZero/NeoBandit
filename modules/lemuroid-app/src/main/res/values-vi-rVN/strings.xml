@@ -446,6 +446,7 @@
     <string name="storage_full_covers">Không thể tải một số ảnh bìa: không đủ dung lượng trống. Hãy giải phóng dung lượng rồi thử lại.</string>
     <string name="storage_full_cheats">Không thể tải mã gian lận: không đủ dung lượng trống. Hãy giải phóng dung lượng rồi thử lại.</string>
     <string name="touch_edit_size">Kích thước</string>
+    <string name="touch_edit_opacity">Độ mờ đục</string>
     <string name="touch_edit_margin_x">Khoảng cách với hai bên</string>
     <string name="touch_edit_margin_y">Khoảng cách với cạnh dưới</string>
     <string name="touch_edit_rotation">Xoay</string>

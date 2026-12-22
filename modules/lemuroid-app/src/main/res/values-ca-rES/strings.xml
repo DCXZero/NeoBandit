@@ -429,6 +429,7 @@
     <string name="storage_full_covers">No s\'han pogut baixar algunes portades: no hi ha prou espai lliure. Allibera espai i torna-ho a provar.</string>
     <string name="storage_full_cheats">No s\'han pogut baixar els trucs: no hi ha prou espai lliure. Allibera espai i torna-ho a provar.</string>
     <string name="touch_edit_size">Mida</string>
+    <string name="touch_edit_opacity">Opacitat</string>
     <string name="touch_edit_margin_x">Distància als costats</string>
     <string name="touch_edit_margin_y">Distància a la part inferior</string>
     <string name="touch_edit_rotation">Rotació</string>

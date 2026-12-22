@@ -8,8 +8,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -28,10 +28,10 @@ class GameViewModelTurbo(
 ) : AutoCloseable {
     private val turbo = NativeInput.Turbo()
     private val repeaters = mutableMapOf<Pair<Int, Int>, Job>()
-    private val firstPlayerKeys = MutableStateFlow<Set<Int>>(emptySet())
+    private val firstPlayerMask = MutableStateFlow(0)
 
-    /** The first player's buttons (key codes) with turbo on, highlighted on the touch controls. */
-    val firstPlayerTurboKeys: Flow<Set<Int>> = firstPlayerKeys
+    /** The first player's buttons (a bit per RetroPad button) with turbo on, highlighted on the touch controls. */
+    val firstPlayerTurboButtons: StateFlow<Int> = firstPlayerMask
 
     /** Turns turbo back on for the game's buttons from last time, once per session. */
     fun restoreSaved() {
@@ -57,7 +57,20 @@ class GameViewModelTurbo(
     fun setTurboHeld(
         port: Int,
         held: Boolean,
-    ) = turbo.setTurboHeld(port, held)
+    ) {
+        turbo.setTurboHeld(port, held)
+        if (port == 0) firstPlayerHeld = held
+    }
+
+    private var firstPlayerHeld = false
+    private var firstPlayerButtons = 0
+
+    /**
+     * The touch buttons (a bit per RetroPad button) that must come to [onButton] instead of going
+     * straight to the game: the ones with turbo on, and all of them while turbo is held.
+     */
+    val touchButtons: Int
+        get() = if (firstPlayerHeld) ALL_BUTTONS else firstPlayerButtons
 
     /** Handles a button of [port]. Returns true if the event is taken care of here and must not reach the core. */
     fun onButton(
@@ -101,7 +114,10 @@ class GameViewModelTurbo(
     }
 
     /** Stops every repeating button and forgets held turbo buttons (the game is being paused). */
-    fun releaseAll() = release(turbo.releaseAll())
+    fun releaseAll() {
+        release(turbo.releaseAll())
+        firstPlayerHeld = false
+    }
 
     override fun close() {
         repeaters.values.forEach { it.cancel() }
@@ -117,7 +133,8 @@ class GameViewModelTurbo(
     }
 
     private fun updateKeys() {
-        firstPlayerKeys.value = turbo.buttons(0).mapNotNull { RetroPadKeys.keyCode(it) }.toSet()
+        firstPlayerButtons = turbo.buttons(0).fold(0) { all, button -> all or (1 shl button) }
+        firstPlayerMask.value = firstPlayerButtons
     }
 
     private fun saveIfChanged() {
@@ -147,5 +164,6 @@ class GameViewModelTurbo(
 
     companion object {
         private const val PREFS_NAME = "game_turbo"
+        private const val ALL_BUTTONS = 0xFFFF
     }
 }

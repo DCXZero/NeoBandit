@@ -448,6 +448,7 @@
     <string name="storage_full_covers">Vissa omslag kunde inte laddas ned: det finns inte tillräckligt med ledigt utrymme. Frigör utrymme och försök igen.</string>
     <string name="storage_full_cheats">Det gick inte att ladda ned fusken: det finns inte tillräckligt med ledigt utrymme. Frigör utrymme och försök igen.</string>
     <string name="touch_edit_size">Storlek</string>
+    <string name="touch_edit_opacity">Opacitet</string>
     <string name="touch_edit_margin_x">Avstånd från sidorna</string>
     <string name="touch_edit_margin_y">Avstånd från nederkanten</string>
     <string name="touch_edit_rotation">Rotation</string>

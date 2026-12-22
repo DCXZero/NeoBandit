@@ -31,6 +31,8 @@ class TouchControllerSettingsManager(
         val rotation: Float = DEFAULT_ROTATION,
         val marginX: Float = DEFAULT_MARGIN_X,
         val marginY: Float = DEFAULT_MARGIN_Y,
+        /** Lemuroid-S: 1 is the skin's own look; lower is more see-through. */
+        val opacity: Float = DEFAULT_OPACITY,
     )
 
     private fun computeInsetsPaddings(
@@ -95,7 +97,7 @@ class TouchControllerSettingsManager(
                 putString(
                     getPreferenceString(touchControllerID, orientation),
                     NativeTouch.encode(
-                        NativeTouch.Placement(settings.scale, settings.rotation, settings.marginX, settings.marginY),
+                        with(settings) { NativeTouch.Placement(scale, rotation, marginX, marginY, opacity) },
                     ),
                 )
             }
@@ -125,18 +127,16 @@ class TouchControllerSettingsManager(
     }
 
     companion object {
-        private fun NativeTouch.Placement.toSettings() = Settings(scale, rotation, marginX, marginY)
+        private fun NativeTouch.Placement.toSettings() = Settings(scale, rotation, marginX, marginY, opacity)
 
         const val DEFAULT_SCALE = 0.5f
         const val DEFAULT_ROTATION = 0.0f
         const val DEFAULT_MARGIN_X = 0.0f
         const val DEFAULT_MARGIN_Y = 0.0f
+        const val DEFAULT_OPACITY = 1.0f
 
-        const val MAX_ROTATION = 45f
-        const val MIN_SCALE = 0.75f
-        const val MAX_SCALE = 1.5f
-
-        const val MAX_MARGINS = 96f
+        /** The controls can fade, but never disappear (as in touchsettings.h). */
+        const val MIN_OPACITY = 0.1f
     }
 
     private fun getPreferenceString(

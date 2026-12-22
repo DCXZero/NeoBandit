@@ -448,6 +448,7 @@
     <string name="storage_full_covers">Не удалось загрузить некоторые обложки: недостаточно свободного места. Освободите место и повторите попытку.</string>
     <string name="storage_full_cheats">Не удалось загрузить читы: недостаточно свободного места. Освободите место и повторите попытку.</string>
     <string name="touch_edit_size">Размер</string>
+    <string name="touch_edit_opacity">Непрозрачность</string>
     <string name="touch_edit_margin_x">Отступ от краёв</string>
     <string name="touch_edit_margin_y">Отступ снизу</string>
     <string name="touch_edit_rotation">Поворот</string>
