@@ -234,6 +234,7 @@
     <string name="settings_title_low_latency_audio">Prefereix àudio de baixa latència</string>
     <string name="settings_description_low_latency_audio">Redueix la latència de l\'àudio en dispositius compatibles; pot augmentar els errors d\'àudio</string>
     <string name="settings_description_enable_rumble">Activa la vibració en jocs i comandaments compatibles</string>
+    <string name="settings_title_rumble_strength">Intensitat de la vibració</string>
     <string name="reset_settings_warning_message_description">Això restablirà Lemuroid-S a la configuració per defecte. Les partides i els estats desats es conserven. S\'esborren els preferits, l\'historial de joc i els noms i les portades personalitzats.</string>
     <string name="settings_description_save_sync">Fes una còpia de seguretat de les partides i sincronitza-les al núvol</string>
     <string name="settings_save_sync_refresh_description">Sincronitza ara manualment\n%1$s</string>
