@@ -27,13 +27,28 @@ jobs:
           distribution: 'temurin'
           cache: gradle
 
+      # As fast as a release, but installed next to it as "NeoBandit Debug".
       - name: Build APK
+        env:
+          NEOBANDIT_GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_TV_CLIENT_ID }}
+          NEOBANDIT_GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_TV_CLIENT_SECRET }}
         run: |
+          if [ -z "$NEOBANDIT_GOOGLE_CLIENT_ID" ] || [ -z "$NEOBANDIT_GOOGLE_CLIENT_SECRET" ]; then
+            echo "::warning::No GOOGLE_TV_CLIENT_ID or GOOGLE_TV_CLIENT_SECRET: built without Google Drive sync"
+          fi
           chmod +x gradlew
-          ./gradlew assembleFreeDynamicDebug
+          ./gradlew -Dorg.gradle.jvmargs="-Xmx6g -Dfile.encoding=UTF-8" :lemuroid-app:assembleFreeDynamicDebug -PdebugOptimized
+          scripts/split-apk-by-abi.sh modules/lemuroid-app/build/outputs/apk/freeDynamic/debug/*.apk \
+            neobandit-test modules/lemuroid-app/debug.keystore android androiddebugkey android
 
-      - name: Upload APK
+      - name: Upload the phone APK
         uses: actions/upload-artifact@v7
         with:
-          name: neobandit-test-apk
-          path: modules/lemuroid-app/build/outputs/apk/freeDynamic/debug/*.apk
+          path: neobandit-test-arm64-v8a.apk
+          archive: false
+
+      - name: Upload the 32-bit APK (most TVs)
+        uses: actions/upload-artifact@v7
+        with:
+          path: neobandit-test-armeabi-v7a.apk
+          archive: false

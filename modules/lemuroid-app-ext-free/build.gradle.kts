@@ -6,7 +6,7 @@ plugins {
 // the release build. Without it the app has no Drive sync.
 fun googleClient(name: String): String {
     val value = System.getenv(name) ?: findProperty(name) as String? ?: ""
-    return "\"$value\""
+    return "\"${value.trim()}\""
 }
 
 android {
