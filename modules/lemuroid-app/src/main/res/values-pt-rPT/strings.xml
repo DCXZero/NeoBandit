@@ -310,7 +310,6 @@
     <string name="game_busy">Aguarde…</string>
     <string name="game_saving_previous">A guardar o seu último jogo…</string>
     <string name="setup_microphone_message">Para a Nintendo DS e qualquer jogo que o use.</string>
-    <string name="autosave_import_warning">Os jogos continuarão a partir da última gravação automática, que também contém o progresso guardado no jogo. Se copiar gravações de outros emuladores para o NeoBandit por si mesmo, poderá ter de desativar isto para que os jogos as usem. Importar jogos guardados trata disto sozinho.</string>
     <string name="view_layout_large_tiles">Mosaico grande</string>
     <string name="view_layout_small_tiles">Mosaico pequeno</string>
     <string name="view_layout_list">Lista</string>

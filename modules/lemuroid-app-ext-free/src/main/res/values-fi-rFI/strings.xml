@@ -4,4 +4,7 @@
     <string name="installing_core_notification_title">Päivitetään Yimiä</string>
     <string name="installing_core_notification_message">Tämä voi kestää jopa muutaman minuutin</string>
     <string name="game_loader_error_load_core">Libretro ydin ei ladattu. Varmista, että laitteesi on yhteydessä internetiin ja yritä palauttaa kirjastosi. Jos ongelma jatkuu, tätä ydintä ei ehkä tueta laitteessasi.</string>
+    <!-- NeoBandit: signing in to Google Drive with a code; %1$s: the page's address. -->
+    <string name="gdrive_code_message">Avaa %1$s tällä tai toisella laitteella ja anna tämä koodi:</string>
+    <string name="gdrive_code_open">Kopioi koodi ja avaa sivu</string>
 </resources>

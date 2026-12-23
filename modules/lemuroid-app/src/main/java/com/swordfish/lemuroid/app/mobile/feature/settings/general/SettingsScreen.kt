@@ -12,9 +12,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -259,16 +257,11 @@ private fun SavesSettings(
     LemuroidCardSettingsGroup(
         title = { Text(text = stringResource(id = R.string.settings_category_saves)) },
     ) {
-        var showAutosaveWarning by remember { mutableStateOf(false) }
         LemuroidSettingsSwitch(
             state = booleanPreferenceState(R.string.pref_key_autosave, true),
             title = { Text(text = stringResource(id = R.string.settings_title_enable_autosave)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_enable_autosave)) },
-            onCheckedChange = { if (it) showAutosaveWarning = true },
         )
-        if (showAutosaveWarning) {
-            AutosaveWarningDialog(onDismiss = { showAutosaveWarning = false })
-        }
         LemuroidSettingsList(
             state =
                 indexPreferenceState(
@@ -578,19 +571,6 @@ private fun LibrarySettings(
             },
         )
     }
-}
-
-/** NeoBandit: shown when "Autosave on exit" is turned on. */
-@Composable
-internal fun AutosaveWarningDialog(onDismiss: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(text = stringResource(id = R.string.settings_title_enable_autosave)) },
-        text = { Text(text = stringResource(id = R.string.autosave_import_warning)) },
-        confirmButton = {
-            TextButton(onClick = onDismiss) { Text(text = stringResource(id = R.string.ok)) }
-        },
-    )
 }
 
 /** NeoBandit: opens the "Download resources" page. */

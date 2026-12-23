@@ -4,4 +4,7 @@
     <string name="installing_core_notification_title">Aktualisiere Kerne</string>
     <string name="installing_core_notification_message">Dies kann einige Minuten dauern</string>
     <string name="game_loader_error_load_core">Der Libretro Kern wurde nicht geladen. Stelle sicher, dass dein Gerät mit dem Internet verbunden ist und versuche dein Verzeichnis erneut zu scannen. Wenn das Problem weiterhin besteht, wird dieser Kern möglicherweise nicht auf deinem Gerät unterstützt.</string>
+    <!-- NeoBandit: signing in to Google Drive with a code; %1$s: the page's address. -->
+    <string name="gdrive_code_message">Öffne %1$s auf diesem oder einem anderen Gerät und gib diesen Code ein:</string>
+    <string name="gdrive_code_open">Code kopieren und Seite öffnen</string>
 </resources>

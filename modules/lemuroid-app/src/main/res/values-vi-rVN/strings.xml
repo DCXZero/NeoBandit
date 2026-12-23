@@ -308,7 +308,6 @@
     <string name="game_busy">Vui lòng đợi…</string>
     <string name="game_saving_previous">Đang lưu trò chơi gần nhất…</string>
     <string name="setup_microphone_message">Cho Nintendo DS và mọi trò chơi dùng micrô.</string>
-    <string name="autosave_import_warning">Trò chơi sẽ tiếp tục từ lần tự động lưu gần nhất, vốn cũng chứa bản lưu trong trò chơi. Nếu bạn tự sao chép bản lưu từ trình giả lập khác vào NeoBandit, có thể bạn cần tắt tùy chọn này để trò chơi dùng các bản lưu đó. Nhập bản lưu sẽ tự xử lý việc này.</string>
     <string name="view_layout_large_tiles">Ô lớn</string>
     <string name="view_layout_small_tiles">Ô nhỏ</string>
     <string name="view_layout_list">Danh sách</string>

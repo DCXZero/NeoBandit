@@ -309,7 +309,6 @@
     <string name="game_busy">Зачекайте…</string>
     <string name="game_saving_previous">Збереження останньої гри…</string>
     <string name="setup_microphone_message">Для Nintendo DS і будь-яких ігор, які його використовують.</string>
-    <string name="autosave_import_warning">Ігри продовжуватимуться з останнього автозбереження, яке містить і внутрішньоігрове збереження. Якщо ви самі копіюєте збереження з інших емуляторів у NeoBandit, можливо, це доведеться вимкнути, щоб ігри використовували ці збереження. «Імпорт збережень» робить це сам.</string>
     <string name="view_layout_large_tiles">Великі плитки</string>
     <string name="view_layout_small_tiles">Малі плитки</string>
     <string name="view_layout_list">Список</string>

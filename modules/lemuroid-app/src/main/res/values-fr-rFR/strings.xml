@@ -310,7 +310,6 @@
     <string name="game_busy">Veuillez patienter…</string>
     <string name="game_saving_previous">Sauvegarde de votre dernière partie…</string>
     <string name="setup_microphone_message">Pour la Nintendo DS et tous les jeux qui l\'utilisent.</string>
-    <string name="autosave_import_warning">Les jeux reprendront depuis leur dernière sauvegarde automatique, qui contient aussi la sauvegarde du jeu. Si vous copiez vous-même des sauvegardes d\'autres émulateurs dans NeoBandit, vous devrez peut-être désactiver cette option pour que les jeux les utilisent. Importer des sauvegardes s\'en occupe tout seul.</string>
     <string name="view_layout_large_tiles">Grandes vignettes</string>
     <string name="view_layout_small_tiles">Petites vignettes</string>
     <string name="view_layout_list">Liste</string>

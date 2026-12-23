@@ -4,4 +4,7 @@
     <string name="installing_core_notification_title">코어 업데이트 중</string>
     <string name="installing_core_notification_message">몇 분 정도 걸립니다</string>
     <string name="game_loader_error_load_core">Libretro 코어가 로드되지 않았습니다. 장치가 인터넷에 연결되어있는지 확인하고 라이브러리를 다시 한 번 검색해주세요. 문제가 지속될 경우 이 장치가 해당 코어를 지원하지 않는 것일 수도 있습니다.</string>
+    <!-- NeoBandit: signing in to Google Drive with a code; %1$s: the page's address. -->
+    <string name="gdrive_code_message">이 기기 또는 다른 기기에서 %1$s 을(를) 열고 이 코드를 입력하세요:</string>
+    <string name="gdrive_code_open">코드 복사 후 페이지 열기</string>
 </resources>

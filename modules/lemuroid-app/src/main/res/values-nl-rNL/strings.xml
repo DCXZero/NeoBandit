@@ -310,7 +310,6 @@
     <string name="game_busy">Even geduld…</string>
     <string name="game_saving_previous">Je laatste game wordt opgeslagen…</string>
     <string name="setup_microphone_message">Voor Nintendo DS en alle games die hem gebruiken.</string>
-    <string name="autosave_import_warning">Games gaan verder vanaf hun laatste automatische opslag, waarin ook de opslag in de game zit. Als je zelf saves van andere emulators naar NeoBandit kopieert, moet je dit misschien uitzetten zodat games die saves gebruiken. Opslagbestanden importeren regelt dit zelf.</string>
     <string name="view_layout_large_tiles">Grote tegels</string>
     <string name="view_layout_small_tiles">Kleine tegels</string>
     <string name="view_layout_list">Lijst</string>

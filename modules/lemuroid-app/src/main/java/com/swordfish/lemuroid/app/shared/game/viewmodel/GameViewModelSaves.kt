@@ -9,6 +9,7 @@ import com.swordfish.lemuroid.common.graphics.takeScreenshot
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.SystemCoreConfig
 import com.swordfish.lemuroid.lib.library.db.entity.Game
+import com.swordfish.lemuroid.lib.nativelib.NativeSaves
 import com.swordfish.lemuroid.lib.saves.AutoSaveStartGuard
 import com.swordfish.lemuroid.lib.saves.IncompatibleStateException
 import com.swordfish.lemuroid.lib.saves.SaveState
@@ -192,9 +193,12 @@ class GameViewModelSaves(
         )
         // NeoBandit: a full storage skips the write (the old save is kept) and the player is told.
         var noStorage = false
+        // Left out when the save isn't written: the older one in its place mustn't count as another.
+        var saveCrc: String? = null
         try {
             savesManager.setSaveRAM(game, snapshot.sram, keepBackup = !sramBackupKept)
             sramBackupKept = true
+            if (snapshot.sram.isNotEmpty()) saveCrc = NativeSaves.saveCrc(snapshot.sram)
         } catch (e: NoStorageException) {
             Timber.w(e)
             noStorage = true
@@ -204,7 +208,7 @@ class GameViewModelSaves(
                 statesManager.setAutoSave(
                     game,
                     systemCoreConfig.coreID,
-                    it,
+                    SaveState(it.state, it.metadata.copy(saveCrc = saveCrc)),
                     keepBackup = !autoSaveBackupKept,
                     evenLarge = autoSaveCrashed,
                 )

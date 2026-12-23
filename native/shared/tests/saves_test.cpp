@@ -87,6 +87,22 @@ TEST_CASE("State metadata JSON as kotlinx.serialization writes it") {
     CHECK(saves::decodeMetadata(R"({"diskIndex":1.5})").diskIndex == 0);
 }
 
+TEST_CASE("The game's own save or the autosave") {
+    const std::vector<uint8_t> played {1, 2, 3}, copied {1, 2, 4};
+    const auto crc = saves::saveCrc(played.data(), played.size());
+    CHECK(crc.size() == 8);
+    const auto text = saves::encodeMetadata({.version = 1, .saveCrc = crc});
+    CHECK(saves::decodeMetadata(text).saveCrc == crc);
+    CHECK(saves::decodeMetadata(text).version == 1);
+    // Another save counts even with an old date; the same one doesn't, even with a new date.
+    CHECK(saves::saveReplacesAutoSave(crc, copied.data(), copied.size(), 1'000, 900'000));
+    CHECK(!saves::saveReplacesAutoSave(crc, played.data(), played.size(), 900'000, 1'000));
+    CHECK(!saves::saveReplacesAutoSave(crc, nullptr, 0, 900'000, 1'000));
+    // Not known: by date.
+    CHECK(!saves::saveReplacesAutoSave({}, copied.data(), copied.size(), 30'000, 1'000));
+    CHECK(saves::saveReplacesAutoSave({}, copied.data(), copied.size(), 40'000, 1'000));
+}
+
 TEST_CASE("JSON reader") {
     auto value = json::parse(R"( {"a":[1,-2.5e3,true,null],"b":"x\u00e9\ud83d\ude00\n"} )");
     REQUIRE(value);

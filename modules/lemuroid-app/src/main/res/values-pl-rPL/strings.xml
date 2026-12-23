@@ -310,7 +310,6 @@
     <string name="game_busy">Proszę czekać…</string>
     <string name="game_saving_previous">Zapisywanie ostatniej gry…</string>
     <string name="setup_microphone_message">Dla Nintendo DS i wszystkich gier, które go używają.</string>
-    <string name="autosave_import_warning">Gry będą kontynuowane od ostatniego autozapisu, który zawiera też zapis z gry. Jeśli samodzielnie kopiujesz zapisy z innych emulatorów do NeoBandit, może być konieczne wyłączenie tej opcji, aby gry używały tych zapisów. Importuj zapisy załatwia to samo.</string>
     <string name="view_layout_large_tiles">Duże kafelki</string>
     <string name="view_layout_small_tiles">Małe kafelki</string>
     <string name="view_layout_list">Lista</string>

@@ -289,7 +289,6 @@
     <string name="game_busy">Wag asseblief…</string>
     <string name="game_saving_previous">Stoor jou laaste speletjie…</string>
     <string name="setup_microphone_message">Vir Nintendo DS en enige speletjies wat dit gebruik.</string>
-    <string name="autosave_import_warning">Speletjies gaan voort vanaf hul laaste outostoor, wat ook hul stoor in die speletjie bevat. As jy self stoorlêers van ander emulators na NeoBandit kopieer, moet jy dit dalk afskakel sodat speletjies daardie stoorlêers gebruik. Voer stoorlêers in hanteer dit self.</string>
     <string name="view_layout_large_tiles">Groot teëls</string>
     <string name="view_layout_small_tiles">Klein teëls</string>
     <string name="view_layout_list">Lys</string>

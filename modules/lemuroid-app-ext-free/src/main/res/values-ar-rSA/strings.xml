@@ -4,4 +4,7 @@
     <string name="installing_core_notification_title">تحديث النواة</string>
     <string name="installing_core_notification_message">يمكن أن يستغرق ذلك بضع دقائق</string>
     <string name="game_loader_error_load_core">لم يتم تحميل نواة ليبرترو. تأكد من أن جهازك متصل بالإنترنت ومحاولة إعادة فحص مكتبتك. إذا استمرت المشكلة، قد لا تكون هذه النواة مدعومة على جهازك.</string>
+    <!-- NeoBandit: signing in to Google Drive with a code; %1$s: the page's address. -->
+    <string name="gdrive_code_message">افتح %1$s على هذا الجهاز أو أي جهاز آخر وأدخل هذا الرمز:</string>
+    <string name="gdrive_code_open">نسخ الرمز وفتح الصفحة</string>
 </resources>

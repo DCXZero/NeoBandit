@@ -4,4 +4,7 @@
     <string name="installing_core_notification_title">Aktualizowanie rdzeni</string>
     <string name="installing_core_notification_message">Może to zająć do kilku minut</string>
     <string name="game_loader_error_load_core">Rdzeń Libretro nie został załadowany. Upewnij się, że urządzenie jest połączone z Internetem i spróbuj ponownie przeskanować bibliotekę. Jeśli problem będzie się powtarzał, ten rdzeń może nie być obsługiwany na Twoim urządzeniu.</string>
+    <!-- NeoBandit: signing in to Google Drive with a code; %1$s: the page's address. -->
+    <string name="gdrive_code_message">Na tym lub innym urządzeniu otwórz %1$s i wpisz ten kod:</string>
+    <string name="gdrive_code_open">Skopiuj kod i otwórz stronę</string>
 </resources>

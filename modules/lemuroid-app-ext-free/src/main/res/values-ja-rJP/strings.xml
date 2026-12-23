@@ -4,4 +4,7 @@
     <string name="installing_core_notification_title">コアの更新</string>
     <string name="installing_core_notification_message">これは数分かかることがあります</string>
     <string name="game_loader_error_load_core">Libretroコアがロードされませんでした。デバイスがインターネットに接続されていることを確認し、ライブラリを再スキャンしてみてください。問題が解決しない場合、このコアがお使いのデバイスでサポートされていない可能性があります。</string>
+    <!-- NeoBandit: signing in to Google Drive with a code; %1$s: the page's address. -->
+    <string name="gdrive_code_message">この端末または他の端末で %1$s を開き、次のコードを入力してください:</string>
+    <string name="gdrive_code_open">コードをコピーしてページを開く</string>
 </resources>

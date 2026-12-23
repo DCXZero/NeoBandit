@@ -4,4 +4,7 @@
     <string name="installing_core_notification_title">Çekirdekler güncelleniyor</string>
     <string name="installing_core_notification_message">Bu işlem bir kaç dakika sürebilir</string>
     <string name="game_loader_error_load_core">Libretro çekirdeği yüklenemedi. Cihazınızın ağa bağlı olduğundan emin olun ve kütüphanenizi yeniden taramayı deneyin. Sorun devam ediyorsa çekirdek cihazınız tarafından desteklenmiyor olabilir.</string>
+    <!-- NeoBandit: signing in to Google Drive with a code; %1$s: the page's address. -->
+    <string name="gdrive_code_message">Bu cihazda veya başka bir cihazda %1$s adresini açın ve bu kodu girin:</string>
+    <string name="gdrive_code_open">Kodu kopyala ve sayfayı aç</string>
 </resources>

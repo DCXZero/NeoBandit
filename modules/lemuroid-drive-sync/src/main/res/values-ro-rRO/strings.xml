@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gdrive_sign_in_failed">Autentificare la Google a eșuat: %s (%s)</string>
+    <string name="gdrive_sign_in_success">Autentificat în Google ca %s</string>
+    <string name="gdrive_sign_out_success">Deconectat de pe Google</string>
+    <string name="gdrive_connected_summary">Conectat la %s</string>
+    <string name="gdrive_connected_none_summary">Neconfigurat</string>
+    <string name="gdrive_last_sync_completed">Ultima sincronizare: %s</string>
+</resources>

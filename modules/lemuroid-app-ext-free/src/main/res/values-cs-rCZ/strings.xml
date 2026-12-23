@@ -4,4 +4,7 @@
     <string name="installing_core_notification_title">Aktualizuji jádra</string>
     <string name="installing_core_notification_message">Tohle může zabrat až několik minut</string>
     <string name="game_loader_error_load_core">Jádro Libretro nebylo načteno. Ujistěte se, že je vaše zařízení připojeno k internetu a zkuste znovu naskenovat knihovnu. Pokud problém přetrvává, nemusí být toto jádro podporováno vaším zařízením.</string>
+    <!-- NeoBandit: signing in to Google Drive with a code; %1$s: the page's address. -->
+    <string name="gdrive_code_message">Na tomto nebo jiném zařízení otevřete %1$s a zadejte tento kód:</string>
+    <string name="gdrive_code_open">Zkopírovat kód a otevřít stránku</string>
 </resources>

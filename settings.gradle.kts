@@ -16,6 +16,7 @@ listOf(
     "libretrodroid",
     "lemuroid-app",
     "lemuroid-metadata-libretro-db",
+    "lemuroid-drive-sync",
     "lemuroid-app-ext-free",
     "lemuroid-app-ext-play",
     "baselineprofile",

@@ -4,4 +4,7 @@
     <string name="installing_core_notification_title">Cores bijwerken</string>
     <string name="installing_core_notification_message">Dit kan een paar minuten duren</string>
     <string name="game_loader_error_load_core">De Libretro core is niet geladen. Zorg dat je apparaat verbonden is met het internet en probeer je bibliotheek opnieuw te scannen. Als dit probleem zich voor blijft doen, kan het zijn dat deze core niet ondersteund wordt op je apparaat.</string>
+    <!-- NeoBandit: signing in to Google Drive with a code; %1$s: the page's address. -->
+    <string name="gdrive_code_message">Open %1$s op dit of een ander apparaat en voer deze code in:</string>
+    <string name="gdrive_code_open">Code kopiëren en pagina openen</string>
 </resources>

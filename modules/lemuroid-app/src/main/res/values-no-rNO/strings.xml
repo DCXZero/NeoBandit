@@ -310,7 +310,6 @@
     <string name="game_busy">Vent litt…</string>
     <string name="game_saving_previous">Lagrer det siste spillet ditt…</string>
     <string name="setup_microphone_message">For Nintendo DS og alle spill som bruker den.</string>
-    <string name="autosave_import_warning">Spill fortsetter fra siste autolagring, som også inneholder spillets egen lagring. Hvis du selv kopierer lagringer fra andre emulatorer til NeoBandit, må du kanskje slå dette av slik at spillene bruker dem. Importer lagringer tar seg av dette selv.</string>
     <string name="view_layout_large_tiles">Store fliser</string>
     <string name="view_layout_small_tiles">Små fliser</string>
     <string name="view_layout_list">Liste</string>

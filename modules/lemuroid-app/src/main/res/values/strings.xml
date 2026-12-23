@@ -378,7 +378,6 @@
     <string name="game_busy">Please wait…</string>
     <string name="game_saving_previous">Saving your last game…</string>
     <string name="setup_microphone_message">For Nintendo DS and any games that use it.</string>
-    <string name="autosave_import_warning">Games will continue from their last autosave, which also holds their in-game save. If you copy saves from other emulators into NeoBandit yourself, you may need to turn this off so games use those saves instead. Import Saves takes care of this by itself.</string>
     <string name="view_layout_large_tiles">Large tiles</string>
     <string name="view_layout_small_tiles">Small tiles</string>
     <string name="view_layout_list">List</string>

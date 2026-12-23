@@ -169,7 +169,8 @@ class GameLoader(
         var autoSaveCrashed = false
         val quickSaveData =
             runCatching {
-                val shouldLoad = !savesCoherencyEngine.shouldDiscardAutoSaveState(game, systemCoreConfig.coreID)
+                val shouldLoad =
+                    !savesCoherencyEngine.shouldDiscardAutoSaveState(game, systemCoreConfig.coreID, saveRAMData)
                 if (systemCoreConfig.statesSupported && loadSave && shouldLoad) {
                     // NeoBandit: after starts that crashed while loading the autosave, its backups
                     // are used (the autosave itself is kept: it becomes a backup when replaced).

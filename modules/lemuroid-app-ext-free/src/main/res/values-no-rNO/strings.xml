@@ -4,4 +4,7 @@
     <string name="installing_core_notification_title">Oppdaterer kjerner</string>
     <string name="installing_core_notification_message">Dette kan ta noen minutter</string>
     <string name="game_loader_error_load_core">Libretro-kjernen ble ikke lastet inn. Sørg for at enheten din er koblet til internett og prøv å skanne biblioteket på nytt. Hvis problemet vedvarer, støttes kanskje ikke denne kjernen på enheten din.</string>
+    <!-- NeoBandit: signing in to Google Drive with a code; %1$s: the page's address. -->
+    <string name="gdrive_code_message">Åpne %1$s på denne eller en annen enhet, og skriv inn denne koden:</string>
+    <string name="gdrive_code_open">Kopier koden og åpne siden</string>
 </resources>

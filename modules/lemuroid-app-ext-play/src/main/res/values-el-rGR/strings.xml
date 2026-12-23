@@ -18,13 +18,7 @@
   ~  along with this program.  If not, see <http://www.gnu.org/licenses/>.
   -->
 <resources>
-    <string name="gdrive_sign_in_failed">Αποτυχία σύνδεσης στην Google: %s (%s)</string>
-    <string name="gdrive_sign_in_success">Συνδέθηκε στην Google ως %s</string>
-    <string name="gdrive_sign_out_success">Αποσυνδεμένο από Google</string>
     <string name="gdrive_missing_play_services">Το Google Drive απαιτεί τα Google Play Services τα οποία δεν υποστηρίζονται στη συσκευή σας</string>
-    <string name="gdrive_connected_summary">Συνδεδεμένο με %s</string>
-    <string name="gdrive_connected_none_summary">Δεν έχει ρυθμιστεί</string>
-    <string name="gdrive_last_sync_completed">Τελευταίος συγχρονισμός: %s</string>
     <string name="game_loading_download_core">Λήψη πυρήνα…</string>
     <string name="installing_core_notification_title">Ενημέρωση Πυρήνων από το παιχνίδι</string>
     <string name="installing_core_notification_message">Δείτε στο Google Play Store την τρέχουσα κατάσταση</string>

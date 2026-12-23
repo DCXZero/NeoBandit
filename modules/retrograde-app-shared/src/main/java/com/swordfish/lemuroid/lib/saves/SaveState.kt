@@ -12,5 +12,7 @@ class SaveState(
         val version: Int = 0,
         // NeoBandit: core that made the state (states are kept per system; another core's aren't loaded).
         val coreName: String? = null,
+        // NeoBandit: autosaves: which in-game save the game had then (NativeSaves.saveCrc).
+        val saveCrc: String? = null,
     )
 }

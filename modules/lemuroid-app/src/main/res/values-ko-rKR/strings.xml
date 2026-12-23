@@ -310,7 +310,6 @@
     <string name="game_busy">잠시 기다려 주세요…</string>
     <string name="game_saving_previous">마지막 게임을 저장하는 중…</string>
     <string name="setup_microphone_message">닌텐도 DS 및 마이크를 사용하는 모든 게임용.</string>
-    <string name="autosave_import_warning">게임은 마지막 자동 저장부터 이어서 진행되며, 자동 저장에는 게임 내 저장도 포함됩니다. 다른 에뮬레이터의 저장 파일을 직접 NeoBandit으로 복사하는 경우, 게임이 그 저장 파일을 사용하도록 이 기능을 꺼야 할 수 있습니다. 세이브 가져오기는 이를 자동으로 처리합니다.</string>
     <string name="view_layout_large_tiles">큰 타일</string>
     <string name="view_layout_small_tiles">작은 타일</string>
     <string name="view_layout_list">목록</string>

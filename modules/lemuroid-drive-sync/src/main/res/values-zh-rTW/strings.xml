@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gdrive_sign_in_failed">Google 登錄失敗： %s (%s)</string>
+    <string name="gdrive_sign_in_success">已登錄 Google 賬戶 %s</string>
+    <string name="gdrive_sign_out_success">已登出 Google 帳戶</string>
+    <string name="gdrive_connected_summary">已連結帳戶 %s</string>
+    <string name="gdrive_connected_none_summary">未設定</string>
+    <string name="gdrive_last_sync_completed">最後同步：%s</string>
+</resources>

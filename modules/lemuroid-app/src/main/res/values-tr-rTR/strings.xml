@@ -311,7 +311,6 @@ $SYSTEMS.
     <string name="game_busy">Lütfen bekleyin…</string>
     <string name="game_saving_previous">Son oyununuz kaydediliyor…</string>
     <string name="setup_microphone_message">Nintendo DS ve onu kullanan tüm oyunlar için.</string>
-    <string name="autosave_import_warning">Oyunlar, oyun içi kaydı da içeren son otomatik kayıttan devam eder. Diğer emülatörlerin kayıtlarını NeoBandit\'e kendiniz kopyalarsanız, oyunların bu kayıtları kullanması için bunu kapatmanız gerekebilir. Kayıtları içe aktar bunu kendisi halleder.</string>
     <string name="view_layout_large_tiles">Büyük kutucuklar</string>
     <string name="view_layout_small_tiles">Küçük kutucuklar</string>
     <string name="view_layout_list">Liste</string>
