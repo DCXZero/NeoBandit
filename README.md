@@ -32,52 +32,47 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 
 <sub>Game shown: <i>Thwaite</i>, free homebrew by Damian Yerrick (pinobatch).</sub>
 
-## NeoBandit Features
+## Features
 
-- 10 new systems
-- All emulator cores and Android libraries updated
-- Nintendo DS now uses melonDS DS, and 3DS uses Azahar instead of Citra
-- Arcade: FinalBurn Neo as the main core, with MAME 2003-Plus for games it can't run
-- Updated game databases and names; arcade BIOS files no longer show up as games
-- Main NeoBandit folder stores games, saves and covers
-- Import saves from RetroArch and other emulators
-- Autosave when you exit a game and every 5–30 minutes
-- Save backups: earlier versions of your saves are kept, in case one gets damaged
-- Google Drive save sync updated (Google Play version)
-- Fast-forward at x2, x4, x6 or x8 speed, with normal, lower or muted sound
-- Turbo button
-- Added buttons for fast-forward, turbo and quick save/load
-- Cheats (FBNeo games too, from FBNeo's own cheat files)
-- High scores saved in FBNeo arcade games
-- FPS / performance overlay
-- Game volume slider
-- 30 FPS mode to save battery and run games lighter
-- New video filter: Scale2x
-- More screen orientation options
-- Full Android TV / Google TV interface, made for the remote
-- Redesigned home screen and in-game menu
-- Light, dark, pure black and wallpaper color themes (Material 3)
-- New console icons
-- Downloading game covers fixed, can choose between box art, screenshot or title screen covers
-- Download resources menu: cores, covers and cheats for your games
-- Data saver: downloads over Wi-Fi only
-- Updated game loading code, app cache removed
+**Games and library**
 
-## Lemuroid Features
+- 30+ systems, with up-to-date cores
+- Import games library with full UI support
+- Game covers: box art, screenshot or title screen
+- Games, saves and covers folder for easy backup
 
-- Android TV support
-- Automatically save and restore game states.
-- ROMs scanning and indexing
-- Optimized touch controls
-- Quick save/load
-- Support for Zipped ROMs
-- Display simulation (LCD/CRT)
-- Gamepad support
+**Saves**
+
+- Autosave on game exit and periodically while playing
+- 8 save states per game, plus quick save/load
+- Save backups
+- RetroArch saves compatible
+- Import saves from other emulators
+- Google Drive save sync
+
+**Playing**
+
+- Fast-forward x2, x4, x6, x8
+- Turbo buttons
+- Cheats
+- 30 FPS mode to save battery
+- Video filters
+- FPS and performance overlay
+- High scores in FBNeo arcade games
+
+**Controls**
+
+- Touch controls
+- Gamepads with button remapping and rumble
 - Local multiplayer
-- Tilt input
-- Customizable touch controls (size and position)
-- Cloud save sync
-- HD mode
+- Tilt sensor
+
+**App**
+
+- Full Android TV support
+- Light, dark, pure black and wallpaper color themes
+- 30 languages
+- Data saver: downloads over Wi-Fi only
 
 ## Supported systems
 
