@@ -19,7 +19,7 @@ TEST_CASE("microphone: a game hears it only while it listens") {
         const std::vector<int16_t> sound(4'000'000, 12000);
         std::ofstream(file, std::ios::binary).write(reinterpret_cast<const char*>(sound.data()), std::streamsize(sound.size() * 2));
     }
-    SDL_SetHint(SDL_HINT_AUDIO_DRIVER, "disk");
+    SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER, "disk", SDL_HINT_OVERRIDE);
     SDL_SetHint(SDL_HINT_AUDIO_DISK_INPUT_FILE, file.string().c_str());
     REQUIRE(SDL_InitSubSystem(SDL_INIT_AUDIO));
     CHECK(app::microphones().size() == 1);
