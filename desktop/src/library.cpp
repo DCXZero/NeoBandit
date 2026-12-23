@@ -353,11 +353,36 @@ void Library::runScan(const QStringList& folders, bool everything) {
     }, Qt::QueuedConnection);
 }
 
+/** Puts a BIOS file where the cores look for it, unless it's there. */
+void Library::copyBios(const QString& path, const lemuroid::bios::Match& match) const {
+    const auto target = lemuroid::bios::planImport(biosFolder.toStdString(), match, QDateTime::currentMSecsSinceEpoch());
+    if (!target) return;
+    const auto to = QString::fromStdString(*target);
+    QDir().mkpath(QFileInfo(to).absolutePath());
+    QFile::remove(to + ".tmp");
+    if (!QFile::copy(path, to + ".tmp")) return;
+    QFile::remove(to);
+    QFile::rename(to + ".tmp", to);
+    logLine("BIOS copied: " + QFileInfo(path).fileName().toStdString());
+}
+
+/** Some cores look in a folder of their own, such as dc: the files put next to it are copied there. */
+void Library::sortBios() const {
+    QStringList files;
+    QDirIterator walk(biosFolder, QDir::Files | QDir::NoDotAndDotDot, QDirIterator::Subdirectories);
+    while (walk.hasNext()) files << walk.next();
+    for (const auto& path : files) {
+        const QFileInfo info(path);
+        if (const auto match = lemuroid::bios::find(info.fileName().toStdString(), info.size(), std::nullopt)) copyBios(path, *match);
+    }
+}
+
 /** Returns a folder that couldn't be read, or nothing. */
 QString Library::lookForGames(const QStringList& folders, bool everything) {
     QElapsedTimer time;
     time.start();
     QString problem;
+    sortBios();
     int found = 0, read = 0;
     {
         Database library(file, false);
@@ -438,17 +463,7 @@ QString Library::lookForGames(const QStringList& folders, bool everything) {
                     // BIOS files lying among the games go where the cores look for them.
                     const auto fileName = info.fileName().toStdString();
                     if (const auto match = game.data.empty() ? lemuroid::bios::find(fileName, size, described.crc) : std::nullopt) {
-                        const auto target = lemuroid::bios::planImport(biosFolder.toStdString(), *match, QDateTime::currentMSecsSinceEpoch());
-                        if (target) {
-                            const auto to = QString::fromStdString(*target);
-                            QDir().mkpath(QFileInfo(to).absolutePath());
-                            QFile::remove(to + ".tmp");
-                            if (QFile::copy(gamePath, to + ".tmp")) {
-                                QFile::remove(to);
-                                QFile::rename(to + ".tmp", to);
-                                logLine("BIOS copied: " + fileName);
-                            }
-                        }
+                        copyBios(gamePath, *match);
                         continue;
                     }
                     const auto identified = database.identify(described);

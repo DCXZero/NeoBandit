@@ -15,6 +15,7 @@
 #include <optional>
 #include <vector>
 
+#include "bios/bios.h"
 #include "catalog/catalog.h"
 
 namespace app {
@@ -86,6 +87,8 @@ private:
     void savePlayed(const Game& game);
     void sort();
     void runScan(const QStringList& folders, bool everything);
+    void copyBios(const QString& path, const lemuroid::bios::Match& match) const;
+    void sortBios() const;
     QString lookForGames(const QStringList& folders, bool everything);
 
     const QString file, playedFile, database, biosFolder;

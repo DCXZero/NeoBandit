@@ -31,6 +31,7 @@
 #include <QWheelEvent>
 
 #include <algorithm>
+#include <set>
 
 #include "bios/bios.h"
 #include "coreoptions/coreoptions.h"
@@ -842,7 +843,7 @@ void SettingsDialog::addShaderCache(const std::string& coreId, QCheckBox* on, Ca
 QWidget* SettingsDialog::biosPage() {
     auto* page = new QWidget;
     auto* layout = new QVBoxLayout(page);
-    layout->addWidget(noteLabel("Put them in " + native(data.bios()) + ", or anywhere in your games folders: they're copied when the library is scanned. "
+    layout->addWidget(noteLabel("Put them in " + native(data.bios()) + " or in any of your games folders, then rescan the library. "
                            "Only some systems need them."));
     auto* tree = new QTreeWidget;
     tree->setHeaderLabels({"File", "For", "Description", ""});
@@ -851,10 +852,18 @@ QWidget* SettingsDialog::biosPage() {
     tree->setSelectionMode(QAbstractItemView::NoSelection);
     const auto& all = lemuroid::bios::supportedBios();
     const auto detected = lemuroid::bios::detected(data.bios());
+    std::set<std::string> groupsFound;
+    for (size_t i = 0; i < all.size(); i++) if (detected[i]) groupsFound.insert(all[i].group);
+    const auto status = [&](size_t i) {
+        using lemuroid::bios::Need;
+        if (detected[i]) return "Found";
+        if (!all[i].group.empty() && groupsFound.contains(all[i].group)) return "Not needed";
+        return all[i].need == Need::Required ? "Required" : all[i].need == Need::Recommended ? "Recommended" : "Optional";
+    };
     for (size_t i = 0; i < all.size(); i++) {
         const auto* system = catalog::findSystemById(all[i].systemId);
         auto* item = new QTreeWidgetItem(tree, {QString::fromStdString(all[i].displayName()), system != nullptr ? systemName(*system) : QString(),
-                                                QString::fromStdString(all[i].description), detected[i] ? "Found" : "Missing"});
+                                                QString::fromStdString(all[i].description), status(i)});
         if (detected[i]) item->setForeground(3, QColor(70, 170, 90));
         else item->setForeground(3, palette().color(QPalette::PlaceholderText));
     }
