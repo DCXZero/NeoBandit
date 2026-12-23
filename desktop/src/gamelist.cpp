@@ -3,10 +3,13 @@
 #include "gamelist.h"
 
 #include <QCryptographicHash>
+#include <QHelpEvent>
 #include <QLocale>
+#include <QMouseEvent>
 #include <QPainter>
 #include <QPainterPath>
 #include <QScrollBar>
+#include <QToolTip>
 #include <QtEndian>
 
 #include <algorithm>
@@ -27,6 +30,7 @@ constexpr double SCORE_DOUBLING = 12.5;
 constexpr int PADDING = 8;
 /** Over and under each row's cover. */
 constexpr int ROW_PADDING = 4;
+constexpr int LIST_STAR = 24;
 
 QString playTime(qint64 seconds) {
     if (seconds < 60) return {};
@@ -73,6 +77,7 @@ QVariant GameModel::data(const QModelIndex& index, int role) const {
     switch (role) {
         case Qt::DisplayRole: return game.title;
         case PathRole: return game.path;
+        case FavoriteRole: return game.favorite;
         case Qt::ToolTipRole: {
             QStringList lines { game.title, systemName(*game.system) };
             if (!game.developer.isEmpty()) lines << game.developer;
@@ -153,6 +158,70 @@ void GameGrid::resizeEvent(QResizeEvent* event) {
 /** With room for the scroll bar even when there's none: it would come and go. */
 bool GameGrid::fit() { return delegate->fit(maximumViewportSize().width() - verticalScrollBar()->sizeHint().width(), spacing()); }
 
+QModelIndex GameGrid::starAt(const QPoint& point) const {
+    const auto index = indexAt(point);
+    // A little around it counts too.
+    return index.isValid() && delegate->starPlace(visualRect(index), GameDelegate::gameOf(index)).adjusted(-4, -4, 4, 4).contains(point) ? index : QModelIndex();
+}
+
+void GameGrid::mousePressEvent(QMouseEvent* event) {
+    pressedStar = event->button() == Qt::LeftButton ? starAt(event->position().toPoint()) : QModelIndex();
+    if (!pressedStar.isValid()) QListView::mousePressEvent(event);
+}
+
+/** Two quick clicks on a star don't open the game. */
+void GameGrid::mouseDoubleClickEvent(QMouseEvent* event) {
+    pressedStar = event->button() == Qt::LeftButton ? starAt(event->position().toPoint()) : QModelIndex();
+    if (!pressedStar.isValid()) QListView::mouseDoubleClickEvent(event);
+}
+
+void GameGrid::mouseReleaseEvent(QMouseEvent* event) {
+    if (!pressedStar.isValid()) return QListView::mouseReleaseEvent(event);
+    const QModelIndex pressed = std::exchange(pressedStar, {});
+    if (event->button() == Qt::LeftButton && starAt(event->position().toPoint()) == pressed) emit starClicked(pressed);
+}
+
+void GameGrid::mouseMoveEvent(QMouseEvent* event) {
+    if (starAt(event->position().toPoint()).isValid()) viewport()->setCursor(Qt::PointingHandCursor);
+    else viewport()->unsetCursor();
+    if (!pressedStar.isValid()) QListView::mouseMoveEvent(event);
+}
+
+bool GameGrid::viewportEvent(QEvent* event) {
+    if (event->type() == QEvent::ToolTip) {
+        const auto* help = static_cast<QHelpEvent*>(event);
+        if (const auto index = starAt(help->pos()); index.isValid()) {
+            QToolTip::showText(help->globalPos(), index.data(GameModel::FavoriteRole).toBool() ? "Remove from favorites" : "Add to favorites", viewport());
+            return true;
+        }
+    }
+    return QListView::viewportEvent(event);
+}
+
+const Game& GameDelegate::gameOf(const QModelIndex& index) {
+    const auto* filter = static_cast<const QSortFilterProxyModel*>(index.model());
+    return static_cast<const GameModel*>(filter->sourceModel())->game(filter->mapToSource(index).row());
+}
+
+QRect GameDelegate::coverArea(const QRect& item) const {
+    if (list) return {item.left() + 2 * PADDING, item.top() + (item.height() - coverSize) / 2, coverSize, coverSize};
+    return {item.left() + (item.width() - coverSize) / 2, item.top() + PADDING, coverSize, coverSize};
+}
+
+QRect GameDelegate::coverPlace(const QRect& area, const QPixmap& cover) const {
+    if (cover.isNull()) return area.adjusted(area.width() / 10, area.height() / 10, -area.width() / 10, list ? -area.height() / 10 : 0);
+    // In the grid, standing on the same line whatever their shape.
+    const auto size = cover.size().scaled(area.size(), Qt::KeepAspectRatio);
+    return {area.left() + (area.width() - size.width()) / 2, list ? area.top() + (area.height() - size.height()) / 2 : area.bottom() + 1 - size.height(), size.width(), size.height()};
+}
+
+QRect GameDelegate::starPlace(const QRect& item, const Game& game) const {
+    if (list) return {item.right() - 3 * PADDING - LIST_STAR, item.center().y() - LIST_STAR / 2, LIST_STAR, LIST_STAR};
+    const int side = std::clamp(coverSize / 6, 20, 34);
+    const auto cover = coverPlace(coverArea(item), covers.get(game));
+    return {cover.right() - side - 2, cover.top() + 3, side, side};
+}
+
 QSize GameDelegate::sizeHint(const QStyleOptionViewItem& option, const QModelIndex&) const {
     // As wide as the window: the view sees to it.
     if (list) return {200, std::max(coverSize, option.fontMetrics.height() * 3) + 2 * ROW_PADDING};
@@ -160,8 +229,7 @@ QSize GameDelegate::sizeHint(const QStyleOptionViewItem& option, const QModelInd
 }
 
 void GameDelegate::paint(QPainter* painter, const QStyleOptionViewItem& given, const QModelIndex& index) const {
-    const auto* filter = static_cast<const QSortFilterProxyModel*>(index.model());
-    const auto& game = static_cast<const GameModel*>(filter->sourceModel())->game(filter->mapToSource(index).row());
+    const auto& game = gameOf(index);
     painter->save();
     painter->setRenderHints(QPainter::Antialiasing | QPainter::SmoothPixmapTransform);
 
@@ -183,14 +251,15 @@ void GameDelegate::paint(QPainter* painter, const QStyleOptionViewItem& given, c
     }
 
     if (list) {
-        const QRect area(option.rect.left() + 2 * PADDING, option.rect.top() + (option.rect.height() - coverSize) / 2, coverSize, coverSize);
-        paintCover(*painter, option, area, game);
-        paintRow(*painter, option, option.rect.adjusted(coverSize + 4 * PADDING, 0, -3 * PADDING, 0), game);
+        paintCover(*painter, option, coverArea(option.rect), game);
+        paintRow(*painter, option, option.rect.adjusted(coverSize + 4 * PADDING, 0, -5 * PADDING - LIST_STAR, 0), game);
+        paintStar(*painter, starPlace(option.rect, game), game.favorite, hovered);
         painter->restore();
         return;
     }
-    const QRect area(option.rect.left() + (option.rect.width() - coverSize) / 2, option.rect.top() + PADDING, coverSize, coverSize);
+    const auto area = coverArea(option.rect);
     paintCover(*painter, option, area, game);
+    paintStar(*painter, starPlace(option.rect, game), game.favorite, hovered);
 
     // Up to two lines of name, then the system.
     const int line = option.fontMetrics.height();
@@ -221,41 +290,48 @@ void GameDelegate::paint(QPainter* painter, const QStyleOptionViewItem& given, c
 
 void GameDelegate::paintCover(QPainter& painter, const QStyleOptionViewItem& option, const QRect& area, const Game& game) const {
     const auto& palette = option.palette;
-    if (const auto cover = covers.get(game); !cover.isNull()) {
-        // In the grid, standing on the same line whatever their shape.
-        const auto size = cover.size().scaled(area.size(), Qt::KeepAspectRatio);
-        const QRect place(area.left() + (area.width() - size.width()) / 2, list ? area.top() + (area.height() - size.height()) / 2 : area.bottom() + 1 - size.height(), size.width(), size.height());
+    const auto cover = covers.get(game);
+    if (const auto place = coverPlace(area, cover); !cover.isNull()) {
         QPainterPath shape;
         shape.addRoundedRect(place, 5, 5);
         painter.setClipPath(shape);
         painter.drawPixmap(place, cover);
         painter.setClipping(false);
     } else {
-        const auto box = area.adjusted(area.width() / 10, area.height() / 10, -area.width() / 10, list ? -area.height() / 10 : 0);
         painter.setPen(Qt::NoPen);
         painter.setBrush(palette.color(QPalette::AlternateBase));
-        painter.drawRoundedRect(box, 6, 6);
+        painter.drawRoundedRect(place, 6, 6);
         const int side = coverSize * 2 / 5;
         const QPixmap icon(":/systems/" + systemGroup(*game.system) + ".png");
         painter.setOpacity(0.6);
-        painter.drawPixmap(QRect(box.center().x() - side / 2, box.center().y() - side / 2, side, side), icon);
+        painter.drawPixmap(QRect(place.center().x() - side / 2, place.center().y() - side / 2, side, side), icon);
         painter.setOpacity(1);
         if (covers.isDownloading(game)) {
             painter.setPen(palette.color(QPalette::PlaceholderText));
-            painter.drawText(box.adjusted(4, 0, -4, -6), Qt::AlignBottom | Qt::AlignHCenter,
-                              option.fontMetrics.elidedText("Downloading...", Qt::ElideRight, box.width() - 8));
+            painter.drawText(place.adjusted(4, 0, -4, -6), Qt::AlignBottom | Qt::AlignHCenter,
+                              option.fontMetrics.elidedText("Downloading...", Qt::ElideRight, place.width() - 8));
         }
     }
-    if (game.favorite) {
-        auto font = option.font;
-        font.setPixelSize(std::max(14, coverSize / 8));
-        painter.setFont(font);
-        painter.setPen(QPen(QColor(0, 0, 0, 160)));
-        painter.drawText(area.adjusted(0, 1, -4, 0), Qt::AlignTop | Qt::AlignRight, "\u2605");
-        painter.setPen(QColor(255, 200, 60));
-        painter.drawText(area.adjusted(0, 0, -5, 0), Qt::AlignTop | Qt::AlignRight, "\u2605");
-        painter.setFont(option.font);
+}
+
+/** Every game's; those that aren't favorites have it empty, and weaker until the pointer is on the game. */
+void GameDelegate::paintStar(QPainter& painter, const QRect& place, bool favorite, bool hovered) const {
+    const double ratio = painter.device()->devicePixelRatioF();
+    const int pixels = int(std::lround(place.width() * ratio));
+    if (pixels != starPixels) {
+        // Once for each size: not for every game on each paint.
+        const auto scaled = [pixels, ratio](const char* name) {
+            auto star = QPixmap(name).scaled(pixels, pixels, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            star.setDevicePixelRatio(ratio);
+            return star;
+        };
+        fullStar = scaled(":/icons/star.png");
+        emptyStar = scaled(":/icons/star-empty.png");
+        starPixels = pixels;
     }
+    painter.setOpacity(favorite || hovered ? 1 : 0.85);
+    painter.drawPixmap(place.topLeft(), favorite ? fullStar : emptyStar);
+    painter.setOpacity(1);
 }
 
 /** The name with its system and developer; and on the other side, when it was played. */

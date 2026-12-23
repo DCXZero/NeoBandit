@@ -74,6 +74,8 @@ public:
 
 signals:
     void changed();
+    /** Only this game, now a favorite or no longer one. */
+    void favoriteChanged(int row);
     void scanProgress(int found);
     /** [problem]: a folder that couldn't be read, or empty. */
     void scanFinished(const QString& problem);

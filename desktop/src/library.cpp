@@ -285,7 +285,7 @@ void Library::setFavorite(const QString& path, bool favorite) {
     if (auto* game = const_cast<Game*>(find(path))) {
         game->favorite = favorite;
         savePlayed(*game);
-        emit changed();
+        emit favoriteChanged(int(game - list.data()));
     }
 }
 

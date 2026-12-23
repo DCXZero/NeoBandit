@@ -10,8 +10,8 @@ Needs 64-bit Windows 10 or 11 and a graphics driver with OpenGL 3 or newer.
 Double-click a game to play it. Ctrl+O, or dropping a file on the window, opens a game that isn't in the library.
 Games continue where you left them: right-click a game and choose Restart from the beginning to start over. The two autosaves
 from before stay in Load state, as Earlier autosave 1 and 2 (big ones, such as PSP's, keep one or none).
-Right-click a game to add it to your favorites, or to give it a name or a cover of your own. Discover shows games you
-haven't played, others each day. F1 shows the keys; during a game, F1 or Escape opens the menu. The settings are in Tools > Settings.
+Click a game's star to add it to your favorites, or right-click the game to give it a name or a cover of your own.
+Discover shows games you haven't played, others each day. F1 shows the keys; during a game, F1 or Escape opens the menu. The settings are in Tools > Settings.
 Keys, gamepad buttons and the app's shortcuts can be changed in the settings, under Controls, and so can who plays with what. The picture there moves with your gamepad, to test it.
 Games start in full screen: F11 leaves it, and shows the menus. Tools > Settings > Games turns it off.
 Keyboard: WASD or the arrows to move, Z X C V for A B Y X (on PlayStation: Cross,

@@ -205,6 +205,17 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     qApp->installEventFilter(this);
 
     connect(&library, &Library::changed, this, &MainWindow::updateLibrary);
+    connect(&library, &Library::favoriteChanged, this, [this](int row) {
+        // Nothing else moves: the list stays where it is.
+        model->refresh(row);
+        const auto& games = library.games();
+        const auto favorites = std::count_if(games.begin(), games.end(), [](const Game& game) { return game.favorite; });
+        for (int i = 0; i < sidebar->count(); i++) {
+            auto* item = sidebar->item(i);
+            if (GameFilter::Kind(item->data(KIND_ROLE).toInt()) == GameFilter::Kind::Favorites) item->setData(SidebarDelegate::CountRole, QString::number(favorites));
+        }
+        updateEmptyText();
+    });
     connect(&library, &Library::scanProgress, this, [this](int found) { gamesFound = found; showActivity(); });
     connect(&library, &Library::scanFinished, this, [this](const QString& problem) {
         const auto count = library.games().size();
@@ -571,6 +582,9 @@ QWidget* MainWindow::createLibraryPage() {
         openGame(game.path, game.system);
     });
     connect(grid, &QWidget::customContextMenuRequested, this, &MainWindow::showContextMenu);
+    connect(grid, &GameGrid::starClicked, this, [this](const QModelIndex& index) {
+        library.setFavorite(index.data(GameModel::PathRole).toString(), !index.data(GameModel::FavoriteRole).toBool());
+    });
     connect(search, &QLineEdit::textChanged, this, [this](const QString& text) {
         filter->search(text);
         grid->scrollToTop();

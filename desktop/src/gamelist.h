@@ -29,10 +29,12 @@ class GameModel : public QAbstractListModel {
     Q_OBJECT
 
 public:
-    enum Role { PathRole = Qt::UserRole };
+    enum Role { PathRole = Qt::UserRole, FavoriteRole };
 
     GameModel(const Library& library, QObject* parent) : QAbstractListModel(parent), library(library) {}
     void reload() { beginResetModel(); endResetModel(); }
+    /** Only this game changed. */
+    void refresh(int row) { emit dataChanged(index(row), index(row)); }
     int rowCount(const QModelIndex& parent = {}) const override { return parent.isValid() ? 0 : int(library.games().size()); }
     QVariant data(const QModelIndex& index, int role) const override;
     const Game& game(int row) const { return library.games()[size_t(row)]; }
@@ -78,12 +80,22 @@ public:
     bool fit(int width, int spacing);
     void paint(QPainter* painter, const QStyleOptionViewItem& option, const QModelIndex& index) const override;
     QSize sizeHint(const QStyleOptionViewItem& option, const QModelIndex& index) const override;
+    /** Where the star that makes a game a favorite is, in the game's place. */
+    QRect starPlace(const QRect& item, const Game& game) const;
+    static const Game& gameOf(const QModelIndex& index);
 
 private:
+    QRect coverArea(const QRect& item) const;
+    /** The cover, or the box that is there without one, in its area. */
+    QRect coverPlace(const QRect& area, const QPixmap& cover) const;
     void paintCover(QPainter& painter, const QStyleOptionViewItem& option, const QRect& area, const Game& game) const;
     void paintRow(QPainter& painter, const QStyleOptionViewItem& option, const QRect& text, const Game& game) const;
+    void paintStar(QPainter& painter, const QRect& place, bool favorite, bool hovered) const;
 
     Covers& covers;
+    /** At the size they're drawn. */
+    mutable QPixmap fullStar, emptyStar;
+    mutable int starPixels = 0;
     int coverSize = 160;
     /** More room for each column. */
     int extra = 0;
@@ -94,17 +106,29 @@ private:
 class GameGrid : public QListView {
     Q_OBJECT
 
+signals:
+    void starClicked(const QModelIndex& index);
+
 public:
     explicit GameGrid(GameDelegate* delegate) : delegate(delegate) { setItemDelegate(delegate); }
     void setView(bool list, int coverSize);
 
 protected:
     void resizeEvent(QResizeEvent* event) override;
+    void mousePressEvent(QMouseEvent* event) override;
+    void mouseReleaseEvent(QMouseEvent* event) override;
+    void mouseDoubleClickEvent(QMouseEvent* event) override;
+    void mouseMoveEvent(QMouseEvent* event) override;
+    bool viewportEvent(QEvent* event) override;
 
 private:
     bool fit();
+    /** The game whose star is here, if there's one. */
+    QModelIndex starAt(const QPoint& point) const;
 
     GameDelegate* delegate;
+    /** The star the button went down on. */
+    QPersistentModelIndex pressedStar;
 };
 
 /** The sidebar's entries, with their number of games at the end. */

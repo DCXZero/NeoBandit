@@ -111,6 +111,8 @@
         <file>icons/search.png</file>
         <file>icons/settings.png</file>
         <file>icons/sound.png</file>
+        <file>icons/star.png</file>
+        <file>icons/star-empty.png</file>
         <file>icons/turbo.png</file>
         <file>icons/caution.png</file>
         <file>icons/warning.png</file>
