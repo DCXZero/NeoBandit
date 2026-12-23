@@ -1,6 +1,6 @@
-# Lemuroid-S cores
+# NeoBandit cores
 
-Emulator cores that the GitHub build of Lemuroid-S downloads when a system is first used. Each folder is one tested snapshot; the app reads the folder named in `CoresRelease.VERSION`.
+Emulator cores that the GitHub build of NeoBandit downloads when a system is first used. Each folder is one tested snapshot; the app reads the folder named in `CoresRelease.VERSION`.
 
 **Snapshot (2026.12.18):** as 2026.11.24, except FinalBurn Neo and MAME 2003-Plus, built here from pinned commits with small patches so their own save files can go through the frontend's folder access (`scripts/build-patched-cores.sh` and `scripts/core-patches/` on master). FBNeo: libretro/FBNeo d426fa939; MAME 2003-Plus: a5b964d7.
 
