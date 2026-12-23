@@ -218,7 +218,6 @@ private:
     QMenu* recentMenu = nullptr;
     QAction* fastButton = nullptr;
     QAction* filterButton = nullptr;
-    QAction* muteButton = nullptr;
     /** What the app is busy with, at the right of the status bar. */
     QWidget* activity = nullptr;
     int gamesFound = 0, coversDone = 0, coversAll = 0, cheatsDone = 0, cheatsAll = 0, driveDone = 0, driveAll = 0;

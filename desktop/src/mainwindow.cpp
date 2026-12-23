@@ -479,28 +479,30 @@ void MainWindow::createToolbar() {
         action->setToolTip(tip);
         return action;
     };
-    // The library's, the game's, the app's. They keep their places: those of no use now are grey.
-    continueButton = button("play", "Continue", {}, [this] { openLastGame(); });
-    button("open", "Open", "Play a game from anywhere", [this] { chooseGame(); });
-    toolbar->addSeparator();
-    pauseButton = button("pause", "Pause", "Pause", [this] { setPaused(!paused); });
-    fastButton = button("fast", "Fast", "Fast-forward", [this] { lockFastForward(!fastForwardLocked); });
     // Below its button.
     const auto popup = [this](QMenu* menu, QAction* from) {
         const auto* place = toolbar->widgetForAction(from);
         menu->popup(place->mapToGlobal(QPoint(0, place->height())));
     };
-    gameButtons << pauseButton
-                << button("save", "Save", "Save state", [this] { showStates(false); })
-                << button("load", "Load", "Load state", [this] { showStates(true); })
-                << button("cheats", "Cheats", "Cheats", [this] { showCheats(); });
-    filterButton = button("filter", "Filter", "Video filter", [this, popup] { popup(filterMenu, filterButton); });
-    muteButton = button("mute", "Mute", "Mute", [this] { setMuted(!muted); });
-    gameButtons << filterButton << muteButton << button("camera", "Screenshot", "Save a screenshot", [this] { player->saveScreenshot(); });
-    discButton = button("disc", "Disc", "Change the disc, in games with several", [this, popup] { popup(diskMenu, discButton); });
-    gameButtons << button("reset", "Reset", "Start the game again", [this] { askToReset(); })
+    // The library's, the game's in groups, the app's. They keep their places: those of no use now are grey.
+    button("open", "Open", "Play a game from anywhere", [this] { chooseGame(); });
+    continueButton = button("play", "Continue", {}, [this] { openLastGame(); });
+    toolbar->addSeparator();
+    pauseButton = button("pause", "Pause", "Pause", [this] { setPaused(!paused); });
+    gameButtons << pauseButton << button("reset", "Reset", "Start the game again", [this] { askToReset(); })
                 << button("close", "Close", "Close the game", [this] { askToClose(); });
-    for (auto* each : {fastButton, muteButton}) each->setCheckable(true);
+    toolbar->addSeparator();
+    gameButtons << button("save", "Save", "Save state", [this] { showStates(false); })
+                << button("load", "Load", "Load state", [this] { showStates(true); });
+    discButton = button("disc", "Disc", "Change the disc", [this, popup] { popup(diskMenu, discButton); });
+    discButton->setVisible(false);
+    toolbar->addSeparator();
+    fastButton = button("fast", "Fast", "Fast-forward", [this] { lockFastForward(!fastForwardLocked); });
+    fastButton->setCheckable(true);
+    gameButtons << button("cheats", "Cheats", "Cheats", [this] { showCheats(); });
+    toolbar->addSeparator();
+    filterButton = button("filter", "Filter", "Video filter", [this, popup] { popup(filterMenu, filterButton); });
+    gameButtons << filterButton << button("camera", "Screenshot", "Save a screenshot", [this] { player->saveScreenshot(); });
     auto* space = new QWidget;
     space->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     toolbar->addWidget(space);
@@ -742,12 +744,11 @@ void MainWindow::updateActions() {
     muteAction->setChecked(muted);
     fastButton->setEnabled(playing && canFastForward);
     fastButton->setChecked(playing && fastForwardLocked);
-    muteButton->setChecked(playing && muted);
     // In a game it's for the menu.
     keysAction->setShortcut(playing ? QKeySequence() : QKeySequence(Qt::Key_F1));
     fullscreenAction->setChecked(fullscreen);
     fullscreenAction->setEnabled(playing);
-    discButton->setEnabled(playing && disks > 1);
+    discButton->setVisible(playing && disks > 1);
     for (auto* button : gameButtons) button->setEnabled(playing);
     pauseButton->setIcon(icon(paused ? "play" : "pause"));
     pauseButton->setIconText(paused ? "Resume" : "Pause");
@@ -1440,7 +1441,7 @@ void MainWindow::setDisks(int current, int all) {
         }
     }
     diskMenu->menuAction()->setVisible(disks > 1);
-    if (discButton != nullptr) discButton->setEnabled(playing && disks > 1);
+    if (discButton != nullptr) discButton->setVisible(playing && disks > 1);
     if (disk < diskActions->actions().size()) diskActions->actions().at(disk)->setChecked(true);
 }
 

@@ -57,21 +57,20 @@ struct Preset {
     const char *id, *name;
     Accent accent;
 };
-// Android's (LemuroidTheme.kt), made as there with Material's tones: [light] is its dark theme's accent and [dark] its light theme's.
-// [base] is the colour itself, darker where white letters couldn't be read on it.
+// The same on Android (APP_COLOR_PRESETS in LemuroidTheme.kt): [base] is the colour itself, [light] the accent on dark and [dark] on light.
 constexpr Preset PRESETS[] = {
-    {"default", "NeoBandit", {0xff0067b8, 0xff4bb2ff, 0xff006399}},
-    {"red", "Red", {0xffd82f2d, 0xffffb4ac, 0xffab342e}},
-    {"orange", "Orange", {0xfffb8c00, 0xffffb77b, 0xff8f4e00}},
-    {"yellow", "Yellow", {0xfffdd835, 0xffe9c400, 0xff705d00}},
-    {"green", "Green", {0xff0c8426, 0xff73dd73, 0xff006e1c}},
-    {"teal", "Teal", {0xff008073, 0xff00dec9, 0xff006b5f}},
-    {"cyan", "Cyan", {0xff007e8d, 0xff00daf4, 0xff006876}},
-    {"blue", "Blue", {0xff0074ca, 0xffa2c9ff, 0xff0060a8}},
-    {"indigo", "Indigo", {0xff3949ab, 0xffbbc3ff, 0xff3c51cd}},
-    {"purple", "Purple", {0xff7737d0, 0xffd6baff, 0xff7737d0}},
-    {"pink", "Pink", {0xffc430ad, 0xffffc2eb, 0xffc430ad}},
+    {"red", "Red", {0xffe61927, 0xffff9086, 0xffcd001b}},
+    {"orange", "Orange", {0xffff9213, 0xffffa14c, 0xff995400}},
+    {"yellow", "Yellow", {0xfffdd000, 0xfff7d14a, 0xff7a6300}},
+    {"green", "Green", {0xff008734, 0xff67ce7a, 0xff00762c}},
+    {"teal", "Teal", {0xff00837c, 0xff4ecbc1, 0xff00726c}},
+    {"blue", "Blue", {0xff0072e4, 0xff81b7ff, 0xff0063c8}},
+    {"indigo", "Indigo", {0xff6062f2, 0xffa1adff, 0xff5351e0}},
+    {"purple", "Purple", {0xff974ee6, 0xffc59dff, 0xff873bd4}},
+    {"pink", "Pink", {0xffd72886, 0xffff87bb, 0xffc40477}},
+    {"gray", "Gray", {0xff71757c, 0xffb0b4bb, 0xff61656c}},
 };
+constexpr const char* BLUE = "blue";
 
 /** The light behind the windows: no strength, none. */
 struct Glow {
@@ -83,11 +82,17 @@ Glow glow;
 /** Nothing when the system's isn't used. */
 std::optional<Accent> systemInUse;
 
+const Preset* presetOf(const QString& id) {
+    const auto* found = std::ranges::find_if(PRESETS, [&](const Preset& preset) { return id == preset.id; });
+    return found != std::end(PRESETS) ? found : nullptr;
+}
+
+/** The system's when none of the presets is chosen, or blue where it has none. */
 Accent accentOf(const QString& id) {
-    for (const auto& preset : PRESETS) if (id == preset.id) return preset.accent;
+    if (const auto* preset = presetOf(id)) return preset->accent;
     const auto system = systemAccent();
     systemInUse = system;
-    return system == Accent {} ? PRESETS[0].accent : system;
+    return system == Accent {} ? presetOf(BLUE)->accent : system;
 }
 
 /** As on Android: cards and bars stay a little lighter, to be seen. */
@@ -296,6 +301,11 @@ std::vector<AccentColor> accentColors() {
 }
 
 bool systemHasAccent() { return systemAccent() != Accent {}; }
+
+QString accentInUse(const QString& chosen) {
+    if (presetOf(chosen) != nullptr) return chosen;
+    return systemHasAccent() ? "system" : BLUE;
+}
 
 void applyTheme(const Look& look) {
     const auto& theme = look.theme;

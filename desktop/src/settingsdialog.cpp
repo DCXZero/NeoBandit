@@ -332,7 +332,7 @@ QWidget* SettingsDialog::generalPage() {
         names.emplace_back(id, name);
         samples.push_back(sample);
     }
-    auto* color = choice(names, settings.accentColor(), [this](const QVariant& id) {
+    auto* color = choice(names, accentInUse(settings.accentColor()), [this](const QVariant& id) {
         settings.setAccentColor(id.toString());
         emit themeChanged();
     });
