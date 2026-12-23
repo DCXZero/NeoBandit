@@ -110,19 +110,23 @@ class AppColorPreset(
     val dark: Int,
 )
 
-/** NeoBandit: the App color setting's fixed colours, the same on the desktop (PRESETS in theme.cpp). */
+/**
+ * NeoBandit: the App color setting's fixed colours, the same on the desktop (PRESETS in theme.cpp). Only [AppColorPreset.light] is
+ * stronger here, where it fills buttons and switches too.
+ */
 val APP_COLOR_PRESETS: List<Pair<String, AppColorPreset>> =
     listOf(
-        "red" to AppColorPreset(0xFFE61927.toInt(), 0xFFFF9086.toInt(), 0xFFCD001B.toInt()),
-        "orange" to AppColorPreset(0xFFFF9213.toInt(), 0xFFFFA14C.toInt(), 0xFF995400.toInt()),
-        "yellow" to AppColorPreset(0xFFFDD000.toInt(), 0xFFF7D14A.toInt(), 0xFF7A6300.toInt()),
-        "green" to AppColorPreset(0xFF008734.toInt(), 0xFF67CE7A.toInt(), 0xFF00762C.toInt()),
-        "teal" to AppColorPreset(0xFF00837C.toInt(), 0xFF4ECBC1.toInt(), 0xFF00726C.toInt()),
-        "blue" to AppColorPreset(0xFF0072E4.toInt(), 0xFF81B7FF.toInt(), 0xFF0063C8.toInt()),
-        "indigo" to AppColorPreset(0xFF6062F2.toInt(), 0xFFA1ADFF.toInt(), 0xFF5351E0.toInt()),
-        "purple" to AppColorPreset(0xFF974EE6.toInt(), 0xFFC59DFF.toInt(), 0xFF873BD4.toInt()),
-        "pink" to AppColorPreset(0xFFD72886.toInt(), 0xFFFF87BB.toInt(), 0xFFC40477.toInt()),
-        "gray" to AppColorPreset(0xFF71757C.toInt(), 0xFFB0B4BB.toInt(), 0xFF61656C.toInt()),
+        "red" to AppColorPreset(0xFFE61927.toInt(), 0xFFFF6059.toInt(), 0xFFCD001B.toInt()),
+        "orange" to AppColorPreset(0xFFFF9213.toInt(), 0xFFFF9213.toInt(), 0xFF995400.toInt()),
+        "yellow" to AppColorPreset(0xFFFDD000.toInt(), 0xFFFACD00.toInt(), 0xFF7A6300.toInt()),
+        "green" to AppColorPreset(0xFF008734.toInt(), 0xFF2FC860.toInt(), 0xFF00762C.toInt()),
+        "teal" to AppColorPreset(0xFF00837C.toInt(), 0xFF00CABF.toInt(), 0xFF00726C.toInt()),
+        "cyan" to AppColorPreset(0xFF00B7DC.toInt(), 0xFF00CCF5.toInt(), 0xFF006F87.toInt()),
+        "blue" to AppColorPreset(0xFF0072E4.toInt(), 0xFF5095FF.toInt(), 0xFF0063C8.toInt()),
+        "indigo" to AppColorPreset(0xFF6062F2.toInt(), 0xFF878AFF.toInt(), 0xFF5351E0.toInt()),
+        "purple" to AppColorPreset(0xFF974EE6.toInt(), 0xFFB777FF.toInt(), 0xFF873BD4.toInt()),
+        "pink" to AppColorPreset(0xFFD72886.toInt(), 0xFFFF54A7.toInt(), 0xFFC40477.toInt()),
+        "gray" to AppColorPreset(0xFF747474.toInt(), 0xFFB6B6B6.toInt(), 0xFF636363.toInt()),
     )
 
 /** Wallpaper colours need Android 12. */
@@ -145,7 +149,7 @@ fun appColorScheme(
         // settings). Its hue is kept; the scheme is built more colourful than Android's own. An almost
         // grey wallpaper colour has no real hue to boost: Android's own scheme is kept then.
         val seed = context.getColor(android.R.color.system_accent1_500)
-        if (SeededColors.chromaOf(seed) >= MIN_VIVID_SEED_CHROMA) return SeededColors.scheme(seed, darkTheme)
+        if (SeededColors.chromaOf(seed) >= MIN_VIVID_SEED_CHROMA) return SeededColors.vividScheme(seed, darkTheme)
     }
     return if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
 }

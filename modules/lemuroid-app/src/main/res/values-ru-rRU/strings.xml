@@ -473,6 +473,7 @@
     <string name="app_color_yellow">Жёлтый</string>
     <string name="app_color_green">Зелёный</string>
     <string name="app_color_teal">Бирюзовый</string>
+    <string name="app_color_cyan">Голубой</string>
     <string name="app_color_blue">Синий</string>
     <string name="app_color_indigo">Индиго</string>
     <string name="app_color_purple">Фиолетовый</string>

@@ -537,6 +537,7 @@
     <string name="app_color_yellow">Yellow</string>
     <string name="app_color_green">Green</string>
     <string name="app_color_teal">Teal</string>
+    <string name="app_color_cyan">Cyan</string>
     <string name="app_color_blue">Blue</string>
     <string name="app_color_indigo">Indigo</string>
     <string name="app_color_purple">Purple</string>

@@ -461,6 +461,7 @@
     <string name="app_color_yellow">Galben</string>
     <string name="app_color_green">Verde</string>
     <string name="app_color_teal">Turcoaz</string>
+    <string name="app_color_cyan">Cyan</string>
     <string name="app_color_blue">Albastru</string>
     <string name="app_color_indigo">Indigo</string>
     <string name="app_color_purple">Mov</string>

@@ -474,6 +474,7 @@ $SYSTEMS.
     <string name="app_color_yellow">Sarı</string>
     <string name="app_color_green">Yeşil</string>
     <string name="app_color_teal">Deniz mavisi</string>
+    <string name="app_color_cyan">Camgöbeği</string>
     <string name="app_color_blue">Mavi</string>
     <string name="app_color_indigo">Çivit</string>
     <string name="app_color_purple">Mor</string>

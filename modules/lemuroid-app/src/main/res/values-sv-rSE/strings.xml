@@ -473,6 +473,7 @@
     <string name="app_color_yellow">Gul</string>
     <string name="app_color_green">Grön</string>
     <string name="app_color_teal">Blågrön</string>
+    <string name="app_color_cyan">Cyan</string>
     <string name="app_color_blue">Blå</string>
     <string name="app_color_indigo">Indigo</string>
     <string name="app_color_purple">Lila</string>

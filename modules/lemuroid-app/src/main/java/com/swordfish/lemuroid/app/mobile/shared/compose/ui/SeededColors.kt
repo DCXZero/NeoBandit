@@ -18,14 +18,18 @@ import com.google.android.material.color.utilities.Variant
  * colour utilities (the ones Android uses for wallpaper colours, shipped in Material Components).
  *
  * The palettes are more colourful than Android's own wallpaper style ("tonal spot"), which often looks
- * dull: the accent is about twice as saturated, the other colours a bit more, while backgrounds and
+ * dull: the accent is about twice as saturated, the other colours clearly more, while backgrounds and
  * text stay almost neutral so everything remains easy to read.
  */
 @SuppressLint("RestrictedApi")
 object SeededColors {
     private const val PRIMARY_CHROMA = 64.0
-    private const val SECONDARY_CHROMA = 24.0
-    private const val TERTIARY_CHROMA = 32.0
+    private const val VIVID_CHROMA = 90.0
+
+    /** More than any colour has. */
+    private const val MAX_CHROMA = 200.0
+    private const val SECONDARY_CHROMA = 40.0
+    private const val TERTIARY_CHROMA = 40.0
     private const val TERTIARY_HUE_SHIFT = 60.0
     private const val NEUTRAL_CHROMA = 6.0
     private const val NEUTRAL_VARIANT_CHROMA = 10.0
@@ -40,23 +44,36 @@ object SeededColors {
     fun scheme(
         preset: AppColorPreset,
         dark: Boolean,
+    ): ColorScheme =
+        scheme(preset.base, dark, maxOf(PRIMARY_CHROMA, chromaOf(preset.base)))
+            .withAccents(Color(if (dark) preset.light else preset.dark), Color(if (dark) preset.dark else preset.light))
+
+    /** From the hue of [seed], with the strongest accents of it that can be read. */
+    fun vividScheme(
+        seed: Int,
+        dark: Boolean,
     ): ColorScheme {
-        val accent = Color(if (dark) preset.light else preset.dark)
-        return scheme(preset.base, dark, maxOf(PRIMARY_CHROMA, chromaOf(preset.base))).copy(
-            primary = accent,
-            surfaceTint = accent,
-            inversePrimary = Color(if (dark) preset.dark else preset.light),
-        )
+        val hue = Hct.fromInt(seed).hue
+        // Each hue is strongest at a tone of its own.
+        val onDark = (62..76 step 2).map { Hct.from(hue, MAX_CHROMA, it.toDouble()) }.maxBy { it.chroma }
+        val onLight = Hct.from(hue, MAX_CHROMA, 43.0)
+        val (accent, other) = if (dark) onDark to onLight else onLight to onDark
+        return scheme(seed, dark, VIVID_CHROMA).withAccents(Color(accent.toInt()), Color(other.toInt()))
     }
 
-    /** From the hue of [seed]; a grey one stays grey. [primaryChroma]: the accent's strength. */
+    private fun ColorScheme.withAccents(
+        accent: Color,
+        inverse: Color,
+    ) = copy(primary = accent, surfaceTint = accent, inversePrimary = inverse)
+
+    /** From the hue of [seed]; an almost grey one gives pure greys. [primaryChroma]: the accent's strength. */
     fun scheme(
         seed: Int,
         dark: Boolean,
         primaryChroma: Double = PRIMARY_CHROMA,
     ): ColorScheme {
         val hue = Hct.fromInt(seed).hue
-        val most = chromaOf(seed).let { if (it < GRAY_CHROMA) it else Double.MAX_VALUE }
+        val most = chromaOf(seed).let { if (it < GRAY_CHROMA) 0.0 else Double.MAX_VALUE }
 
         fun palette(
             chroma: Double,

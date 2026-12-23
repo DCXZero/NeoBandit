@@ -473,6 +473,7 @@
     <string name="app_color_yellow">黄色</string>
     <string name="app_color_green">绿色</string>
     <string name="app_color_teal">青绿色</string>
+    <string name="app_color_cyan">青色</string>
     <string name="app_color_blue">蓝色</string>
     <string name="app_color_indigo">靛蓝</string>
     <string name="app_color_purple">紫色</string>

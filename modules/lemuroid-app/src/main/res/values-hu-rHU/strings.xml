@@ -454,6 +454,7 @@
     <string name="app_color_yellow">Sárga</string>
     <string name="app_color_green">Zöld</string>
     <string name="app_color_teal">Kékeszöld</string>
+    <string name="app_color_cyan">Cián</string>
     <string name="app_color_blue">Kék</string>
     <string name="app_color_indigo">Indigó</string>
     <string name="app_color_purple">Lila</string>
