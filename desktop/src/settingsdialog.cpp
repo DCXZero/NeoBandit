@@ -403,7 +403,7 @@ QWidget* SettingsDialog::drivePage() {
     auto* link = plainButton("Link...");
     auto* now = plainButton("Sync now");
     account->buttons({link, now});
-    account->note("Your saves, on every device linked to the same account: the Play Store version on Android has them too. They are in a hidden folder "
+    account->note("Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder "
                   "of NeoBandit's in your Drive, the only one it can see. When a game was played on two devices without a sync between them, the newest "
                   "save wins, and the other one stays next to it, ending in .backup1.");
     auto* always = new Card("When");
@@ -411,24 +411,46 @@ QWidget* SettingsDialog::drivePage() {
     always->note("When the app starts, and before and after each game.");
     auto* states = new Card(text("settings_save_sync_include_states"));
     states->note(text("settings_save_sync_include_states_description") + ". They only load where the core has the same version.");
-    auto* table = new QWidget;
-    auto* grid = new QGridLayout(table);
-    grid->setContentsMargins(0, 0, 0, 0);
-    int place = 0;
-    for (const auto& maker : systemsByMaker()) {
-        for (const auto* system : maker.systems) {
-            if (std::ranges::none_of(system->cores, &catalog::SystemCoreConfig::statesSupported)) continue;
-            const auto id = QString::fromStdString(system->dbName);
-            grid->addWidget(check(systemName(*system), settings.syncedStates().contains(id), [this, id](bool on) {
-                auto all = settings.syncedStates();
-                all.removeAll(id);
-                if (on) all << id;
-                settings.setSyncedStates(all);
-            }), place / 2, place % 2);
-            place++;
+    const auto choices = [this](bool heavy) {
+        const auto offered = systemsWithStates(heavy);
+        auto* table = new QWidget;
+        auto* grid = new QGridLayout(table);
+        grid->setContentsMargins(0, 0, 0, 0);
+        std::vector<QCheckBox*> all;
+        for (const auto& maker : systemsByMaker()) {
+            for (const auto* system : maker.systems) {
+                const auto id = QString::fromStdString(system->dbName);
+                if (!offered.contains(id)) continue;
+                auto* box = check(systemName(*system), settings.syncedStates().contains(id), [this, id](bool on) {
+                    auto chosen = settings.syncedStates();
+                    chosen.removeAll(id);
+                    if (on) chosen << id;
+                    settings.setSyncedStates(chosen);
+                });
+                grid->addWidget(box, int(all.size()) / 2, int(all.size()) % 2);
+                all.push_back(box);
+            }
         }
-    }
-    states->add(table);
+        return std::pair(table, all);
+    };
+    const auto [lightTable, light] = choices(false);
+    auto* everyLight = plainButton({});
+    const auto allLight = [light] { return std::ranges::all_of(light, &QCheckBox::isChecked); };
+    const auto nameEveryLight = [everyLight, allLight] {
+        everyLight->setText(text(allLight() ? "settings_save_sync_light_states_all_off" : "settings_save_sync_light_states_all_on"));
+    };
+    for (auto* box : light) connect(box, &QCheckBox::toggled, this, nameEveryLight);
+    connect(everyLight, &QPushButton::clicked, this, [light, allLight] {
+        const bool on = !allLight();
+        for (auto* box : light) box->setChecked(on);
+    });
+    nameEveryLight();
+    states->heading(text("settings_save_sync_light_states"));
+    states->buttons({everyLight});
+    states->add(lightTable);
+    states->heading(text("settings_save_sync_heavy_states"));
+    states->add(warningBox(text("settings_save_sync_heavy_states_warning")));
+    states->add(choices(true).first);
 
     const auto update = [this, state, link, now] {
         const auto last = drive.lastSync().isValid() ? "Last sync: " + QLocale().toString(drive.lastSync().toLocalTime(), QLocale::ShortFormat) : QString("Not synced yet");

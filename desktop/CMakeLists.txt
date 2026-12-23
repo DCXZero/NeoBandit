@@ -59,6 +59,7 @@ qt_add_executable(neobandit WIN32
         src/datafolder.cpp
         src/detailspanel.cpp
         src/drive.cpp
+        src/droplabel.cpp
         src/gamefile.cpp
         src/gamelist.cpp
         src/gamemenu.cpp

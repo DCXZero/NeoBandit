@@ -48,6 +48,7 @@
 #include "cheatsdialog.h"
 #include "controlspage.h"
 #include "coversimport.h"
+#include "droplabel.h"
 #include "gamemenu.h"
 #include "keys.h"
 #include "messages.h"
@@ -1774,9 +1775,13 @@ void MainWindow::dragEnterEvent(QDragEnterEvent* event) {
     // Never a move, even with Shift held: that would delete the game from its folder.
     event->setDropAction(Qt::CopyAction);
     event->accept();
+    showDropLabel(*event->mimeData(), QFileInfo(urls.first().toLocalFile()).isDir() ? "Add to %1" : "Open in %1");
 }
 
+void MainWindow::dragLeaveEvent(QDragLeaveEvent*) { clearDropLabel(); }
+
 void MainWindow::dropEvent(QDropEvent* event) {
+    clearDropLabel();
     const auto urls = event->mimeData()->urls();
     if (urls.isEmpty() || !urls.first().isLocalFile()) return;
     event->setDropAction(Qt::CopyAction);

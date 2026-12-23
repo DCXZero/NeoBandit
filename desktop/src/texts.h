@@ -16,6 +16,9 @@ QString text(const std::string& id);
 
 QString systemName(const lemuroid::catalog::GameSystem& system);
 
+/** The systems (their database names) whose states can be synced: only the heavy ones, or only the others. */
+QStringList systemsWithStates(bool heavy);
+
 /**
  * Systems shown as one: both arcade ones, and Sega CD with the Genesis (as on Android). Also the name
  * of the icon.

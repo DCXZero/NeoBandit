@@ -34,6 +34,8 @@ void Card::row(const QString& name, QWidget* control) {
     rows->addLayout(line);
 }
 
+void Card::heading(const QString& name) { rows->addWidget(new QLabel("<b>" + name.toHtmlEscaped() + "</b>")); }
+
 void Card::add(QWidget* widget) { rows->addWidget(widget); }
 
 void Card::buttons(const std::vector<QWidget*>& all) {

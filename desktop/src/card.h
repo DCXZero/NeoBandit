@@ -19,6 +19,8 @@ public:
     /** [control]: as wide as every other one. */
     void row(const QString& name, QWidget* control);
     void add(QWidget* widget);
+    /** The name of a part of it. */
+    void heading(const QString& name);
     /** Buttons next to one another. */
     void buttons(const std::vector<QWidget*>& all);
     /** Greyed, below what it's about. */

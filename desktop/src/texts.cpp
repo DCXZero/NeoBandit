@@ -55,6 +55,17 @@ QString systemName(const lemuroid::catalog::GameSystem& system) {
     return name.isEmpty() ? QString::fromStdString(system.libretroFullName) : name;
 }
 
+QStringList systemsWithStates(bool heavy) {
+    using Config = lemuroid::catalog::SystemCoreConfig;
+    QStringList systems;
+    for (const auto* system : lemuroid::catalog::visibleSystems()) {
+        if (std::ranges::any_of(system->cores, &Config::statesSupported) && std::ranges::any_of(system->cores, &Config::heavyStates) == heavy) {
+            systems << QString::fromStdString(system->dbName);
+        }
+    }
+    return systems;
+}
+
 QString fullSystemName(const lemuroid::catalog::GameSystem& system) {
     // Those that aren't the same as systemName().
     static const QHash<QString, QString> names = {

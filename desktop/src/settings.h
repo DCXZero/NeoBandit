@@ -18,6 +18,7 @@
 #include "coreoptions/coreoptions.h"
 #include "microphone.h"
 #include "player.h"
+#include "texts.h"
 #include "theme.h"
 
 namespace app {
@@ -98,10 +99,10 @@ public:
     QString dsUsername() const { return store.value("games/dsUsername").toString(); }
     void setDsUsername(const QString& name) { setOwn("games/", "dsUsername", name); }
     /** Google Drive, around each game and when the app starts. */
-    bool autoSync() const { return store.value("sync/auto", false).toBool(); }
+    bool autoSync() const { return store.value("sync/auto", true).toBool(); }
     void setAutoSync(bool on) { store.setValue("sync/auto", on); }
     /** The systems (their database names) whose states go to Google Drive too. */
-    QStringList syncedStates() const { return store.value("sync/states").toStringList(); }
+    QStringList syncedStates() const { return store.contains("sync/states") ? store.value("sync/states").toStringList() : systemsWithStates(false); }
     void setSyncedStates(const QStringList& systems) { store.setValue("sync/states", systems); }
     bool startFullscreen() const { return store.value("video/fullscreen", true).toBool(); }
     void setStartFullscreen(bool on) { store.setValue("video/fullscreen", on); }
