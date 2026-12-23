@@ -5,8 +5,8 @@
 #include "util/files.h"
 
 #include <filesystem>
-#include <set>
 #include <fstream>
+#include <set>
 
 using namespace lemuroid;
 
