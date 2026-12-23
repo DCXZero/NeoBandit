@@ -1769,15 +1769,23 @@ void MainWindow::closeEvent(QCloseEvent* event) {
 }
 
 void MainWindow::dragEnterEvent(QDragEnterEvent* event) {
-    if (event->mimeData()->hasUrls()) event->acceptProposedAction();
+    const auto urls = event->mimeData()->urls();
+    if (urls.isEmpty() || !urls.first().isLocalFile()) return;
+    // Never a move, even with Shift held: that would delete the game from its folder.
+    event->setDropAction(Qt::CopyAction);
+    event->accept();
 }
 
 void MainWindow::dropEvent(QDropEvent* event) {
     const auto urls = event->mimeData()->urls();
     if (urls.isEmpty() || !urls.first().isLocalFile()) return;
-    const auto path = urls.first().toLocalFile();
-    if (QFileInfo(path).isDir()) addFolder(path);
-    else openGame(path);
+    event->setDropAction(Qt::CopyAction);
+    event->accept();
+    // Once the drop has ended: until then the other program waits, and the cursor shows it as refused.
+    QTimer::singleShot(0, this, [this, path = urls.first().toLocalFile()] {
+        if (QFileInfo(path).isDir()) addFolder(path);
+        else openGame(path);
+    });
 }
 
 } // namespace app
