@@ -473,6 +473,7 @@
     <string name="app_color_yellow">Amarillo</string>
     <string name="app_color_green">Verde</string>
     <string name="app_color_teal">Verde azulado</string>
+    <string name="app_color_cyan">Cian</string>
     <string name="app_color_blue">Azul</string>
     <string name="app_color_indigo">Índigo</string>
     <string name="app_color_purple">Morado</string>

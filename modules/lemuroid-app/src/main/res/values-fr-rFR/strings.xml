@@ -473,6 +473,7 @@
     <string name="app_color_yellow">Jaune</string>
     <string name="app_color_green">Vert</string>
     <string name="app_color_teal">Sarcelle</string>
+    <string name="app_color_cyan">Cyan</string>
     <string name="app_color_blue">Bleu</string>
     <string name="app_color_indigo">Indigo</string>
     <string name="app_color_purple">Violet</string>

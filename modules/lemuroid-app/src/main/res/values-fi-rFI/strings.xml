@@ -469,6 +469,7 @@
     <string name="app_color_yellow">Keltainen</string>
     <string name="app_color_green">Vihreä</string>
     <string name="app_color_teal">Sinivihreä</string>
+    <string name="app_color_cyan">Syaani</string>
     <string name="app_color_blue">Sininen</string>
     <string name="app_color_indigo">Indigo</string>
     <string name="app_color_purple">Violetti</string>

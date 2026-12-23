@@ -473,6 +473,7 @@
     <string name="app_color_yellow">노란색</string>
     <string name="app_color_green">초록색</string>
     <string name="app_color_teal">청록색</string>
+    <string name="app_color_cyan">시안</string>
     <string name="app_color_blue">파란색</string>
     <string name="app_color_indigo">남색</string>
     <string name="app_color_purple">보라색</string>

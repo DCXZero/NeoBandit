@@ -473,6 +473,7 @@
     <string name="app_color_yellow">Giallo</string>
     <string name="app_color_green">Verde</string>
     <string name="app_color_teal">Verde acqua</string>
+    <string name="app_color_cyan">Ciano</string>
     <string name="app_color_blue">Blu</string>
     <string name="app_color_indigo">Indaco</string>
     <string name="app_color_purple">Viola</string>
