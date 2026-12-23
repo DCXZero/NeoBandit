@@ -62,6 +62,11 @@
     <string name="settings_save_sync_include_saves_description">Cihazda %1$s</string>
     <string name="settings_save_sync_include_states">Eşitleme durumu</string>
     <string name="settings_save_sync_include_states_description">Daha uygun, ama ağır ve daha az güvenilir; hangi çekirdekleri/sistemleri eşitlemek istediğinizi seçin</string>
+    <string name="settings_save_sync_light_states">Hafif</string>
+    <string name="settings_save_sync_heavy_states">Ağır</string>
+    <string name="settings_save_sync_heavy_states_warning">Bu durumların her biri yaklaşık 10-20 MB yer kaplar. Eşitlenmeleri yavaş olabilir ve bulut depolama alanınızın çoğunu kullanabilir.</string>
+    <string name="settings_save_sync_light_states_all_on">Tüm hafifleri aç</string>
+    <string name="settings_save_sync_light_states_all_off">Tüm hafifleri kapat</string>
     <string name="game_context_menu_add_to_favorites">Favorilere Ekle</string>
     <string name="game_context_menu_remove_from_favorites">Favorilerden Kaldır</string>
     <string name="game_context_menu_resume">Devam Et</string>

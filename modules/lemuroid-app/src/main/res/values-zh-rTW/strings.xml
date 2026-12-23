@@ -60,6 +60,11 @@
     <string name="settings_save_sync_include_saves_description">%1$s 在設備上</string>
     <string name="settings_save_sync_include_states">同步狀態</string>
     <string name="settings_save_sync_include_states_description">選擇要同步的核心/系統，(更加便利，但很不穩定。)</string>
+    <string name="settings_save_sync_light_states">較小</string>
+    <string name="settings_save_sync_heavy_states">較大</string>
+    <string name="settings_save_sync_heavy_states_warning">這些狀態每個約佔 10 到 20 MB。同步可能較慢，並佔用大量雲端儲存空間。</string>
+    <string name="settings_save_sync_light_states_all_on">開啟所有較小的</string>
+    <string name="settings_save_sync_light_states_all_off">關閉所有較小的</string>
     <string name="game_context_menu_add_to_favorites">加入最愛</string>
     <string name="game_context_menu_remove_from_favorites">移出最愛</string>
     <string name="game_context_menu_resume">繼續遊戲</string>

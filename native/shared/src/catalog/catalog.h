@@ -98,6 +98,8 @@ struct SystemCoreConfig {
     std::vector<CoreVariable> defaultSettings = {};
     std::vector<LinkedSetting> linkedSettings = {};
     bool statesSupported = true;
+    /** About 10 MB or more each, compressed: not sent to the cloud unless asked for. */
+    bool heavyStates = false;
     bool rumbleSupported = false;
     std::vector<std::string> requiredBIOSFiles = {};
     std::vector<RegionalBios> regionalBIOSFiles = {};

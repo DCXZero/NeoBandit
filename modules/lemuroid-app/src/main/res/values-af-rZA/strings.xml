@@ -207,6 +207,11 @@
     <string name="settings_save_sync_include_saves_description">%1$s op toestel</string>
     <string name="settings_save_sync_include_states">Sinkroniseer toestande</string>
     <string name="settings_save_sync_include_states_description">Geriefliker, maar swaarder en minder betroubaar; kies watter kerne/stelsels gesinkroniseer moet word</string>
+    <string name="settings_save_sync_light_states">Lig</string>
+    <string name="settings_save_sync_heavy_states">Swaar</string>
+    <string name="settings_save_sync_heavy_states_warning">Elkeen van hierdie toestande neem omtrent 10 tot 20 MB. Dit kan stadig wees om hulle te sinkroniseer en baie van jou wolkberging gebruik.</string>
+    <string name="settings_save_sync_light_states_all_on">Skakel al die ligtes aan</string>
+    <string name="settings_save_sync_light_states_all_off">Skakel al die ligtes af</string>
     <string name="game_context_menu_add_to_favorites">Voeg by gunstelinge</string>
     <string name="game_context_menu_remove_from_favorites">Verwyder uit gunstelinge</string>
     <string name="game_context_menu_resume">Hervat</string>

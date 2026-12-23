@@ -62,6 +62,11 @@
     <string name="settings_save_sync_include_saves_description">%1$s на устройстве</string>
     <string name="settings_save_sync_include_states">Синхронизировать состояния</string>
     <string name="settings_save_sync_include_states_description">Удобнее, но тяжелее и менее надежно; выберите, какие ядра / системы вы хотите синхронизировать</string>
+    <string name="settings_save_sync_light_states">Лёгкие</string>
+    <string name="settings_save_sync_heavy_states">Тяжёлые</string>
+    <string name="settings_save_sync_heavy_states_warning">Каждое из этих состояний занимает около 10–20 МБ. Их синхронизация может быть медленной и занять много места в облаке.</string>
+    <string name="settings_save_sync_light_states_all_on">Включить все лёгкие</string>
+    <string name="settings_save_sync_light_states_all_off">Выключить все лёгкие</string>
     <string name="game_context_menu_add_to_favorites">Добавить в избранное</string>
     <string name="game_context_menu_remove_from_favorites">Удалить из избранного</string>
     <string name="game_context_menu_resume">Продолжить</string>

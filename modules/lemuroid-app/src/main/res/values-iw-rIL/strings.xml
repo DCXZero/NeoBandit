@@ -54,6 +54,11 @@
     <string name="settings_save_sync_include_saves_description">%1$s במכשיר</string>
     <string name="settings_save_sync_include_states">סנכרן מצבי משחק</string>
     <string name="settings_save_sync_include_states_description">נח יותר, אך כבד יותר ופחות אמין; בחר אילו ליבות/קונסולות תרצה לסנכרן</string>
+    <string name="settings_save_sync_light_states">קלים</string>
+    <string name="settings_save_sync_heavy_states">כבדים</string>
+    <string name="settings_save_sync_heavy_states_warning">כל אחד מהמצבים האלה תופס בערך 10 עד 20 מ״ב. הסנכרון שלהם עלול להיות איטי ולתפוס הרבה מהאחסון בענן.</string>
+    <string name="settings_save_sync_light_states_all_on">הפעלת כל הקלים</string>
+    <string name="settings_save_sync_light_states_all_off">כיבוי כל הקלים</string>
     <string name="game_context_menu_add_to_favorites">הוסף למועדפים</string>
     <string name="game_context_menu_remove_from_favorites">הסר מהמועדפים</string>
     <string name="game_context_menu_resume">המשך</string>

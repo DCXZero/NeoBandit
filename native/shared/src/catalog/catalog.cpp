@@ -92,6 +92,7 @@ void writeCoreConfig(json::Writer& w, const SystemCoreConfig& core) {
     }
     w.endArray();
     w.key("statesSupported").boolean(core.statesSupported);
+    w.key("heavyStates").boolean(core.heavyStates);
     w.key("rumbleSupported").boolean(core.rumbleSupported);
     w.key("requiredBIOSFiles").strings(core.requiredBIOSFiles);
     w.key("regionalBIOSFiles").beginArray();

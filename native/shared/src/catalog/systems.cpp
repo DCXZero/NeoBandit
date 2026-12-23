@@ -1063,6 +1063,7 @@ const std::vector<GameSystem>& allSystems() {
                         {"ppsspp_cpu_core", "JIT"},
                         {"ppsspp_internal_resolution", "480x272"},
                     },
+                    .heavyStates = true,
                     .supportsLibretroVFS = true,
                 },
             },
@@ -1603,6 +1604,7 @@ const std::vector<GameSystem>& allSystems() {
                     .defaultSettings = {
                         {"reicast_frame_skipping", "disabled"},
                     },
+                    .heavyStates = true,
                     .rumbleSupported = true,
                     .supportsLibretroVFS = true,
                 },
@@ -1834,6 +1836,7 @@ const std::vector<GameSystem>& allSystems() {
                         // NeoBandit: compiled shaders are kept, so games stutter less next time.
                         {"citra_use_disk_shader_cache", "enabled"},
                     },
+                    .heavyStates = true,
                     .supportsLibretroVFS = true,
                     .supportedOnlyArchitectures = std::vector<std::string>{"arm64-v8a"},
                 },

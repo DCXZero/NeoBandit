@@ -62,6 +62,11 @@
     <string name="settings_save_sync_include_saves_description">%1$s på enheten</string>
     <string name="settings_save_sync_include_states">Synkronisera lägen</string>
     <string name="settings_save_sync_include_states_description">Bekvämare, men tyngre och mindre tillförlitligt; välj vilka kärnor/system som du vill synkronisera</string>
+    <string name="settings_save_sync_light_states">Lätta</string>
+    <string name="settings_save_sync_heavy_states">Tunga</string>
+    <string name="settings_save_sync_heavy_states_warning">Vart och ett av dessa lägen tar omkring 10 till 20 MB. Det kan gå långsamt att synkronisera dem och använda mycket av ditt molnutrymme.</string>
+    <string name="settings_save_sync_light_states_all_on">Slå på alla lätta</string>
+    <string name="settings_save_sync_light_states_all_off">Stäng av alla lätta</string>
     <string name="game_context_menu_add_to_favorites">Lägg till i Favoriter</string>
     <string name="game_context_menu_remove_from_favorites">Ta bort från Favoriter</string>
     <string name="game_context_menu_resume">Återuppta</string>

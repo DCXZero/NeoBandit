@@ -7,6 +7,7 @@ import com.fredporciuncula.flow.preferences.FlowSharedPreferences
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.settings.HDModeQuality
 import com.swordfish.lemuroid.common.math.Fraction
+import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import dagger.Lazy
 import kotlinx.coroutines.Dispatchers
@@ -57,11 +58,12 @@ class SettingsManager(
 
     suspend fun tiltSensitivity() = floatPreference(R.string.pref_key_tilt_sensitivity_index, 10, 6)
 
-    suspend fun autoSaveSync() = booleanPreference(R.string.pref_key_save_sync_auto, false)
+    suspend fun autoSaveSync() = booleanPreference(R.string.pref_key_save_sync_auto, true)
 
     suspend fun syncSaves() = booleanPreference(R.string.pref_key_save_sync_enable, true)
 
-    suspend fun syncStatesCores() = stringSetPreference(R.string.pref_key_save_sync_cores, setOf())
+    suspend fun syncStatesCores() =
+        stringSetPreference(R.string.pref_key_save_sync_cores, GameSystem.defaultSyncedStates())
 
     suspend fun enableRumble() = booleanPreference(R.string.pref_key_enable_rumble, true)
 

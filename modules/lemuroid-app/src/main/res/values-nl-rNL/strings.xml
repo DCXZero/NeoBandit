@@ -62,6 +62,11 @@
     <string name="settings_save_sync_include_saves_description">%1$s op apparaat</string>
     <string name="settings_save_sync_include_states">States synchroniseren</string>
     <string name="settings_save_sync_include_states_description">Handiger, maar zwaarder en minder stabiel; kies welke cores/systemen je wil synchroniseren</string>
+    <string name="settings_save_sync_light_states">Licht</string>
+    <string name="settings_save_sync_heavy_states">Zwaar</string>
+    <string name="settings_save_sync_heavy_states_warning">Elk van deze states is ongeveer 10 tot 20 MB. Ze synchroniseren kan traag zijn en veel cloudopslag gebruiken.</string>
+    <string name="settings_save_sync_light_states_all_on">Alle lichte inschakelen</string>
+    <string name="settings_save_sync_light_states_all_off">Alle lichte uitschakelen</string>
     <string name="game_context_menu_add_to_favorites">Toevoegen aan favorieten</string>
     <string name="game_context_menu_remove_from_favorites">Verwijderen uit favorieten</string>
     <string name="game_context_menu_resume">Hervatten</string>

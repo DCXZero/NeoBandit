@@ -15,6 +15,8 @@ data class SystemCoreConfig(
     /** NeoBandit: when a setting has this value, these other core options are set too. */
     val linkedSettings: Map<CoreVariable, List<CoreVariable>> = mapOf(),
     val statesSupported: Boolean = true,
+    /** NeoBandit: about 10 MB or more each, compressed: not synced unless asked for. */
+    val heavyStates: Boolean = false,
     val rumbleSupported: Boolean = false,
     val requiredBIOSFiles: List<String> = listOf(),
     val regionalBIOSFiles: Map<String, String> = mapOf(),

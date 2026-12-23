@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -13,12 +14,12 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.savesync.SaveSyncWork
 import com.swordfish.lemuroid.app.utils.android.ComposableLifecycle
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsListMultiSelect
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsSwitch
 import com.swordfish.lemuroid.app.utils.android.settings.booleanPreferenceState
 import com.swordfish.lemuroid.app.utils.android.settings.stringsSetPreferenceState
+import com.swordfish.lemuroid.lib.library.GameSystem
 
 @Composable
 fun SaveSyncSettingsScreen(
@@ -71,23 +72,20 @@ fun SaveSyncSettingsScreen(
                 enabled = saveSyncState.isConfigured && !isSyncInProgress,
             )
             LemuroidSettingsSwitch(
-                state = booleanPreferenceState(R.string.pref_key_save_sync_auto, default = false),
+                state = booleanPreferenceState(R.string.pref_key_save_sync_auto, default = true),
                 title = { Text(text = stringResource(id = R.string.settings_save_sync_enable_auto)) },
                 subtitle = { Text(text = stringResource(id = R.string.settings_save_sync_enable_auto_description)) },
                 enabled = saveSyncState.isConfigured && !isSyncInProgress,
             )
-            LemuroidSettingsListMultiSelect(
+            SaveSyncStatesSetting(
                 state =
                     stringsSetPreferenceState(
                         stringResource(R.string.pref_key_save_sync_cores),
-                        emptySet(),
+                        remember { GameSystem.defaultSyncedStates() },
                     ),
-                title = { Text(text = stringResource(id = R.string.settings_save_sync_include_states)) },
-                subtitle = { Text(text = stringResource(id = R.string.settings_save_sync_include_states_description)) },
-                entryValues = saveSyncState.coreNames,
-                entries = saveSyncState.coreVisibleNames,
+                light = saveSyncState.lightStates,
+                heavy = saveSyncState.heavyStates,
                 enabled = saveSyncState.isConfigured && !isSyncInProgress,
-                confirmButton = stringResource(id = R.string.ok),
             )
             LemuroidSettingsMenuLink(
                 title = { Text(text = stringResource(id = R.string.settings_save_sync_refresh)) },

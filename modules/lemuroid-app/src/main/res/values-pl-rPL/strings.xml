@@ -62,6 +62,11 @@
     <string name="settings_save_sync_include_saves_description">%1$s na urządzeniu</string>
     <string name="settings_save_sync_include_states">Synchronizuj stany</string>
     <string name="settings_save_sync_include_states_description">Wygodniejsze, ale cięższe i bardziej podatne na błędy; wybierz rdzenie/systemy, które chcesz zsynchronizować</string>
+    <string name="settings_save_sync_light_states">Lekkie</string>
+    <string name="settings_save_sync_heavy_states">Ciężkie</string>
+    <string name="settings_save_sync_heavy_states_warning">Każdy z tych stanów zajmuje około 10–20 MB. Ich synchronizacja może być powolna i zająć dużo miejsca w chmurze.</string>
+    <string name="settings_save_sync_light_states_all_on">Włącz wszystkie lekkie</string>
+    <string name="settings_save_sync_light_states_all_off">Wyłącz wszystkie lekkie</string>
     <string name="game_context_menu_add_to_favorites">Dodaj do ulubionych</string>
     <string name="game_context_menu_remove_from_favorites">Usuń z ulubionych</string>
     <string name="game_context_menu_resume">Wznów</string>

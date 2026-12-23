@@ -72,6 +72,16 @@ data class GameSystem(
         /** NeoBandit: cores of the systems shown in the app. */
         fun visibleCores(): List<CoreID> = CoreID.values().filter { findSystemForCore(it).isNotEmpty() }
 
+        /** NeoBandit: the cores whose states can be synced: only the heavy ones, or only the others. */
+        fun coresWithStates(heavy: Boolean): List<CoreID> =
+            visibleCores().filter { core ->
+                val configs = all().flatMap { it.systemCoreConfigs }.filter { it.coreID == core }
+                configs.any { it.statesSupported } && configs.any { it.heavyStates } == heavy
+            }
+
+        /** NeoBandit: the cores (their names) whose states are synced until the user chooses. */
+        fun defaultSyncedStates(): Set<String> = coresWithStates(heavy = false).map { it.coreName }.toSet()
+
         fun findSystemForCore(coreID: CoreID): List<GameSystem> =
             all().filter { system ->
                 system.systemCoreConfigs.any {
