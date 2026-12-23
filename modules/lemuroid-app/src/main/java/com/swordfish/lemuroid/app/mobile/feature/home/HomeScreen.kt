@@ -44,6 +44,7 @@ fun HomeScreen(
     viewModel: HomeViewModel,
     onGameClick: (Game) -> Unit,
     onGameLongClick: (Game) -> Unit,
+    onGameFavoriteToggle: (Game, Boolean) -> Unit,
 ) {
     val context = LocalContext.current
     val applicationContext = context.applicationContext
@@ -67,6 +68,7 @@ fun HomeScreen(
         state.value,
         onGameClick,
         onGameLongClick,
+        onGameFavoriteToggle,
     )
 }
 
@@ -76,6 +78,7 @@ private fun HomeScreen(
     state: HomeViewModel.UIState,
     onGameClicked: (Game) -> Unit,
     onGameLongClick: (Game) -> Unit,
+    onGameFavoriteToggle: (Game, Boolean) -> Unit,
 ) {
     val rows =
         listOf(state.recentGames, state.frequentGames, state.favoritesGames, state.discoveryGames)
@@ -98,6 +101,7 @@ private fun HomeScreen(
                 textSize,
                 onGameClicked,
                 onGameLongClick,
+                onGameFavoriteToggle,
             )
             HomeRow(
                 stringResource(id = R.string.home_frequently_played),
@@ -106,6 +110,7 @@ private fun HomeScreen(
                 textSize,
                 onGameClicked,
                 onGameLongClick,
+                onGameFavoriteToggle,
             )
             HomeRow(
                 stringResource(id = R.string.favorites),
@@ -114,6 +119,7 @@ private fun HomeScreen(
                 textSize,
                 onGameClicked,
                 onGameLongClick,
+                onGameFavoriteToggle,
             )
             HomeRow(
                 stringResource(id = R.string.discover),
@@ -122,6 +128,7 @@ private fun HomeScreen(
                 textSize,
                 onGameClicked,
                 onGameLongClick,
+                onGameFavoriteToggle,
             )
         }
     }
@@ -166,6 +173,7 @@ private fun HomeRow(
     textSize: LemuroidTextSize,
     onGameClicked: (Game) -> Unit,
     onGameLongClick: (Game) -> Unit,
+    onGameFavoriteToggle: (Game, Boolean) -> Unit,
 ) {
     // NeoBandit: a row that fills in (e.g. on first launch) fades in instead of popping up.
     AnimatedVisibility(
@@ -197,6 +205,7 @@ private fun HomeRow(
                         textSize = textSize,
                         onClick = { onGameClicked(game) },
                         onLongClick = { onGameLongClick(game) },
+                        onFavoriteToggle = { isFavorite -> onGameFavoriteToggle(game, isFavorite) },
                     )
                 }
             }

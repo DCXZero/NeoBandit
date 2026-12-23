@@ -2,7 +2,6 @@ package com.swordfish.lemuroid.app.mobile.shared.compose.ui
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -57,18 +56,13 @@ fun LemuroidGameListRow(
                         .padding(start = 8.dp),
                 game = game,
             )
-            Box(
-                modifier =
-                    Modifier
-                        .width(40.dp)
-                        .height(40.dp)
-                        .align(Alignment.CenterVertically),
-            ) {
-                FavoriteToggle(
-                    isToggled = game.isFavorite,
-                    onFavoriteToggle = onFavoriteToggle,
-                )
-            }
+            FavoriteToggle(
+                isToggled = game.isFavorite,
+                onFavoriteToggle = onFavoriteToggle,
+                touchSize = 40.dp,
+                starSize = 24.dp,
+                modifier = Modifier.align(Alignment.CenterVertically),
+            )
         }
     }
 }

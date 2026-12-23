@@ -1,40 +1,61 @@
 package com.swordfish.lemuroid.app.mobile.shared.compose.ui
 
-import androidx.compose.foundation.layout.fillMaxSize
+import android.content.Context
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconToggleButton
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.Dp
 import com.swordfish.lemuroid.R
 
+/** NeoBandit: the star that makes a game a favorite; empty when it isn't one. */
 @Composable
 fun FavoriteToggle(
     isToggled: Boolean,
     onFavoriteToggle: (Boolean) -> Unit,
+    touchSize: Dp,
+    starSize: Dp,
+    modifier: Modifier = Modifier,
 ) {
-    IconToggleButton(
-        checked = isToggled,
-        onCheckedChange = onFavoriteToggle,
-        modifier = Modifier.fillMaxSize(),
+    Box(
+        modifier =
+            modifier
+                .size(touchSize)
+                .clip(CircleShape)
+                .toggleable(value = isToggled, role = Role.Checkbox, onValueChange = onFavoriteToggle),
+        contentAlignment = Alignment.Center,
     ) {
-        val image =
-            if (isToggled) {
-                Icons.Default.Favorite
-            } else {
-                Icons.Default.FavoriteBorder
-            }
-        Icon(
-            image,
+        val star = if (isToggled) R.drawable.favorite_star else R.drawable.favorite_star_empty
+        Image(
+            bitmap = FavoriteStars.get(LocalContext.current, star),
             contentDescription = stringResource(R.string.favorites),
-            tint = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier.size(24.dp),
+            modifier = Modifier.size(starSize),
+            alpha = if (isToggled) 1f else EMPTY_STAR_ALPHA,
+            filterQuality = FilterQuality.Medium,
         )
     }
 }
+
+/** Each star is decoded once, not for every game. */
+private object FavoriteStars {
+    private val loaded = mutableMapOf<Int, ImageBitmap>()
+
+    fun get(
+        context: Context,
+        @DrawableRes id: Int,
+    ): ImageBitmap = loaded.getOrPut(id) { ImageBitmap.imageResource(context.resources, id) }
+}
+
+private const val EMPTY_STAR_ALPHA = 0.7f
