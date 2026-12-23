@@ -14,6 +14,15 @@
 /** The BIOS files the cores need: which ones the app knows, finds and is missing. */
 namespace lemuroid::bios {
 
+enum class Need {
+    /** Its games don't start without it. */
+    Required,
+    /** The core has a stand-in that runs fewer games. */
+    Recommended,
+    /** Only for the console's own start-up screen. */
+    Optional,
+};
+
 struct Bios {
     /** Its path in the system (BIOS) folder, e.g. "scph5501.bin" or "fbneo/neogeo.zip". */
     std::string libretroFileName;
@@ -31,6 +40,9 @@ struct Bios {
      * unrelated file with a common name ("firmware.bin") isn't taken.
      */
     std::optional<std::vector<int64_t>> sizes = std::nullopt;
+    Need need = Need::Required;
+    /** One file of a group is enough, e.g. any version of a console for the same region. */
+    std::string group = {};
 
     const std::string& displayName() const { return externalName ? *externalName : libretroFileName; }
 };
