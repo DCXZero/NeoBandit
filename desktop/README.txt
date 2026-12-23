@@ -28,8 +28,8 @@ Nintendo DS games hear your microphone while you hold L2 (1 on the keyboard). To
 which one, or turns it off. If they hear nothing, check that Windows lets desktop apps use it: Settings > Privacy > Microphone.
 
 Immersive mode, in Tools > Settings > Video and sound, fills the black bars with the picture's colors.
-Cloud saves, in the settings of the versions that have them, keeps your saves in Google Drive, shared with the Play Store
-version on Android.
+Cloud saves, in the settings of the versions that have them, keeps your saves in Google Drive, shared with NeoBandit
+on Android.
 
 Cheats: F4 during a game, or Game > Cheats. RetroArch's are downloaded, and you can add or import your own.
 

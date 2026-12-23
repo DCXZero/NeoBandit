@@ -83,6 +83,19 @@ for game in test.nes test.gb test.ws empty.vec "Pokémon (test).zip"; do
         else echo "ok    $game, run $try ($count colours)"; fi
     done
 done
+
+echo "== A save copied by hand"
+# Older than the autosave, but not the save the autosave was made with.
+save="dáta/saves/nes/test.srm"
+play() { timeout 100 "$EXE" --data dáta --cores "$APP/cores" --frames 400 games/test.nes > /dev/null 2>&1; }
+mkdir -p "$(dirname "$save")"
+head -c 8192 /dev/urandom > "$save"
+play
+play; grep -q "Autosave loaded" dáta/log.txt || fail "the same save: autosave not loaded"
+touch "$save"; play; grep -q "Autosave loaded" dáta/log.txt || fail "the same save with a new date: autosave not loaded"
+head -c 8192 /dev/urandom > "$save"; touch -d 2020-01-01 "$save"
+play; grep -q "Autosave loaded" dáta/log.txt && fail "a copied save: the autosave was loaded"
+grep -q "starting from the save" dáta/log.txt || fail "a copied save: not used"
 grep -h "Graphics:\|Sound:\|Screen:" "test.nes-1.log"
 rm -f picture.bmp
 [[ $failures == 0 ]] && echo "all checks passed"

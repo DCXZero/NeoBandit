@@ -464,10 +464,7 @@ QWidget* SettingsDialog::gamesPage() {
     }));
     fast->row("Lower volume", lower);
     auto* saves = new Card("Autosave");
-    saves->add(check("Autosave on exit", settings.autoSave(), [this](bool on) {
-        settings.setAutoSave(on);
-        if (on) QMessageBox::information(this, "Autosave on exit", text("autosave_import_warning"));
-    }));
+    saves->add(check("Autosave on exit", settings.autoSave(), [this](bool on) { settings.setAutoSave(on); }));
     saves->note("Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.");
     saves->row("While playing", choice({{0, "Off"}, {5, "Every 5 minutes"}, {10, "Every 10 minutes"}, {15, "Every 15 minutes"},
                                                    {20, "Every 20 minutes"}, {25, "Every 25 minutes"}, {30, "Every 30 minutes"}}, settings.autoSaveMinutes(),

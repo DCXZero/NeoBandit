@@ -33,8 +33,6 @@ namespace app {
 namespace {
 
 constexpr auto BATTERY_SAVE_INTERVAL = std::chrono::seconds(10);
-/** Between a game's save and its autosave, which are written one after the other when it ends. */
-constexpr int64_t SAVE_NEWER_MS = 60000;
 constexpr auto STABLE_START = std::chrono::seconds(10);
 constexpr int RESTORE_ATTEMPTS = 10, FRAMES_BETWEEN_ATTEMPTS = 12;
 
@@ -225,6 +223,7 @@ void Session::step() {
     lastStep = now;
     if (autoSave.every > 0 && sinceAutoSave >= std::chrono::minutes(autoSave.every)) {
         sinceAutoSave = {};
+        writeBatterySave();
         writeAutoSave(false);
     }
 }
@@ -283,6 +282,7 @@ std::function<bool()> Session::takeState(const std::string& name) {
     if (state.empty()) return {};
     auto metadata = saves::encodeMetadata({
         .diskIndex = engine().currentDisk(), .version = file.config->statesVersion, .coreName = file.core->coreName,
+        .saveCrc = batterySave.empty() ? std::nullopt : std::optional(saves::saveCrc(batterySave.data(), batterySave.size())),
     });
     return [state = std::move(state), metadata = std::move(metadata), folder = statesFolder, name] {
         const auto encoded = lemuroid::statefiles::encodeRzip(state.data(), state.size());
@@ -342,13 +342,19 @@ void Session::prepareAutoSave() {
         autoSaveUnused = true;
         return;
     }
-    // The game's own save is newer: it came from another device, or the app ended before it could make an autosave. The
-    // autosave has an older one inside, which would take its place.
+    // The game's own save isn't the one it had then: it was copied, imported or synced, or the app ended before it could
+    // make an autosave. The autosave has the other one inside, which would take its place.
     const auto own = files::exists(files::join(savesFolder, saves::saveRamName(file.fileName))) ? saves::saveRamName(file.fileName) : saves::savName(file.fileName);
-    const auto saved = files::modifiedTimeMs(files::join(savesFolder, own)), kept = files::modifiedTimeMs(files::join(statesFolder, name));
-    if (kept > 0 && saved > kept + SAVE_NEWER_MS) {
+    const auto savePath = files::join(savesFolder, own);
+    const auto kept = files::modifiedTimeMs(files::join(statesFolder, name));
+    const auto save = kept > 0 ? readFile(savePath) : std::nullopt;
+    std::optional<std::string> crc;
+    if (const auto text = readFile(files::join(statesFolder, saves::metadataName(name)))) {
+        crc = saves::decodeMetadata(std::string(text->begin(), text->end())).saveCrc;
+    }
+    if (save && saves::saveReplacesAutoSave(crc, save->data(), save->size(), files::modifiedTimeMs(savePath), kept)) {
         autoSaveUnused = true;
-        message = "The game's own save is newer than the autosave: starting from it";
+        message = "The game's save isn't the autosave's: starting from the save";
         logLine(message);
         return;
     }
