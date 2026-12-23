@@ -1,6 +1,6 @@
-# NeoBandit: builds the Windows test zip and tries it on Windows, on each push to the desktop branch
-# or by hand (GitHub > Actions > "Windows app" > "Run workflow").
-name: Windows app
+# NeoBandit: builds the test versions for Windows and Linux and tries them there, on each push to the desktop branch
+# or by hand (GitHub > Actions > "Desktop app" > "Run workflow").
+name: Desktop app
 
 on:
   workflow_dispatch:
@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   build:
-    name: Build
+    name: Build for Windows
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
@@ -56,7 +56,7 @@ jobs:
             echo "::warning::No GOOGLE_DESKTOP_CLIENT_ID or GOOGLE_DESKTOP_CLIENT_SECRET: built without cloud saves"
           fi
       - name: Add the cores
-        run: desktop/package-windows.sh build-desktop/neobandit.exe neobandit-windows.zip
+        run: desktop/package.sh build-desktop/neobandit.exe neobandit-windows.zip
       - uses: actions/upload-artifact@v7
         with:
           name: neobandit-windows
@@ -88,3 +88,68 @@ jobs:
         with:
           name: test-results
           path: results
+
+  build-linux:
+    name: Build for Linux
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch the engine's headers
+        run: git submodule update --init --depth 1 modules/libretrodroid/src/main/cpp/libretro/libretro-common
+      # The first line is Qt's, the second SDL's: each leaves out what it doesn't find.
+      - name: Install the libraries
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends ninja-build zlib1g-dev \
+            libgl-dev libegl-dev libfontconfig-dev libfreetype-dev libssl-dev libx11-dev libx11-xcb-dev libsm-dev libice-dev libxcb1-dev libxcb-cursor-dev libxcb-icccm4-dev libxcb-image0-dev libxcb-keysyms1-dev libxcb-randr0-dev libxcb-render-util0-dev libxcb-shape0-dev libxcb-shm0-dev libxcb-sync-dev libxcb-util-dev libxcb-xfixes0-dev libxcb-xinerama0-dev libxcb-xkb-dev libxkbcommon-dev libxkbcommon-x11-dev \
+            libasound2-dev libpulse-dev libpipewire-0.3-dev libudev-dev libdbus-1-dev libusb-1.0-0-dev
+      # Kept until its script changes.
+      - name: Qt from the last time
+        id: qt
+        uses: actions/cache@v4
+        with:
+          path: qt/linux
+          key: qt-linux-${{ hashFiles('desktop/build-qt.sh') }}
+      - name: Build Qt
+        if: steps.qt.outputs.cache-hit != 'true'
+        run: desktop/build-qt.sh qt linux
+      - name: Build
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_DESKTOP_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_DESKTOP_CLIENT_SECRET }}
+        run: |
+          cmake -S desktop -B build-desktop -G Ninja -DQt6_DIR="$PWD/qt/linux/lib/cmake/Qt6" \
+            -DNEOBANDIT_GOOGLE_CLIENT_ID="$GOOGLE_CLIENT_ID" -DNEOBANDIT_GOOGLE_CLIENT_SECRET="$GOOGLE_CLIENT_SECRET"
+          for driver in PULSEAUDIO PIPEWIRE ALSA; do
+            grep -rqs "define SDL_AUDIO_DRIVER_$driver 1" build-desktop/_deps/sdl3-build/ || { echo "::error::No $driver sound"; exit 1; }
+          done
+          ninja -C build-desktop neobandit
+          strip build-desktop/neobandit
+      - name: Add the cores
+        run: desktop/package.sh build-desktop/neobandit neobandit-linux.tar.xz
+      - uses: actions/upload-artifact@v7
+        with:
+          name: neobandit-linux
+          path: neobandit-linux.tar.xz
+
+  test-linux:
+    name: Test on Linux
+    needs: build-linux
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
+        with:
+          name: neobandit-linux
+      - name: Run the app
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends xvfb libgl1-mesa-dri libglx-mesa0 libegl-mesa0
+          tar -xf neobandit-linux.tar.xz
+          ! ldd NeoBandit/neobandit | grep "not found"
+          SDL_AUDIO_DRIVER=dummy xvfb-run -a -s "-screen 0 1280x800x24" desktop/test-app.sh NeoBandit results-linux
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: test-results-linux
+          path: results-linux

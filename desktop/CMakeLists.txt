@@ -105,6 +105,9 @@ if(WIN32)
 else()
     find_package(Threads REQUIRED)
     target_link_libraries(neobandit PRIVATE Threads::Threads)
+    # The libraries that come with the app, also for each other.
+    set_target_properties(neobandit PROPERTIES BUILD_WITH_INSTALL_RPATH ON INSTALL_RPATH "$ORIGIN/lib")
+    target_link_options(neobandit PRIVATE -Wl,--disable-new-dtags)
 endif()
 
 # The game database and the names of the covers, next to the app as in the zip.

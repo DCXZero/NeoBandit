@@ -1,10 +1,12 @@
-NeoBandit for Windows - test version
-====================================
+NeoBandit for Windows and Linux - test version
+==============================================
 
-Needs 64-bit Windows 10 or 11 and a graphics driver with OpenGL 3 or newer.
+Needs a graphics driver with OpenGL 3 or newer, and 64-bit Windows 10 or 11, or a 64-bit Linux from 2024 on, such as
+Linux Mint 22 or Ubuntu 24.04.
 
-1. Unzip this folder anywhere.
-2. Start NeoBandit.exe. Windows may warn that the app isn't known: More info > Run anyway.
+1. Extract this folder anywhere.
+2. Windows: start NeoBandit.exe. Windows may warn that the app isn't known: More info > Run anyway.
+   Linux: start neobandit.
 3. Choose your games folder. The library finds the games in it, and in the folders inside.
 
 Double-click a game to play it. Ctrl+O, or dropping a file on the window, opens a game that isn't in the library.
@@ -18,7 +20,7 @@ Keyboard: WASD or the arrows to move, Z X C V for A B Y X (on PlayStation: Cross
 Square, Circle, Triangle), or J K L I in their places on the controller, Enter is Start and Backspace is Select.
 Space held is fast-forward, and Tab turns it on and off. T held is turbo.
 F2 next video filter, F3 FPS, F4 cheats, F5 save state, F6 load state, F7 next state slot, F8 screenshot. Mute has no key until you give it one.
-Screenshots go to Pictures\Screenshots\NeoBandit; Tools > Settings > General changes it.
+Screenshots go to Pictures > Screenshots > NeoBandit; Tools > Settings > General changes it.
 Gamepads work when plugged in, before or during a game: Xbox and others with XInput, PlayStation and
 Switch (not Switch 2). Their Guide, PS or Home button opens the game's menu.
 
@@ -36,7 +38,7 @@ Cheats: F4 during a game, or Game > Cheats. RetroArch's are downloaded, and you 
 A folder named after its system ("PSX", "Dreamcast", "FBNeo"...) tells which system its games are for.
 Games that aren't recognized, and aren't in such a folder, don't show up in the library.
 
-Your files are in Documents\NeoBandit (File > Open the NeoBandit folder), laid out as on Android:
+Your files are in Documents, in NeoBandit (File > Open the NeoBandit folder), laid out as on Android:
   ROMS      your games, if you want them there: other folders can be added in the settings
   bios      BIOS files, for the systems that need them
   saves     the games' own saves
@@ -46,8 +48,8 @@ Your files are in Documents\NeoBandit (File > Open the NeoBandit folder), laid o
   custom-covers  the covers you chose
   remaps    optional: RetroArch's .rmp files, to change one game's buttons (remaps/FinalBurn Neo/mslug3.rmp)
   settings.ini, playtime.json   settings; favorites, play time and names
-What can be made or downloaded again is in AppData\Local\NeoBandit: covers, the games list and log.txt.
-To keep everything next to NeoBandit.exe instead, make an empty file called portable.txt there.
+What can be made or downloaded again is in AppData\Local\NeoBandit (Linux: ~/.local/share/NeoBandit): covers, the games list and log.txt.
+To keep everything next to the app instead, make an empty file called portable.txt there.
 Up to test 10 those folders were called Lemuroid-S: rename them to NeoBandit to keep your saves and settings.
 Saves can be copied from there and back. States only
 load when both devices have the same version of the core.
