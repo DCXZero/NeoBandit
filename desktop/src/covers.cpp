@@ -50,15 +50,6 @@ QImage scaledDown(QImageReader& reader) {
 
 } // namespace
 
-const std::array<Artwork, 3>& artworks() {
-    static const std::array<Artwork, 3> all = {{
-        {"boxart", "Game cover", "boxarts", "Named_Boxarts"},
-        {"snap", "In-game screenshot", "screenshots", "Named_Snaps"},
-        {"title", "Title screen", "titles", "Named_Titles"},
-    }};
-    return all;
-}
-
 Covers::Covers(QString folder, QString list, QObject* parent)
         : QObject(parent), root(std::move(folder)), listFile(std::move(list)), network(new QNetworkAccessManager(this)) {
     // In KB.

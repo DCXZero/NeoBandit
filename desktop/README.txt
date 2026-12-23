@@ -19,6 +19,11 @@ Screenshots go to Pictures\Screenshots\Lemuroid-S; File > Settings > General cha
 Gamepads work when plugged in, before or during a game: Xbox and others with XInput, PlayStation and
 Switch (not Switch 2). Their Guide, PS or Home button opens the game's menu.
 
+Artwork is downloaded as games are shown. File > Import RetroArch artwork copies what RetroArch already has.
+Colors: File > Settings > General has the dark and light themes, the app's color and pure black.
+Nintendo DS games hear your microphone while you hold L2 (1 on the keyboard). File > Settings > Video and sound chooses
+which one, or turns it off. If they hear nothing, check that Windows lets desktop apps use it: Settings > Privacy > Microphone.
+
 Cheats: F4 during a game, or Game > Cheats. RetroArch's are downloaded, and you can add or import your own.
 
 A folder named after its system ("PSX", "Dreamcast", "FBNeo"...) tells which system its games are for.

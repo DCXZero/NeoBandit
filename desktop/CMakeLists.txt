@@ -55,6 +55,7 @@ qt_add_executable(lemuroid WIN32
         src/controlspage.cpp
         src/gamepadpicture.cpp
         src/covers.cpp
+        src/coversimport.cpp
         src/datafolder.cpp
         src/detailspanel.cpp
         src/gamefile.cpp
@@ -74,6 +75,7 @@ qt_add_executable(lemuroid WIN32
         src/settingsdialog.cpp
         src/statesdialog.cpp
         src/messages.cpp
+        src/microphone.cpp
         src/veil.cpp
         src/systemstats.cpp
         src/texts.cpp
@@ -103,7 +105,8 @@ add_custom_command(TARGET lemuroid POST_BUILD
 # cmake -DLEMUROID_APP_TESTS=ON, then run lemuroid_app_tests.
 option(LEMUROID_APP_TESTS "Build the controls' tests" OFF)
 if(LEMUROID_APP_TESTS)
-    add_executable(lemuroid_app_tests tests/controls_test.cpp tests/linuxgpu_test.cpp src/bindings.cpp src/controls.cpp src/linuxgpu.cpp)
+    add_executable(lemuroid_app_tests tests/controls_test.cpp tests/linuxgpu_test.cpp tests/coversimport_test.cpp tests/microphone_test.cpp
+            src/bindings.cpp src/controls.cpp src/coversimport.cpp src/linuxgpu.cpp src/microphone.cpp)
     target_include_directories(lemuroid_app_tests PRIVATE src ${REPO}/native/shared/third_party)
     target_link_libraries(lemuroid_app_tests PRIVATE libretrodroid_core lemuroid_shared SDL3::SDL3-static Qt6::Core)
 endif()

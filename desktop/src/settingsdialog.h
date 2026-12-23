@@ -46,6 +46,7 @@ signals:
     void foldersChanged();
     void coversChanged();
     void downloadAllCovers();
+    void importCovers();
     void downloadAllCheats();
     /** What the game that runs uses. */
     void playChanged();

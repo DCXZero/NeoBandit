@@ -6,6 +6,8 @@
 #include <QMainWindow>
 #include <QPointer>
 
+#include <atomic>
+#include <functional>
 #include <memory>
 #include <optional>
 #include <string>
@@ -79,7 +81,9 @@ private:
     void rebuildLibrary();
     QStringList folders() const;
     void openLastGame();
+    void waitFor(const QString& text, std::atomic<bool>* cancelled, const std::function<void()>& task);
     void importSaves(const QString& source);
+    void importCovers();
     void checkForUpdates(bool asked);
     void addGamesFolder();
     void addFolder(const QString& folder);

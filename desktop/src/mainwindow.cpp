@@ -45,6 +45,7 @@
 #include "aboutdialog.h"
 #include "cheatsdialog.h"
 #include "controlspage.h"
+#include "coversimport.h"
 #include "gamemenu.h"
 #include "keys.h"
 #include "messages.h"
@@ -94,8 +95,8 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     setAcceptDrops(true);
     // Right-clicking the toolbar would hide it: View does.
     setContextMenuPolicy(Qt::NoContextMenu);
-    applyTheme(settings.theme());
-    connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, [this] { applyTheme(settings.theme()); }, Qt::QueuedConnection);
+    applyTheme(settings.look());
+    connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, [this] { applyTheme(settings.look()); }, Qt::QueuedConnection);
     if (!options.library.empty()) settings.setGameFolders({QDir::fromNativeSeparators(QString::fromStdString(options.library))});
 
     view = new GameView;
@@ -191,7 +192,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         updateBackground();
         // Its colour may have been changed in the system's settings.
         if (state == Qt::ApplicationActive && accentChanged()) {
-            applyTheme(settings.theme());
+            applyTheme(settings.look());
             updateEmptyText();
         }
     });
@@ -280,6 +281,7 @@ void MainWindow::createMenus() {
     file->addAction("Re&build library", this, &MainWindow::rebuildLibrary);
     file->addAction("&Download all artwork", this, [this] { covers.downloadAll(library.games()); });
     file->addAction("Download all &cheats", this, [this] { cheatDownloads.start(library.games()); });
+    file->addAction("Import RetroArch ar&twork...", this, &MainWindow::importCovers);
     auto* importMenu = file->addMenu("&Import saves");
     importMenu->addAction("From a &folder...", this, [this] {
         const auto folder = QFileDialog::getExistingDirectory(this, "Choose the other emulator's folder, or the one with its saves");
@@ -693,35 +695,57 @@ void MainWindow::checkForUpdates(bool asked) {
     updates.check();
 }
 
-void MainWindow::importSaves(const QString& source) {
-    if (launches > 0) {
-        // It would write its own over them when it closes.
-        QMessageBox::information(this, NAME, "Close the game first.");
-        return;
-    }
-    QProgressDialog waiting("Importing saves...", QString(), 0, 0, this);
+/** Does it on another thread, with nothing else starting meanwhile. [cancelled]: set by its button; null: there's none. */
+void MainWindow::waitFor(const QString& text, std::atomic<bool>* cancelled, const std::function<void()>& task) {
+    QProgressDialog waiting(text, cancelled != nullptr ? "Cancel" : QString(), 0, 0, QApplication::activeWindow());
     waiting.setWindowTitle(NAME);
     waiting.setWindowModality(Qt::ApplicationModal);
     waiting.setMinimumDuration(0);
-    // Nothing else may start meanwhile: only the work's end closes it.
+    // Only the work's end closes it.
+    waiting.setAutoClose(false);
     waiting.setWindowFlags(Qt::Dialog | Qt::CustomizeWindowHint | Qt::WindowTitleHint);
-    ImportResult result;
-    const auto games = library.games();
-    const std::unique_ptr<QThread> work(QThread::create([&] {
-        try {
-            result = app::importSaves(source, data, library, games);
-        } catch (const std::exception& problem) {
-            logLine(std::string("Import: ") + problem.what());
-            result.failed = true;
-        }
-    }));
+    if (cancelled != nullptr) connect(&waiting, &QProgressDialog::canceled, this, [cancelled] { *cancelled = true; });
+    const std::unique_ptr<QThread> work(QThread::create(task));
     QEventLoop loop;
     connect(work.get(), &QThread::finished, &loop, &QEventLoop::quit);
     work->start();
     waiting.show();
     loop.exec();
     work->wait();
-    waiting.reset();
+}
+
+void MainWindow::importCovers() {
+    // From the menu or the settings.
+    QPointer<QWidget> parent = QApplication::activeWindow();
+    const auto folder = QFileDialog::getExistingDirectory(parent, "Choose RetroArch's folder, or its thumbnails folder", retroArchThumbnails());
+    if (folder.isEmpty()) return;
+    CoversImport result;
+    std::atomic<bool> cancelled {false};
+    waitFor("Importing artwork...", &cancelled, [&] { result = importRetroArchCovers(folder, QString::fromStdString(data.covers()), cancelled); });
+    covers.retry();
+    if (!result.found) return warn(parent, "There's no artwork from RetroArch in that folder. It's in RetroArch's \"thumbnails\" folder.");
+    QStringList lines {result.copied == 1 ? QString("Imported 1 picture.") : QString("Imported %1 pictures.").arg(result.copied)};
+    if (result.kept > 0) lines << QString("%1 were already here, and weren't replaced.").arg(result.kept);
+    if (result.failed > 0) warn(parent, (lines << QString("%1 couldn't be copied. Is the disk full?").arg(result.failed)).join("\n\n"));
+    else QMessageBox::information(parent, NAME, lines.join("\n\n"));
+}
+
+void MainWindow::importSaves(const QString& source) {
+    if (launches > 0) {
+        // It would write its own over them when it closes.
+        QMessageBox::information(this, NAME, "Close the game first.");
+        return;
+    }
+    ImportResult result;
+    const auto games = library.games();
+    waitFor("Importing saves...", nullptr, [&] {
+        try {
+            result = app::importSaves(source, data, library, games);
+        } catch (const std::exception& problem) {
+            logLine(std::string("Import: ") + problem.what());
+            result.failed = true;
+        }
+    });
 
     QStringList lines;
     if (result.failed) lines << "Some saves couldn't be written. Is the disk full?";
@@ -761,7 +785,7 @@ void MainWindow::chooseGame() {
 void MainWindow::showSettings(bool atControls) {
     SettingsDialog dialog(settings, data, gamepads, playingSystem, this);
     if (atControls) dialog.showControls();
-    connect(&dialog, &SettingsDialog::themeChanged, this, [this] { applyTheme(settings.theme()); updateEmptyText(); });
+    connect(&dialog, &SettingsDialog::themeChanged, this, [this] { applyTheme(settings.look()); updateEmptyText(); });
     auto& controls = dialog.controls();
     connect(&controls, &ControlsPage::changed, this, &MainWindow::updateControls);
     connect(&controls, &ControlsPage::listen, this, [this](const QString& gamepad) { player->listenTo(gamepad.toStdString()); });
@@ -776,6 +800,7 @@ void MainWindow::showSettings(bool atControls) {
     };
     connect(&dialog, &SettingsDialog::coversChanged, this, updateCovers);
     connect(&dialog, &SettingsDialog::downloadAllCovers, this, [this] { covers.downloadAll(library.games()); });
+    connect(&dialog, &SettingsDialog::importCovers, this, &MainWindow::importCovers);
     connect(&dialog, &SettingsDialog::downloadAllCheats, this, [this] { cheatDownloads.start(library.games()); });
     connect(&dialog, &SettingsDialog::playChanged, this, &MainWindow::updatePlay);
     connect(&dialog, &SettingsDialog::checkForUpdates, this, [this] { checkForUpdates(true); });
@@ -784,7 +809,7 @@ void MainWindow::showSettings(bool atControls) {
         updateControls();
         updatePlay();
         updateCovers();
-        applyTheme(settings.theme());
+        applyTheme(settings.look());
         updateView();
         updateEmptyText();
     });
@@ -1364,6 +1389,7 @@ void MainWindow::updatePlay() {
     auto play = settings.play();
     if (muted) play.volume = 0;
     player->setPlay(play);
+    chooseMicrophone(settings.microphone().toStdString());
 }
 
 void MainWindow::showActivity() {

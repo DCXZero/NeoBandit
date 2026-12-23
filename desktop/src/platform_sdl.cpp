@@ -20,6 +20,7 @@
 #endif
 
 #include "audiooutput.h"
+#include "microphone.h"
 #include "platform.h"
 #include "util/files.h"
 
@@ -175,7 +176,10 @@ std::unique_ptr<AudioOutput> createAudioOutput() { return std::make_unique<SdlAu
 // Desktop cores open files themselves.
 bool vfsInterface(retro_vfs_interface_info*) { return false; }
 
-bool microphoneInterface(retro_microphone_interface*) { return false; }
+bool microphoneInterface(retro_microphone_interface* microphone) {
+    app::fillMicrophoneInterface(*microphone);
+    return true;
+}
 
 } // namespace platform
 

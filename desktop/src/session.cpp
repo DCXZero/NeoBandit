@@ -148,7 +148,7 @@ void Session::startCore(const std::string& coresFolder,
     prepareAutoSave();
 
     engine().create(3, native(corePath), native(data.bios()), native(coreSaves), variables,
-                    shaderConfig(file.system->id, filter), refreshRate, false, false, false,
+                    shaderConfig(file.system->id, filter), refreshRate, false, false, file.config->supportsMicrophone,
                     file.config->skipDuplicateFrames, std::nullopt, "en");
     engine().loadGameFromPath(native(file.path));
     loadBatterySave();

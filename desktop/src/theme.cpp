@@ -9,6 +9,8 @@
 #include <QPainter>
 #include <QPalette>
 #include <QStyleHints>
+#include <optional>
+
 #ifdef _WIN32
 #include <windows.h>
 #endif
@@ -44,10 +46,47 @@ Accent systemAccent() {
     return {};
 }
 
-Accent accentInUse;
+struct Preset {
+    const char *id, *name;
+    Accent accent;
+};
+// Android's (LemuroidTheme.kt), made as there with Material's tones: [light] is its dark theme's accent and [dark] its light theme's.
+// [base] is the colour itself, darker where white letters couldn't be read on it.
+constexpr Preset PRESETS[] = {
+    {"default", "Lemuroid-S", {0xff0067b8, 0xff4bb2ff, 0xff006399}},
+    {"red", "Red", {0xffd82f2d, 0xffffb4ac, 0xffab342e}},
+    {"orange", "Orange", {0xfffb8c00, 0xffffb77b, 0xff8f4e00}},
+    {"yellow", "Yellow", {0xfffdd835, 0xffe9c400, 0xff705d00}},
+    {"green", "Green", {0xff0c8426, 0xff73dd73, 0xff006e1c}},
+    {"teal", "Teal", {0xff008073, 0xff00dec9, 0xff006b5f}},
+    {"cyan", "Cyan", {0xff007e8d, 0xff00daf4, 0xff006876}},
+    {"blue", "Blue", {0xff0074ca, 0xffa2c9ff, 0xff0060a8}},
+    {"indigo", "Indigo", {0xff3949ab, 0xffbbc3ff, 0xff3c51cd}},
+    {"purple", "Purple", {0xff7737d0, 0xffd6baff, 0xff7737d0}},
+    {"pink", "Pink", {0xffc430ad, 0xffffc2eb, 0xffc430ad}},
+};
+
+/** Nothing when the system's isn't used. */
+std::optional<Accent> systemInUse;
+
+Accent accentOf(const QString& id) {
+    for (const auto& preset : PRESETS) if (id == preset.id) return preset.accent;
+    const auto system = systemAccent();
+    systemInUse = system;
+    return system == Accent {} ? PRESETS[0].accent : system;
+}
+
+/** As on Android: cards and bars stay a little lighter, to be seen. */
+Colors pureBlack(Colors colors) {
+    colors.window = colors.base = 0xff000000;
+    colors.raised = 0xff141414;
+    colors.hover = 0xff242424;
+    colors.line = 0xff222222;
+    colors.text = 0xffffffff;
+    return colors;
+}
 
 Colors withAccent(Colors colors, const Accent& accent, bool dark) {
-    if (accent == Accent {}) return colors;
     colors.highlight = accent.base;
     // Some colours are too light for white letters.
     colors.highlightedText = qGray(accent.base) > 150 ? 0xff000000 : 0xffffffff;
@@ -114,6 +153,7 @@ const char* const STYLE = R"(
     QListWidget#sidebar::item:hover:enabled:!selected { background: @hover; }
     QListWidget#sidebar::item:selected { background: @highlight; color: @highlightedText; }
     QFrame#card { background: @window; border: 1px solid @line; border-radius: 12px; }
+    QListWidget#folders { border: 1px solid @line; border-radius: 6px; padding: 4px; }
     QListWidget#states { background: @window; outline: 0; }
     QSplitter::handle { background: @line; }
     QStatusBar { background: @window; color: @muted; border-top: 1px solid @line; }
@@ -137,7 +177,7 @@ const char* const STYLE = R"(
     QComboBox:hover { background: @hover; }
     QComboBox::drop-down { border: 0; width: 24px; }
     QComboBox::down-arrow { image: url(:/icons/arrow.png); width: 18px; height: 18px; }
-    QComboBox QAbstractItemView { selection-background-color: @hover; selection-color: @text; }
+    QComboBox QAbstractItemView { border: 1px solid @line; selection-background-color: @hover; selection-color: @text; }
     QHeaderView::section { background: @window; color: @muted; border: 0; border-bottom: 1px solid @line; padding: 6px 8px; }
 
     QSlider { min-height: 20px; }
@@ -217,7 +257,16 @@ protected:
 
 } // namespace
 
-void applyTheme(const QString& theme) {
+std::vector<AccentColor> accentColors() {
+    std::vector<AccentColor> colors;
+    for (const auto& preset : PRESETS) colors.push_back({preset.id, preset.name, QColor::fromRgb(preset.accent.base)});
+    return colors;
+}
+
+bool systemHasAccent() { return systemAccent() != Accent {}; }
+
+void applyTheme(const Look& look) {
+    const auto& theme = look.theme;
     auto* hints = QGuiApplication::styleHints();
     // Also the windows' title bars.
     if (theme == "dark") hints->setColorScheme(Qt::ColorScheme::Dark);
@@ -225,8 +274,8 @@ void applyTheme(const QString& theme) {
     else hints->unsetColorScheme();
     // Some Linux desktops don't say.
     const bool dark = theme == "dark" || (theme != "light" && hints->colorScheme() != Qt::ColorScheme::Light);
-    accentInUse = systemAccent();
-    const auto colors = withAccent(dark ? DARK : LIGHT, accentInUse, dark);
+    systemInUse.reset();
+    const auto colors = withAccent(!dark ? LIGHT : look.pureBlack ? pureBlack(DARK) : DARK, accentOf(look.color), dark);
     QApplication::setPalette(paletteOf(colors));
     static auto* roundMenus = [] {
         auto* filter = new RoundMenus(qApp);
@@ -237,7 +286,7 @@ void applyTheme(const QString& theme) {
     qApp->setStyleSheet(styleOf(colors, dark));
 }
 
-bool accentChanged() { return systemAccent() != accentInUse; }
+bool accentChanged() { return systemInUse && systemAccent() != *systemInUse; }
 
 QIcon icon(const QString& name) { return QIcon(new TintedIcon(":/icons/" + name + ".png")); }
 

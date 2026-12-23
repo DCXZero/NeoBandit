@@ -10,23 +10,17 @@
 #include <QSet>
 #include <QThreadPool>
 
-#include <array>
 #include <deque>
 #include <memory>
 #include <mutex>
 
+#include "artwork.h"
 #include "library.h"
 #include "library/covers.h"
 
 class QNetworkAccessManager;
 
 namespace app {
-
-/** What the library shows of each game: what's stored, its name, and its folder here and on libretro's server. */
-struct Artwork {
-    const char *id, *name, *folder, *onlineFolder;
-};
-const std::array<Artwork, 3>& artworks();
 
 /**
  * Box art, screenshots or title screens, in covers/<system>/boxarts/<game>.png as on Android: read from there, else downloaded from

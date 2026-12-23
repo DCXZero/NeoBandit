@@ -14,7 +14,9 @@
 
 #include "bindings.h"
 #include "coreoptions/coreoptions.h"
+#include "microphone.h"
 #include "player.h"
+#include "theme.h"
 
 namespace app {
 
@@ -55,6 +57,12 @@ public:
     /** "system", "dark" or "light". */
     QString theme() const { return store.value("app/theme", "system").toString(); }
     void setTheme(const QString& theme) { store.setValue("app/theme", theme); }
+    /** "system" or one of accentColors(). */
+    QString accentColor() const { return store.value("app/color", "system").toString(); }
+    void setAccentColor(const QString& color) { store.setValue("app/color", color); }
+    bool pureBlack() const { return store.value("app/pureBlack", false).toBool(); }
+    void setPureBlack(bool on) { store.setValue("app/pureBlack", on); }
+    Look look() const { return {theme(), accentColor(), pureBlack()}; }
     /** The part of the library shown first: a GameFilter::Kind other than Group. */
     int startScreen() const { return qBound(0, store.value("app/startScreen", 0).toInt(), 2); }
     void setStartScreen(int kind) { store.setValue("app/startScreen", kind); }
@@ -93,6 +101,9 @@ public:
     /** 0 to 100. */
     int volume() const { return qBound(0, store.value("audio/volume", 50).toInt(), 100); }
     void setVolume(int volume) { store.setValue("audio/volume", volume); }
+    /** See chooseMicrophone(). */
+    QString microphone() const { return store.value("audio/microphone", QString::fromStdString(DEFAULT_MICROPHONE)).toString(); }
+    void setMicrophone(const QString& name) { store.setValue("audio/microphone", name); }
 
     /** By default in the user's pictures. */
     QString screenshots() const {

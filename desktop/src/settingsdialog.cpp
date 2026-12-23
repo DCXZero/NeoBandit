@@ -17,6 +17,7 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
+#include <QPainter>
 #include <QPushButton>
 #include <QScrollArea>
 #include <QSlider>
@@ -32,8 +33,11 @@
 #include "bios/bios.h"
 #include "coreoptions/coreoptions.h"
 #include "covers.h"
+#include "keys.h"
 #include "messages.h"
+#include "microphone.h"
 #include "texts.h"
+#include "theme.h"
 
 namespace catalog = lemuroid::catalog;
 namespace coreoptions = lemuroid::coreoptions;
@@ -190,6 +194,7 @@ QWidget* SettingsDialog::libraryPage() {
     auto* layout = new QVBoxLayout(page);
     layout->addWidget(new QLabel("<b>Games folders</b>"));
     auto* folders = new QListWidget;
+    folders->setObjectName("folders");
     for (const auto& folder : settings.gameFolders()) folders->addItem(QDir::toNativeSeparators(folder));
     layout->addWidget(folders, 1);
     layout->addWidget(note("Games in " + native(data.roms()) + " are found too."));
@@ -235,7 +240,10 @@ QWidget* SettingsDialog::libraryPage() {
     connect(covers, &QPushButton::clicked, this, &SettingsDialog::downloadAllCovers);
     auto* cheats = plainButton("Download cheats for every game");
     connect(cheats, &QPushButton::clicked, this, &SettingsDialog::downloadAllCheats);
+    auto* retroArch = plainButton("Import RetroArch artwork...");
+    connect(retroArch, &QPushButton::clicked, this, &SettingsDialog::importCovers);
     downloads->addWidget(covers);
+    downloads->addWidget(retroArch);
     downloads->addWidget(cheats);
     downloads->addStretch();
     layout->addLayout(downloads);
@@ -284,6 +292,18 @@ QCheckBox* SettingsDialog::check(const QString& name, bool on, const std::functi
     return box;
 }
 
+/** A round sample of a colour. */
+QIcon dot(const QColor& color) {
+    QPixmap picture(64, 64);
+    picture.fill(Qt::transparent);
+    QPainter painter(&picture);
+    painter.setRenderHint(QPainter::Antialiasing);
+    painter.setPen(Qt::NoPen);
+    painter.setBrush(color);
+    painter.drawEllipse(6, 6, 52, 52);
+    return picture;
+}
+
 QWidget* SettingsDialog::generalPage() {
     auto* page = new QWidget;
     auto* layout = new QVBoxLayout(page);
@@ -291,6 +311,26 @@ QWidget* SettingsDialog::generalPage() {
     form->setLabelAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     form->addRow("Theme", choice({{"system", "Follow system"}, {"dark", "Dark"}, {"light", "Light"}}, settings.theme(), [this](const QVariant& theme) {
         settings.setTheme(theme.toString());
+        emit themeChanged();
+    }));
+    std::vector<std::pair<QVariant, QString>> names;
+    std::vector<QColor> samples;
+    if (systemHasAccent()) {
+        names.emplace_back("system", "Follow system");
+        samples.emplace_back();
+    }
+    for (const auto& [id, name, sample] : accentColors()) {
+        names.emplace_back(id, name);
+        samples.push_back(sample);
+    }
+    auto* color = choice(names, settings.accentColor(), [this](const QVariant& id) {
+        settings.setAccentColor(id.toString());
+        emit themeChanged();
+    });
+    for (int i = 0; i < color->count(); i++) if (samples[size_t(i)].isValid()) color->setItemIcon(i, dot(samples[size_t(i)]));
+    form->addRow("App color", color);
+    form->addRow("", check("Pure black, with the dark theme (for OLED screens)", settings.pureBlack(), [this](bool on) {
+        settings.setPureBlack(on);
         emit themeChanged();
     }));
     form->addRow("Start screen", choice({{0, "All games"}, {1, "Favorites"}, {2, "Recent"}}, settings.startScreen(),
@@ -392,6 +432,14 @@ QWidget* SettingsDialog::videoPage() {
     form->addRow("Place of the FPS", choice({{false, "Top left"}, {true, "Top right"}}, settings.fpsOnRight(),
                                             [this](const QVariant& right) { settings.setFpsOnRight(right.toBool()); }));
     form->addRow("Volume", percentage(settings.volume(), [this](int volume) { settings.setVolume(volume); }));
+    std::vector<std::pair<QVariant, QString>> inputs {{QString::fromStdString(DEFAULT_MICROPHONE), "Follow system"}, {QString::fromStdString(NO_MICROPHONE), "Off"}};
+    for (const auto& name : microphones()) inputs.emplace_back(QString::fromStdString(name), QString::fromStdString(name));
+    const auto chosen = settings.microphone();
+    if (std::none_of(inputs.begin(), inputs.end(), [&](const auto& input) { return input.first == chosen; })) inputs.emplace_back(chosen, chosen + " (not connected)");
+    const auto key = settings.keyboard().of(Action::L2);
+    form->addRow("Microphone", choice(inputs, chosen, [this](const QVariant& name) { settings.setMicrophone(name.toString()); }));
+    form->addRow("", note("For Nintendo DS games. They only hear it while you hold L2" + (key.empty() ? QString() : " (" + QString::fromStdString(keyName(key.front())) + " on the keyboard)") +
+                          ". In Core settings it can stay on, or be a pretend one that blows."));
     return page;
 }
 
