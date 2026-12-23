@@ -1,13 +1,13 @@
 """
-Makes every icon and banner of the app from the pictures in this folder: python3 scripts/icon/make.py
-Needs Pillow, numpy, scipy and the Inter font.
+Makes every icon of the app from the pictures in this folder: python3 scripts/icon/make.py
+The banners (ic_banner.png, and tvBanner.png and featureGraphic.png for the store) are pictures of their own.
+Needs Pillow, numpy and scipy.
 """
 import io, os, struct
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 
-NAME='NeoBandit'
 HERE=os.path.dirname(os.path.abspath(__file__))+'/'
 ROOT=os.path.normpath(HERE+'../..')+'/'
 
@@ -66,20 +66,8 @@ for q,m in (('mdpi',1),('hdpi',1.5),('xhdpi',2),('xxhdpi',3),('xxxhdpi',4)):
 store=visible(BG,512,'full').convert('RGB')
 save(store,R+'main/lemuroid_launcher-web.png',optimize=True); save(store,ROOT+'fastlane/metadata/android/en-US/images/icon.png',optimize=True)
 save(visible(BG,160,'full').convert('RGB'),R+'main/res/mipmap-xhdpi/lemuroid_tv_channel.png',optimize=True)
-def banner(w,h,isz,ix,tx,ts,sub=None):
-    b=BG.crop((0,int(512-512*h/w),1024,int(512+512*h/w))).resize((w,h),Image.LANCZOS).convert('RGBA')
-    # the head by itself: its box would hardly show on the same background
-    big=layer(F,round(isz*1.5),.837); b.alpha_composite(big,(ix-round(isz*.25),h//2-big.height//2))
-    d=ImageDraw.Draw(b); f=lambda n,s:ImageFont.truetype(f'/usr/share/fonts/opentype/inter/Inter-{n}.otf',s)
-    d.text((tx,h//2-(ts*.38 if sub else 0)),NAME,font=f('Bold',ts),fill='white',anchor='lm')
-    if sub: d.text((tx+2,h//2+ts*.58),sub,font=f('Medium',round(ts*.37)),fill='#c9d3e6',anchor='lm')
-    return b.convert('RGB')
 # The website's: rounded, to go on its dark pages.
 for n,z in (('favicon',64),('icon-192',192),('icon',512)): save(visible(BG,z,'square'),f'{ROOT}docs/assets/{n}.png',optimize=True)
-I=ROOT+'fastlane/metadata/android/en-US/images/'
-save(banner(320,180,126,18,148,24).resize((320,180)),R+'main/res/mipmap-xhdpi/ic_banner.png',optimize=True)
-save(banner(1280,720,504,72,592,96),I+'tvBanner.png',optimize=True)
-save(banner(1024,500,400,56,470,78,'Retro games, made simple'),I+'featureGraphic.png',optimize=True)
 
 # Windows and Linux: transparent, the head from side to side, as big as the other apps' icons. The glow only
 # above and below it, and not in the small sizes, where it only blurs.
