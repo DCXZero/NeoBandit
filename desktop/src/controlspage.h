@@ -2,6 +2,7 @@
 // Lemuroid-S.
 #pragma once
 
+#include <QHash>
 #include <QWidget>
 
 #include <optional>
@@ -15,6 +16,7 @@ class QComboBox;
 class QLabel;
 class QPushButton;
 class QScrollArea;
+class QStackedWidget;
 
 namespace app {
 
@@ -25,8 +27,8 @@ QString keysHelp(const Bindings& keys);
 
 /**
  * The settings of the keyboard and gamepads, side by side: click a button, then press the key for it. The
- * buttons can be seen as a console calls them; the keys are the same for all of them. Over them, a picture
- * of the gamepad that moves with it.
+ * games' buttons, called as the chosen console does and always in the same places; the app's shortcuts; and
+ * the players. Next to them, a picture of the gamepad that moves with it and shows where each button is.
  */
 class ControlsPage : public QWidget {
     Q_OBJECT
@@ -36,6 +38,8 @@ public:
     ControlsPage(Settings& settings, const std::vector<Controls::Gamepad>& gamepads, const lemuroid::catalog::GameSystem* system, QWidget* parent = nullptr);
     ~ControlsPage() override;
 
+    /** What is in the last tab. */
+    void setPlayers(QWidget* page);
     void setGamepads(const std::vector<Controls::Gamepad>& gamepads);
     /** The gamepad button that listen() asked for. */
     void gamepadPressed(int code);
@@ -48,12 +52,12 @@ public:
     struct Row {
         QString name;
         std::optional<Action> key, button;
+        /** False: this console doesn't have it. */
+        bool used = true;
     };
 
 signals:
     void changed();
-    /** To choose who plays with what. */
-    void playersAsked();
     /** Waits for a button of this kind of gamepad; empty: no more. */
     void listen(const QString& gamepadId);
     /** Wants to know what this kind of gamepad does; empty: no more. */
@@ -70,6 +74,7 @@ private:
         bool keyboard;
         QString name;
         QPushButton* button;
+        bool used;
     };
     struct Wait {
         Action action;
@@ -81,7 +86,10 @@ private:
 
     /** The gamepad on the right; empty: none is connected. */
     QString gamepad() const;
-    void showSystem();
+    enum Tab { BUTTONS, SHORTCUTS, PLAYERS };
+    void showTab(Tab chosen);
+    void showRows();
+    void say(const QString& text);
     void showCodes();
     void showPicture();
     void addPlace(const Row& row, bool keyboard, QWidget* parent, int line);
@@ -98,11 +106,16 @@ private:
     std::optional<Wait> waiting;
     QComboBox* systems;
     QComboBox* devices;
-    QPushButton* resetGamepad;
+    QPushButton *resetKeyboard, *resetGamepad;
+    QWidget* names;
+    QStackedWidget* pages;
+    Tab tab = BUTTONS;
     GamepadPicture* picture;
     QScrollArea* list;
     QLabel* message;
     std::vector<Place> places;
+    /** The gamepad button that each part of the list is about. */
+    QHash<const QObject*, Action> about;
 };
 
 } // namespace app

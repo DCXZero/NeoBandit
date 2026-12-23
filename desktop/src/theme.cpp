@@ -153,8 +153,14 @@ const char* const STYLE = R"(
     QListWidget#sidebar::item:hover:enabled:!selected { background: @hover; }
     QListWidget#sidebar::item:selected { background: @highlight; color: @highlightedText; }
     QFrame#card { background: @window; border: 1px solid @line; border-radius: 12px; }
+    QFrame#section { background: @base; border: 1px solid @line; border-radius: 10px; }
+    QPushButton#tab { background: transparent; border: 1px solid transparent; padding: 6px 16px; }
+    QPushButton#tab:hover { background: @hover; }
+    QPushButton#tab:checked { background: @highlight; color: @highlightedText; }
+    QPushButton#tab:focus { border-color: @accent; }
     QLabel#sizeText { background: @raised; border: 1px solid @line; border-radius: 6px; padding: 4px 8px; }
     QListWidget#folders { border: 1px solid @line; border-radius: 6px; padding: 4px; }
+    QTreeWidget#files::item { padding: 3px 4px; }
     QListWidget#states { background: @window; outline: 0; }
     QSplitter::handle { background: @line; }
     QStatusBar { background: @window; color: @muted; border-top: 1px solid @line; }

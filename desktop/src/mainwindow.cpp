@@ -50,7 +50,7 @@
 #include "gamemenu.h"
 #include "keys.h"
 #include "messages.h"
-#include "playersdialog.h"
+#include "playerspage.h"
 #include "platform_sdl.h"
 #include "saves/saves.h"
 #include "savesimport.h"
@@ -831,7 +831,12 @@ void MainWindow::showSettings(bool atControls) {
     connect(&dialog, &SettingsDialog::themeChanged, this, [this] { applyTheme(settings.look()); updateEmptyText(); });
     auto& controls = dialog.controls();
     connect(&controls, &ControlsPage::changed, this, &MainWindow::updateControls);
-    connect(&controls, &ControlsPage::playersAsked, &dialog, [this, &dialog] { showPlayers(&dialog); });
+    auto* players = new PlayersPage(settings, keyboards, gamepads);
+    controls.setPlayers(players);
+    connect(players, &PlayersPage::changed, this, &MainWindow::updateControls);
+    connect(player.get(), &Player::gamepadsChanged, players, &PlayersPage::setGamepads);
+    connect(player.get(), &Player::gamepadUsed, players, &PlayersPage::showUsed);
+    connect(&keyboards, &Keyboards::key, players, [players](const QString& id, SDL_Scancode, bool down) { if (down) players->showUsed(id); });
     connect(&controls, &ControlsPage::listen, this, [this](const QString& gamepad) { player->listenTo(gamepad.toStdString()); });
     connect(player.get(), &Player::gamepadPressed, &controls, &ControlsPage::gamepadPressed);
     connect(&controls, &ControlsPage::watch, this, [this](const QString& gamepad) { player->watchGamepad(gamepad.toStdString()); });
@@ -864,15 +869,6 @@ void MainWindow::showSettings(bool atControls) {
 }
 
 /** The keys and buttons in the settings, to the game and the menus. */
-void MainWindow::showPlayers(QWidget* parent) {
-    PlayersDialog dialog(settings, keyboards, gamepads, parent);
-    connect(&dialog, &PlayersDialog::changed, this, &MainWindow::updateControls);
-    connect(player.get(), &Player::gamepadsChanged, &dialog, &PlayersDialog::setGamepads);
-    connect(player.get(), &Player::gamepadUsed, &dialog, &PlayersDialog::showUsed);
-    connect(&keyboards, &Keyboards::key, &dialog, [&dialog](const QString& id, SDL_Scancode, bool down) { if (down) dialog.showUsed(id); });
-    dialog.exec();
-}
-
 /** Only for the game, and only when it matters which keyboard it is: gameKey() has the same keys, of all of them together. */
 void MainWindow::keyOf(const QString& keyboardId, SDL_Scancode place, bool down) {
     if (!playing || keyboardGame || keyboardPlayers.empty()) return;

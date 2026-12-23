@@ -11,8 +11,8 @@ Double-click a game to play it. Ctrl+O, or dropping a file on the window, opens 
 Games continue where you left them: right-click a game and choose Restart from the beginning to start over. The two autosaves
 from before stay in Load state, as Earlier autosave 1 and 2 (big ones, such as PSP's, keep one or none).
 Right-click a game to add it to your favorites. F1 shows the keys; during a game, F1 or Escape opens the menu. The settings are in Tools > Settings.
-Keys and gamepad buttons can be changed in the settings, under Controls. The picture there moves with your gamepad, to test it.
-Games start in full screen: F11 leaves it, and shows the menus. Tools > Settings > Video and sound turns it off.
+Keys, gamepad buttons and the app's shortcuts can be changed in the settings, under Controls, and so can who plays with what. The picture there moves with your gamepad, to test it.
+Games start in full screen: F11 leaves it, and shows the menus. Tools > Settings > Games turns it off.
 Keyboard: WASD or the arrows to move, Z X C V for A B Y X (on PlayStation: Cross,
 Square, Circle, Triangle), or J K L I in their places on the controller, Enter is Start and Backspace is Select.
 Space held is fast-forward, and Tab turns it on and off. T held is turbo.

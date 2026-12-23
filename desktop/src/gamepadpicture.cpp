@@ -2,6 +2,7 @@
 // Lemuroid-S.
 #include "gamepadpicture.h"
 
+#include <QBuffer>
 #include <QPainter>
 #include <QPainterPath>
 
@@ -20,6 +21,8 @@ constexpr double STICK = 65, STICK_MOVES = 26;
 /** Bottom, right, left, top: SDL's order. */
 constexpr std::array<QPointF, 4> FACE {{{998, 374}, {1076, 296}, {917, 296}, {998, 218}}};
 constexpr double FACE_RADIUS = 38;
+/** Without a gamepad. */
+constexpr double DIM = 0.45;
 
 QPainterPath closed(std::initializer_list<QPointF> points) {
     QPainterPath path;
@@ -116,6 +119,25 @@ bool drawSymbol(QPainter& painter, const QString& label, QPointF place, double s
     return true;
 }
 
+QString withSymbols(QString html, const QFont& font, const QColor& color) {
+    const int side = QFontMetrics(font).ascent() + 2;
+    for (const QString label : {"\u2715", "\u25A1", "\u25CB", "\u25B3"}) {
+        if (!html.contains(label)) continue;
+        // Sharp on every screen.
+        constexpr int SHARP = 3;
+        QImage image(QSize(side, side) * SHARP, QImage::Format_ARGB32_Premultiplied);
+        image.fill(Qt::transparent);
+        QPainter painter(&image);
+        painter.setRenderHint(QPainter::Antialiasing);
+        drawSymbol(painter, label, QPointF(side, side) * SHARP / 2, side * SHARP * 0.34, color);
+        painter.end();
+        QBuffer file;
+        image.save(&file, "PNG");
+        html.replace(label, QString("<img src=\"data:image/png;base64,%1\" width=\"%2\" height=\"%2\" style=\"vertical-align: middle\">").arg(QString::fromLatin1(file.data().toBase64())).arg(side));
+    }
+    return html;
+}
+
 GamepadPicture::GamepadPicture(QWidget* parent) : QWidget(parent) {
     setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
     setAccessibleName("Gamepad test");
@@ -136,6 +158,12 @@ void GamepadPicture::setState(const Controls::GamepadState& now) {
     update();
 }
 
+void GamepadPicture::setShown(const std::vector<int>& codes) {
+    if (shown == codes) return;
+    shown = codes;
+    update();
+}
+
 void GamepadPicture::setLabels(const std::array<QString, 4>& now) {
     if (labels == now) return;
     labels = now;
@@ -143,6 +171,19 @@ void GamepadPicture::setLabels(const std::array<QString, 4>& now) {
 }
 
 void GamepadPicture::paintEvent(QPaintEvent*) {
+    auto state = this->state;
+    // A stick that is shown is also lit: a tilt alone is easy to miss.
+    std::array<bool, 2> litSticks {};
+    for (const int code : shown) {
+        if (code < FIRST_AXIS_CODE) {
+            state.buttons |= uint32_t(1) << code;
+            continue;
+        }
+        const int axis = (code - FIRST_AXIS_CODE) / 2;
+        if (axis >= int(state.axes.size())) continue;
+        state.axes[size_t(axis)] = (code - FIRST_AXIS_CODE) % 2 != 0 ? 1 : -1;
+        if (axis <= SDL_GAMEPAD_AXIS_RIGHTY) litSticks[axis >= SDL_GAMEPAD_AXIS_RIGHTX ? 1 : 0] = true;
+    }
     const double scale = HEIGHT / PICTURE.height(), ratio = devicePixelRatioF();
     const auto sized = [&](QPixmap& picture, const char* file, QSizeF size) {
         const auto pixels = (size * scale * ratio).toSize();
@@ -155,13 +196,15 @@ void GamepadPicture::paintEvent(QPaintEvent*) {
     QPainter painter(this);
     painter.setRenderHints(QPainter::Antialiasing | QPainter::SmoothPixmapTransform);
     const double left = (width() - PICTURE.width() * scale) / 2;
-    if (!connected) painter.setOpacity(0.35);
+    if (!connected) painter.setOpacity(DIM);
     painter.save();
     painter.translate(left, 0);
     painter.scale(scale, scale);
     painter.translate(-PICTURE.topLeft());
     painter.drawPixmap(PICTURE, body, QRectF(body.rect()));
 
+    // Without a gamepad only what's shown is bright.
+    if (!shown.empty()) painter.setOpacity(1);
     const auto accent = palette().color(QPalette::Highlight);
     for (const auto& [button, shape] : allButtons()) if (state.down(button)) light(painter, shape, accent);
     for (const bool right : {false, true}) {
@@ -177,9 +220,12 @@ void GamepadPicture::paintEvent(QPaintEvent*) {
         }
         const QPointF tilt(state.axes[right ? SDL_GAMEPAD_AXIS_RIGHTX : SDL_GAMEPAD_AXIS_LEFTX], state.axes[right ? SDL_GAMEPAD_AXIS_RIGHTY : SDL_GAMEPAD_AXIS_LEFTY]);
         const auto place = (right ? RIGHT_STICK : LEFT_STICK) + tilt * STICK_MOVES;
-        if (state.down(right ? SDL_GAMEPAD_BUTTON_RIGHT_STICK : SDL_GAMEPAD_BUTTON_LEFT_STICK)) light(painter, circle(place, STICK), accent);
+        const bool lit = litSticks[right ? 1 : 0] || state.down(right ? SDL_GAMEPAD_BUTTON_RIGHT_STICK : SDL_GAMEPAD_BUTTON_LEFT_STICK);
+        if (lit) light(painter, circle(place, STICK), accent);
+        if (!connected) painter.setOpacity(lit ? 1 : DIM);
         painter.drawPixmap(QRectF(place.x() - STICK, place.y() - STICK, STICK * 2, STICK * 2), stick, QRectF(stick.rect()));
-        if (state.down(right ? SDL_GAMEPAD_BUTTON_RIGHT_STICK : SDL_GAMEPAD_BUTTON_LEFT_STICK)) {
+        if (!shown.empty()) painter.setOpacity(1);
+        if (lit) {
             auto over = accent;
             over.setAlpha(150);
             painter.fillPath(circle(place, STICK), over);
@@ -188,6 +234,7 @@ void GamepadPicture::paintEvent(QPaintEvent*) {
     auto letters = font();
     letters.setBold(true);
     for (size_t i = 0; i < FACE.size(); i++) {
+        if (!connected) painter.setOpacity(state.down(int(i)) ? 1 : DIM);
         const auto color = state.down(int(i)) ? palette().color(QPalette::HighlightedText) : QColor(0xe4, 0xe6, 0xea);
         if (drawSymbol(painter, labels[i], FACE[i], FACE_RADIUS * 0.5, color)) continue;
         letters.setPixelSize(int(FACE_RADIUS * (labels[i].size() > 1 ? 0.8 : 1.15)));

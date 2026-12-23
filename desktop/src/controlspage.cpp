@@ -3,6 +3,7 @@
 #include "controlspage.h"
 
 #include <QApplication>
+#include <QButtonGroup>
 #include <QComboBox>
 #include <QGridLayout>
 #include <QHBoxLayout>
@@ -11,6 +12,9 @@
 #include <QPainter>
 #include <QPushButton>
 #include <QScrollArea>
+#include <QScrollBar>
+#include <QStackedWidget>
+#include <QToolTip>
 #include <QVBoxLayout>
 
 #include <algorithm>
@@ -70,31 +74,43 @@ QString buttonName(const touch::ButtonName& button) {
     }
 }
 
-std::vector<Section> sectionsOf(const catalog::GameSystem* system) {
-    std::vector<Section> all;
+/** Always the same rows, so that nothing moves from a console to another. Null: any console. */
+std::vector<Section> buttonSections(const catalog::GameSystem* system) {
     touch::ControllerButtons has;
-    if (system == nullptr) {
-        all.push_back({"Buttons", same({Action::A, Action::B, Action::X, Action::Y, Action::L, Action::R, Action::L2, Action::R2, Action::L3, Action::R3,
-                                        Action::Select, Action::Start})});
-        Section sony {"Buttons on PlayStation and PSP", {}};
-        // Gamepads have them in the same places.
-        for (const auto action : {Action::Cross, Action::Square, Action::Circle, Action::Triangle}) sony.rows.push_back({sonyName(action), action, {}});
-        all.push_back(std::move(sony));
-        has.leftStick = has.rightStick = true;
-    } else {
+    if (system != nullptr) {
         const auto& ports = system->cores.front().controllers;
         if (!ports.empty() && !ports.front().configs.empty()) has = touch::buttonsOf(ports.front().configs.front().touchControllerId);
-        Section buttons {"Buttons", {}};
-        const bool sony = system->id == "PSX" || system->id == "PSP";
-        for (const auto& button : has.buttons) buttons.rows.push_back({buttonName(button), keyedAs(Action(button.id), sony), Action(button.id)});
-        all.push_back(std::move(buttons));
+    } else {
+        has.leftStick = has.rightStick = true;
     }
+    const bool sony = system != nullptr && (system->id == "PSX" || system->id == "PSP");
+    std::vector<Section> all;
+    Section buttons {"Buttons", {}};
+    for (const auto action : {Action::A, Action::B, Action::X, Action::Y, Action::L, Action::R, Action::L2, Action::R2, Action::L3, Action::R3, Action::Select, Action::Start}) {
+        const auto button = std::ranges::find(has.buttons, int(action), &touch::ButtonName::id);
+        const bool used = system == nullptr || button != has.buttons.end();
+        buttons.rows.push_back({used && system != nullptr ? buttonName(*button) : actionName(action), keyedAs(action, sony), action, used});
+    }
+    all.push_back(std::move(buttons));
     all.push_back({"D-pad", same({Action::Up, Action::Down, Action::Left, Action::Right})});
     all.push_back({has.leftStick ? "Left stick" : "Left stick, which moves the d-pad here", same({Action::LeftStickUp, Action::LeftStickDown, Action::LeftStickLeft, Action::LeftStickRight})});
-    if (has.rightStick) all.push_back({has.cButtons ? "C buttons" : "Right stick", same({Action::RightStickUp, Action::RightStickDown, Action::RightStickLeft, Action::RightStickRight})});
-    all.push_back({"App", same({Action::Menu, Action::FastForward, Action::FastForwardToggle, Action::Turbo, Action::SaveState, Action::LoadState, Action::NextSlot, Action::Screenshot,
-                                Action::NextFilter, Action::ShowFps, Action::Cheats, Action::Mute, Action::FullScreen, Action::Pause, Action::NextDisc})});
+    all.push_back({has.cButtons ? "C buttons" : "Right stick", same({Action::RightStickUp, Action::RightStickDown, Action::RightStickLeft, Action::RightStickRight})});
+    for (auto& row : all.back().rows) row.used = has.rightStick;
+    if (system == nullptr) {
+        Section own {"Keys on PlayStation and PSP", {}};
+        // Gamepads have them in the same places.
+        for (const auto action : {Action::Circle, Action::Cross, Action::Triangle, Action::Square}) own.rows.push_back({sonyName(action), action, {}});
+        all.push_back(std::move(own));
+    }
     return all;
+}
+
+std::vector<Section> shortcutSections() {
+    return {
+        {"Game", same({Action::Menu, Action::Pause, Action::FastForward, Action::FastForwardToggle, Action::Turbo, Action::Cheats, Action::NextDisc})},
+        {"Save states", same({Action::SaveState, Action::LoadState, Action::NextSlot})},
+        {"Picture and sound", same({Action::FullScreen, Action::NextFilter, Action::ShowFps, Action::Screenshot, Action::Mute})},
+    };
 }
 
 /** Said when a key is taken from another action: "Up" alone could be three things. */
@@ -102,7 +118,10 @@ QString fullName(Action action, const QString& name) {
     if (action >= Action::Up && action <= Action::Right) return "D-pad " + name.toLower();
     if (action >= Action::LeftStickLeft && action <= Action::LeftStickDown) return "Left stick " + name.toLower();
     if (action >= Action::RightStickLeft && action <= Action::RightStickDown) return "Right stick " + name.toLower();
-    return name.simplified();
+    // Without the symbol: its name says it.
+    const auto simple = name.simplified();
+    for (const auto symbol : {u'\u2715', u'\u25CB', u'\u25A1', u'\u25B3'}) if (simple.startsWith(symbol)) return simple.mid(1).trimmed();
+    return simple;
 }
 
 QString codeName(bool keyboard, int code) { return QString::fromStdString(keyboard ? keyName(code) : gamepadCodeName(code)); }
@@ -136,6 +155,17 @@ QPixmap symbolPicture(const QString& label, const QPalette& palette, double rati
     QPainter painter(&picture);
     painter.setRenderHint(QPainter::Antialiasing);
     return drawSymbol(painter, label, {SIZE / 2.0, SIZE / 2.0}, 6.2, palette.color(QPalette::Text)) ? picture : QPixmap();
+}
+
+/** The gamepad's button for PlayStation's, which have keys of their own. */
+Action onGamepad(Action action) {
+    switch (action) {
+        case Action::Cross: return Action::B;
+        case Action::Circle: return Action::A;
+        case Action::Square: return Action::Y;
+        case Action::Triangle: return Action::X;
+        default: return action;
+    }
 }
 
 /** On an Xbox gamepad's place for it: bottom, left, right, top; -1: it isn't one of the four. */
@@ -240,14 +270,16 @@ QString keysHelp(const Bindings& keys) {
     auto row = [&](const QString& what, const QString& how) {
         text += "<tr><td>" + what + "&nbsp;&nbsp;&nbsp;&nbsp;</td><td><b>" + how + "</b></td></tr>";
     };
-    for (const auto& section : sectionsOf(nullptr)) {
+    auto sections = buttonSections(nullptr);
+    for (auto& section : shortcutSections()) sections.push_back(std::move(section));
+    for (const auto& section : sections) {
         const auto first = *section.rows.front().key;
         if (first == Action::Up || first == Action::LeftStickUp || first == Action::RightStickUp) {
             QStringList all;
             for (const auto& line : section.rows) all << namesOf(*line.key);
             row(section.title, all.join(", "));
         } else {
-            for (const auto& line : section.rows) row(line.name.simplified(), namesOf(*line.key));
+            for (const auto& line : section.rows) row(withSymbols(line.name.simplified().toHtmlEscaped(), QApplication::font(), QApplication::palette().color(QPalette::Text)), namesOf(*line.key));
         }
     }
     row("Touch screen", "Mouse");
@@ -259,16 +291,18 @@ QString keysHelp(const Bindings& keys) {
 ControlsPage::ControlsPage(Settings& settings, const std::vector<Controls::Gamepad>& gamepads, const catalog::GameSystem* system, QWidget* parent)
         : QWidget(parent), settings(settings), keys(settings.keyboard()), buttons(defaultButtons()) {
     systems = new QComboBox;
-    systems->addItem("Every button", QString());
+    systems->addItem("Any console", QString());
     for (const auto& maker : systemsByMaker()) {
         for (const auto* each : maker.systems) {
             systems->addItem(QIcon(":/systems/" + systemGroup(*each) + ".png"), systemName(*each), QString::fromStdString(each->id));
         }
     }
     if (system != nullptr) systems->setCurrentIndex(std::max(0, systems->findData(QString::fromStdString(system->id))));
-    connect(systems, &QComboBox::currentIndexChanged, this, &ControlsPage::showSystem);
-    auto* top = new QHBoxLayout;
-    top->addWidget(new QLabel("Show the buttons of"));
+    connect(systems, &QComboBox::currentIndexChanged, this, &ControlsPage::showRows);
+    names = new QWidget;
+    auto* top = new QHBoxLayout(names);
+    top->setContentsMargins(0, 0, 0, 0);
+    top->addWidget(new QLabel("Names as on"));
     top->addWidget(systems, 1);
 
     devices = new QComboBox;
@@ -297,49 +331,65 @@ ControlsPage::ControlsPage(Settings& settings, const std::vector<Controls::Gamep
     message = new QLabel;
     message->setObjectName("controlsMessage");
     message->setWordWrap(true);
+    message->setTextFormat(Qt::RichText);
     message->setAlignment(Qt::AlignLeft | Qt::AlignTop);
+    // The picture stays where it is, however long the message.
+    message->setFixedHeight(5 * message->fontMetrics().lineSpacing());
     const auto reset = [this](const QString& name, bool keyboard) {
         auto* button = new QPushButton(name + "...");
         button->setAutoDefault(false);
         connect(button, &QPushButton::clicked, this, [this, name, keyboard] {
             cancel();
-            if (!confirm(this, name, keyboard ? QString("Set every key back to its default?") : "Set every button of " + devices->currentText() + " back to its default?", "Reset")) return;
+            if (!confirm(this, name, keyboard ? QString("Set every key back to its default, the shortcuts' too?")
+                                              : "Set every button of " + devices->currentText() + " back to its default, the shortcuts' too?", "Reset")) return;
             bindings(keyboard) = keyboard ? defaultKeys() : defaultButtons();
             store(keyboard);
-            message->setText(keyboard ? "The keyboard has its default keys again." : "The gamepad has its default buttons again.");
+            say(keyboard ? "The keyboard has its default keys again." : "The gamepad has its default buttons again.");
         });
         return button;
     };
-    auto* bottom = new QHBoxLayout;
-    auto* players = new QPushButton("Players...");
-    players->setAutoDefault(false);
-    connect(players, &QPushButton::clicked, this, [this] {
-        cancel();
-        emit playersAsked();
-    });
-    bottom->addWidget(players);
-    bottom->addWidget(reset("Reset keyboard", true));
+    auto* tabs = new QHBoxLayout;
+    auto* group = new QButtonGroup(this);
+    for (const auto& [name, each] : {std::pair("Buttons", BUTTONS), std::pair("Shortcuts", SHORTCUTS), std::pair("Players", PLAYERS)}) {
+        auto* button = new QPushButton(name);
+        button->setObjectName("tab");
+        button->setCheckable(true);
+        button->setChecked(each == BUTTONS);
+        button->setAutoDefault(false);
+        group->addButton(button);
+        connect(button, &QPushButton::clicked, this, [this, each] { showTab(each); });
+        tabs->addWidget(button);
+    }
+    tabs->addStretch();
+    resetKeyboard = reset("Reset keyboard", true);
     resetGamepad = reset("Reset gamepad", false);
-    bottom->addWidget(resetGamepad);
-    bottom->addStretch();
+    tabs->addWidget(resetKeyboard);
+    tabs->addWidget(resetGamepad);
 
     auto* left = new QVBoxLayout;
-    left->addLayout(top);
+    left->addWidget(names);
     left->addLayout(heads);
     left->addWidget(list, 1);
     auto* right = new QVBoxLayout;
+    right->addStretch(3);
     right->addWidget(picture);
     right->addSpacing(12);
-    right->addWidget(message, 1);
-    right->addLayout(bottom);
-    auto* layout = new QHBoxLayout(this);
-    layout->addLayout(left, 1);
-    layout->addSpacing(12);
-    layout->addLayout(right);
-    message->setText("Click a button, then press the key for it. Shift+click adds a second one, right-click leaves it with none. "
-                     "The keys are the same on every console; PlayStation and PSP have their own for \u2715 \u25A1 \u25CB \u25B3.");
+    right->addWidget(message);
+    right->addStretch(1);
+    auto* editor = new QWidget;
+    auto* sides = new QHBoxLayout(editor);
+    sides->setContentsMargins(0, 0, 0, 0);
+    sides->addLayout(left, 1);
+    sides->addSpacing(12);
+    sides->addLayout(right);
+    pages = new QStackedWidget;
+    pages->addWidget(editor);
+    auto* layout = new QVBoxLayout(this);
+    layout->addLayout(tabs);
+    layout->addSpacing(6);
+    layout->addWidget(pages, 1);
     setGamepads(gamepads);
-    showSystem();
+    showTab(BUTTONS);
     qApp->installEventFilter(this);
 }
 
@@ -373,9 +423,32 @@ void ControlsPage::setGamepads(const std::vector<Controls::Gamepad>& gamepads) {
     if (isVisible()) emit watch(gamepad());
 }
 
-void ControlsPage::showSystem() {
+void ControlsPage::setPlayers(QWidget* page) { pages->addWidget(page); }
+
+/** Any text: it's not read as HTML. */
+void ControlsPage::say(const QString& text) {
+    message->setText(withSymbols(text.toHtmlEscaped().replace('\n', "<br>"), message->font(), palette().color(QPalette::Text)));
+}
+
+void ControlsPage::showTab(Tab chosen) {
+    cancel();
+    tab = chosen;
+    names->setVisible(tab == BUTTONS);
+    resetKeyboard->setVisible(tab != PLAYERS);
+    resetGamepad->setVisible(tab != PLAYERS);
+    pages->setCurrentIndex(tab == PLAYERS ? 1 : 0);
+    if (tab == PLAYERS) return void(pages->currentWidget()->setFocus());
+    showRows();
+    say(tab == BUTTONS ? "Click a button, then press the key for it. Shift+click adds a second one, right-click leaves it with none.\n"
+                         "Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for \u2715 \u25CB \u25A1 \u25B3."
+                       : "What the app does while you play. Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.");
+}
+
+void ControlsPage::showRows() {
     cancel();
     places.clear();
+    about.clear();
+    picture->setShown({});
     auto* table = new QWidget;
     auto* grid = new QGridLayout(table);
     grid->setContentsMargins(0, 0, 4, 0);
@@ -384,17 +457,21 @@ void ControlsPage::showSystem() {
     grid->setColumnStretch(2, 5);
     grid->setColumnStretch(3, 5);
     int line = 0;
-    for (const auto& section : sectionsOf(catalog::findSystemById(systems->currentData().toString().toStdString()))) {
-        if (section.rows.empty()) continue;
+    const auto sections = tab == SHORTCUTS ? shortcutSections() : buttonSections(catalog::findSystemById(systems->currentData().toString().toStdString()));
+    for (const auto& section : sections) {
         auto* title = new QLabel(QString("<b>%1</b>").arg(section.title));
         title->setContentsMargins(0, line == 0 ? 2 : 10, 0, 2);
         grid->addWidget(title, line++, 0, 1, 4);
         for (const auto& row : section.rows) {
             const int place = placeOnGamepad(row.button.value_or(*row.key));
+            const auto shows = onGamepad(row.button.value_or(*row.key));
+            auto colors = palette();
+            if (!row.used) colors.setCurrentColorGroup(QPalette::Disabled);
             if (place >= 0) {
                 auto* picture = new QLabel;
-                picture->setPixmap(placePicture(place, palette(), devicePixelRatioF()));
+                picture->setPixmap(placePicture(place, colors, devicePixelRatioF()));
                 grid->addWidget(picture, line, 0);
+                about[picture] = shows;
             }
             auto* name = new QWidget;
             auto* parts = new QHBoxLayout(name);
@@ -403,6 +480,11 @@ void ControlsPage::showSystem() {
             auto font = text->font();
             if (place >= 0) font.setPointSizeF(font.pointSizeF() * 1.15);
             text->setFont(font);
+            if (!row.used) {
+                name->setEnabled(false);
+                name->setToolTip("This console doesn't have it");
+            }
+            about[name] = shows;
             if (const auto drawn = symbolPicture(row.name.section(' ', 0, 0), palette(), devicePixelRatioF()); !drawn.isNull()) {
                 auto* symbol = new QLabel;
                 symbol->setPixmap(drawn);
@@ -416,7 +498,10 @@ void ControlsPage::showSystem() {
             line++;
         }
     }
+    const int scrolled = list->verticalScrollBar()->value();
     list->setWidget(table);
+    // Another console's names, in the same places.
+    list->verticalScrollBar()->setValue(scrolled);
     showCodes();
 }
 
@@ -428,7 +513,8 @@ void ControlsPage::addPlace(const Row& row, bool keyboard, QWidget* parent, int 
     button->setContextMenuPolicy(Qt::CustomContextMenu);
     button->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
     const auto action = keyboard ? *row.key : *row.button;
-    const Place place {action, keyboard, fullName(action, row.name), button};
+    const Place place {action, keyboard, fullName(action, row.name), button, row.used};
+    about[button] = onGamepad(action);
     connect(button, &QPushButton::clicked, this, [this, place] { wait(place, (QApplication::keyboardModifiers() & Qt::ShiftModifier) != 0); });
     connect(button, &QWidget::customContextMenuRequested, this, [this, place] { empty(place); });
     static_cast<QGridLayout*>(parent->layout())->addWidget(button, line, keyboard ? 2 : 3);
@@ -444,7 +530,7 @@ void ControlsPage::showCodes() {
         const bool now = waiting && waiting->action == place.action && waiting->keyboard == place.keyboard;
         place.button->setText(now ? "Press..." : QString());
         place.button->setDown(now);
-        place.button->setEnabled(place.keyboard || !gamepad().isEmpty());
+        place.button->setEnabled(place.used && (place.keyboard || !gamepad().isEmpty()));
         if (now || codes.empty()) {
             place.button->setIcon({});
         } else {
@@ -455,7 +541,7 @@ void ControlsPage::showCodes() {
         QStringList names;
         for (const int code : codes) names << codeName(place.keyboard, code);
         const auto text = names.isEmpty() ? QString("None") : names.join(", ");
-        place.button->setToolTip(text);
+        place.button->setToolTip("<span>" + withSymbols(text.toHtmlEscaped(), QToolTip::font(), palette().color(QPalette::ToolTipText)) + "</span>");
         place.button->setAccessibleName(QString("%1, %2: %3").arg(place.name, place.keyboard ? "keyboard" : "gamepad", text));
     }
     showPicture();
@@ -465,11 +551,11 @@ void ControlsPage::showCodes() {
 void ControlsPage::showPicture() {
     std::array<QString, 4> labels;
     const auto system = systems->currentData().toString().toStdString();
-    const auto sections = sectionsOf(catalog::findSystemById(system));
+    const auto sections = buttonSections(catalog::findSystemById(system));
     for (size_t i = 0; i < labels.size(); i++) {
         const auto* action = buttons.find(int(i));
         if (action == nullptr) continue;
-        for (const auto& row : sections.front().rows) if (row.button == *action) labels[i] = row.name.section(' ', 0, 0);
+        for (const auto& row : sections.front().rows) if (row.used && row.button == *action) labels[i] = row.name.section(' ', 0, 0);
         // "Insert coin" doesn't fit.
         if (labels[i].size() > 2) labels[i].clear();
     }
@@ -483,7 +569,7 @@ void ControlsPage::wait(const Place& place, bool add) {
     cancel();
     waiting = Wait {place.action, place.keyboard, add, place.name};
     showCodes();
-    message->setText(place.keyboard ? "Press the key for " + place.name + ", or Escape to leave it as it was."
+    say(place.keyboard ? "Press the key for " + place.name + ", or Escape to leave it as it was."
                                     : "Press the gamepad's button for " + place.name + ", or move its stick. Escape on the keyboard leaves it as it was.");
     if (!place.keyboard) emit listen(gamepad());
 }
@@ -510,7 +596,7 @@ void ControlsPage::choose(int code) {
     cancel();
     store(keyboard);
     const auto pressed = codeName(keyboard, code);
-    message->setText(!lost.isEmpty() ? QString("%1 is now %2, and no longer %3.").arg(pressed, name, lost) : QString("%1 is now %2.").arg(pressed, name));
+    say(!lost.isEmpty() ? QString("%1 is now %2, and no longer %3.").arg(pressed, name, lost) : QString("%1 is now %2.").arg(pressed, name));
 }
 
 void ControlsPage::empty(const Place& place) {
@@ -518,7 +604,7 @@ void ControlsPage::empty(const Place& place) {
     if (!place.keyboard && gamepad().isEmpty()) return;
     bindings(place.keyboard).codes[size_t(place.action)].clear();
     store(place.keyboard);
-    message->setText(place.name + (place.keyboard ? " has no key now." : " has no gamepad button now."));
+    say(place.name + (place.keyboard ? " has no key now." : " has no gamepad button now."));
 }
 
 void ControlsPage::store(bool keyboard) {
@@ -533,6 +619,10 @@ void ControlsPage::gamepadPressed(int code) {
 }
 
 bool ControlsPage::eventFilter(QObject* object, QEvent* event) {
+    // Where it is on the gamepad, while the mouse is on it.
+    if (event->type() == QEvent::Enter || event->type() == QEvent::Leave) {
+        if (const auto found = about.constFind(object); found != about.constEnd()) picture->setShown(event->type() == QEvent::Enter ? buttons.of(*found) : std::vector<int>());
+    }
     if (!waiting) {
         if (event->type() == QEvent::KeyPress && static_cast<QKeyEvent*>(event)->key() == Qt::Key_Delete) {
             const auto place = std::ranges::find_if(places, [&](const auto& each) { return each.button == object; });
@@ -560,9 +650,9 @@ bool ControlsPage::eventFilter(QObject* object, QEvent* event) {
         cancel();
     } else if (waiting->keyboard) {
         const auto place = toSdl(key, true).key.scancode;
-        if (place == SDL_SCANCODE_UNKNOWN) message->setText("This key can't be used. Press another, or Escape.");
+        if (place == SDL_SCANCODE_UNKNOWN) say("This key can't be used. Press another, or Escape.");
         else if (place == SDL_SCANCODE_LCTRL || place == SDL_SCANCODE_RCTRL || place == SDL_SCANCODE_LALT || place == SDL_SCANCODE_RALT)
-            message->setText("Ctrl and Alt are for the menus. Press another key, or Escape.");
+            say("Ctrl and Alt are for the menus. Press another key, or Escape.");
         else choose(place);
     }
     return true;

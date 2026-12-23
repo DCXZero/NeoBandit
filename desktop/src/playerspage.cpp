@@ -1,17 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Lemuroid-S.
-#include "playersdialog.h"
+#include "playerspage.h"
 
 #include <QComboBox>
-#include <QDialogButtonBox>
 #include <QGridLayout>
 #include <QLabel>
-#include <QPushButton>
 #include <QTimer>
 #include <QVBoxLayout>
 
 #include <algorithm>
 
+#include "card.h"
 #include "keyboards.h"
 #include "settings.h"
 
@@ -27,28 +26,26 @@ constexpr bool SEVERAL_KEYBOARDS = false;
 
 } // namespace
 
-PlayersDialog::PlayersDialog(Settings& settings, const Keyboards& keyboards, const std::vector<Controls::Gamepad>& gamepads, QWidget* parent)
-        : QDialog(parent), settings(settings), keyboards(keyboards), gamepads(gamepads) {
-    setWindowTitle("Players");
-    auto* note = new QLabel(QString("Press a button on a gamepad%1 to see which one it is. Several can be the same player.")
-                                    .arg(SEVERAL_KEYBOARDS ? ", or a key on a keyboard," : ""));
-    note->setWordWrap(true);
-    note->setMinimumWidth(460);
-    auto* buttons = new QDialogButtonBox(QDialogButtonBox::Close);
-    // The keys pressed to try a keyboard aren't for the window.
-    buttons->button(QDialogButtonBox::Close)->setAutoDefault(false);
-    buttons->button(QDialogButtonBox::Close)->setFocusPolicy(Qt::TabFocus);
-    connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::close);
+PlayersPage::PlayersPage(Settings& settings, const Keyboards& keyboards, const std::vector<Controls::Gamepad>& gamepads, QWidget* parent)
+        : QWidget(parent), settings(settings), keyboards(keyboards), gamepads(gamepads) {
+    // The keys pressed to try a keyboard aren't for a button.
+    setFocusPolicy(Qt::StrongFocus);
+    auto* card = new Card("Who plays with what");
+    card->note(QString("Press a button on a gamepad%1 to see which one it is. Several can be the same player.")
+                       .arg(SEVERAL_KEYBOARDS ? ", or a key on a keyboard," : ""));
+    auto* holder = new QWidget;
+    place = new QVBoxLayout(holder);
+    place->setContentsMargins(0, 4, 0, 0);
+    card->add(holder);
+    card->setMaximumWidth(620);
     auto* layout = new QVBoxLayout(this);
-    layout->setSizeConstraint(QLayout::SetFixedSize);
-    layout->addWidget(note);
-    layout->addSpacing(6);
-    layout->addWidget(buttons);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->addWidget(card);
+    layout->addStretch();
     refresh();
-    setFocus();
 }
 
-void PlayersDialog::refresh() {
+void PlayersPage::refresh() {
     delete table;
     rows.clear();
     table = new QWidget;
@@ -65,6 +62,7 @@ void PlayersDialog::refresh() {
         // A key pressed to try a keyboard doesn't choose.
         choice->setFocusPolicy(Qt::TabFocus);
         choice->setAccessibleName(name);
+        choice->setMinimumWidth(190);
         if (!automatic.isEmpty()) choice->addItem(automatic, QVariant());
         for (int i = 0; i < Controls::PLAYERS; i++) choice->addItem(QString("Player %1").arg(i + 1), i);
         choice->addItem("Not used", Controls::NOBODY);
@@ -96,21 +94,21 @@ void PlayersDialog::refresh() {
         const auto id = KEYBOARD_PLAYER + each.id;
         add(each.id, "    " + each.name, "As above", settings.playerOf(id), [this, id](std::optional<int> player) { settings.setPlayerOf(id, player); });
     }
-    static_cast<QVBoxLayout*>(layout())->insertWidget(1, table);
+    place->addWidget(table);
     showUsed(last);
 }
 
-void PlayersDialog::setGamepads(const std::vector<Controls::Gamepad>& now) {
+void PlayersPage::setGamepads(const std::vector<Controls::Gamepad>& now) {
     gamepads = now;
     // Not while one of its lists is still telling what was chosen.
-    QTimer::singleShot(0, this, &PlayersDialog::refresh);
+    QTimer::singleShot(0, this, &PlayersPage::refresh);
 }
 
-void PlayersDialog::showUsed(const QString& id) {
+void PlayersPage::showUsed(const QString& id) {
     last = id;
     if (!id.isEmpty() && std::ranges::find(rows, id, &Row::id) == rows.end() && std::ranges::find(keyboards.used(), id, &Keyboards::Keyboard::id) != keyboards.used().end()) {
         // The second keyboard.
-        return void(QTimer::singleShot(0, this, &PlayersDialog::refresh));
+        return void(QTimer::singleShot(0, this, &PlayersPage::refresh));
     }
     for (const auto& row : rows) row.mark->setText(!id.isEmpty() && row.id == id ? QString("<font color=\"%1\">\u25CF</font>").arg(palette().color(QPalette::Highlight).name()) : QString());
 }

@@ -70,12 +70,13 @@ qt_add_executable(lemuroid WIN32
         src/overlay.cpp
         src/platform_sdl.cpp
         src/player.cpp
-        src/playersdialog.cpp
+        src/playerspage.cpp
         src/remapfile.cpp
         src/savesimport.cpp
         src/session.cpp
         src/settingsdialog.cpp
         src/statesdialog.cpp
+        src/card.cpp
         src/messages.cpp
         src/microphone.cpp
         src/veil.cpp

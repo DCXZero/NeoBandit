@@ -90,7 +90,6 @@ private:
     void importSaves(const QString& source);
     void importCovers();
     void fillRecent();
-    void showPlayers(QWidget* parent);
     void keyOf(const QString& keyboardId, SDL_Scancode place, bool down);
     /** What happens to the game's progress when it's closed. */
     QString closingText() const;

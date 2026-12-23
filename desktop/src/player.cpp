@@ -595,9 +595,9 @@ std::string Player::fpsText(double seconds, uint32_t emulated, uint32_t pictures
     row("Speed", speedNumber);
     row("CPU", number(load.cpu, "%", 75, 90), degrees(load.cpuTemperature, 70, 85, 95));
     row("GPU", number(load.gpu, "%", 75, 90), degrees(load.gpuTemperature, 65, 80, 90));
-    // The device's, then the app's part of it. Two rows: side by side they're the widest.
-    row("RAM", number(load.allMemory, "%", 75, 90));
-    row("App RAM", number(load.appMemory, "%", 75, 90));
+    if (load.appMemory || load.allMemory) row("RAM", "&nbsp;");
+    row("&nbsp;&nbsp;App", number(load.appMemory, "%", 75, 90));
+    row("&nbsp;&nbsp;Device", number(load.allMemory, "%", 75, 90));
     return table + "</table>";
 }
 
