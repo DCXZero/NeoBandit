@@ -39,7 +39,7 @@ fun GameMenuCoreOptionsScreen(
         val coreConfig = gameMenuRequest.coreConfig
         val lemuroidDefaults = remember(coreConfig) { CoreOptionsCache.lemuroidDefaults(coreConfig.coreID, coreConfig) }
         if (allOptions.isNotEmpty()) {
-            CoreOptionsList(coreConfig.coreID, allOptions, lemuroidDefaults)
+            CoreOptionsList(coreConfig.coreID, allOptions, lemuroidDefaults, inGame = true)
         }
         ControllersOptions(gameMenuRequest, maxOf(1, connectedGamePads), context)
     }

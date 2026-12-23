@@ -527,4 +527,7 @@
     <string name="game_toast_autosave_failed">Não foi possível carregar o salvamento automático</string>
     <string name="game_menu_autosave_backups_title">Salvamentos automáticos anteriores</string>
     <string name="game_toast_save_no_storage">Armazenamento cheio: progresso não salvo. O salvamento anterior foi mantido.</string>
+    <string name="game_menu_restart_message">O jogo vai recomeçar. Tudo o que você não salvou será perdido.</string>
+    <string name="core_settings_delete_shader_cache">Excluir o cache de shaders</string>
+    <string name="core_settings_shader_cache_empty">Vazio</string>
 </resources>

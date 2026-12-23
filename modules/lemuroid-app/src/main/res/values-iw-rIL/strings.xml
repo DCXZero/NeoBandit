@@ -519,4 +519,7 @@
     <string name="game_toast_autosave_failed">לא ניתן לטעון את השמירה האוטומטית</string>
     <string name="game_menu_autosave_backups_title">שמירות אוטומטיות קודמות</string>
     <string name="game_toast_save_no_storage">האחסון מלא: ההתקדמות לא נשמרה. השמירה הקודמת נשמרת.</string>
+    <string name="game_menu_restart_message">המשחק יתחיל מחדש. כל מה שלא שמרת יאבד.</string>
+    <string name="core_settings_delete_shader_cache">מחיקת מטמון ההצללות</string>
+    <string name="core_settings_shader_cache_empty">ריק</string>
 </resources>

@@ -2,6 +2,7 @@ package com.swordfish.lemuroid.app.mobile.feature.settings.cores
 
 import android.content.Context
 import android.content.res.Resources
+import android.text.format.Formatter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,8 +18,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -49,6 +52,7 @@ import com.swordfish.lemuroid.lib.saves.ShaderCaches
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
@@ -61,6 +65,7 @@ fun CoreOptionsList(
     coreID: CoreID,
     options: List<LemuroidCoreOption>,
     lemuroidDefaults: Map<String, String>,
+    inGame: Boolean = false,
 ) {
     val context = LocalContext.current
     // Bumped by "Reset to defaults": every setting then goes back to its default.
@@ -83,6 +88,8 @@ fun CoreOptionsList(
         if (sections.isNotEmpty()) SectionDivider()
         DSUsernameRow(resetAll)
     }
+    // A running game is using it.
+    if (!inGame && ShaderCaches.option(coreID) != null) ShaderCacheRow(coreID, resetAll)
 
     SectionDivider()
     LemuroidSettingsMenuLink(
@@ -206,6 +213,43 @@ private fun DeleteShaderCacheWhenOff(
                 }
             }
     }
+}
+
+/** NeoBandit: frees the space the core's shader cache takes, without turning it off. */
+@Composable
+private fun ShaderCacheRow(
+    coreID: CoreID,
+    resetAll: Int,
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val directories = remember { DirectoriesManager(context.applicationContext) }
+    var size by remember { mutableLongStateOf(0L) }
+    LaunchedEffect(resetAll) {
+        size = withContext(Dispatchers.IO) { ShaderCaches.size(directories, coreID) }
+    }
+    LemuroidSettingsMenuLink(
+        enabled = size > 0,
+        title = { Text(text = stringResource(R.string.core_settings_delete_shader_cache)) },
+        subtitle = {
+            val shown =
+                if (size > 0) {
+                    Formatter.formatShortFileSize(context, size)
+                } else {
+                    stringResource(R.string.core_settings_shader_cache_empty)
+                }
+            Text(text = shown)
+        },
+        onClick = {
+            scope.launch {
+                size =
+                    withContext(Dispatchers.IO) {
+                        ShaderCaches.delete(directories, coreID)
+                        ShaderCaches.size(directories, coreID)
+                    }
+            }
+        },
+    )
 }
 
 /** The setting's name, with a note under it when a change shows only after a restart. */

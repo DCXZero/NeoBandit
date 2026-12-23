@@ -16,13 +16,23 @@ object ShaderCaches {
     /** The core option that turns [coreID]'s shader cache on, if the core keeps one. */
     fun option(coreID: CoreID): String? = NativeSaves.shaderCache(coreID.name)?.first
 
+    private fun folder(
+        directoriesManager: DirectoriesManager,
+        coreID: CoreID,
+    ): File? = NativeSaves.shaderCache(coreID.name)?.let { File(directoriesManager.getSavesDirectory(), it.second) }
+
+    /** The space [coreID]'s shader cache takes, in bytes. */
+    fun size(
+        directoriesManager: DirectoriesManager,
+        coreID: CoreID,
+    ): Long = folder(directoriesManager, coreID)?.walkBottomUp()?.filter { it.isFile }?.sumOf { it.length() } ?: 0L
+
     /** Deletes [coreID]'s shader cache. */
     fun delete(
         directoriesManager: DirectoriesManager,
         coreID: CoreID,
     ) {
-        val folder = NativeSaves.shaderCache(coreID.name)?.second ?: return
-        val dir = File(directoriesManager.getSavesDirectory(), folder)
+        val dir = folder(directoriesManager, coreID) ?: return
         if (dir.exists() && !dir.deleteRecursively()) Timber.w("Could not delete the shader cache $dir")
     }
 

@@ -507,4 +507,7 @@
     <string name="game_toast_autosave_failed">Az automatikus mentés nem tölthető be</string>
     <string name="game_menu_autosave_backups_title">Korábbi automatikus mentések</string>
     <string name="game_toast_save_no_storage">A tárhely megtelt: a haladás nincs mentve. Az előző mentés megmarad.</string>
+    <string name="game_menu_restart_message">A játék újraindul. Minden, amit nem mentettél el, elvész.</string>
+    <string name="core_settings_delete_shader_cache">Árnyékoló-gyorsítótár törlése</string>
+    <string name="core_settings_shader_cache_empty">Üres</string>
 </resources>

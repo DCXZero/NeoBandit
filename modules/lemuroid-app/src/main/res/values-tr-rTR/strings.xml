@@ -527,4 +527,7 @@ $SYSTEMS.
     <string name="game_toast_autosave_failed">Otomatik kayıt yüklenemedi</string>
     <string name="game_menu_autosave_backups_title">Önceki otomatik kayıtlar</string>
     <string name="game_toast_save_no_storage">Depolama dolu: ilerleme kaydedilmedi. Önceki kayıt korunuyor.</string>
+    <string name="game_menu_restart_message">Oyun yeniden başlar. Kaydetmediğiniz her şey kaybolur.</string>
+    <string name="core_settings_delete_shader_cache">Gölgelendirici önbelleğini sil</string>
+    <string name="core_settings_shader_cache_empty">Boş</string>
 </resources>

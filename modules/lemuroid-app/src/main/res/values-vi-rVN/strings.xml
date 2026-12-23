@@ -523,4 +523,7 @@
     <string name="game_toast_autosave_failed">Không tải được bản tự động lưu</string>
     <string name="game_menu_autosave_backups_title">Các bản tự động lưu trước</string>
     <string name="game_toast_save_no_storage">Bộ nhớ đầy: tiến trình chưa được lưu. Bản lưu trước vẫn được giữ.</string>
+    <string name="game_menu_restart_message">Trò chơi sẽ bắt đầu lại. Mọi thứ bạn chưa lưu sẽ bị mất.</string>
+    <string name="core_settings_delete_shader_cache">Xóa bộ nhớ đệm shader</string>
+    <string name="core_settings_shader_cache_empty">Trống</string>
 </resources>

@@ -526,4 +526,7 @@
     <string name="game_toast_autosave_failed">Autosparningen kunde inte läsas in</string>
     <string name="game_menu_autosave_backups_title">Tidigare autosparningar</string>
     <string name="game_toast_save_no_storage">Lagringen är full: framsteg sparades inte. Den tidigare sparningen behålls.</string>
+    <string name="game_menu_restart_message">Spelet startar om. Allt du inte har sparat går förlorat.</string>
+    <string name="core_settings_delete_shader_cache">Ta bort shadercache</string>
+    <string name="core_settings_shader_cache_empty">Tom</string>
 </resources>

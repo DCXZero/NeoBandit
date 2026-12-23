@@ -526,4 +526,7 @@
     <string name="game_toast_autosave_failed">Der Autosave konnte nicht geladen werden</string>
     <string name="game_menu_autosave_backups_title">Frühere Autosaves</string>
     <string name="game_toast_save_no_storage">Speicher voll: Fortschritt nicht gespeichert. Der vorherige Spielstand bleibt erhalten.</string>
+    <string name="game_menu_restart_message">Das Spiel startet neu. Alles, was du nicht gespeichert hast, geht verloren.</string>
+    <string name="core_settings_delete_shader_cache">Shader-Cache löschen</string>
+    <string name="core_settings_shader_cache_empty">Leer</string>
 </resources>

@@ -508,4 +508,7 @@
     <string name="game_toast_autosave_failed">No s\'ha pogut carregar el desament automàtic</string>
     <string name="game_menu_autosave_backups_title">Desaments automàtics anteriors</string>
     <string name="game_toast_save_no_storage">Emmagatzematge ple: no s\'ha desat el progrés. Es conserva la desada anterior.</string>
+    <string name="game_menu_restart_message">El joc tornarà a començar. Es perdrà tot el que no hagis desat.</string>
+    <string name="core_settings_delete_shader_cache">Suprimeix la memòria cau d\'ombrejadors</string>
+    <string name="core_settings_shader_cache_empty">Buida</string>
 </resources>
