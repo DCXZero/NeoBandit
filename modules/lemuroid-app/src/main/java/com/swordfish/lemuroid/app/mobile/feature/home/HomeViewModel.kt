@@ -66,7 +66,7 @@ class HomeViewModel(
     private val notificationsPermissionEnabledState = MutableStateFlow(true)
     private val uiStates = MutableStateFlow(UIState())
 
-    // Lemuroid-S: a StateFlow, so the screen starts from the rows already loaded (no empty frame).
+    // NeoBandit: a StateFlow, so the screen starts from the rows already loaded (no empty frame).
     fun getViewStates(): StateFlow<UIState> = uiStates
 
     fun changeLocalStorageFolder(context: Context) {
@@ -136,7 +136,7 @@ class HomeViewModel(
         PendingOperationsMonitor(appContext).anyLibraryOperationInProgress()
 
     /**
-     * Lemuroid-S: games never played, in a weighted order shuffled once a day: acclaimed games
+     * NeoBandit: games never played, in a weighted order shuffled once a day: acclaimed games
      * (by their score) come first more often, and the order stays put during the day while the
      * library changes (a game played or a cover downloaded).
      */

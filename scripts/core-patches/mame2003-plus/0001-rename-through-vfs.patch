@@ -8,7 +8,7 @@ index 2253f4bd..29aa7a01 100644
     /* rename() does not replace an existing file everywhere */
 -   remove(to);
 -   if (rename(from, to) != 0)
-+   /* Lemuroid-S: through the libretro VFS, so this also works in saf:// save folders */
++   /* NeoBandit: through the libretro VFS, so this also works in saf:// save folders */
 +   filestream_delete(to);
 +   if (filestream_rename(from, to) != 0)
     {

@@ -3,16 +3,16 @@ package com.swordfish.lemuroid.app.shared.cheats
 import com.swordfish.lemuroid.lib.nativelib.NativeCheats
 
 /**
- * Lemuroid-S: reads and writes RetroArch's cheat files (.cht):
+ * NeoBandit: reads and writes RetroArch's cheat files (.cht):
  *
  *   cheats = 2
  *   cheat0_desc = "Infinite lives"
  *   cheat0_code = "00A1B2C3+00000063"
  *   cheat0_enable = false
  *
- * Cheats are always written turned off: Lemuroid-S starts every game with all cheats off. Cheats the
- * user added are marked with "cheatN_lemuroids_custom = true" and pinned ones with
- * "cheatN_lemuroids_pinned = true", which RetroArch ignores. RetroArch's memory-search cheats (an
+ * Cheats are always written turned off: NeoBandit starts every game with all cheats off. Cheats the
+ * user added are marked with "cheatN_neobandit_custom = true" and pinned ones with
+ * "cheatN_neobandit_pinned = true", which RetroArch ignores. RetroArch's memory-search cheats (an
  * address instead of a code) aren't supported and are skipped. The format is handled in shared C++
  * (native/shared/src/cheats).
  */

@@ -8,9 +8,9 @@ import com.swordfish.lemuroid.lib.storage.MainFolder
 import timber.log.Timber
 
 /**
- * Lemuroid-S: per-game button remaps, read from RetroArch's remap files (.rmp), named like
+ * NeoBandit: per-game button remaps, read from RetroArch's remap files (.rmp), named like
  * RetroArch's: <core name>/<game file name without extension>.rmp, e.g. "FinalBurn Neo/mslug3.rmp".
- *  1. Lemuroid-S/remaps/<core>/<game>.rmp: the user's own (e.g. copied from RetroArch's
+ *  1. NeoBandit/remaps/<core>/<game>.rmp: the user's own (e.g. copied from RetroArch's
  *     config/remaps folder)
  *  2. the app's own (assets/remaps), e.g. the Metal Slug games' layout
  *

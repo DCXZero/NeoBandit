@@ -64,10 +64,10 @@ class LemuroidLibrary(
     suspend fun indexLibrary() {
         val startedAtMs = System.currentTimeMillis()
 
-        // Lemuroid-S: games not seen by this scan are removed only when the scan went through. A
+        // NeoBandit: games not seen by this scan are removed only when the scan went through. A
         // failed or cancelled scan (e.g. the ROMs folder can't be read) used to remove them all,
         // with their favorites and play time; now the library stays and the error reaches the caller.
-        // Lemuroid-S: BIOS copies are removed only when the BIOS folder could be read in full: a
+        // NeoBandit: BIOS copies are removed only when the BIOS folder could be read in full: a
         // folder or file that failed to read would otherwise look like BIOS the user deleted.
         val biosFolderRead: Boolean
         try {
@@ -86,7 +86,7 @@ class LemuroidLibrary(
     }
 
     /**
-     * Lemuroid-S: games already in the library get their score from the bundled database once per
+     * NeoBandit: games already in the library get their score from the bundled database once per
      * database version (new games get it while scanning). Matched by file name, then by name, so
      * no file is read.
      */
@@ -116,7 +116,7 @@ class LemuroidLibrary(
     }
 
     /**
-     * BIOS files in Lemuroid-S/bios (like RetroArch's system folder) are checked first; the ROMs
+     * BIOS files in NeoBandit/bios (like RetroArch's system folder) are checked first; the ROMs
      * folder is still searched afterwards, as Lemuroid does. Subfolders are included.
      *
      * Returns whether the BIOS folder and all its files could be read.
@@ -163,7 +163,7 @@ class LemuroidLibrary(
     private suspend fun indexProviders(startedAtMs: Long) {
         val gameMetadata = gameMetadataProvider.get()
         val enabledProviders = storageProviderRegistry.get().enabledProviders
-        // Lemuroid-S: a folder that couldn't be read is reported after the files that were found are
+        // NeoBandit: a folder that couldn't be read is reported after the files that were found are
         // added (otherwise the last batch would be dropped), and still stops the removal of games.
         val listingErrors = mutableListOf<Throwable>()
         enabledProviders
@@ -212,7 +212,7 @@ class LemuroidLibrary(
     }
 
     /**
-     * Lemuroid-S: on every scan, arcade games currently using MAME 2003-Plus are checked again, so
+     * NeoBandit: on every scan, arcade games currently using MAME 2003-Plus are checked again, so
      * they move to FBNeo (the preferred arcade core) when FBNeo supports them. Matching only uses
      * the file name and folder, so the files themselves aren't read.
      */
@@ -251,7 +251,7 @@ class LemuroidLibrary(
     private fun fetchEntriesFromDatabase(storageFile: GroupedStorageFiles): ScanEntry {
         Timber.d("Retrieving scan entry for uri: ${storageFile.primaryFile}")
         val game = retrogradedb.gameDao().selectByFileUri(storageFile.primaryFile.uri.toString())
-        // Lemuroid-S: a BIOS listed as a game before it was recognised (e.g. neogeo.zip) is handled as a
+        // NeoBandit: a BIOS listed as a game before it was recognised (e.g. neogeo.zip) is handled as a
         // new file: imported as a BIOS, and its game entry removed at the end of the scan.
         if (game != null &&
             storageFile.dataFiles.isEmpty() &&
@@ -266,7 +266,7 @@ class LemuroidLibrary(
         storageFile: GroupedStorageFiles,
         game: Game?,
     ): ScanEntry {
-        // Lemuroid-S: games of hidden systems are dropped from the library on the next scan.
+        // NeoBandit: games of hidden systems are dropped from the library on the next scan.
         return if (game != null && !GameSystem.isHidden(game.systemId)) {
             ScanEntry.GameFile(storageFile, game)
         } else {
@@ -289,7 +289,7 @@ class LemuroidLibrary(
         entries: List<ScanEntry.GameFile>,
         startedAtMs: Long,
     ) {
-        // Lemuroid-S: only lastIndexedAt is written; writing whole rows read at the start of the batch
+        // NeoBandit: only lastIndexedAt is written; writing whole rows read at the start of the batch
         // undid favorites, names and play time saved while the scan ran.
         entries
             .map { it.game.id }
@@ -301,7 +301,7 @@ class LemuroidLibrary(
         entries: List<ScanEntry.GameFile>,
         startedAtMs: Long,
     ) {
-        // Lemuroid-S: known data files are updated in place; inserting them again on every scan left
+        // NeoBandit: known data files are updated in place; inserting them again on every scan left
         // copies behind whenever a scan stopped before its clean-up.
         val dao = retrogradedb.dataFileDao()
         val newDataFiles =
@@ -373,7 +373,7 @@ class LemuroidLibrary(
         files: List<BaseStorageFile>,
         startedAtMs: Long,
     ) {
-        // Lemuroid-S: streams are closed, and one unreadable file no longer stops the scan.
+        // NeoBandit: streams are closed, and one unreadable file no longer stops the scan.
         files.forEach { baseStorageFile ->
             runCatching {
                 val storageFile = safeStorageFile(provider, baseStorageFile) ?: return@runCatching
@@ -395,7 +395,7 @@ class LemuroidLibrary(
                 .asFlow()
                 .mapNotNull { safeStorageFile(provider, it) }
                 .mapNotNull { storageFile ->
-                    // Lemuroid-S: a known BIOS (by CRC) dropped among the games stays a BIOS: matched
+                    // NeoBandit: a known BIOS (by CRC) dropped among the games stays a BIOS: matched
                     // by its folder or extension first, it became a bogus game and was never imported.
                     if (groupedStorageFile.dataFiles.isEmpty() && biosManager.isKnownBios(storageFile)) {
                         return@mapNotNull null
@@ -485,7 +485,7 @@ class LemuroidLibrary(
         Timber.d("Deleting games from db before: $startedAtMs")
         val games = retrogradedb.gameDao().selectByLastIndexedAtLessThan(startedAtMs)
 
-        // Lemuroid-S: the user's data (custom cover file included) is kept for when the game is
+        // NeoBandit: the user's data (custom cover file included) is kept for when the game is
         // found again, e.g. in a new ROMs folder; only Factory reset clears it.
         retrogradedb.runInTransaction {
             retrogradedb.keptGameDataDao().insert(games.mapNotNull { KeptGameData.of(it) })
@@ -494,7 +494,7 @@ class LemuroidLibrary(
     }
 
     /**
-     * Lemuroid-S: games found again (same system and file name, e.g. in a new ROMs folder) get back
+     * NeoBandit: games found again (same system and file name, e.g. in a new ROMs folder) get back
      * the favorite, play time, last played, custom name and cover kept when they left the library.
      * Runs after [removeDeletedGames], since a folder change inserts the new games first.
      */
@@ -539,7 +539,7 @@ class LemuroidLibrary(
     }
 
     companion object {
-        private const val SCORES_PREFS = "lemuroid_s_library"
+        private const val SCORES_PREFS = "neobandit_library"
         private const val SCORES_VERSION_KEY = "scores_version"
 
         /** Bump when the bundled database gets new scores, so existing libraries are updated. */

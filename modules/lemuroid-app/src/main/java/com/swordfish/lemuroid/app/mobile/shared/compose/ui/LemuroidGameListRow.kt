@@ -34,7 +34,7 @@ fun LemuroidGameListRow(
                     onClick = onClick,
                     onLongClick = onLongClick,
                 ),
-        // Lemuroid-S: no band behind each row: the page background (and its corner lights) shows.
+        // NeoBandit: no band behind each row: the page background (and its corner lights) shows.
         color = Color.Transparent,
         contentColor = MaterialTheme.colorScheme.onSurface,
     ) {

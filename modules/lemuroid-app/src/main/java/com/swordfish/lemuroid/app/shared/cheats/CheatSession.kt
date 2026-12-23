@@ -1,7 +1,7 @@
 package com.swordfish.lemuroid.app.shared.cheats
 
 /**
- * Lemuroid-S: the cheats of the game being played and which ones are on. Kept only in memory, in the
+ * NeoBandit: the cheats of the game being played and which ones are on. Kept only in memory, in the
  * game's process (the game and its menu share it): whether a cheat is on is never saved, so a game
  * started from the games list always begins with every cheat off. Restarting the game or loading a
  * state from the in-game menu keeps them on (the game re-applies them).

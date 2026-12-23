@@ -107,7 +107,7 @@ class ExternalGameLauncherActivity :
         displayErrorDialog(R.string.game_loader_error_load_game, R.string.ok) { finish() }
     }
 
-    // Lemuroid-S: the game screen's result through the activity result API (was onActivityResult).
+    // NeoBandit: the game screen's result through the activity result API (was onActivityResult).
     private val gameActivityLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             onGameFinished(result.resultCode, result.data)

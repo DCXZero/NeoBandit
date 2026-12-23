@@ -1,4 +1,4 @@
-# Lemuroid-S: the shared C++ app logic (native/shared) for Android, called from Kotlin through JNI.
+# NeoBandit: the shared C++ app logic (native/shared) for Android, called from Kotlin through JNI.
 cmake_minimum_required(VERSION 3.13.2)
 project(lemuroidshared CXX)
 

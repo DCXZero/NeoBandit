@@ -17,7 +17,7 @@ import java.io.FileNotFoundException
 
 /**
  * Serves placeholder posters (game initials on a colored square) to the Android TV home screen for
- * recent games without artwork. Lemuroid used an online service (fakeimg.pl) for this; Lemuroid-S
+ * recent games without artwork. Lemuroid used an online service (fakeimg.pl) for this; NeoBandit
  * draws them on the device. Read-only, and only serves the images it generated.
  */
 class PlaceholderPosterProvider : ContentProvider() {
@@ -136,7 +136,7 @@ class PlaceholderPosterProvider : ContentProvider() {
         }
 
         /**
-         * Lemuroid-S: a custom cover (in the app's files, or a picked image only this app may read) as a
+         * NeoBandit: a custom cover (in the app's files, or a picked image only this app may read) as a
          * poster the TV launcher can read. Null if the image can't be read.
          */
         fun customPosterUri(

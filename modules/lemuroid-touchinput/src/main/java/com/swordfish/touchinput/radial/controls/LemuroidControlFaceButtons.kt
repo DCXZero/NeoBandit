@@ -36,7 +36,7 @@ fun PadKitScope.LemuroidControlFaceButtons(
 ) {
     val theme = LocalLemuroidPadTheme.current
 
-    // Lemuroid-S: classic Lemuroid look: the buttons always sit in one round background, with a
+    // NeoBandit: classic Lemuroid look: the buttons always sit in one round background, with a
     // spot between each pair of neighbours that presses both.
     if (ids.size == 2) {
         // Two buttons fill the circle across, leaving two half-moons: their press-both spots go in

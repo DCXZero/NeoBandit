@@ -16,7 +16,7 @@ import java.io.File
 import java.io.InputStream
 
 /**
- * The BIOS files the cores need. Lemuroid-S: the list and the matching are shared C++
+ * The BIOS files the cores need. NeoBandit: the list and the matching are shared C++
  * (native/shared/src/bios); this copies the files the scan finds.
  */
 class BiosManager(
@@ -83,13 +83,13 @@ class BiosManager(
         nativeFind(storageFile.name, storageFile.size, storageFile.crc)
 
     /**
-     * Lemuroid-S: whether [storageFile] is a BIOS Lemuroid-S knows, by CRC or by its standard name.
+     * NeoBandit: whether [storageFile] is a BIOS NeoBandit knows, by CRC or by its standard name.
      * Such a file in the ROMs folder is imported as a BIOS and not listed as a game.
      */
     fun isKnownBios(storageFile: StorageFile): Boolean = find(storageFile) != null
 
     /**
-     * Lemuroid-S: whether a file named [name] of [size] bytes is a BIOS by its name, without reading it
+     * NeoBandit: whether a file named [name] of [size] bytes is a BIOS by its name, without reading it
      * (for files already in the library, checked on every scan).
      */
     fun isKnownBiosName(

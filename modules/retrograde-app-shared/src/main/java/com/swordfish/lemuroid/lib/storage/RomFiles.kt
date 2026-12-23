@@ -3,7 +3,7 @@ package com.swordfish.lemuroid.lib.storage
 import android.os.ParcelFileDescriptor
 
 /**
- * The files of a game, opened for the emulator. Lemuroid-S hands every game to LibretroDroid as open
+ * The files of a game, opened for the emulator. NeoBandit hands every game to LibretroDroid as open
  * files (Storage Access Framework descriptors), zips included; the engine then reads them (unzipping
  * in memory), lets the core open them through the libretro VFS, or gives the core named links to
  * them (see LibretroDroid). Nothing is copied to a cache.

@@ -35,7 +35,7 @@ class PPSSPPAssetsManager : CoreID.AssetsManager {
             val response = coreUpdaterApi.downloadZip(CoresRelease.PPSSPP_ASSETS_URL)
             handleSuccess(directoriesManager, response, sharedPreferences)
         } catch (e: Throwable) {
-            // Lemuroid-S: nothing half-extracted is kept, and the error is reported (the core then
+            // NeoBandit: nothing half-extracted is kept, and the error is reported (the core then
             // counts as not installed, so the next launch tries again).
             getAssetsDirectory(directoriesManager).deleteRecursively()
             throw e

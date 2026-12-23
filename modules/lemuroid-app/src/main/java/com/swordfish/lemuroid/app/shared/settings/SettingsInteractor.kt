@@ -21,7 +21,7 @@ class SettingsInteractor(
     }
 
     fun resetAllSettings() {
-        // Lemuroid-S: the chosen folders (and setup already done) are kept: clearing them emptied
+        // NeoBandit: the chosen folders (and setup already done) are kept: clearing them emptied
         // the library and sent saves to app storage, though the dialog says saves are kept.
         @Suppress("DEPRECATION")
         resetKeeping(SharedPreferencesHelper.getLegacySharedPreferences(context))
@@ -30,7 +30,7 @@ class SettingsInteractor(
         CacheCleanerWork.enqueueCleanCacheAll(context.applicationContext)
         // Hundreds of MB: not on the main thread.
         thread(name = "delete-cores") { deleteDownloadedCores() }
-        // Lemuroid-S: the only place favorites, play history, custom names and covers are cleared,
+        // NeoBandit: the only place favorites, play history, custom names and covers are cleared,
         // kept ones of games no longer in the library included.
         thread(name = "clear-user-data") { clearGamesUserData() }
     }

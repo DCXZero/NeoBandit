@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: JNI bridge for input/ (Kotlin: lib.nativelib.NativeInput).
+// NeoBandit: JNI bridge for input/ (Kotlin: lib.nativelib.NativeInput).
 
 #include <jni.h>
 

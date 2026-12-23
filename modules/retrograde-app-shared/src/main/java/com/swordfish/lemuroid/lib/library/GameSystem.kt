@@ -39,11 +39,11 @@ data class GameSystem(
     val hasTouchScreen: Boolean = false,
 ) {
     companion object {
-        /** Lemuroid-S: the systems are defined in shared C++ (native/shared/src/catalog/systems.cpp). */
+        /** NeoBandit: the systems are defined in shared C++ (native/shared/src/catalog/systems.cpp). */
         private val SYSTEMS by lazy { NativeCatalog.systems }
 
         /**
-         * Lemuroid-S: systems kept in the code but hidden from the app until they work well enough:
+         * NeoBandit: systems kept in the code but hidden from the app until they work well enough:
          * they aren't scanned, listed or offered anywhere (see hiddenSystems() in the shared catalog).
          */
         val HIDDEN_SYSTEMS: Set<SystemID> by lazy { NativeCatalog.hiddenSystems }
@@ -69,7 +69,7 @@ data class GameSystem(
 
         fun getSupportedExtensions(): List<String> = VISIBLE_SYSTEMS.flatMap { it.supportedExtensions }
 
-        /** Lemuroid-S: cores of the systems shown in the app. */
+        /** NeoBandit: cores of the systems shown in the app. */
         fun visibleCores(): List<CoreID> = CoreID.values().filter { findSystemForCore(it).isNotEmpty() }
 
         fun findSystemForCore(coreID: CoreID): List<GameSystem> =

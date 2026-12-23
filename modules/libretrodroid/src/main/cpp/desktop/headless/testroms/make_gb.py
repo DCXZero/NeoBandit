@@ -1,4 +1,4 @@
-# Lemuroid-S headless runner test ROM (generated, no third-party code or data).
+# NeoBandit headless runner test ROM (generated, no third-party code or data).
 # Tiny Game Boy test ROM: black/white stripes, square tone on channel 1, A inverts the palette,
 # a frame counter in battery RAM at $A000 (MBC1+RAM+BATTERY), vblank interrupt enabled.
 import sys

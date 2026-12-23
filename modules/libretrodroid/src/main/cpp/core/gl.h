@@ -16,7 +16,7 @@
 #ifndef LIBRETRODROID_GL_H
 #define LIBRETRODROID_GL_H
 
-// Lemuroid-S: the one place core/ gets its OpenGL declarations from. Today every platform draws with
+// NeoBandit: the one place core/ gets its OpenGL declarations from. Today every platform draws with
 // OpenGL ES 3 (Android, and Linux through Mesa); other graphics APIs plug in here later.
 #include <GLES3/gl3.h>
 #include <GLES3/gl3ext.h>

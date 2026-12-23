@@ -74,11 +74,11 @@ fun GameMenuHomeScreen(
     navController: NavController,
     gameMenuRequest: GameMenuActivity.GameMenuRequest,
     onResult: KFunction1<Intent.() -> Unit, Unit>,
-    // Lemuroid-S: settings changed here are passed back when the menu closes; the menu stays open.
+    // NeoBandit: settings changed here are passed back when the menu closes; the menu stays open.
     onSetting: KFunction1<Intent.() -> Unit, Unit>,
 ) {
     Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-        // Lemuroid-S: grouped as the game (save, load, disk, restart, quit), picture and sound, the
+        // NeoBandit: grouped as the game (save, load, disk, restart, quit), picture and sound, the
         // controls, then cheats and the core's own settings.
         if (gameMenuRequest.coreConfig.statesSupported) {
             LemuroidSettingsMenuLink(
@@ -150,7 +150,7 @@ fun GameMenuHomeScreen(
 
         MenuGroupDivider()
 
-        // Lemuroid-S: Video filter opens its own page (this console's filter or the general one, and
+        // NeoBandit: Video filter opens its own page (this console's filter or the general one, and
         // HD mode quality).
         LemuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.display_filter)) },
@@ -163,7 +163,7 @@ fun GameMenuHomeScreen(
             onClick = { navController.navigateToRoute(GameMenuRoute.VIDEO_FILTER) },
         )
 
-        // Lemuroid-S: Volume opens a dialog with the volume (the same setting as in Settings) and Mute.
+        // NeoBandit: Volume opens a dialog with the volume (the same setting as in Settings) and Mute.
         var showVolumeDialog by remember { mutableStateOf(false) }
         var audioEnabled by remember { mutableStateOf(gameMenuRequest.audioEnabled) }
         LemuroidSettingsMenuLink(
@@ -187,16 +187,16 @@ fun GameMenuHomeScreen(
             )
         }
 
-        // Lemuroid-S: TVs don't rotate and have no touch controls or tilt sensor.
+        // NeoBandit: TVs don't rotate and have no touch controls or tilt sensor.
         val isTV = rememberIsTV()
         if (!isTV) OrientationItem(onSetting)
 
-        // Lemuroid-S: FPS counter and 30 fps mode.
+        // NeoBandit: FPS counter and 30 fps mode.
         val frameRateContext = LocalContext.current
         // FPS overlay: Off, FPS or Detailed (the same setting as in Settings > Display).
         FramerateModeItem(onSetting)
 
-        // Lemuroid-S: 30 fps mode (the same setting as in Settings > Display).
+        // NeoBandit: 30 fps mode (the same setting as in Settings > Display).
         val halfFrameRateKey = stringResource(id = R.string.pref_key_half_frame_rate)
         LemuroidSettingsSwitch(
             title = { Text(text = stringResource(id = R.string.settings_title_half_frame_rate)) },
@@ -225,13 +225,13 @@ fun GameMenuHomeScreen(
             },
         )
 
-        // Lemuroid-S: controls: fast-forward (on/off, its on-screen button on phones, speed), then on
+        // NeoBandit: controls: fast-forward (on/off, its on-screen button on phones, speed), then on
         // phones the turbo button for this console, editing the touch controls and tilt.
         if (gameMenuRequest.fastForwardSupported || !isTV) MenuGroupDivider()
         if (gameMenuRequest.fastForwardSupported) FastForwardItems(gameMenuRequest, isTV, onSetting)
         if (!isTV) TouchControlsItems(gameMenuRequest, onResult, onSetting)
 
-        // Lemuroid-S: the last group: cheats (for cores that apply them), then the core's settings.
+        // NeoBandit: the last group: cheats (for cores that apply them), then the core's settings.
         val coreID = gameMenuRequest.coreConfig.coreID
         val showCheats = CheatStore.supports(coreID) || FbneoCheats.supports(coreID)
         // FBNeo games without a cheat file: the row stays, greyed, saying so.
@@ -268,13 +268,13 @@ fun GameMenuHomeScreen(
     }
 }
 
-/** Lemuroid-S: a thin line between the menu's groups. */
+/** NeoBandit: a thin line between the menu's groups. */
 @Composable
 private fun MenuGroupDivider() {
     HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 }
 
-/** Lemuroid-S: the in-game Volume dialog: a volume slider and Mute. */
+/** NeoBandit: the in-game Volume dialog: a volume slider and Mute. */
 @Composable
 private fun VolumeDialog(
     muted: Boolean,
@@ -341,7 +341,7 @@ private fun VolumeDialog(
     )
 }
 
-/** Lemuroid-S: screen orientation for all games (phones); portrait/landscape work with auto-rotate locked. */
+/** NeoBandit: screen orientation for all games (phones); portrait/landscape work with auto-rotate locked. */
 @Composable
 private fun OrientationItem(onSetting: KFunction1<Intent.() -> Unit, Unit>) {
     val orientationContext = LocalContext.current
@@ -350,7 +350,7 @@ private fun OrientationItem(onSetting: KFunction1<Intent.() -> Unit, Unit>) {
     LemuroidSettingsList(
         title = { Text(text = stringResource(id = R.string.game_menu_orientation)) },
         items = stringListResource(R.array.pref_key_game_orientation_display_names),
-        // Lemuroid-S: no value under/next to the title, which doesn't fit the one-line menu row.
+        // NeoBandit: no value under/next to the title, which doesn't fit the one-line menu row.
         useSelectedValueAsSubtitle = false,
         icon = {
             Icon(
@@ -371,7 +371,7 @@ private fun OrientationItem(onSetting: KFunction1<Intent.() -> Unit, Unit>) {
 }
 
 /**
- * Lemuroid-S: fast-forward on/off, the on-screen fast-forward button for this console (phones; TVs have
+ * NeoBandit: fast-forward on/off, the on-screen fast-forward button for this console (phones; TVs have
  * no touch controls) and the speed (the same setting as in Settings), used whenever fast-forward is on.
  */
 @Composable
@@ -424,7 +424,7 @@ private fun FastForwardItems(
     }
 }
 
-/** Lemuroid-S: the turbo button for this console, editing the touch controls and tilt (phones). */
+/** NeoBandit: the turbo button for this console, editing the touch controls and tilt (phones). */
 @Composable
 private fun TouchControlsItems(
     gameMenuRequest: GameMenuActivity.GameMenuRequest,
@@ -492,7 +492,7 @@ private fun TouchControlsItems(
     }
 }
 
-/** Lemuroid-S: measures the tilt's resting position again, from how the device is held when the game resumes. */
+/** NeoBandit: measures the tilt's resting position again, from how the device is held when the game resumes. */
 @Composable
 private fun CenterTiltButton(onClick: () -> Unit) {
     Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
@@ -508,7 +508,7 @@ private fun CenterTiltButton(onClick: () -> Unit) {
     }
 }
 
-/** Lemuroid-S: shows or hides an on-screen button for this console (stored as that console's choice). */
+/** NeoBandit: shows or hides an on-screen button for this console (stored as that console's choice). */
 @Composable
 private fun ButtonShownSwitch(
     title: Int,
@@ -535,7 +535,7 @@ private fun ButtonShownSwitch(
     )
 }
 
-/** Lemuroid-S: the FPS overlay: Off, FPS and speed, or Detailed (with a note on values devices hide). */
+/** NeoBandit: the FPS overlay: Off, FPS and speed, or Detailed (with a note on values devices hide). */
 @Composable
 private fun FramerateModeItem(onSetting: KFunction1<Intent.() -> Unit, Unit>) {
     val context = LocalContext.current
@@ -563,7 +563,7 @@ private fun FramerateModeItem(onSetting: KFunction1<Intent.() -> Unit, Unit>) {
 }
 
 /**
- * Lemuroid-S: the top of the Show FPS choices: the note on values devices hide, and the overlay's
+ * NeoBandit: the top of the Show FPS choices: the note on values devices hide, and the overlay's
  * corner (top left or top right), changed right there.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -604,7 +604,7 @@ internal fun FramerateDialogHeader(onPositionChanged: () -> Unit = {}) {
     }
 }
 
-/** Lemuroid-S: Off, FPS, Detailed, in the order of SettingsManager.FRAMERATE_*. */
+/** NeoBandit: Off, FPS, Detailed, in the order of SettingsManager.FRAMERATE_*. */
 @Composable
 internal fun framerateModeNames() =
     listOf(

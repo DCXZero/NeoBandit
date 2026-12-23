@@ -10,7 +10,7 @@ import java.nio.channels.FileChannel
 import java.util.zip.ZipInputStream
 
 /**
- * Lemuroid-S: works out which controller layout a game wants, for the "Automatic" controller type.
+ * NeoBandit: works out which controller layout a game wants, for the "Automatic" controller type.
  *
  * - Mega Drive / Genesis and Mega-CD: the cartridge or disc header lists the controllers the game
  *   supports ('6' for the 6-button pad, 'J' for the 3-button one), like OpenEmu does, plus OpenEmu's

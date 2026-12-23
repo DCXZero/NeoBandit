@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: JNI bridge for touch/ (Kotlin: com.swordfish.touchinput.nativelib.NativeTouch, in the
+// NeoBandit: JNI bridge for touch/ (Kotlin: com.swordfish.touchinput.nativelib.NativeTouch, in the
 // touch controls module, which loads this same library).
 
 #include <jni.h>

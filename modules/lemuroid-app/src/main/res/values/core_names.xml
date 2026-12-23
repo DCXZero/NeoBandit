@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Lemuroid-S: titles of the Play core modules (modules/play-cores). -->
+<!-- NeoBandit: titles of the Play core modules (modules/play-cores). -->
 <resources>
     <string name="core_name_azahar" translatable="false">azahar</string>
     <string name="core_name_dosbox_pure" translatable="false">dosbox_pure</string>

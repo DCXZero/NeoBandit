@@ -13,7 +13,7 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
 
 /**
- * Lemuroid-S: "Reset all systems" at the top of a per-system setting, with a confirmation. [onReset]
+ * NeoBandit: "Reset all systems" at the top of a per-system setting, with a confirmation. [onReset]
  * removes the per-system values; the list below is rebuilt afterwards (see [resetCount]).
  */
 @Composable

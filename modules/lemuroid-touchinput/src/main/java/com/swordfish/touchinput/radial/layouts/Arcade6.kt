@@ -36,7 +36,7 @@ fun PadKitScope.Arcade6Right(
     modifier: Modifier = Modifier,
     settings: TouchControllerSettingsManager.Settings,
 ) {
-    // Lemuroid-S: two rows of three, like a 6-button pad (punches on top, kicks below for arcade),
+    // NeoBandit: two rows of three, like a 6-button pad (punches on top, kicks below for arcade),
     // labelled A B C on top and D E F below, the order arcade games number their buttons 1 to 6.
     BaseLayoutRight(
         settings = settings,

@@ -28,7 +28,7 @@ import androidx.room.Update
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import kotlinx.coroutines.flow.Flow
 
-/** Lemuroid-S: a game's id and score. */
+/** NeoBandit: a game's id and score. */
 data class GameIdScore(
     val id: Int,
     val score: Int?,
@@ -61,7 +61,7 @@ interface GameDao {
     @Query("SELECT * FROM games WHERE isFavorite = 1 ORDER BY COALESCE(customName, title) ASC")
     fun selectFavorites(): PagingSource<Int, Game>
 
-    // Lemuroid-S: favorites are included, Recent is the full play history.
+    // NeoBandit: favorites are included, Recent is the full play history.
     @Query("SELECT * FROM games WHERE lastPlayedAt IS NOT NULL ORDER BY lastPlayedAt DESC LIMIT :limit")
     fun selectFirstRecents(limit: Int): Flow<List<Game>>
 
@@ -74,7 +74,7 @@ interface GameDao {
     @Query("SELECT * FROM games WHERE isFavorite = 1 ORDER BY lastPlayedAt DESC LIMIT :limit")
     fun selectFirstFavorites(limit: Int): Flow<List<Game>>
 
-    // Lemuroid-S: single-field updates, so a game object loaded earlier (e.g. in a list) can't
+    // NeoBandit: single-field updates, so a game object loaded earlier (e.g. in a list) can't
     // overwrite newer data such as play time or last played.
     @Query("UPDATE games SET isFavorite = :isFavorite WHERE id = :id")
     suspend fun updateFavorite(
@@ -88,7 +88,7 @@ interface GameDao {
         customName: String?,
     )
 
-    /** Lemuroid-S: Factory reset clears favorites, play history, custom names and covers. */
+    /** NeoBandit: Factory reset clears favorites, play history, custom names and covers. */
     @Query(
         "UPDATE games SET isFavorite = 0, lastPlayedAt = NULL, playTimeMillis = 0, " +
             "customName = NULL, customCoverUri = NULL",
@@ -104,7 +104,7 @@ interface GameDao {
     @Query("SELECT * FROM games WHERE id = :id")
     fun selectByIdBlocking(id: Int): Game?
 
-    /** Lemuroid-S: gives back a game's kept user data, see KeptGameData. */
+    /** NeoBandit: gives back a game's kept user data, see KeptGameData. */
     @Query(
         "UPDATE games SET isFavorite = :isFavorite, lastPlayedAt = :lastPlayedAt, " +
             "playTimeMillis = :playTimeMillis, customName = :customName, customCoverUri = :customCoverUri " +
@@ -119,7 +119,7 @@ interface GameDao {
         customCoverUri: String?,
     )
 
-    /** Lemuroid-S: games with the most play time ("Frequently played"), favorites included. */
+    /** NeoBandit: games with the most play time ("Frequently played"), favorites included. */
     @Query("SELECT * FROM games WHERE playTimeMillis > 0 ORDER BY playTimeMillis DESC LIMIT :limit")
     fun selectFirstMostPlayed(limit: Int): Flow<List<Game>>
 
@@ -135,7 +135,7 @@ interface GameDao {
         durationMillis: Long,
     )
 
-    /** Lemuroid-S: the games never played (id and score), for Home's Discover row. */
+    /** NeoBandit: the games never played (id and score), for Home's Discover row. */
     @Query("SELECT id, score FROM games WHERE lastPlayedAt IS NULL")
     fun selectNotPlayedScores(): Flow<List<GameIdScore>>
 
@@ -175,7 +175,7 @@ interface GameDao {
     @Update
     fun update(games: List<Game>)
 
-    /** Lemuroid-S: scans only touch lastIndexedAt, so a favorite or play time saved meanwhile isn't undone. */
+    /** NeoBandit: scans only touch lastIndexedAt, so a favorite or play time saved meanwhile isn't undone. */
     @Query("UPDATE games SET lastIndexedAt = :lastIndexedAt WHERE id IN (:ids)")
     fun updateLastIndexedAt(
         ids: List<Int>,

@@ -3,7 +3,7 @@ package com.swordfish.lemuroid.lib.library.db.entity
 import androidx.room.Entity
 
 /**
- * Lemuroid-S: the user's data for a game that left the library (e.g. the ROMs folder changed).
+ * NeoBandit: the user's data for a game that left the library (e.g. the ROMs folder changed).
  * It is given back when a game with the same system and file name is found again, and is only
  * cleared by Factory reset.
  */

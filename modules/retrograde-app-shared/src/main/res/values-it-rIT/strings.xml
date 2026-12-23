@@ -92,7 +92,7 @@
     <string name="value_wswan_rotate_display_landscape">Orizzontale</string>
     <string name="value_wswan_rotate_display_portrait">Verticale</string>
 
-    <!-- Lemuroid-S core settings -->
+    <!-- NeoBandit core settings -->
     <string name="setting_fceumm_palette">Tavolozza dei colori</string>
     <string name="setting_pcsx_rearmed_dithering">Retinatura</string>
     <string name="setting_mupen64plus_aspect">Widescreen</string>

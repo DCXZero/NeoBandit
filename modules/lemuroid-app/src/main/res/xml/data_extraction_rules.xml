@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Lemuroid-S: Android 12 and newer; same rules as backup_rules.xml, for cloud backups and for
+<!-- NeoBandit: Android 12 and newer; same rules as backup_rules.xml, for cloud backups and for
      moving to a new device. -->
 <data-extraction-rules>
     <cloud-backup>

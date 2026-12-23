@@ -34,7 +34,7 @@ fun PadKitScope.Genesis6Right(
     modifier: Modifier = Modifier,
     settings: TouchControllerSettingsManager.Settings,
 ) {
-    // Lemuroid-S: two rows of three, like a 6-button pad (punches on top, kicks below for arcade).
+    // NeoBandit: two rows of three, like a 6-button pad (punches on top, kicks below for arcade).
     BaseLayoutRight(
         settings = settings,
         modifier = modifier,

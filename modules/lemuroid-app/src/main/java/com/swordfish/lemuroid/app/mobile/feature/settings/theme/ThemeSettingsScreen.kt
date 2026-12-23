@@ -53,7 +53,7 @@ import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
 import com.swordfish.lemuroid.app.utils.android.stringListResource
 
 /**
- * Lemuroid-S: "Theme": light or dark, pure black and the theme color on one page. The app follows
+ * NeoBandit: "Theme": light or dark, pure black and the theme color on one page. The app follows
  * each change right away, so every combination can be seen before leaving.
  */
 @Composable

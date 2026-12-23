@@ -22,7 +22,7 @@ object RetroArchFolder {
             "content://com.android.externalstorage.documents/document/primary%3ARetroArch",
         )
 
-    /** The remembered folder, if Lemuroid-S still has permission to read it. */
+    /** The remembered folder, if NeoBandit still has permission to read it. */
     fun savedFolder(context: Context): Uri? {
         val value =
             SharedPreferencesHelper

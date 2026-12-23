@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: Cheat.kt, ChtFile.kt, CheatFileImport.kt, CheatIndex.kt, CheatStore.kt, FbneoCheats.kt.
+// NeoBandit: Cheat.kt, ChtFile.kt, CheatFileImport.kt, CheatIndex.kt, CheatStore.kt, FbneoCheats.kt.
 
 #ifndef LEMUROID_SHARED_CHEATS_H
 #define LEMUROID_SHARED_CHEATS_H
@@ -9,7 +9,7 @@
 #include <vector>
 
 /**
- * Cheats: RetroArch's .cht files (libretro's cheat database, kept per game in Lemuroid-S/cheats/
+ * Cheats: RetroArch's .cht files (libretro's cheat database, kept per game in NeoBandit/cheats/
  * <system>/<game>.cht), mGBA's files, finding a game's files in the database, and FBNeo's own
  * cheats (core options). Downloading and storing the files is up to each platform.
  */
@@ -41,7 +41,7 @@ std::string normalizedCode(const std::string& code);
 std::vector<Cheat> parseCht(const std::string& text);
 /**
  * A .cht file of [cheats], all turned off (every game starts with its cheats off). The user's own
- * and pinned ones are marked with "cheatN_lemuroids_custom/pinned = true", which RetroArch ignores.
+ * and pinned ones are marked with "cheatN_neobandit_custom/pinned = true", which RetroArch ignores.
  */
 std::string writeCht(const std::vector<Cheat>& cheats);
 /** A file picked by the user: RetroArch's .cht, or mGBA's ("# Name" then code lines). */
@@ -53,7 +53,7 @@ bool looksLikeCht(const std::string& text);
  * Whether [code] (lines joined with '+') looks like real cheat codes: every line is made of hex numbers
  * (optionally 0x- or $-prefixed; ? * # or X for digits the user fills in), Game Genie letters or PSP
  * CWCheat markers, separated by spaces, ':', ';', '-', ',' or '.'. Checked against RetroArch's whole
- * cheat database: every format of the systems Lemuroid-S runs passes.
+ * cheat database: every format of the systems NeoBandit runs passes.
  */
 bool isValidCode(const std::string& code);
 bool isValidCodeLine(const std::string& line);

@@ -92,7 +92,7 @@
     <string name="value_wswan_rotate_display_landscape">Горизонтально</string>
     <string name="value_wswan_rotate_display_portrait">Вертикально</string>
 
-    <!-- Lemuroid-S core settings -->
+    <!-- NeoBandit core settings -->
     <string name="setting_fceumm_palette">Палітра кольорів</string>
     <string name="setting_pcsx_rearmed_dithering">Дизеринг</string>
     <string name="setting_mupen64plus_aspect">Широкий екран</string>

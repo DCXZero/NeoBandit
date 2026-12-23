@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: a small JSON reader for the app's own data files.
+// NeoBandit: a small JSON reader for the app's own data files.
 
 #ifndef LEMUROID_SHARED_JSONREADER_H
 #define LEMUROID_SHARED_JSONREADER_H

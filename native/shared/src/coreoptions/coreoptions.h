@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: CoreVariablesManager.kt, ExposedSetting.kt, CoreOption.kt, LemuroidCoreOption.kt,
+// NeoBandit: CoreVariablesManager.kt, ExposedSetting.kt, CoreOption.kt, LemuroidCoreOption.kt,
 // CoreOptionsCache.kt (snapshot), CoreOptionsPreferenceHelper.kt, DSUsername.kt.
 
 #ifndef LEMUROID_SHARED_COREOPTIONS_H
@@ -60,7 +60,7 @@ std::vector<CoreVariable> optionsForCore(
         const std::optional<std::string>& gameFileName);
 
 /**
- * The values Lemuroid-S sets for [coreId]'s options over the core's own defaults: those of every
+ * The values NeoBandit sets for [coreId]'s options over the core's own defaults: those of every
  * (shown) console using the core, the [preferredSystemId]'s last (so they win).
  */
 std::vector<CoreVariable> lemuroidDefaults(
@@ -86,7 +86,7 @@ std::vector<std::string> entryValues(
         const std::vector<std::string>& coreValues);
 
 /**
- * The value a reset goes back to: the one Lemuroid-S sets ([lemuroidDefault]), else the core's own
+ * The value a reset goes back to: the one NeoBandit sets ([lemuroidDefault]), else the core's own
  * default, else the first offered, else [current]; each only if offered.
  */
 std::string defaultValue(
@@ -104,7 +104,7 @@ bool isSwitch(const std::vector<std::string>& entryValues);
 /** A setting's values before any core has run: from the app's snapshot of the cores' options. */
 struct SnapshotOption {
     std::string key;
-    /** The value Lemuroid-S sets, if offered, else the core's default. */
+    /** The value NeoBandit sets, if offered, else the core's default. */
     std::string current;
     std::string coreDefault;
     std::vector<std::string> values;

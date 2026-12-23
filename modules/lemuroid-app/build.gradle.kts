@@ -9,7 +9,7 @@ plugins {
 
 android {
     defaultConfig {
-        // Lemuroid-S: versionCode = major * 10000 + minor * 100 + patch (1.1.0 -> 10100); each
+        // NeoBandit: versionCode = major * 10000 + minor * 100 + patch (1.1.0 -> 10100); each
         // version has its changelog in fastlane/metadata/android/en-US/changelogs/<versionCode>.txt.
         versionCode = 10105
         versionName = "1.1.5"
@@ -34,21 +34,21 @@ android {
             dimension = "opensource"
         }
 
-        // Lemuroid-S: most cores ship in the app (lemuroid-included-cores); the big ones are downloaded on
+        // NeoBandit: most cores ship in the app (lemuroid-included-cores); the big ones are downloaded on
         // demand (Google Play modules, or the "cores" branch on GitHub).
         create("dynamic") {
             dimension = "cores"
         }
     }
 
-    // Lemuroid-S: the GitHub APKs are split by processor type after the build, by
+    // NeoBandit: the GitHub APKs are split by processor type after the build, by
     // scripts/split-apk-by-abi.sh (Gradle's ABI splits don't work with the Play core modules).
 
     packagingOptions {
         jniLibs {
             // Stripping created some issues with some libretro cores such as ppsspp
             keepDebugSymbols += setOf("*/*/*_libretro_android.so")
-            // Lemuroid-S: libraries stay uncompressed in the APK and load from there (NativeLibraries),
+            // NeoBandit: libraries stay uncompressed in the APK and load from there (NativeLibraries),
             // instead of also being unpacked: one copy on the device instead of two.
             useLegacyPackaging = false
         }
@@ -62,7 +62,7 @@ android {
             storeFile = file("debug.keystore")
         }
 
-        // Lemuroid-S: the release key is never stored in git. Its location and passwords come from
+        // NeoBandit: the release key is never stored in git. Its location and passwords come from
         // environment variables (CI secrets) or ~/.gradle/gradle.properties:
         // LEMUROIDS_KEYSTORE, LEMUROIDS_KEYSTORE_PASSWORD, LEMUROIDS_KEY_ALIAS, LEMUROIDS_KEY_PASSWORD.
         // Without them, release builds are signed with the debug key (fine for local testing only).
@@ -85,13 +85,13 @@ android {
             isShrinkResources = true
             signingConfig = signingConfigs["release"]
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            resValue("string", "lemuroid_name", "Lemuroid-S")
+            resValue("string", "lemuroid_name", "NeoBandit")
         }
         getByName("debug") {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-DEBUG"
-            resValue("string", "lemuroid_name", "Lemuroid-S Debug")
-            // Lemuroid-S: -PdebugOptimized builds it with the release's code optimization (R8, not
+            resValue("string", "lemuroid_name", "NeoBandit Debug")
+            // NeoBandit: -PdebugOptimized builds it with the release's code optimization (R8, not
             // debuggable), to test how the Play build performs before releasing.
             if (project.hasProperty("debugOptimized")) {
                 isMinifyEnabled = true
@@ -102,15 +102,15 @@ android {
         }
     }
 
-    // Lemuroid-S: no Google-encrypted dependency list in the APK (IzzyOnDroid flags it as an unknown
+    // NeoBandit: no Google-encrypted dependency list in the APK (IzzyOnDroid flags it as an unknown
     // blob); the Play bundle keeps it, since Play uses it for dependency warnings.
     dependenciesInfo {
         includeInApk = false
         includeInBundle = true
     }
 
-    // Lemuroid-S: lists the app's languages so Android 13+ offers a per-app language
-    // (Settings > Apps > Lemuroid-S > Language, also linked from the app's Settings).
+    // NeoBandit: lists the app's languages so Android 13+ offers a per-app language
+    // (Settings > Apps > NeoBandit > Language, also linked from the app's Settings).
     androidResources {
         generateLocaleConfig = true
     }
@@ -137,7 +137,7 @@ dependencies {
     "baselineProfile"(project(":baselineprofile"))
     implementation(deps.libs.androidx.profileInstaller)
 
-    // Lemuroid-S: the most popular cores ship with the app; the rest download on demand.
+    // NeoBandit: the most popular cores ship with the app; the rest download on demand.
     implementation(project(":lemuroid-included-cores"))
 
     "freeImplementation"(project(":lemuroid-app-ext-free"))

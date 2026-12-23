@@ -29,10 +29,10 @@ data class LibretroRom(
     val crc32: String?,
     @ColumnInfo(name = "serial")
     val serial: String?,
-    /** Lemuroid-S: the name to show when it differs from [name], which also names the covers. */
+    /** NeoBandit: the name to show when it differs from [name], which also names the covers. */
     @ColumnInfo(name = "title")
     val title: String?,
-    /** Lemuroid-S: how acclaimed the game is, 0-100, from Wikidata (null: unknown). */
+    /** NeoBandit: how acclaimed the game is, 0-100, from Wikidata (null: unknown). */
     @ColumnInfo(name = "score")
     val score: Int?,
 )

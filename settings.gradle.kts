@@ -7,7 +7,7 @@ pluginManagement {
     }
 }
 
-// Lemuroid-S: all modules live in the modules/ folder (keeps the repository's main page short).
+// NeoBandit: all modules live in the modules/ folder (keeps the repository's main page short).
 listOf(
     "retrograde-util",
     "retrograde-app-shared",
@@ -29,7 +29,7 @@ fun usePlayDynamicFeatures(): Boolean {
     return task.contains("Play") && task.contains("Dynamic")
 }
 
-// Lemuroid-S: on-demand Play core modules live in play-cores/ (libraries downloaded at build time from the
+// NeoBandit: on-demand Play core modules live in play-cores/ (libraries downloaded at build time from the
 // "cores" branch, see buildSrc/PlayCores.kt).
 if (usePlayDynamicFeatures()) {
     File(rootDir, "modules/play-cores").listFiles()

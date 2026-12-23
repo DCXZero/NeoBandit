@@ -25,7 +25,7 @@ import timber.log.Timber
 import javax.inject.Inject
 
 /**
- * Lemuroid-S: downloads the cheat files of the games in the library that have cheats in libretro's
+ * NeoBandit: downloads the cheat files of the games in the library that have cheats in libretro's
  * database (FBNeo games: FBNeo's cheat files) and don't have them on the device yet (from
  * "Download resources"). Only the library's
  * games: the whole database is about 40 MB, mostly for games the user doesn't have.
@@ -64,7 +64,7 @@ class CheatsDownloadWork(
                 }
             for (game in otherGames) {
                 if (isStopped) break
-                // Lemuroid-S: stop once the storage is full, and say so.
+                // NeoBandit: stop once the storage is full, and say so.
                 if (LowStorage.isLow(applicationContext)) {
                     noStorage = true
                     break

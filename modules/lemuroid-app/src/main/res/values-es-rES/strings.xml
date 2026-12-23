@@ -41,7 +41,7 @@
     <string name="settings_bios_category_detected">Detectados</string>
     <string name="settings_bios_category_not_detected">Admitidos</string>
     <string name="settings_title_reset_settings">Restablecimiento de fábrica</string>
-    <string name="settings_description_reset_settings">Restablecer Lemuroid a su configuración de fábrica</string>
+    <string name="settings_description_reset_settings">Restablecer NeoBandit a su configuración de fábrica</string>
     <string name="settings_title_advanced_settings">Configuración avanzada</string>
     <string name="settings_description_advanced_settings">Mostrar la configuración avanzada</string>
     <string name="settings_title_low_latency_audio">Preferir audio de baja latencia</string>
@@ -50,7 +50,7 @@
     <string name="settings_description_enable_rumble">Habilita la vibración en juegos y controladores compatibles</string>
     <string name="settings_title_rumble_strength">Intensidad de la vibración</string>
     <string name="reset_settings_warning_message_title">¿Estás seguro?</string>
-    <string name="reset_settings_warning_message_description">Esto restablecerá Lemuroid-S a su configuración predeterminada. Tus partidas y estados guardados se conservan. Se borran los favoritos, el historial de juego y los nombres y portadas personalizados.</string>
+    <string name="reset_settings_warning_message_description">Esto restablecerá NeoBandit a su configuración predeterminada. Tus partidas y estados guardados se conservan. Se borran los favoritos, el historial de juego y los nombres y portadas personalizados.</string>
     <string name="settings_title_save_sync">Guardados en la nube</string>
     <string name="settings_description_save_sync">Respaldar y sincronizar tus partidas en la nube</string>
     <string name="settings_save_sync_refresh">Sincronización manual</string>
@@ -68,12 +68,12 @@
     <string name="game_context_menu_restart">Reiniciar</string>
     <string name="game_context_menu_create_shortcut">Añadir a la pantalla de inicio</string>
     <string name="home_notification_title">Habilitar notificaciones</string>
-    <string name="home_notification_message">Lemuroid utiliza notificaciones para informarte cuando un juego u operación se está ejecutando en segundo plano.</string>
+    <string name="home_notification_message">NeoBandit utiliza notificaciones para informarte cuando un juego u operación se está ejecutando en segundo plano.</string>
     <string name="home_notification_action">Habilitar</string>
     <string name="home_microphone_title">Habilitar micrófono</string>
     <string name="home_microphone_action">Habilitar</string>
     <string name="home_empty_title">Seleccionar directorio de ROMs</string>
-    <string name="home_empty_message">Lemuroid necesita escanear un directorio que contiene archivos ROM.\nEsto puede tardar unos minutos.</string>
+    <string name="home_empty_message">NeoBandit necesita escanear un directorio que contiene archivos ROM.\nEsto puede tardar unos minutos.</string>
     <string name="game_menu_save">Guardar</string>
     <string name="game_menu_load">Cargar</string>
     <string name="game_menu_restart">Reiniciar</string>
@@ -106,13 +106,13 @@
     <string name="game_running_notification_title_alternative">El juego se está ejecutando</string>
     <string name="game_running_notification_message">Asegúrate de guardar tu progreso</string>
     <string name="game_loader_error_gl_incompatible">Este núcleo requiere una versión de OpenGL ES que no es compatible con tu dispositivo.</string>
-    <string name="game_loader_error_load_game">Ha ocurrido un error al cargar el juego. Asegúrate de que la ROM sea compatible con Lemuroid y vuelve a escanear tus juegos.</string>
+    <string name="game_loader_error_load_game">Ha ocurrido un error al cargar el juego. Asegúrate de que la ROM sea compatible con NeoBandit y vuelve a escanear tus juegos.</string>
     <string name="game_loader_error_save">Ha ocurrido algo malo con tu archivo guardado. Si el problema persiste, intenta deshabilitar el guardado automático.</string>
     <string name="game_loader_error_unsupported_architecture">Este núcleo no es compatible con tu dispositivo.</string>
     <string name="game_loader_error_generic">Se produjo un error. Intenta lo siguiente:\n
         \n\u2022 Desactiva el autoguardado y reinicia el juego
         \n\u2022 Ve a las opciones de Android y limpia la caché de la aplicación
-        \n\u2022 Ve a las opciones de Lemuroid y realiza un restablecimiento de fábrica
+        \n\u2022 Ve a las opciones de NeoBandit y realiza un restablecimiento de fábrica
         \n\nSi nada de esto funciona, es posible que este juego/núcleo no sea compatible con este dispositivo.
     </string>
     <string name="game_loader_error_missing_bios">Parece que te faltan las BIOS requeridas, colócalas en tu directorio de ROMs y vuelve a escanear. Archivos requeridos: %1$s</string>
@@ -137,18 +137,18 @@
     <string name="game_interactory_busy">Espera a que se completen las operaciones pendientes</string>
     <string name="game_interactor_notification_permission_required">Por favor, activa las notificaciones de Inicio para continuar</string>
     <string name="mobile_settings_help">Ayuda</string>
-    <string name="lemuroid_help_content"><![CDATA[        <b>&#8226;¿Cómo usar Lemuroid?</b><br/>
-        Copia todas tus ROM en un directorio de tu dispositivo y selecciónalo en Lemuroid. Este directorio puede tener subdirectorios. Después de que se complete el escaneo deberías ver tus juegos.<br/><br/>
+    <string name="lemuroid_help_content"><![CDATA[        <b>&#8226;¿Cómo usar NeoBandit?</b><br/>
+        Copia todas tus ROM en un directorio de tu dispositivo y selecciónalo en NeoBandit. Este directorio puede tener subdirectorios. Después de que se complete el escaneo deberías ver tus juegos.<br/><br/>
         <b>&#8226;¿Por qué no se detectan mis juegos?</b><br/>
         Si tus juegos están comprimidos, prueba a descomprimirlos. Si esto no funciona, prueba poniendo las ROM en directorios separados, uno por cada sistema con los siguientes nombres: $SYSTEMS.
     ]]></string>
     <string name="lemuroid_crash_disclamer">Parece que el núcleo de Libretro ha experimentado un problema inesperado. Si esto persiste, por favor, intenta lo siguiente:\n
         \n\u2022 Desactiva el guardado automático y reinicia el juego
         \n\u2022 Ve a los ajustes de Android y limpia el caché de la aplicación
-        \n\u2022 Ve a los ajustes de Lemuroid y realiza un restablecimiento de fábrica
+        \n\u2022 Ve a los ajustes de NeoBandit y realiza un restablecimiento de fábrica
         \n\n Si nada de lo anterior funciona, es posible que este juego/núcleo no sea compatible con este dispositivo.
     </string>
-    <string name="error_message_incompatible_state">Este estado guardado no es compatible con la versión actual del núcleo. Por favor carga el último guardado hecho en el juego o usa una versión anterior de Lemuroid.</string>
+    <string name="error_message_incompatible_state">Este estado guardado no es compatible con la versión actual del núcleo. Por favor carga el último guardado hecho en el juego o usa una versión anterior de NeoBandit.</string>
     <string name="shader_filter_names_auto">Automático</string>
     <string name="shader_filter_names_sharp">Nítido (Nearest)</string>
     <string name="shader_filter_names_smooth">Suave (Bilinear)</string>
@@ -164,7 +164,7 @@
     <string name="tilt_configuration_buttons_l_r">L - R</string>
     <string name="tilt_configuration_buttons_l1_r1">L1 - R1</string>
     <string name="tilt_configuration_buttons_l2_r2">L2 - R2</string>
-    <!-- Lemuroid-S -->
+    <!-- NeoBandit -->
     <string name="home_frequently_played">Jugados con frecuencia</string>
     <string name="settings_category_fast_forward">Avance rápido</string>
     <string name="settings_title_fast_forward_speed">Velocidad de avance rápido</string>
@@ -181,13 +181,13 @@
     <string name="update_frequency_weekly">Semanalmente</string>
     <string name="update_frequency_monthly">Mensualmente</string>
     <string name="settings_title_check_updates">Buscar actualizaciones ahora</string>
-    <string name="settings_description_check_updates">Buscar una versión más nueva de Lemuroid-S</string>
+    <string name="settings_description_check_updates">Buscar una versión más nueva de NeoBandit</string>
     <string name="update_checking">Buscando actualizaciones…</string>
-    <string name="update_up_to_date">Lemuroid-S está actualizado</string>
-    <string name="update_available_title">Lemuroid-S %1$s está disponible</string>
+    <string name="update_up_to_date">NeoBandit está actualizado</string>
+    <string name="update_available_title">NeoBandit %1$s está disponible</string>
     <string name="update_action">Actualizar</string>
     <string name="update_later">Más tarde</string>
-    <string name="update_downloading">Descargando Lemuroid-S %1$s…</string>
+    <string name="update_downloading">Descargando NeoBandit %1$s…</string>
     <string name="update_download_failed">No se pudo descargar la actualización. Se abrirá GitHub.</string>
     <string name="settings_title_language">Idioma</string>
     <string name="settings_description_language">Elige el idioma de la app, independiente del idioma del dispositivo</string>
@@ -201,44 +201,44 @@
     <string name="game_menu_fast_forward_speed">Velocidad de avance rápido</string>
     <string name="settings_category_library">Biblioteca</string>
     <string name="settings_category_saves">Partidas guardadas</string>
-    <string name="main_folder_not_set">Sin configurar: elige dónde va la carpeta Lemuroid-S</string>
-    <string name="main_folder_setting_title">Carpeta Lemuroid-S</string>
-    <string name="main_folder_card_title">Crear la carpeta Lemuroid-S</string>
-    <string name="main_folder_card_message">La carpeta principal Lemuroid-S guarda tus ROMs (opcional), partidas guardadas y carátulas.</string>
+    <string name="main_folder_not_set">Sin configurar: elige dónde va la carpeta NeoBandit</string>
+    <string name="main_folder_setting_title">Carpeta NeoBandit</string>
+    <string name="main_folder_card_title">Crear la carpeta NeoBandit</string>
+    <string name="main_folder_card_message">La carpeta principal NeoBandit guarda tus ROMs (opcional), partidas guardadas y carátulas.</string>
     <string name="main_folder_card_action">Crear carpeta</string>
-    <string name="main_folder_dialog_message">Por las limitaciones del sistema de archivos de Android, la carpeta principal Lemuroid-S debe crearse a mano.\n\nCrea una carpeta llamada Lemuroid-S o elige dónde quieres crearla y pulsa Usar esta carpeta.</string>
+    <string name="main_folder_dialog_message">Por las limitaciones del sistema de archivos de Android, la carpeta principal NeoBandit debe crearse a mano.\n\nCrea una carpeta llamada NeoBandit o elige dónde quieres crearla y pulsa Usar esta carpeta.</string>
     <string name="main_folder_dialog_ok">Aceptar</string>
     <string name="main_folder_failed">No se puede usar esta carpeta. Crea o elige otra.</string>
-    <string name="main_folder_required">Primero elige la carpeta Lemuroid-S</string>
-    <string name="main_folder_lost_title">No se puede acceder a la carpeta Lemuroid-S</string>
-    <string name="main_folder_lost_message">Tus partidas guardadas, ROMs y carátulas están en la carpeta Lemuroid-S, pero Android ya no permite a Lemuroid-S abrirla. Puede que se haya movido, renombrado o eliminado, o que se haya retirado el acceso.\n\nVuelve a elegir la carpeta Lemuroid-S para seguir jugando. No se pierde nada mientras tanto.</string>
+    <string name="main_folder_required">Primero elige la carpeta NeoBandit</string>
+    <string name="main_folder_lost_title">No se puede acceder a la carpeta NeoBandit</string>
+    <string name="main_folder_lost_message">Tus partidas guardadas, ROMs y carátulas están en la carpeta NeoBandit, pero Android ya no permite a NeoBandit abrirla. Puede que se haya movido, renombrado o eliminado, o que se haya retirado el acceso.\n\nVuelve a elegir la carpeta NeoBandit para seguir jugando. No se pierde nada mientras tanto.</string>
     <string name="main_folder_lost_action">Elegir carpeta</string>
     <string name="select_roms_folder">Seleccionar carpeta de ROMs</string>
-    <string name="folder_option_main">Carpeta Lemuroid-S</string>
+    <string name="folder_option_main">Carpeta NeoBandit</string>
     <string name="folder_option_custom">Elegir otra carpeta…</string>
     <string name="roms_option_custom">Carpeta personalizada</string>
-    <string name="roms_option_main">Carpeta Lemuroid-S</string>
+    <string name="roms_option_main">Carpeta NeoBandit</string>
     <string name="import_saves_confirm_title">Importar partidas de otros emuladores</string>
-    <string name="import_saves_confirm_warning">Puede que se sobrescriban partidas guardadas de Lemuroid-S.</string>
+    <string name="import_saves_confirm_warning">Puede que se sobrescriban partidas guardadas de NeoBandit.</string>
     <string name="import_saves_confirm_message">Elige desde dónde importar:</string>
     <string name="import_source_retroarch_description">Pulsa \"Usar esta carpeta\" en la carpeta de RetroArch.</string>
     <string name="import_source_folder">Carpeta</string>
     <string name="import_source_zip">Archivo ZIP</string>
     <string name="import_saves_started">Importando partidas…</string>
     <string name="import_covers_title">Importar carátulas de RetroArch</string>
-    <string name="import_covers_description">Copia las carátulas de la carpeta thumbnails de RetroArch a la carpeta Lemuroid-S</string>
+    <string name="import_covers_description">Copia las carátulas de la carpeta thumbnails de RetroArch a la carpeta NeoBandit</string>
     <string name="import_covers_running">Importando carátulas…</string>
     <string name="import_covers_result">Se importaron %1$d carátulas de RetroArch.</string>
-    <string name="import_covers_failed">No se encontró la carpeta thumbnails de RetroArch, o la carpeta Lemuroid-S no está configurada.</string>
-    <string name="first_launch_setup_title">Te damos la bienvenida a Lemuroid-S</string>
+    <string name="import_covers_failed">No se encontró la carpeta thumbnails de RetroArch, o la carpeta NeoBandit no está configurada.</string>
+    <string name="first_launch_setup_title">Te damos la bienvenida a NeoBandit</string>
     <string name="first_launch_setup_message">Configura algunas cosas antes de empezar. Puedes volver a abrir esto desde Configuración > Configuración avanzada.</string>
     <string name="first_launch_setup_step_done">Hecho</string>
     <string name="first_launch_setup_not_now">Ahora no</string>
     <string name="shader_filter_names_hd">Modo HD (Reescalado)</string>
     <string name="hd_mode_title">Modo HD</string>
-    <string name="settings_description_tv_first_launch_setup">Vuelve a abrir la configuración: carpeta Lemuroid-S, carpeta de ROMs e importar partidas</string>
-    <string name="tv_setup_title">Lemuroid-S en esta TV</string>
-    <string name="tv_setup_app_folder_message">Esta TV no tiene selector de carpetas, así que Lemuroid-S usa su propia carpeta. Copia tus juegos en la carpeta de cada consola:</string>
+    <string name="settings_description_tv_first_launch_setup">Vuelve a abrir la configuración: carpeta NeoBandit, carpeta de ROMs e importar partidas</string>
+    <string name="tv_setup_title">NeoBandit en esta TV</string>
+    <string name="tv_setup_app_folder_message">Esta TV no tiene selector de carpetas, así que NeoBandit usa su propia carpeta. Copia tus juegos en la carpeta de cada consola:</string>
     <string name="tv_setup_console_folder">consola</string>
     <string name="tv_setup_app_folder_how">Por ejemplo, \"snes\" para Super Nintendo o \"psx\" para PlayStation. Cópialos desde un ordenador por USB o con adb push. Pon los archivos BIOS en cualquiera de estas carpetas. Las partidas y estados también se guardan en la carpeta de la app y se borran si desinstalas la app.</string>
     <string name="tv_setup_browse_message">Esta TV también puede usar una carpeta que elijas en otra parte de su almacenamiento.</string>
@@ -255,7 +255,7 @@
     <string name="settings_title_import_saves">Importar partidas</string>
     <string name="settings_description_import_saves">Desde RetroArch u otros emuladores</string>
     <string name="import_saves_result">Se importaron %1$d partidas guardadas y %2$d estados. %3$d omitidos (ya actualizados o no legibles).</string>
-    <string name="import_saves_failed">No se encontraron partidas ahí, o la carpeta Lemuroid-S no está configurada.</string>
+    <string name="import_saves_failed">No se encontraron partidas ahí, o la carpeta NeoBandit no está configurada.</string>
     <string name="settings_title_show_framerate">Mostrar FPS</string>
     <string name="settings_title_periodic_autosave">Autoguardado durante la partida</string>
     <string name="periodic_autosave_names_off">Desactivado</string>
@@ -281,7 +281,7 @@
     <string name="game_context_menu_add_custom_artwork">Añadir carátula personalizada</string>
     <string name="game_context_menu_remove_custom_artwork">Quitar carátula personalizada</string>
     <string name="game_context_menu_custom_name_dialog_title">Nombre personalizado</string>
-    <string name="home_roms_main_action">Carpeta Lemuroid-S</string>
+    <string name="home_roms_main_action">Carpeta NeoBandit</string>
     <string name="game_menu_state_autosave">Autoguardado</string>
     <string name="game_menu_orientation">Orientación de la pantalla</string>
     <string name="game_orientation_auto">Sistema (según el dispositivo)</string>
@@ -293,7 +293,7 @@
     <string name="settings_description_menus_portrait">Menús de la app siempre en vertical, incluso cuando los juegos están en horizontal</string>
     <string name="game_menu_state_autosave_automatic">Guardado automáticamente</string>
     <string name="saves_import_notification_title">Importando partidas</string>
-    <string name="saves_import_notification_message">Copiando partidas guardadas y estados a Lemuroid-S</string>
+    <string name="saves_import_notification_message">Copiando partidas guardadas y estados a NeoBandit</string>
     <string name="library_result_title">Búsqueda de juegos terminada</string>
     <string name="library_result_message">%1$d juegos en tu biblioteca (%2$d nuevos).</string>
     <string name="library_failed_title">Error al buscar juegos</string>
@@ -302,7 +302,7 @@
     <string name="covers_import_result_title">Carátulas importadas</string>
     <string name="covers_import_failed_title">Error al importar carátulas</string>
     <string name="covers_import_notification_title">Importando carátulas</string>
-    <string name="covers_import_notification_message">Copiando carátulas a la carpeta Lemuroid-S</string>
+    <string name="covers_import_notification_message">Copiando carátulas a la carpeta NeoBandit</string>
     <string name="game_process_another_game_running">Cierra el juego actual antes de iniciar otro</string>
     <string name="viewport_alignment_names_top">Arriba</string>
     <string name="viewport_alignment_names_center">Centro</string>
@@ -310,13 +310,13 @@
     <string name="game_busy">Espera un momento…</string>
     <string name="game_saving_previous">Guardando tu última partida…</string>
     <string name="setup_microphone_message">Para Nintendo DS y cualquier juego que lo use.</string>
-    <string name="autosave_import_warning">Los juegos continuarán desde su último guardado automático, que también incluye la partida guardada del juego. Si copias tú mismo partidas de otros emuladores a Lemuroid-S, puede que tengas que desactivarlo para que los juegos usen esas partidas. Importar partidas se encarga de esto por sí solo.</string>
+    <string name="autosave_import_warning">Los juegos continuarán desde su último guardado automático, que también incluye la partida guardada del juego. Si copias tú mismo partidas de otros emuladores a NeoBandit, puede que tengas que desactivarlo para que los juegos usen esas partidas. Importar partidas se encarga de esto por sí solo.</string>
     <string name="view_layout_large_tiles">Mosaico grande</string>
     <string name="view_layout_small_tiles">Mosaico pequeño</string>
     <string name="view_layout_list">Lista</string>
     <string name="downloads_title">Descargar recursos</string>
     <string name="downloads_description">Descarga ahora los núcleos de emulación, las portadas y los trucos de tus juegos</string>
-    <string name="downloads_message">Lemuroid-S descarga los núcleos de emulación, las portadas y los trucos cuando se necesitan. Puedes descargarlos ahora, por Wi-Fi para no usar datos móviles.</string>
+    <string name="downloads_message">NeoBandit descarga los núcleos de emulación, las portadas y los trucos cuando se necesitan. Puedes descargarlos ahora, por Wi-Fi para no usar datos móviles.</string>
     <string name="downloads_covers">Portadas de todos los juegos</string>
     <string name="downloads_all_cores">Todos los núcleos</string>
     <string name="downloads_core_installed">Descargado</string>
@@ -339,7 +339,7 @@
     <string name="core_downloading">Descargando el núcleo %1$s…</string>
     <string name="core_download_failed">No se pudo descargar el núcleo. Comprueba la conexión e inténtalo de nuevo.</string>
     <string name="shader_filter_names_scale2x">Píxeles más finos (Scale2x)</string>
-    <string name="setup_data_saver_message">Lemuroid-S descarga las portadas de los juegos y los núcleos de los emuladores cuando hacen falta. Con el ahorro de datos activado, solo los descarga con Wi-Fi para no usar datos móviles. Puedes cambiarlo más tarde en Ajustes.</string>
+    <string name="setup_data_saver_message">NeoBandit descarga las portadas de los juegos y los núcleos de los emuladores cuando hacen falta. Con el ahorro de datos activado, solo los descarga con Wi-Fi para no usar datos móviles. Puedes cambiarlo más tarde en Ajustes.</string>
     <string name="data_saver_turn_on">Activar</string>
     <string name="data_saver_turn_off">Desactivar</string>
     <string name="settings_title_video_filter_per_system">Filtro de vídeo por sistema</string>
@@ -366,7 +366,7 @@
     <string name="about_report_problem">Informar de un problema</string>
     <string name="about_report_problem_description">Abrir una incidencia en GitHub</string>
     <string name="about_credits">Créditos</string>
-    <string name="about_credits_lemuroid">Lemuroid-S está basado en Lemuroid de Swordfish90 y sus colaboradores</string>
+    <string name="about_credits_lemuroid">NeoBandit está basado en Lemuroid de Swordfish90 y sus colaboradores</string>
     <string name="about_credits_libretro">Núcleos de emulador, bases de datos de juegos y carátulas de libretro y sus autores</string>
     <string name="about_cores">Núcleos de emulador</string>
     <string name="about_license_noncommercial">Gratis para uso no comercial</string>
@@ -480,7 +480,7 @@
     <string name="tv_all_settings">Todos los ajustes</string>
     <string name="tv_choose_roms_folder">Elegir directorio de ROMs</string>
     <string name="tv_exit">Salir</string>
-    <string name="tv_exit_title">¿Salir de Lemuroid-S?</string>
+    <string name="tv_exit_title">¿Salir de NeoBandit?</string>
     <string name="tv_home_nothing_yet">Aquí aparecerán los juegos a los que juegues y tus favoritos.</string>
     <string name="tv_library_empty">Aún no hay juegos. Elige tu directorio de ROMs o vuelve a escanear.</string>
     <string name="tv_no_file_picker">Esta TV no tiene selector de archivos para imágenes</string>
@@ -491,8 +491,8 @@
         <item quantity="many">%1$d juegos</item>
         <item quantity="other">%1$d juegos</item>
     </plurals>
-    <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
-    <string name="documents_root_title">Partidas de Lemuroid-S</string>
+    <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
+    <string name="documents_root_title">Partidas de NeoBandit</string>
     <string name="documents_core_saves">Partidas de los núcleos</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Detallado</string>

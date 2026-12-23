@@ -216,7 +216,7 @@ class GameViewModelInput(
                 Timber.i("Controls setting $port to $controllerId")
                 retroGameView.retroGameView?.setControllerType(port, controllerId)
             }
-        // Lemuroid-S: PicoDrive (32X) picks its pad with a core option, not a controller type: without
+        // NeoBandit: PicoDrive (32X) picks its pad with a core option, not a controller type: without
         // it the 6-button touch layout's X, Y, Z and Mode did nothing.
         if (systemCoreConfig.coreID == CoreID.PICODRIVE) {
             val variables =
@@ -241,7 +241,7 @@ class GameViewModelInput(
             }?.id
 
     /**
-     * Lemuroid-S: counts pauses. Buttons released while the game is paused (e.g. the menu shortcut's,
+     * NeoBandit: counts pauses. Buttons released while the game is paused (e.g. the menu shortcut's,
      * released in the menu) never come back here, so the held buttons are forgotten after one.
      */
     private val pauses =
@@ -352,7 +352,7 @@ class GameViewModelInput(
 
                 if (port == null) return@safeCollect
 
-                // Lemuroid-S: only a newly pressed button can trigger a shortcut (shortcuts can be
+                // NeoBandit: only a newly pressed button can trigger a shortcut (shortcuts can be
                 // a single button), so releasing one button of a combo never re-triggers it.
                 val devicePressedKeys = pressedKeys.getOrPut(device) { mutableSetOf() }
                 var newlyPressed = false
@@ -408,7 +408,7 @@ class GameViewModelInput(
     }
 
     /**
-     * Lemuroid-S: analog triggers become L2/R2 key events and join the buttons' path, so they follow
+     * NeoBandit: analog triggers become L2/R2 key events and join the buttons' path, so they follow
      * the controller's mapping (they used to reach the game as L2/R2 directly, whatever the mapping).
      */
     private suspend fun initializeVirtualGamePadMotionsFlow() {
@@ -442,7 +442,7 @@ class GameViewModelInput(
     private suspend fun initializeControllersConfigFlow() {
         try {
             retroGameView.waitRetroGameViewInitialized()
-            // Lemuroid-S: the "Automatic" controller type picks 4/3 or 6 buttons for the game; arcade
+            // NeoBandit: the "Automatic" controller type picks 4/3 or 6 buttons for the game; arcade
             // cores tell the game's buttons once it's loaded.
             var sixButtons: Boolean? = null
             val arcade = systemCoreConfig.coreID == CoreID.FBNEO || systemCoreConfig.coreID == CoreID.MAME2003PLUS

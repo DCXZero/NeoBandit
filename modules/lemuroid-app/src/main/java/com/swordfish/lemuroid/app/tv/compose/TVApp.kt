@@ -209,7 +209,7 @@ import androidx.compose.material3.TextButton as M3TextButton
 import androidx.tv.material3.LocalContentColor as TVLocalContentColor
 
 /**
- * Lemuroid-S: the TV interface, built with Compose for TV (androidx.tv tv-material): a side menu that
+ * NeoBandit: the TV interface, built with Compose for TV (androidx.tv tv-material): a side menu that
  * opens when focused, rows, grids or a list of covers, on the same coloured background as the phone.
  * Its colours come from the app theme (App color, dark or light, pure black), mapped once in
  * [TVTheme]. Focus effects are kept light for weak TVs: a small zoom (drawn on the GPU, no relayout)
@@ -630,7 +630,7 @@ private fun SideMenu(
                             }
                             false
                         }
-                        // Lemuroid-S: entering the menu (from any page, any row) always lands on the
+                        // NeoBandit: entering the menu (from any page, any row) always lands on the
                         // open page's item, not the one nearest to where the cursor was.
                         .focusProperties {
                             onEnter = {
@@ -1080,7 +1080,7 @@ internal fun TVListRow(
     )
 }
 
-/** Lemuroid-S: the layout each TV page uses (large tiles, small tiles or a list), remembered per page. */
+/** NeoBandit: the layout each TV page uses (large tiles, small tiles or a list), remembered per page. */
 private enum class TVLayoutKey(
     val preferenceKey: String,
     val default: LemuroidLayout,
@@ -1453,9 +1453,9 @@ private class TVChoice(
     val selected: Int,
     val leading: (@Composable (Int) -> Unit)? = null,
     val onSelect: (Int) -> Unit,
-    /** Lemuroid-S: a note above the options. */
+    /** NeoBandit: a note above the options. */
     val note: String? = null,
-    /** Lemuroid-S: rows above the options, under the note (e.g. a second setting). */
+    /** NeoBandit: rows above the options, under the note (e.g. a second setting). */
     val extra: (@Composable () -> Unit)? = null,
 )
 
@@ -1482,7 +1482,7 @@ private fun SettingsScreen(
                 modifier = Modifier.padding(start = 8.dp, bottom = 8.dp),
             )
         }
-        // Lemuroid-S: the same cards, in the same order, as All settings; only what's worth changing
+        // NeoBandit: the same cards, in the same order, as All settings; only what's worth changing
         // from the sofa (the rest is in All settings).
         settingsCategory(R.string.settings_category_library)
         item("rescan") {

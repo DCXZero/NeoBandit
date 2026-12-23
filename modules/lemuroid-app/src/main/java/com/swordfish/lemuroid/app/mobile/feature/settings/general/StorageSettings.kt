@@ -33,11 +33,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Android's folder picker opens at the root of the phone's storage, where "Lemuroid-S" should go. */
+/** Android's folder picker opens at the root of the phone's storage, where "NeoBandit" should go. */
 private val STORAGE_ROOT: Uri = Uri.parse("content://com.android.externalstorage.documents/document/primary%3A")
 
 /**
- * Returns a function that opens Android's folder picker to choose (or create) the Lemuroid-S folder.
+ * Returns a function that opens Android's folder picker to choose (or create) the NeoBandit folder.
  * Android only lets apps write to a folder in phone storage that the user picked, so this is a
  * one-time step. [onChosen] runs once it's set (callers then move existing files into it).
  */
@@ -96,7 +96,7 @@ private fun useMainFolder(
     return chosen
 }
 
-/** Shows the Lemuroid-S folder (normally in storage root) and lets the user choose it again. */
+/** Shows the NeoBandit folder (normally in storage root) and lets the user choose it again. */
 @Composable
 fun MainFolderSetting() {
     val context = LocalContext.current
@@ -106,7 +106,7 @@ fun MainFolderSetting() {
     val picker =
         rememberMainFolderPicker {
             isSet = true
-            // ROMs in Lemuroid-S/ROMS are then read from the new folder.
+            // ROMs in NeoBandit/ROMS are then read from the new folder.
             scope.launch { if (RomsFolder.isMainLocation(context)) RomsFolder.useMainFolder(context) }
         }
 
@@ -120,7 +120,7 @@ fun MainFolderSetting() {
 }
 
 /**
- * "Select ROMS folder": Lemuroid-S/ROMS or a custom folder. One entry: the selected option shows
+ * "Select ROMS folder": NeoBandit/ROMS or a custom folder. One entry: the selected option shows
  * where ROMs are, and choosing "Custom folder" (again) opens the folder picker.
  */
 @Composable
@@ -181,12 +181,12 @@ fun RomsFolderSettings(
     )
 }
 
-/** Uses Lemuroid-S/ROMS, or tells the user the Lemuroid-S folder has to be chosen first. */
+/** Uses NeoBandit/ROMS, or tells the user the NeoBandit folder has to be chosen first. */
 suspend fun useMainRomsFolder(context: Context) {
     if (!RomsFolder.useMainFolder(context)) {
         Toast.makeText(context, R.string.main_folder_required, Toast.LENGTH_LONG).show()
     }
 }
 
-/** Where the Lemuroid-S ROMs folder is, shown under its name. */
-private const val MAIN_ROMS_PATH = "Lemuroid-S/ROMS"
+/** Where the NeoBandit ROMs folder is, shown under its name. */
+private const val MAIN_ROMS_PATH = "NeoBandit/ROMS"

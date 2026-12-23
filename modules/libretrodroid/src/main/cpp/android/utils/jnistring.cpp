@@ -19,7 +19,7 @@
 
 JniString::JniString(JNIEnv *env, jstring javaString) :
     env(env), javaString(javaString) {
-    // Lemuroid-S: a null Java string reads as "" (GetStringUTFChars on null crashes).
+    // NeoBandit: a null Java string reads as "" (GetStringUTFChars on null crashes).
     const char* chars = javaString != nullptr ? env->GetStringUTFChars(javaString, 0) : nullptr;
     owned = chars != nullptr;
     nativeString = owned ? chars : "";

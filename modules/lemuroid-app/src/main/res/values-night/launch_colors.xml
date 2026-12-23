@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Lemuroid-S: the window behind the app while it opens, matching the light or dark theme
+    <!-- NeoBandit: the window behind the app while it opens, matching the light or dark theme
          (with Material You's neutral shades from Android 12). -->
     <color name="launch_background">@color/md_theme_dark_background</color>
 </resources>

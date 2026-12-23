@@ -17,7 +17,7 @@
     <string name="setting_ppsspp_internal_resolution">רזולוציה</string>
     <!-- Core settings values. Duplicated here to ease the translation process. -->
 
-    <!-- Lemuroid-S core settings -->
+    <!-- NeoBandit core settings -->
     <string name="setting_fceumm_palette">פלטת צבעים</string>
     <string name="setting_pcsx_rearmed_dithering">דית\'רינג</string>
     <string name="setting_mupen64plus_aspect">מסך רחב</string>

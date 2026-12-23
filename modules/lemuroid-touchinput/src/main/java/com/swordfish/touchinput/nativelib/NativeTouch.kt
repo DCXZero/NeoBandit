@@ -1,7 +1,7 @@
 package com.swordfish.touchinput.nativelib
 
 /**
- * Lemuroid-S: touch control rules, in shared C++ (native/shared/src/touch): the controllers' placement
+ * NeoBandit: touch control rules, in shared C++ (native/shared/src/touch): the controllers' placement
  * settings and tilt. Drawing the controls and reading the sensor stay here. The library is built by
  * retrograde-app-shared (this module can't depend on it, so it loads the library itself).
  */

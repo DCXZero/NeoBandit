@@ -86,7 +86,7 @@ fun LemuroidTopAppBar(
     val context = LocalContext.current
 
     TopAppBar(
-        // Lemuroid-S: the title and buttons crossfade with the screen, as the content does.
+        // NeoBandit: the title and buttons crossfade with the screen, as the content does.
         title = {
             AnimatedContent(
                 targetState = route,
@@ -106,7 +106,7 @@ fun LemuroidTopAppBar(
         },
         colors =
             TopAppBarDefaults.topAppBarColors(
-                // Lemuroid-S: standard look: the bar is part of the page (with its corner light).
+                // NeoBandit: standard look: the bar is part of the page (with its corner light).
                 scrolledContainerColor = Color.Transparent,
                 containerColor = Color.Transparent,
             ),
@@ -163,7 +163,7 @@ fun LemuroidTopBarActions(
                 stringResource(R.string.mobile_settings_help),
             )
         }
-        // Lemuroid-S: this screen's layout (large tiles, small tiles, list); shows the one in use.
+        // NeoBandit: this screen's layout (large tiles, small tiles, list); shows the one in use.
         LemuroidViewMode.forRoute(route)?.let { mode ->
             val layout = mode.rememberLayout().value
             IconButton(onClick = { mode.next(context) }) {

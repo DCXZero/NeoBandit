@@ -67,7 +67,7 @@ fun PadKitScope.MelonDSRight(
             SecondaryButtonR()
             SecondaryButtonStart(position = 2, landscapePosition = 1)
         },
-        // Lemuroid-S: the microphone and the screens button in the function row, left of the menu.
+        // NeoBandit: the microphone and the screens button in the function row, left of the menu.
         functionButtons = {
             LemuroidFunctionButton(id = Id.Key(KeyEvent.KEYCODE_BUTTON_L2), icon = R.drawable.button_mic)
             LemuroidFunctionButton(id = Id.Key(KeyEvent.KEYCODE_BUTTON_THUMBL), icon = R.drawable.button_close_screen)

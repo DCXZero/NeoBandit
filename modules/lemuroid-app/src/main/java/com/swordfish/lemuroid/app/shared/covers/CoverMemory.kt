@@ -11,7 +11,7 @@ import com.swordfish.lemuroid.lib.library.db.entity.Game
 import java.util.Collections
 
 /**
- * Lemuroid-S: remembers where artwork already loaded sits in the image loader's memory, so a cover
+ * NeoBandit: remembers where artwork already loaded sits in the image loader's memory, so a cover
  * scrolled back into view is drawn straight away (the loader itself answers a frame or more later,
  * after looking the artwork up on storage). Also loads the artwork of games about to scroll into view.
  * Artwork is remembered per size, so a big cover never shows a small tile's copy.

@@ -15,7 +15,7 @@ import com.swordfish.touchinput.radial.LocalTurboKeys
 private val haloColor = Color(0xFF7FDBFF)
 
 /**
- * Lemuroid-S: draws a halo of light around a button that has turbo on, or that is switched on
+ * NeoBandit: draws a halo of light around a button that has turbo on, or that is switched on
  * ([lit], e.g. fast-forward while it runs).
  */
 @Composable

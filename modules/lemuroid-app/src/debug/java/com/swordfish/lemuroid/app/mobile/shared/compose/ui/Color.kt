@@ -2,7 +2,7 @@ package com.swordfish.lemuroid.app.mobile.shared.compose.ui
 
 import androidx.compose.ui.graphics.Color
 
-// Lemuroid-S light theme: the dark theme's neon azure blue and violet, at light-theme strength.
+// NeoBandit light theme: the dark theme's neon azure blue and violet, at light-theme strength.
 val md_theme_light_primary = Color(0xFF006399)
 val md_theme_light_onPrimary = Color(0xFFFFFFFF)
 val md_theme_light_primaryContainer = Color(0xFFCDE5FF)
@@ -41,7 +41,7 @@ val md_theme_light_surfaceContainerHighest = Color(0xFFE0E2E8)
 val md_theme_light_surfaceBright = Color(0xFFF7F9FF)
 val md_theme_light_surfaceDim = Color(0xFFD8DAE0)
 
-// Lemuroid-S dark theme: neon azure blue (accents) and violet (details) on silver/near-black, like the logo.
+// NeoBandit dark theme: neon azure blue (accents) and violet (details) on silver/near-black, like the logo.
 val md_theme_dark_primary = Color(0xFF4BB2FF)
 val md_theme_dark_onPrimary = Color(0xFF001D32)
 val md_theme_dark_primaryContainer = Color(0xFF003F63)

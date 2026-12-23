@@ -75,7 +75,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
 /**
- * First-launch setup: the setup cards (Lemuroid-S folder, ROMs folder, notifications, microphone, Import Saves)
+ * First-launch setup: the setup cards (NeoBandit folder, ROMs folder, notifications, microphone, Import Saves)
  * on a layer above the app, shown until the user taps Done. Settings > Advanced opens it again.
  */
 object FirstLaunchSetup {
@@ -89,7 +89,7 @@ object FirstLaunchSetup {
 
     private val reviewingState = MutableStateFlow(false)
 
-    /** Lemuroid-S: opened again from Settings: every card shows, done or not, and a Done button closes it. */
+    /** NeoBandit: opened again from Settings: every card shows, done or not, and a Done button closes it. */
     val reviewing: StateFlow<Boolean> = reviewingState
 
     /** Opens the setup again (Settings > Advanced). */
@@ -153,7 +153,7 @@ private fun readStatus(context: Context) =
 @Composable
 internal fun FirstLaunchSetupScreen(
     onDone: () -> Unit,
-    // Lemuroid-S: the host's own Back (TV setup: finish with the default answers).
+    // NeoBandit: the host's own Back (TV setup: finish with the default answers).
     onBack: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
@@ -165,7 +165,7 @@ internal fun FirstLaunchSetupScreen(
     var showImportDialog by rememberSaveable { mutableStateOf(false) }
     val refresh = { status = readStatus(context) }
 
-    // Lemuroid-S: no scanning or downloading until the Data saver card is answered.
+    // NeoBandit: no scanning or downloading until the Data saver card is answered.
     LaunchedEffect(Unit) { DownloadSettings.holdUntilChosen(context.applicationContext) }
 
     // Pickers and permission screens are other activities: re-read everything when coming back.
@@ -173,7 +173,7 @@ internal fun FirstLaunchSetupScreen(
 
     val reviewing by FirstLaunchSetup.reviewing.collectAsState()
 
-    // Lemuroid-S: on a TV (remote or controller), the focus goes to the first card still to do, and
+    // NeoBandit: on a TV (remote or controller), the focus goes to the first card still to do, and
     // moves on to the next one when a card is done and goes away.
     val isTV = remember { TVHelper.isTV(context) }
     val cardFocus = remember { List(SETUP_CARDS) { FocusRequester() } }
@@ -328,7 +328,7 @@ internal fun FirstLaunchSetupScreen(
         }
     }
 
-    // Lemuroid-S: on first launch there's no Done button: the setup closes by itself once every card
+    // NeoBandit: on first launch there's no Done button: the setup closes by itself once every card
     // is done or dismissed. Opened again from Settings, everything is done already: Done closes it.
     val allDone =
         status.dataSaver && status.mainFolder && status.romsFolder && status.notifications &&
@@ -358,7 +358,7 @@ private fun SetupCard(
     onTertiaryAction: () -> Unit = { },
     focusRequester: FocusRequester? = null,
 ) {
-    // Lemuroid-S: a card goes away once its step is done (but stays, marked done, when the setup is
+    // NeoBandit: a card goes away once its step is done (but stays, marked done, when the setup is
     // opened again from Settings).
     AnimatedVisibility(
         visible = !done || LocalShowDoneSetupCards.current,

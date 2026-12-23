@@ -29,7 +29,7 @@
 
 namespace libretrodroid {
 
-/** Lemuroid-S: printf-style logging through the platform (logcat on Android, stderr elsewhere). */
+/** NeoBandit: printf-style logging through the platform (logcat on Android, stderr elsewhere). */
 inline void logf(platform::LogLevel level, const char* format, ...)
 #if defined(__GNUC__) || defined(__clang__)
     __attribute__((format(printf, 2, 3)))

@@ -108,7 +108,7 @@ private val DarkColorScheme =
     )
 
 /**
- * Lemuroid-S theme options (Settings > Interface): Theme (light/dark), App color (Lemuroid-S's own,
+ * NeoBandit theme options (Settings > Interface): Theme (light/dark), App color (NeoBandit's own,
  * the wallpaper's, the wallpaper's made more vivid, or a fixed colour) and "Pure black" backgrounds for
  * OLED screens. Changes apply right away.
  */
@@ -128,7 +128,7 @@ fun AppTheme(
     AppColors(dark, content)
 }
 
-/** Lemuroid-S: values of the Theme setting (Settings > Interface and the first-launch setup). */
+/** NeoBandit: values of the Theme setting (Settings > Interface and the first-launch setup). */
 const val THEME_SYSTEM = "system"
 const val THEME_DARK = "dark"
 const val THEME_LIGHT = "light"
@@ -149,7 +149,7 @@ private fun AppColors(
             else -> baseColors
         }
 
-    // Lemuroid-S: standard Material 3 colours (the main screens add soft light in two corners).
+    // NeoBandit: standard Material 3 colours (the main screens add soft light in two corners).
     // Switching theme, app color or pure black fades the colours instead of jumping.
     MaterialTheme(colorScheme = animateColorScheme(colors)) {
         CompositionLocalProvider(
@@ -157,7 +157,7 @@ private fun AppColors(
             LocalPureBlack provides (pureBlack && darkTheme),
             LocalDarkTheme provides darkTheme,
         ) {
-            // Lemuroid-S: a clear focus highlight for the D-pad on TVs.
+            // NeoBandit: a clear focus highlight for the D-pad on TVs.
             val isTV =
                 remember {
                     com.swordfish.lemuroid.app.tv.shared.TVHelper
@@ -175,12 +175,12 @@ private fun AppColors(
 
 private fun defaultScheme(darkTheme: Boolean): ColorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
 
-/** Lemuroid-S: values of the App color setting. */
+/** NeoBandit: values of the App color setting. */
 const val APP_COLOR_DEFAULT = "default"
 const val APP_COLOR_WALLPAPER = "wallpaper"
 const val APP_COLOR_WALLPAPER_VIVID = "wallpaper_vivid"
 
-/** Lemuroid-S: the App color setting's fixed colours (value to seed colour). */
+/** NeoBandit: the App color setting's fixed colours (value to seed colour). */
 val APP_COLOR_PRESETS: List<Pair<String, Int>> =
     listOf(
         "red" to 0xFFE53935.toInt(),
@@ -191,24 +191,24 @@ val APP_COLOR_PRESETS: List<Pair<String, Int>> =
         "cyan" to 0xFF00ACC1.toInt(),
         "blue" to 0xFF1E88E5.toInt(),
         "indigo" to 0xFF3949AB.toInt(),
-        // Lemuroid-S: a vivid amethyst, so it stays apart from both indigo and pink.
+        // NeoBandit: a vivid amethyst, so it stays apart from both indigo and pink.
         "purple" to 0xFF7737D0.toInt(),
-        // Lemuroid-S: a vivid "Barbie" pink, drawn one step lighter and more saturated (see below).
+        // NeoBandit: a vivid "Barbie" pink, drawn one step lighter and more saturated (see below).
         "pink" to 0xFFC430AD.toInt(),
     )
 
-/** Lemuroid-S: presets whose accent is drawn lighter than Material's (see SeededColors.scheme). */
+/** NeoBandit: presets whose accent is drawn lighter than Material's (see SeededColors.scheme). */
 private val LIGHTER_ACCENT_PRESETS = setOf("pink")
 
-/** Lemuroid-S: presets whose accent is more saturated than the others' (HCT chroma). */
+/** NeoBandit: presets whose accent is more saturated than the others' (HCT chroma). */
 private val PRESET_ACCENT_CHROMA = mapOf("purple" to 72.0, "pink" to 80.0)
 
 /** Wallpaper colours need Android 12. */
 fun wallpaperColorsSupported(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
 /**
- * Lemuroid-S: the App color when never chosen: the wallpaper's if the older "Wallpaper colors" switch
- * was on, Lemuroid-S's own otherwise.
+ * NeoBandit: the App color when never chosen: the wallpaper's if the older "Wallpaper colors" switch
+ * was on, NeoBandit's own otherwise.
  */
 fun defaultAppColor(context: Context): String {
     val preferences = SharedPreferencesHelper.getSharedPreferences(context.applicationContext)
@@ -216,7 +216,7 @@ fun defaultAppColor(context: Context): String {
     return if (wallpaper && wallpaperColorsSupported()) APP_COLOR_WALLPAPER else APP_COLOR_DEFAULT
 }
 
-/** Lemuroid-S: the colour scheme for an App color value (see the setting). */
+/** NeoBandit: the colour scheme for an App color value (see the setting). */
 fun appColorScheme(
     context: Context,
     appColor: String,
@@ -257,16 +257,16 @@ fun appColorScheme(
 
 private const val MIN_VIVID_SEED_CHROMA = 6.0
 
-/** Lemuroid-S: true when the app's colours aren't Lemuroid-S's own (wallpaper or a chosen colour). */
+/** NeoBandit: true when the app's colours aren't NeoBandit's own (wallpaper or a chosen colour). */
 val LocalWallpaperColors = staticCompositionLocalOf { false }
 
-/** Lemuroid-S: true when the app shows its dark theme (from the Theme setting or the system). */
+/** NeoBandit: true when the app shows its dark theme (from the Theme setting or the system). */
 val LocalDarkTheme = staticCompositionLocalOf { true }
 
-/** Lemuroid-S: true when the pure black theme is showing. */
+/** NeoBandit: true when the pure black theme is showing. */
 val LocalPureBlack = staticCompositionLocalOf { false }
 
-/** Lemuroid-S: every colour of [target], animated when it changes (theme switches). */
+/** NeoBandit: every colour of [target], animated when it changes (theme switches). */
 @Composable
 private fun animateColorScheme(target: ColorScheme): ColorScheme {
     val spec = tween<Color>(THEME_FADE_MS)
@@ -373,7 +373,7 @@ fun rememberBooleanPreference(
     return state
 }
 
-/** Lemuroid-S: dark status and navigation bar icons on the light theme, light ones on the dark theme. */
+/** NeoBandit: dark status and navigation bar icons on the light theme, light ones on the dark theme. */
 @Composable
 fun ThemedSystemBars() {
     val view = androidx.compose.ui.platform.LocalView.current
@@ -389,7 +389,7 @@ fun ThemedSystemBars() {
 }
 
 /**
- * Lemuroid-S: tells Android 12+ the Theme setting, so the window shown while the app opens (before
+ * NeoBandit: tells Android 12+ the Theme setting, so the window shown while the app opens (before
  * any of its own drawing) is already light or dark as chosen, instead of following the phone.
  */
 object AppNightMode {

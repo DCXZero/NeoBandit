@@ -40,7 +40,7 @@ abstract class RetrogradeDatabase : RoomDatabase() {
     companion object {
         const val DB_NAME = "retrograde"
 
-        /** Lemuroid-S: adds kept_game_data, so favorites and play time survive a ROMs folder change. */
+        /** NeoBandit: adds kept_game_data, so favorites and play time survive a ROMs folder change. */
         val MIGRATION_12_13 =
             object : Migration(12, 13) {
                 override fun migrate(db: SupportSQLiteDatabase) {

@@ -1,4 +1,4 @@
-# Lemuroid-S touch controls: sizing rules
+# NeoBandit touch controls: sizing rules
 
 The design rules themselves are in the Notion page "Touch controls design rules"; this file holds
 the numbers and how the code applies them.

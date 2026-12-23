@@ -20,7 +20,7 @@ class GameActivity : BaseGameActivity() {
 
     override fun getDialogClass() = GameMenuActivity::class.java
 
-    /** Lemuroid-S: in-game "Screen orientation"; works even when Android's auto-rotate is locked. */
+    /** NeoBandit: in-game "Screen orientation"; works even when Android's auto-rotate is locked. */
     override fun applyOrientationSetting() {
         requestedOrientation = OrientationSettings.gameOrientation(this)
     }

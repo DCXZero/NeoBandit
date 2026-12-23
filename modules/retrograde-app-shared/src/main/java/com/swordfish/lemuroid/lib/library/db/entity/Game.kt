@@ -52,10 +52,10 @@ data class Game(
     val isFavorite: Boolean = false,
     val customName: String? = null,
     val customCoverUri: String? = null,
-    /** Lemuroid-S: total time spent in the game, for the home screen's "Frequently played" row. */
+    /** NeoBandit: total time spent in the game, for the home screen's "Frequently played" row. */
     @ColumnInfo(defaultValue = "0")
     val playTimeMillis: Long = 0,
-    /** Lemuroid-S: how acclaimed the game is, 0-100 (null: unknown); weights Home's Discover row. */
+    /** NeoBandit: how acclaimed the game is, 0-100 (null: unknown); weights Home's Discover row. */
     val score: Int? = null,
 ) : Serializable {
     fun displayName(): String = customName ?: title

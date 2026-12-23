@@ -26,14 +26,14 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** Lemuroid-S: one of the six buttons: its key code and label. */
+/** NeoBandit: one of the six buttons: its key code and label. */
 data class SixButton(
     val keyCode: Int,
     val label: String? = null,
 )
 
 /**
- * Lemuroid-S: six face buttons laid out like a 6-button pad: two rows of three ([top] and
+ * NeoBandit: six face buttons laid out like a 6-button pad: two rows of three ([top] and
  * [bottom], left to right), rising slightly to the right, each row on its own capsule background.
  * The buttons are as big as the four face buttons of other pads.
  */

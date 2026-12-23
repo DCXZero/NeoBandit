@@ -37,7 +37,7 @@ fun PadKitScope.LemuroidControlAnalog(
                     contentAlignment = Alignment.Center,
                 ) { LemuroidControlBackground(Modifier.fillMaxSize(0.8f)) }
             },
-            // Lemuroid-S: the stick keeps its colour while held, so it stays easy to see where it is.
+            // NeoBandit: the stick keeps its colour while held, so it stays easy to see where it is.
             foreground = { LemuroidButtonForeground(pressed = NOT_PRESSED) },
         )
     }

@@ -143,7 +143,7 @@ abstract class LemuroidApplicationModule {
             Room
                 .databaseBuilder(app, RetrogradeDatabase::class.java, RetrogradeDatabase.DB_NAME)
                 .addCallback(GameSearchDao.CALLBACK)
-                // Lemuroid-S: a schema change needs a migration here from then on (version 12).
+                // NeoBandit: a schema change needs a migration here from then on (version 12).
                 .addMigrations(RetrogradeDatabase.MIGRATION_12_13)
                 .fallbackToDestructiveMigration()
                 .build()

@@ -39,7 +39,7 @@ import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberIsTV
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/** Lemuroid-S: a list setting's choices, shown on their own page instead of in a dialog. */
+/** NeoBandit: a list setting's choices, shown on their own page instead of in a dialog. */
 class SettingsChoice(
     val title: @Composable () -> Unit,
     val items: List<String>,
@@ -47,7 +47,7 @@ class SettingsChoice(
     val onSelect: (Int) -> Unit,
     /** Shown above the choices (e.g. a warning). */
     val description: (@Composable () -> Unit)? = null,
-    /** Lemuroid-S: shown under the choices (e.g. an action button). */
+    /** NeoBandit: shown under the choices (e.g. an action button). */
     val footer: (@Composable () -> Unit)? = null,
 )
 
@@ -117,13 +117,13 @@ fun LemuroidSettingsList(
     action: (@Composable () -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
     onItemSelected: ((Int, String) -> Unit)? = null,
-    /** Lemuroid-S: drawn before an item's name in the dialog (e.g. a colour dot). */
+    /** NeoBandit: drawn before an item's name in the dialog (e.g. a colour dot). */
     itemLeading: (@Composable (Int) -> Unit)? = null,
-    /** Lemuroid-S: shown at the top of the dialog, above the choices (e.g. a warning). */
+    /** NeoBandit: shown at the top of the dialog, above the choices (e.g. a warning). */
     dialogHeader: (@Composable () -> Unit)? = null,
-    /** Lemuroid-S: a second, smaller line under an item's name (e.g. the chosen folder). */
+    /** NeoBandit: a second, smaller line under an item's name (e.g. the chosen folder). */
     itemSubtitles: List<String?>? = null,
-    /** Lemuroid-S: shown under the choices on the in-game choice page (e.g. an action button). */
+    /** NeoBandit: shown under the choices on the in-game choice page (e.g. an action button). */
     choiceFooter: (@Composable () -> Unit)? = null,
 ) {
     if (state.value >= items.size) {
@@ -178,7 +178,7 @@ fun LemuroidSettingsList(
 
     val coroutineScope = rememberCoroutineScope()
     val scrollState = rememberScrollState()
-    // Lemuroid-S: on TV the rows get some room inside, so the focus outline stays clear of the radio buttons.
+    // NeoBandit: on TV the rows get some room inside, so the focus outline stays clear of the radio buttons.
     val isTV = rememberIsTV()
     val tvRowPadding = if (isTV) Modifier.padding(horizontal = 12.dp) else Modifier
     // With a remote, the chosen value takes the focus when the dialog opens.
@@ -276,7 +276,7 @@ fun LemuroidSettingsList(
 }
 
 /**
- * Lemuroid-S: a list setting's choices shown right on a page (no dialog): one row each, the current
+ * NeoBandit: a list setting's choices shown right on a page (no dialog): one row each, the current
  * one marked. [itemLeading] is drawn before a name (e.g. a colour dot).
  */
 @Composable

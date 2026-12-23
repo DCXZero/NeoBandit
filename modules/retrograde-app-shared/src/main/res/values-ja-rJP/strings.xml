@@ -92,7 +92,7 @@
     <string name="value_wswan_rotate_display_landscape">ランドスケープ</string>
     <string name="value_wswan_rotate_display_portrait">縦向き</string>
 
-    <!-- Lemuroid-S core settings -->
+    <!-- NeoBandit core settings -->
     <string name="setting_fceumm_palette">カラーパレット</string>
     <string name="setting_pcsx_rearmed_dithering">ディザリング</string>
     <string name="setting_mupen64plus_aspect">ワイド画面</string>

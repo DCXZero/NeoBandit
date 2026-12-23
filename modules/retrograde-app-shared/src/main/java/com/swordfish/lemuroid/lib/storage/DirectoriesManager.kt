@@ -6,7 +6,7 @@ import java.io.File
 class DirectoriesManager(
     private val appContext: Context,
 ) {
-    /** Lemuroid-S: a file packed in the app's assets (the "full" APK includes core support files), or null. */
+    /** NeoBandit: a file packed in the app's assets (the "full" APK includes core support files), or null. */
     fun openBundledAsset(name: String): java.io.InputStream? = runCatching { appContext.assets.open(name) }.getOrNull()
 
     @Deprecated("Use the external states directory")
@@ -21,7 +21,7 @@ class DirectoriesManager(
         }
 
     /**
-     * Lemuroid-S: app storage on shared storage. When it's unavailable, getExternalFilesDir returns
+     * NeoBandit: app storage on shared storage. When it's unavailable, getExternalFilesDir returns
      * null and File(null, "saves") became the relative path "saves": fail instead.
      */
     private fun externalFilesDir(): File =
@@ -48,7 +48,7 @@ class DirectoriesManager(
         }
 
     /**
-     * The app's own ROMs folder (Android/data/.../roms), for devices without a folder picker. Lemuroid-S:
+     * The app's own ROMs folder (Android/data/.../roms), for devices without a folder picker. NeoBandit:
      * not created here, so phones don't get an empty "roms" folder; see [createInternalRomsDirectory].
      */
     fun getInternalRomsDirectory(): File = File(appContext.getExternalFilesDir(null), "roms")

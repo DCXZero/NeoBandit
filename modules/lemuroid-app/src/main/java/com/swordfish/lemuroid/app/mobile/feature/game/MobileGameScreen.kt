@@ -85,7 +85,7 @@ import kotlinx.coroutines.Dispatchers
 
 @Composable
 fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
-    // Lemuroid-S: below the status bar in portrait. In landscape it's hidden; swiping it in briefly
+    // NeoBandit: below the status bar in portrait. In landscape it's hidden; swiping it in briefly
     // must not move the game, so no space is kept for it there.
     val portrait = LocalConfiguration.current.orientation != Configuration.ORIENTATION_LANDSCAPE
     val statusBarSpace = if (portrait) Modifier.windowInsetsPadding(WindowInsets.statusBars) else Modifier
@@ -209,7 +209,7 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
                         touchControlsVisibleState.value
 
                 if (isVisible) {
-                    // Lemuroid-S: both sides' main dials get the same size (see DialSizeGroup). Not made
+                    // NeoBandit: both sides' main dials get the same size (see DialSizeGroup). Not made
                     // again when a slider moves: a new one starts empty, and until both sides reported
                     // again they had different sizes, leaving empty space above the controls.
                     val dialSizeGroup = remember(currentControllerConfig, isLandscape) { DialSizeGroup() }
@@ -237,7 +237,7 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
                             )
                         }
 
-                        // Lemuroid-S: in landscape the controls go over the game. On wide (phone) screens
+                        // NeoBandit: in landscape the controls go over the game. On wide (phone) screens
                         // each side is kept to the room beside the game picture (its real shape, live:
                         // a widescreen option widens it) plus about a quarter of a button, so wide
                         // layouts get smaller instead of covering it. They never go under their smallest
@@ -261,7 +261,7 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
                                     max = maxOf(maxWidth * sideMaxFraction, MIN_LANDSCAPE_SIDE_WIDTH, floorWidth),
                                 )
                             } else if (!isLandscape) {
-                                // Lemuroid-S: on short phones the game keeps at least about half the
+                                // NeoBandit: on short phones the game keeps at least about half the
                                 // screen; the controls get smaller instead, down to their smallest sizes.
                                 Modifier.heightIn(max = maxOf(maxHeight * PORTRAIT_MAX_CONTROLS_HEIGHT, floorHeight))
                             } else {
@@ -474,7 +474,7 @@ private fun MenuEditTouchControlRow(
             imageVector = icon,
             contentDescription = null,
         )
-        // Lemuroid-S: each slider says what it changes.
+        // NeoBandit: each slider says what it changes.
         Column(modifier = Modifier.weight(1f)) {
             Text(text = label, style = MaterialTheme.typography.labelLarge)
             slider()
@@ -483,31 +483,31 @@ private fun MenuEditTouchControlRow(
 }
 
 /**
- * Lemuroid-S: how far landscape controls may reach over the game picture (about a quarter of a
+ * NeoBandit: how far landscape controls may reach over the game picture (about a quarter of a
  * button), when they don't have to go under their smallest sizes.
  */
 private val LANDSCAPE_PAD_OVERLAP = 16.dp
 
 /**
- * Lemuroid-S: how far the DS's and 3DS's landscape picture reaches under each side of the controls
+ * NeoBandit: how far the DS's and 3DS's landscape picture reaches under each side of the controls
  * (about a third of a dial): their wide pictures get bigger, the controls cover their edges a bit.
  */
 private val LANDSCAPE_PICTURE_OVERLAP = 48.dp
 
-/** Lemuroid-S: the game picture's shape until the core tells it (most home consoles). */
+/** NeoBandit: the game picture's shape until the core tells it (most home consoles). */
 private const val DEFAULT_ASPECT_RATIO = 4f / 3f
 
-/** Lemuroid-S: landscape screens shorter than this are phones: their controls follow the picture. */
+/** NeoBandit: landscape screens shorter than this are phones: their controls follow the picture. */
 private val MAX_PHONE_LANDSCAPE_HEIGHT = 480.dp
 
-/** Lemuroid-S: the room beside a 4:3 picture from which landscape controls are limited to the picture. */
+/** NeoBandit: the room beside a 4:3 picture from which landscape controls are limited to the picture. */
 private val MIN_LANDSCAPE_SIDE_ROOM = 120.dp
 
 /**
- * Lemuroid-S: the narrowest a landscape side may be made by ControllerConfig.landscapeSideMaxFraction,
+ * NeoBandit: the narrowest a landscape side may be made by ControllerConfig.landscapeSideMaxFraction,
  * so its buttons keep usable sizes on small phones (see modules/lemuroid-touchinput/SIZING.md).
  */
 private val MIN_LANDSCAPE_SIDE_WIDTH = 170.dp
 
-/** Lemuroid-S: the most of a portrait screen's height the controls may take. */
+/** NeoBandit: the most of a portrait screen's height the controls may take. */
 private const val PORTRAIT_MAX_CONTROLS_HEIGHT = 0.55f

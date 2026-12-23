@@ -34,7 +34,7 @@ object GameScreenLayout {
             val gameContainer = createRefFor(CONSTRAINTS_GAME_CONTAINER)
             val bottomContainer = createRefFor(CONSTRAINTS_BOTTOM_CONTAINER)
 
-            // Lemuroid-S: the controls area starts at the taller of the two pads, so no button
+            // NeoBandit: the controls area starts at the taller of the two pads, so no button
             // sticks out of its background.
             val padsTop = createTopBarrier(leftPad, rightPad)
 
@@ -56,7 +56,7 @@ object GameScreenLayout {
                 bottom.linkTo(parent.bottom)
             }
 
-            // Lemuroid-S: each side gets exactly half the width. With a chain the sides were also
+            // NeoBandit: each side gets exactly half the width. With a chain the sides were also
             // measured at other widths while the layout was worked out; the controls size themselves
             // to the width, so the area above them sometimes kept a taller size than they ended up.
             constrain(leftPad) {
@@ -123,7 +123,7 @@ object GameScreenLayout {
         }
 
     /**
-     * Lemuroid-S: the game between the two sides of the controls, reaching [pictureOverlap] under
+     * NeoBandit: the game between the two sides of the controls, reaching [pictureOverlap] under
      * each side's inner edge (DS and 3DS: their wide pictures get bigger, the controls cover a bit).
      */
     private fun buildConstraintSetLandscapeNoOverlay(pictureOverlap: Dp): ConstraintSet =
@@ -136,7 +136,7 @@ object GameScreenLayout {
             val rightContainer = createRefFor(CONSTRAINTS_RIGHT_CONTAINER)
 
             constrain(leftPad) {
-                // Lemuroid-S: at the bottom, like the layouts over the game.
+                // NeoBandit: at the bottom, like the layouts over the game.
                 verticalBias = 1.0f
                 absoluteLeft.linkTo(parent.absoluteLeft)
                 top.linkTo(parent.top)
@@ -155,7 +155,7 @@ object GameScreenLayout {
             }
 
             constrain(rightPad) {
-                // Lemuroid-S: at the bottom, like the layouts over the game.
+                // NeoBandit: at the bottom, like the layouts over the game.
                 verticalBias = 1.0f
                 absoluteRight.linkTo(parent.absoluteRight)
                 top.linkTo(parent.top)

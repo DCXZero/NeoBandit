@@ -52,8 +52,8 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.withContext
 
 /**
- * Lemuroid-S: a core's settings, in sections (a line between them), then "Reset to defaults".
- * Holding a setting offers to reset it. The defaults are Lemuroid-S's ([lemuroidDefaults]), else
+ * NeoBandit: a core's settings, in sections (a line between them), then "Reset to defaults".
+ * Holding a setting offers to reset it. The defaults are NeoBandit's ([lemuroidDefaults]), else
  * the core's own. Used by the in-game menu and by Settings > Core settings.
  */
 @Composable
@@ -186,7 +186,7 @@ private fun CoreOptionRow(
     }
 }
 
-/** Lemuroid-S: turning a core's shader cache off deletes it (see [ShaderCaches]). */
+/** NeoBandit: turning a core's shader cache off deletes it (see [ShaderCaches]). */
 @Composable
 private fun DeleteShaderCacheWhenOff(
     coreID: CoreID,
@@ -242,7 +242,7 @@ private class OnOffState(
 }
 
 /**
- * Lemuroid-S: only Smooth and Sharp look right at any resolution; the other video filters (CRT,
+ * NeoBandit: only Smooth and Sharp look right at any resolution; the other video filters (CRT,
  * LCD, pixel-art upscalers) are made for the native one. When it's raised, the user is asked:
  * Smooth or Sharp, or keep the filter if they chose it themselves (not Auto or HD, the automatic
  * ones).

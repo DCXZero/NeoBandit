@@ -22,7 +22,7 @@ class ActivateGoogleDriveActivity : ComponentActivity() {
             onAuthorizeResult(result.data)
         }
 
-    // Lemuroid-S: what this screen is doing, kept across recreation (e.g. rotating while Google
+    // NeoBandit: what this screen is doing, kept across recreation (e.g. rotating while Google
     // answers): the request started by the previous instance can't reach this one.
     private var action: String? = null
     private var awaitingResult = false
@@ -101,7 +101,7 @@ class ActivateGoogleDriveActivity : ComponentActivity() {
             onSignedIn(email)
             return
         }
-        // Lemuroid-S: the account's email wasn't given: ask Google for it before closing, so
+        // NeoBandit: the account's email wasn't given: ask Google for it before closing, so
         // Settings shows which account is linked.
         Thread {
             val fetched = DriveAuth.fetchAndStoreEmail(applicationContext, token)

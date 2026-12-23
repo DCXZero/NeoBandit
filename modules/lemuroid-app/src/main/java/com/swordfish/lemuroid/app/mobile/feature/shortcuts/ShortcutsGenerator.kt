@@ -40,7 +40,7 @@ class ShortcutsGenerator(
                 .setIcon(Icon.createWithBitmap(bitmap))
                 .build()
 
-        // Lemuroid-S: one already on the home screen (e.g. with the placeholder icon) gets the new icon.
+        // NeoBandit: one already on the home screen (e.g. with the placeholder icon) gets the new icon.
         if (shortcutManager.pinnedShortcuts.any { it.id == shortcutInfo.id }) {
             runCatching { shortcutManager.updateShortcuts(listOf(shortcutInfo)) }
         }

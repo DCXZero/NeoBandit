@@ -63,17 +63,17 @@ class LibraryIndexWork(
         val gamesBefore = runCatching { retrogradeDatabase.gameDao().count() }.getOrDefault(0)
         val result =
             withContext(Dispatchers.IO) {
-                // Lemuroid-S: keeps the ROMs folder out of Gallery (the Lemuroid-S folder gets it when chosen).
+                // NeoBandit: keeps the ROMs folder out of Gallery (the NeoBandit folder gets it when chosen).
                 // Housekeeping that fails doesn't stop the scan.
                 runCatching { RomsFolder.ensureNoMedia(applicationContext) }
                 runCatching { RomsFolder.createMissingSystemFolders(applicationContext) }
                 kotlin.runCatching { lemuroidLibrary.indexLibrary() }.also {
-                    // Lemuroid-S: after a complete scan only, so the library is up to date.
+                    // NeoBandit: after a complete scan only, so the library is up to date.
                     if (it.isSuccess) removeUnusedPreviews()
                 }
             }
         if (result.isSuccess) {
-            // Lemuroid-S: FBNeo reads a game's cheats only as it loads: get them before the first launch.
+            // NeoBandit: FBNeo reads a game's cheats only as it loads: get them before the first launch.
             if (!DownloadSettings.isChoicePending(applicationContext)) {
                 CheatsDownloadWork.startFbneoAfterScan(applicationContext)
             }
@@ -91,7 +91,7 @@ class LibraryIndexWork(
 
         result.exceptionOrNull()?.let {
             Timber.e(it, "Library indexing work terminated with an exception")
-            // Lemuroid-S: say why, so a failed scan isn't silent.
+            // NeoBandit: say why, so a failed scan isn't silent.
             val message = "${it.javaClass.simpleName}: ${it.message}"
             notificationsManager.showResult(
                 NotificationsManager.LIBRARY_RESULT_NOTIFICATION_ID,

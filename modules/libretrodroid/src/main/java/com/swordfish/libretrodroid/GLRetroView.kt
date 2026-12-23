@@ -65,7 +65,7 @@ class GLRetroView(
     }
 
     /**
-     * Lemuroid-S framerate counter: [total frames run by the core, total new pictures shown,
+     * NeoBandit framerate counter: [total frames run by the core, total new pictures shown,
      * the core's normal framerate in thousandths of a frame per second].
      */
     fun getFrameCounters(): LongArray = LibretroDroid.getFrameCounters()
@@ -74,7 +74,7 @@ class GLRetroView(
         LibretroDroid.setFrameSpeed(value)
     }
 
-    /** Lemuroid-S: 30 fps mode (see [GLRetroViewData.halfFrameRate]). */
+    /** NeoBandit: 30 fps mode (see [GLRetroViewData.halfFrameRate]). */
     var halfFrameRate: Boolean by Delegates.observable(data.halfFrameRate) { _, _, value ->
         LibretroDroid.setHalfFrameRate(value)
     }
@@ -84,7 +84,7 @@ class GLRetroView(
     }
 
     /**
-     * Lemuroid-S: the display can switch refresh rate while playing (the app asks for 60 or 30 Hz
+     * NeoBandit: the display can switch refresh rate while playing (the app asks for 60 or 30 Hz
      * on phones with faster screens): the game's frame pacing follows the rate actually in use.
      */
     private val displayListener =
@@ -148,7 +148,7 @@ class GLRetroView(
             buildShader(data.shader),
             getDefaultRefreshRate(),
             data.preferLowLatencyAudio,
-            // Lemuroid-S: also for saves in a saf:// folder, which only the VFS can open.
+            // NeoBandit: also for saves in a saf:// folder, which only the VFS can open.
             (data.gameVirtualFiles.isNotEmpty() && data.gameSupportsVirtualFileSystem) ||
                 data.savesDirectory.startsWith("saf://"),
             data.enableMicrophone,
@@ -181,7 +181,7 @@ class GLRetroView(
     }
 
     /**
-     * Lemuroid-S: button remaps for this game, like RetroArch's remap files: for each port, the button
+     * NeoBandit: button remaps for this game, like RetroArch's remap files: for each port, the button
      * (Android key code) to send instead of each remapped one, or null to send nothing. Buttons not
      * listed are sent as they are. Applied to every input (controllers, touch controls, turbo).
      */
@@ -276,7 +276,7 @@ class GLRetroView(
     }
 
     /**
-     * Lemuroid-S: replaces the core's cheats with [codes], the cheats that are on, in one go on the
+     * NeoBandit: replaces the core's cheats with [codes], the cheats that are on, in one go on the
      * emulation thread (see LibretroDroid::setCheats: cheats that are off are never sent).
      */
     fun setCheats(codes: List<String>, useEmulationThread: Boolean = true) {
@@ -285,7 +285,7 @@ class GLRetroView(
         }
     }
 
-    /** Lemuroid-S: removes every cheat set with [setCheat] (in cores that support it). */
+    /** NeoBandit: removes every cheat set with [setCheat] (in cores that support it). */
     fun resetCheat(useEmulationThread: Boolean = true) {
         runOnEmulationThread(useEmulationThread) {
             LibretroDroid.resetCheat()
@@ -336,7 +336,7 @@ class GLRetroView(
     }
 
     /**
-     * Lemuroid-S: the joypad buttons (libretro RETRO_DEVICE_ID_JOYPAD_* ids) the core says the loaded
+     * NeoBandit: the joypad buttons (libretro RETRO_DEVICE_ID_JOYPAD_* ids) the core says the loaded
      * game uses on the first port; empty when the core doesn't say.
      */
     fun getJoypadButtons(): IntArray = LibretroDroid.getJoypadButtons()
@@ -344,7 +344,7 @@ class GLRetroView(
     private val displayAspectRatioState = MutableStateFlow(0f)
 
     /**
-     * Lemuroid-S: the shape of the game picture (width / height), or 0 before the first frame. It
+     * NeoBandit: the shape of the game picture (width / height), or 0 before the first frame. It
      * follows the game live (a core's widescreen option, for one).
      */
     val displayAspectRatio: StateFlow<Float> = displayAspectRatioState

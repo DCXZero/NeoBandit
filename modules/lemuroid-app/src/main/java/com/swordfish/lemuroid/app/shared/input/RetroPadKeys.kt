@@ -3,7 +3,7 @@ package com.swordfish.lemuroid.app.shared.input
 import android.view.KeyEvent
 
 /**
- * Lemuroid-S: libretro's RetroPad button ids (RETRO_DEVICE_ID_JOYPAD_*, used by the shared C++ rules)
+ * NeoBandit: libretro's RetroPad button ids (RETRO_DEVICE_ID_JOYPAD_*, used by the shared C++ rules)
  * as the Android key codes LibretroDroid reads, and back.
  */
 object RetroPadKeys {

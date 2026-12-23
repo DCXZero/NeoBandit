@@ -23,7 +23,7 @@ import gg.padkit.ids.Id
 import gg.padkit.layouts.radial.secondarydials.LayoutRadialSecondaryDialsScope
 
 /**
- * Lemuroid-S: a dial let down into its free space (3DS, PSP) would take its Start/Select with it:
+ * NeoBandit: a dial let down into its free space (3DS, PSP) would take its Start/Select with it:
  * they're lifted back, level with the other side's. L and R keep following their dial.
  */
 @Composable
@@ -33,7 +33,7 @@ private fun Modifier.systemButtonLift(): Modifier {
 }
 
 /**
- * Lemuroid-S: Select, Start and Coin sit at [position] around the dial: 0 the outer side of the top,
+ * NeoBandit: Select, Start and Coin sit at [position] around the dial: 0 the outer side of the top,
  * 1 straight above, 2 the inner side. In landscape the controls are beside the game: the inner side
  * reaches over the picture, so layouts with room on the outer side give a [landscapePosition] there:
  * 0 without shoulder buttons, 1 (next to L or R) with them. See SIZING.md.
@@ -137,7 +137,7 @@ fun LayoutRadialSecondaryDialsScope.SecondaryButtonStart(
 }
 
 /**
- * Lemuroid-S: the function buttons (fast-forward, turbo, the menu and the like) aren't game buttons:
+ * NeoBandit: the function buttons (fast-forward, turbo, the menu and the like) aren't game buttons:
  * they sit in a row at the bottom edge of the screen, outside the circles (see BaseLayoutLeft and
  * BaseLayoutRight), fast-forward and turbo in the left corner, the menu in the right one.
  */

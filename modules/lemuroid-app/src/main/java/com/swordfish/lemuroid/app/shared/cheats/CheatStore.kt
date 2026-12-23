@@ -17,12 +17,12 @@ import java.io.IOException
 import java.util.concurrent.TimeUnit
 
 /**
- * Lemuroid-S: each game's cheats, kept like RetroArch's in Lemuroid-S/cheats/<system>/<game>.cht (the
+ * NeoBandit: each game's cheats, kept like RetroArch's in NeoBandit/cheats/<system>/<game>.cht (the
  * same system folder names as saves, states and covers). The first time a game's cheats are asked for,
  * its file is downloaded from libretro's cheat database (libretro-database on GitHub, CC BY-SA 4.0) and
  * saved there; cheats the user adds go in the same file.
  *
- * Without the Lemuroid-S folder, the files are kept in the app's own storage instead.
+ * Without the NeoBandit folder, the files are kept in the app's own storage instead.
  */
 class CheatStore(
     private val appContext: Context,
@@ -36,7 +36,7 @@ class CheatStore(
         object DownloadFailed : Result()
 
         /**
-         * Lemuroid-S: the game's cheat file may be there but couldn't be read: nothing may be
+         * NeoBandit: the game's cheat file may be there but couldn't be read: nothing may be
          * written over it (the user's own cheats would be lost).
          */
         object Unreadable : Result()
@@ -56,7 +56,7 @@ class CheatStore(
         when (val local = readLocal(system, game)) {
             is Local.Found -> return Result.Found(ChtFile.parse(local.text))
 
-            // Lemuroid-S: the file may be there: never download or write over it.
+            // NeoBandit: the file may be there: never download or write over it.
             Local.Unreadable -> return Result.Unreadable
 
             Local.Missing -> Unit
@@ -75,7 +75,7 @@ class CheatStore(
     fun downloadIfMissing(game: Game): Boolean {
         val system = systemOf(game) ?: return false
         if (!supports(system)) return false
-        // Lemuroid-S: only when surely missing: a file that couldn't be read isn't downloaded over.
+        // NeoBandit: only when surely missing: a file that couldn't be read isn't downloaded over.
         if (readLocal(system, game) != Local.Missing) return false
         val sources = CheatIndex.match(appContext, system.libretroFullName, game.title)
         if (sources.isEmpty()) return false
@@ -207,7 +207,7 @@ class CheatStore(
     ): List<Cheat>? {
         val files = mutableListOf<List<NativeCheats.Entry>>()
         for (name in sources) {
-            // Lemuroid-S: one source failing (not missing) fails the whole download, so a partial list
+            // NeoBandit: one source failing (not missing) fails the whole download, so a partial list
             // isn't saved as if it were complete (it would never be downloaded again).
             val text =
                 when (val fetched = fetch(system.libretroFullName, name)) {
@@ -250,7 +250,7 @@ class CheatStore(
 
     private fun fileName(game: Game): String = NativeCheats.chtFileName(game.title)
 
-    /** Lemuroid-S/cheats/<system>; only created when a file is written ([create]). */
+    /** NeoBandit/cheats/<system>; only created when a file is written ([create]). */
     private fun mainFolder(
         system: GameSystem,
         create: Boolean = false,
@@ -274,7 +274,7 @@ class CheatStore(
 
         object Missing : Local()
 
-        /** Couldn't be read (e.g. the Lemuroid-S folder didn't answer): it may exist. */
+        /** Couldn't be read (e.g. the NeoBandit folder didn't answer): it may exist. */
         object Unreadable : Local()
     }
 
@@ -282,7 +282,7 @@ class CheatStore(
         system: GameSystem,
         game: Game,
     ): Local {
-        // Lemuroid-S: a list saved in app storage (before the Lemuroid-S folder was chosen, or while
+        // NeoBandit: a list saved in app storage (before the NeoBandit folder was chosen, or while
         // it couldn't be written) is the newest one: it's removed once the folder copy is written.
         // A folder copy written after it wins (the app-storage copy couldn't be removed then).
         if (mainFolderIsSet()) {
@@ -344,7 +344,7 @@ class CheatStore(
                     // Saved in the folder: an app-storage copy would no longer be current.
                     localFile(system, game).delete()
                 }.onFailure { Timber.w(it, "Could not save cheats of ${game.title} in the folder") }.isSuccess
-        // Lemuroid-S: when the folder couldn't be written, the list is kept in app storage
+        // NeoBandit: when the folder couldn't be written, the list is kept in app storage
         // (it used to be lost).
         if (!savedInFolder) {
             runCatching { localFile(system, game).apply { parentFile?.mkdirs() }.writeBytesAtomic(bytes) }

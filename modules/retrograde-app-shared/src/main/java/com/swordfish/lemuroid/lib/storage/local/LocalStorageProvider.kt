@@ -54,7 +54,7 @@ class LocalStorageProvider(
     override fun listBaseStorageFiles(): Flow<List<BaseStorageFile>> {
         val externalFolder = getExternalFolder()
         val root = externalFolder ?: directoriesManager.getInternalRomsDirectory()
-        // Lemuroid-S: the app's own roms folder only exists where the user was told to copy games into
+        // NeoBandit: the app's own roms folder only exists where the user was told to copy games into
         // it (TVs without a folder picker): missing, it simply holds no games. A missing external
         // folder still stops the scan (see walkDirectory).
         if (externalFolder == null && !root.exists()) return flowOf(emptyList())
@@ -76,7 +76,7 @@ class LocalStorageProvider(
 
             while (directories.isNotEmpty()) {
                 val directory = directories.removeAt(0)
-                // Lemuroid-S: an unreadable folder (unmounted storage, folder removed) must stop the
+                // NeoBandit: an unreadable folder (unmounted storage, folder removed) must stop the
                 // scan rather than look empty, or the library would be emptied.
                 val listed =
                     directory.listFiles()

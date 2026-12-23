@@ -92,7 +92,7 @@
     <string name="value_wswan_rotate_display_landscape">가로</string>
     <string name="value_wswan_rotate_display_portrait">세로</string>
 
-    <!-- Lemuroid-S core settings -->
+    <!-- NeoBandit core settings -->
     <string name="setting_fceumm_palette">색상 팔레트</string>
     <string name="setting_pcsx_rearmed_dithering">디더링</string>
     <string name="setting_mupen64plus_aspect">와이드스크린</string>

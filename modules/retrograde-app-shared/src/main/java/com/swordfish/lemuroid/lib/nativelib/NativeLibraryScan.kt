@@ -3,7 +3,7 @@ package com.swordfish.lemuroid.lib.nativelib
 import com.swordfish.lemuroid.lib.library.metadata.GameMetadata
 
 /**
- * Lemuroid-S: game identification and file grouping for the library scan, in shared C++
+ * NeoBandit: game identification and file grouping for the library scan, in shared C++
  * (native/shared/src/library). The game database stays here (Room): callers look up the
  * candidate rows and the C++ side decides.
  */

@@ -3,7 +3,7 @@ package com.swordfish.lemuroid.app.shared.cheats
 import com.swordfish.lemuroid.lib.nativelib.NativeCheats
 
 /**
- * Lemuroid-S: one cheat, as in RetroArch's .cht files. A cheat with several code lines is still one
+ * NeoBandit: one cheat, as in RetroArch's .cht files. A cheat with several code lines is still one
  * cheat: its lines are joined with "+" in [code], and the core applies them together.
  */
 data class Cheat(
@@ -29,7 +29,7 @@ data class Cheat(
         /** [code]'s lines, for showing it. */
         fun codeLines(code: String): List<String> = NativeCheats.codeLines(code)
 
-        /** Lemuroid-S: to and from the shared C++ cheats code (native/shared/src/cheats). */
+        /** NeoBandit: to and from the shared C++ cheats code (native/shared/src/cheats). */
         fun fromEntry(entry: NativeCheats.Entry) = Cheat(entry.description, entry.code, entry.custom, entry.pinned)
 
         const val CODE_SEPARATOR = "+"

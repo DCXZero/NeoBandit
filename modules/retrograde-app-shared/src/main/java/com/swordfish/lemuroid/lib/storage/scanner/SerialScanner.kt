@@ -6,7 +6,7 @@ import timber.log.Timber
 import java.io.InputStream
 
 /**
- * Reads the serial and system of disc and 3DS games from their first bytes. Lemuroid-S: the parsing
+ * Reads the serial and system of disc and 3DS games from their first bytes. NeoBandit: the parsing
  * is shared C++ (native/shared/src/scanner/serialscanner.cpp); this reads the bytes it needs.
  */
 object SerialScanner {

@@ -24,7 +24,7 @@ sealed interface ShaderConfig {
     object LCD : ShaderConfig
     object Sharp : ShaderConfig
 
-    /** Lemuroid-S: light pixel-art upscalers. */
+    /** NeoBandit: light pixel-art upscalers. */
     object Scale2x : ShaderConfig
     object XBR : ShaderConfig
 

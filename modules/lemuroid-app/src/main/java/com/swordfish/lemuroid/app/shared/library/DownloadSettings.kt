@@ -7,7 +7,7 @@ import com.swordfish.lemuroid.app.shared.covers.CoverStore
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 
 /**
- * Lemuroid-S: "Data saver" (on by default). Cores downloaded after a scan
+ * NeoBandit: "Data saver" (on by default). Cores downloaded after a scan
  * or at start-up, and covers fetched as games appear on screen, then wait for Wi-Fi. Cheat files
  * are tiny and never wait. What the user
  * asks for directly (starting a game, "Download cores and covers") is not held back.

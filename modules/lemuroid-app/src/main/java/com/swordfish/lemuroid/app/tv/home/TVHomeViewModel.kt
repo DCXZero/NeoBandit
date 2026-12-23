@@ -43,7 +43,7 @@ class TVHomeViewModel(
         val metaSystems: List<MetaSystemInfo> = emptyList(),
         val indexInProgress: Boolean = false,
         val scanInProgress: Boolean = false,
-        // Lemuroid-S: false until the library was read once (the empty message waits for it).
+        // NeoBandit: false until the library was read once (the empty message waits for it).
         val loaded: Boolean = false,
     )
 

@@ -34,7 +34,7 @@ import com.swordfish.touchinput.radial.LemuroidPadTheme
 import kotlin.math.roundToInt
 
 /**
- * Lemuroid-S: the number keypad (ColecoVision, Intellivision, Atari 5200), over the middle of the
+ * NeoBandit: the number keypad (ColecoVision, Intellivision, Atari 5200), over the middle of the
  * game picture ([viewport], in root coordinates). Only the keys take touches: the rest of the screen
  * still goes to the touch controls.
  */

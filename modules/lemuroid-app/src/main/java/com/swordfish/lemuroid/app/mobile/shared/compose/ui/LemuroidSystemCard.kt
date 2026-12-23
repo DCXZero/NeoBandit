@@ -36,7 +36,7 @@ fun LemuroidSystemCard(
             system.getName(context)
         }
 
-    // Lemuroid-S: not remembered by title only, so the game count updates after a rescan.
+    // NeoBandit: not remembered by title only, so the game count updates after a rescan.
     val subtitle = stringResource(R.string.system_grid_details, system.count.toString())
 
     ElevatedCard(
@@ -54,7 +54,7 @@ fun LemuroidSystemCard(
     }
 }
 
-/** Lemuroid-S: a console in the Systems list view, laid out like a game in a console's list. */
+/** NeoBandit: a console in the Systems list view, laid out like a game in a console's list. */
 @Composable
 fun LemuroidSystemListRow(
     modifier: Modifier = Modifier,
@@ -65,7 +65,7 @@ fun LemuroidSystemListRow(
     val title = remember(system.metaSystem.titleResId) { system.getName(context) }
     val subtitle = stringResource(R.string.system_grid_details, system.count.toString())
 
-    // Lemuroid-S: no band behind each row: the page background (and its corner lights) shows.
+    // NeoBandit: no band behind each row: the page background (and its corner lights) shows.
     Surface(
         modifier = modifier.fillMaxWidth(),
         onClick = onClick,

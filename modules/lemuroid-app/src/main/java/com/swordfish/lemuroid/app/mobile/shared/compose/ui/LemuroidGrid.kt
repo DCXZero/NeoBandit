@@ -9,7 +9,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.dp
 
 /**
- * Lemuroid-S: grid used by Favorites, Systems, Search and consoles' games; its spacing is also used
+ * NeoBandit: grid used by Favorites, Systems, Search and consoles' games; its spacing is also used
  * between Home cards. Large tiles show 3 columns on a phone in portrait (5 in landscape), small
  * tiles 4 (6 in landscape); tablets more.
  */

@@ -157,7 +157,7 @@ bool LibretroDroid::unserializeState(int8_t *data, size_t size) {
 
     if (!core || size == 0) return false;
 
-    // Lemuroid-S: FinalBurn Neo reads its states without checking them. One made by a version that
+    // NeoBandit: FinalBurn Neo reads its states without checking them. One made by a version that
     // keeps other data in them (November 2026 added some for the sound chips) went to the wrong places
     // and crashed the game. A state that fits has the size the core would save now.
     retro_system_info info {};
@@ -190,7 +190,7 @@ bool LibretroDroid::unserializeSRAM(int8_t* data, size_t size) {
     }
 
     if (size > sramSize) {
-        // Lemuroid-S: some emulators (e.g. Pizza Boy) store extra data after the save itself.
+        // NeoBandit: some emulators (e.g. Pizza Boy) store extra data after the save itself.
         // Like RetroArch, load the part that fits instead of refusing the save.
         LOGI("SRAM file larger than the game's save memory (%zu > %zu): loading the first part", size, sramSize);
         size = sramSize;
@@ -229,13 +229,13 @@ std::pair<int8_t*, size_t> LibretroDroid::serializeSRAM() {
 
 void LibretroDroid::onSurfaceChanged(unsigned int width, unsigned int height) {
     LOGD("Performing libretrodroid onSurfaceChanged");
-    // Lemuroid-S: not after the core was unloaded (see step()).
+    // NeoBandit: not after the core was unloaded (see step()).
     if (video) video->updateScreenSize(width, height);
 }
 
 void LibretroDroid::onSurfaceCreated() {
     LOGD("Performing libretrodroid onSurfaceCreated");
-    // Lemuroid-S: not after the core was unloaded (see step()).
+    // NeoBandit: not after the core was unloaded (see step()).
     if (!core) return;
 
     struct retro_system_av_info system_av_info {};
@@ -487,7 +487,7 @@ void LibretroDroid::pause() {
 namespace {
 
 /**
- * Lemuroid-S: saves the GL state a hardware-rendered core left bound, resets what Video::renderFrame
+ * NeoBandit: saves the GL state a hardware-rendered core left bound, resets what Video::renderFrame
  * relies on to defaults, and restores everything when it goes out of scope.
  */
 class CoreGLStateGuard {
@@ -592,7 +592,7 @@ private:
 void LibretroDroid::step() {
     std::lock_guard<std::mutex> lock(coreLock);
 
-    // Lemuroid-S: the core can be unloaded before the view stops drawing (the game process unloads it
+    // NeoBandit: the core can be unloaded before the view stops drawing (the game process unloads it
     // before ending, so cores write their files): no frame runs then.
     if (!core) return;
 
@@ -606,7 +606,7 @@ void LibretroDroid::step() {
         frames = std::min(requestedFrames, halfFrameRate ? 3u : 2u);
     }
 
-    // Lemuroid-S frameskip: when fast-forwarding, only the last frame of a step gets a new picture,
+    // NeoBandit frameskip: when fast-forwarding, only the last frame of a step gets a new picture,
     // and only when about 1/30 of a second has passed since the last one, so the game is shown at
     // about 30 fps whatever the speed (x2 to x8) and with or without 30 fps mode. All other frames
     // run with video disabled, which saves GPU work and battery. On steps without a new picture the
@@ -641,7 +641,7 @@ void LibretroDroid::step() {
     // pictures keep the previous one on screen).
     keepSkippedPictures = !fastForwarding || showNewPicture;
     for (size_t i = 0; i < totalRuns; i++) {
-        // Lemuroid-S 30 fps mode: like fast-forward, only the last frame of each step is drawn.
+        // NeoBandit 30 fps mode: like fast-forward, only the last frame of each step is drawn.
         skipVideoForCurrentRun =
             (fastForwarding && (!showNewPicture || i + 1 < totalRuns)) ||
             (!fastForwarding && halfFrameRate && i + 1 < totalRuns);
@@ -734,7 +734,7 @@ void LibretroDroid::setHalfFrameRate(bool enabled) {
     rebuildFpsSync();
 }
 
-/** Lemuroid-S: the display switched to another refresh rate while playing. */
+/** NeoBandit: the display switched to another refresh rate while playing. */
 void LibretroDroid::setScreenRefreshRate(float refreshRate) {
     std::lock_guard<std::mutex> lock(coreLock);
     if (std::abs(screenRefreshRate - refreshRate) < 0.5f) return;
@@ -852,7 +852,7 @@ void LibretroDroid::reset() {
 std::pair<int8_t*, size_t> LibretroDroid::serializeState() {
     std::lock_guard<std::mutex> lock(coreLock);
 
-    // Lemuroid-S: a core that can't save a state now (size 0, or retro_serialize failing) gives an
+    // NeoBandit: a core that can't save a state now (size 0, or retro_serialize failing) gives an
     // empty state, which the app treats as a failure, instead of a state full of garbage.
     size_t size = core ? core->retro_serialize_size() : 0;
     // Some cores write more than the size they gave: vecx goes 4 bytes over where long is 32 bits
@@ -910,7 +910,7 @@ void LibretroDroid::afterGameLoad() {
     struct retro_system_av_info system_av_info {};
     core->retro_get_system_av_info(&system_av_info);
 
-    // Lemuroid-S: the frame rate is stored first, so a refresh-rate change arriving now (see
+    // NeoBandit: the frame rate is stored first, so a refresh-rate change arriving now (see
     // rebuildFpsSync) never builds the frame pacing without it.
     targetFps = system_av_info.timing.fps;
     fpsSync = std::make_unique<FPSSync>(system_av_info.timing.fps, screenRefreshRate, halfFrameRate ? 2u : 1u);

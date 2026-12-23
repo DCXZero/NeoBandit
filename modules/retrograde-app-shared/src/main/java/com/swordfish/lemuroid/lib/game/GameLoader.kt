@@ -55,7 +55,7 @@ class GameLoader(
     private val savesCoherencyEngine: SavesCoherencyEngine,
     private val directoriesManager: DirectoriesManager,
     private val biosManager: BiosManager,
-    /** Lemuroid-S: backup of the saves cores write themselves in app storage, in the Lemuroid-S folder. */
+    /** NeoBandit: backup of the saves cores write themselves in app storage, in the NeoBandit folder. */
     val coreSavesBackup: CoreSavesBackup,
 ) {
     sealed class LoadingState {
@@ -99,7 +99,7 @@ class GameLoader(
                         lemuroidLibrary.getGameFiles(game, dataFiles)
                     }.getOrElse { throw it }
 
-                // Lemuroid-S: the game's files are open from here: close them if loading stops.
+                // NeoBandit: the game's files are open from here: close them if loading stops.
                 val prepared =
                     try {
                         prepare(appContext, game, loadSave, systemCoreConfig)
@@ -151,7 +151,7 @@ class GameLoader(
         loadSave: Boolean,
         systemCoreConfig: SystemCoreConfig,
     ): Prepared {
-        // Lemuroid-S: the backup of the saves cores write in app storage (and, on a fresh install,
+        // NeoBandit: the backup of the saves cores write in app storage (and, on a fresh install,
         // those saves brought back from it).
         coreSavesBackup.update(systemCoreConfig.coreID, restore = true)
         if (systemCoreConfig.coreID == CoreID.FBNEO) installFbneoHiscores(appContext)
@@ -162,7 +162,7 @@ class GameLoader(
             runCatching { savesManager.getSaveRAM(game, systemCoreConfig) }
                 .getOrElse { throw GameLoaderException(GameLoaderError.Saves) }
 
-        // Lemuroid-S: an autosave (and its backup) that can't be read doesn't stop the game: it
+        // NeoBandit: an autosave (and its backup) that can't be read doesn't stop the game: it
         // starts from the beginning and the game screen keeps the autosave from being replaced.
         var autoSaveUnreadable = false
         var autoSaveFromBackup = false
@@ -171,7 +171,7 @@ class GameLoader(
             runCatching {
                 val shouldLoad = !savesCoherencyEngine.shouldDiscardAutoSaveState(game, systemCoreConfig.coreID)
                 if (systemCoreConfig.statesSupported && loadSave && shouldLoad) {
-                    // Lemuroid-S: after starts that crashed while loading the autosave, its backups
+                    // NeoBandit: after starts that crashed while loading the autosave, its backups
                     // are used (the autosave itself is kept: it becomes a backup when replaced).
                     val backup = AutoSaveStartGuard.backupToUse(appContext, game.id)
                     AutoSaveStartGuard.onStarting(appContext, game.id)
@@ -233,7 +233,7 @@ class GameLoader(
     }
 
     /**
-     * Lemuroid-S: FBNeo keeps high scores (its "Hiscores" option, on by default) only with
+     * NeoBandit: FBNeo keeps high scores (its "Hiscores" option, on by default) only with
      * system/fbneo/hiscore.dat, which RetroArch users download themselves. It ships in the app.
      */
     private fun installFbneoHiscores(appContext: Context) {
@@ -265,13 +265,13 @@ class GameLoader(
         val saveRAMData: ByteArray?,
         val coreVariables: Array<CoreVariable>,
         val systemDirectory: File,
-        /** Lemuroid-S: a path, or a "saf://" one in the Lemuroid-S folder (see CoreSaveFolders). */
+        /** NeoBandit: a path, or a "saf://" one in the NeoBandit folder (see CoreSaveFolders). */
         val savesDirectory: String,
-        /** Lemuroid-S: the autosave exists but couldn't be read: it mustn't be replaced this time. */
+        /** NeoBandit: the autosave exists but couldn't be read: it mustn't be replaced this time. */
         val autoSaveUnreadable: Boolean = false,
-        /** Lemuroid-S: the autosave kept crashing the game, so a backup of it was loaded instead. */
+        /** NeoBandit: the autosave kept crashing the game, so a backup of it was loaded instead. */
         val autoSaveFromBackup: Boolean = false,
-        /** Lemuroid-S: it kept crashing the game and no backup is left: the game starts without it. */
+        /** NeoBandit: it kept crashing the game and no backup is left: the game starts without it. */
         val autoSaveCrashed: Boolean = false,
     )
 

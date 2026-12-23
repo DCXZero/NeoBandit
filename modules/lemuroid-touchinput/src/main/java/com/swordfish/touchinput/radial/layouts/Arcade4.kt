@@ -72,7 +72,7 @@ fun PadKitScope.Arcade4Right(
 }
 
 /**
- * Lemuroid-S: arcade (Neo Geo) labels: A bottom, B right, C left, D top, as FinalBurn Neo maps them
+ * NeoBandit: arcade (Neo Geo) labels: A bottom, B right, C left, D top, as FinalBurn Neo maps them
  * (RetroPad B, A, Y, X). A game with remapped buttons (the Metal Slug games) shows what each button
  * really presses.
  */

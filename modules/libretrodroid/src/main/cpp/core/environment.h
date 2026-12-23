@@ -73,7 +73,7 @@ public:
 
     void setLanguage(const std::string &androidLanguage);
 
-    /** Lemuroid-S: the username told to cores (RETRO_ENVIRONMENT_GET_USERNAME); empty: none. */
+    /** NeoBandit: the username told to cores (RETRO_ENVIRONMENT_GET_USERNAME); empty: none. */
     void setUsername(const std::string &value);
 
     float retrieveGameSpecificAspectRatio();
@@ -114,7 +114,7 @@ public:
 
     const std::vector<std::vector<struct Controller>> &getControllers() const;
 
-    /** Lemuroid-S: the joypad buttons the core says the game uses on the first port (RETRO_DEVICE_ID_JOYPAD_*). */
+    /** NeoBandit: the joypad buttons the core says the game uses on the first port (RETRO_DEVICE_ID_JOYPAD_*). */
     std::vector<unsigned> getJoypadButtons() const;
 
 private:
@@ -158,7 +158,7 @@ private:
 
     std::unordered_map<std::string, struct Variable> variables;
     bool dirtyVariables = false;
-    // Lemuroid-S: values set from the app's thread wait here; the emulation thread moves them into
+    // NeoBandit: values set from the app's thread wait here; the emulation thread moves them into
     // [variables] (applyPendingVariables), so the core never reads a value while it's being changed.
     std::unordered_map<std::string, std::string> pendingVariables;
     mutable std::mutex variablesLock;

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: JNI bridge for bios/bios (Kotlin: lib.bios.BiosManager).
+// NeoBandit: JNI bridge for bios/bios (Kotlin: lib.bios.BiosManager).
 
 #include <jni.h>
 

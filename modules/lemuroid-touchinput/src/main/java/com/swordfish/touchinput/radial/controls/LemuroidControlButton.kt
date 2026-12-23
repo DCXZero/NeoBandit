@@ -26,7 +26,7 @@ fun LayoutRadialSecondaryDialsScope.LemuroidControlButton(
     padKit.LemuroidFunctionButton(modifier, id, label, icon, active)
 }
 
-/** Lemuroid-S: a round button outside the circles' layout (e.g. in the function buttons' row). */
+/** NeoBandit: a round button outside the circles' layout (e.g. in the function buttons' row). */
 @Composable
 fun PadKitScope.LemuroidFunctionButton(
     modifier: Modifier = Modifier,
@@ -40,7 +40,7 @@ fun PadKitScope.LemuroidFunctionButton(
         modifier = modifier.padding(theme.padding),
         id = id,
         foreground = { pressed ->
-            // Lemuroid-S: an active toggle (e.g. fast-forward on) looks held down and lights up with a
+            // NeoBandit: an active toggle (e.g. fast-forward on) looks held down and lights up with a
             // halo, like a turbo button: easy to see at a glance.
             val shown = remember(pressed, active) { derivedStateOf { pressed.value || active } }
             TurboHalo(id.value, lit = active) { LemuroidButtonForeground(pressed = shown, icon = icon, label = label) }

@@ -56,7 +56,7 @@ class CoreUpdateWork(
         var cores: List<CoreID> = emptyList()
         var error: Throwable? = null
         try {
-            // Lemuroid-S: "Download cores and covers" asks for specific cores.
+            // NeoBandit: "Download cores and covers" asks for specific cores.
             val requested =
                 inputData
                     .getStringArray(KEY_CORES)
@@ -82,7 +82,7 @@ class CoreUpdateWork(
         } catch (e: Throwable) {
             error = e
             Timber.e(e, "Core update work failed with exception: ${e.message}")
-            // Lemuroid-S: the cores are checked again at the next start.
+            // NeoBandit: the cores are checked again at the next start.
             runCatching {
                 SharedPreferencesHelper
                     .getSharedPreferences(applicationContext)
@@ -92,7 +92,7 @@ class CoreUpdateWork(
             }
         }
 
-        // Lemuroid-S: cores left out for lack of storage get a notification saying so.
+        // NeoBandit: cores left out for lack of storage get a notification saying so.
         val status = runCatching { coreUpdater.coreStatus(applicationContext, cores) }.getOrNull()
         status?.let {
             LibraryIndexScheduler.PendingCoreRequests.remove(

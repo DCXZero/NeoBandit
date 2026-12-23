@@ -4,7 +4,7 @@ import android.app.Activity
 import java.lang.ref.WeakReference
 
 /**
- * Lemuroid-S: the app screen in the foreground, if any, for work that has to show a system dialog
+ * NeoBandit: the app screen in the foreground, if any, for work that has to show a system dialog
  * (e.g. Google Play asking to confirm a large core download).
  */
 object ForegroundActivity {

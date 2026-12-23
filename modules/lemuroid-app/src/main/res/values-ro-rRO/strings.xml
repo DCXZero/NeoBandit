@@ -41,7 +41,7 @@
     <string name="settings_bios_category_detected">Detectat</string>
     <string name="settings_bios_category_not_detected">Suportat</string>
     <string name="settings_title_reset_settings">Resetare la valorile din fabrică</string>
-    <string name="settings_description_reset_settings">Resetați Lemuroid la setările sale din fabrică</string>
+    <string name="settings_description_reset_settings">Resetați NeoBandit la setările sale din fabrică</string>
     <string name="settings_title_advanced_settings">Setări avansate</string>
     <string name="settings_description_advanced_settings">Afișează setările avansate</string>
     <string name="settings_title_low_latency_audio">Preferă audio cu latență mică</string>
@@ -50,7 +50,7 @@
     <string name="settings_description_enable_rumble">Activează vibrarea in jocurile și controlerele care suporta</string>
     <string name="settings_title_rumble_strength">Intensitatea vibrațiilor</string>
     <string name="reset_settings_warning_message_title">Ești sigur?</string>
-    <string name="reset_settings_warning_message_description">Aceasta va readuce Lemuroid-S la setările implicite. Salvările și stările tale sunt păstrate. Favoritele, istoricul de joc, numele și copertele personalizate sunt șterse.</string>
+    <string name="reset_settings_warning_message_description">Aceasta va readuce NeoBandit la setările implicite. Salvările și stările tale sunt păstrate. Favoritele, istoricul de joc, numele și copertele personalizate sunt șterse.</string>
     <string name="settings_title_save_sync">Salvare în cloud</string>
     <string name="settings_description_save_sync">Fă o copie de rezervă și sincronizează salvările tale în cloud</string>
     <string name="settings_save_sync_refresh">Sincronizare manuală</string>
@@ -68,12 +68,12 @@
     <string name="game_context_menu_restart">Reporniţi</string>
     <string name="game_context_menu_create_shortcut">Adaugă pe ecranul de pornire</string>
     <string name="home_notification_title">Activați notificările</string>
-    <string name="home_notification_message">Lemuroid folosește notificări pentru a te anunța când un joc sau o activitate rulează în fundal.</string>
+    <string name="home_notification_message">NeoBandit folosește notificări pentru a te anunța când un joc sau o activitate rulează în fundal.</string>
     <string name="home_notification_action">Activați</string>
     <string name="home_microphone_title">Activează microfonul</string>
     <string name="home_microphone_action">Activare</string>
     <string name="home_empty_title">Alege directorul de ROM-uri</string>
-    <string name="home_empty_message">Lemuroid trebuie să scaneze un director care conține fișiere ROM.\nAcest lucru ar putea dura până la câteva minute.</string>
+    <string name="home_empty_message">NeoBandit trebuie să scaneze un director care conține fișiere ROM.\nAcest lucru ar putea dura până la câteva minute.</string>
     <string name="game_menu_save">Salvare</string>
     <string name="game_menu_load">Încărcare</string>
     <string name="game_menu_restart">Reporniţi</string>
@@ -106,7 +106,7 @@
     <string name="game_running_notification_title_alternative">Jocul rulează</string>
     <string name="game_running_notification_message">Asigură-te că îți salvezi progresul</string>
     <string name="game_loader_error_gl_incompatible">Acest Nucleu necesită o versiune OpenGL ES care nu este suportată de dispozitivul dvs.</string>
-    <string name="game_loader_error_load_game">Ceva rău s-a întâmplat în timpul încărcării jocului. Asigură-te că ROM-ul este sprijinit de Lemuroid și rescanează-ți jocurile.</string>
+    <string name="game_loader_error_load_game">Ceva rău s-a întâmplat în timpul încărcării jocului. Asigură-te că ROM-ul este sprijinit de NeoBandit și rescanează-ți jocurile.</string>
     <string name="game_loader_error_save">Ceva rău s-a întâmplat cu fișierul de salvare. Dacă problema persistă, dezactivați salvarea automată.</string>
     <string name="game_loader_error_unsupported_architecture">Acest nucleu nu este acceptat de dispozitivul dvs.</string>
     <string name="game_loader_error_missing_bios">Se pare că nu ai BIOS necesar, pune-le în directorul ROM-uri și rescanează. Fișiere necesare: %1$s</string>
@@ -130,12 +130,12 @@
     <string name="tv_game_message_missing_gamepad">Jocurile sunt necesare pentru a juca. Vă rugăm să conectați unul.</string>
     <string name="game_interactory_busy">Așteptați ca operațiunile în așteptare să se finalizeze</string>
     <string name="mobile_settings_help">Ajutor</string>
-    <string name="lemuroid_help_content"><![CDATA[        <b>&#8226;Cum folosesc Lemuroid?</b><br/>
-        Copiază toate fișierele ROM-uri într-un director de pe dispozitivul tău și selectează-le în Lemuroid. Acest director are permisiunea de a avea subdirectoare. După ce scanarea se finalizează ar trebui să vezi jocurile tale.<br/><br/>
+    <string name="lemuroid_help_content"><![CDATA[        <b>&#8226;Cum folosesc NeoBandit?</b><br/>
+        Copiază toate fișierele ROM-uri într-un director de pe dispozitivul tău și selectează-le în NeoBandit. Acest director are permisiunea de a avea subdirectoare. După ce scanarea se finalizează ar trebui să vezi jocurile tale.<br/><br/>
         <b>&#8226;De ce nu sunt detectate jocurile mele?</b><br/>
         Dacă jocurile sunt comprimate, încercaţi să le comprimaţi. Dacă nu funcționează, încercați să puneți ROM-urile în directoare separate, câte una pentru fiecare sistem cu următoarele nume: $SYSTEMS.
     ]]></string>
-    <string name="error_message_incompatible_state">Această stare de salvare nu este compatibilă cu versiunea de bază curentă. Vă rugăm să încărcați ultima salvare din joc sau să folosiți o versiune Lemuroid anterioară.</string>
+    <string name="error_message_incompatible_state">Această stare de salvare nu este compatibilă cu versiunea de bază curentă. Vă rugăm să încărcați ultima salvare din joc sau să folosiți o versiune NeoBandit anterioară.</string>
     <string name="shader_filter_names_auto">Auto</string>
     <string name="shader_filter_names_sharp">Clar (Nearest)</string>
     <string name="shader_filter_names_smooth">Neted (Bilinear)</string>
@@ -151,7 +151,7 @@
     <string name="tilt_configuration_buttons_l_r">L - R</string>
     <string name="tilt_configuration_buttons_l1_r1">L1 – R1</string>
     <string name="tilt_configuration_buttons_l2_r2">L2 - R2</string>
-    <!-- Lemuroid-S -->
+    <!-- NeoBandit -->
     <string name="home_frequently_played">Jucate des</string>
     <string name="settings_category_fast_forward">Derulare rapidă</string>
     <string name="settings_title_fast_forward_speed">Viteza derulării rapide</string>
@@ -168,13 +168,13 @@
     <string name="update_frequency_weekly">Săptămânal</string>
     <string name="update_frequency_monthly">Lunar</string>
     <string name="settings_title_check_updates">Caută actualizări acum</string>
-    <string name="settings_description_check_updates">Caută o versiune mai nouă de Lemuroid-S</string>
+    <string name="settings_description_check_updates">Caută o versiune mai nouă de NeoBandit</string>
     <string name="update_checking">Se caută actualizări…</string>
-    <string name="update_up_to_date">Lemuroid-S este actualizat</string>
-    <string name="update_available_title">Lemuroid-S %1$s este disponibil</string>
+    <string name="update_up_to_date">NeoBandit este actualizat</string>
+    <string name="update_available_title">NeoBandit %1$s este disponibil</string>
     <string name="update_action">Actualizează</string>
     <string name="update_later">Mai târziu</string>
-    <string name="update_downloading">Se descarcă Lemuroid-S %1$s…</string>
+    <string name="update_downloading">Se descarcă NeoBandit %1$s…</string>
     <string name="update_download_failed">Actualizarea nu a putut fi descărcată. Se deschide GitHub.</string>
     <string name="settings_title_language">Limbă</string>
     <string name="settings_description_language">Alege limba aplicației, separat de limba dispozitivului</string>
@@ -188,44 +188,44 @@
     <string name="game_menu_fast_forward_speed">Viteza derulării rapide</string>
     <string name="settings_category_library">Bibliotecă</string>
     <string name="settings_category_saves">Salvări</string>
-    <string name="main_folder_not_set">Nesetat: alege unde va fi dosarul Lemuroid-S</string>
-    <string name="main_folder_setting_title">Dosarul Lemuroid-S</string>
-    <string name="main_folder_card_title">Creează dosarul Lemuroid-S</string>
-    <string name="main_folder_card_message">Dosarul principal Lemuroid-S păstrează ROM-urile tale (opțional), salvările și coperțile.</string>
+    <string name="main_folder_not_set">Nesetat: alege unde va fi dosarul NeoBandit</string>
+    <string name="main_folder_setting_title">Dosarul NeoBandit</string>
+    <string name="main_folder_card_title">Creează dosarul NeoBandit</string>
+    <string name="main_folder_card_message">Dosarul principal NeoBandit păstrează ROM-urile tale (opțional), salvările și coperțile.</string>
     <string name="main_folder_card_action">Creează dosarul</string>
-    <string name="main_folder_dialog_message">Din cauza limitărilor sistemului de fișiere Android, dosarul principal Lemuroid-S trebuie creat manual.\n\nCreează un dosar numit Lemuroid-S sau alege unde să fie creat, apoi atinge Folosește acest dosar.</string>
+    <string name="main_folder_dialog_message">Din cauza limitărilor sistemului de fișiere Android, dosarul principal NeoBandit trebuie creat manual.\n\nCreează un dosar numit NeoBandit sau alege unde să fie creat, apoi atinge Folosește acest dosar.</string>
     <string name="main_folder_dialog_ok">OK</string>
     <string name="main_folder_failed">Acest dosar nu poate fi folosit. Creează sau alege altul.</string>
-    <string name="main_folder_required">Alege mai întâi dosarul Lemuroid-S</string>
-    <string name="main_folder_lost_title">Dosarul Lemuroid-S nu poate fi accesat</string>
-    <string name="main_folder_lost_message">Salvările, ROM-urile și coperțile tale sunt în dosarul Lemuroid-S, dar Android nu mai permite Lemuroid-S să îl deschidă. Este posibil să fi fost mutat, redenumit sau șters ori accesul a fost retras.\n\nAlege din nou dosarul Lemuroid-S pentru a continua să joci. Între timp nu se pierde nimic.</string>
+    <string name="main_folder_required">Alege mai întâi dosarul NeoBandit</string>
+    <string name="main_folder_lost_title">Dosarul NeoBandit nu poate fi accesat</string>
+    <string name="main_folder_lost_message">Salvările, ROM-urile și coperțile tale sunt în dosarul NeoBandit, dar Android nu mai permite NeoBandit să îl deschidă. Este posibil să fi fost mutat, redenumit sau șters ori accesul a fost retras.\n\nAlege din nou dosarul NeoBandit pentru a continua să joci. Între timp nu se pierde nimic.</string>
     <string name="main_folder_lost_action">Alege dosarul</string>
     <string name="select_roms_folder">Selectează dosarul de ROM-uri</string>
-    <string name="folder_option_main">Dosarul Lemuroid-S</string>
+    <string name="folder_option_main">Dosarul NeoBandit</string>
     <string name="folder_option_custom">Alege alt dosar…</string>
     <string name="roms_option_custom">Dosar personalizat</string>
-    <string name="roms_option_main">Dosarul Lemuroid-S</string>
+    <string name="roms_option_main">Dosarul NeoBandit</string>
     <string name="import_saves_confirm_title">Importă salvări din alte emulatoare</string>
-    <string name="import_saves_confirm_warning">Salvările existente din Lemuroid-S pot fi suprascrise.</string>
+    <string name="import_saves_confirm_warning">Salvările existente din NeoBandit pot fi suprascrise.</string>
     <string name="import_saves_confirm_message">Alege de unde să importi:</string>
     <string name="import_source_retroarch_description">Atinge „Folosește acest dosar” în dosarul RetroArch.</string>
     <string name="import_source_folder">Dosar</string>
     <string name="import_source_zip">Fișier ZIP</string>
     <string name="import_saves_started">Se importă salvările…</string>
     <string name="import_covers_title">Importă coperțile din RetroArch</string>
-    <string name="import_covers_description">Copiază coperțile din dosarul thumbnails al RetroArch în dosarul Lemuroid-S</string>
+    <string name="import_covers_description">Copiază coperțile din dosarul thumbnails al RetroArch în dosarul NeoBandit</string>
     <string name="import_covers_running">Se importă coperțile…</string>
     <string name="import_covers_result">Au fost importate %1$d coperți din RetroArch.</string>
-    <string name="import_covers_failed">Dosarul thumbnails al RetroArch nu a fost găsit sau dosarul Lemuroid-S nu este configurat.</string>
-    <string name="first_launch_setup_title">Bun venit în Lemuroid-S</string>
+    <string name="import_covers_failed">Dosarul thumbnails al RetroArch nu a fost găsit sau dosarul NeoBandit nu este configurat.</string>
+    <string name="first_launch_setup_title">Bun venit în NeoBandit</string>
     <string name="first_launch_setup_message">Configurează câteva lucruri înainte să începi. Poți redeschide asta din Setări > Setări avansate.</string>
     <string name="first_launch_setup_step_done">Gata</string>
     <string name="first_launch_setup_not_now">Nu acum</string>
     <string name="shader_filter_names_hd">Mod HD (Upscaling)</string>
     <string name="hd_mode_title">Mod HD</string>
-    <string name="settings_description_tv_first_launch_setup">Redeschide configurarea: dosarul Lemuroid-S, dosarul de ROM-uri și importul salvărilor</string>
-    <string name="tv_setup_title">Lemuroid-S pe acest televizor</string>
-    <string name="tv_setup_app_folder_message">Acest televizor nu are selector de dosare, așa că Lemuroid-S folosește propriul dosar. Copiază jocurile în dosarul fiecărei console:</string>
+    <string name="settings_description_tv_first_launch_setup">Redeschide configurarea: dosarul NeoBandit, dosarul de ROM-uri și importul salvărilor</string>
+    <string name="tv_setup_title">NeoBandit pe acest televizor</string>
+    <string name="tv_setup_app_folder_message">Acest televizor nu are selector de dosare, așa că NeoBandit folosește propriul dosar. Copiază jocurile în dosarul fiecărei console:</string>
     <string name="tv_setup_console_folder">consolă</string>
     <string name="tv_setup_app_folder_how">De exemplu „snes” pentru Super Nintendo sau „psx” pentru PlayStation. Copiază-le de pe un computer prin USB sau cu adb push. Pune fișierele BIOS în oricare dintre aceste dosare. Salvările și stările sunt păstrate și ele în dosarul aplicației și sunt șterse dacă dezinstalezi aplicația.</string>
     <string name="tv_setup_browse_message">Acest televizor poate folosi și un dosar ales din altă parte a stocării.</string>
@@ -242,7 +242,7 @@
     <string name="settings_title_import_saves">Importă salvări</string>
     <string name="settings_description_import_saves">Din RetroArch sau alte emulatoare</string>
     <string name="import_saves_result">Au fost importate %1$d salvări și %2$d stări. %3$d omise (deja actualizate sau ilizibile).</string>
-    <string name="import_saves_failed">Nu s-au găsit salvări acolo sau dosarul Lemuroid-S nu este configurat.</string>
+    <string name="import_saves_failed">Nu s-au găsit salvări acolo sau dosarul NeoBandit nu este configurat.</string>
     <string name="settings_title_show_framerate">Afișează FPS</string>
     <string name="settings_title_periodic_autosave">Salvare automată în timpul jocului</string>
     <string name="periodic_autosave_names_off">Dezactivat</string>
@@ -268,7 +268,7 @@
     <string name="game_context_menu_add_custom_artwork">Adaugă copertă personalizată</string>
     <string name="game_context_menu_remove_custom_artwork">Elimină coperta personalizată</string>
     <string name="game_context_menu_custom_name_dialog_title">Setează nume personalizat</string>
-    <string name="home_roms_main_action">Dosarul Lemuroid-S</string>
+    <string name="home_roms_main_action">Dosarul NeoBandit</string>
     <string name="game_menu_state_autosave">Salvare automată</string>
     <string name="game_menu_orientation">Orientarea ecranului</string>
     <string name="game_orientation_auto">Sistem (urmează dispozitivul)</string>
@@ -280,7 +280,7 @@
     <string name="settings_description_menus_portrait">Meniurile aplicației mereu în modul portret, chiar și când jocurile sunt setate pe peisaj</string>
     <string name="game_menu_state_autosave_automatic">Salvat automat</string>
     <string name="saves_import_notification_title">Se importă salvările</string>
-    <string name="saves_import_notification_message">Se copiază salvările și stările în Lemuroid-S</string>
+    <string name="saves_import_notification_message">Se copiază salvările și stările în NeoBandit</string>
     <string name="library_result_title">Scanarea bibliotecii s-a terminat</string>
     <string name="library_result_message">%1$d jocuri în bibliotecă (%2$d noi).</string>
     <string name="library_failed_title">Scanarea bibliotecii a eșuat</string>
@@ -289,7 +289,7 @@
     <string name="covers_import_result_title">Coperți importate</string>
     <string name="covers_import_failed_title">Importul coperților a eșuat</string>
     <string name="covers_import_notification_title">Se importă coperțile jocurilor</string>
-    <string name="covers_import_notification_message">Se copiază coperțile în dosarul Lemuroid-S</string>
+    <string name="covers_import_notification_message">Se copiază coperțile în dosarul NeoBandit</string>
     <string name="game_interactor_notification_permission_required">Activează notificările din Acasă pentru a continua</string>
     <string name="game_process_another_game_running">Închide jocul curent înainte de a porni altul</string>
     <string name="viewport_alignment_names_top">Sus</string>
@@ -298,13 +298,13 @@
     <string name="game_busy">Așteaptă…</string>
     <string name="game_saving_previous">Se salvează ultimul joc…</string>
     <string name="setup_microphone_message">Pentru Nintendo DS și orice joc care îl folosește.</string>
-    <string name="autosave_import_warning">Jocurile vor continua de la ultima salvare automată, care conține și salvarea din joc. Dacă copiezi singur salvări din alte emulatoare în Lemuroid-S, s-ar putea să trebuiască să dezactivezi asta ca jocurile să folosească acele salvări. Importă salvări se ocupă singur de asta.</string>
+    <string name="autosave_import_warning">Jocurile vor continua de la ultima salvare automată, care conține și salvarea din joc. Dacă copiezi singur salvări din alte emulatoare în NeoBandit, s-ar putea să trebuiască să dezactivezi asta ca jocurile să folosească acele salvări. Importă salvări se ocupă singur de asta.</string>
     <string name="view_layout_large_tiles">Dale mari</string>
     <string name="view_layout_small_tiles">Dale mici</string>
     <string name="view_layout_list">Listă</string>
     <string name="downloads_title">Descarcă resurse</string>
     <string name="downloads_description">Descarcă acum nucleele de emulare, copertele și trucurile pentru jocurile tale</string>
-    <string name="downloads_message">Lemuroid-S descarcă nucleele de emulare, copertele și trucurile când sunt necesare. Le poți descărca acum, prin Wi-Fi, ca să nu folosești date mobile.</string>
+    <string name="downloads_message">NeoBandit descarcă nucleele de emulare, copertele și trucurile când sunt necesare. Le poți descărca acum, prin Wi-Fi, ca să nu folosești date mobile.</string>
     <string name="downloads_covers">Coperte pentru toate jocurile</string>
     <string name="downloads_all_cores">Toate nucleele</string>
     <string name="downloads_core_installed">Descărcat</string>
@@ -327,7 +327,7 @@
     <string name="core_downloading">Se descarcă nucleul %1$s…</string>
     <string name="core_download_failed">Nucleul nu a putut fi descărcat. Verifică conexiunea și încearcă din nou.</string>
     <string name="shader_filter_names_scale2x">Pixeli mai fini (Scale2x)</string>
-    <string name="setup_data_saver_message">Lemuroid-S descarcă copertele jocurilor și nucleele emulatoarelor când sunt necesare. Cu economizorul de date activat, le descarcă doar prin Wi-Fi, ca să nu folosească datele mobile. Poți schimba asta mai târziu din Setări.</string>
+    <string name="setup_data_saver_message">NeoBandit descarcă copertele jocurilor și nucleele emulatoarelor când sunt necesare. Cu economizorul de date activat, le descarcă doar prin Wi-Fi, ca să nu folosească datele mobile. Poți schimba asta mai târziu din Setări.</string>
     <string name="data_saver_turn_on">Activează</string>
     <string name="data_saver_turn_off">Dezactivează</string>
     <string name="settings_title_video_filter_per_system">Filtru video pe sistem</string>
@@ -354,7 +354,7 @@
     <string name="about_report_problem">Raportează o problemă</string>
     <string name="about_report_problem_description">Deschide un issue pe GitHub</string>
     <string name="about_credits">Mulțumiri</string>
-    <string name="about_credits_lemuroid">Lemuroid-S are la bază Lemuroid de Swordfish90 și contributorii săi</string>
+    <string name="about_credits_lemuroid">NeoBandit are la bază Lemuroid de Swordfish90 și contributorii săi</string>
     <string name="about_credits_libretro">Nuclee de emulator, baze de date de jocuri și coperți de la libretro și autorii lor</string>
     <string name="about_cores">Nuclee de emulator</string>
     <string name="about_license_noncommercial">Gratuit pentru uz necomercial</string>
@@ -468,7 +468,7 @@
     <string name="tv_all_settings">Toate setările</string>
     <string name="tv_choose_roms_folder">Alege folderul de ROM-uri</string>
     <string name="tv_exit">Ieșire</string>
-    <string name="tv_exit_title">Ieși din Lemuroid-S?</string>
+    <string name="tv_exit_title">Ieși din NeoBandit?</string>
     <string name="tv_home_nothing_yet">Jocurile pe care le joci și favoritele tale vor apărea aici.</string>
     <string name="tv_library_empty">Încă nu există jocuri. Alege folderul de ROM-uri sau scanează din nou.</string>
     <string name="tv_no_file_picker">Acest televizor nu are selector de fișiere pentru imagini</string>
@@ -479,8 +479,8 @@
         <item quantity="few">%1$d jocuri</item>
         <item quantity="other">%1$d de jocuri</item>
     </plurals>
-    <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
-    <string name="documents_root_title">Salvări Lemuroid-S</string>
+    <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
+    <string name="documents_root_title">Salvări NeoBandit</string>
     <string name="documents_core_saves">Salvările nucleelor</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Detaliat</string>

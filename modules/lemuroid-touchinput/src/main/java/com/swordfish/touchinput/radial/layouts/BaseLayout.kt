@@ -106,7 +106,7 @@ fun PadKitScope.BaseLayoutRight(
 }
 
 /**
- * Lemuroid-S: the d-pad and the face buttons get the same size. padkit shrinks a side's main dial
+ * NeoBandit: the d-pad and the face buttons get the same size. padkit shrinks a side's main dial
  * until its buttons around it fit, so a side with more around it (an analog stick under the d-pad)
  * came out smaller. Each side reports the biggest dial it could fit, and both use the smaller one.
  */
@@ -130,7 +130,7 @@ class DialSizeGroup {
 
     private val buttonFits = mutableStateMapOf<Side, Int>()
 
-    /** Lemuroid-S: the biggest function button [side]'s row fits (see [FunctionRow]). */
+    /** NeoBandit: the biggest function button [side]'s row fits (see [FunctionRow]). */
     fun reportFunctionButton(
         side: Side,
         px: Int,
@@ -154,7 +154,7 @@ class DialSizeGroup {
     }
 
     /**
-     * Lemuroid-S: space to leave under [side] so both dials line up (both sides sit on the bottom of
+     * NeoBandit: space to leave under [side] so both dials line up (both sides sit on the bottom of
      * the screen). The side reaching less far below its dial is raised by the difference, so the
      * centers line up exactly. When the difference is big (a stick under one dial and nothing under
      * the other: 3DS, PSP), the emptier side's dial is let down into its free space instead, by at
@@ -173,7 +173,7 @@ class DialSizeGroup {
     }
 
     /**
-     * Lemuroid-S: how much lower [side]'s dial sits than the other's (let down into its free space,
+     * NeoBandit: how much lower [side]'s dial sits than the other's (let down into its free space,
      * see [extraBelowPx]), so Start and Select can be lifted back level with the other side's.
      */
     fun dropPx(
@@ -188,7 +188,7 @@ class DialSizeGroup {
     }
 
     /**
-     * Lemuroid-S: Start, Select, Coin and the like, in buttons around the circles: they're rarely
+     * NeoBandit: Start, Select, Coin and the like, in buttons around the circles: they're rarely
      * pressed, so they have the function buttons' size (see [SystemButtonScale]).
      */
     var systemButtonScale by mutableFloatStateOf(DEFAULT_SYSTEM_BUTTON_SCALE)
@@ -201,7 +201,7 @@ class DialSizeGroup {
     private val floorWidths = mutableStateMapOf<Side, Int>()
     private val floorHeights = mutableStateMapOf<Side, Int>()
 
-    /** Lemuroid-S: the room [side] needs with every control at its smallest size (see MIN_DIAL_SIZE). */
+    /** NeoBandit: the room [side] needs with every control at its smallest size (see MIN_DIAL_SIZE). */
     fun reportFloor(
         side: Side,
         widthPx: Int,
@@ -224,7 +224,7 @@ class DialSizeGroup {
 /** Provided by the game screen around both sides; without it each side keeps its own size. */
 val LocalDialSizeGroup = compositionLocalOf<DialSizeGroup?> { null }
 
-/** Lemuroid-S: how far this side's dial is let down (see [DialSizeGroup.dropPx]), for its system buttons. */
+/** NeoBandit: how far this side's dial is let down (see [DialSizeGroup.dropPx]), for its system buttons. */
 val LocalDialDropPx = compositionLocalOf { 0 }
 
 @Composable
@@ -253,7 +253,7 @@ private fun PadKitScope.SharedSizeLayoutRadial(
     val maxSize = if (shared != null) minOf(primaryDialMaxSize, shared) else primaryDialMaxSize
     // Size padkit gave the main dial in the last measure.
     val primarySize = remember { intArrayOf(0) }
-    // Lemuroid-S: the circles' height in dial sizes, from the last measure. It follows the layout's
+    // NeoBandit: the circles' height in dial sizes, from the last measure. It follows the layout's
     // shape (rotation), not its size, so it holds while the Size slider moves.
     val heightPerDial = remember { floatArrayOf(0f) }
     val radialCoordinates = remember { arrayOfNulls<LayoutCoordinates>(1) }
@@ -294,11 +294,11 @@ private fun PadKitScope.SharedSizeLayoutRadial(
             functionButtons()
         },
     ) { measurables, constraints ->
-        // Lemuroid-S: the room left for the circles is worked out from these constraints alone, in
+        // NeoBandit: the room left for the circles is worked out from these constraints alone, in
         // dial sizes, not from the dial of the last measure. The game screen measures the controls
         // twice per frame; when the two measures disagreed (the last dial changed in between while a
         // slider moved), the area above the controls kept the other measure's height.
-        // Lemuroid-S: the function buttons have one size in every system and orientation (see
+        // NeoBandit: the function buttons have one size in every system and orientation (see
         // functionButtonSize), smaller only when there's no room for it (small screens, or a row that
         // can't fit the side's width); both sides use the same.
         val count = measurables.size - 1
@@ -396,7 +396,7 @@ private fun PadKitScope.SharedSizeLayoutRadial(
 }
 
 /**
- * Lemuroid-S: for layouts with a stick under the circles (N64, 3DS): the row goes up close beside
+ * NeoBandit: for layouts with a stick under the circles (N64, 3DS): the row goes up close beside
  * the stick, in the outer corner.
  */
 @Composable
@@ -407,14 +407,14 @@ internal fun stickFunctionRow(): FunctionRow =
         FunctionRow(spacing = -0.3f)
     }
 
-/** Lemuroid-S: dial-height differences under this (in dials) still line up exactly. */
+/** NeoBandit: dial-height differences under this (in dials) still line up exactly. */
 private const val ALIGN_TOLERANCE = 0.25f
 
-/** Lemuroid-S: the most a dial is let down below the other one's center line, in dials (a third: half looked too much). */
+/** NeoBandit: the most a dial is let down below the other one's center line, in dials (a third: half looked too much). */
 private const val MAX_DIAL_DROP = 1f / 3f
 
 /**
- * Lemuroid-S: the smallest sizes, at any Size setting and on any screen (see
+ * NeoBandit: the smallest sizes, at any Size setting and on any screen (see
  * modules/lemuroid-touchinput/SIZING.md): a 22 mm d-pad / face-button circle (its buttons 9 mm,
  * shoulders 7 mm, sticks 15 mm follow from it), 6.5 mm function buttons.
  */
@@ -426,7 +426,7 @@ private const val DEFAULT_SYSTEM_BUTTON_SCALE = 0.9f
 private const val MIN_SYSTEM_BUTTON_SCALE = 0.75f
 
 /**
- * Lemuroid-S: the size of Start, Select, Coin and the like (see [DialSizeGroup.systemButtonScale]),
+ * NeoBandit: the size of Start, Select, Coin and the like (see [DialSizeGroup.systemButtonScale]),
  * for Modifier.radialScale.
  */
 val SystemButtonScale: Float
@@ -443,7 +443,7 @@ private const val REFERENCE_WIDTH_PER_DIAL = 1.025f
 private const val REFERENCE_HEIGHT_PER_DIAL = 1.35f
 
 /**
- * Lemuroid-S: the most room for a function button: the size PlayStation's L1, L2, R1, R2, Start and
+ * NeoBandit: the most room for a function button: the size PlayStation's L1, L2, R1, R2, Start and
  * Select would have in the same room. Only small screens (or the Size setting at its top) reach it.
  */
 private fun referenceFunctionButtonPx(
@@ -463,7 +463,7 @@ private fun referenceFunctionButtonPx(
 private const val FUNCTION_BUTTON_GAP = 0.15f
 
 /**
- * Lemuroid-S: the function row's look. [spacing]: space between the circles and the row, in button
+ * NeoBandit: the function row's look. [spacing]: space between the circles and the row, in button
  * sizes; below 0 the row goes up beside what's lowest under the circles (N64's stick and C-buttons,
  * in the middle).
  */
@@ -474,7 +474,7 @@ data class FunctionRow(
 }
 
 /**
- * Lemuroid-S: the function buttons (fast-forward, turbo, menu, microphone...) have a fixed size,
+ * NeoBandit: the function buttons (fast-forward, turbo, menu, microphone...) have a fixed size,
  * following the Size setting, in every system and orientation (before, they followed each system's
  * dial). It's the size they had on the DS in portrait on a common phone.
  */
@@ -491,7 +491,7 @@ private fun functionButtonSize(settings: TouchControllerSettingsManager.Settings
 private val FUNCTION_BUTTON_SIZE = 53.dp
 
 /**
- * Lemuroid-S: portrait has room below the game, so the dials may grow until each side fills half
+ * NeoBandit: portrait has room below the game, so the dials may grow until each side fills half
  * the screen's width (padkit shrinks them to fit).
  */
 @Composable

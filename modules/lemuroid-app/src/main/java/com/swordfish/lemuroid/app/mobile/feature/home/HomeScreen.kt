@@ -60,7 +60,7 @@ fun HomeScreen(
 
     val state = viewModel.getViewStates().collectAsState()
 
-    // Lemuroid-S: the setup cards (folders, notifications, microphone, Import Saves) are on the
+    // NeoBandit: the setup cards (folders, notifications, microphone, Import Saves) are on the
     // first-launch setup layer (FirstLaunchSetup.kt).
     HomeScreen(
         modifier,
@@ -128,7 +128,7 @@ private fun HomeScreen(
 }
 
 /**
- * Lemuroid-S: the cards shrink so every row fits on screen without scrolling (between
+ * NeoBandit: the cards shrink so every row fits on screen without scrolling (between
  * [MIN_CARD_WIDTH] and Lemuroid's [MAX_CARD_WIDTH]). Text heights follow the font size setting.
  */
 @Composable
@@ -167,7 +167,7 @@ private fun HomeRow(
     onGameClicked: (Game) -> Unit,
     onGameLongClick: (Game) -> Unit,
 ) {
-    // Lemuroid-S: a row that fills in (e.g. on first launch) fades in instead of popping up.
+    // NeoBandit: a row that fills in (e.g. on first launch) fades in instead of popping up.
     AnimatedVisibility(
         visible = games.isNotEmpty(),
         enter = fadeIn(tween(SCREEN_FADE_MS)),

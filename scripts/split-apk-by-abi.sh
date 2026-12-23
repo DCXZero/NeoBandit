@@ -1,5 +1,5 @@
 #!/bin/bash
-# Lemuroid-S: makes one APK per processor type from the regular APK (cores are stored uncompressed
+# NeoBandit: makes one APK per processor type from the regular APK (cores are stored uncompressed
 # in the APK, so an APK for every processor would be about four times as big).
 #
 # usage: scripts/split-apk-by-abi.sh <input.apk> <output prefix> <keystore> <store password> <key alias> <key password>

@@ -57,7 +57,7 @@ fun LemuroidSettingsPage(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    // Lemuroid-S: on a TV's wide screen the settings stay a readable column in the middle.
+    // NeoBandit: on a TV's wide screen the settings stay a readable column in the middle.
     val isTV =
         com.swordfish.lemuroid.app.mobile.shared.compose.ui
             .rememberIsTV()
@@ -81,7 +81,7 @@ fun LemuroidSettingsPage(
 private val TV_SETTINGS_MAX_WIDTH = 880.dp
 
 /**
- * Lemuroid-S: when set (the in-game menu), every settings row has at least this height, whether it
+ * NeoBandit: when set (the in-game menu), every settings row has at least this height, whether it
  * shows a subtitle or not (a row with a note under its title, like "needs a game restart", grows to fit it), and the slider becomes a single row.
  */
 val LocalCompactSettingsRowHeight = compositionLocalOf<Dp?> { null }
@@ -91,7 +91,7 @@ private fun compactRowModifier(): Modifier =
     LocalCompactSettingsRowHeight.current?.let { Modifier.heightIn(min = it) } ?: Modifier
 
 /**
- * Lemuroid-S: on a game controller, Start on a focused row does what holding it does (e.g. offer
+ * NeoBandit: on a game controller, Start on a focused row does what holding it does (e.g. offer
  * to reset a core setting).
  */
 private fun Modifier.startButtonClick(onLongClick: (() -> Unit)?): Modifier {
@@ -175,7 +175,7 @@ fun LemuroidSettingsMenuLink(
 }
 
 /**
- * Lemuroid-S: a settings row: icon, title with an optional description under it, and something on
+ * NeoBandit: a settings row: icon, title with an optional description under it, and something on
  * the right. Less padding than Material's list items (at least 72dp for two lines), so more
  * settings fit on screen; it still grows with long descriptions and the font size.
  */
@@ -231,7 +231,7 @@ fun LemuroidSettingsGroup(
     title: @Composable (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    // Lemuroid-S: transparent, so the page behind (e.g. the see-through in-game menu) shows through.
+    // NeoBandit: transparent, so the page behind (e.g. the see-through in-game menu) shows through.
     Surface(color = Color.Transparent, contentColor = MaterialTheme.colorScheme.onSurface) {
         Column(
             modifier = modifier.fillMaxWidth(),
@@ -257,7 +257,7 @@ fun LemuroidCardSettingsGroup(
                     .fillMaxWidth()
                     .padding(start = 16.dp, end = 16.dp),
         ) {
-            // Lemuroid-S: with pure black, the borders take a light tint of the theme color.
+            // NeoBandit: with pure black, the borders take a light tint of the theme color.
             val border =
                 if (LocalPureBlack.current) {
                     BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f))
@@ -351,7 +351,7 @@ fun LemuroidSettingsSlider(
     }
 }
 
-/** Lemuroid-S: a slim slider (thin track, round handle) instead of Material's thick one. */
+/** NeoBandit: a slim slider (thin track, round handle) instead of Material's thick one. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SlimSlider(
@@ -409,7 +409,7 @@ private fun SettingsGroupTitleSmall(title: @Composable () -> Unit) {
 
 @Composable
 private fun lemuroidSettingsColor(enabled: Boolean): ListItemColors {
-    // Lemuroid-S: rows have no background of their own: the card or the see-through in-game menu
+    // NeoBandit: rows have no background of their own: the card or the see-through in-game menu
     // behind them shows instead.
     val defaultColors = ListItemDefaults.colors(containerColor = Color.Transparent)
 

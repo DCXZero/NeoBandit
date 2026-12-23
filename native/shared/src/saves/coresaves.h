@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: CoreSavesBackup.kt.
+// NeoBandit: CoreSavesBackup.kt.
 
 #ifndef LEMUROID_SHARED_CORESAVES_H
 #define LEMUROID_SHARED_CORESAVES_H
@@ -10,12 +10,12 @@
 
 /**
  * The saves cores write themselves (PSP SAVEDATA, 3DS saves, DOS, Dreamcast VMUs...): which files in
- * the app's saves folder are save data, to back up (Lemuroid-S/saves/core-saves-backup) and show in
+ * the app's saves folder are save data, to back up (NeoBandit/saves/core-saves-backup) and show in
  * the file manager. Installed content and system files (3DS titles, PSP SYSTEM, shaders...) aren't.
  */
 namespace lemuroid::coresaves {
 
-/** Lemuroid-S/saves/core-saves-backup. */
+/** NeoBandit/saves/core-saves-backup. */
 constexpr const char* BACKUP_FOLDER = "core-saves-backup";
 /** Bigger files aren't backed up. */
 constexpr int64_t MAX_FILE_BYTES = 50LL * 1024 * 1024;

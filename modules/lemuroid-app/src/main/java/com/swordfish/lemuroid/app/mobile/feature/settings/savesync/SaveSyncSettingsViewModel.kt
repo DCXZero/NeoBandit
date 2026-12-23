@@ -46,7 +46,7 @@ class SaveSyncSettingsViewModel(
         refresh()
     }
 
-    /** Lemuroid-S: re-reads everything, e.g. when coming back from the Google sign-in screen. */
+    /** NeoBandit: re-reads everything, e.g. when coming back from the Google sign-in screen. */
     fun refresh() {
         viewModelScope.launch(Dispatchers.IO) { state.value = buildState() }
     }

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S, based on Lemuroid by Filippo Scognamiglio (LibretroDBMetadataProvider.kt).
+// NeoBandit, based on Lemuroid by Filippo Scognamiglio (LibretroDBMetadataProvider.kt).
 
 #include "metadata.h"
 

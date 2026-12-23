@@ -37,7 +37,7 @@ class SafeIndexPreferenceSettingValueState(
         }
         get() = values.indexOf(_value)
 
-    /** Lemuroid-S: reads the preference again (it was changed elsewhere, e.g. another screen). */
+    /** NeoBandit: reads the preference again (it was changed elsewhere, e.g. another screen). */
     fun reload() {
         _value = preferences.safeGetString(key, defaultValue)
     }

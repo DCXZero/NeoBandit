@@ -17,8 +17,8 @@ import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Finds game artwork, in this order (like RetroArch):
- *  1. Lemuroid-S's covers folder: Lemuroid-S/covers/<system (ES-DE name)>/boxarts|screenshots|titles in phone
- *     storage once the Lemuroid-S folder is chosen, otherwise the app's private storage
+ *  1. NeoBandit's covers folder: NeoBandit/covers/<system (ES-DE name)>/boxarts|screenshots|titles in phone
+ *     storage once the NeoBandit folder is chosen, otherwise the app's private storage
  *  2. Download from libretro (server, then GitHub backup) and save it into folder 1
  * RetroArch's own covers can be copied in with "Import RetroArch Covers".
  *
@@ -39,7 +39,7 @@ class CoverStore(
 
     private val mainFolder = MainFolder(appContext)
 
-    /** Lemuroid-S/covers folder listings, cached per "<system>/<artwork folder>". */
+    /** NeoBandit/covers folder listings, cached per "<system>/<artwork folder>". */
     private val mainFolderListings = ConcurrentHashMap<String, MainFolderListing>()
     private var mainFolderListingsRoot: String? = null
 
@@ -129,7 +129,7 @@ class CoverStore(
             val existing = runCatching { folder.children()[fileName] }.getOrNull()
             return runCatching { folder.write(fileName, bytes, existing) }
                 .onSuccess { listing.files[fileName] = it }
-                .onFailure { Timber.w(it, "Could not store artwork $fileName in the Lemuroid-S folder") }
+                .onFailure { Timber.w(it, "Could not store artwork $fileName in the NeoBandit folder") }
                 .getOrNull()
         }
     }

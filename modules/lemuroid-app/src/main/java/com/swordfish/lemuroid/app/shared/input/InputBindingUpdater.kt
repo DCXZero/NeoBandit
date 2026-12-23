@@ -38,7 +38,7 @@ class InputBindingUpdater(
     private fun onKeyUp(event: KeyEvent): Boolean {
         if (!isTargetedDevice(event.device)) return false
 
-        // Lemuroid-S: wait for the binding to be saved (the old code started the save without waiting).
+        // NeoBandit: wait for the binding to be saved (the old code started the save without waiting).
         runBlocking {
             inputDeviceManager.updateBinding(event.device, RetroKey(extras.retroKey), InputKey(event.keyCode))
         }

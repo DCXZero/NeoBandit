@@ -39,7 +39,7 @@
     <string name="settings_bios_category_detected">Đã phát hiện</string>
     <string name="settings_bios_category_not_detected">Được hỗ trợ</string>
     <string name="settings_title_reset_settings">Đặt lại dữ liệu gốc</string>
-    <string name="settings_description_reset_settings">Đặt lại Lemuroid về cài đặt gốc</string>
+    <string name="settings_description_reset_settings">Đặt lại NeoBandit về cài đặt gốc</string>
     <string name="settings_title_advanced_settings">Cài đặt nâng cao</string>
     <string name="settings_description_advanced_settings">Hiển thị cài đặt nâng cao</string>
     <string name="settings_title_low_latency_audio">Ưu tiên âm thanh độ trễ thấp</string>
@@ -48,7 +48,7 @@
     <string name="settings_description_enable_rumble">Bật rumble ở các trò chơi và tay cầm điều khiển được hỗ trợ</string>
     <string name="settings_title_rumble_strength">Cường độ rung</string>
     <string name="reset_settings_warning_message_title">Bạn có chắc không?</string>
-    <string name="reset_settings_warning_message_description">Thao tác này sẽ đặt lại Lemuroid-S về cài đặt mặc định. Các bản lưu và trạng thái của bạn được giữ lại. Mục yêu thích, lịch sử chơi, tên và ảnh bìa tùy chỉnh sẽ bị xóa.</string>
+    <string name="reset_settings_warning_message_description">Thao tác này sẽ đặt lại NeoBandit về cài đặt mặc định. Các bản lưu và trạng thái của bạn được giữ lại. Mục yêu thích, lịch sử chơi, tên và ảnh bìa tùy chỉnh sẽ bị xóa.</string>
     <string name="settings_title_save_sync">Bản lưu trên đám mây</string>
     <string name="settings_description_save_sync">Sao lưu và Đồng bộ các bản lưu của bạn trên đám mây</string>
     <string name="settings_save_sync_refresh">Đồng bộ thủ công</string>
@@ -66,10 +66,10 @@
     <string name="game_context_menu_restart">Bắt đầu lại</string>
     <string name="game_context_menu_create_shortcut">Thêm vào màn hình chính</string>
     <string name="home_notification_title">Bật thông báo</string>
-    <string name="home_notification_message">Lemuroid sử dụng thông báo để cho bạn biết khi có trò chơi hoặc hoạt động chạy trong nền.</string>
+    <string name="home_notification_message">NeoBandit sử dụng thông báo để cho bạn biết khi có trò chơi hoặc hoạt động chạy trong nền.</string>
     <string name="home_notification_action">Bật</string>
     <string name="home_empty_title">Chọn thư mục chứa ROM</string>
-    <string name="home_empty_message">Lemuroid cần quét một thư mục chứa các tệp ROM.\nViệc này có thể sẽ mất tối đa một vài phút.</string>
+    <string name="home_empty_message">NeoBandit cần quét một thư mục chứa các tệp ROM.\nViệc này có thể sẽ mất tối đa một vài phút.</string>
     <string name="game_menu_save">Lưu</string>
     <string name="game_menu_load">Tải</string>
     <string name="game_menu_restart">Bắt đầu lại</string>
@@ -97,13 +97,13 @@
     <string name="game_running_notification_title_alternative">Trò chơi đang chạy</string>
     <string name="game_running_notification_message">Hãy bảo đảm rằng bạn lưu tiến trình của bạn</string>
     <string name="game_loader_error_gl_incompatible">Lõi này yêu cầu một phiên bản OpenGL ES không được thiết bị của bạn hỗ trợ.</string>
-    <string name="game_loader_error_load_game">Có gì đó tệ đã xảy ra khi đang tải trò chơi của bạn. Hãy đảm bảo rằng ROM này được Lemuroid hỗ trợ và quét lại các trò chơi của bạn.</string>
+    <string name="game_loader_error_load_game">Có gì đó tệ đã xảy ra khi đang tải trò chơi của bạn. Hãy đảm bảo rằng ROM này được NeoBandit hỗ trợ và quét lại các trò chơi của bạn.</string>
     <string name="game_loader_error_save">Có gì đó tệ đã xảy ra với tệp lưu của bạn. Nếu vấn đề này vẫn tiếp diễn, hãy thử tắt tự động lưu.</string>
     <string name="game_loader_error_unsupported_architecture">Thiết bị của bạn không hỗ trợ lõi này.</string>
     <string name="game_loader_error_generic">Có gì đó tệ đã xảy ra. Hãy thử những điều sau:\n
         \n\u2022 Tắt tự động lưu và chạy lại trò chơi
         \n\u2022 Đi đến cài đặt của Android và xoá bộ nhớ đệm của ứng dụng
-        \n\u2022 Đi đến cài đặt của Lemuroid và thực hiện đặt lại dữ liệu gốc
+        \n\u2022 Đi đến cài đặt của NeoBandit và thực hiện đặt lại dữ liệu gốc
         \n\nNếu tất cả những điều trên không được, thì có thể là Trò chơi/Lõi này không được thiết bị hỗ trợ.
     </string>
     <string name="game_loader_error_missing_bios">Có vẻ như bạn thiếu BIOS được yêu cầu, hãy đặt chúng trong thư mục chứa các ROM của bạn và quét lại. Các tệp được yêu cầu: %1$s</string>
@@ -124,18 +124,18 @@
     <string name="tv_game_message_missing_gamepad">Yêu cầu có gamepad để chơi. Vui lòng kết nối một cái.</string>
     <string name="game_interactory_busy">Hãy đợi các hoạt động đang chờ được hoàn tất</string>
     <string name="mobile_settings_help">Trợ giúp</string>
-    <string name="lemuroid_help_content"><![CDATA[        <b>&#8226;Tôi sử dụng Lemuroid như thế nào?</b><br/>
-        Sao chép tất cả tệp ROM vào một thư mục trên thiết bị và chọn nó từ trong Lemuroid. Thư mục này có thể có các thư mục con. Sau khi việc quét hoàn tất thì bạn sẽ thấy các trò chơi của bạn.<br/><br/>
+    <string name="lemuroid_help_content"><![CDATA[        <b>&#8226;Tôi sử dụng NeoBandit như thế nào?</b><br/>
+        Sao chép tất cả tệp ROM vào một thư mục trên thiết bị và chọn nó từ trong NeoBandit. Thư mục này có thể có các thư mục con. Sau khi việc quét hoàn tất thì bạn sẽ thấy các trò chơi của bạn.<br/><br/>
         <b>&#8226;Tại sao các trò chơi của tôi không được phát hiện?</b><br/>
         Nếu các trò chơi của bạn đã được nén, hãy thử giải nén chúng. Nếu việc này không được thì hãy thử đặt các ROM vào các thư mục riêng, mỗi thư mục cho một hệ thống với các tên như sau: $SYSTEMS.
     ]]></string>
     <string name="lemuroid_crash_disclamer">Có vẻ như lõi Libretro đã gặp một vấn đề không mong đợi. Nếu vấn đề vẫn tiếp diễn thì vui lòng thử những điều sau:\n
         \n\u2022 Tắt tự động lưu và chạy lại trò chơi
         \n\u2022 Đi đến cài đặt của Android và xoá bộ nhớ đệm của ứng dụng
-        \n\u2022 Đi đến cài đặt của Lemuroid và thực hiện đặt lại dữ liệu gốc
+        \n\u2022 Đi đến cài đặt của NeoBandit và thực hiện đặt lại dữ liệu gốc
         \n\nNếu tất cả những điều trên không được, thì có thể là Trò chơi/Lõi này không được thiết bị hỗ trợ.
     </string>
-    <string name="error_message_incompatible_state">Trạng thái lưu này không tương thích với phiên bản lõi hiện tại. Vui lòng tải bản lưu trong trò chơi mới nhất hoặc sử dụng phiên bản Lemuroid trước đó.</string>
+    <string name="error_message_incompatible_state">Trạng thái lưu này không tương thích với phiên bản lõi hiện tại. Vui lòng tải bản lưu trong trò chơi mới nhất hoặc sử dụng phiên bản NeoBandit trước đó.</string>
     <string name="shader_filter_names_auto">Tự động</string>
     <string name="shader_filter_names_sharp">Sắc nét (Nearest)</string>
     <string name="shader_filter_names_smooth">Mượt (Bilinear)</string>
@@ -145,7 +145,7 @@
     <string name="haptic_feedback_mode_names_press">Nhấn</string>
     <string name="haptic_feedback_mode_names_press_release">Nhấn &amp; thả</string>
     <string name="tilt_configuration_analog_left">Analog Trái</string>
-    <!-- Lemuroid-S -->
+    <!-- NeoBandit -->
     <string name="home_frequently_played">Hay chơi</string>
     <string name="settings_category_fast_forward">Tua nhanh</string>
     <string name="settings_title_fast_forward_speed">Tốc độ tua nhanh</string>
@@ -162,13 +162,13 @@
     <string name="update_frequency_weekly">Hằng tuần</string>
     <string name="update_frequency_monthly">Hằng tháng</string>
     <string name="settings_title_check_updates">Kiểm tra bản cập nhật ngay</string>
-    <string name="settings_description_check_updates">Tìm phiên bản Lemuroid-S mới hơn</string>
+    <string name="settings_description_check_updates">Tìm phiên bản NeoBandit mới hơn</string>
     <string name="update_checking">Đang kiểm tra bản cập nhật…</string>
-    <string name="update_up_to_date">Lemuroid-S đã là bản mới nhất</string>
-    <string name="update_available_title">Đã có Lemuroid-S %1$s</string>
+    <string name="update_up_to_date">NeoBandit đã là bản mới nhất</string>
+    <string name="update_available_title">Đã có NeoBandit %1$s</string>
     <string name="update_action">Cập nhật</string>
     <string name="update_later">Để sau</string>
-    <string name="update_downloading">Đang tải Lemuroid-S %1$s…</string>
+    <string name="update_downloading">Đang tải NeoBandit %1$s…</string>
     <string name="update_download_failed">Không tải được bản cập nhật. Đang mở GitHub thay thế.</string>
     <string name="settings_title_language">Ngôn ngữ</string>
     <string name="settings_description_language">Chọn ngôn ngữ của ứng dụng, tách biệt với ngôn ngữ của thiết bị</string>
@@ -182,44 +182,44 @@
     <string name="game_menu_fast_forward_speed">Tốc độ tua nhanh</string>
     <string name="settings_category_library">Thư viện</string>
     <string name="settings_category_saves">Dữ liệu lưu</string>
-    <string name="main_folder_not_set">Chưa đặt: hãy chọn nơi đặt thư mục Lemuroid-S</string>
-    <string name="main_folder_setting_title">Thư mục Lemuroid-S</string>
-    <string name="main_folder_card_title">Tạo thư mục Lemuroid-S</string>
-    <string name="main_folder_card_message">Thư mục Lemuroid-S chính chứa ROM (không bắt buộc), dữ liệu lưu và ảnh bìa của bạn.</string>
+    <string name="main_folder_not_set">Chưa đặt: hãy chọn nơi đặt thư mục NeoBandit</string>
+    <string name="main_folder_setting_title">Thư mục NeoBandit</string>
+    <string name="main_folder_card_title">Tạo thư mục NeoBandit</string>
+    <string name="main_folder_card_message">Thư mục NeoBandit chính chứa ROM (không bắt buộc), dữ liệu lưu và ảnh bìa của bạn.</string>
     <string name="main_folder_card_action">Tạo thư mục</string>
-    <string name="main_folder_dialog_message">Do giới hạn của hệ thống tệp Android, thư mục Lemuroid-S chính phải được tạo thủ công.\n\nHãy tạo một thư mục tên Lemuroid-S hoặc chọn nơi muốn tạo, rồi nhấn Sử dụng thư mục này.</string>
+    <string name="main_folder_dialog_message">Do giới hạn của hệ thống tệp Android, thư mục NeoBandit chính phải được tạo thủ công.\n\nHãy tạo một thư mục tên NeoBandit hoặc chọn nơi muốn tạo, rồi nhấn Sử dụng thư mục này.</string>
     <string name="main_folder_dialog_ok">OK</string>
     <string name="main_folder_failed">Không thể dùng thư mục này. Hãy tạo hoặc chọn thư mục khác.</string>
-    <string name="main_folder_required">Hãy chọn thư mục Lemuroid-S trước</string>
-    <string name="main_folder_lost_title">Không truy cập được thư mục Lemuroid-S</string>
-    <string name="main_folder_lost_message">Dữ liệu lưu, ROM và ảnh bìa của bạn nằm trong thư mục Lemuroid-S, nhưng Android không còn cho phép Lemuroid-S mở thư mục này. Có thể thư mục đã bị di chuyển, đổi tên, xóa, hoặc quyền truy cập đã bị thu hồi.\n\nHãy chọn lại thư mục Lemuroid-S để tiếp tục chơi. Không có gì bị mất trong lúc này.</string>
+    <string name="main_folder_required">Hãy chọn thư mục NeoBandit trước</string>
+    <string name="main_folder_lost_title">Không truy cập được thư mục NeoBandit</string>
+    <string name="main_folder_lost_message">Dữ liệu lưu, ROM và ảnh bìa của bạn nằm trong thư mục NeoBandit, nhưng Android không còn cho phép NeoBandit mở thư mục này. Có thể thư mục đã bị di chuyển, đổi tên, xóa, hoặc quyền truy cập đã bị thu hồi.\n\nHãy chọn lại thư mục NeoBandit để tiếp tục chơi. Không có gì bị mất trong lúc này.</string>
     <string name="main_folder_lost_action">Chọn thư mục</string>
     <string name="select_roms_folder">Chọn thư mục ROM</string>
-    <string name="folder_option_main">Thư mục Lemuroid-S</string>
+    <string name="folder_option_main">Thư mục NeoBandit</string>
     <string name="folder_option_custom">Chọn thư mục khác…</string>
     <string name="roms_option_custom">Thư mục tùy chọn</string>
-    <string name="roms_option_main">Thư mục Lemuroid-S</string>
+    <string name="roms_option_main">Thư mục NeoBandit</string>
     <string name="import_saves_confirm_title">Nhập dữ liệu lưu từ trình giả lập khác</string>
-    <string name="import_saves_confirm_warning">Dữ liệu lưu hiện có của Lemuroid-S có thể bị ghi đè.</string>
+    <string name="import_saves_confirm_warning">Dữ liệu lưu hiện có của NeoBandit có thể bị ghi đè.</string>
     <string name="import_saves_confirm_message">Chọn nguồn để nhập:</string>
     <string name="import_source_retroarch_description">Nhấn \"Sử dụng thư mục này\" trong thư mục của RetroArch.</string>
     <string name="import_source_folder">Thư mục</string>
     <string name="import_source_zip">Tệp ZIP</string>
     <string name="import_saves_started">Đang nhập dữ liệu lưu…</string>
     <string name="import_covers_title">Nhập ảnh bìa từ RetroArch</string>
-    <string name="import_covers_description">Sao chép ảnh bìa từ thư mục thumbnails của RetroArch vào thư mục Lemuroid-S</string>
+    <string name="import_covers_description">Sao chép ảnh bìa từ thư mục thumbnails của RetroArch vào thư mục NeoBandit</string>
     <string name="import_covers_running">Đang nhập ảnh bìa…</string>
     <string name="import_covers_result">Đã nhập %1$d ảnh bìa từ RetroArch.</string>
-    <string name="import_covers_failed">Không tìm thấy thư mục thumbnails của RetroArch, hoặc thư mục Lemuroid-S chưa được thiết lập.</string>
-    <string name="first_launch_setup_title">Chào mừng đến với Lemuroid-S</string>
+    <string name="import_covers_failed">Không tìm thấy thư mục thumbnails của RetroArch, hoặc thư mục NeoBandit chưa được thiết lập.</string>
+    <string name="first_launch_setup_title">Chào mừng đến với NeoBandit</string>
     <string name="first_launch_setup_message">Thiết lập vài thứ trước khi bắt đầu. Bạn có thể mở lại phần này trong Cài đặt > Cài đặt nâng cao.</string>
     <string name="first_launch_setup_step_done">Xong</string>
     <string name="first_launch_setup_not_now">Để sau</string>
     <string name="shader_filter_names_hd">Chế độ HD (Nâng độ phân giải)</string>
     <string name="hd_mode_title">Chế độ HD</string>
-    <string name="settings_description_tv_first_launch_setup">Mở lại phần thiết lập: thư mục Lemuroid-S, thư mục ROM và nhập dữ liệu lưu</string>
-    <string name="tv_setup_title">Lemuroid-S trên TV này</string>
-    <string name="tv_setup_app_folder_message">TV này không có công cụ chọn thư mục, nên Lemuroid-S dùng thư mục riêng. Hãy sao chép trò chơi vào thư mục của từng hệ máy:</string>
+    <string name="settings_description_tv_first_launch_setup">Mở lại phần thiết lập: thư mục NeoBandit, thư mục ROM và nhập dữ liệu lưu</string>
+    <string name="tv_setup_title">NeoBandit trên TV này</string>
+    <string name="tv_setup_app_folder_message">TV này không có công cụ chọn thư mục, nên NeoBandit dùng thư mục riêng. Hãy sao chép trò chơi vào thư mục của từng hệ máy:</string>
     <string name="tv_setup_console_folder">hệ máy</string>
     <string name="tv_setup_app_folder_how">Ví dụ \"snes\" cho Super Nintendo hoặc \"psx\" cho PlayStation. Sao chép từ máy tính qua USB hoặc bằng adb push. Đặt tệp BIOS vào bất kỳ thư mục nào trong số này. Dữ liệu lưu và trạng thái cũng được giữ trong thư mục của ứng dụng và sẽ bị xóa nếu bạn gỡ ứng dụng.</string>
     <string name="tv_setup_browse_message">TV này cũng có thể dùng một thư mục bạn chọn ở nơi khác trong bộ nhớ.</string>
@@ -236,7 +236,7 @@
     <string name="settings_title_import_saves">Nhập dữ liệu lưu</string>
     <string name="settings_description_import_saves">Từ RetroArch hoặc trình giả lập khác</string>
     <string name="import_saves_result">Đã nhập %1$d dữ liệu lưu và %2$d trạng thái. Bỏ qua %3$d (đã mới nhất hoặc không đọc được).</string>
-    <string name="import_saves_failed">Không tìm thấy dữ liệu lưu ở đó, hoặc thư mục Lemuroid-S chưa được thiết lập.</string>
+    <string name="import_saves_failed">Không tìm thấy dữ liệu lưu ở đó, hoặc thư mục NeoBandit chưa được thiết lập.</string>
     <string name="settings_title_show_framerate">Hiển thị FPS</string>
     <string name="settings_title_periodic_autosave">Tự động lưu khi chơi</string>
     <string name="periodic_autosave_names_off">Tắt</string>
@@ -262,7 +262,7 @@
     <string name="game_context_menu_add_custom_artwork">Thêm ảnh bìa tùy chỉnh</string>
     <string name="game_context_menu_remove_custom_artwork">Xóa ảnh bìa tùy chỉnh</string>
     <string name="game_context_menu_custom_name_dialog_title">Đặt tên tùy chỉnh</string>
-    <string name="home_roms_main_action">Thư mục Lemuroid-S</string>
+    <string name="home_roms_main_action">Thư mục NeoBandit</string>
     <string name="game_menu_state_autosave">Tự động lưu</string>
     <string name="game_menu_orientation">Hướng màn hình</string>
     <string name="game_orientation_auto">Hệ thống (theo thiết bị)</string>
@@ -274,7 +274,7 @@
     <string name="settings_description_menus_portrait">Menu của ứng dụng luôn ở chế độ dọc, kể cả khi trò chơi được đặt ở chế độ ngang</string>
     <string name="game_menu_state_autosave_automatic">Đã tự động lưu</string>
     <string name="saves_import_notification_title">Đang nhập dữ liệu lưu</string>
-    <string name="saves_import_notification_message">Đang sao chép dữ liệu lưu và trạng thái vào Lemuroid-S</string>
+    <string name="saves_import_notification_message">Đang sao chép dữ liệu lưu và trạng thái vào NeoBandit</string>
     <string name="library_result_title">Đã quét xong thư viện</string>
     <string name="library_result_message">%1$d trò chơi trong thư viện (%2$d mới).</string>
     <string name="library_failed_title">Quét thư viện thất bại</string>
@@ -283,13 +283,13 @@
     <string name="covers_import_result_title">Đã nhập ảnh bìa</string>
     <string name="covers_import_failed_title">Nhập ảnh bìa thất bại</string>
     <string name="covers_import_notification_title">Đang nhập ảnh bìa trò chơi</string>
-    <string name="covers_import_notification_message">Đang sao chép ảnh bìa vào thư mục Lemuroid-S</string>
+    <string name="covers_import_notification_message">Đang sao chép ảnh bìa vào thư mục NeoBandit</string>
     <string name="game_interactor_notification_permission_required">Vui lòng bật thông báo từ Trang chủ để tiếp tục</string>
     <string name="game_process_another_game_running">Vui lòng đóng trò chơi hiện tại trước khi mở trò chơi khác</string>
     <string name="viewport_alignment_names_top">Trên</string>
     <string name="viewport_alignment_names_center">Giữa</string>
     <string name="viewport_alignment_names_bottom">Dưới</string>
-    <!-- Lemuroid-S -->
+    <!-- NeoBandit -->
     <string name="settings_title_immersive_mode">Chế độ đắm chìm</string>
     <string name="settings_description_immersive_mode">Tô màu nền trò chơi theo màu trên màn hình</string>
     <string name="home_microphone_title">Bật micrô</string>
@@ -308,13 +308,13 @@
     <string name="game_busy">Vui lòng đợi…</string>
     <string name="game_saving_previous">Đang lưu trò chơi gần nhất…</string>
     <string name="setup_microphone_message">Cho Nintendo DS và mọi trò chơi dùng micrô.</string>
-    <string name="autosave_import_warning">Trò chơi sẽ tiếp tục từ lần tự động lưu gần nhất, vốn cũng chứa bản lưu trong trò chơi. Nếu bạn tự sao chép bản lưu từ trình giả lập khác vào Lemuroid-S, có thể bạn cần tắt tùy chọn này để trò chơi dùng các bản lưu đó. Nhập bản lưu sẽ tự xử lý việc này.</string>
+    <string name="autosave_import_warning">Trò chơi sẽ tiếp tục từ lần tự động lưu gần nhất, vốn cũng chứa bản lưu trong trò chơi. Nếu bạn tự sao chép bản lưu từ trình giả lập khác vào NeoBandit, có thể bạn cần tắt tùy chọn này để trò chơi dùng các bản lưu đó. Nhập bản lưu sẽ tự xử lý việc này.</string>
     <string name="view_layout_large_tiles">Ô lớn</string>
     <string name="view_layout_small_tiles">Ô nhỏ</string>
     <string name="view_layout_list">Danh sách</string>
     <string name="downloads_title">Tải tài nguyên</string>
     <string name="downloads_description">Tải ngay lõi giả lập, ảnh bìa và mã gian lận cho các trò chơi của bạn</string>
-    <string name="downloads_message">Lemuroid-S tải lõi giả lập, ảnh bìa và mã gian lận khi cần. Bạn có thể tải chúng ngay bây giờ, qua Wi-Fi để không dùng dữ liệu di động.</string>
+    <string name="downloads_message">NeoBandit tải lõi giả lập, ảnh bìa và mã gian lận khi cần. Bạn có thể tải chúng ngay bây giờ, qua Wi-Fi để không dùng dữ liệu di động.</string>
     <string name="downloads_covers">Ảnh bìa cho mọi trò chơi</string>
     <string name="downloads_all_cores">Tất cả lõi</string>
     <string name="downloads_core_installed">Đã tải</string>
@@ -337,7 +337,7 @@
     <string name="core_downloading">Đang tải lõi %1$s…</string>
     <string name="core_download_failed">Không thể tải lõi. Hãy kiểm tra kết nối và thử lại.</string>
     <string name="shader_filter_names_scale2x">Điểm ảnh mịn hơn (Scale2x)</string>
-    <string name="setup_data_saver_message">Lemuroid-S tải ảnh bìa trò chơi và lõi giả lập khi cần đến. Khi bật tiết kiệm dữ liệu, ứng dụng chỉ tải qua Wi-Fi để không dùng dữ liệu di động. Bạn có thể thay đổi sau trong Cài đặt.</string>
+    <string name="setup_data_saver_message">NeoBandit tải ảnh bìa trò chơi và lõi giả lập khi cần đến. Khi bật tiết kiệm dữ liệu, ứng dụng chỉ tải qua Wi-Fi để không dùng dữ liệu di động. Bạn có thể thay đổi sau trong Cài đặt.</string>
     <string name="data_saver_turn_on">Bật</string>
     <string name="data_saver_turn_off">Tắt</string>
     <string name="settings_title_video_filter_per_system">Bộ lọc video theo hệ máy</string>
@@ -364,7 +364,7 @@
     <string name="about_report_problem">Báo cáo sự cố</string>
     <string name="about_report_problem_description">Mở issue trên GitHub</string>
     <string name="about_credits">Ghi công</string>
-    <string name="about_credits_lemuroid">Lemuroid-S được xây dựng dựa trên Lemuroid của Swordfish90 và những người đóng góp</string>
+    <string name="about_credits_lemuroid">NeoBandit được xây dựng dựa trên Lemuroid của Swordfish90 và những người đóng góp</string>
     <string name="about_credits_libretro">Lõi giả lập, cơ sở dữ liệu trò chơi và ảnh bìa từ libretro và các tác giả</string>
     <string name="about_cores">Lõi giả lập</string>
     <string name="about_license_noncommercial">Miễn phí cho mục đích phi thương mại</string>
@@ -478,7 +478,7 @@
     <string name="tv_all_settings">Tất cả cài đặt</string>
     <string name="tv_choose_roms_folder">Chọn thư mục ROM</string>
     <string name="tv_exit">Thoát</string>
-    <string name="tv_exit_title">Thoát Lemuroid-S?</string>
+    <string name="tv_exit_title">Thoát NeoBandit?</string>
     <string name="tv_home_nothing_yet">Các trò chơi bạn chơi và mục yêu thích sẽ hiển thị ở đây.</string>
     <string name="tv_library_empty">Chưa có trò chơi nào. Hãy chọn thư mục ROM hoặc quét lại.</string>
     <string name="tv_no_file_picker">TV này không có trình chọn tệp cho hình ảnh</string>
@@ -487,8 +487,8 @@
     <plurals name="tv_games_count">
         <item quantity="other">%1$d trò chơi</item>
     </plurals>
-    <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
-    <string name="documents_root_title">Bản lưu Lemuroid-S</string>
+    <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
+    <string name="documents_root_title">Bản lưu NeoBandit</string>
     <string name="documents_core_saves">Bản lưu của lõi</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Chi tiết</string>

@@ -175,10 +175,10 @@ class BaseGameScreenViewModel(
 
     fun getSideEffects(): Flow<GameViewModelSideEffects.UiEffect> = sideEffects.getUiEffects()
 
-    /** Lemuroid-S: the game is still starting (core, game or save loading). */
+    /** NeoBandit: the game is still starting (core, game or save loading). */
     fun isStarting(): Boolean = !retroGameView.isReady()
 
-    /** Lemuroid-S: opens the in-game menu (Back, and the Menu key on TV), once the game has started. */
+    /** NeoBandit: opens the in-game menu (Back, and the Menu key on TV), once the game has started. */
     fun showMenu() {
         if (loadingState.value || isStarting()) return
         sideEffects.showMenu(tilt, inputs)
@@ -252,13 +252,13 @@ class BaseGameScreenViewModel(
         tilt.changeTiltConfiguration(tiltConfig)
     }
 
-    /** Lemuroid-S: the tilt's resting position is measured again. */
+    /** NeoBandit: the tilt's resting position is measured again. */
     fun centerTilt() = tilt.center()
 
     fun isMenuPressed(): Flow<Boolean> = touchControls.isMenuPressed()
 
     /**
-     * Lemuroid-S: sends the game's cheats, and which are on, to the core. [onlyIfAnyEnabled]: after a
+     * NeoBandit: sends the game's cheats, and which are on, to the core. [onlyIfAnyEnabled]: after a
      * restart or a state load, only when some cheat is on (otherwise there's nothing to restore).
      */
     fun applyCheats(onlyIfAnyEnabled: Boolean = false) {
@@ -305,7 +305,7 @@ class BaseGameScreenViewModel(
         applyCheats(onlyIfAnyEnabled = true)
     }
 
-    // Lemuroid-S: per system, and refreshed when it's switched in the in-game menu (like the turbo button).
+    // NeoBandit: per system, and refreshed when it's switched in the in-game menu (like the turbo button).
     private val fastForwardButtonVisibleState = MutableStateFlow(false)
 
     fun isFastForwardButtonVisible(): StateFlow<Boolean> {
@@ -320,7 +320,7 @@ class BaseGameScreenViewModel(
         }
     }
 
-    // Lemuroid-S: per system, and refreshed when it's switched in the in-game menu.
+    // NeoBandit: per system, and refreshed when it's switched in the in-game menu.
     private val turboButtonVisibleState = MutableStateFlow(false)
 
     init {
@@ -337,7 +337,7 @@ class BaseGameScreenViewModel(
         viewModelScope.launch {
             val shown = settingsManager.showTurboButton(system.id.dbname)
             turboButtonVisibleState.value = shown
-            // Lemuroid-S: the game's turbo buttons apply only while the turbo button is shown. Hidden for
+            // NeoBandit: the game's turbo buttons apply only while the turbo button is shown. Hidden for
             // this system, they're forgotten; hidden for all systems, they're kept for when it's back.
             if (shown) {
                 turbo.restoreSaved()
@@ -350,7 +350,7 @@ class BaseGameScreenViewModel(
     /** The first player's buttons with turbo on, for the halo on the touch controls. */
     val turboKeys: Flow<Set<Int>> = turbo.firstPlayerTurboKeys
 
-    // Lemuroid-S: Off, FPS or Detailed (SettingsManager.FRAMERATE_*).
+    // NeoBandit: Off, FPS or Detailed (SettingsManager.FRAMERATE_*).
     private val framerateCounterState = MutableStateFlow(SettingsManager.FRAMERATE_OFF)
 
     fun framerateCounterMode(): StateFlow<Int> {
@@ -406,7 +406,7 @@ class BaseGameScreenViewModel(
     fun setFastForward(enabled: Boolean) {
         viewModelScope.launch {
             val speed = if (enabled) settingsManager.fastForwardSpeed() else 1
-            // Lemuroid-S: the Volume setting, lowered further while fast-forwarding if chosen.
+            // NeoBandit: the Volume setting, lowered further while fast-forwarding if chosen.
             val gameVolume = settingsManager.gameVolume()
             val volume =
                 when {
@@ -442,7 +442,7 @@ class BaseGameScreenViewModel(
         }.also { applyCheats(onlyIfAnyEnabled = true) }
 
     /**
-     * Lemuroid-S: leaves a game that hasn't finished starting. Nothing is saved: the game never ran,
+     * NeoBandit: leaves a game that hasn't finished starting. Nothing is saved: the game never ran,
      * and its save (still loading) mustn't be overwritten.
      */
     fun finishWhileStarting() {
@@ -454,8 +454,8 @@ class BaseGameScreenViewModel(
         if (loadingState.value) return
         viewModelScope.launch {
             withLoading {
-                // Lemuroid-S: only the game's state is taken here (the game must still be running).
-                // Compressing it and writing it to the Lemuroid-S folder can take seconds for large
+                // NeoBandit: only the game's state is taken here (the game must still be running).
+                // Compressing it and writing it to the NeoBandit folder can take seconds for large
                 // states (PSP, 3DS...), so it runs in the game process after the screen has closed;
                 // the process stays alive until it's done (see GameService).
                 // With no game running (it failed to start) there's nothing to save: just close.
@@ -468,7 +468,7 @@ class BaseGameScreenViewModel(
     }
 
     fun requestBackgroundSave() {
-        // Lemuroid-S: not while the game is still starting (its save may not be loaded yet).
+        // NeoBandit: not while the game is still starting (its save may not be loaded yet).
         if (loadingState.value || isStarting()) return
         // The game is paused (onStop): its state is taken now, on this thread, while the core is
         // surely still loaded; only the slow write is left to GameService (the core may be gone by then).
@@ -559,7 +559,7 @@ class BaseGameScreenViewModel(
         owner.lifecycle.addObserver(retroGameView)
         owner.lifecycle.addObserver(touchControls)
 
-        // Lemuroid-S: the core's audio starts at full volume; apply the Volume setting once it runs.
+        // NeoBandit: the core's audio starts at full volume; apply the Volume setting once it runs.
         viewModelScope.launch {
             retroGameView.waitGLEvent<GLRetroView.GLRetroEvents.FrameRendered>()
             setFastForward(isFastForwardEnabled())

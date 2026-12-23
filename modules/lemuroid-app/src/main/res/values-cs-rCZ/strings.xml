@@ -41,7 +41,7 @@
     <string name="settings_bios_category_detected">Detekováno</string>
     <string name="settings_bios_category_not_detected">Podporováno</string>
     <string name="settings_title_reset_settings">Obnovení továrního nastavení</string>
-    <string name="settings_description_reset_settings">Resetovat Lemuroid do továrního nastavení</string>
+    <string name="settings_description_reset_settings">Resetovat NeoBandit do továrního nastavení</string>
     <string name="settings_title_advanced_settings">Pokročilé nastavení</string>
     <string name="settings_description_advanced_settings">Zobrazit pokročilé nastavení</string>
     <string name="settings_title_low_latency_audio">Preferovat zvuk s nízkou latencí</string>
@@ -50,7 +50,7 @@
     <string name="settings_description_enable_rumble">Povolit vybrace v podporovaných hrách a ovladačích</string>
     <string name="settings_title_rumble_strength">Síla vibrací</string>
     <string name="reset_settings_warning_message_title">Jste si jisti?</string>
-    <string name="reset_settings_warning_message_description">Tímto obnovíte výchozí nastavení Lemuroid-S. Vaše uložené hry a stavy zůstanou zachovány. Oblíbené, historie hraní, vlastní názvy a vlastní obaly budou smazány.</string>
+    <string name="reset_settings_warning_message_description">Tímto obnovíte výchozí nastavení NeoBandit. Vaše uložené hry a stavy zůstanou zachovány. Oblíbené, historie hraní, vlastní názvy a vlastní obaly budou smazány.</string>
     <string name="settings_title_save_sync">Ukládání do cloudu</string>
     <string name="settings_description_save_sync">Zálohovat a synchronizovat vaše uložené pozice na cloudu</string>
     <string name="settings_save_sync_refresh">Manuální synchronizace</string>
@@ -68,12 +68,12 @@
     <string name="game_context_menu_restart">Restartovat</string>
     <string name="game_context_menu_create_shortcut">Přidat na plochu</string>
     <string name="home_notification_title">Povolit oznámení</string>
-    <string name="home_notification_message">Lemuroid používá oznámení, aby informoval, zda hra nebo operace běží v pozadí.</string>
+    <string name="home_notification_message">NeoBandit používá oznámení, aby informoval, zda hra nebo operace běží v pozadí.</string>
     <string name="home_notification_action">Povolit</string>
     <string name="home_microphone_title">Povolit mikrofon</string>
     <string name="home_microphone_action">Povolit</string>
     <string name="home_empty_title">Zvolit složku s ROMkami</string>
-    <string name="home_empty_message">Lemuroid potřebuje naskenovat složku obsahující ROM soubory.\nTo může trvat až několik minut.</string>
+    <string name="home_empty_message">NeoBandit potřebuje naskenovat složku obsahující ROM soubory.\nTo může trvat až několik minut.</string>
     <string name="game_menu_save">Uložit</string>
     <string name="game_menu_load">Načíst</string>
     <string name="game_menu_restart">Restartovat</string>
@@ -106,13 +106,13 @@
     <string name="game_running_notification_title_alternative">Hra běží</string>
     <string name="game_running_notification_message">Ujistěte se, že jste uložili svůj postup</string>
     <string name="game_loader_error_gl_incompatible">Toto jádro vyžaduje verzi OpenGL ES, která není podporována vaším zařízením.</string>
-    <string name="game_loader_error_load_game">Stalo se něco zlého při načítání vaší hry. Ujistěte se, že ROM je podporováná Lemuroidem a znovu naskenujte vaše hry.</string>
+    <string name="game_loader_error_load_game">Stalo se něco zlého při načítání vaší hry. Ujistěte se, že ROM je podporováná NeoBanditem a znovu naskenujte vaše hry.</string>
     <string name="game_loader_error_save">Stalo se něco závažného s vaším savem. Pokud problémy přetrvávají, zkuste vypnout automatické ukládání.</string>
     <string name="game_loader_error_unsupported_architecture">Tohle jádro není podporované vaším zařízením.</string>
     <string name="game_loader_error_generic">Došlo k něčemu špatného. Zkuste následující:\n
         \n\u2022 Vypněte automatické ukládání a znovu spusťte hru
         \n\u2022 Přejděte do nastavení Androidu a vyčistěte mezipaměť aplikace
-        \n\u2022 Přejděte do nastavení Lemuroid a proveďte reset do továrního nastavení
+        \n\u2022 Přejděte do nastavení NeoBandit a proveďte reset do továrního nastavení
         \n\nPokud nic z výše uvedeného nepomůže, je možné, že tato hra/jádro není podporováno vaším zařízením.
     </string>
     <string name="game_loader_error_missing_bios">Vypadá to, že vám chybí požadované BIOS soubory. Vložte je do složky s ROMkami a znovu naskenujte. Vyžadouvané soubory: %1$s</string>
@@ -136,17 +136,17 @@
     <string name="tv_game_message_missing_gamepad">Gamepad je zapotřebí k hraní. Prosím připojte nějaký.</string>
     <string name="game_interactory_busy">Vyčkejte pro dokončení zbývajících operací</string>
     <string name="mobile_settings_help">Nápověda</string>
-    <string name="lemuroid_help_content"><![CDATA[        <b>&#8226;Jak se používá Lemuroid</b><br/>
-        Zkopírujte veškeré vaše ROM soubory do složky na vašem zařízení a vyberte ji v Lemuroidu. Tahle složka může mít podsložky. Až sken zkončí, měli by jste vidět vaše hry.<br/><br/>
+    <string name="lemuroid_help_content"><![CDATA[        <b>&#8226;Jak se používá NeoBandit</b><br/>
+        Zkopírujte veškeré vaše ROM soubory do složky na vašem zařízení a vyberte ji v NeoBanditu. Tahle složka může mít podsložky. Až sken zkončí, měli by jste vidět vaše hry.<br/><br/>
         <b>&#8226;Proč to nenašlo žádné hry?</b><br/>
         Pokud jsou vaše ROMky komprimované, zkuste je rozbalit. Pokud to nepomůže, zkuste vložit ROMky každé do složek zvlášť podle systému. Názvy systémů jsou: $SYSTEMS.
     ]]></string>
     <string name="lemuroid_crash_disclamer">Vypadá to, že jádro od Libretro narazylo na nečekaný problém. Pokud přetrvává zkuste následující:\n
         \n\u2022 Vypněte automatické ukládání a znovu spusťte hru
         \n\u2022 Přejděte do nastavení Androidu a vyčistěte mezipaměť aplikace
-        \n\u2022 Přejděte do nastavení Lemuroidu a proveďte reset do továrního nastavení
+        \n\u2022 Přejděte do nastavení NeoBanditu a proveďte reset do továrního nastavení
         \n\u2022Pokud niz z výše uvedeného nepomůže, je možné, že tato hra/jádro není podporováno vaším zařízením.    </string>
-    <string name="error_message_incompatible_state">Tento save state není kompatibilní se současnou verzí jádra. Prosím načtěte nejnovější save nebo použijte předchozí verzi Lemuroidu.</string>
+    <string name="error_message_incompatible_state">Tento save state není kompatibilní se současnou verzí jádra. Prosím načtěte nejnovější save nebo použijte předchozí verzi NeoBanditu.</string>
     <string name="shader_filter_names_auto">Automatický</string>
     <string name="shader_filter_names_sharp">Ostrý (Nearest)</string>
     <string name="shader_filter_names_smooth">Hladký (Bilinear)</string>
@@ -162,7 +162,7 @@
     <string name="tilt_configuration_buttons_l_r">L – R</string>
     <string name="tilt_configuration_buttons_l1_r1">L1 – R1</string>
     <string name="tilt_configuration_buttons_l2_r2">L2 – R2</string>
-    <!-- Lemuroid-S -->
+    <!-- NeoBandit -->
     <string name="home_frequently_played">Často hrané</string>
     <string name="settings_category_fast_forward">Zrychlení</string>
     <string name="settings_title_fast_forward_speed">Rychlost zrychlení</string>
@@ -179,13 +179,13 @@
     <string name="update_frequency_weekly">Týdně</string>
     <string name="update_frequency_monthly">Měsíčně</string>
     <string name="settings_title_check_updates">Zkontrolovat aktualizace teď</string>
-    <string name="settings_description_check_updates">Vyhledat novější verzi Lemuroid-S</string>
+    <string name="settings_description_check_updates">Vyhledat novější verzi NeoBandit</string>
     <string name="update_checking">Kontrola aktualizací…</string>
-    <string name="update_up_to_date">Lemuroid-S je aktuální</string>
-    <string name="update_available_title">Je dostupný Lemuroid-S %1$s</string>
+    <string name="update_up_to_date">NeoBandit je aktuální</string>
+    <string name="update_available_title">Je dostupný NeoBandit %1$s</string>
     <string name="update_action">Aktualizovat</string>
     <string name="update_later">Později</string>
-    <string name="update_downloading">Stahování Lemuroid-S %1$s…</string>
+    <string name="update_downloading">Stahování NeoBandit %1$s…</string>
     <string name="update_download_failed">Aktualizaci se nepodařilo stáhnout. Otevírá se GitHub.</string>
     <string name="settings_title_language">Jazyk</string>
     <string name="settings_description_language">Zvolte jazyk aplikace nezávisle na jazyku zařízení</string>
@@ -199,44 +199,44 @@
     <string name="game_menu_fast_forward_speed">Rychlost zrychlení</string>
     <string name="settings_category_library">Knihovna</string>
     <string name="settings_category_saves">Uložené hry</string>
-    <string name="main_folder_not_set">Nenastaveno: zvolte, kde bude složka Lemuroid-S</string>
-    <string name="main_folder_setting_title">Složka Lemuroid-S</string>
-    <string name="main_folder_card_title">Vytvořit složku Lemuroid-S</string>
-    <string name="main_folder_card_message">Hlavní složka Lemuroid-S obsahuje vaše ROMy (volitelně), uložené hry a obaly.</string>
+    <string name="main_folder_not_set">Nenastaveno: zvolte, kde bude složka NeoBandit</string>
+    <string name="main_folder_setting_title">Složka NeoBandit</string>
+    <string name="main_folder_card_title">Vytvořit složku NeoBandit</string>
+    <string name="main_folder_card_message">Hlavní složka NeoBandit obsahuje vaše ROMy (volitelně), uložené hry a obaly.</string>
     <string name="main_folder_card_action">Vytvořit složku</string>
-    <string name="main_folder_dialog_message">Kvůli omezením souborového systému Androidu je nutné hlavní složku Lemuroid-S vytvořit ručně.\n\nVytvořte složku s názvem Lemuroid-S nebo zvolte, kde ji vytvořit, a pak klepněte na Použít tuto složku.</string>
+    <string name="main_folder_dialog_message">Kvůli omezením souborového systému Androidu je nutné hlavní složku NeoBandit vytvořit ručně.\n\nVytvořte složku s názvem NeoBandit nebo zvolte, kde ji vytvořit, a pak klepněte na Použít tuto složku.</string>
     <string name="main_folder_dialog_ok">OK</string>
     <string name="main_folder_failed">Tuto složku nelze použít. Vytvořte nebo zvolte jinou.</string>
-    <string name="main_folder_required">Nejprve zvolte složku Lemuroid-S</string>
-    <string name="main_folder_lost_title">Složka Lemuroid-S není dostupná</string>
-    <string name="main_folder_lost_message">Vaše uložené hry, ROMy a obaly jsou ve složce Lemuroid-S, ale Android už Lemuroid-S nedovolí ji otevřít. Mohla být přesunuta, přejmenována nebo smazána, nebo byl odebrán přístup.\n\nZvolte složku Lemuroid-S znovu a pokračujte ve hraní. Mezitím se nic neztratí.</string>
+    <string name="main_folder_required">Nejprve zvolte složku NeoBandit</string>
+    <string name="main_folder_lost_title">Složka NeoBandit není dostupná</string>
+    <string name="main_folder_lost_message">Vaše uložené hry, ROMy a obaly jsou ve složce NeoBandit, ale Android už NeoBandit nedovolí ji otevřít. Mohla být přesunuta, přejmenována nebo smazána, nebo byl odebrán přístup.\n\nZvolte složku NeoBandit znovu a pokračujte ve hraní. Mezitím se nic neztratí.</string>
     <string name="main_folder_lost_action">Zvolit složku</string>
     <string name="select_roms_folder">Vybrat složku s ROMy</string>
-    <string name="folder_option_main">Složka Lemuroid-S</string>
+    <string name="folder_option_main">Složka NeoBandit</string>
     <string name="folder_option_custom">Vybrat jinou složku…</string>
     <string name="roms_option_custom">Vlastní složka</string>
-    <string name="roms_option_main">Složka Lemuroid-S</string>
+    <string name="roms_option_main">Složka NeoBandit</string>
     <string name="import_saves_confirm_title">Importovat uložené hry z jiných emulátorů</string>
-    <string name="import_saves_confirm_warning">Stávající uložené hry Lemuroid-S mohou být přepsány.</string>
+    <string name="import_saves_confirm_warning">Stávající uložené hry NeoBandit mohou být přepsány.</string>
     <string name="import_saves_confirm_message">Zvolte, odkud importovat:</string>
     <string name="import_source_retroarch_description">Ve složce RetroArch klepněte na „Použít tuto složku“.</string>
     <string name="import_source_folder">Složka</string>
     <string name="import_source_zip">Soubor ZIP</string>
     <string name="import_saves_started">Importují se uložené hry…</string>
     <string name="import_covers_title">Importovat obaly z RetroArch</string>
-    <string name="import_covers_description">Zkopíruje obaly ze složky thumbnails aplikace RetroArch do složky Lemuroid-S</string>
+    <string name="import_covers_description">Zkopíruje obaly ze složky thumbnails aplikace RetroArch do složky NeoBandit</string>
     <string name="import_covers_running">Importují se obaly…</string>
     <string name="import_covers_result">Z RetroArch bylo importováno obalů: %1$d.</string>
-    <string name="import_covers_failed">Složka thumbnails aplikace RetroArch nebyla nalezena, nebo složka Lemuroid-S není nastavená.</string>
-    <string name="first_launch_setup_title">Vítejte v Lemuroid-S</string>
+    <string name="import_covers_failed">Složka thumbnails aplikace RetroArch nebyla nalezena, nebo složka NeoBandit není nastavená.</string>
+    <string name="first_launch_setup_title">Vítejte v NeoBandit</string>
     <string name="first_launch_setup_message">Před začátkem nastavte pár věcí. Znovu to můžete otevřít v Nastavení > Pokročilé nastavení.</string>
     <string name="first_launch_setup_step_done">Hotovo</string>
     <string name="first_launch_setup_not_now">Teď ne</string>
     <string name="shader_filter_names_hd">Režim HD (Zvětšení)</string>
     <string name="hd_mode_title">Režim HD</string>
-    <string name="settings_description_tv_first_launch_setup">Znovu otevře nastavení: složka Lemuroid-S, složka s ROMy a import uložených her</string>
-    <string name="tv_setup_title">Lemuroid-S na této televizi</string>
-    <string name="tv_setup_app_folder_message">Tato televize nemá výběr složek, proto Lemuroid-S používá vlastní složku. Zkopírujte hry do složky každé konzole:</string>
+    <string name="settings_description_tv_first_launch_setup">Znovu otevře nastavení: složka NeoBandit, složka s ROMy a import uložených her</string>
+    <string name="tv_setup_title">NeoBandit na této televizi</string>
+    <string name="tv_setup_app_folder_message">Tato televize nemá výběr složek, proto NeoBandit používá vlastní složku. Zkopírujte hry do složky každé konzole:</string>
     <string name="tv_setup_console_folder">konzole</string>
     <string name="tv_setup_app_folder_how">Například „snes“ pro Super Nintendo nebo „psx“ pro PlayStation. Zkopírujte je z počítače přes USB nebo pomocí adb push. Soubory BIOS vložte do kterékoli z těchto složek. Uložené hry a stavy se také ukládají do složky aplikace a při odinstalaci aplikace se smažou.</string>
     <string name="tv_setup_browse_message">Tato televize může také použít složku, kterou zvolíte jinde v úložišti.</string>
@@ -253,7 +253,7 @@
     <string name="settings_title_import_saves">Importovat uložené hry</string>
     <string name="settings_description_import_saves">Z RetroArch nebo jiných emulátorů</string>
     <string name="import_saves_result">Importováno uložených her: %1$d a stavů: %2$d. Přeskočeno: %3$d (už aktuální nebo nečitelné).</string>
-    <string name="import_saves_failed">Nebyly tam nalezeny žádné uložené hry, nebo složka Lemuroid-S není nastavená.</string>
+    <string name="import_saves_failed">Nebyly tam nalezeny žádné uložené hry, nebo složka NeoBandit není nastavená.</string>
     <string name="settings_title_show_framerate">Zobrazit FPS</string>
     <string name="settings_title_periodic_autosave">Automatické ukládání během hraní</string>
     <string name="periodic_autosave_names_off">Vypnuto</string>
@@ -279,7 +279,7 @@
     <string name="game_context_menu_add_custom_artwork">Přidat vlastní obal</string>
     <string name="game_context_menu_remove_custom_artwork">Odebrat vlastní obal</string>
     <string name="game_context_menu_custom_name_dialog_title">Nastavit vlastní název</string>
-    <string name="home_roms_main_action">Složka Lemuroid-S</string>
+    <string name="home_roms_main_action">Složka NeoBandit</string>
     <string name="game_menu_state_autosave">Automatické uložení</string>
     <string name="game_menu_orientation">Orientace obrazovky</string>
     <string name="game_orientation_auto">Systém (podle zařízení)</string>
@@ -291,7 +291,7 @@
     <string name="settings_description_menus_portrait">Nabídky aplikace vždy na výšku, i když jsou hry nastavené na šířku</string>
     <string name="game_menu_state_autosave_automatic">Uloženo automaticky</string>
     <string name="saves_import_notification_title">Importují se uložené hry</string>
-    <string name="saves_import_notification_message">Kopírování uložených her a stavů do Lemuroid-S</string>
+    <string name="saves_import_notification_message">Kopírování uložených her a stavů do NeoBandit</string>
     <string name="library_result_title">Prohledání knihovny dokončeno</string>
     <string name="library_result_message">Her v knihovně: %1$d (nových: %2$d).</string>
     <string name="library_failed_title">Prohledání knihovny se nezdařilo</string>
@@ -300,7 +300,7 @@
     <string name="covers_import_result_title">Obaly importovány</string>
     <string name="covers_import_failed_title">Import obalů se nezdařil</string>
     <string name="covers_import_notification_title">Importují se obaly her</string>
-    <string name="covers_import_notification_message">Kopírování obalů do složky Lemuroid-S</string>
+    <string name="covers_import_notification_message">Kopírování obalů do složky NeoBandit</string>
     <string name="game_interactor_notification_permission_required">Pro pokračování zapněte oznámení na Domovské obrazovce</string>
     <string name="game_process_another_game_running">Před spuštěním jiné hry zavřete aktuální hru</string>
     <string name="viewport_alignment_names_top">Nahoře</string>
@@ -309,13 +309,13 @@
     <string name="game_busy">Čekejte prosím…</string>
     <string name="game_saving_previous">Ukládání poslední hry…</string>
     <string name="setup_microphone_message">Pro Nintendo DS a všechny hry, které ho používají.</string>
-    <string name="autosave_import_warning">Hry budou pokračovat od posledního automatického uložení, které obsahuje i uložení ze hry. Pokud do Lemuroid-S sami kopírujete uložené pozice z jiných emulátorů, možná to budete muset vypnout, aby hry použily tyto pozice. Import uložených pozic to vyřeší sám.</string>
+    <string name="autosave_import_warning">Hry budou pokračovat od posledního automatického uložení, které obsahuje i uložení ze hry. Pokud do NeoBandit sami kopírujete uložené pozice z jiných emulátorů, možná to budete muset vypnout, aby hry použily tyto pozice. Import uložených pozic to vyřeší sám.</string>
     <string name="view_layout_large_tiles">Velké dlaždice</string>
     <string name="view_layout_small_tiles">Malé dlaždice</string>
     <string name="view_layout_list">Seznam</string>
     <string name="downloads_title">Stáhnout zdroje</string>
     <string name="downloads_description">Stáhnout teď jádra emulátorů, obaly a cheaty pro tvé hry</string>
-    <string name="downloads_message">Lemuroid-S stahuje jádra emulátorů, obaly a cheaty, když jsou potřeba. Můžeš je stáhnout teď, přes Wi-Fi, aby se nespotřebovala mobilní data.</string>
+    <string name="downloads_message">NeoBandit stahuje jádra emulátorů, obaly a cheaty, když jsou potřeba. Můžeš je stáhnout teď, přes Wi-Fi, aby se nespotřebovala mobilní data.</string>
     <string name="downloads_covers">Obaly všech her</string>
     <string name="downloads_all_cores">Všechna jádra</string>
     <string name="downloads_core_installed">Staženo</string>
@@ -338,7 +338,7 @@
     <string name="core_downloading">Stahuje se jádro %1$s…</string>
     <string name="core_download_failed">Jádro se nepodařilo stáhnout. Zkontrolujte připojení a zkuste to znovu.</string>
     <string name="shader_filter_names_scale2x">Jemnější pixely (Scale2x)</string>
-    <string name="setup_data_saver_message">Lemuroid-S stahuje obaly her a jádra emulátorů, když jsou potřeba. Se zapnutým spořičem dat je stahuje jen přes Wi-Fi, aby se nespotřebovala mobilní data. Později to můžete změnit v Nastavení.</string>
+    <string name="setup_data_saver_message">NeoBandit stahuje obaly her a jádra emulátorů, když jsou potřeba. Se zapnutým spořičem dat je stahuje jen přes Wi-Fi, aby se nespotřebovala mobilní data. Později to můžete změnit v Nastavení.</string>
     <string name="data_saver_turn_on">Zapnout</string>
     <string name="data_saver_turn_off">Vypnout</string>
     <string name="settings_title_video_filter_per_system">Filtr videa podle systému</string>
@@ -365,7 +365,7 @@
     <string name="about_report_problem">Nahlásit problém</string>
     <string name="about_report_problem_description">Založit issue na GitHubu</string>
     <string name="about_credits">Poděkování</string>
-    <string name="about_credits_lemuroid">Lemuroid-S je postaven na aplikaci Lemuroid od Swordfish90 a jejích přispěvatelů</string>
+    <string name="about_credits_lemuroid">NeoBandit je postaven na aplikaci Lemuroid od Swordfish90 a jejích přispěvatelů</string>
     <string name="about_credits_libretro">Jádra emulátorů, databáze her a obaly od libretro a jejich autorů</string>
     <string name="about_cores">Jádra emulátorů</string>
     <string name="about_license_noncommercial">Zdarma pro nekomerční použití</string>
@@ -479,7 +479,7 @@
     <string name="tv_all_settings">Všechna nastavení</string>
     <string name="tv_choose_roms_folder">Vybrat složku s ROM</string>
     <string name="tv_exit">Ukončit</string>
-    <string name="tv_exit_title">Ukončit Lemuroid-S?</string>
+    <string name="tv_exit_title">Ukončit NeoBandit?</string>
     <string name="tv_home_nothing_yet">Zde se zobrazí hry, které hrajete, a vaše oblíbené.</string>
     <string name="tv_library_empty">Zatím žádné hry. Vyberte složku s ROM nebo hledejte znovu.</string>
     <string name="tv_no_file_picker">Tato TV nemá výběr souborů pro obrázky</string>
@@ -491,8 +491,8 @@
         <item quantity="many">%1$d hry</item>
         <item quantity="other">%1$d her</item>
     </plurals>
-    <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
-    <string name="documents_root_title">Uložené hry Lemuroid-S</string>
+    <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
+    <string name="documents_root_title">Uložené hry NeoBandit</string>
     <string name="documents_core_saves">Uložené hry jader</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Podrobně</string>

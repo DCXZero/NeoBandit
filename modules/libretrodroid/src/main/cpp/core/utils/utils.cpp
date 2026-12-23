@@ -123,7 +123,7 @@ bool Utils::hasExtension(const char* extensions, const std::string& extension) {
 }
 
 size_t Utils::getFileSize(FILE* file) {
-    // Lemuroid-S: a file whose size can't be read (seek or tell failing) is an error, not a huge size.
+    // NeoBandit: a file whose size can't be read (seek or tell failing) is an error, not a huge size.
     if (fseek(file, 0, SEEK_END) != 0) throw std::runtime_error("Cannot seek game file");
     long size = ftell(file);
     if (size < 0 || fseek(file, 0, SEEK_SET) != 0) throw std::runtime_error("Cannot read game file size");

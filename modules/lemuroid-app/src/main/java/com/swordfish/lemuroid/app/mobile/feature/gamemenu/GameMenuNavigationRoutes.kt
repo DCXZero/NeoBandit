@@ -48,21 +48,21 @@ enum class GameMenuRoute(
         parent = HOME,
     ),
 
-    /** Lemuroid-S: the video filter, for this console or all of them. */
+    /** NeoBandit: the video filter, for this console or all of them. */
     VIDEO_FILTER(
         route = "video_filter",
         titleId = R.string.display_filter,
         parent = HOME,
     ),
 
-    /** Lemuroid-S: the game's cheats. */
+    /** NeoBandit: the game's cheats. */
     CHEATS(
         route = "cheats",
         titleId = R.string.game_menu_cheats,
         parent = HOME,
     ),
 
-    /** Lemuroid-S: the choices of a list setting; its title comes from the setting. */
+    /** NeoBandit: the choices of a list setting; its title comes from the setting. */
     CHOICE(
         route = "choice",
         titleId = R.string.game_menu_title,

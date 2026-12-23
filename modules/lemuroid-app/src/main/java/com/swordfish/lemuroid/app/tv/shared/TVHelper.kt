@@ -25,8 +25,8 @@ object TVHelper {
                 !packageManager.hasSystemFeature("android.hardware.type.automotive"),
             ).all { it }
 
-        // Lemuroid-S: many TVs have no folder picker at all; check that one exists. TVs that have one
-        // (even on Android 7) get the phone setup: the Lemuroid-S and ROMs folders can each go on the
+        // NeoBandit: many TVs have no folder picker at all; check that one exists. TVs that have one
+        // (even on Android 7) get the phone setup: the NeoBandit and ROMs folders can each go on the
         // device's own storage or a USB drive.
         // Android TV's stand-in package answers the picker intent with a "not supported" screen.
         val picker = Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).resolveActivity(packageManager)
@@ -36,7 +36,7 @@ object TVHelper {
     }
 
     /**
-     * Lemuroid-S: also true on TVs that aren't certified Android TV / Google TV (plain Android on a TV):
+     * NeoBandit: also true on TVs that aren't certified Android TV / Google TV (plain Android on a TV):
      * they often lack the television feature, but run in TV mode, have the leanback feature or have
      * no touchscreen at all.
      */
@@ -56,7 +56,7 @@ object TVHelper {
     private var lowEndTV: Boolean? = null
 
     /**
-     * Lemuroid-S: TVs on Android 8.1 or older, or that the system marks as low on memory: the TV UI
+     * NeoBandit: TVs on Android 8.1 or older, or that the system marks as low on memory: the TV UI
      * loads smaller, lighter covers, fewer of them ahead, and skips the list's cover crossfade.
      */
     fun isLowEndTV(context: Context): Boolean =
@@ -65,7 +65,7 @@ object TVHelper {
             (isTV(context) && (Build.VERSION.SDK_INT < Build.VERSION_CODES.P || lowRam)).also { lowEndTV = it }
         }
 
-    /** Lemuroid-S: "Choose ROMs folder" on a TV: the best picker this TV has. */
+    /** NeoBandit: "Choose ROMs folder" on a TV: the best picker this TV has. */
     fun launchRomsFolderPicker(context: Context) {
         when {
             isSAFSupported(context) -> StorageFrameworkPickerLauncher.pickFolder(context)

@@ -16,7 +16,7 @@ interface CoreUpdater {
     )
 
     /**
-     * Lemuroid-S: whether a core is on the device ([bundled] with the app, or downloaded), and its
+     * NeoBandit: whether a core is on the device ([bundled] with the app, or downloaded), and its
      * download size when known.
      */
     data class CoreStatus(

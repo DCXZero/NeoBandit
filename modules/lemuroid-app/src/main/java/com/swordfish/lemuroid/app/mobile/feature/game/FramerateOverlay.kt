@@ -45,7 +45,7 @@ import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
 /**
- * Lemuroid-S: small overlay in a top corner ([right] or left) with the new pictures put on screen per
+ * NeoBandit: small overlay in a top corner ([right] or left) with the new pictures put on screen per
  * second (lower in 30 fps mode and fast-forward) and the game's speed in percent (frames the core runs
  * per second against its normal framerate). Detailed adds CPU, GPU, RAM, temperatures and thermal
  * throttling from [PerformanceStats], as a table: dim labels, bright values; values the device doesn't

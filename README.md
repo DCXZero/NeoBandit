@@ -1,4 +1,4 @@
-# Lemuroid-S
+# NeoBandit
 
 Multi-system retro game emulator for Android. Free and open-source.<br>
 Lemuroid's ease of use with features inspired by [RetroArch](https://github.com/libretro/RetroArch).
@@ -9,7 +9,7 @@ Unofficial fork of [Lemuroid](https://github.com/Swordfish90/Lemuroid), built on
 
 ## Download
 
-Lemuroid-S is currently in Google Play's closed testing stage.<br>
+NeoBandit is currently in Google Play's closed testing stage.<br>
 Help it get published on Google Play Store by joining the test and installing the app:<br>
 
 1. Join the Google test group:<br>
@@ -32,14 +32,14 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 
 <sub>Game shown: <i>Thwaite</i>, free homebrew by Damian Yerrick (pinobatch).</sub>
 
-## Lemuroid-S Features
+## NeoBandit Features
 
 - 10 new systems
 - All emulator cores and Android libraries updated
 - Nintendo DS now uses melonDS DS, and 3DS uses Azahar instead of Citra
 - Arcade: FinalBurn Neo as the main core, with MAME 2003-Plus for games it can't run
 - Updated game databases and names; arcade BIOS files no longer show up as games
-- Main Lemuroid-S folder stores games, saves and covers
+- Main NeoBandit folder stores games, saves and covers
 - Import saves from RetroArch and other emulators
 - Autosave when you exit a game and every 5–30 minutes
 - Save backups: earlier versions of your saves are kept, in case one gets damaged
@@ -119,11 +119,11 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 
 Nintendo DS, 3DS, PSP and Dreamcast need a fast device.
 
-Lemuroid-S doesn't include any games: use your own legally obtained game files.
+NeoBandit doesn't include any games: use your own legally obtained game files.
 
 ## Support development
 
-Lemuroid-S is free and always will be. If you'd like to support it, you can leave a voluntary tip on
+NeoBandit is free and always will be. If you'd like to support it, you can leave a voluntary tip on
 [Ko-fi](https://ko-fi.com/dcxzero). Thank you!
 
 ## Credits

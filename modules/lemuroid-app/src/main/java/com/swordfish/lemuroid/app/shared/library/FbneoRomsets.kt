@@ -4,7 +4,7 @@ import android.content.Context
 import timber.log.Timber
 
 /**
- * Lemuroid-S: what FBNeo's romsets are to each other, from assets/fbneo-romsets.tsv (built from
+ * NeoBandit: what FBNeo's romsets are to each other, from assets/fbneo-romsets.tsv (built from
  * libretro-database's FBNeo DAT by scripts/fbneo-romsets/build.py): a clone's parent, and the BIOS
  * set a game needs (neogeo, pgm...). Read once, on first use (about 6,000 lines, a few milliseconds).
  */

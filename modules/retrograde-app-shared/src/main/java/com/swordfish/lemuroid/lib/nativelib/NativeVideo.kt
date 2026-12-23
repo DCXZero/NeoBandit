@@ -1,6 +1,6 @@
 package com.swordfish.lemuroid.lib.nativelib
 
-/** Lemuroid-S: which shader draws a game, in shared C++ (native/shared/src/video). */
+/** NeoBandit: which shader draws a game, in shared C++ (native/shared/src/video). */
 object NativeVideo {
     init {
         SharedNative.load()

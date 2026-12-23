@@ -41,7 +41,7 @@
     <string name="settings_bios_category_detected">Havaittu</string>
     <string name="settings_bios_category_not_detected">Tuettu</string>
     <string name="settings_title_reset_settings">Tehdasasetusten palautus</string>
-    <string name="settings_description_reset_settings">Nollaa Lemuroid tehdasasetuksiinsa</string>
+    <string name="settings_description_reset_settings">Nollaa NeoBandit tehdasasetuksiinsa</string>
     <string name="settings_title_advanced_settings">Edistyneet asetukset</string>
     <string name="settings_description_advanced_settings">Näytä lisäasetukset</string>
     <string name="settings_title_low_latency_audio">Suosi alhaisen latenssin ääntä</string>
@@ -50,7 +50,7 @@
     <string name="settings_description_enable_rumble">Ota rumble käyttöön tuetuissa peleissä ja ohjaimissa</string>
     <string name="settings_title_rumble_strength">Tärinän voimakkuus</string>
     <string name="reset_settings_warning_message_title">Oletko varma?</string>
-    <string name="reset_settings_warning_message_description">Tämä palauttaa Lemuroid-S:n oletusasetukset. Tallennuksesi ja tilasi säilyvät. Suosikit, pelihistoria, omat nimet ja omat kansikuvat poistetaan.</string>
+    <string name="reset_settings_warning_message_description">Tämä palauttaa NeoBanditin oletusasetukset. Tallennuksesi ja tilasi säilyvät. Suosikit, pelihistoria, omat nimet ja omat kansikuvat poistetaan.</string>
     <string name="settings_title_save_sync">Pilvi tallentaa</string>
     <string name="settings_description_save_sync">Varmuuskopioi ja synkronoi tallenteet pilvessä</string>
     <string name="settings_save_sync_refresh">Manuaalinen Synkronointi</string>
@@ -68,12 +68,12 @@
     <string name="game_context_menu_restart">Käynnistä Uudelleen</string>
     <string name="game_context_menu_create_shortcut">Lisää aloitusnäytölle</string>
     <string name="home_notification_title">Ota ilmoitukset käyttöön</string>
-    <string name="home_notification_message">Lemuroid käyttää ilmoituksia ilmoittaakseen sinulle, milloin peli tai operaatio on käynnissä taustalla.</string>
+    <string name="home_notification_message">NeoBandit käyttää ilmoituksia ilmoittaakseen sinulle, milloin peli tai operaatio on käynnissä taustalla.</string>
     <string name="home_notification_action">Aktivoi</string>
     <string name="home_microphone_title">Ota mikrofoni käyttöön</string>
     <string name="home_microphone_action">Aktivoi</string>
     <string name="home_empty_title">Valitse ROMien hakemisto</string>
-    <string name="home_empty_message">Lemuroid tarvitsee skannata ROM -tiedostoja sisältävän hakemiston.\nTämä saattaa kestää jopa muutaman minuutin.</string>
+    <string name="home_empty_message">NeoBandit tarvitsee skannata ROM -tiedostoja sisältävän hakemiston.\nTämä saattaa kestää jopa muutaman minuutin.</string>
     <string name="game_menu_save">Tallenna</string>
     <string name="game_menu_load">Lataa</string>
     <string name="game_menu_restart">Käynnistä Uudelleen</string>
@@ -105,13 +105,13 @@
     <string name="game_running_notification_title_alternative">Peli on käynnissä</string>
     <string name="game_running_notification_message">Varmista, että tallennat edistymisesi</string>
     <string name="game_loader_error_gl_incompatible">Tämä ydin vaatii OpenGL ES -version, jota laitteesi ei tue.</string>
-    <string name="game_loader_error_load_game">Jotain pahaa tapahtui ladattaessa peliäsi. Varmista, että ROM on Lemuroidin tukema ja käynnistä pelisi uudelleen.</string>
+    <string name="game_loader_error_load_game">Jotain pahaa tapahtui ladattaessa peliäsi. Varmista, että ROM on NeoBanditin tukema ja käynnistä pelisi uudelleen.</string>
     <string name="game_loader_error_save">Jotain pahaa tapahtui tallennustiedostollasi. Jos ongelma jatkuu, yritä poistaa automaattinen tallennus käytöstä.</string>
     <string name="game_loader_error_unsupported_architecture">Laite ei tue tätä ydintä.</string>
     <string name="game_loader_error_generic">Jotain pahaa tapahtui. Kokeile seuraavia:\n
         \n\u2022 Poista automaattinen tallennus ja käynnistä peli
         \n\u2022 Mene Android-asetuksiin ja tyhjennä sovelluksen välimuisti
-        \n\u2022 Mene Lemuroidin asetuksiin ja suorita tehdaspalautus
+        \n\u2022 Mene NeoBanditin asetuksiin ja suorita tehdaspalautus
         \n\nJos mikään yllämainituista ei toimi, saattaa olla mahdollista, että tämä laite ei tue tätä peliä/ydintä.
     </string>
     <string name="game_loader_error_missing_bios">Näyttää siltä, että sinulta puuttuu tarvittava BIOS, laita ne ROM-hakemistoosi ja rescan. Vaaditut tiedostot: %1$s</string>
@@ -138,10 +138,10 @@
     <string name="lemuroid_crash_disclamer">Näyttää siltä, että Libretro ydin on kokenut odottamattoman ongelman. Jos se on pysyvä, kokeile seuraavasti:\n
         \n\u2022 Poista automaattinen tallennus ja käynnistä peli
         \n\u2022 Mene Android-asetuksiin ja tyhjennä sovelluksen välimuisti
-        \n\u2022 Mene Lemuroidin asetuksiin ja suorita tehdas nollaus
+        \n\u2022 Mene NeoBanditin asetuksiin ja suorita tehdas nollaus
         \n\n Jos mikään yllä olevista teoksista ei toimi, saattaa olla mahdollista, että tämä laite ei tue tätä peliä/ydintä.
     </string>
-    <string name="error_message_incompatible_state">Tallennustila ei ole yhteensopiva nykyisen ydinversion kanssa. Lataa uusin pelin sisäinen tallennus tai käytä aiempaa Lemuroid-versiota.</string>
+    <string name="error_message_incompatible_state">Tallennustila ei ole yhteensopiva nykyisen ydinversion kanssa. Lataa uusin pelin sisäinen tallennus tai käytä aiempaa NeoBandit-versiota.</string>
     <string name="shader_filter_names_auto">Automaattinen</string>
     <string name="shader_filter_names_sharp">Terävä (Nearest)</string>
     <string name="shader_filter_names_smooth">Pehmeä (Bilinear)</string>
@@ -157,7 +157,7 @@
     <string name="tilt_configuration_buttons_l_r">L - R</string>
     <string name="tilt_configuration_buttons_l1_r1">L1 – R1</string>
     <string name="tilt_configuration_buttons_l2_r2">L2 – R2</string>
-    <!-- Lemuroid-S -->
+    <!-- NeoBandit -->
     <string name="home_frequently_played">Usein pelatut</string>
     <string name="settings_category_fast_forward">Pikakelaus</string>
     <string name="settings_title_fast_forward_speed">Pikakelauksen nopeus</string>
@@ -174,13 +174,13 @@
     <string name="update_frequency_weekly">Viikoittain</string>
     <string name="update_frequency_monthly">Kuukausittain</string>
     <string name="settings_title_check_updates">Tarkista päivitykset nyt</string>
-    <string name="settings_description_check_updates">Etsi uudempaa Lemuroid-S-versiota</string>
+    <string name="settings_description_check_updates">Etsi uudempaa NeoBandit-versiota</string>
     <string name="update_checking">Tarkistetaan päivityksiä…</string>
-    <string name="update_up_to_date">Lemuroid-S on ajan tasalla</string>
-    <string name="update_available_title">Lemuroid-S %1$s on saatavilla</string>
+    <string name="update_up_to_date">NeoBandit on ajan tasalla</string>
+    <string name="update_available_title">NeoBandit %1$s on saatavilla</string>
     <string name="update_action">Päivitä</string>
     <string name="update_later">Myöhemmin</string>
-    <string name="update_downloading">Ladataan Lemuroid-S %1$s…</string>
+    <string name="update_downloading">Ladataan NeoBandit %1$s…</string>
     <string name="update_download_failed">Päivitystä ei voitu ladata. Avataan GitHub.</string>
     <string name="settings_title_language">Kieli</string>
     <string name="settings_description_language">Valitse sovelluksen kieli laitteen kielestä riippumatta</string>
@@ -194,44 +194,44 @@
     <string name="game_menu_fast_forward_speed">Pikakelauksen nopeus</string>
     <string name="settings_category_library">Kirjasto</string>
     <string name="settings_category_saves">Tallennukset</string>
-    <string name="main_folder_not_set">Ei asetettu: valitse Lemuroid-S-kansion sijainti</string>
-    <string name="main_folder_setting_title">Lemuroid-S-kansio</string>
-    <string name="main_folder_card_title">Luo Lemuroid-S-kansio</string>
-    <string name="main_folder_card_message">Lemuroid-S-pääkansiossa säilytetään ROM-tiedostosi (valinnainen), tallennukset ja kansikuvat.</string>
+    <string name="main_folder_not_set">Ei asetettu: valitse NeoBandit-kansion sijainti</string>
+    <string name="main_folder_setting_title">NeoBandit-kansio</string>
+    <string name="main_folder_card_title">Luo NeoBandit-kansio</string>
+    <string name="main_folder_card_message">NeoBandit-pääkansiossa säilytetään ROM-tiedostosi (valinnainen), tallennukset ja kansikuvat.</string>
     <string name="main_folder_card_action">Luo kansio</string>
-    <string name="main_folder_dialog_message">Androidin tiedostojärjestelmän rajoitusten vuoksi Lemuroid-S-pääkansio on luotava käsin.\n\nLuo kansio nimeltä Lemuroid-S tai valitse, minne se luodaan, ja napauta sitten Käytä tätä kansiota.</string>
+    <string name="main_folder_dialog_message">Androidin tiedostojärjestelmän rajoitusten vuoksi NeoBandit-pääkansio on luotava käsin.\n\nLuo kansio nimeltä NeoBandit tai valitse, minne se luodaan, ja napauta sitten Käytä tätä kansiota.</string>
     <string name="main_folder_dialog_ok">OK</string>
     <string name="main_folder_failed">Tätä kansiota ei voi käyttää. Luo tai valitse toinen.</string>
-    <string name="main_folder_required">Valitse ensin Lemuroid-S-kansio</string>
-    <string name="main_folder_lost_title">Lemuroid-S-kansioon ei saada yhteyttä</string>
-    <string name="main_folder_lost_message">Tallennuksesi, ROM-tiedostosi ja kansikuvasi ovat Lemuroid-S-kansiossa, mutta Android ei enää anna Lemuroid-S:n avata sitä. Kansio on ehkä siirretty, nimetty uudelleen tai poistettu, tai käyttöoikeus on peruttu.\n\nValitse Lemuroid-S-kansio uudelleen jatkaaksesi pelaamista. Mitään ei menetetä sillä välin.</string>
+    <string name="main_folder_required">Valitse ensin NeoBandit-kansio</string>
+    <string name="main_folder_lost_title">NeoBandit-kansioon ei saada yhteyttä</string>
+    <string name="main_folder_lost_message">Tallennuksesi, ROM-tiedostosi ja kansikuvasi ovat NeoBandit-kansiossa, mutta Android ei enää anna NeoBanditin avata sitä. Kansio on ehkä siirretty, nimetty uudelleen tai poistettu, tai käyttöoikeus on peruttu.\n\nValitse NeoBandit-kansio uudelleen jatkaaksesi pelaamista. Mitään ei menetetä sillä välin.</string>
     <string name="main_folder_lost_action">Valitse kansio</string>
     <string name="select_roms_folder">Valitse ROM-kansio</string>
-    <string name="folder_option_main">Lemuroid-S-kansio</string>
+    <string name="folder_option_main">NeoBandit-kansio</string>
     <string name="folder_option_custom">Valitse toinen kansio…</string>
     <string name="roms_option_custom">Oma kansio</string>
-    <string name="roms_option_main">Lemuroid-S-kansio</string>
+    <string name="roms_option_main">NeoBandit-kansio</string>
     <string name="import_saves_confirm_title">Tuo tallennuksia muista emulaattoreista</string>
-    <string name="import_saves_confirm_warning">Lemuroid-S:n nykyiset tallennukset voidaan korvata.</string>
+    <string name="import_saves_confirm_warning">NeoBanditin nykyiset tallennukset voidaan korvata.</string>
     <string name="import_saves_confirm_message">Valitse, mistä tuodaan:</string>
     <string name="import_source_retroarch_description">Napauta RetroArchin kansiossa ”Käytä tätä kansiota”.</string>
     <string name="import_source_folder">Kansio</string>
     <string name="import_source_zip">ZIP-tiedosto</string>
     <string name="import_saves_started">Tuodaan tallennuksia…</string>
     <string name="import_covers_title">Tuo RetroArchin kansikuvat</string>
-    <string name="import_covers_description">Kopioi kansikuvat RetroArchin thumbnails-kansiosta Lemuroid-S-kansioon</string>
+    <string name="import_covers_description">Kopioi kansikuvat RetroArchin thumbnails-kansiosta NeoBandit-kansioon</string>
     <string name="import_covers_running">Tuodaan kansikuvia…</string>
     <string name="import_covers_result">RetroArchista tuotiin %1$d kansikuvaa.</string>
-    <string name="import_covers_failed">RetroArchin thumbnails-kansiota ei löytynyt, tai Lemuroid-S-kansiota ei ole asetettu.</string>
-    <string name="first_launch_setup_title">Tervetuloa Lemuroid-S:ään</string>
+    <string name="import_covers_failed">RetroArchin thumbnails-kansiota ei löytynyt, tai NeoBandit-kansiota ei ole asetettu.</string>
+    <string name="first_launch_setup_title">Tervetuloa NeoBanditiin</string>
     <string name="first_launch_setup_message">Määritä muutama asia ennen aloittamista. Voit avata tämän uudelleen kohdasta Asetukset > Edistyneet asetukset.</string>
     <string name="first_launch_setup_step_done">Valmis</string>
     <string name="first_launch_setup_not_now">Ei nyt</string>
     <string name="shader_filter_names_hd">HD-tila (Skaalaus)</string>
     <string name="hd_mode_title">HD-tila</string>
-    <string name="settings_description_tv_first_launch_setup">Avaa käyttöönoton uudelleen: Lemuroid-S-kansio, ROM-kansio ja tallennusten tuonti</string>
-    <string name="tv_setup_title">Lemuroid-S tässä televisiossa</string>
-    <string name="tv_setup_app_folder_message">Tässä televisiossa ei ole kansionvalitsinta, joten Lemuroid-S käyttää omaa kansiotaan. Kopioi pelisi kunkin konsolin kansioon:</string>
+    <string name="settings_description_tv_first_launch_setup">Avaa käyttöönoton uudelleen: NeoBandit-kansio, ROM-kansio ja tallennusten tuonti</string>
+    <string name="tv_setup_title">NeoBandit tässä televisiossa</string>
+    <string name="tv_setup_app_folder_message">Tässä televisiossa ei ole kansionvalitsinta, joten NeoBandit käyttää omaa kansiotaan. Kopioi pelisi kunkin konsolin kansioon:</string>
     <string name="tv_setup_console_folder">konsoli</string>
     <string name="tv_setup_app_folder_how">Esimerkiksi ”snes” Super Nintendolle tai ”psx” PlayStationille. Kopioi ne tietokoneelta USB:n kautta tai adb push -komennolla. Laita BIOS-tiedostot mihin tahansa näistä kansioista. Tallennukset ja tilat säilytetään myös sovelluksen kansiossa, ja ne poistetaan, jos poistat sovelluksen.</string>
     <string name="tv_setup_browse_message">Tämä televisio voi myös käyttää kansiota, jonka valitset muualta sen tallennustilasta.</string>
@@ -248,7 +248,7 @@
     <string name="settings_title_import_saves">Tuo tallennuksia</string>
     <string name="settings_description_import_saves">RetroArchista tai muista emulaattoreista</string>
     <string name="import_saves_result">Tuotiin %1$d tallennusta ja %2$d tilaa. %3$d ohitettiin (jo ajan tasalla tai lukukelvoton).</string>
-    <string name="import_saves_failed">Sieltä ei löytynyt tallennuksia, tai Lemuroid-S-kansiota ei ole asetettu.</string>
+    <string name="import_saves_failed">Sieltä ei löytynyt tallennuksia, tai NeoBandit-kansiota ei ole asetettu.</string>
     <string name="settings_title_show_framerate">Näytä FPS</string>
     <string name="settings_title_periodic_autosave">Automaattinen tallennus pelatessa</string>
     <string name="periodic_autosave_names_off">Pois</string>
@@ -274,7 +274,7 @@
     <string name="game_context_menu_add_custom_artwork">Lisää oma kansikuva</string>
     <string name="game_context_menu_remove_custom_artwork">Poista oma kansikuva</string>
     <string name="game_context_menu_custom_name_dialog_title">Aseta oma nimi</string>
-    <string name="home_roms_main_action">Lemuroid-S-kansio</string>
+    <string name="home_roms_main_action">NeoBandit-kansio</string>
     <string name="game_menu_state_autosave">Automaattitallennus</string>
     <string name="game_menu_orientation">Näytön suunta</string>
     <string name="game_orientation_auto">Järjestelmä (laitteen mukaan)</string>
@@ -286,7 +286,7 @@
     <string name="settings_description_menus_portrait">Sovelluksen valikot aina pystytilassa, vaikka pelit olisi asetettu vaakatilaan</string>
     <string name="game_menu_state_autosave_automatic">Tallennettu automaattisesti</string>
     <string name="saves_import_notification_title">Tuodaan tallennuksia</string>
-    <string name="saves_import_notification_message">Kopioidaan tallennuksia ja tiloja Lemuroid-S:ään</string>
+    <string name="saves_import_notification_message">Kopioidaan tallennuksia ja tiloja NeoBanditiin</string>
     <string name="library_result_title">Kirjaston haku valmis</string>
     <string name="library_result_message">Kirjastossasi on %1$d peliä (%2$d uutta).</string>
     <string name="library_failed_title">Kirjaston haku epäonnistui</string>
@@ -295,24 +295,24 @@
     <string name="covers_import_result_title">Kansikuvat tuotu</string>
     <string name="covers_import_failed_title">Kansikuvien tuonti epäonnistui</string>
     <string name="covers_import_notification_title">Tuodaan pelien kansikuvia</string>
-    <string name="covers_import_notification_message">Kopioidaan kansikuvia Lemuroid-S-kansioon</string>
+    <string name="covers_import_notification_message">Kopioidaan kansikuvia NeoBandit-kansioon</string>
     <string name="game_interactor_notification_permission_required">Ota ilmoitukset käyttöön Etusivulta jatkaaksesi</string>
     <string name="game_process_another_game_running">Sulje nykyinen peli ennen toisen aloittamista</string>
     <string name="viewport_alignment_names_top">Ylhäällä</string>
     <string name="viewport_alignment_names_center">Keskellä</string>
     <string name="viewport_alignment_names_bottom">Alhaalla</string>
-    <!-- Lemuroid-S -->
+    <!-- NeoBandit -->
     <string name="game_loading_preparing_game">Peliä valmistellaan…</string>
     <string name="game_busy">Odota…</string>
     <string name="game_saving_previous">Viimeisintä peliä tallennetaan…</string>
     <string name="setup_microphone_message">Nintendo DS:lle ja kaikille peleille, jotka käyttävät sitä.</string>
-    <string name="autosave_import_warning">Pelit jatkuvat viimeisimmästä automaattitallennuksesta, joka sisältää myös pelin oman tallennuksen. Jos kopioit itse tallennuksia muista emulaattoreista Lemuroid-S:ään, tämä voi olla tarpeen kytkeä pois, jotta pelit käyttävät niitä. Tallennusten tuonti hoitaa tämän itse.</string>
+    <string name="autosave_import_warning">Pelit jatkuvat viimeisimmästä automaattitallennuksesta, joka sisältää myös pelin oman tallennuksen. Jos kopioit itse tallennuksia muista emulaattoreista NeoBanditiin, tämä voi olla tarpeen kytkeä pois, jotta pelit käyttävät niitä. Tallennusten tuonti hoitaa tämän itse.</string>
     <string name="view_layout_large_tiles">Suuret ruudut</string>
     <string name="view_layout_small_tiles">Pienet ruudut</string>
     <string name="view_layout_list">Luettelo</string>
     <string name="downloads_title">Lataa resursseja</string>
     <string name="downloads_description">Lataa nyt emulaattoriytimet, kansikuvat ja huijauskoodit peleillesi</string>
-    <string name="downloads_message">Lemuroid-S lataa emulaattoriytimet, kansikuvat ja huijauskoodit tarvittaessa. Voit ladata ne nyt, Wi-Fin kautta, jotta mobiilidataa ei kulu.</string>
+    <string name="downloads_message">NeoBandit lataa emulaattoriytimet, kansikuvat ja huijauskoodit tarvittaessa. Voit ladata ne nyt, Wi-Fin kautta, jotta mobiilidataa ei kulu.</string>
     <string name="downloads_covers">Kaikkien pelien kansikuvat</string>
     <string name="downloads_all_cores">Kaikki ytimet</string>
     <string name="downloads_core_installed">Ladattu</string>
@@ -335,7 +335,7 @@
     <string name="core_downloading">Ladataan ydintä %1$s…</string>
     <string name="core_download_failed">Ydintä ei voitu ladata. Tarkista yhteys ja yritä uudelleen.</string>
     <string name="shader_filter_names_scale2x">Hienommat pikselit (Scale2x)</string>
-    <string name="setup_data_saver_message">Lemuroid-S lataa pelien kansikuvat ja emulaattorien ytimet, kun niitä tarvitaan. Kun datansäästö on päällä, ne ladataan vain Wi-Fin kautta, jotta mobiilidataa ei kulu. Voit muuttaa tätä myöhemmin asetuksissa.</string>
+    <string name="setup_data_saver_message">NeoBandit lataa pelien kansikuvat ja emulaattorien ytimet, kun niitä tarvitaan. Kun datansäästö on päällä, ne ladataan vain Wi-Fin kautta, jotta mobiilidataa ei kulu. Voit muuttaa tätä myöhemmin asetuksissa.</string>
     <string name="data_saver_turn_on">Ota käyttöön</string>
     <string name="data_saver_turn_off">Poista käytöstä</string>
     <string name="settings_title_video_filter_per_system">Videosuodatin järjestelmittäin</string>
@@ -362,7 +362,7 @@
     <string name="about_report_problem">Ilmoita ongelmasta</string>
     <string name="about_report_problem_description">Avaa issue GitHubissa</string>
     <string name="about_credits">Kiitokset</string>
-    <string name="about_credits_lemuroid">Lemuroid-S perustuu Swordfish90:n ja sen avustajien Lemuroidiin</string>
+    <string name="about_credits_lemuroid">NeoBandit perustuu Swordfish90:n ja sen avustajien Lemuroidiin</string>
     <string name="about_credits_libretro">Emulaattoriytimet, pelitietokannat ja kannet: libretro ja niiden tekijät</string>
     <string name="about_cores">Emulaattoriytimet</string>
     <string name="about_license_noncommercial">Ilmainen ei-kaupalliseen käyttöön</string>
@@ -476,7 +476,7 @@
     <string name="tv_all_settings">Kaikki asetukset</string>
     <string name="tv_choose_roms_folder">Valitse ROM-kansio</string>
     <string name="tv_exit">Poistu</string>
-    <string name="tv_exit_title">Poistutaanko Lemuroid-S:stä?</string>
+    <string name="tv_exit_title">Poistutaanko NeoBanditista?</string>
     <string name="tv_home_nothing_yet">Pelaamasi pelit ja suosikkisi näkyvät täällä.</string>
     <string name="tv_library_empty">Ei vielä pelejä. Valitse ROM-kansio tai etsi uudelleen.</string>
     <string name="tv_no_file_picker">Tässä televisiossa ei ole kuvien tiedostovalitsinta</string>
@@ -486,8 +486,8 @@
         <item quantity="one">%1$d peli</item>
         <item quantity="other">%1$d peliä</item>
     </plurals>
-    <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
-    <string name="documents_root_title">Lemuroid-S-tallennukset</string>
+    <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
+    <string name="documents_root_title">NeoBandit-tallennukset</string>
     <string name="documents_core_saves">Ytimien tallennukset</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Tarkka</string>

@@ -28,7 +28,7 @@ class LemuroidPadTheme {
     val level2Shadow = DefaultShadowColor.copy(0.05f)
     val level2ShadowWidth = 4.dp
 
-    // Lemuroid-S: dark, see-through backgrounds behind the controls (Lemuroid used white at 10%),
+    // NeoBandit: dark, see-through backgrounds behind the controls (Lemuroid used white at 10%),
     // so the light buttons stand out over bright and dark games alike.
     val level1Fill = gray(0.08f, 0.45f)
     val level1Shadow = DefaultShadowColor.copy(0.10f)
@@ -36,7 +36,7 @@ class LemuroidPadTheme {
 
     val level0CornerRadius = 0.dp
 
-    // Lemuroid-S: the panel behind all the controls (portrait, and landscape beside the game) is
+    // NeoBandit: the panel behind all the controls (portrait, and landscape beside the game) is
     // darker than Lemuroid's white at 5%, still see-through.
     val level0Fill = gray(0.0f, 0.35f)
     val level0Shadow = DefaultShadowColor.copy(0.10f)
@@ -83,7 +83,7 @@ val LocalKeypadShown = compositionLocalOf { false }
 val LocalTurboKeys = compositionLocalOf { emptySet<Int>() }
 
 /**
- * Lemuroid-S: the game's button remaps for player 1 (key code of the touch button -> key code the
+ * NeoBandit: the game's button remaps for player 1 (key code of the touch button -> key code the
  * game gets, null: nothing), so buttons can show the label of what they really press.
  */
 val LocalButtonRemaps = compositionLocalOf { emptyMap<Int, Int?>() }

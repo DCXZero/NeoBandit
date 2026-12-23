@@ -293,7 +293,7 @@ Video::Video(
 
 void Video::updateShaderType(ShaderManager::Config shaderConfig) {
     requestedShaderConfig = std::move(shaderConfig);
-    // Lemuroid-S: shown right away, also when the game repeats its picture.
+    // NeoBandit: shown right away, also when the game repeats its picture.
     isDirty = true;
 }
 

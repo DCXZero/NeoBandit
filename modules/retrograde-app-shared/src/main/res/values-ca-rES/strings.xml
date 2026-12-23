@@ -20,7 +20,7 @@
     <string name="value_melonds_screen_layout_leftright">Esquerra-dreta</string>
     <string name="value_ppsspp_cpu_core_jit">JIT</string>
 
-    <!-- Lemuroid-S core settings -->
+    <!-- NeoBandit core settings -->
     <string name="setting_fceumm_palette">Paleta de colors</string>
     <string name="setting_pcsx_rearmed_dithering">Tramat</string>
     <string name="setting_mupen64plus_aspect">Pantalla panoràmica</string>

@@ -20,7 +20,7 @@
 
 namespace libretrodroid {
 
-/** Lemuroid-S: what fills the sound card's buffer (the game's audio, see Audio). */
+/** NeoBandit: what fills the sound card's buffer (the game's audio, see Audio). */
 class AudioSource {
 public:
     virtual ~AudioSource() = default;
@@ -33,7 +33,7 @@ public:
 };
 
 /**
- * Lemuroid-S: a platform's sound output (Oboe on Android). Stereo, 16-bit; it pulls the sound from
+ * NeoBandit: a platform's sound output (Oboe on Android). Stereo, 16-bit; it pulls the sound from
  * its AudioSource whenever it needs more.
  */
 class AudioOutput {
