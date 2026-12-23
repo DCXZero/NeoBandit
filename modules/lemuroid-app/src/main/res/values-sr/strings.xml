@@ -527,4 +527,7 @@
     <string name="game_toast_autosave_failed">Аутоматско чување није могло да се учита</string>
     <string name="game_menu_autosave_backups_title">Ранија аутоматска чувања</string>
     <string name="game_toast_save_no_storage">Складиште је пуно: напредак није сачуван. Претходно чување је задржано.</string>
+    <string name="game_menu_restart_message">Игра почиње испочетка. Све што нисте сачували биће изгубљено.</string>
+    <string name="core_settings_delete_shader_cache">Избриши кеш шејдера</string>
+    <string name="core_settings_shader_cache_empty">Празно</string>
 </resources>

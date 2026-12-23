@@ -528,4 +528,7 @@
     <string name="game_toast_autosave_failed">自動セーブを読み込めませんでした</string>
     <string name="game_menu_autosave_backups_title">以前の自動セーブ</string>
     <string name="game_toast_save_no_storage">ストレージがいっぱいです: 進行状況は保存されませんでした。前回のセーブは残っています。</string>
+    <string name="game_menu_restart_message">ゲームを最初から起動します。保存していない進行状況は失われます。</string>
+    <string name="core_settings_delete_shader_cache">シェーダーキャッシュを削除</string>
+    <string name="core_settings_shader_cache_empty">空</string>
 </resources>

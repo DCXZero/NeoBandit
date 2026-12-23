@@ -507,4 +507,7 @@
     <string name="game_toast_autosave_failed">Die outostoor kon nie gelaai word nie</string>
     <string name="game_menu_autosave_backups_title">Vroeëre outostore</string>
     <string name="game_toast_save_no_storage">Berging vol: vordering nie gestoor nie. Die vorige stoor word behou.</string>
+    <string name="game_menu_restart_message">Die speletjie begin oor. Enigiets wat jy nie gestoor het nie, gaan verlore.</string>
+    <string name="core_settings_delete_shader_cache">Vee skakeerderkas uit</string>
+    <string name="core_settings_shader_cache_empty">Leeg</string>
 </resources>

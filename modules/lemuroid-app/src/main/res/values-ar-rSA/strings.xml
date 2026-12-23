@@ -529,4 +529,7 @@
     <string name="game_toast_autosave_failed">تعذر تحميل الحفظ التلقائي</string>
     <string name="game_menu_autosave_backups_title">حفظ تلقائي سابق</string>
     <string name="game_toast_save_no_storage">مساحة التخزين ممتلئة: لم يتم حفظ التقدم. تم الاحتفاظ بالحفظ السابق.</string>
+    <string name="game_menu_restart_message">ستبدأ اللعبة من جديد، وسيُفقد كل ما لم تحفظه.</string>
+    <string name="core_settings_delete_shader_cache">حذف ذاكرة التظليل المؤقتة</string>
+    <string name="core_settings_shader_cache_empty">فارغة</string>
 </resources>

@@ -1,12 +1,13 @@
+- New name and icon: NeoBandit
 - New TV interface, made for the remote
-- Can play games with TV remote, not recommended but funny
+- Can play with the TV remote, not recommended but funny
+- New touch controls, with adjustable opacity
 - Safer saves: backups of saves and autosaves
 - FBNeo arcade: cheats and saved high scores
-- Detailed performance overlay (CPU, GPU, temperature)
+- Detailed performance overlay
 - Turbo buttons remembered for each game
-- Favorites and play time kept when changing ROMs folder
-- Better cheats: import GameHacking.org files, long codes work
-- Center tilt button
-- Redesigned settings and in-game menu
-- New icon
+- Favorites and play time kept when changing folder
+- Better cheats: import GameHacking.org files
+- More covers found
+- New settings and in-game menu
 - Many fixes

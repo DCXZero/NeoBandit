@@ -526,4 +526,7 @@
     <string name="game_toast_autosave_failed">De autosave kon niet worden geladen</string>
     <string name="game_menu_autosave_backups_title">Eerdere autosaves</string>
     <string name="game_toast_save_no_storage">Opslag vol: voortgang niet opgeslagen. De vorige save blijft bewaard.</string>
+    <string name="game_menu_restart_message">Het spel begint opnieuw. Alles wat je niet hebt opgeslagen, gaat verloren.</string>
+    <string name="core_settings_delete_shader_cache">Shadercache verwijderen</string>
+    <string name="core_settings_shader_cache_empty">Leeg</string>
 </resources>

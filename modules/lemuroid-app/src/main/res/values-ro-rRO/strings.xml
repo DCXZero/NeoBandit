@@ -515,4 +515,7 @@
     <string name="game_toast_autosave_failed">Salvarea automată nu a putut fi încărcată</string>
     <string name="game_menu_autosave_backups_title">Salvări automate anterioare</string>
     <string name="game_toast_save_no_storage">Spațiu de stocare plin: progresul nu a fost salvat. Salvarea anterioară este păstrată.</string>
+    <string name="game_menu_restart_message">Jocul începe din nou. Tot ce nu ai salvat se va pierde.</string>
+    <string name="core_settings_delete_shader_cache">Șterge memoria cache pentru shadere</string>
+    <string name="core_settings_shader_cache_empty">Goală</string>
 </resources>

@@ -522,4 +522,7 @@
     <string name="game_toast_autosave_failed">無法載入自動存檔</string>
     <string name="game_menu_autosave_backups_title">較早的自動存檔</string>
     <string name="game_toast_save_no_storage">儲存空間已滿：進度未儲存。先前的存檔已保留。</string>
+    <string name="game_menu_restart_message">遊戲將重新開始，未儲存的進度會遺失。</string>
+    <string name="core_settings_delete_shader_cache">刪除著色器快取</string>
+    <string name="core_settings_shader_cache_empty">空</string>
 </resources>

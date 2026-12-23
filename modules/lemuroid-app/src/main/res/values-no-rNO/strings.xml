@@ -526,4 +526,7 @@
     <string name="game_toast_autosave_failed">Autolagringen kunne ikke lastes inn</string>
     <string name="game_menu_autosave_backups_title">Tidligere autolagringer</string>
     <string name="game_toast_save_no_storage">Lagringen er full: fremgang ikke lagret. Den forrige lagringen beholdes.</string>
+    <string name="game_menu_restart_message">Spillet starter på nytt. Alt du ikke har lagret, går tapt.</string>
+    <string name="core_settings_delete_shader_cache">Slett shaderbuffer</string>
+    <string name="core_settings_shader_cache_empty">Tom</string>
 </resources>

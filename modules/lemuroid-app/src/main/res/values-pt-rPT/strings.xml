@@ -527,4 +527,7 @@
     <string name="game_toast_autosave_failed">Não foi possível carregar a gravação automática</string>
     <string name="game_menu_autosave_backups_title">Gravações automáticas anteriores</string>
     <string name="game_toast_save_no_storage">Armazenamento cheio: progresso não guardado. O jogo guardado anterior é mantido.</string>
+    <string name="game_menu_restart_message">O jogo vai recomeçar. Tudo o que não guardou será perdido.</string>
+    <string name="core_settings_delete_shader_cache">Eliminar a cache de shaders</string>
+    <string name="core_settings_shader_cache_empty">Vazia</string>
 </resources>

@@ -527,4 +527,7 @@
     <string name="game_toast_autosave_failed">La sauvegarde auto n\'a pas pu être chargée</string>
     <string name="game_menu_autosave_backups_title">Sauvegardes auto précédentes</string>
     <string name="game_toast_save_no_storage">Stockage plein : progression non sauvegardée. La sauvegarde précédente est conservée.</string>
+    <string name="game_menu_restart_message">Le jeu va recommencer. Tout ce que vous n\'avez pas sauvegardé sera perdu.</string>
+    <string name="core_settings_delete_shader_cache">Supprimer le cache des shaders</string>
+    <string name="core_settings_shader_cache_empty">Vide</string>
 </resources>

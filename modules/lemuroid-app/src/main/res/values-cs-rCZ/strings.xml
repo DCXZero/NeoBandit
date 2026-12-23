@@ -527,4 +527,7 @@
     <string name="game_toast_autosave_failed">Automatické uložení nelze načíst</string>
     <string name="game_menu_autosave_backups_title">Starší automatická uložení</string>
     <string name="game_toast_save_no_storage">Úložiště je plné: postup nebyl uložen. Předchozí uložení zůstává.</string>
+    <string name="game_menu_restart_message">Hra začne znovu. Vše, co jste neuložili, bude ztraceno.</string>
+    <string name="core_settings_delete_shader_cache">Smazat mezipaměť shaderů</string>
+    <string name="core_settings_shader_cache_empty">Prázdná</string>
 </resources>

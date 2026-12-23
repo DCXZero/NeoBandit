@@ -122,6 +122,7 @@ fun GameMenuHomeScreen(
             )
         }
 
+        var confirmRestart by remember { mutableStateOf(false) }
         LemuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.game_menu_restart)) },
             icon = {
@@ -130,10 +131,17 @@ fun GameMenuHomeScreen(
                     contentDescription = stringResource(id = R.string.game_menu_restart),
                 )
             },
-            onClick = {
-                onResult { putExtra(GameMenuContract.RESULT_RESET, true) }
-            },
+            onClick = { confirmRestart = true },
         )
+        if (confirmRestart) {
+            RestartDialog(
+                onDismiss = { confirmRestart = false },
+                onConfirm = {
+                    confirmRestart = false
+                    onResult { putExtra(GameMenuContract.RESULT_RESET, true) }
+                },
+            )
+        }
 
         LemuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.game_menu_quit)) },
@@ -612,3 +620,22 @@ internal fun framerateModeNames() =
         stringResource(R.string.framerate_mode_fps),
         stringResource(R.string.framerate_mode_detailed),
     )
+
+/** NeoBandit: restarting loses what isn't saved. */
+@Composable
+private fun RestartDialog(
+    onDismiss: () -> Unit,
+    onConfirm: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(text = stringResource(R.string.game_menu_restart)) },
+        text = { Text(text = stringResource(R.string.game_menu_restart_message)) },
+        confirmButton = {
+            TextButton(onClick = onConfirm) { Text(text = stringResource(R.string.game_menu_restart)) }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.cancel)) }
+        },
+    )
+}

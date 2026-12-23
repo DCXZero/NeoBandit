@@ -527,4 +527,7 @@
     <string name="game_toast_autosave_failed">Не вдалося завантажити автозбереження</string>
     <string name="game_menu_autosave_backups_title">Попередні автозбереження</string>
     <string name="game_toast_save_no_storage">Пам\'ять заповнена: прогрес не збережено. Попереднє збереження залишилося.</string>
+    <string name="game_menu_restart_message">Гра почнеться заново. Усе незбережене буде втрачено.</string>
+    <string name="core_settings_delete_shader_cache">Видалити кеш шейдерів</string>
+    <string name="core_settings_shader_cache_empty">Порожньо</string>
 </resources>

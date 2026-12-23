@@ -522,4 +522,7 @@
     <string name="game_toast_autosave_failed">Automaattitallennusta ei voitu ladata</string>
     <string name="game_menu_autosave_backups_title">Aiemmat automaattitallennukset</string>
     <string name="game_toast_save_no_storage">Tallennustila täynnä: edistymistä ei tallennettu. Edellinen tallennus säilyy.</string>
+    <string name="game_menu_restart_message">Peli alkaa alusta. Kaikki tallentamaton menetetään.</string>
+    <string name="core_settings_delete_shader_cache">Poista varjostinvälimuisti</string>
+    <string name="core_settings_shader_cache_empty">Tyhjä</string>
 </resources>
