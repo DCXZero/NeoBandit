@@ -107,6 +107,26 @@ template<typename Take> void eachEvent(Take take) {
 
 } // namespace
 
+TEST_CASE("gamepads: how one is held now") {
+    Pad pad;
+    Controls controls;
+    eachEvent([&](const SDL_Event& event) { controls.handle(event); });
+    REQUIRE(controls.gamepads().size() == 1);
+    const auto id = controls.gamepads().front().id;
+    pad.trigger(SDL_GAMEPAD_AXIS_LEFT_TRIGGER, 0);
+    pad.trigger(SDL_GAMEPAD_AXIS_RIGHT_TRIGGER, 0.5f);
+    pad.axis(SDL_GAMEPAD_AXIS_LEFTX, -1);
+    pad.button(SDL_GAMEPAD_BUTTON_DPAD_LEFT, true);
+    eachEvent([](const SDL_Event&) {});
+    const auto state = controls.stateOf(id);
+    CHECK(state.down(SDL_GAMEPAD_BUTTON_DPAD_LEFT));
+    CHECK_FALSE(state.down(SDL_GAMEPAD_BUTTON_SOUTH));
+    CHECK(state.axes[SDL_GAMEPAD_AXIS_LEFTX] == doctest::Approx(-1).epsilon(0.01));
+    CHECK(state.axes[SDL_GAMEPAD_AXIS_LEFT_TRIGGER] == doctest::Approx(0).epsilon(0.01));
+    CHECK(state.axes[SDL_GAMEPAD_AXIS_RIGHT_TRIGGER] == doctest::Approx(0.5).epsilon(0.02));
+    CHECK(controls.stateOf("another") == Controls::GamepadState {});
+}
+
 TEST_CASE("bindings: kept as text") {
     CHECK(encodeCodes({29, 40}) == "29,40");
     CHECK(decodeCodes("29,40") == std::vector {29, 40});

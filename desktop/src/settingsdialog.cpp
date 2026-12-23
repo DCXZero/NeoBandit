@@ -20,6 +20,7 @@
 #include <QPushButton>
 #include <QScrollArea>
 #include <QSlider>
+#include <QScreen>
 #include <QStackedWidget>
 #include <QTreeWidget>
 #include <QUrl>
@@ -145,7 +146,8 @@ SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, const
                                const catalog::GameSystem* playing, QWidget* parent)
         : QDialog(parent), settings(settings), data(data), controlsPage(new ControlsPage(settings, gamepads, playing)), playing(playing) {
     setWindowTitle("Settings");
-    resize(820, 560);
+    // The controls are the tallest page.
+    resize(820, std::min(720, parentWidget()->screen()->availableSize().height() - 50));
     auto* pages = new QStackedWidget;
     names = new QListWidget;
     names->setFixedWidth(150);

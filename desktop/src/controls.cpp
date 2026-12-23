@@ -133,6 +133,19 @@ std::vector<Controls::Gamepad> Controls::gamepads() const {
     return list;
 }
 
+Controls::GamepadState Controls::stateOf(const std::string& id) const {
+    GamepadState state;
+    for (const auto& pad : pads) {
+        if (pad.gamepad == nullptr || pad.id != id) continue;
+        for (int i = 0; i < SDL_GAMEPAD_BUTTON_COUNT; i++) if (SDL_GetGamepadButton(pad.gamepad, SDL_GamepadButton(i))) state.buttons |= bit(unsigned(i));
+        for (int i = 0; i < SDL_GAMEPAD_AXIS_COUNT; i++) {
+            const auto value = std::max(-1.0f, float(SDL_GetGamepadAxis(pad.gamepad, SDL_GamepadAxis(i))) / 32767.0f);
+            if (std::abs(value) > std::abs(state.axes[size_t(i)])) state.axes[size_t(i)] = value;
+        }
+    }
+    return state;
+}
+
 Controls::Pad* Controls::padOf(SDL_JoystickID id) {
     for (auto& pad : pads) if (pad.gamepad != nullptr && SDL_GetGamepadID(pad.gamepad) == id) return &pad;
     return nullptr;

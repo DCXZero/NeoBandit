@@ -103,6 +103,9 @@ public:
     /** gamepadPressed() tells the next button of this kind of gamepad; empty: enough. The game gets none
      *  meanwhile. Controls::ANY: of any gamepad, and all of them until told otherwise. */
     void listenTo(const std::string& gamepadId);
+    /** gamepadState() tells what this kind of gamepad does; empty: enough. The game and the app's shortcuts
+     *  get nothing meanwhile. */
+    void watchGamepad(const std::string& gamepadId);
     void setPaused(bool paused);
     /** The keyboard went elsewhere: nothing stays held. */
     void releaseKeys();
@@ -148,6 +151,7 @@ signals:
     /** A gamepad was plugged in or taken out. */
     void gamepadsChanged(const std::vector<app::Controls::Gamepad>& gamepads);
     void gamepadPressed(int code);
+    void gamepadState(const app::Controls::GamepadState& state);
     /** One of the app's shortcuts, on a gamepad. */
     void shortcut(app::Action action, bool down);
     /** The game's buttons with turbo on, to give them back the next time. */
@@ -210,6 +214,8 @@ private:
     int width = 0, height = 0;
 
     bool listening = false, listeningToAll = false;
+    std::string watched;
+    std::optional<Controls::GamepadState> lastSeen;
     std::vector<std::string> cheats;
     bool pausedByUser = false, inBackground = false, covered = false, paused = false, redraw = false;
     /** Paused, but the game changed (a state was loaded): one frame shows it. */

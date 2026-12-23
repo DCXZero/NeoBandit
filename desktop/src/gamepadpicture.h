@@ -1,0 +1,39 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Lemuroid-S.
+#pragma once
+
+#include <QPixmap>
+#include <QWidget>
+
+#include <array>
+
+#include "controls.h"
+
+namespace app {
+
+/** A gamepad whose sticks move and buttons light up with the real one, to try it. */
+class GamepadPicture : public QWidget {
+    Q_OBJECT
+
+public:
+    explicit GamepadPicture(QWidget* parent = nullptr);
+
+    void setConnected(bool connected);
+    void setState(const Controls::GamepadState& state);
+    /** What's written on the bottom, right, left and top buttons. */
+    void setLabels(const std::array<QString, 4>& labels);
+
+    QSize sizeHint() const override;
+
+protected:
+    void paintEvent(QPaintEvent* event) override;
+
+private:
+    bool connected = false;
+    Controls::GamepadState state;
+    std::array<QString, 4> labels;
+    /** At the size and sharpness they're shown. */
+    QPixmap body, stick;
+};
+
+} // namespace app

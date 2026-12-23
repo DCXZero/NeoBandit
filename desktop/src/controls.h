@@ -37,8 +37,20 @@ public:
         enum class Style { Xbox, PlayStation, Switch } style = Style::Xbox;
     };
 
+    /** How a gamepad is held now. */
+    struct GamepadState {
+        /** By SDL's number. */
+        uint32_t buttons = 0;
+        /** By SDL's number: sticks from -1 to 1, triggers from 0. */
+        std::array<float, SDL_GAMEPAD_AXIS_COUNT> axes {};
+        bool down(int button) const { return (buttons >> button & 1) != 0; }
+        bool operator==(const GamepadState&) const = default;
+    };
+
     ~Controls();
 
+    /** Of the gamepads of this kind: with two of them, whatever either does. */
+    GamepadState stateOf(const std::string& id) const;
     void setConfig(ControlsConfig config);
     std::vector<Gamepad> gamepads() const;
 

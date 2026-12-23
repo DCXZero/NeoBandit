@@ -94,6 +94,13 @@ void Player::listenTo(const std::string& gamepadId) {
     });
 }
 
+void Player::watchGamepad(const std::string& gamepadId) {
+    post([this, gamepadId] {
+        watched = gamepadId;
+        lastSeen.reset();
+    });
+}
+
 void Player::setPaused(bool pause) {
     post([this, pause] { pausedByUser = pause; updatePause(); });
 }
@@ -305,7 +312,7 @@ void Player::run() {
     while (!quit) {
         const bool idle = !session || (paused && !redraw && message.empty());
         // Wakes now and then for gamepads that come and go; often when a button of theirs can do something.
-        runCommands(!idle ? 0 : listening ? 10 : session && !inBackground ? 30 : 1000);
+        runCommands(!idle ? 0 : listening || !watched.empty() ? 10 : session && !inBackground ? 30 : 1000);
         if (quit) break;
         handleGamepads();
         if (!session) continue;
@@ -318,7 +325,7 @@ void Player::run() {
                 message.clear();
                 redraw = true;
             }
-            QThread::msleep(50);
+            if (watched.empty()) QThread::msleep(50);
         }
         if (session && frameLimit && framesRun >= *frameLimit) {
             if (!screenshot.empty()) takeScreenshot();
@@ -341,11 +348,16 @@ void Player::handleGamepads() {
                 listening = listeningToAll;
                 emit gamepadPressed(*code);
             }
-        } else if (session) {
+        } else if (session && watched.empty()) {
             // Pause also works while paused, but not with another window in front.
             if (const auto known = controls->shortcut(event); known && !(paused && inBackground)) emit shortcut(known->first, known->second);
             else if (!paused) controls->handle(event);
         }
+    }
+    if (watched.empty()) return;
+    if (const auto now = controls->stateOf(watched); now != lastSeen) {
+        lastSeen = now;
+        emit gamepadState(now);
     }
 }
 

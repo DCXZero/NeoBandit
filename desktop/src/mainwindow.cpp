@@ -766,6 +766,8 @@ void MainWindow::showSettings(bool atControls) {
     connect(&controls, &ControlsPage::changed, this, &MainWindow::updateControls);
     connect(&controls, &ControlsPage::listen, this, [this](const QString& gamepad) { player->listenTo(gamepad.toStdString()); });
     connect(player.get(), &Player::gamepadPressed, &controls, &ControlsPage::gamepadPressed);
+    connect(&controls, &ControlsPage::watch, this, [this](const QString& gamepad) { player->watchGamepad(gamepad.toStdString()); });
+    connect(player.get(), &Player::gamepadState, &controls, &ControlsPage::gamepadState);
     connect(player.get(), &Player::gamepadsChanged, &controls, &ControlsPage::setGamepads);
     connect(&dialog, &SettingsDialog::foldersChanged, this, [this] { library.scan(folders()); updateEmptyText(); });
     const auto updateCovers = [this] {

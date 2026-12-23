@@ -18,12 +18,15 @@ class QScrollArea;
 
 namespace app {
 
+class GamepadPicture;
+
 /** What each key does, for the help window. */
 QString keysHelp(const Bindings& keys);
 
 /**
  * The settings of the keyboard and gamepads, side by side: click a button, then press the key for it. The
- * buttons can be seen as a console calls them; the keys are the same for all of them.
+ * buttons can be seen as a console calls them; the keys are the same for all of them. Over them, a picture
+ * of the gamepad that moves with it.
  */
 class ControlsPage : public QWidget {
     Q_OBJECT
@@ -36,6 +39,8 @@ public:
     void setGamepads(const std::vector<Controls::Gamepad>& gamepads);
     /** The gamepad button that listen() asked for. */
     void gamepadPressed(int code);
+    /** What the gamepad that watch() asked for does. */
+    void gamepadState(const Controls::GamepadState& state);
     /** Stops waiting for a key. */
     void cancel();
 
@@ -49,9 +54,12 @@ signals:
     void changed();
     /** Waits for a button of this kind of gamepad; empty: no more. */
     void listen(const QString& gamepadId);
+    /** Wants to know what this kind of gamepad does; empty: no more. */
+    void watch(const QString& gamepadId);
 
 protected:
     bool eventFilter(QObject* object, QEvent* event) override;
+    void showEvent(QShowEvent* event) override;
     void hideEvent(QHideEvent* event) override;
 
 private:
@@ -73,6 +81,7 @@ private:
     QString gamepad() const;
     void showSystem();
     void showCodes();
+    void showPicture();
     void addPlace(const Row& row, bool keyboard, QWidget* parent, int line);
     void wait(const Place& place, bool add);
     void choose(int code);
@@ -88,6 +97,7 @@ private:
     QComboBox* systems;
     QComboBox* devices;
     QPushButton* resetGamepad;
+    GamepadPicture* picture;
     QScrollArea* list;
     QLabel* message;
     std::vector<Place> places;

@@ -1,0 +1,189 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Lemuroid-S.
+#include "gamepadpicture.h"
+
+#include <QPainter>
+#include <QPainterPath>
+
+#include <cmath>
+
+namespace app {
+
+namespace {
+
+// Places in the picture that scripts/gamepad/make.py starts from.
+constexpr QRectF PICTURE {110, 30, 1124, 700};
+constexpr double MIDDLE = 671.5;
+constexpr double HEIGHT = 225;
+constexpr QPointF LEFT_STICK {507.7, 465}, RIGHT_STICK {835.3, 465};
+constexpr double STICK = 58, STICK_MOVES = 26;
+/** Bottom, right, left, top: SDL's order. */
+constexpr std::array<QPointF, 4> FACE {{{998, 374}, {1076, 296}, {917, 296}, {998, 218}}};
+constexpr double FACE_RADIUS = 38;
+
+QPainterPath closed(std::initializer_list<QPointF> points) {
+    QPainterPath path;
+    path.addPolygon(QPolygonF(QList<QPointF>(points)));
+    path.closeSubpath();
+    return path;
+}
+
+QPainterPath circle(QPointF place, double radius) {
+    QPainterPath path;
+    path.addEllipse(place, radius, radius);
+    return path;
+}
+
+QPainterPath pill(QPointF place) {
+    QPainterPath path;
+    path.addRoundedRect(QRectF(place.x() - 33, place.y() - 15, 66, 30), 14, 14);
+    return path;
+}
+
+/** The right half is the left one, mirrored. */
+QPainterPath mirrored(const QPainterPath& path) { return QTransform(-1, 0, 0, 1, 2 * MIDDLE, 0).map(path); }
+
+QPainterPath trigger() {
+    return closed({{276, 108}, {278, 99}, {290, 80}, {304, 62}, {316, 54}, {342, 45}, {378, 39}, {396, 40}, {407, 47}, {414, 60}, {423, 87}, {386, 84}, {350, 88}, {314, 98}});
+}
+
+QPainterPath shoulder() {
+    return closed({{250, 155}, {256, 128}, {264, 118}, {276, 110}, {314, 98}, {350, 89}, {386, 84.5}, {414, 86}, {424, 90}, {427, 100}, {427, 118}, {422, 123}, {370, 126}, {334, 131}, {298, 139}, {262, 151}});
+}
+
+QPainterPath arm(int turns) {
+    QPainterPath path;
+    path.addRoundedRect(QRectF(-29, -91, 58, 70), 10, 10);
+    path = path.united(closed({{-29, -40}, {29, -40}, {29, -24}, {0, 0}, {-29, -24}}));
+    return QTransform().translate(345.5, 296).rotate(90 * turns).map(path);
+}
+
+struct Button {
+    int button;
+    QPainterPath shape;
+};
+
+const std::vector<Button>& allButtons() {
+    static const std::vector<Button> all = {
+        {SDL_GAMEPAD_BUTTON_SOUTH, circle(FACE[0], FACE_RADIUS)}, {SDL_GAMEPAD_BUTTON_EAST, circle(FACE[1], FACE_RADIUS)},
+        {SDL_GAMEPAD_BUTTON_WEST, circle(FACE[2], FACE_RADIUS)}, {SDL_GAMEPAD_BUTTON_NORTH, circle(FACE[3], FACE_RADIUS)},
+        {SDL_GAMEPAD_BUTTON_DPAD_UP, arm(0)}, {SDL_GAMEPAD_BUTTON_DPAD_RIGHT, arm(1)}, {SDL_GAMEPAD_BUTTON_DPAD_DOWN, arm(2)}, {SDL_GAMEPAD_BUTTON_DPAD_LEFT, arm(3)},
+        {SDL_GAMEPAD_BUTTON_BACK, pill({567, 296})}, {SDL_GAMEPAD_BUTTON_START, pill({776, 296})}, {SDL_GAMEPAD_BUTTON_GUIDE, circle({673, 369}, 35)},
+        {SDL_GAMEPAD_BUTTON_LEFT_SHOULDER, shoulder()}, {SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER, mirrored(shoulder())},
+    };
+    return all;
+}
+
+/** Lit from inside: the picture's own shades still show. */
+void light(QPainter& painter, const QPainterPath& shape, QColor color) {
+    painter.setBrush(Qt::NoBrush);
+    for (const double width : {30.0, 20.0, 11.0}) {
+        color.setAlpha(45);
+        painter.setPen(QPen(color, width, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+        painter.drawPath(shape);
+    }
+    color.setAlpha(215);
+    painter.fillPath(shape, color);
+}
+
+QString percent(float value) { return QString("%1%").arg(std::lround(value * 100)); }
+
+} // namespace
+
+GamepadPicture::GamepadPicture(QWidget* parent) : QWidget(parent) {
+    setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    setAccessibleName("Gamepad test");
+}
+
+QSize GamepadPicture::sizeHint() const { return {560, int(HEIGHT)}; }
+
+void GamepadPicture::setConnected(bool now) {
+    if (connected == now) return;
+    connected = now;
+    state = {};
+    update();
+}
+
+void GamepadPicture::setState(const Controls::GamepadState& now) {
+    if (!connected || state == now) return;
+    state = now;
+    update();
+}
+
+void GamepadPicture::setLabels(const std::array<QString, 4>& now) {
+    if (labels == now) return;
+    labels = now;
+    update();
+}
+
+void GamepadPicture::paintEvent(QPaintEvent*) {
+    const double scale = HEIGHT / PICTURE.height(), ratio = devicePixelRatioF();
+    const auto sized = [&](QPixmap& picture, const char* file, QSizeF size) {
+        const auto pixels = (size * scale * ratio).toSize();
+        if (picture.size() == pixels) return;
+        picture = QPixmap::fromImage(QImage(file).scaled(pixels, Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
+    };
+    sized(body, ":/gamepad/body.png", PICTURE.size());
+    sized(stick, ":/gamepad/stick.png", QSizeF(STICK * 2, STICK * 2));
+
+    QPainter painter(this);
+    painter.setRenderHints(QPainter::Antialiasing | QPainter::SmoothPixmapTransform);
+    const double left = (width() - PICTURE.width() * scale) / 2;
+    if (!connected) painter.setOpacity(0.35);
+    painter.save();
+    painter.translate(left, 0);
+    painter.scale(scale, scale);
+    painter.translate(-PICTURE.topLeft());
+    painter.drawPixmap(PICTURE, body, QRectF(body.rect()));
+
+    const auto accent = palette().color(QPalette::Highlight);
+    for (const auto& [button, shape] : allButtons()) if (state.down(button)) light(painter, shape, accent);
+    for (const bool right : {false, true}) {
+        // Filled from below, as far as it's pressed.
+        const auto pressed = state.axes[right ? SDL_GAMEPAD_AXIS_RIGHT_TRIGGER : SDL_GAMEPAD_AXIS_LEFT_TRIGGER];
+        if (pressed > 0.01f) {
+            const auto shape = right ? mirrored(trigger()) : trigger();
+            const auto box = shape.boundingRect();
+            painter.save();
+            painter.setClipRect(box.adjusted(-20, box.height() * (1 - pressed), 20, pressed > 0.98f ? 20 : 0).adjusted(0, pressed > 0.98f ? -20 : 0, 0, 0));
+            light(painter, shape, accent);
+            painter.restore();
+        }
+        const QPointF tilt(state.axes[right ? SDL_GAMEPAD_AXIS_RIGHTX : SDL_GAMEPAD_AXIS_LEFTX], state.axes[right ? SDL_GAMEPAD_AXIS_RIGHTY : SDL_GAMEPAD_AXIS_LEFTY]);
+        const auto place = (right ? RIGHT_STICK : LEFT_STICK) + tilt * STICK_MOVES;
+        if (state.down(right ? SDL_GAMEPAD_BUTTON_RIGHT_STICK : SDL_GAMEPAD_BUTTON_LEFT_STICK)) light(painter, circle(place, STICK), accent);
+        painter.drawPixmap(QRectF(place.x() - STICK, place.y() - STICK, STICK * 2, STICK * 2), stick, QRectF(stick.rect()));
+        if (state.down(right ? SDL_GAMEPAD_BUTTON_RIGHT_STICK : SDL_GAMEPAD_BUTTON_LEFT_STICK)) {
+            auto over = accent;
+            over.setAlpha(150);
+            painter.fillPath(circle(place, STICK), over);
+        }
+    }
+    auto letters = font();
+    letters.setBold(true);
+    for (size_t i = 0; i < FACE.size(); i++) {
+        letters.setPixelSize(int(FACE_RADIUS * (labels[i].size() > 1 ? 0.8 : 1.15)));
+        painter.setFont(letters);
+        painter.setPen(state.down(int(i)) ? palette().color(QPalette::HighlightedText) : QColor(0xe4, 0xe6, 0xea));
+        painter.drawText(QRectF(FACE[i].x() - 50, FACE[i].y() - 50, 100, 100), Qt::AlignCenter, labels[i]);
+    }
+    painter.restore();
+    painter.setOpacity(1);
+
+    if (!connected) {
+        painter.setFont(font());
+        painter.setPen(palette().color(QPalette::Text));
+        painter.drawText(QRectF(0, height() * 0.79, width(), 40), Qt::AlignHCenter | Qt::AlignTop, "Connect a gamepad to try it here");
+        return;
+    }
+    // Numbers show a worn stick that doesn't come back to the middle.
+    painter.setPen(palette().color(QPalette::PlaceholderText));
+    const auto& axes = state.axes;
+    const auto numbers = [&](const char* name, int x, int y, int trigger) {
+        return QString("%1  %2\nStick  %3, %4").arg(name, percent(axes[size_t(trigger)]), percent(axes[size_t(x)]), percent(axes[size_t(y)]));
+    };
+    painter.drawText(QRectF(4, 6, left, 60), Qt::AlignLeft | Qt::AlignTop, numbers("L2", SDL_GAMEPAD_AXIS_LEFTX, SDL_GAMEPAD_AXIS_LEFTY, SDL_GAMEPAD_AXIS_LEFT_TRIGGER));
+    painter.drawText(QRectF(width() - left - 4, 6, left, 60), Qt::AlignRight | Qt::AlignTop, numbers("R2", SDL_GAMEPAD_AXIS_RIGHTX, SDL_GAMEPAD_AXIS_RIGHTY, SDL_GAMEPAD_AXIS_RIGHT_TRIGGER));
+}
+
+} // namespace app

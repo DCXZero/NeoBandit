@@ -53,6 +53,7 @@ qt_add_executable(lemuroid WIN32
         src/cheatstore.cpp
         src/controls.cpp
         src/controlspage.cpp
+        src/gamepadpicture.cpp
         src/covers.cpp
         src/datafolder.cpp
         src/detailspanel.cpp

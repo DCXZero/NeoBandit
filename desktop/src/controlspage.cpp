@@ -15,6 +15,7 @@
 
 #include <algorithm>
 
+#include "gamepadpicture.h"
 #include "keys.h"
 #include "messages.h"
 #include "texts.h"
@@ -274,6 +275,7 @@ ControlsPage::ControlsPage(Settings& settings, const std::vector<Controls::Gamep
         cancel();
         buttons = gamepad().isEmpty() ? defaultButtons() : this->settings.gamepad(gamepad());
         showCodes();
+        if (isVisible()) emit watch(gamepad());
     });
     for (auto* box : {player, devices}) {
         box->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
@@ -286,6 +288,7 @@ ControlsPage::ControlsPage(Settings& settings, const std::vector<Controls::Gamep
     // The list's scroll bar.
     heads->setContentsMargins(0, 0, 14, 0);
 
+    picture = new GamepadPicture;
     list = new QScrollArea;
     list->setWidgetResizable(true);
     list->setFrameShape(QFrame::NoFrame);
@@ -312,6 +315,7 @@ ControlsPage::ControlsPage(Settings& settings, const std::vector<Controls::Gamep
     bottom->addStretch();
 
     auto* layout = new QVBoxLayout(this);
+    layout->addWidget(picture);
     layout->addLayout(top);
     layout->addLayout(heads);
     layout->addWidget(list, 1);
@@ -353,6 +357,7 @@ void ControlsPage::setGamepads(const std::vector<Controls::Gamepad>& gamepads) {
     if (waiting && !waiting->keyboard) cancel();
     buttons = gamepad().isEmpty() ? defaultButtons() : settings.gamepad(gamepad());
     showCodes();
+    if (isVisible()) emit watch(gamepad());
 }
 
 void ControlsPage::showSystem() {
@@ -430,7 +435,26 @@ void ControlsPage::showCodes() {
         place.button->setToolTip(text);
         place.button->setAccessibleName(QString("%1, %2: %3").arg(place.name, place.keyboard ? "keyboard" : "gamepad", text));
     }
+    showPicture();
 }
+
+/** Its buttons have the names of what they do on the chosen console. */
+void ControlsPage::showPicture() {
+    std::array<QString, 4> labels;
+    const auto system = systems->currentData().toString().toStdString();
+    const auto sections = sectionsOf(catalog::findSystemById(system));
+    for (size_t i = 0; i < labels.size(); i++) {
+        const auto* action = buttons.find(int(i));
+        if (action == nullptr) continue;
+        for (const auto& row : sections.front().rows) if (row.button == *action) labels[i] = row.name.section(' ', 0, 0);
+        // "Insert coin" doesn't fit.
+        if (labels[i].size() > 2) labels[i].clear();
+    }
+    picture->setLabels(labels);
+    picture->setConnected(!gamepad().isEmpty());
+}
+
+void ControlsPage::gamepadState(const Controls::GamepadState& state) { picture->setState(state); }
 
 void ControlsPage::wait(const Place& place, bool add) {
     cancel();
@@ -521,8 +545,14 @@ bool ControlsPage::eventFilter(QObject* object, QEvent* event) {
     return true;
 }
 
+void ControlsPage::showEvent(QShowEvent* event) {
+    QWidget::showEvent(event);
+    emit watch(gamepad());
+}
+
 void ControlsPage::hideEvent(QHideEvent* event) {
     cancel();
+    emit watch({});
     QWidget::hideEvent(event);
 }
 

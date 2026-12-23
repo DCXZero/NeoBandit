@@ -1,6 +1,8 @@
 <RCC>
     <qresource prefix="/">
         <file>app.png</file>
+        <file>gamepad/body.png</file>
+        <file>gamepad/stick.png</file>
         <file>buttons/playstation/back.png</file>
         <file>buttons/playstation/dpad_down.png</file>
         <file>buttons/playstation/dpad_left.png</file>

@@ -9,7 +9,7 @@ Needs 64-bit Windows 10 or 11 and a graphics driver with OpenGL 3 or newer.
 
 Double-click a game to play it. Ctrl+O, or dropping a file on the window, opens a game that isn't in the library.
 Right-click a game to add it to your favorites. F1 shows the keys; during a game, F1 or Escape opens the menu. The settings are in File > Settings.
-Keys and gamepad buttons can be changed in the settings, under Controls.
+Keys and gamepad buttons can be changed in the settings, under Controls. The picture there moves with your gamepad, to test it.
 Games start in full screen: F11 leaves it, and shows the menus. File > Settings > Video and sound turns it off.
 Keyboard: WASD or the arrows to move, Z X C V for A B Y X (on PlayStation: Cross,
 Square, Circle, Triangle), or J K L I in their places on the controller, Enter is Start and Backspace is Select.
