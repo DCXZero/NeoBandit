@@ -49,7 +49,7 @@ else
     cp "$REPO/desktop/README.txt" "$APP/"
     # What Qt needs and many systems don't come with.
     mkdir "$APP/lib"
-    ldd "$EXE" | awk '$1 ~ /^libxcb-(cursor|icccm|image|keysyms|render-util|util|xkb)\.|^libxkbcommon-x11\./ {print $3}' | xargs -I{} cp -L {} "$APP/lib/"
+    ldd "$EXE" | awk '$1 ~ /^libxcb-(cursor|icccm|image|keysyms|render-util|shape|util|xkb)\.|^libxkbcommon-x11\./ {print $3}' | xargs -I{} cp -L {} "$APP/lib/"
     [[ -f "$APP/lib/libxcb-cursor.so.0" ]] || { echo "Missing libraries" >&2; exit 1; }
     tar -C "$WORK" --owner=0 --group=0 -cf - NeoBandit | xz -T0 > "$OUTPUT"
 fi
