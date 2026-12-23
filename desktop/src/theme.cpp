@@ -322,12 +322,15 @@ void applyTheme(const Look& look) {
 
 void paintGlow(QPainter& painter, const QWidget& window) {
     if (glow.strength <= 0) return;
-    static QPixmap picture;
-    static std::tuple<QSize, qreal, QRgb, QRgb> drawn;
+    using Kind = std::tuple<QSize, qreal, QRgb, QRgb>;
+    // The last ones, the newest first: a dialog and the window under it are painted by turns.
+    static std::vector<std::pair<Kind, QPixmap>> pictures;
+    constexpr size_t MOST = 3;
     const auto ratio = window.devicePixelRatioF();
     const auto size = (QSizeF(window.size()) * ratio).toSize();
-    if (const std::tuple now {size, ratio, glow.window, glow.light}; now != drawn) {
-        drawn = now;
+    const Kind kind {size, ratio, glow.window, glow.light};
+    auto found = std::ranges::find(pictures, kind, &std::pair<Kind, QPixmap>::first);
+    if (found == pictures.end()) {
         // Android's: an ellipse from the top left corner, and a weaker one from the bottom right.
         const float across = 1 / (size.width() * 0.9f), down = 1 / (size.height() * 0.75f);
         const float across2 = 1 / (size.width() * 0.8f), down2 = 1 / (size.height() * 0.6f);
@@ -347,10 +350,12 @@ void paintGlow(QPainter& painter, const QWidget& window) {
                 line[x] = qRgb(part(0), part(1), part(2));
             }
         }
-        picture = QPixmap::fromImage(std::move(image));
+        auto picture = QPixmap::fromImage(std::move(image));
         picture.setDevicePixelRatio(ratio);
+        if (pictures.size() == MOST) pictures.pop_back();
+        found = pictures.insert(pictures.begin(), {kind, std::move(picture)});
     }
-    painter.drawPixmap(0, 0, picture);
+    painter.drawPixmap(0, 0, found->second);
 }
 
 bool accentChanged() { return systemInUse && systemAccent() != *systemInUse; }

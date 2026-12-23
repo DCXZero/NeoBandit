@@ -446,7 +446,7 @@ void ControlsPage::showTab(Tab chosen) {
     if (tab == PLAYERS) return void(pages->currentWidget()->setFocus());
     showRows();
     say(tab == BUTTONS ? "Click a button, then press the key for it. Shift+click adds a second one, right-click leaves it with none.\n"
-                         "Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for \u2715 \u25CB \u25A1 \u25B3."
+                         "Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for \u2715 \u25CB \u25A1 \u25B3, and Nintendo 64 for A, B and Z."
                        : "What the app does while you play. Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.");
 }
 
