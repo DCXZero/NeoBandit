@@ -103,7 +103,7 @@ const char* const STYLE = R"(
 
     QToolBar { background: @window; border: 0; border-bottom: 1px solid @line; padding: 2px 8px; spacing: 2px; }
     QToolButton { border: 0; border-radius: 6px; padding: 5px 8px; background: transparent; color: @text; }
-    QToolBar QToolButton { min-width: 60px; padding: 8px 6px; }
+    QToolBar QToolButton { min-width: 56px; padding: 8px 4px; }
     QToolButton:hover { background: @hover; }
     QToolButton:pressed, QToolButton:checked { background: @raised; }
     QToolButton:disabled { color: @disabled; }

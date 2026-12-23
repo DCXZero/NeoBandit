@@ -4,6 +4,7 @@
 
 #include <QDateTime>
 #include <QHash>
+#include <QJsonObject>
 #include <QObject>
 #include <QSet>
 #include <QStringList>
@@ -36,15 +37,15 @@ struct Game {
 
 /**
  * The games in the user's folders, found with the same rules and database as on Android. Kept in
- * library.sqlite. Favorites and play time are kept apart, by system and file name: moving games to
- * another folder, or taking a folder away for a while, doesn't lose them.
+ * library.sqlite, which a scan can make again. Favorites and play time are in a file of their own, by system
+ * and file name: moving games to another folder, or taking a folder away for a while, doesn't lose them.
  */
 class Library : public QObject {
     Q_OBJECT
 
 public:
-    /** [database]: the game database that comes with the app. */
-    Library(QString file, QString database, QString biosFolder);
+    /** [playedFile]: favorites and play time. [database]: the game database that comes with the app. */
+    Library(QString file, QString playedFile, QString database, QString biosFolder);
     ~Library() override;
 
     const std::vector<Game>& games() const { return list; }
@@ -70,11 +71,14 @@ signals:
 
 private:
     void load();
-    void saveStats(const Game& game);
+    void loadPlayed();
+    void savePlayed(const Game& game);
     void runScan(const QStringList& folders, bool everything);
     QString lookForGames(const QStringList& folders, bool everything);
 
-    const QString file, database, biosFolder;
+    const QString file, playedFile, database, biosFolder;
+    /** By system and file name, those that aren't in the library now too. */
+    QJsonObject played;
     std::vector<Game> list;
     std::unique_ptr<QThread> worker;
     std::atomic<bool> cancelled { false };

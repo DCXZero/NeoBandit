@@ -48,8 +48,8 @@ QImage Overlay::drawn(const std::string& text, int fontSize) {
         QPainter painter(&picture);
         painter.setRenderHint(QPainter::Antialiasing);
         painter.setPen(Qt::NoPen);
-        // Nearly black, and 2% of the game.
-        painter.setBrush(QColor(6, 6, 8, 250));
+        // Nearly black, and 5% of the game.
+        painter.setBrush(QColor(6, 6, 8, 242));
         painter.drawRoundedRect(picture.rect(), fontSize * 0.3, fontSize * 0.3);
         painter.translate(margin, margin / 2);
         QAbstractTextDocumentLayout::PaintContext context;

@@ -3,7 +3,7 @@ Lemuroid-S for Windows - test version
 
 Needs 64-bit Windows 10 or 11 and a graphics driver with OpenGL 3 or newer.
 
-1. Unzip this folder somewhere you can write to (not Program Files).
+1. Unzip this folder anywhere.
 2. Start lemuroid.exe. Windows may warn that the app isn't known: More info > Run anyway.
 3. Choose your games folder. The library finds the games in it, and in the folders inside.
 
@@ -24,21 +24,22 @@ Cheats: F4 during a game, or Game > Cheats. RetroArch's are downloaded, and you 
 A folder named after its system ("PSX", "Dreamcast", "FBNeo"...) tells which system its games are for.
 Games that aren't recognized, and aren't in such a folder, don't show up in the library.
 
-Coming from the first test version? Unzip this one over it: your saves and states stay.
-
-Folders, next to lemuroid.exe:
+Your files are in Documents\Lemuroid-S (File > Open the Lemuroid-S folder), laid out as on Android:
+  ROMS      your games, if you want them there: other folders can be added in the settings
   bios      BIOS files, for the systems that need them
   saves     the games' own saves
   states    save states and autosaves
   state-previews  their pictures
-  covers    the covers that were downloaded
   cheats    each game's cheats, as RetroArch's .cht files
   remaps    optional: RetroArch's .rmp files, to change one game's buttons (remaps/FinalBurn Neo/mslug3.rmp)
-  data      the game database, part of the app
-They're laid out as in Lemuroid-S's folder on Android. Saves can be copied from there and back. States only
+  settings.ini, playtime.json   settings; favorites and play time
+What can be made or downloaded again is in AppData\Local\Lemuroid-S: covers, the games list and log.txt.
+To keep everything next to lemuroid.exe instead, make an empty file called portable.txt there.
+Test versions 1 to 7 kept it all next to lemuroid.exe: move those folders, or make that file.
+Saves can be copied from there and back. States only
 load when both devices have the same version of the core.
 
-If something goes wrong, send log.txt.
+If something goes wrong, send log.txt (Help > Show the log).
 
 Lemuroid-S is free software (GNU GPL version 3, see COPYING): https://github.com/DCaedus/Lemuroid-S
 Based on Lemuroid by Filippo Scognamiglio. The cores are libretro's, each with its own licence and source:

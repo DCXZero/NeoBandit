@@ -8,6 +8,7 @@
 #include <QFileInfo>
 #include <QHash>
 #include <QSet>
+#include <QJsonDocument>
 #include <QSqlDatabase>
 #include <QSqlError>
 #include <QSqlQuery>
@@ -18,6 +19,7 @@
 #include <optional>
 #include <stdexcept>
 
+#include "datafolder.h"
 #include "bios/bios.h"
 #include "library/filegroups.h"
 #include "library/metadata.h"
@@ -126,9 +128,9 @@ void createTables(Database& database) {
     // Files that aren't games, for a scan not to read them all again. [rules]: what decided it.
     database.query("CREATE TABLE IF NOT EXISTS notGames (path TEXT PRIMARY KEY, size INTEGER NOT NULL, modified INTEGER NOT NULL, "
                    "rules TEXT NOT NULL)");
-    database.query("CREATE TABLE IF NOT EXISTS stats (system TEXT NOT NULL, fileName TEXT NOT NULL, favorite INTEGER NOT NULL DEFAULT 0, "
-                   "lastPlayed INTEGER, seconds INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (system, fileName))");
 }
+
+QString playedKey(const Game& game) { return QString::fromStdString(game.system->id) + '/' + game.fileName; }
 
 /** What a scan reads of a file to know the game in it. */
 metadata::File describe(const QString& path, const QString& relativePath, qint64 size) {
@@ -179,18 +181,32 @@ bool isIn(const QString& path, const QString& folder) {
 
 } // namespace
 
-Library::Library(QString file, QString database, QString biosFolder)
-        : file(std::move(file)), database(std::move(database)), biosFolder(std::move(biosFolder)) {
+Library::Library(QString file, QString playedFile, QString database, QString biosFolder)
+        : file(std::move(file)), playedFile(std::move(playedFile)), database(std::move(database)), biosFolder(std::move(biosFolder)) {
     {
         Database library(this->file, false);
         createTables(library);
     }
+    loadPlayed();
     load();
 }
 
 Library::~Library() {
     cancelled = true;
     if (worker) worker->wait();
+}
+
+void Library::loadPlayed() {
+    const auto text = readFile(playedFile.toStdString());
+    if (!text) return;
+    const auto json = QJsonDocument::fromJson(QByteArray(reinterpret_cast<const char*>(text->data()), qsizetype(text->size())));
+    if (json.isObject()) {
+        played = json.object();
+        return;
+    }
+    // Not lost when the new one is written.
+    logLine("Favorites and play time can't be read: kept in playtime.json.damaged");
+    writeFile(playedFile.toStdString() + ".damaged", text->data(), text->size());
 }
 
 void Library::load() {
@@ -211,15 +227,11 @@ void Library::load() {
         game.modified = rows.value(6).toLongLong();
         list.push_back(std::move(game));
     }
-    QHash<QString, std::vector<Game*>> byName;
-    for (auto& game : list) byName[QString::fromStdString(game.system->id) + '/' + game.fileName].push_back(&game);
-    auto stats = library.query("SELECT system, fileName, favorite, lastPlayed, seconds FROM stats");
-    while (stats.next()) {
-        for (auto* game : byName.value(stats.value(0).toString() + '/' + stats.value(1).toString())) {
-            game->favorite = stats.value(2).toBool();
-            if (!stats.value(3).isNull()) game->lastPlayed = QDateTime::fromSecsSinceEpoch(stats.value(3).toLongLong());
-            game->secondsPlayed = stats.value(4).toLongLong();
-        }
+    for (auto& game : list) {
+        const auto stats = played.value(playedKey(game)).toObject();
+        game.favorite = stats.value("favorite").toBool();
+        game.lastPlayed = QDateTime::fromString(stats.value("lastPlayed").toString(), Qt::ISODate);
+        game.secondsPlayed = stats.value("seconds").toInteger();
     }
     std::sort(list.begin(), list.end(), [](const Game& a, const Game& b) {
         const int order = QString::compare(a.title, b.title, Qt::CaseInsensitive);
@@ -251,17 +263,21 @@ QHash<QString, QString> Library::systemsOf(const QSet<QString>& names) const {
     return systems;
 }
 
-void Library::saveStats(const Game& game) {
-    Database library(file, false);
-    library.query("INSERT OR REPLACE INTO stats (system, fileName, favorite, lastPlayed, seconds) VALUES (?, ?, ?, ?, ?)",
-                  {QString::fromStdString(game.system->id), game.fileName, game.favorite ? 1 : 0,
-                   game.lastPlayed.isValid() ? QVariant(game.lastPlayed.toSecsSinceEpoch()) : QVariant(), game.secondsPlayed});
+void Library::savePlayed(const Game& game) {
+    QJsonObject stats;
+    if (game.favorite) stats["favorite"] = true;
+    if (game.lastPlayed.isValid()) stats["lastPlayed"] = game.lastPlayed.toUTC().toString(Qt::ISODate);
+    if (game.secondsPlayed > 0) stats["seconds"] = game.secondsPlayed;
+    if (stats.isEmpty()) played.remove(playedKey(game));
+    else played[playedKey(game)] = stats;
+    const auto text = QJsonDocument(played).toJson();
+    if (!writeFile(playedFile.toStdString(), text.constData(), size_t(text.size()))) logLine("Favorites and play time couldn't be saved");
 }
 
 void Library::setFavorite(const QString& path, bool favorite) {
     if (auto* game = const_cast<Game*>(find(path))) {
         game->favorite = favorite;
-        saveStats(*game);
+        savePlayed(*game);
         emit changed();
     }
 }
@@ -269,7 +285,7 @@ void Library::setFavorite(const QString& path, bool favorite) {
 void Library::setPlayed(const QString& path) {
     if (auto* game = const_cast<Game*>(find(path))) {
         game->lastPlayed = QDateTime::currentDateTime();
-        saveStats(*game);
+        savePlayed(*game);
         emit changed();
     }
 }
@@ -278,7 +294,7 @@ void Library::addPlayTime(const QString& path, qint64 seconds) {
     if (seconds <= 0) return;
     if (auto* game = const_cast<Game*>(find(path))) {
         game->secondsPlayed += seconds;
-        saveStats(*game);
+        savePlayed(*game);
         emit changed();
     }
 }

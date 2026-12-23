@@ -84,11 +84,12 @@ QOpenGLContext* createContext(QWindow* window, bool coreProfile, std::pair<int, 
 } // namespace
 
 MainWindow::MainWindow(Options given, const DataFolder& data, const QString& programFolder)
-        : options(std::move(given)), data(data), settings(QString::fromStdString(files::join(data.root(), "settings.ini"))),
-          library(QString::fromStdString(files::join(data.root(), "library.sqlite")), programFolder + "/data/libretro-db.sqlite",
+        : options(std::move(given)), data(data), settings(QString::fromStdString(data.settingsFile())),
+          library(QString::fromStdString(data.libraryFile()), QString::fromStdString(data.playedFile()), programFolder + "/data/libretro-db.sqlite",
                   QString::fromStdString(data.bios())),
-          covers(QString::fromStdString(files::join(data.root(), "covers")), programFolder + "/data/covers.txt"),
+          covers(QString::fromStdString(data.covers()), programFolder + "/data/covers.txt"),
           cheatDownloads(data) {
+    data.createRoms();
     setWindowTitle(NAME);
     setAcceptDrops(true);
     // Right-clicking the toolbar would hide it: View does.
@@ -248,7 +249,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     updateLibrary();
     sidebar->setCurrentRow(settings.startScreen());
     updateActions();
-    if (!settings.gameFolders().isEmpty()) rescan();
+    rescan();
     if (!options.frames && options.game.empty() && settings.openLastGame()) QTimer::singleShot(0, this, &MainWindow::openLastGame);
     const auto last = settings.lastUpdateCheck();
     if (!options.frames && settings.updateDays() > 0 && (!last.isValid() || last.daysTo(QDateTime::currentDateTime()) >= settings.updateDays())) {
@@ -290,7 +291,7 @@ void MainWindow::createMenus() {
     });
     file->addSeparator();
     file->addAction("&Settings...", QKeySequence("Ctrl+,"), this, &MainWindow::showSettings);
-    file->addAction("Open the app's &folder", this, [this] {
+    file->addAction("Open the &Lemuroid-S folder", this, [this] {
         QDesktopServices::openUrl(QUrl::fromLocalFile(QString::fromStdString(data.root())));
     });
     file->addSeparator();
@@ -397,6 +398,7 @@ void MainWindow::createMenus() {
     auto* help = menuBar()->addMenu("&Help");
     keysAction = help->addAction("&Keys", QKeySequence(Qt::Key_F1), this, &MainWindow::showKeys);
     help->addAction("Check for &updates", this, [this] { checkForUpdates(true); });
+    help->addAction("Show the &log", this, [this] { QDesktopServices::openUrl(QUrl::fromLocalFile(QString::fromStdString(data.logFile()))); });
     help->addAction("&About", this, &MainWindow::showAbout);
     // With the menu bar hidden (full screen) their shortcuts still work.
     for (auto* menu : {file, gameMenu, viewMenu}) for (auto* action : menu->actions()) if (!action->shortcut().isEmpty()) addAction(action);
@@ -413,25 +415,27 @@ void MainWindow::createToolbar() {
         action->setToolTip(tip);
         return action;
     };
+    // The library's, the game's, the app's. They keep their places: those of no use now are grey.
     continueButton = button("play", "Continue", {}, [this] { openLastGame(); });
     button("open", "Open game", "Play a game from anywhere", [this] { chooseGame(); });
-    button("refresh", "Rescan library", "Look for new games in your folders", [this] { rescan(); });
-    gameButtons << toolbar->addSeparator();
+    button("refresh", "Rescan", "Look for new games in your folders", [this] { rescan(); });
+    toolbar->addSeparator();
     pauseButton = button("pause", "Pause", "Pause", [this] { setPaused(!paused); });
-    gameButtons << pauseButton;
-    gameButtons << button("save", "Save state", "Save state", [this] { showStates(false); });
-    gameButtons << button("load", "Load state", "Load state", [this] { showStates(true); });
-    discButton = button("disc", "Change disc", "Change the disc", [this] {
+    gameButtons << pauseButton
+                << button("save", "Save state", "Save state", [this] { showStates(false); })
+                << button("load", "Load state", "Load state", [this] { showStates(true); })
+                << button("camera", "Screenshot", "Save a screenshot", [this] { player->saveScreenshot(); })
+                << button("cheats", "Cheats", "Cheats", [this] { showCheats(); });
+    discButton = button("disc", "Change disc", "Change the disc, in games with several", [this] {
         const auto* place = toolbar->widgetForAction(discButton);
         diskMenu->popup(place->mapToGlobal(QPoint(0, place->height())));
     });
-    gameButtons << button("cheats", "Cheats", "Cheats", [this] { showCheats(); })
-                << button("camera", "Screenshot", "Save a screenshot", [this] { player->saveScreenshot(); })
-                << button("reset", "Reset", "Start the game again", [this] { player->reset(); })
+    gameButtons << button("reset", "Reset", "Start the game again", [this] { player->reset(); })
                 << button("close", "Close game", "Close the game", [this] { player->closeGame(); });
     auto* space = new QWidget;
     space->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     toolbar->addWidget(space);
+    toolbar->addSeparator();
     button("controls", "Controls", "Keys and gamepad buttons", [this] { showSettings(true); });
     button("settings", "Settings", "Settings", [this] { showSettings(); });
     button("fullscreen", "Full screen", "Full screen", [this] { setFullscreen(!fullscreen); });
@@ -622,9 +626,10 @@ void MainWindow::updateSidebar() {
 void MainWindow::updateEmptyText() {
     const bool noFolders = settings.gameFolders().isEmpty();
     const bool noGames = library.games().empty();
-    if (noFolders && noGames) empty->setText("<h2>Welcome to Lemuroid-S</h2>Choose the folder with your games, or drop a game here to play it.");
+    if (noFolders && noGames) empty->setText("<h2>Welcome to Lemuroid-S</h2>Choose the folder with your games, or put them in this one:<br>" +
+                                              QDir::toNativeSeparators(QString::fromStdString(data.roms())).toHtmlEscaped() + "<br><br>Dropping a game here plays it.");
     else if (library.scanning() && noGames) empty->setText("Looking for games...");
-    else if (noGames) empty->setText("No games were found in your folder.");
+    else if (noGames) empty->setText("No games were found in your folders.");
     else if (!search->text().isEmpty()) empty->setText("Nothing matches \"" + search->text().toHtmlEscaped() + "\".");
     else empty->setText("Nothing here yet.");
     emptyPage->findChild<QPushButton*>("addFolder")->setVisible(noGames && !library.scanning());
@@ -647,28 +652,33 @@ void MainWindow::updateActions() {
     // In a game it's for the menu.
     keysAction->setShortcut(playing ? QKeySequence() : QKeySequence(Qt::Key_F1));
     fullscreenAction->setChecked(fullscreen);
-    continueButton->setVisible(!playing);
-    discButton->setVisible(playing && disks > 1);
-    for (auto* button : gameButtons) button->setVisible(playing);
+    discButton->setEnabled(playing && disks > 1);
+    for (auto* button : gameButtons) button->setEnabled(playing);
     pauseButton->setIcon(icon(paused ? "play" : "pause"));
     pauseButton->setIconText(paused ? "Resume" : "Pause");
     pauseButton->setToolTip(paused ? "Resume" : "Pause");
     const auto* last = library.lastPlayed();
-    continueButton->setEnabled(last != nullptr);
+    continueButton->setEnabled(last != nullptr && !playing);
     continueButton->setToolTip(last != nullptr ? "Play " + last->title : "Play the last game again");
 }
 
+/** The user's, and the app's own. */
+QStringList MainWindow::folders() const {
+    auto all = settings.gameFolders();
+    const auto own = QString::fromStdString(data.roms());
+    if (QFileInfo::exists(own) && !all.contains(own)) all << own;
+    return all;
+}
+
 void MainWindow::rescan() {
-    if (settings.gameFolders().isEmpty()) return addGamesFolder();
-    library.scan(settings.gameFolders());
+    library.scan(folders());
     // There may be a connection now.
     covers.retry();
     updateEmptyText();
 }
 
 void MainWindow::rebuildLibrary() {
-    if (settings.gameFolders().isEmpty()) return addGamesFolder();
-    library.scan(settings.gameFolders(), true);
+    library.scan(folders(), true);
     covers.retry();
     updateEmptyText();
 }
@@ -757,7 +767,7 @@ void MainWindow::showSettings(bool atControls) {
     connect(&controls, &ControlsPage::listen, this, [this](const QString& gamepad) { player->listenTo(gamepad.toStdString()); });
     connect(player.get(), &Player::gamepadPressed, &controls, &ControlsPage::gamepadPressed);
     connect(player.get(), &Player::gamepadsChanged, &controls, &ControlsPage::setGamepads);
-    connect(&dialog, &SettingsDialog::foldersChanged, this, [this] { library.scan(settings.gameFolders()); updateEmptyText(); });
+    connect(&dialog, &SettingsDialog::foldersChanged, this, [this] { library.scan(folders()); updateEmptyText(); });
     const auto updateCovers = [this] {
         covers.setArtwork(settings.artwork(), settings.systemArtworks());
         covers.setDownloads(settings.downloadCovers());
@@ -1157,7 +1167,7 @@ void MainWindow::setDisks(int current, int all) {
         }
     }
     diskMenu->menuAction()->setVisible(disks > 1);
-    if (discButton != nullptr) discButton->setVisible(playing && disks > 1);
+    if (discButton != nullptr) discButton->setEnabled(playing && disks > 1);
     if (disk < diskActions->actions().size()) diskActions->actions().at(disk)->setChecked(true);
 }
 

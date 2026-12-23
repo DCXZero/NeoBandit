@@ -18,7 +18,7 @@
 
 namespace app {
 
-/** The user's choices, in settings.ini in the app's folder. Only for the window's thread. */
+/** The user's choices, in settings.ini. Only for the window's thread. */
 class Settings {
 public:
     explicit Settings(const QString& file) : store(file, QSettings::IniFormat) {}

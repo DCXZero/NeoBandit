@@ -3,10 +3,13 @@
 #include "datafolder.h"
 
 #include <algorithm>
+#include <chrono>
 #include <filesystem>
 #include <fstream>
 #include <stdexcept>
+#include <thread>
 
+#include "catalog/catalog.h"
 #include "util/files.h"
 
 namespace fs = std::filesystem;
@@ -25,25 +28,39 @@ std::string created(const std::string& folder) {
 
 } // namespace
 
-DataFolder::DataFolder(std::string root) : path(std::move(root)) {
-    created(path);
+DataFolder::DataFolder(std::string root, std::string localFolder) : path(std::move(root)), local(std::move(localFolder)) {
+    for (const auto& folder : {path, local}) {
+        created(folder);
+        const char test = 0;
+        const auto testFile = join(folder, "write-test.tmp");
+        if (!writeFile(testFile, &test, 1)) throw std::runtime_error("Can't write to the folder " + folder);
+        lemuroid::files::remove(testFile);
+    }
     created(bios());
-    const char test = 0;
-    const auto testFile = join(path, "write-test.tmp");
-    if (!writeFile(testFile, &test, 1)) throw std::runtime_error("Can't write to the folder " + path);
-    lemuroid::files::remove(testFile);
 }
+
+void DataFolder::createRoms() const {
+    std::error_code error;
+    if (fs::exists(pathOf(roms()), error) || error) return;
+    for (const auto& system : lemuroid::catalog::allSystems()) created(join(roms(), system.romFolder));
+}
+
+std::string DataFolder::roms() const { return join(path, "ROMS"); }
 
 std::string DataFolder::bios() const { return join(path, "bios"); }
 std::string DataFolder::saves(const std::string& system) const { return created(join(join(path, "saves"), system)); }
 std::string DataFolder::states(const std::string& system) const { return created(join(join(path, "states"), system)); }
 std::string DataFolder::cheats(const std::string& system) const { return created(join(join(path, "cheats"), system)); }
 std::string DataFolder::previews(const std::string& core) const { return created(join(join(path, "state-previews"), core)); }
-std::string DataFolder::logFile() const { return join(path, "log.txt"); }
-std::string DataFolder::startFile() const { return join(path, "starting.txt"); }
+std::string DataFolder::logFile() const { return join(local, "log.txt"); }
+std::string DataFolder::settingsFile() const { return join(path, "settings.ini"); }
+std::string DataFolder::playedFile() const { return join(path, "playtime.json"); }
+std::string DataFolder::libraryFile() const { return join(local, "library.sqlite"); }
+std::string DataFolder::covers() const { return join(local, "covers"); }
+std::string DataFolder::startFile() const { return join(local, "starting.txt"); }
 
 std::string DataFolder::newCache() const {
-    const auto cache = join(path, "cache");
+    const auto cache = join(local, "cache");
     std::error_code error;
     fs::remove_all(pathOf(cache), error);
     return created(cache);
@@ -72,9 +89,14 @@ bool writeFile(const std::string& path, const void* data, size_t size) {
         }
     }
     std::error_code error;
-    fs::rename(pathOf(temporary), pathOf(path), error);
-    if (error) lemuroid::files::remove(temporary);
-    return !error;
+    // OneDrive and antivirus programs hold a file for a moment after it changes.
+    for (int attempt = 0; attempt < 10; attempt++) {
+        fs::rename(pathOf(temporary), pathOf(path), error);
+        if (!error) return true;
+        std::this_thread::sleep_for(std::chrono::milliseconds(30));
+    }
+    lemuroid::files::remove(temporary);
+    return false;
 }
 
 std::vector<std::string> fileNames(const std::string& folder) {

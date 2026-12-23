@@ -77,6 +77,7 @@ private:
     void updateActions();
     void rescan();
     void rebuildLibrary();
+    QStringList folders() const;
     void openLastGame();
     void importSaves(const QString& source);
     void checkForUpdates(bool asked);
@@ -143,7 +144,7 @@ private:
     QToolBar* toolbar = nullptr;
     /** Its buttons for the library, and for a game. */
     QList<QAction*> gameButtons;
-    /** Only in games with several. */
+    /** For games with several. */
     QAction* discButton = nullptr;
     QAction* continueButton = nullptr;
     QAction* pauseButton = nullptr;

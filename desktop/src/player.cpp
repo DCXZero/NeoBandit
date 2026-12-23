@@ -561,17 +561,19 @@ std::string Player::fpsText(double seconds, uint32_t emulated, uint32_t pictures
         if (!value) return std::string();
         return colored(std::to_string(std::lround(*value)) + "\u00b0C", *value < warm ? GREEN : *value < hot ? YELLOW : *value < tooHot ? ORANGE : RED);
     };
+    // As on Android: the names on the left, the values on the right.
     std::string table = "<table cellspacing=\"0\" cellpadding=\"0\">";
-    // How much, and next to it how hot, or the app's own part of the memory.
-    const auto row = [&](const char* name, const std::string& much, const std::string& more = {}) {
-        if (much.empty() && more.empty()) return;
-        table += "<tr><td>" + colored(name, DIM) + "&nbsp;&nbsp;&nbsp;</td><td align=\"right\">" + much + "</td><td align=\"right\">&nbsp;&nbsp;&nbsp;" + more + "</td></tr>";
+    const auto row = [&](const char* name, const std::string& first, const std::string& second = {}) {
+        if (first.empty() && second.empty()) return;
+        const auto* space = first.empty() || second.empty() ? "" : "&nbsp;&nbsp;&nbsp;";
+        table += "<tr><td>" + colored(name, DIM) + "&nbsp;&nbsp;&nbsp;</td><td align=\"right\">" + first + space + second + "</td></tr>";
     };
+    const auto of = [&](const char* whose, const std::string& much) { return much.empty() ? much : colored(whose, DIM) + "&nbsp;" + much; };
     row("FPS", fpsNumber);
     row("Speed", speedNumber);
     row("CPU", number(load.cpu, "%", 75, 90), degrees(load.cpuTemperature, 70, 85, 95));
     row("GPU", number(load.gpu, "%", 75, 90), degrees(load.gpuTemperature, 65, 80, 90));
-    row("RAM", number(load.allMemory, "%", 75, 90), number(load.appMemory, "% app", 75, 90));
+    row("RAM", of("App", number(load.appMemory, "%", 75, 90)), of("Device", number(load.allMemory, "%", 75, 90)));
     return table + "</table>";
 }
 

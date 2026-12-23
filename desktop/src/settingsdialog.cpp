@@ -190,6 +190,7 @@ QWidget* SettingsDialog::libraryPage() {
     auto* folders = new QListWidget;
     for (const auto& folder : settings.gameFolders()) folders->addItem(QDir::toNativeSeparators(folder));
     layout->addWidget(folders, 1);
+    layout->addWidget(note("Games in " + native(data.roms()) + " are found too."));
     auto save = [this, folders] {
         QStringList list;
         for (int i = 0; i < folders->count(); i++) list << QDir::fromNativeSeparators(folders->item(i)->text());
@@ -363,7 +364,7 @@ QWidget* SettingsDialog::gamesPage() {
         strength->setEnabled(on);
     }));
     form->addRow("Rumble strength", strength);
-    form->addRow("", check("Pause when another window is in front", settings.pauseInBackground(), [this](bool on) { settings.setPauseInBackground(on); }));
+    form->addRow("", check("Pause on focus loss", settings.pauseInBackground(), [this](bool on) { settings.setPauseInBackground(on); }));
     return page;
 }
 

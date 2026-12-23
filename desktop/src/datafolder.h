@@ -8,17 +8,23 @@
 #include <vector>
 
 /**
- * The app's files, in one folder laid out as Lemuroid-S's on Android (bios, saves/<system>,
- * states/<system>), so that folder can be copied from a phone and back. Paths are UTF-8.
+ * The app's files. What matters is in one folder laid out as Lemuroid-S's on Android (ROMS, bios, saves/<system>,
+ * states/<system>), so that folder can be copied from a phone and back. What can be made or downloaded
+ * again is in another one: the first is in Documents, which OneDrive often syncs, and that can damage a
+ * database in use. Paths are UTF-8.
  */
 namespace app {
 
 class DataFolder {
 public:
-    /** Creates what's missing in [root]. Throws if it can't be written to. */
-    explicit DataFolder(std::string root);
+    /** Creates what's missing. Throws if they can't be written to. [local]: for what can be made again. */
+    DataFolder(std::string root, std::string local);
 
     const std::string& root() const { return path; }
+    /** For games, looked in besides the user's own folders. */
+    std::string roms() const;
+    /** Makes it the first time, with a folder for each system as on Android. */
+    void createRoms() const;
     std::string bios() const;
     /** saves/<system>, created. */
     std::string saves(const std::string& system) const;
@@ -30,12 +36,17 @@ public:
     std::string previews(const std::string& core) const;
     /** An empty folder for a game taken out of its zip. */
     std::string newCache() const;
+    std::string settingsFile() const;
+    /** Favorites and play time. */
+    std::string playedFile() const;
+    std::string libraryFile() const;
+    std::string covers() const;
     std::string logFile() const;
     /** Says that a game is starting from its autosave (see Session). */
     std::string startFile() const;
 
 private:
-    std::string path;
+    std::string path, local;
 };
 
 std::optional<std::vector<uint8_t>> readFile(const std::string& path);

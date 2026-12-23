@@ -7,6 +7,7 @@
 
 #include <QApplication>
 #include <QDir>
+#include <QFileInfo>
 #include <QIcon>
 #include <QMessageBox>
 #include <QStandardPaths>
@@ -22,6 +23,7 @@
 #include "core.h"
 #include "gamefile.h"
 #include "mainwindow.h"
+#include "messages.h"
 #include "platform_sdl.h"
 #include "savesimport.h"
 #include "util/files.h"
@@ -55,7 +57,7 @@ int checkCores(const std::string& folder) {
 
 /** For automatic tests: the games found in a folder. */
 int listGames(const std::string& folder, const app::DataFolder& data, const QString& program) {
-    app::Library library(QString::fromStdString(lemuroid::files::join(data.root(), "library.sqlite")), program + "/data/libretro-db.sqlite",
+    app::Library library(QString::fromStdString(data.libraryFile()), QString::fromStdString(data.playedFile()), program + "/data/libretro-db.sqlite",
                          QString::fromStdString(data.bios()));
     QObject::connect(&library, &app::Library::scanFinished, qApp, [&](const QString& problem) {
         for (const auto& game : library.games()) {
@@ -69,12 +71,31 @@ int listGames(const std::string& folder, const app::DataFolder& data, const QStr
 
 /** For automatic tests: imports the saves in a folder or zip, for the games of the last --list-games. */
 int importSaves(const std::string& source, const app::DataFolder& data, const QString& program) {
-    const app::Library library(QString::fromStdString(lemuroid::files::join(data.root(), "library.sqlite")), program + "/data/libretro-db.sqlite",
+    const app::Library library(QString::fromStdString(data.libraryFile()), QString::fromStdString(data.playedFile()), program + "/data/libretro-db.sqlite",
                                QString::fromStdString(data.bios()));
     const auto result = app::importSaves(QString::fromStdString(source), data, library, library.games());
     app::logLine("imported " + std::to_string(result.saves) + " saves, " + std::to_string(result.states) + " states, skipped " +
                  std::to_string(result.skipped) + ", unknown " + std::to_string(result.unknown));
     return result.failed ? 1 : 0;
+}
+
+/**
+ * Documents/Lemuroid-S, and AppData/Local/Lemuroid-S for what can be made again. All in one place with --data,
+ * or next to the program when there is a file called portable.txt there.
+ */
+std::unique_ptr<app::DataFolder> findData(const std::string& asked, const QString& program, std::string& problem) {
+    if (!asked.empty()) return std::make_unique<app::DataFolder>(asked, asked);
+    if (QFileInfo::exists(program + "/portable.txt")) return std::make_unique<app::DataFolder>(program.toStdString(), program.toStdString());
+    const auto in = [](QStandardPaths::StandardLocation place) { return (QStandardPaths::writableLocation(place) + '/' + QCoreApplication::applicationName()).toStdString(); };
+    const auto documents = in(QStandardPaths::DocumentsLocation), local = in(QStandardPaths::GenericDataLocation);
+    try {
+        return std::make_unique<app::DataFolder>(documents, local);
+    } catch (const std::exception&) {
+        // Windows' ransomware protection keeps unknown programs out of Documents.
+        problem = "Lemuroid-S can't write to " + QDir::toNativeSeparators(QString::fromStdString(documents)).toStdString() +
+                  "\n\nYour saves and settings are in this folder until it can:\n" + QDir::toNativeSeparators(QString::fromStdString(local)).toStdString();
+        return std::make_unique<app::DataFolder>(local, local);
+    }
 }
 
 /** The whole path: a core may change the folder the program is in. */
@@ -128,19 +149,14 @@ int main(int argc, char** argv) {
 
     try {
         const auto program = QCoreApplication::applicationDirPath();
-        std::unique_ptr<app::DataFolder> data;
-        try {
-            data = std::make_unique<app::DataFolder>(options.dataFolder.empty() ? program.toStdString() : options.dataFolder);
-        } catch (const std::exception&) {
-            if (!options.dataFolder.empty()) throw;
-            // Put where programs can't write (Program Files): the user's own folder.
-            data = std::make_unique<app::DataFolder>(clean(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)));
-        }
+        std::string problem;
+        const auto data = findData(options.dataFolder, program, problem);
         app::openLog(data->logFile());
         if (!gamesToList.empty()) return listGames(gamesToList, *data, program);
         if (!savesToImport.empty()) return importSaves(savesToImport, *data, program);
         app::MainWindow window(options, *data, program);
         window.show();
+        if (!problem.empty() && !options.frames) app::warn(&window, QString::fromStdString(problem));
         if (!options.game.empty()) window.openGame(QString::fromStdString(options.game));
         return QCoreApplication::exec();
     } catch (const std::exception& problem) {
