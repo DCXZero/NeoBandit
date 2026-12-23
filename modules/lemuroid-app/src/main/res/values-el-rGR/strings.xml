@@ -195,8 +195,8 @@
     <string name="update_download_failed">Δεν ήταν δυνατή η λήψη της ενημέρωσης. Ανοίγει το GitHub.</string>
     <string name="settings_title_language">Γλώσσα</string>
     <string name="settings_description_language">Επιλέξτε τη γλώσσα της εφαρμογής, ανεξάρτητα από τη γλώσσα της συσκευής</string>
-    <string name="settings_title_pure_black">Καθαρό μαύρο</string>
-    <string name="settings_description_pure_black">Μαύρα φόντα για οθόνες OLED</string>
+    <string name="settings_title_background_tint">Χρωματισμένο φόντο</string>
+    <string name="settings_description_background_tint">Απαλό φως στο χρώμα του θέματος στο φόντο της εφαρμογής</string>
     <string name="fast_forward_audio_names_normal">Κανονικός</string>
     <string name="fast_forward_audio_names_mute">Σίγαση</string>
     <string name="fast_forward_audio_names_lower">Χαμηλότερη ένταση</string>
@@ -352,6 +352,7 @@
     <string name="settings_title_theme">Θέμα</string>
     <string name="theme_system">Όπως το σύστημα</string>
     <string name="theme_dark">Σκούρο</string>
+    <string name="theme_black">Καθαρό μαύρο (OLED)</string>
     <string name="theme_light">Ανοιχτό</string>
     <string name="setup_theme_message">Επιλέξτε σκούρα ή ανοιχτή εμφάνιση ή ακολουθήστε τη ρύθμιση του τηλεφώνου. Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις.</string>
     <string name="update_mobile_data_message">Χρησιμοποιούνται δεδομένα κινητής και η Εξοικονόμηση δεδομένων είναι ενεργή. Θέλετε να κατεβάσετε την ενημέρωση με δεδομένα κινητής;</string>

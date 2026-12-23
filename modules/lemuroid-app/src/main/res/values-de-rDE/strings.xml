@@ -195,8 +195,8 @@
     <string name="update_download_failed">Das Update konnte nicht heruntergeladen werden. Stattdessen wird GitHub geöffnet.</string>
     <string name="settings_title_language">Sprache</string>
     <string name="settings_description_language">Sprache der App unabhängig von der Gerätesprache wählen</string>
-    <string name="settings_title_pure_black">Reines Schwarz</string>
-    <string name="settings_description_pure_black">Schwarze Hintergründe für OLED-Bildschirme</string>
+    <string name="settings_title_background_tint">Getönter Hintergrund</string>
+    <string name="settings_description_background_tint">Ein sanftes Licht in der Designfarbe auf dem Hintergrund der App</string>
     <string name="fast_forward_audio_names_normal">Normal</string>
     <string name="fast_forward_audio_names_mute">Stumm</string>
     <string name="fast_forward_audio_names_lower">Leiser</string>
@@ -352,6 +352,7 @@
     <string name="settings_title_theme">Design</string>
     <string name="theme_system">Wie System</string>
     <string name="theme_dark">Dunkel</string>
+    <string name="theme_black">Reines Schwarz (OLED)</string>
     <string name="theme_light">Hell</string>
     <string name="setup_theme_message">Wähle ein dunkles oder helles Design oder folge der Einstellung deines Handys. Du kannst das später in den Einstellungen ändern.</string>
     <string name="update_mobile_data_message">Mobile Daten werden genutzt und der Datensparmodus ist an. Möchtest du das Update über mobile Daten herunterladen?</string>

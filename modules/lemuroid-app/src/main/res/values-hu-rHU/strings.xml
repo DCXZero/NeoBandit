@@ -58,8 +58,8 @@
     <string name="update_download_failed">Nem sikerült letölteni a frissítést. Helyette a GitHub nyílik meg.</string>
     <string name="settings_title_language">Nyelv</string>
     <string name="settings_description_language">Az alkalmazás nyelve az eszköz nyelvétől függetlenül</string>
-    <string name="settings_title_pure_black">Tiszta fekete</string>
-    <string name="settings_description_pure_black">Fekete hátterek OLED kijelzőkhöz</string>
+    <string name="settings_title_background_tint">Színezett háttér</string>
+    <string name="settings_description_background_tint">A téma színének lágy fénye az alkalmazás hátterén</string>
     <string name="fast_forward_audio_names_normal">Normál</string>
     <string name="fast_forward_audio_names_mute">Némítás</string>
     <string name="fast_forward_audio_names_lower">Halkabb</string>
@@ -333,6 +333,7 @@
     <string name="settings_title_theme">Téma</string>
     <string name="theme_system">Rendszer szerint</string>
     <string name="theme_dark">Sötét</string>
+    <string name="theme_black">Tiszta fekete (OLED)</string>
     <string name="theme_light">Világos</string>
     <string name="setup_theme_message">Válassz sötét vagy világos megjelenést, vagy kövesd a telefon beállítását. Később a Beállításokban módosíthatod.</string>
     <string name="update_mobile_data_message">Mobiladatot használsz, és az Adatforgalom-csökkentő be van kapcsolva. Letöltöd a frissítést mobiladaton?</string>

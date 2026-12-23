@@ -195,8 +195,8 @@
     <string name="update_download_failed">无法下载更新，将改为打开 GitHub。</string>
     <string name="settings_title_language">语言</string>
     <string name="settings_description_language">单独选择应用的语言，不受设备语言影响</string>
-    <string name="settings_title_pure_black">纯黑</string>
-    <string name="settings_description_pure_black">黑色背景，适合 OLED 屏幕</string>
+    <string name="settings_title_background_tint">背景着色</string>
+    <string name="settings_description_background_tint">在应用背景上添加主题颜色的柔和光线</string>
     <string name="fast_forward_audio_names_normal">正常</string>
     <string name="fast_forward_audio_names_mute">静音</string>
     <string name="fast_forward_audio_names_lower">降低音量</string>
@@ -352,6 +352,7 @@
     <string name="settings_title_theme">主题</string>
     <string name="theme_system">跟随系统</string>
     <string name="theme_dark">深色</string>
+    <string name="theme_black">纯黑 (OLED)</string>
     <string name="theme_light">浅色</string>
     <string name="setup_theme_message">选择深色或浅色外观，或跟随手机设置。你可以稍后在设置中更改。</string>
     <string name="update_mobile_data_message">正在使用移动数据，且流量节省程序已开启。要使用移动数据下载更新吗？</string>

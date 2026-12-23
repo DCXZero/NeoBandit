@@ -196,8 +196,8 @@
     <string name="update_download_failed">アップデートをダウンロードできませんでした。代わりに GitHub を開きます。</string>
     <string name="settings_title_language">言語</string>
     <string name="settings_description_language">端末とは別に、アプリの言語を選びます</string>
-    <string name="settings_title_pure_black">純黒</string>
-    <string name="settings_description_pure_black">OLED 画面向けの黒い背景</string>
+    <string name="settings_title_background_tint">背景に色を付ける</string>
+    <string name="settings_description_background_tint">アプリの背景にテーマカラーの柔らかな光を加えます</string>
     <string name="fast_forward_audio_names_normal">通常</string>
     <string name="fast_forward_audio_names_mute">ミュート</string>
     <string name="fast_forward_audio_names_lower">音量を下げる</string>
@@ -355,6 +355,7 @@
     <string name="settings_title_theme">テーマ</string>
     <string name="theme_system">システムに従う</string>
     <string name="theme_dark">ダーク</string>
+    <string name="theme_black">純黒 (OLED)</string>
     <string name="theme_light">ライト</string>
     <string name="setup_theme_message">ダークかライト、またはスマートフォンの設定に従うかを選びます。あとで設定から変更できます。</string>
     <string name="update_mobile_data_message">モバイルデータを使用中で、データセーバーがオンです。モバイルデータでアップデートをダウンロードしますか？</string>

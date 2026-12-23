@@ -26,18 +26,18 @@ import com.swordfish.lemuroid.app.shared.systems.MetaSystemInfo
 /**
  * NeoBandit: the system's icon (RetroArch's Retrosystem theme, in colour) on a neutral tile that
  * follows the theme, with a soft light of the accent colour from the top (like the page's
- * corner lights; none on pure black).
+ * corner lights; none when those are off).
  */
 @Composable
 fun LemuroidSystemImage(system: MetaSystemInfo) {
     val colors = MaterialTheme.colorScheme
     val tile = colors.surfaceContainerHigh
     val light = tile.luminance() > 0.5f
-    // Pure black stays black: no top light.
+    // Plain and pure black backgrounds have no light, here either.
     val topLight = if (light) colors.primaryContainer else colors.primary
     val topLightAlpha =
         when {
-            LocalPureBlack.current -> 0f
+            !LocalBackgroundTint.current -> 0f
             light -> TOP_LIGHT_LIGHT
             else -> TOP_LIGHT_DARK
         }

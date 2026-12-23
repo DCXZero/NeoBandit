@@ -72,6 +72,7 @@ import com.swordfish.lemuroid.app.mobile.feature.systems.MetaSystemsViewModel
 import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppNightMode
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalBackgroundTint
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_SYSTEM
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.ThemedSystemBars
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberStringPreference
@@ -605,17 +606,18 @@ private const val START_SCREEN_SYSTEMS = "systems"
 /**
  * NeoBandit: the page background with a soft glow of the theme's accent colour from the top-left
  * corner and a fainter one from the bottom-right, for a little depth. A static gradient, so it costs
- * no battery. Pure black mode keeps a plain black background.
+ * no battery. None with Tint background off or the black theme.
  */
 @Composable
 internal fun Modifier.softCornerLight(): Modifier {
     val colors = MaterialTheme.colorScheme
     val background = colors.background
     val light = colors.primaryContainer
+    val tint = LocalBackgroundTint.current
     val strength = if (background.luminance() > 0.5f) LIGHT_THEME_GLOW else DARK_THEME_GLOW
     return drawBehind {
         drawRect(background)
-        if (background == androidx.compose.ui.graphics.Color.Black) return@drawBehind
+        if (!tint) return@drawBehind
 
         fun glow(
             center: Offset,

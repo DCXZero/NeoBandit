@@ -200,8 +200,8 @@
     <string name="update_download_failed">Impossibile scaricare l\'aggiornamento. Apertura di GitHub.</string>
     <string name="settings_title_language">Lingua</string>
     <string name="settings_description_language">Scegli la lingua dell\'app, separata da quella del dispositivo</string>
-    <string name="settings_title_pure_black">Nero puro</string>
-    <string name="settings_description_pure_black">Sfondi neri, per schermi OLED</string>
+    <string name="settings_title_background_tint">Sfondo colorato</string>
+    <string name="settings_description_background_tint">Una luce tenue del colore del tema sullo sfondo dell\'app</string>
     <string name="fast_forward_audio_names_normal">Normale</string>
     <string name="fast_forward_audio_names_mute">Muto</string>
     <string name="fast_forward_audio_names_lower">Volume ridotto</string>
@@ -352,6 +352,7 @@
     <string name="settings_title_theme">Tema</string>
     <string name="theme_system">Come il sistema</string>
     <string name="theme_dark">Scuro</string>
+    <string name="theme_black">Nero puro (OLED)</string>
     <string name="theme_light">Chiaro</string>
     <string name="setup_theme_message">Scegli un aspetto scuro o chiaro, oppure segui l\'impostazione del telefono. Puoi cambiarlo più tardi nelle Impostazioni.</string>
     <string name="update_mobile_data_message">Stai usando i dati mobili e il Risparmio dati è attivo. Vuoi scaricare l\'aggiornamento con i dati mobili?</string>

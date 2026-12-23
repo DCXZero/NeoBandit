@@ -163,6 +163,7 @@ import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidCoverImage
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidLayout
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalDarkTheme
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalPureBlack
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_LIGHT
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_SYSTEM
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.appColorScheme
@@ -1541,13 +1542,14 @@ private fun SettingsScreen(
         }
         item("theme") { ThemeRow { choice = it } }
         item("color") { ThemeColorRow { choice = it } }
-        item("black") {
+        item("tint") {
             SwitchRow(
-                R.string.pref_key_pure_black,
-                R.string.settings_title_pure_black,
-                R.string.settings_description_pure_black,
+                R.string.pref_key_background_tint,
+                R.string.settings_title_background_tint,
+                R.string.settings_description_background_tint,
                 Icons.Filled.Contrast,
-                enabled = LocalDarkTheme.current,
+                default = true,
+                enabled = !LocalPureBlack.current,
             )
         }
         item("artwork") {
