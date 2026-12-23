@@ -50,6 +50,11 @@ jobs:
             -DNEOBANDIT_GOOGLE_CLIENT_ID="$GOOGLE_CLIENT_ID" -DNEOBANDIT_GOOGLE_CLIENT_SECRET="$GOOGLE_CLIENT_SECRET"
           ninja -C build-desktop neobandit
           x86_64-w64-mingw32-strip build-desktop/neobandit.exe
+          if grep -aq apps.googleusercontent.com build-desktop/neobandit.exe && [ -n "$GOOGLE_CLIENT_SECRET" ]; then
+            echo "::notice::Built with cloud saves"
+          else
+            echo "::warning::No GOOGLE_DESKTOP_CLIENT_ID or GOOGLE_DESKTOP_CLIENT_SECRET: built without cloud saves"
+          fi
       - name: Add the cores
         run: desktop/package-windows.sh build-desktop/neobandit.exe neobandit-windows.zip
       - uses: actions/upload-artifact@v7
