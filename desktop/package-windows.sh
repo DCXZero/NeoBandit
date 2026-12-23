@@ -29,7 +29,7 @@ for name in "${names[@]}"; do
 done
 
 APP="$WORK/Lemuroid-S"
-mkdir -p "$APP/cores" "$APP/bios" "$APP/data"
+mkdir -p "$APP/cores" "$APP/data"
 cp "$EXE" "$APP/lemuroid.exe"
 for name in "${names[@]}"; do cp "$CORES/${name}_libretro.dll" "$APP/cores/"; done
 cp "$REPO/modules/lemuroid-metadata-libretro-db/src/main/assets/"{libretro-db.sqlite,covers.txt} "$APP/data/"
