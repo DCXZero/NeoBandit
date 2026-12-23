@@ -58,6 +58,7 @@ qt_add_executable(neobandit WIN32
         src/coversimport.cpp
         src/datafolder.cpp
         src/detailspanel.cpp
+        src/drive.cpp
         src/gamefile.cpp
         src/gamelist.cpp
         src/gamemenu.cpp
@@ -86,6 +87,13 @@ qt_add_executable(neobandit WIN32
         src/updates.cpp
 )
 target_compile_options(neobandit PRIVATE -Wall -Wextra)
+# Cloud saves: a "Desktop app" client from Google Cloud, of the project that Android's is in. Without it the app doesn't offer them.
+set(NEOBANDIT_GOOGLE_CLIENT_ID "" CACHE STRING "Google's client id")
+set(NEOBANDIT_GOOGLE_CLIENT_SECRET "" CACHE STRING "Google's client secret, which isn't really one in a program people have")
+if(NEOBANDIT_GOOGLE_CLIENT_ID)
+    target_compile_definitions(neobandit PRIVATE NEOBANDIT_GOOGLE_CLIENT_ID="${NEOBANDIT_GOOGLE_CLIENT_ID}"
+            NEOBANDIT_GOOGLE_CLIENT_SECRET="${NEOBANDIT_GOOGLE_CLIENT_SECRET}")
+endif()
 target_link_libraries(neobandit PRIVATE libretrodroid_core lemuroid_shared SDL3::SDL3-static
         Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network Qt6::Sql ${CMAKE_DL_LIBS})
 if(WIN32)
@@ -108,8 +116,9 @@ add_custom_command(TARGET neobandit POST_BUILD
 # cmake -DNEOBANDIT_TESTS=ON, then run neobandit_tests.
 option(NEOBANDIT_TESTS "Build the controls' tests" OFF)
 if(NEOBANDIT_TESTS)
-    add_executable(neobandit_tests tests/controls_test.cpp tests/linuxgpu_test.cpp tests/coversimport_test.cpp tests/microphone_test.cpp
-            src/bindings.cpp src/controls.cpp src/coversimport.cpp src/linuxgpu.cpp src/microphone.cpp)
+    add_executable(neobandit_tests tests/controls_test.cpp tests/linuxgpu_test.cpp tests/coversimport_test.cpp tests/drive_test.cpp tests/microphone_test.cpp
+            src/bindings.cpp src/controls.cpp src/coversimport.cpp src/datafolder.cpp src/drive.cpp src/linuxgpu.cpp
+            src/microphone.cpp)
     target_include_directories(neobandit_tests PRIVATE src ${REPO}/native/shared/third_party)
-    target_link_libraries(neobandit_tests PRIVATE libretrodroid_core lemuroid_shared SDL3::SDL3-static Qt6::Core)
+    target_link_libraries(neobandit_tests PRIVATE libretrodroid_core lemuroid_shared SDL3::SDL3-static Qt6::Core Qt6::Network)
 endif()

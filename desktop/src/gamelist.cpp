@@ -2,10 +2,16 @@
 // NeoBandit.
 #include "gamelist.h"
 
+#include <QCryptographicHash>
 #include <QLocale>
 #include <QPainter>
 #include <QPainterPath>
 #include <QScrollBar>
+#include <QtEndian>
+
+#include <algorithm>
+#include <cmath>
+#include <limits>
 
 #include "texts.h"
 
@@ -14,6 +20,10 @@ namespace app {
 namespace {
 
 constexpr int RECENT_GAMES_DAYS = 90;
+constexpr int DISCOVER_GAMES = 30;
+/** Out of 100, when a game's isn't known; and how much more makes it twice as likely to be picked. */
+constexpr int UNKNOWN_SCORE = 30;
+constexpr double SCORE_DOUBLING = 12.5;
 constexpr int PADDING = 8;
 /** Over and under each row's cover. */
 constexpr int ROW_PADDING = 4;
@@ -31,6 +41,24 @@ bool isRecent(const Game& game) {
 }
 
 bool hasPlayTime(const Game& game) { return !playTime(game.secondsPlayed).isEmpty(); }
+
+QStringList discoverGames(const std::vector<Game>& games, const QDate& day) {
+    std::vector<std::pair<double, const Game*>> order;
+    for (const auto& game : games) {
+        if (game.lastPlayed.isValid()) continue;
+        // A weighted random key (Efraimidis-Spirakis): the highest win. Each game's number depends only on the day and its name.
+        const auto text = QString::number(day.toJulianDay()) + '/' + QString::fromStdString(game.system->id) + '/' + game.fileName;
+        const auto hash = QCryptographicHash::hash(text.toUtf8(), QCryptographicHash::Md5);
+        const double random = (double(qFromBigEndian<quint32>(hash.constData())) + 1) / (double(std::numeric_limits<quint32>::max()) + 2);
+        const double weight = std::pow(2.0, (game.score.value_or(UNKNOWN_SCORE) - 50) / SCORE_DOUBLING);
+        order.emplace_back(std::log(random) / weight, &game);
+    }
+    const auto end = order.begin() + std::ptrdiff_t(std::min(order.size(), size_t(DISCOVER_GAMES)));
+    std::partial_sort(order.begin(), end, order.end(), [](const auto& one, const auto& other) { return one.first > other.first; });
+    QStringList paths;
+    for (auto place = order.begin(); place != end; ++place) paths << place->second->path;
+    return paths;
+}
 
 QStringList playedTexts(const Game& game) {
     QStringList texts;
@@ -68,6 +96,12 @@ void GameFilter::search(const QString& text) {
     invalidate();
 }
 
+void GameFilter::setDiscover(const QStringList& games) {
+    discover.clear();
+    for (const auto& path : games) discover.insert(path, int(discover.size()));
+    invalidate();
+}
+
 bool GameFilter::filterAcceptsRow(int row, const QModelIndex&) const {
     const auto& game = gameAt(row);
     switch (kind) {
@@ -77,10 +111,11 @@ bool GameFilter::filterAcceptsRow(int row, const QModelIndex&) const {
             if (!isRecent(game)) return false;
             break;
         case Kind::MostPlayed: if (!hasPlayTime(game)) return false; break;
+        case Kind::Discover: if (!discover.contains(game.path)) return false; break;
         case Kind::Group: if (systemGroup(*game.system) != group) return false; break;
     }
     return std::all_of(words.begin(), words.end(), [&](const QString& word) {
-        return game.title.contains(word, Qt::CaseInsensitive) || game.fileName.contains(word, Qt::CaseInsensitive);
+        return game.title.contains(word, Qt::CaseInsensitive) || game.usualTitle.contains(word, Qt::CaseInsensitive) || game.fileName.contains(word, Qt::CaseInsensitive);
     });
 }
 
@@ -90,6 +125,7 @@ bool GameFilter::lessThan(const QModelIndex& left, const QModelIndex& right) con
     if (kind == Kind::MostPlayed && gameAt(left.row()).secondsPlayed != gameAt(right.row()).secondsPlayed) {
         return gameAt(left.row()).secondsPlayed > gameAt(right.row()).secondsPlayed;
     }
+    if (kind == Kind::Discover) return discover.value(gameAt(left.row()).path) < discover.value(gameAt(right.row()).path);
     return left.row() < right.row();
 }
 

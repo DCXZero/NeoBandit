@@ -37,6 +37,7 @@
 #include "saves/saves.h"
 #include "card.h"
 #include "covers.h"
+#include "drive.h"
 #include "keys.h"
 #include "messages.h"
 #include "microphone.h"
@@ -162,9 +163,9 @@ QPushButton* plainButton(const QString& name) {
 
 } // namespace
 
-SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, const std::vector<Controls::Gamepad>& gamepads,
+SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, Drive& drive, const std::vector<Controls::Gamepad>& gamepads,
                                const catalog::GameSystem* playing, QWidget* parent)
-        : QDialog(parent), settings(settings), data(data), controlsPage(new ControlsPage(settings, gamepads, playing)), playing(playing) {
+        : QDialog(parent), settings(settings), data(data), drive(drive), controlsPage(new ControlsPage(settings, gamepads, playing)), playing(playing) {
     setWindowTitle("Settings");
     // The controls need the most, and all of it fits on a 720p screen.
     const auto room = parentWidget()->screen()->availableSize();
@@ -187,6 +188,7 @@ SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, const
     add("Filter and artwork", bySystemPage());
     add("Core settings", coresPage());
     add("BIOS files", biosPage());
+    if (drive.available()) add(text("settings_title_save_sync"), drivePage());
     // Last: see showControls().
     add("Controls", controlsPage);
     connect(names, &QListWidget::currentRowChanged, pages, &QStackedWidget::setCurrentIndex);
@@ -341,7 +343,7 @@ QWidget* SettingsDialog::generalPage() {
         emit themeChanged();
     }));
     auto* start = new Card("Start");
-    start->row("Start screen", choice({{0, "All games"}, {1, "Favorites"}, {2, "Recent"}, {3, "Most played"}}, settings.startScreen(),
+    start->row("Start screen", choice({{0, "All games"}, {1, "Favorites"}, {2, "Recent"}, {3, "Most played"}, {4, "Discover"}}, settings.startScreen(),
                                      [this](const QVariant& kind) { settings.setStartScreen(kind.toInt()); }));
     start->add(check("Open the last game when the app starts", settings.openLastGame(), [this](bool on) { settings.setOpenLastGame(on); }));
     auto* screenshots = new QLineEdit(QDir::toNativeSeparators(settings.screenshots()));
@@ -384,6 +386,68 @@ QWidget* SettingsDialog::generalPage() {
     for (auto* card : {look, start, pictures, updates}) layout->addWidget(card);
     layout->addStretch();
     layout->addWidget(reset, 0, Qt::AlignLeft);
+    return scrolling(page);
+}
+
+QWidget* SettingsDialog::drivePage() {
+    auto* account = new Card("Google Drive");
+    auto* state = new QLabel;
+    state->setWordWrap(true);
+    account->add(state);
+    auto* link = plainButton("Link...");
+    auto* now = plainButton("Sync now");
+    account->buttons({link, now});
+    account->note("Your saves, on every device linked to the same account: the Play Store version on Android has them too. They are in a hidden folder "
+                  "of NeoBandit's in your Drive, the only one it can see. When a game was played on two devices without a sync between them, the newest "
+                  "save wins, and the other one stays next to it, ending in .backup1.");
+    auto* always = new Card("When");
+    always->add(check(text("settings_save_sync_enable_auto"), settings.autoSync(), [this](bool on) { settings.setAutoSync(on); }));
+    always->note("When the app starts, and before and after each game.");
+    auto* states = new Card(text("settings_save_sync_include_states"));
+    states->note(text("settings_save_sync_include_states_description") + ". They only load where the core has the same version.");
+    auto* table = new QWidget;
+    auto* grid = new QGridLayout(table);
+    grid->setContentsMargins(0, 0, 0, 0);
+    int place = 0;
+    for (const auto& maker : systemsByMaker()) {
+        for (const auto* system : maker.systems) {
+            if (std::ranges::none_of(system->cores, &catalog::SystemCoreConfig::statesSupported)) continue;
+            const auto id = QString::fromStdString(system->dbName);
+            grid->addWidget(check(systemName(*system), settings.syncedStates().contains(id), [this, id](bool on) {
+                auto all = settings.syncedStates();
+                all.removeAll(id);
+                if (on) all << id;
+                settings.setSyncedStates(all);
+            }), place / 2, place % 2);
+            place++;
+        }
+    }
+    states->add(table);
+
+    const auto update = [this, state, link, now] {
+        const auto last = drive.lastSync().isValid() ? "Last sync: " + QLocale().toString(drive.lastSync().toLocalTime(), QLocale::ShortFormat) : QString("Not synced yet");
+        state->setText(drive.linking() ? "Answer Google's question in your browser." :
+                       !drive.linked() ? QString("Not linked.") : "Linked" + (drive.account().isEmpty() ? QString() : " to " + drive.account()) + ".\n" + (drive.syncing() ? "Syncing..." : last));
+        link->setText(drive.linking() ? "Cancel" : drive.linked() ? "Unlink" : "Link...");
+        link->setEnabled(!drive.syncing());
+        now->setEnabled(drive.linked() && !drive.syncing() && !drive.linking());
+    };
+    connect(link, &QPushButton::clicked, this, [this, update] {
+        if (drive.linking()) drive.cancelLink();
+        else if (!drive.linked()) emit linkDrive();
+        else if (confirm(this, "Unlink", "Stop syncing with Google Drive on this computer?\n\nNo save is deleted, here or there, and your other devices stay linked.", "Unlink")) drive.unlink();
+        update();
+    });
+    connect(now, &QPushButton::clicked, this, [this, update] { emit syncDrive(); update(); });
+    connect(&drive, &Drive::changed, state, update);
+    connect(&drive, &Drive::linkEnded, state, update);
+    connect(&drive, &Drive::progress, state, [state](int done, int all) { state->setText(QString("Syncing: %1 of %2").arg(done).arg(all)); });
+    connect(&drive, &Drive::finished, state, update);
+    update();
+    auto* page = new QWidget;
+    auto* layout = pageLayout(page);
+    for (auto* card : {account, always, states}) layout->addWidget(card);
+    layout->addStretch();
     return scrolling(page);
 }
 
@@ -435,6 +499,8 @@ QWidget* SettingsDialog::videoPage() {
     picture->row("HD mode quality", choice(qualities, settings.hdQuality(), [this](const QVariant& quality) { settings.setHdQuality(quality.toInt()); }));
     picture->add(warningBox(text("video_filter_warning")));
     picture->note("Each system can have a filter of its own, in Filter and artwork.");
+    picture->add(check(text("settings_title_immersive_mode"), settings.immersive(), [this](bool on) { settings.setImmersive(on); }));
+    picture->note(text("settings_description_immersive_mode") + ".");
     std::vector<std::pair<QVariant, QString>> limits;
     for (const int fps : maxFpsChoices()) limits.emplace_back(fps, maxFpsName(fps));
     auto* rate = new Card("Frame rate");
@@ -602,6 +668,7 @@ QWidget* SettingsDialog::coresPage() {
 
 void SettingsDialog::resetSystem(const catalog::GameSystem& system) {
     const auto coreId = QString::fromStdString(system.cores.front().coreId);
+    if (coreId == "MELONDS") settings.setDsUsername({});
     for (const auto& each : coreSettings(system)) {
         if (settings.coreChoice(each.key).isEmpty()) continue;
         settings.clearCoreChoice(each.key);
@@ -671,6 +738,18 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
             card->row(QString(name).replace('&', "&&"), choice);
         }
         if (setting.description) if (const auto more = text(*setting.description); !more.isEmpty()) card->add(warningBox(more));
+    }
+    if (core->id == "MELONDS") {
+        auto* name = new QLineEdit(settings.dsUsername());
+        name->setPlaceholderText(text("core_settings_ds_username_none"));
+        name->setMaxLength(10);
+        connect(name, &QLineEdit::textEdited, this, [this](const QString& now) {
+            settings.setDsUsername(QString::fromStdString(coreoptions::dsUsername(now.toStdString())));
+        });
+        card = new Card;
+        card->row(text("core_settings_ds_username"), name);
+        card->note(text("core_settings_ds_username_description"));
+        page->addWidget(card);
     }
     if (anyRestart) {
         page->addWidget(warningBox("* Needs a game restart"));

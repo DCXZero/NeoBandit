@@ -31,12 +31,17 @@ class Covers : public QObject {
     Q_OBJECT
 
 public:
-    /** [list]: the file with the names of the covers libretro has. */
-    Covers(QString folder, QString list, QObject* parent = nullptr);
+    /** [ownFolder]: the covers the user chose. [list]: the file with the names of the covers libretro has. */
+    Covers(QString folder, QString ownFolder, QString list, QObject* parent = nullptr);
     ~Covers() override;
 
     /** The game's cover, or null: it's on its way, or there's none. */
     QPixmap get(const Game& game);
+    /** The user's own cover for a game, whatever the type of artwork. */
+    bool hasOwn(const Game& game) const;
+    /** From a picture file. False: it isn't one, or it couldn't be copied. */
+    bool setOwn(const Game& game, const QString& picture);
+    void removeOwn(const Game& game);
     void setDownloads(bool on);
     /** Of artworks(); [own]: of the systems (their database names) that have another. */
     void setArtwork(const QString& id, const QHash<QString, QString>& own);
@@ -55,7 +60,7 @@ signals:
 private:
     struct Request {
         const Artwork* kind = nullptr;
-        QString key, folder, title;
+        QString key, folder, title, own;
         std::string system;
         /** To look for in the folder; and libretro's names for it. */
         QStringList names, online;
@@ -81,7 +86,10 @@ private:
     void tellProgress();
     void show(const QString& key, const QImage& image);
 
-    const QString root, listFile;
+    QString ownFile(const Game& game) const;
+    void forget(const Game& game);
+
+    const QString root, ownRoot, listFile;
     const Artwork* artwork = artworks().data();
     QHash<QString, const Artwork*> systemArtworks;
     /** Read the first time a cover is missing. */

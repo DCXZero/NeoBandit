@@ -147,51 +147,6 @@ void Video::updateProgram() {
     renderer->setShaders(shaders);
 }
 
-/** Points the filter's two inputs at the picture's corners. */
-#ifdef LEMUROID_DESKTOP_GL
-class Video::Corners {
-public:
-    // In a vertex array of our own: "core" contexts don't draw from the app's memory, and what the core
-    // left in its own stays as it was.
-    explicit Corners(Video& video) : video(video) {
-        glGetIntegerv(GL_VERTEX_ARRAY_BINDING, &vertexArray);
-        glGetIntegerv(GL_ARRAY_BUFFER_BINDING, &arrayBuffer);
-        if (video.vertexArray == 0) {
-            glGenVertexArrays(1, &video.vertexArray);
-            glGenBuffers(1, &video.vertexBuffer);
-        }
-        glBindVertexArray(video.vertexArray);
-        glBindBuffer(GL_ARRAY_BUFFER, video.vertexBuffer);
-    }
-    ~Corners() {
-        glBindVertexArray(GLuint(vertexArray));
-        glBindBuffer(GL_ARRAY_BUFFER, GLuint(arrayBuffer));
-    }
-
-    void set(const ShaderChainEntry& shader, const std::array<float, 12>& vertices, const std::array<float, 12>& coordinates) {
-        std::array<float, 24> both {};
-        std::copy(vertices.begin(), vertices.end(), both.begin());
-        std::copy(coordinates.begin(), coordinates.end(), both.begin() + 12);
-        glBufferData(GL_ARRAY_BUFFER, sizeof(both), both.data(), GL_STREAM_DRAW);
-        glVertexAttribPointer(shader.gvPositionHandle, 2, GL_FLOAT, GL_FALSE, 0, nullptr);
-        glVertexAttribPointer(shader.gvCoordinateHandle, 2, GL_FLOAT, GL_FALSE, 0, reinterpret_cast<const void*>(12 * sizeof(float)));
-    }
-
-private:
-    Video& video;
-    GLint vertexArray = 0, arrayBuffer = 0;
-};
-#else
-class Video::Corners {
-public:
-    explicit Corners(Video&) {}
-    void set(const ShaderChainEntry& shader, const std::array<float, 12>& vertices, const std::array<float, 12>& coordinates) {
-        glVertexAttribPointer(shader.gvPositionHandle, 2, GL_FLOAT, GL_FALSE, 0, vertices.data());
-        glVertexAttribPointer(shader.gvCoordinateHandle, 2, GL_FLOAT, GL_FALSE, 0, coordinates.data());
-    }
-};
-#endif
-
 void Video::renderFrame(bool force) {
     // [force]: draw the last picture again even if it didn't change (fast-forward steps without a new
     // picture). Drawing nothing would show the screen's other buffer, an older picture (ghosting).
@@ -216,7 +171,7 @@ void Video::renderFrame(bool force) {
     }
 
     updateProgram();
-    Corners corners(*this);
+    Corners corners(cornerBuffers);
     for (int i = 0; i < shadersChain.size(); ++i) {
         auto shader = shadersChain[i];
         auto passData = renderer->getPassData(i);
@@ -234,9 +189,7 @@ void Video::renderFrame(bool force) {
         glUseProgram(shader.gProgram);
 
         const auto& vertices = isLastPass ? videoLayout.getForegroundVertices() : videoLayout.getFramebufferVertices();
-        corners.set(shader, vertices, videoLayout.getTextureCoordinates());
-        glEnableVertexAttribArray(shader.gvPositionHandle);
-        glEnableVertexAttribArray(shader.gvCoordinateHandle);
+        corners.set(shader.gvPositionHandle, shader.gvCoordinateHandle, vertices.data(), videoLayout.getTextureCoordinates().data());
 
         glActiveTexture(GL_TEXTURE0);
         glBindTexture(GL_TEXTURE_2D, renderer->getTexture());

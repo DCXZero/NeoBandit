@@ -18,6 +18,7 @@
 #include "cheatstore.h"
 #include "covers.h"
 #include "detailspanel.h"
+#include "drive.h"
 #include "gamelist.h"
 #include "gameview.h"
 #include "keyboards.h"
@@ -98,6 +99,11 @@ private:
     void askToClose();
     void askToReset();
     void checkForUpdates(bool asked);
+    void linkDrive();
+    /** [system]: only its saves; null: all. [asked]: by the user, who is told if it fails. */
+    void syncDrive(const lemuroid::catalog::GameSystem* system, bool asked);
+    /** The same, and waits for it, unless the user doesn't. */
+    void waitForDrive(const lemuroid::catalog::GameSystem* system, const QString& text);
     void addGamesFolder();
     void addFolder(const QString& folder);
     void chooseGame();
@@ -150,6 +156,14 @@ private:
     Covers covers;
     CheatDownloads cheatDownloads;
     Updates updates;
+    Drive drive;
+    /** The user asked for the sync that is running. */
+    bool driveAsked = false;
+    /** Something was played since the last sync: this system, or null: several. */
+    bool unsynced = false;
+    const lemuroid::catalog::GameSystem* unsyncedSystem = nullptr;
+    /** A window shows the sync, and nothing else can start. */
+    bool waitingForDrive = false;
     /** The user asked for the check that is running. */
     bool updateAsked = false;
 
@@ -206,7 +220,7 @@ private:
     QAction* muteButton = nullptr;
     /** What the app is busy with, at the right of the status bar. */
     QWidget* activity = nullptr;
-    int gamesFound = 0, coversDone = 0, coversAll = 0, cheatsDone = 0, cheatsAll = 0;
+    int gamesFound = 0, coversDone = 0, coversAll = 0, cheatsDone = 0, cheatsAll = 0, driveDone = 0, driveAll = 0;
     QActionGroup* slotActions = nullptr;
     /** Menu entries that show their key, with their text without it. */
     std::vector<std::pair<QAction*, Action>> keyedActions;

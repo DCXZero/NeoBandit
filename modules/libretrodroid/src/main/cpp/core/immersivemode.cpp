@@ -126,11 +126,8 @@ void ImmersiveMode::renderToFramebuffer(uintptr_t texture, GLfloat* gBackgroundV
 
     glViewport(0, 0, downscaledWidth, downscaledHeight);
 
-    glVertexAttribPointer(blurPositionHandle, 2, GL_FLOAT, GL_FALSE, 0, gBackgroundVertices);
-    glEnableVertexAttribArray(blurPositionHandle);
-
-    glVertexAttribPointer(blurTextureCoordinatesHandle, 2, GL_FLOAT, GL_FALSE, 0, gTextureCoords);
-    glEnableVertexAttribArray(blurTextureCoordinatesHandle);
+    Corners corners(cornerBuffers);
+    corners.set(blurPositionHandle, blurTextureCoordinatesHandle, gBackgroundVertices, gTextureCoords);
 
     glBindFramebuffer(GL_FRAMEBUFFER, blurFramebuffers[blendFramebufferWriteIndex]->framebuffer);
 
@@ -180,11 +177,8 @@ void ImmersiveMode::renderToFinalOutput(
     glViewport(0, 0, screenWidth, screenHeight);
     glUseProgram(displayShaderProgram);
 
-    glVertexAttribPointer(displayPositionHandle, 2, GL_FLOAT, GL_FALSE, 0, backgroundVertices.data());
-    glEnableVertexAttribArray(displayPositionHandle);
-
-    glVertexAttribPointer(displayTextureCoordinatesHandle, 2, GL_FLOAT, GL_FALSE, 0, gTextureCoords);
-    glEnableVertexAttribArray(displayTextureCoordinatesHandle);
+    Corners corners(cornerBuffers);
+    corners.set(displayPositionHandle, displayTextureCoordinatesHandle, backgroundVertices.data(), gTextureCoords);
 
     glUniform4f(
         displayForegroundBoundsHandle,
@@ -203,7 +197,9 @@ void ImmersiveMode::renderToFinalOutput(
 
     glDisableVertexAttribArray(displayPositionHandle);
     glDisableVertexAttribArray(displayTextureCoordinatesHandle);
+#ifndef LEMUROID_DESKTOP_GL
     glBindBuffer(GL_ARRAY_BUFFER, 0);
+#endif
     glBindTexture(GL_TEXTURE_2D, 0);
     glUseProgram(0);
 }

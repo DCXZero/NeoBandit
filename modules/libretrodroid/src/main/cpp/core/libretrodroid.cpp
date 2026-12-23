@@ -913,6 +913,11 @@ void LibretroDroid::setShaderConfig(ShaderManager::Config shaderConfig) {
     }
 }
 
+void LibretroDroid::setImmersiveMode(bool enabled) {
+    immersiveModeEnabled = openglESVersion >= 3 && enabled;
+    if (video) video->setImmersiveMode(immersiveModeEnabled);
+}
+
 void LibretroDroid::handleVideoRefresh(
     const void *data,
     unsigned int width,

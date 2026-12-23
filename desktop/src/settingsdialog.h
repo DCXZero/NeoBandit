@@ -21,6 +21,7 @@ class QVBoxLayout;
 namespace app {
 
 class Card;
+class Drive;
 
 /** Video filters: what's stored and its name. */
 const std::vector<std::pair<QString, QString>>& videoFilters();
@@ -34,7 +35,7 @@ class SettingsDialog : public QDialog {
     Q_OBJECT
 
 public:
-    SettingsDialog(Settings& settings, const DataFolder& data, const std::vector<Controls::Gamepad>& gamepads,
+    SettingsDialog(Settings& settings, const DataFolder& data, Drive& drive, const std::vector<Controls::Gamepad>& gamepads,
                    const lemuroid::catalog::GameSystem* playing, QWidget* parent);
 
     ControlsPage& controls() { return *controlsPage; }
@@ -51,6 +52,8 @@ signals:
     void playChanged();
     void themeChanged();
     void checkForUpdates();
+    void linkDrive();
+    void syncDrive();
     void resetAll();
     /** [value]: empty when it went back to its default. */
     void coreOptionChanged(const QString& coreId, const QString& key, const QString& value);
@@ -63,6 +66,7 @@ private:
     QWidget* bySystemPage();
     QWidget* coresPage();
     QWidget* biosPage();
+    QWidget* drivePage();
     QWidget* percentage(int value, const std::function<void(int)>& change);
     QComboBox* choice(const std::vector<std::pair<QVariant, QString>>& all, const QVariant& now, const std::function<void(const QVariant&)>& change);
     QCheckBox* check(const QString& name, bool on, const std::function<void(bool)>& change);
@@ -75,6 +79,7 @@ private:
 
     Settings& settings;
     const DataFolder& data;
+    Drive& drive;
     ControlsPage* controlsPage;
     /** Of the game that is open, or null. */
     const lemuroid::catalog::GameSystem* playing;

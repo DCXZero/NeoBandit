@@ -40,9 +40,14 @@ jobs:
         if: steps.qt.outputs.cache-hit != 'true'
         run: desktop/build-qt.sh qt windows-only
       - name: Build
+        env:
+          # Without them the app has no cloud saves.
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_DESKTOP_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_DESKTOP_CLIENT_SECRET }}
         run: |
           cmake -S desktop -B build-desktop -G Ninja -DCMAKE_TOOLCHAIN_FILE="$PWD/desktop/mingw-toolchain.cmake" \
-            -DQt6_DIR="$PWD/qt/windows/lib/cmake/Qt6" -DQT_HOST_PATH="$PWD/qt/linux"
+            -DQt6_DIR="$PWD/qt/windows/lib/cmake/Qt6" -DQT_HOST_PATH="$PWD/qt/linux" \
+            -DNEOBANDIT_GOOGLE_CLIENT_ID="$GOOGLE_CLIENT_ID" -DNEOBANDIT_GOOGLE_CLIENT_SECRET="$GOOGLE_CLIENT_SECRET"
           ninja -C build-desktop neobandit
           x86_64-w64-mingw32-strip build-desktop/neobandit.exe
       - name: Add the cores

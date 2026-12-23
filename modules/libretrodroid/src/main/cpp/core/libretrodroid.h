@@ -169,6 +169,9 @@ public:
 
     void setShaderConfig(ShaderManager::Config shaderConfig);
 
+    /** While a game runs, with what create() was told of how it looks. */
+    void setImmersiveMode(bool enabled);
+
     void setViewportAlignment(unsigned int viewportAlignment);
 
     void resetGlobalVariables();

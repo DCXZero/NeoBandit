@@ -15,6 +15,7 @@
 #include <memory>
 #include <stdexcept>
 
+#include "environment.h"
 #include "gl.h"
 #include "libretrodroid.h"
 #include "platform_sdl.h"
@@ -149,6 +150,7 @@ void Player::setPlay(PlaySettings settings) {
         const auto& system = *session->game().system;
         if (play.filterFor(system) != before.filterFor(system)) session->setFilter(play.filterFor(system));
         session->setAutoSave(play.autoSave);
+        engine().setImmersiveMode(play.immersive);
         engine().setMaxFps(play.maxFps, play.fastForwardFps());
         if (play.maxFps != before.maxFps) framesTimed = 0;
         if (fastForward) engine().setFrameSpeed(play.fastForwardSpeed);
@@ -400,6 +402,8 @@ void Player::doOpen(const Launch& launch) {
         logLine("Screen: " + std::to_string(refreshRate) + " Hz, vsync " + (vsync ? "on" : "off"));
 
         const auto* system = game->system;
+        // Asked for while the core loads.
+        ::Environment::getInstance().setUsername(game->core->id == "MELONDS" ? launch.dsUsername : std::string());
         session = std::make_unique<Session>(std::move(*game), data, coresFolder, launch.choices, launch.extraOptions,
                                             play.filterFor(*system), play.autoSave, launch.fromStart, vsync ? refreshRate : 0, width, height,
                                             [this](bool coreProfile, std::pair<unsigned, unsigned> version) {
@@ -431,6 +435,7 @@ void Player::doOpen(const Launch& launch) {
         path = QString::fromStdString(launch.path);
         cheats.clear();
         pausedByUser = paused = fastForward = fastHeld = fastLocked = runOnce = false;
+        engine().setImmersiveMode(play.immersive);
         engine().setMaxFps(play.maxFps, play.fastForwardFps());
         applySound();
         applyRumble();

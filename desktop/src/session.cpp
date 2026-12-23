@@ -33,6 +33,8 @@ namespace app {
 namespace {
 
 constexpr auto BATTERY_SAVE_INTERVAL = std::chrono::seconds(10);
+/** Between a game's save and its autosave, which are written one after the other when it ends. */
+constexpr int64_t SAVE_NEWER_MS = 60000;
 constexpr auto STABLE_START = std::chrono::seconds(10);
 constexpr int RESTORE_ATTEMPTS = 10, FRAMES_BETWEEN_ATTEMPTS = 12;
 
@@ -157,9 +159,14 @@ void Session::startCore(const std::string& coresFolder,
     // Before anything of the core runs: a start that crashes is noticed by the next one.
     prepareAutoSave();
 
+    libretrodroid::ImmersiveMode::Config immersive;
+    // As on Android: slower, so that flashes don't fill the screen.
+    immersive.blendFactor = 0.05f;
     engine().create(3, native(corePath), native(data.bios()), native(coreSaves), variables,
                     shaderConfig(file.system->id, filter), refreshRate, false, false, file.config->supportsMicrophone,
-                    file.config->skipDuplicateFrames, std::nullopt, "en");
+                    file.config->skipDuplicateFrames, immersive, "en");
+    // The player turns it on.
+    engine().setImmersiveMode(false);
     engine().loadGameFromPath(native(file.path));
     loadBatterySave();
     const auto& environment = ::Environment::getInstance();
@@ -333,6 +340,16 @@ void Session::prepareAutoSave() {
     if (!autoSave.onExit || fromStart) {
         // The game starts from the beginning: one written while playing doesn't take its place without a copy.
         autoSaveUnused = true;
+        return;
+    }
+    // The game's own save is newer: it came from another device, or the app ended before it could make an autosave. The
+    // autosave has an older one inside, which would take its place.
+    const auto own = files::exists(files::join(savesFolder, saves::saveRamName(file.fileName))) ? saves::saveRamName(file.fileName) : saves::savName(file.fileName);
+    const auto saved = files::modifiedTimeMs(files::join(savesFolder, own)), kept = files::modifiedTimeMs(files::join(statesFolder, name));
+    if (kept > 0 && saved > kept + SAVE_NEWER_MS) {
+        autoSaveUnused = true;
+        message = "The game's own save is newer than the autosave: starting from it";
+        logLine(message);
         return;
     }
     const auto id = file.system->folder + "/" + file.fileName;

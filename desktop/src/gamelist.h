@@ -16,6 +16,11 @@ namespace app {
 bool isRecent(const Game& game);
 /** Played long enough to say how long: it goes in "Most played". */
 bool hasPlayTime(const Game& game);
+/**
+ * Some games never played, by path, in an order shuffled once a day, as on Android: the acclaimed ones come first
+ * more often. It stays the same all day while the library changes.
+ */
+QStringList discoverGames(const std::vector<Game>& games, const QDate& day);
 /** When it was played last, and how much. Empty: never. */
 QStringList playedTexts(const Game& game);
 
@@ -41,11 +46,13 @@ class GameFilter : public QSortFilterProxyModel {
     Q_OBJECT
 
 public:
-    enum class Kind { All, Favorites, Recent, MostPlayed, Group };
+    enum class Kind { All, Favorites, Recent, MostPlayed, Discover, Group };
 
     explicit GameFilter(QObject* parent) : QSortFilterProxyModel(parent) { setDynamicSortFilter(true); }
     void show(Kind kind, const QString& group = {});
     void search(const QString& text);
+    /** The games of Discover, by path, in their order. */
+    void setDiscover(const QStringList& games);
 
 protected:
     bool filterAcceptsRow(int row, const QModelIndex& parent) const override;
@@ -57,6 +64,7 @@ private:
     Kind kind = Kind::All;
     QString group;
     QStringList words;
+    QHash<QString, int> discover;
 };
 
 /** A game's cover with its name under it, or a row with its cover and what's known of it. */

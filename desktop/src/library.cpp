@@ -124,7 +124,7 @@ private:
 
 void createTables(Database& database) {
     database.query("CREATE TABLE IF NOT EXISTS games (path TEXT PRIMARY KEY, system TEXT NOT NULL, title TEXT NOT NULL, "
-                   "developer TEXT, coverName TEXT, size INTEGER NOT NULL, modified INTEGER NOT NULL)");
+                   "developer TEXT, coverName TEXT, score INTEGER, size INTEGER NOT NULL, modified INTEGER NOT NULL)");
     // Files that aren't games, for a scan not to read them all again. [rules]: what decided it.
     database.query("CREATE TABLE IF NOT EXISTS notGames (path TEXT PRIMARY KEY, size INTEGER NOT NULL, modified INTEGER NOT NULL, "
                    "rules TEXT NOT NULL)");
@@ -205,7 +205,7 @@ void Library::loadPlayed() {
         return;
     }
     // Not lost when the new one is written.
-    logLine("Favorites and play time can't be read: kept in playtime.json.damaged");
+    logLine("Favorites, play time and names can't be read: kept in playtime.json.damaged");
     writeFile(playedFile.toStdString() + ".damaged", text->data(), text->size());
 }
 
@@ -213,18 +213,19 @@ void Library::load() {
     list.clear();
     // Declared before its queries: they end first.
     Database library(file, false);
-    auto rows = library.query("SELECT g.path, g.system, g.title, g.developer, g.coverName, g.size, g.modified FROM games g");
+    auto rows = library.query("SELECT g.path, g.system, g.title, g.developer, g.coverName, g.size, g.modified, g.score FROM games g");
     while (rows.next()) {
         Game game;
         game.path = rows.value(0).toString();
         game.system = catalog::findSystemById(rows.value(1).toString().toStdString());
         if (game.system == nullptr) continue;
         game.fileName = game.path.mid(game.path.lastIndexOf('/') + 1);
-        game.title = rows.value(2).toString();
+        game.title = game.usualTitle = rows.value(2).toString();
         game.developer = rows.value(3).toString();
         game.coverName = rows.value(4).toString();
         game.size = rows.value(5).toLongLong();
         game.modified = rows.value(6).toLongLong();
+        if (!rows.value(7).isNull()) game.score = rows.value(7).toInt();
         list.push_back(std::move(game));
     }
     for (auto& game : list) {
@@ -232,7 +233,12 @@ void Library::load() {
         game.favorite = stats.value("favorite").toBool();
         game.lastPlayed = QDateTime::fromString(stats.value("lastPlayed").toString(), Qt::ISODate);
         game.secondsPlayed = stats.value("seconds").toInteger();
+        if (const auto name = stats.value("name").toString(); !name.isEmpty()) game.title = name;
     }
+    sort();
+}
+
+void Library::sort() {
     std::sort(list.begin(), list.end(), [](const Game& a, const Game& b) {
         const int order = QString::compare(a.title, b.title, Qt::CaseInsensitive);
         return order != 0 ? order < 0 : a.path < b.path;
@@ -268,16 +274,27 @@ void Library::savePlayed(const Game& game) {
     if (game.favorite) stats["favorite"] = true;
     if (game.lastPlayed.isValid()) stats["lastPlayed"] = game.lastPlayed.toUTC().toString(Qt::ISODate);
     if (game.secondsPlayed > 0) stats["seconds"] = game.secondsPlayed;
+    if (game.hasOwnName()) stats["name"] = game.title;
     if (stats.isEmpty()) played.remove(playedKey(game));
     else played[playedKey(game)] = stats;
     const auto text = QJsonDocument(played).toJson();
-    if (!writeFile(playedFile.toStdString(), text.constData(), size_t(text.size()))) logLine("Favorites and play time couldn't be saved");
+    if (!writeFile(playedFile.toStdString(), text.constData(), size_t(text.size()))) logLine("Favorites, play time and names couldn't be saved");
 }
 
 void Library::setFavorite(const QString& path, bool favorite) {
     if (auto* game = const_cast<Game*>(find(path))) {
         game->favorite = favorite;
         savePlayed(*game);
+        emit changed();
+    }
+}
+
+void Library::setName(const QString& path, const QString& name) {
+    if (auto* game = const_cast<Game*>(find(path))) {
+        const auto chosen = name.simplified();
+        game->title = chosen.isEmpty() ? game->usualTitle : chosen;
+        savePlayed(*game);
+        sort();
         emit changed();
     }
 }
@@ -447,7 +464,8 @@ QString Library::lookForGames(const QStringList& folders, bool everything) {
                     // "https://.../Named_Boxarts/<name>.png"
                     const auto address = toQt(identified->thumbnail);
                     const auto cover = address.section("/Named_Boxarts/", 1).section(".png", 0, -2);
-                    games.push_back({gamePath, QString::fromStdString(system->id), title, toQt(identified->developer), cover, size, modified});
+                    games.push_back({gamePath, QString::fromStdString(system->id), title, toQt(identified->developer), cover,
+                                     identified->score ? QVariant(*identified->score) : QVariant(), size, modified});
                     seen.insert(gamePath);
                     emit scanProgress(++found);
                 }
@@ -457,7 +475,7 @@ QString Library::lookForGames(const QStringList& folders, bool everything) {
         if (notGames.isEmpty()) library.query("DELETE FROM notGames");
         for (const auto& one : newNotGames) library.query("INSERT OR REPLACE INTO notGames (path, size, modified, rules) VALUES (?, ?, ?, ?)", one);
         for (const auto& game : games) {
-            library.query("INSERT OR REPLACE INTO games (path, system, title, developer, coverName, size, modified) VALUES (?, ?, ?, ?, ?, ?, ?)", game);
+            library.query("INSERT OR REPLACE INTO games (path, system, title, developer, coverName, score, size, modified) VALUES (?, ?, ?, ?, ?, ?, ?, ?)", game);
         }
         // Games that are gone. Those of a folder that can't be read now (a drive that isn't plugged in)
         // stay; those of a folder the user took out of the list don't.

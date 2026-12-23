@@ -12,6 +12,7 @@
 
 #include <atomic>
 #include <memory>
+#include <optional>
 #include <vector>
 
 #include "catalog/catalog.h"
@@ -23,9 +24,11 @@ struct Game {
     const lemuroid::catalog::GameSystem* system = nullptr;
     /** The file's name, which also names its saves. */
     QString fileName;
+    /** The user's own name for it, or the usual one. */
     QString title;
+    QString usualTitle;
     QString developer;
-    /** What libretro's covers call it; empty: the title. */
+    /** What libretro's covers call it; empty: the usual title. */
     QString coverName;
     qint64 size = 0, modified = 0;
 
@@ -33,11 +36,15 @@ struct Game {
     /** Invalid: never. */
     QDateTime lastPlayed;
     qint64 secondsPlayed = 0;
+    /** How acclaimed it is, 0 to 100. */
+    std::optional<int> score;
+
+    bool hasOwnName() const { return title != usualTitle; }
 };
 
 /**
  * The games in the user's folders, found with the same rules and database as on Android. Kept in
- * library.sqlite, which a scan can make again. Favorites and play time are in a file of their own, by system
+ * games.sqlite, which a scan can make again. Favorites, play time and own names are in a file of their own, by system
  * and file name: moving games to another folder, or taking a folder away for a while, doesn't lose them.
  */
 class Library : public QObject {
@@ -55,6 +62,8 @@ public:
     bool scanning() const { return worker != nullptr; }
 
     void setFavorite(const QString& path, bool favorite);
+    /** Empty: the usual one. */
+    void setName(const QString& path, const QString& name);
     void addPlayTime(const QString& path, qint64 seconds);
     void setPlayed(const QString& path);
     const Game* find(const QString& path) const;
@@ -73,6 +82,7 @@ private:
     void load();
     void loadPlayed();
     void savePlayed(const Game& game);
+    void sort();
     void runScan(const QStringList& folders, bool everything);
     QString lookForGames(const QStringList& folders, bool everything);
 

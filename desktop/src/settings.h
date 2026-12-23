@@ -69,7 +69,7 @@ public:
     void setPureBlack(bool on) { store.setValue("app/pureBlack", on); }
     Look look() const { return {theme(), accentColor(), pureBlack()}; }
     /** The part of the library shown first: a GameFilter::Kind other than Group. */
-    int startScreen() const { return qBound(0, store.value("app/startScreen", 0).toInt(), 3); }
+    int startScreen() const { return qBound(0, store.value("app/startScreen", 0).toInt(), 4); }
     void setStartScreen(int kind) { store.setValue("app/startScreen", kind); }
     bool toolbar() const { return store.value("app/toolbar", true).toBool(); }
     void setToolbar(bool on) { store.setValue("app/toolbar", on); }
@@ -91,6 +91,18 @@ public:
     /** 0 (low) to 2 (high): how much work HD mode gives the graphics card. */
     int hdQuality() const { return qBound(0, store.value("video/hdQuality", 1).toInt(), 2); }
     void setHdQuality(int quality) { store.setValue("video/hdQuality", quality); }
+    /** The picture's colors around it. */
+    bool immersive() const { return store.value("video/immersive", false).toBool(); }
+    void setImmersive(bool on) { store.setValue("video/immersive", on); }
+    /** What DS games call the player; empty: the console's own. */
+    QString dsUsername() const { return store.value("games/dsUsername").toString(); }
+    void setDsUsername(const QString& name) { setOwn("games/", "dsUsername", name); }
+    /** Google Drive, around each game and when the app starts. */
+    bool autoSync() const { return store.value("sync/auto", false).toBool(); }
+    void setAutoSync(bool on) { store.setValue("sync/auto", on); }
+    /** The systems (their database names) whose states go to Google Drive too. */
+    QStringList syncedStates() const { return store.value("sync/states").toStringList(); }
+    void setSyncedStates(const QStringList& systems) { store.setValue("sync/states", systems); }
     bool startFullscreen() const { return store.value("video/fullscreen", true).toBool(); }
     void setStartFullscreen(bool on) { store.setValue("video/fullscreen", on); }
     /** PlaySettings::Fps. */
@@ -159,6 +171,7 @@ public:
         result.autoSave = {autoSave(), autoSaveMinutes()};
         result.fps = PlaySettings::Fps(fpsMode());
         result.fpsOnRight = fpsOnRight();
+        result.immersive = immersive();
         result.screenshots = screenshots().toStdString();
         return result;
     }

@@ -13,6 +13,7 @@
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QHBoxLayout>
+#include <QImageReader>
 #include <QInputDialog>
 #include <QLabel>
 #include <QLineEdit>
@@ -90,8 +91,8 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         : options(std::move(given)), data(data), settings(QString::fromStdString(data.settingsFile())),
           library(QString::fromStdString(data.libraryFile()), QString::fromStdString(data.playedFile()), programFolder + "/data/libretro-db.sqlite",
                   QString::fromStdString(data.bios())),
-          covers(QString::fromStdString(data.covers()), programFolder + "/data/covers.txt"),
-          cheatDownloads(data) {
+          covers(QString::fromStdString(data.covers()), QString::fromStdString(data.ownCovers()), programFolder + "/data/covers.txt"),
+          cheatDownloads(data), drive(data, QString::fromStdString(data.driveFile()), DriveService::ours()) {
     data.createRoms();
     setWindowTitle(NAME);
     setAcceptDrops(true);
@@ -230,6 +231,31 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     connect(&cheatDownloads, &CheatDownloads::finished, this, [this](bool failed) {
         statusBar()->showMessage(failed ? "The cheats couldn't be downloaded. Is there a connection?" : "The cheats are downloaded");
     });
+    connect(&drive, &Drive::progress, this, [this](int done, int all) {
+        driveDone = done;
+        driveAll = all;
+        showActivity();
+    });
+    connect(&drive, &Drive::finished, this, [this](const DriveResult& result) {
+        showActivity();
+        const bool asked = std::exchange(driveAsked, false);
+        const auto text = !result.problem.isEmpty() ? "Google Drive couldn't be synced: " + result.problem :
+                          result.failed > 0 ? QString("Google Drive: %1 files couldn't be synced. The log says why.").arg(result.failed) :
+                          QString("Google Drive: %1 sent, %2 received").arg(result.uploaded).arg(result.downloaded);
+        if (asked && !closing && (!result.problem.isEmpty() || result.failed > 0)) {
+            warn(QApplication::activeModalWidget() != nullptr ? QApplication::activeModalWidget() : this, text);
+        } else if (asked || !result.problem.isEmpty() || result.failed + result.uploaded + result.downloaded > 0) {
+            statusBar()->showMessage(text);
+        }
+    });
+    connect(&drive, &Drive::linkEnded, this, [this](const QString& problem) {
+        // The browser is in front.
+        auto* front = QApplication::activeModalWidget() != nullptr ? QApplication::activeModalWidget() : this;
+        front->raise();
+        front->activateWindow();
+        if (problem.isEmpty()) syncDrive(nullptr, true);
+        else warn(front, "Google Drive couldn't be linked:\n" + problem);
+    });
     connect(&updates, &Updates::checked, this, [this](const QString& version, const QString& page) {
         settings.setLastUpdateCheck(QDateTime::currentDateTime());
         auto* parent = QApplication::activeModalWidget() != nullptr ? QApplication::activeModalWidget() : this;
@@ -262,6 +288,8 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     updateActions();
     rescan();
     if (!options.frames && options.game.empty() && settings.openLastGame()) QTimer::singleShot(0, this, &MainWindow::openLastGame);
+    // A game that is about to open syncs what it needs.
+    if (!options.frames && settings.autoSync()) QTimer::singleShot(1000, this, [this] { if (launches == 0) syncDrive(nullptr, false); });
     const auto last = settings.lastUpdateCheck();
     if (!options.frames && settings.updateDays() > 0 && (!last.isValid() || last.daysTo(QDateTime::currentDateTime()) >= settings.updateDays())) {
         QTimer::singleShot(3000, this, [this] { checkForUpdates(false); });
@@ -479,7 +507,7 @@ QWidget* MainWindow::createLibraryPage() {
     sidebar->setIconSize({22, 22});
     sidebar->setFrameShape(QFrame::NoFrame);
     // Any system's name fits, even when its first game comes later.
-    QStringList names {"All games", "Favorites", "Recent", "Most played"};
+    QStringList names {"All games", "Favorites", "Recent", "Most played", "Discover"};
     for (const auto& maker : systemsByMaker()) for (const auto* system : maker.systems) names << groupName(systemGroup(*system));
     sidebar->ensurePolished();
     sidebar->setMinimumWidth(SidebarDelegate::widthFor(names, sidebar->fontMetrics(), 22) + sidebar->verticalScrollBar()->sizeHint().width());
@@ -627,6 +655,8 @@ void MainWindow::updateSidebar() {
         played += hasPlayTime(game);
         counts[systemGroup(*game.system)]++;
     }
+    const auto discover = discoverGames(library.games(), QDate::currentDate());
+    filter->setDiscover(discover);
     auto kind = GameFilter::Kind::All;
     QString group;
     if (const auto* item = sidebar->currentItem()) {
@@ -648,6 +678,7 @@ void MainWindow::updateSidebar() {
     add("Favorites", GameFilter::Kind::Favorites, "favorite", {}, favorites);
     add("Recent", GameFilter::Kind::Recent, "recent", {}, recent);
     add("Most played", GameFilter::Kind::MostPlayed, "most", {}, played);
+    add("Discover", GameFilter::Kind::Discover, "discover", {}, int(discover.size()));
     QStringList shown;
     for (const auto& maker : systemsByMaker()) for (const auto* system : maker.systems) {
         const auto itemGroup = systemGroup(*system);
@@ -762,6 +793,58 @@ void MainWindow::waitFor(const QString& text, std::atomic<bool>* cancelled, cons
     work->wait();
 }
 
+void MainWindow::linkDrive() {
+    drive.link([](const QUrl& page) { return QDesktopServices::openUrl(page); });
+}
+
+void MainWindow::syncDrive(const catalog::GameSystem* system, bool asked) {
+    if (!drive.available() || !drive.linked() || drive.linking() || drive.syncing()) return;
+    // A game writes its saves while it runs.
+    if (launches > 0) {
+        if (asked) warn(QApplication::activeModalWidget() != nullptr ? QApplication::activeModalWidget() : this, "Close the game first: its saves are synced when it ends.");
+        return;
+    }
+    DriveScope scope;
+    if (system != nullptr) scope.onlySystem = QString::fromStdString(system->folder);
+    for (const auto& id : settings.syncedStates()) {
+        for (const auto& each : catalog::allSystems()) {
+            if (QString::fromStdString(each.dbName) != id) continue;
+            scope.states << QString::fromStdString(each.folder);
+            for (const auto& config : each.cores) if (const auto* core = catalog::findCore(config.coreId)) scope.previews << QString::fromStdString(core->coreName);
+        }
+    }
+    driveAsked = asked;
+    driveDone = driveAll = 0;
+    // It covers the last game, also when it fails: the next one tries again.
+    unsynced = false;
+    drive.sync(scope);
+    showActivity();
+}
+
+void MainWindow::waitForDrive(const catalog::GameSystem* system, const QString& text) {
+    waitingForDrive = true;
+    QProgressDialog waiting(text, "Skip", 0, 0, this);
+    waiting.setWindowTitle(NAME);
+    waiting.setWindowModality(Qt::ApplicationModal);
+    waiting.setMinimumDuration(400);
+    waiting.setAutoClose(false);
+    QEventLoop loop;
+    connect(&drive, &Drive::finished, &loop, &QEventLoop::quit);
+    connect(&waiting, &QProgressDialog::canceled, this, [this] { drive.stop(); });
+    // The one that was running may be long.
+    if (drive.syncing()) {
+        drive.stop();
+        loop.exec();
+    }
+    if (!waiting.wasCanceled()) {
+        syncDrive(system, false);
+        // Playing can't depend on a slow connection.
+        QTimer::singleShot(15000, &waiting, [this] { drive.stop(); });
+        if (drive.syncing()) loop.exec();
+    }
+    waitingForDrive = false;
+}
+
 void MainWindow::importCovers() {
     // From the menu or the settings.
     QPointer<QWidget> parent = QApplication::activeWindow();
@@ -833,7 +916,7 @@ void MainWindow::chooseGame() {
 }
 
 void MainWindow::showSettings(bool atControls) {
-    SettingsDialog dialog(settings, data, gamepads, playingSystem, this);
+    SettingsDialog dialog(settings, data, drive, gamepads, playingSystem, this);
     if (atControls) dialog.showControls();
     connect(&dialog, &SettingsDialog::themeChanged, this, [this] { applyTheme(settings.look()); updateEmptyText(); });
     auto& controls = dialog.controls();
@@ -860,6 +943,8 @@ void MainWindow::showSettings(bool atControls) {
     connect(&dialog, &SettingsDialog::downloadAllCheats, this, [this] { cheatDownloads.start(library.games()); });
     connect(&dialog, &SettingsDialog::playChanged, this, &MainWindow::updatePlay);
     connect(&dialog, &SettingsDialog::checkForUpdates, this, [this] { checkForUpdates(true); });
+    connect(&dialog, &SettingsDialog::linkDrive, this, &MainWindow::linkDrive);
+    connect(&dialog, &SettingsDialog::syncDrive, this, [this] { syncDrive(nullptr, true); });
     connect(&dialog, &SettingsDialog::resetAll, this, [this, updateCovers] {
         settings.reset();
         updateControls();
@@ -944,10 +1029,11 @@ void MainWindow::showCheats() {
     }
     if (!cheatStore) {
         const auto* game = library.find(playingPath);
-        cheatStore = std::make_shared<CheatStore>(data, *playingSystem, playingTitle, game != nullptr ? QStringList(game->coverName) : QStringList());
+        cheatStore = std::make_shared<CheatStore>(data, *playingSystem, game != nullptr ? game->usualTitle : playingTitle, game != nullptr ? QStringList(game->coverName) : QStringList());
     }
     static const QRegularExpression tags("\\s*[(\\[][^)\\]]*[)\\]]");
-    const auto name = QString(playingTitle).remove(tags).trimmed();
+    const auto* known = library.find(playingPath);
+    const auto name = QString(known != nullptr ? known->usualTitle : playingTitle).remove(tags).trimmed();
     const auto page = "https://duckduckgo.com/?q=" + QString::fromLatin1(QUrl::toPercentEncoding("!ducky site:gamehacking.org " + name + ' ' + systemName(*playingSystem)));
     const auto store = cheatStore;
     CheatsDialog dialog(*store, cheatsOn, page, this);
@@ -973,6 +1059,20 @@ void MainWindow::showContextMenu(const QPoint& place) {
     menu.addAction("Restart from the beginning", this, [this, game] { openGame(game.path, game.system, true); });
     menu.addSeparator();
     menu.addAction(game.favorite ? "Remove from favorites" : "Add to favorites", this, [this, game] { library.setFavorite(game.path, !game.favorite); });
+    menu.addSeparator();
+    menu.addAction(text(game.hasOwnName() ? "game_context_menu_custom_name_dialog_title" : "game_context_menu_add_custom_name") + "...", this, [this, game] {
+        bool ok = false;
+        const auto name = QInputDialog::getText(this, text("game_context_menu_custom_name_dialog_title"), "Name of " + game.usualTitle + ":", QLineEdit::Normal, game.title, &ok);
+        if (ok) library.setName(game.path, name);
+    });
+    if (game.hasOwnName()) menu.addAction(text("game_context_menu_remove_custom_name"), this, [this, game] { library.setName(game.path, {}); });
+    menu.addAction(text("game_context_menu_add_custom_artwork") + "...", this, [this, game] {
+        QStringList kinds;
+        for (const auto& kind : QImageReader::supportedImageFormats()) kinds << "*." + QString::fromLatin1(kind);
+        const auto picture = QFileDialog::getOpenFileName(this, "Choose a picture for " + game.title, {}, "Pictures (" + kinds.join(' ') + ")");
+        if (!picture.isEmpty() && !covers.setOwn(game, picture)) warn(this, "This picture can't be used:\n" + QDir::toNativeSeparators(picture));
+    });
+    if (covers.hasOwn(game)) menu.addAction(text("game_context_menu_remove_custom_artwork"), this, [this, game] { covers.removeOwn(game); });
     menu.addSeparator();
     menu.addAction("Show in its folder", this, [game] { QDesktopServices::openUrl(QUrl::fromLocalFile(QFileInfo(game.path).absolutePath())); });
     menu.exec(grid->viewport()->mapToGlobal(place));
@@ -1056,13 +1156,22 @@ void MainWindow::askToReset() {
 
 void MainWindow::openGame(const QString& path, const catalog::GameSystem* system, bool fromStart) {
     // One is on its way: a second double-click.
-    if ((launches > 0 && !playing) || !mayClose()) return;
+    if (waitingForDrive || (launches > 0 && !playing) || !mayClose()) return;
+    const auto* known = library.find(path);
+    const auto* itsSystem = system != nullptr ? system : known != nullptr ? known->system : nullptr;
+    const bool recent = drive.lastSync().isValid() && drive.lastSync().secsTo(QDateTime::currentDateTime()) < 60;
+    if (launches == 0 && !options.frames && drive.linked()) {
+        if (settings.autoSync() && itsSystem != nullptr && (!recent || drive.syncing())) waitForDrive(itsSystem, "Getting your saves from Google Drive...");
+        // Nothing writes the saves but the game from here on.
+        else if (drive.syncing()) waitForDrive(nullptr, "Waiting for Google Drive...");
+    }
     Launch launch;
     launch.path = QDir::fromNativeSeparators(path).toStdString();
     launch.system = system;
     launch.fromStart = fromStart;
     launch.turbo = settings.turbo(QFileInfo(path).fileName()).toStdString();
     launch.choices = settings.coreChoices();
+    launch.dsUsername = settings.dsUsername().toStdString();
     launch.extraOptions = options.coreOptions;
     if (!options.frames) launch.prepare = [this](const GameFile& game) { if (game.core->id == "FBNEO") getFbneoCheats(game.fileName, data); };
     // The library stays until its picture is there; with the size it will have.
@@ -1128,6 +1237,10 @@ void MainWindow::gameStarted(const QString& path, const QString& systemId, const
 
 void MainWindow::gameStopped(qint64 seconds) {
     if (playing && !playingPath.isEmpty()) library.addPlayTime(playingPath, seconds);
+    if (playing) {
+        unsyncedSystem = !unsynced || unsyncedSystem == playingSystem ? playingSystem : nullptr;
+        unsynced = true;
+    }
     launches--;
     playing = paused = keyboardGame = touchGame = false;
     setDisks(0, 0);
@@ -1160,6 +1273,7 @@ void MainWindow::gameStopped(qint64 seconds) {
     statusBar()->clearMessage();
     pages->setCurrentIndex(0);
     grid->setFocus();
+    if (settings.autoSync()) syncDrive(unsyncedSystem, false);
 }
 
 const catalog::GameSystem* MainWindow::askSystem(const QString& fileName, const std::vector<const catalog::GameSystem*>& systems) {
@@ -1543,6 +1657,10 @@ void MainWindow::showActivity() {
         text->setText(gamesFound > 0 ? QString("Looking for games: %1").arg(gamesFound) : QString("Looking for games"));
         // It isn't known how many there are.
         bar->setRange(0, 0);
+    } else if (drive.syncing()) {
+        text->setText("Syncing with Google Drive");
+        bar->setRange(0, driveAll);
+        bar->setValue(driveDone);
     } else if (cheatsDone < cheatsAll) {
         text->setText(QString("Downloading cheats: %1 of %2").arg(cheatsDone).arg(cheatsAll));
         bar->setRange(0, cheatsAll);
@@ -1552,7 +1670,7 @@ void MainWindow::showActivity() {
         bar->setRange(0, std::max(1, coversAll));
         bar->setValue(coversDone);
     }
-    activity->setVisible(scanning || coversDone < coversAll || cheatsDone < cheatsAll);
+    activity->setVisible(scanning || drive.syncing() || coversDone < coversAll || cheatsDone < cheatsAll);
 }
 
 void MainWindow::nextFilter() {
@@ -1619,6 +1737,17 @@ void MainWindow::closeEvent(QCloseEvent* event) {
             settings.save();
             std::_Exit(1);
         }
+        return;
+    }
+    if (waitingForDrive) return event->ignore();
+    // The game that has just ended, for the other devices.
+    if (unsynced && settings.autoSync() && drive.linked() && !options.frames) {
+        event->ignore();
+        QTimer::singleShot(0, this, [this] {
+            waitForDrive(unsyncedSystem, "Sending your saves to Google Drive...");
+            unsynced = false;
+            close();
+        });
         return;
     }
     event->accept();

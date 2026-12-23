@@ -283,7 +283,7 @@ void CheatDownloads::next() {
         if (waiting.empty()) return;
         const auto game = std::move(waiting.back());
         waiting.pop_back();
-        auto* store = new CheatStore(data, *game.system, game.title, {game.coverName}, this, network);
+        auto* store = new CheatStore(data, *game.system, game.usualTitle, {game.coverName}, this, network);
         const auto end = [this, store, round = round](bool failed) {
             store->deleteLater();
             ended(failed, round);

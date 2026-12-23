@@ -50,6 +50,8 @@ struct PlaySettings {
     AutoSave autoSave;
     enum class Fps { Off, Simple, Detailed } fps = Fps::Off;
     bool fpsOnRight = false;
+    /** The picture's colors around it. */
+    bool immersive = false;
     /** Made when there is one to save. */
     std::string screenshots;
 
@@ -75,6 +77,8 @@ struct Launch {
     bool fromStart = false;
     /** Its buttons with turbo on (see turboChanged). */
     std::string turbo;
+    /** What DS games call the player; empty: the console's own. */
+    std::string dsUsername;
     /** The user's core settings, every core's. */
     std::vector<lemuroid::coreoptions::StoredValue> choices;
     /** Set over everything, for tests. */

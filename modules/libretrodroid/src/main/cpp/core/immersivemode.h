@@ -23,6 +23,7 @@
 #include <memory>
 #include "gl.h"
 
+#include "corners.h"
 #include "renderers/es3/es3utils.h"
 
 namespace libretrodroid {
@@ -164,6 +165,8 @@ private:
         1.0F,
         1.0F,
     };
+
+    CornerBuffers cornerBuffers;
 
     GLuint blurShaderProgram = 0;
     std::vector<std::unique_ptr<ES3Utils::Framebuffer>> blurFramebuffers;

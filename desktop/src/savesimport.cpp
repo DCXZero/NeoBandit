@@ -106,7 +106,7 @@ ImportResult importSaves(const QString& source, const DataFolder& data, const Li
     const auto sources = zip ? fromZip(source.toStdString(), data.newCache()) : fromFolder(source);
 
     std::vector<saves::SaveMatcher::Game> known;
-    for (const auto& game : games) known.push_back({game.fileName.toStdString(), game.title.toStdString(), game.system->folder});
+    for (const auto& game : games) known.push_back({game.fileName.toStdString(), game.usualTitle.toStdString(), game.system->folder});
     const saves::SaveMatcher matcher(known);
     // Folder names and ROM extensions first; the game database only for what's left.
     QSet<QString> unplaced;

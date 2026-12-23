@@ -10,7 +10,8 @@ Needs 64-bit Windows 10 or 11 and a graphics driver with OpenGL 3 or newer.
 Double-click a game to play it. Ctrl+O, or dropping a file on the window, opens a game that isn't in the library.
 Games continue where you left them: right-click a game and choose Restart from the beginning to start over. The two autosaves
 from before stay in Load state, as Earlier autosave 1 and 2 (big ones, such as PSP's, keep one or none).
-Right-click a game to add it to your favorites. F1 shows the keys; during a game, F1 or Escape opens the menu. The settings are in Tools > Settings.
+Right-click a game to add it to your favorites, or to give it a name or a cover of your own. Discover shows games you
+haven't played, others each day. F1 shows the keys; during a game, F1 or Escape opens the menu. The settings are in Tools > Settings.
 Keys, gamepad buttons and the app's shortcuts can be changed in the settings, under Controls, and so can who plays with what. The picture there moves with your gamepad, to test it.
 Games start in full screen: F11 leaves it, and shows the menus. Tools > Settings > Games turns it off.
 Keyboard: WASD or the arrows to move, Z X C V for A B Y X (on PlayStation: Cross,
@@ -26,6 +27,10 @@ Colors: Tools > Settings > General has the dark and light themes, the app's colo
 Nintendo DS games hear your microphone while you hold L2 (1 on the keyboard). Tools > Settings > Video and sound chooses
 which one, or turns it off. If they hear nothing, check that Windows lets desktop apps use it: Settings > Privacy > Microphone.
 
+Immersive mode, in Tools > Settings > Video and sound, fills the black bars with the picture's colors.
+Cloud saves, in the settings of the versions that have them, keeps your saves in Google Drive, shared with the Play Store
+version on Android.
+
 Cheats: F4 during a game, or Game > Cheats. RetroArch's are downloaded, and you can add or import your own.
 
 A folder named after its system ("PSX", "Dreamcast", "FBNeo"...) tells which system its games are for.
@@ -38,8 +43,9 @@ Your files are in Documents\NeoBandit (File > Open the NeoBandit folder), laid o
   states    save states and autosaves
   state-previews  their pictures
   cheats    each game's cheats, as RetroArch's .cht files
+  custom-covers  the covers you chose
   remaps    optional: RetroArch's .rmp files, to change one game's buttons (remaps/FinalBurn Neo/mslug3.rmp)
-  settings.ini, playtime.json   settings; favorites and play time
+  settings.ini, playtime.json   settings; favorites, play time and names
 What can be made or downloaded again is in AppData\Local\NeoBandit: covers, the games list and log.txt.
 To keep everything next to NeoBandit.exe instead, make an empty file called portable.txt there.
 Up to test 10 those folders were called Lemuroid-S: rename them to NeoBandit to keep your saves and settings.

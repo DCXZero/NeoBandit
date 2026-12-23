@@ -58,11 +58,13 @@ std::string DataFolder::shaderCache(const std::string& coreId) const {
 std::string DataFolder::states(const std::string& system) const { return created(join(join(path, "states"), system)); }
 std::string DataFolder::cheats(const std::string& system) const { return created(join(join(path, "cheats"), system)); }
 std::string DataFolder::previews(const std::string& core) const { return created(join(join(path, "state-previews"), core)); }
+std::string DataFolder::ownCovers() const { return join(path, "custom-covers"); }
 std::string DataFolder::logFile() const { return join(local, "log.txt"); }
 std::string DataFolder::settingsFile() const { return join(path, "settings.ini"); }
 std::string DataFolder::playedFile() const { return join(path, "playtime.json"); }
-std::string DataFolder::libraryFile() const { return join(local, "library.sqlite"); }
+std::string DataFolder::libraryFile() const { return join(local, "games.sqlite"); }
 std::string DataFolder::covers() const { return join(local, "covers"); }
+std::string DataFolder::driveFile() const { return join(local, "drive.json"); }
 std::string DataFolder::startFile() const { return join(local, "starting.txt"); }
 
 std::string DataFolder::newCache() const {

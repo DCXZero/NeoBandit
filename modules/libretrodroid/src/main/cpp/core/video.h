@@ -26,6 +26,7 @@
 #include "renderers/renderer.h"
 #include "shadermanager.h"
 #include "utils/rect.h"
+#include "corners.h"
 #include "immersivemode.h"
 #include "videolayout.h"
 
@@ -75,6 +76,8 @@ public:
     void updateViewportAlignment(unsigned int viewportAlignment);
     void updateRendererSize(unsigned width, unsigned height);
     void updateRotation(float rotation);
+    void setImmersiveMode(bool enabled) { immersiveModeEnabled = enabled; }
+
     void updateShaderType(ShaderManager::Config shaderConfig);
 
     void renderFrame(bool force = false);
@@ -90,7 +93,6 @@ public:
     }
 
 private:
-    class Corners;
     void updateProgram();
 
     float getScreenDensity();
@@ -114,8 +116,7 @@ private:
     bool skipDuplicateFrames = false;
 
     std::vector<ShaderChainEntry> shadersChain;
-    /** Desktop OpenGL only; they go with the context. */
-    GLuint vertexArray = 0, vertexBuffer = 0;
+    CornerBuffers cornerBuffers;
 
     bool immersiveModeEnabled = false;
     ImmersiveMode immersiveMode;

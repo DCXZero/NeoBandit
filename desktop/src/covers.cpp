@@ -50,8 +50,8 @@ QImage scaledDown(QImageReader& reader) {
 
 } // namespace
 
-Covers::Covers(QString folder, QString list, QObject* parent)
-        : QObject(parent), root(std::move(folder)), listFile(std::move(list)), network(new QNetworkAccessManager(this)) {
+Covers::Covers(QString folder, QString ownFolder, QString list, QObject* parent)
+        : QObject(parent), root(std::move(folder)), ownRoot(std::move(ownFolder)), listFile(std::move(list)), network(new QNetworkAccessManager(this)) {
     // In KB.
     cache.setMaxCost(200 * 1024);
     readers.setMaxThreadCount(2);
@@ -87,6 +87,37 @@ const Artwork& Covers::artworkOf(const Game& game) const {
     return systemArtworks.isEmpty() ? *artwork : *systemArtworks.value(QString::fromStdString(game.system->dbName), artwork);
 }
 
+QString Covers::ownFile(const Game& game) const {
+    return ownRoot + '/' + QString::fromStdString(game.system->folder) + '/' + game.fileName + ".png";
+}
+
+bool Covers::hasOwn(const Game& game) const { return QFile::exists(ownFile(game)); }
+
+bool Covers::setOwn(const Game& game, const QString& picture) {
+    QImageReader reader(picture);
+    // Whatever its name says.
+    reader.setDecideFormatFromContent(true);
+    const auto image = scaledDown(reader);
+    const auto path = ownFile(game);
+    QDir().mkpath(QFileInfo(path).path());
+    QSaveFile file(path);
+    if (image.isNull() || !file.open(QIODevice::WriteOnly) || !image.save(&file, "PNG") || !file.commit()) return false;
+    forget(game);
+    return true;
+}
+
+void Covers::removeOwn(const Game& game) {
+    QFile::remove(ownFile(game));
+    forget(game);
+}
+
+/** Read again the next time it's drawn. */
+void Covers::forget(const Game& game) {
+    cache.remove(keyOf(game));
+    missing.remove(keyOf(game));
+    emit ready();
+}
+
 void Covers::downloadAll(const std::vector<Game>& games) {
     missing.clear();
     for (const auto& game : games) {
@@ -117,13 +148,14 @@ Covers::Request Covers::requestFor(const Game& game) const {
     Request request;
     request.kind = &artworkOf(game);
     request.key = keyOf(game);
-    request.title = game.title;
+    request.title = game.usualTitle;
     request.system = game.system->dbName;
     request.folder = root + '/' + QString::fromStdString(game.system->folder) + '/' + request.kind->folder;
-    request.names = nameVariants(game.title);
+    request.own = ownFile(game);
+    request.names = nameVariants(game.usualTitle);
     for (const auto& name : nameVariants(game.coverName)) if (!request.names.contains(name)) request.names << name;
     // The database's name first: it's the one libretro uses.
-    for (const auto& name : {game.coverName, game.title}) if (!name.isEmpty() && !request.online.contains(name)) request.online << name;
+    for (const auto& name : {game.coverName, game.usualTitle}) if (!name.isEmpty() && !request.online.contains(name)) request.online << name;
     return request;
 }
 
@@ -160,16 +192,16 @@ void Covers::read(Request given) {
     readers.start([this, request = std::move(given)]() mutable {
         QImage image;
         bool there = false;
-        for (const auto& name : request.names) {
-            for (const auto* extension : {".png", ".jpg"}) {
-                QImageReader reader(request.folder + '/' + name + extension);
-                if (there || !QFile::exists(reader.fileName())) continue;
-                if (request.onlyDownload) {
-                    there = true;
-                } else {
-                    image = scaledDown(reader);
-                    there = !image.isNull();
-                }
+        QStringList files {request.own};
+        for (const auto& name : request.names) for (const auto* extension : {".png", ".jpg"}) files << request.folder + '/' + name + extension;
+        for (const auto& file : files) {
+            if (there || !QFile::exists(file)) continue;
+            if (request.onlyDownload) {
+                there = true;
+            } else {
+                QImageReader reader(file);
+                image = scaledDown(reader);
+                there = !image.isNull();
             }
         }
         if (!there) request.urls = addresses(request, *request.kind);

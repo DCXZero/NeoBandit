@@ -39,10 +39,14 @@ public:
     /** An empty folder for a game taken out of its zip. */
     std::string newCache() const;
     std::string settingsFile() const;
-    /** Favorites and play time. */
+    /** Favorites, play time and the user's names for games. */
     std::string playedFile() const;
     std::string libraryFile() const;
     std::string covers() const;
+    /** The account of Google Drive, and what was synced. */
+    std::string driveFile() const;
+    /** The covers the user chose, by system. */
+    std::string ownCovers() const;
     std::string logFile() const;
     /** Says that a game is starting from its autosave (see Session). */
     std::string startFile() const;
