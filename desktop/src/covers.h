@@ -44,8 +44,8 @@ public:
     /** The game's cover, or null: it's on its way, or there's none. */
     QPixmap get(const Game& game);
     void setDownloads(bool on);
-    /** One of artworks(). */
-    void setArtwork(const QString& id);
+    /** Of artworks(); [own]: of the systems (their database names) that have another. */
+    void setArtwork(const QString& id, const QHash<QString, QString>& own);
     /** Downloads the ones that aren't in the folder, without waiting for each to be on the screen. */
     void downloadAll(const std::vector<Game>& games);
     /** Tries again what wasn't found. */
@@ -60,6 +60,7 @@ signals:
 
 private:
     struct Request {
+        const Artwork* kind = nullptr;
         QString key, folder, title;
         std::string system;
         /** To look for in the folder; and libretro's names for it. */
@@ -72,7 +73,8 @@ private:
         bool onlyDownload = false;
     };
 
-    QString keyOf(const Game& game) const { return QString(artwork->folder) + ':' + game.path; }
+    QString keyOf(const Game& game) const { return QString(artworkOf(game).folder) + ':' + game.path; }
+    const Artwork& artworkOf(const Game& game) const;
     Request requestFor(const Game& game) const;
 
     void read(Request request);
@@ -87,6 +89,7 @@ private:
 
     const QString root, listFile;
     const Artwork* artwork = artworks().data();
+    QHash<QString, const Artwork*> systemArtworks;
     /** Read the first time a cover is missing. */
     std::unique_ptr<lemuroid::covers::CoverList> list;
     std::once_flag listRead;

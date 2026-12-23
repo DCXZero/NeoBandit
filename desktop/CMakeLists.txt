@@ -71,6 +71,7 @@ qt_add_executable(lemuroid WIN32
         src/savesimport.cpp
         src/session.cpp
         src/settingsdialog.cpp
+        src/statespopup.cpp
         src/systemstats.cpp
         src/texts.cpp
         src/theme.cpp

@@ -2,8 +2,11 @@
 // Lemuroid-S.
 #include "player.h"
 
+#include <QDateTime>
 #include <QImage>
 #include <QOpenGLContext>
+#include <QRegularExpression>
+#include <QSaveFile>
 #include <QSemaphore>
 #include <QWindow>
 
@@ -23,6 +26,9 @@ namespace app {
 
 namespace {
 
+/** The long side of the states' pictures. */
+constexpr int PREVIEW_SIZE = 400;
+
 LibretroDroid& engine() { return LibretroDroid::getInstance(); }
 
 } // namespace
@@ -37,6 +43,7 @@ Player::Player(const DataFolder& data, std::string coresFolder, QWindow* surface
 Player::~Player() {
     post([this] { quit = true; });
     wait();
+    writers.waitForDone();
 }
 
 // The window's side
@@ -90,8 +97,13 @@ void Player::setPaused(bool pause) {
     post([this, pause] { pausedByUser = pause; updatePause(); });
 }
 
-void Player::setInBackground(bool background) {
-    post([this, background] { inBackground = background; updatePause(); });
+void Player::setInBackground(bool background, bool isCovered) {
+    post([this, background, isCovered] {
+        inBackground = background;
+        // The picture is lit while a menu over it changes how it looks.
+        if (std::exchange(covered, isCovered) != isCovered) redraw = true;
+        updatePause();
+    });
 }
 
 void Player::setFastForward(bool held) {
@@ -134,7 +146,7 @@ void Player::setPlay(PlaySettings settings) {
 void Player::applySound() { engine().setAudioVolume(play.volume * (fastForward ? play.fastForwardVolume : 1)); }
 
 void Player::applyRumble() {
-    const bool on = play.rumble && session->game().config->rumbleSupported;
+    const bool on = play.rumble > 0 && session->game().config->rumbleSupported;
     engine().setRumbleEnabled(on);
     if (!on) for (int player = 0; player < Controls::PLAYERS; player++) controls->rumble(player, 0, 0);
 }
@@ -180,6 +192,7 @@ void Player::saveState(int slot) {
         if (!session) return;
         const auto name = std::to_string(slot + 1);
         const bool saved = session->saveState(slot);
+        if (saved) savePreview(slot);
         message = saved ? "Saved state " + name : "State not saved";
         messageEnd = steady_clock::now() + std::chrono::seconds(3);
         redraw = true;
@@ -194,19 +207,35 @@ void Player::loadState(int slot) {
         // Some cores forget them.
         if (loaded && !cheats.empty()) sendCheats();
         runOnce = loaded;
+        if (loaded) tellDisks();
         message = loaded ? "Loaded " + name : "No " + name + " that can be loaded";
         messageEnd = steady_clock::now() + std::chrono::seconds(3);
         redraw = true;
     });
 }
 
-void Player::nextDisk() {
-    post([this] {
-        if (!session) return;
-        const auto disk = session->nextDisk();
-        message = disk ? "Disc " + std::to_string(*disk) : "This game has a single disc";
+void Player::changeDisk(int disk) {
+    post([this, disk] {
+        if (!session || !session->changeDisk(disk)) return;
+        tellDisks();
+        message = "Disc " + std::to_string(disk + 1);
         messageEnd = steady_clock::now() + std::chrono::seconds(3);
         redraw = true;
+    });
+}
+
+void Player::tellDisks() { emit disksChanged(engine().currentDisk(), engine().availableDisks()); }
+
+void Player::saveScreenshot() {
+    post([this] {
+        if (!session) return;
+        // Characters that files can't have on Windows.
+        static const QRegularExpression forbidden(R"([\\/:*?"<>|])");
+        auto name = QString::fromStdString(session->game().title()).replace(forbidden, "_");
+        name += QDateTime::currentDateTime().toString(" yyyy-MM-dd HH-mm-ss-zzz");
+        writers.start([this, image = picture(), file = QString::fromStdString(data.screenshots()) + '/' + name + ".png"] {
+            tell(image.save(file) ? "Screenshot saved" : "The screenshot couldn't be saved");
+        });
     });
 }
 
@@ -365,6 +394,9 @@ void Player::doOpen(const Launch& launch) {
             context = std::move(better);
             useContext();
         });
+        const auto& opened = session->game();
+        previews = QString::fromStdString(data.previews(opened.core->coreName) + '/' + opened.fileName);
+        session->autoSaved = [this] { savePreview(Session::AUTOSAVE); };
         controls->setGame(session->game().system, session->game().config, readRemaps(session->game(), data), launch.turbo);
         path = QString::fromStdString(launch.path);
         cheats.clear();
@@ -381,6 +413,7 @@ void Player::doOpen(const Launch& launch) {
         keepScreenOn(true, surface->winId());
         emit started(QString::fromStdString(launch.path), QString::fromStdString(session->game().system->id), QString::fromStdString(session->game().title()),
                      controls->usesKeyboard(), session->game().system->fastForwardSupport);
+        tellDisks();
         updatePause();
     } catch (const std::exception& problem) {
         logLine(std::string("Error: ") + problem.what());
@@ -414,7 +447,7 @@ void Player::doClose() {
     session.reset();
     controls->setGame(nullptr, nullptr);
     stats.stop();
-    for (auto* overlay : {&messageText, &centerText, &fpsOverlay}) overlay->forget();
+    for (auto* overlay : {&messageText, &centerText, &fpsOverlay, &shade}) overlay->forget();
     message.clear();
     context->doneCurrent();
     context.reset();
@@ -458,13 +491,14 @@ void Player::drawFrame() {
         message = std::move(news);
         messageEnd = steady_clock::now() + std::chrono::seconds(3);
     }
-    engine().handleRumbleUpdates([this](int player, float weak, float strong) { controls->rumble(player, weak, strong); });
+    engine().handleRumbleUpdates([this](int player, float weak, float strong) { controls->rumble(player, weak * play.rumble, strong * play.rumble); });
     drawTexts();
     present();
 }
 
 void Player::drawTexts() {
     if (!message.empty() && steady_clock::now() > messageEnd) message.clear();
+    if (paused && !covered) shade.darken(0.7f, width, height);
     if (paused) centerText.draw("Paused", Overlay::Place::Center, width, height);
     if (!message.empty()) messageText.draw(message, Overlay::Place::Bottom, width, height);
     if (play.fps != PlaySettings::Fps::Off) fpsOverlay.draw(fpsLine, play.fpsOnRight ? Overlay::Place::TopRight : Overlay::Place::TopLeft, width, height);
@@ -521,17 +555,54 @@ std::string Player::fpsText(double seconds, uint32_t emulated, uint32_t pictures
         return colored(std::to_string(std::lround(*value)), *value < high ? WHITE : *value < tooHigh ? YELLOW : RED) + colored(unit, DIM);
     };
     std::string table = "<table cellspacing=\"0\" cellpadding=\"0\">";
-    const auto row = [&](const char* name, const std::string& values) {
-        if (!values.empty()) table += "<tr><td>" + colored(name, DIM) + "&nbsp;&nbsp;&nbsp;</td><td align=\"right\">" + values + "</td></tr>";
+    // How much, and next to it how hot, or the app's own memory.
+    const auto row = [&](const char* name, const std::string& much, const std::string& more = {}) {
+        if (much.empty() && more.empty()) return;
+        table += "<tr><td>" + colored(name, DIM) + "&nbsp;&nbsp;&nbsp;</td><td align=\"right\">" + much + "</td><td align=\"right\">&nbsp;&nbsp;&nbsp;" + more + "</td></tr>";
     };
-    const auto pair = [](const std::string& a, const std::string& b) { return a + (a.empty() || b.empty() ? "" : "&nbsp;&nbsp;") + b; };
     row("FPS", fpsNumber);
     row("Speed", speedNumber);
-    row("CPU", pair(number(load.cpu, "%", 75, 90), number(load.cpuTemperature, "\u00b0C", 80, 95)));
-    row("GPU", pair(number(load.gpu, "%", 75, 90), number(load.gpuTemperature, "\u00b0C", 80, 95)));
-    row("RAM, app", number(load.appMemory, "%", 75, 90));
-    row("RAM, all", number(load.allMemory, "%", 75, 90));
+    row("CPU", number(load.cpu, "%", 75, 90), number(load.cpuTemperature, "\u00b0C", 80, 95));
+    row("GPU", number(load.gpu, "%", 75, 90), number(load.gpuTemperature, "\u00b0C", 80, 95));
+    row("RAM", number(load.allMemory, "%", 75, 90), number(load.appMemory, " MB", 1e9f, 1e9f));
     return table + "</table>";
+}
+
+QImage Player::picture() {
+    engine().redraw();
+    const auto bounds = engine().getPictureBounds();
+    const auto across = [](float place, int size) { return std::clamp(int(std::lround((place + 1) / 2 * float(size))), 0, size); };
+    const int left = across(bounds.left, width), right = across(bounds.right, width);
+    const int top = across(bounds.top, height), bottom = across(bounds.bottom, height);
+    QImage image(std::max(1, right - left), std::max(1, bottom - top), QImage::Format_RGBA8888);
+    // As the core left them.
+    GLint reads = 0, alignment = 4, rowLength = 0, pack = 0;
+    glGetIntegerv(GL_READ_FRAMEBUFFER_BINDING, &reads);
+    glGetIntegerv(GL_PACK_ALIGNMENT, &alignment);
+    glGetIntegerv(GL_PACK_ROW_LENGTH, &rowLength);
+    glGetIntegerv(GL_PIXEL_PACK_BUFFER_BINDING, &pack);
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, 0);
+    glBindBuffer(GL_PIXEL_PACK_BUFFER, 0);
+    glPixelStorei(GL_PACK_ALIGNMENT, 4);
+    glPixelStorei(GL_PACK_ROW_LENGTH, 0);
+    glReadPixels(left, height - bottom, image.width(), image.height(), GL_RGBA, GL_UNSIGNED_BYTE, image.bits());
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, GLuint(reads));
+    glBindBuffer(GL_PIXEL_PACK_BUFFER, GLuint(pack));
+    glPixelStorei(GL_PACK_ALIGNMENT, alignment);
+    glPixelStorei(GL_PACK_ROW_LENGTH, rowLength);
+    // What was just drawn isn't what's on the screen when paused.
+    redraw = true;
+    return image.flipped(Qt::Vertical).convertToFormat(QImage::Format_RGB32);
+}
+
+void Player::savePreview(int slot) {
+    // As on Android: 0 is the autosave.
+    writers.start([image = picture(), file = QString("%1.slot%2.jpg").arg(previews).arg(slot == Session::AUTOSAVE ? 0 : slot + 1)] {
+        const bool large = std::max(image.width(), image.height()) > PREVIEW_SIZE;
+        QSaveFile output(file);
+        if (output.open(QIODevice::WriteOnly) &&
+            (large ? image.scaled(PREVIEW_SIZE, PREVIEW_SIZE, Qt::KeepAspectRatio, Qt::SmoothTransformation) : image).save(&output, "JPG", 80)) output.commit();
+    });
 }
 
 void Player::takeScreenshot() {

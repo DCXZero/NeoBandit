@@ -11,6 +11,7 @@
 #include <QFileDialog>
 #include <QFormLayout>
 #include <QFrame>
+#include <QGridLayout>
 #include <QHBoxLayout>
 #include <QHeaderView>
 #include <QLabel>
@@ -24,6 +25,8 @@
 #include <QUrl>
 #include <QVBoxLayout>
 #include <QWheelEvent>
+
+#include <algorithm>
 
 #include "bios/bios.h"
 #include "coreoptions/coreoptions.h"
@@ -80,11 +83,58 @@ const std::string& snapshot() {
     return json;
 }
 
+/** A core's setting that can be changed. */
+struct CoreSetting {
+    catalog::ExposedSetting setting;
+    std::vector<std::string> values;
+    /** Without the user's choice. */
+    std::string initial;
+    /** The user's choice is kept under it. */
+    QString key;
+};
+
+std::vector<CoreSetting> coreSettings(const catalog::GameSystem& system) {
+    std::vector<CoreSetting> result;
+    const auto& config = system.cores.front();
+    const auto* core = catalog::findCore(config.coreId);
+    if (core == nullptr) return result;
+    const auto known = coreoptions::snapshotOptions(core->id, snapshot());
+    const auto defaults = coreoptions::lemuroidDefaults(core->id, system.id);
+    std::vector<catalog::ExposedSetting> all = config.exposedSettings;
+    all.insert(all.end(), config.exposedAdvancedSettings.begin(), config.exposedAdvancedSettings.end());
+    for (const auto& setting : all) {
+        std::vector<std::string> coreValues;
+        std::optional<std::string> coreDefault, ownDefault;
+        for (const auto& option : known) {
+            if (option.key != setting.key) continue;
+            coreValues = option.values;
+            coreDefault = option.coreDefault;
+        }
+        for (const auto& value : defaults) if (value.key == setting.key) ownDefault = value.value;
+        // Not known without running the core: its own values.
+        if (coreValues.empty()) for (const auto& value : setting.values) coreValues.push_back(value.key);
+        auto values = coreoptions::entryValues(setting, coreValues);
+        // Follows how a phone is held; here the core's normal layout is it.
+        std::erase(values, std::string(coreoptions::SCREENS_LAYOUT_AUTO));
+        if (values.empty()) continue;
+        auto initial = coreoptions::defaultValue(values, ownDefault, coreDefault, values.front());
+        result.push_back({setting, std::move(values), std::move(initial), QString::fromStdString(coreoptions::preferenceKey(setting.key, core->coreName))});
+    }
+    return result;
+}
+
+/** A button that isn't what Enter does. */
+QPushButton* plainButton(const QString& name) {
+    auto* button = new QPushButton(name);
+    button->setAutoDefault(false);
+    return button;
+}
+
 } // namespace
 
 SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, const std::vector<Controls::Gamepad>& gamepads,
-                               QWidget* parent)
-        : QDialog(parent), settings(settings), data(data), controlsPage(new ControlsPage(settings, gamepads)) {
+                               const catalog::GameSystem* playing, QWidget* parent)
+        : QDialog(parent), settings(settings), data(data), controlsPage(new ControlsPage(settings, gamepads, playing)), playing(playing) {
     setWindowTitle("Settings");
     resize(820, 560);
     auto* pages = new QStackedWidget;
@@ -102,7 +152,8 @@ SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, const
     add("Library", libraryPage());
     add("Video and sound", videoPage());
     add("Games", gamesPage());
-    add("Systems", systemsPage());
+    add("Filter and artwork", bySystemPage());
+    add("Core settings", coresPage());
     add("BIOS files", biosPage());
     // Last: see showControls().
     add("Controls", controlsPage);
@@ -166,10 +217,16 @@ QWidget* SettingsDialog::libraryPage() {
     artwork->addStretch();
     layout->addLayout(artwork);
     layout->addWidget(check("Download it as games are shown", settings.downloadCovers(), [this](bool on) { settings.setDownloadCovers(on); emit coversChanged(); }));
-    auto* all = new QPushButton("Download it for every game");
-    all->setAutoDefault(false);
-    connect(all, &QPushButton::clicked, this, &SettingsDialog::downloadAllCovers);
-    layout->addWidget(all, 0, Qt::AlignLeft);
+    layout->addWidget(note("Each system can have artwork of its own, in Filter and artwork."));
+    auto* downloads = new QHBoxLayout;
+    auto* covers = plainButton("Download artwork for every game");
+    connect(covers, &QPushButton::clicked, this, &SettingsDialog::downloadAllCovers);
+    auto* cheats = plainButton("Download cheats for every game");
+    connect(cheats, &QPushButton::clicked, this, &SettingsDialog::downloadAllCheats);
+    downloads->addWidget(covers);
+    downloads->addWidget(cheats);
+    downloads->addStretch();
+    layout->addLayout(downloads);
     return page;
 }
 
@@ -267,7 +324,13 @@ QWidget* SettingsDialog::gamesPage() {
     form->addRow("Autosave while playing", choice({{0, "Off"}, {5, "Every 5 minutes"}, {10, "Every 10 minutes"}, {15, "Every 15 minutes"},
                                                    {20, "Every 20 minutes"}, {25, "Every 25 minutes"}, {30, "Every 30 minutes"}}, settings.autoSaveMinutes(),
                                                   [this](const QVariant& minutes) { settings.setAutoSaveMinutes(minutes.toInt()); }));
-    form->addRow("", check("Rumble", settings.rumble(), [this](bool on) { settings.setRumble(on); }));
+    auto* strength = percentage(settings.rumbleStrength(), [this](int value) { settings.setRumbleStrength(value); });
+    strength->setEnabled(settings.rumble());
+    form->addRow("", check("Rumble", settings.rumble(), [this, strength](bool on) {
+        settings.setRumble(on);
+        strength->setEnabled(on);
+    }));
+    form->addRow("Rumble strength", strength);
     form->addRow("", check("Pause when another window is in front", settings.pauseInBackground(), [this](bool on) { settings.setPauseInBackground(on); }));
     return page;
 }
@@ -281,7 +344,7 @@ QWidget* SettingsDialog::videoPage() {
     for (int i = 0; i < int(hdQualities().size()); i++) qualities.emplace_back(i, hdQualities()[i]);
     form->addRow("Video filter", choice(filters, settings.filter(), [this](const QVariant& filter) { settings.setFilter(filter.toString()); }));
     form->addRow("HD mode quality", choice(qualities, settings.hdQuality(), [this](const QVariant& quality) { settings.setHdQuality(quality.toInt()); }));
-    form->addRow("", note("Each system can have a filter of its own, in Systems."));
+    form->addRow("", note("Each system can have a filter of its own, in Filter and artwork."));
     form->addRow("", check("Start games in full screen", settings.startFullscreen(), [this](bool on) { settings.setStartFullscreen(on); }));
     form->addRow("", check("30 FPS mode: lighter, and saves battery", settings.halfFrameRate(), [this](bool on) { settings.setHalfFrameRate(on); }));
     std::vector<std::pair<QVariant, QString>> modes;
@@ -293,10 +356,83 @@ QWidget* SettingsDialog::videoPage() {
     return page;
 }
 
-QWidget* SettingsDialog::systemsPage() {
+QWidget* SettingsDialog::bySystemPage() {
     auto* page = new QWidget;
-    auto* layout = new QHBoxLayout(page);
-    layout->setContentsMargins(0, 0, 0, 0);
+    auto* layout = new QVBoxLayout(page);
+    auto* table = new QWidget;
+    auto* grid = new QGridLayout(table);
+    grid->setContentsMargins(0, 0, 4, 0);
+    grid->setVerticalSpacing(4);
+    for (int column = 1; column <= 3; column++) grid->setColumnStretch(column, 1);
+    std::vector<ChoiceBox*> filters, kinds;
+    const auto box = [&](std::vector<ChoiceBox*>& all, const std::vector<std::pair<QString, QString>>& choices, const QString& now, int line, const std::function<void(const QString&)>& change) {
+        auto* widget = new ChoiceBox;
+        widget->addItem("Default", QString());
+        for (const auto& [id, name] : choices) widget->addItem(name, id);
+        widget->setCurrentIndex(std::max(0, widget->findData(now)));
+        connect(widget, &QComboBox::activated, this, [widget, change] { change(widget->currentData().toString()); });
+        grid->addWidget(widget, line, &all == &filters ? 2 : 3);
+        all.push_back(widget);
+    };
+    std::vector<std::pair<QString, QString>> artwork;
+    for (const auto& kind : artworks()) artwork.emplace_back(kind.id, kind.name);
+    int line = 0;
+    for (const auto& maker : systemsByMaker()) {
+        grid->addWidget(new QLabel("<b>" + QString(maker.name) + "</b>"), line, 0, 1, 2);
+        if (line == 0) {
+            grid->addWidget(note("Video filter"), line, 2);
+            grid->addWidget(note("Artwork"), line, 3);
+        }
+        line++;
+        for (const auto* system : maker.systems) {
+            auto* picture = new QLabel;
+            picture->setPixmap(QIcon(":/systems/" + systemGroup(*system) + ".png").pixmap(QSize(20, 20), devicePixelRatioF()));
+            grid->addWidget(picture, line, 0);
+            grid->addWidget(new QLabel(systemName(*system)), line, 1);
+            const auto dbName = QString::fromStdString(system->dbName);
+            box(filters, videoFilters(), settings.systemFilter(dbName), line, [this, dbName](const QString& id) {
+                settings.setSystemFilter(dbName, id);
+                emit playChanged();
+            });
+            box(kinds, artwork, settings.systemArtwork(dbName), line, [this, dbName](const QString& id) {
+                settings.setSystemArtwork(dbName, id);
+                emit coversChanged();
+            });
+            line++;
+        }
+    }
+    auto* scroll = new QScrollArea;
+    scroll->setWidgetResizable(true);
+    scroll->setFrameShape(QFrame::NoFrame);
+    scroll->setWidget(table);
+    auto* resetFilters = plainButton("Reset filters");
+    connect(resetFilters, &QPushButton::clicked, this, [this, filters] {
+        settings.clearSystemFilters();
+        for (auto* each : filters) each->setCurrentIndex(0);
+        emit playChanged();
+    });
+    auto* resetArtwork = plainButton("Reset artwork");
+    connect(resetArtwork, &QPushButton::clicked, this, [this, kinds] {
+        settings.clearSystemArtworks();
+        for (auto* each : kinds) each->setCurrentIndex(0);
+        emit coversChanged();
+    });
+    layout->addWidget(note("Default is the filter in Video and sound, and the artwork in Library."));
+    layout->addWidget(scroll, 1);
+    auto* buttons = new QHBoxLayout;
+    buttons->addWidget(resetFilters);
+    buttons->addWidget(resetArtwork);
+    buttons->addStretch();
+    layout->addLayout(buttons);
+    return page;
+}
+
+QWidget* SettingsDialog::coresPage() {
+    auto* page = new QWidget;
+    auto* outside = new QVBoxLayout(page);
+    outside->setContentsMargins(0, 0, 0, 0);
+    auto* layout = new QHBoxLayout;
+    outside->addLayout(layout, 1);
     auto* list = new QListWidget;
     list->setFixedWidth(210);
     auto* scroll = new QScrollArea;
@@ -313,17 +449,45 @@ QWidget* SettingsDialog::systemsPage() {
             list->addItem(new QListWidgetItem(QIcon(":/systems/" + systemGroup(*system) + ".png"), systemName(*system)));
         }
     }
-    connect(list, &QListWidget::currentRowChanged, this, [this, scroll, systems](int row) {
+    const auto show = [this, scroll, systems](int row) {
         auto* content = new QWidget;
         auto* contentLayout = new QVBoxLayout(content);
         if (row >= 0 && systems[size_t(row)] != nullptr) showSystem(*systems[size_t(row)], contentLayout);
         contentLayout->addStretch();
         scroll->setWidget(content);
-    });
-    list->setCurrentRow(1);
+    };
+    connect(list, &QListWidget::currentRowChanged, this, show);
+    const auto now = std::ranges::find(systems, playing);
+    list->setCurrentRow(playing != nullptr && now != systems.end() ? int(now - systems.begin()) : 1);
     layout->addWidget(list);
     layout->addWidget(scroll, 1);
+    auto* one = plainButton("Reset this system");
+    connect(one, &QPushButton::clicked, this, [this, systems, list, show] {
+        const int row = list->currentRow();
+        if (row >= 0 && systems[size_t(row)] != nullptr) resetSystem(*systems[size_t(row)]);
+        show(row);
+    });
+    auto* all = plainButton("Reset every system...");
+    connect(all, &QPushButton::clicked, this, [this, systems, list, show] {
+        if (QMessageBox::question(this, "Reset every system", "Set the core settings of every system back to their defaults?") != QMessageBox::Yes) return;
+        for (const auto* system : systems) if (system != nullptr) resetSystem(*system);
+        show(list->currentRow());
+    });
+    auto* buttons = new QHBoxLayout;
+    buttons->addWidget(one);
+    buttons->addWidget(all);
+    buttons->addStretch();
+    outside->addLayout(buttons);
     return page;
+}
+
+void SettingsDialog::resetSystem(const catalog::GameSystem& system) {
+    const auto coreId = QString::fromStdString(system.cores.front().coreId);
+    for (const auto& each : coreSettings(system)) {
+        if (settings.coreChoice(each.key).isEmpty()) continue;
+        settings.clearCoreChoice(each.key);
+        emit coreOptionChanged(coreId, QString::fromStdString(each.setting.key), QString::fromStdString(each.initial));
+    }
 }
 
 void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* page) {
@@ -333,57 +497,16 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
     const auto coreId = QString::fromStdString(core->id);
     page->addWidget(new QLabel("<b>" + systemName(system).toHtmlEscaped() + "</b>"));
 
-    const auto dbName = QString::fromStdString(system.dbName);
-    auto* filter = new ChoiceBox;
-    QString general;
-    for (const auto& [id, name] : videoFilters()) if (id == settings.filter()) general = name;
-    filter->addItem("Default (" + general + ")", QString());
-    for (const auto& [id, name] : videoFilters()) filter->addItem(name, id);
-    filter->setCurrentIndex(std::max(0, filter->findData(settings.systemFilter(dbName))));
-    connect(filter, &QComboBox::activated, this, [this, filter, dbName] {
-        settings.setSystemFilter(dbName, filter->currentData().toString());
-        emit playChanged();
-    });
-    auto* filterRow = new QHBoxLayout;
-    filterRow->addWidget(new QLabel("Video filter"), 1);
-    filterRow->addWidget(filter);
-    page->addLayout(filterRow);
-    if (!config.exposedSettings.empty() || !config.exposedAdvancedSettings.empty()) {
-        auto* line = new QFrame;
-        line->setFrameShape(QFrame::HLine);
-        line->setForegroundRole(QPalette::Mid);
-        page->addWidget(line);
-    }
-
-    const auto known = coreoptions::snapshotOptions(core->id, snapshot());
-    const auto defaults = coreoptions::lemuroidDefaults(core->id, system.id);
-    std::vector<catalog::ExposedSetting> all = config.exposedSettings;
-    all.insert(all.end(), config.exposedAdvancedSettings.begin(), config.exposedAdvancedSettings.end());
+    const auto all = coreSettings(system);
+    if (all.empty()) page->addWidget(note("It has none."));
     bool anyRestart = false;
-    int section = all.empty() ? 0 : all.front().section;
+    int section = all.empty() ? 0 : all.front().setting.section;
 
-    for (const auto& setting : all) {
-        std::vector<std::string> coreValues;
-        std::optional<std::string> coreDefault, ownDefault;
-        for (const auto& option : known) {
-            if (option.key != setting.key) continue;
-            coreValues = option.values;
-            coreDefault = option.coreDefault;
-        }
-        for (const auto& value : defaults) if (value.key == setting.key) ownDefault = value.value;
-        // Not known without running the core: its own values.
-        if (coreValues.empty()) for (const auto& value : setting.values) coreValues.push_back(value.key);
-        auto values = coreoptions::entryValues(setting, coreValues);
-        // Follows how a phone is held; here the core's normal layout is it.
-        std::erase(values, std::string(coreoptions::SCREENS_LAYOUT_AUTO));
-        if (values.empty()) continue;
-
-        const auto key = QString::fromStdString(coreoptions::preferenceKey(setting.key, core->coreName));
-        const auto initial = coreoptions::defaultValue(values, ownDefault, coreDefault, values.front());
+    for (const auto& [setting, values, initial, key] : all) {
         auto current = settings.coreChoice(key).toStdString();
         if (current.empty()) current = initial;
         const auto coreKey = QString::fromStdString(setting.key);
-        auto store = [this, key, coreId, coreKey, initial](const QString& value) {
+        auto store = [this, key = key, coreId, coreKey, initial = initial](const QString& value) {
             if (value.toStdString() == initial) settings.clearCoreChoice(key);
             else settings.setCoreChoice(key, value);
             emit coreOptionChanged(coreId, coreKey, value);

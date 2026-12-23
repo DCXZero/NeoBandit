@@ -122,11 +122,11 @@ TEST_CASE("bindings: a key does one thing") {
         }
     }
     auto keys = defaultKeys();
-    const auto* loser = keys.set(Action::A, 0, SDL_SCANCODE_P);
+    const auto* loser = keys.set(Action::A, 0, SDL_SCANCODE_F8);
     REQUIRE(loser != nullptr);
-    CHECK(*loser == Action::Pause);
-    CHECK(keys.of(Action::Pause).empty());
-    CHECK(keys.of(Action::A) == std::vector<int> {SDL_SCANCODE_P, SDL_SCANCODE_L});
+    CHECK(*loser == Action::Screenshot);
+    CHECK(keys.of(Action::Screenshot).empty());
+    CHECK(keys.of(Action::A) == std::vector<int> {SDL_SCANCODE_F8, SDL_SCANCODE_L});
     CHECK(*keys.set(Action::A, 1, SDL_SCANCODE_X) == Action::B);
     // Still the PlayStation's.
     CHECK(keys.of(Action::Square).front() == SDL_SCANCODE_X);

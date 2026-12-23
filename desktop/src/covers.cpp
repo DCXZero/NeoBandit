@@ -83,9 +83,17 @@ void Covers::setDownloads(bool on) {
     tellProgress();
 }
 
-void Covers::setArtwork(const QString& id) {
-    for (const auto& kind : artworks()) if (id == kind.id) artwork = &kind;
+void Covers::setArtwork(const QString& id, const QHash<QString, QString>& own) {
+    systemArtworks.clear();
+    for (const auto& kind : artworks()) {
+        if (id == kind.id) artwork = &kind;
+        for (const auto& [system, chosen] : own.asKeyValueRange()) if (chosen == kind.id) systemArtworks[system] = &kind;
+    }
     emit ready();
+}
+
+const Artwork& Covers::artworkOf(const Game& game) const {
+    return systemArtworks.isEmpty() ? *artwork : *systemArtworks.value(QString::fromStdString(game.system->dbName), artwork);
 }
 
 void Covers::downloadAll(const std::vector<Game>& games) {
@@ -116,10 +124,11 @@ QPixmap Covers::get(const Game& game) {
 
 Covers::Request Covers::requestFor(const Game& game) const {
     Request request;
+    request.kind = &artworkOf(game);
     request.key = keyOf(game);
     request.title = game.title;
     request.system = game.system->dbName;
-    request.folder = root + '/' + QString::fromStdString(game.system->folder) + '/' + artwork->folder;
+    request.folder = root + '/' + QString::fromStdString(game.system->folder) + '/' + request.kind->folder;
     request.names = nameVariants(game.title);
     for (const auto& name : nameVariants(game.coverName)) if (!request.names.contains(name)) request.names << name;
     // The database's name first: it's the one libretro uses.
@@ -157,7 +166,7 @@ QStringList Covers::addresses(const Request& request, const Artwork& kind) {
 }
 
 void Covers::read(Request given) {
-    readers.start([this, request = std::move(given), kind = artwork]() mutable {
+    readers.start([this, request = std::move(given)]() mutable {
         QImage image;
         bool there = false;
         for (const auto& name : request.names) {
@@ -172,7 +181,7 @@ void Covers::read(Request given) {
                 }
             }
         }
-        if (!there) request.urls = addresses(request, *kind);
+        if (!there) request.urls = addresses(request, *request.kind);
         QMetaObject::invokeMethod(this, [this, request = std::move(request), image, there]() mutable {
             if (there && image.isNull()) {
                 pending.remove(request.key);

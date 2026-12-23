@@ -5,9 +5,9 @@
 #include <QWidget>
 
 #include <optional>
-#include <utility>
 #include <vector>
 
+#include "catalog/catalog.h"
 #include "controls.h"
 #include "settings.h"
 
@@ -21,12 +21,16 @@ namespace app {
 /** What each key does, for the help window. */
 QString keysHelp(const Bindings& keys);
 
-/** The settings of the keyboard and gamepads: click a button, then press the key for it. */
+/**
+ * The settings of the keyboard and gamepads, side by side: click a button, then press the key for it. The
+ * buttons can be seen as a console calls them; the keys are the same for all of them.
+ */
 class ControlsPage : public QWidget {
     Q_OBJECT
 
 public:
-    ControlsPage(Settings& settings, const std::vector<Controls::Gamepad>& gamepads, QWidget* parent = nullptr);
+    /** [system]: whose buttons are shown at first; null: every one. */
+    ControlsPage(Settings& settings, const std::vector<Controls::Gamepad>& gamepads, const lemuroid::catalog::GameSystem* system, QWidget* parent = nullptr);
     ~ControlsPage() override;
 
     void setGamepads(const std::vector<Controls::Gamepad>& gamepads);
@@ -34,6 +38,12 @@ public:
     void gamepadPressed(int code);
     /** Stops waiting for a key. */
     void cancel();
+
+    /** A line of the page: what it's called, and the actions its keys and its gamepad buttons do. */
+    struct Row {
+        QString name;
+        std::optional<Action> key, button;
+    };
 
 signals:
     void changed();
@@ -45,26 +55,42 @@ protected:
     void hideEvent(QHideEvent* event) override;
 
 private:
-    /** Empty: the keyboard. */
-    QString device() const;
-    void showDevice();
+    struct Place {
+        Action action;
+        bool keyboard;
+        QString name;
+        QPushButton* button;
+    };
+    struct Wait {
+        Action action;
+        bool keyboard;
+        /** Next to what it has, instead of in its place. */
+        bool add;
+        QString name;
+    };
+
+    /** The gamepad on the right; empty: none is connected. */
+    QString gamepad() const;
+    void showSystem();
     void showCodes();
-    void wait(Action action, size_t index);
+    void addPlace(const Row& row, bool keyboard, QWidget* parent, int line);
+    void wait(const Place& place, bool add);
     void choose(int code);
-    void store();
+    void empty(const Place& place);
+    void store(bool keyboard);
+    QString nameOf(Action action, bool keyboard) const;
+    Bindings& bindings(bool keyboard) { return keyboard ? keys : buttons; }
 
     Settings& settings;
-    Bindings bindings;
-    std::optional<std::pair<Action, size_t>> waiting;
+    Bindings keys, buttons;
+    std::vector<Controls::Gamepad> connected;
+    std::optional<Wait> waiting;
+    QComboBox* systems;
     QComboBox* devices;
-    QWidget* playerRow;
+    QPushButton* resetGamepad;
     QScrollArea* list;
     QLabel* message;
-    /** The PlayStation's own keys: gamepads don't need them. */
-    std::vector<QWidget*> onlyKeyboard;
-    /** Two for each action. */
-    std::vector<QPushButton*> places;
-    std::vector<QPushButton*> removers;
+    std::vector<Place> places;
 };
 
 } // namespace app

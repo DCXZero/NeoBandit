@@ -4,6 +4,7 @@
 
 #include <QByteArray>
 #include <QDateTime>
+#include <QHash>
 #include <QSettings>
 #include <QStringList>
 
@@ -32,12 +33,23 @@ public:
     /** The chosen game's art and details, next to the list. */
     bool details() const { return store.value("library/details", true).toBool(); }
     void setDetails(bool on) { store.setValue("library/details", on); }
-    int listCoverSize() const { return qBound(50, store.value("library/listCoverSize", 110).toInt(), 230); }
+    int listCoverSize() const { return qBound(50, store.value("library/listCoverSize", 90).toInt(), 230); }
     void setListCoverSize(int size) { store.setValue("library/listCoverSize", size); }
 
     /** One of artworks(). */
     QString artwork() const { return store.value("library/artwork", "boxart").toString(); }
     void setArtwork(const QString& id) { store.setValue("library/artwork", id); }
+    /** Of a system (its database name); empty: the general one. */
+    QString systemArtwork(const QString& system) const { return store.value("library/artworks/" + system).toString(); }
+    void setSystemArtwork(const QString& system, const QString& id) { setOwn("library/artworks/", system, id); }
+    QHash<QString, QString> systemArtworks() {
+        QHash<QString, QString> own;
+        store.beginGroup("library/artworks");
+        for (const auto& system : store.childKeys()) own[system] = store.value(system).toString();
+        store.endGroup();
+        return own;
+    }
+    void clearSystemArtworks() { store.remove("library/artworks"); }
     /** "system", "dark" or "light". */
     QString theme() const { return store.value("app/theme", "system").toString(); }
     void setTheme(const QString& theme) { store.setValue("app/theme", theme); }
@@ -54,15 +66,13 @@ public:
     QDateTime lastUpdateCheck() const { return store.value("app/lastUpdateCheck").toDateTime(); }
     void setLastUpdateCheck(const QDateTime& time) { store.setValue("app/lastUpdateCheck", time); }
 
-    // Defaults as on Android, except for full screen, the volume, the filter and HD mode's quality.
+    // Defaults as on Android, except for full screen, the volume and the pause with another window in front.
     QString filter() const { return store.value("video/filter", "hd").toString(); }
     void setFilter(const QString& filter) { store.setValue("video/filter", filter); }
     /** Of a system (its database name); empty: the general one. */
     QString systemFilter(const QString& system) const { return store.value("video/filters/" + system).toString(); }
-    void setSystemFilter(const QString& system, const QString& filter) {
-        if (filter.isEmpty()) store.remove("video/filters/" + system);
-        else store.setValue("video/filters/" + system, filter);
-    }
+    void setSystemFilter(const QString& system, const QString& filter) { setOwn("video/filters/", system, filter); }
+    void clearSystemFilters() { store.remove("video/filters"); }
     /** 0 (low) to 2 (high): how much work HD mode gives the graphics card. */
     int hdQuality() const { return qBound(0, store.value("video/hdQuality", 1).toInt(), 2); }
     void setHdQuality(int quality) { store.setValue("video/hdQuality", quality); }
@@ -93,13 +103,15 @@ public:
     void setAutoSave(bool on) { store.setValue("play/autoSave", on); }
     int autoSaveMinutes() const { return qMax(0, store.value("play/autoSaveMinutes", 30).toInt()); }
     void setAutoSaveMinutes(int minutes) { store.setValue("play/autoSaveMinutes", minutes); }
-    bool rumble() const { return store.value("play/rumble", false).toBool(); }
+    bool rumble() const { return store.value("play/rumble", true).toBool(); }
     void setRumble(bool on) { store.setValue("play/rumble", on); }
+    /** 0 to 100. */
+    int rumbleStrength() const { return qBound(0, store.value("play/rumbleStrength", 50).toInt(), 100); }
+    void setRumbleStrength(int strength) { store.setValue("play/rumbleStrength", strength); }
     /** Of a game, by its file's name (see Player::turboChanged). */
     QString turbo(const QString& fileName) const { return store.value("turbo/" + fileName).toString(); }
     void setTurbo(const QString& fileName, const QString& buttons) {
-        if (buttons.isEmpty()) store.remove("turbo/" + fileName);
-        else store.setValue("turbo/" + fileName, buttons);
+        setOwn("turbo/", fileName, buttons);
     }
 
     /** What the player needs of all this. */
@@ -116,7 +128,7 @@ public:
         const auto sound = fastForwardSound();
         result.fastForwardVolume = sound == "mute" ? 0.0f : sound == "lower" ? float(fastForwardVolume()) / 100 : 1.0f;
         result.fastForwardSpeed = unsigned(fastForwardSpeed());
-        result.rumble = rumble();
+        result.rumble = rumble() ? float(rumbleStrength()) / 100 : 0;
         result.autoSave = {autoSave(), autoSaveMinutes()};
         result.fps = PlaySettings::Fps(fpsMode());
         result.fpsOnRight = fpsOnRight();
@@ -176,6 +188,11 @@ public:
     void save() { store.sync(); }
 
 private:
+    /** Something of a system's or a game's; empty: nothing of its own. */
+    void setOwn(const QString& group, const QString& name, const QString& value) {
+        if (value.isEmpty()) store.remove(group + name);
+        else store.setValue(group + name, value);
+    }
     /** Only what isn't the default is kept, so better defaults reach everyone. */
     Bindings bindings(const QString& group, const Bindings& defaults) const {
         auto result = defaults;

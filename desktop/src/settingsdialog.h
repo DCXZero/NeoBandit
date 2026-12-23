@@ -32,7 +32,8 @@ class SettingsDialog : public QDialog {
     Q_OBJECT
 
 public:
-    SettingsDialog(Settings& settings, const DataFolder& data, const std::vector<Controls::Gamepad>& gamepads, QWidget* parent);
+    SettingsDialog(Settings& settings, const DataFolder& data, const std::vector<Controls::Gamepad>& gamepads,
+                   const lemuroid::catalog::GameSystem* playing, QWidget* parent);
 
     ControlsPage& controls() { return *controlsPage; }
     /** Goes to their page. */
@@ -42,6 +43,7 @@ signals:
     void foldersChanged();
     void coversChanged();
     void downloadAllCovers();
+    void downloadAllCheats();
     /** What the game that runs uses. */
     void playChanged();
     void themeChanged();
@@ -55,16 +57,21 @@ private:
     QWidget* libraryPage();
     QWidget* gamesPage();
     QWidget* videoPage();
-    QWidget* systemsPage();
+    QWidget* bySystemPage();
+    QWidget* coresPage();
     QWidget* biosPage();
     QWidget* percentage(int value, const std::function<void(int)>& change);
     QComboBox* choice(const std::vector<std::pair<QVariant, QString>>& all, const QVariant& now, const std::function<void(const QVariant&)>& change);
     QCheckBox* check(const QString& name, bool on, const std::function<void(bool)>& change);
     void showSystem(const lemuroid::catalog::GameSystem& system, QVBoxLayout* page);
+    /** Its core's settings as they came. */
+    void resetSystem(const lemuroid::catalog::GameSystem& system);
 
     Settings& settings;
     const DataFolder& data;
     ControlsPage* controlsPage;
+    /** Of the game that is open, or null. */
+    const lemuroid::catalog::GameSystem* playing;
     QListWidget* names;
 };
 

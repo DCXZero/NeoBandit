@@ -15,6 +15,8 @@ namespace {
 
 constexpr int RECENT_GAMES_DAYS = 90;
 constexpr int PADDING = 8;
+/** Over and under each row's cover. */
+constexpr int ROW_PADDING = 4;
 
 QString playTime(qint64 seconds) {
     if (seconds < 60) return {};
@@ -111,7 +113,7 @@ bool GameGrid::fit() { return delegate->fit(maximumViewportSize().width() - vert
 
 QSize GameDelegate::sizeHint(const QStyleOptionViewItem& option, const QModelIndex&) const {
     // As wide as the window: the view sees to it.
-    if (list) return {200, std::max(coverSize, option.fontMetrics.height() * 4) + 2 * PADDING};
+    if (list) return {200, std::max(coverSize, option.fontMetrics.height() * 3) + 2 * ROW_PADDING};
     return {coverSize + 2 * PADDING + extra, coverSize + 2 * PADDING + 6 + option.fontMetrics.height() * 3};
 }
 
@@ -121,7 +123,7 @@ void GameDelegate::paint(QPainter* painter, const QStyleOptionViewItem& given, c
     painter->save();
     painter->setRenderHints(QPainter::Antialiasing | QPainter::SmoothPixmapTransform);
 
-    const auto cell = given.rect.adjusted(2, 2, -2, -2);
+    const auto cell = given.rect.adjusted(2, list ? 0 : 2, -2, list ? 0 : -2);
     const bool selected = given.state & QStyle::State_Selected, hovered = given.state & QStyle::State_MouseOver;
     auto option = given;
     if (selected) {
@@ -231,21 +233,21 @@ void GameDelegate::paintRow(QPainter& painter, const QStyleOptionViewItem& optio
     painter.setFont(titleFont);
     painter.setPen(option.palette.color(QPalette::Text));
     const int width = place.width() - (playedWidth > 0 ? playedWidth + 24 : 0);
-    const int top = place.center().y() - (titleSize.height() + 6 + line) / 2;
+    const int top = place.center().y() - (titleSize.height() + 3 + line) / 2;
     painter.drawText(QRect(place.left(), top, width, titleSize.height()), Qt::AlignLeft | Qt::AlignVCenter,
                      titleSize.elidedText(game.title, Qt::ElideRight, width));
     painter.setFont(option.font);
     painter.setPen(option.palette.color(QPalette::PlaceholderText));
     auto about = systemName(*game.system);
     if (!game.developer.isEmpty()) about += "  \u2022  " + game.developer;
-    painter.drawText(QRect(place.left(), top + titleSize.height() + 6, width, line), Qt::AlignLeft | Qt::AlignVCenter,
+    painter.drawText(QRect(place.left(), top + titleSize.height() + 3, width, line), Qt::AlignLeft | Qt::AlignVCenter,
                      option.fontMetrics.elidedText(about, Qt::ElideRight, width));
     if (playedWidth == 0) return;
-    const int height = int(played.size()) * line + int(played.size() - 1) * 6;
+    const int height = int(played.size()) * line + int(played.size() - 1) * 3;
     QRect row(place.right() - playedWidth, place.center().y() - height / 2, playedWidth + 1, line);
     for (const auto& text : played) {
         painter.drawText(row, Qt::AlignRight | Qt::AlignVCenter, text);
-        row.translate(0, line + 6);
+        row.translate(0, line + 3);
     }
 }
 

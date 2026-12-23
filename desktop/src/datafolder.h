@@ -26,6 +26,10 @@ public:
     std::string states(const std::string& system) const;
     /** cheats/<system>, created. */
     std::string cheats(const std::string& system) const;
+    /** The pictures of the save states: state-previews/<core>, created. */
+    std::string previews(const std::string& core) const;
+    /** screenshots, created. */
+    std::string screenshots() const;
     /** An empty folder for a game taken out of its zip. */
     std::string newCache() const;
     std::string logFile() const;

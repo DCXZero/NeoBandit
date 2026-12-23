@@ -714,6 +714,46 @@ const std::vector<std::string>& controllerNames() {
     return names;
 }
 
+ControllerButtons buttonsOf(const std::string& controller) {
+    ControllerButtons result;
+    const auto found = definitions().find(controller);
+    if (found == definitions().end()) return result;
+    const auto& definition = found->second;
+    const auto add = [&](int id, std::string label, Icon icon) {
+        if (std::ranges::none_of(result.buttons, [&](const auto& known) { return known.id == id; })) {
+            result.buttons.push_back({id, std::move(label), icon});
+        }
+    };
+    auto faces = definition.right.faces;
+    std::ranges::stable_sort(faces, [](const Face& a, const Face& b) {
+        return a.icon != b.icon ? a.icon < b.icon : std::string_view(a.label) < std::string_view(b.label);
+    });
+    for (const auto& face : faces) add(face.id, face.label, face.icon);
+    std::vector<ButtonName> last;
+    for (const auto* side : {&definition.left, &definition.right}) {
+        for (const auto& around : side->around) {
+            if (around.type == Around::Type::Stick || around.type == Around::Type::Cross) {
+                (around.direction == Direction::RightStick ? result.rightStick : result.leftStick) = true;
+                result.cButtons = result.cButtons || around.type == Around::Type::Cross;
+            } else if (around.type == Around::Type::Button) {
+                if (around.system) last.push_back({around.id, around.label, around.icon});
+                else add(around.id, around.label, around.icon);
+            }
+        }
+    }
+    // Only these have sticks that can be pressed.
+    if (result.leftStick && result.rightStick && !result.cButtons) {
+        add(L3, "L3", Icon::None);
+        add(R3, "R3", Icon::None);
+    }
+    if (definition.touchscreen && !definition.sticks) {
+        add(L2, "", Icon::Microphone);
+        add(L3, "", Icon::CloseScreen);
+    }
+    for (auto& button : last) add(button.id, std::move(button.label), button.icon);
+    return result;
+}
+
 Layout layOut(const std::string& controller, const Screen& screen) {
     Layout layout;
     layout.viewport = {0, screen.topInset, screen.width, screen.height};

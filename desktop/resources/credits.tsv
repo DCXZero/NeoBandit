@@ -49,6 +49,7 @@ libretro-thumbnails	libretro and contributors	Covers and screenshots	Of their ow
 FBNeo-cheats	finalburnneo and contributors	Arcade cheats	See its page	https://github.com/finalburnneo/FBNeo-cheats
 Retrosystem	libretro, from BAXY Square's themes	Icons of the systems (changed: size, one logo removed)	CC BY 4.0, MIT	https://github.com/libretro/retroarch-assets
 Material Symbols	Google	Icons of the buttons	Apache-2.0	https://github.com/google/material-design-icons
+Input Prompts	Kenney	Icons of the gamepads' buttons	CC0	https://kenney.nl/assets/input-prompts
 # Ideas for this app's design
 DuckStation	Connor McLaughlin (stenzek)	Colours, About window	Nothing copied	https://github.com/stenzek/duckstation
 PCSX2	PCSX2 Dev Team	Toolbar	GPL-3.0	https://github.com/PCSX2/pcsx2

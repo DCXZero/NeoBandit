@@ -133,6 +133,24 @@ struct Layout {
 /** Every controller's name, as in ControllerConfig (TouchControllerID on Android). */
 const std::vector<std::string>& controllerNames();
 
+/** A button as the console calls it: its libretro number, and what's written or drawn on it. */
+struct ButtonName {
+    int id = 0;
+    std::string label;
+    Icon icon = Icon::None;
+};
+
+/** What a console's controller has, for a list: the face buttons, the shoulders, then Select and Start. */
+struct ControllerButtons {
+    std::vector<ButtonName> buttons;
+    bool leftStick = false, rightStick = false;
+    /** The right stick is the Nintendo 64's C buttons. */
+    bool cButtons = false;
+};
+
+/** Of [controller]; empty if the name isn't known. */
+ControllerButtons buttonsOf(const std::string& controller);
+
 /** The controls of [controller] on [screen]; without controls if the name isn't known. */
 Layout layOut(const std::string& controller, const Screen& screen);
 

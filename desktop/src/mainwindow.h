@@ -4,6 +4,7 @@
 
 #include <QElapsedTimer>
 #include <QMainWindow>
+#include <QPointer>
 
 #include <memory>
 #include <optional>
@@ -19,6 +20,7 @@
 #include "library.h"
 #include "player.h"
 #include "settings.h"
+#include "statespopup.h"
 #include "updates.h"
 
 class QActionGroup;
@@ -30,6 +32,7 @@ class QSlider;
 class QSplitter;
 class QStackedWidget;
 class QToolBar;
+class QToolButton;
 
 namespace app {
 
@@ -94,7 +97,7 @@ private:
     /** True if the key was for the app or the game, and nothing else should see it. */
     bool gameKey(const QKeyEvent& event, bool down);
     bool shortcut(const QKeyEvent& event);
-    /** F11 and Alt+Enter, or Escape in full screen. */
+    /** F11 and Alt+Enter; Escape too, but in a game it's for the menu. */
     bool fullscreenKey(const QKeyEvent& event);
     void run(Action action, bool down);
     void setPaused(bool pause);
@@ -106,6 +109,12 @@ private:
     void updatePlay();
     void showActivity();
     void showGameMenu();
+    /** The places for states, with what they have. [toLoad]: with the autosave. */
+    std::vector<StateSlot> stateSlots(bool toLoad) const;
+    void showStates(bool toLoad);
+    void setSlot(int chosen);
+    void setDisks(int current, int all);
+    void setMuted(bool mute);
     void lockFastForward(bool lock);
     void nextFilter();
     void setFpsMode(int mode);
@@ -121,6 +130,7 @@ private:
     Settings settings;
     Library library;
     Covers covers;
+    CheatDownloads cheatDownloads;
     Updates updates;
     /** The user asked for the check that is running. */
     bool updateAsked = false;
@@ -135,6 +145,8 @@ private:
     QList<QAction*> libraryButtons, gameButtons;
     QAction* continueButton = nullptr;
     QAction* pauseButton = nullptr;
+    QToolButton* saveButton = nullptr;
+    QToolButton* loadButton = nullptr;
     QLabel* heading = nullptr;
     DetailsPanel* details = nullptr;
     QAction* detailsAction = nullptr;
@@ -149,9 +161,11 @@ private:
     GameDelegate* delegate = nullptr;
 
     QMenu* gameMenu = nullptr;
-    QMenu* saveMenu = nullptr;
-    QMenu* loadMenu = nullptr;
     QMenu* slotMenu = nullptr;
+    /** Only for games with several. */
+    QMenu* diskMenu = nullptr;
+    QActionGroup* diskActions = nullptr;
+    QAction* muteAction = nullptr;
     QAction* keysAction = nullptr;
     QAction* pauseAction = nullptr;
     QAction* systemFilterAction = nullptr;
@@ -167,7 +181,7 @@ private:
     QMenu* qualityMenu = nullptr;
     /** What the app is busy with, at the right of the status bar. */
     QWidget* activity = nullptr;
-    int gamesFound = 0, coversDone = 0, coversAll = 0;
+    int gamesFound = 0, coversDone = 0, coversAll = 0, cheatsDone = 0, cheatsAll = 0;
     QActionGroup* slotActions = nullptr;
     /** Menu entries that show their key, with their text without it. */
     std::vector<std::pair<QAction*, Action>> keyedActions;
@@ -180,6 +194,10 @@ private:
     /** Ours: on Windows Qt can lose track of it, and then neither its keys nor showNormal() leave it. */
     bool fullscreen = false;
     int slot = 0;
+    /** Until the app closes. */
+    bool muted = false;
+    int disk = 0, disks = 0;
+    QPointer<StatesPopup> statesPopup;
     bool fastForwardLocked = false, canFastForward = false;
     /** The game's file, whether or not it's in the library. */
     QString playingFile;

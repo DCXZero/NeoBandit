@@ -4,8 +4,10 @@
 
 #include <SDL3/SDL.h>
 
+#include <QImage>
 #include <QMutex>
 #include <QThread>
+#include <QThreadPool>
 #include <QWaitCondition>
 
 #include <chrono>
@@ -39,7 +41,8 @@ struct PlaySettings {
     /** 0 to 1; and how much of it is left in fast-forward. */
     float volume = 1, fastForwardVolume = 1;
     unsigned fastForwardSpeed = 4;
-    bool rumble = false;
+    /** 0 (none) to 1. */
+    float rumble = 0;
     AutoSave autoSave;
     enum class Fps { Off, Simple, Detailed } fps = Fps::Off;
     bool fpsOnRight = false;
@@ -100,8 +103,8 @@ public:
     void setPaused(bool paused);
     /** The keyboard went elsewhere: nothing stays held. */
     void releaseKeys();
-    /** The app isn't in front: the game waits. */
-    void setInBackground(bool background);
+    /** The app isn't in front, or one of its windows is over the game: it waits. [covered]: only the second. */
+    void setInBackground(bool background, bool covered);
     /** While its key is held; and [lock]: until it's turned off, or the game ends. */
     void setFastForward(bool held);
     void lockFastForward(bool lock);
@@ -115,7 +118,10 @@ public:
     void saveState(int slot);
     /** [slot]: or Session::AUTOSAVE. */
     void loadState(int slot);
-    void nextDisk();
+    /** From 0. */
+    void changeDisk(int disk);
+    /** Of the game's picture, in the screenshots folder. */
+    void saveScreenshot();
     void reset();
     void resize(int width, int height);
     /** The window was uncovered: a paused game has no next picture to fill it with. */
@@ -143,6 +149,8 @@ signals:
     void shortcut(app::Action action, bool down);
     /** The game's buttons with turbo on, to give them back the next time. */
     void turboChanged(const QString& path, const QString& buttons);
+    /** The disc in the console, from 0, and how many the game has. */
+    void disksChanged(int current, int all);
     void options(const std::vector<lemuroid::cheats::fbneo::Variable>& variables, const std::vector<lemuroid::catalog::CoreVariable>& values);
 
 protected:
@@ -165,6 +173,11 @@ private:
     std::string fpsText(double seconds, uint32_t emulated, uint32_t pictures, double gameFps);
     void present();
     void takeScreenshot();
+    /** The game's picture as it's seen, without the bars at its sides nor our texts. */
+    QImage picture();
+    /** Of a state (Session's slots), for the lists of them. */
+    void savePreview(int slot);
+    void tellDisks();
 
     const DataFolder& data;
     const std::string coresFolder;
@@ -181,7 +194,11 @@ private:
     std::unique_ptr<QOpenGLContext> context;
     std::unique_ptr<Session> session;
     std::unique_ptr<Controls> controls;
-    Overlay messageText, centerText, fpsOverlay;
+    Overlay messageText, centerText, fpsOverlay, shade;
+    /** Pictures being written. */
+    QThreadPool writers;
+    /** state-previews/<core>/<game>. */
+    QString previews;
     PlaySettings play;
     QString path;
     SystemStats stats;
@@ -191,7 +208,7 @@ private:
 
     bool listening = false, listeningToAll = false;
     std::vector<std::string> cheats;
-    bool pausedByUser = false, inBackground = false, paused = false, redraw = false;
+    bool pausedByUser = false, inBackground = false, covered = false, paused = false, redraw = false;
     /** Paused, but the game changed (a state was loaded): one frame shows it. */
     bool runOnce = false;
     bool fastForward = false, fastHeld = false, fastLocked = false;

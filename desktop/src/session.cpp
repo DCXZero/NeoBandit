@@ -224,12 +224,10 @@ void Session::setFilter(const VideoFilter& filter) { engine().setShaderConfig(sh
 
 std::string Session::takeMessage() { return std::exchange(message, {}); }
 
-std::optional<int> Session::nextDisk() {
-    const int disks = engine().availableDisks();
-    if (disks < 2) return std::nullopt;
-    const int next = (engine().currentDisk() + 1) % disks;
-    engine().changeDisk(unsigned(next));
-    return next + 1;
+bool Session::changeDisk(int disk) {
+    if (disk < 0 || disk >= engine().availableDisks()) return false;
+    engine().changeDisk(unsigned(disk));
+    return true;
 }
 
 // Battery save
@@ -393,6 +391,7 @@ void Session::writeAutoSave(bool wait) {
     if (!autoSaveKept) keepAutoSave(autoSaveUnused);
     autoSaveKept = true;
     writing = std::async(std::launch::async, std::move(write));
+    if (autoSaved) autoSaved();
     if (wait) finishWriting();
 }
 

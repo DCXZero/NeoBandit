@@ -11,6 +11,7 @@
 #include <QHash>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
+#include <QThread>
 #include <QTimer>
 #include <QUrl>
 
@@ -51,8 +52,8 @@ std::string text(const std::vector<uint8_t>& bytes) { return {bytes.begin(), byt
 } // namespace
 
 CheatStore::CheatStore(const DataFolder& data, const lemuroid::catalog::GameSystem& system, const QString& title,
-                       const QStringList& otherNames, QObject* parent)
-        : QObject(parent), data(data), system(system), title(title), network(new QNetworkAccessManager(this)) {
+                       const QStringList& otherNames, QObject* parent, QNetworkAccessManager* sharedNetwork)
+        : QObject(parent), data(data), system(system), title(title), network(sharedNetwork != nullptr ? sharedNetwork : new QNetworkAccessManager(this)) {
     for (const auto& name : QStringList(title) + otherNames) {
         if (name.isEmpty() || !sources.isEmpty()) continue;
         for (const auto& source : index().match(system.libretroFullName, name.toStdString())) sources << QString::fromStdString(source);
@@ -60,6 +61,8 @@ CheatStore::CheatStore(const DataFolder& data, const lemuroid::catalog::GameSyst
 }
 
 QString CheatStore::fileName() const { return QString::fromStdString(cheats::chtFileName(title.toStdString())); }
+
+bool CheatStore::hasFile() const { return files::exists(files::join(data.cheats(system.folder), fileName().toStdString())); }
 
 void CheatStore::load() {
     if (known) return emit loaded();
@@ -175,6 +178,10 @@ private:
         QObject::connect(reply.get(), &QNetworkReply::finished, &loop, &QEventLoop::quit);
         // The transfer's own limit starts again with every byte.
         QTimer::singleShot(left, &loop, &QEventLoop::quit);
+        // The app is closing.
+        QTimer interrupted;
+        QObject::connect(&interrupted, &QTimer::timeout, &loop, [&loop] { if (QThread::currentThread()->isInterruptionRequested()) loop.quit(); });
+        interrupted.start(100);
         if (!reply->isFinished()) loop.exec();
         if (!reply->isFinished()) return Answer::Failed;
         if (reply->error() == QNetworkReply::ContentNotFoundError) return Answer::None;
@@ -189,20 +196,19 @@ private:
 
 } // namespace
 
-void getFbneoCheats(const GameFile& game, const DataFolder& data) {
-    if (game.core->id != "FBNEO") return;
-    const auto romset = cheats::fbneo::romset(game.fileName);
-    if (romset.empty()) return;
+bool getFbneoCheats(const std::string& fileName, const DataFolder& data) {
+    const auto romset = cheats::fbneo::romset(fileName);
+    if (romset.empty()) return true;
     const auto folder = files::join(files::join(data.bios(), "fbneo"), "cheats");
-    if (!QDir().mkpath(QString::fromStdString(folder))) return;
+    if (!QDir().mkpath(QString::fromStdString(folder))) return true;
     FbneoDownload download(folder);
-    if (download.has(romset)) return;
+    if (download.has(romset)) return true;
     // Games with none aren't asked for each time: once a month, or in an hour if there was no connection.
     const auto noteFile = files::join(folder, romset + ".none");
     if (const auto note = readFile(noteFile)) {
         const auto until = QByteArray(reinterpret_cast<const char*>(note->data()), qsizetype(note->size())).toLongLong();
         const auto now = QDateTime::currentSecsSinceEpoch();
-        if (until > now && until - now <= 30 * DAY) return;
+        if (until > now && until - now <= 30 * DAY) return true;
     }
     auto answer = download.get(romset);
     // The core uses the parent's for a version with none.
@@ -215,11 +221,91 @@ void getFbneoCheats(const GameFile& game, const DataFolder& data) {
     }
     if (answer == Answer::Found) {
         files::remove(noteFile);
-        return;
+        return true;
     }
     if (answer == Answer::Failed) logLine("FBNeo's cheats couldn't be downloaded");
     const auto until = std::to_string(QDateTime::currentSecsSinceEpoch() + (answer == Answer::None ? 30 * DAY : 60 * 60));
     writeFile(noteFile, until.data(), until.size());
+    return answer == Answer::None;
+}
+
+// Every game's
+
+namespace {
+
+constexpr int DOWNLOADS_AT_ONCE = 6;
+/** In a row, before giving up. */
+constexpr int MOST_FAILURES = 3;
+
+} // namespace
+
+CheatDownloads::CheatDownloads(const DataFolder& data, QObject* parent) : QObject(parent), data(data), network(new QNetworkAccessManager(this)) {}
+
+CheatDownloads::~CheatDownloads() {
+    if (!worker) return;
+    worker->requestInterruption();
+    worker->wait();
+}
+
+void CheatDownloads::start(const std::vector<Game>& games) {
+    if (done < all) return;
+    waiting.clear();
+    arcade.clear();
+    done = failures = 0;
+    round++;
+    for (const auto& game : games) {
+        const auto& core = game.system->cores.front().coreId;
+        if (core == "FBNEO") arcade.push_back(game.fileName.toStdString());
+        else if (cheats::coreAppliesCheats(core)) waiting.push_back(game);
+    }
+    // From the back.
+    std::ranges::reverse(waiting);
+    all = int(waiting.size() + arcade.size());
+    emit progress(0, all);
+    if (all == 0) return emit finished(false);
+    for (int i = 0; i < DOWNLOADS_AT_ONCE; i++) next();
+    if (arcade.empty()) return;
+    if (worker) worker->wait();
+    worker.reset(QThread::create([this, round = round] {
+        for (const auto& name : arcade) {
+            if (QThread::currentThread()->isInterruptionRequested()) return;
+            const bool got = getFbneoCheats(name, data);
+            QMetaObject::invokeMethod(this, [this, got, round] { ended(!got, round); }, Qt::QueuedConnection);
+        }
+    }));
+    worker->start();
+}
+
+void CheatDownloads::next() {
+    // Looking for each game's in the index takes a moment: the window goes on meanwhile.
+    QTimer::singleShot(0, this, [this] {
+        if (waiting.empty()) return;
+        const auto game = std::move(waiting.back());
+        waiting.pop_back();
+        auto* store = new CheatStore(data, *game.system, game.title, {game.coverName}, this, network);
+        const auto end = [this, store, round = round](bool failed) {
+            store->deleteLater();
+            ended(failed, round);
+            next();
+        };
+        if (store->hasFile() || !store->inDatabase()) return end(false);
+        connect(store, &CheatStore::loaded, this, [end] { end(false); });
+        connect(store, &CheatStore::failed, this, [end] { end(true); });
+        store->load();
+    });
+}
+
+void CheatDownloads::ended(bool failed, int ofRound) {
+    if (done >= all || ofRound != round) return;
+    failures = failed ? failures + 1 : 0;
+    done++;
+    if (failures >= MOST_FAILURES) {
+        waiting.clear();
+        if (worker) worker->requestInterruption();
+        done = all;
+    }
+    emit progress(done, all);
+    if (done == all) emit finished(failures >= MOST_FAILURES);
 }
 
 } // namespace app

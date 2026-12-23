@@ -33,6 +33,8 @@ public:
         int player = 0;
         /** Its maker and model: the same for the same kind of gamepad, by cable or not. */
         std::string id, name;
+        /** Whose buttons it has. */
+        enum class Style { Xbox, PlayStation, Switch } style = Style::Xbox;
     };
 
     ~Controls();

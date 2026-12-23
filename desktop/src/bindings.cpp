@@ -23,9 +23,9 @@ constexpr std::array<Name, ACTIONS> NAMES = {{
     {"left_stick_left", "Left"}, {"left_stick_right", "Right"}, {"left_stick_up", "Up"}, {"left_stick_down", "Down"},
     {"right_stick_left", "Left"}, {"right_stick_right", "Right"}, {"right_stick_up", "Up"}, {"right_stick_down", "Down"},
     {"playstation_cross", "Cross"}, {"playstation_circle", "Circle"}, {"playstation_square", "Square"}, {"playstation_triangle", "Triangle"},
-    {"menu", "Game menu"}, {"fast_forward", "Fast-forward (hold)"}, {"fast_forward_toggle", "Fast-forward on/off"}, {"turbo", "Turbo (hold)"}, {"pause", "Pause"}, {"save_state", "Save state"}, {"load_state", "Load state"},
-    {"next_slot", "Next state slot"}, {"next_filter", "Next video filter"}, {"show_fps", "Show FPS"}, {"next_disc", "Next disc"},
-    {"reset", "Reset the game"}, {"cheats", "Cheats"}, {"full_screen", "Full screen"},
+    {"menu", "Game menu"}, {"fast_forward", "Fast-forward (hold)"}, {"fast_forward_toggle", "Fast-forward on/off"}, {"turbo", "Turbo (hold)"}, {"save_state", "Save state"}, {"load_state", "Load state"},
+    {"next_slot", "Next state slot"}, {"screenshot", "Screenshot"}, {"mute", "Mute"}, {"next_filter", "Next video filter"}, {"show_fps", "Show FPS"},
+    {"cheats", "Cheats"}, {"pause", "Pause"}, {"next_disc", "Next disc"}, {"full_screen", "Full screen"},
 }};
 
 Bindings make(std::initializer_list<std::pair<Action, std::vector<int>>> list) {
@@ -76,11 +76,11 @@ const Bindings& defaultKeys() {
         {Action::LeftStickUp, {SDL_SCANCODE_W}}, {Action::LeftStickDown, {SDL_SCANCODE_S}},
         {Action::RightStickLeft, {SDL_SCANCODE_KP_4}}, {Action::RightStickRight, {SDL_SCANCODE_KP_6}},
         {Action::RightStickUp, {SDL_SCANCODE_KP_8}}, {Action::RightStickDown, {SDL_SCANCODE_KP_2}},
-        {Action::Menu, {SDL_SCANCODE_F1}}, {Action::FastForward, {SDL_SCANCODE_SPACE}}, {Action::FastForwardToggle, {SDL_SCANCODE_TAB}},
-        {Action::Turbo, {SDL_SCANCODE_T}}, {Action::Pause, {SDL_SCANCODE_P}}, {Action::SaveState, {SDL_SCANCODE_F5}},
-        {Action::LoadState, {SDL_SCANCODE_F8}}, {Action::NextSlot, {SDL_SCANCODE_F7}}, {Action::NextFilter, {SDL_SCANCODE_F2}},
-        {Action::ShowFps, {SDL_SCANCODE_F3}}, {Action::NextDisc, {SDL_SCANCODE_F6}}, {Action::Reset, {SDL_SCANCODE_F9}},
-        {Action::Cheats, {SDL_SCANCODE_F4}}, {Action::FullScreen, {SDL_SCANCODE_F11}},
+        {Action::Menu, {SDL_SCANCODE_ESCAPE, SDL_SCANCODE_F1}}, {Action::FastForward, {SDL_SCANCODE_SPACE}}, {Action::FastForwardToggle, {SDL_SCANCODE_TAB}},
+        {Action::Turbo, {SDL_SCANCODE_T}}, {Action::NextFilter, {SDL_SCANCODE_F2}}, {Action::ShowFps, {SDL_SCANCODE_F3}},
+        {Action::Cheats, {SDL_SCANCODE_F4}}, {Action::SaveState, {SDL_SCANCODE_F5}}, {Action::LoadState, {SDL_SCANCODE_F6}},
+        {Action::NextSlot, {SDL_SCANCODE_F7}}, {Action::Screenshot, {SDL_SCANCODE_F8}}, {Action::Mute, {SDL_SCANCODE_F10}},
+        {Action::FullScreen, {SDL_SCANCODE_F11}},
     });
     return keys;
 }

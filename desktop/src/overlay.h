@@ -2,6 +2,8 @@
 // Lemuroid-S.
 #pragma once
 
+#include <QImage>
+
 #include <string>
 
 namespace app {
@@ -11,7 +13,9 @@ namespace app {
  */
 class Overlay {
 public:
-    enum class Place { Bottom, Center, TopLeft, TopRight };
+    enum class Place { Bottom, Center, TopLeft, TopRight, Everywhere };
+    /** Darkens the whole picture: from 0 to 1. */
+    void darken(float amount, int width, int height) { draw(std::to_string(amount), Place::Everywhere, width, height); }
 
     void draw(const std::string& text, Place place, int width, int height);
     /** The OpenGL context is gone, or going. */
@@ -19,7 +23,8 @@ public:
 
 private:
     void prepare();
-    void upload(const std::string& text, int fontSize);
+    static QImage drawn(const std::string& text, int fontSize);
+    void upload(const QImage& picture, const std::string& text, int fontSize);
 
     std::string shown;
     int textWidth = 0, textHeight = 0, shownSize = 0;

@@ -636,6 +636,11 @@ void LibretroDroid::redraw() {
     }
 }
 
+VideoLayout::Bounds LibretroDroid::getPictureBounds() {
+    std::lock_guard<std::mutex> lock(coreLock);
+    return video ? video->getLayout().getBounds() : VideoLayout::Bounds {};
+}
+
 void LibretroDroid::step() {
     std::lock_guard<std::mutex> lock(coreLock);
 

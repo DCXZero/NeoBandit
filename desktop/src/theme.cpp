@@ -88,8 +88,8 @@ QPalette paletteOf(const Colors& c) {
 // @names are the colours above.
 const char* const STYLE = R"(
     QToolTip { background: @raised; color: @text; border: 1px solid @line; padding: 4px; }
-    QMenuBar { background: @window; padding: 2px 6px; }
-    QMenuBar::item { padding: 5px 10px; border-radius: 5px; background: transparent; }
+    QMenuBar { background: @window; padding: 1px 6px; }
+    QMenuBar::item { padding: 4px 10px; border-radius: 5px; background: transparent; }
     QMenuBar::item:selected { background: @hover; }
     QMenu { background: @window; border: 1px solid @line; padding: 5px; }
     QMenu::item { padding: 6px 28px 6px 10px; border-radius: 5px; }
@@ -99,18 +99,20 @@ const char* const STYLE = R"(
     QMenu::icon { padding-left: 8px; }
     QMenu::indicator { width: 14px; height: 14px; left: 8px; }
 
-    QToolBar { background: @window; border: 0; border-bottom: 1px solid @line; padding: 4px 8px; spacing: 2px; }
+    QToolBar { background: @window; border: 0; border-bottom: 1px solid @line; padding: 2px 8px; spacing: 2px; }
     QToolButton { border: 0; border-radius: 6px; padding: 5px 8px; background: transparent; color: @text; }
-    QToolBar QToolButton { min-width: 58px; }
+    QToolBar QToolButton { min-width: 58px; padding: 3px 8px; }
     QToolButton:hover { background: @hover; }
     QToolButton:pressed, QToolButton:checked { background: @raised; }
     QToolButton:disabled { color: @disabled; }
     QToolButton::menu-indicator { image: none; }
 
-    QListWidget#sidebar { background: @window; outline: 0; padding: 8px; }
-    QListWidget#sidebar::item { padding: 7px 8px; border-radius: 6px; }
+    QListWidget#sidebar { background: @window; outline: 0; padding: 6px; }
+    QListWidget#sidebar::item { padding: 4px 8px; border-radius: 6px; }
     QListWidget#sidebar::item:hover:enabled:!selected { background: @hover; }
     QListWidget#sidebar::item:selected { background: @highlight; color: @highlightedText; }
+    QFrame#popup { background: @window; border: 1px solid @line; }
+    QListWidget#states { background: @window; outline: 0; }
     QSplitter::handle { background: @line; }
     QStatusBar { background: @window; color: @muted; border-top: 1px solid @line; }
     QStatusBar::item { border: 0; }
@@ -120,7 +122,8 @@ const char* const STYLE = R"(
     QPushButton:pressed { background: @base; }
     QPushButton:focus { border-color: @accent; }
     QPushButton:disabled { color: @disabled; }
-    QPushButton#narrow { padding: 6px 0; }
+    QPushButton#code { padding: 0 8px; min-height: 34px; }
+    QPushButton#code:pressed { border-color: @accent; }
     QDialogButtonBox { dialogbuttonbox-buttons-have-icons: 0; }
     QCheckBox { spacing: 8px; }
     QCheckBox::indicator, QTreeView::indicator, QListView::indicator { width: 16px; height: 16px; border: 1px solid @disabled; border-radius: 4px; background: @base; }

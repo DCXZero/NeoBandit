@@ -67,8 +67,10 @@ public:
     /** [slot]: or AUTOSAVE. */
     bool loadState(int slot);
     static constexpr int AUTOSAVE = -1;
-    /** The next disc's number (from 1), or nothing if there's only one. */
-    std::optional<int> nextDisk();
+    /** From 0. False: there's no such disc. */
+    bool changeDisk(int disk);
+    /** Called with each autosave, while the game's picture is still there. */
+    std::function<void()> autoSaved;
 
     const GameFile& game() const { return file; }
     /** Something to tell the user, once. */

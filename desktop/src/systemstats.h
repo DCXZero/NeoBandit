@@ -16,7 +16,7 @@ struct SystemLoad {
     std::optional<float> cpu, cpuTemperature;
     /** Of the graphics card that draws the game, by every program. */
     std::optional<float> gpu, gpuTemperature;
-    /** Percent of the computer's memory. */
+    /** What the app uses, in MB; and how much of the computer's memory is in use, in percent. */
     std::optional<float> appMemory, allMemory;
 };
 

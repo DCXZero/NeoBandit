@@ -49,7 +49,7 @@ void readMemory(SystemLoad& load) {
     if (!GlobalMemoryStatusEx(&all) || all.ullTotalPhys == 0) return;
     load.allMemory = float(all.dwMemoryLoad);
     PROCESS_MEMORY_COUNTERS own {};
-    if (K32GetProcessMemoryInfo(GetCurrentProcess(), &own, sizeof own)) load.appMemory = float(double(own.WorkingSetSize) * 100 / double(all.ullTotalPhys));
+    if (K32GetProcessMemoryInfo(GetCurrentProcess(), &own, sizeof own)) load.appMemory = float(double(own.WorkingSetSize) / 1048576);
 }
 
 /** The graphics card's sensors, as the Task Manager reads them (d3dkmthk.h, which MinGW's lacks). */
@@ -226,7 +226,7 @@ void readMemory(SystemLoad& load) {
     }
     if (total <= 0) return;
     load.allMemory = float((total - available) * 100 / total);
-    if (const auto pages = lemuroid::stats::LinuxSensors().residentPages()) load.appMemory = float(double(*pages) * double(sysconf(_SC_PAGESIZE)) * 100 / total);
+    if (const auto pages = lemuroid::stats::LinuxSensors().residentPages()) load.appMemory = float(double(*pages) * double(sysconf(_SC_PAGESIZE)) / 1048576);
 }
 
 /** NVIDIA's own driver tells nothing in /sys: only through the library that comes with it. */

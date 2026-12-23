@@ -45,6 +45,15 @@ std::string idOf(SDL_Gamepad* gamepad) {
     return id;
 }
 
+Controls::Gamepad::Style styleOf(SDL_Gamepad* gamepad) {
+    switch (SDL_GetGamepadType(gamepad)) {
+        case SDL_GAMEPAD_TYPE_PS3: case SDL_GAMEPAD_TYPE_PS4: case SDL_GAMEPAD_TYPE_PS5: return Controls::Gamepad::Style::PlayStation;
+        case SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_PRO: case SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_LEFT:
+        case SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_RIGHT: case SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR: return Controls::Gamepad::Style::Switch;
+        default: return Controls::Gamepad::Style::Xbox;
+    }
+}
+
 /** SDL's keys are libretro's for the characters; the others need this. */
 unsigned retroKey(SDL_Keycode key) {
     if (key < 128) return unsigned(key);
@@ -119,7 +128,7 @@ std::vector<Controls::Gamepad> Controls::gamepads() const {
         const auto& pad = pads[size_t(player)];
         if (pad.gamepad == nullptr) continue;
         const char* name = SDL_GetGamepadName(pad.gamepad);
-        list.push_back({player, pad.id, name != nullptr ? name : "Gamepad"});
+        list.push_back({player, pad.id, name != nullptr ? name : "Gamepad", styleOf(pad.gamepad)});
     }
     return list;
 }

@@ -10,13 +10,28 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
 #include <iterator>
 
 #include "gl.h"
 
 namespace app {
 
-void Overlay::upload(const std::string& text, int fontSize) {
+void Overlay::upload(const QImage& picture, const std::string& text, int fontSize) {
+    textWidth = picture.width();
+    textHeight = picture.height();
+    if (texture == 0) glGenTextures(1, &texture);
+    glBindTexture(GL_TEXTURE_2D, texture);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
+    glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, textWidth, textHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, picture.constBits());
+    shown = text;
+    shownSize = fontSize;
+}
+
+QImage Overlay::drawn(const std::string& text, int fontSize) {
     QFont font;
     font.setPixelSize(fontSize);
     // Digits of one width: numbers that change don't move the rest.
@@ -27,9 +42,7 @@ void Overlay::upload(const std::string& text, int fontSize) {
     document.setDocumentMargin(0);
     if (text.starts_with('<')) document.setHtml(QString::fromStdString(text));
     else document.setPlainText(QString::fromStdString(text));
-    textWidth = int(std::ceil(document.size().width())) + 2 * margin;
-    textHeight = int(std::ceil(document.size().height())) + margin;
-    QImage picture(textWidth, textHeight, QImage::Format_RGBA8888_Premultiplied);
+    QImage picture(int(std::ceil(document.size().width())) + 2 * margin, int(std::ceil(document.size().height())) + margin, QImage::Format_RGBA8888_Premultiplied);
     // Nearly black, and 2% of the game.
     picture.fill(QColor(6, 6, 8, 250));
     {
@@ -39,15 +52,7 @@ void Overlay::upload(const std::string& text, int fontSize) {
         context.palette.setColor(QPalette::Text, QColor(240, 240, 240));
         document.documentLayout()->draw(&painter, context);
     }
-    if (texture == 0) glGenTextures(1, &texture);
-    glBindTexture(GL_TEXTURE_2D, texture);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-    glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
-    glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, textWidth, textHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, picture.constBits());
-    shown = text;
-    shownSize = fontSize;
+    return picture;
 }
 
 void Overlay::prepare() {
@@ -118,13 +123,22 @@ void Overlay::draw(const std::string& text, Place place, int width, int height) 
     glBindBuffer(GL_PIXEL_UNPACK_BUFFER, 0);
     if (program == 0) prepare();
     const int fontSize = std::clamp(height / 32, 14, 48);
-    if (text != shown || fontSize != shownSize) upload(text, fontSize);
-    const int w = textWidth, h = textHeight;
+    const bool everywhere = place == Place::Everywhere;
+    if (text != shown || (fontSize != shownSize && !everywhere)) {
+        if (everywhere) {
+            QImage dark(1, 1, QImage::Format_RGBA8888_Premultiplied);
+            dark.fill(QColor(0, 0, 0, std::clamp(int(std::atof(text.c_str()) * 255), 0, 255)));
+            upload(dark, text, fontSize);
+        } else {
+            upload(drawn(text, fontSize), text, fontSize);
+        }
+    }
+    const int w = everywhere ? width : textWidth, h = everywhere ? height : textHeight;
     const int edge = fontSize / 2;
     const int x = place == Place::Center ? (width - w) / 2 : place == Place::TopRight ? width - w - edge : edge;
     const int y = place == Place::Center ? (height - h) / 2 : place == Place::Bottom ? edge : height - h - edge;
     glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
-    glViewport(x, y, w, h);
+    glViewport(everywhere ? 0 : x, everywhere ? 0 : y, w, h);
     glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
     glEnable(GL_BLEND);
     glBlendEquationSeparate(GL_FUNC_ADD, GL_FUNC_ADD);

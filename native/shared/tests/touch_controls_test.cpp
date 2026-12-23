@@ -3,6 +3,7 @@
 
 #include <cmath>
 #include <random>
+#include <set>
 
 #include "doctest.h"
 #include "touch/engine.h"
@@ -100,6 +101,28 @@ TEST_CASE("Touch layouts: every controller, on every kind of screen") {
         }
     }
     CHECK(layOut("NOPE", phone()).controls.empty());
+}
+
+TEST_CASE("The buttons of each controller, for a list") {
+    CHECK(buttonsOf("nothing").buttons.empty());
+    const auto nes = buttonsOf("NES").buttons;
+    REQUIRE(nes.size() >= 2);
+    CHECK(nes[0].label == "A");
+    CHECK(nes[1].label == "B");
+    CHECK_FALSE(buttonsOf("GBA").leftStick);
+    const auto n64 = buttonsOf("N64");
+    CHECK(n64.leftStick);
+    CHECK(n64.cButtons);
+    const auto sony = buttonsOf("PSX_DUALSHOCK");
+    CHECK(sony.leftStick);
+    CHECK(sony.rightStick);
+    CHECK_FALSE(sony.cButtons);
+    CHECK(sony.buttons.front().icon == Icon::Cross);
+    for (const auto& name : controllerNames()) {
+        std::set<int> ids;
+        for (const auto& button : buttonsOf(name).buttons) CHECK(ids.insert(button.id).second);
+        CHECK_MESSAGE(!ids.empty(), name);
+    }
 }
 
 TEST_CASE("Touch layouts: no controls, the whole screen for the game") {

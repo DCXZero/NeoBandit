@@ -9,6 +9,8 @@
 #include <QListWidget>
 #include <QVBoxLayout>
 
+#include <algorithm>
+
 #include "bindings.h"
 #include "gamelist.h"
 #include "theme.h"
@@ -60,11 +62,14 @@ void GameMenu::show(int row) {
     heading->setText(pages.back().title);
     items = pages.back().items();
     list->clear();
+    const bool pictures = std::ranges::any_of(items, [](const auto& item) { return !item.picture.isNull(); });
+    list->setIconSize(pictures ? QSize(80, 60) : QSize(24, 24));
     for (const auto& item : items) {
         auto* shown = new QListWidgetItem(item.text, list);
         if (!item.icon.isEmpty()) shown->setIcon(icon(item.icon));
-        // The same with a picture or without.
-        shown->setSizeHint({0, 40});
+        if (pictures) shown->setIcon(item.picture);
+        // The same with an icon or without.
+        shown->setSizeHint({0, pictures ? 70 : 36});
         const auto detail = item.page ? item.detail + (item.detail.isEmpty() ? "" : "  ") + "\u203A" : item.chosen ? QString("\u2713") : item.detail;
         // The space: with nothing there it would be drawn as a title.
         shown->setData(SidebarDelegate::CountRole, detail.isEmpty() ? QString(" ") : detail);

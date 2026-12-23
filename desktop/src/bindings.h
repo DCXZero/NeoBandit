@@ -17,7 +17,7 @@ enum class Action {
     RightStickLeft, RightStickRight, RightStickUp, RightStickDown,
     /** The keys of B, A, Y and X on PlayStation; gamepads have them in the same places. */
     Cross, Circle, Square, Triangle,
-    Menu, FastForward, FastForwardToggle, Turbo, Pause, SaveState, LoadState, NextSlot, NextFilter, ShowFps, NextDisc, Reset, Cheats, FullScreen,
+    Menu, FastForward, FastForwardToggle, Turbo, SaveState, LoadState, NextSlot, Screenshot, Mute, NextFilter, ShowFps, Cheats, Pause, NextDisc, FullScreen,
 };
 constexpr int ACTIONS = int(Action::FullScreen) + 1;
 constexpr int RETROPAD_BUTTONS = 16;

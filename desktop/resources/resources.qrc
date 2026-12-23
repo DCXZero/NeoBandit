@@ -1,7 +1,83 @@
 <RCC>
     <qresource prefix="/">
         <file>app.png</file>
+        <file>buttons/playstation/back.png</file>
+        <file>buttons/playstation/dpad_down.png</file>
+        <file>buttons/playstation/dpad_left.png</file>
+        <file>buttons/playstation/dpad_right.png</file>
+        <file>buttons/playstation/dpad_up.png</file>
+        <file>buttons/playstation/east.png</file>
+        <file>buttons/playstation/left_shoulder.png</file>
+        <file>buttons/playstation/left_stick_down.png</file>
+        <file>buttons/playstation/left_stick_left.png</file>
+        <file>buttons/playstation/left_stick_press.png</file>
+        <file>buttons/playstation/left_stick_right.png</file>
+        <file>buttons/playstation/left_stick_up.png</file>
+        <file>buttons/playstation/left_trigger.png</file>
+        <file>buttons/playstation/north.png</file>
+        <file>buttons/playstation/right_shoulder.png</file>
+        <file>buttons/playstation/right_stick_down.png</file>
+        <file>buttons/playstation/right_stick_left.png</file>
+        <file>buttons/playstation/right_stick_press.png</file>
+        <file>buttons/playstation/right_stick_right.png</file>
+        <file>buttons/playstation/right_stick_up.png</file>
+        <file>buttons/playstation/right_trigger.png</file>
+        <file>buttons/playstation/south.png</file>
+        <file>buttons/playstation/start.png</file>
+        <file>buttons/playstation/touchpad.png</file>
+        <file>buttons/playstation/west.png</file>
+        <file>buttons/switch/back.png</file>
+        <file>buttons/switch/dpad_down.png</file>
+        <file>buttons/switch/dpad_left.png</file>
+        <file>buttons/switch/dpad_right.png</file>
+        <file>buttons/switch/dpad_up.png</file>
+        <file>buttons/switch/east.png</file>
+        <file>buttons/switch/guide.png</file>
+        <file>buttons/switch/left_shoulder.png</file>
+        <file>buttons/switch/left_stick_down.png</file>
+        <file>buttons/switch/left_stick_left.png</file>
+        <file>buttons/switch/left_stick_press.png</file>
+        <file>buttons/switch/left_stick_right.png</file>
+        <file>buttons/switch/left_stick_up.png</file>
+        <file>buttons/switch/left_trigger.png</file>
+        <file>buttons/switch/north.png</file>
+        <file>buttons/switch/right_shoulder.png</file>
+        <file>buttons/switch/right_stick_down.png</file>
+        <file>buttons/switch/right_stick_left.png</file>
+        <file>buttons/switch/right_stick_press.png</file>
+        <file>buttons/switch/right_stick_right.png</file>
+        <file>buttons/switch/right_stick_up.png</file>
+        <file>buttons/switch/right_trigger.png</file>
+        <file>buttons/switch/south.png</file>
+        <file>buttons/switch/start.png</file>
+        <file>buttons/switch/west.png</file>
+        <file>buttons/xbox/back.png</file>
+        <file>buttons/xbox/dpad_down.png</file>
+        <file>buttons/xbox/dpad_left.png</file>
+        <file>buttons/xbox/dpad_right.png</file>
+        <file>buttons/xbox/dpad_up.png</file>
+        <file>buttons/xbox/east.png</file>
+        <file>buttons/xbox/guide.png</file>
+        <file>buttons/xbox/left_shoulder.png</file>
+        <file>buttons/xbox/left_stick_down.png</file>
+        <file>buttons/xbox/left_stick_left.png</file>
+        <file>buttons/xbox/left_stick_press.png</file>
+        <file>buttons/xbox/left_stick_right.png</file>
+        <file>buttons/xbox/left_stick_up.png</file>
+        <file>buttons/xbox/left_trigger.png</file>
+        <file>buttons/xbox/north.png</file>
+        <file>buttons/xbox/right_shoulder.png</file>
+        <file>buttons/xbox/right_stick_down.png</file>
+        <file>buttons/xbox/right_stick_left.png</file>
+        <file>buttons/xbox/right_stick_press.png</file>
+        <file>buttons/xbox/right_stick_right.png</file>
+        <file>buttons/xbox/right_stick_up.png</file>
+        <file>buttons/xbox/right_trigger.png</file>
+        <file>buttons/xbox/south.png</file>
+        <file>buttons/xbox/start.png</file>
+        <file>buttons/xbox/west.png</file>
         <file>icons/arrow.png</file>
+        <file>icons/camera.png</file>
         <file>icons/cheats.png</file>
         <file>icons/check-dark.png</file>
         <file>icons/check-light.png</file>
@@ -19,6 +95,7 @@
         <file>icons/games.png</file>
         <file>icons/license.png</file>
         <file>icons/list.png</file>
+        <file>icons/mute.png</file>
         <file>icons/load.png</file>
         <file>icons/open.png</file>
         <file>icons/pause.png</file>

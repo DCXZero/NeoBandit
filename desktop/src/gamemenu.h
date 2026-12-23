@@ -3,6 +3,7 @@
 #pragma once
 
 #include <QDialog>
+#include <QPixmap>
 
 #include <functional>
 #include <vector>
@@ -16,6 +17,8 @@ struct MenuItem {
     /** From resources/icons; may be empty. */
     QString icon;
     QString text;
+    /** In the icon's place, bigger: a state's. */
+    QPixmap picture = {};
     /** At the other end of the row. */
     QString detail;
     /** Another page of the menu, instead of doing something. */

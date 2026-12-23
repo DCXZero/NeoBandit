@@ -112,6 +112,8 @@ public:
     void step();
     /** Lemuroid-S: draws the last picture again without running the game (paused). */
     void redraw();
+    /** Lemuroid-S: where the game's picture is on the screen (-1 to 1, y down). From the drawing thread. */
+    VideoLayout::Bounds getPictureBounds();
     void pause();
     void destroy();
 
