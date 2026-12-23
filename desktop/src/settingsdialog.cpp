@@ -348,14 +348,20 @@ QWidget* SettingsDialog::generalPage() {
     start->add(check("Open the last game when the app starts", settings.openLastGame(), [this](bool on) { settings.setOpenLastGame(on); }));
     auto* screenshots = new QLineEdit(QDir::toNativeSeparators(settings.screenshots()));
     screenshots->setReadOnly(true);
+    auto* open = new QPushButton("Open");
     auto* choose = new QPushButton("Choose...");
     auto* usual = new QPushButton("Default");
-    for (auto* button : {choose, usual}) button->setAutoDefault(false);
+    for (auto* button : {open, choose, usual}) button->setAutoDefault(false);
     const auto setScreenshots = [this, screenshots](const QString& folder) {
         settings.setScreenshots(folder);
         screenshots->setText(QDir::toNativeSeparators(settings.screenshots()));
         emit playChanged();
     };
+    connect(open, &QPushButton::clicked, this, [this] {
+        // It isn't there before the first screenshot.
+        QDir().mkpath(settings.screenshots());
+        QDesktopServices::openUrl(QUrl::fromLocalFile(settings.screenshots()));
+    });
     connect(choose, &QPushButton::clicked, this, [this, setScreenshots] {
         // The nearest one that is there.
         QDir from(settings.screenshots());
@@ -366,7 +372,7 @@ QWidget* SettingsDialog::generalPage() {
     connect(usual, &QPushButton::clicked, this, [setScreenshots] { setScreenshots({}); });
     auto* pictures = new Card("Screenshots folder");
     pictures->add(screenshots);
-    pictures->buttons({choose, usual});
+    pictures->buttons({open, choose, usual});
     auto* updates = new Card("Updates");
     updates->row("Check for updates", choice({{0, "Never"}, {1, "Daily"}, {7, "Weekly"}, {30, "Monthly"}}, settings.updateDays(),
                                              [this](const QVariant& days) { settings.setUpdateDays(days.toInt()); }));
