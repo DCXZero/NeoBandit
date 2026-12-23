@@ -159,7 +159,7 @@ private fun Context.openUrl(url: String) {
 
 private const val APP_NAME = "NeoBandit"
 private const val DEVELOPER = "DCXZero"
-private const val REPO_URL = "https://github.com/DCaedus/Lemuroid-S"
+private const val REPO_URL = "https://github.com/DCXZero/NeoBandit"
 private val ICON_SIZE = 88.dp
 
 /** Name and license (null: free for non-commercial use only) of each core. */
