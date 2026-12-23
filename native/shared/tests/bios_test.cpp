@@ -5,6 +5,7 @@
 #include "util/files.h"
 
 #include <filesystem>
+#include <set>
 #include <fstream>
 
 using namespace lemuroid;
@@ -44,6 +45,18 @@ TEST_CASE("BIOS found by CRC, then by name and size") {
     CHECK(bios::isKnownBiosName("nds7.bin", 16 * 1024));
     CHECK(bios::isKnownBiosName("NeoGeo.zip", 123456));
     CHECK_FALSE(bios::isKnownBiosName("mario.nes", 40976));
+    CHECK(bios::isKnownBiosName("skns.zip", 931499));
+    // The Neo Geo CD core makes these itself.
+    CHECK_FALSE(bios::isKnownBiosName("ng-lo.rom", 64 * 1024));
+}
+
+TEST_CASE("BIOS: no two entries are the same file") {
+    std::set<std::string> paths, checksums;
+    for (const auto& one : bios::supportedBios()) {
+        CHECK_MESSAGE(paths.insert(one.libretroFileName).second, one.libretroFileName);
+        if (one.externalCRC32) CHECK_MESSAGE(checksums.insert(*one.externalCRC32).second, one.libretroFileName);
+        CHECK_MESSAGE(catalog::findSystemById(one.systemId) != nullptr, one.systemId);
+    }
 }
 
 TEST_CASE("missing BIOS follow the game's region") {
