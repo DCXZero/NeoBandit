@@ -275,7 +275,7 @@ void MainWindow::createMenus() {
     auto* file = menuBar()->addMenu("&File");
     file->addAction("&Open game...", QKeySequence::Open, this, &MainWindow::chooseGame);
     file->addAction("&Add games folder...", this, &MainWindow::addGamesFolder);
-    file->addAction("&Refresh library", QKeySequence("Ctrl+R"), this, &MainWindow::rescan);
+    file->addAction("&Rescan library", QKeySequence("Ctrl+R"), this, &MainWindow::rescan);
     file->addAction("Re&build library", this, &MainWindow::rebuildLibrary);
     file->addAction("&Download all artwork", this, [this] { covers.downloadAll(library.games()); });
     file->addAction("Download all &cheats", this, [this] { cheatDownloads.start(library.games()); });
@@ -414,14 +414,19 @@ void MainWindow::createToolbar() {
         return action;
     };
     continueButton = button("play", "Continue", {}, [this] { openLastGame(); });
-    libraryButtons << continueButton
-                   << button("open", "Open game", "Play a game from anywhere", [this] { chooseGame(); })
-                   << button("refresh", "Refresh", "Look for new games in your folders", [this] { rescan(); });
+    button("open", "Open game", "Play a game from anywhere", [this] { chooseGame(); });
+    button("refresh", "Rescan library", "Look for new games in your folders", [this] { rescan(); });
+    gameButtons << toolbar->addSeparator();
     pauseButton = button("pause", "Pause", "Pause", [this] { setPaused(!paused); });
     gameButtons << pauseButton;
     gameButtons << button("save", "Save state", "Save state", [this] { showStates(false); });
     gameButtons << button("load", "Load state", "Load state", [this] { showStates(true); });
+    discButton = button("disc", "Change disc", "Change the disc", [this] {
+        const auto* place = toolbar->widgetForAction(discButton);
+        diskMenu->popup(place->mapToGlobal(QPoint(0, place->height())));
+    });
     gameButtons << button("cheats", "Cheats", "Cheats", [this] { showCheats(); })
+                << button("camera", "Screenshot", "Save a screenshot", [this] { player->saveScreenshot(); })
                 << button("reset", "Reset", "Start the game again", [this] { player->reset(); })
                 << button("close", "Close game", "Close the game", [this] { player->closeGame(); });
     auto* space = new QWidget;
@@ -642,7 +647,8 @@ void MainWindow::updateActions() {
     // In a game it's for the menu.
     keysAction->setShortcut(playing ? QKeySequence() : QKeySequence(Qt::Key_F1));
     fullscreenAction->setChecked(fullscreen);
-    for (auto* button : libraryButtons) button->setVisible(!playing);
+    continueButton->setVisible(!playing);
+    discButton->setVisible(playing && disks > 1);
     for (auto* button : gameButtons) button->setVisible(playing);
     pauseButton->setIcon(icon(paused ? "play" : "pause"));
     pauseButton->setIconText(paused ? "Resume" : "Pause");
@@ -1151,6 +1157,7 @@ void MainWindow::setDisks(int current, int all) {
         }
     }
     diskMenu->menuAction()->setVisible(disks > 1);
+    if (discButton != nullptr) discButton->setVisible(playing && disks > 1);
     if (disk < diskActions->actions().size()) diskActions->actions().at(disk)->setChecked(true);
 }
 

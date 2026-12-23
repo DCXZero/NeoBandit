@@ -43,10 +43,14 @@ QImage Overlay::drawn(const std::string& text, int fontSize) {
     if (text.starts_with('<')) document.setHtml(QString::fromStdString(text));
     else document.setPlainText(QString::fromStdString(text));
     QImage picture(int(std::ceil(document.size().width())) + 2 * margin, int(std::ceil(document.size().height())) + margin, QImage::Format_RGBA8888_Premultiplied);
-    // Nearly black, and 2% of the game.
-    picture.fill(QColor(6, 6, 8, 250));
+    picture.fill(Qt::transparent);
     {
         QPainter painter(&picture);
+        painter.setRenderHint(QPainter::Antialiasing);
+        painter.setPen(Qt::NoPen);
+        // Nearly black, and 2% of the game.
+        painter.setBrush(QColor(6, 6, 8, 250));
+        painter.drawRoundedRect(picture.rect(), fontSize * 0.3, fontSize * 0.3);
         painter.translate(margin, margin / 2);
         QAbstractTextDocumentLayout::PaintContext context;
         context.palette.setColor(QPalette::Text, QColor(240, 240, 240));

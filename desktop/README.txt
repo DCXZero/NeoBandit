@@ -15,6 +15,7 @@ Keyboard: WASD or the arrows to move, Z X C V for A B Y X (on PlayStation: Cross
 Square, Circle, Triangle), or J K L I in their places on the controller, Enter is Start and Backspace is Select.
 Space held is fast-forward, and Tab turns it on and off. T held is turbo.
 F2 next video filter, F3 FPS, F4 cheats, F5 save state, F6 load state, F7 next state slot, F8 screenshot, F10 mute.
+Screenshots go to Pictures\Screenshots\Lemuroid-S; File > Settings > General changes it.
 Gamepads work when plugged in, before or during a game: Xbox and others with XInput, PlayStation and
 Switch (not Switch 2). Their Guide, PS or Home button opens the game's menu.
 
@@ -30,7 +31,6 @@ Folders, next to lemuroid.exe:
   saves     the games' own saves
   states    save states and autosaves
   state-previews  their pictures
-  screenshots  the ones saved with F8
   covers    the covers that were downloaded
   cheats    each game's cheats, as RetroArch's .cht files
   remaps    optional: RetroArch's .rmp files, to change one game's buttons (remaps/FinalBurn Neo/mslug3.rmp)

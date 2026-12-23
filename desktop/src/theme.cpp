@@ -3,7 +3,9 @@
 #include "theme.h"
 
 #include <QApplication>
+#include <QEvent>
 #include <QIconEngine>
+#include <QMenu>
 #include <QPainter>
 #include <QPalette>
 #include <QStyleHints>
@@ -91,7 +93,7 @@ const char* const STYLE = R"(
     QMenuBar { background: @window; padding: 1px 6px; }
     QMenuBar::item { padding: 4px 10px; border-radius: 5px; background: transparent; }
     QMenuBar::item:selected { background: @hover; }
-    QMenu { background: @window; border: 1px solid @line; padding: 5px; }
+    QMenu { background: @window; border: 1px solid @line; border-radius: 7px; padding: 5px; }
     QMenu::item { padding: 6px 28px 6px 10px; border-radius: 5px; }
     QMenu::item:selected { background: @hover; }
     QMenu::item:disabled { color: @disabled; background: transparent; }
@@ -196,6 +198,23 @@ private:
     QImage mask;
 };
 
+/** The system draws menus' windows square: without its frame and background, the style's round corners show. */
+class RoundMenus : public QObject {
+public:
+    using QObject::QObject;
+
+protected:
+    bool eventFilter(QObject* object, QEvent* event) override {
+        if (event->type() == QEvent::Polish) {
+            if (auto* menu = qobject_cast<QMenu*>(object); menu != nullptr && !menu->testAttribute(Qt::WA_TranslucentBackground)) {
+                menu->setWindowFlags(menu->windowFlags() | Qt::FramelessWindowHint | Qt::NoDropShadowWindowHint);
+                menu->setAttribute(Qt::WA_TranslucentBackground);
+            }
+        }
+        return false;
+    }
+};
+
 } // namespace
 
 void applyTheme(const QString& theme) {
@@ -209,6 +228,12 @@ void applyTheme(const QString& theme) {
     accentInUse = systemAccent();
     const auto colors = withAccent(dark ? DARK : LIGHT, accentInUse, dark);
     QApplication::setPalette(paletteOf(colors));
+    static auto* roundMenus = [] {
+        auto* filter = new RoundMenus(qApp);
+        qApp->installEventFilter(filter);
+        return filter;
+    }();
+    Q_UNUSED(roundMenus)
     qApp->setStyleSheet(styleOf(colors, dark));
 }
 

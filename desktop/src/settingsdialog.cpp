@@ -15,6 +15,7 @@
 #include <QHBoxLayout>
 #include <QHeaderView>
 #include <QLabel>
+#include <QLineEdit>
 #include <QListWidget>
 #include <QPushButton>
 #include <QScrollArea>
@@ -292,6 +293,29 @@ QWidget* SettingsDialog::generalPage() {
     form->addRow("Start screen", choice({{0, "All games"}, {1, "Favorites"}, {2, "Recent"}}, settings.startScreen(),
                                         [this](const QVariant& kind) { settings.setStartScreen(kind.toInt()); }));
     form->addRow("", check("Open the last game when the app starts", settings.openLastGame(), [this](bool on) { settings.setOpenLastGame(on); }));
+    auto* screenshots = new QLineEdit(QDir::toNativeSeparators(settings.screenshots()));
+    screenshots->setReadOnly(true);
+    auto* choose = new QPushButton("Choose...");
+    auto* usual = new QPushButton("Default");
+    for (auto* button : {choose, usual}) button->setAutoDefault(false);
+    const auto setScreenshots = [this, screenshots](const QString& folder) {
+        settings.setScreenshots(folder);
+        screenshots->setText(QDir::toNativeSeparators(settings.screenshots()));
+        emit playChanged();
+    };
+    connect(choose, &QPushButton::clicked, this, [this, setScreenshots] {
+        // The nearest one that is there.
+        QDir from(settings.screenshots());
+        while (!from.exists() && !from.isRoot()) from.setPath(QFileInfo(from.path()).path());
+        const auto folder = QFileDialog::getExistingDirectory(this, "Choose the folder for screenshots", from.path());
+        if (!folder.isEmpty()) setScreenshots(folder);
+    });
+    connect(usual, &QPushButton::clicked, this, [setScreenshots] { setScreenshots({}); });
+    auto* place = new QHBoxLayout;
+    place->addWidget(screenshots, 1);
+    place->addWidget(choose);
+    place->addWidget(usual);
+    form->addRow("Screenshots folder", place);
     form->addRow("Check for updates", choice({{0, "Never"}, {1, "Daily"}, {7, "Weekly"}, {30, "Monthly"}}, settings.updateDays(),
                                              [this](const QVariant& days) { settings.setUpdateDays(days.toInt()); }));
     layout->addLayout(form);
@@ -577,7 +601,7 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
 QWidget* SettingsDialog::biosPage() {
     auto* page = new QWidget;
     auto* layout = new QVBoxLayout(page);
-    layout->addWidget(note("Put them in " + native(data.bios()) + ", or anywhere in your games folders: they're copied when the library is refreshed. "
+    layout->addWidget(note("Put them in " + native(data.bios()) + ", or anywhere in your games folders: they're copied when the library is scanned. "
                            "Only some systems need them."));
     auto* tree = new QTreeWidget;
     tree->setHeaderLabels({"File", "For", "Description", ""});

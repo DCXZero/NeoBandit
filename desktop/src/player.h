@@ -47,6 +47,8 @@ struct PlaySettings {
     AutoSave autoSave;
     enum class Fps { Off, Simple, Detailed } fps = Fps::Off;
     bool fpsOnRight = false;
+    /** Made when there is one to save. */
+    std::string screenshots;
 
     const VideoFilter& filterFor(const lemuroid::catalog::GameSystem& system) const {
         const auto own = systemFilters.find(system.dbName);
@@ -121,7 +123,7 @@ public:
     void loadState(int slot);
     /** From 0. */
     void changeDisk(int disk);
-    /** Of the game's picture, in the screenshots folder. */
+    /** Of the game's picture. */
     void saveScreenshot();
     void reset();
     void resize(int width, int height);

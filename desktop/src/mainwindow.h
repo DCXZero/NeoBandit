@@ -142,7 +142,9 @@ private:
     QSplitter* splitter = nullptr;
     QToolBar* toolbar = nullptr;
     /** Its buttons for the library, and for a game. */
-    QList<QAction*> libraryButtons, gameButtons;
+    QList<QAction*> gameButtons;
+    /** Only in games with several. */
+    QAction* discButton = nullptr;
     QAction* continueButton = nullptr;
     QAction* pauseButton = nullptr;
     QLabel* heading = nullptr;

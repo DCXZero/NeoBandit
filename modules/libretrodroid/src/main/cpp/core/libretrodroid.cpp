@@ -662,12 +662,18 @@ size_t LibretroDroid::pacedRuns(unsigned speed) {
     }
 
     double rate = std::min(double(maxFps), gameRate);
-    // More than the screen shows would be for nothing. Near its rate, the screen sets the pace.
-    if (screenRefreshRate > 1.0f && rate > screenRefreshRate - 1.0) rate = std::min(double(screenRefreshRate), gameRate);
-    if (!picturePace || std::abs(pictureRate - rate) > 0.01) {
+    if (speed > 1) {
+        // Always by the clock: the driver may have vertical sync turned off, and there would be no limit.
+        if (screenRefreshRate > 1.0f) rate = std::min(rate, double(screenRefreshRate));
+    } else if (screenRefreshRate > 1.0f && rate > screenRefreshRate - 1.0) {
+        // More than the screen shows would be for nothing. Near its rate, the screen sets the pace.
+        rate = std::min(double(screenRefreshRate), gameRate);
+    }
+    if (!picturePace || paceSpeeds != (speed > 1) || std::abs(pictureRate - rate) > 0.01) {
         pictureRate = rate;
+        paceSpeeds = speed > 1;
         framesOwed = 0.0;
-        picturePace = std::make_unique<FPSSync>(rate, screenRefreshRate);
+        picturePace = std::make_unique<FPSSync>(rate, speed > 1 ? 0.0 : screenRefreshRate);
     }
     // Too slow: it's better to skip those pictures, as in step().
     const unsigned late = std::min(picturePace->advanceFrames(), speed > 1 ? 1u : 2u);
@@ -731,8 +737,10 @@ void LibretroDroid::step() {
             totalRuns = std::clamp<size_t>(static_cast<size_t>(std::max(fit, 1L)), 1, totalRuns);
         }
 
-        showNewPicture = stepStart - lastFastForwardPicture >= FAST_FORWARD_PICTURE_INTERVAL;
-        if (showNewPicture) lastFastForwardPicture = stepStart;
+        // Each one is due a whole interval after the last was: never over 30 a second, on any screen.
+        const auto due = lastFastForwardPicture + FAST_FORWARD_PICTURE_INTERVAL;
+        showNewPicture = stepStart >= due - std::chrono::milliseconds(4);
+        if (showNewPicture) lastFastForwardPicture = stepStart - due < FAST_FORWARD_PICTURE_INTERVAL ? due : stepStart;
     }
     // The next fast-forward measures its speed afresh (another scene, or another game).
     if (!fastForwarding) fastForwardRunSeconds = 0.0;
@@ -846,7 +854,9 @@ void LibretroDroid::setHalfFrameRate(bool enabled) {
 
 void LibretroDroid::setMaxFps(unsigned fps) {
     std::lock_guard<std::mutex> lock(coreLock);
+    if (maxFps == fps) return;
     maxFps = fps;
+    rebuildFpsSync();
 }
 
 /** Lemuroid-S: the display switched to another refresh rate while playing. */
@@ -859,7 +869,14 @@ void LibretroDroid::setScreenRefreshRate(float refreshRate) {
 
 void LibretroDroid::rebuildFpsSync() {
     if (!fpsSync || targetFps.load() <= 0.0) return;
-    fpsSync = std::make_unique<FPSSync>(targetFps.load(), screenRefreshRate, halfFrameRate ? 2u : 1u);
+    fpsSync = newFpsSync(targetFps.load());
+}
+
+std::unique_ptr<FPSSync> LibretroDroid::newFpsSync(double fps) const {
+    // Below the game's own rate only fast-forward uses it, by the clock: whether the screen
+    // sets the pace can't be told from the few pictures of normal play.
+    const bool byClock = maxFps > 0 && maxFps + 1.0 < fps;
+    return std::make_unique<FPSSync>(fps, byClock ? 0.0 : screenRefreshRate, halfFrameRate ? 2u : 1u);
 }
 
 void LibretroDroid::setFrameSpeed(unsigned int speed) {
@@ -1036,7 +1053,7 @@ void LibretroDroid::afterGameLoad() {
     // Lemuroid-S: the frame rate is stored first, so a refresh-rate change arriving now (see
     // rebuildFpsSync) never builds the frame pacing without it.
     targetFps = system_av_info.timing.fps;
-    fpsSync = std::make_unique<FPSSync>(system_av_info.timing.fps, screenRefreshRate, halfFrameRate ? 2u : 1u);
+    fpsSync = newFpsSync(system_av_info.timing.fps);
 
     openAudio(system_av_info.timing);
 

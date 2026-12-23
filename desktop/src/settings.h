@@ -3,9 +3,11 @@
 #pragma once
 
 #include <QByteArray>
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QHash>
 #include <QSettings>
+#include <QStandardPaths>
 #include <QStringList>
 
 #include <vector>
@@ -92,6 +94,14 @@ public:
     int volume() const { return qBound(0, store.value("audio/volume", 50).toInt(), 100); }
     void setVolume(int volume) { store.setValue("audio/volume", volume); }
 
+    /** By default in the user's pictures. */
+    QString screenshots() const {
+        const auto chosen = store.value("app/screenshots").toString();
+        return chosen.isEmpty() ? QStandardPaths::writableLocation(QStandardPaths::PicturesLocation) + "/Screenshots/" + QCoreApplication::applicationName() : chosen;
+    }
+    /** Empty: the default one. */
+    void setScreenshots(const QString& folder) { setOwn("app/", "screenshots", folder); }
+
     int fastForwardSpeed() const { return qBound(2, store.value("play/fastForwardSpeed", 4).toInt(), 8); }
     void setFastForwardSpeed(int speed) { store.setValue("play/fastForwardSpeed", speed); }
     /** "normal", "lower" or "mute". */
@@ -133,6 +143,7 @@ public:
         result.autoSave = {autoSave(), autoSaveMinutes()};
         result.fps = PlaySettings::Fps(fpsMode());
         result.fpsOnRight = fpsOnRight();
+        result.screenshots = screenshots().toStdString();
         return result;
     }
 

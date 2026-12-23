@@ -3,6 +3,7 @@
 #include "player.h"
 
 #include <QDateTime>
+#include <QDir>
 #include <QImage>
 #include <QOpenGLContext>
 #include <QRegularExpression>
@@ -233,8 +234,9 @@ void Player::saveScreenshot() {
         static const QRegularExpression forbidden(R"([\\/:*?"<>|])");
         auto name = QString::fromStdString(session->game().title()).replace(forbidden, "_");
         name += QDateTime::currentDateTime().toString(" yyyy-MM-dd HH-mm-ss-zzz");
-        writers.start([this, image = picture(), file = QString::fromStdString(data.screenshots()) + '/' + name + ".png"] {
-            tell(image.save(file) ? "Screenshot saved" : "The screenshot couldn't be saved");
+        writers.start([this, image = picture(), folder = QString::fromStdString(play.screenshots), name] {
+            QDir().mkpath(folder);
+            tell(image.save(folder + '/' + name + ".png") ? "Screenshot saved" : "The screenshot couldn't be saved");
         });
     });
 }
@@ -498,7 +500,8 @@ void Player::drawFrame() {
 
 void Player::drawTexts() {
     if (!message.empty() && steady_clock::now() > messageEnd) message.clear();
-    if (paused && !covered) shade.darken(0.7f, width, height);
+    // Not twice under a window that darkens it too, unless the user paused it: it stays as it was.
+    if (pausedByUser || (paused && !covered)) shade.darken(0.7f, width, height);
     if (paused) centerText.draw("Paused", Overlay::Place::Center, width, height);
     if (!message.empty()) messageText.draw(message, Overlay::Place::Bottom, width, height);
     if (play.fps != PlaySettings::Fps::Off) fpsOverlay.draw(fpsLine, play.fpsOnRight ? Overlay::Place::TopRight : Overlay::Place::TopLeft, width, height);
@@ -541,7 +544,7 @@ void Player::present() {
 
 /** As on Android: new pictures a second and the game's speed; and how busy the computer is. */
 std::string Player::fpsText(double seconds, uint32_t emulated, uint32_t pictures, double gameFps) {
-    constexpr const char *WHITE = "#f0f0f0", *GREEN = "#81c784", *YELLOW = "#ffd54f", *RED = "#ff7070", *DIM = "#a0a0a4";
+    constexpr const char *WHITE = "#f0f0f0", *GREEN = "#81c784", *YELLOW = "#ffd54f", *ORANGE = "#ffab66", *RED = "#ff7070", *DIM = "#a0a0a4";
     const auto colored = [](const std::string& text, const char* color) { return "<span style=\"color:" + std::string(color) + "\">" + text + "</span>"; };
     const auto fps = std::lround(pictures / seconds);
     const auto speed = gameFps > 0 ? std::lround(emulated / seconds / gameFps * 100) : 0;
@@ -554,17 +557,21 @@ std::string Player::fpsText(double seconds, uint32_t emulated, uint32_t pictures
         if (!value) return std::string();
         return colored(std::to_string(std::lround(*value)), *value < high ? WHITE : *value < tooHigh ? YELLOW : RED) + colored(unit, DIM);
     };
+    const auto degrees = [&](const std::optional<float>& value, float warm, float hot, float tooHot) {
+        if (!value) return std::string();
+        return colored(std::to_string(std::lround(*value)) + "\u00b0C", *value < warm ? GREEN : *value < hot ? YELLOW : *value < tooHot ? ORANGE : RED);
+    };
     std::string table = "<table cellspacing=\"0\" cellpadding=\"0\">";
-    // How much, and next to it how hot, or the app's own memory.
+    // How much, and next to it how hot, or the app's own part of the memory.
     const auto row = [&](const char* name, const std::string& much, const std::string& more = {}) {
         if (much.empty() && more.empty()) return;
         table += "<tr><td>" + colored(name, DIM) + "&nbsp;&nbsp;&nbsp;</td><td align=\"right\">" + much + "</td><td align=\"right\">&nbsp;&nbsp;&nbsp;" + more + "</td></tr>";
     };
     row("FPS", fpsNumber);
     row("Speed", speedNumber);
-    row("CPU", number(load.cpu, "%", 75, 90), number(load.cpuTemperature, "\u00b0C", 80, 95));
-    row("GPU", number(load.gpu, "%", 75, 90), number(load.gpuTemperature, "\u00b0C", 80, 95));
-    row("RAM", number(load.allMemory, "%", 75, 90), number(load.appMemory, " MB", 1e9f, 1e9f));
+    row("CPU", number(load.cpu, "%", 75, 90), degrees(load.cpuTemperature, 70, 85, 95));
+    row("GPU", number(load.gpu, "%", 75, 90), degrees(load.gpuTemperature, 65, 80, 90));
+    row("RAM", number(load.allMemory, "%", 75, 90), number(load.appMemory, "% app", 75, 90));
     return table + "</table>";
 }
 

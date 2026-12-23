@@ -82,10 +82,12 @@ printf 'a longer state' > "$WORK/roms/test.bin.long"
 check "test core" "${TEST[@]}" --game "$WORK/roms/test.bin"
 check "test core, OpenGL ES 2" "${TEST[@]}" --gles 2
 check "test core, fast-forward" "${TEST[@]}" --speed 4
-PACE=(--core "$BUILD/lemuroid-test-core.so" --game "$WORK/roms/still.bin" --frames 90)
+PACE=(--core "$BUILD/lemuroid-test-core.so" --game "$WORK/roms/test.bin" --frames 90)
 check "max fps, half of the game's" "${PACE[@]}" --max-fps 25
 check "max fps, not a whole part of the game's" "${PACE[@]}" --max-fps 40
 check "max fps, fast-forward" "${PACE[@]}" --max-fps 120 --speed 4
+check "max fps, fast-forward at x8" "${PACE[@]}" --max-fps 60 --speed 8
+check "max fps, fast-forward's own" "${PACE[@]}" --max-fps 30 --speed 2 --frames 400
 check "test core, lost graphics context" "${TEST[@]}" --new-surface 60
 # FinalBurn Neo doesn't check its states: the engine refuses one of another size.
 # (Stops before the frame rate changes, so the state check replays the same frames.)

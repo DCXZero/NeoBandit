@@ -206,15 +206,18 @@ private:
     std::unique_ptr<FPSSync> picturePace;
     double pictureRate = 0.0, framesOwed = 0.0;
     bool fastEnough = true;
+    /** The pace is fast-forward's. */
+    bool paceSpeeds = false;
     /** The frames of a step at that pace; 0: it isn't the one to follow now. */
     size_t pacedRuns(unsigned speed);
     void rebuildFpsSync();
+    std::unique_ptr<FPSSync> newFpsSync(double fps) const;
     std::atomic<bool> audioEnabled { true };
     std::atomic<float> audioVolume { 1.0f };
     bool skipVideoForCurrentRun = false;
     // Lemuroid-S fast-forward pacing (see step()).
     static constexpr double FAST_FORWARD_PICTURE_SECONDS = 1.0 / 30.0;
-    static constexpr std::chrono::milliseconds FAST_FORWARD_PICTURE_INTERVAL{29};
+    static constexpr std::chrono::microseconds FAST_FORWARD_PICTURE_INTERVAL{33333};
     std::chrono::steady_clock::time_point lastFastForwardPicture{};
     double fastForwardRunSeconds = 0.0;
     bool keptSkippedPicture = false;
