@@ -48,6 +48,7 @@
     <string name="settings_description_low_latency_audio">対応デバイスで音声の遅延を軽減します。音声の乱れが発生する場合があります</string>
     <string name="settings_title_enable_rumble">振動</string>
     <string name="settings_description_enable_rumble">対応しているゲームおよびコントローラーで振動機能を有効にする</string>
+    <string name="settings_title_rumble_strength">振動の強さ</string>
     <string name="reset_settings_warning_message_title">本当によろしいですか？</string>
     <string name="reset_settings_warning_message_description">Lemuroid-S の設定を初期状態に戻します。セーブデータとステートはそのまま残ります。お気に入り、プレイ履歴、カスタム名、カスタムカバーは消去されます。</string>
     <string name="settings_title_save_sync">クラウドセーブ</string>

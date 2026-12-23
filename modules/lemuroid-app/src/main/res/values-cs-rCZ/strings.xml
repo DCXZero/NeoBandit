@@ -48,6 +48,7 @@
     <string name="settings_description_low_latency_audio">Snížit latenci zvuku na podporovaných zařízeních; může způsobit nepříjemné zvuky</string>
     <string name="settings_title_enable_rumble">Vibrace</string>
     <string name="settings_description_enable_rumble">Povolit vybrace v podporovaných hrách a ovladačích</string>
+    <string name="settings_title_rumble_strength">Síla vibrací</string>
     <string name="reset_settings_warning_message_title">Jste si jisti?</string>
     <string name="reset_settings_warning_message_description">Tímto obnovíte výchozí nastavení Lemuroid-S. Vaše uložené hry a stavy zůstanou zachovány. Oblíbené, historie hraní, vlastní názvy a vlastní obaly budou smazány.</string>
     <string name="settings_title_save_sync">Ukládání do cloudu</string>

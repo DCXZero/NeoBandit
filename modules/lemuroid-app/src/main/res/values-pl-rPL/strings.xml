@@ -48,6 +48,7 @@
     <string name="settings_description_low_latency_audio">Zmniejsza opóźnienie dźwięku na obsługiwanych urządzeniach; może zwiększyć występowanie błędów dźwięku</string>
     <string name="settings_title_enable_rumble">Wibracje</string>
     <string name="settings_description_enable_rumble">Włącz wibracje w obsługiwanych grach i kontrolerach</string>
+    <string name="settings_title_rumble_strength">Siła wibracji</string>
     <string name="reset_settings_warning_message_title">Jesteś pewien?</string>
     <string name="reset_settings_warning_message_description">Spowoduje to przywrócenie domyślnych ustawień Lemuroid-S. Twoje zapisy i stany zostaną zachowane. Ulubione, historia gry, własne nazwy i własne okładki zostaną usunięte.</string>
     <string name="settings_title_save_sync">Zapisy w chmurze</string>

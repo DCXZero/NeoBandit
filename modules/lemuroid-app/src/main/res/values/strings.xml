@@ -176,6 +176,7 @@
 
     <string name="settings_title_enable_rumble">Rumble</string>
     <string name="settings_description_enable_rumble">Enable rumble in supported games and controllers</string>
+    <string name="settings_title_rumble_strength">Rumble strength</string>
 
 
     <string name="reset_settings_warning_message_title">Are you sure?</string>

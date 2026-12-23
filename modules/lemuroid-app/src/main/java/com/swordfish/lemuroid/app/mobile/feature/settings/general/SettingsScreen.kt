@@ -174,10 +174,23 @@ private fun ControlsSettings(navController: NavController) {
             onClick = { navController.navigateToRoute(MainRoute.SETTINGS_INPUT_DEVICES) },
         )
         // Controllers that can rumble vibrate; with no controller connected, the phone does.
+        val rumble = booleanPreferenceState(R.string.pref_key_enable_rumble, true)
         LemuroidSettingsSwitch(
-            state = booleanPreferenceState(R.string.pref_key_enable_rumble, false),
+            state = rumble,
             title = { Text(text = stringResource(id = R.string.settings_title_enable_rumble)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_enable_rumble)) },
+        )
+        LemuroidSettingsSlider(
+            state =
+                intPreferenceState(
+                    key = stringResource(id = R.string.pref_key_rumble_strength),
+                    default = SettingsManager.DEFAULT_RUMBLE_STRENGTH_STEPS,
+                ),
+            steps = 9,
+            valueRange = 0f..10f,
+            enabled = rumble.value,
+            title = { Text(text = stringResource(R.string.settings_title_rumble_strength)) },
+            valueLabels = List(11) { "${it * 10}%" },
         )
         // TVs have no touch controls.
         val isTV = rememberIsTV()

@@ -43,13 +43,15 @@ class RumbleManager(
             return
         }
 
+        val userStrength = settingsManager.rumbleStrength()
+
         combine(
             inputDeviceManager.getEnabledInputsObservable(),
             inputDeviceManager.getGamePadsPortMapperObservable(),
         ) { pads, ports -> getVibrators(pads, ports) }
             .flatMapLatest { vibrators ->
                 rumbleEventsObservable
-                    .onEach { kotlin.runCatching { vibrate(vibrators[it.port], it) } }
+                    .onEach { kotlin.runCatching { vibrate(vibrators[it.port], it, userStrength) } }
                     .onStart { stopAllVibrators(vibrators.values) }
                     .onCompletion { stopAllVibrators(vibrators.values) }
                     .flowOn(rumbleContext)
@@ -84,30 +86,28 @@ class RumbleManager(
     private fun vibrate(
         vibrator: Vibrator?,
         rumbleEvent: RumbleEvent,
+        userStrength: Float,
     ) {
         if (vibrator == null) return
 
         vibrator.cancel()
 
-        val amplitude = computeAmplitude(rumbleEvent)
+        val gameStrength = rumbleEvent.strengthStrong * 0.66f + rumbleEvent.strengthWeak * 0.33f
+        val amplitude = (userStrength * gameStrength * 255).roundToInt()
 
         if (amplitude == 0) return
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && vibrator.hasAmplitudeControl()) {
             vibrator.vibrate(VibrationEffect.createOneShot(MAX_RUMBLE_DURATION_MS, amplitude))
-        } else if (amplitude > LEGACY_MIN_RUMBLE_STRENGTH) {
+        } else if (gameStrength > LEGACY_MIN_RUMBLE_STRENGTH) {
             vibrator.vibrate(MAX_RUMBLE_DURATION_MS)
         }
     }
 
-    private fun computeAmplitude(rumbleEvent: RumbleEvent): Int {
-        val strength = rumbleEvent.strengthStrong * 0.66f + rumbleEvent.strengthWeak * 0.33f
-        return (DEFAULT_RUMBLE_STRENGTH * (strength) * 255).roundToInt()
-    }
-
     companion object {
         const val MAX_RUMBLE_DURATION_MS = 1000L
-        const val DEFAULT_RUMBLE_STRENGTH = 0.5f
-        const val LEGACY_MIN_RUMBLE_STRENGTH = 100
+
+        /** Vibrators that are either on or off only join in for the game's strongest rumble. */
+        const val LEGACY_MIN_RUMBLE_STRENGTH = 0.78f
     }
 }

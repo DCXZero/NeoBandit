@@ -49,6 +49,7 @@
     <string name="settings_description_low_latency_audio">Riduce la latenza audio sui dispositivi supportati; potrebbe causare piccoli glitch sonori</string>
     <string name="settings_title_enable_rumble">Vibrazione</string>
     <string name="settings_description_enable_rumble">Abilita vibrazione per giochi e controller supportati</string>
+    <string name="settings_title_rumble_strength">Intensità della vibrazione</string>
     <string name="reset_settings_warning_message_title">Sei sicuro?</string>
     <string name="reset_settings_warning_message_description">Lemuroid-S tornerà alle impostazioni predefinite. I tuoi salvataggi e stati vengono mantenuti. Preferiti, cronologia di gioco, nomi e copertine personalizzati vengono cancellati.</string>
     <string name="settings_title_save_sync">Salvataggi Cloud</string>

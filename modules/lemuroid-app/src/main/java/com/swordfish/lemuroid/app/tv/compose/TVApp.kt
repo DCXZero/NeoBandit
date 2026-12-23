@@ -1666,6 +1666,7 @@ private fun SettingsScreen(
                 R.string.settings_title_enable_rumble,
                 R.string.settings_description_enable_rumble,
                 Icons.Filled.Vibration,
+                default = true,
             )
         }
         item("ffspeed") {
