@@ -37,6 +37,12 @@ void dress(QMessageBox& box) {
     if (label == nullptr || grid == nullptr) return;
     label->setContentsMargins(10, 0, 0, 0);
     grid->setAlignment(label, Qt::AlignCenter);
+    // What the buttons or the title make it wider goes to the text.
+    if (auto* text = box.findChild<QLabel*>("qt_msgbox_label")) {
+        int row, column, rows, columns;
+        grid->getItemPosition(grid->indexOf(text), &row, &column, &rows, &columns);
+        grid->setColumnStretch(column, 1);
+    }
 }
 
 } // namespace

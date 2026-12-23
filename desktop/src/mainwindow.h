@@ -224,6 +224,8 @@ private:
     bool muted = false;
     int disk = 0, disks = 0;
     bool fastForwardLocked = false, canFastForward = false;
+    /** Its hold key went down with it already on: letting it go turns it off. */
+    bool fastForwardEnds = false;
     /** The game's file, whether or not it's in the library. */
     QString playingFile;
     Bindings keyboard;

@@ -14,6 +14,8 @@ namespace app {
 
 /** Played not long ago: it goes in "Recent". */
 bool isRecent(const Game& game);
+/** Played long enough to say how long: it goes in "Most played". */
+bool hasPlayTime(const Game& game);
 /** When it was played last, and how much. Empty: never. */
 QStringList playedTexts(const Game& game);
 
@@ -39,7 +41,7 @@ class GameFilter : public QSortFilterProxyModel {
     Q_OBJECT
 
 public:
-    enum class Kind { All, Favorites, Recent, Group };
+    enum class Kind { All, Favorites, Recent, MostPlayed, Group };
 
     explicit GameFilter(QObject* parent) : QSortFilterProxyModel(parent) { setDynamicSortFilter(true); }
     void show(Kind kind, const QString& group = {});

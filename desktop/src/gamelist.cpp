@@ -30,6 +30,8 @@ bool isRecent(const Game& game) {
     return game.lastPlayed.isValid() && game.lastPlayed.daysTo(QDateTime::currentDateTime()) <= RECENT_GAMES_DAYS;
 }
 
+bool hasPlayTime(const Game& game) { return !playTime(game.secondsPlayed).isEmpty(); }
+
 QStringList playedTexts(const Game& game) {
     QStringList texts;
     if (game.lastPlayed.isValid()) texts << "Last played " + QLocale().toString(game.lastPlayed.date(), QLocale::ShortFormat);
@@ -74,6 +76,7 @@ bool GameFilter::filterAcceptsRow(int row, const QModelIndex&) const {
         case Kind::Recent:
             if (!isRecent(game)) return false;
             break;
+        case Kind::MostPlayed: if (!hasPlayTime(game)) return false; break;
         case Kind::Group: if (systemGroup(*game.system) != group) return false; break;
     }
     return std::all_of(words.begin(), words.end(), [&](const QString& word) {
@@ -84,6 +87,9 @@ bool GameFilter::filterAcceptsRow(int row, const QModelIndex&) const {
 bool GameFilter::lessThan(const QModelIndex& left, const QModelIndex& right) const {
     // The library is already in alphabetical order.
     if (kind == Kind::Recent) return gameAt(left.row()).lastPlayed > gameAt(right.row()).lastPlayed;
+    if (kind == Kind::MostPlayed && gameAt(left.row()).secondsPlayed != gameAt(right.row()).secondsPlayed) {
+        return gameAt(left.row()).secondsPlayed > gameAt(right.row()).secondsPlayed;
+    }
     return left.row() < right.row();
 }
 

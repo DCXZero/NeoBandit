@@ -28,6 +28,8 @@ public:
     std::string bios() const;
     /** saves/<system>, created. */
     std::string saves(const std::string& system) const;
+    /** Where the core keeps its compiled shaders; empty if it doesn't. */
+    std::string shaderCache(const std::string& coreId) const;
     /** states/<system>, created. */
     std::string states(const std::string& system) const;
     /** cheats/<system>, created. */

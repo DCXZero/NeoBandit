@@ -7,6 +7,7 @@
 #include <QDesktopServices>
 #include <QDialogButtonBox>
 #include <QDir>
+#include <QDirIterator>
 #include <QFile>
 #include <QFileDialog>
 #include <QFrame>
@@ -16,6 +17,7 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
+#include <QLocale>
 #include <QPainter>
 #include <QPushButton>
 #include <QScrollArea>
@@ -32,6 +34,7 @@
 
 #include "bios/bios.h"
 #include "coreoptions/coreoptions.h"
+#include "saves/saves.h"
 #include "card.h"
 #include "covers.h"
 #include "keys.h"
@@ -335,7 +338,7 @@ QWidget* SettingsDialog::generalPage() {
         emit themeChanged();
     }));
     auto* start = new Card("Start");
-    start->row("Start screen", choice({{0, "All games"}, {1, "Favorites"}, {2, "Recent"}}, settings.startScreen(),
+    start->row("Start screen", choice({{0, "All games"}, {1, "Favorites"}, {2, "Recent"}, {3, "Most played"}}, settings.startScreen(),
                                      [this](const QVariant& kind) { settings.setStartScreen(kind.toInt()); }));
     start->add(check("Open the last game when the app starts", settings.openLastGame(), [this](bool on) { settings.setOpenLastGame(on); }));
     auto* screenshots = new QLineEdit(QDir::toNativeSeparators(settings.screenshots()));
@@ -641,6 +644,7 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
             box->setChecked(current == "enabled");
             connect(box, &QCheckBox::toggled, this, [store](bool on) { store(on ? "enabled" : "disabled"); });
             card->add(box);
+            if (const auto cache = lemuroid::saves::shaderCache(core->id); cache && cache->option == setting.key) addShaderCache(core->id, box, card);
         } else {
             auto* choice = new ChoiceBox;
             for (const auto& value : values) {
@@ -662,6 +666,31 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
     if (anyRestart) {
         page->addWidget(warningBox("* Needs a game restart"));
     }
+}
+
+/** What the cache takes, with a button to delete it. Turning it off deletes it too. */
+void SettingsDialog::addShaderCache(const std::string& coreId, QCheckBox* on, Card* card) {
+    const auto folder = QString::fromStdString(data.shaderCache(coreId));
+    auto* button = plainButton({});
+    const bool busy = playing != nullptr && playing->cores.front().coreId == coreId;
+    const auto refresh = [button, folder, busy] {
+        qint64 size = 0;
+        QDirIterator files(folder, QDir::Files | QDir::Hidden, QDirIterator::Subdirectories);
+        while (files.hasNext()) size += files.nextFileInfo().size();
+        button->setText(size > 0 ? "Delete the shader cache (" + QLocale().formattedDataSize(size, 1, QLocale::DataSizeTraditionalFormat) + ")" : "The shader cache is empty");
+        button->setEnabled(size > 0 && !busy);
+    };
+    const auto clear = [this, folder, busy, refresh] {
+        // A game has it open: it goes when the next one starts.
+        if (busy) return;
+        if (QDir(folder).exists() && !QDir(folder).removeRecursively()) warn(this, "The shader cache couldn't be deleted:\n" + QDir::toNativeSeparators(folder));
+        refresh();
+    };
+    connect(button, &QPushButton::clicked, this, clear);
+    connect(on, &QCheckBox::toggled, this, [clear](bool checked) { if (!checked) clear(); });
+    refresh();
+    card->buttons({button});
+    if (busy) card->note("Close the game to delete it.");
 }
 
 QWidget* SettingsDialog::biosPage() {

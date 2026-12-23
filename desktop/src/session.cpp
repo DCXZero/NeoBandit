@@ -140,6 +140,12 @@ void Session::startCore(const std::string& coresFolder,
         variables.push_back({option.key, option.value, ""});
     }
     for (const auto& option : extraOptions) variables.push_back({option.key, option.value, ""});
+    // Turned off while a game was using it.
+    if (const auto cache = saves::shaderCache(file.config->coreId)) {
+        const bool off = std::ranges::any_of(variables, [&](const auto& variable) { return variable.key == cache->option && variable.value == "disabled"; });
+        std::error_code error;
+        if (off) std::filesystem::remove_all(files::pathOf(data.shaderCache(file.config->coreId)), error);
+    }
     // Cores with their own save files: arcade ones share the saves folder with the others.
     const auto own = saves::coreSavesInMainFolder(file.config->coreId);
     const auto coreSaves = own ? data.saves(*own) : data.saves("cores");

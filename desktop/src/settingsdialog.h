@@ -20,6 +20,8 @@ class QVBoxLayout;
 
 namespace app {
 
+class Card;
+
 /** Video filters: what's stored and its name. */
 const std::vector<std::pair<QString, QString>>& videoFilters();
 /** Their names, from 0 (low). */
@@ -64,6 +66,7 @@ private:
     QWidget* percentage(int value, const std::function<void(int)>& change);
     QComboBox* choice(const std::vector<std::pair<QVariant, QString>>& all, const QVariant& now, const std::function<void(const QVariant&)>& change);
     QCheckBox* check(const QString& name, bool on, const std::function<void(bool)>& change);
+    void addShaderCache(const std::string& coreId, QCheckBox* on, Card* card);
     void showSystem(const lemuroid::catalog::GameSystem& system, QVBoxLayout* page);
     /** Its core's settings as they came. */
     void resetSystem(const lemuroid::catalog::GameSystem& system);

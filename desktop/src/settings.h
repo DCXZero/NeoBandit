@@ -69,7 +69,7 @@ public:
     void setPureBlack(bool on) { store.setValue("app/pureBlack", on); }
     Look look() const { return {theme(), accentColor(), pureBlack()}; }
     /** The part of the library shown first: a GameFilter::Kind other than Group. */
-    int startScreen() const { return qBound(0, store.value("app/startScreen", 0).toInt(), 2); }
+    int startScreen() const { return qBound(0, store.value("app/startScreen", 0).toInt(), 3); }
     void setStartScreen(int kind) { store.setValue("app/startScreen", kind); }
     bool toolbar() const { return store.value("app/toolbar", true).toBool(); }
     void setToolbar(bool on) { store.setValue("app/toolbar", on); }

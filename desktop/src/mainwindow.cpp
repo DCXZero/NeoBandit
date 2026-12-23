@@ -480,7 +480,7 @@ QWidget* MainWindow::createLibraryPage() {
     sidebar->setIconSize({22, 22});
     sidebar->setFrameShape(QFrame::NoFrame);
     // Any system's name fits, even when its first game comes later.
-    QStringList names {"All games", "Favorites", "Recent"};
+    QStringList names {"All games", "Favorites", "Recent", "Most played"};
     for (const auto& maker : systemsByMaker()) for (const auto* system : maker.systems) names << groupName(systemGroup(*system));
     sidebar->ensurePolished();
     sidebar->setMinimumWidth(SidebarDelegate::widthFor(names, sidebar->fontMetrics(), 22) + sidebar->verticalScrollBar()->sizeHint().width());
@@ -620,11 +620,12 @@ void MainWindow::updateLibrary() {
 }
 
 void MainWindow::updateSidebar() {
-    int favorites = 0, recent = 0;
+    int favorites = 0, recent = 0, played = 0;
     QHash<QString, int> counts;
     for (const auto& game : library.games()) {
         favorites += game.favorite;
         recent += isRecent(game);
+        played += hasPlayTime(game);
         counts[systemGroup(*game.system)]++;
     }
     auto kind = GameFilter::Kind::All;
@@ -635,18 +636,19 @@ void MainWindow::updateSidebar() {
     }
     const QSignalBlocker quiet(sidebar);
     sidebar->clear();
-    auto add = [&](const QString& name, GameFilter::Kind itemKind, const QString& itemGroup, int count) {
+    auto add = [&](const QString& name, GameFilter::Kind itemKind, const QString& iconName, const QString& itemGroup, int count) {
         auto* item = new QListWidgetItem(name, sidebar);
         item->setData(SidebarDelegate::CountRole, QString::number(count));
         item->setData(KIND_ROLE, int(itemKind));
         item->setData(GROUP_ROLE, itemGroup);
         if (!itemGroup.isEmpty()) item->setIcon(QIcon(":/systems/" + itemGroup + ".png"));
-        else item->setIcon(icon(itemKind == GameFilter::Kind::All ? "games" : itemKind == GameFilter::Kind::Favorites ? "favorite" : "recent"));
+        else item->setIcon(icon(iconName));
         if (itemKind == kind && itemGroup == group) sidebar->setCurrentItem(item);
     };
-    add("All games", GameFilter::Kind::All, {}, int(library.games().size()));
-    add("Favorites", GameFilter::Kind::Favorites, {}, favorites);
-    add("Recent", GameFilter::Kind::Recent, {}, recent);
+    add("All games", GameFilter::Kind::All, "games", {}, int(library.games().size()));
+    add("Favorites", GameFilter::Kind::Favorites, "favorite", {}, favorites);
+    add("Recent", GameFilter::Kind::Recent, "recent", {}, recent);
+    add("Most played", GameFilter::Kind::MostPlayed, "most", {}, played);
     QStringList shown;
     for (const auto& maker : systemsByMaker()) for (const auto* system : maker.systems) {
         const auto itemGroup = systemGroup(*system);
@@ -657,7 +659,7 @@ void MainWindow::updateSidebar() {
             title->setFlags(Qt::NoItemFlags);
         }
         shown << itemGroup;
-        add(groupName(itemGroup), GameFilter::Kind::Group, itemGroup, counts.value(itemGroup));
+        add(groupName(itemGroup), GameFilter::Kind::Group, {}, itemGroup, counts.value(itemGroup));
     }
     // The system's last game is gone.
     if (sidebar->currentItem() == nullptr) {
@@ -725,6 +727,8 @@ void MainWindow::rescan() {
 }
 
 void MainWindow::rebuildLibrary() {
+    if (!confirm(this, "Rebuild library", "Rebuild the library?\n\nEvery game is checked again, which can take a while. "
+                                          "Favorites, play time and saves are kept.", "Rebuild")) return;
     library.scan(folders(), true);
     covers.retry();
     updateEmptyText();
@@ -1087,7 +1091,7 @@ void MainWindow::gameStarted(const QString& path, const QString& systemId, const
     gamePage->setFocus();
     keyboardGame = usesKeyboard;
     canFastForward = fastForwards;
-    fastForwardLocked = false;
+    fastForwardLocked = fastForwardEnds = false;
     playingFile = QFileInfo(path).fileName();
     const auto* system = catalog::findSystemById(systemId.toStdString());
     touchGame = system != nullptr && system->hasTouchScreen;
@@ -1240,6 +1244,8 @@ bool MainWindow::shortcut(const QKeyEvent& event) {
 void MainWindow::run(Action action, bool down) {
     if (action == Action::FastForward) {
         if (!down || !paused) player->setFastForward(down);
+        if (down) fastForwardEnds = fastForwardLocked && !paused;
+        else if (std::exchange(fastForwardEnds, false) && fastForwardLocked) lockFastForward(false);
         return;
     }
     if (!down) return;

@@ -10,6 +10,7 @@
 #include <thread>
 
 #include "catalog/catalog.h"
+#include "saves/saves.h"
 #include "util/files.h"
 
 namespace fs = std::filesystem;
@@ -49,6 +50,11 @@ std::string DataFolder::roms() const { return join(path, "ROMS"); }
 
 std::string DataFolder::bios() const { return join(path, "bios"); }
 std::string DataFolder::saves(const std::string& system) const { return created(join(join(path, "saves"), system)); }
+std::string DataFolder::shaderCache(const std::string& coreId) const {
+    const auto cache = lemuroid::saves::shaderCache(coreId);
+    return cache ? join(saves("cores"), cache->folder) : std::string();
+}
+
 std::string DataFolder::states(const std::string& system) const { return created(join(join(path, "states"), system)); }
 std::string DataFolder::cheats(const std::string& system) const { return created(join(join(path, "cheats"), system)); }
 std::string DataFolder::previews(const std::string& core) const { return created(join(join(path, "state-previews"), core)); }
