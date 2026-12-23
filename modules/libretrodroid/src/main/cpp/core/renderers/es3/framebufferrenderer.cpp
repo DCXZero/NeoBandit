@@ -16,6 +16,9 @@
  */
 
 #include "framebufferrenderer.h"
+
+#include <algorithm>
+
 #include "es3utils.h"
 #include "../../log.h"
 
@@ -30,10 +33,12 @@ FramebufferRenderer::FramebufferRenderer(
 ) {
     this->depth = depth;
     this->stencil = stencil;
-    this->width = width;
-    this->height = height;
+    this->width = std::max(width, 1u);
+    this->height = std::max(height, 1u);
     this->shaders = std::move(shaders);
 
+    // First of all, so it gets the same id again after a lost graphics context (see initializeBuffers).
+    glGenFramebuffers(1, &framebuffer->framebuffer);
     initializeBuffers();
 }
 
@@ -51,17 +56,19 @@ void FramebufferRenderer::onNewFrame(const void *data, unsigned width, unsigned 
 }
 
 void FramebufferRenderer::initializeBuffers() {
-    framebuffers = ES3Utils::buildShaderPasses(width, height, shaders);
+    // NeoBandit: the framebuffer the core draws into keeps its id for good. Some cores (mupen64plus)
+    // ask for it once, when they start: with a new id they kept drawing into the old one and the
+    // screen stayed black.
+    ES3Utils::allocateFramebuffer(*framebuffer, width, height, shaders.linearTexture, false, depth, stencil);
+    buildPasses();
+}
 
-    ES3Utils::deleteFramebuffer(std::move(framebuffer));
-    framebuffer = ES3Utils::createFramebuffer(
-        width,
-        height,
-        shaders.linearTexture,
-        false,
-        depth,
-        stencil
-    );
+void FramebufferRenderer::buildPasses() {
+    // The old ones are freed, or every change of resolution or filter kept their memory.
+    if (framebuffers) {
+        for (auto& pass : *framebuffers) ES3Utils::deleteFramebuffer(std::move(pass));
+    }
+    framebuffers = ES3Utils::buildShaderPasses(framebuffer->width, framebuffer->height, shaders);
 }
 
 uintptr_t FramebufferRenderer::getTexture() {
@@ -77,6 +84,8 @@ void FramebufferRenderer::setPixelFormat(int pixelFormat) {
 }
 
 void FramebufferRenderer::updateRenderedResolution(unsigned int width, unsigned int height) {
+    // A picture without a size can't have a framebuffer: the last one stays.
+    if (width == 0 || height == 0) return;
     if (this->width != width || this->height != height) {
         this->width = width;
         this->height = height;
@@ -90,8 +99,11 @@ bool FramebufferRenderer::rendersInVideoCallback() {
 
 void FramebufferRenderer::setShaders(ShaderManager::Chain shaders) {
     if (shaders != this->shaders) {
-        this->shaders = shaders;
-        isDirty = true;
+        // NeoBandit: only the filter's own passes change; the game's picture stays, so it's shown
+        // with the new filter right away.
+        this->shaders = std::move(shaders);
+        ES3Utils::setLinear(*framebuffer, this->shaders.linearTexture);
+        buildPasses();
     }
 }
 

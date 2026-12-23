@@ -449,6 +449,7 @@
     <string name="storage_full_covers">Noen omslag kunne ikke lastes ned: det er ikke nok ledig plass. Frigjør plass og prøv igjen.</string>
     <string name="storage_full_cheats">Kunne ikke laste ned juksekodene: det er ikke nok ledig plass. Frigjør plass og prøv igjen.</string>
     <string name="touch_edit_size">Størrelse</string>
+    <string name="touch_edit_opacity">Dekkevne</string>
     <string name="touch_edit_margin_x">Avstand fra sidene</string>
     <string name="touch_edit_margin_y">Avstand fra bunnen</string>
     <string name="touch_edit_rotation">Rotasjon</string>

@@ -52,7 +52,14 @@ public:
 
     int getScreenHeight() { return screenHeight; }
 
-    std::pair<float, float> getRelativePosition(float touchX, float touchY);
+    /** The game picture's place, -1 to 1, y down. */
+    struct Bounds {
+        float left = 0, top = 0, right = 0, bottom = 0;
+
+        /** A touch (-1 to 1, y down) as a part of the picture (0 to 1), or -10, -10 outside it. */
+        std::pair<float, float> getRelativePosition(float touchX, float touchY) const;
+    };
+    Bounds getBounds() const;
 
 private:
     void updateBuffers();

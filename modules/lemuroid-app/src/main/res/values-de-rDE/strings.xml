@@ -449,6 +449,7 @@
     <string name="storage_full_covers">Einige Cover konnten nicht heruntergeladen werden: nicht genug freier Speicher. Gib etwas Speicher frei und versuche es erneut.</string>
     <string name="storage_full_cheats">Die Cheats konnten nicht heruntergeladen werden: nicht genug freier Speicher. Gib etwas Speicher frei und versuche es erneut.</string>
     <string name="touch_edit_size">Größe</string>
+    <string name="touch_edit_opacity">Deckkraft</string>
     <string name="touch_edit_margin_x">Abstand zu den Seiten</string>
     <string name="touch_edit_margin_y">Abstand zum unteren Rand</string>
     <string name="touch_edit_rotation">Drehung</string>

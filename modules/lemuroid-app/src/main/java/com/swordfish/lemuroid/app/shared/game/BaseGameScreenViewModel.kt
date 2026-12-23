@@ -39,10 +39,10 @@ import com.swordfish.lemuroid.lib.saves.SavesManager
 import com.swordfish.lemuroid.lib.saves.StatesManager
 import com.swordfish.lemuroid.lib.saves.StatesPreviewManager
 import com.swordfish.libretrodroid.GLRetroView
+import com.swordfish.touchinput.radial.TouchControlsListener
 import com.swordfish.touchinput.radial.sensors.TiltConfiguration
+import com.swordfish.touchinput.radial.sensors.TiltState
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
-import gg.padkit.inputevents.InputEvent
-import gg.padkit.inputstate.InputState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -184,9 +184,7 @@ class BaseGameScreenViewModel(
         sideEffects.showMenu(tilt, inputs)
     }
 
-    fun getTiltConfiguration(): Flow<TiltConfiguration> = tilt.getTiltConfiguration()
-
-    fun getSimulatedTiltEvents(): Flow<InputState> = tilt.getSimulatedTiltEvents()
+    fun getTiltStates(): Flow<TiltState> = tilt.getTiltStates()
 
     fun getTouchControlsSettings(
         density: Density,
@@ -347,8 +345,8 @@ class BaseGameScreenViewModel(
         }
     }
 
-    /** The first player's buttons with turbo on, for the halo on the touch controls. */
-    val turboKeys: Flow<Set<Int>> = turbo.firstPlayerTurboKeys
+    /** The first player's buttons with turbo on (a bit each), for the halo on the touch controls. */
+    val turboButtons: StateFlow<Int> = turbo.firstPlayerTurboButtons
 
     // NeoBandit: Off, FPS or Detailed (SettingsManager.FRAMERATE_*).
     private val framerateCounterState = MutableStateFlow(SettingsManager.FRAMERATE_OFF)
@@ -479,9 +477,8 @@ class BaseGameScreenViewModel(
         GameService.schedule { saves.writeSaveSnapshot(snapshot) }
     }
 
-    fun handleVirtualInputEvent(events: List<InputEvent>) {
-        touchControls.handleVirtualInputEvent(events)
-    }
+    /** Where the touch controls' input goes. */
+    val touchListener: TouchControlsListener = touchControls
 
     // Timed auto-save: counts only time spent playing (the timer pauses while the game is paused,
     // e.g. when the menu is open or the app is in the background).

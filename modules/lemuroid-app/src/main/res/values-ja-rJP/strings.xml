@@ -452,6 +452,7 @@
     <string name="storage_full_covers">一部のカバーをダウンロードできませんでした：空き容量が足りません。空き容量を増やして、もう一度お試しください。</string>
     <string name="storage_full_cheats">チートをダウンロードできませんでした：空き容量が足りません。空き容量を増やして、もう一度お試しください。</string>
     <string name="touch_edit_size">サイズ</string>
+    <string name="touch_edit_opacity">不透明度</string>
     <string name="touch_edit_margin_x">左右の端からの距離</string>
     <string name="touch_edit_margin_y">下端からの距離</string>
     <string name="touch_edit_rotation">回転</string>

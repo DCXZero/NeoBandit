@@ -449,6 +449,7 @@
     <string name="storage_full_covers">Nogle covers kunne ikke downloades: der er ikke nok ledig plads. Frigør plads, og prøv igen.</string>
     <string name="storage_full_cheats">Snydekoderne kunne ikke downloades: der er ikke nok ledig plads. Frigør plads, og prøv igen.</string>
     <string name="touch_edit_size">Størrelse</string>
+    <string name="touch_edit_opacity">Opacitet</string>
     <string name="touch_edit_margin_x">Afstand fra siderne</string>
     <string name="touch_edit_margin_y">Afstand fra bunden</string>
     <string name="touch_edit_rotation">Rotation</string>

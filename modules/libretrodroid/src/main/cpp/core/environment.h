@@ -21,6 +21,7 @@
 #define MODULE_NAME_CORE "Libretro Core"
 
 #include <mutex>
+#include <optional>
 #include <vector>
 #include <string>
 #include <cstring>
@@ -31,6 +32,19 @@
 #include "libretro.h"
 #include "log.h"
 #include "rumblestate.h"
+
+struct Variable {
+public:
+    std::string key;
+    std::string value;
+    std::string description;
+};
+
+struct Controller {
+public:
+    unsigned id = 0;
+    std::string description;
+};
 
 class Environment {
 public:
@@ -89,7 +103,8 @@ public:
     retro_hw_context_reset_t getHwContextReset() const;
     retro_hw_context_reset_t getHwContextDestroy() const;
 
-    struct retro_disk_control_callback* getRetroDiskControlCallback() const;
+    /** Null when the core has no disks to change. */
+    const struct retro_disk_control_callback* getRetroDiskControlCallback() const;
     retro_keyboard_event_t getKeyboardCallback() const;
 
     int getPixelFormat() const;
@@ -107,12 +122,14 @@ public:
     float getGameGeometryAspectRatio() const;
     bool isGameGeometryUpdated() const;
     void clearGameGeometryUpdated();
+    /** NeoBandit: the frame rate and sound rate the core changed to since the last call, if it did. */
+    bool takeUpdatedTiming(struct retro_system_timing* timing);
 
     std::array<libretrodroid::RumbleState, 4> & getLastRumbleStates();
 
-    const std::vector<struct Variable> getVariables() const;
+    std::vector<struct Variable> getVariables() const;
 
-    const std::vector<std::vector<struct Controller>> &getControllers() const;
+    std::vector<std::vector<struct Controller>> getControllers() const;
 
     /** NeoBandit: the joypad buttons the core says the game uses on the first port (RETRO_DEVICE_ID_JOYPAD_*). */
     std::vector<unsigned> getJoypadButtons() const;
@@ -128,7 +145,8 @@ private:
 private:
     retro_hw_context_reset_t hw_context_reset = nullptr;
     retro_hw_context_reset_t hw_context_destroy = nullptr;
-    struct retro_disk_control_callback *retro_disk_control_callback = nullptr;
+    // NeoBandit: a copy, as in RetroArch: the core's own struct may be gone after the call.
+    std::optional<struct retro_disk_control_callback> diskControl;
     retro_keyboard_event_t keyboardCallback = nullptr;
 
     std::string savesDirectory;
@@ -153,6 +171,7 @@ private:
     unsigned gameGeometryWidth = 0;
     unsigned gameGeometryHeight = 0;
     float gameGeometryAspectRatio = -1.0f;
+    std::optional<struct retro_system_timing> updatedTiming;
 
     std::array<libretrodroid::RumbleState, 4> rumbleStates;
 
@@ -165,23 +184,12 @@ private:
     void applyPendingVariables();
 
     std::vector<std::vector<struct Controller>> controllers;
+    // Filled on the emulation thread, read from the app's.
+    mutable std::mutex controllersLock;
 
     std::vector<unsigned> joypadButtons;
     // Filled on the emulation thread, read from the app's.
     mutable std::mutex joypadButtonsLock;
-};
-
-struct Variable {
-public:
-    std::string key;
-    std::string value;
-    std::string description;
-};
-
-struct Controller {
-public:
-    unsigned id;
-    std::string description;
 };
 
 #endif //LIBRETRODROID_ENVIRONMENT_H

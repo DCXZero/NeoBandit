@@ -430,6 +430,7 @@
     <string name="storage_full_covers">Sommige omslae kon nie afgelaai word nie: daar is nie genoeg vrye berging nie. Maak plek en probeer weer.</string>
     <string name="storage_full_cheats">Kon nie die kullerkodes aflaai nie: daar is nie genoeg vrye berging nie. Maak plek en probeer weer.</string>
     <string name="touch_edit_size">Grootte</string>
+    <string name="touch_edit_opacity">Ondeursigtigheid</string>
     <string name="touch_edit_margin_x">Afstand van die kante</string>
     <string name="touch_edit_margin_y">Afstand van die onderkant</string>
     <string name="touch_edit_rotation">Rotasie</string>

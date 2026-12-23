@@ -34,11 +34,11 @@ void ImageRendererES2::onNewFrame(const void *data, unsigned width, unsigned hei
     // place broke cores that draw only part of the next frame over it (colors swapped every frame).
     const void* source = data;
     if (pixelFormat == RETRO_PIXEL_FORMAT_XRGB8888 || pixelFormat == RETRO_PIXEL_FORMAT_0RGB1555) {
-        convertedFrame.resize(pitch * height);
+        convertedFrame.resize(frameSize(width, height, pitch, bytesPerPixel));
         if (pixelFormat == RETRO_PIXEL_FORMAT_XRGB8888) {
-            convertDataFromRGB8888(data, convertedFrame.data(), pitch * height);
+            convertDataFromRGB8888(data, convertedFrame.data(), convertedFrame.size());
         } else {
-            convertDataFrom0RGB1555(data, convertedFrame.data(), pitch * height);
+            convertDataFrom0RGB1555(data, convertedFrame.data(), convertedFrame.size());
         }
         data = convertedFrame.data();
     }

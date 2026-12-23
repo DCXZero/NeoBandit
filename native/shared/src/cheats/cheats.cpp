@@ -329,8 +329,10 @@ std::string xmlText(const std::string& text) {
     std::string out;
     size_t i = 0;
     while (i < text.size()) {
-        size_t end = text[i] == '&' ? text.find(';', i) : std::string::npos;
-        if (end == std::string::npos || end - i > 10) {
+        // The longest ones have 11 characters: a file full of "&" isn't searched to its end each time.
+        size_t length = text[i] == '&' ? std::string_view(text).substr(i, 11).find(';') : std::string_view::npos;
+        size_t end = i + length;
+        if (length == std::string_view::npos) {
             out += text[i++];
             continue;
         }

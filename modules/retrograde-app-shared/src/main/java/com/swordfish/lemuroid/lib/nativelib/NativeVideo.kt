@@ -39,6 +39,14 @@ object NativeVideo {
         )
     }
 
+    /**
+     * For consoles whose cores can draw bigger pictures than the console's: the sizes it has there, so
+     * scanlines and LCD grids follow the console's pixels. Empty for the others.
+     */
+    fun consoleSizes(systemId: String): String = nativeConsoleSizes(systemId)
+
+    @JvmStatic private external fun nativeConsoleSizes(systemId: String): String
+
     @JvmStatic private external fun nativeChooseShader(
         systemId: String,
         hdMode: Boolean,

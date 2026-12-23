@@ -46,6 +46,7 @@ std::vector<uint8_t> bytesFromJava(JNIEnv* env, jbyteArray array) {
 
 jbyteArray bytesToJava(JNIEnv* env, const std::string& bytes) {
     jbyteArray result = env->NewByteArray(static_cast<jsize>(bytes.size()));
+    if (result == nullptr) return nullptr; // OutOfMemoryError pending
     if (!bytes.empty()) env->SetByteArrayRegion(result, 0, static_cast<jsize>(bytes.size()), reinterpret_cast<const jbyte*>(bytes.data()));
     return result;
 }
@@ -239,6 +240,7 @@ JNIEXPORT jfloatArray JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeIn
     auto [x, y] = state->second.onKey(state->first, index, pressed);
     jfloat values[2] = {x, y};
     jfloatArray result = env->NewFloatArray(2);
+    if (result == nullptr) return nullptr; // OutOfMemoryError pending
     env->SetFloatArrayRegion(result, 0, 2, values);
     return result;
 }

@@ -126,6 +126,9 @@ NeoBandit is free and always will be. If you'd like to support it, you can leave
 Swordfish90, [RetroArch](https://github.com/libretro/RetroArch) and the [libretro](https://www.libretro.com/) project, and the
 authors of every emulator core and video filter. Each core keeps its own license. Game scores for Home's Discover row
 come from [Wikidata](https://www.wikidata.org/) (CC0).
+Touch controls: written for this app, with ideas from [RetroArch](https://github.com/libretro/RetroArch)'s overlays (GPL-3.0-or-later) and Swordfish90's
+[PadKit](https://github.com/Swordfish90/PadKit) (Apache-2.0), whose round layouts they keep.
+
 Cheats: libretro's cheat database ([libretro-database](https://github.com/libretro/libretro-database)), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 FBNeo cheats: [FBNeo-cheats](https://github.com/finalburnneo/FBNeo-cheats), downloaded after library scans, from Download resources (whole collection for large libraries) or while a game loads.
 FBNeo high scores: `hiscore.dat` by Leezer and contributors (based on the [MAMEWorld high score](http://highscore.mameworld.info/) file), as distributed with [FBNeo](https://github.com/libretro/FBNeo/tree/master/metadata).

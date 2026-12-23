@@ -47,6 +47,7 @@ JNIEXPORT jintArray JNICALL Java_com_swordfish_lemuroid_lib_bios_BiosManager_nat
     if (!match) return nullptr;
     jint values[2] = { static_cast<jint>(match->index), match->byCrc ? 1 : 0 };
     jintArray result = env->NewIntArray(2);
+    if (result == nullptr) return nullptr; // OutOfMemoryError pending
     env->SetIntArrayRegion(result, 0, 2, values);
     return result;
 }
@@ -72,6 +73,7 @@ JNIEXPORT jobjectArray JNICALL Java_com_swordfish_lemuroid_lib_bios_BiosManager_
     }
     jclass stringClass = env->FindClass("java/lang/String");
     jobjectArray result = env->NewObjectArray(static_cast<jsize>(missing.size()), stringClass, nullptr);
+    if (result == nullptr) return nullptr; // OutOfMemoryError pending
     env->DeleteLocalRef(stringClass);
     for (size_t i = 0; i < missing.size(); i++) {
         jstring text = jni::toJava(env, missing[i]);
@@ -86,6 +88,7 @@ JNIEXPORT jbooleanArray JNICALL Java_com_swordfish_lemuroid_lib_bios_BiosManager
 ) {
     auto detected = bios::detected(jni::fromJava(env, systemDirectory));
     jbooleanArray result = env->NewBooleanArray(static_cast<jsize>(detected.size()));
+    if (result == nullptr) return nullptr; // OutOfMemoryError pending
     for (size_t i = 0; i < detected.size(); i++) {
         jboolean value = detected[i] ? JNI_TRUE : JNI_FALSE;
         env->SetBooleanArrayRegion(result, static_cast<jsize>(i), 1, &value);

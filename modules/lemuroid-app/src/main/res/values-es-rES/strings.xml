@@ -449,6 +449,7 @@
     <string name="storage_full_covers">No se pudieron descargar algunas portadas: no hay espacio libre suficiente. Libera espacio e inténtalo de nuevo.</string>
     <string name="storage_full_cheats">No se pudieron descargar los trucos: no hay espacio libre suficiente. Libera espacio e inténtalo de nuevo.</string>
     <string name="touch_edit_size">Tamaño</string>
+    <string name="touch_edit_opacity">Opacidad</string>
     <string name="touch_edit_margin_x">Distancia a los lados</string>
     <string name="touch_edit_margin_y">Distancia al borde inferior</string>
     <string name="touch_edit_rotation">Rotación</string>

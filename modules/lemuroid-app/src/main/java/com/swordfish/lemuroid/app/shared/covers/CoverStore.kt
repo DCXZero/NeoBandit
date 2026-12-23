@@ -135,7 +135,7 @@ class CoverStore(
     }
 
     private fun download(target: CoverTarget): Any? {
-        for (url in CoverUrls.candidates(target)) {
+        for (url in CoverUrls.candidates(appContext, target)) {
             val bytes =
                 runCatching {
                     httpClient.newCall(Request.Builder().url(url).build()).execute().use { response ->

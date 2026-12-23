@@ -18,9 +18,7 @@
 #include "input.h"
 
 #include <algorithm>
-
 #include <cmath>
-
 
 #include "libretro.h"
 
@@ -32,8 +30,30 @@ static int16_t pointerCoordinate(float screenPosition) {
 }
 
 int16_t Input::getInputState(unsigned port, unsigned device, unsigned index, unsigned id) {
-    if (port >= 4 || port < 0) return 0;
+    if (port >= MAX_PORTS) return 0;
     std::lock_guard<std::mutex> guard(lock);
+    if (port == 0) {
+        // The touch controls come first; a gamepad on the same port does what they leave free.
+        if (device == RETRO_DEVICE_JOYPAD && id < 16 && (touch.visible & (1u << id)) != 0) return 1;
+        if (device == RETRO_DEVICE_ANALOG && id <= RETRO_DEVICE_ID_ANALOG_Y) {
+            const bool left = index == RETRO_DEVICE_INDEX_ANALOG_LEFT, right = index == RETRO_DEVICE_INDEX_ANALOG_RIGHT;
+            const uint32_t bit = left ? TouchState::LEFT_STICK : right ? TouchState::RIGHT_STICK : 0;
+            if ((touch.visible & bit) != 0) {
+                const Stick& stick = left ? touch.visibleLeft : touch.visibleRight;
+                return (int16_t) ((id == RETRO_DEVICE_ID_ANALOG_X ? stick.x : stick.y) * MAX_RANGE_MOTION);
+            }
+        }
+        if (device == RETRO_DEVICE_POINTER && index == 0) {
+            const bool pressed = (touch.visible & TouchState::POINTER) != 0;
+            switch (id) {
+                case RETRO_DEVICE_ID_POINTER_PRESSED: return pressed ? 1 : 0;
+                // Let go: far away, never a spot on screen.
+                case RETRO_DEVICE_ID_POINTER_X: return pointerCoordinate(pressed ? touch.visiblePointer.x : -10);
+                case RETRO_DEVICE_ID_POINTER_Y: return pointerCoordinate(pressed ? touch.visiblePointer.y : -10);
+                default: return 0;
+            }
+        }
+    }
 
     switch (device) {
         case RETRO_DEVICE_JOYPAD: {
@@ -142,6 +162,71 @@ int16_t Input::getInputState(unsigned port, unsigned device, unsigned index, uns
 void Input::reset() {
     std::lock_guard<std::mutex> guard(lock);
     for (auto& pad : pads) pad = GamePadState {};
+    // Taps from before a pause are over.
+    touch.pending = touch.current = touch.previous = touch.gap = 0;
+    showTouch();
+}
+
+void Input::clear() {
+    std::lock_guard<std::mutex> guard(lock);
+    for (auto& pad : pads) pad = GamePadState {};
+    touch = TouchState {};
+}
+
+void Input::setTouchHeld(uint32_t held, uint32_t of) {
+    touch.pending |= held & ~touch.live;
+    touch.live = (touch.live & ~of) | held;
+}
+
+void Input::setTouchPad(uint32_t buttons, float leftX, float leftY, float rightX, float rightY) {
+    std::lock_guard<std::mutex> guard(lock);
+    const Stick left = {std::clamp(leftX, -1.0f, 1.0f), std::clamp(leftY, -1.0f, 1.0f)};
+    const Stick right = {std::clamp(rightX, -1.0f, 1.0f), std::clamp(rightY, -1.0f, 1.0f)};
+    uint32_t held = buttons & 0xFFFF;
+    if (left.pushed()) {
+        held |= TouchState::LEFT_STICK;
+        touch.left = left;
+    }
+    if (right.pushed()) {
+        held |= TouchState::RIGHT_STICK;
+        touch.right = right;
+    }
+    setTouchHeld(held, 0xFFFF | TouchState::LEFT_STICK | TouchState::RIGHT_STICK);
+}
+
+void Input::showTouch() {
+    uint32_t tapped = touch.current | touch.previous;
+    // A thumb that rolled to another direction is there now: the old one would make a diagonal, or
+    // left and right at once.
+    constexpr uint32_t DIRECTIONS = 1u << RETRO_DEVICE_ID_JOYPAD_UP | 1u << RETRO_DEVICE_ID_JOYPAD_DOWN |
+                                    1u << RETRO_DEVICE_ID_JOYPAD_LEFT | 1u << RETRO_DEVICE_ID_JOYPAD_RIGHT;
+    if ((touch.live & DIRECTIONS) != 0) {
+        tapped &= ~DIRECTIONS;
+    } else if ((touch.current & DIRECTIONS) != 0) {
+        tapped &= ~(DIRECTIONS & ~touch.current);
+    }
+    touch.visible = (touch.live | tapped) & ~touch.gap;
+    touch.visibleLeft = touch.left;
+    touch.visibleRight = touch.right;
+    touch.visiblePointer = touch.pointer;
+}
+
+void Input::startRun() {
+    std::lock_guard<std::mutex> guard(lock);
+    touch.previous = touch.current;
+    touch.gap = touch.pending & touch.visible & TOUCH_TAPS;
+    touch.current = touch.pending & ~touch.gap;
+    touch.pending = touch.gap;
+    showTouch();
+}
+
+void Input::poll() {
+    std::lock_guard<std::mutex> guard(lock);
+    // What this run has shown already waits for the next one: it was let go in between.
+    const uint32_t waits = touch.pending & (touch.visible | touch.gap) & TOUCH_TAPS;
+    touch.current |= touch.pending & ~waits;
+    touch.pending = waits;
+    showTouch();
 }
 
 void Input::onButton(unsigned int port, int retroId, bool pressed) {
@@ -178,6 +263,11 @@ void Input::onMotionEvent(int port, int motionSource, float xAxis, float yAxis) 
             break;
 
         case Input::MOTION_SOURCE_POINTER:
+            if (port == 0) {
+                const bool pressed = xAxis >= 0 && yAxis >= 0;
+                if (pressed) touch.pointer = {xAxis, yAxis};
+                setTouchHeld(pressed ? TouchState::POINTER : 0, TouchState::POINTER);
+            }
             pads[port].pointerScreenXAxis = xAxis;
             pads[port].pointerScreenYAxis = yAxis;
             break;

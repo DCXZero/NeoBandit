@@ -441,6 +441,7 @@
     <string name="storage_full_covers">לא ניתן היה להוריד חלק מהעטיפות: אין מספיק מקום פנוי. פנו מקום ונסו שוב.</string>
     <string name="storage_full_cheats">לא ניתן היה להוריד את הצ\'יטים: אין מספיק מקום פנוי. פנו מקום ונסו שוב.</string>
     <string name="touch_edit_size">גודל</string>
+    <string name="touch_edit_opacity">אטימות</string>
     <string name="touch_edit_margin_x">מרחק מהצדדים</string>
     <string name="touch_edit_margin_y">מרחק מהתחתית</string>
     <string name="touch_edit_rotation">סיבוב</string>

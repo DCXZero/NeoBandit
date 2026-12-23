@@ -449,6 +449,7 @@
     <string name="storage_full_covers">Non è stato possibile scaricare alcune copertine: spazio libero insufficiente. Libera spazio e riprova.</string>
     <string name="storage_full_cheats">Impossibile scaricare i trucchi: spazio libero insufficiente. Libera spazio e riprova.</string>
     <string name="touch_edit_size">Dimensione</string>
+    <string name="touch_edit_opacity">Opacità</string>
     <string name="touch_edit_margin_x">Distanza dai lati</string>
     <string name="touch_edit_margin_y">Distanza dal basso</string>
     <string name="touch_edit_rotation">Rotazione</string>

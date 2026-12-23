@@ -148,6 +148,7 @@ public class LibretroDroid {
 
     public static native void onMotionEvent(int port, int motionSource, float xAxis, float yAxis);
     public static native void onTouchEvent(float xAxis, float yAxis);
+    public static native void setTouchPad(int buttons, float leftX, float leftY, float rightX, float rightY);
 
     public static native void onKeyEvent(int port, int action, int keyCode);
 

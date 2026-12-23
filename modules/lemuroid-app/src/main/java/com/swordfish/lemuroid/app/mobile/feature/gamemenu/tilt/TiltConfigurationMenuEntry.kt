@@ -1,8 +1,9 @@
 package com.swordfish.lemuroid.app.mobile.feature.gamemenu.tilt
 
-import android.view.KeyEvent
 import com.swordfish.lemuroid.R
+import com.swordfish.touchinput.radial.TouchButtons
 import com.swordfish.touchinput.radial.sensors.TiltConfiguration
+import com.swordfish.touchinput.radial.sensors.TiltState
 
 enum class TiltConfigurationMenuEntry(
     val configuration: TiltConfiguration,
@@ -13,27 +14,27 @@ enum class TiltConfigurationMenuEntry(
         R.string.tilt_configuration_disabled,
     ),
     TILT_CONFIGURATION_CROSS(
-        TiltConfiguration.Cross(0),
+        TiltConfiguration.Cross,
         R.string.tilt_configuration_cross,
     ),
     TILT_CONFIGURATION_ANALOG_LEFT(
-        TiltConfiguration.Analog(1),
+        TiltConfiguration.Analog(TiltState.STICK_LEFT),
         R.string.tilt_configuration_analog_left,
     ),
     TILT_CONFIGURATION_ANALOG_RIGHT(
-        TiltConfiguration.Analog(2),
+        TiltConfiguration.Analog(TiltState.STICK_RIGHT),
         R.string.tilt_configuration_analog_right,
     ),
     TILT_CONFIGURATION_L_R(
-        TiltConfiguration.ButtonPair(KeyEvent.KEYCODE_BUTTON_L1, KeyEvent.KEYCODE_BUTTON_R1),
+        TiltConfiguration.ButtonPair(TouchButtons.L1, TouchButtons.R1),
         R.string.tilt_configuration_buttons_l_r,
     ),
     TILT_CONFIGURATION_L1_R1(
-        TiltConfiguration.ButtonPair(KeyEvent.KEYCODE_BUTTON_L1, KeyEvent.KEYCODE_BUTTON_R1, numbered = true),
+        TiltConfiguration.ButtonPair(TouchButtons.L1, TouchButtons.R1, numbered = true),
         R.string.tilt_configuration_buttons_l1_r1,
     ),
     TILT_CONFIGURATION_L2_R2(
-        TiltConfiguration.ButtonPair(KeyEvent.KEYCODE_BUTTON_L2, KeyEvent.KEYCODE_BUTTON_R2),
+        TiltConfiguration.ButtonPair(TouchButtons.L2, TouchButtons.R2),
         R.string.tilt_configuration_buttons_l2_r2,
     ),
     ;

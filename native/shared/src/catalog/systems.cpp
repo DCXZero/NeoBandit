@@ -1838,7 +1838,7 @@ const std::vector<GameSystem>& allSystems() {
                     .supportedOnlyArchitectures = std::vector<std::string>{"arm64-v8a"},
                 },
             },
-            .uniqueExtensions = {"3ds"},
+            .uniqueExtensions = {"3ds", "cci"},
             .hasTouchScreen = true,
         },
     };

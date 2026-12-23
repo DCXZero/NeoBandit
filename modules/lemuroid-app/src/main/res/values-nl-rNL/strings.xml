@@ -449,6 +449,7 @@
     <string name="storage_full_covers">Sommige covers konden niet worden gedownload: niet genoeg vrije opslag. Maak ruimte vrij en probeer het opnieuw.</string>
     <string name="storage_full_cheats">Kan de cheats niet downloaden: niet genoeg vrije opslag. Maak ruimte vrij en probeer het opnieuw.</string>
     <string name="touch_edit_size">Grootte</string>
+    <string name="touch_edit_opacity">Dekking</string>
     <string name="touch_edit_margin_x">Afstand tot de zijkanten</string>
     <string name="touch_edit_margin_y">Afstand tot de onderkant</string>
     <string name="touch_edit_rotation">Draaiing</string>

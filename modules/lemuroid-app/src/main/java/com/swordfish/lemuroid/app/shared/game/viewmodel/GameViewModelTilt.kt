@@ -6,14 +6,13 @@ import androidx.lifecycle.LifecycleOwner
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.touchinput.radial.sensors.TiltConfiguration
 import com.swordfish.touchinput.radial.sensors.TiltSensor
-import gg.padkit.inputstate.InputState
+import com.swordfish.touchinput.radial.sensors.TiltState
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onStart
@@ -39,6 +38,9 @@ class GameViewModelTilt(
     /** The session ended: the sensor and its state are released. */
     fun close() = tiltSensor.close()
 
+    val currentConfiguration: TiltConfiguration
+        get() = tiltConfiguration.value
+
     fun changeTiltConfiguration(configuration: TiltConfiguration) {
         tiltConfiguration.value = configuration
     }
@@ -46,13 +48,12 @@ class GameViewModelTilt(
     /** NeoBandit: measures the resting position again, from how the device is held next. */
     fun center() = tiltSensor.recenter()
 
-    fun getTiltConfiguration(): Flow<TiltConfiguration> = tiltConfiguration
-
-    fun getSimulatedTiltEvents(): Flow<InputState> {
+    /** What the tilt plays on the touch controls (nothing while it's off). */
+    fun getTiltStates(): Flow<TiltState> {
         return tiltConfiguration
             .flatMapLatest { config ->
                 if (config is TiltConfiguration.Disabled) {
-                    return@flatMapLatest flow { awaitCancellation() }
+                    return@flatMapLatest flowOf(TiltState())
                 }
 
                 tiltSensor.setSensitivity(settingsManager.tiltSensitivity())

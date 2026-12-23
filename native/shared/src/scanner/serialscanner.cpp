@@ -252,7 +252,7 @@ size_t bytesNeeded(const std::string& fileName) {
     std::string extension = extensionOf(fileName);
     if (extension == "pbp") return searchBytesNeeded(PBP_HEADER_SIZE);
     if (extension == "iso" || extension == "bin") return searchBytesNeeded(HEADER_SIZE);
-    if (extension == "3ds") return N3DS_SERIAL_OFFSET + N3DS_SERIAL_SIZE;
+    if (extension == "3ds" || extension == "cci") return N3DS_SERIAL_OFFSET + N3DS_SERIAL_SIZE;
     return 0;
 }
 
@@ -260,7 +260,7 @@ DiskInfo extractInfo(const std::string& fileName, const uint8_t* data, size_t si
     std::string extension = extensionOf(fileName);
     if (extension == "pbp") return extractInfoForPBP(data, size);
     if (extension == "iso" || extension == "bin") return standardExtractInfo(data, size);
-    if (extension == "3ds") return extractInfoFor3DS(data, size);
+    if (extension == "3ds" || extension == "cci") return extractInfoFor3DS(data, size);
     return {};
 }
 

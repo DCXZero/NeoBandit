@@ -449,6 +449,7 @@
     <string name="storage_full_covers">Certaines jaquettes n\'ont pas pu être téléchargées : pas assez d\'espace libre. Libérez de l\'espace et réessayez.</string>
     <string name="storage_full_cheats">Impossible de télécharger les codes : pas assez d\'espace libre. Libérez de l\'espace et réessayez.</string>
     <string name="touch_edit_size">Taille</string>
+    <string name="touch_edit_opacity">Opacité</string>
     <string name="touch_edit_margin_x">Distance des côtés</string>
     <string name="touch_edit_margin_y">Distance du bas</string>
     <string name="touch_edit_rotation">Rotation</string>

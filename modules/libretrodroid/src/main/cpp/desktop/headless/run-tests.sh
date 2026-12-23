@@ -38,20 +38,89 @@ for rom in snes:sfc md:md pce:pce ws:ws psx:exe; do
 done
 
 failures=0
-check() {
-    local name="$1"; shift
-    if output=$(LEMUROID_LOG=error "$RUNNER" --system "$WORK/out" --saves "$WORK/out" "$@" 2>&1); then
-        echo "ok    $name"
+# Checks run side by side, one per processor, each with its own folder; finish_checks prints them.
+CHECKS="$WORK/checks"
+rm -rf "$CHECKS" && mkdir -p "$CHECKS"
+checks=0
+run_check() {
+    local dir="$1" name="$2" output; shift 2
+    if output=$(LEMUROID_LOG=error "$RUNNER" --system "$dir" --saves "$dir" "$@" 2>&1); then
+        echo "ok    $name" > "$dir/result"
     else
-        echo "FAIL  $name"; echo "$output" | sed 's/^/      /'
-        failures=$((failures + 1))
+        { echo "FAIL  $name"; echo "$output" | sed 's/^/      /'; } > "$dir/result"
     fi
 }
+check() {
+    checks=$((checks + 1))
+    local dir; dir="$CHECKS/$(printf '%03d' "$checks")"
+    mkdir "$dir"
+    while (( $(jobs -rp | wc -l) >= $(nproc) )); do wait -n; done
+    run_check "$dir" "$@" &
+}
+finish_checks() {
+    wait
+    cat "$CHECKS"/*/result
+    # A check that ended without a result counts as failed too.
+    failures=$((failures + checks - $(cat "$CHECKS"/*/result | grep -c '^ok ')))
+}
+
+if output=$("$BUILD/input-test" 2>&1); then echo "ok    input"; else
+    echo "FAIL  input"; echo "$output"; failures=$((failures + 1))
+fi
+
+# The test core (testcore.cpp): unusual but allowed behaviour, at normal speed and fast-forward.
+TEST=(--core "$BUILD/lemuroid-test-core.so" --frames 120 --expect-picture --expect-audio --expect-fps 50
+    --expect-disks 3 --expect-ram 0=1 --expect-ram 1=1 --expect-ram 2=1)
+printf 'game' > "$WORK/roms/test.bin"
+cp "$WORK/roms/test.bin" "$WORK/roms/refuse.bin"
+cp "$WORK/roms/test.bin" "$WORK/roms/hardware.bin"
+cp "$WORK/roms/test.bin" "$WORK/roms/still.bin"
+printf 'a longer state' > "$WORK/roms/test.bin.long"
+check "test core" "${TEST[@]}" --game "$WORK/roms/test.bin"
+check "test core, OpenGL ES 2" "${TEST[@]}" --gles 2
+check "test core, fast-forward" "${TEST[@]}" --speed 4
+check "test core, lost graphics context" "${TEST[@]}" --new-surface 60
+# FinalBurn Neo doesn't check its states: the engine refuses one of another size.
+# (Stops before the frame rate changes, so the state check replays the same frames.)
+TEST_CORE_NAME="FinalBurn Neo" check "state from another FBNeo version" --core "$BUILD/lemuroid-test-core.so" \
+    --frames 50 --check-state --refused-state "$WORK/roms/test.bin.long"
+# A core that draws with OpenGL and asks for its framebuffer once: it must stay the same one.
+HARDWARE=(--core "$BUILD/lemuroid-test-core.so" --game "$WORK/roms/hardware.bin" --frames 120 --expect-picture)
+for start in default cut3 xbr; do
+    check "hardware core, filter changes from $start" "${HARDWARE[@]}" --shader "$start" \
+        --new-shader 20:crt --new-shader 30:cut3 --new-shader 40:default --new-shader 50:cut2 --new-shader 100:sharp
+    check "hardware core, lost graphics context, $start" "${HARDWARE[@]}" --shader "$start" \
+        --new-shader 30:cut2 --new-shader 40:default --new-surface 60
+done
+# A filter changed while the game repeats its picture looks as if it had been on from the start.
+STILL=(--core "$BUILD/lemuroid-test-core.so" --game "$WORK/roms/still.bin" --frames 30 --expect-picture)
+STILL_NAMES=()
+for change in "default cut3 3" "cut3 xbr 3" "cut3 default 3" "xbr crt 3" "sharp default 2" "default crt 2"; do
+    read -r from to gles <<< "$change"
+    for drawing in "--speed 1" "--speed 2" "--skip-duplicates"; do
+        name="still picture, filter $from to $to, OpenGL ES $gles, $drawing"
+        file="$WORK/out/still-${#STILL_NAMES[@]}"
+        rm -f "$file".*
+        STILL_NAMES+=("$name")
+        check "$name" "${STILL[@]}" --gles "$gles" --shader "$to" $drawing --screenshot "$file.start.ppm"
+        check "$name (changed)" "${STILL[@]}" --gles "$gles" --shader "$from" --new-shader "20:$to" \
+            $drawing --screenshot "$file.changed.ppm"
+    done
+done
+for game in refuse missing; do
+    output=$("$RUNNER" --core "$BUILD/lemuroid-test-core.so" --game "$WORK/roms/$game.bin" 2>&1) && status=0 || status=$?
+    if [[ $status == 1 && "$output" == *"error: Cannot"* ]]; then echo "ok    test core, $game game"; else
+        echo "FAIL  test core, $game game"; echo "$output"; failures=$((failures + 1))
+    fi
+done
 
 ALL=(--frames 300 --press 100:a:30 --expect-picture --expect-audio --expect-input --check-state --check-sram)
 check "fceumm (NES)" --core "$WORK/cores/fceumm_libretro.so" --game "$WORK/roms/test.nes" "${ALL[@]}"
 check "gambatte (GB)" --core "$WORK/cores/gambatte_libretro.so" --game "$WORK/roms/test.gb" "${ALL[@]}"
 check "mgba (GB)" --core "$WORK/cores/mgba_libretro.so" --game "$WORK/roms/test.gb" "${ALL[@]}"
+# A tap of the touch controls that starts and ends between two frames.
+check "touch tap (NES)" --core "$WORK/cores/fceumm_libretro.so" --game "$WORK/roms/test.nes" \
+    --frames 150 --tap 100:a --expect-input
 # Cheats (only cheats that are on are sent, see LibretroDroid::setCheats): each sets the test ROM's
 # save-memory counter. fceumm's cheat replaces reads, so the game's increment stores one more.
 check "cheat fceumm (NES raw)" --core "$WORK/cores/fceumm_libretro.so" --game "$WORK/roms/test.nes" \
@@ -86,6 +155,13 @@ for shader in default crt lcd sharp cut cut2 cut3 scale2x xbr; do
         check "shader $shader, OpenGL ES $gles" --core "$WORK/cores/fceumm_libretro.so" \
             --game "$WORK/roms/test.nes" --frames 60 --shader "$shader" --gles "$gles" --expect-picture
     done
+done
+
+finish_checks
+for i in "${!STILL_NAMES[@]}"; do
+    if ! cmp "$WORK/out/still-$i.start.ppm" "$WORK/out/still-$i.changed.ppm"; then
+        echo "FAIL  ${STILL_NAMES[$i]}: another picture"; failures=$((failures + 1))
+    fi
 done
 
 if (( failures > 0 )); then echo "$failures check(s) failed"; exit 1; fi

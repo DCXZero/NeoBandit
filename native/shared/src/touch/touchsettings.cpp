@@ -45,6 +45,7 @@ std::string encode(const Settings& settings) {
     field("rotation", settings.rotation, DEFAULT_ROTATION);
     field("marginX", settings.marginX, DEFAULT_MARGIN_X);
     field("marginY", settings.marginY, DEFAULT_MARGIN_Y);
+    field("opacity", settings.opacity, DEFAULT_OPACITY);
     return json + "}";
 }
 
@@ -57,6 +58,7 @@ std::optional<Settings> decode(const std::string& text) {
                         : name == "rotation" ? &settings.rotation
                         : name == "marginX"  ? &settings.marginX
                         : name == "marginY"  ? &settings.marginY
+                        : name == "opacity"  ? &settings.opacity
                                              : nullptr;
         if (target == nullptr) continue;
         if (value.type != json::Value::Type::Number) return std::nullopt;

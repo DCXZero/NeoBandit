@@ -56,6 +56,19 @@ public:
         bool includeStencil
     );
 
+    /** Gives [target] a new picture (and depth buffer) of this size; its framebuffer id stays the same. */
+    static void allocateFramebuffer(
+        Framebuffer& target,
+        unsigned int width,
+        unsigned int height,
+        bool linear,
+        bool repeat,
+        bool includeDepth,
+        bool includeStencil
+    );
+
+    static void setLinear(const Framebuffer& target, bool linear);
+
     static void deleteFramebuffer(std::unique_ptr<Framebuffer> data);
 };
 

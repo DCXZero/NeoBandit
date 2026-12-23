@@ -5,7 +5,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -52,7 +51,7 @@ class GameViewModelSideEffects(
         inputs: GameViewModelInput,
     ) {
         scope.launch {
-            val currentTiltConfiguration = tilt.getTiltConfiguration().firstOrNull() ?: return@launch
+            val currentTiltConfiguration = tilt.currentConfiguration
             val tiltConfigurations = inputs.getAllTiltConfigurations()
 
             withContext(Dispatchers.Main) {

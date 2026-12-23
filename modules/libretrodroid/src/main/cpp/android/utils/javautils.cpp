@@ -21,6 +21,8 @@
 namespace libretrodroid {
 
 jint JavaUtils::throwRetroException(JNIEnv* env, int errorCode) {
+    // An exception already waiting (out of memory) must go first: JNI allows no other call.
+    if (env->ExceptionCheck()) env->ExceptionClear();
     const char *className = "com/swordfish/libretrodroid/RetroException";
     jclass clazz = env->FindClass(className);
     jmethodID constructor = env->GetMethodID(clazz, "<init>", "(I)V");
@@ -34,10 +36,17 @@ Variable JavaUtils::variableFromJava(JNIEnv *env, jobject obj) {
     jfieldID jKeyField = env->GetFieldID(variableClass, "key", "Ljava/lang/String;");
     jfieldID jValueField = env->GetFieldID(variableClass, "value", "Ljava/lang/String;");
 
-    auto key = JniString(env, (jstring) env->GetObjectField(obj, jKeyField));
-    auto value = JniString(env, (jstring) env->GetObjectField(obj, jValueField));
-
-    return Variable { key.stdString(), value.stdString() };
+    // NeoBandit: the references are freed: older Androids allow 512 at a time, less than the options
+    // of the biggest cores need.
+    auto jKey = (jstring) env->GetObjectField(obj, jKeyField);
+    auto jValue = (jstring) env->GetObjectField(obj, jValueField);
+    Variable result;
+    result.key = JniString(env, jKey).stdString();
+    result.value = JniString(env, jValue).stdString();
+    env->DeleteLocalRef(jKey);
+    env->DeleteLocalRef(jValue);
+    env->DeleteLocalRef(variableClass);
+    return result;
 }
 
 void JavaUtils::forEachOnJavaIterable(
@@ -57,7 +66,9 @@ void JavaUtils::forEachOnJavaIterable(
     jmethodID hasNextMethodID = env->GetMethodID(jIteratorClass, "hasNext", "()Z");
 
     while (env->CallBooleanMethod(jIterator, hasNextMethodID)) {
-        lambda(env->CallObjectMethod(jIterator, nextMethodID));
+        jobject item = env->CallObjectMethod(jIterator, nextMethodID);
+        lambda(item);
+        env->DeleteLocalRef(item);
     }
 }
 
@@ -82,6 +93,7 @@ std::unordered_map<std::string, std::string> JavaUtils::stringMapFromJava(JNIEnv
             std::string key = JniString(env, (jstring) jKey).stdString();
             std::string value = JniString(env, (jstring) objValue).stdString();
             result[key] = value;
+            env->DeleteLocalRef(objValue);
         }
     );
 

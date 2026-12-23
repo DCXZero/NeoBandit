@@ -37,7 +37,7 @@ public:
 
     struct Chain {
         std::vector<Pass> passes;
-        bool linearTexture;
+        bool linearTexture = false;
 
         bool operator==(const ShaderManager::Chain &other) const;
         bool operator!=(const ShaderManager::Chain &other) const;

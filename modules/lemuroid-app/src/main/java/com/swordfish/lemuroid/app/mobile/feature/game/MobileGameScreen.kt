@@ -8,20 +8,17 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Height
+import androidx.compose.material.icons.filled.Opacity
 import androidx.compose.material.icons.filled.OpenInFull
 import androidx.compose.material.icons.filled.RotateLeft
 import androidx.compose.material3.Card
@@ -35,7 +32,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -43,11 +39,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.boundsInRoot
-import androidx.compose.ui.layout.layoutId
-import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -55,36 +48,30 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
-import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.shared.game.BaseGameScreenViewModel
 import com.swordfish.lemuroid.app.shared.game.viewmodel.GameViewModelTouchControls.Companion.MENU_LOADING_ANIMATION_MILLIS
+import com.swordfish.lemuroid.app.shared.input.RetroPadKeys
 import com.swordfish.lemuroid.app.shared.settings.HapticFeedbackMode
 import com.swordfish.lemuroid.lib.controller.ControllerConfig
 import com.swordfish.touchinput.controller.R
 import com.swordfish.touchinput.radial.LemuroidPadTheme
-import com.swordfish.touchinput.radial.LocalButtonRemaps
-import com.swordfish.touchinput.radial.LocalFastForwardActive
-import com.swordfish.touchinput.radial.LocalFastForwardButtonEnabled
-import com.swordfish.touchinput.radial.LocalKeypadButtonEnabled
-import com.swordfish.touchinput.radial.LocalKeypadShown
 import com.swordfish.touchinput.radial.LocalLemuroidPadTheme
-import com.swordfish.touchinput.radial.LocalTurboButtonEnabled
-import com.swordfish.touchinput.radial.LocalTurboKeys
-import com.swordfish.touchinput.radial.layouts.DialSizeGroup
-import com.swordfish.touchinput.radial.layouts.LocalDialSizeGroup
-import com.swordfish.touchinput.radial.sensors.TiltConfiguration
+import com.swordfish.touchinput.radial.TouchButtons
+import com.swordfish.touchinput.radial.TouchControlsConfig
+import com.swordfish.touchinput.radial.TouchControlsView
+import com.swordfish.touchinput.radial.settings.TouchControllerID
 import com.swordfish.touchinput.radial.settings.TouchControllerSettingsManager
-import com.swordfish.touchinput.radial.ui.GlassSurface
 import com.swordfish.touchinput.radial.ui.LemuroidButtonPressFeedback
-import gg.padkit.PadKit
-import gg.padkit.config.HapticFeedbackType
-import gg.padkit.inputstate.InputState
-import kotlinx.coroutines.Dispatchers
+import kotlin.math.roundToInt
 
 @Composable
-fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
+fun MobileGameScreen(
+    viewModel: BaseGameScreenViewModel,
+    /** The controls take the window's touches (see GameActivity); null when they're gone. */
+    onTouchControls: (TouchControlsView?) -> Unit,
+) {
     // NeoBandit: below the status bar in portrait. In landscape it's hidden; swiping it in briefly
     // must not move the game, so no space is kept for it there.
     val portrait = LocalConfiguration.current.orientation != Configuration.ORIENTATION_LANDSCAPE
@@ -115,183 +102,118 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
         val fastForwardButtonVisible = remember { viewModel.isFastForwardButtonVisible() }.collectAsState(false)
         val fastForwardActive = viewModel.fastForwardActive.collectAsState()
         val turboButtonVisible = remember { viewModel.isTurboButtonVisible() }.collectAsState(false)
-        val turboKeys = viewModel.turboKeys.collectAsState(emptySet())
+        val turboButtons = viewModel.turboButtons.collectAsState()
         val buttonRemaps = viewModel.retroGameView.buttonRemapsFlow.collectAsState()
         val gameAspectRatio = remember { viewModel.retroGameView.displayAspectRatioFlow }.collectAsState(0f)
 
         val touchControllerSettings = touchControllerSettingsState.value
         val currentControllerConfig = controllerConfigState.value
-
-        val tiltConfiguration =
-            remember { viewModel.getTiltConfiguration() }.collectAsState(TiltConfiguration.Disabled)
-        val tiltSimulatedStates = remember { viewModel.getSimulatedTiltEvents() }.collectAsState(InputState())
-        val tiltSimulatedControls = remember { derivedStateOf { tiltConfiguration.value.controlIds() } }
-
-        val touchGamePads = currentControllerConfig?.getTouchControllerConfig()
-        val leftGamePad = touchGamePads?.leftComposable
-        val rightGamePad = touchGamePads?.rightComposable
-
         val hapticFeedbackMode =
-            viewModel
-                .getTouchHapticFeedbackMode()
-                .collectAsState(HapticFeedbackMode.NONE)
-
-        val padHapticFeedback =
-            when (hapticFeedbackMode.value) {
-                HapticFeedbackMode.NONE -> HapticFeedbackType.NONE
-                HapticFeedbackMode.PRESS -> HapticFeedbackType.PRESS
-                HapticFeedbackMode.PRESS_RELEASE -> HapticFeedbackType.PRESS_RELEASE
-            }
-
-        val viewportPosition = remember { mutableStateOf<Rect?>(null) }
+            remember { viewModel.getTouchHapticFeedbackMode() }.collectAsState(HapticFeedbackMode.NONE)
         val keypadShown = viewModel.keypad.shown.collectAsState()
         val keypadKeys = viewModel.keypad.keys
 
-        PadKit(
+        val localContext = LocalContext.current
+        val lifecycle = LocalLifecycleOwner.current
+
+        // Where the game picture goes, in pixels: the controls work it out with their own places.
+        val viewportState = remember { mutableStateOf<RectF?>(null) }
+        val screenWidth = constraints.maxWidth
+        val screenHeight = constraints.maxHeight
+
+        AndroidView(
             modifier = Modifier.fillMaxSize(),
-            onInputEvents = { viewModel.handleVirtualInputEvent(it) },
-            hapticFeedbackType = padHapticFeedback,
-            simulatedState = tiltSimulatedStates,
-            simulatedControlIds = tiltSimulatedControls,
-        ) {
-            val localContext = LocalContext.current
-            val lifecycle = LocalLifecycleOwner.current
+            factory = { viewModel.createRetroView(localContext, lifecycle) },
+        )
 
-            val fullScreenPosition = remember { mutableStateOf<Rect?>(null) }
-
-            AndroidView(
-                modifier =
-                    Modifier
-                        .fillMaxSize()
-                        .onGloballyPositioned { fullScreenPosition.value = it.boundsInRoot() },
-                factory = {
-                    viewModel.createRetroView(localContext, lifecycle)
-                },
-            )
-
-            val fullPos = fullScreenPosition.value
-            val viewPos = viewportPosition.value
-
-            LaunchedEffect(fullPos, viewPos) {
-                val gameView = viewModel.retroGameView.retroGameViewFlow()
-                if (fullPos == null || viewPos == null) return@LaunchedEffect
-                val viewport =
-                    RectF(
-                        (viewPos.left - fullPos.left) / fullPos.width,
-                        (viewPos.top - fullPos.top) / fullPos.height,
-                        (viewPos.right - fullPos.left) / fullPos.width,
-                        (viewPos.bottom - fullPos.top) / fullPos.height,
-                    )
-                gameView.viewport = viewport
-            }
-
-            ConstraintLayout(
-                modifier = Modifier.fillMaxSize(),
-                constraintSet =
-                    GameScreenLayout.buildConstraintSet(
-                        isLandscape,
-                        currentControllerConfig?.allowTouchOverlay ?: true,
-                        // Without the controls shown there's nothing to reach under.
-                        pictureOverlap = if (touchControlsVisibleState.value) LANDSCAPE_PICTURE_OVERLAP else 0.dp,
-                    ),
-            ) {
-                Box(
-                    modifier =
-                        Modifier
-                            .layoutId(GameScreenLayout.CONSTRAINTS_GAME_VIEW)
-                            .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Top))
-                            .onGloballyPositioned { viewportPosition.value = it.boundsInRoot() },
+        val viewport = viewportState.value
+        LaunchedEffect(viewport, screenWidth, screenHeight) {
+            val gameView = viewModel.retroGameView.retroGameViewFlow()
+            if (viewport == null || screenWidth == 0 || screenHeight == 0) return@LaunchedEffect
+            gameView.viewport =
+                RectF(
+                    viewport.left / screenWidth,
+                    viewport.top / screenHeight,
+                    viewport.right / screenWidth,
+                    viewport.bottom / screenHeight,
                 )
-
-                val isVisible =
-                    touchControllerSettings != null &&
-                        currentControllerConfig != null &&
-                        touchControlsVisibleState.value
-
-                if (isVisible) {
-                    // NeoBandit: both sides' main dials get the same size (see DialSizeGroup). Not made
-                    // again when a slider moves: a new one starts empty, and until both sides reported
-                    // again they had different sizes, leaving empty space above the controls.
-                    val dialSizeGroup = remember(currentControllerConfig, isLandscape) { DialSizeGroup() }
-                    CompositionLocalProvider(
-                        LocalDialSizeGroup provides dialSizeGroup,
-                        LocalLemuroidPadTheme provides LemuroidPadTheme(),
-                        LocalFastForwardButtonEnabled provides fastForwardButtonVisible.value,
-                        LocalFastForwardActive provides fastForwardActive.value,
-                        LocalTurboButtonEnabled provides turboButtonVisible.value,
-                        LocalTurboKeys provides turboKeys.value,
-                        LocalKeypadButtonEnabled provides (keypadKeys != null),
-                        LocalKeypadShown provides keypadShown.value,
-                        LocalButtonRemaps provides buttonRemaps.value[0].orEmpty(),
-                    ) {
-                        if (!isLandscape) {
-                            PadContainer(
-                                modifier = Modifier.layoutId(GameScreenLayout.CONSTRAINTS_BOTTOM_CONTAINER),
-                            )
-                        } else if (!currentControllerConfig.allowTouchOverlay) {
-                            PadContainer(
-                                modifier = Modifier.layoutId(GameScreenLayout.CONSTRAINTS_LEFT_CONTAINER),
-                            )
-                            PadContainer(
-                                modifier = Modifier.layoutId(GameScreenLayout.CONSTRAINTS_RIGHT_CONTAINER),
-                            )
-                        }
-
-                        // NeoBandit: in landscape the controls go over the game. On wide (phone) screens
-                        // each side is kept to the room beside the game picture (its real shape, live:
-                        // a widescreen option widens it) plus about a quarter of a button, so wide
-                        // layouts get smaller instead of covering it. They never go under their smallest
-                        // sizes (DialSizeGroup.floorWidthPx): past that they cover the game. Squarish
-                        // screens (tablets) have no room beside a 4:3 picture: there the controls keep
-                        // their normal size; phones always follow the picture. See modules/lemuroid-touchinput/SIZING.md.
-                        val density = LocalDensity.current
-                        val aspectRatio = gameAspectRatio.value.takeIf { it > 0f } ?: DEFAULT_ASPECT_RATIO
-                        val sideRoom = (maxWidth - maxHeight * aspectRatio) / 2f
-                        val isWideScreen =
-                            maxHeight < MAX_PHONE_LANDSCAPE_HEIGHT ||
-                                (maxWidth - maxHeight * DEFAULT_ASPECT_RATIO) / 2f >= MIN_LANDSCAPE_SIDE_ROOM
-                        val floorWidth = dialSizeGroup.floorWidthPx?.let { with(density) { it.toDp() } } ?: 0.dp
-                        val floorHeight = dialSizeGroup.floorHeightPx?.let { with(density) { it.toDp() } } ?: 0.dp
-                        val sideMaxFraction = currentControllerConfig.landscapeSideMaxFraction
-                        val padWidthLimit =
-                            if (isLandscape && currentControllerConfig.allowTouchOverlay && isWideScreen) {
-                                Modifier.widthIn(max = maxOf(sideRoom + LANDSCAPE_PAD_OVERLAP, floorWidth))
-                            } else if (isLandscape && sideMaxFraction != null) {
-                                Modifier.widthIn(
-                                    max = maxOf(maxWidth * sideMaxFraction, MIN_LANDSCAPE_SIDE_WIDTH, floorWidth),
-                                )
-                            } else if (!isLandscape) {
-                                // NeoBandit: on short phones the game keeps at least about half the
-                                // screen; the controls get smaller instead, down to their smallest sizes.
-                                Modifier.heightIn(max = maxOf(maxHeight * PORTRAIT_MAX_CONTROLS_HEIGHT, floorHeight))
-                            } else {
-                                Modifier
-                            }
-                        leftGamePad?.invoke(
-                            this,
-                            Modifier.layoutId(GameScreenLayout.CONSTRAINTS_LEFT_PAD).then(padWidthLimit),
-                            touchControllerSettings,
-                        )
-                        rightGamePad?.invoke(
-                            this,
-                            Modifier.layoutId(GameScreenLayout.CONSTRAINTS_RIGHT_PAD).then(padWidthLimit),
-                            touchControllerSettings,
-                        )
-
-                        GameScreenRunningCentralMenu(
-                            modifier = Modifier.layoutId(GameScreenLayout.CONSTRAINTS_GAME_CONTAINER),
-                            controllerConfig = currentControllerConfig,
-                            touchControllerSettings = touchControllerSettings,
-                            viewModel = viewModel,
-                        )
-                    }
-                }
-            }
         }
 
-        // Over the touch controls, so its keys take their touches first. Shown with them only, like its button.
-        if (keypadKeys != null && keypadShown.value && touchControlsVisibleState.value) {
-            KeypadOverlay(keypadKeys, viewportPosition.value, viewModel.keypad::onKey)
+        // In portrait the status bar's space above already holds (part of) the camera cutout.
+        val statusBarTop = if (portrait) WindowInsets.statusBars.getTop(density) else 0
+        val topInset = (cutout.getTop(density) - statusBarTop).coerceAtLeast(0)
+        val controlsVisible =
+            touchControllerSettings != null && currentControllerConfig != null && touchControlsVisibleState.value
+        val remaps = buttonRemaps.value[0].orEmpty()
+        val touchConfig =
+            TouchControlsConfig(
+                controller = currentControllerConfig?.touchControllerID ?: TouchControllerID.GB,
+                settings = touchControllerSettings ?: TouchControllerSettingsManager.Settings(),
+                landscape = isLandscape,
+                visible = controlsVisible,
+                overGame = currentControllerConfig?.allowTouchOverlay ?: true,
+                sideMaxFraction = currentControllerConfig?.landscapeSideMaxFraction,
+                aspectRatio = gameAspectRatio.value,
+                topInset = topInset,
+                fastForwardButton = fastForwardButtonVisible.value,
+                turboButton = turboButtonVisible.value,
+                keypadButton = keypadKeys != null,
+                keypad = keypadKeys?.takeIf { keypadShown.value }?.map { it.label },
+                remaps = remember(remaps) { remaps.toRetroPadTargets() },
+            )
+        val activeButtons =
+            (if (fastForwardActive.value) TouchButtons.mask(TouchButtons.FAST_FORWARD) else 0) or
+                (if (keypadShown.value) TouchButtons.mask(TouchButtons.KEYPAD) else 0)
+
+        val touchControls = remember { mutableStateOf<TouchControlsView?>(null) }
+        AndroidView(
+            modifier = Modifier.fillMaxSize(),
+            factory = { context ->
+                TouchControlsView(context, viewModel.touchListener) { viewportState.value = it }.also {
+                    touchControls.value = it
+                    onTouchControls(it)
+                }
+            },
+            update = {
+                it.config = touchConfig
+                it.turboButtons = turboButtons.value
+                it.activeButtons = activeButtons
+                it.vibration =
+                    when (hapticFeedbackMode.value) {
+                        HapticFeedbackMode.NONE -> TouchControlsView.Vibration.NONE
+                        HapticFeedbackMode.PRESS -> TouchControlsView.Vibration.PRESS
+                        HapticFeedbackMode.PRESS_RELEASE -> TouchControlsView.Vibration.PRESS_AND_RELEASE
+                    }
+            },
+            onRelease = {
+                onTouchControls(null)
+                it.close()
+            },
+        )
+        // Straight to the controls: the sensor changes many times a second.
+        LaunchedEffect(touchControls.value) {
+            val controls = touchControls.value ?: return@LaunchedEffect
+            viewModel.getTiltStates().collect { controls.tilt = it }
+        }
+
+        if (controlsVisible && viewport != null && currentControllerConfig != null && touchControllerSettings != null) {
+            CompositionLocalProvider(LocalLemuroidPadTheme provides remember { LemuroidPadTheme() }) {
+                GameScreenRunningCentralMenu(
+                    modifier =
+                        Modifier.layout { measurable, constraints ->
+                            val placeable = measurable.measure(constraints.copy(minWidth = 0, minHeight = 0))
+                            layout(constraints.maxWidth, constraints.maxHeight) {
+                                placeable.place(
+                                    (viewport.centerX() - placeable.width / 2f).roundToInt(),
+                                    (viewport.centerY() - placeable.height / 2f).roundToInt(),
+                                )
+                            }
+                        },
+                    controllerConfig = currentControllerConfig,
+                    touchControllerSettings = touchControllerSettings,
+                    viewModel = viewModel,
+                )
+            }
         }
 
         val framerateCounterMode = remember { viewModel.framerateCounterMode() }.collectAsState()
@@ -318,18 +240,6 @@ fun MobileGameScreen(viewModel: BaseGameScreenViewModel) {
             }
         }
     }
-}
-
-@Composable
-private fun PadContainer(modifier: Modifier = Modifier) {
-    val theme = LocalLemuroidPadTheme.current
-    GlassSurface(
-        modifier = modifier,
-        cornerRadius = theme.level0CornerRadius,
-        fillColor = theme.level0Fill,
-        shadowColor = theme.level0Shadow,
-        shadowWidth = theme.level0ShadowWidth,
-    )
 }
 
 @Composable
@@ -419,6 +329,21 @@ private fun MenuEditTouchControls(
                         },
                     )
                 }
+                MenuEditTouchControlRow(
+                    Icons.Default.Opacity,
+                    stringResource(com.swordfish.lemuroid.R.string.touch_edit_opacity),
+                    0f,
+                ) {
+                    Slider(
+                        value = touchControllerSettings.opacity,
+                        valueRange = TouchControllerSettingsManager.MIN_OPACITY..1f,
+                        onValueChange = {
+                            viewModel.updateTouchControllerSettings(
+                                touchControllerSettings.copy(opacity = it),
+                            )
+                        },
+                    )
+                }
                 if (controllerConfig.allowTouchRotation) {
                     MenuEditTouchControlRow(
                         Icons.Default.RotateLeft,
@@ -482,32 +407,9 @@ private fun MenuEditTouchControlRow(
     }
 }
 
-/**
- * NeoBandit: how far landscape controls may reach over the game picture (about a quarter of a
- * button), when they don't have to go under their smallest sizes.
- */
-private val LANDSCAPE_PAD_OVERLAP = 16.dp
-
-/**
- * NeoBandit: how far the DS's and 3DS's landscape picture reaches under each side of the controls
- * (about a third of a dial): their wide pictures get bigger, the controls cover their edges a bit.
- */
-private val LANDSCAPE_PICTURE_OVERLAP = 48.dp
-
-/** NeoBandit: the game picture's shape until the core tells it (most home consoles). */
-private const val DEFAULT_ASPECT_RATIO = 4f / 3f
-
-/** NeoBandit: landscape screens shorter than this are phones: their controls follow the picture. */
-private val MAX_PHONE_LANDSCAPE_HEIGHT = 480.dp
-
-/** NeoBandit: the room beside a 4:3 picture from which landscape controls are limited to the picture. */
-private val MIN_LANDSCAPE_SIDE_ROOM = 120.dp
-
-/**
- * NeoBandit: the narrowest a landscape side may be made by ControllerConfig.landscapeSideMaxFraction,
- * so its buttons keep usable sizes on small phones (see modules/lemuroid-touchinput/SIZING.md).
- */
-private val MIN_LANDSCAPE_SIDE_WIDTH = 170.dp
-
-/** NeoBandit: the most of a portrait screen's height the controls may take. */
-private const val PORTRAIT_MAX_CONTROLS_HEIGHT = 0.55f
+/** For each RetroPad button, the one the game gets instead (-1: nothing), from key codes. */
+private fun Map<Int, Int?>.toRetroPadTargets(): List<Int> =
+    List(TouchButtons.GAME_BUTTONS) { button ->
+        val keyCode = RetroPadKeys.keyCode(button)
+        if (keyCode == null || !containsKey(keyCode)) button else this[keyCode]?.let(RetroPadKeys::retroId) ?: -1
+    }

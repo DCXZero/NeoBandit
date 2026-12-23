@@ -448,6 +448,7 @@
     <string name="storage_full_covers">تعذّر تنزيل بعض الأغلفة: لا توجد مساحة فارغة كافية. أفرغ بعض المساحة وحاول مرة أخرى.</string>
     <string name="storage_full_cheats">تعذّر تنزيل أكواد الغش: لا توجد مساحة فارغة كافية. أفرغ بعض المساحة وحاول مرة أخرى.</string>
     <string name="touch_edit_size">الحجم</string>
+    <string name="touch_edit_opacity">العتامة</string>
     <string name="touch_edit_margin_x">المسافة من الجانبين</string>
     <string name="touch_edit_margin_y">المسافة من الأسفل</string>
     <string name="touch_edit_rotation">التدوير</string>

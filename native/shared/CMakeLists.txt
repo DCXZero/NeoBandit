@@ -13,6 +13,7 @@ add_library(lemuroid_shared STATIC
         src/bios/biosdata.cpp
         src/library/metadata.cpp
         src/library/filegroups.cpp
+        src/library/covers.cpp
         src/util/jsonreader.cpp
         src/util/numbers.cpp
         src/saves/saves.cpp
@@ -26,6 +27,9 @@ add_library(lemuroid_shared STATIC
         src/input/keypad.cpp
         src/touch/touchsettings.cpp
         src/touch/tilt.cpp
+        src/touch/layout.cpp
+        src/touch/engine.cpp
+        src/touch/skin.cpp
         src/video/shaders.cpp
         src/stats/sensors.cpp
 )
@@ -52,11 +56,13 @@ if (LEMUROID_SHARED_TESTS)
             tests/bios_test.cpp
             tests/metadata_test.cpp
             tests/filegroups_test.cpp
+            tests/covers_test.cpp
             tests/saves_test.cpp
             tests/cheats_test.cpp
             tests/coreoptions_test.cpp
             tests/input_test.cpp
             tests/touch_test.cpp
+            tests/touch_controls_test.cpp
     )
     target_include_directories(lemuroid_shared_tests PRIVATE third_party)
     target_link_libraries(lemuroid_shared_tests lemuroid_shared)

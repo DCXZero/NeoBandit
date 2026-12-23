@@ -51,6 +51,7 @@ std::string fromJava(JNIEnv* env, jstring text) {
     if (text == nullptr) return "";
     const jsize length = env->GetStringLength(text);
     const jchar* chars = env->GetStringChars(text, nullptr);
+    if (chars == nullptr) return ""; // OutOfMemoryError pending
     std::string result;
     result.reserve(length);
     for (jsize i = 0; i < length; i++) {
@@ -103,6 +104,7 @@ std::vector<std::string> stringsFromJava(JNIEnv* env, jobjectArray array) {
 jobjectArray stringsToJava(JNIEnv* env, const std::vector<std::string>& values) {
     jclass stringClass = env->FindClass("java/lang/String");
     jobjectArray result = env->NewObjectArray(static_cast<jsize>(values.size()), stringClass, nullptr);
+    if (result == nullptr) return nullptr; // OutOfMemoryError pending
     for (size_t i = 0; i < values.size(); i++) {
         jstring text = toJava(env, values[i]);
         env->SetObjectArrayElement(result, static_cast<jsize>(i), text);
@@ -123,6 +125,7 @@ std::vector<int> intsFromJava(JNIEnv* env, jintArray array) {
 
 jintArray intsToJava(JNIEnv* env, const std::vector<int>& values) {
     jintArray result = env->NewIntArray(static_cast<jsize>(values.size()));
+    if (result == nullptr) return nullptr; // OutOfMemoryError pending
     if (!values.empty()) env->SetIntArrayRegion(result, 0, static_cast<jsize>(values.size()), reinterpret_cast<const jint*>(values.data()));
     return result;
 }

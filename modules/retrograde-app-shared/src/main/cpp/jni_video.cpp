@@ -41,6 +41,14 @@ JNIEXPORT jfloatArray JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeVi
     });
 }
 
+JNIEXPORT jstring JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeVideo_nativeConsoleSizes(
+    JNIEnv* env, jclass, jstring systemId
+) {
+    return jni::guarded(env, static_cast<jstring>(nullptr), [&]() -> jstring {
+        return jni::toJava(env, video::consoleSizes(jni::fromJava(env, systemId)));
+    });
+}
+
 JNIEXPORT jlong JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeStats_nativeCreate(JNIEnv* env, jclass) {
     return jni::guarded(env, static_cast<jlong>(0), [&]() -> jlong {
         return reinterpret_cast<jlong>(new stats::LinuxSensors());

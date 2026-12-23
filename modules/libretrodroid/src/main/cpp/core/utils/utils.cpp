@@ -15,8 +15,9 @@
  *     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#include <iostream>
+#include <cerrno>
 #include <fstream>
+#include <memory>
 #include <unistd.h>
 #include <fcntl.h>
 #include <sys/stat.h>
@@ -30,15 +31,16 @@
 namespace libretrodroid {
 
 Utils::ReadResult Utils::readFileAsBytes(const std::string &filePath) {
-    std::ifstream fileStream(filePath);
-    fileStream.seekg(0, std::ios::end);
-    size_t size = fileStream.tellg();
-    char* bytes = new char[size];
-    fileStream.seekg(0, std::ios::beg);
-    fileStream.read(bytes, size);
-    fileStream.close();
+    // NeoBandit: a missing or unreadable file is an error, not a huge or half-empty game.
+    std::ifstream fileStream(filePath, std::ios::binary | std::ios::ate);
+    const std::streamoff size = fileStream ? static_cast<std::streamoff>(fileStream.tellg()) : -1;
+    if (size < 0) throw std::runtime_error("Cannot open game file");
 
-    return ReadResult { size, bytes };
+    auto bytes = std::make_unique<char[]>(static_cast<size_t>(size) + 1);
+    fileStream.seekg(0, std::ios::beg);
+    if (size > 0 && !fileStream.read(bytes.get(), size)) throw std::runtime_error("Cannot read game file");
+
+    return ReadResult { static_cast<size_t>(size), bytes.release() };
 }
 
 Utils::ReadResult Utils::readFileAsBytes(const int fileDescriptor) {
@@ -76,6 +78,7 @@ Utils::ReadResult Utils::readFileDescriptorContents(const int fileDescriptor) {
     size_t done = 0;
     while (done < size) {
         ssize_t count = pread(fileDescriptor, bytes + done, size - done, static_cast<off_t>(done));
+        if (count < 0 && errno == EINTR) continue;
         if (count <= 0) {
             delete[] bytes;
             throw std::runtime_error("Cannot read game file");
@@ -93,18 +96,21 @@ bool Utils::copyFileDescriptorToPath(const int fileDescriptor, const std::string
     bool ok = true;
     while (true) {
         ssize_t count = pread(fileDescriptor, buffer, sizeof(buffer), offset);
+        if (count < 0 && errno == EINTR) continue;
         if (count < 0) { ok = false; break; }
         if (count == 0) break;
         ssize_t written = 0;
         while (written < count) {
             ssize_t w = write(output, buffer + written, static_cast<size_t>(count - written));
+            if (w < 0 && errno == EINTR) continue;
             if (w <= 0) { ok = false; break; }
             written += w;
         }
         if (!ok) break;
         offset += count;
     }
-    close(output);
+    // A full disk may only show when closing.
+    if (close(output) != 0) ok = false;
     return ok;
 }
 

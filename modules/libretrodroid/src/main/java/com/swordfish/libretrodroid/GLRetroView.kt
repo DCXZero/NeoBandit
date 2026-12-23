@@ -234,6 +234,26 @@ class GLRetroView(
         queueEvent { LibretroDroid.onMotionEvent(port, source, xAxis, yAxis) }
     }
 
+    /**
+     * NeoBandit: everything the on-screen controls hold right now: a bit per libretro button
+     * (RETRO_DEVICE_ID_JOYPAD_*, remaps already applied) and both sticks (-1..1, y down). It goes
+     * straight to the emulator without waiting for its thread, so the next frame has it.
+     */
+    fun setTouchPad(buttons: Int, leftX: Float, leftY: Float, rightX: Float, rightY: Float) {
+        LibretroDroid.setTouchPad(buttons, leftX, leftY, rightX, rightY)
+    }
+
+    /** NeoBandit: a touch on the game's own touchscreen, in this view's pixels. */
+    fun touchScreen(x: Float, y: Float) {
+        val position = normalizeTouchCoordinates(x, y)
+        LibretroDroid.onTouchEvent(position.x, position.y)
+    }
+
+    /** NeoBandit: the finger is off the game's touchscreen. */
+    fun releaseScreen() {
+        LibretroDroid.onTouchEvent(TOUCH_EVENT_OUTSIDE.x, TOUCH_EVENT_OUTSIDE.y)
+    }
+
     override fun onTouchEvent(event: MotionEvent?): Boolean {
         val position = when (event?.actionMasked) {
             MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE -> {
@@ -476,7 +496,12 @@ class GLRetroView(
 
     // These functions are called from the GL thread.
     private fun initializeCore() = catchExceptions {
-        if (isGameLoaded) return@catchExceptions
+        if (isGameLoaded) {
+            // NeoBandit: Android took the graphics context away while the game was in the background:
+            // everything drawn with is made again (the screen stayed black).
+            LibretroDroid.onSurfaceCreated()
+            return@catchExceptions
+        }
         when {
             data.gameFilePath != null -> loadGameFromPath(data.gameFilePath!!)
             data.gameFileBytes != null -> loadGameFromBytes(data.gameFileBytes!!)
@@ -557,8 +582,8 @@ class GLRetroView(
     private fun buildShader(config: ShaderConfig): GLRetroShader {
         return when (config) {
             is ShaderConfig.Default -> GLRetroShader(LibretroDroid.SHADER_DEFAULT)
-            is ShaderConfig.CRT -> GLRetroShader(LibretroDroid.SHADER_CRT)
-            is ShaderConfig.LCD -> GLRetroShader(LibretroDroid.SHADER_LCD)
+            is ShaderConfig.CRT -> GLRetroShader(LibretroDroid.SHADER_CRT, buildParams("CONSOLE_SIZES" to config.consoleSizes))
+            is ShaderConfig.LCD -> GLRetroShader(LibretroDroid.SHADER_LCD, buildParams("CONSOLE_SIZES" to config.consoleSizes))
             is ShaderConfig.Sharp -> GLRetroShader(LibretroDroid.SHADER_SHARP)
             is ShaderConfig.Scale2x -> GLRetroShader(LibretroDroid.SHADER_SCALE2X)
             is ShaderConfig.XBR -> GLRetroShader(LibretroDroid.SHADER_XBR)

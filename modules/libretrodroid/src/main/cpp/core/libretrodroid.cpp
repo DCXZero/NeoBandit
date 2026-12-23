@@ -69,7 +69,9 @@ void LibretroDroid::callback_hw_video_refresh(
 }
 
 void LibretroDroid::callback_audio_sample(int16_t left, int16_t right) {
-    LOGE("callback audio sample (left, right) has been called");
+    // NeoBandit: cores that send their sound one sample at a time were silent.
+    const int16_t frame[2] = { left, right };
+    LibretroDroid::getInstance().handleAudioCallback(frame, 1);
 }
 
 size_t LibretroDroid::callback_set_audio_sample_batch(const int16_t *data, size_t frames) {
@@ -77,7 +79,7 @@ size_t LibretroDroid::callback_set_audio_sample_batch(const int16_t *data, size_
 }
 
 void LibretroDroid::callback_retro_set_input_poll() {
-    // Do nothing in here...
+    LibretroDroid::getInstance().input.poll();
 }
 
 int16_t LibretroDroid::callback_set_input_state(
@@ -90,6 +92,7 @@ int16_t LibretroDroid::callback_set_input_state(
 }
 
 void LibretroDroid::updateAudioSampleRateMultiplier() {
+    std::lock_guard<std::mutex> guard(audioLock);
     if (audio) {
         audio->setPlaybackSpeed(frameSpeed);
         audio->setVolume(audioVolume);
@@ -98,11 +101,20 @@ void LibretroDroid::updateAudioSampleRateMultiplier() {
 
 // TODO... Do we really need this?
 void LibretroDroid::resetGlobalVariables() {
+    std::lock_guard<std::mutex> lock(coreLock);
     core = nullptr;
-    audio = nullptr;
+    gameLoaded = false;
+    {
+        std::lock_guard<std::mutex> guard(audioLock);
+        audio = nullptr;
+    }
     video = nullptr;
     fpsSync = nullptr;
-    input = nullptr;
+    input.clear();
+    {
+        std::lock_guard<std::mutex> guard(pictureLock);
+        picture = {};
+    }
     rumble = nullptr;
 }
 
@@ -149,7 +161,8 @@ std::vector<std::vector<struct Controller>> LibretroDroid::getControllers() {
 }
 
 void LibretroDroid::setControllerType(unsigned int port, unsigned int type) {
-    core->retro_set_controller_port_device(port, type);
+    std::lock_guard<std::mutex> lock(coreLock);
+    if (core) core->retro_set_controller_port_device(port, type);
 }
 
 bool LibretroDroid::unserializeState(int8_t *data, size_t size) {
@@ -229,12 +242,15 @@ std::pair<int8_t*, size_t> LibretroDroid::serializeSRAM() {
 
 void LibretroDroid::onSurfaceChanged(unsigned int width, unsigned int height) {
     LOGD("Performing libretrodroid onSurfaceChanged");
+    std::lock_guard<std::mutex> lock(coreLock);
     // NeoBandit: not after the core was unloaded (see step()).
     if (video) video->updateScreenSize(width, height);
 }
 
 void LibretroDroid::onSurfaceCreated() {
     LOGD("Performing libretrodroid onSurfaceCreated");
+    // Not while another thread unloads the core. The core's callbacks below take no lock.
+    std::lock_guard<std::mutex> lock(coreLock);
     // NeoBandit: not after the core was unloaded (see step()).
     if (!core) return;
 
@@ -266,6 +282,8 @@ void LibretroDroid::onSurfaceCreated() {
     );
 
     video = std::unique_ptr<Video>(newVideo);
+    // Also when the graphics context was lost during a game: nothing else sets the shape again.
+    video->updateAspectRatio(getAspectRatio());
 
     if (Environment::getInstance().getHwContextReset() != nullptr) {
         Environment::getInstance().getHwContextReset()();
@@ -279,24 +297,28 @@ void LibretroDroid::onMotionEvent(
     float yAxis
 ) {
     LOGD("Received motion event: %d %.2f, %.2f", source, xAxis, yAxis);
-    if (input) {
-        input->onMotionEvent(port, source, xAxis, yAxis);
-    }
+    input.onMotionEvent(port, source, xAxis, yAxis);
 }
 
 void LibretroDroid::onTouchEvent(float xAxis, float yAxis) {
     LOGD("Received touch event: %.2f, %.2f", xAxis, yAxis);
-    if (input && video) {
-        auto [x, y] = video->getLayout().getRelativePosition(xAxis, yAxis);
-        input->onMotionEvent(0, Input::MOTION_SOURCE_POINTER, x, y);
+    // On the UI thread: the video itself belongs to the GL thread, which may be replacing it.
+    VideoLayout::Bounds bounds;
+    {
+        std::lock_guard<std::mutex> guard(pictureLock);
+        bounds = picture;
     }
+    auto [x, y] = bounds.getRelativePosition(xAxis, yAxis);
+    input.onMotionEvent(0, Input::MOTION_SOURCE_POINTER, x, y);
+}
+
+void LibretroDroid::setTouchPad(uint32_t buttons, float leftX, float leftY, float rightX, float rightY) {
+    input.setTouchPad(buttons, leftX, leftY, rightX, rightY);
 }
 
 void LibretroDroid::onButton(unsigned int port, int retroId, bool pressed) {
     LOGD("Received button %d (pressed: %d)", retroId, pressed);
-    if (input) {
-        input->onButton(port, retroId, pressed);
-    }
+    input.onButton(port, retroId, pressed);
 }
 
 // Sends a key to the core's keyboard callback, if it registered one. Called on the emulation thread.
@@ -324,6 +346,7 @@ void LibretroDroid::create(
 ) {
     LOGD("Performing libretrodroid create");
 
+    auto loading = lockLoading();
     resetGlobalVariables();
 
     Environment::getInstance().initialize(systemDir, savesDir, &callback_get_current_framebuffer);
@@ -370,11 +393,13 @@ void LibretroDroid::create(
 
 void LibretroDroid::loadGameFromPath(const std::string& gamePath) {
     LOGD("Performing libretrodroid loadGameFromPath");
-    struct retro_system_info system_info {};
-    core->retro_get_system_info(&system_info);
+    auto loading = lockLoading();
+    struct retro_system_info system_info = getSystemInfo();
 
+    // NeoBandit: the path and the contents live as long as the core runs the game, then are freed.
+    gameFilePath = gamePath;
     struct retro_game_info game_info {};
-    game_info.path = Utils::cloneToCString(gamePath);
+    game_info.path = gameFilePath.c_str();
     game_info.meta = nullptr;
 
     if (system_info.need_fullpath) {
@@ -382,24 +407,18 @@ void LibretroDroid::loadGameFromPath(const std::string& gamePath) {
         game_info.size = 0;
     } else {
         struct Utils::ReadResult file = Utils::readFileAsBytes(gamePath);
+        gameContents.reset(file.data);
         game_info.data = file.data;
         game_info.size = file.size;
     }
 
-    bool result = core->retro_load_game(&game_info);
-    if (!result) {
-        LOGE("Cannot load game. Leaving.");
-        throw std::runtime_error("Cannot load game");
-    }
-
-    afterGameLoad();
+    loadGame(game_info);
 }
 
 void LibretroDroid::loadGameFromBytes(const int8_t *data, size_t size) {
     LOGD("Performing libretrodroid loadGameFromBytes");
-
-    struct retro_system_info system_info {};
-    core->retro_get_system_info(&system_info);
+    auto loading = lockLoading();
+    struct retro_system_info system_info = getSystemInfo();
 
     struct retro_game_info game_info {};
     game_info.path = nullptr;
@@ -413,22 +432,20 @@ void LibretroDroid::loadGameFromBytes(const int8_t *data, size_t size) {
         game_info.size = size;
     }
 
-    bool result = core->retro_load_game(&game_info);
-    if (!result) {
-        LOGE("Cannot load game. Leaving.");
-        throw std::runtime_error("Cannot load game");
-    }
-
-    afterGameLoad();
+    loadGame(game_info);
 }
 
 retro_system_info LibretroDroid::getSystemInfo() {
+    // The player may have left while the game was about to load.
+    if (!core) throw std::runtime_error("The core isn't loaded");
     struct retro_system_info system_info {};
     core->retro_get_system_info(&system_info);
     return system_info;
 }
 
 void LibretroDroid::loadGame(const retro_game_info& gameInfo) {
+    auto loading = lockLoading();
+    if (!core) throw std::runtime_error("The core isn't loaded");
     bool result = core->retro_load_game(&gameInfo);
     if (!result) {
         LOGE("Cannot load game. Leaving.");
@@ -439,25 +456,34 @@ void LibretroDroid::loadGame(const retro_game_info& gameInfo) {
 }
 
 void LibretroDroid::destroy() {
+    // NeoBandit: leaving while the game loads (on the GL thread) waits for the core to finish:
+    // unloading it in the middle crashed.
+    auto loading = lockLoading();
     std::lock_guard<std::mutex> lock(coreLock);
 
     LOGD("Performing libretrodroid destroy");
 
     // core is null when create failed or destroy already ran (also called after errors).
     if (core) {
-        if (Environment::getInstance().getHwContextDestroy() != nullptr) {
+        // Only what was set up is taken down: a core may crash otherwise (after a failed load).
+        if (video && Environment::getInstance().getHwContextDestroy() != nullptr) {
             Environment::getInstance().getHwContextDestroy()();
         }
-        core->retro_unload_game();
+        if (gameLoaded) core->retro_unload_game();
+        gameLoaded = false;
+        core->retro_deinit();
     }
     gameBytes = nullptr;
-    if (core) core->retro_deinit();
+    gameContents = nullptr;
 
     video = nullptr;
     core = nullptr;
     rumble = nullptr;
     fpsSync = nullptr;
-    audio = nullptr;
+    {
+        std::lock_guard<std::mutex> guard(audioLock);
+        audio = nullptr;
+    }
 
     Environment::getInstance().deinitialize();
 }
@@ -465,23 +491,26 @@ void LibretroDroid::destroy() {
 void LibretroDroid::resume() {
     LOGD("Performing libretrodroid resume");
 
-    // The same Input is kept for the whole session: replacing it here raced with the GL thread.
-    if (input) {
-        input->reset();
-    } else {
-        input = std::make_unique<Input>();
-    }
+    input.reset();
 
     if (fpsSync) fpsSync->reset();
-    if (audio) audio->start();
+    {
+        std::lock_guard<std::mutex> guard(audioLock);
+        audioRunning = true;
+        if (audio) audio->start();
+    }
     refreshAspectRatio();
 }
 
 void LibretroDroid::pause() {
     LOGD("Performing libretrodroid pause");
-    if (audio) audio->stop();
+    {
+        std::lock_guard<std::mutex> guard(audioLock);
+        audioRunning = false;
+        if (audio) audio->stop();
+    }
 
-    if (input) input->reset();
+    input.reset();
 }
 
 namespace {
@@ -606,20 +635,27 @@ void LibretroDroid::step() {
         frames = std::min(requestedFrames, halfFrameRate ? 3u : 2u);
     }
 
+    if (video) {
+        std::lock_guard<std::mutex> guard(pictureLock);
+        picture = video->getLayout().getBounds();
+    }
+
     // NeoBandit frameskip: when fast-forwarding, only the last frame of a step gets a new picture,
     // and only when about 1/30 of a second has passed since the last one, so the game is shown at
     // about 30 fps whatever the speed (x2 to x8) and with or without 30 fps mode. All other frames
     // run with video disabled, which saves GPU work and battery. On steps without a new picture the
     // screen simply shows the previous one again.
-    const bool fastForwarding = frameSpeed > 1;
+    // One value for the whole step: the UI thread changes it.
+    const unsigned speed = frameSpeed;
+    const bool fastForwarding = speed > 1;
     const auto stepStart = std::chrono::steady_clock::now();
-    size_t totalRuns = frames * frameSpeed;
+    size_t totalRuns = frames * speed;
     bool showNewPicture = true;
     if (fastForwarding) {
         // No catch-up frames: fast-forward already runs as fast as it can, and multiplying them by
         // the speed made steps long, with few pictures far apart, on devices that can't reach it.
         const unsigned framesPerStep = halfFrameRate ? 2u : 1u;
-        totalRuns = framesPerStep * frameSpeed;
+        totalRuns = framesPerStep * speed;
 
         // A step takes about one picture's time (1/30 s): a device that can't reach the speed runs
         // fewer frames per step but still shows about 30 pictures a second. Steps running late start
@@ -646,6 +682,7 @@ void LibretroDroid::step() {
             (fastForwarding && (!showNewPicture || i + 1 < totalRuns)) ||
             (!fastForwarding && halfFrameRate && i + 1 < totalRuns);
         Environment::getInstance().setVideoEnabled(!skipVideoForCurrentRun);
+        input.startRun();
         core->retro_run();
         emulatedFrames++;
     }
@@ -682,6 +719,10 @@ void LibretroDroid::step() {
         fpsSync->wait();
     }
 
+    // NeoBandit: the game switched its frame rate or sound rate (PAL/NTSC, for one).
+    retro_system_timing timing {};
+    if (Environment::getInstance().takeUpdatedTiming(&timing)) applyTiming(timing);
+
     if (rumble && rumbleEnabled) {
         rumble->fetchFromEnvironment();
     }
@@ -716,6 +757,8 @@ float LibretroDroid::getDisplayAspectRatio() {
 }
 
 void LibretroDroid::refreshAspectRatio() {
+    // From the UI thread too (resume), while the GL thread may be setting up the video.
+    std::lock_guard<std::mutex> lock(coreLock);
     if (video) video->updateAspectRatio(getAspectRatio());
 }
 
@@ -760,6 +803,7 @@ void LibretroDroid::getFrameCounters(uint32_t* emulated, uint32_t* pictures, dou
 
 void LibretroDroid::setAudioVolume(float volume) {
     audioVolume = volume;
+    std::lock_guard<std::mutex> guard(audioLock);
     if (audio) {
         audio->setVolume(volume);
     }
@@ -793,7 +837,10 @@ void LibretroDroid::handleVideoRefresh(
             video->onNewFrame(data, width, height, pitch);
         } else {
             // A copy, uploaded once after the step's runs (see step()).
-            const size_t size = pitch * height;
+            const size_t size = Renderer::frameSize(
+                width, height, pitch,
+                Environment::getInstance().getPixelFormat() == RETRO_PIXEL_FORMAT_XRGB8888 ? 4 : 2
+            );
             skippedFrame.resize(size);
             std::memcpy(skippedFrame.data(), data, size);
             skippedFrameWidth = width;
@@ -830,10 +877,7 @@ int16_t LibretroDroid::handleSetInputState(
     unsigned int index,
     unsigned int id
 ) {
-    if (input) {
-        return input->getInputState(port, device, index, id);
-    }
-    return 0;
+    return input.getInputState(port, device, index, id);
 }
 
 uintptr_t LibretroDroid::handleGetCurrentFrameBuffer() {
@@ -846,7 +890,7 @@ uintptr_t LibretroDroid::handleGetCurrentFrameBuffer() {
 void LibretroDroid::reset() {
     std::lock_guard<std::mutex> lock(coreLock);
 
-    core->retro_reset();
+    if (core) core->retro_reset();
 }
 
 std::pair<int8_t*, size_t> LibretroDroid::serializeState() {
@@ -869,6 +913,7 @@ std::pair<int8_t*, size_t> LibretroDroid::serializeState() {
 
 void LibretroDroid::resetCheat() {
     std::lock_guard<std::mutex> lock(coreLock);
+    if (!core) return;
 
     core->retro_cheat_reset();
     cheatCodes.clear();
@@ -876,6 +921,7 @@ void LibretroDroid::resetCheat() {
 
 void LibretroDroid::setCheat(unsigned index, bool enabled, const std::string& code) {
     std::lock_guard<std::mutex> lock(coreLock);
+    if (!core) return;
 
     auto& stored = cheatCodes[index];
     stored = code;
@@ -907,6 +953,11 @@ void LibretroDroid::clearRequiresVideoRefresh() {
 }
 
 void LibretroDroid::afterGameLoad() {
+    gameLoaded = true;
+    // Whatever the core said while loading is in the values it gives now.
+    retro_system_timing early {};
+    Environment::getInstance().takeUpdatedTiming(&early);
+
     struct retro_system_av_info system_av_info {};
     core->retro_get_system_av_info(&system_av_info);
 
@@ -915,17 +966,40 @@ void LibretroDroid::afterGameLoad() {
     targetFps = system_av_info.timing.fps;
     fpsSync = std::make_unique<FPSSync>(system_av_info.timing.fps, screenRefreshRate, halfFrameRate ? 2u : 1u);
 
-    double inputSampleRate = system_av_info.timing.sample_rate * fpsSync->getTimeStretchFactor();
-
-    audio = std::make_unique<Audio>(
-        (int32_t) std::lround(inputSampleRate),
-        system_av_info.timing.fps,
-        preferLowLatencyAudio
-    );
-
-    updateAudioSampleRateMultiplier();
+    openAudio(system_av_info.timing);
 
     defaultAspectRatio = findDefaultAspectRatio(system_av_info);
+}
+
+void LibretroDroid::openAudio(const retro_system_timing& timing) {
+    double inputSampleRate = timing.sample_rate * fpsSync->getTimeStretchFactor();
+    coreSampleRate = timing.sample_rate;
+    {
+        std::lock_guard<std::mutex> guard(audioLock);
+        // The old output closes before the new one opens: some devices only give one.
+        audio = nullptr;
+        audio = std::make_unique<Audio>(
+            (int32_t) std::lround(inputSampleRate),
+            timing.fps,
+            preferLowLatencyAudio
+        );
+    }
+    updateAudioSampleRateMultiplier();
+}
+
+void LibretroDroid::applyTiming(const retro_system_timing& timing) {
+    // Cores also send this when only the picture's size changed.
+    const bool valid = timing.fps >= 1.0 && timing.fps <= 1000.0 && timing.sample_rate >= 1000.0;
+    if (!valid || !fpsSync) return;
+    if (std::abs(timing.fps - targetFps.load()) < 0.01 && std::abs(timing.sample_rate - coreSampleRate) < 1.0) return;
+
+    LOGI("The game now runs at %f fps, sound at %f Hz", timing.fps, timing.sample_rate);
+    targetFps = timing.fps;
+    rebuildFpsSync();
+    openAudio(timing);
+
+    std::lock_guard<std::mutex> guard(audioLock);
+    if (audioRunning) audio->start();
 }
 
 float LibretroDroid::findDefaultAspectRatio(const retro_system_av_info& system_av_info) {

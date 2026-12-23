@@ -449,6 +449,7 @@
     <string name="storage_full_covers">Não foi possível transferir algumas capas: não há espaço livre suficiente. Liberte espaço e tente novamente.</string>
     <string name="storage_full_cheats">Não foi possível transferir os cheats: não há espaço livre suficiente. Liberte espaço e tente novamente.</string>
     <string name="touch_edit_size">Tamanho</string>
+    <string name="touch_edit_opacity">Opacidade</string>
     <string name="touch_edit_margin_x">Distância às laterais</string>
     <string name="touch_edit_margin_y">Distância à parte inferior</string>
     <string name="touch_edit_rotation">Rotação</string>

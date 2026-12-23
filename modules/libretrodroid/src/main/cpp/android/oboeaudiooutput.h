@@ -19,6 +19,7 @@
 #define LIBRETRODROID_OBOEAUDIOOUTPUT_H
 
 #include <memory>
+#include <mutex>
 #include <oboe/Oboe.h>
 
 #include "../core/audiooutput.h"
@@ -41,6 +42,9 @@ public:
 
 private:
     int32_t openStream();
+
+    // Guards [stream], which a device change (e.g. Bluetooth) replaces from Oboe's own thread.
+    std::mutex streamLock;
 
     AudioSource* source = nullptr;
     bool lowLatency = false;

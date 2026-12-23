@@ -31,13 +31,5 @@ dependencies {
     implementation(deps.libs.kotlin.serialization)
     implementation(deps.libs.kotlin.serializationJson)
 
-    api(deps.libs.padkit)
-    api(deps.libs.collectionsImmutable)
-
     implementation(kotlin(deps.libs.kotlin.stdlib))
-}
-
-// NeoBandit: padkit's layouts use Kotlin context receivers.
-tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
-    compilerOptions.freeCompilerArgs.add("-Xcontext-parameters")
 }

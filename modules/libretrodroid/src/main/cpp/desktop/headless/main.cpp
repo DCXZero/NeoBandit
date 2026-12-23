@@ -55,6 +55,8 @@ struct Press {
     unsigned duration = 1;
     unsigned port = 0;
     int button = 0;
+    /** A touch pressed and let go before the core sees the frame (--tap). */
+    bool tap = false;
 };
 
 struct Options {
@@ -72,7 +74,14 @@ struct Options {
     std::vector<std::string> cheats;
     std::optional<std::pair<unsigned, int>> expectSram;
     std::vector<std::pair<unsigned, int>> expectRam;
+    unsigned speed = 1;
+    std::optional<unsigned> newSurface;
+    std::vector<std::pair<unsigned, libretrodroid::ShaderManager::Type>> newShaders;
+    std::optional<std::string> refusedState;
+    std::optional<unsigned> expectFps;
+    std::optional<unsigned> expectDisks;
     std::optional<std::string> screenshot;
+    bool skipDuplicates = false;
     std::optional<std::string> sramIn;
     std::optional<std::string> sramOut;
     std::optional<std::string> stateOut;
@@ -91,15 +100,24 @@ struct Options {
         "  --frames N             frames to run (default 300)\n"
         "  --size WxH             screen size (default 640x480)\n"
         "  --gles 2|3             OpenGL ES version given to the engine (default 3)\n"
-"  --shader NAME          default crt lcd sharp cut cut2 cut3 scale2x xbr (default: default)\n"
+        "  --shader NAME          default crt lcd sharp cut cut2 cut3 scale2x xbr (default: default)\n"
+        "  --speed N              fast-forward speed (default 1)\n"
+        "  --new-surface F        before frame F, the screen is made again as after a lost graphics context\n"
+        "  --new-shader F:NAME    before frame F, the video filter changes, repeatable\n"
+        "  --refused-state FILE   fail unless this save state is refused, before the first frame\n"
+        "  --expect-fps N         fail unless the game ends at N frames per second (rounded)\n"
+        "  --expect-disks N       fail unless the core offers N disks\n"
         "  --system DIR           system (BIOS) folder (default .)\n"
         "  --saves DIR            saves folder (default .)\n"
         "  --option KEY=VALUE     core option, repeatable\n"
         "  --press F:BUTTON[:N[:PORT]]  hold BUTTON from frame F for N frames (default 1), repeatable;\n"
         "                         buttons: a b x y l r l2 r2 l3 r3 start select up down left right\n"
+        "  --tap F:BUTTON         taps the touch controls between frame F-1 and F, too short to be seen\n"
+        "                         held (the engine must still count it), repeatable\n"
         "  --cheat CODE           turns on a cheat (libretro format, lines joined with +), repeatable\n"
         "  --expect-sram OFFSET=BYTE  fail unless save memory holds BYTE (hex) at OFFSET after the run\n"
         "  --expect-ram OFFSET=BYTE   the same for system RAM, OFFSET in hex (repeatable)\n"
+        "  --skip-duplicates      a repeated picture isn't drawn again, as in the app\n"
         "  --screenshot FILE.ppm  saves the last picture\n"
         "  --sram-in FILE         loads save memory before the first frame\n"
         "  --sram-out FILE        writes save memory after the last frame\n"
@@ -185,6 +203,16 @@ Options parseOptions(int argc, char** argv) {
             options.glesVersion = parseUnsigned(value(), "--gles");
             if (options.glesVersion != 2 && options.glesVersion != 3) usage("--gles takes 2 or 3");
         }
+        else if (arg == "--speed") options.speed = std::max(1u, parseUnsigned(value(), "--speed"));
+        else if (arg == "--new-surface") options.newSurface = parseUnsigned(value(), "--new-surface");
+        else if (arg == "--new-shader") {
+            auto parts = split(value(), ':');
+            if (parts.size() != 2) usage("--new-shader takes FRAME:NAME");
+            options.newShaders.emplace_back(parseUnsigned(parts[0], "shader frame"), shaderType(parts[1]));
+        }
+        else if (arg == "--refused-state") options.refusedState = value();
+        else if (arg == "--expect-fps") options.expectFps = parseUnsigned(value(), "--expect-fps");
+        else if (arg == "--expect-disks") options.expectDisks = parseUnsigned(value(), "--expect-disks");
         else if (arg == "--shader") options.shader = shaderType(value());
         else if (arg == "--system") options.systemDir = value();
         else if (arg == "--saves") options.savesDir = value();
@@ -206,6 +234,16 @@ Options parseOptions(int argc, char** argv) {
             if (parts.size() > 2) press.duration = std::max(1u, parseUnsigned(parts[2], "press frames"));
             if (parts.size() > 3) press.port = parseUnsigned(parts[3], "press port");
             if (press.port > 3) usage("--press port is 0 to 3");
+            options.presses.push_back(press);
+        }
+        else if (arg == "--tap") {
+            auto parts = split(value(), ':');
+            if (parts.size() != 2) usage("--tap takes FRAME:BUTTON");
+            Press press;
+            press.frame = parseUnsigned(parts[0], "tap frame");
+            press.button = buttonId(parts[1]);
+            press.duration = 2;
+            press.tap = true;
             options.presses.push_back(press);
         }
         else if (arg == "--cheat") options.cheats.push_back(value());
@@ -231,6 +269,7 @@ Options parseOptions(int argc, char** argv) {
         else if (arg == "--sram-in") options.sramIn = value();
         else if (arg == "--sram-out") options.sramOut = value();
         else if (arg == "--state-out") options.stateOut = value();
+        else if (arg == "--skip-duplicates") options.skipDuplicates = true;
         else if (arg == "--expect-picture") options.expectPicture = true;
         else if (arg == "--expect-audio") options.expectAudio = true;
         else if (arg == "--expect-input") options.expectInput = true;
@@ -403,7 +442,7 @@ public:
         engine.create(
             options.glesVersion, options.core, options.systemDir, options.savesDir, options.variables,
             libretrodroid::ShaderManager::Config { options.shader, {} },
-            60.0f, false, false, false, false, std::nullopt, "en"
+            60.0f, false, false, false, options.skipDuplicates, std::nullopt, "en"
         );
         destroyAtExit = true;
 
@@ -428,11 +467,18 @@ public:
         engine.onSurfaceCreated();
         engine.onSurfaceChanged(options.width, options.height);
         engine.resume();
+        engine.setFrameSpeed(options.speed);
 
         if (options.sramIn) {
             auto bytes = readFile(*options.sramIn);
             if (!bytes) return fail("cannot read " + *options.sramIn);
             if (!engine.unserializeSRAM(bytes->data(), bytes->size())) return fail("the core refused the save memory");
+        }
+
+        if (options.refusedState) {
+            auto bytes = readFile(*options.refusedState);
+            if (!bytes) return fail("cannot read " + *options.refusedState);
+            if (engine.unserializeState(bytes->data(), bytes->size())) return fail("the save state wasn't refused");
         }
 
         if (!options.cheats.empty()) engine.setCheats(options.cheats);
@@ -447,7 +493,22 @@ public:
             if (options.checkState && frame == stateFrame) {
                 state = takeBytes(engine.serializeState());
             }
+            if (options.newSurface == frame) {
+                // A really new context: everything made in the old one is gone.
+                context.emplace(options.width, options.height, options.glesVersion);
+                engine.onSurfaceCreated();
+                engine.onSurfaceChanged(options.width, options.height);
+            }
+            for (const auto& [changeFrame, shader] : options.newShaders) {
+                if (changeFrame == frame) engine.setShaderConfig({ shader, {} });
+            }
             last = runFrame(frame);
+            // The game's picture must be there at once: a filter change shows no black frame.
+            for (const auto& [changeFrame, shader] : options.newShaders) {
+                if (options.expectPicture && changeFrame == frame && last.colours() < 2) {
+                    return fail("no picture after the filter change at frame " + std::to_string(frame));
+                }
+            }
             if (options.checkState && !state.empty() && frame >= stateFrame && frame < stateFrame + replayFrames) {
                 recorded.push_back(last.hash());
             }
@@ -478,6 +539,17 @@ public:
                         pressesChangingPicture > 0 ? "ok" : "FAILED", pressesChangingPicture,
                         unsigned(options.presses.size()));
             passed &= pressesChangingPicture > 0;
+        }
+        if (options.expectFps) {
+            bool ok = std::lround(fps) == long(*options.expectFps);
+            std::printf("check frame rate: %s (%.2f)\n", ok ? "ok" : "FAILED", fps);
+            passed &= ok;
+        }
+        if (options.expectDisks) {
+            int disks = engine.availableDisks();
+            bool ok = disks == int(*options.expectDisks);
+            std::printf("check disks: %s (%d)\n", ok ? "ok" : "FAILED", disks);
+            passed &= ok;
         }
         if (options.checkState) passed &= checkState(state, recorded, stateFrame);
         if (options.checkSram) passed &= checkSram();
@@ -572,6 +644,12 @@ private:
     void applyInput(unsigned frame) {
         auto& engine = LibretroDroid::getInstance();
         for (const Press& press : options.presses) {
+            if (press.tap) {
+                if (frame != press.frame) continue;
+                engine.setTouchPad(1u << press.button, 0, 0, 0, 0);
+                engine.setTouchPad(0, 0, 0, 0, 0);
+                continue;
+            }
             if (frame == press.frame) engine.onButton(press.port, press.button, true);
             if (frame == press.frame + press.duration) engine.onButton(press.port, press.button, false);
         }
@@ -591,7 +669,7 @@ private:
         // Input is released, then replayed from the state's frame exactly as in the first run.
         for (const Press& press : options.presses) engine.onButton(press.port, press.button, false);
         for (const Press& press : options.presses) {
-            if (press.frame < stateFrame && stateFrame < press.frame + press.duration) {
+            if (!press.tap && press.frame < stateFrame && stateFrame < press.frame + press.duration) {
                 engine.onButton(press.port, press.button, true);
             }
         }

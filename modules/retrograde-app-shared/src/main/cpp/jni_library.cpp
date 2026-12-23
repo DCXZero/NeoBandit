@@ -47,6 +47,7 @@ std::optional<metadata::Rom> romFromJava(JNIEnv* env, jobjectArray row) {
 jobjectArray strings(JNIEnv* env, const std::vector<std::optional<std::string>>& values) {
     jclass stringClass = env->FindClass("java/lang/String");
     jobjectArray result = env->NewObjectArray(static_cast<jsize>(values.size()), stringClass, nullptr);
+    if (result == nullptr) return nullptr; // OutOfMemoryError pending
     for (size_t i = 0; i < values.size(); i++) {
         if (!values[i]) continue;
         jstring text = jni::toJava(env, *values[i]);
@@ -138,6 +139,7 @@ JNIEXPORT jintArray JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeLibr
             for (size_t index : group.data) encoded.push_back(static_cast<jint>(index));
         }
         jintArray result = env->NewIntArray(static_cast<jsize>(encoded.size()));
+        if (result == nullptr) return nullptr; // OutOfMemoryError pending
         env->SetIntArrayRegion(result, 0, static_cast<jsize>(encoded.size()), encoded.data());
         return result;
     });

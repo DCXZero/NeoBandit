@@ -15,6 +15,7 @@
 #include <zlib.h>
 
 #include <algorithm>
+#include <cerrno>
 #include <cstdint>
 #include <cstring>
 #include <functional>
@@ -48,6 +49,7 @@ bool readAt(int fd, void* buffer, size_t size, uint64_t offset) {
     size_t done = 0;
     while (done < size) {
         ssize_t count = pread(fd, static_cast<uint8_t*>(buffer) + done, size - done, static_cast<off_t>(offset + done));
+        if (count < 0 && errno == EINTR) continue;
         if (count <= 0) return false;
         done += static_cast<size_t>(count);
     }
@@ -84,6 +86,7 @@ Entry findEntry(int fd, const std::string& name) {
     if (directoryOffset == 0xFFFFFFFF || directorySize == 0xFFFFFFFF) {
         throw std::runtime_error("Zip64 archives aren't supported");
     }
+    if (static_cast<uint64_t>(directoryOffset) + directorySize > fileSize) throw std::runtime_error("Broken zip file");
 
     std::vector<uint8_t> directory(directorySize);
     if (!readAt(fd, directory.data(), directorySize, directoryOffset)) {
@@ -223,6 +226,7 @@ bool ZipReader::extractEntryToDescriptor(int fd, const std::string& entryName, i
         size_t done = 0;
         while (done < count) {
             ssize_t w = write(outputFd, data + done, count - done);
+            if (w < 0 && errno == EINTR) continue;
             if (w <= 0) return false;
             done += static_cast<size_t>(w);
         }
@@ -241,7 +245,11 @@ bool ZipReader::extractEntry(int fd, const std::string& entryName, const std::st
         unlink(path.c_str());
         throw;
     }
-    close(output);
+    // A full disk may only show when closing.
+    if (close(output) != 0) {
+        unlink(path.c_str());
+        return false;
+    }
     return true;
 }
 

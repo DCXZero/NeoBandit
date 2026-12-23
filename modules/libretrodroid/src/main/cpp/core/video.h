@@ -52,6 +52,7 @@ public:
         GLint gPreviousPassTextureHandle = 0;
         GLint gScreenDensityHandle = 0;
         GLint gTextureSizeHandle = 0;
+        GLint gConsoleSizeHandle = 0;
     };
 
     Video(
@@ -94,6 +95,9 @@ private:
     float getScreenDensity();
     float getTextureWidth();
     float getTextureHeight();
+    /** How many times bigger than the console's own the core's picture is, for the scanlines and the
+     *  LCD grid: high internal resolutions don't make them too thin to see. */
+    float getConsoleScale();
 
     void initializeRenderer(RenderingOptions renderingOptions);
 
@@ -101,6 +105,8 @@ private:
     ShaderManager::Config requestedShaderConfig = ShaderManager::Config {
         ShaderManager::Type::SHADER_DEFAULT
     };
+    /** The filter's parameter "CONSOLE_SIZES": the picture's sizes on the console ("256x384,512x192"). */
+    std::vector<std::pair<float, float>> consoleSizes;
     std::optional<ShaderManager::Config> loadedShaderType = std::nullopt;
 
     bool isDirty = false;

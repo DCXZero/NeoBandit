@@ -450,6 +450,7 @@ $SYSTEMS.
     <string name="storage_full_covers">Bazı kapaklar indirilemedi: yeterli boş alan yok. Biraz yer açıp tekrar deneyin.</string>
     <string name="storage_full_cheats">Hileler indirilemedi: yeterli boş alan yok. Biraz yer açıp tekrar deneyin.</string>
     <string name="touch_edit_size">Boyut</string>
+    <string name="touch_edit_opacity">Opaklık</string>
     <string name="touch_edit_margin_x">Kenarlara uzaklık</string>
     <string name="touch_edit_margin_y">Alta uzaklık</string>
     <string name="touch_edit_rotation">Döndürme</string>

@@ -60,6 +60,7 @@ private:
     std::unique_ptr<ES3Utils::Framebuffers> framebuffers = std::make_unique<ES3Utils::Framebuffers>();
 
     void initializeBuffers();
+    void buildPasses();
 };
 
 }

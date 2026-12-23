@@ -24,6 +24,17 @@ add_executable(lemuroid-headless
 )
 target_include_directories(lemuroid-headless PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_options(lemuroid-headless PRIVATE -Wall -Wextra)
+# A core that does unusual things, for the runner (see run-tests.sh).
+add_library(lemuroid-test-core MODULE headless/testcore.cpp)
+target_include_directories(lemuroid-test-core PRIVATE ../libretro/libretro-common/include)
+target_compile_options(lemuroid-test-core PRIVATE -Wall -Wextra)
+set_target_properties(lemuroid-test-core PROPERTIES PREFIX "")
+
+# The input logic alone, without a core.
+add_executable(input-test headless/inputtest.cpp)
+target_compile_options(input-test PRIVATE -Wall -Wextra)
+target_link_libraries(input-test libretrodroid_core ${GLES_LIBRARY} ${CMAKE_DL_LIBS} pthread)
+
 target_link_libraries(lemuroid-headless
         libretrodroid_core
         ${EGL_LIBRARY}

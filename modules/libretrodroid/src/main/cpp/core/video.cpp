@@ -22,6 +22,8 @@
 #include <cmath>
 #include <utility>
 #include <sstream>
+#include <stdexcept>
+#include <vector>
 
 #include "log.h"
 
@@ -39,42 +41,27 @@ static void printGLString(const char *name, GLenum s) {
 
 GLuint loadShader(GLenum shaderType, const char* pSource) {
     GLuint shader = glCreateShader(shaderType);
-    if (shader) {
-        glShaderSource(shader, 1, &pSource, nullptr);
-        glCompileShader(shader);
-        GLint compiled = 0;
-        glGetShaderiv(shader, GL_COMPILE_STATUS, &compiled);
-        if (!compiled) {
-            GLint infoLen = 0;
-            glGetShaderiv(shader, GL_INFO_LOG_LENGTH, &infoLen);
-            if (infoLen) {
-                char* buf = (char*) malloc(infoLen);
-                if (buf) {
-                    glGetShaderInfoLog(shader, infoLen, nullptr, buf);
-                    LOGE("Could not compile shader %d:\n%s\n",
-                         shaderType, buf);
-                    free(buf);
-                }
-                glDeleteShader(shader);
-                shader = 0;
-            }
-        }
-    }
-    return shader;
+    if (!shader) return 0;
+
+    glShaderSource(shader, 1, &pSource, nullptr);
+    glCompileShader(shader);
+    GLint compiled = 0;
+    glGetShaderiv(shader, GL_COMPILE_STATUS, &compiled);
+    if (compiled) return shader;
+
+    GLint infoLen = 0;
+    glGetShaderiv(shader, GL_INFO_LOG_LENGTH, &infoLen);
+    std::vector<char> info(std::max(infoLen, 0) + 1, 0);
+    glGetShaderInfoLog(shader, static_cast<GLsizei>(info.size()), nullptr, info.data());
+    LOGE("Could not compile shader %d:\n%s\n", shaderType, info.data());
+    glDeleteShader(shader);
+    return 0;
 }
 
 GLuint createProgram(const char* pVertexSource, const char* pFragmentSource) {
     GLuint vertexShader = loadShader(GL_VERTEX_SHADER, pVertexSource);
-    if (!vertexShader) {
-        return 0;
-    }
-
-    GLuint pixelShader = loadShader(GL_FRAGMENT_SHADER, pFragmentSource);
-    if (!pixelShader) {
-        return 0;
-    }
-
-    GLuint program = glCreateProgram();
+    GLuint pixelShader = vertexShader ? loadShader(GL_FRAGMENT_SHADER, pFragmentSource) : 0;
+    GLuint program = pixelShader ? glCreateProgram() : 0;
     if (program) {
         glAttachShader(program, vertexShader);
         glAttachShader(program, pixelShader);
@@ -82,21 +69,48 @@ GLuint createProgram(const char* pVertexSource, const char* pFragmentSource) {
         GLint linkStatus = GL_FALSE;
         glGetProgramiv(program, GL_LINK_STATUS, &linkStatus);
         if (linkStatus != GL_TRUE) {
-            GLint bufLength = 0;
-            glGetProgramiv(program, GL_INFO_LOG_LENGTH, &bufLength);
-            if (bufLength) {
-                char* buf = (char*) malloc(bufLength);
-                if (buf) {
-                    glGetProgramInfoLog(program, bufLength, nullptr, buf);
-                    LOGE("Could not link program:\n%s\n", buf);
-                    free(buf);
-                }
-            }
+            GLint infoLen = 0;
+            glGetProgramiv(program, GL_INFO_LOG_LENGTH, &infoLen);
+            std::vector<char> info(std::max(infoLen, 0) + 1, 0);
+            glGetProgramInfoLog(program, static_cast<GLsizei>(info.size()), nullptr, info.data());
+            LOGE("Could not link program:\n%s\n", info.data());
             glDeleteProgram(program);
             program = 0;
         }
     }
+    // The program keeps what it needs: the shaders go with it (0 is ignored).
+    glDeleteShader(vertexShader);
+    glDeleteShader(pixelShader);
     return program;
+}
+
+static void deletePrograms(const std::vector<Video::ShaderChainEntry>& chain) {
+    for (const auto& entry : chain) {
+        if (entry.gProgram) glDeleteProgram(entry.gProgram);
+    }
+}
+
+/** The programs of a filter, one per pass; empty when the device can't build one of them. */
+static std::vector<Video::ShaderChainEntry> buildPrograms(const ShaderManager::Chain& shaders) {
+    std::vector<Video::ShaderChainEntry> result;
+    for (const auto& item : shaders.passes) {
+        Video::ShaderChainEntry shader { };
+        shader.gProgram = createProgram(item.vertex.data(), item.fragment.data());
+        if (!shader.gProgram) {
+            deletePrograms(result);
+            return {};
+        }
+
+        shader.gvPositionHandle = glGetAttribLocation(shader.gProgram, "vPosition");
+        shader.gvCoordinateHandle = glGetAttribLocation(shader.gProgram, "vCoordinate");
+        shader.gTextureHandle = glGetUniformLocation(shader.gProgram, "texture");
+        shader.gPreviousPassTextureHandle = glGetUniformLocation(shader.gProgram, "previousPass");
+        shader.gTextureSizeHandle = glGetUniformLocation(shader.gProgram, "textureSize");
+        shader.gConsoleSizeHandle = glGetUniformLocation(shader.gProgram, "consoleSize");
+        shader.gScreenDensityHandle = glGetUniformLocation(shader.gProgram, "screenDensity");
+        result.push_back(shader);
+    }
+    return result;
 }
 
 void Video::updateProgram() {
@@ -104,39 +118,30 @@ void Video::updateProgram() {
         return;
     }
 
-    loadedShaderType = requestedShaderConfig;
-
     auto shaders = ShaderManager::getShader(requestedShaderConfig);
+    auto programs = buildPrograms(shaders);
+    if (programs.empty()) {
+        // NeoBandit: a filter this device's driver refuses shows the plain picture, not an error.
+        LOGE("Could not build the video filter, using the default one.");
+        shaders = ShaderManager::getShader(ShaderManager::Config { ShaderManager::Type::SHADER_DEFAULT, { } });
+        programs = buildPrograms(shaders);
+        if (programs.empty()) throw std::runtime_error("Cannot create gl program");
+    }
 
     // The old programs aren't used any more: free them instead of leaking one set per filter change.
-    for (const auto& entry : shadersChain) {
-        if (entry.gProgram) glDeleteProgram(entry.gProgram);
-    }
-    shadersChain = {};
-
-    std::for_each(shaders.passes.begin(), shaders.passes.end(), [&](const auto& item){
-        auto shader = ShaderChainEntry { };
-
-        shader.gProgram = createProgram(item.vertex.data(), item.fragment.data());
-        if (!shader.gProgram) {
-            LOGE("Could not create gl program.");
-            throw std::runtime_error("Cannot create gl program");
+    deletePrograms(shadersChain);
+    shadersChain = std::move(programs);
+    loadedShaderType = requestedShaderConfig;
+    consoleSizes.clear();
+    if (const auto sizes = requestedShaderConfig.params.find("CONSOLE_SIZES"); sizes != requestedShaderConfig.params.end()) {
+        std::istringstream text(sizes->second);
+        float width, height;
+        char separator;
+        while (text >> width >> separator >> height) {
+            if (width > 0 && height > 0) consoleSizes.emplace_back(width, height);
+            text >> separator;
         }
-
-        shader.gvPositionHandle = glGetAttribLocation(shader.gProgram, "vPosition");
-
-        shader.gvCoordinateHandle = glGetAttribLocation(shader.gProgram, "vCoordinate");
-
-        shader.gTextureHandle = glGetUniformLocation(shader.gProgram, "texture");
-
-        shader.gPreviousPassTextureHandle = glGetUniformLocation(shader.gProgram, "previousPass");
-
-        shader.gTextureSizeHandle = glGetUniformLocation(shader.gProgram, "textureSize");
-
-        shader.gScreenDensityHandle = glGetUniformLocation(shader.gProgram, "screenDensity");
-
-        shadersChain.push_back(shader);
-    });
+    }
 
     renderer->setShaders(shaders);
 }
@@ -181,12 +186,11 @@ void Video::renderFrame(bool force) {
 
         glUseProgram(shader.gProgram);
 
-        auto vertices = isLastPass ? videoLayout.getForegroundVertices() : videoLayout.getFramebufferVertices();
+        const auto& vertices = isLastPass ? videoLayout.getForegroundVertices() : videoLayout.getFramebufferVertices();
+        const auto& coordinates = videoLayout.getTextureCoordinates();
         glVertexAttribPointer(shader.gvPositionHandle, 2, GL_FLOAT, GL_FALSE, 0, vertices.data());
-        glEnableVertexAttribArray(shader.gvPositionHandle);
-
-        auto coordinates = videoLayout.getTextureCoordinates();
         glVertexAttribPointer(shader.gvCoordinateHandle, 2, GL_FLOAT, GL_FALSE, 0, coordinates.data());
+        glEnableVertexAttribArray(shader.gvPositionHandle);
         glEnableVertexAttribArray(shader.gvCoordinateHandle);
 
         glActiveTexture(GL_TEXTURE0);
@@ -200,6 +204,9 @@ void Video::renderFrame(bool force) {
         }
 
         glUniform2f(shader.gTextureSizeHandle, getTextureWidth(), getTextureHeight());
+
+        const float consoleScale = getConsoleScale();
+        glUniform2f(shader.gConsoleSizeHandle, getTextureWidth() / consoleScale, getTextureHeight() / consoleScale);
 
         glUniform1f(shader.gScreenDensityHandle, getScreenDensity());
 
@@ -221,6 +228,19 @@ void Video::renderFrame(bool force) {
 
 float Video::getScreenDensity() {
     return std::min(videoLayout.getScreenWidth() / getTextureWidth(), videoLayout.getScreenHeight() / getTextureHeight());
+}
+
+float Video::getConsoleScale() {
+    const float width = getTextureWidth(), height = getTextureHeight();
+    if (consoleSizes.empty() || width <= 0 || height <= 0) return 1;
+    // Consoles with two screens have several layouts: the one with this picture's shape.
+    auto difference = [&](const std::pair<float, float>& size) {
+        return std::abs(std::log((width / height) / (size.first / size.second)));
+    };
+    const auto closest = std::min_element(consoleSizes.begin(), consoleSizes.end(), [&](const auto& a, const auto& b) {
+        return difference(a) < difference(b);
+    });
+    return std::max(1.0F, std::round(height / closest->second));
 }
 
 float Video::getTextureWidth() {

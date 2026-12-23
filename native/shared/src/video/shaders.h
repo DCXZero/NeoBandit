@@ -24,6 +24,12 @@ struct ShaderChoice {
 Shader autoFilter(const std::string& systemId);
 
 /**
+ * For consoles whose cores can draw bigger pictures than the console's: the sizes it has there
+ * ("256x384,512x192"), so scanlines and LCD grids follow the console's pixels. Empty for the others.
+ */
+std::string consoleSizes(const std::string& systemId);
+
+/**
  * The shader for a game. [screenFilter] is the setting's value ("auto", "crt", "lcd", "smooth",
  * "sharp", "scale2x"); [hdMode] overrides it. Without GLSL ES 3 ([glsl3] false) HD mode is always
  * low quality.

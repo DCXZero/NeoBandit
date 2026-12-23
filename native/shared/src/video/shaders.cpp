@@ -101,6 +101,23 @@ ShaderChoice hdShader(Kind kind, HdQuality quality) {
 
 } // namespace
 
+std::string consoleSizes(const std::string& systemId) {
+    // Televisions showed 240 lines (twice as many in Dreamcast and some PlayStation menus, but no
+    // scanlines are visible then: 240 looks right for them too).
+    static const std::map<std::string, std::string> sizes = {
+        {"PSX", "320x240"},
+        {"N64", "320x240"},
+        {"DREAMCAST", "320x240"},
+        {"DOS", "320x200"},
+        {"PSP", "480x272"},
+        // One screen over the other, side by side, only one.
+        {"NDS", "256x384,512x192,256x192"},
+        {"NINTENDO_3DS", "400x480,720x240,400x240"},
+    };
+    const auto found = sizes.find(systemId);
+    return found == sizes.end() ? "" : found->second;
+}
+
 Shader autoFilter(const std::string& systemId) {
     auto found = systems().find(systemId);
     return found != systems().end() ? found->second.autoFilter : Shader::Default;

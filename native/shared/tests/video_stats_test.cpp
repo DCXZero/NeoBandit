@@ -23,6 +23,9 @@ TEST_CASE("Shader choice") {
     CHECK(video::chooseShader("NES", false, HdQuality::High, "scale2x", true).shader == Shader::Scale2x);
     CHECK(video::chooseShader("NES", false, HdQuality::High, "auto", true).shader == Shader::CRT);
 
+    CHECK(video::consoleSizes("PSX") == "320x240");
+    CHECK(video::consoleSizes("SNES").empty());
+
     auto low = video::chooseShader("GBA", true, HdQuality::Low, "crt", true);
     CHECK(low.shader == Shader::CUT);
     CHECK(low.blendMinContrastEdge == 0.10f);

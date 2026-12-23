@@ -513,6 +513,7 @@
     <string name="storage_full_covers">Some covers couldn\'t be downloaded: there isn\'t enough free storage. Free up some space and try again.</string>
     <string name="storage_full_cheats">Couldn\'t download the cheats: there isn\'t enough free storage. Free up some space and try again.</string>
     <string name="touch_edit_size">Size</string>
+    <string name="touch_edit_opacity">Opacity</string>
     <string name="touch_edit_margin_x">Distance from the sides</string>
     <string name="touch_edit_margin_y">Distance from the bottom</string>
     <string name="touch_edit_rotation">Rotation</string>
