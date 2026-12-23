@@ -66,9 +66,10 @@ head -c 4096 /dev/zero > games/empty.vec
 "$PYTHON" -c 'import zipfile; z = zipfile.ZipFile("games/Pokémon (test).zip", "w", zipfile.ZIP_DEFLATED); z.write("games/test.nes", "folder/tést?.nes")'
 
 for game in test.nes test.gb test.ws empty.vec "Pokémon (test).zip"; do
-    for try in 1 2; do
+    for try in 1 2 restart; do
+        restart=$([[ $try == restart ]] && echo --restart || true)
         rm -f picture.bmp
-        timeout 100 "$EXE" --data dáta --cores "$APP/cores" --frames 400 --screenshot picture.bmp "games/$game" > /dev/null 2>&1
+        timeout 100 "$EXE" --data dáta --cores "$APP/cores" --frames 400 $restart --screenshot picture.bmp "games/$game" > /dev/null 2>&1
         status=$?
         cp dáta/log.txt "$game-$try.log"
         [[ -f picture.bmp ]] && cp picture.bmp "$game-$try.bmp"
@@ -77,6 +78,8 @@ for game in test.nes test.gb test.ws empty.vec "Pokémon (test).zip"; do
         elif [[ $count -lt 2 ]]; then fail "$game, run $try: no picture"
         elif ! grep -q "Autosave written" dáta/log.txt; then fail "$game, run $try: no autosave"
         elif [[ $try == 2 ]] && ! grep -q "Autosave loaded" dáta/log.txt; then fail "$game: autosave not loaded"
+        elif [[ $try == restart ]] && grep -q "Autosave loaded" dáta/log.txt; then fail "$game: the restart loaded the autosave"
+        elif [[ $try == restart && -z "$(find dáta/states -name "$(basename "$game" ".${game##*.}").state.auto.bak1")" ]]; then fail "$game: the restart kept no copy of the autosave"
         else echo "ok    $game, run $try ($count colours)"; fi
     done
 done

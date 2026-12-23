@@ -108,9 +108,9 @@ std::set<std::string> namesIn(const std::string& folder) {
 Session::Session(GameFile game, const DataFolder& data, const std::string& coresFolder,
                  const std::vector<lemuroid::coreoptions::StoredValue>& choices,
                  const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const VideoFilter& filter,
-                 const AutoSave& autoSave, float refreshRate, int width, int height, const PrepareGraphics& prepareGraphics)
+                 const AutoSave& autoSave, bool fromStart, float refreshRate, int width, int height, const PrepareGraphics& prepareGraphics)
         : file(std::move(game)), data(data), savesFolder(data.saves(file.system->folder)),
-          statesFolder(data.states(file.system->folder)), autoSave(autoSave) {
+          statesFolder(data.states(file.system->folder)), autoSave(autoSave), fromStart(fromStart) {
     const auto missing = lemuroid::bios::missingBiosFiles(*file.config, file.title(), data.bios());
     if (!missing.empty()) {
         std::string list;
@@ -306,7 +306,9 @@ bool Session::saveState(int slot) {
 bool Session::loadState(int slot) {
     finishWriting();
     int disk = 0;
-    auto state = readState(slot == AUTOSAVE ? saves::autoSaveName(file.fileName) : saves::slotName(file.fileName, slot), disk);
+    auto name = slot < 0 ? saves::autoSaveName(file.fileName) : saves::slotName(file.fileName, slot);
+    if (const int before = sessionsBefore(slot)) name = saves::backupName(name, before);
+    auto state = readState(name, disk);
     if (!state || !restore(*state, disk)) return false;
     // The autosave no longer matters: the user chose another point.
     pendingState.clear();
@@ -318,7 +320,7 @@ bool Session::loadState(int slot) {
 void Session::prepareAutoSave() {
     if (!file.config->statesSupported) return;
     const auto name = saves::autoSaveName(file.fileName);
-    if (!autoSave.onExit) {
+    if (!autoSave.onExit || fromStart) {
         // The game starts from the beginning: one written while playing doesn't take its place without a copy.
         autoSaveUnused = true;
         return;
@@ -374,7 +376,9 @@ void Session::keepAutoSave(bool whateverItsSize) {
     const auto current = readFile(files::join(statesFolder, name));
     if (!current || !lemuroid::statefiles::isSoundState(current->data(), current->size())) return;
     const int keep = std::max(saves::backupsToKeep(int64_t(current->size())), whateverItsSize ? 1 : 0);
-    if (keep > 0) run(statesFolder, saves::stateBackupPlan(name, keep, namesIn(statesFolder)));
+    if (keep == 0) return;
+    run(statesFolder, saves::stateBackupPlan(name, keep, namesIn(statesFolder)));
+    if (autoSaveKept) autoSaveKept(keep);
 }
 
 void Session::finishWriting() {
@@ -388,8 +392,8 @@ void Session::writeAutoSave(bool wait) {
     auto write = takeState(saves::autoSaveName(file.fileName));
     if (!write) return logLine("The autosave couldn't be written");
     // Later ones of the same session replace this one's.
-    if (!autoSaveKept) keepAutoSave(autoSaveUnused);
-    autoSaveKept = true;
+    if (!hasKeptAutoSave) keepAutoSave(autoSaveUnused);
+    hasKeptAutoSave = true;
     writing = std::async(std::launch::async, std::move(write));
     if (autoSaved) autoSaved();
     if (wait) finishWriting();

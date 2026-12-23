@@ -894,6 +894,8 @@ void MainWindow::showContextMenu(const QPoint& place) {
     const auto game = model->game(filter->mapToSource(index).row());
     QMenu menu;
     menu.setDefaultAction(menu.addAction("Play", this, [this, game] { openGame(game.path, game.system); }));
+    menu.addAction("Restart from the beginning", this, [this, game] { openGame(game.path, game.system, true); });
+    menu.addSeparator();
     menu.addAction(game.favorite ? "Remove from favorites" : "Add to favorites", this, [this, game] { library.setFavorite(game.path, !game.favorite); });
     menu.addSeparator();
     menu.addAction("Show in its folder", this, [game] { QDesktopServices::openUrl(QUrl::fromLocalFile(QFileInfo(game.path).absolutePath())); });
@@ -945,12 +947,13 @@ void MainWindow::updateDetails() {
 
 // Games
 
-void MainWindow::openGame(const QString& path, const catalog::GameSystem* system) {
+void MainWindow::openGame(const QString& path, const catalog::GameSystem* system, bool fromStart) {
     // One is on its way: a second double-click.
     if (launches > 0 && !playing) return;
     Launch launch;
     launch.path = QDir::fromNativeSeparators(path).toStdString();
     launch.system = system;
+    launch.fromStart = fromStart;
     launch.turbo = settings.turbo(QFileInfo(path).fileName()).toStdString();
     launch.choices = settings.coreChoices();
     launch.extraOptions = options.coreOptions;
@@ -1202,15 +1205,21 @@ std::vector<StateSlot> MainWindow::stateSlots(bool toLoad) const {
     const auto file = playingFile.toStdString();
     const auto states = QString::fromStdString(data.states(playingSystem->folder)) + '/';
     const auto* core = catalog::findCore(playingSystem->cores.front().coreId);
-    const auto pictures = QString::fromStdString(data.previews(core->coreName) + '/' + file) + ".slot%1.jpg";
+    const auto pictures = QString::fromStdString(data.previews(core->coreName) + '/' + file);
     const auto place = [&](int number, const QString& name, const std::string& stateName) {
         const QFileInfo state(states + QString::fromStdString(stateName));
         const bool used = state.exists();
         return StateSlot {number, name, used ? QLocale().toString(state.lastModified(), QLocale::ShortFormat) : QString("Empty"),
-                          used ? QPixmap(pictures.arg(number + 1)) : QPixmap(), used};
+                          used ? QPixmap(previewFile(pictures, number)) : QPixmap(), used};
     };
     std::vector<StateSlot> all;
-    if (toLoad) all.push_back(place(Session::AUTOSAVE, "Autosave", lemuroid::saves::autoSaveName(file)));
+    if (toLoad) {
+        const auto name = lemuroid::saves::autoSaveName(file);
+        all.push_back(place(Session::AUTOSAVE, "Autosave", name));
+        for (int i = 1; i <= lemuroid::saves::MAX_AUTOSAVE_BACKUPS; i++) {
+            if (const auto earlier = place(Session::earlierAutoSave(i), QString("Earlier autosave %1").arg(i), lemuroid::saves::backupName(name, i)); earlier.used) all.push_back(earlier);
+        }
+    }
     for (int i = 0; i < lemuroid::saves::MAX_STATES; i++) all.push_back(place(i, QString("State %1").arg(i + 1), lemuroid::saves::slotName(file, i)));
     return all;
 }
@@ -1221,7 +1230,7 @@ void MainWindow::showStates(bool toLoad) {
     connect(dialog, &StatesDialog::chosen, this, [this, toLoad](int chosen) {
         if (!playing) return;
         // The keys go on with the same one.
-        if (chosen != Session::AUTOSAVE) setSlot(chosen);
+        if (chosen >= 0) setSlot(chosen);
         toLoad ? player->loadState(chosen) : player->saveState(chosen);
     });
     dialog->show();
@@ -1241,7 +1250,7 @@ void MainWindow::showGameMenu() {
                 QPainter(&picture).drawPixmap((picture.width() - small.width()) / 2, (picture.height() - small.height()) / 2, small);
             }
             items.push_back({.icon = {}, .text = state.name, .picture = picture, .detail = state.when, .does = [this, toLoad, number = state.slot] {
-                if (number != Session::AUTOSAVE) setSlot(number);
+                if (number >= 0) setSlot(number);
                 toLoad ? player->loadState(number) : player->saveState(number);
             }});
         }

@@ -44,6 +44,8 @@ struct Options {
     std::string dataFolder, coresFolder;
     /** For automatic tests: ends after this many frames, with no windows to click. */
     std::optional<unsigned> frames;
+    /** The game doesn't start from its autosave. */
+    bool fromStart = false;
     std::string screenshot;
     /** For tests: uses this games folder. */
     std::string library;
@@ -59,7 +61,8 @@ public:
     MainWindow(Options options, const DataFolder& data, const QString& programFolder);
     ~MainWindow() override;
 
-    void openGame(const QString& path, const lemuroid::catalog::GameSystem* system = nullptr);
+    /** [fromStart]: not from its autosave. */
+    void openGame(const QString& path, const lemuroid::catalog::GameSystem* system = nullptr, bool fromStart = false);
 
 protected:
     void closeEvent(QCloseEvent* event) override;
@@ -114,7 +117,7 @@ private:
     void updatePlay();
     void showActivity();
     void showGameMenu();
-    /** The places for states, with what they have. [toLoad]: with the autosave. */
+    /** The places for states, with what they have. [toLoad]: with the autosaves. */
     std::vector<StateSlot> stateSlots(bool toLoad) const;
     void showStates(bool toLoad);
     void setSlot(int chosen);

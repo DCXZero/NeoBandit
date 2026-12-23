@@ -15,7 +15,7 @@ namespace app {
 
 /** A place for a save state, as its lists show it. */
 struct StateSlot {
-    /** Session's: from 0, or AUTOSAVE. */
+    /** Session's: from 0, or an autosave. */
     int slot = 0;
     QString name;
     /** When it was saved, or that it's empty. */

@@ -45,11 +45,11 @@ struct AutoSave {
  */
 class Session {
 public:
-    /** Starts the game. Throws, with a message for the user, if it can't. */
+    /** Starts the game. Throws, with a message for the user, if it can't. [fromStart]: not from its autosave. */
     Session(GameFile game, const DataFolder& data, const std::string& coresFolder,
             const std::vector<lemuroid::coreoptions::StoredValue>& choices,
             const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const VideoFilter& filter,
-            const AutoSave& autoSave, float refreshRate, int width, int height, const PrepareGraphics& prepareGraphics);
+            const AutoSave& autoSave, bool fromStart, float refreshRate, int width, int height, const PrepareGraphics& prepareGraphics);
     /** Saves and unloads the game. */
     ~Session();
     Session(const Session&) = delete;
@@ -64,13 +64,19 @@ public:
     void setFilter(const VideoFilter& filter);
     void setAutoSave(const AutoSave& choice) { autoSave = choice; }
     bool saveState(int slot);
-    /** [slot]: or AUTOSAVE. */
+    /** [slot]: or AUTOSAVE, or an earlierAutoSave(). */
     bool loadState(int slot);
     static constexpr int AUTOSAVE = -1;
+    /** The slot of the autosave from [sessions] before: from 1, up to MAX_AUTOSAVE_BACKUPS. */
+    static constexpr int earlierAutoSave(int sessions) { return AUTOSAVE - sessions; }
+    /** 0: it's a state or the autosave. */
+    static constexpr int sessionsBefore(int slot) { return slot < AUTOSAVE ? AUTOSAVE - slot : 0; }
     /** From 0. False: there's no such disc. */
     bool changeDisk(int disk);
     /** Called with each autosave, while the game's picture is still there. */
     std::function<void()> autoSaved;
+    /** Called before it, when the one it replaces becomes the first earlier one, of [keep]. */
+    std::function<void(int keep)> autoSaveKept;
 
     const GameFile& game() const { return file; }
     /** Something to tell the user, once. */
@@ -115,8 +121,9 @@ private:
     bool startWatched = false;
 
     AutoSave autoSave;
+    const bool fromStart;
     /** The one from before this session has its copy. */
-    bool autoSaveKept = false;
+    bool hasKeptAutoSave = false;
     /** Time played since the last one. */
     std::chrono::steady_clock::duration sinceAutoSave {};
     std::chrono::steady_clock::time_point lastStep;

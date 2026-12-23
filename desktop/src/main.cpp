@@ -135,6 +135,7 @@ int main(int argc, char** argv) {
         if (argument == "--data" && hasValue) options.dataFolder = clean(arguments[++i]);
         else if (argument == "--cores" && hasValue) options.coresFolder = clean(arguments[++i]);
         else if (argument == "--frames" && hasValue) options.frames = arguments[++i].toUInt();
+        else if (argument == "--restart") options.fromStart = true;
         else if (argument == "--option" && hasValue) {
             const auto option = arguments[++i].toStdString();
             const auto equals = option.find('=');
@@ -157,7 +158,7 @@ int main(int argc, char** argv) {
         app::MainWindow window(options, *data, program);
         window.show();
         if (!problem.empty() && !options.frames) app::warn(&window, QString::fromStdString(problem));
-        if (!options.game.empty()) window.openGame(QString::fromStdString(options.game));
+        if (!options.game.empty()) window.openGame(QString::fromStdString(options.game), nullptr, options.fromStart);
         return QCoreApplication::exec();
     } catch (const std::exception& problem) {
         app::logLine(std::string("Error: ") + problem.what());

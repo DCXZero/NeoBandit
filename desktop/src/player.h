@@ -56,6 +56,9 @@ struct PlaySettings {
     }
 };
 
+/** The picture of a state. [game]: the previews' folder and the game's file. [slot]: Session's. */
+QString previewFile(const QString& game, int slot);
+
 /** What a game needs to start. */
 struct Launch {
     std::string path;
@@ -65,6 +68,8 @@ struct Launch {
     QOpenGLContext* context = nullptr;
     int width = 0, height = 0;
     float refreshRate = 60;
+    /** Not from its autosave, which stays as an earlier one. */
+    bool fromStart = false;
     /** Its buttons with turbo on (see turboChanged). */
     std::string turbo;
     /** The user's core settings, every core's. */
@@ -122,7 +127,7 @@ public:
     /** Asks for the core's options: they come in options(). */
     void askOptions();
     void saveState(int slot);
-    /** [slot]: or Session::AUTOSAVE. */
+    /** [slot]: or one of Session's autosaves. */
     void loadState(int slot);
     /** From 0. */
     void changeDisk(int disk);

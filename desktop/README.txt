@@ -8,6 +8,8 @@ Needs 64-bit Windows 10 or 11 and a graphics driver with OpenGL 3 or newer.
 3. Choose your games folder. The library finds the games in it, and in the folders inside.
 
 Double-click a game to play it. Ctrl+O, or dropping a file on the window, opens a game that isn't in the library.
+Games continue where you left them: right-click a game and choose Restart from the beginning to start over. The two autosaves
+from before stay in Load state, as Earlier autosave 1 and 2 (big ones, such as PSP's, keep one or none).
 Right-click a game to add it to your favorites. F1 shows the keys; during a game, F1 or Escape opens the menu. The settings are in File > Settings.
 Keys and gamepad buttons can be changed in the settings, under Controls. The picture there moves with your gamepad, to test it.
 Games start in full screen: F11 leaves it, and shows the menus. File > Settings > Video and sound turns it off.

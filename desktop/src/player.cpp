@@ -210,7 +210,9 @@ void Player::saveState(int slot) {
 void Player::loadState(int slot) {
     post([this, slot] {
         if (!session) return;
-        const auto name = slot == Session::AUTOSAVE ? std::string("autosave") : "state " + std::to_string(slot + 1);
+        const int before = Session::sessionsBefore(slot);
+        const auto name = before > 0 ? "earlier autosave " + std::to_string(before)
+                        : slot == Session::AUTOSAVE ? std::string("autosave") : "state " + std::to_string(slot + 1);
         const bool loaded = session->loadState(slot);
         // Some cores forget them.
         if (loaded && !cheats.empty()) sendCheats();
@@ -393,7 +395,7 @@ void Player::doOpen(const Launch& launch) {
 
         const auto* system = game->system;
         session = std::make_unique<Session>(std::move(*game), data, coresFolder, launch.choices, launch.extraOptions,
-                                            play.filterFor(*system), play.autoSave, vsync ? refreshRate : 0, width, height,
+                                            play.filterFor(*system), play.autoSave, launch.fromStart, vsync ? refreshRate : 0, width, height,
                                             [this](bool coreProfile, std::pair<unsigned, unsigned> version) {
             if (!coreProfile) return;
             // Some cores only draw right in the kind they ask for. Without it, the first is the best there is.
@@ -411,6 +413,14 @@ void Player::doOpen(const Launch& launch) {
         const auto& opened = session->game();
         previews = QString::fromStdString(data.previews(opened.core->coreName) + '/' + opened.fileName);
         session->autoSaved = [this] { savePreview(Session::AUTOSAVE); };
+        // Their pictures go with them.
+        session->autoSaveKept = [this](int keep) {
+            for (int i = keep; i > 0; i--) {
+                const auto to = previewFile(previews, Session::earlierAutoSave(i));
+                QFile::remove(to);
+                QFile::rename(previewFile(previews, i > 1 ? Session::earlierAutoSave(i - 1) : Session::AUTOSAVE), to);
+            }
+        };
         controls->setGame(session->game().system, session->game().config, readRemaps(session->game(), data), launch.turbo);
         path = QString::fromStdString(launch.path);
         cheats.clear();
@@ -617,9 +627,14 @@ QImage Player::picture() {
     return image.flipped(Qt::Vertical).convertToFormat(QImage::Format_RGB32);
 }
 
-void Player::savePreview(int slot) {
+QString previewFile(const QString& game, int slot) {
     // As on Android: 0 is the autosave.
-    writers.start([image = picture(), file = QString("%1.slot%2.jpg").arg(previews).arg(slot == Session::AUTOSAVE ? 0 : slot + 1)] {
+    const int before = Session::sessionsBefore(slot);
+    return before > 0 ? QString("%1.slot0.bak%2.jpg").arg(game).arg(before) : QString("%1.slot%2.jpg").arg(game).arg(slot + 1);
+}
+
+void Player::savePreview(int slot) {
+    writers.start([image = picture(), file = previewFile(previews, slot)] {
         const bool large = std::max(image.width(), image.height()) > PREVIEW_SIZE;
         QSaveFile output(file);
         if (output.open(QIODevice::WriteOnly) &&
