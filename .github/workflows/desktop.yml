@@ -59,6 +59,7 @@ jobs:
         run: desktop/package.sh build-desktop/neobandit.exe neobandit-windows.zip
       - uses: actions/upload-artifact@v7
         with:
+          retention-days: 30
           name: neobandit-windows
           path: neobandit-windows.zip
 
@@ -86,6 +87,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
+          retention-days: 30
           name: test-results
           path: results
 
@@ -129,6 +131,7 @@ jobs:
         run: desktop/package.sh build-desktop/neobandit neobandit-linux.tar.xz
       - uses: actions/upload-artifact@v7
         with:
+          retention-days: 30
           name: neobandit-linux
           path: neobandit-linux.tar.xz
 
@@ -151,5 +154,6 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
+          retention-days: 30
           name: test-results-linux
           path: results-linux
