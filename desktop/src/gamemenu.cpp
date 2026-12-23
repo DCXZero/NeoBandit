@@ -44,7 +44,13 @@ GameMenu::GameMenu(const QString& title, const QString& system, std::function<st
     list->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     list->ensurePolished();
     list->installEventFilter(this);
-    connect(list, &QListWidget::itemClicked, this, &GameMenu::choose);
+    // A greyed one is also clicked, and the current one stays another.
+    connect(list, &QListWidget::itemClicked, this, [this](const QListWidgetItem* item) {
+        const int row = list->row(item);
+        if (isIdle(row)) return;
+        list->setCurrentRow(row);
+        choose();
+    });
     list->setContextMenuPolicy(Qt::CustomContextMenu);
     connect(list, &QWidget::customContextMenuRequested, this, [this](const QPoint& at) {
         if (const auto* item = list->itemAt(at)) {

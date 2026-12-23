@@ -467,7 +467,7 @@ void MainWindow::createToolbar() {
     toolbar->addSeparator();
     button("controls", "Controls", "Keys and gamepad buttons", [this] { showSettings(true); });
     button("settings", "Settings", "Settings", [this] { showSettings(); });
-    button("fullscreen", "Full screen", "Full screen", [this] { setFullscreen(!fullscreen); });
+    gameButtons << button("fullscreen", "Full screen", "Full screen", [this] { setFullscreen(!fullscreen); });
     toolbar->setVisible(settings.toolbar());
 }
 
@@ -697,6 +697,7 @@ void MainWindow::updateActions() {
     // In a game it's for the menu.
     keysAction->setShortcut(playing ? QKeySequence() : QKeySequence(Qt::Key_F1));
     fullscreenAction->setChecked(fullscreen);
+    fullscreenAction->setEnabled(playing);
     discButton->setEnabled(playing && disks > 1);
     for (auto* button : gameButtons) button->setEnabled(playing);
     pauseButton->setIcon(icon(paused ? "play" : "pause"));
@@ -1543,7 +1544,8 @@ void MainWindow::nextFilter() {
 }
 
 void MainWindow::setFullscreen(bool full) {
-    if (full == fullscreen) return;
+    // Only for games: the library has the window's own maximize.
+    if (full == fullscreen || (full && !playing)) return;
     fullscreen = full;
     const bool known = isFullScreen();
     if (full) {

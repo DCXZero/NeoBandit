@@ -129,7 +129,8 @@ StatesDialog::StatesDialog(const std::vector<StateSlot>& states, bool toLoad, in
         if (!state.choosable) item->setFlags(Qt::NoItemFlags);
         else if (state.slot == current || list->currentItem() == nullptr) list->setCurrentItem(item);
     }
-    connect(list, &QListWidget::itemClicked, this, &StatesDialog::choose);
+    // A greyed one is also clicked, and the current one stays another.
+    connect(list, &QListWidget::itemClicked, this, [this](const QListWidgetItem* item) { if (item == list->currentItem()) choose(); });
     list->installEventFilter(this);
 
     auto* top = new QHBoxLayout;

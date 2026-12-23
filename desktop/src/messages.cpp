@@ -2,6 +2,7 @@
 // Lemuroid-S.
 #include "messages.h"
 
+#include <QGridLayout>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QMessageBox>
@@ -30,6 +31,12 @@ void dress(QMessageBox& box) {
     auto picture = QPixmap(":/icons/caution.png").scaled(QSize(44, 44) * ratio, Qt::KeepAspectRatio, Qt::SmoothTransformation);
     picture.setDevicePixelRatio(ratio);
     box.setIconPixmap(picture);
+    // In the middle of the text's height, and as far from it as from the window's edge: Qt puts it higher and to the left.
+    auto* label = box.findChild<QLabel*>("qt_msgboxex_icon_label");
+    auto* grid = qobject_cast<QGridLayout*>(box.layout());
+    if (label == nullptr || grid == nullptr) return;
+    label->setContentsMargins(10, 0, 0, 0);
+    grid->setAlignment(label, Qt::AlignCenter);
 }
 
 } // namespace
