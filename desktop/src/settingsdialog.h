@@ -66,6 +66,8 @@ private:
     QWidget* percentage(int value, const std::function<void(int)>& change);
     QComboBox* choice(const std::vector<std::pair<QVariant, QString>>& all, const QVariant& now, const std::function<void(const QVariant&)>& change);
     QCheckBox* check(const QString& name, bool on, const std::function<void(bool)>& change);
+    /** The video filters made for the console's own resolution, once it's raised: asks for another. */
+    void askForFilter(const std::string& coreId);
     void addShaderCache(const std::string& coreId, QCheckBox* on, Card* card);
     void showSystem(const lemuroid::catalog::GameSystem& system, QVBoxLayout* page);
     /** Its core's settings as they came. */

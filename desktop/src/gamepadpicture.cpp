@@ -176,7 +176,7 @@ void GamepadPicture::paintEvent(QPaintEvent*) {
     std::array<bool, 2> litSticks {};
     for (const int code : shown) {
         if (code < FIRST_AXIS_CODE) {
-            state.buttons |= uint32_t(1) << code;
+            if (code >= 0 && code < 32) state.buttons |= uint32_t(1) << code;
             continue;
         }
         const int axis = (code - FIRST_AXIS_CODE) / 2;

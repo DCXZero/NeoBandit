@@ -17,6 +17,7 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
+#include <QMessageBox>
 #include <QLocale>
 #include <QPainter>
 #include <QPushButton>
@@ -397,7 +398,10 @@ QWidget* SettingsDialog::gamesPage() {
     }));
     fast->row("Lower volume", lower);
     auto* saves = new Card("Autosave");
-    saves->add(check("Autosave on exit", settings.autoSave(), [this](bool on) { settings.setAutoSave(on); }));
+    saves->add(check("Autosave on exit", settings.autoSave(), [this](bool on) {
+        settings.setAutoSave(on);
+        if (on) QMessageBox::information(this, "Autosave on exit", text("autosave_import_warning"));
+    }));
     saves->note("Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.");
     saves->row("While playing", choice({{0, "Off"}, {5, "Every 5 minutes"}, {10, "Every 10 minutes"}, {15, "Every 15 minutes"},
                                                    {20, "Every 20 minutes"}, {25, "Every 25 minutes"}, {30, "Every 30 minutes"}}, settings.autoSaveMinutes(),
@@ -427,6 +431,7 @@ QWidget* SettingsDialog::videoPage() {
     for (int i = 0; i < int(hdQualities().size()); i++) qualities.emplace_back(i, hdQualities()[i]);
     picture->row("Video filter", choice(filters, settings.filter(), [this](const QVariant& filter) { settings.setFilter(filter.toString()); }));
     picture->row("HD mode quality", choice(qualities, settings.hdQuality(), [this](const QVariant& quality) { settings.setHdQuality(quality.toInt()); }));
+    picture->add(warningBox(text("video_filter_warning")));
     picture->note("Each system can have a filter of its own, in Filter and artwork.");
     std::vector<std::pair<QVariant, QString>> limits;
     for (const int fps : maxFpsChoices()) limits.emplace_back(fps, maxFpsName(fps));
@@ -459,10 +464,11 @@ QWidget* SettingsDialog::videoPage() {
 
 QWidget* SettingsDialog::bySystemPage() {
     std::vector<ChoiceBox*> filters, kinds;
-    const auto box = [&](std::vector<ChoiceBox*>& all, const std::vector<std::pair<QString, QString>>& choices, const QString& now, QGridLayout* grid, int line, const std::function<void(const QString&)>& change) {
+    const auto box = [&](std::vector<ChoiceBox*>& all, const std::vector<std::pair<QString, QString>>& choices, const QString& name, const QString& now, QGridLayout* grid, int line, const std::function<void(const QString&)>& change) {
         auto* widget = new ChoiceBox;
+        if (!name.isEmpty()) widget->setObjectName(name);
         widget->addItem("Default", QString());
-        for (const auto& [id, name] : choices) widget->addItem(name, id);
+        for (const auto& [id, shown] : choices) widget->addItem(shown, id);
         widget->setCurrentIndex(std::max(0, widget->findData(now)));
         connect(widget, &QComboBox::activated, this, [widget, change] { change(widget->currentData().toString()); });
         grid->addWidget(widget, line, &all == &filters ? 2 : 3);
@@ -493,11 +499,11 @@ QWidget* SettingsDialog::bySystemPage() {
             grid->addWidget(picture, line, 0);
             grid->addWidget(new QLabel(systemName(*system)), line, 1);
             const auto dbName = QString::fromStdString(system->dbName);
-            box(filters, videoFilters(), settings.systemFilter(dbName), grid, line, [this, dbName](const QString& id) {
+            box(filters, videoFilters(), "filter:" + dbName, settings.systemFilter(dbName), grid, line, [this, dbName](const QString& id) {
                 settings.setSystemFilter(dbName, id);
                 emit playChanged();
             });
-            box(kinds, artwork, settings.systemArtwork(dbName), grid, line, [this, dbName](const QString& id) {
+            box(kinds, artwork, QString(), settings.systemArtwork(dbName), grid, line, [this, dbName](const QString& id) {
                 settings.setSystemArtwork(dbName, id);
                 emit coversChanged();
             });
@@ -525,6 +531,7 @@ QWidget* SettingsDialog::bySystemPage() {
     auto* page = new QWidget;
     auto* layout = new QVBoxLayout(page);
     layout->setContentsMargins(0, 0, 0, 0);
+    layout->addWidget(warningBox(text("video_filter_warning")));
     layout->addWidget(noteLabel("Default is the filter in Video and sound, and the artwork in Library."));
     layout->addWidget(scrolling(content), 1);
     auto* buttons = new QHBoxLayout;
@@ -658,7 +665,11 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
                 choice->addItem(title, QString::fromStdString(value));
             }
             choice->setCurrentIndex(coreoptions::currentIndex(values, current));
-            connect(choice, &QComboBox::activated, this, [choice, store] { store(choice->currentData().toString()); });
+            connect(choice, &QComboBox::activated, this, [this, choice, store, coreId, raises = setting.raisesResolution, last = choice->currentIndex()](int index) mutable {
+                store(choice->currentData().toString());
+                if (raises && index > 0 && index != last) askForFilter(coreId.toStdString());
+                last = index;
+            });
             card->row(QString(name).replace('&', "&&"), choice);
         }
         if (setting.description) if (const auto more = text(*setting.description); !more.isEmpty()) card->add(warningBox(more));
@@ -666,6 +677,36 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
     if (anyRestart) {
         page->addWidget(warningBox("* Needs a game restart"));
     }
+}
+
+void SettingsDialog::askForFilter(const std::string& coreId) {
+    std::vector<QString> systems;
+    QStringList names;
+    QString chosen;
+    for (const auto* system : catalog::systemsForCore(coreId)) {
+        const auto id = QString::fromStdString(system->dbName);
+        const auto own = settings.systemFilter(id);
+        const auto filter = own.isEmpty() ? settings.filter() : own;
+        if (filter == "smooth" || filter == "sharp") continue;
+        systems.push_back(id);
+        names << systemName(*system);
+        // Not one of the automatic ones: the user wanted it.
+        if (filter != "auto" && filter != "hd" && chosen.isEmpty()) {
+            for (const auto& [each, name] : videoFilters()) if (each == filter) chosen = name;
+        }
+    }
+    if (systems.empty()) return;
+    auto message = text(chosen.isEmpty() ? "video_filter_resolution_message" : "video_filter_resolution_message_chosen");
+    if (!chosen.isEmpty()) message.replace("%1$s", chosen).replace("%2$s", names.join(", "));
+    else message.replace("%1$s", names.join(", "));
+    const int choice = choose(this, "Video filter", message, {"Smooth", "Sharp"}, "Keep it");
+    if (choice < 0) return;
+    const QString filter = choice == 0 ? "smooth" : "sharp";
+    for (const auto& id : systems) {
+        settings.setSystemFilter(id, filter);
+        if (auto* box = findChild<QComboBox*>("filter:" + id)) box->setCurrentIndex(box->findData(filter));
+    }
+    emit playChanged();
 }
 
 /** What the cache takes, with a button to delete it. Turning it off deletes it too. */

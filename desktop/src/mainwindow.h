@@ -168,6 +168,7 @@ private:
     QLabel* heading = nullptr;
     DetailsPanel* details = nullptr;
     QAction* detailsAction = nullptr;
+    QAction* toolbarAction = nullptr;
     QSlider* sizeSlider = nullptr;
     /** The size, while it changes. */
     QLabel* sizeText = nullptr;

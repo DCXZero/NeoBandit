@@ -8,8 +8,10 @@
 #include <functional>
 #include <vector>
 
+class QFrame;
 class QLabel;
 class QListWidget;
+class QVBoxLayout;
 
 namespace app {
 
@@ -34,6 +36,8 @@ struct MenuItem {
     bool back = false;
     /** The title of its page, if it isn't its name. */
     QString pageTitle = {};
+    /** Over the rows of its page, in red. */
+    QString pageWarning = {};
     /** Another page besides what it does, to the right or with the mouse's right button. */
     std::function<std::vector<MenuItem>()> more = {};
 };
@@ -61,6 +65,7 @@ private:
         QString title;
         std::function<std::vector<MenuItem>()> items;
         int row = 0;
+        QString warning = {};
     };
 
     void show(int row);
@@ -74,6 +79,9 @@ private:
     void back();
 
     QLabel* heading;
+    QVBoxLayout* texts;
+    /** Null: the page has none. */
+    QFrame* warning = nullptr;
     QListWidget* list;
     std::vector<Page> pages;
     std::vector<MenuItem> items;

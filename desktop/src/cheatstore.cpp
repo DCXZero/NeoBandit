@@ -92,7 +92,7 @@ bool CheatStore::change(CheatList changed) {
 }
 
 void CheatStore::restore() {
-    download([this](CheatList found) {
+    download([this](const CheatList& found) {
         int count = 0;
         const bool saved = change(cheats::restoreDatabase(list, found, count));
         emit restored(count);
@@ -249,6 +249,8 @@ CheatDownloads::~CheatDownloads() {
 
 void CheatDownloads::start(const std::vector<Game>& games) {
     if (done < all) return;
+    // After too many failures it may still be reading the list.
+    if (worker) worker->wait();
     waiting.clear();
     arcade.clear();
     done = failures = 0;
@@ -265,7 +267,6 @@ void CheatDownloads::start(const std::vector<Game>& games) {
     if (all == 0) return emit finished(false);
     for (int i = 0; i < DOWNLOADS_AT_ONCE; i++) next();
     if (arcade.empty()) return;
-    if (worker) worker->wait();
     worker.reset(QThread::create([this, round = round] {
         for (const auto& name : arcade) {
             if (QThread::currentThread()->isInterruptionRequested()) return;

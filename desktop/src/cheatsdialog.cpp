@@ -26,6 +26,7 @@
 #include <algorithm>
 
 #include "messages.h"
+#include "texts.h"
 
 namespace cheats = lemuroid::cheats;
 
@@ -37,8 +38,7 @@ constexpr int NUMBER_ROLE = Qt::UserRole;
 constexpr qint64 LARGEST_FILE = 4 * 1024 * 1024;
 
 QFrame* warning() {
-    return warningBox("Cheats can corrupt your saves. Make a save state before turning one on.\n"
-                      "It is recommended to turn on only one at a time. Some cheats may stay active until you restart the game.");
+    return warningBox(text("cheats_warning"));
 }
 
 QLineEdit* searchLine() {

@@ -11,9 +11,11 @@
 #include <QVBoxLayout>
 
 #include <algorithm>
+#include <utility>
 
 #include "bindings.h"
 #include "gamelist.h"
+#include "messages.h"
 #include "theme.h"
 
 namespace app {
@@ -59,7 +61,7 @@ GameMenu::GameMenu(const QString& title, const QString& system, std::function<st
         }
     });
 
-    auto* texts = new QVBoxLayout;
+    texts = new QVBoxLayout;
     texts->setContentsMargins(18, 20, 18, 8);
     texts->addWidget(name);
     texts->addWidget(heading);
@@ -75,6 +77,11 @@ GameMenu::GameMenu(const QString& title, const QString& system, std::function<st
 
 void GameMenu::show(int row) {
     heading->setText(pages.back().title);
+    delete std::exchange(warning, nullptr);
+    if (!pages.back().warning.isEmpty()) {
+        warning = warningBox(pages.back().warning);
+        texts->addWidget(warning);
+    }
     items = pages.back().items();
     list->clear();
     const bool pictures = std::ranges::any_of(items, [](const auto& item) { return !item.picture.isNull(); });
@@ -132,7 +139,7 @@ void GameMenu::choose() {
     if (item.back) return back();
     pages.back().row = row;
     if (item.page) {
-        pages.push_back({item.pageTitle.isEmpty() ? item.text : item.pageTitle, item.page});
+        pages.push_back({item.pageTitle.isEmpty() ? item.text : item.pageTitle, item.page, 0, item.pageWarning});
         show(-1);
     } else if (item.stays) {
         item.does();

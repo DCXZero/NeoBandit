@@ -327,7 +327,7 @@ void Player::run() {
                 message.clear();
                 redraw = true;
             }
-            if (watched.empty()) QThread::msleep(50);
+            QThread::msleep(watched.empty() ? 50 : 10);
         }
         if (session && frameLimit && framesRun >= *frameLimit) {
             if (!screenshot.empty()) takeScreenshot();

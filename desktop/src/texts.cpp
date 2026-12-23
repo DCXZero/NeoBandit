@@ -64,7 +64,7 @@ QString fullSystemName(const lemuroid::catalog::GameSystem& system) {
         {"FBNEO", "Arcade and Neo Geo"}, {"MAME2003PLUS", "Arcade"},
         {"PC_ENGINE", "PC Engine / TurboGrafx-16"}, {"INTELLIVISION", "Mattel Intellivision"}, {"DOS", "DOS computers"},
     };
-    const auto name = names.value(QString::fromStdString(system.id));
+    auto name = names.value(QString::fromStdString(system.id));
     return name.isEmpty() ? systemName(system) : name;
 }
 

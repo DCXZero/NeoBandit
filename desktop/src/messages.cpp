@@ -9,6 +9,9 @@
 #include <QPainter>
 #include <QPushButton>
 
+#include <algorithm>
+#include <vector>
+
 namespace app {
 
 namespace {
@@ -39,7 +42,7 @@ void dress(QMessageBox& box) {
     grid->setAlignment(label, Qt::AlignCenter);
     // What the buttons or the title make it wider goes to the text.
     if (auto* text = box.findChild<QLabel*>("qt_msgbox_label")) {
-        int row, column, rows, columns;
+        int row = 0, column = 0, rows = 0, columns = 0;
         grid->getItemPosition(grid->indexOf(text), &row, &column, &rows, &columns);
         grid->setColumnStretch(column, 1);
     }
@@ -73,9 +76,24 @@ void warn(QWidget* parent, const QString& text) {
     box.exec();
 }
 
-bool confirm(QWidget* parent, const QString& title, const QString& text, const QString& action) {
+int choose(QWidget* parent, const QString& title, const QString& text, const QStringList& actions, const QString& none) {
+    QMessageBox box(QMessageBox::NoIcon, title, text, QMessageBox::NoButton, parent);
+    dress(box);
+    std::vector<QAbstractButton*> buttons;
+    for (const auto& action : actions) buttons.push_back(box.addButton(action, QMessageBox::AcceptRole));
+    auto* neither = box.addButton(none, QMessageBox::RejectRole);
+    box.setEscapeButton(neither);
+    box.setDefaultButton(neither);
+    box.exec();
+    const auto clicked = std::ranges::find(buttons, box.clickedButton());
+    return clicked == buttons.end() ? -1 : int(clicked - buttons.begin());
+}
+
+bool confirm(QWidget* parent, const QString& title, const QString& text, const QString& action, const QString& warning) {
     QMessageBox box(QMessageBox::NoIcon, title, text, QMessageBox::Cancel, parent);
     dress(box);
+    // Under the text, in the place of Qt's second one.
+    if (auto* grid = qobject_cast<QGridLayout*>(box.layout()); grid != nullptr && !warning.isEmpty()) grid->addWidget(warningBox(warning), 1, grid->columnCount() - 1);
     auto* yes = box.addButton(action, QMessageBox::AcceptRole);
     box.setDefaultButton(QMessageBox::Cancel);
     box.exec();

@@ -119,7 +119,7 @@ QString fullName(Action action, const QString& name) {
     if (action >= Action::LeftStickLeft && action <= Action::LeftStickDown) return "Left stick " + name.toLower();
     if (action >= Action::RightStickLeft && action <= Action::RightStickDown) return "Right stick " + name.toLower();
     // Without the symbol: its name says it.
-    const auto simple = name.simplified();
+    auto simple = name.simplified();
     for (const auto symbol : {u'\u2715', u'\u25CB', u'\u25A1', u'\u25B3'}) if (simple.startsWith(symbol)) return simple.mid(1).trimmed();
     return simple;
 }
@@ -463,8 +463,9 @@ void ControlsPage::showRows() {
         title->setContentsMargins(0, line == 0 ? 2 : 10, 0, 2);
         grid->addWidget(title, line++, 0, 1, 4);
         for (const auto& row : section.rows) {
-            const int place = placeOnGamepad(row.button.value_or(*row.key));
-            const auto shows = onGamepad(row.button.value_or(*row.key));
+            const auto action = row.button ? *row.button : *row.key;
+            const int place = placeOnGamepad(action);
+            const auto shows = onGamepad(action);
             auto colors = palette();
             if (!row.used) colors.setCurrentColorGroup(QPalette::Disabled);
             if (place >= 0) {

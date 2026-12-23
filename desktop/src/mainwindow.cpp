@@ -60,7 +60,6 @@
 #include "util/files.h"
 
 namespace catalog = lemuroid::catalog;
-namespace files = lemuroid::files;
 
 namespace app {
 
@@ -386,12 +385,12 @@ void MainWindow::createMenus() {
     viewMenu->addAction("&Bigger covers", QKeySequence("Ctrl++"), this, [this] { changeCoverSize(20); });
     viewMenu->addAction("S&maller covers", QKeySequence("Ctrl+-"), this, [this] { changeCoverSize(-20); });
     viewMenu->addSeparator();
-    auto* showToolbar = viewMenu->addAction("&Toolbar", this, [this](bool on) {
+    toolbarAction = viewMenu->addAction("&Toolbar", this, [this](bool on) {
         settings.setToolbar(on);
         toolbar->setVisible(on && !fullscreen);
     });
-    showToolbar->setCheckable(true);
-    showToolbar->setChecked(settings.toolbar());
+    toolbarAction->setCheckable(true);
+    toolbarAction->setChecked(settings.toolbar());
     fullscreenAction = keyed(viewMenu->addAction("F&ull screen", this, [this] { setFullscreen(!fullscreen); }), Action::FullScreen);
     fullscreenAction->setCheckable(true);
 
@@ -785,6 +784,8 @@ void MainWindow::importSaves(const QString& source) {
         QMessageBox::information(this, NAME, "Close the game first.");
         return;
     }
+    if (!confirm(this, "Import saves", "Import the saves and states in this place?\n" + QDir::toNativeSeparators(source) +
+                                       "\n\nWhat they replace is kept next to them, as \".backup1\".", "Import", text("import_saves_confirm_warning"))) return;
     ImportResult result;
     const auto games = library.games();
     waitFor("Importing saves...", nullptr, [&] {
@@ -865,6 +866,9 @@ void MainWindow::showSettings(bool atControls) {
         updatePlay();
         updateCovers();
         applyTheme(settings.look());
+        detailsAction->setChecked(settings.details());
+        toolbarAction->setChecked(settings.toolbar());
+        toolbar->setVisible(settings.toolbar() && !fullscreen);
         updateView();
         updateEmptyText();
     });
@@ -874,7 +878,6 @@ void MainWindow::showSettings(bool atControls) {
     dialog.exec();
 }
 
-/** The keys and buttons in the settings, to the game and the menus. */
 /** Only for the game, and only when it matters which keyboard it is: gameKey() has the same keys, of all of them together. */
 void MainWindow::keyOf(const QString& keyboardId, SDL_Scancode place, bool down) {
     if (!playing || keyboardGame || keyboardPlayers.empty()) return;
@@ -890,6 +893,7 @@ void MainWindow::keyOf(const QString& keyboardId, SDL_Scancode place, bool down)
     player->input(event);
 }
 
+/** The keys and buttons in the settings, to the game and the menus. */
 void MainWindow::updateControls() {
     keyboard = settings.keyboard();
     keyboardPlayers.clear();
@@ -1405,7 +1409,7 @@ void MainWindow::showGameMenu() {
         items.push_back({.icon = "cheats", .text = "Cheats", .detail = {}, .does = [this] { showCheats(); }});
         QString filterName;
         for (const auto& [id, name] : videoFilters()) if (id == currentFilter()) filterName = name;
-        items.push_back({.icon = "filter", .text = "Video filter", .detail = filterName, .page = filterItems});
+        items.push_back({.icon = "filter", .text = "Video filter", .detail = filterName, .page = filterItems, .pageWarning = text("video_filter_warning")});
         if (currentFilter() == "hd") items.push_back({.icon = "quality", .text = "HD mode quality", .detail = hdQualities()[settings.hdQuality()], .page = qualityItems});
         if (disks > 1) items.push_back({.icon = "disc", .text = "Disc", .detail = QString::number(disk + 1), .page = diskItems});
         items.push_back({.icon = "mute", .text = "Mute", .detail = muted ? "On" : "Off", .does = [this] { setMuted(!muted); }});
