@@ -62,6 +62,11 @@
     <string name="settings_save_sync_include_saves_description">%1$s 사용 중</string>
     <string name="settings_save_sync_include_states">상태저장 동기화</string>
     <string name="settings_save_sync_include_states_description">더 편리하지만, 더 무겁고 불안정합니다. 동기화할 코어/시스템을 선택합니다</string>
+    <string name="settings_save_sync_light_states">가벼움</string>
+    <string name="settings_save_sync_heavy_states">무거움</string>
+    <string name="settings_save_sync_heavy_states_warning">이 상태저장은 하나에 약 10~20MB를 차지합니다. 동기화가 느리고 클라우드 저장 공간을 많이 사용할 수 있습니다.</string>
+    <string name="settings_save_sync_light_states_all_on">가벼운 항목 모두 켜기</string>
+    <string name="settings_save_sync_light_states_all_off">가벼운 항목 모두 끄기</string>
     <string name="game_context_menu_add_to_favorites">즐겨찾기에 추가</string>
     <string name="game_context_menu_remove_from_favorites">즐겨찾기에서 제거</string>
     <string name="game_context_menu_resume">계속하기</string>

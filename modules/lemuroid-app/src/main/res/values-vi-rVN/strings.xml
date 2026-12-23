@@ -60,6 +60,11 @@
     <string name="settings_save_sync_include_saves_description">%1$s trên thiết bị</string>
     <string name="settings_save_sync_include_states">Đồng bộ các trạng thái</string>
     <string name="settings_save_sync_include_states_description">Thuận tiện hơn, nhưng nặng hơn và ít đáng tin cậy hơn; hãy chọn những lõi/hệ thống mà bạn muốn đồng bộ</string>
+    <string name="settings_save_sync_light_states">Nhẹ</string>
+    <string name="settings_save_sync_heavy_states">Nặng</string>
+    <string name="settings_save_sync_heavy_states_warning">Mỗi trạng thái này chiếm khoảng 10 đến 20 MB. Việc đồng bộ có thể chậm và dùng nhiều dung lượng đám mây của bạn.</string>
+    <string name="settings_save_sync_light_states_all_on">Bật tất cả mục nhẹ</string>
+    <string name="settings_save_sync_light_states_all_off">Tắt tất cả mục nhẹ</string>
     <string name="game_context_menu_add_to_favorites">Thêm vào mục yêu thích</string>
     <string name="game_context_menu_remove_from_favorites">Xóa khỏi mục yêu thích</string>
     <string name="game_context_menu_resume">Tiếp tục</string>

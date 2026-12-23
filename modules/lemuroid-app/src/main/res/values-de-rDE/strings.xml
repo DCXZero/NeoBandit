@@ -62,6 +62,11 @@
     <string name="settings_save_sync_include_saves_description">%1$s auf Gerät</string>
     <string name="settings_save_sync_include_states">Synchronisiere Zustände</string>
     <string name="settings_save_sync_include_states_description">Einfacher, aber schwerer und weniger zuverlässig; wählen Sie aus, welche Kerne/Systeme synchronisiert werden sollen</string>
+    <string name="settings_save_sync_light_states">Klein</string>
+    <string name="settings_save_sync_heavy_states">Groß</string>
+    <string name="settings_save_sync_heavy_states_warning">Jeder dieser Zustände belegt etwa 10 bis 20 MB. Ihre Synchronisierung kann langsam sein und viel Cloud-Speicher verbrauchen.</string>
+    <string name="settings_save_sync_light_states_all_on">Alle kleinen einschalten</string>
+    <string name="settings_save_sync_light_states_all_off">Alle kleinen ausschalten</string>
     <string name="game_context_menu_add_to_favorites">Zu Favoriten hinzufügen</string>
     <string name="game_context_menu_remove_from_favorites">Aus Favoriten entfernen</string>
     <string name="game_context_menu_resume">Fortsetzen</string>

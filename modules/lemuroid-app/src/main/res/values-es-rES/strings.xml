@@ -62,6 +62,11 @@
     <string name="settings_save_sync_include_saves_description">%1$s en el dispositivo</string>
     <string name="settings_save_sync_include_states">Estados de sincronización</string>
     <string name="settings_save_sync_include_states_description">Más conveniente, pero más pesado y menos fiable; elige qué núcleo/sistemas quieres sincronizar</string>
+    <string name="settings_save_sync_light_states">Ligeros</string>
+    <string name="settings_save_sync_heavy_states">Pesados</string>
+    <string name="settings_save_sync_heavy_states_warning">Cada uno de estos estados ocupa entre 10 y 20 MB. Sincronizarlos puede ser lento y ocupar mucho espacio en la nube.</string>
+    <string name="settings_save_sync_light_states_all_on">Activar todos los ligeros</string>
+    <string name="settings_save_sync_light_states_all_off">Desactivar todos los ligeros</string>
     <string name="game_context_menu_add_to_favorites">Añadir a favoritos</string>
     <string name="game_context_menu_remove_from_favorites">Remover de favoritos</string>
     <string name="game_context_menu_resume">Continuar</string>

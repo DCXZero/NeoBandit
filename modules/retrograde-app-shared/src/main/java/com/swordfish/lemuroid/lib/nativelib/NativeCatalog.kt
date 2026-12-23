@@ -76,6 +76,7 @@ internal object NativeCatalog {
         val defaultSettings: List<VariableData>,
         val linkedSettings: List<LinkedData>,
         val statesSupported: Boolean,
+        val heavyStates: Boolean,
         val rumbleSupported: Boolean,
         val requiredBIOSFiles: List<String>,
         val regionalBIOSFiles: List<RegionalBiosData>,
@@ -233,6 +234,7 @@ internal object NativeCatalog {
                         linked.set.map { CoreVariable(it.key, it.value) }
                 },
             statesSupported = statesSupported,
+            heavyStates = heavyStates,
             rumbleSupported = rumbleSupported,
             requiredBIOSFiles = requiredBIOSFiles,
             regionalBIOSFiles = regionalBIOSFiles.associate { it.region to it.file },

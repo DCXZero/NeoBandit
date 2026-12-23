@@ -33,8 +33,9 @@ class SaveSyncSettingsViewModel(
         val configInfo: String = "",
         val savesSpace: String = "",
         val lastSyncInfo: String = "",
-        val coreNames: List<String> = emptyList(),
-        val coreVisibleNames: List<String> = emptyList(),
+        /** Each core whose states can be synced: its name, and the one shown. */
+        val lightStates: List<Pair<String, String>> = emptyList(),
+        val heavyStates: List<Pair<String, String>> = emptyList(),
         val provider: String = "",
         val settingsActivity: Class<out Activity>? = null,
     )
@@ -57,17 +58,17 @@ class SaveSyncSettingsViewModel(
             saveSyncManager.getConfigInfo(),
             saveSyncManager.computeSavesSpace(),
             saveSyncManager.getLastSyncInfo(),
-            computeCoreNames(),
-            computeCoreVisibleNames(),
+            computeStates(heavy = false),
+            computeStates(heavy = true),
             saveSyncManager.getProvider(),
             saveSyncManager.getSettingsActivity(),
         )
 
-    private fun computeCoreNames(): List<String> = GameSystem.visibleCores().map { it.coreName }
-
-    private fun computeCoreVisibleNames(): List<String> {
+    private fun computeStates(heavy: Boolean): List<Pair<String, String>> {
         val context = getContext()
-        return GameSystem.visibleCores().map { saveSyncManager.getDisplayNameForCore(context, it) }
+        return GameSystem
+            .coresWithStates(heavy)
+            .map { it.coreName to saveSyncManager.getDisplayNameForCore(context, it) }
     }
 
     private fun getContext(): Context = application.applicationContext

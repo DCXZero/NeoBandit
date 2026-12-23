@@ -209,6 +209,11 @@
     <string name="settings_save_sync_include_saves_description">%1$s az eszközön</string>
     <string name="settings_save_sync_include_states">Állapotok szinkronizálása</string>
     <string name="settings_save_sync_include_states_description">Kényelmesebb, de nagyobb és kevésbé megbízható; válaszd ki, mely magokat/rendszereket szeretnéd szinkronizálni</string>
+    <string name="settings_save_sync_light_states">Kicsik</string>
+    <string name="settings_save_sync_heavy_states">Nagyok</string>
+    <string name="settings_save_sync_heavy_states_warning">Ezek az állapotok egyenként körülbelül 10–20 MB helyet foglalnak. A szinkronizálásuk lassú lehet, és sok felhőtárhelyet használhat.</string>
+    <string name="settings_save_sync_light_states_all_on">Az összes kicsi bekapcsolása</string>
+    <string name="settings_save_sync_light_states_all_off">Az összes kicsi kikapcsolása</string>
     <string name="game_context_menu_add_to_favorites">Hozzáadás a kedvencekhez</string>
     <string name="game_context_menu_remove_from_favorites">Eltávolítás a kedvencek közül</string>
     <string name="game_context_menu_resume">Folytatás</string>

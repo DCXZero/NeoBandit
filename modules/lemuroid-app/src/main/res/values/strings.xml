@@ -193,6 +193,11 @@
     <string name="settings_save_sync_include_saves_description">%1$s on device</string>
     <string name="settings_save_sync_include_states">Sync states</string>
     <string name="settings_save_sync_include_states_description">More convenient, but heavier and less reliable; choose which cores/systems you want to sync</string>
+    <string name="settings_save_sync_light_states">Light</string>
+    <string name="settings_save_sync_heavy_states">Heavy</string>
+    <string name="settings_save_sync_heavy_states_warning">Each of these states takes about 10 to 20 MB. Syncing them can be slow and use a lot of your cloud storage.</string>
+    <string name="settings_save_sync_light_states_all_on">Turn on all the light ones</string>
+    <string name="settings_save_sync_light_states_all_off">Turn off all the light ones</string>
 
     <string name="game_context_menu_add_to_favorites">Add to favorites</string>
     <string name="game_context_menu_remove_from_favorites">Remove from favorites</string>

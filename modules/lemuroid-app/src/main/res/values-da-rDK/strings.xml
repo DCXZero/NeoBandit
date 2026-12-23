@@ -62,6 +62,11 @@
     <string name="settings_save_sync_include_saves_description">%1$s på enhed</string>
     <string name="settings_save_sync_include_states">Synkroniserings tilstande</string>
     <string name="settings_save_sync_include_states_description">Mere bekvemt, men tungere og mindre pålidelige; vælg hvilke kerner/systemer, du vil synkronisere</string>
+    <string name="settings_save_sync_light_states">Lette</string>
+    <string name="settings_save_sync_heavy_states">Tunge</string>
+    <string name="settings_save_sync_heavy_states_warning">Hver af disse tilstande fylder omkring 10 til 20 MB. Det kan være langsomt at synkronisere dem og bruge meget af din skyplads.</string>
+    <string name="settings_save_sync_light_states_all_on">Slå alle de lette til</string>
+    <string name="settings_save_sync_light_states_all_off">Slå alle de lette fra</string>
     <string name="game_context_menu_add_to_favorites">Tilføj til favoritter</string>
     <string name="game_context_menu_remove_from_favorites">Fjern fra Favoritter</string>
     <string name="game_context_menu_resume">Fortsæt</string>

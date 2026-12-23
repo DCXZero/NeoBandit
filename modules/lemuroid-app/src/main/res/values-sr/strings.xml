@@ -62,6 +62,11 @@
     <string name="settings_save_sync_include_saves_description">%1$s на уређају</string>
     <string name="settings_save_sync_include_states">Стања синхронизације</string>
     <string name="settings_save_sync_include_states_description">(Згодније, али ресурсно захтевније и мање поуздано) Изаберите која језгра/системе желите да синхронизујете</string>
+    <string name="settings_save_sync_light_states">Лака</string>
+    <string name="settings_save_sync_heavy_states">Тешка</string>
+    <string name="settings_save_sync_heavy_states_warning">Свако од ових стања заузима око 10 до 20 MB. Њихова синхронизација може бити спора и заузети много простора у облаку.</string>
+    <string name="settings_save_sync_light_states_all_on">Укључи сва лака</string>
+    <string name="settings_save_sync_light_states_all_off">Искључи сва лака</string>
     <string name="game_context_menu_add_to_favorites">Додајте у омиљено</string>
     <string name="game_context_menu_remove_from_favorites">Уклоните из омиљених</string>
     <string name="game_context_menu_resume">Настави</string>

@@ -62,6 +62,11 @@
     <string name="settings_save_sync_include_saves_description">%1$s na zařízení</string>
     <string name="settings_save_sync_include_states">Synchronizace stavů</string>
     <string name="settings_save_sync_include_states_description">Více pohodlné, ale těžší a méně spolehlivé; vyberte si jádro/systémy, které chcete synchronizovat</string>
+    <string name="settings_save_sync_light_states">Malé</string>
+    <string name="settings_save_sync_heavy_states">Velké</string>
+    <string name="settings_save_sync_heavy_states_warning">Každý z těchto stavů zabírá asi 10 až 20 MB. Jejich synchronizace může být pomalá a zabrat hodně místa v cloudu.</string>
+    <string name="settings_save_sync_light_states_all_on">Zapnout všechny malé</string>
+    <string name="settings_save_sync_light_states_all_off">Vypnout všechny malé</string>
     <string name="game_context_menu_add_to_favorites">Přidat do oblíbených</string>
     <string name="game_context_menu_remove_from_favorites">Odebrat z oblíbených</string>
     <string name="game_context_menu_resume">Pokračovat</string>
