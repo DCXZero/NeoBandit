@@ -44,11 +44,13 @@ jobs:
       - name: Upload the phone APK
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 30
           path: neobandit-test-arm64-v8a.apk
           archive: false
 
       - name: Upload the 32-bit APK (most TVs)
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 30
           path: neobandit-test-armeabi-v7a.apk
           archive: false
