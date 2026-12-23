@@ -19,7 +19,7 @@ import java.util.zip.ZipInputStream
  */
 object PlayCores {
     const val FOLDER = "modules/play-cores"
-    private const val REPOSITORY_URL = "https://github.com/DCaedus/Lemuroid-S/raw/cores/"
+    private const val REPOSITORY_URL = "https://github.com/DCXZero/NeoBandit/raw/cores/"
 
     /** Every module must cover the same ABIs as the app (Play rule); missing ones get a placeholder library. */
     private val ABIS = listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64")

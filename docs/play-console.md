@@ -36,7 +36,7 @@ Keep the answers in sync with [PRIVACY.md](../PRIVACY.md).
 
 - App category: **Entertainment**. Tags: Emulator, Retro games (pick the closest offered).
 - Contact email: **required and shown publicly**. Use a dedicated address, not a personal one.
-- Website: `https://github.com/DCaedus/Lemuroid-S`
+- Website: `https://dcxzero.github.io/NeoBandit/`
 - External marketing: on.
 
 ## 4. Main store listing

@@ -27,7 +27,7 @@ namespace app {
 
 namespace {
 
-constexpr const char* PAGE = "https://github.com/DCaedus/Lemuroid-S";
+constexpr const char* PAGE = "https://github.com/DCXZero/NeoBandit";
 constexpr int URL_ROLE = Qt::UserRole;
 
 QString resource(const QString& name) {

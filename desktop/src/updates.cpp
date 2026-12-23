@@ -29,7 +29,7 @@ bool Updates::isNewer(const QString& candidate, const QString& current) {
 
 void Updates::check() {
     // Not only the latest: that one may be for Android alone.
-    QNetworkRequest query(QUrl("https://api.github.com/repos/DCaedus/Lemuroid-S/releases?per_page=30"));
+    QNetworkRequest query(QUrl("https://api.github.com/repos/DCXZero/NeoBandit/releases?per_page=30"));
     query.setRawHeader("Accept", "application/vnd.github+json");
     query.setHeader(QNetworkRequest::UserAgentHeader, "NeoBandit");
     query.setTransferTimeout(20000);

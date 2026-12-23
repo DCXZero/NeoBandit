@@ -48,7 +48,7 @@ load when both devices have the same version of the core.
 
 If something goes wrong, send log.txt (Help > Show the log).
 
-NeoBandit is free software (GNU GPL version 3, see LICENSE.txt): https://github.com/DCaedus/Lemuroid-S
+NeoBandit is free software (GNU GPL version 3, see LICENSE.txt): https://github.com/DCXZero/NeoBandit
 Based on Lemuroid by Filippo Scognamiglio. The cores are libretro's, each with its own licence and source:
 https://docs.libretro.com/development/licenses/
 Built with Qt (LGPL 3, https://www.qt.io), SDL and SQLite.

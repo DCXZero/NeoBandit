@@ -89,6 +89,6 @@ NeoBandit doesn't include any games: use your own legally obtained game files.
 
 NeoBandit is an unofficial fork of Lemuroid by Swordfish90 and is not affiliated with the original project. Licensed under GPL-3.0.
 Website: https://dcxzero.github.io/NeoBandit
-Source code: https://github.com/DCaedus/Lemuroid-S
+Source code: https://github.com/DCXZero/NeoBandit
 
 NeoBandit is not affiliated with or endorsed by Nintendo, Sega, Sony, SNK, Atari or any other console maker. System names are used only to describe compatibility.

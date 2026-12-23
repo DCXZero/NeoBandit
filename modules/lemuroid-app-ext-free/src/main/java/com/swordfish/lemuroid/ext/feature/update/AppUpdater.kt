@@ -170,8 +170,8 @@ class AppUpdater(
         private const val PREF_LAST_CHECK = "update_last_check"
         private const val UPDATE_FOLDER = "updates"
         private const val MAX_NOTES_LENGTH = 800
-        private const val LATEST_RELEASE_URL = "https://api.github.com/repos/DCaedus/Lemuroid-S/releases/latest"
-        private const val RELEASES_PAGE_URL = "https://github.com/DCaedus/Lemuroid-S/releases"
+        private const val LATEST_RELEASE_URL = "https://api.github.com/repos/DCXZero/NeoBandit/releases/latest"
+        private const val RELEASES_PAGE_URL = "https://github.com/DCXZero/NeoBandit/releases"
 
         /** True if [candidate] ("1.3", "1.2.1") is a higher version than [current] ("1.2", "1.2-DEBUG"). */
         fun isNewer(
