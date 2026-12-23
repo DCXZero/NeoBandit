@@ -113,7 +113,7 @@ void Controls::setGame(const lemuroid::catalog::GameSystem* system, const lemuro
         }
     }
     keyboardGame = system != nullptr && system->id == "DOS";
-    playStation = system != nullptr && (system->id == "PSX" || system->id == "PSP");
+    keySet = system != nullptr ? keySetOf(system->id) : KeySet::Common;
 }
 
 void Controls::setConfig(ControlsConfig given) {
@@ -430,7 +430,9 @@ void Controls::send() {
             take(ofPad);
             turboHeld |= ofPad(Action::Turbo) > PRESSED;
         }
-        for (int button = 0; button < RETROPAD_BUTTONS; button++) if (ofKeys(keyedAs(Action(button), playStation)) > 0) buttons |= bit(unsigned(button));
+        for (int button = 0; button < RETROPAD_BUTTONS; button++) {
+            if (hasKeys(Action(button), keySet) && ofKeys(keyedAs(Action(button), keySet)) > 0) buttons |= bit(unsigned(button));
+        }
         take(ofKeys);
         turbo.setTurboHeld(player, turboHeld);
         buttons = withTurbo(player, remapped(player, buttons));

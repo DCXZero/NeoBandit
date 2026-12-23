@@ -17,6 +17,8 @@ enum class Action {
     RightStickLeft, RightStickRight, RightStickUp, RightStickDown,
     /** The keys of B, A, Y and X on PlayStation; gamepads have them in the same places. */
     Cross, Circle, Square, Triangle,
+    /** The same for the Nintendo 64's, which on the RetroPad are B, Y and L2. */
+    N64A, N64B, N64Z,
     Menu, FastForward, FastForwardToggle, Turbo, SaveState, LoadState, NextSlot, Screenshot, Mute, NextFilter, ShowFps, Cheats, Pause, NextDisc, FullScreen,
 };
 constexpr int ACTIONS = int(Action::FullScreen) + 1;
@@ -25,22 +27,45 @@ constexpr int FIRST_SHORTCUT = int(Action::Menu);
 
 constexpr bool isShortcut(Action action) { return int(action) >= FIRST_SHORTCUT; }
 
+/** Consoles whose controllers are so different that some buttons have keys of their own. */
+enum class KeySet { Common, PlayStation, Nintendo64 };
+KeySet keySetOf(const std::string& systemId);
+
 /** The action whose keys press a console's [button] (the RetroPad's). */
-constexpr Action keyedAs(Action button, bool playStation) {
-    if (!playStation) return button;
-    switch (button) {
-        case Action::B: return Action::Cross;
-        case Action::A: return Action::Circle;
-        case Action::Y: return Action::Square;
-        case Action::X: return Action::Triangle;
-        default: return button;
+constexpr Action keyedAs(Action button, KeySet set) {
+    if (set == KeySet::PlayStation) {
+        switch (button) {
+            case Action::B: return Action::Cross;
+            case Action::A: return Action::Circle;
+            case Action::Y: return Action::Square;
+            case Action::X: return Action::Triangle;
+            default: return button;
+        }
     }
+    if (set == KeySet::Nintendo64) {
+        switch (button) {
+            case Action::B: return Action::N64A;
+            case Action::Y: return Action::N64B;
+            case Action::L2: return Action::N64Z;
+            default: return button;
+        }
+    }
+    return button;
 }
+/** The Nintendo 64 has no A and X of the RetroPad: their keys are other buttons' there. */
+constexpr bool hasKeys(Action button, KeySet set) { return set != KeySet::Nintendo64 || (button != Action::A && button != Action::X); }
+
 /** Never used in the same game: they can have the same keys. */
 constexpr bool canShareKeys(Action a, Action b) {
-    const auto face = [](Action action) { return action == Action::B || action == Action::A || action == Action::Y || action == Action::X; };
-    const auto sony = [](Action action) { return action >= Action::Cross && action <= Action::Triangle; };
-    return (face(a) && sony(b)) || (sony(a) && face(b));
+    constexpr int COMMON = 1, SONY = 2, N64 = 4;
+    const auto usedOn = [](Action action) {
+        if (action == Action::A || action == Action::B || action == Action::X || action == Action::Y) return COMMON;
+        if (action == Action::L2) return COMMON | SONY;
+        if (action >= Action::Cross && action <= Action::Triangle) return SONY;
+        if (action >= Action::N64A && action <= Action::N64Z) return N64;
+        return COMMON | SONY | N64;
+    };
+    return (usedOn(a) & usedOn(b)) == 0;
 }
 
 /** The name kept in the settings, and the one shown. */

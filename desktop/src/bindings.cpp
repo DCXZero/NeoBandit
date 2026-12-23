@@ -23,6 +23,7 @@ constexpr std::array<Name, ACTIONS> NAMES = {{
     {"left_stick_left", "Left"}, {"left_stick_right", "Right"}, {"left_stick_up", "Up"}, {"left_stick_down", "Down"},
     {"right_stick_left", "Left"}, {"right_stick_right", "Right"}, {"right_stick_up", "Up"}, {"right_stick_down", "Down"},
     {"playstation_cross", "Cross"}, {"playstation_circle", "Circle"}, {"playstation_square", "Square"}, {"playstation_triangle", "Triangle"},
+    {"n64_a", "A on Nintendo 64"}, {"n64_b", "B on Nintendo 64"}, {"n64_z", "Z on Nintendo 64"},
     {"menu", "Game menu"}, {"fast_forward", "Fast-forward (hold)"}, {"fast_forward_toggle", "Fast-forward on/off"}, {"turbo", "Turbo (hold)"}, {"save_state", "Save state"}, {"load_state", "Load state"},
     {"next_slot", "Next state slot"}, {"screenshot", "Screenshot"}, {"mute", "Mute"}, {"next_filter", "Next video filter"}, {"show_fps", "Show FPS"},
     {"cheats", "Cheats"}, {"pause", "Pause"}, {"next_disc", "Next disc"}, {"full_screen", "Full screen"},
@@ -38,6 +39,11 @@ Bindings make(std::initializer_list<std::pair<Action, std::vector<int>>> list) {
 
 const char* actionId(Action action) { return NAMES[size_t(action)].id; }
 const char* actionName(Action action) { return NAMES[size_t(action)].name; }
+
+KeySet keySetOf(const std::string& systemId) {
+    if (systemId == "PSX" || systemId == "PSP") return KeySet::PlayStation;
+    return systemId == "N64" ? KeySet::Nintendo64 : KeySet::Common;
+}
 
 static const auto ALL = [] {
     std::array<Action, ACTIONS> actions {};
@@ -68,6 +74,7 @@ const Bindings& defaultKeys() {
         {Action::Y, {SDL_SCANCODE_C, SDL_SCANCODE_J}}, {Action::X, {SDL_SCANCODE_V, SDL_SCANCODE_I}},
         {Action::Cross, {SDL_SCANCODE_Z, SDL_SCANCODE_K}}, {Action::Square, {SDL_SCANCODE_X, SDL_SCANCODE_J}},
         {Action::Circle, {SDL_SCANCODE_C, SDL_SCANCODE_L}}, {Action::Triangle, {SDL_SCANCODE_V, SDL_SCANCODE_I}},
+        {Action::N64A, {SDL_SCANCODE_Z, SDL_SCANCODE_K}}, {Action::N64B, {SDL_SCANCODE_X, SDL_SCANCODE_J}}, {Action::N64Z, {SDL_SCANCODE_C, SDL_SCANCODE_L}},
         {Action::L, {SDL_SCANCODE_Q}}, {Action::R, {SDL_SCANCODE_E}}, {Action::L2, {SDL_SCANCODE_1}}, {Action::R2, {SDL_SCANCODE_2}},
         {Action::L3, {SDL_SCANCODE_3}}, {Action::R3, {SDL_SCANCODE_4}},
         {Action::Start, {SDL_SCANCODE_RETURN, SDL_SCANCODE_KP_ENTER}}, {Action::Select, {SDL_SCANCODE_RSHIFT, SDL_SCANCODE_BACKSPACE}},
@@ -126,6 +133,8 @@ std::string keyName(int code) {
     const auto place = SDL_Scancode(code);
     // SDL calls it Return.
     if (place == SDL_SCANCODE_RETURN) return "Enter";
+    // As on the key.
+    if (place == SDL_SCANCODE_ESCAPE) return "Esc";
     if (const auto written = writtenOn(place); !written.empty()) return written;
     const char* name = SDL_GetScancodeName(place);
     return name != nullptr && *name != 0 ? name : "Key " + std::to_string(code);

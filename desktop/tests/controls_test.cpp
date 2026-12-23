@@ -185,7 +185,7 @@ TEST_CASE_FIXTURE(Fixture, "keyboard: shorter than a frame") {
     CHECK(held[0].empty());
 }
 
-TEST_CASE_FIXTURE(Fixture, "keyboard: Z X C V on PlayStation and on the others") {
+TEST_CASE_FIXTURE(Fixture, "keyboard: Z X C V on PlayStation, on Nintendo 64 and on the others") {
     const std::array keys = {SDL_SCANCODE_Z, SDL_SCANCODE_X, SDL_SCANCODE_C, SDL_SCANCODE_V, SDL_SCANCODE_K, SDL_SCANCODE_J, SDL_SCANCODE_L, SDL_SCANCODE_I};
     const auto buttons = [&](const char* id) {
         controls.setGame(lemuroid::catalog::findSystemById(id), nullptr);
@@ -202,6 +202,18 @@ TEST_CASE_FIXTURE(Fixture, "keyboard: Z X C V on PlayStation and on the others")
     CHECK(buttons("SNES") == std::vector {A, B, Y, X, B, Y, A, X});
     // Cross, Square, Circle, Triangle.
     for (const char* id : {"PSX", "PSP"}) CHECK(buttons(id) == std::vector {B, Y, A, X, B, Y, A, X});
+    // The core's A, B and Z; V is nothing there.
+    controls.setGame(lemuroid::catalog::findSystemById("N64"), nullptr);
+    for (const auto& [place, button] : {std::pair {SDL_SCANCODE_Z, B}, {SDL_SCANCODE_X, Y}, {SDL_SCANCODE_C, int(RETRO_DEVICE_ID_JOYPAD_L2)}}) {
+        press(place);
+        CHECK(held[0] == Set {button});
+        press(place, false);
+    }
+    press(SDL_SCANCODE_KP_8);
+    CHECK(sticks[{0, libretrodroid::Input::MOTION_SOURCE_ANALOG_RIGHT}] == std::pair(0.0f, -1.0f));
+    press(SDL_SCANCODE_KP_8, false);
+    press(SDL_SCANCODE_UP);
+    CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_UP});
 }
 
 TEST_CASE_FIXTURE(Fixture, "keyboard: WASD is the stick, or the d-pad on consoles without one") {

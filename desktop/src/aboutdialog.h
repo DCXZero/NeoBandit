@@ -4,6 +4,8 @@
 
 #include <QDialog>
 
+#include "datafolder.h"
+
 namespace app {
 
 /** What this app is, with its licence and credits. */
@@ -19,6 +21,6 @@ private:
 };
 
 /** Every console the app plays, and the core that emulates it. */
-void showSystems(QWidget* parent);
+void showSystems(QWidget* parent, const DataFolder& data);
 
 } // namespace app

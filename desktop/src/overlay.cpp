@@ -14,6 +14,7 @@
 #include <iterator>
 
 #include "gl.h"
+#include "theme.h"
 
 namespace app {
 
@@ -58,14 +59,8 @@ QImage Overlay::drawn(const Notice& notice, int fontSize) {
         painter.setBrush(QColor(18, 18, 20, 230));
         painter.drawRoundedRect(QRectF(picture.rect()).adjusted(line / 2, line / 2, -line / 2, -line / 2), corner, corner);
         if (iconSize > 0) {
-            // White pictures: only how solid each point is matters.
-            auto image = QImage(QString::fromStdString(":/icons/" + notice.icon + ".png")).convertToFormat(QImage::Format_ARGB32)
-                             .scaled(iconSize, iconSize, Qt::KeepAspectRatio, Qt::SmoothTransformation).convertToFormat(QImage::Format_ARGB32);
-            const QRgb color = notice.problem ? qRgb(255, 112, 112) : qRgb(240, 240, 240);
-            for (int y = 0; y < image.height(); y++) {
-                auto* row = reinterpret_cast<QRgb*>(image.scanLine(y));
-                for (int x = 0; x < image.width(); x++) row[x] = qRgba(qRed(color), qGreen(color), qBlue(color), qAlpha(row[x]));
-            }
+            const auto image = tinted(QImage(QString::fromStdString(":/icons/" + notice.icon + ".png")).scaled(iconSize, iconSize, Qt::KeepAspectRatio, Qt::SmoothTransformation),
+                                      notice.problem ? QColor(255, 112, 112) : QColor(240, 240, 240));
             painter.drawImage(side, above + (inside - iconSize) / 2, image);
         }
         painter.translate(side + iconSize + gap, above + (inside - textHeight) / 2);
@@ -117,8 +112,8 @@ void main() { gl_FragColor = texture2D(letters, place) * opacity; }
     glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 0, nullptr);
 }
 
-void Overlay::draw(const Notice& notice, Place place, int width, int height, float opacity) {
-    if (notice.text.empty() || width <= 0 || height <= 0) return;
+int Overlay::draw(const Notice& notice, Place place, int width, int height, float opacity, int past) {
+    if (notice.text.empty() || width <= 0 || height <= 0) return past;
     const auto number = [](GLenum name) { GLint value = 0; glGetIntegerv(name, &value); return value; };
     const GLint unit = number(GL_ACTIVE_TEXTURE);
     glActiveTexture(GL_TEXTURE0);
@@ -160,7 +155,7 @@ void Overlay::draw(const Notice& notice, Place place, int width, int height, flo
     const int w = everywhere ? width : textWidth, h = everywhere ? height : textHeight;
     const int edge = fontSize / 2;
     const int x = place == Place::Center ? (width - w) / 2 : place == Place::TopRight ? width - w - edge : edge;
-    const int y = place == Place::Center ? (height - h) / 2 : place == Place::BottomLeft ? edge : height - h - edge;
+    const int y = place == Place::Center ? (height - h) / 2 : place == Place::BottomLeft ? edge + past : height - h - edge - past;
     glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
     glViewport(everywhere ? 0 : x, everywhere ? 0 : y, w, h);
     glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
@@ -191,6 +186,7 @@ void Overlay::draw(const Notice& notice, Place place, int width, int height, flo
     glBindSampler(0, GLuint(sampler));
     glBindTexture(GL_TEXTURE_2D, GLuint(bound));
     glActiveTexture(GLenum(unit));
+    return past + h + edge / 2;
 }
 
 } // namespace app

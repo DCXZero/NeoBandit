@@ -20,8 +20,7 @@ Card::Card(const QString& title) : rows(new QVBoxLayout(this)) {
     rows->setContentsMargins(16, 12, 16, 14);
     rows->setSpacing(9);
     if (title.isEmpty()) return;
-    auto* label = new QLabel("<b>" + title.toHtmlEscaped() + "</b>");
-    rows->addWidget(label);
+    heading(title);
 }
 
 void Card::row(const QString& name, QWidget* control) {
@@ -34,7 +33,12 @@ void Card::row(const QString& name, QWidget* control) {
     rows->addLayout(line);
 }
 
-void Card::heading(const QString& name) { rows->addWidget(new QLabel("<b>" + name.toHtmlEscaped() + "</b>")); }
+void Card::heading(const QString& name) {
+    auto* label = new QLabel("<b>" + name.toHtmlEscaped() + "</b>");
+    // The accent colour, as on Android.
+    label->setForegroundRole(QPalette::BrightText);
+    rows->addWidget(label);
+}
 
 void Card::add(QWidget* widget) { rows->addWidget(widget); }
 

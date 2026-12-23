@@ -161,7 +161,8 @@ private:
     std::string listened;
     /** The main keyboard's, and those of each player's own. */
     std::array<Keys, 1 + PLAYERS> keyboards;
-    bool keyboardGame = false, playStation = false;
+    bool keyboardGame = false;
+    KeySet keySet = KeySet::Common;
     bool touching = false;
     /** Held in a DOS game, with what each was when pressed: Shift may change it before it's let go. */
     std::vector<std::pair<SDL_Scancode, SDL_Keycode>> gameKeys;

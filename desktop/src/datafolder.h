@@ -13,6 +13,8 @@
  * again is in another one: the first is in Documents, which OneDrive often syncs, and that can damage a
  * database in use. Paths are UTF-8.
  */
+namespace lemuroid::catalog { struct GameSystem; }
+
 namespace app {
 
 class DataFolder {
@@ -23,6 +25,7 @@ public:
     const std::string& root() const { return path; }
     /** For games, looked in besides the user's own folders. */
     std::string roms() const;
+    std::string roms(const lemuroid::catalog::GameSystem& system) const;
     /** Makes it the first time, with a folder for each system as on Android. */
     void createRoms() const;
     std::string bios() const;

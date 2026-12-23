@@ -34,10 +34,10 @@ protected:
         QPainter painter(this);
         painter.setRenderHints(QPainter::Antialiasing | QPainter::SmoothPixmapTransform);
         if (cover.isNull()) {
-            const QPixmap icon(":/systems/" + systemGroup(*game->system) + ".png");
+            const QIcon icon(":/systems/" + systemGroup(*game->system) + ".png");
             const int side = std::min({width(), height(), 160});
             painter.setOpacity(0.5);
-            painter.drawPixmap(QRect((width() - side) / 2, (height() - side) / 2, side, side), icon);
+            icon.paint(&painter, QRect((width() - side) / 2, (height() - side) / 2, side, side));
             return;
         }
         QRect place({}, cover.size().scaled(size(), Qt::KeepAspectRatio));

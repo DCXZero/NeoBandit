@@ -4,9 +4,13 @@
 
 #include <QColor>
 #include <QIcon>
+#include <QImage>
 #include <QString>
 
 #include <vector>
+
+class QPainter;
+class QWidget;
 
 namespace app {
 
@@ -32,8 +36,14 @@ bool systemHasAccent();
 /** Again when the system's change (QStyleHints::colorSchemeChanged). */
 void applyTheme(const Look& look);
 
+/** The accent colour's light in the corners of the app's windows, as on Android. Under what they show; none on pure black. */
+void paintGlow(QPainter& painter, const QWidget& window);
+
 /** The system's accent colour is in use, and isn't the one applyTheme() found any more. */
 bool accentChanged();
+
+/** A picture whose colours don't matter, only how solid each point is, in this one. */
+QImage tinted(const QImage& mask, const QColor& color);
 
 /** One of resources/icons, always in the colour of the text around it. */
 QIcon icon(const QString& name);

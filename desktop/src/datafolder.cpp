@@ -43,11 +43,12 @@ DataFolder::DataFolder(std::string root, std::string localFolder) : path(std::mo
 void DataFolder::createRoms() const {
     std::error_code error;
     if (fs::exists(pathOf(roms()), error) || error) return;
-    for (const auto& system : lemuroid::catalog::allSystems()) created(join(roms(), system.romFolder));
+    for (const auto& system : lemuroid::catalog::allSystems()) created(roms(system));
 }
 
 std::string DataFolder::roms() const { return join(path, "ROMS"); }
 
+std::string DataFolder::roms(const lemuroid::catalog::GameSystem& system) const { return join(roms(), system.romFolder); }
 std::string DataFolder::bios() const { return join(path, "bios"); }
 std::string DataFolder::saves(const std::string& system) const { return created(join(join(path, "saves"), system)); }
 std::string DataFolder::shaderCache(const std::string& coreId) const {

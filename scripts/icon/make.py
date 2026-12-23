@@ -80,8 +80,9 @@ if os.path.isdir(ROOT+'desktop'):
     a=np.array(glow).astype(float); side=np.minimum(np.arange(714),np.arange(714)[::-1])/60
     head=nd.gaussian_filter((a[...,3]>250).astype(float),1)
     a[...,3]*=np.maximum(np.clip(side,0,1)[None,:],np.clip(head*1.6,0,1)); glow=Image.fromarray(a.round().astype('uint8'),'RGBA')
+    # app.png: About's 210 points on a 4K screen at 300%.
     fit=lambda i,z:i.resize((z,z),Image.LANCZOS)
-    fit(glow,256).save(ROOT+'desktop/resources/app.png',optimize=True)
+    fit(glow,630).save(ROOT+'desktop/resources/app.png',optimize=True)
     data=[]
     # Also what Windows asks for at 125%, 150% and so on: it would blur another.
     for z in (16,20,24,30,32,36,40,48,60,64,72,96,128,256):

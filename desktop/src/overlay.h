@@ -30,8 +30,8 @@ public:
     /** Darkens the whole picture: from 0 to 1. */
     void darken(float amount, int width, int height) { draw({.icon = {}, .text = std::to_string(amount)}, Place::Everywhere, width, height); }
 
-    /** [opacity]: from 0 to 1. */
-    void draw(const Notice& notice, Place place, int width, int height, float opacity = 1);
+    /** [opacity]: from 0 to 1. [past]: how far from the edge, for one that comes after others. Returns where the next one goes. */
+    int draw(const Notice& notice, Place place, int width, int height, float opacity = 1, int past = 0);
     /** The OpenGL context is gone, or going. */
     void forget() { texture = program = vertices = corners = 0; shown = {}; }
 

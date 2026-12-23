@@ -302,9 +302,9 @@ void GameDelegate::paintCover(QPainter& painter, const QStyleOptionViewItem& opt
         painter.setBrush(palette.color(QPalette::AlternateBase));
         painter.drawRoundedRect(place, 6, 6);
         const int side = coverSize * 2 / 5;
-        const QPixmap icon(":/systems/" + systemGroup(*game.system) + ".png");
+        const QIcon icon(":/systems/" + systemGroup(*game.system) + ".png");
         painter.setOpacity(0.6);
-        painter.drawPixmap(QRect(place.center().x() - side / 2, place.center().y() - side / 2, side, side), icon);
+        icon.paint(&painter, QRect(place.center().x() - side / 2, place.center().y() - side / 2, side, side));
         painter.setOpacity(1);
         if (covers.isDownloading(game)) {
             painter.setPen(palette.color(QPalette::PlaceholderText));

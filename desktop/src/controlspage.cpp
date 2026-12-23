@@ -83,13 +83,13 @@ std::vector<Section> buttonSections(const catalog::GameSystem* system) {
     } else {
         has.leftStick = has.rightStick = true;
     }
-    const bool sony = system != nullptr && (system->id == "PSX" || system->id == "PSP");
+    const auto keySet = system != nullptr ? keySetOf(system->id) : KeySet::Common;
     std::vector<Section> all;
     Section buttons {"Buttons", {}};
     for (const auto action : {Action::A, Action::B, Action::X, Action::Y, Action::L, Action::R, Action::L2, Action::R2, Action::L3, Action::R3, Action::Select, Action::Start}) {
         const auto button = std::ranges::find(has.buttons, int(action), &touch::ButtonName::id);
         const bool used = system == nullptr || button != has.buttons.end();
-        buttons.rows.push_back({used && system != nullptr ? buttonName(*button) : actionName(action), keyedAs(action, sony), action, used});
+        buttons.rows.push_back({used && system != nullptr ? buttonName(*button) : actionName(action), keyedAs(action, keySet), action, used});
     }
     all.push_back(std::move(buttons));
     all.push_back({"D-pad", same({Action::Up, Action::Down, Action::Left, Action::Right})});
@@ -101,6 +101,9 @@ std::vector<Section> buttonSections(const catalog::GameSystem* system) {
         // Gamepads have them in the same places.
         for (const auto action : {Action::Circle, Action::Cross, Action::Triangle, Action::Square}) own.rows.push_back({sonyName(action), action, {}});
         all.push_back(std::move(own));
+        Section n64 {"Keys on Nintendo 64", {}};
+        for (const auto action : {Action::N64A, Action::N64B, Action::N64Z}) n64.rows.push_back({actionName(action), action, {}});
+        all.push_back(std::move(n64));
     }
     return all;
 }
@@ -157,13 +160,16 @@ QPixmap symbolPicture(const QString& label, const QPalette& palette, double rati
     return drawSymbol(painter, label, {SIZE / 2.0, SIZE / 2.0}, 6.2, palette.color(QPalette::Text)) ? picture : QPixmap();
 }
 
-/** The gamepad's button for PlayStation's, which have keys of their own. */
+/** The gamepad's button for those of the PlayStation and Nintendo 64, which have keys of their own. */
 Action onGamepad(Action action) {
     switch (action) {
         case Action::Cross: return Action::B;
         case Action::Circle: return Action::A;
         case Action::Square: return Action::Y;
         case Action::Triangle: return Action::X;
+        case Action::N64A: return Action::B;
+        case Action::N64B: return Action::Y;
+        case Action::N64Z: return Action::L2;
         default: return action;
     }
 }
@@ -171,8 +177,8 @@ Action onGamepad(Action action) {
 /** On an Xbox gamepad's place for it: bottom, left, right, top; -1: it isn't one of the four. */
 int placeOnGamepad(Action action) {
     switch (action) {
-        case Action::B: case Action::Cross: return 0;
-        case Action::Y: case Action::Square: return 1;
+        case Action::B: case Action::Cross: case Action::N64A: return 0;
+        case Action::Y: case Action::Square: case Action::N64B: return 1;
         case Action::A: case Action::Circle: return 2;
         case Action::X: case Action::Triangle: return 3;
         default: return -1;
@@ -460,6 +466,7 @@ void ControlsPage::showRows() {
     const auto sections = tab == SHORTCUTS ? shortcutSections() : buttonSections(catalog::findSystemById(systems->currentData().toString().toStdString()));
     for (const auto& section : sections) {
         auto* title = new QLabel(QString("<b>%1</b>").arg(section.title));
+        title->setForegroundRole(QPalette::BrightText);
         title->setContentsMargins(0, line == 0 ? 2 : 10, 0, 2);
         grid->addWidget(title, line++, 0, 1, 4);
         for (const auto& row : section.rows) {
@@ -570,8 +577,8 @@ void ControlsPage::wait(const Place& place, bool add) {
     cancel();
     waiting = Wait {place.action, place.keyboard, add, place.name};
     showCodes();
-    say(place.keyboard ? "Press the key for " + place.name + ", or Escape to leave it as it was."
-                                    : "Press the gamepad's button for " + place.name + ", or move its stick. Escape on the keyboard leaves it as it was.");
+    say(place.keyboard ? "Press the key for " + place.name + ", or Esc to leave it as it was."
+                                    : "Press the gamepad's button for " + place.name + ", or move its stick. Esc on the keyboard leaves it as it was.");
     if (!place.keyboard) emit listen(gamepad());
 }
 
@@ -651,9 +658,9 @@ bool ControlsPage::eventFilter(QObject* object, QEvent* event) {
         cancel();
     } else if (waiting->keyboard) {
         const auto place = toSdl(key, true).key.scancode;
-        if (place == SDL_SCANCODE_UNKNOWN) say("This key can't be used. Press another, or Escape.");
+        if (place == SDL_SCANCODE_UNKNOWN) say("This key can't be used. Press another, or Esc.");
         else if (place == SDL_SCANCODE_LCTRL || place == SDL_SCANCODE_RCTRL || place == SDL_SCANCODE_LALT || place == SDL_SCANCODE_RALT)
-            say("Ctrl and Alt are for the menus. Press another key, or Escape.");
+            say("Ctrl and Alt are for the menus. Press another key, or Esc.");
         else choose(place);
     }
     return true;

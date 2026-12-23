@@ -6,6 +6,7 @@
 #include <QClipboard>
 #include <QDesktopServices>
 #include <QDialogButtonBox>
+#include <QDir>
 #include <QFile>
 #include <QFontDatabase>
 #include <QHBoxLayout>
@@ -186,24 +187,37 @@ void AboutDialog::showCredits() {
     showWindow(this, "Credits", tree, {900, 640}, "Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.");
 }
 
-void showSystems(QWidget* parent) {
-    auto* tree = sectionList({"System", "Core"});
+void showSystems(QWidget* parent, const DataFolder& data) {
+    auto* tree = sectionList({"System", "Core", {}});
     tree->setSelectionMode(QAbstractItemView::NoSelection);
     tree->setFocusPolicy(Qt::NoFocus);
     tree->setIconSize({22, 22});
     for (const auto& maker : systemsByMaker()) {
         auto* section = addSection(tree, maker.name);
+        bool second = false;
         for (const auto* system : maker.systems) {
             auto* item = new QTreeWidgetItem(section, {fullSystemName(*system), coreTitle(*system)});
             item->setIcon(0, QIcon(":/systems/" + systemGroup(*system) + ".png"));
             // Not on the core's column, which is as wide as its texts.
-            item->setSizeHint(0, {0, tree->fontMetrics().height() + 12});
+            item->setSizeHint(0, {0, tree->fontMetrics().height() + 14});
+            if (second) for (int column = 0; column < 3; column++) item->setBackground(column, tree->palette().alternateBase());
+            second = !second;
+            auto* folder = new QToolButton;
+            folder->setIcon(icon("load"));
+            folder->setIconSize({18, 18});
+            const auto path = data.roms(*system);
+            folder->setToolTip("Open its games folder:\n" + QDir::toNativeSeparators(QString::fromStdString(path)));
+            QObject::connect(folder, &QToolButton::clicked, tree, [path = QString::fromStdString(path)] {
+                QDir().mkpath(path);
+                QDesktopServices::openUrl(QUrl::fromLocalFile(path));
+            });
+            tree->setItemWidget(item, 2, folder);
         }
     }
     tree->expandAll();
     tree->header()->setStretchLastSection(false);
     tree->header()->setSectionResizeMode(0, QHeaderView::Stretch);
-    tree->header()->setSectionResizeMode(1, QHeaderView::ResizeToContents);
+    for (const int column : {1, 2}) tree->header()->setSectionResizeMode(column, QHeaderView::ResizeToContents);
     showWindow(parent, "Emulated systems", tree, {640, 620}, "Every system NeoBandit plays, and the core that emulates it.");
 }
 

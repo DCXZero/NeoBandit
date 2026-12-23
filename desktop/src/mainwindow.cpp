@@ -444,7 +444,7 @@ void MainWindow::createMenus() {
 
     auto* help = menuBar()->addMenu("&Help");
     keysAction = help->addAction("&Keys", QKeySequence(Qt::Key_F1), this, &MainWindow::showKeys);
-    help->addAction("Emulated &systems", this, [this] { showSystems(this); });
+    help->addAction("Emulated &systems", this, [this] { showSystems(this, data); });
     help->addAction("Check for &updates", this, [this] { checkForUpdates(true); });
     help->addAction("Show the &log", this, [this] { QDesktopServices::openUrl(QUrl::fromLocalFile(QString::fromStdString(data.logFile()))); });
     help->addAction("&About", this, &MainWindow::showAbout);
@@ -570,6 +570,7 @@ QWidget* MainWindow::createLibraryPage() {
     filter->setSourceModel(model);
     delegate = new GameDelegate(covers, this);
     grid = new GameGrid(delegate);
+    grid->setObjectName("games");
     grid->setUniformItemSizes(true);
     grid->setLayoutMode(QListView::Batched);
     grid->setBatchSize(500);
@@ -615,8 +616,8 @@ QWidget* MainWindow::createLibraryPage() {
     gridOrEmpty->addWidget(emptyPage);
 
     auto* right = new QWidget;
-    right->setBackgroundRole(QPalette::Base);
-    right->setAutoFillBackground(true);
+    right->setObjectName("library");
+    right->setAttribute(Qt::WA_StyledBackground);
     auto* rightLayout = new QVBoxLayout(right);
     rightLayout->setContentsMargins(0, 0, 0, 0);
     rightLayout->setSpacing(0);
@@ -1238,10 +1239,10 @@ void MainWindow::gameStarted(const QString& path, const QString& systemId, const
         // The menus went away with no hint of how to get them back.
         const auto& menu = keyboard.of(Action::Menu);
         const auto& leave = keyboard.of(Action::FullScreen);
-        std::string hint;
+        std::string keys;
         // DOS games keep the keys for themselves, except with Ctrl; Ctrl+Escape is Windows'.
-        if (!menu.empty()) hint = "Menu: " + (keyboardGame ? "Ctrl+" + keyName(menu.back()) : keyName(menu.front())) + "     ";
-        player->tell({"fullscreen", hint + "Leave full screen: " + (leave.empty() ? "Alt+Enter" : keyName(leave.front()))}, true);
+        if (!menu.empty()) keys = (keyboardGame ? "Ctrl+" + keyName(menu.back()) : keyName(menu.front())) + ": Menu\n";
+        player->hint({"fullscreen", keys + (leave.empty() ? "Alt+Enter" : keyName(leave.front())) + ": Leave full screen"});
     }
     updateCursor();
     updateActions();
@@ -1418,7 +1419,8 @@ void MainWindow::setMuted(bool mute) {
     muted = mute;
     updatePlay();
     updateActions();
-    player->tell(muted ? Notice {"mute", "Sound off"} : Notice {"sound", "Sound on"});
+    // Off, its sign shows for as long as it lasts.
+    if (!muted) player->tell({"sound", "Sound on"});
 }
 
 void MainWindow::setSlot(int chosen) {
@@ -1659,7 +1661,7 @@ void MainWindow::updatePlay() {
     qualityMenu->setEnabled(filter == "hd");
     fpsActions->actions().at(settings.fpsMode())->setChecked(true);
     auto play = settings.play();
-    if (muted) play.volume = 0;
+    play.muted = muted;
     player->setPlay(play);
     chooseMicrophone(settings.microphone().toStdString());
 }
@@ -1700,6 +1702,7 @@ void MainWindow::setFullscreen(bool full) {
     // Only for games: the library has the window's own maximize.
     if (full == fullscreen || (full && !playing)) return;
     fullscreen = full;
+    if (!fullscreen) player->hint({});
     const bool known = isFullScreen();
     if (full) {
         // The app may be closed from here.

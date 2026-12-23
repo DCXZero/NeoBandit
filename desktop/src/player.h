@@ -44,6 +44,7 @@ struct PlaySettings {
     unsigned fastForwardFps() const { return maxFps == 0 ? 60 : std::min(maxFps, 60u); }
     /** 0 to 1; and how much of it is left in fast-forward. */
     float volume = 1, fastForwardVolume = 1;
+    bool muted = false;
     unsigned fastForwardSpeed = 4;
     /** 0 (none) to 1. */
     float rumble = 0;
@@ -147,8 +148,10 @@ public:
     /** The window was uncovered: a paused game has no next picture to fill it with. */
     void drawAgain();
     void setRefreshRate(float rate);
-    /** Shows a line of text over the picture for a moment. [hint]: only if nothing else is being told. */
-    void tell(Notice notice, bool hint = false);
+    /** Shows a line of text over the picture for a moment. */
+    void tell(Notice notice);
+    /** The same, but long enough to learn it, and next to any other. Empty: takes it away. */
+    void hint(Notice notice);
 
     /** Saves and closes the game, waiting for it at most this long: the computer is turning off. */
     void closeNow(int milliseconds);
@@ -219,7 +222,7 @@ private:
     std::unique_ptr<QOpenGLContext> context;
     std::unique_ptr<Session> session;
     std::unique_ptr<Controls> controls;
-    Overlay messageText, centerText {36}, speedText, fpsOverlay {50}, shade;
+    Overlay messageText, hintText, centerText {36}, speedText, mutedText, fpsOverlay {50}, shade;
     /** Pictures being written. */
     QThreadPool writers;
     /** state-previews/<core>/<game>. */
@@ -240,8 +243,17 @@ private:
     bool runOnce = false;
     bool fastForward = false, fastHeld = false, fastLocked = false;
     Light light = Light::Dark;
-    Notice message;
-    std::chrono::steady_clock::time_point messageStart, messageEnd;
+    struct Timed {
+        Notice notice;
+        std::chrono::steady_clock::time_point start, end;
+
+        void show(Notice what, std::chrono::seconds time);
+        bool shown() const { return !notice.text.empty(); }
+        /** Its time is over: it's gone. */
+        bool ends(std::chrono::steady_clock::time_point now);
+        float opacity(std::chrono::steady_clock::time_point now) const;
+    };
+    Timed message, keysHint;
 
     std::chrono::steady_clock::time_point playingSince;
     std::chrono::steady_clock::duration played {};

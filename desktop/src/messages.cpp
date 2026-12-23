@@ -6,24 +6,19 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QMessageBox>
-#include <QPainter>
 #include <QPushButton>
 
 #include <algorithm>
 #include <vector>
+
+#include "theme.h"
 
 namespace app {
 
 namespace {
 
 QPixmap warningIcon(const QColor& color, int size, double ratio) {
-    auto image = QImage(":/icons/warning.png").scaled(QSize(size, size) * ratio, Qt::KeepAspectRatio, Qt::SmoothTransformation)
-            .convertToFormat(QImage::Format_ARGB32_Premultiplied);
-    QPainter painter(&image);
-    painter.setCompositionMode(QPainter::CompositionMode_SourceIn);
-    painter.fillRect(image.rect(), color);
-    painter.end();
-    auto result = QPixmap::fromImage(std::move(image));
+    auto result = QPixmap::fromImage(tinted(QImage(":/icons/warning.png").scaled(QSize(size, size) * ratio, Qt::KeepAspectRatio, Qt::SmoothTransformation), color));
     result.setDevicePixelRatio(ratio);
     return result;
 }

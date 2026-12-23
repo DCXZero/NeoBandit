@@ -3,13 +3,20 @@
 #include "theme.h"
 
 #include <QApplication>
-#include <QEvent>
+#include <QDialog>
 #include <QIconEngine>
+#include <QMainWindow>
 #include <QMenu>
+#include <QPaintEvent>
 #include <QPainter>
 #include <QPalette>
 #include <QStyleHints>
+
+#include <algorithm>
+#include <array>
+#include <cmath>
 #include <optional>
+#include <tuple>
 
 #ifdef _WIN32
 #include <windows.h>
@@ -65,6 +72,13 @@ constexpr Preset PRESETS[] = {
     {"purple", "Purple", {0xff7737d0, 0xffd6baff, 0xff7737d0}},
     {"pink", "Pink", {0xffc430ad, 0xffffc2eb, 0xffc430ad}},
 };
+
+/** The light behind the windows: no strength, none. */
+struct Glow {
+    QRgb window = 0, light = 0;
+    float strength = 0;
+};
+Glow glow;
 
 /** Nothing when the system's isn't used. */
 std::optional<Accent> systemInUse;
@@ -129,7 +143,7 @@ QPalette paletteOf(const Colors& c) {
 // @names are the colours above.
 const char* const STYLE = R"(
     QToolTip { background: @raised; color: @text; border: 1px solid @line; border-radius: 4px; padding: 4px; }
-    QMenuBar { background: @window; padding: 1px 6px; }
+    QMenuBar { background: transparent; padding: 1px 6px; }
     QMenuBar::item { padding: 4px 10px; border-radius: 5px; background: transparent; }
     QMenuBar::item:selected { background: @hover; }
     QMenu { background: @window; border: 1px solid @line; border-radius: 7px; padding: 5px; }
@@ -140,7 +154,8 @@ const char* const STYLE = R"(
     QMenu::icon { padding-left: 8px; }
     QMenu::indicator { width: 14px; height: 14px; left: 8px; }
 
-    QToolBar { background: @window; border: 0; border-bottom: 1px solid @line; padding: 2px 8px; spacing: 2px; }
+    QToolBar { background: transparent; border: 0; border-bottom: 1px solid @line; padding: 2px 8px; spacing: 2px; }
+    QToolBar::separator { background: @line; width: 1px; margin: 8px 5px; }
     QToolButton { border: 0; border-radius: 6px; padding: 5px 8px; background: transparent; color: @text; }
     QToolBar QToolButton { min-width: 50px; padding: 8px 4px; }
     QToolButton:hover { background: @hover; }
@@ -148,12 +163,14 @@ const char* const STYLE = R"(
     QToolButton:disabled { color: @disabled; }
     QToolButton::menu-indicator { image: none; }
 
-    QListWidget#sidebar { background: @window; outline: 0; padding: 6px; }
+    QListWidget#sidebar { background: transparent; outline: 0; padding: 6px; }
     QListWidget#sidebar::item { padding: 4px 8px; border-radius: 6px; }
     QListWidget#sidebar::item:hover:enabled:!selected { background: @hover; }
     QListWidget#sidebar::item:selected { background: @highlight; color: @highlightedText; }
     QFrame#card { background: @window; border: 1px solid @line; border-radius: 12px; }
-    QFrame#section { background: @base; border: 1px solid @line; border-radius: 10px; }
+    QWidget#library { background: @pane; }
+    QListView#games, QScrollArea, QScrollArea > QWidget > QWidget { background: transparent; }
+    QFrame#section { background: @pane; border: 1px solid @line; border-radius: 10px; }
     QPushButton#tab { background: transparent; border: 1px solid transparent; padding: 6px 16px; }
     QPushButton#tab:hover { background: @hover; }
     QPushButton#tab:checked { background: @highlight; color: @highlightedText; }
@@ -163,7 +180,7 @@ const char* const STYLE = R"(
     QTreeWidget#files::item { padding: 3px 4px; }
     QListWidget#states { background: @window; outline: 0; }
     QSplitter::handle { background: @line; }
-    QStatusBar { background: @window; color: @muted; border-top: 1px solid @line; }
+    QStatusBar { background: transparent; color: @muted; border-top: 1px solid @line; }
     QStatusBar::item { border: 0; }
 
     QPushButton { background: @raised; border: 1px solid @line; border-radius: 6px; padding: 6px 14px; }
@@ -206,7 +223,7 @@ const char* const STYLE = R"(
     QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
 )";
 
-QString styleOf(const Colors& c, bool dark) {
+QString styleOf(const Colors& c, bool dark, bool glows) {
     // The longer names first: one may start like another.
     const std::pair<const char*, QRgb> names[] = {
         {"@highlightedText", c.highlightedText}, {"@highlight", c.highlight}, {"@window", c.window}, {"@base", c.base}, {"@raised", c.raised},
@@ -214,6 +231,10 @@ QString styleOf(const Colors& c, bool dark) {
     };
     QString style = STYLE;
     for (const auto& [name, color] : names) style.replace(name, QColor::fromRgb(color).name());
+    // Lets the light through; it's a bit stronger where the window's own colour is.
+    auto pane = QColor::fromRgb(c.base);
+    if (glows) pane.setAlpha(dark ? 150 : 170);
+    style.replace("@pane", pane.name(QColor::HexArgb));
     return style.replace("@check", dark ? "check-dark" : "check-light");
 }
 
@@ -223,19 +244,13 @@ public:
     explicit TintedIcon(const QString& file) : mask(file) {}
 
     void paint(QPainter* painter, const QRect& place, QIcon::Mode mode, QIcon::State state) override {
-        const auto ratio = painter->device()->devicePixelRatio();
-        painter->drawPixmap(place, scaledPixmap(place.size() * ratio, mode, state, ratio));
+        painter->drawPixmap(place, scaledPixmap(place.size(), mode, state, painter->device()->devicePixelRatio()));
     }
     QPixmap pixmap(const QSize& size, QIcon::Mode mode, QIcon::State state) override { return scaledPixmap(size, mode, state, 1); }
-    /** [size]: in real pixels. */
     QPixmap scaledPixmap(const QSize& size, QIcon::Mode mode, QIcon::State, qreal ratio) override {
-        auto image = mask.scaled(size, Qt::KeepAspectRatio, Qt::SmoothTransformation).convertToFormat(QImage::Format_ARGB32_Premultiplied);
         const auto role = mode == QIcon::Selected ? QPalette::HighlightedText : QPalette::ButtonText;
-        QPainter painter(&image);
-        painter.setCompositionMode(QPainter::CompositionMode_SourceIn);
-        painter.fillRect(image.rect(), QApplication::palette().color(mode == QIcon::Disabled ? QPalette::Disabled : QPalette::Active, role));
-        painter.end();
-        auto result = QPixmap::fromImage(std::move(image));
+        auto result = QPixmap::fromImage(tinted(mask.scaled((QSizeF(size) * ratio).toSize(), Qt::KeepAspectRatio, Qt::SmoothTransformation),
+                                                QApplication::palette().color(mode == QIcon::Disabled ? QPalette::Disabled : QPalette::Active, role)));
         result.setDevicePixelRatio(ratio);
         return result;
     }
@@ -245,13 +260,21 @@ private:
     QImage mask;
 };
 
-/** The system draws the windows of menus and tooltips square: without its frame and background, the style's round corners show. */
-class RoundPopups : public QObject {
+/** Puts the light behind windows. And the system draws those of menus and tooltips square: without its frame and background, the style's round corners show. */
+class WindowDresser : public QObject {
 public:
     using QObject::QObject;
 
 protected:
     bool eventFilter(QObject* object, QEvent* event) override {
+        if (event->type() == QEvent::Paint && object->isWidgetType()) {
+            auto* window = static_cast<QWidget*>(object);
+            if (window->isWindow() && !window->testAttribute(Qt::WA_TranslucentBackground) && (qobject_cast<QDialog*>(window) != nullptr || qobject_cast<QMainWindow*>(window) != nullptr)) {
+                QPainter painter(window);
+                painter.setClipRegion(static_cast<QPaintEvent*>(event)->region());
+                paintGlow(painter, *window);
+            }
+        }
         if (event->type() == QEvent::Polish) {
             // The tooltips' class is Qt's own.
             auto* popup = qobject_cast<QMenu*>(object) != nullptr || object->inherits("QTipLabel") ? static_cast<QWidget*>(object) : nullptr;
@@ -285,17 +308,63 @@ void applyTheme(const Look& look) {
     const bool dark = theme == "dark" || (theme != "light" && hints->colorScheme() != Qt::ColorScheme::Light);
     systemInUse.reset();
     const auto colors = withAccent(!dark ? LIGHT : look.pureBlack ? pureBlack(DARK) : DARK, accentOf(look.color), dark);
+    glow = {};
+    if (!dark || !look.pureBlack) glow = {.window = colors.window, .light = colors.highlight, .strength = dark ? 0.3f : 0.2f};
     QApplication::setPalette(paletteOf(colors));
-    static auto* roundPopups = [] {
-        auto* filter = new RoundPopups(qApp);
+    static auto* dresser = [] {
+        auto* filter = new WindowDresser(qApp);
         qApp->installEventFilter(filter);
         return filter;
     }();
-    Q_UNUSED(roundPopups)
-    qApp->setStyleSheet(styleOf(colors, dark));
+    Q_UNUSED(dresser)
+    qApp->setStyleSheet(styleOf(colors, dark, glow.strength > 0));
+}
+
+void paintGlow(QPainter& painter, const QWidget& window) {
+    if (glow.strength <= 0) return;
+    static QPixmap picture;
+    static std::tuple<QSize, qreal, QRgb, QRgb> drawn;
+    const auto ratio = window.devicePixelRatioF();
+    const auto size = (QSizeF(window.size()) * ratio).toSize();
+    if (const std::tuple now {size, ratio, glow.window, glow.light}; now != drawn) {
+        drawn = now;
+        // Android's: an ellipse from the top left corner, and a weaker one from the bottom right.
+        const float across = 1 / (size.width() * 0.9f), down = 1 / (size.height() * 0.75f);
+        const float across2 = 1 / (size.width() * 0.8f), down2 = 1 / (size.height() * 0.6f);
+        const std::array from {float(qRed(glow.window)), float(qGreen(glow.window)), float(qBlue(glow.window))};
+        const std::array to {float(qRed(glow.light)), float(qGreen(glow.light)), float(qBlue(glow.light))};
+        QImage image(size, QImage::Format_RGB32);
+        for (int y = 0; y < size.height(); y++) {
+            auto* line = reinterpret_cast<QRgb*>(image.scanLine(y));
+            const float dy = y * down, dy2 = (size.height() - y) * down2;
+            for (int x = 0; x < size.width(); x++) {
+                const float dx = x * across, dx2 = (size.width() - x) * across2;
+                const float light = glow.strength * (std::max(0.0f, 1 - std::sqrt(dx * dx + dy * dy)) + 0.6f * std::max(0.0f, 1 - std::sqrt(dx2 * dx2 + dy2 * dy2)));
+                // Less than a step of noise: without it, so few steps so far apart are seen as bands.
+                const uint32_t mixed = (uint32_t(x) * 73856093u ^ uint32_t(y) * 19349663u) * 2654435761u;
+                const float noise = float(mixed >> 24) / 256;
+                const auto part = [&](size_t i) { return int(from[i] + (to[i] - from[i]) * light + noise); };
+                line[x] = qRgb(part(0), part(1), part(2));
+            }
+        }
+        picture = QPixmap::fromImage(std::move(image));
+        picture.setDevicePixelRatio(ratio);
+    }
+    painter.drawPixmap(0, 0, picture);
 }
 
 bool accentChanged() { return systemInUse && systemAccent() != *systemInUse; }
+
+QImage tinted(const QImage& mask, const QColor& color) {
+    // Not with QPainter's SourceIn: Qt 6.11 leaves the edges, which are half solid, as bright as the rest.
+    auto image = mask.convertToFormat(QImage::Format_ARGB32);
+    const QRgb rgb = color.rgb() & RGB_MASK;
+    for (int y = 0; y < image.height(); y++) {
+        auto* line = reinterpret_cast<QRgb*>(image.scanLine(y));
+        for (int x = 0; x < image.width(); x++) line[x] = rgb | (line[x] & ~RGB_MASK);
+    }
+    return image.convertToFormat(QImage::Format_ARGB32_Premultiplied);
+}
 
 QIcon icon(const QString& name) { return QIcon(new TintedIcon(":/icons/" + name + ".png")); }
 

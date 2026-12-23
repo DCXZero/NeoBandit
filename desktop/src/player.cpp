@@ -31,7 +31,7 @@ namespace {
 
 /** The long side of the states' pictures. */
 constexpr int PREVIEW_SIZE = 400;
-constexpr std::chrono::seconds MESSAGE_TIME {3};
+constexpr std::chrono::seconds MESSAGE_TIME {3}, HINT_TIME {12};
 
 LibretroDroid& engine() { return LibretroDroid::getInstance(); }
 
@@ -159,7 +159,7 @@ void Player::setPlay(PlaySettings settings) {
     });
 }
 
-void Player::applySound() { engine().setAudioVolume(play.volume * (fastForward ? play.fastForwardVolume : 1)); }
+void Player::applySound() { engine().setAudioVolume(play.muted ? 0 : play.volume * (fastForward ? play.fastForwardVolume : 1)); }
 
 void Player::applyRumble() {
     const bool on = play.rumble > 0 && session->game().config->rumbleSupported;
@@ -263,16 +263,36 @@ void Player::reset() {
     tell({"reset", "Reset"});
 }
 
-void Player::tell(Notice notice, bool hint) {
-    post([this, notice = std::move(notice), hint] {
-        if (!hint || message.text.empty()) show(notice);
+void Player::tell(Notice notice) {
+    post([this, notice = std::move(notice)] { show(notice); });
+}
+
+void Player::hint(Notice notice) {
+    post([this, notice = std::move(notice)] {
+        keysHint.show(notice, HINT_TIME);
+        redraw = true;
     });
 }
 
+void Player::Timed::show(Notice what, std::chrono::seconds time) {
+    notice = std::move(what);
+    start = steady_clock::now();
+    end = start + time;
+}
+
+bool Player::Timed::ends(steady_clock::time_point now) {
+    if (!shown() || now <= end) return false;
+    notice = {};
+    return true;
+}
+
+float Player::Timed::opacity(steady_clock::time_point now) const {
+    const std::chrono::duration<float> since = now - start, left = end - now;
+    return std::clamp(std::min(since.count() / 0.1f, left.count() / 0.3f), 0.0f, 1.0f);
+}
+
 void Player::show(Notice notice) {
-    message = std::move(notice);
-    messageStart = steady_clock::now();
-    messageEnd = messageStart + MESSAGE_TIME;
+    message.show(std::move(notice), MESSAGE_TIME);
     redraw = true;
 }
 
@@ -319,7 +339,7 @@ void Player::run() {
     controls = std::make_unique<Controls>();
 
     while (!quit) {
-        const bool idle = !session || (paused && !redraw && message.text.empty());
+        const bool idle = !session || (paused && !redraw && !message.shown() && !keysHint.shown());
         // Wakes now and then for gamepads that come and go; often when a button of theirs can do something.
         runCommands(!idle ? 0 : listening || !watched.empty() ? 10 : session && !inBackground ? 30 : 1000);
         if (quit) break;
@@ -330,10 +350,9 @@ void Player::run() {
             drawFrame();
         } else {
             // Paused with a message to take away later.
-            if (steady_clock::now() > messageEnd) {
-                message = {};
-                redraw = true;
-            }
+            const auto now = steady_clock::now();
+            const bool ended = message.ends(now), hintEnded = keysHint.ends(now);
+            if (ended || hintEnded) redraw = true;
             QThread::msleep(watched.empty() ? 50 : 10);
         }
         if (session && frameLimit && framesRun >= *frameLimit) {
@@ -441,7 +460,7 @@ void Player::doOpen(const Launch& launch) {
         applyRumble();
         fpsLine.clear();
         if (play.fps == PlaySettings::Fps::Detailed) stats.start(graphicsVendor);
-        message = {};
+        message = keysHint = {};
         framesTimed = framesRun = 0;
         played = {};
         playingSince = steady_clock::now();
@@ -482,8 +501,8 @@ void Player::doClose() {
     session.reset();
     controls->setGame(nullptr, nullptr);
     stats.stop();
-    for (auto* overlay : {&messageText, &centerText, &speedText, &fpsOverlay, &shade}) overlay->forget();
-    message = {};
+    for (auto* overlay : {&messageText, &hintText, &centerText, &speedText, &mutedText, &fpsOverlay, &shade}) overlay->forget();
+    message = keysHint = {};
     context->doneCurrent();
     context.reset();
     emit stopped(std::chrono::duration_cast<std::chrono::seconds>(played).count());
@@ -530,20 +549,22 @@ void Player::drawFrame() {
 
 void Player::drawTexts() {
     const auto now = steady_clock::now();
-    if (!message.text.empty() && now > messageEnd) message = {};
+    message.ends(now);
+    keysHint.ends(now);
     // Not twice under a window that darkens it too, unless the user paused it: it stays as it was.
     if (light != Light::Lit && (pausedByUser || (paused && light != Light::Covered))) shade.darken(0.7f, width, height);
     if (paused && light != Light::Lit) centerText.draw({"pause", "Paused"}, Overlay::Place::Center, width, height);
-    if (!message.text.empty()) {
-        const std::chrono::duration<float> since = now - messageStart, left = messageEnd - now;
-        // Paused, it's only drawn once.
-        const float opacity = paused ? 1 : std::clamp(std::min(since.count() / 0.1f, left.count() / 0.3f), 0.0f, 1.0f);
-        messageText.draw(message, Overlay::Place::BottomLeft, width, height, opacity);
-    }
-    // For as long as it's on, in the corner that the FPS don't use.
+    // Paused, they're only drawn once.
+    const auto opacity = [this, now](const Timed& each) { return paused ? 1 : each.opacity(now); };
+    const int above = messageText.draw(message.notice, Overlay::Place::BottomLeft, width, height, opacity(message));
+    hintText.draw(keysHint.notice, Overlay::Place::BottomLeft, width, height, opacity(keysHint), above);
+    // For as long as they're on, one under another in the corner that the FPS don't use.
+    const auto corner = play.fpsOnRight ? Overlay::Place::TopLeft : Overlay::Place::TopRight;
+    int below = 0;
     if ((fastHeld || fastLocked) && session->game().system->fastForwardSupport) {
-        speedText.draw({"fast", "x" + std::to_string(play.fastForwardSpeed)}, play.fpsOnRight ? Overlay::Place::TopLeft : Overlay::Place::TopRight, width, height);
+        below = speedText.draw({"fast", "x" + std::to_string(play.fastForwardSpeed)}, corner, width, height);
     }
+    if (play.muted) mutedText.draw({"mute", "Sound off"}, corner, width, height, 1, below);
     if (play.fps != PlaySettings::Fps::Off) fpsOverlay.draw({{}, fpsLine}, play.fpsOnRight ? Overlay::Place::TopRight : Overlay::Place::TopLeft, width, height);
 }
 
