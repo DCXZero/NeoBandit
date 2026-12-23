@@ -88,8 +88,10 @@ struct ControlsConfig {
     Bindings keyboard = defaultKeys();
     /** By kind of gamepad (Controls::Gamepad::id); the others use the default buttons. */
     std::map<std::string, Bindings> gamepads;
-    /** From 0. */
+    /** From 0; less: nobody's. */
     int keyboardPlayer = 0;
+    /** The same, for the gamepads the user chose it for, by Controls::Gamepad::key. The others take the players that are free. */
+    std::map<std::string, int> players;
 };
 
 } // namespace app

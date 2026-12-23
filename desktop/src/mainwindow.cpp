@@ -34,6 +34,7 @@
 #include <QStatusBar>
 #include <QTextBrowser>
 #include <QStyleHints>
+#include <QStyleOptionSlider>
 #include <QTimer>
 #include <QToolBar>
 #include <QToolButton>
@@ -49,6 +50,7 @@
 #include "gamemenu.h"
 #include "keys.h"
 #include "messages.h"
+#include "playersdialog.h"
 #include "platform_sdl.h"
 #include "saves/saves.h"
 #include "savesimport.h"
@@ -157,6 +159,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         // A dialog or a menu is in front.
         if (playing && ((!behindDialog && QApplication::activePopupWidget() == nullptr) || !down)) run(action, down);
     });
+    connect(&keyboards, &Keyboards::key, this, &MainWindow::keyOf);
     updateControls();
     updatePlay();
     connect(player.get(), &Player::turboChanged, this, [this](const QString& path, const QString& buttons) {
@@ -245,9 +248,16 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         if (std::exchange(updateAsked, false)) warn(parent, "Updates couldn't be checked:\n" + problem);
     });
 
-    if (!restoreGeometry(settings.windowGeometry())) resize(1100, 740);
+    if (!restoreGeometry(settings.windowGeometry())) {
+        const auto room = screen()->availableSize();
+        resize(std::min(1280, room.width()), std::min(740, room.height() - 40));
+    }
     if (isFullScreen()) showNormal();
-    if (!splitter->restoreState(settings.splitter())) splitter->setSizes({220, 590, 290});
+    if (!splitter->restoreState(settings.splitter())) {
+        // In the list, room for the whole name of 19 in 20 of the best known games, or 7 in 10 next to when it was played. The rest is for the cover.
+        const int side = sidebar->minimumWidth(), list = 640;
+        splitter->setSizes({side, list, std::max(details->minimumWidth(), width() - side - list - 2 * splitter->handleWidth())});
+    }
     updateLibrary();
     sidebar->setCurrentRow(settings.startScreen());
     updateActions();
@@ -277,23 +287,22 @@ void MainWindow::createMenus() {
     };
     auto* file = menuBar()->addMenu("&File");
     file->addAction("&Open game...", QKeySequence::Open, this, &MainWindow::chooseGame);
+    recentMenu = file->addMenu("&Recent games");
+    connect(recentMenu, &QMenu::aboutToShow, this, &MainWindow::fillRecent);
+    file->addSeparator();
     file->addAction("&Add games folder...", this, &MainWindow::addGamesFolder);
-    file->addAction("&Rescan library", QKeySequence("Ctrl+R"), this, &MainWindow::rescan);
-    file->addAction("Re&build library", this, &MainWindow::rebuildLibrary);
-    file->addAction("&Download all artwork", this, [this] { covers.downloadAll(library.games()); });
-    file->addAction("Download all &cheats", this, [this] { cheatDownloads.start(library.games()); });
-    file->addAction("Import RetroArch ar&twork...", this, &MainWindow::importCovers);
-    auto* importMenu = file->addMenu("&Import saves");
-    importMenu->addAction("From a &folder...", this, [this] {
+    file->addAction("Re&scan library", QKeySequence("Ctrl+R"), this, &MainWindow::rescan);
+    auto* importMenu = file->addMenu("&Import");
+    importMenu->addAction("Saves from a &folder...", this, [this] {
         const auto folder = QFileDialog::getExistingDirectory(this, "Choose the other emulator's folder, or the one with its saves");
         if (!folder.isEmpty()) importSaves(folder);
     });
-    importMenu->addAction("From a &ZIP file...", this, [this] {
+    importMenu->addAction("Saves from a &ZIP file...", this, [this] {
         const auto zip = QFileDialog::getOpenFileName(this, "Choose the ZIP file with the saves", {}, "ZIP files (*.zip)");
         if (!zip.isEmpty()) importSaves(zip);
     });
+    importMenu->addAction("&RetroArch artwork...", this, &MainWindow::importCovers);
     file->addSeparator();
-    file->addAction("&Settings...", QKeySequence("Ctrl+,"), this, &MainWindow::showSettings);
     file->addAction("Open the &Lemuroid-S folder", this, [this] {
         QDesktopServices::openUrl(QUrl::fromLocalFile(QString::fromStdString(data.root())));
     });
@@ -306,6 +315,8 @@ void MainWindow::createMenus() {
     pauseAction->setCheckable(true);
     fastForwardAction = keyed(gameMenu->addAction("&Fast-forward", this, &MainWindow::lockFastForward), Action::FastForwardToggle);
     fastForwardAction->setCheckable(true);
+    muteAction = keyed(gameMenu->addAction("M&ute", this, &MainWindow::setMuted), Action::Mute);
+    muteAction->setCheckable(true);
     gameMenu->addSeparator();
     gameMenu->addAction("&Save state...", this, [this] { showStates(false); });
     gameMenu->addAction("&Load state...", this, [this] { showStates(true); });
@@ -319,20 +330,16 @@ void MainWindow::createMenus() {
     }
     gameMenu->addSeparator();
     keyed(gameMenu->addAction("C&heats...", this, &MainWindow::showCheats), Action::Cheats);
-    gameMenu->addSeparator();
     keyed(gameMenu->addAction("Save a scree&nshot", this, [this] { player->saveScreenshot(); }), Action::Screenshot);
-    muteAction = keyed(gameMenu->addAction("M&ute", this, &MainWindow::setMuted), Action::Mute);
-    muteAction->setCheckable(true);
-    gameMenu->addSeparator();
     diskMenu = gameMenu->addMenu("&Disc");
     diskActions = new QActionGroup(this);
     setDisks(0, 0);
-    gameMenu->addAction("&Reset...", this, &MainWindow::askToReset);
     gameMenu->addSeparator();
+    gameMenu->addAction("&Reset...", this, &MainWindow::askToReset);
     gameMenu->addAction("&Close game...", QKeySequence("Ctrl+W"), this, &MainWindow::askToClose);
 
     auto* viewMenu = menuBar()->addMenu("&View");
-    auto* filterMenu = viewMenu->addMenu("&Video filter");
+    filterMenu = viewMenu->addMenu("&Video filter");
     filterActions = new QActionGroup(this);
     for (const auto& [id, name] : videoFilters()) {
         auto* action = filterMenu->addAction(name, this, [this, id = id] { setFilter(id); });
@@ -365,16 +372,6 @@ void MainWindow::createMenus() {
     }
     fpsMenu->addSeparator();
     keyed(fpsMenu->addAction("&Next", this, [this] { setFpsMode((settings.fpsMode() + 1) % int(fpsModes().size())); }), Action::ShowFps);
-    fpsRightAction = fpsMenu->addAction("On the &right", this, [this](bool on) { settings.setFpsOnRight(on); updatePlay(); });
-    fpsRightAction->setCheckable(true);
-    auto* maxFpsMenu = viewMenu->addMenu("&Max FPS");
-    maxFpsActions = new QActionGroup(this);
-    for (const int fps : maxFpsChoices()) {
-        auto* action = maxFpsMenu->addAction(maxFpsName(fps), this, [this, fps] { settings.setMaxFps(fps); updatePlay(); });
-        action->setCheckable(true);
-        action->setData(fps);
-        maxFpsActions->addAction(action);
-    }
     viewMenu->addSeparator();
     auto* views = new QActionGroup(this);
     for (auto* action : {gridAction, listAction}) {
@@ -398,13 +395,37 @@ void MainWindow::createMenus() {
     fullscreenAction = keyed(viewMenu->addAction("F&ull screen", this, [this] { setFullscreen(!fullscreen); }), Action::FullScreen);
     fullscreenAction->setCheckable(true);
 
+    auto* tools = menuBar()->addMenu("&Tools");
+    tools->addAction("&Settings...", QKeySequence("Ctrl+,"), this, [this] { showSettings(); });
+    tools->addAction("&Controls...", this, [this] { showSettings(true); });
+    tools->addSeparator();
+    tools->addAction("Download all &artwork", this, [this] { covers.downloadAll(library.games()); });
+    tools->addAction("Download all c&heats", this, [this] { cheatDownloads.start(library.games()); });
+    tools->addAction("&Rebuild library", this, &MainWindow::rebuildLibrary);
+
     auto* help = menuBar()->addMenu("&Help");
     keysAction = help->addAction("&Keys", QKeySequence(Qt::Key_F1), this, &MainWindow::showKeys);
     help->addAction("Check for &updates", this, [this] { checkForUpdates(true); });
     help->addAction("Show the &log", this, [this] { QDesktopServices::openUrl(QUrl::fromLocalFile(QString::fromStdString(data.logFile()))); });
     help->addAction("&About", this, &MainWindow::showAbout);
     // With the menu bar hidden (full screen) their shortcuts still work.
-    for (auto* menu : {file, gameMenu, viewMenu}) for (auto* action : menu->actions()) if (!action->shortcut().isEmpty()) addAction(action);
+    for (auto* menu : {file, gameMenu, viewMenu, tools}) for (auto* action : menu->actions()) if (!action->shortcut().isEmpty()) addAction(action);
+}
+
+/** The last ones that are still in the library. */
+void MainWindow::fillRecent() {
+    recentMenu->clear();
+    std::vector<const Game*> played;
+    for (const auto& game : library.games()) if (game.lastPlayed.isValid()) played.push_back(&game);
+    constexpr size_t MOST = 10;
+    const auto end = played.begin() + std::ptrdiff_t(std::min(MOST, played.size()));
+    std::partial_sort(played.begin(), end, played.end(), [](const auto* one, const auto* other) { return one->lastPlayed > other->lastPlayed; });
+    for (auto place = played.begin(); place != end; ++place) {
+        const auto& game = **place;
+        recentMenu->addAction(QIcon(":/systems/" + systemGroup(*game.system) + ".png"), QString(game.title).replace('&', "&&"), this,
+                              [this, path = game.path, system = game.system] { openGame(path, system); });
+    }
+    if (played.empty()) recentMenu->addAction("None yet")->setEnabled(false);
 }
 
 /** What's used most, for the library or for the game that is running; the same for both at the other end. */
@@ -420,21 +441,26 @@ void MainWindow::createToolbar() {
     };
     // The library's, the game's, the app's. They keep their places: those of no use now are grey.
     continueButton = button("play", "Continue", {}, [this] { openLastGame(); });
-    button("open", "Open game", "Play a game from anywhere", [this] { chooseGame(); });
-    button("refresh", "Rescan", "Look for new games in your folders", [this] { rescan(); });
+    button("open", "Open", "Play a game from anywhere", [this] { chooseGame(); });
     toolbar->addSeparator();
     pauseButton = button("pause", "Pause", "Pause", [this] { setPaused(!paused); });
+    fastButton = button("fast", "Fast", "Fast-forward", [this] { lockFastForward(!fastForwardLocked); });
+    // Below its button.
+    const auto popup = [this](QMenu* menu, QAction* from) {
+        const auto* place = toolbar->widgetForAction(from);
+        menu->popup(place->mapToGlobal(QPoint(0, place->height())));
+    };
     gameButtons << pauseButton
-                << button("save", "Save state", "Save state", [this] { showStates(false); })
-                << button("load", "Load state", "Load state", [this] { showStates(true); })
-                << button("camera", "Screenshot", "Save a screenshot", [this] { player->saveScreenshot(); })
+                << button("save", "Save", "Save state", [this] { showStates(false); })
+                << button("load", "Load", "Load state", [this] { showStates(true); })
                 << button("cheats", "Cheats", "Cheats", [this] { showCheats(); });
-    discButton = button("disc", "Change disc", "Change the disc, in games with several", [this] {
-        const auto* place = toolbar->widgetForAction(discButton);
-        diskMenu->popup(place->mapToGlobal(QPoint(0, place->height())));
-    });
+    filterButton = button("filter", "Filter", "Video filter", [this, popup] { popup(filterMenu, filterButton); });
+    muteButton = button("mute", "Mute", "Mute", [this] { setMuted(!muted); });
+    gameButtons << filterButton << muteButton << button("camera", "Screenshot", "Save a screenshot", [this] { player->saveScreenshot(); });
+    discButton = button("disc", "Disc", "Change the disc, in games with several", [this, popup] { popup(diskMenu, discButton); });
     gameButtons << button("reset", "Reset", "Start the game again", [this] { askToReset(); })
-                << button("close", "Close game", "Close the game", [this] { askToClose(); });
+                << button("close", "Close", "Close the game", [this] { askToClose(); });
+    for (auto* each : {fastButton, muteButton}) each->setCheckable(true);
     auto* space = new QWidget;
     space->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     toolbar->addWidget(space);
@@ -452,6 +478,11 @@ QWidget* MainWindow::createLibraryPage() {
     sidebar->setObjectName("sidebar");
     sidebar->setIconSize({22, 22});
     sidebar->setFrameShape(QFrame::NoFrame);
+    // Any system's name fits, even when its first game comes later.
+    QStringList names {"All games", "Favorites", "Recent"};
+    for (const auto& maker : systemsByMaker()) for (const auto* system : maker.systems) names << groupName(systemGroup(*system));
+    sidebar->ensurePolished();
+    sidebar->setMinimumWidth(SidebarDelegate::widthFor(names, sidebar->fontMetrics(), 22) + sidebar->verticalScrollBar()->sizeHint().width());
     connect(sidebar, &QListWidget::currentItemChanged, this, [this](QListWidgetItem* item) {
         if (item == nullptr) return;
         filter->show(GameFilter::Kind(item->data(KIND_ROLE).toInt()), item->data(GROUP_ROLE).toString());
@@ -468,6 +499,13 @@ QWidget* MainWindow::createLibraryPage() {
     sizeSlider = new QSlider(Qt::Horizontal);
     sizeSlider->setFixedWidth(120);
     sizeSlider->setToolTip("Size of the covers");
+    sizeText = new QLabel(this);
+    sizeText->setObjectName("sizeText");
+    sizeText->setAttribute(Qt::WA_TransparentForMouseEvents);
+    sizeText->hide();
+    sizeTextTimer.setSingleShot(true);
+    sizeTextTimer.setInterval(1000);
+    connect(&sizeTextTimer, &QTimer::timeout, this, [this] { sizeSlider->isSliderDown() ? sizeTextTimer.start() : sizeText->hide(); });
     connect(sizeSlider, &QSlider::valueChanged, this, &MainWindow::setCoverSize);
     heading = new QLabel;
     heading->setMinimumWidth(60);
@@ -553,6 +591,7 @@ QWidget* MainWindow::createLibraryPage() {
     connect(grid->selectionModel(), &QItemSelectionModel::currentChanged, this, &MainWindow::updateDetails);
     splitter->addWidget(details);
     splitter->setStretchFactor(1, 1);
+    splitter->setStretchFactor(2, 1);
     for (int i = 0; i < splitter->count(); i++) splitter->setCollapsible(i, false);
     updateView();
     return splitter;
@@ -652,6 +691,9 @@ void MainWindow::updateActions() {
     fastForwardAction->setChecked(fastForwardLocked);
     if (!canFastForward) fastForwardAction->setEnabled(false);
     muteAction->setChecked(muted);
+    fastButton->setEnabled(playing && canFastForward);
+    fastButton->setChecked(playing && fastForwardLocked);
+    muteButton->setChecked(playing && muted);
     // In a game it's for the menu.
     keysAction->setShortcut(playing ? QKeySequence() : QKeySequence(Qt::Key_F1));
     fullscreenAction->setChecked(fullscreen);
@@ -789,6 +831,7 @@ void MainWindow::showSettings(bool atControls) {
     connect(&dialog, &SettingsDialog::themeChanged, this, [this] { applyTheme(settings.look()); updateEmptyText(); });
     auto& controls = dialog.controls();
     connect(&controls, &ControlsPage::changed, this, &MainWindow::updateControls);
+    connect(&controls, &ControlsPage::playersAsked, &dialog, [this, &dialog] { showPlayers(&dialog); });
     connect(&controls, &ControlsPage::listen, this, [this](const QString& gamepad) { player->listenTo(gamepad.toStdString()); });
     connect(player.get(), &Player::gamepadPressed, &controls, &ControlsPage::gamepadPressed);
     connect(&controls, &ControlsPage::watch, this, [this](const QString& gamepad) { player->watchGamepad(gamepad.toStdString()); });
@@ -821,8 +864,34 @@ void MainWindow::showSettings(bool atControls) {
 }
 
 /** The keys and buttons in the settings, to the game and the menus. */
+void MainWindow::showPlayers(QWidget* parent) {
+    PlayersDialog dialog(settings, keyboards, gamepads, parent);
+    connect(&dialog, &PlayersDialog::changed, this, &MainWindow::updateControls);
+    connect(player.get(), &Player::gamepadsChanged, &dialog, &PlayersDialog::setGamepads);
+    connect(player.get(), &Player::gamepadUsed, &dialog, &PlayersDialog::showUsed);
+    connect(&keyboards, &Keyboards::key, &dialog, [&dialog](const QString& id, SDL_Scancode, bool down) { if (down) dialog.showUsed(id); });
+    dialog.exec();
+}
+
+/** Only for the game, and only when it matters which keyboard it is: gameKey() has the same keys, of all of them together. */
+void MainWindow::keyOf(const QString& keyboardId, SDL_Scancode place, bool down) {
+    if (!playing || keyboardGame || keyboardPlayers.empty()) return;
+    if (down && (pages->currentWidget() != gamePage || QApplication::activeModalWidget() != nullptr || QApplication::activePopupWidget() != nullptr ||
+                 (QGuiApplication::keyboardModifiers() & Qt::AltModifier) != 0)) return;
+    const auto own = keyboardPlayers.find(keyboardId);
+    if (own != keyboardPlayers.end() && own->second == Controls::NOBODY) return;
+    SDL_Event event {};
+    event.type = down ? SDL_EVENT_KEY_DOWN : SDL_EVENT_KEY_UP;
+    event.key.which = own != keyboardPlayers.end() ? Controls::keyboardOf(own->second) : 0;
+    event.key.scancode = place;
+    event.key.down = down;
+    player->input(event);
+}
+
 void MainWindow::updateControls() {
     keyboard = settings.keyboard();
+    keyboardPlayers.clear();
+    for (const auto& [id, number] : settings.players()) if (id.startsWith(KEYBOARD_PLAYER)) keyboardPlayers[id.mid(KEYBOARD_PLAYER.size())] = number;
     player->setControls(settings.controls());
     for (size_t i = 0; i < keyedActions.size(); i++) {
         const auto& [action, does] = keyedActions[i];
@@ -911,6 +980,20 @@ void MainWindow::setCoverSize(int size) {
     if (settings.listView()) settings.setListCoverSize(size);
     else settings.setCoverSize(size);
     updateView();
+    if (!sizeSlider->isVisible()) return;
+    // Under its handle. Not a tooltip: Qt hides them when a button is pressed.
+    QStyleOptionSlider option;
+    option.initFrom(sizeSlider);
+    option.minimum = sizeSlider->minimum();
+    option.maximum = sizeSlider->maximum();
+    option.sliderPosition = option.sliderValue = size;
+    const auto handle = sizeSlider->style()->subControlRect(QStyle::CC_Slider, &option, QStyle::SC_SliderHandle, sizeSlider);
+    sizeText->setText(QString("%1 px").arg(size));
+    sizeText->adjustSize();
+    sizeText->move(sizeSlider->mapTo(sizeText->parentWidget(), QPoint(handle.center().x() - sizeText->width() / 2, sizeSlider->height() + 4)));
+    sizeText->show();
+    sizeText->raise();
+    sizeTextTimer.start();
 }
 
 void MainWindow::changeCoverSize(int by) { sizeSlider->setValue(sizeSlider->value() + by); }
@@ -1118,7 +1201,9 @@ bool MainWindow::gameKey(const QKeyEvent& event, bool down) {
     const auto* action = keyboard.find(pressed.key.scancode);
     if (!down && !event.isAutoRepeat() && action != nullptr && *action == Action::FastForward) run(*action, false);
     const bool forMenu = alt && !everyKey;
-    if (!event.isAutoRepeat() && !(down && forMenu)) player->input(pressed);
+    // Else keyOf() gives them.
+    const bool together = keyboardGame || keyboardPlayers.empty();
+    if (together && !event.isAutoRepeat() && !(down && forMenu)) player->input(pressed);
     return !forMenu;
 }
 
@@ -1427,8 +1512,6 @@ void MainWindow::updatePlay() {
     qualityActions->actions().at(settings.hdQuality())->setChecked(true);
     qualityMenu->setEnabled(filter == "hd");
     fpsActions->actions().at(settings.fpsMode())->setChecked(true);
-    fpsRightAction->setChecked(settings.fpsOnRight());
-    for (auto* action : maxFpsActions->actions()) action->setChecked(action->data().toInt() == settings.maxFps());
     auto play = settings.play();
     if (muted) play.volume = 0;
     player->setPlay(play);

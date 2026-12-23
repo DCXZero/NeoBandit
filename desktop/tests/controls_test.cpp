@@ -71,11 +71,12 @@ struct Fixture {
 
 /** A gamepad SDL takes for a real one. */
 struct Pad {
+    const bool first;
     SDL_JoystickID id = 0;
     SDL_Joystick* joystick = nullptr;
-    Pad() {
+    explicit Pad(bool first = true) : first(first) {
         SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1");
-        REQUIRE(SDL_Init(SDL_INIT_GAMEPAD));
+        if (first) REQUIRE(SDL_Init(SDL_INIT_GAMEPAD));
         SDL_VirtualJoystickDesc desc;
         SDL_INIT_INTERFACE(&desc);
         desc.type = SDL_JOYSTICK_TYPE_GAMEPAD;
@@ -91,7 +92,7 @@ struct Pad {
     ~Pad() {
         SDL_CloseJoystick(joystick);
         SDL_DetachVirtualJoystick(id);
-        SDL_Quit();
+        if (first) SDL_Quit();
     }
     void button(int button, bool down) const { SDL_SetJoystickVirtualButton(joystick, button, down); }
     /** Triggers go from -1 to 1 before SDL makes them 0 to 1. */
@@ -350,6 +351,91 @@ TEST_CASE("gamepad") {
         pad.button(SDL_GAMEPAD_BUTTON_EAST, true);
         CHECK(next() == SDL_GAMEPAD_BUTTON_EAST);
     }
+}
+
+TEST_CASE("players: the free ones, or those the user chose") {
+    Pad first;
+    Pad second(false);
+    Fixture fixture;
+    auto& controls = fixture.controls;
+    const auto play = [&] {
+        eachEvent([&](const SDL_Event& event) { controls.handle(event); });
+        controls.send();
+    };
+    const auto players = [&] {
+        std::vector<int> all;
+        for (const auto& pad : controls.gamepads()) all.push_back(pad.player);
+        return all;
+    };
+    play();
+    REQUIRE(controls.gamepads().size() == 2);
+    // The same kind, and told apart.
+    CHECK(controls.gamepads()[0].id == controls.gamepads()[1].id);
+    CHECK(controls.gamepads()[0].key == "1234-5678-1");
+    CHECK(controls.gamepads()[1].key == "1234-5678-2");
+    CHECK(players() == std::vector {0, 1});
+
+    ControlsConfig config;
+    config.players["1234-5678-2"] = 0;
+    controls.setConfig(config);
+    CHECK(players() == std::vector {1, 0});
+    second.button(SDL_GAMEPAD_BUTTON_SOUTH, true);
+    std::string used;
+    eachEvent([&](const SDL_Event& event) { if (const auto one = controls.used(event); !one.empty()) used = one; controls.handle(event); });
+    controls.send();
+    CHECK(used == "1234-5678-2");
+    CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_B});
+    CHECK(held[1].empty());
+
+    // Both the same player.
+    config.players["1234-5678-1"] = 0;
+    controls.setConfig(config);
+    CHECK(players() == std::vector {0, 0});
+    held.clear();
+    second.button(SDL_GAMEPAD_BUTTON_SOUTH, false);
+    second.button(SDL_GAMEPAD_BUTTON_EAST, true);
+    first.button(SDL_GAMEPAD_BUTTON_NORTH, true);
+    play();
+    CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_A, RETRO_DEVICE_ID_JOYPAD_X});
+
+    // One that isn't used.
+    config.players["1234-5678-1"] = Controls::NOBODY;
+    controls.setConfig(config);
+    held.clear();
+    first.button(SDL_GAMEPAD_BUTTON_NORTH, false);
+    first.button(SDL_GAMEPAD_BUTTON_WEST, true);
+    first.button(SDL_GAMEPAD_BUTTON_GUIDE, true);
+    eachEvent([&](const SDL_Event& event) { CHECK_FALSE(controls.shortcut(event)); controls.handle(event); });
+    controls.send();
+    CHECK(held[0].empty());
+
+    // Back to automatic.
+    controls.setConfig({});
+    CHECK(players() == std::vector {1, 0});
+}
+
+TEST_CASE_FIXTURE(Fixture, "a keyboard for each player") {
+    ControlsConfig config;
+    config.keyboardPlayer = 1;
+    controls.setConfig(config);
+    // The same key on both, at once.
+    auto other = key(SDL_SCANCODE_X, true);
+    other.key.which = Controls::keyboardOf(0);
+    controls.handle(other);
+    press(SDL_SCANCODE_X);
+    CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_B});
+    CHECK(held[1] == Set {RETRO_DEVICE_ID_JOYPAD_B});
+    press(SDL_SCANCODE_X, false);
+    CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_B});
+    CHECK(held[1].empty());
+    // The main one is nobody's: the other still plays.
+    config.keyboardPlayer = Controls::NOBODY;
+    controls.setConfig(config);
+    held.clear();
+    controls.handle(other);
+    press(SDL_SCANCODE_Z);
+    CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_B});
+    CHECK(held[1].empty());
 }
 
 TEST_CASE("Turbo: held with a button, it turns that button's on; then it repeats while held") {

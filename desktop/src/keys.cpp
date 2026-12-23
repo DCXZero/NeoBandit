@@ -47,6 +47,8 @@ constexpr std::pair<quint32, SDL_Scancode> OTHERS[] = {
 #endif
 };
 
+} // namespace
+
 SDL_Scancode placeOf(quint32 native) {
 #ifdef _WIN32
     // Qt gives both bytes (0xE048), or only a mark (0x148).
@@ -59,8 +61,6 @@ SDL_Scancode placeOf(quint32 native) {
     for (const auto& [code, place] : OTHERS) if (code == native) return place;
     return SDL_SCANCODE_UNKNOWN;
 }
-
-} // namespace
 
 SDL_Event toSdl(const QKeyEvent& event, bool down) {
     SDL_Event result {};

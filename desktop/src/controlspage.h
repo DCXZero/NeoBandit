@@ -52,6 +52,8 @@ public:
 
 signals:
     void changed();
+    /** To choose who plays with what. */
+    void playersAsked();
     /** Waits for a button of this kind of gamepad; empty: no more. */
     void listen(const QString& gamepadId);
     /** Wants to know what this kind of gamepad does; empty: no more. */

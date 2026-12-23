@@ -157,6 +157,8 @@ signals:
     void gamepadsChanged(const std::vector<app::Controls::Gamepad>& gamepads);
     void gamepadPressed(int code);
     void gamepadState(const app::Controls::GamepadState& state);
+    /** While watchGamepad() watches: a button of this one (Controls::Gamepad::key), of any kind, was pressed. */
+    void gamepadUsed(const QString& key);
     /** One of the app's shortcuts, on a gamepad. */
     void shortcut(app::Action action, bool down);
     /** The game's buttons with turbo on, to give them back the next time. */

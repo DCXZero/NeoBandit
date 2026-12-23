@@ -4,6 +4,7 @@
 
 #include <QElapsedTimer>
 #include <QMainWindow>
+#include <QTimer>
 #include <QPointer>
 
 #include <atomic>
@@ -19,6 +20,7 @@
 #include "detailspanel.h"
 #include "gamelist.h"
 #include "gameview.h"
+#include "keyboards.h"
 #include "library.h"
 #include "player.h"
 #include "settings.h"
@@ -87,6 +89,9 @@ private:
     void waitFor(const QString& text, std::atomic<bool>* cancelled, const std::function<void()>& task);
     void importSaves(const QString& source);
     void importCovers();
+    void fillRecent();
+    void showPlayers(QWidget* parent);
+    void keyOf(const QString& keyboardId, SDL_Scancode place, bool down);
     /** What happens to the game's progress when it's closed. */
     QString closingText() const;
     /** Whether the user lets the running game go. */
@@ -165,6 +170,9 @@ private:
     DetailsPanel* details = nullptr;
     QAction* detailsAction = nullptr;
     QSlider* sizeSlider = nullptr;
+    /** The size, while it changes. */
+    QLabel* sizeText = nullptr;
+    QTimer sizeTextTimer;
     QLineEdit* search = nullptr;
     GameGrid* grid = nullptr;
     QLabel* empty = nullptr;
@@ -183,8 +191,6 @@ private:
     QAction* keysAction = nullptr;
     QAction* pauseAction = nullptr;
     QAction* systemFilterAction = nullptr;
-    QActionGroup* maxFpsActions = nullptr;
-    QAction* fpsRightAction = nullptr;
     QAction* fullscreenAction = nullptr;
     QAction* fastForwardAction = nullptr;
     QAction* gridAction = nullptr;
@@ -193,6 +199,11 @@ private:
     QActionGroup* qualityActions = nullptr;
     QActionGroup* fpsActions = nullptr;
     QMenu* qualityMenu = nullptr;
+    QMenu* filterMenu = nullptr;
+    QMenu* recentMenu = nullptr;
+    QAction* fastButton = nullptr;
+    QAction* filterButton = nullptr;
+    QAction* muteButton = nullptr;
     /** What the app is busy with, at the right of the status bar. */
     QWidget* activity = nullptr;
     int gamesFound = 0, coversDone = 0, coversAll = 0, cheatsDone = 0, cheatsAll = 0;
@@ -230,6 +241,9 @@ private:
 
     /** Last: it uses the view, and ends first. */
     std::unique_ptr<Player> player;
+    Keyboards keyboards {this};
+    /** Of the keyboards that have a player of their own, by id. */
+    std::map<QString, int> keyboardPlayers;
 };
 
 } // namespace app

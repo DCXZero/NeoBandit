@@ -10,6 +10,8 @@
 #include <QStandardPaths>
 #include <QStringList>
 
+#include <map>
+#include <optional>
 #include <vector>
 
 #include "bindings.h"
@@ -19,6 +21,9 @@
 #include "theme.h"
 
 namespace app {
+
+/** Before a keyboard's id, for Settings::playerOf(). */
+inline const QString KEYBOARD_PLAYER = "keyboard-";
 
 /** The user's choices, in settings.ini. Only for the window's thread. */
 class Settings {
@@ -186,12 +191,30 @@ public:
     void setKeyboard(const Bindings& keys) { setBindings("controls/keyboard/", keys, defaultKeys()); }
     Bindings gamepad(const QString& id) const { return bindings("controls/gamepad-" + id + '/', defaultButtons()); }
     void setGamepad(const QString& id, const Bindings& buttons) { setBindings("controls/gamepad-" + id + '/', buttons, defaultButtons()); }
-    int keyboardPlayer() const { return qBound(0, store.value("controls/keyboardPlayer", 0).toInt(), 3); }
+    int keyboardPlayer() const { return qBound(-1, store.value("controls/keyboardPlayer", 0).toInt(), 3); }
     void setKeyboardPlayer(int player) { store.setValue("controls/keyboardPlayer", player); }
+    /** Of a gamepad (Controls::Gamepad::key), or KEYBOARD_PLAYER and a keyboard's id; nothing: not chosen. */
+    std::optional<int> playerOf(const QString& id) const {
+        const auto value = store.value("players/" + id);
+        return value.isValid() ? std::optional(qBound(-1, value.toInt(), 3)) : std::nullopt;
+    }
+    void setPlayerOf(const QString& id, std::optional<int> player) {
+        if (player) store.setValue("players/" + id, *player);
+        else store.remove("players/" + id);
+    }
+    std::map<QString, int> players() {
+        std::map<QString, int> all;
+        store.beginGroup("players");
+        const auto ids = store.childKeys();
+        store.endGroup();
+        for (const auto& id : ids) all[id] = *playerOf(id);
+        return all;
+    }
     ControlsConfig controls() {
         ControlsConfig config;
         config.keyboard = keyboard();
         config.keyboardPlayer = keyboardPlayer();
+        for (const auto& [id, player] : players()) config.players[id.toStdString()] = player;
         store.beginGroup("controls");
         const auto groups = store.childGroups();
         store.endGroup();

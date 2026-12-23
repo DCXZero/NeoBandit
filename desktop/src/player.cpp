@@ -81,7 +81,7 @@ void Player::input(const SDL_Event& event) {
 }
 
 void Player::setControls(ControlsConfig config) {
-    post([this, config = std::move(config)] { controls->setConfig(config); });
+    post([this, config = std::move(config)] { controls->setConfig(config); emit gamepadsChanged(controls->gamepads()); });
 }
 
 void Player::listenTo(const std::string& gamepadId) {
@@ -342,6 +342,7 @@ void Player::run() {
 void Player::handleGamepads() {
     SDL_Event event;
     while (SDL_PollEvent(&event)) {
+        if (!watched.empty()) if (const auto used = controls->used(event); !used.empty()) emit gamepadUsed(QString::fromStdString(used));
         if (event.type == SDL_EVENT_GAMEPAD_ADDED || event.type == SDL_EVENT_GAMEPAD_REMOVED) {
             controls->handle(event);
             emit gamepadsChanged(controls->gamepads());

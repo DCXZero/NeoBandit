@@ -10,20 +10,20 @@ Needs 64-bit Windows 10 or 11 and a graphics driver with OpenGL 3 or newer.
 Double-click a game to play it. Ctrl+O, or dropping a file on the window, opens a game that isn't in the library.
 Games continue where you left them: right-click a game and choose Restart from the beginning to start over. The two autosaves
 from before stay in Load state, as Earlier autosave 1 and 2 (big ones, such as PSP's, keep one or none).
-Right-click a game to add it to your favorites. F1 shows the keys; during a game, F1 or Escape opens the menu. The settings are in File > Settings.
+Right-click a game to add it to your favorites. F1 shows the keys; during a game, F1 or Escape opens the menu. The settings are in Tools > Settings.
 Keys and gamepad buttons can be changed in the settings, under Controls. The picture there moves with your gamepad, to test it.
-Games start in full screen: F11 leaves it, and shows the menus. File > Settings > Video and sound turns it off.
+Games start in full screen: F11 leaves it, and shows the menus. Tools > Settings > Video and sound turns it off.
 Keyboard: WASD or the arrows to move, Z X C V for A B Y X (on PlayStation: Cross,
 Square, Circle, Triangle), or J K L I in their places on the controller, Enter is Start and Backspace is Select.
 Space held is fast-forward, and Tab turns it on and off. T held is turbo.
 F2 next video filter, F3 FPS, F4 cheats, F5 save state, F6 load state, F7 next state slot, F8 screenshot, F10 mute.
-Screenshots go to Pictures\Screenshots\Lemuroid-S; File > Settings > General changes it.
+Screenshots go to Pictures\Screenshots\Lemuroid-S; Tools > Settings > General changes it.
 Gamepads work when plugged in, before or during a game: Xbox and others with XInput, PlayStation and
 Switch (not Switch 2). Their Guide, PS or Home button opens the game's menu.
 
-Artwork is downloaded as games are shown. File > Import RetroArch artwork copies what RetroArch already has.
-Colors: File > Settings > General has the dark and light themes, the app's color and pure black.
-Nintendo DS games hear your microphone while you hold L2 (1 on the keyboard). File > Settings > Video and sound chooses
+Artwork is downloaded as games are shown. File > Import > RetroArch artwork copies what RetroArch already has.
+Colors: Tools > Settings > General has the dark and light themes, the app's color and pure black.
+Nintendo DS games hear your microphone while you hold L2 (1 on the keyboard). Tools > Settings > Video and sound chooses
 which one, or turns it off. If they hear nothing, check that Windows lets desktop apps use it: Settings > Privacy > Microphone.
 
 Cheats: F4 during a game, or Game > Cheats. RetroArch's are downloaded, and you can add or import your own.

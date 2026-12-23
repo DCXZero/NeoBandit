@@ -128,7 +128,7 @@ QPalette paletteOf(const Colors& c) {
 
 // @names are the colours above.
 const char* const STYLE = R"(
-    QToolTip { background: @raised; color: @text; border: 1px solid @line; padding: 4px; }
+    QToolTip { background: @raised; color: @text; border: 1px solid @line; border-radius: 4px; padding: 4px; }
     QMenuBar { background: @window; padding: 1px 6px; }
     QMenuBar::item { padding: 4px 10px; border-radius: 5px; background: transparent; }
     QMenuBar::item:selected { background: @hover; }
@@ -142,7 +142,7 @@ const char* const STYLE = R"(
 
     QToolBar { background: @window; border: 0; border-bottom: 1px solid @line; padding: 2px 8px; spacing: 2px; }
     QToolButton { border: 0; border-radius: 6px; padding: 5px 8px; background: transparent; color: @text; }
-    QToolBar QToolButton { min-width: 56px; padding: 8px 4px; }
+    QToolBar QToolButton { min-width: 50px; padding: 8px 4px; }
     QToolButton:hover { background: @hover; }
     QToolButton:pressed, QToolButton:checked { background: @raised; }
     QToolButton:disabled { color: @disabled; }
@@ -153,6 +153,7 @@ const char* const STYLE = R"(
     QListWidget#sidebar::item:hover:enabled:!selected { background: @hover; }
     QListWidget#sidebar::item:selected { background: @highlight; color: @highlightedText; }
     QFrame#card { background: @window; border: 1px solid @line; border-radius: 12px; }
+    QLabel#sizeText { background: @raised; border: 1px solid @line; border-radius: 6px; padding: 4px 8px; }
     QListWidget#folders { border: 1px solid @line; border-radius: 6px; padding: 4px; }
     QListWidget#states { background: @window; outline: 0; }
     QSplitter::handle { background: @line; }
@@ -238,17 +239,19 @@ private:
     QImage mask;
 };
 
-/** The system draws menus' windows square: without its frame and background, the style's round corners show. */
-class RoundMenus : public QObject {
+/** The system draws the windows of menus and tooltips square: without its frame and background, the style's round corners show. */
+class RoundPopups : public QObject {
 public:
     using QObject::QObject;
 
 protected:
     bool eventFilter(QObject* object, QEvent* event) override {
         if (event->type() == QEvent::Polish) {
-            if (auto* menu = qobject_cast<QMenu*>(object); menu != nullptr && !menu->testAttribute(Qt::WA_TranslucentBackground)) {
-                menu->setWindowFlags(menu->windowFlags() | Qt::FramelessWindowHint | Qt::NoDropShadowWindowHint);
-                menu->setAttribute(Qt::WA_TranslucentBackground);
+            // The tooltips' class is Qt's own.
+            auto* popup = qobject_cast<QMenu*>(object) != nullptr || object->inherits("QTipLabel") ? static_cast<QWidget*>(object) : nullptr;
+            if (popup != nullptr && !popup->testAttribute(Qt::WA_TranslucentBackground)) {
+                popup->setWindowFlags(popup->windowFlags() | Qt::FramelessWindowHint | Qt::NoDropShadowWindowHint);
+                popup->setAttribute(Qt::WA_TranslucentBackground);
             }
         }
         return false;
@@ -277,12 +280,12 @@ void applyTheme(const Look& look) {
     systemInUse.reset();
     const auto colors = withAccent(!dark ? LIGHT : look.pureBlack ? pureBlack(DARK) : DARK, accentOf(look.color), dark);
     QApplication::setPalette(paletteOf(colors));
-    static auto* roundMenus = [] {
-        auto* filter = new RoundMenus(qApp);
+    static auto* roundPopups = [] {
+        auto* filter = new RoundPopups(qApp);
         qApp->installEventFilter(filter);
         return filter;
     }();
-    Q_UNUSED(roundMenus)
+    Q_UNUSED(roundPopups)
     qApp->setStyleSheet(styleOf(colors, dark));
 }
 

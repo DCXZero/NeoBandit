@@ -62,6 +62,7 @@ qt_add_executable(lemuroid WIN32
         src/gamelist.cpp
         src/gamemenu.cpp
         src/gameview.cpp
+        src/keyboards.cpp
         src/keys.cpp
         src/library.cpp
         src/linuxgpu.cpp
@@ -69,6 +70,7 @@ qt_add_executable(lemuroid WIN32
         src/overlay.cpp
         src/platform_sdl.cpp
         src/player.cpp
+        src/playersdialog.cpp
         src/remapfile.cpp
         src/savesimport.cpp
         src/session.cpp
@@ -88,7 +90,7 @@ target_link_libraries(lemuroid PRIVATE libretrodroid_core lemuroid_shared SDL3::
 if(WIN32)
     # One .exe, with no other files needed.
     target_link_options(lemuroid PRIVATE -static)
-    target_link_libraries(lemuroid PRIVATE pdh)
+    target_link_libraries(lemuroid PRIVATE pdh hid)
     target_sources(lemuroid PRIVATE src/windows/lemuroid.rc)
 else()
     find_package(Threads REQUIRED)

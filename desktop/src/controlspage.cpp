@@ -253,7 +253,7 @@ QString keysHelp(const Bindings& keys) {
     row("Touch screen", "Mouse");
     return text + "</table><p>On consoles without a stick, the left stick's keys move the d-pad.<br>"
                   "DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).<br>"
-                  "Change them in File &gt; Settings &gt; Controls.</p>";
+                  "Change them in Tools &gt; Settings &gt; Controls.</p>";
 }
 
 ControlsPage::ControlsPage(Settings& settings, const std::vector<Controls::Gamepad>& gamepads, const catalog::GameSystem* system, QWidget* parent)
@@ -271,14 +271,6 @@ ControlsPage::ControlsPage(Settings& settings, const std::vector<Controls::Gamep
     top->addWidget(new QLabel("Show the buttons of"));
     top->addWidget(systems, 1);
 
-    auto* player = new QComboBox;
-    for (int i = 1; i <= Controls::PLAYERS; i++) player->addItem(QString("Keyboard (player %1)").arg(i));
-    player->setCurrentIndex(settings.keyboardPlayer());
-    player->setAccessibleName("The keyboard plays as");
-    connect(player, &QComboBox::activated, this, [this](int index) {
-        this->settings.setKeyboardPlayer(index);
-        emit changed();
-    });
     devices = new QComboBox;
     devices->setAccessibleName("Gamepad");
     connect(devices, &QComboBox::currentIndexChanged, this, [this] {
@@ -287,13 +279,13 @@ ControlsPage::ControlsPage(Settings& settings, const std::vector<Controls::Gamep
         showCodes();
         if (isVisible()) emit watch(gamepad());
     });
-    for (auto* box : {player, devices}) {
-        box->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
-        box->setMinimumContentsLength(10);
-    }
+    devices->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
+    devices->setMinimumContentsLength(10);
+    auto* keyboardTitle = new QLabel("Keyboard");
+    keyboardTitle->setAlignment(Qt::AlignCenter);
     auto* heads = new QHBoxLayout;
     heads->addStretch(4);
-    heads->addWidget(player, 5);
+    heads->addWidget(keyboardTitle, 5);
     heads->addWidget(devices, 5);
     // The list's scroll bar.
     heads->setContentsMargins(0, 0, 14, 0);
@@ -319,6 +311,13 @@ ControlsPage::ControlsPage(Settings& settings, const std::vector<Controls::Gamep
         return button;
     };
     auto* bottom = new QHBoxLayout;
+    auto* players = new QPushButton("Players...");
+    players->setAutoDefault(false);
+    connect(players, &QPushButton::clicked, this, [this] {
+        cancel();
+        emit playersAsked();
+    });
+    bottom->addWidget(players);
     bottom->addWidget(reset("Reset keyboard", true));
     resetGamepad = reset("Reset gamepad", false);
     bottom->addWidget(resetGamepad);
@@ -356,13 +355,11 @@ void ControlsPage::setGamepads(const std::vector<Controls::Gamepad>& gamepads) {
         devices->clear();
         for (const auto& pad : gamepads) {
             const auto id = QString::fromStdString(pad.id);
-            const auto name = QString::fromStdString(pad.name);
             // Two of the same kind have the same controls.
-            if (const int known = devices->findData(id); known >= 0) {
-                devices->setItemText(known, devices->itemText(known).chopped(1) + QString(", %1)").arg(pad.player + 1));
-            } else {
-                devices->addItem(QString("%1 (player %2)").arg(name).arg(pad.player + 1), id);
-            }
+            if (devices->findData(id) >= 0) continue;
+            QStringList players;
+            for (const auto& other : gamepads) if (other.id == pad.id && other.player != Controls::NOBODY) players << QString::number(other.player + 1);
+            devices->addItem(QString("%1 (%2)").arg(QString::fromStdString(pad.name), players.isEmpty() ? QString("not used") : "player " + players.join(", ")), id);
         }
         if (devices->count() == 0) devices->addItem("No gamepad connected", QString());
         devices->setCurrentIndex(std::max(0, devices->findData(before)));

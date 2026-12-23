@@ -56,13 +56,14 @@ const QStringList& hdQualities() {
     return names;
 }
 
-const std::vector<int>& maxFpsChoices() {
+static const std::vector<int>& maxFpsChoices() {
     // The usual screens' rates. Fast-forward is at most x8: 480 pictures a second in most games.
     static const std::vector<int> all = {0, 30, 60, 75, 90, 120, 144, 165, 180, 200, 240, 300, 360, 480};
     return all;
 }
 
-QString maxFpsName(int fps) { return fps == 0 ? QString("Automatic") : QString::number(fps); }
+/** 0: automatic. */
+static QString maxFpsName(int fps) { return fps == 0 ? QString("Automatic") : QString::number(fps); }
 
 const QStringList& fpsModes() {
     static const QStringList names = {"Off", "FPS and speed", "Detailed"};

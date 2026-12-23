@@ -106,6 +106,8 @@ public:
 
     using QStyledItemDelegate::QStyledItemDelegate;
     void paint(QPainter* painter, const QStyleOptionViewItem& option, const QModelIndex& index) const override;
+    /** For the longest of [names] whole, with an icon of this size and a count of up to 999. */
+    static int widthFor(const QStringList& names, const QFontMetrics& metrics, int iconSize);
 };
 
 } // namespace app

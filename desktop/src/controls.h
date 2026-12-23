@@ -21,20 +21,25 @@
 namespace app {
 
 /**
- * Keyboard, gamepads and mouse to the game's controllers. Up to four gamepads, player 1 first; the
- * keyboard is a player's too. What each key and button does is the user's choice (see bindings.h).
+ * Keyboard, gamepads and mouse to the game's controllers. Each is the player's that the user chose; else
+ * gamepads take the players that are free, the first one player 1, and the keyboard is player 1's too. What each key and button does is the user's choice (see bindings.h).
  */
 class Controls {
 public:
-    static constexpr int PLAYERS = 4;
+    static constexpr int PLAYERS = 4, NOBODY = -1;
 
     /** A gamepad that is plugged in. */
     struct Gamepad {
+        /** From 0, or NOBODY. */
         int player = 0;
         /** Its maker and model: the same for the same kind of gamepad, by cable or not. */
         std::string id, name;
         /** Whose buttons it has. */
         enum class Style { Xbox, PlayStation, Switch } style = Style::Xbox;
+        /** This one's, among others of its kind. */
+        std::string key;
+        /** From 1, among those of its kind. */
+        int number = 1;
     };
 
     /** How a gamepad is held now. */
@@ -70,6 +75,10 @@ public:
 
     /** Takes [event] if it's for the game. The mouse's place goes from 0 to 1 across the window. */
     void handle(const SDL_Event& event);
+    /** Whose the keys are, in a key event's [which]: the keyboard's that is this player's. 0: the main one's. */
+    static constexpr SDL_KeyboardID keyboardOf(int player) { return SDL_KeyboardID(player + 1); }
+    /** Which gamepad (Gamepad::key) had a button pressed in [event]; else nothing. */
+    std::string used(const SDL_Event& event);
 
     /** Sends what changed to the engine; call before each frame. */
     void send();
@@ -95,7 +104,8 @@ private:
     };
     struct Pad {
         SDL_Gamepad* gamepad = nullptr;
-        std::string id;
+        std::string id, key;
+        int number = 1, player = NOBODY;
         /** Buttons held, by SDL's number. */
         uint64_t held = 0;
         /** Axes pushed past half way, by axisCode() - FIRST_AXIS_CODE. */
@@ -113,7 +123,9 @@ private:
     const Bindings& bindingsOf(const Pad& pad) const;
     /** 0 to 1: how far the keys or buttons of [action] are pressed. */
     float amount(const Pad& pad, Action action) const;
-    float amount(Action action) const;
+    float amountOfKeys(int player, Action action) const;
+    /** Of the user's choice, or the first that is free. */
+    void givePlayers();
     uint32_t remapped(int player, uint32_t buttons) const;
     /** The buttons with turbo on, pressed and let go again and again. */
     uint32_t withTurbo(int player, uint32_t buttons);
@@ -124,7 +136,13 @@ private:
     void sendMotion(int player, unsigned source, Stick value, Stick& sent);
     void releaseTouch();
 
-    std::array<Pad, PLAYERS> pads;
+    struct Keys {
+        /** Held; and pressed since the last frame, even if they were let go. */
+        std::bitset<SDL_SCANCODE_COUNT> held, tapped;
+    };
+
+    /** More than the players: some may be nobody's, or two the same player's. */
+    std::array<Pad, 8> pads;
     std::array<Sent, PLAYERS> sent;
     std::array<const lemuroid::catalog::ControllerConfig*, PLAYERS> controllers {};
     /** Of the gamepads, pressed since the last frame: a press shorter than a frame still reaches the game. */
@@ -141,8 +159,8 @@ private:
     std::string message;
     /** The kind of gamepad listen() waits for. */
     std::string listened;
-    /** Held; and pressed since the last frame, even if they were let go. */
-    std::bitset<SDL_SCANCODE_COUNT> keys, tappedKeys;
+    /** The main keyboard's, and those of each player's own. */
+    std::array<Keys, 1 + PLAYERS> keyboards;
     bool keyboardGame = false, playStation = false;
     bool touching = false;
     /** Held in a DOS game, with what each was when pressed: Shift may change it before it's let go. */

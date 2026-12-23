@@ -251,13 +251,22 @@ void GameDelegate::paintRow(QPainter& painter, const QStyleOptionViewItem& optio
     }
 }
 
+constexpr int SIDEBAR_MARGIN = 10;
+
+int SidebarDelegate::widthFor(const QStringList& names, const QFontMetrics& metrics, int iconSize) {
+    int longest = 0;
+    for (const auto& name : names) longest = std::max(longest, metrics.horizontalAdvance(name));
+    // The rows' own margins to the edges of the list, and one more pixel for rounding.
+    return longest + metrics.horizontalAdvance("999") + iconSize + 3 * SIDEBAR_MARGIN + 13;
+}
+
 void SidebarDelegate::paint(QPainter* painter, const QStyleOptionViewItem& given, const QModelIndex& index) const {
     const auto count = index.data(CountRole).toString();
     if (count.isEmpty()) return QStyledItemDelegate::paint(painter, given, index);
     auto option = given;
     initStyleOption(&option, index);
-    const int margin = 10;
-    const int room = option.rect.width() - option.decorationSize.width() - option.fontMetrics.horizontalAdvance(count) - 4 * margin;
+    constexpr int margin = SIDEBAR_MARGIN;
+    const int room = option.rect.width() - option.decorationSize.width() - option.fontMetrics.horizontalAdvance(count) - 3 * margin;
     option.text = option.fontMetrics.elidedText(option.text, Qt::ElideRight, room);
     option.widget->style()->drawControl(QStyle::CE_ItemViewItem, &option, painter, option.widget);
     painter->save();
