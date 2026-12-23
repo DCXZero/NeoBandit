@@ -87,6 +87,13 @@ public:
     void keepGameBytes(std::unique_ptr<int8_t[]> bytes) { gameBytes = std::move(bytes); }
 
     void onSurfaceCreated();
+#ifdef LEMUROID_VULKAN
+    /** NeoBandit: before create(): games are drawn with Vulkan, on this window. */
+    void useVulkan(std::shared_ptr<const struct VulkanWindow> window) { vulkanWindow = std::move(window); }
+#endif
+    /** NeoBandit: once the game is loaded: false for OpenGL, which needs its context before
+     *  onSurfaceCreated(). It is chosen by useVulkan(), but some cores only have OpenGL. */
+    bool drawsWithVulkan() const;
     /** NeoBandit: to draw over the game's picture, from the thread that runs it. Null without a game. */
     Graphics* getGraphics() { return graphics.get(); }
     void onSurfaceChanged(unsigned int width, unsigned int height);
@@ -276,6 +283,7 @@ private:
     std::unique_ptr<Audio> audio;
     // NeoBandit: what the video draws with; it goes after it.
     std::unique_ptr<Graphics> graphics;
+    std::shared_ptr<const struct VulkanWindow> vulkanWindow;
     std::unique_ptr<Video> video;
     std::unique_ptr<FPSSync> fpsSync;
     /** Never replaced: the UI thread presses buttons at any time. */

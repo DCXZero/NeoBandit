@@ -55,6 +55,10 @@ void Environment::deinitialize() {
 
     pixelFormat = RETRO_PIXEL_FORMAT_0RGB1555;
     useHWAcceleration = false;
+    prefersVulkan = false;
+    vulkan = false;
+    negotiation = nullptr;
+    renderInterface = nullptr;
     useDepth = false;
     coreProfile = false;
     glVersion = { 0, 0 };
@@ -185,11 +189,14 @@ bool Environment::environment_handle_set_controller_info(const struct retro_cont
 
 bool Environment::environment_handle_set_hw_render(struct retro_hw_render_callback* hw_render_callback) {
     if (hw_render_callback == nullptr) return false;
-    // NeoBandit: only OpenGL is drawn here. Saying no lets the core try its next renderer (accepting
-    // Vulkan or Direct3D would crash it at its first frame).
+    // NeoBandit: saying no lets the core try its next renderer (accepting one that isn't here would
+    // crash it at its first frame).
     switch (hw_render_callback->context_type) {
         case RETRO_HW_CONTEXT_OPENGL:
         case RETRO_HW_CONTEXT_OPENGL_CORE:
+            break;
+        case RETRO_HW_CONTEXT_VULKAN:
+            if (!prefersVulkan) return false;
             break;
 #ifndef LEMUROID_DESKTOP_GL
         case RETRO_HW_CONTEXT_OPENGLES2:
@@ -206,9 +213,12 @@ bool Environment::environment_handle_set_hw_render(struct retro_hw_render_callba
     useDepth = hw_render_callback->depth;
     coreProfile = hw_render_callback->context_type == RETRO_HW_CONTEXT_OPENGL_CORE;
     glVersion = { hw_render_callback->version_major, hw_render_callback->version_minor };
-    LOGI("The core draws with OpenGL %u.%u%s", glVersion.first, glVersion.second, coreProfile ? " (core)" : "");
+    vulkan = hw_render_callback->context_type == RETRO_HW_CONTEXT_VULKAN;
+    if (vulkan) LOGI("The core draws with Vulkan");
+    else LOGI("The core draws with OpenGL %u.%u%s", glVersion.first, glVersion.second, coreProfile ? " (core)" : "");
     useStencil = hw_render_callback->stencil;
-    bottomLeftOrigin = hw_render_callback->bottom_left_origin;
+    // Vulkan's pictures start at the top.
+    bottomLeftOrigin = hw_render_callback->bottom_left_origin && !vulkan;
 
     hw_context_destroy = hw_render_callback->context_destroy;
     hw_context_reset = hw_render_callback->context_reset;
@@ -332,6 +342,10 @@ bool Environment::handle_callback_environment(unsigned cmd, void *data) {
 
         case RETRO_ENVIRONMENT_GET_PREFERRED_HW_RENDER: {
             LOGD("Called RETRO_ENVIRONMENT_GET_PREFERRED_HW_RENDER");
+            if (prefersVulkan) {
+                *((unsigned*) data) = retro_hw_context_type::RETRO_HW_CONTEXT_VULKAN;
+                return true;
+            }
 #ifdef LEMUROID_DESKTOP_GL
             *((unsigned*) data) = retro_hw_context_type::RETRO_HW_CONTEXT_OPENGL;
 #else
@@ -339,6 +353,26 @@ bool Environment::handle_callback_environment(unsigned cmd, void *data) {
 #endif
             return true;
         }
+
+        case RETRO_ENVIRONMENT_GET_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_SUPPORT: {
+            // Vulkan's second version is the last one there is.
+            auto* asked = static_cast<retro_hw_render_context_negotiation_interface*>(data);
+            if (!prefersVulkan || asked->interface_type != RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_VULKAN) return false;
+            asked->interface_version = 2;
+            return true;
+        }
+
+        case RETRO_ENVIRONMENT_SET_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE: {
+            const auto* given = static_cast<const retro_hw_render_context_negotiation_interface*>(data);
+            if (!prefersVulkan || given->interface_type != RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_VULKAN) return false;
+            negotiation = given;
+            return true;
+        }
+
+        case RETRO_ENVIRONMENT_GET_HW_RENDER_INTERFACE:
+            if (renderInterface == nullptr) return false;
+            *static_cast<const retro_hw_render_interface**>(data) = renderInterface;
+            return true;
 
         case RETRO_ENVIRONMENT_SET_HW_RENDER:
             LOGD("Called RETRO_ENVIRONMENT_SET_HW_RENDER");

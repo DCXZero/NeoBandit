@@ -33,6 +33,9 @@
 #include "core.h"
 #include "audio.h"
 #include "graphics/opengl/glgraphics.h"
+#ifdef LEMUROID_VULKAN
+#include "graphics/vulkan/vulkangraphics.h"
+#endif
 #include "video.h"
 #include "fpssync.h"
 #include "input.h"
@@ -249,6 +252,10 @@ void LibretroDroid::onSurfaceChanged(unsigned int width, unsigned int height) {
     if (video) video->updateScreenSize(width, height);
 }
 
+bool LibretroDroid::drawsWithVulkan() const {
+    return vulkanWindow != nullptr && (!Environment::getInstance().isUseHwAcceleration() || Environment::getInstance().isUseVulkan());
+}
+
 void LibretroDroid::onSurfaceCreated() {
     LOGD("Performing libretrodroid onSurfaceCreated");
     // Not while another thread unloads the core. The core's callbacks below take no lock.
@@ -262,7 +269,15 @@ void LibretroDroid::onSurfaceCreated() {
     // What was made with the old context went with it.
     if (graphics) graphics->contextLost();
     video = nullptr;
-    graphics = std::make_unique<GlGraphics>(openglESVersion);
+    graphics = nullptr;
+#ifdef LEMUROID_VULKAN
+    if (drawsWithVulkan()) {
+        const auto* negotiation = reinterpret_cast<const VulkanDevice::Negotiation*>(Environment::getInstance().isUseVulkan() ? Environment::getInstance().getNegotiation() : nullptr);
+        graphics = std::make_unique<VulkanGraphics>(vulkanWindow.get(), negotiation, Environment::getInstance().isUseVulkan());
+    }
+#endif
+    if (!graphics) graphics = std::make_unique<GlGraphics>(openglESVersion);
+    Environment::getInstance().setRenderInterface(graphics->coreInterface());
 
     Video::RenderingOptions renderingOptions {
         Environment::getInstance().isUseHwAcceleration(),
@@ -358,6 +373,7 @@ void LibretroDroid::create(
     Environment::getInstance().setLanguage(language);
     Environment::getInstance().setEnableVirtualFileSystem(enableVirtualFileSystem);
     Environment::getInstance().setEnableMicrophone(enableMicrophone);
+    Environment::getInstance().setPrefersVulkan(vulkanWindow != nullptr);
 
     openglESVersion = GLESVersion;
     screenRefreshRate = refreshRate;
@@ -389,7 +405,7 @@ void LibretroDroid::create(
     preferLowLatencyAudio = lowLatencyAudio;
 
     // HW accelerated cores are only supported on opengles 3.
-    if (Environment::getInstance().isUseHwAcceleration() && openglESVersion < 3) {
+    if (Environment::getInstance().isUseHwAcceleration() && !drawsWithVulkan() && openglESVersion < 3) {
         throw LibretroDroidError("OpenGL ES 3 is required for this Core", ERROR_GL_NOT_COMPATIBLE);
     }
 
@@ -484,6 +500,7 @@ void LibretroDroid::destroy() {
     gameContents = nullptr;
 
     freeVideo();
+    vulkanWindow = nullptr;
     core = nullptr;
     rumble = nullptr;
     fpsSync = nullptr;
@@ -651,6 +668,7 @@ void LibretroDroid::step() {
             ((paced > 0 || halfFrameRate) && !fastForwarding && i + 1 < totalRuns);
         Environment::getInstance().setVideoEnabled(!skipVideoForCurrentRun);
         input.startRun();
+        if (graphics) graphics->startCoreFrame();
         core->retro_run();
         emulatedFrames++;
     }
@@ -822,7 +840,11 @@ void LibretroDroid::handleVideoRefresh(
         // Keep the core's latest picture, shown at the end of the step. Games drawing at 30 fps only
         // send one every other frame: dropping it could leave the screen frozen while they keep
         // landing on skipped runs (fast-forward, 30 fps mode).
-        if (data == nullptr || !video || !keepSkippedPictures) return;
+        if (data == nullptr || !video) return;
+        if (!keepSkippedPictures) {
+            if (data == RETRO_HW_FRAME_BUFFER_VALID) graphics->skipCorePicture();
+            return;
+        }
         if (data == RETRO_HW_FRAME_BUFFER_VALID) {
             // Hardware-rendered: nothing is uploaded, the picture is already in the core's framebuffer.
             skippedFrame.clear();

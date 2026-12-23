@@ -41,6 +41,7 @@
 #include <vector>
 
 #include "gl.h"
+#include "graphics/vulkan/vulkanapi.h"
 #include "libretro.h"
 #include "libretrodroid.h"
 #include "headlessaudio.h"
@@ -68,6 +69,7 @@ struct Options {
     unsigned width = 640;
     unsigned height = 480;
     unsigned glesVersion = 3;
+    bool vulkan = false;
     libretrodroid::ShaderManager::Type shader = libretrodroid::ShaderManager::Type::SHADER_DEFAULT;
     std::vector<Variable> variables;
     std::vector<Press> presses;
@@ -127,6 +129,7 @@ struct Options {
         "  --expect-ram OFFSET=BYTE   the same for system RAM, OFFSET in hex (repeatable)\n"
         "  --skip-duplicates      a repeated picture isn't drawn again, as in the app\n"
         "  --immersive            the picture's colors around it\n"
+        "  --vulkan               draws with Vulkan (cores that only have OpenGL keep it)\n"
         "  --screenshot FILE.ppm  saves the last picture\n"
         "  --sram-in FILE         loads save memory before the first frame\n"
         "  --sram-out FILE        writes save memory after the last frame\n"
@@ -277,6 +280,7 @@ Options parseOptions(int argc, char** argv) {
                 usage("--expect-ram takes OFFSET=BYTE (hex)");
             }
         }
+        else if (arg == "--vulkan") options.vulkan = true;
         else if (arg == "--screenshot") options.screenshot = value();
         else if (arg == "--sram-in") options.sramIn = value();
         else if (arg == "--sram-out") options.sramOut = value();
@@ -380,17 +384,15 @@ private:
     EGLContext context = EGL_NO_CONTEXT;
 };
 
-/** The screen's pixels (RGBA, bottom row first, as OpenGL reads them). */
+/** The screen's pixels (RGBA, top row first). */
 struct Picture {
     unsigned width = 0;
     unsigned height = 0;
     std::vector<uint8_t> rgba;
 
-    static Picture read(unsigned width, unsigned height) {
+    static Picture read(libretrodroid::Graphics& graphics, unsigned width, unsigned height) {
         Picture picture { width, height, std::vector<uint8_t>(size_t(width) * height * 4) };
-        glPixelStorei(GL_PACK_ALIGNMENT, 1);
-        glBindFramebuffer(GL_FRAMEBUFFER, 0);
-        glReadPixels(0, 0, GLsizei(width), GLsizei(height), GL_RGBA, GL_UNSIGNED_BYTE, picture.rgba.data());
+        graphics.readScreen({ 0, 0, width, height }, picture.rgba.data());
         return picture;
     }
 
@@ -414,7 +416,7 @@ struct Picture {
     bool writePpm(const std::string& path) const {
         std::ofstream out(path, std::ios::binary);
         out << "P6\n" << width << " " << height << "\n255\n";
-        for (unsigned row = height; row-- > 0;) {
+        for (unsigned row = 0; row < height; row++) {
             for (unsigned column = 0; column < width; column++) {
                 const uint8_t* pixel = &rgba[(size_t(row) * width + column) * 4];
                 out.write(reinterpret_cast<const char*>(pixel), 3);
@@ -468,9 +470,8 @@ public:
     explicit Runner(const Options& runOptions) : options(runOptions) {}
 
     int run() {
-        // A member, so the context outlives ~Runner's engine teardown when a check throws.
-        context.emplace(options.width, options.height, options.glesVersion);
         auto& engine = LibretroDroid::getInstance();
+        if (options.vulkan) engine.useVulkan(std::make_shared<libretrodroid::VulkanWindow>());
 
         engine.create(
             options.glesVersion, options.core, options.systemDir, options.savesDir, options.variables,
@@ -497,6 +498,8 @@ public:
         engine.setScreenRefreshRate(options.pace() > 0 ? 1000.0f : float(fps));
         std::printf("game: %.4f fps, aspect %.4f\n", fps, engine.getAspectRatio());
 
+        // A member, so the context outlives ~Runner's engine teardown when a check throws.
+        if (!engine.drawsWithVulkan()) context.emplace(options.width, options.height, options.glesVersion);
         engine.onSurfaceCreated();
         engine.onSurfaceChanged(options.width, options.height);
         engine.resume();
@@ -530,7 +533,7 @@ public:
             if (options.checkState && frame == stateFrame) {
                 state = takeBytes(engine.serializeState());
             }
-            if (options.newSurface == frame) {
+            if (options.newSurface == frame && context) {
                 // A really new context: everything made in the old one is gone.
                 context.emplace(options.width, options.height, options.glesVersion);
                 engine.onSurfaceCreated();
@@ -655,7 +658,7 @@ public:
             passed &= ok;
         }
 
-        GLenum glError = glGetError();
+        GLenum glError = context ? glGetError() : GL_NO_ERROR;
         if (glError != GL_NO_ERROR) {
             std::printf("OpenGL error 0x%x left after the run\n", glError);
         }
@@ -676,7 +679,8 @@ private:
         auto& engine = LibretroDroid::getInstance();
         applyInput(frame);
         engine.step();
-        Picture picture = Picture::read(options.width, options.height);
+        Picture picture = Picture::read(*engine.getGraphics(), options.width, options.height);
+        engine.getGraphics()->present();
         uint64_t hash = picture.hash();
         pictureHashes.insert(hash);
 

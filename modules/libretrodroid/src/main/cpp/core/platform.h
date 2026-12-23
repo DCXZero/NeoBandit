@@ -39,6 +39,11 @@ void log(LogLevel level, const char* tag, const char* format, va_list args);
 /** The graphics driver's function for [symbol], for hardware-rendered cores. */
 retro_proc_address_t glProcAddress(const char* symbol);
 
+#ifdef LEMUROID_VULKAN
+/** The Vulkan library's vkGetInstanceProcAddr. Null: there is no Vulkan. */
+void* vulkanLoader();
+#endif
+
 /** The audio output of this system (sound card, Oboe...). Never null. */
 std::unique_ptr<AudioOutput> createAudioOutput();
 

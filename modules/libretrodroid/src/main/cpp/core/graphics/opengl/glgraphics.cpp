@@ -247,7 +247,7 @@ GlGraphics::GlGraphics(int version) : version(version) {
     glUseProgram(0);
 }
 
-GlGraphics::~GlGraphics() = default;
+GlGraphics::~GlGraphics() { freeShaders(); }
 
 void GlGraphics::setScreenSize(unsigned, unsigned height) { screenHeight = height; }
 

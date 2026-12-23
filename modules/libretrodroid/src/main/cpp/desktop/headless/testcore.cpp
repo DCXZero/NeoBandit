@@ -5,7 +5,9 @@
 //
 // A game whose file name contains "refuse" isn't loaded. One containing "hardware" is drawn with OpenGL
 // ES 3 into the framebuffer asked for once, at the start, as mupen64plus does; with "bigger" too,
-// at twice the size it announced, as vecx does. One containing "still"
+// at twice the size it announced, as vecx does. If the app prefers Vulkan it's drawn with it (see
+// testcorevulkan.h for "negotiate1", "negotiate2", "commands" and "semaphores"), unless the name
+// contains "opengl". One containing "still"
 // draws its picture once and then repeats it (no new data), as many cores do. One containing "wide" becomes
 // four times as wide as it's tall during the game. TEST_CORE_NAME changes the
 // core's name; a state of the wrong size aborts. Compiled against libretro.h only.
@@ -20,6 +22,7 @@
 #include <cstring>
 
 #include "libretro.h"
+#include "testcorevulkan.h"
 
 namespace {
 
@@ -36,6 +39,7 @@ uint8_t* memory = nullptr;
 size_t memorySize = 0;
 uint16_t* picture = nullptr;
 bool hardware = false;
+bool vulkan = false;
 bool bigger = false;
 bool still = false;
 bool wide = false;
@@ -63,6 +67,7 @@ void glFunction(T& function, const char* name) {
 }
 
 void contextReset() {
+    if (vulkan) return vulkanReset(environment, WIDTH * (bigger ? 2 : 1), HEIGHT * (bigger ? 2 : 1));
     glFunction(bindFramebuffer, "glBindFramebuffer");
     glFunction(clearColor, "glClearColor");
     glFunction(clearBuffers, "glClear");
@@ -72,11 +77,21 @@ void contextReset() {
     // Only once, also after a lost graphics context.
     if (hwFramebuffer == 0) hwFramebuffer = unsigned(hw.get_current_framebuffer());
 }
-void contextDestroy() {}
+void contextDestroy() {
+    if (vulkan) vulkanDestroy();
+}
 
 /** Two colours that change every frame. */
 void drawHardware() {
     constexpr unsigned FRAMEBUFFER = 0x8D40, COLOR_BIT = 0x4000, SCISSOR_TEST = 0x0C11;
+    if (vulkan) {
+        const float light = float(frame % 50 + 50) / 100.0f;
+        // The same as below, from the top.
+        const int top = bigger ? 30 : HEIGHT - 80;
+        vulkanDraw({light, 0.2f, 0.1f, 1.0f}, {0.1f, 0.9f, light, 1.0f}, bigger ? 170 : 20, top, bigger ? 100 : 60, bigger ? 80 : 60);
+        videoRefresh(RETRO_HW_FRAME_BUFFER_VALID, WIDTH * (bigger ? 2 : 1), HEIGHT * (bigger ? 2 : 1), 0);
+        return;
+    }
     bindFramebuffer(FRAMEBUFFER, hwFramebuffer);
     clearColor(float(frame % 50 + 50) / 100.0f, 0.2f, 0.1f, 1.0f);
     clearBuffers(COLOR_BIT);
@@ -153,22 +168,28 @@ void retro_get_system_av_info(retro_system_av_info* info) {
 
 bool retro_load_game(const retro_game_info* game) {
     if (game != nullptr && game->path != nullptr && std::strstr(game->path, "refuse")) return false;
-    retro_hw_render_callback vulkan {};
-    vulkan.context_type = RETRO_HW_CONTEXT_VULKAN;
-    ram[2] = !environment(RETRO_ENVIRONMENT_SET_HW_RENDER, &vulkan);
+    unsigned preferred = RETRO_HW_CONTEXT_OPENGLES3;
+    environment(RETRO_ENVIRONMENT_GET_PREFERRED_HW_RENDER, &preferred);
+    // Without it, asking is refused.
+    retro_hw_render_callback other {};
+    other.context_type = RETRO_HW_CONTEXT_VULKAN;
+    ram[2] = preferred == RETRO_HW_CONTEXT_VULKAN || !environment(RETRO_ENVIRONMENT_SET_HW_RENDER, &other);
     hardware = game != nullptr && game->path != nullptr && std::strstr(game->path, "hardware");
     still = game != nullptr && game->path != nullptr && std::strstr(game->path, "still");
     wide = game != nullptr && game->path != nullptr && std::strstr(game->path, "wide");
     bigger = hardware && std::strstr(game->path, "bigger") != nullptr;
     if (hardware) {
-        unsigned preferred = RETRO_HW_CONTEXT_OPENGLES3;
-        environment(RETRO_ENVIRONMENT_GET_PREFERRED_HW_RENDER, &preferred);
+        const auto wants = [game](const char* what) { return std::strstr(game->path, what) != nullptr; };
+        // A core without Vulkan.
+        if (wants("opengl") && preferred == RETRO_HW_CONTEXT_VULKAN) preferred = RETRO_HW_CONTEXT_OPENGL;
+        vulkan = preferred == RETRO_HW_CONTEXT_VULKAN;
         hw.context_type = retro_hw_context_type(preferred);
         hw.context_reset = contextReset;
         hw.context_destroy = contextDestroy;
         hw.bottom_left_origin = true;
         hw.depth = hw.stencil = true;
         if (!environment(RETRO_ENVIRONMENT_SET_HW_RENDER, &hw)) return false;
+        if (vulkan) vulkanNegotiate(environment, {wants("negotiate1") ? 1u : wants("negotiate2") ? 2u : 0u, wants("commands"), wants("semaphores")});
     }
     loaded = true;
     return true;
@@ -188,7 +209,7 @@ void retro_run() {
         info.timing = { 50.0, 32000.0 };
         environment(RETRO_ENVIRONMENT_SET_SYSTEM_AV_INFO, &info);
     }
-    if (hardware && !bigger && frame == 80) {
+    if (hardware && !vulkan && !bigger && frame == 80) {
         // A new picture size during the game.
         retro_game_geometry geometry { WIDTH * 2, HEIGHT * 2, WIDTH * 2, HEIGHT * 2, 0.0f };
         environment(RETRO_ENVIRONMENT_SET_GEOMETRY, &geometry);

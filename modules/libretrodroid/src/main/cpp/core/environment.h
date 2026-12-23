@@ -108,6 +108,15 @@ public:
     const struct retro_disk_control_callback* getRetroDiskControlCallback() const;
     retro_keyboard_event_t getKeyboardCallback() const;
 
+    /** Before the core is loaded: it may draw with Vulkan, and does if it can. */
+    void setPrefersVulkan(bool value) { prefersVulkan = value; }
+    /** Known once the game is loaded. */
+    bool isUseVulkan() const { return useHWAcceleration && vulkan; }
+    /** How the core wants its graphics card set up; null if it doesn't mind. */
+    const retro_hw_render_context_negotiation_interface* getNegotiation() const { return negotiation; }
+    /** What the core draws through: before its context reset. */
+    void setRenderInterface(const retro_hw_render_interface* value) { renderInterface = value; }
+
     int getPixelFormat() const;
     bool isUseHwAcceleration() const;
     bool isUseDepth() const;
@@ -165,6 +174,10 @@ private:
 
     int pixelFormat = RETRO_PIXEL_FORMAT_0RGB1555;
     bool useHWAcceleration = false;
+    bool prefersVulkan = false;
+    bool vulkan = false;
+    const retro_hw_render_context_negotiation_interface* negotiation = nullptr;
+    const retro_hw_render_interface* renderInterface = nullptr;
     bool useDepth = false;
     bool coreProfile = false;
     std::pair<unsigned, unsigned> glVersion { 0, 0 };

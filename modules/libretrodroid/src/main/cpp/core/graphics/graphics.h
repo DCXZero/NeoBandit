@@ -22,6 +22,8 @@
 #include <string>
 #include <unordered_map>
 
+#include "libretro.h"
+
 namespace libretrodroid {
 
 // NeoBandit: the little of a graphics API that the engine and the apps draw with. Everything goes
@@ -118,6 +120,10 @@ public:
     virtual void draw(const Draw& draw) = 0;
     /** What the screen has now: rows of RGBA, the top one first. The area must be inside it. */
     virtual void readScreen(const Area& area, uint8_t* pixels) = 0;
+    /** Shows the screen on the window, for the APIs that do it themselves (with OpenGL, the app does). */
+    virtual void present() {}
+    /** The driver gave up: nothing more is drawn. */
+    virtual bool isBroken() const { return false; }
 
     /** Over the screen's picture. */
     void drawOver(const Picture& picture, const Area& area, float opacity);
@@ -128,11 +134,13 @@ public:
     virtual void setCoreScreen(unsigned width, unsigned height, bool depth, bool stencil) = 0;
     /** The picture the core just finished. Null: there is none. */
     virtual Picture* corePicture(unsigned width, unsigned height) = 0;
+    /** The core finished one that is neither shown nor kept. */
+    virtual void skipCorePicture() {}
     virtual uintptr_t coreFramebuffer() { return 0; }
+    /** What the core draws through, for the APIs that need more than a framebuffer. */
+    virtual const retro_hw_render_interface* coreInterface() { return nullptr; }
     /** Before the core runs a frame. */
     virtual void startCoreFrame() {}
-    /** The core finished a picture that isn't shown. */
-    virtual void skipCoreFrame() {}
 
     /** Before and after drawing outside the core's own calls: it finds everything as it left it. */
     virtual void saveCoreState() {}
@@ -140,6 +148,10 @@ public:
 
     /** The API's context is gone, and with it all that was made: nothing is freed any more. */
     virtual void contextLost() {}
+
+protected:
+    /** Before the API is gone. */
+    void freeShaders() { overShader.reset(); }
 
 private:
     std::unique_ptr<Shader> overShader;

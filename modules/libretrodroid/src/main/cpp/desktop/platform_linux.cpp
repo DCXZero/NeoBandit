@@ -17,6 +17,7 @@
 // Logs go to stderr; LEMUROID_LOG=debug|info|warn|error picks the lowest level shown (default warn).
 
 #include <EGL/egl.h>
+#include <dlfcn.h>
 
 #include <algorithm>
 #include <cstdio>
@@ -80,6 +81,11 @@ void log(LogLevel level, const char* tag, const char* format, va_list args) {
 
 retro_proc_address_t glProcAddress(const char* symbol) {
     return eglGetProcAddress(symbol);
+}
+
+void* vulkanLoader() {
+    static void* const library = dlopen("libvulkan.so.1", RTLD_NOW);
+    return library != nullptr ? dlsym(library, "vkGetInstanceProcAddr") : nullptr;
 }
 
 std::unique_ptr<AudioOutput> createAudioOutput() {
