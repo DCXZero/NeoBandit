@@ -51,7 +51,7 @@ class NotificationsManager(
         return builder.build()
     }
 
-    /** Lemuroid-S: shown while "Import Saves from other Emulators" runs, like the ROMs scan. */
+    /** NeoBandit: shown while "Import Saves from other Emulators" runs, like the ROMs scan. */
     fun savesImportNotification(): Notification {
         createDefaultNotificationChannel()
         return NotificationCompat
@@ -101,7 +101,7 @@ class NotificationsManager(
     }
 
     /**
-     * Lemuroid-S: a notification left after a scan or import finishes, with its results. Tapping it
+     * NeoBandit: a notification left after a scan or import finishes, with its results. Tapping it
      * opens the app; it can be swiped away.
      */
     fun showResult(
@@ -118,7 +118,7 @@ class NotificationsManager(
         createResultsNotificationChannel()
         val openApp =
             applicationContext.packageManager.getLaunchIntentForPackage(applicationContext.packageName)?.let {
-                // Lemuroid-S: opening the app from a notification never starts the last game.
+                // NeoBandit: opening the app from a notification never starts the last game.
                 it.putExtra(EXTRA_FROM_NOTIFICATION, true)
                 PendingIntent.getActivity(applicationContext, id, it, PendingIntent.FLAG_IMMUTABLE)
             }
@@ -243,7 +243,7 @@ class NotificationsManager(
     }
 
     companion object {
-        /** Lemuroid-S: set on the intent of a notification's tap ("Open last game on start" skips it). */
+        /** NeoBandit: set on the intent of a notification's tap ("Open last game on start" skips it). */
         const val EXTRA_FROM_NOTIFICATION = "from_notification"
         const val DEFAULT_CHANNEL_ID = "DEFAULT_CHANNEL_ID"
         const val RESULTS_CHANNEL_ID = "RESULTS_CHANNEL_ID"

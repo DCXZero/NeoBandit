@@ -87,7 +87,7 @@ public:
 
     void setLanguage(const std::string &androidLanguage);
 
-    /** Lemuroid-S: the username told to cores (RETRO_ENVIRONMENT_GET_USERNAME); empty: none. */
+    /** NeoBandit: the username told to cores (RETRO_ENVIRONMENT_GET_USERNAME); empty: none. */
     void setUsername(const std::string &value);
 
     float retrieveGameSpecificAspectRatio();
@@ -122,7 +122,7 @@ public:
     float getGameGeometryAspectRatio() const;
     bool isGameGeometryUpdated() const;
     void clearGameGeometryUpdated();
-    /** Lemuroid-S: the frame rate and sound rate the core changed to since the last call, if it did. */
+    /** NeoBandit: the frame rate and sound rate the core changed to since the last call, if it did. */
     bool takeUpdatedTiming(struct retro_system_timing* timing);
 
     std::array<libretrodroid::RumbleState, 4> & getLastRumbleStates();
@@ -131,7 +131,7 @@ public:
 
     std::vector<std::vector<struct Controller>> getControllers() const;
 
-    /** Lemuroid-S: the joypad buttons the core says the game uses on the first port (RETRO_DEVICE_ID_JOYPAD_*). */
+    /** NeoBandit: the joypad buttons the core says the game uses on the first port (RETRO_DEVICE_ID_JOYPAD_*). */
     std::vector<unsigned> getJoypadButtons() const;
 
 private:
@@ -145,7 +145,7 @@ private:
 private:
     retro_hw_context_reset_t hw_context_reset = nullptr;
     retro_hw_context_reset_t hw_context_destroy = nullptr;
-    // Lemuroid-S: a copy, as in RetroArch: the core's own struct may be gone after the call.
+    // NeoBandit: a copy, as in RetroArch: the core's own struct may be gone after the call.
     std::optional<struct retro_disk_control_callback> diskControl;
     retro_keyboard_event_t keyboardCallback = nullptr;
 
@@ -177,7 +177,7 @@ private:
 
     std::unordered_map<std::string, struct Variable> variables;
     bool dirtyVariables = false;
-    // Lemuroid-S: values set from the app's thread wait here; the emulation thread moves them into
+    // NeoBandit: values set from the app's thread wait here; the emulation thread moves them into
     // [variables] (applyPendingVariables), so the core never reads a value while it's being changed.
     std::unordered_map<std::string, std::string> pendingVariables;
     mutable std::mutex variablesLock;

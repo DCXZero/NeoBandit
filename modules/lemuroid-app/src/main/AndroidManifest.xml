@@ -28,7 +28,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
 
-    <!-- Lemuroid-S: to check whether the device (e.g. a TV) has a folder picker. -->
+    <!-- NeoBandit: to check whether the device (e.g. a TV) has a folder picker. -->
     <queries>
         <intent>
             <action android:name="android.intent.action.OPEN_DOCUMENT_TREE" />
@@ -153,7 +153,7 @@
 
         <receiver android:name=".app.shared.library.LibraryIndexBroadcastReceiver" />
         <receiver android:name=".app.shared.library.CoreUpdateBroadcastReceiver" />
-        <!-- Lemuroid-S: Android TV asks for the home screen channel right after install. -->
+        <!-- NeoBandit: Android TV asks for the home screen channel right after install. -->
         <receiver
             android:name=".app.tv.channel.ChannelInitReceiver"
             android:exported="true">
@@ -162,13 +162,13 @@
             </intent-filter>
         </receiver>
 
-        <!-- Lemuroid-S: placeholder posters for the Android TV home screen (read-only). -->
+        <!-- NeoBandit: placeholder posters for the Android TV home screen (read-only). -->
         <provider
             android:name=".app.tv.channel.PlaceholderPosterProvider"
             android:authorities="${applicationId}.placeholders"
             android:exported="true" />
 
-        <!-- Lemuroid-S: "Lemuroid-S Saves" entry in the system file manager (the Lemuroid-S folder's saves and states). -->
+        <!-- NeoBandit: "NeoBandit Saves" entry in the system file manager (the NeoBandit folder's saves and states). -->
         <provider
             android:name=".app.shared.storage.LemuroidDocumentsProvider"
             android:authorities="${applicationId}.documents"

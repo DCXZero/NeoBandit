@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: RetroArchStates.kt.
+// NeoBandit: RetroArchStates.kt.
 
 #include "statefiles.h"
 

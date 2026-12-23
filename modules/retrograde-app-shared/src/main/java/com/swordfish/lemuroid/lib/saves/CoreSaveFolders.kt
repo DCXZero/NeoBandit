@@ -11,9 +11,9 @@ import timber.log.Timber
 import java.io.File
 
 /**
- * Lemuroid-S: the folder a core writes its own save files in (high scores, NVRAM, memory cards...).
+ * NeoBandit: the folder a core writes its own save files in (high scores, NVRAM, memory cards...).
  *
- * FBNeo and MAME 2003-Plus read and write them straight in the Lemuroid-S folder, through
+ * FBNeo and MAME 2003-Plus read and write them straight in the NeoBandit folder, through
  * LibretroDroid's folder access (a "saf://" path, opened with the libretro VFS): there is no copy
  * anywhere else. FBNeo adds "fbneo/" itself (saves/fbneo/), MAME 2003-Plus gets saves/mame/ (with
  * its own subfolder option off it makes hi/, nvram/, cfg/... there).

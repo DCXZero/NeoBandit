@@ -12,14 +12,14 @@ import timber.log.Timber
 import java.io.File
 
 /**
- * Lemuroid-S: a backup copy of the saves cores write themselves in app storage (PSP SAVEDATA, 3DS
- * saves, DOS, Dreamcast VMUs...), in Lemuroid-S/saves/core-saves-backup, laid out like the app's
+ * NeoBandit: a backup copy of the saves cores write themselves in app storage (PSP SAVEDATA, 3DS
+ * saves, DOS, Dreamcast VMUs...), in NeoBandit/saves/core-saves-backup, laid out like the app's
  * saves folder. Those files are only used where they are: the file manager's "Core saves" folder
  * shows them in place (see LemuroidDocumentsProvider), and this copy only goes one way.
  *
- * It's brought back into app storage only when the app has no record of it at all: after Lemuroid-S
+ * It's brought back into app storage only when the app has no record of it at all: after NeoBandit
  * was installed again or its data cleared. A file deleted in app storage is deleted from the copy.
- * FBNeo and MAME 2003-Plus write straight in the Lemuroid-S folder (see CoreSaveFolders): nothing
+ * FBNeo and MAME 2003-Plus write straight in the NeoBandit folder (see CoreSaveFolders): nothing
  * of theirs is in app storage unless the folder couldn't be used for them.
  *
  * Only save data is copied: installed content and system files (3DS titles, PSP SYSTEM, shaders...)
@@ -152,7 +152,7 @@ class CoreSavesBackup(
     /**
      * Keeps the folder's copy of [name] as "<name>.bak1" before [data] replaces it, older backups
      * moving down a place, like battery saves and autosaves: 2 for files up to 5 MB, 1 up to 20 MB,
-     * none above. Backups stay in the Lemuroid-S folder only (never copied back or synced).
+     * none above. Backups stay in the NeoBandit folder only (never copied back or synced).
      */
     private fun keepBackups(
         folder: DocumentFolder,
@@ -241,7 +241,7 @@ class CoreSavesBackup(
     }
 
     companion object {
-        /** Lemuroid-S/saves/core-saves-backup. */
+        /** NeoBandit/saves/core-saves-backup. */
         val FOLDER: String get() = NativeSaves.coreSavesBackupFolder
 
         val MAX_FILE_BYTES: Long get() = NativeSaves.coreSaveMaxBytes

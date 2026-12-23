@@ -1,7 +1,7 @@
 package com.swordfish.lemuroid.lib.nativelib
 
 /**
- * Lemuroid-S: the temperatures and GPU load Linux kernels expose in /sys and /proc, read in shared
+ * NeoBandit: the temperatures and GPU load Linux kernels expose in /sys and /proc, read in shared
  * C++ (native/shared/src/stats).
  */
 object NativeStats {

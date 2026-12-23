@@ -14,7 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 /**
- * Lemuroid-S: a clear outline around a button while it has the focus, so it can be followed with a
+ * NeoBandit: a clear outline around a button while it has the focus, so it can be followed with a
  * TV remote or a controller's D-pad (Material's own focus tint is barely visible). Put it before the
  * button's other modifiers; buttons are pill-shaped.
  */

@@ -92,7 +92,7 @@
     <string name="value_wswan_rotate_display_landscape">Οριζόντια</string>
     <string name="value_wswan_rotate_display_portrait">Πορτρέτο</string>
 
-    <!-- Lemuroid-S core settings -->
+    <!-- NeoBandit core settings -->
     <string name="setting_fceumm_palette">Παλέτα χρωμάτων</string>
     <string name="setting_pcsx_rearmed_dithering">Dithering</string>
     <string name="setting_mupen64plus_aspect">Ευρεία οθόνη</string>

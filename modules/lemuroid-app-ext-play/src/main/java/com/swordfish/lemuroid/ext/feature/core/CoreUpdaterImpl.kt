@@ -43,7 +43,7 @@ class CoreUpdaterImpl(
         context: Context,
         coreIDs: List<CoreID>,
     ) {
-        // Lemuroid-S: cores shipped inside the app (see lemuroid-included-cores) need no download.
+        // NeoBandit: cores shipped inside the app (see lemuroid-included-cores) need no download.
         val includedLibraries = NativeLibraries.names(context)
         val coresToDownload = coreIDs.filter { it.libretroFileName !in includedLibraries }
 
@@ -59,7 +59,7 @@ class CoreUpdaterImpl(
         log("downloadCores has terminated")
     }
 
-    // Lemuroid-S: Google Play doesn't say how big a core is before installing it, so the size is
+    // NeoBandit: Google Play doesn't say how big a core is before installing it, so the size is
     // the one of the same core in the release (CoresRelease).
     override suspend fun coreStatus(
         context: Context,
@@ -87,7 +87,7 @@ class CoreUpdaterImpl(
     ): Int? {
         val installSession = requestCoresInstall(installManager, coreIDs)
 
-        // Lemuroid-S: a failed install is reported (it used to look like a success).
+        // NeoBandit: a failed install is reported (it used to look like a success).
         if (installSession != null) {
             val status = waitForCompletion(installSession, installManager)
             if (status != SplitInstallSessionStatus.INSTALLED) {
@@ -95,7 +95,7 @@ class CoreUpdaterImpl(
             }
         }
 
-        // Lemuroid-S: also when the core was already installed (a failed or outdated download of its
+        // NeoBandit: also when the core was already installed (a failed or outdated download of its
         // files is retried), and a failure is reported.
         installAssets(context, coreIDs)
 
@@ -105,7 +105,7 @@ class CoreUpdaterImpl(
     private fun computePlayModuleName(it: CoreID) = "lemuroid_core_${it.coreName}"
 
     /**
-     * Lemuroid-S: the session's state is polled rather than only listened to: a session that ended
+     * NeoBandit: the session's state is polled rather than only listened to: a session that ended
      * before the listener was registered (an instant install or failure) waited forever.
      */
     private suspend fun waitForCompletion(
@@ -120,7 +120,7 @@ class CoreUpdaterImpl(
                 val state = runCatching { installManager.requestSessionState(sessionId) }.getOrNull()
                 log("Session status for id $sessionId updated to $state")
                 if (state != null && state.hasTerminalStatus) return@withTimeoutOrNull state.status()
-                // Lemuroid-S: Google Play asks the user to approve large downloads. The dialog needs a
+                // NeoBandit: Google Play asks the user to approve large downloads. The dialog needs a
                 // screen: it's shown on the one in front, or once the app is opened again.
                 if (state?.status() == SplitInstallSessionStatus.REQUIRES_USER_CONFIRMATION && !confirmationShown) {
                     val activity = ForegroundActivity.get()

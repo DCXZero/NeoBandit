@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: JNI bridge for library/covers (Kotlin: lib.nativelib.NativeCovers).
+// NeoBandit: JNI bridge for library/covers (Kotlin: lib.nativelib.NativeCovers).
 
 #include <jni.h>
 

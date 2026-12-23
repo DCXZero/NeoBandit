@@ -5,14 +5,14 @@ import com.swordfish.lemuroid.lib.core.CoreVariable
 import java.io.Serializable
 
 data class SystemCoreConfig(
-    /** Lemuroid-S: the system this config belongs to (its SystemID name, e.g. "NES"). */
+    /** NeoBandit: the system this config belongs to (its SystemID name, e.g. "NES"). */
     val systemID: String,
     val coreID: CoreID,
     val controllerConfigs: HashMap<Int, ArrayList<ControllerConfig>>,
     val exposedSettings: List<ExposedSetting> = listOf(),
     val exposedAdvancedSettings: List<ExposedSetting> = listOf(),
     val defaultSettings: List<CoreVariable> = listOf(),
-    /** Lemuroid-S: when a setting has this value, these other core options are set too. */
+    /** NeoBandit: when a setting has this value, these other core options are set too. */
     val linkedSettings: Map<CoreVariable, List<CoreVariable>> = mapOf(),
     val statesSupported: Boolean = true,
     val rumbleSupported: Boolean = false,

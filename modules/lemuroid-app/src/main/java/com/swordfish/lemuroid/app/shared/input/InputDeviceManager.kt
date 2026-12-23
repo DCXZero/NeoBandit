@@ -56,7 +56,7 @@ class InputDeviceManager(
 
     fun getGamePadsPortMapperObservable(): Flow<(InputDevice?) -> Int?> {
         return getEnabledInputsObservable().map { gamePads ->
-            // Lemuroid-S: a TV remote always plays as player 1 and takes no controller's place.
+            // NeoBandit: a TV remote always plays as player 1 and takes no controller's place.
             val (remotes, others) = gamePads.partition { it.getLemuroidInputDevice() is LemuroidInputDeviceRemote }
             val portMappings =
                 others
@@ -130,7 +130,7 @@ class InputDeviceManager(
         }
 
         val decoded = runCatching { Json.decodeFromString(bindingsMapSerializer, preference) }
-        // Lemuroid-S: entries saved as "not mapped" (defaults of their time, e.g. analog triggers
+        // NeoBandit: entries saved as "not mapped" (defaults of their time, e.g. analog triggers
         // before they acted as L2/R2) follow today's default; the binding screen never saves them.
         return decoded
             .getOrNull()
@@ -205,14 +205,14 @@ class InputDeviceManager(
             .onCompletion { inputManager.unregisterInputDeviceListener(listener) }
     }
 
-    /** Lemuroid-S: a controller seen before, by its stable id ([InputDevice.getDescriptor]). */
+    /** NeoBandit: a controller seen before, by its stable id ([InputDevice.getDescriptor]). */
     @kotlinx.serialization.Serializable
     data class KnownGamePad(
         val descriptor: String,
         val name: String,
     )
 
-    /** Lemuroid-S: every controller ever connected (until forgotten), to list it when disconnected. */
+    /** NeoBandit: every controller ever connected (until forgotten), to list it when disconnected. */
     fun getKnownGamePadsObservable(): Flow<List<KnownGamePad>> =
         flowSharedPreferences
             .getString(KNOWN_GAME_PADS_KEY, "")
@@ -250,7 +250,7 @@ class InputDeviceManager(
         return runCatching { Json.decodeFromString(knownGamePadsSerializer, preference) }.getOrDefault(emptyList())
     }
 
-    /** Lemuroid-S: the button mapping saved for a controller (null: it uses the default mapping). */
+    /** NeoBandit: the button mapping saved for a controller (null: it uses the default mapping). */
     fun getStoredBindingsObservable(descriptor: String): Flow<Map<InputKey, RetroKey>?> =
         flowSharedPreferences
             .getString("${GAME_PAD_BINDING_PREFERENCE_BASE_KEY}_$descriptor", "")
@@ -263,7 +263,7 @@ class InputDeviceManager(
                 }
             }.flowOn(Dispatchers.IO)
 
-    /** Lemuroid-S: the shortcuts saved for a controller (only the ones set). */
+    /** NeoBandit: the shortcuts saved for a controller (only the ones set). */
     fun getStoredShortcutsObservable(descriptor: String): Flow<Map<GameShortcutType, List<InputKey>>> {
         val flows =
             GameShortcutType.entries.map { type ->

@@ -92,7 +92,7 @@
     <string name="value_wswan_rotate_display_landscape">Paisagem</string>
     <string name="value_wswan_rotate_display_portrait">Retrato</string>
 
-    <!-- Lemuroid-S core settings -->
+    <!-- NeoBandit core settings -->
     <string name="setting_fceumm_palette">Paleta de cores</string>
     <string name="setting_pcsx_rearmed_dithering">Pontilhado</string>
     <string name="setting_mupen64plus_aspect">Ecrã panorâmico</string>

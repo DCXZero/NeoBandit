@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: the Linux part of PerformanceStats.kt.
+// NeoBandit: the Linux part of PerformanceStats.kt.
 #pragma once
 
 #include <map>

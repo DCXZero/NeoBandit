@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: a minimal JSON writer.
+// NeoBandit: a minimal JSON writer.
 
 #ifndef LEMUROID_SHARED_JSON_H
 #define LEMUROID_SHARED_JSON_H

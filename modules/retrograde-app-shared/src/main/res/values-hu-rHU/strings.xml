@@ -3,7 +3,7 @@
     <!-- Core settings titles -->
     <!-- Core settings values. Duplicated here to ease the translation process. -->
 
-    <!-- Lemuroid-S core settings -->
+    <!-- NeoBandit core settings -->
     <string name="setting_fceumm_palette">Színpaletta</string>
     <string name="setting_pcsx_rearmed_dithering">Dithering</string>
     <string name="setting_mupen64plus_aspect">Szélesvásznú</string>

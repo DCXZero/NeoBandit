@@ -67,7 +67,7 @@ class TiltSensor(
 
     fun setSensitivity(sensitivity: Float) = filter.setSensitivity(sensitivity)
 
-    /** Lemuroid-S: the resting position is measured again from the next readings. */
+    /** NeoBandit: the resting position is measured again from the next readings. */
     fun recenter() {
         filter.reset()
         sendRestPosition()

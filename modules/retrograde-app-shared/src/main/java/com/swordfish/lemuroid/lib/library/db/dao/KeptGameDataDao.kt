@@ -7,7 +7,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import com.swordfish.lemuroid.lib.library.db.entity.KeptGameData
 
-/** Lemuroid-S: user data of games that left the library, see [KeptGameData]. */
+/** NeoBandit: user data of games that left the library, see [KeptGameData]. */
 @Dao
 interface KeptGameDataDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)

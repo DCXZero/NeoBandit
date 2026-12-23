@@ -20,7 +20,7 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
 
 /**
- * Lemuroid-S: FBNeo's own cheats. The core ignores the usual libretro cheat codes: it reads the game's
+ * NeoBandit: FBNeo's own cheats. The core ignores the usual libretro cheat codes: it reads the game's
  * cheat file (system/fbneo/cheats/<romset>.ini) when the game loads and offers each cheat as a core
  * option ("fbneo-cheat-..."). The files come from FBNeo's cheat repository: after a library scan,
  * from Download resources (the whole collection at once for many games) or while the game loads; the
@@ -446,7 +446,7 @@ object FbneoCheats {
 }
 
 /**
- * Lemuroid-S: the FBNeo cheats of the game being played, shared by the game and its menu (the same
+ * NeoBandit: the FBNeo cheats of the game being played, shared by the game and its menu (the same
  * process). The game fills it when the menu opens; the menu changes values, and the game sends the
  * changed ones to the core when the menu closes.
  */

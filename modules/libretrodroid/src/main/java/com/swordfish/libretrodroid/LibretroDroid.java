@@ -80,7 +80,7 @@ public class LibretroDroid {
     public static final int ERROR_CHEAT = 4;
     public static final int ERROR_GENERIC = -1;
 
-    /** Lemuroid-S: the username told to cores (empty: none). Set before the game starts. */
+    /** NeoBandit: the username told to cores (empty: none). Set before the game starts. */
     public static native void setUsername(String username);
 
     public static native void create(
@@ -103,7 +103,7 @@ public class LibretroDroid {
     public static native void loadGameFromBytes(byte[] gameFileBytes);
     public static native void loadGameFromVirtualFiles(List<DetachedVirtualFile> virtualFiles, String linkDirectory, String archiveEntry, String contentUri, boolean useVirtualFileSystem);
 
-    /** Lemuroid-S: enables saf:// paths for cores (RetroArch's SAF layer). */
+    /** NeoBandit: enables saf:// paths for cores (RetroArch's SAF layer). */
     public static native boolean initSaf(android.content.Context context);
     public static native void resume();
 

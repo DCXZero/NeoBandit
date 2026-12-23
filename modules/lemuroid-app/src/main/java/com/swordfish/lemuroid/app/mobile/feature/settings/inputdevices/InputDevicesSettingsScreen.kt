@@ -45,7 +45,7 @@ fun InputDevicesSettingsScreen(
 
     LemuroidSettingsPage(modifier = modifier.fillMaxSize()) {
         EnabledDeviceCategory(state)
-        // Lemuroid-S: with more than one connected controller, each one's buttons start hidden (every
+        // NeoBandit: with more than one connected controller, each one's buttons start hidden (every
         // time the page opens), so all of them fit on screen.
         val collapsible = state.bindings.size > 1
         state.bindings.forEach { (device, bindings) ->
@@ -101,7 +101,7 @@ private fun DeviceBindingCategory(
 }
 
 /**
- * Lemuroid-S: a controller used before but not connected now: collapsed by default; expanded, its
+ * NeoBandit: a controller used before but not connected now: collapsed by default; expanded, its
  * saved buttons and shortcuts are listed, greyed out, and it can be forgotten.
  */
 @Composable

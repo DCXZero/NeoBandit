@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S, based on Retrograde/Lemuroid by Filippo Scognamiglio (GameSystem.kt, ControllerConfigs.kt, CoreID.kt).
+// NeoBandit, based on Retrograde/Lemuroid by Filippo Scognamiglio (GameSystem.kt, ControllerConfigs.kt, CoreID.kt).
 //
 // The systems and cores data. Texts are string ids (see catalog.h).
 
@@ -34,7 +34,7 @@ const ControllerConfig SNES {
     .tiltConfigurations = {"TILT_CONFIGURATION_DISABLED", "TILT_CONFIGURATION_CROSS", "TILT_CONFIGURATION_L_R"},
 };
 
-// Lemuroid-S: the SNES pad, but a gamepad's d-pad and left stick only move the d-pad: Gearcoleco
+// NeoBandit: the SNES pad, but a gamepad's d-pad and left stick only move the d-pad: Gearcoleco
 // reads the left stick as keypad 9 (up/down) and 0 (left/right).
 const ControllerConfig COLECOVISION {
     .name = "default",
@@ -385,7 +385,7 @@ const std::vector<GameSystem>& allSystems() {
                         {0, {SNES}},
                         {1, {SNES}},
                     },
-                    // Lemuroid-S: the same TV effect setting as Genesis.
+                    // NeoBandit: the same TV effect setting as Genesis.
                     .exposedSettings = {
                         {
                             .key = "snes9x_blargg",
@@ -463,7 +463,7 @@ const std::vector<GameSystem>& allSystems() {
                         },
                     },
                     .defaultSettings = {
-                        // Lemuroid-S: the low-pass filter of the original consoles, on by default.
+                        // NeoBandit: the low-pass filter of the original consoles, on by default.
                         {"genesis_plus_gx_audio_filter", "low-pass"},
                     },
                 },
@@ -522,7 +522,7 @@ const std::vector<GameSystem>& allSystems() {
                         },
                     },
                     .defaultSettings = {
-                        // Lemuroid-S: the low-pass filter of the original consoles, on by default.
+                        // NeoBandit: the low-pass filter of the original consoles, on by default.
                         {"genesis_plus_gx_audio_filter", "low-pass"},
                     },
                 },
@@ -581,7 +581,7 @@ const std::vector<GameSystem>& allSystems() {
                         },
                     },
                     .defaultSettings = {
-                        // Lemuroid-S: the low-pass filter of the original consoles, on by default.
+                        // NeoBandit: the low-pass filter of the original consoles, on by default.
                         {"genesis_plus_gx_audio_filter", "low-pass"},
                     },
                     .regionalBIOSFiles = {{"Europe", "bios_CD_E.bin"}, {"Japan", "bios_CD_J.bin"}, {"USA", "bios_CD_U.bin"}},
@@ -637,7 +637,7 @@ const std::vector<GameSystem>& allSystems() {
                         },
                     },
                     .defaultSettings = {
-                        // Lemuroid-S: the low-pass filter of the original consoles, on by default.
+                        // NeoBandit: the low-pass filter of the original consoles, on by default.
                         {"genesis_plus_gx_audio_filter", "low-pass"},
                     },
                 },
@@ -917,13 +917,13 @@ const std::vector<GameSystem>& allSystems() {
                     },
                     .defaultSettings = {
                         {"mupen64plus-43screensize", "320x240"},
-                        // Lemuroid-S: always the fastest CPU emulation (no longer a setting).
+                        // NeoBandit: always the fastest CPU emulation (no longer a setting).
                         {"mupen64plus-cpucore", "dynamic_recompiler"},
                         // Widescreen uses its own resolution: the lowest, like 4:3.
                         {"mupen64plus-169screensize", "640x360"},
                         {"mupen64plus-FrameDuping", "True"},
                     },
-                    // Lemuroid-S: widescreen follows the resolution chosen (for 4:3).
+                    // NeoBandit: widescreen follows the resolution chosen (for 4:3).
                     .linkedSettings = {
                         {
                             .when = {"mupen64plus-43screensize", "640x480"},
@@ -990,7 +990,7 @@ const std::vector<GameSystem>& allSystems() {
                             .section = 1,
                         },
                     },
-                    // Lemuroid-S: the fast CPU mode (dynamic recompiler) on, frame skipping off.
+                    // NeoBandit: the fast CPU mode (dynamic recompiler) on, frame skipping off.
                     .defaultSettings = {
                         {"pcsx_rearmed_drc", "enabled"},
                         {"pcsx_rearmed_frameskip_type", "disabled"},
@@ -1059,7 +1059,7 @@ const std::vector<GameSystem>& allSystems() {
                         {"ppsspp_auto_frameskip", "disabled"},
                         {"ppsspp_frameskip", "0"},
                         {"ppsspp_frame_duplication", "enabled"},
-                        // Lemuroid-S: fastest CPU emulation and the PSP's own resolution.
+                        // NeoBandit: fastest CPU emulation and the PSP's own resolution.
                         {"ppsspp_cpu_core", "JIT"},
                         {"ppsspp_internal_resolution", "480x272"},
                     },
@@ -1114,7 +1114,7 @@ const std::vector<GameSystem>& allSystems() {
                     },
                     .defaultSettings = {
                         {"fbneo-frameskip-type", "disabled"},
-                        // Lemuroid-S: no service menu from holding Start; a memory card per game.
+                        // NeoBandit: no service menu from holding Start; a memory card per game.
                         {"fbneo-diagnostic-input", "None"},
                         {"fbneo-memcard-mode", "per-game"},
                         {"fbneo-dipswitch-{game}-Unibios_mode", "MVS"},
@@ -1147,7 +1147,7 @@ const std::vector<GameSystem>& allSystems() {
                         {0, {MAME_2003_4, MAME_2003_6}},
                     },
                     .defaultSettings = {
-                        // Lemuroid-S: its save files go straight in Lemuroid-S/saves/mame (see
+                        // NeoBandit: its save files go straight in NeoBandit/saves/mame (see
                         // CoreSaveFolders): hi/, nvram/... there, not in another subfolder.
                         {"mame2003-plus_core_save_subfolder", "disabled"},
                     },
@@ -1177,7 +1177,7 @@ const std::vector<GameSystem>& allSystems() {
                     .controllers = {
                         {0, {MELONDS}},
                     },
-                    // Lemuroid-S: on "Automatic" the screens are top-bottom in portrait and
+                    // NeoBandit: on "Automatic" the screens are top-bottom in portrait and
                     // left-right in landscape, switched by the app (see GameViewModelRetroGameView).
                     .exposedSettings = {
                         {
@@ -1248,11 +1248,11 @@ const std::vector<GameSystem>& allSystems() {
                         {"melonds_screen_layout1", "auto"},
                         {"melonds_screen_layout2", "left-right"},
                         {"melonds_battery_update_interval", "60"},
-                        // The DS username set in Lemuroid-S (Core settings), else "melonDS DS".
+                        // The DS username set in NeoBandit (Core settings), else "melonDS DS".
                         {"melonds_firmware_username", "guess_username"},
                         {"melonds_touch_mode", "touch"},
                         {"melonds_threaded_renderer", "enabled"},
-                        // Lemuroid-S: always the fastest CPU emulation (no longer a setting).
+                        // NeoBandit: always the fastest CPU emulation (no longer a setting).
                         {"melonds_jit_enable", "enabled"},
                         // melonDS DS: software rendering (its OpenGL renderer needs desktop
                         // OpenGL); real BIOS/firmware from the bios folder when present,
@@ -1521,7 +1521,7 @@ const std::vector<GameSystem>& allSystems() {
                         {1, {SMS}},
                     },
                     .defaultSettings = {
-                        // Lemuroid-S: the low-pass filter of the original consoles, on by default.
+                        // NeoBandit: the low-pass filter of the original consoles, on by default.
                         {"genesis_plus_gx_audio_filter", "low-pass"},
                     },
                 },
@@ -1636,7 +1636,7 @@ const std::vector<GameSystem>& allSystems() {
                         },
                     },
                     .defaultSettings = {
-                        // Lemuroid-S: the CD loading screens are skipped (the core's default).
+                        // NeoBandit: the CD loading screens are skipped (the core's default).
                         {"neocd_loadskip", "On"},
                     },
                     .supportsLibretroVFS = true,
@@ -1822,16 +1822,16 @@ const std::vector<GameSystem>& allSystems() {
                     // LibretroDroid renders with OpenGL ES, so ask for OpenGL.
                     .defaultSettings = {
                         {"citra_graphics_api", "OpenGL"},
-                        // Lemuroid-S: screens top-bottom in portrait, left-right in landscape
+                        // NeoBandit: screens top-bottom in portrait, left-right in landscape
                         // (the app swaps in the core's value, like the DS).
                         {"citra_layout_option", "auto"},
-                        // Lemuroid-S: the 3DS's own resolution and the fastest CPU emulation.
+                        // NeoBandit: the 3DS's own resolution and the fastest CPU emulation.
                         {"citra_resolution_factor", "1"},
                         {"citra_use_cpu_jit", "enabled"},
                         {"citra_shaders_accurate_mul", "disabled"},
                         {"citra_enable_touch_touchscreen", "enabled"},
                         {"citra_enable_mouse_touchscreen", "disabled"},
-                        // Lemuroid-S: compiled shaders are kept, so games stutter less next time.
+                        // NeoBandit: compiled shaders are kept, so games stutter less next time.
                         {"citra_use_disk_shader_cache", "enabled"},
                     },
                     .supportsLibretroVFS = true,

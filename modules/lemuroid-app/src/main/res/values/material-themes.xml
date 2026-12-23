@@ -34,11 +34,11 @@
         <item name="android:navigationBarColor">?attr/colorSurface</item>
         <item name="elevationOverlayColor">?attr/colorOnSurface</item>
         <item name="android:windowAnimationStyle">@style/LemuroidScreenFade</item>
-        <!-- Lemuroid-S: light or dark (Settings > Theme) from the very first frame. -->
+        <!-- NeoBandit: light or dark (Settings > Theme) from the very first frame. -->
         <item name="android:windowBackground">@color/launch_background</item>
     </style>
 
-    <!-- Lemuroid-S: screens open and close with a quick fade instead of the system animation. -->
+    <!-- NeoBandit: screens open and close with a quick fade instead of the system animation. -->
     <style name="LemuroidScreenFade" parent="@android:style/Animation.Activity">
         <item name="android:activityOpenEnterAnimation">@anim/screen_fade_in</item>
         <item name="android:activityOpenExitAnimation">@anim/screen_hold</item>
@@ -57,7 +57,7 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
     </style>
 
-    <!-- Lemuroid-S: screens drawn behind the system bars (drawBehindSystemBars()): transparent bars,
+    <!-- NeoBandit: screens drawn behind the system bars (drawBehindSystemBars()): transparent bars,
          no contrast scrim. Set here, not from code (Window.setStatusBarColor is deprecated). -->
     <style name="LemuroidMaterialTheme.Main" parent="LemuroidMaterialTheme">
         <item name="android:statusBarColor">@android:color/transparent</item>
@@ -74,7 +74,7 @@
         <item name="android:enforceNavigationBarContrast" tools:targetApi="q">false</item>
         <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="o_mr1">shortEdges</item>
         <item name="android:windowBackground">@android:color/transparent</item>
-        <!-- Lemuroid-S: the game is dimmed by the menu itself, only beside the side panel, so it
+        <!-- NeoBandit: the game is dimmed by the menu itself, only beside the side panel, so it
              still shows through the see-through panel. -->
         <item name="android:backgroundDimEnabled">false</item>
         <item name="android:fitsSystemWindows">true</item>

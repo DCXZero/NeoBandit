@@ -34,7 +34,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 
-/** Lemuroid-S: asks the update dialog to check GitHub now (Settings > Check for updates). */
+/** NeoBandit: asks the update dialog to check GitHub now (Settings > Check for updates). */
 object AppUpdateRequests {
     val manualCheck = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
@@ -51,7 +51,7 @@ internal sealed interface UpdateState {
         val release: AppUpdater.Release,
     ) : UpdateState
 
-    /** Lemuroid-S: Data saver is on and the phone is on mobile data: ask before downloading. */
+    /** NeoBandit: Data saver is on and the phone is on mobile data: ask before downloading. */
     data class ConfirmMobileData(
         val release: AppUpdater.Release,
     ) : UpdateState

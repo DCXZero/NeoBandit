@@ -1,4 +1,4 @@
-// Lemuroid-S: emulator cores shipped inside the app, so most systems work without a download:
+// NeoBandit: emulator cores shipped inside the app, so most systems work without a download:
 // - in git (src/main/jniLibs): FCEUmm (NES), Snes9x (SNES), Gambatte (GB/GBC), mGBA (GBA),
 //   PCSX ReARMed (PS1), libretro buildbot nightlies (buildbot.libretro.com/nightly/android) from 2026-11-24;
 // - fetched at build time from the cores release like the Play modules (buildSrc/PlayCores.kt): see

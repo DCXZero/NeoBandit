@@ -119,7 +119,7 @@ JNIEXPORT jobjectArray JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_ge
             "Ljava/lang/String;"
         );
 
-        // Lemuroid-S: local references freed as they're used: cores with hundreds of options went
+        // NeoBandit: local references freed as they're used: cores with hundreds of options went
         // past the local reference limit (a crash on older Android).
         jstring jKey = env->NewStringUTF(variables[i].key.data());
         jstring jValue = env->NewStringUTF(variables[i].value.data());
@@ -223,7 +223,7 @@ JNIEXPORT jbyteArray JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_seri
         auto [data, size] = LibretroDroid::getInstance().serializeState();
         std::unique_ptr<int8_t[]> owned(data);
 
-        // Lemuroid-S: a big state may not fit in Java's memory: an error, not a crash.
+        // NeoBandit: a big state may not fit in Java's memory: an error, not a crash.
         jbyteArray result = env->NewByteArray(static_cast<jsize>(size));
         if (result == nullptr) throw std::bad_alloc();
         env->SetByteArrayRegion(result, 0, size, owned.get());
@@ -319,7 +319,7 @@ JNIEXPORT jbyteArray JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_seri
         auto [data, size] = LibretroDroid::getInstance().serializeSRAM();
         std::unique_ptr<int8_t[]> owned(data);
 
-        // Lemuroid-S: a big state may not fit in Java's memory: an error, not a crash.
+        // NeoBandit: a big state may not fit in Java's memory: an error, not a crash.
         jbyteArray result = env->NewByteArray(static_cast<jsize>(size));
         if (result == nullptr) throw std::bad_alloc();
         env->SetByteArrayRegion(result, 0, size, (jbyte *) owned.get());
@@ -355,7 +355,7 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_onSurfaceC
     try {
         LibretroDroid::getInstance().onSurfaceChanged(width, height);
     } catch (std::exception &exception) {
-        // Lemuroid-S: a C++ exception reaching Java's frame would end the app with no message.
+        // NeoBandit: a C++ exception reaching Java's frame would end the app with no message.
         LOGE("Error in onSurfaceChanged: %s", exception.what());
         JavaUtils::throwRetroException(env, ERROR_GENERIC);
     }
@@ -368,7 +368,7 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_onSurfaceC
     try {
         LibretroDroid::getInstance().onSurfaceCreated();
     } catch (std::exception &exception) {
-        // Lemuroid-S: a C++ exception reaching Java's frame would end the app with no message.
+        // NeoBandit: a C++ exception reaching Java's frame would end the app with no message.
         LOGE("Error in onSurfaceCreated: %s", exception.what());
         JavaUtils::throwRetroException(env, ERROR_GENERIC);
     }
@@ -531,7 +531,7 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_loadGameFr
 ) {
     try {
         size_t size = env->GetArrayLength(gameFileBytes);
-        // Lemuroid-S: the core may read the game from this memory while it runs: kept until the
+        // NeoBandit: the core may read the game from this memory while it runs: kept until the
         // game is unloaded (it was never freed), and freed at once if loading fails.
         std::unique_ptr<int8_t[]> data(new int8_t[size]);
         env->GetByteArrayRegion(gameFileBytes, 0, size, data.get());
@@ -650,7 +650,7 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_step(
     try {
         LibretroDroid::getInstance().step();
     } catch (std::exception &exception) {
-        // Lemuroid-S: a C++ exception reaching Java's frame would end the app with no message.
+        // NeoBandit: a C++ exception reaching Java's frame would end the app with no message.
         LOGE("Error in step: %s", exception.what());
         JavaUtils::throwRetroException(env, ERROR_GENERIC);
         return;
@@ -766,7 +766,7 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_setShaderC
     try {
         LibretroDroid::getInstance().setShaderConfig(JavaUtils::shaderFromJava(env, shaderConfig));
     } catch (std::exception &exception) {
-        // Lemuroid-S: a C++ exception reaching Java's frame would end the app with no message.
+        // NeoBandit: a C++ exception reaching Java's frame would end the app with no message.
         LOGE("Error in setShaderConfig: %s", exception.what());
         JavaUtils::throwRetroException(env, ERROR_GENERIC);
     }
@@ -783,7 +783,7 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_setViewpor
     try {
         LibretroDroid::getInstance().setViewport(Rect(x, y, width, height));
     } catch (std::exception &exception) {
-        // Lemuroid-S: a C++ exception reaching Java's frame would end the app with no message.
+        // NeoBandit: a C++ exception reaching Java's frame would end the app with no message.
         LOGE("Error in setViewport: %s", exception.what());
         JavaUtils::throwRetroException(env, ERROR_GENERIC);
     }
@@ -797,7 +797,7 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_setViewpor
     LibretroDroid::getInstance().setViewportAlignment(viewportAlignment);
 }
 
-// Lemuroid-S: the shape of the picture on screen (width / height).
+// NeoBandit: the shape of the picture on screen (width / height).
 JNIEXPORT jfloat JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_getDisplayAspectRatio(
     JNIEnv* env,
     jclass obj

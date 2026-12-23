@@ -18,13 +18,13 @@ import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.library.GameSystem
 
 /**
- * Lemuroid-S: the settings of every core, one category per core. They're the same settings as the
+ * NeoBandit: the settings of every core, one category per core. They're the same settings as the
  * in-game menu's core options, and apply to every console that uses the core.
  */
 @Composable
 fun CoreSettingsScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    // Lemuroid-S: sorted by the consoles each core runs: "Arcade (FBNeo)", "GB, GBC (Gambatte)"...
+    // NeoBandit: sorted by the consoles each core runs: "Arcade (FBNeo)", "GB, GBC (Gambatte)"...
     val cores =
         remember(context) {
             GameSystem

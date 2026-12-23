@@ -10,7 +10,7 @@ import com.swordfish.lemuroid.metadata.libretrodb.db.entity.LibretroRom
 import timber.log.Timber
 
 /**
- * Identifies games with the bundled game database. Lemuroid-S: the matching rules (CRC, serial,
+ * Identifies games with the bundled game database. NeoBandit: the matching rules (CRC, serial,
  * arcade sets, file names, extensions and folders) are in shared C++
  * (native/shared/src/library/metadata.cpp); this looks up the candidate rows.
  */

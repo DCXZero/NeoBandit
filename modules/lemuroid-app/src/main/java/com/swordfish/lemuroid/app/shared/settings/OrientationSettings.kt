@@ -9,7 +9,7 @@ import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 
 /**
- * Lemuroid-S screen orientation settings (Settings > Display / Interface and the game menu).
+ * NeoBandit screen orientation settings (Settings > Display / Interface and the game menu).
  * The fixed choices apply even when Android's auto-rotate is locked.
  */
 object OrientationSettings {

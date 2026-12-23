@@ -6,7 +6,7 @@ import android.system.ErrnoException
 import android.system.OsConstants
 
 /**
- * Lemuroid-S: whether a download failed, or would fail, because the device is out of storage, so the
+ * NeoBandit: whether a download failed, or would fail, because the device is out of storage, so the
  * user can be told to free some space instead of getting a generic error.
  */
 object LowStorage {

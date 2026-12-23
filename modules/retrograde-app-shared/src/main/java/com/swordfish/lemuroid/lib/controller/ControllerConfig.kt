@@ -11,13 +11,13 @@ data class ControllerConfig(
     val allowTouchRotation: Boolean = false,
     val allowTouchOverlay: Boolean = true,
     /**
-     * Lemuroid-S: in landscape, the most of the screen's width each side of the controls may take
+     * NeoBandit: in landscape, the most of the screen's width each side of the controls may take
      * (DS: its side-by-side screens are wide, so smaller controls leave a bigger picture).
      */
     val landscapeSideMaxFraction: Float? = null,
     val mergeDPADAndLeftStickEvents: Boolean = false,
     /**
-     * Lemuroid-S: with [mergeDPADAndLeftStickEvents], a gamepad's d-pad and left stick only move the
+     * NeoBandit: with [mergeDPADAndLeftStickEvents], a gamepad's d-pad and left stick only move the
      * d-pad, never the core's left stick (Gearcoleco reads that as keypad keys).
      */
     val mergeIntoDPADOnly: Boolean = false,

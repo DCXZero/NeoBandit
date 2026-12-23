@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: JNI bridge for saves/ (Kotlin: lib.nativelib.NativeSaves).
+// NeoBandit: JNI bridge for saves/ (Kotlin: lib.nativelib.NativeSaves).
 
 #include <jni.h>
 

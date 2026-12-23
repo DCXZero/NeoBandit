@@ -10,7 +10,7 @@ class SaveState(
     data class Metadata(
         val diskIndex: Int = 0,
         val version: Int = 0,
-        // Lemuroid-S: core that made the state (states are kept per system; another core's aren't loaded).
+        // NeoBandit: core that made the state (states are kept per system; another core's aren't loaded).
         val coreName: String? = null,
     )
 }

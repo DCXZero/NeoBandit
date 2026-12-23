@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.13.2)
 
-# Lemuroid-S: LibretroDroid for Android = the portable engine (core/) + the Android layer
+# NeoBandit: LibretroDroid for Android = the portable engine (core/) + the Android layer
 # (android/: JNI, Oboe audio, microphone, folder access, game files).
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++17 -Wall")
 

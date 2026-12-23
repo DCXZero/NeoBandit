@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: JNI bridge for library/metadata and library/filegroups (Kotlin: lib.nativelib.NativeLibraryScan).
+// NeoBandit: JNI bridge for library/metadata and library/filegroups (Kotlin: lib.nativelib.NativeLibraryScan).
 
 #include <jni.h>
 

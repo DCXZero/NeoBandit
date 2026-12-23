@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: GameViewModelKeypad.kt.
+// NeoBandit: GameViewModelKeypad.kt.
 
 #ifndef LEMUROID_SHARED_KEYPAD_H
 #define LEMUROID_SHARED_KEYPAD_H

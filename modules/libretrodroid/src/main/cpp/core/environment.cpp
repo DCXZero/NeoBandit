@@ -91,7 +91,7 @@ void Environment::updateVariable(const std::string& key, const std::string& valu
     pendingVariables[key] = value;
 }
 
-// Lemuroid-S: called with variablesLock held, on the emulation thread.
+// NeoBandit: called with variablesLock held, on the emulation thread.
 void Environment::applyPendingVariables() {
     for (auto& pending : pendingVariables) {
         auto& current = variables[pending.first];
@@ -183,7 +183,7 @@ bool Environment::environment_handle_set_controller_info(const struct retro_cont
 
 bool Environment::environment_handle_set_hw_render(struct retro_hw_render_callback* hw_render_callback) {
     if (hw_render_callback == nullptr) return false;
-    // Lemuroid-S: only OpenGL is drawn here. Saying no lets the core try its next renderer (accepting
+    // NeoBandit: only OpenGL is drawn here. Saying no lets the core try its next renderer (accepting
     // Vulkan or Direct3D would crash it at its first frame).
     switch (hw_render_callback->context_type) {
         case RETRO_HW_CONTEXT_OPENGL:
@@ -288,7 +288,7 @@ bool Environment::handle_callback_environment(unsigned cmd, void *data) {
 
         case RETRO_ENVIRONMENT_SET_INPUT_DESCRIPTORS: {
             LOGD("Called SET_INPUT_DESCRIPTORS");
-            // Lemuroid-S: kept so the app can pick a layout for the game (arcade: 4 or 6 buttons).
+            // NeoBandit: kept so the app can pick a layout for the game (arcade: 4 or 6 buttons).
             std::lock_guard<std::mutex> lock(joypadButtonsLock);
             joypadButtons.clear();
             auto descriptors = static_cast<const struct retro_input_descriptor*>(data);
@@ -400,7 +400,7 @@ bool Environment::handle_callback_environment(unsigned cmd, void *data) {
 
         case RETRO_ENVIRONMENT_GET_AUDIO_VIDEO_ENABLE:
             LOGD("Called RETRO_ENVIRONMENT_GET_AUDIO_VIDEO_ENABLE");
-            // Lemuroid-S: during fast-forward, frames that won't be shown are run with video disabled,
+            // NeoBandit: during fast-forward, frames that won't be shown are run with video disabled,
             // so cores that support it can skip drawing them (bit 0: video, bit 1: audio).
             if (data != nullptr) {
                 *static_cast<int*>(data) = (videoEnabled ? 1 : 0) | 2;
@@ -580,7 +580,7 @@ float Environment::getGameGeometryAspectRatio() const {
 std::vector<struct Variable> Environment::getVariables() const {
     std::vector<struct Variable> result;
 
-    // Lemuroid-S: read from the app's thread: a copy, with the values still waiting for the core.
+    // NeoBandit: read from the app's thread: a copy, with the values still waiting for the core.
     std::lock_guard<std::mutex> lock(variablesLock);
     std::for_each(
         variables.begin(),

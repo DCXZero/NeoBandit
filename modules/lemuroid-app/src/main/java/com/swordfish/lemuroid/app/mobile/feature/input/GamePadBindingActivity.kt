@@ -52,7 +52,7 @@ class GamePadBindingActivity : RetrogradeActivity() {
         }
     }
 
-    // Lemuroid-S: analog triggers are recorded as L2/R2.
+    // NeoBandit: analog triggers are recorded as L2/R2.
     private val analogTriggers = AnalogTriggerKeys()
 
     override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean {

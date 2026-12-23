@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Lemuroid-S -->
+    <!-- NeoBandit -->
     <string name="home_frequently_played">Gereeld gespeel</string>
     <string name="settings_category_fast_forward">Vinnig vorentoe</string>
     <string name="settings_title_fast_forward_speed">Spoed van vinnig vorentoe</string>
@@ -17,13 +17,13 @@
     <string name="update_frequency_weekly">Weekliks</string>
     <string name="update_frequency_monthly">Maandeliks</string>
     <string name="settings_title_check_updates">Kyk nou vir opdaterings</string>
-    <string name="settings_description_check_updates">Soek na \'n nuwer Lemuroid-S-weergawe</string>
+    <string name="settings_description_check_updates">Soek na \'n nuwer NeoBandit-weergawe</string>
     <string name="update_checking">Kyk vir opdaterings…</string>
-    <string name="update_up_to_date">Lemuroid-S is op datum</string>
-    <string name="update_available_title">Lemuroid-S %1$s is beskikbaar</string>
+    <string name="update_up_to_date">NeoBandit is op datum</string>
+    <string name="update_available_title">NeoBandit %1$s is beskikbaar</string>
     <string name="update_action">Dateer op</string>
     <string name="update_later">Later</string>
-    <string name="update_downloading">Laai Lemuroid-S %1$s af…</string>
+    <string name="update_downloading">Laai NeoBandit %1$s af…</string>
     <string name="update_download_failed">Kon nie die opdatering aflaai nie. GitHub word eerder oopgemaak.</string>
     <string name="settings_title_language">Taal</string>
     <string name="settings_description_language">Kies die app se taal, apart van jou toestel se taal</string>
@@ -37,44 +37,44 @@
     <string name="game_menu_fast_forward_speed">Spoed van vinnig vorentoe</string>
     <string name="settings_category_library">Biblioteek</string>
     <string name="settings_category_saves">Gestoorde speletjies</string>
-    <string name="main_folder_not_set">Nie gestel nie: kies waar die Lemuroid-S-vouer moet wees</string>
-    <string name="main_folder_setting_title">Lemuroid-S-vouer</string>
-    <string name="main_folder_card_title">Skep die Lemuroid-S-vouer</string>
-    <string name="main_folder_card_message">Die hoof-Lemuroid-S-vouer bevat jou ROM\'s (opsioneel), gestoorde speletjies en omslae.</string>
+    <string name="main_folder_not_set">Nie gestel nie: kies waar die NeoBandit-vouer moet wees</string>
+    <string name="main_folder_setting_title">NeoBandit-vouer</string>
+    <string name="main_folder_card_title">Skep die NeoBandit-vouer</string>
+    <string name="main_folder_card_message">Die hoof-NeoBandit-vouer bevat jou ROM\'s (opsioneel), gestoorde speletjies en omslae.</string>
     <string name="main_folder_card_action">Skep vouer</string>
-    <string name="main_folder_dialog_message">Weens beperkings van Android se lêerstelsel moet die hoof-Lemuroid-S-vouer met die hand geskep word.\n\nSkep \'n vouer genaamd Lemuroid-S of kies waar dit geskep moet word, en tik dan op Gebruik hierdie vouer.</string>
+    <string name="main_folder_dialog_message">Weens beperkings van Android se lêerstelsel moet die hoof-NeoBandit-vouer met die hand geskep word.\n\nSkep \'n vouer genaamd NeoBandit of kies waar dit geskep moet word, en tik dan op Gebruik hierdie vouer.</string>
     <string name="main_folder_dialog_ok">Goed</string>
     <string name="main_folder_failed">Hierdie vouer kan nie gebruik word nie. Skep of kies asseblief \'n ander een.</string>
-    <string name="main_folder_required">Kies eers die Lemuroid-S-vouer</string>
-    <string name="main_folder_lost_title">Kan nie by die Lemuroid-S-vouer uitkom nie</string>
-    <string name="main_folder_lost_message">Jou gestoorde speletjies, ROM\'s en omslae is in die Lemuroid-S-vouer, maar Android laat Lemuroid-S nie meer toe om dit oop te maak nie. Dit is dalk geskuif, hernoem of uitgevee, of toegang is verwyder.\n\nKies die Lemuroid-S-vouer weer om verder te speel. Niks gaan intussen verlore nie.</string>
+    <string name="main_folder_required">Kies eers die NeoBandit-vouer</string>
+    <string name="main_folder_lost_title">Kan nie by die NeoBandit-vouer uitkom nie</string>
+    <string name="main_folder_lost_message">Jou gestoorde speletjies, ROM\'s en omslae is in die NeoBandit-vouer, maar Android laat NeoBandit nie meer toe om dit oop te maak nie. Dit is dalk geskuif, hernoem of uitgevee, of toegang is verwyder.\n\nKies die NeoBandit-vouer weer om verder te speel. Niks gaan intussen verlore nie.</string>
     <string name="main_folder_lost_action">Kies vouer</string>
     <string name="select_roms_folder">Kies ROM-vouer</string>
-    <string name="folder_option_main">Lemuroid-S-vouer</string>
+    <string name="folder_option_main">NeoBandit-vouer</string>
     <string name="folder_option_custom">Kies \'n ander vouer…</string>
     <string name="roms_option_custom">Eie vouer</string>
-    <string name="roms_option_main">Lemuroid-S-vouer</string>
+    <string name="roms_option_main">NeoBandit-vouer</string>
     <string name="import_saves_confirm_title">Voer gestoorde speletjies van ander emulators in</string>
-    <string name="import_saves_confirm_warning">Bestaande gestoorde speletjies in Lemuroid-S kan oorskryf word.</string>
+    <string name="import_saves_confirm_warning">Bestaande gestoorde speletjies in NeoBandit kan oorskryf word.</string>
     <string name="import_saves_confirm_message">Kies waarvandaan om in te voer:</string>
     <string name="import_source_retroarch_description">Tik op \"Gebruik hierdie vouer\" in RetroArch se vouer.</string>
     <string name="import_source_folder">Vouer</string>
     <string name="import_source_zip">ZIP-lêer</string>
     <string name="import_saves_started">Voer gestoorde speletjies in…</string>
     <string name="import_covers_title">Voer RetroArch-omslae in</string>
-    <string name="import_covers_description">Kopieer omslae uit RetroArch se thumbnails-vouer na die Lemuroid-S-vouer</string>
+    <string name="import_covers_description">Kopieer omslae uit RetroArch se thumbnails-vouer na die NeoBandit-vouer</string>
     <string name="import_covers_running">Voer omslae in…</string>
     <string name="import_covers_result">%1$d omslae uit RetroArch ingevoer.</string>
-    <string name="import_covers_failed">Kon nie RetroArch se thumbnails-vouer vind nie, of die Lemuroid-S-vouer is nie opgestel nie.</string>
-    <string name="first_launch_setup_title">Welkom by Lemuroid-S</string>
+    <string name="import_covers_failed">Kon nie RetroArch se thumbnails-vouer vind nie, of die NeoBandit-vouer is nie opgestel nie.</string>
+    <string name="first_launch_setup_title">Welkom by NeoBandit</string>
     <string name="first_launch_setup_message">Stel \'n paar dinge op voordat jy begin. Jy kan dit later weer oopmaak by Instellings > Gevorderde instellings.</string>
     <string name="first_launch_setup_step_done">Klaar</string>
     <string name="first_launch_setup_not_now">Nie nou nie</string>
     <string name="shader_filter_names_hd">HD-modus (Opskaling)</string>
     <string name="hd_mode_title">HD-modus</string>
-    <string name="settings_description_tv_first_launch_setup">Maak die opstelling weer oop: Lemuroid-S-vouer, ROM-vouer en invoer van gestoorde speletjies</string>
-    <string name="tv_setup_title">Lemuroid-S op hierdie TV</string>
-    <string name="tv_setup_app_folder_message">Hierdie TV het geen vouerkieser nie, dus gebruik Lemuroid-S sy eie vouer. Kopieer jou speletjies na die vouer van elke konsole:</string>
+    <string name="settings_description_tv_first_launch_setup">Maak die opstelling weer oop: NeoBandit-vouer, ROM-vouer en invoer van gestoorde speletjies</string>
+    <string name="tv_setup_title">NeoBandit op hierdie TV</string>
+    <string name="tv_setup_app_folder_message">Hierdie TV het geen vouerkieser nie, dus gebruik NeoBandit sy eie vouer. Kopieer jou speletjies na die vouer van elke konsole:</string>
     <string name="tv_setup_console_folder">konsole</string>
     <string name="tv_setup_app_folder_how">Byvoorbeeld \"snes\" vir Super Nintendo of \"psx\" vir PlayStation. Kopieer hulle van \'n rekenaar af via USB of met adb push. Sit BIOS-lêers in enige van hierdie vouers. Gestoorde speletjies en toestande word ook in die app se vouer gehou en word uitgevee as jy die app verwyder.</string>
     <string name="tv_setup_browse_message">Hierdie TV kan ook \'n vouer gebruik wat jy elders in sy berging kies.</string>
@@ -91,7 +91,7 @@
     <string name="settings_title_import_saves">Voer gestoorde speletjies in</string>
     <string name="settings_description_import_saves">Van RetroArch of ander emulators</string>
     <string name="import_saves_result">%1$d gestoorde speletjies en %2$d toestande ingevoer. %3$d oorgeslaan (reeds op datum of onleesbaar).</string>
-    <string name="import_saves_failed">Geen gestoorde speletjies daar gevind nie, of die Lemuroid-S-vouer is nie opgestel nie.</string>
+    <string name="import_saves_failed">Geen gestoorde speletjies daar gevind nie, of die NeoBandit-vouer is nie opgestel nie.</string>
     <string name="settings_title_show_framerate">Wys FPS</string>
     <string name="settings_title_periodic_autosave">Outomaties stoor tydens speel</string>
     <string name="periodic_autosave_names_off">Af</string>
@@ -117,7 +117,7 @@
     <string name="game_context_menu_add_custom_artwork">Voeg eie omslag by</string>
     <string name="game_context_menu_remove_custom_artwork">Verwyder eie omslag</string>
     <string name="game_context_menu_custom_name_dialog_title">Stel eie naam</string>
-    <string name="home_roms_main_action">Lemuroid-S-vouer</string>
+    <string name="home_roms_main_action">NeoBandit-vouer</string>
     <string name="game_menu_state_autosave">Outostoor</string>
     <string name="game_menu_orientation">Skermoriëntasie</string>
     <string name="game_orientation_auto">Stelsel (volg die toestel)</string>
@@ -129,7 +129,7 @@
     <string name="settings_description_menus_portrait">Die toep se kieslyste altyd in portretmodus, selfs wanneer speletjies op landskap gestel is</string>
     <string name="game_menu_state_autosave_automatic">Outomaties gestoor</string>
     <string name="saves_import_notification_title">Voer gestoorde speletjies in</string>
-    <string name="saves_import_notification_message">Kopieer gestoorde speletjies en toestande na Lemuroid-S</string>
+    <string name="saves_import_notification_message">Kopieer gestoorde speletjies en toestande na NeoBandit</string>
     <string name="library_result_title">Biblioteekskandering klaar</string>
     <string name="library_result_message">%1$d speletjies in jou biblioteek (%2$d nuut).</string>
     <string name="library_failed_title">Biblioteekskandering het misluk</string>
@@ -138,13 +138,13 @@
     <string name="covers_import_result_title">Omslae ingevoer</string>
     <string name="covers_import_failed_title">Invoer van omslae het misluk</string>
     <string name="covers_import_notification_title">Voer speletjie-omslae in</string>
-    <string name="covers_import_notification_message">Kopieer omslae na die Lemuroid-S-vouer</string>
+    <string name="covers_import_notification_message">Kopieer omslae na die NeoBandit-vouer</string>
     <string name="game_interactor_notification_permission_required">Skakel asseblief kennisgewings by Tuis aan om voort te gaan</string>
     <string name="game_process_another_game_running">Maak asseblief die huidige speletjie toe voordat jy \'n ander begin</string>
     <string name="viewport_alignment_names_top">Bo</string>
     <string name="viewport_alignment_names_center">Middel</string>
     <string name="viewport_alignment_names_bottom">Onder</string>
-    <!-- Lemuroid-S -->
+    <!-- NeoBandit -->
     <string name="title_home">Tuis</string>
     <string name="title_search">Soek</string>
     <string name="title_systems">Stelsels</string>
@@ -167,7 +167,7 @@
     <string name="game_page_search_suggestion">Soek speletjies</string>
     <string name="settings_category_general">Algemeen</string>
     <string name="settings_title_enable_autosave">Outostoor by uitgaan</string>
-    <string name="settings_description_enable_autosave">Stoor outomaties wanneer jy die speletjie toemaak of Lemuroid-S verlaat</string>
+    <string name="settings_description_enable_autosave">Stoor outomaties wanneer jy die speletjie toemaak of NeoBandit verlaat</string>
     <string name="settings_title_enable_touch_feedback">Vibreer by aanraking</string>
     <string name="settings_title_tilt_sensitivity">Sensitiwiteit van kantelsensor</string>
     <string name="settings_title_hd_quality">HD-moduskwaliteit</string>
@@ -186,7 +186,7 @@
     <string name="settings_bios_category_detected">Gevind</string>
     <string name="settings_bios_category_not_detected">Ondersteun</string>
     <string name="settings_title_reset_settings">Fabrieksterugstelling</string>
-    <string name="settings_description_reset_settings">Stel Lemuroid terug na sy fabrieksinstellings</string>
+    <string name="settings_description_reset_settings">Stel NeoBandit terug na sy fabrieksinstellings</string>
     <string name="settings_title_advanced_settings">Gevorderde instellings</string>
     <string name="settings_description_advanced_settings">Wys gevorderde instellings</string>
     <string name="settings_title_low_latency_audio">Verkies lae-latensie-klank</string>
@@ -195,7 +195,7 @@
     <string name="settings_description_enable_rumble">Aktiveer vibrasie in ondersteunde speletjies en beheerders</string>
     <string name="settings_title_rumble_strength">Vibrasiesterkte</string>
     <string name="reset_settings_warning_message_title">Is jy seker?</string>
-    <string name="reset_settings_warning_message_description">Dit stel Lemuroid-S terug na sy verstekinstellings. Jou stoorlêers en toestande word behou. Gunstelinge, speelgeskiedenis, eie name en eie omslae word uitgevee.</string>
+    <string name="reset_settings_warning_message_description">Dit stel NeoBandit terug na sy verstekinstellings. Jou stoorlêers en toestande word behou. Gunstelinge, speelgeskiedenis, eie name en eie omslae word uitgevee.</string>
     <string name="settings_title_save_sync">Wolkstoor</string>
     <string name="settings_description_save_sync">Rugsteun en sinkroniseer jou gestoorde speletjies in die wolk</string>
     <string name="settings_save_sync_refresh">Sinkroniseer nou</string>
@@ -213,12 +213,12 @@
     <string name="game_context_menu_restart">Begin oor</string>
     <string name="game_context_menu_create_shortcut">Voeg by tuisskerm</string>
     <string name="home_notification_title">Aktiveer kennisgewings</string>
-    <string name="home_notification_message">Lemuroid gebruik kennisgewings om jou te laat weet wanneer \'n speletjie of bewerking in die agtergrond loop.</string>
+    <string name="home_notification_message">NeoBandit gebruik kennisgewings om jou te laat weet wanneer \'n speletjie of bewerking in die agtergrond loop.</string>
     <string name="home_notification_action">Aktiveer</string>
     <string name="home_microphone_title">Aktiveer mikrofoon</string>
     <string name="home_microphone_action">Aktiveer</string>
     <string name="home_empty_title">Kies ROM-vouer</string>
-    <string name="home_empty_message">Gebruik die verstek-Lemuroid-S-vouer of kies jou eie ROM-vouer.</string>
+    <string name="home_empty_message">Gebruik die verstek-NeoBandit-vouer of kies jou eie ROM-vouer.</string>
     <string name="game_menu_save">Stoor</string>
     <string name="game_menu_load">Laai</string>
     <string name="game_menu_restart">Begin oor</string>
@@ -251,7 +251,7 @@
     <string name="game_running_notification_title_alternative">Speletjie loop</string>
     <string name="game_running_notification_message">Onthou om jou vordering te stoor</string>
     <string name="game_loader_error_gl_incompatible">Hierdie kern benodig \'n OpenGL ES-weergawe wat jou toestel nie ondersteun nie.</string>
-    <string name="game_loader_error_load_game">Iets het verkeerd geloop met die laai van jou speletjie. Maak seker Lemuroid ondersteun die ROM en skandeer jou speletjies weer.</string>
+    <string name="game_loader_error_load_game">Iets het verkeerd geloop met die laai van jou speletjie. Maak seker NeoBandit ondersteun die ROM en skandeer jou speletjies weer.</string>
     <string name="game_loader_error_save">Iets het verkeerd geloop met jou stoorlêer. As die probleem voortduur, skakel outostoor af.</string>
     <string name="game_loader_error_unsupported_architecture">Jou toestel ondersteun nie hierdie kern nie.</string>
     <string name="game_loader_error_missing_bios">Dit lyk of die vereiste BIOS ontbreek. Sit dit in jou ROM-vouer en skandeer weer. Vereiste lêers: %1$s</string>
@@ -275,7 +275,7 @@
     <string name="tv_game_message_missing_gamepad">Jy het \'n beheerder nodig om te speel. Koppel asseblief een.</string>
     <string name="game_interactory_busy">Wag totdat die hangende bewerkings klaar is</string>
     <string name="mobile_settings_help">Hulp</string>
-    <string name="error_message_incompatible_state">Hierdie gestoorde toestand is nie versoenbaar met die huidige kernweergawe nie. Laai die nuutste stoor binne die speletjie of gebruik \'n vorige Lemuroid-weergawe.</string>
+    <string name="error_message_incompatible_state">Hierdie gestoorde toestand is nie versoenbaar met die huidige kernweergawe nie. Laai die nuutste stoor binne die speletjie of gebruik \'n vorige NeoBandit-weergawe.</string>
     <string name="shader_filter_names_auto">Outo</string>
     <string name="shader_filter_names_sharp">Skerp (Nearest)</string>
     <string name="shader_filter_names_smooth">Glad (Bilinear)</string>
@@ -289,13 +289,13 @@
     <string name="game_busy">Wag asseblief…</string>
     <string name="game_saving_previous">Stoor jou laaste speletjie…</string>
     <string name="setup_microphone_message">Vir Nintendo DS en enige speletjies wat dit gebruik.</string>
-    <string name="autosave_import_warning">Speletjies gaan voort vanaf hul laaste outostoor, wat ook hul stoor in die speletjie bevat. As jy self stoorlêers van ander emulators na Lemuroid-S kopieer, moet jy dit dalk afskakel sodat speletjies daardie stoorlêers gebruik. Voer stoorlêers in hanteer dit self.</string>
+    <string name="autosave_import_warning">Speletjies gaan voort vanaf hul laaste outostoor, wat ook hul stoor in die speletjie bevat. As jy self stoorlêers van ander emulators na NeoBandit kopieer, moet jy dit dalk afskakel sodat speletjies daardie stoorlêers gebruik. Voer stoorlêers in hanteer dit self.</string>
     <string name="view_layout_large_tiles">Groot teëls</string>
     <string name="view_layout_small_tiles">Klein teëls</string>
     <string name="view_layout_list">Lys</string>
     <string name="downloads_title">Laai hulpbronne af</string>
     <string name="downloads_description">Laai nou emulatorkerns, omslae en kullerkodes vir jou speletjies af</string>
-    <string name="downloads_message">Lemuroid-S laai emulatorkerns, omslae en kullerkodes af wanneer dit nodig is. Jy kan dit nou aflaai, oor Wi-Fi sodat mobiele data nie gebruik word nie.</string>
+    <string name="downloads_message">NeoBandit laai emulatorkerns, omslae en kullerkodes af wanneer dit nodig is. Jy kan dit nou aflaai, oor Wi-Fi sodat mobiele data nie gebruik word nie.</string>
     <string name="downloads_covers">Omslae vir alle speletjies</string>
     <string name="downloads_all_cores">Alle kerne</string>
     <string name="downloads_core_installed">Afgelaai</string>
@@ -320,7 +320,7 @@
     <string name="shader_filter_names_scale2x">Fyner pieksels (Scale2x)</string>
     <string name="shader_filter_names_crt">CRT (Skandeerlyne)</string>
     <string name="shader_filter_names_lcd">LCD (Pieksel-rooster)</string>
-    <string name="setup_data_saver_message">Lemuroid-S laai speletjie-omslae en emulatorkerne af wanneer hulle nodig is. Met databespaarder aan laai dit hulle net oor Wi-Fi af, sodat jou mobiele data nie gebruik word nie. Jy kan dit later in Instellings verander.</string>
+    <string name="setup_data_saver_message">NeoBandit laai speletjie-omslae en emulatorkerne af wanneer hulle nodig is. Met databespaarder aan laai dit hulle net oor Wi-Fi af, sodat jou mobiele data nie gebruik word nie. Jy kan dit later in Instellings verander.</string>
     <string name="data_saver_turn_on">Skakel aan</string>
     <string name="data_saver_turn_off">Skakel af</string>
     <string name="settings_title_video_filter_per_system">Videofilter per stelsel</string>
@@ -347,7 +347,7 @@
     <string name="about_report_problem">Rapporteer \'n probleem</string>
     <string name="about_report_problem_description">Open \'n kwessie op GitHub</string>
     <string name="about_credits">Erkennings</string>
-    <string name="about_credits_lemuroid">Lemuroid-S is gebou op Lemuroid deur Swordfish90 en sy bydraers</string>
+    <string name="about_credits_lemuroid">NeoBandit is gebou op Lemuroid deur Swordfish90 en sy bydraers</string>
     <string name="about_credits_libretro">Emulator-kerne, speletjiedatabasisse en omslae deur libretro en hul outeurs</string>
     <string name="about_cores">Emulator-kerne</string>
     <string name="about_license_noncommercial">Gratis vir nie-kommersiële gebruik</string>
@@ -462,7 +462,7 @@
     <string name="tv_all_settings">Alle instellings</string>
     <string name="tv_choose_roms_folder">Kies ROMs-vouer</string>
     <string name="tv_exit">Verlaat</string>
-    <string name="tv_exit_title">Verlaat Lemuroid-S?</string>
+    <string name="tv_exit_title">Verlaat NeoBandit?</string>
     <string name="tv_home_nothing_yet">Speletjies wat jy speel en jou gunstelinge sal hier verskyn.</string>
     <string name="tv_library_empty">Nog geen speletjies nie. Kies jou ROMs-vouer of skandeer weer.</string>
     <string name="tv_no_file_picker">Hierdie TV het geen lêerkieser vir prente nie</string>
@@ -472,8 +472,8 @@
         <item quantity="one">%1$d speletjie</item>
         <item quantity="other">%1$d speletjies</item>
     </plurals>
-    <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
-    <string name="documents_root_title">Lemuroid-S-stoorlêers</string>
+    <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
+    <string name="documents_root_title">NeoBandit-stoorlêers</string>
     <string name="documents_core_saves">Kern-stoorlêers</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Gedetailleerd</string>

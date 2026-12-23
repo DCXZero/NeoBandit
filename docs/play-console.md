@@ -1,6 +1,6 @@
-# Google Play Console: upload checklist for Lemuroid-S
+# Google Play Console: upload checklist for NeoBandit
 
-Everything needed to publish Lemuroid-S on Google Play, in the order Play Console asks for it.
+Everything needed to publish NeoBandit on Google Play, in the order Play Console asks for it.
 Keep the answers in sync with [PRIVACY.md](../PRIVACY.md).
 
 ## 1. Before the first upload
@@ -26,7 +26,7 @@ Keep the answers in sync with [PRIVACY.md](../PRIVACY.md).
 
 | Field | Answer |
 | --- | --- |
-| App name | Lemuroid-S |
+| App name | NeoBandit |
 | Default language | English (United States) – en-US |
 | App or game | App |
 | Free or paid | Free (can never be changed to paid later) |
@@ -56,11 +56,11 @@ Files in `fastlane/metadata/android/en-US/`:
 
 ## 5. App content (Policy > App content)
 
-**Privacy policy:** `https://dcaedus.github.io/Lemuroid-S/privacy/` (GitHub Pages from `docs/`;
+**Privacy policy:** `https://dcxzero.github.io/NeoBandit/privacy/` (GitHub Pages from `docs/`;
 `docs/privacy.md` is a copy of `PRIVACY.md`, keep them in sync). GitHub's own file pages answer
 automated checks with 503, so Play Console can't use them.
 
-**Data deletion link:** `https://dcaedus.github.io/Lemuroid-S/privacy/#deleting-your-data`
+**Data deletion link:** `https://dcxzero.github.io/NeoBandit/privacy/#deleting-your-data`
 
 **App access:** All functionality is available without special access (no login).
 
@@ -94,7 +94,7 @@ automated checks with 503, so Play Console can't use them.
 
 **Foreground service permissions:** type **Data sync** (`FOREGROUND_SERVICE_DATA_SYNC`).
 
-> While a game is running, Lemuroid-S keeps a foreground service so the game's progress (the game's
+> While a game is running, NeoBandit keeps a foreground service so the game's progress (the game's
 > save file and the autosave state) is written to the user's storage, and copied to their Google
 > Drive if they turned on save sync, when they leave the game or switch apps. Stopping it early would
 > lose unsaved progress. It stops as soon as saving is done.
@@ -114,8 +114,8 @@ asked for when such a game starts. No "All files access", location or contacts.
 
 Only needed if Drive sync stays in the Play version.
 
-1. Google Cloud Console > new project "Lemuroid-S" > enable **Google Drive API**.
-2. OAuth consent screen: External; app name Lemuroid-S; support email; privacy policy URL (above);
+1. Google Cloud Console > new project "NeoBandit" > enable **Google Drive API**.
+2. OAuth consent screen: External; app name NeoBandit; support email; privacy policy URL (above);
    scope `.../auth/drive.appdata` (non-sensitive, no verification review needed). Publish it to
    **In production** so it isn't limited to test users.
 3. Credentials > Create OAuth client ID > **Android**: package `app.dcxzero.lemuroids`, SHA-1 of the

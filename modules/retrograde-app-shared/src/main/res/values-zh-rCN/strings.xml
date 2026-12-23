@@ -92,7 +92,7 @@
     <string name="value_wswan_rotate_display_landscape">横屏</string>
     <string name="value_wswan_rotate_display_portrait">竖屏</string>
 
-    <!-- Lemuroid-S core settings -->
+    <!-- NeoBandit core settings -->
     <string name="setting_fceumm_palette">调色板</string>
     <string name="setting_pcsx_rearmed_dithering">抖动</string>
     <string name="setting_mupen64plus_aspect">宽屏</string>

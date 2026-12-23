@@ -14,7 +14,7 @@ import androidx.compose.ui.unit.sp
 import com.swordfish.lemuroid.app.utils.games.GameUtils
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 
-/** Lemuroid-S: text sizes; tiles use smaller text so more of a game's name fits. */
+/** NeoBandit: text sizes; tiles use smaller text so more of a game's name fits. */
 enum class LemuroidTextSize(
     val titleSize: Int,
     val titleLineHeight: Int,

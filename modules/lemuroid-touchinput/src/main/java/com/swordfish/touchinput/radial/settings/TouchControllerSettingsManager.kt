@@ -31,7 +31,7 @@ class TouchControllerSettingsManager(
         val rotation: Float = DEFAULT_ROTATION,
         val marginX: Float = DEFAULT_MARGIN_X,
         val marginY: Float = DEFAULT_MARGIN_Y,
-        /** Lemuroid-S: 1 is the skin's own look; lower is more see-through. */
+        /** NeoBandit: 1 is the skin's own look; lower is more see-through. */
         val opacity: Float = DEFAULT_OPACITY,
     )
 

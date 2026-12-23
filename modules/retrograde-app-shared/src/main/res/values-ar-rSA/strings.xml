@@ -92,7 +92,7 @@
     <string name="value_wswan_rotate_display_landscape">أفقي</string>
     <string name="value_wswan_rotate_display_portrait">عمودي</string>
 
-    <!-- Lemuroid-S core settings -->
+    <!-- NeoBandit core settings -->
     <string name="setting_fceumm_palette">لوحة الألوان</string>
     <string name="setting_pcsx_rearmed_dithering">التنقيط اللوني</string>
     <string name="setting_mupen64plus_aspect">شاشة عريضة</string>

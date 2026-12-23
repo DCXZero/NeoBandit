@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: TouchControllerSettingsManager.kt.
+// NeoBandit: TouchControllerSettingsManager.kt.
 
 #ifndef LEMUROID_SHARED_TOUCHSETTINGS_H
 #define LEMUROID_SHARED_TOUCHSETTINGS_H

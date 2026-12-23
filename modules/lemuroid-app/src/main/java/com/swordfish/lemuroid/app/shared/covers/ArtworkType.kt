@@ -2,8 +2,8 @@ package com.swordfish.lemuroid.app.shared.covers
 
 /**
  * Kinds of artwork available on the libretro thumbnails server.
- * [libretroFolder]: the server's and RetroArch's folder name. [folderName]: Lemuroid-S's own folder
- * name, Lemuroid-S/covers/<system>/<folderName>.
+ * [libretroFolder]: the server's and RetroArch's folder name. [folderName]: NeoBandit's own folder
+ * name, NeoBandit/covers/<system>/<folderName>.
  */
 enum class ArtworkType(
     val prefValue: String,

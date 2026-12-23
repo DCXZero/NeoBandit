@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Lemuroid-S: builds the cheat index the app ships with (modules/lemuroid-app/src/main/assets/cheats-index.txt):
+NeoBandit: builds the cheat index the app ships with (modules/lemuroid-app/src/main/assets/cheats-index.txt):
 the names of libretro's cheat files (libretro-database, cht/), for the systems whose cores support cheats.
 The app matches a game to these names, then downloads just that file from libretro-database on GitHub.
 

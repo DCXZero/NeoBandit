@@ -36,7 +36,7 @@ import com.swordfish.lemuroid.app.shared.cheats.FbneoCheatSession
 import com.swordfish.lemuroid.app.shared.cheats.FbneoCheats
 
 /**
- * Lemuroid-S: the in-game Cheats page for FBNeo games: the cheats of the game's FBNeo cheat file. An
+ * NeoBandit: the in-game Cheats page for FBNeo games: the cheats of the game's FBNeo cheat file. An
  * on/off cheat is a switch; one with several values (a stage, a number of lives...) opens a list.
  * Changes apply when the menu closes and stay until the game is closed.
  */

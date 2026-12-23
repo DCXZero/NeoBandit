@@ -44,7 +44,7 @@ static std::string linkGameFiles(std::vector<VFSFile>& files, const std::string&
 static bool unpackToMemoryFile(int zipFd, const std::string& entryName, const std::string& romName, const std::string& linkPath);
 
 /**
- * Lemuroid-S: the single way games are loaded. The app opens every game file through Android's
+ * NeoBandit: the single way games are loaded. The app opens every game file through Android's
  * folder access (Storage Access Framework) and hands over file descriptors; nothing is copied:
  *  - cores that take the game's contents (most cartridge systems) get them read from the descriptor;
  *  - cores that open files themselves through the libretro VFS get virtual paths;
@@ -116,7 +116,7 @@ void GameFiles::load(
         return;
     }
     bool readContents = !system_info.need_fullpath && singleFile;
-    // Lemuroid-S: the VFS can be on only for saves in a saf:// folder (MAME 2003-Plus): the game is
+    // NeoBandit: the VFS can be on only for saves in a saf:// folder (MAME 2003-Plus): the game is
     // then still given through file links.
     bool useVFS = !readContents && useVirtualFileSystem && Environment::getInstance().isVirtualFileSystemEnabled();
 
@@ -154,7 +154,7 @@ void GameFiles::load(
 
 static constexpr uint64_t MAX_MEMORY_FILE_SIZE = 64ull * 1024 * 1024;
 
-/** Lemuroid-S: unpacked or copied game files go in "extracted", next to the "game-links" folder. */
+/** NeoBandit: unpacked or copied game files go in "extracted", next to the "game-links" folder. */
 static std::string extractedDirectoryFor(const std::string& linkDirectory) {
     size_t slash = linkDirectory.find_last_of('/');
     std::string parent = slash == std::string::npos ? "." : linkDirectory.substr(0, slash);
@@ -162,7 +162,7 @@ static std::string extractedDirectoryFor(const std::string& linkDirectory) {
 }
 
 /**
- * Lemuroid-S: memfd_create is only on the app seccomp allow list from Android 11 (API 30); on older
+ * NeoBandit: memfd_create is only on the app seccomp allow list from Android 11 (API 30); on older
  * releases the call can kill the process with SIGSYS instead of failing, so it isn't tried there.
  */
 static bool memoryFilesSupported() {

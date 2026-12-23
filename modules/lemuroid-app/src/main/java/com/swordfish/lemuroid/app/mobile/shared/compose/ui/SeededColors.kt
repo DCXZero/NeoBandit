@@ -13,7 +13,7 @@ import com.google.android.material.color.utilities.TonalPalette
 import com.google.android.material.color.utilities.Variant
 
 /**
- * Lemuroid-S: Material 3 colour schemes built from one hue (App color setting), with Google's Material
+ * NeoBandit: Material 3 colour schemes built from one hue (App color setting), with Google's Material
  * colour utilities (the ones Android uses for wallpaper colours, shipped in Material Components).
  *
  * The palettes are more colourful than Android's own wallpaper style ("tonal spot"), which often looks

@@ -11,7 +11,7 @@ import android.system.OsConstants
 import com.swordfish.lemuroid.lib.nativelib.NativeStats
 
 /**
- * Lemuroid-S: the numbers of the detailed FPS overlay, read about once a second off the main thread.
+ * NeoBandit: the numbers of the detailed FPS overlay, read about once a second off the main thread.
  * Android only lets apps read some of them, and which ones differs between devices (vendor files and
  * their permissions), so each value is null when it can't be read; the overlay shows NA for it.
  *

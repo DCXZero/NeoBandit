@@ -41,7 +41,7 @@ import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGro
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
 
-/** Lemuroid-S: app icon, name, version and developer, links, and credits (in a dialog). */
+/** NeoBandit: app icon, name, version and developer, links, and credits (in a dialog). */
 @Composable
 fun AboutScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -157,7 +157,7 @@ private fun Context.openUrl(url: String) {
     }
 }
 
-private const val APP_NAME = "Lemuroid-S"
+private const val APP_NAME = "NeoBandit"
 private const val DEVELOPER = "DCXZero"
 private const val REPO_URL = "https://github.com/DCaedus/Lemuroid-S"
 private val ICON_SIZE = 88.dp

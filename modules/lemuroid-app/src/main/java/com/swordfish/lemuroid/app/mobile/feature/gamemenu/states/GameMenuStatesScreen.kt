@@ -51,7 +51,7 @@ fun GameMenuStatesScreen(
             StateSlotRow(
                 entry,
                 onClick = { onStateClicked(entry.slot) },
-                // Lemuroid-S: holding the Autosave lists the earlier autosaves kept as backups.
+                // NeoBandit: holding the Autosave lists the earlier autosaves kept as backups.
                 onLongClick = if (entry.backups.isNotEmpty()) ({ backupsOf = entry }) else null,
             )
         }
@@ -94,7 +94,7 @@ fun GameMenuStatesScreen(
 }
 
 /**
- * Lemuroid-S: holding OK on a TV remote (or A on a controller) does [onLongClick], like holding a
+ * NeoBandit: holding OK on a TV remote (or A on a controller) does [onLongClick], like holding a
  * finger on the row. The release that follows doesn't also click.
  */
 @Composable
@@ -134,7 +134,7 @@ private val SELECT_KEYS =
     )
 
 /**
- * Lemuroid-S: a state slot: its preview, name and date. The row grows with its text (and the
+ * NeoBandit: a state slot: its preview, name and date. The row grows with its text (and the
  * font size setting), so nothing is cut off.
  */
 @OptIn(ExperimentalFoundationApi::class)

@@ -5,7 +5,7 @@ import com.swordfish.lemuroid.lib.nativelib.NativeCoreOptions
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 
 /**
- * Lemuroid-S: the name the emulated DS uses (melonDS DS asks the app for it). Empty: melonDS DS
+ * NeoBandit: the name the emulated DS uses (melonDS DS asks the app for it). Empty: melonDS DS
  * uses its own ("melonDS DS"). Read when a game starts.
  */
 object DSUsername {

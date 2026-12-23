@@ -1,5 +1,5 @@
 /*
- *     Lemuroid-S: minimal streaming zip reader, so zipped ROMs load without extracting them to storage.
+ *     NeoBandit: minimal streaming zip reader, so zipped ROMs load without extracting them to storage.
  *
  *     This program is free software: you can redistribute it and/or modify
  *     it under the terms of the GNU General Public License as published by

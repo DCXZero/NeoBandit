@@ -16,7 +16,7 @@ object LibraryIndexScheduler {
     val LIBRARY_INDEX_WORK_ID: String = LibraryIndexWork::class.java.simpleName
 
     fun scheduleLibrarySync(applicationContext: Context) {
-        // Lemuroid-S: waits for the first-launch setup's Data saver card (see DownloadSettings).
+        // NeoBandit: waits for the first-launch setup's Data saver card (see DownloadSettings).
         if (DownloadSettings.isChoicePending(applicationContext)) {
             DownloadSettings.deferScan(applicationContext)
             return
@@ -42,7 +42,7 @@ object LibraryIndexScheduler {
             ).enqueue()
     }
 
-    /** Lemuroid-S: downloads [cores] now, or once on Wi-Fi when [wifiOnly]. */
+    /** NeoBandit: downloads [cores] now, or once on Wi-Fi when [wifiOnly]. */
     fun scheduleCoreDownload(
         applicationContext: Context,
         cores: List<CoreID>,

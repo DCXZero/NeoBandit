@@ -23,7 +23,7 @@ interface DataFileDao {
     @Delete
     fun delete(dataFiles: List<DataFile>)
 
-    /** Lemuroid-S: marks a known data file as seen; returns 0 if it isn't in the table yet. */
+    /** NeoBandit: marks a known data file as seen; returns 0 if it isn't in the table yet. */
     @Query(
         "UPDATE datafiles SET lastIndexedAt = :lastIndexedAt, fileName = :fileName, path = :path " +
             "WHERE gameId = :gameId AND fileUri = :fileUri",
@@ -36,7 +36,7 @@ interface DataFileDao {
         lastIndexedAt: Long,
     ): Int
 
-    /** Lemuroid-S: removes copies left by scans that stopped before their clean-up. */
+    /** NeoBandit: removes copies left by scans that stopped before their clean-up. */
     @Query("DELETE FROM datafiles WHERE id NOT IN (SELECT MIN(id) FROM datafiles GROUP BY gameId, fileUri)")
     fun deleteDuplicates()
 }

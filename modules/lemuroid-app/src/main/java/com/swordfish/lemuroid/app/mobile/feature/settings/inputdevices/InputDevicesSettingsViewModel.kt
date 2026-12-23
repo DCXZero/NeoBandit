@@ -45,7 +45,7 @@ class InputDevicesSettingsViewModel(
         val shortcuts: List<GameShortcut> = emptyList(),
     )
 
-    /** Lemuroid-S: a controller seen before but not connected now, with what it has saved. */
+    /** NeoBandit: a controller seen before but not connected now, with what it has saved. */
     data class DisconnectedView(
         val descriptor: String,
         val name: String,
@@ -123,7 +123,7 @@ class InputDevicesSettingsViewModel(
 
         return combine(devicesFlow, bindingsFlow, shortcutsFlow) { devices, allBindings, allShortcuts ->
             devices.associateWith { device ->
-                // Lemuroid-S: every supported shortcut is listed, set or not (unset ones used to be
+                // NeoBandit: every supported shortcut is listed, set or not (unset ones used to be
                 // hidden, so fast-forward, turbo and quick save/load could never be assigned).
                 val deviceShortcuts = allShortcuts[device] ?: emptyList()
                 val shortcuts =

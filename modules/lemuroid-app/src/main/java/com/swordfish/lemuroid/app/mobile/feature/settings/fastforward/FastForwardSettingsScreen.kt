@@ -15,7 +15,7 @@ import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
 import com.swordfish.lemuroid.app.utils.android.settings.intPreferenceState
 import com.swordfish.lemuroid.app.utils.android.stringListResource
 
-/** Lemuroid-S: Settings > Controls > Fast-forward: its speed and its sound. */
+/** NeoBandit: Settings > Controls > Fast-forward: its speed and its sound. */
 @Composable
 fun FastForwardSettingsScreen(modifier: Modifier = Modifier) {
     val audioModeValues = stringListResource(R.array.pref_key_fast_forward_audio_values)

@@ -41,7 +41,7 @@
     <string name="settings_bios_category_detected">Algılanan</string>
     <string name="settings_bios_category_not_detected">Desteklenenler</string>
     <string name="settings_title_reset_settings">Fabrika ayarlarına sıfırla</string>
-    <string name="settings_description_reset_settings">Lemuroid\'i fabrika ayarlarına sıfırla</string>
+    <string name="settings_description_reset_settings">NeoBandit\'i fabrika ayarlarına sıfırla</string>
     <string name="settings_title_advanced_settings">Gelişmiş Ayarlar</string>
     <string name="settings_description_advanced_settings">Gelişmiş ayarları göster</string>
     <string name="settings_title_low_latency_audio">Düşük gecikmeli sesi tercih et</string>
@@ -50,7 +50,7 @@
     <string name="settings_description_enable_rumble">Destekleyen oyunlar ve kontrolcülerde titreşimi aç</string>
     <string name="settings_title_rumble_strength">Titreşim gücü</string>
     <string name="reset_settings_warning_message_title">Emin misiniz?</string>
-    <string name="reset_settings_warning_message_description">Bu işlem Lemuroid-S\'i varsayılan ayarlarına sıfırlar. Kayıtlarınız ve durumlarınız korunur. Favoriler, oyun geçmişi, özel adlar ve özel kapaklar silinir.</string>
+    <string name="reset_settings_warning_message_description">Bu işlem NeoBandit\'i varsayılan ayarlarına sıfırlar. Kayıtlarınız ve durumlarınız korunur. Favoriler, oyun geçmişi, özel adlar ve özel kapaklar silinir.</string>
     <string name="settings_title_save_sync">Bulut Depolama</string>
     <string name="settings_description_save_sync">Kayıtlarınızı, buluta yedekleyin ve eşitleyin</string>
     <string name="settings_save_sync_refresh">Manuel Eşitleme</string>
@@ -68,12 +68,12 @@
     <string name="game_context_menu_restart">Yeniden Başlat</string>
     <string name="game_context_menu_create_shortcut">Ana ekrana ekle</string>
     <string name="home_notification_title">Bildirimleri Aç</string>
-    <string name="home_notification_message">Lemuroid, bir oyun veya işlemin arka planda çalıştığını size bildirmek için bildirimleri kullanır.</string>
+    <string name="home_notification_message">NeoBandit, bir oyun veya işlemin arka planda çalıştığını size bildirmek için bildirimleri kullanır.</string>
     <string name="home_notification_action">Aç</string>
     <string name="home_microphone_title">Mikrofonu etkinleştir</string>
     <string name="home_microphone_action">Etkinleştir</string>
     <string name="home_empty_title">ROMların konumunu seç</string>
-    <string name="home_empty_message">Lemuroid\'in ROM dosyalarını içeren dizini taraması gerekiyor.\n Bu birkaç dakika sürebilir.</string>
+    <string name="home_empty_message">NeoBandit\'in ROM dosyalarını içeren dizini taraması gerekiyor.\n Bu birkaç dakika sürebilir.</string>
     <string name="game_menu_save">Kaydet</string>
     <string name="game_menu_load">Yükle</string>
     <string name="game_menu_restart">Yeniden başlat</string>
@@ -106,13 +106,13 @@
     <string name="game_running_notification_title_alternative">Oyun çalışıyor</string>
     <string name="game_running_notification_message">Oyunu kaydettiğinizden emin olun</string>
     <string name="game_loader_error_gl_incompatible">Bu çekirdek cihazınız tarafından desteklenmeyen bir OpenGL ES versiyonunu gerektiriyor.</string>
-    <string name="game_loader_error_load_game">Oyununuzu yüklerken kötü bir şey oldu. ROM\'un Lemuroid tarafından desteklendiğinden emin olun ve oyunlarınızı yeniden tarayın.</string>
+    <string name="game_loader_error_load_game">Oyununuzu yüklerken kötü bir şey oldu. ROM\'un NeoBandit tarafından desteklendiğinden emin olun ve oyunlarınızı yeniden tarayın.</string>
     <string name="game_loader_error_save">Kayıt dosyası ile kötü bir şey oldu. Eğer sorun devam ediyorsa, otomatik kayıtı devre dışı bırakmayı deneyin.</string>
     <string name="game_loader_error_unsupported_architecture">Bu Çekirdek cihazınız tarafından desteklenmiyor.</string>
     <string name="game_loader_error_generic">Kötü bir şey oldu. Aşağıdakileri deneyin:\n
         \n\u2022 Otomatik kayıtı devre dışı bırakın ve oyunu yeniden çalıştırın
         \n\u2022 Android ayarlarına gidin ve uygulama önbelleğini temizleyin
-        \n\u2022 Lemuroid ayarlarına gidin ve fabrika ayarı sıfırlaması yapın
+        \n\u2022 NeoBandit ayarlarına gidin ve fabrika ayarı sıfırlaması yapın
         \n\n Eğer yukarıdakilerin hiçbiri çalışmıyorsa, bu Oyun/Çekirdek bu cihazı desteklenmiyor olabilir.
     </string>
     <string name="game_loader_error_missing_bios">Görünüşe göre gerekli olan BIOS\'unuz eksik. ROM\'unuza ekleyin ve yeniden tarayın. Gerekli dosyalar: %1$s</string>
@@ -136,8 +136,8 @@
     <string name="tv_game_message_missing_gamepad">Gamepad\'ler oynamak için gerekli. Lütfen birini bağlayın.</string>
     <string name="game_interactory_busy">çalışmakta olan işlemlerin bitmesini bekleyin!</string>
     <string name="mobile_settings_help">Yardım</string>
-    <string name="lemuroid_help_content"><![CDATA[        <b>&#8226;Lemuroid\'i nasıl kullanırım?</b><br/>
-        Tüm ROMları bir klasör içinde kopyalayın ve Lemuroid içerisinden seçin. Bu klasörün, yalnızca alt klasör olmasına izin verilir. Tarama tamamlandıktan sonra oyunlarınızı görmelisiniz.<br/><br/>
+    <string name="lemuroid_help_content"><![CDATA[        <b>&#8226;NeoBandit\'i nasıl kullanırım?</b><br/>
+        Tüm ROMları bir klasör içinde kopyalayın ve NeoBandit içerisinden seçin. Bu klasörün, yalnızca alt klasör olmasına izin verilir. Tarama tamamlandıktan sonra oyunlarınızı görmelisiniz.<br/><br/>
         <b>&#8226; Neden oyunlarım tespit edilmedi?</b><br/>
         Eğer oyunlarınız sıkıştırılmış ise (zip - rar - 7z vb.) sıkıştırılmış dosyadan çıkartmayı deneyin. Eğer bu çalışmıyorsa ROMları farklı bir klasöre taşıyın, aşağıdaki adlara sahip her sistem için bir tane:
 $SYSTEMS.
@@ -145,10 +145,10 @@ $SYSTEMS.
     <string name="lemuroid_crash_disclamer">Görünüşe göre Libretro çekirdeği beklenmedik bir sorunla karşılaştı. Eğer kalıcıysa şunları deneyin:\n
         \n\u2022 Otomatik kayıtı devre dışı bırakın ve oyunu yeniden çalıştırın
         \n\u2022 Android ayarlarına gidin ve uygulama önbelleğini temizleyin
-        \n\u2022 Lemuroid ayarlarına gidin ve fabrika ayarı sıfırlaması yapın
+        \n\u2022 NeoBandit ayarlarına gidin ve fabrika ayarı sıfırlaması yapın
         \n\n Eğer yukarıdakilerin hiçbiri çalışmıyorsa, bu Oyun/Çekirdek bu cihazı desteklemiyor olabilir.
     </string>
-    <string name="error_message_incompatible_state">Bu kayıt durumu mevcut çekirdek sürümüyle mevcut değil. Lütfen en son oyun içi kayıtı yükleyin veya önceki Lemuroid versiyonunu kullanın.</string>
+    <string name="error_message_incompatible_state">Bu kayıt durumu mevcut çekirdek sürümüyle mevcut değil. Lütfen en son oyun içi kayıtı yükleyin veya önceki NeoBandit versiyonunu kullanın.</string>
     <string name="shader_filter_names_auto">Otomatik</string>
     <string name="shader_filter_names_sharp">Keskin (Nearest)</string>
     <string name="shader_filter_names_smooth">Yumuşak (Bilinear)</string>
@@ -164,7 +164,7 @@ $SYSTEMS.
     <string name="tilt_configuration_buttons_l_r">L - R</string>
     <string name="tilt_configuration_buttons_l1_r1">L1 - R1</string>
     <string name="tilt_configuration_buttons_l2_r2">L2 - R2</string>
-    <!-- Lemuroid-S -->
+    <!-- NeoBandit -->
     <string name="home_frequently_played">Sık oynananlar</string>
     <string name="settings_category_fast_forward">Hızlı ileri sarma</string>
     <string name="settings_title_fast_forward_speed">Hızlı ileri sarma hızı</string>
@@ -181,13 +181,13 @@ $SYSTEMS.
     <string name="update_frequency_weekly">Haftalık</string>
     <string name="update_frequency_monthly">Aylık</string>
     <string name="settings_title_check_updates">Güncellemeleri şimdi denetle</string>
-    <string name="settings_description_check_updates">Daha yeni bir Lemuroid-S sürümü ara</string>
+    <string name="settings_description_check_updates">Daha yeni bir NeoBandit sürümü ara</string>
     <string name="update_checking">Güncellemeler denetleniyor…</string>
-    <string name="update_up_to_date">Lemuroid-S güncel</string>
-    <string name="update_available_title">Lemuroid-S %1$s kullanılabilir</string>
+    <string name="update_up_to_date">NeoBandit güncel</string>
+    <string name="update_available_title">NeoBandit %1$s kullanılabilir</string>
     <string name="update_action">Güncelle</string>
     <string name="update_later">Daha sonra</string>
-    <string name="update_downloading">Lemuroid-S %1$s indiriliyor…</string>
+    <string name="update_downloading">NeoBandit %1$s indiriliyor…</string>
     <string name="update_download_failed">Güncelleme indirilemedi. Bunun yerine GitHub açılıyor.</string>
     <string name="settings_title_language">Dil</string>
     <string name="settings_description_language">Uygulamanın dilini cihazın dilinden ayrı olarak seçin</string>
@@ -201,44 +201,44 @@ $SYSTEMS.
     <string name="game_menu_fast_forward_speed">Hızlı ileri sarma hızı</string>
     <string name="settings_category_library">Kitaplık</string>
     <string name="settings_category_saves">Kayıtlar</string>
-    <string name="main_folder_not_set">Ayarlanmadı: lemuroid-S klasörünün yerini seçin</string>
-    <string name="main_folder_setting_title">Lemuroid-S klasörü</string>
-    <string name="main_folder_card_title">Lemuroid-S klasörü oluştur</string>
-    <string name="main_folder_card_message">Ana Lemuroid-S klasörü ROM\'larınızı (isteğe bağlı), kayıtlarınızı ve kapak görsellerini saklar.</string>
+    <string name="main_folder_not_set">Ayarlanmadı: NeoBandit klasörünün yerini seçin</string>
+    <string name="main_folder_setting_title">NeoBandit klasörü</string>
+    <string name="main_folder_card_title">NeoBandit klasörü oluştur</string>
+    <string name="main_folder_card_message">Ana NeoBandit klasörü ROM\'larınızı (isteğe bağlı), kayıtlarınızı ve kapak görsellerini saklar.</string>
     <string name="main_folder_card_action">Klasör oluştur</string>
-    <string name="main_folder_dialog_message">Android dosya sistemi sınırlamaları nedeniyle ana Lemuroid-S klasörünün elle oluşturulması gerekir.\n\nLemuroid-S adında bir klasör oluşturun veya nerede oluşturulacağını seçin, ardından Bu klasörü kullan\'a dokunun.</string>
+    <string name="main_folder_dialog_message">Android dosya sistemi sınırlamaları nedeniyle ana NeoBandit klasörünün elle oluşturulması gerekir.\n\nNeoBandit adında bir klasör oluşturun veya nerede oluşturulacağını seçin, ardından Bu klasörü kullan\'a dokunun.</string>
     <string name="main_folder_dialog_ok">Tamam</string>
     <string name="main_folder_failed">Bu klasör kullanılamıyor. Lütfen başka bir klasör oluşturun veya seçin.</string>
-    <string name="main_folder_required">Önce Lemuroid-S klasörünü seçin</string>
-    <string name="main_folder_lost_title">Lemuroid-S klasörüne erişilemiyor</string>
-    <string name="main_folder_lost_message">Kayıtlarınız, ROM\'larınız ve kapak görselleriniz Lemuroid-S klasöründe, ancak Android artık Lemuroid-S\'nin onu açmasına izin vermiyor. Klasör taşınmış, yeniden adlandırılmış veya silinmiş ya da erişim kaldırılmış olabilir.\n\nOynamaya devam etmek için Lemuroid-S klasörünü yeniden seçin. Bu sırada hiçbir şey kaybolmaz.</string>
+    <string name="main_folder_required">Önce NeoBandit klasörünü seçin</string>
+    <string name="main_folder_lost_title">NeoBandit klasörüne erişilemiyor</string>
+    <string name="main_folder_lost_message">Kayıtlarınız, ROM\'larınız ve kapak görselleriniz NeoBandit klasöründe, ancak Android artık NeoBandit\'in onu açmasına izin vermiyor. Klasör taşınmış, yeniden adlandırılmış veya silinmiş ya da erişim kaldırılmış olabilir.\n\nOynamaya devam etmek için NeoBandit klasörünü yeniden seçin. Bu sırada hiçbir şey kaybolmaz.</string>
     <string name="main_folder_lost_action">Klasör seç</string>
     <string name="select_roms_folder">ROM klasörünü seç</string>
-    <string name="folder_option_main">Lemuroid-S klasörü</string>
+    <string name="folder_option_main">NeoBandit klasörü</string>
     <string name="folder_option_custom">Başka bir klasör seç…</string>
     <string name="roms_option_custom">Özel klasör</string>
-    <string name="roms_option_main">Lemuroid-S klasörü</string>
+    <string name="roms_option_main">NeoBandit klasörü</string>
     <string name="import_saves_confirm_title">Diğer emülatörlerden kayıtları içe aktar</string>
-    <string name="import_saves_confirm_warning">Mevcut Lemuroid-S kayıtlarının üzerine yazılabilir.</string>
+    <string name="import_saves_confirm_warning">Mevcut NeoBandit kayıtlarının üzerine yazılabilir.</string>
     <string name="import_saves_confirm_message">Nereden içe aktarılacağını seçin:</string>
     <string name="import_source_retroarch_description">RetroArch klasöründe \"Bu klasörü kullan\"a dokunun.</string>
     <string name="import_source_folder">Klasör</string>
     <string name="import_source_zip">ZIP dosyası</string>
     <string name="import_saves_started">Kayıtlar içe aktarılıyor…</string>
     <string name="import_covers_title">RetroArch kapak görsellerini içe aktar</string>
-    <string name="import_covers_description">RetroArch\'ın thumbnails klasöründeki kapak görsellerini Lemuroid-S klasörüne kopyalar</string>
+    <string name="import_covers_description">RetroArch\'ın thumbnails klasöründeki kapak görsellerini NeoBandit klasörüne kopyalar</string>
     <string name="import_covers_running">Kapak görselleri içe aktarılıyor…</string>
     <string name="import_covers_result">RetroArch\'tan %1$d kapak görseli içe aktarıldı.</string>
-    <string name="import_covers_failed">RetroArch\'ın thumbnails klasörü bulunamadı veya Lemuroid-S klasörü ayarlanmadı.</string>
-    <string name="first_launch_setup_title">Lemuroid-S\'ye hoş geldiniz</string>
+    <string name="import_covers_failed">RetroArch\'ın thumbnails klasörü bulunamadı veya NeoBandit klasörü ayarlanmadı.</string>
+    <string name="first_launch_setup_title">NeoBandit\'e hoş geldiniz</string>
     <string name="first_launch_setup_message">Başlamadan önce birkaç şeyi ayarlayın. Bunu daha sonra Ayarlar > Gelişmiş Ayarlar\'dan yeniden açabilirsiniz.</string>
     <string name="first_launch_setup_step_done">Tamamlandı</string>
     <string name="first_launch_setup_not_now">Şimdi değil</string>
     <string name="shader_filter_names_hd">HD modu (Ölçek büyütme)</string>
     <string name="hd_mode_title">HD modu</string>
-    <string name="settings_description_tv_first_launch_setup">Kurulumu yeniden açar: Lemuroid-S klasörü, ROM klasörü ve kayıtları içe aktarma</string>
-    <string name="tv_setup_title">Bu TV\'de Lemuroid-S</string>
-    <string name="tv_setup_app_folder_message">Bu TV\'de klasör seçici yok, bu yüzden Lemuroid-S kendi klasörünü kullanır. Oyunlarınızı her konsolun klasörüne kopyalayın:</string>
+    <string name="settings_description_tv_first_launch_setup">Kurulumu yeniden açar: NeoBandit klasörü, ROM klasörü ve kayıtları içe aktarma</string>
+    <string name="tv_setup_title">Bu TV\'de NeoBandit</string>
+    <string name="tv_setup_app_folder_message">Bu TV\'de klasör seçici yok, bu yüzden NeoBandit kendi klasörünü kullanır. Oyunlarınızı her konsolun klasörüne kopyalayın:</string>
     <string name="tv_setup_console_folder">konsol</string>
     <string name="tv_setup_app_folder_how">Örneğin Super Nintendo için \"snes\", PlayStation için \"psx\". Bir bilgisayardan USB ile veya adb push ile kopyalayın. BIOS dosyalarını bu klasörlerden herhangi birine koyun. Kayıtlar ve durumlar da uygulamanın klasöründe tutulur ve uygulamayı kaldırırsanız silinir.</string>
     <string name="tv_setup_browse_message">Bu TV, depolamasında başka bir yerde seçtiğiniz bir klasörü de kullanabilir.</string>
@@ -255,7 +255,7 @@ $SYSTEMS.
     <string name="settings_title_import_saves">Kayıtları içe aktar</string>
     <string name="settings_description_import_saves">RetroArch\'tan veya diğer emülatörlerden</string>
     <string name="import_saves_result">%1$d pil kaydı ve %2$d durum kaydı içe aktarıldı. %3$d atlandı (zaten güncel veya okunamıyor).</string>
-    <string name="import_saves_failed">Orada kayıt bulunamadı veya Lemuroid-S klasörü ayarlanmadı.</string>
+    <string name="import_saves_failed">Orada kayıt bulunamadı veya NeoBandit klasörü ayarlanmadı.</string>
     <string name="settings_title_show_framerate">FPS\'yi göster</string>
     <string name="settings_title_periodic_autosave">Oynarken otomatik kayıt</string>
     <string name="periodic_autosave_names_off">Kapalı</string>
@@ -281,7 +281,7 @@ $SYSTEMS.
     <string name="game_context_menu_add_custom_artwork">Özel kapak ekle</string>
     <string name="game_context_menu_remove_custom_artwork">Özel kapağı kaldır</string>
     <string name="game_context_menu_custom_name_dialog_title">Özel ad belirle</string>
-    <string name="home_roms_main_action">Lemuroid-S klasörü</string>
+    <string name="home_roms_main_action">NeoBandit klasörü</string>
     <string name="game_menu_state_autosave">Otomatik kayıt</string>
     <string name="game_menu_orientation">Ekran yönü</string>
     <string name="game_orientation_auto">Sistem (cihazı takip et)</string>
@@ -293,7 +293,7 @@ $SYSTEMS.
     <string name="settings_description_menus_portrait">Oyunlar yatay olarak ayarlı olsa bile uygulama menüleri her zaman dikey modda</string>
     <string name="game_menu_state_autosave_automatic">Otomatik kaydedildi</string>
     <string name="saves_import_notification_title">Kayıtlar içe aktarılıyor</string>
-    <string name="saves_import_notification_message">Pil kayıtları ve durum kayıtları Lemuroid-S\'ye kopyalanıyor</string>
+    <string name="saves_import_notification_message">Pil kayıtları ve durum kayıtları NeoBandit\'e kopyalanıyor</string>
     <string name="library_result_title">Kitaplık taraması tamamlandı</string>
     <string name="library_result_message">Kitaplığınızda %1$d oyun var (%2$d yeni).</string>
     <string name="library_failed_title">Kitaplık taraması başarısız oldu</string>
@@ -302,7 +302,7 @@ $SYSTEMS.
     <string name="covers_import_result_title">Kapak görselleri içe aktarıldı</string>
     <string name="covers_import_failed_title">Kapak görselleri içe aktarılamadı</string>
     <string name="covers_import_notification_title">Oyun kapakları içe aktarılıyor</string>
-    <string name="covers_import_notification_message">Kapak görselleri Lemuroid-S klasörüne kopyalanıyor</string>
+    <string name="covers_import_notification_message">Kapak görselleri NeoBandit klasörüne kopyalanıyor</string>
     <string name="game_interactor_notification_permission_required">Devam etmek için lütfen Ana sayfadan bildirimleri açın</string>
     <string name="game_process_another_game_running">Başka bir oyun başlatmadan önce lütfen mevcut oyunu kapatın</string>
     <string name="viewport_alignment_names_top">Üst</string>
@@ -311,13 +311,13 @@ $SYSTEMS.
     <string name="game_busy">Lütfen bekleyin…</string>
     <string name="game_saving_previous">Son oyununuz kaydediliyor…</string>
     <string name="setup_microphone_message">Nintendo DS ve onu kullanan tüm oyunlar için.</string>
-    <string name="autosave_import_warning">Oyunlar, oyun içi kaydı da içeren son otomatik kayıttan devam eder. Diğer emülatörlerin kayıtlarını Lemuroid-S\'e kendiniz kopyalarsanız, oyunların bu kayıtları kullanması için bunu kapatmanız gerekebilir. Kayıtları içe aktar bunu kendisi halleder.</string>
+    <string name="autosave_import_warning">Oyunlar, oyun içi kaydı da içeren son otomatik kayıttan devam eder. Diğer emülatörlerin kayıtlarını NeoBandit\'e kendiniz kopyalarsanız, oyunların bu kayıtları kullanması için bunu kapatmanız gerekebilir. Kayıtları içe aktar bunu kendisi halleder.</string>
     <string name="view_layout_large_tiles">Büyük kutucuklar</string>
     <string name="view_layout_small_tiles">Küçük kutucuklar</string>
     <string name="view_layout_list">Liste</string>
     <string name="downloads_title">Kaynakları indir</string>
     <string name="downloads_description">Oyunlarınız için emülatör çekirdeklerini, kapakları ve hileleri şimdi indirin</string>
-    <string name="downloads_message">Lemuroid-S emülatör çekirdeklerini, kapakları ve hileleri gerektiğinde indirir. Bunları şimdi, mobil veri kullanılmaması için Wi-Fi üzerinden indirebilirsiniz.</string>
+    <string name="downloads_message">NeoBandit emülatör çekirdeklerini, kapakları ve hileleri gerektiğinde indirir. Bunları şimdi, mobil veri kullanılmaması için Wi-Fi üzerinden indirebilirsiniz.</string>
     <string name="downloads_covers">Tüm oyunların kapakları</string>
     <string name="downloads_all_cores">Tüm çekirdekler</string>
     <string name="downloads_core_installed">İndirildi</string>
@@ -340,7 +340,7 @@ $SYSTEMS.
     <string name="core_downloading">%1$s çekirdeği indiriliyor…</string>
     <string name="core_download_failed">Çekirdek indirilemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="shader_filter_names_scale2x">Daha ince pikseller (Scale2x)</string>
-    <string name="setup_data_saver_message">Lemuroid-S oyun kapaklarını ve emülatör çekirdeklerini gerektiğinde indirir. Veri tasarrufu açıkken bunları yalnızca Wi-Fi ile indirir, böylece mobil veri kullanılmaz. Bunu daha sonra Ayarlar\'dan değiştirebilirsiniz.</string>
+    <string name="setup_data_saver_message">NeoBandit oyun kapaklarını ve emülatör çekirdeklerini gerektiğinde indirir. Veri tasarrufu açıkken bunları yalnızca Wi-Fi ile indirir, böylece mobil veri kullanılmaz. Bunu daha sonra Ayarlar\'dan değiştirebilirsiniz.</string>
     <string name="data_saver_turn_on">Aç</string>
     <string name="data_saver_turn_off">Kapat</string>
     <string name="settings_title_video_filter_per_system">Sisteme göre video filtresi</string>
@@ -367,7 +367,7 @@ $SYSTEMS.
     <string name="about_report_problem">Sorun bildir</string>
     <string name="about_report_problem_description">GitHub\'da bir issue aç</string>
     <string name="about_credits">Emeği geçenler</string>
-    <string name="about_credits_lemuroid">Lemuroid-S, Swordfish90 ve katkıda bulunanların Lemuroid\'i üzerine kuruludur</string>
+    <string name="about_credits_lemuroid">NeoBandit, Swordfish90 ve katkıda bulunanların Lemuroid\'i üzerine kuruludur</string>
     <string name="about_credits_libretro">Emülatör çekirdekleri, oyun veritabanları ve kapaklar: libretro ve yazarları</string>
     <string name="about_cores">Emülatör çekirdekleri</string>
     <string name="about_license_noncommercial">Ticari olmayan kullanım için ücretsiz</string>
@@ -482,7 +482,7 @@ $SYSTEMS.
     <string name="tv_all_settings">Tüm ayarlar</string>
     <string name="tv_choose_roms_folder">ROM klasörünü seç</string>
     <string name="tv_exit">Çıkış</string>
-    <string name="tv_exit_title">Lemuroid-S\'ten çıkılsın mı?</string>
+    <string name="tv_exit_title">NeoBandit\'ten çıkılsın mı?</string>
     <string name="tv_home_nothing_yet">Oynadığın oyunlar ve favorilerin burada görünecek.</string>
     <string name="tv_library_empty">Henüz oyun yok. ROM klasörünü seç veya yeniden tara.</string>
     <string name="tv_no_file_picker">Bu TV\'de resimler için dosya seçici yok</string>
@@ -492,8 +492,8 @@ $SYSTEMS.
         <item quantity="one">%1$d oyun</item>
         <item quantity="other">%1$d oyun</item>
     </plurals>
-    <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
-    <string name="documents_root_title">Lemuroid-S kayıtları</string>
+    <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
+    <string name="documents_root_title">NeoBandit kayıtları</string>
     <string name="documents_core_saves">Çekirdek kayıtları</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Ayrıntılı</string>

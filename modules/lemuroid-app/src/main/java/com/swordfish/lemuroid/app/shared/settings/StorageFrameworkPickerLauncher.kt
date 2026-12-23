@@ -31,7 +31,7 @@ class StorageFrameworkPickerLauncher : RetrogradeActivity() {
                 Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
                     .apply {
                         this.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                        // Write access lets Lemuroid-S store saves next to the ROMs, if chosen in Settings.
+                        // Write access lets NeoBandit store saves next to the ROMs, if chosen in Settings.
                         this.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
                         this.addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
                         this.addFlags(Intent.FLAG_GRANT_PREFIX_URI_PERMISSION)
@@ -51,7 +51,7 @@ class StorageFrameworkPickerLauncher : RetrogradeActivity() {
         displayErrorDialog(message, actionLabel) { finish() }
     }
 
-    // Lemuroid-S: folder picker result through the activity result API (was onActivityResult).
+    // NeoBandit: folder picker result through the activity result API (was onActivityResult).
     private val folderPicker =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             onFolderPicked(result.resultCode, result.data)
@@ -92,7 +92,7 @@ class StorageFrameworkPickerLauncher : RetrogradeActivity() {
     }
 
     private fun updatePersistableUris(uri: Uri) {
-        // Keep the permissions for the Lemuroid-S folder and RetroArch thumbnails folder, if chosen.
+        // Keep the permissions for the NeoBandit folder and RetroArch thumbnails folder, if chosen.
         val preferences = SharedPreferencesHelper.getSharedPreferences(this)
         val keptFolders =
             setOfNotNull(

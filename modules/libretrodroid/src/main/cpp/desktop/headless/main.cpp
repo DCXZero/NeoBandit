@@ -13,7 +13,7 @@
  *     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Lemuroid-S headless runner: runs a libretro core through the portable engine (core/) with an
+// NeoBandit headless runner: runs a libretro core through the portable engine (core/) with an
 // offscreen OpenGL ES context and no sound card, then checks what came out: pictures, sound, input,
 // save states and save memory. Exit code 0 when every requested check passes.
 //

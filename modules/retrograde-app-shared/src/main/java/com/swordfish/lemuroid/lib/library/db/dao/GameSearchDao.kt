@@ -19,7 +19,7 @@ class GameSearchDao(
         }
 
         /**
-         * Lemuroid-S: a schema change without a migration rebuilds the database. Room drops only its own
+         * NeoBandit: a schema change without a migration rebuilds the database. Room drops only its own
          * tables (the triggers go with "games"), so the old search index is dropped here and rebuilt
          * when the database opens: [onCreate] isn't called then, and search would stop working.
          */
@@ -92,7 +92,7 @@ class GameSearchDao(
     }
 
     fun search(query: String): PagingSource<Int, Game> {
-        // Lemuroid-S: the typed text isn't passed as FTS syntax (quotes, brackets or a trailing AND
+        // NeoBandit: the typed text isn't passed as FTS syntax (quotes, brackets or a trailing AND
         // made the query fail). Each word is matched as a prefix, so "zel" finds Zelda; lowercase
         // words are never read as AND/OR/NOT.
         val tokens = query.split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotEmpty() }

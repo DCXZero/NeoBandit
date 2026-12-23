@@ -24,7 +24,7 @@
 namespace libretrodroid {
 
 /**
- * Lemuroid-S: an audio output with no sound card. Nothing plays by itself: the caller pulls the
+ * NeoBandit: an audio output with no sound card. Nothing plays by itself: the caller pulls the
  * engine's output with pull(), at its own pace (the headless runner pulls one video frame's worth
  * after each frame), so a run is the same however fast the machine is.
  */

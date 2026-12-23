@@ -111,11 +111,11 @@ import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
 /**
- * Lemuroid-S: the in-game Cheats page. A warning, then one switch per cheat (a cheat with several code
+ * NeoBandit: the in-game Cheats page. A warning, then one switch per cheat (a cheat with several code
  * lines is one switch), in two sections: the user's own (added or imported) and RetroArch's database.
  * Touch and hold pins a cheat to the top of its section, edits, selects (to pin or delete several) or
  * deletes it; "Restore RetroArch cheats"
- * downloads the database's again. The game's cheats come from its file in Lemuroid-S/cheats,
+ * downloads the database's again. The game's cheats come from its file in NeoBandit/cheats,
  * downloaded from libretro's database the first time. Switching a cheat applies it when the menu
  * closes; it stays on until the game is closed.
  */
@@ -171,7 +171,7 @@ fun GameMenuCheatsScreen(
                 cheats = emptyList()
             }
 
-            // Lemuroid-S: the file may be there: adding, importing or restoring would replace it.
+            // NeoBandit: the file may be there: adding, importing or restoring would replace it.
             CheatStore.Result.Unreadable -> {
                 noStorage = false
                 unreadable = true
@@ -188,7 +188,7 @@ fun GameMenuCheatsScreen(
         onCheatsChanged()
     }
 
-    // Lemuroid-S: changes to the list run one at a time, each on the list the one before left, so
+    // NeoBandit: changes to the list run one at a time, each on the list the one before left, so
     // quick changes (pin, then delete) don't undo each other.
     val storeLock = remember { Mutex() }
 
@@ -206,7 +206,7 @@ fun GameMenuCheatsScreen(
             ?.let { stringResource(it) }
             ?: game.systemId
 
-    // Lemuroid-S: Import reads RetroArch (.cht), mGBA (.cheats) and GameHacking.org (.xml) files, keeping
+    // NeoBandit: Import reads RetroArch (.cht), mGBA (.cheats) and GameHacking.org (.xml) files, keeping
     // only valid codes; Export writes a .cht file.
     val importLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -285,7 +285,7 @@ fun GameMenuCheatsScreen(
             }
         }
 
-    // Lemuroid-S: select mode (from a cheat's touch and hold menu): rows show checkboxes, and a bar at
+    // NeoBandit: select mode (from a cheat's touch and hold menu): rows show checkboxes, and a bar at
     // the top acts on the selected cheats. Back leaves it.
     BackHandler(enabled = selection != null) { selection = null }
     val loadedCheats = cheats ?: emptyList()
@@ -308,7 +308,7 @@ fun GameMenuCheatsScreen(
             )
         }
         Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
-            // Lemuroid-S: a lazy list, so only the rows on screen are drawn: games with thousands of
+            // NeoBandit: a lazy list, so only the rows on screen are drawn: games with thousands of
             // cheats (PlayStation) scrolled choppily when every row was built.
             val listState = rememberLazyListState()
             val loaded = cheats
@@ -430,7 +430,7 @@ fun GameMenuCheatsScreen(
                 item(key = "footer") {
                     Column {
                         HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-                        // Lemuroid-S: two rows of buttons: files, then adding and restoring cheats.
+                        // NeoBandit: two rows of buttons: files, then adding and restoring cheats.
                         Column(
                             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -507,7 +507,7 @@ fun GameMenuCheatsScreen(
                                 )
                             }
                         }
-                        // Lemuroid-S: more cheats on GameHacking.org: the game's page there, found by the ROM's CRC32
+                        // NeoBandit: more cheats on GameHacking.org: the game's page there, found by the ROM's CRC32
                         // (or with a search for discs), where its cheats can be downloaded and imported.
                         TextButton(
                             modifier = Modifier.padding(horizontal = 8.dp),
@@ -799,7 +799,7 @@ private fun RowScope.GridButton(
 }
 
 /**
- * A scrollbar for [listState]: shows where the list is and can be dragged. Lemuroid-S: a lazy list only
+ * A scrollbar for [listState]: shows where the list is and can be dragged. NeoBandit: a lazy list only
  * knows the rows on screen; the rest are taken to be as tall as those on average. Where the thumb is
  * gets read while placing it, not while composing, so scrolling doesn't rebuild the screen each frame.
  */
@@ -909,7 +909,7 @@ private fun CheatDialog(
     var name by remember { mutableStateOf(initial?.description.orEmpty()) }
     var code by remember { mutableStateOf(initial?.let { Cheat.codeLines(it.code).joinToString("\n") }.orEmpty()) }
     val joinedCode = Cheat.codeFromLines(code)
-    // Lemuroid-S: only real codes (hex, Game Genie, CWCheat) can be saved, checked in shared C++.
+    // NeoBandit: only real codes (hex, Game Genie, CWCheat) can be saved, checked in shared C++.
     val validCode = remember(joinedCode) { joinedCode.isNotEmpty() && NativeCheats.isValidCode(joinedCode) }
     val showInvalid = joinedCode.isNotEmpty() && !validCode
     AlertDialog(
@@ -967,7 +967,7 @@ private fun CheatDialog(
 }
 
 /**
- * Lemuroid-S: opens [game]'s page on GameHacking.org. Cartridge games are found by their ROM's CRC32
+ * NeoBandit: opens [game]'s page on GameHacking.org. Cartridge games are found by their ROM's CRC32
  * ([crc]), as Pizza Boy does. Without one (discs, unreadable files), this asks DuckDuckGo for its first
  * GameHacking.org result ("!ducky" goes straight to it), searching for the game's name without tags
  * ("(USA, Europe)"...) and its console.

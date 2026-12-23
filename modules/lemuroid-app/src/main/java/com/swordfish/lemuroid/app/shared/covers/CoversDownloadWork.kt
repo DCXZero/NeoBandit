@@ -22,7 +22,7 @@ import timber.log.Timber
 import javax.inject.Inject
 
 /**
- * Lemuroid-S: downloads the artwork (game cover, screenshot and title screen) of every game in the
+ * NeoBandit: downloads the artwork (game cover, screenshot and title screen) of every game in the
  * library that doesn't have it yet (from
  * "Download cores and covers"), instead of waiting for each game to show up on screen.
  */
@@ -50,7 +50,7 @@ class CoversDownloadWork(
         runCatching {
             for (game in retrogradeDatabase.gameDao().selectAll()) {
                 if (isStopped) break
-                // Lemuroid-S: stop once the storage is full, and say so.
+                // NeoBandit: stop once the storage is full, and say so.
                 if (LowStorage.isLow(applicationContext)) {
                     noStorage = true
                     break

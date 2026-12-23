@@ -1,3 +1,3 @@
 
-# Lemuroid-S: RetroArch's SAF layer, called from native code by name.
+# NeoBandit: RetroArch's SAF layer, called from native code by name.
 -keep class com.libretro.common.vfs.** { *; }

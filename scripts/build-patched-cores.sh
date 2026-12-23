@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lemuroid-S: builds the cores we patch (FBNeo, MAME 2003-Plus) for every ABI, packaged like the
+# NeoBandit: builds the cores we patch (FBNeo, MAME 2003-Plus) for every ABI, packaged like the
 # other files of the "cores" branch: <abi>-lib<core>_libretro_android.so.zip.
 #
 #   scripts/build-patched-cores.sh <work dir> <output dir> [fbneo|mame2003_plus ...]

@@ -3,7 +3,7 @@ package com.swordfish.lemuroid.lib.nativelib
 import com.swordfish.lemuroid.lib.saves.SaveState
 
 /**
- * Lemuroid-S: rules for battery saves, save states and core saves, in shared C++
+ * NeoBandit: rules for battery saves, save states and core saves, in shared C++
  * (native/shared/src/saves). The files are read and written here; these decide names, backups,
  * which copy wins, and the state file formats.
  */
@@ -119,7 +119,7 @@ object NativeSaves {
 
     fun isSoundState(data: ByteArray): Boolean = nativeIsSoundState(data)
 
-    /** Inside saves/ in the Lemuroid-S folder, where a core writes its own files; null: app storage. */
+    /** Inside saves/ in the NeoBandit folder, where a core writes its own files; null: app storage. */
     fun coreSavesInMainFolder(coreId: String): List<String>? =
         nativeCoreSavesInMainFolder(coreId)?.let { folder -> if (folder.isEmpty()) emptyList() else folder.split('/') }
 

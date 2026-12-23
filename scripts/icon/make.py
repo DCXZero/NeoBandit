@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage as nd
 
-NAME='Lemuroid-S'
+NAME='NeoBandit'
 HERE=os.path.dirname(os.path.abspath(__file__))+'/'
 ROOT=os.path.normpath(HERE+'../..')+'/'
 
@@ -74,6 +74,8 @@ def banner(w,h,isz,ix,tx,ts,sub=None):
     d.text((tx,h//2-(ts*.38 if sub else 0)),NAME,font=f('Bold',ts),fill='white',anchor='lm')
     if sub: d.text((tx+2,h//2+ts*.58),sub,font=f('Medium',round(ts*.37)),fill='#c9d3e6',anchor='lm')
     return b.convert('RGB')
+# The website's: rounded, to go on its dark pages.
+for n,z in (('favicon',64),('icon-192',192),('icon',512)): save(visible(BG,z,'square'),f'{ROOT}docs/assets/{n}.png',optimize=True)
 I=ROOT+'fastlane/metadata/android/en-US/images/'
 save(banner(320,180,126,18,148,24).resize((320,180)),R+'main/res/mipmap-xhdpi/ic_banner.png',optimize=True)
 save(banner(1280,720,504,72,592,96),I+'tvBanner.png',optimize=True)
@@ -89,4 +91,4 @@ if os.path.isdir(ROOT+'desktop'):
         b=io.BytesIO(); fit(small if z<=32 else glow,z).save(b,'PNG',optimize=True); data.append((z,b.getvalue()))
     o=struct.pack('<HHH',0,1,len(data)); at=6+16*len(data)
     for z,b in data: o+=struct.pack('<BBBBHHII',z%256,z%256,0,0,1,32,len(b),at); at+=len(b)
-    open(ROOT+'desktop/src/windows/lemuroid.ico','wb').write(o+b''.join(b for _,b in data))
+    open(ROOT+'desktop/src/windows/neobandit.ico','wb').write(o+b''.join(b for _,b in data))

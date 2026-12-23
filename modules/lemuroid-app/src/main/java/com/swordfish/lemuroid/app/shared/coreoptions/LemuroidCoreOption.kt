@@ -11,7 +11,7 @@ data class LemuroidCoreOption(
 ) : Serializable {
     fun getKey(): String = exposedSetting.key
 
-    /** Lemuroid-S: the same core values with this version's [setting] (its names, values, sections). */
+    /** NeoBandit: the same core values with this version's [setting] (its names, values, sections). */
     fun withSetting(setting: ExposedSetting): LemuroidCoreOption = copy(exposedSetting = setting)
 
     fun getDisplayName(context: Context): String = context.getString(exposedSetting.titleId)
@@ -37,23 +37,23 @@ data class LemuroidCoreOption(
 
     fun getCurrentValue(): String = coreOption.variable.value
 
-    /** Lemuroid-S: shown with the choices (e.g. a warning), if any. */
+    /** NeoBandit: shown with the choices (e.g. a warning), if any. */
     fun getDescription(context: Context): String? = exposedSetting.descriptionId?.let { context.getString(it) }
 
-    /** Lemuroid-S: an internal resolution, whose first value is the native one. */
+    /** NeoBandit: an internal resolution, whose first value is the native one. */
     fun raisesResolution(): Boolean = exposedSetting.raisesResolution
 
-    /** Lemuroid-S: a change shows after the game is restarted. */
+    /** NeoBandit: a change shows after the game is restarted. */
     fun needsRestart(): Boolean = exposedSetting.needsRestart
 
-    /** Lemuroid-S: groups settings in the menus. */
+    /** NeoBandit: groups settings in the menus. */
     fun getSection(): Int = exposedSetting.section
 
-    /** Lemuroid-S: a per-game option (named after the game by the core), see [ExposedSetting.GAME]. */
+    /** NeoBandit: a per-game option (named after the game by the core), see [ExposedSetting.GAME]. */
     fun isPerGame(): Boolean = exposedSetting.isPerGame
 
     /**
-     * Lemuroid-S: the value a reset goes back to: the one Lemuroid-S sets ([lemuroidDefaults]),
+     * NeoBandit: the value a reset goes back to: the one NeoBandit sets ([lemuroidDefaults]),
      * otherwise the core's own default.
      */
     fun getDefaultValue(lemuroidDefaults: Map<String, String>): String =

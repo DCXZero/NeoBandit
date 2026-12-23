@@ -46,7 +46,7 @@ class GameViewModelSaves(
         autoSaveRestorePending = true
     }
 
-    // Lemuroid-S: an autosave that exists but couldn't be read at start is never replaced this session.
+    // NeoBandit: an autosave that exists but couldn't be read at start is never replaced this session.
     @Volatile
     private var autoSaveProtected = false
 
@@ -56,7 +56,7 @@ class GameViewModelSaves(
         if (notify) sideEffects.showToast(appContext.getString(R.string.game_toast_autosave_unreadable))
     }
 
-    // Lemuroid-S: the autosave kept crashing the game: this session's replaces it.
+    // NeoBandit: the autosave kept crashing the game: this session's replaces it.
     @Volatile
     private var autoSaveCrashed = false
 
@@ -66,13 +66,13 @@ class GameViewModelSaves(
         sideEffects.showToast(appContext.getString(R.string.game_toast_autosave_failed))
     }
 
-    /** Lemuroid-S: the autosave was damaged or kept crashing the game: a backup was loaded instead. */
+    /** NeoBandit: the autosave was damaged or kept crashing the game: a backup was loaded instead. */
     fun onAutoSaveFromBackup() {
         sideEffects.showToast(appContext.getString(R.string.game_toast_autosave_backup_loaded))
     }
 
     /**
-     * Lemuroid-S: once the game has run a few seconds, or is closed normally, its start counts as
+     * NeoBandit: once the game has run a few seconds, or is closed normally, its start counts as
      * good (see AutoSaveStartGuard).
      */
     suspend fun watchStart() {
@@ -87,7 +87,7 @@ class GameViewModelSaves(
         runCatching { AutoSaveStartGuard.onStarted(appContext, game.id) }
     }
 
-    // Lemuroid-S: the first write of a session keeps the save it replaces as a backup (the progress
+    // NeoBandit: the first write of a session keeps the save it replaces as a backup (the progress
     // from before this session); later writes in the same session don't touch the backup.
     @Volatile
     private var sramBackupKept = false
@@ -190,7 +190,7 @@ class GameViewModelSaves(
             true,
             snapshot.autoSave != null,
         )
-        // Lemuroid-S: a full storage skips the write (the old save is kept) and the player is told.
+        // NeoBandit: a full storage skips the write (the old save is kept) and the player is told.
         var noStorage = false
         try {
             savesManager.setSaveRAM(game, snapshot.sram, keepBackup = !sramBackupKept)
@@ -225,7 +225,7 @@ class GameViewModelSaves(
             if (!isAutoSaveEnabled()) return
             retroGameView.waitGLEvent<GLRetroView.GLRetroEvents.FrameRendered>()
             if (restoreQuickSave(saveState)) return
-            // Lemuroid-S: the core refused the autosave: its backups are tried, newest first.
+            // NeoBandit: the core refused the autosave: its backups are tried, newest first.
             // The refused one isn't made the backup when this session's autosave replaces it.
             autoSaveBackupKept = true
             val restored =

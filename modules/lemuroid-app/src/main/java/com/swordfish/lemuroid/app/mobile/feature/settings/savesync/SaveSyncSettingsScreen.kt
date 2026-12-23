@@ -37,7 +37,7 @@ fun SaveSyncSettingsScreen(
             .collectAsState(true)
             .value
 
-    // Lemuroid-S: signing in happens in another screen: re-read the state when coming back.
+    // NeoBandit: signing in happens in another screen: re-read the state when coming back.
     ComposableLifecycle { _, event -> if (event == Lifecycle.Event.ON_RESUME) viewModel.refresh() }
 
     LemuroidSettingsPage(modifier = modifier.fillMaxSize()) {

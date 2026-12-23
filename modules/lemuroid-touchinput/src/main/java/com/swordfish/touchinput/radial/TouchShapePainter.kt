@@ -15,7 +15,7 @@ import kotlin.math.ceil
 import kotlin.math.roundToInt
 
 /**
- * Lemuroid-S: draws the touch controls' shapes (touch/skin.h) on Android's canvas. Shadows and icons
+ * NeoBandit: draws the touch controls' shapes (touch/skin.h) on Android's canvas. Shadows and icons
  * are drawn once, as one-channel pictures, and tinted when used, so a redraw is only a few dozen
  * simple operations for the GPU.
  */

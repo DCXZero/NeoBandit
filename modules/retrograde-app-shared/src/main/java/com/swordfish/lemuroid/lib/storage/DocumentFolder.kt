@@ -69,7 +69,7 @@ class DocumentFolder(
 
         synchronized(folderLock) {
             knownFolders[key]?.let { return DocumentFolder(contentResolver, it) }
-            // Lemuroid-S: phone storage ignores case, so "roms" and "ROMS" are the same folder: an
+            // NeoBandit: phone storage ignores case, so "roms" and "ROMS" are the same folder: an
             // existing folder in other capitals is used rather than creating "ROMS (1)".
             val children = children()
             val existing =
@@ -131,7 +131,7 @@ class DocumentFolder(
             existing?.uri
                 ?: DocumentsContract.createDocument(contentResolver, uri, MIME_TYPE_BINARY, name)
                 ?: throw IllegalStateException("Could not create $name")
-        // Lemuroid-S: through a file descriptor where the storage gives one, so the data can be
+        // NeoBandit: through a file descriptor where the storage gives one, so the data can be
         // flushed to the disk before the file counts as written (a power loss can't then lose it).
         val descriptor = runCatching { contentResolver.openFileDescriptor(fileUri, "wt") }.getOrNull()
         if (descriptor != null) {
@@ -149,7 +149,7 @@ class DocumentFolder(
     }
 
     /**
-     * Lemuroid-S: free bytes on the storage holding this folder, when it's on the device's own
+     * NeoBandit: free bytes on the storage holding this folder, when it's on the device's own
      * storage or an SD card; null when it can't be known (e.g. a cloud folder).
      */
     fun freeBytes(): Long? =
@@ -186,7 +186,7 @@ class DocumentFolder(
     ) {
         val tempName = name + TEMP_SUFFIX
         children[tempName]?.let { deleteFile(it.uri) }
-        // Lemuroid-S: with too little room the write isn't tried: the old file stays as it is.
+        // NeoBandit: with too little room the write isn't tried: the old file stays as it is.
         freeBytes()?.let { free ->
             if (free < data.size + LowStorage.SAVE_MARGIN_BYTES) throw NoStorageException("No room to write $name")
         }
@@ -202,7 +202,7 @@ class DocumentFolder(
             return
         }
         val tempUri = write(tempName, data, null)
-        // Lemuroid-S: the old file is only removed once the new one reads back exactly as written (a
+        // NeoBandit: the old file is only removed once the new one reads back exactly as written (a
         // full storage or a provider error can leave it short or damaged without an error).
         if (!isWritten(tempUri, data)) {
             deleteFile(tempUri)
@@ -271,7 +271,7 @@ class DocumentFolder(
         private val writeLocks = java.util.concurrent.ConcurrentHashMap<String, Any>()
         private val knownFolders = java.util.concurrent.ConcurrentHashMap<String, Uri>()
 
-        /** Forget remembered folders, e.g. after the Lemuroid-S folder is chosen again. */
+        /** Forget remembered folders, e.g. after the NeoBandit folder is chosen again. */
         fun clearKnownFolders() = knownFolders.clear()
     }
 }

@@ -39,7 +39,7 @@
     <string name="settings_bios_category_detected">已偵測到</string>
     <string name="settings_bios_category_not_detected">支援</string>
     <string name="settings_title_reset_settings">重設所有資料</string>
-    <string name="settings_description_reset_settings">將 Lemuroid 重置為出廠設置</string>
+    <string name="settings_description_reset_settings">將 NeoBandit 重置為出廠設置</string>
     <string name="settings_title_advanced_settings">進階設定</string>
     <string name="settings_description_advanced_settings">顯示進階設定</string>
     <string name="settings_title_low_latency_audio">偏好低延遲音頻</string>
@@ -48,7 +48,7 @@
     <string name="settings_description_enable_rumble">在支援的遊戲和控制器中啟用振動</string>
     <string name="settings_title_rumble_strength">震動強度</string>
     <string name="reset_settings_warning_message_title">是否確定？</string>
-    <string name="reset_settings_warning_message_description">這會將 Lemuroid-S 還原為預設設定。你的存檔和即時存檔會保留。收藏、遊玩紀錄、自訂名稱和封面將被清除。</string>
+    <string name="reset_settings_warning_message_description">這會將 NeoBandit 還原為預設設定。你的存檔和即時存檔會保留。收藏、遊玩紀錄、自訂名稱和封面將被清除。</string>
     <string name="settings_title_save_sync">雲端存檔</string>
     <string name="settings_description_save_sync">備份和同步您的遊戲存檔到雲端硬碟</string>
     <string name="settings_save_sync_refresh">手動同步</string>
@@ -66,12 +66,12 @@
     <string name="game_context_menu_restart">重新啟動</string>
     <string name="game_context_menu_create_shortcut">新增至主畫面</string>
     <string name="home_notification_title">啟用通知</string>
-    <string name="home_notification_message">Lemuroid 使用通知來讓您知道遊戲或操作在背景中運行時的狀態。</string>
+    <string name="home_notification_message">NeoBandit 使用通知來讓您知道遊戲或操作在背景中運行時的狀態。</string>
     <string name="home_notification_action">啟用</string>
     <string name="home_microphone_title">啟用麥克風</string>
     <string name="home_microphone_action">啟用</string>
     <string name="home_empty_title">選擇 ROMs 資料夾</string>
-    <string name="home_empty_message">Lemuroid 需要掃描整個 ROM 檔案資料夾。\n這可能需要幾分鐘的時間。</string>
+    <string name="home_empty_message">NeoBandit 需要掃描整個 ROM 檔案資料夾。\n這可能需要幾分鐘的時間。</string>
     <string name="game_menu_save">儲存進度</string>
     <string name="game_menu_load">讀取進度</string>
     <string name="game_menu_restart">重新啟動</string>
@@ -99,13 +99,13 @@
     <string name="game_running_notification_title_alternative">遊戲運行中</string>
     <string name="game_running_notification_message">請記得儲存您的遊戲進度。</string>
     <string name="game_loader_error_gl_incompatible">此核心需要 OpenGL ES ，您的設備不支援。</string>
-    <string name="game_loader_error_load_game">載入遊戲時出現問題。請確定 Lemuroid 支援該 ROM，然後重新掃描您的遊戲。</string>
+    <string name="game_loader_error_load_game">載入遊戲時出現問題。請確定 NeoBandit 支援該 ROM，然後重新掃描您的遊戲。</string>
     <string name="game_loader_error_save">您的遊戲存檔出了點問題。如果問題仍然存在，請嘗試關閉自動儲存。</string>
     <string name="game_loader_error_unsupported_architecture">您的設備不支援此核心。</string>
     <string name="game_loader_error_generic">發生錯誤。請嘗試以下操作：\n
          \n\u2022 關閉自動儲存並重新運行遊戲
          \n\u2022 進入安卓系統設定，應用程式清除快取
-          \n\u2022 進入 Lemuroid 設置並執行恢復出廠設置
+          \n\u2022 進入 NeoBandit 設置並執行恢復出廠設置
          \n\n如果以上方法均無效，則可能是該設備不支持該遊戲/核心。    </string>
     <string name="game_loader_error_missing_bios">您好像缺少了必要的BIOS，請將它們放在ROMs目錄中並重新掃描。所需文件: %1$s</string>
     <string name="dialog_saf_not_found">此設備不支援 StorageAccessFramework 文件選擇器。 請手動將未壓縮的 ROM 複製到 %1$s 並點擊重新掃描。</string>
@@ -126,18 +126,18 @@
     <string name="tv_game_message_missing_gamepad">需要遊戲手柄才能玩，請進行連接。</string>
     <string name="game_interactory_busy">操作處理中，請稍待片刻。</string>
     <string name="mobile_settings_help">幫助</string>
-    <string name="lemuroid_help_content"><![CDATA[        <b>&#8226;如何使用Lemuroid？</ b> <br/>
-         將所有 ROM 複製到設備上的資料夾中，然後在 Lemuroid 中選擇該資料夾。 這個資料夾允許有子資料夾。 掃描完成後，您應該會看到您的遊戲。<br/><br/>
+    <string name="lemuroid_help_content"><![CDATA[        <b>&#8226;如何使用NeoBandit？</ b> <br/>
+         將所有 ROM 複製到設備上的資料夾中，然後在 NeoBandit 中選擇該資料夾。 這個資料夾允許有子資料夾。 掃描完成後，您應該會看到您的遊戲。<br/><br/>
          <b>&#8226;為什麼我的遊戲沒有被偵測到？</b><br/>
          如果您的遊戲已壓縮，請嘗試解壓縮。 如果這不起作用，請嘗試將 ROM 放入單獨的資料夾中，每個遊戲主機對應一個資料夾，其名稱如下：$SYSTEMS。
     ]]></string>
     <string name="lemuroid_crash_disclamer">Libretro 核心遇到了意外的問題。如果問題持續存在，請嘗試以下操作：\n
          \n\u2022 關閉自動保存並重新運行遊戲
          \n\u2022 進入安卓系統設定，應用程式清除快取
-         \n\u2022 進入 Lemuroid 設置並執行恢復出廠設置
+         \n\u2022 進入 NeoBandit 設置並執行恢復出廠設置
          \n\n 如果上述方法均無效，則該設備可能不支持該遊戲/核心。
     </string>
-    <string name="error_message_incompatible_state">此自動存檔與當前核心版本不兼容。請載入最新的遊戲內存檔或使用以前的 Lemuroid 版本。</string>
+    <string name="error_message_incompatible_state">此自動存檔與當前核心版本不兼容。請載入最新的遊戲內存檔或使用以前的 NeoBandit 版本。</string>
     <string name="shader_filter_names_auto">自動</string>
     <string name="shader_filter_names_sharp">銳利（Nearest）</string>
     <string name="shader_filter_names_smooth">平滑（Bilinear）</string>
@@ -146,7 +146,7 @@
     <string name="haptic_feedback_mode_names_none">無</string>
     <string name="haptic_feedback_mode_names_press">按下</string>
     <string name="haptic_feedback_mode_names_press_release">按下並鬆開</string>
-    <!-- Lemuroid-S -->
+    <!-- NeoBandit -->
     <string name="home_frequently_played">常玩遊戲</string>
     <string name="settings_category_fast_forward">快轉</string>
     <string name="settings_title_fast_forward_speed">快轉速度</string>
@@ -163,13 +163,13 @@
     <string name="update_frequency_weekly">每週</string>
     <string name="update_frequency_monthly">每月</string>
     <string name="settings_title_check_updates">立即檢查更新</string>
-    <string name="settings_description_check_updates">檢查是否有更新的 Lemuroid-S 版本</string>
+    <string name="settings_description_check_updates">檢查是否有更新的 NeoBandit 版本</string>
     <string name="update_checking">正在檢查更新…</string>
-    <string name="update_up_to_date">Lemuroid-S 已是最新版本</string>
-    <string name="update_available_title">Lemuroid-S %1$s 已推出</string>
+    <string name="update_up_to_date">NeoBandit 已是最新版本</string>
+    <string name="update_available_title">NeoBandit %1$s 已推出</string>
     <string name="update_action">更新</string>
     <string name="update_later">稍後</string>
-    <string name="update_downloading">正在下載 Lemuroid-S %1$s…</string>
+    <string name="update_downloading">正在下載 NeoBandit %1$s…</string>
     <string name="update_download_failed">無法下載更新，將改為開啟 GitHub。</string>
     <string name="settings_title_language">語言</string>
     <string name="settings_description_language">另外選擇應用程式的語言，不受裝置語言影響</string>
@@ -183,44 +183,44 @@
     <string name="game_menu_fast_forward_speed">快轉速度</string>
     <string name="settings_category_library">遊戲庫</string>
     <string name="settings_category_saves">存檔</string>
-    <string name="main_folder_not_set">尚未設定：請選擇 Lemuroid-S 資料夾的位置</string>
-    <string name="main_folder_setting_title">Lemuroid-S 資料夾</string>
-    <string name="main_folder_card_title">建立 Lemuroid-S 資料夾</string>
-    <string name="main_folder_card_message">Lemuroid-S 主資料夾用來存放你的 ROM（選用）、存檔和封面。</string>
+    <string name="main_folder_not_set">尚未設定：請選擇 NeoBandit 資料夾的位置</string>
+    <string name="main_folder_setting_title">NeoBandit 資料夾</string>
+    <string name="main_folder_card_title">建立 NeoBandit 資料夾</string>
+    <string name="main_folder_card_message">NeoBandit 主資料夾用來存放你的 ROM（選用）、存檔和封面。</string>
     <string name="main_folder_card_action">建立資料夾</string>
-    <string name="main_folder_dialog_message">由於 Android 檔案系統的限制，Lemuroid-S 主資料夾必須手動建立。\n\n請建立名為 Lemuroid-S 的資料夾，或選擇要建立的位置，然後輕觸「使用這個資料夾」。</string>
+    <string name="main_folder_dialog_message">由於 Android 檔案系統的限制，NeoBandit 主資料夾必須手動建立。\n\n請建立名為 NeoBandit 的資料夾，或選擇要建立的位置，然後輕觸「使用這個資料夾」。</string>
     <string name="main_folder_dialog_ok">確定</string>
     <string name="main_folder_failed">無法使用這個資料夾。請建立或選擇其他資料夾。</string>
-    <string name="main_folder_required">請先選擇 Lemuroid-S 資料夾</string>
-    <string name="main_folder_lost_title">無法存取 Lemuroid-S 資料夾</string>
-    <string name="main_folder_lost_message">你的存檔、ROM 和封面都在 Lemuroid-S 資料夾中，但 Android 已不再允許 Lemuroid-S 開啟它。資料夾可能已被移動、重新命名或刪除，或存取權已被移除。\n\n請重新選擇 Lemuroid-S 資料夾以繼續遊玩。在這段期間不會遺失任何內容。</string>
+    <string name="main_folder_required">請先選擇 NeoBandit 資料夾</string>
+    <string name="main_folder_lost_title">無法存取 NeoBandit 資料夾</string>
+    <string name="main_folder_lost_message">你的存檔、ROM 和封面都在 NeoBandit 資料夾中，但 Android 已不再允許 NeoBandit 開啟它。資料夾可能已被移動、重新命名或刪除，或存取權已被移除。\n\n請重新選擇 NeoBandit 資料夾以繼續遊玩。在這段期間不會遺失任何內容。</string>
     <string name="main_folder_lost_action">選擇資料夾</string>
     <string name="select_roms_folder">選擇 ROM 資料夾</string>
-    <string name="folder_option_main">Lemuroid-S 資料夾</string>
+    <string name="folder_option_main">NeoBandit 資料夾</string>
     <string name="folder_option_custom">選擇其他資料夾…</string>
     <string name="roms_option_custom">自訂資料夾</string>
-    <string name="roms_option_main">Lemuroid-S 資料夾</string>
+    <string name="roms_option_main">NeoBandit 資料夾</string>
     <string name="import_saves_confirm_title">從其他模擬器匯入存檔</string>
-    <string name="import_saves_confirm_warning">現有的 Lemuroid-S 存檔可能會被覆寫。</string>
+    <string name="import_saves_confirm_warning">現有的 NeoBandit 存檔可能會被覆寫。</string>
     <string name="import_saves_confirm_message">選擇匯入來源：</string>
     <string name="import_source_retroarch_description">在 RetroArch 的資料夾中輕觸「使用這個資料夾」。</string>
     <string name="import_source_folder">資料夾</string>
     <string name="import_source_zip">ZIP 檔案</string>
     <string name="import_saves_started">正在匯入存檔…</string>
     <string name="import_covers_title">匯入 RetroArch 封面</string>
-    <string name="import_covers_description">將 RetroArch thumbnails 資料夾中的封面複製到 Lemuroid-S 資料夾</string>
+    <string name="import_covers_description">將 RetroArch thumbnails 資料夾中的封面複製到 NeoBandit 資料夾</string>
     <string name="import_covers_running">正在匯入封面…</string>
     <string name="import_covers_result">已從 RetroArch 匯入 %1$d 個封面。</string>
-    <string name="import_covers_failed">找不到 RetroArch 的 thumbnails 資料夾，或尚未設定 Lemuroid-S 資料夾。</string>
-    <string name="first_launch_setup_title">歡迎使用 Lemuroid-S</string>
+    <string name="import_covers_failed">找不到 RetroArch 的 thumbnails 資料夾，或尚未設定 NeoBandit 資料夾。</string>
+    <string name="first_launch_setup_title">歡迎使用 NeoBandit</string>
     <string name="first_launch_setup_message">開始前先完成幾項設定。之後可以在「設定 > 進階設定」中再次開啟。</string>
     <string name="first_launch_setup_step_done">已完成</string>
     <string name="first_launch_setup_not_now">暫時不要</string>
     <string name="shader_filter_names_hd">高畫質模式（放大）</string>
     <string name="hd_mode_title">高畫質模式</string>
-    <string name="settings_description_tv_first_launch_setup">再次開啟設定精靈：Lemuroid-S 資料夾、ROM 資料夾和匯入存檔</string>
-    <string name="tv_setup_title">在這台電視上使用 Lemuroid-S</string>
-    <string name="tv_setup_app_folder_message">這台電視沒有資料夾選擇器，因此 Lemuroid-S 會使用自己的資料夾。請將遊戲複製到對應主機的資料夾：</string>
+    <string name="settings_description_tv_first_launch_setup">再次開啟設定精靈：NeoBandit 資料夾、ROM 資料夾和匯入存檔</string>
+    <string name="tv_setup_title">在這台電視上使用 NeoBandit</string>
+    <string name="tv_setup_app_folder_message">這台電視沒有資料夾選擇器，因此 NeoBandit 會使用自己的資料夾。請將遊戲複製到對應主機的資料夾：</string>
     <string name="tv_setup_console_folder">主機</string>
     <string name="tv_setup_app_folder_how">例如超級任天堂為「snes」，PlayStation 為「psx」。可透過 USB 從電腦複製，或使用 adb push。BIOS 檔案可以放在其中任何一個資料夾。存檔和即時存檔也會保存在應用程式的資料夾中，解除安裝應用程式時會一併刪除。</string>
     <string name="tv_setup_browse_message">這台電視也可以使用儲存空間中其他位置的資料夾。</string>
@@ -237,7 +237,7 @@
     <string name="settings_title_import_saves">匯入存檔</string>
     <string name="settings_description_import_saves">從 RetroArch 或其他模擬器匯入</string>
     <string name="import_saves_result">已匯入 %1$d 個遊戲存檔和 %2$d 個即時存檔。略過 %3$d 個（已是最新或無法讀取）。</string>
-    <string name="import_saves_failed">那裡找不到存檔，或尚未設定 Lemuroid-S 資料夾。</string>
+    <string name="import_saves_failed">那裡找不到存檔，或尚未設定 NeoBandit 資料夾。</string>
     <string name="settings_title_show_framerate">顯示 FPS</string>
     <string name="settings_title_periodic_autosave">遊戲中自動存檔</string>
     <string name="periodic_autosave_names_off">關閉</string>
@@ -263,7 +263,7 @@
     <string name="game_context_menu_add_custom_artwork">新增自訂封面</string>
     <string name="game_context_menu_remove_custom_artwork">移除自訂封面</string>
     <string name="game_context_menu_custom_name_dialog_title">設定自訂名稱</string>
-    <string name="home_roms_main_action">Lemuroid-S 資料夾</string>
+    <string name="home_roms_main_action">NeoBandit 資料夾</string>
     <string name="game_menu_state_autosave">自動存檔</string>
     <string name="game_menu_orientation">螢幕方向</string>
     <string name="game_orientation_auto">系統（跟隨裝置）</string>
@@ -275,7 +275,7 @@
     <string name="settings_description_menus_portrait">即使遊戲設為橫向，應用程式選單也一律以直向顯示</string>
     <string name="game_menu_state_autosave_automatic">已自動儲存</string>
     <string name="saves_import_notification_title">正在匯入存檔</string>
-    <string name="saves_import_notification_message">正在將遊戲存檔和即時存檔複製到 Lemuroid-S</string>
+    <string name="saves_import_notification_message">正在將遊戲存檔和即時存檔複製到 NeoBandit</string>
     <string name="library_result_title">遊戲庫掃描完成</string>
     <string name="library_result_message">遊戲庫中有 %1$d 款遊戲（新增 %2$d 款）。</string>
     <string name="library_failed_title">遊戲庫掃描失敗</string>
@@ -284,13 +284,13 @@
     <string name="covers_import_result_title">封面已匯入</string>
     <string name="covers_import_failed_title">封面匯入失敗</string>
     <string name="covers_import_notification_title">正在匯入遊戲封面</string>
-    <string name="covers_import_notification_message">正在將封面複製到 Lemuroid-S 資料夾</string>
+    <string name="covers_import_notification_message">正在將封面複製到 NeoBandit 資料夾</string>
     <string name="game_interactor_notification_permission_required">請在首頁開啟通知後繼續</string>
     <string name="game_process_another_game_running">請先關閉目前的遊戲再啟動其他遊戲</string>
     <string name="viewport_alignment_names_top">頂端</string>
     <string name="viewport_alignment_names_center">置中</string>
     <string name="viewport_alignment_names_bottom">底部</string>
-    <!-- Lemuroid-S -->
+    <!-- NeoBandit -->
     <string name="settings_title_immersive_mode">沉浸模式</string>
     <string name="settings_description_immersive_mode">依照遊戲畫面上的顏色動態為遊戲背景上色</string>
     <string name="game_menu_tilt_sensor">傾斜感應器</string>
@@ -307,13 +307,13 @@
     <string name="game_busy">請稍候…</string>
     <string name="game_saving_previous">正在儲存你上一個遊戲…</string>
     <string name="setup_microphone_message">適用於 Nintendo DS 及任何使用麥克風的遊戲。</string>
-    <string name="autosave_import_warning">遊戲會從上次自動存檔繼續，自動存檔也包含遊戲內存檔。如果你自行將其他模擬器的存檔複製到 Lemuroid-S，可能需要關閉此選項，讓遊戲使用那些存檔。「匯入存檔」會自動處理這一點。</string>
+    <string name="autosave_import_warning">遊戲會從上次自動存檔繼續，自動存檔也包含遊戲內存檔。如果你自行將其他模擬器的存檔複製到 NeoBandit，可能需要關閉此選項，讓遊戲使用那些存檔。「匯入存檔」會自動處理這一點。</string>
     <string name="view_layout_large_tiles">大圖塊</string>
     <string name="view_layout_small_tiles">小圖塊</string>
     <string name="view_layout_list">清單</string>
     <string name="downloads_title">下載資源</string>
     <string name="downloads_description">立即下載遊戲所需的模擬器核心、封面和金手指</string>
-    <string name="downloads_message">Lemuroid-S 會在需要時下載模擬器核心、封面和金手指。你也可以現在下載，透過 Wi-Fi 下載以免使用行動數據。</string>
+    <string name="downloads_message">NeoBandit 會在需要時下載模擬器核心、封面和金手指。你也可以現在下載，透過 Wi-Fi 下載以免使用行動數據。</string>
     <string name="downloads_covers">所有遊戲的封面</string>
     <string name="downloads_all_cores">所有核心</string>
     <string name="downloads_core_installed">已下載</string>
@@ -336,7 +336,7 @@
     <string name="core_downloading">正在下載 %1$s 核心…</string>
     <string name="core_download_failed">無法下載核心。請檢查網路連線後再試一次。</string>
     <string name="shader_filter_names_scale2x">更細緻的像素（Scale2x）</string>
-    <string name="setup_data_saver_message">Lemuroid-S 會在需要時下載遊戲封面和模擬器核心。開啟數據節省後，僅在 Wi-Fi 下下載，不會使用行動數據。你可以稍後在設定中變更。</string>
+    <string name="setup_data_saver_message">NeoBandit 會在需要時下載遊戲封面和模擬器核心。開啟數據節省後，僅在 Wi-Fi 下下載，不會使用行動數據。你可以稍後在設定中變更。</string>
     <string name="data_saver_turn_on">開啟</string>
     <string name="data_saver_turn_off">關閉</string>
     <string name="settings_title_video_filter_per_system">依系統設定視訊濾鏡</string>
@@ -363,7 +363,7 @@
     <string name="about_report_problem">回報問題</string>
     <string name="about_report_problem_description">在 GitHub 上建立 issue</string>
     <string name="about_credits">致謝</string>
-    <string name="about_credits_lemuroid">Lemuroid-S 以 Swordfish90 及其貢獻者開發的 Lemuroid 為基礎</string>
+    <string name="about_credits_lemuroid">NeoBandit 以 Swordfish90 及其貢獻者開發的 Lemuroid 為基礎</string>
     <string name="about_credits_libretro">模擬器核心、遊戲資料庫與封面來自 libretro 及其作者</string>
     <string name="about_cores">模擬器核心</string>
     <string name="about_license_noncommercial">非商業用途免費</string>
@@ -478,7 +478,7 @@
     <string name="tv_all_settings">所有設定</string>
     <string name="tv_choose_roms_folder">選擇 ROM 資料夾</string>
     <string name="tv_exit">退出</string>
-    <string name="tv_exit_title">要退出 Lemuroid-S 嗎？</string>
+    <string name="tv_exit_title">要退出 NeoBandit 嗎？</string>
     <string name="tv_home_nothing_yet">你玩過的遊戲和收藏會顯示在這裡。</string>
     <string name="tv_library_empty">還沒有遊戲。請選擇 ROM 資料夾或重新掃描。</string>
     <string name="tv_no_file_picker">這台電視沒有用於圖片的檔案選擇器</string>
@@ -487,8 +487,8 @@
     <plurals name="tv_games_count">
         <item quantity="other">%1$d 款遊戲</item>
     </plurals>
-    <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
-    <string name="documents_root_title">Lemuroid-S 存檔</string>
+    <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
+    <string name="documents_root_title">NeoBandit 存檔</string>
     <string name="documents_core_saves">核心存檔</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">詳細</string>

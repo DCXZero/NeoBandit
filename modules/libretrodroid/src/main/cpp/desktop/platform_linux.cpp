@@ -13,7 +13,7 @@
  *     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Lemuroid-S: platform.h for Linux without a window or sound card (headless runner, tests).
+// NeoBandit: platform.h for Linux without a window or sound card (headless runner, tests).
 // Logs go to stderr; LEMUROID_LOG=debug|info|warn|error picks the lowest level shown (default warn).
 
 #include <EGL/egl.h>

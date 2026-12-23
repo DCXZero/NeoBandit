@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: file helpers shared by the app logic.
+// NeoBandit: file helpers shared by the app logic.
 
 #ifndef LEMUROID_SHARED_FILES_H
 #define LEMUROID_SHARED_FILES_H

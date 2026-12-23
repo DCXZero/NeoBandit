@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lemuroid-S: builds the headless runner, downloads a few Linux libretro cores from the libretro
+# NeoBandit: builds the headless runner, downloads a few Linux libretro cores from the libretro
 # buildbot, makes the test ROMs and runs every check (pictures, sound, input, states, save memory,
 # all shaders on OpenGL ES 2 and 3). Needs cmake, ninja, python3, curl, unzip and Mesa EGL/GLES.
 #

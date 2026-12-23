@@ -40,7 +40,7 @@ public:
 
 public:
     /**
-     * Lemuroid-S: the bytes of a core's picture. The last row ends with its last pixel: a core that
+     * NeoBandit: the bytes of a core's picture. The last row ends with its last pixel: a core that
      * shows part of a bigger picture has no memory for the rest of it (reading it could crash).
      */
     static size_t frameSize(unsigned width, unsigned height, size_t pitch, size_t bytesPerPixel) {

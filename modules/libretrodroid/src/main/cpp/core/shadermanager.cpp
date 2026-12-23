@@ -1548,7 +1548,7 @@ const std::string ShaderManager::cut3UpscalePass2Fragment =
     "  gl_FragColor = vec4(final.rgb, 1.0);\n"
     "}";
 
-// Lemuroid-S: light pixel-art upscalers (single pass, run on the GPU).
+// NeoBandit: light pixel-art upscalers (single pass, run on the GPU).
 const std::string ShaderManager::scale2xFragment = R"GLSL(
 #ifdef GL_FRAGMENT_PRECISION_HIGH
 #define HIGHP highp
@@ -1802,7 +1802,7 @@ ShaderManager::Chain ShaderManager::getShader(const ShaderManager::Config& confi
         };
     }
     }
-    // Lemuroid-S: an unknown type (the number comes from the app) draws with the default shader
+    // NeoBandit: an unknown type (the number comes from the app) draws with the default shader
     // instead of running off the end of the function.
     return { { { defaultShaderVertex, defaultShaderFragment, true, 1.0 } }, true };
 }

@@ -66,7 +66,7 @@ private fun ControllersOptions(
         title = { Text(text = stringResource(R.string.core_settings_category_controllers)) },
     ) {
         visibleControllers.forEach { (port, controllerConfigs) ->
-            // Lemuroid-S: "Automatic" (the default where offered) picks 4/3 or 6 buttons per game.
+            // NeoBandit: "Automatic" (the default where offered) picks 4/3 or 6 buttons per game.
             val automatic = ControllerConfigsManager.supportsAutomatic(port, controllerConfigs!!)
             val names =
                 (if (automatic) listOf(ControllerConfigsManager.AUTOMATIC) else emptyList()) +

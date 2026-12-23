@@ -8,7 +8,7 @@
 # Then: python3 build.py path/to/libretro-db.sqlite write
 set -e
 P='wd:Q172742 wd:Q135321 wd:Q183259 wd:Q10676 wd:Q186437 wd:Q203992 wd:Q188642 wd:Q184839 wd:Q10677 wd:Q170325 wd:Q170323 wd:Q203597 wd:Q209868 wd:Q751719 wd:Q1063978 wd:Q1047516 wd:Q1136956 wd:Q184198 wd:Q1057377 wd:Q202375 wd:Q206261 wd:Q743222 wd:Q753600 wd:Q753657 wd:Q1046862 wd:Q1061441 wd:Q767631 wd:Q164651 wd:Q1065792 wd:Q1048035 wd:Q939881 wd:Q1977455 wd:Q1759168 wd:Q2703883 wd:Q192851 wd:Q1054350'
-q() { curl -s -m 290 "https://query.wikidata.org/sparql" -H "Accept: text/csv" -H "User-Agent: lemuroid-s-db-builder/1.0" --data-urlencode "query=$1"; }
+q() { curl -s -m 290 "https://query.wikidata.org/sparql" -H "Accept: text/csv" -H "User-Agent: neobandit-db-builder/1.0" --data-urlencode "query=$1"; }
 ok() { head -1 "$1" | grep -q "^$2"; }
 retry() { for i in 1 2 3 4; do q "$1" > "$2.tmp"; if ok "$2.tmp" "$3"; then mv "$2.tmp" "$2"; return; fi; sleep 20; done; echo "failed: $2"; exit 1; }
 

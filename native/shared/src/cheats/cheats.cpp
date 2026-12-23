@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: Cheat.kt, ChtFile.kt, CheatFileImport.kt, CheatIndex.kt, CheatStore.kt, FbneoCheats.kt.
+// NeoBandit: Cheat.kt, ChtFile.kt, CheatFileImport.kt, CheatIndex.kt, CheatStore.kt, FbneoCheats.kt.
 
 #include "cheats.h"
 #include "../util/ascii.h"
@@ -20,8 +20,8 @@ namespace lemuroid::cheats {
 namespace {
 
 const char* const CODE_SEPARATOR = "+";
-const char* const CUSTOM_KEY = "lemuroids_custom";
-const char* const PINNED_KEY = "lemuroids_pinned";
+const char* const CUSTOM_KEY = "neobandit_custom";
+const char* const PINNED_KEY = "neobandit_pinned";
 constexpr size_t MAX_INDEX_FILES = 4;
 
 bool isSpace(char c) {

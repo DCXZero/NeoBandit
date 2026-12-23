@@ -92,7 +92,7 @@
     <string name="value_wswan_rotate_display_landscape">Na šířku</string>
     <string name="value_wswan_rotate_display_portrait">Na výšku</string>
 
-    <!-- Lemuroid-S core settings -->
+    <!-- NeoBandit core settings -->
     <string name="setting_fceumm_palette">Barevná paleta</string>
     <string name="setting_pcsx_rearmed_dithering">Dithering</string>
     <string name="setting_mupen64plus_aspect">Širokoúhlý obraz</string>

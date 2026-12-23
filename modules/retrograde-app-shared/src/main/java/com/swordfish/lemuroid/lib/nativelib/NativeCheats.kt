@@ -1,7 +1,7 @@
 package com.swordfish.lemuroid.lib.nativelib
 
 /**
- * Lemuroid-S: cheat files and rules, in shared C++ (native/shared/src/cheats). Downloading and
+ * NeoBandit: cheat files and rules, in shared C++ (native/shared/src/cheats). Downloading and
  * storing the files stays here.
  *
  * Cheats cross as [Entry]: description, code, and whether the user added it or pinned it.

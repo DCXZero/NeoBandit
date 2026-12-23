@@ -16,7 +16,7 @@ import java.io.File
 
 /**
  * In-game (battery) saves. They live only in the SAVES folder ([ExternalSavesStorage]): the
- * Lemuroid-S folder (saves/<system>/<rom>.srm) or the ROMs folder. App storage is a fallback used
+ * NeoBandit folder (saves/<system>/<rom>.srm) or the ROMs folder. App storage is a fallback used
  * while that folder can't be reached; anything left there moves into the folder on the next access.
  */
 class SavesManager(
@@ -32,13 +32,13 @@ class SavesManager(
                 runCatchingWithRetry(FILE_ACCESS_RETRIES) {
                     findSave(game, readData = true)?.data?.takeIf { it.isNotEmpty() }
                 }
-            // Lemuroid-S: a save that couldn't be read must stop the game from loading: starting with
+            // NeoBandit: a save that couldn't be read must stop the game from loading: starting with
             // no save would later overwrite the real one.
             result.getOrThrow()
         }
 
     /**
-     * Writes [game]'s battery save. Lemuroid-S: an unchanged save isn't written again, and the current
+     * Writes [game]'s battery save. NeoBandit: an unchanged save isn't written again, and the current
      * save is kept as a backup ("<name>.srm.bak1", up to two) when [keepBackup] is true (a game session's first write)
      * or when a blank save would replace one with progress in it.
      */
@@ -69,7 +69,7 @@ class SavesManager(
             if (savedToFolder) {
                 fallbackFile.delete()
             } else {
-                // Lemuroid-S: with too little room nothing is written: the old save stays as it is.
+                // NeoBandit: with too little room nothing is written: the old save stays as it is.
                 if (!LowStorage.hasRoomForSave(fallbackFile.parentFile ?: fallbackFile, data.size.toLong())) {
                     throw NoStorageException("No room to write $fileName")
                 }
@@ -171,7 +171,7 @@ class SavesManager(
         val savName = NativeSaves.savName(game.fileName)
         val fallbackFile = getFallbackFile(fileName)
 
-        // Lemuroid-S: read errors are thrown, not treated as "no save" (see getSaveRAM).
+        // NeoBandit: read errors are thrown, not treated as "no save" (see getSaveRAM).
         val fromFolder =
             try {
                 externalSavesStorage.savesFolder(game)?.let { folder ->
@@ -211,7 +211,7 @@ class SavesManager(
             // The copy in app storage exists because a write to the folder failed, so it wins unless
             // the folder's copy is clearly newer.
             if (NativeSaves.fallbackWins(folderTime, file.lastModified())) {
-                // Lemuroid-S: the app copy may come from a session played while the folder couldn't be
+                // NeoBandit: the app copy may come from a session played while the folder couldn't be
                 // reached: keep the folder's copy as "<name>.backupN" rather than losing it.
                 if (folderTime != null) folder.backup(file.name)
                 folder.write(file.name, file.readBytesAtomic())

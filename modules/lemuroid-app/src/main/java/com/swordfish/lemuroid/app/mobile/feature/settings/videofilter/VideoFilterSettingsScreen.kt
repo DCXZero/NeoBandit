@@ -30,7 +30,7 @@ import com.swordfish.lemuroid.app.utils.android.stringListResource
 import com.swordfish.lemuroid.lib.library.GameSystem
 
 /**
- * Lemuroid-S: "Video filter": the warning, the general filter (and HD mode quality), then each
+ * NeoBandit: "Video filter": the warning, the general filter (and HD mode quality), then each
  * system, which uses the general filter ("Default") or its own. Games apply it when they start; the in-game menu changes this system's own choice when
  * it has one.
  */
@@ -54,7 +54,7 @@ fun VideoFilterSettingsScreen(modifier: Modifier = Modifier) {
     val resetPrefix = stringResource(R.string.pref_key_shader_filter_system_prefix)
 
     LemuroidSettingsPage(modifier = modifier.fillMaxSize()) {
-        // Lemuroid-S: filters cost speed on every frame; heavy ones slow weak TVs and phones down.
+        // NeoBandit: filters cost speed on every frame; heavy ones slow weak TVs and phones down.
         WarningBox(
             text = stringResource(R.string.video_filter_warning),
             modifier = Modifier.padding(horizontal = 16.dp),

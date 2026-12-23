@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S, based on Retrograde/Lemuroid by Filippo Scognamiglio (GameSystem.kt).
+// NeoBandit, based on Retrograde/Lemuroid by Filippo Scognamiglio (GameSystem.kt).
 
 #include "catalog.h"
 #include "../util/ascii.h"

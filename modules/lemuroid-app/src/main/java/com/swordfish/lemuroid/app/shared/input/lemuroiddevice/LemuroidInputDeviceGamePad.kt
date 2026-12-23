@@ -38,7 +38,7 @@ class LemuroidInputDeviceGamePad(
         device: InputDevice,
         it: RetroKey,
     ): RetroKey {
-        // Lemuroid-S: analog triggers count as L2/R2 buttons (see AnalogTriggerKeys).
+        // NeoBandit: analog triggers count as L2/R2 buttons (see AnalogTriggerKeys).
         val defaultBinding =
             if (device.hasKeys(it.keyCode).first() || it.keyCode in keysMappedToAxes()) {
                 RetroKey(it.keyCode)
@@ -60,7 +60,7 @@ class LemuroidInputDeviceGamePad(
             device.controllerNumber > 0,
         ).all { it }
 
-    // Lemuroid-S: analog triggers can be remapped too (they act as L2/R2 buttons).
+    // NeoBandit: analog triggers can be remapped too (they act as L2/R2 buttons).
     override fun getCustomizableKeys(): List<RetroKey> = CUSTOMIZABLE_KEYS
 
     private fun keysMappedToAxes(): Set<Int> {

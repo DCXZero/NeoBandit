@@ -92,7 +92,7 @@
     <string name="value_wswan_rotate_display_landscape">Horizontal</string>
     <string name="value_wswan_rotate_display_portrait">Vertical</string>
 
-    <!-- Lemuroid-S core settings -->
+    <!-- NeoBandit core settings -->
     <string name="setting_fceumm_palette">Paleta de colores</string>
     <string name="setting_pcsx_rearmed_dithering">Tramado</string>
     <string name="setting_mupen64plus_aspect">Pantalla panorámica</string>

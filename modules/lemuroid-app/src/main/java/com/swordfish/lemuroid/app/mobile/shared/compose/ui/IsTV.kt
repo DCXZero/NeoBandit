@@ -6,7 +6,7 @@ import androidx.compose.ui.platform.LocalContext
 import com.swordfish.lemuroid.app.tv.shared.TVHelper
 
 /**
- * Lemuroid-S: true on TVs, where the shared screens (settings, in-game menu) hide what only makes
+ * NeoBandit: true on TVs, where the shared screens (settings, in-game menu) hide what only makes
  * sense on a phone: touch controls, vibration, tilt, screen rotation.
  */
 @Composable

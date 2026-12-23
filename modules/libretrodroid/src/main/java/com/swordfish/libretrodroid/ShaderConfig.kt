@@ -22,14 +22,14 @@ sealed interface ShaderConfig {
     object Default : ShaderConfig
 
     /**
-     * Lemuroid-S: [consoleSizes] are the picture's sizes on the console ("256x384,512x192"), for cores
+     * NeoBandit: [consoleSizes] are the picture's sizes on the console ("256x384,512x192"), for cores
      * that can draw a bigger one: the lines follow the console's pixels.
      */
     data class CRT(val consoleSizes: String = "") : ShaderConfig
     data class LCD(val consoleSizes: String = "") : ShaderConfig
     object Sharp : ShaderConfig
 
-    /** Lemuroid-S: light pixel-art upscalers. */
+    /** NeoBandit: light pixel-art upscalers. */
     object Scale2x : ShaderConfig
     object XBR : ShaderConfig
 

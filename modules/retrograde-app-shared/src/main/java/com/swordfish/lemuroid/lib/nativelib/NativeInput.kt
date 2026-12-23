@@ -1,7 +1,7 @@
 package com.swordfish.lemuroid.lib.nativelib
 
 /**
- * Lemuroid-S: input rules, in shared C++ (native/shared/src/input): controller types and what
+ * NeoBandit: input rules, in shared C++ (native/shared/src/input): controller types and what
  * "Automatic" picks, button remaps and turbo. Buttons are libretro's RetroPad ids
  * (RETRO_DEVICE_ID_JOYPAD_*). Reading files and preferences stays here.
  */

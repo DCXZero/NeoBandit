@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: JNI bridge for cheats/ (Kotlin: lib.nativelib.NativeCheats).
+// NeoBandit: JNI bridge for cheats/ (Kotlin: lib.nativelib.NativeCheats).
 
 #include <jni.h>
 

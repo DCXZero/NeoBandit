@@ -39,7 +39,7 @@ fun SharedPreferences.safeGetStringSet(
 }
 
 /**
- * Lemuroid-S: calls [reload] when [key] changes in [preferences] (or they are cleared), so a setting
+ * NeoBandit: calls [reload] when [key] changes in [preferences] (or they are cleared), so a setting
  * shown on a screen follows a change made on another one (e.g. the TV settings and "All settings").
  */
 @Composable

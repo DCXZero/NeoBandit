@@ -72,7 +72,7 @@ object CoreOptionsPreferenceHelper {
             .forEach { preferenceGroup.addPreference(it) }
     }
 
-    /** Lemuroid-S: a preference for [option], stored under the settings of [coreName]. */
+    /** NeoBandit: a preference for [option], stored under the settings of [coreName]. */
     fun buildPreference(
         context: Context,
         option: LemuroidCoreOption,
@@ -103,7 +103,7 @@ object CoreOptionsPreferenceHelper {
         preference.setDefaultValue(it.getCurrentValue())
         preference.setValueIndex(it.getCurrentIndex())
         if (it.needsRestart()) {
-            // Lemuroid-S: the choice, then a note that it applies after a restart.
+            // NeoBandit: the choice, then a note that it applies after a restart.
             val note = context.getString(R.string.core_settings_needs_restart)
             preference.summaryProvider =
                 Preference.SummaryProvider<ListPreference> { list -> "${list.entry ?: ""}\n$note" }
@@ -139,7 +139,7 @@ object CoreOptionsPreferenceHelper {
         val preference = ListPreference(context)
         preference.key = ControllerConfigsManager.getSharedPreferencesId(systemID, coreID, port)
         preference.title = context.getString(R.string.core_settings_controller, (port + 1).toString())
-        // Lemuroid-S: "Automatic" (the default where offered) picks 4/3 or 6 buttons per game.
+        // NeoBandit: "Automatic" (the default where offered) picks 4/3 or 6 buttons per game.
         val automatic = ControllerConfigsManager.supportsAutomatic(port, controllerConfigs)
         val names =
             (if (automatic) listOf(ControllerConfigsManager.AUTOMATIC) else emptyList()) +

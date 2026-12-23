@@ -97,7 +97,7 @@ abstract class BaseGameActivity : ImmersiveActivity() {
     private var finishTriggered = false
 
     /**
-     * Lemuroid-S: on screens faster than 60 Hz (90, 120 Hz...), asks Android for 60 Hz while
+     * NeoBandit: on screens faster than 60 Hz (90, 120 Hz...), asks Android for 60 Hz while
      * playing, since games run at 60 fps or less: the screen refreshes less often, which saves
      * battery. In 30 fps mode it asks for 30 Hz where the screen supports it (otherwise 60 Hz).
      * The emulator follows whatever rate the display actually uses.
@@ -127,10 +127,10 @@ abstract class BaseGameActivity : ImmersiveActivity() {
         }.onFailure { Timber.w(it, "Could not set the display refresh rate") }
     }
 
-    /** Lemuroid-S: applies the in-game screen orientation setting (phones only; TV stays landscape). */
+    /** NeoBandit: applies the in-game screen orientation setting (phones only; TV stays landscape). */
     protected open fun applyOrientationSetting() {}
 
-    // Lemuroid-S: status bar hidden in landscape, shown above the game in portrait.
+    // NeoBandit: status bar hidden in landscape, shown above the game in portrait.
     override fun applySystemBars() = GameSystemBars.apply(this)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -140,7 +140,7 @@ abstract class BaseGameActivity : ImmersiveActivity() {
         game = intent.getSerializableExtra(EXTRA_GAME) as Game
         systemCoreConfig = intent.getSerializableExtra(EXTRA_SYSTEM_CORE_CONFIG) as SystemCoreConfig
         system = GameSystem.findById(game.systemId)
-        // Lemuroid-S: a game started from the games list begins with every cheat off; a screen that's
+        // NeoBandit: a game started from the games list begins with every cheat off; a screen that's
         // only recreated (e.g. rotated) keeps them.
         if (savedInstanceState == null) CheatSession.start(game.id)
 
@@ -201,7 +201,7 @@ abstract class BaseGameActivity : ImmersiveActivity() {
     abstract fun GameScreen(viewModel: BaseGameScreenViewModel)
 
     /**
-     * Lemuroid-S: Back while playing opens the in-game menu (which has Quit) instead of closing the
+     * NeoBandit: Back while playing opens the in-game menu (which has Quit) instead of closing the
      * game straight away; while the game is still loading, it leaves.
      */
     private fun onBackInGame() {
@@ -249,7 +249,7 @@ abstract class BaseGameActivity : ImmersiveActivity() {
 
         val coreOptions = getCoreOptions()
 
-        // Lemuroid-S: FBNeo's cheats are core options; the menu's Cheats page shows them.
+        // NeoBandit: FBNeo's cheats are core options; the menu's Cheats page shows them.
         if (FbneoCheats.supports(systemCoreConfig.coreID)) {
             FbneoCheatSession.load(baseGameScreenViewModel.retroGameView.retroGameView?.getVariables() ?: emptyArray())
         }
@@ -296,7 +296,7 @@ abstract class BaseGameActivity : ImmersiveActivity() {
     protected abstract fun getDialogClass(): Class<out Activity>
 
     private fun getCoreOptions(): List<CoreOption> {
-        // Lemuroid-S: show the value chosen, not the one the app gave the core (the screens layout's "auto").
+        // NeoBandit: show the value chosen, not the one the app gave the core (the screens layout's "auto").
         val chosen = baseGameScreenViewModel.retroGameView.chosenSettingValues()
         return baseGameScreenViewModel.retroGameView.retroGameView
             ?.getVariables()
@@ -452,7 +452,7 @@ abstract class BaseGameActivity : ImmersiveActivity() {
         super.onDestroy()
     }
 
-    // Lemuroid-S: game menu result through the activity result API (was onActivityResult).
+    // NeoBandit: game menu result through the activity result API (was onActivityResult).
     private val gameMenuLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             onGameMenuResult(result.data)
@@ -508,7 +508,7 @@ abstract class BaseGameActivity : ImmersiveActivity() {
                     applyDisplayRefreshRate(halfFrameRate)
                 }
             }
-            // Lemuroid-S: always, as core settings can change the video filter too (resolution).
+            // NeoBandit: always, as core settings can change the video filter too (resolution).
             baseGameScreenViewModel.refreshShader()
             if (data?.hasExtra(GameMenuContract.RESULT_CHANGE_DISK) == true) {
                 val index = data.getIntExtra(GameMenuContract.RESULT_CHANGE_DISK, 0)

@@ -42,7 +42,7 @@ import com.swordfish.lemuroid.app.utils.android.stringListResource
 import com.swordfish.lemuroid.lib.library.GameSystem
 
 /**
- * Lemuroid-S: Touch buttons: the on-screen fast-forward and turbo buttons for all consoles, then each
+ * NeoBandit: Touch buttons: the on-screen fast-forward and turbo buttons for all consoles, then each
  * console's own choice, with one row per console holding both switches. A console follows the switches
  * on top until one of its own is changed; Reset all makes them all follow again.
  */

@@ -45,13 +45,13 @@ class GameLauncher(
         leanback: Boolean,
         onAborted: (() -> Unit)? = null,
     ): Boolean {
-        // Saves live in the Lemuroid-S folder: no playing while Android doesn't let us in.
+        // Saves live in the NeoBandit folder: no playing while Android doesn't let us in.
         if (MainFolder(activity.applicationContext).checkAccess() == MainFolder.Access.LOST) {
             activity.displayToast(R.string.main_folder_lost_title)
             return false
         }
 
-        // Lemuroid-S: one launch at a time. A launch can wait (previous game, saves work, a core
+        // NeoBandit: one launch at a time. A launch can wait (previous game, saves work, a core
         // download); more taps meanwhile would start the game screen several times.
         if (pendingLaunch?.isActive == true) return true
         GameLaunchHosts.register(activity.application)
@@ -81,7 +81,7 @@ class GameLauncher(
         leanback: Boolean,
         previousGameRunning: Boolean,
     ): Boolean {
-        // Lemuroid-S: a game that was just closed may still be writing its saves; wait for it.
+        // NeoBandit: a game that was just closed may still be writing its saves; wait for it.
         if (previousGameRunning && !waitForPreviousGame(activity)) {
             toast(activity, R.string.game_process_another_game_running)
             return false
@@ -111,7 +111,7 @@ class GameLauncher(
     }
 
     /**
-     * Lemuroid-S: a Drive sync or saves import may be writing save files (e.g. the sync that runs when
+     * NeoBandit: a Drive sync or saves import may be writing save files (e.g. the sync that runs when
      * the app opens). Instead of refusing the game, it starts as soon as that work is done. Returns
      * false if it takes too long.
      */
@@ -123,7 +123,7 @@ class GameLauncher(
     }
 
     /**
-     * Lemuroid-S: automatic core downloads may be waiting for Wi-Fi. When the game's core isn't on
+     * NeoBandit: automatic core downloads may be waiting for Wi-Fi. When the game's core isn't on
      * the device yet, asks whether to download it now (on any connection). Returns false when the
      * game shouldn't start: the user said no, or the download failed.
      */
@@ -160,7 +160,7 @@ class GameLauncher(
 
         val installed = runCatching { coreUpdater.coreStatus(context, listOf(coreID))[coreID]?.installed }.getOrNull()
         if (installed == false) {
-            // Lemuroid-S: out of storage gets its own message, so the user knows what to do.
+            // NeoBandit: out of storage gets its own message, so the user knows what to do.
             val noStorage = LowStorage.explains(context, error, (status.sizeBytes ?: 0L) * 2)
             withContext(Dispatchers.Main) {
                 val host = GameLaunchHosts.alive(activity) ?: return@withContext

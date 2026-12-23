@@ -32,9 +32,9 @@ class SaveSyncManagerImpl(
     private val externalSavesStorage = ExternalSavesStorage(appContext)
 
     /**
-     * Lemuroid-S: for each synced file, the content (md5) both sides had after the last sync, and the
+     * NeoBandit: for each synced file, the content (md5) both sides had after the last sync, and the
      * local date then. Comparing with it tells which side changed since, instead of trusting dates
-     * (files in the Lemuroid-S folder can't keep the date of a downloaded save).
+     * (files in the NeoBandit folder can't keep the date of a downloaded save).
      */
     private val syncState = SharedPreferencesHelper.getSaveSyncStatePreferences(appContext)
 
@@ -67,7 +67,7 @@ class SaveSyncManagerImpl(
         return if (!email.isNullOrEmpty()) {
             appContext.getString(R.string.gdrive_connected_summary, email)
         } else if (email != null) {
-            // Lemuroid-S: linked, but the account's email isn't known (yet).
+            // NeoBandit: linked, but the account's email isn't known (yet).
             appContext.getString(R.string.gdrive_connected_summary, getProvider())
         } else {
             appContext.getString(R.string.gdrive_connected_none_summary)
@@ -91,9 +91,9 @@ class SaveSyncManagerImpl(
     private fun performSaveSyncForCores(cores: Set<CoreID>) {
         val drive = DriveFactory(appContext).create() ?: return
 
-        // Battery saves and states live in the Lemuroid-S folder (saves/<system>, states/<system>), and
+        // Battery saves and states live in the NeoBandit folder (saves/<system>, states/<system>), and
         // so do FBNeo's and MAME 2003-Plus's own save files (saves/fbneo, saves/mame/hi...).
-        // Lemuroid-S: saves/core-saves-backup is left out: it's a copy of the core saves synced below.
+        // NeoBandit: saves/core-saves-backup is left out: it's a copy of the core saves synced below.
         mainFolderTree(MainFolder.SAVES)?.let {
             syncLocalAndRemoteFolder(drive, getOrCreateAppDataFolder("saves"), it, null) { path ->
                 !path.startsWith("${CoreSavesBackup.FOLDER}/")
@@ -101,8 +101,8 @@ class SaveSyncManagerImpl(
         }
 
         // Saves that the other cores write themselves (PSP SAVEDATA, 3DS, DOS...) are in app storage.
-        // Only save data, as in the Lemuroid-S folder's backup: not Lemuroid's own fallback saves
-        // (*.srm, they move to the Lemuroid-S folder), installed 3DS titles, PSP system files or files
+        // Only save data, as in the NeoBandit folder's backup: not Lemuroid's own fallback saves
+        // (*.srm, they move to the NeoBandit folder), installed 3DS titles, PSP system files or files
         // over 50 MB.
         val coreSavesRoot = directoriesManager.getSavesDirectory()
         syncLocalAndRemoteFolder(
@@ -147,7 +147,7 @@ class SaveSyncManagerImpl(
             .formatShortFileSize(appContext, size)
     }
 
-    /** The Lemuroid-S saves or states folder, if it can be reached. */
+    /** The NeoBandit saves or states folder, if it can be reached. */
     private fun mainFolderTree(name: String): LocalTree? =
         externalSavesStorage.mainFolder.folder(name)?.let { LocalTree.Documents(it) }
 
@@ -169,7 +169,7 @@ class SaveSyncManagerImpl(
         val remoteFilesMap = buildRemoteFileMap(remoteFiles)
         val localFilesMap = localTree.files()
 
-        // Lemuroid-S: backups stay on the device (they change at every game session).
+        // NeoBandit: backups stay on the device (they change at every game session).
         getFilteredKeys(remoteFilesMap.keys + localFilesMap.keys, prefixes)
             .filter {
                 !isLocalBackup(it) && include(it)
@@ -334,7 +334,7 @@ class SaveSyncManagerImpl(
         remoteFiles
             .filter { it.appProperties?.get(GDRIVE_PROPERTY_LOCAL_PATH) != null }
             .groupBy { it.appProperties?.get(GDRIVE_PROPERTY_LOCAL_PATH)!! }
-            // Lemuroid-S: two devices (or a retried upload) can leave two copies of one save: the
+            // NeoBandit: two devices (or a retried upload) can leave two copies of one save: the
             // newest is used, not whichever Drive listed last.
             .mapValues { (_, files) -> files.maxBy { it.modifiedTime?.value ?: 0L } }
 
@@ -453,7 +453,7 @@ class SaveSyncManagerImpl(
         }
 
         /**
-         * The Lemuroid-S saves/states folder: files at the top and one folder per system, with one
+         * The NeoBandit saves/states folder: files at the top and one folder per system, with one
          * more level for MAME 2003-Plus (saves/mame/hi, saves/mame/nvram...).
          */
         class Documents(
@@ -473,7 +473,7 @@ class SaveSyncManagerImpl(
             ) {
                 val children = folder.children()
                 for (child in children.values) {
-                    // Lemuroid-S: a write interrupted before its last step leaves only "<name>.tmp",
+                    // NeoBandit: a write interrupted before its last step leaves only "<name>.tmp",
                     // which holds the newest data: it stands for "<name>".
                     val name =
                         child.name

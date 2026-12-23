@@ -30,7 +30,7 @@ namespace libretrodroid {
 
 /**
  * The game's sound: buffered, resampled to the output's rate and kept in step with it (see
- * computeDynamicBufferConversionFactor). Lemuroid-S: portable; the sound card itself is the
+ * computeDynamicBufferConversionFactor). NeoBandit: portable; the sound card itself is the
  * platform's AudioOutput (Oboe on Android).
  */
 class Audio: public AudioSource {
@@ -77,7 +77,7 @@ private:
     std::unique_ptr<int16_t[]> temporaryAudioBuffer = nullptr;
     // Stereo frames temporaryAudioBuffer holds (the most read from the FIFO in one callback).
     int32_t temporaryAudioBufferFrames = 0;
-    // Lemuroid-S: guards the buffers, which a reopened output (e.g. Bluetooth) replaces while
+    // NeoBandit: guards the buffers, which a reopened output (e.g. Bluetooth) replaces while
     // the emulation thread writes to them.
     std::mutex buffersMutex;
 

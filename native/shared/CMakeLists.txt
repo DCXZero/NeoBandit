@@ -1,4 +1,4 @@
-# Lemuroid-S shared app logic: everything that isn't UI or hardware, written once in C++ and used
+# NeoBandit shared app logic: everything that isn't UI or hardware, written once in C++ and used
 # by every platform (Android through JNI, desktop and consoles directly).
 cmake_minimum_required(VERSION 3.13.2)
 project(lemuroid_shared CXX)

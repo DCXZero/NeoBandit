@@ -25,7 +25,7 @@
 namespace libretrodroid {
 
 /**
- * Lemuroid-S: a ring buffer of stereo 16-bit frames between one writer (the emulation thread) and
+ * NeoBandit: a ring buffer of stereo 16-bit frames between one writer (the emulation thread) and
  * one reader (the audio thread), without locks. Replaces Oboe's FifoBuffer so core/ doesn't need
  * Oboe; same behaviour: writes that don't fit are dropped, reads short of frames are filled with
  * silence.

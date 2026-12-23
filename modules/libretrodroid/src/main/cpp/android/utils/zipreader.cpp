@@ -1,5 +1,5 @@
 /*
- *     Lemuroid-S: minimal streaming zip reader (stored and deflated entries, no zip64).
+ *     NeoBandit: minimal streaming zip reader (stored and deflated entries, no zip64).
  *
  *     This program is free software: you can redistribute it and/or modify
  *     it under the terms of the GNU General Public License as published by

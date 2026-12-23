@@ -75,11 +75,11 @@ class GameViewModelRetroGameView(
     private val rumbleManager: RumbleManager,
     private val scope: CoroutineScope,
 ) : DefaultLifecycleObserver {
-    /** Lemuroid-S: the running game's file name, for per-game core option names. */
+    /** NeoBandit: the running game's file name, for per-game core option names. */
     private var loadedGameFileName: String? = null
 
     /**
-     * Lemuroid-S: with the "Automatic" controller type, what the game wants (see
+     * NeoBandit: with the "Automatic" controller type, what the game wants (see
      * AutomaticControllerDetector): Sega systems, the 6-button controller; WonderSwan, portrait.
      */
     var segaSixButtons: Boolean? = null
@@ -87,13 +87,13 @@ class GameViewModelRetroGameView(
     var wonderSwanVertical: Boolean? = null
         private set
 
-    /** Lemuroid-S: whether controller 1 is still on the Automatic type (checked on each resume). */
+    /** NeoBandit: whether controller 1 is still on the Automatic type (checked on each resume). */
     private var automaticControllerActive = true
 
-    /** Lemuroid-S: the screen's orientation, as last told by the game screen. */
+    /** NeoBandit: the screen's orientation, as last told by the game screen. */
     private var landscape: Boolean? = null
 
-    /** Lemuroid-S: the DS's or 3DS's screens layout setting as chosen ("auto": follows the orientation). */
+    /** NeoBandit: the DS's or 3DS's screens layout setting as chosen ("auto": follows the orientation). */
     private var screensLayoutChoice = ExposedSetting.SCREENS_LAYOUT_AUTO
 
     // TVs are always wide (some report no orientation): "Automatic" puts the screens side by side.
@@ -115,14 +115,14 @@ class GameViewModelRetroGameView(
         }
 
     /**
-     * Lemuroid-S: settings whose chosen value isn't what the core was given (the screens layout's
+     * NeoBandit: settings whose chosen value isn't what the core was given (the screens layout's
      * "auto"), so the game menu shows the choice.
      */
     fun chosenSettingValues(): Map<String, String> =
         screensLayoutKey()?.let { mapOf(it to screensLayoutChoice) }.orEmpty()
 
     /**
-     * Lemuroid-S: the DS's and 3DS's screens layout. On "Automatic" the screens are top-bottom in
+     * NeoBandit: the DS's and 3DS's screens layout. On "Automatic" the screens are top-bottom in
      * portrait and left-right in landscape. melonDS DS shows its first layout; its "next layout"
      * button switches to the second one.
      */
@@ -130,7 +130,7 @@ class GameViewModelRetroGameView(
         variables: List<CoreVariable>,
         landscape: Boolean,
     ): List<CoreVariable> {
-        // Lemuroid-S: WonderSwan with the "Automatic" controller type turns the picture for vertical games.
+        // NeoBandit: WonderSwan with the "Automatic" controller type turns the picture for vertical games.
         // Only while the controller type is still Automatic: a type chosen by hand (in game, too)
         // leaves the core's own Rotate display setting in charge.
         val vertical = wonderSwanVertical?.takeIf { automaticControllerActive }
@@ -157,7 +157,7 @@ class GameViewModelRetroGameView(
             listOf(CoreVariable(DS_LAYOUT1, first), CoreVariable(DS_LAYOUT2, second))
     }
 
-    /** Lemuroid-S: reads the game's files (still open, before it starts) for the "Automatic" controller type. */
+    /** NeoBandit: reads the game's files (still open, before it starts) for the "Automatic" controller type. */
     private suspend fun detectAutomaticController(gameData: GameLoader.GameData) {
         val controllers = systemCoreConfig.controllerConfigs[0] ?: return
         if (!controllerConfigsManager.usesAutomatic(system.id, systemCoreConfig)) return
@@ -171,7 +171,7 @@ class GameViewModelRetroGameView(
         }
     }
 
-    /** Lemuroid-S: called when the screen turns; switches the DS's screens layout. */
+    /** NeoBandit: called when the screen turns; switches the DS's screens layout. */
     fun onScreenOrientationChanged(isLandscape: Boolean) {
         if (isTV || landscape == isLandscape) return
         landscape = isLandscape
@@ -198,19 +198,19 @@ class GameViewModelRetroGameView(
 
     private var buttonRemaps: Map<Int, Map<Int, Int?>> = emptyMap()
 
-    /** Lemuroid-S: the game's button remaps, for the touch controls' labels. */
+    /** NeoBandit: the game's button remaps, for the touch controls' labels. */
     val buttonRemapsFlow = MutableStateFlow<Map<Int, Map<Int, Int?>>>(emptyMap())
 
     private val retroGameViewFlow = MutableStateFlow<GLRetroView?>(null)
     var retroGameView: GLRetroView? by MutableStateProperty(retroGameViewFlow)
 
-    /** Lemuroid-S: the game picture's shape (width / height), 0 until it's known. */
+    /** NeoBandit: the game picture's shape (width / height), 0 until it's known. */
     val displayAspectRatioFlow: Flow<Float> =
         retroGameViewFlow.flatMapLatest { it?.displayAspectRatio ?: flowOf(0f) }
 
     fun getGameState(): Flow<GameState> = gameState.debounce(200)
 
-    /** Lemuroid-S: the game has started (not still loading the core, the game or its save). */
+    /** NeoBandit: the game has started (not still loading the core, the game or its save). */
     fun isReady(): Boolean = gameState.value == GameState.Ready
 
     suspend fun initialize(
@@ -241,12 +241,12 @@ class GameViewModelRetroGameView(
 
         val enableMicrophone = systemCoreConfig.supportsMicrophone && hasMicrophonePermission
 
-        // Lemuroid-S: the game's button remaps (RetroArch .rmp files), if it has any.
+        // NeoBandit: the game's button remaps (RetroArch .rmp files), if it has any.
         buttonRemaps =
             withContext(Dispatchers.IO) { ButtonRemaps.load(applicationContext, game, systemCoreConfig.coreID) }
         buttonRemapsFlow.value = buttonRemaps
 
-        // Lemuroid-S: FBNeo reads the game's cheat file only as the game loads. Usually it's already
+        // NeoBandit: FBNeo reads the game's cheat file only as the game loads. Usually it's already
         // there (library scan, Download resources); if not, it's fetched alongside the loading, which
         // waits for it at most FBNEO_CHEATS_WAIT_MILLIS. One that comes later is there next time.
         val cheatsDeadline = SystemClock.elapsedRealtime() + FBNEO_CHEATS_WAIT_MILLIS
@@ -287,8 +287,8 @@ class GameViewModelRetroGameView(
                             if (wait > 0) withTimeoutOrNull(wait) { download.join() }
                         }
                         Timber.i("Setting state to loaded")
-                        // Lemuroid-S: saves the core wrote in app storage during the game are backed
-                        // up to the Lemuroid-S folder when the game process closes, after the pending saves.
+                        // NeoBandit: saves the core wrote in app storage during the game are backed
+                        // up to the NeoBandit folder when the game process closes, after the pending saves.
                         com.swordfish.lemuroid.app.mobile.feature.game.GameService.setExitTask {
                             gameLoader.coreSavesBackup.update(systemCoreConfig.coreID, restore = false)
                         }
@@ -325,7 +325,7 @@ class GameViewModelRetroGameView(
         val currentState = gameState.value
         if (currentState !is GameState.Loaded) throw IllegalStateException("Game is not loaded.")
 
-        // Lemuroid-S: the DS username, told to the core when it asks (before the game starts).
+        // NeoBandit: the DS username, told to the core when it asks (before the game starts).
         LibretroDroid.setUsername(if (systemCoreConfig.coreID == CoreID.MELONDS) DSUsername.get(appContext) else "")
 
         val result =
@@ -341,13 +341,13 @@ class GameViewModelRetroGameView(
         result.buttonRemaps = buttonRemaps
 
         lifecycle.lifecycle.addObserver(result)
-        // Lemuroid-S: the core is unloaded (its files written) before the game process ends, even if
+        // NeoBandit: the core is unloaded (its files written) before the game process ends, even if
         // the screen hasn't been destroyed yet. Unloading twice is harmless.
         com.swordfish.lemuroid.app.mobile.feature.game.GameService
             .setReleaseCore { LibretroDroid.destroy() }
 
         loadedGameFileName = currentState.gameData.game.fileName
-        // Lemuroid-S: always, so Settings > Core settings learns the core's settings (not only in debug).
+        // NeoBandit: always, so Settings > Core settings learns the core's settings (not only in debug).
         runCatching { saveRetroVariables(result) }
 
         retroGameViewFlow.value = result
@@ -566,14 +566,14 @@ class GameViewModelRetroGameView(
     }
 }
 
-/** Lemuroid-S: Azahar's screens layout core option. */
+/** NeoBandit: Azahar's screens layout core option. */
 private const val CITRA_LAYOUT = "citra_layout_option"
 
-/** Lemuroid-S: melonDS DS's first and second screens layouts. */
+/** NeoBandit: melonDS DS's first and second screens layouts. */
 private const val DS_LAYOUT1 = "melonds_screen_layout1"
 private const val DS_LAYOUT2 = "melonds_screen_layout2"
 
-/** Lemuroid-S: the DS's second layout (its "next layout" button) for each first one. */
+/** NeoBandit: the DS's second layout (its "next layout" button) for each first one. */
 private val DS_SECOND_LAYOUT =
     mapOf(
         "top-bottom" to "left-right",
@@ -582,5 +582,5 @@ private val DS_SECOND_LAYOUT =
         "top" to "bottom",
     )
 
-/** Lemuroid-S: the longest an FBNeo game's loading waits for its cheat file to download. */
+/** NeoBandit: the longest an FBNeo game's loading waits for its cheat file to download. */
 private const val FBNEO_CHEATS_WAIT_MILLIS = 2000L

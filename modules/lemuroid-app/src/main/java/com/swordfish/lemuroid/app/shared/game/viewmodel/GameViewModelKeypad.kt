@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 /**
- * Lemuroid-S: the number keypad of the ColecoVision, Intellivision and Atari 5200 controllers. The
+ * NeoBandit: the number keypad of the ColecoVision, Intellivision and Atari 5200 controllers. The
  * keypad button next to the menu shows and hides it over the game. Each core takes the keys its own
  * way (see keypad.cpp in the shared C++); they're sent as they are, whatever the game's button remaps.
  */

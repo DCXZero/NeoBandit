@@ -1,5 +1,5 @@
-First release of Lemuroid-S, a fork of Lemuroid.
-- One Lemuroid-S folder for ROMs, BIOS, saves, states and covers
+First release of NeoBandit, a fork of Lemuroid.
+- One NeoBandit folder for ROMs, BIOS, saves, states and covers
 - RetroArch-compatible saves and states, plus Import Saves
 - Up-to-date cores and 10 new systems, incl. Dreamcast, 3DS, Neo Geo CD
 - Autosave, fast-forward, turbo, volume and 30 FPS battery mode

@@ -23,7 +23,7 @@ plugins {
 }
 
 allprojects {
-    // Lemuroid-S: ktlint 1.8 runs on Kotlin 2.2.21. Kotlin's Gradle plugin aligns every Kotlin
+    // NeoBandit: ktlint 1.8 runs on Kotlin 2.2.21. Kotlin's Gradle plugin aligns every Kotlin
     // artifact to the project's Kotlin version, which would give ktlint a compiler it can't use.
     plugins.withId("org.jlleitschuh.gradle.ktlint") {
         extensions.configure<org.jlleitschuh.gradle.ktlint.KtlintExtension> { version.set("1.8.0") }
@@ -61,12 +61,12 @@ allprojects {
 }
 
 subprojects {
-    // Lemuroid-S: Kotlin bytecode target for every module (replaces the old per-module kotlinOptions).
+    // NeoBandit: Kotlin bytecode target for every module (replaces the old per-module kotlinOptions).
     tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
         compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 
-    // Lemuroid-S: shared Android settings for every module (AGP 9 DSL).
+    // NeoBandit: shared Android settings for every module (AGP 9 DSL).
     plugins.withType<com.android.build.gradle.api.AndroidBasePlugin> {
         apply(plugin = "org.jlleitschuh.gradle.ktlint")
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S, based on Lemuroid by Filippo Scognamiglio (ShaderChooser.kt).
+// NeoBandit, based on Lemuroid by Filippo Scognamiglio (ShaderChooser.kt).
 #pragma once
 
 #include <string>

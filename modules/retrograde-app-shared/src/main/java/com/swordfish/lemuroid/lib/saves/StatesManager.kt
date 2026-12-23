@@ -21,7 +21,7 @@ import java.io.File
 
 /**
  * Save states (resume point and slots). Like battery saves they live only in the SAVES folder:
- * Lemuroid-S/states/<system> or the ROMs folder. App storage (states/<core>) is a fallback used
+ * NeoBandit/states/<system> or the ROMs folder. App storage (states/<core>) is a fallback used
  * while that folder can't be reached; anything left there moves into the folder on the next access.
  */
 class StatesManager(
@@ -57,7 +57,7 @@ class StatesManager(
         }
 
     /**
-     * The Autosave slot's state. Lemuroid-S: when it's damaged or can't be read, its newest backup
+     * The Autosave slot's state. NeoBandit: when it's damaged or can't be read, its newest backup
      * that can be read is used instead; the first error is thrown if none can.
      */
     suspend fun getAutoSave(
@@ -66,7 +66,7 @@ class StatesManager(
     ): SaveState? = readAutoSave(game, coreID).state
 
     /**
-     * Lemuroid-S: the autosave as [getAutoSave] finds it, with where it came from: [backupIndex] is
+     * NeoBandit: the autosave as [getAutoSave] finds it, with where it came from: [backupIndex] is
      * set when a backup stood in, and [mainError] is why the autosave itself couldn't be used.
      */
     data class AutoSaveRead(
@@ -93,7 +93,7 @@ class StatesManager(
             } ?: AutoSaveRead(main.getOrThrow())
         }
 
-    /** Lemuroid-S: the [index]th previous autosave (1 = newest), kept as the autosave was replaced. */
+    /** NeoBandit: the [index]th previous autosave (1 = newest), kept as the autosave was replaced. */
     suspend fun getAutoSaveBackup(
         game: Game,
         coreID: CoreID,
@@ -103,7 +103,7 @@ class StatesManager(
             getSaveState(game, backupName(getAutoSaveFileName(game), index), coreID.coreName)
         }
 
-    /** Lemuroid-S: info on each autosave backup, newest first. */
+    /** NeoBandit: info on each autosave backup, newest first. */
     suspend fun getAutoSaveBackupsInfo(
         game: Game,
         coreID: CoreID,
@@ -126,7 +126,7 @@ class StatesManager(
         evenLarge: Boolean = false,
     ) = withContext(Dispatchers.IO) {
         val name = getAutoSaveFileName(game)
-        // Lemuroid-S: no backup is made when the folder is nearly full: the new autosave would then
+        // NeoBandit: no backup is made when the folder is nearly full: the new autosave would then
         // go to app storage while the folder's autosave had already become a backup.
         if (keepBackup && hasRoomInFolder(game, coreID.coreName, saveState.state.size.toLong())) {
             runCatching { keepBackup(game, name, coreID.coreName, if (evenLarge) 1 else 0) }
@@ -195,7 +195,7 @@ class StatesManager(
     }
 
     /**
-     * Lemuroid-S: 2 backups of states up to 5 MB (most systems), 1 up to 20 MB and none of larger
+     * NeoBandit: 2 backups of states up to 5 MB (most systems), 1 up to 20 MB and none of larger
      * ones (PSP, 3DS...). Backups made while a state was smaller are left as they are.
      */
     private fun backupsToKeep(stateFileSize: Long): Int = NativeSaves.backupsToKeep(stateFileSize)
@@ -223,7 +223,7 @@ class StatesManager(
         }
 
     /**
-     * Lemuroid-S: names of [game]'s system's state files (Lemuroid-S folder and app storage), or null when
+     * NeoBandit: names of [game]'s system's state files (NeoBandit folder and app storage), or null when
      * the folder can't be read, so nothing is judged missing by mistake.
      */
     fun stateFileNames(
@@ -237,7 +237,7 @@ class StatesManager(
         return names + fallback
     }
 
-    /** Lemuroid-S: state file name of a slot, as previews number them (0 = Autosave, 1.. = slots). */
+    /** NeoBandit: state file name of a slot, as previews number them (0 = Autosave, 1.. = slots). */
     fun stateFileNameForPreviewSlot(
         game: Game,
         previewSlot: Int,
@@ -299,7 +299,7 @@ class StatesManager(
             folder?.let {
                 ExternalSavesStorage.orThrow {
                     val state = it.read(fileName)?.data ?: return@orThrow null
-                    // Lemuroid-S: a damaged state is an error (its backup can be tried), not "no state".
+                    // NeoBandit: a damaged state is an error (its backup can be tried), not "no state".
                     if (state.isEmpty()) throw CorruptStateException("$fileName is empty")
                     val raw =
                         runCatching { RetroArchStates.decode(state) }.getOrNull()?.takeIf { raw -> raw.isNotEmpty() }
@@ -316,7 +316,7 @@ class StatesManager(
             }
         if (fromFolder != null) return fromFolder
 
-        // Lemuroid-S: an unreadable state is an error, not "no state" (the autosave would be replaced).
+        // NeoBandit: an unreadable state is an error, not "no state" (the autosave would be replaced).
         return runCatchingWithRetry(FILE_ACCESS_RETRIES) {
             val stateFile = getFallbackStateFile(fileName, coreName)
             if (!stateFile.exists()) return@runCatchingWithRetry null
@@ -360,7 +360,7 @@ class StatesManager(
             metadataFile.delete()
             return
         }
-        // Lemuroid-S: with too little room nothing is written: the old state stays as it is.
+        // NeoBandit: with too little room nothing is written: the old state stays as it is.
         if (!LowStorage.hasRoomForSave(stateFile.parentFile ?: stateFile, saveState.state.size.toLong())) {
             throw NoStorageException("No room to write ${stateFile.name}")
         }
@@ -432,9 +432,9 @@ class StatesManager(
     }
 
     /**
-     * States imported from RetroArch already have the names Lemuroid-S uses ("Game.state.auto",
+     * States imported from RetroArch already have the names NeoBandit uses ("Game.state.auto",
      * "Game.state1"...). Imported ones waiting in [source] are copied into [target] unless the
-     * Lemuroid-S state is as new. They're read as they are (RetroArch's formats are understood).
+     * NeoBandit state is as new. They're read as they are (RetroArch's formats are understood).
      */
     private fun copyImportedRetroArchStates(
         game: Game,
@@ -470,11 +470,11 @@ class StatesManager(
         return system.systemCoreConfigs.firstOrNull { it.coreID.coreName == coreName }?.statesVersion ?: 0
     }
 
-    // Lemuroid-S: RetroArch's state names, so states can be shared with RetroArch:
+    // NeoBandit: RetroArch's state names, so states can be shared with RetroArch:
     // the Autosave slot is RetroArch's auto state, slots 1-4 are its slots 1-4.
     private fun getAutoSaveFileName(game: Game) = NativeSaves.autoSaveName(game.fileName)
 
-    /** Lemuroid-S: "Game.state.auto.bak1" (newest) and ".bak2" (import backups are ".backup1"...). */
+    /** NeoBandit: "Game.state.auto.bak1" (newest) and ".bak2" (import backups are ".backup1"...). */
     private fun backupName(
         fileName: String,
         index: Int,
@@ -486,10 +486,10 @@ class StatesManager(
     ) = NativeSaves.slotName(game.fileName, index)
 
     companion object {
-        // Lemuroid-S: 8 slots (4 before): with the autosave, they fit on a phone screen without scrolling.
+        // NeoBandit: 8 slots (4 before): with the autosave, they fit on a phone screen without scrolling.
         val MAX_STATES: Int get() = NativeSaves.maxStates
 
-        /** Lemuroid-S: automatic backups of the autosave, newest first ("<name>.bak1"...). */
+        /** NeoBandit: automatic backups of the autosave, newest first ("<name>.bak1"...). */
         val MAX_AUTOSAVE_BACKUPS: Int get() = NativeSaves.maxAutosaveBackups
         private const val FILE_ACCESS_RETRIES = 3
     }

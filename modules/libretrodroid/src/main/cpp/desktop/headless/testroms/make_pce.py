@@ -1,4 +1,4 @@
-# Lemuroid-S headless runner test ROM (generated, no third-party code or data).
+# NeoBandit headless runner test ROM (generated, no third-party code or data).
 # Tiny PC Engine HuCard: masks interrupts and loops (for cheat checks on system RAM).
 import sys
 rom = bytearray(0x2000)

@@ -91,7 +91,7 @@ fun File.writeBytesAtomic(data: ByteArray) {
     val atomicFile = AtomicFile(this)
     val outputStream = atomicFile.startWrite()
     try {
-        // Lemuroid-S: finishWrite syncs the data to disk and closes the stream; closing it first
+        // NeoBandit: finishWrite syncs the data to disk and closes the stream; closing it first
         // made that sync fail silently.
         outputStream.write(data)
         atomicFile.finishWrite(outputStream)
@@ -101,7 +101,7 @@ fun File.writeBytesAtomic(data: ByteArray) {
     }
 }
 
-/** Lemuroid-S: reads a file written with [writeBytesAtomic], recovering an interrupted write's backup. */
+/** NeoBandit: reads a file written with [writeBytesAtomic], recovering an interrupted write's backup. */
 fun File.readBytesAtomic(): ByteArray = AtomicFile(this).readFully()
 
 /** Read text from file using AtomicFile. */

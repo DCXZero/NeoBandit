@@ -1,7 +1,7 @@
 package com.swordfish.touchinput.radial
 
 /**
- * Lemuroid-S: the touch controls' button numbers (touch/layout.h): the game's buttons are libretro's
+ * NeoBandit: the touch controls' button numbers (touch/layout.h): the game's buttons are libretro's
  * (RETRO_DEVICE_ID_JOYPAD_*, 0 to 15), then the app's own, then the number keypad's 12 keys.
  */
 object TouchButtons {

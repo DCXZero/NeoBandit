@@ -7,7 +7,7 @@ import com.swordfish.lemuroid.app.mobile.feature.main.AppUpdateDialogs
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
 
 /**
- * Lemuroid-S (GitHub version): shows the app update dialogs on a TV screen. The dialogs open in
+ * NeoBandit (GitHub version): shows the app update dialogs on a TV screen. The dialogs open in
  * their own window, so the host view takes no space.
  */
 object TVUpdateDialogs {
