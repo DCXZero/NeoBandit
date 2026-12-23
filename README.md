@@ -1,11 +1,10 @@
 # NeoBandit
 
-Multi-system retro game emulator for Android. Free and open-source.<br>
-Lemuroid's ease of use with features inspired by [RetroArch](https://github.com/libretro/RetroArch).
+Multi-system game emulator.<br>
+Free and open-source.
 
-Works on phones, tablets and Android TV, with touch controls or a gamepad.<br>
-No ads, no tracking, no in-app purchases.<br>
-Unofficial fork of [Lemuroid](https://github.com/Swordfish90/Lemuroid), built on [libretro](https://www.libretro.com/).
+Unofficial fork of [Lemuroid](https://github.com/Swordfish90/Lemuroid), built on [libretro](https://www.libretro.com/).<br>
+Lemuroid's ease of use with features inspired by [RetroArch](https://github.com/libretro/RetroArch).
 
 ## Download
 

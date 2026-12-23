@@ -1,9 +1,9 @@
-Multi-system retro game emulator for Android. Free and open-source.
-Lemuroid's ease of use with features inspired by RetroArch.
-Unofficial fork of Lemuroid, built on libretro.
+Multi-system game emulator.
+Free and open-source.
 
-Works on phones, tablets and Android TV, with touch controls or a gamepad.
-No ads, no tracking, no in-app purchases.
+Unofficial fork of Lemuroid, built on libretro.
+Lemuroid's ease of use with features inspired by RetroArch.
+
 
 Features:
 
