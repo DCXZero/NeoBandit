@@ -128,6 +128,16 @@ QPixmap placePicture(int filled, const QPalette& palette, double ratio) {
     return picture;
 }
 
+QPixmap symbolPicture(const QString& label, const QPalette& palette, double ratio) {
+    constexpr int SIZE = 18;
+    QPixmap picture(QSize(SIZE, SIZE) * ratio);
+    picture.setDevicePixelRatio(ratio);
+    picture.fill(Qt::transparent);
+    QPainter painter(&picture);
+    painter.setRenderHint(QPainter::Antialiasing);
+    return drawSymbol(painter, label, {SIZE / 2.0, SIZE / 2.0}, 6.2, palette.color(QPalette::Text)) ? picture : QPixmap();
+}
+
 /** On an Xbox gamepad's place for it: bottom, left, right, top; -1: it isn't one of the four. */
 int placeOnGamepad(Action action) {
     switch (action) {
@@ -189,9 +199,9 @@ QPixmap codesPicture(const std::vector<int>& codes, bool keyboard, Style style, 
         Part part {keyboard ? QImage() : buttonPicture(code, style, color.rgb()), {}, PICTURE};
         if (part.image.isNull()) {
             part.text = !keyboard && code == SDL_GAMEPAD_BUTTON_GUIDE && style == Style::PlayStation ? QString("PS") : codeName(keyboard, code);
-            part.width = std::max(PICTURE - 4, metrics.horizontalAdvance(part.text) + 14);
+            part.width = std::max(PICTURE - 4, metrics.horizontalAdvance(part.text) + 10);
         }
-        width += part.width + (parts.empty() ? 0 : 8);
+        width += part.width + (parts.empty() ? 0 : 6);
         parts.push_back(std::move(part));
     }
     QPixmap picture(QSize(std::max(1, width), PICTURE) * ratio);
@@ -212,7 +222,7 @@ QPixmap codesPicture(const std::vector<int>& codes, bool keyboard, Style style, 
             painter.setPen(palette.color(QPalette::Base));
             painter.drawText(place, Qt::AlignCenter, part.text);
         }
-        x += part.width + 8;
+        x += part.width + 6;
     }
     return picture;
 }
@@ -295,7 +305,7 @@ ControlsPage::ControlsPage(Settings& settings, const std::vector<Controls::Gamep
     message = new QLabel;
     message->setObjectName("controlsMessage");
     message->setWordWrap(true);
-    message->setMinimumHeight(message->fontMetrics().lineSpacing() * 2);
+    message->setAlignment(Qt::AlignLeft | Qt::AlignTop);
     const auto reset = [this](const QString& name, bool keyboard) {
         auto* button = new QPushButton(name + "...");
         button->setAutoDefault(false);
@@ -314,13 +324,19 @@ ControlsPage::ControlsPage(Settings& settings, const std::vector<Controls::Gamep
     bottom->addWidget(resetGamepad);
     bottom->addStretch();
 
-    auto* layout = new QVBoxLayout(this);
-    layout->addWidget(picture);
-    layout->addLayout(top);
-    layout->addLayout(heads);
-    layout->addWidget(list, 1);
-    layout->addWidget(message);
-    layout->addLayout(bottom);
+    auto* left = new QVBoxLayout;
+    left->addLayout(top);
+    left->addLayout(heads);
+    left->addWidget(list, 1);
+    auto* right = new QVBoxLayout;
+    right->addWidget(picture);
+    right->addSpacing(12);
+    right->addWidget(message, 1);
+    right->addLayout(bottom);
+    auto* layout = new QHBoxLayout(this);
+    layout->addLayout(left, 1);
+    layout->addSpacing(12);
+    layout->addLayout(right);
     message->setText("Click a button, then press the key for it. Shift+click adds a second one, right-click leaves it with none. "
                      "The keys are the same on every console; PlayStation and PSP have their own for \u2715 \u25A1 \u25CB \u25B3.");
     setGamepads(gamepads);
@@ -383,10 +399,20 @@ void ControlsPage::showSystem() {
                 picture->setPixmap(placePicture(place, palette(), devicePixelRatioF()));
                 grid->addWidget(picture, line, 0);
             }
-            auto* name = new QLabel(row.name);
-            auto font = name->font();
+            auto* name = new QWidget;
+            auto* parts = new QHBoxLayout(name);
+            parts->setContentsMargins(0, 0, 0, 0);
+            auto* text = new QLabel(row.name);
+            auto font = text->font();
             if (place >= 0) font.setPointSizeF(font.pointSizeF() * 1.15);
-            name->setFont(font);
+            text->setFont(font);
+            if (const auto drawn = symbolPicture(row.name.section(' ', 0, 0), palette(), devicePixelRatioF()); !drawn.isNull()) {
+                auto* symbol = new QLabel;
+                symbol->setPixmap(drawn);
+                parts->addWidget(symbol);
+                text->setText(row.name.section(' ', 1).trimmed());
+            }
+            parts->addWidget(text, 1);
             grid->addWidget(name, line, place >= 0 ? 1 : 0, 1, place >= 0 ? 1 : 2);
             if (row.key) addPlace(row, true, table, line);
             if (row.button) addPlace(row, false, table, line);

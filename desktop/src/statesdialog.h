@@ -22,6 +22,10 @@ struct StateSlot {
     QString when;
     QPixmap picture;
     bool used = false;
+    /** The autosave isn't for the user to write. */
+    bool choosable = true;
+    /** The autosave's: those of the sessions before. */
+    std::vector<StateSlot> earlier = {};
 };
 
 /** The game's states with their pictures, in the middle of the darkened window. The game waits. */
@@ -29,7 +33,7 @@ class StatesDialog : public Veil {
     Q_OBJECT
 
 public:
-    /** [toLoad]: the empty ones can't be chosen. [current]: chosen at first. */
+    /** [current]: chosen at first. */
     StatesDialog(const std::vector<StateSlot>& states, bool toLoad, int current, QWidget* window);
 
 signals:
@@ -41,9 +45,12 @@ protected:
 
 private:
     void choose();
+    /** The earlier autosaves, where they were asked for. */
+    void showEarlier(const QPoint& place);
 
     QFrame* card;
     QListWidget* list;
+    const std::vector<StateSlot> states;
 };
 
 } // namespace app

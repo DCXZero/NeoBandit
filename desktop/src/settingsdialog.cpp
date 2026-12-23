@@ -150,8 +150,9 @@ SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, const
                                const catalog::GameSystem* playing, QWidget* parent)
         : QDialog(parent), settings(settings), data(data), controlsPage(new ControlsPage(settings, gamepads, playing)), playing(playing) {
     setWindowTitle("Settings");
-    // The controls are the tallest page.
-    resize(820, std::min(720, parentWidget()->screen()->availableSize().height() - 50));
+    // The controls need the most, and all of it fits on a 720p screen.
+    const auto room = parentWidget()->screen()->availableSize();
+    resize(std::min(1160, room.width() - 40), std::min(620, room.height() - 50));
     auto* pages = new QStackedWidget;
     names = new QListWidget;
     names->setFixedWidth(150);
@@ -196,7 +197,10 @@ QWidget* SettingsDialog::libraryPage() {
     auto* folders = new QListWidget;
     folders->setObjectName("folders");
     for (const auto& folder : settings.gameFolders()) folders->addItem(QDir::toNativeSeparators(folder));
-    layout->addWidget(folders, 1);
+    // Three of them; most people have one or two.
+    folders->ensurePolished();
+    folders->setFixedHeight(3 * std::max(folders->sizeHintForRow(0), folders->fontMetrics().height() + 10) + 2 * folders->frameWidth() + 8);
+    layout->addWidget(folders);
     layout->addWidget(note("Games in " + native(data.roms()) + " are found too."));
     auto save = [this, folders] {
         QStringList list;
@@ -247,6 +251,7 @@ QWidget* SettingsDialog::libraryPage() {
     downloads->addWidget(cheats);
     downloads->addStretch();
     layout->addLayout(downloads);
+    layout->addStretch();
     return page;
 }
 

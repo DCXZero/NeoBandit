@@ -87,6 +87,12 @@ private:
     void waitFor(const QString& text, std::atomic<bool>* cancelled, const std::function<void()>& task);
     void importSaves(const QString& source);
     void importCovers();
+    /** What happens to the game's progress when it's closed. */
+    QString closingText() const;
+    /** Whether the user lets the running game go. */
+    bool mayClose();
+    void askToClose();
+    void askToReset();
     void checkForUpdates(bool asked);
     void addGamesFolder();
     void addFolder(const QString& folder);

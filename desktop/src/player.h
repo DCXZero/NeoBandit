@@ -206,7 +206,7 @@ private:
     std::unique_ptr<QOpenGLContext> context;
     std::unique_ptr<Session> session;
     std::unique_ptr<Controls> controls;
-    Overlay messageText, centerText, fpsOverlay, shade;
+    Overlay messageText, centerText, fpsOverlay {50}, shade;
     /** Pictures being written. */
     QThreadPool writers;
     /** state-previews/<core>/<game>. */

@@ -65,6 +65,7 @@ namespace app {
 namespace {
 
 constexpr const char* NAME = "Lemuroid-S";
+constexpr const char* RESETTING = "It starts again, as if it was turned off and on. What you haven't saved will be lost.";
 constexpr int KIND_ROLE = Qt::UserRole, GROUP_ROLE = Qt::UserRole + 1;
 
 /** The driver gives its newest version compatible with the one asked for; some only give the newest
@@ -326,9 +327,9 @@ void MainWindow::createMenus() {
     diskMenu = gameMenu->addMenu("&Disc");
     diskActions = new QActionGroup(this);
     setDisks(0, 0);
-    gameMenu->addAction("&Reset", this, [this] { player->reset(); });
+    gameMenu->addAction("&Reset...", this, &MainWindow::askToReset);
     gameMenu->addSeparator();
-    gameMenu->addAction("&Close game", QKeySequence("Ctrl+W"), this, [this] { player->closeGame(); });
+    gameMenu->addAction("&Close game...", QKeySequence("Ctrl+W"), this, &MainWindow::askToClose);
 
     auto* viewMenu = menuBar()->addMenu("&View");
     auto* filterMenu = viewMenu->addMenu("&Video filter");
@@ -432,8 +433,8 @@ void MainWindow::createToolbar() {
         const auto* place = toolbar->widgetForAction(discButton);
         diskMenu->popup(place->mapToGlobal(QPoint(0, place->height())));
     });
-    gameButtons << button("reset", "Reset", "Start the game again", [this] { player->reset(); })
-                << button("close", "Close game", "Close the game", [this] { player->closeGame(); });
+    gameButtons << button("reset", "Reset", "Start the game again", [this] { askToReset(); })
+                << button("close", "Close game", "Close the game", [this] { askToClose(); });
     auto* space = new QWidget;
     space->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     toolbar->addWidget(space);
@@ -947,9 +948,26 @@ void MainWindow::updateDetails() {
 
 // Games
 
+QString MainWindow::closingText() const {
+    const bool kept = settings.autoSave() && playingSystem != nullptr && playingSystem->cores.front().statesSupported;
+    return kept ? "It's saved first, and continues from here the next time." : "What you haven't saved will be lost.";
+}
+
+bool MainWindow::mayClose() {
+    return !playing || options.frames || confirm(this, "Close game", "Close " + playingTitle + "?\n\n" + closingText(), "Close");
+}
+
+void MainWindow::askToClose() {
+    if (playing && mayClose()) player->closeGame();
+}
+
+void MainWindow::askToReset() {
+    if (playing && confirm(this, "Reset", "Reset " + playingTitle + "?\n\n" + RESETTING, "Reset")) player->reset();
+}
+
 void MainWindow::openGame(const QString& path, const catalog::GameSystem* system, bool fromStart) {
     // One is on its way: a second double-click.
-    if (launches > 0 && !playing) return;
+    if ((launches > 0 && !playing) || !mayClose()) return;
     Launch launch;
     launch.path = QDir::fromNativeSeparators(path).toStdString();
     launch.system = system;
@@ -1213,14 +1231,15 @@ std::vector<StateSlot> MainWindow::stateSlots(bool toLoad) const {
                           used ? QPixmap(previewFile(pictures, number)) : QPixmap(), used};
     };
     std::vector<StateSlot> all;
-    if (toLoad) {
-        const auto name = lemuroid::saves::autoSaveName(file);
-        all.push_back(place(Session::AUTOSAVE, "Autosave", name));
-        for (int i = 1; i <= lemuroid::saves::MAX_AUTOSAVE_BACKUPS; i++) {
-            if (const auto earlier = place(Session::earlierAutoSave(i), QString("Earlier autosave %1").arg(i), lemuroid::saves::backupName(name, i)); earlier.used) all.push_back(earlier);
-        }
+    const auto name = lemuroid::saves::autoSaveName(file);
+    all.push_back(place(Session::AUTOSAVE, "Autosave", name));
+    for (int i = 1; toLoad && i <= lemuroid::saves::MAX_AUTOSAVE_BACKUPS; i++) {
+        const auto earlier = place(Session::earlierAutoSave(i), QString("Earlier autosave %1").arg(i), lemuroid::saves::backupName(name, i));
+        if (earlier.used) all.front().earlier.push_back(earlier);
     }
     for (int i = 0; i < lemuroid::saves::MAX_STATES; i++) all.push_back(place(i, QString("State %1").arg(i + 1), lemuroid::saves::slotName(file, i)));
+    // Only the empty ones, or only the autosave.
+    for (auto& state : all) state.choosable = toLoad ? state.used : state.slot != Session::AUTOSAVE;
     return all;
 }
 
@@ -1240,8 +1259,7 @@ void MainWindow::showStates(bool toLoad) {
 void MainWindow::showGameMenu() {
     if (!playing || playingSystem == nullptr || findChild<GameMenu*>() != nullptr) return;
     const auto stateItems = [this](bool toLoad) {
-        std::vector<MenuItem> items;
-        for (const auto& state : stateSlots(toLoad)) {
+        const auto itemOf = [this, toLoad](const StateSlot& state) {
             // All of the same size, so that the names are in a column.
             QPixmap picture(160, 120);
             picture.fill(state.picture.isNull() ? palette().color(QPalette::Base) : QColor(Qt::black));
@@ -1249,10 +1267,20 @@ void MainWindow::showGameMenu() {
                 const auto small = state.picture.scaled(picture.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
                 QPainter(&picture).drawPixmap((picture.width() - small.width()) / 2, (picture.height() - small.height()) / 2, small);
             }
-            items.push_back({.icon = {}, .text = state.name, .picture = picture, .detail = state.when, .does = [this, toLoad, number = state.slot] {
+            return MenuItem {.icon = {}, .text = state.name, .picture = picture, .detail = state.when, .does = [this, toLoad, number = state.slot] {
                 if (number >= 0) setSlot(number);
                 toLoad ? player->loadState(number) : player->saveState(number);
-            }});
+            }, .disabled = !state.choosable};
+        };
+        std::vector<MenuItem> items;
+        for (const auto& state : stateSlots(toLoad)) {
+            items.push_back(itemOf(state));
+            if (state.earlier.empty()) continue;
+            std::vector<MenuItem> earlier;
+            for (const auto& each : state.earlier) earlier.push_back(itemOf(each));
+            for (auto& each : earlier) each.disabled = false;
+            items.back().pageTitle = "Earlier autosaves";
+            items.back().more = [earlier] { return earlier; };
         }
         return items;
     };
@@ -1296,8 +1324,14 @@ void MainWindow::showGameMenu() {
         items.push_back({.icon = "controls", .text = "Controls", .detail = {}, .does = [this] { showSettings(true); }});
         items.push_back({.icon = "settings", .text = "Settings", .detail = {}, .does = [this] { showSettings(); }});
         items.push_back({.icon = "fullscreen", .text = fullscreen ? "Leave full screen" : "Full screen", .detail = {}, .does = [this] { setFullscreen(!fullscreen); }});
-        items.push_back({.icon = "reset", .text = "Reset", .detail = {}, .does = [this] { player->reset(); }});
-        items.push_back({.icon = "close", .text = "Close game", .detail = {}, .does = [this] { player->closeGame(); }});
+        items.push_back({.icon = "reset", .text = "Reset", .detail = {}, .page = [this] {
+            return std::vector<MenuItem> {{.icon = {}, .text = "Cancel", .detail = {}, .back = true},
+                                          {.icon = {}, .text = "Reset the game", .detail = {}, .does = [this] { player->reset(); }}};
+        }, .pageTitle = RESETTING});
+        items.push_back({.icon = "close", .text = "Close game", .detail = {}, .page = [this] {
+            return std::vector<MenuItem> {{.icon = {}, .text = "Cancel", .detail = {}, .back = true},
+                                          {.icon = {}, .text = "Close the game", .detail = {}, .does = [this] { player->closeGame(); }}};
+        }, .pageTitle = closingText()});
         return items;
     };
     std::function<void()> chosen;
@@ -1471,6 +1505,9 @@ void MainWindow::closeEvent(QCloseEvent* event) {
     if (launches > 0) {
         event->ignore();
         if (!closing) {
+            if (!mayClose()) return;
+            // It ended meanwhile.
+            if (launches == 0) return void(QTimer::singleShot(0, this, &QWidget::close));
             closing = true;
             closingFor.start();
             player->closeGame();

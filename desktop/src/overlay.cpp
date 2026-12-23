@@ -126,7 +126,7 @@ void Overlay::draw(const std::string& text, Place place, int width, int height) 
 
     glBindBuffer(GL_PIXEL_UNPACK_BUFFER, 0);
     if (program == 0) prepare();
-    const int fontSize = std::clamp(height / 32, 14, 48);
+    const int fontSize = std::clamp(height / lines, 12, 48);
     const bool everywhere = place == Place::Everywhere;
     if (text != shown || (fontSize != shownSize && !everywhere)) {
         if (everywhere) {

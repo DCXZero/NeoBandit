@@ -28,6 +28,14 @@ struct MenuItem {
     bool stays = false;
     /** Where the page starts. */
     bool chosen = false;
+    /** Shown, but it does nothing. */
+    bool disabled = false;
+    /** Goes to the page before. */
+    bool back = false;
+    /** The title of its page, if it isn't its name. */
+    QString pageTitle = {};
+    /** Another page besides what it does, to the right or with the mouse's right button. */
+    std::function<std::vector<MenuItem>()> more = {};
 };
 
 /** The menu over the game, for the keyboard, the mouse and gamepads. The game waits while it's open. */
@@ -58,6 +66,11 @@ private:
     void show(int row);
     void move(int by);
     void choose();
+    void openMore();
+    /** To the page behind the row, if there's one. */
+    void right();
+    /** Nothing can be done with it. */
+    bool isIdle(int row) const;
     void back();
 
     QLabel* heading;

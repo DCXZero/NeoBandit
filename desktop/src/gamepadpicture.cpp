@@ -14,9 +14,9 @@ namespace {
 // Places in the picture that scripts/gamepad/make.py starts from.
 constexpr QRectF PICTURE {110, 30, 1124, 700};
 constexpr double MIDDLE = 671.5;
-constexpr double HEIGHT = 225;
+constexpr double HEIGHT = 260;
 constexpr QPointF LEFT_STICK {507.7, 465}, RIGHT_STICK {835.3, 465};
-constexpr double STICK = 58, STICK_MOVES = 26;
+constexpr double STICK = 65, STICK_MOVES = 26;
 /** Bottom, right, left, top: SDL's order. */
 constexpr std::array<QPointF, 4> FACE {{{998, 374}, {1076, 296}, {917, 296}, {998, 218}}};
 constexpr double FACE_RADIUS = 38;
@@ -86,16 +86,42 @@ void light(QPainter& painter, const QPainterPath& shape, QColor color) {
     painter.fillPath(shape, color);
 }
 
+/** PlayStation's, or an empty path. Drawn: each font has them in sizes of its own. */
+QPainterPath symbol(const QString& label, double size) {
+    QPainterPath path;
+    // They look the same size with these.
+    if (label == "\u25CB") path.addEllipse(QPointF(0, 0), size, size);
+    if (label == "\u25A1") path.addRect(QRectF(-size * 0.88, -size * 0.88, size * 1.76, size * 1.76));
+    if (label == "\u25B3") path = closed({{0, -size * 1.1}, {size * 1.08, size * 0.77}, {-size * 1.08, size * 0.77}});
+    if (label == "\u2715") {
+        const double end = size * 0.85;
+        path.moveTo(-end, -end);
+        path.lineTo(end, end);
+        path.moveTo(end, -end);
+        path.lineTo(-end, end);
+    }
+    return path;
+}
+
 QString percent(float value) { return QString("%1%").arg(std::lround(value * 100)); }
 
 } // namespace
 
+bool drawSymbol(QPainter& painter, const QString& label, QPointF place, double size, const QColor& color) {
+    const auto path = symbol(label, size);
+    if (path.isEmpty()) return false;
+    painter.setBrush(Qt::NoBrush);
+    painter.setPen(QPen(color, size * 0.3, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+    painter.drawPath(path.translated(place));
+    return true;
+}
+
 GamepadPicture::GamepadPicture(QWidget* parent) : QWidget(parent) {
-    setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
     setAccessibleName("Gamepad test");
 }
 
-QSize GamepadPicture::sizeHint() const { return {560, int(HEIGHT)}; }
+QSize GamepadPicture::sizeHint() const { return {int(std::ceil(HEIGHT * PICTURE.width() / PICTURE.height())), int(HEIGHT) + 2 * fontMetrics().lineSpacing() + 10}; }
 
 void GamepadPicture::setConnected(bool now) {
     if (connected == now) return;
@@ -162,9 +188,11 @@ void GamepadPicture::paintEvent(QPaintEvent*) {
     auto letters = font();
     letters.setBold(true);
     for (size_t i = 0; i < FACE.size(); i++) {
+        const auto color = state.down(int(i)) ? palette().color(QPalette::HighlightedText) : QColor(0xe4, 0xe6, 0xea);
+        if (drawSymbol(painter, labels[i], FACE[i], FACE_RADIUS * 0.5, color)) continue;
         letters.setPixelSize(int(FACE_RADIUS * (labels[i].size() > 1 ? 0.8 : 1.15)));
         painter.setFont(letters);
-        painter.setPen(state.down(int(i)) ? palette().color(QPalette::HighlightedText) : QColor(0xe4, 0xe6, 0xea));
+        painter.setPen(color);
         painter.drawText(QRectF(FACE[i].x() - 50, FACE[i].y() - 50, 100, 100), Qt::AlignCenter, labels[i]);
     }
     painter.restore();
@@ -173,7 +201,7 @@ void GamepadPicture::paintEvent(QPaintEvent*) {
     if (!connected) {
         painter.setFont(font());
         painter.setPen(palette().color(QPalette::Text));
-        painter.drawText(QRectF(0, height() * 0.79, width(), 40), Qt::AlignHCenter | Qt::AlignTop, "Connect a gamepad to try it here");
+        painter.drawText(QRectF(0, HEIGHT + 6, width(), height() - HEIGHT), Qt::AlignHCenter | Qt::AlignTop, "Connect a gamepad to try it here");
         return;
     }
     // Numbers show a worn stick that doesn't come back to the middle.
@@ -182,8 +210,8 @@ void GamepadPicture::paintEvent(QPaintEvent*) {
     const auto numbers = [&](const char* name, int x, int y, int trigger) {
         return QString("%1  %2\nStick  %3, %4").arg(name, percent(axes[size_t(trigger)]), percent(axes[size_t(x)]), percent(axes[size_t(y)]));
     };
-    painter.drawText(QRectF(4, 6, left, 60), Qt::AlignLeft | Qt::AlignTop, numbers("L2", SDL_GAMEPAD_AXIS_LEFTX, SDL_GAMEPAD_AXIS_LEFTY, SDL_GAMEPAD_AXIS_LEFT_TRIGGER));
-    painter.drawText(QRectF(width() - left - 4, 6, left, 60), Qt::AlignRight | Qt::AlignTop, numbers("R2", SDL_GAMEPAD_AXIS_RIGHTX, SDL_GAMEPAD_AXIS_RIGHTY, SDL_GAMEPAD_AXIS_RIGHT_TRIGGER));
+    painter.drawText(QRectF(0, HEIGHT + 6, width() / 2.0, height() - HEIGHT), Qt::AlignLeft | Qt::AlignTop, numbers("L2", SDL_GAMEPAD_AXIS_LEFTX, SDL_GAMEPAD_AXIS_LEFTY, SDL_GAMEPAD_AXIS_LEFT_TRIGGER));
+    painter.drawText(QRectF(width() / 2.0, HEIGHT + 6, width() / 2.0, height() - HEIGHT), Qt::AlignRight | Qt::AlignTop, numbers("R2", SDL_GAMEPAD_AXIS_RIGHTX, SDL_GAMEPAD_AXIS_RIGHTY, SDL_GAMEPAD_AXIS_RIGHT_TRIGGER));
 }
 
 } // namespace app

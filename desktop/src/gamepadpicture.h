@@ -9,7 +9,12 @@
 
 #include "controls.h"
 
+class QPainter;
+
 namespace app {
+
+/** PlayStation's cross, circle, square or triangle, [size] from its middle to its edge. False: [label] isn't one of them. */
+bool drawSymbol(QPainter& painter, const QString& label, QPointF place, double size, const QColor& color);
 
 /** A gamepad whose sticks move and buttons light up with the real one, to try it. */
 class GamepadPicture : public QWidget {

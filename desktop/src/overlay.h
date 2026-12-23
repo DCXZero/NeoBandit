@@ -13,6 +13,9 @@ namespace app {
  */
 class Overlay {
 public:
+    /** [lines]: how many of its lines of text fit in the window's height. */
+    explicit Overlay(int lines = 32) : lines(lines) {}
+
     enum class Place { Bottom, Center, TopLeft, TopRight, Everywhere };
     /** Darkens the whole picture: from 0 to 1. */
     void darken(float amount, int width, int height) { draw(std::to_string(amount), Place::Everywhere, width, height); }
@@ -26,6 +29,7 @@ private:
     static QImage drawn(const std::string& text, int fontSize);
     void upload(const QImage& picture, const std::string& text, int fontSize);
 
+    const int lines;
     std::string shown;
     int textWidth = 0, textHeight = 0, shownSize = 0;
     unsigned texture = 0, program = 0, vertices = 0, corners = 0;

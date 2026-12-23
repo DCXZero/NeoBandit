@@ -6,6 +6,7 @@
 #include <QKeyEvent>
 #include <QLabel>
 #include <QListWidget>
+#include <QMenu>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPainterPath>
@@ -56,9 +57,11 @@ public:
             painter->fillRect(area, shade);
         } else {
             painter->fillRect(area, Qt::black);
+            if (!enabled) painter->setOpacity(0.4);
             QRect place({}, picture.size().scaled(area.size(), Qt::KeepAspectRatio));
             place.moveCenter(area.center());
             painter->drawPixmap(place, picture);
+            painter->setOpacity(1);
         }
         painter->setClipping(false);
         const int line = option.fontMetrics.height();
@@ -83,7 +86,7 @@ private:
 } // namespace
 
 StatesDialog::StatesDialog(const std::vector<StateSlot>& states, bool toLoad, int current, QWidget* window)
-        : Veil(window), card(new QFrame), list(new QListWidget) {
+        : Veil(window), card(new QFrame), list(new QListWidget), states(states) {
     setAttribute(Qt::WA_DeleteOnClose);
     setWindowModality(Qt::WindowModal);
     setWindowTitle(toLoad ? "Load state" : "Save state");
@@ -123,7 +126,7 @@ StatesDialog::StatesDialog(const std::vector<StateSlot>& states, bool toLoad, in
         item->setData(SlotRole, state.slot);
         item->setData(WhenRole, state.when);
         item->setData(PictureRole, state.picture);
-        if (toLoad && !state.used) item->setFlags(Qt::NoItemFlags);
+        if (!state.choosable) item->setFlags(Qt::NoItemFlags);
         else if (state.slot == current || list->currentItem() == nullptr) list->setCurrentItem(item);
     }
     connect(list, &QListWidget::itemClicked, this, &StatesDialog::choose);
@@ -137,6 +140,14 @@ StatesDialog::StatesDialog(const std::vector<StateSlot>& states, bool toLoad, in
     inside->setContentsMargins(14, 10, 14, 12);
     inside->addLayout(top);
     inside->addWidget(list);
+    if (std::ranges::any_of(states, [](const auto& state) { return !state.earlier.empty(); })) {
+        list->setContextMenuPolicy(Qt::CustomContextMenu);
+        connect(list, &QWidget::customContextMenuRequested, this, &StatesDialog::showEarlier);
+        auto* hint = new QLabel("Right-click the autosave for the earlier ones.");
+        hint->setForegroundRole(QPalette::PlaceholderText);
+        hint->setContentsMargins(MARGIN, 0, 0, 0);
+        inside->addWidget(hint);
+    }
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
     layout->addWidget(card, 0, Qt::AlignCenter);
@@ -151,6 +162,28 @@ void StatesDialog::choose() {
     const int slot = item->data(SlotRole).toInt();
     accept();
     emit chosen(slot);
+}
+
+void StatesDialog::showEarlier(const QPoint& place) {
+    const auto* item = list->itemAt(place);
+    if (item == nullptr) return;
+    const auto& state = states[size_t(list->row(item))];
+    if (state.earlier.empty()) return;
+    QMenu menu(this);
+    // Tall enough to tell them apart.
+    menu.setStyleSheet("QMenu { icon-size: 128px 96px; }");
+    for (const auto& earlier : state.earlier) {
+        QPixmap picture(128, 96);
+        picture.fill(Qt::black);
+        const auto small = earlier.picture.isNull() ? QPixmap() : earlier.picture.scaled(picture.size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+        if (!small.isNull()) QPainter(&picture).drawPixmap((picture.width() - small.width()) / 2, (picture.height() - small.height()) / 2, small);
+        menu.addAction(picture, earlier.name + "  -  " + earlier.when)->setData(earlier.slot);
+    }
+    if (const auto* action = menu.exec(list->viewport()->mapToGlobal(place))) {
+        const int slot = action->data().toInt();
+        accept();
+        emit chosen(slot);
+    }
 }
 
 void StatesDialog::mousePressEvent(QMouseEvent* event) {

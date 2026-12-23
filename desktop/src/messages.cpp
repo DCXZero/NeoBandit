@@ -26,8 +26,10 @@ QPixmap warningIcon(const QColor& color, int size, double ratio) {
 
 void dress(QMessageBox& box) {
     box.setTextFormat(Qt::PlainText);
-    // Seen on dark and on light.
-    box.setIconPixmap(warningIcon(QColor(0xe5, 0x39, 0x46), 40, box.devicePixelRatioF()));
+    const auto ratio = box.devicePixelRatioF();
+    auto picture = QPixmap(":/icons/caution.png").scaled(QSize(44, 44) * ratio, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+    picture.setDevicePixelRatio(ratio);
+    box.setIconPixmap(picture);
 }
 
 } // namespace
