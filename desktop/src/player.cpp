@@ -568,12 +568,13 @@ std::string Player::fpsText(double seconds, uint32_t emulated, uint32_t pictures
         const auto* space = first.empty() || second.empty() ? "" : "&nbsp;&nbsp;&nbsp;";
         table += "<tr><td>" + colored(name, DIM) + "&nbsp;&nbsp;&nbsp;</td><td align=\"right\">" + first + space + second + "</td></tr>";
     };
-    const auto of = [&](const char* whose, const std::string& much) { return much.empty() ? much : colored(whose, DIM) + "&nbsp;" + much; };
     row("FPS", fpsNumber);
     row("Speed", speedNumber);
     row("CPU", number(load.cpu, "%", 75, 90), degrees(load.cpuTemperature, 70, 85, 95));
     row("GPU", number(load.gpu, "%", 75, 90), degrees(load.gpuTemperature, 65, 80, 90));
-    row("RAM", of("App", number(load.appMemory, "%", 75, 90)), of("Device", number(load.allMemory, "%", 75, 90)));
+    // The device's, then the app's part of it. Two rows: side by side they're the widest.
+    row("RAM", number(load.allMemory, "%", 75, 90));
+    row("App RAM", number(load.appMemory, "%", 75, 90));
     return table + "</table>";
 }
 
