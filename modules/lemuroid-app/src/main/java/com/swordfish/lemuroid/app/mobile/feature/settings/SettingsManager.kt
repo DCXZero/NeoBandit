@@ -63,7 +63,10 @@ class SettingsManager(
 
     suspend fun syncStatesCores() = stringSetPreference(R.string.pref_key_save_sync_cores, setOf())
 
-    suspend fun enableRumble() = booleanPreference(R.string.pref_key_enable_rumble, false)
+    suspend fun enableRumble() = booleanPreference(R.string.pref_key_enable_rumble, true)
+
+    /** Lemuroid-S: from 0.0 to 1.0 (stored in steps of 10%). */
+    suspend fun rumbleStrength() = floatPreference(R.string.pref_key_rumble_strength, 10, DEFAULT_RUMBLE_STRENGTH_STEPS)
 
     suspend fun enableImmersiveMode() = booleanPreference(R.string.pref_key_enable_immersive_mode, false)
 
@@ -203,6 +206,7 @@ class SettingsManager(
         const val DEFAULT_SHADER_FILTER = HD_FILTER
         const val DEFAULT_HD_MODE_QUALITY = 1
 
+        const val DEFAULT_RUMBLE_STRENGTH_STEPS = 5
         const val DEFAULT_GAME_VOLUME_STEPS = 10
 
         const val FAST_FORWARD_BUTTON_DEFAULT = "default"

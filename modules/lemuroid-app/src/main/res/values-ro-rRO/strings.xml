@@ -48,6 +48,7 @@
     <string name="settings_description_low_latency_audio">Reduceți latența audio pe dispozitivele acceptate; poate crește numărul de glitch-uri</string>
     <string name="settings_title_enable_rumble">Vibrație de Controler</string>
     <string name="settings_description_enable_rumble">Activează vibrarea in jocurile și controlerele care suporta</string>
+    <string name="settings_title_rumble_strength">Intensitatea vibrațiilor</string>
     <string name="reset_settings_warning_message_title">Ești sigur?</string>
     <string name="reset_settings_warning_message_description">Aceasta va readuce Lemuroid-S la setările implicite. Salvările și stările tale sunt păstrate. Favoritele, istoricul de joc, numele și copertele personalizate sunt șterse.</string>
     <string name="settings_title_save_sync">Salvare în cloud</string>

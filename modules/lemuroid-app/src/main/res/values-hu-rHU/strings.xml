@@ -195,6 +195,7 @@
     <string name="settings_description_low_latency_audio">Csökkenti a hang késleltetését a támogatott eszközökön; több hanghibát okozhat</string>
     <string name="settings_title_enable_rumble">Rezgés</string>
     <string name="settings_description_enable_rumble">Rezgés bekapcsolása a támogatott játékokban és kontrollereken</string>
+    <string name="settings_title_rumble_strength">Rezgés erőssége</string>
     <string name="reset_settings_warning_message_title">Biztos vagy benne?</string>
     <string name="reset_settings_warning_message_description">Ez visszaállítja a Lemuroid-S alapértelmezett beállításait. A mentéseid és állapotaid megmaradnak. A kedvencek, a játékelőzmények, az egyéni nevek és borítók törlődnek.</string>
     <string name="settings_title_save_sync">Felhőmentések</string>

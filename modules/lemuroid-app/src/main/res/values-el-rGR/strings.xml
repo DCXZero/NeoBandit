@@ -48,6 +48,7 @@
     <string name="settings_description_low_latency_audio">Μείωση καθυστέρησης ήχου σε υποστηριζόμενες συσκευές; μπορεί να αυξήσει τα glitches στον ήχο</string>
     <string name="settings_title_enable_rumble">Δόνηση</string>
     <string name="settings_description_enable_rumble">Ενεργοποίηση δόνησης σε υποστηριζόμενα παιχνίδια και χειριστήρια</string>
+    <string name="settings_title_rumble_strength">Ένταση δόνησης</string>
     <string name="reset_settings_warning_message_title">Είστε σίγουρος/η;</string>
     <string name="reset_settings_warning_message_description">Αυτό θα επαναφέρει το Lemuroid-S στις προεπιλεγμένες ρυθμίσεις. Οι αποθηκεύσεις και οι καταστάσεις σας διατηρούνται. Τα αγαπημένα, το ιστορικό παιχνιδιού, τα προσαρμοσμένα ονόματα και εξώφυλλα διαγράφονται.</string>
     <string name="settings_title_save_sync">Αποθηκευμένα στο Cloud</string>
