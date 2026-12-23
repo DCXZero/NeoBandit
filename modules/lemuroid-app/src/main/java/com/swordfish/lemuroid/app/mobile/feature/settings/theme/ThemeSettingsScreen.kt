@@ -39,6 +39,7 @@ import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_PRESETS
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER_VIVID
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalDarkTheme
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalPureBlack
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_SYSTEM
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.appColorScheme
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.defaultAppColor
@@ -52,7 +53,7 @@ import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
 import com.swordfish.lemuroid.app.utils.android.stringListResource
 
 /**
- * NeoBandit: "Theme": light or dark, pure black and the theme color on one page. The app follows
+ * NeoBandit: "Theme": light, dark or black, the theme color and the background's tint on one page. The app follows
  * each change right away, so every combination can be seen before leaving.
  */
 @Composable
@@ -68,16 +69,16 @@ fun ThemeSettingsScreen(modifier: Modifier = Modifier) {
                     ),
                 items = stringListResource(R.array.pref_key_theme_display_names),
             )
-            // Pure black only applies to the dark theme: greyed out while the app is light.
-            LemuroidSettingsSwitch(
-                enabled = LocalDarkTheme.current,
-                state = booleanPreferenceState(R.string.pref_key_pure_black, false),
-                title = { Text(text = stringResource(id = R.string.settings_title_pure_black)) },
-                subtitle = { Text(text = stringResource(id = R.string.settings_description_pure_black)) },
-            )
         }
         LemuroidCardSettingsGroup(title = { Text(text = stringResource(R.string.settings_title_app_color)) }) {
             AppColorGrid()
+            // The black theme's background is always plain.
+            LemuroidSettingsSwitch(
+                enabled = !LocalPureBlack.current,
+                state = booleanPreferenceState(R.string.pref_key_background_tint, true),
+                title = { Text(text = stringResource(id = R.string.settings_title_background_tint)) },
+                subtitle = { Text(text = stringResource(id = R.string.settings_description_background_tint)) },
+            )
         }
     }
 }

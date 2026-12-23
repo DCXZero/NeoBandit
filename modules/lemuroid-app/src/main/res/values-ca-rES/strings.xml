@@ -102,8 +102,8 @@
     <string name="update_download_failed">No s\'ha pogut baixar l\'actualització. S\'obrirà GitHub.</string>
     <string name="settings_title_language">Idioma</string>
     <string name="settings_description_language">Tria l\'idioma de l\'aplicació, independent del del dispositiu</string>
-    <string name="settings_title_pure_black">Negre pur</string>
-    <string name="settings_description_pure_black">Fons negres, per a pantalles OLED</string>
+    <string name="settings_title_background_tint">Fons tenyit</string>
+    <string name="settings_description_background_tint">Una llum suau del color del tema al fons de l\'aplicació</string>
     <string name="fast_forward_audio_names_normal">Normal</string>
     <string name="fast_forward_audio_names_mute">Silenci</string>
     <string name="fast_forward_audio_names_lower">Volum més baix</string>
@@ -333,6 +333,7 @@
     <string name="settings_title_theme">Tema</string>
     <string name="theme_system">Segons el sistema</string>
     <string name="theme_dark">Fosc</string>
+    <string name="theme_black">Negre pur (OLED)</string>
     <string name="theme_light">Clar</string>
     <string name="setup_theme_message">Tria un aspecte fosc o clar, o segueix la configuració del telèfon. Ho pots canviar més endavant a Configuració.</string>
     <string name="update_mobile_data_message">S\'estan fent servir dades mòbils i l\'estalvi de dades està activat. Vols baixar l\'actualització amb dades mòbils?</string>

@@ -195,8 +195,8 @@
     <string name="update_download_failed">Не вдалося завантажити оновлення. Відкривається GitHub.</string>
     <string name="settings_title_language">Мова</string>
     <string name="settings_description_language">Виберіть мову застосунку окремо від мови пристрою</string>
-    <string name="settings_title_pure_black">Чисто чорний</string>
-    <string name="settings_description_pure_black">Чорне тло для OLED-екранів</string>
+    <string name="settings_title_background_tint">Відтінок тла</string>
+    <string name="settings_description_background_tint">М\'яке світло кольору теми на тлі застосунку</string>
     <string name="fast_forward_audio_names_normal">Звичайний</string>
     <string name="fast_forward_audio_names_mute">Без звуку</string>
     <string name="fast_forward_audio_names_lower">Тихіше</string>
@@ -351,6 +351,7 @@
     <string name="settings_title_theme">Тема</string>
     <string name="theme_system">Як у системі</string>
     <string name="theme_dark">Темна</string>
+    <string name="theme_black">Чисто чорний (OLED)</string>
     <string name="theme_light">Світла</string>
     <string name="setup_theme_message">Виберіть темне чи світле оформлення або налаштування телефона. Це можна змінити пізніше в налаштуваннях.</string>
     <string name="update_mobile_data_message">Використовується мобільний інтернет, і ввімкнено заощадження трафіку. Завантажити оновлення через мобільний інтернет?</string>

@@ -197,8 +197,8 @@
     <string name="update_download_failed">Kan de update niet downloaden. GitHub wordt geopend.</string>
     <string name="settings_title_language">Taal</string>
     <string name="settings_description_language">Kies de taal van de app, los van die van je apparaat</string>
-    <string name="settings_title_pure_black">Puur zwart</string>
-    <string name="settings_description_pure_black">Zwarte achtergronden, voor OLED-schermen</string>
+    <string name="settings_title_background_tint">Getinte achtergrond</string>
+    <string name="settings_description_background_tint">Een zacht licht in de themakleur op de achtergrond van de app</string>
     <string name="fast_forward_audio_names_normal">Normaal</string>
     <string name="fast_forward_audio_names_mute">Gedempt</string>
     <string name="fast_forward_audio_names_lower">Zachter</string>
@@ -352,6 +352,7 @@
     <string name="settings_title_theme">Thema</string>
     <string name="theme_system">Systeem volgen</string>
     <string name="theme_dark">Donker</string>
+    <string name="theme_black">Puur zwart (OLED)</string>
     <string name="theme_light">Licht</string>
     <string name="setup_theme_message">Kies een donker of licht uiterlijk, of volg de instelling van je telefoon. Je kunt dit later wijzigen in Instellingen.</string>
     <string name="update_mobile_data_message">Mobiele data is in gebruik en Databesparing staat aan. Wil je de update via mobiele data downloaden?</string>

@@ -195,8 +195,8 @@
     <string name="update_download_failed">Nie udało się pobrać aktualizacji. Otwieranie GitHuba.</string>
     <string name="settings_title_language">Język</string>
     <string name="settings_description_language">Wybierz język aplikacji niezależnie od języka urządzenia</string>
-    <string name="settings_title_pure_black">Czysta czerń</string>
-    <string name="settings_description_pure_black">Czarne tła dla ekranów OLED</string>
+    <string name="settings_title_background_tint">Zabarwione tło</string>
+    <string name="settings_description_background_tint">Delikatne światło w kolorze motywu na tle aplikacji</string>
     <string name="fast_forward_audio_names_normal">Normalny</string>
     <string name="fast_forward_audio_names_mute">Wyciszony</string>
     <string name="fast_forward_audio_names_lower">Ciszej</string>
@@ -352,6 +352,7 @@
     <string name="settings_title_theme">Motyw</string>
     <string name="theme_system">Jak w systemie</string>
     <string name="theme_dark">Ciemny</string>
+    <string name="theme_black">Czysta czerń (OLED)</string>
     <string name="theme_light">Jasny</string>
     <string name="setup_theme_message">Wybierz ciemny lub jasny wygląd albo ustawienie telefonu. Możesz to zmienić później w Ustawieniach.</string>
     <string name="update_mobile_data_message">Używasz danych komórkowych, a Oszczędzanie danych jest włączone. Pobrać aktualizację przez dane komórkowe?</string>

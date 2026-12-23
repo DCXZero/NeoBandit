@@ -195,8 +195,8 @@
     <string name="update_download_failed">Преузимање ажурирања није успело. Отвара се GitHub.</string>
     <string name="settings_title_language">Језик</string>
     <string name="settings_description_language">Изаберите језик апликације независно од језика уређаја</string>
-    <string name="settings_title_pure_black">Потпуно црна</string>
-    <string name="settings_description_pure_black">Црне позадине за OLED екране</string>
+    <string name="settings_title_background_tint">Обојена позадина</string>
+    <string name="settings_description_background_tint">Блага светлост у боји теме на позадини апликације</string>
     <string name="fast_forward_audio_names_normal">Нормално</string>
     <string name="fast_forward_audio_names_mute">Без звука</string>
     <string name="fast_forward_audio_names_lower">Тише</string>
@@ -352,6 +352,7 @@
     <string name="settings_title_theme">Тема</string>
     <string name="theme_system">Као систем</string>
     <string name="theme_dark">Тамна</string>
+    <string name="theme_black">Потпуно црна (OLED)</string>
     <string name="theme_light">Светла</string>
     <string name="setup_theme_message">Изабери тамни или светли изглед или подешавање телефона. Ово можеш касније да промениш у Подешавањима.</string>
     <string name="update_mobile_data_message">Користе се мобилни подаци и Уштеда података је укључена. Да ли желиш да преузмеш ажурирање преко мобилних података?</string>

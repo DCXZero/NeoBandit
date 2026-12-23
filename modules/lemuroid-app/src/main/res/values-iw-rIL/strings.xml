@@ -140,8 +140,8 @@
     <string name="update_download_failed">לא ניתן היה להוריד את העדכון. GitHub ייפתח במקום זאת.</string>
     <string name="settings_title_language">שפה</string>
     <string name="settings_description_language">בחירת שפת האפליקציה בנפרד משפת המכשיר</string>
-    <string name="settings_title_pure_black">שחור מלא</string>
-    <string name="settings_description_pure_black">רקעים שחורים, למסכי OLED</string>
+    <string name="settings_title_background_tint">רקע בגוון</string>
+    <string name="settings_description_background_tint">אור עדין בצבע ערכת הנושא על רקע האפליקציה</string>
     <string name="fast_forward_audio_names_normal">רגיל</string>
     <string name="fast_forward_audio_names_mute">השתקה</string>
     <string name="fast_forward_audio_names_lower">עוצמה נמוכה יותר</string>
@@ -344,6 +344,7 @@
     <string name="settings_title_theme">ערכת נושא</string>
     <string name="theme_system">לפי המערכת</string>
     <string name="theme_dark">כהה</string>
+    <string name="theme_black">שחור מלא (OLED)</string>
     <string name="theme_light">בהיר</string>
     <string name="setup_theme_message">בחר מראה כהה או בהיר, או לפי הגדרת הטלפון. אפשר לשנות זאת מאוחר יותר בהגדרות.</string>
     <string name="update_mobile_data_message">נעשה שימוש בחבילת גלישה וחוסך הנתונים פועל. להוריד את העדכון בחבילת הגלישה?</string>

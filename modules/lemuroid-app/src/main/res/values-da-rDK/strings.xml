@@ -195,8 +195,8 @@
     <string name="update_download_failed">Opdateringen kunne ikke downloades. GitHub åbnes i stedet.</string>
     <string name="settings_title_language">Sprog</string>
     <string name="settings_description_language">Vælg appens sprog uafhængigt af enhedens sprog</string>
-    <string name="settings_title_pure_black">Helt sort</string>
-    <string name="settings_description_pure_black">Sorte baggrunde til OLED-skærme</string>
+    <string name="settings_title_background_tint">Tonet baggrund</string>
+    <string name="settings_description_background_tint">Et blødt lys i temafarven på appens baggrund</string>
     <string name="fast_forward_audio_names_normal">Normal</string>
     <string name="fast_forward_audio_names_mute">Lydløs</string>
     <string name="fast_forward_audio_names_lower">Lavere lydstyrke</string>
@@ -352,6 +352,7 @@
     <string name="settings_title_theme">Tema</string>
     <string name="theme_system">Følg systemet</string>
     <string name="theme_dark">Mørkt</string>
+    <string name="theme_black">Helt sort (OLED)</string>
     <string name="theme_light">Lyst</string>
     <string name="setup_theme_message">Vælg et mørkt eller lyst udseende, eller følg telefonens indstilling. Du kan ændre det senere i Indstillinger.</string>
     <string name="update_mobile_data_message">Mobildata er i brug, og Datasparefunktion er slået til. Vil du downloade opdateringen via mobildata?</string>

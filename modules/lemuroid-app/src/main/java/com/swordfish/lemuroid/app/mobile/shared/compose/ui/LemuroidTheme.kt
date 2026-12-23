@@ -27,9 +27,9 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 
 /**
- * NeoBandit theme options (Settings > Interface): Theme (light/dark), App color (the
- * wallpaper's, the wallpaper's made more vivid, or a fixed colour) and "Pure black" backgrounds for
- * OLED screens. Changes apply right away.
+ * NeoBandit theme options (Settings > Interface): Theme (light, dark or black for OLED screens), App color (the
+ * wallpaper's, the wallpaper's made more vivid, or a fixed colour) and Tint
+ * background (its soft light and shades behind everything). Changes apply right away.
  */
 @Composable
 fun AppTheme(
@@ -40,39 +40,43 @@ fun AppTheme(
     val systemDark = isSystemInDarkTheme()
     val dark =
         darkTheme ?: when (themeChoice) {
-            THEME_DARK -> true
+            THEME_DARK, THEME_BLACK -> true
             THEME_LIGHT -> false
             else -> systemDark
         }
-    AppColors(dark, content)
+    AppColors(dark, dark && themeChoice == THEME_BLACK, content)
 }
 
 /** NeoBandit: values of the Theme setting (Settings > Interface and the first-launch setup). */
 const val THEME_SYSTEM = "system"
 const val THEME_DARK = "dark"
 const val THEME_LIGHT = "light"
+const val THEME_BLACK = "black"
 
 @Composable
 private fun AppColors(
     darkTheme: Boolean,
+    pureBlack: Boolean,
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
     val appColor by rememberStringPreference(stringResource(R.string.pref_key_app_color), defaultAppColor())
-    val pureBlack by rememberBooleanPreference(stringResource(R.string.pref_key_pure_black), false)
+    val tint by rememberBooleanPreference(stringResource(R.string.pref_key_background_tint), true)
 
     val baseColors = remember(appColor, darkTheme) { appColorScheme(context, appColor, darkTheme) }
     val colors =
         when {
-            pureBlack && darkTheme -> baseColors.pureBlack()
-            else -> baseColors
+            pureBlack -> baseColors.pureBlack()
+            tint -> baseColors
+            else -> baseColors.plainBackground(darkTheme)
         }
 
     // NeoBandit: standard Material 3 colours (the main screens add soft light in two corners).
     // Switching theme, app color or pure black fades the colours instead of jumping.
     MaterialTheme(colorScheme = animateColorScheme(colors)) {
         CompositionLocalProvider(
-            LocalPureBlack provides (pureBlack && darkTheme),
+            LocalPureBlack provides pureBlack,
+            LocalBackgroundTint provides (tint && !pureBlack),
             LocalDarkTheme provides darkTheme,
         ) {
             // NeoBandit: a clear focus highlight for the D-pad on TVs.
@@ -154,6 +158,9 @@ val LocalDarkTheme = staticCompositionLocalOf { true }
 /** NeoBandit: true when the pure black theme is showing. */
 val LocalPureBlack = staticCompositionLocalOf { false }
 
+/** NeoBandit: true when the background has the accent colour's soft light (never on pure black). */
+val LocalBackgroundTint = staticCompositionLocalOf { true }
+
 /** NeoBandit: every colour of [target], animated when it changes (theme switches). */
 @Composable
 private fun animateColorScheme(target: ColorScheme): ColorScheme {
@@ -202,6 +209,22 @@ private fun animateColorScheme(target: ColorScheme): ColorScheme {
 }
 
 private const val THEME_FADE_MS = 400
+
+/** NeoBandit: backgrounds and surfaces without a trace of colour, white or dark grey. */
+private fun ColorScheme.plainBackground(darkTheme: Boolean): ColorScheme =
+    copy(
+        background = if (darkTheme) SeededColors.gray(background) else Color.White,
+        surface = if (darkTheme) SeededColors.gray(surface) else Color.White,
+        surfaceDim = SeededColors.gray(surfaceDim),
+        surfaceBright = SeededColors.gray(surfaceBright),
+        surfaceVariant = SeededColors.gray(surfaceVariant),
+        surfaceContainerLowest = SeededColors.gray(surfaceContainerLowest),
+        surfaceContainerLow = SeededColors.gray(surfaceContainerLow),
+        surfaceContainer = SeededColors.gray(surfaceContainer),
+        surfaceContainerHigh = SeededColors.gray(surfaceContainerHigh),
+        surfaceContainerHighest = SeededColors.gray(surfaceContainerHighest),
+        outlineVariant = SeededColors.gray(outlineVariant),
+    )
 
 /** Black background and surfaces; cards and bars stay slightly lighter so they remain visible. */
 private fun ColorScheme.pureBlack(): ColorScheme =
@@ -289,7 +312,7 @@ object AppNightMode {
         val choice = preferences.getString(context.getString(R.string.pref_key_theme), THEME_SYSTEM)
         val mode =
             when (choice) {
-                THEME_DARK -> android.app.UiModeManager.MODE_NIGHT_YES
+                THEME_DARK, THEME_BLACK -> android.app.UiModeManager.MODE_NIGHT_YES
                 THEME_LIGHT -> android.app.UiModeManager.MODE_NIGHT_NO
                 else -> android.app.UiModeManager.MODE_NIGHT_AUTO
             }

@@ -183,8 +183,8 @@
     <string name="update_download_failed">Actualizarea nu a putut fi descărcată. Se deschide GitHub.</string>
     <string name="settings_title_language">Limbă</string>
     <string name="settings_description_language">Alege limba aplicației, separat de limba dispozitivului</string>
-    <string name="settings_title_pure_black">Negru pur</string>
-    <string name="settings_description_pure_black">Fundaluri negre, pentru ecrane OLED</string>
+    <string name="settings_title_background_tint">Fundal nuanțat</string>
+    <string name="settings_description_background_tint">O lumină slabă în culoarea temei pe fundalul aplicației</string>
     <string name="fast_forward_audio_names_normal">Normal</string>
     <string name="fast_forward_audio_names_mute">Fără sunet</string>
     <string name="fast_forward_audio_names_lower">Volum redus</string>
@@ -340,6 +340,7 @@
     <string name="settings_title_theme">Temă</string>
     <string name="theme_system">Ca sistemul</string>
     <string name="theme_dark">Întunecată</string>
+    <string name="theme_black">Negru pur (OLED)</string>
     <string name="theme_light">Luminoasă</string>
     <string name="setup_theme_message">Alege un aspect întunecat sau luminos ori urmează setarea telefonului. Poți schimba asta mai târziu din Setări.</string>
     <string name="update_mobile_data_message">Folosești date mobile și Economizorul de date este activat. Vrei să descarci actualizarea prin date mobile?</string>

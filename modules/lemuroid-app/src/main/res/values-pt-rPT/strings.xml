@@ -195,8 +195,8 @@
     <string name="update_download_failed">Não foi possível transferir a atualização. A abrir o GitHub.</string>
     <string name="settings_title_language">Idioma</string>
     <string name="settings_description_language">Escolha o idioma da app, independentemente do idioma do dispositivo</string>
-    <string name="settings_title_pure_black">Preto puro</string>
-    <string name="settings_description_pure_black">Fundos pretos, para ecrãs OLED</string>
+    <string name="settings_title_background_tint">Fundo colorido</string>
+    <string name="settings_description_background_tint">Uma luz suave da cor do tema no fundo da aplicação</string>
     <string name="fast_forward_audio_names_normal">Normal</string>
     <string name="fast_forward_audio_names_mute">Sem som</string>
     <string name="fast_forward_audio_names_lower">Volume baixo</string>
@@ -352,6 +352,7 @@
     <string name="settings_title_theme">Tema</string>
     <string name="theme_system">Seguir o sistema</string>
     <string name="theme_dark">Escuro</string>
+    <string name="theme_black">Preto puro (OLED)</string>
     <string name="theme_light">Claro</string>
     <string name="setup_theme_message">Escolha um aspeto escuro ou claro, ou siga a definição do telemóvel. Pode alterar isto mais tarde nas Definições.</string>
     <string name="update_mobile_data_message">Os dados móveis estão em uso e a Poupança de dados está ativada. Quer transferir a atualização com dados móveis?</string>

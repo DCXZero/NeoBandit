@@ -177,8 +177,8 @@
     <string name="update_download_failed">Không tải được bản cập nhật. Đang mở GitHub thay thế.</string>
     <string name="settings_title_language">Ngôn ngữ</string>
     <string name="settings_description_language">Chọn ngôn ngữ của ứng dụng, tách biệt với ngôn ngữ của thiết bị</string>
-    <string name="settings_title_pure_black">Đen tuyền</string>
-    <string name="settings_description_pure_black">Nền đen cho màn hình OLED</string>
+    <string name="settings_title_background_tint">Nền có sắc màu</string>
+    <string name="settings_description_background_tint">Ánh sáng nhẹ theo màu chủ đề trên nền ứng dụng</string>
     <string name="fast_forward_audio_names_normal">Bình thường</string>
     <string name="fast_forward_audio_names_mute">Tắt tiếng</string>
     <string name="fast_forward_audio_names_lower">Giảm âm lượng</string>
@@ -350,6 +350,7 @@
     <string name="settings_title_theme">Giao diện</string>
     <string name="theme_system">Theo hệ thống</string>
     <string name="theme_dark">Tối</string>
+    <string name="theme_black">Đen tuyền (OLED)</string>
     <string name="theme_light">Sáng</string>
     <string name="setup_theme_message">Chọn giao diện tối hoặc sáng, hoặc theo cài đặt của điện thoại. Bạn có thể thay đổi sau trong Cài đặt.</string>
     <string name="update_mobile_data_message">Đang dùng dữ liệu di động và Trình tiết kiệm dữ liệu đang bật. Bạn có muốn tải bản cập nhật bằng dữ liệu di động không?</string>

@@ -194,8 +194,8 @@
     <string name="update_download_failed">Aktualizaci se nepodařilo stáhnout. Otevírá se GitHub.</string>
     <string name="settings_title_language">Jazyk</string>
     <string name="settings_description_language">Zvolte jazyk aplikace nezávisle na jazyku zařízení</string>
-    <string name="settings_title_pure_black">Čistě černá</string>
-    <string name="settings_description_pure_black">Černé pozadí pro OLED displeje</string>
+    <string name="settings_title_background_tint">Tónované pozadí</string>
+    <string name="settings_description_background_tint">Jemné světlo v barvě motivu na pozadí aplikace</string>
     <string name="fast_forward_audio_names_normal">Normální</string>
     <string name="fast_forward_audio_names_mute">Ztlumit</string>
     <string name="fast_forward_audio_names_lower">Snížit hlasitost</string>
@@ -351,6 +351,7 @@
     <string name="settings_title_theme">Motiv</string>
     <string name="theme_system">Podle systému</string>
     <string name="theme_dark">Tmavý</string>
+    <string name="theme_black">Čistě černá (OLED)</string>
     <string name="theme_light">Světlý</string>
     <string name="setup_theme_message">Vyberte tmavý nebo světlý vzhled, nebo nastavení telefonu. Později to můžete změnit v Nastavení.</string>
     <string name="update_mobile_data_message">Používáte mobilní data a Spořič dat je zapnutý. Chcete aktualizaci stáhnout přes mobilní data?</string>

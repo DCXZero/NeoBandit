@@ -38,7 +38,7 @@
     <string name="pref_key_game_orientation" translatable="false">game_orientation</string>
     <string name="pref_key_menus_portrait" translatable="false">menus_portrait</string>
     <string name="pref_key_app_color" translatable="false">app_color</string>
-    <string name="pref_key_pure_black" translatable="false">pure_black</string>
+    <string name="pref_key_background_tint" translatable="false">background_tint</string>
     <string name="pref_key_theme" translatable="false">app_theme</string>
 
     <string name="pref_key_artwork_type" translatable="false">artwork_type</string>
@@ -182,13 +182,15 @@
     </string-array>
     <string-array translatable="false" name="pref_key_theme_values">
         <item>system</item>
-        <item>dark</item>
         <item>light</item>
+        <item>dark</item>
+        <item>black</item>
     </string-array>
     <string-array translatable="false" name="pref_key_theme_display_names">
         <item>@string/theme_system</item>
-        <item>@string/theme_dark</item>
         <item>@string/theme_light</item>
+        <item>@string/theme_dark</item>
+        <item>@string/theme_black</item>
     </string-array>
     <string-array translatable="false" name="pref_key_start_screen_values">
         <item>home</item>

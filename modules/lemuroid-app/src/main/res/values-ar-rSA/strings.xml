@@ -194,8 +194,8 @@
     <string name="update_download_failed">تعذر تنزيل التحديث. سيتم فتح GitHub بدلًا من ذلك.</string>
     <string name="settings_title_language">اللغة</string>
     <string name="settings_description_language">اختر لغة التطبيق بشكل منفصل عن لغة جهازك</string>
-    <string name="settings_title_pure_black">أسود خالص</string>
-    <string name="settings_description_pure_black">خلفيات سوداء لشاشات OLED</string>
+    <string name="settings_title_background_tint">تلوين الخلفية</string>
+    <string name="settings_description_background_tint">ضوء خفيف بلون السمة على خلفية التطبيق</string>
     <string name="fast_forward_audio_names_normal">عادي</string>
     <string name="fast_forward_audio_names_mute">كتم الصوت</string>
     <string name="fast_forward_audio_names_lower">خفض الصوت</string>
@@ -351,6 +351,7 @@
     <string name="settings_title_theme">المظهر</string>
     <string name="theme_system">حسب النظام</string>
     <string name="theme_dark">داكن</string>
+    <string name="theme_black">أسود خالص (OLED)</string>
     <string name="theme_light">فاتح</string>
     <string name="setup_theme_message">اختر مظهرًا داكنًا أو فاتحًا، أو اتبع إعداد هاتفك. يمكنك تغيير ذلك لاحقًا من الإعدادات.</string>
     <string name="update_mobile_data_message">بيانات الجوال قيد الاستخدام وموفّر البيانات مفعّل، هل تريد تنزيل التحديث عبر بيانات الجوال؟</string>

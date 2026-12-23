@@ -196,8 +196,8 @@ $SYSTEMS.
     <string name="update_download_failed">Güncelleme indirilemedi. Bunun yerine GitHub açılıyor.</string>
     <string name="settings_title_language">Dil</string>
     <string name="settings_description_language">Uygulamanın dilini cihazın dilinden ayrı olarak seçin</string>
-    <string name="settings_title_pure_black">Saf siyah</string>
-    <string name="settings_description_pure_black">OLED ekranlar için siyah arka planlar</string>
+    <string name="settings_title_background_tint">Renkli arka plan</string>
+    <string name="settings_description_background_tint">Uygulamanın arka planında tema renginde yumuşak bir ışık</string>
     <string name="fast_forward_audio_names_normal">Normal</string>
     <string name="fast_forward_audio_names_mute">Sessiz</string>
     <string name="fast_forward_audio_names_lower">Sesi kıs</string>
@@ -353,6 +353,7 @@ $SYSTEMS.
     <string name="settings_title_theme">Tema</string>
     <string name="theme_system">Sistemi takip et</string>
     <string name="theme_dark">Koyu</string>
+    <string name="theme_black">Saf siyah (OLED)</string>
     <string name="theme_light">Açık</string>
     <string name="setup_theme_message">Koyu veya açık görünümü seçin ya da telefonun ayarını takip edin. Bunu daha sonra Ayarlar\'dan değiştirebilirsiniz.</string>
     <string name="update_mobile_data_message">Mobil veri kullanılıyor ve Veri tasarrufu açık. Güncelleme mobil veriyle indirilsin mi?</string>

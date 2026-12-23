@@ -51,8 +51,8 @@
     <string name="update_download_failed">Couldn\'t download the update. Opening GitHub instead.</string>
     <string name="settings_title_language">Language</string>
     <string name="settings_description_language">Choose the app\'s language, separately from your device\'s</string>
-    <string name="settings_title_pure_black">Pure black</string>
-    <string name="settings_description_pure_black">Black backgrounds, for OLED screens</string>
+    <string name="settings_title_background_tint">Tint background</string>
+    <string name="settings_description_background_tint">A soft light of the theme color on the app\'s background</string>
     <string name="fast_forward_audio_names_normal">Normal</string>
     <string name="fast_forward_audio_names_mute">Mute</string>
     <string name="fast_forward_audio_names_lower">Lower volume</string>
@@ -419,6 +419,7 @@
     <string name="settings_title_theme">Theme</string>
     <string name="theme_system">Follow system</string>
     <string name="theme_dark">Dark</string>
+    <string name="theme_black">OLED Black</string>
     <string name="theme_light">Light</string>
     <string name="setup_theme_message">Choose a dark or light look, or follow your phone\'s setting. You can change this later in Settings.</string>
     <string name="update_mobile_data_message">Mobile data is in use and Data saver is on, do you want to download the update on mobile data?</string>
