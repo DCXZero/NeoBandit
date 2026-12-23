@@ -81,6 +81,7 @@ struct Options {
     std::optional<std::string> refusedState;
     std::optional<unsigned> expectFps;
     std::optional<unsigned> expectDisks;
+    std::optional<float> expectShape;
     std::optional<std::string> screenshot;
     bool skipDuplicates = false;
     std::optional<std::string> sramIn;
@@ -109,6 +110,7 @@ struct Options {
         "  --refused-state FILE   fail unless this save state is refused, before the first frame\n"
         "  --expect-fps N         fail unless the game ends at N frames per second (rounded)\n"
         "  --expect-disks N       fail unless the core offers N disks\n"
+        "  --expect-shape RATIO   fail unless the picture ends RATIO times as wide as it's tall\n"
         "  --system DIR           system (BIOS) folder (default .)\n"
         "  --saves DIR            saves folder (default .)\n"
         "  --option KEY=VALUE     core option, repeatable\n"
@@ -216,6 +218,7 @@ Options parseOptions(int argc, char** argv) {
         else if (arg == "--refused-state") options.refusedState = value();
         else if (arg == "--expect-fps") options.expectFps = parseUnsigned(value(), "--expect-fps");
         else if (arg == "--expect-disks") options.expectDisks = parseUnsigned(value(), "--expect-disks");
+        else if (arg == "--expect-shape") options.expectShape = std::stof(value());
         else if (arg == "--shader") options.shader = shaderType(value());
         else if (arg == "--system") options.systemDir = value();
         else if (arg == "--saves") options.savesDir = value();
@@ -554,6 +557,14 @@ public:
 
         bool passed = true;
 
+        if (options.expectShape) {
+            const auto bounds = engine.getPictureBounds();
+            const float shape = std::abs(bounds.right - bounds.left) * float(options.width) / (std::abs(bounds.bottom - bounds.top) * float(options.height));
+            if (std::abs(shape - *options.expectShape) > 0.01f) {
+                std::printf("the picture is %.3f times as wide as it's tall\n", shape);
+                passed = false;
+            }
+        }
         if (options.maxFps > 0) {
             // The game keeps its speed, or fast-forward's, whatever the number of pictures.
             const std::chrono::duration<double> spent = std::chrono::steady_clock::now() - start;

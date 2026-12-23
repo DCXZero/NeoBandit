@@ -78,8 +78,10 @@ cp "$WORK/roms/test.bin" "$WORK/roms/refuse.bin"
 cp "$WORK/roms/test.bin" "$WORK/roms/hardware.bin"
 cp "$WORK/roms/test.bin" "$WORK/roms/hardware-bigger.bin"
 cp "$WORK/roms/test.bin" "$WORK/roms/still.bin"
+cp "$WORK/roms/test.bin" "$WORK/roms/wide.bin"
 printf 'a longer state' > "$WORK/roms/test.bin.long"
 check "test core" "${TEST[@]}" --game "$WORK/roms/test.bin"
+check "test core, new shape during the game" "${TEST[@]}" --game "$WORK/roms/wide.bin" --expect-shape 4
 check "test core, OpenGL ES 2" "${TEST[@]}" --gles 2
 check "test core, fast-forward" "${TEST[@]}" --speed 4
 PACE=(--core "$BUILD/lemuroid-test-core.so" --game "$WORK/roms/test.bin" --frames 90)

@@ -6,7 +6,8 @@
 // A game whose file name contains "refuse" isn't loaded. One containing "hardware" is drawn with OpenGL
 // ES 3 into the framebuffer asked for once, at the start, as mupen64plus does; with "bigger" too,
 // at twice the size it announced, as vecx does. One containing "still"
-// draws its picture once and then repeats it (no new data), as many cores do. TEST_CORE_NAME changes the
+// draws its picture once and then repeats it (no new data), as many cores do. One containing "wide" becomes
+// four times as wide as it's tall during the game. TEST_CORE_NAME changes the
 // core's name; a state of the wrong size aborts. Compiled against libretro.h only.
 
 #include <sys/mman.h>
@@ -37,6 +38,7 @@ uint16_t* picture = nullptr;
 bool hardware = false;
 bool bigger = false;
 bool still = false;
+bool wide = false;
 retro_hw_render_callback hw {};
 unsigned hwFramebuffer = 0;
 void (*bindFramebuffer)(unsigned, unsigned) = nullptr;
@@ -156,6 +158,7 @@ bool retro_load_game(const retro_game_info* game) {
     ram[2] = !environment(RETRO_ENVIRONMENT_SET_HW_RENDER, &vulkan);
     hardware = game != nullptr && game->path != nullptr && std::strstr(game->path, "hardware");
     still = game != nullptr && game->path != nullptr && std::strstr(game->path, "still");
+    wide = game != nullptr && game->path != nullptr && std::strstr(game->path, "wide");
     bigger = hardware && std::strstr(game->path, "bigger") != nullptr;
     if (hardware) {
         unsigned preferred = RETRO_HW_CONTEXT_OPENGLES3;
@@ -188,6 +191,11 @@ void retro_run() {
     if (hardware && !bigger && frame == 80) {
         // A new picture size during the game.
         retro_game_geometry geometry { WIDTH * 2, HEIGHT * 2, WIDTH * 2, HEIGHT * 2, 0.0f };
+        environment(RETRO_ENVIRONMENT_SET_GEOMETRY, &geometry);
+    }
+    if (wide && frame == 80) {
+        // A new shape during the game, as when the DS's screens layout is changed.
+        retro_game_geometry geometry { WIDTH, HEIGHT, WIDTH, HEIGHT, 4.0f };
         environment(RETRO_ENVIRONMENT_SET_GEOMETRY, &geometry);
     }
     if (hardware) drawHardware();

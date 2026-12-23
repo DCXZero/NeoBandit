@@ -810,6 +810,8 @@ void LibretroDroid::step() {
             Environment::getInstance().getGameGeometryWidth(),
             Environment::getInstance().getGameGeometryHeight()
         );
+        // A DS's screens put side by side during the game, for example.
+        video->updateAspectRatio(getAspectRatio());
 
         dirtyVideo = true;
     }
