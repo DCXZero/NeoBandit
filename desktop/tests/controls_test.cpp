@@ -128,6 +128,24 @@ TEST_CASE("gamepads: how one is held now") {
     CHECK(controls.stateOf("another") == Controls::GamepadState {});
 }
 
+TEST_CASE("gamepads: the ones plugged in or taken out during a game are told") {
+    Controls controls;
+    const auto news = [&] {
+        eachEvent([&](const SDL_Event& event) { controls.handle(event); });
+        return controls.takeMessage().text;
+    };
+    const Pad first;
+    {
+        const Pad second(false);
+        CHECK(news() == "Test pad connected\nPlayer 2");
+    }
+    CHECK(news() == "Test pad disconnected\nPlayer 2");
+    // One that a game finds when it starts isn't news.
+    controls.setGame(nullptr, nullptr);
+    const Pad third(false);
+    CHECK(news().empty());
+}
+
 TEST_CASE("bindings: kept as text") {
     CHECK(encodeCodes({29, 40}) == "29,40");
     CHECK(decodeCodes("29,40") == std::vector {29, 40});

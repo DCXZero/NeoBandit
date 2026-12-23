@@ -54,6 +54,8 @@ QTreeWidget* cheatTree(int columns) {
     tree->setHeaderHidden(true);
     tree->setRootIsDecorated(false);
     tree->setIndentation(0);
+    // The rows take the height of the style that is there when they come.
+    tree->ensurePolished();
     tree->setUniformRowHeights(columns == 1);
     tree->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     return tree;
