@@ -144,6 +144,7 @@ fun LemuroidGamesCollection(
                 textSize = if (small) LemuroidTextSize.TILE_SMALL else LemuroidTextSize.TILE,
                 onClick = { onGameClick(game) },
                 onLongClick = { onGameLongClick(game) },
+                onFavoriteToggle = { isFavorite -> onGameFavoriteToggle(game, isFavorite) },
             )
         }
     }

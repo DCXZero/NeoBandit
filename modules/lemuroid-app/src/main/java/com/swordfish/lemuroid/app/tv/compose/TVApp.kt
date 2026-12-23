@@ -60,8 +60,6 @@ import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.FastForward
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Gamepad
 import androidx.compose.material.icons.filled.Home
@@ -77,6 +75,8 @@ import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SportsEsports
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Tune
@@ -221,7 +221,7 @@ private enum class TVSection(
     val label: Int,
 ) {
     HOME(Icons.Filled.Home, R.string.title_home),
-    FAVORITES(Icons.Filled.Favorite, R.string.favorites),
+    FAVORITES(Icons.Filled.Star, R.string.favorites),
     SYSTEMS(Icons.Filled.SportsEsports, R.string.title_systems),
     SEARCH(Icons.Filled.Search, R.string.title_search),
     SETTINGS(Icons.Filled.Settings, R.string.title_settings),
@@ -2017,13 +2017,13 @@ private fun GameOptionsDialog(
                         TVListRow(
                             stringResource(R.string.game_context_menu_remove_from_favorites),
                             act { gameInteractor.onFavoriteToggle(game, false) },
-                            icon = Icons.Filled.FavoriteBorder,
+                            icon = Icons.Filled.StarBorder,
                         )
                     } else {
                         TVListRow(
                             stringResource(R.string.game_context_menu_add_to_favorites),
                             act { gameInteractor.onFavoriteToggle(game, true) },
-                            icon = Icons.Filled.Favorite,
+                            icon = Icons.Filled.Star,
                         )
                     }
                     if (game.customName != null) {
