@@ -498,10 +498,10 @@ void Player::doClose() {
     if (!paused) played += steady_clock::now() - playingSince;
     controls->releaseAll();
     keepScreenOn(false, surface->winId());
+    for (auto* overlay : {&messageText, &hintText, &centerText, &speedText, &mutedText, &fpsOverlay, &shade}) overlay->forget();
     session.reset();
     controls->setGame(nullptr, nullptr);
     stats.stop();
-    for (auto* overlay : {&messageText, &hintText, &centerText, &speedText, &mutedText, &fpsOverlay, &shade}) overlay->forget();
     message = keysHint = {};
     context->doneCurrent();
     context.reset();
@@ -547,24 +547,26 @@ void Player::drawFrame() {
 }
 
 void Player::drawTexts() {
+    auto& graphics = *engine().getGraphics();
+    const libretrodroid::CoreStateGuard guard(graphics);
     const auto now = steady_clock::now();
     message.ends(now);
     keysHint.ends(now);
     // Not twice under a window that darkens it too, unless the user paused it: it stays as it was.
-    if (light != Light::Lit && (pausedByUser || (paused && light != Light::Covered))) shade.darken(0.7f, width, height);
-    if (paused && light != Light::Lit) centerText.draw({"pause", "Paused"}, Overlay::Place::Center, width, height);
+    if (light != Light::Lit && (pausedByUser || (paused && light != Light::Covered))) shade.darken(graphics, 0.7f, width, height);
+    if (paused && light != Light::Lit) centerText.draw(graphics, {"pause", "Paused"}, Overlay::Place::Center, width, height);
     // Paused, they're only drawn once.
     const auto opacity = [this, now](const Timed& each) { return paused ? 1 : each.opacity(now); };
-    const int above = messageText.draw(message.notice, Overlay::Place::BottomLeft, width, height, opacity(message));
-    hintText.draw(keysHint.notice, Overlay::Place::BottomLeft, width, height, opacity(keysHint), above);
+    const int above = messageText.draw(graphics, message.notice, Overlay::Place::BottomLeft, width, height, opacity(message));
+    hintText.draw(graphics, keysHint.notice, Overlay::Place::BottomLeft, width, height, opacity(keysHint), above);
     // For as long as they're on, one under another in the corner that the FPS don't use.
     const auto corner = play.fpsOnRight ? Overlay::Place::TopLeft : Overlay::Place::TopRight;
     int below = 0;
     if ((fastHeld || fastLocked) && session->game().system->fastForwardSupport) {
-        below = speedText.draw({"fast", "x" + std::to_string(play.fastForwardSpeed)}, corner, width, height);
+        below = speedText.draw(graphics, {"fast", "x" + std::to_string(play.fastForwardSpeed)}, corner, width, height);
     }
-    if (play.muted) mutedText.draw({"mute", "Sound off"}, corner, width, height, 1, below);
-    if (play.fps != PlaySettings::Fps::Off) fpsOverlay.draw({{}, fpsLine}, play.fpsOnRight ? Overlay::Place::TopRight : Overlay::Place::TopLeft, width, height);
+    if (play.muted) mutedText.draw(graphics, {"mute", "Sound off"}, corner, width, height, 1, below);
+    if (play.fps != PlaySettings::Fps::Off) fpsOverlay.draw(graphics, {{}, fpsLine}, play.fpsOnRight ? Overlay::Place::TopRight : Overlay::Place::TopLeft, width, height);
 }
 
 void Player::present() {
@@ -642,27 +644,17 @@ QImage Player::picture() {
     engine().redraw();
     const auto bounds = engine().getPictureBounds();
     const auto across = [](float place, int size) { return std::clamp(int(std::lround((place + 1) / 2 * float(size))), 0, size); };
-    const int left = across(bounds.left, width), right = across(bounds.right, width);
-    const int top = across(bounds.top, height), bottom = across(bounds.bottom, height);
-    QImage image(std::max(1, right - left), std::max(1, bottom - top), QImage::Format_RGBA8888);
-    // As the core left them.
-    GLint reads = 0, alignment = 4, rowLength = 0, pack = 0;
-    glGetIntegerv(GL_READ_FRAMEBUFFER_BINDING, &reads);
-    glGetIntegerv(GL_PACK_ALIGNMENT, &alignment);
-    glGetIntegerv(GL_PACK_ROW_LENGTH, &rowLength);
-    glGetIntegerv(GL_PIXEL_PACK_BUFFER_BINDING, &pack);
-    glBindFramebuffer(GL_READ_FRAMEBUFFER, 0);
-    glBindBuffer(GL_PIXEL_PACK_BUFFER, 0);
-    glPixelStorei(GL_PACK_ALIGNMENT, 4);
-    glPixelStorei(GL_PACK_ROW_LENGTH, 0);
-    glReadPixels(left, height - bottom, image.width(), image.height(), GL_RGBA, GL_UNSIGNED_BYTE, image.bits());
-    glBindFramebuffer(GL_READ_FRAMEBUFFER, GLuint(reads));
-    glBindBuffer(GL_PIXEL_PACK_BUFFER, GLuint(pack));
-    glPixelStorei(GL_PACK_ALIGNMENT, alignment);
-    glPixelStorei(GL_PACK_ROW_LENGTH, rowLength);
+    const int left = std::min(across(bounds.left, width), width - 1), right = std::max(across(bounds.right, width), left + 1);
+    const int top = std::min(across(bounds.top, height), height - 1), bottom = std::max(across(bounds.bottom, height), top + 1);
+    QImage image(right - left, bottom - top, QImage::Format_RGBA8888);
+    {
+        auto& graphics = *engine().getGraphics();
+        const libretrodroid::CoreStateGuard guard(graphics);
+        graphics.readScreen({left, height - bottom, unsigned(right - left), unsigned(bottom - top)}, image.bits());
+    }
     // What was just drawn isn't what's on the screen when paused.
     redraw = true;
-    return image.flipped(Qt::Vertical).convertToFormat(QImage::Format_RGB32);
+    return image.convertToFormat(QImage::Format_RGB32);
 }
 
 QString previewFile(const QString& game, int slot) {
@@ -683,10 +675,8 @@ void Player::savePreview(int slot) {
 void Player::takeScreenshot() {
     session->step();
     QImage picture(width, height, QImage::Format_RGBA8888);
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
-    glPixelStorei(GL_PACK_ALIGNMENT, 4);
-    glReadPixels(0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE, picture.bits());
-    if (!picture.flipped(Qt::Vertical).convertToFormat(QImage::Format_RGB32).save(QString::fromStdString(screenshot))) {
+    engine().getGraphics()->readScreen({0, 0, unsigned(width), unsigned(height)}, picture.bits());
+    if (!picture.convertToFormat(QImage::Format_RGB32).save(QString::fromStdString(screenshot))) {
         logLine("The screenshot couldn't be written");
     }
 }

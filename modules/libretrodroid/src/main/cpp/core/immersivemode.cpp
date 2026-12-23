@@ -15,214 +15,120 @@
  *     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#include <cmath>
 #include "immersivemode.h"
 
+#include <cmath>
 #include <sstream>
-#include <vector>
+#include <stdexcept>
 
 #include "log.h"
 
 namespace libretrodroid {
 
-static void compileShader(GLuint shader, const char* source) {
-    GLint type = 0;
-    glGetShaderiv(shader, GL_SHADER_TYPE, &type);
-    const char* sources[] = { glsl::header(static_cast<GLenum>(type)), source };
-    glShaderSource(shader, 2, sources, nullptr);
-    glCompileShader(shader);
+static constexpr const char* VERTEX = R"(
+        attribute mediump vec2 vPosition;
+        attribute mediump vec2 vCoordinate;
+        varying mediump vec2 vTexCoord;
+        void main() {
+            gl_Position = vec4(vPosition, 0.0, 1.0);
+            vTexCoord = vCoordinate;
+        }
+    )";
+
+ShaderSource ImmersiveMode::blendShaderSource() const {
+    return { "blend", VERTEX, R"(
+        precision mediump float;
+        varying mediump vec2 vTexCoord;
+        uniform lowp sampler2D texture;
+        uniform lowp sampler2D previousPass;
+        uniform float blendFactor;
+
+        void main() {
+            lowp float margin = -0.125;
+            mediump vec2 adjustedCoord = vTexCoord * (1.0 - 2.0 * margin) + margin;
+            lowp vec4 currentColor = texture2D(texture, adjustedCoord);
+            lowp vec4 prevColor = texture2D(previousPass, vTexCoord);
+            gl_FragColor = mix(prevColor, currentColor, blendFactor);
+        }
+    )" };
 }
 
-void ImmersiveMode::initializeShaders() {
-    if (blendShaderProgram != 0) return;
+ShaderSource ImmersiveMode::backgroundShaderSource() const {
+    return { "background", VERTEX, R"(
+        precision mediump float;
+        varying mediump vec2 vTexCoord;
+        uniform lowp sampler2D texture;
+        uniform vec4 foregroundBounds; // (minX, minY, maxX, maxY)
 
-    GLuint blendingVertexShader = glCreateShader(GL_VERTEX_SHADER);
-    compileShader(blendingVertexShader, blendingVertexShaderSource);
+        void main() {
+            mediump vec2 normalizedCoords = (vTexCoord - foregroundBounds.xy) / abs(foregroundBounds.zw - foregroundBounds.xy);
+            lowp vec2 speed = abs(foregroundBounds.zw - foregroundBounds.xy);
 
-    GLuint blendingFragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
-    compileShader(blendingFragmentShader, blendingFragmentShaderSource);
+            mediump vec2 adjustedCoords = vec2(0.0);
+            adjustedCoords -= speed * normalizedCoords;
+            adjustedCoords += (1.0 + speed) * step(vec2(0.0), normalizedCoords) * normalizedCoords;
+            adjustedCoords -= (1.0 - speed) * step(vec2(1.0), normalizedCoords) * (normalizedCoords - 1.0);
 
-    blendShaderProgram = glCreateProgram();
-    glAttachShader(blendShaderProgram, blendingVertexShader);
-    glAttachShader(blendShaderProgram, blendingFragmentShader);
-    glBindAttribLocation(blendShaderProgram, 0, "aPosition");
-    glBindAttribLocation(blendShaderProgram, 1, "aTexCoord");
-    glLinkProgram(blendShaderProgram);
-
-    glDeleteShader(blendingVertexShader);
-    glDeleteShader(blendingFragmentShader);
-
-    blendTextureHandle = glGetUniformLocation(blendShaderProgram, "currentFrame");
-    blendPrevTextureHandle = glGetUniformLocation(blendShaderProgram, "previousFrame");
-    blendFactorHandle = glGetUniformLocation(blendShaderProgram, "blendFactor");
-
-    std::string fragmentShaderSource = generateBlurShader();
-
-    GLuint vertexShader = glCreateShader(GL_VERTEX_SHADER);
-    compileShader(vertexShader, defaultVertexShaderSource);
-
-    GLuint fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
-    const char* c_str = fragmentShaderSource.c_str();
-    compileShader(fragmentShader, c_str);
-
-    blurShaderProgram = glCreateProgram();
-    glAttachShader(blurShaderProgram, vertexShader);
-    glAttachShader(blurShaderProgram, fragmentShader);
-    glBindAttribLocation(blurShaderProgram, 0, "aPosition");
-    glBindAttribLocation(blurShaderProgram, 1, "aTexCoord");
-    glLinkProgram(blurShaderProgram);
-
-    glDeleteShader(vertexShader);
-    glDeleteShader(fragmentShader);
-
-    blurPositionHandle = glGetAttribLocation(blurShaderProgram, "aPosition");
-    blurTextureCoordinatesHandle = glGetAttribLocation(blurShaderProgram, "aTexCoord");
-    blurTextureHandle = glGetUniformLocation(blurShaderProgram, glsl::TEXTURE);
-    blurDirectionHandle = glGetUniformLocation(blurShaderProgram, "direction");
-
-    GLuint displayVertexShader = glCreateShader(GL_VERTEX_SHADER);
-    compileShader(displayVertexShader, defaultVertexShaderSource);
-
-    GLuint displayFragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
-    compileShader(displayFragmentShader, displayFragmentShaderSource);
-
-    displayShaderProgram = glCreateProgram();
-    glAttachShader(displayShaderProgram, displayVertexShader);
-    glAttachShader(displayShaderProgram, displayFragmentShader);
-    glBindAttribLocation(displayShaderProgram, 0, "aPosition");
-    glBindAttribLocation(displayShaderProgram, 1, "aTexCoord");
-    glLinkProgram(displayShaderProgram);
-
-    glDeleteShader(displayVertexShader);
-    glDeleteShader(displayFragmentShader);
-
-    displayPositionHandle = glGetAttribLocation(blurShaderProgram, "aPosition");
-    displayForegroundBoundsHandle = glGetUniformLocation(displayShaderProgram, "foregroundBounds");
-    displayTextureCoordinatesHandle = glGetAttribLocation(blurShaderProgram, "aTexCoord");
-    displayTextureHandle = glGetUniformLocation(displayShaderProgram, glsl::TEXTURE);
+            gl_FragColor = texture2D(texture, adjustedCoords);
+        }
+    )" };
 }
 
-void ImmersiveMode::initializeFramebuffers() {
-    if (!blurFramebuffers.empty()) return;
-
-    for (int i = 0; i < 3; i++) {
-        blurFramebuffers.push_back(
-            ES3Utils::createFramebuffer(
-                downscaledWidth, downscaledHeight, true, false, false, false
-            )
-        );
-    }
-
-    // Last framebuffer needs GL_MIRROR_REPEAT
-    blurFramebuffers.push_back(
-        ES3Utils::createFramebuffer(
-            downscaledWidth, downscaledHeight, true, true, false, false
-        )
-    );
-}
-
-void ImmersiveMode::renderToFramebuffer(uintptr_t texture, GLfloat* gBackgroundVertices) {
-    int blendFramebufferReadIndex = (blendFramebufferWriteIndex + 1) % 2;
-
-    glViewport(0, 0, downscaledWidth, downscaledHeight);
-
-    Corners corners(cornerBuffers);
-    corners.set(blurPositionHandle, blurTextureCoordinatesHandle, gBackgroundVertices, gTextureCoords);
-
-    glBindFramebuffer(GL_FRAMEBUFFER, blurFramebuffers[blendFramebufferWriteIndex]->framebuffer);
-
-    glClear(GL_COLOR_BUFFER_BIT);
-
-    glUseProgram(blendShaderProgram);
-    glUniform1f(blendFactorHandle, blendFactor);
-
-    glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, texture);
-    glUniform1i(blendTextureHandle, 0);
-
-    glActiveTexture(GL_TEXTURE1);
-    glBindTexture(GL_TEXTURE_2D, blurFramebuffers[blendFramebufferReadIndex]->texture);
-    glUniform1i(blendPrevTextureHandle, 1);
-
-    glDrawArrays(GL_TRIANGLES, 0, 6);
-
-    glUseProgram(blurShaderProgram);
-
-    glBindFramebuffer(GL_FRAMEBUFFER, blurFramebuffers[2]->framebuffer);
-    glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, blurFramebuffers[blendFramebufferWriteIndex]->texture);
-    glUniform1i(blurTextureHandle, 0);
-    glUniform2f(blurDirectionHandle, 1.0 / downscaledWidth, 0.0);
-
-    glDrawArrays(GL_TRIANGLES, 0, 6);
-
-    glBindFramebuffer(GL_FRAMEBUFFER, blurFramebuffers[3]->framebuffer);
-    glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, blurFramebuffers[2]->texture);
-    glUniform1i(blurTextureHandle, 0);
-    glUniform2f(blurDirectionHandle, 0.0, 1.0 / downscaledHeight);
-
-    glDrawArrays(GL_TRIANGLES, 0, 6);
-
-    blendFramebufferWriteIndex = blendFramebufferReadIndex;
-}
-
-void ImmersiveMode::renderToFinalOutput(
-    unsigned screenWidth,
-    unsigned screenHeight,
-    std::array<float, 12> backgroundVertices,
-    std::array<float, 4> foregroundBounds
-) {
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
-    glViewport(0, 0, screenWidth, screenHeight);
-    glUseProgram(displayShaderProgram);
-
-    Corners corners(cornerBuffers);
-    corners.set(displayPositionHandle, displayTextureCoordinatesHandle, backgroundVertices.data(), gTextureCoords);
-
-    glUniform4f(
-        displayForegroundBoundsHandle,
-        foregroundBounds[0],
-        foregroundBounds[1],
-        foregroundBounds[2],
-        foregroundBounds[3]
-    );
-
-    glUniform1i(displayTextureHandle, 0);
-
-    glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, blurFramebuffers[3]->texture);
-    glUniform1i(displayTextureHandle, 0);
-    glDrawArrays(GL_TRIANGLES, 0, 6);
-
-    glDisableVertexAttribArray(displayPositionHandle);
-    glDisableVertexAttribArray(displayTextureCoordinatesHandle);
-#ifndef LEMUROID_DESKTOP_GL
-    glBindBuffer(GL_ARRAY_BUFFER, 0);
-#endif
-    glBindTexture(GL_TEXTURE_2D, 0);
-    glUseProgram(0);
+void ImmersiveMode::initialize(Graphics& graphics) {
+    if (blurred) return;
+    blendShader = graphics.createShader(blendShaderSource());
+    blurShader = graphics.createShader(blurShaderSource());
+    backgroundShader = graphics.createShader(backgroundShaderSource());
+    if (!blendShader || !blurShader || !backgroundShader) throw std::runtime_error("Cannot create the shaders of the background");
+    const auto target = [&](bool mirrored) { return graphics.createTarget(unsigned(downscaledWidth), unsigned(downscaledHeight), true, mirrored); };
+    for (auto& each : blended) each = target(false);
+    blurredAcross = target(false);
+    blurred = target(true);
 }
 
 void ImmersiveMode::renderBackground(
-    unsigned screenWidth,
-    unsigned screenHeight,
-    std::array<float, 12> backgroundVertices,
-    std::array<float, 4> foregroundBounds,
-    GLfloat* framebufferVertices,
-    uintptr_t texture
+    Graphics& graphics,
+    const Graphics::Area& screen,
+    const std::array<float, 12>& backgroundVertices,
+    const std::array<float, 4>& foregroundBounds,
+    const std::array<float, 12>& framebufferVertices,
+    const Picture& game
 ) {
-    initializeShaders();
-    initializeFramebuffers();
+    static constexpr float COORDINATES[12] = { 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1 };
+    initialize(graphics);
 
-    if (blendFramebufferCurrent == 0) {
-        renderToFramebuffer(texture, framebufferVertices);
+    if (updateIndex == 0) {
+        const auto pass = [&](const Shader& shader, const Picture& picture, const Picture* previous, const Picture& target, float x, float y) {
+            Graphics::Draw draw;
+            draw.shader = &shader;
+            draw.vertices = framebufferVertices.data();
+            draw.coordinates = COORDINATES;
+            draw.picture = &picture;
+            draw.previous = previous;
+            draw.target = &target;
+            draw.values.blendFactor = blendFactor;
+            draw.values.direction[0] = x;
+            draw.values.direction[1] = y;
+            graphics.draw(draw);
+        };
+        const auto& now = *blended[blendIndex];
+        blendIndex = 1 - blendIndex;
+        pass(*blendShader, game, blended[blendIndex].get(), now, 0, 0);
+        pass(*blurShader, now, nullptr, *blurredAcross, 1.0F / float(downscaledWidth), 0);
+        pass(*blurShader, *blurredAcross, nullptr, *blurred, 0, 1.0F / float(downscaledHeight));
     }
 
     // Let's update the blurred texture every other frame.
-    blendFramebufferCurrent = (blendFramebufferCurrent + 1) % blurSkipUpdate;
+    updateIndex = (updateIndex + 1) % blurSkipUpdate;
 
-    renderToFinalOutput(screenWidth, screenHeight, backgroundVertices, foregroundBounds);
+    Graphics::Draw draw;
+    draw.shader = backgroundShader.get();
+    draw.vertices = backgroundVertices.data();
+    draw.coordinates = COORDINATES;
+    draw.picture = blurred.get();
+    draw.area = screen;
+    for (size_t i = 0; i < foregroundBounds.size(); i++) draw.values.foregroundBounds[i] = foregroundBounds[i];
+    graphics.draw(draw);
 }
 
 std::vector<float> ImmersiveMode::generateSmoothingWeights(int size, float brightness) {
@@ -244,10 +150,10 @@ std::vector<float> ImmersiveMode::generateSmoothingWeights(int size, float brigh
     return kernel;
 }
 
-std::string ImmersiveMode::generateBlurShader() {
+ShaderSource ImmersiveMode::blurShaderSource() const {
     if (blurMaskSize % 2 == 0) {
         LOGE("Error: maskSize should be an odd number!");
-        return "";
+        return {};
     }
 
     std::vector<float> kernel = generateSmoothingWeights(blurMaskSize, sqrt(blurBrightness));
@@ -255,7 +161,7 @@ std::string ImmersiveMode::generateBlurShader() {
     std::ostringstream result;
     result << R"(
         precision mediump float;
-        varying vec2 vTexCoord;
+        varying mediump vec2 vTexCoord;
         uniform sampler2D texture;
         uniform vec2 direction;
 
@@ -279,7 +185,7 @@ std::string ImmersiveMode::generateBlurShader() {
         }
     )";
 
-    return result.str();
+    return { "blur", VERTEX, result.str() };
 }
 
 } // namespace libretrodroid

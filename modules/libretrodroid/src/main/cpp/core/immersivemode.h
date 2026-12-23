@@ -21,10 +21,8 @@
 #include <array>
 #include <vector>
 #include <memory>
-#include "gl.h"
 
-#include "corners.h"
-#include "renderers/es3/es3utils.h"
+#include "graphics/graphics.h"
 
 namespace libretrodroid {
 
@@ -65,123 +63,22 @@ public:
     {}
 
     void renderBackground(
-        unsigned screenWidth,
-        unsigned screenHeight,
-        std::array<float, 12> backgroundVertices,
-        std::array<float, 4> foregroundBounds,
-        GLfloat* framebufferVertices,
-        uintptr_t texture
+        Graphics& graphics,
+        const Graphics::Area& screen,
+        const std::array<float, 12>& backgroundVertices,
+        const std::array<float, 4>& foregroundBounds,
+        const std::array<float, 12>& framebufferVertices,
+        const Picture& game
     );
 
+    /** Its shaders: "blend", "blur" and "background". */
+    ShaderSource blendShaderSource() const;
+    ShaderSource blurShaderSource() const;
+    ShaderSource backgroundShaderSource() const;
+
 private:
-    std::string generateBlurShader();
     static std::vector<float> generateSmoothingWeights(int size, float brightness);
-
-    void initializeShaders();
-
-    void initializeFramebuffers();
-
-    void renderToFramebuffer(uintptr_t texture, GLfloat* gBackgroundVertices);
-
-    void renderToFinalOutput(
-        unsigned screenWidth,
-        unsigned screenHeight,
-        std::array<float, 12> backgroundVertices,
-        std::array<float, 4> foregroundBounds
-    );
-
-private:
-    const char* defaultVertexShaderSource = R"(
-        attribute mediump vec2 aPosition;
-        attribute mediump vec2 aTexCoord;
-        varying mediump vec2 vTexCoord;
-        void main() {
-            gl_Position = vec4(aPosition, 0.0, 1.0);
-            vTexCoord = aTexCoord;
-        }
-    )";
-
-    const char* displayFragmentShaderSource = R"(
-        precision mediump float;
-        varying mediump vec2 vTexCoord;
-        uniform lowp sampler2D texture;
-        uniform vec4 foregroundBounds; // (minX, minY, maxX, maxY)
-
-        void main() {
-            mediump vec2 normalizedCoords = (vTexCoord - foregroundBounds.xy) / abs(foregroundBounds.zw - foregroundBounds.xy);
-            lowp vec2 speed = abs(foregroundBounds.zw - foregroundBounds.xy);
-
-            mediump vec2 adjustedCoords = vec2(0.0);
-            adjustedCoords -= speed * normalizedCoords;
-            adjustedCoords += (1.0 + speed) * step(vec2(0.0), normalizedCoords) * normalizedCoords;
-            adjustedCoords -= (1.0 - speed) * step(vec2(1.0), normalizedCoords) * (normalizedCoords - 1.0);
-
-            gl_FragColor = texture2D(texture, adjustedCoords);
-        }
-    )";
-
-    const char* blendingVertexShaderSource = R"(
-        attribute mediump vec2 aPosition;
-        attribute mediump vec2 aTexCoord;
-        varying mediump vec2 vTexCoord;
-        void main() {
-            gl_Position = vec4(aPosition, 0.0, 1.0);
-            vTexCoord = aTexCoord;
-        }
-    )";
-
-    const char* blendingFragmentShaderSource = R"(
-        precision mediump float;
-        varying mediump vec2 vTexCoord;
-        uniform lowp sampler2D currentFrame;
-        uniform lowp sampler2D previousFrame;
-        uniform float blendFactor;
-
-        void main() {
-            lowp float margin = -0.125;
-            mediump vec2 adjustedCoord = vTexCoord * (1.0 - 2.0 * margin) + margin;
-            lowp vec4 currentColor = texture2D(currentFrame, adjustedCoord);
-            lowp vec4 prevColor = texture2D(previousFrame, vTexCoord);
-            gl_FragColor = mix(prevColor, currentColor, blendFactor);
-        }
-    )";
-
-    GLfloat gTextureCoords[12] = {
-        0.0F,
-        0.0F,
-
-        0.0F,
-        1.0F,
-
-        1.0F,
-        0.0F,
-
-        1.0F,
-        0.0F,
-
-        0.0F,
-        1.0F,
-
-        1.0F,
-        1.0F,
-    };
-
-    CornerBuffers cornerBuffers;
-
-    GLuint blurShaderProgram = 0;
-    std::vector<std::unique_ptr<ES3Utils::Framebuffer>> blurFramebuffers;
-
-    GLint blurPositionHandle = -1;
-    GLint blurTextureCoordinatesHandle = -1;
-    GLint blurTextureHandle = -1;
-
-    GLint blurDirectionHandle = -1;
-
-    GLuint displayShaderProgram = 0;
-    GLint displayTextureHandle = -1;
-    GLint displayPositionHandle = -1;
-    GLint displayForegroundBoundsHandle = -1;
-    GLint displayTextureCoordinatesHandle = -1;
+    void initialize(Graphics& graphics);
 
     int downscaledWidth;
     int downscaledHeight;
@@ -190,12 +87,12 @@ private:
     int blurSkipUpdate;
     float blendFactor;
 
-    GLuint blendShaderProgram = 0;
-    GLint blendTextureHandle = -1;
-    GLint blendPrevTextureHandle = -1;
-    GLint blendFactorHandle = -1;
-    int blendFramebufferWriteIndex = 0;
-    int blendFramebufferCurrent = 0;
+    std::unique_ptr<Shader> blendShader, blurShader, backgroundShader;
+    /** The game's colors mixed with those before, in turns; then blurred across, and down. */
+    std::array<std::unique_ptr<Picture>, 2> blended;
+    std::unique_ptr<Picture> blurredAcross, blurred;
+    int blendIndex = 0;
+    int updateIndex = 0;
 };
 
 } // libretrodroid

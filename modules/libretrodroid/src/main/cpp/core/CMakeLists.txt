@@ -8,11 +8,8 @@ add_library(libretrodroid_core STATIC
         video.cpp
         immersivemode.cpp
         videolayout.cpp
-        renderers/renderer.cpp
-        renderers/es3/es3utils.cpp
-        renderers/es3/framebufferrenderer.cpp
-        renderers/es2/imagerendereres2.cpp
-        renderers/es3/imagerendereres3.cpp
+        graphics/graphics.cpp
+        graphics/opengl/glgraphics.cpp
         audio.cpp
         resamplers/linearresampler.cpp
         resamplers/sincresampler.cpp

@@ -22,8 +22,6 @@
 #include <cstring>
 #include <cmath>
 
-#include "gl.h"
-
 #include <string>
 #include <utility>
 #include <vector>
@@ -34,16 +32,13 @@
 #include "log.h"
 #include "core.h"
 #include "audio.h"
+#include "graphics/opengl/glgraphics.h"
 #include "video.h"
-#include "renderers/renderer.h"
 #include "fpssync.h"
 #include "input.h"
 #include "rumble.h"
 #include "shadermanager.h"
 #include "environment.h"
-#include "renderers/es3/framebufferrenderer.h"
-#include "renderers/es2/imagerendereres2.h"
-#include "renderers/es3/imagerendereres3.h"
 #include "utils/utils.h"
 #include "utils/rect.h"
 #include "errorcodes.h"
@@ -108,7 +103,7 @@ void LibretroDroid::resetGlobalVariables() {
         std::lock_guard<std::mutex> guard(audioLock);
         audio = nullptr;
     }
-    video = nullptr;
+    freeVideo();
     fpsSync = nullptr;
     input.clear();
     {
@@ -116,6 +111,13 @@ void LibretroDroid::resetGlobalVariables() {
         picture = {};
     }
     rumble = nullptr;
+}
+
+void LibretroDroid::freeVideo() {
+    // Everything goes with the context, which may not be this thread's any more.
+    if (graphics) graphics->contextLost();
+    video = nullptr;
+    graphics = nullptr;
 }
 
 int LibretroDroid::availableDisks() {
@@ -257,7 +259,10 @@ void LibretroDroid::onSurfaceCreated() {
     struct retro_system_av_info system_av_info {};
     core->retro_get_system_av_info(&system_av_info);
 
+    // What was made with the old context went with it.
+    if (graphics) graphics->contextLost();
     video = nullptr;
+    graphics = std::make_unique<GlGraphics>(openglESVersion);
 
     Video::RenderingOptions renderingOptions {
         Environment::getInstance().isUseHwAcceleration(),
@@ -265,11 +270,11 @@ void LibretroDroid::onSurfaceCreated() {
         system_av_info.geometry.base_height,
         Environment::getInstance().isUseDepth(),
         Environment::getInstance().isUseStencil(),
-        openglESVersion,
         Environment::getInstance().getPixelFormat()
     };
 
     auto newVideo = new Video(
+        *graphics,
         renderingOptions,
         fragmentShaderConfig,
         Environment::getInstance().isBottomLeftOrigin(),
@@ -478,7 +483,7 @@ void LibretroDroid::destroy() {
     gameBytes = nullptr;
     gameContents = nullptr;
 
-    video = nullptr;
+    freeVideo();
     core = nullptr;
     rumble = nullptr;
     fpsSync = nullptr;
@@ -515,123 +520,12 @@ void LibretroDroid::pause() {
     input.reset();
 }
 
-namespace {
-
-/**
- * NeoBandit: saves the GL state a hardware-rendered core left bound, resets what Video::renderFrame
- * relies on to defaults, and restores everything when it goes out of scope.
- */
-class CoreGLStateGuard {
-public:
-    CoreGLStateGuard() {
-        glGetIntegerv(GL_VERTEX_ARRAY_BINDING, &vertexArray);
-        glGetIntegerv(GL_ARRAY_BUFFER_BINDING, &arrayBuffer);
-        glGetIntegerv(GL_CURRENT_PROGRAM, &program);
-        glGetIntegerv(GL_DRAW_FRAMEBUFFER_BINDING, &drawFramebuffer);
-        glGetIntegerv(GL_READ_FRAMEBUFFER_BINDING, &readFramebuffer);
-        glGetIntegerv(GL_ACTIVE_TEXTURE, &activeTexture);
-        for (GLint unit = 0; unit < UNITS; unit++) {
-            glActiveTexture(GL_TEXTURE0 + unit);
-            glGetIntegerv(GL_TEXTURE_BINDING_2D, &textures[unit]);
-            glGetIntegerv(GL_SAMPLER_BINDING, &samplers[unit]);
-            glBindSampler(unit, 0);
-        }
-        glActiveTexture(GL_TEXTURE0);
-        glGetIntegerv(GL_VIEWPORT, viewport);
-        glGetBooleanv(GL_COLOR_WRITEMASK, colorMask);
-        glGetFloatv(GL_COLOR_CLEAR_VALUE, clearColor);
-        for (int i = 0; i < CAPS; i++) {
-            enabled[i] = glIsEnabled(CAP_LIST[i]);
-            glDisable(CAP_LIST[i]);
-        }
-
-#ifndef LEMUROID_DESKTOP_GL
-        glBindVertexArray(0);
-        // Vertex array 0's attributes, which renderFrame points at its own memory and turns off:
-        // a core drawing with vertex array 0 relies on them staying as it left them.
-        for (GLuint i = 0; i < ATTRIBS; i++) {
-            Attrib& a = attribs[i];
-            glGetVertexAttribiv(i, GL_VERTEX_ATTRIB_ARRAY_ENABLED, &a.enabled);
-            glGetVertexAttribiv(i, GL_VERTEX_ATTRIB_ARRAY_SIZE, &a.size);
-            glGetVertexAttribiv(i, GL_VERTEX_ATTRIB_ARRAY_TYPE, &a.type);
-            glGetVertexAttribiv(i, GL_VERTEX_ATTRIB_ARRAY_NORMALIZED, &a.normalized);
-            glGetVertexAttribiv(i, GL_VERTEX_ATTRIB_ARRAY_STRIDE, &a.stride);
-            glGetVertexAttribiv(i, GL_VERTEX_ATTRIB_ARRAY_INTEGER, &a.integer);
-            glGetVertexAttribiv(i, GL_VERTEX_ATTRIB_ARRAY_BUFFER_BINDING, &a.buffer);
-            glGetVertexAttribPointerv(i, GL_VERTEX_ATTRIB_ARRAY_POINTER, &a.pointer);
-        }
-#endif
-        glBindBuffer(GL_ARRAY_BUFFER, 0);
-        glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
-    }
-
-    ~CoreGLStateGuard() {
-#ifndef LEMUROID_DESKTOP_GL
-        glBindVertexArray(0);
-        for (GLuint i = 0; i < ATTRIBS; i++) {
-            const Attrib& a = attribs[i];
-            glBindBuffer(GL_ARRAY_BUFFER, static_cast<GLuint>(a.buffer));
-            if (a.integer) {
-                glVertexAttribIPointer(i, a.size, a.type, a.stride, a.pointer);
-            } else {
-                glVertexAttribPointer(i, a.size, a.type, a.normalized ? GL_TRUE : GL_FALSE, a.stride, a.pointer);
-            }
-            if (a.enabled) glEnableVertexAttribArray(i); else glDisableVertexAttribArray(i);
-        }
-#endif
-        glClearColor(clearColor[0], clearColor[1], clearColor[2], clearColor[3]);
-        for (int i = 0; i < CAPS; i++) {
-            if (enabled[i]) glEnable(CAP_LIST[i]);
-        }
-        glColorMask(colorMask[0], colorMask[1], colorMask[2], colorMask[3]);
-        glViewport(viewport[0], viewport[1], viewport[2], viewport[3]);
-        for (GLint unit = 0; unit < UNITS; unit++) {
-            glActiveTexture(GL_TEXTURE0 + unit);
-            glBindTexture(GL_TEXTURE_2D, textures[unit]);
-            glBindSampler(unit, samplers[unit]);
-        }
-        glActiveTexture(activeTexture);
-        glBindFramebuffer(GL_DRAW_FRAMEBUFFER, drawFramebuffer);
-        glBindFramebuffer(GL_READ_FRAMEBUFFER, readFramebuffer);
-        glUseProgram(program);
-        glBindVertexArray(vertexArray);
-        glBindBuffer(GL_ARRAY_BUFFER, arrayBuffer);
-    }
-
-private:
-    static constexpr int UNITS = 2;
-    static constexpr int CAPS = 9;
-    static constexpr GLenum CAP_LIST[CAPS] = {
-        GL_BLEND, GL_SCISSOR_TEST, GL_STENCIL_TEST, GL_DEPTH_TEST, GL_CULL_FACE, GL_DITHER,
-        GL_RASTERIZER_DISCARD, GL_SAMPLE_ALPHA_TO_COVERAGE, GL_POLYGON_OFFSET_FILL
-    };
-#ifndef LEMUROID_DESKTOP_GL
-    // Enough for renderFrame's two attributes wherever its shaders put them.
-    static constexpr GLuint ATTRIBS = 4;
-    struct Attrib {
-        GLint enabled = 0, size = 4, type = GL_FLOAT, normalized = 0, stride = 0, integer = 0, buffer = 0;
-        void* pointer = nullptr;
-    };
-    Attrib attribs[ATTRIBS] = {};
-#endif
-    GLfloat clearColor[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-
-    GLint vertexArray = 0, arrayBuffer = 0, program = 0;
-    GLint drawFramebuffer = 0, readFramebuffer = 0, activeTexture = GL_TEXTURE0;
-    GLint textures[UNITS] = {}, samplers[UNITS] = {};
-    GLint viewport[4] = {};
-    GLboolean colorMask[4] = {GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE};
-    GLboolean enabled[CAPS] = {};
-};
-
-} // namespace
-
 void LibretroDroid::redraw() {
     std::lock_guard<std::mutex> lock(coreLock);
     if (!core || !video) return;
     if (video->rendersInVideoCallback()) {
         // As in step(): the core gets its OpenGL state back.
-        CoreGLStateGuard guard;
+        CoreStateGuard guard(*graphics);
         video->renderFrame(true);
     } else {
         video->renderFrame(true);
@@ -785,7 +679,7 @@ void LibretroDroid::step() {
         // Hardware-rendered core, drawn outside its video callback: the GL state is the core's own
         // (its vertex array, buffers, samplers, blending...). Draw from a clean state and give the core
         // its state back, or the picture comes out wrong and the core's rendering breaks (3DS).
-        CoreGLStateGuard guard;
+        CoreStateGuard guard(*graphics);
         video->renderFrame(fastForwarding);
     }
 
@@ -935,7 +829,7 @@ void LibretroDroid::handleVideoRefresh(
             video->onNewFrame(data, width, height, pitch);
         } else {
             // A copy, uploaded once after the step's runs (see step()).
-            const size_t size = Renderer::frameSize(
+            const size_t size = frameBytes(
                 width, height, pitch,
                 Environment::getInstance().getPixelFormat() == RETRO_PIXEL_FORMAT_XRGB8888 ? 4 : 2
             );
@@ -980,7 +874,7 @@ int16_t LibretroDroid::handleSetInputState(
 
 uintptr_t LibretroDroid::handleGetCurrentFrameBuffer() {
     if (video) {
-        return video->getCurrentFramebuffer();
+        return graphics->coreFramebuffer();
     }
     return 0;
 }

@@ -15,8 +15,9 @@
  *     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#include <algorithm>
 #include "shadermanager.h"
+
+#include <initializer_list>
 
 namespace libretrodroid {
 
@@ -1719,118 +1720,60 @@ void main() {
 )GLSL";
 
 ShaderManager::Chain ShaderManager::getShader(const ShaderManager::Config& config) {
+    const auto simple = [](const char* name, const std::string& fragment, bool linear) {
+        return Chain { { { { name, defaultShaderVertex, fragment }, linear, 1.0 } }, linear };
+    };
+    struct Sources {
+        const std::string &vertex, &fragment;
+    };
+    const auto upscaler = [&config](const std::string& name, const std::unordered_map<std::string, std::string>& defaults,
+                                    std::initializer_list<Sources> passes) {
+        auto values = config.params;
+        values.insert(defaults.begin(), defaults.end());
+        const auto defines = buildDefines(values);
+        Chain chain;
+        for (const auto& [vertex, fragment] : passes) {
+            const auto number = std::to_string(chain.passes.size());
+            chain.passes.push_back({ { name + "_" + number, defines + vertex, defines + fragment, values }, false, 1.0 });
+        }
+        return chain;
+    };
+
     switch (config.type) {
-    case Type::SHADER_DEFAULT: {
-        return { { { defaultShaderVertex, defaultShaderFragment, true, 1.0 } }, true };
+    case Type::SHADER_DEFAULT:
+        break;
+    case Type::SHADER_CRT:
+        return simple("crt", crtShaderFragment, true);
+    case Type::SHADER_LCD:
+        return simple("lcd", lcdShaderFragment, true);
+    case Type::SHADER_SHARP:
+        return simple("sharp", defaultSharpFragment, true);
+    case Type::SHADER_SCALE2X:
+        return simple("scale2x", scale2xFragment, false);
+    case Type::SHADER_XBR:
+        return simple("xbr", xbrFragment, false);
+    case Type::SHADER_UPSCALE_CUT:
+        return upscaler("cut", cutUpscaleParams, { { cutUpscaleVertex, cutUpscaleFragment } });
+    case Type::SHADER_UPSCALE_CUT2:
+        return upscaler("cut2", cut2UpscaleParams, {
+            { cut2UpscalePass0Vertex, cut2UpscalePass0Fragment },
+            { cut2UpscalePass1Vertex, cut2UpscalePass1Fragment },
+        });
+    case Type::SHADER_UPSCALE_CUT3:
+        return upscaler("cut3", cut3UpscaleParams, {
+            { cut3UpscalePass0Vertex, cut3UpscalePass0Fragment },
+            { cut3UpscalePass1Vertex, cut3UpscalePass1Fragment },
+            { cut3UpscalePass2Vertex, cut3UpscalePass2Fragment },
+        });
     }
-
-    case Type::SHADER_CRT: {
-        return { { { defaultShaderVertex, crtShaderFragment, true, 1.0 } } , true };
-    }
-
-    case Type::SHADER_LCD: {
-        return { { {defaultShaderVertex, lcdShaderFragment, true, 1.0 } }, true };
-    }
-
-    case Type::SHADER_SHARP: {
-        return { { { defaultShaderVertex, defaultSharpFragment, true, 1.0 } }, true };
-    }
-
-    case Type::SHADER_SCALE2X: {
-        return { { { defaultShaderVertex, scale2xFragment, false, 1.0 } }, false };
-    }
-
-    case Type::SHADER_XBR: {
-        return { { { defaultShaderVertex, xbrFragment, false, 1.0 } }, false };
-    }
-
-    case Type::SHADER_UPSCALE_CUT: {
-        std::string defines = buildDefines(cutUpscaleParams, config.params);
-        return { { {
-            defines + cutUpscaleVertex,
-            defines + cutUpscaleFragment,
-            false,
-            1.0
-        } } , false };
-    }
-
-    case Type::SHADER_UPSCALE_CUT2: {
-        std::string defines = buildDefines(cut2UpscaleParams, config.params);
-        return {
-            {
-                {
-                    defines + cut2UpscalePass0Vertex,
-                    defines + cut2UpscalePass0Fragment,
-                    false,
-                    1.0
-                },
-                {
-                    defines + cut2UpscalePass1Vertex,
-                    defines + cut2UpscalePass1Fragment,
-                    false,
-                    1.0
-                }
-            },
-            false
-        };
-    }
-
-    case Type::SHADER_UPSCALE_CUT3: {
-        std::string defines = buildDefines(cut3UpscaleParams, config.params);
-        return {
-            {
-                {
-                    defines + cut3UpscalePass0Vertex,
-                    defines + cut3UpscalePass0Fragment,
-                    false,
-                    1.0
-                    },
-                {
-                    defines + cut3UpscalePass1Vertex,
-                    defines + cut3UpscalePass1Fragment,
-                    false,
-                    1.0
-                    },
-                {
-                    defines + cut3UpscalePass2Vertex,
-                    defines + cut3UpscalePass2Fragment,
-                    false,
-                    1.0
-                },
-            },
-            false
-        };
-    }
-    }
-    // NeoBandit: an unknown type (the number comes from the app) draws with the default shader
-    // instead of running off the end of the function.
-    return { { { defaultShaderVertex, defaultShaderFragment, true, 1.0 } }, true };
+    // NeoBandit: also an unknown type (the number comes from the app).
+    return simple("default", defaultShaderFragment, true);
 }
 
-std::string ShaderManager::buildDefines(
-    std::unordered_map<std::string, std::string> baseParams,
-    std::unordered_map<std::string, std::string> customParams
-) {
-    customParams.insert(baseParams.begin(), baseParams.end());
-
+std::string ShaderManager::buildDefines(const std::unordered_map<std::string, std::string>& values) {
     std::string result;
-    std::for_each(customParams.begin(), customParams.end(), [&result] (auto param) {
-        result += "#define " + param.first + " " + param.second + "\n";
-    });
-
+    for (const auto& [name, value] : values) result += "#define " + name + " " + value + "\n";
     return result + "\n";
 }
 
-bool ShaderManager::Chain::operator==(const ShaderManager::Chain &other) const {
-    return this->passes == other.passes && this->linearTexture == other.linearTexture;
-}
-
-bool ShaderManager::Chain::operator!=(const ShaderManager::Chain &other) const {
-    return !(*this == other);
-}
-
-bool ShaderManager::Pass::operator==(const ShaderManager::Pass &other) const {
-    return this->linear == other.linear && this->scale == other.scale &&
-           this->vertex == other.vertex && this->fragment == other.fragment;
-}
 } //namespace libretrodroid

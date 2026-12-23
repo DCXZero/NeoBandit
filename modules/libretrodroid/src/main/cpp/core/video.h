@@ -18,16 +18,17 @@
 #ifndef LIBRETRODROID_VIDEO_H
 #define LIBRETRODROID_VIDEO_H
 
-#include "gl.h"
-#include <optional>
 #include <array>
-
+#include <cstdint>
 #include <memory>
-#include "renderers/renderer.h"
+#include <optional>
+#include <utility>
+#include <vector>
+
+#include "graphics/graphics.h"
+#include "immersivemode.h"
 #include "shadermanager.h"
 #include "utils/rect.h"
-#include "corners.h"
-#include "immersivemode.h"
 #include "videolayout.h"
 
 namespace libretrodroid {
@@ -41,22 +42,12 @@ public:
         unsigned int height;
         bool useDepth;
         bool useStencil;
-        int openglESVersion;
         int pixelFormat;
     };
 
-    struct ShaderChainEntry {
-        GLint gProgram = 0;
-        GLint gvPositionHandle = 0;
-        GLint gvCoordinateHandle = 0;
-        GLint gTextureHandle = 0;
-        GLint gPreviousPassTextureHandle = 0;
-        GLint gScreenDensityHandle = 0;
-        GLint gTextureSizeHandle = 0;
-        GLint gConsoleSizeHandle = 0;
-    };
-
+    /** Draws with [graphics], which outlives it. */
     Video(
+        Graphics& graphics,
         RenderingOptions renderingOptions,
         ShaderManager::Config shaderConfig,
         bool bottomLeftOrigin,
@@ -84,29 +75,25 @@ public:
 
     void onNewFrame(const void *data, unsigned width, unsigned height, size_t pitch);
 
-    uintptr_t getCurrentFramebuffer() {
-        return renderer->getFramebuffer();
-    };
-
-    bool rendersInVideoCallback() {
-        return renderer->rendersInVideoCallback();
-    }
+    /** The core draws the picture on the graphics card: it's shown as soon as it says so. */
+    bool rendersInVideoCallback() const { return hardware; }
 
 private:
     void updateProgram();
+    void updatePasses();
+    /** What onNewFrame() gets from cores that draw with the processor. */
+    void uploadFrame(const void* data, unsigned width, unsigned height, size_t pitch);
 
-    float getScreenDensity();
-    float getTextureWidth();
-    float getTextureHeight();
+    float getScreenDensity() const;
     /** How many times bigger than the console's own the core's picture is, for the scanlines and the
      *  LCD grid: high internal resolutions don't make them too thin to see. */
-    float getConsoleScale();
-
-    void initializeRenderer(RenderingOptions renderingOptions);
+    float getConsoleScale() const;
 
 private:
+    Graphics& graphics;
+
     ShaderManager::Config requestedShaderConfig = ShaderManager::Config {
-        ShaderManager::Type::SHADER_DEFAULT
+        ShaderManager::Type::SHADER_DEFAULT, { }
     };
     /** The filter's parameter "CONSOLE_SIZES": the picture's sizes on the console ("256x384,512x192"). */
     std::vector<std::pair<float, float>> consoleSizes;
@@ -115,14 +102,23 @@ private:
     bool isDirty = false;
     bool skipDuplicateFrames = false;
 
-    std::vector<ShaderChainEntry> shadersChain;
-    CornerBuffers cornerBuffers;
+    /** The filter, one shader per pass, and the pictures its passes but the last draw on. */
+    ShaderManager::Chain chain;
+    std::vector<std::unique_ptr<Shader>> shaders;
+    std::vector<std::unique_ptr<Picture>> passes;
+
+    const bool hardware;
+    const int pixelFormat;
+    /** The game's: ours, or the core's. Null before the first one. */
+    Picture* game = nullptr;
+    std::unique_ptr<Picture> uploaded;
+    std::vector<uint16_t> convertedFrame;
+    /** As the core said: its own picture may be bigger. */
+    unsigned frameWidth = 0, frameHeight = 0;
 
     bool immersiveModeEnabled = false;
     ImmersiveMode immersiveMode;
     VideoLayout videoLayout;
-
-    std::unique_ptr<Renderer> renderer;
 };
 
 }

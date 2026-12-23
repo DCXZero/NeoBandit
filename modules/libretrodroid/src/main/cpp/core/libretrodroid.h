@@ -35,15 +35,11 @@
 #include "core.h"
 #include "audio.h"
 #include "video.h"
-#include "renderers/renderer.h"
 #include "fpssync.h"
 #include "input.h"
 #include "rumble.h"
 #include "shadermanager.h"
 #include "environment.h"
-#include "renderers/es3/framebufferrenderer.h"
-#include "renderers/es2/imagerendereres2.h"
-#include "renderers/es3/imagerendereres3.h"
 #include "utils/rect.h"
 
 namespace libretrodroid {
@@ -91,6 +87,8 @@ public:
     void keepGameBytes(std::unique_ptr<int8_t[]> bytes) { gameBytes = std::move(bytes); }
 
     void onSurfaceCreated();
+    /** NeoBandit: to draw over the game's picture, from the thread that runs it. Null without a game. */
+    Graphics* getGraphics() { return graphics.get(); }
     void onSurfaceChanged(unsigned int width, unsigned int height);
 
     void create(
@@ -184,6 +182,7 @@ public:
 
 private:
     void updateAudioSampleRateMultiplier();
+    void freeVideo();
     float findDefaultAspectRatio(const retro_system_av_info &system_av_info);
     void afterGameLoad();
     void openAudio(const retro_system_timing& timing);
@@ -275,6 +274,8 @@ private:
     std::unique_ptr<char[]> gameContents;
     std::string gameFilePath;
     std::unique_ptr<Audio> audio;
+    // NeoBandit: what the video draws with; it goes after it.
+    std::unique_ptr<Graphics> graphics;
     std::unique_ptr<Video> video;
     std::unique_ptr<FPSSync> fpsSync;
     /** Never replaced: the UI thread presses buttons at any time. */

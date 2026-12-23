@@ -42,15 +42,15 @@ public:
 
     void updateRotation(float rotation);
 
-    std::array<float, 12>& getForegroundVertices() { return foregroundVertices; }
-    std::array<float, 12>& getBackgroundVertices() { return backgroundVertices; }
-    std::array<float, 12>& getFramebufferVertices() { return framebufferVertices; }
-    std::array<float, 12>& getTextureCoordinates() { return textureCoordinates; }
-    std::array<float, 4>& getRelativeForegroundBounds() { return relativeForegroundBounds; }
+    const std::array<float, 12>& getForegroundVertices() const { return foregroundVertices; }
+    const std::array<float, 12>& getBackgroundVertices() const { return backgroundVertices; }
+    const std::array<float, 12>& getFramebufferVertices() const { return framebufferVertices; }
+    const std::array<float, 12>& getTextureCoordinates() const { return textureCoordinates; }
+    const std::array<float, 4>& getRelativeForegroundBounds() const { return relativeForegroundBounds; }
 
-    int getScreenWidth() { return screenWidth; }
+    unsigned getScreenWidth() const { return screenWidth; }
 
-    int getScreenHeight() { return screenHeight; }
+    unsigned getScreenHeight() const { return screenHeight; }
 
     /** The game picture's place, -1 to 1, y down. */
     struct Bounds {

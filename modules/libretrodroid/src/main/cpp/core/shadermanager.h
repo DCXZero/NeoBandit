@@ -22,25 +22,21 @@
 #include <unordered_map>
 #include <vector>
 
+#include "graphics/graphics.h"
+
 namespace libretrodroid {
 
 class ShaderManager {
 public:
     struct Pass {
-        std::string vertex;
-        std::string fragment;
+        ShaderSource source;
         bool linear;
         float scale;
-
-        bool operator==(const ShaderManager::Pass &other) const;
     };
 
     struct Chain {
         std::vector<Pass> passes;
         bool linearTexture = false;
-
-        bool operator==(const ShaderManager::Chain &other) const;
-        bool operator!=(const ShaderManager::Chain &other) const;
     };
 
     enum class Type {
@@ -93,10 +89,8 @@ private:
     static const std::string cut3UpscalePass2Fragment;
 
 private:
-    static std::string buildDefines(
-        std::unordered_map<std::string, std::string> baseParams,
-        std::unordered_map<std::string, std::string> customParams
-    );
+    /** Each value as a "#define", for the sources' first lines. */
+    static std::string buildDefines(const std::unordered_map<std::string, std::string>& values);
 
 public:
     static Chain getShader(const Config& config);

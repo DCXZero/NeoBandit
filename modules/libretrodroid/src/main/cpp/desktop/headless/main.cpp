@@ -87,6 +87,7 @@ struct Options {
     std::optional<float> expectShape;
     std::optional<std::string> screenshot;
     bool skipDuplicates = false;
+    bool immersive = false;
     std::optional<std::string> sramIn;
     std::optional<std::string> sramOut;
     std::optional<std::string> stateOut;
@@ -125,6 +126,7 @@ struct Options {
         "  --expect-sram OFFSET=BYTE  fail unless save memory holds BYTE (hex) at OFFSET after the run\n"
         "  --expect-ram OFFSET=BYTE   the same for system RAM, OFFSET in hex (repeatable)\n"
         "  --skip-duplicates      a repeated picture isn't drawn again, as in the app\n"
+        "  --immersive            the picture's colors around it\n"
         "  --screenshot FILE.ppm  saves the last picture\n"
         "  --sram-in FILE         loads save memory before the first frame\n"
         "  --sram-out FILE        writes save memory after the last frame\n"
@@ -279,6 +281,7 @@ Options parseOptions(int argc, char** argv) {
         else if (arg == "--sram-in") options.sramIn = value();
         else if (arg == "--sram-out") options.sramOut = value();
         else if (arg == "--state-out") options.stateOut = value();
+        else if (arg == "--immersive") options.immersive = true;
         else if (arg == "--skip-duplicates") options.skipDuplicates = true;
         else if (arg == "--expect-picture") options.expectPicture = true;
         else if (arg == "--expect-audio") options.expectAudio = true;
@@ -498,6 +501,7 @@ public:
         engine.onSurfaceChanged(options.width, options.height);
         engine.resume();
         engine.setFrameSpeed(options.speed);
+        engine.setImmersiveMode(options.immersive);
         engine.setMaxFps(options.maxFps, options.fastForwardFps > 0 ? options.fastForwardFps : options.maxFps);
 
         if (options.sramIn) {

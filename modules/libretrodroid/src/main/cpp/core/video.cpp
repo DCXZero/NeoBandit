@@ -15,101 +15,52 @@
  *     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include "video.h"
+
 #include <algorithm>
-#include "gl.h"
-#include <cstdlib>
-#include <string>
 #include <cmath>
-#include <utility>
 #include <sstream>
 #include <stdexcept>
-#include <vector>
 
+#include "libretro.h"
 #include "log.h"
-
-#include "video.h"
-#include "renderers/es3/framebufferrenderer.h"
-#include "renderers/es3/imagerendereres3.h"
-#include "renderers/es2/imagerendereres2.h"
 
 namespace libretrodroid {
 
-static void printGLString(const char *name, GLenum s) {
-    const char *v = (const char *) glGetString(s);
-    LOGI("GL %s = %s\n", name, v);
-}
-
-GLuint loadShader(GLenum shaderType, const char* pSource) {
-    GLuint shader = glCreateShader(shaderType);
-    if (!shader) return 0;
-
-    const char* sources[] = { glsl::header(shaderType), pSource };
-    glShaderSource(shader, 2, sources, nullptr);
-    glCompileShader(shader);
-    GLint compiled = 0;
-    glGetShaderiv(shader, GL_COMPILE_STATUS, &compiled);
-    if (compiled) return shader;
-
-    GLint infoLen = 0;
-    glGetShaderiv(shader, GL_INFO_LOG_LENGTH, &infoLen);
-    std::vector<char> info(std::max(infoLen, 0) + 1, 0);
-    glGetShaderInfoLog(shader, static_cast<GLsizei>(info.size()), nullptr, info.data());
-    LOGE("Could not compile shader %d:\n%s\n", shaderType, info.data());
-    glDeleteShader(shader);
-    return 0;
-}
-
-GLuint createProgram(const char* pVertexSource, const char* pFragmentSource) {
-    GLuint vertexShader = loadShader(GL_VERTEX_SHADER, pVertexSource);
-    GLuint pixelShader = vertexShader ? loadShader(GL_FRAGMENT_SHADER, pFragmentSource) : 0;
-    GLuint program = pixelShader ? glCreateProgram() : 0;
-    if (program) {
-        glAttachShader(program, vertexShader);
-        glAttachShader(program, pixelShader);
-        glLinkProgram(program);
-        GLint linkStatus = GL_FALSE;
-        glGetProgramiv(program, GL_LINK_STATUS, &linkStatus);
-        if (linkStatus != GL_TRUE) {
-            GLint infoLen = 0;
-            glGetProgramiv(program, GL_INFO_LOG_LENGTH, &infoLen);
-            std::vector<char> info(std::max(infoLen, 0) + 1, 0);
-            glGetProgramInfoLog(program, static_cast<GLsizei>(info.size()), nullptr, info.data());
-            LOGE("Could not link program:\n%s\n", info.data());
-            glDeleteProgram(program);
-            program = 0;
-        }
+Video::Video(
+    Graphics& graphics,
+    RenderingOptions renderingOptions,
+    ShaderManager::Config shaderConfig,
+    bool bottomLeftOrigin,
+    float rotation,
+    bool skipDuplicateFrames,
+    bool immersiveModeEnabled,
+    Rect viewportRect,
+    ImmersiveMode::Config immersiveModeConfig,
+    unsigned int viewportAlignment
+) :
+    graphics(graphics),
+    requestedShaderConfig(std::move(shaderConfig)),
+    skipDuplicateFrames(skipDuplicateFrames),
+    hardware(renderingOptions.hardwareAccelerated),
+    pixelFormat(renderingOptions.pixelFormat),
+    immersiveModeEnabled(immersiveModeEnabled),
+    immersiveMode(immersiveModeConfig),
+    videoLayout(bottomLeftOrigin, rotation, viewportRect, viewportAlignment) {
+    // First of all (see GlGraphics::setCoreScreen).
+    if (hardware) {
+        graphics.setCoreScreen(renderingOptions.width, renderingOptions.height, renderingOptions.useDepth, renderingOptions.useStencil);
     }
-    // The program keeps what it needs: the shaders go with it (0 is ignored).
-    glDeleteShader(vertexShader);
-    glDeleteShader(pixelShader);
-    return program;
+    updateProgram();
 }
 
-static void deletePrograms(const std::vector<Video::ShaderChainEntry>& chain) {
-    for (const auto& entry : chain) {
-        if (entry.gProgram) glDeleteProgram(entry.gProgram);
-    }
-}
-
-/** The programs of a filter, one per pass; empty when the device can't build one of them. */
-static std::vector<Video::ShaderChainEntry> buildPrograms(const ShaderManager::Chain& shaders) {
-    std::vector<Video::ShaderChainEntry> result;
-    for (const auto& item : shaders.passes) {
-        Video::ShaderChainEntry shader { };
-        shader.gProgram = createProgram(item.vertex.data(), item.fragment.data());
-        if (!shader.gProgram) {
-            deletePrograms(result);
-            return {};
-        }
-
-        shader.gvPositionHandle = glGetAttribLocation(shader.gProgram, "vPosition");
-        shader.gvCoordinateHandle = glGetAttribLocation(shader.gProgram, "vCoordinate");
-        shader.gTextureHandle = glGetUniformLocation(shader.gProgram, glsl::TEXTURE);
-        shader.gPreviousPassTextureHandle = glGetUniformLocation(shader.gProgram, "previousPass");
-        shader.gTextureSizeHandle = glGetUniformLocation(shader.gProgram, "textureSize");
-        shader.gConsoleSizeHandle = glGetUniformLocation(shader.gProgram, "consoleSize");
-        shader.gScreenDensityHandle = glGetUniformLocation(shader.gProgram, "screenDensity");
-        result.push_back(shader);
+/** The shaders of a filter, one per pass; empty when the device can't build one of them. */
+static std::vector<std::unique_ptr<Shader>> buildShaders(Graphics& graphics, const ShaderManager::Chain& chain) {
+    std::vector<std::unique_ptr<Shader>> result;
+    for (const auto& pass : chain.passes) {
+        auto shader = graphics.createShader(pass.source);
+        if (!shader) return {};
+        result.push_back(std::move(shader));
     }
     return result;
 }
@@ -119,19 +70,18 @@ void Video::updateProgram() {
         return;
     }
 
-    auto shaders = ShaderManager::getShader(requestedShaderConfig);
-    auto programs = buildPrograms(shaders);
-    if (programs.empty()) {
+    auto newChain = ShaderManager::getShader(requestedShaderConfig);
+    auto newShaders = buildShaders(graphics, newChain);
+    if (newShaders.empty()) {
         // NeoBandit: a filter this device's driver refuses shows the plain picture, not an error.
         LOGE("Could not build the video filter, using the default one.");
-        shaders = ShaderManager::getShader(ShaderManager::Config { ShaderManager::Type::SHADER_DEFAULT, { } });
-        programs = buildPrograms(shaders);
-        if (programs.empty()) throw std::runtime_error("Cannot create gl program");
+        newChain = ShaderManager::getShader(ShaderManager::Config { ShaderManager::Type::SHADER_DEFAULT, { } });
+        newShaders = buildShaders(graphics, newChain);
+        if (newShaders.empty()) throw std::runtime_error("Cannot create gl program");
     }
 
-    // The old programs aren't used any more: free them instead of leaking one set per filter change.
-    deletePrograms(shadersChain);
-    shadersChain = std::move(programs);
+    chain = std::move(newChain);
+    shaders = std::move(newShaders);
     loadedShaderType = requestedShaderConfig;
     consoleSizes.clear();
     if (const auto sizes = requestedShaderConfig.params.find("CONSOLE_SIZES"); sizes != requestedShaderConfig.params.end()) {
@@ -143,8 +93,19 @@ void Video::updateProgram() {
             text >> separator;
         }
     }
+    updatePasses();
+}
 
-    renderer->setShaders(shaders);
+/** For the game's picture as it is now: at once, there may be no new one for a while. */
+void Video::updatePasses() {
+    passes.clear();
+    if (game == nullptr) return;
+    game->setLinear(chain.linearTexture);
+    for (size_t i = 0; i + 1 < chain.passes.size(); i++) {
+        const auto& pass = chain.passes[i];
+        const auto scaled = [&pass](unsigned size) { return unsigned(std::max(std::lround(float(size) * pass.scale), 1L)); };
+        passes.push_back(graphics.createTarget(scaled(game->width), scaled(game->height), pass.linear, false));
+    }
 }
 
 void Video::renderFrame(bool force) {
@@ -153,83 +114,48 @@ void Video::renderFrame(bool force) {
     if (!force && skipDuplicateFrames && !isDirty) return;
     isDirty = false;
 
-    glDisable(GL_DEPTH_TEST);
+    graphics.clearScreen();
+    updateProgram();
+    if (game == nullptr) return;
 
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
-    glClearColor(0.0F, 0.0F, 0.0F, 1.0F);
-    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-
+    const Graphics::Area screen {0, 0, videoLayout.getScreenWidth(), videoLayout.getScreenHeight()};
     if (immersiveModeEnabled) {
         immersiveMode.renderBackground(
-            videoLayout.getScreenWidth(),
-            videoLayout.getScreenHeight(),
+            graphics,
+            screen,
             videoLayout.getBackgroundVertices(),
             videoLayout.getRelativeForegroundBounds(),
-            videoLayout.getFramebufferVertices().data(),
-            renderer->getTexture()
+            videoLayout.getFramebufferVertices(),
+            *game
         );
     }
 
-    updateProgram();
-    Corners corners(cornerBuffers);
-    for (int i = 0; i < shadersChain.size(); ++i) {
-        auto shader = shadersChain[i];
-        auto passData = renderer->getPassData(i);
-        auto isLastPass = i == shadersChain.size() - 1;
-
-        glBindFramebuffer(GL_FRAMEBUFFER, passData.framebuffer.value_or(0));
-
-        glViewport(
-            0,
-            0,
-            passData.width.value_or(videoLayout.getScreenWidth()),
-            passData.height.value_or(videoLayout.getScreenHeight())
-        );
-
-        glUseProgram(shader.gProgram);
-
-        const auto& vertices = isLastPass ? videoLayout.getForegroundVertices() : videoLayout.getFramebufferVertices();
-        corners.set(shader.gvPositionHandle, shader.gvCoordinateHandle, vertices.data(), videoLayout.getTextureCoordinates().data());
-
-        glActiveTexture(GL_TEXTURE0);
-        glBindTexture(GL_TEXTURE_2D, renderer->getTexture());
-        glUniform1i(shader.gTextureHandle, 0);
-
-        if (shader.gPreviousPassTextureHandle != -1 && passData.texture.has_value()) {
-            glActiveTexture(GL_TEXTURE0 + 1);
-            glBindTexture(GL_TEXTURE_2D, passData.texture.value());
-            glUniform1i(shader.gPreviousPassTextureHandle, 1);
-        }
-
-        glUniform2f(shader.gTextureSizeHandle, getTextureWidth(), getTextureHeight());
-
-        const float consoleScale = getConsoleScale();
-        glUniform2f(shader.gConsoleSizeHandle, getTextureWidth() / consoleScale, getTextureHeight() / consoleScale);
-
-        glUniform1f(shader.gScreenDensityHandle, getScreenDensity());
-
-        glDrawArrays(GL_TRIANGLES, 0, 6);
-
-        glDisableVertexAttribArray(shader.gvPositionHandle);
-        glDisableVertexAttribArray(shader.gvCoordinateHandle);
-
-        if (shader.gPreviousPassTextureHandle != -1 && passData.texture.has_value()) {
-            glActiveTexture(GL_TEXTURE0 + 1);
-            glBindTexture(GL_TEXTURE_2D, 0);
-        }
-        glActiveTexture(GL_TEXTURE0);
-        glBindTexture(GL_TEXTURE_2D, 0);
-
-        glUseProgram(0);
+    Graphics::Draw draw;
+    draw.coordinates = videoLayout.getTextureCoordinates().data();
+    draw.picture = game;
+    draw.area = screen;
+    const float consoleScale = getConsoleScale();
+    draw.values.textureSize[0] = float(frameWidth);
+    draw.values.textureSize[1] = float(frameHeight);
+    draw.values.consoleSize[0] = float(frameWidth) / consoleScale;
+    draw.values.consoleSize[1] = float(frameHeight) / consoleScale;
+    draw.values.screenDensity = getScreenDensity();
+    for (size_t i = 0; i < shaders.size(); i++) {
+        const bool last = i + 1 == shaders.size();
+        draw.shader = shaders[i].get();
+        draw.previous = i > 0 ? passes[i - 1].get() : nullptr;
+        draw.target = last ? nullptr : passes[i].get();
+        draw.vertices = last ? videoLayout.getForegroundVertices().data() : videoLayout.getFramebufferVertices().data();
+        graphics.draw(draw);
     }
 }
 
-float Video::getScreenDensity() {
-    return std::min(videoLayout.getScreenWidth() / getTextureWidth(), videoLayout.getScreenHeight() / getTextureHeight());
+float Video::getScreenDensity() const {
+    return std::min(float(videoLayout.getScreenWidth()) / float(frameWidth), float(videoLayout.getScreenHeight()) / float(frameHeight));
 }
 
-float Video::getConsoleScale() {
-    const float width = getTextureWidth(), height = getTextureHeight();
+float Video::getConsoleScale() const {
+    const float width = float(frameWidth), height = float(frameHeight);
     if (consoleSizes.empty() || width <= 0 || height <= 0) return 1;
     // Consoles with two screens have several layouts: the one with this picture's shape.
     auto difference = [&](const std::pair<float, float>& size) {
@@ -241,23 +167,49 @@ float Video::getConsoleScale() {
     return std::max(1.0F, std::round(height / closest->second));
 }
 
-float Video::getTextureWidth() {
-    return renderer->lastFrameSize.first;
-}
-
-float Video::getTextureHeight() {
-    return renderer->lastFrameSize.second;
-}
-
 void Video::onNewFrame(const void *data, unsigned width, unsigned height, size_t pitch) {
-    if (data != nullptr) {
-        renderer->onNewFrame(data, width, height, pitch);
-        isDirty = true;
+    if (data == nullptr) return;
+    const Picture* before = game;
+    const unsigned oldWidth = before != nullptr ? before->width : 0, oldHeight = before != nullptr ? before->height : 0;
+    if (hardware) {
+        game = graphics.corePicture(width, height);
+    } else {
+        uploadFrame(data, width, height, pitch);
     }
+    if (game == nullptr) return;
+    frameWidth = width;
+    frameHeight = height;
+    isDirty = true;
+    if (game != before || game->width != oldWidth || game->height != oldHeight) updatePasses();
+}
+
+void Video::uploadFrame(const void* data, unsigned width, unsigned height, size_t pitch) {
+    if (width == 0 || height == 0) return;
+    if (!uploaded || uploaded->width != width || uploaded->height != height) {
+        // The old one first: there may not be much memory.
+        game = nullptr;
+        uploaded.reset();
+        uploaded = graphics.createPicture(
+            width, height, pixelFormat == RETRO_PIXEL_FORMAT_XRGB8888 ? PixelFormat::XRGB8888 : PixelFormat::RGB565, chain.linearTexture
+        );
+    }
+    if (pixelFormat == RETRO_PIXEL_FORMAT_0RGB1555) {
+        // Into our own memory: the frame is the core's, which may draw only part of the next one over it.
+        const auto* pixels = static_cast<const uint16_t*>(data);
+        convertedFrame.resize(frameBytes(width, height, pitch, 2) / 2);
+        for (size_t i = 0; i < convertedFrame.size(); i++) {
+            const unsigned pixel = pixels[i];
+            convertedFrame[i] = uint16_t((pixel & 0x1F) | (pixel & 0x3E0) << 1 | (pixel & 0x7C00) << 1);
+        }
+        data = convertedFrame.data();
+    }
+    uploaded->upload(data, pitch);
+    game = uploaded.get();
 }
 
 void Video::updateScreenSize(unsigned width, unsigned height) {
     videoLayout.updateScreenSize(width, height);
+    graphics.setScreenSize(width, height);
 }
 
 void Video::updateViewportSize(Rect viewportRect) {
@@ -270,72 +222,17 @@ void Video::updateViewportAlignment(unsigned int viewportAlignment) {
 
 void Video::updateRendererSize(unsigned int width, unsigned int height) {
     LOGD("Updating renderer size: %d x %d", width, height);
-    renderer->updateRenderedResolution(width, height);
+    if (hardware) graphics.setCoreScreen(width, height, false, false);
 }
 
 void Video::updateRotation(float rotation) {
     videoLayout.updateRotation(rotation);
 }
 
-Video::Video(
-    RenderingOptions renderingOptions,
-    ShaderManager::Config shaderConfig,
-    bool bottomLeftOrigin,
-    float rotation,
-    bool skipDuplicateFrames,
-    bool immersiveModeEnabled,
-    Rect viewportRect,
-    ImmersiveMode::Config immersiveModeConfig,
-    unsigned int viewportAlignment
-) :
-    requestedShaderConfig(std::move(shaderConfig)),
-    skipDuplicateFrames(skipDuplicateFrames),
-    immersiveModeEnabled(immersiveModeEnabled),
-    immersiveMode(immersiveModeConfig),
-    videoLayout(bottomLeftOrigin, rotation, viewportRect, viewportAlignment) {
-
-    printGLString("Version", GL_VERSION);
-    printGLString("Vendor", GL_VENDOR);
-    printGLString("Renderer", GL_RENDERER);
-    printGLString("Extensions", GL_EXTENSIONS);
-    initializeGLESLogCallbackIfNeeded();
-
-    LOGI("Initializing graphics");
-
-    glViewport(0, 0, videoLayout.getScreenWidth(), videoLayout.getScreenHeight());
-
-    glUseProgram(0);
-
-    initializeRenderer(renderingOptions);
-}
-
 void Video::updateShaderType(ShaderManager::Config shaderConfig) {
     requestedShaderConfig = std::move(shaderConfig);
     // NeoBandit: shown right away, also when the game repeats its picture.
     isDirty = true;
-}
-
-void Video::initializeRenderer(RenderingOptions renderingOptions) {
-    auto shaders = ShaderManager::getShader(requestedShaderConfig);
-
-    if (renderingOptions.hardwareAccelerated) {
-        renderer = std::make_unique<FramebufferRenderer>(
-            renderingOptions.width,
-            renderingOptions.height,
-            renderingOptions.useDepth,
-            renderingOptions.useStencil,
-            std::move(shaders)
-        );
-    } else {
-        if (renderingOptions.openglESVersion >= 3) {
-            renderer = std::make_unique<ImageRendererES3>();
-        } else {
-            renderer = std::make_unique<ImageRendererES2>();
-        }
-    }
-
-    renderer->setPixelFormat(renderingOptions.pixelFormat);
-    updateProgram();
 }
 
 void Video::updateAspectRatio(float aspectRatio) {

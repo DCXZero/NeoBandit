@@ -11,26 +11,10 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
-#include <iterator>
 
-#include "gl.h"
 #include "theme.h"
 
 namespace app {
-
-void Overlay::upload(const QImage& picture, const Notice& notice, int fontSize) {
-    textWidth = picture.width();
-    textHeight = picture.height();
-    if (texture == 0) glGenTextures(1, &texture);
-    glBindTexture(GL_TEXTURE_2D, texture);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-    glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
-    glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, textWidth, textHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, picture.constBits());
-    shown = notice;
-    shownSize = fontSize;
-}
 
 QImage Overlay::drawn(const Notice& notice, int fontSize) {
     QFont font;
@@ -71,121 +55,30 @@ QImage Overlay::drawn(const Notice& notice, int fontSize) {
     return picture;
 }
 
-void Overlay::prepare() {
-    const auto compiled = [this](GLenum type, const char* source) {
-        const GLuint shader = glCreateShader(type);
-        const char* parts[] = {libretrodroid::glsl::header(type), source};
-        glShaderSource(shader, 2, parts, nullptr);
-        glCompileShader(shader);
-        glAttachShader(program, shader);
-        // It goes with the program.
-        glDeleteShader(shader);
-    };
-    program = glCreateProgram();
-    compiled(GL_VERTEX_SHADER, R"(
-attribute vec2 corner;
-varying vec2 place;
-void main() {
-    // The text's first row is its top; the window's is its bottom.
-    place = vec2(corner.x, 1.0 - corner.y);
-    gl_Position = vec4(corner * 2.0 - 1.0, 0.0, 1.0);
-}
-)");
-    compiled(GL_FRAGMENT_SHADER, R"(
-varying vec2 place;
-uniform sampler2D letters;
-uniform float opacity;
-void main() { gl_FragColor = texture2D(letters, place) * opacity; }
-)");
-    glBindAttribLocation(program, 0, "corner");
-    glLinkProgram(program);
-    glUseProgram(program);
-    glUniform1i(glGetUniformLocation(program, "letters"), 0);
-    opacityPlace = glGetUniformLocation(program, "opacity");
-    glGenVertexArrays(1, &vertices);
-    glGenBuffers(1, &corners);
-    glBindVertexArray(vertices);
-    glBindBuffer(GL_ARRAY_BUFFER, corners);
-    constexpr GLfloat SQUARE[] = {0, 0, 1, 0, 0, 1, 1, 1};
-    glBufferData(GL_ARRAY_BUFFER, sizeof SQUARE, SQUARE, GL_STATIC_DRAW);
-    glEnableVertexAttribArray(0);
-    glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 0, nullptr);
-}
-
-int Overlay::draw(const Notice& notice, Place place, int width, int height, float opacity, int past) {
+int Overlay::draw(Graphics& graphics, const Notice& notice, Place place, int width, int height, float opacity, int past) {
     if (notice.text.empty() || width <= 0 || height <= 0) return past;
-    const auto number = [](GLenum name) { GLint value = 0; glGetIntegerv(name, &value); return value; };
-    const GLint unit = number(GL_ACTIVE_TEXTURE);
-    glActiveTexture(GL_TEXTURE0);
-    const GLint bound = number(GL_TEXTURE_BINDING_2D), sampler = number(GL_SAMPLER_BINDING);
-    const GLint alignment = number(GL_UNPACK_ALIGNMENT), rowLength = number(GL_UNPACK_ROW_LENGTH), unpack = number(GL_PIXEL_UNPACK_BUFFER_BINDING);
-    const GLint draws = number(GL_DRAW_FRAMEBUFFER_BINDING), used = number(GL_CURRENT_PROGRAM);
-    const GLint vertexArray = number(GL_VERTEX_ARRAY_BINDING), buffer = number(GL_ARRAY_BUFFER_BINDING);
-    const GLint sourceColor = number(GL_BLEND_SRC_RGB), targetColor = number(GL_BLEND_DST_RGB);
-    const GLint sourceAlpha = number(GL_BLEND_SRC_ALPHA), targetAlpha = number(GL_BLEND_DST_ALPHA);
-    const GLint colorEquation = number(GL_BLEND_EQUATION_RGB), alphaEquation = number(GL_BLEND_EQUATION_ALPHA);
-    GLint viewport[4] = {};
-    glGetIntegerv(GL_VIEWPORT, viewport);
-    GLboolean mask[4] = {};
-    glGetBooleanv(GL_COLOR_WRITEMASK, mask);
-    // The last three aren't in the ES header: logic operations, sRGB, and the old alpha test (an error in newer contexts).
-    constexpr GLenum SWITCHES[] = {GL_SCISSOR_TEST, GL_CULL_FACE, GL_DEPTH_TEST, GL_STENCIL_TEST, 0x0BF2, 0x8DB9, 0x0BC0};
-    bool on[std::size(SWITCHES)];
-    for (size_t i = 0; i < std::size(SWITCHES); i++) {
-        on[i] = glIsEnabled(SWITCHES[i]);
-        if (on[i]) glDisable(SWITCHES[i]);
-    }
-    const bool blends = glIsEnabled(GL_BLEND);
-    while (glGetError() != GL_NO_ERROR) {}
-
-    glBindBuffer(GL_PIXEL_UNPACK_BUFFER, 0);
-    if (program == 0) prepare();
     // From a 720-line screen to a 4K one.
     const int fontSize = std::clamp(height / lines, 12, 48);
     const bool everywhere = place == Place::Everywhere;
-    if (notice != shown || (fontSize != shownSize && !everywhere)) {
+    if (!picture || notice != shown || (fontSize != shownSize && !everywhere)) {
+        QImage image;
         if (everywhere) {
-            QImage dark(1, 1, QImage::Format_RGBA8888_Premultiplied);
-            dark.fill(QColor(0, 0, 0, std::clamp(int(std::atof(notice.text.c_str()) * 255), 0, 255)));
-            upload(dark, notice, fontSize);
+            image = QImage(1, 1, QImage::Format_RGBA8888_Premultiplied);
+            image.fill(QColor(0, 0, 0, std::clamp(int(std::atof(notice.text.c_str()) * 255), 0, 255)));
         } else {
-            upload(drawn(notice, fontSize), notice, fontSize);
+            image = drawn(notice, fontSize);
         }
+        const auto w = unsigned(image.width()), h = unsigned(image.height());
+        if (!picture || picture->width != w || picture->height != h) picture = graphics.createPicture(w, h, libretrodroid::PixelFormat::RGBA8, false);
+        picture->upload(image.constBits(), size_t(image.bytesPerLine()));
+        shown = notice;
+        shownSize = fontSize;
     }
-    const int w = everywhere ? width : textWidth, h = everywhere ? height : textHeight;
+    const int w = everywhere ? width : int(picture->width), h = everywhere ? height : int(picture->height);
     const int edge = fontSize / 2;
-    const int x = place == Place::Center ? (width - w) / 2 : place == Place::TopRight ? width - w - edge : edge;
-    const int y = place == Place::Center ? (height - h) / 2 : place == Place::BottomLeft ? edge + past : height - h - edge - past;
-    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
-    glViewport(everywhere ? 0 : x, everywhere ? 0 : y, w, h);
-    glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
-    glEnable(GL_BLEND);
-    glBlendEquationSeparate(GL_FUNC_ADD, GL_FUNC_ADD);
-    // The window itself stays opaque.
-    glBlendFuncSeparate(GL_ONE, GL_ONE_MINUS_SRC_ALPHA, GL_ZERO, GL_ONE);
-    glUseProgram(program);
-    glUniform1f(opacityPlace, opacity);
-    glBindVertexArray(vertices);
-    glBindTexture(GL_TEXTURE_2D, texture);
-    glBindSampler(0, 0);
-    glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
-
-    if (!blends) glDisable(GL_BLEND);
-    for (size_t i = 0; i < std::size(SWITCHES); i++) if (on[i]) glEnable(SWITCHES[i]);
-    glBlendEquationSeparate(GLenum(colorEquation), GLenum(alphaEquation));
-    glBlendFuncSeparate(GLenum(sourceColor), GLenum(targetColor), GLenum(sourceAlpha), GLenum(targetAlpha));
-    glColorMask(mask[0], mask[1], mask[2], mask[3]);
-    glViewport(viewport[0], viewport[1], viewport[2], viewport[3]);
-    glUseProgram(GLuint(used));
-    glBindVertexArray(GLuint(vertexArray));
-    glBindBuffer(GL_ARRAY_BUFFER, GLuint(buffer));
-    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, GLuint(draws));
-    glBindBuffer(GL_PIXEL_UNPACK_BUFFER, GLuint(unpack));
-    glPixelStorei(GL_UNPACK_ALIGNMENT, alignment);
-    glPixelStorei(GL_UNPACK_ROW_LENGTH, rowLength);
-    glBindSampler(0, GLuint(sampler));
-    glBindTexture(GL_TEXTURE_2D, GLuint(bound));
-    glActiveTexture(GLenum(unit));
+    const int x = everywhere ? 0 : place == Place::Center ? (width - w) / 2 : place == Place::TopRight ? width - w - edge : edge;
+    const int y = everywhere ? 0 : place == Place::Center ? (height - h) / 2 : place == Place::BottomLeft ? edge + past : height - h - edge - past;
+    graphics.drawOver(*picture, {x, y, unsigned(w), unsigned(h)}, opacity);
     return past + h + edge / 2;
 }
 
