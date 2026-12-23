@@ -55,6 +55,12 @@ TEST_CASE("Arcade: FBNeo preferred, title shown, BIOS skipped") {
     CHECK(!needsArcadeLookup(File{.name = "sf2.zip", .path = "/roms/fbneo2/sf2.zip"}));
 }
 
+TEST_CASE("Start-up files of add-ons aren't games") {
+    CHECK(!identify(File{.name = "fdsbios.nes", .path = "/roms/nes/fdsbios.nes"}, {}));
+    CHECK(!identify(File{.name = "IPL.n64", .path = "/roms/n64/IPL.n64"}, {}));
+    CHECK(identify(File{.name = "Iplay.n64", .path = "/roms/n64/Iplay.n64"}, {}));
+}
+
 TEST_CASE("Path and supported extension: longest system name first, ES-DE folders") {
     auto gba = identify(File{.name = "game.gba", .path = "/roms/gba/game.gba"}, {});
     REQUIRE(gba);

@@ -203,8 +203,14 @@ bool needsCrcLookup(const File& file) {
     return file.crc && *file.crc != "0";
 }
 
+/** Start-up files of add-ons (Famicom Disk System, N64 disk drive) that would go for games by their folder's name. */
+bool isAddOnBios(const File& file) {
+    static const std::set<std::string> names = {"fdsbios", "disksys", "ipl", "64dd_ipl"};
+    return names.count(files::lowercase(withoutExtension(file.name))) > 0;
+}
+
 std::optional<GameMetadata> identify(const File& file, const Candidates& candidates) {
-    if (isArcadeBios(file)) return std::nullopt;
+    if (isArcadeBios(file) || isAddOnBios(file)) return std::nullopt;
 
     std::optional<GameMetadata> metadata;
     try {
