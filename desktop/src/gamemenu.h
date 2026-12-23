@@ -38,6 +38,8 @@ struct MenuItem {
     QString pageTitle = {};
     /** Over the rows of its page, in red. */
     QString pageWarning = {};
+    /** What its page changes shows in the game's picture. */
+    bool pageSeesGame = false;
     /** Another page besides what it does, to the right or with the mouse's right button. */
     std::function<std::vector<MenuItem>()> more = {};
 };
@@ -53,6 +55,10 @@ public:
     /** What was chosen, once the menu is closed. */
     std::function<void()> takeChosen() { return std::exchange(chosen, {}); }
 
+signals:
+    /** The game shouldn't be dark, to see what the page does to it. */
+    void gameSeen(bool seen);
+
 public slots:
     /** A gamepad's button or stick, as in Bindings. */
     void gamepadPressed(int code);
@@ -66,6 +72,7 @@ private:
         std::function<std::vector<MenuItem>()> items;
         int row = 0;
         QString warning = {};
+        bool seesGame = false;
     };
 
     void show(int row);

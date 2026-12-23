@@ -17,7 +17,7 @@
 
 namespace app {
 
-void Overlay::upload(const QImage& picture, const std::string& text, int fontSize) {
+void Overlay::upload(const QImage& picture, const Notice& notice, int fontSize) {
     textWidth = picture.width();
     textHeight = picture.height();
     if (texture == 0) glGenTextures(1, &texture);
@@ -27,31 +27,48 @@ void Overlay::upload(const QImage& picture, const std::string& text, int fontSiz
     glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
     glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, textWidth, textHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, picture.constBits());
-    shown = text;
+    shown = notice;
     shownSize = fontSize;
 }
 
-QImage Overlay::drawn(const std::string& text, int fontSize) {
+QImage Overlay::drawn(const Notice& notice, int fontSize) {
     QFont font;
     font.setPixelSize(fontSize);
     // Digits of one width: numbers that change don't move the rest.
     font.setFeature("tnum", 1);
-    const int margin = fontSize / 2;
+    const bool table = notice.text.starts_with('<');
+    if (!table) font.setWeight(QFont::Medium);
     QTextDocument document;
     document.setDefaultFont(font);
     document.setDocumentMargin(0);
-    if (text.starts_with('<')) document.setHtml(QString::fromStdString(text));
-    else document.setPlainText(QString::fromStdString(text));
-    QImage picture(int(std::ceil(document.size().width())) + 2 * margin, int(std::ceil(document.size().height())) + margin, QImage::Format_RGBA8888_Premultiplied);
+    if (table) document.setHtml(QString::fromStdString(notice.text));
+    else document.setPlainText(QString::fromStdString(notice.text));
+    const int textWidth = int(std::ceil(document.size().width())), textHeight = int(std::ceil(document.size().height()));
+    const int side = table ? fontSize / 2 : fontSize * 7 / 10, above = table ? fontSize / 4 : fontSize / 2;
+    const int iconSize = notice.icon.empty() ? 0 : fontSize * 13 / 10, gap = iconSize > 0 && textWidth > 0 ? fontSize / 2 : 0;
+    const int inside = std::max(textHeight, iconSize);
+    QImage picture(iconSize + gap + textWidth + 2 * side, inside + 2 * above, QImage::Format_RGBA8888_Premultiplied);
     picture.fill(Qt::transparent);
     {
         QPainter painter(&picture);
         painter.setRenderHint(QPainter::Antialiasing);
-        painter.setPen(Qt::NoPen);
-        // Nearly black, and 10% of the game.
-        painter.setBrush(QColor(6, 6, 8, 230));
-        painter.drawRoundedRect(picture.rect(), fontSize * 0.3, fontSize * 0.3);
-        painter.translate(margin, margin / 2);
+        // Nearly black, and 10% of the game; the edge keeps it apart from a dark one.
+        const qreal line = std::max(1, fontSize / 16), corner = fontSize * 0.4;
+        painter.setPen(QPen(QColor(255, 255, 255, 36), line));
+        painter.setBrush(QColor(18, 18, 20, 230));
+        painter.drawRoundedRect(QRectF(picture.rect()).adjusted(line / 2, line / 2, -line / 2, -line / 2), corner, corner);
+        if (iconSize > 0) {
+            // White pictures: only how solid each point is matters.
+            auto image = QImage(QString::fromStdString(":/icons/" + notice.icon + ".png")).convertToFormat(QImage::Format_ARGB32)
+                             .scaled(iconSize, iconSize, Qt::KeepAspectRatio, Qt::SmoothTransformation).convertToFormat(QImage::Format_ARGB32);
+            const QRgb color = notice.problem ? qRgb(255, 112, 112) : qRgb(240, 240, 240);
+            for (int y = 0; y < image.height(); y++) {
+                auto* row = reinterpret_cast<QRgb*>(image.scanLine(y));
+                for (int x = 0; x < image.width(); x++) row[x] = qRgba(qRed(color), qGreen(color), qBlue(color), qAlpha(row[x]));
+            }
+            painter.drawImage(side, above + (inside - iconSize) / 2, image);
+        }
+        painter.translate(side + iconSize + gap, above + (inside - textHeight) / 2);
         QAbstractTextDocumentLayout::PaintContext context;
         context.palette.setColor(QPalette::Text, QColor(240, 240, 240));
         document.documentLayout()->draw(&painter, context);
@@ -82,12 +99,14 @@ void main() {
     compiled(GL_FRAGMENT_SHADER, R"(
 varying vec2 place;
 uniform sampler2D letters;
-void main() { gl_FragColor = texture2D(letters, place); }
+uniform float opacity;
+void main() { gl_FragColor = texture2D(letters, place) * opacity; }
 )");
     glBindAttribLocation(program, 0, "corner");
     glLinkProgram(program);
     glUseProgram(program);
     glUniform1i(glGetUniformLocation(program, "letters"), 0);
+    opacityPlace = glGetUniformLocation(program, "opacity");
     glGenVertexArrays(1, &vertices);
     glGenBuffers(1, &corners);
     glBindVertexArray(vertices);
@@ -98,8 +117,8 @@ void main() { gl_FragColor = texture2D(letters, place); }
     glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 0, nullptr);
 }
 
-void Overlay::draw(const std::string& text, Place place, int width, int height) {
-    if (text.empty() || width <= 0 || height <= 0) return;
+void Overlay::draw(const Notice& notice, Place place, int width, int height, float opacity) {
+    if (notice.text.empty() || width <= 0 || height <= 0) return;
     const auto number = [](GLenum name) { GLint value = 0; glGetIntegerv(name, &value); return value; };
     const GLint unit = number(GL_ACTIVE_TEXTURE);
     glActiveTexture(GL_TEXTURE0);
@@ -126,21 +145,22 @@ void Overlay::draw(const std::string& text, Place place, int width, int height) 
 
     glBindBuffer(GL_PIXEL_UNPACK_BUFFER, 0);
     if (program == 0) prepare();
+    // From a 720-line screen to a 4K one.
     const int fontSize = std::clamp(height / lines, 12, 48);
     const bool everywhere = place == Place::Everywhere;
-    if (text != shown || (fontSize != shownSize && !everywhere)) {
+    if (notice != shown || (fontSize != shownSize && !everywhere)) {
         if (everywhere) {
             QImage dark(1, 1, QImage::Format_RGBA8888_Premultiplied);
-            dark.fill(QColor(0, 0, 0, std::clamp(int(std::atof(text.c_str()) * 255), 0, 255)));
-            upload(dark, text, fontSize);
+            dark.fill(QColor(0, 0, 0, std::clamp(int(std::atof(notice.text.c_str()) * 255), 0, 255)));
+            upload(dark, notice, fontSize);
         } else {
-            upload(drawn(text, fontSize), text, fontSize);
+            upload(drawn(notice, fontSize), notice, fontSize);
         }
     }
     const int w = everywhere ? width : textWidth, h = everywhere ? height : textHeight;
     const int edge = fontSize / 2;
     const int x = place == Place::Center ? (width - w) / 2 : place == Place::TopRight ? width - w - edge : edge;
-    const int y = place == Place::Center ? (height - h) / 2 : place == Place::Bottom ? edge : height - h - edge;
+    const int y = place == Place::Center ? (height - h) / 2 : place == Place::BottomLeft ? edge : height - h - edge;
     glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
     glViewport(everywhere ? 0 : x, everywhere ? 0 : y, w, h);
     glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
@@ -149,6 +169,7 @@ void Overlay::draw(const std::string& text, Place place, int width, int height) 
     // The window itself stays opaque.
     glBlendFuncSeparate(GL_ONE, GL_ONE_MINUS_SRC_ALPHA, GL_ZERO, GL_ONE);
     glUseProgram(program);
+    glUniform1f(opacityPlace, opacity);
     glBindVertexArray(vertices);
     glBindTexture(GL_TEXTURE_2D, texture);
     glBindSampler(0, 0);

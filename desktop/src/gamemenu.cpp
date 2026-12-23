@@ -76,6 +76,7 @@ GameMenu::GameMenu(const QString& title, const QString& system, std::function<st
 }
 
 void GameMenu::show(int row) {
+    emit gameSeen(pages.back().seesGame);
     heading->setText(pages.back().title);
     delete std::exchange(warning, nullptr);
     if (!pages.back().warning.isEmpty()) {
@@ -139,7 +140,7 @@ void GameMenu::choose() {
     if (item.back) return back();
     pages.back().row = row;
     if (item.page) {
-        pages.push_back({item.pageTitle.isEmpty() ? item.text : item.pageTitle, item.page, 0, item.pageWarning});
+        pages.push_back({item.pageTitle.isEmpty() ? item.text : item.pageTitle, item.page, 0, item.pageWarning, item.pageSeesGame});
         show(-1);
     } else if (item.stays) {
         item.does();

@@ -76,6 +76,9 @@ struct Options {
     std::vector<std::pair<unsigned, int>> expectRam;
     unsigned speed = 1;
     unsigned maxFps = 0;
+    /** 0: as maxFps. */
+    unsigned fastForwardFps = 0;
+    unsigned pace() const { return speed > 1 && fastForwardFps > 0 ? fastForwardFps : maxFps; }
     std::optional<unsigned> newSurface;
     std::vector<std::pair<unsigned, libretrodroid::ShaderManager::Type>> newShaders;
     std::optional<std::string> refusedState;
@@ -208,6 +211,7 @@ Options parseOptions(int argc, char** argv) {
             if (options.glesVersion != 2 && options.glesVersion != 3) usage("--gles takes 2 or 3");
         }
         else if (arg == "--max-fps") options.maxFps = parseUnsigned(value(), "--max-fps");
+        else if (arg == "--fast-forward-fps") options.fastForwardFps = parseUnsigned(value(), "--fast-forward-fps");
         else if (arg == "--speed") options.speed = std::max(1u, parseUnsigned(value(), "--speed"));
         else if (arg == "--new-surface") options.newSurface = parseUnsigned(value(), "--new-surface");
         else if (arg == "--new-shader") {
@@ -487,14 +491,14 @@ public:
         double fps = 0.0;
         engine.getFrameCounters(&emulated, &pictures, &fps);
         // The screen runs at the game's rate: one core frame per step, no waiting (as fast as it can).
-        engine.setScreenRefreshRate(options.maxFps > 0 ? 1000.0f : float(fps));
+        engine.setScreenRefreshRate(options.pace() > 0 ? 1000.0f : float(fps));
         std::printf("game: %.4f fps, aspect %.4f\n", fps, engine.getAspectRatio());
 
         engine.onSurfaceCreated();
         engine.onSurfaceChanged(options.width, options.height);
         engine.resume();
         engine.setFrameSpeed(options.speed);
-        engine.setMaxFps(options.maxFps);
+        engine.setMaxFps(options.maxFps, options.fastForwardFps > 0 ? options.fastForwardFps : options.maxFps);
 
         if (options.sramIn) {
             auto bytes = readFile(*options.sramIn);
@@ -531,10 +535,10 @@ public:
             for (const auto& [changeFrame, shader] : options.newShaders) {
                 if (changeFrame == frame) engine.setShaderConfig({ shader, {} });
             }
-            if (options.maxFps > 0) {
+            if (options.pace() > 0) {
                 // Games can change their rate.
                 engine.getFrameCounters(&emulated, &pictures, &fps);
-                dueFrames += fps * options.speed / options.maxFps;
+                dueFrames += fps * options.speed / options.pace();
             }
             last = runFrame(frame);
             // The game's picture must be there at once: a filter change shows no black frame.
@@ -565,14 +569,14 @@ public:
                 passed = false;
             }
         }
-        if (options.maxFps > 0) {
+        if (options.pace() > 0) {
             // The game keeps its speed, or fast-forward's, whatever the number of pictures.
             const std::chrono::duration<double> spent = std::chrono::steady_clock::now() - start;
             const double pace = options.frames / spent.count(), speed = emulated / dueFrames;
             const double shown = pictures / spent.count();
             // The limit is exact; a busy computer may show fewer. At 30 or less, fast-forward shows its usual 30, however many steps that takes.
-            const bool paced = options.speed == 1 || options.maxFps > 30;
-            const bool ok = shown < options.maxFps * 1.03 + 1.0 && (!paced || (pace > options.maxFps * 0.5 && std::abs(speed - 1.0) < 0.06));
+            const bool paced = options.speed == 1 || options.pace() > 30;
+            const bool ok = shown < options.pace() * 1.03 + 1.0 && (!paced || (pace > options.pace() * 0.5 && std::abs(speed - 1.0) < 0.06));
             std::printf("check max fps: %s (%.1f new pictures a second of %.1f, %.2f of the speed)\n", ok ? "ok" : "FAILED", shown, pace, speed);
             passed &= ok;
         }

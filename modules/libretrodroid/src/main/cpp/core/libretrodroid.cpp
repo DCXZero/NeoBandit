@@ -363,7 +363,7 @@ void LibretroDroid::create(
     audioVolume = 1.0f;
     frameSpeed = 1;
     halfFrameRate = false;
-    maxFps = 0;
+    maxFps = fastForwardFps = 0;
     picturePace = nullptr;
 
     core = std::make_unique<Core>(soFilePath);
@@ -645,23 +645,24 @@ VideoLayout::Bounds LibretroDroid::getPictureBounds() {
 
 size_t LibretroDroid::pacedRuns(unsigned speed) {
     const double gameRate = targetFps.load() * speed;
-    bool follow = maxFps > 0 && gameRate > 0.0;
+    const unsigned most = speed > 1 ? fastForwardFps : maxFps;
+    bool follow = most > 0 && gameRate > 0.0;
     if (follow && speed > 1) {
         // A device busy most of the time shows fewer pictures instead, to reach the speed.
         const double busy = fastForwardRunSeconds * gameRate;
         fastEnough = busy < (fastEnough ? 0.75 : 0.5);
-        follow = maxFps > 30 && fastEnough;
+        follow = most > 30 && fastEnough;
     } else {
         fastEnough = true;
         // One frame a second more or less isn't worth dropping any.
-        follow = follow && maxFps + 1.0 < gameRate;
+        follow = follow && most + 1.0 < gameRate;
     }
     if (!follow) {
         picturePace = nullptr;
         return 0;
     }
 
-    double rate = std::min(double(maxFps), gameRate);
+    double rate = std::min(double(most), gameRate);
     if (speed > 1) {
         // Always by the clock: the driver may have vertical sync turned off, and there would be no limit.
         if (screenRefreshRate > 1.0f) rate = std::min(rate, double(screenRefreshRate));
@@ -854,8 +855,9 @@ void LibretroDroid::setHalfFrameRate(bool enabled) {
     rebuildFpsSync();
 }
 
-void LibretroDroid::setMaxFps(unsigned fps) {
+void LibretroDroid::setMaxFps(unsigned fps, unsigned inFastForward) {
     std::lock_guard<std::mutex> lock(coreLock);
+    fastForwardFps = inFastForward;
     if (maxFps == fps) return;
     maxFps = fps;
     rebuildFpsSync();

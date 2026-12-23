@@ -10,6 +10,7 @@
 #include <QThreadPool>
 #include <QWaitCondition>
 
+#include <algorithm>
 #include <chrono>
 #include <deque>
 #include <functional>
@@ -37,8 +38,10 @@ struct PlaySettings {
     VideoFilter filter;
     /** By system (its database name): those with a filter of their own. */
     std::map<std::string, VideoFilter> systemFilters;
-    /** Pictures a second; 0: automatic (see LibretroDroid::setMaxFps). */
+    /** Pictures a second; 0: as many as the screen shows. */
     unsigned maxFps = 0;
+    /** More would only be work for the computer: it's too fast to see. */
+    unsigned fastForwardFps() const { return maxFps == 0 ? 60 : std::min(maxFps, 60u); }
     /** 0 to 1; and how much of it is left in fast-forward. */
     float volume = 1, fastForwardVolume = 1;
     unsigned fastForwardSpeed = 4;
@@ -114,8 +117,10 @@ public:
     void setPaused(bool paused);
     /** The keyboard went elsewhere: nothing stays held. */
     void releaseKeys();
-    /** The app isn't in front, or one of its windows is over the game: it waits. [covered]: only the second. */
-    void setInBackground(bool background, bool covered);
+    /** How a paused game looks: dark, lit under a window that darkens it itself, or lit to see what a menu changes in it. */
+    enum class Light { Dark, Covered, Lit };
+    /** The app isn't in front, or one of its windows is over the game: it waits. */
+    void setInBackground(bool background, Light light);
     /** While its key is held; and [lock]: until it's turned off, or the game ends. */
     void setFastForward(bool held);
     void lockFastForward(bool lock);
@@ -139,7 +144,7 @@ public:
     void drawAgain();
     void setRefreshRate(float rate);
     /** Shows a line of text over the picture for a moment. [hint]: only if nothing else is being told. */
-    void tell(const std::string& text, bool hint = false);
+    void tell(Notice notice, bool hint = false);
 
     /** Saves and closes the game, waiting for it at most this long: the computer is turning off. */
     void closeNow(int milliseconds);
@@ -179,6 +184,8 @@ private:
     void doClose();
     void useContext();
     void updatePause();
+    /** A message, for a few seconds. */
+    void show(Notice notice);
     void updateFastForward();
     void drawFrame();
     void drawTexts();
@@ -208,7 +215,7 @@ private:
     std::unique_ptr<QOpenGLContext> context;
     std::unique_ptr<Session> session;
     std::unique_ptr<Controls> controls;
-    Overlay messageText, centerText, fpsOverlay {50}, shade;
+    Overlay messageText, centerText {36}, speedText, fpsOverlay {50}, shade;
     /** Pictures being written. */
     QThreadPool writers;
     /** state-previews/<core>/<game>. */
@@ -224,12 +231,13 @@ private:
     std::string watched;
     std::optional<Controls::GamepadState> lastSeen;
     std::vector<std::string> cheats;
-    bool pausedByUser = false, inBackground = false, covered = false, paused = false, redraw = false;
+    bool pausedByUser = false, inBackground = false, paused = false, redraw = false;
     /** Paused, but the game changed (a state was loaded): one frame shows it. */
     bool runOnce = false;
     bool fastForward = false, fastHeld = false, fastLocked = false;
-    std::string message;
-    std::chrono::steady_clock::time_point messageEnd;
+    Light light = Light::Dark;
+    Notice message;
+    std::chrono::steady_clock::time_point messageStart, messageEnd;
 
     std::chrono::steady_clock::time_point playingSince;
     std::chrono::steady_clock::duration played {};

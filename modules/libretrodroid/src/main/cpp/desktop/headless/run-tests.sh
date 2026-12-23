@@ -89,6 +89,9 @@ check "max fps, half of the game's" "${PACE[@]}" --max-fps 25
 check "max fps, not a whole part of the game's" "${PACE[@]}" --max-fps 40
 check "max fps, fast-forward" "${PACE[@]}" --max-fps 120 --speed 4
 check "max fps, fast-forward at x8" "${PACE[@]}" --max-fps 60 --speed 8
+for speed in 2 4 8; do check "fast-forward's limit, x$speed" "${PACE[@]}" --fast-forward-fps 60 --speed $speed; done
+check "fast-forward's limit under a higher one" "${PACE[@]}" --max-fps 144 --fast-forward-fps 60 --speed 4
+check "fast-forward's limit leaves normal speed alone" "${PACE[@]}" --max-fps 40 --fast-forward-fps 60
 check "max fps, fast-forward's own" "${PACE[@]}" --max-fps 30 --speed 2 --frames 400
 check "test core, lost graphics context" "${TEST[@]}" --new-surface 60
 # FinalBurn Neo doesn't check its states: the engine refuses one of another size.

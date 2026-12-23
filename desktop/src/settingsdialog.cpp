@@ -62,13 +62,13 @@ const QStringList& hdQualities() {
 }
 
 static const std::vector<int>& maxFpsChoices() {
-    // The usual screens' rates. Fast-forward is at most x8: 480 pictures a second in most games.
+    // The usual screens' rates.
     static const std::vector<int> all = {0, 30, 60, 75, 90, 120, 144, 165, 180, 200, 240, 300, 360, 480};
     return all;
 }
 
-/** 0: automatic. */
-static QString maxFpsName(int fps) { return fps == 0 ? QString("Automatic") : QString::number(fps); }
+/** 0: as many as the screen shows. */
+static QString maxFpsName(int fps) { return fps == 0 ? QString("Same as screen") : QString::number(fps); }
 
 const QStringList& fpsModes() {
     static const QStringList names = {"Off", "FPS and speed", "Detailed"};
@@ -439,8 +439,8 @@ QWidget* SettingsDialog::videoPage() {
     for (const int fps : maxFpsChoices()) limits.emplace_back(fps, maxFpsName(fps));
     auto* rate = new Card("Frame rate");
     rate->row("Max FPS", choice(limits, settings.maxFps(), [this](const QVariant& fps) { settings.setMaxFps(fps.toInt()); }));
-    rate->note("30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75): more only makes fast-forward smoother, "
-                          "up to what your screen shows. The game's speed never changes.");
+    rate->note("30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. "
+               "The game's speed never changes.");
     std::vector<std::pair<QVariant, QString>> modes;
     for (int i = 0; i < int(fpsModes().size()); i++) modes.emplace_back(i, fpsModes()[i]);
     rate->row("Show FPS", choice(modes, settings.fpsMode(), [this](const QVariant& mode) { settings.setFpsMode(mode.toInt()); }));

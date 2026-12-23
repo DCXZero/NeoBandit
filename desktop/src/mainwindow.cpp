@@ -1117,7 +1117,7 @@ void MainWindow::gameStarted(const QString& path, const QString& systemId, const
         std::string hint;
         // DOS games keep the keys for themselves, except with Ctrl; Ctrl+Escape is Windows'.
         if (!menu.empty()) hint = "Menu: " + (keyboardGame ? "Ctrl+" + keyName(menu.back()) : keyName(menu.front())) + "     ";
-        player->tell(hint + "Leave full screen: " + (leave.empty() ? "Alt+Enter" : keyName(leave.front())), true);
+        player->tell({"fullscreen", hint + "Leave full screen: " + (leave.empty() ? "Alt+Enter" : keyName(leave.front()))}, true);
     }
     updateCursor();
     updateActions();
@@ -1261,13 +1261,13 @@ void MainWindow::run(Action action, bool down) {
         case Action::LoadState: player->loadState(slot); break;
         case Action::NextSlot:
             setSlot((slot + 1) % lemuroid::saves::MAX_STATES);
-            player->tell("State slot " + std::to_string(slot + 1));
+            player->tell({"save", "State slot " + std::to_string(slot + 1)});
             break;
         case Action::NextFilter: nextFilter(); break;
         case Action::ShowFps: setFpsMode((settings.fpsMode() + 1) % int(fpsModes().size())); break;
         case Action::NextDisc:
             if (disks > 1) player->changeDisk((disk + 1) % disks);
-            else player->tell("This game has a single disc");
+            else player->tell({"disc", "This game has a single disc"});
             break;
         case Action::Screenshot: player->saveScreenshot(); break;
         case Action::Mute: setMuted(!muted); break;
@@ -1280,7 +1280,8 @@ void MainWindow::run(Action action, bool down) {
 void MainWindow::lockFastForward(bool lock) {
     fastForwardLocked = lock && canFastForward;
     player->lockFastForward(fastForwardLocked);
-    player->tell(!canFastForward ? "This system has no fast-forward" : fastForwardLocked ? "Fast-forward on" : "Fast-forward off");
+    // On, its sign shows for as long as it lasts.
+    if (!canFastForward) player->tell({"fast", "This system has no fast-forward"});
     updateActions();
 }
 
@@ -1288,7 +1289,7 @@ void MainWindow::setMuted(bool mute) {
     muted = mute;
     updatePlay();
     updateActions();
-    player->tell(muted ? "Sound off" : "Sound on");
+    player->tell(muted ? Notice {"mute", "Sound off"} : Notice {"sound", "Sound on"});
 }
 
 void MainWindow::setSlot(int chosen) {
@@ -1409,8 +1410,8 @@ void MainWindow::showGameMenu() {
         items.push_back({.icon = "cheats", .text = "Cheats", .detail = {}, .does = [this] { showCheats(); }});
         QString filterName;
         for (const auto& [id, name] : videoFilters()) if (id == currentFilter()) filterName = name;
-        items.push_back({.icon = "filter", .text = "Video filter", .detail = filterName, .page = filterItems, .pageWarning = text("video_filter_warning")});
-        if (currentFilter() == "hd") items.push_back({.icon = "quality", .text = "HD mode quality", .detail = hdQualities()[settings.hdQuality()], .page = qualityItems});
+        items.push_back({.icon = "filter", .text = "Video filter", .detail = filterName, .page = filterItems, .pageWarning = text("video_filter_warning"), .pageSeesGame = true});
+        if (currentFilter() == "hd") items.push_back({.icon = "quality", .text = "HD mode quality", .detail = hdQualities()[settings.hdQuality()], .page = qualityItems, .pageSeesGame = true});
         if (disks > 1) items.push_back({.icon = "disc", .text = "Disc", .detail = QString::number(disk + 1), .page = diskItems});
         items.push_back({.icon = "mute", .text = "Mute", .detail = muted ? "On" : "Off", .does = [this] { setMuted(!muted); }});
         items.push_back({.icon = "camera", .text = "Save a screenshot", .detail = {}, .does = [this] { player->saveScreenshot(); }});
@@ -1442,9 +1443,15 @@ void MainWindow::showGameMenu() {
             }
             menu.gamepadPressed(code);
         });
+        connect(&menu, &GameMenu::gameSeen, this, [this](bool on) {
+            seen = on;
+            updateBackground();
+        });
         player->listenTo(Controls::ANY);
         menu.exec();
         player->listenTo({});
+        seen = false;
+        updateBackground();
         chosen = menu.takeChosen();
     }
     if (chosen && playing) chosen();
@@ -1486,9 +1493,11 @@ void MainWindow::changeEvent(QEvent* event) {
 void MainWindow::updateBackground() {
     if (!player) return;
     const bool away = QGuiApplication::applicationState() != Qt::ApplicationActive;
+    // What darkens the whole window does it to the game too.
+    const auto light = seen ? Player::Light::Lit : qobject_cast<Veil*>(QApplication::activeModalWidget()) != nullptr ? Player::Light::Covered : Player::Light::Dark;
     // A game that keeps running behind doesn't keep keys held that were let go elsewhere.
     if (away) player->releaseKeys();
-    player->setInBackground((away && settings.pauseInBackground()) || behindDialog || isMinimized(), behindDialog);
+    player->setInBackground((away && settings.pauseInBackground()) || behindDialog || isMinimized(), light);
 }
 
 /** The filter in use: of the system that is being played, if it has its own. */
@@ -1551,7 +1560,7 @@ void MainWindow::nextFilter() {
     size_t next = 0;
     for (size_t i = 0; i < all.size(); i++) if (all[i].first == currentFilter()) next = (i + 1) % all.size();
     setFilter(all[next].first);
-    player->tell("Video filter: " + all[next].second.toStdString());
+    player->tell({"filter", all[next].second.toStdString()});
 }
 
 void MainWindow::setFullscreen(bool full) {

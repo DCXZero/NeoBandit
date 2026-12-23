@@ -157,10 +157,10 @@ public:
     void setFrameSpeed(unsigned int speed);
     void setHalfFrameRate(bool enabled);
     /**
-     * NeoBandit: the most pictures shown a second, for computers; the game keeps its speed. Over 30 it's
-     * also how many fast-forward shows, if the device can. 0: every one, and about 30 in fast-forward.
+     * NeoBandit: the most pictures shown a second, for computers; the game keeps its speed. 0: every one.
+     * [inFastForward]: how many fast-forward shows, if the device can and it's over 30. Otherwise about 30.
      */
-    void setMaxFps(unsigned fps);
+    void setMaxFps(unsigned fps, unsigned inFastForward);
     void setScreenRefreshRate(float refreshRate);
 
     void setAudioEnabled(bool enabled);
@@ -202,7 +202,7 @@ private:
     bool halfFrameRate = false;
 
     // NeoBandit: see setMaxFps. The pace of the pictures, and the game's frames owed to the next one.
-    unsigned maxFps = 0;
+    unsigned maxFps = 0, fastForwardFps = 0;
     std::unique_ptr<FPSSync> picturePace;
     double pictureRate = 0.0, framesOwed = 0.0;
     bool fastEnough = true;

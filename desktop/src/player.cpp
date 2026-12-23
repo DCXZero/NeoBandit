@@ -30,6 +30,7 @@ namespace {
 
 /** The long side of the states' pictures. */
 constexpr int PREVIEW_SIZE = 400;
+constexpr std::chrono::seconds MESSAGE_TIME {3};
 
 LibretroDroid& engine() { return LibretroDroid::getInstance(); }
 
@@ -106,11 +107,10 @@ void Player::setPaused(bool pause) {
     post([this, pause] { pausedByUser = pause; updatePause(); });
 }
 
-void Player::setInBackground(bool background, bool isCovered) {
-    post([this, background, isCovered] {
+void Player::setInBackground(bool background, Light how) {
+    post([this, background, how] {
         inBackground = background;
-        // The picture is lit while a menu over it changes how it looks.
-        if (std::exchange(covered, isCovered) != isCovered) redraw = true;
+        if (std::exchange(light, how) != how) redraw = true;
         updatePause();
     });
 }
@@ -120,7 +120,12 @@ void Player::setFastForward(bool held) {
 }
 
 void Player::lockFastForward(bool lock) {
-    post([this, lock] { fastLocked = lock; updateFastForward(); });
+    post([this, lock] {
+        fastLocked = lock;
+        // Its sign comes and goes also while paused.
+        redraw = true;
+        updateFastForward();
+    });
 }
 
 void Player::updateFastForward() {
@@ -144,7 +149,7 @@ void Player::setPlay(PlaySettings settings) {
         const auto& system = *session->game().system;
         if (play.filterFor(system) != before.filterFor(system)) session->setFilter(play.filterFor(system));
         session->setAutoSave(play.autoSave);
-        engine().setMaxFps(play.maxFps);
+        engine().setMaxFps(play.maxFps, play.fastForwardFps());
         if (play.maxFps != before.maxFps) framesTimed = 0;
         if (fastForward) engine().setFrameSpeed(play.fastForwardSpeed);
         applySound();
@@ -203,9 +208,7 @@ void Player::saveState(int slot) {
         const auto name = std::to_string(slot + 1);
         const bool saved = session->saveState(slot);
         if (saved) savePreview(slot);
-        message = saved ? "Saved state " + name : "State not saved";
-        messageEnd = steady_clock::now() + std::chrono::seconds(3);
-        redraw = true;
+        show(saved ? Notice {"save", "Saved state " + name} : Notice {"warning", "State not saved", true});
     });
 }
 
@@ -220,9 +223,7 @@ void Player::loadState(int slot) {
         if (loaded && !cheats.empty()) sendCheats();
         runOnce = loaded;
         if (loaded) tellDisks();
-        message = loaded ? "Loaded " + name : "No " + name + " that can be loaded";
-        messageEnd = steady_clock::now() + std::chrono::seconds(3);
-        redraw = true;
+        show(loaded ? Notice {"load", "Loaded " + name} : Notice {"warning", "No " + name + " that can be loaded", true});
     });
 }
 
@@ -230,9 +231,7 @@ void Player::changeDisk(int disk) {
     post([this, disk] {
         if (!session || !session->changeDisk(disk)) return;
         tellDisks();
-        message = "Disc " + std::to_string(disk + 1);
-        messageEnd = steady_clock::now() + std::chrono::seconds(3);
-        redraw = true;
+        show({"disc", "Disc " + std::to_string(disk + 1)});
     });
 }
 
@@ -247,7 +246,7 @@ void Player::saveScreenshot() {
         name += QDateTime::currentDateTime().toString(" yyyy-MM-dd HH-mm-ss-zzz");
         writers.start([this, image = picture(), folder = QString::fromStdString(play.screenshots), name] {
             QDir().mkpath(folder);
-            tell(image.save(folder + '/' + name + ".png") ? "Screenshot saved" : "The screenshot couldn't be saved");
+            tell(image.save(folder + '/' + name + ".png") ? Notice {"camera", "Screenshot saved"} : Notice {"warning", "The screenshot couldn't be saved", true});
         });
     });
 }
@@ -259,16 +258,20 @@ void Player::reset() {
         if (!cheats.empty()) sendCheats();
         runOnce = true;
     });
-    tell("Reset");
+    tell({"reset", "Reset"});
 }
 
-void Player::tell(const std::string& text, bool hint) {
-    post([this, text, hint] {
-        if (hint && !message.empty()) return;
-        message = text;
-        messageEnd = steady_clock::now() + std::chrono::seconds(3);
-        redraw = true;
+void Player::tell(Notice notice, bool hint) {
+    post([this, notice = std::move(notice), hint] {
+        if (!hint || message.text.empty()) show(notice);
     });
+}
+
+void Player::show(Notice notice) {
+    message = std::move(notice);
+    messageStart = steady_clock::now();
+    messageEnd = messageStart + MESSAGE_TIME;
+    redraw = true;
 }
 
 void Player::resize(int newWidth, int newHeight) {
@@ -314,7 +317,7 @@ void Player::run() {
     controls = std::make_unique<Controls>();
 
     while (!quit) {
-        const bool idle = !session || (paused && !redraw && message.empty());
+        const bool idle = !session || (paused && !redraw && message.text.empty());
         // Wakes now and then for gamepads that come and go; often when a button of theirs can do something.
         runCommands(!idle ? 0 : listening || !watched.empty() ? 10 : session && !inBackground ? 30 : 1000);
         if (quit) break;
@@ -326,7 +329,7 @@ void Player::run() {
         } else {
             // Paused with a message to take away later.
             if (steady_clock::now() > messageEnd) {
-                message.clear();
+                message = {};
                 redraw = true;
             }
             QThread::msleep(watched.empty() ? 50 : 10);
@@ -428,12 +431,12 @@ void Player::doOpen(const Launch& launch) {
         path = QString::fromStdString(launch.path);
         cheats.clear();
         pausedByUser = paused = fastForward = fastHeld = fastLocked = runOnce = false;
-        engine().setMaxFps(play.maxFps);
+        engine().setMaxFps(play.maxFps, play.fastForwardFps());
         applySound();
         applyRumble();
         fpsLine.clear();
         if (play.fps == PlaySettings::Fps::Detailed) stats.start(graphicsVendor);
-        message.clear();
+        message = {};
         framesTimed = framesRun = 0;
         played = {};
         playingSince = steady_clock::now();
@@ -474,8 +477,8 @@ void Player::doClose() {
     session.reset();
     controls->setGame(nullptr, nullptr);
     stats.stop();
-    for (auto* overlay : {&messageText, &centerText, &fpsOverlay, &shade}) overlay->forget();
-    message.clear();
+    for (auto* overlay : {&messageText, &centerText, &speedText, &fpsOverlay, &shade}) overlay->forget();
+    message = {};
     context->doneCurrent();
     context.reset();
     emit stopped(std::chrono::duration_cast<std::chrono::seconds>(played).count());
@@ -513,23 +516,30 @@ void Player::drawFrame() {
         framesRun++;
     }
     if (const auto buttons = controls->turboChanged()) emit turboChanged(path, QString::fromStdString(*buttons));
-    for (auto news : {controls->takeMessage(), session->takeMessage()}) {
-        if (news.empty()) continue;
-        message = std::move(news);
-        messageEnd = steady_clock::now() + std::chrono::seconds(3);
-    }
+    if (auto news = controls->takeMessage(); !news.empty()) show({"turbo", std::move(news)});
+    if (auto news = session->takeMessage(); !news.empty()) show({"warning", std::move(news), true});
     engine().handleRumbleUpdates([this](int player, float weak, float strong) { controls->rumble(player, weak * play.rumble, strong * play.rumble); });
     drawTexts();
     present();
 }
 
 void Player::drawTexts() {
-    if (!message.empty() && steady_clock::now() > messageEnd) message.clear();
+    const auto now = steady_clock::now();
+    if (!message.text.empty() && now > messageEnd) message = {};
     // Not twice under a window that darkens it too, unless the user paused it: it stays as it was.
-    if (pausedByUser || (paused && !covered)) shade.darken(0.7f, width, height);
-    if (paused) centerText.draw("Paused", Overlay::Place::Center, width, height);
-    if (!message.empty()) messageText.draw(message, Overlay::Place::Bottom, width, height);
-    if (play.fps != PlaySettings::Fps::Off) fpsOverlay.draw(fpsLine, play.fpsOnRight ? Overlay::Place::TopRight : Overlay::Place::TopLeft, width, height);
+    if (light != Light::Lit && (pausedByUser || (paused && light != Light::Covered))) shade.darken(0.7f, width, height);
+    if (paused && light != Light::Lit) centerText.draw({"pause", "Paused"}, Overlay::Place::Center, width, height);
+    if (!message.text.empty()) {
+        const std::chrono::duration<float> since = now - messageStart, left = messageEnd - now;
+        // Paused, it's only drawn once.
+        const float opacity = paused ? 1 : std::clamp(std::min(since.count() / 0.1f, left.count() / 0.3f), 0.0f, 1.0f);
+        messageText.draw(message, Overlay::Place::BottomLeft, width, height, opacity);
+    }
+    // For as long as it's on, in the corner that the FPS don't use.
+    if ((fastHeld || fastLocked) && session->game().system->fastForwardSupport) {
+        speedText.draw({"fast", "x" + std::to_string(play.fastForwardSpeed)}, play.fpsOnRight ? Overlay::Place::TopLeft : Overlay::Place::TopRight, width, height);
+    }
+    if (play.fps != PlaySettings::Fps::Off) fpsOverlay.draw({{}, fpsLine}, play.fpsOnRight ? Overlay::Place::TopRight : Overlay::Place::TopLeft, width, height);
 }
 
 void Player::present() {

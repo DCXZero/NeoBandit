@@ -217,7 +217,7 @@ private:
     /** Games asked for that haven't ended. */
     int launches = 0;
     bool playing = false, keyboardGame = false, touchGame = false;
-    bool paused = false, wasMaximized = false, behindDialog = false, closing = false, anyFailed = false;
+    bool paused = false, wasMaximized = false, behindDialog = false, seen = false, closing = false, anyFailed = false;
     /** Ours: on Windows Qt can lose track of it, and then neither its keys nor showNormal() leave it. */
     bool fullscreen = false;
     int slot = 0;
