@@ -303,8 +303,11 @@ open class DriveSaveSyncManager(
             com.google.api.services.drive.model
                 .File()
         metadata.parents = listOf(remoteParentFolderId)
-        metadata.name = localFile.path.substringAfterLast('/')
-        metadata.appProperties = mapOf(GDRIVE_PROPERTY_LOCAL_PATH to localFile.path)
+        metadata.name = localFile.path
+        // NeoBandit: 1.1.4 only knows the property. A path too long for it is only in the name.
+        if ((GDRIVE_PROPERTY_LOCAL_PATH + localFile.path).toByteArray().size <= MAX_PROPERTY_BYTES) {
+            metadata.appProperties = mapOf(GDRIVE_PROPERTY_LOCAL_PATH to localFile.path)
+        }
         metadata.modifiedTime = DateTime(localFile.lastModified)
         val mediaContent = ByteArrayContent(MIME_TYPE, data)
         drive
@@ -334,8 +337,7 @@ open class DriveSaveSyncManager(
         remoteFiles: Sequence<com.google.api.services.drive.model.File>,
     ): Map<String, com.google.api.services.drive.model.File> =
         remoteFiles
-            .filter { it.appProperties?.get(GDRIVE_PROPERTY_LOCAL_PATH) != null }
-            .groupBy { it.appProperties?.get(GDRIVE_PROPERTY_LOCAL_PATH)!! }
+            .groupBy { it.appProperties?.get(GDRIVE_PROPERTY_LOCAL_PATH) ?: it.name }
             // NeoBandit: two devices (or a retried upload) can leave two copies of one save: the
             // newest is used, not whichever Drive listed last.
             .mapValues { (_, files) -> files.maxBy { it.modifiedTime?.value ?: 0L } }
@@ -518,6 +520,9 @@ open class DriveSaveSyncManager(
         private const val MIME_TYPE = "application/x-binary"
         private const val UNKNOWN_DATE = -1L
         const val GDRIVE_PROPERTY_LOCAL_PATH = "localPath"
+
+        /** Google's limit for a property's name and value together. */
+        private const val MAX_PROPERTY_BYTES = 124
         private val SYNC_LOCK = Object()
         private val LOCAL_BACKUP = Regex("""\.(bak|backup)\d+(\.metadata)?$""")
     }
