@@ -160,7 +160,7 @@ const char* const STYLE = R"(
     QMenu::indicator { width: 14px; height: 14px; left: 8px; }
 
     QToolBar { background: transparent; border: 0; border-bottom: 1px solid @line; padding: 2px 8px; spacing: 2px; }
-    QToolBar::separator { background: @line; width: 1px; margin: 8px 5px; }
+    QToolBar::separator { background: @disabled; width: 1px; margin: 8px 5px; }
     QToolButton { border: 0; border-radius: 6px; padding: 5px 8px; background: transparent; color: @text; }
     QToolBar QToolButton { min-width: 50px; padding: 8px 4px; }
     QToolButton:hover { background: @hover; }
