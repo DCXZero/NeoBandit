@@ -71,6 +71,8 @@ struct FakeGoogle : QTcpServer {
         return {"id", "secret+&", at + "/auth", at + "/token", at + "/user", at + "/files", at + "/upload"};
     }
 
+    static bool fits(const QString& path) { return 9 + path.toUtf8().size() <= 124; }
+
     File* find(const QString& path) {
         for (auto& file : files) if (file.path == path) return &file;
         return nullptr;
@@ -114,8 +116,10 @@ struct FakeGoogle : QTcpServer {
             for (const auto& file : files) {
                 if (!q.contains("mimeType = '" + file.type + "'")) continue;
                 if (!q.contains("name = '" + file.name + "'") && !q.contains("'" + file.parent + "' in parents")) continue;
-                found << QJsonObject {{"id", file.id}, {"size", QString::number(file.bytes.size())}, {"appProperties", QJsonObject {{"localPath", file.path}}}, {"modifiedTime", file.time},
-                                      {"md5Checksum", QString::fromLatin1(QCryptographicHash::hash(file.bytes, QCryptographicHash::Md5).toHex())}};
+                QJsonObject one {{"id", file.id}, {"name", file.name}, {"size", QString::number(file.bytes.size())}, {"modifiedTime", file.time},
+                                 {"md5Checksum", QString::fromLatin1(QCryptographicHash::hash(file.bytes, QCryptographicHash::Md5).toHex())}};
+                if (fits(file.path)) one["appProperties"] = QJsonObject {{"localPath", file.path}};
+                found << one;
             }
             const int from = value("pageToken").toInt();
             QJsonArray page;
@@ -135,7 +139,10 @@ struct FakeGoogle : QTcpServer {
             const auto aboutStart = body.indexOf("\r\n\r\n") + 4, bytesStart = body.indexOf("\r\n\r\n", second) + 4;
             const auto about = QJsonDocument::fromJson(body.mid(aboutStart, second - 2 - aboutStart)).object();
             const auto bytes = body.mid(bytesStart, body.lastIndexOf("\r\n" + boundary + "--") - bytesStart);
-            if (verb == "POST") files.push_back({QString("f%1").arg(++ids), about["name"].toString(), about["parents"][0].toString(), about["appProperties"]["localPath"].toString(), about["mimeType"].toString(), {}, {}});
+            const auto name = about["name"].toString(), path = about["appProperties"]["localPath"].toString(name);
+            if (about.contains("appProperties") && !fits(path)) return {400, R"({"error": {"message": "Properties and app properties are limited to 124 bytes"}})"};
+            if (name.contains("refused")) return {400, R"({"error": {"message": "No"}})"};
+            if (verb == "POST") files.push_back({QString("f%1").arg(++ids), name, about["parents"][0].toString(), path, about["mimeType"].toString(), {}, {}});
             auto* file = &files.back();
             if (verb == "PATCH") for (auto& each : files) if (each.id == url.path().section('/', -1)) file = &each;
             file->bytes = bytes;
@@ -313,6 +320,19 @@ TEST_CASE("drive: linking and syncing two devices") {
         CHECK(result.uploaded == 1);
         CHECK(result.downloaded == 1);
         CHECK(pc.read("states/gba/Phone.state") == "state");
+
+        // Names too long for Google's property; and what Google refuses doesn't stop the rest.
+        const auto longName = "saves/gba/" + QString("Pokémon ").repeated(16) + ".srm";
+        pc.write(longName, "long", "2026-08-01T10:00:00Z");
+        for (int i = 0; i < 4; i++) pc.write(QString("saves/gba/A refused %1.srm").arg(i), "no", "2026-08-01T10:00:00Z");
+        result = sync(*pc.drive, {{}, {}, "gba"});
+        CHECK(result.failed == 4);
+        CHECK(result.uploaded == 1);
+        CHECK(result.problem == "");
+        for (int i = 0; i < 4; i++) QFile::remove(pc.folder.path() + QString("/saves/gba/A refused %1.srm").arg(i));
+        CHECK(sync(*pc.drive, {{}, {}, "gba"}).uploaded == 0);
+        CHECK(sync(*other.drive, {{}, {}, "gba"}).downloaded == 2);
+        CHECK(other.read(longName) == "long");
 
         // The token ends early.
         google.refuseOnce = 1;

@@ -43,9 +43,16 @@ constexpr const char* DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.appda
 constexpr const char* FILE_TYPE = "application/x-binary";
 constexpr const char* FOLDER_TYPE = "application/vnd.google-apps.folder";
 constexpr const char* PATH_PROPERTY = "localPath";
+/** Google's limit for a property's name and value together, in bytes. */
+constexpr qsizetype MAX_PROPERTY = 124;
 constexpr int TIMEOUT = 20000;
 
 struct SignedOut : std::runtime_error {
+    using runtime_error::runtime_error;
+};
+
+/** Google doesn't take this file: another one can go well. */
+struct Refused : std::runtime_error {
     using runtime_error::runtime_error;
 };
 
@@ -328,10 +335,11 @@ void Drive::syncFolder(QNetworkAccessManager& network, const Folder& folder, Dri
     const auto upload = [&](const QString& path, const QByteArray& bytes, qint64 time, const QString& existing) {
         QJsonObject about {{"modifiedTime", timeText(time)}};
         if (existing.isEmpty()) {
-            about["name"] = path.section('/', -1);
+            about["name"] = path;
             about["parents"] = QJsonArray {id};
             about["mimeType"] = FILE_TYPE;
-            about["appProperties"] = QJsonObject {{PATH_PROPERTY, path}};
+            // NeoBandit 1.1.4 only knows this one. A long path is only in the name.
+            if (qstrlen(PATH_PROPERTY) + path.toUtf8().size() <= MAX_PROPERTY) about["appProperties"] = QJsonObject {{PATH_PROPERTY, path}};
         }
         const auto boundary = "neobandit-" + randomText();
         const auto body = "--" + boundary + "\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n" + QJsonDocument(about).toJson(QJsonDocument::Compact) +
@@ -400,6 +408,9 @@ void Drive::syncFolder(QNetworkAccessManager& network, const Folder& folder, Dri
             last[key] = {md5, here->time};
         } catch (const SignedOut&) {
             throw;
+        } catch (const Refused& problem) {
+            logLine("Google Drive: " + key.toStdString() + ": " + problem.what());
+            result.failed++;
         } catch (const std::exception& problem) {
             if (stopped) return;
             logLine("Google Drive: " + key.toStdString() + ": " + problem.what());
@@ -439,14 +450,14 @@ QHash<QString, Drive::Remote> Drive::remoteFiles(QNetworkAccessManager& network,
     do {
         std::vector<std::pair<const char*, QString>> values {{"spaces", "appDataFolder"}, {"pageSize", "500"},
             {"q", "'" + folder + "' in parents and trashed = false and mimeType = '" + FILE_TYPE + "'"},
-            {"fields", "nextPageToken, files(id, size, appProperties, modifiedTime, md5Checksum)"}};
+            {"fields", "nextPageToken, files(id, name, size, appProperties, modifiedTime, md5Checksum)"}};
         if (!page.isEmpty()) values.emplace_back("pageToken", page);
         const auto json = QJsonDocument::fromJson(ask(network, "GET", address(service.files, values))).object();
         // Else every save here would look new.
         if (!json.contains("files")) throw std::runtime_error("Google Drive's answer wasn't understood.");
         for (const auto& value : json["files"].toArray()) {
             const auto each = value.toObject();
-            const auto path = each["appProperties"].toObject()[PATH_PROPERTY].toString();
+            const auto path = each["appProperties"].toObject()[PATH_PROPERTY].toString(each["name"].toString());
             const Remote one {each["id"].toString(), each["md5Checksum"].toString().toLatin1(),
                               QDateTime::fromString(each["modifiedTime"].toString(), Qt::ISODateWithMs).toMSecsSinceEpoch(), each["size"].toString().toLongLong()};
             // Two devices can leave two copies of one save: the newest counts.
@@ -491,7 +502,9 @@ QByteArray Drive::ask(QNetworkAccessManager& network, const QByteArray& verb, co
             refresh(network);
             continue;
         }
-        throw std::runtime_error(problemOf(*reply, answer).toStdString());
+        const auto problem = problemOf(*reply, answer).toStdString();
+        if (!forToken && (status == 400 || status == 404)) throw Refused(problem);
+        throw std::runtime_error(problem);
     }
 }
 
