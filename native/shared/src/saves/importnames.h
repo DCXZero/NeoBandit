@@ -45,7 +45,7 @@ public:
         std::string system;
     };
 
-    explicit SaveMatcher(std::vector<Game> games);
+    explicit SaveMatcher(const std::vector<Game>& games);
 
     /** By its ROM's name; then ignoring regions, punctuation and the like, also in the title; then the only one whose name contains the other. */
     const Game* find(const std::string& stem, const std::optional<std::string>& system) const;

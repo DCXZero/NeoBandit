@@ -119,7 +119,7 @@ std::string importStem(const std::string& fileName) {
 }
 
 std::optional<std::string> importSystem(const std::string& folderName, const std::string& fileName) {
-    const auto folder = files::lowercase(folderName);
+    auto folder = files::lowercase(folderName);
     for (const auto* system : catalog::visibleSystems()) if (system->folder == folder) return folder;
     if (const auto core = coreFolders().find(folder); core != coreFolders().end()) return core->second;
     const auto extension = splitEnding(importStem(fileName)).second;
@@ -133,8 +133,8 @@ std::string importedName(const std::string& fileName, const std::string& romFile
     return romFileName.empty() ? name : romStem(romFileName) + name.substr(importStem(name).size());
 }
 
-SaveMatcher::SaveMatcher(std::vector<Game> list) {
-    for (auto& game : list) {
+SaveMatcher::SaveMatcher(const std::vector<Game>& list) {
+    for (const auto& game : list) {
         const auto stem = romStem(game.romFileName);
         games.push_back({game, files::lowercase(stem), simplified(stem), simplified(game.title)});
     }
