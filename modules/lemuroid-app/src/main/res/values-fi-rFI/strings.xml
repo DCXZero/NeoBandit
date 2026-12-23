@@ -189,8 +189,6 @@
     <string name="update_download_failed">Päivitystä ei voitu ladata. Avataan GitHub.</string>
     <string name="settings_title_language">Kieli</string>
     <string name="settings_description_language">Valitse sovelluksen kieli laitteen kielestä riippumatta</string>
-    <string name="settings_title_wallpaper_colors">Taustakuvan värit</string>
-    <string name="settings_description_wallpaper_colors">Sovittaa sovelluksen värit taustakuvaasi (Android 12 ja uudemmat)</string>
     <string name="settings_title_pure_black">Täysin musta</string>
     <string name="settings_description_pure_black">Mustat taustat OLED-näytöille</string>
     <string name="fast_forward_audio_names_normal">Normaali</string>
@@ -347,7 +345,6 @@
     <string name="downloads_section_included">Sisältyy sovellukseen</string>
     <string name="downloads_section_downloaded">Ladattu</string>
     <string name="downloads_section_available">Ladattavissa</string>
-    <string name="setup_wallpaper_colors_message">Sovita sovelluksen värit taustakuvaan. Voit muuttaa tätä myöhemmin asetuksissa.</string>
     <string name="settings_title_theme">Teema</string>
     <string name="theme_system">Järjestelmän mukaan</string>
     <string name="theme_dark">Tumma</string>
@@ -464,7 +461,6 @@
     <string name="video_filter_resolution_message_chosen">Videosuodin %1$s on tehty alkuperäiselle resoluutiolle, eikä se välttämättä näytä hyvältä korkeammilla. Vaihda suodin kohteelle %2$s tai pidä se.\nVoit vaihtaa sen milloin tahansa kohdassa Videosuodin.</string>
     <string name="video_filter_keep">Pidä</string>
     <string name="settings_title_app_color">Teeman väri</string>
-    <string name="app_color_default">Oletus</string>
     <string name="app_color_wallpaper">Taustakuva</string>
     <string name="app_color_wallpaper_vivid">Taustakuva (eloisa)</string>
     <string name="app_color_red">Punainen</string>
@@ -472,11 +468,11 @@
     <string name="app_color_yellow">Keltainen</string>
     <string name="app_color_green">Vihreä</string>
     <string name="app_color_teal">Sinivihreä</string>
-    <string name="app_color_cyan">Syaani</string>
     <string name="app_color_blue">Sininen</string>
     <string name="app_color_indigo">Indigo</string>
     <string name="app_color_purple">Violetti</string>
     <string name="app_color_pink">Pinkki</string>
+    <string name="app_color_gray">Harmaa</string>
     <string name="controller_automatic">Automaattinen (pelikohtainen)</string>
     <string name="tv_all_settings">Kaikki asetukset</string>
     <string name="tv_choose_roms_folder">Valitse ROM-kansio</string>

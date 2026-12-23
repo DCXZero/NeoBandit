@@ -9,10 +9,8 @@ import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -28,88 +26,9 @@ import androidx.compose.ui.res.stringResource
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 
-private val LightColorScheme =
-    lightColorScheme(
-        primary = md_theme_light_primary,
-        onPrimary = md_theme_light_onPrimary,
-        primaryContainer = md_theme_light_primaryContainer,
-        onPrimaryContainer = md_theme_light_onPrimaryContainer,
-        secondary = md_theme_light_secondary,
-        onSecondary = md_theme_light_onSecondary,
-        secondaryContainer = md_theme_light_secondaryContainer,
-        onSecondaryContainer = md_theme_light_onSecondaryContainer,
-        tertiary = md_theme_light_tertiary,
-        onTertiary = md_theme_light_onTertiary,
-        tertiaryContainer = md_theme_light_tertiaryContainer,
-        onTertiaryContainer = md_theme_light_onTertiaryContainer,
-        error = md_theme_light_error,
-        errorContainer = md_theme_light_errorContainer,
-        onError = md_theme_light_onError,
-        onErrorContainer = md_theme_light_onErrorContainer,
-        background = md_theme_light_background,
-        onBackground = md_theme_light_onBackground,
-        surface = md_theme_light_surface,
-        onSurface = md_theme_light_onSurface,
-        surfaceVariant = md_theme_light_surfaceVariant,
-        onSurfaceVariant = md_theme_light_onSurfaceVariant,
-        outline = md_theme_light_outline,
-        inverseOnSurface = md_theme_light_inverseOnSurface,
-        inverseSurface = md_theme_light_inverseSurface,
-        inversePrimary = md_theme_light_inversePrimary,
-        surfaceTint = md_theme_light_surfaceTint,
-        outlineVariant = md_theme_light_outlineVariant,
-        scrim = md_theme_light_scrim,
-        surfaceBright = md_theme_light_surfaceBright,
-        surfaceDim = md_theme_light_surfaceDim,
-        surfaceContainerLowest = md_theme_light_surfaceContainerLowest,
-        surfaceContainerLow = md_theme_light_surfaceContainerLow,
-        surfaceContainer = md_theme_light_surfaceContainer,
-        surfaceContainerHigh = md_theme_light_surfaceContainerHigh,
-        surfaceContainerHighest = md_theme_light_surfaceContainerHighest,
-    )
-
-private val DarkColorScheme =
-    darkColorScheme(
-        primary = md_theme_dark_primary,
-        onPrimary = md_theme_dark_onPrimary,
-        primaryContainer = md_theme_dark_primaryContainer,
-        onPrimaryContainer = md_theme_dark_onPrimaryContainer,
-        secondary = md_theme_dark_secondary,
-        onSecondary = md_theme_dark_onSecondary,
-        secondaryContainer = md_theme_dark_secondaryContainer,
-        onSecondaryContainer = md_theme_dark_onSecondaryContainer,
-        tertiary = md_theme_dark_tertiary,
-        onTertiary = md_theme_dark_onTertiary,
-        tertiaryContainer = md_theme_dark_tertiaryContainer,
-        onTertiaryContainer = md_theme_dark_onTertiaryContainer,
-        error = md_theme_dark_error,
-        errorContainer = md_theme_dark_errorContainer,
-        onError = md_theme_dark_onError,
-        onErrorContainer = md_theme_dark_onErrorContainer,
-        background = md_theme_dark_background,
-        onBackground = md_theme_dark_onBackground,
-        surface = md_theme_dark_surface,
-        onSurface = md_theme_dark_onSurface,
-        surfaceVariant = md_theme_dark_surfaceVariant,
-        onSurfaceVariant = md_theme_dark_onSurfaceVariant,
-        outline = md_theme_dark_outline,
-        inverseOnSurface = md_theme_dark_inverseOnSurface,
-        inverseSurface = md_theme_dark_inverseSurface,
-        inversePrimary = md_theme_dark_inversePrimary,
-        surfaceTint = md_theme_dark_surfaceTint,
-        outlineVariant = md_theme_dark_outlineVariant,
-        scrim = md_theme_dark_scrim,
-        surfaceDim = md_theme_dark_surface,
-        surfaceContainerLowest = md_theme_dark_surfaceContainerLowest,
-        surfaceContainerLow = md_theme_dark_surfaceContainerLow,
-        surfaceContainer = md_theme_dark_surfaceContainer,
-        surfaceContainerHigh = md_theme_dark_surfaceContainerHigh,
-        surfaceContainerHighest = md_theme_dark_surfaceContainerHighest,
-    )
-
 /**
- * NeoBandit theme options (Settings > Interface): Theme (light/dark), App color (NeoBandit's own,
- * the wallpaper's, the wallpaper's made more vivid, or a fixed colour) and "Pure black" backgrounds for
+ * NeoBandit theme options (Settings > Interface): Theme (light/dark), App color (the
+ * wallpaper's, the wallpaper's made more vivid, or a fixed colour) and "Pure black" backgrounds for
  * OLED screens. Changes apply right away.
  */
 @Composable
@@ -139,7 +58,7 @@ private fun AppColors(
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
-    val appColor by rememberStringPreference(stringResource(R.string.pref_key_app_color), defaultAppColor(context))
+    val appColor by rememberStringPreference(stringResource(R.string.pref_key_app_color), defaultAppColor())
     val pureBlack by rememberBooleanPreference(stringResource(R.string.pref_key_pure_black), false)
 
     val baseColors = remember(appColor, darkTheme) { appColorScheme(context, appColor, darkTheme) }
@@ -153,7 +72,6 @@ private fun AppColors(
     // Switching theme, app color or pure black fades the colours instead of jumping.
     MaterialTheme(colorScheme = animateColorScheme(colors)) {
         CompositionLocalProvider(
-            LocalWallpaperColors provides (baseColors !== defaultScheme(darkTheme)),
             LocalPureBlack provides (pureBlack && darkTheme),
             LocalDarkTheme provides darkTheme,
         ) {
@@ -173,92 +91,62 @@ private fun AppColors(
     }
 }
 
-private fun defaultScheme(darkTheme: Boolean): ColorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
-
 /** NeoBandit: values of the App color setting. */
-const val APP_COLOR_DEFAULT = "default"
 const val APP_COLOR_WALLPAPER = "wallpaper"
 const val APP_COLOR_WALLPAPER_VIVID = "wallpaper_vivid"
+private const val APP_COLOR_BLUE = "blue"
 
-/** NeoBandit: the App color setting's fixed colours (value to seed colour). */
-val APP_COLOR_PRESETS: List<Pair<String, Int>> =
+/**
+ * NeoBandit: a fixed colour: [base] is the colour itself, [light] the accent on the dark theme and [dark]
+ * the one on the light theme, both easy to read there.
+ */
+class AppColorPreset(
+    val base: Int,
+    val light: Int,
+    val dark: Int,
+)
+
+/** NeoBandit: the App color setting's fixed colours, the same on the desktop (PRESETS in theme.cpp). */
+val APP_COLOR_PRESETS: List<Pair<String, AppColorPreset>> =
     listOf(
-        "red" to 0xFFE53935.toInt(),
-        "orange" to 0xFFFB8C00.toInt(),
-        "yellow" to 0xFFFDD835.toInt(),
-        "green" to 0xFF43A047.toInt(),
-        "teal" to 0xFF00897B.toInt(),
-        "cyan" to 0xFF00ACC1.toInt(),
-        "blue" to 0xFF1E88E5.toInt(),
-        "indigo" to 0xFF3949AB.toInt(),
-        // NeoBandit: a vivid amethyst, so it stays apart from both indigo and pink.
-        "purple" to 0xFF7737D0.toInt(),
-        // NeoBandit: a vivid "Barbie" pink, drawn one step lighter and more saturated (see below).
-        "pink" to 0xFFC430AD.toInt(),
+        "red" to AppColorPreset(0xFFE61927.toInt(), 0xFFFF9086.toInt(), 0xFFCD001B.toInt()),
+        "orange" to AppColorPreset(0xFFFF9213.toInt(), 0xFFFFA14C.toInt(), 0xFF995400.toInt()),
+        "yellow" to AppColorPreset(0xFFFDD000.toInt(), 0xFFF7D14A.toInt(), 0xFF7A6300.toInt()),
+        "green" to AppColorPreset(0xFF008734.toInt(), 0xFF67CE7A.toInt(), 0xFF00762C.toInt()),
+        "teal" to AppColorPreset(0xFF00837C.toInt(), 0xFF4ECBC1.toInt(), 0xFF00726C.toInt()),
+        "blue" to AppColorPreset(0xFF0072E4.toInt(), 0xFF81B7FF.toInt(), 0xFF0063C8.toInt()),
+        "indigo" to AppColorPreset(0xFF6062F2.toInt(), 0xFFA1ADFF.toInt(), 0xFF5351E0.toInt()),
+        "purple" to AppColorPreset(0xFF974EE6.toInt(), 0xFFC59DFF.toInt(), 0xFF873BD4.toInt()),
+        "pink" to AppColorPreset(0xFFD72886.toInt(), 0xFFFF87BB.toInt(), 0xFFC40477.toInt()),
+        "gray" to AppColorPreset(0xFF71757C.toInt(), 0xFFB0B4BB.toInt(), 0xFF61656C.toInt()),
     )
-
-/** NeoBandit: presets whose accent is drawn lighter than Material's (see SeededColors.scheme). */
-private val LIGHTER_ACCENT_PRESETS = setOf("pink")
-
-/** NeoBandit: presets whose accent is more saturated than the others' (HCT chroma). */
-private val PRESET_ACCENT_CHROMA = mapOf("purple" to 72.0, "pink" to 80.0)
 
 /** Wallpaper colours need Android 12. */
 fun wallpaperColorsSupported(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
-/**
- * NeoBandit: the App color when never chosen: the wallpaper's if the older "Wallpaper colors" switch
- * was on, NeoBandit's own otherwise.
- */
-fun defaultAppColor(context: Context): String {
-    val preferences = SharedPreferencesHelper.getSharedPreferences(context.applicationContext)
-    val wallpaper = preferences.getBoolean(context.getString(R.string.pref_key_wallpaper_colors), false)
-    return if (wallpaper && wallpaperColorsSupported()) APP_COLOR_WALLPAPER else APP_COLOR_DEFAULT
-}
+/** NeoBandit: the App color when never chosen: the wallpaper's where there is one, blue elsewhere. */
+fun defaultAppColor(): String = if (wallpaperColorsSupported()) APP_COLOR_WALLPAPER else APP_COLOR_BLUE
 
-/** NeoBandit: the colour scheme for an App color value (see the setting). */
+/** NeoBandit: the colour scheme for an App color value (see the setting); the default's for an unknown one. */
 fun appColorScheme(
     context: Context,
     appColor: String,
     darkTheme: Boolean,
 ): ColorScheme {
-    APP_COLOR_PRESETS.firstOrNull { it.first == appColor }?.let { (_, seed) ->
-        val hue = SeededColors.hueOf(seed)
-        val chroma = PRESET_ACCENT_CHROMA[appColor]
-        return if (chroma != null) {
-            SeededColors.scheme(hue, darkTheme, appColor in LIGHTER_ACCENT_PRESETS, chroma)
-        } else {
-            SeededColors.scheme(hue, darkTheme, appColor in LIGHTER_ACCENT_PRESETS)
-        }
+    val presets = APP_COLOR_PRESETS.toMap()
+    val preset = presets[appColor] ?: presets.getValue(APP_COLOR_BLUE).takeUnless { wallpaperColorsSupported() }
+    if (preset != null) return SeededColors.scheme(preset, darkTheme)
+    if (appColor == APP_COLOR_WALLPAPER_VIVID) {
+        // Android's seed colour from the wallpaper (or the colour picked in the phone's wallpaper
+        // settings). Its hue is kept; the scheme is built more colourful than Android's own. An almost
+        // grey wallpaper colour has no real hue to boost: Android's own scheme is kept then.
+        val seed = context.getColor(android.R.color.system_accent1_500)
+        if (SeededColors.chromaOf(seed) >= MIN_VIVID_SEED_CHROMA) return SeededColors.scheme(seed, darkTheme)
     }
-    if (!wallpaperColorsSupported()) return defaultScheme(darkTheme)
-    return when (appColor) {
-        APP_COLOR_WALLPAPER -> {
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        APP_COLOR_WALLPAPER_VIVID -> {
-            // Android's seed colour from the wallpaper (or the colour picked in the phone's wallpaper
-            // settings). Its hue is kept; the scheme is built more colourful than Android's own. An almost
-            // grey wallpaper colour has no real hue to boost: Android's own scheme is kept then.
-            val seed = context.getColor(android.R.color.system_accent1_500)
-            if (SeededColors.chromaOf(seed) < MIN_VIVID_SEED_CHROMA) {
-                if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-            } else {
-                SeededColors.scheme(SeededColors.hueOf(seed), darkTheme)
-            }
-        }
-
-        else -> {
-            defaultScheme(darkTheme)
-        }
-    }
+    return if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
 }
 
 private const val MIN_VIVID_SEED_CHROMA = 6.0
-
-/** NeoBandit: true when the app's colours aren't NeoBandit's own (wallpaper or a chosen colour). */
-val LocalWallpaperColors = staticCompositionLocalOf { false }
 
 /** NeoBandit: true when the app shows its dark theme (from the Theme setting or the system). */
 val LocalDarkTheme = staticCompositionLocalOf { true }

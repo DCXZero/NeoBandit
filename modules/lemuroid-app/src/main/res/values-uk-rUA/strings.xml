@@ -195,8 +195,6 @@
     <string name="update_download_failed">Не вдалося завантажити оновлення. Відкривається GitHub.</string>
     <string name="settings_title_language">Мова</string>
     <string name="settings_description_language">Виберіть мову застосунку окремо від мови пристрою</string>
-    <string name="settings_title_wallpaper_colors">Кольори шпалер</string>
-    <string name="settings_description_wallpaper_colors">Підлаштовує кольори застосунку під шпалери (Android 12 і новіші)</string>
     <string name="settings_title_pure_black">Чисто чорний</string>
     <string name="settings_description_pure_black">Чорне тло для OLED-екранів</string>
     <string name="fast_forward_audio_names_normal">Звичайний</string>
@@ -350,7 +348,6 @@
     <string name="downloads_section_included">Вбудовані в застосунок</string>
     <string name="downloads_section_downloaded">Завантажені</string>
     <string name="downloads_section_available">Доступні для завантаження</string>
-    <string name="setup_wallpaper_colors_message">Підібрати кольори застосунку під шпалери. Це можна змінити пізніше в налаштуваннях.</string>
     <string name="settings_title_theme">Тема</string>
     <string name="theme_system">Як у системі</string>
     <string name="theme_dark">Темна</string>
@@ -467,7 +464,6 @@
     <string name="video_filter_resolution_message_chosen">Відеофільтр «%1$s» розрахований на початкову роздільність і може погано виглядати за вищої. Змініть фільтр для %2$s або залиште його.\nЙого можна змінити будь-коли в розділі «Відеофільтр».</string>
     <string name="video_filter_keep">Залишити</string>
     <string name="settings_title_app_color">Колір теми</string>
-    <string name="app_color_default">За замовчуванням</string>
     <string name="app_color_wallpaper">Шпалери</string>
     <string name="app_color_wallpaper_vivid">Шпалери (яскравіше)</string>
     <string name="app_color_red">Червоний</string>
@@ -475,11 +471,11 @@
     <string name="app_color_yellow">Жовтий</string>
     <string name="app_color_green">Зелений</string>
     <string name="app_color_teal">Бірюзовий</string>
-    <string name="app_color_cyan">Блакитний</string>
     <string name="app_color_blue">Синій</string>
     <string name="app_color_indigo">Індиго</string>
     <string name="app_color_purple">Фіолетовий</string>
     <string name="app_color_pink">Рожевий</string>
+    <string name="app_color_gray">Сірий</string>
     <string name="controller_automatic">Автоматично (для кожної гри)</string>
     <string name="tv_all_settings">Усі налаштування</string>
     <string name="tv_choose_roms_folder">Вибрати теку з ROM</string>

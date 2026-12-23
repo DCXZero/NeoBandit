@@ -195,8 +195,6 @@
     <string name="update_download_failed">Преузимање ажурирања није успело. Отвара се GitHub.</string>
     <string name="settings_title_language">Језик</string>
     <string name="settings_description_language">Изаберите језик апликације независно од језика уређаја</string>
-    <string name="settings_title_wallpaper_colors">Боје позадине</string>
-    <string name="settings_description_wallpaper_colors">Прилагођава боје апликације вашој позадини (Android 12 и новији)</string>
     <string name="settings_title_pure_black">Потпуно црна</string>
     <string name="settings_description_pure_black">Црне позадине за OLED екране</string>
     <string name="fast_forward_audio_names_normal">Нормално</string>
@@ -351,7 +349,6 @@
     <string name="downloads_section_included">Укључено у апликацију</string>
     <string name="downloads_section_downloaded">Преузето</string>
     <string name="downloads_section_available">Доступно за преузимање</string>
-    <string name="setup_wallpaper_colors_message">Усклади боје апликације са позадином. Ово можеш касније да промениш у Подешавањима.</string>
     <string name="settings_title_theme">Тема</string>
     <string name="theme_system">Као систем</string>
     <string name="theme_dark">Тамна</string>
@@ -468,7 +465,6 @@
     <string name="video_filter_resolution_message_chosen">Видео филтер %1$s је направљен за изворну резолуцију и можда неће добро изгледати на већим. Промените филтер за %2$s или га задржите.\nМожете га променити било када у Видео филтеру.</string>
     <string name="video_filter_keep">Задржи</string>
     <string name="settings_title_app_color">Боја теме</string>
-    <string name="app_color_default">Подразумевано</string>
     <string name="app_color_wallpaper">Позадина</string>
     <string name="app_color_wallpaper_vivid">Позадина (живље)</string>
     <string name="app_color_red">Црвена</string>
@@ -476,11 +472,11 @@
     <string name="app_color_yellow">Жута</string>
     <string name="app_color_green">Зелена</string>
     <string name="app_color_teal">Плавозелена</string>
-    <string name="app_color_cyan">Цијан</string>
     <string name="app_color_blue">Плава</string>
     <string name="app_color_indigo">Индиго</string>
     <string name="app_color_purple">Љубичаста</string>
     <string name="app_color_pink">Розе</string>
+    <string name="app_color_gray">Сива</string>
     <string name="controller_automatic">Аутоматски (по игри)</string>
     <string name="tv_all_settings">Сва подешавања</string>
     <string name="tv_choose_roms_folder">Изабери фасциклу са ROM-овима</string>

@@ -25,23 +25,20 @@ import com.swordfish.lemuroid.app.shared.systems.MetaSystemInfo
 
 /**
  * NeoBandit: the system's icon (RetroArch's Retrosystem theme, in colour) on a neutral tile that
- * follows the theme, with a soft light of the accent colour from the top (blue, like the page's
- * corner lights; the wallpaper's with wallpaper colors; none on pure black).
+ * follows the theme, with a soft light of the accent colour from the top (like the page's
+ * corner lights; none on pure black).
  */
 @Composable
 fun LemuroidSystemImage(system: MetaSystemInfo) {
     val colors = MaterialTheme.colorScheme
     val tile = colors.surfaceContainerHigh
     val light = tile.luminance() > 0.5f
-    // The top light has the theme's accent colour, like the page's corner lights (the wallpaper's
-    // with wallpaper colors). Pure black stays black: no top light.
-    val wallpaper = LocalWallpaperColors.current
-    val topLight = if (wallpaper && !light) colors.primary else colors.primaryContainer
+    // Pure black stays black: no top light.
+    val topLight = if (light) colors.primaryContainer else colors.primary
     val topLightAlpha =
         when {
             LocalPureBlack.current -> 0f
             light -> TOP_LIGHT_LIGHT
-            wallpaper -> TOP_LIGHT_WALLPAPER_DARK
             else -> TOP_LIGHT_DARK
         }
     Box(
@@ -96,6 +93,5 @@ private fun DrawScope.ellipseGlow(
 
 private const val ICON_SIZE = 0.78f
 private const val ICON_LIFT = 0.05f
-private const val TOP_LIGHT_DARK = 0.55f
+private const val TOP_LIGHT_DARK = 0.3f
 private const val TOP_LIGHT_LIGHT = 0.9f
-private const val TOP_LIGHT_WALLPAPER_DARK = 0.3f

@@ -51,8 +51,6 @@
     <string name="update_download_failed">Couldn\'t download the update. Opening GitHub instead.</string>
     <string name="settings_title_language">Language</string>
     <string name="settings_description_language">Choose the app\'s language, separately from your device\'s</string>
-    <string name="settings_title_wallpaper_colors">Wallpaper colors</string>
-    <string name="settings_description_wallpaper_colors">Match the app\'s colors to your wallpaper (Android 12 and newer)</string>
     <string name="settings_title_pure_black">Pure black</string>
     <string name="settings_description_pure_black">Black backgrounds, for OLED screens</string>
     <string name="fast_forward_audio_names_normal">Normal</string>
@@ -418,7 +416,6 @@
     <string name="downloads_section_included">Included with the app</string>
     <string name="downloads_section_downloaded">Downloaded</string>
     <string name="downloads_section_available">Available for download</string>
-    <string name="setup_wallpaper_colors_message">Match the app\'s colors to your wallpaper. You can change this later in Settings.</string>
     <string name="settings_title_theme">Theme</string>
     <string name="theme_system">Follow system</string>
     <string name="theme_dark">Dark</string>
@@ -532,7 +529,6 @@
     <string name="video_filter_resolution_message_chosen">The %1$s video filter is made for the original resolution and may not look good at higher ones. Switch the filter for %2$s, or keep it.\nYou can change it anytime in Video filter.</string>
     <string name="video_filter_keep">Keep</string>
     <string name="settings_title_app_color">Theme color</string>
-    <string name="app_color_default">Default</string>
     <string name="app_color_wallpaper">Wallpaper</string>
     <string name="app_color_wallpaper_vivid">Wallpaper (vivid)</string>
     <string name="app_color_red">Red</string>
@@ -540,11 +536,11 @@
     <string name="app_color_yellow">Yellow</string>
     <string name="app_color_green">Green</string>
     <string name="app_color_teal">Teal</string>
-    <string name="app_color_cyan">Cyan</string>
     <string name="app_color_blue">Blue</string>
     <string name="app_color_indigo">Indigo</string>
     <string name="app_color_purple">Purple</string>
     <string name="app_color_pink">Pink</string>
+    <string name="app_color_gray">Gray</string>
     <string name="controller_automatic">Automatic (per game)</string>
     <!-- NeoBandit: the system file manager entry (saves and states only) -->
     <string name="documents_root_title">NeoBandit Saves</string>

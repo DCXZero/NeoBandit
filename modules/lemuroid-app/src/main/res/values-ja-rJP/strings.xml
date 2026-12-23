@@ -196,8 +196,6 @@
     <string name="update_download_failed">アップデートをダウンロードできませんでした。代わりに GitHub を開きます。</string>
     <string name="settings_title_language">言語</string>
     <string name="settings_description_language">端末とは別に、アプリの言語を選びます</string>
-    <string name="settings_title_wallpaper_colors">壁紙の色</string>
-    <string name="settings_description_wallpaper_colors">アプリの色を壁紙に合わせます (Android 12 以降)</string>
     <string name="settings_title_pure_black">純黒</string>
     <string name="settings_description_pure_black">OLED 画面向けの黒い背景</string>
     <string name="fast_forward_audio_names_normal">通常</string>
@@ -354,7 +352,6 @@
     <string name="downloads_section_included">アプリに含まれるもの</string>
     <string name="downloads_section_downloaded">ダウンロード済み</string>
     <string name="downloads_section_available">ダウンロード可能</string>
-    <string name="setup_wallpaper_colors_message">アプリの色を壁紙に合わせます。あとで設定から変更できます。</string>
     <string name="settings_title_theme">テーマ</string>
     <string name="theme_system">システムに従う</string>
     <string name="theme_dark">ダーク</string>
@@ -471,7 +468,6 @@
     <string name="video_filter_resolution_message_chosen">ビデオフィルター「%1$s」は元の解像度向けのため、高解像度ではきれいに見えない場合があります。%2$s のフィルターを変更するか、そのままにしてください。\nビデオフィルターからいつでも変更できます。</string>
     <string name="video_filter_keep">そのまま</string>
     <string name="settings_title_app_color">テーマの色</string>
-    <string name="app_color_default">デフォルト</string>
     <string name="app_color_wallpaper">壁紙</string>
     <string name="app_color_wallpaper_vivid">壁紙（鮮やか）</string>
     <string name="app_color_red">赤</string>
@@ -479,11 +475,11 @@
     <string name="app_color_yellow">黄</string>
     <string name="app_color_green">緑</string>
     <string name="app_color_teal">ティール</string>
-    <string name="app_color_cyan">シアン</string>
     <string name="app_color_blue">青</string>
     <string name="app_color_indigo">インディゴ</string>
     <string name="app_color_purple">紫</string>
     <string name="app_color_pink">ピンク</string>
+    <string name="app_color_gray">グレー</string>
     <string name="controller_automatic">自動（ゲームごと）</string>
     <string name="tv_all_settings">すべての設定</string>
     <string name="tv_choose_roms_folder">ROMフォルダを選択</string>

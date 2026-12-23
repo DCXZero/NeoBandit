@@ -195,8 +195,6 @@
     <string name="update_download_failed">Δεν ήταν δυνατή η λήψη της ενημέρωσης. Ανοίγει το GitHub.</string>
     <string name="settings_title_language">Γλώσσα</string>
     <string name="settings_description_language">Επιλέξτε τη γλώσσα της εφαρμογής, ανεξάρτητα από τη γλώσσα της συσκευής</string>
-    <string name="settings_title_wallpaper_colors">Χρώματα ταπετσαρίας</string>
-    <string name="settings_description_wallpaper_colors">Προσαρμόζει τα χρώματα της εφαρμογής στην ταπετσαρία σας (Android 12 και νεότερα)</string>
     <string name="settings_title_pure_black">Καθαρό μαύρο</string>
     <string name="settings_description_pure_black">Μαύρα φόντα για οθόνες OLED</string>
     <string name="fast_forward_audio_names_normal">Κανονικός</string>
@@ -351,7 +349,6 @@
     <string name="downloads_section_included">Περιλαμβάνονται στην εφαρμογή</string>
     <string name="downloads_section_downloaded">Ελήφθησαν</string>
     <string name="downloads_section_available">Διαθέσιμοι για λήψη</string>
-    <string name="setup_wallpaper_colors_message">Προσαρμογή των χρωμάτων της εφαρμογής στην ταπετσαρία σας. Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις.</string>
     <string name="settings_title_theme">Θέμα</string>
     <string name="theme_system">Όπως το σύστημα</string>
     <string name="theme_dark">Σκούρο</string>
@@ -468,7 +465,6 @@
     <string name="video_filter_resolution_message_chosen">Το φίλτρο βίντεο %1$s είναι φτιαγμένο για την αρχική ανάλυση και ίσως δεν φαίνεται καλά σε υψηλότερες. Αλλάξτε το φίλτρο για %2$s ή κρατήστε το.\nΜπορείτε να το αλλάξετε οποτεδήποτε στο Φίλτρο βίντεο.</string>
     <string name="video_filter_keep">Διατήρηση</string>
     <string name="settings_title_app_color">Χρώμα θέματος</string>
-    <string name="app_color_default">Προεπιλογή</string>
     <string name="app_color_wallpaper">Ταπετσαρία</string>
     <string name="app_color_wallpaper_vivid">Ταπετσαρία (έντονο)</string>
     <string name="app_color_red">Κόκκινο</string>
@@ -476,11 +472,11 @@
     <string name="app_color_yellow">Κίτρινο</string>
     <string name="app_color_green">Πράσινο</string>
     <string name="app_color_teal">Γαλαζοπράσινο</string>
-    <string name="app_color_cyan">Κυανό</string>
     <string name="app_color_blue">Μπλε</string>
     <string name="app_color_indigo">Λουλακί</string>
     <string name="app_color_purple">Μωβ</string>
     <string name="app_color_pink">Ροζ</string>
+    <string name="app_color_gray">Γκρι</string>
     <string name="controller_automatic">Αυτόματα (ανά παιχνίδι)</string>
     <string name="tv_all_settings">Όλες οι ρυθμίσεις</string>
     <string name="tv_choose_roms_folder">Επιλογή φακέλου ROM</string>

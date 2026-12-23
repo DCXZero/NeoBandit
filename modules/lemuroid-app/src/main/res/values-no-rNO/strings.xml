@@ -195,8 +195,6 @@
     <string name="update_download_failed">Kunne ikke laste ned oppdateringen. Åpner GitHub i stedet.</string>
     <string name="settings_title_language">Språk</string>
     <string name="settings_description_language">Velg språket til appen uavhengig av språket på enheten</string>
-    <string name="settings_title_wallpaper_colors">Bakgrunnsfarger</string>
-    <string name="settings_description_wallpaper_colors">Tilpasser fargene i appen til bakgrunnsbildet (Android 12 og nyere)</string>
     <string name="settings_title_pure_black">Helsvart</string>
     <string name="settings_description_pure_black">Svarte bakgrunner for OLED-skjermer</string>
     <string name="fast_forward_audio_names_normal">Normal</string>
@@ -351,7 +349,6 @@
     <string name="downloads_section_included">Inkludert i appen</string>
     <string name="downloads_section_downloaded">Lastet ned</string>
     <string name="downloads_section_available">Tilgjengelig for nedlasting</string>
-    <string name="setup_wallpaper_colors_message">Tilpass appens farger til bakgrunnsbildet. Du kan endre dette senere i Innstillinger.</string>
     <string name="settings_title_theme">Tema</string>
     <string name="theme_system">Følg systemet</string>
     <string name="theme_dark">Mørkt</string>
@@ -468,7 +465,6 @@
     <string name="video_filter_resolution_message_chosen">Videofilteret %1$s er laget for den opprinnelige oppløsningen og ser kanskje ikke bra ut ved høyere. Bytt filter for %2$s, eller behold det.\nDu kan når som helst endre det under Videofilter.</string>
     <string name="video_filter_keep">Behold</string>
     <string name="settings_title_app_color">Temafarge</string>
-    <string name="app_color_default">Standard</string>
     <string name="app_color_wallpaper">Bakgrunn</string>
     <string name="app_color_wallpaper_vivid">Bakgrunn (livlig)</string>
     <string name="app_color_red">Rød</string>
@@ -476,11 +472,11 @@
     <string name="app_color_yellow">Gul</string>
     <string name="app_color_green">Grønn</string>
     <string name="app_color_teal">Blågrønn</string>
-    <string name="app_color_cyan">Cyan</string>
     <string name="app_color_blue">Blå</string>
     <string name="app_color_indigo">Indigo</string>
     <string name="app_color_purple">Lilla</string>
     <string name="app_color_pink">Rosa</string>
+    <string name="app_color_gray">Grå</string>
     <string name="controller_automatic">Automatisk (per spill)</string>
     <string name="tv_all_settings">Alle innstillinger</string>
     <string name="tv_choose_roms_folder">Velg ROM-mappe</string>

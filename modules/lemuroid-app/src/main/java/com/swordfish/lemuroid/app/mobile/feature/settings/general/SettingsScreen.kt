@@ -33,7 +33,6 @@ import com.swordfish.lemuroid.app.mobile.feature.main.FirstLaunchSetup
 import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
 import com.swordfish.lemuroid.app.mobile.feature.main.navigateToRoute
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_DEFAULT
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_PRESETS
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER_VIVID
@@ -379,14 +378,13 @@ private fun ThemeSetting(navController: NavController) {
     val theme = indexPreferenceState(R.string.pref_key_theme, THEME_SYSTEM, themeValues)
     val presetNames = stringListResource(R.array.app_color_preset_names)
     val colorValues =
-        listOf(APP_COLOR_DEFAULT, APP_COLOR_WALLPAPER, APP_COLOR_WALLPAPER_VIVID) + APP_COLOR_PRESETS.map { it.first }
+        listOf(APP_COLOR_WALLPAPER, APP_COLOR_WALLPAPER_VIVID) + APP_COLOR_PRESETS.map { it.first }
     val colorNames =
         listOf(
-            stringResource(R.string.app_color_default),
             stringResource(R.string.app_color_wallpaper),
             stringResource(R.string.app_color_wallpaper_vivid),
         ) + presetNames
-    val color = indexPreferenceState(R.string.pref_key_app_color, defaultAppColor(context), colorValues)
+    val color = indexPreferenceState(R.string.pref_key_app_color, defaultAppColor(), colorValues)
     LemuroidSettingsMenuLink(
         title = { Text(text = stringResource(id = R.string.settings_title_theme)) },
         subtitle = {

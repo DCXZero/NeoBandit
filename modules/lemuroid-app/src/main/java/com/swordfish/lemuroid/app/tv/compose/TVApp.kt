@@ -156,7 +156,6 @@ import com.swordfish.lemuroid.app.mobile.feature.main.CustomNameDialog
 import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
 import com.swordfish.lemuroid.app.mobile.feature.main.softCornerLight
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_DEFAULT
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_PRESETS
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER_VIVID
@@ -1744,7 +1743,6 @@ private fun ThemeColorRow(onChoice: (TVChoice) -> Unit) {
     val presetNames = stringListResource(R.array.app_color_preset_names)
     val entries =
         buildList {
-            add(APP_COLOR_DEFAULT to stringResource(R.string.app_color_default))
             if (wallpaperColorsSupported()) {
                 add(APP_COLOR_WALLPAPER to stringResource(R.string.app_color_wallpaper))
                 add(APP_COLOR_WALLPAPER_VIVID to stringResource(R.string.app_color_wallpaper_vivid))
@@ -1752,7 +1750,7 @@ private fun ThemeColorRow(onChoice: (TVChoice) -> Unit) {
             APP_COLOR_PRESETS.forEachIndexed { i, (value, _) -> add(value to presetNames[i]) }
         }
     val dots = remember(dark) { entries.map { (value, _) -> appColorScheme(context, value, dark).primary } }
-    val state = indexPreferenceState(R.string.pref_key_app_color, defaultAppColor(context), entries.map { it.first })
+    val state = indexPreferenceState(R.string.pref_key_app_color, defaultAppColor(), entries.map { it.first })
     ChoiceRow(
         stringResource(R.string.settings_title_app_color),
         entries.map { it.second },

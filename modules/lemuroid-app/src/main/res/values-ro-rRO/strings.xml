@@ -183,8 +183,6 @@
     <string name="update_download_failed">Actualizarea nu a putut fi descărcată. Se deschide GitHub.</string>
     <string name="settings_title_language">Limbă</string>
     <string name="settings_description_language">Alege limba aplicației, separat de limba dispozitivului</string>
-    <string name="settings_title_wallpaper_colors">Culorile imaginii de fundal</string>
-    <string name="settings_description_wallpaper_colors">Potrivește culorile aplicației cu imaginea de fundal (Android 12 și mai nou)</string>
     <string name="settings_title_pure_black">Negru pur</string>
     <string name="settings_description_pure_black">Fundaluri negre, pentru ecrane OLED</string>
     <string name="fast_forward_audio_names_normal">Normal</string>
@@ -339,7 +337,6 @@
     <string name="downloads_section_included">Incluse în aplicație</string>
     <string name="downloads_section_downloaded">Descărcate</string>
     <string name="downloads_section_available">Disponibile pentru descărcare</string>
-    <string name="setup_wallpaper_colors_message">Potrivește culorile aplicației cu imaginea de fundal. Poți schimba asta mai târziu din Setări.</string>
     <string name="settings_title_theme">Temă</string>
     <string name="theme_system">Ca sistemul</string>
     <string name="theme_dark">Întunecată</string>
@@ -456,7 +453,6 @@
     <string name="video_filter_resolution_message_chosen">Filtrul video %1$s este făcut pentru rezoluția originală și s-ar putea să nu arate bine la rezoluții mai mari. Schimbă filtrul pentru %2$s sau păstrează-l.\nÎl poți schimba oricând din Filtru video.</string>
     <string name="video_filter_keep">Păstrează</string>
     <string name="settings_title_app_color">Culoarea temei</string>
-    <string name="app_color_default">Implicit</string>
     <string name="app_color_wallpaper">Imagine de fundal</string>
     <string name="app_color_wallpaper_vivid">Imagine de fundal (intens)</string>
     <string name="app_color_red">Roșu</string>
@@ -464,11 +460,11 @@
     <string name="app_color_yellow">Galben</string>
     <string name="app_color_green">Verde</string>
     <string name="app_color_teal">Turcoaz</string>
-    <string name="app_color_cyan">Cyan</string>
     <string name="app_color_blue">Albastru</string>
     <string name="app_color_indigo">Indigo</string>
     <string name="app_color_purple">Mov</string>
     <string name="app_color_pink">Roz</string>
+    <string name="app_color_gray">Gri</string>
     <string name="controller_automatic">Automat (în funcție de joc)</string>
     <string name="tv_all_settings">Toate setările</string>
     <string name="tv_choose_roms_folder">Alege folderul de ROM-uri</string>

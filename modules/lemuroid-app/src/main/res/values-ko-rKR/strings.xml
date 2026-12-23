@@ -197,8 +197,6 @@
     <string name="update_download_failed">업데이트를 다운로드할 수 없습니다. 대신 GitHub를 엽니다.</string>
     <string name="settings_title_language">언어</string>
     <string name="settings_description_language">기기 언어와 별도로 앱 언어를 선택합니다</string>
-    <string name="settings_title_wallpaper_colors">배경화면 색상</string>
-    <string name="settings_description_wallpaper_colors">앱 색상을 배경화면에 맞춥니다 (Android 12 이상)</string>
     <string name="settings_title_pure_black">완전한 검정</string>
     <string name="settings_description_pure_black">OLED 화면용 검정 배경</string>
     <string name="fast_forward_audio_names_normal">보통</string>
@@ -351,7 +349,6 @@
     <string name="downloads_section_included">앱에 포함됨</string>
     <string name="downloads_section_downloaded">다운로드됨</string>
     <string name="downloads_section_available">다운로드 가능</string>
-    <string name="setup_wallpaper_colors_message">앱 색상을 배경화면에 맞춥니다. 나중에 설정에서 바꿀 수 있습니다.</string>
     <string name="settings_title_theme">테마</string>
     <string name="theme_system">시스템 설정 따르기</string>
     <string name="theme_dark">어둡게</string>
@@ -468,7 +465,6 @@
     <string name="video_filter_resolution_message_chosen">%1$s 비디오 필터는 원래 해상도용이라 더 높은 해상도에서는 보기 좋지 않을 수 있습니다. %2$s의 필터를 바꾸거나 그대로 두세요.\n비디오 필터에서 언제든지 바꿀 수 있습니다.</string>
     <string name="video_filter_keep">유지</string>
     <string name="settings_title_app_color">테마 색상</string>
-    <string name="app_color_default">기본값</string>
     <string name="app_color_wallpaper">배경화면</string>
     <string name="app_color_wallpaper_vivid">배경화면(선명하게)</string>
     <string name="app_color_red">빨간색</string>
@@ -476,11 +472,11 @@
     <string name="app_color_yellow">노란색</string>
     <string name="app_color_green">초록색</string>
     <string name="app_color_teal">청록색</string>
-    <string name="app_color_cyan">시안</string>
     <string name="app_color_blue">파란색</string>
     <string name="app_color_indigo">남색</string>
     <string name="app_color_purple">보라색</string>
     <string name="app_color_pink">분홍색</string>
+    <string name="app_color_gray">회색</string>
     <string name="controller_automatic">자동 (게임별)</string>
     <string name="tv_all_settings">모든 설정</string>
     <string name="tv_choose_roms_folder">ROM 폴더 선택</string>
