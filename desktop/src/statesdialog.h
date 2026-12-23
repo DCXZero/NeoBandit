@@ -2,11 +2,13 @@
 // Lemuroid-S.
 #pragma once
 
-#include <QFrame>
 #include <QPixmap>
 
 #include <vector>
 
+#include "veil.h"
+
+class QFrame;
 class QListWidget;
 
 namespace app {
@@ -22,27 +24,25 @@ struct StateSlot {
     bool used = false;
 };
 
-/** The game's states with their pictures, under the button that opens it. It closes by itself, and deletes itself. */
-class StatesPopup : public QFrame {
+/** The game's states with their pictures, in the middle of the darkened window. The game waits. */
+class StatesDialog : public Veil {
     Q_OBJECT
 
 public:
-    /** [onlyUsed]: the empty ones can't be chosen. [current]: chosen at first. */
-    StatesPopup(const std::vector<StateSlot>& states, bool onlyUsed, int current, QWidget* parent);
-    /** With its top left corner here, or as near as it fits on the screen. */
-    void openAt(const QPoint& place);
+    /** [toLoad]: the empty ones can't be chosen. [current]: chosen at first. */
+    StatesDialog(const std::vector<StateSlot>& states, bool toLoad, int current, QWidget* window);
 
 signals:
     void chosen(int slot);
-    void closed();
 
 protected:
-    void hideEvent(QHideEvent* event) override;
+    void mousePressEvent(QMouseEvent* event) override;
     bool eventFilter(QObject* object, QEvent* event) override;
 
 private:
     void choose();
 
+    QFrame* card;
     QListWidget* list;
 };
 

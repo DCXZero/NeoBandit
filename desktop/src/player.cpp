@@ -135,8 +135,8 @@ void Player::setPlay(PlaySettings settings) {
         const auto& system = *session->game().system;
         if (play.filterFor(system) != before.filterFor(system)) session->setFilter(play.filterFor(system));
         session->setAutoSave(play.autoSave);
-        engine().setHalfFrameRate(play.halfFrameRate);
-        if (play.halfFrameRate != before.halfFrameRate) framesTimed = 0;
+        engine().setMaxFps(play.maxFps);
+        if (play.maxFps != before.maxFps) framesTimed = 0;
         if (fastForward) engine().setFrameSpeed(play.fastForwardSpeed);
         applySound();
         applyRumble();
@@ -401,7 +401,7 @@ void Player::doOpen(const Launch& launch) {
         path = QString::fromStdString(launch.path);
         cheats.clear();
         pausedByUser = paused = fastForward = fastHeld = fastLocked = runOnce = false;
-        engine().setHalfFrameRate(play.halfFrameRate);
+        engine().setMaxFps(play.maxFps);
         applySound();
         applyRumble();
         fpsLine.clear();
@@ -528,7 +528,7 @@ void Player::present() {
         const double rate = framesTimed / spent.count();
         if (play.fps != PlaySettings::Fps::Off) fpsLine = fpsText(spent.count(), emulated - emulatedBefore, pictures - picturesBefore, gameFps);
         // Vertical sync turned off in the driver's settings, or not working: the clock sets the pace.
-        if (vsync && !fastForward && !play.halfFrameRate && rate > refreshRate * 1.1) {
+        if (vsync && !fastForward && rate > refreshRate * 1.1) {
             logLine("The screen doesn't set the pace (" + std::to_string(rate) + " frames per second)");
             vsync = false;
             engine().setScreenRefreshRate(0);

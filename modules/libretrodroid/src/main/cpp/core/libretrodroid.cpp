@@ -363,6 +363,8 @@ void LibretroDroid::create(
     audioVolume = 1.0f;
     frameSpeed = 1;
     halfFrameRate = false;
+    maxFps = 0;
+    picturePace = nullptr;
 
     core = std::make_unique<Core>(soFilePath);
 
@@ -641,6 +643,40 @@ VideoLayout::Bounds LibretroDroid::getPictureBounds() {
     return video ? video->getLayout().getBounds() : VideoLayout::Bounds {};
 }
 
+size_t LibretroDroid::pacedRuns(unsigned speed) {
+    const double gameRate = targetFps.load() * speed;
+    bool follow = maxFps > 0 && gameRate > 0.0;
+    if (follow && speed > 1) {
+        // A device busy most of the time shows fewer pictures instead, to reach the speed.
+        const double busy = fastForwardRunSeconds * gameRate;
+        fastEnough = busy < (fastEnough ? 0.75 : 0.5);
+        follow = maxFps > 30 && fastEnough;
+    } else {
+        fastEnough = true;
+        // One frame a second more or less isn't worth dropping any.
+        follow = follow && maxFps + 1.0 < gameRate;
+    }
+    if (!follow) {
+        picturePace = nullptr;
+        return 0;
+    }
+
+    double rate = std::min(double(maxFps), gameRate);
+    // More than the screen shows would be for nothing. Near its rate, the screen sets the pace.
+    if (screenRefreshRate > 1.0f && rate > screenRefreshRate - 1.0) rate = std::min(double(screenRefreshRate), gameRate);
+    if (!picturePace || std::abs(pictureRate - rate) > 0.01) {
+        pictureRate = rate;
+        framesOwed = 0.0;
+        picturePace = std::make_unique<FPSSync>(rate, screenRefreshRate);
+    }
+    // Too slow: it's better to skip those pictures, as in step().
+    const unsigned late = std::min(picturePace->advanceFrames(), speed > 1 ? 1u : 2u);
+    framesOwed += late * gameRate / rate;
+    const auto runs = std::max(std::floor(framesOwed + 1e-6), 1.0);
+    framesOwed -= runs;
+    return static_cast<size_t>(runs);
+}
+
 void LibretroDroid::step() {
     std::lock_guard<std::mutex> lock(coreLock);
 
@@ -650,8 +686,16 @@ void LibretroDroid::step() {
 
     LOGD("Stepping into retro_run()");
 
+    // One value for the whole step: the UI thread changes it.
+    const unsigned speed = frameSpeed;
+    const bool fastForwarding = speed > 1;
+    const size_t paced = pacedRuns(speed);
+
     unsigned frames = 1;
-    if (fpsSync) {
+    if (paced > 0) {
+        // The other one starts afresh when it's back.
+        if (fpsSync) fpsSync->reset();
+    } else if (fpsSync) {
         unsigned requestedFrames = fpsSync->advanceFrames();
 
         // If the application runs too slow it's better to just skip those frames.
@@ -668,13 +712,12 @@ void LibretroDroid::step() {
     // about 30 fps whatever the speed (x2 to x8) and with or without 30 fps mode. All other frames
     // run with video disabled, which saves GPU work and battery. On steps without a new picture the
     // screen simply shows the previous one again.
-    // One value for the whole step: the UI thread changes it.
-    const unsigned speed = frameSpeed;
-    const bool fastForwarding = speed > 1;
     const auto stepStart = std::chrono::steady_clock::now();
     size_t totalRuns = frames * speed;
     bool showNewPicture = true;
-    if (fastForwarding) {
+    if (paced > 0) {
+        totalRuns = paced;
+    } else if (fastForwarding) {
         // No catch-up frames: fast-forward already runs as fast as it can, and multiplying them by
         // the speed made steps long, with few pictures far apart, on devices that can't reach it.
         const unsigned framesPerStep = halfFrameRate ? 2u : 1u;
@@ -690,10 +733,9 @@ void LibretroDroid::step() {
 
         showNewPicture = stepStart - lastFastForwardPicture >= FAST_FORWARD_PICTURE_INTERVAL;
         if (showNewPicture) lastFastForwardPicture = stepStart;
-    } else {
-        // The next fast-forward measures its speed afresh (another scene, or another game).
-        fastForwardRunSeconds = 0.0;
     }
+    // The next fast-forward measures its speed afresh (another scene, or another game).
+    if (!fastForwarding) fastForwardRunSeconds = 0.0;
     const uint32_t picturesBefore = newPictures.load();
     keptSkippedPicture = false;
     // Only a step that shows a picture needs one from its skipped runs (fast-forward steps between
@@ -703,7 +745,7 @@ void LibretroDroid::step() {
         // Lemuroid-S 30 fps mode: like fast-forward, only the last frame of each step is drawn.
         skipVideoForCurrentRun =
             (fastForwarding && (!showNewPicture || i + 1 < totalRuns)) ||
-            (!fastForwarding && halfFrameRate && i + 1 < totalRuns);
+            ((paced > 0 || halfFrameRate) && !fastForwarding && i + 1 < totalRuns);
         Environment::getInstance().setVideoEnabled(!skipVideoForCurrentRun);
         input.startRun();
         core->retro_run();
@@ -738,7 +780,9 @@ void LibretroDroid::step() {
         video->renderFrame(fastForwarding);
     }
 
-    if (fpsSync) {
+    if (paced > 0) {
+        picturePace->wait();
+    } else if (fpsSync) {
         fpsSync->wait();
     }
 
@@ -798,6 +842,11 @@ void LibretroDroid::setHalfFrameRate(bool enabled) {
     if (halfFrameRate == enabled) return;
     halfFrameRate = enabled;
     rebuildFpsSync();
+}
+
+void LibretroDroid::setMaxFps(unsigned fps) {
+    std::lock_guard<std::mutex> lock(coreLock);
+    maxFps = fps;
 }
 
 /** Lemuroid-S: the display switched to another refresh rate while playing. */

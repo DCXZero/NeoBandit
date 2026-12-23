@@ -25,6 +25,9 @@ const std::vector<std::pair<QString, QString>>& videoFilters();
 /** Their names, from 0 (low). */
 const QStringList& hdQualities();
 /** By PlaySettings::Fps. */
+/** 0: automatic. */
+const std::vector<int>& maxFpsChoices();
+QString maxFpsName(int fps);
 const QStringList& fpsModes();
 
 /** The settings. Each change is kept at once; the signals tell the parts that show it now. */

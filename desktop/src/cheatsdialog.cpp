@@ -14,7 +14,6 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QMenu>
-#include <QMessageBox>
 #include <QPlainTextEdit>
 #include <QPushButton>
 #include <QSaveFile>
@@ -26,6 +25,8 @@
 
 #include <algorithm>
 
+#include "messages.h"
+
 namespace cheats = lemuroid::cheats;
 
 namespace app {
@@ -35,14 +36,9 @@ namespace {
 constexpr int NUMBER_ROLE = Qt::UserRole;
 constexpr qint64 LARGEST_FILE = 4 * 1024 * 1024;
 
-QLabel* warning() {
-    auto* label = new QLabel("Cheats can corrupt your saves. Make a save state before turning one on.\n"
-                             "It is recommended to turn on only one at a time. Some cheats may stay active until you restart the game.");
-    label->setObjectName("cheatsWarning");
-    label->setWordWrap(true);
-    label->setFrameShape(QFrame::StyledPanel);
-    label->setContentsMargins(8, 6, 8, 6);
-    return label;
+QFrame* warning() {
+    return warningBox("Cheats can corrupt your saves. Make a save state before turning one on.\n"
+                      "It is recommended to turn on only one at a time. Some cheats may stay active until you restart the game.");
 }
 
 QLineEdit* searchLine() {
@@ -322,8 +318,8 @@ void CheatsDialog::remove() {
     if (chosen.empty()) return;
     const bool own = std::ranges::any_of(chosen, [](const auto& cheat) { return cheat.custom; });
     const auto what = chosen.size() == 1 ? "\"" + QString::fromStdString(chosen.front().description) + "\"" : QString("the %1 selected cheats").arg(chosen.size());
-    if (QMessageBox::question(this, "Delete", "Delete " + what + "?\n" +
-            (own ? "Cheats you added or imported can't be restored." : "You can bring them back with Restore RetroArch cheats.")) != QMessageBox::Yes) return;
+    if (!confirm(this, "Delete", "Delete " + what + "?\n" +
+            (own ? "Cheats you added or imported can't be restored." : "You can bring them back with Restore RetroArch cheats."), "Delete")) return;
     change(cheats::removeCheats(store.cheats(), chosen));
 }
 

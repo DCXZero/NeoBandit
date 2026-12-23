@@ -1,16 +1,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Lemuroid-S.
-#include "statespopup.h"
+#include "statesdialog.h"
 
+#include <QHBoxLayout>
 #include <QKeyEvent>
+#include <QLabel>
 #include <QListWidget>
+#include <QMouseEvent>
 #include <QPainter>
 #include <QPainterPath>
-#include <QScreen>
 #include <QStyledItemDelegate>
+#include <QToolButton>
 #include <QVBoxLayout>
 
 #include <algorithm>
+
+#include "theme.h"
 
 namespace app {
 
@@ -19,14 +24,14 @@ namespace {
 enum Role { SlotRole = Qt::UserRole, WhenRole, PictureRole };
 
 constexpr int COLUMNS = 3, MARGIN = 6, GAP = 4;
-constexpr QSize PICTURE(168, 126);
+constexpr QSize SMALLEST(128, 96), BIGGEST(256, 192);
 
 class StateDelegate : public QStyledItemDelegate {
 public:
-    using QStyledItemDelegate::QStyledItemDelegate;
+    StateDelegate(QSize picture, QObject* parent) : QStyledItemDelegate(parent), size(picture) {}
 
     QSize sizeHint(const QStyleOptionViewItem& option, const QModelIndex&) const override {
-        return {PICTURE.width() + 2 * MARGIN, PICTURE.height() + 2 * option.fontMetrics.height() + 3 * MARGIN};
+        return {size.width() + 2 * MARGIN, size.height() + 2 * option.fontMetrics.height() + 3 * MARGIN};
     }
 
     void paint(QPainter* painter, const QStyleOptionViewItem& option, const QModelIndex& index) const override {
@@ -39,7 +44,7 @@ public:
             painter->setBrush(colors.color(QPalette::Active, selected ? QPalette::Highlight : QPalette::Midlight));
             painter->drawRoundedRect(option.rect, 7, 7);
         }
-        const QRect area(option.rect.topLeft() + QPoint(MARGIN, MARGIN), PICTURE);
+        const QRect area(option.rect.topLeft() + QPoint(MARGIN, MARGIN), size);
         QPainterPath shape;
         shape.addRoundedRect(area, 4, 4);
         painter->setClipPath(shape);
@@ -69,84 +74,99 @@ public:
                           option.fontMetrics.elidedText(index.data(WhenRole).toString(), Qt::ElideRight, text.width()));
         painter->restore();
     }
+
+private:
+    /** Of each picture. */
+    const QSize size;
 };
 
 } // namespace
 
-StatesPopup::StatesPopup(const std::vector<StateSlot>& states, bool onlyUsed, int current, QWidget* parent)
-        : QFrame(parent, Qt::Popup), list(new QListWidget) {
+StatesDialog::StatesDialog(const std::vector<StateSlot>& states, bool toLoad, int current, QWidget* window)
+        : Veil(window), card(new QFrame), list(new QListWidget) {
     setAttribute(Qt::WA_DeleteOnClose);
-    // Its own button closes it, and doesn't open it again.
-    setAttribute(Qt::WA_NoMouseReplay);
-    setObjectName("popup");
-    list->setItemDelegate(new StateDelegate(list));
+    setWindowModality(Qt::WindowModal);
+    setWindowTitle(toLoad ? "Load state" : "Save state");
+    card->setObjectName("card");
+    auto* title = new QLabel(windowTitle());
+    auto font = title->font();
+    font.setPointSizeF(font.pointSizeF() * 1.35);
+    font.setBold(true);
+    title->setFont(font);
+    auto* close = new QToolButton;
+    close->setIcon(icon("close"));
+    close->setFocusPolicy(Qt::NoFocus);
+    close->setToolTip("Close");
+    connect(close, &QToolButton::clicked, this, &QDialog::reject);
+
+    // As big as the window lets them.
+    list->setObjectName("states");
+    list->ensurePolished();
+    const int rows = (int(states.size()) + COLUMNS - 1) / COLUMNS;
+    const QSize around(2 * MARGIN + GAP, 2 * list->fontMetrics().height() + 3 * MARGIN + GAP);
+    const QSize room((window->width() - 80) / COLUMNS - around.width(), (window->height() - 130) / rows - around.height());
+    const auto picture = QSize(4, 3).scaled(room, Qt::KeepAspectRatio).expandedTo(SMALLEST).boundedTo(BIGGEST);
+    list->setItemDelegate(new StateDelegate(picture, list));
     list->setViewMode(QListView::IconMode);
     list->setMovement(QListView::Static);
     list->setResizeMode(QListView::Adjust);
     list->setUniformItemSizes(true);
+    list->setGridSize(picture + around);
     list->setFrameShape(QFrame::NoFrame);
-    list->setObjectName("states");
     list->setMouseTracking(true);
     list->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    list->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    const int full = rows * (picture + around).height() + GAP, height = std::min(full, std::max(160, window->height() - 100));
+    list->setVerticalScrollBarPolicy(height < full ? Qt::ScrollBarAlwaysOn : Qt::ScrollBarAlwaysOff);
+    list->setFixedSize(COLUMNS * (picture + around).width() + GAP + (height < full ? 14 : 0), height);
     for (const auto& state : states) {
         auto* item = new QListWidgetItem(state.name, list);
         item->setData(SlotRole, state.slot);
         item->setData(WhenRole, state.when);
         item->setData(PictureRole, state.picture);
-        if (onlyUsed && !state.used) item->setFlags(Qt::NoItemFlags);
+        if (toLoad && !state.used) item->setFlags(Qt::NoItemFlags);
         else if (state.slot == current || list->currentItem() == nullptr) list->setCurrentItem(item);
     }
-    auto* layout = new QVBoxLayout(this);
-    layout->setContentsMargins(6, 6, 6, 6);
-    layout->addWidget(list);
-    list->ensurePolished();
-    const QSize cell(PICTURE.width() + 2 * MARGIN + GAP, PICTURE.height() + 2 * list->fontMetrics().height() + 3 * MARGIN + GAP);
-    list->setGridSize(cell);
-    const int rows = (int(states.size()) + COLUMNS - 1) / COLUMNS;
-    list->setFixedSize(COLUMNS * cell.width() + GAP, rows * cell.height() + GAP);
-    connect(list, &QListWidget::itemClicked, this, &StatesPopup::choose);
+    connect(list, &QListWidget::itemClicked, this, &StatesDialog::choose);
     list->installEventFilter(this);
-}
 
-void StatesPopup::openAt(const QPoint& place) {
-    const auto* screen = parentWidget()->screen();
-    const auto room = screen->availableGeometry();
-    adjustSize();
-    if (height() > room.height()) {
-        // A small screen.
-        list->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
-        list->setFixedSize(list->width() + 14, list->height() - (height() - room.height()));
-        adjustSize();
-    }
-    move(std::clamp(place.x(), room.left(), std::max(room.left(), room.right() - width())),
-         std::clamp(place.y(), room.top(), std::max(room.top(), room.bottom() - height())));
-    show();
+    auto* top = new QHBoxLayout;
+    top->setContentsMargins(MARGIN, 0, 0, 0);
+    top->addWidget(title, 1);
+    top->addWidget(close);
+    auto* inside = new QVBoxLayout(card);
+    inside->setContentsMargins(14, 10, 14, 12);
+    inside->addLayout(top);
+    inside->addWidget(list);
+    auto* layout = new QVBoxLayout(this);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->addWidget(card, 0, Qt::AlignCenter);
+    // The window's size, however small it is.
+    layout->setSizeConstraint(QLayout::SetNoConstraint);
     list->setFocus();
 }
 
-void StatesPopup::choose() {
+void StatesDialog::choose() {
     const auto* item = list->currentItem();
     if (item == nullptr || !(item->flags() & Qt::ItemIsEnabled)) return;
     const int slot = item->data(SlotRole).toInt();
-    close();
+    accept();
     emit chosen(slot);
 }
 
-void StatesPopup::hideEvent(QHideEvent* event) {
-    QFrame::hideEvent(event);
-    emit closed();
+void StatesDialog::mousePressEvent(QMouseEvent* event) {
+    // Outside of it.
+    if (!card->geometry().contains(event->position().toPoint())) reject();
 }
 
-bool StatesPopup::eventFilter(QObject* object, QEvent* event) {
-    if (event->type() == QEvent::KeyPress) {
+bool StatesDialog::eventFilter(QObject* object, QEvent* event) {
+    if (object == list && event->type() == QEvent::KeyPress) {
         const auto& key = *static_cast<QKeyEvent*>(event);
         if (key.key() == Qt::Key_Return || key.key() == Qt::Key_Enter || key.key() == Qt::Key_Space) {
             if (!key.isAutoRepeat()) choose();
             return true;
         }
     }
-    return QFrame::eventFilter(object, event);
+    return Veil::eventFilter(object, event);
 }
 
 } // namespace app

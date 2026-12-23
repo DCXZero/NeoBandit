@@ -37,7 +37,8 @@ struct PlaySettings {
     VideoFilter filter;
     /** By system (its database name): those with a filter of their own. */
     std::map<std::string, VideoFilter> systemFilters;
-    bool halfFrameRate = false;
+    /** Pictures a second; 0: automatic (see LibretroDroid::setMaxFps). */
+    unsigned maxFps = 0;
     /** 0 to 1; and how much of it is left in fast-forward. */
     float volume = 1, fastForwardVolume = 1;
     unsigned fastForwardSpeed = 4;

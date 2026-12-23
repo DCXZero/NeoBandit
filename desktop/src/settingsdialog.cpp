@@ -16,7 +16,6 @@
 #include <QHeaderView>
 #include <QLabel>
 #include <QListWidget>
-#include <QMessageBox>
 #include <QPushButton>
 #include <QScrollArea>
 #include <QSlider>
@@ -31,6 +30,7 @@
 #include "bios/bios.h"
 #include "coreoptions/coreoptions.h"
 #include "covers.h"
+#include "messages.h"
 #include "texts.h"
 
 namespace catalog = lemuroid::catalog;
@@ -49,6 +49,14 @@ const QStringList& hdQualities() {
     static const QStringList names = {"Low", "Medium", "High"};
     return names;
 }
+
+const std::vector<int>& maxFpsChoices() {
+    // The usual screens' rates. Fast-forward is at most x8: 480 pictures a second in most games.
+    static const std::vector<int> all = {0, 30, 60, 75, 90, 120, 144, 165, 180, 200, 240, 300, 360, 480};
+    return all;
+}
+
+QString maxFpsName(int fps) { return fps == 0 ? QString("Automatic") : QString::number(fps); }
 
 const QStringList& fpsModes() {
     static const QStringList names = {"Off", "FPS and speed", "Detailed"};
@@ -295,8 +303,8 @@ QWidget* SettingsDialog::generalPage() {
     auto* reset = new QPushButton("Reset all settings...");
     reset->setAutoDefault(false);
     connect(reset, &QPushButton::clicked, this, [this] {
-        if (QMessageBox::question(this, "Reset all settings", "Set every setting back to its default, the controls and the systems' included?\n\n"
-                "Your games folders, favorites, play time, saves and covers are kept.") != QMessageBox::Yes) return;
+        if (!confirm(this, "Reset all settings", "Set every setting back to its default, the controls and the systems' included?\n\n"
+                "Your games folders, favorites, play time, saves and covers are kept.", "Reset")) return;
         emit resetAll();
         // It still shows the old ones.
         close();
@@ -346,7 +354,11 @@ QWidget* SettingsDialog::videoPage() {
     form->addRow("HD mode quality", choice(qualities, settings.hdQuality(), [this](const QVariant& quality) { settings.setHdQuality(quality.toInt()); }));
     form->addRow("", note("Each system can have a filter of its own, in Filter and artwork."));
     form->addRow("", check("Start games in full screen", settings.startFullscreen(), [this](bool on) { settings.setStartFullscreen(on); }));
-    form->addRow("", check("30 FPS mode: lighter, and saves battery", settings.halfFrameRate(), [this](bool on) { settings.setHalfFrameRate(on); }));
+    std::vector<std::pair<QVariant, QString>> limits;
+    for (const int fps : maxFpsChoices()) limits.emplace_back(fps, maxFpsName(fps));
+    form->addRow("Max FPS", choice(limits, settings.maxFps(), [this](const QVariant& fps) { settings.setMaxFps(fps.toInt()); }));
+    form->addRow("", note("30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75): more only makes fast-forward smoother, "
+                          "up to what your screen shows. The game's speed never changes."));
     std::vector<std::pair<QVariant, QString>> modes;
     for (int i = 0; i < int(fpsModes().size()); i++) modes.emplace_back(i, fpsModes()[i]);
     form->addRow("Show FPS", choice(modes, settings.fpsMode(), [this](const QVariant& mode) { settings.setFpsMode(mode.toInt()); }));
@@ -405,14 +417,16 @@ QWidget* SettingsDialog::bySystemPage() {
     scroll->setWidgetResizable(true);
     scroll->setFrameShape(QFrame::NoFrame);
     scroll->setWidget(table);
-    auto* resetFilters = plainButton("Reset filters");
+    auto* resetFilters = plainButton("Reset all video filters...");
     connect(resetFilters, &QPushButton::clicked, this, [this, filters] {
+        if (!confirm(this, "Reset all video filters", "Set the video filter of every system back to Default?", "Reset")) return;
         settings.clearSystemFilters();
         for (auto* each : filters) each->setCurrentIndex(0);
         emit playChanged();
     });
-    auto* resetArtwork = plainButton("Reset artwork");
+    auto* resetArtwork = plainButton("Reset all artwork types...");
     connect(resetArtwork, &QPushButton::clicked, this, [this, kinds] {
+        if (!confirm(this, "Reset all artwork types", "Set the artwork type of every system back to Default?", "Reset")) return;
         settings.clearSystemArtworks();
         for (auto* each : kinds) each->setCurrentIndex(0);
         emit coversChanged();
@@ -461,15 +475,17 @@ QWidget* SettingsDialog::coresPage() {
     list->setCurrentRow(playing != nullptr && now != systems.end() ? int(now - systems.begin()) : 1);
     layout->addWidget(list);
     layout->addWidget(scroll, 1);
-    auto* one = plainButton("Reset this system");
+    auto* one = plainButton("Reset this system...");
     connect(one, &QPushButton::clicked, this, [this, systems, list, show] {
         const int row = list->currentRow();
-        if (row >= 0 && systems[size_t(row)] != nullptr) resetSystem(*systems[size_t(row)]);
+        const auto* system = row >= 0 ? systems[size_t(row)] : nullptr;
+        if (system == nullptr || !confirm(this, "Reset this system", "Set the core settings of " + systemName(*system) + " back to their defaults?", "Reset")) return;
+        resetSystem(*system);
         show(row);
     });
     auto* all = plainButton("Reset every system...");
     connect(all, &QPushButton::clicked, this, [this, systems, list, show] {
-        if (QMessageBox::question(this, "Reset every system", "Set the core settings of every system back to their defaults?") != QMessageBox::Yes) return;
+        if (!confirm(this, "Reset every system", "Set the core settings of every system back to their defaults?", "Reset")) return;
         for (const auto* system : systems) if (system != nullptr) resetSystem(*system);
         show(list->currentRow());
     });
@@ -550,11 +566,11 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
             row->addWidget(choice);
             page->addLayout(row);
         }
-        if (setting.description) if (const auto more = text(*setting.description); !more.isEmpty()) page->addWidget(note(more));
+        if (setting.description) if (const auto more = text(*setting.description); !more.isEmpty()) page->addWidget(warningBox(more));
     }
     if (anyRestart) {
         page->addSpacing(8);
-        page->addWidget(note("* Needs a game restart"));
+        page->addWidget(warningBox("* Needs a game restart"));
     }
 }
 

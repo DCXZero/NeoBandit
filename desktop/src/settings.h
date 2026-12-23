@@ -81,10 +81,11 @@ public:
     /** PlaySettings::Fps. */
     int fpsMode() const { return qBound(0, store.value("video/fpsMode", 0).toInt(), 2); }
     void setFpsMode(int mode) { store.setValue("video/fpsMode", mode); }
-    bool fpsOnRight() const { return store.value("video/fpsOnRight", false).toBool(); }
+    bool fpsOnRight() const { return store.value("video/fpsOnRight", true).toBool(); }
     void setFpsOnRight(bool on) { store.setValue("video/fpsOnRight", on); }
-    bool halfFrameRate() const { return store.value("video/halfFrameRate", false).toBool(); }
-    void setHalfFrameRate(bool on) { store.setValue("video/halfFrameRate", on); }
+    /** 0: automatic. */
+    int maxFps() const { return qMax(0, store.value("video/maxFps", 0).toInt()); }
+    void setMaxFps(int fps) { store.setValue("video/maxFps", fps); }
     bool pauseInBackground() const { return store.value("video/pauseInBackground", false).toBool(); }
     void setPauseInBackground(bool on) { store.setValue("video/pauseInBackground", on); }
     /** 0 to 100. */
@@ -123,7 +124,7 @@ public:
         const auto systems = store.childKeys();
         store.endGroup();
         for (const auto& system : systems) result.systemFilters[system.toStdString()] = withQuality(systemFilter(system));
-        result.halfFrameRate = halfFrameRate();
+        result.maxFps = unsigned(maxFps());
         result.volume = float(volume()) / 100;
         const auto sound = fastForwardSound();
         result.fastForwardVolume = sound == "mute" ? 0.0f : sound == "lower" ? float(fastForwardVolume()) / 100 : 1.0f;

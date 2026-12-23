@@ -16,6 +16,7 @@
 #include <algorithm>
 
 #include "keys.h"
+#include "messages.h"
 #include "texts.h"
 #include "touch/layout.h"
 
@@ -293,10 +294,11 @@ ControlsPage::ControlsPage(Settings& settings, const std::vector<Controls::Gamep
     message->setWordWrap(true);
     message->setMinimumHeight(message->fontMetrics().lineSpacing() * 2);
     const auto reset = [this](const QString& name, bool keyboard) {
-        auto* button = new QPushButton(name);
+        auto* button = new QPushButton(name + "...");
         button->setAutoDefault(false);
-        connect(button, &QPushButton::clicked, this, [this, keyboard] {
+        connect(button, &QPushButton::clicked, this, [this, name, keyboard] {
             cancel();
+            if (!confirm(this, name, keyboard ? QString("Set every key back to its default?") : "Set every button of " + devices->currentText() + " back to its default?", "Reset")) return;
             bindings(keyboard) = keyboard ? defaultKeys() : defaultButtons();
             store(keyboard);
             message->setText(keyboard ? "The keyboard has its default keys again." : "The gamepad has its default buttons again.");

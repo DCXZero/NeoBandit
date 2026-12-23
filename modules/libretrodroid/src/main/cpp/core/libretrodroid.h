@@ -156,6 +156,11 @@ public:
 
     void setFrameSpeed(unsigned int speed);
     void setHalfFrameRate(bool enabled);
+    /**
+     * Lemuroid-S: the most pictures shown a second, for computers; the game keeps its speed. Over 30 it's
+     * also how many fast-forward shows, if the device can. 0: every one, and about 30 in fast-forward.
+     */
+    void setMaxFps(unsigned fps);
     void setScreenRefreshRate(float refreshRate);
 
     void setAudioEnabled(bool enabled);
@@ -195,6 +200,14 @@ private:
     std::atomic<unsigned int> frameSpeed { 1 };
     // Lemuroid-S: 30 fps mode: one picture every two frames.
     bool halfFrameRate = false;
+
+    // Lemuroid-S: see setMaxFps. The pace of the pictures, and the game's frames owed to the next one.
+    unsigned maxFps = 0;
+    std::unique_ptr<FPSSync> picturePace;
+    double pictureRate = 0.0, framesOwed = 0.0;
+    bool fastEnough = true;
+    /** The frames of a step at that pace; 0: it isn't the one to follow now. */
+    size_t pacedRuns(unsigned speed);
     void rebuildFpsSync();
     std::atomic<bool> audioEnabled { true };
     std::atomic<float> audioVolume { 1.0f };

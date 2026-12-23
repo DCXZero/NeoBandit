@@ -101,7 +101,7 @@ const char* const STYLE = R"(
 
     QToolBar { background: @window; border: 0; border-bottom: 1px solid @line; padding: 2px 8px; spacing: 2px; }
     QToolButton { border: 0; border-radius: 6px; padding: 5px 8px; background: transparent; color: @text; }
-    QToolBar QToolButton { min-width: 58px; padding: 3px 8px; }
+    QToolBar QToolButton { min-width: 60px; padding: 8px 6px; }
     QToolButton:hover { background: @hover; }
     QToolButton:pressed, QToolButton:checked { background: @raised; }
     QToolButton:disabled { color: @disabled; }
@@ -111,7 +111,7 @@ const char* const STYLE = R"(
     QListWidget#sidebar::item { padding: 4px 8px; border-radius: 6px; }
     QListWidget#sidebar::item:hover:enabled:!selected { background: @hover; }
     QListWidget#sidebar::item:selected { background: @highlight; color: @highlightedText; }
-    QFrame#popup { background: @window; border: 1px solid @line; }
+    QFrame#card { background: @window; border: 1px solid @line; border-radius: 12px; }
     QListWidget#states { background: @window; outline: 0; }
     QSplitter::handle { background: @line; }
     QStatusBar { background: @window; color: @muted; border-top: 1px solid @line; }

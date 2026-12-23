@@ -75,6 +75,7 @@ struct Options {
     std::optional<std::pair<unsigned, int>> expectSram;
     std::vector<std::pair<unsigned, int>> expectRam;
     unsigned speed = 1;
+    unsigned maxFps = 0;
     std::optional<unsigned> newSurface;
     std::vector<std::pair<unsigned, libretrodroid::ShaderManager::Type>> newShaders;
     std::optional<std::string> refusedState;
@@ -102,6 +103,7 @@ struct Options {
         "  --gles 2|3             OpenGL ES version given to the engine (default 3)\n"
         "  --shader NAME          default crt lcd sharp cut cut2 cut3 scale2x xbr (default: default)\n"
         "  --speed N              fast-forward speed (default 1)\n"
+        "  --max-fps N            fewer pictures a second, or more in fast-forward; checks how many there are\n"
         "  --new-surface F        before frame F, the screen is made again as after a lost graphics context\n"
         "  --new-shader F:NAME    before frame F, the video filter changes, repeatable\n"
         "  --refused-state FILE   fail unless this save state is refused, before the first frame\n"
@@ -203,6 +205,7 @@ Options parseOptions(int argc, char** argv) {
             options.glesVersion = parseUnsigned(value(), "--gles");
             if (options.glesVersion != 2 && options.glesVersion != 3) usage("--gles takes 2 or 3");
         }
+        else if (arg == "--max-fps") options.maxFps = parseUnsigned(value(), "--max-fps");
         else if (arg == "--speed") options.speed = std::max(1u, parseUnsigned(value(), "--speed"));
         else if (arg == "--new-surface") options.newSurface = parseUnsigned(value(), "--new-surface");
         else if (arg == "--new-shader") {
@@ -481,13 +484,14 @@ public:
         double fps = 0.0;
         engine.getFrameCounters(&emulated, &pictures, &fps);
         // The screen runs at the game's rate: one core frame per step, no waiting (as fast as it can).
-        engine.setScreenRefreshRate(float(fps));
+        engine.setScreenRefreshRate(options.maxFps > 0 ? 1000.0f : float(fps));
         std::printf("game: %.4f fps, aspect %.4f\n", fps, engine.getAspectRatio());
 
         engine.onSurfaceCreated();
         engine.onSurfaceChanged(options.width, options.height);
         engine.resume();
         engine.setFrameSpeed(options.speed);
+        engine.setMaxFps(options.maxFps);
 
         if (options.sramIn) {
             auto bytes = readFile(*options.sramIn);
@@ -509,6 +513,8 @@ public:
         std::vector<uint64_t> recorded;
 
         Picture last;
+        double dueFrames = 0.0;
+        const auto start = std::chrono::steady_clock::now();
         for (unsigned frame = 0; frame < options.frames; frame++) {
             if (options.checkState && frame == stateFrame) {
                 state = takeBytes(engine.serializeState());
@@ -521,6 +527,11 @@ public:
             }
             for (const auto& [changeFrame, shader] : options.newShaders) {
                 if (changeFrame == frame) engine.setShaderConfig({ shader, {} });
+            }
+            if (options.maxFps > 0) {
+                // Games can change their rate.
+                engine.getFrameCounters(&emulated, &pictures, &fps);
+                dueFrames += fps * options.speed / options.maxFps;
             }
             last = runFrame(frame);
             // The game's picture must be there at once: a filter change shows no black frame.
@@ -543,6 +554,14 @@ public:
 
         bool passed = true;
 
+        if (options.maxFps > 0) {
+            // The game keeps its speed, or fast-forward's, whatever the number of pictures.
+            const std::chrono::duration<double> spent = std::chrono::steady_clock::now() - start;
+            const double pace = options.frames / spent.count(), speed = emulated / dueFrames;
+            const bool ok = std::abs(pace / options.maxFps - 1.0) < 0.06 && std::abs(speed - 1.0) < 0.06;
+            std::printf("check max fps: %s (%.1f pictures a second, %.2f of the speed)\n", ok ? "ok" : "FAILED", pace, speed);
+            passed &= ok;
+        }
         if (options.expectPicture) {
             size_t colours = last.colours();
             bool ok = pictures > 0 && colours > 1;

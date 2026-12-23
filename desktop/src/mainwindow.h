@@ -20,8 +20,9 @@
 #include "library.h"
 #include "player.h"
 #include "settings.h"
-#include "statespopup.h"
+#include "statesdialog.h"
 #include "updates.h"
+#include "veil.h"
 
 class QActionGroup;
 class QKeyEvent;
@@ -32,7 +33,6 @@ class QSlider;
 class QSplitter;
 class QStackedWidget;
 class QToolBar;
-class QToolButton;
 
 namespace app {
 
@@ -145,8 +145,6 @@ private:
     QList<QAction*> libraryButtons, gameButtons;
     QAction* continueButton = nullptr;
     QAction* pauseButton = nullptr;
-    QToolButton* saveButton = nullptr;
-    QToolButton* loadButton = nullptr;
     QLabel* heading = nullptr;
     DetailsPanel* details = nullptr;
     QAction* detailsAction = nullptr;
@@ -169,7 +167,7 @@ private:
     QAction* keysAction = nullptr;
     QAction* pauseAction = nullptr;
     QAction* systemFilterAction = nullptr;
-    QAction* halfRateAction = nullptr;
+    QActionGroup* maxFpsActions = nullptr;
     QAction* fpsRightAction = nullptr;
     QAction* fullscreenAction = nullptr;
     QAction* fastForwardAction = nullptr;
@@ -187,6 +185,8 @@ private:
     std::vector<std::pair<QAction*, Action>> keyedActions;
     QStringList keyedTexts;
 
+    /** While a game opens. */
+    LoadingVeil* loading = nullptr;
     /** Games asked for that haven't ended. */
     int launches = 0;
     bool playing = false, keyboardGame = false, touchGame = false;
@@ -197,7 +197,6 @@ private:
     /** Until the app closes. */
     bool muted = false;
     int disk = 0, disks = 0;
-    QPointer<StatesPopup> statesPopup;
     bool fastForwardLocked = false, canFastForward = false;
     /** The game's file, whether or not it's in the library. */
     QString playingFile;

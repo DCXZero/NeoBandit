@@ -47,6 +47,7 @@
 #include "controlspage.h"
 #include "gamemenu.h"
 #include "keys.h"
+#include "messages.h"
 #include "platform_sdl.h"
 #include "saves/saves.h"
 #include "savesimport.h"
@@ -124,6 +125,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     activityLayout->addWidget(activityBar);
     statusBar()->addPermanentWidget(activity);
     activity->hide();
+    loading = new LoadingVeil(this);
 
     const std::string cores = options.coresFolder.empty() ? (programFolder + "/cores").toStdString() : options.coresFolder;
     player = std::make_unique<Player>(data, cores, view, [this](const std::string& name, const std::vector<const catalog::GameSystem*>& systems) {
@@ -143,7 +145,8 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     connect(player.get(), &Player::stopped, this, &MainWindow::gameStopped);
     connect(player.get(), &Player::failed, this, [this](const QString& message) {
         anyFailed = true;
-        if (!options.frames && !closing) QMessageBox::warning(this, NAME, message);
+        loading->end();
+        if (!options.frames && !closing) warn(this, message);
     });
     connect(player.get(), &Player::gamepadsChanged, this, [this](const std::vector<Controls::Gamepad>& now) { gamepads = now; });
     connect(player.get(), &Player::disksChanged, this, &MainWindow::setDisks);
@@ -236,7 +239,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     connect(&updates, &Updates::failed, this, [this](const QString& problem) {
         logLine("Updates: " + problem.toStdString());
         auto* parent = QApplication::activeModalWidget() != nullptr ? QApplication::activeModalWidget() : this;
-        if (std::exchange(updateAsked, false)) QMessageBox::warning(parent, NAME, "Updates couldn't be checked:\n" + problem);
+        if (std::exchange(updateAsked, false)) warn(parent, "Updates couldn't be checked:\n" + problem);
     });
 
     if (!restoreGeometry(settings.windowGeometry())) resize(1100, 740);
@@ -360,8 +363,14 @@ void MainWindow::createMenus() {
     keyed(fpsMenu->addAction("&Next", this, [this] { setFpsMode((settings.fpsMode() + 1) % int(fpsModes().size())); }), Action::ShowFps);
     fpsRightAction = fpsMenu->addAction("On the &right", this, [this](bool on) { settings.setFpsOnRight(on); updatePlay(); });
     fpsRightAction->setCheckable(true);
-    halfRateAction = viewMenu->addAction("&30 FPS mode", this, [this](bool on) { settings.setHalfFrameRate(on); updatePlay(); });
-    halfRateAction->setCheckable(true);
+    auto* maxFpsMenu = viewMenu->addMenu("&Max FPS");
+    maxFpsActions = new QActionGroup(this);
+    for (const int fps : maxFpsChoices()) {
+        auto* action = maxFpsMenu->addAction(maxFpsName(fps), this, [this, fps] { settings.setMaxFps(fps); updatePlay(); });
+        action->setCheckable(true);
+        action->setData(fps);
+        maxFpsActions->addAction(action);
+    }
     viewMenu->addSeparator();
     auto* views = new QActionGroup(this);
     for (auto* action : {gridAction, listAction}) {
@@ -397,7 +406,7 @@ void MainWindow::createMenus() {
 void MainWindow::createToolbar() {
     toolbar = addToolBar("Toolbar");
     toolbar->setMovable(false);
-    toolbar->setIconSize({20, 20});
+    toolbar->setIconSize({24, 24});
     toolbar->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
     const auto button = [this](const char* picture, const QString& name, const QString& tip, auto does) {
         auto* action = toolbar->addAction(icon(picture), name, this, does);
@@ -411,9 +420,7 @@ void MainWindow::createToolbar() {
     pauseButton = button("pause", "Pause", "Pause", [this] { setPaused(!paused); });
     gameButtons << pauseButton;
     gameButtons << button("save", "Save state", "Save state", [this] { showStates(false); });
-    saveButton = qobject_cast<QToolButton*>(toolbar->widgetForAction(gameButtons.last()));
     gameButtons << button("load", "Load state", "Load state", [this] { showStates(true); });
-    loadButton = qobject_cast<QToolButton*>(toolbar->widgetForAction(gameButtons.last()));
     gameButtons << button("cheats", "Cheats", "Cheats", [this] { showCheats(); })
                 << button("reset", "Reset", "Start the game again", [this] { player->reset(); })
                 << button("close", "Close game", "Close the game", [this] { player->closeGame(); });
@@ -707,7 +714,7 @@ void MainWindow::importSaves(const QString& source) {
     if (result.unknown > 0) lines << QString("%1 files are of no known system: put them in a folder named after it (\"gba\", \"psx\"...).").arg(result.unknown);
     if (result.skipped > 0) lines << QString("%1 files were skipped: older copies, or a format that can't be used.").arg(result.skipped);
     if (result.saves + result.states > 0) lines << "The saves they replaced are kept next to them, as \".backup1\".";
-    if (result.failed) QMessageBox::warning(this, NAME, lines.join("\n\n"));
+    if (result.failed) warn(this, lines.join("\n\n"));
     else QMessageBox::information(this, NAME, lines.join("\n\n"));
 }
 
@@ -896,6 +903,8 @@ void MainWindow::updateDetails() {
 // Games
 
 void MainWindow::openGame(const QString& path, const catalog::GameSystem* system) {
+    // One is on its way: a second double-click.
+    if (launches > 0 && !playing) return;
     Launch launch;
     launch.path = QDir::fromNativeSeparators(path).toStdString();
     launch.system = system;
@@ -903,8 +912,8 @@ void MainWindow::openGame(const QString& path, const catalog::GameSystem* system
     launch.choices = settings.coreChoices();
     launch.extraOptions = options.coreOptions;
     if (!options.frames) launch.prepare = [this](const GameFile& game) { if (game.core->id == "FBNEO") getFbneoCheats(game.fileName, data); };
-    pages->setCurrentWidget(gamePage);
-    gamePage->setFocus();
+    // The library stays until its picture is there; with the size it will have.
+    if (pages->currentWidget() != gamePage) gamePage->setGeometry(pages->rect());
     view->create();
     launch.context = createContext(view, false, {3, 0});
     const auto size = view->pixels();
@@ -913,22 +922,24 @@ void MainWindow::openGame(const QString& path, const catalog::GameSystem* system
     if (const auto* screen = view->screen(); screen != nullptr && screen->refreshRate() > 0) launch.refreshRate = float(screen->refreshRate());
     if (launch.context == nullptr) {
         anyFailed = true;
-        if (!playing) pages->setCurrentIndex(0);
         const QString message = "This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.";
         logLine(message.toStdString());
         if (options.frames) QTimer::singleShot(0, this, &QWidget::close);
-        else QMessageBox::warning(this, NAME, message);
+        else warn(this, message);
         return;
     }
     launches++;
     player->open(std::move(launch));
-    // Its first picture may be in the way of a dialog: the window tells what's going on.
-    statusBar()->showMessage("Starting " + QFileInfo(path).fileName());
+    const auto* game = library.find(path);
+    if (!options.frames) loading->begin("Starting " + (game != nullptr ? game->title : QFileInfo(path).fileName()));
 }
 
 void MainWindow::gameStarted(const QString& path, const QString& systemId, const QString& title, bool usesKeyboard, bool fastForwards) {
     playing = true;
     paused = false;
+    loading->end();
+    pages->setCurrentWidget(gamePage);
+    gamePage->setFocus();
     keyboardGame = usesKeyboard;
     canFastForward = fastForwards;
     fastForwardLocked = false;
@@ -967,7 +978,7 @@ void MainWindow::gameStopped(qint64 seconds) {
     launches--;
     playing = paused = keyboardGame = touchGame = false;
     setDisks(0, 0);
-    if (statesPopup) statesPopup->close();
+
     playingPath.clear();
     playingSystem = nullptr;
     cheatStore.reset();
@@ -978,12 +989,14 @@ void MainWindow::gameStopped(qint64 seconds) {
         dialog->close();
     };
     closeAll(findChild<GameMenu*>());
+    closeAll(findChild<StatesDialog*>());
     closeAll(findChild<CheatsDialog*>());
     closeAll(findChild<FbneoCheatsDialog*>());
     updateActions();
     updatePlay();
     // Another game is starting in its place.
     if (launches > 0) return;
+    loading->end();
     if (options.frames || closing) {
         close();
         return;
@@ -998,11 +1011,14 @@ void MainWindow::gameStopped(qint64 seconds) {
 
 const catalog::GameSystem* MainWindow::askSystem(const QString& fileName, const std::vector<const catalog::GameSystem*>& systems) {
     if (options.frames || closing) return nullptr;
+    const auto text = loading->shownText();
+    loading->end();
     QStringList names;
     for (const auto* system : systems) names << systemName(*system);
     bool ok = false;
     const auto chosen = QInputDialog::getItem(this, NAME, "Which system is this game for?\n" + fileName +
             "\n\nGames in a folder named after their system (\"PSX\", \"Dreamcast\") open without asking.", names, 0, false, &ok);
+    if (ok) loading->begin(text);
     return ok ? systems[size_t(names.indexOf(chosen))] : nullptr;
 }
 
@@ -1017,7 +1033,7 @@ bool MainWindow::eventFilter(QObject* object, QEvent* event) {
     } else if (type == QEvent::KeyPress && object->isWindowType() && !playing && QApplication::activeModalWidget() == nullptr &&
                QApplication::activePopupWidget() == nullptr) {
         // The library, or a game that is starting.
-        if (fullscreenKey(*static_cast<QKeyEvent*>(event))) return true;
+        if (fullscreenKey(*static_cast<QKeyEvent*>(event)) || launches > 0) return true;
     } else if (type == QEvent::KeyRelease && object->isWindowType() && playing) {
         // Pressed in the game, let go over a menu.
         gameKey(*static_cast<QKeyEvent*>(event), false);
@@ -1155,23 +1171,16 @@ std::vector<StateSlot> MainWindow::stateSlots(bool toLoad) const {
     return all;
 }
 
-/** Under its button on the toolbar, or over the game. */
 void MainWindow::showStates(bool toLoad) {
-    if (!playing || playingSystem == nullptr || statesPopup) return;
-    statesPopup = new StatesPopup(stateSlots(toLoad), toLoad, slot, this);
-    connect(statesPopup, &StatesPopup::closed, this, [this] {
-        statesPopup.clear();
-        updateBackground();
-    });
-    connect(statesPopup, &StatesPopup::chosen, this, [this, toLoad](int chosen) {
+    if (!playing || playingSystem == nullptr || findChild<StatesDialog*>() != nullptr) return;
+    auto* dialog = new StatesDialog(stateSlots(toLoad), toLoad, slot, this);
+    connect(dialog, &StatesDialog::chosen, this, [this, toLoad](int chosen) {
         if (!playing) return;
         // The keys go on with the same one.
         if (chosen != Session::AUTOSAVE) setSlot(chosen);
         toLoad ? player->loadState(chosen) : player->saveState(chosen);
     });
-    updateBackground();
-    const auto* button = toLoad ? loadButton : saveButton;
-    statesPopup->openAt(button->isVisible() ? button->mapToGlobal(QPoint(0, button->height())) : view->mapToGlobal(QPoint(8, 8)));
+    dialog->show();
 }
 
 /** Everything a game may need, without leaving full screen or the gamepad. */
@@ -1299,8 +1308,7 @@ void MainWindow::updateBackground() {
     const bool away = QGuiApplication::applicationState() != Qt::ApplicationActive;
     // A game that keeps running behind doesn't keep keys held that were let go elsewhere.
     if (away) player->releaseKeys();
-    const bool covered = behindDialog || statesPopup;
-    player->setInBackground((away && settings.pauseInBackground()) || covered || isMinimized(), covered);
+    player->setInBackground((away && settings.pauseInBackground()) || behindDialog || isMinimized(), behindDialog);
 }
 
 /** The filter in use: of the system that is being played, if it has its own. */
@@ -1333,7 +1341,7 @@ void MainWindow::updatePlay() {
     qualityMenu->setEnabled(filter == "hd");
     fpsActions->actions().at(settings.fpsMode())->setChecked(true);
     fpsRightAction->setChecked(settings.fpsOnRight());
-    halfRateAction->setChecked(settings.halfFrameRate());
+    for (auto* action : maxFpsActions->actions()) action->setChecked(action->data().toInt() == settings.maxFps());
     auto play = settings.play();
     if (muted) play.volume = 0;
     player->setPlay(play);
@@ -1414,8 +1422,7 @@ void MainWindow::closeEvent(QCloseEvent* event) {
             player->closeGame();
             // A question about the game that was starting.
             if (auto* dialog = QApplication::activeModalWidget()) dialog->close();
-        } else if (closingFor.elapsed() > 5000 && QMessageBox::question(this, NAME,
-                       "The game isn't answering. Close it without saving?") == QMessageBox::Yes && launches > 0) {
+        } else if (closingFor.elapsed() > 5000 && confirm(this, NAME, "The game isn't answering. Close it without saving?", "Close") && launches > 0) {
             logLine("Closed by the user: the game didn't answer");
             settings.save();
             std::_Exit(1);

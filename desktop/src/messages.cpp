@@ -1,0 +1,70 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Lemuroid-S.
+#include "messages.h"
+
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QMessageBox>
+#include <QPainter>
+#include <QPushButton>
+
+namespace app {
+
+namespace {
+
+QPixmap warningIcon(const QColor& color, int size, double ratio) {
+    auto image = QImage(":/icons/warning.png").scaled(QSize(size, size) * ratio, Qt::KeepAspectRatio, Qt::SmoothTransformation)
+            .convertToFormat(QImage::Format_ARGB32_Premultiplied);
+    QPainter painter(&image);
+    painter.setCompositionMode(QPainter::CompositionMode_SourceIn);
+    painter.fillRect(image.rect(), color);
+    painter.end();
+    auto result = QPixmap::fromImage(std::move(image));
+    result.setDevicePixelRatio(ratio);
+    return result;
+}
+
+void dress(QMessageBox& box) {
+    box.setTextFormat(Qt::PlainText);
+    // Seen on dark and on light.
+    box.setIconPixmap(warningIcon(QColor(0xe5, 0x39, 0x46), 40, box.devicePixelRatioF()));
+}
+
+} // namespace
+
+QFrame* warningBox(const QString& text) {
+    auto* box = new QFrame;
+    box->setObjectName("warning");
+    // Android's colours.
+    const bool dark = box->palette().color(QPalette::Window).lightness() < 128;
+    const QString content = dark ? "#ffe3e6" : "#3b0906";
+    box->setStyleSheet(QString("QFrame#warning { background: %1; border-radius: 8px; } QFrame#warning QLabel { color: %2; }").arg(dark ? "#680a16" : "#ef9a92", content));
+    auto* picture = new QLabel;
+    picture->setPixmap(warningIcon(QColor(content), 20, box->devicePixelRatioF()));
+    auto* label = new QLabel(text);
+    label->setTextFormat(Qt::PlainText);
+    label->setWordWrap(true);
+    auto* layout = new QHBoxLayout(box);
+    layout->setContentsMargins(10, 8, 10, 8);
+    layout->setSpacing(10);
+    layout->addWidget(picture, 0, Qt::AlignTop);
+    layout->addWidget(label, 1);
+    return box;
+}
+
+void warn(QWidget* parent, const QString& text) {
+    QMessageBox box(QMessageBox::NoIcon, "Lemuroid-S", text, QMessageBox::Ok, parent);
+    dress(box);
+    box.exec();
+}
+
+bool confirm(QWidget* parent, const QString& title, const QString& text, const QString& action) {
+    QMessageBox box(QMessageBox::NoIcon, title, text, QMessageBox::Cancel, parent);
+    dress(box);
+    auto* yes = box.addButton(action, QMessageBox::AcceptRole);
+    box.setDefaultButton(QMessageBox::Cancel);
+    box.exec();
+    return box.clickedButton() == yes;
+}
+
+} // namespace app
