@@ -19,6 +19,7 @@
 #include "libretrodroid.h"
 #include "platform_sdl.h"
 #include "remapfile.h"
+#include "screenslayout.h"
 
 using libretrodroid::LibretroDroid;
 using std::chrono::steady_clock;
@@ -164,6 +165,7 @@ void Player::setOption(const std::string& coreId, const lemuroid::catalog::CoreV
         if (!session || session->game().core->id != coreId) return;
         const auto key = lemuroid::coreoptions::resolveKey(option.key, session->game().fileName);
         engine().updateVariable({key, option.value, ""});
+        if (key == "melonds_screen_layout1") engine().updateVariable({"melonds_screen_layout2", std::string(otherLayout(option.value)), ""});
     });
 }
 

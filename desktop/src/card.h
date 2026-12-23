@@ -6,7 +6,6 @@
 
 #include <vector>
 
-class QHBoxLayout;
 class QLabel;
 class QVBoxLayout;
 
@@ -30,9 +29,6 @@ private:
 };
 
 QLabel* noteLabel(const QString& text);
-
-/** Side by side, each of them as tall as what's in it. */
-QHBoxLayout* columns(const std::vector<std::vector<QWidget*>>& all);
 
 /** [content] with a scroll bar when it doesn't fit. */
 QWidget* scrolling(QWidget* content);

@@ -52,19 +52,6 @@ QLabel* noteLabel(const QString& text) {
     return label;
 }
 
-QHBoxLayout* columns(const std::vector<std::vector<QWidget*>>& all) {
-    auto* result = new QHBoxLayout;
-    result->setSpacing(12);
-    for (const auto& cards : all) {
-        auto* column = new QVBoxLayout;
-        column->setSpacing(12);
-        for (auto* card : cards) column->addWidget(card);
-        column->addStretch();
-        result->addLayout(column, 1);
-    }
-    return result;
-}
-
 QWidget* scrolling(QWidget* content) {
     auto* scroll = new QScrollArea;
     scroll->setWidgetResizable(true);

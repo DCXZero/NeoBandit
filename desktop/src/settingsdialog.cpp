@@ -31,7 +31,6 @@
 #include <QWheelEvent>
 
 #include <algorithm>
-#include <array>
 
 #include "bios/bios.h"
 #include "coreoptions/coreoptions.h"
@@ -41,6 +40,7 @@
 #include "keys.h"
 #include "messages.h"
 #include "microphone.h"
+#include "screenslayout.h"
 #include "texts.h"
 #include "theme.h"
 
@@ -132,8 +132,8 @@ std::vector<CoreSetting> coreSettings(const catalog::GameSystem& system) {
         // Not known without running the core: its own values.
         if (coreValues.empty()) for (const auto& value : setting.values) coreValues.push_back(value.key);
         auto values = coreoptions::entryValues(setting, coreValues);
-        // Follows how a phone is held; here the core's normal layout is it.
         std::erase(values, std::string(coreoptions::SCREENS_LAYOUT_AUTO));
+        if (ownDefault == coreoptions::SCREENS_LAYOUT_AUTO) ownDefault = sideBySide(setting.key);
         if (values.empty()) continue;
         auto initial = coreoptions::defaultValue(values, ownDefault, coreDefault, values.front());
         result.push_back({setting, std::move(values), std::move(initial), QString::fromStdString(coreoptions::preferenceKey(setting.key, core->coreName))});
@@ -141,8 +141,12 @@ std::vector<CoreSetting> coreSettings(const catalog::GameSystem& system) {
     return result;
 }
 
-/** From one card to the next. */
+/** Wider, a setting would be too far from its name. */
+constexpr int PAGE_WIDTH = 720;
+
+/** Its cards, one below another. */
 QVBoxLayout* pageLayout(QWidget* page) {
+    page->setMaximumWidth(PAGE_WIDTH);
     auto* layout = new QVBoxLayout(page);
     layout->setContentsMargins(0, 0, 6, 0);
     layout->setSpacing(12);
@@ -248,12 +252,10 @@ QWidget* SettingsDialog::libraryPage() {
     connect(cheats, &QPushButton::clicked, this, &SettingsDialog::downloadAllCheats);
     auto* retroArch = plainButton("Import RetroArch artwork...");
     connect(retroArch, &QPushButton::clicked, this, &SettingsDialog::importCovers);
-    downloads->buttons({covers, cheats});
-    downloads->buttons({retroArch});
+    downloads->buttons({covers, cheats, retroArch});
     auto* page = new QWidget;
     auto* layout = pageLayout(page);
-    layout->addWidget(games);
-    layout->addLayout(columns({{artwork}, {downloads}}));
+    for (auto* card : {games, artwork, downloads}) layout->addWidget(card);
     layout->addStretch();
     return scrolling(page);
 }
@@ -379,7 +381,7 @@ QWidget* SettingsDialog::generalPage() {
     });
     auto* page = new QWidget;
     auto* layout = pageLayout(page);
-    layout->addLayout(columns({{look, pictures}, {start, updates}}));
+    for (auto* card : {look, start, pictures, updates}) layout->addWidget(card);
     layout->addStretch();
     layout->addWidget(reset, 0, Qt::AlignLeft);
     return scrolling(page);
@@ -419,7 +421,7 @@ QWidget* SettingsDialog::gamesPage() {
     window->add(check("Pause on focus loss", settings.pauseInBackground(), [this](bool on) { settings.setPauseInBackground(on); }));
     auto* page = new QWidget;
     auto* layout = pageLayout(page);
-    layout->addLayout(columns({{saves, window}, {fast, rumble}}));
+    for (auto* card : {saves, window, fast, rumble}) layout->addWidget(card);
     layout->addStretch();
     return scrolling(page);
 }
@@ -457,7 +459,7 @@ QWidget* SettingsDialog::videoPage() {
                           ". In Core settings it can stay on, or be a pretend one that blows.");
     auto* page = new QWidget;
     auto* layout = pageLayout(page);
-    layout->addLayout(columns({{picture, sound}, {rate, listening}}));
+    for (auto* card : {picture, rate, sound, listening}) layout->addWidget(card);
     layout->addStretch();
     return scrolling(page);
 }
@@ -476,14 +478,11 @@ QWidget* SettingsDialog::bySystemPage() {
     };
     std::vector<std::pair<QString, QString>> artwork;
     for (const auto& kind : artworks()) artwork.emplace_back(kind.id, kind.name);
-    std::vector<std::vector<QWidget*>> cards(2);
-    std::array<size_t, 2> heights {};
+    auto* content = new QWidget;
+    auto* inside = pageLayout(content);
     for (const auto& maker : systemsByMaker()) {
         auto* card = new Card(maker.name);
-        // In the shorter column. The title is about as tall as a system.
-        const size_t column = heights[1] < heights[0] ? 1 : 0;
-        cards[column].push_back(card);
-        heights[column] += maker.systems.size() + 2;
+        inside->addWidget(card);
         auto* table = new QWidget;
         auto* grid = new QGridLayout(table);
         grid->setContentsMargins(0, 0, 0, 0);
@@ -510,10 +509,6 @@ QWidget* SettingsDialog::bySystemPage() {
             line++;
         }
     }
-    auto* content = new QWidget;
-    auto* inside = columns(cards);
-    inside->setContentsMargins(0, 0, 6, 0);
-    content->setLayout(inside);
     auto* resetFilters = plainButton("Reset all video filters...");
     connect(resetFilters, &QPushButton::clicked, this, [this, filters] {
         if (!confirm(this, "Reset all video filters", "Set the video filter of every system back to Default?", "Reset")) return;
@@ -531,7 +526,10 @@ QWidget* SettingsDialog::bySystemPage() {
     auto* page = new QWidget;
     auto* layout = new QVBoxLayout(page);
     layout->setContentsMargins(0, 0, 0, 0);
-    layout->addWidget(warningBox(text("video_filter_warning")));
+    auto* warning = warningBox(text("video_filter_warning"));
+    // As wide as the cards, without their margin.
+    warning->setMaximumWidth(PAGE_WIDTH - 6);
+    layout->addWidget(warning);
     layout->addWidget(noteLabel("Default is the filter in Video and sound, and the artwork in Library."));
     layout->addWidget(scrolling(content), 1);
     auto* buttons = new QHBoxLayout;

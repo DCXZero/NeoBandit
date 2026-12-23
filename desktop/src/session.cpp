@@ -18,6 +18,7 @@
 #include "platform_sdl.h"
 #include "saves/saves.h"
 #include "saves/statefiles.h"
+#include "screenslayout.h"
 #include "util/files.h"
 
 namespace saves = lemuroid::saves;
@@ -137,8 +138,11 @@ void Session::startCore(const std::string& coresFolder,
 
     std::vector<Variable> variables;
     for (const auto& option : lemuroid::coreoptions::optionsForCore(*file.config, choices, file.fileName)) {
-        variables.push_back({option.key, option.value, ""});
+        const bool automatic = option.value == lemuroid::coreoptions::SCREENS_LAYOUT_AUTO;
+        variables.push_back({option.key, automatic ? std::string(sideBySide(option.key)) : option.value, ""});
     }
+    const auto layout = std::ranges::find(variables, "melonds_screen_layout1", &Variable::key);
+    if (layout != variables.end()) variables.push_back({"melonds_screen_layout2", std::string(otherLayout(layout->value)), ""});
     for (const auto& option : extraOptions) variables.push_back({option.key, option.value, ""});
     // Turned off while a game was using it.
     if (const auto cache = saves::shaderCache(file.config->coreId)) {
