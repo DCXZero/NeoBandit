@@ -70,9 +70,8 @@ struct Launch {
     std::string path;
     /** Known from the library; null: found from the file. */
     const lemuroid::catalog::GameSystem* system = nullptr;
-    /** New for each game, so nothing one core leaves behind reaches the next. The player deletes it. */
-    QOpenGLContext* context = nullptr;
-    int width = 0, height = 0;
+    /** Drawn with Vulkan, if the core and the computer can. */
+    bool vulkan = false;
     float refreshRate = 60;
     /** Not from its autosave, which stays as an earlier one. */
     bool fromStart = false;
@@ -88,11 +87,21 @@ struct Launch {
     std::function<void(const GameFile&)> prepare;
 };
 
-/**
- * Makes another OpenGL context for the window, on the window's thread, and gives it to the player's:
- * a "core" one, of at least [version]. Null if the driver can't.
- */
-using NewContext = std::function<QOpenGLContext*(std::pair<unsigned, unsigned> version)>;
+/** Where a game is drawn. */
+struct Screen {
+    QWindow* window = nullptr;
+    int width = 0, height = 0;
+    /** New for each game, so nothing one core leaves behind reaches the next. The player deletes it.
+     *  Null: for Vulkan, or the driver can't. */
+    QOpenGLContext* context = nullptr;
+};
+/** The OpenGL a core asks for. */
+struct WantedOpenGl {
+    bool coreProfile = false;
+    std::pair<unsigned, unsigned> version;
+};
+/** Gets the window ready for a game, on its thread: for Vulkan when there's no [openGl]. */
+using GetScreen = std::function<Screen(const std::optional<WantedOpenGl>& openGl)>;
 
 /**
  * The thread games run on: the core, its picture, sound and controllers are only touched here. The
@@ -103,7 +112,7 @@ class Player : public QThread {
     Q_OBJECT
 
 public:
-    Player(const DataFolder& data, std::string coresFolder, QWindow* surface, AskSystem ask, NewContext newContext);
+    Player(const DataFolder& data, std::string coresFolder, AskSystem ask, GetScreen getScreen);
     /** Saves the running game and ends the thread. */
     ~Player() override;
 
@@ -189,7 +198,8 @@ private:
     void sendCheats();
     void doOpen(const Launch& launch);
     void doClose();
-    void useContext();
+    /** The window for the game, and its OpenGL if it isn't drawn with Vulkan. */
+    void useScreen(const std::optional<WantedOpenGl>& openGl);
     void updatePause();
     /** A message, for a few seconds. */
     void show(Notice notice);
@@ -209,9 +219,8 @@ private:
 
     const DataFolder& data;
     const std::string coresFolder;
-    QWindow* const surface;
     const AskSystem ask;
-    const NewContext newContext;
+    const GetScreen getScreen;
 
     QMutex lock;
     QWaitCondition wake;
@@ -219,7 +228,12 @@ private:
 
     // Only for the player's thread from here on.
     bool quit = false;
+    /** The running game's window. */
+    QWindow* surface = nullptr;
+    /** Null: it's drawn with Vulkan. */
     std::unique_ptr<QOpenGLContext> context;
+    /** The graphics card Vulkan uses; empty: it doesn't work here. Not known until a game wants it. */
+    std::optional<std::string> vulkanName;
     std::unique_ptr<Session> session;
     std::unique_ptr<Controls> controls;
     Overlay messageText, hintText, centerText {36}, speedText, mutedText, fpsOverlay {50}, shade;
@@ -230,7 +244,7 @@ private:
     PlaySettings play;
     QString path;
     SystemStats stats;
-    /** Who made the graphics card's driver, as OpenGL says it. */
+    /** Who made the graphics card's driver, as OpenGL says it, or its name. */
     std::string graphicsVendor;
     int width = 0, height = 0;
 

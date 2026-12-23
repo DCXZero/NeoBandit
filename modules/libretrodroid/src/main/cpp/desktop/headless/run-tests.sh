@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # NeoBandit: builds the headless runner, downloads a few Linux libretro cores from the libretro
 # buildbot, makes the test ROMs and runs every check (pictures, sound, input, states, save memory,
-# all shaders on OpenGL ES 2 and 3). Needs cmake, ninja, python3, curl, unzip and Mesa EGL/GLES.
+# all shaders on OpenGL ES 2 and 3, and on Vulkan where there is a driver for it; Mesa's lavapipe needs
+# no graphics card). Its validation layer, if it's there, finds what a driver lets through. Needs cmake, ninja, python3, curl, unzip and Mesa EGL/GLES.
 #
 #   modules/libretrodroid/src/main/cpp/desktop/headless/run-tests.sh [WORK_DIR]
 #
@@ -46,7 +47,7 @@ rm -rf "$CHECKS" && mkdir -p "$CHECKS"
 checks=0
 run_check() {
     local dir="$1" name="$2" output; shift 2
-    if output=$(LEMUROID_LOG=error "$RUNNER" --system "$dir" --saves "$dir" "$@" 2>&1); then
+    if output=$(LEMUROID_LOG=error "$RUNNER" --system "$dir" --saves "$dir" "$@" 2>&1) && [[ "$output" != *VUID-* ]]; then
         echo "ok    $name" > "$dir/result"
     else
         { echo "FAIL  $name"; echo "$output" | sed 's/^/      /'; } > "$dir/result"
@@ -173,6 +174,29 @@ for shader in default crt lcd sharp cut cut2 cut3 scale2x xbr; do
             --game "$WORK/roms/test.nes" --frames 60 --shader "$shader" --gles "$gles" --expect-picture
     done
 done
+
+# Vulkan: the filters, and each way a core can draw with it (testcorevulkan.cpp).
+python3 "$HERE/../../core/graphics/vulkan/makeshaders.py" --check < <("$BUILD/print-shaders") > "$WORK/out/shaders.log" 2>&1 ||
+    { echo "FAIL  Vulkan's shaders.inc is older than the shaders"; cat "$WORK/out/shaders.log"; failures=$((failures + 1)); }
+if "$RUNNER" --vulkan --core "$BUILD/lemuroid-test-core.so" --game "$WORK/roms/test.bin" --system "$WORK/out" --saves "$WORK/out" \
+    --frames 5 > "$WORK/out/vulkan.log" 2>&1; then
+    [[ -f /usr/share/vulkan/explicit_layer.d/VkLayer_khronos_validation.json ]] && export VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation
+    for shader in default crt lcd sharp cut cut2 cut3 scale2x xbr; do
+        check "shader $shader, Vulkan" --vulkan --core "$WORK/cores/fceumm_libretro.so" --game "$WORK/roms/test.nes" \
+            --frames 60 --shader "$shader" --immersive --expect-picture
+    done
+    check "test core, Vulkan" "${TEST[@]}" --vulkan --game "$WORK/roms/test.bin"
+    check "test core, new shape, Vulkan" "${TEST[@]}" --vulkan --game "$WORK/roms/wide.bin" --expect-shape 4
+    for way in "" -commands -semaphores -negotiate1 -negotiate2 -negotiate2-commands -bigger-semaphores -opengl; do
+        cp "$WORK/roms/test.bin" "$WORK/roms/hardware$way.bin"
+        for speed in 1 4; do
+            check "Vulkan core$way, x$speed" --vulkan --core "$BUILD/lemuroid-test-core.so" --game "$WORK/roms/hardware$way.bin" \
+                --frames 60 --speed "$speed" --shader cut3 --new-shader 30:default --expect-picture
+        done
+    done
+else
+    echo "skip  Vulkan: $(grep -i vulkan "$WORK/out/vulkan.log" | tail -1)"
+fi
 
 finish_checks
 for i in "${!STILL_NAMES[@]}"; do

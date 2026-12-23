@@ -171,6 +171,15 @@ void log(LogLevel level, const char* tag, const char* format, va_list args) {
 
 retro_proc_address_t glProcAddress(const char* symbol) { return QOpenGLContext::currentContext()->getProcAddress(symbol); }
 
+void* vulkanLoader() {
+#ifdef _WIN32
+    static auto* const library = SDL_LoadObject("vulkan-1.dll");
+#else
+    static auto* const library = SDL_LoadObject("libvulkan.so.1");
+#endif
+    return library != nullptr ? reinterpret_cast<void*>(SDL_LoadFunction(library, "vkGetInstanceProcAddr")) : nullptr;
+}
+
 std::unique_ptr<AudioOutput> createAudioOutput() { return std::make_unique<SdlAudioOutput>(); }
 
 // Desktop cores open files themselves.

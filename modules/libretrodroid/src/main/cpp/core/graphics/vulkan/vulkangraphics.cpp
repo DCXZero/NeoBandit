@@ -261,32 +261,32 @@ VulkanGraphics::VulkanGraphics(const VulkanWindow* window, const VulkanDevice::N
         throw;
     }
 
-    interface.interface_type = RETRO_HW_RENDER_INTERFACE_VULKAN;
-    interface.interface_version = RETRO_HW_RENDER_INTERFACE_VULKAN_VERSION;
-    interface.handle = this;
-    interface.instance = device.instance;
-    interface.gpu = device.gpu;
-    interface.device = device.device;
-    interface.get_device_proc_addr = vk.vkGetDeviceProcAddr;
-    interface.get_instance_proc_addr = vk.vkGetInstanceProcAddr;
-    interface.queue = device.queue;
-    interface.queue_index = device.queueFamily;
-    interface.set_image = [](void* self, const retro_vulkan_image* image, uint32_t count, const VkSemaphore* semaphores, uint32_t family) {
+    forCores.interface_type = RETRO_HW_RENDER_INTERFACE_VULKAN;
+    forCores.interface_version = RETRO_HW_RENDER_INTERFACE_VULKAN_VERSION;
+    forCores.handle = this;
+    forCores.instance = device.instance;
+    forCores.gpu = device.gpu;
+    forCores.device = device.device;
+    forCores.get_device_proc_addr = vk.vkGetDeviceProcAddr;
+    forCores.get_instance_proc_addr = vk.vkGetInstanceProcAddr;
+    forCores.queue = device.queue;
+    forCores.queue_index = device.queueFamily;
+    forCores.set_image = [](void* self, const retro_vulkan_image* image, uint32_t count, const VkSemaphore* semaphores, uint32_t family) {
         auto& graphics = *static_cast<VulkanGraphics*>(self);
         graphics.coreImage = image != nullptr ? *image : retro_vulkan_image {};
         graphics.coreSemaphores.assign(semaphores, semaphores + (semaphores != nullptr ? count : 0));
         graphics.coreFamily = family;
     };
-    interface.get_sync_index = [](void* self) { return static_cast<VulkanGraphics*>(self)->current.load(); };
-    interface.get_sync_index_mask = [](void*) { return (1u << FRAMES) - 1; };
-    interface.set_command_buffers = [](void* self, uint32_t count, const VkCommandBuffer* buffers) {
+    forCores.get_sync_index = [](void* self) { return static_cast<VulkanGraphics*>(self)->current.load(); };
+    forCores.get_sync_index_mask = [](void*) { return (1u << FRAMES) - 1; };
+    forCores.set_command_buffers = [](void* self, uint32_t count, const VkCommandBuffer* buffers) {
         static_cast<VulkanGraphics*>(self)->coreCommands.assign(buffers, buffers + count);
     };
     // A frame's turn only comes once the graphics card is done with it (see nextFrame()).
-    interface.wait_sync_index = [](void*) {};
-    interface.lock_queue = [](void* self) { static_cast<VulkanGraphics*>(self)->device.queueLock.lock(); };
-    interface.unlock_queue = [](void* self) { static_cast<VulkanGraphics*>(self)->device.queueLock.unlock(); };
-    interface.set_signal_semaphore = [](void* self, VkSemaphore semaphore) { static_cast<VulkanGraphics*>(self)->coreSignal = semaphore; };
+    forCores.wait_sync_index = [](void*) {};
+    forCores.lock_queue = [](void* self) { static_cast<VulkanGraphics*>(self)->device.queueLock.lock(); };
+    forCores.unlock_queue = [](void* self) { static_cast<VulkanGraphics*>(self)->device.queueLock.unlock(); };
+    forCores.set_signal_semaphore = [](void* self, VkSemaphore semaphore) { static_cast<VulkanGraphics*>(self)->coreSignal = semaphore; };
 }
 
 VulkanGraphics::~VulkanGraphics() {
@@ -812,7 +812,13 @@ void VulkanGraphics::present() {
     bool ready = false;
     // Twice: the window's size may have just changed.
     for (int tries = 0; tries < 2 && !ready && device.surface != VK_NULL_HANDLE; tries++) {
-        if (windowChanged || windowImages == VK_NULL_HANDLE) makeWindowImages();
+        try {
+            if (windowChanged || windowImages == VK_NULL_HANDLE) makeWindowImages();
+        } catch (const std::exception& problem) {
+            LOGE("%s", problem.what());
+            broken = true;
+            return;
+        }
         if (windowImages == VK_NULL_HANDLE) break;
         // Not forever: a hidden window may never be shown again.
         constexpr uint64_t WAIT = 100'000'000;
@@ -858,7 +864,7 @@ void VulkanGraphics::present() {
 
 // Cores that draw with Vulkan
 
-const retro_hw_render_interface* VulkanGraphics::coreInterface() { return reinterpret_cast<const retro_hw_render_interface*>(&interface); }
+const retro_hw_render_interface* VulkanGraphics::coreInterface() { return reinterpret_cast<const retro_hw_render_interface*>(&forCores); }
 
 void VulkanGraphics::startCoreFrame() {
     // What the core gave with its last picture is used even if that one wasn't shown: its semaphores

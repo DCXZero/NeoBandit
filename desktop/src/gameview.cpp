@@ -7,10 +7,10 @@
 
 namespace app {
 
-GameView::GameView() {
-    setSurfaceType(QWindow::OpenGLSurface);
-    auto format = QSurfaceFormat::defaultFormat();
-    setFormat(format);
+GameView::GameView(bool vulkan) {
+    // Vulkan only needs a plain window: Qt has no part in it.
+    setSurfaceType(vulkan ? QWindow::RasterSurface : QWindow::OpenGLSurface);
+    if (!vulkan) setFormat(QSurfaceFormat::defaultFormat());
 }
 
 void GameView::send(const QMouseEvent& event, bool down, bool moved) {

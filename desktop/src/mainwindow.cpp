@@ -103,9 +103,6 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, [this] { applyTheme(settings.look()); }, Qt::QueuedConnection);
     if (!options.library.empty()) settings.setGameFolders({QDir::fromNativeSeparators(QString::fromStdString(options.library))});
 
-    view = new GameView;
-    gamePage = QWidget::createWindowContainer(view);
-    gamePage->setFocusPolicy(Qt::StrongFocus);
     pages = new QStackedWidget;
     gridAction = new QAction(icon("covers"), "&Grid of covers", this);
     listAction = new QAction(icon("list"), "&List", this);
@@ -114,7 +111,6 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     detailsAction->setChecked(settings.details());
     connect(detailsAction, &QAction::toggled, this, [this](bool on) { settings.setDetails(on); updateView(); });
     pages->addWidget(createLibraryPage());
-    pages->addWidget(gamePage);
     setCentralWidget(pages);
     createMenus();
     createToolbar();
@@ -134,19 +130,17 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     loading = new LoadingVeil(this);
 
     const std::string cores = options.coresFolder.empty() ? (programFolder + "/cores").toStdString() : options.coresFolder;
-    player = std::make_unique<Player>(data, cores, view, [this](const std::string& name, const std::vector<const catalog::GameSystem*>& systems) {
+    player = std::make_unique<Player>(data, cores, [this](const std::string& name, const std::vector<const catalog::GameSystem*>& systems) {
         // On the player's thread, which waits for the answer.
         const catalog::GameSystem* chosen = nullptr;
         QMetaObject::invokeMethod(this, [&] { chosen = askSystem(QString::fromStdString(name), systems); }, Qt::BlockingQueuedConnection);
         return chosen;
-    }, [this](std::pair<unsigned, unsigned> version) {
-        QOpenGLContext* made = nullptr;
-        QMetaObject::invokeMethod(this, [&] {
-            made = createContext(view, true, std::max(std::pair(3, 2), std::pair(int(version.first), int(version.second))));
-            if (made != nullptr) made->moveToThread(player.get());
-        }, Qt::BlockingQueuedConnection);
-        return made;
+    }, [this](const std::optional<WantedOpenGl>& openGl) {
+        Screen screen;
+        QMetaObject::invokeMethod(this, [&] { screen = getScreen(openGl); }, Qt::BlockingQueuedConnection);
+        return screen;
     });
+    useScreen(false);
     connect(player.get(), &Player::started, this, &MainWindow::gameStarted);
     connect(player.get(), &Player::stopped, this, &MainWindow::gameStopped);
     connect(player.get(), &Player::failed, this, [this](const QString& message) {
@@ -168,31 +162,6 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     });
     if (options.frames) player->stopAfter(*options.frames, options.screenshot);
 
-    connect(view, &GameView::uncovered, this, [this] { player->drawAgain(); });
-    connect(view, &GameView::resized, this, [this] {
-        const auto size = view->pixels();
-        player->resize(size.width(), size.height());
-    });
-    connect(view, &GameView::mouse, this, [this](float x, float y, bool down, bool moved) {
-        SDL_Event event {};
-        if (moved) {
-            event.type = SDL_EVENT_MOUSE_MOTION;
-            event.motion.x = x;
-            event.motion.y = y;
-            event.motion.state = down ? SDL_BUTTON_LMASK : 0;
-        } else {
-            event.type = down ? SDL_EVENT_MOUSE_BUTTON_DOWN : SDL_EVENT_MOUSE_BUTTON_UP;
-            event.button.button = SDL_BUTTON_LEFT;
-            event.button.down = down;
-            event.button.x = x;
-            event.button.y = y;
-        }
-        player->input(event);
-    });
-    connect(view, &GameView::doubleClicked, this, [this] { if (playing && !touchGame) setFullscreen(!fullscreen); });
-    connect(view, &QWindow::screenChanged, this, [this](QScreen* screen) {
-        if (screen != nullptr) player->setRefreshRate(float(screen->refreshRate()));
-    });
     connect(qApp, &QGuiApplication::applicationStateChanged, this, [this](Qt::ApplicationState state) {
         updateBackground();
         // Its colour may have been changed in the system's settings.
@@ -312,7 +281,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
 
 MainWindow::~MainWindow() {
     qApp->removeEventFilter(this);
-    view->disconnect(this);
+    for (const auto& screen : {openGlScreen, vulkanScreen}) if (screen.view != nullptr) screen.view->disconnect(this);
     // Saves the game, while the window it draws in is still there.
     player.reset();
 }
@@ -1200,26 +1169,70 @@ void MainWindow::openGame(QString path, const catalog::GameSystem* system, bool 
     launch.dsUsername = settings.dsUsername().toStdString();
     launch.extraOptions = options.coreOptions;
     if (!options.frames) launch.prepare = [this](const GameFile& game) { if (game.core->id == "FBNEO") getFbneoCheats(game.fileName, data); };
-    // The library stays until its picture is there; with the size it will have.
-    if (pages->currentWidget() != gamePage) gamePage->setGeometry(pages->rect());
-    view->create();
-    launch.context = createContext(view, false, {3, 0});
-    const auto size = view->pixels();
-    launch.width = size.width();
-    launch.height = size.height();
+    launch.vulkan = settings.vulkan();
     if (const auto* screen = view->screen(); screen != nullptr && screen->refreshRate() > 0) launch.refreshRate = float(screen->refreshRate());
-    if (launch.context == nullptr) {
-        anyFailed = true;
-        const QString message = "This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.";
-        logLine(message.toStdString());
-        if (options.frames) QTimer::singleShot(0, this, &QWidget::close);
-        else warn(this, message);
-        return;
-    }
     launches++;
     player->open(std::move(launch));
     const auto* game = library.find(path);
     if (!options.frames) loading->begin("Starting " + (game != nullptr ? game->title : QFileInfo(path).fileName()));
+}
+
+void MainWindow::useScreen(bool vulkan) {
+    auto& screen = vulkan ? vulkanScreen : openGlScreen;
+    if (screen.view == nullptr) {
+        screen.view = new GameView(vulkan);
+        screen.page = QWidget::createWindowContainer(screen.view);
+        screen.page->setFocusPolicy(Qt::StrongFocus);
+        pages->addWidget(screen.page);
+        connectView(screen.view);
+    }
+    view = screen.view;
+    gamePage = screen.page;
+}
+
+void MainWindow::connectView(GameView* made) {
+    connect(made, &GameView::uncovered, this, [this] { player->drawAgain(); });
+    connect(made, &GameView::resized, this, [this, made] {
+        // The other one waits for a game of its own.
+        if (made != view) return;
+        const auto size = view->pixels();
+        player->resize(size.width(), size.height());
+    });
+    connect(made, &GameView::mouse, this, [this](float x, float y, bool down, bool moved) {
+        SDL_Event event {};
+        if (moved) {
+            event.type = SDL_EVENT_MOUSE_MOTION;
+            event.motion.x = x;
+            event.motion.y = y;
+            event.motion.state = down ? SDL_BUTTON_LMASK : 0;
+        } else {
+            event.type = down ? SDL_EVENT_MOUSE_BUTTON_DOWN : SDL_EVENT_MOUSE_BUTTON_UP;
+            event.button.button = SDL_BUTTON_LEFT;
+            event.button.down = down;
+            event.button.x = x;
+            event.button.y = y;
+        }
+        player->input(event);
+    });
+    connect(made, &GameView::doubleClicked, this, [this] { if (playing && !touchGame) setFullscreen(!fullscreen); });
+    connect(made, &QWindow::screenChanged, this, [this](QScreen* screen) {
+        if (screen != nullptr) player->setRefreshRate(float(screen->refreshRate()));
+    });
+}
+
+Screen MainWindow::getScreen(const std::optional<WantedOpenGl>& openGl) {
+    useScreen(!openGl);
+    // The library stays until its picture is there; with the size it will have.
+    if (pages->currentWidget() != gamePage) gamePage->setGeometry(pages->rect());
+    view->create();
+    const auto size = view->pixels();
+    Screen result {view, size.width(), size.height()};
+    if (!openGl) return result;
+    // Some cores only draw right in the kind they ask for. Without it, the other is the best there is.
+    if (openGl->coreProfile) result.context = createContext(view, true, std::max(std::pair(3, 2), std::pair(int(openGl->version.first), int(openGl->version.second))));
+    if (result.context == nullptr) result.context = createContext(view, false, {3, 0});
+    if (result.context != nullptr) result.context->moveToThread(player.get());
+    return result;
 }
 
 void MainWindow::gameStarted(const QString& path, const QString& systemId, const QString& title, bool usesKeyboard, bool fastForwards) {

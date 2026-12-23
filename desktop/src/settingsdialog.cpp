@@ -530,6 +530,9 @@ QWidget* SettingsDialog::videoPage() {
     picture->note("Each system can have a filter of its own, in Filter and artwork.");
     picture->add(check(text("settings_title_immersive_mode"), settings.immersive(), [this](bool on) { settings.setImmersive(on); }));
     picture->note(text("settings_description_immersive_mode") + ".");
+    auto* graphics = new Card("Graphics");
+    graphics->row("Draw games with", choice({{false, "OpenGL"}, {true, "Vulkan"}}, settings.vulkan(), [this](const QVariant& on) { settings.setVulkan(on.toBool()); }));
+    graphics->note("Needs a game restart. Cores that can't use Vulkan still use OpenGL.");
     std::vector<std::pair<QVariant, QString>> limits;
     for (const int fps : maxFpsChoices()) limits.emplace_back(fps, maxFpsName(fps));
     auto* rate = new Card("Frame rate");
@@ -554,7 +557,7 @@ QWidget* SettingsDialog::videoPage() {
                           ". In Core settings it can stay on, or be a pretend one that blows.");
     auto* page = new QWidget;
     auto* layout = pageLayout(page);
-    for (auto* card : {picture, rate, sound, listening}) layout->addWidget(card);
+    for (auto* card : {picture, graphics, rate, sound, listening}) layout->addWidget(card);
     layout->addStretch();
     return scrolling(page);
 }

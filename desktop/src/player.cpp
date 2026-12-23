@@ -21,6 +21,7 @@
 #include "platform_sdl.h"
 #include "remapfile.h"
 #include "screenslayout.h"
+#include "vulkanwindow.h"
 
 using libretrodroid::LibretroDroid;
 using std::chrono::steady_clock;
@@ -37,9 +38,8 @@ LibretroDroid& engine() { return LibretroDroid::getInstance(); }
 
 } // namespace
 
-Player::Player(const DataFolder& data, std::string coresFolder, QWindow* surface, AskSystem ask, NewContext newContext)
-        : data(data), coresFolder(std::move(coresFolder)), surface(surface), ask(std::move(ask)),
-          newContext(std::move(newContext)) {
+Player::Player(const DataFolder& data, std::string coresFolder, AskSystem ask, GetScreen getScreen)
+        : data(data), coresFolder(std::move(coresFolder)), ask(std::move(ask)), getScreen(std::move(getScreen)) {
     setObjectName("Game");
     start(QThread::HighPriority);
 }
@@ -59,7 +59,6 @@ void Player::post(std::function<void()> command) {
 }
 
 void Player::open(Launch launch) {
-    if (launch.context != nullptr) launch.context->moveToThread(this);
     post([this, launch = std::move(launch)] { doOpen(launch); });
 }
 
@@ -348,6 +347,11 @@ void Player::run() {
         if (!paused || redraw) {
             redraw = false;
             drawFrame();
+            if (engine().getGraphics()->isBroken()) {
+                logLine("Error: the graphics card's driver stopped working");
+                emit failed("The graphics card's driver stopped working, so the game was closed.\nIf it happens again, choose OpenGL in Settings, Video and sound.");
+                doClose();
+            }
         } else {
             // Paused with a message to take away later.
             const auto now = steady_clock::now();
@@ -402,42 +406,40 @@ void Player::runCommands(int wait) {
 
 void Player::doOpen(const Launch& launch) {
     doClose();
-    // Whatever happens, it ends here.
-    std::unique_ptr<QOpenGLContext> own(launch.context);
-    width = launch.width;
-    height = launch.height;
+    bool withVulkan = false;
     try {
         auto game = openGameFile(launch.path, data, ask, launch.system);
         if (!game) {
             emit stopped(0);
             return;
         }
-        if (!own || !own->makeCurrent(surface)) throw std::runtime_error("The game's picture can't be drawn: OpenGL doesn't start.");
         if (launch.prepare) launch.prepare(*game);
-        context = std::move(own);
-        useContext();
-        vsync = context->format().swapInterval() > 0;
+        vsync = QSurfaceFormat::defaultFormat().swapInterval() > 0;
         refreshRate = launch.refreshRate;
         logLine("Screen: " + std::to_string(refreshRate) + " Hz, vsync " + (vsync ? "on" : "off"));
 
         const auto* system = game->system;
         // Asked for while the core loads.
         ::Environment::getInstance().setUsername(game->core->id == "MELONDS" ? launch.dsUsername : std::string());
-        session = std::make_unique<Session>(std::move(*game), data, coresFolder, launch.choices, launch.extraOptions,
-                                            play.filterFor(*system), play.autoSave, launch.fromStart, vsync ? refreshRate : 0, width, height,
-                                            [this](bool coreProfile, std::pair<unsigned, unsigned> version) {
-            if (!coreProfile) return;
-            // Some cores only draw right in the kind they ask for. Without it, the first is the best there is.
-            std::unique_ptr<QOpenGLContext> better(newContext(version));
-            if (!better) return logLine("This driver has no core OpenGL context");
-            context->doneCurrent();
-            if (!better->makeCurrent(surface)) {
-                logLine("The core OpenGL context doesn't start");
-                context->makeCurrent(surface);
-                return;
-            }
-            context = std::move(better);
-            useContext();
+        std::shared_ptr<const libretrodroid::VulkanWindow> window;
+        if (launch.vulkan && vulkanName != "") {
+            useScreen({});
+            window = vulkanWindow(surface->winId(), vsync);
+            if (!vulkanName) vulkanName = vulkanCard(*window);
+            if (vulkanName->empty()) window = nullptr;
+        }
+        engine().useVulkan(window);
+        auto extraOptions = launch.extraOptions;
+        // It draws with what its option says, which is OpenGL in the app's defaults.
+        if (window && game->core->id == "CITRA") extraOptions.insert(extraOptions.begin(), {"citra_graphics_api", "Vulkan"});
+        session = std::make_unique<Session>(std::move(*game), data, coresFolder, launch.choices, extraOptions,
+                                            play.filterFor(*system), play.autoSave, launch.fromStart, vsync ? refreshRate : 0, [this, &withVulkan] {
+            const auto& wanted = ::Environment::getInstance();
+            withVulkan = engine().drawsWithVulkan();
+            if (withVulkan) graphicsVendor = *vulkanName;
+            // Also for the cores that can't draw with Vulkan.
+            else useScreen(WantedOpenGl {wanted.wantsCoreProfile(), wanted.wantedGLVersion()});
+            return std::pair(width, height);
         });
         const auto& opened = session->game();
         previews = QString::fromStdString(data.previews(opened.core->coreName) + '/' + opened.fileName);
@@ -471,7 +473,7 @@ void Player::doOpen(const Launch& launch) {
         updatePause();
     } catch (const std::exception& problem) {
         logLine(std::string("Error: ") + problem.what());
-        emit failed(QString::fromUtf8(problem.what()));
+        emit failed(QString::fromUtf8(problem.what()) + (withVulkan ? "\n\nChoosing OpenGL in Settings, Video and sound may help." : ""));
         // It says that it stopped.
         if (session) return doClose();
         if (context) {
@@ -482,8 +484,15 @@ void Player::doOpen(const Launch& launch) {
     }
 }
 
-/** The functions and the log line of a context that was just made current. */
-void Player::useContext() {
+void Player::useScreen(const std::optional<WantedOpenGl>& openGl) {
+    const auto screen = getScreen(openGl);
+    surface = screen.window;
+    width = screen.width;
+    height = screen.height;
+    if (!openGl) return;
+    context.reset(screen.context);
+    if (!context) throw std::runtime_error("This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.");
+    if (!context->makeCurrent(surface)) throw std::runtime_error("OpenGL doesn't start.");
     libretrodroid::desktopgl::load();
     auto text = [](GLenum name) {
         const auto* value = reinterpret_cast<const char*>(glGetString(name));
@@ -503,7 +512,7 @@ void Player::doClose() {
     controls->setGame(nullptr, nullptr);
     stats.stop();
     message = keysHint = {};
-    context->doneCurrent();
+    if (context) context->doneCurrent();
     context.reset();
     emit stopped(std::chrono::duration_cast<std::chrono::seconds>(played).count());
 }
@@ -572,7 +581,8 @@ void Player::drawTexts() {
 void Player::present() {
     // Not on the screen (minimized, or not there yet): nothing to show, and no screen to wait for.
     if (surface->isExposed()) {
-        context->swapBuffers(surface);
+        if (context) context->swapBuffers(surface);
+        else engine().getGraphics()->present();
     } else if (vsync) {
         const auto due = lastPresent + std::chrono::duration_cast<steady_clock::duration>(std::chrono::duration<double>(1 / refreshRate));
         if (const auto left = due - steady_clock::now(); left.count() > 0) {

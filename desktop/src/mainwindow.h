@@ -170,8 +170,19 @@ private:
     bool updateAsked = false;
 
     QStackedWidget* pages = nullptr;
+    /** Where the game is drawn, and the page with it: the ones for OpenGL, or for Vulkan. */
     QWidget* gamePage = nullptr;
     GameView* view = nullptr;
+    struct GameScreen {
+        GameView* view = nullptr;
+        QWidget* page = nullptr;
+    };
+    GameScreen openGlScreen, vulkanScreen;
+    /** Chooses one, made the first time. */
+    void useScreen(bool vulkan);
+    void connectView(GameView* made);
+    /** For a game that starts: with a new OpenGL context, or for Vulkan. */
+    Screen getScreen(const std::optional<WantedOpenGl>& openGl);
     QListWidget* sidebar = nullptr;
     QSplitter* splitter = nullptr;
     QToolBar* toolbar = nullptr;

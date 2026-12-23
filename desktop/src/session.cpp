@@ -109,7 +109,7 @@ std::set<std::string> namesIn(const std::string& folder) {
 Session::Session(GameFile game, const DataFolder& data, const std::string& coresFolder,
                  const std::vector<lemuroid::coreoptions::StoredValue>& choices,
                  const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const VideoFilter& filter,
-                 const AutoSave& autoSave, bool fromStart, float refreshRate, int width, int height, const PrepareGraphics& prepareGraphics)
+                 const AutoSave& autoSave, bool fromStart, float refreshRate, const PrepareGraphics& prepareGraphics)
         : file(std::move(game)), data(data), savesFolder(data.saves(file.system->folder)),
           statesFolder(data.states(file.system->folder)), autoSave(autoSave), fromStart(fromStart) {
     const auto missing = lemuroid::bios::missingBiosFiles(*file.config, file.title(), data.bios());
@@ -119,7 +119,7 @@ Session::Session(GameFile game, const DataFolder& data, const std::string& cores
         throw std::runtime_error("This game needs BIOS files:" + list + "\n\nPut them in\n" + native(data.bios()));
     }
     try {
-        startCore(coresFolder, choices, extraOptions, filter, refreshRate, width, height, prepareGraphics);
+        startCore(coresFolder, choices, extraOptions, filter, refreshRate, prepareGraphics);
     } catch (const std::exception& error) {
         engine().destroy();
         startIsGood();
@@ -131,7 +131,7 @@ Session::Session(GameFile game, const DataFolder& data, const std::string& cores
 void Session::startCore(const std::string& coresFolder,
                         const std::vector<lemuroid::coreoptions::StoredValue>& choices,
                         const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const VideoFilter& filter,
-                        float refreshRate, int width, int height, const PrepareGraphics& prepareGraphics) {
+                        float refreshRate, const PrepareGraphics& prepareGraphics) {
     const auto corePath = files::join(coresFolder, coreFileName(*file.core));
     if (!files::exists(corePath)) throw std::runtime_error("The core is missing: " + native(corePath));
     logLine("Game: " + file.fileName + " (" + file.system->id + ", " + file.core->coreName + ")");
@@ -167,8 +167,7 @@ void Session::startCore(const std::string& coresFolder,
     engine().setImmersiveMode(false);
     engine().loadGameFromPath(native(file.path));
     loadBatterySave();
-    const auto& environment = ::Environment::getInstance();
-    prepareGraphics(environment.wantsCoreProfile(), environment.wantedGLVersion());
+    const auto [width, height] = prepareGraphics();
     engine().onSurfaceCreated();
     engine().onSurfaceChanged(unsigned(width), unsigned(height));
     chooseControllers();

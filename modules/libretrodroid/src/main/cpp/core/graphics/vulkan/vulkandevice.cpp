@@ -117,8 +117,8 @@ VkInstance VulkanDevice::createInstance(VkInstanceCreateInfo info) {
     });
     std::vector<const char*> needed;
     if (window != nullptr) needed = window->instanceExtensions;
-    // Cores look their graphics card up with it.
-    if (contains(available, PROPERTIES2)) needed.push_back(PROPERTIES2);
+    // Cores look their graphics card up with the first, and count on the second even if nothing is shown.
+    for (const char* each : {PROPERTIES2, VK_KHR_SURFACE_EXTENSION_NAME}) if (contains(available, each)) needed.push_back(each);
     const auto extensions = joined(info.ppEnabledExtensionNames, info.enabledExtensionCount, needed);
     info.enabledExtensionCount = uint32_t(extensions.size());
     info.ppEnabledExtensionNames = extensions.data();
@@ -133,17 +133,21 @@ void VulkanDevice::makeInstance(const Negotiation* negotiation) {
     VkApplicationInfo about {VK_STRUCTURE_TYPE_APPLICATION_INFO};
     about.pApplicationName = about.pEngineName = "NeoBandit";
     about.apiVersion = VK_API_VERSION_1_0;
-    const VkApplicationInfo* app = &about;
     if (negotiation != nullptr && negotiation->get_application_info != nullptr) {
-        if (const auto* own = negotiation->get_application_info()) app = own;
+        if (const auto* own = negotiation->get_application_info()) about = *own;
     }
+    // At least 1.1, where there is one: some cores ask for 1.0 and use what 1.1 has (PPSSPP).
+    const auto version = reinterpret_cast<PFN_vkEnumerateInstanceVersion>(vk.vkGetInstanceProcAddr(nullptr, "vkEnumerateInstanceVersion"));
+    uint32_t newest = VK_API_VERSION_1_0;
+    if (version != nullptr) version(&newest);
+    about.apiVersion = std::max<uint32_t>(about.apiVersion, newest >= VK_API_VERSION_1_1 ? VK_API_VERSION_1_1 : VK_API_VERSION_1_0);
     if (negotiation != nullptr && negotiation->interface_version >= 2 && negotiation->create_instance != nullptr) {
-        instance = negotiation->create_instance(vk.vkGetInstanceProcAddr, app, &createInstanceForCore, this);
+        instance = negotiation->create_instance(vk.vkGetInstanceProcAddr, &about, &createInstanceForCore, this);
         if (instance == VK_NULL_HANDLE) LOGW("The core couldn't make its Vulkan instance: a plain one is used");
     }
     if (instance == VK_NULL_HANDLE) {
         VkInstanceCreateInfo info {VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO};
-        info.pApplicationInfo = app;
+        info.pApplicationInfo = &about;
         instance = createInstance(info);
     }
     if (instance == VK_NULL_HANDLE) throw std::runtime_error("Vulkan doesn't work on this computer");

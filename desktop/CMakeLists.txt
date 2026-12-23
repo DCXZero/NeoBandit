@@ -36,7 +36,8 @@ FetchContent_Declare(SDL3
 FetchContent_MakeAvailable(SDL3)
 
 set(LEMUROID_DESKTOP_GL ON CACHE BOOL "" FORCE)
-include_directories(SYSTEM third_party/khronos)
+set(LEMUROID_VULKAN ON CACHE BOOL "" FORCE)
+include_directories(SYSTEM third_party/khronos third_party/vulkan)
 add_subdirectory(${REPO}/modules/libretrodroid/src/main/cpp/core core)
 add_subdirectory(${REPO}/native/shared shared)
 
@@ -82,6 +83,7 @@ qt_add_executable(neobandit WIN32
         src/messages.cpp
         src/microphone.cpp
         src/veil.cpp
+        src/vulkanwindow.cpp
         src/systemstats.cpp
         src/texts.cpp
         src/theme.cpp

@@ -11,7 +11,8 @@ class GameView : public QWindow {
     Q_OBJECT
 
 public:
-    GameView();
+    /** [vulkan]: for Vulkan. A window can only have one of the two in its life. */
+    explicit GameView(bool vulkan);
     QSize pixels() const { return size() * devicePixelRatio(); }
 
 signals:

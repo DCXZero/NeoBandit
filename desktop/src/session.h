@@ -19,8 +19,8 @@
 
 namespace app {
 
-/** Called once the core says which OpenGL it needs, before anything is drawn. */
-using PrepareGraphics = std::function<void(bool coreProfile, std::pair<unsigned, unsigned> version)>;
+/** Called once the core says what it draws with, before anything is drawn. Gives the screen's size. */
+using PrepareGraphics = std::function<std::pair<int, int>()>;
 
 /** What draws the game's picture. */
 struct VideoFilter {
@@ -42,7 +42,7 @@ struct AutoSave {
 
 /**
  * A running game: its core, battery save, save states and autosave. Files have the names and format
- * they have on Android. Everything runs on the thread that has the OpenGL context.
+ * they have on Android. Everything runs on the thread that draws.
  */
 class Session {
 public:
@@ -50,7 +50,7 @@ public:
     Session(GameFile game, const DataFolder& data, const std::string& coresFolder,
             const std::vector<lemuroid::coreoptions::StoredValue>& choices,
             const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const VideoFilter& filter,
-            const AutoSave& autoSave, bool fromStart, float refreshRate, int width, int height, const PrepareGraphics& prepareGraphics);
+            const AutoSave& autoSave, bool fromStart, float refreshRate, const PrepareGraphics& prepareGraphics);
     /** Saves and unloads the game. */
     ~Session();
     Session(const Session&) = delete;
@@ -87,7 +87,7 @@ private:
     void startCore(const std::string& coresFolder,
                    const std::vector<lemuroid::coreoptions::StoredValue>& choices,
                    const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const VideoFilter& filter,
-                   float refreshRate, int width, int height, const PrepareGraphics& prepareGraphics);
+                   float refreshRate, const PrepareGraphics& prepareGraphics);
     void chooseControllers();
     void loadBatterySave();
     void writeBatterySave();

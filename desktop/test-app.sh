@@ -84,6 +84,26 @@ for game in test.nes test.gb test.ws empty.vec "Pokémon (test).zip"; do
     done
 done
 
+echo "== Vulkan"
+mkdir -p vulkan
+printf '[video]\nvulkan=true\n' > vulkan/settings.ini
+# As it is, and without a driver: OpenGL takes its place. The last game's core only has OpenGL.
+for try in "test.nes" "test.nes none" "empty.vec"; do
+    read -r game driver <<< "$try"
+    rm -f picture.bmp
+    VK_DRIVER_FILES="${driver:-${VK_DRIVER_FILES:-}}" timeout 100 "$EXE" --data vulkan --cores "$APP/cores" --frames 200 --screenshot picture.bmp "games/$game" > /dev/null 2>&1
+    status=$?
+    cp vulkan/log.txt "vulkan-${try// /-}.log"
+    count=$([[ -f picture.bmp ]] && colours picture.bmp || echo 0)
+    how=$(grep -q "Graphics: " vulkan/log.txt && echo OpenGL || echo Vulkan)
+    there=$(grep -q "No Vulkan here" vulkan/log.txt && echo no || echo yes)
+    if [[ $status != 0 ]]; then fail "$try with Vulkan: exit code $status"; tail -5 vulkan/log.txt
+    elif [[ $count -lt 2 ]]; then fail "$try with Vulkan: no picture"
+    elif [[ $try == test.nes && $there == yes && $how != Vulkan ]]; then fail "$try: not drawn with Vulkan"
+    elif [[ $try == empty.vec && $how != OpenGL ]]; then fail "$try: not drawn with OpenGL"
+    else echo "ok    $try, Vulkan here: $there, drawn with $how ($count colours)"; fi
+done
+
 echo "== A save copied by hand"
 # Older than the autosave, but not the save the autosave was made with.
 save="dáta/saves/nes/test.srm"

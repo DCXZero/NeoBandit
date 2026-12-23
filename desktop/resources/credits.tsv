@@ -43,6 +43,7 @@ libpng	The PNG Reference Library Authors	Pictures, in Qt	libpng	http://www.libpn
 libjpeg-turbo	The libjpeg-turbo Project, Independent JPEG Group	Pictures, in Qt	IJG, BSD	https://libjpeg-turbo.org/
 PCRE2	Philip Hazel and contributors	Text searches, in Qt	BSD	https://github.com/PCRE2Project/pcre2
 OpenGL headers	The Khronos Group	Graphics	MIT	https://registry.khronos.org/OpenGL/
+Vulkan headers	The Khronos Group	Graphics	Apache 2.0	https://github.com/KhronosGroup/Vulkan-Headers
 # Data and pictures
 libretro-database	libretro and contributors	Names of games, cheats	CC BY-SA 4.0	https://github.com/libretro/libretro-database
 libretro-thumbnails	libretro and contributors	Covers and screenshots	Of their owners	https://github.com/libretro-thumbnails

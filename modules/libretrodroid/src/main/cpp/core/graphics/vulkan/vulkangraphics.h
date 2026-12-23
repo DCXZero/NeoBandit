@@ -150,7 +150,7 @@ private:
     bool windowChanged = true;
 
     // Of a core that draws with Vulkan: what it gave with its last picture.
-    retro_hw_render_interface_vulkan interface {};
+    retro_hw_render_interface_vulkan forCores {};
     std::unique_ptr<VulkanPicture> core;
     retro_vulkan_image coreImage {};
     uint32_t coreFamily = VK_QUEUE_FAMILY_IGNORED;
