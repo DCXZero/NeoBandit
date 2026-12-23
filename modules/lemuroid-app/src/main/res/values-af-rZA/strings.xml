@@ -27,8 +27,6 @@
     <string name="update_download_failed">Kon nie die opdatering aflaai nie. GitHub word eerder oopgemaak.</string>
     <string name="settings_title_language">Taal</string>
     <string name="settings_description_language">Kies die app se taal, apart van jou toestel se taal</string>
-    <string name="settings_title_wallpaper_colors">Muurpapierkleure</string>
-    <string name="settings_description_wallpaper_colors">Pas die app se kleure by jou muurpapier aan (Android 12 en nuwer)</string>
     <string name="settings_title_pure_black">Suiwer swart</string>
     <string name="settings_description_pure_black">Swart agtergronde, vir OLED-skerms</string>
     <string name="fast_forward_audio_names_normal">Normaal</string>
@@ -332,7 +330,6 @@
     <string name="downloads_section_included">Ingesluit by die toep</string>
     <string name="downloads_section_downloaded">Afgelaai</string>
     <string name="downloads_section_available">Beskikbaar om af te laai</string>
-    <string name="setup_wallpaper_colors_message">Pas die toep se kleure by jou muurpapier aan. Jy kan dit later in Instellings verander.</string>
     <string name="settings_title_theme">Tema</string>
     <string name="theme_system">Volg stelsel</string>
     <string name="theme_dark">Donker</string>
@@ -449,7 +446,6 @@
     <string name="video_filter_resolution_message_chosen">Die %1$s-videofilter is vir die oorspronklike resolusie gemaak en lyk dalk nie goed by hoër resolusies nie. Verander die filter vir %2$s, of hou dit.\nJy kan dit enige tyd in Videofilter verander.</string>
     <string name="video_filter_keep">Hou</string>
     <string name="settings_title_app_color">Temakleur</string>
-    <string name="app_color_default">Verstek</string>
     <string name="app_color_wallpaper">Muurpapier</string>
     <string name="app_color_wallpaper_vivid">Muurpapier (helder)</string>
     <string name="app_color_red">Rooi</string>
@@ -457,11 +453,11 @@
     <string name="app_color_yellow">Geel</string>
     <string name="app_color_green">Groen</string>
     <string name="app_color_teal">Blougroen</string>
-    <string name="app_color_cyan">Siaan</string>
     <string name="app_color_blue">Blou</string>
     <string name="app_color_indigo">Indigo</string>
     <string name="app_color_purple">Pers</string>
     <string name="app_color_pink">Pienk</string>
+    <string name="app_color_gray">Grys</string>
     <string name="controller_automatic">Outomaties (per speletjie)</string>
     <string name="tv_all_settings">Alle instellings</string>
     <string name="tv_choose_roms_folder">Kies ROMs-vouer</string>

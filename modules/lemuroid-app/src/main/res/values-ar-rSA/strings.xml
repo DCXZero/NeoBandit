@@ -194,8 +194,6 @@
     <string name="update_download_failed">تعذر تنزيل التحديث. سيتم فتح GitHub بدلًا من ذلك.</string>
     <string name="settings_title_language">اللغة</string>
     <string name="settings_description_language">اختر لغة التطبيق بشكل منفصل عن لغة جهازك</string>
-    <string name="settings_title_wallpaper_colors">ألوان الخلفية</string>
-    <string name="settings_description_wallpaper_colors">يطابق ألوان التطبيق مع خلفية الشاشة (Android 12 والإصدارات الأحدث)</string>
     <string name="settings_title_pure_black">أسود خالص</string>
     <string name="settings_description_pure_black">خلفيات سوداء لشاشات OLED</string>
     <string name="fast_forward_audio_names_normal">عادي</string>
@@ -350,7 +348,6 @@
     <string name="downloads_section_included">مضمّنة في التطبيق</string>
     <string name="downloads_section_downloaded">تم التنزيل</string>
     <string name="downloads_section_available">متاحة للتنزيل</string>
-    <string name="setup_wallpaper_colors_message">طابق ألوان التطبيق مع خلفية الشاشة. يمكنك تغيير ذلك لاحقًا من الإعدادات.</string>
     <string name="settings_title_theme">المظهر</string>
     <string name="theme_system">حسب النظام</string>
     <string name="theme_dark">داكن</string>
@@ -467,7 +464,6 @@
     <string name="video_filter_resolution_message_chosen">مرشح الفيديو %1$s مصمَّم للدقة الأصلية وقد لا يبدو جيدًا بدقة أعلى. غيّر المرشح لـ %2$s أو احتفظ به.\nيمكنك تغييره في أي وقت من مرشح الفيديو.</string>
     <string name="video_filter_keep">احتفاظ</string>
     <string name="settings_title_app_color">لون المظهر</string>
-    <string name="app_color_default">الافتراضي</string>
     <string name="app_color_wallpaper">الخلفية</string>
     <string name="app_color_wallpaper_vivid">الخلفية (زاهية)</string>
     <string name="app_color_red">أحمر</string>
@@ -475,11 +471,11 @@
     <string name="app_color_yellow">أصفر</string>
     <string name="app_color_green">أخضر</string>
     <string name="app_color_teal">أزرق مخضر</string>
-    <string name="app_color_cyan">سماوي</string>
     <string name="app_color_blue">أزرق</string>
     <string name="app_color_indigo">نيلي</string>
     <string name="app_color_purple">بنفسجي</string>
     <string name="app_color_pink">وردي</string>
+    <string name="app_color_gray">رمادي</string>
     <string name="controller_automatic">تلقائي (لكل لعبة)</string>
     <string name="tv_all_settings">كل الإعدادات</string>
     <string name="tv_choose_roms_folder">اختر مجلد ROMs</string>

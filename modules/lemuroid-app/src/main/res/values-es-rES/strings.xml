@@ -196,8 +196,6 @@
     <string name="update_download_failed">No se pudo descargar la actualización. Se abrirá GitHub.</string>
     <string name="settings_title_language">Idioma</string>
     <string name="settings_description_language">Elige el idioma de la app, independiente del idioma del dispositivo</string>
-    <string name="settings_title_wallpaper_colors">Colores del fondo de pantalla</string>
-    <string name="settings_description_wallpaper_colors">Adapta los colores de la app a tu fondo de pantalla (Android 12 o posterior)</string>
     <string name="settings_title_pure_black">Negro puro</string>
     <string name="settings_description_pure_black">Fondos negros, para pantallas OLED</string>
     <string name="fast_forward_audio_names_normal">Normal</string>
@@ -351,7 +349,6 @@
     <string name="downloads_section_included">Incluidos en la app</string>
     <string name="downloads_section_downloaded">Descargados</string>
     <string name="downloads_section_available">Disponibles para descargar</string>
-    <string name="setup_wallpaper_colors_message">Adapta los colores de la app a tu fondo de pantalla. Puedes cambiarlo más tarde en Ajustes.</string>
     <string name="settings_title_theme">Tema</string>
     <string name="theme_system">Según el sistema</string>
     <string name="theme_dark">Oscuro</string>
@@ -468,7 +465,6 @@
     <string name="video_filter_resolution_message_chosen">El filtro de vídeo %1$s está hecho para la resolución original y puede no verse bien a resoluciones más altas. Cambia el filtro para %2$s o mantenlo.\nPuedes cambiarlo cuando quieras en Filtro de vídeo.</string>
     <string name="video_filter_keep">Mantener</string>
     <string name="settings_title_app_color">Color del tema</string>
-    <string name="app_color_default">Predeterminado</string>
     <string name="app_color_wallpaper">Fondo de pantalla</string>
     <string name="app_color_wallpaper_vivid">Fondo de pantalla (vivo)</string>
     <string name="app_color_red">Rojo</string>
@@ -476,11 +472,11 @@
     <string name="app_color_yellow">Amarillo</string>
     <string name="app_color_green">Verde</string>
     <string name="app_color_teal">Verde azulado</string>
-    <string name="app_color_cyan">Cian</string>
     <string name="app_color_blue">Azul</string>
     <string name="app_color_indigo">Índigo</string>
     <string name="app_color_purple">Morado</string>
     <string name="app_color_pink">Rosa</string>
+    <string name="app_color_gray">Gris</string>
     <string name="controller_automatic">Automático (según el juego)</string>
     <string name="tv_all_settings">Todos los ajustes</string>
     <string name="tv_choose_roms_folder">Elegir directorio de ROMs</string>

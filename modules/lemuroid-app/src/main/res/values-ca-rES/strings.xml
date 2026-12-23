@@ -102,8 +102,6 @@
     <string name="update_download_failed">No s\'ha pogut baixar l\'actualització. S\'obrirà GitHub.</string>
     <string name="settings_title_language">Idioma</string>
     <string name="settings_description_language">Tria l\'idioma de l\'aplicació, independent del del dispositiu</string>
-    <string name="settings_title_wallpaper_colors">Colors del fons de pantalla</string>
-    <string name="settings_description_wallpaper_colors">Adapta els colors de l\'aplicació al fons de pantalla (Android 12 o posterior)</string>
     <string name="settings_title_pure_black">Negre pur</string>
     <string name="settings_description_pure_black">Fons negres, per a pantalles OLED</string>
     <string name="fast_forward_audio_names_normal">Normal</string>
@@ -332,7 +330,6 @@
     <string name="downloads_section_included">Inclosos a l\'aplicació</string>
     <string name="downloads_section_downloaded">Baixats</string>
     <string name="downloads_section_available">Disponibles per baixar</string>
-    <string name="setup_wallpaper_colors_message">Adapta els colors de l\'aplicació al fons de pantalla. Ho pots canviar més endavant a Configuració.</string>
     <string name="settings_title_theme">Tema</string>
     <string name="theme_system">Segons el sistema</string>
     <string name="theme_dark">Fosc</string>
@@ -449,7 +446,6 @@
     <string name="video_filter_resolution_message_chosen">El filtre de vídeo %1$s està fet per a la resolució original i pot no veure\'s bé a resolucions més altes. Canvia el filtre per a %2$s o mantén-lo.\nEl pots canviar quan vulguis a Filtre de vídeo.</string>
     <string name="video_filter_keep">Mantén</string>
     <string name="settings_title_app_color">Color del tema</string>
-    <string name="app_color_default">Predeterminat</string>
     <string name="app_color_wallpaper">Fons de pantalla</string>
     <string name="app_color_wallpaper_vivid">Fons de pantalla (viu)</string>
     <string name="app_color_red">Vermell</string>
@@ -457,11 +453,11 @@
     <string name="app_color_yellow">Groc</string>
     <string name="app_color_green">Verd</string>
     <string name="app_color_teal">Verd blavós</string>
-    <string name="app_color_cyan">Cian</string>
     <string name="app_color_blue">Blau</string>
     <string name="app_color_indigo">Índigo</string>
     <string name="app_color_purple">Porpra</string>
     <string name="app_color_pink">Rosa</string>
+    <string name="app_color_gray">Gris</string>
     <string name="controller_automatic">Automàtic (per joc)</string>
     <string name="tv_all_settings">Tots els ajustos</string>
     <string name="tv_choose_roms_folder">Tria la carpeta de ROMs</string>

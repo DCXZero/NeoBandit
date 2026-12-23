@@ -140,8 +140,6 @@
     <string name="update_download_failed">לא ניתן היה להוריד את העדכון. GitHub ייפתח במקום זאת.</string>
     <string name="settings_title_language">שפה</string>
     <string name="settings_description_language">בחירת שפת האפליקציה בנפרד משפת המכשיר</string>
-    <string name="settings_title_wallpaper_colors">צבעי הטפט</string>
-    <string name="settings_description_wallpaper_colors">מתאים את צבעי האפליקציה לטפט שלך (Android 12 ואילך)</string>
     <string name="settings_title_pure_black">שחור מלא</string>
     <string name="settings_description_pure_black">רקעים שחורים, למסכי OLED</string>
     <string name="fast_forward_audio_names_normal">רגיל</string>
@@ -343,7 +341,6 @@
     <string name="downloads_section_included">כלולות באפליקציה</string>
     <string name="downloads_section_downloaded">הורדו</string>
     <string name="downloads_section_available">זמינות להורדה</string>
-    <string name="setup_wallpaper_colors_message">התאמת צבעי האפליקציה לטפט שלך. אפשר לשנות זאת מאוחר יותר בהגדרות.</string>
     <string name="settings_title_theme">ערכת נושא</string>
     <string name="theme_system">לפי המערכת</string>
     <string name="theme_dark">כהה</string>
@@ -460,7 +457,6 @@
     <string name="video_filter_resolution_message_chosen">מסנן הווידאו %1$s מיועד לרזולוציה המקורית ועלול לא להיראות טוב ברזולוציות גבוהות יותר. החליפו את המסנן עבור %2$s או השאירו אותו.\nאפשר לשנות אותו בכל עת במסנן וידאו.</string>
     <string name="video_filter_keep">השאר</string>
     <string name="settings_title_app_color">צבע ערכת הנושא</string>
-    <string name="app_color_default">ברירת מחדל</string>
     <string name="app_color_wallpaper">טפט</string>
     <string name="app_color_wallpaper_vivid">טפט (חי)</string>
     <string name="app_color_red">אדום</string>
@@ -468,11 +464,11 @@
     <string name="app_color_yellow">צהוב</string>
     <string name="app_color_green">ירוק</string>
     <string name="app_color_teal">טורקיז</string>
-    <string name="app_color_cyan">ציאן</string>
     <string name="app_color_blue">כחול</string>
     <string name="app_color_indigo">אינדיגו</string>
     <string name="app_color_purple">סגול</string>
     <string name="app_color_pink">ורוד</string>
+    <string name="app_color_gray">אפור</string>
     <string name="controller_automatic">אוטומטי (לפי משחק)</string>
     <string name="tv_all_settings">כל ההגדרות</string>
     <string name="tv_choose_roms_folder">בחירת תיקיית ROMs</string>

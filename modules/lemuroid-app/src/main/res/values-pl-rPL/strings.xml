@@ -195,8 +195,6 @@
     <string name="update_download_failed">Nie udało się pobrać aktualizacji. Otwieranie GitHuba.</string>
     <string name="settings_title_language">Język</string>
     <string name="settings_description_language">Wybierz język aplikacji niezależnie od języka urządzenia</string>
-    <string name="settings_title_wallpaper_colors">Kolory tapety</string>
-    <string name="settings_description_wallpaper_colors">Dopasowuje kolory aplikacji do tapety (Android 12 i nowszy)</string>
     <string name="settings_title_pure_black">Czysta czerń</string>
     <string name="settings_description_pure_black">Czarne tła dla ekranów OLED</string>
     <string name="fast_forward_audio_names_normal">Normalny</string>
@@ -351,7 +349,6 @@
     <string name="downloads_section_included">Wbudowane w aplikację</string>
     <string name="downloads_section_downloaded">Pobrane</string>
     <string name="downloads_section_available">Do pobrania</string>
-    <string name="setup_wallpaper_colors_message">Dopasuj kolory aplikacji do tapety. Możesz to zmienić później w Ustawieniach.</string>
     <string name="settings_title_theme">Motyw</string>
     <string name="theme_system">Jak w systemie</string>
     <string name="theme_dark">Ciemny</string>
@@ -468,7 +465,6 @@
     <string name="video_filter_resolution_message_chosen">Filtr wideo %1$s jest przeznaczony do oryginalnej rozdzielczości i może nie wyglądać dobrze przy wyższej. Zmień filtr dla %2$s lub go zachowaj.\nMożesz go zmienić w każdej chwili w Filtrze wideo.</string>
     <string name="video_filter_keep">Zachowaj</string>
     <string name="settings_title_app_color">Kolor motywu</string>
-    <string name="app_color_default">Domyślny</string>
     <string name="app_color_wallpaper">Tapeta</string>
     <string name="app_color_wallpaper_vivid">Tapeta (żywe)</string>
     <string name="app_color_red">Czerwony</string>
@@ -476,11 +472,11 @@
     <string name="app_color_yellow">Żółty</string>
     <string name="app_color_green">Zielony</string>
     <string name="app_color_teal">Morski</string>
-    <string name="app_color_cyan">Cyjan</string>
     <string name="app_color_blue">Niebieski</string>
     <string name="app_color_indigo">Indygo</string>
     <string name="app_color_purple">Fioletowy</string>
     <string name="app_color_pink">Różowy</string>
+    <string name="app_color_gray">Szary</string>
     <string name="controller_automatic">Automatycznie (dla każdej gry)</string>
     <string name="tv_all_settings">Wszystkie ustawienia</string>
     <string name="tv_choose_roms_folder">Wybierz folder ROM-ów</string>

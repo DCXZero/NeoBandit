@@ -196,8 +196,6 @@ $SYSTEMS.
     <string name="update_download_failed">Güncelleme indirilemedi. Bunun yerine GitHub açılıyor.</string>
     <string name="settings_title_language">Dil</string>
     <string name="settings_description_language">Uygulamanın dilini cihazın dilinden ayrı olarak seçin</string>
-    <string name="settings_title_wallpaper_colors">Duvar kağıdı renkleri</string>
-    <string name="settings_description_wallpaper_colors">Uygulamanın renklerini duvar kağıdınıza uydurur (Android 12 ve sonrası)</string>
     <string name="settings_title_pure_black">Saf siyah</string>
     <string name="settings_description_pure_black">OLED ekranlar için siyah arka planlar</string>
     <string name="fast_forward_audio_names_normal">Normal</string>
@@ -352,7 +350,6 @@ $SYSTEMS.
     <string name="downloads_section_included">Uygulamaya dahil</string>
     <string name="downloads_section_downloaded">İndirildi</string>
     <string name="downloads_section_available">İndirilebilir</string>
-    <string name="setup_wallpaper_colors_message">Uygulamanın renklerini duvar kâğıdınıza uydurun. Bunu daha sonra Ayarlar\'dan değiştirebilirsiniz.</string>
     <string name="settings_title_theme">Tema</string>
     <string name="theme_system">Sistemi takip et</string>
     <string name="theme_dark">Koyu</string>
@@ -469,7 +466,6 @@ $SYSTEMS.
     <string name="video_filter_resolution_message_chosen">%1$s video filtresi orijinal çözünürlük için yapılmıştır ve daha yüksek çözünürlüklerde iyi görünmeyebilir. %2$s için filtreyi değiştirin veya koruyun.\nİstediğiniz zaman Video filtresi\'nden değiştirebilirsiniz.</string>
     <string name="video_filter_keep">Koru</string>
     <string name="settings_title_app_color">Tema rengi</string>
-    <string name="app_color_default">Varsayılan</string>
     <string name="app_color_wallpaper">Duvar kağıdı</string>
     <string name="app_color_wallpaper_vivid">Duvar kağıdı (canlı)</string>
     <string name="app_color_red">Kırmızı</string>
@@ -477,11 +473,11 @@ $SYSTEMS.
     <string name="app_color_yellow">Sarı</string>
     <string name="app_color_green">Yeşil</string>
     <string name="app_color_teal">Deniz mavisi</string>
-    <string name="app_color_cyan">Camgöbeği</string>
     <string name="app_color_blue">Mavi</string>
     <string name="app_color_indigo">Çivit</string>
     <string name="app_color_purple">Mor</string>
     <string name="app_color_pink">Pembe</string>
+    <string name="app_color_gray">Gri</string>
     <string name="controller_automatic">Otomatik (oyuna göre)</string>
     <string name="tv_all_settings">Tüm ayarlar</string>
     <string name="tv_choose_roms_folder">ROM klasörünü seç</string>

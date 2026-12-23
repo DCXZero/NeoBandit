@@ -37,7 +37,6 @@
     <string name="pref_key_open_last_game" translatable="false">open_last_game</string>
     <string name="pref_key_game_orientation" translatable="false">game_orientation</string>
     <string name="pref_key_menus_portrait" translatable="false">menus_portrait</string>
-    <string name="pref_key_wallpaper_colors" translatable="false">wallpaper_colors</string>
     <string name="pref_key_app_color" translatable="false">app_color</string>
     <string name="pref_key_pure_black" translatable="false">pure_black</string>
     <string name="pref_key_theme" translatable="false">app_theme</string>
@@ -175,11 +174,11 @@
         <item>@string/app_color_yellow</item>
         <item>@string/app_color_green</item>
         <item>@string/app_color_teal</item>
-        <item>@string/app_color_cyan</item>
         <item>@string/app_color_blue</item>
         <item>@string/app_color_indigo</item>
         <item>@string/app_color_purple</item>
         <item>@string/app_color_pink</item>
+        <item>@string/app_color_gray</item>
     </string-array>
     <string-array translatable="false" name="pref_key_theme_values">
         <item>system</item>

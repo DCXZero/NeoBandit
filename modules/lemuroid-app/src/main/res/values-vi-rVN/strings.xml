@@ -177,8 +177,6 @@
     <string name="update_download_failed">Không tải được bản cập nhật. Đang mở GitHub thay thế.</string>
     <string name="settings_title_language">Ngôn ngữ</string>
     <string name="settings_description_language">Chọn ngôn ngữ của ứng dụng, tách biệt với ngôn ngữ của thiết bị</string>
-    <string name="settings_title_wallpaper_colors">Màu hình nền</string>
-    <string name="settings_description_wallpaper_colors">Phối màu ứng dụng theo hình nền của bạn (Android 12 trở lên)</string>
     <string name="settings_title_pure_black">Đen tuyền</string>
     <string name="settings_description_pure_black">Nền đen cho màn hình OLED</string>
     <string name="fast_forward_audio_names_normal">Bình thường</string>
@@ -349,7 +347,6 @@
     <string name="downloads_section_included">Có sẵn trong ứng dụng</string>
     <string name="downloads_section_downloaded">Đã tải</string>
     <string name="downloads_section_available">Có thể tải xuống</string>
-    <string name="setup_wallpaper_colors_message">Đổi màu ứng dụng theo hình nền của bạn. Bạn có thể thay đổi sau trong Cài đặt.</string>
     <string name="settings_title_theme">Giao diện</string>
     <string name="theme_system">Theo hệ thống</string>
     <string name="theme_dark">Tối</string>
@@ -466,7 +463,6 @@
     <string name="video_filter_resolution_message_chosen">Bộ lọc video %1$s được làm cho độ phân giải gốc và có thể không đẹp ở độ phân giải cao hơn. Đổi bộ lọc cho %2$s hoặc giữ nguyên.\nBạn có thể đổi bất cứ lúc nào trong Bộ lọc video.</string>
     <string name="video_filter_keep">Giữ</string>
     <string name="settings_title_app_color">Màu giao diện</string>
-    <string name="app_color_default">Mặc định</string>
     <string name="app_color_wallpaper">Hình nền</string>
     <string name="app_color_wallpaper_vivid">Hình nền (rực rỡ)</string>
     <string name="app_color_red">Đỏ</string>
@@ -474,11 +470,11 @@
     <string name="app_color_yellow">Vàng</string>
     <string name="app_color_green">Xanh lá</string>
     <string name="app_color_teal">Xanh mòng két</string>
-    <string name="app_color_cyan">Xanh lơ</string>
     <string name="app_color_blue">Xanh dương</string>
     <string name="app_color_indigo">Chàm</string>
     <string name="app_color_purple">Tím</string>
     <string name="app_color_pink">Hồng</string>
+    <string name="app_color_gray">Xám</string>
     <string name="controller_automatic">Tự động (theo trò chơi)</string>
     <string name="tv_all_settings">Tất cả cài đặt</string>
     <string name="tv_choose_roms_folder">Chọn thư mục ROM</string>

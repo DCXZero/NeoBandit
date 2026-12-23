@@ -35,7 +35,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.R
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_DEFAULT
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_PRESETS
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER_VIVID
@@ -92,7 +91,6 @@ private fun AppColorGrid() {
     val presetNames = stringListResource(R.array.app_color_preset_names)
     val entries =
         buildList {
-            add(APP_COLOR_DEFAULT to stringResource(R.string.app_color_default))
             if (wallpaperColorsSupported()) {
                 add(APP_COLOR_WALLPAPER to stringResource(R.string.app_color_wallpaper))
                 add(APP_COLOR_WALLPAPER_VIVID to stringResource(R.string.app_color_wallpaper_vivid))
@@ -100,7 +98,7 @@ private fun AppColorGrid() {
             APP_COLOR_PRESETS.forEachIndexed { i, (value, _) -> add(value to presetNames[i]) }
         }
     val dots = remember(dark) { entries.map { (value, _) -> appColorScheme(context, value, dark).primary } }
-    val state = indexPreferenceState(R.string.pref_key_app_color, defaultAppColor(context), entries.map { it.first })
+    val state = indexPreferenceState(R.string.pref_key_app_color, defaultAppColor(), entries.map { it.first })
 
     FlowRow(
         modifier = Modifier.fillMaxWidth().padding(8.dp),

@@ -194,8 +194,6 @@
     <string name="update_download_failed">Aktualizaci se nepodařilo stáhnout. Otevírá se GitHub.</string>
     <string name="settings_title_language">Jazyk</string>
     <string name="settings_description_language">Zvolte jazyk aplikace nezávisle na jazyku zařízení</string>
-    <string name="settings_title_wallpaper_colors">Barvy tapety</string>
-    <string name="settings_description_wallpaper_colors">Přizpůsobí barvy aplikace vaší tapetě (Android 12 a novější)</string>
     <string name="settings_title_pure_black">Čistě černá</string>
     <string name="settings_description_pure_black">Černé pozadí pro OLED displeje</string>
     <string name="fast_forward_audio_names_normal">Normální</string>
@@ -350,7 +348,6 @@
     <string name="downloads_section_included">Součástí aplikace</string>
     <string name="downloads_section_downloaded">Staženo</string>
     <string name="downloads_section_available">K dispozici ke stažení</string>
-    <string name="setup_wallpaper_colors_message">Přizpůsobit barvy aplikace tapetě. Později to můžete změnit v Nastavení.</string>
     <string name="settings_title_theme">Motiv</string>
     <string name="theme_system">Podle systému</string>
     <string name="theme_dark">Tmavý</string>
@@ -467,7 +464,6 @@
     <string name="video_filter_resolution_message_chosen">Videofiltr %1$s je určený pro původní rozlišení a při vyšším nemusí vypadat dobře. Změňte filtr pro %2$s, nebo ho ponechte.\nKdykoli ho můžete změnit ve Videofiltru.</string>
     <string name="video_filter_keep">Ponechat</string>
     <string name="settings_title_app_color">Barva motivu</string>
-    <string name="app_color_default">Výchozí</string>
     <string name="app_color_wallpaper">Tapeta</string>
     <string name="app_color_wallpaper_vivid">Tapeta (sytá)</string>
     <string name="app_color_red">Červená</string>
@@ -475,11 +471,11 @@
     <string name="app_color_yellow">Žlutá</string>
     <string name="app_color_green">Zelená</string>
     <string name="app_color_teal">Modrozelená</string>
-    <string name="app_color_cyan">Azurová</string>
     <string name="app_color_blue">Modrá</string>
     <string name="app_color_indigo">Indigová</string>
     <string name="app_color_purple">Fialová</string>
     <string name="app_color_pink">Růžová</string>
+    <string name="app_color_gray">Šedá</string>
     <string name="controller_automatic">Automaticky (podle hry)</string>
     <string name="tv_all_settings">Všechna nastavení</string>
     <string name="tv_choose_roms_folder">Vybrat složku s ROM</string>

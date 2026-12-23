@@ -58,8 +58,6 @@
     <string name="update_download_failed">Nem sikerült letölteni a frissítést. Helyette a GitHub nyílik meg.</string>
     <string name="settings_title_language">Nyelv</string>
     <string name="settings_description_language">Az alkalmazás nyelve az eszköz nyelvétől függetlenül</string>
-    <string name="settings_title_wallpaper_colors">Háttérkép színei</string>
-    <string name="settings_description_wallpaper_colors">Az alkalmazás színeit a háttérképhez igazítja (Android 12 és újabb)</string>
     <string name="settings_title_pure_black">Tiszta fekete</string>
     <string name="settings_description_pure_black">Fekete hátterek OLED kijelzőkhöz</string>
     <string name="fast_forward_audio_names_normal">Normál</string>
@@ -332,7 +330,6 @@
     <string name="downloads_section_included">Az alkalmazás része</string>
     <string name="downloads_section_downloaded">Letöltve</string>
     <string name="downloads_section_available">Letölthető</string>
-    <string name="setup_wallpaper_colors_message">Az alkalmazás színeinek igazítása a háttérképhez. Később a Beállításokban módosíthatod.</string>
     <string name="settings_title_theme">Téma</string>
     <string name="theme_system">Rendszer szerint</string>
     <string name="theme_dark">Sötét</string>
@@ -449,7 +446,6 @@
     <string name="video_filter_resolution_message_chosen">A(z) %1$s videószűrő az eredeti felbontáshoz készült, és nagyobb felbontáson nem biztos, hogy jól néz ki. Válts szűrőt ehhez: %2$s, vagy tartsd meg.\nBármikor módosíthatod a Videószűrőben.</string>
     <string name="video_filter_keep">Megtartás</string>
     <string name="settings_title_app_color">Téma színe</string>
-    <string name="app_color_default">Alapértelmezett</string>
     <string name="app_color_wallpaper">Háttérkép</string>
     <string name="app_color_wallpaper_vivid">Háttérkép (élénk)</string>
     <string name="app_color_red">Piros</string>
@@ -457,11 +453,11 @@
     <string name="app_color_yellow">Sárga</string>
     <string name="app_color_green">Zöld</string>
     <string name="app_color_teal">Kékeszöld</string>
-    <string name="app_color_cyan">Cián</string>
     <string name="app_color_blue">Kék</string>
     <string name="app_color_indigo">Indigó</string>
     <string name="app_color_purple">Lila</string>
     <string name="app_color_pink">Rózsaszín</string>
+    <string name="app_color_gray">Szürke</string>
     <string name="controller_automatic">Automatikus (játékonként)</string>
     <string name="tv_all_settings">Összes beállítás</string>
     <string name="tv_choose_roms_folder">ROM-mappa kiválasztása</string>
