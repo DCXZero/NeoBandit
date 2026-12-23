@@ -16,12 +16,12 @@ namespace app {
 
 /** The whole app's colours. */
 struct Look {
-    /** "system", "dark" or "light". */
+    /** "system", "light", "dark" or "black" (for OLED screens). */
     QString theme;
     /** Of what's chosen or on: "system", or one of accentColors(). */
     QString color;
-    /** Black backgrounds when it's dark. */
-    bool pureBlack = false;
+    /** The accent colour's light behind everything. Never on black. */
+    bool tint = true;
 };
 
 struct AccentColor {
@@ -38,7 +38,7 @@ QString accentInUse(const QString& chosen);
 /** Again when the system's change (QStyleHints::colorSchemeChanged). */
 void applyTheme(const Look& look);
 
-/** The accent colour's light in the corners of the app's windows, as on Android. Under what they show; none on pure black. */
+/** The accent colour's light in the corners of the app's windows, as on Android. Under what they show; none without Look::tint or on black. */
 void paintGlow(QPainter& painter, const QWidget& window);
 
 /** The system's accent colour is in use, and isn't the one applyTheme() found any more. */

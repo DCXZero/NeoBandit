@@ -318,8 +318,14 @@ QIcon dot(const QColor& color) {
 
 QWidget* SettingsDialog::generalPage() {
     auto* look = new Card("Appearance");
-    look->row("Theme", choice({{"system", "Follow system"}, {"dark", "Dark"}, {"light", "Light"}}, settings.theme(), [this](const QVariant& theme) {
+    auto* tint = check("Tint the background with the app color", settings.backgroundTint(), [this](bool on) {
+        settings.setBackgroundTint(on);
+        emit themeChanged();
+    });
+    tint->setEnabled(settings.theme() != "black");
+    look->row("Theme", choice({{"system", "Follow system"}, {"light", "Light"}, {"dark", "Dark"}, {"black", "OLED Black"}}, settings.theme(), [this, tint](const QVariant& theme) {
         settings.setTheme(theme.toString());
+        tint->setEnabled(settings.theme() != "black");
         emit themeChanged();
     }));
     std::vector<std::pair<QVariant, QString>> names;
@@ -338,10 +344,7 @@ QWidget* SettingsDialog::generalPage() {
     });
     for (int i = 0; i < color->count(); i++) if (samples[size_t(i)].isValid()) color->setItemIcon(i, dot(samples[size_t(i)]));
     look->row("App color", color);
-    look->add(check("Pure black, with the dark theme (for OLED screens)", settings.pureBlack(), [this](bool on) {
-        settings.setPureBlack(on);
-        emit themeChanged();
-    }));
+    look->add(tint);
     auto* start = new Card("Start");
     start->row("Start screen", choice({{0, "All games"}, {1, "Favorites"}, {2, "Recent"}, {3, "Most played"}, {4, "Discover"}}, settings.startScreen(),
                                      [this](const QVariant& kind) { settings.setStartScreen(kind.toInt()); }));

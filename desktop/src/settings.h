@@ -60,15 +60,15 @@ public:
         return own;
     }
     void clearSystemArtworks() { store.remove("library/artworks"); }
-    /** "system", "dark" or "light". */
+    /** "system", "light", "dark" or "black". */
     QString theme() const { return store.value("app/theme", "system").toString(); }
     void setTheme(const QString& theme) { store.setValue("app/theme", theme); }
     /** "system" or one of accentColors(). */
     QString accentColor() const { return store.value("app/color", "system").toString(); }
     void setAccentColor(const QString& color) { store.setValue("app/color", color); }
-    bool pureBlack() const { return store.value("app/pureBlack", false).toBool(); }
-    void setPureBlack(bool on) { store.setValue("app/pureBlack", on); }
-    Look look() const { return {theme(), accentColor(), pureBlack()}; }
+    bool backgroundTint() const { return store.value("app/backgroundTint", true).toBool(); }
+    void setBackgroundTint(bool on) { store.setValue("app/backgroundTint", on); }
+    Look look() const { return {theme(), accentColor(), backgroundTint()}; }
     /** The part of the library shown first: a GameFilter::Kind other than Group. */
     int startScreen() const { return qBound(0, store.value("app/startScreen", 0).toInt(), 4); }
     void setStartScreen(int kind) { store.setValue("app/startScreen", kind); }

@@ -105,6 +105,13 @@ Colors pureBlack(Colors colors) {
     return colors;
 }
 
+/** What's raised is a little darker, to be seen. */
+Colors plainWhite(Colors colors) {
+    colors.window = 0xffffffff;
+    colors.raised = 0xfff3f3f3;
+    return colors;
+}
+
 Colors withAccent(Colors colors, const Accent& accent, bool dark) {
     colors.highlight = accent.base;
     // Some colours are too light for white letters.
@@ -311,15 +318,16 @@ void applyTheme(const Look& look) {
     const auto& theme = look.theme;
     auto* hints = QGuiApplication::styleHints();
     // Also the windows' title bars.
-    if (theme == "dark") hints->setColorScheme(Qt::ColorScheme::Dark);
+    const bool black = theme == "black";
+    if (theme == "dark" || black) hints->setColorScheme(Qt::ColorScheme::Dark);
     else if (theme == "light") hints->setColorScheme(Qt::ColorScheme::Light);
     else hints->unsetColorScheme();
     // Some Linux desktops don't say.
-    const bool dark = theme == "dark" || (theme != "light" && hints->colorScheme() != Qt::ColorScheme::Light);
+    const bool dark = theme == "dark" || black || (theme != "light" && hints->colorScheme() != Qt::ColorScheme::Light);
     systemInUse.reset();
-    const auto colors = withAccent(!dark ? LIGHT : look.pureBlack ? pureBlack(DARK) : DARK, accentOf(look.color), dark);
+    const auto colors = withAccent(black ? pureBlack(DARK) : dark ? DARK : look.tint ? LIGHT : plainWhite(LIGHT), accentOf(look.color), dark);
     glow = {};
-    if (!dark || !look.pureBlack) glow = {.window = colors.window, .light = colors.highlight, .strength = dark ? 0.3f : 0.2f};
+    if (look.tint && !black) glow = {.window = colors.window, .light = colors.highlight, .strength = dark ? 0.3f : 0.2f};
     QApplication::setPalette(paletteOf(colors));
     static auto* dresser = [] {
         auto* filter = new WindowDresser(qApp);
