@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gdrive_sign_in_success">Aangemeld by Google as %s</string>
+    <string name="gdrive_sign_out_success">Afgemeld van Google</string>
+    <string name="gdrive_connected_summary">Gekoppel aan %s</string>
+    <string name="gdrive_connected_none_summary">Nie opgestel nie</string>
+    <string name="gdrive_last_sync_completed">Laaste sinkronisering: %s</string>
+</resources>

@@ -4,4 +4,7 @@
     <string name="installing_core_notification_title">Actualizando núcleos</string>
     <string name="installing_core_notification_message">Esto puede tardar unos minutos</string>
     <string name="game_loader_error_load_core">El núcleo de Libretro no se cargó. Asegúrate de que tu dispositivo esté conectado a Internet e intenta volver a escanear tu biblioteca. Si el problema persiste, es posible que este núcleo no sea compatible con tu dispositivo.</string>
+    <!-- NeoBandit: signing in to Google Drive with a code; %1$s: the page's address. -->
+    <string name="gdrive_code_message">En este dispositivo o en cualquier otro, abre %1$s e introduce este código:</string>
+    <string name="gdrive_code_open">Copiar código y abrir página</string>
 </resources>

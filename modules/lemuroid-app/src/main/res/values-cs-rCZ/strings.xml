@@ -309,7 +309,6 @@
     <string name="game_busy">Čekejte prosím…</string>
     <string name="game_saving_previous">Ukládání poslední hry…</string>
     <string name="setup_microphone_message">Pro Nintendo DS a všechny hry, které ho používají.</string>
-    <string name="autosave_import_warning">Hry budou pokračovat od posledního automatického uložení, které obsahuje i uložení ze hry. Pokud do NeoBandit sami kopírujete uložené pozice z jiných emulátorů, možná to budete muset vypnout, aby hry použily tyto pozice. Import uložených pozic to vyřeší sám.</string>
     <string name="view_layout_large_tiles">Velké dlaždice</string>
     <string name="view_layout_small_tiles">Malé dlaždice</string>
     <string name="view_layout_list">Seznam</string>

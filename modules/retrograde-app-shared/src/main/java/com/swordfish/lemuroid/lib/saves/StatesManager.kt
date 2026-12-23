@@ -56,6 +56,21 @@ class StatesManager(
             stateInfos(game, coreID.coreName, listOf(getAutoSaveFileName(game))).first()
         }
 
+    /** NeoBandit: [SaveState.Metadata.saveCrc] of the autosave itself (not a backup's), if it tells. */
+    suspend fun getAutoSaveCrc(
+        game: Game,
+        coreID: CoreID,
+    ): String? =
+        withContext(Dispatchers.IO) {
+            val name = metadataName(getAutoSaveFileName(game))
+            val inFolder =
+                openFolder(game, coreID.coreName)?.let { folder ->
+                    ExternalSavesStorage.safely("read state info") { folder.read(name)?.data }
+                }
+            val data = inFolder ?: getFallbackStateFile(name, coreID.coreName).takeIf { it.exists() }?.readBytesAtomic()
+            decodeMetadata(data).saveCrc
+        }
+
     /**
      * The Autosave slot's state. NeoBandit: when it's damaged or can't be read, its newest backup
      * that can be read is used instead; the first error is thrown if none can.

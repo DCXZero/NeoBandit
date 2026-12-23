@@ -4,4 +4,7 @@
     <string name="installing_core_notification_title">Ενημέρωση Πυρήνων</string>
     <string name="installing_core_notification_message">H διαδικασία ίσως διαρκέσει μερικά λεπτά</string>
     <string name="game_loader_error_load_core">Ο πυρήνας του Libretro δεν φορτώθηκε. Βεβαιωθείτε ότι η συσκευή σας είναι συνδεδεμένη στο διαδίκτυο και προσπαθήστε να σαρώσετε ξανά τη βιβλιοθήκη σας. Εάν το πρόβλημα επιμείνει, αυτός ο πυρήνας μπορεί να μην υποστηρίζεται στη συσκευή σας.</string>
+    <!-- NeoBandit: signing in to Google Drive with a code; %1$s: the page's address. -->
+    <string name="gdrive_code_message">Σε αυτήν ή σε οποιαδήποτε άλλη συσκευή, ανοίξτε το %1$s και πληκτρολογήστε αυτόν τον κωδικό:</string>
+    <string name="gdrive_code_open">Αντιγραφή κωδικού και άνοιγμα σελίδας</string>
 </resources>

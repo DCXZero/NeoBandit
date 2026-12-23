@@ -112,7 +112,8 @@ asked for when such a game starts. No "All files access", location or contacts.
 
 ## 6. Google Drive save sync (OAuth)
 
-Only needed if Drive sync stays in the Play version.
+One Google Cloud project for every version of the app: the saves are in a folder that belongs to the
+project, so all of a user's devices see the same ones.
 
 1. Google Cloud Console > new project "NeoBandit" > enable **Google Drive API**.
 2. OAuth consent screen: External; app name NeoBandit; support email; privacy policy URL (above);
@@ -121,6 +122,13 @@ Only needed if Drive sync stays in the Play version.
 3. Credentials > Create OAuth client ID > **Android**: package `app.dcxzero.lemuroids`, SHA-1 of the
    **app signing key** (Play Console > Test and release > App integrity > App signing). Add a second
    Android client with the upload key's SHA-1 to test locally signed builds.
+4. For the APKs on GitHub (phones and Android TV): Create OAuth client ID > **TVs and Limited Input
+   devices**. Its ID and secret go in the repository's secrets `GOOGLE_TV_CLIENT_ID` and
+   `GOOGLE_TV_CLIENT_SECRET`.
+5. For Windows and Linux: Create OAuth client ID > **Desktop app**. Secrets `GOOGLE_DESKTOP_CLIENT_ID` and
+   `GOOGLE_DESKTOP_CLIENT_SECRET`.
+
+A version built without its secrets has no Drive sync.
 
 ## Pending
 

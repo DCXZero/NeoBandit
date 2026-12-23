@@ -310,7 +310,6 @@
     <string name="game_busy">Bitte warten…</string>
     <string name="game_saving_previous">Dein letztes Spiel wird gespeichert…</string>
     <string name="setup_microphone_message">Für Nintendo DS und alle Spiele, die es nutzen.</string>
-    <string name="autosave_import_warning">Spiele werden ab ihrem letzten automatischen Speicherstand fortgesetzt, der auch den Spielstand im Spiel enthält. Wenn du Spielstände anderer Emulatoren selbst in NeoBandit kopierst, musst du dies eventuell ausschalten, damit die Spiele diese verwenden. Spielstände importieren kümmert sich selbst darum.</string>
     <string name="view_layout_large_tiles">Große Kacheln</string>
     <string name="view_layout_small_tiles">Kleine Kacheln</string>
     <string name="view_layout_list">Liste</string>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gdrive_sign_in_failed">Google-pålogging mislyktes: %s (%s)</string>
+    <string name="gdrive_sign_in_success">Logget inn med Google som %s</string>
+    <string name="gdrive_sign_out_success">Logget ut fra Google</string>
+    <string name="gdrive_connected_summary">Koblet til %s</string>
+    <string name="gdrive_connected_none_summary">Ikke konfigurert</string>
+    <string name="gdrive_last_sync_completed">Siste synkronisering: %s</string>
+</resources>

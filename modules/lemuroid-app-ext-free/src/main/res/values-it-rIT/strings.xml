@@ -4,4 +4,7 @@
     <string name="installing_core_notification_title">Aggiornamento dei Core</string>
     <string name="installing_core_notification_message">Questo può richiedere fino a qualche minuto</string>
     <string name="game_loader_error_load_core">Il Core Libretro non è stato caricato. Assicurati che il tuo dispositivo sia connesso a internet e prova a scansionare nuovamente la tua libreria. Se il problema persiste, questo core potrebbe non essere supportato sul tuo dispositivo.</string>
+    <!-- NeoBandit: signing in to Google Drive with a code; %1$s: the page's address. -->
+    <string name="gdrive_code_message">Su questo o su un altro dispositivo, apri %1$s e inserisci questo codice:</string>
+    <string name="gdrive_code_open">Copia il codice e apri la pagina</string>
 </resources>

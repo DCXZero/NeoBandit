@@ -300,7 +300,6 @@
     <string name="game_busy">רק רגע…</string>
     <string name="game_saving_previous">המשחק האחרון נשמר…</string>
     <string name="setup_microphone_message">עבור Nintendo DS וכל משחק שמשתמש בו.</string>
-    <string name="autosave_import_warning">המשחקים ימשיכו מהשמירה האוטומטית האחרונה, שכוללת גם את השמירה שבתוך המשחק. אם אתם מעתיקים בעצמכם שמירות מאמולטורים אחרים אל NeoBandit, ייתכן שתצטרכו לכבות את זה כדי שהמשחקים ישתמשו בהן. ייבוא שמירות מטפל בזה בעצמו.</string>
     <string name="view_layout_large_tiles">אריחים גדולים</string>
     <string name="view_layout_small_tiles">אריחים קטנים</string>
     <string name="view_layout_list">רשימה</string>

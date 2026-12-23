@@ -4,4 +4,7 @@
     <string name="installing_core_notification_title">Mise à jour des cœurs</string>
     <string name="installing_core_notification_message">Cela peut prendre quelques minutes</string>
     <string name="game_loader_error_load_core">Le cœur Libretto n\'a pas été chargé. Assurez-vous que votre appareil est connecté à internet et essayez de rescanner votre bibliothèque. Si le problème persiste, ce noyau pourrait ne pas être pris en charge sur votre appareil.</string>
+    <!-- NeoBandit: signing in to Google Drive with a code; %1$s: the page's address. -->
+    <string name="gdrive_code_message">Sur cet appareil ou un autre, ouvrez %1$s et saisissez ce code :</string>
+    <string name="gdrive_code_open">Copier le code et ouvrir la page</string>
 </resources>

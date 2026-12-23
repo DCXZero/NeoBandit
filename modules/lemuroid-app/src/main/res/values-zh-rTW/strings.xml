@@ -307,7 +307,6 @@
     <string name="game_busy">請稍候…</string>
     <string name="game_saving_previous">正在儲存你上一個遊戲…</string>
     <string name="setup_microphone_message">適用於 Nintendo DS 及任何使用麥克風的遊戲。</string>
-    <string name="autosave_import_warning">遊戲會從上次自動存檔繼續，自動存檔也包含遊戲內存檔。如果你自行將其他模擬器的存檔複製到 NeoBandit，可能需要關閉此選項，讓遊戲使用那些存檔。「匯入存檔」會自動處理這一點。</string>
     <string name="view_layout_large_tiles">大圖塊</string>
     <string name="view_layout_small_tiles">小圖塊</string>
     <string name="view_layout_list">清單</string>

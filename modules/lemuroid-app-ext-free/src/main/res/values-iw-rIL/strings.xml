@@ -4,4 +4,7 @@
     <string name="installing_core_notification_title">מעדכן ליבות</string>
     <string name="installing_core_notification_message">פעולה זו עשויה להימשך כמה דקות</string>
     <string name="game_loader_error_load_core">ליבת Libretro לא נטענה. ודא שהמכשיר מחובר לאינטרנט וסרוק מחדש את הספרייה. אם הבעיה נמשכת, ייתכן שהליבה אינה נתמכת במכשיר שלך.</string>
+    <!-- NeoBandit: signing in to Google Drive with a code; %1$s: the page's address. -->
+    <string name="gdrive_code_message">במכשיר הזה או בכל מכשיר אחר, פתחו את %1$s והזינו את הקוד הזה:</string>
+    <string name="gdrive_code_open">העתקת הקוד ופתיחת הדף</string>
 </resources>

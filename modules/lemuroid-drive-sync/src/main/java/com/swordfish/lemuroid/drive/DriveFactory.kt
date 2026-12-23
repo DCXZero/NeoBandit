@@ -17,20 +17,19 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package com.swordfish.lemuroid.ext.feature.savesync
+package com.swordfish.lemuroid.drive
 
-import android.content.Context
 import com.google.api.client.googleapis.javanet.GoogleNetHttpTransport
 import com.google.api.client.http.HttpRequestInitializer
 import com.google.api.client.json.gson.GsonFactory
 import com.google.api.services.drive.Drive
 
 class DriveFactory(
-    private val context: Context,
+    private val access: DriveAccess,
 ) {
     /** A Drive client for the connected account, or null if Drive access isn't granted. Blocks. */
     fun create(): Drive? {
-        val token = DriveAuth.accessToken(context) ?: return null
+        val token = access.accessToken() ?: return null
 
         val httpTransport = GoogleNetHttpTransport.newTrustedTransport()
         val jsonFactory = GsonFactory.getDefaultInstance()
@@ -39,7 +38,7 @@ class DriveFactory(
                 request.headers.authorization = "Bearer $token"
                 request.setUnsuccessfulResponseHandler { _, response, _ ->
                     // An expired or revoked token: drop it so the next sync gets a fresh one.
-                    if (response.statusCode == 401) DriveAuth.clearToken(context, token)
+                    if (response.statusCode == 401) access.clearToken(token)
                     false
                 }
             }

@@ -306,7 +306,6 @@
     <string name="game_busy">Odota…</string>
     <string name="game_saving_previous">Viimeisintä peliä tallennetaan…</string>
     <string name="setup_microphone_message">Nintendo DS:lle ja kaikille peleille, jotka käyttävät sitä.</string>
-    <string name="autosave_import_warning">Pelit jatkuvat viimeisimmästä automaattitallennuksesta, joka sisältää myös pelin oman tallennuksen. Jos kopioit itse tallennuksia muista emulaattoreista NeoBanditiin, tämä voi olla tarpeen kytkeä pois, jotta pelit käyttävät niitä. Tallennusten tuonti hoitaa tämän itse.</string>
     <string name="view_layout_large_tiles">Suuret ruudut</string>
     <string name="view_layout_small_tiles">Pienet ruudut</string>
     <string name="view_layout_list">Luettelo</string>

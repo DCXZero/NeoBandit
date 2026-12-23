@@ -4,4 +4,7 @@
     <string name="installing_core_notification_title">Đang cập nhật lõi</string>
     <string name="installing_core_notification_message">Việc này có thể mất một vài phút</string>
     <string name="game_loader_error_load_core">Lõi libretro không tải được. Hãy đảm bảo thiết bị của bạn được kết nối internet và thử quét lại thư viện. Nếu vấn đề này vẫn tiếp diễn, có thể lõi này không được hỗ trợ trên thiết bị của bạn.</string>
+    <!-- NeoBandit: signing in to Google Drive with a code; %1$s: the page's address. -->
+    <string name="gdrive_code_message">Trên thiết bị này hoặc thiết bị khác, mở %1$s và nhập mã này:</string>
+    <string name="gdrive_code_open">Sao chép mã và mở trang</string>
 </resources>

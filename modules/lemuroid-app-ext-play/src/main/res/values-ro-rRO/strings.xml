@@ -18,13 +18,7 @@
   ~  along with this program.  If not, see <http://www.gnu.org/licenses/>.
   -->
 <resources>
-    <string name="gdrive_sign_in_failed">Autentificare la Google a eșuat: %s (%s)</string>
-    <string name="gdrive_sign_in_success">Autentificat în Google ca %s</string>
-    <string name="gdrive_sign_out_success">Deconectat de pe Google</string>
     <string name="gdrive_missing_play_services">Google Drive necesită serviciile Google Play care nu sunt suportate pe dispozitivul dvs</string>
-    <string name="gdrive_connected_summary">Conectat la %s</string>
-    <string name="gdrive_connected_none_summary">Neconfigurat</string>
-    <string name="gdrive_last_sync_completed">Ultima sincronizare: %s</string>
     <string name="game_loading_download_core">Se descarcă Emulatorul…</string>
     <string name="installing_core_notification_title">Actualizarea Emulatoarelor din Play</string>
     <string name="installing_core_notification_message">Verificați aplicația Google Play pentru a vedea starea curentă</string>

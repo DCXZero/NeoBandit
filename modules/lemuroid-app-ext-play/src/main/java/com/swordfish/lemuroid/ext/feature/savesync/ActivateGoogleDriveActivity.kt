@@ -13,6 +13,7 @@ import com.google.android.gms.common.GoogleApiAvailability
 import com.google.android.gms.common.api.ApiException
 import com.swordfish.lemuroid.ext.R
 import timber.log.Timber
+import com.swordfish.lemuroid.drive.R as DriveR
 
 /** Connects Google Drive save sync, or disconnects it if it's already connected. */
 class ActivateGoogleDriveActivity : ComponentActivity() {
@@ -113,7 +114,7 @@ class ActivateGoogleDriveActivity : ComponentActivity() {
         Toast
             .makeText(
                 this,
-                getString(R.string.gdrive_sign_in_success, email ?: "Google Drive"),
+                getString(DriveR.string.gdrive_sign_in_success, email ?: "Google Drive"),
                 Toast.LENGTH_SHORT,
             ).show()
         finish()
@@ -121,7 +122,7 @@ class ActivateGoogleDriveActivity : ComponentActivity() {
 
     private fun onFailed(error: Throwable) {
         val statusCode = (error as? ApiException)?.statusCode?.toString() ?: "-"
-        val message = getString(R.string.gdrive_sign_in_failed, error.message, statusCode)
+        val message = getString(DriveR.string.gdrive_sign_in_failed, error.message, statusCode)
         Timber.e(error, message)
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
         finish()
@@ -131,7 +132,7 @@ class ActivateGoogleDriveActivity : ComponentActivity() {
         action = ACTION_DISCONNECT
         DriveAuth.disconnect(this).addOnCompleteListener {
             if (!it.isSuccessful) Timber.e(it.exception, "Could not revoke Google Drive access")
-            Toast.makeText(this, R.string.gdrive_sign_out_success, Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, DriveR.string.gdrive_sign_out_success, Toast.LENGTH_SHORT).show()
             finish()
         }
     }

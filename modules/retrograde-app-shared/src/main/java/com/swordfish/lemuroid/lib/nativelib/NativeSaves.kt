@@ -104,12 +104,23 @@ object NativeSaves {
     fun backupToUse(failedStarts: Int): Int? = nativeBackupToUse(failedStarts).takeIf { it >= 0 }
 
     fun encodeMetadata(metadata: SaveState.Metadata): String =
-        nativeEncodeMetadata(metadata.diskIndex, metadata.version, metadata.coreName)
+        nativeEncodeMetadata(metadata.diskIndex, metadata.version, metadata.coreName, metadata.saveCrc)
 
     fun decodeMetadata(json: String): SaveState.Metadata {
-        val (diskIndex, version, coreName) = nativeDecodeMetadata(json)
-        return SaveState.Metadata(diskIndex!!.toInt(), version!!.toInt(), coreName)
+        val (diskIndex, version, coreName, saveCrc) = nativeDecodeMetadata(json)
+        return SaveState.Metadata(diskIndex!!.toInt(), version!!.toInt(), coreName, saveCrc)
     }
+
+    /** What tells one battery save from another in an autosave's metadata. */
+    fun saveCrc(save: ByteArray): String = nativeSaveCrc(save)
+
+    /** Whether the game's own [save] is used instead of the autosave (see saves.h). */
+    fun saveReplacesAutoSave(
+        autoSaveCrc: String?,
+        save: ByteArray,
+        saveTime: Long,
+        autoSaveTime: Long,
+    ): Boolean = nativeSaveReplacesAutoSave(autoSaveCrc, save, saveTime, autoSaveTime)
 
     /** A core's state in RetroArch's rzip format. */
     fun encodeRzip(state: ByteArray): ByteArray = nativeEncodeRzip(state) ?: error("Could not compress state")
@@ -212,7 +223,17 @@ object NativeSaves {
         diskIndex: Int,
         version: Int,
         coreName: String?,
+        saveCrc: String?,
     ): String
+
+    @JvmStatic private external fun nativeSaveCrc(save: ByteArray): String
+
+    @JvmStatic private external fun nativeSaveReplacesAutoSave(
+        autoSaveCrc: String?,
+        save: ByteArray,
+        saveTime: Long,
+        autoSaveTime: Long,
+    ): Boolean
 
     @JvmStatic private external fun nativeDecodeMetadata(json: String): Array<String?>
 

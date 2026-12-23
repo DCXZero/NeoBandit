@@ -4,4 +4,7 @@
     <string name="installing_core_notification_title">Actualizarea emulatoarelor</string>
     <string name="installing_core_notification_message">Acest lucru poate dura câteva minute</string>
     <string name="game_loader_error_load_core">Emulatorul de la Libretro nu a putut fi încărcat. Asiguraţi-vă că dispozitivul este conectat la internet şi încercaţi să re-scanaţi biblioteca. Dacă problema persistă, este posibil ca acest emulator să nu fie acceptat pe dispozitivul dvs.</string>
+    <!-- NeoBandit: signing in to Google Drive with a code; %1$s: the page's address. -->
+    <string name="gdrive_code_message">Pe acest dispozitiv sau pe oricare altul, deschide %1$s și introdu acest cod:</string>
+    <string name="gdrive_code_open">Copiază codul și deschide pagina</string>
 </resources>

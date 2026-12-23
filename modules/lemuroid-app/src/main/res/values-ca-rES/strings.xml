@@ -289,7 +289,6 @@
     <string name="game_busy">Espera un moment…</string>
     <string name="game_saving_previous">S\'està desant l\'última partida…</string>
     <string name="setup_microphone_message">Per a Nintendo DS i qualsevol joc que el faci servir.</string>
-    <string name="autosave_import_warning">Els jocs continuaran des de la seva última desada automàtica, que també conté la partida desada del joc. Si copies tu mateix partides d\'altres emuladors a NeoBandit, potser hauràs de desactivar-ho perquè els jocs facin servir aquestes partides. Importa partides ho gestiona tot sol.</string>
     <string name="view_layout_large_tiles">Mosaic gran</string>
     <string name="view_layout_small_tiles">Mosaic petit</string>
     <string name="view_layout_list">Llista</string>

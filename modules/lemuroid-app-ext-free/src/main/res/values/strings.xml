@@ -6,4 +6,7 @@
     <string name="installing_core_notification_message">This can take up to a few minutes</string>
 
     <string name="game_loader_error_load_core">The Libretro core was not loaded. Make sure your device is connected to internet and try to rescan your library. If the issue persist this core might not be supported on your device.</string>
+    <!-- NeoBandit: signing in to Google Drive with a code; %1$s: the page's address. -->
+    <string name="gdrive_code_message">On this or any other device, open %1$s and enter this code:</string>
+    <string name="gdrive_code_open">Copy code and open page</string>
 </resources>

@@ -53,6 +53,7 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.BatterySaver
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.Contrast
 import androidx.compose.material.icons.filled.DarkMode
@@ -155,7 +156,6 @@ import com.swordfish.lemuroid.app.mobile.feature.main.CustomNameDialog
 import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
 import com.swordfish.lemuroid.app.mobile.feature.main.softCornerLight
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
-import com.swordfish.lemuroid.app.mobile.feature.settings.general.AutosaveWarningDialog
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_DEFAULT
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_PRESETS
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER
@@ -1616,15 +1616,13 @@ private fun SettingsScreen(
 
         settingsCategory(R.string.settings_category_saves)
         item("autosave") {
-            var showWarning by remember { mutableStateOf(false) }
             SwitchRow(
                 R.string.pref_key_autosave,
                 R.string.settings_title_enable_autosave,
                 R.string.settings_description_enable_autosave,
                 Icons.Filled.Save,
                 default = true,
-            ) { if (it) showWarning = true }
-            if (showWarning) AutosaveWarningDialog { showWarning = false }
+            )
         }
         item("periodic") {
             val state =
@@ -1640,6 +1638,15 @@ private fun SettingsScreen(
                 Icons.Filled.Schedule,
                 { choice = it },
             ) { state.value = it }
+        }
+        if (actions.saveSyncManager.isSupported()) {
+            item("cloud") {
+                TVListRow(
+                    stringResource(R.string.settings_title_save_sync),
+                    { actions.openSettings(MainRoute.SETTINGS_SAVE_SYNC) },
+                    icon = Icons.Filled.Cloud,
+                )
+            }
         }
         if (actions.saveSyncManager.isSupported() && actions.saveSyncManager.isConfigured()) {
             item("sync") {

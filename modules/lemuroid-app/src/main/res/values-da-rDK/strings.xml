@@ -310,7 +310,6 @@
     <string name="game_busy">Vent venligst…</string>
     <string name="game_saving_previous">Gemmer dit seneste spil…</string>
     <string name="setup_microphone_message">Til Nintendo DS og alle spil, der bruger den.</string>
-    <string name="autosave_import_warning">Spil fortsætter fra deres seneste autogem, som også indeholder spillets eget gem. Hvis du selv kopierer gem fra andre emulatorer til NeoBandit, skal du måske slå dette fra, så spillene bruger de gem i stedet. Importér gem klarer dette af sig selv.</string>
     <string name="view_layout_large_tiles">Store felter</string>
     <string name="view_layout_small_tiles">Små felter</string>
     <string name="view_layout_list">Liste</string>

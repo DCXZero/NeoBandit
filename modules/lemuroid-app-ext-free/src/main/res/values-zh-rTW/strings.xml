@@ -4,4 +4,7 @@
     <string name="installing_core_notification_title">正在更新核心</string>
     <string name="installing_core_notification_message">這可能需要幾分鐘</string>
     <string name="game_loader_error_load_core">Libretro 核心未加載。請確保您的設備已連接到互聯網，然後重試掃描您的資料庫。如果問題持續存在，則該核心可能不受您的設備支援。</string>
+    <!-- NeoBandit: signing in to Google Drive with a code; %1$s: the page's address. -->
+    <string name="gdrive_code_message">在此裝置或任何其他裝置上開啟 %1$s 並輸入此代碼：</string>
+    <string name="gdrive_code_open">複製代碼並開啟頁面</string>
 </resources>

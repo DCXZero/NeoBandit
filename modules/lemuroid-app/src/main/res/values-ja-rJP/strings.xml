@@ -313,7 +313,6 @@
     <string name="game_busy">お待ちください…</string>
     <string name="game_saving_previous">前回のゲームを保存しています…</string>
     <string name="setup_microphone_message">ニンテンドーDSや、マイクを使うすべてのゲームに。</string>
-    <string name="autosave_import_warning">ゲームは最後の自動保存から再開されます。自動保存にはゲーム内のセーブも含まれます。他のエミュレーターのセーブを自分で NeoBandit にコピーする場合は、ゲームがそのセーブを使うようにこれをオフにする必要があるかもしれません。「セーブデータのインポート」ではこれが自動で処理されます。</string>
     <string name="view_layout_large_tiles">大きいタイル</string>
     <string name="view_layout_small_tiles">小さいタイル</string>
     <string name="view_layout_list">リスト</string>

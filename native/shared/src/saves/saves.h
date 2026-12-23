@@ -105,12 +105,26 @@ struct StateMetadata {
     int version = 0;
     /** The core that made the state (states are kept per system; another core's aren't loaded). */
     std::optional<std::string> coreName;
+    /** Autosaves: saveCrc() of the game's own save as it was then. */
+    std::optional<std::string> saveCrc;
 };
 
 /** The metadata file's JSON (default values left out). */
 std::string encodeMetadata(const StateMetadata& metadata);
 /** Read from the metadata file's JSON; defaults if it can't be read. */
 StateMetadata decodeMetadata(const std::string& json);
+
+/** What tells one battery save from another in an autosave's metadata. */
+std::string saveCrc(const uint8_t* save, size_t size);
+
+/**
+ * Whether a game starts from its own save instead of its autosave, which has a save inside that would
+ * take its place. It does when the save isn't the one of the autosave's time ([autoSaveCrc]): played
+ * without autosaves, copied by hand, imported or synced, whatever its date. The dates decide only for
+ * an autosave that doesn't tell (RetroArch's).
+ */
+bool saveReplacesAutoSave(const std::optional<std::string>& autoSaveCrc, const uint8_t* save, size_t size,
+                          int64_t saveTime, int64_t autoSaveTime);
 
 /**
  * Where a core writes its own save files when they live in the NeoBandit folder, inside saves/

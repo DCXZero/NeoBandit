@@ -4,4 +4,7 @@
     <string name="installing_core_notification_title">Обновление ядер</string>
     <string name="installing_core_notification_message">Это может занять несколько минут</string>
     <string name="game_loader_error_load_core">Ядро Libretro не было загружено. Убедитесь, что устройство подключено к Интернет и запустите повторное сканирование библиотеки. Если проблема сохраняется, возможно, что ядро не поддерживается вашим устройством.</string>
+    <!-- NeoBandit: signing in to Google Drive with a code; %1$s: the page's address. -->
+    <string name="gdrive_code_message">На этом или любом другом устройстве откройте %1$s и введите этот код:</string>
+    <string name="gdrive_code_open">Скопировать код и открыть страницу</string>
 </resources>

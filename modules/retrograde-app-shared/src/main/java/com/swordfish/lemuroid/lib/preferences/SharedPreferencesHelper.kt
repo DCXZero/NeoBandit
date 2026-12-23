@@ -15,6 +15,10 @@ object SharedPreferencesHelper {
     fun getSaveSyncStatePreferences(context: Context): SharedPreferences =
         context.getHarmonySharedPreferences("save_sync_state")
 
+    /** NeoBandit: the Google sign-in of the GitHub version (never in Android's backups: backup_rules.xml). */
+    fun getDriveAccountPreferences(context: Context): SharedPreferences =
+        context.getHarmonySharedPreferences("google_drive_account")
+
     fun getSharedPreferencesDataStore(context: Context): SharedPreferencesDataStore =
         SharedPreferencesDataStore(getSharedPreferences(context))
 

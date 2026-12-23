@@ -10,7 +10,7 @@ import com.google.android.gms.auth.api.identity.RevokeAccessRequest
 import com.google.android.gms.common.api.Scope
 import com.google.android.gms.tasks.Task
 import com.google.android.gms.tasks.Tasks
-import com.google.api.services.drive.DriveScopes
+import com.swordfish.lemuroid.drive.DriveAccess
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import org.json.JSONObject
 import timber.log.Timber
@@ -32,7 +32,7 @@ object DriveAuth {
     private const val USERINFO_URL = "https://www.googleapis.com/oauth2/v3/userinfo"
     private const val USERINFO_TIMEOUT_MS = 15_000
 
-    private val driveScope = Scope(DriveScopes.DRIVE_APPDATA)
+    private val driveScope = Scope(DriveAccess.SCOPE)
 
     private fun preferences(context: Context) = SharedPreferencesHelper.getSharedPreferences(context)
 

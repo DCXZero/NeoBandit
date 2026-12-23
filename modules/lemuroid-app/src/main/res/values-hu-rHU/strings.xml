@@ -289,7 +289,6 @@
     <string name="game_busy">Kérlek, várj…</string>
     <string name="game_saving_previous">Az utolsó játék mentése…</string>
     <string name="setup_microphone_message">Nintendo DS-hez és minden játékhoz, amely használja.</string>
-    <string name="autosave_import_warning">A játékok az utolsó automatikus mentéstől folytatódnak, amely a játékon belüli mentést is tartalmazza. Ha más emulátorok mentéseit saját kezűleg másolod a NeoBanditba, lehet, hogy ki kell kapcsolnod ezt, hogy a játékok azokat használják. A Mentések importálása ezt magától elintézi.</string>
     <string name="view_layout_large_tiles">Nagy csempék</string>
     <string name="view_layout_small_tiles">Kis csempék</string>
     <string name="view_layout_list">Lista</string>

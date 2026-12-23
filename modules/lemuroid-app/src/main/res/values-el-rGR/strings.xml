@@ -310,7 +310,6 @@
     <string name="game_busy">Περιμένετε…</string>
     <string name="game_saving_previous">Αποθήκευση του τελευταίου παιχνιδιού…</string>
     <string name="setup_microphone_message">Για το Nintendo DS και όποιο παιχνίδι το χρησιμοποιεί.</string>
-    <string name="autosave_import_warning">Τα παιχνίδια θα συνεχίζουν από την τελευταία αυτόματη αποθήκευση, η οποία περιέχει και την αποθήκευση μέσα στο παιχνίδι. Αν αντιγράφετε μόνοι σας αποθηκεύσεις από άλλους εξομοιωτές στο NeoBandit, ίσως χρειαστεί να το απενεργοποιήσετε ώστε τα παιχνίδια να τις χρησιμοποιούν. Η Εισαγωγή αποθηκεύσεων το φροντίζει μόνη της.</string>
     <string name="view_layout_large_tiles">Μεγάλα πλακίδια</string>
     <string name="view_layout_small_tiles">Μικρά πλακίδια</string>
     <string name="view_layout_list">Λίστα</string>

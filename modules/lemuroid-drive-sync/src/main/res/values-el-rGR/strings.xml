@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gdrive_sign_in_failed">Αποτυχία σύνδεσης στην Google: %s (%s)</string>
+    <string name="gdrive_sign_in_success">Συνδέθηκε στην Google ως %s</string>
+    <string name="gdrive_sign_out_success">Αποσυνδεμένο από Google</string>
+    <string name="gdrive_connected_summary">Συνδεδεμένο με %s</string>
+    <string name="gdrive_connected_none_summary">Δεν έχει ρυθμιστεί</string>
+    <string name="gdrive_last_sync_completed">Τελευταίος συγχρονισμός: %s</string>
+</resources>

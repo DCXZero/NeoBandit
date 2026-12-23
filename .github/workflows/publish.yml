@@ -3,6 +3,8 @@
 # Needs these repository secrets (Settings > Secrets and variables > Actions):
 #   RELEASE_KEYSTORE_BASE64   the release keystore file, base64-encoded
 #   RELEASE_KEYSTORE_PASSWORD, RELEASE_KEY_ALIAS, RELEASE_KEY_PASSWORD
+# And for Google Drive sync in the APKs (a "TVs and Limited Input devices" OAuth client):
+#   GOOGLE_TV_CLIENT_ID, GOOGLE_TV_CLIENT_SECRET
 # The release gets one APK per processor type, with the changelog of that version as its description. The Play bundle (.aab) is kept as a
 # workflow artifact for uploading to Google Play by hand.
 name: Publish
@@ -71,6 +73,9 @@ jobs:
           LEMUROIDS_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
           LEMUROIDS_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           LEMUROIDS_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+          # Google Drive sync in the GitHub version. Without them it's built without Drive sync.
+          NEOBANDIT_GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_TV_CLIENT_ID }}
+          NEOBANDIT_GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_TV_CLIENT_SECRET }}
         run: |
           chmod +x gradlew
           # Code shrinking of the whole app needs more memory than gradle.properties gives.

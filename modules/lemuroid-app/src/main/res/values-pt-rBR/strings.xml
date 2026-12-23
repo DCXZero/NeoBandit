@@ -310,7 +310,6 @@
     <string name="game_busy">Aguarde…</string>
     <string name="game_saving_previous">Salvando seu último jogo…</string>
     <string name="setup_microphone_message">Para Nintendo DS e qualquer jogo que o use.</string>
-    <string name="autosave_import_warning">Os jogos continuarão do último salvamento automático, que também contém o save do jogo. Se você copiar saves de outros emuladores para o NeoBandit por conta própria, talvez precise desativar isto para que os jogos usem esses saves. Importar saves cuida disso sozinho.</string>
     <string name="view_layout_large_tiles">Blocos grandes</string>
     <string name="view_layout_small_tiles">Blocos pequenos</string>
     <string name="view_layout_list">Lista</string>

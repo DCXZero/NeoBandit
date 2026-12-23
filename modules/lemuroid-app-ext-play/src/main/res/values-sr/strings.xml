@@ -18,13 +18,7 @@
   ~  along with this program.  If not, see <http://www.gnu.org/licenses/>.
   -->
 <resources>
-    <string name="gdrive_sign_in_failed">Google пријава неуспешна: %s (%s)</string>
-    <string name="gdrive_sign_in_success">Пријављени на Google као %s</string>
-    <string name="gdrive_sign_out_success">Одјављени са Google-а</string>
     <string name="gdrive_missing_play_services">Google Drive захтева Google Play Services што није подржано на Вашем уређају</string>
-    <string name="gdrive_connected_summary">Повезани са %s</string>
-    <string name="gdrive_connected_none_summary">Није подешено</string>
-    <string name="gdrive_last_sync_completed">Последња синхронизација: %s</string>
     <string name="game_loading_download_core">Преузимање језгра…</string>
     <string name="installing_core_notification_title">Ажурирање језгара са Play-а</string>
     <string name="installing_core_notification_message">Проверите Google Play Store апликацију за тренутни статус</string>

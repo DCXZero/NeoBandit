@@ -5,7 +5,9 @@
 #include "../util/ascii.h"
 
 #include <algorithm>
+#include <cstdio>
 
+#include "../util/files.h"
 #include "../util/json.h"
 #include "../util/jsonreader.h"
 
@@ -154,6 +156,7 @@ std::string encodeMetadata(const StateMetadata& metadata) {
     if (metadata.diskIndex != 0) w.key("diskIndex").number(static_cast<long long>(metadata.diskIndex));
     if (metadata.version != 0) w.key("version").number(static_cast<long long>(metadata.version));
     if (metadata.coreName) w.key("coreName").string(*metadata.coreName);
+    if (metadata.saveCrc) w.key("saveCrc").string(*metadata.saveCrc);
     w.endObject();
     return w.str();
 }
@@ -175,11 +178,27 @@ StateMetadata decodeMetadata(const std::string& text) {
             } else {
                 return {};
             }
+        } else if (key == "saveCrc" && member.type == json::Value::Type::String) {
+            result.saveCrc = member.text;
         } else {
             return {}; // unknown fields: written by something else
         }
     }
     return result;
+}
+
+std::string saveCrc(const uint8_t* save, size_t size) {
+    char text[9];
+    std::snprintf(text, sizeof text, "%08x", unsigned(files::crc32(0, save, size)));
+    return text;
+}
+
+bool saveReplacesAutoSave(const std::optional<std::string>& autoSaveCrc, const uint8_t* save, size_t size,
+                          int64_t saveTime, int64_t autoSaveTime) {
+    constexpr int64_t TOLERANCE_MS = 30'000;
+    if (size == 0) return false;
+    if (autoSaveCrc) return *autoSaveCrc != saveCrc(save, size);
+    return saveTime > autoSaveTime + TOLERANCE_MS;
 }
 
 std::optional<std::string> coreSavesInMainFolder(const std::string& coreId) {

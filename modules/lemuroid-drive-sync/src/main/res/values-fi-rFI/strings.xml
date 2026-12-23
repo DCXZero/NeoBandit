@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gdrive_sign_in_failed">Google Kirjaudu epäonnistui: %s (%s)</string>
+    <string name="gdrive_sign_in_success">Kirjautuneena Googleen nimellä %s</string>
+    <string name="gdrive_sign_out_success">Kirjauduttu ulos Googlesta</string>
+    <string name="gdrive_connected_summary">Linkitetty %s</string>
+    <string name="gdrive_connected_none_summary">Ei määritetty</string>
+    <string name="gdrive_last_sync_completed">Viimeisin synkronointi: %s</string>
+</resources>

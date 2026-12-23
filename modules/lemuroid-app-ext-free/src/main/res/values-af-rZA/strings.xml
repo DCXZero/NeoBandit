@@ -3,4 +3,7 @@
     <string name="installing_core_notification_title">Dateer kerne op</string>
     <string name="installing_core_notification_message">Dit kan \'n paar minute neem</string>
     <string name="game_loader_error_load_core">Die Libretro-kern is nie gelaai nie. Maak seker jou toestel is aan die internet gekoppel en skandeer jou biblioteek weer. As die probleem bly, word hierdie kern dalk nie op jou toestel ondersteun nie.</string>
+    <!-- NeoBandit: signing in to Google Drive with a code; %1$s: the page's address. -->
+    <string name="gdrive_code_message">Maak %1$s op hierdie of enige ander toestel oop en voer hierdie kode in:</string>
+    <string name="gdrive_code_open">Kopieer kode en maak bladsy oop</string>
 </resources>

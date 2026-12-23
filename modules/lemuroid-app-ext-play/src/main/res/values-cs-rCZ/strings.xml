@@ -18,13 +18,7 @@
   ~  along with this program.  If not, see <http://www.gnu.org/licenses/>.
   -->
 <resources>
-    <string name="gdrive_sign_in_failed">Přihlášení přes Google selhalo: %s (%s)</string>
-    <string name="gdrive_sign_in_success">Přihlášen přes Google jako %s</string>
-    <string name="gdrive_sign_out_success">Odhlášeno z Google</string>
     <string name="gdrive_missing_play_services">Google Disk vyžaduje Služby Google Play, které nejsou podporovány na vašem zařízení podporovány</string>
-    <string name="gdrive_connected_summary">Připojeno k %s</string>
-    <string name="gdrive_connected_none_summary">Není konfigurováno</string>
-    <string name="gdrive_last_sync_completed">Poslední synchronizace: %s</string>
     <string name="game_loading_download_core">Stahuji jádro…</string>
     <string name="installing_core_notification_title">Aktualizace jader z Play</string>
     <string name="installing_core_notification_message">Podívejte se na Google Play Store pro zobrazení aktuálního stavu</string>

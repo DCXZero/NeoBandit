@@ -1,30 +1,19 @@
 package com.swordfish.lemuroid.ext.feature.savesync
 
-import android.app.Activity
 import android.content.Context
-import com.swordfish.lemuroid.lib.library.CoreID
-import com.swordfish.lemuroid.lib.savesync.SaveSyncManager
+import com.swordfish.lemuroid.drive.DriveSaveSyncManager
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 
+/** The GitHub version signs in to Drive with a code typed at google.com/device: no Google libraries. */
 class SaveSyncManagerImpl(
-    private val appContext: Context,
-    private val directoriesManager: DirectoriesManager,
-) : SaveSyncManager() {
-    override fun getProvider(): String = ""
-
-    override fun getSettingsActivity(): Class<out Activity>? = null
-
-    override fun isSupported(): Boolean = false
-
-    override fun isConfigured(): Boolean = false
-
-    override fun getLastSyncInfo(): String = ""
-
-    override fun getConfigInfo(): String = ""
-
-    override suspend fun sync(cores: Set<CoreID>) {}
-
-    override fun computeSavesSpace() = ""
-
-    override fun computeStatesSpace(coreID: CoreID) = ""
+    appContext: Context,
+    directoriesManager: DirectoriesManager,
+) : DriveSaveSyncManager(
+        appContext,
+        directoriesManager,
+        DriveAccount.of(appContext),
+        DriveCodeActivity::class.java,
+    ) {
+    /** Only builds with a Google client (see build.gradle.kts) have Drive sync. */
+    override fun isSupported(): Boolean = DriveAccount.isAvailable
 }

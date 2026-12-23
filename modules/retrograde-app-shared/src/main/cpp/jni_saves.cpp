@@ -168,15 +168,29 @@ JNIEXPORT jint JNICALL SAVES(nativeBackupToUse)(JNIEnv*, jclass, jint failedStar
     return saves::backupToUse(failedStarts).value_or(-1);
 }
 
-JNIEXPORT jstring JNICALL SAVES(nativeEncodeMetadata)(JNIEnv* env, jclass, jint diskIndex, jint version, jstring coreName) {
-    return jni::toJava(env, saves::encodeMetadata({diskIndex, version, optionalString(env, coreName)}));
+JNIEXPORT jstring JNICALL SAVES(nativeEncodeMetadata)(JNIEnv* env, jclass, jint diskIndex, jint version, jstring coreName, jstring saveCrc) {
+    return jni::toJava(env, saves::encodeMetadata({diskIndex, version, optionalString(env, coreName), optionalString(env, saveCrc)}));
 }
 
-/** { diskIndex, version, coreName }. */
+JNIEXPORT jstring JNICALL SAVES(nativeSaveCrc)(JNIEnv* env, jclass, jbyteArray save) {
+    return jni::guarded(env, static_cast<jstring>(nullptr), [&]() -> jstring {
+        auto data = copyBytes(env, save);
+        return jni::toJava(env, saves::saveCrc(data.data(), data.size()));
+    });
+}
+
+JNIEXPORT jboolean JNICALL SAVES(nativeSaveReplacesAutoSave)(JNIEnv* env, jclass, jstring autoSaveCrc, jbyteArray save, jlong saveTime, jlong autoSaveTime) {
+    return jni::guarded(env, static_cast<jboolean>(JNI_FALSE), [&]() -> jboolean {
+        auto data = copyBytes(env, save);
+        return saves::saveReplacesAutoSave(optionalString(env, autoSaveCrc), data.data(), data.size(), saveTime, autoSaveTime) ? JNI_TRUE : JNI_FALSE;
+    });
+}
+
+/** { diskIndex, version, coreName, saveCrc }. */
 JNIEXPORT jobjectArray JNICALL SAVES(nativeDecodeMetadata)(JNIEnv* env, jclass, jstring json) {
     return jni::guarded(env, static_cast<jobjectArray>(nullptr), [&]() -> jobjectArray {
         auto metadata = saves::decodeMetadata(jni::fromJava(env, json));
-        return strings(env, {std::to_string(metadata.diskIndex), std::to_string(metadata.version), metadata.coreName});
+        return strings(env, {std::to_string(metadata.diskIndex), std::to_string(metadata.version), metadata.coreName, metadata.saveCrc});
     });
 }
 

@@ -309,7 +309,6 @@
     <string name="game_busy">يُرجى الانتظار…</string>
     <string name="game_saving_previous">جارٍ حفظ آخر لعبة…</string>
     <string name="setup_microphone_message">لأجهزة Nintendo DS وأي ألعاب تستخدمه.</string>
-    <string name="autosave_import_warning">ستستأنف الألعاب من آخر حفظ تلقائي، والذي يتضمن أيضًا الحفظ داخل اللعبة. إذا نسخت ملفات الحفظ من محاكيات أخرى إلى NeoBandit بنفسك، فقد تحتاج إلى إيقاف هذا الخيار لكي تستخدم الألعاب تلك الملفات. ميزة استيراد الحفظ تتولى ذلك تلقائيًا.</string>
     <string name="view_layout_large_tiles">مربعات كبيرة</string>
     <string name="view_layout_small_tiles">مربعات صغيرة</string>
     <string name="view_layout_list">قائمة</string>

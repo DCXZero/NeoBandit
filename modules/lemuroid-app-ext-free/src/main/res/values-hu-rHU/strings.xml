@@ -3,4 +3,7 @@
     <string name="installing_core_notification_title">Magok frissítése</string>
     <string name="installing_core_notification_message">Ez eltarthat néhány percig</string>
     <string name="game_loader_error_load_core">A Libretro mag nem töltődött be. Ellenőrizd, hogy az eszköz csatlakozik-e az internethez, és vizsgáld át újra a könyvtárat. Ha a hiba megmarad, lehet, hogy ezt a magot nem támogatja az eszköz.</string>
+    <!-- NeoBandit: signing in to Google Drive with a code; %1$s: the page's address. -->
+    <string name="gdrive_code_message">Ezen vagy bármely más eszközön nyisd meg a(z) %1$s oldalt, és írd be ezt a kódot:</string>
+    <string name="gdrive_code_open">Kód másolása és oldal megnyitása</string>
 </resources>

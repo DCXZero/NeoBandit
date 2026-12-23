@@ -16,4 +16,6 @@
     <exclude domain="sharedpref" path="core_saves_backup.xml" />
     <!-- What Drive sync last agreed on with this device's files: wrong on another device. -->
     <exclude domain="file" path="harmony_prefs/save_sync_state/" />
+    <!-- The Google sign-in of the GitHub version: each device has its own. -->
+    <exclude domain="file" path="harmony_prefs/google_drive_account/" />
 </full-backup-content>
