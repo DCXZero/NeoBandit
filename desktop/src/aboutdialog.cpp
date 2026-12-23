@@ -19,6 +19,7 @@
 #include <QUrl>
 #include <QVBoxLayout>
 
+#include "texts.h"
 #include "theme.h"
 #include "updates.h"
 
@@ -53,6 +54,30 @@ void showWindow(QWidget* parent, const QString& title, QWidget* content, QSize s
     layout->addWidget(buttons);
     dialog.resize(size);
     dialog.exec();
+}
+
+/** A list in sections, all of them open. */
+QTreeWidget* sectionList(const QStringList& columns) {
+    auto* tree = new QTreeWidget;
+    tree->setHeaderLabels(columns);
+    tree->setRootIsDecorated(false);
+    tree->setItemsExpandable(false);
+    tree->setIndentation(0);
+    tree->setAlternatingRowColors(false);
+    tree->setFrameShape(QFrame::NoFrame);
+    return tree;
+}
+
+QTreeWidgetItem* addSection(QTreeWidget* tree, const QString& name) {
+    auto* section = new QTreeWidgetItem(tree, {name});
+    auto font = tree->font();
+    font.setBold(true);
+    section->setFont(0, font);
+    section->setFlags(Qt::ItemIsEnabled);
+    section->setFirstColumnSpanned(true);
+    section->setExpanded(true);
+    section->setSizeHint(1, {0, tree->fontMetrics().height() + 20});
+    return section;
 }
 
 } // namespace
@@ -134,25 +159,12 @@ void AboutDialog::showLicense() {
 }
 
 void AboutDialog::showCredits() {
-    auto* tree = new QTreeWidget;
-    tree->setHeaderLabels({"Project", "By", "Used for", "License"});
-    tree->setRootIsDecorated(false);
-    tree->setItemsExpandable(false);
-    tree->setIndentation(0);
-    tree->setAlternatingRowColors(false);
-    tree->setFrameShape(QFrame::NoFrame);
+    auto* tree = sectionList({"Project", "By", "Used for", "License"});
     QTreeWidgetItem* section = nullptr;
     // "# Section", or: project, authors, use, licence and page, with tabs between them.
     for (const auto& line : resource(":/data/credits.tsv").split('\n', Qt::SkipEmptyParts)) {
         if (line.startsWith("# ")) {
-            section = new QTreeWidgetItem(tree, {line.mid(2)});
-            auto font = tree->font();
-            font.setBold(true);
-            section->setFont(0, font);
-            section->setFlags(Qt::ItemIsEnabled);
-            section->setFirstColumnSpanned(true);
-            section->setExpanded(true);
-            section->setSizeHint(1, {0, tree->fontMetrics().height() + 20});
+            section = addSection(tree, line.mid(2));
             continue;
         }
         const auto fields = line.split('\t');
@@ -172,6 +184,27 @@ void AboutDialog::showCredits() {
     };
     connect(tree, &QTreeWidget::itemClicked, tree, [open](QTreeWidgetItem* item, int column) { if (column == 0) open(item); });
     showWindow(this, "Credits", tree, {900, 640}, "Thank you to everyone behind these projects. Lemuroid-S wouldn't exist without them.");
+}
+
+void showSystems(QWidget* parent) {
+    auto* tree = sectionList({"System", "Core"});
+    tree->setSelectionMode(QAbstractItemView::NoSelection);
+    tree->setFocusPolicy(Qt::NoFocus);
+    tree->setIconSize({22, 22});
+    for (const auto& maker : systemsByMaker()) {
+        auto* section = addSection(tree, maker.name);
+        for (const auto* system : maker.systems) {
+            auto* item = new QTreeWidgetItem(section, {fullSystemName(*system), coreTitle(*system)});
+            item->setIcon(0, QIcon(":/systems/" + systemGroup(*system) + ".png"));
+            // Not on the core's column, which is as wide as its texts.
+            item->setSizeHint(0, {0, tree->fontMetrics().height() + 12});
+        }
+    }
+    tree->expandAll();
+    tree->header()->setStretchLastSection(false);
+    tree->header()->setSectionResizeMode(0, QHeaderView::Stretch);
+    tree->header()->setSectionResizeMode(1, QHeaderView::ResizeToContents);
+    showWindow(parent, "Emulated systems", tree, {640, 620}, "Every system Lemuroid-S plays, and the core that emulates it.");
 }
 
 } // namespace app

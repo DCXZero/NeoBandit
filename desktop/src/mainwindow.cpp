@@ -405,6 +405,7 @@ void MainWindow::createMenus() {
 
     auto* help = menuBar()->addMenu("&Help");
     keysAction = help->addAction("&Keys", QKeySequence(Qt::Key_F1), this, &MainWindow::showKeys);
+    help->addAction("Emulated &systems", this, [this] { showSystems(this); });
     help->addAction("Check for &updates", this, [this] { checkForUpdates(true); });
     help->addAction("Show the &log", this, [this] { QDesktopServices::openUrl(QUrl::fromLocalFile(QString::fromStdString(data.logFile()))); });
     help->addAction("&About", this, &MainWindow::showAbout);

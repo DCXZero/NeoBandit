@@ -55,6 +55,32 @@ QString systemName(const lemuroid::catalog::GameSystem& system) {
     return name.isEmpty() ? QString::fromStdString(system.libretroFullName) : name;
 }
 
+QString fullSystemName(const lemuroid::catalog::GameSystem& system) {
+    // Those that aren't the same as systemName().
+    static const QHash<QString, QString> names = {
+        {"NES", "Nintendo Entertainment System (NES) / Famicom"}, {"SNES", "Super Nintendo Entertainment System (SNES) / Super Famicom"},
+        {"PSP", "PlayStation Portable (PSP)"},
+        {"SG1000", "Sega SG-1000"}, {"GENESIS", "Sega Genesis / Mega Drive"}, {"SEGACD", "Sega CD / Mega-CD"}, {"DREAMCAST", "Sega Dreamcast"}, {"GG", "Sega Game Gear"},
+        {"FBNEO", "Arcade and Neo Geo"}, {"MAME2003PLUS", "Arcade"},
+        {"PC_ENGINE", "PC Engine / TurboGrafx-16"}, {"INTELLIVISION", "Mattel Intellivision"}, {"DOS", "DOS computers"},
+    };
+    const auto name = names.value(QString::fromStdString(system.id));
+    return name.isEmpty() ? systemName(system) : name;
+}
+
+QString coreTitle(const lemuroid::catalog::GameSystem& system) {
+    const auto& id = system.cores.front().coreId;
+    // As in the credits; the catalog has shorter ones.
+    static const QHash<QString, QString> names = {
+        {"MUPEN64_PLUS_NEXT", "Mupen64Plus-Next"}, {"PCSX_REARMED", "PCSX-ReARMed"}, {"FBNEO", "FinalBurn Neo"}, {"MAME2003PLUS", "MAME 2003-Plus"},
+        {"MEDNAFEN_PCE_FAST", "Beetle PCE Fast"}, {"MEDNAFEN_NGP", "Beetle NeoPop"}, {"DOSBOX_PURE", "DOSBox Pure"},
+    };
+    const auto name = names.value(QString::fromStdString(id));
+    if (!name.isEmpty()) return name;
+    const auto* core = lemuroid::catalog::findCore(id);
+    return core != nullptr ? QString::fromStdString(core->displayName) : QString::fromStdString(id);
+}
+
 QString systemGroup(const lemuroid::catalog::GameSystem& system) {
     auto group = QString::fromStdString(system.title);
     group.remove("game_system_title_");

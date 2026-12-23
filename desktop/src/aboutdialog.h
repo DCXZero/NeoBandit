@@ -18,4 +18,7 @@ private:
     void showCredits();
 };
 
+/** Every console the app plays, and the core that emulates it. */
+void showSystems(QWidget* parent);
+
 } // namespace app

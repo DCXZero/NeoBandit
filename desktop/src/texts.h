@@ -24,6 +24,11 @@ QString systemGroup(const lemuroid::catalog::GameSystem& system);
 QString groupName(const QString& group);
 
 /** The systems for people to look through: by maker, the best known first, and each one's consoles before its handhelds. */
+/** The console's whole name, with the one it had elsewhere: "Sega Genesis / Mega Drive". */
+QString fullSystemName(const lemuroid::catalog::GameSystem& system);
+/** The core's, as its authors write it. */
+QString coreTitle(const lemuroid::catalog::GameSystem& system);
+
 struct Maker {
     const char* name;
     std::vector<const lemuroid::catalog::GameSystem*> systems;
