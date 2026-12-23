@@ -77,7 +77,7 @@ class MainTVActivity :
         val viewModel = ViewModelProvider(this, factory).get(MainTVViewModel::class.java)
         mainViewModel = viewModel
 
-        // Lemuroid-S: the TV interface, in Compose for TV (see TVApp).
+        // NeoBandit: the TV interface, in Compose for TV (see TVApp).
         val actions =
             TVActions(
                 appContext = applicationContext,
@@ -92,14 +92,14 @@ class MainTVActivity :
         if (savedInstanceState == null) ensureLegacyStoragePermissionsIfNeeded()
         TVUpdateDialogs.attach(this)
 
-        // Lemuroid-S: first launch on a TV opens the TV setup.
+        // NeoBandit: first launch on a TV opens the TV setup.
         if (savedInstanceState == null && !FirstLaunchSetup.isDone(applicationContext)) {
             TVSetupActivity.start(this)
         }
         if (savedInstanceState == null) openLastGameIfAsked()
     }
 
-    /** Lemuroid-S: "Open last game on start" (Settings > Interface), as on phones. */
+    /** NeoBandit: "Open last game on start" (Settings > Interface), as on phones. */
     private fun openLastGameIfAsked() {
         if (intent?.action != Intent.ACTION_MAIN) return
         if (intent?.getBooleanExtra(NotificationsManager.EXTRA_FROM_NOTIFICATION, false) == true) return
@@ -116,7 +116,7 @@ class MainTVActivity :
         }
     }
 
-    // Lemuroid-S: the game screen's result through the activity result API (was onActivityResult).
+    // NeoBandit: the game screen's result through the activity result API (was onActivityResult).
     private val gameLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             onGameFinished(result.resultCode, result.data)
@@ -136,7 +136,7 @@ class MainTVActivity :
     }
 
     private fun ensureLegacyStoragePermissionsIfNeeded() {
-        // Lemuroid-S: only Android 10 and older read a ROMs folder with the storage permission; newer
+        // NeoBandit: only Android 10 and older read a ROMs folder with the storage permission; newer
         // TVs without a folder picker use the app's own folder, which needs no permission.
         if (TVHelper.isSAFSupported(this) || Build.VERSION.SDK_INT > Build.VERSION_CODES.Q || hasLegacyPermissions()) {
             return

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S.
+// NeoBandit.
 #include "gamemenu.h"
 
 #include <SDL3/SDL.h>

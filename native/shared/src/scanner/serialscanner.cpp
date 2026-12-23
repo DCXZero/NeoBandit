@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S, based on Lemuroid by Filippo Scognamiglio (SerialScanner.kt).
+// NeoBandit, based on Lemuroid by Filippo Scognamiglio (SerialScanner.kt).
 
 #include "serialscanner.h"
 #include "../util/ascii.h"

@@ -30,7 +30,7 @@ void ImageRendererES2::onNewFrame(const void *data, unsigned width, unsigned hei
 
     glPixelStorei(GL_UNPACK_ALIGNMENT, bytesPerPixel);
 
-    // Lemuroid-S: converted into our own buffer. The frame is the core's memory: changing it in
+    // NeoBandit: converted into our own buffer. The frame is the core's memory: changing it in
     // place broke cores that draw only part of the next frame over it (colors swapped every frame).
     const void* source = data;
     if (pixelFormat == RETRO_PIXEL_FORMAT_XRGB8888 || pixelFormat == RETRO_PIXEL_FORMAT_0RGB1555) {
@@ -130,7 +130,7 @@ bool ImageRendererES2::rendersInVideoCallback() {
 
 void ImageRendererES2::setShaders(ShaderManager::Chain shaders) {
     this->linear = shaders.linearTexture;
-    // Lemuroid-S: for the picture on screen too, there may be no new one for a while.
+    // NeoBandit: for the picture on screen too, there may be no new one for a while.
     glBindTexture(GL_TEXTURE_2D, currentTexture);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, linear ? GL_LINEAR : GL_NEAREST);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, linear ? GL_LINEAR : GL_NEAREST);

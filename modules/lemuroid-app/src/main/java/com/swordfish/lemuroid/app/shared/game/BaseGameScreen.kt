@@ -45,7 +45,7 @@ fun BaseGameScreen(
             gameState is GameViewModelRetroGameView.GameState.Ready
 
     if (isGameReady) {
-        // Lemuroid-S: saving, loading or restarting freezes the game for a moment; say so.
+        // NeoBandit: saving, loading or restarting freezes the game for a moment; say so.
         val busy = viewModel.loadingState.collectAsState().value
         var showBusy by remember { mutableStateOf(false) }
         LaunchedEffect(busy) {

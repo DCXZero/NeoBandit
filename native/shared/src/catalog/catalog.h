@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S, based on Lemuroid by Filippo Scognamiglio (GameSystem.kt, CoreID.kt, ...).
+// NeoBandit, based on Lemuroid by Filippo Scognamiglio (GameSystem.kt, CoreID.kt, ...).
 
 #ifndef LEMUROID_SHARED_CATALOG_H
 #define LEMUROID_SHARED_CATALOG_H

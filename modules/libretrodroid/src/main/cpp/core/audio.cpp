@@ -124,7 +124,7 @@ void Audio::render(int16_t* outputArray, int32_t numFrames) {
     int32_t currentFramesToSubmit = std::round(framesToSubmit);
     framesToSubmit -= currentFramesToSubmit;
 
-    // Lemuroid-S: at high fast-forward speeds (x6, x8) more frames are asked for than the buffer
+    // NeoBandit: at high fast-forward speeds (x6, x8) more frames are asked for than the buffer
     // holds: the rest is skipped (it was written past the buffer's end before).
     currentFramesToSubmit = std::clamp(currentFramesToSubmit, 0, temporaryAudioBufferFrames);
     if (currentFramesToSubmit == 0) {

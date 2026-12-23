@@ -65,7 +65,7 @@ class RumbleManager(
     }
 
     /**
-     * Lemuroid-S: with controllers connected, each player's controller vibrates (if it can) and never the
+     * NeoBandit: with controllers connected, each player's controller vibrates (if it can) and never the
      * phone, which isn't being held then; with none, the phone vibrates. TVs have no vibrator.
      */
     private fun getVibrators(

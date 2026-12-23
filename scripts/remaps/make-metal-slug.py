@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Lemuroid-S: writes the app's RetroArch remap files (.rmp) for the Metal Slug games in FinalBurn Neo,
+NeoBandit: writes the app's RetroArch remap files (.rmp) for the Metal Slug games in FinalBurn Neo,
 one per romset in the game database (originals, revisions and hacks), in
 modules/lemuroid-app/src/main/assets/remaps/FinalBurn Neo/<romset>.rmp.
 

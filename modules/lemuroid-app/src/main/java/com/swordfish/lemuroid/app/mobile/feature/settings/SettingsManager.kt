@@ -29,14 +29,14 @@ class SettingsManager(
     suspend fun lowLatencyAudio() = booleanPreference(R.string.pref_key_low_latency_audio, false)
 
     /**
-     * Lemuroid-S: HD mode is one of the display filters ("hd"), instead of a switch that hid the
+     * NeoBandit: HD mode is one of the display filters ("hd"), instead of a switch that hid the
      * filters; its quality slider is used while it's the chosen filter.
      */
     suspend fun screenFilter() = stringPreference(R.string.pref_key_shader_filter, DEFAULT_SHADER_FILTER)
 
     suspend fun hdMode() = screenFilter() == HD_FILTER
 
-    /** Lemuroid-S: the video filter for [systemDbName]: its own choice, or the general one. */
+    /** NeoBandit: the video filter for [systemDbName]: its own choice, or the general one. */
     suspend fun screenFilter(systemDbName: String): String {
         val own =
             withContext(Dispatchers.IO) {
@@ -65,7 +65,7 @@ class SettingsManager(
 
     suspend fun enableRumble() = booleanPreference(R.string.pref_key_enable_rumble, true)
 
-    /** Lemuroid-S: from 0.0 to 1.0 (stored in steps of 10%). */
+    /** NeoBandit: from 0.0 to 1.0 (stored in steps of 10%). */
     suspend fun rumbleStrength() = floatPreference(R.string.pref_key_rumble_strength, 10, DEFAULT_RUMBLE_STRENGTH_STEPS)
 
     suspend fun enableImmersiveMode() = booleanPreference(R.string.pref_key_enable_immersive_mode, false)
@@ -81,7 +81,7 @@ class SettingsManager(
     suspend fun fastForwardVolume() =
         floatPreference(R.string.pref_key_fast_forward_volume, 10, DEFAULT_FAST_FORWARD_VOLUME_STEPS)
 
-    /** Lemuroid-S: game volume, from 0.0 to 1.0 (stored in steps of 10%). */
+    /** NeoBandit: game volume, from 0.0 to 1.0 (stored in steps of 10%). */
     suspend fun gameVolume() = floatPreference(R.string.pref_key_game_volume, 10, DEFAULT_GAME_VOLUME_STEPS)
 
     suspend fun showFastForwardButton() = booleanPreference(R.string.pref_key_fast_forward_button, true)
@@ -106,11 +106,11 @@ class SettingsManager(
         }
     }
 
-    /** Lemuroid-S: the turbo button setting for [systemDbName]: its own choice, or the global setting. */
+    /** NeoBandit: the turbo button setting for [systemDbName]: its own choice, or the global setting. */
     suspend fun showTurboButton(systemDbName: String): Boolean =
         withContext(Dispatchers.IO) { turboButtonShown(context, systemDbName) }
 
-    /** Lemuroid-S: whether the turbo button is hidden by [systemDbName]'s own choice (not the global one). */
+    /** NeoBandit: whether the turbo button is hidden by [systemDbName]'s own choice (not the global one). */
     suspend fun turboButtonHiddenForSystem(systemDbName: String): Boolean =
         withContext(Dispatchers.IO) {
             SharedPreferencesHelper
@@ -125,7 +125,7 @@ class SettingsManager(
 
     suspend fun showFramerate() = booleanPreference(R.string.pref_key_show_framerate, false)
 
-    /** Lemuroid-S: the FPS overlay: [FRAMERATE_OFF], [FRAMERATE_FPS] or [FRAMERATE_DETAILED]. */
+    /** NeoBandit: the FPS overlay: [FRAMERATE_OFF], [FRAMERATE_FPS] or [FRAMERATE_DETAILED]. */
     suspend fun framerateMode(): Int =
         when {
             !showFramerate() -> FRAMERATE_OFF
@@ -133,10 +133,10 @@ class SettingsManager(
             else -> FRAMERATE_FPS
         }
 
-    /** Lemuroid-S: the FPS overlay in the top right corner instead of the top left. */
+    /** NeoBandit: the FPS overlay in the top right corner instead of the top left. */
     suspend fun framerateRight() = booleanPreference(R.string.pref_key_framerate_right, false)
 
-    /** Lemuroid-S: 30 fps mode, to save battery. */
+    /** NeoBandit: 30 fps mode, to save battery. */
     suspend fun halfFrameRate() = booleanPreference(R.string.pref_key_half_frame_rate, false)
 
     private suspend fun booleanPreference(
@@ -202,7 +202,7 @@ class SettingsManager(
         const val DEFAULT_FAST_FORWARD_AUDIO = "lower"
         const val HD_FILTER = "hd"
 
-        /** Lemuroid-S: HD mode at medium quality, the same as on desktop. */
+        /** NeoBandit: HD mode at medium quality, the same as on desktop. */
         const val DEFAULT_SHADER_FILTER = HD_FILTER
         const val DEFAULT_HD_MODE_QUALITY = 1
 
@@ -235,7 +235,7 @@ class SettingsManager(
         const val FRAMERATE_FPS = 1
         const val FRAMERATE_DETAILED = 2
 
-        /** Lemuroid-S: the FPS overlay choice (Off, FPS, Detailed), kept as the old switch plus "detailed". */
+        /** NeoBandit: the FPS overlay choice (Off, FPS, Detailed), kept as the old switch plus "detailed". */
         fun framerateMode(context: Context): Int {
             val preferences = SharedPreferencesHelper.getSharedPreferences(context)
             return when {

@@ -7,7 +7,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 
 /**
- * Lemuroid-S: system bars while playing (game screen and in-game menu). The navigation bar is
+ * NeoBandit: system bars while playing (game screen and in-game menu). The navigation bar is
  * hidden; the status bar is hidden in landscape, so the game uses the whole height, and shown in
  * portrait, where there's room for it (the screens lay themselves out below it).
  */

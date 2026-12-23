@@ -24,6 +24,6 @@ import com.swordfish.lemuroid.lib.storage.StorageFile
 interface GameMetadataProvider {
     suspend fun retrieveMetadata(storageFile: StorageFile): GameMetadata?
 
-    /** Lemuroid-S: every game score in the database, to fill in games already in the library. */
+    /** NeoBandit: every game score in the database, to fill in games already in the library. */
     suspend fun gameScores(): List<GameScore> = emptyList()
 }

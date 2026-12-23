@@ -60,7 +60,7 @@ android {
         }
     }
 
-    // Lemuroid-S: the shared C++ app logic (native/shared), see src/main/cpp.
+    // NeoBandit: the shared C++ app logic (native/shared), see src/main/cpp.
     externalNativeBuild {
         cmake {
             version = "3.22.1"

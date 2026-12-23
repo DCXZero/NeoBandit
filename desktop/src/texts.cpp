@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S.
+// NeoBandit.
 #include "texts.h"
 
 #include <algorithm>

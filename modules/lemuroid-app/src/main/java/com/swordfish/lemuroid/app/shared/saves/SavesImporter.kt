@@ -19,7 +19,7 @@ import java.io.File
 import java.util.zip.ZipInputStream
 
 /**
- * Import Saves: copies battery saves and save states from other emulators into Lemuroid-S's saves
+ * Import Saves: copies battery saves and save states from other emulators into NeoBandit's saves
  * and states folders (or the ROMs folder when saves are kept there), sorted into system folders.
  * Sources:
  *  - a folder: RetroArch's folder (its "saves" and "states"), a copy of Lemuroid's files folder
@@ -47,7 +47,7 @@ class SavesImporter(
     data class Result(
         val saves: Int,
         val states: Int,
-        /** Files not copied: in a format Lemuroid-S can't use, or older copies of a file imported in the same go. */
+        /** Files not copied: in a format NeoBandit can't use, or older copies of a file imported in the same go. */
         val skipped: Int,
     )
 
@@ -96,7 +96,7 @@ class SavesImporter(
                 .onFailure { Timber.w(it, "Game database lookup failed") }
                 .getOrDefault(emptyMap())
 
-        // Lemuroid-S: saves are matched to the games in the library, so they get the ROM's name
+        // NeoBandit: saves are matched to the games in the library, so they get the ROM's name
         // (other emulators often name them differently) and its console folder.
         val library = runCatching { retrogradeDb.gameDao().selectAll() }.getOrDefault(emptyList())
         val matcher = LibraryMatcher(library)
@@ -123,7 +123,7 @@ class SavesImporter(
     // region Sources
 
     private fun isZip(uri: Uri): Boolean {
-        // Lemuroid-S: anything that isn't a picked folder (tree) is a file: the ZIP picker's result.
+        // NeoBandit: anything that isn't a picked folder (tree) is a file: the ZIP picker's result.
         // Some providers report ZIPs as application/octet-stream under an id without ".zip".
         return !android.provider.DocumentsContract.isTreeUri(uri)
     }
@@ -201,7 +201,7 @@ class SavesImporter(
 
     private enum class Kind { BATTERY, STATE }
 
-    /** What a file is, by name. Null for files Lemuroid-S can't use (Pizza Boy .stat, screenshots, backups...). */
+    /** What a file is, by name. Null for files NeoBandit can't use (Pizza Boy .stat, screenshots, backups...). */
     private fun classify(name: String): Kind? {
         val lower = name.lowercase()
         return when {
@@ -255,7 +255,7 @@ class SavesImporter(
                 when {
                     file.name.endsWith(".metadata") -> bytes
 
-                    // Stored like Lemuroid-S's own states: RetroArch's rzip format.
+                    // Stored like NeoBandit's own states: RetroArch's rzip format.
                     file.isState -> RetroArchStates.decode(bytes)?.let { RetroArchStates.encodeRzip(it) }
 
                     // Pizza Boy appends extra data after GBA saves (the save itself is the first
@@ -268,9 +268,9 @@ class SavesImporter(
                 counters.skipped++
                 return
             }
-            // Lemuroid-S: imported saves replace Lemuroid-S's whatever their dates; the replaced file
+            // NeoBandit: imported saves replace NeoBandit's whatever their dates; the replaced file
             // is kept next to it as "<name>.backup1" (".backup2"... when there are older backups).
-            // Lemuroid-S: the replaced file is copied (not moved) to its backup before the write, and
+            // NeoBandit: the replaced file is copied (not moved) to its backup before the write, and
             // the other files are moved aside only once the new one is written: a failed write
             // leaves everything as it was.
             if (importedTime == null) {
@@ -293,7 +293,7 @@ class SavesImporter(
     }
 
     /**
-     * The name in Lemuroid-S: the matched game's ROM name ("Game.srm", "Game.state1"...), or the
+     * The name in NeoBandit: the matched game's ROM name ("Game.srm", "Game.state1"...), or the
      * source's own name when no game in the library matches.
      */
     private fun targetName(
@@ -324,7 +324,7 @@ class SavesImporter(
             saveStem: String,
             system: String?,
         ): Game? {
-            // Lemuroid-S: when the console is known (folder or ROM name), only its games: a same-named
+            // NeoBandit: when the console is known (folder or ROM name), only its games: a same-named
             // game of another console would get a save that isn't its own (and lose its own).
             fun List<Game>.pick(): Game? =
                 if (system !=
@@ -372,7 +372,7 @@ class SavesImporter(
     }
 
     /**
-     * Lemuroid-S names states like RetroArch ("Game.state.auto", "Game.state1"...). Lemuroid's own
+     * NeoBandit names states like RetroArch ("Game.state.auto", "Game.state1"...). Lemuroid's own
      * names ("Game.gba.state" for the resume point, "Game.gba.slot1"...) are renamed to match.
      */
     private fun retroArchStateName(name: String): String {
@@ -416,7 +416,7 @@ class SavesImporter(
             generateSequence(1) { it + 1 }
                 .map { File(current.parentFile, "$saveName${ExternalSavesStorage.BACKUP_SUFFIX}$it") }
                 .first { !it.exists() }
-        // Lemuroid-S: never deleted: it may be the newest progress. If it can't be kept, this save
+        // NeoBandit: never deleted: it may be the newest progress. If it can't be kept, this save
         // isn't imported (the error skips it).
         if (!current.renameTo(backup)) {
             current.copyTo(backup)

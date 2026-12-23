@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Makes the Windows zip: the app, every core, the game database and the readme.
-#   desktop/package-windows.sh LEMUROID.EXE OUTPUT.zip [CORES_FOLDER]
+#   desktop/package-windows.sh NEOBANDIT.EXE OUTPUT.zip [CORES_FOLDER]
 # Cores come from libretro's build server (kept in CORES_FOLDER, if given, for the next time).
 set -euo pipefail
 
@@ -28,13 +28,13 @@ for name in "${names[@]}"; do
     [[ -f "$CORES/${name}_libretro.dll" ]] || { echo "Missing core: $name" >&2; exit 1; }
 done
 
-APP="$WORK/Lemuroid-S"
+APP="$WORK/NeoBandit"
 mkdir -p "$APP/cores" "$APP/data"
-cp "$EXE" "$APP/lemuroid.exe"
+cp "$EXE" "$APP/NeoBandit.exe"
 for name in "${names[@]}"; do cp "$CORES/${name}_libretro.dll" "$APP/cores/"; done
 cp "$REPO/modules/lemuroid-metadata-libretro-db/src/main/assets/"{libretro-db.sqlite,covers.txt} "$APP/data/"
 cp "$REPO/COPYING" "$APP/LICENSE.txt"
 sed 's/$/\r/' "$REPO/desktop/README.txt" > "$APP/README.txt"
 rm -f "$OUTPUT"
-(cd "$WORK" && zip -qr "$OUTPUT" Lemuroid-S)
+(cd "$WORK" && zip -qr "$OUTPUT" NeoBandit)
 echo "$OUTPUT: $(du -h "$OUTPUT" | cut -f1), ${#names[@]} cores"

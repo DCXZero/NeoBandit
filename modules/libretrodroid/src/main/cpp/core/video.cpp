@@ -122,7 +122,7 @@ void Video::updateProgram() {
     auto shaders = ShaderManager::getShader(requestedShaderConfig);
     auto programs = buildPrograms(shaders);
     if (programs.empty()) {
-        // Lemuroid-S: a filter this device's driver refuses shows the plain picture, not an error.
+        // NeoBandit: a filter this device's driver refuses shows the plain picture, not an error.
         LOGE("Could not build the video filter, using the default one.");
         shaders = ShaderManager::getShader(ShaderManager::Config { ShaderManager::Type::SHADER_DEFAULT, { } });
         programs = buildPrograms(shaders);
@@ -358,7 +358,7 @@ Video::Video(
 
 void Video::updateShaderType(ShaderManager::Config shaderConfig) {
     requestedShaderConfig = std::move(shaderConfig);
-    // Lemuroid-S: shown right away, also when the game repeats its picture.
+    // NeoBandit: shown right away, also when the game repeats its picture.
     isDirty = true;
 }
 

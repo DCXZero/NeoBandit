@@ -24,7 +24,7 @@ import androidx.compose.ui.res.stringResource
 import com.swordfish.lemuroid.app.shared.systems.MetaSystemInfo
 
 /**
- * Lemuroid-S: the system's icon (RetroArch's Retrosystem theme, in colour) on a neutral tile that
+ * NeoBandit: the system's icon (RetroArch's Retrosystem theme, in colour) on a neutral tile that
  * follows the theme, with a soft light of the accent colour from the top (blue, like the page's
  * corner lights; the wallpaper's with wallpaper colors; none on pure black).
  */

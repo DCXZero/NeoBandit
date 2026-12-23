@@ -43,7 +43,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Lemuroid-S keeps saves, ROMs and covers in the Lemuroid-S folder. Each time the app opens or comes
+ * NeoBandit keeps saves, ROMs and covers in the NeoBandit folder. Each time the app opens or comes
  * back to the foreground it checks that Android still lets it in; if not, this screen covers the
  * whole app until the user chooses the folder again (nothing can be played meanwhile).
  */

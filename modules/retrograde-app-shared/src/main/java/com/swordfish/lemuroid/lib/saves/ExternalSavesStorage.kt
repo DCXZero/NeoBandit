@@ -11,10 +11,10 @@ import java.io.File
 /**
  * Where in-game (battery) saves and save states are kept in phone storage, like RetroArch's save
  * directories:
- * Lemuroid-S/saves/<system>/<rom>.srm and Lemuroid-S/states/<system>/... (ROMs-folder saves were
+ * NeoBandit/saves/<system>/<rom>.srm and NeoBandit/states/<system>/... (ROMs-folder saves were
  * removed: they can't be synced with Google Drive).
  *
- * The folder above is the only copy. Lemuroid-S's private app storage (Android/data) is used only
+ * The folder above is the only copy. NeoBandit's private app storage (Android/data) is used only
  * while the folder can't be reached (not chosen yet, access lost); those files move into the
  * folder as soon as it is available again.
  */
@@ -23,11 +23,11 @@ class ExternalSavesStorage(
 ) {
     val mainFolder = MainFolder(appContext)
 
-    /** Folder for [game]'s battery save, or null if the Lemuroid-S folder can't be reached. */
+    /** Folder for [game]'s battery save, or null if the NeoBandit folder can't be reached. */
     fun savesFolder(game: Game): SaveFolder? =
         mainFolder.folder(MainFolder.SAVES, systemFolder(game))?.let { SaveFolder.Document(it) }
 
-    /** Folder for [game]'s save states, or null if the Lemuroid-S folder can't be reached. */
+    /** Folder for [game]'s save states, or null if the NeoBandit folder can't be reached. */
     @Suppress("UNUSED_PARAMETER")
     fun statesFolder(
         game: Game,
@@ -36,7 +36,7 @@ class ExternalSavesStorage(
 
     /**
      * Where "Import Saves from other Emulators" puts files whose system isn't known, as they are:
-     * the top of Lemuroid-S/saves and Lemuroid-S/states. Lemuroid-S also looks here when a game opens.
+     * the top of NeoBandit/saves and NeoBandit/states. NeoBandit also looks here when a game opens.
      */
     fun importedSavesFolder(): SaveFolder? = importFolder(MainFolder.SAVES)
 
@@ -78,14 +78,14 @@ class ExternalSavesStorage(
 
         fun read(fileName: String): ExternalFile?
 
-        /** Lemuroid-S: free bytes on the folder's storage; null when it can't be known. */
+        /** NeoBandit: free bytes on the folder's storage; null when it can't be known. */
         fun freeBytes(): Long?
 
-        /** Lemuroid-S: [fileName]'s size in bytes, without reading it; null when it isn't there. */
+        /** NeoBandit: [fileName]'s size in bytes, without reading it; null when it isn't there. */
         fun sizeOf(fileName: String): Long?
 
         /**
-         * Lemuroid-S: moves [fileName] to [newName]. Unlike [rename], [fileName] never stays behind
+         * NeoBandit: moves [fileName] to [newName]. Unlike [rename], [fileName] never stays behind
          * (a storage that can't rename gets a copy, then the original is deleted).
          */
         fun move(
@@ -111,7 +111,7 @@ class ExternalSavesStorage(
         ): Boolean
 
         /**
-         * Lemuroid-S: keeps [fileName] as a backup next to it ("Game.srm.backup1", then ".backup2"...)
+         * NeoBandit: keeps [fileName] as a backup next to it ("Game.srm.backup1", then ".backup2"...)
          * before it gets replaced. Returns the backup's name, or null if there was nothing to keep.
          */
         fun backup(fileName: String): String? {
@@ -125,7 +125,7 @@ class ExternalSavesStorage(
         }
 
         /**
-         * Lemuroid-S: like [backup] but copies, so [fileName] stays in place until it's replaced:
+         * NeoBandit: like [backup] but copies, so [fileName] stays in place until it's replaced:
          * a write that then fails leaves it as it was.
          */
         fun keepCopy(fileName: String): String? {
@@ -253,7 +253,7 @@ class ExternalSavesStorage(
         /** Ending of the backups kept when imported saves replace existing ones (".backup1", ".backup2"...). */
         const val BACKUP_SUFFIX = ".backup"
 
-        /** Lemuroid-S: like [safely] but rethrows, for reads where an error must not look like "no file". */
+        /** NeoBandit: like [safely] but rethrows, for reads where an error must not look like "no file". */
         inline fun <T> orThrow(block: () -> T): T =
             try {
                 block()
@@ -271,7 +271,7 @@ class ExternalSavesStorage(
             runCatching(block)
                 .onFailure {
                     Timber.w(it, "External saves: $what failed")
-                    // Lemuroid-S: a remembered folder may have been deleted or moved outside the app;
+                    // NeoBandit: a remembered folder may have been deleted or moved outside the app;
                     // look folders up again next time instead of failing until the app restarts.
                     com.swordfish.lemuroid.lib.storage.DocumentFolder
                         .clearKnownFolders()

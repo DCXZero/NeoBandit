@@ -8,7 +8,7 @@ import timber.log.Timber
 import java.io.File
 
 /**
- * Lemuroid-S: a core's compiled-shader cache (Azahar's saves/Azahar/shaders) is deleted when its
+ * NeoBandit: a core's compiled-shader cache (Azahar's saves/Azahar/shaders) is deleted when its
  * option is turned off, to free the space: right away from the settings, and when a game starts
  * with it off (a change made in the game menu, or a cache left by a running game).
  */

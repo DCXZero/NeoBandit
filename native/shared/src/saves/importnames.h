@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: the rules of SavesImporter.kt.
+// NeoBandit: the rules of SavesImporter.kt.
 #ifndef LEMUROID_SHARED_IMPORTNAMES_H
 #define LEMUROID_SHARED_IMPORTNAMES_H
 

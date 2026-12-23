@@ -10,13 +10,13 @@ import com.swordfish.lemuroid.lib.nativelib.NativeCatalog
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 
 /**
- * Lemuroid-S's main folder in phone storage ("Lemuroid-S"), laid out like RetroArch's:
+ * NeoBandit's main folder in phone storage ("NeoBandit"), laid out like RetroArch's:
  *
- *   Lemuroid-S/ROMS/<system>/      ROMs, one folder per system (ES-DE names), if chosen
- *   Lemuroid-S/saves/<system>/     in-game (battery) saves, <rom name>.srm
- *   Lemuroid-S/states/<system>/    save states
- *   Lemuroid-S/covers/<system>/boxarts|screenshots|titles/
- *   Lemuroid-S/cheats/<system>/    cheat files, <game>.cht
+ *   NeoBandit/ROMS/<system>/      ROMs, one folder per system (ES-DE names), if chosen
+ *   NeoBandit/saves/<system>/     in-game (battery) saves, <rom name>.srm
+ *   NeoBandit/states/<system>/    save states
+ *   NeoBandit/covers/<system>/boxarts|screenshots|titles/
+ *   NeoBandit/cheats/<system>/    cheat files, <game>.cht
  *
  * The user picks it once with Android's folder picker; without full file access Android doesn't let
  * apps create folders in storage root on their own.
@@ -33,11 +33,11 @@ class MainFolder(
         NOT_SET,
         OK,
 
-        /** Chosen before but Android no longer lets Lemuroid-S in (revoked, moved, renamed, deleted...). */
+        /** Chosen before but Android no longer lets NeoBandit in (revoked, moved, renamed, deleted...). */
         LOST,
     }
 
-    /** Whether the Lemuroid-S folder can be used right now. Quick (one small query), but not for the UI thread loop. */
+    /** Whether the NeoBandit folder can be used right now. Quick (one small query), but not for the UI thread loop. */
     fun checkAccess(): Access {
         val root = getRoot() ?: return Access.NOT_SET
         val tree = getTreeUri()?.let { Uri.parse(it) }
@@ -69,7 +69,7 @@ class MainFolder(
     fun getTreeUri(): String? = preferences().getString(appContext.getString(R.string.pref_key_main_folder_tree), null)
 
     /**
-     * Uses the folder picked by the user. If it isn't called "Lemuroid-S", a "Lemuroid-S" folder is
+     * Uses the folder picked by the user. If it isn't called "NeoBandit", a "NeoBandit" folder is
      * found or created inside it. Returns false if the folder can't be used.
      */
     fun setFromPickedTree(treeUri: Uri): Boolean {
@@ -95,7 +95,7 @@ class MainFolder(
             .putString(appContext.getString(R.string.pref_key_main_folder_tree), treeUri.toString())
             .apply()
         ensureNoMedia()
-        // Lemuroid-S: the file manager's "Lemuroid-S Saves" entry appears once the folder is chosen.
+        // NeoBandit: the file manager's "NeoBandit Saves" entry appears once the folder is chosen.
         runCatching {
             appContext.contentResolver.notifyChange(
                 DocumentsContract.buildRootsUri("${appContext.packageName}.documents"),
@@ -107,7 +107,7 @@ class MainFolder(
     }
 
     /**
-     * Lemuroid-S: puts an empty ".nomedia" file in the Lemuroid-S folder, so covers, screenshots and
+     * NeoBandit: puts an empty ".nomedia" file in the NeoBandit folder, so covers, screenshots and
      * game files inside it (and in all its subfolders) don't show up in Gallery or music apps. One
      * file is enough: Android applies it to every folder below. Done once per folder: some storage
      * providers hide dot files from listings, and creating it again would leave ".nomedia (1)" copies.
@@ -126,12 +126,12 @@ class MainFolder(
     }
 
     companion object {
-        const val FOLDER_NAME = "Lemuroid-S"
+        const val FOLDER_NAME = "NeoBandit"
         private const val NOMEDIA = ".nomedia"
         private const val PREF_NOMEDIA_DONE = "main_folder_nomedia_done"
 
         /**
-         * Lemuroid-S: in capitals since 1.1.3. A "roms" folder made by earlier versions keeps being
+         * NeoBandit: in capitals since 1.1.3. A "roms" folder made by earlier versions keeps being
          * used as it is (folders are found ignoring case): renaming it would change every game's
          * address, and the library would see them as new games (favorites and recents lost).
          */
@@ -146,7 +146,7 @@ class MainFolder(
         val SYSTEM_FOLDERS: Map<SystemID, String> by lazy { NativeCatalog.systemFolders }
 
         /**
-         * Lemuroid-S: names of the system folders created inside the ROMs folder (Lemuroid-S/ROMS or a
+         * NeoBandit: names of the system folders created inside the ROMs folder (NeoBandit/ROMS or a
          * custom one): ES-DE's names, capitalized for reading ("GBA", "FBNeo", "MasterSystem").
          * Folders made by earlier versions in lowercase keep working as they are: system folders are
          * recognized ignoring case. Saves, states, covers and cheats keep [SYSTEM_FOLDERS] (lowercase),
@@ -155,7 +155,7 @@ class MainFolder(
         val ROM_FOLDERS: Map<SystemID, String> by lazy { NativeCatalog.romFolders }
 
         /**
-         * Lemuroid-S: puts an empty ".nomedia" file in [folder] once (remembered under [prefKey] for
+         * NeoBandit: puts an empty ".nomedia" file in [folder] once (remembered under [prefKey] for
          * that folder), so media apps skip it and everything below it.
          */
         fun ensureNoMedia(
@@ -177,7 +177,7 @@ class MainFolder(
             return systemId?.let { SYSTEM_FOLDERS[it] } ?: systemDbName
         }
 
-        /** Lemuroid-S: ROM folders of the systems shown in the app (hidden ones get no folder). */
+        /** NeoBandit: ROM folders of the systems shown in the app (hidden ones get no folder). */
         fun visibleRomFolders(): List<String> =
             ROM_FOLDERS.filterKeys { it !in GameSystem.HIDDEN_SYSTEMS }.values.toList()
 
@@ -191,7 +191,7 @@ class MainFolder(
             onlyIfOrganized: Boolean = false,
         ) {
             val existing = romsFolder.children()
-            // Lemuroid-S: ignoring case, so lowercase folders from earlier versions count.
+            // NeoBandit: ignoring case, so lowercase folders from earlier versions count.
             val existingNames =
                 existing.values
                     .filter { it.isDirectory }

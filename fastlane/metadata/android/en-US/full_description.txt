@@ -5,13 +5,13 @@ Unofficial fork of Lemuroid, built on libretro.
 Works on phones, tablets and Android TV, with touch controls or a gamepad.
 No ads, no tracking, no in-app purchases.
 
-Lemuroid-S Features:
+NeoBandit Features:
 - 10 new systems
 - All emulator cores and Android libraries updated
 - Nintendo DS now uses melonDS DS, and 3DS uses Azahar instead of Citra
 - Arcade: FinalBurn Neo as the main core, with MAME 2003-Plus for games it can't run
 - Updated game databases and names; arcade BIOS files no longer show up as games
-- Main Lemuroid-S folder stores games, saves and covers
+- Main NeoBandit folder stores games, saves and covers
 - Import saves from RetroArch and other emulators
 - Autosave when you exit a game and every 5–30 minutes
 - Google Drive save sync updated
@@ -85,10 +85,10 @@ Supported systems:
 
 Nintendo DS, 3DS, PSP and Dreamcast need a fast device.
 
-Lemuroid-S doesn't include any games: use your own legally obtained game files.
+NeoBandit doesn't include any games: use your own legally obtained game files.
 
-Lemuroid-S is an unofficial fork of Lemuroid by Swordfish90 and is not affiliated with the original project. Licensed under GPL-3.0.
-Website: https://dcxzero.github.io/Lemuroid-S
+NeoBandit is an unofficial fork of Lemuroid by Swordfish90 and is not affiliated with the original project. Licensed under GPL-3.0.
+Website: https://dcxzero.github.io/NeoBandit
 Source code: https://github.com/DCaedus/Lemuroid-S
 
-Lemuroid-S is not affiliated with or endorsed by Nintendo, Sega, Sony, SNK, Atari or any other console maker. System names are used only to describe compatibility.
+NeoBandit is not affiliated with or endorsed by Nintendo, Sega, Sony, SNK, Atari or any other console maker. System names are used only to describe compatibility.

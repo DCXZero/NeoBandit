@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: the touch controls of every system: which buttons there are and where they go.
+// NeoBandit: the touch controls of every system: which buttons there are and where they go.
 // The round layout (a dial with buttons around it) follows Lemuroid's and PadKit's
 // (Swordfish90, Apache 2.0), which this replaces. Sizes: modules/lemuroid-touchinput/SIZING.md.
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S.
+// NeoBandit.
 // The keyboard and a made-up gamepad through Controls, with the engine's functions replaced by ones
 // that write down what the game would get.
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN

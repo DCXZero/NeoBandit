@@ -1,4 +1,4 @@
-# Lemuroid-S headless runner test program (generated, no third-party code or data).
+# NeoBandit headless runner test program (generated, no third-party code or data).
 # Tiny PlayStation EXE: loops at 0x80010000 (for cheat checks on system RAM).
 import sys
 code = (0x1000FFFF).to_bytes(4, "little") + (0).to_bytes(4, "little")

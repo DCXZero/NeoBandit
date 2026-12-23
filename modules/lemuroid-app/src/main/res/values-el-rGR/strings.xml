@@ -41,7 +41,7 @@
     <string name="settings_bios_category_detected">Ανιχνεύθηκαν</string>
     <string name="settings_bios_category_not_detected">Υποστηριζόμενο</string>
     <string name="settings_title_reset_settings">Επαναφορά εργοστασιακών ρυθμίσεων</string>
-    <string name="settings_description_reset_settings">Επαναφορά του Lemuroid στις εργοστασιακές του ρυθμίσεις</string>
+    <string name="settings_description_reset_settings">Επαναφορά του NeoBandit στις εργοστασιακές του ρυθμίσεις</string>
     <string name="settings_title_advanced_settings">Σύνθετες ρυθμίσεις</string>
     <string name="settings_description_advanced_settings">Εμφάνιση σύνθετων ρυθμίσεων</string>
     <string name="settings_title_low_latency_audio">Προτιμήστε low-latency ήχο</string>
@@ -50,7 +50,7 @@
     <string name="settings_description_enable_rumble">Ενεργοποίηση δόνησης σε υποστηριζόμενα παιχνίδια και χειριστήρια</string>
     <string name="settings_title_rumble_strength">Ένταση δόνησης</string>
     <string name="reset_settings_warning_message_title">Είστε σίγουρος/η;</string>
-    <string name="reset_settings_warning_message_description">Αυτό θα επαναφέρει το Lemuroid-S στις προεπιλεγμένες ρυθμίσεις. Οι αποθηκεύσεις και οι καταστάσεις σας διατηρούνται. Τα αγαπημένα, το ιστορικό παιχνιδιού, τα προσαρμοσμένα ονόματα και εξώφυλλα διαγράφονται.</string>
+    <string name="reset_settings_warning_message_description">Αυτό θα επαναφέρει το NeoBandit στις προεπιλεγμένες ρυθμίσεις. Οι αποθηκεύσεις και οι καταστάσεις σας διατηρούνται. Τα αγαπημένα, το ιστορικό παιχνιδιού, τα προσαρμοσμένα ονόματα και εξώφυλλα διαγράφονται.</string>
     <string name="settings_title_save_sync">Αποθηκευμένα στο Cloud</string>
     <string name="settings_description_save_sync">Δημιουργία αντίγραφου ασφαλείας και συγχρονισμός των saves στο cloud</string>
     <string name="settings_save_sync_refresh">Χειροκίνητος συγχρονισμός</string>
@@ -68,12 +68,12 @@
     <string name="game_context_menu_restart">Επανεκκίνηση</string>
     <string name="game_context_menu_create_shortcut">Προσθήκη στην αρχική οθόνη</string>
     <string name="home_notification_title">Ενεργοποίηση ειδοποιήσεων</string>
-    <string name="home_notification_message">Το Lemuroid χρησιμοποιεί ειδοποιήσεις για να σας ενημερώνει όταν ένα παιχνίδι ή μια λειτουργία τρέχει στο παρασκήνιο.</string>
+    <string name="home_notification_message">Το NeoBandit χρησιμοποιεί ειδοποιήσεις για να σας ενημερώνει όταν ένα παιχνίδι ή μια λειτουργία τρέχει στο παρασκήνιο.</string>
     <string name="home_notification_action">Ενεργοποίηση</string>
     <string name="home_microphone_title">Ενεργοποίηση μικροφώνου</string>
     <string name="home_microphone_action">Ενεργοποίηση</string>
     <string name="home_empty_title">Επιλέξτε ένα ευρετήριο με ROMs</string>
-    <string name="home_empty_message">Το Lemuroid χρειάζεται να σαρώσει έναν φάκελο οπού περιέχει ROMs.\nΑυτό μπορεί να διαρκέσει μερικά λεπτά.</string>
+    <string name="home_empty_message">Το NeoBandit χρειάζεται να σαρώσει έναν φάκελο οπού περιέχει ROMs.\nΑυτό μπορεί να διαρκέσει μερικά λεπτά.</string>
     <string name="game_menu_save">Αποθήκευση</string>
     <string name="game_menu_load">Φόρτωση</string>
     <string name="game_menu_restart">Επανεκκίνηση</string>
@@ -106,13 +106,13 @@
     <string name="game_running_notification_title_alternative">Το παιχνίδι τρέχει</string>
     <string name="game_running_notification_message">Βεβαιωθείτε ότι αποθηκεύσατε την πρόοδό σας</string>
     <string name="game_loader_error_gl_incompatible">Αυτός ο πυρήνας απαιτεί μια έκδοση OpenGL ES η οποία δεν υποστηρίζεται από τη συσκευή σας.</string>
-    <string name="game_loader_error_load_game">Κάτι κακό συνέβη κατά τη φόρτωση του παιχνιδιού σας. Βεβαιωθείτε ότι η ROM υποστηρίζεται από to Lemuroid και κάνετε σάρωση ξανά των παιχνιδιών σας.</string>
+    <string name="game_loader_error_load_game">Κάτι κακό συνέβη κατά τη φόρτωση του παιχνιδιού σας. Βεβαιωθείτε ότι η ROM υποστηρίζεται από to NeoBandit και κάνετε σάρωση ξανά των παιχνιδιών σας.</string>
     <string name="game_loader_error_save">Κάτι κακό συνέβη με το αρχείο αποθήκευσης. Αν το πρόβλημα παραμένει, δοκιμάστε να απενεργοποιήσετε την αυτόματη αποθήκευση.</string>
     <string name="game_loader_error_unsupported_architecture">Αυτός ο πυρήνας δεν υποστηρίζεται από τη συσκευή σας.</string>
     <string name="game_loader_error_generic">Κάτι άσχημο συνέβη. Δοκιμάστε τα παρακάτω:\n
         \n\u2022 Απενεργοποιήστε την αυτόματη αποθήκευση και εκτελέστε ξανά το παιχνίδι
         \n\u2022 Μεταβείτε στις ρυθμίσεις του Android και καθαρίστε την προσωρινή μνήμη της εφαρμογής
-        \n\u2022 Μεταβείτε στις ρυθμίσεις Lemuroid και εκτελέστε Επαναφορά εργοστασιακών ρυθμίσεων
+        \n\u2022 Μεταβείτε στις ρυθμίσεις NeoBandit και εκτελέστε Επαναφορά εργοστασιακών ρυθμίσεων
         \n\nΕάν δεν λειτουργήσει καμία από τις παραπάνω λύσεις, μπορεί να μην υποστηρίζεται αυτό το Παιχνίδι/Πυρήνας από αυτή τη συσκευή.
     </string>
     <string name="game_loader_error_missing_bios">Φαίνεται ότι λείπουν τα απαιτούμενα από το BIOS, παρακαλώ προσθέστε τα στον φάκελο με τις ROMs και κάνετε επανασάρωση. Απαιτούμενα αρχεία: %1$s</string>
@@ -136,18 +136,18 @@
     <string name="tv_game_message_missing_gamepad">Aπαιτείται σύνδεση με Gamepads απαιτείται για να παίξετε. Παρακαλώ συνδέστε ένα.</string>
     <string name="game_interactory_busy">Αναμονή για την ολοκλήρωση των εκκρεμών εργασιών</string>
     <string name="mobile_settings_help">Βοήθεια</string>
-    <string name="lemuroid_help_content"><![CDATA[        <b>&#8226;Πώς μπορώ να χρησιμοποιήσω το Lemuroid?</b><br/>
-        Αντιγράψτε όλα τα αρχεία ROMs σας σε έναν φάκελο στη συσκευή σας και επιλέξτε τον μέσω του Lemuroid. Αυτός ο φάκελος επιτρέπεται να έχει υποφακέλους. Μετά την ολοκλήρωση της σάρωσης θα πρέπει να μποείτε να δείτε τα παιχνίδια σας.<br/><br/>
+    <string name="lemuroid_help_content"><![CDATA[        <b>&#8226;Πώς μπορώ να χρησιμοποιήσω το NeoBandit?</b><br/>
+        Αντιγράψτε όλα τα αρχεία ROMs σας σε έναν φάκελο στη συσκευή σας και επιλέξτε τον μέσω του NeoBandit. Αυτός ο φάκελος επιτρέπεται να έχει υποφακέλους. Μετά την ολοκλήρωση της σάρωσης θα πρέπει να μποείτε να δείτε τα παιχνίδια σας.<br/><br/>
         <b>&#8226;Γιατί δεν έχουν εντοπιστεί τα παιχνίδια μου?</b><br/>
         Αν τα παιχνίδια σας είναι συμπιεσμένα, δοκιμάστε να τα αποσυμπιέσετε. Αν αυτό δεν λειτουργήσει, δοκιμάστε να βάλετε τα ROMs σε ξεχωριστούς καταλόγους, ένα για κάθε σύστημα με τα ακόλουθα ονόματα: $SYSTEMS.
     ]]></string>
     <string name="lemuroid_crash_disclamer">Φαίνεται ότι ο πυρήνας του Libretro αντιμετωπίζει ένα απροσδόκητο πρόβλημα. Αν το πρόβλημα παραμείνει, δοκιμάστε τα εξής:\n
         \n\u2022 Απενεργοποιήστε την αυτόματη αποθήκευση και εκτελέστε ξανά το παιχνίδι
         \n\u2022 Πηγαίνετε στις ρυθμίσεις Android και καθαρίστε την μνήμη cache της εφαρμογής
-        \n\u2022 Πηγαίνετε στις ρυθμίσεις Lemuroid και εκτελέστε την Επαναφορά Εργοστασίων Ρυθμίσεων 
+        \n\u2022 Πηγαίνετε στις ρυθμίσεις NeoBandit και εκτελέστε την Επαναφορά Εργοστασίων Ρυθμίσεων 
         \n\n Αν καμία από τις παραπάνω λειτουργίες δεν λειτουργήσει, τότε ενδεχομένως το παιχνίδι/πυρήνας δεν υποστηρίζεται από αυτήν τη συσκευή.
     </string>
-    <string name="error_message_incompatible_state">Αυτό το save state δεν είναι συμβατό με την τρέχουσα έκδοση του πυρήνα. Παρακαλώ φορτώστε προηγούμενο save του παιχνιδιού ή χρησιμοποιήστε μια προηγούμενη έκδοση Lemuroid.</string>
+    <string name="error_message_incompatible_state">Αυτό το save state δεν είναι συμβατό με την τρέχουσα έκδοση του πυρήνα. Παρακαλώ φορτώστε προηγούμενο save του παιχνιδιού ή χρησιμοποιήστε μια προηγούμενη έκδοση NeoBandit.</string>
     <string name="shader_filter_names_auto">Αυτόματο</string>
     <string name="shader_filter_names_sharp">Ευκρινές (Nearest)</string>
     <string name="shader_filter_names_smooth">Ομαλό (Bilinear)</string>
@@ -163,7 +163,7 @@
     <string name="tilt_configuration_buttons_l_r">L - R</string>
     <string name="tilt_configuration_buttons_l1_r1">L1 - R1</string>
     <string name="tilt_configuration_buttons_l2_r2">L2 - R2</string>
-    <!-- Lemuroid-S -->
+    <!-- NeoBandit -->
     <string name="home_frequently_played">Παίζονται συχνά</string>
     <string name="settings_category_fast_forward">Γρήγορη προώθηση</string>
     <string name="settings_title_fast_forward_speed">Ταχύτητα γρήγορης προώθησης</string>
@@ -180,13 +180,13 @@
     <string name="update_frequency_weekly">Εβδομαδιαία</string>
     <string name="update_frequency_monthly">Μηνιαία</string>
     <string name="settings_title_check_updates">Έλεγχος για ενημερώσεις τώρα</string>
-    <string name="settings_description_check_updates">Αναζήτηση νεότερης έκδοσης του Lemuroid-S</string>
+    <string name="settings_description_check_updates">Αναζήτηση νεότερης έκδοσης του NeoBandit</string>
     <string name="update_checking">Έλεγχος για ενημερώσεις…</string>
-    <string name="update_up_to_date">Το Lemuroid-S είναι ενημερωμένο</string>
-    <string name="update_available_title">Το Lemuroid-S %1$s είναι διαθέσιμο</string>
+    <string name="update_up_to_date">Το NeoBandit είναι ενημερωμένο</string>
+    <string name="update_available_title">Το NeoBandit %1$s είναι διαθέσιμο</string>
     <string name="update_action">Ενημέρωση</string>
     <string name="update_later">Αργότερα</string>
-    <string name="update_downloading">Λήψη του Lemuroid-S %1$s…</string>
+    <string name="update_downloading">Λήψη του NeoBandit %1$s…</string>
     <string name="update_download_failed">Δεν ήταν δυνατή η λήψη της ενημέρωσης. Ανοίγει το GitHub.</string>
     <string name="settings_title_language">Γλώσσα</string>
     <string name="settings_description_language">Επιλέξτε τη γλώσσα της εφαρμογής, ανεξάρτητα από τη γλώσσα της συσκευής</string>
@@ -200,44 +200,44 @@
     <string name="game_menu_fast_forward_speed">Ταχύτητα γρήγορης προώθησης</string>
     <string name="settings_category_library">Βιβλιοθήκη</string>
     <string name="settings_category_saves">Αποθηκεύσεις</string>
-    <string name="main_folder_not_set">Δεν έχει οριστεί: επιλέξτε πού θα είναι ο φάκελος Lemuroid-S</string>
-    <string name="main_folder_setting_title">Φάκελος Lemuroid-S</string>
-    <string name="main_folder_card_title">Δημιουργία φακέλου Lemuroid-S</string>
-    <string name="main_folder_card_message">Ο κύριος φάκελος Lemuroid-S περιέχει τα ROM σας (προαιρετικά), τις αποθηκεύσεις και τα εξώφυλλα.</string>
+    <string name="main_folder_not_set">Δεν έχει οριστεί: επιλέξτε πού θα είναι ο φάκελος NeoBandit</string>
+    <string name="main_folder_setting_title">Φάκελος NeoBandit</string>
+    <string name="main_folder_card_title">Δημιουργία φακέλου NeoBandit</string>
+    <string name="main_folder_card_message">Ο κύριος φάκελος NeoBandit περιέχει τα ROM σας (προαιρετικά), τις αποθηκεύσεις και τα εξώφυλλα.</string>
     <string name="main_folder_card_action">Δημιουργία φακέλου</string>
-    <string name="main_folder_dialog_message">Λόγω περιορισμών του συστήματος αρχείων του Android, ο κύριος φάκελος Lemuroid-S πρέπει να δημιουργηθεί χειροκίνητα.\n\nΔημιουργήστε έναν φάκελο με όνομα Lemuroid-S ή επιλέξτε πού θα δημιουργηθεί και πατήστε Χρήση αυτού του φακέλου.</string>
+    <string name="main_folder_dialog_message">Λόγω περιορισμών του συστήματος αρχείων του Android, ο κύριος φάκελος NeoBandit πρέπει να δημιουργηθεί χειροκίνητα.\n\nΔημιουργήστε έναν φάκελο με όνομα NeoBandit ή επιλέξτε πού θα δημιουργηθεί και πατήστε Χρήση αυτού του φακέλου.</string>
     <string name="main_folder_dialog_ok">OK</string>
     <string name="main_folder_failed">Αυτός ο φάκελος δεν μπορεί να χρησιμοποιηθεί. Δημιουργήστε ή επιλέξτε άλλον.</string>
-    <string name="main_folder_required">Επιλέξτε πρώτα τον φάκελο Lemuroid-S</string>
-    <string name="main_folder_lost_title">Δεν υπάρχει πρόσβαση στον φάκελο Lemuroid-S</string>
-    <string name="main_folder_lost_message">Οι αποθηκεύσεις, τα ROM και τα εξώφυλλά σας βρίσκονται στον φάκελο Lemuroid-S, αλλά το Android δεν επιτρέπει πλέον στο Lemuroid-S να τον ανοίξει. Μπορεί να μετακινήθηκε, να μετονομάστηκε ή να διαγράφηκε ή να αφαιρέθηκε η πρόσβαση.\n\nΕπιλέξτε ξανά τον φάκελο Lemuroid-S για να συνεχίσετε να παίζετε. Στο μεταξύ δεν χάνεται τίποτα.</string>
+    <string name="main_folder_required">Επιλέξτε πρώτα τον φάκελο NeoBandit</string>
+    <string name="main_folder_lost_title">Δεν υπάρχει πρόσβαση στον φάκελο NeoBandit</string>
+    <string name="main_folder_lost_message">Οι αποθηκεύσεις, τα ROM και τα εξώφυλλά σας βρίσκονται στον φάκελο NeoBandit, αλλά το Android δεν επιτρέπει πλέον στο NeoBandit να τον ανοίξει. Μπορεί να μετακινήθηκε, να μετονομάστηκε ή να διαγράφηκε ή να αφαιρέθηκε η πρόσβαση.\n\nΕπιλέξτε ξανά τον φάκελο NeoBandit για να συνεχίσετε να παίζετε. Στο μεταξύ δεν χάνεται τίποτα.</string>
     <string name="main_folder_lost_action">Επιλογή φακέλου</string>
     <string name="select_roms_folder">Επιλογή φακέλου ROM</string>
-    <string name="folder_option_main">Φάκελος Lemuroid-S</string>
+    <string name="folder_option_main">Φάκελος NeoBandit</string>
     <string name="folder_option_custom">Επιλογή άλλου φακέλου…</string>
     <string name="roms_option_custom">Προσαρμοσμένος φάκελος</string>
-    <string name="roms_option_main">Φάκελος Lemuroid-S</string>
+    <string name="roms_option_main">Φάκελος NeoBandit</string>
     <string name="import_saves_confirm_title">Εισαγωγή αποθηκεύσεων από άλλους εξομοιωτές</string>
-    <string name="import_saves_confirm_warning">Υπάρχουσες αποθηκεύσεις του Lemuroid-S μπορεί να αντικατασταθούν.</string>
+    <string name="import_saves_confirm_warning">Υπάρχουσες αποθηκεύσεις του NeoBandit μπορεί να αντικατασταθούν.</string>
     <string name="import_saves_confirm_message">Επιλέξτε από πού θα γίνει η εισαγωγή:</string>
     <string name="import_source_retroarch_description">Πατήστε «Χρήση αυτού του φακέλου» στον φάκελο του RetroArch.</string>
     <string name="import_source_folder">Φάκελος</string>
     <string name="import_source_zip">Αρχείο ZIP</string>
     <string name="import_saves_started">Εισαγωγή αποθηκεύσεων…</string>
     <string name="import_covers_title">Εισαγωγή εξωφύλλων από το RetroArch</string>
-    <string name="import_covers_description">Αντιγράφει εξώφυλλα από τον φάκελο thumbnails του RetroArch στον φάκελο Lemuroid-S</string>
+    <string name="import_covers_description">Αντιγράφει εξώφυλλα από τον φάκελο thumbnails του RetroArch στον φάκελο NeoBandit</string>
     <string name="import_covers_running">Εισαγωγή εξωφύλλων…</string>
     <string name="import_covers_result">Εισήχθησαν %1$d εξώφυλλα από το RetroArch.</string>
-    <string name="import_covers_failed">Δεν βρέθηκε ο φάκελος thumbnails του RetroArch ή ο φάκελος Lemuroid-S δεν έχει ρυθμιστεί.</string>
-    <string name="first_launch_setup_title">Καλώς ήρθατε στο Lemuroid-S</string>
+    <string name="import_covers_failed">Δεν βρέθηκε ο φάκελος thumbnails του RetroArch ή ο φάκελος NeoBandit δεν έχει ρυθμιστεί.</string>
+    <string name="first_launch_setup_title">Καλώς ήρθατε στο NeoBandit</string>
     <string name="first_launch_setup_message">Ρυθμίστε μερικά πράγματα πριν ξεκινήσετε. Μπορείτε να το ανοίξετε ξανά από Ρυθμίσεις > Σύνθετες ρυθμίσεις.</string>
     <string name="first_launch_setup_step_done">Ολοκληρώθηκε</string>
     <string name="first_launch_setup_not_now">Όχι τώρα</string>
     <string name="shader_filter_names_hd">Λειτουργία HD (Αναβάθμιση ανάλυσης)</string>
     <string name="hd_mode_title">Λειτουργία HD</string>
-    <string name="settings_description_tv_first_launch_setup">Ανοίγει ξανά τη ρύθμιση: φάκελος Lemuroid-S, φάκελος ROM και εισαγωγή αποθηκεύσεων</string>
-    <string name="tv_setup_title">Το Lemuroid-S σε αυτή την τηλεόραση</string>
-    <string name="tv_setup_app_folder_message">Αυτή η τηλεόραση δεν έχει επιλογέα φακέλων, οπότε το Lemuroid-S χρησιμοποιεί δικό του φάκελο. Αντιγράψτε τα παιχνίδια σας στον φάκελο κάθε κονσόλας:</string>
+    <string name="settings_description_tv_first_launch_setup">Ανοίγει ξανά τη ρύθμιση: φάκελος NeoBandit, φάκελος ROM και εισαγωγή αποθηκεύσεων</string>
+    <string name="tv_setup_title">Το NeoBandit σε αυτή την τηλεόραση</string>
+    <string name="tv_setup_app_folder_message">Αυτή η τηλεόραση δεν έχει επιλογέα φακέλων, οπότε το NeoBandit χρησιμοποιεί δικό του φάκελο. Αντιγράψτε τα παιχνίδια σας στον φάκελο κάθε κονσόλας:</string>
     <string name="tv_setup_console_folder">κονσόλα</string>
     <string name="tv_setup_app_folder_how">Για παράδειγμα «snes» για Super Nintendo ή «psx» για PlayStation. Αντιγράψτε τα από υπολογιστή μέσω USB ή με adb push. Βάλτε τα αρχεία BIOS σε οποιονδήποτε από αυτούς τους φακέλους. Οι αποθηκεύσεις και οι καταστάσεις φυλάσσονται επίσης στον φάκελο της εφαρμογής και διαγράφονται αν απεγκαταστήσετε την εφαρμογή.</string>
     <string name="tv_setup_browse_message">Αυτή η τηλεόραση μπορεί επίσης να χρησιμοποιήσει έναν φάκελο που θα επιλέξετε αλλού στον αποθηκευτικό της χώρο.</string>
@@ -254,7 +254,7 @@
     <string name="settings_title_import_saves">Εισαγωγή αποθηκεύσεων</string>
     <string name="settings_description_import_saves">Από το RetroArch ή άλλους εξομοιωτές</string>
     <string name="import_saves_result">Εισήχθησαν %1$d αποθηκεύσεις και %2$d καταστάσεις. Παραλείφθηκαν %3$d (ήδη ενημερωμένες ή μη αναγνώσιμες).</string>
-    <string name="import_saves_failed">Δεν βρέθηκαν αποθηκεύσεις εκεί ή ο φάκελος Lemuroid-S δεν έχει ρυθμιστεί.</string>
+    <string name="import_saves_failed">Δεν βρέθηκαν αποθηκεύσεις εκεί ή ο φάκελος NeoBandit δεν έχει ρυθμιστεί.</string>
     <string name="settings_title_show_framerate">Εμφάνιση FPS</string>
     <string name="settings_title_periodic_autosave">Αυτόματη αποθήκευση κατά το παιχνίδι</string>
     <string name="periodic_autosave_names_off">Ανενεργή</string>
@@ -280,7 +280,7 @@
     <string name="game_context_menu_add_custom_artwork">Προσθήκη προσαρμοσμένου εξωφύλλου</string>
     <string name="game_context_menu_remove_custom_artwork">Κατάργηση προσαρμοσμένου εξωφύλλου</string>
     <string name="game_context_menu_custom_name_dialog_title">Ορισμός προσαρμοσμένου ονόματος</string>
-    <string name="home_roms_main_action">Φάκελος Lemuroid-S</string>
+    <string name="home_roms_main_action">Φάκελος NeoBandit</string>
     <string name="game_menu_state_autosave">Αυτόματη αποθήκευση</string>
     <string name="game_menu_orientation">Προσανατολισμός οθόνης</string>
     <string name="game_orientation_auto">Σύστημα (ακολουθεί τη συσκευή)</string>
@@ -292,7 +292,7 @@
     <string name="settings_description_menus_portrait">Τα μενού της εφαρμογής πάντα σε κατακόρυφη λειτουργία, ακόμα κι όταν τα παιχνίδια είναι σε οριζόντια</string>
     <string name="game_menu_state_autosave_automatic">Αποθηκεύτηκε αυτόματα</string>
     <string name="saves_import_notification_title">Εισαγωγή αποθηκεύσεων</string>
-    <string name="saves_import_notification_message">Αντιγραφή αποθηκεύσεων και καταστάσεων στο Lemuroid-S</string>
+    <string name="saves_import_notification_message">Αντιγραφή αποθηκεύσεων και καταστάσεων στο NeoBandit</string>
     <string name="library_result_title">Η σάρωση της βιβλιοθήκης ολοκληρώθηκε</string>
     <string name="library_result_message">%1$d παιχνίδια στη βιβλιοθήκη σας (%2$d νέα).</string>
     <string name="library_failed_title">Η σάρωση της βιβλιοθήκης απέτυχε</string>
@@ -301,7 +301,7 @@
     <string name="covers_import_result_title">Τα εξώφυλλα εισήχθησαν</string>
     <string name="covers_import_failed_title">Η εισαγωγή εξωφύλλων απέτυχε</string>
     <string name="covers_import_notification_title">Εισαγωγή εξωφύλλων παιχνιδιών</string>
-    <string name="covers_import_notification_message">Αντιγραφή εξωφύλλων στον φάκελο Lemuroid-S</string>
+    <string name="covers_import_notification_message">Αντιγραφή εξωφύλλων στον φάκελο NeoBandit</string>
     <string name="game_interactor_notification_permission_required">Ενεργοποιήστε τις ειδοποιήσεις από την Αρχική για να συνεχίσετε</string>
     <string name="game_process_another_game_running">Κλείστε το τρέχον παιχνίδι πριν ξεκινήσετε άλλο</string>
     <string name="viewport_alignment_names_top">Πάνω</string>
@@ -310,13 +310,13 @@
     <string name="game_busy">Περιμένετε…</string>
     <string name="game_saving_previous">Αποθήκευση του τελευταίου παιχνιδιού…</string>
     <string name="setup_microphone_message">Για το Nintendo DS και όποιο παιχνίδι το χρησιμοποιεί.</string>
-    <string name="autosave_import_warning">Τα παιχνίδια θα συνεχίζουν από την τελευταία αυτόματη αποθήκευση, η οποία περιέχει και την αποθήκευση μέσα στο παιχνίδι. Αν αντιγράφετε μόνοι σας αποθηκεύσεις από άλλους εξομοιωτές στο Lemuroid-S, ίσως χρειαστεί να το απενεργοποιήσετε ώστε τα παιχνίδια να τις χρησιμοποιούν. Η Εισαγωγή αποθηκεύσεων το φροντίζει μόνη της.</string>
+    <string name="autosave_import_warning">Τα παιχνίδια θα συνεχίζουν από την τελευταία αυτόματη αποθήκευση, η οποία περιέχει και την αποθήκευση μέσα στο παιχνίδι. Αν αντιγράφετε μόνοι σας αποθηκεύσεις από άλλους εξομοιωτές στο NeoBandit, ίσως χρειαστεί να το απενεργοποιήσετε ώστε τα παιχνίδια να τις χρησιμοποιούν. Η Εισαγωγή αποθηκεύσεων το φροντίζει μόνη της.</string>
     <string name="view_layout_large_tiles">Μεγάλα πλακίδια</string>
     <string name="view_layout_small_tiles">Μικρά πλακίδια</string>
     <string name="view_layout_list">Λίστα</string>
     <string name="downloads_title">Λήψη πόρων</string>
     <string name="downloads_description">Λήψη τώρα πυρήνων εξομοίωσης, εξωφύλλων και κωδικών για τα παιχνίδια σας</string>
-    <string name="downloads_message">Το Lemuroid-S κατεβάζει πυρήνες εξομοίωσης, εξώφυλλα και κωδικούς όταν χρειάζονται. Μπορείτε να τα κατεβάσετε τώρα, μέσω Wi-Fi ώστε να μη χρησιμοποιούνται δεδομένα κινητής.</string>
+    <string name="downloads_message">Το NeoBandit κατεβάζει πυρήνες εξομοίωσης, εξώφυλλα και κωδικούς όταν χρειάζονται. Μπορείτε να τα κατεβάσετε τώρα, μέσω Wi-Fi ώστε να μη χρησιμοποιούνται δεδομένα κινητής.</string>
     <string name="downloads_covers">Εξώφυλλα για όλα τα παιχνίδια</string>
     <string name="downloads_all_cores">Όλοι οι πυρήνες</string>
     <string name="downloads_core_installed">Ελήφθη</string>
@@ -339,7 +339,7 @@
     <string name="core_downloading">Λήψη του πυρήνα %1$s…</string>
     <string name="core_download_failed">Δεν ήταν δυνατή η λήψη του πυρήνα. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
     <string name="shader_filter_names_scale2x">Λεπτότερα pixel (Scale2x)</string>
-    <string name="setup_data_saver_message">Το Lemuroid-S κατεβάζει εξώφυλλα παιχνιδιών και πυρήνες εξομοιωτών όταν χρειάζονται. Με την εξοικονόμηση δεδομένων ενεργή, τα κατεβάζει μόνο μέσω Wi-Fi, ώστε να μη χρησιμοποιούνται δεδομένα κινητής. Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις.</string>
+    <string name="setup_data_saver_message">Το NeoBandit κατεβάζει εξώφυλλα παιχνιδιών και πυρήνες εξομοιωτών όταν χρειάζονται. Με την εξοικονόμηση δεδομένων ενεργή, τα κατεβάζει μόνο μέσω Wi-Fi, ώστε να μη χρησιμοποιούνται δεδομένα κινητής. Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις.</string>
     <string name="data_saver_turn_on">Ενεργοποίηση</string>
     <string name="data_saver_turn_off">Απενεργοποίηση</string>
     <string name="settings_title_video_filter_per_system">Φίλτρο βίντεο ανά σύστημα</string>
@@ -366,7 +366,7 @@
     <string name="about_report_problem">Αναφορά προβλήματος</string>
     <string name="about_report_problem_description">Άνοιγμα ζητήματος στο GitHub</string>
     <string name="about_credits">Ευχαριστίες</string>
-    <string name="about_credits_lemuroid">Το Lemuroid-S βασίζεται στο Lemuroid του Swordfish90 και των συνεισφερόντων του</string>
+    <string name="about_credits_lemuroid">Το NeoBandit βασίζεται στο Lemuroid του Swordfish90 και των συνεισφερόντων του</string>
     <string name="about_credits_libretro">Πυρήνες εξομοιωτών, βάσεις δεδομένων παιχνιδιών και εξώφυλλα από το libretro και τους δημιουργούς τους</string>
     <string name="about_cores">Πυρήνες εξομοιωτών</string>
     <string name="about_license_noncommercial">Δωρεάν για μη εμπορική χρήση</string>
@@ -481,7 +481,7 @@
     <string name="tv_all_settings">Όλες οι ρυθμίσεις</string>
     <string name="tv_choose_roms_folder">Επιλογή φακέλου ROM</string>
     <string name="tv_exit">Έξοδος</string>
-    <string name="tv_exit_title">Έξοδος από το Lemuroid-S;</string>
+    <string name="tv_exit_title">Έξοδος από το NeoBandit;</string>
     <string name="tv_home_nothing_yet">Τα παιχνίδια που παίζετε και τα αγαπημένα σας θα εμφανίζονται εδώ.</string>
     <string name="tv_library_empty">Δεν υπάρχουν ακόμα παιχνίδια. Επιλέξτε τον φάκελο ROM ή σαρώστε ξανά.</string>
     <string name="tv_no_file_picker">Αυτή η τηλεόραση δεν έχει επιλογέα αρχείων για εικόνες</string>
@@ -491,8 +491,8 @@
         <item quantity="one">%1$d παιχνίδι</item>
         <item quantity="other">%1$d παιχνίδια</item>
     </plurals>
-    <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
-    <string name="documents_root_title">Αποθηκεύσεις Lemuroid-S</string>
+    <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
+    <string name="documents_root_title">Αποθηκεύσεις NeoBandit</string>
     <string name="documents_core_saves">Αποθηκεύσεις πυρήνων</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Λεπτομερές</string>

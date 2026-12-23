@@ -77,7 +77,7 @@ class CustomCoverManager(
     }
 
     /**
-     * Lemuroid-S: gives the cover file at [coverUri] (kept from a game that left the library) to
+     * NeoBandit: gives the cover file at [coverUri] (kept from a game that left the library) to
      * [gameId]. Returns its new file:// URI, or null when the file is gone.
      */
     fun moveCover(
@@ -90,7 +90,7 @@ class CustomCoverManager(
         return if (source.renameTo(target)) Uri.fromFile(target).toString() else null
     }
 
-    /** Lemuroid-S: Factory reset removes every custom cover. */
+    /** NeoBandit: Factory reset removes every custom cover. */
     fun deleteAllCovers() {
         getCoversDirectory().listFiles()?.forEach { it.delete() }
     }

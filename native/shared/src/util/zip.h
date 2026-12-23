@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S.
+// NeoBandit.
 #ifndef LEMUROID_SHARED_ZIP_H
 #define LEMUROID_SHARED_ZIP_H
 

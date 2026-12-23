@@ -15,7 +15,7 @@ import androidx.compose.ui.node.invalidateDraw
 import kotlinx.coroutines.launch
 
 /**
- * Lemuroid-S: on TVs, every clickable row and tile draws a tinted background and an outline in the
+ * NeoBandit: on TVs, every clickable row and tile draws a tinted background and an outline in the
  * theme colour while it has the focus, so the D-pad position is easy to follow (Material's own focus
  * tint is barely visible on a TV). Touch feedback stays the normal ripple.
  */

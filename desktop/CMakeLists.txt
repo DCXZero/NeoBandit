@@ -1,4 +1,4 @@
-# Lemuroid-S for desktop (Windows, Linux): the engine (LibretroDroid's core/), the shared app logic
+# NeoBandit for desktop (Windows, Linux): the engine (LibretroDroid's core/), the shared app logic
 # (native/shared), Qt 6 for the windows and SDL3 for sound and controllers.
 #
 #   Qt, once:              desktop/build-qt.sh QT_FOLDER
@@ -8,7 +8,7 @@
 #                          -DCMAKE_TOOLCHAIN_FILE=<repo>/desktop/mingw-toolchain.cmake
 #                          (Ubuntu: g++-mingw-w64-x86-64-posix and libz-mingw-w64-dev)
 cmake_minimum_required(VERSION 3.24)
-project(lemuroid_app C CXX)
+project(neobandit C CXX)
 
 if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Release)
@@ -44,7 +44,7 @@ find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Network Sql)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
-qt_add_executable(lemuroid WIN32
+qt_add_executable(neobandit WIN32
         resources/resources.qrc
         src/main.cpp
         src/aboutdialog.cpp
@@ -85,31 +85,31 @@ qt_add_executable(lemuroid WIN32
         src/theme.cpp
         src/updates.cpp
 )
-target_compile_options(lemuroid PRIVATE -Wall -Wextra)
-target_link_libraries(lemuroid PRIVATE libretrodroid_core lemuroid_shared SDL3::SDL3-static
+target_compile_options(neobandit PRIVATE -Wall -Wextra)
+target_link_libraries(neobandit PRIVATE libretrodroid_core lemuroid_shared SDL3::SDL3-static
         Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network Qt6::Sql ${CMAKE_DL_LIBS})
 if(WIN32)
     # One .exe, with no other files needed.
-    target_link_options(lemuroid PRIVATE -static)
-    target_link_libraries(lemuroid PRIVATE pdh hid)
-    target_sources(lemuroid PRIVATE src/windows/lemuroid.rc)
+    target_link_options(neobandit PRIVATE -static)
+    target_link_libraries(neobandit PRIVATE pdh hid)
+    target_sources(neobandit PRIVATE src/windows/neobandit.rc)
 else()
     find_package(Threads REQUIRED)
-    target_link_libraries(lemuroid PRIVATE Threads::Threads)
+    target_link_libraries(neobandit PRIVATE Threads::Threads)
 endif()
 
 # The game database and the names of the covers, next to the app as in the zip.
-add_custom_command(TARGET lemuroid POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E make_directory $<TARGET_FILE_DIR:lemuroid>/data
+add_custom_command(TARGET neobandit POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E make_directory $<TARGET_FILE_DIR:neobandit>/data
         COMMAND ${CMAKE_COMMAND} -E copy_if_different ${REPO}/modules/lemuroid-metadata-libretro-db/src/main/assets/libretro-db.sqlite
                 ${REPO}/modules/lemuroid-metadata-libretro-db/src/main/assets/covers.txt
-                $<TARGET_FILE_DIR:lemuroid>/data)
+                $<TARGET_FILE_DIR:neobandit>/data)
 
-# cmake -DLEMUROID_APP_TESTS=ON, then run lemuroid_app_tests.
-option(LEMUROID_APP_TESTS "Build the controls' tests" OFF)
-if(LEMUROID_APP_TESTS)
-    add_executable(lemuroid_app_tests tests/controls_test.cpp tests/linuxgpu_test.cpp tests/coversimport_test.cpp tests/microphone_test.cpp
+# cmake -DNEOBANDIT_TESTS=ON, then run neobandit_tests.
+option(NEOBANDIT_TESTS "Build the controls' tests" OFF)
+if(NEOBANDIT_TESTS)
+    add_executable(neobandit_tests tests/controls_test.cpp tests/linuxgpu_test.cpp tests/coversimport_test.cpp tests/microphone_test.cpp
             src/bindings.cpp src/controls.cpp src/coversimport.cpp src/linuxgpu.cpp src/microphone.cpp)
-    target_include_directories(lemuroid_app_tests PRIVATE src ${REPO}/native/shared/third_party)
-    target_link_libraries(lemuroid_app_tests PRIVATE libretrodroid_core lemuroid_shared SDL3::SDL3-static Qt6::Core)
+    target_include_directories(neobandit_tests PRIVATE src ${REPO}/native/shared/third_party)
+    target_link_libraries(neobandit_tests PRIVATE libretrodroid_core lemuroid_shared SDL3::SDL3-static Qt6::Core)
 endif()

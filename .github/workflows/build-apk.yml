@@ -1,4 +1,4 @@
-# Lemuroid-S: builds a test APK only when started by hand
+# NeoBandit: builds a test APK only when started by hand
 # (GitHub > Actions > "Build test APK" > "Run workflow").
 name: Build test APK
 
@@ -35,5 +35,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v7
         with:
-          name: lemuroid-s-test-apk
+          name: neobandit-test-apk
           path: modules/lemuroid-app/build/outputs/apk/freeDynamic/debug/*.apk

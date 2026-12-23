@@ -14,15 +14,15 @@ TEST_CASE(".cht parse and write") {
         "cheat1_desc = \"Memory search\"\n"
         "cheat1_address = 1234\n"
         "cheat2_code = 7E0DBE09\n"
-        "cheat2_lemuroids_custom = true\n"
-        "cheat2_lemuroids_pinned = true\n";
+        "cheat2_neobandit_custom = true\n"
+        "cheat2_neobandit_pinned = true\n";
     auto cheats = parseCht(text);
     REQUIRE(cheats.size() == 2);
     CHECK(cheats[0] == Cheat{"Infinite \"lives\"", "00A1B2C3+00000063", false, false});
     CHECK(cheats[1] == Cheat{"7E0DBE09", "7E0DBE09", true, true});
     CHECK(parseCht(writeCht(cheats)) == cheats);
     CHECK(writeCht({{"A\nB", "C", true, false}}) ==
-          "cheats = 1\n\ncheat0_desc = \"A B\"\ncheat0_code = \"C\"\ncheat0_enable = false\ncheat0_lemuroids_custom = true\n\n");
+          "cheats = 1\n\ncheat0_desc = \"A B\"\ncheat0_code = \"C\"\ncheat0_enable = false\ncheat0_neobandit_custom = true\n\n");
 }
 
 TEST_CASE("Imported files: .cht and mGBA") {

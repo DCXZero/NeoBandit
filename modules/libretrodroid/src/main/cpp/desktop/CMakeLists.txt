@@ -1,4 +1,4 @@
-# Lemuroid-S: LibretroDroid on Linux = the portable engine (../core) + a Linux platform layer.
+# NeoBandit: LibretroDroid on Linux = the portable engine (../core) + a Linux platform layer.
 # Today it builds the headless runner (lemuroid-headless), which runs real libretro cores offscreen
 # through OpenGL ES (Mesa EGL) and checks pictures, sound, input, states and save memory.
 #

@@ -6,7 +6,7 @@ import android.net.Uri
 import androidx.activity.result.contract.ActivityResultContracts
 
 /**
- * Lemuroid-S: Android's folder picker, showing the device's own storage too. Android 7 to 9 hide it
+ * NeoBandit: Android's folder picker, showing the device's own storage too. Android 7 to 9 hide it
  * unless "Show internal storage" is picked from the picker's menu, which TVs often don't offer:
  * only USB drives and SD cards were listed there.
  */

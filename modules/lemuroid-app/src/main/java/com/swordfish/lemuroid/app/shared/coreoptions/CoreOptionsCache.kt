@@ -15,10 +15,10 @@ import java.io.ObjectInputStream
 import java.io.ObjectOutputStream
 
 /**
- * Lemuroid-S: a core only tells its settings (and their possible values) while it runs. They're kept
+ * NeoBandit: a core only tells its settings (and their possible values) while it runs. They're kept
  * here when a game starts, so Settings > Core settings can show them without running the core.
  * Until a core has run, they come from assets/core_options_snapshot.json: the values and defaults
- * of the settings Lemuroid-S shows, taken from each core's source.
+ * of the settings NeoBandit shows, taken from each core's source.
  */
 object CoreOptionsCache {
     private const val KEY_PREFIX = "core_options_cache_"
@@ -94,7 +94,7 @@ object CoreOptionsCache {
     }
 
     /**
-     * Lemuroid-S: the values Lemuroid-S sets for [coreID]'s options (over the core's own defaults);
+     * NeoBandit: the values NeoBandit sets for [coreID]'s options (over the core's own defaults);
      * [preferred]'s first, then those of the other consoles using the core.
      */
     fun lemuroidDefaults(

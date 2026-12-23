@@ -1,7 +1,7 @@
 package com.swordfish.lemuroid.lib.nativelib
 
 /**
- * Lemuroid-S: core option rules, in shared C++ (native/shared/src/coreoptions): the options a game
+ * NeoBandit: core option rules, in shared C++ (native/shared/src/coreoptions): the options a game
  * starts with, the keys choices are stored under, and the settings menus' values. Storing the
  * choices (SharedPreferences) stays here.
  */
@@ -58,7 +58,7 @@ object NativeCoreOptions {
         return pairs(nativeOptionsForCore(systemId, coreId, flat, gameFileName) ?: return emptyList())
     }
 
-    /** The values Lemuroid-S sets for [coreId]'s options, [preferredSystemId]'s winning. */
+    /** The values NeoBandit sets for [coreId]'s options, [preferredSystemId]'s winning. */
     fun lemuroidDefaults(
         coreId: String,
         preferredSystemId: String? = null,

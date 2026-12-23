@@ -41,7 +41,7 @@
     <string name="settings_bios_category_detected">Детектовано</string>
     <string name="settings_bios_category_not_detected">Подржано</string>
     <string name="settings_title_reset_settings">Фабричко ресетовање</string>
-    <string name="settings_description_reset_settings">Ресетуј Lemuroid на фабричка подешавања</string>
+    <string name="settings_description_reset_settings">Ресетуј NeoBandit на фабричка подешавања</string>
     <string name="settings_title_advanced_settings">Напредна подешавања</string>
     <string name="settings_description_advanced_settings">Прикажи напредна подешавања</string>
     <string name="settings_title_low_latency_audio">Преферирај звук ниске латенције</string>
@@ -50,7 +50,7 @@
     <string name="settings_description_enable_rumble">Омогући тутњаву на подржаним играма и контролерима</string>
     <string name="settings_title_rumble_strength">Јачина тутњаве</string>
     <string name="reset_settings_warning_message_title">Јесте ли сигурни?</string>
-    <string name="reset_settings_warning_message_description">Ово ће вратити Lemuroid-S на подразумевана подешавања. Ваша сачувања и стања се задржавају. Омиљене, историја играња, прилагођена имена и омоти се бришу.</string>
+    <string name="reset_settings_warning_message_description">Ово ће вратити NeoBandit на подразумевана подешавања. Ваша сачувања и стања се задржавају. Омиљене, историја играња, прилагођена имена и омоти се бришу.</string>
     <string name="settings_title_save_sync">Чувања на облаку</string>
     <string name="settings_description_save_sync">Прави и синхронизуј резервне копије чувања на облаку</string>
     <string name="settings_save_sync_refresh">Ручна синхронизација</string>
@@ -68,12 +68,12 @@
     <string name="game_context_menu_restart">Рестартуј</string>
     <string name="game_context_menu_create_shortcut">Додај на почетни екран</string>
     <string name="home_notification_title">Омогући обавештења</string>
-    <string name="home_notification_message">Lemuroid користи обавештења да бисте знали када игра или операције ради у позадини.</string>
+    <string name="home_notification_message">NeoBandit користи обавештења да бисте знали када игра или операције ради у позадини.</string>
     <string name="home_notification_action">Омогући</string>
     <string name="home_microphone_title">Омогући микрофон</string>
     <string name="home_microphone_action">Омогући</string>
     <string name="home_empty_title">Изаберите директоријум са ROM-овима</string>
-    <string name="home_empty_message">Lemuroid мора да скенира директоријум са ROM датотекама.\nОво може потрајати до неколико минута.</string>
+    <string name="home_empty_message">NeoBandit мора да скенира директоријум са ROM датотекама.\nОво може потрајати до неколико минута.</string>
     <string name="game_menu_save">Сачувај</string>
     <string name="game_menu_load">Учитај</string>
     <string name="game_menu_restart">Рестартуј</string>
@@ -106,13 +106,13 @@
     <string name="game_running_notification_title_alternative">Игра је у току</string>
     <string name="game_running_notification_message">Обавезно сачувајте свој напредак</string>
     <string name="game_loader_error_gl_incompatible">Ово језгро захтева OpenGL ES верзију која није подржана на Вашем уређају.</string>
-    <string name="game_loader_error_load_game">Нешто се лоше догодило за време учитавања игре. Проверите да ли је ROM подржан од стране Lemuroid-а и поново скенирајте Ваше игре.</string>
+    <string name="game_loader_error_load_game">Нешто се лоше догодило за време учитавања игре. Проверите да ли је ROM подржан од стране NeoBandit-а и поново скенирајте Ваше игре.</string>
     <string name="game_loader_error_save">Нешто лоше се догодило са Вашом датотеком чувања. Ако се овај проблем понaвља, покушајте да онемогућите аутоматско чување.</string>
     <string name="game_loader_error_unsupported_architecture">Ово језгро није подржано од стране Вашег уређаја.</string>
     <string name="game_loader_error_generic">Нешто лоше се догодило. Покушајте следеће:\n
         \n\u2022 Онемогућите аутоматско чување и поново покрените игру
         \n\u2022 Идите у Android подешавања и очистите кеш меморију апликације
-        \n\u2022 Идите у Lemuroid подешавања и извршите фабричко ресетовањe
+        \n\u2022 Идите у NeoBandit подешавања и извршите фабричко ресетовањe
         \n\nАко ништа од овога не проради, постоји могућност да ова игра/језгро није подржана од стране овог уређаја.
     </string>
     <string name="game_loader_error_missing_bios">Делује као да Вам недостаје неопходни BIOS; ставите их у ваш ROM директоријум и поново скенирајте. Потребне датотеке: %1$s</string>
@@ -136,18 +136,18 @@
     <string name="tv_game_message_missing_gamepad">Гејмпадови су неопходни за игру. Молимо Вас да их повежете.</string>
     <string name="game_interactory_busy">Сачекајте за текуће операције да се заврше</string>
     <string name="mobile_settings_help">Помоћ</string>
-    <string name="lemuroid_help_content"><![CDATA[<b>&#8226;Како да користим Lemuroid?</b><br/>
-        Копирајте све Ваше ROM датотеке у директоријум на Вашем уређају и изаберите га унутар Lemuroid-а. Овај директоријум може имати поддиректоријуме. Када се скенирање заврши треба да видите Ваше игре.<br/><br/>
+    <string name="lemuroid_help_content"><![CDATA[<b>&#8226;Како да користим NeoBandit?</b><br/>
+        Копирајте све Ваше ROM датотеке у директоријум на Вашем уређају и изаберите га унутар NeoBandit-а. Овај директоријум може имати поддиректоријуме. Када се скенирање заврши треба да видите Ваше игре.<br/><br/>
         <b>&#8226;Зашто моје игре нису детектоване?</b><br/>
         Ако су ваше игре компримоване, покушајте да их декомпримујете. Ако ово не проради покушајте да ставите ROM-ове у одвојене директоријуме, по једну за сваки систем са следећим именима: $SYSTEMS.
     ]]></string>
     <string name="lemuroid_crash_disclamer">Делује као да је Libretro језгро наишло на неочекивани проблем. Ако се ово понавља покушајте следеће:\n
         \n\u2022 Онемогућите аутоматско чување и поново покрените игру
         \n\u2022 Идите у Android подешавања и очистите кеш меморију апликације
-        \n\u2022 Идите у Lemuroid подешавања и извршите фабричко ресетовање
+        \n\u2022 Идите у NeoBandit подешавања и извршите фабричко ресетовање
         \n\nАко ништа од овога не проради, постоји могућност да ова игра/језгро није подржана од стране овог уређаја.
     </string>
-    <string name="error_message_incompatible_state">Ово стање чувања није компатибилно са тренутном верзијом језгра. Молимо Вас да учитате последње чување унутар игре или да користите старију Lemuroid верзију.</string>
+    <string name="error_message_incompatible_state">Ово стање чувања није компатибилно са тренутном верзијом језгра. Молимо Вас да учитате последње чување унутар игре или да користите старију NeoBandit верзију.</string>
     <string name="shader_filter_names_auto">Аутоматско</string>
     <string name="shader_filter_names_sharp">Оштро (Nearest)</string>
     <string name="shader_filter_names_smooth">Глатко (Bilinear)</string>
@@ -163,7 +163,7 @@
     <string name="tilt_configuration_buttons_l_r">Леви тастер - Десни тастер</string>
     <string name="tilt_configuration_buttons_l1_r1">Леви тастер 1 - Десни тастер 1</string>
     <string name="tilt_configuration_buttons_l2_r2">Леви тастер 2 - Десни тастер 2</string>
-    <!-- Lemuroid-S -->
+    <!-- NeoBandit -->
     <string name="home_frequently_played">Често игране</string>
     <string name="settings_category_fast_forward">Убрзавање</string>
     <string name="settings_title_fast_forward_speed">Брзина убрзавања</string>
@@ -180,13 +180,13 @@
     <string name="update_frequency_weekly">Недељно</string>
     <string name="update_frequency_monthly">Месечно</string>
     <string name="settings_title_check_updates">Провери ажурирања сада</string>
-    <string name="settings_description_check_updates">Потражи новију верзију Lemuroid-S</string>
+    <string name="settings_description_check_updates">Потражи новију верзију NeoBandit</string>
     <string name="update_checking">Провера ажурирања…</string>
-    <string name="update_up_to_date">Lemuroid-S је ажуран</string>
-    <string name="update_available_title">Доступан је Lemuroid-S %1$s</string>
+    <string name="update_up_to_date">NeoBandit је ажуран</string>
+    <string name="update_available_title">Доступан је NeoBandit %1$s</string>
     <string name="update_action">Ажурирај</string>
     <string name="update_later">Касније</string>
-    <string name="update_downloading">Преузимање Lemuroid-S %1$s…</string>
+    <string name="update_downloading">Преузимање NeoBandit %1$s…</string>
     <string name="update_download_failed">Преузимање ажурирања није успело. Отвара се GitHub.</string>
     <string name="settings_title_language">Језик</string>
     <string name="settings_description_language">Изаберите језик апликације независно од језика уређаја</string>
@@ -200,44 +200,44 @@
     <string name="game_menu_fast_forward_speed">Брзина убрзавања</string>
     <string name="settings_category_library">Библиотека</string>
     <string name="settings_category_saves">Сачуване игре</string>
-    <string name="main_folder_not_set">Није подешено: изаберите где ће бити фасцикла Lemuroid-S</string>
-    <string name="main_folder_setting_title">Фасцикла Lemuroid-S</string>
-    <string name="main_folder_card_title">Направи фасциклу Lemuroid-S</string>
-    <string name="main_folder_card_message">Главна фасцикла Lemuroid-S чува ваше ROM-ове (опционо), сачуване игре и омоте.</string>
+    <string name="main_folder_not_set">Није подешено: изаберите где ће бити фасцикла NeoBandit</string>
+    <string name="main_folder_setting_title">Фасцикла NeoBandit</string>
+    <string name="main_folder_card_title">Направи фасциклу NeoBandit</string>
+    <string name="main_folder_card_message">Главна фасцикла NeoBandit чува ваше ROM-ове (опционо), сачуване игре и омоте.</string>
     <string name="main_folder_card_action">Направи фасциклу</string>
-    <string name="main_folder_dialog_message">Због ограничења Android система датотека, главну фасциклу Lemuroid-S треба направити ручно.\n\nНаправите фасциклу под називом Lemuroid-S или изаберите где ће бити направљена, па додирните Користи ову фасциклу.</string>
+    <string name="main_folder_dialog_message">Због ограничења Android система датотека, главну фасциклу NeoBandit треба направити ручно.\n\nНаправите фасциклу под називом NeoBandit или изаберите где ће бити направљена, па додирните Користи ову фасциклу.</string>
     <string name="main_folder_dialog_ok">У реду</string>
     <string name="main_folder_failed">Ова фасцикла не може да се користи. Направите или изаберите другу.</string>
-    <string name="main_folder_required">Прво изаберите фасциклу Lemuroid-S</string>
-    <string name="main_folder_lost_title">Нема приступа фасцикли Lemuroid-S</string>
-    <string name="main_folder_lost_message">Ваше сачуване игре, ROM-ови и омоти су у фасцикли Lemuroid-S, али Android више не дозвољава Lemuroid-S да је отвори. Можда је премештена, преименована или избрисана, или је приступ уклоњен.\n\nПоново изаберите фасциклу Lemuroid-S да бисте наставили да играте. У међувремену се ништа не губи.</string>
+    <string name="main_folder_required">Прво изаберите фасциклу NeoBandit</string>
+    <string name="main_folder_lost_title">Нема приступа фасцикли NeoBandit</string>
+    <string name="main_folder_lost_message">Ваше сачуване игре, ROM-ови и омоти су у фасцикли NeoBandit, али Android више не дозвољава NeoBandit да је отвори. Можда је премештена, преименована или избрисана, или је приступ уклоњен.\n\nПоново изаберите фасциклу NeoBandit да бисте наставили да играте. У међувремену се ништа не губи.</string>
     <string name="main_folder_lost_action">Изабери фасциклу</string>
     <string name="select_roms_folder">Изабери фасциклу са ROM-овима</string>
-    <string name="folder_option_main">Фасцикла Lemuroid-S</string>
+    <string name="folder_option_main">Фасцикла NeoBandit</string>
     <string name="folder_option_custom">Изабери другу фасциклу…</string>
     <string name="roms_option_custom">Прилагођена фасцикла</string>
-    <string name="roms_option_main">Фасцикла Lemuroid-S</string>
+    <string name="roms_option_main">Фасцикла NeoBandit</string>
     <string name="import_saves_confirm_title">Увоз сачуваних игара из других емулатора</string>
-    <string name="import_saves_confirm_warning">Постојеће сачуване игре у Lemuroid-S могу бити замењене.</string>
+    <string name="import_saves_confirm_warning">Постојеће сачуване игре у NeoBandit могу бити замењене.</string>
     <string name="import_saves_confirm_message">Изаберите одакле увозите:</string>
     <string name="import_source_retroarch_description">Додирните „Користи ову фасциклу” у фасцикли RetroArch-а.</string>
     <string name="import_source_folder">Фасцикла</string>
     <string name="import_source_zip">ZIP датотека</string>
     <string name="import_saves_started">Увоз сачуваних игара…</string>
     <string name="import_covers_title">Увоз омота из RetroArch-а</string>
-    <string name="import_covers_description">Копира омоте из RetroArch фасцикле thumbnails у фасциклу Lemuroid-S</string>
+    <string name="import_covers_description">Копира омоте из RetroArch фасцикле thumbnails у фасциклу NeoBandit</string>
     <string name="import_covers_running">Увоз омота…</string>
     <string name="import_covers_result">Увезено омота из RetroArch-а: %1$d.</string>
-    <string name="import_covers_failed">RetroArch фасцикла thumbnails није пронађена или фасцикла Lemuroid-S није подешена.</string>
-    <string name="first_launch_setup_title">Добро дошли у Lemuroid-S</string>
+    <string name="import_covers_failed">RetroArch фасцикла thumbnails није пронађена или фасцикла NeoBandit није подешена.</string>
+    <string name="first_launch_setup_title">Добро дошли у NeoBandit</string>
     <string name="first_launch_setup_message">Подесите неколико ствари пре почетка. Ово можете поново отворити у Подешавања > Напредна подешавања.</string>
     <string name="first_launch_setup_step_done">Готово</string>
     <string name="first_launch_setup_not_now">Не сада</string>
     <string name="shader_filter_names_hd">HD режим (Повећање резолуције)</string>
     <string name="hd_mode_title">HD режим</string>
-    <string name="settings_description_tv_first_launch_setup">Поново отвара подешавање: фасцикла Lemuroid-S, фасцикла са ROM-овима и увоз сачуваних игара</string>
-    <string name="tv_setup_title">Lemuroid-S на овом телевизору</string>
-    <string name="tv_setup_app_folder_message">Овај телевизор нема бирач фасцикли, па Lemuroid-S користи сопствену фасциклу. Копирајте игре у фасциклу сваке конзоле:</string>
+    <string name="settings_description_tv_first_launch_setup">Поново отвара подешавање: фасцикла NeoBandit, фасцикла са ROM-овима и увоз сачуваних игара</string>
+    <string name="tv_setup_title">NeoBandit на овом телевизору</string>
+    <string name="tv_setup_app_folder_message">Овај телевизор нема бирач фасцикли, па NeoBandit користи сопствену фасциклу. Копирајте игре у фасциклу сваке конзоле:</string>
     <string name="tv_setup_console_folder">конзола</string>
     <string name="tv_setup_app_folder_how">На пример „snes” за Super Nintendo или „psx” за PlayStation. Копирајте их са рачунара преко USB-а или помоћу adb push. BIOS датотеке ставите у било коју од ових фасцикли. Сачуване игре и стања се такође чувају у фасцикли апликације и бришу се ако деинсталирате апликацију.</string>
     <string name="tv_setup_browse_message">Овај телевизор може да користи и фасциклу коју изаберете на другом месту у меморији.</string>
@@ -254,7 +254,7 @@
     <string name="settings_title_import_saves">Увоз сачуваних игара</string>
     <string name="settings_description_import_saves">Из RetroArch-а или других емулатора</string>
     <string name="import_saves_result">Увезено сачуваних игара: %1$d, стања: %2$d. Прескочено: %3$d (већ ажурно или нечитљиво).</string>
-    <string name="import_saves_failed">Тамо нису пронађене сачуване игре или фасцикла Lemuroid-S није подешена.</string>
+    <string name="import_saves_failed">Тамо нису пронађене сачуване игре или фасцикла NeoBandit није подешена.</string>
     <string name="settings_title_show_framerate">Прикажи FPS</string>
     <string name="settings_title_periodic_autosave">Аутоматско чување током игре</string>
     <string name="periodic_autosave_names_off">Искључено</string>
@@ -280,7 +280,7 @@
     <string name="game_context_menu_add_custom_artwork">Додај прилагођени омот</string>
     <string name="game_context_menu_remove_custom_artwork">Уклони прилагођени омот</string>
     <string name="game_context_menu_custom_name_dialog_title">Подеси прилагођени назив</string>
-    <string name="home_roms_main_action">Фасцикла Lemuroid-S</string>
+    <string name="home_roms_main_action">Фасцикла NeoBandit</string>
     <string name="game_menu_state_autosave">Аутоматско чување</string>
     <string name="game_menu_orientation">Оријентација екрана</string>
     <string name="game_orientation_auto">Систем (прати уређај)</string>
@@ -292,7 +292,7 @@
     <string name="settings_description_menus_portrait">Менији апликације увек усправно, чак и када су игре подешене водоравно</string>
     <string name="game_menu_state_autosave_automatic">Аутоматски сачувано</string>
     <string name="saves_import_notification_title">Увоз сачуваних игара</string>
-    <string name="saves_import_notification_message">Копирање сачуваних игара и стања у Lemuroid-S</string>
+    <string name="saves_import_notification_message">Копирање сачуваних игара и стања у NeoBandit</string>
     <string name="library_result_title">Претрага библиотеке је завршена</string>
     <string name="library_result_message">Игара у библиотеци: %1$d (нових: %2$d).</string>
     <string name="library_failed_title">Претрага библиотеке није успела</string>
@@ -301,7 +301,7 @@
     <string name="covers_import_result_title">Омоти су увезени</string>
     <string name="covers_import_failed_title">Увоз омота није успео</string>
     <string name="covers_import_notification_title">Увоз омота игара</string>
-    <string name="covers_import_notification_message">Копирање омота у фасциклу Lemuroid-S</string>
+    <string name="covers_import_notification_message">Копирање омота у фасциклу NeoBandit</string>
     <string name="game_interactor_notification_permission_required">Укључите обавештења са почетног екрана да бисте наставили</string>
     <string name="game_process_another_game_running">Затворите тренутну игру пре покретања друге</string>
     <string name="viewport_alignment_names_top">Горе</string>
@@ -310,13 +310,13 @@
     <string name="game_busy">Сачекајте…</string>
     <string name="game_saving_previous">Чување последње игре…</string>
     <string name="setup_microphone_message">За Nintendo DS и све игре које га користе.</string>
-    <string name="autosave_import_warning">Игре ће се наставити од последњег аутоматског чувања, које садржи и чување из игре. Ако сами копирате сачуване позиције из других емулатора у Lemuroid-S, можда ћете морати ово да искључите да би игре користиле те позиције. Увоз сачуваних позиција то решава сам.</string>
+    <string name="autosave_import_warning">Игре ће се наставити од последњег аутоматског чувања, које садржи и чување из игре. Ако сами копирате сачуване позиције из других емулатора у NeoBandit, можда ћете морати ово да искључите да би игре користиле те позиције. Увоз сачуваних позиција то решава сам.</string>
     <string name="view_layout_large_tiles">Велике плочице</string>
     <string name="view_layout_small_tiles">Мале плочице</string>
     <string name="view_layout_list">Листа</string>
     <string name="downloads_title">Преузми ресурсе</string>
     <string name="downloads_description">Преузмите сада језгра емулатора, омоте и варалице за своје игре</string>
-    <string name="downloads_message">Lemuroid-S преузима језгра емулатора, омоте и варалице када су потребни. Можете их преузети сада, преко Wi-Fi мреже да се не троше мобилни подаци.</string>
+    <string name="downloads_message">NeoBandit преузима језгра емулатора, омоте и варалице када су потребни. Можете их преузети сада, преко Wi-Fi мреже да се не троше мобилни подаци.</string>
     <string name="downloads_covers">Омоти за све игре</string>
     <string name="downloads_all_cores">Сва језгра</string>
     <string name="downloads_core_installed">Преузето</string>
@@ -339,7 +339,7 @@
     <string name="core_downloading">Преузима се језгро %1$s…</string>
     <string name="core_download_failed">Језгро није могло да се преузме. Провери везу и покушај поново.</string>
     <string name="shader_filter_names_scale2x">Финији пиксели (Scale2x)</string>
-    <string name="setup_data_saver_message">Lemuroid-S преузима омоте игара и језгра емулатора када затребају. Са укљученом уштедом података преузима их само преко Wi-Fi мреже, да се не би трошили мобилни подаци. Ово можеш касније да промениш у Подешавањима.</string>
+    <string name="setup_data_saver_message">NeoBandit преузима омоте игара и језгра емулатора када затребају. Са укљученом уштедом података преузима их само преко Wi-Fi мреже, да се не би трошили мобилни подаци. Ово можеш касније да промениш у Подешавањима.</string>
     <string name="data_saver_turn_on">Укључи</string>
     <string name="data_saver_turn_off">Искључи</string>
     <string name="settings_title_video_filter_per_system">Видео филтер по систему</string>
@@ -366,7 +366,7 @@
     <string name="about_report_problem">Пријави проблем</string>
     <string name="about_report_problem_description">Отвори issue на GitHub-у</string>
     <string name="about_credits">Захвалнице</string>
-    <string name="about_credits_lemuroid">Lemuroid-S је заснован на Lemuroid-у који су направили Swordfish90 и сарадници</string>
+    <string name="about_credits_lemuroid">NeoBandit је заснован на Lemuroid-у који су направили Swordfish90 и сарадници</string>
     <string name="about_credits_libretro">Језгра емулатора, базе података игара и омоти од libretro-а и њихових аутора</string>
     <string name="about_cores">Језгра емулатора</string>
     <string name="about_license_noncommercial">Бесплатно за некомерцијалну употребу</string>
@@ -481,7 +481,7 @@
     <string name="tv_all_settings">Сва подешавања</string>
     <string name="tv_choose_roms_folder">Изабери фасциклу са ROM-овима</string>
     <string name="tv_exit">Изађи</string>
-    <string name="tv_exit_title">Изаћи из Lemuroid-S?</string>
+    <string name="tv_exit_title">Изаћи из NeoBandit?</string>
     <string name="tv_home_nothing_yet">Игре које играш и твоји омиљени ће се појавити овде.</string>
     <string name="tv_library_empty">Још нема игара. Изабери фасциклу са ROM-овима или поново претражи.</string>
     <string name="tv_no_file_picker">Овај ТВ нема бирач датотека за слике</string>
@@ -492,8 +492,8 @@
         <item quantity="few">%1$d игре</item>
         <item quantity="other">%1$d игара</item>
     </plurals>
-    <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
-    <string name="documents_root_title">Lemuroid-S сачувано</string>
+    <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
+    <string name="documents_root_title">NeoBandit сачувано</string>
     <string name="documents_core_saves">Сачувано језгара</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Детаљно</string>

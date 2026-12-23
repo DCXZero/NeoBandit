@@ -156,7 +156,7 @@ class MainActivity :
     override fun onCreate(savedInstanceState: Bundle?) {
         drawBehindSystemBars()
         super.onCreate(savedInstanceState)
-        // Lemuroid-S: TVs whose launcher only lists phone apps (plain Android on a TV) open this
+        // NeoBandit: TVs whose launcher only lists phone apps (plain Android on a TV) open this
         // screen: switch to the TV interface, which works with a remote or a controller.
         // On TV, MainTVActivity opens this screen for the full settings (EXTRA_TV_SETTINGS).
         tvSettings = intent?.getBooleanExtra(EXTRA_TV_SETTINGS, false) == true
@@ -202,7 +202,7 @@ class MainActivity :
     }
 
     /**
-     * Lemuroid-S: with "Open last game on start", opening the app from the launcher starts the last
+     * NeoBandit: with "Open last game on start", opening the app from the launcher starts the last
      * played game straight away; closing it shows the start screen. Not from shortcuts.
      */
     private fun openLastGameIfAsked() {
@@ -278,7 +278,7 @@ class MainActivity :
                 infoDialogDisplayed.value = true
             }
 
-            // Lemuroid-S: the tab the app opens on (Settings > General > Start screen).
+            // NeoBandit: the tab the app opens on (Settings > General > Start screen).
             val startRoute = remember { startScreenRoute() }
 
             val mainUIState =
@@ -287,7 +287,7 @@ class MainActivity :
                     .value
 
             Scaffold(
-                // Lemuroid-S: the page background, with soft light in two corners (see softCornerLight).
+                // NeoBandit: the page background, with soft light in two corners (see softCornerLight).
                 modifier = Modifier.softCornerLight(),
                 containerColor = androidx.compose.ui.graphics.Color.Transparent,
                 // A transparent container has no matching text colour: set it, or text turns black.
@@ -514,7 +514,7 @@ class MainActivity :
                     }
 
                 AlertDialog(
-                    // Lemuroid-S: Compose's own HTML support (bold, italic, line breaks).
+                    // NeoBandit: Compose's own HTML support (bold, italic, line breaks).
                     text = { Text(text = AnnotatedString.fromHtml(message)) },
                     onDismissRequest = { infoDialogDisplayed.value = false },
                     confirmButton = { },
@@ -527,7 +527,7 @@ class MainActivity :
 
     override fun isBusy(): Boolean = mainViewModel.state.value.operationInProgress ?: false
 
-    // Lemuroid-S: the game screen's result through the activity result API (was onActivityResult).
+    // NeoBandit: the game screen's result through the activity result API (was onActivityResult).
     private val gameLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             onGameFinished(result.resultCode, result.data)
@@ -554,7 +554,7 @@ class MainActivity :
         private const val EXTRA_TV_ROUTE = "tv_route"
 
         /**
-         * Lemuroid-S: the phone settings screens, for the TV interface (D-pad friendly in Compose), on
+         * NeoBandit: the phone settings screens, for the TV interface (D-pad friendly in Compose), on
          * the main settings page or on one of its pages ([route]).
          */
         fun startTVSettings(
@@ -602,7 +602,7 @@ private const val START_SCREEN_FAVORITES = "favorites"
 private const val START_SCREEN_SYSTEMS = "systems"
 
 /**
- * Lemuroid-S: the page background with a soft glow of the theme's accent colour from the top-left
+ * NeoBandit: the page background with a soft glow of the theme's accent colour from the top-left
  * corner and a fainter one from the bottom-right, for a little depth. A static gradient, so it costs
  * no battery. Pure black mode keeps a plain black background.
  */

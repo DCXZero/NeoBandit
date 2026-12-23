@@ -16,7 +16,7 @@
 #ifndef LIBRETRODROID_DESKTOPGL_H
 #define LIBRETRODROID_DESKTOPGL_H
 
-// Lemuroid-S: desktop OpenGL (Windows, Linux). The engine uses functions and constants that OpenGL ES 3
+// NeoBandit: desktop OpenGL (Windows, Linux). The engine uses functions and constants that OpenGL ES 3
 // and desktop OpenGL share, so the ES header describes them; the driver's functions are looked up when
 // the graphics context is made (Windows only links OpenGL 1.1).
 //

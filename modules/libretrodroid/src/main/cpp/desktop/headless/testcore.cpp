@@ -1,4 +1,4 @@
-// Lemuroid-S test core: a tiny libretro core that does what is allowed but unusual, to check that the
+// NeoBandit test core: a tiny libretro core that does what is allowed but unusual, to check that the
 // engine copes: a picture that ends at the last byte of its memory, sound sent one sample at a time, a
 // Vulkan request, options without values, a disk interface from the stack, a new frame rate during the
 // game. What it finds goes in its system RAM (see run-tests.sh); a call that must not happen aborts.
@@ -139,7 +139,7 @@ void retro_deinit() {
 void retro_get_system_info(retro_system_info* info) {
     *info = {};
     const char* name = std::getenv("TEST_CORE_NAME");
-    info->library_name = name != nullptr ? name : "Lemuroid-S test core";
+    info->library_name = name != nullptr ? name : "NeoBandit test core";
     info->library_version = "1";
     info->valid_extensions = "bin";
 }

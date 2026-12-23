@@ -92,7 +92,7 @@
     <string name="value_wswan_rotate_display_landscape">Paysage</string>
     <string name="value_wswan_rotate_display_portrait">Portrait</string>
 
-    <!-- Lemuroid-S core settings -->
+    <!-- NeoBandit core settings -->
     <string name="setting_fceumm_palette">Palette de couleurs</string>
     <string name="setting_pcsx_rearmed_dithering">Tramage</string>
     <string name="setting_mupen64plus_aspect">Écran large</string>

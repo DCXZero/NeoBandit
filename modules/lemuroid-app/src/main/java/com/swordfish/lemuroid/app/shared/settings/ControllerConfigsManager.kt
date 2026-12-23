@@ -14,7 +14,7 @@ class ControllerConfigsManager(
     private val sharedPreferences: Lazy<SharedPreferences>,
 ) {
     /**
-     * Lemuroid-S: what the "Automatic" controller type picks for the game (see
+     * NeoBandit: what the "Automatic" controller type picks for the game (see
      * AutomaticControllerDetector): [sixButtons] for 3/4 or 6 buttons, [vertical] for WonderSwan's
      * landscape or portrait; null when unknown (the first controller).
      */
@@ -47,7 +47,7 @@ class ControllerConfigsManager(
                 }
         }
 
-    /** Lemuroid-S: whether the system/core is told it uses the "Automatic" controller type. */
+    /** NeoBandit: whether the system/core is told it uses the "Automatic" controller type. */
     suspend fun usesAutomatic(
         systemId: SystemID,
         systemCoreConfig: SystemCoreConfig,
@@ -63,7 +63,7 @@ class ControllerConfigsManager(
         }
 
     companion object {
-        /** Lemuroid-S: the controller type picking 4/3 or 6 buttons per game (see AutomaticControllerDetector). */
+        /** NeoBandit: the controller type picking 4/3 or 6 buttons per game (see AutomaticControllerDetector). */
         const val AUTOMATIC = NativeInput.AUTOMATIC
 
         /**

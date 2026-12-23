@@ -25,7 +25,7 @@
 
 namespace libretrodroid {
 
-/** Lemuroid-S: Android's way of giving games to cores, from file descriptors (see load()). */
+/** NeoBandit: Android's way of giving games to cores, from file descriptors (see load()). */
 namespace GameFiles {
 
 void load(

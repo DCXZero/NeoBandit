@@ -56,7 +56,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 /**
- * Lemuroid-S: picks a ROMs folder by browsing storage, on TVs without Android's own folder picker
+ * NeoBandit: picks a ROMs folder by browsing storage, on TVs without Android's own folder picker
  * (Android 10 or older, with the storage permission). First the storage volumes (the device's own
  * storage, USB drives...), then their folders; Back goes up a folder.
  */

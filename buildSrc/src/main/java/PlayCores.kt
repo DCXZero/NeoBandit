@@ -12,7 +12,7 @@ import java.security.MessageDigest
 import java.util.zip.ZipInputStream
 
 /**
- * Lemuroid-S: the Google Play build delivers cores as on-demand Play modules (modules/play-cores/lemuroid_core_<core>).
+ * NeoBandit: the Google Play build delivers cores as on-demand Play modules (modules/play-cores/lemuroid_core_<core>).
  * Their libraries aren't stored in git: each module downloads them at build time from the same release the
  * APK build uses (the "cores" branch, folder CoresRelease.VERSION), checks them against its SHA256SUMS and
  * unpacks them for packaging.
@@ -103,7 +103,7 @@ object PlayCores {
             val output = outputDir.get().asFile
             output.deleteRecursively()
             output.mkdirs()
-            // Lemuroid-S: retried, and checked against the release's SHA256SUMS like the cores.
+            // NeoBandit: retried, and checked against the release's SHA256SUMS like the cores.
             val baseUrl = "$REPOSITORY_URL${version.get()}/"
             val expectedHash =
                 downloadWithRetry(baseUrl + "SHA256SUMS").toString(Charsets.UTF_8).lines()

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S.
+// NeoBandit.
 #include "aboutdialog.h"
 
 #include <QApplication>
@@ -83,7 +83,7 @@ QTreeWidgetItem* addSection(QTreeWidget* tree, const QString& name) {
 } // namespace
 
 AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
-    setWindowTitle("About Lemuroid-S");
+    setWindowTitle("About NeoBandit");
     auto* picture = new QLabel;
     const QPixmap raccoon(":/app.png");
     const auto ratio = devicePixelRatioF();
@@ -91,7 +91,7 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
     scaled.setDevicePixelRatio(ratio);
     picture->setPixmap(scaled);
 
-    auto* name = new QLabel("Lemuroid-S");
+    auto* name = new QLabel("NeoBandit");
     auto font = name->font();
     font.setPointSizeF(font.pointSizeF() * 2);
     font.setBold(true);
@@ -103,7 +103,7 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
     copy->setIcon(icon("copy"));
     copy->setToolTip("Copy the version, to report a problem");
     connect(copy, &QToolButton::clicked, this, [version] {
-        QApplication::clipboard()->setText("Lemuroid-S, " + version + ", " + QSysInfo::prettyProductName() + ", Qt " + qVersion());
+        QApplication::clipboard()->setText("NeoBandit, " + version + ", " + QSysInfo::prettyProductName() + ", Qt " + qVersion());
     });
     auto* versionRow = new QHBoxLayout;
     versionRow->addWidget(versionText);
@@ -183,7 +183,7 @@ void AboutDialog::showCredits() {
         if (const auto url = item->data(0, URL_ROLE).toString(); !url.isEmpty()) QDesktopServices::openUrl(QUrl(url));
     };
     connect(tree, &QTreeWidget::itemClicked, tree, [open](QTreeWidgetItem* item, int column) { if (column == 0) open(item); });
-    showWindow(this, "Credits", tree, {900, 640}, "Thank you to everyone behind these projects. Lemuroid-S wouldn't exist without them.");
+    showWindow(this, "Credits", tree, {900, 640}, "Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.");
 }
 
 void showSystems(QWidget* parent) {
@@ -204,7 +204,7 @@ void showSystems(QWidget* parent) {
     tree->header()->setStretchLastSection(false);
     tree->header()->setSectionResizeMode(0, QHeaderView::Stretch);
     tree->header()->setSectionResizeMode(1, QHeaderView::ResizeToContents);
-    showWindow(parent, "Emulated systems", tree, {640, 620}, "Every system Lemuroid-S plays, and the core that emulates it.");
+    showWindow(parent, "Emulated systems", tree, {640, 620}, "Every system NeoBandit plays, and the core that emulates it.");
 }
 
 } // namespace app

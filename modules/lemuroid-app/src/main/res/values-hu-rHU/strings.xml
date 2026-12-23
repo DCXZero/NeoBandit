@@ -31,7 +31,7 @@
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="haptic_feedback_mode_names_none">Semmi</string>
     <string name="haptic_feedback_mode_names_press">Nyomd</string>
-    <!-- Lemuroid-S -->
+    <!-- NeoBandit -->
     <string name="home_frequently_played">Gyakran játszott</string>
     <string name="settings_category_fast_forward">Gyorsítás</string>
     <string name="settings_title_fast_forward_speed">Gyorsítás sebessége</string>
@@ -48,13 +48,13 @@
     <string name="update_frequency_weekly">Hetente</string>
     <string name="update_frequency_monthly">Havonta</string>
     <string name="settings_title_check_updates">Frissítések keresése most</string>
-    <string name="settings_description_check_updates">Újabb Lemuroid-S verzió keresése</string>
+    <string name="settings_description_check_updates">Újabb NeoBandit verzió keresése</string>
     <string name="update_checking">Frissítések keresése…</string>
-    <string name="update_up_to_date">A Lemuroid-S naprakész</string>
-    <string name="update_available_title">Elérhető a Lemuroid-S %1$s</string>
+    <string name="update_up_to_date">A NeoBandit naprakész</string>
+    <string name="update_available_title">Elérhető a NeoBandit %1$s</string>
     <string name="update_action">Frissítés</string>
     <string name="update_later">Később</string>
-    <string name="update_downloading">A Lemuroid-S %1$s letöltése…</string>
+    <string name="update_downloading">A NeoBandit %1$s letöltése…</string>
     <string name="update_download_failed">Nem sikerült letölteni a frissítést. Helyette a GitHub nyílik meg.</string>
     <string name="settings_title_language">Nyelv</string>
     <string name="settings_description_language">Az alkalmazás nyelve az eszköz nyelvétől függetlenül</string>
@@ -68,44 +68,44 @@
     <string name="game_menu_fast_forward_speed">Gyorsítás sebessége</string>
     <string name="settings_category_library">Könyvtár</string>
     <string name="settings_category_saves">Mentések</string>
-    <string name="main_folder_not_set">Nincs beállítva: válaszd ki, hol legyen a Lemuroid-S mappa</string>
-    <string name="main_folder_setting_title">Lemuroid-S mappa</string>
-    <string name="main_folder_card_title">Lemuroid-S mappa létrehozása</string>
-    <string name="main_folder_card_message">A fő Lemuroid-S mappa tárolja a ROM-jaidat (nem kötelező), a mentéseket és a borítókat.</string>
+    <string name="main_folder_not_set">Nincs beállítva: válaszd ki, hol legyen a NeoBandit mappa</string>
+    <string name="main_folder_setting_title">NeoBandit mappa</string>
+    <string name="main_folder_card_title">NeoBandit mappa létrehozása</string>
+    <string name="main_folder_card_message">A fő NeoBandit mappa tárolja a ROM-jaidat (nem kötelező), a mentéseket és a borítókat.</string>
     <string name="main_folder_card_action">Mappa létrehozása</string>
-    <string name="main_folder_dialog_message">Az Android fájlrendszer korlátai miatt a fő Lemuroid-S mappát kézzel kell létrehozni.\n\nHozz létre egy Lemuroid-S nevű mappát, vagy válaszd ki, hol jöjjön létre, majd koppints a Mappa használata gombra.</string>
+    <string name="main_folder_dialog_message">Az Android fájlrendszer korlátai miatt a fő NeoBandit mappát kézzel kell létrehozni.\n\nHozz létre egy NeoBandit nevű mappát, vagy válaszd ki, hol jöjjön létre, majd koppints a Mappa használata gombra.</string>
     <string name="main_folder_dialog_ok">Rendben</string>
     <string name="main_folder_failed">Ez a mappa nem használható. Hozz létre vagy válassz egy másikat.</string>
-    <string name="main_folder_required">Előbb válaszd ki a Lemuroid-S mappát</string>
-    <string name="main_folder_lost_title">A Lemuroid-S mappa nem érhető el</string>
-    <string name="main_folder_lost_message">A mentéseid, ROM-jaid és borítóid a Lemuroid-S mappában vannak, de az Android már nem engedi, hogy a Lemuroid-S megnyissa. Lehet, hogy áthelyezték, átnevezték vagy törölték, vagy visszavonták a hozzáférést.\n\nVálaszd ki újra a Lemuroid-S mappát a játék folytatásához. Közben semmi sem vész el.</string>
+    <string name="main_folder_required">Előbb válaszd ki a NeoBandit mappát</string>
+    <string name="main_folder_lost_title">A NeoBandit mappa nem érhető el</string>
+    <string name="main_folder_lost_message">A mentéseid, ROM-jaid és borítóid a NeoBandit mappában vannak, de az Android már nem engedi, hogy a NeoBandit megnyissa. Lehet, hogy áthelyezték, átnevezték vagy törölték, vagy visszavonták a hozzáférést.\n\nVálaszd ki újra a NeoBandit mappát a játék folytatásához. Közben semmi sem vész el.</string>
     <string name="main_folder_lost_action">Mappa kiválasztása</string>
     <string name="select_roms_folder">ROM-mappa kiválasztása</string>
-    <string name="folder_option_main">Lemuroid-S mappa</string>
+    <string name="folder_option_main">NeoBandit mappa</string>
     <string name="folder_option_custom">Másik mappa választása…</string>
     <string name="roms_option_custom">Egyéni mappa</string>
-    <string name="roms_option_main">Lemuroid-S mappa</string>
+    <string name="roms_option_main">NeoBandit mappa</string>
     <string name="import_saves_confirm_title">Mentések importálása más emulátorokból</string>
-    <string name="import_saves_confirm_warning">A meglévő Lemuroid-S mentések felülíródhatnak.</string>
+    <string name="import_saves_confirm_warning">A meglévő NeoBandit mentések felülíródhatnak.</string>
     <string name="import_saves_confirm_message">Válaszd ki, honnan importálsz:</string>
     <string name="import_source_retroarch_description">Koppints a „Mappa használata” gombra a RetroArch mappájában.</string>
     <string name="import_source_folder">Mappa</string>
     <string name="import_source_zip">ZIP-fájl</string>
     <string name="import_saves_started">Mentések importálása…</string>
     <string name="import_covers_title">RetroArch borítók importálása</string>
-    <string name="import_covers_description">Átmásolja a borítókat a RetroArch thumbnails mappájából a Lemuroid-S mappába</string>
+    <string name="import_covers_description">Átmásolja a borítókat a RetroArch thumbnails mappájából a NeoBandit mappába</string>
     <string name="import_covers_running">Borítók importálása…</string>
     <string name="import_covers_result">%1$d borító importálva a RetroArchból.</string>
-    <string name="import_covers_failed">Nem található a RetroArch thumbnails mappája, vagy nincs beállítva a Lemuroid-S mappa.</string>
-    <string name="first_launch_setup_title">Üdvözöl a Lemuroid-S</string>
+    <string name="import_covers_failed">Nem található a RetroArch thumbnails mappája, vagy nincs beállítva a NeoBandit mappa.</string>
+    <string name="first_launch_setup_title">Üdvözöl a NeoBandit</string>
     <string name="first_launch_setup_message">Indulás előtt állíts be néhány dolgot. Ezt később újra megnyithatod a Beállítások > Speciális beállítások menüben.</string>
     <string name="first_launch_setup_step_done">Kész</string>
     <string name="first_launch_setup_not_now">Most nem</string>
     <string name="shader_filter_names_hd">HD mód (Felskálázás)</string>
     <string name="hd_mode_title">HD mód</string>
-    <string name="settings_description_tv_first_launch_setup">Újra megnyitja a beállítást: Lemuroid-S mappa, ROM-mappa és mentések importálása</string>
-    <string name="tv_setup_title">Lemuroid-S ezen a tévén</string>
-    <string name="tv_setup_app_folder_message">Ezen a tévén nincs mappaválasztó, ezért a Lemuroid-S saját mappát használ. Másold a játékaidat az egyes konzolok mappájába:</string>
+    <string name="settings_description_tv_first_launch_setup">Újra megnyitja a beállítást: NeoBandit mappa, ROM-mappa és mentések importálása</string>
+    <string name="tv_setup_title">NeoBandit ezen a tévén</string>
+    <string name="tv_setup_app_folder_message">Ezen a tévén nincs mappaválasztó, ezért a NeoBandit saját mappát használ. Másold a játékaidat az egyes konzolok mappájába:</string>
     <string name="tv_setup_console_folder">konzol</string>
     <string name="tv_setup_app_folder_how">Például „snes” a Super Nintendóhoz vagy „psx” a PlayStationhöz. Másold át őket számítógépről USB-n vagy adb push paranccsal. A BIOS-fájlokat bármelyik mappába teheted. A mentések és állapotok is az alkalmazás mappájában maradnak, és az alkalmazás eltávolításakor törlődnek.</string>
     <string name="tv_setup_browse_message">Ez a tévé a tárhely máshol kiválasztott mappáját is használhatja.</string>
@@ -122,7 +122,7 @@
     <string name="settings_title_import_saves">Mentések importálása</string>
     <string name="settings_description_import_saves">RetroArchból vagy más emulátorokból</string>
     <string name="import_saves_result">%1$d mentés és %2$d állapot importálva. %3$d kihagyva (már naprakész vagy olvashatatlan).</string>
-    <string name="import_saves_failed">Nem található ott mentés, vagy nincs beállítva a Lemuroid-S mappa.</string>
+    <string name="import_saves_failed">Nem található ott mentés, vagy nincs beállítva a NeoBandit mappa.</string>
     <string name="settings_title_show_framerate">FPS megjelenítése</string>
     <string name="settings_title_periodic_autosave">Automatikus mentés játék közben</string>
     <string name="periodic_autosave_names_off">Ki</string>
@@ -148,7 +148,7 @@
     <string name="game_context_menu_add_custom_artwork">Egyéni borító hozzáadása</string>
     <string name="game_context_menu_remove_custom_artwork">Egyéni borító eltávolítása</string>
     <string name="game_context_menu_custom_name_dialog_title">Egyéni név megadása</string>
-    <string name="home_roms_main_action">Lemuroid-S mappa</string>
+    <string name="home_roms_main_action">NeoBandit mappa</string>
     <string name="game_menu_state_autosave">Automatikus mentés</string>
     <string name="game_menu_orientation">Képernyő tájolása</string>
     <string name="game_orientation_auto">Rendszer (az eszközt követi)</string>
@@ -160,7 +160,7 @@
     <string name="settings_description_menus_portrait">Az alkalmazás menüi mindig álló módban, akkor is, ha a játékok fekvőre vannak állítva</string>
     <string name="game_menu_state_autosave_automatic">Automatikusan mentve</string>
     <string name="saves_import_notification_title">Mentések importálása</string>
-    <string name="saves_import_notification_message">Mentések és állapotok másolása a Lemuroid-S-be</string>
+    <string name="saves_import_notification_message">Mentések és állapotok másolása a NeoBanditba</string>
     <string name="library_result_title">A könyvtár átvizsgálása kész</string>
     <string name="library_result_message">%1$d játék a könyvtárban (%2$d új).</string>
     <string name="library_failed_title">A könyvtár átvizsgálása sikertelen</string>
@@ -169,17 +169,17 @@
     <string name="covers_import_result_title">Borítók importálva</string>
     <string name="covers_import_failed_title">A borítók importálása sikertelen</string>
     <string name="covers_import_notification_title">Játékborítók importálása</string>
-    <string name="covers_import_notification_message">Borítók másolása a Lemuroid-S mappába</string>
+    <string name="covers_import_notification_message">Borítók másolása a NeoBandit mappába</string>
     <string name="game_interactor_notification_permission_required">A folytatáshoz kapcsold be az értesítéseket a Kezdőlapon</string>
     <string name="game_process_another_game_running">Másik játék indítása előtt zárd be a jelenlegit</string>
     <string name="viewport_alignment_names_top">Fent</string>
     <string name="viewport_alignment_names_center">Középen</string>
     <string name="viewport_alignment_names_bottom">Lent</string>
-    <!-- Lemuroid-S -->
+    <!-- NeoBandit -->
     <string name="back">Vissza</string>
     <string name="close">Bezárás</string>
     <string name="game_page_search_suggestion">Játékok keresése</string>
-    <string name="settings_description_enable_autosave">Automatikus mentés a játék bezárásakor vagy a Lemuroid-S elhagyásakor</string>
+    <string name="settings_description_enable_autosave">Automatikus mentés a játék bezárásakor vagy a NeoBandit elhagyásakor</string>
     <string name="settings_title_hd_quality">HD mód minősége</string>
     <string name="settings_description_hd_quality">A HD mód minőségének beállítása</string>
     <string name="settings_title_immersive_mode">Magával ragadó mód</string>
@@ -188,7 +188,7 @@
     <string name="settings_bios_category_detected">Észlelt</string>
     <string name="settings_bios_category_not_detected">Támogatott</string>
     <string name="settings_title_reset_settings">Gyári visszaállítás</string>
-    <string name="settings_description_reset_settings">A Lemuroid visszaállítása a gyári beállításokra</string>
+    <string name="settings_description_reset_settings">A NeoBandit visszaállítása a gyári beállításokra</string>
     <string name="settings_title_advanced_settings">Speciális beállítások</string>
     <string name="settings_description_advanced_settings">Speciális beállítások megjelenítése</string>
     <string name="settings_title_low_latency_audio">Alacsony késleltetésű hang előnyben</string>
@@ -197,7 +197,7 @@
     <string name="settings_description_enable_rumble">Rezgés bekapcsolása a támogatott játékokban és kontrollereken</string>
     <string name="settings_title_rumble_strength">Rezgés erőssége</string>
     <string name="reset_settings_warning_message_title">Biztos vagy benne?</string>
-    <string name="reset_settings_warning_message_description">Ez visszaállítja a Lemuroid-S alapértelmezett beállításait. A mentéseid és állapotaid megmaradnak. A kedvencek, a játékelőzmények, az egyéni nevek és borítók törlődnek.</string>
+    <string name="reset_settings_warning_message_description">Ez visszaállítja a NeoBandit alapértelmezett beállításait. A mentéseid és állapotaid megmaradnak. A kedvencek, a játékelőzmények, az egyéni nevek és borítók törlődnek.</string>
     <string name="settings_title_save_sync">Felhőmentések</string>
     <string name="settings_description_save_sync">Mentéseid biztonsági mentése és szinkronizálása a felhőben</string>
     <string name="settings_save_sync_refresh">Kézi szinkronizálás</string>
@@ -215,12 +215,12 @@
     <string name="game_context_menu_restart">Újrakezdés</string>
     <string name="game_context_menu_create_shortcut">Hozzáadás a kezdőképernyőhöz</string>
     <string name="home_notification_title">Értesítések bekapcsolása</string>
-    <string name="home_notification_message">A Lemuroid értesítésekkel jelzi, ha egy játék vagy művelet fut a háttérben.</string>
+    <string name="home_notification_message">A NeoBandit értesítésekkel jelzi, ha egy játék vagy művelet fut a háttérben.</string>
     <string name="home_notification_action">Bekapcsolás</string>
     <string name="home_microphone_title">Mikrofon bekapcsolása</string>
     <string name="home_microphone_action">Bekapcsolás</string>
     <string name="home_empty_title">ROM-mappa kiválasztása</string>
-    <string name="home_empty_message">Használd az alapértelmezett Lemuroid-S mappát, vagy válaszd ki a saját ROM-mappádat.</string>
+    <string name="home_empty_message">Használd az alapértelmezett NeoBandit mappát, vagy válaszd ki a saját ROM-mappádat.</string>
     <string name="game_menu_save">Mentés</string>
     <string name="game_menu_load">Betöltés</string>
     <string name="game_menu_restart">Újrakezdés</string>
@@ -253,7 +253,7 @@
     <string name="game_running_notification_title_alternative">Játék fut</string>
     <string name="game_running_notification_message">Ne felejtsd el menteni a haladásodat</string>
     <string name="game_loader_error_gl_incompatible">Ez a mag olyan OpenGL ES verziót igényel, amelyet az eszközöd nem támogat.</string>
-    <string name="game_loader_error_load_game">Hiba történt a játék betöltésekor. Ellenőrizd, hogy a Lemuroid támogatja-e a ROM-ot, és keresd újra a játékokat.</string>
+    <string name="game_loader_error_load_game">Hiba történt a játék betöltésekor. Ellenőrizd, hogy a NeoBandit támogatja-e a ROM-ot, és keresd újra a játékokat.</string>
     <string name="game_loader_error_save">Hiba történt a mentésfájllal. Ha a probléma továbbra is fennáll, kapcsold ki az automatikus mentést.</string>
     <string name="game_loader_error_unsupported_architecture">Az eszközöd nem támogatja ezt a magot.</string>
     <string name="game_loader_error_missing_bios">Úgy tűnik, hiányzik a szükséges BIOS. Tedd a ROM-mappádba, és keresd újra a játékokat. Szükséges fájlok: %1$s</string>
@@ -277,7 +277,7 @@
     <string name="tv_game_message_missing_gamepad">A játékhoz kontroller szükséges. Csatlakoztass egyet.</string>
     <string name="game_interactory_busy">Várd meg, amíg a folyamatban lévő műveletek befejeződnek</string>
     <string name="mobile_settings_help">Súgó</string>
-    <string name="error_message_incompatible_state">Ez az állapotmentés nem kompatibilis a mag jelenlegi verziójával. Töltsd be a legutóbbi játékon belüli mentést, vagy használj egy korábbi Lemuroid-verziót.</string>
+    <string name="error_message_incompatible_state">Ez az állapotmentés nem kompatibilis a mag jelenlegi verziójával. Töltsd be a legutóbbi játékon belüli mentést, vagy használj egy korábbi NeoBandit-verziót.</string>
     <string name="shader_filter_names_auto">Automatikus</string>
     <string name="shader_filter_names_sharp">Éles (Nearest)</string>
     <string name="shader_filter_names_smooth">Lágy (Bilinear)</string>
@@ -289,13 +289,13 @@
     <string name="game_busy">Kérlek, várj…</string>
     <string name="game_saving_previous">Az utolsó játék mentése…</string>
     <string name="setup_microphone_message">Nintendo DS-hez és minden játékhoz, amely használja.</string>
-    <string name="autosave_import_warning">A játékok az utolsó automatikus mentéstől folytatódnak, amely a játékon belüli mentést is tartalmazza. Ha más emulátorok mentéseit saját kezűleg másolod a Lemuroid-S-be, lehet, hogy ki kell kapcsolnod ezt, hogy a játékok azokat használják. A Mentések importálása ezt magától elintézi.</string>
+    <string name="autosave_import_warning">A játékok az utolsó automatikus mentéstől folytatódnak, amely a játékon belüli mentést is tartalmazza. Ha más emulátorok mentéseit saját kezűleg másolod a NeoBanditba, lehet, hogy ki kell kapcsolnod ezt, hogy a játékok azokat használják. A Mentések importálása ezt magától elintézi.</string>
     <string name="view_layout_large_tiles">Nagy csempék</string>
     <string name="view_layout_small_tiles">Kis csempék</string>
     <string name="view_layout_list">Lista</string>
     <string name="downloads_title">Erőforrások letöltése</string>
     <string name="downloads_description">Az emulátormagok, borítók és csalások letöltése most a játékaidhoz</string>
-    <string name="downloads_message">A Lemuroid-S akkor tölti le az emulátormagokat, borítókat és csalásokat, amikor szükség van rájuk. Most is letöltheted őket, Wi-Fin keresztül, hogy ne fogyjon a mobiladat.</string>
+    <string name="downloads_message">A NeoBandit akkor tölti le az emulátormagokat, borítókat és csalásokat, amikor szükség van rájuk. Most is letöltheted őket, Wi-Fin keresztül, hogy ne fogyjon a mobiladat.</string>
     <string name="downloads_covers">Borítók az összes játékhoz</string>
     <string name="downloads_all_cores">Összes mag</string>
     <string name="downloads_core_installed">Letöltve</string>
@@ -320,7 +320,7 @@
     <string name="shader_filter_names_scale2x">Finomabb pixelek (Scale2x)</string>
     <string name="shader_filter_names_crt">CRT (Pásztázó sorok)</string>
     <string name="shader_filter_names_lcd">LCD (Pixelrács)</string>
-    <string name="setup_data_saver_message">A Lemuroid-S akkor tölti le a játékborítókat és emulátormagokat, amikor szükség van rájuk. Bekapcsolt adatforgalom-csökkentővel csak Wi-Fin tölti le őket, így nem fogy a mobiladat. Később a Beállításokban módosíthatod.</string>
+    <string name="setup_data_saver_message">A NeoBandit akkor tölti le a játékborítókat és emulátormagokat, amikor szükség van rájuk. Bekapcsolt adatforgalom-csökkentővel csak Wi-Fin tölti le őket, így nem fogy a mobiladat. Később a Beállításokban módosíthatod.</string>
     <string name="data_saver_turn_on">Bekapcsolás</string>
     <string name="data_saver_turn_off">Kikapcsolás</string>
     <string name="settings_title_video_filter_per_system">Videószűrő rendszerenként</string>
@@ -347,7 +347,7 @@
     <string name="about_report_problem">Probléma jelentése</string>
     <string name="about_report_problem_description">Hibajegy nyitása a GitHubon</string>
     <string name="about_credits">Köszönetnyilvánítás</string>
-    <string name="about_credits_lemuroid">A Lemuroid-S a Swordfish90 és közreműködői által készített Lemuroidra épül</string>
+    <string name="about_credits_lemuroid">A NeoBandit a Swordfish90 és közreműködői által készített Lemuroidra épül</string>
     <string name="about_credits_libretro">Emulátormagok, játékadatbázisok és borítók: a libretro és szerzőik</string>
     <string name="about_cores">Emulátormagok</string>
     <string name="about_license_noncommercial">Nem kereskedelmi célra ingyenes</string>
@@ -462,7 +462,7 @@
     <string name="tv_all_settings">Összes beállítás</string>
     <string name="tv_choose_roms_folder">ROM-mappa kiválasztása</string>
     <string name="tv_exit">Kilépés</string>
-    <string name="tv_exit_title">Kilépsz a Lemuroid-S-ből?</string>
+    <string name="tv_exit_title">Kilépsz a NeoBanditból?</string>
     <string name="tv_home_nothing_yet">Az általad játszott játékok és a kedvenceid itt jelennek meg.</string>
     <string name="tv_library_empty">Még nincsenek játékok. Válaszd ki a ROM-mappát, vagy keress újra.</string>
     <string name="tv_no_file_picker">Ezen a tévén nincs fájlválasztó a képekhez</string>
@@ -472,8 +472,8 @@
         <item quantity="one">%1$d játék</item>
         <item quantity="other">%1$d játék</item>
     </plurals>
-    <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
-    <string name="documents_root_title">Lemuroid-S mentések</string>
+    <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
+    <string name="documents_root_title">NeoBandit mentések</string>
     <string name="documents_core_saves">Magok mentései</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Részletes</string>

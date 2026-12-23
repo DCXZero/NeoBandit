@@ -51,7 +51,7 @@ class CoreUpdaterImpl(
         coreIDs: List<CoreID>,
     ) {
         val sharedPreferences = SharedPreferencesHelper.getSharedPreferences(context.applicationContext)
-        // Lemuroid-S: one core failing doesn't stop the others; the first error is reported at the end.
+        // NeoBandit: one core failing doesn't stop the others; the first error is reported at the end.
         var error: Throwable? = null
         coreIDs.forEach { coreID ->
             runCatching {
@@ -121,11 +121,11 @@ class CoreUpdaterImpl(
         runCatching {
             deleteOutdatedCores(mainCoresDirectory, coresVersion)
         }
-        // Lemuroid-S: downloads cut short by the app being closed leave their temporary file behind.
+        // NeoBandit: downloads cut short by the app being closed leave their temporary file behind.
         runCatching { deleteStaleDownloads(coresDirectory) }
 
         val abi = NativeLibraries.runtimeAbi(context)
-        // Lemuroid-S: a core is about twice its download once unzipped. Without room for it, fail
+        // NeoBandit: a core is about twice its download once unzipped. Without room for it, fail
         // right away as out of storage, instead of filling the storage up and failing then.
         val downloadSize = CoresRelease.downloadSize(abi, libFileName)
         if (downloadSize != null && coresDirectory.usableSpace < downloadSize * 2 + MIN_FREE_BYTES) {
@@ -133,7 +133,7 @@ class CoreUpdaterImpl(
         }
 
         val url = CoresRelease.coreUrl(abi, libFileName)
-        // Lemuroid-S: its own temporary name, as a game start and the core update may download it at once.
+        // NeoBandit: its own temporary name, as a game start and the core update may download it at once.
         val tempFile = File(coresDirectory, "$libFileName.${System.nanoTime()}.download")
         try {
             downloadZippedLibrary(url, tempFile)

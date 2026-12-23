@@ -61,7 +61,7 @@ class GameService : DaggerService() {
     }
 
     /**
-     * Lemuroid-S: from Android 15 a data sync service may run 6 hours a day. Past that, Android asks
+     * NeoBandit: from Android 15 a data sync service may run 6 hours a day. Past that, Android asks
      * it to stop and would crash the game if it didn't. The game keeps running without the
      * notification, and its pending saves still run in this process.
      */
@@ -91,7 +91,7 @@ class GameService : DaggerService() {
             val terminate: Boolean = false,
         )
 
-        // Lemuroid-S: unlimited, so a save task is never dropped.
+        // NeoBandit: unlimited, so a save task is never dropped.
         private val tasks = Channel<GameProcessTask>(capacity = Channel.UNLIMITED)
 
         fun startService(
@@ -110,7 +110,7 @@ class GameService : DaggerService() {
             Timber.i("GameService.schedule sent=%s", result.isSuccess)
         }
 
-        /** Lemuroid-S: run once when the game process closes, after every pending task. */
+        /** NeoBandit: run once when the game process closes, after every pending task. */
         @Volatile
         private var exitTask: (suspend () -> Unit)? = null
 
@@ -119,7 +119,7 @@ class GameService : DaggerService() {
         }
 
         /**
-         * Lemuroid-S: unloads the core before the process ends. Some cores write their files only then
+         * NeoBandit: unloads the core before the process ends. Some cores write their files only then
          * (FBNeo and MAME high scores and NVRAM...): ending the process first would lose them.
          */
         @Volatile

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: ControllerConfigsManager.kt, AutomaticControllerDetector.kt.
+// NeoBandit: ControllerConfigsManager.kt, AutomaticControllerDetector.kt.
 
 #ifndef LEMUROID_SHARED_CONTROLLERS_H
 #define LEMUROID_SHARED_CONTROLLERS_H

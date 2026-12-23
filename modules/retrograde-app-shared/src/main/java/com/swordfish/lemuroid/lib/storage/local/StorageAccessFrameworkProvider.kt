@@ -47,7 +47,7 @@ class StorageAccessFrameworkProvider(
     private fun traverseDirectoryEntries(rootUri: Uri): Flow<List<BaseStorageFile>> =
         flow {
             val directoryDocumentIds = mutableListOf<String>()
-            // The ROMs folder can be a picked folder or a subfolder inside one (e.g. Lemuroid-S/ROMS).
+            // The ROMs folder can be a picked folder or a subfolder inside one (e.g. NeoBandit/ROMS).
             val rootDocumentId =
                 if (DocumentsContract.isDocumentUri(context, rootUri)) {
                     DocumentsContract.getDocumentId(rootUri)
@@ -67,7 +67,7 @@ class StorageAccessFrameworkProvider(
                     }
                 if (result.isFailure) {
                     Timber.e(result.exceptionOrNull(), "Error while listing files")
-                    // Lemuroid-S: the ROMs folder itself can't be read (e.g. access was removed): stop,
+                    // NeoBandit: the ROMs folder itself can't be read (e.g. access was removed): stop,
                     // so the library isn't emptied as if the folder had no games.
                     if (currentDirectoryDocumentId == rootDocumentId) throw result.exceptionOrNull()!!
                     failedFolders++
@@ -107,7 +107,7 @@ class StorageAccessFrameworkProvider(
                 DocumentsContract.Document.COLUMN_SIZE,
                 DocumentsContract.Document.COLUMN_MIME_TYPE,
             )
-        // Lemuroid-S: a missing cursor means the folder can't be read (storage removed, folder gone),
+        // NeoBandit: a missing cursor means the folder can't be read (storage removed, folder gone),
         // not that it's empty: failing here keeps the library from being emptied.
         val cursor =
             context.contentResolver.query(childrenUri, projection, null, null, null)
@@ -120,8 +120,8 @@ class StorageAccessFrameworkProvider(
                 val mimeType = it.getString(3)
 
                 if (mimeType == DocumentsContract.Document.MIME_TYPE_DIR) {
-                    // Lemuroid-S: hidden folders and Lemuroid-S's own covers/saves/states folders
-                    // (when the ROMs folder is the Lemuroid-S folder itself) hold no games: thousands
+                    // NeoBandit: hidden folders and NeoBandit's own covers/saves/states folders
+                    // (when the ROMs folder is the NeoBandit folder itself) hold no games: thousands
                     // of cover images would only slow the scan down.
                     val name = documentName ?: ""
                     if (!name.startsWith(".") && name.lowercase() !in SKIPPED_FOLDERS) resultDirectories.add(documentId)

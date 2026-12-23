@@ -40,7 +40,7 @@ class StatesPreviewManager(
     }
 
     /**
-     * Lemuroid-S: previews are shown small (96 dp, cropped), and one is kept per slot of every game played,
+     * NeoBandit: previews are shown small (96 dp, cropped), and one is kept per slot of every game played,
      * so they're stored small: long side at most [MAX_STORED_SIZE_PX], JPEG quality [JPEG_QUALITY]
      * (a few KB each instead of 25-40 KB).
      */
@@ -86,7 +86,7 @@ class StatesPreviewManager(
     ) = "${game.fileName}.slot${index + 1}.jpg"
 
     /**
-     * Lemuroid-S: deletes previews nothing uses any more: of games no longer in the library ([games]), and
+     * NeoBandit: deletes previews nothing uses any more: of games no longer in the library ([games]), and
      * of states that were deleted. States are only judged deleted when their folder could be read.
      */
     fun removeUnused(

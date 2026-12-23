@@ -15,7 +15,7 @@
  *     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// Lemuroid-S: platform.h for Android.
+// NeoBandit: platform.h for Android.
 
 #include <android/log.h>
 #include <EGL/egl.h>

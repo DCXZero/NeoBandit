@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S, based on Lemuroid by Filippo Scognamiglio (StorageFilesMerger.kt).
+// NeoBandit, based on Lemuroid by Filippo Scognamiglio (StorageFilesMerger.kt).
 
 #include "filegroups.h"
 #include "../util/ascii.h"

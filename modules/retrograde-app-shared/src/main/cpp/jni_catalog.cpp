@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: JNI bridge for catalog/catalog (Kotlin: lib.nativelib.NativeCatalog).
+// NeoBandit: JNI bridge for catalog/catalog (Kotlin: lib.nativelib.NativeCatalog).
 
 #include <jni.h>
 

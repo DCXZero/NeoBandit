@@ -9,10 +9,10 @@ data class Bios(
     val systemID: SystemID,
     val externalCRC32: String? = null,
     val externalName: String? = null,
-    /** Lemuroid-S: other names the same file goes by (other emulators' names for it). */
+    /** NeoBandit: other names the same file goes by (other emulators' names for it). */
     val aliases: List<String> = emptyList(),
     /**
-     * Lemuroid-S: the sizes a good dump has, when known. A file matched by name only (its checksum
+     * NeoBandit: the sizes a good dump has, when known. A file matched by name only (its checksum
      * unknown) must have one of them, so an unrelated file with a common name ("firmware.bin") isn't taken.
      */
     val sizes: Set<Long>? = null,

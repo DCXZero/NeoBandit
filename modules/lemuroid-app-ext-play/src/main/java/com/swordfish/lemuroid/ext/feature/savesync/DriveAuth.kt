@@ -41,7 +41,7 @@ object DriveAuth {
     fun isConnected(context: Context): Boolean = accountEmail(context) != null
 
     /**
-     * Lemuroid-S: the Authorization API often doesn't say which account was picked. Asks Google for
+     * NeoBandit: the Authorization API often doesn't say which account was picked. Asks Google for
      * the account's email with the granted token (the "email" scope covers it) and remembers it.
      * Blocks: call it off the main thread.
      */

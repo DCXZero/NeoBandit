@@ -41,7 +41,7 @@ class GameMenuStatesViewModel(
         val description: String,
         val enabled: Boolean,
         val preview: Bitmap?,
-        /** Lemuroid-S: earlier autosaves, listed when the Autosave row is held. */
+        /** NeoBandit: earlier autosaves, listed when the Autosave row is held. */
         val backups: List<BackupEntry> = emptyList(),
     )
 
@@ -108,7 +108,7 @@ class GameMenuStatesViewModel(
                     StateEntry(index, title, description, isEnabled, preview)
                 }
 
-            // Lemuroid-S: earlier autosaves (Load menu only), offered by holding the Autosave row.
+            // NeoBandit: earlier autosaves (Load menu only), offered by holding the Autosave row.
             val backups =
                 if (disableMissingEntries) {
                     runCatching { statesManager.getAutoSaveBackupsInfo(game, coreID) }

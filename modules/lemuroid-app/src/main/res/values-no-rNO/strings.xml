@@ -41,7 +41,7 @@
     <string name="settings_bios_category_detected">Oppdaget</string>
     <string name="settings_bios_category_not_detected">Supportert</string>
     <string name="settings_title_reset_settings">Fabrikkgjennoppretting</string>
-    <string name="settings_description_reset_settings">Tilbakestill Lemuroid til fabrikkinnstillinger</string>
+    <string name="settings_description_reset_settings">Tilbakestill NeoBandit til fabrikkinnstillinger</string>
     <string name="settings_title_advanced_settings">Avanserte innstillinger</string>
     <string name="settings_description_advanced_settings">Vis avanserte innstillinger</string>
     <string name="settings_title_low_latency_audio">Foretrekk lyd med lav forsinkelse</string>
@@ -50,7 +50,7 @@
     <string name="settings_description_enable_rumble">Aktiver vibrasjon på støttede spill og kontrollere</string>
     <string name="settings_title_rumble_strength">Vibrasjonsstyrke</string>
     <string name="reset_settings_warning_message_title">Er du sikker?</string>
-    <string name="reset_settings_warning_message_description">Dette tilbakestiller Lemuroid-S til standardinnstillingene. Lagringene og tilstandene dine beholdes. Favoritter, spillhistorikk, egne navn og egne omslag slettes.</string>
+    <string name="reset_settings_warning_message_description">Dette tilbakestiller NeoBandit til standardinnstillingene. Lagringene og tilstandene dine beholdes. Favoritter, spillhistorikk, egne navn og egne omslag slettes.</string>
     <string name="settings_title_save_sync">Sky lagring</string>
     <string name="settings_description_save_sync">Sikkerhetskopier og synkroniser lagringer i skyen</string>
     <string name="settings_save_sync_refresh">Manuell synkronisering</string>
@@ -68,12 +68,12 @@
     <string name="game_context_menu_restart">Start på nytt</string>
     <string name="game_context_menu_create_shortcut">Legg til på startskjermen</string>
     <string name="home_notification_title">Aktiver varsler</string>
-    <string name="home_notification_message">Lemuroid bruker varsler for å fortelle deg når et spill eller en operasjon kjører i bakgrunnen.</string>
+    <string name="home_notification_message">NeoBandit bruker varsler for å fortelle deg når et spill eller en operasjon kjører i bakgrunnen.</string>
     <string name="home_notification_action">Aktiver</string>
     <string name="home_microphone_title">Aktiver mikrofon</string>
     <string name="home_microphone_action">Aktiver</string>
     <string name="home_empty_title">Velg ROM-katalog</string>
-    <string name="home_empty_message">Lemuroid trenger å skanne en mappe som inneholder ROM-filer.\nDette kan ta opptil noen få minutter.</string>
+    <string name="home_empty_message">NeoBandit trenger å skanne en mappe som inneholder ROM-filer.\nDette kan ta opptil noen få minutter.</string>
     <string name="game_menu_save">Lagre</string>
     <string name="game_menu_load">Last inn</string>
     <string name="game_menu_restart">Start på nytt</string>
@@ -106,13 +106,13 @@
     <string name="game_running_notification_title_alternative">Spillet kjører</string>
     <string name="game_running_notification_message">Husk å lagre fremgangen din</string>
     <string name="game_loader_error_gl_incompatible">Denne kjernen krever en OpenGL ES-versjon som ikke støttes av enheten din.</string>
-    <string name="game_loader_error_load_game">Noe gikk galt under innlasting av spillet ditt. Sørg for at ROMen støttes av Lemuroid og skann spillene dine på nytt.</string>
+    <string name="game_loader_error_load_game">Noe gikk galt under innlasting av spillet ditt. Sørg for at ROMen støttes av NeoBandit og skann spillene dine på nytt.</string>
     <string name="game_loader_error_save">Noe gikk galt med lagringsfilen din. Hvis problemet vedvarer, kan du prøve å deaktivere automatisk lagring.</string>
     <string name="game_loader_error_unsupported_architecture">Denne kjernen støttes ikke av enheten din.</string>
     <string name="game_loader_error_generic">Noe gikk galt. Prøv følgende:\n
         \n\u2022 Deaktiver automatisk lagring og start spillet på nytt
         \n\u2022 Gå inn i Android-innstillinger og tøm appbufferen
-        \n\u2022 Gå inn i Lemuroid-innstillinger og utfør en fabrikkgjenoppretting
+        \n\u2022 Gå inn i NeoBandit-innstillinger og utfør en fabrikkgjenoppretting
         \n\n Hvis ingen av de ovennevnte alternativene fungerer, kan det være mulig at dette spillet / kjernen ikke støttes av denne enheten.
     </string>
     <string name="game_loader_error_missing_bios">Det ser ut som om du mangler nødvendig BIOS. Legg dem i ROM-katalogen din og skann på nytt. Påkrevde filer: %1$s</string>
@@ -136,18 +136,18 @@
     <string name="tv_game_message_missing_gamepad">Spillkontroller er påkrevd for å spille. Vennligst koble til en.</string>
     <string name="game_interactory_busy">Vent på at pågående operasjoner fullføres</string>
     <string name="mobile_settings_help">Hjelp</string>
-    <string name="lemuroid_help_content"><![CDATA[        <b>&#8226;Hvordan bruker jeg Lemuroid?</b><br/>
-        Kopier alle ROM-filene dine til en mappe på enheten din og velg denne mappen i Lemuroid. Undermapper i denne mappen støttes også. Etter at skanningen er fullført, skal du se spillene dine.<br/><br/>
+    <string name="lemuroid_help_content"><![CDATA[        <b>&#8226;Hvordan bruker jeg NeoBandit?</b><br/>
+        Kopier alle ROM-filene dine til en mappe på enheten din og velg denne mappen i NeoBandit. Undermapper i denne mappen støttes også. Etter at skanningen er fullført, skal du se spillene dine.<br/><br/>
         <b>&#8226;Hvorfor blir ikke spillene mine oppdaget?</b><br/>
         Hvis spillene dine er komprimerte, kan du prøve å pakke de ut. Hvis dette ikke fungerer, kan du prøve å legge ROM-filene i separate mapper, en for hvert system, med følgende navn: $SYSTEMS.
     ]]></string>
     <string name="lemuroid_crash_disclamer">Det ser ut til at Libretro-kjernen har støtt på et uventet problem. Hvis dette vedvarer, kan du prøve følgende:\n
         \n\u2022 Deaktiver automatisk lagring og start spillet på nytt
         \n\u2022 Gå til Android-innstillinger og tøm appbufferen
-        \n\u2022 Gå til Lemuroid-innstillinger og utfør en fabrikkgjenoppretting
+        \n\u2022 Gå til NeoBandit-innstillinger og utfør en fabrikkgjenoppretting
         \n\n Hvis ingen av disse fungerer, kan det hende at denne spillkjernen ikke støttes av enheten din.
     </string>
-    <string name="error_message_incompatible_state">Denne lagrede tilstand er ikke kompatibel med gjeldende kjerneversjon. Vennligst last inn den nyeste lagringen inne i spillet, eller bruk en tidligere versjon av Lemuroid.</string>
+    <string name="error_message_incompatible_state">Denne lagrede tilstand er ikke kompatibel med gjeldende kjerneversjon. Vennligst last inn den nyeste lagringen inne i spillet, eller bruk en tidligere versjon av NeoBandit.</string>
     <string name="shader_filter_names_auto">Auto</string>
     <string name="shader_filter_names_sharp">Skarp (Nearest)</string>
     <string name="shader_filter_names_smooth">Myk (Bilinear)</string>
@@ -163,7 +163,7 @@
     <string name="tilt_configuration_buttons_l_r">L - R</string>
     <string name="tilt_configuration_buttons_l1_r1">L1 - R1</string>
     <string name="tilt_configuration_buttons_l2_r2">L2 - R2</string>
-    <!-- Lemuroid-S -->
+    <!-- NeoBandit -->
     <string name="home_frequently_played">Spilles ofte</string>
     <string name="settings_category_fast_forward">Hurtigspoling</string>
     <string name="settings_title_fast_forward_speed">Hastighet for hurtigspoling</string>
@@ -180,13 +180,13 @@
     <string name="update_frequency_weekly">Ukentlig</string>
     <string name="update_frequency_monthly">Månedlig</string>
     <string name="settings_title_check_updates">Se etter oppdateringer nå</string>
-    <string name="settings_description_check_updates">Se etter en nyere versjon av Lemuroid-S</string>
+    <string name="settings_description_check_updates">Se etter en nyere versjon av NeoBandit</string>
     <string name="update_checking">Ser etter oppdateringer…</string>
-    <string name="update_up_to_date">Lemuroid-S er oppdatert</string>
-    <string name="update_available_title">Lemuroid-S %1$s er tilgjengelig</string>
+    <string name="update_up_to_date">NeoBandit er oppdatert</string>
+    <string name="update_available_title">NeoBandit %1$s er tilgjengelig</string>
     <string name="update_action">Oppdater</string>
     <string name="update_later">Senere</string>
-    <string name="update_downloading">Laster ned Lemuroid-S %1$s…</string>
+    <string name="update_downloading">Laster ned NeoBandit %1$s…</string>
     <string name="update_download_failed">Kunne ikke laste ned oppdateringen. Åpner GitHub i stedet.</string>
     <string name="settings_title_language">Språk</string>
     <string name="settings_description_language">Velg språket til appen uavhengig av språket på enheten</string>
@@ -200,44 +200,44 @@
     <string name="game_menu_fast_forward_speed">Hastighet for hurtigspoling</string>
     <string name="settings_category_library">Bibliotek</string>
     <string name="settings_category_saves">Lagrede spill</string>
-    <string name="main_folder_not_set">Ikke valgt: velg hvor Lemuroid-S-mappen skal ligge</string>
-    <string name="main_folder_setting_title">Lemuroid-S-mappen</string>
-    <string name="main_folder_card_title">Opprett Lemuroid-S-mappen</string>
-    <string name="main_folder_card_message">Hovedmappen Lemuroid-S lagrer ROM-filene dine (valgfritt), lagrede spill og omslag.</string>
+    <string name="main_folder_not_set">Ikke valgt: velg hvor NeoBandit-mappen skal ligge</string>
+    <string name="main_folder_setting_title">NeoBandit-mappen</string>
+    <string name="main_folder_card_title">Opprett NeoBandit-mappen</string>
+    <string name="main_folder_card_message">Hovedmappen NeoBandit lagrer ROM-filene dine (valgfritt), lagrede spill og omslag.</string>
     <string name="main_folder_card_action">Opprett mappe</string>
-    <string name="main_folder_dialog_message">På grunn av begrensninger i Androids filsystem må hovedmappen Lemuroid-S opprettes manuelt.\n\nOpprett en mappe som heter Lemuroid-S, eller velg hvor den skal opprettes, og trykk deretter på Bruk denne mappen.</string>
+    <string name="main_folder_dialog_message">På grunn av begrensninger i Androids filsystem må hovedmappen NeoBandit opprettes manuelt.\n\nOpprett en mappe som heter NeoBandit, eller velg hvor den skal opprettes, og trykk deretter på Bruk denne mappen.</string>
     <string name="main_folder_dialog_ok">OK</string>
     <string name="main_folder_failed">Denne mappen kan ikke brukes. Opprett eller velg en annen.</string>
-    <string name="main_folder_required">Velg Lemuroid-S-mappen først</string>
-    <string name="main_folder_lost_title">Får ikke tilgang til Lemuroid-S-mappen</string>
-    <string name="main_folder_lost_message">De lagrede spillene, ROM-filene og omslagene dine ligger i Lemuroid-S-mappen, men Android lar ikke lenger Lemuroid-S åpne den. Den kan ha blitt flyttet, gitt nytt navn eller slettet, eller tilgangen kan ha blitt fjernet.\n\nVelg Lemuroid-S-mappen på nytt for å fortsette å spille. Ingenting går tapt i mellomtiden.</string>
+    <string name="main_folder_required">Velg NeoBandit-mappen først</string>
+    <string name="main_folder_lost_title">Får ikke tilgang til NeoBandit-mappen</string>
+    <string name="main_folder_lost_message">De lagrede spillene, ROM-filene og omslagene dine ligger i NeoBandit-mappen, men Android lar ikke lenger NeoBandit åpne den. Den kan ha blitt flyttet, gitt nytt navn eller slettet, eller tilgangen kan ha blitt fjernet.\n\nVelg NeoBandit-mappen på nytt for å fortsette å spille. Ingenting går tapt i mellomtiden.</string>
     <string name="main_folder_lost_action">Velg mappe</string>
     <string name="select_roms_folder">Velg ROM-mappe</string>
-    <string name="folder_option_main">Lemuroid-S-mappen</string>
+    <string name="folder_option_main">NeoBandit-mappen</string>
     <string name="folder_option_custom">Velg en annen mappe…</string>
     <string name="roms_option_custom">Egen mappe</string>
-    <string name="roms_option_main">Lemuroid-S-mappen</string>
+    <string name="roms_option_main">NeoBandit-mappen</string>
     <string name="import_saves_confirm_title">Importer lagrede spill fra andre emulatorer</string>
-    <string name="import_saves_confirm_warning">Eksisterende lagrede spill i Lemuroid-S kan bli overskrevet.</string>
+    <string name="import_saves_confirm_warning">Eksisterende lagrede spill i NeoBandit kan bli overskrevet.</string>
     <string name="import_saves_confirm_message">Velg hvor du vil importere fra:</string>
     <string name="import_source_retroarch_description">Trykk på «Bruk denne mappen» i RetroArch-mappen.</string>
     <string name="import_source_folder">Mappe</string>
     <string name="import_source_zip">ZIP-fil</string>
     <string name="import_saves_started">Importerer lagrede spill…</string>
     <string name="import_covers_title">Importer omslag fra RetroArch</string>
-    <string name="import_covers_description">Kopierer omslag fra RetroArchs thumbnails-mappe til Lemuroid-S-mappen</string>
+    <string name="import_covers_description">Kopierer omslag fra RetroArchs thumbnails-mappe til NeoBandit-mappen</string>
     <string name="import_covers_running">Importerer omslag…</string>
     <string name="import_covers_result">%1$d omslag ble importert fra RetroArch.</string>
-    <string name="import_covers_failed">Fant ikke RetroArchs thumbnails-mappe, eller Lemuroid-S-mappen er ikke konfigurert.</string>
-    <string name="first_launch_setup_title">Velkommen til Lemuroid-S</string>
+    <string name="import_covers_failed">Fant ikke RetroArchs thumbnails-mappe, eller NeoBandit-mappen er ikke konfigurert.</string>
+    <string name="first_launch_setup_title">Velkommen til NeoBandit</string>
     <string name="first_launch_setup_message">Still inn noen ting før du begynner. Du kan åpne dette igjen under Innstillinger > Avanserte innstillinger.</string>
     <string name="first_launch_setup_step_done">Ferdig</string>
     <string name="first_launch_setup_not_now">Ikke nå</string>
     <string name="shader_filter_names_hd">HD-modus (Oppskalering)</string>
     <string name="hd_mode_title">HD-modus</string>
-    <string name="settings_description_tv_first_launch_setup">Åpner oppsettet igjen: Lemuroid-S-mappen, ROM-mappen og import av lagrede spill</string>
-    <string name="tv_setup_title">Lemuroid-S på denne TV-en</string>
-    <string name="tv_setup_app_folder_message">Denne TV-en har ingen mappevelger, så Lemuroid-S bruker sin egen mappe. Kopier spillene dine til mappen for hver konsoll:</string>
+    <string name="settings_description_tv_first_launch_setup">Åpner oppsettet igjen: NeoBandit-mappen, ROM-mappen og import av lagrede spill</string>
+    <string name="tv_setup_title">NeoBandit på denne TV-en</string>
+    <string name="tv_setup_app_folder_message">Denne TV-en har ingen mappevelger, så NeoBandit bruker sin egen mappe. Kopier spillene dine til mappen for hver konsoll:</string>
     <string name="tv_setup_console_folder">konsoll</string>
     <string name="tv_setup_app_folder_how">For eksempel «snes» for Super Nintendo eller «psx» for PlayStation. Kopier dem fra en datamaskin via USB eller med adb push. Legg BIOS-filer i hvilken som helst av disse mappene. Lagrede spill og states ligger også i appens mappe og slettes hvis du avinstallerer appen.</string>
     <string name="tv_setup_browse_message">Denne TV-en kan også bruke en mappe du velger et annet sted på lagringsplassen.</string>
@@ -254,7 +254,7 @@
     <string name="settings_title_import_saves">Importer lagrede spill</string>
     <string name="settings_description_import_saves">Fra RetroArch eller andre emulatorer</string>
     <string name="import_saves_result">%1$d lagrede spill og %2$d states ble importert. %3$d ble hoppet over (allerede oppdatert eller uleselig).</string>
-    <string name="import_saves_failed">Fant ingen lagrede spill der, eller Lemuroid-S-mappen er ikke konfigurert.</string>
+    <string name="import_saves_failed">Fant ingen lagrede spill der, eller NeoBandit-mappen er ikke konfigurert.</string>
     <string name="settings_title_show_framerate">Vis FPS</string>
     <string name="settings_title_periodic_autosave">Autolagring under spilling</string>
     <string name="periodic_autosave_names_off">Av</string>
@@ -280,7 +280,7 @@
     <string name="game_context_menu_add_custom_artwork">Legg til eget omslag</string>
     <string name="game_context_menu_remove_custom_artwork">Fjern eget omslag</string>
     <string name="game_context_menu_custom_name_dialog_title">Angi eget navn</string>
-    <string name="home_roms_main_action">Lemuroid-S-mappen</string>
+    <string name="home_roms_main_action">NeoBandit-mappen</string>
     <string name="game_menu_state_autosave">Autolagring</string>
     <string name="game_menu_orientation">Skjermretning</string>
     <string name="game_orientation_auto">System (følger enheten)</string>
@@ -292,7 +292,7 @@
     <string name="settings_description_menus_portrait">Appens menyer alltid i stående modus, også når spill er satt til liggende</string>
     <string name="game_menu_state_autosave_automatic">Lagret automatisk</string>
     <string name="saves_import_notification_title">Importerer lagrede spill</string>
-    <string name="saves_import_notification_message">Kopierer lagrede spill og states til Lemuroid-S</string>
+    <string name="saves_import_notification_message">Kopierer lagrede spill og states til NeoBandit</string>
     <string name="library_result_title">Biblioteket er gjennomsøkt</string>
     <string name="library_result_message">%1$d spill i biblioteket (%2$d nye).</string>
     <string name="library_failed_title">Gjennomsøkingen av biblioteket mislyktes</string>
@@ -301,7 +301,7 @@
     <string name="covers_import_result_title">Omslag importert</string>
     <string name="covers_import_failed_title">Import av omslag mislyktes</string>
     <string name="covers_import_notification_title">Importerer spillomslag</string>
-    <string name="covers_import_notification_message">Kopierer omslag til Lemuroid-S-mappen</string>
+    <string name="covers_import_notification_message">Kopierer omslag til NeoBandit-mappen</string>
     <string name="game_interactor_notification_permission_required">Slå på varsler fra Hjem for å fortsette</string>
     <string name="game_process_another_game_running">Lukk det nåværende spillet før du starter et annet</string>
     <string name="viewport_alignment_names_top">Øverst</string>
@@ -310,13 +310,13 @@
     <string name="game_busy">Vent litt…</string>
     <string name="game_saving_previous">Lagrer det siste spillet ditt…</string>
     <string name="setup_microphone_message">For Nintendo DS og alle spill som bruker den.</string>
-    <string name="autosave_import_warning">Spill fortsetter fra siste autolagring, som også inneholder spillets egen lagring. Hvis du selv kopierer lagringer fra andre emulatorer til Lemuroid-S, må du kanskje slå dette av slik at spillene bruker dem. Importer lagringer tar seg av dette selv.</string>
+    <string name="autosave_import_warning">Spill fortsetter fra siste autolagring, som også inneholder spillets egen lagring. Hvis du selv kopierer lagringer fra andre emulatorer til NeoBandit, må du kanskje slå dette av slik at spillene bruker dem. Importer lagringer tar seg av dette selv.</string>
     <string name="view_layout_large_tiles">Store fliser</string>
     <string name="view_layout_small_tiles">Små fliser</string>
     <string name="view_layout_list">Liste</string>
     <string name="downloads_title">Last ned ressurser</string>
     <string name="downloads_description">Last ned emulatorkjerner, omslag og juksekoder for spillene dine nå</string>
-    <string name="downloads_message">Lemuroid-S laster ned emulatorkjerner, omslag og juksekoder når de trengs. Du kan laste dem ned nå, via Wi-Fi så mobildata ikke brukes.</string>
+    <string name="downloads_message">NeoBandit laster ned emulatorkjerner, omslag og juksekoder når de trengs. Du kan laste dem ned nå, via Wi-Fi så mobildata ikke brukes.</string>
     <string name="downloads_covers">Omslag for alle spill</string>
     <string name="downloads_all_cores">Alle kjerner</string>
     <string name="downloads_core_installed">Lastet ned</string>
@@ -339,7 +339,7 @@
     <string name="core_downloading">Laster ned kjernen %1$s…</string>
     <string name="core_download_failed">Kunne ikke laste ned kjernen. Sjekk tilkoblingen og prøv igjen.</string>
     <string name="shader_filter_names_scale2x">Finere piksler (Scale2x)</string>
-    <string name="setup_data_saver_message">Lemuroid-S laster ned spillomslag og emulatorkjerner når de trengs. Med datasparing på lastes de bare ned over Wi-Fi, slik at mobildata ikke brukes. Du kan endre dette senere i Innstillinger.</string>
+    <string name="setup_data_saver_message">NeoBandit laster ned spillomslag og emulatorkjerner når de trengs. Med datasparing på lastes de bare ned over Wi-Fi, slik at mobildata ikke brukes. Du kan endre dette senere i Innstillinger.</string>
     <string name="data_saver_turn_on">Slå på</string>
     <string name="data_saver_turn_off">Slå av</string>
     <string name="settings_title_video_filter_per_system">Videofilter per system</string>
@@ -366,7 +366,7 @@
     <string name="about_report_problem">Rapporter et problem</string>
     <string name="about_report_problem_description">Opprett en sak på GitHub</string>
     <string name="about_credits">Takk til</string>
-    <string name="about_credits_lemuroid">Lemuroid-S bygger på Lemuroid av Swordfish90 og bidragsyterne</string>
+    <string name="about_credits_lemuroid">NeoBandit bygger på Lemuroid av Swordfish90 og bidragsyterne</string>
     <string name="about_credits_libretro">Emulatorkjerner, spilldatabaser og omslag fra libretro og deres forfattere</string>
     <string name="about_cores">Emulatorkjerner</string>
     <string name="about_license_noncommercial">Gratis for ikke-kommersiell bruk</string>
@@ -481,7 +481,7 @@
     <string name="tv_all_settings">Alle innstillinger</string>
     <string name="tv_choose_roms_folder">Velg ROM-mappe</string>
     <string name="tv_exit">Avslutt</string>
-    <string name="tv_exit_title">Avslutte Lemuroid-S?</string>
+    <string name="tv_exit_title">Avslutte NeoBandit?</string>
     <string name="tv_home_nothing_yet">Spill du spiller og favorittene dine vises her.</string>
     <string name="tv_library_empty">Ingen spill ennå. Velg ROM-mappen din eller søk på nytt.</string>
     <string name="tv_no_file_picker">Denne TV-en har ingen filvelger for bilder</string>
@@ -491,8 +491,8 @@
         <item quantity="one">%1$d spill</item>
         <item quantity="other">%1$d spill</item>
     </plurals>
-    <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
-    <string name="documents_root_title">Lemuroid-S lagrede spill</string>
+    <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
+    <string name="documents_root_title">NeoBandit lagrede spill</string>
     <string name="documents_core_saves">Kjernenes lagrede spill</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Detaljert</string>

@@ -28,7 +28,7 @@ class PendingOperationsMonitor(
         SAVES_IMPORT(SavesImportWork.UNIQUE_WORK_ID, false),
         COVERS_IMPORT(CoversImportWork.UNIQUE_WORK_ID, false),
 
-        // Lemuroid-S: saves left in app storage moving into the SAVES folder (at start-up).
+        // NeoBandit: saves left in app storage moving into the SAVES folder (at start-up).
         SAVES_MOVE(SavesMoveWork.UNIQUE_WORK_ID, false),
     }
 
@@ -48,7 +48,7 @@ class PendingOperationsMonitor(
         )
 
     /**
-     * Lemuroid-S: work a game has to wait for, as it writes the save files a game loads. Core updates
+     * NeoBandit: work a game has to wait for, as it writes the save files a game loads. Core updates
      * and library scans don't hold games back: a missing core is asked for when the game starts.
      */
     fun gameLaunchBlocked(): Flow<Boolean> =
@@ -80,7 +80,7 @@ class PendingOperationsMonitor(
             .map { if (operation.isPeriodic) isPeriodicJobRunning(it) else isJobRunning(it) }
 
     private fun isJobRunning(workInfos: List<WorkInfo>): Boolean {
-        // Lemuroid-S: work waiting for a network (Wi-Fi, or offline) isn't running and mustn't
+        // NeoBandit: work waiting for a network (Wi-Fi, or offline) isn't running and mustn't
         // show as busy or block games meanwhile.
         return workInfos.any {
             it.state == WorkInfo.State.RUNNING ||

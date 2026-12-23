@@ -36,7 +36,7 @@ Variable JavaUtils::variableFromJava(JNIEnv *env, jobject obj) {
     jfieldID jKeyField = env->GetFieldID(variableClass, "key", "Ljava/lang/String;");
     jfieldID jValueField = env->GetFieldID(variableClass, "value", "Ljava/lang/String;");
 
-    // Lemuroid-S: the references are freed: older Androids allow 512 at a time, less than the options
+    // NeoBandit: the references are freed: older Androids allow 512 at a time, less than the options
     // of the biggest cores need.
     auto jKey = (jstring) env->GetObjectField(obj, jKeyField);
     auto jValue = (jstring) env->GetObjectField(obj, jValueField);

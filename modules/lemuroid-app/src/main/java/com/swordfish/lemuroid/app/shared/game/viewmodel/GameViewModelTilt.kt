@@ -45,7 +45,7 @@ class GameViewModelTilt(
         tiltConfiguration.value = configuration
     }
 
-    /** Lemuroid-S: measures the resting position again, from how the device is held next. */
+    /** NeoBandit: measures the resting position again, from how the device is held next. */
     fun center() = tiltSensor.recenter()
 
     /** What the tilt plays on the touch controls (nothing while it's off). */

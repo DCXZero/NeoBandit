@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: turns fingers into buttons, d-pads and sticks.
+// NeoBandit: turns fingers into buttons, d-pads and sticks.
 // Ideas from RetroArch's touch overlay (GPL-3.0: fingers that slide between buttons, touch areas
 // that hold on, near misses) and PadKit (Apache 2.0: which part of a control a finger is on).
 

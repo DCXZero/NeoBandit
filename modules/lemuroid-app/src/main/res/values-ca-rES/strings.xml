@@ -75,7 +75,7 @@
     <string name="tv_home_section_settings">Configuració</string>
     <string name="tv_search_results">Jocs</string>
     <string name="mobile_settings_help">Ajuda</string>
-    <!-- Lemuroid-S -->
+    <!-- NeoBandit -->
     <string name="home_frequently_played">Jugats sovint</string>
     <string name="settings_category_fast_forward">Avançament ràpid</string>
     <string name="settings_title_fast_forward_speed">Velocitat d\'avançament ràpid</string>
@@ -92,13 +92,13 @@
     <string name="update_frequency_weekly">Cada setmana</string>
     <string name="update_frequency_monthly">Cada mes</string>
     <string name="settings_title_check_updates">Cerca actualitzacions ara</string>
-    <string name="settings_description_check_updates">Cerca una versió més nova de Lemuroid-S</string>
+    <string name="settings_description_check_updates">Cerca una versió més nova de NeoBandit</string>
     <string name="update_checking">S\'estan cercant actualitzacions…</string>
-    <string name="update_up_to_date">Lemuroid-S està actualitzat</string>
-    <string name="update_available_title">Lemuroid-S %1$s està disponible</string>
+    <string name="update_up_to_date">NeoBandit està actualitzat</string>
+    <string name="update_available_title">NeoBandit %1$s està disponible</string>
     <string name="update_action">Actualitza</string>
     <string name="update_later">Més tard</string>
-    <string name="update_downloading">S\'està baixant Lemuroid-S %1$s…</string>
+    <string name="update_downloading">S\'està baixant NeoBandit %1$s…</string>
     <string name="update_download_failed">No s\'ha pogut baixar l\'actualització. S\'obrirà GitHub.</string>
     <string name="settings_title_language">Idioma</string>
     <string name="settings_description_language">Tria l\'idioma de l\'aplicació, independent del del dispositiu</string>
@@ -112,44 +112,44 @@
     <string name="game_menu_fast_forward_speed">Velocitat d\'avançament ràpid</string>
     <string name="settings_category_library">Biblioteca</string>
     <string name="settings_category_saves">Partides desades</string>
-    <string name="main_folder_not_set">No definida: tria on va la carpeta Lemuroid-S</string>
-    <string name="main_folder_setting_title">Carpeta Lemuroid-S</string>
-    <string name="main_folder_card_title">Crea la carpeta Lemuroid-S</string>
-    <string name="main_folder_card_message">La carpeta principal Lemuroid-S desa les teves ROM (opcional), partides desades i caràtules.</string>
+    <string name="main_folder_not_set">No definida: tria on va la carpeta NeoBandit</string>
+    <string name="main_folder_setting_title">Carpeta NeoBandit</string>
+    <string name="main_folder_card_title">Crea la carpeta NeoBandit</string>
+    <string name="main_folder_card_message">La carpeta principal NeoBandit desa les teves ROM (opcional), partides desades i caràtules.</string>
     <string name="main_folder_card_action">Crea la carpeta</string>
-    <string name="main_folder_dialog_message">Per les limitacions del sistema de fitxers d\'Android, la carpeta principal Lemuroid-S s\'ha de crear a mà.\n\nCrea una carpeta anomenada Lemuroid-S o tria on vols crear-la i toca Utilitza aquesta carpeta.</string>
+    <string name="main_folder_dialog_message">Per les limitacions del sistema de fitxers d\'Android, la carpeta principal NeoBandit s\'ha de crear a mà.\n\nCrea una carpeta anomenada NeoBandit o tria on vols crear-la i toca Utilitza aquesta carpeta.</string>
     <string name="main_folder_dialog_ok">D\'acord</string>
     <string name="main_folder_failed">No es pot fer servir aquesta carpeta. Crea\'n o tria\'n una altra.</string>
-    <string name="main_folder_required">Primer tria la carpeta Lemuroid-S</string>
-    <string name="main_folder_lost_title">No es pot accedir a la carpeta Lemuroid-S</string>
-    <string name="main_folder_lost_message">Les partides desades, les ROM i les caràtules són a la carpeta Lemuroid-S, però Android ja no permet que Lemuroid-S l\'obri. Potser s\'ha mogut, canviat de nom o suprimit, o s\'ha retirat l\'accés.\n\nTorna a triar la carpeta Lemuroid-S per continuar jugant. Mentrestant no es perd res.</string>
+    <string name="main_folder_required">Primer tria la carpeta NeoBandit</string>
+    <string name="main_folder_lost_title">No es pot accedir a la carpeta NeoBandit</string>
+    <string name="main_folder_lost_message">Les partides desades, les ROM i les caràtules són a la carpeta NeoBandit, però Android ja no permet que NeoBandit l\'obri. Potser s\'ha mogut, canviat de nom o suprimit, o s\'ha retirat l\'accés.\n\nTorna a triar la carpeta NeoBandit per continuar jugant. Mentrestant no es perd res.</string>
     <string name="main_folder_lost_action">Tria la carpeta</string>
     <string name="select_roms_folder">Selecciona la carpeta de ROM</string>
-    <string name="folder_option_main">Carpeta Lemuroid-S</string>
+    <string name="folder_option_main">Carpeta NeoBandit</string>
     <string name="folder_option_custom">Tria una altra carpeta…</string>
     <string name="roms_option_custom">Carpeta personalitzada</string>
-    <string name="roms_option_main">Carpeta Lemuroid-S</string>
+    <string name="roms_option_main">Carpeta NeoBandit</string>
     <string name="import_saves_confirm_title">Importa partides d\'altres emuladors</string>
-    <string name="import_saves_confirm_warning">Es poden sobreescriure partides desades de Lemuroid-S.</string>
+    <string name="import_saves_confirm_warning">Es poden sobreescriure partides desades de NeoBandit.</string>
     <string name="import_saves_confirm_message">Tria d\'on vols importar:</string>
     <string name="import_source_retroarch_description">Toca \"Utilitza aquesta carpeta\" a la carpeta de RetroArch.</string>
     <string name="import_source_folder">Carpeta</string>
     <string name="import_source_zip">Fitxer ZIP</string>
     <string name="import_saves_started">S\'estan important les partides…</string>
     <string name="import_covers_title">Importa caràtules de RetroArch</string>
-    <string name="import_covers_description">Copia les caràtules de la carpeta thumbnails de RetroArch a la carpeta Lemuroid-S</string>
+    <string name="import_covers_description">Copia les caràtules de la carpeta thumbnails de RetroArch a la carpeta NeoBandit</string>
     <string name="import_covers_running">S\'estan important les caràtules…</string>
     <string name="import_covers_result">S\'han importat %1$d caràtules de RetroArch.</string>
-    <string name="import_covers_failed">No s\'ha trobat la carpeta thumbnails de RetroArch, o la carpeta Lemuroid-S no està configurada.</string>
-    <string name="first_launch_setup_title">Et donem la benvinguda a Lemuroid-S</string>
+    <string name="import_covers_failed">No s\'ha trobat la carpeta thumbnails de RetroArch, o la carpeta NeoBandit no està configurada.</string>
+    <string name="first_launch_setup_title">Et donem la benvinguda a NeoBandit</string>
     <string name="first_launch_setup_message">Configura algunes coses abans de començar. Pots tornar a obrir això des de Configuració > Configuració avançada.</string>
     <string name="first_launch_setup_step_done">Fet</string>
     <string name="first_launch_setup_not_now">Ara no</string>
     <string name="shader_filter_names_hd">Mode HD (Augment de resolució)</string>
     <string name="hd_mode_title">Mode HD</string>
-    <string name="settings_description_tv_first_launch_setup">Torna a obrir la configuració: carpeta Lemuroid-S, carpeta de ROM i importació de partides</string>
-    <string name="tv_setup_title">Lemuroid-S en aquest televisor</string>
-    <string name="tv_setup_app_folder_message">Aquest televisor no té selector de carpetes, així que Lemuroid-S fa servir la seva pròpia carpeta. Copia els jocs a la carpeta de cada consola:</string>
+    <string name="settings_description_tv_first_launch_setup">Torna a obrir la configuració: carpeta NeoBandit, carpeta de ROM i importació de partides</string>
+    <string name="tv_setup_title">NeoBandit en aquest televisor</string>
+    <string name="tv_setup_app_folder_message">Aquest televisor no té selector de carpetes, així que NeoBandit fa servir la seva pròpia carpeta. Copia els jocs a la carpeta de cada consola:</string>
     <string name="tv_setup_console_folder">consola</string>
     <string name="tv_setup_app_folder_how">Per exemple, \"snes\" per a Super Nintendo o \"psx\" per a PlayStation. Copia\'ls des d\'un ordinador per USB o amb adb push. Posa els fitxers BIOS a qualsevol d\'aquestes carpetes. Les partides i els estats també es desen a la carpeta de l\'aplicació i s\'esborren si desinstal·les l\'aplicació.</string>
     <string name="tv_setup_browse_message">Aquest televisor també pot fer servir una carpeta que triïs en un altre lloc de l\'emmagatzematge.</string>
@@ -166,7 +166,7 @@
     <string name="settings_title_import_saves">Importa partides</string>
     <string name="settings_description_import_saves">Des de RetroArch o altres emuladors</string>
     <string name="import_saves_result">S\'han importat %1$d partides desades i %2$d estats. %3$d omesos (ja actualitzats o il·legibles).</string>
-    <string name="import_saves_failed">No s\'hi han trobat partides, o la carpeta Lemuroid-S no està configurada.</string>
+    <string name="import_saves_failed">No s\'hi han trobat partides, o la carpeta NeoBandit no està configurada.</string>
     <string name="settings_title_show_framerate">Mostra els FPS</string>
     <string name="settings_title_periodic_autosave">Desament automàtic mentre jugues</string>
     <string name="periodic_autosave_names_off">Desactivat</string>
@@ -192,7 +192,7 @@
     <string name="game_context_menu_add_custom_artwork">Afegeix una caràtula personalitzada</string>
     <string name="game_context_menu_remove_custom_artwork">Elimina la caràtula personalitzada</string>
     <string name="game_context_menu_custom_name_dialog_title">Nom personalitzat</string>
-    <string name="home_roms_main_action">Carpeta Lemuroid-S</string>
+    <string name="home_roms_main_action">Carpeta NeoBandit</string>
     <string name="game_menu_state_autosave">Desament automàtic</string>
     <string name="game_menu_orientation">Orientació de la pantalla</string>
     <string name="game_orientation_auto">Sistema (segons el dispositiu)</string>
@@ -204,7 +204,7 @@
     <string name="settings_description_menus_portrait">Menús de l\'aplicació sempre en vertical, fins i tot quan els jocs estan en horitzontal</string>
     <string name="game_menu_state_autosave_automatic">Desat automàticament</string>
     <string name="saves_import_notification_title">S\'estan important les partides</string>
-    <string name="saves_import_notification_message">S\'estan copiant partides i estats a Lemuroid-S</string>
+    <string name="saves_import_notification_message">S\'estan copiant partides i estats a NeoBandit</string>
     <string name="library_result_title">Cerca a la biblioteca acabada</string>
     <string name="library_result_message">%1$d jocs a la biblioteca (%2$d nous).</string>
     <string name="library_failed_title">Ha fallat la cerca a la biblioteca</string>
@@ -213,15 +213,15 @@
     <string name="covers_import_result_title">Caràtules importades</string>
     <string name="covers_import_failed_title">Ha fallat la importació de caràtules</string>
     <string name="covers_import_notification_title">S\'estan important les caràtules</string>
-    <string name="covers_import_notification_message">S\'estan copiant caràtules a la carpeta Lemuroid-S</string>
+    <string name="covers_import_notification_message">S\'estan copiant caràtules a la carpeta NeoBandit</string>
     <string name="game_interactor_notification_permission_required">Activa les notificacions des d\'Inici per continuar</string>
     <string name="game_process_another_game_running">Tanca el joc actual abans d\'iniciar-ne un altre</string>
     <string name="viewport_alignment_names_top">A dalt</string>
     <string name="viewport_alignment_names_center">Al centre</string>
     <string name="viewport_alignment_names_bottom">A baix</string>
-    <!-- Lemuroid-S -->
+    <!-- NeoBandit -->
     <string name="game_page_search_suggestion">Cerca jocs</string>
-    <string name="settings_description_enable_autosave">Desa automàticament en tancar el joc o sortir de Lemuroid-S</string>
+    <string name="settings_description_enable_autosave">Desa automàticament en tancar el joc o sortir de NeoBandit</string>
     <string name="settings_title_tilt_sensitivity">Sensibilitat del sensor d\'inclinació</string>
     <string name="settings_title_hd_quality">Qualitat del mode HD</string>
     <string name="settings_description_hd_quality">Ajusta la qualitat del mode HD</string>
@@ -230,12 +230,12 @@
     <string name="settings_gamepad_title_reset_bindings">Restableix les assignacions</string>
     <string name="settings_gamepad_reset_bindings_message">Vols restablir totes les assignacions dels comandaments?</string>
     <string name="settings_description_display_bios_info">Mostra els fitxers BIOS detectats i compatibles</string>
-    <string name="settings_description_reset_settings">Restableix la configuració de fàbrica de Lemuroid</string>
+    <string name="settings_description_reset_settings">Restableix la configuració de fàbrica de NeoBandit</string>
     <string name="settings_title_low_latency_audio">Prefereix àudio de baixa latència</string>
     <string name="settings_description_low_latency_audio">Redueix la latència de l\'àudio en dispositius compatibles; pot augmentar els errors d\'àudio</string>
     <string name="settings_description_enable_rumble">Activa la vibració en jocs i comandaments compatibles</string>
     <string name="settings_title_rumble_strength">Intensitat de la vibració</string>
-    <string name="reset_settings_warning_message_description">Això restablirà Lemuroid-S a la configuració per defecte. Les partides i els estats desats es conserven. S\'esborren els preferits, l\'historial de joc i els noms i les portades personalitzats.</string>
+    <string name="reset_settings_warning_message_description">Això restablirà NeoBandit a la configuració per defecte. Les partides i els estats desats es conserven. S\'esborren els preferits, l\'historial de joc i els noms i les portades personalitzats.</string>
     <string name="settings_description_save_sync">Fes una còpia de seguretat de les partides i sincronitza-les al núvol</string>
     <string name="settings_save_sync_refresh_description">Sincronitza ara manualment\n%1$s</string>
     <string name="settings_save_sync_enable_auto_description">Sincronitza automàticament abans i després de cada sessió de joc amb connexió Wi-Fi</string>
@@ -243,11 +243,11 @@
     <string name="settings_save_sync_include_states_description">Més còmode, però més pesat i menys fiable; tria quins nuclis/sistemes vols sincronitzar</string>
     <string name="game_context_menu_create_shortcut">Afegeix a la pantalla d\'inici</string>
     <string name="home_notification_title">Activa les notificacions</string>
-    <string name="home_notification_message">Lemuroid fa servir notificacions per avisar-te quan un joc o una operació s\'executa en segon pla.</string>
+    <string name="home_notification_message">NeoBandit fa servir notificacions per avisar-te quan un joc o una operació s\'executa en segon pla.</string>
     <string name="home_notification_action">Activa</string>
     <string name="home_microphone_title">Activa el micròfon</string>
     <string name="home_microphone_action">Activa</string>
-    <string name="home_empty_message">Fes servir la carpeta Lemuroid-S per defecte o tria la teva carpeta de ROM.</string>
+    <string name="home_empty_message">Fes servir la carpeta NeoBandit per defecte o tria la teva carpeta de ROM.</string>
     <string name="game_menu_tilt_sensor">Sensor d\'inclinació</string>
     <string name="game_menu_center_tilt">Centra la inclinació</string>
     <string name="game_menu_center_tilt_description">Agafa el dispositiu com quan jugues i toca. El joc continua amb aquesta posició com a centre.</string>
@@ -257,7 +257,7 @@
     <string name="game_running_notification_title_alternative">S\'està executant un joc</string>
     <string name="game_running_notification_message">Recorda desar el teu progrés</string>
     <string name="game_loader_error_gl_incompatible">Aquest nucli necessita una versió d\'OpenGL ES que el dispositiu no admet.</string>
-    <string name="game_loader_error_load_game">Hi ha hagut un error en carregar el joc. Comprova que Lemuroid admet la ROM i torna a cercar els jocs.</string>
+    <string name="game_loader_error_load_game">Hi ha hagut un error en carregar el joc. Comprova que NeoBandit admet la ROM i torna a cercar els jocs.</string>
     <string name="game_loader_error_save">Hi ha hagut un error amb el fitxer de desament. Si el problema continua, desactiva el desament automàtic.</string>
     <string name="game_loader_error_unsupported_architecture">El dispositiu no admet aquest nucli.</string>
     <string name="game_loader_error_missing_bios">Sembla que falta la BIOS necessària. Posa-la a la carpeta de ROM i torna a cercar. Fitxers necessaris: %1$s</string>
@@ -275,7 +275,7 @@
     <string name="shortcut_binding_update_description">Prem un botó, o dos botons un després de l\'altre per a una combinació, del teu \"%1$s\"</string>
     <string name="tv_game_message_missing_gamepad">Cal un comandament per jugar. Connecta\'n un.</string>
     <string name="game_interactory_busy">Espera que acabin les operacions pendents</string>
-    <string name="error_message_incompatible_state">Aquest estat desat no és compatible amb la versió actual del nucli. Carrega la darrera partida desada al joc o fes servir una versió anterior de Lemuroid.</string>
+    <string name="error_message_incompatible_state">Aquest estat desat no és compatible amb la versió actual del nucli. Carrega la darrera partida desada al joc o fes servir una versió anterior de NeoBandit.</string>
     <string name="shader_filter_names_auto">Automàtic</string>
     <string name="shader_filter_names_sharp">Nítid (Nearest)</string>
     <string name="shader_filter_names_smooth">Suau (Bilinear)</string>
@@ -289,13 +289,13 @@
     <string name="game_busy">Espera un moment…</string>
     <string name="game_saving_previous">S\'està desant l\'última partida…</string>
     <string name="setup_microphone_message">Per a Nintendo DS i qualsevol joc que el faci servir.</string>
-    <string name="autosave_import_warning">Els jocs continuaran des de la seva última desada automàtica, que també conté la partida desada del joc. Si copies tu mateix partides d\'altres emuladors a Lemuroid-S, potser hauràs de desactivar-ho perquè els jocs facin servir aquestes partides. Importa partides ho gestiona tot sol.</string>
+    <string name="autosave_import_warning">Els jocs continuaran des de la seva última desada automàtica, que també conté la partida desada del joc. Si copies tu mateix partides d\'altres emuladors a NeoBandit, potser hauràs de desactivar-ho perquè els jocs facin servir aquestes partides. Importa partides ho gestiona tot sol.</string>
     <string name="view_layout_large_tiles">Mosaic gran</string>
     <string name="view_layout_small_tiles">Mosaic petit</string>
     <string name="view_layout_list">Llista</string>
     <string name="downloads_title">Baixa recursos</string>
     <string name="downloads_description">Baixa ara els nuclis d\'emulació, les caràtules i els trucs dels teus jocs</string>
-    <string name="downloads_message">Lemuroid-S baixa els nuclis d\'emulació, les caràtules i els trucs quan calen. Pots baixar-los ara, per Wi-Fi per no fer servir dades mòbils.</string>
+    <string name="downloads_message">NeoBandit baixa els nuclis d\'emulació, les caràtules i els trucs quan calen. Pots baixar-los ara, per Wi-Fi per no fer servir dades mòbils.</string>
     <string name="downloads_covers">Portades de tots els jocs</string>
     <string name="downloads_all_cores">Tots els nuclis</string>
     <string name="downloads_core_installed">Baixat</string>
@@ -320,7 +320,7 @@
     <string name="shader_filter_names_scale2x">Píxels més fins (Scale2x)</string>
     <string name="shader_filter_names_crt">CRT (Línies d\'escaneig)</string>
     <string name="shader_filter_names_lcd">LCD (Graella de píxels)</string>
-    <string name="setup_data_saver_message">Lemuroid-S baixa les portades dels jocs i els nuclis dels emuladors quan calen. Amb l\'estalvi de dades activat, només els baixa amb Wi-Fi, per no fer servir dades mòbils. Ho pots canviar més endavant a Configuració.</string>
+    <string name="setup_data_saver_message">NeoBandit baixa les portades dels jocs i els nuclis dels emuladors quan calen. Amb l\'estalvi de dades activat, només els baixa amb Wi-Fi, per no fer servir dades mòbils. Ho pots canviar més endavant a Configuració.</string>
     <string name="data_saver_turn_on">Activa</string>
     <string name="data_saver_turn_off">Desactiva</string>
     <string name="settings_title_video_filter_per_system">Filtre de vídeo per sistema</string>
@@ -347,7 +347,7 @@
     <string name="about_report_problem">Informa d\'un problema</string>
     <string name="about_report_problem_description">Obre una incidència a GitHub</string>
     <string name="about_credits">Crèdits</string>
-    <string name="about_credits_lemuroid">Lemuroid-S està basat en Lemuroid de Swordfish90 i els seus col·laboradors</string>
+    <string name="about_credits_lemuroid">NeoBandit està basat en Lemuroid de Swordfish90 i els seus col·laboradors</string>
     <string name="about_credits_libretro">Nuclis d\'emulador, bases de dades de jocs i caràtules de libretro i els seus autors</string>
     <string name="about_cores">Nuclis d\'emulador</string>
     <string name="about_license_noncommercial">Gratuït per a ús no comercial</string>
@@ -462,7 +462,7 @@
     <string name="tv_all_settings">Tots els ajustos</string>
     <string name="tv_choose_roms_folder">Tria la carpeta de ROMs</string>
     <string name="tv_exit">Surt</string>
-    <string name="tv_exit_title">Vols sortir de Lemuroid-S?</string>
+    <string name="tv_exit_title">Vols sortir de NeoBandit?</string>
     <string name="tv_home_nothing_yet">Els jocs als quals jugues i els teus preferits es mostraran aquí.</string>
     <string name="tv_library_empty">Encara no hi ha jocs. Tria la carpeta de ROMs o torna a cercar.</string>
     <string name="tv_no_file_picker">Aquest televisor no té selector de fitxers per a imatges</string>
@@ -473,8 +473,8 @@
         <item quantity="many">%1$d jocs</item>
         <item quantity="other">%1$d jocs</item>
     </plurals>
-    <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
-    <string name="documents_root_title">Partides de Lemuroid-S</string>
+    <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
+    <string name="documents_root_title">Partides de NeoBandit</string>
     <string name="documents_core_saves">Partides dels nuclis</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Detallat</string>

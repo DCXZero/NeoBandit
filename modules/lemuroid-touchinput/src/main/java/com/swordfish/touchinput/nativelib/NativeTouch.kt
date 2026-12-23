@@ -1,7 +1,7 @@
 package com.swordfish.touchinput.nativelib
 
 /**
- * Lemuroid-S: the touch controls, in shared C++ (native/shared/src/touch): layouts, fingers, what to draw,
+ * NeoBandit: the touch controls, in shared C++ (native/shared/src/touch): layouts, fingers, what to draw,
  * their settings and tilt. Android only draws the shapes, reads the sensor and passes touches on. The library is built by
  * retrograde-app-shared (this module can't depend on it, so it loads the library itself).
  */

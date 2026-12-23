@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S.
+// NeoBandit.
 #pragma once
 
 #include <cstdint>
@@ -8,7 +8,7 @@
 #include <vector>
 
 /**
- * The app's files. What matters is in one folder laid out as Lemuroid-S's on Android (ROMS, bios, saves/<system>,
+ * The app's files. What matters is in one folder laid out as NeoBandit's on Android (ROMS, bios, saves/<system>,
  * states/<system>), so that folder can be copied from a phone and back. What can be made or downloaded
  * again is in another one: the first is in Documents, which OneDrive often syncs, and that can damage a
  * database in use. Paths are UTF-8.

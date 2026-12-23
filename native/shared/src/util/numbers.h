@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: numbers as text with a '.' decimal point, whatever the C locale is (a desktop app's
+// NeoBandit: numbers as text with a '.' decimal point, whatever the C locale is (a desktop app's
 // toolkit may set it from the system, where it can be ',').
 #pragma once
 

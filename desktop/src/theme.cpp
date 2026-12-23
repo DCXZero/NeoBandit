@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S.
+// NeoBandit.
 #include "theme.h"
 
 #include <QApplication>
@@ -53,7 +53,7 @@ struct Preset {
 // Android's (LemuroidTheme.kt), made as there with Material's tones: [light] is its dark theme's accent and [dark] its light theme's.
 // [base] is the colour itself, darker where white letters couldn't be read on it.
 constexpr Preset PRESETS[] = {
-    {"default", "Lemuroid-S", {0xff0067b8, 0xff4bb2ff, 0xff006399}},
+    {"default", "NeoBandit", {0xff0067b8, 0xff4bb2ff, 0xff006399}},
     {"red", "Red", {0xffd82f2d, 0xffffb4ac, 0xffab342e}},
     {"orange", "Orange", {0xfffb8c00, 0xffffb77b, 0xff8f4e00}},
     {"yellow", "Yellow", {0xfffdd835, 0xffe9c400, 0xff705d00}},

@@ -73,7 +73,7 @@ public:
 
     static int64_t truncate(struct retro_vfs_file_handle *stream, int64_t length);
 
-    /* VFS API v3 (Lemuroid-S): needed by cores such as Flycast. */
+    /* VFS API v3 (NeoBandit): needed by cores such as Flycast. */
     static int stat(const char *path, int32_t *size);
     static int mkdir(const char *dir);
     static struct retro_vfs_dir_handle* opendir(const char *dir, bool include_hidden);
@@ -85,7 +85,7 @@ public:
 private:
     std::vector<VFSFile> virtualFiles;
 
-    // Lemuroid-S: open handles on virtual files. Each has its own position and reads with pread(),
+    // NeoBandit: open handles on virtual files. Each has its own position and reads with pread(),
     // so a core opening the same file twice (e.g. FBNeo with big romsets) can't disturb itself.
     struct VirtualHandle {
         int fd;
@@ -100,7 +100,7 @@ private:
     bool isSafDirectory(struct retro_vfs_dir_handle* dir);
 
 public:
-    /** Lemuroid-S: enables saf:// paths (RetroArch's SAF layer). [context] is an Android Context. */
+    /** NeoBandit: enables saf:// paths (RetroArch's SAF layer). [context] is an Android Context. */
     static bool initializeSaf(JNIEnv* env, jobject context);
     /** saf:// path for a content:// document URI inside a granted folder, or "" if it isn't one. */
     static std::string safPathForContentUri(const std::string& contentUri);

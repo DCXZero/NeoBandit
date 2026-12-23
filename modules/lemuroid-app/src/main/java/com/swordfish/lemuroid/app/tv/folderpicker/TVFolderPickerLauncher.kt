@@ -19,7 +19,7 @@ class TVFolderPickerLauncher : ImmersiveActivity() {
         }
     }
 
-    // Lemuroid-S: folder picker result through the activity result API (was onActivityResult).
+    // NeoBandit: folder picker result through the activity result API (was onActivityResult).
     private val folderPicker =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             onFolderPicked(result.resultCode, result.data)

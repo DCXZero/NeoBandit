@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: how the touch controls look: turns a layout and what's pressed into a list of simple
+// NeoBandit: how the touch controls look: turns a layout and what's pressed into a list of simple
 // shapes, back to front. Each platform only has to draw those (no graphics API here).
 
 #ifndef LEMUROID_SHARED_TOUCH_SKIN_H

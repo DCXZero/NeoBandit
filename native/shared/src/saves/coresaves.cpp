@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: CoreSavesBackup.kt.
+// NeoBandit: CoreSavesBackup.kt.
 
 #include "coresaves.h"
 #include "../util/ascii.h"
@@ -96,7 +96,7 @@ bool isCoreSave(const std::string& path, int64_t size) {
     if ((name.size() >= 4 && name.compare(name.size() - 4, 4, ".tmp") == 0) || hasBackupSuffix(name)) {
         return false;
     }
-    // Lemuroid's own battery saves (and their backups) kept here while the Lemuroid-S folder
+    // Lemuroid's own battery saves (and their backups) kept here while the NeoBandit folder
     // couldn't be reached: they move into the folder by themselves.
     if (slash == std::string::npos && name.find(".srm") != std::string::npos) return false;
     std::string parent = slash == std::string::npos ? std::string() : lower.substr(0, slash);

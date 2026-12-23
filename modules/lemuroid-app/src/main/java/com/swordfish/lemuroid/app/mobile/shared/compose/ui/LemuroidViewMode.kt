@@ -26,7 +26,7 @@ import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 
-/** Lemuroid-S: how a screen shows its games or consoles. */
+/** NeoBandit: how a screen shows its games or consoles. */
 enum class LemuroidLayout(
     val icon: ImageVector,
     val labelId: Int,
@@ -37,7 +37,7 @@ enum class LemuroidLayout(
 }
 
 /**
- * Lemuroid-S: screens whose layout the top bar button switches (it shows the layout in use). Each
+ * NeoBandit: screens whose layout the top bar button switches (it shows the layout in use). Each
  * screen remembers its own (all consoles' game lists share one). Home has no list.
  */
 enum class LemuroidViewMode(

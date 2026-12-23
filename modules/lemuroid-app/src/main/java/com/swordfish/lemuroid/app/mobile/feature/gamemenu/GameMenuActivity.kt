@@ -191,7 +191,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                     ?.let { GameMenuRoute.findByRoute(it) }
                     ?: GameMenuRoute.HOME
 
-            // Lemuroid-S: the list setting whose choices the CHOICE page shows.
+            // NeoBandit: the list setting whose choices the CHOICE page shows.
             val pendingChoice = remember { mutableStateOf<SettingsChoice?>(null) }
 
             SideMenu {
@@ -209,7 +209,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                         }
                     },
                     windowInsets = WindowInsets(0.dp),
-                    // Lemuroid-S: the close button (top right, as on Material side sheets) closes the menu,
+                    // NeoBandit: the close button (top right, as on Material side sheets) closes the menu,
                     // as do tapping the game beside it and Back. Needed where the menu covers the game.
                     actions = {
                         IconButton(onClick = { onResult { } }) {
@@ -241,7 +241,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                     },
                 )
                 Divider(modifier = Modifier.fillMaxWidth())
-                // Lemuroid-S: compact rows, all the same height, so the menu fits more on screen.
+                // NeoBandit: compact rows, all the same height, so the menu fits more on screen.
                 CompositionLocalProvider(
                     LocalCompactSettingsRowHeight provides MENU_ROW_HEIGHT,
                     LocalSettingsChoicePage provides { choice ->
@@ -249,7 +249,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                         navController.navigate(GameMenuRoute.CHOICE.route)
                     },
                 ) {
-                    // Lemuroid-S: with a remote or a controller, each page's first row takes the focus.
+                    // NeoBandit: with a remote or a controller, each page's first row takes the focus.
                     val isTV = rememberIsTV()
                     val pageFocus = remember { FocusRequester() }
                     if (isTV) {
@@ -358,7 +358,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                     minOf(maxWidth * 0.8f, 400f.dp)
                 }
 
-            // Lemuroid-S: tapping the game around the menu closes it. The whole game is dimmed, and
+            // NeoBandit: tapping the game around the menu closes it. The whole game is dimmed, and
             // shows softly through the see-through panel.
             Box(
                 modifier =
@@ -375,9 +375,9 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                         ),
             )
 
-            // Lemuroid-S: a plain side bar from the top to the bottom of the screen; its content
+            // NeoBandit: a plain side bar from the top to the bottom of the screen; its content
             // stays clear of the status bar, navigation bar and display cutout.
-            // Lemuroid-S: 15% see-through, so the dimmed game shows softly behind the menu (text stays solid).
+            // NeoBandit: 15% see-through, so the dimmed game shows softly behind the menu (text stays solid).
             Surface(
                 modifier =
                     Modifier
@@ -404,7 +404,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
         }
     }
 
-    // Lemuroid-S: the remote's Menu key (and a controller's Home/Mode button, which opens the menu on
+    // NeoBandit: the remote's Menu key (and a controller's Home/Mode button, which opens the menu on
     // TV) closes the menu from any of its pages; Back goes back one page.
     // Menu / Mode pressed while the menu is open: its release closes the menu. The release of the
     // press that opened the menu (from the game, or held into the menu) is not one.
@@ -433,7 +433,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
         GameSystemBars.showAll(this)
     }
 
-    // Lemuroid-S: Android's status and navigation bars always show while the menu is open.
+    // NeoBandit: Android's status and navigation bars always show while the menu is open.
     override fun onResume() {
         super.onResume()
         GameSystemBars.showAll(this)
@@ -446,7 +446,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
     }
 
     /**
-     * Lemuroid-S: a setting changed in the menu: the menu stays open, and the game applies it when
+     * NeoBandit: a setting changed in the menu: the menu stays open, and the game applies it when
      * the menu closes (tap on the game, the close button or Back).
      */
     private fun onSetting(block: Intent.() -> Unit) {
@@ -455,7 +455,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
 
     private var pendingResult = Intent()
 
-    // Lemuroid-S: the HD mode quality slider changes the setting without closing the menu, so the
+    // NeoBandit: the HD mode quality slider changes the setting without closing the menu, so the
     // game is told to reload its shader whenever the menu closes with a different quality.
     // The same goes for the Video filter page's "Only for <console>" switch.
     private var initialVideoFilter: String? = null
@@ -476,7 +476,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
         if (videoFilterChanged()) pendingResult.putExtra(GameMenuContract.RESULT_SHADER_CHANGED, true)
         setResult(RESULT_OK, pendingResult)
         super.finish()
-        // Lemuroid-S: the menu fades out over the game (a translucent screen otherwise just vanishes).
+        // NeoBandit: the menu fades out over the game (a translucent screen otherwise just vanishes).
         overridePendingTransition(R.anim.screen_hold, R.anim.screen_fade_out)
     }
 

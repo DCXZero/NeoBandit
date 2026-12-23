@@ -1,4 +1,4 @@
-# Lemuroid-S headless runner test ROM (generated, no third-party code or data).
+# NeoBandit headless runner test ROM (generated, no third-party code or data).
 # Tiny NES test ROM: blue screen with red stripes, 440 Hz-ish square tone,
 # A darkens the picture (colour emphasis), a frame counter in battery SRAM at $6000.
 import sys

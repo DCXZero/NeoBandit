@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S.
+// NeoBandit.
 
 // platform.h (what the engine needs from the system) with SDL: sound, log, OpenGL functions.
 #include "platform_sdl.h"

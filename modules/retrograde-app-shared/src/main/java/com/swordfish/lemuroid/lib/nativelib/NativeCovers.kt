@@ -1,7 +1,7 @@
 package com.swordfish.lemuroid.lib.nativelib
 
 /**
- * Lemuroid-S: finds the closest cover libretro has for a game, in shared C++ (native/shared/src/library/covers.h).
+ * NeoBandit: finds the closest cover libretro has for a game, in shared C++ (native/shared/src/library/covers.h).
  * [list]: the contents of covers.txt. Kept for as long as the app runs.
  */
 class NativeCovers(

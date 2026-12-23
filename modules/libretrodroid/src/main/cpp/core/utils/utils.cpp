@@ -35,7 +35,7 @@
 namespace libretrodroid {
 
 Utils::ReadResult Utils::readFileAsBytes(const std::string &filePath) {
-    // Lemuroid-S: a missing or unreadable file is an error, not a huge or half-empty game.
+    // NeoBandit: a missing or unreadable file is an error, not a huge or half-empty game.
 #ifdef _WIN32
     // Paths are UTF-8 everywhere in the engine.
     std::ifstream fileStream(std::filesystem::path(std::u8string(filePath.begin(), filePath.end())), std::ios::binary | std::ios::ate);
@@ -141,7 +141,7 @@ bool Utils::hasExtension(const char* extensions, const std::string& extension) {
 }
 
 size_t Utils::getFileSize(FILE* file) {
-    // Lemuroid-S: a file whose size can't be read (seek or tell failing) is an error, not a huge size.
+    // NeoBandit: a file whose size can't be read (seek or tell failing) is an error, not a huge size.
     if (fseek(file, 0, SEEK_END) != 0) throw std::runtime_error("Cannot seek game file");
     long size = ftell(file);
     if (size < 0 || fseek(file, 0, SEEK_SET) != 0) throw std::runtime_error("Cannot read game file size");

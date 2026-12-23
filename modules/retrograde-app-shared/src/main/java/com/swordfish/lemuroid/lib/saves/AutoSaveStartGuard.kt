@@ -4,7 +4,7 @@ import android.content.Context
 import com.swordfish.lemuroid.lib.nativelib.NativeSaves
 
 /**
- * Lemuroid-S: counts a game's starts from its autosave that never got going (the game crashed or
+ * NeoBandit: counts a game's starts from its autosave that never got going (the game crashed or
  * was killed while loading it). After [FAILURES_BEFORE_BACKUP] in a row the autosave is taken to be
  * damaged and its backups are used instead, newest first.
  *

@@ -46,8 +46,8 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 /**
- * Lemuroid-S: setup on Android TV / Google TV. TVs with a folder picker get the same setup as phones
- * (Lemuroid-S folder, ROMs folder...). TVs without one use the app's own folder: games are copied
+ * NeoBandit: setup on Android TV / Google TV. TVs with a folder picker get the same setup as phones
+ * (NeoBandit folder, ROMs folder...). TVs without one use the app's own folder: games are copied
  * into it from a computer. TVs on Android 10 or older can still browse for a ROMs folder.
  */
 class TVSetupActivity : ComponentActivity() {
@@ -145,7 +145,7 @@ class TVSetupActivity : ComponentActivity() {
 
         /**
          * First launch: the setup that fits this TV. [review]: opened again from Settings, every step
-         * shows (done or not), so the Lemuroid-S or ROMs folder can be changed.
+         * shows (done or not), so the NeoBandit or ROMs folder can be changed.
          */
         fun start(
             context: Context,

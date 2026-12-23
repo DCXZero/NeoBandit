@@ -10,7 +10,7 @@ import com.swordfish.lemuroid.lib.android.ForegroundActivity
 import java.lang.ref.WeakReference
 
 /**
- * Lemuroid-S: a screen that can start the game screen and get its result back, using Android's
+ * NeoBandit: a screen that can start the game screen and get its result back, using Android's
  * activity result API (replaces startActivityForResult/onActivityResult).
  */
 interface GameLaunchHost {
@@ -18,7 +18,7 @@ interface GameLaunchHost {
 }
 
 /**
- * Lemuroid-S: the game-launching screen currently shown. A launch can wait (for the previous game,
+ * NeoBandit: the game-launching screen currently shown. A launch can wait (for the previous game,
  * saves work or a core download) while the screen is recreated (rotation): it then goes through
  * the new screen, not the destroyed one.
  */

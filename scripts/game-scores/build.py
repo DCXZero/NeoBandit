@@ -1,4 +1,4 @@
-# Lemuroid-S: adds a 0-100 "score" to libretro-db.sqlite (see fetch.sh). Fame (number of Wikipedia
+# NeoBandit: adds a 0-100 "score" to libretro-db.sqlite (see fetch.sh). Fame (number of Wikipedia
 # articles) blended with review scores; regional versions share a score (same title or Nintendo game code).
 import csv, re, sqlite3, unicodedata, sys, collections, statistics, json
 DB=sys.argv[1]; WRITE=len(sys.argv)>2 and sys.argv[2]=='write'

@@ -92,7 +92,7 @@
     <string name="value_wswan_rotate_display_landscape">Vaaka</string>
     <string name="value_wswan_rotate_display_portrait">Pysty</string>
 
-    <!-- Lemuroid-S core settings -->
+    <!-- NeoBandit core settings -->
     <string name="setting_fceumm_palette">Väripaletti</string>
     <string name="setting_pcsx_rearmed_dithering">Rasterointi</string>
     <string name="setting_mupen64plus_aspect">Laajakuva</string>

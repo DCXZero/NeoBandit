@@ -20,7 +20,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /**
- * Lemuroid-S: the systems and cores catalog, defined once in shared C++
+ * NeoBandit: the systems and cores catalog, defined once in shared C++
  * (native/shared/src/catalog/systems.cpp) and read here as data. Its texts are string resource
  * names, turned into this module's resource ids.
  */

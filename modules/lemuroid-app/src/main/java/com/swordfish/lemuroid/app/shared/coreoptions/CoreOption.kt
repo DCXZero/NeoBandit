@@ -9,7 +9,7 @@ data class CoreOption(
     val variable: CoreVariable,
     val name: String,
     val optionValues: List<String>,
-    /** Lemuroid-S: the core's own default (cores list it first when telling their options). */
+    /** NeoBandit: the core's own default (cores list it first when telling their options). */
     val coreDefault: String? = optionValues.firstOrNull(),
 ) : Serializable {
     companion object {

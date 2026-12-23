@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: checks of the touch controls' input: quick taps count, nothing stays pressed, and a
+// NeoBandit: checks of the touch controls' input: quick taps count, nothing stays pressed, and a
 // gamepad on the same port keeps working.
 
 #include <cstdio>

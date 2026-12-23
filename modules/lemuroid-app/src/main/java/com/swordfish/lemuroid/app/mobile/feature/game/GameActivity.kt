@@ -23,7 +23,7 @@ class GameActivity : BaseGameActivity() {
     }
 
     /**
-     * Lemuroid-S: touches go to the touch controls before anything else on screen, so they reach the
+     * NeoBandit: touches go to the touch controls before anything else on screen, so they reach the
      * game sooner. Nothing else in this window takes touches (menus and dialogs have their own).
      */
     override fun dispatchTouchEvent(event: MotionEvent): Boolean =
@@ -37,7 +37,7 @@ class GameActivity : BaseGameActivity() {
 
     override fun getDialogClass() = GameMenuActivity::class.java
 
-    /** Lemuroid-S: in-game "Screen orientation"; works even when Android's auto-rotate is locked. */
+    /** NeoBandit: in-game "Screen orientation"; works even when Android's auto-rotate is locked. */
     override fun applyOrientationSetting() {
         requestedOrientation = OrientationSettings.gameOrientation(this)
     }

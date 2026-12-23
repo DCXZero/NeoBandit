@@ -26,7 +26,7 @@ namespace libretrodroid {
 class AudioOutput;
 
 /**
- * Lemuroid-S: what the portable engine (core/) needs from the system it runs on. Each platform
+ * NeoBandit: what the portable engine (core/) needs from the system it runs on. Each platform
  * (android/, desktop...) implements these functions once; core/ never includes system headers
  * such as JNI, EGL, Oboe or Android's.
  */

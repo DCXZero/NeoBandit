@@ -1,4 +1,4 @@
-# Lemuroid-S: builds and attaches the APKs when a GitHub release is published (tag "1.1.0" or
+# NeoBandit: builds and attaches the APKs when a GitHub release is published (tag "1.1.0" or
 # "v1.1.0"). It can also be run by hand (Actions > Publish > Run workflow) for an existing release.
 # Needs these repository secrets (Settings > Secrets and variables > Actions):
 #   RELEASE_KEYSTORE_BASE64   the release keystore file, base64-encoded
@@ -85,9 +85,9 @@ jobs:
           out=modules/lemuroid-app/build/outputs
           mkdir release
           scripts/split-apk-by-abi.sh "$out/apk/freeDynamic/release/lemuroid-app-free-dynamic-release.apk" \
-            "release/lemuroid-s-$version" "$RUNNER_TEMP/release.jks" \
+            "release/neobandit-$version" "$RUNNER_TEMP/release.jks" \
             "${{ secrets.RELEASE_KEYSTORE_PASSWORD }}" "${{ secrets.RELEASE_KEY_ALIAS }}" "${{ secrets.RELEASE_KEY_PASSWORD }}"
-          cp "$out/bundle/playDynamicRelease/lemuroid-app-play-dynamic-release.aab" "lemuroid-s-$version.aab"
+          cp "$out/bundle/playDynamicRelease/lemuroid-app-play-dynamic-release.aab" "neobandit-$version.aab"
           echo "changelog=fastlane/metadata/android/en-US/changelogs/$code.txt" >> "$GITHUB_OUTPUT"
 
       - name: Keep the Play bundle
@@ -113,6 +113,6 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.TAG }}
-          name: Lemuroid-S v${{ steps.files.outputs.version }}
+          name: NeoBandit v${{ steps.files.outputs.version }}
           body_path: ${{ steps.files.outputs.changelog }}
           files: release/*.apk

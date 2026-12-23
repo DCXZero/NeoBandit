@@ -1,6 +1,6 @@
 # Included cores
 
-Emulator cores shipped inside Lemuroid-S (all other cores are downloaded when first needed):
+Emulator cores shipped inside NeoBandit (all other cores are downloaded when first needed):
 
 | Core | Systems | License |
 |---|---|---|

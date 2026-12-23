@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S, based on Lemuroid by Filippo Scognamiglio (SavesManager.kt, StatesManager.kt).
+// NeoBandit, based on Lemuroid by Filippo Scognamiglio (SavesManager.kt, StatesManager.kt).
 
 #ifndef LEMUROID_SHARED_SAVES_H
 #define LEMUROID_SHARED_SAVES_H
@@ -113,7 +113,7 @@ std::string encodeMetadata(const StateMetadata& metadata);
 StateMetadata decodeMetadata(const std::string& json);
 
 /**
- * Where a core writes its own save files when they live in the Lemuroid-S folder, inside saves/
+ * Where a core writes its own save files when they live in the NeoBandit folder, inside saves/
  * (FBNeo: "", it adds "fbneo/" itself; MAME 2003-Plus: "mame"); nothing for the app's saves folder.
  */
 std::optional<std::string> coreSavesInMainFolder(const std::string& coreId);

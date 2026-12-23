@@ -45,7 +45,7 @@ FramebufferRenderer::FramebufferRenderer(
 void FramebufferRenderer::onNewFrame(const void *data, unsigned width, unsigned height, size_t pitch) {
     Renderer::onNewFrame(data, width, height, pitch);
 
-    // Lemuroid-S: some cores draw a bigger picture than the size they announce (vecx: the announced
+    // NeoBandit: some cores draw a bigger picture than the size they announce (vecx: the announced
     // one is its software picture's): without this it's cut off, from the next frame on it isn't.
     if (width > this->width || height > this->height) updateRenderedResolution(width, height);
 
@@ -56,7 +56,7 @@ void FramebufferRenderer::onNewFrame(const void *data, unsigned width, unsigned 
 }
 
 void FramebufferRenderer::initializeBuffers() {
-    // Lemuroid-S: the framebuffer the core draws into keeps its id for good. Some cores (mupen64plus)
+    // NeoBandit: the framebuffer the core draws into keeps its id for good. Some cores (mupen64plus)
     // ask for it once, when they start: with a new id they kept drawing into the old one and the
     // screen stayed black.
     ES3Utils::allocateFramebuffer(*framebuffer, width, height, shaders.linearTexture, false, depth, stencil);
@@ -99,7 +99,7 @@ bool FramebufferRenderer::rendersInVideoCallback() {
 
 void FramebufferRenderer::setShaders(ShaderManager::Chain shaders) {
     if (shaders != this->shaders) {
-        // Lemuroid-S: only the filter's own passes change; the game's picture stays, so it's shown
+        // NeoBandit: only the filter's own passes change; the game's picture stays, so it's shown
         // with the new filter right away.
         this->shaders = std::move(shaders);
         ES3Utils::setLinear(*framebuffer, this->shaders.linearTexture);

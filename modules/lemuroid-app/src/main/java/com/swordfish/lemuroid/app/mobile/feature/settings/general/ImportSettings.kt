@@ -131,7 +131,7 @@ private fun ImportSourceButton(
     }
 }
 
-/** "Import RetroArch Covers": copies RetroArch's thumbnails into the Lemuroid-S folder (in the background). */
+/** "Import RetroArch Covers": copies RetroArch's thumbnails into the NeoBandit folder (in the background). */
 @Composable
 fun ImportRetroArchCoversSetting() {
     val context = LocalContext.current

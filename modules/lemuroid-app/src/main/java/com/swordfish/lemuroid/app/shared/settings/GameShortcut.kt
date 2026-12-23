@@ -40,6 +40,6 @@ enum class GameShortcutType(
     TURBO(R.string.shortcut_turbo),
     ;
 
-    /** Lemuroid-S: translated name (was the English enum name). */
+    /** NeoBandit: translated name (was the English enum name). */
     fun displayName(context: Context): String = context.getString(titleId)
 }

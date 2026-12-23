@@ -7,7 +7,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
- * Lemuroid-S: the colours of what Compose draws in the touch controls' style (the menu button filling up
+ * NeoBandit: the colours of what Compose draws in the touch controls' style (the menu button filling up
  * in the middle of the game). The controls themselves: lemuroidClassic() in touch/skin.cpp.
  */
 class LemuroidPadTheme {
@@ -26,7 +26,7 @@ class LemuroidPadTheme {
     val level3Shadow = DefaultShadowColor.copy(0.05f)
     val level3ShadowWidth = 4.dp
 
-    // Lemuroid-S: dark, see-through backgrounds behind the controls (Lemuroid used white at 10%),
+    // NeoBandit: dark, see-through backgrounds behind the controls (Lemuroid used white at 10%),
     // so the light buttons stand out over bright and dark games alike.
     val level1Fill = gray(0.08f, 0.45f)
     val level1Shadow = DefaultShadowColor.copy(0.10f)

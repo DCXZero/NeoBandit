@@ -103,7 +103,7 @@ class SavesImportWork(
             folder: Uri,
         ) {
             // The picker's access ends with the screen that asked: kept for the import, then given back
-            // (unless the app already kept it, e.g. it's the Lemuroid-S folder).
+            // (unless the app already kept it, e.g. it's the NeoBandit folder).
             val resolver = context.contentResolver
             val alreadyKept = resolver.persistedUriPermissions.any { it.uri == folder && it.isReadPermission }
             val taken = !alreadyKept && runCatching { resolver.takePersistableUriPermission(folder, READ) }.isSuccess

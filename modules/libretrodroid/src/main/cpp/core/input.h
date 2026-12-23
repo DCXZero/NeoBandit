@@ -60,7 +60,7 @@ public:
     void onMotionEvent(int port, int motionSource, float xAxis, float yAxis);
 
     /**
-     * Lemuroid-S: everything the touch controls hold right now, on the first port, on top of what a
+     * NeoBandit: everything the touch controls hold right now, on the first port, on top of what a
      * gamepad holds there. [buttons]: one bit per RETRO_DEVICE_ID_JOYPAD_*; sticks: -1..1, y down.
      * Any thread. A tap the core had no time to see still counts (see [startRun]).
      */

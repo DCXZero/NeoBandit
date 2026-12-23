@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: JNI bridge for scanner/serialscanner (Kotlin: lib.storage.scanner.SerialScanner).
+// NeoBandit: JNI bridge for scanner/serialscanner (Kotlin: lib.storage.scanner.SerialScanner).
 
 #include <jni.h>
 

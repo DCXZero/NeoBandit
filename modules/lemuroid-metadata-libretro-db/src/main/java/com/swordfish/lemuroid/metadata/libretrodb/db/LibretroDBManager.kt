@@ -11,7 +11,7 @@ class LibretroDBManager(
     }
 
     /**
-     * Lemuroid-S: finds the system of games by file name without the extension ("Pokemon - Emerald
+     * NeoBandit: finds the system of games by file name without the extension ("Pokemon - Emerald
      * Version (USA, Europe)" -> "gba"), in one pass over the game database. Used to sort imported
      * RetroArch saves into system folders. Names not in the database are left out.
      */

@@ -50,19 +50,19 @@ class LemuroidApplication :
         AppInitializer.getInstance(this).initializeComponent(initializeComponent)
 
         if (isMainProcess()) {
-            // Lemuroid-S: the screen in front is known from the start (e.g. for Google Play's
+            // NeoBandit: the screen in front is known from the start (e.g. for Google Play's
             // confirmation of a large core download, which can start before any game is played).
             com.swordfish.lemuroid.app.shared.game.GameLaunchHosts
                 .register(this)
             removeHiddenSystemsGames()
         }
-        // Lemuroid-S: the main process runs the file manager entry and clears its own folder cache.
+        // NeoBandit: the main process runs the file manager entry and clears its own folder cache.
         if (!isMainProcess()) LemuroidDocumentsProvider.watchFolderChanges(this)
 
         DynamicColors.applyToActivitiesIfAvailable(this)
     }
 
-    /** Lemuroid-S: games of systems hidden in this version leave the library (once shown again, a rescan brings them back). */
+    /** NeoBandit: games of systems hidden in this version leave the library (once shown again, a rescan brings them back). */
     @OptIn(DelicateCoroutinesApi::class)
     private fun removeHiddenSystemsGames() {
         GlobalScope.safeLaunch(Dispatchers.IO) {

@@ -4,7 +4,7 @@ import android.content.Context
 import com.swordfish.lemuroid.lib.nativelib.NativeCheats
 
 /**
- * Lemuroid-S: the names of libretro's cheat files (libretro-database, cht/<system>/<name>.cht), shipped
+ * NeoBandit: the names of libretro's cheat files (libretro-database, cht/<system>/<name>.cht), shipped
  * with the app (assets/cheats-index.txt, made by scripts/cheats/make-index.py), so a game's cheats can
  * be found without listing the server. Cheat files are named after the games, like covers, but not
  * always exactly ("(USA)" vs "(USA, Europe)", "(Action Replay)"...): when there's no exact match, files

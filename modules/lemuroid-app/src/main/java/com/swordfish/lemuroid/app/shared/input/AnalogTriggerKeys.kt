@@ -6,7 +6,7 @@ import android.view.MotionEvent
 import com.swordfish.lemuroid.app.shared.input.inputclass.getInputClass
 
 /**
- * Lemuroid-S: turns analog triggers into L2/R2 button presses (pressed past halfway), so they go
+ * NeoBandit: turns analog triggers into L2/R2 button presses (pressed past halfway), so they go
  * through the same path as buttons: they can be remapped, recorded on the binding screens, and used
  * in shortcuts and with turbo.
  */

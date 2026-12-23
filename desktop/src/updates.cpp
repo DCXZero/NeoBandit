@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S.
+// NeoBandit.
 #include "updates.h"
 
 #include <QJsonArray>
@@ -31,7 +31,7 @@ void Updates::check() {
     // Not only the latest: that one may be for Android alone.
     QNetworkRequest query(QUrl("https://api.github.com/repos/DCaedus/Lemuroid-S/releases?per_page=30"));
     query.setRawHeader("Accept", "application/vnd.github+json");
-    query.setHeader(QNetworkRequest::UserAgentHeader, "Lemuroid-S");
+    query.setHeader(QNetworkRequest::UserAgentHeader, "NeoBandit");
     query.setTransferTimeout(20000);
     auto* reply = network->get(query);
     connect(reply, &QNetworkReply::finished, this, [this, reply] {

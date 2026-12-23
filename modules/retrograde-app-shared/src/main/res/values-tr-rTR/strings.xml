@@ -92,7 +92,7 @@
     <string name="value_wswan_rotate_display_landscape">Yatay</string>
     <string name="value_wswan_rotate_display_portrait">Dikey</string>
 
-    <!-- Lemuroid-S core settings -->
+    <!-- NeoBandit core settings -->
     <string name="setting_fceumm_palette">Renk paleti</string>
     <string name="setting_pcsx_rearmed_dithering">Titreme (dithering)</string>
     <string name="setting_mupen64plus_aspect">Geniş ekran</string>

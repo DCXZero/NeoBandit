@@ -72,7 +72,7 @@ fun MobileGameScreen(
     /** The controls take the window's touches (see GameActivity); null when they're gone. */
     onTouchControls: (TouchControlsView?) -> Unit,
 ) {
-    // Lemuroid-S: below the status bar in portrait. In landscape it's hidden; swiping it in briefly
+    // NeoBandit: below the status bar in portrait. In landscape it's hidden; swiping it in briefly
     // must not move the game, so no space is kept for it there.
     val portrait = LocalConfiguration.current.orientation != Configuration.ORIENTATION_LANDSCAPE
     val statusBarSpace = if (portrait) Modifier.windowInsetsPadding(WindowInsets.statusBars) else Modifier
@@ -399,7 +399,7 @@ private fun MenuEditTouchControlRow(
             imageVector = icon,
             contentDescription = null,
         )
-        // Lemuroid-S: each slider says what it changes.
+        // NeoBandit: each slider says what it changes.
         Column(modifier = Modifier.weight(1f)) {
             Text(text = label, style = MaterialTheme.typography.labelLarge)
             slider()

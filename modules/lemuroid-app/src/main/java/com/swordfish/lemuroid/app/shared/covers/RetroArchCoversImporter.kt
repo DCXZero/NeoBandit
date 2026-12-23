@@ -13,13 +13,13 @@ import timber.log.Timber
 
 /**
  * "Import RetroArch Covers": copies artwork from RetroArch's thumbnails folder
- * (thumbnails/<RetroArch console name>/Named_Boxarts|Named_Snaps|Named_Titles) into Lemuroid-S's
- * covers/<system>/boxarts|screenshots|titles, for the systems Lemuroid-S runs. Existing files are kept.
+ * (thumbnails/<RetroArch console name>/Named_Boxarts|Named_Snaps|Named_Titles) into NeoBandit's
+ * covers/<system>/boxarts|screenshots|titles, for the systems NeoBandit runs. Existing files are kept.
  */
 class RetroArchCoversImporter(
     private val appContext: Context,
 ) {
-    /** Number of covers copied, or null if the Lemuroid-S folder or RetroArch's thumbnails aren't available. */
+    /** Number of covers copied, or null if the NeoBandit folder or RetroArch's thumbnails aren't available. */
     suspend fun importFrom(treeUri: Uri): Int? =
         withContext(Dispatchers.IO) {
             val mainFolder = MainFolder(appContext)
@@ -66,7 +66,7 @@ class RetroArchCoversImporter(
         return copied
     }
 
-    /** RetroArch uses libretro console names ("Nintendo - Game Boy Advance"); Lemuroid-S uses ES-DE's ("gba"). */
+    /** RetroArch uses libretro console names ("Nintendo - Game Boy Advance"); NeoBandit uses ES-DE's ("gba"). */
     private fun mainFolderSystem(retroArchName: String): String? {
         if (retroArchName == "MAME") return MainFolder.SYSTEM_FOLDERS[SystemID.MAME2003PLUS]
         val system = GameSystem.all().firstOrNull { it.libretroFullName == retroArchName } ?: return null

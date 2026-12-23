@@ -8,7 +8,7 @@ import com.swordfish.lemuroid.lib.nativelib.NativeCatalog
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 
 /**
- * The cores. Lemuroid-S: their details are in the shared C++ catalog
+ * The cores. NeoBandit: their details are in the shared C++ catalog
  * (native/shared/src/catalog/systems.cpp); the names here must match its core ids.
  */
 enum class CoreID {
@@ -63,7 +63,7 @@ enum class CoreID {
 
         suspend fun clearAssets(directoriesManager: DirectoriesManager)
 
-        /** Lemuroid-S: whether the core's extra files are in place (a core without them isn't ready). */
+        /** NeoBandit: whether the core's extra files are in place (a core without them isn't ready). */
         suspend fun assetsReady(
             directoriesManager: DirectoriesManager,
             sharedPreferences: SharedPreferences,

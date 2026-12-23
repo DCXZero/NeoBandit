@@ -1,5 +1,5 @@
 // LibretroDroid (https://github.com/Swordfish90/LibretroDroid) by Swordfish90, GPL-3.0.
-// Bundled into Lemuroid-S as a module so we can modify it (e.g. audio volume control).
+// Bundled into NeoBandit as a module so we can modify it (e.g. audio volume control).
 // Based on LibretroDroid 0.14.0.
 
 plugins {

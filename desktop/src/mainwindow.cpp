@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S.
+// NeoBandit.
 #include "mainwindow.h"
 
 #include <QAction>
@@ -65,7 +65,7 @@ namespace app {
 
 namespace {
 
-constexpr const char* NAME = "Lemuroid-S";
+constexpr const char* NAME = "NeoBandit";
 constexpr const char* RESETTING = "It starts again, as if it was turned off and on. What you haven't saved will be lost.";
 constexpr int KIND_ROLE = Qt::UserRole, GROUP_ROLE = Qt::UserRole + 1;
 
@@ -236,7 +236,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         if (version.isEmpty()) {
             if (updateAsked) QMessageBox::information(parent, NAME, "This is the latest version.");
         } else if ((updateAsked || (launches == 0 && QApplication::activeModalWidget() == nullptr)) &&
-                   QMessageBox::question(parent, NAME, "Lemuroid-S " + version + " is available. Open its page to download it?") == QMessageBox::Yes) {
+                   QMessageBox::question(parent, NAME, "NeoBandit " + version + " is available. Open its page to download it?") == QMessageBox::Yes) {
             QDesktopServices::openUrl(QUrl(page));
         }
         updateAsked = false;
@@ -302,7 +302,7 @@ void MainWindow::createMenus() {
     });
     importMenu->addAction("&RetroArch artwork...", this, &MainWindow::importCovers);
     file->addSeparator();
-    file->addAction("Open the &Lemuroid-S folder", this, [this] {
+    file->addAction("Open the &NeoBandit folder", this, [this] {
         QDesktopServices::openUrl(QUrl::fromLocalFile(QString::fromStdString(data.root())));
     });
     file->addSeparator();
@@ -670,7 +670,7 @@ void MainWindow::updateSidebar() {
 void MainWindow::updateEmptyText() {
     const bool noFolders = settings.gameFolders().isEmpty();
     const bool noGames = library.games().empty();
-    if (noFolders && noGames) empty->setText("<h2>Welcome to Lemuroid-S</h2>Choose the folder with your games, or put them in this one:<br>" +
+    if (noFolders && noGames) empty->setText("<h2>Welcome to NeoBandit</h2>Choose the folder with your games, or put them in this one:<br>" +
                                               QDir::toNativeSeparators(QString::fromStdString(data.roms())).toHtmlEscaped() + "<br><br>Dropping a game here plays it.");
     else if (library.scanning() && noGames) empty->setText("Looking for games...");
     else if (noGames) empty->setText("No games were found in your folders.");

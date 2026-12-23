@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: JNI bridge for coreoptions/ (Kotlin: lib.nativelib.NativeCoreOptions).
+// NeoBandit: JNI bridge for coreoptions/ (Kotlin: lib.nativelib.NativeCoreOptions).
 
 #include <jni.h>
 

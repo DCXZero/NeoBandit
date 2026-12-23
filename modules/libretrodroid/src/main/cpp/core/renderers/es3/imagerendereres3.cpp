@@ -27,7 +27,7 @@ ImageRendererES3::ImageRendererES3() {
 }
 
 void ImageRendererES3::onNewFrame(const void *data, unsigned width, unsigned height, size_t pitch) {
-    // Lemuroid-S: converted into our own buffer, never in the core's frame memory (see ES2).
+    // NeoBandit: converted into our own buffer, never in the core's frame memory (see ES2).
     const void* source = data;
     if (pixelFormat == RETRO_PIXEL_FORMAT_0RGB1555) {
         convertedFrame.resize(frameSize(width, height, pitch, bytesPerPixel));
@@ -144,7 +144,7 @@ bool ImageRendererES3::rendersInVideoCallback() {
 
 void ImageRendererES3::setShaders(ShaderManager::Chain newShaders) {
     this->shaders = std::move(newShaders);
-    // Lemuroid-S: right away, not with the core's next picture: on a still screen there may be none for
+    // NeoBandit: right away, not with the core's next picture: on a still screen there may be none for
     // a long time, and the new filter was then drawn without its passes. Before the first picture
     // there's nothing to draw and onNewFrame makes them.
     if (!isDirty) buildPasses(lastFrameSize.first, lastFrameSize.second);

@@ -7,7 +7,7 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
 
 /**
- * Lemuroid-S: the app's own native libraries (cores shipped in the app or in Play modules).
+ * NeoBandit: the app's own native libraries (cores shipped in the app or in Play modules).
  *
  * The app keeps them uncompressed inside its APKs instead of unpacking a second copy
  * (android:extractNativeLibs="false"), so they're loaded straight from the APK: dlopen accepts
@@ -47,7 +47,7 @@ object NativeLibraries {
         }
 
     /**
-     * Lemuroid-S: the processor type this app runs as, for downloading cores that it can load: the
+     * NeoBandit: the processor type this app runs as, for downloading cores that it can load: the
      * one its libraries are for, else the process's (a 32-bit install on a 64-bit device is 32-bit).
      */
     fun runtimeAbi(context: Context): String =
@@ -64,7 +64,7 @@ object NativeLibraries {
      */
     private fun entries(apk: String): List<String> {
         cache[apk]?.let { return it }
-        // Lemuroid-S: only a successful read is remembered; a failed one (e.g. a split being installed)
+        // NeoBandit: only a successful read is remembered; a failed one (e.g. a split being installed)
         // is tried again next time instead of hiding that APK's cores until the app restarts.
         return runCatching {
             ZipFile(apk).use { zip ->

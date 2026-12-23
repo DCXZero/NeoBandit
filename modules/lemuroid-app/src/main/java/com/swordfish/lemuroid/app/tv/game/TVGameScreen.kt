@@ -26,7 +26,7 @@ fun TVGameScreen(viewModel: BaseGameScreenViewModel) {
         },
     )
 
-    // Lemuroid-S: Settings > Show framerate, as on phones.
+    // NeoBandit: Settings > Show framerate, as on phones.
     val framerateCounterMode = remember { viewModel.framerateCounterMode() }.collectAsState()
     val framerateRight = viewModel.framerateCounterRight.collectAsState()
     if (framerateCounterMode.value != SettingsManager.FRAMERATE_OFF) {

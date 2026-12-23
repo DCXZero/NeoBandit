@@ -22,7 +22,7 @@ class MainProcessInitializer : Initializer<Unit> {
     }
 
     /**
-     * Lemuroid-S: each app version uses its own cores snapshot (CoresRelease.VERSION), so cores only
+     * NeoBandit: each app version uses its own cores snapshot (CoresRelease.VERSION), so cores only
      * need checking when the app is updated to a new snapshot; library scans check them too. It used
      * to run on every start.
      */

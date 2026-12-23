@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S.
+// NeoBandit.
 #include "messages.h"
 
 #include <QGridLayout>
@@ -71,7 +71,7 @@ QFrame* warningBox(const QString& text) {
 }
 
 void warn(QWidget* parent, const QString& text) {
-    QMessageBox box(QMessageBox::NoIcon, "Lemuroid-S", text, QMessageBox::Ok, parent);
+    QMessageBox box(QMessageBox::NoIcon, "NeoBandit", text, QMessageBox::Ok, parent);
     dress(box);
     box.exec();
 }

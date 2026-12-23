@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S, based on Lemuroid by Filippo Scognamiglio (BiosManager.kt).
+// NeoBandit, based on Lemuroid by Filippo Scognamiglio (BiosManager.kt).
 
 #include "bios.h"
 

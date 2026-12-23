@@ -92,7 +92,7 @@
     <string name="value_wswan_rotate_display_landscape">Liggende</string>
     <string name="value_wswan_rotate_display_portrait">Stående</string>
 
-    <!-- Lemuroid-S core settings -->
+    <!-- NeoBandit core settings -->
     <string name="setting_fceumm_palette">Fargepalett</string>
     <string name="setting_pcsx_rearmed_dithering">Dithering</string>
     <string name="setting_mupen64plus_aspect">Bredformat</string>

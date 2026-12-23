@@ -92,7 +92,7 @@
     <string name="value_wswan_rotate_display_landscape">Пејзаж</string>
     <string name="value_wswan_rotate_display_portrait">Портрет</string>
 
-    <!-- Lemuroid-S core settings -->
+    <!-- NeoBandit core settings -->
     <string name="setting_fceumm_palette">Палета боја</string>
     <string name="setting_pcsx_rearmed_dithering">Дитеринг</string>
     <string name="setting_mupen64plus_aspect">Широки екран</string>

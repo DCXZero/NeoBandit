@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: ASCII character rules that don't depend on the C locale (std::tolower and friends
+// NeoBandit: ASCII character rules that don't depend on the C locale (std::tolower and friends
 // do: a desktop toolkit may set it from the system, and a single-byte locale would change bytes of
 // UTF-8 text).
 #pragma once

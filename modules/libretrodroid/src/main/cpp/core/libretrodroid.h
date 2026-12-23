@@ -67,7 +67,7 @@ public:
     void setCheat(unsigned index, bool enabled, const std::string& code);
     void resetCheat();
     /**
-     * Lemuroid-S: replaces the core's cheats with [codes], the cheats that are on, as RetroArch does:
+     * NeoBandit: replaces the core's cheats with [codes], the cheats that are on, as RetroArch does:
      * a reset, then each code with index 0, 1, 2... and enabled = true. Cheats that are off are never
      * sent: some cores (mGBA, FCEUmm) ignore the enabled flag and would apply them anyway.
      */
@@ -81,7 +81,7 @@ public:
     std::vector<uint8_t> readMemory(unsigned id);
     bool unserializeSRAM(int8_t *data, size_t size);
     /**
-     * Lemuroid-S: held while a core is created, loads a game or is unloaded, which happen on different
+     * NeoBandit: held while a core is created, loads a game or is unloaded, which happen on different
      * threads. Kept apart from coreLock, so nothing else waits for a slow load.
      */
     std::unique_lock<std::recursive_mutex> lockLoading() {
@@ -110,9 +110,9 @@ public:
     );
     void resume();
     void step();
-    /** Lemuroid-S: draws the last picture again without running the game (paused). */
+    /** NeoBandit: draws the last picture again without running the game (paused). */
     void redraw();
-    /** Lemuroid-S: where the game's picture is on the screen (-1 to 1, y down). From the drawing thread. */
+    /** NeoBandit: where the game's picture is on the screen (-1 to 1, y down). From the drawing thread. */
     VideoLayout::Bounds getPictureBounds();
     void pause();
     void destroy();
@@ -130,7 +130,7 @@ public:
     void onKeyboardEvent(bool down, unsigned int keycode, unsigned int character);
     void onMotionEvent(unsigned int port, unsigned int source, float xAxis, float yAxis);
     void onTouchEvent(float xAxis, float yAxis);
-    /** Lemuroid-S: what the touch controls hold (see Input::setTouchPad). From the UI thread. */
+    /** NeoBandit: what the touch controls hold (see Input::setTouchPad). From the UI thread. */
     void setTouchPad(uint32_t buttons, float leftX, float leftY, float rightX, float rightY);
 
     void refreshAspectRatio();
@@ -157,7 +157,7 @@ public:
     void setFrameSpeed(unsigned int speed);
     void setHalfFrameRate(bool enabled);
     /**
-     * Lemuroid-S: the most pictures shown a second, for computers; the game keeps its speed. Over 30 it's
+     * NeoBandit: the most pictures shown a second, for computers; the game keeps its speed. Over 30 it's
      * also how many fast-forward shows, if the device can. 0: every one, and about 30 in fast-forward.
      */
     void setMaxFps(unsigned fps);
@@ -184,7 +184,7 @@ private:
     float findDefaultAspectRatio(const retro_system_av_info &system_av_info);
     void afterGameLoad();
     void openAudio(const retro_system_timing& timing);
-    /** Lemuroid-S: a new frame rate or sound rate during the game. On the emulation thread. */
+    /** NeoBandit: a new frame rate or sound rate during the game. On the emulation thread. */
     void applyTiming(const retro_system_timing& timing);
 
 protected:
@@ -198,10 +198,10 @@ protected:
 private:
     // Set from the UI thread, read on the emulation thread (this and the next atomics).
     std::atomic<unsigned int> frameSpeed { 1 };
-    // Lemuroid-S: 30 fps mode: one picture every two frames.
+    // NeoBandit: 30 fps mode: one picture every two frames.
     bool halfFrameRate = false;
 
-    // Lemuroid-S: see setMaxFps. The pace of the pictures, and the game's frames owed to the next one.
+    // NeoBandit: see setMaxFps. The pace of the pictures, and the game's frames owed to the next one.
     unsigned maxFps = 0;
     std::unique_ptr<FPSSync> picturePace;
     double pictureRate = 0.0, framesOwed = 0.0;
@@ -215,13 +215,13 @@ private:
     std::atomic<bool> audioEnabled { true };
     std::atomic<float> audioVolume { 1.0f };
     bool skipVideoForCurrentRun = false;
-    // Lemuroid-S fast-forward pacing (see step()).
+    // NeoBandit fast-forward pacing (see step()).
     static constexpr double FAST_FORWARD_PICTURE_SECONDS = 1.0 / 30.0;
     static constexpr std::chrono::microseconds FAST_FORWARD_PICTURE_INTERVAL{33333};
     std::chrono::steady_clock::time_point lastFastForwardPicture{};
     double fastForwardRunSeconds = 0.0;
     bool keptSkippedPicture = false;
-    // Lemuroid-S: whether this step keeps a skipped run's picture to show at its end, and that
+    // NeoBandit: whether this step keeps a skipped run's picture to show at its end, and that
     // picture (a copy: the core's buffer is only valid during its callback). Uploaded once, after
     // the step's runs, instead of once per run.
     bool keepSkippedPictures = false;
@@ -230,7 +230,7 @@ private:
     unsigned skippedFrameHeight = 0;
     size_t skippedFramePitch = 0;
 
-    // Lemuroid-S framerate counter: frames the core ran, and new pictures it produced for the screen.
+    // NeoBandit framerate counter: frames the core ran, and new pictures it produced for the screen.
     std::atomic<uint32_t> emulatedFrames { 0 };
     std::atomic<uint32_t> newPictures { 0 };
     // The core's normal framerate (e.g. 60.0988 for NES), used for the speed percentage.
@@ -262,11 +262,11 @@ private:
     // The core accepted a game (retro_unload_game is only for those).
     bool gameLoaded = false;
 
-    // Lemuroid-S: cheat codes stay alive while set (cores may keep the pointer they are given).
+    // NeoBandit: cheat codes stay alive while set (cores may keep the pointer they are given).
     std::unordered_map<unsigned, std::string> cheatCodes;
 
     std::unique_ptr<Core> core;
-    // Lemuroid-S: a game loaded from memory, kept while the core runs it.
+    // NeoBandit: a game loaded from memory, kept while the core runs it.
     std::unique_ptr<int8_t[]> gameBytes;
     // The same for a game read from a path.
     std::unique_ptr<char[]> gameContents;

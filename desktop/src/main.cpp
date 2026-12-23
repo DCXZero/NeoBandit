@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S.
+// NeoBandit.
 
 // SDL runs without its own main().
 #define SDL_MAIN_HANDLED
@@ -80,7 +80,7 @@ int importSaves(const std::string& source, const app::DataFolder& data, const QS
 }
 
 /**
- * Documents/Lemuroid-S, and AppData/Local/Lemuroid-S for what can be made again. All in one place with --data,
+ * Documents/NeoBandit, and AppData/Local/NeoBandit for what can be made again. All in one place with --data,
  * or next to the program when there is a file called portable.txt there.
  */
 std::unique_ptr<app::DataFolder> findData(const std::string& asked, const QString& program, std::string& problem) {
@@ -92,7 +92,7 @@ std::unique_ptr<app::DataFolder> findData(const std::string& asked, const QStrin
         return std::make_unique<app::DataFolder>(documents, local);
     } catch (const std::exception&) {
         // Windows' ransomware protection keeps unknown programs out of Documents.
-        problem = "Lemuroid-S can't write to " + QDir::toNativeSeparators(QString::fromStdString(documents)).toStdString() +
+        problem = "NeoBandit can't write to " + QDir::toNativeSeparators(QString::fromStdString(documents)).toStdString() +
                   "\n\nYour saves and settings are in this folder until it can:\n" + QDir::toNativeSeparators(QString::fromStdString(local)).toStdString();
         return std::make_unique<app::DataFolder>(local, local);
     }
@@ -107,7 +107,7 @@ std::string clean(const QString& path) {
 
 int main(int argc, char** argv) {
     SDL_SetMainReady();
-    QCoreApplication::setApplicationName("Lemuroid-S");
+    QCoreApplication::setApplicationName("NeoBandit");
     QCoreApplication::setOrganizationName("DCXZero");
     // What every core's OpenGL needs; the version is chosen for each game.
     QSurfaceFormat format;
@@ -162,7 +162,7 @@ int main(int argc, char** argv) {
         return QCoreApplication::exec();
     } catch (const std::exception& problem) {
         app::logLine(std::string("Error: ") + problem.what());
-        if (!options.frames) QMessageBox::critical(nullptr, "Lemuroid-S", QString::fromUtf8(problem.what()));
+        if (!options.frames) QMessageBox::critical(nullptr, "NeoBandit", QString::fromUtf8(problem.what()));
         return 1;
     }
 }

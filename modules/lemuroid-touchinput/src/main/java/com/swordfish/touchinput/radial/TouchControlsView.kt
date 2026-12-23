@@ -66,7 +66,7 @@ interface TouchControlsListener {
 }
 
 /**
- * Lemuroid-S: the on-screen controls. The rules, sizes and look are shared C++ (native/shared/src/touch);
+ * NeoBandit: the on-screen controls. The rules, sizes and look are shared C++ (native/shared/src/touch);
  * this view passes touches on and draws the shapes it gets back.
  *
  * Touches come through [handleTouch], called by the activity before anything else sees them, and the

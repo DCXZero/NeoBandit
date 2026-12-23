@@ -1,4 +1,4 @@
-# Lemuroid-S: hand-written baseline profile rules (no device-generated profile yet).
+# NeoBandit: hand-written baseline profile rules (no device-generated profile yet).
 # Compiles the app's own code ahead of time at install, instead of running it interpreted until
 # Android compiles it in the background: the TV and phone UIs, the library, covers, input and the
 # game screen. Libraries such as Compose already ship their own rules, which are merged in.

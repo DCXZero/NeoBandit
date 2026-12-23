@@ -8,7 +8,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * The core options a game starts with. Lemuroid-S: the rules (defaults, the user's choices, linked
+ * The core options a game starts with. NeoBandit: the rules (defaults, the user's choices, linked
  * settings, per-game keys) are in shared C++ (NativeCoreOptions); the choices are read here.
  */
 class CoreVariablesManager(
@@ -38,7 +38,7 @@ class CoreVariablesManager(
         }
 
     companion object {
-        /** Lemuroid-S: core settings are kept per core (shared by its consoles), not per console. */
+        /** NeoBandit: core settings are kept per core (shared by its consoles), not per console. */
         fun computeSharedPreferenceKey(
             retroVariableName: String,
             coreName: String,

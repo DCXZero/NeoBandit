@@ -8,7 +8,7 @@ index 1fe6d101b..a000a92b5 100644
  {
 -	#ifndef BUILD_WIN32
 +	#if defined(__LIBRETRO__)
-+	// Lemuroid-S: through the libretro VFS, so this also works when saves are in a folder
++	// NeoBandit: through the libretro VFS, so this also works when saves are in a folder
 +	// reached through Android's folder access (saf:// paths), not only in plain directories.
 +	#define _wunlink filestream_delete
 +	#define _wrename filestream_rename

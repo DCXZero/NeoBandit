@@ -16,7 +16,7 @@
 #ifndef LIBRETRODROID_GL_H
 #define LIBRETRODROID_GL_H
 
-// Lemuroid-S: the one place core/ gets its OpenGL declarations from: OpenGL ES 3 (Android, and the
+// NeoBandit: the one place core/ gets its OpenGL declarations from: OpenGL ES 3 (Android, and the
 // headless runner through Mesa) or desktop OpenGL; other graphics APIs plug in here later.
 #ifdef LEMUROID_DESKTOP_GL
 #include "desktopgl.h"

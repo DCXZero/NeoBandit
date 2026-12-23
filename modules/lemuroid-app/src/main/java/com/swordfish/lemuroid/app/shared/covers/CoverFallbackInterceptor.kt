@@ -5,7 +5,7 @@ import coil.request.ErrorResult
 import coil.request.ImageResult
 
 /**
- * Loads a [CoverRequest]: finds the artwork on the phone (RetroArch's folder, then Lemuroid-S's)
+ * Loads a [CoverRequest]: finds the artwork on the phone (RetroArch's folder, then NeoBandit's)
  * or downloads it once and stores it permanently, then loads that file.
  */
 class CoverFallbackInterceptor(

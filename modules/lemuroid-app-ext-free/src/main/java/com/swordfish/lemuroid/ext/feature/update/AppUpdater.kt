@@ -17,7 +17,7 @@ import java.io.File
 import java.util.concurrent.TimeUnit
 
 /**
- * Lemuroid-S updates for the GitHub version: checks the latest GitHub release (as often as chosen in
+ * NeoBandit updates for the GitHub version: checks the latest GitHub release (as often as chosen in
  * Settings), downloads its APK and hands it to Android's installer. Google Play updates its own apps,
  * so the Play version has a stand-in that does nothing.
  */
@@ -60,7 +60,7 @@ class AppUpdater(
                         .Builder()
                         .url(LATEST_RELEASE_URL)
                         .header("Accept", "application/vnd.github+json")
-                        .header("User-Agent", "Lemuroid-S")
+                        .header("User-Agent", "NeoBandit")
                         .build()
                 val body = client.newCall(request).execute().use { if (it.isSuccessful) it.body?.string() else null }
                 // Only a check that got an answer counts: a failed one is tried again next time.
@@ -82,13 +82,13 @@ class AppUpdater(
                         deleteRecursively()
                         mkdirs()
                     }
-                val target = File(folder, "lemuroid-s-${release.version}.apk")
+                val target = File(folder, "neobandit-${release.version}.apk")
                 client
                     .newCall(
                         Request
                             .Builder()
                             .url(url)
-                            .header("User-Agent", "Lemuroid-S")
+                            .header("User-Agent", "NeoBandit")
                             .build(),
                     ).execute()
                     .use { response ->
@@ -113,7 +113,7 @@ class AppUpdater(
             }.onFailure { Timber.w(it, "Update download failed") }.getOrNull()
         }
 
-    /** Opens Android's installer for the downloaded APK (it asks to allow installs from Lemuroid-S if needed). */
+    /** Opens Android's installer for the downloaded APK (it asks to allow installs from NeoBandit if needed). */
     fun installIntent(apk: File): Intent {
         val uri = FileProvider.getUriForFile(appContext, "${appContext.packageName}.updates", apk)
         return Intent(Intent.ACTION_VIEW)
@@ -151,7 +151,7 @@ class AppUpdater(
             (0 until (assets?.length() ?: 0))
                 .map { assets!!.getJSONObject(it) }
                 .filter { it.optString("name").endsWith(".apk", ignoreCase = true) }
-        // One APK per processor type ("lemuroid-s-<version>-<abi>.apk"): the one for this device.
+        // One APK per processor type ("neobandit-<version>-<abi>.apk"): the one for this device.
         val abi = installedAbi()
         val wanted = apks.firstOrNull { it.optString("name").endsWith("-$abi.apk", ignoreCase = true) }
         // No APK for it: the update dialog opens the release page instead.

@@ -14,7 +14,7 @@ import java.util.zip.CRC32
 import java.util.zip.ZipInputStream
 
 /**
- * Lemuroid-S: the CRC32 of a game's ROM, as GameHacking.org (and No-Intro) identify cartridge games
+ * NeoBandit: the CRC32 of a game's ROM, as GameHacking.org (and No-Intro) identify cartridge games
  * by it. For a zipped game it's the one stored in the zip. Large files (disc images) are skipped: the
  * site doesn't know them by CRC, and reading them would take too long.
  */

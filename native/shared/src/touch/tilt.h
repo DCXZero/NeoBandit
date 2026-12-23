@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: TiltSensor.kt (after the platform's orientation angles), TiltConfiguration.kt.
+// NeoBandit: TiltSensor.kt (after the platform's orientation angles), TiltConfiguration.kt.
 
 #ifndef LEMUROID_SHARED_TILT_H
 #define LEMUROID_SHARED_TILT_H

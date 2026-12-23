@@ -46,7 +46,7 @@ class ShortcutBindingUpdater(
         if (firstKeyCodeInCombo == null) {
             firstKeyCodeInCombo = event.keyCode
             lastDevice = event.device
-            // Lemuroid-S: if no second button follows, the shortcut is this button alone.
+            // NeoBandit: if no second button follows, the shortcut is this button alone.
             handler.postDelayed(saveSingleKey, SINGLE_KEY_DELAY_MS)
             return false // wait for second key
         } else {

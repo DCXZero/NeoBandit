@@ -165,7 +165,7 @@ enum class MainNavigationRoutes(
 }
 
 /**
- * Lemuroid-S: back one page, never leaving an empty screen. A page opened on its own (e.g. straight
+ * NeoBandit: back one page, never leaving an empty screen. A page opened on its own (e.g. straight
  * from the TV home) has nothing under it: it goes to its parent page instead.
  */
 fun NavController.goBack(current: MainRoute) {

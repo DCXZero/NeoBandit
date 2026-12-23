@@ -8,5 +8,5 @@ those types simply don't have that core, and the app doesn't offer the system th
 
 Built with NDK 29 from a one-line C file:
 
-    echo 'void lemuroid_s_placeholder(void) {}' > p.c
+    echo 'void neobandit_placeholder(void) {}' > p.c
     clang --target=<arch>-linux-android23 -shared -Wl,-z,max-page-size=16384 -s -o libcore_placeholder.so p.c

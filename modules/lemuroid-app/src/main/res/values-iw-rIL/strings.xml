@@ -33,7 +33,7 @@
     <string name="settings_bios_category_detected">זוהה</string>
     <string name="settings_bios_category_not_detected">נתמך</string>
     <string name="settings_title_reset_settings">איפוס להגדרות היצרן</string>
-    <string name="settings_description_reset_settings">אפס את Lemuroid להגדרות היצרן</string>
+    <string name="settings_description_reset_settings">אפס את NeoBandit להגדרות היצרן</string>
     <string name="settings_title_advanced_settings">הגדרות מתקדמות</string>
     <string name="settings_description_advanced_settings">הצג הגדרות מתקדמות</string>
     <string name="settings_title_low_latency_audio">תעדף שמע מופחת השהייה (Low-latency)</string>
@@ -42,7 +42,7 @@
     <string name="settings_description_enable_rumble">הפעל רטט במשחקים ובקרים המאפשרים זאת</string>
     <string name="settings_title_rumble_strength">עוצמת הרטט</string>
     <string name="reset_settings_warning_message_title">האם אתה בטוח?</string>
-    <string name="reset_settings_warning_message_description">פעולה זו תאפס את Lemuroid-S להגדרות ברירת המחדל. השמירות והמצבים שלך יישמרו. המועדפים, היסטוריית המשחק, השמות והעטיפות המותאמים יימחקו.</string>
+    <string name="reset_settings_warning_message_description">פעולה זו תאפס את NeoBandit להגדרות ברירת המחדל. השמירות והמצבים שלך יישמרו. המועדפים, היסטוריית המשחק, השמות והעטיפות המותאמים יימחקו.</string>
     <string name="settings_title_save_sync">שמירות בענן</string>
     <string name="settings_description_save_sync">גבה וסנכרן את השמירות שלך אל הענן</string>
     <string name="settings_save_sync_refresh">סנכרון ידני</string>
@@ -60,7 +60,7 @@
     <string name="game_context_menu_restart">הפעל מחדש</string>
     <string name="game_context_menu_create_shortcut">הוספה למסך הבית</string>
     <string name="home_empty_title">בחר את תיקיית היעד בה נמצאים קבצי ה-ROM</string>
-    <string name="home_empty_message">Lemuroid צריך לסרוק תיקייה המכילה קבצי ROM. \nפעולה זו עשויה לארוך מספר דקות.</string>
+    <string name="home_empty_message">NeoBandit צריך לסרוק תיקייה המכילה קבצי ROM. \nפעולה זו עשויה לארוך מספר דקות.</string>
     <string name="game_menu_save">שמור</string>
     <string name="game_menu_load">טען</string>
     <string name="game_menu_restart">הפעל מחדש</string>
@@ -96,7 +96,7 @@
     <string name="tv_folder_storage_title">בחר מקום אחסון</string>
     <string name="tv_home_section_favorites">אהובים</string>
     <string name="mobile_settings_help">עזרה</string>
-    <string name="lemuroid_help_content"><![CDATA[&#8226;כיצד להשתמש ב-Lemuroid?</b><br/>
+    <string name="lemuroid_help_content"><![CDATA[&#8226;כיצד להשתמש ב-NeoBandit?</b><br/>
         העתק את כל קבצי ה-ROM שלך אל תיקייה לבחירתך במכשיר ובחר אותה מתוך הגדרות האפליקציה. ניתן ליצור תיקיות משנה (לקונסולות ספציפיות למשל) באותה תיקייה ראשית. לאחר השלמת הסריקה המשחקים אמורים להופיע.<br/><br/>
         <b>&#8226;למה המשחקים שלי לא מזוהים?</b><br/>
 אם המשחקים כווצו (Compressed), נסה להחזיר אותם למצבם המקורי. אם המשחקים עדיין לא מזוהים נסה לשים את קבצי ה-ROM בתיקיות נפרדות, אחת לכל קונסולה, ושנה את שמן בהתאם: $SYSTEMS.
@@ -107,8 +107,8 @@
         \n\u2022 כנס אל הגדרות האפליקציה ובצע איפוס להגדרות היצרן
         \n\n אם אף אחד מהפתרונות לא עזר, ייתכן שהמשחק/הליבה אינם נתמכים במכשיר זה.
     </string>
-    <string name="error_message_incompatible_state">מצב שמירה זה אינו נתמך על ידי גרסת הליבה הנוכחית. טען את השמירה האחרונה שבוצעה על ידי המשחק (in-game) או לחלופין, התקן גרסה ישנה יותר של Lemuroid.</string>
-    <!-- Lemuroid-S -->
+    <string name="error_message_incompatible_state">מצב שמירה זה אינו נתמך על ידי גרסת הליבה הנוכחית. טען את השמירה האחרונה שבוצעה על ידי המשחק (in-game) או לחלופין, התקן גרסה ישנה יותר של NeoBandit.</string>
+    <!-- NeoBandit -->
     <string name="home_frequently_played">משחקים לעיתים קרובות</string>
     <string name="settings_category_fast_forward">הרצה מהירה</string>
     <string name="settings_title_fast_forward_speed">מהירות הרצה מהירה</string>
@@ -125,13 +125,13 @@
     <string name="update_frequency_weekly">שבועי</string>
     <string name="update_frequency_monthly">חודשי</string>
     <string name="settings_title_check_updates">בדיקת עדכונים עכשיו</string>
-    <string name="settings_description_check_updates">חיפוש גרסה חדשה יותר של Lemuroid-S</string>
+    <string name="settings_description_check_updates">חיפוש גרסה חדשה יותר של NeoBandit</string>
     <string name="update_checking">מתבצעת בדיקת עדכונים…</string>
-    <string name="update_up_to_date">Lemuroid-S מעודכן</string>
-    <string name="update_available_title">Lemuroid-S %1$s זמין</string>
+    <string name="update_up_to_date">NeoBandit מעודכן</string>
+    <string name="update_available_title">NeoBandit %1$s זמין</string>
     <string name="update_action">עדכון</string>
     <string name="update_later">אחר כך</string>
-    <string name="update_downloading">מתבצעת הורדה של Lemuroid-S %1$s…</string>
+    <string name="update_downloading">מתבצעת הורדה של NeoBandit %1$s…</string>
     <string name="update_download_failed">לא ניתן היה להוריד את העדכון. GitHub ייפתח במקום זאת.</string>
     <string name="settings_title_language">שפה</string>
     <string name="settings_description_language">בחירת שפת האפליקציה בנפרד משפת המכשיר</string>
@@ -145,44 +145,44 @@
     <string name="game_menu_fast_forward_speed">מהירות הרצה מהירה</string>
     <string name="settings_category_library">ספרייה</string>
     <string name="settings_category_saves">שמירות</string>
-    <string name="main_folder_not_set">לא הוגדרה: יש לבחור היכן תהיה תיקיית Lemuroid-S</string>
-    <string name="main_folder_setting_title">תיקיית Lemuroid-S</string>
-    <string name="main_folder_card_title">יצירת תיקיית Lemuroid-S</string>
-    <string name="main_folder_card_message">תיקיית Lemuroid-S הראשית שומרת את קובצי ה-ROM שלך (אופציונלי), את השמירות ואת העטיפות.</string>
+    <string name="main_folder_not_set">לא הוגדרה: יש לבחור היכן תהיה תיקיית NeoBandit</string>
+    <string name="main_folder_setting_title">תיקיית NeoBandit</string>
+    <string name="main_folder_card_title">יצירת תיקיית NeoBandit</string>
+    <string name="main_folder_card_message">תיקיית NeoBandit הראשית שומרת את קובצי ה-ROM שלך (אופציונלי), את השמירות ואת העטיפות.</string>
     <string name="main_folder_card_action">יצירת תיקייה</string>
-    <string name="main_folder_dialog_message">בגלל מגבלות של מערכת הקבצים של Android, צריך ליצור את תיקיית Lemuroid-S הראשית באופן ידני.\n\nיש ליצור תיקייה בשם Lemuroid-S או לבחור היכן ליצור אותה, ואז להקיש על שימוש בתיקייה הזו.</string>
+    <string name="main_folder_dialog_message">בגלל מגבלות של מערכת הקבצים של Android, צריך ליצור את תיקיית NeoBandit הראשית באופן ידני.\n\nיש ליצור תיקייה בשם NeoBandit או לבחור היכן ליצור אותה, ואז להקיש על שימוש בתיקייה הזו.</string>
     <string name="main_folder_dialog_ok">אישור</string>
     <string name="main_folder_failed">לא ניתן להשתמש בתיקייה הזו. יש ליצור או לבחור תיקייה אחרת.</string>
-    <string name="main_folder_required">יש לבחור קודם את תיקיית Lemuroid-S</string>
-    <string name="main_folder_lost_title">אין גישה לתיקיית Lemuroid-S</string>
-    <string name="main_folder_lost_message">השמירות, קובצי ה-ROM והעטיפות שלך נמצאים בתיקיית Lemuroid-S, אבל Android כבר לא מאפשר ל-Lemuroid-S לפתוח אותה. ייתכן שהיא הועברה, שונה שמה או נמחקה, או שהגישה הוסרה.\n\nיש לבחור שוב את תיקיית Lemuroid-S כדי להמשיך לשחק. בינתיים שום דבר לא הולך לאיבוד.</string>
+    <string name="main_folder_required">יש לבחור קודם את תיקיית NeoBandit</string>
+    <string name="main_folder_lost_title">אין גישה לתיקיית NeoBandit</string>
+    <string name="main_folder_lost_message">השמירות, קובצי ה-ROM והעטיפות שלך נמצאים בתיקיית NeoBandit, אבל Android כבר לא מאפשר ל-NeoBandit לפתוח אותה. ייתכן שהיא הועברה, שונה שמה או נמחקה, או שהגישה הוסרה.\n\nיש לבחור שוב את תיקיית NeoBandit כדי להמשיך לשחק. בינתיים שום דבר לא הולך לאיבוד.</string>
     <string name="main_folder_lost_action">בחירת תיקייה</string>
     <string name="select_roms_folder">בחירת תיקיית ROM</string>
-    <string name="folder_option_main">תיקיית Lemuroid-S</string>
+    <string name="folder_option_main">תיקיית NeoBandit</string>
     <string name="folder_option_custom">בחירת תיקייה אחרת…</string>
     <string name="roms_option_custom">תיקייה מותאמת אישית</string>
-    <string name="roms_option_main">תיקיית Lemuroid-S</string>
+    <string name="roms_option_main">תיקיית NeoBandit</string>
     <string name="import_saves_confirm_title">ייבוא שמירות מאמולטורים אחרים</string>
-    <string name="import_saves_confirm_warning">שמירות קיימות של Lemuroid-S עלולות להידרס.</string>
+    <string name="import_saves_confirm_warning">שמירות קיימות של NeoBandit עלולות להידרס.</string>
     <string name="import_saves_confirm_message">מאיפה לייבא:</string>
     <string name="import_source_retroarch_description">יש להקיש על \"שימוש בתיקייה הזו\" בתיקייה של RetroArch.</string>
     <string name="import_source_folder">תיקייה</string>
     <string name="import_source_zip">קובץ ZIP</string>
     <string name="import_saves_started">מתבצע ייבוא של שמירות…</string>
     <string name="import_covers_title">ייבוא עטיפות מ-RetroArch</string>
-    <string name="import_covers_description">מעתיק עטיפות מתיקיית thumbnails של RetroArch לתיקיית Lemuroid-S</string>
+    <string name="import_covers_description">מעתיק עטיפות מתיקיית thumbnails של RetroArch לתיקיית NeoBandit</string>
     <string name="import_covers_running">מתבצע ייבוא של עטיפות…</string>
     <string name="import_covers_result">יובאו %1$d עטיפות מ-RetroArch.</string>
-    <string name="import_covers_failed">תיקיית thumbnails של RetroArch לא נמצאה, או שתיקיית Lemuroid-S לא הוגדרה.</string>
-    <string name="first_launch_setup_title">ברוכים הבאים ל-Lemuroid-S</string>
+    <string name="import_covers_failed">תיקיית thumbnails של RetroArch לא נמצאה, או שתיקיית NeoBandit לא הוגדרה.</string>
+    <string name="first_launch_setup_title">ברוכים הבאים ל-NeoBandit</string>
     <string name="first_launch_setup_message">כדאי להגדיר כמה דברים לפני שמתחילים. אפשר לפתוח את זה שוב דרך הגדרות > הגדרות מתקדמות.</string>
     <string name="first_launch_setup_step_done">בוצע</string>
     <string name="first_launch_setup_not_now">לא עכשיו</string>
     <string name="shader_filter_names_hd">מצב HD (הגדלת רזולוציה)</string>
     <string name="hd_mode_title">מצב HD</string>
-    <string name="settings_description_tv_first_launch_setup">פותח שוב את ההגדרה: תיקיית Lemuroid-S, תיקיית ROM וייבוא שמירות</string>
-    <string name="tv_setup_title">Lemuroid-S בטלוויזיה הזו</string>
-    <string name="tv_setup_app_folder_message">לטלוויזיה הזו אין בורר תיקיות, ולכן Lemuroid-S משתמש בתיקייה משלו. יש להעתיק את המשחקים לתיקייה של כל קונסולה:</string>
+    <string name="settings_description_tv_first_launch_setup">פותח שוב את ההגדרה: תיקיית NeoBandit, תיקיית ROM וייבוא שמירות</string>
+    <string name="tv_setup_title">NeoBandit בטלוויזיה הזו</string>
+    <string name="tv_setup_app_folder_message">לטלוויזיה הזו אין בורר תיקיות, ולכן NeoBandit משתמש בתיקייה משלו. יש להעתיק את המשחקים לתיקייה של כל קונסולה:</string>
     <string name="tv_setup_console_folder">קונסולה</string>
     <string name="tv_setup_app_folder_how">לדוגמה \"snes\" עבור Super Nintendo או \"psx\" עבור PlayStation. אפשר להעתיק אותם ממחשב דרך USB או באמצעות adb push. קובצי BIOS אפשר לשים בכל אחת מהתיקיות האלה. גם השמירות והמצבים נשמרים בתיקיית האפליקציה ונמחקים אם מסירים את האפליקציה.</string>
     <string name="tv_setup_browse_message">הטלוויזיה הזו יכולה גם להשתמש בתיקייה שבוחרים במקום אחר באחסון שלה.</string>
@@ -199,7 +199,7 @@
     <string name="settings_title_import_saves">ייבוא שמירות</string>
     <string name="settings_description_import_saves">מ-RetroArch או מאמולטורים אחרים</string>
     <string name="import_saves_result">יובאו %1$d שמירות ו-%2$d מצבים. %3$d דולגו (כבר מעודכנים או לא קריאים).</string>
-    <string name="import_saves_failed">לא נמצאו שם שמירות, או שתיקיית Lemuroid-S לא הוגדרה.</string>
+    <string name="import_saves_failed">לא נמצאו שם שמירות, או שתיקיית NeoBandit לא הוגדרה.</string>
     <string name="settings_title_show_framerate">הצגת FPS</string>
     <string name="settings_title_periodic_autosave">שמירה אוטומטית במהלך המשחק</string>
     <string name="periodic_autosave_names_off">כבוי</string>
@@ -225,7 +225,7 @@
     <string name="game_context_menu_add_custom_artwork">הוספת עטיפה מותאמת אישית</string>
     <string name="game_context_menu_remove_custom_artwork">הסרת העטיפה המותאמת אישית</string>
     <string name="game_context_menu_custom_name_dialog_title">הגדרת שם מותאם אישית</string>
-    <string name="home_roms_main_action">תיקיית Lemuroid-S</string>
+    <string name="home_roms_main_action">תיקיית NeoBandit</string>
     <string name="game_menu_state_autosave">שמירה אוטומטית</string>
     <string name="game_menu_orientation">כיוון המסך</string>
     <string name="game_orientation_auto">מערכת (לפי המכשיר)</string>
@@ -237,7 +237,7 @@
     <string name="settings_description_menus_portrait">תפריטי האפליקציה תמיד במצב לאורך, גם כשהמשחקים מוגדרים לרוחב</string>
     <string name="game_menu_state_autosave_automatic">נשמר אוטומטית</string>
     <string name="saves_import_notification_title">מתבצע ייבוא של שמירות</string>
-    <string name="saves_import_notification_message">מתבצעת העתקה של שמירות ומצבים אל Lemuroid-S</string>
+    <string name="saves_import_notification_message">מתבצעת העתקה של שמירות ומצבים אל NeoBandit</string>
     <string name="library_result_title">סריקת הספרייה הסתיימה</string>
     <string name="library_result_message">%1$d משחקים בספרייה שלך (%2$d חדשים).</string>
     <string name="library_failed_title">סריקת הספרייה נכשלה</string>
@@ -246,23 +246,23 @@
     <string name="covers_import_result_title">העטיפות יובאו</string>
     <string name="covers_import_failed_title">ייבוא העטיפות נכשל</string>
     <string name="covers_import_notification_title">מתבצע ייבוא של עטיפות משחקים</string>
-    <string name="covers_import_notification_message">מתבצעת העתקה של עטיפות לתיקיית Lemuroid-S</string>
+    <string name="covers_import_notification_message">מתבצעת העתקה של עטיפות לתיקיית NeoBandit</string>
     <string name="game_interactor_notification_permission_required">כדי להמשיך יש להפעיל התראות דרך מסך הבית</string>
     <string name="game_process_another_game_running">יש לסגור את המשחק הנוכחי לפני שמתחילים משחק אחר</string>
     <string name="viewport_alignment_names_top">למעלה</string>
     <string name="viewport_alignment_names_center">במרכז</string>
     <string name="viewport_alignment_names_bottom">למטה</string>
-    <!-- Lemuroid-S -->
+    <!-- NeoBandit -->
     <string name="back">חזרה</string>
     <string name="close">סגירה</string>
     <string name="game_page_search_suggestion">חיפוש משחקים</string>
-    <string name="settings_description_enable_autosave">שמירה אוטומטית בעת סגירת המשחק או יציאה מ-Lemuroid-S</string>
+    <string name="settings_description_enable_autosave">שמירה אוטומטית בעת סגירת המשחק או יציאה מ-NeoBandit</string>
     <string name="settings_title_hd_quality">איכות מצב HD</string>
     <string name="settings_description_hd_quality">כוונון האיכות של מצב HD</string>
     <string name="settings_title_immersive_mode">מצב סוחף</string>
     <string name="settings_description_immersive_mode">צובע את רקע המשחק באופן דינמי בצבעים שעל המסך</string>
     <string name="home_notification_title">הפעלת התראות</string>
-    <string name="home_notification_message">Lemuroid משתמש בהתראות כדי לעדכן אותך כשמשחק או פעולה פועלים ברקע.</string>
+    <string name="home_notification_message">NeoBandit משתמש בהתראות כדי לעדכן אותך כשמשחק או פעולה פועלים ברקע.</string>
     <string name="home_notification_action">הפעלה</string>
     <string name="home_microphone_title">הפעלת המיקרופון</string>
     <string name="home_microphone_action">הפעלה</string>
@@ -300,13 +300,13 @@
     <string name="game_busy">רק רגע…</string>
     <string name="game_saving_previous">המשחק האחרון נשמר…</string>
     <string name="setup_microphone_message">עבור Nintendo DS וכל משחק שמשתמש בו.</string>
-    <string name="autosave_import_warning">המשחקים ימשיכו מהשמירה האוטומטית האחרונה, שכוללת גם את השמירה שבתוך המשחק. אם אתם מעתיקים בעצמכם שמירות מאמולטורים אחרים אל Lemuroid-S, ייתכן שתצטרכו לכבות את זה כדי שהמשחקים ישתמשו בהן. ייבוא שמירות מטפל בזה בעצמו.</string>
+    <string name="autosave_import_warning">המשחקים ימשיכו מהשמירה האוטומטית האחרונה, שכוללת גם את השמירה שבתוך המשחק. אם אתם מעתיקים בעצמכם שמירות מאמולטורים אחרים אל NeoBandit, ייתכן שתצטרכו לכבות את זה כדי שהמשחקים ישתמשו בהן. ייבוא שמירות מטפל בזה בעצמו.</string>
     <string name="view_layout_large_tiles">אריחים גדולים</string>
     <string name="view_layout_small_tiles">אריחים קטנים</string>
     <string name="view_layout_list">רשימה</string>
     <string name="downloads_title">הורדת משאבים</string>
     <string name="downloads_description">הורד עכשיו ליבות אמולציה, עטיפות וצ\'יטים למשחקים שלך</string>
-    <string name="downloads_message">Lemuroid-S מוריד ליבות אמולציה, עטיפות וצ\'יטים כשצריך אותם. אפשר להוריד אותם עכשיו, דרך Wi-Fi כדי לא להשתמש בנתונים סלולריים.</string>
+    <string name="downloads_message">NeoBandit מוריד ליבות אמולציה, עטיפות וצ\'יטים כשצריך אותם. אפשר להוריד אותם עכשיו, דרך Wi-Fi כדי לא להשתמש בנתונים סלולריים.</string>
     <string name="downloads_covers">עטיפות לכל המשחקים</string>
     <string name="downloads_all_cores">כל הליבות</string>
     <string name="downloads_core_installed">הורד</string>
@@ -331,7 +331,7 @@
     <string name="shader_filter_names_scale2x">פיקסלים עדינים יותר (Scale2x)</string>
     <string name="shader_filter_names_crt">CRT (קווי סריקה)</string>
     <string name="shader_filter_names_lcd">LCD (רשת פיקסלים)</string>
-    <string name="setup_data_saver_message">Lemuroid-S מוריד עטיפות משחקים וליבות אמולטור כשהן נחוצות. כשחיסכון בנתונים מופעל, ההורדה מתבצעת רק ב-Wi-Fi כדי לא להשתמש בחבילת הגלישה. אפשר לשנות זאת מאוחר יותר בהגדרות.</string>
+    <string name="setup_data_saver_message">NeoBandit מוריד עטיפות משחקים וליבות אמולטור כשהן נחוצות. כשחיסכון בנתונים מופעל, ההורדה מתבצעת רק ב-Wi-Fi כדי לא להשתמש בחבילת הגלישה. אפשר לשנות זאת מאוחר יותר בהגדרות.</string>
     <string name="data_saver_turn_on">הפעלה</string>
     <string name="data_saver_turn_off">כיבוי</string>
     <string name="settings_title_video_filter_per_system">מסנן וידאו לפי מערכת</string>
@@ -358,7 +358,7 @@
     <string name="about_report_problem">דיווח על בעיה</string>
     <string name="about_report_problem_description">פתיחת דיווח ב-GitHub</string>
     <string name="about_credits">קרדיטים</string>
-    <string name="about_credits_lemuroid">Lemuroid-S מבוסס על Lemuroid של Swordfish90 והתורמים שלו</string>
+    <string name="about_credits_lemuroid">NeoBandit מבוסס על Lemuroid של Swordfish90 והתורמים שלו</string>
     <string name="about_credits_libretro">ליבות אמולטור, מסדי נתוני משחקים ועטיפות מאת libretro והיוצרים שלהם</string>
     <string name="about_cores">ליבות אמולטור</string>
     <string name="about_license_noncommercial">חינמי לשימוש לא מסחרי</string>
@@ -473,7 +473,7 @@
     <string name="tv_all_settings">כל ההגדרות</string>
     <string name="tv_choose_roms_folder">בחירת תיקיית ROMs</string>
     <string name="tv_exit">יציאה</string>
-    <string name="tv_exit_title">לצאת מ-Lemuroid-S?</string>
+    <string name="tv_exit_title">לצאת מ-NeoBandit?</string>
     <string name="tv_home_nothing_yet">משחקים ששיחקת בהם והמועדפים שלך יופיעו כאן.</string>
     <string name="tv_library_empty">אין עדיין משחקים. בחר את תיקיית ה-ROMs או סרוק שוב.</string>
     <string name="tv_no_file_picker">לטלוויזיה זו אין בוחר קבצים לתמונות</string>
@@ -484,8 +484,8 @@
         <item quantity="two">%1$d משחקים</item>
         <item quantity="other">%1$d משחקים</item>
     </plurals>
-    <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
-    <string name="documents_root_title">שמירות Lemuroid-S</string>
+    <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
+    <string name="documents_root_title">שמירות NeoBandit</string>
     <string name="documents_core_saves">שמירות ליבות</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">מפורט</string>

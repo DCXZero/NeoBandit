@@ -1,8 +1,8 @@
 package com.swordfish.lemuroid.lib.core
 
 /**
- * Where the GitHub build of Lemuroid-S downloads its on-demand cores: the "cores" branch of the
- * Lemuroid-S repository, one folder per tested snapshot of libretro's nightly Android builds
+ * Where the GitHub build of NeoBandit downloads its on-demand cores: the "cores" branch of the
+ * NeoBandit repository, one folder per tested snapshot of libretro's nightly Android builds
  * (buildbot.libretro.com), zipped, one file per ABI and core: "<abi>-lib<core>_libretro_android.so.zip".
  * FBNeo and MAME 2003-Plus are built here with small patches (scripts/build-patched-cores.sh).
  * Change [VERSION] to move every user to a new snapshot (old cores are deleted on the next download).

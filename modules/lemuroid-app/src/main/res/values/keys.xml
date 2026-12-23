@@ -168,7 +168,7 @@
         <item>@string/update_frequency_weekly</item>
         <item>@string/update_frequency_monthly</item>
     </string-array>
-    <!-- Lemuroid-S: names of the App color setting's fixed colours, in the order of APP_COLOR_PRESETS. -->
+    <!-- NeoBandit: names of the App color setting's fixed colours, in the order of APP_COLOR_PRESETS. -->
     <string-array translatable="false" name="app_color_preset_names">
         <item>@string/app_color_red</item>
         <item>@string/app_color_orange</item>

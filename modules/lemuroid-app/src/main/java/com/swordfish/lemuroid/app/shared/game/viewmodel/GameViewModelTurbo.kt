@@ -14,7 +14,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Lemuroid-S turbo. While a player's turbo button is held, pressing a button turns turbo on or off for
+ * NeoBandit turbo. While a player's turbo button is held, pressing a button turns turbo on or off for
  * it. A button with turbo on is pressed and released repeatedly for as long as it's held.
  *
  * The buttons with turbo on are remembered per game. The rules are in shared C++ (NativeInput.Turbo);

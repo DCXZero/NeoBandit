@@ -52,7 +52,7 @@ fun LemuroidGameImage(
 }
 
 /**
- * Lemuroid-S: a game's artwork over its generic tile. Artwork already on the phone shows right
+ * NeoBandit: a game's artwork over its generic tile. Artwork already on the phone shows right
  * away; artwork that had to be downloaded fades in over the tile. Artwork shown before (still in
  * memory) is drawn at once, without waiting for the loader; the generic tile only appears when the
  * artwork takes a moment, so stored artwork doesn't flash the tile first.
@@ -69,7 +69,7 @@ fun LemuroidCoverImage(
 
     val coversVersion by CoverStore.version.collectAsState()
     val coverData = remember(game, coversVersion) { CoverUtils.coverData(context, game) }
-    // Lemuroid-S: on TV every cover is loaded at one size (another for the list's big cover [tvBig]),
+    // NeoBandit: on TV every cover is loaded at one size (another for the list's big cover [tvBig]),
     // the one CoverMemory.prefetch loads ahead, so a cover is decoded once and found in memory when it
     // scrolls into view.
     val isTV = rememberIsTV()

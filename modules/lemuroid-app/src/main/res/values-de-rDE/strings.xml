@@ -41,7 +41,7 @@
     <string name="settings_bios_category_detected">Detected</string>
     <string name="settings_bios_category_not_detected">Unterstützt</string>
     <string name="settings_title_reset_settings">Auf Werkseinstellungen zurücksetzen</string>
-    <string name="settings_description_reset_settings">Lemuroid auf Werkseinstellungen zurücksetzen</string>
+    <string name="settings_description_reset_settings">NeoBandit auf Werkseinstellungen zurücksetzen</string>
     <string name="settings_title_advanced_settings">Erweiterte Einstellungen</string>
     <string name="settings_description_advanced_settings">Erweiterte Einstellungen anzeigen</string>
     <string name="settings_title_low_latency_audio">Bevorzuge latenzarmen Ton</string>
@@ -50,7 +50,7 @@
     <string name="settings_description_enable_rumble">Rumble in unterstützten Spielen und Controllern aktivieren</string>
     <string name="settings_title_rumble_strength">Rumble-Stärke</string>
     <string name="reset_settings_warning_message_title">Bist du sicher?</string>
-    <string name="reset_settings_warning_message_description">Dadurch wird Lemuroid-S auf die Standardeinstellungen zurückgesetzt. Deine Spielstände und Zustände bleiben erhalten. Favoriten, Spielverlauf, eigene Namen und eigene Cover werden gelöscht.</string>
+    <string name="reset_settings_warning_message_description">Dadurch wird NeoBandit auf die Standardeinstellungen zurückgesetzt. Deine Spielstände und Zustände bleiben erhalten. Favoriten, Spielverlauf, eigene Namen und eigene Cover werden gelöscht.</string>
     <string name="settings_title_save_sync">Cloud Speicherung</string>
     <string name="settings_description_save_sync">Sichern und synchronisieren Sie Ihre Speicherstände in der Cloud</string>
     <string name="settings_save_sync_refresh">Manuelle Synchronisation</string>
@@ -68,12 +68,12 @@
     <string name="game_context_menu_restart">Neustart</string>
     <string name="game_context_menu_create_shortcut">Zum Startbildschirm hinzufügen</string>
     <string name="home_notification_title">Alle Benachrichtigungen aktivieren</string>
-    <string name="home_notification_message">Lemuroid verwendet Benachrichtigungen, um dich darüber zu informieren, wenn ein Spiel oder eine Operation im Hintergrund läuft.</string>
+    <string name="home_notification_message">NeoBandit verwendet Benachrichtigungen, um dich darüber zu informieren, wenn ein Spiel oder eine Operation im Hintergrund läuft.</string>
     <string name="home_notification_action">Aktivieren</string>
     <string name="home_microphone_title">Mikrofon aktivieren</string>
     <string name="home_microphone_action">Aktivieren</string>
     <string name="home_empty_title">ROMs Verzeichnis wählen</string>
-    <string name="home_empty_message">Lemuroid muss ein Verzeichnis mit ROM Dateien scannen.\nDies kann einige Minuten dauern.</string>
+    <string name="home_empty_message">NeoBandit muss ein Verzeichnis mit ROM Dateien scannen.\nDies kann einige Minuten dauern.</string>
     <string name="game_menu_save">Speichern</string>
     <string name="game_menu_load">Laden</string>
     <string name="game_menu_restart">Neustart</string>
@@ -106,13 +106,13 @@
     <string name="game_running_notification_title_alternative">Spiel läuft</string>
     <string name="game_running_notification_message">Achten Sie darauf, Ihren Fortschritt zu sichern</string>
     <string name="game_loader_error_gl_incompatible">Dieser Core benötigt eine OpenGL ES Version, die von Ihrem Gerät nicht unterstützt wird.</string>
-    <string name="game_loader_error_load_game">Beim Laden deines Spiels ist etwas schiefgelaufen. Bitte stell sicher, dass der ROM von Lemuroid unterstützt wird und scanne deine Spiele erneut.</string>
+    <string name="game_loader_error_load_game">Beim Laden deines Spiels ist etwas schiefgelaufen. Bitte stell sicher, dass der ROM von NeoBandit unterstützt wird und scanne deine Spiele erneut.</string>
     <string name="game_loader_error_save">Mit deinem Speicherstand ist etwas schief gelaufen. Wenn das Problem weiterhin besteht, versuche das automatische Speichern zu deaktivieren.</string>
     <string name="game_loader_error_unsupported_architecture">Dieser Kern wird von deinem Gerät nicht unterstützt.</string>
     <string name="game_loader_error_generic">Etwas ist schief gelaufen. Versuche Folgendes:\n
         \n\u2022 Auto-Speichern deaktivieren und das Spiel erneut starten
         \n\u2022 Gehe in die Android Einstellungen und lösche den App-Cache
-        \n\u2022 Gehe in die Lemuroid Einstellungen und setze alles auf Werkseinstellungen zurück
+        \n\u2022 Gehe in die NeoBandit Einstellungen und setze alles auf Werkseinstellungen zurück
         \n\nWenn keine der oben genannten Möglichkeiten funktioniert, ist es möglich, dass dieses Game/Core von diesem Gerät nicht unterstützt wird.
     </string>
     <string name="game_loader_error_missing_bios">Es sieht so aus, als würde das benötigte BIOS fehlen, lege es in dein ROM-Verzeichnis und scanne erneut. Benötigte Dateien: %1$s</string>
@@ -136,18 +136,18 @@
     <string name="tv_game_message_missing_gamepad">Controller sind zum Spielen erforderlich. Bitte eines verbinden.</string>
     <string name="game_interactory_busy">Warte, bis der Vorgang abgeschlossen ist</string>
     <string name="mobile_settings_help">Hilfe</string>
-    <string name="lemuroid_help_content"><![CDATA[        <b>&#8226;Wie verwende ich Lemuroid?</b><br/>
-        Kopiere alle ROMs in ein Verzeichnis auf deinem Gerät und wähle es in Lemuroid aus. Dieses Verzeichnis darf Unterverzeichnisse haben. Nach dem Scan solltest du deine Spiele sehen.<br/><br/>
+    <string name="lemuroid_help_content"><![CDATA[        <b>&#8226;Wie verwende ich NeoBandit?</b><br/>
+        Kopiere alle ROMs in ein Verzeichnis auf deinem Gerät und wähle es in NeoBandit aus. Dieses Verzeichnis darf Unterverzeichnisse haben. Nach dem Scan solltest du deine Spiele sehen.<br/><br/>
         <b>&#8226;Warum werden meine Spiele nicht erkannt?</b><br/>
         Wenn deine Spiele komprimiert sind, versuche sie zu entpacken. Wenn dies nicht funktioniert, versuche die ROMs in separate Verzeichnisse zu packen, eines für jedes System mit den folgenden Namen: $SYSTEMS.
     ]]></string>
     <string name="lemuroid_crash_disclamer">Es sieht so aus, als hätte der Libretro Core ein unerwartetes Problem gehabt. Wenn dies permanent auftritt, versuche bitte folgendes:\n
         \n\u2022 Auto-Speichern deaktivieren und das Spiel erneut starten
         \n\u2022 Gehe in die Android-Einstellungen und lösche den App-Cache
-        \n\u2022 Gehe in die Lemuroid-Einstellungen und setze alles auf Werkseinstellungen zurück 
+        \n\u2022 Gehe in die NeoBandit-Einstellungen und setze alles auf Werkseinstellungen zurück 
         \n\n Wenn keine der oben genannten Möglichkeiten funktioniert, ist es möglich, dass dieses Game/Core von diesem Gerät nicht unterstützt wird.
     </string>
-    <string name="error_message_incompatible_state">Dieser Speicherstatus ist nicht mit der aktuellen Core-Version kompatibel. Bitte laden Sie den aktuellen Spielspeicher oder verwenden Sie eine vorherige Lemuroid-Version.</string>
+    <string name="error_message_incompatible_state">Dieser Speicherstatus ist nicht mit der aktuellen Core-Version kompatibel. Bitte laden Sie den aktuellen Spielspeicher oder verwenden Sie eine vorherige NeoBandit-Version.</string>
     <string name="shader_filter_names_auto">Automatisch</string>
     <string name="shader_filter_names_sharp">Scharf (Nearest)</string>
     <string name="shader_filter_names_smooth">Weich (Bilinear)</string>
@@ -163,7 +163,7 @@
     <string name="tilt_configuration_buttons_l_r">L - R</string>
     <string name="tilt_configuration_buttons_l1_r1">L1 - R1</string>
     <string name="tilt_configuration_buttons_l2_r2">L2 - R2</string>
-    <!-- Lemuroid-S -->
+    <!-- NeoBandit -->
     <string name="home_frequently_played">Oft gespielt</string>
     <string name="settings_category_fast_forward">Vorspulen</string>
     <string name="settings_title_fast_forward_speed">Vorspul-Geschwindigkeit</string>
@@ -180,13 +180,13 @@
     <string name="update_frequency_weekly">Wöchentlich</string>
     <string name="update_frequency_monthly">Monatlich</string>
     <string name="settings_title_check_updates">Jetzt nach Updates suchen</string>
-    <string name="settings_description_check_updates">Nach einer neueren Lemuroid-S-Version suchen</string>
+    <string name="settings_description_check_updates">Nach einer neueren NeoBandit-Version suchen</string>
     <string name="update_checking">Suche nach Updates…</string>
-    <string name="update_up_to_date">Lemuroid-S ist auf dem neuesten Stand</string>
-    <string name="update_available_title">Lemuroid-S %1$s ist verfügbar</string>
+    <string name="update_up_to_date">NeoBandit ist auf dem neuesten Stand</string>
+    <string name="update_available_title">NeoBandit %1$s ist verfügbar</string>
     <string name="update_action">Aktualisieren</string>
     <string name="update_later">Später</string>
-    <string name="update_downloading">Lemuroid-S %1$s wird heruntergeladen…</string>
+    <string name="update_downloading">NeoBandit %1$s wird heruntergeladen…</string>
     <string name="update_download_failed">Das Update konnte nicht heruntergeladen werden. Stattdessen wird GitHub geöffnet.</string>
     <string name="settings_title_language">Sprache</string>
     <string name="settings_description_language">Sprache der App unabhängig von der Gerätesprache wählen</string>
@@ -200,44 +200,44 @@
     <string name="game_menu_fast_forward_speed">Vorspul-Geschwindigkeit</string>
     <string name="settings_category_library">Bibliothek</string>
     <string name="settings_category_saves">Spielstände</string>
-    <string name="main_folder_not_set">Nicht festgelegt: wähle, wo der Lemuroid-S-Ordner liegen soll</string>
-    <string name="main_folder_setting_title">Lemuroid-S-Ordner</string>
-    <string name="main_folder_card_title">Lemuroid-S-Ordner erstellen</string>
-    <string name="main_folder_card_message">Im Lemuroid-S-Hauptordner liegen deine ROMs (optional), Spielstände und Cover.</string>
+    <string name="main_folder_not_set">Nicht festgelegt: wähle, wo der NeoBandit-Ordner liegen soll</string>
+    <string name="main_folder_setting_title">NeoBandit-Ordner</string>
+    <string name="main_folder_card_title">NeoBandit-Ordner erstellen</string>
+    <string name="main_folder_card_message">Im NeoBandit-Hauptordner liegen deine ROMs (optional), Spielstände und Cover.</string>
     <string name="main_folder_card_action">Ordner erstellen</string>
-    <string name="main_folder_dialog_message">Wegen Einschränkungen des Android-Dateisystems muss der Lemuroid-S-Hauptordner manuell erstellt werden.\n\nErstelle einen Ordner namens Lemuroid-S oder wähle, wo er erstellt werden soll, und tippe dann auf Diesen Ordner verwenden.</string>
+    <string name="main_folder_dialog_message">Wegen Einschränkungen des Android-Dateisystems muss der NeoBandit-Hauptordner manuell erstellt werden.\n\nErstelle einen Ordner namens NeoBandit oder wähle, wo er erstellt werden soll, und tippe dann auf Diesen Ordner verwenden.</string>
     <string name="main_folder_dialog_ok">OK</string>
     <string name="main_folder_failed">Dieser Ordner kann nicht verwendet werden. Bitte erstelle oder wähle einen anderen.</string>
-    <string name="main_folder_required">Wähle zuerst den Lemuroid-S-Ordner</string>
-    <string name="main_folder_lost_title">Lemuroid-S-Ordner nicht erreichbar</string>
-    <string name="main_folder_lost_message">Deine Spielstände, ROMs und Cover liegen im Lemuroid-S-Ordner, aber Android lässt Lemuroid-S ihn nicht mehr öffnen. Er wurde vielleicht verschoben, umbenannt oder gelöscht, oder der Zugriff wurde entzogen.\n\nWähle den Lemuroid-S-Ordner erneut, um weiterzuspielen. Dabei geht nichts verloren.</string>
+    <string name="main_folder_required">Wähle zuerst den NeoBandit-Ordner</string>
+    <string name="main_folder_lost_title">NeoBandit-Ordner nicht erreichbar</string>
+    <string name="main_folder_lost_message">Deine Spielstände, ROMs und Cover liegen im NeoBandit-Ordner, aber Android lässt NeoBandit ihn nicht mehr öffnen. Er wurde vielleicht verschoben, umbenannt oder gelöscht, oder der Zugriff wurde entzogen.\n\nWähle den NeoBandit-Ordner erneut, um weiterzuspielen. Dabei geht nichts verloren.</string>
     <string name="main_folder_lost_action">Ordner wählen</string>
     <string name="select_roms_folder">ROM-Ordner auswählen</string>
-    <string name="folder_option_main">Lemuroid-S-Ordner</string>
+    <string name="folder_option_main">NeoBandit-Ordner</string>
     <string name="folder_option_custom">Anderen Ordner wählen…</string>
     <string name="roms_option_custom">Eigener Ordner</string>
-    <string name="roms_option_main">Lemuroid-S-Ordner</string>
+    <string name="roms_option_main">NeoBandit-Ordner</string>
     <string name="import_saves_confirm_title">Spielstände aus anderen Emulatoren importieren</string>
-    <string name="import_saves_confirm_warning">Vorhandene Lemuroid-S-Spielstände können überschrieben werden.</string>
+    <string name="import_saves_confirm_warning">Vorhandene NeoBandit-Spielstände können überschrieben werden.</string>
     <string name="import_saves_confirm_message">Wähle, woher importiert werden soll:</string>
     <string name="import_source_retroarch_description">Tippe im RetroArch-Ordner auf \"Diesen Ordner verwenden\".</string>
     <string name="import_source_folder">Ordner</string>
     <string name="import_source_zip">ZIP-Datei</string>
     <string name="import_saves_started">Spielstände werden importiert…</string>
     <string name="import_covers_title">RetroArch-Cover importieren</string>
-    <string name="import_covers_description">Kopiert Cover aus dem thumbnails-Ordner von RetroArch in den Lemuroid-S-Ordner</string>
+    <string name="import_covers_description">Kopiert Cover aus dem thumbnails-Ordner von RetroArch in den NeoBandit-Ordner</string>
     <string name="import_covers_running">Cover werden importiert…</string>
     <string name="import_covers_result">%1$d Cover aus RetroArch importiert.</string>
-    <string name="import_covers_failed">Der thumbnails-Ordner von RetroArch wurde nicht gefunden, oder der Lemuroid-S-Ordner ist nicht eingerichtet.</string>
-    <string name="first_launch_setup_title">Willkommen bei Lemuroid-S</string>
+    <string name="import_covers_failed">Der thumbnails-Ordner von RetroArch wurde nicht gefunden, oder der NeoBandit-Ordner ist nicht eingerichtet.</string>
+    <string name="first_launch_setup_title">Willkommen bei NeoBandit</string>
     <string name="first_launch_setup_message">Richte ein paar Dinge ein, bevor du loslegst. Du kannst das später unter Einstellungen > Erweiterte Einstellungen erneut öffnen.</string>
     <string name="first_launch_setup_step_done">Fertig</string>
     <string name="first_launch_setup_not_now">Nicht jetzt</string>
     <string name="shader_filter_names_hd">HD-Modus (Hochskalierung)</string>
     <string name="hd_mode_title">HD-Modus</string>
-    <string name="settings_description_tv_first_launch_setup">Öffnet die Einrichtung erneut: Lemuroid-S-Ordner, ROM-Ordner und Spielstände importieren</string>
-    <string name="tv_setup_title">Lemuroid-S auf diesem Fernseher</string>
-    <string name="tv_setup_app_folder_message">Dieser Fernseher hat keine Ordnerauswahl, daher verwendet Lemuroid-S einen eigenen Ordner. Kopiere deine Spiele in den Ordner der jeweiligen Konsole:</string>
+    <string name="settings_description_tv_first_launch_setup">Öffnet die Einrichtung erneut: NeoBandit-Ordner, ROM-Ordner und Spielstände importieren</string>
+    <string name="tv_setup_title">NeoBandit auf diesem Fernseher</string>
+    <string name="tv_setup_app_folder_message">Dieser Fernseher hat keine Ordnerauswahl, daher verwendet NeoBandit einen eigenen Ordner. Kopiere deine Spiele in den Ordner der jeweiligen Konsole:</string>
     <string name="tv_setup_console_folder">konsole</string>
     <string name="tv_setup_app_folder_how">Zum Beispiel \"snes\" für Super Nintendo oder \"psx\" für PlayStation. Kopiere sie per USB von einem Computer oder mit adb push. Lege BIOS-Dateien in einen beliebigen dieser Ordner. Spielstände und Zustände werden ebenfalls im Ordner der App gespeichert und beim Deinstallieren der App gelöscht.</string>
     <string name="tv_setup_browse_message">Dieser Fernseher kann auch einen Ordner verwenden, den du an anderer Stelle im Speicher auswählst.</string>
@@ -254,7 +254,7 @@
     <string name="settings_title_import_saves">Spielstände importieren</string>
     <string name="settings_description_import_saves">Aus RetroArch oder anderen Emulatoren</string>
     <string name="import_saves_result">%1$d Spielstände und %2$d Zustände importiert. %3$d übersprungen (bereits aktuell oder nicht lesbar).</string>
-    <string name="import_saves_failed">Dort wurden keine Spielstände gefunden, oder der Lemuroid-S-Ordner ist nicht eingerichtet.</string>
+    <string name="import_saves_failed">Dort wurden keine Spielstände gefunden, oder der NeoBandit-Ordner ist nicht eingerichtet.</string>
     <string name="settings_title_show_framerate">FPS anzeigen</string>
     <string name="settings_title_periodic_autosave">Automatisch speichern beim Spielen</string>
     <string name="periodic_autosave_names_off">Aus</string>
@@ -280,7 +280,7 @@
     <string name="game_context_menu_add_custom_artwork">Eigenes Cover hinzufügen</string>
     <string name="game_context_menu_remove_custom_artwork">Eigenes Cover entfernen</string>
     <string name="game_context_menu_custom_name_dialog_title">Eigenen Namen festlegen</string>
-    <string name="home_roms_main_action">Lemuroid-S-Ordner</string>
+    <string name="home_roms_main_action">NeoBandit-Ordner</string>
     <string name="game_menu_state_autosave">Autosave</string>
     <string name="game_menu_orientation">Bildschirmausrichtung</string>
     <string name="game_orientation_auto">System (wie das Gerät)</string>
@@ -292,7 +292,7 @@
     <string name="settings_description_menus_portrait">Menüs der App immer im Hochformat, auch wenn Spiele auf Querformat eingestellt sind</string>
     <string name="game_menu_state_autosave_automatic">Automatisch gespeichert</string>
     <string name="saves_import_notification_title">Spielstände werden importiert</string>
-    <string name="saves_import_notification_message">Spielstände und Zustände werden in Lemuroid-S kopiert</string>
+    <string name="saves_import_notification_message">Spielstände und Zustände werden in NeoBandit kopiert</string>
     <string name="library_result_title">Bibliothek durchsucht</string>
     <string name="library_result_message">%1$d Spiele in deiner Bibliothek (%2$d neu).</string>
     <string name="library_failed_title">Durchsuchen der Bibliothek fehlgeschlagen</string>
@@ -301,7 +301,7 @@
     <string name="covers_import_result_title">Cover importiert</string>
     <string name="covers_import_failed_title">Import der Cover fehlgeschlagen</string>
     <string name="covers_import_notification_title">Spielcover werden importiert</string>
-    <string name="covers_import_notification_message">Cover werden in den Lemuroid-S-Ordner kopiert</string>
+    <string name="covers_import_notification_message">Cover werden in den NeoBandit-Ordner kopiert</string>
     <string name="game_interactor_notification_permission_required">Bitte aktiviere Benachrichtigungen auf der Startseite, um fortzufahren</string>
     <string name="game_process_another_game_running">Bitte schließe das aktuelle Spiel, bevor du ein anderes startest</string>
     <string name="viewport_alignment_names_top">Oben</string>
@@ -310,13 +310,13 @@
     <string name="game_busy">Bitte warten…</string>
     <string name="game_saving_previous">Dein letztes Spiel wird gespeichert…</string>
     <string name="setup_microphone_message">Für Nintendo DS und alle Spiele, die es nutzen.</string>
-    <string name="autosave_import_warning">Spiele werden ab ihrem letzten automatischen Speicherstand fortgesetzt, der auch den Spielstand im Spiel enthält. Wenn du Spielstände anderer Emulatoren selbst in Lemuroid-S kopierst, musst du dies eventuell ausschalten, damit die Spiele diese verwenden. Spielstände importieren kümmert sich selbst darum.</string>
+    <string name="autosave_import_warning">Spiele werden ab ihrem letzten automatischen Speicherstand fortgesetzt, der auch den Spielstand im Spiel enthält. Wenn du Spielstände anderer Emulatoren selbst in NeoBandit kopierst, musst du dies eventuell ausschalten, damit die Spiele diese verwenden. Spielstände importieren kümmert sich selbst darum.</string>
     <string name="view_layout_large_tiles">Große Kacheln</string>
     <string name="view_layout_small_tiles">Kleine Kacheln</string>
     <string name="view_layout_list">Liste</string>
     <string name="downloads_title">Ressourcen herunterladen</string>
     <string name="downloads_description">Emulator-Cores, Cover und Cheats für deine Spiele jetzt herunterladen</string>
-    <string name="downloads_message">Lemuroid-S lädt Emulator-Cores, Cover und Cheats herunter, wenn sie gebraucht werden. Du kannst sie jetzt herunterladen, über WLAN, damit keine mobilen Daten verbraucht werden.</string>
+    <string name="downloads_message">NeoBandit lädt Emulator-Cores, Cover und Cheats herunter, wenn sie gebraucht werden. Du kannst sie jetzt herunterladen, über WLAN, damit keine mobilen Daten verbraucht werden.</string>
     <string name="downloads_covers">Cover für alle Spiele</string>
     <string name="downloads_all_cores">Alle Cores</string>
     <string name="downloads_core_installed">Heruntergeladen</string>
@@ -339,7 +339,7 @@
     <string name="core_downloading">Core %1$s wird heruntergeladen…</string>
     <string name="core_download_failed">Der Core konnte nicht heruntergeladen werden. Prüfe deine Verbindung und versuche es erneut.</string>
     <string name="shader_filter_names_scale2x">Feinere Pixel (Scale2x)</string>
-    <string name="setup_data_saver_message">Lemuroid-S lädt Spielcover und Emulator-Cores herunter, wenn sie gebraucht werden. Mit dem Datensparmodus geschieht das nur über WLAN, damit keine mobilen Daten verbraucht werden. Du kannst das später in den Einstellungen ändern.</string>
+    <string name="setup_data_saver_message">NeoBandit lädt Spielcover und Emulator-Cores herunter, wenn sie gebraucht werden. Mit dem Datensparmodus geschieht das nur über WLAN, damit keine mobilen Daten verbraucht werden. Du kannst das später in den Einstellungen ändern.</string>
     <string name="data_saver_turn_on">Einschalten</string>
     <string name="data_saver_turn_off">Ausschalten</string>
     <string name="settings_title_video_filter_per_system">Videofilter pro System</string>
@@ -366,7 +366,7 @@
     <string name="about_report_problem">Problem melden</string>
     <string name="about_report_problem_description">Ein Issue auf GitHub eröffnen</string>
     <string name="about_credits">Danksagungen</string>
-    <string name="about_credits_lemuroid">Lemuroid-S basiert auf Lemuroid von Swordfish90 und seinen Mitwirkenden</string>
+    <string name="about_credits_lemuroid">NeoBandit basiert auf Lemuroid von Swordfish90 und seinen Mitwirkenden</string>
     <string name="about_credits_libretro">Emulator-Cores, Spieldatenbanken und Cover von libretro und ihren Autoren</string>
     <string name="about_cores">Emulator-Cores</string>
     <string name="about_license_noncommercial">Kostenlos für nicht-kommerzielle Nutzung</string>
@@ -481,7 +481,7 @@
     <string name="tv_all_settings">Alle Einstellungen</string>
     <string name="tv_choose_roms_folder">ROM-Ordner wählen</string>
     <string name="tv_exit">Beenden</string>
-    <string name="tv_exit_title">Lemuroid-S beenden?</string>
+    <string name="tv_exit_title">NeoBandit beenden?</string>
     <string name="tv_home_nothing_yet">Gespielte Spiele und deine Favoriten erscheinen hier.</string>
     <string name="tv_library_empty">Noch keine Spiele. Wähle deinen ROM-Ordner oder suche erneut.</string>
     <string name="tv_no_file_picker">Dieser Fernseher hat keine Dateiauswahl für Bilder</string>
@@ -491,8 +491,8 @@
         <item quantity="one">%1$d Spiel</item>
         <item quantity="other">%1$d Spiele</item>
     </plurals>
-    <!-- Lemuroid-S: the system file manager entry (saves and states only) and its two folders -->
-    <string name="documents_root_title">Lemuroid-S-Spielstände</string>
+    <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
+    <string name="documents_root_title">NeoBandit-Spielstände</string>
     <string name="documents_core_saves">Core-Spielstände</string>
     <string name="framerate_mode_fps">FPS</string>
     <string name="framerate_mode_detailed">Detailliert</string>

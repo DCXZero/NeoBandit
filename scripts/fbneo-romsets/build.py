@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lemuroid-S: builds modules/lemuroid-app/src/main/assets/fbneo-romsets.tsv from libretro-database's
+"""NeoBandit: builds modules/lemuroid-app/src/main/assets/fbneo-romsets.tsv from libretro-database's
 FBNeo DAT: for each FBNeo romset that is a clone, needs a BIOS, or is a BIOS, one tab-separated line
 
     romset  parent  bios

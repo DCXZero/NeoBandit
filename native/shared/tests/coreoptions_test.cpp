@@ -78,7 +78,7 @@ TEST_CASE("Options a game starts with") {
     for (const auto& option : noGame) CHECK_FALSE(isPerGame(option.key));
 }
 
-TEST_CASE("Lemuroid-S defaults") {
+TEST_CASE("NeoBandit defaults") {
     auto defaults = lemuroidDefaults("FCEUMM");
     bool found = false;
     for (const auto& variable : defaults) found = found || variable.key == "fceumm_ntsc_filter";

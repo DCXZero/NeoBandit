@@ -1,4 +1,4 @@
-Lemuroid-S system icons
+NeoBandit system icons
 =======================
 
 The console icons are the "Retrosystem" theme from RetroArch's assets
@@ -7,7 +7,7 @@ libretro project and its contributors, licensed under the Creative Commons
 Attribution 4.0 International License (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/
 
-Changes made for Lemuroid-S: rendered from the SVG sources to 384x384 images;
+Changes made for NeoBandit: rendered from the SVG sources to 384x384 images;
 the Atari logo removed from the Atari 2600 icon.
 
 Retrosystem is based on BAXY Square's Retroactive and Systematic themes

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S.
+// NeoBandit.
 #include "doctest.h"
 
 #include <filesystem>
@@ -12,7 +12,7 @@ namespace fs = std::filesystem;
 namespace {
 
 struct Files {
-    fs::path root = fs::temp_directory_path() / "lemuroid-gpu-test";
+    fs::path root = fs::temp_directory_path() / "neobandit-gpu-test";
     Files() { fs::remove_all(root); }
     ~Files() { fs::remove_all(root); }
     void put(const std::string& path, const std::string& text) const {

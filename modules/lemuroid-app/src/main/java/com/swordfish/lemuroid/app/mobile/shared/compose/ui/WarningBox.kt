@@ -18,7 +18,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 
 /**
- * Lemuroid-S: a warning on a dark red background (cheats, demanding settings). Fixed colors, not the
+ * NeoBandit: a warning on a dark red background (cheats, demanding settings). Fixed colors, not the
  * theme's error container: that one is too bright in dark mode and too pale in light mode.
  */
 @Composable

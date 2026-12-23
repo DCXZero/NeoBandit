@@ -25,15 +25,15 @@ import java.io.File
 import java.io.FileNotFoundException
 
 /**
- * Lemuroid-S: a "Lemuroid-S Saves" entry in the sidebar of Android's file manager and file picker
+ * NeoBandit: a "NeoBandit Saves" entry in the sidebar of Android's file manager and file picker
  * (DocumentsUI and file managers built on it), like Dolphin's or RetroArch's. Not offered when picking a
- * whole folder (no FLAG_SUPPORTS_IS_CHILD), so it can't be chosen as the ROMs or Lemuroid-S folder itself.
+ * whole folder (no FLAG_SUPPORTS_IS_CHILD), so it can't be chosen as the ROMs or NeoBandit folder itself.
  *
- * Only saves and states: the Lemuroid-S folder's saves and states folders, wherever it was picked
+ * Only saves and states: the NeoBandit folder's saves and states folders, wherever it was picked
  * (internal storage, SD card, USB), and "Core saves": the save files that cores other than FBNeo and
  * MAME 2003-Plus write themselves in app storage (PSP, 3DS, DOS...), only the save data among them.
- * Nothing is copied: every request is passed on with the access Lemuroid-S already has, or opens the
- * real file. The Lemuroid-S folder's backup of the core saves (saves/core-saves-backup,
+ * Nothing is copied: every request is passed on with the access NeoBandit already has, or opens the
+ * real file. The NeoBandit folder's backup of the core saves (saves/core-saves-backup,
  * [CoreSavesBackup]) is left out.
  *
  * ROMs, BIOS, covers, cheats, cores, other app storage and other files are not shown (also not by their
@@ -52,7 +52,7 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
 
     override fun queryRoots(projection: Array<out String>?): Cursor {
         val result = MatrixCursor(projection ?: ROOT_PROJECTION)
-        // Lemuroid-S: no entry until the Lemuroid-S folder is chosen (it would be empty). Choosing it
+        // NeoBandit: no entry until the NeoBandit folder is chosen (it would be empty). Choosing it
         // refreshes the sidebar (MainFolder.setFromPickedTree).
         result.setNotificationUri(resolver, changesUri)
         if (!MainFolder(appContext).isSet()) return result
@@ -83,7 +83,7 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
             }
 
             isMainFolderChild(documentId) -> {
-                // The Lemuroid-S folder's saves or states: not deletable or renamable.
+                // The NeoBandit folder's saves or states: not deletable or renamable.
                 tree {
                     copyRows(
                         resolver.query(treeUri(documentId), withNeeded(columns), null, null, null),
@@ -115,12 +115,12 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
     ): Cursor {
         val columns = projection ?: DOCUMENT_PROJECTION
         val result = MatrixCursor(columns)
-        // Our own changes refresh every listing; the Lemuroid-S folder's provider adds its own (e.g. a
+        // Our own changes refresh every listing; the NeoBandit folder's provider adds its own (e.g. a
         // copy into the folder finishing), as its cursor stays open inside the merged one.
         result.setNotificationUri(resolver, changesUri)
         val folder: Cursor? =
             when {
-                // The Lemuroid-S folder's saves and states folders, created if missing (so saves can be
+                // The NeoBandit folder's saves and states folders, created if missing (so saves can be
                 // copied in before the first game). Found through the app's own folder lookup, whatever ids
                 // the storage uses.
                 parentDocumentId == ROOT_DOCUMENT -> {
@@ -140,7 +140,7 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
                         }
                         // App storage can be unavailable (shared storage being checked): no row then.
                         runCatching { addCoreRow(result, CORE, coreRoot()) }
-                        // Rows are copied, so the Lemuroid-S folder's own listing stays open (showing nothing)
+                        // Rows are copied, so the NeoBandit folder's own listing stays open (showing nothing)
                         // just to pass on its changes: saves or states created or removed outside this entry.
                         val notifier =
                             runCatching { tree { queryChildren(main, arrayOf(Document.COLUMN_DOCUMENT_ID)) } }
@@ -260,14 +260,14 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
 
     private fun notifyChanged() = resolver.notifyChange(changesUri, null, false)
 
-    /** After a delete or rename in the Lemuroid-S folder: the app's remembered subfolders may be gone. */
+    /** After a delete or rename in the NeoBandit folder: the app's remembered subfolders may be gone. */
     private fun folderChanged() {
         DocumentFolder.clearKnownFolders()
         notifyChanged()
     }
 
     /**
-     * Runs a request to the Lemuroid-S folder's provider. Lost access or a moved folder shows up there
+     * Runs a request to the NeoBandit folder's provider. Lost access or a moved folder shows up there
      * as SecurityException or IllegalArgumentException: passed on as "not found", which apps expect.
      */
     private inline fun <T> tree(block: () -> T): T =
@@ -285,14 +285,14 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
     private fun withNeeded(columns: Array<out String>): Array<String> =
         (columns.toList() + Document.COLUMN_DOCUMENT_ID + Document.COLUMN_FLAGS).distinct().toTypedArray()
 
-    /** Ids of the Lemuroid-S folder's saves and states folders (null where missing). */
+    /** Ids of the NeoBandit folder's saves and states folders (null where missing). */
     private fun mainShownIds(): List<String> =
         MAIN_SHOWN
             .mapNotNull { name ->
                 runCatching { MainFolder(appContext).folder(name, create = false)?.uri }.getOrNull()
             }.map { DocumentsContract.getDocumentId(it) }
 
-    /** The entry's top folder and the Lemuroid-S folder's saves/states folders: kept as they are. */
+    /** The entry's top folder and the NeoBandit folder's saves/states folders: kept as they are. */
     private fun isKept(documentId: String): Boolean = documentId == ROOT_DOCUMENT || isMainFolderChild(documentId)
 
     private fun isMainFolderChild(documentId: String): Boolean {
@@ -301,20 +301,20 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
         return mainShownIds().any { it.equals(id, ignoreCase = true) }
     }
 
-    /** The Lemuroid-S folder's document uri, or null when it isn't set or can't be reached. */
+    /** The NeoBandit folder's document uri, or null when it isn't set or can't be reached. */
     private fun mainFolder(): Uri? {
         val main = MainFolder(appContext)
         if (main.checkAccess() != MainFolder.Access.OK) return null
         return main.getRoot()?.uri
     }
 
-    /** A document of the Lemuroid-S folder, through the tree Lemuroid-S has access to. */
+    /** A document of the NeoBandit folder, through the tree NeoBandit has access to. */
     private fun treeUri(documentId: String): Uri {
         if (!documentId.startsWith(TREE)) throw FileNotFoundException(documentId)
         // No access check here (one query less per file): a folder that can't be reached fails anyway.
         val main = MainFolder(appContext).getRoot()?.uri ?: throw FileNotFoundException(documentId)
         val id = documentId.removePrefix(TREE)
-        // Lemuroid-S: "saves/../ROMS", "saves/." or "saves/" would pass the path check below while the
+        // NeoBandit: "saves/../ROMS", "saves/." or "saves/" would pass the path check below while the
         // storage resolves them to another folder.
         val segments = id.substringAfter(':').split('/')
         if (id.endsWith("/") || segments.any { it == "." || it == ".." } || segments.drop(1).any { it.isEmpty() }) {
@@ -325,8 +325,8 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
     }
 
     /**
-     * Whether [id] is the Lemuroid-S folder's saves or states folder or inside them. Checked by path where the
-     * storage uses path ids ("primary:Lemuroid-S/saves/gba", internal storage and SD cards); storage with
+     * Whether [id] is the NeoBandit folder's saves or states folder or inside them. Checked by path where the
+     * storage uses path ids ("primary:NeoBandit/saves/gba", internal storage and SD cards); storage with
      * other ids (some USB providers) can't be checked this way, and the listings only lead to saves/states.
      */
     private fun isInsideShown(
@@ -364,7 +364,7 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
         )
 
     /**
-     * Rows of the Lemuroid-S folder's provider with our ids, flags limited to [flagsMask], only those
+     * Rows of the NeoBandit folder's provider with our ids, flags limited to [flagsMask], only those
      * whose name passes [keep]. [source] is closed unless [close] is false.
      */
     private fun copyRows(
@@ -399,7 +399,7 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
     }
 
     /**
-     * The Lemuroid-S folder's provider rows with our ids and only the actions we pass on. Kept open (not
+     * The NeoBandit folder's provider rows with our ids and only the actions we pass on. Kept open (not
      * copied) so its own change notifications still reach the listing. Copied when its columns aren't
      * the ones asked for, as the merged cursor needs the same columns on both sides.
      */
@@ -657,7 +657,7 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
 
     companion object {
         /**
-         * For the game process: forget its remembered Lemuroid-S subfolders when something changes through
+         * For the game process: forget its remembered NeoBandit subfolders when something changes through
          * the file manager entry (e.g. saves/gba deleted or renamed), so the next save finds them again.
          */
         fun watchFolderChanges(context: Context) {
@@ -669,14 +669,14 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
             runCatching { context.contentResolver.registerContentObserver(uri, true, observer) }
         }
 
-        private const val ROOT_ID = "lemuroid-s"
+        private const val ROOT_ID = "neobandit"
         private const val ROOT_DOCUMENT = "root"
         private const val TREE = "tree:"
 
         /** Core saves in app storage: "core:" then the path inside the app's saves folder. */
         private const val CORE = "core:"
 
-        /** The Lemuroid-S folder's folders shown. */
+        /** The NeoBandit folder's folders shown. */
         private val MAIN_SHOWN = setOf(MainFolder.SAVES, MainFolder.STATES)
 
         private const val EDIT_FLAGS = Document.FLAG_SUPPORTS_DELETE or Document.FLAG_SUPPORTS_RENAME

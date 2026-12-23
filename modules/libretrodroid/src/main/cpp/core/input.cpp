@@ -141,7 +141,7 @@ int16_t Input::getInputState(unsigned port, unsigned device, unsigned index, uns
                     return (int16_t) (isXActive && isYActive ? 1 : 0);
                 }
 
-                // Lemuroid-S: kept in range: a released pointer (far off screen) overflowed int16
+                // NeoBandit: kept in range: a released pointer (far off screen) overflowed int16
                 // and could read as a touch somewhere on screen.
                 case RETRO_DEVICE_ID_POINTER_X:
                     return pointerCoordinate(pads[port].pointerScreenXAxis);

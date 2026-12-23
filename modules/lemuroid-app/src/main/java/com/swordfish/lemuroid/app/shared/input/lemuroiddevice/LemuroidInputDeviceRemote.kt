@@ -12,7 +12,7 @@ import com.swordfish.lemuroid.app.shared.settings.GameShortcutType
 import com.swordfish.lemuroid.app.tv.shared.TVHelper
 
 /**
- * Lemuroid-S: a TV remote (a D-pad and OK, no letters) plays too, on TVs, for fun: the D-pad, OK as A,
+ * NeoBandit: a TV remote (a D-pad and OK, no letters) plays too, on TVs, for fun: the D-pad, OK as A,
  * and the number, colour, channel and play keys as the other buttons. Back and Menu stay free for the
  * in-game menu. It always plays as player 1, next to a controller.
  */

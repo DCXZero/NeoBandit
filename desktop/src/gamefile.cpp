@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S.
+// NeoBandit.
 #include "gamefile.h"
 
 #include <QUtf8StringView>
@@ -177,7 +177,7 @@ std::optional<GameFile> openGameFile(const std::string& path, const DataFolder& 
         for (const auto* candidate : lemuroid::catalog::visibleSystems()) {
             if (opens(*candidate, extension)) candidates.push_back(candidate);
         }
-        if (candidates.empty()) throw std::runtime_error("This isn't a game Lemuroid-S can open:\n" + game.fileName);
+        if (candidates.empty()) throw std::runtime_error("This isn't a game NeoBandit can open:\n" + game.fileName);
         system = candidates.size() == 1 ? candidates.front() : ask(game.fileName, candidates);
         if (system == nullptr) return std::nullopt;
     }

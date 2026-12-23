@@ -27,7 +27,7 @@ fun MainNavigationBar(
 ) {
     AnimatedVisibility(
         visible = currentRoute?.showBottomNavigation != false,
-        // Lemuroid-S: in step with the screen crossfade.
+        // NeoBandit: in step with the screen crossfade.
         enter = expandVertically(tween(SCREEN_FADE_MS)) + fadeIn(tween(SCREEN_FADE_MS)),
         exit = shrinkVertically(tween(SCREEN_FADE_MS)) + fadeOut(tween(SCREEN_FADE_MS)),
     ) {
@@ -54,7 +54,7 @@ private fun LemuroidNavigationBar(
                 },
                 label = { Text(stringResource(destination.titleId)) },
                 selected = isSelected,
-                // Lemuroid-S: the selected button's highlight halfway between Material's default
+                // NeoBandit: the selected button's highlight halfway between Material's default
                 // (secondary) and the accent colour, so it carries a bit more of the wallpaper colour.
                 colors =
                     NavigationBarItemDefaults.colors(

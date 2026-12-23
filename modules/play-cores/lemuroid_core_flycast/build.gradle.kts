@@ -1,4 +1,4 @@
-// Lemuroid-S Play module for the flycast core. Generated like the others; see buildSrc/PlayCores.kt.
+// NeoBandit Play module for the flycast core. Generated like the others; see buildSrc/PlayCores.kt.
 plugins {
     id("com.android.dynamic-feature")
 }

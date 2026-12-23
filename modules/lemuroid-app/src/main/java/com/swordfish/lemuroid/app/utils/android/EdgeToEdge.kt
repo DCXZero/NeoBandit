@@ -6,7 +6,7 @@ import android.view.WindowManager
 import androidx.core.view.WindowCompat
 
 /**
- * Lemuroid-S: draws the screen behind the status and navigation bars, like androidx's
+ * NeoBandit: draws the screen behind the status and navigation bars, like androidx's
  * enableEdgeToEdge(), but without Window.setStatusBarColor/setNavigationBarColor (deprecated on
  * Android 15 and flagged by Google Play). The bars' transparent colours and contrast settings come from
  * the activity's theme instead (LemuroidMaterialTheme.Main and .Menu).

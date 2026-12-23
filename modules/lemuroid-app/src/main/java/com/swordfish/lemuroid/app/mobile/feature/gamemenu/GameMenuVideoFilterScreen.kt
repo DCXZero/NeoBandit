@@ -41,7 +41,7 @@ import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import kotlin.math.roundToInt
 
 /**
- * Lemuroid-S: the in-game Video filter. "Only for <console>" on top chooses whether the filters below
+ * NeoBandit: the in-game Video filter. "Only for <console>" on top chooses whether the filters below
  * set this console's own filter (Settings > Video filter per system) or the general Video filter.
  * A picked filter shows as selected at once and applies to the game when the menu closes, like
  * turning the switch on or off.
@@ -86,7 +86,7 @@ fun GameMenuVideoFilterScreen(
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState()),
     ) {
-        // Lemuroid-S: filters cost speed on every frame; heavy ones slow weak TVs and phones down.
+        // NeoBandit: filters cost speed on every frame; heavy ones slow weak TVs and phones down.
         WarningBox(
             text = stringResource(R.string.video_filter_warning),
             modifier = Modifier.padding(16.dp),
@@ -153,7 +153,7 @@ fun GameMenuVideoFilterScreen(
                         modifier = Modifier.padding(start = 16.dp),
                     )
                 }
-                // Lemuroid-S: HD mode's quality (the same setting as in Settings), always under HD mode;
+                // NeoBandit: HD mode's quality (the same setting as in Settings), always under HD mode;
                 // greyed out while another filter is chosen.
                 if (value == SettingsManager.HD_FILTER) {
                     HdQualityRow(preferences, enabled = value == current, onChanged = onFilterSelected)
@@ -216,7 +216,7 @@ private const val DISABLED_ALPHA = 0.38f
 
 private const val LAST_SUFFIX = "_last"
 
-/** Lemuroid-S: the filter the game shows for [systemId] (its own, or the general one) and HD quality. */
+/** NeoBandit: the filter the game shows for [systemId] (its own, or the general one) and HD quality. */
 fun videoFilterSignature(
     context: Context,
     systemId: String,

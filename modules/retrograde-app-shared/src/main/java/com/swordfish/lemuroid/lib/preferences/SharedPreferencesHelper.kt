@@ -11,7 +11,7 @@ object SharedPreferencesHelper {
     fun getSharedPreferences(context: Context): SharedPreferences =
         context.getHarmonySharedPreferences(context.getString(R.string.pref_file_harmony_options))
 
-    /** Lemuroid-S: what Google Drive save sync last agreed on for each file (multi-process safe). */
+    /** NeoBandit: what Google Drive save sync last agreed on for each file (multi-process safe). */
     fun getSaveSyncStatePreferences(context: Context): SharedPreferences =
         context.getHarmonySharedPreferences("save_sync_state")
 

@@ -84,7 +84,7 @@ fun SettingsScreen(
             .collectAsState(false)
             .value
 
-    // Lemuroid-S: Library, Appearance, Video and Sound, Saves, Controls, More.
+    // NeoBandit: Library, Appearance, Video and Sound, Saves, Controls, More.
     LemuroidSettingsPage(modifier = modifier) {
         LibrarySettings(
             state = state,
@@ -100,7 +100,7 @@ fun SettingsScreen(
     }
 }
 
-/** Lemuroid-S: the emulator cores (BIOS files, their settings), advanced settings, app updates, About. */
+/** NeoBandit: the emulator cores (BIOS files, their settings), advanced settings, app updates, About. */
 @Composable
 private fun MoreSettings(
     indexingInProgress: Boolean,
@@ -130,7 +130,7 @@ private fun MoreSettings(
             },
             onClick = { navController.navigateToRoute(MainRoute.SETTINGS_ADVANCED) },
         )
-        // Lemuroid-S: GitHub version only (Google Play updates the app itself).
+        // NeoBandit: GitHub version only (Google Play updates the app itself).
         val updater = remember { AppUpdater(context.applicationContext) }
         if (updater.isSupported) {
             LemuroidSettingsMenuLink(
@@ -158,7 +158,7 @@ private fun MoreSettings(
 }
 
 /**
- * Lemuroid-S: controllers, rumble and fast-forward (its own page), then on phones the touch controls: the
+ * NeoBandit: controllers, rumble and fast-forward (its own page), then on phones the touch controls: the
  * fast-forward and turbo buttons (their own page), touch vibration and tilt.
  */
 @Composable
@@ -250,7 +250,7 @@ private fun ControlsSettings(navController: NavController) {
     }
 }
 
-/** Lemuroid-S: autosave, importing and syncing saves. */
+/** NeoBandit: autosave, importing and syncing saves. */
 @Composable
 private fun SavesSettings(
     isSaveSyncSupported: Boolean,
@@ -315,13 +315,13 @@ internal fun ArtworkTypeSetting() {
     )
 }
 
-/** Lemuroid-S: how the app looks and opens, and the games' artwork. */
+/** NeoBandit: how the app looks and opens, and the games' artwork. */
 @Composable
 private fun AppearanceSettings(navController: NavController) {
     LemuroidCardSettingsGroup(
         title = { Text(text = stringResource(id = R.string.settings_category_appearance)) },
     ) {
-        // Lemuroid-S: the TV interface has no portrait mode or system bars to hide.
+        // NeoBandit: the TV interface has no portrait mode or system bars to hide.
         val isTV = rememberIsTV()
         LemuroidSettingsSwitch(
             state = booleanPreferenceState(R.string.pref_key_open_last_game, false),
@@ -358,7 +358,7 @@ private fun AppearanceSettings(navController: NavController) {
                 subtitle = { Text(text = stringResource(id = R.string.settings_description_menus_portrait)) },
             )
         }
-        // Lemuroid-S: Android 13+ lets each app have its own language; this opens that page.
+        // NeoBandit: Android 13+ lets each app have its own language; this opens that page.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val context = LocalContext.current
             LemuroidSettingsMenuLink(
@@ -377,7 +377,7 @@ private fun AppearanceSettings(navController: NavController) {
     }
 }
 
-/** Lemuroid-S: opens the Theme page; shows the current theme and color. */
+/** NeoBandit: opens the Theme page; shows the current theme and color. */
 @Composable
 private fun ThemeSetting(navController: NavController) {
     val context = LocalContext.current
@@ -403,7 +403,7 @@ private fun ThemeSetting(navController: NavController) {
     )
 }
 
-/** Lemuroid-S: how games look and sound: filter (HD mode included), volume, FPS, orientation, position. */
+/** NeoBandit: how games look and sound: filter (HD mode included), volume, FPS, orientation, position. */
 @Composable
 private fun VideoAndSoundSettings(navController: NavController) {
     LemuroidCardSettingsGroup(
@@ -416,13 +416,13 @@ private fun VideoAndSoundSettings(navController: NavController) {
                 SettingsManager.DEFAULT_SHADER_FILTER,
                 stringListResource(R.array.pref_key_shader_filter_values).toList(),
             )
-        // Lemuroid-S: the filter, HD mode quality and each system's filter are on one page.
+        // NeoBandit: the filter, HD mode quality and each system's filter are on one page.
         LemuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.display_filter)) },
             subtitle = { Text(text = filterNames.getOrElse(filter.value) { "" }) },
             onClick = { navController.navigateToRoute(MainRoute.SETTINGS_VIDEO_FILTER) },
         )
-        // Lemuroid-S: the games' volume (the in-game menu's Volume changes the same setting).
+        // NeoBandit: the games' volume (the in-game menu's Volume changes the same setting).
         val volume =
             intPreferenceState(
                 key = stringResource(id = R.string.pref_key_game_volume),
@@ -438,7 +438,7 @@ private fun VideoAndSoundSettings(navController: NavController) {
                 Text(text = stringResource(R.string.settings_description_fast_forward_volume, volume.value * 10))
             },
         )
-        // Lemuroid-S: Off, FPS or Detailed; the choices come with a note on values devices hide.
+        // NeoBandit: Off, FPS or Detailed; the choices come with a note on values devices hide.
         val framerateContext = LocalContext.current
         LemuroidSettingsList(
             state = rememberMemoryIntSettingState(remember { SettingsManager.framerateMode(framerateContext) }),
@@ -452,7 +452,7 @@ private fun VideoAndSoundSettings(navController: NavController) {
             title = { Text(text = stringResource(id = R.string.settings_title_half_frame_rate)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_half_frame_rate)) },
         )
-        // Lemuroid-S: a TV doesn't rotate, and the game is centred filling its screen.
+        // NeoBandit: a TV doesn't rotate, and the game is centred filling its screen.
         if (rememberIsTV()) return@LemuroidCardSettingsGroup
         LemuroidSettingsList(
             state =
@@ -478,7 +478,7 @@ private fun VideoAndSoundSettings(navController: NavController) {
 }
 
 /**
- * Lemuroid-S: a folder's path as it is shown for Lemuroid-S/ROMS: "Games/ROMs" for a folder picked
+ * NeoBandit: a folder's path as it is shown for NeoBandit/ROMS: "Games/ROMs" for a folder picked
  * on the internal storage, "SD card/ROMs" or "USB drive/ROMs" elsewhere. Null if it has no path.
  */
 private fun folderPath(
@@ -532,7 +532,7 @@ private fun volumeName(
     return volume?.getDescription(context)?.takeIf { it.isNotBlank() } ?: uuid
 }
 
-/** Lemuroid-S: the games: rescanning, the ROMs folder, downloading cores and covers, Data saver. */
+/** NeoBandit: the games: rescanning, the ROMs folder, downloading cores and covers, Data saver. */
 @Composable
 private fun LibrarySettings(
     state: SettingsViewModel.State,
@@ -580,7 +580,7 @@ private fun LibrarySettings(
     }
 }
 
-/** Lemuroid-S: shown when "Autosave on exit" is turned on. */
+/** NeoBandit: shown when "Autosave on exit" is turned on. */
 @Composable
 internal fun AutosaveWarningDialog(onDismiss: () -> Unit) {
     AlertDialog(
@@ -593,7 +593,7 @@ internal fun AutosaveWarningDialog(onDismiss: () -> Unit) {
     )
 }
 
-/** Lemuroid-S: opens the "Download resources" page. */
+/** NeoBandit: opens the "Download resources" page. */
 @Composable
 private fun DownloadsSetting(navController: NavController) {
     LemuroidSettingsMenuLink(

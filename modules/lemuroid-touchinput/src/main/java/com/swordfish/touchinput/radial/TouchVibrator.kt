@@ -9,7 +9,7 @@ import androidx.annotation.RequiresApi
 import java.util.concurrent.Executors
 
 /**
- * Lemuroid-S: the touch controls' vibration: a click when something is pressed, a lighter tick when
+ * NeoBandit: the touch controls' vibration: a click when something is pressed, a lighter tick when
  * it's let go. On its own thread: asking the system to vibrate can take a while. Android 8+.
  */
 internal class TouchVibrator(

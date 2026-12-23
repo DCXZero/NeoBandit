@@ -1,4 +1,4 @@
-# Lemuroid-S: the portable LibretroDroid engine. No system headers (JNI, EGL, Oboe, Android): each
+# NeoBandit: the portable LibretroDroid engine. No system headers (JNI, EGL, Oboe, Android): each
 # platform links this library and implements platform.h (see ../android for Android).
 cmake_minimum_required(VERSION 3.13.2)
 

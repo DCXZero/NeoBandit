@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S: helpers for the JNI bridge to the shared C++ logic.
+// NeoBandit: helpers for the JNI bridge to the shared C++ logic.
 
 #ifndef LEMUROID_JNIUTILS_H
 #define LEMUROID_JNIUTILS_H

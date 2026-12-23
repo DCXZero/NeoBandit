@@ -384,7 +384,7 @@ int VFS::closedir(struct retro_vfs_dir_handle *dirstream) {
     return retro_vfs_closedir_impl(dirstream);
 }
 
-// ---- Lemuroid-S: Android folder access (saf:// paths), using RetroArch's SAF layer ----
+// ---- NeoBandit: Android folder access (saf:// paths), using RetroArch's SAF layer ----
 
 static JavaVM* safJavaVm = nullptr;
 static bool safInitialized = false;

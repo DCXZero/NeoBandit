@@ -1,7 +1,7 @@
 #include <windows.h>
 
-IDI_ICON1 ICON "lemuroid.ico"
-CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "lemuroid.manifest"
+IDI_ICON1 ICON "neobandit.ico"
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "neobandit.manifest"
 
 VS_VERSION_INFO VERSIONINFO
 FILEVERSION 0,3,0,0
@@ -13,11 +13,11 @@ BEGIN
     BEGIN
         BLOCK "040904b0"
         BEGIN
-            VALUE "FileDescription", "Lemuroid-S"
+            VALUE "FileDescription", "NeoBandit"
             VALUE "FileVersion", "0.3"
-            VALUE "ProductName", "Lemuroid-S"
+            VALUE "ProductName", "NeoBandit"
             VALUE "ProductVersion", "0.3 (test version)"
-            VALUE "OriginalFilename", "lemuroid.exe"
+            VALUE "OriginalFilename", "NeoBandit.exe"
         END
     END
     BLOCK "VarFileInfo"

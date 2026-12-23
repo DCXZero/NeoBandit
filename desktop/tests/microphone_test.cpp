@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Lemuroid-S.
+// NeoBandit.
 #include "doctest.h"
 
 #include <SDL3/SDL.h>
@@ -14,7 +14,7 @@
 
 TEST_CASE("microphone: a game hears it only while it listens") {
     // SDL's own pretend microphone, which plays a file: always the same loud sample.
-    const auto file = std::filesystem::temp_directory_path() / "lemuroid-microphone-test";
+    const auto file = std::filesystem::temp_directory_path() / "neobandit-microphone-test";
     {
         const std::vector<int16_t> sound(4'000'000, 12000);
         std::ofstream(file, std::ios::binary).write(reinterpret_cast<const char*>(sound.data()), std::streamsize(sound.size() * 2));

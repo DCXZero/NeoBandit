@@ -45,7 +45,7 @@ import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import kotlinx.coroutines.delay
 
 /**
- * Lemuroid-S: "Download resources". Cores, covers and cheats are normally fetched when needed; this
+ * NeoBandit: "Download resources". Cores, covers and cheats are normally fetched when needed; this
  * downloads them now (optionally only over Wi-Fi), for the games and consoles in the library.
  */
 class CoreDownloads(
@@ -72,7 +72,7 @@ class CoreDownloads(
                 }
     }
 
-    /** Lemuroid-S: how the list is grouped, in this order. */
+    /** NeoBandit: how the list is grouped, in this order. */
     enum class Section(
         val titleId: Int,
     ) {
@@ -82,12 +82,12 @@ class CoreDownloads(
     }
 
     /**
-     * Every core Lemuroid-S can use, grouped: available for download (those for consoles in the
+     * Every core NeoBandit can use, grouped: available for download (those for consoles in the
      * library first), downloaded, included with the app.
      */
     suspend fun choices(): List<Choice> {
         val librarySystems = retrogradeDb.gameDao().selectSystems().toSet()
-        // Lemuroid-S: cores this phone can't run (e.g. 3DS on 32-bit phones) aren't offered.
+        // NeoBandit: cores this phone can't run (e.g. 3DS on 32-bit phones) aren't offered.
         val byCore =
             GameSystem
                 .all()
@@ -100,7 +100,7 @@ class CoreDownloads(
         val statuses = coreUpdater.coreStatus(appContext, byCore.keys.toList())
         return byCore
             .map { (coreID, coreSystems) ->
-                // Lemuroid-S: full console names ("Super Nintendo", not "SNES") for casual players; the
+                // NeoBandit: full console names ("Super Nintendo", not "SNES") for casual players; the
                 // core's name only for arcade, where two cores run the same kind of games.
                 val names =
                     coreSystems
@@ -135,7 +135,7 @@ class CoreDownloads(
     ) {
         if (cores.isNotEmpty()) LibraryIndexScheduler.scheduleCoreDownload(appContext, cores, wifiOnly)
         if (covers) CoversDownloadWork.start(appContext, wifiOnly)
-        // Lemuroid-S: cheat files are tiny (most under 10 KB; a whole library is a few MB), so they
+        // NeoBandit: cheat files are tiny (most under 10 KB; a whole library is a few MB), so they
         // don't wait for Wi-Fi.
         if (cheats) CheatsDownloadWork.start(appContext, wifiOnly = false)
     }
@@ -144,7 +144,7 @@ class CoreDownloads(
 val LocalCoreDownloads = staticCompositionLocalOf<CoreDownloads?> { null }
 
 /**
- * Lemuroid-S: the "Download resources" page: covers, cheats and Wi-Fi first, then every core by
+ * NeoBandit: the "Download resources" page: covers, cheats and Wi-Fi first, then every core by
  * section (available, downloaded, included), and a Download button that stays at the bottom.
  */
 @Composable
