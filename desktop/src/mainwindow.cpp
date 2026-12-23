@@ -251,6 +251,8 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     connect(&drive, &Drive::finished, this, [this](const DriveResult& result) {
         showActivity();
         const bool asked = std::exchange(driveAsked, false);
+        // Also when it fails: the next one tries again.
+        if (!result.stopped) unsynced = false;
         const auto text = !result.problem.isEmpty() ? "Google Drive couldn't be synced: " + result.problem :
                           result.failed > 0 ? QString("Google Drive: %1 files couldn't be synced. The log says why.").arg(result.failed) :
                           QString("Google Drive: %1 sent, %2 received").arg(result.uploaded).arg(result.downloaded);
@@ -821,6 +823,8 @@ void MainWindow::syncDrive(const catalog::GameSystem* system, bool asked) {
         if (asked) warn(QApplication::activeModalWidget() != nullptr ? QApplication::activeModalWidget() : this, "Close the game first: its saves are synced when it ends.");
         return;
     }
+    // What was played before goes too.
+    if (unsynced && system != unsyncedSystem) system = nullptr;
     DriveScope scope;
     if (system != nullptr) scope.onlySystem = QString::fromStdString(system->folder);
     for (const auto& id : settings.syncedStates()) {
@@ -832,8 +836,6 @@ void MainWindow::syncDrive(const catalog::GameSystem* system, bool asked) {
     }
     driveAsked = asked;
     driveDone = driveAll = 0;
-    // It covers the last game, also when it fails: the next one tries again.
-    unsynced = false;
     drive.sync(scope);
     showActivity();
 }
@@ -848,13 +850,14 @@ void MainWindow::waitForDrive(const catalog::GameSystem* system, const QString& 
     QEventLoop loop;
     connect(&drive, &Drive::finished, &loop, &QEventLoop::quit);
     connect(&waiting, &QProgressDialog::canceled, this, [this] { drive.stop(); });
-    // The one that was running may be long.
-    if (drive.syncing()) {
+    // The one that is running may be long. If it's sending what was played, it only has to end.
+    const bool sending = unsynced && system == unsyncedSystem;
+    if (drive.syncing() && !sending) {
         drive.stop();
         loop.exec();
     }
     if (!waiting.wasCanceled()) {
-        syncDrive(system, false);
+        if (!drive.syncing()) syncDrive(system, false);
         // Playing can't depend on a slow connection.
         QTimer::singleShot(15000, &waiting, [this] { drive.stop(); });
         if (drive.syncing()) loop.exec();
@@ -1171,7 +1174,7 @@ void MainWindow::askToReset() {
     if (playing && confirm(this, "Reset", "Reset " + playingTitle + "?\n\n" + RESETTING, "Reset")) player->reset();
 }
 
-void MainWindow::openGame(const QString& path, const catalog::GameSystem* system, bool fromStart) {
+void MainWindow::openGame(QString path, const catalog::GameSystem* system, bool fromStart) {
     // One is on its way: a second double-click.
     if (waitingForDrive || (launches > 0 && !playing) || !mayClose()) return;
     const auto* known = library.find(path);

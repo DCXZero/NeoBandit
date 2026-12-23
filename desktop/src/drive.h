@@ -53,6 +53,8 @@ struct DriveResult {
     QString problem;
     /** Google no longer accepts the account's permission. */
     bool signedOut = false;
+    /** stop() was called: something may be left. */
+    bool stopped = false;
 };
 
 /** Which copy of a file goes over the other. */

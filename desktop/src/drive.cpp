@@ -276,6 +276,7 @@ void Drive::sync(const DriveScope& scope) {
     connect(worker.get(), &QThread::finished, this, [this, result, whole = scope.onlySystem.isEmpty()] {
         worker->wait();
         worker.release()->deleteLater();
+        result->stopped = stopped;
         if (whole && !stopped && result->problem.isEmpty()) synced = QDateTime::currentDateTime();
         // Signed in again, it goes on where it was.
         if (result->signedOut) refreshToken.clear();

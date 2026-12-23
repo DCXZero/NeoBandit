@@ -343,6 +343,17 @@ TEST_CASE("drive: linking and syncing two devices") {
         CHECK(sync(*pc.drive).failed == 1);
         CHECK(pc.read("saves/gba/One.srm") == "1");
 
+        // Stopped half way, it says so: what's left isn't taken for synced.
+        google.damaged = false;
+        app::DriveResult halted;
+        QObject context;
+        QObject::connect(pc.drive.get(), &app::Drive::finished, &context, [&](const app::DriveResult& now) { halted = now; });
+        waitFor(*pc.drive, &app::Drive::finished, [&] { pc.drive->sync({}); pc.drive->stop(); });
+        CHECK(halted.stopped);
+        CHECK(pc.read("saves/gba/One.srm") == "1");
+        CHECK_FALSE(sync(*pc.drive).stopped);
+        CHECK(pc.read("saves/gba/One.srm") == "one more");
+
         // The user took the permission back.
         google.revoked = true;
         pc.open(google);

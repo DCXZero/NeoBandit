@@ -65,7 +65,8 @@ public:
     ~MainWindow() override;
 
     /** [fromStart]: not from its autosave. */
-    void openGame(const QString& path, const lemuroid::catalog::GameSystem* system = nullptr, bool fromStart = false);
+    /** [path]: a copy, since the library may change while it waits. */
+    void openGame(QString path, const lemuroid::catalog::GameSystem* system = nullptr, bool fromStart = false);
 
 protected:
     void closeEvent(QCloseEvent* event) override;
@@ -160,7 +161,7 @@ private:
     Drive drive;
     /** The user asked for the sync that is running. */
     bool driveAsked = false;
-    /** Something was played since the last sync: this system, or null: several. */
+    /** Something was played and isn't synced yet: this system, or null: several. */
     bool unsynced = false;
     const lemuroid::catalog::GameSystem* unsyncedSystem = nullptr;
     /** A window shows the sync, and nothing else can start. */
