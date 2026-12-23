@@ -54,7 +54,7 @@ stores is on your device or in your own Google Drive, and you can delete it your
   Delete hidden app data. You can also remove NeoBandit's access at
   [myaccount.google.com/connections](https://myaccount.google.com/connections).
 
-If you need help, open an issue at https://github.com/DCaedus/Lemuroid-S/issues.
+If you need help, open an issue at https://github.com/DCXZero/NeoBandit/issues.
 
 ## Permissions
 
@@ -79,4 +79,4 @@ Changes to this policy will be published on this page, with a new date at the to
 
 ## Contact
 
-Questions about this policy: open an issue at https://github.com/DCaedus/Lemuroid-S/issues
+Questions about this policy: open an issue at https://github.com/DCXZero/NeoBandit/issues

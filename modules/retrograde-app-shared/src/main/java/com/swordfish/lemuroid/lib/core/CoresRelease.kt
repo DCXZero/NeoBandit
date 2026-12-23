@@ -10,7 +10,7 @@ package com.swordfish.lemuroid.lib.core
 object CoresRelease {
     const val VERSION = "2026.12.18"
 
-    private const val BASE_URL = "https://github.com/DCaedus/Lemuroid-S/raw/cores/$VERSION/"
+    private const val BASE_URL = "https://github.com/DCXZero/NeoBandit/raw/cores/$VERSION/"
 
     fun coreUrl(
         abi: String,
