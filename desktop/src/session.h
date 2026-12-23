@@ -14,6 +14,7 @@
 #include "coreoptions/coreoptions.h"
 #include "datafolder.h"
 #include "gamefile.h"
+#include "notice.h"
 #include "video/shaders.h"
 
 namespace app {
@@ -80,7 +81,7 @@ public:
 
     const GameFile& game() const { return file; }
     /** Something to tell the user, once. */
-    std::string takeMessage();
+    Notice takeMessage();
 
 private:
     void startCore(const std::string& coresFolder,
@@ -105,7 +106,8 @@ private:
     GameFile file;
     const DataFolder& data;
     std::string savesFolder, statesFolder;
-    std::string message;
+    Notice message;
+    void warn(const std::string& text);
 
     /** What the battery save's file holds, or held when the game started. */
     std::vector<uint8_t> batterySave;

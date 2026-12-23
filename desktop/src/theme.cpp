@@ -3,6 +3,7 @@
 #include "theme.h"
 
 #include <QApplication>
+#include <QComboBox>
 #include <QDialog>
 #include <QIconEngine>
 #include <QMainWindow>
@@ -11,6 +12,7 @@
 #include <QPainter>
 #include <QPalette>
 #include <QStyleHints>
+#include <QStyledItemDelegate>
 
 #include <algorithm>
 #include <array>
@@ -64,11 +66,12 @@ constexpr Preset PRESETS[] = {
     {"yellow", "Yellow", {0xfffdd000, 0xfff7d14a, 0xff7a6300}},
     {"green", "Green", {0xff008734, 0xff67ce7a, 0xff00762c}},
     {"teal", "Teal", {0xff00837c, 0xff4ecbc1, 0xff00726c}},
+    {"cyan", "Cyan", {0xff00b7dc, 0xff4fd6f2, 0xff006f87}},
     {"blue", "Blue", {0xff0072e4, 0xff81b7ff, 0xff0063c8}},
     {"indigo", "Indigo", {0xff6062f2, 0xffa1adff, 0xff5351e0}},
     {"purple", "Purple", {0xff974ee6, 0xffc59dff, 0xff873bd4}},
     {"pink", "Pink", {0xffd72886, 0xffff87bb, 0xffc40477}},
-    {"gray", "Gray", {0xff71757c, 0xffb0b4bb, 0xff61656c}},
+    {"gray", "Gray", {0xff747474, 0xffb6b6b6, 0xff636363}},
 };
 constexpr const char* BLUE = "blue";
 
@@ -112,10 +115,15 @@ Colors plainWhite(Colors colors) {
     return colors;
 }
 
+/** White can't be read on it. */
+bool isLightColor(QRgb color) {
+    const auto linear = [](int part) { return std::pow(part / 255.0, 2.2); };
+    return 0.2126 * linear(qRed(color)) + 0.7152 * linear(qGreen(color)) + 0.0722 * linear(qBlue(color)) > 0.3;
+}
+
 Colors withAccent(Colors colors, const Accent& accent, bool dark) {
     colors.highlight = accent.base;
-    // Some colours are too light for white letters.
-    colors.highlightedText = qGray(accent.base) > 150 ? 0xff000000 : 0xffffffff;
+    colors.highlightedText = isLightColor(accent.base) ? 0xff000000 : 0xffffffff;
     colors.accent = dark ? accent.light : accent.dark;
     return colors;
 }
@@ -213,7 +221,10 @@ const char* const STYLE = R"(
     QComboBox:hover { background: @hover; }
     QComboBox::drop-down { border: 0; width: 24px; }
     QComboBox::down-arrow { image: url(:/icons/arrow.png); width: 18px; height: 18px; }
-    QComboBox QAbstractItemView { border: 1px solid @line; selection-background-color: @hover; selection-color: @text; }
+    QComboBox { combobox-popup: 0; }
+    QComboBox QAbstractItemView { background: @window; border: 1px solid @line; border-radius: 7px; padding: 4px; outline: 0; }
+    QComboBox QAbstractItemView::item { min-height: 28px; padding: 0 8px; border-radius: 5px; color: @text; }
+    QComboBox QAbstractItemView::item:selected { background: @hover; }
     QHeaderView::section { background: @window; color: @muted; border: 0; border-bottom: 1px solid @line; padding: 6px 8px; }
 
     QSlider { min-height: 20px; }
@@ -288,8 +299,13 @@ protected:
             }
         }
         if (event->type() == QEvent::Polish) {
-            // The tooltips' class is Qt's own.
-            auto* popup = qobject_cast<QMenu*>(object) != nullptr || object->inherits("QTipLabel") ? static_cast<QWidget*>(object) : nullptr;
+            if (auto* list = qobject_cast<QComboBox*>(object)) {
+                // Its own doesn't follow the style.
+                list->setItemDelegate(new QStyledItemDelegate(list));
+                list->setMaxVisibleItems(14);
+            }
+            // The tooltips' and the drop-down lists' classes are Qt's own.
+            auto* popup = qobject_cast<QMenu*>(object) != nullptr || object->inherits("QTipLabel") || object->inherits("QComboBoxPrivateContainer") ? static_cast<QWidget*>(object) : nullptr;
             if (popup != nullptr && !popup->testAttribute(Qt::WA_TranslucentBackground)) {
                 popup->setWindowFlags(popup->windowFlags() | Qt::FramelessWindowHint | Qt::NoDropShadowWindowHint);
                 popup->setAttribute(Qt::WA_TranslucentBackground);

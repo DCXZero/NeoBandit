@@ -17,13 +17,13 @@ Games start in full screen: F11 leaves it, and shows the menus. Tools > Settings
 Keyboard: WASD or the arrows to move, Z X C V for A B Y X (on PlayStation: Cross,
 Square, Circle, Triangle), or J K L I in their places on the controller, Enter is Start and Backspace is Select.
 Space held is fast-forward, and Tab turns it on and off. T held is turbo.
-F2 next video filter, F3 FPS, F4 cheats, F5 save state, F6 load state, F7 next state slot, F8 screenshot, F10 mute.
+F2 next video filter, F3 FPS, F4 cheats, F5 save state, F6 load state, F7 next state slot, F8 screenshot. Mute has no key until you give it one.
 Screenshots go to Pictures\Screenshots\NeoBandit; Tools > Settings > General changes it.
 Gamepads work when plugged in, before or during a game: Xbox and others with XInput, PlayStation and
 Switch (not Switch 2). Their Guide, PS or Home button opens the game's menu.
 
 Artwork is downloaded as games are shown. File > Import > RetroArch artwork copies what RetroArch already has.
-Colors: Tools > Settings > General has the dark and light themes, the app's color and pure black.
+Colors: Tools > Settings > General has the light, dark and OLED black themes, and the app's color.
 Nintendo DS games hear your microphone while you hold L2 (1 on the keyboard). Tools > Settings > Video and sound chooses
 which one, or turns it off. If they hear nothing, check that Windows lets desktop apps use it: Settings > Privacy > Microphone.
 

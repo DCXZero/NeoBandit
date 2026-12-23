@@ -238,7 +238,12 @@ void Session::resume() { engine().resume(); }
 
 void Session::setFilter(const VideoFilter& filter) { engine().setShaderConfig(shaderConfig(file.system->id, filter)); }
 
-std::string Session::takeMessage() { return std::exchange(message, {}); }
+void Session::warn(const std::string& text) {
+    logLine(text);
+    message = {"warning", text, true};
+}
+
+Notice Session::takeMessage() { return std::exchange(message, {}); }
 
 bool Session::changeDisk(int disk) {
     if (disk < 0 || disk >= engine().availableDisks()) return false;
@@ -272,7 +277,7 @@ void Session::writeBatterySave() {
         batteryBackupKept = true;
     }
     if (writeFile(path, save.data(), save.size())) batterySave = std::move(save);
-    else message = "The game's save couldn't be written!";
+    else warn("The game's save couldn't be written!");
 }
 
 // Save states
@@ -354,8 +359,7 @@ void Session::prepareAutoSave() {
     }
     if (save && saves::saveReplacesAutoSave(crc, save->data(), save->size(), files::modifiedTimeMs(savePath), kept)) {
         autoSaveUnused = true;
-        message = "The game's save isn't the autosave's: starting from the save";
-        logLine(message);
+        warn("The game's save isn't the autosave's: starting from the save");
         return;
     }
     const auto id = file.system->folder + "/" + file.fileName;
@@ -378,7 +382,7 @@ void Session::prepareAutoSave() {
         state = readState(saves::backupName(name, *backup), pendingDisk);
     }
     autoSaveUnused = backup.has_value() || !state;
-    if (backup) message = state ? "The autosave kept crashing: loading an older one" : "The autosave kept crashing: starting without it";
+    if (backup) warn(state ? "The autosave kept crashing: loading an older one" : "The autosave kept crashing: starting without it");
     if (state) {
         pendingState = std::move(*state);
         const auto text = std::to_string(failures + 1) + " " + id;
@@ -395,10 +399,11 @@ void Session::startIsGood() {
 void Session::restoreAutoSave() {
     if (restore(pendingState, pendingDisk)) {
         logLine("Autosave loaded");
+        // An older one was already told.
+        if (!autoSaveUnused) message = {"load", "Continuing from your autosave"};
         pendingState.clear();
     } else if (++restoreAttempts >= RESTORE_ATTEMPTS) {
-        message = "The autosave couldn't be loaded";
-        logLine(message);
+        warn("The autosave couldn't be loaded");
         pendingState.clear();
         autoSaveUnused = true;
     }

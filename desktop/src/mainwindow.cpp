@@ -1036,11 +1036,14 @@ void MainWindow::showCheats() {
     if (core == "FBNEO") {
         FbneoCheatsDialog dialog(this);
         connect(player.get(), &Player::options, &dialog, &FbneoCheatsDialog::show);
-        connect(&dialog, &FbneoCheatsDialog::changed, this, [this, core](const QString& key, const QString& value) {
+        bool changed = false;
+        connect(&dialog, &FbneoCheatsDialog::changed, this, [this, core, &changed](const QString& key, const QString& value) {
+            changed = true;
             player->setOption(core, {key.toStdString(), value.toStdString()});
         });
         player->askOptions();
         dialog.exec();
+        if (changed && playing) player->tell({"cheats", "Cheats changed"});
         return;
     }
     if (!lemuroid::cheats::coreAppliesCheats(core)) {
@@ -1057,7 +1060,8 @@ void MainWindow::showCheats() {
     const auto page = "https://duckduckgo.com/?q=" + QString::fromLatin1(QUrl::toPercentEncoding("!ducky site:gamehacking.org " + name + ' ' + systemName(*playingSystem)));
     const auto store = cheatStore;
     CheatsDialog dialog(*store, cheatsOn, page, this);
-    connect(&dialog, &CheatsDialog::changed, this, [this, store] {
+    std::optional<size_t> on;
+    connect(&dialog, &CheatsDialog::changed, this, [this, store, &on] {
         // The game ended with the window open.
         if (store != cheatStore) return;
         std::vector<std::string> codes;
@@ -1065,9 +1069,11 @@ void MainWindow::showCheats() {
         for (const auto& cheat : store->cheats()) {
             if (std::ranges::any_of(cheatsOn, [&](const auto& on) { return lemuroid::cheats::sameCheat(on, cheat); })) codes.push_back(cheat.code);
         }
+        on = codes.size();
         player->setCheats(std::move(codes));
     });
     dialog.exec();
+    if (on && playing) player->tell({"cheats", *on == 0 ? "Cheats off" : "Cheats on: " + std::to_string(*on)});
 }
 
 void MainWindow::showContextMenu(const QPoint& place) {

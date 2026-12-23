@@ -540,8 +540,7 @@ void Player::drawFrame() {
         framesRun++;
     }
     if (const auto buttons = controls->turboChanged()) emit turboChanged(path, QString::fromStdString(*buttons));
-    if (auto news = controls->takeMessage(); !news.empty()) show({"turbo", std::move(news)});
-    if (auto news = session->takeMessage(); !news.empty()) show({"warning", std::move(news), true});
+    for (auto news : {controls->takeMessage(), session->takeMessage()}) if (!news.text.empty()) show(std::move(news));
     engine().handleRumbleUpdates([this](int player, float weak, float strong) { controls->rumble(player, weak * play.rumble, strong * play.rumble); });
     drawTexts();
     present();

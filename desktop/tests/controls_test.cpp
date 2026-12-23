@@ -462,7 +462,7 @@ TEST_CASE("Turbo: held with a button, it turns that button's on; then it repeats
     press(SDL_SCANCODE_Z, true);
     // The game doesn't get the press that turns it on.
     CHECK(held[0].empty());
-    CHECK(controls.takeMessage() == "Turbo on: A");
+    CHECK(controls.takeMessage().text == "Turbo on: A");
     const auto kept = controls.turboChanged();
     REQUIRE(kept);
     CHECK(*kept == "0:8");
@@ -494,6 +494,6 @@ TEST_CASE("Turbo: held with a button, it turns that button's on; then it repeats
     controls.setGame(nullptr, nullptr, {}, *kept);
     press(SDL_SCANCODE_T, true);
     press(SDL_SCANCODE_Z, true);
-    CHECK(controls.takeMessage() == "Turbo off: A");
+    CHECK(controls.takeMessage().text == "Turbo off: A");
     CHECK(controls.turboChanged() == std::string());
 }

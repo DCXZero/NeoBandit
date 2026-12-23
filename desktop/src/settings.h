@@ -90,7 +90,7 @@ public:
     void setSystemFilter(const QString& system, const QString& filter) { setOwn("video/filters/", system, filter); }
     void clearSystemFilters() { store.remove("video/filters"); }
     /** 0 (low) to 2 (high): how much work HD mode gives the graphics card. */
-    int hdQuality() const { return qBound(0, store.value("video/hdQuality", 1).toInt(), 2); }
+    int hdQuality() const { return qBound(0, store.value("video/hdQuality", 2).toInt(), 2); }
     void setHdQuality(int quality) { store.setValue("video/hdQuality", quality); }
     /** The picture's colors around it. */
     bool immersive() const { return store.value("video/immersive", false).toBool(); }

@@ -104,7 +104,9 @@ void Controls::setGame(const lemuroid::catalog::GameSystem* system, const lemuro
     remaps = std::move(gameRemaps);
     turbo = {};
     turbo.restore(lemuroid::input::Turbo::decode(turboButtons));
-    message.clear();
+    message = {};
+    // Those that were already there take a moment to be found.
+    settled = std::chrono::steady_clock::now() + std::chrono::seconds(2);
     sent = {};
     controllers = {};
     if (config != nullptr) {
@@ -235,7 +237,7 @@ uint32_t Controls::withTurbo(int player, uint32_t buttons) {
         } else if (does == Does::Pass && pressed) {
             own.plain |= mask;
         } else if (does == Does::Consumed && pressed) {
-            message = std::string(turbo.buttons(player).contains(button) ? "Turbo on: " : "Turbo off: ") + actionName(Action(button));
+            message = {"turbo", std::string(turbo.buttons(player).contains(button) ? "Turbo on: " : "Turbo off: ") + actionName(Action(button))};
         }
     }
     own.held = buttons;
@@ -329,6 +331,14 @@ void Controls::addGamepad(SDL_JoystickID id) {
     givePlayers();
     const char* name = SDL_GetGamepadName(pad.gamepad);
     logLine((place->player == NOBODY ? "No player" : "Player " + std::to_string(place->player + 1)) + ": " + (name != nullptr ? name : "gamepad"));
+    tellGamepad(*place, true);
+}
+
+void Controls::tellGamepad(const Pad& pad, bool came) {
+    if (std::chrono::steady_clock::now() < settled) return;
+    const char* name = SDL_GetGamepadName(pad.gamepad);
+    const auto whose = pad.player == NOBODY ? std::string() : "\nPlayer " + std::to_string(pad.player + 1);
+    message = {"controls", (name != nullptr ? name : "Gamepad") + std::string(came ? " connected" : " disconnected") + whose};
 }
 
 void Controls::onKey(const SDL_KeyboardEvent& key) {
@@ -380,6 +390,7 @@ void Controls::handle(const SDL_Event& event) {
         case SDL_EVENT_GAMEPAD_REMOVED:
             for (auto& pad : pads) {
                 if (pad.gamepad == nullptr || SDL_GetGamepadID(pad.gamepad) != event.gdevice.which) continue;
+                tellGamepad(pad, false);
                 SDL_CloseGamepad(pad.gamepad);
                 pad = {};
             }

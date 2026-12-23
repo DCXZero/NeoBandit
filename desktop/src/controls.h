@@ -17,6 +17,7 @@
 #include "catalog/catalog.h"
 #include "input/remaps.h"
 #include "input/turbo.h"
+#include "notice.h"
 
 namespace app {
 
@@ -86,7 +87,7 @@ public:
     /** What to keep of the game's turbo buttons, when a player has just changed them. */
     std::optional<std::string> turboChanged();
     /** Something to tell the user, once. */
-    std::string takeMessage() { return std::exchange(message, {}); }
+    Notice takeMessage() { return std::exchange(message, {}); }
 
     /** Lets everything go (pause). */
     void releaseAll();
@@ -156,7 +157,10 @@ private:
         std::array<std::chrono::steady_clock::time_point, RETROPAD_BUTTONS> since;
     };
     std::array<Repeats, PLAYERS> repeats;
-    std::string message;
+    Notice message;
+    /** Since then, a gamepad that comes is one that was just plugged in. */
+    std::chrono::steady_clock::time_point settled;
+    void tellGamepad(const Pad& pad, bool came);
     /** The kind of gamepad listen() waits for. */
     std::string listened;
     /** The main keyboard's, and those of each player's own. */
