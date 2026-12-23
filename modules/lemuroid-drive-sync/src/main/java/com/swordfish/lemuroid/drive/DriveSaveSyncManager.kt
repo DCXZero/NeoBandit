@@ -176,7 +176,7 @@ open class DriveSaveSyncManager(
             .filter {
                 !isLocalBackup(it) && include(it)
             }.forEach {
-                handleFileSync(drive, remoteFolderId, localTree, it, remoteFilesMap[it], localFilesMap[it])
+                handleFileSync(drive, remoteFolderId, localTree, it, remoteFilesMap[it], localFilesMap)
             }
     }
 
@@ -197,8 +197,9 @@ open class DriveSaveSyncManager(
         localTree: LocalTree,
         path: String,
         remoteFile: com.google.api.services.drive.model.File?,
-        localFile: LocalTree.Entry?,
+        localFiles: Map<String, LocalTree.Entry>,
     ) {
+        val localFile = localFiles[path]
         Timber.i("Handling file pair: $path")
         val stateKey = "$remoteParentFolderId/$path"
 
@@ -211,7 +212,7 @@ open class DriveSaveSyncManager(
                 onLocalOnly(remoteParentFolderId, localFile, data, drive)
                 recordSynced(stateKey, md5(data), localFile.lastModified)
             } else if (remoteFile != null && localFile != null) {
-                syncBoth(drive, localTree, path, stateKey, remoteFile, localFile)
+                syncBoth(drive, localTree, path, stateKey, remoteFile, localFile, localFiles.keys)
             }
         }.onFailure { Timber.w(it, "Could not sync $path") }
     }
@@ -224,6 +225,7 @@ open class DriveSaveSyncManager(
         stateKey: String,
         remoteFile: com.google.api.services.drive.model.File,
         localFile: LocalTree.Entry,
+        localPaths: Set<String>,
     ) {
         val last = syncedState(stateKey)
         val localMd5 =
@@ -246,6 +248,13 @@ open class DriveSaveSyncManager(
                 // Changed on both sides, or never synced: the newer one wins.
                 else -> remoteFile.modifiedTime.value < localFile.lastModified
             }
+
+        // Changed on both sides: the one that loses can still be brought back, as with imported saves.
+        if (localChanged && remoteChanged) {
+            val lost = if (upload) download(drive, remoteFile) else localFile.read()
+            val copy = generateSequence(1) { it + 1 }.map { "$path.backup$it" }.first { it !in localPaths }
+            if (lost != null) localTree.write(copy, lost, System.currentTimeMillis())
+        }
 
         if (upload) {
             onLocalUpdated(localFile, drive, remoteFile)
@@ -323,14 +332,24 @@ open class DriveSaveSyncManager(
         localTree: LocalTree,
         path: String,
     ) {
-        if (remoteFile.size == 0) return
+        val data = download(drive, remoteFile) ?: return
         Timber.i("Downloading file to $path")
+        localTree.write(path, data, remoteFile.modifiedTime.value)
+    }
+
+    /** Null if it's empty: that's no save. */
+    private fun download(
+        drive: Drive,
+        remoteFile: com.google.api.services.drive.model.File,
+    ): ByteArray? {
+        // Not "size", which is the number of fields that Drive answered with.
+        if (remoteFile.getSize() == 0L) return null
         val output = ByteArrayOutputStream()
         drive
             .files()
             .get(remoteFile.id)
             .executeMediaAndDownloadTo(output)
-        localTree.write(path, output.toByteArray(), remoteFile.modifiedTime.value)
+        return output.toByteArray()
     }
 
     private fun buildRemoteFileMap(
@@ -357,7 +376,9 @@ open class DriveSaveSyncManager(
                 .files()
                 .list()
                 .setSpaces("appDataFolder")
-                .setQ("name = '$folderName' and mimeType = 'application/vnd.google-apps.folder'")
+                .setQ("name = '$folderName' and mimeType = 'application/vnd.google-apps.folder' and trashed = false")
+                // Should there be two, every device uses the same.
+                .setOrderBy("createdTime")
                 .setFields("files(id)")
                 .execute()
 
