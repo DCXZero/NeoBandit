@@ -410,6 +410,8 @@ bool Environment::handle_callback_environment(unsigned cmd, void *data) {
             LOGD("Called RETRO_ENVIRONMENT_SET_DISK_CONTROL_INTERFACE");
             diskControl.reset();
             if (data != nullptr) diskControl = *static_cast<const struct retro_disk_control_callback*>(data);
+            // Gearcoleco sends one without functions.
+            if (diskControl && (diskControl->get_num_images == nullptr || diskControl->get_image_index == nullptr)) diskControl.reset();
             return true;
         }
 
