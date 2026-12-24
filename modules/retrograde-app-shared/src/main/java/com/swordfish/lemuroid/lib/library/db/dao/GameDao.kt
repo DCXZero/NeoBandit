@@ -58,6 +58,10 @@ interface GameDao {
     @Query("SELECT * FROM games WHERE lastIndexedAt < :lastIndexedAt")
     fun selectByLastIndexedAtLessThan(lastIndexedAt: Long): List<Game>
 
+    /** NeoBandit: the TV's Games tab. */
+    @Query("SELECT * FROM games ORDER BY COALESCE(customName, title) ASC, id DESC")
+    fun selectAllByTitle(): PagingSource<Int, Game>
+
     @Query("SELECT * FROM games WHERE isFavorite = 1 ORDER BY COALESCE(customName, title) ASC")
     fun selectFavorites(): PagingSource<Int, Game>
 
