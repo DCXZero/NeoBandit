@@ -119,32 +119,31 @@ void LibretroDroid::resetGlobalVariables() {
 }
 
 int LibretroDroid::availableDisks() {
-    return Environment::getInstance().getRetroDiskControlCallback() != nullptr
-           ? Environment::getInstance().getRetroDiskControlCallback()->get_num_images()
-           : 0;
+    const auto* disks = Environment::getInstance().getRetroDiskControlCallback();
+    return disks != nullptr ? disks->get_num_images() : 0;
 }
 
 int LibretroDroid::currentDisk() {
-    return Environment::getInstance().getRetroDiskControlCallback() != nullptr
-           ? Environment::getInstance().getRetroDiskControlCallback()->get_image_index()
-           : 0;
+    const auto* disks = Environment::getInstance().getRetroDiskControlCallback();
+    return disks != nullptr ? disks->get_image_index() : 0;
 }
 
 void LibretroDroid::changeDisk(unsigned int index) {
-    if (Environment::getInstance().getRetroDiskControlCallback() == nullptr) {
+    const auto* disks = Environment::getInstance().getRetroDiskControlCallback();
+    if (disks == nullptr || disks->set_eject_state == nullptr || disks->set_image_index == nullptr) {
         LOGE("Cannot swap disk. This platform does not support it.");
         return;
     }
 
-    if (index < 0 || index >= Environment::getInstance().getRetroDiskControlCallback()->get_num_images()) {
+    if (index >= disks->get_num_images()) {
         LOGE("Requested image index is not valid.");
         return;
     }
 
-    if (Environment::getInstance().getRetroDiskControlCallback()->get_image_index() != index) {
-        Environment::getInstance().getRetroDiskControlCallback()->set_eject_state(true);
-        Environment::getInstance().getRetroDiskControlCallback()->set_image_index((unsigned) index);
-        Environment::getInstance().getRetroDiskControlCallback()->set_eject_state(false);
+    if (disks->get_image_index() != index) {
+        disks->set_eject_state(true);
+        disks->set_image_index(index);
+        disks->set_eject_state(false);
     }
 }
 
