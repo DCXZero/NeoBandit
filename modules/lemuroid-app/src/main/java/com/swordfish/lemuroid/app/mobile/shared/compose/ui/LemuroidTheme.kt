@@ -142,8 +142,10 @@ fun appColorScheme(
     darkTheme: Boolean,
 ): ColorScheme {
     val presets = APP_COLOR_PRESETS.toMap()
-    val preset = presets[appColor] ?: presets.getValue(APP_COLOR_BLUE).takeUnless { wallpaperColorsSupported() }
-    if (preset != null) return SeededColors.scheme(preset, darkTheme)
+    val preset = presets[appColor]
+    if (preset != null || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+        return SeededColors.scheme(preset ?: presets.getValue(APP_COLOR_BLUE), darkTheme)
+    }
     if (appColor == APP_COLOR_WALLPAPER_VIVID) {
         // Android's seed colour from the wallpaper (or the colour picked in the phone's wallpaper
         // settings). Its hue is kept; the scheme is built more colourful than Android's own. An almost

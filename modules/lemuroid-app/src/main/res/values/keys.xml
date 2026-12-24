@@ -203,6 +203,16 @@
         <item>@string/favorites</item>
         <item>@string/title_systems</item>
     </string-array>
+    <string-array translatable="false" name="tv_start_screen_values">
+        <item>home</item>
+        <item>games</item>
+        <item>systems</item>
+    </string-array>
+    <string-array translatable="false" name="tv_start_screen_display_names">
+        <item>@string/title_home</item>
+        <item>@string/title_games</item>
+        <item>@string/title_systems</item>
+    </string-array>
     <string-array translatable="false" name="pref_key_fast_forward_button_system_values">
         <item>default</item>
         <item>show</item>

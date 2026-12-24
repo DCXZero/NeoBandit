@@ -5,7 +5,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor
+import com.swordfish.lemuroid.app.shared.library.discoverGames
 import com.swordfish.lemuroid.app.shared.systems.MetaSystemInfo
+import com.swordfish.lemuroid.common.coroutines.combine
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import com.swordfish.lemuroid.lib.library.db.entity.Game
@@ -14,7 +16,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
@@ -27,6 +28,9 @@ class TVHomeViewModel(
 ) : ViewModel() {
     companion object {
         const val CAROUSEL_MAX_ITEMS = 10
+
+        // Home's row is the TV's only list of favorites.
+        const val FAVORITES_MAX_ITEMS = 500
         const val DEBOUNCE_TIME = 100L
     }
 
@@ -40,6 +44,7 @@ class TVHomeViewModel(
     data class HomeViewState(
         val favoritesGames: List<Game> = emptyList(),
         val recentGames: List<Game> = emptyList(),
+        val discoverGames: List<Game> = emptyList(),
         val metaSystems: List<MetaSystemInfo> = emptyList(),
         val indexInProgress: Boolean = false,
         val scanInProgress: Boolean = false,
@@ -54,6 +59,7 @@ class TVHomeViewModel(
     private fun buildViewState(
         favoritesGames: List<Game>,
         recentGames: List<Game>,
+        discoverGames: List<Game>,
         metaSystems: List<MetaSystemInfo>,
         indexInProgress: Boolean,
         scanInProgress: Boolean,
@@ -61,6 +67,7 @@ class TVHomeViewModel(
         HomeViewState(
             favoritesGames,
             recentGames,
+            discoverGames,
             metaSystems,
             indexInProgress,
             scanInProgress,
@@ -73,6 +80,7 @@ class TVHomeViewModel(
                 combine(
                     favoriteGames(retrogradeDb),
                     recentGames(retrogradeDb),
+                    discoverGames(retrogradeDb, CAROUSEL_MAX_ITEMS),
                     availableSystems(retrogradeDb, appContext),
                     indexingInProgress(appContext),
                     directoryScanInProgress(appContext),
@@ -112,7 +120,7 @@ class TVHomeViewModel(
     private fun favoriteGames(retrogradeDb: RetrogradeDatabase) =
         retrogradeDb
             .gameDao()
-            .selectFirstFavoritesRecents(CAROUSEL_MAX_ITEMS)
+            .selectFirstFavoritesRecents(FAVORITES_MAX_ITEMS)
 
     private fun recentGames(retrogradeDb: RetrogradeDatabase) =
         retrogradeDb

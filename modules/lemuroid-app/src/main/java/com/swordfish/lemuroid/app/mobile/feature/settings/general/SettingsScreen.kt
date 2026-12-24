@@ -320,15 +320,14 @@ private fun AppearanceSettings(navController: NavController) {
             title = { Text(text = stringResource(id = R.string.settings_title_open_last_game)) },
             subtitle = { Text(text = stringResource(id = R.string.settings_description_open_last_game)) },
         )
+        // The TV interface has a Games page, with the favorites on Home.
+        val startValues = if (isTV) R.array.tv_start_screen_values else R.array.pref_key_start_screen_values
+        val startNames =
+            if (isTV) R.array.tv_start_screen_display_names else R.array.pref_key_start_screen_display_names
         LemuroidSettingsList(
-            state =
-                indexPreferenceState(
-                    R.string.pref_key_start_screen,
-                    "home",
-                    stringListResource(R.array.pref_key_start_screen_values),
-                ),
+            state = indexPreferenceState(R.string.pref_key_start_screen, "home", stringListResource(startValues)),
             title = { Text(text = stringResource(id = R.string.settings_title_start_screen)) },
-            items = stringListResource(R.array.pref_key_start_screen_display_names),
+            items = stringListResource(startNames),
         )
         ThemeSetting(navController)
         ArtworkTypeSetting()
