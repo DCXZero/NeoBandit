@@ -14,6 +14,7 @@
 #include <QFileInfo>
 #include <QHBoxLayout>
 #include <QImageReader>
+#include <QInputDevice>
 #include <QInputDialog>
 #include <QLabel>
 #include <QLineEdit>
@@ -45,6 +46,7 @@
 #include <cstdlib>
 
 #include "aboutdialog.h"
+#include "card.h"
 #include "cheatsdialog.h"
 #include "controlspage.h"
 #include "coversimport.h"
@@ -59,6 +61,7 @@
 #include "settingsdialog.h"
 #include "texts.h"
 #include "theme.h"
+#include "touchdialog.h"
 #include "util/files.h"
 
 namespace catalog = lemuroid::catalog;
@@ -154,6 +157,12 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         // A dialog or a menu is in front.
         if (playing && ((!behindDialog && QApplication::activePopupWidget() == nullptr) || !down)) run(action, down);
     });
+    connect(player.get(), &Player::touchControlsShown, this, [this](bool shown) {
+        touchShown = shown;
+        updateCursor();
+    });
+    hasTouch = touched = options.touch;
+    for (const auto* device : QInputDevice::devices()) hasTouch |= device->type() == QInputDevice::DeviceType::TouchScreen;
     connect(&keyboards, &Keyboards::key, this, &MainWindow::keyOf);
     updateControls();
     updatePlay();
@@ -545,6 +554,7 @@ QWidget* MainWindow::createLibraryPage() {
     grid = new GameGrid(delegate);
     grid->setObjectName("games");
     grid->setUniformItemSizes(true);
+    scrollByTouch(grid);
     grid->setLayoutMode(QListView::Batched);
     grid->setBatchSize(500);
     grid->setFrameShape(QFrame::NoFrame);
@@ -905,7 +915,7 @@ void MainWindow::chooseGame() {
 }
 
 void MainWindow::showSettings(bool atControls) {
-    SettingsDialog dialog(settings, data, drive, gamepads, playingSystem, this);
+    SettingsDialog dialog(settings, data, drive, gamepads, playingSystem, hasTouch, this);
     if (atControls) dialog.showControls();
     connect(&dialog, &SettingsDialog::themeChanged, this, [this] { applyTheme(settings.look()); updateEmptyText(); });
     auto& controls = dialog.controls();
@@ -1169,6 +1179,7 @@ void MainWindow::openGame(QString path, const catalog::GameSystem* system, bool 
     launch.dsUsername = settings.dsUsername().toStdString();
     launch.extraOptions = options.coreOptions;
     if (!options.frames) launch.prepare = [this](const GameFile& game) { if (game.core->id == "FBNEO") getFbneoCheats(game.fileName, data); };
+    launch.touched = touched;
     launch.vulkan = settings.vulkan();
     launch.graphicsCard = settings.graphicsCard().toStdString();
     if (const auto* screen = view->screen(); screen != nullptr && screen->refreshRate() > 0) launch.refreshRate = float(screen->refreshRate());
@@ -1197,7 +1208,7 @@ void MainWindow::connectView(GameView* made) {
         // The other one waits for a game of its own.
         if (made != view) return;
         const auto size = view->pixels();
-        player->resize(size.width(), size.height());
+        player->resize(size.width(), size.height(), view->density());
     });
     connect(made, &GameView::mouse, this, [this](float x, float y, bool down, bool moved) {
         SDL_Event event {};
@@ -1215,7 +1226,8 @@ void MainWindow::connectView(GameView* made) {
         }
         player->input(event);
     });
-    connect(made, &GameView::doubleClicked, this, [this] { if (playing && !touchGame) setFullscreen(!fullscreen); });
+    connect(made, &GameView::touched, this, [this](const std::vector<TouchPoint>& points, qint64 milliseconds) { player->touch(points, milliseconds); });
+    connect(made, &GameView::doubleClicked, this, [this] { if (playing && !touchGame && !touchShown) setFullscreen(!fullscreen); });
     const auto follow = [this, made](QScreen* screen) {
         if (screen == nullptr) return;
         player->setRefreshRate(float(screen->refreshRate()));
@@ -1239,7 +1251,7 @@ Screen MainWindow::getScreen(const std::optional<WantedOpenGl>& openGl) {
     if (pages->currentWidget() != gamePage) gamePage->setGeometry(pages->rect());
     view->create();
     const auto size = view->pixels();
-    Screen result {view, size.width(), size.height()};
+    Screen result {view, size.width(), size.height(), view->density()};
     if (!openGl) return result;
     // Some cores only draw right in the kind they ask for. Without it, the other is the best there is.
     if (openGl->coreProfile) result.context = createContext(view, true, std::max(std::pair(3, 2), std::pair(int(openGl->version.first), int(openGl->version.second))));
@@ -1270,8 +1282,9 @@ void MainWindow::gameStarted(const QString& path, const QString& systemId, const
     setWindowTitle(title + " - " + NAME);
     statusBar()->hide();
     if (!playingPath.isEmpty()) library.setPlayed(playingPath);
-    if (settings.startFullscreen() && !options.frames && !closing) {
-        setFullscreen(true);
+    if (settings.startFullscreen() && !options.frames && !closing) setFullscreen(true);
+    // With the touch controls, their menu button is there to see.
+    if (fullscreen && !touched) {
         // The menus went away with no hint of how to get them back.
         const auto& menu = keyboard.of(Action::Menu);
         const auto& leave = keyboard.of(Action::FullScreen);
@@ -1345,6 +1358,8 @@ const catalog::GameSystem* MainWindow::askSystem(const QString& fileName, const 
 
 bool MainWindow::eventFilter(QObject* object, QEvent* event) {
     const auto type = event->type();
+    if (type == QEvent::TouchBegin) setTouched(true);
+    else if ((type == QEvent::MouseMove || type == QEvent::MouseButtonPress) && static_cast<QMouseEvent*>(event)->source() == Qt::MouseEventNotSynthesized) setTouched(options.touch);
     // Keys arrive at a window first, then at the part of it that has the focus: once is enough.
     if ((type == QEvent::KeyPress || type == QEvent::KeyRelease) && object->isWindowType() && pages->currentWidget() == gamePage &&
         QApplication::activeModalWidget() == nullptr && QApplication::activePopupWidget() == nullptr) {
@@ -1583,6 +1598,7 @@ void MainWindow::showGameMenu() {
         items.push_back({.icon = "mute", .text = "Mute", .detail = muted ? "On" : "Off", .does = [this] { setMuted(!muted); }});
         items.push_back({.icon = "camera", .text = "Save a screenshot", .detail = {}, .does = [this] { player->saveScreenshot(); }});
         items.push_back({.icon = "controls", .text = "Controls", .detail = {}, .does = [this] { showSettings(true); }});
+        if (hasTouch && settings.touchControls()) items.push_back({.icon = "touch", .text = EDIT_TOUCH, .detail = {}, .does = [this] { editTouchControls(); }});
         items.push_back({.icon = "settings", .text = "Settings", .detail = {}, .does = [this] { showSettings(); }});
         items.push_back({.icon = "fullscreen", .text = fullscreen ? "Leave full screen" : "Full screen", .detail = {}, .does = [this] { setFullscreen(!fullscreen); }});
         items.push_back({.icon = "reset", .text = "Reset", .detail = {}, .page = [this] {
@@ -1622,6 +1638,23 @@ void MainWindow::showGameMenu() {
         chosen = menu.takeChosen();
     }
     if (chosen && playing) chosen();
+}
+
+void MainWindow::editTouchControls() {
+    if (!playing || playingSystem == nullptr) return;
+    const catalog::ControllerConfig* controller = nullptr;
+    for (const auto& port : playingSystem->cores.front().controllers) if (port.port == 0 && !port.configs.empty()) controller = &port.configs.front();
+    if (controller == nullptr) return;
+    const auto orientation = [this] { return view->width() > view->height() ? lemuroid::touch::Orientation::Landscape : lemuroid::touch::Orientation::Portrait; };
+    TouchDialog dialog(settings, *controller, orientation(), canFastForward, this);
+    connect(&dialog, &TouchDialog::changed, this, &MainWindow::updatePlay);
+    // The screen was turned: the other way has a place of its own.
+    connect(view, &GameView::resized, &dialog, [&dialog, orientation, before = orientation()] { if (orientation() != before) dialog.reject(); });
+    player->showTouchControls();
+    seen = true;
+    dialog.exec();
+    seen = false;
+    updateBackground();
 }
 
 void MainWindow::setPaused(bool pause) {
@@ -1769,7 +1802,16 @@ void MainWindow::setFullscreen(bool full) {
 }
 
 /** Hidden in full screen, except for touch screens. */
-void MainWindow::updateCursor() { view->setCursor(fullscreen && !touchGame ? Qt::BlankCursor : Qt::ArrowCursor); }
+void MainWindow::updateCursor() {
+    // On Linux a finger takes the cursor with it.
+    const bool finger = touched && !options.touch, used = touchGame || touchShown;
+    view->setCursor(finger || (fullscreen && !used) ? Qt::BlankCursor : Qt::ArrowCursor);
+}
+
+void MainWindow::setTouched(bool now) {
+    hasTouch |= now;
+    if (std::exchange(touched, now) != now) updateCursor();
+}
 
 void MainWindow::closeEvent(QCloseEvent* event) {
     if (!fullscreen && !options.frames) settings.setWindowGeometry(saveGeometry());

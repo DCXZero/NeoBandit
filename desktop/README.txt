@@ -21,6 +21,10 @@ Square, Circle, Triangle), or J K L I in their places on the controller, Enter i
 Space held is fast-forward, and Tab turns it on and off. T held is turbo.
 F2 next video filter, F3 FPS, F4 cheats, F5 save state, F6 load state, F7 next state slot, F8 screenshot. Mute has no key until you give it one.
 Screenshots go to Pictures > Screenshots > NeoBandit; Tools > Settings > General changes it.
+On a touch screen, touching the game shows touch controls; a key or a gamepad hides them. Their
+size and place are in the game's menu, under "Edit touch controls". In the library, a tap plays a game
+and holding it shows its menu.
+
 Gamepads work when plugged in, before or during a game: Xbox and others with XInput, PlayStation and
 Switch (not Switch 2). Their Guide, PS or Home button opens the game's menu.
 

@@ -50,6 +50,8 @@ struct Options {
     /** The game doesn't start from its autosave. */
     bool fromStart = false;
     std::string screenshot;
+    /** As if the computer had a touch screen: the mouse is the finger. */
+    bool touch = false;
     /** For tests: uses this games folder. */
     std::string library;
     /** Core options set over the app's. */
@@ -129,6 +131,9 @@ private:
     void setPaused(bool pause);
     void updateBackground();
     void updateCursor();
+    /** What the screen was last used with. */
+    void setTouched(bool now);
+    void editTouchControls();
     void setFilter(const QString& filter);
     QString currentFilter() const;
     /** The settings, to the player and the menus. */
@@ -242,6 +247,7 @@ private:
     LoadingVeil* loading = nullptr;
     /** Games asked for that haven't ended. */
     int launches = 0;
+    bool touched = false, hasTouch = false, touchShown = false;
     bool playing = false, keyboardGame = false, touchGame = false;
     bool paused = false, wasMaximized = false, behindDialog = false, seen = false, closing = false, anyFailed = false;
     /** Ours: on Windows Qt can lose track of it, and then neither its keys nor showNormal() leave it. */

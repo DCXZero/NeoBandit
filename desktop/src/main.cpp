@@ -138,6 +138,7 @@ int main(int argc, char** argv) {
         else if (argument == "--cores" && hasValue) options.coresFolder = clean(arguments[++i]);
         else if (argument == "--frames" && hasValue) options.frames = arguments[++i].toUInt();
         else if (argument == "--restart") options.fromStart = true;
+        else if (argument == "--touch") options.touch = true;
         else if (argument == "--option" && hasValue) {
             const auto option = arguments[++i].toStdString();
             const auto equals = option.find('=');

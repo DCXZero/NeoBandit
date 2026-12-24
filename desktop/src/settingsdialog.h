@@ -36,7 +36,7 @@ class SettingsDialog : public QDialog {
 
 public:
     SettingsDialog(Settings& settings, const DataFolder& data, Drive& drive, const std::vector<Controls::Gamepad>& gamepads,
-                   const lemuroid::catalog::GameSystem* playing, QWidget* parent);
+                   const lemuroid::catalog::GameSystem* playing, bool hasTouch, QWidget* parent);
 
     ControlsPage& controls() { return *controlsPage; }
     /** Goes to their page. */
@@ -84,6 +84,8 @@ private:
     ControlsPage* controlsPage;
     /** Of the game that is open, or null. */
     const lemuroid::catalog::GameSystem* playing;
+    /** The computer has a touch screen. */
+    const bool hasTouch;
     QListWidget* names;
 };
 

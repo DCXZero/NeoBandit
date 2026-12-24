@@ -468,6 +468,44 @@ TEST_CASE_FIXTURE(Fixture, "a keyboard for each player") {
     CHECK(held[1].empty());
 }
 
+TEST_CASE("touch controls: buttons that turbo looks at, and the number keypad") {
+    held.clear();
+    sticks.clear();
+    Controls controls;
+    // The game's A is on B.
+    controls.setGame(nullptr, nullptr, {{0, {{0, 8}}}});
+    CHECK(controls.turboButtons() == 0);
+    controls.touchTurbo(true);
+    CHECK(controls.turboButtons() == 0xFFFF);
+    controls.touchButton(0, true);
+    controls.send();
+    CHECK(held[0].empty());
+    CHECK(controls.takeMessage().text == "Turbo on: A");
+    controls.touchButton(0, false);
+    controls.touchTurbo(false);
+    controls.send();
+    // Both send A.
+    CHECK(controls.turboButtons() == (1u << 0 | 1u << 8));
+
+    // A tap shorter than a frame.
+    controls.touchButton(0, true);
+    controls.touchButton(0, false);
+    controls.send();
+    CHECK(held[0] == Set {8});
+    controls.send();
+    CHECK(held[0].empty());
+
+    // As they are, whatever the remaps.
+    controls.keypadButton(0, true);
+    controls.keypadStick(false, 0, -1);
+    controls.send();
+    CHECK(held[0] == Set {0});
+    CHECK(sticks[{0, libretrodroid::Input::MOTION_SOURCE_ANALOG_RIGHT}] == std::pair(0.0f, -1.0f));
+    controls.releaseAll();
+    controls.send();
+    CHECK(controls.turboButtons() != 0);
+}
+
 TEST_CASE("Turbo: held with a button, it turns that button's on; then it repeats while held") {
     held.clear();
     Controls controls;

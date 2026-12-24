@@ -168,8 +168,8 @@ QPushButton* plainButton(const QString& name) {
 } // namespace
 
 SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, Drive& drive, const std::vector<Controls::Gamepad>& gamepads,
-                               const catalog::GameSystem* playing, QWidget* parent)
-        : QDialog(parent), settings(settings), data(data), drive(drive), controlsPage(new ControlsPage(settings, gamepads, playing)), playing(playing) {
+                               const catalog::GameSystem* playing, bool hasTouch, QWidget* parent)
+        : QDialog(parent), settings(settings), data(data), drive(drive), controlsPage(new ControlsPage(settings, gamepads, playing)), playing(playing), hasTouch(hasTouch) {
     setWindowTitle("Settings");
     // The controls need the most, and all of it fits on a 720p screen.
     const auto room = parentWidget()->screen()->availableSize();
@@ -518,6 +518,21 @@ QWidget* SettingsDialog::gamesPage() {
     auto* page = new QWidget;
     auto* layout = pageLayout(page);
     for (auto* card : {saves, window, fast, rumble}) layout->addWidget(card);
+    if (hasTouch) {
+        auto* touch = new Card("Touch controls");
+        auto* fastButton = check(text("settings_title_fast_forward_button"), settings.touchFastForward(), [this](bool on) { settings.setTouchFastForward(on); });
+        auto* turboButton = check(text("settings_title_turbo_button"), settings.touchTurbo(), [this](bool on) { settings.setTouchTurbo(on); });
+        const auto show = [fastButton, turboButton](bool on) { for (auto* each : {fastButton, turboButton}) each->setEnabled(on); };
+        touch->add(check("Show them when the screen is touched", settings.touchControls(), [this, show](bool on) {
+            settings.setTouchControls(on);
+            show(on);
+        }));
+        show(settings.touchControls());
+        touch->add(fastButton);
+        touch->add(turboButton);
+        touch->note("They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.");
+        layout->addWidget(touch);
+    }
     layout->addStretch();
     return scrolling(page);
 }

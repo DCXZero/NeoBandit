@@ -6,6 +6,7 @@
 
 #include <vector>
 
+class QAbstractScrollArea;
 class QLabel;
 class QVBoxLayout;
 
@@ -31,6 +32,9 @@ private:
 };
 
 QLabel* noteLabel(const QString& text);
+
+/** Fingers move what's in it. */
+void scrollByTouch(QAbstractScrollArea* area);
 
 /** [content] with a scroll bar when it doesn't fit. */
 QWidget* scrolling(QWidget* content);

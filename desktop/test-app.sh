@@ -106,6 +106,18 @@ for try in "test.nes" "test.nes none" "empty.vec"; do
     else echo "ok    $try, Vulkan here: $there, drawn with $how ($count colours)"; fi
 done
 
+echo "== Touch controls"
+# Drawn with both; the picture isn't the same as without them.
+for vulkan in false true; do
+    mkdir -p touch
+    printf '[video]\nvulkan=%s\n' $vulkan > touch/settings.ini
+    for how in "" --touch; do
+        timeout 100 "$EXE" --data touch --cores "$APP/cores" --restart --frames 200 $how --screenshot "touch$how.bmp" games/test.nes > /dev/null 2>&1 || fail "touch controls, Vulkan $vulkan: exit code $?"
+    done
+    without=$(colours touch.bmp) with=$(colours touch--touch.bmp)
+    if [[ $with -gt $without ]]; then echo "ok    touch controls, Vulkan $vulkan ($without colours, with them $with)"; else fail "touch controls, Vulkan $vulkan: not drawn"; fi
+done
+
 echo "== A save copied by hand"
 # Older than the autosave, but not the save the autosave was made with.
 save="dáta/saves/nes/test.srm"

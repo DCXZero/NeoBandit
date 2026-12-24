@@ -4,6 +4,10 @@
 
 #include <QWindow>
 
+#include <vector>
+
+#include "touchcontrols.h"
+
 namespace app {
 
 /** The part of the window the game is drawn in, by the player's thread. */
@@ -14,6 +18,8 @@ public:
     /** [vulkan]: for Vulkan. A window can only have one of the two in its life. */
     explicit GameView(bool vulkan);
     QSize pixels() const { return size() * devicePixelRatio(); }
+    /** Pixels for a 1/160 of an inch: buttons for fingers are as big on every screen. */
+    float density() const;
 
 signals:
     void resized();
@@ -21,6 +27,8 @@ signals:
     /** Places from 0 to 1. */
     void mouse(float x, float y, bool down, bool moved);
     void doubleClicked();
+    /** Empty: the system took the fingers. */
+    void touched(const std::vector<app::TouchPoint>& points, qint64 milliseconds);
 
 protected:
     void exposeEvent(QExposeEvent*) override { if (isExposed()) emit uncovered(); }
@@ -29,6 +37,7 @@ protected:
     void mouseReleaseEvent(QMouseEvent* event) override;
     void mouseMoveEvent(QMouseEvent* event) override;
     void mouseDoubleClickEvent(QMouseEvent* event) override;
+    void touchEvent(QTouchEvent* event) override;
 
 private:
     void send(const QMouseEvent& event, bool down, bool moved);

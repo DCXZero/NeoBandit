@@ -1,6 +1,28 @@
 <RCC>
     <qresource prefix="/">
         <file>app.png</file>
+        <file>touch/alt_down.png</file>
+        <file>touch/alt_left.png</file>
+        <file>touch/alt_right.png</file>
+        <file>touch/alt_up.png</file>
+        <file>touch/circle.png</file>
+        <file>touch/close_screen.png</file>
+        <file>touch/coin.png</file>
+        <file>touch/cross.png</file>
+        <file>touch/down.png</file>
+        <file>touch/fast_forward.png</file>
+        <file>touch/keyboard.png</file>
+        <file>touch/keypad.png</file>
+        <file>touch/left.png</file>
+        <file>touch/menu.png</file>
+        <file>touch/mic.png</file>
+        <file>touch/right.png</file>
+        <file>touch/select.png</file>
+        <file>touch/square.png</file>
+        <file>touch/start.png</file>
+        <file>touch/triangle.png</file>
+        <file>touch/turbo.png</file>
+        <file>touch/up.png</file>
         <file>gamepad/body.png</file>
         <file>gamepad/stick.png</file>
         <file>buttons/playstation/back.png</file>
@@ -113,6 +135,7 @@
         <file>icons/sound.png</file>
         <file>icons/star.png</file>
         <file>icons/star-empty.png</file>
+        <file>icons/touch.png</file>
         <file>icons/turbo.png</file>
         <file>icons/caution.png</file>
         <file>icons/warning.png</file>

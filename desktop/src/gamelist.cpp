@@ -2,6 +2,7 @@
 // NeoBandit.
 #include "gamelist.h"
 
+#include <QApplication>
 #include <QCryptographicHash>
 #include <QHelpEvent>
 #include <QLocale>
@@ -9,6 +10,8 @@
 #include <QPainter>
 #include <QPainterPath>
 #include <QScrollBar>
+#include <QScroller>
+#include <QStyleHints>
 #include <QToolTip>
 #include <QtEndian>
 
@@ -164,9 +167,31 @@ QModelIndex GameGrid::starAt(const QPoint& point) const {
     return index.isValid() && delegate->starPlace(visualRect(index), GameDelegate::gameOf(index)).adjusted(-4, -4, 4, 4).contains(point) ? index : QModelIndex();
 }
 
+GameGrid::GameGrid(GameDelegate* delegate) : delegate(delegate) {
+    setItemDelegate(delegate);
+    hold.setSingleShot(true);
+    hold.setInterval(QApplication::styleHints()->mousePressAndHoldInterval());
+    connect(&hold, &QTimer::timeout, this, [this] {
+        if (std::exchange(tapped, {}).isValid()) emit customContextMenuRequested(tapPlace);
+    });
+    // The finger moves the list.
+    connect(QScroller::scroller(viewport()), &QScroller::stateChanged, this, [this](QScroller::State state) {
+        if (state != QScroller::Dragging) return;
+        hold.stop();
+        tapped = QModelIndex();
+    });
+}
+
 void GameGrid::mousePressEvent(QMouseEvent* event) {
     pressedStar = event->button() == Qt::LeftButton ? starAt(event->position().toPoint()) : QModelIndex();
-    if (!pressedStar.isValid()) QListView::mousePressEvent(event);
+    if (pressedStar.isValid()) return;
+    QListView::mousePressEvent(event);
+    // One that stops the list's movement isn't a tap.
+    const auto moving = QScroller::scroller(viewport())->state();
+    const bool finger = event->source() != Qt::MouseEventNotSynthesized && moving != QScroller::Dragging && moving != QScroller::Scrolling;
+    tapPlace = event->position().toPoint();
+    tapped = finger ? indexAt(tapPlace) : QModelIndex();
+    if (tapped.isValid()) hold.start();
 }
 
 /** Two quick clicks on a star don't open the game. */
@@ -176,7 +201,13 @@ void GameGrid::mouseDoubleClickEvent(QMouseEvent* event) {
 }
 
 void GameGrid::mouseReleaseEvent(QMouseEvent* event) {
-    if (!pressedStar.isValid()) return QListView::mouseReleaseEvent(event);
+    if (!pressedStar.isValid()) {
+        hold.stop();
+        const QModelIndex game = std::exchange(tapped, {});
+        QListView::mouseReleaseEvent(event);
+        if (game.isValid() && indexAt(event->position().toPoint()) == game) emit activated(game);
+        return;
+    }
     const QModelIndex pressed = std::exchange(pressedStar, {});
     if (event->button() == Qt::LeftButton && starAt(event->position().toPoint()) == pressed) emit starClicked(pressed);
 }

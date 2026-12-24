@@ -3,7 +3,10 @@
 #include "gameview.h"
 
 #include <QMouseEvent>
+#include <QScreen>
 #include <QSurfaceFormat>
+
+#include <algorithm>
 
 namespace app {
 
@@ -11,6 +14,30 @@ GameView::GameView(bool vulkan) {
     // Vulkan only needs a plain window: Qt has no part in it.
     setSurfaceType(vulkan ? QWindow::RasterSurface : QWindow::OpenGLSurface);
     if (!vulkan) setFormat(QSurfaceFormat::defaultFormat());
+}
+
+float GameView::density() const {
+    const auto ratio = float(devicePixelRatio());
+    // Some screens (televisions, virtual ones) don't know their size.
+    const auto inch = screen() != nullptr ? float(screen()->physicalDotsPerInch()) * ratio : 0;
+    return std::clamp(inch / 160, 0.75f * ratio, 1.5f * ratio);
+}
+
+void GameView::touchEvent(QTouchEvent* event) {
+    // Accepted, it isn't a mouse's too.
+    event->accept();
+    std::vector<TouchPoint> points;
+    if (event->type() != QEvent::TouchCancel) {
+        if (width() <= 0 || height() <= 0) return;
+        for (const auto& point : event->points()) {
+            if (point.state() == QEventPoint::Stationary) continue;
+            using Does = TouchPoint::Does;
+            const auto does = point.state() == QEventPoint::Pressed ? Does::Down : point.state() == QEventPoint::Released ? Does::Up : Does::Move;
+            points.push_back({point.id(), does, float(point.position().x() / width()), float(point.position().y() / height())});
+        }
+        if (points.empty()) return;
+    }
+    emit touched(points, qint64(event->timestamp()));
 }
 
 void GameView::send(const QMouseEvent& event, bool down, bool moved) {

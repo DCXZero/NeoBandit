@@ -410,6 +410,41 @@ void Controls::handle(const SDL_Event& event) {
     }
 }
 
+bool Controls::hasGamepad() const {
+    return std::ranges::any_of(pads, [](const auto& pad) { return pad.gamepad != nullptr && pad.player != NOBODY; });
+}
+
+bool Controls::plays(const SDL_Event& event) {
+    if (event.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN) {
+        const auto* pad = padOf(event.gbutton.which);
+        return pad != nullptr && pad->player != NOBODY;
+    }
+    return event.type == SDL_EVENT_KEY_DOWN && (keyboardGame || config.keyboard.find(event.key.scancode) != nullptr);
+}
+
+uint32_t Controls::turboButtons(bool held) const {
+    if (held && touched.turbo) return 0xFFFF;
+    // As they are before the game's remaps.
+    uint32_t result = 0;
+    const auto on = turbo.buttons(0);
+    for (int button = 0; !on.empty() && button < RETROPAD_BUTTONS; button++) {
+        for (const int each : on) if ((remapped(0, bit(unsigned(button))) & bit(unsigned(each))) != 0) result |= bit(unsigned(button));
+    }
+    return result;
+}
+
+void Controls::touchButton(int button, bool pressed) {
+    const auto mask = bit(unsigned(button));
+    touched.held = pressed ? touched.held | mask : touched.held & ~mask;
+    if (pressed) touched.tapped |= mask;
+}
+
+void Controls::keypadButton(int button, bool pressed) {
+    const auto mask = bit(unsigned(button));
+    touched.keypad = pressed ? touched.keypad | mask : touched.keypad & ~mask;
+    if (pressed) touched.keypadTapped |= mask;
+}
+
 void Controls::sendMotion(int player, unsigned source, Stick value, Stick& last) {
     if (value.x == last.x && value.y == last.y) return;
     last = value;
@@ -445,6 +480,10 @@ void Controls::send() {
             if (hasKeys(Action(button), keySet) && ofKeys(keyedAs(Action(button), keySet)) > 0) buttons |= bit(unsigned(button));
         }
         take(ofKeys);
+        if (player == 0) {
+            buttons |= touched.held | std::exchange(touched.tapped, 0);
+            turboHeld |= touched.turbo;
+        }
         turbo.setTurboHeld(player, turboHeld);
         buttons = withTurbo(player, remapped(player, buttons));
 
@@ -459,6 +498,11 @@ void Controls::send() {
                 dpad = left;
             }
             if (controller->mergeIntoDPADOnly) left = {};
+        }
+        if (player == 0) {
+            buttons |= touched.keypad | std::exchange(touched.keypadTapped, 0);
+            if (touched.left.x != 0 || touched.left.y != 0) left = touched.left;
+            if (touched.right.x != 0 || touched.right.y != 0) right = touched.right;
         }
 
         auto& last = sent[index];
@@ -485,6 +529,7 @@ void Controls::releaseKeys() {
 void Controls::releaseAll() {
     releaseKeys();
     tapped = {};
+    touched = {};
     for (auto& pad : pads) {
         pad.held = 0;
         if (pad.gamepad != nullptr) SDL_RumbleGamepad(pad.gamepad, 0, 0, 0);

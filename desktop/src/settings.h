@@ -20,6 +20,7 @@
 #include "player.h"
 #include "texts.h"
 #include "theme.h"
+#include "touch/touchsettings.h"
 
 namespace app {
 
@@ -154,6 +155,22 @@ public:
     /** 0 to 100. */
     int rumbleStrength() const { return qBound(0, store.value("play/rumbleStrength", 50).toInt(), 100); }
     void setRumbleStrength(int strength) { store.setValue("play/rumbleStrength", strength); }
+    /** Shown when the screen is touched; with these buttons of the app. */
+    bool touchControls() const { return store.value("touch/shown", true).toBool(); }
+    void setTouchControls(bool on) { store.setValue("touch/shown", on); }
+    bool touchFastForward() const { return store.value("touch/fastForward", true).toBool(); }
+    void setTouchFastForward(bool on) { store.setValue("touch/fastForward", on); }
+    bool touchTurbo() const { return store.value("touch/turbo", true).toBool(); }
+    void setTouchTurbo(bool on) { store.setValue("touch/turbo", on); }
+    /** Of touch::preferenceKey(). */
+    lemuroid::touch::Settings touchPlace(const QString& key) const {
+        const auto own = lemuroid::touch::decode(store.value("touch/places/" + key).toString().toStdString());
+        return own.value_or(lemuroid::touch::defaultSettings(0, 0, 0));
+    }
+    void setTouchPlace(const QString& key, const lemuroid::touch::Settings& place) {
+        const bool usual = place == lemuroid::touch::defaultSettings(0, 0, 0);
+        setOwn("touch/places/", key, usual ? QString() : QString::fromStdString(lemuroid::touch::encode(place)));
+    }
     /** Of a game, by its file's name (see Player::turboChanged). */
     QString turbo(const QString& fileName) const { return store.value("turbo/" + fileName).toString(); }
     void setTurbo(const QString& fileName, const QString& buttons) {
@@ -180,6 +197,11 @@ public:
         result.fpsOnRight = fpsOnRight();
         result.immersive = immersive();
         result.screenshots = screenshots().toStdString();
+        result.touch = {touchControls(), touchFastForward(), touchTurbo(), {}};
+        store.beginGroup("touch/places");
+        const auto places = store.childKeys();
+        store.endGroup();
+        for (const auto& key : places) result.touch.places[key.toStdString()] = touchPlace(key);
         return result;
     }
 

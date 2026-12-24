@@ -76,8 +76,8 @@ int Overlay::draw(Graphics& graphics, const Notice& notice, Place place, int wid
     }
     const int w = everywhere ? width : int(picture->width), h = everywhere ? height : int(picture->height);
     const int edge = fontSize / 2;
-    const int x = everywhere ? 0 : place == Place::Center ? (width - w) / 2 : place == Place::TopRight ? width - w - edge : edge;
-    const int y = everywhere ? 0 : place == Place::Center ? (height - h) / 2 : place == Place::BottomLeft ? edge + past : height - h - edge - past;
+    const int x = everywhere ? 0 : place == Place::Center || place == Place::Bottom ? (width - w) / 2 : place == Place::TopRight ? width - w - edge : edge;
+    const int y = everywhere ? 0 : place == Place::Center ? (height - h) / 2 : place == Place::BottomLeft || place == Place::Bottom ? edge + past : height - h - edge - past;
     graphics.drawOver(*picture, {x, y, unsigned(w), unsigned(h)}, opacity);
     return past + h + edge / 2;
 }

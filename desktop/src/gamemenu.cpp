@@ -14,6 +14,7 @@
 #include <utility>
 
 #include "bindings.h"
+#include "card.h"
 #include "gamelist.h"
 #include "messages.h"
 #include "theme.h"
@@ -53,6 +54,7 @@ GameMenu::GameMenu(const QString& title, const QString& system, std::function<st
         list->setCurrentRow(row);
         choose();
     });
+    scrollByTouch(list);
     list->setContextMenuPolicy(Qt::CustomContextMenu);
     connect(list, &QWidget::customContextMenuRequested, this, [this](const QPoint& at) {
         if (const auto* item = list->itemAt(at)) {

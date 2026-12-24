@@ -81,6 +81,20 @@ public:
     /** Which gamepad (Gamepad::key) had a button pressed in [event]; else nothing. */
     std::string used(const SDL_Event& event);
 
+    /** A gamepad that some player has. */
+    bool hasGamepad() const;
+    /** Whether [event] is a key that the game has a use for, or a gamepad's button. */
+    bool plays(const SDL_Event& event);
+
+    // Of the touch controls (see TouchControls), for player 1: what doesn't go straight to the game.
+    /** Those that turbo looks at: with it on; [held]: and every one while turbo is held. */
+    uint32_t turboButtons(bool held = true) const;
+    void touchButton(int button, bool pressed);
+    void touchTurbo(bool held) { touched.turbo = held; }
+    /** The number keypad's keys, as they are whatever the game's remaps. */
+    void keypadButton(int button, bool pressed);
+    void keypadStick(bool left, float x, float y) { (left ? touched.left : touched.right) = {x, y}; }
+
     /** Sends what changed to the engine; call before each frame. */
     void send();
 
@@ -137,6 +151,13 @@ private:
     void sendMotion(int player, unsigned source, Stick value, Stick& sent);
     void releaseTouch();
 
+    struct Touched {
+        /** Held; and pressed since the last frame, even if they were let go. */
+        uint32_t held = 0, tapped = 0, keypad = 0, keypadTapped = 0;
+        bool turbo = false;
+        Stick left, right;
+    };
+
     struct Keys {
         /** Held; and pressed since the last frame, even if they were let go. */
         std::bitset<SDL_SCANCODE_COUNT> held, tapped;
@@ -148,6 +169,7 @@ private:
     std::array<const lemuroid::catalog::ControllerConfig*, PLAYERS> controllers {};
     /** Of the gamepads, pressed since the last frame: a press shorter than a frame still reaches the game. */
     std::array<uint32_t, PLAYERS> tapped {};
+    Touched touched;
     ControlsConfig config;
     lemuroid::input::Remaps remaps;
     lemuroid::input::Turbo turbo;

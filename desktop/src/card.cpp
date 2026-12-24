@@ -5,6 +5,8 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QScrollArea>
+#include <QScroller>
+#include <QScrollerProperties>
 #include <QVBoxLayout>
 
 namespace app {
@@ -58,11 +60,25 @@ QLabel* noteLabel(const QString& text) {
     return label;
 }
 
+void scrollByTouch(QAbstractScrollArea* area) {
+    QScroller::grabGesture(area->viewport(), QScroller::TouchGesture);
+    auto* scroller = QScroller::scroller(area->viewport());
+    auto how = scroller->scrollerProperties();
+    // It holds the presses back to see whether they move, and then a double tap isn't one.
+    how.setScrollMetric(QScrollerProperties::MousePressEventDelay, 0);
+    // The list stops at its ends, as with the mouse.
+    for (const auto metric : {QScrollerProperties::HorizontalOvershootPolicy, QScrollerProperties::VerticalOvershootPolicy}) {
+        how.setScrollMetric(metric, QVariant::fromValue(QScrollerProperties::OvershootAlwaysOff));
+    }
+    scroller->setScrollerProperties(how);
+}
+
 QWidget* scrolling(QWidget* content) {
     auto* scroll = new QScrollArea;
     scroll->setWidgetResizable(true);
     scroll->setFrameShape(QFrame::NoFrame);
     scroll->setWidget(content);
+    scrollByTouch(scroll);
     return scroll;
 }
 

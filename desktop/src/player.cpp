@@ -84,7 +84,48 @@ void Player::releaseKeys() {
 }
 
 void Player::input(const SDL_Event& event) {
-    post([this, event] { if (session && !paused) controls->handle(event); });
+    post([this, event] {
+        if (!session) return;
+        const bool button = event.type == SDL_EVENT_MOUSE_BUTTON_DOWN || event.type == SDL_EVENT_MOUSE_BUTTON_UP;
+        if (touchControls->shown() && (button || event.type == SDL_EVENT_MOUSE_MOTION)) {
+            using Does = TouchPoint::Does;
+            const TouchPoint point = button ? TouchPoint {TouchPoint::MOUSE, event.button.down ? Does::Down : Does::Up, event.button.x, event.button.y}
+                                            : TouchPoint {TouchPoint::MOUSE, Does::Move, event.motion.x, event.motion.y};
+            touchControls->touch(point, int64_t(SDL_GetTicks()), paused);
+            return lookAtTouch();
+        }
+        if (paused) return;
+        if (controls->plays(event)) touchControls->otherUsed(true);
+        controls->handle(event);
+    });
+}
+
+void Player::touch(std::vector<TouchPoint> points, int64_t milliseconds) {
+    post([this, points = std::move(points), milliseconds] {
+        if (!session) return;
+        if (points.empty()) touchControls->releaseAll();
+        for (const auto& point : points) touchControls->touch(point, milliseconds, paused);
+        lookAtTouch();
+    });
+}
+
+void Player::showTouchControls() {
+    post([this] {
+        if (!session) return;
+        touchControls->show();
+        lookAtTouch();
+    });
+}
+
+void Player::lookAtTouch() {
+    const auto wants = touchControls->takeWants();
+    if (wants.menu) emit shortcut(Action::Menu, true);
+    if (wants.fastForward && session) emit shortcut(Action::FastForwardToggle, true);
+    if (std::exchange(touchShown, touchControls->shown()) == touchControls->shown()) return;
+    redraw = true;
+    // About the keyboard.
+    if (touchShown) keysHint = {};
+    emit touchControlsShown(touchShown);
 }
 
 void Player::setControls(ControlsConfig config) {
@@ -150,6 +191,7 @@ void Player::setPlay(PlaySettings settings) {
         else stats.stop();
         if (play.fps != before.fps) fpsLine.clear();
         redraw = true;
+        touchControls->setSettings(play.touch);
         if (!session) return;
         const auto& system = *session->game().system;
         if (play.filterFor(system) != before.filterFor(system)) session->setFilter(play.filterFor(system));
@@ -304,11 +346,13 @@ void Player::show(Notice notice) {
     redraw = true;
 }
 
-void Player::resize(int newWidth, int newHeight) {
+void Player::resize(int newWidth, int newHeight, float newDensity) {
     if (newWidth <= 0 || newHeight <= 0) return;
-    post([this, newWidth, newHeight] {
+    post([this, newWidth, newHeight, newDensity] {
         width = newWidth;
         height = newHeight;
+        density = newDensity;
+        touchControls->resize(width, height, density);
         if (session) engine().onSurfaceChanged(unsigned(width), unsigned(height));
         redraw = true;
     });
@@ -353,6 +397,7 @@ void Player::run() {
     const auto* driver = SDL_GetCurrentAudioDriver();
     if (driver != nullptr && std::string_view(driver) == "pipewire") SDL_ResetHint(SDL_HINT_AUDIO_DEVICE_SAMPLE_FRAMES);
     controls = std::make_unique<Controls>();
+    touchControls = std::make_unique<TouchControls>(*controls);
 
     while (!quit) {
         const bool idle = !session || (paused && !redraw && !message.shown() && !keysHint.shown());
@@ -380,6 +425,7 @@ void Player::run() {
         }
     }
     doClose();
+    touchControls.reset();
     controls.reset();
     SDL_Quit();
 }
@@ -399,7 +445,10 @@ void Player::handleGamepads() {
         } else if (session && watched.empty()) {
             // Pause also works while paused, but not with another window in front.
             if (const auto known = controls->shortcut(event); known && !(paused && inBackground)) emit shortcut(known->first, known->second);
-            else if (!paused) controls->handle(event);
+            else if (!paused) {
+                if (controls->plays(event)) touchControls->otherUsed(false);
+                controls->handle(event);
+            }
         }
     }
     if (watched.empty()) return;
@@ -469,7 +518,10 @@ void Player::doOpen(const Launch& launch) {
                 QFile::rename(previewFile(previews, i > 1 ? Session::earlierAutoSave(i - 1) : Session::AUTOSAVE), to);
             }
         };
-        controls->setGame(session->game().system, session->game().config, readRemaps(session->game(), data), launch.turbo);
+        const auto remaps = readRemaps(session->game(), data);
+        controls->setGame(session->game().system, session->game().config, remaps, launch.turbo);
+        touchControls->resize(width, height, density);
+        touchControls->setGame(&session->game(), remaps, launch.touched);
         path = QString::fromStdString(launch.path);
         launched = launch;
         crashNews.clear();
@@ -514,6 +566,7 @@ void Player::useScreen(const std::optional<WantedOpenGl>& openGl) {
     surface = screen.window;
     width = screen.width;
     height = screen.height;
+    density = screen.density;
     if (!openGl) return;
     context.reset(screen.context);
     if (!context) throw std::runtime_error("This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.");
@@ -605,6 +658,7 @@ void Player::recoverGraphics() {
 
 void Player::forgetTexts() {
     for (auto* overlay : {&messageText, &hintText, &centerText, &speedText, &mutedText, &fpsOverlay, &shade}) overlay->forget();
+    touchControls->forget();
 }
 
 void Player::doClose() {
@@ -617,6 +671,9 @@ void Player::unload() {
     if (!paused) played += steady_clock::now() - playingSince;
     controls->releaseAll();
     keepScreenOn(false, surface->winId());
+    launched.touched = touchControls->shown();
+    touchControls->setGame(nullptr);
+    lookAtTouch();
     forgetTexts();
     session.reset();
     controls->setGame(nullptr, nullptr);
@@ -633,6 +690,7 @@ void Player::updatePause() {
     paused = pause;
     keepScreenOn(!paused, surface->winId());
     redraw = true;
+    touchControls->releaseAll();
     controls->releaseAll();
     if (paused) {
         played += steady_clock::now() - playingSince;
@@ -653,10 +711,12 @@ void Player::drawFrame() {
         engine().redraw();
     } else {
         runOnce = false;
+        touchControls->update(steady_clock::now());
         controls->send();
         session->step();
         framesRun++;
     }
+    lookAtTouch();
     if (const auto buttons = controls->turboChanged()) {
         launched.turbo = *buttons;
         emit turboChanged(path, QString::fromStdString(*buttons));
@@ -677,13 +737,16 @@ void Player::drawTexts() {
     const auto now = steady_clock::now();
     message.ends(now);
     keysHint.ends(now);
+    touchControls->draw(graphics, fastLocked);
     // Not twice under a window that darkens it too, unless the user paused it: it stays as it was.
     if (light != Light::Lit && (pausedByUser || (paused && light != Light::Covered))) shade.darken(graphics, 0.7f, width, height);
     if (paused && light != Light::Lit) centerText.draw(graphics, {"pause", "Paused"}, Overlay::Place::Center, width, height);
     // Paused, they're only drawn once.
     const auto opacity = [this, now](const Timed& each) { return paused ? 1 : each.opacity(now); };
-    const int above = messageText.draw(graphics, message.notice, Overlay::Place::BottomLeft, width, height, opacity(message));
-    hintText.draw(graphics, keysHint.notice, Overlay::Place::BottomLeft, width, height, opacity(keysHint), above);
+    // Not over the touch controls.
+    const auto side = touchControls->shown() ? Overlay::Place::Bottom : Overlay::Place::BottomLeft;
+    const int above = messageText.draw(graphics, message.notice, side, width, height, opacity(message));
+    hintText.draw(graphics, keysHint.notice, side, width, height, opacity(keysHint), above);
     // For as long as they're on, one under another in the corner that the FPS don't use.
     const auto corner = play.fpsOnRight ? Overlay::Place::TopLeft : Overlay::Place::TopRight;
     int below = 0;
@@ -802,6 +865,7 @@ void Player::savePreview(int slot) {
 
 void Player::takeScreenshot() {
     session->step();
+    drawTexts();
     QImage picture(width, height, QImage::Format_RGBA8888);
     engine().getGraphics()->readScreen({0, 0, unsigned(width), unsigned(height)}, picture.bits());
     if (!picture.convertToFormat(QImage::Format_RGB32).save(QString::fromStdString(screenshot))) {

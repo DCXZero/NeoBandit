@@ -6,6 +6,7 @@
 #include <QListView>
 #include <QSortFilterProxyModel>
 #include <QStyledItemDelegate>
+#include <QTimer>
 
 #include "covers.h"
 #include "library.h"
@@ -110,7 +111,7 @@ signals:
     void starClicked(const QModelIndex& index);
 
 public:
-    explicit GameGrid(GameDelegate* delegate) : delegate(delegate) { setItemDelegate(delegate); }
+    explicit GameGrid(GameDelegate* delegate);
     void setView(bool list, int coverSize);
 
 protected:
@@ -127,6 +128,10 @@ private:
     QModelIndex starAt(const QPoint& point) const;
 
     GameDelegate* delegate;
+    /** The game a finger is on: a tap opens it, and holding it shows its menu, as on Android. */
+    QPersistentModelIndex tapped;
+    QPoint tapPlace;
+    QTimer hold;
     /** The star the button went down on. */
     QPersistentModelIndex pressedStar;
 };

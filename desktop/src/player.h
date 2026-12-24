@@ -28,6 +28,7 @@
 #include "overlay.h"
 #include "session.h"
 #include "systemstats.h"
+#include "touchcontrols.h"
 
 class QOpenGLContext;
 class QWindow;
@@ -56,6 +57,7 @@ struct PlaySettings {
     bool immersive = false;
     /** Made when there is one to save. */
     std::string screenshots;
+    TouchSettings touch;
 
     const VideoFilter& filterFor(const lemuroid::catalog::GameSystem& system) const {
         const auto own = systemFilters.find(system.dbName);
@@ -78,6 +80,8 @@ struct Launch {
     float refreshRate = 60;
     /** Not from its autosave, which stays as an earlier one. */
     bool fromStart = false;
+    /** The user touched the screen to start it. */
+    bool touched = false;
     /** Its buttons with turbo on (see turboChanged). */
     std::string turbo;
     /** What DS games call the player; empty: the console's own. */
@@ -96,6 +100,8 @@ struct Launch {
 struct Screen {
     QWindow* window = nullptr;
     int width = 0, height = 0;
+    /** See TouchControls::resize. */
+    float density = 1;
     /** New for each game, so nothing one core leaves behind reaches the next. The player deletes it.
      *  Null: for Vulkan, or the driver can't. */
     QOpenGLContext* context = nullptr;
@@ -126,6 +132,10 @@ public:
 
     /** A key, or the mouse with its place in the window from 0 to 1. */
     void input(const SDL_Event& event);
+    /** Fingers on the game. Empty: the system took them all. */
+    void touch(std::vector<TouchPoint> points, int64_t milliseconds);
+    /** The touch controls, to change their place. */
+    void showTouchControls();
     void setControls(ControlsConfig config);
     /** gamepadPressed() tells the next button of this kind of gamepad; empty: enough. The game gets none
      *  meanwhile. Controls::ANY: of any gamepad, and all of them until told otherwise. */
@@ -158,7 +168,8 @@ public:
     /** Of the game's picture. */
     void saveScreenshot();
     void reset();
-    void resize(int width, int height);
+    /** [density]: see TouchControls::resize. */
+    void resize(int width, int height, float density);
     /** The window was uncovered: a paused game has no next picture to fill it with. */
     void drawAgain();
     void setRefreshRate(float rate);
@@ -187,6 +198,8 @@ signals:
     void gamepadUsed(const QString& key);
     /** One of the app's shortcuts, on a gamepad. */
     void shortcut(app::Action action, bool down);
+    /** The touch controls came or went. */
+    void touchControlsShown(bool shown);
     /** The game's buttons with turbo on, to give them back the next time. */
     void turboChanged(const QString& path, const QString& buttons);
     /** The disc in the console, from 0, and how many the game has. */
@@ -259,6 +272,10 @@ private:
     FrameQueue frameQueue;
     std::unique_ptr<Session> session;
     std::unique_ptr<Controls> controls;
+    std::unique_ptr<TouchControls> touchControls;
+    bool touchShown = false;
+    /** Does what their buttons ask for, and tells whether they're shown. */
+    void lookAtTouch();
     Overlay messageText, hintText, centerText {36}, speedText, mutedText, fpsOverlay {50}, shade;
     /** Pictures being written. */
     QThreadPool writers;
@@ -270,6 +287,7 @@ private:
     /** Who made the graphics card's driver, as OpenGL says it, or its name. */
     std::string graphicsVendor;
     int width = 0, height = 0;
+    float density = 1;
 
     bool listening = false, listeningToAll = false;
     std::string watched;

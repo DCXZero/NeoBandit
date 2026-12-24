@@ -87,6 +87,8 @@ qt_add_executable(neobandit WIN32
         src/vulkanwindow.cpp
         src/systemstats.cpp
         src/texts.cpp
+        src/touchcontrols.cpp
+        src/touchdialog.cpp
         src/theme.cpp
         src/updates.cpp
 )

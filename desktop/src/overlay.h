@@ -22,7 +22,7 @@ public:
     /** [lines]: how many of its lines of text fit in the window's height. */
     explicit Overlay(int lines = 45) : lines(lines) {}
 
-    enum class Place { BottomLeft, Center, TopLeft, TopRight, Everywhere };
+    enum class Place { BottomLeft, Bottom, Center, TopLeft, TopRight, Everywhere };
     /** Darkens the whole picture: from 0 to 1. */
     void darken(Graphics& graphics, float amount, int width, int height) {
         draw(graphics, {.icon = {}, .text = std::to_string(amount)}, Place::Everywhere, width, height);
