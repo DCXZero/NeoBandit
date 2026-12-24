@@ -14,6 +14,7 @@ add_library(libretrodroid_core STATIC
         renderers/es2/imagerendereres2.cpp
         renderers/es3/imagerendereres3.cpp
         audio.cpp
+        timestretch.cpp
         resamplers/linearresampler.cpp
         resamplers/sincresampler.cpp
         fpssync.cpp
