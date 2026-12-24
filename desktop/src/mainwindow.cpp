@@ -1171,6 +1171,8 @@ void MainWindow::openGame(QString path, const catalog::GameSystem* system, bool 
     if (!options.frames) launch.prepare = [this](const GameFile& game) { if (game.core->id == "FBNEO") getFbneoCheats(game.fileName, data); };
     launch.vulkan = settings.vulkan();
     if (const auto* screen = view->screen(); screen != nullptr && screen->refreshRate() > 0) launch.refreshRate = float(screen->refreshRate());
+    // Before the core, which may bring Windows' opengl32.dll with it: one next to the app (Mesa's) goes first.
+    QOpenGLContext::openGLModuleType();
     launches++;
     player->open(std::move(launch));
     const auto* game = library.find(path);

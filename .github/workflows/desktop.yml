@@ -150,7 +150,7 @@ jobs:
           sudo apt-get install -yq --no-install-recommends xvfb libgl1 libegl1 libgl1-mesa-dri libglx-mesa0 libegl-mesa0 libvulkan1 mesa-vulkan-drivers
           tar -xf neobandit-linux.tar.xz
           if ldd NeoBandit/neobandit | grep "not found"; then exit 1; fi
-          SDL_AUDIO_DRIVER=dummy xvfb-run -a -s "-screen 0 1280x800x24" desktop/test-app.sh NeoBandit results-linux
+          NEEDS_VULKAN=1 SDL_AUDIO_DRIVER=dummy xvfb-run -a -s "-screen 0 1280x800x24" desktop/test-app.sh NeoBandit results-linux
       - uses: actions/upload-artifact@v7
         if: always()
         with:

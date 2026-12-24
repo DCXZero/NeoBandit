@@ -2,7 +2,7 @@
 # Tries the app with small test games, in Git Bash on Windows or on Linux:
 #   desktop/test-app.sh APP_FOLDER RESULTS_FOLDER
 # Every core must load; each game must draw a picture, write its autosave and start from it the next
-# time. RESULTS gets the logs and pictures.
+# time. RESULTS gets the logs and pictures. NEEDS_VULKAN=1: a computer without Vulkan fails too.
 set -uo pipefail
 
 APP="$(realpath "$1")"
@@ -91,7 +91,8 @@ printf '[video]\nvulkan=true\n' > vulkan/settings.ini
 for try in "test.nes" "test.nes none" "empty.vec"; do
     read -r game driver <<< "$try"
     rm -f picture.bmp
-    VK_DRIVER_FILES="${driver:-${VK_DRIVER_FILES:-}}" timeout 100 "$EXE" --data vulkan --cores "$APP/cores" --frames 200 --screenshot picture.bmp "games/$game" > /dev/null 2>&1
+    # Set but empty, it would hide every driver.
+    env ${driver:+VK_DRIVER_FILES=$driver} timeout 100 "$EXE" --data vulkan --cores "$APP/cores" --frames 200 --screenshot picture.bmp "games/$game" > /dev/null 2>&1
     status=$?
     cp vulkan/log.txt "vulkan-${try// /-}.log"
     count=$([[ -f picture.bmp ]] && colours picture.bmp || echo 0)
@@ -99,6 +100,7 @@ for try in "test.nes" "test.nes none" "empty.vec"; do
     there=$(grep -q "No Vulkan here" vulkan/log.txt && echo no || echo yes)
     if [[ $status != 0 ]]; then fail "$try with Vulkan: exit code $status"; tail -5 vulkan/log.txt
     elif [[ $count -lt 2 ]]; then fail "$try with Vulkan: no picture"
+    elif [[ $try == test.nes && $there == no && ${NEEDS_VULKAN:-0} == 1 ]]; then fail "$try: Vulkan doesn't work here"; grep "No Vulkan here" vulkan/log.txt
     elif [[ $try == test.nes && $there == yes && $how != Vulkan ]]; then fail "$try: not drawn with Vulkan"
     elif [[ $try == empty.vec && $how != OpenGL ]]; then fail "$try: not drawn with OpenGL"
     else echo "ok    $try, Vulkan here: $there, drawn with $how ($count colours)"; fi
