@@ -418,6 +418,12 @@ void Session::keepAutoSave(bool whateverItsSize) {
     if (autoSaveKept) autoSaveKept(keep);
 }
 
+void Session::closeWithoutState() {
+    autoSaved = nullptr;
+    // One that never drew by itself is as it was.
+    if (::Environment::getInstance().isUseHwAcceleration()) autoSave = {.onExit = false, .every = 0};
+}
+
 void Session::finishWriting() {
     if (writing.valid()) logLine(writing.get() ? "Autosave written" : "The autosave couldn't be written");
 }

@@ -63,6 +63,8 @@ public:
     void resume();
 
     void setFilter(const VideoFilter& filter);
+    /** The core can't draw any more: it may not be able to save its state either. The battery save still is. */
+    void closeWithoutState();
     void setAutoSave(const AutoSave& choice) { autoSave = choice; }
     bool saveState(int slot);
     /** [slot]: or AUTOSAVE, or an earlierAutoSave(). */

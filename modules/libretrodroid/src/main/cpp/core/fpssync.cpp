@@ -57,9 +57,4 @@ double FPSSync::getTimeStretchFactor() {
     return useVSync ? contentRefreshRate / screenRefreshRate : 1.0;
 }
 
-void FPSSync::wait() {
-    if (useVSync) return;
-    std::this_thread::sleep_until(lastFrame);
-}
-
 } //namespace libretrodroid

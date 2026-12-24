@@ -34,6 +34,11 @@ namespace {
 constexpr int PREVIEW_SIZE = 400;
 constexpr std::chrono::seconds MESSAGE_TIME {3}, HINT_TIME {12};
 
+/** How often, and every how many milliseconds, a crashed driver is asked whether it's back. */
+constexpr int CRASH_TRIES = 10, CRASH_WAIT = 500;
+constexpr const char* GRAPHICS_LOST = "The graphics card's driver stopped working, so the game was closed.\n"
+                                      "If it happens again, update the driver, or change what draws the games in Settings, Video and sound.";
+
 LibretroDroid& engine() { return LibretroDroid::getInstance(); }
 
 } // namespace
@@ -170,8 +175,12 @@ void Player::setOption(const std::string& coreId, const lemuroid::catalog::CoreV
     post([this, coreId, option] {
         if (!session || session->game().core->id != coreId) return;
         const auto key = lemuroid::coreoptions::resolveKey(option.key, session->game().fileName);
-        engine().updateVariable({key, option.value, ""});
-        if (key == "melonds_screen_layout1") engine().updateVariable({"melonds_screen_layout2", std::string(otherLayout(option.value)), ""});
+        const auto set = [this](const std::string& name, const std::string& value) {
+            engine().updateVariable({name, value, ""});
+            launched.extraOptions.push_back({name, value});
+        };
+        set(key, option.value);
+        if (key == "melonds_screen_layout1") set("melonds_screen_layout2", std::string(otherLayout(option.value)));
     });
 }
 
@@ -312,7 +321,7 @@ void Player::drawAgain() {
 void Player::setRefreshRate(float rate) {
     post([this, rate] {
         if (rate <= 0 || std::abs(rate - refreshRate) < 0.01f) return;
-        refreshRate = rate;
+        launched.refreshRate = refreshRate = rate;
         framesTimed = 0;
         if (session && vsync) engine().setScreenRefreshRate(rate);
     });
@@ -340,6 +349,8 @@ void Player::run() {
     while (!quit) {
         const bool idle = !session || (paused && !redraw && !message.shown() && !keysHint.shown());
         // Wakes now and then for gamepads that come and go; often when a button of theirs can do something.
+        // Before the keys and gamepads: the frame knows the newest ones.
+        if (session && !paused) engine().waitForStep();
         runCommands(!idle ? 0 : listening || !watched.empty() ? 10 : session && !inBackground ? 30 : 1000);
         if (quit) break;
         handleGamepads();
@@ -347,11 +358,7 @@ void Player::run() {
         if (!paused || redraw) {
             redraw = false;
             drawFrame();
-            if (engine().getGraphics()->isBroken()) {
-                logLine("Error: the graphics card's driver stopped working");
-                emit failed("The graphics card's driver stopped working, so the game was closed.\nIf it happens again, choose OpenGL in Settings, Video and sound.");
-                doClose();
-            }
+            if (graphicsCrashed()) recoverGraphics();
         } else {
             // Paused with a message to take away later.
             const auto now = steady_clock::now();
@@ -406,11 +413,12 @@ void Player::runCommands(int wait) {
 
 void Player::doOpen(const Launch& launch) {
     doClose();
+    if (!launch.again) played = {};
     bool withVulkan = false;
     try {
         auto game = openGameFile(launch.path, data, ask, launch.system);
         if (!game) {
-            emit stopped(0);
+            emit stopped(std::chrono::duration_cast<std::chrono::seconds>(played).count());
             return;
         }
         if (launch.prepare) launch.prepare(*game);
@@ -424,8 +432,9 @@ void Player::doOpen(const Launch& launch) {
         std::shared_ptr<const libretrodroid::VulkanWindow> window;
         if (launch.vulkan && vulkanName != "") {
             useScreen({});
-            window = vulkanWindow(surface->winId(), vsync);
-            if (!vulkanName) vulkanName = vulkanCard(*window);
+            window = vulkanWindow(surface->winId(), vsync, launch.graphicsCard);
+            if (!vulkanName || chosenCard != launch.graphicsCard) vulkanName = vulkanCard(*window);
+            chosenCard = launch.graphicsCard;
             if (vulkanName->empty()) window = nullptr;
         }
         engine().useVulkan(window);
@@ -454,8 +463,13 @@ void Player::doOpen(const Launch& launch) {
         };
         controls->setGame(session->game().system, session->game().config, readRemaps(session->game(), data), launch.turbo);
         path = QString::fromStdString(launch.path);
-        cheats.clear();
-        pausedByUser = paused = fastForward = fastHeld = fastLocked = runOnce = false;
+        launched = launch;
+        crashNews.clear();
+        paused = fastForward = fastHeld = runOnce = false;
+        if (!launch.again) {
+            cheats.clear();
+            pausedByUser = fastLocked = false;
+        }
         engine().setImmersiveMode(play.immersive);
         engine().setMaxFps(play.maxFps, play.fastForwardFps());
         applySound();
@@ -464,13 +478,16 @@ void Player::doOpen(const Launch& launch) {
         if (play.fps == PlaySettings::Fps::Detailed) stats.start(graphicsVendor);
         message = keysHint = {};
         framesTimed = framesRun = 0;
-        played = {};
         playingSince = steady_clock::now();
         keepScreenOn(true, surface->winId());
-        emit started(QString::fromStdString(launch.path), QString::fromStdString(session->game().system->id), QString::fromStdString(session->game().title()),
-                     controls->usesKeyboard(), session->game().system->fastForwardSupport);
+        if (!launch.again) {
+            emit started(QString::fromStdString(launch.path), QString::fromStdString(session->game().system->id), QString::fromStdString(session->game().title()),
+                         controls->usesKeyboard(), session->game().system->fastForwardSupport);
+        }
+        if (!cheats.empty()) sendCheats();
         tellDisks();
         updatePause();
+        updateFastForward();
     } catch (const std::exception& problem) {
         logLine(std::string("Error: ") + problem.what());
         emit failed(QString::fromUtf8(problem.what()) + (withVulkan ? "\n\nChoosing OpenGL in Settings, Video and sound may help." : ""));
@@ -480,7 +497,7 @@ void Player::doOpen(const Launch& launch) {
             context->doneCurrent();
             context.reset();
         }
-        emit stopped(0);
+        emit stopped(std::chrono::duration_cast<std::chrono::seconds>(played).count());
     }
 }
 
@@ -500,21 +517,105 @@ void Player::useScreen(const std::optional<WantedOpenGl>& openGl) {
     };
     graphicsVendor = text(GL_VENDOR);
     logLine("Graphics: " + text(GL_RENDERER) + ", OpenGL " + text(GL_VERSION));
+    frameQueue.start(*context);
+    graphicsReset = nullptr;
+    if (context->format().testOption(QSurfaceFormat::ResetNotification)) {
+        for (const char* name : {"glGetGraphicsResetStatus", "glGetGraphicsResetStatusARB"}) {
+            if (graphicsReset == nullptr) graphicsReset = reinterpret_cast<decltype(graphicsReset)>(context->getProcAddress(name));
+        }
+    }
+}
+
+bool Player::graphicsCrashed() const {
+    return context ? graphicsReset != nullptr && graphicsReset() != GL_NO_ERROR : engine().getGraphics()->isBroken();
+}
+
+void Player::recoverGraphics() {
+    logLine("The graphics card's driver crashed");
+    // As PCSX2: something that crashes it every time would never end.
+    bool recovered = false;
+    const auto now = steady_clock::now();
+    const bool again = lastCrash && now - *lastCrash < std::chrono::seconds(15);
+    lastCrash = now;
+    if (!again && ::Environment::getInstance().isUseVulkan()) {
+        // These cores (PPSSPP, Azahar) can't start their Vulkan again: the game is opened again where it was. Its
+        // state isn't in the graphics card.
+        const auto choice = std::exchange(play.autoSave.onExit, true);
+        session->autoSaved = nullptr;
+        session->setAutoSave(play.autoSave);
+        unload();
+        // Windows takes a few seconds to start the driver again.
+        const auto window = vulkanWindow(surface->winId(), vsync, chosenCard);
+        vulkanName = vulkanCard(*window);
+        for (int tries = 0; tries < CRASH_TRIES && vulkanName->empty(); tries++) {
+            QThread::msleep(CRASH_WAIT);
+            vulkanName = vulkanCard(*window);
+        }
+        if (vulkanName->empty()) {
+            // The next game asks again.
+            vulkanName.reset();
+            play.autoSave.onExit = choice;
+            emit failed(GRAPHICS_LOST);
+            emit stopped(std::chrono::duration_cast<std::chrono::seconds>(played).count());
+            return;
+        }
+        auto launch = launched;
+        launch.fromStart = false;
+        launch.again = true;
+        doOpen(launch);
+        play.autoSave.onExit = choice;
+        if (!session) return;
+        session->setAutoSave(play.autoSave);
+        crashNews = "The graphics card's driver crashed, and the game was opened again";
+        return show({"warning", crashNews, true});
+    }
+    if (!again) {
+        forgetTexts();
+        for (int tries = 0; tries <= CRASH_TRIES && !recovered; tries++) {
+            if (tries > 0) QThread::msleep(CRASH_WAIT);
+            try {
+                const auto& wanted = ::Environment::getInstance();
+                const auto newContext = [&] { useScreen(WantedOpenGl {wanted.wantsCoreProfile(), wanted.wantedGLVersion()}); };
+                engine().remakeGraphics(context ? std::function<void()>(newContext) : nullptr);
+                recovered = true;
+            } catch (const std::exception& problem) {
+                logLine(std::string("Not back yet: ") + problem.what());
+            }
+        }
+    }
+    if (!recovered) {
+        session->closeWithoutState();
+        emit failed(GRAPHICS_LOST);
+        return doClose();
+    }
+    engine().onSurfaceChanged(unsigned(width), unsigned(height));
+    framesTimed = 0;
+    // The picture went with the driver: a paused game needs another one.
+    if (paused) runOnce = redraw = true;
+    show({"warning", "The graphics card's driver crashed, but the game goes on", true});
+}
+
+void Player::forgetTexts() {
+    for (auto* overlay : {&messageText, &hintText, &centerText, &speedText, &mutedText, &fpsOverlay, &shade}) overlay->forget();
 }
 
 void Player::doClose() {
     if (!session) return;
+    unload();
+    emit stopped(std::chrono::duration_cast<std::chrono::seconds>(played).count());
+}
+
+void Player::unload() {
     if (!paused) played += steady_clock::now() - playingSince;
     controls->releaseAll();
     keepScreenOn(false, surface->winId());
-    for (auto* overlay : {&messageText, &hintText, &centerText, &speedText, &mutedText, &fpsOverlay, &shade}) overlay->forget();
+    forgetTexts();
     session.reset();
     controls->setGame(nullptr, nullptr);
     stats.stop();
     message = keysHint = {};
     if (context) context->doneCurrent();
     context.reset();
-    emit stopped(std::chrono::duration_cast<std::chrono::seconds>(played).count());
 }
 
 void Player::updatePause() {
@@ -548,8 +649,15 @@ void Player::drawFrame() {
         session->step();
         framesRun++;
     }
-    if (const auto buttons = controls->turboChanged()) emit turboChanged(path, QString::fromStdString(*buttons));
-    for (auto news : {controls->takeMessage(), session->takeMessage()}) if (!news.text.empty()) show(std::move(news));
+    if (const auto buttons = controls->turboChanged()) {
+        launched.turbo = *buttons;
+        emit turboChanged(path, QString::fromStdString(*buttons));
+    }
+    for (auto news : {controls->takeMessage(), session->takeMessage()}) {
+        if (news.text.empty()) continue;
+        if (!crashNews.empty()) news.text = std::exchange(crashNews, {}) + ".\n" + news.text;
+        show(std::move(news));
+    }
     engine().handleRumbleUpdates([this](int player, float weak, float strong) { controls->rumble(player, weak * play.rumble, strong * play.rumble); });
     drawTexts();
     present();
@@ -581,8 +689,10 @@ void Player::drawTexts() {
 void Player::present() {
     // Not on the screen (minimized, or not there yet): nothing to show, and no screen to wait for.
     if (surface->isExposed()) {
-        if (context) context->swapBuffers(surface);
-        else engine().getGraphics()->present();
+        if (context) {
+            context->swapBuffers(surface);
+            if (vsync) frameQueue.shown();
+        } else engine().getGraphics()->present();
     } else if (vsync) {
         const auto due = lastPresent + std::chrono::duration_cast<steady_clock::duration>(std::chrono::duration<double>(1 / refreshRate));
         if (const auto left = due - steady_clock::now(); left.count() > 0) {

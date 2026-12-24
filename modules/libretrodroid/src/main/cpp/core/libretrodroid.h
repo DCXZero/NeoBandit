@@ -87,6 +87,9 @@ public:
     void keepGameBytes(std::unique_ptr<int8_t[]> bytes) { gameBytes = std::move(bytes); }
 
     void onSurfaceCreated();
+    /** NeoBandit: the graphics card's driver crashed: everything is made again and the game goes on, after
+     *  onSurfaceChanged(). [newContext]: makes OpenGL's. Throws if it still doesn't work; it can be tried again. */
+    void remakeGraphics(const std::function<void()>& newContext = {});
 #ifdef LEMUROID_VULKAN
     /** NeoBandit: before create(): games are drawn with Vulkan, on this window. */
     void useVulkan(std::shared_ptr<const struct VulkanWindow> window) { vulkanWindow = std::move(window); }
@@ -115,6 +118,8 @@ public:
     );
     void resume();
     void step();
+    /** NeoBandit: until it's time for the next step(), which also does it. Input read after it is as new as can be. */
+    void waitForStep();
     /** NeoBandit: draws the last picture again without running the game (paused). */
     void redraw();
     /** NeoBandit: where the game's picture is on the screen (-1 to 1, y down). From the drawing thread. */
@@ -213,6 +218,8 @@ private:
     // NeoBandit: see setMaxFps. The pace of the pictures, and the game's frames owed to the next one.
     unsigned maxFps = 0, fastForwardFps = 0;
     std::unique_ptr<FPSSync> picturePace;
+    /** The one that said when the next step is due. */
+    bool pacedByPictures = false;
     double pictureRate = 0.0, framesOwed = 0.0;
     bool fastEnough = true;
     /** The pace is fast-forward's. */

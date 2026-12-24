@@ -24,6 +24,7 @@
 #include "controls.h"
 #include "coreoptions/coreoptions.h"
 #include "datafolder.h"
+#include "framequeue.h"
 #include "overlay.h"
 #include "session.h"
 #include "systemstats.h"
@@ -72,6 +73,8 @@ struct Launch {
     const lemuroid::catalog::GameSystem* system = nullptr;
     /** Drawn with Vulkan, if the core and the computer can. */
     bool vulkan = false;
+    /** Vulkan's, by its name; empty: the fastest one. */
+    std::string graphicsCard;
     float refreshRate = 60;
     /** Not from its autosave, which stays as an earlier one. */
     bool fromStart = false;
@@ -81,6 +84,8 @@ struct Launch {
     std::string dsUsername;
     /** The user's core settings, every core's. */
     std::vector<lemuroid::coreoptions::StoredValue> choices;
+    /** It goes on after the graphics card's driver crashed: the window isn't told. */
+    bool again = false;
     /** Set over everything, for tests. */
     std::vector<lemuroid::catalog::CoreVariable> extraOptions;
     /** Before the game starts, on the player's thread (it gets FBNeo's cheats). */
@@ -200,6 +205,13 @@ private:
     void doClose();
     /** The window for the game, and its OpenGL if it isn't drawn with Vulkan. */
     void useScreen(const std::optional<WantedOpenGl>& openGl);
+    /** The graphics card's driver crashed. */
+    bool graphicsCrashed() const;
+    /** The game goes on, or is closed if the driver doesn't come back. */
+    void recoverGraphics();
+    void forgetTexts();
+    /** All that a game uses, but for telling that it ended. */
+    void unload();
     void updatePause();
     /** A message, for a few seconds. */
     void show(Notice notice);
@@ -232,8 +244,19 @@ private:
     QWindow* surface = nullptr;
     /** Null: it's drawn with Vulkan. */
     std::unique_ptr<QOpenGLContext> context;
-    /** The graphics card Vulkan uses; empty: it doesn't work here. Not known until a game wants it. */
+    /** The graphics card Vulkan uses; empty: it doesn't work here. Not known until a game wants it, and
+     *  another one if the user chooses it. */
     std::optional<std::string> vulkanName;
+    std::string chosenCard;
+    /** The running game's, with what the user changed since. */
+    Launch launched;
+    /** Goes before the game's first message. */
+    std::string crashNews;
+    /** OpenGL's way to say that the graphics card's driver crashed; null: it has none. */
+    GLenum (QOPENGLF_APIENTRYP graphicsReset)() = nullptr;
+    std::optional<std::chrono::steady_clock::time_point> lastCrash;
+    /** OpenGL's pictures on their way to the screen. */
+    FrameQueue frameQueue;
     std::unique_ptr<Session> session;
     std::unique_ptr<Controls> controls;
     Overlay messageText, hintText, centerText {36}, speedText, mutedText, fpsOverlay {50}, shade;

@@ -95,6 +95,7 @@ check "fast-forward's limit under a higher one" "${PACE[@]}" --max-fps 144 --fas
 check "fast-forward's limit leaves normal speed alone" "${PACE[@]}" --max-fps 40 --fast-forward-fps 60
 check "max fps, fast-forward's own" "${PACE[@]}" --max-fps 30 --speed 2 --frames 400
 check "test core, lost graphics context" "${TEST[@]}" --new-surface 60
+check "test core, crashed graphics driver" "${TEST[@]}" --lose-graphics 60
 # FinalBurn Neo doesn't check its states: the engine refuses one of another size.
 # (Stops before the frame rate changes, so the state check replays the same frames.)
 TEST_CORE_NAME="FinalBurn Neo" check "state from another FBNeo version" --core "$BUILD/lemuroid-test-core.so" \
@@ -186,10 +187,13 @@ if "$RUNNER" --vulkan --core "$BUILD/lemuroid-test-core.so" --game "$WORK/roms/t
             --frames 60 --shader "$shader" --immersive --expect-picture
     done
     check "test core, Vulkan" "${TEST[@]}" --vulkan --game "$WORK/roms/test.bin"
+    check "test core, crashed driver, Vulkan" "${TEST[@]}" --vulkan --game "$WORK/roms/test.bin" --lose-graphics 60
     check "test core, new shape, Vulkan" "${TEST[@]}" --vulkan --game "$WORK/roms/wide.bin" --expect-shape 4
     for way in "" -commands -semaphores -negotiate1 -negotiate2 -negotiate2-commands -bigger-semaphores -opengl; do
         cp "$WORK/roms/test.bin" "$WORK/roms/hardware$way.bin"
         for speed in 1 4; do
+            [[ $way == -opengl ]] || check "Vulkan core$way, x$speed, crashed driver" --vulkan --core "$BUILD/lemuroid-test-core.so" \
+                --game "$WORK/roms/hardware$way.bin" --frames 60 --speed "$speed" --lose-graphics 30 --expect-picture
             check "Vulkan core$way, x$speed" --vulkan --core "$BUILD/lemuroid-test-core.so" --game "$WORK/roms/hardware$way.bin" \
                 --frames 60 --speed "$speed" --shader cut3 --new-shader 30:default --expect-picture
         done

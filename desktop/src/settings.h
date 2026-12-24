@@ -95,6 +95,9 @@ public:
     /** Games are drawn with it, those that can; the rest, with OpenGL. */
     bool vulkan() const { return store.value("video/vulkan", false).toBool(); }
     void setVulkan(bool on) { store.setValue("video/vulkan", on); }
+    /** The graphics card that Vulkan uses, by its name; empty: the fastest one. */
+    QString graphicsCard() const { return store.value("video/graphicsCard").toString(); }
+    void setGraphicsCard(const QString& name) { setOwn("video/", "graphicsCard", name); }
     /** The picture's colors around it. */
     bool immersive() const { return store.value("video/immersive", false).toBool(); }
     void setImmersive(bool on) { store.setValue("video/immersive", on); }

@@ -44,6 +44,12 @@ public:
     /** The window took its surface away: another one. Nothing may use the old one any more. */
     void remakeSurface();
 
+    /** The graphics cards here, by name, to choose one; those that are really the processor are left out. Empty: no Vulkan. */
+    static std::vector<std::string> cards();
+
+    /** Only if takesImagesInfo. */
+    const void* imagesInfo() const { return window->imagesInfo; }
+
     /** Throws when [result] is an error. */
     static void check(VkResult result, const char* what);
 
@@ -54,6 +60,10 @@ public:
     VkDevice device = VK_NULL_HANDLE;
     VkQueue queue = VK_NULL_HANDLE;
     uint32_t queueFamily = 0;
+    /** It can wait until a picture is on the screen (vkWaitForPresentKHR). */
+    bool tellsWhenShown = false;
+    /** VulkanWindow::imagesInfo can be used. */
+    bool takesImagesInfo = false;
     /** The core draws from its own threads too: one at a time uses the queue. */
     std::recursive_mutex queueLock;
 
@@ -66,7 +76,9 @@ private:
     void makeInstance(const Negotiation* negotiation);
     VkPhysicalDevice chooseGpu();
     bool findQueueFamily(VkPhysicalDevice on, uint32_t* family) const;
-    std::vector<const char*> neededDeviceExtensions(VkPhysicalDevice on) const;
+    std::vector<const char*> neededDeviceExtensions(VkPhysicalDevice on);
+    std::vector<VkExtensionProperties> extensionsOf(VkPhysicalDevice on) const;
+    bool canTellWhenShown(VkPhysicalDevice on) const;
     bool makeDeviceWithCore(const Negotiation& negotiation);
     void makeDevice(bool forCore);
     void destroy();

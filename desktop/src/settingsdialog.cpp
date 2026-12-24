@@ -20,11 +20,13 @@
 #include <QMessageBox>
 #include <QLocale>
 #include <QPainter>
+#include <QPointer>
 #include <QPushButton>
 #include <QScrollArea>
 #include <QSlider>
 #include <QScreen>
 #include <QStackedWidget>
+#include <QThreadPool>
 #include <QTreeWidget>
 #include <QUrl>
 #include <QVBoxLayout>
@@ -45,6 +47,7 @@
 #include "screenslayout.h"
 #include "texts.h"
 #include "theme.h"
+#include "vulkanwindow.h"
 
 namespace catalog = lemuroid::catalog;
 namespace coreoptions = lemuroid::coreoptions;
@@ -519,6 +522,24 @@ QWidget* SettingsDialog::gamesPage() {
     return scrolling(page);
 }
 
+/** The names come later: asking the drivers may take a moment. */
+QComboBox* SettingsDialog::graphicsCardChoice() {
+    const auto chosen = settings.graphicsCard();
+    std::vector<std::pair<QVariant, QString>> all {{QString(), "Automatic"}};
+    if (!chosen.isEmpty()) all.emplace_back(chosen, chosen);
+    auto* box = choice(all, chosen, [this](const QVariant& name) { settings.setGraphicsCard(name.toString()); });
+    box->setEnabled(settings.vulkan());
+    QThreadPool::globalInstance()->start([box = QPointer(box)] {
+        QStringList names;
+        for (const auto& name : graphicsCards()) names << QString::fromStdString(name);
+        QMetaObject::invokeMethod(qApp, [box, names] {
+            if (box == nullptr) return;
+            for (const auto& name : names) if (box->findData(name) < 0) box->addItem(name, name);
+        });
+    });
+    return box;
+}
+
 QWidget* SettingsDialog::videoPage() {
     auto* picture = new Card("Picture");
     std::vector<std::pair<QVariant, QString>> filters, qualities;
@@ -531,8 +552,13 @@ QWidget* SettingsDialog::videoPage() {
     picture->add(check(text("settings_title_immersive_mode"), settings.immersive(), [this](bool on) { settings.setImmersive(on); }));
     picture->note(text("settings_description_immersive_mode") + ".");
     auto* graphics = new Card("Graphics");
-    graphics->row("Draw games with", choice({{false, "OpenGL"}, {true, "Vulkan"}}, settings.vulkan(), [this](const QVariant& on) { settings.setVulkan(on.toBool()); }));
-    graphics->note("Needs a game restart. Cores that can't use Vulkan still use OpenGL.");
+    auto* card = graphicsCardChoice();
+    graphics->row("Draw games with", choice({{false, "OpenGL"}, {true, "Vulkan"}}, settings.vulkan(), [this, card](const QVariant& on) {
+        settings.setVulkan(on.toBool());
+        card->setEnabled(on.toBool());
+    }));
+    graphics->row("Graphics card", card);
+    graphics->note("Need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.");
     std::vector<std::pair<QVariant, QString>> limits;
     for (const int fps : maxFpsChoices()) limits.emplace_back(fps, maxFpsName(fps));
     auto* rate = new Card("Frame rate");

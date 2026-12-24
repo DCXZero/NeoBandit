@@ -118,6 +118,8 @@ int main(int argc, char** argv) {
     format.setDepthBufferSize(0);
     format.setStencilBufferSize(0);
     format.setSwapInterval(1);
+    // To know when the graphics card's driver crashed (Player::graphicsCrashed).
+    format.setOption(QSurfaceFormat::ResetNotification);
     QSurfaceFormat::setDefaultFormat(format);
     QApplication application(argc, argv);
     // Qt takes the system's language for everything on Linux: numbers in filters and cores need their point.

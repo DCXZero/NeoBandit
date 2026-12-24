@@ -19,12 +19,16 @@
 #include <cstring>
 #include <stdexcept>
 
+#include "coreshield.h"
 #include "log.h"
 #include "platform.h"
 
 namespace libretrodroid {
 
 static constexpr const char* PORTABILITY_SUBSET = "VK_KHR_portability_subset";
+static constexpr const char* SURFACE_CAPABILITIES2 = "VK_KHR_get_surface_capabilities2";
+static constexpr const char* PRESENT_ID = "VK_KHR_present_id";
+static constexpr const char* PRESENT_WAIT = "VK_KHR_present_wait";
 static constexpr const char* PROPERTIES2 = "VK_KHR_get_physical_device_properties2";
 
 /** What the driver lists, whatever [list]'s other parameters are. */
@@ -61,6 +65,7 @@ VulkanDevice::VulkanDevice(const VulkanWindow* window, const Negotiation* negoti
 #define LIBRETRODROID_VULKAN_LOAD(name) vk.name = reinterpret_cast<PFN_##name>(vk.vkGetInstanceProcAddr(instance, #name));
     LIBRETRODROID_VULKAN_GLOBAL_FUNCTIONS(LIBRETRODROID_VULKAN_LOAD)
     if (vk.vkCreateInstance == nullptr) throw std::runtime_error("The Vulkan driver doesn't work");
+    coreshield::start(vk.vkGetInstanceProcAddr);
     try {
         makeInstance(negotiation);
         LIBRETRODROID_VULKAN_INSTANCE_FUNCTIONS(LIBRETRODROID_VULKAN_LOAD)
@@ -77,6 +82,10 @@ VulkanDevice::VulkanDevice(const VulkanWindow* window, const Negotiation* negoti
         if (surface != VK_NULL_HANDLE) {
             LIBRETRODROID_VULKAN_SWAPCHAIN_FUNCTIONS(LIBRETRODROID_VULKAN_LOAD)
             if (vk.vkCreateSwapchainKHR == nullptr) throw std::runtime_error("Vulkan can't draw on windows");
+            if (tellsWhenShown) {
+                LIBRETRODROID_VULKAN_SHOWN_FUNCTIONS(LIBRETRODROID_VULKAN_LOAD)
+                tellsWhenShown = vk.vkWaitForPresentKHR != nullptr;
+            }
         }
 #undef LIBRETRODROID_VULKAN_LOAD
     } catch (...) {
@@ -126,7 +135,8 @@ VkInstance VulkanDevice::createInstance(VkInstanceCreateInfo info) {
     std::vector<const char*> needed;
     if (window != nullptr) needed = window->instanceExtensions;
     // Cores look their graphics card up with the first, and count on the second even if nothing is shown.
-    for (const char* each : {PROPERTIES2, VK_KHR_SURFACE_EXTENSION_NAME}) if (contains(available, each)) needed.push_back(each);
+    // The last is for VulkanWindow::imagesInfo.
+    for (const char* each : {PROPERTIES2, VK_KHR_SURFACE_EXTENSION_NAME, SURFACE_CAPABILITIES2}) if (contains(available, each)) needed.push_back(each);
     const auto extensions = joined(info.ppEnabledExtensionNames, info.enabledExtensionCount, needed);
     info.enabledExtensionCount = uint32_t(extensions.size());
     info.ppEnabledExtensionNames = extensions.data();
@@ -150,7 +160,7 @@ void VulkanDevice::makeInstance(const Negotiation* negotiation) {
     if (version != nullptr) version(&newest);
     about.apiVersion = std::max<uint32_t>(about.apiVersion, newest >= VK_API_VERSION_1_1 ? VK_API_VERSION_1_1 : VK_API_VERSION_1_0);
     if (negotiation != nullptr && negotiation->interface_version >= 2 && negotiation->create_instance != nullptr) {
-        instance = negotiation->create_instance(vk.vkGetInstanceProcAddr, &about, &createInstanceForCore, this);
+        instance = negotiation->create_instance(&coreshield::instanceFunction, &about, &createInstanceForCore, this);
         if (instance == VK_NULL_HANDLE) LOGW("The core couldn't make its Vulkan instance: a plain one is used");
     }
     if (instance == VK_NULL_HANDLE) {
@@ -192,7 +202,8 @@ VkPhysicalDevice VulkanDevice::chooseGpu() {
         VkPhysicalDeviceProperties about {};
         vk.vkGetPhysicalDeviceProperties(each, &about);
         // The fast one of a laptop; the processor drawing by itself only when there's nothing else.
-        const int score = about.deviceType == VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU ? 3
+        const int score = window != nullptr && !window->card.empty() && window->card == about.deviceName ? 4
+            : about.deviceType == VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU ? 3
             : about.deviceType == VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU ? 2
             : about.deviceType == VK_PHYSICAL_DEVICE_TYPE_CPU ? 0 : 1;
         if (score > bestScore) {
@@ -204,12 +215,55 @@ VkPhysicalDevice VulkanDevice::chooseGpu() {
     return best;
 }
 
-std::vector<const char*> VulkanDevice::neededDeviceExtensions(VkPhysicalDevice on) const {
-    std::vector<const char*> result;
-    if (surface != VK_NULL_HANDLE) result.push_back(VK_KHR_SWAPCHAIN_EXTENSION_NAME);
-    const auto available = listed<VkExtensionProperties>([&](uint32_t* count, VkExtensionProperties* all) {
+std::vector<std::string> VulkanDevice::cards() {
+    VulkanFunctions vk;
+    vk.vkGetInstanceProcAddr = reinterpret_cast<PFN_vkGetInstanceProcAddr>(platform::vulkanLoader());
+    if (vk.vkGetInstanceProcAddr == nullptr) return {};
+    VkInstance instance = VK_NULL_HANDLE;
+#define LIBRETRODROID_VULKAN_LOAD(name) vk.name = reinterpret_cast<PFN_##name>(vk.vkGetInstanceProcAddr(instance, #name));
+    LIBRETRODROID_VULKAN_GLOBAL_FUNCTIONS(LIBRETRODROID_VULKAN_LOAD)
+    const VkInstanceCreateInfo info {VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO};
+    if (vk.vkCreateInstance == nullptr || vk.vkCreateInstance(&info, nullptr, &instance) != VK_SUCCESS) return {};
+    LIBRETRODROID_VULKAN_INSTANCE_FUNCTIONS(LIBRETRODROID_VULKAN_LOAD)
+#undef LIBRETRODROID_VULKAN_LOAD
+    std::vector<std::string> result;
+    for (const auto each : listed<VkPhysicalDevice>([&](uint32_t* count, VkPhysicalDevice* gpus) { vk.vkEnumeratePhysicalDevices(instance, count, gpus); })) {
+        VkPhysicalDeviceProperties about {};
+        vk.vkGetPhysicalDeviceProperties(each, &about);
+        // Two drivers for the same one (Linux), or two of the same.
+        const bool known = std::find(result.begin(), result.end(), about.deviceName) != result.end();
+        if (!known && about.deviceType != VK_PHYSICAL_DEVICE_TYPE_CPU) result.emplace_back(about.deviceName);
+    }
+    vk.vkDestroyInstance(instance, nullptr);
+    return result;
+}
+
+std::vector<VkExtensionProperties> VulkanDevice::extensionsOf(VkPhysicalDevice on) const {
+    return listed<VkExtensionProperties>([&](uint32_t* count, VkExtensionProperties* all) {
         vk.vkEnumerateDeviceExtensionProperties(on, nullptr, count, all);
     });
+}
+
+bool VulkanDevice::canTellWhenShown(VkPhysicalDevice on) const {
+    if (surface == VK_NULL_HANDLE) return false;
+    const auto available = extensionsOf(on);
+    if (!contains(available, PRESENT_ID) || !contains(available, PRESENT_WAIT)) return false;
+    auto ask = reinterpret_cast<PFN_vkGetPhysicalDeviceFeatures2>(vk.vkGetInstanceProcAddr(instance, "vkGetPhysicalDeviceFeatures2"));
+    if (ask == nullptr) ask = reinterpret_cast<PFN_vkGetPhysicalDeviceFeatures2>(vk.vkGetInstanceProcAddr(instance, "vkGetPhysicalDeviceFeatures2KHR"));
+    if (ask == nullptr) return false;
+    VkPhysicalDevicePresentWaitFeaturesKHR wait {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_WAIT_FEATURES_KHR};
+    VkPhysicalDevicePresentIdFeaturesKHR id {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_ID_FEATURES_KHR, &wait};
+    VkPhysicalDeviceFeatures2 all {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2, &id};
+    ask(on, &all);
+    return id.presentId && wait.presentWait;
+}
+
+std::vector<const char*> VulkanDevice::neededDeviceExtensions(VkPhysicalDevice on) {
+    std::vector<const char*> result;
+    if (surface != VK_NULL_HANDLE) result.push_back(VK_KHR_SWAPCHAIN_EXTENSION_NAME);
+    const auto available = extensionsOf(on);
+    takesImagesInfo = surface != VK_NULL_HANDLE && window->imagesExtension != nullptr && contains(available, window->imagesExtension);
+    if (takesImagesInfo) result.push_back(window->imagesExtension);
     // Drivers on top of another API want it (a Mac's).
     if (contains(available, PORTABILITY_SUBSET)) result.push_back(PORTABILITY_SUBSET);
     return result;
@@ -220,7 +274,16 @@ VkDevice VulkanDevice::createDeviceForCore(VkPhysicalDevice gpu, void* self, con
 }
 
 VkDevice VulkanDevice::createDevice(VkPhysicalDevice on, VkDeviceCreateInfo info) {
-    const auto extensions = joined(info.ppEnabledExtensionNames, info.enabledExtensionCount, neededDeviceExtensions(on));
+    auto needed = neededDeviceExtensions(on);
+    // Before what the core asks for.
+    VkPhysicalDevicePresentWaitFeaturesKHR wait {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_WAIT_FEATURES_KHR, const_cast<void*>(info.pNext), VK_TRUE};
+    VkPhysicalDevicePresentIdFeaturesKHR id {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_ID_FEATURES_KHR, &wait, VK_TRUE};
+    tellsWhenShown = canTellWhenShown(on);
+    if (tellsWhenShown) {
+        needed.insert(needed.end(), {PRESENT_ID, PRESENT_WAIT});
+        info.pNext = &id;
+    }
+    const auto extensions = joined(info.ppEnabledExtensionNames, info.enabledExtensionCount, needed);
     info.enabledExtensionCount = uint32_t(extensions.size());
     info.ppEnabledExtensionNames = extensions.data();
     VkDevice made = VK_NULL_HANDLE;
@@ -237,13 +300,13 @@ bool VulkanDevice::makeDeviceWithCore(const Negotiation& negotiation) {
         // Ours first, then the one that the core likes.
         for (const auto on : {gpu, VkPhysicalDevice(VK_NULL_HANDLE)}) {
             made = {};
-            done = negotiation.create_device2(&made, instance, on, surface, vk.vkGetInstanceProcAddr, &createDeviceForCore, this);
+            done = negotiation.create_device2(&made, instance, on, surface, &coreshield::instanceFunction, &createDeviceForCore, this);
             if (done) break;
         }
     } else if (negotiation.create_device != nullptr) {
         auto extensions = neededDeviceExtensions(gpu);
         const VkPhysicalDeviceFeatures features {};
-        done = negotiation.create_device(&made, instance, gpu, surface, vk.vkGetInstanceProcAddr, extensions.data(), unsigned(extensions.size()), nullptr, 0, &features);
+        done = negotiation.create_device(&made, instance, gpu, surface, &coreshield::instanceFunction, extensions.data(), unsigned(extensions.size()), nullptr, 0, &features);
     } else {
         return false;
     }

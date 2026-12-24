@@ -17,11 +17,18 @@ using libretrodroid::VulkanWindow;
 
 namespace app {
 
-std::shared_ptr<const VulkanWindow> vulkanWindow(unsigned long long id, bool vsync) {
+std::shared_ptr<const VulkanWindow> vulkanWindow(unsigned long long id, bool vsync, const std::string& card) {
     auto result = std::make_shared<VulkanWindow>();
     result->vsync = vsync;
+    result->card = card;
 #ifdef _WIN32
     result->instanceExtensions = {VK_KHR_SURFACE_EXTENSION_NAME, VK_KHR_WIN32_SURFACE_EXTENSION_NAME};
+    // Full screen stays a window like any other, as in RetroArch: the driver would take the whole screen for
+    // itself, which flickers with each menu over the game, and shows it no sooner on Windows 10 and 11.
+    static constexpr VkSurfaceFullScreenExclusiveInfoEXT SHARED_SCREEN {
+        VK_STRUCTURE_TYPE_SURFACE_FULL_SCREEN_EXCLUSIVE_INFO_EXT, nullptr, VK_FULL_SCREEN_EXCLUSIVE_DISALLOWED_EXT};
+    result->imagesExtension = VK_EXT_FULL_SCREEN_EXCLUSIVE_EXTENSION_NAME;
+    result->imagesInfo = &SHARED_SCREEN;
     result->createSurface = [id](VkInstance instance, PFN_vkGetInstanceProcAddr get) {
         VkSurfaceKHR surface = VK_NULL_HANDLE;
         VkWin32SurfaceCreateInfoKHR info {};
@@ -62,5 +69,7 @@ std::string vulkanCard(const VulkanWindow& window) {
         return {};
     }
 }
+
+std::vector<std::string> graphicsCards() { return libretrodroid::VulkanDevice::cards(); }
 
 } // namespace app

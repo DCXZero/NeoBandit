@@ -72,6 +72,7 @@ qt_add_executable(neobandit WIN32
         src/mainwindow.cpp
         src/overlay.cpp
         src/platform_sdl.cpp
+        src/framequeue.cpp
         src/player.cpp
         src/playerspage.cpp
         src/remapfile.cpp

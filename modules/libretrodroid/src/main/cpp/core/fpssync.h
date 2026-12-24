@@ -35,7 +35,8 @@ public:
 
     void reset();
     unsigned advanceFrames();
-    void wait();
+    /** When the next frame is due; in the past if nothing sets the pace here. */
+    TimePoint due() const { return useVSync ? MIN_TIME : lastFrame; }
     double getTimeStretchFactor();
 private:
 

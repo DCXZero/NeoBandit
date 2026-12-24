@@ -81,7 +81,7 @@ struct Options {
     /** 0: as maxFps. */
     unsigned fastForwardFps = 0;
     unsigned pace() const { return speed > 1 && fastForwardFps > 0 ? fastForwardFps : maxFps; }
-    std::optional<unsigned> newSurface;
+    std::optional<unsigned> newSurface, loseGraphics;
     std::vector<std::pair<unsigned, libretrodroid::ShaderManager::Type>> newShaders;
     std::optional<std::string> refusedState;
     std::optional<unsigned> expectFps;
@@ -129,6 +129,7 @@ struct Options {
         "  --expect-ram OFFSET=BYTE   the same for system RAM, OFFSET in hex (repeatable)\n"
         "  --skip-duplicates      a repeated picture isn't drawn again, as in the app\n"
         "  --immersive            the picture's colors around it\n"
+        "  --lose-graphics F      the graphics card's driver crashes at frame F, and the game must go on\n"
         "  --vulkan               draws with Vulkan (cores that only have OpenGL keep it)\n"
         "  --screenshot FILE.ppm  saves the last picture\n"
         "  --sram-in FILE         loads save memory before the first frame\n"
@@ -219,6 +220,7 @@ Options parseOptions(int argc, char** argv) {
         else if (arg == "--fast-forward-fps") options.fastForwardFps = parseUnsigned(value(), "--fast-forward-fps");
         else if (arg == "--speed") options.speed = std::max(1u, parseUnsigned(value(), "--speed"));
         else if (arg == "--new-surface") options.newSurface = parseUnsigned(value(), "--new-surface");
+        else if (arg == "--lose-graphics") options.loseGraphics = parseUnsigned(value(), "--lose-graphics");
         else if (arg == "--new-shader") {
             auto parts = split(value(), ':');
             if (parts.size() != 2) usage("--new-shader takes FRAME:NAME");
@@ -313,6 +315,11 @@ constexpr const char* GL_API_NAME = "OpenGL";
 constexpr EGLenum GL_API = EGL_OPENGL_ES_API;
 constexpr const char* GL_API_NAME = "OpenGL ES";
 #endif
+
+} // namespace
+/** The Vulkan driver crashes (platform_linux.cpp). */
+namespace libretrodroid { void loseVulkan(); }
+namespace {
 
 /** An offscreen OpenGL ES (or desktop OpenGL) context with a WxH pixel buffer as its screen (framebuffer 0). */
 class OffscreenContext {
@@ -537,6 +544,17 @@ public:
                 // A really new context: everything made in the old one is gone.
                 context.emplace(options.width, options.height, options.glesVersion);
                 engine.onSurfaceCreated();
+                engine.onSurfaceChanged(options.width, options.height);
+            }
+            if (options.loseGraphics == frame) {
+                if (context) {
+                    engine.remakeGraphics([&] { context.emplace(options.width, options.height, options.glesVersion); });
+                } else {
+                    libretrodroid::loseVulkan();
+                    runFrame(frame);
+                    if (!engine.getGraphics()->isBroken()) return fail("the lost graphics card went unnoticed");
+                    engine.remakeGraphics();
+                }
                 engine.onSurfaceChanged(options.width, options.height);
             }
             for (const auto& [changeFrame, shader] : options.newShaders) {

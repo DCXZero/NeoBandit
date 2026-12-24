@@ -267,8 +267,10 @@ VulkanGraphics::VulkanGraphics(const VulkanWindow* window, const VulkanDevice::N
     forCores.instance = device.instance;
     forCores.gpu = device.gpu;
     forCores.device = device.device;
-    forCores.get_device_proc_addr = vk.vkGetDeviceProcAddr;
-    forCores.get_instance_proc_addr = vk.vkGetInstanceProcAddr;
+    // The device's come through the instance's.
+    coreshield::instanceFunction(device.instance, "vkGetDeviceProcAddr");
+    forCores.get_device_proc_addr = &coreshield::deviceFunction;
+    forCores.get_instance_proc_addr = &coreshield::instanceFunction;
     forCores.queue = device.queue;
     forCores.queue_index = device.queueFamily;
     forCores.set_image = [](void* self, const retro_vulkan_image* image, uint32_t count, const VkSemaphore* semaphores, uint32_t family) {
@@ -653,8 +655,11 @@ void VulkanGraphics::readScreen(const Area& area, uint8_t* pixels) {
     readable.dstAccessMask = VK_ACCESS_HOST_READ_BIT;
     vk.vkCmdPipelineBarrier(commands(), COPYING, VK_PIPELINE_STAGE_HOST_BIT, 0, 1, &readable, 0, nullptr, 0, nullptr);
     submit();
-    if (broken || vk.vkWaitForFences(device.device, 1, &frame().done, VK_TRUE, UINT64_MAX) != VK_SUCCESS) return;
-    std::memcpy(pixels, copy.bytes, size);
+    if (!broken) {
+        const auto result = vk.vkWaitForFences(device.device, 1, &frame().done, VK_TRUE, UINT64_MAX);
+        if (result == VK_SUCCESS) std::memcpy(pixels, copy.bytes, size);
+        else stopWorking(result);
+    }
     nextFrame();
 }
 
@@ -676,6 +681,8 @@ void VulkanGraphics::submit(const WindowImage* shown) {
     std::vector<VkPipelineStageFlags> stages(waits.size(), READING);
     std::vector<VkSemaphore> signals;
     if (shown != nullptr) {
+        // This frame's old one is free again: the graphics card is done with the frame that waited for it.
+        std::swap(now.acquired, windowImageReady);
         waits.push_back(now.acquired);
         stages.push_back(COPYING);
         signals.push_back(shown->drawn);
@@ -693,33 +700,33 @@ void VulkanGraphics::submit(const WindowImage* shown) {
     work[1].signalSemaphoreCount = uint32_t(signals.size());
     work[1].pSignalSemaphores = signals.data();
     const int first = commandsBefore.empty() ? 1 : 0;
-    if (result == VK_SUCCESS) {
-        const std::lock_guard<std::recursive_mutex> lock(device.queueLock);
-        result = vk.vkQueueSubmit(device.queue, uint32_t(2 - first), work + first, now.done);
-    }
-    now.submitted = result == VK_SUCCESS;
-    if (result != VK_SUCCESS) {
-        // Not an exception: it may be inside the core's own calls.
-        LOGE("Vulkan stopped working (error %d)", int(result));
-        broken = true;
+    // Once broken, the frames that the core still runs only go through the motions.
+    if (!broken) {
+        if (result == VK_SUCCESS) {
+            const std::lock_guard<std::recursive_mutex> lock(device.queueLock);
+            result = vk.vkQueueSubmit(device.queue, uint32_t(2 - first), work + first, now.done);
+        }
+        if (result != VK_SUCCESS) stopWorking(result);
+        now.submitted = result == VK_SUCCESS;
     }
     waits.clear();
     commandsBefore.clear();
     signal = VK_NULL_HANDLE;
 }
 
+void VulkanGraphics::stopWorking(VkResult result) {
+    LOGE("Vulkan stopped working (error %d)", int(result));
+    broken = true;
+    coreshield::crash();
+}
+
 void VulkanGraphics::nextFrame() {
-    if (broken) return;
     current = (current + 1) % FRAMES;
     auto& next = frame();
     if (next.submitted) {
         auto result = vk.vkWaitForFences(device.device, 1, &next.done, VK_TRUE, UINT64_MAX);
         if (result == VK_SUCCESS) result = vk.vkResetFences(device.device, 1, &next.done);
-        if (result != VK_SUCCESS) {
-            LOGE("Vulkan stopped working (error %d)", int(result));
-            broken = true;
-            return;
-        }
+        if (result != VK_SUCCESS && !broken) stopWorking(result);
         next.submitted = false;
     }
     vk.vkResetCommandPool(device.device, next.pool, 0);
@@ -732,6 +739,10 @@ void VulkanGraphics::nextFrame() {
 // The window
 
 void VulkanGraphics::freeWindowImages() {
+    // It may have been told about a picture that nothing drew on: it can't be used for another.
+    if (windowImageReady != VK_NULL_HANDLE) vk.vkDestroySemaphore(device.device, windowImageReady, nullptr);
+    windowImageReady = VK_NULL_HANDLE;
+    windowImage.reset();
     for (const auto& each : windowImageList) vk.vkDestroySemaphore(device.device, each.drawn, nullptr);
     windowImageList.clear();
     if (windowImages != VK_NULL_HANDLE) vk.vkDestroySwapchainKHR(device.device, windowImages, nullptr);
@@ -788,7 +799,9 @@ void VulkanGraphics::makeWindowImages() {
     VkSwapchainCreateInfoKHR info {VK_STRUCTURE_TYPE_SWAPCHAIN_CREATE_INFO_KHR};
     info.surface = device.surface;
     // One more than the driver keeps, as RetroArch and Eden: a late frame doesn't halve the frame rate.
-    info.minImageCount = can.minImageCount + 1;
+    // Where nothing tells when a picture is shown, no more than three: their number is what keeps the delay low.
+    waitsForShown = device.tellsWhenShown && mode == VK_PRESENT_MODE_FIFO_KHR;
+    info.minImageCount = std::max(can.minImageCount + (waitsForShown ? 1 : 0), 3u);
     if (can.maxImageCount > 0) info.minImageCount = std::min(info.minImageCount, can.maxImageCount);
     info.imageFormat = format.format;
     info.imageColorSpace = format.colorSpace;
@@ -800,12 +813,15 @@ void VulkanGraphics::makeWindowImages() {
         ? VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR : VK_COMPOSITE_ALPHA_INHERIT_BIT_KHR;
     info.presentMode = mode;
     info.clipped = VK_TRUE;
+    if (device.takesImagesInfo) info.pNext = device.imagesInfo();
     VulkanDevice::check(vk.vkCreateSwapchainKHR(device.device, &info, nullptr, &windowImages), "can't draw on the window");
     vk.vkGetSwapchainImagesKHR(device.device, windowImages, &count, nullptr);
     std::vector<VkImage> images(count);
     vk.vkGetSwapchainImagesKHR(device.device, windowImages, &count, images.data());
+    const VkSemaphoreCreateInfo semaphore {VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO};
+    VulkanDevice::check(vk.vkCreateSemaphore(device.device, &semaphore, nullptr, &windowImageReady), "no semaphore");
+    shown = 0;
     for (const auto image : images) {
-        const VkSemaphoreCreateInfo semaphore {VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO};
         WindowImage each {image};
         VulkanDevice::check(vk.vkCreateSemaphore(device.device, &semaphore, nullptr, &each.drawn), "no semaphore");
         windowImageList.push_back(each);
@@ -813,12 +829,9 @@ void VulkanGraphics::makeWindowImages() {
     windowChanged = false;
 }
 
-void VulkanGraphics::present() {
-    if (broken) return;
-    uint32_t index = 0;
-    bool ready = false;
+void VulkanGraphics::takeWindowImage() {
     // Twice: the window's size may have just changed.
-    for (int tries = 0; tries < 2 && !ready && device.surface != VK_NULL_HANDLE; tries++) {
+    for (int tries = 0; tries < 2 && !windowImage && device.surface != VK_NULL_HANDLE; tries++) {
         try {
             if (windowChanged || windowImages == VK_NULL_HANDLE) makeWindowImages();
         } catch (const std::exception& problem) {
@@ -826,16 +839,36 @@ void VulkanGraphics::present() {
             broken = true;
             return;
         }
-        if (windowImages == VK_NULL_HANDLE) break;
+        if (windowImages == VK_NULL_HANDLE) return;
         // Not forever: a hidden window may never be shown again.
         constexpr uint64_t WAIT = 100'000'000;
-        const auto result = vk.vkAcquireNextImageKHR(device.device, windowImages, WAIT, frame().acquired, VK_NULL_HANDLE, &index);
-        ready = result == VK_SUCCESS || result == VK_SUBOPTIMAL_KHR;
+        uint32_t index = 0;
+        const auto result = vk.vkAcquireNextImageKHR(device.device, windowImages, WAIT, windowImageReady, VK_NULL_HANDLE, &index);
+        if (result == VK_SUCCESS || result == VK_SUBOPTIMAL_KHR) windowImage = index;
         surfaceLost = result == VK_ERROR_SURFACE_LOST_KHR;
-        if (result != VK_ERROR_OUT_OF_DATE_KHR && !surfaceLost) break;
+        if (result == VK_ERROR_DEVICE_LOST) stopWorking(result);
+        if (result != VK_ERROR_OUT_OF_DATE_KHR && !surfaceLost) return;
         windowChanged = true;
     }
-    if (!ready) {
+}
+
+void VulkanGraphics::waitForScreen() {
+    if (!waitsForShown || shown < 2 || windowChanged) return;
+    constexpr uint64_t WAIT = 100'000'000;
+    const auto result = vk.vkWaitForPresentKHR(device.device, windowImages, shown - 1, WAIT);
+    // Nobody sees the window, or the driver doesn't tell: the wait for its next picture has to do.
+    if (result != VK_SUCCESS && result != VK_SUBOPTIMAL_KHR) waitsForShown = false;
+}
+
+void VulkanGraphics::present() {
+    if (isBroken()) return;
+    if (windowChanged || !windowImage) {
+        // Of the old size, if there is one.
+        windowImage.reset();
+        takeWindowImage();
+    }
+    if (broken) return;
+    if (!windowImage) {
         if (recording) {
             submit();
             nextFrame();
@@ -846,6 +879,7 @@ void VulkanGraphics::present() {
     // In case nothing was drawn on it.
     startScreenPass();
     endPass();
+    const auto index = *windowImage;
     const auto& image = windowImageList[index];
     barrier(image.image, VK_IMAGE_LAYOUT_UNDEFINED, COPIED_TO, COPYING, 0, COPYING, VK_ACCESS_TRANSFER_WRITE_BIT);
     VkImageBlit blit {};
@@ -856,19 +890,29 @@ void VulkanGraphics::present() {
     vk.vkCmdBlitImage(commands(), screen.image, COPIED_FROM, image.image, COPIED_TO, 1, &blit, same ? VK_FILTER_NEAREST : VK_FILTER_LINEAR);
     barrier(image.image, COPIED_TO, VK_IMAGE_LAYOUT_PRESENT_SRC_KHR, COPYING, VK_ACCESS_TRANSFER_WRITE_BIT, VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, 0);
     submit(&image);
+    windowImage.reset();
     if (broken) return;
     VkPresentInfoKHR info {VK_STRUCTURE_TYPE_PRESENT_INFO_KHR};
     info.waitSemaphoreCount = info.swapchainCount = 1;
     info.pWaitSemaphores = &image.drawn;
     info.pSwapchains = &windowImages;
     info.pImageIndices = &index;
+    shown++;
+    VkPresentIdKHR id {VK_STRUCTURE_TYPE_PRESENT_ID_KHR, nullptr, 1, &shown};
+    if (waitsForShown) info.pNext = &id;
     {
         const std::lock_guard<std::recursive_mutex> lock(device.queueLock);
         const auto result = vk.vkQueuePresentKHR(device.queue, &info);
         if (result != VK_SUCCESS) windowChanged = true;
         surfaceLost = result == VK_ERROR_SURFACE_LOST_KHR;
+        if (result == VK_ERROR_DEVICE_LOST) stopWorking(result);
     }
     nextFrame();
+    if (!vsync || broken) return;
+    // The waits for the screen are here, before the next frame reads its input: with them after it, pictures
+    // would pile up, each showing what was pressed long before.
+    waitForScreen();
+    if (!windowChanged) takeWindowImage();
 }
 
 // Cores that draw with Vulkan

@@ -22,7 +22,32 @@
 #include <vulkan/vulkan.h>
 
 #include <functional>
+#include <string>
 #include <vector>
+
+// VK_KHR_present_id and VK_KHR_present_wait, newer than the oldest headers this is built with.
+#ifndef VK_KHR_present_wait
+constexpr auto VK_STRUCTURE_TYPE_PRESENT_ID_KHR = VkStructureType(1000294000);
+constexpr auto VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_ID_FEATURES_KHR = VkStructureType(1000294001);
+constexpr auto VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_WAIT_FEATURES_KHR = VkStructureType(1000248000);
+struct VkPresentIdKHR {
+    VkStructureType sType;
+    const void* pNext;
+    uint32_t swapchainCount;
+    const uint64_t* pPresentIds;
+};
+struct VkPhysicalDevicePresentIdFeaturesKHR {
+    VkStructureType sType;
+    void* pNext;
+    VkBool32 presentId;
+};
+struct VkPhysicalDevicePresentWaitFeaturesKHR {
+    VkStructureType sType;
+    void* pNext;
+    VkBool32 presentWait;
+};
+using PFN_vkWaitForPresentKHR = VkResult (VKAPI_PTR*)(VkDevice device, VkSwapchainKHR swapchain, uint64_t presentId, uint64_t timeout);
+#endif
 
 namespace libretrodroid {
 
@@ -34,6 +59,11 @@ struct VulkanWindow {
     std::function<VkSurfaceKHR(VkInstance instance, PFN_vkGetInstanceProcAddr get)> createSurface;
     /** Wait for the screen, or not (pictures may tear). */
     bool vsync = true;
+    /** The graphics card the user chose, by its name; empty, or not there any more: the fastest one. */
+    std::string card;
+    /** An extension that the window's pictures are made with, if the driver has it, and what it wants to know. */
+    const char* imagesExtension = nullptr;
+    const void* imagesInfo = nullptr;
 };
 
 #define LIBRETRODROID_VULKAN_GLOBAL_FUNCTIONS(F) \
@@ -71,6 +101,9 @@ struct VulkanWindow {
     F(vkAcquireNextImageKHR) F(vkCreateSwapchainKHR) F(vkDestroySwapchainKHR) F(vkGetSwapchainImagesKHR) \
     F(vkQueuePresentKHR)
 
+/** Only with VulkanDevice::tellsWhenShown. */
+#define LIBRETRODROID_VULKAN_SHOWN_FUNCTIONS(F) F(vkWaitForPresentKHR)
+
 /** The driver's functions: nothing is linked to the Vulkan library, which computers may not have. */
 struct VulkanFunctions {
     PFN_vkGetInstanceProcAddr vkGetInstanceProcAddr = nullptr;
@@ -80,6 +113,7 @@ struct VulkanFunctions {
     LIBRETRODROID_VULKAN_SURFACE_FUNCTIONS(LIBRETRODROID_VULKAN_DECLARE)
     LIBRETRODROID_VULKAN_DEVICE_FUNCTIONS(LIBRETRODROID_VULKAN_DECLARE)
     LIBRETRODROID_VULKAN_SWAPCHAIN_FUNCTIONS(LIBRETRODROID_VULKAN_DECLARE)
+    LIBRETRODROID_VULKAN_SHOWN_FUNCTIONS(LIBRETRODROID_VULKAN_DECLARE)
 #undef LIBRETRODROID_VULKAN_DECLARE
 };
 

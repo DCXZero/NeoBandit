@@ -4,15 +4,19 @@
 
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace libretrodroid { struct VulkanWindow; }
 
 namespace app {
 
-/** For Vulkan to draw on a window: its number in the system. */
-std::shared_ptr<const libretrodroid::VulkanWindow> vulkanWindow(unsigned long long id, bool vsync);
+/** For Vulkan to draw on a window: its number in the system. [card]: the graphics card's name; empty: the fastest one. */
+std::shared_ptr<const libretrodroid::VulkanWindow> vulkanWindow(unsigned long long id, bool vsync, const std::string& card);
 
 /** Tries Vulkan on it. The graphics card's name, or nothing if games can't be drawn that way here. */
 std::string vulkanCard(const libretrodroid::VulkanWindow& window);
+
+/** The names of those that Vulkan can use. It may take a moment: it starts their drivers. */
+std::vector<std::string> graphicsCards();
 
 } // namespace app

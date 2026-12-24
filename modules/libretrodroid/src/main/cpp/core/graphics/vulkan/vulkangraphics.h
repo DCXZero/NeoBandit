@@ -19,9 +19,11 @@
 #include <array>
 #include <atomic>
 #include <functional>
+#include <optional>
 #include <vector>
 
 #include "../graphics.h"
+#include "coreshield.h"
 #include "vulkandevice.h"
 
 namespace libretrodroid {
@@ -45,7 +47,7 @@ public:
     void draw(const Draw& draw) override;
     void readScreen(const Area& area, uint8_t* pixels) override;
     void present() override;
-    bool isBroken() const override { return broken; }
+    bool isBroken() const override { return broken || coreshield::crashed(); }
 
     void setCoreScreen(unsigned, unsigned, bool, bool) override {}
     Picture* corePicture(unsigned width, unsigned height) override;
@@ -117,11 +119,17 @@ private:
     void submit(const WindowImage* shown = nullptr);
     /** The next frame's turn, once the graphics card is done with it. */
     void nextFrame();
+    /** The driver gave up. Not an exception: it may be inside the core's own calls. */
+    void stopWorking(VkResult result);
 
     /** What came with the core's picture: used once, also if it isn't shown. */
     void takeCoreFrame();
     void makeWindowImages();
     void freeWindowImages();
+    /** The window's next picture: waits while they are all on their way to the screen. */
+    void takeWindowImage();
+    /** Until the picture before the last one is on the screen. */
+    void waitForScreen();
 
     VulkanDevice device;
     const VulkanFunctions& vk;
@@ -148,6 +156,12 @@ private:
     std::vector<WindowImage> windowImageList;
     VkExtent2D windowSize {};
     bool windowChanged = true, surfaceLost = false;
+    /** The one to draw on next, there once the semaphore says so. */
+    std::optional<uint32_t> windowImage;
+    VkSemaphore windowImageReady = VK_NULL_HANDLE;
+    /** Pictures given to the window since its were made, and whether the driver tells when each is seen. */
+    uint64_t shown = 0;
+    bool waitsForShown = false;
 
     // Of a core that draws with Vulkan: what it gave with its last picture.
     retro_hw_render_interface_vulkan forCores {};

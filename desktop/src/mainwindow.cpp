@@ -1170,6 +1170,7 @@ void MainWindow::openGame(QString path, const catalog::GameSystem* system, bool 
     launch.extraOptions = options.coreOptions;
     if (!options.frames) launch.prepare = [this](const GameFile& game) { if (game.core->id == "FBNEO") getFbneoCheats(game.fileName, data); };
     launch.vulkan = settings.vulkan();
+    launch.graphicsCard = settings.graphicsCard().toStdString();
     if (const auto* screen = view->screen(); screen != nullptr && screen->refreshRate() > 0) launch.refreshRate = float(screen->refreshRate());
     launches++;
     player->open(std::move(launch));
@@ -1215,9 +1216,21 @@ void MainWindow::connectView(GameView* made) {
         player->input(event);
     });
     connect(made, &GameView::doubleClicked, this, [this] { if (playing && !touchGame) setFullscreen(!fullscreen); });
-    connect(made, &QWindow::screenChanged, this, [this](QScreen* screen) {
-        if (screen != nullptr) player->setRefreshRate(float(screen->refreshRate()));
+    const auto follow = [this, made](QScreen* screen) {
+        if (screen == nullptr) return;
+        player->setRefreshRate(float(screen->refreshRate()));
+        // One with another scale has other pixels for the same size.
+        emit made->resized();
+        // Its rate may be changed while the game plays.
+        connect(screen, &QScreen::refreshRateChanged, made, [this, made, screen](qreal rate) {
+            if (made->screen() == screen) player->setRefreshRate(float(rate));
+        });
+    };
+    connect(made, &QWindow::screenChanged, this, [this, made, follow](QScreen* screen) {
+        for (auto* each : QGuiApplication::screens()) disconnect(each, &QScreen::refreshRateChanged, made, nullptr);
+        follow(screen);
     });
+    follow(made->screen());
 }
 
 Screen MainWindow::getScreen(const std::optional<WantedOpenGl>& openGl) {

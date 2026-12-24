@@ -61,6 +61,8 @@ struct Frame {
     retro_vulkan_image shown {};
 };
 std::array<Frame, 32> frames;
+/** The driver crashed: nothing is drawn until the app starts over. */
+bool lost = false;
 unsigned width = 0, height = 0;
 
 template <typename T>
@@ -227,6 +229,7 @@ void vulkanReset(retro_environment_t environment, unsigned maxWidth, unsigned ma
 }
 
 void vulkanDestroy() {
+    lost = false;
     vkDeviceWaitIdle(vulkan->device);
     for (auto& each : frames) {
         for (const auto& image : {each.picture, each.second}) {
@@ -243,6 +246,7 @@ void vulkanDestroy() {
 }
 
 void vulkanDraw(const float (&back)[4], const float (&front)[4], int x, int y, unsigned frontWidth, unsigned frontHeight) {
+    if (lost) return;
     const auto handle = vulkan->handle;
     auto& now = frames[vulkan->get_sync_index(handle)];
     vulkan->wait_sync_index(handle);
@@ -288,6 +292,8 @@ void vulkanDraw(const float (&back)[4], const float (&front)[4], int x, int y, u
         now.used = true;
     }
     vulkan->lock_queue(handle);
-    check(vkQueueSubmit(vulkan->queue, 1, &submit, now.done), "nothing submitted");
+    const auto result = vkQueueSubmit(vulkan->queue, 1, &submit, now.done);
+    lost = result == VK_ERROR_DEVICE_LOST;
+    if (!lost) check(result, "nothing submitted");
     vulkan->unlock_queue(handle);
 }

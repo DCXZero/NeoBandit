@@ -43,6 +43,6 @@ endif()
 # Vulkan too, chosen by the app (see LibretroDroid::useVulkan). It gives the headers' folder here also.
 option(LEMUROID_VULKAN "Can draw with Vulkan" OFF)
 if(LEMUROID_VULKAN)
-    target_sources(libretrodroid_core PRIVATE graphics/vulkan/vulkandevice.cpp graphics/vulkan/vulkangraphics.cpp)
+    target_sources(libretrodroid_core PRIVATE graphics/vulkan/coreshield.cpp graphics/vulkan/vulkandevice.cpp graphics/vulkan/vulkangraphics.cpp)
     target_compile_definitions(libretrodroid_core PUBLIC LEMUROID_VULKAN=1)
 endif()

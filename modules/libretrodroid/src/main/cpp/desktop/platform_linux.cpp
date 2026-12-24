@@ -24,6 +24,7 @@
 #include <cstdlib>
 #include <cstring>
 
+#include "graphics/vulkan/vulkanapi.h"
 #include "platform.h"
 #include "headlessaudio.h"
 
@@ -45,7 +46,46 @@ platform::LogLevel minimumLevel() {
     return level;
 }
 
+// A graphics card's driver that crashes when loseVulkan() says so: nothing more works on that device.
+
+PFN_vkGetInstanceProcAddr realInstanceFunction = nullptr;
+PFN_vkGetDeviceProcAddr realDeviceFunction = nullptr;
+PFN_vkCreateDevice realCreateDevice = nullptr;
+PFN_vkQueueSubmit realSubmit = nullptr;
+bool vulkanLost = false;
+
+VKAPI_ATTR VkResult VKAPI_CALL submitUnlessLost(VkQueue queue, uint32_t count, const VkSubmitInfo* work, VkFence fence) {
+    return vulkanLost ? VK_ERROR_DEVICE_LOST : realSubmit(queue, count, work, fence);
+}
+
+VKAPI_ATTR VkResult VKAPI_CALL createDevice(VkPhysicalDevice gpu, const VkDeviceCreateInfo* info, const VkAllocationCallbacks* memory, VkDevice* device) {
+    vulkanLost = false;
+    return realCreateDevice(gpu, info, memory, device);
+}
+
+VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL deviceFunction(VkDevice device, const char* name) {
+    const auto real = realDeviceFunction(device, name);
+    if (std::strcmp(name, "vkQueueSubmit") != 0) return real;
+    realSubmit = reinterpret_cast<PFN_vkQueueSubmit>(real);
+    return reinterpret_cast<PFN_vkVoidFunction>(&submitUnlessLost);
+}
+
+VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL instanceFunction(VkInstance instance, const char* name) {
+    const auto real = realInstanceFunction(instance, name);
+    if (std::strcmp(name, "vkGetDeviceProcAddr") == 0) {
+        realDeviceFunction = reinterpret_cast<PFN_vkGetDeviceProcAddr>(real);
+        return reinterpret_cast<PFN_vkVoidFunction>(&deviceFunction);
+    }
+    if (std::strcmp(name, "vkCreateDevice") == 0) {
+        realCreateDevice = reinterpret_cast<PFN_vkCreateDevice>(real);
+        return reinterpret_cast<PFN_vkVoidFunction>(&createDevice);
+    }
+    return real;
+}
+
 } // namespace
+
+void loseVulkan() { vulkanLost = true; }
 
 HeadlessAudioOutput::~HeadlessAudioOutput() {
     if (openedOutput == this) openedOutput = nullptr;
@@ -85,7 +125,9 @@ retro_proc_address_t glProcAddress(const char* symbol) {
 
 void* vulkanLoader() {
     static void* const library = dlopen("libvulkan.so.1", RTLD_NOW);
-    return library != nullptr ? dlsym(library, "vkGetInstanceProcAddr") : nullptr;
+    if (library == nullptr) return nullptr;
+    realInstanceFunction = reinterpret_cast<PFN_vkGetInstanceProcAddr>(dlsym(library, "vkGetInstanceProcAddr"));
+    return realInstanceFunction != nullptr ? reinterpret_cast<void*>(&instanceFunction) : nullptr;
 }
 
 std::unique_ptr<AudioOutput> createAudioOutput() {

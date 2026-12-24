@@ -21,6 +21,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <cmath>
+#include <thread>
 
 #include <string>
 #include <utility>
@@ -254,6 +255,18 @@ void LibretroDroid::onSurfaceChanged(unsigned int width, unsigned int height) {
 
 bool LibretroDroid::drawsWithVulkan() const {
     return vulkanWindow != nullptr && (!Environment::getInstance().isUseHwAcceleration() || Environment::getInstance().isUseVulkan());
+}
+
+void LibretroDroid::remakeGraphics(const std::function<void()>& newContext) {
+    {
+        std::lock_guard<std::mutex> lock(coreLock);
+        if (!core) return;
+        // The core lets go of what it had, as in RetroArch: what it asks of a crashed driver does nothing.
+        if (video && Environment::getInstance().getHwContextDestroy() != nullptr) Environment::getInstance().getHwContextDestroy()();
+        freeVideo();
+    }
+    if (newContext) newContext();
+    onSurfaceCreated();
 }
 
 void LibretroDroid::onSurfaceCreated() {
@@ -595,7 +608,20 @@ size_t LibretroDroid::pacedRuns(unsigned speed) {
     return static_cast<size_t>(runs);
 }
 
+void LibretroDroid::waitForStep() {
+    TimePoint due = TimePoint::min();
+    {
+        std::lock_guard<std::mutex> lock(coreLock);
+        const auto& pace = pacedByPictures ? picturePace : fpsSync;
+        if (pace) due = pace->due();
+    }
+    // Nobody else waits meanwhile.
+    if (due > std::chrono::steady_clock::now()) std::this_thread::sleep_until(due);
+}
+
 void LibretroDroid::step() {
+    // Before the frame, not after it: its picture is shown as soon as it's ready, and it knows the newest input.
+    waitForStep();
     std::lock_guard<std::mutex> lock(coreLock);
 
     // NeoBandit: the core can be unloaded before the view stops drawing (the game process unloads it
@@ -608,6 +634,7 @@ void LibretroDroid::step() {
     const unsigned speed = frameSpeed;
     const bool fastForwarding = speed > 1;
     const size_t paced = pacedRuns(speed);
+    pacedByPictures = paced > 0;
 
     unsigned frames = 1;
     if (paced > 0) {
@@ -699,12 +726,6 @@ void LibretroDroid::step() {
         // its state back, or the picture comes out wrong and the core's rendering breaks (3DS).
         CoreStateGuard guard(*graphics);
         video->renderFrame(fastForwarding);
-    }
-
-    if (paced > 0) {
-        picturePace->wait();
-    } else if (fpsSync) {
-        fpsSync->wait();
     }
 
     // NeoBandit: the game switched its frame rate or sound rate (PAL/NTSC, for one).
