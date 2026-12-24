@@ -383,6 +383,52 @@ TEST_CASE("gamepad") {
     }
 }
 
+TEST_CASE("gamepads: the pictures of their buttons") {
+    CHECK(styleFromName("Logitech Gamepad F310") == "xbox");
+    CHECK(styleFromName("Generic X-Box pad") == "xbox");
+    CHECK(styleFromName("Hori Fighting Commander PS4") == "playstation");
+    CHECK(styleFromName("Sony DualShock 4") == "playstation");
+    CHECK(styleFromName("Horipad Nintendo Switch Controller") == "switch");
+    CHECK(styleFromName("Tomee SNES Adapter") == "switch");
+    // Not sure.
+    CHECK(styleFromName("PS3/Xbox 360 pad") == "generic");
+    CHECK(styleFromName("USB gamepad") == "generic");
+    CHECK(styleFromName("") == "generic");
+
+    Pad pad;
+    Fixture fixture;
+    auto& controls = fixture.controls;
+    eachEvent([&](const SDL_Event& event) { controls.handle(event); });
+    REQUIRE(controls.gamepads().size() == 1);
+    CHECK(controls.gamepads().front().style == "generic");
+    ControlsConfig config;
+    config.icons = "playstation";
+    controls.setConfig(config);
+    CHECK(controls.gamepads().front().style == "playstation");
+    CHECK(controls.styleOf(pad.id) == "playstation");
+}
+
+TEST_CASE("gamepads: the list only adds the ones that SDL doesn't know") {
+    REQUIRE(SDL_Init(SDL_INIT_GAMEPAD));
+    // A PS4 gamepad, which SDL has, and a made-up one.
+    const std::string known = "030000004c050000c405000011010000", added = "03000000efbe0000adde000011010000", buttons = ",Test,a:b9,b:b8,platform:";
+    const auto mapping = [](const std::string& id) {
+        char* text = SDL_GetGamepadMappingForGUID(SDL_StringToGUID(id.c_str()));
+        const std::string result = text != nullptr ? text : "";
+        SDL_free(text);
+        return result;
+    };
+    std::string lines = "# Test\n";
+    for (const auto& id : {known, added}) lines += id + buttons + SDL_GetPlatform() + ",\n";
+    const auto before = mapping(known);
+    CHECK(!before.empty());
+    CHECK(mapping(added).empty());
+    CHECK(addKnownGamepads(lines) == 1);
+    CHECK(mapping(known) == before);
+    CHECK(mapping(added).find("a:b9") != std::string::npos);
+    SDL_Quit();
+}
+
 TEST_CASE("players: the free ones, or those the user chose") {
     Pad first;
     Pad second(false);

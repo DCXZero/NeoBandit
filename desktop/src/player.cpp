@@ -135,7 +135,11 @@ void Player::lookAtTouch() {
 }
 
 void Player::setControls(ControlsConfig config) {
-    post([this, config = std::move(config)] { controls->setConfig(config); emit gamepadsChanged(controls->gamepads()); });
+    post([this, config = std::move(config)] {
+        controls->setConfig(config);
+        if (ui && !ui->hasKeyboard()) ui->setButtons(controls->styleOf(uiGamepad));
+        emit gamepadsChanged(controls->gamepads());
+    });
 }
 
 void Player::listenTo(const std::string& gamepadId) {
@@ -391,6 +395,7 @@ void Player::startBigScreen(bigscreen::Host& host, bigscreen::Fonts fonts, BigSc
         if (!ui) {
             ui = std::make_unique<bigscreen::Ui>(host, fonts, QGuiApplication::isRightToLeft());
             ui->setInGame(session != nullptr);
+            if (const auto all = controls->gamepads(); !all.empty()) ui->setButtons(all.front().style);
             clockTime = batteryTime = {};
         } else if (graphics != uiWith) dropBigScreenGraphics();
         uiWith = graphics;
@@ -447,8 +452,7 @@ void Player::run() {
     if (!SDL_Init(SDL_INIT_GAMEPAD)) logLine(std::string("No gamepads: ") + SDL_GetError());
     // More gamepads than the ones SDL knows by itself. Steam's and the user's own (SDL_GAMECONTROLLERCONFIG) still come first.
     if (QFile known(":/gamecontrollerdb.txt"); known.open(QIODevice::ReadOnly)) {
-        const auto lines = known.readAll();
-        SDL_AddGamepadMappingsFromIO(SDL_IOFromConstMem(lines.constData(), size_t(lines.size())), true);
+        addKnownGamepads(known.readAll().toStdString());
     }
     // Without sound the game still plays.
     if (!SDL_InitSubSystem(SDL_INIT_AUDIO)) logLine(std::string("No sound: ") + SDL_GetError());
@@ -513,8 +517,8 @@ void Player::handleGamepads() {
             // What opened it closes it too.
             if (session) if (const auto known = controls->shortcut(event); known && known->first == Action::Menu) button = known->second ? std::optional(bigscreen::Button::Menu) : std::nullopt;
             if (!button) continue;
-            const auto style = Controls::styleOf(event.type == SDL_EVENT_GAMEPAD_AXIS_MOTION ? event.gaxis.which : event.gbutton.which);
-            ui->setButtons(style == Controls::Gamepad::Style::PlayStation ? "playstation" : style == Controls::Gamepad::Style::Switch ? "switch" : "xbox");
+            uiGamepad = event.type == SDL_EVENT_GAMEPAD_AXIS_MOTION ? event.gaxis.which : event.gbutton.which;
+            ui->setButtons(controls->styleOf(uiGamepad));
             ui->press(*button);
             emit bigScreenUsed();
         } else if (!session && watched.empty()) {
@@ -564,7 +568,8 @@ void Player::doOpen(const Launch& launch) {
             return;
         }
         if (launch.prepare) launch.prepare(*game);
-        vsync = QSurfaceFormat::defaultFormat().swapInterval() > 0;
+        uncapped = play.maxFps == PlaySettings::UNCAPPED;
+        vsync = !uncapped && QSurfaceFormat::defaultFormat().swapInterval() > 0;
         refreshRate = launch.refreshRate;
         logLine("Screen: " + std::to_string(refreshRate) + " Hz, vsync " + (vsync ? "on" : "off"));
 
@@ -582,7 +587,7 @@ void Player::doOpen(const Launch& launch) {
             withVulkan = engine().drawsWithVulkan();
             if (withVulkan) graphicsVendor = *vulkanName;
             // Also for the cores that can't draw with Vulkan.
-            else useScreen(WantedOpenGl {wanted.wantsCoreProfile(), wanted.wantedGLVersion()});
+            else useScreen(WantedOpenGl {wanted.wantsCoreProfile(), wanted.wantedGLVersion(), !uncapped});
             return std::pair(width, height);
         });
         if (ui) ui->setInGame(true);
@@ -724,7 +729,7 @@ void Player::recoverGraphics() {
             if (tries > 0) QThread::msleep(CRASH_WAIT);
             try {
                 const auto& wanted = ::Environment::getInstance();
-                const auto newContext = [&] { useScreen(WantedOpenGl {wanted.wantsCoreProfile(), wanted.wantedGLVersion()}); };
+                const auto newContext = [&] { useScreen(WantedOpenGl {wanted.wantsCoreProfile(), wanted.wantedGLVersion(), !uncapped}); };
                 engine().remakeGraphics(context ? std::function<void()>(newContext) : nullptr);
                 recovered = true;
             } catch (const std::exception& problem) {

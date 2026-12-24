@@ -511,6 +511,7 @@ QWidget* SettingsDialog::videoPage() {
     rate->row(tl("Max FPS"), choice(limits, settings.maxFps(), [this](const QVariant& fps) { settings.setMaxFps(fps.toInt()); }));
     rate->note(tl("30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. "
                   "The game's speed never changes."));
+    rate->note(tl(UNCAPPED_NOTE));
     std::vector<std::pair<QVariant, QString>> modes;
     for (int i = 0; i < int(fpsModes().size()); i++) modes.emplace_back(i, fpsModes()[i]);
     rate->row(tl("Show FPS"), choice(modes, settings.fpsMode(), [this](const QVariant& mode) { settings.setFpsMode(mode.toInt()); }));

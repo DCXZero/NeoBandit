@@ -451,6 +451,10 @@ Continuing from your autosave	Otomatik kaydından devam ediliyor
 Scale2x	Scale2x
 Medium	Orta
 Same as screen	Ekranla aynı
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Sınırsız ekranı beklemez: gecikme azalır ama görüntü yırtılabilir. Hızlı ileri sarma da 60'ı aşar. Oyunun yeniden başlatılması gerekir.
+By position	Konuma göre
+Button icons	Düğme simgeleri
+Uncapped	Sınırsız
 FPS and speed	FPS ve hız
 When a gamepad is on	Oyun kolu açıkken
 Found	Bulundu

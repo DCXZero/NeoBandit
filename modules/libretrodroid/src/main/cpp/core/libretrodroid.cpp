@@ -600,7 +600,7 @@ size_t LibretroDroid::pacedRuns(unsigned speed) {
         picturePace = std::make_unique<FPSSync>(rate, speed > 1 ? 0.0 : screenRefreshRate);
     }
     // Too slow: it's better to skip those pictures, as in step().
-    const unsigned late = std::min(picturePace->advanceFrames(), speed > 1 ? 1u : 2u);
+    const unsigned late = std::min(picturePace->advanceFrames(), speed == 1 ? 2u : most > 60 ? speed : 1u);
     framesOwed += late * gameRate / rate;
     const auto runs = std::max(std::floor(framesOwed + 1e-6), 1.0);
     framesOwed -= runs;

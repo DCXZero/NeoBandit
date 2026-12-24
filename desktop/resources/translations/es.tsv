@@ -451,6 +451,10 @@ Continuing from your autosave	Continuando desde tu autoguardado
 Scale2x	Scale2x
 Medium	Media
 Same as screen	Igual que la pantalla
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Sin límite no espera a la pantalla: menos retraso, pero la imagen puede cortarse. El avance rápido también pasa de 60. Hay que reiniciar el juego.
+By position	Por posición
+Button icons	Iconos de los botones
+Uncapped	Sin límite
 FPS and speed	FPS y velocidad
 When a gamepad is on	Si hay un mando encendido
 Found	Encontrado

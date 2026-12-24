@@ -451,6 +451,10 @@ Continuing from your autosave	Jatketaan automaattitallennuksesta
 Scale2x	Scale2x
 Medium	Keskitaso
 Same as screen	Sama kuin näyttö
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Rajoittamaton ei odota näyttöä: vähemmän viivettä, mutta kuva voi repeillä. Myös pikakelaus ylittää 60. Peli on käynnistettävä uudelleen.
+By position	Sijainnin mukaan
+Button icons	Painikkeiden kuvakkeet
+Uncapped	Rajoittamaton
 FPS and speed	FPS ja nopeus
 When a gamepad is on	Kun ohjain on päällä
 Found	Löytyi

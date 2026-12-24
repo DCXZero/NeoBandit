@@ -451,6 +451,10 @@ Continuing from your autosave	Verder vanaf je autosave
 Scale2x	Scale2x
 Medium	Gemiddeld
 Same as screen	Gelijk aan het scherm
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Onbeperkt wacht niet op het scherm: minder vertraging, maar het beeld kan scheuren. Vooruitspoelen gaat ook boven 60. Het spel moet opnieuw worden gestart.
+By position	Op positie
+Button icons	Knoppictogrammen
+Uncapped	Onbeperkt
 FPS and speed	FPS en snelheid
 When a gamepad is on	Als er een gamepad aan staat
 Found	Gevonden

@@ -451,6 +451,10 @@ Continuing from your autosave	自動セーブの続きから
 Scale2x	Scale2x
 Medium	中
 Same as screen	画面と同じ
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	「無制限」は画面を待ちません。遅延は減りますが、映像がずれて見えることがあります。早送りも60を超えます。ゲームの再起動が必要です。
+By position	位置で表示
+Button icons	ボタンのアイコン
+Uncapped	無制限
 FPS and speed	FPS と速度
 When a gamepad is on	コントローラーがオンのとき
 Found	あり

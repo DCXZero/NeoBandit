@@ -451,6 +451,10 @@ Continuing from your autosave	Pokračuje se z automatického uložení
 Scale2x	Scale2x
 Medium	Střední
 Same as screen	Jako obrazovka
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Bez omezení se nečeká na obrazovku: menší zpoždění, ale obraz se může trhat. I zrychlení překročí 60. Vyžaduje restart hry.
+By position	Podle polohy
+Button icons	Ikony tlačítek
+Uncapped	Bez omezení
 FPS and speed	FPS a rychlost
 When a gamepad is on	Když je zapnutý ovladač
 Found	Nalezen

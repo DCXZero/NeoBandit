@@ -28,6 +28,31 @@
         <file>touch/up.png</file>
         <file>gamepad/body.png</file>
         <file>gamepad/stick.png</file>
+        <file alias="buttons/generic/back.png">buttons/xbox/back.png</file>
+        <file alias="buttons/generic/dpad_down.png">buttons/xbox/dpad_down.png</file>
+        <file alias="buttons/generic/dpad_left.png">buttons/xbox/dpad_left.png</file>
+        <file alias="buttons/generic/dpad_right.png">buttons/xbox/dpad_right.png</file>
+        <file alias="buttons/generic/dpad_up.png">buttons/xbox/dpad_up.png</file>
+        <file>buttons/generic/east.png</file>
+        <file alias="buttons/generic/guide.png">buttons/switch/guide.png</file>
+        <file alias="buttons/generic/left_shoulder.png">buttons/playstation/left_shoulder.png</file>
+        <file alias="buttons/generic/left_stick_down.png">buttons/xbox/left_stick_down.png</file>
+        <file alias="buttons/generic/left_stick_left.png">buttons/xbox/left_stick_left.png</file>
+        <file alias="buttons/generic/left_stick_press.png">buttons/xbox/left_stick_press.png</file>
+        <file alias="buttons/generic/left_stick_right.png">buttons/xbox/left_stick_right.png</file>
+        <file alias="buttons/generic/left_stick_up.png">buttons/xbox/left_stick_up.png</file>
+        <file alias="buttons/generic/left_trigger.png">buttons/playstation/left_trigger.png</file>
+        <file>buttons/generic/north.png</file>
+        <file alias="buttons/generic/right_shoulder.png">buttons/playstation/right_shoulder.png</file>
+        <file alias="buttons/generic/right_stick_down.png">buttons/xbox/right_stick_down.png</file>
+        <file alias="buttons/generic/right_stick_left.png">buttons/xbox/right_stick_left.png</file>
+        <file alias="buttons/generic/right_stick_press.png">buttons/xbox/right_stick_press.png</file>
+        <file alias="buttons/generic/right_stick_right.png">buttons/xbox/right_stick_right.png</file>
+        <file alias="buttons/generic/right_stick_up.png">buttons/xbox/right_stick_up.png</file>
+        <file alias="buttons/generic/right_trigger.png">buttons/playstation/right_trigger.png</file>
+        <file>buttons/generic/south.png</file>
+        <file alias="buttons/generic/start.png">buttons/xbox/start.png</file>
+        <file>buttons/generic/west.png</file>
         <file>buttons/playstation/back.png</file>
         <file>buttons/playstation/dpad_down.png</file>
         <file>buttons/playstation/dpad_left.png</file>

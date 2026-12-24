@@ -451,6 +451,10 @@ Continuing from your autosave	Kontynuacja od autozapisu
 Scale2x	Scale2x
 Medium	Średnia
 Same as screen	Jak ekran
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Bez limitu nie czeka na ekran: mniejsze opóźnienie, ale obraz może się rozrywać. Przyspieszenie też przekracza 60. Wymaga ponownego uruchomienia gry.
+By position	Według położenia
+Button icons	Ikony przycisków
+Uncapped	Bez limitu
 FPS and speed	FPS i szybkość
 When a gamepad is on	Gdy kontroler jest włączony
 Found	Znaleziono

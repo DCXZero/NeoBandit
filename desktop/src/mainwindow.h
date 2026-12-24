@@ -206,9 +206,9 @@ private:
         GameView* view = nullptr;
         QWidget* page = nullptr;
     };
-    GameScreen openGlScreen, vulkanScreen;
+    GameScreen openGlScreen, unsyncedScreen, vulkanScreen;
     /** Chooses one, made the first time. */
-    void useScreen(bool vulkan);
+    void useScreen(bool vulkan, bool vsync = true);
     void connectView(GameView* made);
     /** For a game that starts: with a new OpenGL context, or for Vulkan. */
     Screen getScreen(const std::optional<WantedOpenGl>& openGl);

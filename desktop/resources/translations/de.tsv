@@ -451,6 +451,10 @@ Continuing from your autosave	Weiter von deinem Autosave
 Scale2x	Scale2x
 Medium	Mittel
 Same as screen	Wie der Bildschirm
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Unbegrenzt wartet nicht auf den Bildschirm: weniger Verzögerung, aber das Bild kann zerreißen. Auch der Schnelllauf geht über 60. Das Spiel muss neu gestartet werden.
+By position	Nach Position
+Button icons	Tastensymbole
+Uncapped	Unbegrenzt
 FPS and speed	FPS und Tempo
 When a gamepad is on	Wenn ein Gamepad an ist
 Found	Gefunden

@@ -44,10 +44,12 @@ struct PlaySettings {
     VideoFilter filter;
     /** By system (its database name): those with a filter of their own. */
     std::map<std::string, VideoFilter> systemFilters;
+    /** Of maxFps: with no vertical sync, and as many in fast-forward as the computer can. No game reaches it. */
+    static constexpr unsigned UNCAPPED = 1000;
     /** Pictures a second; 0: as many as the screen shows. */
     unsigned maxFps = 0;
     /** More would only be work for the computer: it's too fast to see. */
-    unsigned fastForwardFps() const { return maxFps == 0 ? 60 : std::min(maxFps, 60u); }
+    unsigned fastForwardFps() const { return maxFps == 0 ? 60 : maxFps == UNCAPPED ? UNCAPPED : std::min(maxFps, 60u); }
     /** 0 to 1; and how much of it is left in fast-forward. */
     float volume = 1, fastForwardVolume = 1;
     bool muted = false;
@@ -114,6 +116,8 @@ struct Screen {
 struct WantedOpenGl {
     bool coreProfile = false;
     std::pair<unsigned, unsigned> version;
+    /** Its pictures wait for the screen. */
+    bool vsync = true;
 };
 /** Gets the window ready for a game, on its thread: for Vulkan when there's no [openGl]. */
 using GetScreen = std::function<Screen(const std::optional<WantedOpenGl>& openGl)>;
@@ -370,6 +374,10 @@ private:
     /** Watches that the screen really sets the pace. */
     float refreshRate = 60;
     bool vsync = true;
+    /** The running game's, since it started. */
+    bool uncapped = false;
+    /** The last one used in the full-screen UI. */
+    SDL_JoystickID uiGamepad = 0;
     unsigned framesTimed = 0;
     uint32_t emulatedBefore = 0, picturesBefore = 0;
     std::string fpsLine;

@@ -11,7 +11,6 @@
 #include "coreoptions/coreoptions.h"
 #include "screenslayout.h"
 #include "texts.h"
-#include "translate.h"
 
 namespace catalog = lemuroid::catalog;
 namespace coreoptions = lemuroid::coreoptions;
@@ -32,11 +31,15 @@ const QStringList& hdQualities() {
 
 const std::vector<int>& maxFpsChoices() {
     // The usual screens' rates.
-    static const std::vector<int> all = {0, 30, 60, 75, 90, 120, 144, 165, 180, 200, 240, 300, 360, 480};
+    static const std::vector<int> all = {0, 30, 60, 75, 90, 120, 144, 165, 240, PlaySettings::UNCAPPED};
     return all;
 }
 
-QString maxFpsName(int fps) { return fps == 0 ? tl("Same as screen") : QString::number(fps); }
+QString maxFpsName(int fps) { return fps == 0 ? tl("Same as screen") : fps == PlaySettings::UNCAPPED ? tl("Uncapped") : QString::number(fps); }
+
+std::vector<std::pair<QString, QString>> buttonIcons() {
+    return {{QString(), tl("Automatic")}, {"xbox", "Xbox"}, {"playstation", "PlayStation"}, {"switch", "Nintendo"}, {"generic", tl("By position")}};
+}
 
 const QStringList& fpsModes() {
     static const QStringList names = {tl("Off"), tl("FPS and speed"), tl("Detailed")};

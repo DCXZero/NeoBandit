@@ -451,6 +451,10 @@ Continuing from your autosave	자동 저장에서 이어서 시작
 Scale2x	Scale2x
 Medium	중간
 Same as screen	화면과 같게
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	제한 없음은 화면을 기다리지 않습니다. 지연은 줄지만 화면이 찢어져 보일 수 있습니다. 빨리 감기도 60을 넘습니다. 게임을 다시 시작해야 합니다.
+By position	위치로 표시
+Button icons	버튼 아이콘
+Uncapped	제한 없음
 FPS and speed	FPS와 속도
 When a gamepad is on	컨트롤러가 켜져 있을 때
 Found	있음

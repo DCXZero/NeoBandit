@@ -451,6 +451,10 @@ Continuing from your autosave	從自動存檔繼續
 Scale2x	Scale2x
 Medium	中
 Same as screen	與螢幕相同
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	無限制不等待螢幕：延遲更低，但畫面可能撕裂。快轉也會超過 60。需要重新啟動遊戲。
+By position	依位置
+Button icons	按鈕圖示
+Uncapped	無限制
 FPS and speed	FPS 和速度
 When a gamepad is on	手把開啟時
 Found	已找到

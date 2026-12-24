@@ -10,10 +10,13 @@
 
 namespace app {
 
-GameView::GameView(bool vulkan) {
+GameView::GameView(bool vulkan, bool vsync) {
     // Vulkan only needs a plain window: Qt has no part in it.
     setSurfaceType(vulkan ? QWindow::RasterSurface : QWindow::OpenGLSurface);
-    if (!vulkan) setFormat(QSurfaceFormat::defaultFormat());
+    if (vulkan) return;
+    auto format = QSurfaceFormat::defaultFormat();
+    if (!vsync) format.setSwapInterval(0);
+    setFormat(format);
 }
 
 float GameView::density() const {

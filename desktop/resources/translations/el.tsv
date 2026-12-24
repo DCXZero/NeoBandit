@@ -451,6 +451,10 @@ Continuing from your autosave	Συνέχεια από την αυτόματη α
 Scale2x	Scale2x
 Medium	Μέτρια
 Same as screen	Ίδια με την οθόνη
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Το «Χωρίς όριο» δεν περιμένει την οθόνη: μικρότερη καθυστέρηση, αλλά η εικόνα μπορεί να σπάει. Και η γρήγορη προώθηση ξεπερνά τα 60. Χρειάζεται επανεκκίνηση του παιχνιδιού.
+By position	Κατά θέση
+Button icons	Εικονίδια κουμπιών
+Uncapped	Χωρίς όριο
 FPS and speed	FPS και ταχύτητα
 When a gamepad is on	Όταν είναι ανοιχτό ένα χειριστήριο
 Found	Βρέθηκε

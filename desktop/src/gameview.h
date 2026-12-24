@@ -16,7 +16,7 @@ class GameView : public QWindow {
 
 public:
     /** [vulkan]: for Vulkan. A window can only have one of the two in its life. */
-    explicit GameView(bool vulkan);
+    GameView(bool vulkan, bool vsync);
     QSize pixels() const { return size() * devicePixelRatio(); }
     /** Pixels for a 1/160 of an inch: buttons for fingers are as big on every screen. */
     float density() const;

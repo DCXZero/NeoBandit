@@ -451,6 +451,10 @@ Continuing from your autosave	Tiếp tục từ bản tự động lưu
 Scale2x	Scale2x
 Medium	Trung bình
 Same as screen	Như màn hình
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Không giới hạn sẽ không chờ màn hình: ít trễ hơn, nhưng hình có thể bị xé. Tua nhanh cũng vượt quá 60. Cần khởi động lại trò chơi.
+By position	Theo vị trí
+Button icons	Biểu tượng nút
+Uncapped	Không giới hạn
 FPS and speed	FPS và tốc độ
 When a gamepad is on	Khi có tay cầm đang bật
 Found	Đã có

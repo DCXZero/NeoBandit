@@ -451,6 +451,10 @@ Continuing from your autosave	A continuar da tua gravação automática
 Scale2x	Scale2x
 Medium	Média
 Same as screen	Igual ao ecrã
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Sem limite não espera pelo ecrã: menos atraso, mas a imagem pode partir-se. O avanço rápido também passa de 60. É preciso reiniciar o jogo.
+By position	Por posição
+Button icons	Ícones dos botões
+Uncapped	Sem limite
 FPS and speed	FPS e velocidade
 When a gamepad is on	Quando há um comando ligado
 Found	Encontrado

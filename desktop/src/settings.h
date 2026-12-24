@@ -242,6 +242,9 @@ public:
     void setKeyboard(const Bindings& keys) { setBindings("controls/keyboard/", keys, defaultKeys()); }
     Bindings gamepad(const QString& id) const { return bindings("controls/gamepad-" + id + '/', defaultButtons()); }
     void setGamepad(const QString& id, const Bindings& buttons) { setBindings("controls/gamepad-" + id + '/', buttons, defaultButtons()); }
+    /** Empty: by the gamepad (see ControlsConfig::icons). */
+    QString buttonIcons() const { return store.value("controls/buttonIcons").toString(); }
+    void setButtonIcons(const QString& style) { setOwn("controls/", "buttonIcons", style); }
     int keyboardPlayer() const { return qBound(-1, store.value("controls/keyboardPlayer", 0).toInt(), 3); }
     void setKeyboardPlayer(int player) { store.setValue("controls/keyboardPlayer", player); }
     /** Of a gamepad (Controls::Gamepad::key), or KEYBOARD_PLAYER and a keyboard's id; nothing: not chosen. */
@@ -265,6 +268,7 @@ public:
         ControlsConfig config;
         config.keyboard = keyboard();
         config.keyboardPlayer = keyboardPlayer();
+        config.icons = buttonIcons().toStdString();
         for (const auto& [id, player] : players()) config.players[id.toStdString()] = player;
         store.beginGroup("controls");
         const auto groups = store.childGroups();

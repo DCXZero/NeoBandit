@@ -22,6 +22,7 @@
 #include "gamepadpicture.h"
 #include "keys.h"
 #include "messages.h"
+#include "settingdata.h"
 #include "texts.h"
 #include "touch/layout.h"
 #include "translate.h"
@@ -35,7 +36,6 @@ namespace {
 
 using Row = ControlRow;
 using Section = ControlSection;
-using Style = Controls::Gamepad::Style;
 
 constexpr int PICTURE = 28;
 
@@ -201,14 +201,14 @@ int placeOnGamepad(Action action) {
     }
 }
 
-QString pictureFile(int code, Style style) {
+QString pictureFile(int code, const std::string& style) {
     const auto name = buttonPictureName(code);
     if (name.isEmpty()) return {};
-    return QString(":/buttons/%1/%2.png").arg(style == Style::PlayStation ? "playstation" : style == Style::Switch ? "switch" : "xbox", name);
+    return QString(":/buttons/%1/%2.png").arg(QString::fromStdString(style), name);
 }
 
 /** A gamepad's button; its white parts in the text's colour. Null: there's no picture of it. */
-QImage buttonPicture(int code, Style style, QRgb color) {
+QImage buttonPicture(int code, const std::string& style, QRgb color) {
     QImage image(pictureFile(code, style));
     if (image.isNull()) return image;
     image = image.convertToFormat(QImage::Format_ARGB32);
@@ -223,7 +223,7 @@ QImage buttonPicture(int code, Style style, QRgb color) {
 }
 
 /** The keys, or the gamepad's buttons, one next to another. */
-QPixmap codesPicture(const std::vector<int>& codes, bool keyboard, Style style, const QFont& given, const QPalette& palette, double ratio) {
+QPixmap codesPicture(const std::vector<int>& codes, bool keyboard, const std::string& style, const QFont& given, const QPalette& palette, double ratio) {
     auto font = given;
     font.setBold(true);
     const QFontMetrics metrics(font);
@@ -238,7 +238,7 @@ QPixmap codesPicture(const std::vector<int>& codes, bool keyboard, Style style, 
     for (const int code : codes) {
         Part part {keyboard ? QImage() : buttonPicture(code, style, color.rgb()), {}, PICTURE};
         if (part.image.isNull()) {
-            part.text = !keyboard && code == SDL_GAMEPAD_BUTTON_GUIDE && style == Style::PlayStation ? QString("PS") : codeName(keyboard, code);
+            part.text = !keyboard && code == SDL_GAMEPAD_BUTTON_GUIDE && style == "playstation" ? QString("PS") : codeName(keyboard, code);
             part.width = std::max(PICTURE - 4, metrics.horizontalAdvance(part.text) + 10);
         }
         width += part.width + (parts.empty() ? 0 : 6);
@@ -314,6 +314,17 @@ ControlsPage::ControlsPage(Settings& settings, const std::vector<Controls::Gamep
     top->setContentsMargins(0, 0, 0, 0);
     top->addWidget(new QLabel(tl("Names as on")));
     top->addWidget(systems, 1);
+    auto* icons = new QComboBox;
+    for (const auto& [id, name] : buttonIcons()) icons->addItem(name, id);
+    icons->setCurrentIndex(std::max(0, icons->findData(settings.buttonIcons())));
+    connect(icons, &QComboBox::activated, this, [this, icons] {
+        this->settings.setButtonIcons(icons->currentData().toString());
+        showCodes();
+        emit changed();
+    });
+    top->addSpacing(12);
+    top->addWidget(new QLabel(tl("Button icons")));
+    top->addWidget(icons, 1);
 
     devices = new QComboBox;
     devices->setAccessibleName(tl("Gamepad"));
@@ -426,7 +437,7 @@ void ControlsPage::setGamepads(const std::vector<Controls::Gamepad>& gamepads) {
         devices->setEnabled(!gamepads.empty());
     }
     // A gamepad that comes or goes doesn't disturb what's being done with another.
-    if (gamepad() == before && !gamepads.empty()) return;
+    if (gamepad() == before && !gamepads.empty()) return showCodes();
     if (waiting && !waiting->keyboard) cancel();
     buttons = gamepad().isEmpty() ? defaultButtons() : settings.gamepad(gamepad());
     showCodes();
@@ -534,7 +545,8 @@ void ControlsPage::addPlace(const Row& row, bool keyboard, QWidget* parent, int 
 }
 
 void ControlsPage::showCodes() {
-    auto style = Style::Xbox;
+    auto style = settings.buttonIcons().toStdString();
+    if (style.empty()) style = Controls::Gamepad().style;
     for (const auto& pad : connected) if (QString::fromStdString(pad.id) == gamepad()) style = pad.style;
     resetGamepad->setEnabled(!gamepad().isEmpty());
     for (const auto& place : places) {

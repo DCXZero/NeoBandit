@@ -119,6 +119,8 @@ struct ControlsConfig {
     int keyboardPlayer = 0;
     /** The same, for the gamepads the user chose it for, by Controls::Gamepad::key. The others take the players that are free. */
     std::map<std::string, int> players;
+    /** The pictures of every gamepad's buttons (see Controls::Gamepad::style). Empty: each one's own. */
+    std::string icons;
 };
 
 } // namespace app

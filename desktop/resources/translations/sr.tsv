@@ -451,6 +451,10 @@ Continuing from your autosave	Наставља се од аутоматског 
 Scale2x	Scale2x
 Medium	Средње
 Same as screen	Као екран
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Без ограничења се не чека екран: мање кашњење, али слика може да се цепа. И убрзање прелази 60. Потребно је поново покренути игру.
+By position	По положају
+Button icons	Иконе дугмади
+Uncapped	Без ограничења
 FPS and speed	FPS и брзина
 When a gamepad is on	Када је контролер укључен
 Found	Пронађен

@@ -451,6 +451,10 @@ Continuing from your autosave	Продолжение с автосохранен
 Scale2x	Scale2x
 Medium	Среднее
 Same as screen	Как у экрана
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Без ограничений игра не ждёт экран: задержка меньше, но изображение может разрываться. Ускорение тоже превышает 60. Нужен перезапуск игры.
+By position	По расположению
+Button icons	Значки кнопок
+Uncapped	Без ограничений
 FPS and speed	FPS и скорость
 When a gamepad is on	Когда включён геймпад
 Found	Найден

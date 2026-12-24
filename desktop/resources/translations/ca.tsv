@@ -451,6 +451,10 @@ Continuing from your autosave	Es continua des del desament automàtic
 Scale2x	Scale2x
 Medium	Mitjana
 Same as screen	Com la pantalla
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	«Sense límit» no espera la pantalla: menys retard, però la imatge es pot tallar. L'avanç ràpid també passa de 60. Cal reiniciar el joc.
+By position	Per posició
+Button icons	Icones dels botons
+Uncapped	Sense límit
 FPS and speed	FPS i velocitat
 When a gamepad is on	Quan hi ha un comandament encès
 Found	Trobat

@@ -252,6 +252,7 @@ BigScreen::Page BigScreen::videoPage(Surface on) {
     for (const int fps : maxFpsChoices()) limits.emplace_back(fps, maxFpsName(fps));
     for (int i = 0; i < int(fpsModes().size()); i++) modes.emplace_back(i, fpsModes()[i]);
     page.rows.push_back(choice(on, tl("Max FPS"), limits, settings.maxFps(), change([](Settings& to, const QVariant& fps) { to.setMaxFps(fps.toInt()); })));
+    page.rows.back().detail = tls(UNCAPPED_NOTE);
     page.rows.push_back(choice(on, tl("Show FPS"), modes, settings.fpsMode(), change([](Settings& to, const QVariant& mode) { to.setFpsMode(mode.toInt()); })));
     page.rows.push_back(choice(on, tl("Place of the FPS"), {{false, tl("Top left")}, {true, tl("Top right")}}, settings.fpsOnRight(), change([](Settings& to, const QVariant& right) { to.setFpsOnRight(right.toBool()); })));
 
@@ -471,6 +472,13 @@ BigScreen::Page BigScreen::controlsPage(Surface on) {
                [this, id](std::optional<int> chosen) { window.settings.setPlayerOf(id, chosen); });
     }
     player(tl("Keyboard"), {}, settings.keyboardPlayer(), [this](std::optional<int> chosen) { window.settings.setKeyboardPlayer(chosen.value_or(0)); });
+
+    Choices icons;
+    for (const auto& [id, name] : buttonIcons()) icons.emplace_back(id, name);
+    page.rows.push_back(choice(on, tl("Button icons"), icons, settings.buttonIcons(), [this](const QVariant& style) {
+        window.settings.setButtonIcons(style.toString());
+        window.updateControls();
+    }));
 
     page.rows.push_back(heading(tl("Buttons in games")));
     QStringList kinds;

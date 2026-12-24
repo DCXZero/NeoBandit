@@ -451,6 +451,10 @@ Continuing from your autosave	Fortsetter fra autolagringen din
 Scale2x	Scale2x
 Medium	Middels
 Same as screen	Samme som skjermen
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Ubegrenset venter ikke på skjermen: mindre forsinkelse, men bildet kan rives opp. Hurtigspoling går også over 60. Spillet må startes på nytt.
+By position	Etter plassering
+Button icons	Knappeikoner
+Uncapped	Ubegrenset
 FPS and speed	FPS og hastighet
 When a gamepad is on	Når en håndkontroll er på
 Found	Funnet

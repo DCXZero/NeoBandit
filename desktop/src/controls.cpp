@@ -2,6 +2,8 @@
 // NeoBandit.
 #include "controls.h"
 
+#include <QRegularExpression>
+
 #include <algorithm>
 #include <cmath>
 
@@ -15,6 +17,39 @@ using libretrodroid::Input;
 using libretrodroid::LibretroDroid;
 
 namespace app {
+
+std::string styleFromName(const std::string& name) {
+    // In the order of STYLES. More than one ("PS3/Xbox 360 pad"): nobody knows.
+    static const QRegularExpression KNOWN[] = {
+        QRegularExpression("x-?box|xinput|stadia|\\bluna\\b|nvidia|logitech.*\\bf[357]10\\b", QRegularExpression::CaseInsensitiveOption),
+        QRegularExpression("play ?station|dual ?shock|dual ?sense|\\bps[1-5]\\b", QRegularExpression::CaseInsensitiveOption),
+        QRegularExpression("switch|joy-?con|\\bsnes\\b|super (nintendo|famicom)", QRegularExpression::CaseInsensitiveOption),
+    };
+    constexpr const char* STYLES[] = {"xbox", "playstation", "switch"};
+    const auto text = QString::fromStdString(name);
+    std::string style;
+    for (size_t i = 0; i < std::size(STYLES); i++) {
+        if (!text.contains(KNOWN[i])) continue;
+        if (!style.empty()) return "generic";
+        style = STYLES[i];
+    }
+    return style.empty() ? "generic" : style;
+}
+
+int addKnownGamepads(const std::string& lines) {
+    // SDL's own are better: they also know which gamepads have A and B the other way around.
+    std::string unknown;
+    for (size_t at = 0; at < lines.size();) {
+        const auto end = std::min(lines.find('\n', at), lines.size());
+        const auto line = lines.substr(at, end - at);
+        at = end + 1;
+        if (line.empty() || line.front() == '#') continue;
+        char* own = SDL_GetGamepadMappingForGUID(SDL_StringToGUID(line.substr(0, line.find(',')).c_str()));
+        if (own == nullptr) unknown += line + '\n';
+        SDL_free(own);
+    }
+    return SDL_AddGamepadMappingsFromIO(SDL_IOFromConstMem(unknown.data(), unknown.size()), true);
+}
 
 namespace {
 
@@ -46,13 +81,23 @@ std::string idOf(SDL_Gamepad* gamepad) {
     return id;
 }
 
-Controls::Gamepad::Style styleOf(SDL_GamepadType type) {
-    switch (type) {
-        case SDL_GAMEPAD_TYPE_PS3: case SDL_GAMEPAD_TYPE_PS4: case SDL_GAMEPAD_TYPE_PS5: return Controls::Gamepad::Style::PlayStation;
+std::string styleOf(SDL_Gamepad* gamepad) {
+    switch (SDL_GetGamepadType(gamepad)) {
+        case SDL_GAMEPAD_TYPE_XBOX360: case SDL_GAMEPAD_TYPE_XBOXONE: case SDL_GAMEPAD_TYPE_STEAM: return "xbox";
+        case SDL_GAMEPAD_TYPE_PS3: case SDL_GAMEPAD_TYPE_PS4: case SDL_GAMEPAD_TYPE_PS5: return "playstation";
         case SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_PRO: case SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_LEFT:
-        case SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_RIGHT: case SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR: return Controls::Gamepad::Style::Switch;
-        default: return Controls::Gamepad::Style::Xbox;
+        case SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_RIGHT: case SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR: return "switch";
+        case SDL_GAMEPAD_TYPE_GAMECUBE: return "generic";
+        default: break;
     }
+    // SDL says A when it doesn't know, too.
+    switch (SDL_GetGamepadButtonLabel(gamepad, SDL_GAMEPAD_BUTTON_SOUTH)) {
+        case SDL_GAMEPAD_BUTTON_LABEL_B: return "switch";
+        case SDL_GAMEPAD_BUTTON_LABEL_CROSS: return "playstation";
+        default: break;
+    }
+    const char* name = SDL_GetGamepadName(gamepad);
+    return styleFromName(name != nullptr ? name : "");
 }
 
 /** SDL's keys are libretro's for the characters; the others need this. */
@@ -125,14 +170,18 @@ void Controls::setConfig(ControlsConfig given) {
     givePlayers();
 }
 
-Controls::Gamepad::Style Controls::styleOf(SDL_JoystickID id) { return app::styleOf(SDL_GetGamepadTypeForID(id)); }
+std::string Controls::styleOf(SDL_JoystickID id) const {
+    if (!config.icons.empty()) return config.icons;
+    auto* gamepad = SDL_GetGamepadFromID(id);
+    return gamepad != nullptr ? app::styleOf(gamepad) : Gamepad().style;
+}
 
 std::vector<Controls::Gamepad> Controls::gamepads() const {
     std::vector<Gamepad> list;
     for (const auto& pad : pads) {
         if (pad.gamepad == nullptr) continue;
         const char* name = SDL_GetGamepadName(pad.gamepad);
-        list.push_back({pad.player, pad.id, name != nullptr ? name : tls("Gamepad"), styleOf(SDL_GetGamepadType(pad.gamepad)), pad.key, pad.number});
+        list.push_back({pad.player, pad.id, name != nullptr ? name : tls("Gamepad"), styleOf(SDL_GetGamepadID(pad.gamepad)), pad.key, pad.number});
     }
     return list;
 }

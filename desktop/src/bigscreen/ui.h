@@ -90,8 +90,9 @@ public:
     void setLibrary(Library library);
     void setCategories(std::vector<Category> categories);
     void setViews(const std::array<View, PLACES>& views);
-    /** "xbox", "playstation", "switch"; or "keyboard". */
+    /** "xbox", "playstation", "switch", "generic"; or "keyboard". */
     void setButtons(const std::string& style);
+    bool hasKeyboard() const { return buttons == "keyboard"; }
     /** [battery]: percent; -1: none. */
     void setStatus(const std::string& clock, int battery);
     void addLetters(std::vector<uint8_t> font);
@@ -282,7 +283,7 @@ private:
     Library library;
     std::vector<Category> categories;
     std::array<View, PLACES> views {};
-    std::string buttons = "xbox", clock;
+    std::string buttons = "generic", clock;
     int battery = -1;
 
     Tab tab = Tab::Home;

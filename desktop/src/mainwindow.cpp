@@ -324,7 +324,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
 
 MainWindow::~MainWindow() {
     qApp->removeEventFilter(this);
-    for (const auto& screen : {openGlScreen, vulkanScreen}) if (screen.view != nullptr) screen.view->disconnect(this);
+    for (const auto& screen : {openGlScreen, unsyncedScreen, vulkanScreen}) if (screen.view != nullptr) screen.view->disconnect(this);
     // Saves the game, while the window it draws in is still there.
     player.reset();
 }
@@ -1266,10 +1266,10 @@ void MainWindow::openGame(QString path, const catalog::GameSystem* system, bool 
     if (!options.frames && !bigScreen->isOn()) loading->begin(tl("Starting %1").arg(game != nullptr ? game->title : QFileInfo(path).fileName()));
 }
 
-void MainWindow::useScreen(bool vulkan) {
-    auto& screen = vulkan ? vulkanScreen : openGlScreen;
+void MainWindow::useScreen(bool vulkan, bool vsync) {
+    auto& screen = vulkan ? vulkanScreen : vsync ? openGlScreen : unsyncedScreen;
     if (screen.view == nullptr) {
-        screen.view = new GameView(vulkan);
+        screen.view = new GameView(vulkan, vsync);
         screen.page = QWidget::createWindowContainer(screen.view);
         screen.page->setFocusPolicy(Qt::StrongFocus);
         pages->addWidget(screen.page);
@@ -1350,7 +1350,7 @@ void MainWindow::connectView(GameView* made) {
 }
 
 Screen MainWindow::getScreen(const std::optional<WantedOpenGl>& openGl) {
-    useScreen(!openGl);
+    useScreen(!openGl, !openGl || openGl->vsync);
     // The library stays until its picture is there; with the size it will have.
     if (pages->currentWidget() != gamePage) gamePage->setGeometry(pages->rect());
     view->create();

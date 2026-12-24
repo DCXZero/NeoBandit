@@ -451,6 +451,10 @@ Continuing from your autosave	ממשיכים מהשמירה האוטומטית
 Scale2x	Scale2x
 Medium	בינוני
 Same as screen	כמו המסך
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	ללא הגבלה לא ממתין למסך: פחות השהיה, אבל התמונה עלולה להיקרע. גם ההרצה המהירה עוברת את 60. צריך להפעיל מחדש את המשחק.
+By position	לפי מיקום
+Button icons	סמלי הכפתורים
+Uncapped	ללא הגבלה
 FPS and speed	FPS ומהירות
 When a gamepad is on	כשבקר מופעל
 Found	נמצא

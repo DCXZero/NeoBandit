@@ -35,8 +35,8 @@ public:
         int player = 0;
         /** Its maker and model: the same for the same kind of gamepad, by cable or not. */
         std::string id, name;
-        /** Whose buttons it has. */
-        enum class Style { Xbox, PlayStation, Switch } style = Style::Xbox;
+        /** The pictures of its buttons (resources/buttons): "xbox", "playstation", "switch", or "generic" for places instead of letters. */
+        std::string style = "generic";
         /** This one's, among others of its kind. */
         std::string key;
         /** From 1, among those of its kind. */
@@ -53,8 +53,8 @@ public:
         bool operator==(const GamepadState&) const = default;
     };
 
-    /** Of the gamepad that sent an event. */
-    static Gamepad::Style styleOf(SDL_JoystickID id);
+    /** Gamepad::style of the one that sent an event. */
+    std::string styleOf(SDL_JoystickID id) const;
 
     ~Controls();
 
@@ -196,5 +196,11 @@ private:
     /** Held in a DOS game, with what each was when pressed: Shift may change it before it's let go. */
     std::vector<std::pair<SDL_Scancode, SDL_Keycode>> gameKeys;
 };
+
+/** Gamepad::style of one that SDL doesn't know, by what it's called. */
+std::string styleFromName(const std::string& name);
+
+/** Adds the gamepads that SDL doesn't know by itself; [lines]: as in gamecontrollerdb.txt. How many; less than 0: it failed. */
+int addKnownGamepads(const std::string& lines);
 
 } // namespace app

@@ -451,6 +451,10 @@ Continuing from your autosave	Se continuă de la salvarea automată
 Scale2x	Scale2x
 Medium	Medie
 Same as screen	Ca ecranul
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Nelimitat nu așteaptă ecranul: întârziere mai mică, dar imaginea se poate rupe. Și derularea rapidă trece de 60. Jocul trebuie repornit.
+By position	După poziție
+Button icons	Pictogramele butoanelor
+Uncapped	Nelimitat
 FPS and speed	FPS și viteză
 When a gamepad is on	Când este pornit un controller
 Found	Găsit

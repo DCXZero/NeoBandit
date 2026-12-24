@@ -451,6 +451,10 @@ Continuing from your autosave	Si riprende dal salvataggio automatico
 Scale2x	Scale2x
 Medium	Media
 Same as screen	Come lo schermo
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Illimitato non aspetta lo schermo: meno ritardo, ma l'immagine può spezzarsi. Anche l'avanzamento rapido supera 60. Il gioco va riavviato.
+By position	Per posizione
+Button icons	Icone dei pulsanti
+Uncapped	Illimitato
 FPS and speed	FPS e velocità
 When a gamepad is on	Quando un controller è acceso
 Found	Trovato

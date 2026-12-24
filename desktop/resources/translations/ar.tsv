@@ -451,6 +451,10 @@ Continuing from your autosave	المتابعة من حفظك التلقائي
 Scale2x	Scale2x
 Medium	متوسط
 Same as screen	مثل الشاشة
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	«بلا حد» لا ينتظر الشاشة: تأخير أقل، لكن الصورة قد تتقطع. التسريع يتجاوز 60 أيضًا. يتطلب إعادة تشغيل اللعبة.
+By position	حسب الموضع
+Button icons	أيقونات الأزرار
+Uncapped	بلا حد
 FPS and speed	FPS والسرعة
 When a gamepad is on	عند تشغيل يد تحكم
 Found	موجود

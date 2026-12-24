@@ -451,6 +451,10 @@ Continuing from your autosave	Folytatás az automatikus mentésből
 Scale2x	Scale2x
 Medium	Közepes
 Same as screen	Mint a képernyő
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	A korlátlan nem vár a képernyőre: kisebb késés, de a kép széttörhet. A gyorsítás is 60 fölé megy. A játékot újra kell indítani.
+By position	Elhelyezkedés szerint
+Button icons	Gombikonok
+Uncapped	Korlátlan
 FPS and speed	FPS és sebesség
 When a gamepad is on	Ha be van kapcsolva egy kontroller
 Found	Megvan
