@@ -259,6 +259,7 @@ C buttons	Botons C
 Right stick	Palanca dreta
 Keys on PlayStation and PSP	Tecles a PlayStation i PSP
 Keys on Nintendo 64	Tecles a Nintendo 64
+Keys on arcade games	Tecles als jocs arcade
 Game	Joc
 Save states	Estats desats
 Picture and sound	Imatge i so
@@ -280,6 +281,7 @@ player %1	jugador %1
 No gamepad connected	Cap comandament connectat
 Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Fes clic en un i prem la tecla que vulguis. Maj+clic n'afegeix una segona, i el clic dret el deixa sense cap.
 Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Les teves tecles són les mateixes a totes les consoles, només canvien els noms. PlayStation i PSP tenen tecles pròpies per a ✕ ○ □ △, i Nintendo 64 per a A, B i Z.
+Arcade games have their own keys for A to F.	Els jocs arcade tenen tecles pròpies per a A fins a F.
 What the app does while you play.	El que fa l'aplicació mentre jugues.
 This console doesn't have it	Aquesta consola no en té
 %1 has no key now.	%1 ja no té tecla.

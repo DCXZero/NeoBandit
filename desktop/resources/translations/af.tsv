@@ -259,6 +259,7 @@ C buttons	C-knoppies
 Right stick	Regterstok
 Keys on PlayStation and PSP	Sleutels op PlayStation en PSP
 Keys on Nintendo 64	Sleutels op Nintendo 64
+Keys on arcade games	Sleutels op arcade-speletjies
 Game	Speletjie
 Save states	Gestoorde toestande
 Picture and sound	Prent en klank
@@ -280,6 +281,7 @@ player %1	speler %1
 No gamepad connected	Geen speelkontrole gekoppel nie
 Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Klik een, en druk dan die sleutel daarvoor. Shift+klik voeg 'n tweede by, regsklik los dit sonder een.
 Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Jou sleutels is dieselfde op elke konsole, net die name verander. PlayStation en PSP het hul eie sleutels vir ✕ ○ □ △, en Nintendo 64 vir A, B en Z.
+Arcade games have their own keys for A to F.	Arcade-speletjies het hul eie sleutels vir A tot F.
 What the app does while you play.	Wat die toepassing doen terwyl jy speel.
 This console doesn't have it	Hierdie konsole het dit nie
 %1 has no key now.	%1 het nou geen sleutel nie.

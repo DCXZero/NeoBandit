@@ -259,6 +259,7 @@ C buttons	Botões C
 Right stick	Analógico direito
 Keys on PlayStation and PSP	Teclas no PlayStation e PSP
 Keys on Nintendo 64	Teclas no Nintendo 64
+Keys on arcade games	Teclas em jogos de arcade
 Game	Jogo
 Save states	Estados salvos
 Picture and sound	Imagem e som
@@ -280,6 +281,7 @@ player %1	jogador %1
 No gamepad connected	Nenhum controle conectado
 Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Clique em um e pressione a tecla para ele. Shift+clique adiciona uma segunda, e o botão direito deixa sem nenhuma.
 Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Suas teclas são as mesmas em todos os consoles, só os nomes mudam. PlayStation e PSP têm teclas próprias para ✕ ○ □ △, e o Nintendo 64 para A, B e Z.
+Arcade games have their own keys for A to F.	Jogos de arcade têm teclas próprias para A a F.
 What the app does while you play.	O que o aplicativo faz enquanto você joga.
 This console doesn't have it	Este console não tem
 %1 has no key now.	%1 não tem mais tecla.

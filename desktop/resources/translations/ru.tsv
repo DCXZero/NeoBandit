@@ -259,6 +259,7 @@ C buttons	Кнопки C
 Right stick	Правый стик
 Keys on PlayStation and PSP	Клавиши на PlayStation и PSP
 Keys on Nintendo 64	Клавиши на Nintendo 64
+Keys on arcade games	Клавиши в аркадных играх
 Game	Игра
 Save states	Сохранённые состояния
 Picture and sound	Картинка и звук
@@ -280,6 +281,7 @@ player %1	игрок %1
 No gamepad connected	Геймпад не подключён
 Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Щёлкните кнопку, затем нажмите клавишу для неё. Shift+щелчок добавляет вторую, правый щелчок оставляет без клавиши.
 Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Ваши клавиши одинаковы на всех консолях, меняются только названия. У PlayStation и PSP свои клавиши для ✕ ○ □ △, а у Nintendo 64 — для A, B и Z.
+Arcade games have their own keys for A to F.	У аркадных игр свои клавиши для A–F.
 What the app does while you play.	Что делает приложение, пока вы играете.
 This console doesn't have it	На этой консоли этого нет
 %1 has no key now.	%1: клавиши больше нет.

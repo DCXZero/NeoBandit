@@ -808,6 +808,15 @@ void Player::updatePause() {
     }
 }
 
+/** The arcade cores say which ones the game has, some of them in its first frame. */
+void Player::lookAtArcadeButtons() {
+    if (!isArcade(keySetOf(session->game().system->id))) return;
+    const auto& core = ::Environment::getInstance();
+    if (core.hasPunchesAndKicks()) controls->usePunchesAndKicks();
+    const auto buttons = core.getJoypadButtons();
+    if (lemuroid::input::arcadeSixButtons({buttons.begin(), buttons.end()}).value_or(false)) touchControls->useSixButtons();
+}
+
 void Player::drawFrame() {
     // Paused: the same picture again (another size or filter, a message), without the game moving on.
     if (paused && !runOnce && framesRun > 0) {
@@ -817,7 +826,7 @@ void Player::drawFrame() {
         touchControls->update(steady_clock::now());
         controls->send();
         session->step();
-        framesRun++;
+        if (framesRun++ == 0) lookAtArcadeButtons();
     }
     lookAtTouch();
     if (const auto buttons = controls->turboChanged()) {

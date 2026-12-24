@@ -65,6 +65,8 @@ public:
 
     /** A game starts, or null: ended. [touched]: it was started by touch. */
     void setGame(const GameFile* game, const lemuroid::input::Remaps& remaps = {}, bool touched = false);
+    /** For an arcade game with more than four. */
+    void useSixButtons();
     void setSettings(const TouchSettings& settings);
     /** [density]: the screen's pixels for one of Android's "dp" (1/160 of an inch). */
     void resize(int width, int height, float density);
@@ -104,6 +106,8 @@ private:
     Controls& controls;
     TouchSettings settings;
     const lemuroid::catalog::ControllerConfig* controller = nullptr;
+    /** The one with six buttons, for the arcade games that have them. */
+    const lemuroid::catalog::ControllerConfig* sixButtons = nullptr;
     /** The game has a touch screen of its own; it has fast-forward. */
     bool touchGame = false, fastForwards = false;
     std::vector<lemuroid::input::KeypadKey> keypad;

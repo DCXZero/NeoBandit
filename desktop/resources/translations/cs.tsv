@@ -259,6 +259,7 @@ C buttons	Tlačítka C
 Right stick	Pravá páčka
 Keys on PlayStation and PSP	Klávesy na PlayStation a PSP
 Keys on Nintendo 64	Klávesy na Nintendu 64
+Keys on arcade games	Klávesy v arkádových hrách
 Game	Hra
 Save states	Uložené stavy
 Picture and sound	Obraz a zvuk
@@ -280,6 +281,7 @@ player %1	hráč %1
 No gamepad connected	Není připojen žádný ovladač
 Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Klikněte na tlačítko a pak stiskněte klávesu pro ně. Shift+kliknutí přidá druhou, kliknutí pravým ho nechá bez klávesy.
 Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Klávesy jsou na všech konzolích stejné, mění se jen názvy. PlayStation a PSP mají vlastní klávesy pro ✕ ○ □ △ a Nintendo 64 pro A, B a Z.
+Arcade games have their own keys for A to F.	Arkádové hry mají vlastní klávesy pro A až F.
 What the app does while you play.	Co aplikace dělá, zatímco hrajete.
 This console doesn't have it	Tato konzole to nemá
 %1 has no key now.	%1 teď nemá klávesu.

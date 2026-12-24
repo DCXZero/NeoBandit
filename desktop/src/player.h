@@ -264,6 +264,7 @@ private:
     /** A message, for a few seconds. */
     void show(Notice notice);
     void updateFastForward();
+    void lookAtArcadeButtons();
     void drawFrame();
     void drawTexts();
     void applySound();

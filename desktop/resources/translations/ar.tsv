@@ -259,6 +259,7 @@ C buttons	أزرار C
 Right stick	العصا اليمنى
 Keys on PlayStation and PSP	المفاتيح على PlayStation وPSP
 Keys on Nintendo 64	المفاتيح على Nintendo 64
+Keys on arcade games	المفاتيح في ألعاب الأركيد
 Game	اللعبة
 Save states	الحالات المحفوظة
 Picture and sound	الصورة والصوت
@@ -280,6 +281,7 @@ player %1	اللاعب %1
 No gamepad connected	لا توجد يد تحكم متصلة
 Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	انقر على أحدها ثم اضغط المفتاح الخاص به. Shift+نقر يضيف مفتاحًا ثانيًا، والنقر بالزر الأيمن يتركه بلا مفتاح.
 Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	مفاتيحك واحدة على كل الأجهزة، وتتغير الأسماء فقط. لدى PlayStation وPSP مفاتيح خاصة لـ ✕ ○ □ △، ولدى Nintendo 64 مفاتيح خاصة لـ A وB وZ.
+Arcade games have their own keys for A to F.	لألعاب الأركيد مفاتيح خاصة لـ A إلى F.
 What the app does while you play.	ما يفعله التطبيق أثناء لعبك.
 This console doesn't have it	هذا الجهاز لا يملكه
 %1 has no key now.	%1 بلا مفتاح الآن.

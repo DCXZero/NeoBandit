@@ -21,6 +21,8 @@ enum class Action {
     Cross, Circle, Square, Triangle,
     /** The same for the Nintendo 64's, which on the RetroPad are B, Y and L2. */
     N64A, N64B, N64Z,
+    /** The six of an arcade machine: which of the RetroPad's they are depends on the core and the game. */
+    ArcadeA, ArcadeB, ArcadeC, ArcadeD, ArcadeE, ArcadeF,
     Menu, FastForward, FastForwardToggle, Turbo, SaveState, LoadState, NextSlot, Screenshot, Mute, NextFilter, ShowFps, Cheats, Pause, NextDisc, FullScreen,
 };
 constexpr int ACTIONS = int(Action::FullScreen) + 1;
@@ -30,8 +32,9 @@ constexpr int FIRST_SHORTCUT = int(Action::Menu);
 constexpr bool isShortcut(Action action) { return int(action) >= FIRST_SHORTCUT; }
 
 /** Consoles whose controllers are so different that some buttons have keys of their own. */
-enum class KeySet { Common, PlayStation, Nintendo64 };
+enum class KeySet { Common, PlayStation, Nintendo64, Fbneo, FbneoSix, Mame };
 KeySet keySetOf(const std::string& systemId);
+constexpr bool isArcade(KeySet set) { return set >= KeySet::Fbneo; }
 
 /** The action whose keys press a console's [button] (the RetroPad's). */
 constexpr Action keyedAs(Action button, KeySet set) {
@@ -52,6 +55,19 @@ constexpr Action keyedAs(Action button, KeySet set) {
             default: return button;
         }
     }
+    if (isArcade(set)) {
+        // FBNeo puts the six of a fighting game as on the machine: punches above, kicks below.
+        const bool six = set == KeySet::FbneoSix, mame = set == KeySet::Mame;
+        switch (button) {
+            case Action::B: return six ? Action::ArcadeD : Action::ArcadeA;
+            case Action::A: return six ? Action::ArcadeE : Action::ArcadeB;
+            case Action::Y: return six ? Action::ArcadeA : Action::ArcadeC;
+            case Action::X: return six ? Action::ArcadeB : Action::ArcadeD;
+            case Action::L: return six ? Action::ArcadeC : mame ? Action::ArcadeE : Action::ArcadeF;
+            case Action::R: return six || mame ? Action::ArcadeF : Action::ArcadeE;
+            default: return button;
+        }
+    }
     return button;
 }
 /** The Nintendo 64 has no A and X of the RetroPad: their keys are other buttons' there. */
@@ -59,13 +75,15 @@ constexpr bool hasKeys(Action button, KeySet set) { return set != KeySet::Ninten
 
 /** Never used in the same game: they can have the same keys. */
 constexpr bool canShareKeys(Action a, Action b) {
-    constexpr int COMMON = 1, SONY = 2, N64 = 4;
+    constexpr int COMMON = 1, SONY = 2, N64 = 4, ARCADE = 8;
     const auto usedOn = [](Action action) {
         if (action == Action::A || action == Action::B || action == Action::X || action == Action::Y) return COMMON;
-        if (action == Action::L2) return COMMON | SONY;
+        if (action == Action::L || action == Action::R) return COMMON | SONY | N64;
+        if (action == Action::L2) return COMMON | SONY | ARCADE;
         if (action >= Action::Cross && action <= Action::Triangle) return SONY;
         if (action >= Action::N64A && action <= Action::N64Z) return N64;
-        return COMMON | SONY | N64;
+        if (action >= Action::ArcadeA && action <= Action::ArcadeF) return ARCADE;
+        return COMMON | SONY | N64 | ARCADE;
     };
     return (usedOn(a) & usedOn(b)) == 0;
 }

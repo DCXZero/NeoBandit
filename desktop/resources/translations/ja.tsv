@@ -259,6 +259,7 @@ C buttons	C ボタン
 Right stick	右スティック
 Keys on PlayStation and PSP	PlayStation と PSP のキー
 Keys on Nintendo 64	Nintendo 64 のキー
+Keys on arcade games	アーケードゲームのキー
 Game	ゲーム
 Save states	保存した状態
 Picture and sound	画面と音声
@@ -280,6 +281,7 @@ player %1	プレイヤー %1
 No gamepad connected	コントローラーが接続されていません
 Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	クリックしてから、割り当てるキーを押します。Shift+クリックで 2 つ目を追加、右クリックでなしにします。
 Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	キーはどの機種でも同じで、名前だけが変わります。PlayStation と PSP には ✕ ○ □ △ の、Nintendo 64 には A、B、Z の専用キーがあります。
+Arcade games have their own keys for A to F.	アーケードゲームには A～F の専用キーがあります。
 What the app does while you play.	プレイ中のアプリの操作です。
 This console doesn't have it	この機種にはありません
 %1 has no key now.	%1 のキーをなくしました。

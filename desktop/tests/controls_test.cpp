@@ -234,6 +234,34 @@ TEST_CASE_FIXTURE(Fixture, "keyboard: Z X C V on PlayStation, on Nintendo 64 and
     CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_UP});
 }
 
+TEST_CASE_FIXTURE(Fixture, "keyboard: Z X C V B N are A to F in arcade games") {
+    constexpr int A = RETRO_DEVICE_ID_JOYPAD_A, B = RETRO_DEVICE_ID_JOYPAD_B, X = RETRO_DEVICE_ID_JOYPAD_X, Y = RETRO_DEVICE_ID_JOYPAD_Y;
+    constexpr int L = RETRO_DEVICE_ID_JOYPAD_L, R = RETRO_DEVICE_ID_JOYPAD_R;
+    const auto pressed = [&] {
+        std::vector<int> buttons;
+        for (const auto place : {SDL_SCANCODE_Z, SDL_SCANCODE_X, SDL_SCANCODE_C, SDL_SCANCODE_V, SDL_SCANCODE_B, SDL_SCANCODE_N}) {
+            press(place);
+            CHECK(held[0].size() == 1);
+            buttons.push_back(held[0].empty() ? -1 : int(*held[0].begin()));
+            press(place, false);
+        }
+        return buttons;
+    };
+    // Metal Slug's: they move a gamepad's buttons, and A stays A here.
+    const lemuroid::input::Remaps remaps = {{0, {{A, Y}, {B, A}, {X, Y}, {Y, B}}}};
+    for (const auto& given : {lemuroid::input::Remaps {}, remaps}) {
+        controls.setGame(lemuroid::catalog::findSystemById("FBNEO"), nullptr, given);
+        CHECK(pressed() == std::vector {B, A, Y, X, R, L});
+        controls.usePunchesAndKicks();
+        CHECK(pressed() == std::vector {Y, X, L, B, A, R});
+        controls.setGame(lemuroid::catalog::findSystemById("MAME2003PLUS"), nullptr, given);
+        CHECK(pressed() == std::vector {B, A, Y, X, L, R});
+    }
+    // The others are as anywhere.
+    press(SDL_SCANCODE_RETURN);
+    CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_START});
+}
+
 TEST_CASE_FIXTURE(Fixture, "keyboard: WASD is the stick, or the d-pad on consoles without one") {
     const auto start = [&](const char* id) {
         const auto* system = lemuroid::catalog::findSystemById(id);

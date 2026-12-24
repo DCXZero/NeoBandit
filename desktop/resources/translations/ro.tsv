@@ -259,6 +259,7 @@ C buttons	Butoane C
 Right stick	Maneta dreaptă
 Keys on PlayStation and PSP	Taste pe PlayStation și PSP
 Keys on Nintendo 64	Taste pe Nintendo 64
+Keys on arcade games	Taste în jocurile arcade
 Game	Joc
 Save states	Stări salvate
 Picture and sound	Imagine și sunet
@@ -280,6 +281,7 @@ player %1	jucătorul %1
 No gamepad connected	Niciun controller conectat
 Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Dă clic pe unul, apoi apasă tasta pentru el. Shift+clic adaugă o a doua, clic dreapta îl lasă fără.
 Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Tastele tale sunt aceleași pe fiecare consolă, doar numele se schimbă. PlayStation și PSP au taste proprii pentru ✕ ○ □ △, iar Nintendo 64 pentru A, B și Z.
+Arcade games have their own keys for A to F.	Jocurile arcade au taste proprii pentru A până la F.
 What the app does while you play.	Ce face aplicația în timp ce joci.
 This console doesn't have it	Această consolă nu îl are
 %1 has no key now.	%1 nu mai are tastă.

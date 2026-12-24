@@ -259,6 +259,7 @@ C buttons	C-painikkeet
 Right stick	Oikea tikku
 Keys on PlayStation and PSP	Näppäimet PlayStationissa ja PSP:ssä
 Keys on Nintendo 64	Näppäimet Nintendo 64:ssä
+Keys on arcade games	Näppäimet arcade-peleissä
 Game	Peli
 Save states	Tallennetut tilat
 Picture and sound	Kuva ja ääni
@@ -280,6 +281,7 @@ player %1	pelaaja %1
 No gamepad connected	Ei yhdistettyä ohjainta
 Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Napsauta painiketta ja paina sitten sen näppäintä. Vaihto+napsautus lisää toisen, hiiren oikea painike jättää sen ilman.
 Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Näppäimesi ovat samat kaikissa konsoleissa, vain nimet vaihtuvat. PlayStationissa ja PSP:ssä on omat näppäimet painikkeille ✕ ○ □ △ ja Nintendo 64:ssä painikkeille A, B ja Z.
+Arcade games have their own keys for A to F.	Arcade-peleissä on omat näppäimet painikkeille A–F.
 What the app does while you play.	Mitä sovellus tekee, kun pelaat.
 This console doesn't have it	Tässä konsolissa ei ole sitä
 %1 has no key now.	%1 on nyt ilman näppäintä.

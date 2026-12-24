@@ -259,6 +259,7 @@ C buttons	C дугмад
 Right stick	Десна палица
 Keys on PlayStation and PSP	Тастери на PlayStation и PSP
 Keys on Nintendo 64	Тастери на Nintendo 64
+Keys on arcade games	Тастери у аркадним играма
 Game	Игра
 Save states	Сачувана стања
 Picture and sound	Слика и звук
@@ -280,6 +281,7 @@ player %1	играч %1
 No gamepad connected	Ниједан контролер није повезан
 Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Кликните на дугме, па притисните тастер за њега. Shift+клик додаје други, десни клик га оставља без тастера.
 Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Ваши тастери су исти на свакој конзоли, мењају се само називи. PlayStation и PSP имају своје тастере за ✕ ○ □ △, а Nintendo 64 за A, B и Z.
+Arcade games have their own keys for A to F.	Аркадне игре имају своје тастере за A до F.
 What the app does while you play.	Шта апликација ради док играте.
 This console doesn't have it	Ова конзола то нема
 %1 has no key now.	%1: сада нема тастер.

@@ -259,6 +259,7 @@ C buttons	Các nút C
 Right stick	Cần phải
 Keys on PlayStation and PSP	Phím trên PlayStation và PSP
 Keys on Nintendo 64	Phím trên Nintendo 64
+Keys on arcade games	Phím trong game arcade
 Game	Trò chơi
 Save states	Trạng thái đã lưu
 Picture and sound	Hình và âm thanh
@@ -280,6 +281,7 @@ player %1	người chơi %1
 No gamepad connected	Chưa kết nối tay cầm
 Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Nhấp vào một nút, rồi nhấn phím cho nó. Shift+nhấp thêm phím thứ hai, nhấp chuột phải để không có phím.
 Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Phím của bạn giống nhau trên mọi máy, chỉ tên thay đổi. PlayStation và PSP có phím riêng cho ✕ ○ □ △, Nintendo 64 có phím riêng cho A, B và Z.
+Arcade games have their own keys for A to F.	Game arcade có phím riêng cho A đến F.
 What the app does while you play.	Những việc ứng dụng làm khi bạn chơi.
 This console doesn't have it	Máy này không có
 %1 has no key now.	%1 giờ không có phím.

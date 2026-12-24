@@ -87,8 +87,14 @@ std::vector<ControlSection> buttonSections(const catalog::GameSystem* system) {
     Section buttons {tl("Buttons"), {}};
     for (const auto action : {Action::A, Action::B, Action::X, Action::Y, Action::L, Action::R, Action::L2, Action::R2, Action::L3, Action::R3, Action::Select, Action::Start}) {
         const auto button = std::ranges::find(has.buttons, int(action), &touch::ButtonName::id);
+        const auto key = keyedAs(action, keySet);
+        // An arcade machine's six have its names, also the two that only some games have.
+        if (isArcade(keySet) && key != action) {
+            buttons.rows.push_back({QString(QChar('A' + int(key) - int(Action::ArcadeA))), key, action});
+            continue;
+        }
         const bool used = system == nullptr || button != has.buttons.end();
-        buttons.rows.push_back({used && system != nullptr ? buttonName(*button) : actionName(action), keyedAs(action, keySet), action, used});
+        buttons.rows.push_back({used && system != nullptr ? buttonName(*button) : actionName(action), key, action, used});
     }
     all.push_back(std::move(buttons));
     all.push_back({tl("D-pad"), same({Action::Up, Action::Down, Action::Left, Action::Right})});
@@ -103,6 +109,9 @@ std::vector<ControlSection> buttonSections(const catalog::GameSystem* system) {
         Section n64 {tl("Keys on Nintendo 64"), {}};
         for (const auto action : {Action::N64A, Action::N64B, Action::N64Z}) n64.rows.push_back({actionName(action), action, {}});
         all.push_back(std::move(n64));
+        Section arcade {tl("Keys on arcade games"), {}};
+        for (const auto action : {Action::ArcadeA, Action::ArcadeB, Action::ArcadeC, Action::ArcadeD, Action::ArcadeE, Action::ArcadeF}) arcade.rows.push_back({actionName(action), action, {}});
+        all.push_back(std::move(arcade));
     }
     return all;
 }
@@ -186,6 +195,12 @@ Action onGamepad(Action action) {
         case Action::N64A: return Action::B;
         case Action::N64B: return Action::Y;
         case Action::N64Z: return Action::L2;
+        case Action::ArcadeA: return Action::B;
+        case Action::ArcadeB: return Action::A;
+        case Action::ArcadeC: return Action::Y;
+        case Action::ArcadeD: return Action::X;
+        case Action::ArcadeE: return Action::R;
+        case Action::ArcadeF: return Action::L;
         default: return action;
     }
 }
@@ -193,10 +208,10 @@ Action onGamepad(Action action) {
 /** On an Xbox gamepad's place for it: bottom, left, right, top; -1: it isn't one of the four. */
 int placeOnGamepad(Action action) {
     switch (action) {
-        case Action::B: case Action::Cross: case Action::N64A: return 0;
-        case Action::Y: case Action::Square: case Action::N64B: return 1;
-        case Action::A: case Action::Circle: return 2;
-        case Action::X: case Action::Triangle: return 3;
+        case Action::B: case Action::Cross: case Action::N64A: case Action::ArcadeA: return 0;
+        case Action::Y: case Action::Square: case Action::N64B: case Action::ArcadeC: return 1;
+        case Action::A: case Action::Circle: case Action::ArcadeB: return 2;
+        case Action::X: case Action::Triangle: case Action::ArcadeD: return 3;
         default: return -1;
     }
 }
@@ -461,7 +476,7 @@ void ControlsPage::showTab(Tab chosen) {
     if (tab == PLAYERS) return void(pages->currentWidget()->setFocus());
     showRows();
     const auto how = tl("Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.");
-    say(tab == BUTTONS ? how + '\n' + tl("Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for \u2715 \u25CB \u25A1 \u25B3, and Nintendo 64 for A, B and Z.")
+    say(tab == BUTTONS ? how + '\n' + tl("Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for \u2715 \u25CB \u25A1 \u25B3, and Nintendo 64 for A, B and Z.") + ' ' + tl("Arcade games have their own keys for A to F.")
                        : tl("What the app does while you play.") + ' ' + how);
 }
 

@@ -662,7 +662,7 @@ void Ui::drawTextPopup() {
 // Around it all.
 
 void Ui::drawHeader() {
-    static const std::array<std::string, 5> TABS = {tls("Home"), tls("Games"), tls("Systems"), tls("Search"), tls("Settings")};
+    static const std::array<std::string, 5> TABS = {tls("Home"), tls("All games"), tls("Systems"), tls("Search"), tls("Settings")};
     const float middle = 44;
     float x = MARGIN;
     drawPicture("app", {x, middle - 18, 36, 36});

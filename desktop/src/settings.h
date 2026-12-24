@@ -39,8 +39,9 @@ public:
     int coverSize() const { return qBound(100, store.value("library/coverSize", 160).toInt(), 280); }
     void setCoverSize(int size) { store.setValue("library/coverSize", size); }
     /** One game per row, instead of a grid of covers. */
-    bool listView() const { return store.value("library/listView", false).toBool(); }
-    void setListView(bool on) { store.setValue("library/listView", on); }
+    /** Each of the library's pages has its own; the systems share one. */
+    bool listView(const QString& page) const { return store.value("library/listView-" + page, false).toBool(); }
+    void setListView(const QString& page, bool on) { store.setValue("library/listView-" + page, on); }
     /** The chosen game's art and details, next to the list. */
     bool details() const { return store.value("library/details", true).toBool(); }
     void setDetails(bool on) { store.setValue("library/details", on); }

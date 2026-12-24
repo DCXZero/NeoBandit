@@ -259,6 +259,7 @@ C buttons	C 键
 Right stick	右摇杆
 Keys on PlayStation and PSP	PlayStation 和 PSP 的按键
 Keys on Nintendo 64	Nintendo 64 的按键
+Keys on arcade games	街机游戏的按键
 Game	游戏
 Save states	已保存的状态
 Picture and sound	画面和声音
@@ -280,6 +281,7 @@ player %1	玩家 %1
 No gamepad connected	未连接手柄
 Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	点击一个按键，然后按下要使用的键。Shift+点击可添加第二个，右键点击则不设按键。
 Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	你的按键在所有主机上都相同，只是名称不同。PlayStation 和 PSP 的 ✕ ○ □ △，以及 Nintendo 64 的 A、B、Z 有各自的按键。
+Arcade games have their own keys for A to F.	街机游戏的 A 到 F 有各自的按键。
 What the app does while you play.	游戏时应用的操作。
 This console doesn't have it	此主机没有这个按键
 %1 has no key now.	%1 现在没有按键。

@@ -528,8 +528,12 @@ void Controls::send() {
             take(ofPad);
             turboHeld |= ofPad(Action::Turbo) > PRESSED;
         }
+        uint32_t byName = 0;
         for (int button = 0; button < RETROPAD_BUTTONS; button++) {
-            if (hasKeys(Action(button), keySet) && ofKeys(keyedAs(Action(button), keySet)) > 0) buttons |= bit(unsigned(button));
+            const auto key = keyedAs(Action(button), keySet);
+            if (!hasKeys(Action(button), keySet) || ofKeys(key) <= 0) continue;
+            // An arcade machine's A is always A: the game's remaps are for the places on a gamepad.
+            (isArcade(keySet) && key != Action(button) ? byName : buttons) |= bit(unsigned(button));
         }
         take(ofKeys);
         if (player == 0) {
@@ -537,7 +541,7 @@ void Controls::send() {
             turboHeld |= touched.turbo;
         }
         turbo.setTurboHeld(player, turboHeld);
-        buttons = withTurbo(player, remapped(player, buttons));
+        buttons = withTurbo(player, remapped(player, buttons) | byName);
 
         // As on Android: on controllers with a single cross or stick, either of the gamepad's or the keyboard's moves it.
         Stick dpad;

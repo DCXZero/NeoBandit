@@ -259,6 +259,7 @@ C buttons	C-knappar
 Right stick	Höger spak
 Keys on PlayStation and PSP	Tangenter på PlayStation och PSP
 Keys on Nintendo 64	Tangenter på Nintendo 64
+Keys on arcade games	Tangenter i arkadspel
 Game	Spel
 Save states	Sparade lägen
 Picture and sound	Bild och ljud
@@ -280,6 +281,7 @@ player %1	spelare %1
 No gamepad connected	Ingen handkontroll ansluten
 Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Klicka på en och tryck sedan på tangenten för den. Skift+klick lägger till en andra, högerklick lämnar den utan.
 Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Dina tangenter är desamma på alla konsoler, bara namnen ändras. PlayStation och PSP har egna tangenter för ✕ ○ □ △, och Nintendo 64 för A, B och Z.
+Arcade games have their own keys for A to F.	Arkadspel har egna tangenter för A till F.
 What the app does while you play.	Vad appen gör medan du spelar.
 This console doesn't have it	Den här konsolen har den inte
 %1 has no key now.	%1 har ingen tangent nu.

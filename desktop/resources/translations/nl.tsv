@@ -259,6 +259,7 @@ C buttons	C-knoppen
 Right stick	Rechterstick
 Keys on PlayStation and PSP	Toetsen op PlayStation en PSP
 Keys on Nintendo 64	Toetsen op Nintendo 64
+Keys on arcade games	Toetsen in arcadespellen
 Game	Game
 Save states	Savestates
 Picture and sound	Beeld en geluid
@@ -280,6 +281,7 @@ player %1	speler %1
 No gamepad connected	Geen gamepad verbonden
 Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Klik op een knop en druk op de toets ervoor. Shift+klik voegt een tweede toe, rechtsklikken laat hem leeg.
 Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Je toetsen zijn op elke console hetzelfde, alleen de namen veranderen. PlayStation en PSP hebben eigen toetsen voor ✕ ○ □ △, en Nintendo 64 voor A, B en Z.
+Arcade games have their own keys for A to F.	Arcadespellen hebben eigen toetsen voor A tot en met F.
 What the app does while you play.	Wat de app doet terwijl je speelt.
 This console doesn't have it	Deze console heeft dit niet
 %1 has no key now.	%1 heeft nu geen toets.

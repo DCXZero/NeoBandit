@@ -259,6 +259,7 @@ C buttons	כפתורי C
 Right stick	סטיק ימני
 Keys on PlayStation and PSP	מקשים ב-PlayStation וב-PSP
 Keys on Nintendo 64	מקשים ב-Nintendo 64
+Keys on arcade games	מקשים במשחקי ארקייד
 Game	משחק
 Save states	מצבים שמורים
 Picture and sound	תמונה וקול
@@ -280,6 +281,7 @@ player %1	שחקן %1
 No gamepad connected	אין בקר מחובר
 Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	לחצו על כפתור, ואז הקישו על המקש שלו. Shift+לחיצה מוסיף מקש שני, לחיצה ימנית משאירה אותו בלי מקש.
 Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	המקשים שלכם זהים בכל קונסולה, רק השמות משתנים. ל-PlayStation ול-PSP מקשים משלהם עבור ✕ ○ □ △, ול-Nintendo 64 עבור A, B ו-Z.
+Arcade games have their own keys for A to F.	למשחקי ארקייד מקשים משלהם עבור A עד F.
 What the app does while you play.	מה האפליקציה עושה בזמן שאתם משחקים.
 This console doesn't have it	אין את זה בקונסולה הזו
 %1 has no key now.	ל-%1 אין מקש עכשיו.

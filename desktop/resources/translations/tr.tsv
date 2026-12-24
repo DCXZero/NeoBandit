@@ -259,6 +259,7 @@ C buttons	C düğmeleri
 Right stick	Sağ çubuk
 Keys on PlayStation and PSP	PlayStation ve PSP tuşları
 Keys on Nintendo 64	Nintendo 64 tuşları
+Keys on arcade games	Arcade oyunlarında tuşlar
 Game	Oyun
 Save states	Durum kayıtları
 Picture and sound	Görüntü ve ses
@@ -280,6 +281,7 @@ player %1	oyuncu %1
 No gamepad connected	Bağlı oyun kolu yok
 Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Birine tıkla, sonra onun tuşuna bas. Shift+tıklama ikincisini ekler, sağ tıklama tuşsuz bırakır.
 Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Tuşların her konsolda aynıdır, yalnızca adlar değişir. PlayStation ve PSP'nin ✕ ○ □ △ için, Nintendo 64'ün de A, B ve Z için kendi tuşları vardır.
+Arcade games have their own keys for A to F.	Arcade oyunlarının A'dan F'ye kendi tuşları vardır.
 What the app does while you play.	Sen oynarken uygulamanın yaptıkları.
 This console doesn't have it	Bu konsolda yok
 %1 has no key now.	%1 için artık tuş yok.

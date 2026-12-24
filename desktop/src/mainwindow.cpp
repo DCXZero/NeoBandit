@@ -524,7 +524,7 @@ void MainWindow::createToolbar() {
     toolbar->addSeparator();
     button("controls", tl("Controls"), tl("Keys and gamepad buttons"), [this] { showSettings(true); });
     button("settings", tl("Settings"), tl("Settings"), [this] { showSettings(); });
-    gameButtons << button("fullscreen", tl("Full screen"), tl("Full screen"), [this] { setFullscreen(!fullscreen); });
+    fullscreenButton = button("fullscreen", tl("Full screen"), {}, [this] { setFullscreen(!fullscreen); });
     toolbar->setVisible(settings.toolbar());
 }
 
@@ -543,6 +543,7 @@ QWidget* MainWindow::createLibraryPage() {
     connect(sidebar, &QListWidget::currentItemChanged, this, [this](QListWidgetItem* item) {
         if (item == nullptr) return;
         filter->show(GameFilter::Kind(item->data(KIND_ROLE).toInt()), item->data(GROUP_ROLE).toString());
+        updateView();
         grid->scrollToTop();
         updateEmptyText();
     });
@@ -729,6 +730,7 @@ void MainWindow::updateSidebar() {
     if (sidebar->currentItem() == nullptr) {
         sidebar->setCurrentRow(0);
         filter->show(GameFilter::Kind::All);
+        updateView();
     }
 }
 
@@ -764,6 +766,7 @@ void MainWindow::updateActions() {
     keysAction->setShortcut(playing ? QKeySequence() : QKeySequence(Qt::Key_F1));
     fullscreenAction->setChecked(fullscreen);
     fullscreenAction->setEnabled(playing);
+    fullscreenButton->setToolTip(playing ? tl("Full screen") : tl("Full screen UI"));
     discButton->setVisible(playing && disks > 1);
     for (auto* button : gameButtons) button->setEnabled(playing);
     pauseButton->setIcon(icon(paused ? "play" : "pause"));
@@ -1165,7 +1168,7 @@ void MainWindow::showAbout() {
 }
 
 void MainWindow::setCoverSize(int size) {
-    if (settings.listView()) settings.setListCoverSize(size);
+    if (listView()) settings.setListCoverSize(size);
     else settings.setCoverSize(size);
     updateView();
     if (!sizeSlider->isVisible()) return;
@@ -1186,15 +1189,22 @@ void MainWindow::setCoverSize(int size) {
 
 void MainWindow::changeCoverSize(int by) { sizeSlider->setValue(sizeSlider->value() + by); }
 
+/** The one chosen at the side, for the settings. */
+QString MainWindow::libraryPage() const {
+    static const std::array PAGES = {"all", "favorites", "recent", "most-played", "discover", "systems"};
+    const auto* item = sidebar->currentItem();
+    return PAGES[item != nullptr ? size_t(item->data(KIND_ROLE).toInt()) : 0];
+}
+
 void MainWindow::setListView(bool on) {
-    settings.setListView(on);
+    settings.setListView(libraryPage(), on);
     updateView();
     if (grid->currentIndex().isValid()) grid->scrollTo(grid->currentIndex());
 }
 
 /** The grid or the list, with the covers of its size. */
 void MainWindow::updateView() {
-    const bool list = settings.listView();
+    const bool list = listView();
     (list ? listAction : gridAction)->setChecked(true);
     const int size = list ? settings.listCoverSize() : settings.coverSize();
     {
@@ -1210,7 +1220,7 @@ void MainWindow::updateView() {
 }
 
 void MainWindow::updateDetails() {
-    if (!settings.listView() || !settings.details()) return;
+    if (!listView() || !settings.details()) return;
     // There's always one to show.
     auto index = grid->currentIndex();
     if (!index.isValid()) index = filter->index(0, 0);
@@ -1893,8 +1903,12 @@ void MainWindow::nextFilter() {
 }
 
 void MainWindow::setFullscreen(bool full) {
-    // Only for games and its own UI: the library has the window's own maximize.
-    if (full == fullscreen || (full && !playing && !bigScreen->isOn())) return;
+    if (full == fullscreen) return;
+    // The library's is the UI made for it. Not while a game is starting.
+    if (full && !playing && !bigScreen->isOn()) {
+        if (launches == 0) setBigScreen(true);
+        return;
+    }
     // The way out of that one too.
     if (!full && bigScreen->isOn()) return setBigScreen(false);
     fullscreen = full;

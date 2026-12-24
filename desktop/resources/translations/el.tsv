@@ -259,6 +259,7 @@ C buttons	Κουμπιά C
 Right stick	Δεξιός μοχλός
 Keys on PlayStation and PSP	Πλήκτρα σε PlayStation και PSP
 Keys on Nintendo 64	Πλήκτρα σε Nintendo 64
+Keys on arcade games	Πλήκτρα σε παιχνίδια arcade
 Game	Παιχνίδι
 Save states	Αποθηκευμένες καταστάσεις
 Picture and sound	Εικόνα και ήχος
@@ -280,6 +281,7 @@ player %1	παίκτης %1
 No gamepad connected	Κανένα συνδεδεμένο χειριστήριο
 Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Κάντε κλικ σε ένα και μετά πατήστε το πλήκτρο του. Shift+κλικ προσθέτει δεύτερο, δεξί κλικ το αφήνει χωρίς.
 Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Τα πλήκτρα σας είναι ίδια σε κάθε κονσόλα, μόνο τα ονόματα αλλάζουν. Τα PlayStation και PSP έχουν δικά τους πλήκτρα για ✕ ○ □ △, και το Nintendo 64 για A, B και Z.
+Arcade games have their own keys for A to F.	Τα παιχνίδια arcade έχουν δικά τους πλήκτρα για A έως F.
 What the app does while you play.	Τι κάνει η εφαρμογή ενώ παίζετε.
 This console doesn't have it	Αυτή η κονσόλα δεν το έχει
 %1 has no key now.	%1: δεν έχει πλέον πλήκτρο.

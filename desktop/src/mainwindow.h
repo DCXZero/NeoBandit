@@ -176,6 +176,8 @@ private:
     void setFullscreen(bool full);
     void setCoverSize(int size);
     void changeCoverSize(int by);
+    QString libraryPage() const;
+    bool listView() const { return settings.listView(libraryPage()); }
     void setListView(bool on);
     void updateView();
     void updateDetails();
@@ -248,6 +250,8 @@ private:
     QAction* pauseAction = nullptr;
     QAction* systemFilterAction = nullptr;
     QAction* fullscreenAction = nullptr;
+    /** Full screen, or its UI in the library. */
+    QAction* fullscreenButton = nullptr;
     QAction* fastForwardAction = nullptr;
     QAction* gridAction = nullptr;
     QAction* listAction = nullptr;

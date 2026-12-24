@@ -67,6 +67,8 @@ public:
      *  [turbo]: its buttons with turbo on, as turboChanged() gave them. */
     void setGame(const lemuroid::catalog::GameSystem* system, const lemuroid::catalog::SystemCoreConfig* config,
                  lemuroid::input::Remaps remaps = {}, const std::string& turbo = {});
+    /** An FBNeo game with three punches and three kicks. It says it once it has started. */
+    void usePunchesAndKicks() { keySet = KeySet::FbneoSix; }
 
     /** The app's shortcut that a gamepad's button does in [event], and whether it was pressed or let go. */
     std::optional<std::pair<Action, bool>> shortcut(const SDL_Event& event);

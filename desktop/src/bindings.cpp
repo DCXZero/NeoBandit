@@ -25,6 +25,7 @@ constexpr std::array<Name, ACTIONS> NAMES = {{
     {"right_stick_left", later("Left")}, {"right_stick_right", later("Right")}, {"right_stick_up", later("Up")}, {"right_stick_down", later("Down")},
     {"playstation_cross", later("Cross")}, {"playstation_circle", later("Circle")}, {"playstation_square", later("Square")}, {"playstation_triangle", later("Triangle")},
     {"n64_a", later("A on Nintendo 64")}, {"n64_b", later("B on Nintendo 64")}, {"n64_z", later("Z on Nintendo 64")},
+    {"arcade_a", "A"}, {"arcade_b", "B"}, {"arcade_c", "C"}, {"arcade_d", "D"}, {"arcade_e", "E"}, {"arcade_f", "F"},
     {"menu", later("Game menu")}, {"fast_forward", later("Fast-forward (hold)")}, {"fast_forward_toggle", later("Fast-forward on/off")}, {"turbo", later("Turbo (hold)")}, {"save_state", later("Save state")}, {"load_state", later("Load state")},
     {"next_slot", later("Next state slot")}, {"screenshot", later("Screenshot")}, {"mute", later("Mute")}, {"next_filter", later("Next video filter")}, {"show_fps", later("Show FPS")},
     {"cheats", later("Cheats")}, {"pause", later("Pause")}, {"next_disc", later("Next disc")}, {"full_screen", later("Full screen")},
@@ -39,9 +40,14 @@ Bindings make(std::initializer_list<std::pair<Action, std::vector<int>>> list) {
 } // namespace
 
 const char* actionId(Action action) { return NAMES[size_t(action)].id; }
-QString actionName(Action action) { return tl(NAMES[size_t(action)].name); }
+QString actionName(Action action) {
+    const auto name = tl(NAMES[size_t(action)].name);
+    return action >= Action::ArcadeA && action <= Action::ArcadeF ? name + " (" + tl("Arcade") + ')' : name;
+}
 
 KeySet keySetOf(const std::string& systemId) {
+    if (systemId == "FBNEO") return KeySet::Fbneo;
+    if (systemId == "MAME2003PLUS") return KeySet::Mame;
     if (systemId == "PSX" || systemId == "PSP") return KeySet::PlayStation;
     return systemId == "N64" ? KeySet::Nintendo64 : KeySet::Common;
 }
@@ -76,6 +82,8 @@ const Bindings& defaultKeys() {
         {Action::Cross, {SDL_SCANCODE_Z, SDL_SCANCODE_K}}, {Action::Square, {SDL_SCANCODE_X, SDL_SCANCODE_J}},
         {Action::Circle, {SDL_SCANCODE_C, SDL_SCANCODE_L}}, {Action::Triangle, {SDL_SCANCODE_V, SDL_SCANCODE_I}},
         {Action::N64A, {SDL_SCANCODE_Z, SDL_SCANCODE_K}}, {Action::N64B, {SDL_SCANCODE_X, SDL_SCANCODE_J}}, {Action::N64Z, {SDL_SCANCODE_C, SDL_SCANCODE_L}},
+        {Action::ArcadeA, {SDL_SCANCODE_Z, SDL_SCANCODE_J}}, {Action::ArcadeB, {SDL_SCANCODE_X, SDL_SCANCODE_K}}, {Action::ArcadeC, {SDL_SCANCODE_C, SDL_SCANCODE_L}},
+        {Action::ArcadeD, {SDL_SCANCODE_V, SDL_SCANCODE_U}}, {Action::ArcadeE, {SDL_SCANCODE_B, SDL_SCANCODE_I}}, {Action::ArcadeF, {SDL_SCANCODE_N, SDL_SCANCODE_O}},
         {Action::L, {SDL_SCANCODE_Q}}, {Action::R, {SDL_SCANCODE_E}}, {Action::L2, {SDL_SCANCODE_1}}, {Action::R2, {SDL_SCANCODE_2}},
         {Action::L3, {SDL_SCANCODE_3}}, {Action::R3, {SDL_SCANCODE_4}},
         {Action::Start, {SDL_SCANCODE_RETURN, SDL_SCANCODE_KP_ENTER}}, {Action::Select, {SDL_SCANCODE_RSHIFT, SDL_SCANCODE_BACKSPACE}},

@@ -259,6 +259,7 @@ C buttons	Pulsanti C
 Right stick	Levetta destra
 Keys on PlayStation and PSP	Tasti su PlayStation e PSP
 Keys on Nintendo 64	Tasti su Nintendo 64
+Keys on arcade games	Tasti nei giochi arcade
 Game	Gioco
 Save states	Stati salvati
 Picture and sound	Immagine e audio
@@ -280,6 +281,7 @@ player %1	giocatore %1
 No gamepad connected	Nessun controller collegato
 Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Fai clic su uno, poi premi il tasto che vuoi. Maiusc+clic ne aggiunge un secondo, il clic destro lo lascia senza.
 Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	I tuoi tasti sono gli stessi su ogni console, cambiano solo i nomi. PlayStation e PSP hanno tasti propri per ✕ ○ □ △, e Nintendo 64 per A, B e Z.
+Arcade games have their own keys for A to F.	I giochi arcade hanno tasti propri per A fino a F.
 What the app does while you play.	Cosa fa l'app mentre giochi.
 This console doesn't have it	Questa console non ce l'ha
 %1 has no key now.	%1 ora non ha un tasto.
