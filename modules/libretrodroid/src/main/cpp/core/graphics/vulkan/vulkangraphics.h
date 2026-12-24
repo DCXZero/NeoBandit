@@ -147,7 +147,7 @@ private:
     VkSwapchainKHR windowImages = VK_NULL_HANDLE;
     std::vector<WindowImage> windowImageList;
     VkExtent2D windowSize {};
-    bool windowChanged = true;
+    bool windowChanged = true, surfaceLost = false;
 
     // Of a core that draws with Vulkan: what it gave with its last picture.
     retro_hw_render_interface_vulkan forCores {};

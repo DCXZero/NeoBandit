@@ -746,7 +746,14 @@ void VulkanGraphics::makeWindowImages() {
     }
     freeWindowImages();
     VkSurfaceCapabilitiesKHR can {};
-    VulkanDevice::check(vk.vkGetPhysicalDeviceSurfaceCapabilitiesKHR(device.gpu, device.surface, &can), "the window is gone");
+    auto result = vk.vkGetPhysicalDeviceSurfaceCapabilitiesKHR(device.gpu, device.surface, &can);
+    if (surfaceLost || result == VK_ERROR_SURFACE_LOST_KHR) {
+        // As PCSX2: some drivers take it away when the screen changes.
+        surfaceLost = false;
+        device.remakeSurface();
+        result = vk.vkGetPhysicalDeviceSurfaceCapabilitiesKHR(device.gpu, device.surface, &can);
+    }
+    VulkanDevice::check(result, "the window is gone");
     windowSize = can.currentExtent;
     if (windowSize.width == UINT32_MAX) {
         windowSize.width = std::clamp(screenWidth, can.minImageExtent.width, can.maxImageExtent.width);
@@ -780,8 +787,8 @@ void VulkanGraphics::makeWindowImages() {
 
     VkSwapchainCreateInfoKHR info {VK_STRUCTURE_TYPE_SWAPCHAIN_CREATE_INFO_KHR};
     info.surface = device.surface;
-    // As few as can be: each one waiting for the screen is a frame of delay.
-    info.minImageCount = std::max(can.minImageCount, 2u);
+    // One more than the driver keeps, as RetroArch and Eden: a late frame doesn't halve the frame rate.
+    info.minImageCount = can.minImageCount + 1;
     if (can.maxImageCount > 0) info.minImageCount = std::min(info.minImageCount, can.maxImageCount);
     info.imageFormat = format.format;
     info.imageColorSpace = format.colorSpace;
@@ -824,7 +831,8 @@ void VulkanGraphics::present() {
         constexpr uint64_t WAIT = 100'000'000;
         const auto result = vk.vkAcquireNextImageKHR(device.device, windowImages, WAIT, frame().acquired, VK_NULL_HANDLE, &index);
         ready = result == VK_SUCCESS || result == VK_SUBOPTIMAL_KHR;
-        if (result != VK_ERROR_OUT_OF_DATE_KHR) break;
+        surfaceLost = result == VK_ERROR_SURFACE_LOST_KHR;
+        if (result != VK_ERROR_OUT_OF_DATE_KHR && !surfaceLost) break;
         windowChanged = true;
     }
     if (!ready) {
@@ -858,6 +866,7 @@ void VulkanGraphics::present() {
         const std::lock_guard<std::recursive_mutex> lock(device.queueLock);
         const auto result = vk.vkQueuePresentKHR(device.queue, &info);
         if (result != VK_SUCCESS) windowChanged = true;
+        surfaceLost = result == VK_ERROR_SURFACE_LOST_KHR;
     }
     nextFrame();
 }

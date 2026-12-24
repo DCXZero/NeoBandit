@@ -104,6 +104,14 @@ void VulkanDevice::destroy() {
     }
 }
 
+void VulkanDevice::remakeSurface() {
+    vk.vkDestroySurfaceKHR(instance, surface, nullptr);
+    surface = window->createSurface(instance, vk.vkGetInstanceProcAddr);
+    VkBool32 shows = VK_FALSE;
+    if (surface != VK_NULL_HANDLE) vk.vkGetPhysicalDeviceSurfaceSupportKHR(gpu, queueFamily, surface, &shows);
+    if (!shows) throw std::runtime_error("Vulkan can't draw on the window any more");
+}
+
 // The instance
 
 VkInstance VulkanDevice::createInstanceForCore(void* self, const VkInstanceCreateInfo* info) {
