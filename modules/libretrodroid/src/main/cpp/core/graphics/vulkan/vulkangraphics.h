@@ -51,7 +51,7 @@ public:
 
     void setCoreScreen(unsigned, unsigned, bool, bool) override {}
     Picture* corePicture(unsigned width, unsigned height) override;
-    void skipCorePicture() override { takeCoreFrame(); }
+    void skipCorePicture() override;
     const retro_hw_render_interface* coreInterface() override;
     void startCoreFrame() override;
 
@@ -121,6 +121,13 @@ private:
     void nextFrame();
     /** The driver gave up. Not an exception: it may be inside the core's own calls. */
     void stopWorking(VkResult result);
+    /** Does [work]; its problems (no memory left...) stop the drawing instead of going on into the core's own calls. */
+    template<typename Work>
+    void orStop(Work work);
+    void changeScreen(unsigned width, unsigned height);
+    void drawNow(const Draw& draw);
+    void read(const Area& area, uint8_t* pixels);
+    void show();
 
     /** What came with the core's picture: used once, also if it isn't shown. */
     void takeCoreFrame();
@@ -133,7 +140,7 @@ private:
 
     VulkanDevice device;
     const VulkanFunctions& vk;
-    const bool vsync;
+    const bool forCore, vsync;
     std::atomic<bool> broken { false };
 
     VkDescriptorSetLayout setLayout = VK_NULL_HANDLE;
@@ -146,6 +153,8 @@ private:
     std::array<Frame, FRAMES> frames;
     std::atomic<uint32_t> current { 0 };
     bool recording = false;
+    /** The core ran in this frame's turn. */
+    bool coreRan = false;
     VkFramebuffer drawingOn = VK_NULL_HANDLE;
 
     Image screen;
@@ -156,6 +165,10 @@ private:
     std::vector<WindowImage> windowImageList;
     VkExtent2D windowSize {};
     bool windowChanged = true, surfaceLost = false;
+    /** The driver would like others, and got them once for this size: some never stop asking. */
+    bool madeAgain = false;
+    /** The window gives no pictures: nobody sees it. */
+    bool hidden = false;
     /** The one to draw on next, there once the semaphore says so. */
     std::optional<uint32_t> windowImage;
     VkSemaphore windowImageReady = VK_NULL_HANDLE;

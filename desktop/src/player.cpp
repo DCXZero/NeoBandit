@@ -430,7 +430,7 @@ void Player::doOpen(const Launch& launch) {
         // Asked for while the core loads.
         ::Environment::getInstance().setUsername(game->core->id == "MELONDS" ? launch.dsUsername : std::string());
         std::shared_ptr<const libretrodroid::VulkanWindow> window;
-        if (launch.vulkan && vulkanName != "") {
+        if (launch.vulkan && (vulkanName != "" || chosenCard != launch.graphicsCard)) {
             useScreen({});
             window = vulkanWindow(surface->winId(), vsync, launch.graphicsCard);
             if (!vulkanName || chosenCard != launch.graphicsCard) vulkanName = vulkanCard(*window);

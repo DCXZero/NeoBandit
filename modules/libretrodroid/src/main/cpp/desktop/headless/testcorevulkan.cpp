@@ -38,8 +38,8 @@ void check(VkResult result, const char* what) {
     F(vkAllocateCommandBuffers) F(vkAllocateMemory) F(vkBeginCommandBuffer) F(vkBindImageMemory) F(vkCmdClearColorImage) \
     F(vkCmdCopyImage) F(vkCmdPipelineBarrier) F(vkCreateCommandPool) F(vkCreateFence) F(vkCreateImage) F(vkCreateImageView) \
     F(vkCreateSemaphore) F(vkDestroyCommandPool) F(vkDestroyFence) F(vkDestroyImage) F(vkDestroyImageView) \
-    F(vkDestroySemaphore) F(vkDeviceWaitIdle) F(vkEndCommandBuffer) F(vkFreeMemory) F(vkGetImageMemoryRequirements) \
-    F(vkQueueSubmit) F(vkResetFences) F(vkWaitForFences)
+    F(vkDestroySemaphore) F(vkDeviceWaitIdle) F(vkEndCommandBuffer) F(vkFreeMemory) F(vkGetFenceStatus) F(vkGetImageMemoryRequirements) \
+    F(vkQueueSubmit) F(vkResetFences)
 #define DECLARE(name) PFN_##name name;
 DEVICE_FUNCTIONS(DECLARE)
 
@@ -251,7 +251,8 @@ void vulkanDraw(const float (&back)[4], const float (&front)[4], int x, int y, u
     auto& now = frames[vulkan->get_sync_index(handle)];
     vulkan->wait_sync_index(handle);
     if (!mode.commands) {
-        check(vkWaitForFences(vulkan->device, 1, &now.done, VK_TRUE, UINT64_MAX), "the fence failed");
+        // The app's turn for this index is over: so is what was given to the same queue before it.
+        check(vkGetFenceStatus(vulkan->device, now.done), "its turn came with its last frame still being drawn");
         vkResetFences(vulkan->device, 1, &now.done);
     }
     VkCommandBufferBeginInfo begin {VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};

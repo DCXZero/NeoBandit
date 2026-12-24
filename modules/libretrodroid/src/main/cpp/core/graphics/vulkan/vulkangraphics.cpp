@@ -21,6 +21,7 @@
 #include <cstring>
 #include <iterator>
 #include <stdexcept>
+#include <utility>
 
 #include "log.h"
 
@@ -49,6 +50,22 @@ static constexpr VkImageSubresourceRange WHOLE {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1,
 static constexpr VkImageSubresourceLayers WHOLE_LAYER {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
 static constexpr uint32_t SETS_PER_POOL = 64;
 
+template<typename Work>
+void VulkanGraphics::orStop(Work work) {
+    try {
+        work();
+    } catch (const std::exception& problem) {
+        LOGE("%s", problem.what());
+        broken = true;
+        {
+            // The driver may still work, and the core frees what it has without waiting any more.
+            const std::lock_guard<std::recursive_mutex> lock(device.queueLock);
+            vk.vkDeviceWaitIdle(device.device);
+        }
+        coreshield::crash();
+    }
+}
+
 // Pictures and shaders
 
 class VulkanGraphics::VulkanPicture : public Picture {
@@ -61,6 +78,10 @@ public:
     }
 
     void upload(const void* rows, size_t pitch) override {
+        if (image.image != VK_NULL_HANDLE) owner.orStop([&] { copyRows(rows, pitch); });
+    }
+
+    void copyRows(const void* rows, size_t pitch) {
         const size_t row = size_t(width) * bytesPerPixel;
         const auto [bytes, offset] = owner.room(row * height);
         for (unsigned y = 0; y < height; y++) std::memcpy(bytes + y * row, static_cast<const uint8_t*>(rows) + y * pitch, std::min(row, pitch));
@@ -227,35 +248,39 @@ VkPipeline VulkanGraphics::makePipeline(const VulkanShader& shader, bool blend) 
 std::unique_ptr<Picture> VulkanGraphics::createPicture(unsigned width, unsigned height, PixelFormat format, bool linear) {
     auto picture = std::make_unique<VulkanPicture>(*this, width, height, linear, false);
     if (format == PixelFormat::RGB565) picture->bytesPerPixel = 2;
-    picture->image = makeImage(width, height,
-        format == PixelFormat::RGB565 ? VK_FORMAT_R5G6B5_UNORM_PACK16 : format == PixelFormat::XRGB8888 ? VK_FORMAT_B8G8R8A8_UNORM : VK_FORMAT_R8G8B8A8_UNORM,
-        VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT, false);
-    picture->view = picture->image.view;
+    orStop([&] {
+        picture->image = makeImage(width, height,
+            format == PixelFormat::RGB565 ? VK_FORMAT_R5G6B5_UNORM_PACK16 : format == PixelFormat::XRGB8888 ? VK_FORMAT_B8G8R8A8_UNORM : VK_FORMAT_R8G8B8A8_UNORM,
+            VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT, false);
+        picture->view = picture->image.view;
+    });
     return picture;
 }
 
 std::unique_ptr<Picture> VulkanGraphics::createTarget(unsigned width, unsigned height, bool linear, bool mirrored) {
     auto picture = std::make_unique<VulkanPicture>(*this, width, height, linear, mirrored);
-    picture->image = makeImage(width, height, SCREEN_FORMAT,
-        VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT, true);
-    picture->view = picture->image.view;
-    // One may be read before it's drawn on (the colors around the game mix with those before).
-    const auto commands = this->commands();
-    endPass();
-    const VkClearColorValue nothing {};
-    barrier(picture->image.image, VK_IMAGE_LAYOUT_UNDEFINED, COPIED_TO, COPYING, 0, COPYING, VK_ACCESS_TRANSFER_WRITE_BIT);
-    vk.vkCmdClearColorImage(commands, picture->image.image, COPIED_TO, &nothing, 1, &WHOLE);
-    barrier(picture->image.image, COPIED_TO, READ, COPYING, VK_ACCESS_TRANSFER_WRITE_BIT, READING, VK_ACCESS_SHADER_READ_BIT);
+    orStop([&] {
+        picture->image = makeImage(width, height, SCREEN_FORMAT,
+            VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT, true);
+        picture->view = picture->image.view;
+        // One may be read before it's drawn on (the colors around the game mix with those before).
+        const auto commands = this->commands();
+        endPass();
+        const VkClearColorValue nothing {};
+        barrier(picture->image.image, VK_IMAGE_LAYOUT_UNDEFINED, COPIED_TO, COPYING, 0, COPYING, VK_ACCESS_TRANSFER_WRITE_BIT);
+        vk.vkCmdClearColorImage(commands, picture->image.image, COPIED_TO, &nothing, 1, &WHOLE);
+        barrier(picture->image.image, COPIED_TO, READ, COPYING, VK_ACCESS_TRANSFER_WRITE_BIT, READING, VK_ACCESS_SHADER_READ_BIT);
+    });
     return picture;
 }
 
 // Its start and end
 
 VulkanGraphics::VulkanGraphics(const VulkanWindow* window, const VulkanDevice::Negotiation* negotiation, bool forCore)
-    : device(window, negotiation, forCore), vk(device.vk), vsync(window == nullptr || window->vsync) {
+    : device(window, negotiation, forCore), vk(device.vk), forCore(forCore), vsync(window == nullptr || window->vsync) {
     try {
         makeFixedParts();
-        setScreenSize(1, 1);
+        changeScreen(1, 1);
     } catch (...) {
         destroy();
         throw;
@@ -527,6 +552,10 @@ void VulkanGraphics::barrier(VkImage image, VkImageLayout before, VkImageLayout 
 }
 
 void VulkanGraphics::setScreenSize(unsigned width, unsigned height) {
+    if (!isBroken()) orStop([&] { changeScreen(width, height); });
+}
+
+void VulkanGraphics::changeScreen(unsigned width, unsigned height) {
     width = std::max(width, 1u);
     height = std::max(height, 1u);
     if (width == screenWidth && height == screenHeight) return;
@@ -537,6 +566,7 @@ void VulkanGraphics::setScreenSize(unsigned width, unsigned height) {
     screenWidth = width;
     screenHeight = height;
     screenIsNew = windowChanged = true;
+    madeAgain = false;
 }
 
 void VulkanGraphics::startPass(VkRenderPass pass, VkFramebuffer on, unsigned width, unsigned height) {
@@ -568,7 +598,10 @@ void VulkanGraphics::endPass() {
 }
 
 void VulkanGraphics::draw(const Draw& draw) {
-    if (broken) return;
+    if (!isBroken()) orStop([&] { drawNow(draw); });
+}
+
+void VulkanGraphics::drawNow(const Draw& draw) {
     const auto& shader = static_cast<const VulkanShader&>(*draw.shader);
     const auto* picture = static_cast<const VulkanPicture*>(draw.picture);
     const auto* previous = draw.previous != nullptr ? static_cast<const VulkanPicture*>(draw.previous) : picture;
@@ -638,7 +671,12 @@ void VulkanGraphics::draw(const Draw& draw) {
 }
 
 void VulkanGraphics::readScreen(const Area& area, uint8_t* pixels) {
-    if (broken) return;
+    // Black, if it can't.
+    std::memset(pixels, 0, size_t(area.width) * area.height * 4);
+    if (!isBroken()) orStop([&] { read(area, pixels); });
+}
+
+void VulkanGraphics::read(const Area& area, uint8_t* pixels) {
     const size_t size = size_t(area.width) * area.height * 4;
     const auto copy = makeBuffer(size, VK_BUFFER_USAGE_TRANSFER_DST_BIT, VK_MEMORY_PROPERTY_HOST_CACHED_BIT);
     discard([this, copy] { freeBuffer(copy); });
@@ -722,6 +760,7 @@ void VulkanGraphics::stopWorking(VkResult result) {
 
 void VulkanGraphics::nextFrame() {
     current = (current + 1) % FRAMES;
+    coreRan = false;
     auto& next = frame();
     if (next.submitted) {
         auto result = vk.vkWaitForFences(device.device, 1, &next.done, VK_TRUE, UINT64_MAX);
@@ -840,11 +879,12 @@ void VulkanGraphics::takeWindowImage() {
             return;
         }
         if (windowImages == VK_NULL_HANDLE) return;
-        // Not forever: a hidden window may never be shown again.
-        constexpr uint64_t WAIT = 100'000'000;
+        // Not forever: a hidden window may never be shown again. The game goes on at about its speed.
+        const uint64_t WAIT = hidden ? 16'000'000 : 100'000'000;
         uint32_t index = 0;
         const auto result = vk.vkAcquireNextImageKHR(device.device, windowImages, WAIT, windowImageReady, VK_NULL_HANDLE, &index);
         if (result == VK_SUCCESS || result == VK_SUBOPTIMAL_KHR) windowImage = index;
+        hidden = result == VK_TIMEOUT;
         surfaceLost = result == VK_ERROR_SURFACE_LOST_KHR;
         if (result == VK_ERROR_DEVICE_LOST) stopWorking(result);
         if (result != VK_ERROR_OUT_OF_DATE_KHR && !surfaceLost) return;
@@ -861,7 +901,10 @@ void VulkanGraphics::waitForScreen() {
 }
 
 void VulkanGraphics::present() {
-    if (isBroken()) return;
+    if (!isBroken()) orStop([this] { show(); });
+}
+
+void VulkanGraphics::show() {
     if (windowChanged || !windowImage) {
         // Of the old size, if there is one.
         windowImage.reset();
@@ -903,7 +946,8 @@ void VulkanGraphics::present() {
     {
         const std::lock_guard<std::recursive_mutex> lock(device.queueLock);
         const auto result = vk.vkQueuePresentKHR(device.queue, &info);
-        if (result != VK_SUCCESS) windowChanged = true;
+        if (result == VK_SUBOPTIMAL_KHR) windowChanged = !std::exchange(madeAgain, true);
+        else if (result != VK_SUCCESS) windowChanged = true;
         surfaceLost = result == VK_ERROR_SURFACE_LOST_KHR;
         if (result == VK_ERROR_DEVICE_LOST) stopWorking(result);
     }
@@ -920,12 +964,18 @@ void VulkanGraphics::present() {
 const retro_hw_render_interface* VulkanGraphics::coreInterface() { return reinterpret_cast<const retro_hw_render_interface*>(&forCores); }
 
 void VulkanGraphics::startCoreFrame() {
-    // What the core gave with its last picture is used even if that one wasn't shown: its semaphores
-    // must be waited for, once.
-    if (!recording && waits.empty() && commandsBefore.empty() && signal == VK_NULL_HANDLE) return;
-    submit();
-    nextFrame();
+    orStop([this] {
+        // Its last frame ends here if it wasn't shown: what came with it is used, once (semaphores), and what
+        // the core gave to the graphics card itself is done when this frame's turn comes back.
+        if (recording || coreRan) {
+            submit();
+            nextFrame();
+        }
+        coreRan = forCore;
+    });
 }
+
+void VulkanGraphics::skipCorePicture() { orStop([this] { takeCoreFrame(); }); }
 
 void VulkanGraphics::takeCoreFrame() {
     commandsBefore.insert(commandsBefore.end(), coreCommands.begin(), coreCommands.end());
@@ -953,7 +1003,7 @@ void VulkanGraphics::takeCoreFrame() {
 }
 
 Picture* VulkanGraphics::corePicture(unsigned width, unsigned height) {
-    takeCoreFrame();
+    orStop([this] { takeCoreFrame(); });
     if (coreImage.image_view == VK_NULL_HANDLE || width == 0 || height == 0) return core.get();
     if (!core || core->width != width || core->height != height) core = std::make_unique<VulkanPicture>(*this, width, height, core && core->linear, false);
     core->view = coreImage.image_view;
