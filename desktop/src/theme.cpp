@@ -198,9 +198,9 @@ const char* const STYLE = R"(
     QLabel#sizeText { background: @raised; border: 1px solid @line; border-radius: 6px; padding: 4px 8px; }
     QListWidget#folders { border: 1px solid @line; border-radius: 6px; padding: 4px; }
     QTreeWidget { outline: 0; selection-background-color: @hover; selection-color: @text; }
-    QTreeWidget::item { min-height: 28px; padding: 0 4px; border: 0; color: @text; }
+    QTreeWidget::item { min-height: 28px; padding: 0 4px; border: 0; }
     QTreeWidget::item:selected { background: @hover; }
-    QTreeWidget#files::item { min-height: 24px; }
+    QTreeWidget#files::item { min-height: 24px; padding-right: 28px; }
     QListWidget#states { background: @window; outline: 0; }
     QSplitter::handle { background: @line; }
     QStatusBar { background: transparent; color: @muted; border-top: 1px solid @line; }

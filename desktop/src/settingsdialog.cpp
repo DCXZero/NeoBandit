@@ -893,13 +893,13 @@ QWidget* SettingsDialog::biosPage() {
         const auto* system = catalog::findSystemById(all[i].systemId);
         auto* item = new QTreeWidgetItem(tree, {QString::fromStdString(all[i].displayName()), system != nullptr ? systemName(*system) : QString(),
                                                 QString::fromStdString(all[i].description), status(i)});
-        if (detected[i]) item->setForeground(3, QColor(70, 170, 90));
+        const auto state = item->text(3);
+        if (state == "Found") item->setForeground(3, QColor(70, 170, 90));
+        else if (state == "Required") item->setForeground(3, QColor(225, 75, 75));
         else item->setForeground(3, palette().color(QPalette::PlaceholderText));
     }
-    // The description takes what the others leave.
-    auto* header = tree->header();
-    header->setStretchLastSection(false);
-    for (int column = 0; column < 4; column++) header->setSectionResizeMode(column, column == 2 ? QHeaderView::Stretch : QHeaderView::ResizeToContents);
+    // Each as wide as what it has; the last one takes the rest.
+    for (int column = 0; column < 3; column++) tree->header()->setSectionResizeMode(column, QHeaderView::ResizeToContents);
     layout->addWidget(tree, 1);
     auto* open = new QPushButton("Open the BIOS folder");
     connect(open, &QPushButton::clicked, this, [this] { QDesktopServices::openUrl(QUrl::fromLocalFile(QString::fromStdString(data.bios()))); });
