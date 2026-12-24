@@ -147,6 +147,8 @@ public:
 
     /** NeoBandit: the joypad buttons the core says the game uses on the first port (RETRO_DEVICE_ID_JOYPAD_*). */
     std::vector<unsigned> getJoypadButtons() const;
+    /** NeoBandit: an FBNeo game with three punches and three kicks, which it puts in two rows. */
+    bool hasPunchesAndKicks() const;
 
 private:
     bool environment_handle_set_variables(const struct retro_variable* received);
@@ -208,6 +210,7 @@ private:
     mutable std::mutex controllersLock;
 
     std::vector<unsigned> joypadButtons;
+    bool punchesAndKicks = false;
     // Filled on the emulation thread, read from the app's.
     mutable std::mutex joypadButtonsLock;
 };

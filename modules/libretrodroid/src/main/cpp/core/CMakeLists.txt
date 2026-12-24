@@ -11,6 +11,7 @@ add_library(libretrodroid_core STATIC
         graphics/graphics.cpp
         graphics/opengl/glgraphics.cpp
         audio.cpp
+        timestretch.cpp
         resamplers/linearresampler.cpp
         resamplers/sincresampler.cpp
         fpssync.cpp

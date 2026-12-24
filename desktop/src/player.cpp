@@ -22,6 +22,7 @@
 #include "gl.h"
 #include "graphics/opengl/glgraphics.h"
 #include "graphics/vulkan/vulkangraphics.h"
+#include "input/controllers.h"
 #include "libretrodroid.h"
 #include "platform_sdl.h"
 #include "remapfile.h"

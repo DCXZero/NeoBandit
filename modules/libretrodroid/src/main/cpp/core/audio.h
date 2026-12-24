@@ -21,10 +21,12 @@
 #include <atomic>
 #include <memory>
 #include <mutex>
+#include <vector>
 
 #include "audiobuffer.h"
 #include "audiooutput.h"
 #include "resamplers/linearresampler.h"
+#include "timestretch.h"
 
 namespace libretrodroid {
 
@@ -55,6 +57,7 @@ public:
 
 public:
     void write(const int16_t *data, size_t frames);
+    /** NeoBandit: how many times faster the game runs. Its sound keeps its pitch: parts of it are left out. */
     void setPlaybackSpeed(const double newPlaybackSpeed);
     void setVolume(float newVolume);
 
@@ -91,6 +94,10 @@ private:
 
     double framesToSubmit = 0.0;
     double errorIntegral = 0.0;
+
+    /** Of the emulation thread, like what it gives. */
+    TimeStretch timeStretch;
+    std::vector<int16_t> stretched;
 
     std::atomic<double> playbackSpeed { 1.0 };
     std::atomic<float> volume { 1.0f };

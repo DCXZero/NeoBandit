@@ -45,6 +45,11 @@ target_link_libraries(input-test libretrodroid_core ${GLES_LIBRARY} ${CMAKE_DL_L
 add_executable(print-shaders ../core/graphics/vulkan/printshaders.cpp platform_linux.cpp)
 target_link_libraries(print-shaders libretrodroid_core ${EGL_LIBRARY} ${GLES_LIBRARY} ${CMAKE_DL_LIBS} pthread)
 
+# Fast-forward's sound.
+add_executable(stretch-test headless/stretchtest.cpp)
+target_compile_options(stretch-test PRIVATE -Wall -Wextra)
+target_link_libraries(stretch-test libretrodroid_core ${GLES_LIBRARY} ${CMAKE_DL_LIBS} pthread)
+
 target_link_libraries(lemuroid-headless
         libretrodroid_core
         ${EGL_LIBRARY}

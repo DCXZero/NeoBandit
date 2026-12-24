@@ -67,9 +67,11 @@ finish_checks() {
     failures=$((failures + checks - $(cat "$CHECKS"/*/result | grep -c '^ok ')))
 }
 
-if output=$("$BUILD/input-test" 2>&1); then echo "ok    input"; else
-    echo "FAIL  input"; echo "$output"; failures=$((failures + 1))
-fi
+for test in input stretch; do
+    if output=$("$BUILD/$test-test" 2>&1); then echo "ok    $test"; else
+        echo "FAIL  $test"; echo "$output"; failures=$((failures + 1))
+    fi
+done
 
 # The test core (testcore.cpp): unusual but allowed behaviour, at normal speed and fast-forward.
 TEST=(--core "$BUILD/lemuroid-test-core.so" --frames 120 --expect-picture --expect-audio --expect-fps 50

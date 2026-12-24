@@ -25,7 +25,7 @@
 
 namespace libretrodroid {
 
-Audio::Audio(int32_t sampleRate, double refreshRate, bool preferLowLatencyAudio) {
+Audio::Audio(int32_t sampleRate, double refreshRate, bool preferLowLatencyAudio) : timeStretch(sampleRate) {
     LOGI("Audio initialization has been called with input sample rate %d", sampleRate);
 
     contentRefreshRate = refreshRate;
@@ -96,7 +96,21 @@ void Audio::write(const int16_t *data, size_t frames) {
     std::lock_guard<std::mutex> lock(buffersMutex);
     // No output (it couldn't be opened): the sound is dropped.
     if (fifoBuffer == nullptr) return;
-    fifoBuffer->write(data, static_cast<int32_t>(frames));
+    const double speed = playbackSpeed.load();
+    if (speed == 1.0 && !timeStretch.active()) {
+        fifoBuffer->write(data, static_cast<int32_t>(frames));
+        return;
+    }
+    stretched.clear();
+    if (speed > 1.0) {
+        // Half full when all goes well. With less, the device doesn't reach the speed: more of the
+        // sound is kept, instead of leaving gaps in it.
+        const double full = 2.0 * fifoBuffer->getFramesAvailable() / fifoBuffer->getCapacityInFrames();
+        timeStretch.process(data, frames, speed * std::min(full, 1.25), stretched);
+    } else {
+        timeStretch.finish(data, frames, stretched);
+    }
+    fifoBuffer->write(stretched.data(), static_cast<int32_t>(stretched.size() / 2));
 }
 
 void Audio::setPlaybackSpeed(const double newPlaybackSpeed) {
@@ -116,7 +130,7 @@ void Audio::render(int16_t* outputArray, int32_t numFrames) {
     }
 
     double dynamicBufferFactor = computeDynamicBufferConversionFactor(0.001 * numFrames);
-    double finalConversionFactor = baseConversionFactor * dynamicBufferFactor * playbackSpeed.load();
+    double finalConversionFactor = baseConversionFactor * dynamicBufferFactor;
 
     // When using low-latency stream, numFrames is very low (~100) and the dynamic buffer scaling doesn't work with rounding.
     // By keeping track of the "fractional" frames we can keep the error smaller.
@@ -124,8 +138,7 @@ void Audio::render(int16_t* outputArray, int32_t numFrames) {
     int32_t currentFramesToSubmit = std::round(framesToSubmit);
     framesToSubmit -= currentFramesToSubmit;
 
-    // NeoBandit: at high fast-forward speeds (x6, x8) more frames are asked for than the buffer
-    // holds: the rest is skipped (it was written past the buffer's end before).
+    // NeoBandit: never more than the buffer holds.
     currentFramesToSubmit = std::clamp(currentFramesToSubmit, 0, temporaryAudioBufferFrames);
     if (currentFramesToSubmit == 0) {
         // Nothing to resample from (the resampler needs at least one frame).
