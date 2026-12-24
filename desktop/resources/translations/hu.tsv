@@ -29,7 +29,6 @@ Removed from favorites	Eltávolítva a kedvencekből
 Desktop version	Asztali verzió
 Close NeoBandit	A NeoBandit bezárása
 This game isn't there any more	Ez a játék már nincs ott
-Play	Játék
 Restart from the beginning	Újrakezdés az elejétől
 Name of %1	%1 neve
 Artwork for %1	%1 képe
@@ -53,7 +52,6 @@ All of RetroArch's cheats are already here.	A RetroArch minden csalása már itt
 Restored 1 cheat.	1 csalás visszaállítva.
 Restored %1 cheats.	%1 csalás visszaállítva.
 Looking for cheats	Csalások keresése
-Options	Lehetőségek
 Add a cheat	Csalás hozzáadása
 The cheats couldn't be saved. They'll be here until the game is closed.	A csalásokat nem sikerült menteni. A játék bezárásáig itt maradnak.
 Delete "%1"?	Törlöd ezt: „%1”?
@@ -63,8 +61,6 @@ Name of the cheat	A csalás neve
 Its code, with + between lines	A kódja, a sorok között + jellel
 This cheat is already here.	Ez a csalás már itt van.
 FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	Az FBNeo nem ismer csalást ehhez a játékhoz, vagy indításkor nem sikerült letölteni.
-Continue	Folytatás
-Games you haven't played, others each day	Játékok, amelyekkel még nem játszottál, minden nap mások
 Space	Szóköz
 Clear	Törlés
 1 game	1 játék
@@ -73,10 +69,6 @@ Search your games	Keresés a játékaid között
 No games with that name	Nincs ilyen nevű játék
 Type	Beírás
 Change	Módosítás
-Choose	Kiválasztás
-Favorite	Kedvenc
-View	Nézet
-Open	Megnyitás
 All games	Minden játék
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	A játékot újra kell indítani. A Vulkant nem támogató magok továbbra is OpenGL-t használnak, a rendszer által választott kártyán.
 Cross	Kereszt

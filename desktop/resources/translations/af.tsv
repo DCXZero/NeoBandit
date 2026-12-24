@@ -29,7 +29,6 @@ Removed from favorites	Uit gunstelinge verwyder
 Desktop version	Rekenaarweergawe
 Close NeoBandit	Maak NeoBandit toe
 This game isn't there any more	Hierdie speletjie is nie meer daar nie
-Play	Speel
 Restart from the beginning	Begin weer van voor af
 Name of %1	Naam van %1
 Artwork for %1	Prent vir %1
@@ -53,7 +52,6 @@ All of RetroArch's cheats are already here.	Al RetroArch se kodes is reeds hier.
 Restored 1 cheat.	1 kode herstel.
 Restored %1 cheats.	%1 kodes herstel.
 Looking for cheats	Soek tans kodes
-Options	Opsies
 Add a cheat	Voeg 'n kode by
 The cheats couldn't be saved. They'll be here until the game is closed.	Die kodes kon nie gestoor word nie. Hulle sal hier wees totdat die speletjie toegemaak word.
 Delete "%1"?	Skrap "%1"?
@@ -63,8 +61,6 @@ Name of the cheat	Naam van die kode
 Its code, with + between lines	Die kode, met + tussen lyne
 This cheat is already here.	Hierdie kode is reeds hier.
 FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo het geen kodes vir hierdie speletjie nie, of hulle kon nie afgelaai word toe dit begin het nie.
-Continue	Gaan voort
-Games you haven't played, others each day	Speletjies wat jy nog nie gespeel het nie, elke dag ander
 Space	Spasie
 Clear	Maak skoon
 1 game	1 speletjie
@@ -73,10 +69,6 @@ Search your games	Soek jou speletjies
 No games with that name	Geen speletjies met daardie naam nie
 Type	Tik
 Change	Verander
-Choose	Kies
-Favorite	Gunsteling
-View	Aansig
-Open	Maak oop
 All games	Alle speletjies
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Die speletjie moet herbegin. Kerne wat nie Vulkan kan gebruik nie, gebruik steeds OpenGL, op die kaart wat die stelsel kies.
 Cross	Kruis

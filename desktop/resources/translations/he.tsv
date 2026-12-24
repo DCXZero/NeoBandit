@@ -29,7 +29,6 @@ Removed from favorites	הוסר מהמועדפים
 Desktop version	גרסת מחשב
 Close NeoBandit	סגירת NeoBandit
 This game isn't there any more	המשחק הזה כבר לא נמצא שם
-Play	הפעלה
 Restart from the beginning	התחלה מחדש מההתחלה
 Name of %1	שם עבור %1
 Artwork for %1	תמונה עבור %1
@@ -53,7 +52,6 @@ All of RetroArch's cheats are already here.	כל הצ'יטים של RetroArch כ
 Restored 1 cheat.	צ'יט אחד שוחזר.
 Restored %1 cheats.	%1 צ'יטים שוחזרו.
 Looking for cheats	מתבצע חיפוש צ'יטים
-Options	אפשרויות
 Add a cheat	הוספת צ'יט
 The cheats couldn't be saved. They'll be here until the game is closed.	לא ניתן היה לשמור את הצ'יטים. הם יישארו כאן עד לסגירת המשחק.
 Delete "%1"?	למחוק את "%1"?
@@ -63,8 +61,6 @@ Name of the cheat	שם הצ'יט
 Its code, with + between lines	הקוד שלו, עם + בין השורות
 This cheat is already here.	הצ'יט הזה כבר כאן.
 FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	ל-FBNeo אין צ'יטים למשחק הזה, או שלא ניתן היה להוריד אותם בהפעלה.
-Continue	המשך
-Games you haven't played, others each day	משחקים שעוד לא שיחקתם בהם, אחרים בכל יום
 Space	רווח
 Clear	ניקוי
 1 game	משחק אחד
@@ -73,10 +69,6 @@ Search your games	חיפוש במשחקים שלכם
 No games with that name	אין משחקים בשם הזה
 Type	הקלדה
 Change	שינוי
-Choose	בחירה
-Favorite	מועדף
-View	תצוגה
-Open	פתיחה
 All games	כל המשחקים
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	נדרשת הפעלה מחדש של המשחק. ליבות שלא תומכות ב-Vulkan ממשיכות להשתמש ב-OpenGL, בכרטיס שהמערכת בוחרת.
 Cross	איקס

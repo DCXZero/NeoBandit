@@ -29,7 +29,6 @@ Removed from favorites	Poistettu suosikeista
 Desktop version	Työpöytäversio
 Close NeoBandit	Sulje NeoBandit
 This game isn't there any more	Tämä peli ei ole enää siellä
-Play	Pelaa
 Restart from the beginning	Aloita alusta
 Name of %1	Nimi: %1
 Artwork for %1	Kuva: %1
@@ -53,7 +52,6 @@ All of RetroArch's cheats are already here.	Kaikki RetroArchin huijauskoodit ova
 Restored 1 cheat.	1 huijauskoodi palautettu.
 Restored %1 cheats.	%1 huijauskoodia palautettu.
 Looking for cheats	Etsitään huijauskoodeja
-Options	Valinnat
 Add a cheat	Lisää huijauskoodi
 The cheats couldn't be saved. They'll be here until the game is closed.	Huijauskoodeja ei voitu tallentaa. Ne ovat täällä, kunnes peli suljetaan.
 Delete "%1"?	Poistetaanko ”%1”?
@@ -63,8 +61,6 @@ Name of the cheat	Huijauskoodin nimi
 Its code, with + between lines	Sen koodi, rivien välissä +
 This cheat is already here.	Tämä huijauskoodi on jo täällä.
 FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeossa ei ole huijauskoodeja tähän peliin, tai niitä ei voitu ladata käynnistyksessä.
-Continue	Jatka
-Games you haven't played, others each day	Pelejä, joita et ole pelannut, joka päivä eri
 Space	Välilyönti
 Clear	Tyhjennä
 1 game	1 peli
@@ -73,10 +69,6 @@ Search your games	Etsi peleistäsi
 No games with that name	Ei tämän nimisiä pelejä
 Type	Kirjoita
 Change	Muuta
-Choose	Valitse
-Favorite	Suosikki
-View	Näkymä
-Open	Avaa
 All games	Kaikki pelit
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Peli on käynnistettävä uudelleen. Ytimet, jotka eivät tue Vulkania, käyttävät yhä OpenGL:ää järjestelmän valitsemalla kortilla.
 Cross	Risti

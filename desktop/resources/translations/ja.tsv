@@ -29,7 +29,6 @@ Removed from favorites	お気に入りから削除しました
 Desktop version	デスクトップ版
 Close NeoBandit	NeoBandit を終了
 This game isn't there any more	このゲームはもうそこにありません
-Play	プレイ
 Restart from the beginning	最初からやり直す
 Name of %1	%1 の名前
 Artwork for %1	%1 の画像
@@ -53,7 +52,6 @@ All of RetroArch's cheats are already here.	RetroArch のチートはすべて�
 Restored 1 cheat.	チートを 1 件復元しました。
 Restored %1 cheats.	チートを %1 件復元しました。
 Looking for cheats	チートを検索中
-Options	オプション
 Add a cheat	チートを追加
 The cheats couldn't be saved. They'll be here until the game is closed.	チートを保存できませんでした。ゲームを終了するまでここに残ります。
 Delete "%1"?	「%1」を削除しますか？
@@ -63,8 +61,6 @@ Name of the cheat	チートの名前
 Its code, with + between lines	コード（行の間は + で区切る）
 This cheat is already here.	このチートはすでにあります。
 FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo にこのゲームのチートがないか、起動時にダウンロードできませんでした。
-Continue	続ける
-Games you haven't played, others each day	まだ遊んでいないゲーム（毎日変わります）
 Space	スペース
 Clear	消去
 1 game	1 本のゲーム
@@ -73,10 +69,6 @@ Search your games	ゲームを検索
 No games with that name	その名前のゲームはありません
 Type	入力
 Change	変更
-Choose	選択
-Favorite	お気に入り
-View	表示
-Open	開く
 All games	すべてのゲーム
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	ゲームの再起動が必要です。Vulkan を使えないコアは、システムが選ぶカードで OpenGL を使います。
 Cross	バツ

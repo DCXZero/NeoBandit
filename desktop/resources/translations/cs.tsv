@@ -29,7 +29,6 @@ Removed from favorites	Odebráno z oblíbených
 Desktop version	Verze pro počítač
 Close NeoBandit	Zavřít NeoBandit
 This game isn't there any more	Tato hra už tam není
-Play	Hrát
 Restart from the beginning	Začít od začátku
 Name of %1	Název: %1
 Artwork for %1	Obrázek: %1
@@ -53,7 +52,6 @@ All of RetroArch's cheats are already here.	Všechny cheaty z RetroArch už tu j
 Restored 1 cheat.	Obnoven 1 cheat.
 Restored %1 cheats.	Obnovené cheaty: %1.
 Looking for cheats	Hledání cheatů
-Options	Možnosti
 Add a cheat	Přidat cheat
 The cheats couldn't be saved. They'll be here until the game is closed.	Cheaty se nepodařilo uložit. Zůstanou tu do zavření hry.
 Delete "%1"?	Smazat „%1“?
@@ -63,8 +61,6 @@ Name of the cheat	Název cheatu
 Its code, with + between lines	Jeho kód, s + mezi řádky
 This cheat is already here.	Tento cheat už tu je.
 FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo pro tuto hru nemá cheaty, nebo je při spuštění nešlo stáhnout.
-Continue	Pokračovat
-Games you haven't played, others each day	Hry, které jste ještě nehráli, každý den jiné
 Space	Mezerník
 Clear	Vymazat
 1 game	1 hra
@@ -73,10 +69,6 @@ Search your games	Hledat ve vašich hrách
 No games with that name	Žádné hry s tímto názvem
 Type	Psát
 Change	Změnit
-Choose	Vybrat
-Favorite	Oblíbená
-View	Zobrazení
-Open	Otevřít
 All games	Všechny hry
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Vyžaduje restart hry. Jádra, která neumí Vulkan, dál používají OpenGL na kartě, kterou zvolí systém.
 Cross	Křížek

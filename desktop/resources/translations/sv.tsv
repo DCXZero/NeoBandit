@@ -29,7 +29,6 @@ Removed from favorites	Borttagen från favoriter
 Desktop version	Skrivbordsversion
 Close NeoBandit	Stäng NeoBandit
 This game isn't there any more	Det här spelet finns inte kvar
-Play	Spela
 Restart from the beginning	Starta om från början
 Name of %1	Namn på %1
 Artwork for %1	Bild för %1
@@ -53,7 +52,6 @@ All of RetroArch's cheats are already here.	Allt fusk från RetroArch finns reda
 Restored 1 cheat.	1 fusk återställt.
 Restored %1 cheats.	%1 fusk återställda.
 Looking for cheats	Letar efter fusk
-Options	Alternativ
 Add a cheat	Lägg till ett fusk
 The cheats couldn't be saved. They'll be here until the game is closed.	Fusken kunde inte sparas. De finns här tills spelet stängs.
 Delete "%1"?	Ta bort "%1"?
@@ -63,8 +61,6 @@ Name of the cheat	Fuskets namn
 Its code, with + between lines	Dess kod, med + mellan raderna
 This cheat is already here.	Det här fusket finns redan här.
 FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo har inget fusk för det här spelet, eller så kunde det inte hämtas när det startade.
-Continue	Fortsätt
-Games you haven't played, others each day	Spel du inte har spelat, andra varje dag
 Space	Mellanslag
 Clear	Rensa
 1 game	1 spel
@@ -73,10 +69,6 @@ Search your games	Sök bland dina spel
 No games with that name	Inga spel med det namnet
 Type	Skriv
 Change	Ändra
-Choose	Välj
-Favorite	Favorit
-View	Vy
-Open	Öppna
 All games	Alla spel
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Spelet måste startas om. Cores som inte kan använda Vulkan använder fortfarande OpenGL, på det kort som systemet väljer.
 Cross	Kryss

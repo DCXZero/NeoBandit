@@ -29,7 +29,6 @@ Removed from favorites	Đã xóa khỏi mục yêu thích
 Desktop version	Bản máy tính
 Close NeoBandit	Đóng NeoBandit
 This game isn't there any more	Trò chơi này không còn ở đó
-Play	Chơi
 Restart from the beginning	Bắt đầu lại từ đầu
 Name of %1	Tên của %1
 Artwork for %1	Hình của %1
@@ -53,7 +52,6 @@ All of RetroArch's cheats are already here.	Mọi mã gian lận của RetroArch
 Restored 1 cheat.	Đã khôi phục 1 mã.
 Restored %1 cheats.	Đã khôi phục %1 mã.
 Looking for cheats	Đang tìm mã gian lận
-Options	Tùy chọn
 Add a cheat	Thêm mã gian lận
 The cheats couldn't be saved. They'll be here until the game is closed.	Không lưu được mã gian lận. Chúng sẽ ở đây đến khi đóng trò chơi.
 Delete "%1"?	Xóa “%1”?
@@ -63,8 +61,6 @@ Name of the cheat	Tên mã gian lận
 Its code, with + between lines	Mã của nó, với + giữa các dòng
 This cheat is already here.	Mã gian lận này đã có ở đây.
 FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo không có mã cho trò chơi này, hoặc không tải xuống được khi khởi động.
-Continue	Tiếp tục
-Games you haven't played, others each day	Những trò chơi bạn chưa chơi, mỗi ngày một khác
 Space	Dấu cách
 Clear	Xóa hết
 1 game	1 trò chơi
@@ -73,10 +69,6 @@ Search your games	Tìm trong trò chơi của bạn
 No games with that name	Không có trò chơi nào tên này
 Type	Nhập
 Change	Thay đổi
-Choose	Chọn
-Favorite	Yêu thích
-View	Kiểu xem
-Open	Mở
 All games	Tất cả trò chơi
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Cần khởi động lại trò chơi. Lõi không dùng được Vulkan vẫn dùng OpenGL, trên card do hệ thống chọn.
 Cross	Chữ thập

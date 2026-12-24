@@ -29,7 +29,6 @@ Removed from favorites	Favorilerden kaldırıldı
 Desktop version	Masaüstü sürümü
 Close NeoBandit	NeoBandit'i kapat
 This game isn't there any more	Bu oyun artık orada değil
-Play	Oyna
 Restart from the beginning	Baştan başlat
 Name of %1	%1 için ad
 Artwork for %1	%1 için resim
@@ -53,7 +52,6 @@ All of RetroArch's cheats are already here.	RetroArch hilelerinin hepsi zaten bu
 Restored 1 cheat.	1 hile geri yüklendi.
 Restored %1 cheats.	%1 hile geri yüklendi.
 Looking for cheats	Hileler aranıyor
-Options	Seçenekler
 Add a cheat	Hile ekle
 The cheats couldn't be saved. They'll be here until the game is closed.	Hileler kaydedilemedi. Oyun kapanana kadar burada kalacaklar.
 Delete "%1"?	“%1” silinsin mi?
@@ -63,8 +61,6 @@ Name of the cheat	Hilenin adı
 Its code, with + between lines	Kodu, satırlar arasında + ile
 This cheat is already here.	Bu hile zaten burada.
 FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo'da bu oyun için hile yok veya başlarken indirilemedi.
-Continue	Devam et
-Games you haven't played, others each day	Oynamadığın oyunlar, her gün farklı
 Space	Boşluk
 Clear	Temizle
 1 game	1 oyun
@@ -73,10 +69,6 @@ Search your games	Oyunlarında ara
 No games with that name	Bu adda oyun yok
 Type	Yaz
 Change	Değiştir
-Choose	Seç
-Favorite	Favori
-View	Görünüm
-Open	Aç
 All games	Tüm oyunlar
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Oyunun yeniden başlatılması gerekir. Vulkan kullanamayan çekirdekler, sistemin seçtiği kartta OpenGL kullanmayı sürdürür.
 Cross	Çarpı

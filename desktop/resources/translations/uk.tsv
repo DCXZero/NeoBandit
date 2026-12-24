@@ -29,7 +29,6 @@ Removed from favorites	Видалено з обраного
 Desktop version	Версія для комп'ютера
 Close NeoBandit	Закрити NeoBandit
 This game isn't there any more	Цієї гри там більше немає
-Play	Грати
 Restart from the beginning	Почати спочатку
 Name of %1	Назва: %1
 Artwork for %1	Зображення: %1
@@ -53,7 +52,6 @@ All of RetroArch's cheats are already here.	Усі чити RetroArch уже т�
 Restored 1 cheat.	Відновлено 1 чит.
 Restored %1 cheats.	Відновлено читів: %1.
 Looking for cheats	Пошук читів
-Options	Параметри
 Add a cheat	Додати чит
 The cheats couldn't be saved. They'll be here until the game is closed.	Не вдалося зберегти чити. Вони будуть тут, доки гру не закрито.
 Delete "%1"?	Видалити «%1»?
@@ -63,8 +61,6 @@ Name of the cheat	Назва чита
 Its code, with + between lines	Його код, з + між рядками
 This cheat is already here.	Цей чит уже тут.
 FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo не має читів для цієї гри, або їх не вдалося завантажити під час запуску.
-Continue	Продовжити
-Games you haven't played, others each day	Ігри, у які ви ще не грали, щодня інші
 Space	Пробіл
 Clear	Очистити
 1 game	1 гра
@@ -73,10 +69,6 @@ Search your games	Пошук серед ваших ігор
 No games with that name	Немає ігор із такою назвою
 Type	Ввести
 Change	Змінити
-Choose	Вибрати
-Favorite	Обране
-View	Вигляд
-Open	Відкрити
 All games	Усі ігри
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Потрібен перезапуск гри. Ядра без підтримки Vulkan і далі використовують OpenGL на відеокарті, яку вибере система.
 Cross	Хрестик

@@ -29,7 +29,6 @@ Removed from favorites	Verwijderd uit favorieten
 Desktop version	Desktopversie
 Close NeoBandit	NeoBandit sluiten
 This game isn't there any more	Deze game is er niet meer
-Play	Spelen
 Restart from the beginning	Opnieuw vanaf het begin
 Name of %1	Naam van %1
 Artwork for %1	Afbeelding voor %1
@@ -53,7 +52,6 @@ All of RetroArch's cheats are already here.	Alle cheats van RetroArch staan hier
 Restored 1 cheat.	1 cheat hersteld.
 Restored %1 cheats.	%1 cheats hersteld.
 Looking for cheats	Cheats zoeken
-Options	Opties
 Add a cheat	Cheat toevoegen
 The cheats couldn't be saved. They'll be here until the game is closed.	De cheats konden niet worden opgeslagen. Ze blijven hier tot de game wordt gesloten.
 Delete "%1"?	"%1" verwijderen?
@@ -63,8 +61,6 @@ Name of the cheat	Naam van de cheat
 Its code, with + between lines	De code, met + tussen de regels
 This cheat is already here.	Deze cheat staat hier al.
 FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo heeft geen cheats voor deze game, of ze konden bij het starten niet worden gedownload.
-Continue	Doorgaan
-Games you haven't played, others each day	Games die je nog niet hebt gespeeld, elke dag andere
 Space	Spatie
 Clear	Wissen
 1 game	1 game
@@ -73,10 +69,6 @@ Search your games	Je games doorzoeken
 No games with that name	Geen games met die naam
 Type	Typen
 Change	Wijzigen
-Choose	Kiezen
-Favorite	Favoriet
-View	Weergave
-Open	Openen
 All games	Alle games
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Hiervoor moet de game opnieuw starten. Cores die Vulkan niet kunnen gebruiken, gebruiken nog steeds OpenGL, op de kaart die het systeem kiest.
 Cross	Kruisje

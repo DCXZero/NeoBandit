@@ -29,7 +29,6 @@ Removed from favorites	Αφαιρέθηκε από τα αγαπημένα
 Desktop version	Έκδοση υπολογιστή
 Close NeoBandit	Κλείσιμο του NeoBandit
 This game isn't there any more	Αυτό το παιχνίδι δεν υπάρχει πια εκεί
-Play	Παίξτε
 Restart from the beginning	Επανεκκίνηση από την αρχή
 Name of %1	Όνομα για %1
 Artwork for %1	Εικόνα για %1
@@ -53,7 +52,6 @@ All of RetroArch's cheats are already here.	Όλοι οι κωδικοί του 
 Restored 1 cheat.	1 κωδικός επαναφέρθηκε.
 Restored %1 cheats.	%1 κωδικοί επαναφέρθηκαν.
 Looking for cheats	Αναζήτηση κωδικών
-Options	Επιλογές
 Add a cheat	Προσθήκη κωδικού
 The cheats couldn't be saved. They'll be here until the game is closed.	Δεν ήταν δυνατή η αποθήκευση των κωδικών. Θα είναι εδώ μέχρι να κλείσει το παιχνίδι.
 Delete "%1"?	Διαγραφή του «%1»;
@@ -63,8 +61,6 @@ Name of the cheat	Όνομα του κωδικού
 Its code, with + between lines	Ο κωδικός, με + ανάμεσα στις γραμμές
 This cheat is already here.	Αυτός ο κωδικός είναι ήδη εδώ.
 FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	Το FBNeo δεν έχει κωδικούς για αυτό το παιχνίδι, ή δεν ήταν δυνατή η λήψη τους κατά την εκκίνηση.
-Continue	Συνέχεια
-Games you haven't played, others each day	Παιχνίδια που δεν έχετε παίξει, άλλα κάθε μέρα
 Space	Κενό
 Clear	Εκκαθάριση
 1 game	1 παιχνίδι
@@ -73,10 +69,6 @@ Search your games	Αναζήτηση στα παιχνίδια σας
 No games with that name	Κανένα παιχνίδι με αυτό το όνομα
 Type	Πληκτρολόγηση
 Change	Αλλαγή
-Choose	Επιλογή
-Favorite	Αγαπημένο
-View	Προβολή
-Open	Άνοιγμα
 All games	Όλα τα παιχνίδια
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Απαιτείται επανεκκίνηση του παιχνιδιού. Οι πυρήνες που δεν υποστηρίζουν Vulkan χρησιμοποιούν πάντα OpenGL, στην κάρτα που επιλέγει το σύστημα.
 Cross	Σταυρός

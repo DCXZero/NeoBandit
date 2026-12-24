@@ -29,7 +29,6 @@ Removed from favorites	Fjernet fra favoritter
 Desktop version	Skrivebordsversjon
 Close NeoBandit	Lukk NeoBandit
 This game isn't there any more	Dette spillet er ikke der lenger
-Play	Spill
 Restart from the beginning	Start på nytt fra begynnelsen
 Name of %1	Navn på %1
 Artwork for %1	Bilde for %1
@@ -53,7 +52,6 @@ All of RetroArch's cheats are already here.	Alle juksekodene fra RetroArch er he
 Restored 1 cheat.	1 juksekode gjenopprettet.
 Restored %1 cheats.	%1 juksekoder gjenopprettet.
 Looking for cheats	Leter etter juksekoder
-Options	Alternativer
 Add a cheat	Legg til en juksekode
 The cheats couldn't be saved. They'll be here until the game is closed.	Juksekodene kunne ikke lagres. De er her til spillet lukkes.
 Delete "%1"?	Slette «%1»?
@@ -63,8 +61,6 @@ Name of the cheat	Navn på juksekoden
 Its code, with + between lines	Koden, med + mellom linjene
 This cheat is already here.	Denne juksekoden er her allerede.
 FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo har ingen juksekoder for dette spillet, eller de kunne ikke lastes ned da det startet.
-Continue	Fortsett
-Games you haven't played, others each day	Spill du ikke har spilt, andre hver dag
 Space	Mellomrom
 Clear	Tøm
 1 game	1 spill
@@ -73,10 +69,6 @@ Search your games	Søk i spillene dine
 No games with that name	Ingen spill med det navnet
 Type	Skriv
 Change	Endre
-Choose	Velg
-Favorite	Favoritt
-View	Visning
-Open	Åpne
 All games	Alle spill
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Spillet må startes på nytt. Cores som ikke kan bruke Vulkan, bruker fortsatt OpenGL, på kortet systemet velger.
 Cross	Kryss

@@ -29,7 +29,6 @@ Removed from favorites	Уклоњено из омиљених
 Desktop version	Верзија за рачунар
 Close NeoBandit	Затвори NeoBandit
 This game isn't there any more	Ова игра више није тамо
-Play	Играј
 Restart from the beginning	Крени из почетка
 Name of %1	Назив: %1
 Artwork for %1	Слика: %1
@@ -53,7 +52,6 @@ All of RetroArch's cheats are already here.	Све варалице из RetroAr
 Restored 1 cheat.	Враћена је 1 варалица.
 Restored %1 cheats.	Враћено варалица: %1.
 Looking for cheats	Тражење варалица
-Options	Опције
 Add a cheat	Додај варалицу
 The cheats couldn't be saved. They'll be here until the game is closed.	Варалице нису сачуване. Биће овде док се игра не затвори.
 Delete "%1"?	Избрисати „%1“?
@@ -63,8 +61,6 @@ Name of the cheat	Назив варалице
 Its code, with + between lines	Њен код, са + између редова
 This cheat is already here.	Ова варалица је већ овде.
 FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo нема варалице за ову игру, или нису могле да се преузму при покретању.
-Continue	Настави
-Games you haven't played, others each day	Игре које нисте играли, сваког дана друге
 Space	Размак
 Clear	Обриши
 1 game	1 игра
@@ -73,10 +69,6 @@ Search your games	Претражите своје игре
 No games with that name	Нема игара са тим називом
 Type	Унеси
 Change	Промени
-Choose	Изабери
-Favorite	Омиљена
-View	Приказ
-Open	Отвори
 All games	Све игре
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Потребно је поново покренути игру. Језгра која не могу да користе Vulkan и даље користе OpenGL, на картици коју изабере систем.
 Cross	Крстић

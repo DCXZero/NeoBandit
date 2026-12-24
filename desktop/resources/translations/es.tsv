@@ -29,7 +29,6 @@ Removed from favorites	Quitado de favoritos
 Desktop version	Versión de escritorio
 Close NeoBandit	Cerrar NeoBandit
 This game isn't there any more	Este juego ya no está ahí
-Play	Jugar
 Restart from the beginning	Reiniciar desde el principio
 Name of %1	Nombre de %1
 Artwork for %1	Imagen de %1
@@ -53,7 +52,6 @@ All of RetroArch's cheats are already here.	Todos los trucos de RetroArch ya est
 Restored 1 cheat.	1 truco restaurado.
 Restored %1 cheats.	%1 trucos restaurados.
 Looking for cheats	Buscando trucos
-Options	Opciones
 Add a cheat	Añadir un truco
 The cheats couldn't be saved. They'll be here until the game is closed.	No se pudieron guardar los trucos. Seguirán aquí hasta que se cierre el juego.
 Delete "%1"?	¿Borrar "%1"?
@@ -63,8 +61,6 @@ Name of the cheat	Nombre del truco
 Its code, with + between lines	Su código, con + entre líneas
 This cheat is already here.	Este truco ya está aquí.
 FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo no tiene trucos para este juego, o no se pudieron descargar al iniciarlo.
-Continue	Continuar
-Games you haven't played, others each day	Juegos que no has jugado, otros cada día
 Space	Espacio
 Clear	Limpiar
 1 game	1 juego
@@ -73,10 +69,6 @@ Search your games	Busca en tus juegos
 No games with that name	No hay juegos con ese nombre
 Type	Escribir
 Change	Cambiar
-Choose	Elegir
-Favorite	Favorito
-View	Vista
-Open	Abrir
 All games	Todos los juegos
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Necesitan reiniciar el juego. Los núcleos que no pueden usar Vulkan siguen usando OpenGL, en la tarjeta que elija el sistema.
 Cross	Cruz

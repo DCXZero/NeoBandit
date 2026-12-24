@@ -29,7 +29,6 @@ Removed from favorites	أُزيلت من المفضلة
 Desktop version	إصدار سطح المكتب
 Close NeoBandit	إغلاق NeoBandit
 This game isn't there any more	لم تعد هذه اللعبة موجودة هناك
-Play	العب
 Restart from the beginning	البدء من جديد
 Name of %1	اسم %1
 Artwork for %1	صورة %1
@@ -53,7 +52,6 @@ All of RetroArch's cheats are already here.	كل أكواد RetroArch موجود
 Restored 1 cheat.	استُعيد كود واحد.
 Restored %1 cheats.	الأكواد المستعادة: %1.
 Looking for cheats	جارٍ البحث عن أكواد الغش
-Options	الخيارات
 Add a cheat	إضافة كود غش
 The cheats couldn't be saved. They'll be here until the game is closed.	تعذر حفظ أكواد الغش. ستبقى هنا حتى تُغلق اللعبة.
 Delete "%1"?	حذف "%1"؟
@@ -63,8 +61,6 @@ Name of the cheat	اسم الكود
 Its code, with + between lines	الكود نفسه، مع + بين الأسطر
 This cheat is already here.	هذا الكود موجود هنا بالفعل.
 FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	ليس لدى FBNeo أكواد لهذه اللعبة، أو تعذر تنزيلها عند بدئها.
-Continue	متابعة
-Games you haven't played, others each day	ألعاب لم تلعبها، تتغير كل يوم
 Space	مسافة
 Clear	مسح
 1 game	لعبة واحدة
@@ -73,10 +69,6 @@ Search your games	ابحث في ألعابك
 No games with that name	لا توجد ألعاب بهذا الاسم
 Type	كتابة
 Change	تغيير
-Choose	اختيار
-Favorite	مفضلة
-View	العرض
-Open	فتح
 All games	كل الألعاب
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	يتطلب إعادة تشغيل اللعبة. النوى التي لا تدعم Vulkan تستمر في استخدام OpenGL، على البطاقة التي يختارها النظام.
 Cross	علامة ×

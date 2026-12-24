@@ -29,7 +29,6 @@ Removed from favorites	즐겨찾기에서 제거됨
 Desktop version	데스크톱 버전
 Close NeoBandit	NeoBandit 닫기
 This game isn't there any more	이 게임은 더 이상 그곳에 없습니다
-Play	플레이
 Restart from the beginning	처음부터 다시 시작
 Name of %1	%1의 이름
 Artwork for %1	%1의 이미지
@@ -53,7 +52,6 @@ All of RetroArch's cheats are already here.	RetroArch의 모든 치트가 이미
 Restored 1 cheat.	치트 1개를 복원했습니다.
 Restored %1 cheats.	치트 %1개를 복원했습니다.
 Looking for cheats	치트 찾는 중
-Options	옵션
 Add a cheat	치트 추가
 The cheats couldn't be saved. They'll be here until the game is closed.	치트를 저장하지 못했습니다. 게임을 닫을 때까지 여기에 남아 있습니다.
 Delete "%1"?	“%1”을(를) 삭제할까요?
@@ -63,8 +61,6 @@ Name of the cheat	치트 이름
 Its code, with + between lines	코드(줄 사이는 +로 구분)
 This cheat is already here.	이 치트는 이미 있습니다.
 FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo에 이 게임의 치트가 없거나, 시작할 때 다운로드하지 못했습니다.
-Continue	계속
-Games you haven't played, others each day	아직 하지 않은 게임, 매일 바뀝니다
 Space	스페이스
 Clear	지우기
 1 game	게임 1개
@@ -73,10 +69,6 @@ Search your games	게임 검색
 No games with that name	그 이름의 게임이 없습니다
 Type	입력
 Change	변경
-Choose	선택
-Favorite	즐겨찾기
-View	보기
-Open	열기
 All games	모든 게임
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	게임을 다시 시작해야 합니다. Vulkan을 쓸 수 없는 코어는 시스템이 고른 카드에서 계속 OpenGL을 사용합니다.
 Cross	엑스

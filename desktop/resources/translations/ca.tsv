@@ -29,7 +29,6 @@ Removed from favorites	Tret dels preferits
 Desktop version	Versió d'escriptori
 Close NeoBandit	Tanca NeoBandit
 This game isn't there any more	Aquest joc ja no hi és
-Play	Juga
 Restart from the beginning	Torna a començar des del principi
 Name of %1	Nom de %1
 Artwork for %1	Imatge de %1
@@ -53,7 +52,6 @@ All of RetroArch's cheats are already here.	Tots els trucs de RetroArch ja són 
 Restored 1 cheat.	1 truc restaurat.
 Restored %1 cheats.	%1 trucs restaurats.
 Looking for cheats	S'estan cercant trucs
-Options	Opcions
 Add a cheat	Afegeix un truc
 The cheats couldn't be saved. They'll be here until the game is closed.	No s'han pogut desar els trucs. Seran aquí fins que es tanqui el joc.
 Delete "%1"?	Vols suprimir "%1"?
@@ -63,8 +61,6 @@ Name of the cheat	Nom del truc
 Its code, with + between lines	El seu codi, amb + entre línies
 This cheat is already here.	Aquest truc ja és aquí.
 FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo no té trucs per a aquest joc, o no s'han pogut baixar en iniciar-lo.
-Continue	Continua
-Games you haven't played, others each day	Jocs que no has jugat, uns altres cada dia
 Space	Espai
 Clear	Neteja
 1 game	1 joc
@@ -73,10 +69,6 @@ Search your games	Cerca als teus jocs
 No games with that name	Cap joc amb aquest nom
 Type	Escriu
 Change	Canvia
-Choose	Tria
-Favorite	Preferit
-View	Visualització
-Open	Obre
 All games	Tots els jocs
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Cal reiniciar el joc. Els nuclis que no poden usar Vulkan continuen usant OpenGL, a la targeta que triï el sistema.
 Cross	Creu

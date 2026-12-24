@@ -29,7 +29,6 @@ Removed from favorites	已从收藏中移除
 Desktop version	桌面版
 Close NeoBandit	关闭 NeoBandit
 This game isn't there any more	这个游戏已经不在那里了
-Play	开始游戏
 Restart from the beginning	从头重新开始
 Name of %1	%1 的名称
 Artwork for %1	%1 的图片
@@ -53,7 +52,6 @@ All of RetroArch's cheats are already here.	RetroArch 的所有金手指都已�
 Restored 1 cheat.	已恢复 1 个金手指。
 Restored %1 cheats.	已恢复 %1 个金手指。
 Looking for cheats	正在查找金手指
-Options	选项
 Add a cheat	添加金手指
 The cheats couldn't be saved. They'll be here until the game is closed.	无法保存金手指。它们会保留到游戏关闭为止。
 Delete "%1"?	删除“%1”？
@@ -63,8 +61,6 @@ Name of the cheat	金手指名称
 Its code, with + between lines	代码，各行之间用 + 分隔
 This cheat is already here.	这个金手指已经在这里了。
 FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo 没有这个游戏的金手指，或启动时未能下载。
-Continue	继续
-Games you haven't played, others each day	你还没玩过的游戏，每天都不同
 Space	空格
 Clear	清除
 1 game	1 个游戏
@@ -73,10 +69,6 @@ Search your games	搜索你的游戏
 No games with that name	没有这个名称的游戏
 Type	输入
 Change	更改
-Choose	选择
-Favorite	收藏
-View	视图
-Open	打开
 All games	所有游戏
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	需要重新启动游戏。不能使用 Vulkan 的核心仍使用 OpenGL，并在系统选择的显卡上运行。
 Cross	叉

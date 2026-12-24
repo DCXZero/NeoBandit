@@ -29,7 +29,6 @@ Removed from favorites	Fjernet fra favoritter
 Desktop version	Skrivebordsversion
 Close NeoBandit	Luk NeoBandit
 This game isn't there any more	Dette spil er der ikke længere
-Play	Spil
 Restart from the beginning	Start forfra
 Name of %1	Navn på %1
 Artwork for %1	Billede til %1
@@ -53,7 +52,6 @@ All of RetroArch's cheats are already here.	Alle RetroArchs snydekoder er her al
 Restored 1 cheat.	1 snydekode gendannet.
 Restored %1 cheats.	%1 snydekoder gendannet.
 Looking for cheats	Leder efter snydekoder
-Options	Valgmuligheder
 Add a cheat	Tilføj en snydekode
 The cheats couldn't be saved. They'll be here until the game is closed.	Snydekoderne kunne ikke gemmes. De er her, indtil spillet lukkes.
 Delete "%1"?	Slet "%1"?
@@ -63,8 +61,6 @@ Name of the cheat	Snydekodens navn
 Its code, with + between lines	Dens kode, med + mellem linjerne
 This cheat is already here.	Denne snydekode er her allerede.
 FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo har ingen snydekoder til dette spil, eller de kunne ikke hentes, da det startede.
-Continue	Fortsæt
-Games you haven't played, others each day	Spil, du ikke har spillet, nye hver dag
 Space	Mellemrum
 Clear	Ryd
 1 game	1 spil
@@ -73,10 +69,6 @@ Search your games	Søg i dine spil
 No games with that name	Ingen spil med det navn
 Type	Skriv
 Change	Skift
-Choose	Vælg
-Favorite	Favorit
-View	Visning
-Open	Åbn
 All games	Alle spil
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Kræver, at spillet genstartes. Cores, der ikke kan bruge Vulkan, bruger stadig OpenGL på det kort, systemet vælger.
 Cross	Kryds

@@ -29,7 +29,6 @@ Removed from favorites	Scos de la favorite
 Desktop version	Versiune desktop
 Close NeoBandit	Închide NeoBandit
 This game isn't there any more	Acest joc nu mai este acolo
-Play	Joacă
 Restart from the beginning	Repornește de la început
 Name of %1	Numele pentru %1
 Artwork for %1	Imaginea pentru %1
@@ -53,7 +52,6 @@ All of RetroArch's cheats are already here.	Toate trucurile din RetroArch sunt d
 Restored 1 cheat.	1 truc restaurat.
 Restored %1 cheats.	Trucuri restaurate: %1.
 Looking for cheats	Se caută trucuri
-Options	Opțiuni
 Add a cheat	Adaugă un truc
 The cheats couldn't be saved. They'll be here until the game is closed.	Trucurile nu au putut fi salvate. Vor fi aici până la închiderea jocului.
 Delete "%1"?	Ștergi „%1”?
@@ -63,8 +61,6 @@ Name of the cheat	Numele trucului
 Its code, with + between lines	Codul lui, cu + între linii
 This cheat is already here.	Acest truc este deja aici.
 FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo nu are trucuri pentru acest joc sau nu au putut fi descărcate la pornire.
-Continue	Continuă
-Games you haven't played, others each day	Jocuri pe care nu le-ai jucat, altele în fiecare zi
 Space	Spațiu
 Clear	Golește
 1 game	1 joc
@@ -73,10 +69,6 @@ Search your games	Caută în jocurile tale
 No games with that name	Niciun joc cu acest nume
 Type	Scrie
 Change	Schimbă
-Choose	Alege
-Favorite	Favorit
-View	Afișare
-Open	Deschide
 All games	Toate jocurile
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Necesită repornirea jocului. Nucleele care nu pot folosi Vulkan folosesc în continuare OpenGL, pe placa aleasă de sistem.
 Cross	Cruce
