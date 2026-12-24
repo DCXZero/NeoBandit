@@ -20,6 +20,9 @@ private:
     void showCredits();
 };
 
+/** The file with the licences of everything else in the app, next to it. */
+QString othersLicenses();
+
 /** Every console the app plays, and the core that emulates it. */
 void showSystems(QWidget* parent, const DataFolder& data);
 

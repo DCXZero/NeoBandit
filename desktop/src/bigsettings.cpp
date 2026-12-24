@@ -11,6 +11,7 @@
 
 #include <algorithm>
 
+#include "aboutdialog.h"
 #include "artwork.h"
 #include "bigpages.h"
 #include "controlspage.h"
@@ -692,6 +693,8 @@ BigScreen::Page BigScreen::creditsPage() {
         row.detail = (fields[1] + (fields[2].isEmpty() ? "" : " · " + fields[2])).toStdString();
         page.rows.push_back(std::move(row));
     }
+    page.rows.push_back(heading(tl("Third-party licenses")));
+    page.rows.push_back(note(QDir::toNativeSeparators(othersLicenses())));
     return page;
 }
 

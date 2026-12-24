@@ -4,6 +4,7 @@
 
 #include <QDateTime>
 #include <QDir>
+#include <QFile>
 #include <QGuiApplication>
 #include <QImage>
 #include <QLocale>
@@ -444,6 +445,11 @@ void Player::run() {
     SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1");
     SDL_SetHint(SDL_HINT_JOYSTICK_THREAD, "1");
     if (!SDL_Init(SDL_INIT_GAMEPAD)) logLine(std::string("No gamepads: ") + SDL_GetError());
+    // More gamepads than the ones SDL knows by itself. Steam's and the user's own (SDL_GAMECONTROLLERCONFIG) still come first.
+    if (QFile known(":/gamecontrollerdb.txt"); known.open(QIODevice::ReadOnly)) {
+        const auto lines = known.readAll();
+        SDL_AddGamepadMappingsFromIO(SDL_IOFromConstMem(lines.constData(), size_t(lines.size())), true);
+    }
     // Without sound the game still plays.
     if (!SDL_InitSubSystem(SDL_INIT_AUDIO)) logLine(std::string("No sound: ") + SDL_GetError());
     // Without PulseAudio's: SDL's own size, as long as PipeWire's usual turn.

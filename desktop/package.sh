@@ -42,11 +42,11 @@ cp "$REPO/COPYING" "$APP/LICENSE.txt"
 rm -f "$OUTPUT"
 if [[ $SYSTEM == windows ]]; then
     cp "$EXE" "$APP/NeoBandit.exe"
-    sed 's/$/\r/' "$REPO/desktop/README.txt" > "$APP/README.txt"
+    for text in README THIRD-PARTY-LICENSES; do sed 's/$/\r/' "$REPO/desktop/$text.txt" > "$APP/$text.txt"; done
     (cd "$WORK" && zip -qr "$OUTPUT" NeoBandit)
 else
     install -m 755 "$EXE" "$APP/neobandit"
-    cp "$REPO/desktop/README.txt" "$APP/"
+    cp "$REPO/desktop/"{README,THIRD-PARTY-LICENSES}.txt "$APP/"
     # What Qt needs and many systems don't come with.
     mkdir "$APP/lib"
     ldd "$EXE" | awk '$1 ~ /^libxcb-(cursor|icccm|image|keysyms|render-util|shape|util|xkb)\.|^libxkbcommon-x11\./ {print $3}' | xargs -I{} cp -L {} "$APP/lib/"

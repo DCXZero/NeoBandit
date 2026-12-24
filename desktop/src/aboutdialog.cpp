@@ -15,6 +15,7 @@
 #include <QPlainTextEdit>
 #include <QPushButton>
 #include <QSysInfo>
+#include <QTabWidget>
 #include <QToolButton>
 #include <QTreeWidget>
 #include <QUrl>
@@ -154,10 +155,16 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
 }
 
 void AboutDialog::showLicense() {
-    auto* text = new QPlainTextEdit(resource(":/data/COPYING"));
-    text->setReadOnly(true);
-    text->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
-    showWindow(this, tl("License"), text, {720, 600});
+    auto* tabs = new QTabWidget;
+    const auto add = [&](const QString& name, const QString& file) {
+        auto* text = new QPlainTextEdit(resource(file));
+        text->setReadOnly(true);
+        text->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
+        tabs->addTab(text, name);
+    };
+    add("NeoBandit", ":/data/COPYING");
+    add(tl("Third-party licenses"), othersLicenses());
+    showWindow(this, tl("License"), tabs, {860, 640});
 }
 
 void AboutDialog::showCredits() {
@@ -187,6 +194,8 @@ void AboutDialog::showCredits() {
     connect(tree, &QTreeWidget::itemClicked, tree, [open](QTreeWidgetItem* item, int column) { if (column == 0) open(item); });
     showWindow(this, tl("Credits"), tree, {900, 640}, tl("Thank you to everyone behind these projects. NeoBandit wouldn't exist without them."));
 }
+
+QString othersLicenses() { return QCoreApplication::applicationDirPath() + "/THIRD-PARTY-LICENSES.txt"; }
 
 void showSystems(QWidget* parent, const DataFolder& data) {
     auto* tree = sectionList({tl("System"), tl("Core"), {}});

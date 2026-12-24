@@ -8,6 +8,17 @@
 
 using namespace bigscreen;
 
+TEST_CASE("letters: pasted in one line") {
+    CHECK(lettersIn("Pokémon 日本") == 10);
+    CHECK(inOneLine("82025840 0000\r\n\r\n  82025842\t0001 \n", '+', 100) == "82025840 0000+82025842 0001");
+    CHECK(inOneLine("Zelda", ' ', 100) == "Zelda");
+    CHECK(inOneLine("日本語", ' ', 2) == "日本");
+    CHECK(inOneLine("one\ntwo", '+', 4) == "one");
+    CHECK(inOneLine("a\x01\x7f" "b", ' ', 9) == "ab");
+    CHECK(inOneLine(" \n\t", '+', 9).empty());
+    CHECK(inOneLine("a", ' ', 0).empty());
+}
+
 TEST_CASE("letters: right to left") {
     CHECK_FALSE(hasRightToLeft("Chrono Trigger é 日本"));
     CHECK(hasRightToLeft("לחץ"));

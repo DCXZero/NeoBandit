@@ -175,6 +175,7 @@ When a game was played on two devices without a sync between them, the newest sa
 They only load where the core has the same version.	لا تُحمّل إلا حيث يكون للنواة الإصدار نفسه.
 Version %1	الإصدار %1
 Credits and licenses	المساهمون والرخص
+Third-party licenses	تراخيص الأطراف الثالثة
 Up	أعلى
 Down	أسفل
 Left	يسار

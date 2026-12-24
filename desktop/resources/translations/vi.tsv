@@ -175,6 +175,7 @@ When a game was played on two devices without a sync between them, the newest sa
 They only load where the core has the same version.	Chỉ tải được khi lõi có cùng phiên bản.
 Version %1	Phiên bản %1
 Credits and licenses	Ghi công và giấy phép
+Third-party licenses	Giấy phép của bên thứ ba
 Up	Lên
 Down	Xuống
 Left	Trái

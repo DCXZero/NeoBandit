@@ -175,6 +175,7 @@ When a game was played on two devices without a sync between them, the newest sa
 They only load where the core has the same version.	Ne latautuvat vain, kun ytimen versio on sama.
 Version %1	Versio %1
 Credits and licenses	Tekijät ja lisenssit
+Third-party licenses	Kolmansien osapuolten lisenssit
 Up	Ylös
 Down	Alas
 Left	Vasen

@@ -175,6 +175,7 @@ When a game was played on two devices without a sync between them, the newest sa
 They only load where the core has the same version.	只有核心版本相同时才能读取。
 Version %1	版本 %1
 Credits and licenses	鸣谢与许可证
+Third-party licenses	第三方许可证
 Up	上
 Down	下
 Left	左

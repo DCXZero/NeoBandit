@@ -35,6 +35,7 @@ vecx	Valavan Manohararajah, John Hawthorn, Nikita Zimin	Vectrex	GPL-3.0	https://
 # Libraries
 Qt	The Qt Company and contributors	Windows, menus, network	LGPL-3.0	https://www.qt.io/
 SDL	Sam Lantinga and contributors	Sound and gamepads	zlib	https://www.libsdl.org/
+SDL_GameControllerDB	Its contributors	Which button is which on many gamepads	zlib	https://github.com/mdqinc/SDL_GameControllerDB
 SQLite	D. Richard Hipp and contributors	The library's database	Public domain	https://www.sqlite.org/
 zlib	Jean-loup Gailly, Mark Adler	Compressed states and ZIP files	zlib	https://zlib.net/
 FreeType	David Turner, Robert Wilhelm, Werner Lemberg	Text, in Qt	FreeType License	https://freetype.org/

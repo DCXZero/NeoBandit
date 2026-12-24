@@ -4,8 +4,11 @@
 
 #include <QApplication>
 #include <QDataStream>
+#include <QClipboard>
 #include <QDir>
 #include <QFileInfo>
+#include <QGuiApplication>
+#include <QKeySequence>
 #include <QFont>
 #include <QFontDatabase>
 #include <QImageReader>
@@ -259,6 +262,10 @@ void BigScreen::key(const QKeyEvent& event) {
         else if (listening->gamepad.isEmpty() && place != SDL_SCANCODE_UNKNOWN && place != SDL_SCANCODE_LCTRL && place != SDL_SCANCODE_RCTRL &&
                  place != SDL_SCANCODE_LALT && place != SDL_SCANCODE_RALT) chooseButton(place);
         return;
+    }
+    if (event.matches(QKeySequence::Paste)) {
+        if (event.isAutoRepeat()) return;
+        return window.player->withBigScreen([text = QGuiApplication::clipboard()->text().toStdString()](Ui& ui) { ui.paste(text); });
     }
     // Those of the app's own menus and the system's.
     if ((event.modifiers() & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier)) != 0 && (event.modifiers() & Qt::GroupSwitchModifier) == 0) return;
@@ -888,7 +895,7 @@ void BigScreen::editCheat(std::optional<lemuroid::cheats::Cheat> cheat) {
                     }
                     if (!cheats->change(std::move(list))) toast(tl("The cheats couldn't be saved. They'll be here until the game is closed."));
                     sendCheats();
-                });
+                }, '+');
             });
         });
     });

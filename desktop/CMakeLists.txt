@@ -140,7 +140,9 @@ add_custom_command(TARGET neobandit POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E make_directory $<TARGET_FILE_DIR:neobandit>/data
         COMMAND ${CMAKE_COMMAND} -E copy_if_different ${REPO}/modules/lemuroid-metadata-libretro-db/src/main/assets/libretro-db.sqlite
                 ${REPO}/modules/lemuroid-metadata-libretro-db/src/main/assets/covers.txt
-                $<TARGET_FILE_DIR:neobandit>/data)
+                $<TARGET_FILE_DIR:neobandit>/data
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different THIRD-PARTY-LICENSES.txt $<TARGET_FILE_DIR:neobandit>
+        WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 
 # cmake -DNEOBANDIT_TESTS=ON, then run neobandit_tests.
 option(NEOBANDIT_TESTS "Build the controls' tests" OFF)

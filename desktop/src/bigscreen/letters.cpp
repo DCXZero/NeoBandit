@@ -99,6 +99,35 @@ bool leadsOthers(char32_t letter) {
 
 } // namespace
 
+size_t lettersIn(std::string_view text) { return size_t(std::ranges::count_if(text, [](char each) { return (each & 0xc0) != 0x80; })); }
+
+std::string inOneLine(std::string_view text, char between, size_t most) {
+    std::string line;
+    // What goes before the next letter, if there's one.
+    char gap = 0;
+    size_t letters = 0;
+    for (size_t at = 0; at < text.size();) {
+        size_t next = at + 1;
+        while (next < text.size() && (text[next] & 0xc0) == 0x80) next++;
+        const auto letter = text.substr(at, next - at);
+        at = next;
+        const auto first = static_cast<unsigned char>(letter.front());
+        if (first == '\n' || first == '\r') {
+            gap = between;
+        } else if (first == ' ' || first == '\t') {
+            if (gap == 0) gap = ' ';
+        } else if (first >= ' ' && first != 0x7f) {
+            const bool apart = gap != 0 && !line.empty();
+            letters += apart ? 2 : 1;
+            if (letters > most) break;
+            if (apart) line += gap;
+            line += letter;
+            gap = 0;
+        }
+    }
+    return line;
+}
+
 bool hasRightToLeft(std::string_view text) {
     // They all start with one of these.
     if (std::ranges::none_of(text, [](char each) { const auto byte = static_cast<unsigned char>(each); return (byte >= 0xd6 && byte <= 0xdd) || byte == 0xef; })) return false;

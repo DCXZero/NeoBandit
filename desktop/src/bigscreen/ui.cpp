@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // NeoBandit.
 #include "ui.h"
+#include "letters.h"
 #include "translate.h"
 
 #include <algorithm>
@@ -216,8 +217,8 @@ void Ui::toast(const std::string& text) {
     changed = true;
 }
 
-void Ui::askText(const std::string& title, const std::string& text, size_t most, std::function<void(std::string)> done) {
-    asked = Asked {title, most, std::move(done), {}};
+void Ui::askText(const std::string& title, const std::string& text, size_t most, std::function<void(std::string)> done, char between) {
+    asked = Asked {title, most, std::move(done), between, {}};
     asked->keyboard.typed = text;
     changed = true;
 }
@@ -563,11 +564,18 @@ void Ui::pressKey(Keyboard& keyboard, bool search) {
     }
 }
 
-static size_t lettersIn(const std::string& text) { return size_t(std::ranges::count_if(text, [](char each) { return (each & 0xc0) != 0x80; })); }
+size_t Ui::mostLetters() const { return asked ? asked->most : 60; }
+
+void Ui::paste(const std::string& text) {
+    const auto* keyboard = writing();
+    if (keyboard == nullptr) return;
+    const auto typed = lettersIn(keyboard->typed);
+    write(inOneLine(text, asked ? asked->between : ' ', mostLetters() - std::min(typed, mostLetters())));
+}
 
 void Ui::write(const std::string& text) {
     auto* keyboard = writing();
-    if (keyboard == nullptr || lettersIn(keyboard->typed) + lettersIn(text) > (asked ? asked->most : 60)) return;
+    if (keyboard == nullptr || text.empty() || lettersIn(keyboard->typed) + lettersIn(text) > mostLetters()) return;
     if (!asked && keyboard->typed.empty() && text == " ") return;
     keyboard->typed += text;
     if (!asked) search();

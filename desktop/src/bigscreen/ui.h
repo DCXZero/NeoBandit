@@ -100,8 +100,8 @@ public:
     void show(Surface surface, int depth, Page page);
     void openTab(Tab tab);
     void toast(const std::string& text);
-    /** A keyboard on the screen. [done] runs on the app's thread, and not if the user goes back. */
-    void askText(const std::string& title, const std::string& text, size_t most, std::function<void(std::string)> done);
+    /** A keyboard on the screen. [done] runs on the app's thread, and not if the user goes back. [between]: what lines that are pasted get between them. */
+    void askText(const std::string& title, const std::string& text, size_t most, std::function<void(std::string)> done, char between = ' ');
     /** Over a running game, only its menu and pages over it show. */
     void setInGame(bool inGame);
     /** There's something to draw, and to use the buttons for. */
@@ -117,6 +117,8 @@ public:
     void press(Button button);
     /** A key: what it writes, for where the user can write, or else its button. [held]: it's repeating, and only writes. */
     void key(std::optional<Button> button, const std::string& text, bool erases, bool held);
+    /** Where the user is writing, if anywhere: as much of it as fits. */
+    void paste(const std::string& text);
     /** In pixels. */
     void hover(float x, float y);
     enum class Pointer { Down, Move, Up, Cancel };
@@ -212,6 +214,7 @@ private:
     void pressKey(Keyboard& keyboard, bool search);
     void moveKey(Keyboard& keyboard, int dx, int dy, bool search);
     void write(const std::string& text);
+    size_t mostLetters() const;
     void erase();
     void finishText();
     /** Where text goes: the keyboard over anything, or the search's. */
@@ -302,6 +305,7 @@ private:
         std::string title;
         size_t most;
         std::function<void(std::string)> done;
+        char between;
         Keyboard keyboard;
     };
     std::optional<Asked> asked;

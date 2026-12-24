@@ -175,6 +175,7 @@ When a game was played on two devices without a sync between them, the newest sa
 They only load where the core has the same version.	Wczytują się tylko tam, gdzie rdzeń ma tę samą wersję.
 Version %1	Wersja %1
 Credits and licenses	Autorzy i licencje
+Third-party licenses	Licencje innych projektów
 Up	Góra
 Down	Dół
 Left	Lewo

@@ -175,6 +175,7 @@ When a game was played on two devices without a sync between them, the newest sa
 They only load where the core has the same version.	コアのバージョンが同じ場合だけロードできます。
 Version %1	バージョン %1
 Credits and licenses	クレジットとライセンス
+Third-party licenses	サードパーティのライセンス
 Up	上
 Down	下
 Left	左

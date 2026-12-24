@@ -9,6 +9,11 @@
 /** What ImGui, which draws one letter after another, doesn't know of some languages. */
 namespace bigscreen {
 
+size_t lettersIn(std::string_view text);
+
+/** The lines of a text, without the empty ones, in one with [between] between them. At most [most] letters. */
+std::string inOneLine(std::string_view text, char between, size_t most);
+
 /** Has Arabic or Hebrew. */
 bool hasRightToLeft(std::string_view text);
 /** By its first letter. */
