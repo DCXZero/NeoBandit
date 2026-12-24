@@ -370,7 +370,7 @@ ControlsPage::ControlsPage(Settings& settings, const std::vector<Controls::Gamep
     message->setTextFormat(Qt::RichText);
     message->setAlignment(Qt::AlignLeft | Qt::AlignTop);
     // The picture stays where it is, however long the message.
-    message->setFixedHeight(5 * message->fontMetrics().lineSpacing());
+    message->setFixedHeight(8 * message->fontMetrics().lineSpacing());
     const auto reset = [this](const QString& name, bool keyboard) {
         auto* button = new QPushButton(name + "...");
         button->setAutoDefault(false);
