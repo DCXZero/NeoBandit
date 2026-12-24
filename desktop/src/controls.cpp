@@ -23,7 +23,7 @@ std::string styleFromName(const std::string& name) {
     static const QRegularExpression KNOWN[] = {
         QRegularExpression("x-?box|xinput|stadia|\\bluna\\b|nvidia|logitech.*\\bf[357]10\\b", QRegularExpression::CaseInsensitiveOption),
         QRegularExpression("play ?station|dual ?shock|dual ?sense|\\bps[1-5]\\b", QRegularExpression::CaseInsensitiveOption),
-        QRegularExpression("switch|joy-?con|\\bsnes\\b|super (nintendo|famicom)", QRegularExpression::CaseInsensitiveOption),
+        QRegularExpression("switch|joy-?con|\\bsnes\\b|super (nintendo|famicom)|\\bs[fn]c?30", QRegularExpression::CaseInsensitiveOption),
     };
     constexpr const char* STYLES[] = {"xbox", "playstation", "switch"};
     const auto text = QString::fromStdString(name);

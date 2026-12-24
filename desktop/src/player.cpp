@@ -137,7 +137,7 @@ void Player::lookAtTouch() {
 void Player::setControls(ControlsConfig config) {
     post([this, config = std::move(config)] {
         controls->setConfig(config);
-        if (ui && !ui->hasKeyboard()) ui->setButtons(controls->styleOf(uiGamepad));
+        updateButtons();
         emit gamepadsChanged(controls->gamepads());
     });
 }
@@ -395,7 +395,7 @@ void Player::startBigScreen(bigscreen::Host& host, bigscreen::Fonts fonts, BigSc
         if (!ui) {
             ui = std::make_unique<bigscreen::Ui>(host, fonts, QGuiApplication::isRightToLeft());
             ui->setInGame(session != nullptr);
-            if (const auto all = controls->gamepads(); !all.empty()) ui->setButtons(all.front().style);
+            updateButtons();
             clockTime = batteryTime = {};
         } else if (graphics != uiWith) dropBigScreenGraphics();
         uiWith = graphics;
@@ -499,12 +499,20 @@ void Player::run() {
     SDL_Quit();
 }
 
+void Player::updateButtons() {
+    if (!ui || ui->hasKeyboard()) return;
+    const auto all = controls->gamepads();
+    // Not used yet, or gone: the first one's.
+    ui->setButtons(all.empty() ? "keyboard" : SDL_GetGamepadFromID(uiGamepad) == nullptr ? all.front().style : controls->styleOf(uiGamepad));
+}
+
 void Player::handleGamepads() {
     SDL_Event event;
     while (SDL_PollEvent(&event)) {
         if (!watched.empty()) if (const auto used = controls->used(event); !used.empty()) emit gamepadUsed(QString::fromStdString(used));
         if (event.type == SDL_EVENT_GAMEPAD_ADDED || event.type == SDL_EVENT_GAMEPAD_REMOVED) {
             controls->handle(event);
+            updateButtons();
             emit gamepadsChanged(controls->gamepads());
         } else if (listening) {
             if (const auto code = controls->pressed(event)) {
@@ -946,14 +954,17 @@ void Player::updateStatus() {
 }
 
 void Player::present() {
+    const bool exposed = surface->isExposed();
     // Not on the screen (minimized, or not there yet): nothing to show, and no screen to wait for.
-    if (surface->isExposed()) {
+    if (exposed) {
         if (context) {
             context->swapBuffers(surface);
             if (vsync) frameQueue.shown();
         } else graphics().present();
-    } else if (vsync) {
-        const auto due = lastPresent + std::chrono::duration_cast<steady_clock::duration>(std::chrono::duration<double>(1 / refreshRate));
+    }
+    // Nor does the screen set the pace of a paused game's menu with no vertical sync, or the game.
+    if (exposed ? !vsync && (paused || !session) : vsync) {
+        const auto due = lastPresent + std::chrono::duration_cast<steady_clock::duration>(std::chrono::duration<double>(1 / (refreshRate > 0 ? refreshRate : 60)));
         if (const auto left = due - steady_clock::now(); left.count() > 0) {
             SDL_DelayPrecise(Uint64(std::chrono::duration_cast<std::chrono::nanoseconds>(left).count()));
         }

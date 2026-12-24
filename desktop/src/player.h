@@ -246,6 +246,8 @@ private:
     void post(std::function<void()> command);
     void runCommands(int wait);
     void handleGamepads();
+    /** The full-screen UI shows the buttons of the gamepad in use. */
+    void updateButtons();
     void sendCheats();
     void doOpen(const Launch& launch);
     void doClose();

@@ -390,6 +390,7 @@ TEST_CASE("gamepads: the pictures of their buttons") {
     CHECK(styleFromName("Sony DualShock 4") == "playstation");
     CHECK(styleFromName("Horipad Nintendo Switch Controller") == "switch");
     CHECK(styleFromName("Tomee SNES Adapter") == "switch");
+    CHECK(styleFromName("8BitDo SN30 Pro+") == "switch");
     // Not sure.
     CHECK(styleFromName("PS3/Xbox 360 pad") == "generic");
     CHECK(styleFromName("USB gamepad") == "generic");
