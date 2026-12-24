@@ -35,6 +35,11 @@ add_executable(input-test headless/inputtest.cpp)
 target_compile_options(input-test PRIVATE -Wall -Wextra)
 target_link_libraries(input-test libretrodroid_core ${GLES_LIBRARY} ${CMAKE_DL_LIBS} pthread)
 
+# Fast-forward's sound.
+add_executable(stretch-test headless/stretchtest.cpp)
+target_compile_options(stretch-test PRIVATE -Wall -Wextra)
+target_link_libraries(stretch-test libretrodroid_core ${GLES_LIBRARY} ${CMAKE_DL_LIBS} pthread)
+
 target_link_libraries(lemuroid-headless
         libretrodroid_core
         ${EGL_LIBRARY}
