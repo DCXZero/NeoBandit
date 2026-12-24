@@ -14,6 +14,7 @@
 #include <string>
 #include <vector>
 
+#include "bigpages.h"
 #include "bindings.h"
 #include "cheatstore.h"
 #include "covers.h"
@@ -52,6 +53,8 @@ struct Options {
     std::string screenshot;
     /** As if the computer had a touch screen: the mouse is the finger. */
     bool touch = false;
+    /** Starts in the full-screen UI, whatever the settings say. */
+    bool bigScreen = false;
     /** For tests: uses this games folder. */
     std::string library;
     /** Core options set over the app's. */
@@ -61,11 +64,15 @@ struct Options {
 /** The app's window: the library, and the game when one is running. */
 class MainWindow : public QMainWindow {
     Q_OBJECT
+    /** Its pages do what the menus and dialogs of this window do. */
+    friend class BigScreen;
 
 public:
     MainWindow(Options options, const DataFolder& data, const QString& programFolder);
     ~MainWindow() override;
 
+    /** Shows it, for the first time. */
+    void start();
     /** [fromStart]: not from its autosave. */
     /** [path]: a copy, since the library may change while it waits. */
     void openGame(QString path, const lemuroid::catalog::GameSystem* system = nullptr, bool fromStart = false);
@@ -89,12 +96,25 @@ private:
     void updateActions();
     void rescan();
     void rebuildLibrary();
+    void doRebuildLibrary();
     QStringList folders() const;
     void openLastGame();
     void waitFor(const QString& text, std::atomic<bool>* cancelled, const std::function<void()>& task);
     void importSaves(const QString& source);
+    void doImportSaves(const QString& source);
     void importCovers();
+    void importCoversFrom(const QString& folder);
     void fillRecent();
+    /** The full-screen UI instead of the menus, the library and the settings' window; a game goes on. */
+    void setBigScreen(bool on);
+    /** What happened, in a window of the UI that is on. */
+    void tell(const QString& text, bool problem = false);
+    /** The same, for what doesn't have to be read. */
+    void mention(const QString& text);
+    void updateTheme();
+    void updateCovers();
+    void resetSettings();
+    static QString resettingText();
     void keyOf(const QString& keyboardId, SDL_Scancode place, bool down);
     /** What happens to the game's progress when it's closed. */
     QString closingText() const;
@@ -116,6 +136,10 @@ private:
     void showAbout();
     void showKeys();
     void showCheats();
+    /** Of the running game, made the first time. */
+    std::shared_ptr<CheatStore> cheatsOfGame();
+    /** Those that are on, to the game. Returns how many. */
+    size_t sendCheats(const CheatStore& store);
     void updateControls();
 
     void gameStarted(const QString& path, const QString& systemId, const QString& title, bool usesKeyboard, bool fastForwards);
@@ -247,6 +271,12 @@ private:
     LoadingVeil* loading = nullptr;
     /** Games asked for that haven't ended. */
     int launches = 0;
+    /** The finger that the full-screen UI follows. */
+    std::optional<int> uiFinger;
+    /** In the full-screen UI, hidden by keys and gamepads until the mouse moves. */
+    bool cursorAway = false;
+    /** Since the app started: a gamepad that's on by then opens the full-screen UI. */
+    QElapsedTimer running;
     bool touched = false, hasTouch = false, touchShown = false;
     bool playing = false, keyboardGame = false, touchGame = false;
     bool paused = false, wasMaximized = false, behindDialog = false, seen = false, closing = false, anyFailed = false;
@@ -273,6 +303,8 @@ private:
     CheatList cheatsOn;
     QElapsedTimer closingFor;
 
+    /** Before the player, which calls it. */
+    std::unique_ptr<BigScreen> bigScreen;
     /** Last: it uses the view, and ends first. */
     std::unique_ptr<Player> player;
     Keyboards keyboards {this};

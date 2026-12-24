@@ -46,6 +46,9 @@ public:
     void restoreCoreState() override;
     void contextLost() override { lost = true; }
 
+protected:
+    void drawParts(const Shader& shader, const ShaderValues& values, const Mesh& mesh, const MeshPart* parts, size_t count) override;
+
 private:
     class GlPicture;
     class GlShader;
@@ -56,7 +59,6 @@ private:
 
     const int version;
     bool lost = false;
-    unsigned screenHeight = 0;
 
     /** What a core draws on: its framebuffer keeps its id for good (see setCoreScreen). */
     std::unique_ptr<GlPicture> core;
@@ -68,7 +70,7 @@ private:
 #ifdef LEMUROID_DESKTOP_GL
     // Of our own: "core" contexts don't draw from the app's memory, and what the core left in its own
     // stays as it was.
-    GLuint vertexArray = 0, vertexBuffer = 0;
+    GLuint vertexArray = 0, vertexBuffer = 0, indexBuffer = 0;
 #endif
 };
 

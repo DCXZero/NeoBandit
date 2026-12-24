@@ -41,4 +41,5 @@ int main() {
     print(immersive.blurShaderSource());
     print(immersive.backgroundShaderSource());
     print(libretrodroid::overShaderSource());
+    print(libretrodroid::meshShaderSource());
 }

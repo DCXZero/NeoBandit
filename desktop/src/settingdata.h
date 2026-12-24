@@ -1,0 +1,66 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// NeoBandit.
+#pragma once
+
+#include <QString>
+#include <QStringList>
+
+#include <optional>
+#include <string>
+#include <utility>
+#include <vector>
+
+#include "catalog/catalog.h"
+#include "datafolder.h"
+#include "settings.h"
+
+namespace app {
+
+// What there is to choose, for the settings' window and for those of the full-screen UI.
+
+/** Video filters: what's stored and its name. */
+const std::vector<std::pair<QString, QString>>& videoFilters();
+/** Their names, from 0 (low). */
+const QStringList& hdQualities();
+/** By PlaySettings::Fps. */
+const QStringList& fpsModes();
+/** By Settings::startBigScreen. */
+const QStringList& bigScreenStarts();
+/** 0: as many as the screen shows. */
+const std::vector<int>& maxFpsChoices();
+QString maxFpsName(int fps);
+
+/** A core's setting that can be changed. */
+struct CoreSetting {
+    lemuroid::catalog::ExposedSetting setting;
+    std::vector<std::string> values;
+    /** Without the user's choice. */
+    std::string initial;
+    /** The user's choice is kept under it. */
+    QString key;
+
+    QString name() const;
+    QString nameOf(const std::string& value) const;
+    bool isSwitch() const;
+    std::string chosen(const Settings& settings) const;
+    /** The default isn't kept. */
+    void choose(Settings& settings, const std::string& value) const;
+};
+std::vector<CoreSetting> coreSettings(const lemuroid::catalog::GameSystem& system);
+
+/** The video filters made for the console's own resolution, once it's raised: what to say, and the systems to change. */
+struct FilterAdvice {
+    std::vector<QString> systems;
+    QString message;
+};
+/** Nothing: they have one that is good for it. */
+std::optional<FilterAdvice> filterAdvice(const Settings& settings, const std::string& coreId);
+
+struct BiosFile {
+    QString name, system, description;
+    enum class State { Found, NotNeeded, Required, Recommended, Optional } state;
+    QString stateName() const;
+};
+std::vector<BiosFile> biosFiles(const DataFolder& data);
+
+} // namespace app

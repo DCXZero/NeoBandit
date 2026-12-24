@@ -77,6 +77,12 @@ public:
     void setToolbar(bool on) { store.setValue("app/toolbar", on); }
     bool openLastGame() const { return store.value("app/openLastGame", false).toBool(); }
     void setOpenLastGame(bool on) { store.setValue("app/openLastGame", on); }
+    /** The full-screen UI, for gamepads: 0, never; 1, if there's a gamepad; 2, always. */
+    int startBigScreen() const { return qBound(0, store.value("app/bigScreen", 1).toInt(), 2); }
+    void setStartBigScreen(int when) { store.setValue("app/bigScreen", when); }
+    /** Of its places: a bigscreen::View. */
+    int bigScreenView(int place) const { return qBound(0, store.value(QString("app/bigScreenView%1").arg(place), 0).toInt(), 2); }
+    void setBigScreenView(int place, int view) { store.setValue(QString("app/bigScreenView%1").arg(place), view); }
     /** Days between checks for updates; 0: never. */
     int updateDays() const { return qMax(0, store.value("app/updateDays", 7).toInt()); }
     void setUpdateDays(int days) { store.setValue("app/updateDays", days); }

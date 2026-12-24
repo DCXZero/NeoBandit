@@ -39,6 +39,40 @@ void main() {
 )"};
 }
 
+ShaderSource meshShaderSource() {
+    return {"mesh", R"(
+attribute vec2 vPosition;
+attribute vec2 vCoordinate;
+attribute vec4 vColor;
+uniform highp vec2 textureSize;
+varying mediump vec2 coords;
+varying lowp vec4 color;
+void main() {
+    coords = vCoordinate;
+    color = vec4(vColor.rgb * vColor.a, vColor.a);
+    gl_Position = vec4(vPosition.x / textureSize.x * 2.0 - 1.0, 1.0 - vPosition.y / textureSize.y * 2.0, 0.0, 1.0);
+}
+)", R"(
+precision mediump float;
+varying mediump vec2 coords;
+varying lowp vec4 color;
+uniform lowp sampler2D texture;
+void main() {
+    gl_FragColor = texture2D(texture, coords) * color;
+}
+)", {}, true};
+}
+
+void Graphics::drawMesh(const Mesh& mesh, const MeshPart* parts, size_t count) {
+    if (count == 0 || mesh.indexCount == 0 || screenWidth == 0 || screenHeight == 0) return;
+    if (!meshShader) meshShader = createShader(meshShaderSource());
+    if (!meshShader) throw std::runtime_error("Cannot create the shader of the menus");
+    ShaderValues values;
+    values.textureSize[0] = float(screenWidth);
+    values.textureSize[1] = float(screenHeight);
+    drawParts(*meshShader, values, mesh, parts, count);
+}
+
 void Graphics::drawOver(const Picture& picture, const Area& area, float opacity) {
     if (!overShader) overShader = createShader(overShaderSource());
     if (!overShader) throw std::runtime_error("Cannot create the shader of the texts");

@@ -22,13 +22,17 @@
 
 #include "cheats/cheats.h"
 #include "controls.h"
+#include "bigscreen/ui.h"
 #include "coreoptions/coreoptions.h"
 #include "datafolder.h"
 #include "framequeue.h"
+#include "menubuttons.h"
 #include "overlay.h"
 #include "session.h"
 #include "systemstats.h"
 #include "touchcontrols.h"
+
+namespace libretrodroid { struct VulkanWindow; }
 
 class QOpenGLContext;
 class QWindow;
@@ -114,6 +118,14 @@ struct WantedOpenGl {
 /** Gets the window ready for a game, on its thread: for Vulkan when there's no [openGl]. */
 using GetScreen = std::function<Screen(const std::optional<WantedOpenGl>& openGl)>;
 
+/** What the full-screen UI is drawn with while no game runs. */
+struct BigScreenGraphics {
+    bool vulkan = false;
+    std::string card;
+    float refreshRate = 60;
+    bool operator==(const BigScreenGraphics&) const = default;
+};
+
 /**
  * The thread games run on: the core, its picture, sound and controllers are only touched here. The
  * window's thread asks for things with the functions below, which return at once, and hears back
@@ -181,6 +193,14 @@ public:
     /** Saves and closes the game, waiting for it at most this long: the computer is turning off. */
     void closeNow(int milliseconds);
 
+    /** The full-screen UI, in the place of the library, and over a game for its menu. [host]: it must be there until the thread ends. */
+    void startBigScreen(bigscreen::Host& host, bigscreen::Fonts fonts, BigScreenGraphics graphics);
+    void stopBigScreen();
+    /** For it, on its thread. Nothing if it isn't on. */
+    void withBigScreen(std::function<void(bigscreen::Ui&)> what);
+    /** The app is in front, with no window of its own over it: the UI takes the gamepads. */
+    void setInFront(bool front);
+
     /** For tests: ends each game after this many frames, saving its picture. */
     void stopAfter(unsigned frames, const std::string& screenshot);
 
@@ -204,6 +224,12 @@ signals:
     void turboChanged(const QString& path, const QString& buttons);
     /** The disc in the console, from 0, and how many the game has. */
     void disksChanged(int current, int all);
+    /** A gamepad was used in the full-screen UI. */
+    void bigScreenUsed();
+    /** The full-screen UI has something in the window; false: it can't be drawn here. */
+    void bigScreenReady(bool works);
+    /** The button for the full-screen UI, with neither it nor a game. */
+    void bigScreenWanted();
     void options(const std::vector<lemuroid::cheats::fbneo::Variable>& variables, const std::vector<lemuroid::catalog::CoreVariable>& values);
 
 protected:
@@ -235,7 +261,20 @@ private:
     void applyRumble();
     std::string fpsText(double seconds, uint32_t emulated, uint32_t pictures, double gameFps);
     void present();
+    libretrodroid::Graphics& graphics() const;
+    /** The window, ready for Vulkan with this graphics card; null: it doesn't work here. */
+    std::shared_ptr<const libretrodroid::VulkanWindow> vulkanScreen(const std::string& card);
+    /** With no game. */
+    void runBigScreen();
+    bool startBigScreenGraphics();
+    void dropBigScreenGraphics();
+    /** It has the buttons: there's no game, or its menu is over it. */
+    bool bigScreenShown() const { return ui && ui->isShown(); }
+    void recoverBigScreen();
+    void updateStatus();
     void takeScreenshot();
+    /** To the tests' file. */
+    void saveScreen();
     /** The game's picture as it's seen, without the bars at its sides nor our texts. */
     QImage picture();
     /** Of a state (Session's slots), for the lists of them. */
@@ -271,6 +310,18 @@ private:
     /** OpenGL's pictures on their way to the screen. */
     FrameQueue frameQueue;
     std::unique_ptr<Session> session;
+    /** The full-screen UI, when it's on. */
+    std::unique_ptr<bigscreen::Ui> ui;
+    BigScreenGraphics uiWith;
+    /** Its own; null while a game runs. */
+    std::unique_ptr<libretrodroid::Graphics> uiGraphics;
+    std::shared_ptr<const libretrodroid::VulkanWindow> uiWindow;
+    MenuButtons menuButtons;
+    bool inFront = true;
+    /** What it drew is new for the window. */
+    bool uiNew = false;
+    std::chrono::steady_clock::time_point clockTime {}, batteryTime {};
+    int battery = -1;
     std::unique_ptr<Controls> controls;
     std::unique_ptr<TouchControls> touchControls;
     bool touchShown = false;

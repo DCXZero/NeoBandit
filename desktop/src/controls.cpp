@@ -45,8 +45,8 @@ std::string idOf(SDL_Gamepad* gamepad) {
     return id;
 }
 
-Controls::Gamepad::Style styleOf(SDL_Gamepad* gamepad) {
-    switch (SDL_GetGamepadType(gamepad)) {
+Controls::Gamepad::Style styleOf(SDL_GamepadType type) {
+    switch (type) {
         case SDL_GAMEPAD_TYPE_PS3: case SDL_GAMEPAD_TYPE_PS4: case SDL_GAMEPAD_TYPE_PS5: return Controls::Gamepad::Style::PlayStation;
         case SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_PRO: case SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_LEFT:
         case SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_RIGHT: case SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR: return Controls::Gamepad::Style::Switch;
@@ -124,12 +124,14 @@ void Controls::setConfig(ControlsConfig given) {
     givePlayers();
 }
 
+Controls::Gamepad::Style Controls::styleOf(SDL_JoystickID id) { return app::styleOf(SDL_GetGamepadTypeForID(id)); }
+
 std::vector<Controls::Gamepad> Controls::gamepads() const {
     std::vector<Gamepad> list;
     for (const auto& pad : pads) {
         if (pad.gamepad == nullptr) continue;
         const char* name = SDL_GetGamepadName(pad.gamepad);
-        list.push_back({pad.player, pad.id, name != nullptr ? name : "Gamepad", styleOf(pad.gamepad), pad.key, pad.number});
+        list.push_back({pad.player, pad.id, name != nullptr ? name : "Gamepad", styleOf(SDL_GetGamepadType(pad.gamepad)), pad.key, pad.number});
     }
     return list;
 }

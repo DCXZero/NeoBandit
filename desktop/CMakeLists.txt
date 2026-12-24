@@ -33,7 +33,17 @@ FetchContent_Declare(SDL3
         URL_HASH SHA256=60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427
         SYSTEM
 )
-FetchContent_MakeAvailable(SDL3)
+# Only its shapes and letters, for the full-screen UI. It has no CMakeLists.txt.
+FetchContent_Declare(imgui
+        URL https://github.com/ocornut/imgui/archive/refs/tags/v1.92.9.tar.gz
+        URL_HASH SHA256=af97ed649182c39314320514a672b82008ab462b9293fe23d37b30bfa5d05519
+)
+FetchContent_MakeAvailable(SDL3 imgui)
+
+add_library(imgui STATIC ${imgui_SOURCE_DIR}/imgui.cpp ${imgui_SOURCE_DIR}/imgui_draw.cpp ${imgui_SOURCE_DIR}/imgui_tables.cpp ${imgui_SOURCE_DIR}/imgui_widgets.cpp)
+target_include_directories(imgui SYSTEM PUBLIC ${imgui_SOURCE_DIR})
+target_compile_definitions(imgui PUBLIC IMGUI_DISABLE_DEMO_WINDOWS IMGUI_DISABLE_DEBUG_TOOLS IMGUI_DISABLE_DEFAULT_FONT IMGUI_DISABLE_OBSOLETE_FUNCTIONS
+        IMGUI_DISABLE_WIN32_FUNCTIONS IMGUI_DISABLE_DEFAULT_SHELL_FUNCTIONS IMGUI_USE_WCHAR32)
 
 set(LEMUROID_DESKTOP_GL ON CACHE BOOL "" FORCE)
 set(LEMUROID_VULKAN ON CACHE BOOL "" FORCE)
@@ -49,6 +59,11 @@ qt_add_executable(neobandit WIN32
         resources/resources.qrc
         src/main.cpp
         src/aboutdialog.cpp
+        src/bigpages.cpp
+        src/bigsettings.cpp
+        src/bigscreen/canvas.cpp
+        src/bigscreen/ui.cpp
+        src/bigscreen/uidraw.cpp
         src/bindings.cpp
         src/cheatsdialog.cpp
         src/cheatstore.cpp
@@ -78,9 +93,11 @@ qt_add_executable(neobandit WIN32
         src/remapfile.cpp
         src/savesimport.cpp
         src/session.cpp
+        src/settingdata.cpp
         src/settingsdialog.cpp
         src/statesdialog.cpp
         src/card.cpp
+        src/menubuttons.cpp
         src/messages.cpp
         src/microphone.cpp
         src/veil.cpp
@@ -100,7 +117,8 @@ if(NEOBANDIT_GOOGLE_CLIENT_ID)
     target_compile_definitions(neobandit PRIVATE NEOBANDIT_GOOGLE_CLIENT_ID="${NEOBANDIT_GOOGLE_CLIENT_ID}"
             NEOBANDIT_GOOGLE_CLIENT_SECRET="${NEOBANDIT_GOOGLE_CLIENT_SECRET}")
 endif()
-target_link_libraries(neobandit PRIVATE libretrodroid_core lemuroid_shared SDL3::SDL3-static
+target_include_directories(neobandit PRIVATE src)
+target_link_libraries(neobandit PRIVATE libretrodroid_core lemuroid_shared imgui SDL3::SDL3-static
         Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network Qt6::Sql ${CMAKE_DL_LIBS})
 if(WIN32)
     # One .exe, with no other files needed.

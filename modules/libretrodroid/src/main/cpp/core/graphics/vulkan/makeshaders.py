@@ -24,7 +24,7 @@ VALUES = """layout(push_constant) uniform Values {
 };
 """
 PICTURES = {"texture": 0, "previousPass": 1}
-INPUTS = {"vPosition": 0, "vCoordinate": 1}
+INPUTS = {"vPosition": 0, "vCoordinate": 1, "vColor": 2}
 
 
 def convert(source, stage, constants, places):

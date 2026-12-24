@@ -11,6 +11,7 @@
 
 #include "controlspage.h"
 #include "datafolder.h"
+#include "settingdata.h"
 #include "settings.h"
 
 class QCheckBox;
@@ -22,13 +23,6 @@ namespace app {
 
 class Card;
 class Drive;
-
-/** Video filters: what's stored and its name. */
-const std::vector<std::pair<QString, QString>>& videoFilters();
-/** Their names, from 0 (low). */
-const QStringList& hdQualities();
-/** By PlaySettings::Fps. */
-const QStringList& fpsModes();
 
 /** The settings. Each change is kept at once; the signals tell the parts that show it now. */
 class SettingsDialog : public QDialog {

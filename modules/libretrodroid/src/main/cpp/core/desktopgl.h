@@ -62,6 +62,7 @@ void load();
     X(PFNGLDISABLEPROC, glDisable) \
     X(PFNGLDISABLEVERTEXATTRIBARRAYPROC, glDisableVertexAttribArray) \
     X(PFNGLDRAWARRAYSPROC, glDrawArrays) \
+    X(PFNGLDRAWELEMENTSPROC, glDrawElements) \
     X(PFNGLENABLEPROC, glEnable) \
     X(PFNGLENABLEVERTEXATTRIBARRAYPROC, glEnableVertexAttribArray) \
     X(PFNGLFINISHPROC, glFinish) \
@@ -90,6 +91,7 @@ void load();
     X(PFNGLPIXELSTOREIPROC, glPixelStorei) \
     X(PFNGLREADPIXELSPROC, glReadPixels) \
     X(PFNGLRENDERBUFFERSTORAGEPROC, glRenderbufferStorage) \
+    X(PFNGLSCISSORPROC, glScissor) \
     X(PFNGLSHADERSOURCEPROC, glShaderSource) \
     X(PFNGLTEXIMAGE2DPROC, glTexImage2D) \
     X(PFNGLTEXPARAMETERIPROC, glTexParameteri) \
@@ -136,6 +138,7 @@ LEMUROID_GL_FUNCTIONS(LEMUROID_GL_DECLARE)
 #define glDisable lemuroid_glDisable
 #define glDisableVertexAttribArray lemuroid_glDisableVertexAttribArray
 #define glDrawArrays lemuroid_glDrawArrays
+#define glDrawElements lemuroid_glDrawElements
 #define glEnable lemuroid_glEnable
 #define glEnableVertexAttribArray lemuroid_glEnableVertexAttribArray
 #define glFinish lemuroid_glFinish
@@ -164,6 +167,7 @@ LEMUROID_GL_FUNCTIONS(LEMUROID_GL_DECLARE)
 #define glPixelStorei lemuroid_glPixelStorei
 #define glReadPixels lemuroid_glReadPixels
 #define glRenderbufferStorage lemuroid_glRenderbufferStorage
+#define glScissor lemuroid_glScissor
 #define glShaderSource lemuroid_glShaderSource
 #define glTexImage2D lemuroid_glTexImage2D
 #define glTexParameteri lemuroid_glTexParameteri

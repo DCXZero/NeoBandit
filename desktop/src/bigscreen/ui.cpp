@@ -1,0 +1,665 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// NeoBandit.
+#include "ui.h"
+
+#include <algorithm>
+#include <cmath>
+
+namespace bigscreen {
+
+using namespace std::chrono_literals;
+
+// Moving around.
+
+bool Ui::Grid::move(int dx, int dy) {
+    if (count == 0) return false;
+    const int column = focus % columns;
+    int to = focus + dx;
+    if (dx < 0 && column == 0) return false;
+    if (dx > 0 && (column == columns - 1 || to >= count)) return false;
+    if (dy < 0 && (to -= columns) < 0) return false;
+    if (dy > 0 && (to += columns) >= count) {
+        // The last row may be shorter.
+        if (focus / columns == (count - 1) / columns) return false;
+        to = count - 1;
+    }
+    set(to);
+    follow = true;
+    return true;
+}
+
+void Ui::Grid::set(int to) {
+    to = std::clamp(to, 0, std::max(0, count - 1));
+    if (to == focus) return;
+    last = focus;
+    lastZoom = zoom;
+    focus = to;
+    zoom = 0;
+}
+
+void Ui::PageView::open(int newDepth, Page newPage) {
+    const bool same = newDepth == depth && newPage.title == page.title && depth > 0;
+    if (newDepth > depth && depth > 0) {
+        earlier.resize(size_t(depth), -1);
+        earlier[size_t(depth) - 1] = focus;
+    }
+    const bool earlierPage = newDepth > 0 && newDepth < depth && size_t(newDepth) <= earlier.size();
+    const int start = same ? focus : earlierPage ? earlier[size_t(newDepth) - 1] : newPage.start;
+    page = std::move(newPage);
+    depth = newDepth;
+    const int count = int(page.rows.size());
+    focus = std::clamp(start, 0, std::max(0, count - 1));
+    for (int i = 0; i < count && !page.rows[size_t(focus)].canFocus(); i++) focus = (focus + 1) % count;
+    if (!same) scroll = {};
+    follow = !same;
+}
+
+Row* Ui::PageView::row() { return depth > 0 && focus >= 0 && size_t(focus) < page.rows.size() && page.rows[size_t(focus)].canFocus() ? &page.rows[size_t(focus)] : nullptr; }
+
+void Ui::PageView::wrap(int from, int dy) {
+    for (int to = from; to >= 0 && to < int(page.rows.size()); to += dy) if (page.rows[size_t(to)].canFocus()) {
+        focus = to;
+        follow = true;
+        return;
+    }
+}
+
+bool Ui::PageView::move(int dy) {
+    for (int to = focus + dy; to >= 0 && to < int(page.rows.size()); to += dy) {
+        if (!page.rows[size_t(to)].canFocus()) continue;
+        focus = to;
+        follow = true;
+        return true;
+    }
+    // What's left are only texts to read.
+    const float before = scroll.target;
+    scroll.to(scroll.target + float(dy) * 120);
+    return scroll.target != before;
+}
+
+// What it shows.
+
+Ui::Ui(Host& host, const Fonts& fonts) : host(host), canvas(fonts) {}
+
+void Ui::setLook(const Look& newLook) { look = newLook; changed = true; }
+void Ui::setCategories(std::vector<Category> newOnes) { categories = std::move(newOnes); changed = true; }
+void Ui::setViews(const std::array<View, PLACES>& newOnes) { views = newOnes; changed = true; }
+void Ui::setInGame(bool now) { inGame = now; changed = true; }
+void Ui::addLetters(std::vector<uint8_t> font) { canvas.addLetters(std::move(font)); changed = true; }
+
+void Ui::setButtons(const std::string& style) {
+    if (style == buttons) return;
+    buttons = style;
+    changed = true;
+}
+
+void Ui::setStatus(const std::string& newClock, int newBattery) {
+    if (newClock == clock && newBattery == battery) return;
+    clock = newClock;
+    battery = newBattery;
+    changed = true;
+}
+
+/** The focus stays on its game, wherever it is now. */
+void Ui::stay(Grid& grid, const std::vector<int>& before, const std::vector<int>& after, const Library& old) {
+    grid.count = int(after.size());
+    const std::string path = size_t(grid.focus) < before.size() ? old.games[size_t(before[size_t(grid.focus)])].path : "";
+    const auto same = std::ranges::find_if(after, [&](int each) { return library.games[size_t(each)].path == path; });
+    grid.focus = same != after.end() ? int(same - after.begin()) : std::clamp(grid.focus, 0, std::max(0, grid.count - 1));
+    grid.last = -1;
+}
+
+void Ui::setLibrary(Library newLibrary) {
+    // Their places aren't those of before.
+    hits.clear();
+    areas.clear();
+    held.reset();
+    auto old = std::exchange(library, std::move(newLibrary));
+    const std::string focusedSystem = size_t(systemsGrid.focus) < old.systems.size() ? old.systems[size_t(systemsGrid.focus)].id : "";
+
+    const auto before = std::exchange(allGames, {});
+    for (int i = 0; i < int(library.games.size()); i++) allGames.push_back(i);
+    stay(allGrid, before, allGames, old);
+
+    auto oldStrips = std::exchange(strips, {});
+    const std::string title = size_t(strip) < oldStrips.size() ? oldStrips[size_t(strip)].title : "";
+    if (!library.recent.empty()) strips.push_back({"Continue", "", library.recent, true, {}});
+    if (!library.favorites.empty()) strips.push_back({"Favorites", "", library.favorites, false, {}});
+    if (!library.discover.empty()) strips.push_back({"Discover", "Games you haven't played, others each day", library.discover, false, {}});
+    strip = 0;
+    for (int i = 0; i < int(strips.size()); i++) {
+        auto& each = strips[size_t(i)];
+        if (each.title == title) strip = i;
+        const auto same = std::ranges::find(oldStrips, each.title, &Strip::title);
+        if (same != oldStrips.end()) {
+            each.grid = same->grid;
+            stay(each.grid, same->games, each.games, old);
+            // The game just played goes first.
+            if (each.hero && each.games != same->games) each.grid = {};
+        }
+        each.grid.count = each.grid.columns = int(each.games.size());
+    }
+    followStrip = true;
+
+    systemsGrid.count = int(library.systems.size());
+    const auto now = std::ranges::find(library.systems, focusedSystem, &System::id);
+    systemsGrid.focus = now != library.systems.end() ? int(now - library.systems.begin()) : 0;
+    systemsGrid.last = -1;
+
+    const auto oldGames = systemGames, oldFound = found;
+    fillSystem();
+    stay(systemGrid, oldGames, systemGames, old);
+    if (!system.empty() && systemGames.empty()) system.clear();
+    const int focus = foundGrid.focus;
+    search();
+    foundGrid.focus = focus;
+    stay(foundGrid, oldFound, found, old);
+    if (found.empty()) onResults = false;
+    changed = true;
+}
+
+void Ui::fillSystem() {
+    systemGames.clear();
+    for (int i = 0; i < int(library.games.size()) && !system.empty(); i++) if (library.games[size_t(i)].system == system) systemGames.push_back(i);
+    systemGrid.count = int(systemGames.size());
+}
+
+void Ui::showSystem(const std::string& id) {
+    system = id;
+    systemGrid = {};
+    fillSystem();
+}
+
+static std::string lower(std::string text) {
+    for (auto& each : text) if (each >= 'A' && each <= 'Z') each = char(each + 32);
+    return text;
+}
+
+void Ui::search() {
+    found.clear();
+    const auto wanted = lower(searchKeys.typed);
+    for (int i = 0; i < int(library.games.size()); i++) if (library.games[size_t(i)].search.find(wanted) != std::string::npos) found.push_back(i);
+    foundGrid = {};
+    foundGrid.count = int(found.size());
+}
+
+void Ui::show(Surface surface, int depth, Page page) {
+    auto& view = surface == Surface::Settings ? settings : surface == Surface::Menu ? menu : popup;
+    const int before = view.depth;
+    view.open(depth, std::move(page));
+    if (surface == Surface::Settings && (depth < 2 && before < 2) && !view.row()) onPage = false;
+    // What the choices were for may be gone.
+    if (depth != before) picker = {};
+    if (depth == 0) view = {};
+    changed = true;
+}
+
+void Ui::openTab(Tab to) {
+    if (tab == Tab::Settings && to != tab) onPage = false;
+    if (to != tab || to != Tab::Systems) system.clear();
+    tab = to;
+    if (tab == Tab::Settings && settings.depth == 0) host.openCategory(category);
+    changed = true;
+}
+
+void Ui::toast(const std::string& text) {
+    toastText = text;
+    toastEnd = std::chrono::steady_clock::now() + 2500ms;
+    changed = true;
+}
+
+void Ui::askText(const std::string& title, const std::string& text, size_t most, std::function<void(std::string)> done) {
+    asked = Asked {title, most, std::move(done), {}};
+    asked->keyboard.typed = text;
+    changed = true;
+}
+
+bool Ui::isShown() const { return !inGame || menu.depth > 0 || popup.depth > 0 || asked; }
+
+// The buttons.
+
+Ui::Keyboard* Ui::writing() {
+    if (asked) return &asked->keyboard;
+    if (picker.depth > 0 || popup.depth > 0 || inGame || tab != Tab::Search || onResults || onTabs) return nullptr;
+    return &searchKeys;
+}
+
+std::optional<Place> Ui::place() const {
+    switch (tab) {
+        case Tab::Home: return Place::Home;
+        case Tab::Games: return Place::Games;
+        case Tab::Systems: return system.empty() ? Place::Systems : Place::SystemGames;
+        case Tab::Search: return Place::Search;
+        default: return std::nullopt;
+    }
+}
+
+Ui::Grid* Ui::gamesGrid() {
+    if (tab == Tab::Home) return strips.empty() ? nullptr : &strips[size_t(strip)].grid;
+    if (tab == Tab::Games) return &allGrid;
+    if (tab == Tab::Systems && !system.empty()) return &systemGrid;
+    if (tab == Tab::Search && onResults) return &foundGrid;
+    return nullptr;
+}
+
+std::vector<int>* Ui::gamesShown() {
+    if (tab == Tab::Home) return strips.empty() ? nullptr : &strips[size_t(strip)].games;
+    if (tab == Tab::Games) return &allGames;
+    if (tab == Tab::Systems && !system.empty()) return &systemGames;
+    if (tab == Tab::Search && onResults) return &found;
+    return nullptr;
+}
+
+const Game* Ui::focused() const {
+    if (onTabs || inGame || popup.depth > 0 || picker.depth > 0 || asked) return nullptr;
+    auto& self = const_cast<Ui&>(*this);
+    const auto* grid = self.gamesGrid();
+    const auto* games = self.gamesShown();
+    if (grid == nullptr || size_t(grid->focus) >= games->size()) return nullptr;
+    return &library.games[size_t((*games)[size_t(grid->focus)])];
+}
+
+void Ui::press(Button button) {
+    changed = true;
+    switch (button) {
+        case Button::Up: return move(0, -1);
+        case Button::Down: return move(0, 1);
+        case Button::Left: return move(-1, 0);
+        case Button::Right: return move(1, 0);
+        case Button::Accept: return accept();
+        case Button::Back: return back();
+        default: break;
+    }
+    if (asked) {
+        if (button == Button::Options) erase();
+        else if (button == Button::Favorite) write(" ");
+        else if (button == Button::Menu) finishText();
+        return;
+    }
+    if (picker.depth > 0) return;
+    if (popup.depth > 0 || inGame) {
+        auto& view = popup.depth > 0 ? popup : menu;
+        if (button == Button::Options && view.row() != nullptr && view.row()->options) host.run(view.row()->options);
+        if (button == Button::Menu && popup.depth == 0) for (int i = menu.depth; i > 0; i--) host.back(Surface::Menu);
+        return;
+    }
+    const auto* game = focused();
+    switch (button) {
+        case Button::Options:
+            if (writing() != nullptr) erase();
+            else if (game != nullptr) host.showOptions(game->path);
+            else if (tab == Tab::Settings && onPage && settings.row() != nullptr && settings.row()->options) host.run(settings.row()->options);
+            break;
+        case Button::Favorite:
+            if (writing() != nullptr) write(" ");
+            else if (game != nullptr) host.changeFavorite(game->path);
+            break;
+        case Button::PreviousTab: return changeTab(-1);
+        case Button::NextTab: return changeTab(1);
+        case Button::PageUp: return leap(-1);
+        case Button::PageDown: return leap(1);
+        case Button::View: return nextView();
+        default: break;
+    }
+}
+
+void Ui::key(std::optional<Button> button, const std::string& text, bool erases, bool held) {
+    if (writing() != nullptr) {
+        if (erases) return erase();
+        if (!text.empty()) return write(text);
+        if (button == Button::Accept && !held) {
+            if (asked) return finishText();
+            onResults = !found.empty();
+            changed = true;
+            return;
+        }
+    }
+    if (held) return;
+    if (erases) button = Button::Back;
+    if (button) press(*button);
+}
+
+void Ui::move(int dx, int dy) {
+    if (asked) return moveKey(asked->keyboard, dx, dy, false);
+    if (picker.depth > 0 || popup.depth > 0 || inGame) {
+        auto& view = picker.depth > 0 ? picker : popup.depth > 0 ? popup : menu;
+        // Around: what's last is as near as what's first.
+        if (dy == 0) useRow(view, dx);
+        else if (!view.move(dy)) view.wrap(dy > 0 ? 0 : int(view.page.rows.size()) - 1, dy);
+        return;
+    }
+    if (onTabs) {
+        if (dx != 0) changeTab(dx);
+        else if (dy > 0) onTabs = false;
+        return;
+    }
+    switch (tab) {
+        case Tab::Home:
+            if (strips.empty()) onTabs = dy < 0;
+            else if (dx != 0) strips[size_t(strip)].grid.move(dx, 0);
+            else if (strip + dy < 0) onTabs = true;
+            else if (dy != 0 && strip + dy < int(strips.size())) {
+                strip += dy;
+                strips[size_t(strip)].grid.zoom = 0;
+                followStrip = true;
+            }
+            break;
+        case Tab::Games:
+            if (!allGrid.move(dx, dy) && dy < 0) onTabs = true;
+            break;
+        case Tab::Systems: {
+            auto& grid = system.empty() ? systemsGrid : systemGrid;
+            if (!grid.move(dx, dy) && dy < 0) onTabs = true;
+            break;
+        }
+        case Tab::Search:
+            if (!onResults) moveKey(searchKeys, dx, dy, true);
+            else if (!foundGrid.move(dx, dy)) {
+                if (dx < 0) onResults = false;
+                else if (dy < 0) onTabs = true;
+            }
+            break;
+        case Tab::Settings:
+            if (!onPage) {
+                if (dx > 0) return accept();
+                if (category + dy < 0) onTabs = true;
+                else if (dy != 0 && category + dy < int(categories.size())) host.openCategory(category += dy);
+            } else if (dy != 0) settings.move(dy);
+            else if (dx < 0 && (settings.row() == nullptr || settings.row()->kind != Row::Kind::Slider)) back();
+            else useRow(settings, dx);
+            break;
+    }
+}
+
+void Ui::useRow(PageView& view, int change) {
+    auto* row = view.row();
+    if (row == nullptr || row->disabled) return;
+    switch (row->kind) {
+        case Row::Kind::Action:
+            if (change != 0 && !(change > 0 && row->more)) return;
+            if (&view == &picker) return pick(view.focus);
+            if (row->does) host.run(row->does);
+            break;
+        case Row::Kind::Switch:
+            if (change != 0 && (change > 0) == (row->chosen != 0)) return;
+            row->chosen = row->chosen == 0;
+            host.run([set = row->set, on = row->chosen] { set(on); });
+            break;
+        case Row::Kind::Slider: {
+            const int to = std::clamp(row->chosen + change * row->step, row->least, row->most);
+            if (to == row->chosen) return;
+            row->chosen = to;
+            host.run([set = row->set, to] { set(to); });
+            break;
+        }
+        case Row::Kind::Choice: {
+            if (change != 0) return;
+            picking = *row;
+            Page page {.title = row->text};
+            for (int i = 0; i < int(row->choices.size()); i++) {
+                const auto& each = row->choices[size_t(i)];
+                page.rows.push_back({.text = each.text, .detail = each.detail, .choices = {each}, .marked = i == row->chosen});
+            }
+            page.start = row->chosen;
+            picker = {};
+            picker.open(1, std::move(page));
+            break;
+        }
+        default: break;
+    }
+}
+
+void Ui::pick(int choice) {
+    picker = {};
+    if (picking.set) host.run([set = picking.set, choice] { set(choice); });
+}
+
+void Ui::accept() {
+    if (asked) return pressKey(asked->keyboard, false);
+    if (picker.depth > 0) return useRow(picker, 0);
+    if (popup.depth > 0) return useRow(popup, 0);
+    if (inGame) return useRow(menu, 0);
+    if (onTabs) {
+        onTabs = false;
+        return;
+    }
+    if (const auto* game = focused()) return host.play(game->path);
+    if (tab == Tab::Search) return pressKey(searchKeys, true);
+    if (tab == Tab::Systems && size_t(systemsGrid.focus) < library.systems.size()) return showSystem(library.systems[size_t(systemsGrid.focus)].id);
+    if (tab == Tab::Settings) {
+        if (onPage) return useRow(settings, 0);
+        onPage = settings.row() != nullptr;
+    }
+    // There are no games: the way to say where they are.
+    if ((tab == Tab::Home || tab == Tab::Games) && library.games.empty()) openTab(Tab::Settings);
+}
+
+void Ui::back() {
+    if (asked) asked.reset();
+    else if (picker.depth > 0) picker = {};
+    else if (popup.depth > 0) host.back(Surface::Popup);
+    else if (inGame) host.back(Surface::Menu);
+    else if (onTabs) onTabs = false;
+    else if (tab == Tab::Settings && onPage) {
+        if (settings.depth > 1) host.back(Surface::Settings);
+        else onPage = false;
+    } else if (tab == Tab::Systems && !system.empty()) system.clear();
+    else if (tab == Tab::Search && onResults) onResults = false;
+    else if (tab != Tab::Home) openTab(Tab::Home);
+    else host.showExit();
+}
+
+void Ui::changeTab(int by) {
+    constexpr int TABS = 5;
+    openTab(Tab((int(tab) + by + TABS) % TABS));
+}
+
+void Ui::nextView() {
+    const auto where = place();
+    if (!where) return;
+    const int kinds = *where == Place::Home || *where == Place::Systems ? 2 : 3;
+    auto& view = views[size_t(*where)];
+    view = View((int(view) + 1) % kinds);
+    followStrip = true;
+    for (auto& each : strips) each.grid.follow = true;
+    for (auto* each : {&allGrid, &systemGrid, &systemsGrid, &foundGrid}) each->follow = true;
+    host.setView(*where, view);
+}
+
+/** To the games that start with another letter. */
+void Ui::leap(int by) {
+    auto* grid = gamesGrid();
+    const auto* games = gamesShown();
+    if (grid == nullptr || tab == Tab::Home || games->empty()) return;
+    const auto letter = [&](int i) {
+        const auto& title = library.games[size_t((*games)[size_t(i)])].title;
+        const char first = title.empty() ? '#' : lower(title.substr(0, 1))[0];
+        return first >= '0' && first <= '9' ? '#' : first;
+    };
+    int to = grid->focus;
+    const int last = int(games->size()) - 1;
+    // Back: to the first one of its letter, and then of the one before.
+    if (by < 0 && to > 0 && letter(to - 1) != letter(to)) to--;
+    if (by > 0) while (to < last && letter(to) == letter(grid->focus)) to++;
+    else while (to > 0 && letter(to - 1) == letter(to)) to--;
+    grid->set(to);
+    grid->follow = true;
+}
+
+// Writing.
+
+const std::vector<std::vector<Ui::Key>>& Ui::keysOf(const Keyboard& keyboard, bool search) {
+    using Does = Key::Does;
+    static const auto rows = [](std::initializer_list<const char*> texts, std::vector<std::vector<Key>> last) {
+        std::vector<std::vector<Key>> all;
+        for (const std::string_view text : texts) {
+            auto& row = all.emplace_back();
+            for (int i = 0; i < int(text.size()); i++) row.push_back({std::string(1, text[size_t(i)]), i, 1});
+        }
+        for (auto& each : last) all.push_back(std::move(each));
+        return all;
+    };
+    static const std::vector<std::vector<Key>> TOOLS = {{{"Shift", 0, 2, Does::Shift}, {"!?#", 2, 2, Does::Symbols}, {"Space", 4, 3, Does::Space}, {"Delete", 7, 3, Does::Erase}},
+                                                        {{"Cancel", 0, 5, Does::Cancel}, {"Done", 5, 5, Does::Done}}};
+    static const auto SEARCH = rows({"1234567890", "qwertyuiop", "asdfghjkl'", "zxcvbnm,.-"}, {{{"Space", 0, 4, Does::Space}, {"Delete", 4, 3, Does::Erase}, {"Clear", 7, 3, Does::Clear}}});
+    static const auto SMALL = rows({"1234567890", "qwertyuiop", "asdfghjkl'", "zxcvbnm,.-"}, TOOLS);
+    static const auto BIG = rows({"1234567890", "QWERTYUIOP", "ASDFGHJKL'", "ZXCVBNM,.-"}, TOOLS);
+    static const auto SYMBOLS = rows({"!@#$%^&*()", "_+=/\\|~`:;", "[]{}<>\"'?-", "1234567890"}, TOOLS);
+    return search ? SEARCH : keyboard.symbols ? SYMBOLS : keyboard.shift ? BIG : SMALL;
+}
+
+static int keyAt(const auto& row, int column) {
+    int found = 0;
+    for (int i = 0; i < int(row.size()); i++) if (row[size_t(i)].first <= column) found = i;
+    return found;
+}
+
+void Ui::moveKey(Keyboard& keyboard, int dx, int dy, bool search) {
+    const auto& rows = keysOf(keyboard, search);
+    if (dy != 0) {
+        const int to = keyboard.row + dy;
+        if (to < 0 && search) onTabs = true;
+        else keyboard.row = (to + int(rows.size())) % int(rows.size());
+        return;
+    }
+    const auto& row = rows[size_t(keyboard.row)];
+    const int key = keyAt(row, keyboard.column) + dx;
+    if (key >= int(row.size()) && search && !found.empty()) onResults = true;
+    else keyboard.column = row[size_t((key + int(row.size())) % int(row.size()))].first;
+}
+
+void Ui::pressKey(Keyboard& keyboard, bool search) {
+    const auto& row = keysOf(keyboard, search)[size_t(keyboard.row)];
+    const auto key = row[size_t(keyAt(row, keyboard.column))];
+    switch (key.does) {
+        case Key::Does::Write:
+            write(key.text);
+            keyboard.shift = false;
+            break;
+        case Key::Does::Space: write(" "); break;
+        case Key::Does::Erase: erase(); break;
+        case Key::Does::Clear:
+            keyboard.typed.clear();
+            this->search();
+            break;
+        case Key::Does::Shift:
+            keyboard.shift = !keyboard.shift;
+            keyboard.symbols = false;
+            break;
+        case Key::Does::Symbols: keyboard.symbols = !keyboard.symbols; break;
+        case Key::Does::Cancel: back(); break;
+        case Key::Does::Done: finishText(); break;
+    }
+}
+
+void Ui::write(const std::string& text) {
+    auto* keyboard = writing();
+    if (keyboard == nullptr || keyboard->typed.size() + text.size() > (asked ? asked->most : 60)) return;
+    if (!asked && keyboard->typed.empty() && text == " ") return;
+    keyboard->typed += text;
+    if (!asked) search();
+    changed = true;
+}
+
+void Ui::erase() {
+    auto* keyboard = writing();
+    if (keyboard == nullptr || keyboard->typed.empty()) return;
+    // A whole letter: those after its first byte start with 10.
+    while (keyboard->typed.size() > 1 && (keyboard->typed.back() & 0xc0) == 0x80) keyboard->typed.pop_back();
+    keyboard->typed.pop_back();
+    if (!asked) search();
+    changed = true;
+}
+
+void Ui::finishText() {
+    host.run([done = asked->done, text = asked->keyboard.typed] { done(text); });
+    asked.reset();
+    changed = true;
+}
+
+// The mouse and fingers.
+
+void Ui::hover(float x, float y) {
+    if (held) return;
+    x /= canvas.scale();
+    y /= canvas.scale();
+    for (auto each = hits.rbegin(); each != hits.rend(); ++each) {
+        if (!each->box.has(x, y)) continue;
+        if (each->focus) {
+            each->focus();
+            changed = true;
+        }
+        return;
+    }
+}
+
+void Ui::pointer(Pointer what, float x, float y) {
+    x /= canvas.scale();
+    y /= canvas.scale();
+    switch (what) {
+        case Pointer::Down:
+            held = Held {x, y, x, y};
+            break;
+        case Pointer::Move: {
+            if (!held) return;
+            if (!held->dragged) {
+                const float dx = x - held->x, dy = y - held->y;
+                if (std::hypot(dx, dy) < 12) return;
+                held->dragged = true;
+                held->sideways = std::abs(dx) > std::abs(dy);
+                for (const auto& each : areas) if (each.box.has(held->x, held->y) && each.sideways == held->sideways) held->glide = each.glide;
+            }
+            if (held->glide != nullptr) {
+                auto& glide = *held->glide;
+                glide.to(glide.target - (held->sideways ? x - held->lastX : y - held->lastY));
+                glide.now = glide.target;
+                changed = true;
+            }
+            held->lastX = x;
+            held->lastY = y;
+            break;
+        }
+        case Pointer::Up: {
+            const auto was = std::exchange(held, std::nullopt);
+            if (!was || was->dragged) return;
+            for (auto each = hits.rbegin(); each != hits.rend(); ++each) {
+                if (!each->box.has(x, y)) continue;
+                // They may change the list they are in.
+                const auto hit = *each;
+                changed = true;
+                if (hit.focus) hit.focus();
+                if (hit.does) hit.does();
+                else if (hit.focus) press(Button::Accept);
+                return;
+            }
+            break;
+        }
+        case Pointer::Cancel: held.reset(); break;
+    }
+}
+
+void Ui::optionsAt(float x, float y) {
+    held.reset();
+    x /= canvas.scale();
+    y /= canvas.scale();
+    for (auto each = hits.rbegin(); each != hits.rend(); ++each) {
+        if (!each->box.has(x, y)) continue;
+        if (!each->focus || each->does) return;
+        each->focus();
+        if (writing() == nullptr) press(Button::Options);
+        return;
+    }
+}
+
+void Ui::wheel(float x, float y, float lines) {
+    x /= canvas.scale();
+    y /= canvas.scale();
+    for (auto each = areas.rbegin(); each != areas.rend(); ++each) {
+        if (!each->box.has(x, y) || each->sideways) continue;
+        each->glide->to(each->glide->target - lines * each->line);
+        changed = true;
+        return;
+    }
+}
+
+} // namespace bigscreen

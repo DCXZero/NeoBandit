@@ -42,9 +42,11 @@ HarfBuzz	Behdad Esfahbod and contributors	Text, in Qt	MIT	https://github.com/har
 libpng	The PNG Reference Library Authors	Pictures, in Qt	libpng	http://www.libpng.org/pub/png/libpng.html
 libjpeg-turbo	The libjpeg-turbo Project, Independent JPEG Group	Pictures, in Qt	IJG, BSD	https://libjpeg-turbo.org/
 PCRE2	Philip Hazel and contributors	Text searches, in Qt	BSD	https://github.com/PCRE2Project/pcre2
+Dear ImGui	Omar Cornut and contributors	Text and shapes of the full screen UI	MIT	https://github.com/ocornut/imgui
 OpenGL headers	The Khronos Group	Graphics	MIT	https://registry.khronos.org/OpenGL/
 Vulkan headers	The Khronos Group	Graphics	Apache 2.0	https://github.com/KhronosGroup/Vulkan-Headers
 # Data and pictures
+Inter	Rasmus Andersson and contributors	The full screen UI's letters	SIL OFL 1.1	https://rsms.me/inter/
 libretro-database	libretro and contributors	Names of games, cheats	CC BY-SA 4.0	https://github.com/libretro/libretro-database
 libretro-thumbnails	libretro and contributors	Covers and screenshots	Of their owners	https://github.com/libretro-thumbnails
 FBNeo-cheats	finalburnneo and contributors	Arcade cheats	See its page	https://github.com/finalburnneo/FBNeo-cheats

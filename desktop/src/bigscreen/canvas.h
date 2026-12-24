@@ -1,0 +1,115 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// NeoBandit.
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+#include <functional>
+#include <map>
+#include <memory>
+#include <string>
+#include <string_view>
+#include <vector>
+
+#include "graphics/graphics.h"
+
+struct ImDrawList;
+struct ImFont;
+struct ImGuiContext;
+
+namespace bigscreen {
+
+/** Red in the lowest byte, then green, blue and opacity. */
+using Color = uint32_t;
+/** From 0xRRGGBB. */
+constexpr Color solid(uint32_t rgb) { return 0xff000000 | (rgb & 0xff) << 16 | (rgb & 0xff00) | (rgb >> 16 & 0xff); }
+constexpr Color faded(Color color, float opacity) { return (color & 0xffffff) | uint32_t(float(color >> 24) * opacity + 0.5f) << 24; }
+constexpr Color WHITE = 0xffffffff, BLACK = 0xff000000;
+
+struct Box {
+    float x = 0, y = 0, w = 0, h = 0;
+    float right() const { return x + w; }
+    float bottom() const { return y + h; }
+    bool has(float px, float py) const { return px >= x && px < right() && py >= y && py < bottom(); }
+    Box grown(float by) const { return {x - by, y - by, w + 2 * by, h + 2 * by}; }
+    Box moved(float dx, float dy) const { return {x + dx, y + dy, w, h}; }
+};
+
+/** Rows of red, green, blue and opacity, which the others are multiplied by already. */
+struct Pixels {
+    unsigned width = 0, height = 0;
+    std::vector<uint8_t> bytes;
+};
+
+/** Fonts' files. They must outlive the canvas. */
+struct Fonts {
+    std::string_view medium, bold;
+};
+
+/**
+ * What the full-screen UI draws on. Its units are those of a screen 720 lines high or more, and 1280 across or
+ * more, whatever the real one has. Shapes and letters are Dear ImGui's, drawn with our own graphics.
+ */
+class Canvas {
+public:
+    explicit Canvas(const Fonts& fonts);
+    ~Canvas();
+    Canvas(const Canvas&) = delete;
+    Canvas& operator=(const Canvas&) = delete;
+
+    /** For the letters that the fonts lack (Japanese, Chinese, Korean). */
+    void addLetters(std::vector<uint8_t> font);
+
+    /** In pixels. */
+    void begin(unsigned width, unsigned height);
+    void end(libretrodroid::Graphics& graphics);
+    /** Before the graphics are gone. */
+    void forget();
+
+    float width() const { return w; }
+    float height() const { return h; }
+    /** Pixels of a unit. */
+    float scale() const { return pixels; }
+
+    void fill(const Box& box, Color color, float round = 0);
+    void outline(const Box& box, Color color, float round, float thick);
+    /** Both of the same color, one more solid. */
+    void across(const Box& box, Color left, float rightOpacity, float round);
+    /** From its top left corner to the other one; as solid as [first] everywhere. */
+    void blend(const Box& box, Color first, Color last, float round);
+    /** Fades away from its middle. */
+    void glow(float x, float y, float wide, float high, Color color);
+    void circle(float x, float y, float radius, Color color);
+    void picture(const libretrodroid::Picture& picture, const Box& box, Color tint = WHITE, float round = 0);
+    void clip(const Box& box);
+    void unclip();
+
+    struct Text {
+        float size = 16;
+        Color color = WHITE;
+        bool bold = false;
+        enum class Side { Left, Center, Right } side = Side::Left;
+        /** Longer than this ends in dots. */
+        float most = 1e6f;
+    };
+    /** [middle]: of the line. Returns how wide it is. */
+    float text(float x, float middle, std::string_view text, const Text& how);
+    float widthOf(std::string_view text, float size, bool bold = false) const;
+    /** In as many lines as it needs. Returns how high they are. */
+    float paragraph(float x, float top, float wide, std::string_view text, float size, Color color, bool bold = false);
+    float heightOf(std::string_view text, float wide, float size, bool bold = false) const;
+
+private:
+    ImFont* font(bool bold) const { return bold ? boldFont : mediumFont; }
+    void updateTextures(libretrodroid::Graphics& graphics);
+
+    ImGuiContext* context;
+    ImFont *mediumFont, *boldFont;
+    std::vector<uint8_t> moreLetters;
+    ImDrawList* list = nullptr;
+    /** The letters', by ImGui's number for each. */
+    std::map<int, std::unique_ptr<libretrodroid::Picture>> textures;
+    float w = 1280, h = 720, pixels = 1;
+};
+
+} // namespace bigscreen

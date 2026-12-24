@@ -53,6 +53,9 @@ public:
         bool operator==(const GamepadState&) const = default;
     };
 
+    /** Of the gamepad that sent an event. */
+    static Gamepad::Style styleOf(SDL_JoystickID id);
+
     ~Controls();
 
     /** Of the gamepads of this kind: with two of them, whatever either does. */

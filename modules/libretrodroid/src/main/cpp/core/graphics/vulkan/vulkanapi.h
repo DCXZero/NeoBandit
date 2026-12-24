@@ -82,8 +82,8 @@ struct VulkanWindow {
 #define LIBRETRODROID_VULKAN_DEVICE_FUNCTIONS(F) \
     F(vkAllocateCommandBuffers) F(vkAllocateDescriptorSets) F(vkAllocateMemory) F(vkBeginCommandBuffer) \
     F(vkBindBufferMemory) F(vkBindImageMemory) F(vkCmdBeginRenderPass) F(vkCmdBindDescriptorSets) \
-    F(vkCmdBindPipeline) F(vkCmdBindVertexBuffers) F(vkCmdBlitImage) F(vkCmdClearColorImage) \
-    F(vkCmdCopyBufferToImage) F(vkCmdCopyImageToBuffer) F(vkCmdDraw) F(vkCmdEndRenderPass) \
+    F(vkCmdBindIndexBuffer) F(vkCmdBindPipeline) F(vkCmdBindVertexBuffers) F(vkCmdBlitImage) F(vkCmdClearColorImage) \
+    F(vkCmdCopyBufferToImage) F(vkCmdCopyImageToBuffer) F(vkCmdDraw) F(vkCmdDrawIndexed) F(vkCmdEndRenderPass) \
     F(vkCmdPipelineBarrier) F(vkCmdPushConstants) F(vkCmdSetScissor) F(vkCmdSetViewport) F(vkCreateBuffer) \
     F(vkCreateCommandPool) F(vkCreateDescriptorPool) F(vkCreateDescriptorSetLayout) F(vkCreateFence) \
     F(vkCreateFramebuffer) F(vkCreateGraphicsPipelines) F(vkCreateImage) F(vkCreateImageView) \

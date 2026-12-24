@@ -21,6 +21,8 @@ struct StateSlot {
     /** When it was saved, or that it's empty. */
     QString when;
     QPixmap picture;
+    /** Empty: there is none. */
+    QString pictureFile = {};
     bool used = false;
     /** The autosave isn't for the user to write. */
     bool choosable = true;

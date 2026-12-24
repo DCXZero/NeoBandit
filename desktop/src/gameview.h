@@ -27,6 +27,11 @@ signals:
     /** Places from 0 to 1. */
     void mouse(float x, float y, bool down, bool moved);
     void doubleClicked();
+    /** With no button down. */
+    void hovered(float x, float y);
+    void rightClicked(float x, float y);
+    /** Lines, up is more. */
+    void wheeled(float x, float y, float lines);
     /** Empty: the system took the fingers. */
     void touched(const std::vector<app::TouchPoint>& points, qint64 milliseconds);
 
@@ -37,6 +42,7 @@ protected:
     void mouseReleaseEvent(QMouseEvent* event) override;
     void mouseMoveEvent(QMouseEvent* event) override;
     void mouseDoubleClickEvent(QMouseEvent* event) override;
+    void wheelEvent(QWheelEvent* event) override;
     void touchEvent(QTouchEvent* event) override;
 
 private:

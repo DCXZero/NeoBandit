@@ -32,15 +32,11 @@ namespace app {
 
 namespace {
 
-using Row = ControlsPage::Row;
+using Row = ControlRow;
+using Section = ControlSection;
 using Style = Controls::Gamepad::Style;
 
 constexpr int PICTURE = 28;
-
-struct Section {
-    QString title;
-    std::vector<Row> rows;
-};
 
 Row same(Action action) { return {actionName(action), action, action}; }
 
@@ -74,8 +70,9 @@ QString buttonName(const touch::ButtonName& button) {
     }
 }
 
-/** Always the same rows, so that nothing moves from a console to another. Null: any console. */
-std::vector<Section> buttonSections(const catalog::GameSystem* system) {
+} // namespace
+
+std::vector<ControlSection> buttonSections(const catalog::GameSystem* system) {
     touch::ControllerButtons has;
     if (system != nullptr) {
         const auto& ports = system->cores.front().controllers;
@@ -108,7 +105,7 @@ std::vector<Section> buttonSections(const catalog::GameSystem* system) {
     return all;
 }
 
-std::vector<Section> shortcutSections() {
+std::vector<ControlSection> shortcutSections() {
     return {
         {"Game", same({Action::Menu, Action::Pause, Action::FastForward, Action::FastForwardToggle, Action::Turbo, Action::Cheats, Action::NextDisc})},
         {"Save states", same({Action::SaveState, Action::LoadState, Action::NextSlot})},
@@ -116,7 +113,6 @@ std::vector<Section> shortcutSections() {
     };
 }
 
-/** Said when a key is taken from another action: "Up" alone could be three things. */
 QString fullName(Action action, const QString& name) {
     if (action >= Action::Up && action <= Action::Right) return "D-pad " + name.toLower();
     if (action >= Action::LeftStickLeft && action <= Action::LeftStickDown) return "Left stick " + name.toLower();
@@ -128,6 +124,24 @@ QString fullName(Action action, const QString& name) {
 }
 
 QString codeName(bool keyboard, int code) { return QString::fromStdString(keyboard ? keyName(code) : gamepadCodeName(code)); }
+
+QString buttonPictureName(int code) {
+    static const QHash<int, QString> names = {
+        {SDL_GAMEPAD_BUTTON_SOUTH, "south"}, {SDL_GAMEPAD_BUTTON_EAST, "east"}, {SDL_GAMEPAD_BUTTON_WEST, "west"}, {SDL_GAMEPAD_BUTTON_NORTH, "north"},
+        {SDL_GAMEPAD_BUTTON_BACK, "back"}, {SDL_GAMEPAD_BUTTON_GUIDE, "guide"}, {SDL_GAMEPAD_BUTTON_START, "start"}, {SDL_GAMEPAD_BUTTON_TOUCHPAD, "touchpad"},
+        {SDL_GAMEPAD_BUTTON_LEFT_STICK, "left_stick_press"}, {SDL_GAMEPAD_BUTTON_RIGHT_STICK, "right_stick_press"},
+        {SDL_GAMEPAD_BUTTON_LEFT_SHOULDER, "left_shoulder"}, {SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER, "right_shoulder"},
+        {SDL_GAMEPAD_BUTTON_DPAD_UP, "dpad_up"}, {SDL_GAMEPAD_BUTTON_DPAD_DOWN, "dpad_down"}, {SDL_GAMEPAD_BUTTON_DPAD_LEFT, "dpad_left"}, {SDL_GAMEPAD_BUTTON_DPAD_RIGHT, "dpad_right"},
+        {axisCode(SDL_GAMEPAD_AXIS_LEFT_TRIGGER, true), "left_trigger"}, {axisCode(SDL_GAMEPAD_AXIS_RIGHT_TRIGGER, true), "right_trigger"},
+        {axisCode(SDL_GAMEPAD_AXIS_LEFTX, false), "left_stick_left"}, {axisCode(SDL_GAMEPAD_AXIS_LEFTX, true), "left_stick_right"},
+        {axisCode(SDL_GAMEPAD_AXIS_LEFTY, false), "left_stick_up"}, {axisCode(SDL_GAMEPAD_AXIS_LEFTY, true), "left_stick_down"},
+        {axisCode(SDL_GAMEPAD_AXIS_RIGHTX, false), "right_stick_left"}, {axisCode(SDL_GAMEPAD_AXIS_RIGHTX, true), "right_stick_right"},
+        {axisCode(SDL_GAMEPAD_AXIS_RIGHTY, false), "right_stick_up"}, {axisCode(SDL_GAMEPAD_AXIS_RIGHTY, true), "right_stick_down"},
+    };
+    return names.value(code);
+}
+
+namespace {
 
 // Pictures
 
@@ -186,19 +200,7 @@ int placeOnGamepad(Action action) {
 }
 
 QString pictureFile(int code, Style style) {
-    static const QHash<int, QString> names = {
-        {SDL_GAMEPAD_BUTTON_SOUTH, "south"}, {SDL_GAMEPAD_BUTTON_EAST, "east"}, {SDL_GAMEPAD_BUTTON_WEST, "west"}, {SDL_GAMEPAD_BUTTON_NORTH, "north"},
-        {SDL_GAMEPAD_BUTTON_BACK, "back"}, {SDL_GAMEPAD_BUTTON_GUIDE, "guide"}, {SDL_GAMEPAD_BUTTON_START, "start"}, {SDL_GAMEPAD_BUTTON_TOUCHPAD, "touchpad"},
-        {SDL_GAMEPAD_BUTTON_LEFT_STICK, "left_stick_press"}, {SDL_GAMEPAD_BUTTON_RIGHT_STICK, "right_stick_press"},
-        {SDL_GAMEPAD_BUTTON_LEFT_SHOULDER, "left_shoulder"}, {SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER, "right_shoulder"},
-        {SDL_GAMEPAD_BUTTON_DPAD_UP, "dpad_up"}, {SDL_GAMEPAD_BUTTON_DPAD_DOWN, "dpad_down"}, {SDL_GAMEPAD_BUTTON_DPAD_LEFT, "dpad_left"}, {SDL_GAMEPAD_BUTTON_DPAD_RIGHT, "dpad_right"},
-        {axisCode(SDL_GAMEPAD_AXIS_LEFT_TRIGGER, true), "left_trigger"}, {axisCode(SDL_GAMEPAD_AXIS_RIGHT_TRIGGER, true), "right_trigger"},
-        {axisCode(SDL_GAMEPAD_AXIS_LEFTX, false), "left_stick_left"}, {axisCode(SDL_GAMEPAD_AXIS_LEFTX, true), "left_stick_right"},
-        {axisCode(SDL_GAMEPAD_AXIS_LEFTY, false), "left_stick_up"}, {axisCode(SDL_GAMEPAD_AXIS_LEFTY, true), "left_stick_down"},
-        {axisCode(SDL_GAMEPAD_AXIS_RIGHTX, false), "right_stick_left"}, {axisCode(SDL_GAMEPAD_AXIS_RIGHTX, true), "right_stick_right"},
-        {axisCode(SDL_GAMEPAD_AXIS_RIGHTY, false), "right_stick_up"}, {axisCode(SDL_GAMEPAD_AXIS_RIGHTY, true), "right_stick_down"},
-    };
-    const auto name = names.value(code);
+    const auto name = buttonPictureName(code);
     if (name.isEmpty()) return {};
     return QString(":/buttons/%1/%2.png").arg(style == Style::PlayStation ? "playstation" : style == Style::Switch ? "switch" : "xbox", name);
 }

@@ -1,0 +1,189 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// NeoBandit.
+#pragma once
+
+#include <QImage>
+#include <QObject>
+#include <QStringList>
+#include <QThreadPool>
+#include <QTimer>
+#include <QVariant>
+
+#include <array>
+#include <functional>
+#include <memory>
+#include <optional>
+#include <string>
+#include <vector>
+
+#include "bigscreen/ui.h"
+#include "bindings.h"
+#include "catalog/catalog.h"
+#include "cheats/cheats.h"
+#include "settingdata.h"
+
+class QKeyEvent;
+
+namespace app {
+
+class CheatStore;
+class MainWindow;
+struct Game;
+struct StateSlot;
+
+/**
+ * What the full-screen UI shows and does: the library, the settings and the menu of the running game, as its pages.
+ * The UI itself runs on the player's thread; this is on the window's, and does with it what its own menus would.
+ */
+class BigScreen : public QObject, public bigscreen::Host {
+    Q_OBJECT
+
+public:
+    using Surface = bigscreen::Surface;
+    using Page = bigscreen::Page;
+    using Row = bigscreen::Row;
+
+    explicit BigScreen(MainWindow& window);
+    ~BigScreen() override;
+
+    void start();
+    void stop();
+    bool isOn() const { return on; }
+    /** The graphics in the settings, for the next time it's drawn with no game. */
+    void sendGraphics();
+    void updateLook();
+    void updateLibrary();
+    /** They are of another kind now. */
+    void forgetCovers();
+    /** What a page shows may have changed. */
+    void refresh();
+
+    /** The keyboard, the mouse and the fingers are for it: there's no game, or its menu is open. */
+    bool takesInput() const;
+    void key(const QKeyEvent& event);
+    /** A gamepad's button, while one is waited for. */
+    void gamepadPressed(int code);
+
+    void gameStarted();
+    /** [file]: its path, or empty. */
+    void gameStopped(const QString& file);
+    /** Of the running game, or away. */
+    void showMenu();
+    void showCheats();
+
+    void toast(const QString& text);
+    void tell(const QString& text);
+    void ask(const QString& title, const QString& text, const QString& action, std::function<void()> does);
+    /** Until endWait(). [button]: null: there's none. */
+    void wait(const QString& text, const QString& button, std::function<void()> does);
+    void endWait();
+
+    // The UI's (see Host): on its thread.
+    void run(std::function<void()> what) override;
+    void back(Surface surface) override;
+    void openCategory(int category) override;
+    void play(const std::string& path) override;
+    void showOptions(const std::string& path) override;
+    void changeFavorite(const std::string& path) override;
+    void setView(bigscreen::Place place, bigscreen::View view) override;
+    void showExit() override;
+    void askPicture(const std::string& name, unsigned width, unsigned height) override;
+
+private:
+    struct Level {
+        std::function<Page()> make;
+        /** Null: to the page before. */
+        std::function<void()> back = {};
+        /** It goes when the game ends. */
+        bool ofGame = false;
+    };
+    std::vector<Level>& levels(Surface surface) { return stacks[size_t(surface)]; }
+    void open(Surface surface, std::function<Page()> make, std::function<void()> back = {});
+    void show(Surface surface);
+    void goBack(Surface surface);
+    /** Back until there are only [left] pages. */
+    void close(Surface surface, size_t left = 0);
+
+    // Rows. Those with a choice show their page again once it's made.
+    static Row heading(const QString& text);
+    static Row note(const QString& text, bool warning = false);
+    static Row action(const QString& text, std::function<void()> does, const QString& icon = {}, const QString& value = {});
+    static Row link(const QString& text, std::function<void()> does, const QString& icon = {}, const QString& value = {});
+    Row toggle(Surface on, const QString& text, bool now, std::function<void(bool)> set);
+    Row slider(const QString& text, int now, std::function<void(int)> set);
+    using Choices = std::vector<std::pair<QVariant, QString>>;
+    Row choice(Surface on, const QString& text, const Choices& all, const QVariant& now, std::function<void(const QVariant&)> set);
+
+    // The settings, in the order of their categories.
+    Page generalPage(Surface on);
+    Page libraryPage(Surface on);
+    Page videoPage(Surface on);
+    Page gamesPage(Surface on);
+    Page controlsPage(Surface on);
+    Page drivePage(Surface on);
+    Page aboutPage(Surface on);
+    Page categoryPage(int category, Surface on);
+    Page allSettingsPage(Surface on);
+    /** Each with its own page. */
+    Page systemsPage(const QString& title, Surface on, const std::function<Page(const lemuroid::catalog::GameSystem&, Surface)>& page);
+    Page systemLookPage(const lemuroid::catalog::GameSystem& system, Surface on);
+    Page corePage(const lemuroid::catalog::GameSystem& system, Surface on);
+    Page biosPage();
+    Page statesSyncPage(Surface on);
+    Page creditsPage();
+    Page buttonsPage(const QString& gamepad, const QString& name, Surface on);
+    void askForFilter(const std::string& coreId);
+    void changeCore(const lemuroid::catalog::GameSystem& system, const CoreSetting& setting, const std::string& value);
+    void resetCore(const lemuroid::catalog::GameSystem& system);
+    /** [gamepad]: its kind; empty: the keyboard. */
+    void waitForButton(const QString& gamepad, Action action, const QString& name);
+    void chooseButton(int code);
+    void endListening();
+
+    /** Folders to choose from, or with [kinds] ("png") files. */
+    void browse(Surface surface, const QString& title, const QStringList& kinds, std::function<void(const QString&)> done);
+    void browseIn(const QString& folder, const std::shared_ptr<struct Browsing>& how);
+
+    // The game's menu.
+    Page menuPage();
+    Page statesPage(bool toLoad);
+    Row stateRow(const StateSlot& state, bool toLoad);
+    Page filterPage();
+    Page qualityPage();
+    Page discsPage();
+    Page cheatsPage();
+    Page fbneoPage();
+    Page surePage(const QString& title, const QString& text, const QString& action, std::function<void()> does);
+    void sendCheats();
+    void editCheat(std::optional<lemuroid::cheats::Cheat> cheat);
+
+    Page optionsPage(const QString& path);
+    void findPicture(const QString& name, unsigned width, unsigned height);
+    void give(const QString& name, unsigned width, unsigned height, bigscreen::Pixels pixels);
+    void findLetters();
+
+    MainWindow& window;
+    bool on = false;
+    std::array<std::vector<Level>, 3> stacks;
+    int category = 0;
+    /** Asked to the drivers once. */
+    QStringList cards;
+    bool cardsKnown = false;
+    struct Listening {
+        QString gamepad;
+        Action action;
+        QString name;
+    };
+    std::optional<Listening> listening;
+    QTimer listeningEnds, pictures;
+    /** The running game's; it may end while they are downloaded. */
+    std::shared_ptr<CheatStore> cheats;
+    QString cheatsNews;
+    bool cheatsReady = false;
+    std::vector<lemuroid::cheats::fbneo::Variable> fbneoCheats;
+    std::vector<lemuroid::catalog::CoreVariable> fbneoValues;
+    bool lettersFound = false;
+    QThreadPool pool;
+};
+
+} // namespace app

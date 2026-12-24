@@ -132,6 +132,8 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     activity->hide();
     loading = new LoadingVeil(this);
 
+    bigScreen = std::make_unique<BigScreen>(*this);
+    running.start();
     const std::string cores = options.coresFolder.empty() ? (programFolder + "/cores").toStdString() : options.coresFolder;
     player = std::make_unique<Player>(data, cores, [this](const std::string& name, const std::vector<const catalog::GameSystem*>& systems) {
         // On the player's thread, which waits for the answer.
@@ -149,9 +151,33 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     connect(player.get(), &Player::failed, this, [this](const QString& message) {
         anyFailed = true;
         loading->end();
-        if (!options.frames && !closing) warn(this, message);
+        if (!options.frames && !closing) tell(message, true);
     });
-    connect(player.get(), &Player::gamepadsChanged, this, [this](const std::vector<Controls::Gamepad>& now) { gamepads = now; });
+    connect(player.get(), &Player::gamepadsChanged, this, [this](const std::vector<Controls::Gamepad>& now) {
+        gamepads = now;
+        bigScreen->refresh();
+        constexpr int STARTING = 2500;
+        if (!now.empty() && settings.startBigScreen() == 1 && !options.frames && launches == 0 && options.game.empty() && !settings.openLastGame() && isActiveWindow() &&
+            QApplication::activeModalWidget() == nullptr && !running.hasExpired(STARTING)) setBigScreen(true);
+    });
+    connect(player.get(), &Player::gamepadPressed, bigScreen.get(), &BigScreen::gamepadPressed);
+    connect(player.get(), &Player::bigScreenWanted, this, [this] { if (launches == 0) setBigScreen(true); });
+    connect(player.get(), &Player::bigScreenUsed, this, [this] {
+        cursorAway = true;
+        updateCursor();
+    });
+    connect(player.get(), &Player::bigScreenReady, this, [this](bool works) {
+        if (!bigScreen->isOn()) return;
+        if (works) {
+            pages->setCurrentWidget(gamePage);
+            gamePage->setFocus();
+            view->requestActivate();
+            return updateCursor();
+        }
+        setBigScreen(false);
+        if (options.frames) QCoreApplication::exit(1);
+        else warn(this, "The full screen UI can't be drawn on this computer. The log says why.");
+    });
     connect(player.get(), &Player::disksChanged, this, &MainWindow::setDisks);
     connect(player.get(), &Player::shortcut, this, [this](Action action, bool down) {
         // A dialog or a menu is in front.
@@ -175,8 +201,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         updateBackground();
         // Its colour may have been changed in the system's settings.
         if (state == Qt::ApplicationActive && accentChanged()) {
-            applyTheme(settings.look());
-            updateEmptyText();
+            updateTheme();
         }
     });
     // The computer is turning off, or the user signs out: the last chance to save.
@@ -184,6 +209,8 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     qApp->installEventFilter(this);
 
     connect(&library, &Library::changed, this, &MainWindow::updateLibrary);
+    connect(&library, &Library::changed, bigScreen.get(), &BigScreen::updateLibrary);
+    connect(&library, &Library::favoriteChanged, bigScreen.get(), &BigScreen::updateLibrary);
     connect(&library, &Library::favoriteChanged, this, [this](int row) {
         // Nothing else moves: the list stays where it is.
         model->refresh(row);
@@ -201,6 +228,9 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         showActivity();
         statusBar()->showMessage(problem.isEmpty() ? count == 1 ? QString("1 game") : QString("%1 games").arg(count) : "This folder can't be read: " + QDir::toNativeSeparators(problem));
         updateEmptyText();
+        // Also when nothing changed: it isn't looking any more.
+        if (count == 0) bigScreen->updateLibrary();
+        if (!problem.isEmpty()) bigScreen->toast("This folder can't be read: " + QDir::toNativeSeparators(problem));
     });
     connect(&covers, &Covers::progress, this, [this](int done, int all) {
         coversDone = done;
@@ -219,7 +249,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         showActivity();
     });
     connect(&cheatDownloads, &CheatDownloads::finished, this, [this](bool failed) {
-        statusBar()->showMessage(failed ? "The cheats couldn't be downloaded. Is there a connection?" : "The cheats are downloaded");
+        mention(failed ? "The cheats couldn't be downloaded. Is there a connection?" : "The cheats are downloaded");
     });
     connect(&drive, &Drive::progress, this, [this](int done, int all) {
         driveDone = done;
@@ -235,9 +265,9 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
                           result.failed > 0 ? QString("Google Drive: %1 files couldn't be synced. The log says why.").arg(result.failed) :
                           QString("Google Drive: %1 sent, %2 received").arg(result.uploaded).arg(result.downloaded);
         if (asked && !closing && (!result.problem.isEmpty() || result.failed > 0)) {
-            warn(QApplication::activeModalWidget() != nullptr ? QApplication::activeModalWidget() : this, text);
+            tell(text, true);
         } else if (asked || !result.problem.isEmpty() || result.failed + result.uploaded + result.downloaded > 0) {
-            statusBar()->showMessage(text);
+            mention(text);
         }
     });
     connect(&drive, &Drive::linkEnded, this, [this](const QString& problem) {
@@ -246,13 +276,16 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         front->raise();
         front->activateWindow();
         if (problem.isEmpty()) syncDrive(nullptr, true);
-        else warn(front, "Google Drive couldn't be linked:\n" + problem);
+        else tell("Google Drive couldn't be linked:\n" + problem, true);
     });
     connect(&updates, &Updates::checked, this, [this](const QString& version, const QString& page) {
         settings.setLastUpdateCheck(QDateTime::currentDateTime());
         auto* parent = QApplication::activeModalWidget() != nullptr ? QApplication::activeModalWidget() : this;
         if (version.isEmpty()) {
-            if (updateAsked) QMessageBox::information(parent, NAME, "This is the latest version.");
+            if (updateAsked) tell("This is the latest version.");
+        } else if (bigScreen->isOn()) {
+            if (updateAsked || launches == 0) bigScreen->ask("NeoBandit " + version + " is available", "Open its page to download it? It opens your browser.", "Open its page",
+                                                             [page] { QDesktopServices::openUrl(QUrl(page)); });
         } else if ((updateAsked || (launches == 0 && QApplication::activeModalWidget() == nullptr)) &&
                    QMessageBox::question(parent, NAME, "NeoBandit " + version + " is available. Open its page to download it?") == QMessageBox::Yes) {
             QDesktopServices::openUrl(QUrl(page));
@@ -261,8 +294,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     });
     connect(&updates, &Updates::failed, this, [this](const QString& problem) {
         logLine("Updates: " + problem.toStdString());
-        auto* parent = QApplication::activeModalWidget() != nullptr ? QApplication::activeModalWidget() : this;
-        if (std::exchange(updateAsked, false)) warn(parent, "Updates couldn't be checked:\n" + problem);
+        if (std::exchange(updateAsked, false)) tell("Updates couldn't be checked:\n" + problem, true);
     });
 
     if (!restoreGeometry(settings.windowGeometry())) {
@@ -411,6 +443,7 @@ void MainWindow::createMenus() {
     });
     toolbarAction->setCheckable(true);
     toolbarAction->setChecked(settings.toolbar());
+    viewMenu->addAction("Full screen U&I", this, [this] { setBigScreen(true); });
     fullscreenAction = keyed(viewMenu->addAction("F&ull screen", this, [this] { setFullscreen(!fullscreen); }), Action::FullScreen);
     fullscreenAction->setCheckable(true);
 
@@ -755,8 +788,12 @@ void MainWindow::rescan() {
 }
 
 void MainWindow::rebuildLibrary() {
-    if (!confirm(this, "Rebuild library", "Rebuild the library?\n\nEvery game is checked again, which can take a while. "
-                                          "Favorites, play time and saves are kept.", "Rebuild")) return;
+    const QString text = "Every game is checked again, which can take a while. Favorites, play time and saves are kept.";
+    if (bigScreen->isOn()) return bigScreen->ask("Rebuild the library?", text, "Rebuild", [this] { doRebuildLibrary(); });
+    if (confirm(this, "Rebuild library", "Rebuild the library?\n\n" + text, "Rebuild")) doRebuildLibrary();
+}
+
+void MainWindow::doRebuildLibrary() {
     library.scan(folders(), true);
     covers.retry();
     updateEmptyText();
@@ -786,8 +823,10 @@ void MainWindow::waitFor(const QString& text, std::atomic<bool>* cancelled, cons
     QEventLoop loop;
     connect(work.get(), &QThread::finished, &loop, &QEventLoop::quit);
     work->start();
-    waiting.show();
+    if (!bigScreen->isOn()) waiting.show();
+    else bigScreen->wait(text, cancelled != nullptr ? "Cancel" : QString(), [cancelled] { if (cancelled != nullptr) *cancelled = true; });
     loop.exec();
+    bigScreen->endWait();
     work->wait();
 }
 
@@ -799,7 +838,7 @@ void MainWindow::syncDrive(const catalog::GameSystem* system, bool asked) {
     if (!drive.available() || !drive.linked() || drive.linking() || drive.syncing()) return;
     // A game writes its saves while it runs.
     if (launches > 0) {
-        if (asked) warn(QApplication::activeModalWidget() != nullptr ? QApplication::activeModalWidget() : this, "Close the game first: its saves are synced when it ends.");
+        if (asked) tell("Close the game first: its saves are synced when it ends.", true);
         return;
     }
     // What was played before goes too.
@@ -826,48 +865,65 @@ void MainWindow::waitForDrive(const catalog::GameSystem* system, const QString& 
     waiting.setWindowModality(Qt::ApplicationModal);
     waiting.setMinimumDuration(400);
     waiting.setAutoClose(false);
+    bool skipped = false;
+    const auto skip = [this, &skipped] {
+        skipped = true;
+        drive.stop();
+    };
+    if (bigScreen->isOn()) {
+        // Its own is instead of this one.
+        waiting.reset();
+        bigScreen->wait(text, "Skip", skip);
+    }
     QEventLoop loop;
     connect(&drive, &Drive::finished, &loop, &QEventLoop::quit);
-    connect(&waiting, &QProgressDialog::canceled, this, [this] { drive.stop(); });
+    connect(&waiting, &QProgressDialog::canceled, this, skip);
     // The one that is running may be long. If it's sending what was played, it only has to end.
     const bool sending = unsynced && system == unsyncedSystem;
     if (drive.syncing() && !sending) {
         drive.stop();
         loop.exec();
     }
-    if (!waiting.wasCanceled()) {
+    if (!skipped) {
         if (!drive.syncing()) syncDrive(system, false);
         // Playing can't depend on a slow connection.
         QTimer::singleShot(15000, &waiting, [this] { drive.stop(); });
         if (drive.syncing()) loop.exec();
     }
+    bigScreen->endWait();
     waitingForDrive = false;
 }
 
 void MainWindow::importCovers() {
     // From the menu or the settings.
-    QPointer<QWidget> parent = QApplication::activeWindow();
-    const auto folder = QFileDialog::getExistingDirectory(parent, "Choose RetroArch's folder, or its thumbnails folder", retroArchThumbnails());
-    if (folder.isEmpty()) return;
+    const auto folder = QFileDialog::getExistingDirectory(QApplication::activeWindow(), "Choose RetroArch's folder, or its thumbnails folder", retroArchThumbnails());
+    if (!folder.isEmpty()) importCoversFrom(folder);
+}
+
+void MainWindow::importCoversFrom(const QString& folder) {
     CoversImport result;
     std::atomic<bool> cancelled {false};
     waitFor("Importing artwork...", &cancelled, [&] { result = importRetroArchCovers(folder, QString::fromStdString(data.covers()), cancelled); });
     covers.retry();
-    if (!result.found) return warn(parent, "There's no artwork from RetroArch in that folder. It's in RetroArch's \"thumbnails\" folder.");
+    if (!result.found) return tell("There's no artwork from RetroArch in that folder. It's in RetroArch's \"thumbnails\" folder.", true);
     QStringList lines {result.copied == 1 ? QString("Imported 1 picture.") : QString("Imported %1 pictures.").arg(result.copied)};
     if (result.kept > 0) lines << QString("%1 were already here, and weren't replaced.").arg(result.kept);
-    if (result.failed > 0) warn(parent, (lines << QString("%1 couldn't be copied. Is the disk full?").arg(result.failed)).join("\n\n"));
-    else QMessageBox::information(parent, NAME, lines.join("\n\n"));
+    if (result.failed > 0) lines << QString("%1 couldn't be copied. Is the disk full?").arg(result.failed);
+    tell(lines.join("\n\n"), result.failed > 0);
 }
 
 void MainWindow::importSaves(const QString& source) {
     if (launches > 0) {
         // It would write its own over them when it closes.
-        QMessageBox::information(this, NAME, "Close the game first.");
+        tell("Close the game first.");
         return;
     }
-    if (!confirm(this, "Import saves", "Import the saves and states in this place?\n" + QDir::toNativeSeparators(source) +
-                                       "\n\nWhat they replace is kept next to them, as \".backup1\".", "Import", text("import_saves_confirm_warning"))) return;
+    const auto question = QDir::toNativeSeparators(source) + "\n\nWhat they replace is kept next to them, as \".backup1\".";
+    if (bigScreen->isOn()) return bigScreen->ask("Import the saves and states in this place?", question + "\n\n" + text("import_saves_confirm_warning"), "Import", [this, source] { doImportSaves(source); });
+    if (confirm(this, "Import saves", "Import the saves and states in this place?\n" + question, "Import", text("import_saves_confirm_warning"))) doImportSaves(source);
+}
+
+void MainWindow::doImportSaves(const QString& source) {
     ImportResult result;
     const auto games = library.games();
     waitFor("Importing saves...", nullptr, [&] {
@@ -886,8 +942,7 @@ void MainWindow::importSaves(const QString& source) {
     if (result.unknown > 0) lines << QString("%1 files are of no known system: put them in a folder named after it (\"gba\", \"psx\"...).").arg(result.unknown);
     if (result.skipped > 0) lines << QString("%1 files were skipped: older copies, or a format that can't be used.").arg(result.skipped);
     if (result.saves + result.states > 0) lines << "The saves they replaced are kept next to them, as \".backup1\".";
-    if (result.failed) warn(this, lines.join("\n\n"));
-    else QMessageBox::information(this, NAME, lines.join("\n\n"));
+    tell(lines.join("\n\n"), result.failed);
 }
 
 void MainWindow::addFolder(const QString& folder) {
@@ -917,7 +972,7 @@ void MainWindow::chooseGame() {
 void MainWindow::showSettings(bool atControls) {
     SettingsDialog dialog(settings, data, drive, gamepads, playingSystem, hasTouch, this);
     if (atControls) dialog.showControls();
-    connect(&dialog, &SettingsDialog::themeChanged, this, [this] { applyTheme(settings.look()); updateEmptyText(); });
+    connect(&dialog, &SettingsDialog::themeChanged, this, &MainWindow::updateTheme);
     auto& controls = dialog.controls();
     connect(&controls, &ControlsPage::changed, this, &MainWindow::updateControls);
     auto* players = new PlayersPage(settings, keyboards, gamepads);
@@ -932,11 +987,7 @@ void MainWindow::showSettings(bool atControls) {
     connect(player.get(), &Player::gamepadState, &controls, &ControlsPage::gamepadState);
     connect(player.get(), &Player::gamepadsChanged, &controls, &ControlsPage::setGamepads);
     connect(&dialog, &SettingsDialog::foldersChanged, this, [this] { library.scan(folders()); updateEmptyText(); });
-    const auto updateCovers = [this] {
-        covers.setArtwork(settings.artwork(), settings.systemArtworks());
-        covers.setDownloads(settings.downloadCovers());
-    };
-    connect(&dialog, &SettingsDialog::coversChanged, this, updateCovers);
+    connect(&dialog, &SettingsDialog::coversChanged, this, &MainWindow::updateCovers);
     connect(&dialog, &SettingsDialog::downloadAllCovers, this, [this] { covers.downloadAll(library.games()); });
     connect(&dialog, &SettingsDialog::importCovers, this, &MainWindow::importCovers);
     connect(&dialog, &SettingsDialog::downloadAllCheats, this, [this] { cheatDownloads.start(library.games()); });
@@ -944,22 +995,35 @@ void MainWindow::showSettings(bool atControls) {
     connect(&dialog, &SettingsDialog::checkForUpdates, this, [this] { checkForUpdates(true); });
     connect(&dialog, &SettingsDialog::linkDrive, this, &MainWindow::linkDrive);
     connect(&dialog, &SettingsDialog::syncDrive, this, [this] { syncDrive(nullptr, true); });
-    connect(&dialog, &SettingsDialog::resetAll, this, [this, updateCovers] {
-        settings.reset();
-        updateControls();
-        updatePlay();
-        updateCovers();
-        applyTheme(settings.look());
-        detailsAction->setChecked(settings.details());
-        toolbarAction->setChecked(settings.toolbar());
-        toolbar->setVisible(settings.toolbar() && !fullscreen);
-        updateView();
-        updateEmptyText();
-    });
+    connect(&dialog, &SettingsDialog::resetAll, this, &MainWindow::resetSettings);
     connect(&dialog, &SettingsDialog::coreOptionChanged, this, [this](const QString& core, const QString& key, const QString& value) {
         player->setOption(core.toStdString(), {key.toStdString(), value.toStdString()});
     });
     dialog.exec();
+}
+
+void MainWindow::updateTheme() {
+    applyTheme(settings.look());
+    updateEmptyText();
+    bigScreen->updateLook();
+}
+
+void MainWindow::updateCovers() {
+    covers.setArtwork(settings.artwork(), settings.systemArtworks());
+    covers.setDownloads(settings.downloadCovers());
+    bigScreen->forgetCovers();
+}
+
+void MainWindow::resetSettings() {
+    settings.reset();
+    updateControls();
+    updatePlay();
+    updateCovers();
+    detailsAction->setChecked(settings.details());
+    toolbarAction->setChecked(settings.toolbar());
+    toolbar->setVisible(settings.toolbar() && !fullscreen);
+    updateView();
+    updateTheme();
 }
 
 /** Only for the game, and only when it matters which keyboard it is: gameKey() has the same keys, of all of them together. */
@@ -1011,6 +1075,7 @@ void MainWindow::showKeys() {
 
 void MainWindow::showCheats() {
     if (!playing || playingSystem == nullptr) return;
+    if (bigScreen->isOn()) return bigScreen->showCheats();
     const auto& core = playingSystem->cores.front().coreId;
     if (core == "FBNEO") {
         FbneoCheatsDialog dialog(this);
@@ -1029,30 +1094,39 @@ void MainWindow::showCheats() {
         QMessageBox::information(this, NAME, "The " + systemName(*playingSystem) + " core has no cheats.");
         return;
     }
-    if (!cheatStore) {
-        const auto* game = library.find(playingPath);
-        cheatStore = std::make_shared<CheatStore>(data, *playingSystem, game != nullptr ? game->usualTitle : playingTitle, game != nullptr ? QStringList(game->coverName) : QStringList());
-    }
     static const QRegularExpression tags("\\s*[(\\[][^)\\]]*[)\\]]");
     const auto* known = library.find(playingPath);
     const auto name = QString(known != nullptr ? known->usualTitle : playingTitle).remove(tags).trimmed();
     const auto page = "https://duckduckgo.com/?q=" + QString::fromLatin1(QUrl::toPercentEncoding("!ducky site:gamehacking.org " + name + ' ' + systemName(*playingSystem)));
-    const auto store = cheatStore;
+    const auto store = cheatsOfGame();
     CheatsDialog dialog(*store, cheatsOn, page, this);
     std::optional<size_t> on;
     connect(&dialog, &CheatsDialog::changed, this, [this, store, &on] {
         // The game ended with the window open.
         if (store != cheatStore) return;
-        std::vector<std::string> codes;
-        // In the list's order, however they were turned on.
-        for (const auto& cheat : store->cheats()) {
-            if (std::ranges::any_of(cheatsOn, [&](const auto& on) { return lemuroid::cheats::sameCheat(on, cheat); })) codes.push_back(cheat.code);
-        }
-        on = codes.size();
-        player->setCheats(std::move(codes));
+        on = sendCheats(*store);
     });
     dialog.exec();
     if (on && playing) player->tell({"cheats", *on == 0 ? "Cheats off" : "Cheats on: " + std::to_string(*on)});
+}
+
+std::shared_ptr<CheatStore> MainWindow::cheatsOfGame() {
+    if (!cheatStore) {
+        const auto* game = library.find(playingPath);
+        cheatStore = std::make_shared<CheatStore>(data, *playingSystem, game != nullptr ? game->usualTitle : playingTitle, game != nullptr ? QStringList(game->coverName) : QStringList());
+    }
+    return cheatStore;
+}
+
+size_t MainWindow::sendCheats(const CheatStore& store) {
+    std::vector<std::string> codes;
+    // In the list's order, however they were turned on.
+    for (const auto& cheat : store.cheats()) {
+        if (std::ranges::any_of(cheatsOn, [&](const auto& on) { return lemuroid::cheats::sameCheat(on, cheat); })) codes.push_back(cheat.code);
+    }
+    const auto count = codes.size();
+    player->setCheats(std::move(codes));
+    return count;
 }
 
 void MainWindow::showContextMenu(const QPoint& place) {
@@ -1186,7 +1260,7 @@ void MainWindow::openGame(QString path, const catalog::GameSystem* system, bool 
     launches++;
     player->open(std::move(launch));
     const auto* game = library.find(path);
-    if (!options.frames) loading->begin("Starting " + (game != nullptr ? game->title : QFileInfo(path).fileName()));
+    if (!options.frames && !bigScreen->isOn()) loading->begin("Starting " + (game != nullptr ? game->title : QFileInfo(path).fileName()));
 }
 
 void MainWindow::useScreen(bool vulkan) {
@@ -1210,7 +1284,20 @@ void MainWindow::connectView(GameView* made) {
         const auto size = view->pixels();
         player->resize(size.width(), size.height(), view->density());
     });
-    connect(made, &GameView::mouse, this, [this](float x, float y, bool down, bool moved) {
+    using bigscreen::Ui;
+    // In the UI's pixels, and with its cursor.
+    const auto toUi = [this](float x, float y, auto does) {
+        if (std::exchange(cursorAway, false)) updateCursor();
+        const auto size = view->pixels();
+        player->withBigScreen([x = x * float(size.width()), y = y * float(size.height()), does](Ui& ui) { does(ui, x, y); });
+    };
+    connect(made, &GameView::hovered, this, [this, toUi](float x, float y) { if (bigScreen->takesInput()) toUi(x, y, [](Ui& ui, float x, float y) { ui.hover(x, y); }); });
+    connect(made, &GameView::rightClicked, this, [this, toUi](float x, float y) { if (bigScreen->takesInput()) toUi(x, y, [](Ui& ui, float x, float y) { ui.optionsAt(x, y); }); });
+    connect(made, &GameView::wheeled, this, [this, toUi](float x, float y, float lines) {
+        if (bigScreen->takesInput()) toUi(x, y, [lines](Ui& ui, float x, float y) { ui.wheel(x, y, lines); });
+    });
+    connect(made, &GameView::mouse, this, [this, toUi](float x, float y, bool down, bool moved) {
+        if (bigScreen->takesInput()) return toUi(x, y, [what = moved ? Ui::Pointer::Move : down ? Ui::Pointer::Down : Ui::Pointer::Up](Ui& ui, float x, float y) { ui.pointer(what, x, y); });
         SDL_Event event {};
         if (moved) {
             event.type = SDL_EVENT_MOUSE_MOTION;
@@ -1226,8 +1313,22 @@ void MainWindow::connectView(GameView* made) {
         }
         player->input(event);
     });
-    connect(made, &GameView::touched, this, [this](const std::vector<TouchPoint>& points, qint64 milliseconds) { player->touch(points, milliseconds); });
-    connect(made, &GameView::doubleClicked, this, [this] { if (playing && !touchGame && !touchShown) setFullscreen(!fullscreen); });
+    connect(made, &GameView::touched, this, [this, toUi](const std::vector<TouchPoint>& points, qint64 milliseconds) {
+        if (!bigScreen->takesInput()) return player->touch(points, milliseconds);
+        // Only the first finger.
+        using Does = TouchPoint::Does;
+        if (points.empty()) {
+            uiFinger.reset();
+            return toUi(0, 0, [](Ui& ui, float x, float y) { ui.pointer(Ui::Pointer::Cancel, x, y); });
+        }
+        for (const auto& point : points) {
+            if (point.does == Does::Down && !uiFinger) uiFinger = point.id;
+            if (uiFinger != point.id) continue;
+            toUi(point.x, point.y, [what = point.does == Does::Down ? Ui::Pointer::Down : point.does == Does::Up ? Ui::Pointer::Up : Ui::Pointer::Move](Ui& ui, float x, float y) { ui.pointer(what, x, y); });
+            if (point.does == Does::Up) uiFinger.reset();
+        }
+    });
+    connect(made, &GameView::doubleClicked, this, [this] { if (playing && !bigScreen->takesInput() && !touchGame && !touchShown) setFullscreen(!fullscreen); });
     const auto follow = [this, made](QScreen* screen) {
         if (screen == nullptr) return;
         player->setRefreshRate(float(screen->refreshRate()));
@@ -1273,6 +1374,7 @@ void MainWindow::gameStarted(const QString& path, const QString& systemId, const
     const auto* system = catalog::findSystemById(systemId.toStdString());
     touchGame = system != nullptr && system->hasTouchScreen;
     playingSystem = system;
+    bigScreen->gameStarted();
     const auto* game = library.find(path);
     playingPath = game != nullptr ? path : QString();
     playingTitle = game != nullptr ? game->title : title;
@@ -1288,10 +1390,13 @@ void MainWindow::gameStarted(const QString& path, const QString& systemId, const
         // The menus went away with no hint of how to get them back.
         const auto& menu = keyboard.of(Action::Menu);
         const auto& leave = keyboard.of(Action::FullScreen);
+        const auto padMenu = gamepads.empty() ? std::vector<int>() : settings.gamepad(QString::fromStdString(gamepads.front().id)).of(Action::Menu);
         std::string keys;
         // DOS games keep the keys for themselves, except with Ctrl; Ctrl+Escape is Windows'.
         if (!menu.empty()) keys = (keyboardGame ? "Ctrl+" + keyName(menu.back()) : keyName(menu.front())) + ": Menu\n";
-        player->hint({"fullscreen", keys + (leave.empty() ? "Alt+Enter" : keyName(leave.front())) + ": Leave full screen"});
+        if (!padMenu.empty()) keys = codeName(false, padMenu.front()).toStdString() + (menu.empty() ? "" : " or ") + (menu.empty() ? ": Menu\n" : keys);
+        if (bigScreen->isOn()) player->hint({"fullscreen", keys.substr(0, keys.find('\n'))});
+        else player->hint({"fullscreen", keys + (leave.empty() ? "Alt+Enter" : keyName(leave.front())) + ": Leave full screen"});
     }
     updateCursor();
     updateActions();
@@ -1306,13 +1411,16 @@ void MainWindow::gameStopped(qint64 seconds) {
         unsyncedSystem = !unsynced || unsyncedSystem == playingSystem ? playingSystem : nullptr;
         unsynced = true;
     }
-    launches--;
+    // None, for a test of the full-screen UI.
+    if (launches > 0) launches--;
+    const auto played = playingPath;
     playing = paused = keyboardGame = touchGame = false;
     setDisks(0, 0);
 
     playingPath.clear();
     playingSystem = nullptr;
     cheatStore.reset();
+    bigScreen->gameStopped(played);
     // Its questions and lists have nothing to change any more.
     const auto closeAll = [](QDialog* dialog) {
         if (dialog == nullptr) return;
@@ -1332,12 +1440,15 @@ void MainWindow::gameStopped(qint64 seconds) {
         close();
         return;
     }
-    setFullscreen(false);
     setWindowTitle(NAME);
-    statusBar()->show();
     statusBar()->clearMessage();
-    pages->setCurrentIndex(0);
-    grid->setFocus();
+    if (!bigScreen->isOn()) {
+        setFullscreen(false);
+        statusBar()->show();
+        pages->setCurrentIndex(0);
+        grid->setFocus();
+    }
+    updateCursor();
     if (settings.autoSync()) syncDrive(unsyncedSystem, false);
 }
 
@@ -1360,6 +1471,15 @@ bool MainWindow::eventFilter(QObject* object, QEvent* event) {
     const auto type = event->type();
     if (type == QEvent::TouchBegin) setTouched(true);
     else if ((type == QEvent::MouseMove || type == QEvent::MouseButtonPress) && static_cast<QMouseEvent*>(event)->source() == Qt::MouseEventNotSynthesized) setTouched(options.touch);
+    if (type == QEvent::KeyPress && object->isWindowType() && bigScreen->takesInput() && QApplication::activeModalWidget() == nullptr && QApplication::activePopupWidget() == nullptr) {
+        const auto& key = *static_cast<QKeyEvent*>(event);
+        // Escape is its Back.
+        if (key.key() != Qt::Key_Escape && fullscreenKey(key)) return true;
+        cursorAway = true;
+        updateCursor();
+        bigScreen->key(key);
+        return true;
+    }
     // Keys arrive at a window first, then at the part of it that has the focus: once is enough.
     if ((type == QEvent::KeyPress || type == QEvent::KeyRelease) && object->isWindowType() && pages->currentWidget() == gamePage &&
         QApplication::activeModalWidget() == nullptr && QApplication::activePopupWidget() == nullptr) {
@@ -1503,8 +1623,9 @@ std::vector<StateSlot> MainWindow::stateSlots(bool toLoad) const {
     const auto place = [&](int number, const QString& name, const std::string& stateName) {
         const QFileInfo state(states + QString::fromStdString(stateName));
         const bool used = state.exists();
+        const auto preview = previewFile(pictures, number);
         return StateSlot {number, name, used ? QLocale().toString(state.lastModified(), QLocale::ShortFormat) : QString("Empty"),
-                          used ? QPixmap(previewFile(pictures, number)) : QPixmap(), used};
+                          used && !bigScreen->isOn() ? QPixmap(preview) : QPixmap(), used && QFileInfo::exists(preview) ? preview : QString(), used};
     };
     std::vector<StateSlot> all;
     const auto name = lemuroid::saves::autoSaveName(file);
@@ -1533,6 +1654,7 @@ void MainWindow::showStates(bool toLoad) {
 
 /** Everything a game may need, without leaving full screen or the gamepad. */
 void MainWindow::showGameMenu() {
+    if (bigScreen->isOn()) return bigScreen->showMenu();
     if (!playing || playingSystem == nullptr || findChild<GameMenu*>() != nullptr) return;
     const auto stateItems = [this](bool toLoad) {
         const auto itemOf = [this, toLoad](const StateSlot& state) {
@@ -1697,6 +1819,7 @@ void MainWindow::updateBackground() {
     const auto light = seen ? Player::Light::Lit : qobject_cast<Veil*>(QApplication::activeModalWidget()) != nullptr ? Player::Light::Covered : Player::Light::Dark;
     // A game that keeps running behind doesn't keep keys held that were let go elsewhere.
     if (away) player->releaseKeys();
+    player->setInFront(!away && !behindDialog && !isMinimized());
     player->setInBackground((away && settings.pauseInBackground()) || behindDialog || isMinimized(), light);
 }
 
@@ -1768,8 +1891,10 @@ void MainWindow::nextFilter() {
 }
 
 void MainWindow::setFullscreen(bool full) {
-    // Only for games: the library has the window's own maximize.
-    if (full == fullscreen || (full && !playing)) return;
+    // Only for games and its own UI: the library has the window's own maximize.
+    if (full == fullscreen || (full && !playing && !bigScreen->isOn())) return;
+    // The way out of that one too.
+    if (!full && bigScreen->isOn()) return setBigScreen(false);
     fullscreen = full;
     if (!fullscreen) player->hint({});
     const bool known = isFullScreen();
@@ -1801,11 +1926,50 @@ void MainWindow::setFullscreen(bool full) {
     updateActions();
 }
 
+void MainWindow::start() {
+    // At once in full screen: some window managers undo it when it comes while the window is appearing.
+    if (options.bigScreen || (settings.startBigScreen() == 2 && !options.frames && options.game.empty())) setBigScreen(true);
+    else show();
+}
+
+void MainWindow::setBigScreen(bool on) {
+    if (on == bigScreen->isOn()) return;
+    if (on) {
+        cursorAway = true;
+        bigScreen->start();
+        setFullscreen(true);
+        updateBackground();
+    } else {
+        bigScreen->stop();
+        setFullscreen(false);
+        if (!playing) {
+            pages->setCurrentIndex(0);
+            grid->setFocus();
+        }
+    }
+    updateCursor();
+}
+
+void MainWindow::tell(const QString& text, bool problem) {
+    if (bigScreen->isOn()) return bigScreen->tell(text);
+    auto* parent = QApplication::activeModalWidget() != nullptr ? QApplication::activeModalWidget() : this;
+    if (problem) warn(parent, text);
+    else QMessageBox::information(parent, NAME, text);
+}
+
+void MainWindow::mention(const QString& text) {
+    statusBar()->showMessage(text);
+    bigScreen->toast(text);
+}
+
+QString MainWindow::resettingText() { return RESETTING; }
+
 /** Hidden in full screen, except for touch screens. */
 void MainWindow::updateCursor() {
     // On Linux a finger takes the cursor with it.
     const bool finger = touched && !options.touch, used = touchGame || touchShown;
-    view->setCursor(finger || (fullscreen && !used) ? Qt::BlankCursor : Qt::ArrowCursor);
+    const bool ui = bigScreen->takesInput();
+    view->setCursor(finger || (ui ? cursorAway : fullscreen && !used) ? Qt::BlankCursor : Qt::ArrowCursor);
 }
 
 void MainWindow::setTouched(bool now) {

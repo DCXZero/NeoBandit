@@ -33,9 +33,7 @@
 #include <QWheelEvent>
 
 #include <algorithm>
-#include <set>
 
-#include "bios/bios.h"
 #include "coreoptions/coreoptions.h"
 #include "saves/saves.h"
 #include "card.h"
@@ -44,7 +42,6 @@
 #include "keys.h"
 #include "messages.h"
 #include "microphone.h"
-#include "screenslayout.h"
 #include "texts.h"
 #include "theme.h"
 #include "vulkanwindow.h"
@@ -53,32 +50,6 @@ namespace catalog = lemuroid::catalog;
 namespace coreoptions = lemuroid::coreoptions;
 
 namespace app {
-
-const std::vector<std::pair<QString, QString>>& videoFilters() {
-    static const std::vector<std::pair<QString, QString>> filters = {
-        {"auto", "Auto"}, {"hd", "HD mode"}, {"crt", "CRT"}, {"lcd", "LCD"}, {"smooth", "Smooth"}, {"sharp", "Sharp"}, {"scale2x", "Scale2x"},
-    };
-    return filters;
-}
-
-const QStringList& hdQualities() {
-    static const QStringList names = {"Low", "Medium", "High"};
-    return names;
-}
-
-static const std::vector<int>& maxFpsChoices() {
-    // The usual screens' rates.
-    static const std::vector<int> all = {0, 30, 60, 75, 90, 120, 144, 165, 180, 200, 240, 300, 360, 480};
-    return all;
-}
-
-/** 0: as many as the screen shows. */
-static QString maxFpsName(int fps) { return fps == 0 ? QString("Same as screen") : QString::number(fps); }
-
-const QStringList& fpsModes() {
-    static const QStringList names = {"Off", "FPS and speed", "Detailed"};
-    return names;
-}
 
 namespace {
 
@@ -97,54 +68,6 @@ public:
 protected:
     void wheelEvent(QWheelEvent* event) override { event->ignore(); }
 };
-
-const std::string& snapshot() {
-    static const std::string json = [] {
-        QFile file(":/data/core_options_snapshot.json");
-        return file.open(QIODevice::ReadOnly) ? file.readAll().toStdString() : std::string();
-    }();
-    return json;
-}
-
-/** A core's setting that can be changed. */
-struct CoreSetting {
-    catalog::ExposedSetting setting;
-    std::vector<std::string> values;
-    /** Without the user's choice. */
-    std::string initial;
-    /** The user's choice is kept under it. */
-    QString key;
-};
-
-std::vector<CoreSetting> coreSettings(const catalog::GameSystem& system) {
-    std::vector<CoreSetting> result;
-    const auto& config = system.cores.front();
-    const auto* core = catalog::findCore(config.coreId);
-    if (core == nullptr) return result;
-    const auto known = coreoptions::snapshotOptions(core->id, snapshot());
-    const auto defaults = coreoptions::lemuroidDefaults(core->id, system.id);
-    std::vector<catalog::ExposedSetting> all = config.exposedSettings;
-    all.insert(all.end(), config.exposedAdvancedSettings.begin(), config.exposedAdvancedSettings.end());
-    for (const auto& setting : all) {
-        std::vector<std::string> coreValues;
-        std::optional<std::string> coreDefault, ownDefault;
-        for (const auto& option : known) {
-            if (option.key != setting.key) continue;
-            coreValues = option.values;
-            coreDefault = option.coreDefault;
-        }
-        for (const auto& value : defaults) if (value.key == setting.key) ownDefault = value.value;
-        // Not known without running the core: its own values.
-        if (coreValues.empty()) for (const auto& value : setting.values) coreValues.push_back(value.key);
-        auto values = coreoptions::entryValues(setting, coreValues);
-        std::erase(values, std::string(coreoptions::SCREENS_LAYOUT_AUTO));
-        if (ownDefault == coreoptions::SCREENS_LAYOUT_AUTO) ownDefault = sideBySide(setting.key);
-        if (values.empty()) continue;
-        auto initial = coreoptions::defaultValue(values, ownDefault, coreDefault, values.front());
-        result.push_back({setting, std::move(values), std::move(initial), QString::fromStdString(coreoptions::preferenceKey(setting.key, core->coreName))});
-    }
-    return result;
-}
 
 /** Wider, a setting would be too far from its name. */
 constexpr int PAGE_WIDTH = 720;
@@ -352,6 +275,9 @@ QWidget* SettingsDialog::generalPage() {
     auto* start = new Card("Start");
     start->row("Start screen", choice({{0, "All games"}, {1, "Favorites"}, {2, "Recent"}, {3, "Most played"}, {4, "Discover"}}, settings.startScreen(),
                                      [this](const QVariant& kind) { settings.setStartScreen(kind.toInt()); }));
+    std::vector<std::pair<QVariant, QString>> starts;
+    for (int i = 0; i < int(bigScreenStarts().size()); i++) starts.emplace_back(i, bigScreenStarts()[i]);
+    start->row("Full screen UI", choice(starts, settings.startBigScreen(), [this](const QVariant& when) { settings.setStartBigScreen(when.toInt()); }));
     start->add(check("Open the last game when the app starts", settings.openLastGame(), [this](bool on) { settings.setOpenLastGame(on); }));
     auto* screenshots = new QLineEdit(QDir::toNativeSeparators(settings.screenshots()));
     screenshots->setReadOnly(true);
@@ -762,14 +688,13 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
     bool anyRestart = false;
     int section = all.empty() ? 0 : all.front().setting.section;
 
-    for (const auto& [setting, values, initial, key] : all) {
-        auto current = settings.coreChoice(key).toStdString();
-        if (current.empty()) current = initial;
-        const auto coreKey = QString::fromStdString(setting.key);
-        auto store = [this, key = key, coreId, coreKey, initial = initial](const QString& value) {
-            if (value.toStdString() == initial) settings.clearCoreChoice(key);
-            else settings.setCoreChoice(key, value);
-            emit coreOptionChanged(coreId, coreKey, value);
+    for (const auto& each : all) {
+        const auto& setting = each.setting;
+        const auto& values = each.values;
+        const auto current = each.chosen(settings);
+        auto store = [this, each, coreId](const QString& value) {
+            each.choose(settings, value.toStdString());
+            emit coreOptionChanged(coreId, QString::fromStdString(each.setting.key), value);
         };
 
         if (setting.section != section) {
@@ -777,13 +702,12 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
             card = new Card;
             page->addWidget(card);
         }
-        auto name = text(setting.title);
-        if (name.isEmpty()) name = coreKey;
+        auto name = each.name();
         if (setting.needsRestart) {
             name += " *";
             anyRestart = true;
         }
-        if (coreoptions::isSwitch(values)) {
+        if (each.isSwitch()) {
             // A single "&" would underline the next letter.
             auto* box = new QCheckBox(QString(name).replace('&', "&&"));
             box->setChecked(current == "enabled");
@@ -792,16 +716,7 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
             if (const auto cache = lemuroid::saves::shaderCache(core->id); cache && cache->option == setting.key) addShaderCache(core->id, box, card);
         } else {
             auto* choice = new ChoiceBox;
-            for (const auto& value : values) {
-                QString title;
-                for (const auto& named : setting.values) if (named.key == value) title = text(named.title);
-                if (title.isEmpty()) {
-                    title = QString::fromStdString(value);
-                    title.replace('_', ' ');
-                    if (!title.isEmpty()) title[0] = title[0].toUpper();
-                }
-                choice->addItem(title, QString::fromStdString(value));
-            }
+            for (const auto& value : values) choice->addItem(each.nameOf(value), QString::fromStdString(value));
             choice->setCurrentIndex(coreoptions::currentIndex(values, current));
             connect(choice, &QComboBox::activated, this, [this, choice, store, coreId, raises = setting.raisesResolution, last = choice->currentIndex()](int index) mutable {
                 store(choice->currentData().toString());
@@ -830,29 +745,12 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
 }
 
 void SettingsDialog::askForFilter(const std::string& coreId) {
-    std::vector<QString> systems;
-    QStringList names;
-    QString chosen;
-    for (const auto* system : catalog::systemsForCore(coreId)) {
-        const auto id = QString::fromStdString(system->dbName);
-        const auto own = settings.systemFilter(id);
-        const auto filter = own.isEmpty() ? settings.filter() : own;
-        if (filter == "smooth" || filter == "sharp") continue;
-        systems.push_back(id);
-        names << systemName(*system);
-        // Not one of the automatic ones: the user wanted it.
-        if (filter != "auto" && filter != "hd" && chosen.isEmpty()) {
-            for (const auto& [each, name] : videoFilters()) if (each == filter) chosen = name;
-        }
-    }
-    if (systems.empty()) return;
-    auto message = text(chosen.isEmpty() ? "video_filter_resolution_message" : "video_filter_resolution_message_chosen");
-    if (!chosen.isEmpty()) message.replace("%1$s", chosen).replace("%2$s", names.join(", "));
-    else message.replace("%1$s", names.join(", "));
-    const int choice = choose(this, "Video filter", message, {"Smooth", "Sharp"}, "Keep it");
+    const auto advice = filterAdvice(settings, coreId);
+    if (!advice) return;
+    const int choice = choose(this, "Video filter", advice->message, {"Smooth", "Sharp"}, "Keep it");
     if (choice < 0) return;
     const QString filter = choice == 0 ? "smooth" : "sharp";
-    for (const auto& id : systems) {
+    for (const auto& id : advice->systems) {
         settings.setSystemFilter(id, filter);
         if (auto* box = findChild<QComboBox*>("filter:" + id)) box->setCurrentIndex(box->findData(filter));
     }
@@ -894,23 +792,10 @@ QWidget* SettingsDialog::biosPage() {
     tree->setRootIsDecorated(false);
     tree->setObjectName("files");
     tree->setSelectionMode(QAbstractItemView::NoSelection);
-    const auto& all = lemuroid::bios::supportedBios();
-    const auto detected = lemuroid::bios::detected(data.bios());
-    std::set<std::string> groupsFound;
-    for (size_t i = 0; i < all.size(); i++) if (detected[i]) groupsFound.insert(all[i].group);
-    const auto status = [&](size_t i) {
-        using lemuroid::bios::Need;
-        if (detected[i]) return "Found";
-        if (!all[i].group.empty() && groupsFound.contains(all[i].group)) return "Not needed";
-        return all[i].need == Need::Required ? "Required" : all[i].need == Need::Recommended ? "Recommended" : "Optional";
-    };
-    for (size_t i = 0; i < all.size(); i++) {
-        const auto* system = catalog::findSystemById(all[i].systemId);
-        auto* item = new QTreeWidgetItem(tree, {QString::fromStdString(all[i].displayName()), system != nullptr ? systemName(*system) : QString(),
-                                                QString::fromStdString(all[i].description), status(i)});
-        const auto state = item->text(3);
-        if (state == "Found") item->setForeground(3, QColor(70, 170, 90));
-        else if (state == "Required") item->setForeground(3, QColor(225, 75, 75));
+    for (const auto& file : biosFiles(data)) {
+        auto* item = new QTreeWidgetItem(tree, {file.name, file.system, file.description, file.stateName()});
+        if (file.state == BiosFile::State::Found) item->setForeground(3, QColor(70, 170, 90));
+        else if (file.state == BiosFile::State::Required) item->setForeground(3, QColor(225, 75, 75));
         else item->setForeground(3, palette().color(QPalette::PlaceholderText));
     }
     // Each as wide as what it has; the last one takes the rest.

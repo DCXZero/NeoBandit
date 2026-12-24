@@ -185,7 +185,7 @@ private:
     GLint screenDensity = -1, blendFactor = -1, opacity = -1;
 };
 
-static constexpr GLuint POSITION = 0, COORDINATE = 1;
+static constexpr GLuint POSITION = 0, COORDINATE = 1, COLOR = 2;
 
 static GLuint loadShader(GLenum type, const std::string& source) {
     const GLuint shader = glCreateShader(type);
@@ -216,6 +216,7 @@ std::unique_ptr<Shader> GlGraphics::createShader(const ShaderSource& source) {
         glAttachShader(program, fragment);
         glBindAttribLocation(program, POSITION, "vPosition");
         glBindAttribLocation(program, COORDINATE, "vCoordinate");
+        if (source.mesh) glBindAttribLocation(program, COLOR, "vColor");
         glLinkProgram(program);
         GLint linked = GL_FALSE;
         glGetProgramiv(program, GL_LINK_STATUS, &linked);
@@ -247,9 +248,16 @@ GlGraphics::GlGraphics(int version) : version(version) {
     glUseProgram(0);
 }
 
-GlGraphics::~GlGraphics() { freeShaders(); }
+GlGraphics::~GlGraphics() {
+    freeShaders();
+    // Some drivers crash when the context goes while they still draw (Mesa's llvmpipe).
+    if (!lost) glFinish();
+}
 
-void GlGraphics::setScreenSize(unsigned, unsigned height) { screenHeight = height; }
+void GlGraphics::setScreenSize(unsigned width, unsigned height) {
+    screenWidth = width;
+    screenHeight = height;
+}
 
 void GlGraphics::clearScreen() {
     glDisable(GL_DEPTH_TEST);
@@ -325,6 +333,60 @@ void GlGraphics::draw(const Draw& draw) {
         glBindTexture(GL_TEXTURE_2D, 0);
         glActiveTexture(GL_TEXTURE0);
     }
+    glBindTexture(GL_TEXTURE_2D, 0);
+    glUseProgram(0);
+}
+
+void GlGraphics::drawParts(const Shader& shader, const ShaderValues& values, const Mesh& mesh, const MeshPart* parts, size_t count) {
+    const auto& program = static_cast<const GlShader&>(shader);
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    glViewport(0, 0, GLsizei(screenWidth), GLsizei(screenHeight));
+    glUseProgram(program.program);
+    program.set(values);
+
+    const auto* corners = reinterpret_cast<const uint8_t*>(mesh.corners);
+    const uint16_t* indices = mesh.indices;
+#ifdef LEMUROID_DESKTOP_GL
+    GLint oldArray = 0, oldBuffer = 0;
+    glGetIntegerv(GL_VERTEX_ARRAY_BINDING, &oldArray);
+    glGetIntegerv(GL_ARRAY_BUFFER_BINDING, &oldBuffer);
+    if (vertexArray == 0) {
+        glGenVertexArrays(1, &vertexArray);
+        glGenBuffers(1, &vertexBuffer);
+    }
+    glBindVertexArray(vertexArray);
+    if (indexBuffer == 0) glGenBuffers(1, &indexBuffer);
+    glBindBuffer(GL_ARRAY_BUFFER, vertexBuffer);
+    glBufferData(GL_ARRAY_BUFFER, GLsizeiptr(mesh.cornerCount * sizeof(Corner)), mesh.corners, GL_STREAM_DRAW);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, indexBuffer);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, GLsizeiptr(mesh.indexCount * sizeof(uint16_t)), mesh.indices, GL_STREAM_DRAW);
+    corners = nullptr;
+    indices = nullptr;
+#endif
+    glVertexAttribPointer(POSITION, 2, GL_FLOAT, GL_FALSE, sizeof(Corner), corners + offsetof(Corner, x));
+    glVertexAttribPointer(COORDINATE, 2, GL_FLOAT, GL_FALSE, sizeof(Corner), corners + offsetof(Corner, u));
+    glVertexAttribPointer(COLOR, 4, GL_UNSIGNED_BYTE, GL_TRUE, sizeof(Corner), corners + offsetof(Corner, color));
+    for (const GLuint each : {POSITION, COORDINATE, COLOR}) glEnableVertexAttribArray(each);
+
+    glEnable(GL_BLEND);
+    glEnable(GL_SCISSOR_TEST);
+    glBlendEquationSeparate(GL_FUNC_ADD, GL_FUNC_ADD);
+    glBlendFuncSeparate(GL_ONE, GL_ONE_MINUS_SRC_ALPHA, GL_ZERO, GL_ONE);
+    glActiveTexture(GL_TEXTURE0);
+    for (size_t i = 0; i < count; i++) {
+        const auto& part = parts[i];
+        glScissor(part.inside.x, part.inside.y, GLsizei(part.inside.width), GLsizei(part.inside.height));
+        glBindTexture(GL_TEXTURE_2D, static_cast<const GlPicture*>(part.picture)->texture);
+        glDrawElements(GL_TRIANGLES, GLsizei(part.indexCount), GL_UNSIGNED_SHORT, indices + part.firstIndex);
+    }
+    glDisable(GL_SCISSOR_TEST);
+    glDisable(GL_BLEND);
+
+    for (const GLuint each : {POSITION, COORDINATE, COLOR}) glDisableVertexAttribArray(each);
+#ifdef LEMUROID_DESKTOP_GL
+    glBindVertexArray(GLuint(oldArray));
+    glBindBuffer(GL_ARRAY_BUFFER, GLuint(oldBuffer));
+#endif
     glBindTexture(GL_TEXTURE_2D, 0);
     glUseProgram(0);
 }
@@ -423,7 +485,7 @@ struct GlGraphics::CoreState {
 #ifndef LEMUROID_DESKTOP_GL
     // Those of vertex array 0 that drawing points at its own memory and turns off: a core drawing with
     // vertex array 0 relies on them staying as it left them.
-    static constexpr GLuint ATTRIBUTES = 2;
+    static constexpr GLuint ATTRIBUTES = 3;
     struct Attribute {
         GLint enabled = 0, size = 4, type = GL_FLOAT, normalized = 0, stride = 0, integer = 0, buffer = 0;
         void* pointer = nullptr;
@@ -435,7 +497,7 @@ struct GlGraphics::CoreState {
     GLint drawFramebuffer = 0, readFramebuffer = 0, activeTexture = GL_TEXTURE0;
     GLint blend[6] = {};
     GLint textures[UNITS] = {}, samplers[UNITS] = {};
-    GLint viewport[4] = {};
+    GLint viewport[4] = {}, scissor[4] = {};
     GLboolean colorMask[4] = {};
     GLboolean enabled[std::size(SWITCHES)] = {};
 };
@@ -469,6 +531,7 @@ void GlGraphics::saveCoreState() {
     }
     glActiveTexture(GL_TEXTURE0);
     glGetIntegerv(GL_VIEWPORT, state.viewport);
+    glGetIntegerv(GL_SCISSOR_BOX, state.scissor);
     glGetBooleanv(GL_COLOR_WRITEMASK, state.colorMask);
     glGetFloatv(GL_COLOR_CLEAR_VALUE, state.clearColor);
     for (size_t i = 0; i < std::size(CoreState::SWITCHES); i++) {
@@ -516,6 +579,7 @@ void GlGraphics::restoreCoreState() {
     glBlendEquationSeparate(GLenum(state.blend[4]), GLenum(state.blend[5]));
     glColorMask(state.colorMask[0], state.colorMask[1], state.colorMask[2], state.colorMask[3]);
     glViewport(state.viewport[0], state.viewport[1], state.viewport[2], state.viewport[3]);
+    glScissor(state.scissor[0], state.scissor[1], state.scissor[2], state.scissor[3]);
     for (GLuint unit = 0; unit < CoreState::UNITS; unit++) {
         glActiveTexture(GL_TEXTURE0 + unit);
         glBindTexture(GL_TEXTURE_2D, GLuint(state.textures[unit]));

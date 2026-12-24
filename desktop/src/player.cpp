@@ -5,6 +5,7 @@
 #include <QDateTime>
 #include <QDir>
 #include <QImage>
+#include <QLocale>
 #include <QOpenGLContext>
 #include <QRegularExpression>
 #include <QSaveFile>
@@ -17,6 +18,8 @@
 
 #include "environment.h"
 #include "gl.h"
+#include "graphics/opengl/glgraphics.h"
+#include "graphics/vulkan/vulkangraphics.h"
 #include "libretrodroid.h"
 #include "platform_sdl.h"
 #include "remapfile.h"
@@ -342,6 +345,10 @@ float Player::Timed::opacity(steady_clock::time_point now) const {
 }
 
 void Player::show(Notice notice) {
+    if (!session) {
+        if (ui) ui->toast(notice.text);
+        return;
+    }
     message.show(std::move(notice), MESSAGE_TIME);
     redraw = true;
 }
@@ -375,6 +382,47 @@ void Player::stopAfter(unsigned frames, const std::string& picture) {
     post([this, frames, picture] { frameLimit = frames; screenshot = picture; });
 }
 
+void Player::startBigScreen(bigscreen::Host& host, bigscreen::Fonts fonts, BigScreenGraphics graphics) {
+    post([this, &host, fonts, graphics = std::move(graphics)] {
+        if (!ui) {
+            ui = std::make_unique<bigscreen::Ui>(host, fonts);
+            ui->setInGame(session != nullptr);
+            clockTime = batteryTime = {};
+        } else if (graphics != uiWith) dropBigScreenGraphics();
+        uiWith = graphics;
+    });
+}
+
+void Player::stopBigScreen() {
+    post([this] {
+        if (!ui) return;
+        dropBigScreenGraphics();
+        ui.reset();
+        updatePause();
+        redraw = true;
+    });
+}
+
+void Player::withBigScreen(std::function<void(bigscreen::Ui&)> what) {
+    post([this, what = std::move(what)] {
+        if (!ui) return;
+        const bool before = ui->isShown();
+        what(*ui);
+        if (ui->isShown() == before) return;
+        // Over a game, which waits for it.
+        menuButtons.releaseAll();
+        updatePause();
+        redraw = true;
+    });
+}
+
+void Player::setInFront(bool front) {
+    post([this, front] {
+        inFront = front;
+        menuButtons.releaseAll();
+    });
+}
+
 // The game's side
 
 void Player::run() {
@@ -400,15 +448,19 @@ void Player::run() {
     touchControls = std::make_unique<TouchControls>(*controls);
 
     while (!quit) {
-        const bool idle = !session || (paused && !redraw && !message.shown() && !keysHint.shown());
+        const bool menu = bigScreenShown() && (redraw || ui->needsDraw() || (!session && (!uiGraphics || frameLimit)));
+        const bool idle = !menu && (!session || (paused && !redraw && !message.shown() && !keysHint.shown()));
         // Wakes now and then for gamepads that come and go; often when a button of theirs can do something.
         // Before the keys and gamepads: the frame knows the newest ones.
         if (session && !paused) engine().waitForStep();
-        runCommands(!idle ? 0 : listening || !watched.empty() ? 10 : session && !inBackground ? 30 : 1000);
+        runCommands(!idle ? 0 : listening || !watched.empty() || (bigScreenShown() && inFront && controls->hasGamepad()) ? 8 : session && !inBackground ? 30 : ui ? 250 : 1000);
         if (quit) break;
         handleGamepads();
-        if (!session) continue;
-        if (!paused || redraw) {
+        if (!session) {
+            if (ui) runBigScreen();
+            continue;
+        }
+        if (!paused || redraw || (bigScreenShown() && ui->needsDraw())) {
             redraw = false;
             drawFrame();
             if (graphicsCrashed()) recoverGraphics();
@@ -417,7 +469,7 @@ void Player::run() {
             const auto now = steady_clock::now();
             const bool ended = message.ends(now), hintEnded = keysHint.ends(now);
             if (ended || hintEnded) redraw = true;
-            QThread::msleep(watched.empty() ? 50 : 10);
+            if (ended || hintEnded || message.shown() || keysHint.shown()) QThread::msleep(watched.empty() && !bigScreenShown() ? 50 : 10);
         }
         if (session && frameLimit && framesRun >= *frameLimit) {
             if (!screenshot.empty()) takeScreenshot();
@@ -425,6 +477,8 @@ void Player::run() {
         }
     }
     doClose();
+    dropBigScreenGraphics();
+    ui.reset();
     touchControls.reset();
     controls.reset();
     SDL_Quit();
@@ -442,6 +496,18 @@ void Player::handleGamepads() {
                 listening = listeningToAll;
                 emit gamepadPressed(*code);
             }
+        } else if (bigScreenShown() && watched.empty()) {
+            if (!inFront) continue;
+            auto button = menuButtons.pressed(event, steady_clock::now());
+            // What opened it closes it too.
+            if (session) if (const auto known = controls->shortcut(event); known && known->first == Action::Menu) button = known->second ? std::optional(bigscreen::Button::Menu) : std::nullopt;
+            if (!button) continue;
+            const auto style = Controls::styleOf(event.type == SDL_EVENT_GAMEPAD_AXIS_MOTION ? event.gaxis.which : event.gbutton.which);
+            ui->setButtons(style == Controls::Gamepad::Style::PlayStation ? "playstation" : style == Controls::Gamepad::Style::Switch ? "switch" : "xbox");
+            ui->press(*button);
+            emit bigScreenUsed();
+        } else if (!session && watched.empty()) {
+            if (inFront && event.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN && event.gbutton.button == SDL_GAMEPAD_BUTTON_GUIDE) emit bigScreenWanted();
         } else if (session && watched.empty()) {
             // Pause also works while paused, but not with another window in front.
             if (const auto known = controls->shortcut(event); known && !(paused && inBackground)) emit shortcut(known->first, known->second);
@@ -451,6 +517,8 @@ void Player::handleGamepads() {
             }
         }
     }
+    if (!bigScreenShown() || !inFront || listening) menuButtons.releaseAll();
+    else if (const auto again = menuButtons.repeated(steady_clock::now())) ui->press(*again);
     if (watched.empty()) return;
     if (const auto now = controls->stateOf(watched); now != lastSeen) {
         lastSeen = now;
@@ -470,6 +538,12 @@ void Player::runCommands(int wait) {
 
 void Player::doOpen(const Launch& launch) {
     doClose();
+    if (ui && uiGraphics) {
+        // Its last picture stays until the game's first one.
+        ui->toast("Starting...");
+        runBigScreen();
+    }
+    dropBigScreenGraphics();
     if (!launch.again) played = {};
     bool withVulkan = false;
     try {
@@ -486,14 +560,7 @@ void Player::doOpen(const Launch& launch) {
         const auto* system = game->system;
         // Asked for while the core loads.
         ::Environment::getInstance().setUsername(game->core->id == "MELONDS" ? launch.dsUsername : std::string());
-        std::shared_ptr<const libretrodroid::VulkanWindow> window;
-        if (launch.vulkan && (vulkanName != "" || chosenCard != launch.graphicsCard)) {
-            useScreen({});
-            window = vulkanWindow(surface->winId(), vsync, launch.graphicsCard);
-            if (!vulkanName || chosenCard != launch.graphicsCard) vulkanName = vulkanCard(*window);
-            chosenCard = launch.graphicsCard;
-            if (vulkanName->empty()) window = nullptr;
-        }
+        const auto window = launch.vulkan ? vulkanScreen(launch.graphicsCard) : nullptr;
         engine().useVulkan(window);
         auto extraOptions = launch.extraOptions;
         // It draws with what its option says, which is OpenGL in the app's defaults.
@@ -507,6 +574,7 @@ void Player::doOpen(const Launch& launch) {
             else useScreen(WantedOpenGl {wanted.wantsCoreProfile(), wanted.wantedGLVersion()});
             return std::pair(width, height);
         });
+        if (ui) ui->setInGame(true);
         const auto& opened = session->game();
         previews = QString::fromStdString(data.previews(opened.core->coreName) + '/' + opened.fileName);
         session->autoSaved = [this] { savePreview(Session::AUTOSAVE); };
@@ -561,6 +629,15 @@ void Player::doOpen(const Launch& launch) {
     }
 }
 
+std::shared_ptr<const libretrodroid::VulkanWindow> Player::vulkanScreen(const std::string& card) {
+    if (vulkanName == "" && chosenCard == card) return nullptr;
+    useScreen({});
+    auto window = vulkanWindow(surface->winId(), vsync, card);
+    if (!vulkanName || chosenCard != card) vulkanName = vulkanCard(*window);
+    chosenCard = card;
+    return vulkanName->empty() ? nullptr : window;
+}
+
 void Player::useScreen(const std::optional<WantedOpenGl>& openGl) {
     const auto screen = getScreen(openGl);
     surface = screen.window;
@@ -588,7 +665,7 @@ void Player::useScreen(const std::optional<WantedOpenGl>& openGl) {
 }
 
 bool Player::graphicsCrashed() const {
-    return context ? graphicsReset != nullptr && graphicsReset() != GL_NO_ERROR : engine().getGraphics()->isBroken();
+    return context ? graphicsReset != nullptr && graphicsReset() != GL_NO_ERROR : graphics().isBroken();
 }
 
 void Player::recoverGraphics() {
@@ -659,6 +736,7 @@ void Player::recoverGraphics() {
 void Player::forgetTexts() {
     for (auto* overlay : {&messageText, &hintText, &centerText, &speedText, &mutedText, &fpsOverlay, &shade}) overlay->forget();
     touchControls->forget();
+    if (ui) ui->forgetGraphics();
 }
 
 void Player::doClose() {
@@ -676,6 +754,7 @@ void Player::unload() {
     lookAtTouch();
     forgetTexts();
     session.reset();
+    if (ui) ui->setInGame(false);
     controls->setGame(nullptr, nullptr);
     stats.stop();
     message = keysHint = {};
@@ -685,7 +764,7 @@ void Player::unload() {
 
 void Player::updatePause() {
     // Tests run whether or not their window is in front.
-    const bool pause = session && (pausedByUser || (inBackground && !frameLimit));
+    const bool pause = session && (pausedByUser || (inBackground && !frameLimit) || bigScreenShown());
     if (pause == paused || !session) return;
     paused = pause;
     keepScreenOn(!paused, surface->winId());
@@ -739,8 +818,9 @@ void Player::drawTexts() {
     keysHint.ends(now);
     touchControls->draw(graphics, fastLocked);
     // Not twice under a window that darkens it too, unless the user paused it: it stays as it was.
-    if (light != Light::Lit && (pausedByUser || (paused && light != Light::Covered))) shade.darken(graphics, 0.7f, width, height);
-    if (paused && light != Light::Lit) centerText.draw(graphics, {"pause", "Paused"}, Overlay::Place::Center, width, height);
+    const bool menu = bigScreenShown();
+    if (!menu && light != Light::Lit && (pausedByUser || (paused && light != Light::Covered))) shade.darken(graphics, 0.7f, width, height);
+    if (paused && !menu && light != Light::Lit) centerText.draw(graphics, {"pause", "Paused"}, Overlay::Place::Center, width, height);
     // Paused, they're only drawn once.
     const auto opacity = [this, now](const Timed& each) { return paused ? 1 : each.opacity(now); };
     // Not over the touch controls.
@@ -755,6 +835,97 @@ void Player::drawTexts() {
     }
     if (play.muted) mutedText.draw(graphics, {"mute", "Sound off"}, corner, width, height, 1, below);
     if (play.fps != PlaySettings::Fps::Off) fpsOverlay.draw(graphics, {{}, fpsLine}, play.fpsOnRight ? Overlay::Place::TopRight : Overlay::Place::TopLeft, width, height);
+    if (menu) ui->draw(graphics, unsigned(width), unsigned(height));
+}
+
+libretrodroid::Graphics& Player::graphics() const { return uiGraphics ? *uiGraphics : *engine().getGraphics(); }
+
+// The full-screen UI, with no game
+
+bool Player::startBigScreenGraphics() {
+    vsync = QSurfaceFormat::defaultFormat().swapInterval() > 0;
+    refreshRate = uiWith.refreshRate;
+    uiNew = true;
+    if (uiWith.vulkan) {
+        try {
+            uiWindow = vulkanScreen(uiWith.card);
+            if (uiWindow) uiGraphics = std::make_unique<libretrodroid::VulkanGraphics>(uiWindow.get(), nullptr, false);
+        } catch (const std::exception& problem) {
+            logLine(std::string("No Vulkan for the full-screen UI: ") + problem.what());
+        }
+    }
+    if (uiGraphics) return true;
+    uiWindow.reset();
+    try {
+        useScreen(WantedOpenGl {});
+        uiGraphics = std::make_unique<libretrodroid::GlGraphics>(3);
+    } catch (const std::exception& problem) {
+        logLine(std::string("No full-screen UI: ") + problem.what());
+        context.reset();
+        return false;
+    }
+    return true;
+}
+
+void Player::dropBigScreenGraphics() {
+    if (ui) ui->forgetGraphics();
+    if (!uiGraphics) return;
+    uiGraphics.reset();
+    uiWindow.reset();
+    if (context) context->doneCurrent();
+    context.reset();
+}
+
+void Player::runBigScreen() {
+    if (!uiGraphics && !startBigScreenGraphics()) {
+        ui.reset();
+        emit bigScreenReady(false);
+        return;
+    }
+    updateStatus();
+    if (!redraw && !ui->needsDraw() && !frameLimit) return;
+    redraw = false;
+    uiGraphics->setScreenSize(unsigned(width), unsigned(height));
+    uiGraphics->clearScreen();
+    ui->draw(*uiGraphics, unsigned(width), unsigned(height));
+    if (frameLimit && ++framesRun >= *frameLimit) {
+        if (!screenshot.empty()) saveScreen();
+        frameLimit.reset();
+        emit stopped(0);
+    }
+    if (graphicsCrashed()) return recoverBigScreen();
+    present();
+    if (std::exchange(uiNew, false)) emit bigScreenReady(true);
+}
+
+void Player::recoverBigScreen() {
+    logLine("The graphics card's driver crashed");
+    const auto now = steady_clock::now();
+    const bool again = lastCrash && now - *lastCrash < std::chrono::seconds(15);
+    lastCrash = now;
+    uiGraphics->contextLost();
+    dropBigScreenGraphics();
+    for (int tries = 0; !again && tries <= CRASH_TRIES; tries++) {
+        // Windows takes a few seconds to start the driver again.
+        QThread::msleep(CRASH_WAIT);
+        vulkanName.reset();
+        if (startBigScreenGraphics()) return;
+    }
+    ui.reset();
+    emit bigScreenReady(false);
+}
+
+void Player::updateStatus() {
+    const auto now = steady_clock::now();
+    if (now - clockTime < std::chrono::seconds(1)) return;
+    clockTime = now;
+    if (batteryTime == steady_clock::time_point {} || now - batteryTime > std::chrono::seconds(20)) {
+        batteryTime = now;
+        int percent = -1;
+        const auto state = SDL_GetPowerInfo(nullptr, &percent);
+        battery = state == SDL_POWERSTATE_ON_BATTERY || state == SDL_POWERSTATE_CHARGING || state == SDL_POWERSTATE_CHARGED ? percent : -1;
+    }
+    ui->setStatus(QLocale().toString(QTime::currentTime(), QLocale::ShortFormat).toStdString(), battery);
 }
 
 void Player::present() {
@@ -763,7 +934,7 @@ void Player::present() {
         if (context) {
             context->swapBuffers(surface);
             if (vsync) frameQueue.shown();
-        } else engine().getGraphics()->present();
+        } else graphics().present();
     } else if (vsync) {
         const auto due = lastPresent + std::chrono::duration_cast<steady_clock::duration>(std::chrono::duration<double>(1 / refreshRate));
         if (const auto left = due - steady_clock::now(); left.count() > 0) {
@@ -771,7 +942,7 @@ void Player::present() {
         }
     }
     const auto now = lastPresent = steady_clock::now();
-    if (paused) return;
+    if (paused || !session) return;
 
     uint32_t emulated = 0, pictures = 0;
     double gameFps = 0;
@@ -866,8 +1037,12 @@ void Player::savePreview(int slot) {
 void Player::takeScreenshot() {
     session->step();
     drawTexts();
+    saveScreen();
+}
+
+void Player::saveScreen() {
     QImage picture(width, height, QImage::Format_RGBA8888);
-    engine().getGraphics()->readScreen({0, 0, unsigned(width), unsigned(height)}, picture.bits());
+    graphics().readScreen({0, 0, unsigned(width), unsigned(height)}, picture.bits());
     if (!picture.convertToFormat(QImage::Format_RGB32).save(QString::fromStdString(screenshot))) {
         logLine("The screenshot couldn't be written");
     }

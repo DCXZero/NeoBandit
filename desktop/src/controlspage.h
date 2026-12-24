@@ -22,6 +22,28 @@ namespace app {
 
 class GamepadPicture;
 
+/** A line of the controls: what it's called, and the actions its keys and its gamepad buttons do. */
+struct ControlRow {
+    QString name;
+    std::optional<Action> key, button;
+    /** False: this console doesn't have it. */
+    bool used = true;
+};
+struct ControlSection {
+    QString title;
+    std::vector<ControlRow> rows;
+};
+/** The games' buttons. Always the same rows, so that nothing moves from a console to another. Null: any console. */
+std::vector<ControlSection> buttonSections(const lemuroid::catalog::GameSystem* system);
+/** What the app does. */
+std::vector<ControlSection> shortcutSections();
+/** Said when a key is taken from another action: "Up" alone could be three things. */
+QString fullName(Action action, const QString& name);
+/** Of a key, or a gamepad's button. */
+QString codeName(bool keyboard, int code);
+/** The name of a gamepad button's picture in resources/buttons; empty: there's none. */
+QString buttonPictureName(int code);
+
 /** What each key does, for the help window. */
 QString keysHelp(const Bindings& keys);
 
@@ -47,14 +69,6 @@ public:
     void gamepadState(const Controls::GamepadState& state);
     /** Stops waiting for a key. */
     void cancel();
-
-    /** A line of the page: what it's called, and the actions its keys and its gamepad buttons do. */
-    struct Row {
-        QString name;
-        std::optional<Action> key, button;
-        /** False: this console doesn't have it. */
-        bool used = true;
-    };
 
 signals:
     void changed();
@@ -92,7 +106,7 @@ private:
     void say(const QString& text);
     void showCodes();
     void showPicture();
-    void addPlace(const Row& row, bool keyboard, QWidget* parent, int line);
+    void addPlace(const ControlRow& row, bool keyboard, QWidget* parent, int line);
     void wait(const Place& place, bool add);
     void choose(int code);
     void empty(const Place& place);

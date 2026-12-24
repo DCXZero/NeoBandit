@@ -138,6 +138,7 @@ int main(int argc, char** argv) {
         else if (argument == "--cores" && hasValue) options.coresFolder = clean(arguments[++i]);
         else if (argument == "--frames" && hasValue) options.frames = arguments[++i].toUInt();
         else if (argument == "--restart") options.fromStart = true;
+        else if (argument == "--fullscreen-ui") options.bigScreen = true;
         else if (argument == "--touch") options.touch = true;
         else if (argument == "--option" && hasValue) {
             const auto option = arguments[++i].toStdString();
@@ -159,7 +160,7 @@ int main(int argc, char** argv) {
         if (!gamesToList.empty()) return listGames(gamesToList, *data, program);
         if (!savesToImport.empty()) return importSaves(savesToImport, *data, program);
         app::MainWindow window(options, *data, program);
-        window.show();
+        window.start();
         if (!problem.empty() && !options.frames) app::warn(&window, QString::fromStdString(problem));
         if (!options.game.empty()) window.openGame(QString::fromStdString(options.game), nullptr, options.fromStart);
         return QCoreApplication::exec();

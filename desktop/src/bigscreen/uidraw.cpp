@@ -1,0 +1,812 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// NeoBandit.
+#include <algorithm>
+#include <cmath>
+
+#include "ui.h"
+
+namespace bigscreen {
+
+using Side = Canvas::Text::Side;
+
+namespace {
+
+constexpr float MARGIN = 48, HEADER = 84, FOOTER = 52, MENU_WIDE = 400;
+/** Under a tile: its game's name and system. */
+constexpr float TEXTS = 46;
+constexpr float ZOOM = 0.06f;
+constexpr Color SHADE = 0x99000000, STAR = solid(0xffc800), RED = solid(0xff6b6b);
+
+/** [turn]: 0 to 1, around the wheel of colors. */
+Color colorOf(float turn, float saturation, float lightness) {
+    const auto part = [&](float n) {
+        const float k = std::fmod(n + turn * 12, 12.0f);
+        return uint32_t(255 * (lightness - saturation * std::min(lightness, 1 - lightness) * std::max(-1.0f, std::min({k - 3, 9 - k, 1.0f}))));
+    };
+    return solid(part(0) << 16 | part(8) << 8 | part(4));
+}
+
+float hueOf(const std::string& text) {
+    uint32_t sum = 2166136261;
+    for (const char each : text) sum = (sum ^ uint8_t(each)) * 16777619;
+    return float(sum % 360) / 360;
+}
+
+std::string countOf(size_t games) { return std::to_string(games) + (games == 1 ? " game" : " games"); }
+
+} // namespace
+
+// Common parts.
+
+void Ui::glide(Glide& glide) {
+    glide.target = std::clamp(glide.target, 0.0f, std::max(0.0f, glide.most));
+    if (std::abs(glide.target - glide.now) < 0.4f) glide.now = glide.target;
+    else {
+        glide.now += (glide.target - glide.now) * (1 - std::exp(-step * 16));
+        moving = true;
+    }
+}
+
+void Ui::animate(Grid& grid) {
+    constexpr float SPEED = 7;
+    if (grid.zoom < 1) {
+        grid.zoom = std::min(1.0f, grid.zoom + step * SPEED);
+        moving = true;
+    }
+    if (grid.last >= 0) {
+        grid.lastZoom -= step * SPEED;
+        if (grid.lastZoom <= 0) grid.last = -1;
+        moving = true;
+    }
+}
+
+void Ui::hit(const Box& box, std::function<void()> focus, std::function<void()> does) { hits.push_back({box, std::move(focus), std::move(does)}); }
+void Ui::scrolls(const Box& box, Glide& glide, bool sideways, float line) { areas.push_back({box, &glide, sideways, line}); }
+
+void Ui::outline(const Box& box, float round, float opacity) { canvas.outline(box.grown(5), faded(look.accent, opacity), round + 5, 4); }
+
+float Ui::drawPicture(const std::string& name, const Box& box, Color tint, float round, std::pair<float, float> size) {
+    const auto width = unsigned(std::lround((size.first > 0 ? size.first : box.w) * canvas.scale()));
+    const auto height = unsigned(std::lround((size.second > 0 ? size.second : box.h) * canvas.scale()));
+    if (width == 0 || height == 0) return 0;
+    auto& shown = pictures[name + '@' + std::to_string(width) + 'x' + std::to_string(height)];
+    shown.used = frame;
+    if (!shown.asked) {
+        shown.asked = true;
+        host.askPicture(name, width, height);
+    }
+    // drawPictures() makes the texture before the next frame.
+    if (!shown.picture) return 0;
+    // The buttons' and icons' come with their text.
+    const bool atOnce = name.starts_with("icon:") || name.starts_with("button:");
+    if (shown.opacity < 1) {
+        shown.opacity = atOnce ? 1 : std::min(1.0f, shown.opacity + step * 6);
+        moving = true;
+    }
+    canvas.picture(*shown.picture, box, faded(tint, float(tint >> 24) / 255 * shown.opacity), round);
+    return shown.opacity;
+}
+
+void Ui::givePicture(const std::string& name, unsigned width, unsigned height, Pixels pixels) {
+    const auto found = pictures.find(name + '@' + std::to_string(width) + 'x' + std::to_string(height));
+    if (found == pictures.end()) return;
+    auto& shown = found->second;
+    shown.none = pixels.bytes.empty();
+    shown.pixels = std::move(pixels);
+    changed = true;
+}
+
+void Ui::lookForPictures() {
+    for (auto& [name, shown] : pictures) if (shown.none) shown.asked = shown.none = false;
+    changed = true;
+}
+
+void Ui::forgetPictures(const std::string& start) {
+    std::erase_if(pictures, [&](const auto& each) { return each.first.starts_with(start); });
+    changed = true;
+}
+
+void Ui::freePictures() {
+    constexpr size_t MOST = 128 << 20;
+    const auto sizeOf = [](const Shown& shown) { return shown.picture ? size_t(shown.picture->width) * shown.picture->height * 4 : 0; };
+    size_t all = 0;
+    for (const auto& [name, shown] : pictures) all += sizeOf(shown);
+    while (all > MOST) {
+        auto oldest = pictures.end();
+        for (auto each = pictures.begin(); each != pictures.end(); ++each) {
+            if (each->second.picture && each->second.used + 1 < frame && (oldest == pictures.end() || each->second.used < oldest->second.used)) oldest = each;
+        }
+        if (oldest == pictures.end()) return;
+        all -= sizeOf(oldest->second);
+        pictures.erase(oldest);
+    }
+}
+
+void Ui::forgetGraphics() {
+    pictures.clear();
+    canvas.forget();
+    changed = true;
+}
+
+float Ui::drawGlyph(const std::string& button, float x, float middle, float high, Color color) {
+    if (buttons != "keyboard") {
+        drawPicture("button:" + buttons + '/' + button, {x, middle - high / 2, high, high});
+        return high;
+    }
+    static const std::map<std::string, const char*> KEYS = {{"south", "Enter"}, {"east", "Esc"}, {"west", "X"}, {"north", "Y"}, {"left_shoulder", "Q"},
+                                                           {"right_shoulder", "E"}, {"back", "V"}};
+    const auto key = KEYS.find(button);
+    const std::string_view text = writing() != nullptr && button == "west" ? "Backspace" : key != KEYS.end() ? key->second : "";
+    const float wide = std::max(high, canvas.widthOf(text, 13, true) + 14);
+    canvas.fill({x, middle - high / 2, wide, high}, faded(color, 0.16f), 6);
+    canvas.text(x + wide / 2, middle, text, {.size = 13, .color = color, .bold = true, .side = Side::Center});
+    return wide;
+}
+
+void Ui::drawTitle(float x, float y, const std::string& title, const std::string& detail) {
+    const float wide = canvas.text(x, y, title, {.size = 20, .color = look.text, .bold = true, .most = 700});
+    canvas.text(x + wide + 14, y + 1, detail, {.size = 15, .color = look.muted, .most = 500});
+}
+
+void Ui::drawNothing(const Box& area, const std::string& text) {
+    const float wide = std::min(620.0f, area.w - 80), high = canvas.heightOf(text, wide, 18);
+    canvas.paragraph(area.x + (area.w - std::min(wide, canvas.widthOf(text, 18))) / 2, area.y + (area.h - high) / 2, wide, text, 18, look.muted);
+}
+
+// Games.
+
+void Ui::drawArtwork(const Game& game, const Box& box, float size, float round) {
+    // Its colors are always the same.
+    const float turn = hueOf(game.system) + hueOf(game.title) * 0.15f;
+    const auto cover = "cover:" + game.path;
+    const auto key = cover + '@' + std::to_string(std::lround(size * canvas.scale())) + 'x' + std::to_string(std::lround(size * canvas.scale()));
+    const auto there = pictures.find(key);
+    if (there == pictures.end() || there->second.opacity < 1) {
+        canvas.blend(box, colorOf(turn, 0.45f, 0.42f), colorOf(turn + 0.11f, 0.5f, 0.16f), round);
+        const float wide = box.w * 0.6f, high = box.h * 0.48f;
+        drawPicture("system:" + game.system, {box.x + (box.w - wide) / 2, box.y + box.h * 0.17f, wide, high}, WHITE, 0, {size * 0.6f, size * 0.48f});
+        const float letters = std::max(12.0f, size * 0.085f);
+        canvas.text(box.x + box.w / 2, box.bottom() - letters * 1.25f, game.title, {.size = letters, .bold = true, .side = Side::Center, .most = box.w - 16});
+    }
+    drawPicture(cover, box, WHITE, round, {size, size});
+}
+
+void Ui::drawTile(const Game& game, const Box& box, float zoom, bool focus, bool texts) {
+    const auto art = box.grown(box.w * ZOOM / 2 * eased(zoom));
+    drawArtwork(game, art, box.w, 12);
+    if (game.favorite) {
+        const float size = std::max(16.0f, box.w * 0.13f);
+        canvas.circle(art.right() - size * 0.85f, art.y + size * 0.85f, size * 0.7f, 0x90000000);
+        drawIcon("star", {art.right() - size * 1.35f, art.y + size * 0.35f, size, size}, STAR);
+    }
+    if (focus) outline(art, 12, eased(zoom));
+    if (!texts) return;
+    canvas.text(box.x, box.bottom() + 20, game.title, {.size = 14, .color = look.text, .bold = true, .most = box.w});
+    canvas.text(box.x, box.bottom() + 38, game.systemName, {.size = 13, .color = look.muted, .most = box.w});
+}
+
+void Ui::drawHero(const Game& game, const Box& box, float zoom, bool focus) {
+    const auto big = box.grown(box.h * 0.02f * eased(zoom));
+    canvas.blend(big, colorOf(hueOf(game.system), 0.45f, 0.32f), colorOf(hueOf(game.system) + 0.11f, 0.5f, 0.12f), 14);
+    drawPicture("hero:" + game.path, big, WHITE, 14, {box.w, box.h});
+    canvas.across(big, 0xe0000000, 0.1f, 14);
+    const float x = box.x + 22, most = box.w - 44;
+    canvas.text(x, box.bottom() - 108, game.title, {.size = 25, .bold = true, .most = most});
+    canvas.text(x, box.bottom() - 78, game.systemName + (game.played.empty() ? "" : " · " + game.played), {.size = 15, .color = solid(0xcccccc), .most = most});
+    const float wide = canvas.widthOf("Continue", 16, true) + 56;
+    canvas.fill({x, box.bottom() - 56, wide, 36}, focus ? look.base : 0x2affffff, 18);
+    drawIcon("play", {x + 13, box.bottom() - 49, 22, 22}, focus ? look.onBase : WHITE);
+    canvas.text(x + 40, box.bottom() - 38, "Continue", {.size = 16, .color = focus ? look.onBase : WHITE, .bold = true});
+    if (focus) outline(big, 14, eased(zoom));
+}
+
+void Ui::drawTiles(const Box& area, Grid& grid, const std::vector<int>& games, float size, float top, bool active) {
+    constexpr float GAP = 20;
+    grid.columns = std::max(1, int((area.w - 2 * MARGIN + GAP) / (size + GAP)));
+    const float gap = grid.columns > 1 ? (area.w - 2 * MARGIN - float(grid.columns) * size) / float(grid.columns - 1) : 0;
+    const float cell = size + TEXTS + GAP;
+    const int rows = (int(games.size()) + grid.columns - 1) / grid.columns;
+    grid.scroll.most = top + float(rows) * cell + 10 - area.h;
+    if (std::exchange(grid.follow, false)) {
+        const int row = grid.focus / grid.columns;
+        grid.scroll.to(row == 0 ? 0 : top + (float(row) + 0.5f) * cell - area.h / 2);
+    }
+    glide(grid.scroll);
+    animate(grid);
+    scrolls(area, grid.scroll, false, cell / 2);
+    const float start = area.y + top - grid.scroll.now;
+    const auto boxOf = [&](int i) { return Box {area.x + MARGIN + float(i % grid.columns) * (size + gap), start + float(i / grid.columns) * cell, size, size}; };
+    const int first = std::max(0, int((area.y - start - 10) / cell)) * grid.columns, last = std::min(int(games.size()), (int((area.bottom() - start + 10) / cell) + 1) * grid.columns);
+    for (int i = first; i < last; i++) {
+        const bool focus = active && i == grid.focus;
+        if (focus) continue;
+        const auto box = boxOf(i);
+        drawTile(library.games[size_t(games[size_t(i)])], box, i == grid.last ? grid.lastZoom : 0, false, true);
+        hit({box.x, box.y, box.w, box.h + TEXTS}, [this, &grid, i] {
+            onTabs = false;
+            if (&grid == &foundGrid) onResults = true;
+            grid.set(i);
+        });
+    }
+    // Over its neighbours.
+    if (active && grid.focus >= first && grid.focus < last) {
+        const auto box = boxOf(grid.focus);
+        drawTile(library.games[size_t(games[size_t(grid.focus)])], box, grid.zoom, true, true);
+        hit({box.x, box.y, box.w, box.h + TEXTS}, [this] { onTabs = false; });
+    }
+    // What the next buttons show.
+    if (!moving) for (int i = last; i < std::min(int(games.size()), last + grid.columns); i++) {
+        const auto pixels = unsigned(std::lround(size * canvas.scale()));
+        const auto& path = library.games[size_t(games[size_t(i)])].path;
+        auto& shown = pictures["cover:" + path + '@' + std::to_string(pixels) + 'x' + std::to_string(pixels)];
+        if (!std::exchange(shown.asked, true)) host.askPicture("cover:" + path, pixels, pixels);
+    }
+}
+
+void Ui::drawList(const Box& area, Grid& grid, const std::vector<int>& games, bool withArtwork, bool active) {
+    constexpr float ROW = 56;
+    grid.columns = 1;
+    const float wide = withArtwork ? area.w * 0.56f : area.w;
+    const Box rows {area.x, area.y, wide, area.h};
+    grid.scroll.most = float(games.size()) * ROW + 16 - area.h;
+    if (std::exchange(grid.follow, false)) grid.scroll.to((float(grid.focus) + 0.5f) * ROW - area.h / 2);
+    glide(grid.scroll);
+    grid.zoom = 1;
+    grid.last = -1;
+    scrolls(rows, grid.scroll, false, ROW);
+    canvas.clip(rows);
+    const int first = std::max(0, int(grid.scroll.now / ROW)), last = std::min(int(games.size()), int((grid.scroll.now + area.h) / ROW) + 1);
+    for (int i = first; i < last; i++) {
+        const auto& game = library.games[size_t(games[size_t(i)])];
+        const Box box {area.x, area.y + float(i) * ROW - grid.scroll.now, wide, ROW - 4};
+        const bool focus = active && i == grid.focus;
+        if (focus) canvas.fill(box, look.base, 11);
+        float x = box.x + 18;
+        if (!withArtwork) {
+            drawArtwork(game, {box.x + 8, box.y + 6, 40, 40}, 40, 6);
+            x = box.x + 62;
+        }
+        const float most = box.right() - x - 48;
+        canvas.text(x, box.y + 17, game.title, {.size = 16, .color = focus ? look.onBase : look.text, .bold = true, .most = most});
+        canvas.text(x, box.y + 37, game.systemName, {.size = 13, .color = focus ? look.onBase : look.muted, .most = most});
+        if (game.favorite) drawIcon("star", {box.right() - 38, box.y + 16, 20, 20}, STAR);
+        hit(box, [this, &grid, i] {
+            onTabs = false;
+            if (&grid == &foundGrid) onResults = true;
+            grid.set(i);
+        });
+    }
+    canvas.unclip();
+    if (!withArtwork || size_t(grid.focus) >= games.size()) return;
+    const auto& game = library.games[size_t(games[size_t(grid.focus)])];
+    const float room = area.w - wide - 40, size = std::round(std::min(room - 20, area.h - 118));
+    const Box art {area.x + wide + 40 + (room - size) / 2, area.y + 6, size, size};
+    drawArtwork(game, art, size, 14);
+    const float middle = art.x + size / 2;
+    canvas.text(middle, art.bottom() + 32, game.title, {.size = 22, .color = look.text, .bold = true, .side = Side::Center, .most = room});
+    canvas.text(middle, art.bottom() + 60, game.systemName, {.size = 15, .color = look.muted, .side = Side::Center, .most = room});
+    canvas.text(middle, art.bottom() + 82, game.played, {.size = 15, .color = look.muted, .side = Side::Center, .most = room});
+}
+
+// The tabs.
+
+void Ui::drawHome(const Box& area) {
+    if (strips.empty()) return drawNothing(area, library.empty);
+    const float size = viewOf(Place::Home) == View::Large ? 150 : 110, high = size + TEXTS, section = 46 + high + 18, gap = size * 20 / 150;
+    homeScroll.most = 8 + float(strips.size()) * section - area.h;
+    if (std::exchange(followStrip, false)) homeScroll.to(strip == 0 ? 0 : (float(strip) + 0.5f) * section - area.h / 2);
+    glide(homeScroll);
+    scrolls(area, homeScroll, false);
+    for (int s = 0; s < int(strips.size()); s++) {
+        auto& each = strips[size_t(s)];
+        auto& grid = each.grid;
+        const float y = area.y + 8 + float(s) * section - homeScroll.now, heroWide = high * 2.5f;
+        const float before = each.hero ? heroWide - size : 0, all = before + float(grid.count) * (size + gap) - gap, room = area.w - 2 * MARGIN;
+        const auto boxOf = [&](int i) {
+            const float x = area.x + MARGIN - grid.scroll.now + float(i) * (size + gap) + (i > 0 ? before : 0);
+            return i == 0 && each.hero ? Box {x, y + 46, heroWide, high} : Box {x, y + 46, size, size};
+        };
+        grid.scroll.most = all - room;
+        if (std::exchange(grid.follow, false)) grid.scroll.to(boxOf(grid.focus).x + grid.scroll.now - area.x - MARGIN - (grid.focus == 0 ? 0 : 400));
+        glide(grid.scroll);
+        animate(grid);
+        if (y > area.bottom() || y + section < area.y) continue;
+        drawTitle(area.x + MARGIN, y + 24, each.title, each.detail);
+        const Box row {area.x, y + 40, area.w, high + 12};
+        scrolls(row, grid.scroll, true);
+        const bool here = s == strip && !onTabs;
+        const auto draw = [&](int i) {
+            const auto box = boxOf(i);
+            if (box.x > area.right() || box.right() < area.x) return;
+            const bool focus = here && i == grid.focus;
+            const auto& game = library.games[size_t(each.games[size_t(i)])];
+            const float zoom = focus ? grid.zoom : i == grid.last && s == strip ? grid.lastZoom : 0;
+            if (i == 0 && each.hero) drawHero(game, box, zoom, focus);
+            else drawTile(game, box, zoom, focus, true);
+            hit({box.x, box.y, box.w, high}, [this, s, i] {
+                onTabs = false;
+                strip = s;
+                strips[size_t(s)].grid.set(i);
+            });
+        };
+        for (int i = 0; i < grid.count; i++) if (!here || i != grid.focus) draw(i);
+        if (here) draw(grid.focus);
+    }
+}
+
+void Ui::drawGames(const Box& area, Grid& grid, const std::vector<int>& games, Place place, const std::string& title, const std::string& detail) {
+    const auto view = viewOf(place);
+    const bool active = !onTabs;
+    if (view == View::List) {
+        drawTitle(area.x + MARGIN, area.y + 32, title, detail);
+        return drawList({area.x + MARGIN - 18, area.y + 58, area.w - 2 * MARGIN + 18, area.h - 58}, grid, games, true, active);
+    }
+    drawTitle(area.x + MARGIN, area.y + 32 - grid.scroll.now, title, detail);
+    drawTiles(area, grid, games, view == View::Large ? 150 : 104, 56, active);
+}
+
+void Ui::drawSystems(const Box& area) {
+    const bool large = viewOf(Place::Systems) == View::Large;
+    auto& grid = systemsGrid;
+    constexpr float GAP = 18, TOP = 58;
+    const float room = area.w - 2 * MARGIN, least = large ? 215 : 150, high = large ? 134 : 112;
+    grid.columns = std::max(1, int((room + GAP) / (least + GAP)));
+    const float wide = (room - GAP * float(grid.columns - 1)) / float(grid.columns);
+    const int rows = (grid.count + grid.columns - 1) / grid.columns;
+    grid.scroll.most = TOP + float(rows) * (high + GAP) + 14 - area.h;
+    if (std::exchange(grid.follow, false)) grid.scroll.to(grid.focus < grid.columns ? 0 : TOP + (float(grid.focus / grid.columns) + 0.5f) * (high + GAP) - area.h / 2);
+    glide(grid.scroll);
+    animate(grid);
+    scrolls(area, grid.scroll, false);
+    drawTitle(area.x + MARGIN, area.y + 32 - grid.scroll.now, "Systems", "");
+    const auto draw = [&](int i) {
+        const auto& each = library.systems[size_t(i)];
+        const Box box {area.x + MARGIN + float(i % grid.columns) * (wide + GAP), area.y + TOP + float(i / grid.columns) * (high + GAP) - grid.scroll.now, wide, high};
+        if (box.y > area.bottom() || box.bottom() < area.y) return;
+        const bool focus = !onTabs && i == grid.focus;
+        const float zoom = eased(focus ? grid.zoom : i == grid.last ? grid.lastZoom : 0);
+        const auto big = box.grown(high * 0.03f * zoom);
+        canvas.fill(big, soft(0.055f + 0.045f * zoom), 14);
+        const float picture = large ? 64 : 48;
+        const float x = box.x + wide / 2;
+        drawPicture("system:" + each.id, {x - picture, box.y + (large ? 14 : 12), picture * 2, picture});
+        canvas.text(x, box.bottom() - 40, each.name, {.size = large ? 15.0f : 13.0f, .color = look.text, .bold = true, .side = Side::Center, .most = wide - 16});
+        canvas.text(x, box.bottom() - 20, countOf(size_t(each.games)), {.size = large ? 13.0f : 12.0f, .color = look.muted, .side = Side::Center});
+        if (focus) outline(big, 14, zoom);
+        hit(box, [this, i] {
+            onTabs = false;
+            systemsGrid.set(i);
+        });
+    };
+    for (int i = 0; i < grid.count; i++) if (i != grid.focus) draw(i);
+    if (grid.count > 0) draw(grid.focus);
+    else drawNothing(area, library.empty);
+}
+
+void Ui::drawTyped(const Box& box, const Keyboard& keyboard, const std::string& hint, bool withIcon) {
+    canvas.fill(box, look.dark ? 0x4d000000 : 0x14000000, 12);
+    float x = box.x + 16;
+    if (withIcon) {
+        drawIcon("search", {x, box.y + 14, 24, 24}, look.text);
+        x += 36;
+    }
+    const float middle = box.y + box.h / 2;
+    if (keyboard.typed.empty()) canvas.text(x, middle, hint, {.size = 19, .color = look.muted, .most = box.right() - x - 16});
+    // Its end, where the user is.
+    std::string_view text = keyboard.typed;
+    const float room = box.right() - x - 20;
+    while (!text.empty() && canvas.widthOf(text, 19, true) > room) {
+        text.remove_prefix(1);
+        while (!text.empty() && (text.front() & 0xc0) == 0x80) text.remove_prefix(1);
+    }
+    const float wide = canvas.text(x, middle, text, {.size = 19, .color = look.text, .bold = true});
+    canvas.fill({x + wide + (text.empty() ? -6.0f : 2.0f), middle - 12, 2, 24}, look.accent);
+}
+
+void Ui::drawKeyboard(const Box& box, Keyboard& keyboard, bool active, bool search) {
+    constexpr float GAP = 7, HIGH = 44;
+    const float key = (box.w - 9 * GAP) / 10;
+    const auto& rows = keysOf(keyboard, search);
+    for (int r = 0; r < int(rows.size()); r++) {
+        const auto& row = rows[size_t(r)];
+        for (int i = 0; i < int(row.size()); i++) {
+            const auto& each = row[size_t(i)];
+            const Box place {box.x + float(each.first) * (key + GAP), box.y + float(r) * (HIGH + GAP), float(each.columns) * (key + GAP) - GAP, HIGH};
+            const bool focus = active && r == keyboard.row && keyboard.column >= each.first && keyboard.column < each.first + each.columns;
+            const bool on = (each.does == Key::Does::Shift && keyboard.shift) || (each.does == Key::Does::Symbols && keyboard.symbols);
+            canvas.fill(place, focus ? look.base : soft(on ? 0.22f : 0.08f), 9);
+            const auto text = each.does == Key::Does::Write && search && each.text[0] >= 'a' && each.text[0] <= 'z' ? std::string(1, char(each.text[0] - 32)) : each.text;
+            canvas.text(place.x + place.w / 2, place.y + HIGH / 2, text, {.size = 16, .color = focus ? look.onBase : look.text, .bold = true, .side = Side::Center});
+            hit(place.grown(GAP / 2), [this, &keyboard, search, r, column = each.first] {
+                onTabs = false;
+                if (search) onResults = false;
+                keyboard.row = r;
+                keyboard.column = column;
+            });
+        }
+    }
+}
+
+void Ui::drawSearch(const Box& area) {
+    const float x = area.x + MARGIN, y = area.y + 18, wide = 470;
+    drawTyped({x, y, wide, 52}, searchKeys, "Search your games", true);
+    drawKeyboard({x, y + 66, wide, 0}, searchKeys, !onResults && !onTabs, true);
+    const Box results {x + wide + 34, area.y, area.w - MARGIN - wide - 34 - x, area.h};
+    if (library.games.empty()) return drawNothing(results, library.empty);
+    if (found.empty()) return drawNothing(results, "No games with that name");
+    const bool active = onResults && !onTabs;
+    const auto view = viewOf(Place::Search);
+    if (view == View::List) return drawList({results.x, results.y + 10, results.w, results.h - 10}, foundGrid, found, false, active);
+    // The margins are the grid's own.
+    drawTiles({results.x - MARGIN, results.y, results.w + 2 * MARGIN, results.h}, foundGrid, found, view == View::Large ? 150 : 104, 18, active);
+}
+
+void Ui::drawSettings(const Box& area) {
+    constexpr float SIDE = 250, ROW = 48;
+    const float x = area.x + MARGIN;
+    for (int i = 0; i < int(categories.size()); i++) {
+        const auto& each = categories[size_t(i)];
+        const Box box {x, area.y + 18 + float(i) * (ROW + 2), SIDE, ROW};
+        const bool here = i == category, focus = here && !onPage && !onTabs;
+        if (here) canvas.fill(box, focus ? look.base : soft(0.08f), 11);
+        const auto color = focus ? look.onBase : look.text;
+        drawIcon(each.icon, {box.x + 16, box.y + (ROW - 24) / 2, 24, 24}, color);
+        canvas.text(box.x + 54, box.y + ROW / 2, each.text, {.size = 16, .color = color, .bold = true, .most = SIDE - 64});
+        hit(box, nullptr, [this, i] {
+            onTabs = onPage = false;
+            host.openCategory(category = i);
+        });
+    }
+    if (settings.depth == 0) return;
+    const Box panel {x + SIDE + 34, area.y + 10, area.w - 2 * MARGIN - SIDE - 34, area.h - 24};
+    canvas.fill(panel, look.dark ? 0x2b000000 : 0x8cffffff, 16);
+    Box inside {panel.x + 10, panel.y + 10, panel.w - 20, panel.h - 20};
+    if (settings.depth > 1) {
+        const float wide = canvas.text(inside.x + 18, inside.y + 18, settings.page.title, {.size = 19, .color = look.text, .bold = true, .most = inside.w * 0.6f});
+        canvas.text(inside.x + 32 + wide, inside.y + 19, settings.page.subtitle, {.size = 14, .color = look.muted, .most = inside.w - wide - 60});
+        inside = {inside.x, inside.y + 44, inside.w, inside.h - 44};
+    }
+    const auto first = hits.size();
+    drawPage(inside, settings, onPage && !onTabs, 16);
+    for (auto i = first; i < hits.size(); i++) {
+        hits[i].focus = [this, was = std::move(hits[i].focus)] {
+            onPage = true;
+            onTabs = false;
+            was();
+        };
+    }
+}
+
+// Pages.
+
+float Ui::layOut(PageView& view, float wide) {
+    view.tops.clear();
+    float top = 0;
+    for (const auto& row : view.page.rows) {
+        view.tops.push_back(top);
+        if (row.kind == Row::Kind::Heading) top += 40;
+        else if (row.kind == Row::Kind::Note) top += canvas.heightOf(row.text, wide - 36, 15) + 18;
+        else if (!row.picture.empty()) top += 102;
+        else top += std::max(row.detail.empty() ? 50.0f : 0.0f, row.detail.empty() ? 0 : 42 + canvas.heightOf(row.detail, wide * 0.68f, 13)) + 2;
+    }
+    view.tops.push_back(top);
+    return top;
+}
+
+void Ui::drawPage(const Box& area, PageView& view, bool active, float textSize) {
+    (void)textSize;
+    const float all = layOut(view, area.w);
+    const auto& rows = view.page.rows;
+    view.scroll.most = all - area.h;
+    if (std::exchange(view.follow, false) && size_t(view.focus) < rows.size()) {
+        const float top = view.tops[size_t(view.focus)], bottom = view.tops[size_t(view.focus) + 1];
+        const auto noneBefore = std::none_of(rows.begin(), rows.begin() + view.focus, [](const Row& row) { return row.canFocus(); });
+        if (noneBefore) view.scroll.to(0);
+        else if (top < view.scroll.target + 30 || bottom > view.scroll.target + area.h - 30) view.scroll.to((top + bottom) / 2 - area.h / 2);
+        // A page just opened starts there.
+        if (view.scroll.now == 0) view.scroll.now = std::clamp(view.scroll.target, 0.0f, std::max(0.0f, view.scroll.most));
+    }
+    glide(view.scroll);
+    scrolls(area, view.scroll, false);
+    canvas.clip(area);
+    for (int i = 0; i < int(rows.size()); i++) {
+        const Box box {area.x, area.y + view.tops[size_t(i)] - view.scroll.now, area.w, view.tops[size_t(i) + 1] - view.tops[size_t(i)] - 2};
+        if (box.y > area.bottom() || box.bottom() < area.y) continue;
+        drawRow(box, rows[size_t(i)], active && i == view.focus);
+        if (!rows[size_t(i)].canFocus()) continue;
+        const float top = std::max(box.y, area.y);
+        hit({box.x, top, box.w, std::min(box.bottom(), area.bottom()) - top}, [&view, i] { view.focus = i; });
+    }
+    canvas.unclip();
+    if (view.scroll.most > 1) {
+        const float high = std::max(30.0f, area.h * area.h / all);
+        canvas.fill({area.right() + 2, area.y + (area.h - high) * view.scroll.now / view.scroll.most, 4, high}, soft(0.2f), 2);
+    }
+}
+
+void Ui::drawRow(const Box& box, const Row& row, bool focus) {
+    float x = box.x + 18;
+    if (row.kind == Row::Kind::Heading) {
+        canvas.text(x, box.y + 24, row.text, {.size = 14, .color = look.accent, .bold = true, .most = box.w - 36});
+        return;
+    }
+    if (row.kind == Row::Kind::Note) {
+        canvas.paragraph(x, box.y + 6, box.w - 36, row.text, 15, row.danger ? RED : look.muted);
+        return;
+    }
+    if (focus) canvas.fill(box, look.base, 11);
+    const float shown = row.disabled ? 0.45f : 1;
+    const auto text = faded(focus ? look.onBase : row.danger ? RED : look.text, shown), quiet = faded(focus ? look.onBase : look.muted, shown);
+    const float middle = box.y + box.h / 2;
+    if (!row.picture.empty()) {
+        const Box place {box.x + 9, box.y + 8, 112, 84};
+        if (row.picture == "none") {
+            canvas.outline(place, soft(0.25f), 8, 2);
+            canvas.text(place.x + 56, place.y + 42, "+", {.size = 26, .color = quiet, .side = Side::Center});
+        } else {
+            canvas.fill(place, BLACK, 8);
+            drawPicture(row.picture, place, faded(WHITE, shown), 8);
+        }
+        x = place.right() + 16;
+    }
+    if (!row.icon.empty()) {
+        drawIcon(row.icon, {x, middle - 12, 24, 24}, row.icon == "star" ? faded(STAR, shown) : text);
+        x += 38;
+    }
+
+    // From the right.
+    float right = box.right() - 18;
+    if (row.kind == Row::Kind::Switch) {
+        const bool on = row.chosen != 0;
+        canvas.fill({right - 44, middle - 12, 44, 24}, faded(on ? (focus ? look.onBase : look.accent) : solid(look.dark ? 0x5a5a5a : 0xa0a0a0), shown), 12);
+        canvas.circle(on ? right - 12 : right - 32, middle, 9, on ? (focus ? look.base : solid(look.dark ? 0x10202f : 0xffffff)) : WHITE);
+        right -= 58;
+    } else if (row.kind == Row::Kind::Slider) {
+        const auto number = std::to_string(row.chosen) + row.unit;
+        canvas.text(right, middle, number, {.size = 15, .color = quiet, .side = Side::Right});
+        const Box bar {right - 72 - 180, middle - 2.5f, 180, 5};
+        const float part = row.most > row.least ? float(row.chosen - row.least) / float(row.most - row.least) : 0;
+        canvas.fill(bar, focus ? 0x50ffffff : solid(look.dark ? 0x555555 : 0xc0c0c0), 2.5f);
+        canvas.fill({bar.x, bar.y, bar.w * part, bar.h}, focus ? look.onBase : look.accent, 2.5f);
+        canvas.circle(bar.x + bar.w * part, middle, 8, focus ? look.onBase : look.accent);
+        right = bar.x - 14;
+    } else {
+        const auto* choice = row.kind == Row::Kind::Choice && size_t(row.chosen) < row.choices.size() ? &row.choices[size_t(row.chosen)]
+                             : row.kind == Row::Kind::Action && !row.choices.empty() ? row.choices.data() : nullptr;
+        if (row.marked) {
+            canvas.circle(right - 8, middle, 5, focus ? look.onBase : look.accent);
+            right -= 28;
+        }
+        if (row.more) {
+            canvas.text(right, middle - 1, "›", {.size = 20, .color = quiet, .side = Side::Right});
+            right -= 18;
+        }
+        if (choice != nullptr && choice->color != 0) {
+            canvas.circle(right - 10, middle, 10, choice->color);
+            canvas.outline({right - 21, middle - 11, 22, 22}, soft(0.4f), 11, 2);
+            right -= 32;
+        }
+        const auto& value = row.kind == Row::Kind::Choice && choice != nullptr ? choice->text : row.value;
+        if (!value.empty()) right -= canvas.text(right, middle, value, {.size = 15, .color = quiet, .side = Side::Right, .most = box.w * 0.5f}) + 14;
+    }
+
+    const float most = right - x;
+    if (row.detail.empty()) {
+        canvas.text(x, middle, row.text, {.size = 16, .color = text, .bold = true, .most = most});
+        return;
+    }
+    const float wide = std::min(most, box.w * 0.68f), high = canvas.heightOf(row.detail, wide, 13);
+    canvas.text(x, middle - high / 2 - 2, row.text, {.size = 16, .color = text, .bold = true, .most = most});
+    canvas.paragraph(x, middle - high / 2 + 11, wide, row.detail, 13, quiet);
+}
+
+void Ui::drawPopup(PageView& view, const std::function<void()>& close) {
+    const Box screen {0, 0, canvas.width(), canvas.height()};
+    hits.clear();
+    areas.clear();
+    canvas.fill(screen, SHADE);
+    hit(screen, nullptr, close);
+    const bool wide = std::ranges::any_of(view.page.rows, [](const Row& row) { return row.kind != Row::Kind::Action || !row.detail.empty() || !row.value.empty(); });
+    const float w = wide ? 640 : 450;
+    float top = 18;
+    if (!view.page.title.empty()) top += canvas.heightOf(view.page.title, w - 60, 19, true) + 6;
+    if (!view.page.subtitle.empty()) top += canvas.heightOf(view.page.subtitle, w - 60, 14) + 6;
+    top += 6;
+    const float rows = std::min(layOut(view, w - 24), canvas.height() - 2 * FOOTER - 30 - top);
+    const Box box {(canvas.width() - w) / 2, (canvas.height() - top - rows - 14) / 2, w, top + rows + 14};
+    canvas.fill(box, look.raised, 18);
+    // A click on it doesn't close it.
+    hit(box, nullptr, [] {});
+    float y = box.y + 18;
+    if (!view.page.title.empty()) y += canvas.paragraph(box.x + 30, y, w - 60, view.page.title, 19, look.text, true) + 6;
+    if (!view.page.subtitle.empty()) canvas.paragraph(box.x + 30, y, w - 60, view.page.subtitle, 14, look.muted);
+    drawPage({box.x + 12, box.y + top, w - 24, rows}, view, true, 16);
+}
+
+void Ui::drawMenu() {
+    const float w = canvas.width(), h = canvas.height(), wide = MENU_WIDE;
+    if (!menu.page.clear) canvas.fill({0, 0, w, h}, SHADE);
+    hit({0, 0, w, h}, nullptr, [this] { press(Button::Menu); });
+    const Box panel {0, 0, wide, h};
+    canvas.fill(panel, faded(look.window, 0.95f));
+    hit(panel, nullptr, [] {});
+    float y = 24;
+    y += canvas.paragraph(34, y, wide - 60, menu.page.title, 22, look.text, true) + 4;
+    y += canvas.paragraph(34, y, wide - 60, menu.page.subtitle, 14, look.muted) + 12;
+    drawPage({16, y, wide - 32, h - y - 12}, menu, popup.depth == 0 && picker.depth == 0 && !asked, 16);
+}
+
+void Ui::drawTextPopup() {
+    const Box screen {0, 0, canvas.width(), canvas.height()};
+    hits.clear();
+    areas.clear();
+    canvas.fill(screen, SHADE);
+    hit(screen, nullptr, [] {});
+    const float w = 640, high = canvas.heightOf(asked->title, w - 48, 19, true), h = 18 + high + 14 + 52 + 14 + 6 * 51 + 18;
+    const Box box {(screen.w - w) / 2, (screen.h - h - FOOTER) / 2, w, h};
+    canvas.fill(box, look.raised, 18);
+    canvas.paragraph(box.x + 24, box.y + 18, w - 48, asked->title, 19, look.text, true);
+    drawTyped({box.x + 24, box.y + 32 + high, w - 48, 52}, asked->keyboard, "", false);
+    drawKeyboard({box.x + 24, box.y + 98 + high, w - 48, 0}, asked->keyboard, true, false);
+}
+
+// Around it all.
+
+void Ui::drawHeader() {
+    static const std::array<std::string, 5> TABS = {"Home", "Games", "Systems", "Search", "Settings"};
+    const float middle = 44;
+    float x = MARGIN;
+    drawPicture("app", {x, middle - 18, 36, 36});
+    x += 54;
+    x += drawGlyph("left_shoulder", x, middle, 28, look.text) + 12;
+    for (int i = 0; i < 5; i++) {
+        const float wide = canvas.widthOf(TABS[size_t(i)], 17, true) + 36;
+        const Box box {x, middle - 20, wide, 40};
+        const bool here = int(tab) == i;
+        if (here) canvas.fill(box, look.base, 20);
+        if (here && onTabs) canvas.outline(box.grown(5), look.accent, 25, 3);
+        canvas.text(x + wide / 2, middle, TABS[size_t(i)], {.size = 17, .color = here ? look.onBase : look.muted, .bold = true, .side = Side::Center});
+        hit(box, nullptr, [this, i] {
+            onTabs = false;
+            openTab(Tab(i));
+        });
+        x += wide + 6;
+    }
+    drawGlyph("right_shoulder", x + 6, middle, 28, look.text);
+    float right = canvas.width() - MARGIN;
+    if (battery >= 0) {
+        const Box box {right - 28, middle - 7, 26, 14};
+        const auto color = battery <= 15 ? RED : look.muted;
+        canvas.outline(box, color, 4, 2);
+        canvas.fill({box.x + 3.5f, box.y + 3.5f, (box.w - 7) * float(battery) / 100, box.h - 7}, color, 1);
+        canvas.fill({box.right() + 1, middle - 3, 2, 6}, color, 1);
+        right -= 44;
+        right -= canvas.text(right + 8, middle, std::to_string(battery) + "%", {.size = 15, .color = look.muted, .bold = true, .side = Side::Right}) + 10;
+    }
+    canvas.text(right, middle, clock, {.size = 17, .color = look.muted, .bold = true, .side = Side::Right});
+}
+
+std::vector<std::pair<std::string, std::string>> Ui::hints() const {
+    using Hints = std::vector<std::pair<std::string, std::string>>;
+    const bool keys = buttons == "keyboard";
+    if (asked && keys) return {{"south", "Done"}, {"west", "Delete"}, {"east", "Cancel"}};
+    if (asked) return {{"south", "Type"}, {"west", "Delete"}, {"north", "Space"}, {"east", "Cancel"}};
+    const auto* view = picker.depth > 0 ? &picker : popup.depth > 0 ? &popup : inGame ? &menu : nullptr;
+    const auto pageHints = [this](const PageView& view, const std::string& back) {
+        auto* row = const_cast<PageView&>(view).row();
+        Hints all;
+        if (row != nullptr) all.push_back({"south", row->kind == Row::Kind::Switch ? "Change" : "Choose"});
+        if (row != nullptr && row->options) all.push_back({"west", view.page.optionsText});
+        // Only to wait for a button: any would do.
+        if (&view != &popup || row != nullptr || buttons == "keyboard") all.push_back({"east", back});
+        return all;
+    };
+    if (view != nullptr) return pageHints(*view, view == &menu && menu.depth == 1 ? "Resume" : "Back");
+    if (onTabs) return {{"south", "Choose"}, {"east", "Back"}};
+    if (focused() != nullptr) return {{"south", "Play"}, {"west", "Options"}, {"north", "Favorite"}, {"back", "View"}, {"east", tab == Tab::Home ? "Exit" : "Back"}};
+    if (tab == Tab::Search && keys) return {{"south", "Results"}, {"west", "Delete"}, {"east", "Back"}};
+    if (tab == Tab::Search) return {{"south", "Type"}, {"west", "Delete"}, {"north", "Space"}, {"back", "View"}, {"east", "Back"}};
+    if (tab == Tab::Systems) return {{"south", "Open"}, {"back", "View"}, {"east", "Back"}};
+    if (tab == Tab::Settings && onPage) return pageHints(settings, "Back");
+    if (tab == Tab::Settings) return {{"south", "Open"}, {"east", "Back"}};
+    return {{"south", "Settings"}, {"east", tab == Tab::Home ? "Exit" : "Back"}};
+}
+
+void Ui::drawFooter() {
+    // Next to the menu, not over it.
+    const float left = inGame && menu.depth > 0 ? MENU_WIDE : 0;
+    const Box bar {left, canvas.height() - FOOTER, canvas.width() - left, FOOTER};
+    canvas.fill(bar, inGame ? 0x90000000 : look.dark ? 0x48000000 : 0x14000000);
+    hit(bar, nullptr, [] {});
+    const float middle = bar.y + FOOTER / 2;
+    const auto color = look.dark || inGame || popup.depth > 0 || picker.depth > 0 || asked ? WHITE : look.text;
+    float x = bar.right() - MARGIN;
+    const auto all = hints();
+    static const std::map<std::string, Button> DOES = {{"south", Button::Accept}, {"east", Button::Back}, {"west", Button::Options}, {"north", Button::Favorite}, {"back", Button::View}};
+    for (auto each = all.rbegin(); each != all.rend(); ++each) {
+        const float right = x;
+        x -= canvas.text(x, middle, each->second, {.size = 15, .color = color, .side = Side::Right}) + 8;
+        const float wide = buttons == "keyboard" ? std::max(26.0f, canvas.widthOf(each->first == "south" ? "Enter" : each->first == "east" ? "Esc" : each->first == "west" && each->second == "Delete" ? "Backspace" : "X", 13, true) + 14) : 26;
+        x -= wide;
+        drawGlyph(each->first, x, middle, 26, color);
+        hit({x - 8, bar.y, right - x + 16, FOOTER}, nullptr, [this, does = DOES.at(each->first)] { press(does); });
+        x -= 26;
+    }
+}
+
+void Ui::drawToast() {
+    const auto left = std::chrono::duration<float>(toastEnd - lastDraw).count();
+    if (toastText.empty()) return;
+    if (left <= 0) return toastText.clear();
+    moving = true;
+    const float opacity = std::min(1.0f, left * 5), wide = std::min(canvas.width() - 200, canvas.widthOf(toastText, 16, true));
+    const Box box {(canvas.width() - wide) / 2 - 20, canvas.height() - FOOTER - 68, wide + 40, 44};
+    canvas.fill(box, faded(BLACK, 0.8f * opacity), 10);
+    canvas.text(canvas.width() / 2, box.y + 22, toastText, {.size = 16, .color = faded(WHITE, opacity), .bold = true, .side = Side::Center, .most = wide + 1});
+}
+
+void Ui::drawTab() {
+    const float w = canvas.width(), h = canvas.height();
+    canvas.fill({0, 0, w, h}, look.window);
+    if (look.glow > 0) {
+        canvas.glow(0, 0, w * 0.6f, h * 0.7f, faded(look.base, look.glow));
+        canvas.glow(w, h, w * 0.6f, h * 0.7f, faded(look.base, look.glow * 0.6f));
+    }
+    const Box area {0, HEADER, w, h - HEADER - FOOTER};
+    canvas.clip(area);
+    switch (tab) {
+        case Tab::Home: drawHome(area); break;
+        case Tab::Games:
+            if (allGames.empty()) drawNothing(area, library.empty);
+            else drawGames(area, allGrid, allGames, Place::Games, "All games", countOf(allGames.size()));
+            break;
+        case Tab::Systems:
+            if (system.empty()) drawSystems(area);
+            else drawGames(area, systemGrid, systemGames, Place::SystemGames, library.games[size_t(systemGames.front())].systemName, countOf(systemGames.size()));
+            break;
+        case Tab::Search: drawSearch(area); break;
+        case Tab::Settings: drawSettings(area); break;
+    }
+    canvas.unclip();
+    // What's scrolled out of the area can't be clicked.
+    hits.push_back({{0, 0, w, HEADER}, nullptr, [] {}});
+    drawHeader();
+}
+
+void Ui::draw(libretrodroid::Graphics& graphics, unsigned width, unsigned height) {
+    const auto now = std::chrono::steady_clock::now();
+    // After a rest, a step like the others.
+    step = moving ? std::clamp(std::chrono::duration<float>(now - lastDraw).count(), 0.001f, 0.05f) : 1.0f / 60;
+    lastDraw = now;
+    frame++;
+    moving = changed = false;
+
+    // A few each time: no frame takes long.
+    int left = 8;
+    for (auto& [name, shown] : pictures) {
+        if (shown.pixels.bytes.empty()) continue;
+        if (left-- == 0) {
+            moving = true;
+            break;
+        }
+        shown.picture = graphics.createPicture(shown.pixels.width, shown.pixels.height, libretrodroid::PixelFormat::RGBA8, true);
+        if (shown.picture) shown.picture->upload(shown.pixels.bytes.data(), size_t(shown.pixels.width) * 4);
+        shown.pixels = {};
+        shown.used = frame;
+    }
+
+    hits.clear();
+    areas.clear();
+    canvas.begin(width, height);
+    if (!inGame) drawTab();
+    else if (menu.depth > 0) drawMenu();
+    if (popup.depth > 0) drawPopup(popup, [this] { host.back(Surface::Popup); });
+    if (picker.depth > 0) drawPopup(picker, [this] { picker = {}; });
+    if (asked) drawTextPopup();
+    drawFooter();
+    drawToast();
+    canvas.end(graphics);
+    freePictures();
+}
+
+} // namespace bigscreen

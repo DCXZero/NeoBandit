@@ -157,6 +157,8 @@ public:
     VkShaderModule vertex = VK_NULL_HANDLE, fragment = VK_NULL_HANDLE;
     std::vector<VkSpecializationMapEntry> entries;
     std::vector<uint32_t> numbers;
+    /** Its corners are drawMesh's. */
+    bool mesh = false;
     /** Opaque, and blended with what's there: the second is made when it's needed. */
     mutable VkPipeline pipelines[2] = {};
 
@@ -172,9 +174,11 @@ std::unique_ptr<Shader> VulkanGraphics::createShader(const ShaderSource& source)
     }
     auto shader = std::make_unique<VulkanShader>(*this, *found, source.constants);
     if (shader->vertex == VK_NULL_HANDLE || shader->fragment == VK_NULL_HANDLE) return nullptr;
+    shader->mesh = source.mesh;
     // Now, to know whether the driver takes it.
-    shader->pipelines[0] = makePipeline(*shader, false);
-    if (shader->pipelines[0] == VK_NULL_HANDLE) return nullptr;
+    auto& pipeline = shader->pipelines[source.mesh ? 1 : 0];
+    pipeline = makePipeline(*shader, source.mesh);
+    if (pipeline == VK_NULL_HANDLE) return nullptr;
     return shader;
 }
 
@@ -201,6 +205,15 @@ VkPipeline VulkanGraphics::makePipeline(const VulkanShader& shader, bool blend) 
     input.vertexBindingDescriptionCount = input.vertexAttributeDescriptionCount = 2;
     input.pVertexBindingDescriptions = bindings;
     input.pVertexAttributeDescriptions = attributes;
+    const VkVertexInputBindingDescription corner {0, sizeof(Corner), VK_VERTEX_INPUT_RATE_VERTEX};
+    const VkVertexInputAttributeDescription ofCorner[] = {{0, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(Corner, x)}, {1, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(Corner, u)},
+                                                          {2, 0, VK_FORMAT_R8G8B8A8_UNORM, offsetof(Corner, color)}};
+    if (shader.mesh) {
+        input.vertexBindingDescriptionCount = 1;
+        input.vertexAttributeDescriptionCount = 3;
+        input.pVertexBindingDescriptions = &corner;
+        input.pVertexAttributeDescriptions = ofCorner;
+    }
     VkPipelineInputAssemblyStateCreateInfo assembly {VK_STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO};
     assembly.topology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;
     VkPipelineViewportStateCreateInfo viewport {VK_STRUCTURE_TYPE_PIPELINE_VIEWPORT_STATE_CREATE_INFO};
@@ -514,7 +527,7 @@ std::pair<uint8_t*, VkDeviceSize> VulkanGraphics::room(size_t size) {
     auto& now = frame();
     if (now.dataUsed + size > now.data.size) {
         // What's already in the old one is still needed.
-        auto bigger = makeBuffer(std::max({now.data.size * 2, size, size_t(1) << 16}), VK_BUFFER_USAGE_TRANSFER_SRC_BIT | VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, 0);
+        auto bigger = makeBuffer(std::max({now.data.size * 2, size, size_t(1) << 16}), VK_BUFFER_USAGE_TRANSFER_SRC_BIT | VK_BUFFER_USAGE_VERTEX_BUFFER_BIT | VK_BUFFER_USAGE_INDEX_BUFFER_BIT, 0);
         discard([this, old = now.data] { freeBuffer(old); });
         now.data = bigger;
         now.dataUsed = 0;
@@ -637,6 +650,16 @@ void VulkanGraphics::drawNow(const Draw& draw) {
     vk.vkCmdSetViewport(commands, 0, 1, &viewport);
     vk.vkCmdBindPipeline(commands, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline);
 
+    bind(*picture, *previous, draw.values);
+    const VkBuffer buffers[] = {now.data.buffer, now.data.buffer};
+    const VkDeviceSize offsets[] = {offset, offset + SIZE};
+    vk.vkCmdBindVertexBuffers(commands, 0, 2, buffers, offsets);
+    vk.vkCmdDraw(commands, 6, 1, 0, 0);
+}
+
+void VulkanGraphics::bind(const VulkanPicture& picture, const VulkanPicture& previous, const ShaderValues& values) {
+    auto& now = frame();
+    const auto commands = this->commands();
     if (now.setsUsed == now.setPools.size() * SETS_PER_POOL) {
         const VkDescriptorPoolSize size {VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 2 * SETS_PER_POOL};
         VkDescriptorPoolCreateInfo info {VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO};
@@ -655,7 +678,7 @@ void VulkanGraphics::drawNow(const Draw& draw) {
     VulkanDevice::check(vk.vkAllocateDescriptorSets(device.device, &allocation, &set), "no descriptor set");
     now.setsUsed++;
     const auto described = [this](const VulkanPicture& each) { return VkDescriptorImageInfo {samplers[each.linear][each.mirrored], each.view, each.layout}; };
-    const VkDescriptorImageInfo pictures[] = {described(*picture), described(*previous)};
+    const VkDescriptorImageInfo pictures[] = {described(picture), described(previous)};
     VkWriteDescriptorSet write {VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET};
     write.dstSet = set;
     write.descriptorCount = 2;
@@ -663,11 +686,44 @@ void VulkanGraphics::drawNow(const Draw& draw) {
     write.pImageInfo = pictures;
     vk.vkUpdateDescriptorSets(device.device, 1, &write, 0, nullptr);
     vk.vkCmdBindDescriptorSets(commands, VK_PIPELINE_BIND_POINT_GRAPHICS, pipelineLayout, 0, 1, &set, 0, nullptr);
-    vk.vkCmdPushConstants(commands, pipelineLayout, VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT, 0, sizeof(draw.values), &draw.values);
-    const VkBuffer buffers[] = {now.data.buffer, now.data.buffer};
-    const VkDeviceSize offsets[] = {offset, offset + SIZE};
-    vk.vkCmdBindVertexBuffers(commands, 0, 2, buffers, offsets);
-    vk.vkCmdDraw(commands, 6, 1, 0, 0);
+    vk.vkCmdPushConstants(commands, pipelineLayout, VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT, 0, sizeof(values), &values);
+}
+
+void VulkanGraphics::drawParts(const Shader& shader, const ShaderValues& values, const Mesh& mesh, const MeshPart* parts, size_t count) {
+    if (!isBroken()) orStop([&] { drawPartsNow(static_cast<const VulkanShader&>(shader), values, mesh, parts, count); });
+}
+
+void VulkanGraphics::drawPartsNow(const VulkanShader& shader, const ShaderValues& values, const Mesh& mesh, const MeshPart* parts, size_t count) {
+    // Together: more room may be in another buffer.
+    const size_t cornersSize = mesh.cornerCount * sizeof(Corner), indicesSize = mesh.indexCount * sizeof(uint16_t);
+    const auto [bytes, offset] = room(cornersSize + indicesSize);
+    std::memcpy(bytes, mesh.corners, cornersSize);
+    // Vulkan's -1 is the top.
+    auto* corners = reinterpret_cast<Corner*>(bytes);
+    for (size_t i = 0; i < mesh.cornerCount; i++) corners[i].y = float(screenHeight) - corners[i].y;
+    std::memcpy(bytes + cornersSize, mesh.indices, indicesSize);
+    const auto buffer = frame().data.buffer;
+
+    const auto commands = this->commands();
+    startScreenPass();
+    const VkViewport viewport {0, 0, float(screenWidth), float(screenHeight), 0, 1};
+    vk.vkCmdSetViewport(commands, 0, 1, &viewport);
+    vk.vkCmdBindPipeline(commands, VK_PIPELINE_BIND_POINT_GRAPHICS, shader.pipelines[1]);
+    vk.vkCmdBindVertexBuffers(commands, 0, 1, &buffer, &offset);
+    vk.vkCmdBindIndexBuffer(commands, buffer, offset + cornersSize, VK_INDEX_TYPE_UINT16);
+    const VulkanPicture* bound = nullptr;
+    for (size_t i = 0; i < count; i++) {
+        const auto& part = parts[i];
+        const auto* picture = static_cast<const VulkanPicture*>(part.picture);
+        if (picture->view == VK_NULL_HANDLE) continue;
+        if (std::exchange(bound, picture) != picture) bind(*picture, *picture, values);
+        const VkRect2D inside {{part.inside.x, int(screenHeight) - part.inside.y - int(part.inside.height)}, {part.inside.width, part.inside.height}};
+        vk.vkCmdSetScissor(commands, 0, 1, &inside);
+        vk.vkCmdDrawIndexed(commands, part.indexCount, 1, part.firstIndex, 0, 0);
+    }
+    // startScreenPass() sets it once for the whole pass.
+    const VkRect2D whole {{0, 0}, {screenWidth, screenHeight}};
+    vk.vkCmdSetScissor(commands, 0, 1, &whole);
 }
 
 void VulkanGraphics::readScreen(const Area& area, uint8_t* pixels) {

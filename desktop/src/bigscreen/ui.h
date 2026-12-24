@@ -1,0 +1,325 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// NeoBandit.
+#pragma once
+
+#include <array>
+#include <chrono>
+#include <deque>
+#include <optional>
+#include <utility>
+
+#include "page.h"
+
+namespace bigscreen {
+
+/** What a gamepad, a keyboard or a remote says, wherever its buttons are. */
+enum class Button { Up, Down, Left, Right, Accept, Back, Options, Favorite, PreviousTab, NextTab, PageUp, PageDown, View, Menu };
+
+struct Look {
+    Color window = solid(0x1f1f1f), raised = solid(0x282828), text = solid(0xececec), muted = solid(0x9c9c9c);
+    /** Behind what's chosen, what's over it, and the lines around the focus. */
+    Color base = solid(0x0072e4), onBase = WHITE, accent = solid(0x81b7ff);
+    /** Of the base color, at the corners. */
+    float glow = 0;
+    bool dark = true;
+};
+
+struct Game {
+    std::string path, title, system, systemName;
+    /** For the big tile: time played and when. */
+    std::string played;
+    /** What a search looks in, in small letters. */
+    std::string search;
+    bool favorite = false;
+};
+struct System {
+    std::string id, name;
+    int games = 0;
+};
+struct Library {
+    /** In the order they show. */
+    std::vector<Game> games;
+    std::vector<System> systems;
+    /** Of the games, by their place. */
+    std::vector<int> recent, favorites, discover;
+    /** Why there are no games. */
+    std::string empty;
+};
+struct Category {
+    std::string text, icon;
+};
+
+enum class View { Large, Small, List };
+/** Those that remember their view. */
+enum class Place { Home, Games, Systems, SystemGames, Search };
+constexpr size_t PLACES = 5;
+enum class Tab { Home, Games, Systems, Search, Settings };
+
+/** Pages of the app: the settings', the menu's of a running game, and one over anything. */
+enum class Surface { Settings, Menu, Popup };
+
+/** What the UI asks the app for. It's called on the UI's thread. */
+class Host {
+public:
+    virtual ~Host() = default;
+    virtual void run(std::function<void()> what) = 0;
+    /** The page before this one, or none. */
+    virtual void back(Surface surface) = 0;
+    virtual void openCategory(int category) = 0;
+    virtual void play(const std::string& path) = 0;
+    /** What can be done with a game. */
+    virtual void showOptions(const std::string& path) = 0;
+    virtual void changeFavorite(const std::string& path) = 0;
+    virtual void setView(Place place, View view) = 0;
+    /** Leave the UI, or the app. */
+    virtual void showExit() = 0;
+    /** The app calls givePicture() with it. */
+    virtual void askPicture(const std::string& name, unsigned width, unsigned height) = 0;
+};
+
+/**
+ * The full-screen UI, for gamepads, remotes, keyboards, mice and fingers. It knows nothing of windows, files or
+ * how the app works: it shows what it's given and tells what the user chose. Only for one thread.
+ */
+class Ui {
+public:
+    Ui(Host& host, const Fonts& fonts);
+
+    void setLook(const Look& look);
+    void setLibrary(Library library);
+    void setCategories(std::vector<Category> categories);
+    void setViews(const std::array<View, PLACES>& views);
+    /** "xbox", "playstation", "switch"; or "keyboard". */
+    void setButtons(const std::string& style);
+    /** [battery]: percent; -1: none. */
+    void setStatus(const std::string& clock, int battery);
+    void addLetters(std::vector<uint8_t> font);
+
+    /** [depth]: how many pages back leads out; 0: the surface goes away. */
+    void show(Surface surface, int depth, Page page);
+    void openTab(Tab tab);
+    void toast(const std::string& text);
+    /** A keyboard on the screen. [done] runs on the app's thread, and not if the user goes back. */
+    void askText(const std::string& title, const std::string& text, size_t most, std::function<void(std::string)> done);
+    /** Over a running game, only its menu and pages over it show. */
+    void setInGame(bool inGame);
+    /** There's something to draw, and to use the buttons for. */
+    bool isShown() const;
+
+    /** An empty one: there isn't any. */
+    void givePicture(const std::string& name, unsigned width, unsigned height, Pixels pixels);
+    /** Those there weren't may be there now. */
+    void lookForPictures();
+    /** Those whose names, with an @ at the end, start like this. */
+    void forgetPictures(const std::string& start);
+
+    void press(Button button);
+    /** A key: what it writes, for where the user can write, or else its button. [held]: it's repeating, and only writes. */
+    void key(std::optional<Button> button, const std::string& text, bool erases, bool held);
+    /** In pixels. */
+    void hover(float x, float y);
+    enum class Pointer { Down, Move, Up, Cancel };
+    void pointer(Pointer what, float x, float y);
+    void optionsAt(float x, float y);
+    /** Of a wheel: lines, up is more. */
+    void wheel(float x, float y, float lines);
+
+    /** Something changed since the last draw, or is still moving. */
+    bool needsDraw() const { return changed || moving; }
+    void draw(libretrodroid::Graphics& graphics, unsigned width, unsigned height);
+    /** The graphics are about to go. */
+    void forgetGraphics();
+
+private:
+    struct Glide {
+        float now = 0, target = 0, most = 0;
+        void to(float where) { target = std::max(0.0f, std::min(where, most)); }
+    };
+    /** Things in rows and columns. */
+    struct Grid {
+        int focus = 0, columns = 1, count = 0;
+        Glide scroll;
+        /** To the focus, the next time it's drawn. */
+        bool follow = false;
+        /** The one with the focus gets bigger, the one before smaller. */
+        float zoom = 1;
+        int last = -1;
+        float lastZoom = 0;
+        bool move(int dx, int dy);
+        void set(int to);
+    };
+    struct Strip {
+        std::string title, detail;
+        std::vector<int> games;
+        /** Its first one is big. */
+        bool hero = false;
+        Grid grid;
+    };
+    struct PageView {
+        Page page;
+        int depth = 0, focus = -1;
+        /** Of the pages before. */
+        std::vector<int> earlier;
+        Glide scroll;
+        std::vector<float> tops;
+        bool follow = false;
+        void open(int newDepth, Page newPage);
+        bool move(int dy);
+        /** To the first row from this one on that can have the focus. */
+        void wrap(int from, int dy);
+        Row* row();
+    };
+    struct Keyboard {
+        int row = 1, column = 4;
+        bool shift = false, symbols = false;
+        std::string typed;
+    };
+    struct Key {
+        std::string text;
+        int first, columns;
+        enum class Does { Write, Space, Erase, Clear, Shift, Symbols, Cancel, Done } does = Does::Write;
+    };
+    struct Hit {
+        Box box;
+        std::function<void()> focus;
+        /** Null: the same as Accept. */
+        std::function<void()> does;
+    };
+    struct ScrollArea {
+        Box box;
+        Glide* glide;
+        bool sideways;
+        float line;
+    };
+    struct Shown {
+        std::unique_ptr<libretrodroid::Picture> picture;
+        Pixels pixels;
+        bool asked = false, none = false;
+        uint64_t used = 0;
+        float opacity = 0;
+    };
+
+    // What the buttons do.
+    void move(int dx, int dy);
+    void accept();
+    void back();
+    void changeTab(int by);
+    void nextView();
+    void leap(int by);
+    void useRow(PageView& view, int change);
+    void pick(int choice);
+    void pressKey(Keyboard& keyboard, bool search);
+    void moveKey(Keyboard& keyboard, int dx, int dy, bool search);
+    void write(const std::string& text);
+    void erase();
+    void finishText();
+    /** Where text goes: the keyboard over anything, or the search's. */
+    Keyboard* writing();
+    void search();
+    const Game* focused() const;
+    std::optional<Place> place() const;
+    View viewOf(Place place) const { return views[size_t(place)]; }
+    /** The games of the tab, null where there's none. */
+    Grid* gamesGrid();
+    std::vector<int>* gamesShown();
+    void showSystem(const std::string& system);
+    void fillSystem();
+    void stay(Grid& grid, const std::vector<int>& before, const std::vector<int>& after, const Library& old);
+
+    // Drawing.
+    void drawTab();
+    void drawHeader();
+    void drawHome(const Box& area);
+    void drawGames(const Box& area, Grid& grid, const std::vector<int>& games, Place place, const std::string& title, const std::string& detail);
+    void drawList(const Box& area, Grid& grid, const std::vector<int>& games, bool withArtwork, bool active);
+    void drawTiles(const Box& area, Grid& grid, const std::vector<int>& games, float size, float top, bool active);
+    void drawSystems(const Box& area);
+    void drawSearch(const Box& area);
+    void drawSettings(const Box& area);
+    void drawPage(const Box& area, PageView& view, bool active, float textSize);
+    void drawRow(const Box& box, const Row& row, bool focus);
+    void drawPopup(PageView& view, const std::function<void()>& close);
+    void drawMenu();
+    void drawTextPopup();
+    void drawKeyboard(const Box& box, Keyboard& keyboard, bool active, bool search);
+    void drawTyped(const Box& box, const Keyboard& keyboard, const std::string& hint, bool withIcon);
+    void drawFooter();
+    void drawToast();
+    void drawTile(const Game& game, const Box& box, float zoom, bool focus, bool texts);
+    /** [size]: without the zoom. */
+    void drawArtwork(const Game& game, const Box& box, float size, float round);
+    void drawHero(const Game& game, const Box& box, float zoom, bool focus);
+    void drawNothing(const Box& area, const std::string& text);
+    void drawTitle(float x, float y, const std::string& title, const std::string& detail);
+    /** Returns how wide it is. */
+    float drawGlyph(const std::string& button, float x, float middle, float high, Color color);
+    /** [size]: without the zoom, if there's one. Returns how solid it is: 0, it isn't there yet. */
+    float drawPicture(const std::string& name, const Box& box, Color tint = WHITE, float round = 0, std::pair<float, float> size = {});
+    void drawIcon(const std::string& name, const Box& box, Color color) { drawPicture("icon:" + name, box, color); }
+    void outline(const Box& box, float round, float opacity = 1);
+    /** Sets the page's tops for this width. Returns its height. */
+    float layOut(PageView& view, float wide);
+    static float eased(float amount) { return 1 - (1 - amount) * (1 - amount); }
+    void glide(Glide& glide);
+    void animate(Grid& grid);
+    void hit(const Box& box, std::function<void()> focus, std::function<void()> does = {});
+    void scrolls(const Box& box, Glide& glide, bool sideways, float line = 60);
+    const std::vector<std::vector<Key>>& keysOf(const Keyboard& keyboard, bool search);
+    std::vector<std::pair<std::string, std::string>> hints() const;
+    void freePictures();
+    Color soft(float amount) const { return faded(look.dark ? WHITE : BLACK, amount); }
+
+    Host& host;
+    Canvas canvas;
+    Look look;
+    Library library;
+    std::vector<Category> categories;
+    std::array<View, PLACES> views {};
+    std::string buttons = "xbox", clock;
+    int battery = -1;
+
+    Tab tab = Tab::Home;
+    bool onTabs = false;
+    std::vector<Strip> strips;
+    int strip = 0;
+    bool followStrip = false;
+    Glide homeScroll;
+    std::vector<int> allGames, systemGames, found;
+    std::string system;
+    Grid allGrid, systemGrid, systemsGrid, foundGrid;
+    Keyboard searchKeys;
+    bool onResults = false;
+    int category = 0;
+    bool onPage = false;
+    PageView settings, menu, popup, picker;
+    /** The row whose choices the picker shows. */
+    Row picking;
+    struct Asked {
+        std::string title;
+        size_t most;
+        std::function<void(std::string)> done;
+        Keyboard keyboard;
+    };
+    std::optional<Asked> asked;
+    std::string toastText;
+    std::chrono::steady_clock::time_point toastEnd {};
+    bool inGame = false;
+
+    std::map<std::string, Shown> pictures;
+    uint64_t frame = 0;
+    std::vector<Hit> hits;
+    std::vector<ScrollArea> areas;
+
+    struct Held {
+        float x, y, lastX, lastY;
+        bool dragged = false;
+        Glide* glide = nullptr;
+        bool sideways = false;
+    };
+    std::optional<Held> held;
+    bool changed = true, moving = false;
+    float step = 0;
+    std::chrono::steady_clock::time_point lastDraw {};
+};
+
+} // namespace bigscreen

@@ -55,6 +55,9 @@ public:
     const retro_hw_render_interface* coreInterface() override;
     void startCoreFrame() override;
 
+protected:
+    void drawParts(const Shader& shader, const ShaderValues& values, const Mesh& mesh, const MeshPart* parts, size_t count) override;
+
 private:
     class VulkanPicture;
     class VulkanShader;
@@ -126,6 +129,9 @@ private:
     void orStop(Work work);
     void changeScreen(unsigned width, unsigned height);
     void drawNow(const Draw& draw);
+    void drawPartsNow(const VulkanShader& shader, const ShaderValues& values, const Mesh& mesh, const MeshPart* parts, size_t count);
+    /** What the next drawing reads: two pictures and the shader's values. */
+    void bind(const VulkanPicture& picture, const VulkanPicture& previous, const ShaderValues& values);
     void read(const Area& area, uint8_t* pixels);
     void show();
 
@@ -158,7 +164,6 @@ private:
     VkFramebuffer drawingOn = VK_NULL_HANDLE;
 
     Image screen;
-    unsigned screenWidth = 0, screenHeight = 0;
     bool screenIsNew = true;
 
     VkSwapchainKHR windowImages = VK_NULL_HANDLE;

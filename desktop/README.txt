@@ -28,6 +28,11 @@ and holding it shows its menu.
 Gamepads work when plugged in, before or during a game: Xbox and others with XInput, PlayStation and
 Switch (not Switch 2). Their Guide, PS or Home button opens the game's menu.
 
+With a gamepad on, the app starts in its full screen UI, made for gamepads and TVs: LB and RB change the tab, A plays,
+X shows a game's options, Y makes it a favorite, View changes between large tiles, small tiles and a list, and B in Home
+goes back to the desktop version or closes the app. View > Full screen UI opens it too, and so does the Guide, PS or Home
+button. It works with keys, the mouse and touch as well. Tools > Settings > General chooses when the app starts in it.
+
 Artwork is downloaded as games are shown. File > Import > RetroArch artwork copies what RetroArch already has.
 Colors: Tools > Settings > General has the light, dark and OLED black themes, and the app's color.
 Nintendo DS games hear your microphone while you hold L2 (1 on the keyboard). Tools > Settings > Video and sound chooses

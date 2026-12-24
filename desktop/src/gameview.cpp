@@ -47,6 +47,7 @@ void GameView::send(const QMouseEvent& event, bool down, bool moved) {
 
 void GameView::mousePressEvent(QMouseEvent* event) {
     if (event->button() == Qt::LeftButton) send(*event, true, false);
+    else if (event->button() == Qt::RightButton && width() > 0 && height() > 0) emit rightClicked(float(event->position().x() / width()), float(event->position().y() / height()));
 }
 
 void GameView::mouseReleaseEvent(QMouseEvent* event) {
@@ -55,6 +56,12 @@ void GameView::mouseReleaseEvent(QMouseEvent* event) {
 
 void GameView::mouseMoveEvent(QMouseEvent* event) {
     if ((event->buttons() & Qt::LeftButton) != 0) send(*event, true, true);
+    else if (width() > 0 && height() > 0) emit hovered(float(event->position().x() / width()), float(event->position().y() / height()));
+}
+
+void GameView::wheelEvent(QWheelEvent* event) {
+    constexpr float NOTCH = 120;
+    if (width() > 0 && height() > 0) emit wheeled(float(event->position().x() / width()), float(event->position().y() / height()), float(event->angleDelta().y()) / NOTCH);
 }
 
 void GameView::mouseDoubleClickEvent(QMouseEvent* event) {

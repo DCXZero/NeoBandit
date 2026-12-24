@@ -65,6 +65,8 @@ struct ShaderSource {
     std::string vertex, fragment;
     /** Numbers written in the sources, for those compiled ahead. */
     std::unordered_map<std::string, std::string> constants = {};
+    /** For drawMesh: each corner has a color too ("vColor"). */
+    bool mesh = false;
 };
 
 class Shader {
@@ -108,6 +110,28 @@ public:
         bool blend = false;
     };
 
+    /** A corner of a mesh, in pixels from the top left. */
+    struct Corner {
+        float x, y;
+        /** Of the picture, from 0 to 1. */
+        float u, v;
+        /** Red in the lowest byte, then green, blue and opacity (which the others aren't multiplied by). */
+        uint32_t color;
+    };
+    /** Triangles that share corners. */
+    struct Mesh {
+        const Corner* corners = nullptr;
+        size_t cornerCount = 0;
+        const uint16_t* indices = nullptr;
+        size_t indexCount = 0;
+    };
+    struct MeshPart {
+        const Picture* picture = nullptr;
+        unsigned firstIndex = 0, indexCount = 0;
+        /** Nothing is drawn out of it. */
+        Area inside = {};
+    };
+
     virtual std::unique_ptr<Picture> createPicture(unsigned width, unsigned height, PixelFormat format, bool linear) = 0;
     /** One to draw on. [mirrored]: past its edges it repeats, mirrored. */
     virtual std::unique_ptr<Picture> createTarget(unsigned width, unsigned height, bool linear, bool mirrored) = 0;
@@ -118,6 +142,8 @@ public:
     /** A new screen, black. */
     virtual void clearScreen() = 0;
     virtual void draw(const Draw& draw) = 0;
+    /** Over the whole screen's picture. The colors of the parts' pictures are already multiplied by their opacity. */
+    void drawMesh(const Mesh& mesh, const MeshPart* parts, size_t count);
     /** What the screen has now: rows of RGBA, the top one first. The area must be inside it. */
     virtual void readScreen(const Area& area, uint8_t* pixels) = 0;
     /** Shows the screen on the window, for the APIs that do it themselves (with OpenGL, the app does). */
@@ -151,10 +177,14 @@ public:
 
 protected:
     /** Before the API is gone. */
-    void freeShaders() { overShader.reset(); }
+    void freeShaders() { overShader.reset(); meshShader.reset(); }
+    /** [values]: with the screen's size as textureSize. */
+    virtual void drawParts(const Shader& shader, const ShaderValues& values, const Mesh& mesh, const MeshPart* parts, size_t count) = 0;
+
+    unsigned screenWidth = 0, screenHeight = 0;
 
 private:
-    std::unique_ptr<Shader> overShader;
+    std::unique_ptr<Shader> overShader, meshShader;
 };
 
 /** For as long as it lives, the core's state is kept apart. */
@@ -169,8 +199,9 @@ private:
     Graphics& graphics;
 };
 
-/** The shader of Graphics::drawOver. */
+/** The shaders of Graphics::drawOver and drawMesh. */
 ShaderSource overShaderSource();
+ShaderSource meshShaderSource();
 
 } // namespace libretrodroid
 

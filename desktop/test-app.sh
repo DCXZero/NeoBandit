@@ -118,6 +118,21 @@ for vulkan in false true; do
     if [[ $with -gt $without ]]; then echo "ok    touch controls, Vulkan $vulkan ($without colours, with them $with)"; else fail "touch controls, Vulkan $vulkan: not drawn"; fi
 done
 
+echo "== Full screen UI"
+for vulkan in false true; do
+    mkdir -p bigscreen
+    printf '[video]\nvulkan=%s\n' $vulkan > bigscreen/settings.ini
+    rm -f picture.bmp
+    timeout 100 "$EXE" --data bigscreen --cores "$APP/cores" --library "library/Mis juegos ñ" --fullscreen-ui --frames 200 --screenshot picture.bmp > /dev/null 2>&1
+    status=$?
+    cp bigscreen/log.txt "bigscreen-$vulkan.log"
+    count=0
+    [[ -f picture.bmp ]] && cp picture.bmp "bigscreen-$vulkan.bmp" && count=$(colours picture.bmp)
+    if [[ $status != 0 ]]; then fail "full screen UI, Vulkan $vulkan: exit code $status"; tail -5 bigscreen/log.txt
+    elif [[ $count -lt 100 ]]; then fail "full screen UI, Vulkan $vulkan: not drawn"
+    else echo "ok    full screen UI, Vulkan $vulkan ($count colours)"; fi
+done
+
 echo "== A save copied by hand"
 # Older than the autosave, but not the save the autosave was made with.
 save="dáta/saves/nes/test.srm"
