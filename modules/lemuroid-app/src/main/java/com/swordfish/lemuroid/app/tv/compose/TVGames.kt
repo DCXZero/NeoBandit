@@ -647,11 +647,11 @@ internal fun GamesPage(
     val games = gamesFlow.collectAsLazyPagingItems()
     val focus = LocalTVFocus.current
     val layout = rememberTVLayout(layoutKey)
-    LaunchedEffect(Unit) { focus.gameIndex = 0 }
+    LaunchedEffect(gamesFlow) { focus.gameIndex = 0 }
 
     // Another view starts at the game that had the focus.
     var shownLayout by remember { mutableStateOf(layout) }
-    var startAt by remember { mutableIntStateOf(0) }
+    var startAt by remember(gamesFlow) { mutableIntStateOf(0) }
     if (layout != shownLayout) {
         startAt = focus.gameIndex
         shownLayout = layout
@@ -695,10 +695,12 @@ internal fun GamesPage(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+        // The list may be shorter by now.
+        val entry = startAt.coerceIn(0, (games.itemCount - 1).coerceAtLeast(0))
         when (layout) {
-            LemuroidLayout.LIST -> GamesList(games, callbacks, startGame, startAt)
-            LemuroidLayout.TILES_SMALL -> GamesGrid(games, SMALL_CARD_WIDTH, callbacks, startGame, startAt)
-            LemuroidLayout.TILES_LARGE -> GamesGrid(games, LARGE_CARD_WIDTH, callbacks, startGame, startAt)
+            LemuroidLayout.LIST -> GamesList(games, callbacks, startGame, entry)
+            LemuroidLayout.TILES_SMALL -> GamesGrid(games, SMALL_CARD_WIDTH, callbacks, startGame, entry)
+            LemuroidLayout.TILES_LARGE -> GamesGrid(games, LARGE_CARD_WIDTH, callbacks, startGame, entry)
         }
     }
 }

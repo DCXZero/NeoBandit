@@ -590,6 +590,7 @@ private fun VolumeRow() {
     val max = SettingsManager.DEFAULT_GAME_VOLUME_STEPS
     val state = intPreferenceState(stringResource(R.string.pref_key_game_volume), max)
     val value = state.value.coerceIn(0, max)
+    val rightToLeft = LocalLayoutDirection.current == LayoutDirection.Rtl
     TVListRow(
         stringResource(R.string.settings_title_volume),
         onClick = {},
@@ -598,25 +599,15 @@ private fun VolumeRow() {
                 if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                 // At either end the key moves on (Left reaches the categories at 0).
                 val current = state.value.coerceIn(0, max)
-                when (event.key) {
-                    Key.DirectionLeft -> {
-                        if (current > 0) state.value = current - 1 else return@onPreviewKeyEvent false
+                val step =
+                    when (event.key) {
+                        Key.DirectionLeft -> -1
+                        Key.DirectionRight -> 1
+                        else -> return@onPreviewKeyEvent false
                     }
-
-                    Key.DirectionRight -> {
-                        if (current <
-                            max
-                        ) {
-                            state.value = current + 1
-                        } else {
-                            return@onPreviewKeyEvent false
-                        }
-                    }
-
-                    else -> {
-                        return@onPreviewKeyEvent false
-                    }
-                }
+                val next = current + if (rightToLeft) -step else step
+                if (next !in 0..max) return@onPreviewKeyEvent false
+                state.value = next
                 true
             },
         icon = Icons.AutoMirrored.Filled.VolumeUp,
