@@ -124,7 +124,7 @@ public:
             app::logLine(std::string("No sound: ") + SDL_GetError());
             return 0;
         }
-        app::logLine("Sound: " + std::to_string(spec.freq) + " Hz");
+        app::logLine("Sound: " + std::to_string(spec.freq) + " Hz, " + SDL_GetCurrentAudioDriver());
         return spec.freq;
     }
 

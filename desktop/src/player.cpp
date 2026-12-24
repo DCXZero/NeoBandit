@@ -336,6 +336,11 @@ void Player::stopAfter(unsigned frames, const std::string& picture) {
 void Player::run() {
     // About 10 ms of sound at a time.
     SDL_SetHint(SDL_HINT_AUDIO_DEVICE_SAMPLE_FRAMES, "512");
+#ifndef _WIN32
+    // PipeWire's own way takes one of those at each of its turns, however long they are (longer in virtual
+    // machines): parts of the sound were missing. Through PulseAudio's, which it has too, it takes what it needs.
+    SDL_SetHint(SDL_HINT_AUDIO_DRIVER, "pulseaudio,pipewire,alsa");
+#endif
     // SDL would keep the app from ending when the system asks it to.
     SDL_SetHint(SDL_HINT_NO_SIGNAL_HANDLERS, "1");
     // Gamepads work with no SDL window, and come and go from a thread that isn't the main one.
@@ -344,6 +349,9 @@ void Player::run() {
     if (!SDL_Init(SDL_INIT_GAMEPAD)) logLine(std::string("No gamepads: ") + SDL_GetError());
     // Without sound the game still plays.
     if (!SDL_InitSubSystem(SDL_INIT_AUDIO)) logLine(std::string("No sound: ") + SDL_GetError());
+    // Without PulseAudio's: SDL's own size, as long as PipeWire's usual turn.
+    const auto* driver = SDL_GetCurrentAudioDriver();
+    if (driver != nullptr && std::string_view(driver) == "pipewire") SDL_ResetHint(SDL_HINT_AUDIO_DEVICE_SAMPLE_FRAMES);
     controls = std::make_unique<Controls>();
 
     while (!quit) {
