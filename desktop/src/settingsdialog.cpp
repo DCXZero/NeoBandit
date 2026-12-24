@@ -553,7 +553,7 @@ QWidget* SettingsDialog::videoPage() {
     picture->note(text("settings_description_immersive_mode") + ".");
     auto* graphics = new Card("Graphics");
     auto* card = graphicsCardChoice();
-    graphics->row("Draw games with", choice({{false, "OpenGL"}, {true, "Vulkan"}}, settings.vulkan(), [this, card](const QVariant& on) {
+    graphics->row("Graphics API", choice({{false, "OpenGL"}, {true, "Vulkan"}}, settings.vulkan(), [this, card](const QVariant& on) {
         settings.setVulkan(on.toBool());
         card->setEnabled(on.toBool());
     }));
