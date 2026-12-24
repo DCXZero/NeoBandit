@@ -4,6 +4,7 @@
 
 #include <QDateTime>
 #include <QDir>
+#include <QGuiApplication>
 #include <QImage>
 #include <QLocale>
 #include <QOpenGLContext>
@@ -24,6 +25,7 @@
 #include "platform_sdl.h"
 #include "remapfile.h"
 #include "screenslayout.h"
+#include "translate.h"
 #include "vulkanwindow.h"
 
 using libretrodroid::LibretroDroid;
@@ -39,8 +41,8 @@ constexpr std::chrono::seconds MESSAGE_TIME {3}, HINT_TIME {12};
 
 /** How often, and every how many milliseconds, a crashed driver is asked whether it's back. */
 constexpr int CRASH_TRIES = 10, CRASH_WAIT = 500;
-constexpr const char* GRAPHICS_LOST = "The graphics card's driver stopped working, so the game was closed.\n"
-                                      "If it happens again, update the driver, or change what draws the games in Settings, Video and sound.";
+constexpr const char* GRAPHICS_LOST = later("The graphics card's driver stopped working, so the game was closed.\n"
+                                      "If it happens again, update the driver, or change what draws the games in Settings, Video and sound.");
 
 LibretroDroid& engine() { return LibretroDroid::getInstance(); }
 
@@ -48,7 +50,7 @@ LibretroDroid& engine() { return LibretroDroid::getInstance(); }
 
 Player::Player(const DataFolder& data, std::string coresFolder, AskSystem ask, GetScreen getScreen)
         : data(data), coresFolder(std::move(coresFolder)), ask(std::move(ask)), getScreen(std::move(getScreen)) {
-    setObjectName("Game");
+    setObjectName(QStringLiteral("Game"));
     start(QThread::HighPriority);
 }
 
@@ -260,10 +262,9 @@ void Player::askOptions() {
 void Player::saveState(int slot) {
     post([this, slot] {
         if (!session) return;
-        const auto name = std::to_string(slot + 1);
         const bool saved = session->saveState(slot);
         if (saved) savePreview(slot);
-        show(saved ? Notice {"save", "Saved state " + name} : Notice {"warning", "State not saved", true});
+        show(saved ? Notice {"save", tl("Saved state %1").arg(slot + 1).toStdString()} : Notice {"warning", tls("State not saved"), true});
     });
 }
 
@@ -271,14 +272,16 @@ void Player::loadState(int slot) {
     post([this, slot] {
         if (!session) return;
         const int before = Session::sessionsBefore(slot);
-        const auto name = before > 0 ? "earlier autosave " + std::to_string(before)
-                        : slot == Session::AUTOSAVE ? std::string("autosave") : "state " + std::to_string(slot + 1);
+        const bool automatic = slot == Session::AUTOSAVE;
         const bool loaded = session->loadState(slot);
         // Some cores forget them.
         if (loaded && !cheats.empty()) sendCheats();
         runOnce = loaded;
         if (loaded) tellDisks();
-        show(loaded ? Notice {"load", "Loaded " + name} : Notice {"warning", "No " + name + " that can be loaded", true});
+        const auto text = before > 0 ? tl(loaded ? "Loaded earlier autosave %1" : "Earlier autosave %1 can't be loaded").arg(before)
+                        : automatic ? tl(loaded ? "Loaded autosave" : "The autosave couldn't be loaded")
+                                    : tl(loaded ? "Loaded state %1" : "State %1 can't be loaded").arg(slot + 1);
+        show({loaded ? "load" : "warning", text.toStdString(), !loaded});
     });
 }
 
@@ -286,7 +289,7 @@ void Player::changeDisk(int disk) {
     post([this, disk] {
         if (!session || !session->changeDisk(disk)) return;
         tellDisks();
-        show({"disc", "Disc " + std::to_string(disk + 1)});
+        show({"disc", tl("Disc %1").arg(disk + 1).toStdString()});
     });
 }
 
@@ -301,7 +304,7 @@ void Player::saveScreenshot() {
         name += QDateTime::currentDateTime().toString(" yyyy-MM-dd HH-mm-ss-zzz");
         writers.start([this, image = picture(), folder = QString::fromStdString(play.screenshots), name] {
             QDir().mkpath(folder);
-            tell(image.save(folder + '/' + name + ".png") ? Notice {"camera", "Screenshot saved"} : Notice {"warning", "The screenshot couldn't be saved", true});
+            tell(image.save(folder + '/' + name + ".png") ? Notice {"camera", tls("Screenshot saved")} : Notice {"warning", tls("The screenshot couldn't be saved"), true});
         });
     });
 }
@@ -313,7 +316,7 @@ void Player::reset() {
         if (!cheats.empty()) sendCheats();
         runOnce = true;
     });
-    tell({"reset", "Reset"});
+    tell({"reset", tls("Reset")});
 }
 
 void Player::tell(Notice notice) {
@@ -385,7 +388,7 @@ void Player::stopAfter(unsigned frames, const std::string& picture) {
 void Player::startBigScreen(bigscreen::Host& host, bigscreen::Fonts fonts, BigScreenGraphics graphics) {
     post([this, &host, fonts, graphics = std::move(graphics)] {
         if (!ui) {
-            ui = std::make_unique<bigscreen::Ui>(host, fonts);
+            ui = std::make_unique<bigscreen::Ui>(host, fonts, QGuiApplication::isRightToLeft());
             ui->setInGame(session != nullptr);
             clockTime = batteryTime = {};
         } else if (graphics != uiWith) dropBigScreenGraphics();
@@ -540,7 +543,7 @@ void Player::doOpen(const Launch& launch) {
     doClose();
     if (ui && uiGraphics) {
         // Its last picture stays until the game's first one.
-        ui->toast("Starting...");
+        ui->toast(tls("Starting..."));
         runBigScreen();
     }
     dropBigScreenGraphics();
@@ -618,7 +621,7 @@ void Player::doOpen(const Launch& launch) {
         updateFastForward();
     } catch (const std::exception& problem) {
         logLine(std::string("Error: ") + problem.what());
-        emit failed(QString::fromUtf8(problem.what()) + (withVulkan ? "\n\nChoosing OpenGL in Settings, Video and sound may help." : ""));
+        emit failed(QString::fromUtf8(problem.what()) + (withVulkan ? "\n\n" + tl("Choosing OpenGL in Settings, Video and sound may help.") : QString()));
         // It says that it stopped.
         if (session) return doClose();
         if (context) {
@@ -646,7 +649,7 @@ void Player::useScreen(const std::optional<WantedOpenGl>& openGl) {
     density = screen.density;
     if (!openGl) return;
     context.reset(screen.context);
-    if (!context) throw std::runtime_error("This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.");
+    if (!context) throw std::runtime_error(tls("This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help."));
     if (!context->makeCurrent(surface)) throw std::runtime_error("OpenGL doesn't start.");
     libretrodroid::desktopgl::load();
     auto text = [](GLenum name) {
@@ -693,7 +696,7 @@ void Player::recoverGraphics() {
             // The next game asks again.
             vulkanName.reset();
             play.autoSave.onExit = choice;
-            emit failed(GRAPHICS_LOST);
+            emit failed(tl(GRAPHICS_LOST));
             emit stopped(std::chrono::duration_cast<std::chrono::seconds>(played).count());
             return;
         }
@@ -704,7 +707,7 @@ void Player::recoverGraphics() {
         play.autoSave.onExit = choice;
         if (!session) return;
         session->setAutoSave(play.autoSave);
-        crashNews = "The graphics card's driver crashed, and the game was opened again";
+        crashNews = tls("The graphics card's driver crashed, and the game was opened again");
         return show({"warning", crashNews, true});
     }
     if (!again) {
@@ -723,14 +726,14 @@ void Player::recoverGraphics() {
     }
     if (!recovered) {
         session->closeWithoutState();
-        emit failed(GRAPHICS_LOST);
+        emit failed(tl(GRAPHICS_LOST));
         return doClose();
     }
     engine().onSurfaceChanged(unsigned(width), unsigned(height));
     framesTimed = 0;
     // The picture went with the driver: a paused game needs another one.
     if (paused) runOnce = redraw = true;
-    show({"warning", "The graphics card's driver crashed, but the game goes on", true});
+    show({"warning", tls("The graphics card's driver crashed, but the game goes on"), true});
 }
 
 void Player::forgetTexts() {
@@ -820,20 +823,21 @@ void Player::drawTexts() {
     // Not twice under a window that darkens it too, unless the user paused it: it stays as it was.
     const bool menu = bigScreenShown();
     if (!menu && light != Light::Lit && (pausedByUser || (paused && light != Light::Covered))) shade.darken(graphics, 0.7f, width, height);
-    if (paused && !menu && light != Light::Lit) centerText.draw(graphics, {"pause", "Paused"}, Overlay::Place::Center, width, height);
+    if (paused && !menu && light != Light::Lit) centerText.draw(graphics, {"pause", tls("Paused")}, Overlay::Place::Center, width, height);
     // Paused, they're only drawn once.
     const auto opacity = [this, now](const Timed& each) { return paused ? 1 : each.opacity(now); };
     // Not over the touch controls.
     const auto side = touchControls->shown() ? Overlay::Place::Bottom : Overlay::Place::BottomLeft;
     const int above = messageText.draw(graphics, message.notice, side, width, height, opacity(message));
-    hintText.draw(graphics, keysHint.notice, side, width, height, opacity(keysHint), above);
+    // The menu has its own.
+    if (!menu) hintText.draw(graphics, keysHint.notice, side, width, height, opacity(keysHint), above);
     // For as long as they're on, one under another in the corner that the FPS don't use.
     const auto corner = play.fpsOnRight ? Overlay::Place::TopLeft : Overlay::Place::TopRight;
     int below = 0;
     if ((fastHeld || fastLocked) && session->game().system->fastForwardSupport) {
         below = speedText.draw(graphics, {"fast", "x" + std::to_string(play.fastForwardSpeed)}, corner, width, height);
     }
-    if (play.muted) mutedText.draw(graphics, {"mute", "Sound off"}, corner, width, height, 1, below);
+    if (play.muted) mutedText.draw(graphics, {"mute", tls("Sound off")}, corner, width, height, 1, below);
     if (play.fps != PlaySettings::Fps::Off) fpsOverlay.draw(graphics, {{}, fpsLine}, play.fpsOnRight ? Overlay::Place::TopRight : Overlay::Place::TopLeft, width, height);
     if (menu) ui->draw(graphics, unsigned(width), unsigned(height));
 }
@@ -993,12 +997,12 @@ std::string Player::fpsText(double seconds, uint32_t emulated, uint32_t pictures
         table += "<tr><td>" + colored(name, DIM) + "&nbsp;&nbsp;&nbsp;</td><td align=\"right\">" + first + space + second + "</td></tr>";
     };
     row("FPS", fpsNumber);
-    row("Speed", speedNumber);
+    row(tls("Speed").c_str(), speedNumber);
     row("CPU", number(load.cpu, "%", 75, 90), degrees(load.cpuTemperature, 70, 85, 95));
     row("GPU", number(load.gpu, "%", 75, 90), degrees(load.gpuTemperature, 65, 80, 90));
     if (load.appMemory || load.allMemory) row("RAM", "&nbsp;");
-    row("&nbsp;&nbsp;App", number(load.appMemory, "%", 75, 90));
-    row("&nbsp;&nbsp;Device", number(load.allMemory, "%", 75, 90));
+    row(("&nbsp;&nbsp;" + tls("App")).c_str(), number(load.appMemory, "%", 75, 90));
+    row(("&nbsp;&nbsp;" + tls("Device")).c_str(), number(load.allMemory, "%", 75, 90));
     return table + "</table>";
 }
 

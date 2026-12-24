@@ -1,0 +1,502 @@
+Undo	ביטול פעולה
+Redo	ביצוע מחדש
+Cut	גזירה
+Copy	העתקה
+Paste	הדבקה
+Delete	מחיקה
+Select All	בחירת הכול
+About NeoBandit	אודות NeoBandit
+Version %1 (test version)	גרסה %1 (גרסת בדיקה)
+Copy the version, to report a problem	העתקת הגרסה, לדיווח על בעיה
+A light emulator for many systems. Free software, under the GNU General Public License version 3.	אמולטור קל למערכות רבות. תוכנה חופשית, תחת הרישיון הציבורי הכללי של GNU גרסה 3.
+Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.	מבוסס על Lemuroid מאת Filippo Scognamiglio (Swordfish90). האמולטורים הם הליבות של libretro, מאת היוצרים שלהן.
+Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.	ללא קשר ליצרני המערכות המדומות. השמות הם סימנים מסחריים של בעליהם. לא כלולים משחקים או קובצי BIOS.
+License	רישיון
+Project	פרויקט
+Used for	משמש עבור
+Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	תודה לכל מי שעומד מאחורי הפרויקטים האלה. בלעדיהם NeoBandit לא היה קיים.
+System	מערכת
+Core	ליבה
+Open its games folder:	פתיחת תיקיית המשחקים שלה:
+Emulated systems	מערכות מדומות
+Every system NeoBandit plays, and the core that emulates it.	כל המערכות ש-NeoBandit מריץ, והליבה שמדמה אותן.
+Video and sound	וידאו וקול
+Looking for games	מתבצע חיפוש משחקים
+Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	ברוכים הבאים ל-NeoBandit. בחרו את תיקיית המשחקים שלכם בהגדרות, ספרייה.
+No games were found in your folders. You can add another one in Settings, Library.	לא נמצאו משחקים בתיקיות שלכם. אפשר להוסיף תיקייה אחרת בהגדרות, ספרייה.
+Added to favorites	נוסף למועדפים
+Removed from favorites	הוסר מהמועדפים
+Desktop version	גרסת מחשב
+Close NeoBandit	סגירת NeoBandit
+This game isn't there any more	המשחק הזה כבר לא נמצא שם
+Play	הפעלה
+Restart from the beginning	התחלה מחדש מההתחלה
+Name of %1	שם עבור %1
+Artwork for %1	תמונה עבור %1
+This picture can't be used:	אי אפשר להשתמש בתמונה הזו:
+Documents	מסמכים
+Downloads	הורדות
+Pictures	תמונות
+Disk	כונן
+Choose this folder	בחירת התיקייה הזו
+Save state	שמירת מצב
+Load state	טעינת מצב
+Disc	דיסק
+Save a screenshot	שמירת צילום מסך
+Edit touch controls	עריכת פקדי המגע
+Reset the game	איפוס המשחק
+Close game	סגירת משחק
+Close the game	סגירת המשחק
+Disc %1	דיסק %1
+The core of %1 has no cheats.	לליבה של %1 אין צ'יטים.
+All of RetroArch's cheats are already here.	כל הצ'יטים של RetroArch כבר כאן.
+Restored 1 cheat.	צ'יט אחד שוחזר.
+Restored %1 cheats.	%1 צ'יטים שוחזרו.
+Looking for cheats	מתבצע חיפוש צ'יטים
+Options	אפשרויות
+Add a cheat	הוספת צ'יט
+The cheats couldn't be saved. They'll be here until the game is closed.	לא ניתן היה לשמור את הצ'יטים. הם יישארו כאן עד לסגירת המשחק.
+Delete "%1"?	למחוק את "%1"?
+Cheats you added or imported can't be restored.	אי אפשר לשחזר צ'יטים שהוספתם או ייבאתם.
+Restore RetroArch cheats brings back the deleted ones.	שחזור הצ'יטים של RetroArch מחזיר את אלה שנמחקו.
+Name of the cheat	שם הצ'יט
+Its code, with + between lines	הקוד שלו, עם + בין השורות
+This cheat is already here.	הצ'יט הזה כבר כאן.
+FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	ל-FBNeo אין צ'יטים למשחק הזה, או שלא ניתן היה להוריד אותם בהפעלה.
+Continue	המשך
+Games you haven't played, others each day	משחקים שעוד לא שיחקתם בהם, אחרים בכל יום
+Space	רווח
+Clear	ניקוי
+1 game	משחק אחד
+%1 games	%1 משחקים
+Search your games	חיפוש במשחקים שלכם
+No games with that name	אין משחקים בשם הזה
+Type	הקלדה
+Change	שינוי
+Choose	בחירה
+Favorite	מועדף
+View	תצוגה
+Open	פתיחה
+All games	כל המשחקים
+They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	נדרשת הפעלה מחדש של המשחק. ליבות שלא תומכות ב-Vulkan ממשיכות להשתמש ב-OpenGL, בכרטיס שהמערכת בוחרת.
+Cross	איקס
+Circle	עיגול
+Square	ריבוע
+Triangle	משולש
+The language changes the next time NeoBandit starts.	השפה תשתנה בהפעלה הבאה של NeoBandit.
+App color	צבע האפליקציה
+Tint the background with the app color	צביעת הרקע בצבע האפליקציה
+When the app starts	בהפעלת האפליקציה
+Start in the full screen UI	התחלה בממשק מסך מלא
+Open the last game when the app starts	פתיחת המשחק האחרון בהפעלת האפליקציה
+Screenshots	צילומי מסך
+Folder for screenshots	תיקייה לצילומי מסך
+Use the default folder	שימוש בתיקיית ברירת המחדל
+Updates	עדכונים
+Check now	בדיקה עכשיו
+Reset all settings	איפוס כל ההגדרות
+Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	להחזיר את כל ההגדרות לברירת המחדל, כולל אלה של הפקדים והמערכות?\n\nתיקיות המשחקים, המועדפים, זמן המשחק, השמירות והעטיפות יישארו.
+Games folders	תיקיות משחקים
+Remove this folder?	להסיר את התיקייה הזו?
+Removing a folder here doesn't delete any file, and favorites and play time are kept.	הסרת תיקייה מכאן לא מוחקת אף קובץ, והמועדפים וזמן המשחק נשמרים.
+Remove	הסרה
+Add a folder	הוספת תיקייה
+Choose your games folder	בחרו את תיקיית המשחקים שלכם
+Look for new games	חיפוש משחקים חדשים
+Rebuild the library	בניית הספרייה מחדש
+Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	גם משחקים ב-%1 ובתיקיות שבתוכה נמצאים. משחקים בתיקייה בשם המערכת שלהם ("PSX", "Dreamcast", "FBNeo"...) מזוהים תמיד.
+Artwork	תמונות משחק
+Download it as games are shown	הורדה כשמשחקים מוצגים
+Download all artwork	הורדת כל התמונות
+Downloading artwork	מתבצעת הורדת תמונות
+Download all cheats	הורדת כל הצ'יטים
+Filter and artwork of each system	מסנן ותמונות לכל מערכת
+Filter and artwork	מסנן ותמונות
+From other emulators	מאמולטורים אחרים
+Import saves	ייבוא שמירות
+The other emulator's folder, or a ZIP file	התיקייה של האמולטור האחר, או קובץ ZIP
+Import RetroArch artwork	ייבוא התמונות של RetroArch
+BIOS files	קובצי BIOS
+Picture	תמונה
+Graphics	גרפיקה
+Graphics API	API גרפי
+Automatic	אוטומטי
+Graphics card	כרטיס מסך
+Frame rate	קצב פריימים
+Max FPS	FPS מרבי
+Place of the FPS	מיקום ה-FPS
+Sound	קול
+%1 (not connected)	%1 (לא מחובר)
+For Nintendo DS games. They only hear it while you hold L2.	למשחקי Nintendo DS. הם שומעים אותו רק בזמן שמחזיקים את L2.
+Games continue from where you left them. What you save inside the game is always kept.	משחקים ממשיכים מהמקום שבו הפסקתם. מה ששומרים בתוך המשחק נשמר תמיד.
+Every %1 minutes	כל %1 דקות
+While playing	בזמן משחק
+Other	אחר
+Pause on focus loss	השהיה במעבר לחלון אחר
+Default is the filter in Video and sound, and the artwork in Library.	ברירת המחדל היא המסנן שבווידאו וקול, והתמונה שבספרייה.
+It has none.	אין לה כאלה.
+Delete the shader cache	מחיקת מטמון השיידרים
+The shader cache couldn't be deleted:	לא ניתן היה למחוק את מטמון השיידרים:
+Close the game to delete it.	יש לסגור את המשחק כדי למחוק אותו.
+Reset this system	איפוס המערכת הזו
+Set the core settings of %1 back to their defaults?	להחזיר את הגדרות הליבה של %1 לברירת המחדל?
+Smooth	חלק
+Sharp	חד
+Keep it	שמירה
+Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	שימו אותם ב-%1 או בכל אחת מתיקיות המשחקים, ואז חפשו משחקים חדשים. רק חלק מהמערכות צריכות אותם.
+Who plays with what	מי משחק עם מה
+Player %1	שחקן %1
+Not used	לא בשימוש
+Automatic: not used	אוטומטי: לא בשימוש
+Automatic: player %1	אוטומטי: שחקן %1
+Keyboard	מקלדת
+Buttons in games	כפתורים במשחקים
+Strength	עוצמה
+Touch controls	פקדי מגע
+Show them when the screen is touched	הצגה בנגיעה במסך
+Leave empty	להשאיר ריק
+Reset keyboard	איפוס המקלדת
+Reset gamepad	איפוס הבקר
+Reset %1?	לאפס את %1?
+Every button goes back to its default.	כל הכפתורים חוזרים לברירת המחדל.
+Press the key for %1	לחצו על המקש עבור %1
+Esc leaves it as it was.	Esc משאיר כפי שהיה.
+Press the gamepad's button for %1, or move its stick.	לחצו על כפתור הבקר עבור %1, או הזיזו את הסטיק.
+After a few seconds it stays as it was.	אחרי כמה שניות נשאר כפי שהיה.
+%1 is now %2	%1 הוא עכשיו %2
+%1 is now %2, and no longer %3	%1 הוא עכשיו %2, ולא %3
+This copy of NeoBandit was built without Google Drive.	העותק הזה של NeoBandit נבנה בלי Google Drive.
+Last sync: %1	סנכרון אחרון: %1
+Not synced yet	עוד לא סונכרן
+Unlink	ביטול קישור
+Link	קישור
+Stop syncing with Google Drive on this computer?\n\nNo save is deleted, here or there, and your other devices stay linked.	להפסיק לסנכרן עם Google Drive במחשב הזה?\n\nאף שמירה לא נמחקת, לא כאן ולא שם, והמכשירים האחרים נשארים מקושרים.
+Answer Google's question in your browser. It needs a mouse or a keyboard.	ענו על השאלה של Google בדפדפן. נדרש עכבר או מקלדת.
+Linked	מקושר
+Linked to %1	מקושר אל %1
+Your saves, on every device linked to the same account. It opens your browser.	השמירות שלכם, בכל מכשיר שמקושר לאותו חשבון. נפתח בדפדפן.
+Sync now	סנכרון עכשיו
+Syncing: %1 of %2	מתבצע סנכרון: %1 מתוך %2
+Syncing	מתבצע סנכרון
+When the app starts, and before and after each game.	בהפעלת האפליקציה, ולפני כל משחק ואחריו.
+When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	כששיחקו בשני מכשירים בלי סנכרון ביניהם, השמירה החדשה ביותר קובעת, והאחרת נשארת לידה עם הסיומת .backup1.
+They only load where the core has the same version.	הם נטענים רק כשגרסת הליבה זהה.
+Version %1	גרסה %1
+Credits and licenses	קרדיטים ורישיונות
+Up	למעלה
+Down	למטה
+Left	שמאלה
+Right	ימינה
+A on Nintendo 64	A ב-Nintendo 64
+B on Nintendo 64	B ב-Nintendo 64
+Z on Nintendo 64	Z ב-Nintendo 64
+Fast-forward (hold)	הרצה מהירה (החזקה)
+Fast-forward on/off	הרצה מהירה פועל/כבוי
+Turbo (hold)	טורבו (החזקה)
+Next state slot	חריץ המצב הבא
+Screenshot	צילום מסך
+Next video filter	מסנן הווידאו הבא
+Pause	השהיה
+Next disc	הדיסק הבא
+Full screen	מסך מלא
+Key %1	מקש %1
+Left stick right	סטיק שמאלי ימינה
+Left stick left	סטיק שמאלי שמאלה
+Left stick down	סטיק שמאלי למטה
+Left stick up	סטיק שמאלי למעלה
+Right stick right	סטיק ימני ימינה
+Right stick left	סטיק ימני שמאלה
+Right stick down	סטיק ימני למטה
+Right stick up	סטיק ימני למעלה
+Left trigger	הדק שמאלי
+Right trigger	הדק ימני
+Bottom (A, ✕)	תחתון (A, ✕)
+Right (B, ○)	ימני (B, ○)
+Left (X, □)	שמאלי (X, □)
+Top (Y, △)	עליון (Y, △)
+Back, Share	Back, Share
+Guide, PS	Guide, PS
+Start, Options	Start, Options
+Left stick press	לחיצה על סטיק שמאלי
+Right stick press	לחיצה על סטיק ימני
+Left shoulder	כפתור כתף שמאלי
+Right shoulder	כפתור כתף ימני
+D-pad up	כפתורי כיוון למעלה
+D-pad down	כפתורי כיוון למטה
+D-pad left	כפתורי כיוון שמאלה
+D-pad right	כפתורי כיוון ימינה
+Right paddle 1	ידית ימנית 1
+Left paddle 1	ידית שמאלית 1
+Right paddle 2	ידית ימנית 2
+Left paddle 2	ידית שמאלית 2
+Touchpad press	לחיצה על משטח המגע
+Button %1	כפתור %1
+Add	הוספה
+Brings back the database's cheats you deleted. Yours aren't touched.	מחזיר את הצ'יטים של מסד הנתונים שמחקתם. שלכם לא משתנים.
+Find more on GameHacking.org	עוד ב-GameHacking.org
+Delete the %1 selected cheats?	למחוק את %1 הצ'יטים שנבחרו?
+Import cheats	ייבוא צ'יטים
+All files	כל הקבצים
+This file can't be read: %1	אי אפשר לקרוא את הקובץ הזה: %1
+No valid cheat codes found in this file.	אין קודים תקינים בקובץ הזה.
+No new cheats found in this file.	אין צ'יטים חדשים בקובץ הזה.
+Imported 1 cheat.	צ'יט אחד יובא.
+Imported %1 cheats.	%1 צ'יטים יובאו.
+Skipped %1 that aren't valid codes.	%1 קודים לא תקינים דולגו.
+Export cheats	ייצוא צ'יטים
+Cheats exported.	הצ'יטים יוצאו.
+The cheats couldn't be exported: %1	לא ניתן היה לייצא את הצ'יטים: %1
+This game's cheats file can't be read:	אי אפשר לקרוא את קובץ הצ'יטים של המשחק הזה:
+The cheats aren't in the database any more.	הצ'יטים כבר לא במסד הנתונים.
+The cheats for this game couldn't be downloaded. Check your connection and try again.	לא ניתן היה להוריד את הצ'יטים למשחק הזה. בדקו את החיבור ונסו שוב.
+Gamepad	בקר
+Turbo on: %1	טורבו פועל: %1
+Turbo off: %1	טורבו כבוי: %1
+%1 connected	%1 התחבר
+%1 disconnected	%1 התנתק
+Insert coin	הכנסת מטבע
+Microphone	מיקרופון
+Close the console	סגירת מכסה הקונסולה
+Button	כפתור
+Buttons	כפתורים
+D-pad	כפתורי כיוון
+Left stick	סטיק שמאלי
+Left stick, which moves the d-pad here	סטיק שמאלי, שמזיז כאן את כפתורי הכיוון
+C buttons	כפתורי C
+Right stick	סטיק ימני
+Keys on PlayStation and PSP	מקשים ב-PlayStation וב-PSP
+Keys on Nintendo 64	מקשים ב-Nintendo 64
+Game	משחק
+Save states	מצבים שמורים
+Picture and sound	תמונה וקול
+Touch screen	מסך מגע
+Mouse	עכבר
+On consoles without a stick, the left stick's keys move the d-pad.	בקונסולות בלי סטיק, המקשים של הסטיק השמאלי מזיזים את כפתורי הכיוון.
+DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	משחקי DOS מקבלים כל מקש חוץ מזה של מסך מלא: החזיקו Ctrl עבור אלה של האפליקציה (Ctrl+F1 לתפריט).
+Change them in Tools > Settings > Controls.	אפשר לשנות אותם בכלים > הגדרות > פקדים.
+Any console	כל קונסולה
+Names as on	שמות כמו ב-
+Set every key back to its default, the shortcuts' too?	להחזיר כל מקש לברירת המחדל, גם את אלה של קיצורי הדרך?
+Set every button of %1 back to its default, the shortcuts' too?	להחזיר כל כפתור של %1 לברירת המחדל, גם את אלה של קיצורי הדרך?
+The keyboard has its default keys again.	המקלדת חזרה למקשי ברירת המחדל.
+The gamepad has its default buttons again.	הבקר חזר לכפתורי ברירת המחדל.
+Shortcuts	קיצורי דרך
+Players	שחקנים
+not used	לא בשימוש
+player %1	שחקן %1
+No gamepad connected	אין בקר מחובר
+Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	לחצו על כפתור, ואז הקישו על המקש שלו. Shift+לחיצה מוסיף מקש שני, לחיצה ימנית משאירה אותו בלי מקש.
+Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	המקשים שלכם זהים בכל קונסולה, רק השמות משתנים. ל-PlayStation ול-PSP מקשים משלהם עבור ✕ ○ □ △, ול-Nintendo 64 עבור A, B ו-Z.
+What the app does while you play.	מה האפליקציה עושה בזמן שאתם משחקים.
+This console doesn't have it	אין את זה בקונסולה הזו
+%1 has no key now.	ל-%1 אין מקש עכשיו.
+%1 has no gamepad button now.	ל-%1 אין כפתור בבקר עכשיו.
+This key can't be used. Press another, or Esc.	אי אפשר להשתמש במקש הזה. הקישו על אחר, או על Esc.
+Ctrl and Alt are for the menus. Press another key, or Esc.	Ctrl ו-Alt הם לתפריטים. הקישו על מקש אחר, או על Esc.
+NeoBandit can't write to %1	NeoBandit לא יכול לכתוב אל %1
+Remove favorite	הסרה מהמועדפים
+The browser couldn't be opened.	לא ניתן היה לפתוח את הדפדפן.
+Google Drive wasn't linked.	Google Drive לא קושר.
+Done.	בוצע.
+You can close this page and go back to NeoBandit.	אפשר לסגור את הדף הזה ולחזור אל NeoBandit.
+Google didn't give access: %1	Google לא נתנה גישה: %1
+Google Drive's answer wasn't understood.	התשובה של Google Drive לא הובנה.
+Google's answer wasn't understood.	התשובה של Google לא הובנה.
+Google asks you to link your account again.	Google מבקשת לקשר שוב את החשבון.
+This file can't be opened:	אי אפשר לפתוח את הקובץ הזה:
+This zip is damaged:	קובץ ה-zip הזה פגום:
+The game couldn't be taken out of this zip:	לא ניתן היה לחלץ את המשחק מקובץ ה-zip הזה:
+This isn't a game NeoBandit can open:	NeoBandit לא יכול לפתוח את המשחק הזה:
+No core for %1	אין ליבה עבור %1
+%1 min	%1 דק'
+%1 h %2 min	%1 שע' %2 דק'
+Last played %1	שוחק לאחרונה: %1
+Played %1	זמן משחק: %1
+Downloading	מתבצעת הורדה
+Gamepad test	בדיקת בקר
+Connect a gamepad to try it here	חברו בקר כדי לנסות אותו כאן
+Keyboard %1	מקלדת %1
+Your saves and settings are in this folder until it can:	עד אז, השמירות וההגדרות שלכם נמצאות בתיקייה הזו:
+It starts again, as if it was turned off and on. What you haven't saved will be lost.	המשחק יתחיל מחדש, כאילו כובה והודלק. מה שלא שמרתם יאבד.
+Grid of covers	רשת עטיפות
+Details next to the list	פרטים ליד הרשימה
+The full screen UI can't be drawn on this computer. The log says why.	אי אפשר להציג את ממשק המסך המלא במחשב הזה. הסיבה מופיעה ביומן.
+This folder can't be read: %1	אי אפשר לקרוא את התיקייה הזו: %1
+The cheats couldn't be downloaded. Is there a connection?	לא ניתן היה להוריד את הצ'יטים. יש חיבור?
+The cheats are downloaded	הצ'יטים הורדו
+Google Drive couldn't be synced: %1	לא ניתן היה לסנכרן את Google Drive: %1
+Google Drive: %1 files couldn't be synced. The log says why.	Google Drive: לא ניתן היה לסנכרן %1 קבצים. הסיבה מופיעה ביומן.
+Google Drive: %1 sent, %2 received	Google Drive: נשלחו %1, התקבלו %2
+Google Drive couldn't be linked:	לא ניתן היה לקשר את Google Drive:
+This is the latest version.	זו הגרסה החדשה ביותר.
+NeoBandit %1 is available	NeoBandit %1 זמין
+Open its page to download it? It opens your browser.	לפתוח את הדף כדי להוריד? נפתח בדפדפן.
+Open its page	פתיחת הדף
+Open its page to download it?	לפתוח את הדף כדי להוריד?
+Updates couldn't be checked:	לא ניתן היה לבדוק עדכונים:
+File	קובץ
+Open game	פתיחת משחק
+Recent games	משחקים אחרונים
+Add games folder	הוספת תיקיית משחקים
+Rescan library	רענון הספרייה
+Saves from a folder	שמירות מתיקייה
+Choose the other emulator's folder, or the one with its saves	בחרו את התיקייה של האמולטור האחר, או את זו עם השמירות שלו
+Saves from a ZIP file	שמירות מקובץ ZIP
+Choose the ZIP file with the saves	בחרו את קובץ ה-ZIP עם השמירות
+ZIP files	קובצי ZIP
+RetroArch artwork	התמונות של RetroArch
+Open the NeoBandit folder	פתיחת תיקיית NeoBandit
+State %1	מצב %1
+Next	הבא
+Bigger covers	עטיפות גדולות יותר
+Smaller covers	עטיפות קטנות יותר
+Toolbar	סרגל כלים
+Full screen UI	ממשק מסך מלא
+Tools	כלים
+Rebuild library	בניית הספרייה מחדש
+Keys	מקשים
+Show the log	הצגת היומן
+None yet	עוד אין
+Play a game from anywhere	הפעלת משחק מכל מקום
+Start the game again	התחלת המשחק מחדש
+Change the disc	החלפת הדיסק
+Fast	מהיר
+Filter	מסנן
+Keys and gamepad buttons	מקשים וכפתורי בקר
+Most played	הכי משוחקים
+Size of the covers	גודל העטיפות
+Choose the folder with your games, or put them in this one:	בחרו את התיקייה עם המשחקים שלכם, או שימו אותם בזו:
+Dropping a game here plays it.	שחררו כאן משחק כדי לשחק בו.
+No games were found in your folders.	לא נמצאו משחקים בתיקיות שלכם.
+Nothing matches "%1".	שום דבר לא תואם ל-"%1".
+Nothing here yet.	עוד אין כאן כלום.
+Play %1	הפעלת %1
+Play the last game again	הפעלת המשחק האחרון שוב
+Every game is checked again, which can take a while. Favorites, play time and saves are kept.	כל המשחקים נבדקים שוב, וזה עשוי לקחת זמן. המועדפים, זמן המשחק והשמירות נשארים.
+Rebuild the library?	לבנות את הספרייה מחדש?
+Rebuild	בנייה מחדש
+Close the game first: its saves are synced when it ends.	סגרו קודם את המשחק: השמירות שלו מסתנכרנות כשהוא מסתיים.
+Skip	דילוג
+Choose RetroArch's folder, or its thumbnails folder	בחרו את התיקייה של RetroArch, או את תיקיית התמונות הממוזערות שלו
+Importing artwork	מתבצע ייבוא תמונות
+There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	אין תמונות של RetroArch בתיקייה הזו. הן בתיקיית "thumbnails" של RetroArch.
+Imported 1 picture.	תמונה אחת יובאה.
+Imported %1 pictures.	%1 תמונות יובאו.
+%1 were already here, and weren't replaced.	%1 כבר היו כאן, ולא הוחלפו.
+%1 couldn't be copied. Is the disk full?	לא ניתן היה להעתיק %1. הדיסק מלא?
+Close the game first.	סגרו קודם את המשחק.
+What they replace is kept next to them, as ".backup1".	מה שהם מחליפים נשאר לידם, בתור ".backup1".
+Import the saves and states in this place?	לייבא את השמירות והמצבים מהמקום הזה?
+Some saves couldn't be written. Is the disk full?	לא ניתן היה לכתוב חלק מהשמירות. הדיסק מלא?
+No saves were imported.	לא יובאו שמירות.
+Imported: %1 saves and %2 states.	יובאו: %1 שמירות ו-%2 מצבים.
+%1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 קבצים לא שייכים לאף מערכת מוכרת: שימו אותם בתיקייה בשם שלה ("gba", "psx"...).
+%1 files were skipped: older copies, or a format that can't be used.	%1 קבצים דולגו: עותקים ישנים יותר, או פורמט שאי אפשר להשתמש בו.
+The saves they replaced are kept next to them, as ".backup1".	השמירות שהוחלפו נשארות לידם, בתור ".backup1".
+State slot for gamepads	חריץ מצב לבקרים
+State slot for %1	חריץ מצב עבור %1
+Cheats changed	הצ'יטים השתנו
+Cheats off	הצ'יטים כבויים
+Cheats on: %1	צ'יטים פועלים: %1
+Show in its folder	הצגה בתיקייה
+It's saved first, and continues from here the next time.	המשחק נשמר קודם, וימשיך מכאן בפעם הבאה.
+What you haven't saved will be lost.	מה שלא שמרתם יאבד.
+Close %1?	לסגור את %1?
+Getting your saves from Google Drive	מתקבלות השמירות שלכם מ-Google Drive
+Waiting for Google Drive	ממתין ל-Google Drive
+Starting %1	מתבצעת הפעלה: %1
+Menu	תפריט
+Leave full screen	יציאה ממסך מלא
+Which system is this game for?	לאיזו מערכת המשחק הזה?
+Games in a folder named after their system ("PSX", "Dreamcast") open without asking.	משחקים בתיקייה בשם המערכת שלהם ("PSX", "Dreamcast") נפתחים בלי לשאול.
+State slot %1	חריץ מצב %1
+This game has a single disc	למשחק הזה יש רק דיסק אחד
+This system has no fast-forward	למערכת הזו אין הרצה מהירה
+Sound on	הקול פועל
+Earlier autosave %1	שמירה אוטומטית קודמת %1
+Only for %1	רק עבור %1
+Looking for games: %1	מתבצע חיפוש משחקים: %1
+Syncing with Google Drive	מתבצע סנכרון עם Google Drive
+Downloading cheats: %1 of %2	מתבצעת הורדת צ'יטים: %1 מתוך %2
+Downloading covers: %1 of %2	מתבצעת הורדת עטיפות: %1 מתוך %2
+The game isn't answering. Close it without saving?	המשחק לא מגיב. לסגור אותו בלי לשמור?
+Sending your saves to Google Drive	השמירות שלכם נשלחות אל Google Drive
+Add to %1	הוספה אל %1
+Open in %1	פתיחה ב-%1
+The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	מנהל ההתקן של כרטיס המסך הפסיק לעבוד, ולכן המשחק נסגר.\nאם זה קורה שוב, עדכנו אותו, או שנו את מה שמצייר את המשחקים בהגדרות, וידאו וקול.
+Saved state %1	מצב %1 נשמר
+State not saved	המצב לא נשמר
+Loaded earlier autosave %1	שמירה אוטומטית קודמת %1 נטענה
+Earlier autosave %1 can't be loaded	אי אפשר לטעון את השמירה האוטומטית הקודמת %1
+Loaded autosave	השמירה האוטומטית נטענה
+Loaded state %1	מצב %1 נטען
+State %1 can't be loaded	אי אפשר לטעון את מצב %1
+Screenshot saved	צילום המסך נשמר
+The screenshot couldn't be saved	לא ניתן היה לשמור את צילום המסך
+Starting	מתבצעת הפעלה
+Choosing OpenGL in Settings, Video and sound may help.	בחירת OpenGL בהגדרות, וידאו וקול עשויה לעזור.
+This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	מנהל ההתקן הגרפי של המחשב הזה לא תומך ב-OpenGL 3.\nעדכון שלו עשוי לעזור.
+The graphics card's driver crashed, and the game was opened again	מנהל ההתקן של כרטיס המסך קרס, והמשחק נפתח שוב
+The graphics card's driver crashed, but the game goes on	מנהל ההתקן של כרטיס המסך קרס, אבל המשחק ממשיך
+Paused	מושהה
+Sound off	הקול כבוי
+Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	לחצו על כפתור בבקר, או על מקש במקלדת, כדי לראות מי מהם זה. כמה מהם יכולים להיות אותו שחקן.
+Press a button on a gamepad to see which one it is. Several can be the same player.	לחצו על כפתור בבקר כדי לראות מי מהם זה. כמה מהם יכולים להיות אותו שחקן.
+Keyboards	מקלדות
+As above	כמו למעלה
+This game needs BIOS files:	המשחק הזה צריך קובצי BIOS:
+Put them in	שימו אותם ב-
+This game couldn't be started:	לא ניתן היה להפעיל את המשחק הזה:
+The core is missing: %1	הליבה חסרה: %1
+The game's save couldn't be written!	לא ניתן היה לכתוב את שמירת המשחק!
+The game's save isn't the autosave's: starting from the save	שמירת המשחק אינה זו של השמירה האוטומטית: מתחילים משמירת המשחק
+The autosave kept crashing: loading an older one	השמירה האוטומטית קרסה שוב ושוב: נטענת ישנה יותר
+The autosave kept crashing: starting without it	השמירה האוטומטית קרסה שוב ושוב: מתחילים בלעדיה
+Continuing from your autosave	ממשיכים מהשמירה האוטומטית
+Scale2x	Scale2x
+Medium	בינוני
+Same as screen	כמו המסך
+FPS and speed	FPS ומהירות
+When a gamepad is on	כשבקר מופעל
+Found	נמצא
+Not needed	לא נדרש
+Required	נדרש
+Recommended	מומלץ
+Optional	אופציונלי
+Add folder	הוספת תיקייה
+Each system can have artwork of its own, in Filter and artwork.	לכל מערכת יכולה להיות תמונה משלה, במסנן ותמונות.
+For every game at once	לכל המשחקים בבת אחת
+Download artwork	הורדת תמונות
+Download cheats	הורדת צ'יטים
+Choose the folder for screenshots	בחרו את התיקייה לצילומי מסך
+Screenshots folder	תיקיית צילומי מסך
+Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	השמירות שלכם, בכל מכשיר שמקושר לאותו חשבון: גם באפליקציית Android. הן בתיקייה נסתרת של NeoBandit ב-Drive שלכם, היחידה שהוא יכול לראות.
+When	מתי
+Answer Google's question in your browser.	ענו על השאלה של Google בדפדפן.
+Not linked.	לא מקושר.
+Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	משחקים ממשיכים מהמקום שבו הפסקתם. כשכבוי, הם מתחילים מההתחלה; מה ששומרים בתוך המשחק נשמר תמיד.
+Gamepad rumble	רטט בבקר
+Window	חלון
+Start games in full screen	התחלת משחקים במסך מלא
+They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	הם נעלמים כשמשתמשים במקש או בבקר. הגודל והמיקום שלהם בתפריט המשחק, עריכת פקדי המגע.
+Each system can have a filter of its own, in Filter and artwork.	לכל מערכת יכול להיות מסנן משלה, במסנן ותמונות.
+On the keyboard: %1.	במקלדת: %1.
+In Core settings it can stay on, or be a pretend one that blows.	בהגדרות הליבות הוא יכול להישאר פעיל, או להיות מדומה ולנשוף.
+Reset all video filters	איפוס כל מסנני הווידאו
+Set the video filter of every system back to Default?	להחזיר את מסנן הווידאו של כל המערכות לברירת מחדל?
+Reset all artwork types	איפוס כל סוגי התמונות
+Set the artwork type of every system back to Default?	להחזיר את סוג התמונות של כל המערכות לברירת מחדל?
+Reset every system	איפוס כל המערכות
+Set the core settings of every system back to their defaults?	להחזיר את הגדרות הליבה של כל המערכות לברירת המחדל?
+Delete the shader cache (%1)	מחיקת מטמון השיידרים (%1)
+The shader cache is empty	מטמון השיידרים ריק
+Open the BIOS folder	פתיחת תיקיית ה-BIOS
+Right-click the autosave for the earlier ones.	לחיצה ימנית על השמירה האוטומטית מציגה את הקודמות.
+Arcade and Neo Geo	ארקייד ו-Neo Geo
+Arcade	ארקייד
+DOS computers	מחשבי DOS
+Others	אחרים
+By	מאת
+For	עבור
+Description	תיאור
+30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 קל יותר וחוסך סוללה. משחקים של הקונסולות האלה לא עוברים 60 (מעטים מגיעים ל-75), והרצה מהירה מציגה לכל היותר 60. מהירות המשחק לא משתנה אף פעם.

@@ -1,0 +1,502 @@
+Undo	Zpět
+Redo	Znovu
+Cut	Vyjmout
+Copy	Kopírovat
+Paste	Vložit
+Delete	Smazat
+Select All	Vybrat vše
+About NeoBandit	O aplikaci NeoBandit
+Version %1 (test version)	Verze %1 (testovací verze)
+Copy the version, to report a problem	Zkopírovat verzi pro nahlášení problému
+A light emulator for many systems. Free software, under the GNU General Public License version 3.	Lehký emulátor mnoha systémů. Svobodný software pod licencí GNU General Public License verze 3.
+Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.	Založeno na Lemuroidu od Filippa Scognamiglia (Swordfish90). Emulátory jsou jádra libretro od jejich vlastních autorů.
+Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.	Bez vazby na výrobce emulovaných systémů. Názvy jsou ochranné známky svých vlastníků. Hry ani soubory BIOS nejsou součástí.
+License	Licence
+Project	Projekt
+Used for	Použití
+Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Děkujeme všem, kdo za těmito projekty stojí. Bez nich by NeoBandit neexistoval.
+System	Systém
+Core	Jádro
+Open its games folder:	Otevřít jeho složku s hrami:
+Emulated systems	Emulované systémy
+Every system NeoBandit plays, and the core that emulates it.	Všechny systémy, které NeoBandit umí, a jádro, které je emuluje.
+Video and sound	Obraz a zvuk
+Looking for games	Hledání her
+Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Vítejte v NeoBandit. Složku se svými hrami vyberte v Nastavení, Knihovna.
+No games were found in your folders. You can add another one in Settings, Library.	Ve vašich složkách nebyly nalezeny žádné hry. Další můžete přidat v Nastavení, Knihovna.
+Added to favorites	Přidáno do oblíbených
+Removed from favorites	Odebráno z oblíbených
+Desktop version	Verze pro počítač
+Close NeoBandit	Zavřít NeoBandit
+This game isn't there any more	Tato hra už tam není
+Play	Hrát
+Restart from the beginning	Začít od začátku
+Name of %1	Název: %1
+Artwork for %1	Obrázek: %1
+This picture can't be used:	Tento obrázek nelze použít:
+Documents	Dokumenty
+Downloads	Stažené
+Pictures	Obrázky
+Disk	Disk
+Choose this folder	Vybrat tuto složku
+Save state	Uložit stav
+Load state	Načíst stav
+Disc	Disk
+Save a screenshot	Uložit snímek obrazovky
+Edit touch controls	Upravit dotykové ovládání
+Reset the game	Resetovat hru
+Close game	Zavřít hru
+Close the game	Zavřít hru
+Disc %1	Disk %1
+The core of %1 has no cheats.	Jádro systému %1 nemá cheaty.
+All of RetroArch's cheats are already here.	Všechny cheaty z RetroArch už tu jsou.
+Restored 1 cheat.	Obnoven 1 cheat.
+Restored %1 cheats.	Obnovené cheaty: %1.
+Looking for cheats	Hledání cheatů
+Options	Možnosti
+Add a cheat	Přidat cheat
+The cheats couldn't be saved. They'll be here until the game is closed.	Cheaty se nepodařilo uložit. Zůstanou tu do zavření hry.
+Delete "%1"?	Smazat „%1“?
+Cheats you added or imported can't be restored.	Cheaty, které jste přidali nebo importovali, nelze obnovit.
+Restore RetroArch cheats brings back the deleted ones.	Obnovení cheatů RetroArch vrátí ty smazané.
+Name of the cheat	Název cheatu
+Its code, with + between lines	Jeho kód, s + mezi řádky
+This cheat is already here.	Tento cheat už tu je.
+FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo pro tuto hru nemá cheaty, nebo je při spuštění nešlo stáhnout.
+Continue	Pokračovat
+Games you haven't played, others each day	Hry, které jste ještě nehráli, každý den jiné
+Space	Mezerník
+Clear	Vymazat
+1 game	1 hra
+%1 games	Hry: %1
+Search your games	Hledat ve vašich hrách
+No games with that name	Žádné hry s tímto názvem
+Type	Psát
+Change	Změnit
+Choose	Vybrat
+Favorite	Oblíbená
+View	Zobrazení
+Open	Otevřít
+All games	Všechny hry
+They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Vyžaduje restart hry. Jádra, která neumí Vulkan, dál používají OpenGL na kartě, kterou zvolí systém.
+Cross	Křížek
+Circle	Kolečko
+Square	Čtverec
+Triangle	Trojúhelník
+The language changes the next time NeoBandit starts.	Jazyk se změní při příštím spuštění NeoBandit.
+App color	Barva aplikace
+Tint the background with the app color	Zabarvit pozadí barvou aplikace
+When the app starts	Při spuštění aplikace
+Start in the full screen UI	Spouštět v celoobrazovkovém rozhraní
+Open the last game when the app starts	Při spuštění aplikace otevřít poslední hru
+Screenshots	Snímky obrazovky
+Folder for screenshots	Složka pro snímky obrazovky
+Use the default folder	Použít výchozí složku
+Updates	Aktualizace
+Check now	Zkontrolovat nyní
+Reset all settings	Obnovit všechna nastavení
+Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Vrátit všechna nastavení na výchozí, včetně ovládání a systémů?\n\nVaše složky s hrami, oblíbené, herní čas, uložené pozice a obaly zůstanou zachovány.
+Games folders	Složky s hrami
+Remove this folder?	Odebrat tuto složku?
+Removing a folder here doesn't delete any file, and favorites and play time are kept.	Odebrání složky odsud nesmaže žádný soubor a oblíbené i herní čas zůstanou zachovány.
+Remove	Odebrat
+Add a folder	Přidat složku
+Choose your games folder	Vyberte složku s hrami
+Look for new games	Vyhledat nové hry
+Rebuild the library	Znovu sestavit knihovnu
+Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Hry v %1 a ve složkách uvnitř se najdou také. Ty ve složce s názvem svého systému („PSX“, „Dreamcast“, „FBNeo“...) se vždy rozpoznají.
+Artwork	Obrázky
+Download it as games are shown	Stahovat při zobrazení her
+Download all artwork	Stáhnout všechny obrázky
+Downloading artwork	Stahování obrázků
+Download all cheats	Stáhnout všechny cheaty
+Filter and artwork of each system	Filtr a obrázky každého systému
+Filter and artwork	Filtr a obrázky
+From other emulators	Z jiných emulátorů
+Import saves	Importovat uložené pozice
+The other emulator's folder, or a ZIP file	Složka jiného emulátoru nebo soubor ZIP
+Import RetroArch artwork	Importovat obrázky z RetroArch
+BIOS files	Soubory BIOS
+Picture	Obraz
+Graphics	Grafika
+Graphics API	Grafické API
+Automatic	Automaticky
+Graphics card	Grafická karta
+Frame rate	Snímková frekvence
+Max FPS	Max. FPS
+Place of the FPS	Umístění FPS
+Sound	Zvuk
+%1 (not connected)	%1 (nepřipojeno)
+For Nintendo DS games. They only hear it while you hold L2.	Pro hry Nintendo DS. Slyší ho, jen když držíte L2.
+Games continue from where you left them. What you save inside the game is always kept.	Hry pokračují tam, kde jste skončili. Co uložíte přímo ve hře, se vždy zachová.
+Every %1 minutes	Každých %1 min
+While playing	Při hraní
+Other	Ostatní
+Pause on focus loss	Pozastavit při přepnutí okna
+Default is the filter in Video and sound, and the artwork in Library.	Výchozí je filtr v Obraz a zvuk a obrázek v Knihovně.
+It has none.	Nemá žádná.
+Delete the shader cache	Smazat mezipaměť shaderů
+The shader cache couldn't be deleted:	Mezipaměť shaderů se nepodařilo smazat:
+Close the game to delete it.	Pro smazání zavřete hru.
+Reset this system	Obnovit tento systém
+Set the core settings of %1 back to their defaults?	Vrátit nastavení jádra systému %1 na výchozí?
+Smooth	Hladký
+Sharp	Ostrý
+Keep it	Ponechat
+Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Dejte je do %1 nebo do kterékoli složky s hrami a pak vyhledejte nové hry. Potřebují je jen některé systémy.
+Who plays with what	Kdo hraje s čím
+Player %1	Hráč %1
+Not used	Nepoužito
+Automatic: not used	Automaticky: nepoužito
+Automatic: player %1	Automaticky: hráč %1
+Keyboard	Klávesnice
+Buttons in games	Tlačítka ve hrách
+Strength	Síla
+Touch controls	Dotykové ovládání
+Show them when the screen is touched	Zobrazit při dotyku obrazovky
+Leave empty	Nechat prázdné
+Reset keyboard	Obnovit klávesnici
+Reset gamepad	Obnovit ovladač
+Reset %1?	Obnovit: %1?
+Every button goes back to its default.	Všechna tlačítka se vrátí na výchozí.
+Press the key for %1	Stiskněte klávesu pro: %1
+Esc leaves it as it was.	Esc to nechá beze změny.
+Press the gamepad's button for %1, or move its stick.	Stiskněte tlačítko ovladače pro: %1, nebo pohněte páčkou.
+After a few seconds it stays as it was.	Po několika sekundách zůstane beze změny.
+%1 is now %2	%1 je nyní %2
+%1 is now %2, and no longer %3	%1 je nyní %2, a už ne %3
+This copy of NeoBandit was built without Google Drive.	Tato kopie NeoBandit byla sestavena bez Disku Google.
+Last sync: %1	Poslední synchronizace: %1
+Not synced yet	Zatím nesynchronizováno
+Unlink	Odpojit
+Link	Propojit
+Stop syncing with Google Drive on this computer?\n\nNo save is deleted, here or there, and your other devices stay linked.	Ukončit synchronizaci s Diskem Google na tomto počítači?\n\nŽádná uložená pozice se nesmaže, tady ani tam, a ostatní zařízení zůstanou propojená.
+Answer Google's question in your browser. It needs a mouse or a keyboard.	Odpovězte na dotaz Googlu v prohlížeči. Je k tomu potřeba myš nebo klávesnice.
+Linked	Propojeno
+Linked to %1	Propojeno s %1
+Your saves, on every device linked to the same account. It opens your browser.	Vaše uložené pozice na každém zařízení propojeném se stejným účtem. Otevře se prohlížeč.
+Sync now	Synchronizovat nyní
+Syncing: %1 of %2	Synchronizace: %1 z %2
+Syncing	Synchronizace
+When the app starts, and before and after each game.	Při spuštění aplikace a před každou hrou i po ní.
+When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Když se hra hrála na dvou zařízeních bez synchronizace mezi nimi, vyhraje nejnovější pozice a druhá zůstane vedle s koncovkou .backup1.
+They only load where the core has the same version.	Načtou se jen tam, kde má jádro stejnou verzi.
+Version %1	Verze %1
+Credits and licenses	Autoři a licence
+Up	Nahoru
+Down	Dolů
+Left	Vlevo
+Right	Vpravo
+A on Nintendo 64	A na Nintendu 64
+B on Nintendo 64	B na Nintendu 64
+Z on Nintendo 64	Z na Nintendu 64
+Fast-forward (hold)	Rychle vpřed (držet)
+Fast-forward on/off	Rychle vpřed zap./vyp.
+Turbo (hold)	Turbo (držet)
+Next state slot	Další pozice stavu
+Screenshot	Snímek obrazovky
+Next video filter	Další filtr obrazu
+Pause	Pozastavit
+Next disc	Další disk
+Full screen	Celá obrazovka
+Key %1	Klávesa %1
+Left stick right	Levá páčka doprava
+Left stick left	Levá páčka doleva
+Left stick down	Levá páčka dolů
+Left stick up	Levá páčka nahoru
+Right stick right	Pravá páčka doprava
+Right stick left	Pravá páčka doleva
+Right stick down	Pravá páčka dolů
+Right stick up	Pravá páčka nahoru
+Left trigger	Levá spoušť
+Right trigger	Pravá spoušť
+Bottom (A, ✕)	Dolní (A, ✕)
+Right (B, ○)	Pravé (B, ○)
+Left (X, □)	Levé (X, □)
+Top (Y, △)	Horní (Y, △)
+Back, Share	Back, Share
+Guide, PS	Guide, PS
+Start, Options	Start, Options
+Left stick press	Stisk levé páčky
+Right stick press	Stisk pravé páčky
+Left shoulder	Levé horní tlačítko
+Right shoulder	Pravé horní tlačítko
+D-pad up	Směrový kříž nahoru
+D-pad down	Směrový kříž dolů
+D-pad left	Směrový kříž vlevo
+D-pad right	Směrový kříž vpravo
+Right paddle 1	Pravé pádlo 1
+Left paddle 1	Levé pádlo 1
+Right paddle 2	Pravé pádlo 2
+Left paddle 2	Levé pádlo 2
+Touchpad press	Stisk touchpadu
+Button %1	Tlačítko %1
+Add	Přidat
+Brings back the database's cheats you deleted. Yours aren't touched.	Vrátí cheaty z databáze, které jste smazali. Vaše vlastní zůstanou beze změny.
+Find more on GameHacking.org	Další najdete na GameHacking.org
+Delete the %1 selected cheats?	Smazat vybrané cheaty (%1)?
+Import cheats	Importovat cheaty
+All files	Všechny soubory
+This file can't be read: %1	Tento soubor nelze přečíst: %1
+No valid cheat codes found in this file.	V tomto souboru nejsou platné kódy.
+No new cheats found in this file.	V tomto souboru nejsou nové cheaty.
+Imported 1 cheat.	Importován 1 cheat.
+Imported %1 cheats.	Importované cheaty: %1.
+Skipped %1 that aren't valid codes.	Přeskočené neplatné kódy: %1.
+Export cheats	Exportovat cheaty
+Cheats exported.	Cheaty exportovány.
+The cheats couldn't be exported: %1	Cheaty se nepodařilo exportovat: %1
+This game's cheats file can't be read:	Soubor s cheaty této hry nelze přečíst:
+The cheats aren't in the database any more.	Cheaty už v databázi nejsou.
+The cheats for this game couldn't be downloaded. Check your connection and try again.	Cheaty pro tuto hru se nepodařilo stáhnout. Zkontrolujte připojení a zkuste to znovu.
+Gamepad	Ovladač
+Turbo on: %1	Turbo zapnuto: %1
+Turbo off: %1	Turbo vypnuto: %1
+%1 connected	Připojeno: %1
+%1 disconnected	Odpojeno: %1
+Insert coin	Vhodit minci
+Microphone	Mikrofon
+Close the console	Zaklapnout konzoli
+Button	Tlačítko
+Buttons	Tlačítka
+D-pad	Směrový kříž
+Left stick	Levá páčka
+Left stick, which moves the d-pad here	Levá páčka, která zde ovládá směrový kříž
+C buttons	Tlačítka C
+Right stick	Pravá páčka
+Keys on PlayStation and PSP	Klávesy na PlayStation a PSP
+Keys on Nintendo 64	Klávesy na Nintendu 64
+Game	Hra
+Save states	Uložené stavy
+Picture and sound	Obraz a zvuk
+Touch screen	Dotyková obrazovka
+Mouse	Myš
+On consoles without a stick, the left stick's keys move the d-pad.	Na konzolích bez páčky ovládají klávesy levé páčky směrový kříž.
+DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	Hry pro DOS dostávají všechny klávesy kromě té pro celou obrazovku: pro klávesy aplikace držte Ctrl (Ctrl+F1 pro nabídku).
+Change them in Tools > Settings > Controls.	Změníte je v Nástroje > Nastavení > Ovládání.
+Any console	Libovolná konzole
+Names as on	Názvy jako na
+Set every key back to its default, the shortcuts' too?	Vrátit všechny klávesy na výchozí, i ty pro zkratky?
+Set every button of %1 back to its default, the shortcuts' too?	Vrátit všechna tlačítka (%1) na výchozí, i ta pro zkratky?
+The keyboard has its default keys again.	Klávesnice má opět výchozí klávesy.
+The gamepad has its default buttons again.	Ovladač má opět výchozí tlačítka.
+Shortcuts	Zkratky
+Players	Hráči
+not used	nepoužito
+player %1	hráč %1
+No gamepad connected	Není připojen žádný ovladač
+Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Klikněte na tlačítko a pak stiskněte klávesu pro ně. Shift+kliknutí přidá druhou, kliknutí pravým ho nechá bez klávesy.
+Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Klávesy jsou na všech konzolích stejné, mění se jen názvy. PlayStation a PSP mají vlastní klávesy pro ✕ ○ □ △ a Nintendo 64 pro A, B a Z.
+What the app does while you play.	Co aplikace dělá, zatímco hrajete.
+This console doesn't have it	Tato konzole to nemá
+%1 has no key now.	%1 teď nemá klávesu.
+%1 has no gamepad button now.	%1 teď nemá tlačítko ovladače.
+This key can't be used. Press another, or Esc.	Tuto klávesu nelze použít. Stiskněte jinou nebo Esc.
+Ctrl and Alt are for the menus. Press another key, or Esc.	Ctrl a Alt slouží nabídkám. Stiskněte jinou klávesu nebo Esc.
+NeoBandit can't write to %1	NeoBandit nemůže zapisovat do %1
+Remove favorite	Odebrat z oblíbených
+The browser couldn't be opened.	Prohlížeč se nepodařilo otevřít.
+Google Drive wasn't linked.	Disk Google nebyl propojen.
+Done.	Hotovo.
+You can close this page and go back to NeoBandit.	Tuto stránku můžete zavřít a vrátit se do NeoBandit.
+Google didn't give access: %1	Google neposkytl přístup: %1
+Google Drive's answer wasn't understood.	Odpovědi Disku Google nebylo možné porozumět.
+Google's answer wasn't understood.	Odpovědi Googlu nebylo možné porozumět.
+Google asks you to link your account again.	Google vás žádá o opětovné propojení účtu.
+This file can't be opened:	Tento soubor nelze otevřít:
+This zip is damaged:	Tento zip je poškozený:
+The game couldn't be taken out of this zip:	Hru se nepodařilo z tohoto zipu rozbalit:
+This isn't a game NeoBandit can open:	NeoBandit nemůže otevřít tuto hru:
+No core for %1	Žádné jádro pro %1
+%1 min	%1 min
+%1 h %2 min	%1 h %2 min
+Last played %1	Naposledy hráno: %1
+Played %1	Odehráno: %1
+Downloading	Stahování
+Gamepad test	Test ovladače
+Connect a gamepad to try it here	Připojte ovladač a vyzkoušejte ho zde
+Keyboard %1	Klávesnice %1
+Your saves and settings are in this folder until it can:	Do té doby jsou vaše uložené pozice a nastavení v této složce:
+It starts again, as if it was turned off and on. What you haven't saved will be lost.	Začne znovu, jako by se vypnula a zapnula. Co jste neuložili, bude ztraceno.
+Grid of covers	Mřížka obalů
+Details next to the list	Podrobnosti vedle seznamu
+The full screen UI can't be drawn on this computer. The log says why.	Celoobrazovkové rozhraní nelze na tomto počítači zobrazit. Důvod je v protokolu.
+This folder can't be read: %1	Tuto složku nelze přečíst: %1
+The cheats couldn't be downloaded. Is there a connection?	Cheaty se nepodařilo stáhnout. Funguje připojení?
+The cheats are downloaded	Cheaty jsou staženy
+Google Drive couldn't be synced: %1	Disk Google se nepodařilo synchronizovat: %1
+Google Drive: %1 files couldn't be synced. The log says why.	Disk Google: nesynchronizované soubory: %1. Důvod je v protokolu.
+Google Drive: %1 sent, %2 received	Disk Google: odesláno %1, přijato %2
+Google Drive couldn't be linked:	Disk Google se nepodařilo propojit:
+This is the latest version.	Toto je nejnovější verze.
+NeoBandit %1 is available	Je k dispozici NeoBandit %1
+Open its page to download it? It opens your browser.	Otevřít stránku ke stažení? Otevře se prohlížeč.
+Open its page	Otevřít stránku
+Open its page to download it?	Otevřít stránku ke stažení?
+Updates couldn't be checked:	Aktualizace se nepodařilo zkontrolovat:
+File	Soubor
+Open game	Otevřít hru
+Recent games	Nedávné hry
+Add games folder	Přidat složku s hrami
+Rescan library	Obnovit knihovnu
+Saves from a folder	Uložené pozice ze složky
+Choose the other emulator's folder, or the one with its saves	Vyberte složku jiného emulátoru nebo tu s jeho uloženými pozicemi
+Saves from a ZIP file	Uložené pozice ze souboru ZIP
+Choose the ZIP file with the saves	Vyberte soubor ZIP s uloženými pozicemi
+ZIP files	Soubory ZIP
+RetroArch artwork	Obrázky z RetroArch
+Open the NeoBandit folder	Otevřít složku NeoBandit
+State %1	Stav %1
+Next	Další
+Bigger covers	Větší obaly
+Smaller covers	Menší obaly
+Toolbar	Panel nástrojů
+Full screen UI	Celoobrazovkové rozhraní
+Tools	Nástroje
+Rebuild library	Znovu sestavit knihovnu
+Keys	Klávesy
+Show the log	Zobrazit protokol
+None yet	Zatím žádné
+Play a game from anywhere	Spustit hru odkudkoli
+Start the game again	Začít hru znovu
+Change the disc	Vyměnit disk
+Fast	Rychle
+Filter	Filtr
+Keys and gamepad buttons	Klávesy a tlačítka ovladače
+Most played	Nejhranější
+Size of the covers	Velikost obalů
+Choose the folder with your games, or put them in this one:	Vyberte složku se svými hrami, nebo je dejte do této:
+Dropping a game here plays it.	Přetáhněte sem hru a zahrajte si ji.
+No games were found in your folders.	Ve vašich složkách nebyly nalezeny žádné hry.
+Nothing matches "%1".	Nic neodpovídá „%1“.
+Nothing here yet.	Zatím tu nic není.
+Play %1	Hrát %1
+Play the last game again	Znovu hrát poslední hru
+Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Všechny hry se znovu zkontrolují, což může chvíli trvat. Oblíbené, herní čas a uložené pozice zůstanou zachovány.
+Rebuild the library?	Znovu sestavit knihovnu?
+Rebuild	Sestavit znovu
+Close the game first: its saves are synced when it ends.	Nejprve zavřete hru: její pozice se synchronizují po ukončení.
+Skip	Přeskočit
+Choose RetroArch's folder, or its thumbnails folder	Vyberte složku RetroArch nebo jeho složku s miniaturami
+Importing artwork	Import obrázků
+There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	V této složce nejsou obrázky z RetroArch. Jsou ve složce „thumbnails“ programu RetroArch.
+Imported 1 picture.	Importován 1 obrázek.
+Imported %1 pictures.	Importované obrázky: %1.
+%1 were already here, and weren't replaced.	Už tu byly a nebyly nahrazeny: %1.
+%1 couldn't be copied. Is the disk full?	Nepodařilo se zkopírovat: %1. Je disk plný?
+Close the game first.	Nejprve zavřete hru.
+What they replace is kept next to them, as ".backup1".	Co nahradí, zůstane vedle jako „.backup1“.
+Import the saves and states in this place?	Importovat uložené pozice a stavy z tohoto místa?
+Some saves couldn't be written. Is the disk full?	Některé pozice se nepodařilo zapsat. Je disk plný?
+No saves were imported.	Nebyly importovány žádné uložené pozice.
+Imported: %1 saves and %2 states.	Importováno: pozice %1, stavy %2.
+%1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	Soubory, které nepatří žádnému známému systému: %1. Dejte je do složky s jeho názvem („gba“, „psx“...).
+%1 files were skipped: older copies, or a format that can't be used.	Přeskočené soubory: %1. Jde o starší kopie nebo formát, který nelze použít.
+The saves they replaced are kept next to them, as ".backup1".	Nahrazené pozice zůstaly vedle jako „.backup1“.
+State slot for gamepads	Pozice stavu pro ovladače
+State slot for %1	Pozice stavu pro %1
+Cheats changed	Cheaty změněny
+Cheats off	Cheaty vypnuty
+Cheats on: %1	Zapnuté cheaty: %1
+Show in its folder	Zobrazit ve složce
+It's saved first, and continues from here the next time.	Nejprve se uloží a příště bude pokračovat odsud.
+What you haven't saved will be lost.	Co jste neuložili, bude ztraceno.
+Close %1?	Zavřít %1?
+Getting your saves from Google Drive	Získávání uložených pozic z Disku Google
+Waiting for Google Drive	Čekání na Disk Google
+Starting %1	Spouštění: %1
+Menu	Nabídka
+Leave full screen	Ukončit celou obrazovku
+Which system is this game for?	Pro který systém je tato hra?
+Games in a folder named after their system ("PSX", "Dreamcast") open without asking.	Hry ve složce s názvem svého systému („PSX“, „Dreamcast“) se otevřou bez ptaní.
+State slot %1	Pozice stavu %1
+This game has a single disc	Tato hra má jen jeden disk
+This system has no fast-forward	Tento systém neumí rychle vpřed
+Sound on	Zvuk zapnut
+Earlier autosave %1	Dřívější automatické uložení %1
+Only for %1	Jen pro %1
+Looking for games: %1	Hledání her: %1
+Syncing with Google Drive	Synchronizace s Diskem Google
+Downloading cheats: %1 of %2	Stahování cheatů: %1 z %2
+Downloading covers: %1 of %2	Stahování obalů: %1 z %2
+The game isn't answering. Close it without saving?	Hra neodpovídá. Zavřít ji bez uložení?
+Sending your saves to Google Drive	Odesílání uložených pozic na Disk Google
+Add to %1	Přidat do %1
+Open in %1	Otevřít v %1
+The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Ovladač grafické karty přestal fungovat, proto byla hra zavřena.\nPokud se to bude opakovat, aktualizujte ovladač, nebo změňte, co kreslí hry, v Nastavení, Obraz a zvuk.
+Saved state %1	Stav %1 uložen
+State not saved	Stav nebyl uložen
+Loaded earlier autosave %1	Dřívější automatické uložení %1 načteno
+Earlier autosave %1 can't be loaded	Dřívější automatické uložení %1 nelze načíst
+Loaded autosave	Automatické uložení načteno
+Loaded state %1	Stav %1 načten
+State %1 can't be loaded	Stav %1 nelze načíst
+Screenshot saved	Snímek obrazovky uložen
+The screenshot couldn't be saved	Snímek obrazovky se nepodařilo uložit
+Starting	Spouštění
+Choosing OpenGL in Settings, Video and sound may help.	Může pomoci zvolit OpenGL v Nastavení, Obraz a zvuk.
+This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Grafický ovladač tohoto počítače nenabízí OpenGL 3.\nMůže pomoci jeho aktualizace.
+The graphics card's driver crashed, and the game was opened again	Ovladač grafické karty selhal a hra byla znovu otevřena
+The graphics card's driver crashed, but the game goes on	Ovladač grafické karty selhal, ale hra běží dál
+Paused	Pozastaveno
+Sound off	Zvuk vypnut
+Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Stiskněte tlačítko na ovladači nebo klávesu na klávesnici a uvidíte, která to je. Více jich může být stejný hráč.
+Press a button on a gamepad to see which one it is. Several can be the same player.	Stiskněte tlačítko na ovladači a uvidíte, který to je. Více jich může být stejný hráč.
+Keyboards	Klávesnice
+As above	Jako výše
+This game needs BIOS files:	Tato hra potřebuje soubory BIOS:
+Put them in	Dejte je do
+This game couldn't be started:	Tuto hru se nepodařilo spustit:
+The core is missing: %1	Chybí jádro: %1
+The game's save couldn't be written!	Uloženou pozici hry se nepodařilo zapsat!
+The game's save isn't the autosave's: starting from the save	Uložená pozice hry nepatří k automatickému uložení: spouští se z uložené pozice
+The autosave kept crashing: loading an older one	Automatické uložení stále padalo: načítá se starší
+The autosave kept crashing: starting without it	Automatické uložení stále padalo: spouští se bez něj
+Continuing from your autosave	Pokračuje se z automatického uložení
+Scale2x	Scale2x
+Medium	Střední
+Same as screen	Jako obrazovka
+FPS and speed	FPS a rychlost
+When a gamepad is on	Když je zapnutý ovladač
+Found	Nalezen
+Not needed	Není potřeba
+Required	Vyžadován
+Recommended	Doporučen
+Optional	Volitelný
+Add folder	Přidat složku
+Each system can have artwork of its own, in Filter and artwork.	Každý systém může mít vlastní obrázek, ve Filtr a obrázky.
+For every game at once	Pro všechny hry najednou
+Download artwork	Stáhnout obrázky
+Download cheats	Stáhnout cheaty
+Choose the folder for screenshots	Vyberte složku pro snímky obrazovky
+Screenshots folder	Složka snímků obrazovky
+Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Vaše uložené pozice na každém zařízení propojeném se stejným účtem: má je i aplikace pro Android. Jsou ve skryté složce NeoBandit na vašem Disku, jediné, kterou aplikace vidí.
+When	Kdy
+Answer Google's question in your browser.	Odpovězte na dotaz Googlu v prohlížeči.
+Not linked.	Nepropojeno.
+Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Hry pokračují tam, kde jste skončili. Po vypnutí začínají od začátku; co uložíte přímo ve hře, se vždy zachová.
+Gamepad rumble	Vibrace ovladače
+Window	Okno
+Start games in full screen	Spouštět hry na celou obrazovku
+They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	Skryjí se, když použijete klávesu nebo ovladač. Velikost a umístění jsou v nabídce hry, Upravit dotykové ovládání.
+Each system can have a filter of its own, in Filter and artwork.	Každý systém může mít vlastní filtr, ve Filtr a obrázky.
+On the keyboard: %1.	Na klávesnici: %1.
+In Core settings it can stay on, or be a pretend one that blows.	V Nastavení jader může zůstat zapnutý, nebo být simulovaný a foukat.
+Reset all video filters	Obnovit všechny filtry obrazu
+Set the video filter of every system back to Default?	Vrátit filtr obrazu všech systémů na Výchozí?
+Reset all artwork types	Obnovit všechny typy obrázků
+Set the artwork type of every system back to Default?	Vrátit typ obrázků všech systémů na Výchozí?
+Reset every system	Obnovit všechny systémy
+Set the core settings of every system back to their defaults?	Vrátit nastavení jader všech systémů na výchozí?
+Delete the shader cache (%1)	Smazat mezipaměť shaderů (%1)
+The shader cache is empty	Mezipaměť shaderů je prázdná
+Open the BIOS folder	Otevřít složku BIOS
+Right-click the autosave for the earlier ones.	Dřívější zobrazíte kliknutím pravým tlačítkem na automatické uložení.
+Arcade and Neo Geo	Arkády a Neo Geo
+Arcade	Arkády
+DOS computers	Počítače DOS
+Others	Ostatní
+By	Autor
+For	Pro
+Description	Popis
+30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 je lehčí a šetří baterii. Hry pro tyto konzole nepřesahují 60 (několik dosáhne 75) a rychle vpřed ukáže nejvýše 60. Rychlost hry se nikdy nemění.

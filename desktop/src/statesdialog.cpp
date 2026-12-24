@@ -17,6 +17,7 @@
 #include <algorithm>
 
 #include "theme.h"
+#include "translate.h"
 
 namespace app {
 
@@ -89,7 +90,7 @@ StatesDialog::StatesDialog(const std::vector<StateSlot>& states, bool toLoad, in
         : Veil(window), card(new QFrame), list(new QListWidget), states(states) {
     setAttribute(Qt::WA_DeleteOnClose);
     setWindowModality(Qt::WindowModal);
-    setWindowTitle(toLoad ? "Load state" : "Save state");
+    setWindowTitle(toLoad ? tl("Load state") : tl("Save state"));
     card->setObjectName("card");
     auto* title = new QLabel(windowTitle());
     auto font = title->font();
@@ -99,7 +100,7 @@ StatesDialog::StatesDialog(const std::vector<StateSlot>& states, bool toLoad, in
     auto* close = new QToolButton;
     close->setIcon(icon("close"));
     close->setFocusPolicy(Qt::NoFocus);
-    close->setToolTip("Close");
+    close->setToolTip(tl("Close"));
     connect(close, &QToolButton::clicked, this, &QDialog::reject);
 
     // As big as the window lets them.
@@ -144,7 +145,7 @@ StatesDialog::StatesDialog(const std::vector<StateSlot>& states, bool toLoad, in
     if (std::ranges::any_of(states, [](const auto& state) { return !state.earlier.empty(); })) {
         list->setContextMenuPolicy(Qt::CustomContextMenu);
         connect(list, &QWidget::customContextMenuRequested, this, &StatesDialog::showEarlier);
-        auto* hint = new QLabel("Right-click the autosave for the earlier ones.");
+        auto* hint = new QLabel(tl("Right-click the autosave for the earlier ones."));
         hint->setForegroundRole(QPalette::PlaceholderText);
         hint->setContentsMargins(MARGIN, 0, 0, 0);
         inside->addWidget(hint);

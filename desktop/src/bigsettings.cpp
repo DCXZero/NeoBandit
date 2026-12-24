@@ -21,6 +21,7 @@
 #include "saves/saves.h"
 #include "texts.h"
 #include "theme.h"
+#include "translate.h"
 #include "vulkanwindow.h"
 
 // The settings of the full-screen UI: the same as those of the settings' window, but for what is only the desktop version's.
@@ -32,14 +33,14 @@ namespace app {
 
 namespace {
 
-const QString NATIVE_NOTE = "They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.";
+constexpr const char* NATIVE_NOTE = later("They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.");
 
 QString native(const std::string& path) { return QDir::toNativeSeparators(QString::fromStdString(path)); }
 
 /** A key's or button's name, with words for PlayStation's signs: the font has none. */
 QString written(bool keyboard, int code) {
     auto name = codeName(keyboard, code);
-    for (const auto& [sign, word] : {std::pair(u'\u2715', "Cross"), {u'\u25CB', "Circle"}, {u'\u25A1', "Square"}, {u'\u25B3', "Triangle"}}) name.replace(QChar(sign), QString(word));
+    for (const auto& [sign, word] : {std::pair(u'\u2715', later("Cross")), {u'\u25CB', later("Circle")}, {u'\u25A1', later("Square")}, {u'\u25B3', later("Triangle")}}) name.replace(QChar(sign), tl(word));
     return name;
 }
 
@@ -58,72 +59,76 @@ BigScreen::Page BigScreen::categoryPage(int chosen, Surface on) {
 }
 
 BigScreen::Page BigScreen::allSettingsPage(Surface on) {
-    Page page {.title = "Settings"};
+    Page page {.title = tls("Settings")};
     // The controls are in the menu itself.
     const std::pair<int, const char*> all[] = {{0, "settings"}, {1, "games"}, {2, "filter"}, {3, "play"}, {5, "save"}};
     for (const auto& [number, icon] : all) {
         page.rows.push_back(link(QString::fromStdString(categoryPage(number, on).title), [this, number, on] { open(on, [this, number, on] { return categoryPage(number, on); }); }, icon));
     }
     if (window.playingSystem != nullptr && !coreSettings(*window.playingSystem).empty()) {
-        page.rows.insert(page.rows.begin(), link("Core settings", [this, on, system = window.playingSystem] { open(on, [this, on, system] { return corePage(*system, on); }); }, "games", systemName(*window.playingSystem)));
+        page.rows.insert(page.rows.begin(), link(tl("Core settings"), [this, on, system = window.playingSystem] { open(on, [this, on, system] { return corePage(*system, on); }); }, "games", systemName(*window.playingSystem)));
     }
     return page;
 }
 
 BigScreen::Page BigScreen::generalPage(Surface on) {
     auto& settings = window.settings;
-    Page page {.title = "General"};
-    page.rows.push_back(heading("Look"));
-    page.rows.push_back(choice(on, "Theme", {{"system", "Follow system"}, {"light", "Light"}, {"dark", "Dark"}, {"black", "OLED Black"}}, settings.theme(), [this](const QVariant& theme) {
+    Page page {.title = tls("General")};
+    page.rows.push_back(heading(tl("Appearance")));
+    Choices all {{QString(), tl("Follow system")}};
+    for (const auto& [id, name] : languages()) all.emplace_back(id, name);
+    page.rows.push_back(choice(on, text("settings_title_language"), all, settings.language(), [this](const QVariant& language) { window.settings.setLanguage(language.toString()); }));
+    page.rows.back().detail = tls("The language changes the next time NeoBandit starts.");
+    page.rows.push_back(choice(on, tl("Theme"), {{"system", tl("Follow system")}, {"light", tl("Light")}, {"dark", tl("Dark")}, {"black", tl("OLED Black")}}, settings.theme(), [this](const QVariant& theme) {
         window.settings.setTheme(theme.toString());
         window.updateTheme();
     }));
     Choices names;
     std::vector<QColor> samples;
     if (systemHasAccent()) {
-        names.emplace_back("system", "Follow system");
+        names.emplace_back("system", tl("Follow system"));
         samples.emplace_back();
     }
     for (const auto& [id, name, sample] : accentColors()) {
         names.emplace_back(id, name);
         samples.push_back(sample);
     }
-    auto color = choice(on, "App color", names, accentInUse(settings.accentColor()), [this](const QVariant& id) {
+    auto color = choice(on, tl("App color"), names, accentInUse(settings.accentColor()), [this](const QVariant& id) {
         window.settings.setAccentColor(id.toString());
         window.updateTheme();
     });
     for (size_t i = 0; i < samples.size(); i++) if (samples[i].isValid()) color.choices[i].color = bigscreen::solid(samples[i].rgb() & 0xffffff);
     page.rows.push_back(std::move(color));
-    auto tint = toggle(on, "Tint the background with the app color", settings.backgroundTint(), [this](bool now) {
+    auto tint = toggle(on, tl("Tint the background with the app color"), settings.backgroundTint(), [this](bool now) {
         window.settings.setBackgroundTint(now);
         window.updateTheme();
     });
     tint.disabled = settings.theme() == "black";
     page.rows.push_back(std::move(tint));
 
-    page.rows.push_back(heading("Start"));
-    page.rows.push_back(choice(on, "Start in the full screen UI", {{0, bigScreenStarts()[0]}, {1, bigScreenStarts()[1]}, {2, bigScreenStarts()[2]}}, settings.startBigScreen(),
+    page.rows.push_back(heading(tl("When the app starts")));
+    page.rows.push_back(choice(on, tl("Start in the full screen UI"), {{0, bigScreenStarts()[0]}, {1, bigScreenStarts()[1]}, {2, bigScreenStarts()[2]}}, settings.startBigScreen(),
                                [this](const QVariant& when) { window.settings.setStartBigScreen(when.toInt()); }));
-    page.rows.push_back(toggle(on, "Open the last game when the app starts", settings.openLastGame(), [this](bool now) { window.settings.setOpenLastGame(now); }));
+    page.rows.push_back(toggle(on, tl("Open the last game when the app starts"), settings.openLastGame(), [this](bool now) { window.settings.setOpenLastGame(now); }));
 
-    page.rows.push_back(heading("Screenshots"));
+    page.rows.push_back(heading(tl("Screenshots")));
     const auto setScreenshots = [this, on](const QString& folder) {
         window.settings.setScreenshots(folder);
         window.updatePlay();
         show(on);
     };
-    auto folder = link("Folder", [this, on, setScreenshots] { browse(on, "Folder for screenshots", {}, setScreenshots); });
+    auto folder = link(tl("Folder"), [this, on, setScreenshots] { browse(on, tl("Folder for screenshots"), {}, setScreenshots); });
     folder.detail = QDir::toNativeSeparators(settings.screenshots()).toStdString();
     page.rows.push_back(std::move(folder));
-    page.rows.push_back(action("Use the default folder", [setScreenshots] { setScreenshots({}); }));
+    page.rows.push_back(action(tl("Use the default folder"), [setScreenshots] { setScreenshots({}); }));
 
-    page.rows.push_back(heading("Updates"));
-    page.rows.push_back(choice(on, "Check for updates", {{0, "Never"}, {1, "Daily"}, {7, "Weekly"}, {30, "Monthly"}}, settings.updateDays(), [this](const QVariant& days) { window.settings.setUpdateDays(days.toInt()); }));
-    page.rows.push_back(action("Check now", [this] { window.checkForUpdates(true); }));
+    page.rows.push_back(heading(tl("Updates")));
+    page.rows.push_back(choice(on, tl("Check for updates"), {{0, tl("Never")}, {1, tl("Daily")}, {7, tl("Weekly")}, {30, tl("Monthly")}}, settings.updateDays(), [this](const QVariant& days) { window.settings.setUpdateDays(days.toInt()); }));
+    page.rows.push_back(action(tl("Check now"), [this] { window.checkForUpdates(true); }));
 
     page.rows.push_back(heading(""));
-    auto reset = action("Reset all settings", [this] {
-        ask("Reset all settings", "Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.", "Reset", [this] {
+    auto reset = action(tl("Reset all settings"), [this] {
+        ask(tl("Reset all settings"), tl("Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept."), tl("Reset"), [this] {
             window.resetSettings();
             refresh();
         });
@@ -135,62 +140,62 @@ BigScreen::Page BigScreen::generalPage(Surface on) {
 
 BigScreen::Page BigScreen::libraryPage(Surface on) {
     auto& settings = window.settings;
-    Page page {.title = "Library"};
-    page.rows.push_back(heading("Games folders"));
+    Page page {.title = tls("Library")};
+    page.rows.push_back(heading(tl("Games folders")));
     for (const auto& folder : settings.gameFolders()) {
         auto row = action(QDir::toNativeSeparators(folder), [this, on, folder] {
-            ask("Remove this folder?", QDir::toNativeSeparators(folder) + "\n\nNo file is deleted, and favorites and play time are kept.", "Remove", [this, on, folder] {
+            ask(tl("Remove this folder?"), QDir::toNativeSeparators(folder) + "\n\n" + tl("Removing a folder here doesn't delete any file, and favorites and play time are kept."), tl("Remove"), [this, on, folder] {
                 auto all = window.settings.gameFolders();
                 all.removeAll(folder);
                 window.settings.setGameFolders(all);
                 window.rescan();
                 show(on);
             });
-        }, "open", "Remove");
+        }, "open", tl("Remove"));
         page.rows.push_back(std::move(row));
     }
-    page.rows.push_back(link("Add a folder", [this, on] {
-        browse(on, "Choose your games folder", {}, [this, on](const QString& folder) {
+    page.rows.push_back(link(tl("Add a folder"), [this, on] {
+        browse(on, tl("Choose your games folder"), {}, [this, on](const QString& folder) {
             window.addFolder(folder);
             show(on);
         });
     }));
-    page.rows.push_back(action("Look for new games", [this] {
+    page.rows.push_back(action(tl("Look for new games"), [this] {
         window.rescan();
-        toast("Looking for games...");
+        toast(tl("Looking for games..."));
     }));
-    page.rows.push_back(action("Rebuild the library", [this] { window.rebuildLibrary(); }));
-    page.rows.push_back(note("Games in " + native(window.data.roms()) + ", and in folders inside these, are found too. Those in a folder named after their system (\"PSX\", \"Dreamcast\", \"FBNeo\"...) are always recognized."));
+    page.rows.push_back(action(tl("Rebuild the library"), [this] { window.rebuildLibrary(); }));
+    page.rows.push_back(note(tl("Games in %1, and in folders inside these, are found too. Those in a folder named after their system (\"PSX\", \"Dreamcast\", \"FBNeo\"...) are always recognized.").arg(native(window.data.roms()))));
 
-    page.rows.push_back(heading("Artwork"));
+    page.rows.push_back(heading(tl("Artwork")));
     Choices kinds;
-    for (const auto& kind : artworks()) kinds.emplace_back(kind.id, kind.name);
-    page.rows.push_back(choice(on, "Type", kinds, settings.artwork(), [this](const QVariant& id) {
+    for (const auto& kind : artworks()) kinds.emplace_back(kind.id, tl(kind.name));
+    page.rows.push_back(choice(on, tl("Artwork type"), kinds, settings.artwork(), [this](const QVariant& id) {
         window.settings.setArtwork(id.toString());
         window.updateCovers();
     }));
-    page.rows.push_back(toggle(on, "Download it as games are shown", settings.downloadCovers(), [this](bool now) {
+    page.rows.push_back(toggle(on, tl("Download it as games are shown"), settings.downloadCovers(), [this](bool now) {
         window.settings.setDownloadCovers(now);
         window.updateCovers();
     }));
-    page.rows.push_back(action("Download all artwork", [this] {
+    page.rows.push_back(action(tl("Download all artwork"), [this] {
         window.covers.downloadAll(window.library.games());
-        toast("Downloading artwork...");
+        toast(tl("Downloading artwork..."));
     }));
-    page.rows.push_back(action("Download all cheats", [this] {
+    page.rows.push_back(action(tl("Download all cheats"), [this] {
         window.cheatDownloads.start(window.library.games());
-        toast("Downloading cheats...");
+        toast(tl("Downloading cheats..."));
     }));
-    page.rows.push_back(link("Filter and artwork of each system", [this, on] {
-        open(on, [this, on] { return systemsPage("Filter and artwork", on, [this](const auto& system, Surface where) { return systemLookPage(system, where); }); });
+    page.rows.push_back(link(tl("Filter and artwork of each system"), [this, on] {
+        open(on, [this, on] { return systemsPage(tl("Filter and artwork"), on, [this](const auto& system, Surface where) { return systemLookPage(system, where); }); });
     }));
 
-    page.rows.push_back(heading("From other emulators"));
-    page.rows.push_back(link("Import saves", [this, on] { browse(on, "The other emulator's folder, or a ZIP file", {"zip"}, [this](const QString& source) { window.importSaves(source); }); }));
-    page.rows.push_back(link("Import RetroArch artwork", [this, on] { browse(on, "RetroArch's folder, or its thumbnails folder", {}, [this](const QString& folder) { window.importCoversFrom(folder); }); }));
+    page.rows.push_back(heading(tl("From other emulators")));
+    page.rows.push_back(link(tl("Import saves"), [this, on] { browse(on, tl("The other emulator's folder, or a ZIP file"), {"zip"}, [this](const QString& source) { window.importSaves(source); }); }));
+    page.rows.push_back(link(tl("Import RetroArch artwork"), [this, on] { browse(on, "RetroArch's folder, or its thumbnails folder", {}, [this](const QString& folder) { window.importCoversFrom(folder); }); }));
 
     page.rows.push_back(heading("BIOS"));
-    page.rows.push_back(link("BIOS files", [this, on] { open(on, [this] { return biosPage(); }); }));
+    page.rows.push_back(link(tl("BIOS files"), [this, on] { open(on, [this] { return biosPage(); }); }));
     return page;
 }
 
@@ -202,13 +207,13 @@ BigScreen::Page BigScreen::videoPage(Surface on) {
             window.updatePlay();
         };
     };
-    Page page {.title = "Video and sound"};
-    page.rows.push_back(heading("Picture"));
+    Page page {.title = tls("Video and sound")};
+    page.rows.push_back(heading(tl("Picture")));
     Choices filters, qualities, modes, limits;
     for (const auto& [id, name] : videoFilters()) filters.emplace_back(id, name);
     for (int i = 0; i < int(hdQualities().size()); i++) qualities.emplace_back(i, hdQualities()[i]);
-    page.rows.push_back(choice(on, "Video filter", filters, settings.filter(), change([](Settings& to, const QVariant& id) { to.setFilter(id.toString()); })));
-    page.rows.push_back(choice(on, "HD mode quality", qualities, settings.hdQuality(), change([](Settings& to, const QVariant& quality) { to.setHdQuality(quality.toInt()); })));
+    page.rows.push_back(choice(on, tl("Video filter"), filters, settings.filter(), change([](Settings& to, const QVariant& id) { to.setFilter(id.toString()); })));
+    page.rows.push_back(choice(on, tl("HD mode quality"), qualities, settings.hdQuality(), change([](Settings& to, const QVariant& quality) { to.setHdQuality(quality.toInt()); })));
     page.rows.push_back(note(text("video_filter_warning"), true));
     auto immersive = toggle(on, text("settings_title_immersive_mode"), settings.immersive(), [this](bool now) {
         window.settings.setImmersive(now);
@@ -216,12 +221,12 @@ BigScreen::Page BigScreen::videoPage(Surface on) {
     });
     immersive.detail = text("settings_description_immersive_mode").toStdString();
     page.rows.push_back(std::move(immersive));
-    page.rows.push_back(link("Filter and artwork of each system", [this, on] {
-        open(on, [this, on] { return systemsPage("Filter and artwork", on, [this](const auto& system, Surface where) { return systemLookPage(system, where); }); });
+    page.rows.push_back(link(tl("Filter and artwork of each system"), [this, on] {
+        open(on, [this, on] { return systemsPage(tl("Filter and artwork"), on, [this](const auto& system, Surface where) { return systemLookPage(system, where); }); });
     }));
 
-    page.rows.push_back(heading("Graphics"));
-    page.rows.push_back(choice(on, "Graphics API", {{false, "OpenGL"}, {true, "Vulkan"}}, settings.vulkan(), change([](Settings& to, const QVariant& vulkan) { to.setVulkan(vulkan.toBool()); })));
+    page.rows.push_back(heading(tl("Graphics")));
+    page.rows.push_back(choice(on, tl("Graphics API"), {{false, "OpenGL"}, {true, "Vulkan"}}, settings.vulkan(), change([](Settings& to, const QVariant& vulkan) { to.setVulkan(vulkan.toBool()); })));
     if (!cardsKnown) {
         // Asking the drivers may take a moment.
         cardsKnown = true;
@@ -234,32 +239,32 @@ BigScreen::Page BigScreen::videoPage(Surface on) {
             });
         });
     }
-    Choices choices {{QString(), "Automatic"}};
+    Choices choices {{QString(), tl("Automatic")}};
     for (const auto& name : cards) choices.emplace_back(name, name);
     if (const auto chosen = settings.graphicsCard(); !chosen.isEmpty() && !cards.contains(chosen)) choices.emplace_back(chosen, chosen);
-    auto card = choice(on, "Graphics card", choices, settings.graphicsCard(), change([](Settings& to, const QVariant& name) { to.setGraphicsCard(name.toString()); }));
+    auto card = choice(on, tl("Graphics card"), choices, settings.graphicsCard(), change([](Settings& to, const QVariant& name) { to.setGraphicsCard(name.toString()); }));
     card.disabled = !settings.vulkan();
     page.rows.push_back(std::move(card));
-    page.rows.push_back(note(NATIVE_NOTE));
+    page.rows.push_back(note(tl(NATIVE_NOTE)));
 
-    page.rows.push_back(heading("Frame rate"));
+    page.rows.push_back(heading(tl("Frame rate")));
     for (const int fps : maxFpsChoices()) limits.emplace_back(fps, maxFpsName(fps));
     for (int i = 0; i < int(fpsModes().size()); i++) modes.emplace_back(i, fpsModes()[i]);
-    page.rows.push_back(choice(on, "Max FPS", limits, settings.maxFps(), change([](Settings& to, const QVariant& fps) { to.setMaxFps(fps.toInt()); })));
-    page.rows.push_back(choice(on, "Show FPS", modes, settings.fpsMode(), change([](Settings& to, const QVariant& mode) { to.setFpsMode(mode.toInt()); })));
-    page.rows.push_back(choice(on, "Place of the FPS", {{false, "Top left"}, {true, "Top right"}}, settings.fpsOnRight(), change([](Settings& to, const QVariant& right) { to.setFpsOnRight(right.toBool()); })));
+    page.rows.push_back(choice(on, tl("Max FPS"), limits, settings.maxFps(), change([](Settings& to, const QVariant& fps) { to.setMaxFps(fps.toInt()); })));
+    page.rows.push_back(choice(on, tl("Show FPS"), modes, settings.fpsMode(), change([](Settings& to, const QVariant& mode) { to.setFpsMode(mode.toInt()); })));
+    page.rows.push_back(choice(on, tl("Place of the FPS"), {{false, tl("Top left")}, {true, tl("Top right")}}, settings.fpsOnRight(), change([](Settings& to, const QVariant& right) { to.setFpsOnRight(right.toBool()); })));
 
-    page.rows.push_back(heading("Sound"));
-    page.rows.push_back(slider("Volume", settings.volume(), [this](int volume) {
+    page.rows.push_back(heading(tl("Sound")));
+    page.rows.push_back(slider(tl("Volume"), settings.volume(), [this](int volume) {
         window.settings.setVolume(volume);
         window.updatePlay();
     }));
-    Choices inputs {{QString::fromStdString(DEFAULT_MICROPHONE), "Follow system"}, {QString::fromStdString(NO_MICROPHONE), "Off"}};
+    Choices inputs {{QString::fromStdString(DEFAULT_MICROPHONE), tl("Follow system")}, {QString::fromStdString(NO_MICROPHONE), tl("Off")}};
     for (const auto& name : microphones()) inputs.emplace_back(QString::fromStdString(name), QString::fromStdString(name));
     const auto chosen = settings.microphone();
-    if (std::ranges::none_of(inputs, [&](const auto& input) { return input.first == chosen; })) inputs.emplace_back(chosen, chosen + " (not connected)");
-    auto microphone = choice(on, "Microphone", inputs, chosen, change([](Settings& to, const QVariant& name) { to.setMicrophone(name.toString()); }));
-    microphone.detail = "For Nintendo DS games. They only hear it while you hold L2.";
+    if (std::ranges::none_of(inputs, [&](const auto& input) { return input.first == chosen; })) inputs.emplace_back(chosen, tl("%1 (not connected)").arg(chosen));
+    auto microphone = choice(on, tl("Microphone"), inputs, chosen, change([](Settings& to, const QVariant& name) { to.setMicrophone(name.toString()); }));
+    microphone.detail = tls("For Nintendo DS games. They only hear it while you hold L2.");
     page.rows.push_back(std::move(microphone));
     return page;
 }
@@ -272,25 +277,25 @@ BigScreen::Page BigScreen::gamesPage(Surface on) {
             window.updatePlay();
         };
     };
-    Page page {.title = "Games"};
-    page.rows.push_back(heading("Autosave"));
-    auto save = toggle(on, "Autosave on exit", settings.autoSave(), change([](Settings& to, bool now) { to.setAutoSave(now); }));
-    save.detail = "Games continue from where you left them. What you save inside the game is always kept.";
+    Page page {.title = tls("Games")};
+    page.rows.push_back(heading(tl("Autosave")));
+    auto save = toggle(on, tl("Autosave on exit"), settings.autoSave(), change([](Settings& to, bool now) { to.setAutoSave(now); }));
+    save.detail = tls("Games continue from where you left them. What you save inside the game is always kept.");
     page.rows.push_back(std::move(save));
-    Choices minutes {{0, "Off"}};
-    for (int i = 5; i <= 30; i += 5) minutes.emplace_back(i, QString("Every %1 minutes").arg(i));
-    page.rows.push_back(choice(on, "While playing", minutes, settings.autoSaveMinutes(), change([](Settings& to, const QVariant& value) { to.setAutoSaveMinutes(value.toInt()); })));
-    page.rows.push_back(heading("Fast-forward"));
-    page.rows.push_back(choice(on, "Speed", {{2, "x2"}, {4, "x4"}, {6, "x6"}, {8, "x8"}}, settings.fastForwardSpeed(), change([](Settings& to, const QVariant& speed) { to.setFastForwardSpeed(speed.toInt()); })));
-    page.rows.push_back(choice(on, "Sound", {{"normal", "Normal"}, {"lower", "Lower volume"}, {"mute", "Mute"}}, settings.fastForwardSound(),
+    Choices minutes {{0, tl("Off")}};
+    for (int i = 5; i <= 30; i += 5) minutes.emplace_back(i, tl("Every %1 minutes").arg(i));
+    page.rows.push_back(choice(on, tl("While playing"), minutes, settings.autoSaveMinutes(), change([](Settings& to, const QVariant& value) { to.setAutoSaveMinutes(value.toInt()); })));
+    page.rows.push_back(heading(tl("Fast-forward")));
+    page.rows.push_back(choice(on, tl("Speed"), {{2, "x2"}, {4, "x4"}, {6, "x6"}, {8, "x8"}}, settings.fastForwardSpeed(), change([](Settings& to, const QVariant& speed) { to.setFastForwardSpeed(speed.toInt()); })));
+    page.rows.push_back(choice(on, tl("Sound"), {{"normal", tl("Normal")}, {"lower", tl("Lower volume")}, {"mute", tl("Mute")}}, settings.fastForwardSound(),
                                change([](Settings& to, const QVariant& sound) { to.setFastForwardSound(sound.toString()); })));
-    auto lower = slider("Lower volume", settings.fastForwardVolume(), change([](Settings& to, int volume) { to.setFastForwardVolume(volume); }));
+    auto lower = slider(tl("Lower volume"), settings.fastForwardVolume(), change([](Settings& to, int volume) { to.setFastForwardVolume(volume); }));
     lower.disabled = settings.fastForwardSound() != "lower";
     page.rows.push_back(std::move(lower));
-    page.rows.push_back(heading("Other"));
-    page.rows.push_back(toggle(on, "Pause on focus loss", settings.pauseInBackground(), change([](Settings& to, bool now) { to.setPauseInBackground(now); })));
-    page.rows.push_back(link("Core settings", [this, on] {
-        open(on, [this, on] { return systemsPage("Core settings", on, [this](const auto& system, Surface where) { return corePage(system, where); }); });
+    page.rows.push_back(heading(tl("Other")));
+    page.rows.push_back(toggle(on, tl("Pause on focus loss"), settings.pauseInBackground(), change([](Settings& to, bool now) { to.setPauseInBackground(now); })));
+    page.rows.push_back(link(tl("Core settings"), [this, on] {
+        open(on, [this, on] { return systemsPage(tl("Core settings"), on, [this](const auto& system, Surface where) { return corePage(system, where); }); });
     }));
     return page;
 }
@@ -300,7 +305,7 @@ BigScreen::Page BigScreen::gamesPage(Surface on) {
 BigScreen::Page BigScreen::systemsPage(const QString& title, Surface on, const std::function<Page(const catalog::GameSystem&, Surface)>& make) {
     Page page {.title = title.toStdString()};
     for (const auto& maker : systemsByMaker()) {
-        page.rows.push_back(heading(maker.name));
+        page.rows.push_back(heading(tl(maker.name)));
         for (const auto* system : maker.systems) {
             if (system == window.playingSystem) page.start = int(page.rows.size());
             page.rows.push_back(link(systemName(*system), [this, on, system, make] { open(on, [on, system, make] { return make(*system, on); }); }));
@@ -311,19 +316,19 @@ BigScreen::Page BigScreen::systemsPage(const QString& title, Surface on, const s
 
 BigScreen::Page BigScreen::systemLookPage(const catalog::GameSystem& system, Surface on) {
     const auto id = QString::fromStdString(system.dbName);
-    Page page {.title = systemName(system).toStdString(), .subtitle = "Filter and artwork"};
-    Choices filters {{QString(), "Default"}}, kinds {{QString(), "Default"}};
+    Page page {.title = systemName(system).toStdString(), .subtitle = tls("Filter and artwork")};
+    Choices filters {{QString(), tl("Default")}}, kinds {{QString(), tl("Default")}};
     for (const auto& [filter, name] : videoFilters()) filters.emplace_back(filter, name);
-    for (const auto& kind : artworks()) kinds.emplace_back(kind.id, kind.name);
-    page.rows.push_back(choice(on, "Video filter", filters, window.settings.systemFilter(id), [this, id](const QVariant& filter) {
+    for (const auto& kind : artworks()) kinds.emplace_back(kind.id, tl(kind.name));
+    page.rows.push_back(choice(on, tl("Video filter"), filters, window.settings.systemFilter(id), [this, id](const QVariant& filter) {
         window.settings.setSystemFilter(id, filter.toString());
         window.updatePlay();
     }));
-    page.rows.push_back(choice(on, "Artwork", kinds, window.settings.systemArtwork(id), [this, id](const QVariant& kind) {
+    page.rows.push_back(choice(on, tl("Artwork"), kinds, window.settings.systemArtwork(id), [this, id](const QVariant& kind) {
         window.settings.setSystemArtwork(id, kind.toString());
         window.updateCovers();
     }));
-    page.rows.push_back(note("Default is the filter in Video and sound, and the artwork in Library."));
+    page.rows.push_back(note(tl("Default is the filter in Video and sound, and the artwork in Library.")));
     page.rows.push_back(note(text("video_filter_warning"), true));
     return page;
 }
@@ -341,9 +346,9 @@ void BigScreen::resetCore(const catalog::GameSystem& system) {
 
 BigScreen::Page BigScreen::corePage(const catalog::GameSystem& system, Surface on) {
     const auto& core = system.cores.front().coreId;
-    Page page {.title = systemName(system).toStdString(), .subtitle = "Core settings"};
+    Page page {.title = systemName(system).toStdString(), .subtitle = tls("Core settings")};
     const auto all = coreSettings(system);
-    if (all.empty()) page.rows.push_back(note("It has none."));
+    if (all.empty()) page.rows.push_back(note(tl("It has none.")));
     bool anyRestart = false;
     int section = all.empty() ? 0 : all.front().setting.section;
     const auto cache = lemuroid::saves::shaderCache(core);
@@ -376,13 +381,13 @@ BigScreen::Page BigScreen::corePage(const catalog::GameSystem& system, Surface o
         qint64 size = 0;
         QDirIterator files(folder, QDir::Files | QDir::Hidden, QDirIterator::Subdirectories);
         while (files.hasNext()) size += files.nextFileInfo().size();
-        auto clear = action("Delete the shader cache", [this, on, folder] {
-            if (!QDir(folder).removeRecursively()) tell("The shader cache couldn't be deleted:\n" + QDir::toNativeSeparators(folder));
+        auto clear = action(tl("Delete the shader cache"), [this, on, folder] {
+            if (!QDir(folder).removeRecursively()) tell(tl("The shader cache couldn't be deleted:") + '\n' + QDir::toNativeSeparators(folder));
             show(on);
-        }, {}, size > 0 ? QLocale().formattedDataSize(size, 1, QLocale::DataSizeTraditionalFormat) : QString("Empty"));
+        }, {}, size > 0 ? QLocale().formattedDataSize(size, 1, QLocale::DataSizeTraditionalFormat) : tl("Empty"));
         clear.disabled = size == 0 || busy;
         page.rows.push_back(std::move(clear));
-        if (busy) page.rows.push_back(note("Close the game to delete it."));
+        if (busy) page.rows.push_back(note(tl("Close the game to delete it.")));
     }
     if (core == "MELONDS") {
         page.rows.push_back(heading(""));
@@ -398,11 +403,11 @@ BigScreen::Page BigScreen::corePage(const catalog::GameSystem& system, Surface o
         row.detail = text("core_settings_ds_username_description").toStdString();
         page.rows.push_back(std::move(row));
     }
-    if (anyRestart) page.rows.push_back(note("* Needs a game restart", true));
+    if (anyRestart) page.rows.push_back(note("* " + tl("Needs a game restart"), true));
     if (!all.empty()) {
         page.rows.push_back(heading(""));
-        page.rows.push_back(action("Reset this system", [this, on, &system] {
-            ask("Reset this system", "Set the core settings of " + systemName(system) + " back to their defaults?", "Reset", [this, on, &system] {
+        page.rows.push_back(action(tl("Reset this system"), [this, on, &system] {
+            ask(tl("Reset this system"), tl("Set the core settings of %1 back to their defaults?").arg(systemName(system)), tl("Reset"), [this, on, &system] {
                 resetCore(system);
                 show(on);
             });
@@ -415,22 +420,22 @@ void BigScreen::askForFilter(const std::string& coreId) {
     const auto advice = filterAdvice(window.settings, coreId);
     if (!advice) return;
     open(Surface::Popup, [this, advice] {
-        Page page {.title = "Video filter", .subtitle = advice->message.toStdString()};
-        for (const auto& [id, name] : {std::pair<QString, QString> {"smooth", "Smooth"}, {"sharp", "Sharp"}}) {
+        Page page {.title = tls("Video filter"), .subtitle = advice->message.toStdString()};
+        for (const auto& [id, name] : {std::pair<QString, QString> {"smooth", tl("Smooth")}, {"sharp", tl("Sharp")}}) {
             page.rows.push_back(action(name, [this, advice, id = id] {
                 for (const auto& system : advice->systems) window.settings.setSystemFilter(system, id);
                 window.updatePlay();
                 goBack(Surface::Popup);
             }));
         }
-        page.rows.push_back(action("Keep it", [this] { goBack(Surface::Popup); }));
+        page.rows.push_back(action(tl("Keep it"), [this] { goBack(Surface::Popup); }));
         return page;
     });
 }
 
 BigScreen::Page BigScreen::biosPage() {
-    Page page {.title = "BIOS files"};
-    page.rows.push_back(note("Put them in " + native(window.data.bios()) + " or in any of your games folders, then look for new games. Only some systems need them."));
+    Page page {.title = tls("BIOS files")};
+    page.rows.push_back(note(tl("Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.").arg(native(window.data.bios()))));
     for (const auto& file : biosFiles(window.data)) {
         auto row = action(file.name, {}, {}, file.stateName());
         row.detail = (file.system + (file.description.isEmpty() ? "" : " · " + file.description)).toStdString();
@@ -445,13 +450,13 @@ BigScreen::Page BigScreen::biosPage() {
 
 BigScreen::Page BigScreen::controlsPage(Surface on) {
     auto& settings = window.settings;
-    Page page {.title = "Controls"};
-    page.rows.push_back(heading("Who plays with what"));
+    Page page {.title = tls("Controls")};
+    page.rows.push_back(heading(tl("Who plays with what")));
     const auto player = [&](const QString& name, const QString& automatic, std::optional<int> now, std::function<void(std::optional<int>)> set) {
         Choices all;
         if (!automatic.isEmpty()) all.emplace_back(QVariant(), automatic);
-        for (int i = 0; i < Controls::PLAYERS; i++) all.emplace_back(i, QString("Player %1").arg(i + 1));
-        all.emplace_back(Controls::NOBODY, "Not used");
+        for (int i = 0; i < Controls::PLAYERS; i++) all.emplace_back(i, tl("Player %1").arg(i + 1));
+        all.emplace_back(Controls::NOBODY, tl("Not used"));
         page.rows.push_back(choice(on, name, all, now ? QVariant(*now) : QVariant(), [this, set = std::move(set)](const QVariant& chosen) {
             set(chosen.isValid() ? std::optional(chosen.toInt()) : std::nullopt);
             window.updateControls();
@@ -461,12 +466,12 @@ BigScreen::Page BigScreen::controlsPage(Surface on) {
         const auto id = QString::fromStdString(pad.key);
         const auto own = settings.playerOf(id);
         player(QString::fromStdString(pad.name) + (pad.number > 1 ? QString(" (%1)").arg(pad.number) : QString()),
-               own ? QString("Automatic") : pad.player < 0 ? QString("Automatic: not used") : QString("Automatic: player %1").arg(pad.player + 1), own,
+               own ? tl("Automatic") : pad.player < 0 ? tl("Automatic: not used") : tl("Automatic: player %1").arg(pad.player + 1), own,
                [this, id](std::optional<int> chosen) { window.settings.setPlayerOf(id, chosen); });
     }
-    player("Keyboard", {}, settings.keyboardPlayer(), [this](std::optional<int> chosen) { window.settings.setKeyboardPlayer(chosen.value_or(0)); });
+    player(tl("Keyboard"), {}, settings.keyboardPlayer(), [this](std::optional<int> chosen) { window.settings.setKeyboardPlayer(chosen.value_or(0)); });
 
-    page.rows.push_back(heading("Buttons in games"));
+    page.rows.push_back(heading(tl("Buttons in games")));
     QStringList kinds;
     for (const auto& pad : window.gamepads) {
         const auto id = QString::fromStdString(pad.id), name = QString::fromStdString(pad.name);
@@ -474,14 +479,14 @@ BigScreen::Page BigScreen::controlsPage(Surface on) {
         kinds << id;
         page.rows.push_back(link(name, [this, on, id, name] { open(on, [this, on, id, name] { return buttonsPage(id, name, on); }); }, "controls"));
     }
-    page.rows.push_back(link("Keyboard", [this, on] { open(on, [this, on] { return buttonsPage({}, "Keyboard", on); }); }, "controls"));
+    page.rows.push_back(link(tl("Keyboard"), [this, on] { open(on, [this, on] { return buttonsPage({}, tl("Keyboard"), on); }); }, "controls"));
 
-    page.rows.push_back(heading("Rumble"));
-    page.rows.push_back(toggle(on, "Rumble", settings.rumble(), [this](bool now) {
+    page.rows.push_back(heading(tl("Rumble")));
+    page.rows.push_back(toggle(on, tl("Rumble"), settings.rumble(), [this](bool now) {
         window.settings.setRumble(now);
         window.updatePlay();
     }));
-    auto strength = slider("Strength", settings.rumbleStrength(), [this](int value) {
+    auto strength = slider(tl("Strength"), settings.rumbleStrength(), [this](int value) {
         window.settings.setRumbleStrength(value);
         window.updatePlay();
     });
@@ -489,7 +494,7 @@ BigScreen::Page BigScreen::controlsPage(Surface on) {
     page.rows.push_back(std::move(strength));
 
     if (!window.hasTouch) return page;
-    page.rows.push_back(heading("Touch controls"));
+    page.rows.push_back(heading(tl("Touch controls")));
     const auto touch = [&](const QString& name, bool now, bool enabled, void (Settings::*set)(bool)) {
         auto row = toggle(on, name, now, [this, set](bool chosen) {
             (window.settings.*set)(chosen);
@@ -498,7 +503,7 @@ BigScreen::Page BigScreen::controlsPage(Surface on) {
         row.disabled = !enabled;
         page.rows.push_back(std::move(row));
     };
-    touch("Show them when the screen is touched", settings.touchControls(), true, &Settings::setTouchControls);
+    touch(tl("Show them when the screen is touched"), settings.touchControls(), true, &Settings::setTouchControls);
     touch(text("settings_title_fast_forward_button"), settings.touchFastForward(), settings.touchControls(), &Settings::setTouchFastForward);
     touch(text("settings_title_turbo_button"), settings.touchTurbo(), settings.touchControls(), &Settings::setTouchTurbo);
     return page;
@@ -507,7 +512,7 @@ BigScreen::Page BigScreen::controlsPage(Surface on) {
 BigScreen::Page BigScreen::buttonsPage(const QString& gamepad, const QString& name, Surface on) {
     const bool keyboard = gamepad.isEmpty();
     const auto bindings = keyboard ? window.settings.keyboard() : window.settings.gamepad(gamepad);
-    Page page {.title = name.toStdString(), .subtitle = "Buttons in games", .optionsText = "Leave empty"};
+    Page page {.title = name.toStdString(), .subtitle = tls("Buttons in games"), .optionsText = tls("Leave empty")};
     const auto add = [&](const std::vector<ControlSection>& sections) {
         for (const auto& section : sections) {
             bool first = true;
@@ -518,7 +523,7 @@ BigScreen::Page BigScreen::buttonsPage(const QString& gamepad, const QString& na
                 QStringList codes;
                 for (const int code : bindings.of(*does)) codes << written(keyboard, code);
                 const auto title = fullName(*does, row.name);
-                auto line = action(title, [this, gamepad, does = *does, title] { waitForButton(gamepad, does, title); }, {}, codes.isEmpty() ? QString("None") : codes.join(", "));
+                auto line = action(title, [this, gamepad, does = *does, title] { waitForButton(gamepad, does, title); }, {}, codes.isEmpty() ? tl("None") : codes.join(", "));
                 line.options = [this, on, gamepad, does = *does] {
                     auto now = gamepad.isEmpty() ? window.settings.keyboard() : window.settings.gamepad(gamepad);
                     now.codes[size_t(does)].clear();
@@ -533,8 +538,8 @@ BigScreen::Page BigScreen::buttonsPage(const QString& gamepad, const QString& na
     add(buttonSections(window.playingSystem));
     add(shortcutSections());
     page.rows.push_back(heading(""));
-    page.rows.push_back(action(keyboard ? "Reset keyboard" : "Reset gamepad", [this, on, gamepad, name] {
-        ask("Reset " + name + "?", "Every button goes back to its default.", "Reset", [this, on, gamepad] {
+    page.rows.push_back(action(keyboard ? tl("Reset keyboard") : tl("Reset gamepad"), [this, on, gamepad, name] {
+        ask(tl("Reset %1?").arg(name), tl("Every button goes back to its default."), tl("Reset"), [this, on, gamepad] {
             gamepad.isEmpty() ? window.settings.setKeyboard(defaultKeys()) : window.settings.setGamepad(gamepad, defaultButtons());
             window.updateControls();
             show(on);
@@ -546,7 +551,7 @@ BigScreen::Page BigScreen::buttonsPage(const QString& gamepad, const QString& na
 void BigScreen::waitForButton(const QString& gamepad, Action action, const QString& name) {
     listening = Listening {gamepad, action, name};
     listeningEnds.start();
-    wait(gamepad.isEmpty() ? "Press the key for " + name + "\n\nEsc leaves it as it was." : "Press the gamepad's button for " + name + ", or move its stick.\n\nAfter a few seconds it stays as it was.",
+    wait(gamepad.isEmpty() ? tl("Press the key for %1").arg(name) + "\n\n" + tl("Esc leaves it as it was.") : tl("Press the gamepad's button for %1, or move its stick.").arg(name) + "\n\n" + tl("After a few seconds it stays as it was."),
          {}, [this] { endListening(); });
     if (!gamepad.isEmpty()) window.player->listenTo(gamepad.toStdString());
 }
@@ -564,7 +569,7 @@ void BigScreen::chooseButton(int code) {
     window.updateControls();
     endListening();
     const auto pressed = written(keyboard, code);
-    toast(lost.isEmpty() ? QString("%1 is now %2").arg(pressed, name) : QString("%1 is now %2, and no longer %3").arg(pressed, name, lost));
+    toast(lost.isEmpty() ? tl("%1 is now %2").arg(pressed, name) : tl("%1 is now %2, and no longer %3").arg(pressed, name, lost));
 }
 
 void BigScreen::endListening() {
@@ -580,43 +585,43 @@ void BigScreen::endListening() {
 
 BigScreen::Page BigScreen::drivePage(Surface on) {
     auto& drive = window.drive;
-    Page page {.title = "Cloud saves"};
+    Page page {.title = tls("Cloud saves")};
     if (!drive.available()) {
-        page.rows.push_back(note("This copy of NeoBandit was built without Google Drive."));
+        page.rows.push_back(note(tl("This copy of NeoBandit was built without Google Drive.")));
         return page;
     }
-    const auto last = drive.lastSync().isValid() ? "Last sync: " + QLocale().toString(drive.lastSync().toLocalTime(), QLocale::ShortFormat) : QString("Not synced yet");
+    const auto last = drive.lastSync().isValid() ? tl("Last sync: %1").arg(QLocale().toString(drive.lastSync().toLocalTime(), QLocale::ShortFormat)) : tl("Not synced yet");
     page.rows.push_back(heading("Google Drive"));
-    auto account = action(drive.linking() ? "Cancel" : drive.linked() ? "Unlink" : "Link", [this] {
+    auto account = action(drive.linking() ? tl("Cancel") : drive.linked() ? tl("Unlink") : tl("Link"), [this] {
         auto& drive = window.drive;
         if (drive.syncing()) return;
         if (drive.linking()) drive.cancelLink();
         else if (!drive.linked()) window.linkDrive();
-        else return ask("Unlink", "Stop syncing with Google Drive on this computer?\n\nNo save is deleted, here or there, and your other devices stay linked.", "Unlink", [this] {
+        else return ask(tl("Unlink"), tl("Stop syncing with Google Drive on this computer?\n\nNo save is deleted, here or there, and your other devices stay linked."), tl("Unlink"), [this] {
             window.drive.unlink();
             refresh();
         });
         refresh();
     });
-    account.detail = (drive.linking() ? QString("Answer Google's question in your browser. It needs a mouse or a keyboard.") :
-                      drive.linked() ? "Linked" + (drive.account().isEmpty() ? QString() : " to " + drive.account()) : QString("Your saves, on every device linked to the same account. It opens your browser.")).toStdString();
+    account.detail = (drive.linking() ? QString(tl("Answer Google's question in your browser. It needs a mouse or a keyboard.")) :
+                      drive.linked() ? (drive.account().isEmpty() ? tl("Linked") : tl("Linked to %1").arg(drive.account())) : tl("Your saves, on every device linked to the same account. It opens your browser.")).toStdString();
     account.disabled = drive.syncing();
     page.rows.push_back(std::move(account));
-    auto now = action("Sync now", [this] { window.syncDrive(nullptr, true); });
-    now.detail = (drive.syncing() ? window.driveAll > 0 ? QString("Syncing: %1 of %2").arg(window.driveDone).arg(window.driveAll) : QString("Syncing...") : last).toStdString();
+    auto now = action(tl("Sync now"), [this] { window.syncDrive(nullptr, true); });
+    now.detail = (drive.syncing() ? window.driveAll > 0 ? tl("Syncing: %1 of %2").arg(window.driveDone).arg(window.driveAll) : tl("Syncing...") : last).toStdString();
     now.disabled = !drive.linked() || drive.syncing() || drive.linking();
     page.rows.push_back(std::move(now));
     auto always = toggle(on, text("settings_save_sync_enable_auto"), window.settings.autoSync(), [this](bool chosen) { window.settings.setAutoSync(chosen); });
-    always.detail = "When the app starts, and before and after each game.";
+    always.detail = tls("When the app starts, and before and after each game.");
     page.rows.push_back(std::move(always));
     page.rows.push_back(link(text("settings_save_sync_include_states"), [this, on] { open(on, [this, on] { return statesSyncPage(on); }); }));
-    page.rows.push_back(note("When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1."));
+    page.rows.push_back(note(tl("When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.")));
     return page;
 }
 
 BigScreen::Page BigScreen::statesSyncPage(Surface on) {
     Page page {.title = text("settings_save_sync_include_states").toStdString()};
-    page.rows.push_back(note(text("settings_save_sync_include_states_description") + ". They only load where the core has the same version."));
+    page.rows.push_back(note(text("settings_save_sync_include_states_description") + ". " + tl("They only load where the core has the same version.")));
     const auto chosen = window.settings.syncedStates();
     for (const bool heavy : {false, true}) {
         const auto offered = systemsWithStates(heavy);
@@ -651,29 +656,29 @@ BigScreen::Page BigScreen::statesSyncPage(Surface on) {
 // About
 
 BigScreen::Page BigScreen::aboutPage(Surface on) {
-    Page page {.title = "About"};
-    auto version = action("NeoBandit", {}, {}, QString("Version ") + APP_VERSION);
-    version.detail = "A light emulator for many systems. Free software, under the GNU General Public License version 3.";
+    Page page {.title = tls("About")};
+    auto version = action("NeoBandit", {}, {}, tl("Version %1").arg(APP_VERSION));
+    version.detail = tls("A light emulator for many systems. Free software, under the GNU General Public License version 3.");
     page.rows.push_back(std::move(version));
-    page.rows.push_back(action("Check for updates", [this] { window.checkForUpdates(true); }));
-    page.rows.push_back(link("Emulated systems", [this, on] {
+    page.rows.push_back(action(tl("Check for updates"), [this] { window.checkForUpdates(true); }));
+    page.rows.push_back(link(tl("Emulated systems"), [this, on] {
         open(on, [] {
-            Page page {.title = "Emulated systems"};
+            Page page {.title = tls("Emulated systems")};
             for (const auto& maker : systemsByMaker()) {
-                page.rows.push_back(heading(maker.name));
+                page.rows.push_back(heading(tl(maker.name)));
                 for (const auto* system : maker.systems) page.rows.push_back(action(fullSystemName(*system), {}, {}, coreTitle(*system)));
             }
             return page;
         });
     }));
-    page.rows.push_back(link("Credits and licenses", [this, on] { open(on, [this] { return creditsPage(); }); }));
-    page.rows.push_back(note("Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.\n\n"
-                             "Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included."));
+    page.rows.push_back(link(tl("Credits and licenses"), [this, on] { open(on, [this] { return creditsPage(); }); }));
+    page.rows.push_back(note(tl("Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.") + "\n\n" +
+                             tl("Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.")));
     return page;
 }
 
 BigScreen::Page BigScreen::creditsPage() {
-    Page page {.title = "Credits and licenses"};
+    Page page {.title = tls("Credits and licenses")};
     QFile file(":/data/credits.tsv");
     if (!file.open(QIODevice::ReadOnly)) return page;
     for (const auto& line : QString::fromUtf8(file.readAll()).split('\n', Qt::SkipEmptyParts)) {

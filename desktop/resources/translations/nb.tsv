@@ -1,0 +1,502 @@
+Undo	Angre
+Redo	Gjør om
+Cut	Klipp ut
+Copy	Kopier
+Paste	Lim inn
+Delete	Slett
+Select All	Velg alt
+About NeoBandit	Om NeoBandit
+Version %1 (test version)	Versjon %1 (testversjon)
+Copy the version, to report a problem	Kopier versjonen, for å melde et problem
+A light emulator for many systems. Free software, under the GNU General Public License version 3.	En lett emulator for mange systemer. Fri programvare, under GNU General Public License versjon 3.
+Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.	Basert på Lemuroid av Filippo Scognamiglio (Swordfish90). Emulatorene er libretros cores, av sine egne utviklere.
+Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.	Ikke tilknyttet produsentene av systemene den emulerer. Navnene er eiernes varemerker. Spill og BIOS-filer følger ikke med.
+License	Lisens
+Project	Prosjekt
+Used for	Brukes til
+Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Takk til alle bak disse prosjektene. Uten dem ville ikke NeoBandit finnes.
+System	System
+Core	Core
+Open its games folder:	Åpne spillmappen dens:
+Emulated systems	Emulerte systemer
+Every system NeoBandit plays, and the core that emulates it.	Alle systemer NeoBandit spiller, og coren som emulerer dem.
+Video and sound	Bilde og lyd
+Looking for games	Leter etter spill
+Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Velkommen til NeoBandit. Velg mappen med spillene dine i Innstillinger, Bibliotek.
+No games were found in your folders. You can add another one in Settings, Library.	Ingen spill ble funnet i mappene dine. Du kan legge til en annen i Innstillinger, Bibliotek.
+Added to favorites	Lagt til i favoritter
+Removed from favorites	Fjernet fra favoritter
+Desktop version	Skrivebordsversjon
+Close NeoBandit	Lukk NeoBandit
+This game isn't there any more	Dette spillet er ikke der lenger
+Play	Spill
+Restart from the beginning	Start på nytt fra begynnelsen
+Name of %1	Navn på %1
+Artwork for %1	Bilde for %1
+This picture can't be used:	Dette bildet kan ikke brukes:
+Documents	Dokumenter
+Downloads	Nedlastinger
+Pictures	Bilder
+Disk	Disk
+Choose this folder	Velg denne mappen
+Save state	Lagre hurtiglager
+Load state	Last inn hurtiglager
+Disc	Plate
+Save a screenshot	Lagre et skjermbilde
+Edit touch controls	Rediger berøringskontroller
+Reset the game	Tilbakestill spillet
+Close game	Lukk spill
+Close the game	Lukk spillet
+Disc %1	Plate %1
+The core of %1 has no cheats.	Coren for %1 har ingen juksekoder.
+All of RetroArch's cheats are already here.	Alle juksekodene fra RetroArch er her allerede.
+Restored 1 cheat.	1 juksekode gjenopprettet.
+Restored %1 cheats.	%1 juksekoder gjenopprettet.
+Looking for cheats	Leter etter juksekoder
+Options	Alternativer
+Add a cheat	Legg til en juksekode
+The cheats couldn't be saved. They'll be here until the game is closed.	Juksekodene kunne ikke lagres. De er her til spillet lukkes.
+Delete "%1"?	Slette «%1»?
+Cheats you added or imported can't be restored.	Juksekoder du har lagt til eller importert, kan ikke gjenopprettes.
+Restore RetroArch cheats brings back the deleted ones.	Gjenopprett RetroArch-juksekoder henter tilbake de slettede.
+Name of the cheat	Navn på juksekoden
+Its code, with + between lines	Koden, med + mellom linjene
+This cheat is already here.	Denne juksekoden er her allerede.
+FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo har ingen juksekoder for dette spillet, eller de kunne ikke lastes ned da det startet.
+Continue	Fortsett
+Games you haven't played, others each day	Spill du ikke har spilt, andre hver dag
+Space	Mellomrom
+Clear	Tøm
+1 game	1 spill
+%1 games	%1 spill
+Search your games	Søk i spillene dine
+No games with that name	Ingen spill med det navnet
+Type	Skriv
+Change	Endre
+Choose	Velg
+Favorite	Favoritt
+View	Visning
+Open	Åpne
+All games	Alle spill
+They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Spillet må startes på nytt. Cores som ikke kan bruke Vulkan, bruker fortsatt OpenGL, på kortet systemet velger.
+Cross	Kryss
+Circle	Sirkel
+Square	Firkant
+Triangle	Trekant
+The language changes the next time NeoBandit starts.	Språket endres neste gang NeoBandit starter.
+App color	Appens farge
+Tint the background with the app color	Ton bakgrunnen med appens farge
+When the app starts	Når appen starter
+Start in the full screen UI	Start i fullskjermvisningen
+Open the last game when the app starts	Åpne det siste spillet når appen starter
+Screenshots	Skjermbilder
+Folder for screenshots	Mappe for skjermbilder
+Use the default folder	Bruk standardmappen
+Updates	Oppdateringer
+Check now	Se etter nå
+Reset all settings	Tilbakestill alle innstillinger
+Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Sette alle innstillinger tilbake til standard, også for kontroller og systemer?\n\nSpillmappene, favorittene, spilletiden, lagringene og omslagene dine beholdes.
+Games folders	Spillmapper
+Remove this folder?	Fjerne denne mappen?
+Removing a folder here doesn't delete any file, and favorites and play time are kept.	Å fjerne en mappe her sletter ingen filer, og favoritter og spilletid beholdes.
+Remove	Fjern
+Add a folder	Legg til en mappe
+Choose your games folder	Velg spillmappen din
+Look for new games	Let etter nye spill
+Rebuild the library	Bygg biblioteket på nytt
+Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Spill i %1, og i mapper inni den, blir også funnet. De i en mappe med navnet på systemet («PSX», «Dreamcast», «FBNeo»...) gjenkjennes alltid.
+Artwork	Bilder
+Download it as games are shown	Last dem ned når spill vises
+Download all artwork	Last ned alle bilder
+Downloading artwork	Laster ned bilder
+Download all cheats	Last ned alle juksekoder
+Filter and artwork of each system	Filter og bilder for hvert system
+Filter and artwork	Filter og bilder
+From other emulators	Fra andre emulatorer
+Import saves	Importer lagringer
+The other emulator's folder, or a ZIP file	Mappen til den andre emulatoren, eller en ZIP-fil
+Import RetroArch artwork	Importer bilder fra RetroArch
+BIOS files	BIOS-filer
+Picture	Bilde
+Graphics	Grafikk
+Graphics API	Grafikk-API
+Automatic	Automatisk
+Graphics card	Grafikkort
+Frame rate	Bildefrekvens
+Max FPS	Maks FPS
+Place of the FPS	Plassering av FPS
+Sound	Lyd
+%1 (not connected)	%1 (ikke tilkoblet)
+For Nintendo DS games. They only hear it while you hold L2.	For Nintendo DS-spill. De hører den bare mens du holder L2.
+Games continue from where you left them. What you save inside the game is always kept.	Spill fortsetter der du slapp. Det du lagrer i selve spillet, beholdes alltid.
+Every %1 minutes	Hvert %1. minutt
+While playing	Under spilling
+Other	Annet
+Pause on focus loss	Pause når vinduet mister fokus
+Default is the filter in Video and sound, and the artwork in Library.	Standard er filteret i Bilde og lyd, og bildet i Bibliotek.
+It has none.	Den har ingen.
+Delete the shader cache	Slett shader-hurtigbufferen
+The shader cache couldn't be deleted:	Shader-hurtigbufferen kunne ikke slettes:
+Close the game to delete it.	Lukk spillet for å slette den.
+Reset this system	Tilbakestill dette systemet
+Set the core settings of %1 back to their defaults?	Sette core-innstillingene for %1 tilbake til standard?
+Smooth	Myk
+Sharp	Skarp
+Keep it	Behold
+Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Legg dem i %1 eller i en av spillmappene dine, og let deretter etter nye spill. Bare noen systemer trenger dem.
+Who plays with what	Hvem spiller med hva
+Player %1	Spiller %1
+Not used	Ikke i bruk
+Automatic: not used	Automatisk: ikke i bruk
+Automatic: player %1	Automatisk: spiller %1
+Keyboard	Tastatur
+Buttons in games	Knapper i spill
+Strength	Styrke
+Touch controls	Berøringskontroller
+Show them when the screen is touched	Vis dem når skjermen berøres
+Leave empty	La stå tom
+Reset keyboard	Tilbakestill tastatur
+Reset gamepad	Tilbakestill håndkontroll
+Reset %1?	Tilbakestille %1?
+Every button goes back to its default.	Alle knapper går tilbake til standard.
+Press the key for %1	Trykk på tasten for %1
+Esc leaves it as it was.	Esc lar det være som det var.
+Press the gamepad's button for %1, or move its stick.	Trykk på håndkontrollens knapp for %1, eller beveg spaken.
+After a few seconds it stays as it was.	Etter noen sekunder forblir det som det var.
+%1 is now %2	%1 er nå %2
+%1 is now %2, and no longer %3	%1 er nå %2, og ikke lenger %3
+This copy of NeoBandit was built without Google Drive.	Denne kopien av NeoBandit er bygd uten Google Drive.
+Last sync: %1	Siste synkronisering: %1
+Not synced yet	Ikke synkronisert ennå
+Unlink	Koble fra
+Link	Koble til
+Stop syncing with Google Drive on this computer?\n\nNo save is deleted, here or there, and your other devices stay linked.	Slutte å synkronisere med Google Drive på denne datamaskinen?\n\nIngen lagringer slettes, verken her eller der, og de andre enhetene dine forblir tilkoblet.
+Answer Google's question in your browser. It needs a mouse or a keyboard.	Svar på spørsmålet fra Google i nettleseren. Det krever mus eller tastatur.
+Linked	Tilkoblet
+Linked to %1	Koblet til %1
+Your saves, on every device linked to the same account. It opens your browser.	Lagringene dine, på alle enheter som er koblet til samme konto. Det åpner nettleseren.
+Sync now	Synkroniser nå
+Syncing: %1 of %2	Synkroniserer: %1 av %2
+Syncing	Synkroniserer
+When the app starts, and before and after each game.	Når appen starter, og før og etter hvert spill.
+When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Når et spill er spilt på to enheter uten synkronisering imellom, vinner den nyeste lagringen, og den andre blir liggende ved siden av, med endelsen .backup1.
+They only load where the core has the same version.	De lastes bare inn der coren har samme versjon.
+Version %1	Versjon %1
+Credits and licenses	Bidragsytere og lisenser
+Up	Opp
+Down	Ned
+Left	Venstre
+Right	Høyre
+A on Nintendo 64	A på Nintendo 64
+B on Nintendo 64	B på Nintendo 64
+Z on Nintendo 64	Z på Nintendo 64
+Fast-forward (hold)	Spol fremover (hold)
+Fast-forward on/off	Spol fremover av/på
+Turbo (hold)	Turbo (hold)
+Next state slot	Neste hurtiglagerplass
+Screenshot	Skjermbilde
+Next video filter	Neste videofilter
+Pause	Pause
+Next disc	Neste plate
+Full screen	Fullskjerm
+Key %1	Tast %1
+Left stick right	Venstre spak mot høyre
+Left stick left	Venstre spak mot venstre
+Left stick down	Venstre spak ned
+Left stick up	Venstre spak opp
+Right stick right	Høyre spak mot høyre
+Right stick left	Høyre spak mot venstre
+Right stick down	Høyre spak ned
+Right stick up	Høyre spak opp
+Left trigger	Venstre avtrekker
+Right trigger	Høyre avtrekker
+Bottom (A, ✕)	Nederst (A, ✕)
+Right (B, ○)	Høyre (B, ○)
+Left (X, □)	Venstre (X, □)
+Top (Y, △)	Øverst (Y, △)
+Back, Share	Back, Share
+Guide, PS	Guide, PS
+Start, Options	Start, Options
+Left stick press	Trykk på venstre spak
+Right stick press	Trykk på høyre spak
+Left shoulder	Venstre skulderknapp
+Right shoulder	Høyre skulderknapp
+D-pad up	Styrekors opp
+D-pad down	Styrekors ned
+D-pad left	Styrekors venstre
+D-pad right	Styrekors høyre
+Right paddle 1	Høyre padle 1
+Left paddle 1	Venstre padle 1
+Right paddle 2	Høyre padle 2
+Left paddle 2	Venstre padle 2
+Touchpad press	Trykk på styreplaten
+Button %1	Knapp %1
+Add	Legg til
+Brings back the database's cheats you deleted. Yours aren't touched.	Henter tilbake juksekodene fra databasen som du har slettet. Dine egne røres ikke.
+Find more on GameHacking.org	Finn flere på GameHacking.org
+Delete the %1 selected cheats?	Slette de %1 valgte juksekodene?
+Import cheats	Importer juksekoder
+All files	Alle filer
+This file can't be read: %1	Denne filen kan ikke leses: %1
+No valid cheat codes found in this file.	Ingen gyldige juksekoder i denne filen.
+No new cheats found in this file.	Ingen nye juksekoder i denne filen.
+Imported 1 cheat.	1 juksekode importert.
+Imported %1 cheats.	%1 juksekoder importert.
+Skipped %1 that aren't valid codes.	Hoppet over %1 ugyldige koder.
+Export cheats	Eksporter juksekoder
+Cheats exported.	Juksekodene er eksportert.
+The cheats couldn't be exported: %1	Juksekodene kunne ikke eksporteres: %1
+This game's cheats file can't be read:	Filen med juksekoder for dette spillet kan ikke leses:
+The cheats aren't in the database any more.	Juksekodene er ikke lenger i databasen.
+The cheats for this game couldn't be downloaded. Check your connection and try again.	Juksekodene for dette spillet kunne ikke lastes ned. Sjekk tilkoblingen og prøv igjen.
+Gamepad	Håndkontroll
+Turbo on: %1	Turbo på: %1
+Turbo off: %1	Turbo av: %1
+%1 connected	%1 tilkoblet
+%1 disconnected	%1 frakoblet
+Insert coin	Putt på en mynt
+Microphone	Mikrofon
+Close the console	Lukk konsollen
+Button	Knapp
+Buttons	Knapper
+D-pad	Styrekors
+Left stick	Venstre spak
+Left stick, which moves the d-pad here	Venstre spak, som her flytter styrekorset
+C buttons	C-knapper
+Right stick	Høyre spak
+Keys on PlayStation and PSP	Taster på PlayStation og PSP
+Keys on Nintendo 64	Taster på Nintendo 64
+Game	Spill
+Save states	Hurtiglagringer
+Picture and sound	Bilde og lyd
+Touch screen	Berøringsskjerm
+Mouse	Mus
+On consoles without a stick, the left stick's keys move the d-pad.	På konsoller uten spak flytter tastene for venstre spak styrekorset.
+DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	DOS-spill får alle taster unntatt den for fullskjerm: hold Ctrl for appens (Ctrl+F1 for menyen).
+Change them in Tools > Settings > Controls.	Endre dem i Verktøy > Innstillinger > Kontroller.
+Any console	Alle konsoller
+Names as on	Navn som på
+Set every key back to its default, the shortcuts' too?	Sette alle taster tilbake til standard, også snarveienes?
+Set every button of %1 back to its default, the shortcuts' too?	Sette alle knapper på %1 tilbake til standard, også snarveienes?
+The keyboard has its default keys again.	Tastaturet har standardtastene igjen.
+The gamepad has its default buttons again.	Håndkontrollen har standardknappene igjen.
+Shortcuts	Snarveier
+Players	Spillere
+not used	ikke i bruk
+player %1	spiller %1
+No gamepad connected	Ingen håndkontroll tilkoblet
+Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Klikk på en, og trykk så på tasten for den. Shift+klikk legger til en ekstra, høyreklikk lar den være uten.
+Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Tastene dine er de samme på alle konsoller, bare navnene endres. PlayStation og PSP har egne taster for ✕ ○ □ △, og Nintendo 64 for A, B og Z.
+What the app does while you play.	Hva appen gjør mens du spiller.
+This console doesn't have it	Denne konsollen har den ikke
+%1 has no key now.	%1 har ingen tast nå.
+%1 has no gamepad button now.	%1 har ingen knapp på håndkontrollen nå.
+This key can't be used. Press another, or Esc.	Denne tasten kan ikke brukes. Trykk på en annen, eller Esc.
+Ctrl and Alt are for the menus. Press another key, or Esc.	Ctrl og Alt er for menyene. Trykk på en annen tast, eller Esc.
+NeoBandit can't write to %1	NeoBandit kan ikke skrive til %1
+Remove favorite	Fjern favoritt
+The browser couldn't be opened.	Nettleseren kunne ikke åpnes.
+Google Drive wasn't linked.	Google Drive ble ikke koblet til.
+Done.	Ferdig.
+You can close this page and go back to NeoBandit.	Du kan lukke denne siden og gå tilbake til NeoBandit.
+Google didn't give access: %1	Google ga ikke tilgang: %1
+Google Drive's answer wasn't understood.	Svaret fra Google Drive ble ikke forstått.
+Google's answer wasn't understood.	Svaret fra Google ble ikke forstått.
+Google asks you to link your account again.	Google ber deg koble til kontoen på nytt.
+This file can't be opened:	Denne filen kan ikke åpnes:
+This zip is damaged:	Denne zip-filen er skadet:
+The game couldn't be taken out of this zip:	Spillet kunne ikke hentes ut av denne zip-filen:
+This isn't a game NeoBandit can open:	NeoBandit kan ikke åpne dette spillet:
+No core for %1	Ingen core for %1
+%1 min	%1 min
+%1 h %2 min	%1 t %2 min
+Last played %1	Sist spilt: %1
+Played %1	Spilt i %1
+Downloading	Laster ned
+Gamepad test	Test av håndkontroll
+Connect a gamepad to try it here	Koble til en håndkontroll for å prøve den her
+Keyboard %1	Tastatur %1
+Your saves and settings are in this folder until it can:	Til det går, er lagringene og innstillingene dine i denne mappen:
+It starts again, as if it was turned off and on. What you haven't saved will be lost.	Det starter på nytt, som om det ble slått av og på. Det du ikke har lagret, går tapt.
+Grid of covers	Rutenett med omslag
+Details next to the list	Detaljer ved siden av listen
+The full screen UI can't be drawn on this computer. The log says why.	Fullskjermvisningen kan ikke vises på denne datamaskinen. Loggen sier hvorfor.
+This folder can't be read: %1	Denne mappen kan ikke leses: %1
+The cheats couldn't be downloaded. Is there a connection?	Juksekodene kunne ikke lastes ned. Er det en tilkobling?
+The cheats are downloaded	Juksekodene er lastet ned
+Google Drive couldn't be synced: %1	Google Drive kunne ikke synkroniseres: %1
+Google Drive: %1 files couldn't be synced. The log says why.	Google Drive: %1 filer kunne ikke synkroniseres. Loggen sier hvorfor.
+Google Drive: %1 sent, %2 received	Google Drive: %1 sendt, %2 mottatt
+Google Drive couldn't be linked:	Google Drive kunne ikke kobles til:
+This is the latest version.	Dette er den nyeste versjonen.
+NeoBandit %1 is available	NeoBandit %1 er tilgjengelig
+Open its page to download it? It opens your browser.	Åpne siden for å laste den ned? Det åpner nettleseren.
+Open its page	Åpne siden
+Open its page to download it?	Åpne siden for å laste den ned?
+Updates couldn't be checked:	Kunne ikke se etter oppdateringer:
+File	Fil
+Open game	Åpne spill
+Recent games	Nylige spill
+Add games folder	Legg til spillmappe
+Rescan library	Oppdater biblioteket
+Saves from a folder	Lagringer fra en mappe
+Choose the other emulator's folder, or the one with its saves	Velg mappen til den andre emulatoren, eller den med lagringene
+Saves from a ZIP file	Lagringer fra en ZIP-fil
+Choose the ZIP file with the saves	Velg ZIP-filen med lagringene
+ZIP files	ZIP-filer
+RetroArch artwork	Bilder fra RetroArch
+Open the NeoBandit folder	Åpne NeoBandit-mappen
+State %1	Hurtiglager %1
+Next	Neste
+Bigger covers	Større omslag
+Smaller covers	Mindre omslag
+Toolbar	Verktøylinje
+Full screen UI	Fullskjermvisning
+Tools	Verktøy
+Rebuild library	Bygg biblioteket på nytt
+Keys	Taster
+Show the log	Vis loggen
+None yet	Ingen ennå
+Play a game from anywhere	Spill et spill fra hvor som helst
+Start the game again	Start spillet på nytt
+Change the disc	Bytt plate
+Fast	Raskt
+Filter	Filter
+Keys and gamepad buttons	Taster og knapper
+Most played	Mest spilt
+Size of the covers	Størrelse på omslagene
+Choose the folder with your games, or put them in this one:	Velg mappen med spillene dine, eller legg dem i denne:
+Dropping a game here plays it.	Slipp et spill her for å spille det.
+No games were found in your folders.	Ingen spill ble funnet i mappene dine.
+Nothing matches "%1".	Ingenting samsvarer med «%1».
+Nothing here yet.	Ingenting her ennå.
+Play %1	Spill %1
+Play the last game again	Spill det siste spillet igjen
+Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Alle spill sjekkes på nytt, noe som kan ta litt tid. Favoritter, spilletid og lagringer beholdes.
+Rebuild the library?	Bygge biblioteket på nytt?
+Rebuild	Bygg på nytt
+Close the game first: its saves are synced when it ends.	Lukk spillet først: lagringene synkroniseres når det avsluttes.
+Skip	Hopp over
+Choose RetroArch's folder, or its thumbnails folder	Velg mappen til RetroArch, eller miniatyrmappen dens
+Importing artwork	Importerer bilder
+There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	Det er ingen bilder fra RetroArch i den mappen. De er i mappen «thumbnails» til RetroArch.
+Imported 1 picture.	1 bilde importert.
+Imported %1 pictures.	%1 bilder importert.
+%1 were already here, and weren't replaced.	%1 var her allerede, og ble ikke erstattet.
+%1 couldn't be copied. Is the disk full?	%1 kunne ikke kopieres. Er disken full?
+Close the game first.	Lukk spillet først.
+What they replace is kept next to them, as ".backup1".	Det de erstatter, beholdes ved siden av, som «.backup1».
+Import the saves and states in this place?	Importere lagringene og hurtiglagringene herfra?
+Some saves couldn't be written. Is the disk full?	Noen lagringer kunne ikke skrives. Er disken full?
+No saves were imported.	Ingen lagringer ble importert.
+Imported: %1 saves and %2 states.	Importert: %1 lagringer og %2 hurtiglagringer.
+%1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 filer hører ikke til noe kjent system: legg dem i en mappe med navnet på det («gba», «psx»...).
+%1 files were skipped: older copies, or a format that can't be used.	%1 filer ble hoppet over: eldre kopier, eller et format som ikke kan brukes.
+The saves they replaced are kept next to them, as ".backup1".	Lagringene de erstattet, beholdes ved siden av, som «.backup1».
+State slot for gamepads	Hurtiglagerplass for håndkontroller
+State slot for %1	Hurtiglagerplass for %1
+Cheats changed	Juksekoder endret
+Cheats off	Juksekoder av
+Cheats on: %1	Juksekoder på: %1
+Show in its folder	Vis i mappen
+It's saved first, and continues from here the next time.	Det lagres først, og fortsetter herfra neste gang.
+What you haven't saved will be lost.	Det du ikke har lagret, går tapt.
+Close %1?	Lukke %1?
+Getting your saves from Google Drive	Henter lagringene dine fra Google Drive
+Waiting for Google Drive	Venter på Google Drive
+Starting %1	Starter %1
+Menu	Meny
+Leave full screen	Avslutt fullskjerm
+Which system is this game for?	Hvilket system er dette spillet til?
+Games in a folder named after their system ("PSX", "Dreamcast") open without asking.	Spill i en mappe med navnet på systemet («PSX», «Dreamcast») åpnes uten å spørre.
+State slot %1	Hurtiglagerplass %1
+This game has a single disc	Dette spillet har bare én plate
+This system has no fast-forward	Dette systemet kan ikke spole fremover
+Sound on	Lyd på
+Earlier autosave %1	Tidligere autolagring %1
+Only for %1	Bare for %1
+Looking for games: %1	Leter etter spill: %1
+Syncing with Google Drive	Synkroniserer med Google Drive
+Downloading cheats: %1 of %2	Laster ned juksekoder: %1 av %2
+Downloading covers: %1 of %2	Laster ned omslag: %1 av %2
+The game isn't answering. Close it without saving?	Spillet svarer ikke. Lukke det uten å lagre?
+Sending your saves to Google Drive	Sender lagringene dine til Google Drive
+Add to %1	Legg til i %1
+Open in %1	Åpne i %1
+The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Driveren til grafikkortet sluttet å virke, så spillet ble lukket.\nHvis det skjer igjen, oppdater driveren, eller endre hva som tegner spillene i Innstillinger, Bilde og lyd.
+Saved state %1	Hurtiglager %1 lagret
+State not saved	Hurtiglageret ble ikke lagret
+Loaded earlier autosave %1	Tidligere autolagring %1 lastet inn
+Earlier autosave %1 can't be loaded	Tidligere autolagring %1 kan ikke lastes inn
+Loaded autosave	Autolagring lastet inn
+Loaded state %1	Hurtiglager %1 lastet inn
+State %1 can't be loaded	Hurtiglager %1 kan ikke lastes inn
+Screenshot saved	Skjermbilde lagret
+The screenshot couldn't be saved	Skjermbildet kunne ikke lagres
+Starting	Starter
+Choosing OpenGL in Settings, Video and sound may help.	Det kan hjelpe å velge OpenGL i Innstillinger, Bilde og lyd.
+This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Grafikkdriveren på denne datamaskinen tilbyr ikke OpenGL 3.\nDet kan hjelpe å oppdatere driveren.
+The graphics card's driver crashed, and the game was opened again	Driveren til grafikkortet krasjet, og spillet ble åpnet igjen
+The graphics card's driver crashed, but the game goes on	Driveren til grafikkortet krasjet, men spillet fortsetter
+Paused	På pause
+Sound off	Lyd av
+Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Trykk på en knapp på en håndkontroll, eller en tast på et tastatur, for å se hvilken det er. Flere kan være samme spiller.
+Press a button on a gamepad to see which one it is. Several can be the same player.	Trykk på en knapp på en håndkontroll for å se hvilken det er. Flere kan være samme spiller.
+Keyboards	Tastaturer
+As above	Som ovenfor
+This game needs BIOS files:	Dette spillet trenger BIOS-filer:
+Put them in	Legg dem i
+This game couldn't be started:	Dette spillet kunne ikke startes:
+The core is missing: %1	Coren mangler: %1
+The game's save couldn't be written!	Spillets lagring kunne ikke skrives!
+The game's save isn't the autosave's: starting from the save	Spillets lagring er ikke autolagringens: starter fra lagringen
+The autosave kept crashing: loading an older one	Autolagringen krasjet hele tiden: laster inn en eldre
+The autosave kept crashing: starting without it	Autolagringen krasjet hele tiden: starter uten den
+Continuing from your autosave	Fortsetter fra autolagringen din
+Scale2x	Scale2x
+Medium	Middels
+Same as screen	Samme som skjermen
+FPS and speed	FPS og hastighet
+When a gamepad is on	Når en håndkontroll er på
+Found	Funnet
+Not needed	Ikke nødvendig
+Required	Påkrevd
+Recommended	Anbefalt
+Optional	Valgfri
+Add folder	Legg til mappe
+Each system can have artwork of its own, in Filter and artwork.	Hvert system kan ha sitt eget bilde, i Filter og bilder.
+For every game at once	For alle spill samtidig
+Download artwork	Last ned bilder
+Download cheats	Last ned juksekoder
+Choose the folder for screenshots	Velg mappen for skjermbilder
+Screenshots folder	Mappe for skjermbilder
+Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Lagringene dine, på alle enheter som er koblet til samme konto: Android-appen har dem også. De er i en skjult NeoBandit-mappe i Disken din, den eneste den kan se.
+When	Når
+Answer Google's question in your browser.	Svar på spørsmålet fra Google i nettleseren.
+Not linked.	Ikke tilkoblet.
+Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Spill fortsetter der du slapp. Slått av starter de fra begynnelsen; det du lagrer i selve spillet, beholdes alltid.
+Gamepad rumble	Vibrasjon i håndkontrollen
+Window	Vindu
+Start games in full screen	Start spill i fullskjerm
+They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	De skjules når en tast eller håndkontroll brukes. Størrelse og plassering er i spillets meny, Rediger berøringskontroller.
+Each system can have a filter of its own, in Filter and artwork.	Hvert system kan ha sitt eget filter, i Filter og bilder.
+On the keyboard: %1.	På tastaturet: %1.
+In Core settings it can stay on, or be a pretend one that blows.	I Core-innstillinger kan den stå på, eller være en liksom-mikrofon som blåser.
+Reset all video filters	Tilbakestill alle videofiltre
+Set the video filter of every system back to Default?	Sette videofilteret for alle systemer tilbake til Standard?
+Reset all artwork types	Tilbakestill alle bildetyper
+Set the artwork type of every system back to Default?	Sette bildetypen for alle systemer tilbake til Standard?
+Reset every system	Tilbakestill alle systemer
+Set the core settings of every system back to their defaults?	Sette core-innstillingene for alle systemer tilbake til standard?
+Delete the shader cache (%1)	Slett shader-hurtigbufferen (%1)
+The shader cache is empty	Shader-hurtigbufferen er tom
+Open the BIOS folder	Åpne BIOS-mappen
+Right-click the autosave for the earlier ones.	Høyreklikk på autolagringen for de tidligere.
+Arcade and Neo Geo	Arkade og Neo Geo
+Arcade	Arkade
+DOS computers	DOS-datamaskiner
+Others	Andre
+By	Av
+For	For
+Description	Beskrivelse
+30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 er lettere og sparer batteri. Spill til disse konsollene går ikke over 60 (noen få når 75), og spoling fremover viser høyst 60. Spillets hastighet endres aldri.

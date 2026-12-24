@@ -83,7 +83,8 @@ public:
  */
 class Ui {
 public:
-    Ui(Host& host, const Fonts& fonts);
+    /** [rightToLeft]: what the language is. */
+    Ui(Host& host, const Fonts& fonts, bool rightToLeft);
 
     void setLook(const Look& look);
     void setLibrary(Library library);
@@ -270,6 +271,9 @@ private:
     Color soft(float amount) const { return faded(look.dark ? WHITE : BLACK, amount); }
 
     Host& host;
+    /** From the screen's pixels. */
+    void toUnits(float& x, float& y) const;
+
     Canvas canvas;
     Look look;
     Library library;

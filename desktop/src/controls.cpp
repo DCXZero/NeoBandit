@@ -9,6 +9,7 @@
 #include "libretro.h"
 #include "libretrodroid.h"
 #include "platform_sdl.h"
+#include "translate.h"
 
 using libretrodroid::Input;
 using libretrodroid::LibretroDroid;
@@ -131,7 +132,7 @@ std::vector<Controls::Gamepad> Controls::gamepads() const {
     for (const auto& pad : pads) {
         if (pad.gamepad == nullptr) continue;
         const char* name = SDL_GetGamepadName(pad.gamepad);
-        list.push_back({pad.player, pad.id, name != nullptr ? name : "Gamepad", styleOf(SDL_GetGamepadType(pad.gamepad)), pad.key, pad.number});
+        list.push_back({pad.player, pad.id, name != nullptr ? name : tls("Gamepad"), styleOf(SDL_GetGamepadType(pad.gamepad)), pad.key, pad.number});
     }
     return list;
 }
@@ -239,7 +240,7 @@ uint32_t Controls::withTurbo(int player, uint32_t buttons) {
         } else if (does == Does::Pass && pressed) {
             own.plain |= mask;
         } else if (does == Does::Consumed && pressed) {
-            message = {"turbo", std::string(turbo.buttons(player).contains(button) ? "Turbo on: " : "Turbo off: ") + actionName(Action(button))};
+            message = {"turbo", tl(turbo.buttons(player).contains(button) ? "Turbo on: %1" : "Turbo off: %1").arg(actionName(Action(button))).toStdString()};
         }
     }
     own.held = buttons;
@@ -339,8 +340,8 @@ void Controls::addGamepad(SDL_JoystickID id) {
 void Controls::tellGamepad(const Pad& pad, bool came) {
     if (std::chrono::steady_clock::now() < settled) return;
     const char* name = SDL_GetGamepadName(pad.gamepad);
-    const auto whose = pad.player == NOBODY ? std::string() : "\nPlayer " + std::to_string(pad.player + 1);
-    message = {"controls", (name != nullptr ? name : "Gamepad") + std::string(came ? " connected" : " disconnected") + whose};
+    const auto whose = pad.player == NOBODY ? QString() : '\n' + tl("Player %1").arg(pad.player + 1);
+    message = {"controls", (tl(came ? "%1 connected" : "%1 disconnected").arg(name != nullptr ? QString::fromUtf8(name) : tl("Gamepad")) + whose).toStdString()};
 }
 
 void Controls::onKey(const SDL_KeyboardEvent& key) {

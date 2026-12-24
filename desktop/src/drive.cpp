@@ -27,6 +27,7 @@
 
 #include "platform_sdl.h"
 #include "saves/coresaves.h"
+#include "translate.h"
 #include "util/files.h"
 
 #ifndef NEOBANDIT_GOOGLE_CLIENT_ID
@@ -184,7 +185,7 @@ void Drive::link(const std::function<bool(const QUrl&)>& openBrowser) {
         {"code_challenge_method", "S256"},
         {"state", QString::fromLatin1(state)},
     });
-    if (!openBrowser(page)) endLink("The browser couldn't be opened.");
+    if (!openBrowser(page)) endLink(tl("The browser couldn't be opened."));
 }
 
 void Drive::cancelLink() { server.reset(); }
@@ -204,13 +205,13 @@ void Drive::readCallback(QTcpSocket* socket) {
     // It also asks for the page's icon, and another program may ask for anything.
     const bool ours = query.queryItemValue("state").toLatin1() == state;
     const auto code = query.queryItemValue("code", QUrl::FullyDecoded);
-    const auto page = !ours ? QByteArray() : QByteArray("<!doctype html><meta charset=utf-8><title>NeoBandit</title><body style='font:18px sans-serif;text-align:center;margin-top:20vh'>") +
-                      (code.isEmpty() ? "Google Drive wasn't linked." : "Done.") + " You can close this page and go back to NeoBandit.";
+    const auto page = !ours ? QByteArray() : QByteArray("<!doctype html><meta charset=utf-8><title>NeoBandit</title><body dir=auto style='font:18px sans-serif;text-align:center;margin-top:20vh'>") +
+                      (tl(code.isEmpty() ? "Google Drive wasn't linked." : "Done.") + ' ' + tl("You can close this page and go back to NeoBandit.")).toUtf8();
     socket->write((ours ? "HTTP/1.1 200 OK" : "HTTP/1.1 404 Not Found") + QByteArray("\r\nContent-Type: text/html\r\nConnection: close\r\nContent-Length: ") +
                   QByteArray::number(page.size()) + "\r\n\r\n" + page);
     socket->disconnectFromHost();
     if (!ours) return;
-    if (code.isEmpty()) return endLink("Google didn't give access: " + query.queryItemValue("error"));
+    if (code.isEmpty()) return endLink(tl("Google didn't give access: %1").arg(query.queryItemValue("error")));
 
     const auto redirect = QString("http://127.0.0.1:%1").arg(server->serverPort());
     server->close();
@@ -441,7 +442,7 @@ QString Drive::folderId(QNetworkAccessManager& network, const QString& name) {
     const auto made = ask(network, "POST", address(service.files, {{"fields", "id"}}),
                           QJsonDocument(QJsonObject {{"name", name}, {"parents", QJsonArray {"appDataFolder"}}, {"mimeType", FOLDER_TYPE}}).toJson(QJsonDocument::Compact), "application/json");
     const auto id = QJsonDocument::fromJson(made).object()["id"].toString();
-    if (id.isEmpty()) throw std::runtime_error("Google Drive's answer wasn't understood.");
+    if (id.isEmpty()) throw std::runtime_error(tls("Google Drive's answer wasn't understood."));
     return id;
 }
 
@@ -455,7 +456,7 @@ QHash<QString, Drive::Remote> Drive::remoteFiles(QNetworkAccessManager& network,
         if (!page.isEmpty()) values.emplace_back("pageToken", page);
         const auto json = QJsonDocument::fromJson(ask(network, "GET", address(service.files, values))).object();
         // Else every save here would look new.
-        if (!json.contains("files")) throw std::runtime_error("Google Drive's answer wasn't understood.");
+        if (!json.contains("files")) throw std::runtime_error(tls("Google Drive's answer wasn't understood."));
         for (const auto& value : json["files"].toArray()) {
             const auto each = value.toObject();
             const auto path = each["appProperties"].toObject()[PATH_PROPERTY].toString(each["name"].toString());
@@ -474,7 +475,7 @@ void Drive::refresh(QNetworkAccessManager& network) {
     const auto body = form({{"client_id", service.clientId}, {"client_secret", service.clientSecret}, {"refresh_token", refreshToken}, {"grant_type", "refresh_token"}});
     const auto json = QJsonDocument::fromJson(ask(network, "POST", QUrl(service.token), body, "application/x-www-form-urlencoded")).object();
     accessToken = json["access_token"].toString();
-    if (accessToken.isEmpty()) throw std::runtime_error("Google's answer wasn't understood.");
+    if (accessToken.isEmpty()) throw std::runtime_error(tls("Google's answer wasn't understood."));
     accessEnds = QDateTime::currentDateTime().addSecs(json["expires_in"].toInt());
 }
 
@@ -497,7 +498,7 @@ QByteArray Drive::ask(QNetworkAccessManager& network, const QByteArray& verb, co
         const auto answer = reply->readAll();
         if (reply->error() == QNetworkReply::NoError) return answer;
         const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
-        if (forToken && QJsonDocument::fromJson(answer).object()["error"].toString() == "invalid_grant") throw SignedOut("Google asks you to link your account again.");
+        if (forToken && QJsonDocument::fromJson(answer).object()["error"].toString() == "invalid_grant") throw SignedOut(tls("Google asks you to link your account again."));
         // The token was taken back early.
         if (status == 401 && !forToken && !again) {
             refresh(network);

@@ -9,6 +9,7 @@
 
 #include "keys.h"
 #include "platform_sdl.h"
+#include "translate.h"
 
 #ifdef _WIN32
 #include <windows.h>
@@ -60,7 +61,7 @@ QString Keyboards::idOf(void* device) {
     devices.emplace_back(device, id);
     if (std::ranges::find(known, id, &Keyboard::id) == known.end()) {
         const auto name = nameOf(path);
-        known.push_back({id, name.isEmpty() ? QString("Keyboard %1").arg(known.size() + 1) : name});
+        known.push_back({id, name.isEmpty() ? tl("Keyboard %1").arg(known.size() + 1) : name});
         logLine("Keyboard " + std::to_string(known.size()) + ": " + known.back().name.toStdString());
     }
     return id;

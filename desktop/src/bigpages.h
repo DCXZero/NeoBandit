@@ -5,6 +5,7 @@
 #include <QImage>
 #include <QObject>
 #include <QStringList>
+#include <QSet>
 #include <QThreadPool>
 #include <QTimer>
 #include <QVariant>
@@ -182,7 +183,8 @@ private:
     bool cheatsReady = false;
     std::vector<lemuroid::cheats::fbneo::Variable> fbneoCheats;
     std::vector<lemuroid::catalog::CoreVariable> fbneoValues;
-    bool lettersFound = false;
+    /** QFontDatabase::WritingSystem: the ones looked for already. */
+    QSet<int> lettersFound;
     QThreadPool pool;
 };
 

@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <functional>
+#include <list>
 #include <map>
 #include <memory>
 #include <string>
@@ -57,8 +58,12 @@ public:
     Canvas(const Canvas&) = delete;
     Canvas& operator=(const Canvas&) = delete;
 
-    /** For the letters that the fonts lack (Japanese, Chinese, Korean). */
+    /** For the letters that the fonts lack: Japanese, Arabic... The first ones have priority. */
     void addLetters(std::vector<uint8_t> font);
+
+    /** For languages from right to left: everything is where a mirror would show it, except for what pictures and texts have in them. */
+    void setMirrored(bool on) { mirrored = on; }
+    bool isMirrored() const { return mirrored; }
 
     /** In pixels. */
     void begin(unsigned width, unsigned height);
@@ -88,6 +93,7 @@ public:
         float size = 16;
         Color color = WHITE;
         bool bold = false;
+        /** Of the text, where [x] is; before mirroring. */
         enum class Side { Left, Center, Right } side = Side::Left;
         /** Longer than this ends in dots. */
         float most = 1e6f;
@@ -102,10 +108,17 @@ public:
 private:
     ImFont* font(bool bold) const { return bold ? boldFont : mediumFont; }
     void updateTextures(libretrodroid::Graphics& graphics);
+    /** On the screen. */
+    float placeOf(float x, float wide) const { return mirrored ? w - x - wide : x; }
+    Box placeOf(const Box& box) const { return {placeOf(box.x, box.w), box.y, box.w, box.h}; }
+    /** Of a joined() text. */
+    float measure(std::string_view text, float size, bool bold) const;
+    void write(float x, float top, std::string_view line, float size, Color color, bool bold);
 
     ImGuiContext* context;
     ImFont *mediumFont, *boldFont;
-    std::vector<uint8_t> moreLetters;
+    std::list<std::vector<uint8_t>> moreLetters;
+    bool mirrored = false;
     ImDrawList* list = nullptr;
     /** The letters', by ImGui's number for each. */
     std::map<int, std::unique_ptr<libretrodroid::Picture>> textures;

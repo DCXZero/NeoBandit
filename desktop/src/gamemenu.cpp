@@ -18,12 +18,13 @@
 #include "gamelist.h"
 #include "messages.h"
 #include "theme.h"
+#include "translate.h"
 
 namespace app {
 
 GameMenu::GameMenu(const QString& title, const QString& system, std::function<std::vector<MenuItem>()> first, const QRect& place, QWidget* parent)
         : QDialog(parent, Qt::Dialog | Qt::FramelessWindowHint) {
-    setWindowTitle("Game menu");
+    setWindowTitle(tl("Game menu"));
     // A column on the left: the picture is still there to see a filter's effect.
     setFixedSize(std::min(340, place.width()), place.height());
     QWidget::move(place.topLeft());

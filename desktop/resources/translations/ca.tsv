@@ -1,0 +1,502 @@
+Undo	Desfés
+Redo	Refés
+Cut	Retalla
+Copy	Copia
+Paste	Enganxa
+Delete	Suprimeix
+Select All	Selecciona-ho tot
+About NeoBandit	Quant a NeoBandit
+Version %1 (test version)	Versió %1 (versió de prova)
+Copy the version, to report a problem	Copia la versió, per informar d'un problema
+A light emulator for many systems. Free software, under the GNU General Public License version 3.	Un emulador lleuger per a molts sistemes. Programari lliure, sota la Llicència Pública General de GNU versió 3.
+Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.	Basat en Lemuroid, de Filippo Scognamiglio (Swordfish90). Els emuladors són els nuclis de libretro, dels seus propis autors.
+Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.	Sense relació amb els fabricants dels sistemes que emula. Els noms són marques dels seus propietaris. No s'inclouen jocs ni fitxers BIOS.
+License	Llicència
+Project	Projecte
+Used for	S'usa per a
+Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Gràcies a totes les persones que hi ha darrere d'aquests projectes. NeoBandit no existiria sense elles.
+System	Sistema
+Core	Nucli
+Open its games folder:	Obre la seva carpeta de jocs:
+Emulated systems	Sistemes emulats
+Every system NeoBandit plays, and the core that emulates it.	Tots els sistemes que admet NeoBandit, i el nucli que els emula.
+Video and sound	Vídeo i so
+Looking for games	S'estan cercant jocs
+Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Et donem la benvinguda a NeoBandit. Tria la carpeta amb els teus jocs a Configuració, Biblioteca.
+No games were found in your folders. You can add another one in Settings, Library.	No s'han trobat jocs a les teves carpetes. En pots afegir una altra a Configuració, Biblioteca.
+Added to favorites	Afegit als preferits
+Removed from favorites	Tret dels preferits
+Desktop version	Versió d'escriptori
+Close NeoBandit	Tanca NeoBandit
+This game isn't there any more	Aquest joc ja no hi és
+Play	Juga
+Restart from the beginning	Torna a començar des del principi
+Name of %1	Nom de %1
+Artwork for %1	Imatge de %1
+This picture can't be used:	Aquesta imatge no es pot fer servir:
+Documents	Documents
+Downloads	Baixades
+Pictures	Imatges
+Disk	Disc
+Choose this folder	Tria aquesta carpeta
+Save state	Desa l'estat
+Load state	Carrega l'estat
+Disc	Disc
+Save a screenshot	Desa una captura
+Edit touch controls	Edita els controls tàctils
+Reset the game	Reinicia el joc
+Close game	Tanca el joc
+Close the game	Tanca el joc
+Disc %1	Disc %1
+The core of %1 has no cheats.	El nucli de %1 no té trucs.
+All of RetroArch's cheats are already here.	Tots els trucs de RetroArch ja són aquí.
+Restored 1 cheat.	1 truc restaurat.
+Restored %1 cheats.	%1 trucs restaurats.
+Looking for cheats	S'estan cercant trucs
+Options	Opcions
+Add a cheat	Afegeix un truc
+The cheats couldn't be saved. They'll be here until the game is closed.	No s'han pogut desar els trucs. Seran aquí fins que es tanqui el joc.
+Delete "%1"?	Vols suprimir "%1"?
+Cheats you added or imported can't be restored.	Els trucs que has afegit o importat no es poden restaurar.
+Restore RetroArch cheats brings back the deleted ones.	Restaura els trucs de RetroArch recupera els suprimits.
+Name of the cheat	Nom del truc
+Its code, with + between lines	El seu codi, amb + entre línies
+This cheat is already here.	Aquest truc ja és aquí.
+FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo no té trucs per a aquest joc, o no s'han pogut baixar en iniciar-lo.
+Continue	Continua
+Games you haven't played, others each day	Jocs que no has jugat, uns altres cada dia
+Space	Espai
+Clear	Neteja
+1 game	1 joc
+%1 games	%1 jocs
+Search your games	Cerca als teus jocs
+No games with that name	Cap joc amb aquest nom
+Type	Escriu
+Change	Canvia
+Choose	Tria
+Favorite	Preferit
+View	Visualització
+Open	Obre
+All games	Tots els jocs
+They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Cal reiniciar el joc. Els nuclis que no poden usar Vulkan continuen usant OpenGL, a la targeta que triï el sistema.
+Cross	Creu
+Circle	Cercle
+Square	Quadrat
+Triangle	Triangle
+The language changes the next time NeoBandit starts.	La llengua canvia la propera vegada que s'obri NeoBandit.
+App color	Color de l'aplicació
+Tint the background with the app color	Tenyeix el fons amb el color de l'aplicació
+When the app starts	En obrir l'aplicació
+Start in the full screen UI	Comença a la interfície de pantalla completa
+Open the last game when the app starts	Obre l'últim joc en iniciar l'aplicació
+Screenshots	Captures de pantalla
+Folder for screenshots	Carpeta de les captures
+Use the default folder	Fes servir la carpeta predeterminada
+Updates	Actualitzacions
+Check now	Comprova-ho ara
+Reset all settings	Restableix tota la configuració
+Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Vols tornar tota la configuració als valors predeterminats, inclosos els controls i els sistemes?\n\nEs conserven les teves carpetes de jocs, preferits, temps de joc, partides i caràtules.
+Games folders	Carpetes de jocs
+Remove this folder?	Vols treure aquesta carpeta?
+Removing a folder here doesn't delete any file, and favorites and play time are kept.	Treure una carpeta d'aquí no suprimeix cap fitxer, i es conserven els preferits i el temps de joc.
+Remove	Treu
+Add a folder	Afegeix una carpeta
+Choose your games folder	Tria la teva carpeta de jocs
+Look for new games	Cerca jocs nous
+Rebuild the library	Reconstrueix la biblioteca
+Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	També es troben els jocs de %1 i de les carpetes de dins d'aquestes. Els d'una carpeta amb el nom del seu sistema ("PSX", "Dreamcast", "FBNeo"...) sempre es reconeixen.
+Artwork	Imatges
+Download it as games are shown	Baixa-les a mesura que es mostren els jocs
+Download all artwork	Baixa totes les imatges
+Downloading artwork	S'estan baixant les imatges
+Download all cheats	Baixa tots els trucs
+Filter and artwork of each system	Filtre i imatges de cada sistema
+Filter and artwork	Filtre i imatges
+From other emulators	D'altres emuladors
+Import saves	Importa partides
+The other emulator's folder, or a ZIP file	La carpeta de l'altre emulador, o un fitxer ZIP
+Import RetroArch artwork	Importa les imatges de RetroArch
+BIOS files	Fitxers BIOS
+Picture	Imatge
+Graphics	Gràfics
+Graphics API	API gràfica
+Automatic	Automàtic
+Graphics card	Targeta gràfica
+Frame rate	Velocitat de fotogrames
+Max FPS	FPS màxims
+Place of the FPS	Posició dels FPS
+Sound	So
+%1 (not connected)	%1 (no connectat)
+For Nintendo DS games. They only hear it while you hold L2.	Per a jocs de Nintendo DS. Només el senten mentre mantens L2.
+Games continue from where you left them. What you save inside the game is always kept.	Els jocs continuen on els vas deixar. El que deses dins del joc sempre es conserva.
+Every %1 minutes	Cada %1 minuts
+While playing	Mentre jugues
+Other	Altres
+Pause on focus loss	Pausa en canviar de finestra
+Default is the filter in Video and sound, and the artwork in Library.	Predeterminat és el filtre de Vídeo i so, i la imatge de Biblioteca.
+It has none.	No en té cap.
+Delete the shader cache	Suprimeix la memòria cau de shaders
+The shader cache couldn't be deleted:	No s'ha pogut suprimir la memòria cau de shaders:
+Close the game to delete it.	Tanca el joc per suprimir-la.
+Reset this system	Restableix aquest sistema
+Set the core settings of %1 back to their defaults?	Vols tornar la configuració del nucli de %1 als valors predeterminats?
+Smooth	Suau
+Sharp	Nítid
+Keep it	Conserva
+Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Posa'ls a %1 o a qualsevol de les teves carpetes de jocs, i després cerca jocs nous. Només alguns sistemes els necessiten.
+Who plays with what	Qui juga amb què
+Player %1	Jugador %1
+Not used	Sense usar
+Automatic: not used	Automàtic: sense usar
+Automatic: player %1	Automàtic: jugador %1
+Keyboard	Teclat
+Buttons in games	Botons als jocs
+Strength	Intensitat
+Touch controls	Controls tàctils
+Show them when the screen is touched	Mostra'ls quan es toca la pantalla
+Leave empty	Deixa-ho buit
+Reset keyboard	Restableix el teclat
+Reset gamepad	Restableix el comandament
+Reset %1?	Vols restablir %1?
+Every button goes back to its default.	Tots els botons tornen al valor predeterminat.
+Press the key for %1	Prem la tecla per a %1
+Esc leaves it as it was.	Esc ho deixa com estava.
+Press the gamepad's button for %1, or move its stick.	Prem el botó del comandament per a %1, o mou-ne la palanca.
+After a few seconds it stays as it was.	Al cap d'uns segons es queda com estava.
+%1 is now %2	%1 ara és %2
+%1 is now %2, and no longer %3	%1 ara és %2, i ja no és %3
+This copy of NeoBandit was built without Google Drive.	Aquesta còpia de NeoBandit es va compilar sense Google Drive.
+Last sync: %1	Última sincronització: %1
+Not synced yet	Encara sense sincronitzar
+Unlink	Desvincula
+Link	Vincula
+Stop syncing with Google Drive on this computer?\n\nNo save is deleted, here or there, and your other devices stay linked.	Vols deixar de sincronitzar amb Google Drive en aquest ordinador?\n\nNo se suprimeix cap partida, ni aquí ni allà, i els altres dispositius continuen vinculats.
+Answer Google's question in your browser. It needs a mouse or a keyboard.	Respon la pregunta de Google al navegador. Cal un ratolí o un teclat.
+Linked	Vinculat
+Linked to %1	Vinculat a %1
+Your saves, on every device linked to the same account. It opens your browser.	Les teves partides, a tots els dispositius vinculats al mateix compte. Obre el navegador.
+Sync now	Sincronitza ara
+Syncing: %1 of %2	S'està sincronitzant: %1 de %2
+Syncing	S'està sincronitzant
+When the app starts, and before and after each game.	En iniciar l'aplicació, i abans i després de cada joc.
+When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Quan s'ha jugat en dos dispositius sense sincronitzar entremig, guanya la partida més recent, i l'altra es queda al costat, acabada en .backup1.
+They only load where the core has the same version.	Només es carreguen on el nucli té la mateixa versió.
+Version %1	Versió %1
+Credits and licenses	Crèdits i llicències
+Up	Amunt
+Down	Avall
+Left	Esquerra
+Right	Dreta
+A on Nintendo 64	A a Nintendo 64
+B on Nintendo 64	B a Nintendo 64
+Z on Nintendo 64	Z a Nintendo 64
+Fast-forward (hold)	Avançament ràpid (mantén)
+Fast-forward on/off	Avançament ràpid sí/no
+Turbo (hold)	Turbo (mantén)
+Next state slot	Ranura d'estat següent
+Screenshot	Captura de pantalla
+Next video filter	Filtre de vídeo següent
+Pause	Pausa
+Next disc	Disc següent
+Full screen	Pantalla completa
+Key %1	Tecla %1
+Left stick right	Palanca esquerra a la dreta
+Left stick left	Palanca esquerra a l'esquerra
+Left stick down	Palanca esquerra avall
+Left stick up	Palanca esquerra amunt
+Right stick right	Palanca dreta a la dreta
+Right stick left	Palanca dreta a l'esquerra
+Right stick down	Palanca dreta avall
+Right stick up	Palanca dreta amunt
+Left trigger	Gallet esquerre
+Right trigger	Gallet dret
+Bottom (A, ✕)	Inferior (A, ✕)
+Right (B, ○)	Dret (B, ○)
+Left (X, □)	Esquerre (X, □)
+Top (Y, △)	Superior (Y, △)
+Back, Share	Back, Share
+Guide, PS	Guia, PS
+Start, Options	Start, Options
+Left stick press	Prem la palanca esquerra
+Right stick press	Prem la palanca dreta
+Left shoulder	Botó superior esquerre
+Right shoulder	Botó superior dret
+D-pad up	Creueta amunt
+D-pad down	Creueta avall
+D-pad left	Creueta esquerra
+D-pad right	Creueta dreta
+Right paddle 1	Paleta dreta 1
+Left paddle 1	Paleta esquerra 1
+Right paddle 2	Paleta dreta 2
+Left paddle 2	Paleta esquerra 2
+Touchpad press	Prem el tauler tàctil
+Button %1	Botó %1
+Add	Afegeix
+Brings back the database's cheats you deleted. Yours aren't touched.	Recupera els trucs de la base de dades que has suprimit. Els teus no es toquen.
+Find more on GameHacking.org	Troba'n més a GameHacking.org
+Delete the %1 selected cheats?	Vols suprimir els %1 trucs seleccionats?
+Import cheats	Importa trucs
+All files	Tots els fitxers
+This file can't be read: %1	No es pot llegir aquest fitxer: %1
+No valid cheat codes found in this file.	No hi ha codis vàlids en aquest fitxer.
+No new cheats found in this file.	No hi ha trucs nous en aquest fitxer.
+Imported 1 cheat.	1 truc importat.
+Imported %1 cheats.	%1 trucs importats.
+Skipped %1 that aren't valid codes.	S'han omès %1 que no són codis vàlids.
+Export cheats	Exporta els trucs
+Cheats exported.	Trucs exportats.
+The cheats couldn't be exported: %1	No s'han pogut exportar els trucs: %1
+This game's cheats file can't be read:	No es pot llegir el fitxer de trucs d'aquest joc:
+The cheats aren't in the database any more.	Els trucs ja no són a la base de dades.
+The cheats for this game couldn't be downloaded. Check your connection and try again.	No s'han pogut baixar els trucs d'aquest joc. Comprova la connexió i torna-ho a provar.
+Gamepad	Comandament
+Turbo on: %1	Turbo activat: %1
+Turbo off: %1	Turbo desactivat: %1
+%1 connected	%1 connectat
+%1 disconnected	%1 desconnectat
+Insert coin	Insereix una moneda
+Microphone	Micròfon
+Close the console	Tanca la consola
+Button	Botó
+Buttons	Botons
+D-pad	Creueta
+Left stick	Palanca esquerra
+Left stick, which moves the d-pad here	Palanca esquerra, que aquí mou la creueta
+C buttons	Botons C
+Right stick	Palanca dreta
+Keys on PlayStation and PSP	Tecles a PlayStation i PSP
+Keys on Nintendo 64	Tecles a Nintendo 64
+Game	Joc
+Save states	Estats desats
+Picture and sound	Imatge i so
+Touch screen	Pantalla tàctil
+Mouse	Ratolí
+On consoles without a stick, the left stick's keys move the d-pad.	A les consoles sense palanca, les tecles de la palanca esquerra mouen la creueta.
+DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	Els jocs de DOS reben totes les tecles menys la de pantalla completa: mantén Ctrl per a les de l'aplicació (Ctrl+F1 per al menú).
+Change them in Tools > Settings > Controls.	Canvia-les a Eines > Configuració > Controls.
+Any console	Qualsevol consola
+Names as on	Noms com a
+Set every key back to its default, the shortcuts' too?	Vols tornar totes les tecles al valor predeterminat, també les de les dreceres?
+Set every button of %1 back to its default, the shortcuts' too?	Vols tornar tots els botons de %1 al valor predeterminat, també els de les dreceres?
+The keyboard has its default keys again.	El teclat torna a tenir les tecles predeterminades.
+The gamepad has its default buttons again.	El comandament torna a tenir els botons predeterminats.
+Shortcuts	Dreceres
+Players	Jugadors
+not used	sense usar
+player %1	jugador %1
+No gamepad connected	Cap comandament connectat
+Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Fes clic en un i prem la tecla que vulguis. Maj+clic n'afegeix una segona, i el clic dret el deixa sense cap.
+Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Les teves tecles són les mateixes a totes les consoles, només canvien els noms. PlayStation i PSP tenen tecles pròpies per a ✕ ○ □ △, i Nintendo 64 per a A, B i Z.
+What the app does while you play.	El que fa l'aplicació mentre jugues.
+This console doesn't have it	Aquesta consola no en té
+%1 has no key now.	%1 ja no té tecla.
+%1 has no gamepad button now.	%1 ja no té botó del comandament.
+This key can't be used. Press another, or Esc.	Aquesta tecla no es pot fer servir. Prem-ne una altra, o Esc.
+Ctrl and Alt are for the menus. Press another key, or Esc.	Ctrl i Alt són per als menús. Prem una altra tecla, o Esc.
+NeoBandit can't write to %1	NeoBandit no pot escriure a %1
+Remove favorite	Treu dels preferits
+The browser couldn't be opened.	No s'ha pogut obrir el navegador.
+Google Drive wasn't linked.	Google Drive no s'ha vinculat.
+Done.	Fet.
+You can close this page and go back to NeoBandit.	Pots tancar aquesta pàgina i tornar a NeoBandit.
+Google didn't give access: %1	Google no ha donat accés: %1
+Google Drive's answer wasn't understood.	No s'ha entès la resposta de Google Drive.
+Google's answer wasn't understood.	No s'ha entès la resposta de Google.
+Google asks you to link your account again.	Google et demana que tornis a vincular el compte.
+This file can't be opened:	No es pot obrir aquest fitxer:
+This zip is damaged:	Aquest zip està malmès:
+The game couldn't be taken out of this zip:	No s'ha pogut extreure el joc d'aquest zip:
+This isn't a game NeoBandit can open:	NeoBandit no pot obrir aquest joc:
+No core for %1	Cap nucli per a %1
+%1 min	%1 min
+%1 h %2 min	%1 h %2 min
+Last played %1	Última partida: %1
+Played %1	Jugat %1
+Downloading	S'està baixant
+Gamepad test	Prova del comandament
+Connect a gamepad to try it here	Connecta un comandament per provar-lo aquí
+Keyboard %1	Teclat %1
+Your saves and settings are in this folder until it can:	Mentrestant, les teves partides i la configuració són en aquesta carpeta:
+It starts again, as if it was turned off and on. What you haven't saved will be lost.	Torna a començar, com si s'hagués apagat i encès. Es perdrà el que no hagis desat.
+Grid of covers	Graella de caràtules
+Details next to the list	Detalls al costat de la llista
+The full screen UI can't be drawn on this computer. The log says why.	La interfície de pantalla completa no es pot mostrar en aquest ordinador. El registre diu per què.
+This folder can't be read: %1	No es pot llegir aquesta carpeta: %1
+The cheats couldn't be downloaded. Is there a connection?	No s'han pogut baixar els trucs. Hi ha connexió?
+The cheats are downloaded	Els trucs s'han baixat
+Google Drive couldn't be synced: %1	No s'ha pogut sincronitzar Google Drive: %1
+Google Drive: %1 files couldn't be synced. The log says why.	Google Drive: no s'han pogut sincronitzar %1 fitxers. El registre diu per què.
+Google Drive: %1 sent, %2 received	Google Drive: %1 enviats, %2 rebuts
+Google Drive couldn't be linked:	No s'ha pogut vincular Google Drive:
+This is the latest version.	Aquesta és l'última versió.
+NeoBandit %1 is available	NeoBandit %1 està disponible
+Open its page to download it? It opens your browser.	Vols obrir la seva pàgina per baixar-lo? Obre el navegador.
+Open its page	Obre la pàgina
+Open its page to download it?	Vols obrir la seva pàgina per baixar-lo?
+Updates couldn't be checked:	No s'han pogut comprovar les actualitzacions:
+File	Fitxer
+Open game	Obre un joc
+Recent games	Jocs recents
+Add games folder	Afegeix una carpeta de jocs
+Rescan library	Torna a cercar jocs
+Saves from a folder	Partides d'una carpeta
+Choose the other emulator's folder, or the one with its saves	Tria la carpeta de l'altre emulador, o la que té les partides
+Saves from a ZIP file	Partides d'un fitxer ZIP
+Choose the ZIP file with the saves	Tria el fitxer ZIP amb les partides
+ZIP files	Fitxers ZIP
+RetroArch artwork	Imatges de RetroArch
+Open the NeoBandit folder	Obre la carpeta de NeoBandit
+State %1	Estat %1
+Next	Següent
+Bigger covers	Caràtules més grans
+Smaller covers	Caràtules més petites
+Toolbar	Barra d'eines
+Full screen UI	Interfície de pantalla completa
+Tools	Eines
+Rebuild library	Reconstrueix la biblioteca
+Keys	Tecles
+Show the log	Mostra el registre
+None yet	Encara cap
+Play a game from anywhere	Juga a un joc de qualsevol lloc
+Start the game again	Torna a començar el joc
+Change the disc	Canvia el disc
+Fast	Ràpid
+Filter	Filtre
+Keys and gamepad buttons	Tecles i botons del comandament
+Most played	Més jugats
+Size of the covers	Mida de les caràtules
+Choose the folder with your games, or put them in this one:	Tria la carpeta amb els teus jocs, o posa'ls en aquesta:
+Dropping a game here plays it.	Deixa anar un joc aquí per jugar-hi.
+No games were found in your folders.	No s'han trobat jocs a les teves carpetes.
+Nothing matches "%1".	Res no coincideix amb "%1".
+Nothing here yet.	Encara no hi ha res aquí.
+Play %1	Juga a %1
+Play the last game again	Torna a jugar a l'últim joc
+Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Es tornen a comprovar tots els jocs, i pot trigar. Es conserven els preferits, el temps de joc i les partides.
+Rebuild the library?	Vols reconstruir la biblioteca?
+Rebuild	Reconstrueix
+Close the game first: its saves are synced when it ends.	Tanca primer el joc: les partides se sincronitzen quan acaba.
+Skip	Omet
+Choose RetroArch's folder, or its thumbnails folder	Tria la carpeta de RetroArch, o la seva carpeta de miniatures
+Importing artwork	S'estan important les imatges
+There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	No hi ha imatges de RetroArch en aquesta carpeta. Són a la carpeta "thumbnails" de RetroArch.
+Imported 1 picture.	1 imatge importada.
+Imported %1 pictures.	%1 imatges importades.
+%1 were already here, and weren't replaced.	%1 ja eren aquí, i no s'han substituït.
+%1 couldn't be copied. Is the disk full?	%1 no s'han pogut copiar. El disc és ple?
+Close the game first.	Tanca primer el joc.
+What they replace is kept next to them, as ".backup1".	El que substitueixen es conserva al costat, com a ".backup1".
+Import the saves and states in this place?	Vols importar les partides i els estats d'aquest lloc?
+Some saves couldn't be written. Is the disk full?	Algunes partides no s'han pogut escriure. El disc és ple?
+No saves were imported.	No s'ha importat cap partida.
+Imported: %1 saves and %2 states.	Importats: %1 partides i %2 estats.
+%1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 fitxers no són de cap sistema conegut: posa'ls en una carpeta amb el seu nom ("gba", "psx"...).
+%1 files were skipped: older copies, or a format that can't be used.	%1 fitxers omesos: còpies més antigues, o un format que no es pot fer servir.
+The saves they replaced are kept next to them, as ".backup1".	Les partides substituïdes es conserven al costat, com a ".backup1".
+State slot for gamepads	Ranura d'estat per a comandaments
+State slot for %1	Ranura d'estat per a %1
+Cheats changed	Trucs canviats
+Cheats off	Trucs desactivats
+Cheats on: %1	Trucs activats: %1
+Show in its folder	Mostra a la seva carpeta
+It's saved first, and continues from here the next time.	Primer es desa, i la propera vegada continua des d'aquí.
+What you haven't saved will be lost.	Es perdrà el que no hagis desat.
+Close %1?	Vols tancar %1?
+Getting your saves from Google Drive	S'estan recuperant les teves partides de Google Drive
+Waiting for Google Drive	S'està esperant Google Drive
+Starting %1	S'està iniciant %1
+Menu	Menú
+Leave full screen	Surt de la pantalla completa
+Which system is this game for?	De quin sistema és aquest joc?
+Games in a folder named after their system ("PSX", "Dreamcast") open without asking.	Els jocs d'una carpeta amb el nom del seu sistema ("PSX", "Dreamcast") s'obren sense preguntar.
+State slot %1	Ranura d'estat %1
+This game has a single disc	Aquest joc té un sol disc
+This system has no fast-forward	Aquest sistema no té avançament ràpid
+Sound on	So activat
+Earlier autosave %1	Desament automàtic anterior %1
+Only for %1	Només per a %1
+Looking for games: %1	S'estan cercant jocs: %1
+Syncing with Google Drive	S'està sincronitzant amb Google Drive
+Downloading cheats: %1 of %2	S'estan baixant els trucs: %1 de %2
+Downloading covers: %1 of %2	S'estan baixant les caràtules: %1 de %2
+The game isn't answering. Close it without saving?	El joc no respon. Vols tancar-lo sense desar?
+Sending your saves to Google Drive	S'estan enviant les teves partides a Google Drive
+Add to %1	Afegeix a %1
+Open in %1	Obre a %1
+The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	El controlador de la targeta gràfica ha deixat de funcionar, i s'ha tancat el joc.\nSi torna a passar, actualitza el controlador, o canvia el que dibuixa els jocs a Configuració, Vídeo i so.
+Saved state %1	Estat %1 desat
+State not saved	Estat no desat
+Loaded earlier autosave %1	Desament automàtic anterior %1 carregat
+Earlier autosave %1 can't be loaded	No es pot carregar el desament automàtic anterior %1
+Loaded autosave	Desament automàtic carregat
+Loaded state %1	Estat %1 carregat
+State %1 can't be loaded	No es pot carregar l'estat %1
+Screenshot saved	Captura desada
+The screenshot couldn't be saved	No s'ha pogut desar la captura
+Starting	S'està iniciant
+Choosing OpenGL in Settings, Video and sound may help.	Triar OpenGL a Configuració, Vídeo i so pot ajudar.
+This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	El controlador gràfic d'aquest ordinador no ofereix OpenGL 3.\nActualitzar-lo pot ajudar.
+The graphics card's driver crashed, and the game was opened again	El controlador de la targeta gràfica ha fallat, i el joc s'ha tornat a obrir
+The graphics card's driver crashed, but the game goes on	El controlador de la targeta gràfica ha fallat, però el joc continua
+Paused	En pausa
+Sound off	So desactivat
+Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Prem un botó d'un comandament, o una tecla d'un teclat, per veure quin és. Diversos poden ser el mateix jugador.
+Press a button on a gamepad to see which one it is. Several can be the same player.	Prem un botó d'un comandament per veure quin és. Diversos poden ser el mateix jugador.
+Keyboards	Teclats
+As above	Com a dalt
+This game needs BIOS files:	Aquest joc necessita fitxers BIOS:
+Put them in	Posa'ls a
+This game couldn't be started:	No s'ha pogut iniciar aquest joc:
+The core is missing: %1	Falta el nucli: %1
+The game's save couldn't be written!	No s'ha pogut escriure la partida del joc!
+The game's save isn't the autosave's: starting from the save	La partida del joc no és la del desament automàtic: es comença des de la partida
+The autosave kept crashing: loading an older one	El desament automàtic fallava sempre: se'n carrega un d'anterior
+The autosave kept crashing: starting without it	El desament automàtic fallava sempre: es comença sense
+Continuing from your autosave	Es continua des del desament automàtic
+Scale2x	Scale2x
+Medium	Mitjana
+Same as screen	Com la pantalla
+FPS and speed	FPS i velocitat
+When a gamepad is on	Quan hi ha un comandament encès
+Found	Trobat
+Not needed	No cal
+Required	Obligatori
+Recommended	Recomanat
+Optional	Opcional
+Add folder	Afegeix una carpeta
+Each system can have artwork of its own, in Filter and artwork.	Cada sistema pot tenir la seva pròpia imatge, a Filtre i imatges.
+For every game at once	Per a tots els jocs alhora
+Download artwork	Baixa les imatges
+Download cheats	Baixa els trucs
+Choose the folder for screenshots	Tria la carpeta per a les captures
+Screenshots folder	Carpeta de les captures
+Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Les teves partides, a tots els dispositius vinculats al mateix compte: l'aplicació d'Android també les té. Són en una carpeta oculta de NeoBandit al teu Drive, l'única que pot veure.
+When	Quan
+Answer Google's question in your browser.	Respon la pregunta de Google al navegador.
+Not linked.	Sense vincular.
+Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Els jocs continuen on els vas deixar. Si està desactivat, comencen des del principi; el que deses dins del joc sempre es conserva.
+Gamepad rumble	Vibració del comandament
+Window	Finestra
+Start games in full screen	Inicia els jocs a pantalla completa
+They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	S'amaguen quan es fa servir una tecla o un comandament. La mida i la posició són al menú del joc, Edita els controls tàctils.
+Each system can have a filter of its own, in Filter and artwork.	Cada sistema pot tenir el seu propi filtre, a Filtre i imatges.
+On the keyboard: %1.	Al teclat: %1.
+In Core settings it can stay on, or be a pretend one that blows.	A Configuració dels nuclis pot quedar-se activat, o ser-ne un de simulat que bufa.
+Reset all video filters	Restableix tots els filtres de vídeo
+Set the video filter of every system back to Default?	Vols tornar el filtre de vídeo de tots els sistemes a Predeterminat?
+Reset all artwork types	Restableix tots els tipus d'imatge
+Set the artwork type of every system back to Default?	Vols tornar el tipus d'imatge de tots els sistemes a Predeterminat?
+Reset every system	Restableix tots els sistemes
+Set the core settings of every system back to their defaults?	Vols tornar la configuració dels nuclis de tots els sistemes als valors predeterminats?
+Delete the shader cache (%1)	Suprimeix la memòria cau de shaders (%1)
+The shader cache is empty	La memòria cau de shaders és buida
+Open the BIOS folder	Obre la carpeta de BIOS
+Right-click the autosave for the earlier ones.	Fes clic dret al desament automàtic per veure els anteriors.
+Arcade and Neo Geo	Arcade i Neo Geo
+Arcade	Arcade
+DOS computers	Ordinadors DOS
+Others	Altres
+By	Per
+For	Per a
+Description	Descripció
+30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 és més lleuger i estalvia bateria. Els jocs d'aquestes consoles no passen de 60 (alguns arriben a 75), i l'avançament ràpid en mostra 60 com a màxim. La velocitat del joc no canvia mai.

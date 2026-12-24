@@ -19,6 +19,7 @@
 #include <memory>
 
 #include "platform_sdl.h"
+#include "translate.h"
 #include "util/files.h"
 
 namespace cheats = lemuroid::cheats;
@@ -69,7 +70,7 @@ void CheatStore::load() {
     const auto path = files::join(data.cheats(system.folder), fileName().toStdString());
     if (files::exists(path)) {
         const auto bytes = readFile(path);
-        if (!bytes) return emit failed("This game's cheats file can't be read:\n" + QDir::toNativeSeparators(QString::fromStdString(path)));
+        if (!bytes) return emit failed(tl("This game's cheats file can't be read:") + '\n' + QDir::toNativeSeparators(QString::fromStdString(path)));
         list = cheats::parseCht(text(*bytes));
         known = true;
         return emit loaded();
@@ -96,7 +97,7 @@ void CheatStore::restore() {
         int count = 0;
         const bool saved = change(cheats::restoreDatabase(list, found, count));
         emit restored(count);
-        if (!saved) emit failed("The cheats couldn't be saved. They'll be here until the game is closed.");
+        if (!saved) emit failed(tl("The cheats couldn't be saved. They'll be here until the game is closed."));
     });
 }
 
@@ -109,7 +110,7 @@ void CheatStore::download(std::function<void(CheatList)> done) {
 void CheatStore::next(int number, std::vector<CheatList> found, std::function<void(CheatList)> done) {
     if (number == sources.size()) {
         downloading = false;
-        if (found.empty()) return emit failed("The cheats aren't in the database any more.");
+        if (found.empty()) return emit failed(tl("The cheats aren't in the database any more."));
         return done(cheats::mergeDownloaded(found));
     }
     auto* reply = network->get(request(DATABASE + encoded(QString::fromStdString(system.libretroFullName)) + '/' +
@@ -123,7 +124,7 @@ void CheatStore::next(int number, std::vector<CheatList> found, std::function<vo
             if (reply->error() != QNetworkReply::NoError || !cheats::looksLikeCht(content)) {
                 logLine("Cheats not downloaded: " + reply->errorString().toStdString());
                 downloading = false;
-                return emit failed("The cheats for this game couldn't be downloaded. Check your connection and try again.");
+                return emit failed(tl("The cheats for this game couldn't be downloaded. Check your connection and try again."));
             }
             found.push_back(cheats::parseCht(content));
         }

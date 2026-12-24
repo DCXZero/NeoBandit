@@ -1,0 +1,502 @@
+Undo	撤销
+Redo	重做
+Cut	剪切
+Copy	复制
+Paste	粘贴
+Delete	删除
+Select All	全选
+About NeoBandit	关于 NeoBandit
+Version %1 (test version)	版本 %1（测试版）
+Copy the version, to report a problem	复制版本信息，用于反馈问题
+A light emulator for many systems. Free software, under the GNU General Public License version 3.	支持众多机种的轻量模拟器。自由软件，采用 GNU 通用公共许可证第 3 版。
+Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.	基于 Filippo Scognamiglio（Swordfish90）的 Lemuroid。模拟器为 libretro 核心，由各自的作者开发。
+Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.	与所模拟机种的制造商无关。名称均为其所有者的商标。不包含任何游戏或 BIOS 文件。
+License	许可证
+Project	项目
+Used for	用途
+Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	感谢这些项目背后的每一个人。没有他们就没有 NeoBandit。
+System	机种
+Core	核心
+Open its games folder:	打开它的游戏文件夹：
+Emulated systems	支持的机种
+Every system NeoBandit plays, and the core that emulates it.	NeoBandit 能运行的所有机种，以及模拟它们的核心。
+Video and sound	视频和声音
+Looking for games	正在查找游戏
+Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	欢迎使用 NeoBandit。请在“设置”的“游戏库”中选择游戏所在的文件夹。
+No games were found in your folders. You can add another one in Settings, Library.	在你的文件夹中没有找到游戏。可以在“设置”的“游戏库”中添加其他文件夹。
+Added to favorites	已添加到收藏
+Removed from favorites	已从收藏中移除
+Desktop version	桌面版
+Close NeoBandit	关闭 NeoBandit
+This game isn't there any more	这个游戏已经不在那里了
+Play	开始游戏
+Restart from the beginning	从头重新开始
+Name of %1	%1 的名称
+Artwork for %1	%1 的图片
+This picture can't be used:	无法使用这张图片：
+Documents	文档
+Downloads	下载
+Pictures	图片
+Disk	驱动器
+Choose this folder	选择此文件夹
+Save state	保存状态
+Load state	读取状态
+Disc	光盘
+Save a screenshot	保存截图
+Edit touch controls	编辑触摸按键
+Reset the game	重置游戏
+Close game	关闭游戏
+Close the game	关闭游戏
+Disc %1	光盘 %1
+The core of %1 has no cheats.	%1 的核心没有金手指。
+All of RetroArch's cheats are already here.	RetroArch 的所有金手指都已在这里。
+Restored 1 cheat.	已恢复 1 个金手指。
+Restored %1 cheats.	已恢复 %1 个金手指。
+Looking for cheats	正在查找金手指
+Options	选项
+Add a cheat	添加金手指
+The cheats couldn't be saved. They'll be here until the game is closed.	无法保存金手指。它们会保留到游戏关闭为止。
+Delete "%1"?	删除“%1”？
+Cheats you added or imported can't be restored.	你添加或导入的金手指无法恢复。
+Restore RetroArch cheats brings back the deleted ones.	恢复 RetroArch 金手指会找回已删除的那些。
+Name of the cheat	金手指名称
+Its code, with + between lines	代码，各行之间用 + 分隔
+This cheat is already here.	这个金手指已经在这里了。
+FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo 没有这个游戏的金手指，或启动时未能下载。
+Continue	继续
+Games you haven't played, others each day	你还没玩过的游戏，每天都不同
+Space	空格
+Clear	清除
+1 game	1 个游戏
+%1 games	%1 个游戏
+Search your games	搜索你的游戏
+No games with that name	没有这个名称的游戏
+Type	输入
+Change	更改
+Choose	选择
+Favorite	收藏
+View	视图
+Open	打开
+All games	所有游戏
+They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	需要重新启动游戏。不能使用 Vulkan 的核心仍使用 OpenGL，并在系统选择的显卡上运行。
+Cross	叉
+Circle	圆圈
+Square	方块
+Triangle	三角
+The language changes the next time NeoBandit starts.	语言会在下次启动 NeoBandit 时更改。
+App color	应用颜色
+Tint the background with the app color	用应用颜色为背景着色
+When the app starts	应用启动时
+Start in the full screen UI	以全屏界面启动
+Open the last game when the app starts	应用启动时打开上次的游戏
+Screenshots	截图
+Folder for screenshots	截图文件夹
+Use the default folder	使用默认文件夹
+Updates	更新
+Check now	立即检查
+Reset all settings	重置所有设置
+Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	将所有设置恢复为默认值，包括控制和机种的设置？\n\n游戏文件夹、收藏、游戏时间、存档和封面都会保留。
+Games folders	游戏文件夹
+Remove this folder?	移除此文件夹？
+Removing a folder here doesn't delete any file, and favorites and play time are kept.	从这里移除文件夹不会删除任何文件，收藏和游戏时间也会保留。
+Remove	移除
+Add a folder	添加文件夹
+Choose your games folder	选择你的游戏文件夹
+Look for new games	查找新游戏
+Rebuild the library	重建游戏库
+Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	%1 及其子文件夹中的游戏也会被找到。放在以机种命名的文件夹（“PSX”、“Dreamcast”、“FBNeo”等）中的游戏总能识别。
+Artwork	图片素材
+Download it as games are shown	显示游戏时下载
+Download all artwork	下载所有图片
+Downloading artwork	正在下载图片
+Download all cheats	下载所有金手指
+Filter and artwork of each system	每个机种的滤镜和图片
+Filter and artwork	滤镜和图片
+From other emulators	来自其他模拟器
+Import saves	导入存档
+The other emulator's folder, or a ZIP file	其他模拟器的文件夹，或 ZIP 文件
+Import RetroArch artwork	导入 RetroArch 的图片
+BIOS files	BIOS 文件
+Picture	画面
+Graphics	图形
+Graphics API	图形 API
+Automatic	自动
+Graphics card	显卡
+Frame rate	帧率
+Max FPS	最大 FPS
+Place of the FPS	FPS 位置
+Sound	声音
+%1 (not connected)	%1（未连接）
+For Nintendo DS games. They only hear it while you hold L2.	用于 Nintendo DS 游戏。只有按住 L2 时游戏才能听到。
+Games continue from where you left them. What you save inside the game is always kept.	游戏会从上次离开的地方继续。你在游戏内保存的内容始终保留。
+Every %1 minutes	每 %1 分钟
+While playing	游戏过程中
+Other	其他
+Pause on focus loss	切换窗口时暂停
+Default is the filter in Video and sound, and the artwork in Library.	“默认”是指“视频和声音”中的滤镜和“游戏库”中的图片。
+It has none.	它没有任何设置。
+Delete the shader cache	删除着色器缓存
+The shader cache couldn't be deleted:	无法删除着色器缓存：
+Close the game to delete it.	关闭游戏后才能删除。
+Reset this system	重置此机种
+Set the core settings of %1 back to their defaults?	将 %1 的核心设置恢复为默认值？
+Smooth	平滑
+Sharp	锐利
+Keep it	保留
+Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	将它们放入 %1 或任意一个游戏文件夹，然后查找新游戏。只有部分机种需要。
+Who plays with what	谁用什么玩
+Player %1	玩家 %1
+Not used	未使用
+Automatic: not used	自动：未使用
+Automatic: player %1	自动：玩家 %1
+Keyboard	键盘
+Buttons in games	游戏中的按键
+Strength	强度
+Touch controls	触摸按键
+Show them when the screen is touched	触摸屏幕时显示
+Leave empty	留空
+Reset keyboard	重置键盘
+Reset gamepad	重置手柄
+Reset %1?	重置 %1？
+Every button goes back to its default.	所有按键都会恢复为默认值。
+Press the key for %1	请按下用于 %1 的键
+Esc leaves it as it was.	按 Esc 保持原样。
+Press the gamepad's button for %1, or move its stick.	请按下手柄上用于 %1 的按键，或移动摇杆。
+After a few seconds it stays as it was.	几秒后保持原样。
+%1 is now %2	%1 现在是 %2
+%1 is now %2, and no longer %3	%1 现在是 %2，不再是 %3
+This copy of NeoBandit was built without Google Drive.	此 NeoBandit 在构建时未包含 Google 云端硬盘。
+Last sync: %1	上次同步：%1
+Not synced yet	尚未同步
+Unlink	取消关联
+Link	关联
+Stop syncing with Google Drive on this computer?\n\nNo save is deleted, here or there, and your other devices stay linked.	停止在这台电脑上与 Google 云端硬盘同步？\n\n这里和云端的存档都不会删除，其他设备也会保持关联。
+Answer Google's question in your browser. It needs a mouse or a keyboard.	请在浏览器中回答 Google 的问题。需要使用鼠标或键盘。
+Linked	已关联
+Linked to %1	已关联到 %1
+Your saves, on every device linked to the same account. It opens your browser.	在关联同一账号的每台设备上使用你的存档。将打开浏览器。
+Sync now	立即同步
+Syncing: %1 of %2	正在同步：%1/%2
+Syncing	正在同步
+When the app starts, and before and after each game.	应用启动时，以及每次游戏前后。
+When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	如果在两台设备上玩过同一游戏而中间没有同步，则以最新的存档为准，另一份会以 .backup1 结尾保留在旁边。
+They only load where the core has the same version.	只有核心版本相同时才能读取。
+Version %1	版本 %1
+Credits and licenses	鸣谢与许可证
+Up	上
+Down	下
+Left	左
+Right	右
+A on Nintendo 64	Nintendo 64 的 A
+B on Nintendo 64	Nintendo 64 的 B
+Z on Nintendo 64	Nintendo 64 的 Z
+Fast-forward (hold)	快进（按住）
+Fast-forward on/off	快进开/关
+Turbo (hold)	连发（按住）
+Next state slot	下一个状态栏位
+Screenshot	截图
+Next video filter	下一个视频滤镜
+Pause	暂停
+Next disc	下一张光盘
+Full screen	全屏
+Key %1	按键 %1
+Left stick right	左摇杆向右
+Left stick left	左摇杆向左
+Left stick down	左摇杆向下
+Left stick up	左摇杆向上
+Right stick right	右摇杆向右
+Right stick left	右摇杆向左
+Right stick down	右摇杆向下
+Right stick up	右摇杆向上
+Left trigger	左扳机
+Right trigger	右扳机
+Bottom (A, ✕)	下键（A、✕）
+Right (B, ○)	右键（B、○）
+Left (X, □)	左键（X、□）
+Top (Y, △)	上键（Y、△）
+Back, Share	Back、Share
+Guide, PS	Guide、PS
+Start, Options	Start、Options
+Left stick press	按下左摇杆
+Right stick press	按下右摇杆
+Left shoulder	左肩键
+Right shoulder	右肩键
+D-pad up	方向键上
+D-pad down	方向键下
+D-pad left	方向键左
+D-pad right	方向键右
+Right paddle 1	右背键 1
+Left paddle 1	左背键 1
+Right paddle 2	右背键 2
+Left paddle 2	左背键 2
+Touchpad press	按下触摸板
+Button %1	按键 %1
+Add	添加
+Brings back the database's cheats you deleted. Yours aren't touched.	找回你删除的数据库金手指。你自己的不受影响。
+Find more on GameHacking.org	在 GameHacking.org 上查找更多
+Delete the %1 selected cheats?	删除选中的 %1 个金手指？
+Import cheats	导入金手指
+All files	所有文件
+This file can't be read: %1	无法读取此文件：%1
+No valid cheat codes found in this file.	此文件中没有有效的金手指代码。
+No new cheats found in this file.	此文件中没有新的金手指。
+Imported 1 cheat.	已导入 1 个金手指。
+Imported %1 cheats.	已导入 %1 个金手指。
+Skipped %1 that aren't valid codes.	已跳过 %1 个无效代码。
+Export cheats	导出金手指
+Cheats exported.	金手指已导出。
+The cheats couldn't be exported: %1	无法导出金手指：%1
+This game's cheats file can't be read:	无法读取此游戏的金手指文件：
+The cheats aren't in the database any more.	这些金手指已不在数据库中。
+The cheats for this game couldn't be downloaded. Check your connection and try again.	无法下载此游戏的金手指。请检查网络连接后重试。
+Gamepad	手柄
+Turbo on: %1	连发开启：%1
+Turbo off: %1	连发关闭：%1
+%1 connected	%1 已连接
+%1 disconnected	%1 已断开
+Insert coin	投币
+Microphone	麦克风
+Close the console	合上主机
+Button	按键
+Buttons	按键
+D-pad	方向键
+Left stick	左摇杆
+Left stick, which moves the d-pad here	左摇杆，在这里用来控制方向键
+C buttons	C 键
+Right stick	右摇杆
+Keys on PlayStation and PSP	PlayStation 和 PSP 的按键
+Keys on Nintendo 64	Nintendo 64 的按键
+Game	游戏
+Save states	已保存的状态
+Picture and sound	画面和声音
+Touch screen	触摸屏
+Mouse	鼠标
+On consoles without a stick, the left stick's keys move the d-pad.	在没有摇杆的主机上，左摇杆的按键控制方向键。
+DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	DOS 游戏会接收除全屏键以外的所有按键：按住 Ctrl 可使用应用的按键（Ctrl+F1 打开菜单）。
+Change them in Tools > Settings > Controls.	可在“工具 > 设置 > 控制”中更改。
+Any console	任意主机
+Names as on	名称样式
+Set every key back to its default, the shortcuts' too?	将所有按键恢复为默认值，包括快捷键？
+Set every button of %1 back to its default, the shortcuts' too?	将 %1 的所有按键恢复为默认值，包括快捷键？
+The keyboard has its default keys again.	键盘已恢复默认按键。
+The gamepad has its default buttons again.	手柄已恢复默认按键。
+Shortcuts	快捷键
+Players	玩家
+not used	未使用
+player %1	玩家 %1
+No gamepad connected	未连接手柄
+Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	点击一个按键，然后按下要使用的键。Shift+点击可添加第二个，右键点击则不设按键。
+Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	你的按键在所有主机上都相同，只是名称不同。PlayStation 和 PSP 的 ✕ ○ □ △，以及 Nintendo 64 的 A、B、Z 有各自的按键。
+What the app does while you play.	游戏时应用的操作。
+This console doesn't have it	此主机没有这个按键
+%1 has no key now.	%1 现在没有按键。
+%1 has no gamepad button now.	%1 现在没有手柄按键。
+This key can't be used. Press another, or Esc.	无法使用此键。请按其他键，或按 Esc。
+Ctrl and Alt are for the menus. Press another key, or Esc.	Ctrl 和 Alt 用于菜单。请按其他键，或按 Esc。
+NeoBandit can't write to %1	NeoBandit 无法写入 %1
+Remove favorite	取消收藏
+The browser couldn't be opened.	无法打开浏览器。
+Google Drive wasn't linked.	未关联 Google 云端硬盘。
+Done.	完成。
+You can close this page and go back to NeoBandit.	你可以关闭此页面并返回 NeoBandit。
+Google didn't give access: %1	Google 未授予访问权限：%1
+Google Drive's answer wasn't understood.	无法理解 Google 云端硬盘的回应。
+Google's answer wasn't understood.	无法理解 Google 的回应。
+Google asks you to link your account again.	Google 要求你重新关联账号。
+This file can't be opened:	无法打开此文件：
+This zip is damaged:	此 zip 已损坏：
+The game couldn't be taken out of this zip:	无法从此 zip 中提取游戏：
+This isn't a game NeoBandit can open:	NeoBandit 无法打开此游戏：
+No core for %1	没有适用于 %1 的核心
+%1 min	%1 分钟
+%1 h %2 min	%1 小时 %2 分钟
+Last played %1	上次游玩：%1
+Played %1	游戏时间：%1
+Downloading	正在下载
+Gamepad test	手柄测试
+Connect a gamepad to try it here	连接手柄即可在此测试
+Keyboard %1	键盘 %1
+Your saves and settings are in this folder until it can:	在此之前，你的存档和设置位于此文件夹：
+It starts again, as if it was turned off and on. What you haven't saved will be lost.	游戏会像关机再开机一样重新开始。未保存的内容将会丢失。
+Grid of covers	封面网格
+Details next to the list	列表旁显示详情
+The full screen UI can't be drawn on this computer. The log says why.	无法在这台电脑上显示全屏界面。原因请查看日志。
+This folder can't be read: %1	无法读取此文件夹：%1
+The cheats couldn't be downloaded. Is there a connection?	无法下载金手指。网络是否已连接？
+The cheats are downloaded	金手指已下载
+Google Drive couldn't be synced: %1	无法同步 Google 云端硬盘：%1
+Google Drive: %1 files couldn't be synced. The log says why.	Google 云端硬盘：%1 个文件无法同步。原因请查看日志。
+Google Drive: %1 sent, %2 received	Google 云端硬盘：已发送 %1 个，已接收 %2 个
+Google Drive couldn't be linked:	无法关联 Google 云端硬盘：
+This is the latest version.	这是最新版本。
+NeoBandit %1 is available	NeoBandit %1 已发布
+Open its page to download it? It opens your browser.	打开页面下载？将打开浏览器。
+Open its page	打开页面
+Open its page to download it?	打开页面下载？
+Updates couldn't be checked:	无法检查更新：
+File	文件
+Open game	打开游戏
+Recent games	最近的游戏
+Add games folder	添加游戏文件夹
+Rescan library	刷新游戏库
+Saves from a folder	文件夹中的存档
+Choose the other emulator's folder, or the one with its saves	选择其他模拟器的文件夹，或存放其存档的文件夹
+Saves from a ZIP file	ZIP 文件中的存档
+Choose the ZIP file with the saves	选择包含存档的 ZIP 文件
+ZIP files	ZIP 文件
+RetroArch artwork	RetroArch 的图片
+Open the NeoBandit folder	打开 NeoBandit 文件夹
+State %1	状态 %1
+Next	下一个
+Bigger covers	放大封面
+Smaller covers	缩小封面
+Toolbar	工具栏
+Full screen UI	全屏界面
+Tools	工具
+Rebuild library	重建游戏库
+Keys	按键
+Show the log	显示日志
+None yet	暂无
+Play a game from anywhere	运行任意位置的游戏
+Start the game again	重新开始游戏
+Change the disc	更换光盘
+Fast	快速
+Filter	滤镜
+Keys and gamepad buttons	键盘和手柄按键
+Most played	玩得最多
+Size of the covers	封面大小
+Choose the folder with your games, or put them in this one:	选择游戏所在的文件夹，或将游戏放入此文件夹：
+Dropping a game here plays it.	将游戏拖放到这里即可运行。
+No games were found in your folders.	在你的文件夹中没有找到游戏。
+Nothing matches "%1".	没有与“%1”匹配的内容。
+Nothing here yet.	这里还没有内容。
+Play %1	运行 %1
+Play the last game again	再次运行上次的游戏
+Every game is checked again, which can take a while. Favorites, play time and saves are kept.	所有游戏都会重新检查，可能需要一些时间。收藏、游戏时间和存档都会保留。
+Rebuild the library?	重建游戏库？
+Rebuild	重建
+Close the game first: its saves are synced when it ends.	请先关闭游戏：存档会在游戏结束时同步。
+Skip	跳过
+Choose RetroArch's folder, or its thumbnails folder	选择 RetroArch 的文件夹，或其缩略图文件夹
+Importing artwork	正在导入图片
+There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	该文件夹中没有 RetroArch 的图片。图片位于 RetroArch 的“thumbnails”文件夹中。
+Imported 1 picture.	已导入 1 张图片。
+Imported %1 pictures.	已导入 %1 张图片。
+%1 were already here, and weren't replaced.	%1 张已存在，未替换。
+%1 couldn't be copied. Is the disk full?	%1 张无法复制。磁盘是否已满？
+Close the game first.	请先关闭游戏。
+What they replace is kept next to them, as ".backup1".	被替换的内容会以“.backup1”保留在旁边。
+Import the saves and states in this place?	导入此处的存档和状态？
+Some saves couldn't be written. Is the disk full?	部分存档无法写入。磁盘是否已满？
+No saves were imported.	未导入任何存档。
+Imported: %1 saves and %2 states.	已导入：%1 个存档和 %2 个状态。
+%1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 个文件不属于任何已知机种：请将它们放入以机种命名的文件夹（“gba”、“psx”等）。
+%1 files were skipped: older copies, or a format that can't be used.	已跳过 %1 个文件：较旧的副本，或无法使用的格式。
+The saves they replaced are kept next to them, as ".backup1".	被替换的存档以“.backup1”保留在旁边。
+State slot for gamepads	手柄使用的状态栏位
+State slot for %1	%1 使用的状态栏位
+Cheats changed	金手指已更改
+Cheats off	金手指已关闭
+Cheats on: %1	已开启的金手指：%1
+Show in its folder	在文件夹中显示
+It's saved first, and continues from here the next time.	游戏会先保存，下次从这里继续。
+What you haven't saved will be lost.	未保存的内容将会丢失。
+Close %1?	关闭 %1？
+Getting your saves from Google Drive	正在从 Google 云端硬盘获取你的存档
+Waiting for Google Drive	正在等待 Google 云端硬盘
+Starting %1	正在启动 %1
+Menu	菜单
+Leave full screen	退出全屏
+Which system is this game for?	这个游戏属于哪个机种？
+Games in a folder named after their system ("PSX", "Dreamcast") open without asking.	放在以机种命名的文件夹（“PSX”、“Dreamcast”）中的游戏会直接打开，不再询问。
+State slot %1	状态栏位 %1
+This game has a single disc	此游戏只有一张光盘
+This system has no fast-forward	此机种不支持快进
+Sound on	声音已开启
+Earlier autosave %1	较早的自动存档 %1
+Only for %1	仅限 %1
+Looking for games: %1	正在查找游戏：%1
+Syncing with Google Drive	正在与 Google 云端硬盘同步
+Downloading cheats: %1 of %2	正在下载金手指：%1/%2
+Downloading covers: %1 of %2	正在下载封面：%1/%2
+The game isn't answering. Close it without saving?	游戏没有响应。不保存就关闭？
+Sending your saves to Google Drive	正在将你的存档发送到 Google 云端硬盘
+Add to %1	添加到 %1
+Open in %1	在 %1 中打开
+The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	显卡驱动程序停止工作，因此游戏已关闭。\n如果再次发生，请更新驱动程序，或在“设置”的“视频和声音”中更改绘制游戏的方式。
+Saved state %1	状态 %1 已保存
+State not saved	状态未保存
+Loaded earlier autosave %1	较早的自动存档 %1 已读取
+Earlier autosave %1 can't be loaded	无法读取较早的自动存档 %1
+Loaded autosave	自动存档已读取
+Loaded state %1	状态 %1 已读取
+State %1 can't be loaded	无法读取状态 %1
+Screenshot saved	截图已保存
+The screenshot couldn't be saved	无法保存截图
+Starting	正在启动
+Choosing OpenGL in Settings, Video and sound may help.	在“设置”的“视频和声音”中选择 OpenGL 可能会有帮助。
+This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	这台电脑的显卡驱动程序不支持 OpenGL 3。\n更新驱动程序可能会有帮助。
+The graphics card's driver crashed, and the game was opened again	显卡驱动程序崩溃，游戏已重新打开
+The graphics card's driver crashed, but the game goes on	显卡驱动程序崩溃，但游戏仍在继续
+Paused	已暂停
+Sound off	声音已关闭
+Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	按下手柄上的按键或键盘上的键，即可看到是哪一个。多个设备可以属于同一玩家。
+Press a button on a gamepad to see which one it is. Several can be the same player.	按下手柄上的按键，即可看到是哪一个。多个手柄可以属于同一玩家。
+Keyboards	键盘
+As above	同上
+This game needs BIOS files:	此游戏需要 BIOS 文件：
+Put them in	请将它们放入
+This game couldn't be started:	无法启动此游戏：
+The core is missing: %1	缺少核心：%1
+The game's save couldn't be written!	无法写入游戏存档！
+The game's save isn't the autosave's: starting from the save	游戏存档与自动存档不一致：从游戏存档开始
+The autosave kept crashing: loading an older one	自动存档多次崩溃：正在读取较早的存档
+The autosave kept crashing: starting without it	自动存档多次崩溃：不使用它启动
+Continuing from your autosave	从自动存档继续
+Scale2x	Scale2x
+Medium	中
+Same as screen	与屏幕相同
+FPS and speed	FPS 和速度
+When a gamepad is on	手柄开启时
+Found	已找到
+Not needed	不需要
+Required	必需
+Recommended	推荐
+Optional	可选
+Add folder	添加文件夹
+Each system can have artwork of its own, in Filter and artwork.	可在“滤镜和图片”中为每个机种单独设置图片。
+For every game at once	一次下载所有游戏的
+Download artwork	下载图片
+Download cheats	下载金手指
+Choose the folder for screenshots	选择截图文件夹
+Screenshots folder	截图文件夹
+Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	在关联同一账号的每台设备上使用你的存档，Android 应用中也有。它们存放在云端硬盘中 NeoBandit 的隐藏文件夹里，它只能看到这个文件夹。
+When	时机
+Answer Google's question in your browser.	请在浏览器中回答 Google 的问题。
+Not linked.	未关联。
+Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	游戏会从上次离开的地方继续。关闭后，游戏会从头开始；你在游戏内保存的内容始终保留。
+Gamepad rumble	手柄震动
+Window	窗口
+Start games in full screen	以全屏启动游戏
+They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	使用键盘或手柄时会隐藏。大小和位置可在游戏菜单的“编辑触摸按键”中更改。
+Each system can have a filter of its own, in Filter and artwork.	可在“滤镜和图片”中为每个机种单独设置滤镜。
+On the keyboard: %1.	在键盘上：%1。
+In Core settings it can stay on, or be a pretend one that blows.	在核心设置中，可以让它始终开启，或改用会吹气的模拟麦克风。
+Reset all video filters	重置所有视频滤镜
+Set the video filter of every system back to Default?	将所有机种的视频滤镜恢复为“默认”？
+Reset all artwork types	重置所有图片类型
+Set the artwork type of every system back to Default?	将所有机种的图片类型恢复为“默认”？
+Reset every system	重置所有机种
+Set the core settings of every system back to their defaults?	将所有机种的核心设置恢复为默认值？
+Delete the shader cache (%1)	删除着色器缓存（%1）
+The shader cache is empty	着色器缓存为空
+Open the BIOS folder	打开 BIOS 文件夹
+Right-click the autosave for the earlier ones.	右键点击自动存档可查看较早的存档。
+Arcade and Neo Geo	街机和 Neo Geo
+Arcade	街机
+DOS computers	DOS 电脑
+Others	其他
+By	作者
+For	用于
+Description	说明
+30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 更轻量，也更省电。这些主机的游戏不超过 60（少数达到 75），快进时最多也只显示 60。游戏速度始终不变。

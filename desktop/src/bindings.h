@@ -2,6 +2,8 @@
 // NeoBandit.
 #pragma once
 
+#include <QString>
+
 #include <array>
 #include <map>
 #include <string>
@@ -70,7 +72,7 @@ constexpr bool canShareKeys(Action a, Action b) {
 
 /** The name kept in the settings, and the one shown. */
 const char* actionId(Action action);
-const char* actionName(Action action);
+QString actionName(Action action);
 
 /**
  * The keys (SDL's scancodes: places on the keyboard, whatever is written on them) or gamepad buttons

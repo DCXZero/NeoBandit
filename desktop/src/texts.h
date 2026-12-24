@@ -2,6 +2,7 @@
 // NeoBandit.
 #pragma once
 
+#include <QHash>
 #include <QString>
 
 #include <string>
@@ -13,6 +14,8 @@ namespace app {
 
 /** The catalog's texts, from the Android app's own files. Empty if it isn't there. */
 QString text(const std::string& id);
+/** The language's, by the English ones. */
+QHash<QString, QString> translatedTexts();
 
 QString systemName(const lemuroid::catalog::GameSystem& system);
 
@@ -26,13 +29,14 @@ QStringList systemsWithStates(bool heavy);
 QString systemGroup(const lemuroid::catalog::GameSystem& system);
 QString groupName(const QString& group);
 
-/** The systems for people to look through: by maker, the best known first, and each one's consoles before its handhelds. */
 /** The console's whole name, with the one it had elsewhere: "Sega Genesis / Mega Drive". */
 QString fullSystemName(const lemuroid::catalog::GameSystem& system);
 /** The core's, as its authors write it. */
 QString coreTitle(const lemuroid::catalog::GameSystem& system);
 
+/** The systems for people to look through: by maker, the best known first, and each one's consoles before its handhelds. */
 struct Maker {
+    /** In English. */
     const char* name;
     std::vector<const lemuroid::catalog::GameSystem*> systems;
 };

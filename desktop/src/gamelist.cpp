@@ -20,6 +20,7 @@
 #include <limits>
 
 #include "texts.h"
+#include "translate.h"
 
 namespace app {
 
@@ -38,7 +39,7 @@ constexpr int LIST_STAR = 24;
 QString playTime(qint64 seconds) {
     if (seconds < 60) return {};
     const auto minutes = seconds / 60;
-    return minutes < 60 ? QString("%1 min").arg(minutes) : QString("%1 h %2 min").arg(minutes / 60).arg(minutes % 60);
+    return minutes < 60 ? tl("%1 min").arg(minutes) : tl("%1 h %2 min").arg(minutes / 60).arg(minutes % 60);
 }
 
 } // namespace
@@ -69,8 +70,8 @@ QStringList discoverGames(const std::vector<Game>& games, const QDate& day) {
 
 QStringList playedTexts(const Game& game) {
     QStringList texts;
-    if (game.lastPlayed.isValid()) texts << "Last played " + QLocale().toString(game.lastPlayed.date(), QLocale::ShortFormat);
-    if (const auto time = playTime(game.secondsPlayed); !time.isEmpty()) texts << "Played " + time;
+    if (game.lastPlayed.isValid()) texts << tl("Last played %1").arg(QLocale().toString(game.lastPlayed.date(), QLocale::ShortFormat));
+    if (const auto time = playTime(game.secondsPlayed); !time.isEmpty()) texts << tl("Played %1").arg(time);
     return texts;
 }
 
@@ -84,7 +85,7 @@ QVariant GameModel::data(const QModelIndex& index, int role) const {
         case Qt::ToolTipRole: {
             QStringList lines { game.title, systemName(*game.system) };
             if (!game.developer.isEmpty()) lines << game.developer;
-            if (const auto time = playTime(game.secondsPlayed); !time.isEmpty()) lines << "Played " + time;
+            if (const auto time = playTime(game.secondsPlayed); !time.isEmpty()) lines << tl("Played %1").arg(time);
             lines << game.fileName;
             return lines.join('\n');
         }
@@ -222,7 +223,7 @@ bool GameGrid::viewportEvent(QEvent* event) {
     if (event->type() == QEvent::ToolTip) {
         const auto* help = static_cast<QHelpEvent*>(event);
         if (const auto index = starAt(help->pos()); index.isValid()) {
-            QToolTip::showText(help->globalPos(), index.data(GameModel::FavoriteRole).toBool() ? "Remove from favorites" : "Add to favorites", viewport());
+            QToolTip::showText(help->globalPos(), index.data(GameModel::FavoriteRole).toBool() ? tl("Remove from favorites") : tl("Add to favorites"), viewport());
             return true;
         }
     }
@@ -340,7 +341,7 @@ void GameDelegate::paintCover(QPainter& painter, const QStyleOptionViewItem& opt
         if (covers.isDownloading(game)) {
             painter.setPen(palette.color(QPalette::PlaceholderText));
             painter.drawText(place.adjusted(4, 0, -4, -6), Qt::AlignBottom | Qt::AlignHCenter,
-                              option.fontMetrics.elidedText("Downloading...", Qt::ElideRight, place.width() - 8));
+                              option.fontMetrics.elidedText(tl("Downloading..."), Qt::ElideRight, place.width() - 8));
         }
     }
 }
@@ -420,7 +421,7 @@ void SidebarDelegate::paint(QPainter* painter, const QStyleOptionViewItem& given
     option.widget->style()->drawControl(QStyle::CE_ItemViewItem, &option, painter, option.widget);
     painter->save();
     painter->setPen(option.palette.color(option.state & QStyle::State_Selected ? QPalette::HighlightedText : QPalette::PlaceholderText));
-    painter->drawText(option.rect.adjusted(0, 0, -margin, 0), Qt::AlignRight | Qt::AlignVCenter, count);
+    painter->drawText(option.rect.adjusted(margin, 0, -margin, 0), Qt::AlignRight | Qt::AlignVCenter, count);
     painter->restore();
 }
 

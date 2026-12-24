@@ -1,0 +1,502 @@
+Undo	تراجع
+Redo	إعادة
+Cut	قص
+Copy	نسخ
+Paste	لصق
+Delete	حذف
+Select All	تحديد الكل
+About NeoBandit	حول NeoBandit
+Version %1 (test version)	الإصدار %1 (إصدار تجريبي)
+Copy the version, to report a problem	نسخ الإصدار، للإبلاغ عن مشكلة
+A light emulator for many systems. Free software, under the GNU General Public License version 3.	محاكي خفيف لأنظمة كثيرة. برنامج حر، برخصة جنو العمومية الإصدار 3.
+Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.	مبني على Lemuroid من Filippo Scognamiglio (Swordfish90). المحاكيات هي نوى libretro، من مؤلفيها.
+Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.	لا علاقة له بصانعي الأنظمة التي يحاكيها. الأسماء علامات تجارية لأصحابها. لا يتضمن ألعابًا أو ملفات BIOS.
+License	الرخصة
+Project	المشروع
+Used for	يُستخدم في
+Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	شكرًا لكل من يقف وراء هذه المشاريع. لولاهم لما وُجد NeoBandit.
+System	النظام
+Core	النواة
+Open its games folder:	فتح مجلد ألعابه:
+Emulated systems	الأنظمة المحاكاة
+Every system NeoBandit plays, and the core that emulates it.	كل نظام يشغله NeoBandit، والنواة التي تحاكيه.
+Video and sound	الصورة والصوت
+Looking for games	جارٍ البحث عن الألعاب
+Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	مرحبًا بك في NeoBandit. اختر مجلد ألعابك من الإعدادات، المكتبة.
+No games were found in your folders. You can add another one in Settings, Library.	لم يُعثر على ألعاب في مجلداتك. يمكنك إضافة مجلد آخر من الإعدادات، المكتبة.
+Added to favorites	أُضيفت إلى المفضلة
+Removed from favorites	أُزيلت من المفضلة
+Desktop version	إصدار سطح المكتب
+Close NeoBandit	إغلاق NeoBandit
+This game isn't there any more	لم تعد هذه اللعبة موجودة هناك
+Play	العب
+Restart from the beginning	البدء من جديد
+Name of %1	اسم %1
+Artwork for %1	صورة %1
+This picture can't be used:	لا يمكن استخدام هذه الصورة:
+Documents	المستندات
+Downloads	التنزيلات
+Pictures	الصور
+Disk	القرص
+Choose this folder	اختيار هذا المجلد
+Save state	حفظ الحالة
+Load state	تحميل الحالة
+Disc	القرص
+Save a screenshot	حفظ لقطة شاشة
+Edit touch controls	تعديل أزرار اللمس
+Reset the game	إعادة تشغيل اللعبة
+Close game	إغلاق اللعبة
+Close the game	إغلاق اللعبة
+Disc %1	القرص %1
+The core of %1 has no cheats.	نواة %1 ليس لها أكواد غش.
+All of RetroArch's cheats are already here.	كل أكواد RetroArch موجودة هنا بالفعل.
+Restored 1 cheat.	استُعيد كود واحد.
+Restored %1 cheats.	الأكواد المستعادة: %1.
+Looking for cheats	جارٍ البحث عن أكواد الغش
+Options	الخيارات
+Add a cheat	إضافة كود غش
+The cheats couldn't be saved. They'll be here until the game is closed.	تعذر حفظ أكواد الغش. ستبقى هنا حتى تُغلق اللعبة.
+Delete "%1"?	حذف "%1"؟
+Cheats you added or imported can't be restored.	لا يمكن استعادة الأكواد التي أضفتها أو استوردتها.
+Restore RetroArch cheats brings back the deleted ones.	استعادة أكواد RetroArch تعيد المحذوفة منها.
+Name of the cheat	اسم الكود
+Its code, with + between lines	الكود نفسه، مع + بين الأسطر
+This cheat is already here.	هذا الكود موجود هنا بالفعل.
+FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	ليس لدى FBNeo أكواد لهذه اللعبة، أو تعذر تنزيلها عند بدئها.
+Continue	متابعة
+Games you haven't played, others each day	ألعاب لم تلعبها، تتغير كل يوم
+Space	مسافة
+Clear	مسح
+1 game	لعبة واحدة
+%1 games	الألعاب: %1
+Search your games	ابحث في ألعابك
+No games with that name	لا توجد ألعاب بهذا الاسم
+Type	كتابة
+Change	تغيير
+Choose	اختيار
+Favorite	مفضلة
+View	العرض
+Open	فتح
+All games	كل الألعاب
+They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	يتطلب إعادة تشغيل اللعبة. النوى التي لا تدعم Vulkan تستمر في استخدام OpenGL، على البطاقة التي يختارها النظام.
+Cross	علامة ×
+Circle	دائرة
+Square	مربع
+Triangle	مثلث
+The language changes the next time NeoBandit starts.	تتغير اللغة عند التشغيل القادم لـ NeoBandit.
+App color	لون التطبيق
+Tint the background with the app color	تلوين الخلفية بلون التطبيق
+When the app starts	عند بدء التطبيق
+Start in the full screen UI	البدء في واجهة ملء الشاشة
+Open the last game when the app starts	فتح آخر لعبة عند بدء التطبيق
+Screenshots	لقطات الشاشة
+Folder for screenshots	مجلد لقطات الشاشة
+Use the default folder	استخدام المجلد الافتراضي
+Updates	التحديثات
+Check now	التحقق الآن
+Reset all settings	إعادة ضبط كل الإعدادات
+Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	إعادة كل الإعدادات إلى قيمها الافتراضية، بما فيها إعدادات التحكم والأنظمة؟\n\nتبقى مجلدات ألعابك والمفضلة ووقت اللعب والحفظ والأغلفة.
+Games folders	مجلدات الألعاب
+Remove this folder?	إزالة هذا المجلد؟
+Removing a folder here doesn't delete any file, and favorites and play time are kept.	إزالة مجلد من هنا لا تحذف أي ملف، وتبقى المفضلة ووقت اللعب.
+Remove	إزالة
+Add a folder	إضافة مجلد
+Choose your games folder	اختر مجلد ألعابك
+Look for new games	البحث عن ألعاب جديدة
+Rebuild the library	إعادة بناء المكتبة
+Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	يُعثر أيضًا على الألعاب في %1 وفي المجلدات داخله. الألعاب في مجلد باسم نظامها ("PSX"، "Dreamcast"، "FBNeo"...) تُعرف دائمًا.
+Artwork	الصور الفنية
+Download it as games are shown	تنزيلها عند عرض الألعاب
+Download all artwork	تنزيل كل الصور
+Downloading artwork	جارٍ تنزيل الصور
+Download all cheats	تنزيل كل أكواد الغش
+Filter and artwork of each system	الفلتر والصور لكل نظام
+Filter and artwork	الفلتر والصور
+From other emulators	من محاكيات أخرى
+Import saves	استيراد الحفظ
+The other emulator's folder, or a ZIP file	مجلد المحاكي الآخر، أو ملف ZIP
+Import RetroArch artwork	استيراد صور RetroArch
+BIOS files	ملفات BIOS
+Picture	الصورة
+Graphics	الرسوميات
+Graphics API	واجهة الرسوميات
+Automatic	تلقائي
+Graphics card	بطاقة الرسوميات
+Frame rate	معدل الإطارات
+Max FPS	أقصى FPS
+Place of the FPS	موضع FPS
+Sound	الصوت
+%1 (not connected)	%1 (غير متصل)
+For Nintendo DS games. They only hear it while you hold L2.	لألعاب Nintendo DS. لا تسمعه إلا أثناء الضغط المطول على L2.
+Games continue from where you left them. What you save inside the game is always kept.	تتابع الألعاب من حيث توقفت. ما تحفظه داخل اللعبة يبقى دائمًا.
+Every %1 minutes	كل %1 دقيقة
+While playing	أثناء اللعب
+Other	أخرى
+Pause on focus loss	إيقاف مؤقت عند الانتقال إلى نافذة أخرى
+Default is the filter in Video and sound, and the artwork in Library.	الافتراضي هو الفلتر في الصورة والصوت، والصورة في المكتبة.
+It has none.	ليس له أي منها.
+Delete the shader cache	حذف ذاكرة التظليل المؤقتة
+The shader cache couldn't be deleted:	تعذر حذف ذاكرة التظليل المؤقتة:
+Close the game to delete it.	أغلق اللعبة لحذفها.
+Reset this system	إعادة ضبط هذا النظام
+Set the core settings of %1 back to their defaults?	إعادة إعدادات نواة %1 إلى قيمها الافتراضية؟
+Smooth	ناعم
+Sharp	حاد
+Keep it	إبقاء
+Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	ضعها في %1 أو في أي من مجلدات ألعابك، ثم ابحث عن ألعاب جديدة. تحتاجها بعض الأنظمة فقط.
+Who plays with what	من يلعب بماذا
+Player %1	اللاعب %1
+Not used	غير مستخدم
+Automatic: not used	تلقائي: غير مستخدم
+Automatic: player %1	تلقائي: اللاعب %1
+Keyboard	لوحة المفاتيح
+Buttons in games	الأزرار في الألعاب
+Strength	القوة
+Touch controls	أزرار اللمس
+Show them when the screen is touched	إظهارها عند لمس الشاشة
+Leave empty	تركه فارغًا
+Reset keyboard	إعادة ضبط لوحة المفاتيح
+Reset gamepad	إعادة ضبط يد التحكم
+Reset %1?	إعادة ضبط %1؟
+Every button goes back to its default.	تعود كل الأزرار إلى قيمها الافتراضية.
+Press the key for %1	اضغط المفتاح لـ %1
+Esc leaves it as it was.	يتركه Esc كما كان.
+Press the gamepad's button for %1, or move its stick.	اضغط زر يد التحكم لـ %1، أو حرك عصاها.
+After a few seconds it stays as it was.	بعد بضع ثوانٍ يبقى كما كان.
+%1 is now %2	%1 أصبح %2
+%1 is now %2, and no longer %3	%1 أصبح %2، ولم يعد %3
+This copy of NeoBandit was built without Google Drive.	بُنيت هذه النسخة من NeoBandit بدون Google Drive.
+Last sync: %1	آخر مزامنة: %1
+Not synced yet	لم تتم المزامنة بعد
+Unlink	إلغاء الربط
+Link	ربط
+Stop syncing with Google Drive on this computer?\n\nNo save is deleted, here or there, and your other devices stay linked.	إيقاف المزامنة مع Google Drive على هذا الحاسوب؟\n\nلا يُحذف أي حفظ، لا هنا ولا هناك، وتبقى أجهزتك الأخرى مرتبطة.
+Answer Google's question in your browser. It needs a mouse or a keyboard.	أجب عن سؤال Google في متصفحك. يلزم فأرة أو لوحة مفاتيح.
+Linked	مرتبط
+Linked to %1	مرتبط بـ %1
+Your saves, on every device linked to the same account. It opens your browser.	ملفات حفظك على كل جهاز مرتبط بالحساب نفسه. يفتح متصفحك.
+Sync now	مزامنة الآن
+Syncing: %1 of %2	جارٍ المزامنة: %1 من %2
+Syncing	جارٍ المزامنة
+When the app starts, and before and after each game.	عند بدء التطبيق، وقبل كل لعبة وبعدها.
+When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	إذا لُعبت لعبة على جهازين دون مزامنة بينهما، يُعتمد أحدث حفظ، ويبقى الآخر بجانبه منتهيًا بـ .backup1.
+They only load where the core has the same version.	لا تُحمّل إلا حيث يكون للنواة الإصدار نفسه.
+Version %1	الإصدار %1
+Credits and licenses	المساهمون والرخص
+Up	أعلى
+Down	أسفل
+Left	يسار
+Right	يمين
+A on Nintendo 64	A على Nintendo 64
+B on Nintendo 64	B على Nintendo 64
+Z on Nintendo 64	Z على Nintendo 64
+Fast-forward (hold)	تسريع (ضغط مطول)
+Fast-forward on/off	تشغيل/إيقاف التسريع
+Turbo (hold)	تيربو (ضغط مطول)
+Next state slot	خانة الحالة التالية
+Screenshot	لقطة شاشة
+Next video filter	فلتر الصورة التالي
+Pause	إيقاف مؤقت
+Next disc	القرص التالي
+Full screen	ملء الشاشة
+Key %1	المفتاح %1
+Left stick right	العصا اليسرى يمينًا
+Left stick left	العصا اليسرى يسارًا
+Left stick down	العصا اليسرى لأسفل
+Left stick up	العصا اليسرى لأعلى
+Right stick right	العصا اليمنى يمينًا
+Right stick left	العصا اليمنى يسارًا
+Right stick down	العصا اليمنى لأسفل
+Right stick up	العصا اليمنى لأعلى
+Left trigger	الزناد الأيسر
+Right trigger	الزناد الأيمن
+Bottom (A, ✕)	السفلي (A، ✕)
+Right (B, ○)	الأيمن (B، ○)
+Left (X, □)	الأيسر (X، □)
+Top (Y, △)	العلوي (Y، △)
+Back, Share	Back, Share
+Guide, PS	Guide, PS
+Start, Options	Start, Options
+Left stick press	ضغط العصا اليسرى
+Right stick press	ضغط العصا اليمنى
+Left shoulder	زر الكتف الأيسر
+Right shoulder	زر الكتف الأيمن
+D-pad up	الأسهم لأعلى
+D-pad down	الأسهم لأسفل
+D-pad left	الأسهم يسارًا
+D-pad right	الأسهم يمينًا
+Right paddle 1	المقبض الأيمن 1
+Left paddle 1	المقبض الأيسر 1
+Right paddle 2	المقبض الأيمن 2
+Left paddle 2	المقبض الأيسر 2
+Touchpad press	ضغط لوحة اللمس
+Button %1	الزر %1
+Add	إضافة
+Brings back the database's cheats you deleted. Yours aren't touched.	تعيد أكواد قاعدة البيانات التي حذفتها. لا تُمس أكوادك.
+Find more on GameHacking.org	اعثر على المزيد في GameHacking.org
+Delete the %1 selected cheats?	حذف الأكواد المحددة (%1)؟
+Import cheats	استيراد أكواد الغش
+All files	كل الملفات
+This file can't be read: %1	لا يمكن قراءة هذا الملف: %1
+No valid cheat codes found in this file.	لا توجد أكواد صالحة في هذا الملف.
+No new cheats found in this file.	لا توجد أكواد جديدة في هذا الملف.
+Imported 1 cheat.	استُورد كود واحد.
+Imported %1 cheats.	الأكواد المستوردة: %1.
+Skipped %1 that aren't valid codes.	الأكواد غير الصالحة المتجاوزة: %1.
+Export cheats	تصدير أكواد الغش
+Cheats exported.	صُدّرت أكواد الغش.
+The cheats couldn't be exported: %1	تعذر تصدير أكواد الغش: %1
+This game's cheats file can't be read:	لا يمكن قراءة ملف أكواد هذه اللعبة:
+The cheats aren't in the database any more.	لم تعد الأكواد في قاعدة البيانات.
+The cheats for this game couldn't be downloaded. Check your connection and try again.	تعذر تنزيل أكواد هذه اللعبة. تحقق من اتصالك وحاول مجددًا.
+Gamepad	يد التحكم
+Turbo on: %1	التيربو يعمل: %1
+Turbo off: %1	التيربو متوقف: %1
+%1 connected	اتصل %1
+%1 disconnected	انقطع %1
+Insert coin	إدخال عملة
+Microphone	الميكروفون
+Close the console	إغلاق غطاء الجهاز
+Button	الزر
+Buttons	الأزرار
+D-pad	الأسهم
+Left stick	العصا اليسرى
+Left stick, which moves the d-pad here	العصا اليسرى، التي تحرك الأسهم هنا
+C buttons	أزرار C
+Right stick	العصا اليمنى
+Keys on PlayStation and PSP	المفاتيح على PlayStation وPSP
+Keys on Nintendo 64	المفاتيح على Nintendo 64
+Game	اللعبة
+Save states	الحالات المحفوظة
+Picture and sound	الصورة والصوت
+Touch screen	شاشة اللمس
+Mouse	الفأرة
+On consoles without a stick, the left stick's keys move the d-pad.	على الأجهزة التي بلا عصا، تحرك مفاتيح العصا اليسرى الأسهم.
+DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	تتلقى ألعاب DOS كل المفاتيح عدا مفتاح ملء الشاشة: اضغط مطولًا على Ctrl لمفاتيح التطبيق (Ctrl+F1 للقائمة).
+Change them in Tools > Settings > Controls.	غيّرها من الأدوات > الإعدادات > التحكم.
+Any console	أي جهاز
+Names as on	الأسماء كما في
+Set every key back to its default, the shortcuts' too?	إعادة كل المفاتيح إلى قيمها الافتراضية، بما فيها الاختصارات؟
+Set every button of %1 back to its default, the shortcuts' too?	إعادة كل أزرار %1 إلى قيمها الافتراضية، بما فيها الاختصارات؟
+The keyboard has its default keys again.	عادت لوحة المفاتيح إلى مفاتيحها الافتراضية.
+The gamepad has its default buttons again.	عادت يد التحكم إلى أزرارها الافتراضية.
+Shortcuts	الاختصارات
+Players	اللاعبون
+not used	غير مستخدم
+player %1	اللاعب %1
+No gamepad connected	لا توجد يد تحكم متصلة
+Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	انقر على أحدها ثم اضغط المفتاح الخاص به. Shift+نقر يضيف مفتاحًا ثانيًا، والنقر بالزر الأيمن يتركه بلا مفتاح.
+Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	مفاتيحك واحدة على كل الأجهزة، وتتغير الأسماء فقط. لدى PlayStation وPSP مفاتيح خاصة لـ ✕ ○ □ △، ولدى Nintendo 64 مفاتيح خاصة لـ A وB وZ.
+What the app does while you play.	ما يفعله التطبيق أثناء لعبك.
+This console doesn't have it	هذا الجهاز لا يملكه
+%1 has no key now.	%1 بلا مفتاح الآن.
+%1 has no gamepad button now.	%1 بلا زر في يد التحكم الآن.
+This key can't be used. Press another, or Esc.	لا يمكن استخدام هذا المفتاح. اضغط غيره، أو Esc.
+Ctrl and Alt are for the menus. Press another key, or Esc.	Ctrl وAlt للقوائم. اضغط مفتاحًا آخر، أو Esc.
+NeoBandit can't write to %1	لا يستطيع NeoBandit الكتابة في %1
+Remove favorite	إزالة من المفضلة
+The browser couldn't be opened.	تعذر فتح المتصفح.
+Google Drive wasn't linked.	لم يُربط Google Drive.
+Done.	تم.
+You can close this page and go back to NeoBandit.	يمكنك إغلاق هذه الصفحة والعودة إلى NeoBandit.
+Google didn't give access: %1	لم يمنح Google حق الوصول: %1
+Google Drive's answer wasn't understood.	لم يُفهم رد Google Drive.
+Google's answer wasn't understood.	لم يُفهم رد Google.
+Google asks you to link your account again.	يطلب منك Google ربط حسابك من جديد.
+This file can't be opened:	لا يمكن فتح هذا الملف:
+This zip is damaged:	ملف zip هذا تالف:
+The game couldn't be taken out of this zip:	تعذر استخراج اللعبة من ملف zip هذا:
+This isn't a game NeoBandit can open:	لا يستطيع NeoBandit فتح هذه اللعبة:
+No core for %1	لا توجد نواة لـ %1
+%1 min	%1 د
+%1 h %2 min	%1 س %2 د
+Last played %1	آخر لعب: %1
+Played %1	وقت اللعب: %1
+Downloading	جارٍ التنزيل
+Gamepad test	اختبار يد التحكم
+Connect a gamepad to try it here	صِل يد تحكم لتجربتها هنا
+Keyboard %1	لوحة المفاتيح %1
+Your saves and settings are in this folder until it can:	حتى ذلك الحين، ملفات حفظك وإعداداتك في هذا المجلد:
+It starts again, as if it was turned off and on. What you haven't saved will be lost.	تبدأ من جديد، كأنها أُطفئت وشُغّلت. ما لم تحفظه سيضيع.
+Grid of covers	شبكة الأغلفة
+Details next to the list	التفاصيل بجانب القائمة
+The full screen UI can't be drawn on this computer. The log says why.	لا يمكن عرض واجهة ملء الشاشة على هذا الحاسوب. السجل يوضح السبب.
+This folder can't be read: %1	لا يمكن قراءة هذا المجلد: %1
+The cheats couldn't be downloaded. Is there a connection?	تعذر تنزيل أكواد الغش. هل يوجد اتصال؟
+The cheats are downloaded	نُزّلت أكواد الغش
+Google Drive couldn't be synced: %1	تعذرت مزامنة Google Drive: %1
+Google Drive: %1 files couldn't be synced. The log says why.	Google Drive: ملفات لم تُزامن: %1. السجل يوضح السبب.
+Google Drive: %1 sent, %2 received	Google Drive: أُرسل %1، واستُلم %2
+Google Drive couldn't be linked:	تعذر ربط Google Drive:
+This is the latest version.	هذا أحدث إصدار.
+NeoBandit %1 is available	يتوفر NeoBandit %1
+Open its page to download it? It opens your browser.	فتح صفحته لتنزيله؟ يفتح متصفحك.
+Open its page	فتح صفحته
+Open its page to download it?	فتح صفحته لتنزيله؟
+Updates couldn't be checked:	تعذر التحقق من التحديثات:
+File	ملف
+Open game	فتح لعبة
+Recent games	الألعاب الأخيرة
+Add games folder	إضافة مجلد ألعاب
+Rescan library	تحديث المكتبة
+Saves from a folder	حفظ من مجلد
+Choose the other emulator's folder, or the one with its saves	اختر مجلد المحاكي الآخر، أو المجلد الذي فيه حفظه
+Saves from a ZIP file	حفظ من ملف ZIP
+Choose the ZIP file with the saves	اختر ملف ZIP الذي فيه الحفظ
+ZIP files	ملفات ZIP
+RetroArch artwork	صور RetroArch
+Open the NeoBandit folder	فتح مجلد NeoBandit
+State %1	الحالة %1
+Next	التالي
+Bigger covers	أغلفة أكبر
+Smaller covers	أغلفة أصغر
+Toolbar	شريط الأدوات
+Full screen UI	واجهة ملء الشاشة
+Tools	الأدوات
+Rebuild library	إعادة بناء المكتبة
+Keys	المفاتيح
+Show the log	إظهار السجل
+None yet	لا شيء بعد
+Play a game from anywhere	تشغيل لعبة من أي مكان
+Start the game again	بدء اللعبة من جديد
+Change the disc	تبديل القرص
+Fast	سريع
+Filter	الفلتر
+Keys and gamepad buttons	المفاتيح وأزرار يد التحكم
+Most played	الأكثر لعبًا
+Size of the covers	حجم الأغلفة
+Choose the folder with your games, or put them in this one:	اختر مجلد ألعابك، أو ضعها في هذا المجلد:
+Dropping a game here plays it.	أفلت لعبة هنا لتشغيلها.
+No games were found in your folders.	لم يُعثر على ألعاب في مجلداتك.
+Nothing matches "%1".	لا شيء يطابق "%1".
+Nothing here yet.	لا شيء هنا بعد.
+Play %1	العب %1
+Play the last game again	شغّل آخر لعبة مجددًا
+Every game is checked again, which can take a while. Favorites, play time and saves are kept.	تُفحص كل الألعاب من جديد، وقد يستغرق ذلك بعض الوقت. تبقى المفضلة ووقت اللعب والحفظ.
+Rebuild the library?	إعادة بناء المكتبة؟
+Rebuild	إعادة البناء
+Close the game first: its saves are synced when it ends.	أغلق اللعبة أولًا: يُزامن حفظها عند انتهائها.
+Skip	تخطٍ
+Choose RetroArch's folder, or its thumbnails folder	اختر مجلد RetroArch، أو مجلد صوره المصغرة
+Importing artwork	جارٍ استيراد الصور
+There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	لا توجد صور RetroArch في هذا المجلد. هي في مجلد "thumbnails" الخاص بـ RetroArch.
+Imported 1 picture.	استُوردت صورة واحدة.
+Imported %1 pictures.	الصور المستوردة: %1.
+%1 were already here, and weren't replaced.	كانت هنا بالفعل ولم تُستبدل: %1.
+%1 couldn't be copied. Is the disk full?	تعذر نسخ: %1. هل القرص ممتلئ؟
+Close the game first.	أغلق اللعبة أولًا.
+What they replace is kept next to them, as ".backup1".	ما تستبدله يبقى بجانبها باسم ".backup1".
+Import the saves and states in this place?	استيراد الحفظ والحالات من هذا المكان؟
+Some saves couldn't be written. Is the disk full?	تعذرت كتابة بعض ملفات الحفظ. هل القرص ممتلئ؟
+No saves were imported.	لم يُستورد أي حفظ.
+Imported: %1 saves and %2 states.	استُورد: الحفظ %1، الحالات %2.
+%1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	ملفات لا تخص أي نظام معروف: %1. ضعها في مجلد باسم نظامها ("gba"، "psx"...).
+%1 files were skipped: older copies, or a format that can't be used.	ملفات متجاوزة: %1. نسخ أقدم، أو صيغة لا يمكن استخدامها.
+The saves they replaced are kept next to them, as ".backup1".	ما استُبدل من الحفظ يبقى بجانبه باسم ".backup1".
+State slot for gamepads	خانة الحالة لأيدي التحكم
+State slot for %1	خانة الحالة لـ %1
+Cheats changed	تغيرت أكواد الغش
+Cheats off	أكواد الغش متوقفة
+Cheats on: %1	أكواد الغش العاملة: %1
+Show in its folder	إظهار في مجلده
+It's saved first, and continues from here the next time.	تُحفظ أولًا، وتتابع من هنا في المرة القادمة.
+What you haven't saved will be lost.	ما لم تحفظه سيضيع.
+Close %1?	إغلاق %1؟
+Getting your saves from Google Drive	جارٍ جلب حفظك من Google Drive
+Waiting for Google Drive	في انتظار Google Drive
+Starting %1	جارٍ بدء %1
+Menu	القائمة
+Leave full screen	مغادرة ملء الشاشة
+Which system is this game for?	لأي نظام هذه اللعبة؟
+Games in a folder named after their system ("PSX", "Dreamcast") open without asking.	الألعاب في مجلد باسم نظامها ("PSX"، "Dreamcast") تُفتح دون سؤال.
+State slot %1	خانة الحالة %1
+This game has a single disc	لهذه اللعبة قرص واحد فقط
+This system has no fast-forward	هذا النظام لا يدعم التسريع
+Sound on	الصوت يعمل
+Earlier autosave %1	الحفظ التلقائي السابق %1
+Only for %1	لـ %1 فقط
+Looking for games: %1	جارٍ البحث عن الألعاب: %1
+Syncing with Google Drive	جارٍ المزامنة مع Google Drive
+Downloading cheats: %1 of %2	جارٍ تنزيل أكواد الغش: %1 من %2
+Downloading covers: %1 of %2	جارٍ تنزيل الأغلفة: %1 من %2
+The game isn't answering. Close it without saving?	اللعبة لا تستجيب. إغلاقها دون حفظ؟
+Sending your saves to Google Drive	جارٍ إرسال حفظك إلى Google Drive
+Add to %1	إضافة إلى %1
+Open in %1	فتح في %1
+The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	توقف تعريف بطاقة الرسوميات عن العمل، فأُغلقت اللعبة.\nإن تكرر ذلك، حدّث التعريف، أو غيّر ما يرسم الألعاب من الإعدادات، الصورة والصوت.
+Saved state %1	حُفظت الحالة %1
+State not saved	لم تُحفظ الحالة
+Loaded earlier autosave %1	حُمّل الحفظ التلقائي السابق %1
+Earlier autosave %1 can't be loaded	لا يمكن تحميل الحفظ التلقائي السابق %1
+Loaded autosave	حُمّل الحفظ التلقائي
+Loaded state %1	حُمّلت الحالة %1
+State %1 can't be loaded	لا يمكن تحميل الحالة %1
+Screenshot saved	حُفظت لقطة الشاشة
+The screenshot couldn't be saved	تعذر حفظ لقطة الشاشة
+Starting	جارٍ البدء
+Choosing OpenGL in Settings, Video and sound may help.	قد يفيد اختيار OpenGL من الإعدادات، الصورة والصوت.
+This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	تعريف الرسوميات في هذا الحاسوب لا يوفر OpenGL 3.\nقد يفيد تحديث التعريف.
+The graphics card's driver crashed, and the game was opened again	تعطل تعريف بطاقة الرسوميات، وأُعيد فتح اللعبة
+The graphics card's driver crashed, but the game goes on	تعطل تعريف بطاقة الرسوميات، لكن اللعبة مستمرة
+Paused	متوقفة مؤقتًا
+Sound off	الصوت متوقف
+Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	اضغط زرًا في يد تحكم، أو مفتاحًا في لوحة مفاتيح، لترى أيها هي. يمكن لعدة أجهزة أن تكون اللاعب نفسه.
+Press a button on a gamepad to see which one it is. Several can be the same player.	اضغط زرًا في يد تحكم لترى أيها هي. يمكن لعدة أيدٍ أن تكون اللاعب نفسه.
+Keyboards	لوحات المفاتيح
+As above	كما في الأعلى
+This game needs BIOS files:	تحتاج هذه اللعبة إلى ملفات BIOS:
+Put them in	ضعها في
+This game couldn't be started:	تعذر بدء هذه اللعبة:
+The core is missing: %1	النواة مفقودة: %1
+The game's save couldn't be written!	تعذرت كتابة حفظ اللعبة!
+The game's save isn't the autosave's: starting from the save	حفظ اللعبة لا يطابق الحفظ التلقائي: يبدأ من حفظ اللعبة
+The autosave kept crashing: loading an older one	استمر تعطل الحفظ التلقائي: يُحمّل حفظ أقدم
+The autosave kept crashing: starting without it	استمر تعطل الحفظ التلقائي: يبدأ بدونه
+Continuing from your autosave	المتابعة من حفظك التلقائي
+Scale2x	Scale2x
+Medium	متوسط
+Same as screen	مثل الشاشة
+FPS and speed	FPS والسرعة
+When a gamepad is on	عند تشغيل يد تحكم
+Found	موجود
+Not needed	غير لازم
+Required	مطلوب
+Recommended	موصى به
+Optional	اختياري
+Add folder	إضافة مجلد
+Each system can have artwork of its own, in Filter and artwork.	يمكن أن يكون لكل نظام صورته الخاصة، في الفلتر والصور.
+For every game at once	لكل الألعاب دفعة واحدة
+Download artwork	تنزيل الصور
+Download cheats	تنزيل أكواد الغش
+Choose the folder for screenshots	اختر مجلد لقطات الشاشة
+Screenshots folder	مجلد لقطات الشاشة
+Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	ملفات حفظك على كل جهاز مرتبط بالحساب نفسه: تطبيق Android لديه أيضًا. هي في مجلد مخفي لـ NeoBandit في Drive الخاص بك، وهو الوحيد الذي يراه.
+When	متى
+Answer Google's question in your browser.	أجب عن سؤال Google في متصفحك.
+Not linked.	غير مرتبط.
+Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	تتابع الألعاب من حيث توقفت. عند الإيقاف تبدأ من البداية؛ وما تحفظه داخل اللعبة يبقى دائمًا.
+Gamepad rumble	اهتزاز يد التحكم
+Window	النافذة
+Start games in full screen	بدء الألعاب في ملء الشاشة
+They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	تختفي عند استخدام مفتاح أو يد تحكم. حجمها وموضعها في قائمة اللعبة، تعديل أزرار اللمس.
+Each system can have a filter of its own, in Filter and artwork.	يمكن أن يكون لكل نظام فلتره الخاص، في الفلتر والصور.
+On the keyboard: %1.	على لوحة المفاتيح: %1.
+In Core settings it can stay on, or be a pretend one that blows.	في إعدادات النوى يمكن أن يبقى مفعّلًا، أو أن يكون محاكى ينفخ.
+Reset all video filters	إعادة ضبط كل فلاتر الصورة
+Set the video filter of every system back to Default?	إعادة فلتر كل الأنظمة إلى الافتراضي؟
+Reset all artwork types	إعادة ضبط كل أنواع الصور
+Set the artwork type of every system back to Default?	إعادة نوع صور كل الأنظمة إلى الافتراضي؟
+Reset every system	إعادة ضبط كل الأنظمة
+Set the core settings of every system back to their defaults?	إعادة إعدادات نوى كل الأنظمة إلى قيمها الافتراضية؟
+Delete the shader cache (%1)	حذف ذاكرة التظليل المؤقتة (%1)
+The shader cache is empty	ذاكرة التظليل المؤقتة فارغة
+Open the BIOS folder	فتح مجلد BIOS
+Right-click the autosave for the earlier ones.	انقر بالزر الأيمن على الحفظ التلقائي لرؤية السابقة.
+Arcade and Neo Geo	الأركيد وNeo Geo
+Arcade	الأركيد
+DOS computers	حواسيب DOS
+Others	أخرى
+By	من
+For	لـ
+Description	الوصف
+30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 أخف ويوفر البطارية. ألعاب هذه الأجهزة لا تتجاوز 60 (قليل منها يبلغ 75)، والتسريع يعرض 60 كحد أقصى. سرعة اللعبة لا تتغير أبدًا.

@@ -61,6 +61,9 @@ public:
         return own;
     }
     void clearSystemArtworks() { store.remove("library/artworks"); }
+    /** One of languages(); empty: the system's. The app takes it when it starts. */
+    QString language() const { return store.value("app/language").toString(); }
+    void setLanguage(const QString& language) { store.setValue("app/language", language); }
     /** "system", "light", "dark" or "black". */
     QString theme() const { return store.value("app/theme", "system").toString(); }
     void setTheme(const QString& theme) { store.setValue("app/theme", theme); }

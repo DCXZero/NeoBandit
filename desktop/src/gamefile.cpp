@@ -11,6 +11,7 @@
 
 #include "saves/saves.h"
 #include "scanner/serialscanner.h"
+#include "translate.h"
 #include "util/files.h"
 #include "util/zip.h"
 
@@ -142,7 +143,7 @@ std::vector<std::string> gameExtensions() {
 std::optional<GameFile> openGameFile(const std::string& path, const DataFolder& data, const AskSystem& ask, const GameSystem* known) {
     const auto file = pathOf(path);
     std::error_code error;
-    if (!fs::is_regular_file(file, error)) throw std::runtime_error("This file can't be opened:\n" + path);
+    if (!fs::is_regular_file(file, error)) throw std::runtime_error(tls("This file can't be opened:") + '\n' + path);
 
     GameFile game;
     game.fileName = utf8(file.filename());
@@ -152,13 +153,13 @@ std::optional<GameFile> openGameFile(const std::string& path, const DataFolder& 
 
     if (extension == "zip" && (system == nullptr || !opens(*system, "zip"))) {
         const auto entries = lemuroid::zip::list(path);
-        if (!entries) throw std::runtime_error("This zip is damaged:\n" + game.fileName);
+        if (!entries) throw std::runtime_error(tls("This zip is damaged:") + '\n' + game.fileName);
         if (const auto* entry = gameIn(*entries, system)) {
             // Only its name: a zip can't choose where its files go.
             const auto name = safeName(entry->name);
             const auto target = lemuroid::files::join(data.newCache(), name);
             if (!lemuroid::zip::extract(path, *entry, target)) {
-                throw std::runtime_error("The game couldn't be taken out of this zip:\n" + game.fileName);
+                throw std::runtime_error(tls("The game couldn't be taken out of this zip:") + '\n' + game.fileName);
             }
             game.path = target;
             extension = extensionOf(name);
@@ -177,7 +178,7 @@ std::optional<GameFile> openGameFile(const std::string& path, const DataFolder& 
         for (const auto* candidate : lemuroid::catalog::visibleSystems()) {
             if (opens(*candidate, extension)) candidates.push_back(candidate);
         }
-        if (candidates.empty()) throw std::runtime_error("This isn't a game NeoBandit can open:\n" + game.fileName);
+        if (candidates.empty()) throw std::runtime_error(tls("This isn't a game NeoBandit can open:") + '\n' + game.fileName);
         system = candidates.size() == 1 ? candidates.front() : ask(game.fileName, candidates);
         if (system == nullptr) return std::nullopt;
     }
@@ -185,7 +186,7 @@ std::optional<GameFile> openGameFile(const std::string& path, const DataFolder& 
     game.system = system;
     game.config = &system->cores.front();
     game.core = lemuroid::catalog::findCore(game.config->coreId);
-    if (game.core == nullptr) throw std::runtime_error("No core for " + system->libretroFullName);
+    if (game.core == nullptr) throw std::runtime_error(tl("No core for %1").arg(QString::fromStdString(system->libretroFullName)).toStdString());
     return game;
 }
 

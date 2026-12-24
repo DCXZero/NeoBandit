@@ -1,0 +1,502 @@
+Undo	Anulează acțiunea
+Redo	Refă
+Cut	Decupează
+Copy	Copiază
+Paste	Lipește
+Delete	Șterge
+Select All	Selectează tot
+About NeoBandit	Despre NeoBandit
+Version %1 (test version)	Versiunea %1 (versiune de test)
+Copy the version, to report a problem	Copiază versiunea, pentru a raporta o problemă
+A light emulator for many systems. Free software, under the GNU General Public License version 3.	Un emulator ușor pentru multe sisteme. Software liber, sub Licența Publică Generală GNU versiunea 3.
+Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.	Bazat pe Lemuroid, de Filippo Scognamiglio (Swordfish90). Emulatoarele sunt nucleele libretro, create de propriii autori.
+Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.	Fără legătură cu producătorii sistemelor emulate. Numele sunt mărci ale proprietarilor lor. Nu sunt incluse jocuri sau fișiere BIOS.
+License	Licență
+Project	Proiect
+Used for	Folosit pentru
+Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Mulțumiri tuturor celor din spatele acestor proiecte. NeoBandit nu ar exista fără ei.
+System	Sistem
+Core	Nucleu
+Open its games folder:	Deschide dosarul lui de jocuri:
+Emulated systems	Sisteme emulate
+Every system NeoBandit plays, and the core that emulates it.	Toate sistemele pe care le rulează NeoBandit și nucleul care le emulează.
+Video and sound	Video și sunet
+Looking for games	Se caută jocuri
+Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Bun venit în NeoBandit. Alege dosarul cu jocurile tale în Setări, Bibliotecă.
+No games were found in your folders. You can add another one in Settings, Library.	Nu s-au găsit jocuri în dosarele tale. Poți adăuga altul în Setări, Bibliotecă.
+Added to favorites	Adăugat la favorite
+Removed from favorites	Scos de la favorite
+Desktop version	Versiune desktop
+Close NeoBandit	Închide NeoBandit
+This game isn't there any more	Acest joc nu mai este acolo
+Play	Joacă
+Restart from the beginning	Repornește de la început
+Name of %1	Numele pentru %1
+Artwork for %1	Imaginea pentru %1
+This picture can't be used:	Această imagine nu poate fi folosită:
+Documents	Documente
+Downloads	Descărcări
+Pictures	Imagini
+Disk	Unitate
+Choose this folder	Alege acest dosar
+Save state	Salvează starea
+Load state	Încarcă starea
+Disc	Disc
+Save a screenshot	Salvează o captură
+Edit touch controls	Editează comenzile tactile
+Reset the game	Resetează jocul
+Close game	Închide jocul
+Close the game	Închide jocul
+Disc %1	Discul %1
+The core of %1 has no cheats.	Nucleul pentru %1 nu are trucuri.
+All of RetroArch's cheats are already here.	Toate trucurile din RetroArch sunt deja aici.
+Restored 1 cheat.	1 truc restaurat.
+Restored %1 cheats.	Trucuri restaurate: %1.
+Looking for cheats	Se caută trucuri
+Options	Opțiuni
+Add a cheat	Adaugă un truc
+The cheats couldn't be saved. They'll be here until the game is closed.	Trucurile nu au putut fi salvate. Vor fi aici până la închiderea jocului.
+Delete "%1"?	Ștergi „%1”?
+Cheats you added or imported can't be restored.	Trucurile adăugate sau importate de tine nu pot fi restaurate.
+Restore RetroArch cheats brings back the deleted ones.	Restaurarea trucurilor RetroArch le aduce înapoi pe cele șterse.
+Name of the cheat	Numele trucului
+Its code, with + between lines	Codul lui, cu + între linii
+This cheat is already here.	Acest truc este deja aici.
+FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo nu are trucuri pentru acest joc sau nu au putut fi descărcate la pornire.
+Continue	Continuă
+Games you haven't played, others each day	Jocuri pe care nu le-ai jucat, altele în fiecare zi
+Space	Spațiu
+Clear	Golește
+1 game	1 joc
+%1 games	Jocuri: %1
+Search your games	Caută în jocurile tale
+No games with that name	Niciun joc cu acest nume
+Type	Scrie
+Change	Schimbă
+Choose	Alege
+Favorite	Favorit
+View	Afișare
+Open	Deschide
+All games	Toate jocurile
+They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Necesită repornirea jocului. Nucleele care nu pot folosi Vulkan folosesc în continuare OpenGL, pe placa aleasă de sistem.
+Cross	Cruce
+Circle	Cerc
+Square	Pătrat
+Triangle	Triunghi
+The language changes the next time NeoBandit starts.	Limba se schimbă la următoarea pornire a NeoBandit.
+App color	Culoarea aplicației
+Tint the background with the app color	Colorează fundalul cu culoarea aplicației
+When the app starts	La pornirea aplicației
+Start in the full screen UI	Pornește în interfața pe tot ecranul
+Open the last game when the app starts	Deschide ultimul joc la pornirea aplicației
+Screenshots	Capturi de ecran
+Folder for screenshots	Dosar pentru capturi de ecran
+Use the default folder	Folosește dosarul implicit
+Updates	Actualizări
+Check now	Verifică acum
+Reset all settings	Resetează toate setările
+Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Readuci toate setările la valorile implicite, inclusiv cele ale comenzilor și sistemelor?\n\nDosarele de jocuri, favoritele, timpul de joc, salvările și coperțile se păstrează.
+Games folders	Dosare de jocuri
+Remove this folder?	Elimini acest dosar?
+Removing a folder here doesn't delete any file, and favorites and play time are kept.	Eliminarea unui dosar de aici nu șterge niciun fișier, iar favoritele și timpul de joc se păstrează.
+Remove	Elimină
+Add a folder	Adaugă un dosar
+Choose your games folder	Alege dosarul tău de jocuri
+Look for new games	Caută jocuri noi
+Rebuild the library	Reconstruiește biblioteca
+Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Sunt găsite și jocurile din %1 și din dosarele aflate în interior. Cele dintr-un dosar cu numele sistemului lor („PSX”, „Dreamcast”, „FBNeo”...) sunt mereu recunoscute.
+Artwork	Imagini
+Download it as games are shown	Descarcă-le când sunt afișate jocurile
+Download all artwork	Descarcă toate imaginile
+Downloading artwork	Se descarcă imaginile
+Download all cheats	Descarcă toate trucurile
+Filter and artwork of each system	Filtru și imagini pentru fiecare sistem
+Filter and artwork	Filtru și imagini
+From other emulators	Din alte emulatoare
+Import saves	Importă salvări
+The other emulator's folder, or a ZIP file	Dosarul celuilalt emulator sau un fișier ZIP
+Import RetroArch artwork	Importă imaginile RetroArch
+BIOS files	Fișiere BIOS
+Picture	Imagine
+Graphics	Grafică
+Graphics API	API grafic
+Automatic	Automat
+Graphics card	Placă grafică
+Frame rate	Rată de cadre
+Max FPS	FPS maxim
+Place of the FPS	Poziția FPS
+Sound	Sunet
+%1 (not connected)	%1 (neconectat)
+For Nintendo DS games. They only hear it while you hold L2.	Pentru jocuri Nintendo DS. Îl aud doar cât timp ții apăsat L2.
+Games continue from where you left them. What you save inside the game is always kept.	Jocurile continuă de unde ai rămas. Ce salvezi în joc se păstrează mereu.
+Every %1 minutes	La fiecare %1 min
+While playing	În timpul jocului
+Other	Altele
+Pause on focus loss	Pauză la schimbarea ferestrei
+Default is the filter in Video and sound, and the artwork in Library.	Implicit este filtrul din Video și sunet și imaginea din Bibliotecă.
+It has none.	Nu are niciuna.
+Delete the shader cache	Șterge memoria cache de shadere
+The shader cache couldn't be deleted:	Memoria cache de shadere nu a putut fi ștearsă:
+Close the game to delete it.	Închide jocul pentru a o șterge.
+Reset this system	Resetează acest sistem
+Set the core settings of %1 back to their defaults?	Readuci setările nucleului pentru %1 la valorile implicite?
+Smooth	Neted
+Sharp	Clar
+Keep it	Păstrează
+Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Pune-le în %1 sau în oricare dintre dosarele tale de jocuri, apoi caută jocuri noi. Doar unele sisteme au nevoie de ele.
+Who plays with what	Cine joacă și cu ce
+Player %1	Jucătorul %1
+Not used	Nefolosit
+Automatic: not used	Automat: nefolosit
+Automatic: player %1	Automat: jucătorul %1
+Keyboard	Tastatură
+Buttons in games	Butoane în jocuri
+Strength	Intensitate
+Touch controls	Comenzi tactile
+Show them when the screen is touched	Afișează-le la atingerea ecranului
+Leave empty	Lasă gol
+Reset keyboard	Resetează tastatura
+Reset gamepad	Resetează controllerul
+Reset %1?	Resetezi %1?
+Every button goes back to its default.	Toate butoanele revin la valorile implicite.
+Press the key for %1	Apasă tasta pentru %1
+Esc leaves it as it was.	Esc îl lasă cum era.
+Press the gamepad's button for %1, or move its stick.	Apasă butonul controllerului pentru %1 sau mișcă maneta.
+After a few seconds it stays as it was.	După câteva secunde rămâne cum era.
+%1 is now %2	%1 este acum %2
+%1 is now %2, and no longer %3	%1 este acum %2 și nu mai este %3
+This copy of NeoBandit was built without Google Drive.	Această copie NeoBandit a fost compilată fără Google Drive.
+Last sync: %1	Ultima sincronizare: %1
+Not synced yet	Încă nesincronizat
+Unlink	Deconectează
+Link	Conectează
+Stop syncing with Google Drive on this computer?\n\nNo save is deleted, here or there, and your other devices stay linked.	Oprești sincronizarea cu Google Drive pe acest calculator?\n\nNicio salvare nu este ștearsă, nici aici, nici acolo, iar celelalte dispozitive rămân conectate.
+Answer Google's question in your browser. It needs a mouse or a keyboard.	Răspunde la întrebarea Google în browser. Ai nevoie de un mouse sau de o tastatură.
+Linked	Conectat
+Linked to %1	Conectat la %1
+Your saves, on every device linked to the same account. It opens your browser.	Salvările tale, pe fiecare dispozitiv conectat la același cont. Se deschide browserul.
+Sync now	Sincronizează acum
+Syncing: %1 of %2	Sincronizare: %1 din %2
+Syncing	Sincronizare
+When the app starts, and before and after each game.	La pornirea aplicației și înainte și după fiecare joc.
+When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Când un joc a fost jucat pe două dispozitive fără sincronizare între ele, câștigă cea mai nouă salvare, iar cealaltă rămâne alături, cu finalul .backup1.
+They only load where the core has the same version.	Se încarcă doar unde nucleul are aceeași versiune.
+Version %1	Versiunea %1
+Credits and licenses	Credite și licențe
+Up	Sus
+Down	Jos
+Left	Stânga
+Right	Dreapta
+A on Nintendo 64	A pe Nintendo 64
+B on Nintendo 64	B pe Nintendo 64
+Z on Nintendo 64	Z pe Nintendo 64
+Fast-forward (hold)	Derulare rapidă (ține apăsat)
+Fast-forward on/off	Derulare rapidă da/nu
+Turbo (hold)	Turbo (ține apăsat)
+Next state slot	Următorul slot de stare
+Screenshot	Captură de ecran
+Next video filter	Următorul filtru video
+Pause	Pauză
+Next disc	Următorul disc
+Full screen	Tot ecranul
+Key %1	Tasta %1
+Left stick right	Maneta stângă la dreapta
+Left stick left	Maneta stângă la stânga
+Left stick down	Maneta stângă în jos
+Left stick up	Maneta stângă în sus
+Right stick right	Maneta dreaptă la dreapta
+Right stick left	Maneta dreaptă la stânga
+Right stick down	Maneta dreaptă în jos
+Right stick up	Maneta dreaptă în sus
+Left trigger	Trăgaciul stâng
+Right trigger	Trăgaciul drept
+Bottom (A, ✕)	Jos (A, ✕)
+Right (B, ○)	Dreapta (B, ○)
+Left (X, □)	Stânga (X, □)
+Top (Y, △)	Sus (Y, △)
+Back, Share	Back, Share
+Guide, PS	Guide, PS
+Start, Options	Start, Options
+Left stick press	Apăsare manetă stângă
+Right stick press	Apăsare manetă dreaptă
+Left shoulder	Butonul de umăr stâng
+Right shoulder	Butonul de umăr drept
+D-pad up	D-pad sus
+D-pad down	D-pad jos
+D-pad left	D-pad stânga
+D-pad right	D-pad dreapta
+Right paddle 1	Padela dreaptă 1
+Left paddle 1	Padela stângă 1
+Right paddle 2	Padela dreaptă 2
+Left paddle 2	Padela stângă 2
+Touchpad press	Apăsare touchpad
+Button %1	Butonul %1
+Add	Adaugă
+Brings back the database's cheats you deleted. Yours aren't touched.	Aduce înapoi trucurile din baza de date pe care le-ai șters. Ale tale nu sunt atinse.
+Find more on GameHacking.org	Găsește mai multe pe GameHacking.org
+Delete the %1 selected cheats?	Ștergi trucurile selectate (%1)?
+Import cheats	Importă trucuri
+All files	Toate fișierele
+This file can't be read: %1	Acest fișier nu poate fi citit: %1
+No valid cheat codes found in this file.	Niciun cod valid în acest fișier.
+No new cheats found in this file.	Niciun truc nou în acest fișier.
+Imported 1 cheat.	1 truc importat.
+Imported %1 cheats.	Trucuri importate: %1.
+Skipped %1 that aren't valid codes.	Coduri nevalide omise: %1.
+Export cheats	Exportă trucurile
+Cheats exported.	Trucuri exportate.
+The cheats couldn't be exported: %1	Trucurile nu au putut fi exportate: %1
+This game's cheats file can't be read:	Fișierul de trucuri al acestui joc nu poate fi citit:
+The cheats aren't in the database any more.	Trucurile nu mai sunt în baza de date.
+The cheats for this game couldn't be downloaded. Check your connection and try again.	Trucurile pentru acest joc nu au putut fi descărcate. Verifică conexiunea și încearcă din nou.
+Gamepad	Controller
+Turbo on: %1	Turbo pornit: %1
+Turbo off: %1	Turbo oprit: %1
+%1 connected	%1 conectat
+%1 disconnected	%1 deconectat
+Insert coin	Introdu o monedă
+Microphone	Microfon
+Close the console	Închide consola
+Button	Buton
+Buttons	Butoane
+D-pad	D-pad
+Left stick	Maneta stângă
+Left stick, which moves the d-pad here	Maneta stângă, care aici mișcă d-pad-ul
+C buttons	Butoane C
+Right stick	Maneta dreaptă
+Keys on PlayStation and PSP	Taste pe PlayStation și PSP
+Keys on Nintendo 64	Taste pe Nintendo 64
+Game	Joc
+Save states	Stări salvate
+Picture and sound	Imagine și sunet
+Touch screen	Ecran tactil
+Mouse	Mouse
+On consoles without a stick, the left stick's keys move the d-pad.	Pe consolele fără manetă, tastele manetei stângi mișcă d-pad-ul.
+DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	Jocurile DOS primesc toate tastele, mai puțin cea pentru tot ecranul: ține apăsat Ctrl pentru cele ale aplicației (Ctrl+F1 pentru meniu).
+Change them in Tools > Settings > Controls.	Schimbă-le în Instrumente > Setări > Comenzi.
+Any console	Orice consolă
+Names as on	Nume ca pe
+Set every key back to its default, the shortcuts' too?	Readuci toate tastele la valorile implicite, inclusiv pe cele ale scurtăturilor?
+Set every button of %1 back to its default, the shortcuts' too?	Readuci toate butoanele pentru %1 la valorile implicite, inclusiv pe cele ale scurtăturilor?
+The keyboard has its default keys again.	Tastatura are din nou tastele implicite.
+The gamepad has its default buttons again.	Controllerul are din nou butoanele implicite.
+Shortcuts	Scurtături
+Players	Jucători
+not used	nefolosit
+player %1	jucătorul %1
+No gamepad connected	Niciun controller conectat
+Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Dă clic pe unul, apoi apasă tasta pentru el. Shift+clic adaugă o a doua, clic dreapta îl lasă fără.
+Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Tastele tale sunt aceleași pe fiecare consolă, doar numele se schimbă. PlayStation și PSP au taste proprii pentru ✕ ○ □ △, iar Nintendo 64 pentru A, B și Z.
+What the app does while you play.	Ce face aplicația în timp ce joci.
+This console doesn't have it	Această consolă nu îl are
+%1 has no key now.	%1 nu mai are tastă.
+%1 has no gamepad button now.	%1 nu mai are buton de controller.
+This key can't be used. Press another, or Esc.	Această tastă nu poate fi folosită. Apasă alta sau Esc.
+Ctrl and Alt are for the menus. Press another key, or Esc.	Ctrl și Alt sunt pentru meniuri. Apasă altă tastă sau Esc.
+NeoBandit can't write to %1	NeoBandit nu poate scrie în %1
+Remove favorite	Scoate de la favorite
+The browser couldn't be opened.	Browserul nu a putut fi deschis.
+Google Drive wasn't linked.	Google Drive nu a fost conectat.
+Done.	Gata.
+You can close this page and go back to NeoBandit.	Poți închide această pagină și te poți întoarce la NeoBandit.
+Google didn't give access: %1	Google nu a dat acces: %1
+Google Drive's answer wasn't understood.	Răspunsul de la Google Drive nu a fost înțeles.
+Google's answer wasn't understood.	Răspunsul de la Google nu a fost înțeles.
+Google asks you to link your account again.	Google îți cere să conectezi din nou contul.
+This file can't be opened:	Acest fișier nu poate fi deschis:
+This zip is damaged:	Acest zip este deteriorat:
+The game couldn't be taken out of this zip:	Jocul nu a putut fi extras din acest zip:
+This isn't a game NeoBandit can open:	NeoBandit nu poate deschide acest joc:
+No core for %1	Niciun nucleu pentru %1
+%1 min	%1 min
+%1 h %2 min	%1 h %2 min
+Last played %1	Jucat ultima dată: %1
+Played %1	Timp de joc: %1
+Downloading	Se descarcă
+Gamepad test	Test controller
+Connect a gamepad to try it here	Conectează un controller pentru a-l încerca aici
+Keyboard %1	Tastatura %1
+Your saves and settings are in this folder until it can:	Până atunci, salvările și setările tale sunt în acest dosar:
+It starts again, as if it was turned off and on. What you haven't saved will be lost.	O ia de la capăt, ca și cum ar fi fost oprit și pornit. Ce nu ai salvat se va pierde.
+Grid of covers	Grilă de coperți
+Details next to the list	Detalii lângă listă
+The full screen UI can't be drawn on this computer. The log says why.	Interfața pe tot ecranul nu poate fi afișată pe acest calculator. Jurnalul spune de ce.
+This folder can't be read: %1	Acest dosar nu poate fi citit: %1
+The cheats couldn't be downloaded. Is there a connection?	Trucurile nu au putut fi descărcate. Există conexiune?
+The cheats are downloaded	Trucurile au fost descărcate
+Google Drive couldn't be synced: %1	Google Drive nu a putut fi sincronizat: %1
+Google Drive: %1 files couldn't be synced. The log says why.	Google Drive: fișiere nesincronizate: %1. Jurnalul spune de ce.
+Google Drive: %1 sent, %2 received	Google Drive: %1 trimise, %2 primite
+Google Drive couldn't be linked:	Google Drive nu a putut fi conectat:
+This is the latest version.	Aceasta este cea mai nouă versiune.
+NeoBandit %1 is available	NeoBandit %1 este disponibil
+Open its page to download it? It opens your browser.	Deschizi pagina pentru a-l descărca? Se deschide browserul.
+Open its page	Deschide pagina
+Open its page to download it?	Deschizi pagina pentru a-l descărca?
+Updates couldn't be checked:	Actualizările nu au putut fi verificate:
+File	Fișier
+Open game	Deschide un joc
+Recent games	Jocuri recente
+Add games folder	Adaugă un dosar de jocuri
+Rescan library	Actualizează biblioteca
+Saves from a folder	Salvări dintr-un dosar
+Choose the other emulator's folder, or the one with its saves	Alege dosarul celuilalt emulator sau pe cel cu salvările lui
+Saves from a ZIP file	Salvări dintr-un fișier ZIP
+Choose the ZIP file with the saves	Alege fișierul ZIP cu salvările
+ZIP files	Fișiere ZIP
+RetroArch artwork	Imagini din RetroArch
+Open the NeoBandit folder	Deschide dosarul NeoBandit
+State %1	Starea %1
+Next	Următorul
+Bigger covers	Coperți mai mari
+Smaller covers	Coperți mai mici
+Toolbar	Bară de instrumente
+Full screen UI	Interfață pe tot ecranul
+Tools	Instrumente
+Rebuild library	Reconstruiește biblioteca
+Keys	Taste
+Show the log	Arată jurnalul
+None yet	Încă niciuna
+Play a game from anywhere	Joacă un joc de oriunde
+Start the game again	Începe jocul din nou
+Change the disc	Schimbă discul
+Fast	Rapid
+Filter	Filtru
+Keys and gamepad buttons	Taste și butoane de controller
+Most played	Cele mai jucate
+Size of the covers	Dimensiunea coperților
+Choose the folder with your games, or put them in this one:	Alege dosarul cu jocurile tale sau pune-le în acesta:
+Dropping a game here plays it.	Trage un joc aici pentru a-l juca.
+No games were found in your folders.	Nu s-au găsit jocuri în dosarele tale.
+Nothing matches "%1".	Nimic nu se potrivește cu „%1”.
+Nothing here yet.	Nimic aici încă.
+Play %1	Joacă %1
+Play the last game again	Joacă din nou ultimul joc
+Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Toate jocurile sunt verificate din nou, ceea ce poate dura. Favoritele, timpul de joc și salvările se păstrează.
+Rebuild the library?	Reconstruiești biblioteca?
+Rebuild	Reconstruiește
+Close the game first: its saves are synced when it ends.	Închide mai întâi jocul: salvările lui se sincronizează la final.
+Skip	Omite
+Choose RetroArch's folder, or its thumbnails folder	Alege dosarul RetroArch sau dosarul lui de miniaturi
+Importing artwork	Se importă imaginile
+There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	Nu există imagini RetroArch în acel dosar. Sunt în dosarul „thumbnails” al RetroArch.
+Imported 1 picture.	1 imagine importată.
+Imported %1 pictures.	Imagini importate: %1.
+%1 were already here, and weren't replaced.	Erau deja aici și nu au fost înlocuite: %1.
+%1 couldn't be copied. Is the disk full?	Nu au putut fi copiate: %1. Este plin discul?
+Close the game first.	Închide mai întâi jocul.
+What they replace is kept next to them, as ".backup1".	Ce înlocuiesc rămâne alături, ca „.backup1”.
+Import the saves and states in this place?	Imporți salvările și stările din acest loc?
+Some saves couldn't be written. Is the disk full?	Unele salvări nu au putut fi scrise. Este plin discul?
+No saves were imported.	Nu s-a importat nicio salvare.
+Imported: %1 saves and %2 states.	Importate: salvări %1, stări %2.
+%1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	Fișiere care nu aparțin niciunui sistem cunoscut: %1. Pune-le într-un dosar cu numele lui („gba”, „psx”...).
+%1 files were skipped: older copies, or a format that can't be used.	Fișiere omise: %1. Sunt copii mai vechi sau un format care nu poate fi folosit.
+The saves they replaced are kept next to them, as ".backup1".	Salvările înlocuite rămân alături, ca „.backup1”.
+State slot for gamepads	Slot de stare pentru controllere
+State slot for %1	Slot de stare pentru %1
+Cheats changed	Trucuri modificate
+Cheats off	Trucuri oprite
+Cheats on: %1	Trucuri pornite: %1
+Show in its folder	Arată în dosar
+It's saved first, and continues from here the next time.	Este salvat mai întâi și data viitoare continuă de aici.
+What you haven't saved will be lost.	Ce nu ai salvat se va pierde.
+Close %1?	Închizi %1?
+Getting your saves from Google Drive	Se aduc salvările tale din Google Drive
+Waiting for Google Drive	Se așteaptă Google Drive
+Starting %1	Pornește %1
+Menu	Meniu
+Leave full screen	Ieși din tot ecranul
+Which system is this game for?	Pentru ce sistem este acest joc?
+Games in a folder named after their system ("PSX", "Dreamcast") open without asking.	Jocurile dintr-un dosar cu numele sistemului lor („PSX”, „Dreamcast”) se deschid fără întrebare.
+State slot %1	Slotul de stare %1
+This game has a single disc	Acest joc are un singur disc
+This system has no fast-forward	Acest sistem nu are derulare rapidă
+Sound on	Sunet pornit
+Earlier autosave %1	Salvarea automată anterioară %1
+Only for %1	Doar pentru %1
+Looking for games: %1	Se caută jocuri: %1
+Syncing with Google Drive	Se sincronizează cu Google Drive
+Downloading cheats: %1 of %2	Se descarcă trucurile: %1 din %2
+Downloading covers: %1 of %2	Se descarcă coperțile: %1 din %2
+The game isn't answering. Close it without saving?	Jocul nu răspunde. Îl închizi fără a salva?
+Sending your saves to Google Drive	Se trimit salvările tale în Google Drive
+Add to %1	Adaugă la %1
+Open in %1	Deschide în %1
+The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Driverul plăcii grafice nu mai funcționează, așa că jocul a fost închis.\nDacă se repetă, actualizează driverul sau schimbă ce desenează jocurile în Setări, Video și sunet.
+Saved state %1	Starea %1 a fost salvată
+State not saved	Starea nu a fost salvată
+Loaded earlier autosave %1	Salvarea automată anterioară %1 a fost încărcată
+Earlier autosave %1 can't be loaded	Salvarea automată anterioară %1 nu poate fi încărcată
+Loaded autosave	Salvarea automată a fost încărcată
+Loaded state %1	Starea %1 a fost încărcată
+State %1 can't be loaded	Starea %1 nu poate fi încărcată
+Screenshot saved	Captură salvată
+The screenshot couldn't be saved	Captura nu a putut fi salvată
+Starting	Pornește
+Choosing OpenGL in Settings, Video and sound may help.	Alegerea OpenGL în Setări, Video și sunet poate ajuta.
+This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Driverul grafic al acestui calculator nu oferă OpenGL 3.\nActualizarea lui poate ajuta.
+The graphics card's driver crashed, and the game was opened again	Driverul plăcii grafice s-a blocat, iar jocul a fost redeschis
+The graphics card's driver crashed, but the game goes on	Driverul plăcii grafice s-a blocat, dar jocul continuă
+Paused	În pauză
+Sound off	Sunet oprit
+Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Apasă un buton pe un controller sau o tastă pe o tastatură pentru a vedea care este. Mai multe pot fi același jucător.
+Press a button on a gamepad to see which one it is. Several can be the same player.	Apasă un buton pe un controller pentru a vedea care este. Mai multe pot fi același jucător.
+Keyboards	Tastaturi
+As above	Ca mai sus
+This game needs BIOS files:	Acest joc are nevoie de fișiere BIOS:
+Put them in	Pune-le în
+This game couldn't be started:	Acest joc nu a putut fi pornit:
+The core is missing: %1	Lipsește nucleul: %1
+The game's save couldn't be written!	Salvarea jocului nu a putut fi scrisă!
+The game's save isn't the autosave's: starting from the save	Salvarea jocului nu este cea a salvării automate: se pornește de la salvare
+The autosave kept crashing: loading an older one	Salvarea automată se bloca mereu: se încarcă una mai veche
+The autosave kept crashing: starting without it	Salvarea automată se bloca mereu: se pornește fără ea
+Continuing from your autosave	Se continuă de la salvarea automată
+Scale2x	Scale2x
+Medium	Medie
+Same as screen	Ca ecranul
+FPS and speed	FPS și viteză
+When a gamepad is on	Când este pornit un controller
+Found	Găsit
+Not needed	Nu e necesar
+Required	Obligatoriu
+Recommended	Recomandat
+Optional	Opțional
+Add folder	Adaugă dosar
+Each system can have artwork of its own, in Filter and artwork.	Fiecare sistem poate avea propria imagine, în Filtru și imagini.
+For every game at once	Pentru toate jocurile deodată
+Download artwork	Descarcă imagini
+Download cheats	Descarcă trucuri
+Choose the folder for screenshots	Alege dosarul pentru capturi de ecran
+Screenshots folder	Dosarul capturilor de ecran
+Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Salvările tale, pe fiecare dispozitiv conectat la același cont: le are și aplicația Android. Sunt într-un dosar ascuns NeoBandit din Drive, singurul pe care îl poate vedea.
+When	Când
+Answer Google's question in your browser.	Răspunde la întrebarea Google în browser.
+Not linked.	Neconectat.
+Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Jocurile continuă de unde ai rămas. Oprit, încep de la început; ce salvezi în joc se păstrează mereu.
+Gamepad rumble	Vibrația controllerului
+Window	Fereastră
+Start games in full screen	Pornește jocurile pe tot ecranul
+They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	Se ascund când folosești o tastă sau un controller. Dimensiunea și poziția lor sunt în meniul jocului, Editează comenzile tactile.
+Each system can have a filter of its own, in Filter and artwork.	Fiecare sistem poate avea propriul filtru, în Filtru și imagini.
+On the keyboard: %1.	Pe tastatură: %1.
+In Core settings it can stay on, or be a pretend one that blows.	În Setările nucleelor poate rămâne pornit sau poate fi unul simulat, care suflă.
+Reset all video filters	Resetează toate filtrele video
+Set the video filter of every system back to Default?	Readuci filtrul video al tuturor sistemelor la Implicit?
+Reset all artwork types	Resetează toate tipurile de imagini
+Set the artwork type of every system back to Default?	Readuci tipul de imagini al tuturor sistemelor la Implicit?
+Reset every system	Resetează toate sistemele
+Set the core settings of every system back to their defaults?	Readuci setările nucleelor tuturor sistemelor la valorile implicite?
+Delete the shader cache (%1)	Șterge memoria cache de shadere (%1)
+The shader cache is empty	Memoria cache de shadere este goală
+Open the BIOS folder	Deschide dosarul BIOS
+Right-click the autosave for the earlier ones.	Clic dreapta pe salvarea automată pentru cele anterioare.
+Arcade and Neo Geo	Arcade și Neo Geo
+Arcade	Arcade
+DOS computers	Calculatoare DOS
+Others	Altele
+By	De
+For	Pentru
+Description	Descriere
+30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 este mai ușor și economisește bateria. Jocurile acestor console nu depășesc 60 (câteva ajung la 75), iar derularea rapidă arată cel mult 60. Viteza jocului nu se schimbă niciodată.

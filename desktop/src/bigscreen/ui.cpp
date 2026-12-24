@@ -1,11 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // NeoBandit.
 #include "ui.h"
+#include "translate.h"
 
 #include <algorithm>
 #include <cmath>
 
 namespace bigscreen {
+
+using app::tl;
+using app::tls;
 
 using namespace std::chrono_literals;
 
@@ -79,7 +83,7 @@ bool Ui::PageView::move(int dy) {
 
 // What it shows.
 
-Ui::Ui(Host& host, const Fonts& fonts) : host(host), canvas(fonts) {}
+Ui::Ui(Host& host, const Fonts& fonts, bool rightToLeft) : host(host), canvas(fonts) { canvas.setMirrored(rightToLeft); }
 
 void Ui::setLook(const Look& newLook) { look = newLook; changed = true; }
 void Ui::setCategories(std::vector<Category> newOnes) { categories = std::move(newOnes); changed = true; }
@@ -123,9 +127,9 @@ void Ui::setLibrary(Library newLibrary) {
 
     auto oldStrips = std::exchange(strips, {});
     const std::string title = size_t(strip) < oldStrips.size() ? oldStrips[size_t(strip)].title : "";
-    if (!library.recent.empty()) strips.push_back({"Continue", "", library.recent, true, {}});
-    if (!library.favorites.empty()) strips.push_back({"Favorites", "", library.favorites, false, {}});
-    if (!library.discover.empty()) strips.push_back({"Discover", "Games you haven't played, others each day", library.discover, false, {}});
+    if (!library.recent.empty()) strips.push_back({tls("Continue"), "", library.recent, true, {}});
+    if (!library.favorites.empty()) strips.push_back({tls("Favorites"), "", library.favorites, false, {}});
+    if (!library.discover.empty()) strips.push_back({tls("Discover"), tls("Games you haven't played, others each day"), library.discover, false, {}});
     strip = 0;
     for (int i = 0; i < int(strips.size()); i++) {
         auto& each = strips[size_t(i)];
@@ -264,8 +268,8 @@ void Ui::press(Button button) {
     switch (button) {
         case Button::Up: return move(0, -1);
         case Button::Down: return move(0, 1);
-        case Button::Left: return move(-1, 0);
-        case Button::Right: return move(1, 0);
+        case Button::Left: return move(canvas.isMirrored() ? 1 : -1, 0);
+        case Button::Right: return move(canvas.isMirrored() ? -1 : 1, 0);
         case Button::Accept: return accept();
         case Button::Back: return back();
         default: break;
@@ -294,8 +298,8 @@ void Ui::press(Button button) {
             if (writing() != nullptr) write(" ");
             else if (game != nullptr) host.changeFavorite(game->path);
             break;
-        case Button::PreviousTab: return changeTab(-1);
-        case Button::NextTab: return changeTab(1);
+        case Button::PreviousTab: return changeTab(canvas.isMirrored() ? 1 : -1);
+        case Button::NextTab: return changeTab(canvas.isMirrored() ? -1 : 1);
         case Button::PageUp: return leap(-1);
         case Button::PageDown: return leap(1);
         case Button::View: return nextView();
@@ -499,9 +503,9 @@ const std::vector<std::vector<Ui::Key>>& Ui::keysOf(const Keyboard& keyboard, bo
         for (auto& each : last) all.push_back(std::move(each));
         return all;
     };
-    static const std::vector<std::vector<Key>> TOOLS = {{{"Shift", 0, 2, Does::Shift}, {"!?#", 2, 2, Does::Symbols}, {"Space", 4, 3, Does::Space}, {"Delete", 7, 3, Does::Erase}},
-                                                        {{"Cancel", 0, 5, Does::Cancel}, {"Done", 5, 5, Does::Done}}};
-    static const auto SEARCH = rows({"1234567890", "qwertyuiop", "asdfghjkl'", "zxcvbnm,.-"}, {{{"Space", 0, 4, Does::Space}, {"Delete", 4, 3, Does::Erase}, {"Clear", 7, 3, Does::Clear}}});
+    static const std::vector<std::vector<Key>> TOOLS = {{{"Shift", 0, 2, Does::Shift}, {"!?#", 2, 2, Does::Symbols}, {tls("Space"), 4, 3, Does::Space}, {tls("Delete"), 7, 3, Does::Erase}},
+                                                        {{tls("Cancel"), 0, 5, Does::Cancel}, {tls("Done"), 5, 5, Does::Done}}};
+    static const auto SEARCH = rows({"1234567890", "qwertyuiop", "asdfghjkl'", "zxcvbnm,.-"}, {{{tls("Space"), 0, 4, Does::Space}, {tls("Delete"), 4, 3, Does::Erase}, {tls("Clear"), 7, 3, Does::Clear}}});
     static const auto SMALL = rows({"1234567890", "qwertyuiop", "asdfghjkl'", "zxcvbnm,.-"}, TOOLS);
     static const auto BIG = rows({"1234567890", "QWERTYUIOP", "ASDFGHJKL'", "ZXCVBNM,.-"}, TOOLS);
     static const auto SYMBOLS = rows({"!@#$%^&*()", "_+=/\\|~`:;", "[]{}<>\"'?-", "1234567890"}, TOOLS);
@@ -523,8 +527,9 @@ void Ui::moveKey(Keyboard& keyboard, int dx, int dy, bool search) {
         return;
     }
     const auto& row = rows[size_t(keyboard.row)];
-    const int key = keyAt(row, keyboard.column) + dx;
-    if (key >= int(row.size()) && search && !found.empty()) onResults = true;
+    // Its keys are never mirrored, but the results are at the other side.
+    const int key = keyAt(row, keyboard.column) + (canvas.isMirrored() ? -dx : dx);
+    if ((canvas.isMirrored() ? key < 0 : key >= int(row.size())) && search && !found.empty()) onResults = true;
     else keyboard.column = row[size_t((key + int(row.size())) % int(row.size()))].first;
 }
 
@@ -579,10 +584,15 @@ void Ui::finishText() {
 
 // The mouse and fingers.
 
-void Ui::hover(float x, float y) {
-    if (held) return;
+void Ui::toUnits(float& x, float& y) const {
     x /= canvas.scale();
     y /= canvas.scale();
+    if (canvas.isMirrored()) x = canvas.width() - x;
+}
+
+void Ui::hover(float x, float y) {
+    if (held) return;
+    toUnits(x, y);
     for (auto each = hits.rbegin(); each != hits.rend(); ++each) {
         if (!each->box.has(x, y)) continue;
         if (each->focus) {
@@ -594,8 +604,7 @@ void Ui::hover(float x, float y) {
 }
 
 void Ui::pointer(Pointer what, float x, float y) {
-    x /= canvas.scale();
-    y /= canvas.scale();
+    toUnits(x, y);
     switch (what) {
         case Pointer::Down:
             held = Held {x, y, x, y};
@@ -640,8 +649,7 @@ void Ui::pointer(Pointer what, float x, float y) {
 
 void Ui::optionsAt(float x, float y) {
     held.reset();
-    x /= canvas.scale();
-    y /= canvas.scale();
+    toUnits(x, y);
     for (auto each = hits.rbegin(); each != hits.rend(); ++each) {
         if (!each->box.has(x, y)) continue;
         if (!each->focus || each->does) return;
@@ -652,8 +660,7 @@ void Ui::optionsAt(float x, float y) {
 }
 
 void Ui::wheel(float x, float y, float lines) {
-    x /= canvas.scale();
-    y /= canvas.scale();
+    toUnits(x, y);
     for (auto each = areas.rbegin(); each != areas.rend(); ++each) {
         if (!each->box.has(x, y) || each->sideways) continue;
         each->glide->to(each->glide->target - lines * each->line);

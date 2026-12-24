@@ -4,6 +4,8 @@
 
 #include <array>
 
+#include "translate.h"
+
 namespace app {
 
 /** What the library shows of each game: what's stored, its name, and its folder here and on libretro's server. */
@@ -13,9 +15,9 @@ struct Artwork {
 
 inline const std::array<Artwork, 3>& artworks() {
     static const std::array<Artwork, 3> all = {{
-        {"boxart", "Game cover", "boxarts", "Named_Boxarts"},
-        {"snap", "In-game screenshot", "screenshots", "Named_Snaps"},
-        {"title", "Title screen", "titles", "Named_Titles"},
+        {"boxart", later("Game cover"), "boxarts", "Named_Boxarts"},
+        {"snap", later("In-game screenshot"), "screenshots", "Named_Snaps"},
+        {"title", later("Title screen"), "titles", "Named_Titles"},
     }};
     return all;
 }

@@ -14,6 +14,7 @@
 #include "gamelist.h"
 #include "texts.h"
 #include "theme.h"
+#include "translate.h"
 
 namespace app {
 
@@ -70,7 +71,7 @@ DetailsPanel::DetailsPanel(Covers& covers, QWidget* parent) : QWidget(parent), a
     about->setAlignment(Qt::AlignHCenter);
     about->setTextFormat(Qt::PlainText);
     about->setForegroundRole(QPalette::PlaceholderText);
-    auto* playButton = new QPushButton(icon("play"), "Play");
+    auto* playButton = new QPushButton(icon("play"), tl("Play"));
     connect(playButton, &QPushButton::clicked, this, [this] { emit play(path); });
     favoriteButton = new QPushButton(icon("favorite"), {});
     connect(favoriteButton, &QPushButton::clicked, this, [this] { emit favorite(path, !isFavorite); });
@@ -105,7 +106,7 @@ void DetailsPanel::show(const Game* game) {
     if (!game->developer.isEmpty()) lines << game->developer;
     lines << playedTexts(*game);
     about->setText(lines.join('\n'));
-    favoriteButton->setText(isFavorite ? "Remove favorite" : "Favorite");
+    favoriteButton->setText(isFavorite ? tl("Remove favorite") : tl("Favorite"));
 }
 
 } // namespace app

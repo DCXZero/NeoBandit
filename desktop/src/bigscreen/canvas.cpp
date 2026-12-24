@@ -8,6 +8,8 @@
 #include <imgui.h>
 #include <imgui_internal.h>
 
+#include "letters.h"
+
 using libretrodroid::Graphics;
 using libretrodroid::Picture;
 
@@ -46,15 +48,15 @@ Canvas::~Canvas() {
 }
 
 void Canvas::addLetters(std::vector<uint8_t> file) {
-    if (file.empty() || !moreLetters.empty()) return;
-    moreLetters = std::move(file);
+    if (file.empty()) return;
+    const auto& letters = moreLetters.emplace_back(std::move(file));
     ImGui::SetCurrentContext(context);
     for (auto* each : {mediumFont, boldFont}) {
         ImFontConfig config;
         config.FontDataOwnedByAtlas = false;
         config.MergeMode = true;
         config.DstFont = each;
-        ImGui::GetIO().Fonts->AddFontFromMemoryTTF(moreLetters.data(), int(moreLetters.size()), 0, &config);
+        ImGui::GetIO().Fonts->AddFontFromMemoryTTF(const_cast<uint8_t*>(letters.data()), int(letters.size()), 0, &config);
     }
 }
 
@@ -123,9 +125,13 @@ void Canvas::forget() {
 static ImVec2 corner(const Box& box, float scale) { return {box.x * scale, box.y * scale}; }
 static ImVec2 otherCorner(const Box& box, float scale) { return {box.right() * scale, box.bottom() * scale}; }
 
-void Canvas::fill(const Box& box, Color color, float round) { list->AddRectFilled(corner(box, pixels), otherCorner(box, pixels), color, round * pixels); }
+void Canvas::fill(const Box& place, Color color, float round) {
+    const auto box = placeOf(place);
+    list->AddRectFilled(corner(box, pixels), otherCorner(box, pixels), color, round * pixels);
+}
 
-void Canvas::outline(const Box& box, Color color, float round, float thick) {
+void Canvas::outline(const Box& place, Color color, float round, float thick) {
+    const auto box = placeOf(place);
     list->AddRect(corner(box, pixels), otherCorner(box, pixels), color, round * pixels, thick * pixels);
 }
 
@@ -134,7 +140,7 @@ void Canvas::across(const Box& box, Color left, float rightOpacity, float round)
     fill(box, left, round);
     for (int i = start; i < list->VtxBuffer.Size; i++) {
         auto& each = list->VtxBuffer[i];
-        const float part = std::clamp((each.pos.x / pixels - box.x) / box.w, 0.0f, 1.0f);
+        const float along = std::clamp((each.pos.x / pixels - placeOf(box).x) / box.w, 0.0f, 1.0f), part = mirrored ? 1 - along : along;
         each.col = faded(each.col, float(each.col >> 24) / 255 * (1 - part * (1 - rightOpacity)));
     }
 }
@@ -142,11 +148,12 @@ void Canvas::across(const Box& box, Color left, float rightOpacity, float round)
 void Canvas::blend(const Box& box, Color first, Color last, float round) {
     const int start = list->VtxBuffer.Size;
     fill(box, first, round);
-    ImGui::ShadeVertsLinearColorGradientKeepAlpha(list, start, list->VtxBuffer.Size, corner(box, pixels), otherCorner(box, pixels), first, last);
+    ImGui::ShadeVertsLinearColorGradientKeepAlpha(list, start, list->VtxBuffer.Size, corner(placeOf(box), pixels), otherCorner(placeOf(box), pixels), first, last);
 }
 
 void Canvas::glow(float x, float y, float wide, float high, Color color) {
     constexpr int PARTS = 64;
+    x = placeOf(x, 0);
     const ImVec2 point = list->_Data->TexUvWhitePixel;
     list->PrimReserve(PARTS * 3, PARTS + 1);
     const auto first = ImDrawIdx(list->_VtxCurrentIdx);
@@ -162,44 +169,66 @@ void Canvas::glow(float x, float y, float wide, float high, Color color) {
     }
 }
 
-void Canvas::circle(float x, float y, float radius, Color color) { list->AddCircleFilled({x * pixels, y * pixels}, radius * pixels, color); }
+void Canvas::circle(float x, float y, float radius, Color color) { list->AddCircleFilled({placeOf(x, 0) * pixels, y * pixels}, radius * pixels, color); }
 
-void Canvas::picture(const Picture& picture, const Box& box, Color tint, float round) {
+void Canvas::picture(const Picture& picture, const Box& place, Color tint, float round) {
+    const auto box = placeOf(place);
     list->AddImageRounded(idOf(picture), corner(box, pixels), otherCorner(box, pixels), {0, 0}, {1, 1}, tint, round * pixels);
 }
 
-void Canvas::clip(const Box& box) { list->PushClipRect(corner(box, pixels), otherCorner(box, pixels), true); }
+void Canvas::clip(const Box& box) { list->PushClipRect(corner(placeOf(box), pixels), otherCorner(placeOf(box), pixels), true); }
 void Canvas::unclip() { list->PopClipRect(); }
 
-float Canvas::widthOf(std::string_view text, float size, bool bold) const {
+float Canvas::measure(std::string_view text, float size, bool bold) const {
     return font(bold)->CalcTextSizeA(size * pixels * LINE, 1e6f, 0, text.data(), text.data() + text.size()).x / pixels;
 }
 
-float Canvas::text(float x, float middle, std::string_view text, const Text& how) {
-    float wide = widthOf(text, how.size, how.bold);
-    std::string cut;
+float Canvas::widthOf(std::string_view text, float size, bool bold) const { return measure(joined(text), size, bold); }
+
+void Canvas::write(float x, float top, std::string_view line, float size, Color color, bool bold) {
+    const auto letters = drawingOrder(line);
+    list->AddText(font(bold), size * pixels * LINE, {std::round(x * pixels), std::round(top * pixels)}, color, letters.data(), letters.data() + letters.size());
+}
+
+float Canvas::text(float x, float middle, std::string_view whole, const Text& how) {
+    auto text = joined(whole);
+    float wide = measure(text, how.size, how.bold);
     if (wide > how.most) {
-        const float room = how.most - widthOf(DOTS, how.size, how.bold);
+        const float room = how.most - measure(DOTS, how.size, how.bold);
         const char* end = text.data();
         font(how.bold)->CalcTextSizeA(how.size * pixels * LINE, std::max(0.0f, room * pixels), 0, text.data(), text.data() + text.size(), &end);
-        cut = std::string(text.data(), end);
-        while (!cut.empty() && cut.back() == ' ') cut.pop_back();
-        cut += DOTS;
-        text = cut;
-        wide = widthOf(text, how.size, how.bold);
+        text.resize(size_t(end - text.data()));
+        while (!text.empty() && text.back() == ' ') text.pop_back();
+        text += DOTS;
+        wide = measure(text, how.size, how.bold);
     }
     if (how.side != Text::Side::Left) x -= how.side == Text::Side::Center ? wide / 2 : wide;
-    list->AddText(font(how.bold), how.size * pixels * LINE, {std::round(x * pixels), std::round((middle - how.size * LINE / 2) * pixels)}, how.color, text.data(), text.data() + text.size());
+    write(placeOf(x, wide), middle - how.size * LINE / 2, text, how.size, how.color, how.bold);
     return wide;
 }
 
+/** For each line of it. Returns how many there are. */
+static int linesOf(ImFont* font, float size, std::string_view text, float wide, const std::function<void(std::string_view line, int number)>& does) {
+    auto* baked = font->GetFontBaked(size);
+    const float scale = size / baked->Size;
+    int lines = 0;
+    for (size_t at = 0; at < text.size(); lines++) {
+        size_t next = at;
+        const size_t end = lineEnd(text, at, wide, [&](char32_t letter) { return baked->GetCharAdvance(ImWchar(letter)) * scale; }, next);
+        if (does) does(text.substr(at, end - at), lines);
+        at = next;
+    }
+    return std::max(lines, 1);
+}
+
 float Canvas::heightOf(std::string_view text, float wide, float size, bool bold) const {
-    return font(bold)->CalcTextSizeA(size * pixels * LINE, 1e6f, wide * pixels, text.data(), text.data() + text.size()).y / pixels;
+    return float(linesOf(font(bold), size * pixels * LINE, joined(text), wide * pixels, nullptr)) * size * LINE;
 }
 
 float Canvas::paragraph(float x, float top, float wide, std::string_view text, float size, Color color, bool bold) {
-    list->AddText(font(bold), size * pixels * LINE, {std::round(x * pixels), std::round(top * pixels)}, color, text.data(), text.data() + text.size(), wide * pixels);
-    return heightOf(text, wide, size, bold);
+    return size * LINE * float(linesOf(font(bold), size * pixels * LINE, joined(text), wide * pixels, [&](std::string_view line, int number) {
+        write(placeOf(x, mirrored ? measure(line, size, bold) : 0), top + float(number) * size * LINE, line, size, color, bold);
+    }));
 }
 
 } // namespace bigscreen

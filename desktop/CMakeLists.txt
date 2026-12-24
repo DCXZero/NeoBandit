@@ -62,6 +62,7 @@ qt_add_executable(neobandit WIN32
         src/bigpages.cpp
         src/bigsettings.cpp
         src/bigscreen/canvas.cpp
+        src/bigscreen/letters.cpp
         src/bigscreen/ui.cpp
         src/bigscreen/uidraw.cpp
         src/bindings.cpp
@@ -104,6 +105,7 @@ qt_add_executable(neobandit WIN32
         src/vulkanwindow.cpp
         src/systemstats.cpp
         src/texts.cpp
+        src/translate.cpp
         src/touchcontrols.cpp
         src/touchdialog.cpp
         src/theme.cpp
@@ -143,9 +145,9 @@ add_custom_command(TARGET neobandit POST_BUILD
 # cmake -DNEOBANDIT_TESTS=ON, then run neobandit_tests.
 option(NEOBANDIT_TESTS "Build the controls' tests" OFF)
 if(NEOBANDIT_TESTS)
-    add_executable(neobandit_tests tests/controls_test.cpp tests/linuxgpu_test.cpp tests/coversimport_test.cpp tests/drive_test.cpp tests/microphone_test.cpp
-            src/bindings.cpp src/controls.cpp src/coversimport.cpp src/datafolder.cpp src/drive.cpp src/linuxgpu.cpp
-            src/microphone.cpp)
+    add_executable(neobandit_tests tests/controls_test.cpp tests/linuxgpu_test.cpp tests/coversimport_test.cpp tests/drive_test.cpp tests/letters_test.cpp tests/microphone_test.cpp
+            src/bigscreen/letters.cpp src/bindings.cpp src/controls.cpp src/coversimport.cpp src/datafolder.cpp src/drive.cpp src/linuxgpu.cpp
+            src/microphone.cpp src/texts.cpp src/translate.cpp)
     target_include_directories(neobandit_tests PRIVATE src ${REPO}/native/shared/third_party)
     target_link_libraries(neobandit_tests PRIVATE libretrodroid_core lemuroid_shared SDL3::SDL3-static Qt6::Core Qt6::Network)
 endif()

@@ -4,8 +4,12 @@
 #include <cmath>
 
 #include "ui.h"
+#include "translate.h"
 
 namespace bigscreen {
+
+using app::tl;
+using app::tls;
 
 using Side = Canvas::Text::Side;
 
@@ -32,7 +36,7 @@ float hueOf(const std::string& text) {
     return float(sum % 360) / 360;
 }
 
-std::string countOf(size_t games) { return std::to_string(games) + (games == 1 ? " game" : " games"); }
+std::string countOf(size_t games) { return games == 1 ? tls("1 game") : tl("%1 games").arg(games).toStdString(); }
 
 } // namespace
 
@@ -193,10 +197,10 @@ void Ui::drawHero(const Game& game, const Box& box, float zoom, bool focus) {
     const float x = box.x + 22, most = box.w - 44;
     canvas.text(x, box.bottom() - 108, game.title, {.size = 25, .bold = true, .most = most});
     canvas.text(x, box.bottom() - 78, game.systemName + (game.played.empty() ? "" : " · " + game.played), {.size = 15, .color = solid(0xcccccc), .most = most});
-    const float wide = canvas.widthOf("Continue", 16, true) + 56;
+    const float wide = canvas.widthOf(tls("Continue"), 16, true) + 56;
     canvas.fill({x, box.bottom() - 56, wide, 36}, focus ? look.base : 0x2affffff, 18);
     drawIcon("play", {x + 13, box.bottom() - 49, 22, 22}, focus ? look.onBase : WHITE);
-    canvas.text(x + 40, box.bottom() - 38, "Continue", {.size = 16, .color = focus ? look.onBase : WHITE, .bold = true});
+    canvas.text(x + 40, box.bottom() - 38, tls("Continue"), {.size = 16, .color = focus ? look.onBase : WHITE, .bold = true});
     if (focus) outline(big, 14, eased(zoom));
 }
 
@@ -358,7 +362,7 @@ void Ui::drawSystems(const Box& area) {
     glide(grid.scroll);
     animate(grid);
     scrolls(area, grid.scroll, false);
-    drawTitle(area.x + MARGIN, area.y + 32 - grid.scroll.now, "Systems", "");
+    drawTitle(area.x + MARGIN, area.y + 32 - grid.scroll.now, tls("Systems"), "");
     const auto draw = [&](int i) {
         const auto& each = library.systems[size_t(i)];
         const Box box {area.x + MARGIN + float(i % grid.columns) * (wide + GAP), area.y + TOP + float(i / grid.columns) * (high + GAP) - grid.scroll.now, wide, high};
@@ -411,7 +415,8 @@ void Ui::drawKeyboard(const Box& box, Keyboard& keyboard, bool active, bool sear
         const auto& row = rows[size_t(r)];
         for (int i = 0; i < int(row.size()); i++) {
             const auto& each = row[size_t(i)];
-            const Box place {box.x + float(each.first) * (key + GAP), box.y + float(r) * (HIGH + GAP), float(each.columns) * (key + GAP) - GAP, HIGH};
+            const float wide = float(each.columns) * (key + GAP) - GAP, left = float(each.first) * (key + GAP);
+            const Box place {canvas.isMirrored() ? box.right() - left - wide : box.x + left, box.y + float(r) * (HIGH + GAP), wide, HIGH};
             const bool focus = active && r == keyboard.row && keyboard.column >= each.first && keyboard.column < each.first + each.columns;
             const bool on = (each.does == Key::Does::Shift && keyboard.shift) || (each.does == Key::Does::Symbols && keyboard.symbols);
             canvas.fill(place, focus ? look.base : soft(on ? 0.22f : 0.08f), 9);
@@ -429,11 +434,11 @@ void Ui::drawKeyboard(const Box& box, Keyboard& keyboard, bool active, bool sear
 
 void Ui::drawSearch(const Box& area) {
     const float x = area.x + MARGIN, y = area.y + 18, wide = 470;
-    drawTyped({x, y, wide, 52}, searchKeys, "Search your games", true);
+    drawTyped({x, y, wide, 52}, searchKeys, tls("Search your games"), true);
     drawKeyboard({x, y + 66, wide, 0}, searchKeys, !onResults && !onTabs, true);
     const Box results {x + wide + 34, area.y, area.w - MARGIN - wide - 34 - x, area.h};
     if (library.games.empty()) return drawNothing(results, library.empty);
-    if (found.empty()) return drawNothing(results, "No games with that name");
+    if (found.empty()) return drawNothing(results, tls("No games with that name"));
     const bool active = onResults && !onTabs;
     const auto view = viewOf(Place::Search);
     if (view == View::List) return drawList({results.x, results.y + 10, results.w, results.h - 10}, foundGrid, found, false, active);
@@ -578,7 +583,7 @@ void Ui::drawRow(const Box& box, const Row& row, bool focus) {
             right -= 28;
         }
         if (row.more) {
-            canvas.text(right, middle - 1, "›", {.size = 20, .color = quiet, .side = Side::Right});
+            canvas.text(right, middle - 1, canvas.isMirrored() ? "‹" : "›", {.size = 20, .color = quiet, .side = Side::Right});
             right -= 18;
         }
         if (choice != nullptr && choice->color != 0) {
@@ -653,12 +658,12 @@ void Ui::drawTextPopup() {
 // Around it all.
 
 void Ui::drawHeader() {
-    static const std::array<std::string, 5> TABS = {"Home", "Games", "Systems", "Search", "Settings"};
+    static const std::array<std::string, 5> TABS = {tls("Home"), tls("Games"), tls("Systems"), tls("Search"), tls("Settings")};
     const float middle = 44;
     float x = MARGIN;
     drawPicture("app", {x, middle - 18, 36, 36});
     x += 54;
-    x += drawGlyph("left_shoulder", x, middle, 28, look.text) + 12;
+    x += drawGlyph(canvas.isMirrored() ? "right_shoulder" : "left_shoulder", x, middle, 28, look.text) + 12;
     for (int i = 0; i < 5; i++) {
         const float wide = canvas.widthOf(TABS[size_t(i)], 17, true) + 36;
         const Box box {x, middle - 20, wide, 40};
@@ -672,7 +677,7 @@ void Ui::drawHeader() {
         });
         x += wide + 6;
     }
-    drawGlyph("right_shoulder", x + 6, middle, 28, look.text);
+    drawGlyph(canvas.isMirrored() ? "left_shoulder" : "right_shoulder", x + 6, middle, 28, look.text);
     float right = canvas.width() - MARGIN;
     if (battery >= 0) {
         const Box box {right - 28, middle - 7, 26, 14};
@@ -689,27 +694,27 @@ void Ui::drawHeader() {
 std::vector<std::pair<std::string, std::string>> Ui::hints() const {
     using Hints = std::vector<std::pair<std::string, std::string>>;
     const bool keys = buttons == "keyboard";
-    if (asked && keys) return {{"south", "Done"}, {"west", "Delete"}, {"east", "Cancel"}};
-    if (asked) return {{"south", "Type"}, {"west", "Delete"}, {"north", "Space"}, {"east", "Cancel"}};
+    if (asked && keys) return {{"south", tls("Done")}, {"west", tls("Delete")}, {"east", tls("Cancel")}};
+    if (asked) return {{"south", tls("Type")}, {"west", tls("Delete")}, {"north", tls("Space")}, {"east", tls("Cancel")}};
     const auto* view = picker.depth > 0 ? &picker : popup.depth > 0 ? &popup : inGame ? &menu : nullptr;
     const auto pageHints = [this](const PageView& view, const std::string& back) {
         auto* row = const_cast<PageView&>(view).row();
         Hints all;
-        if (row != nullptr) all.push_back({"south", row->kind == Row::Kind::Switch ? "Change" : "Choose"});
+        if (row != nullptr) all.push_back({"south", row->kind == Row::Kind::Switch ? tls("Change") : tls("Choose")});
         if (row != nullptr && row->options) all.push_back({"west", view.page.optionsText});
         // Only to wait for a button: any would do.
         if (&view != &popup || row != nullptr || buttons == "keyboard") all.push_back({"east", back});
         return all;
     };
-    if (view != nullptr) return pageHints(*view, view == &menu && menu.depth == 1 ? "Resume" : "Back");
-    if (onTabs) return {{"south", "Choose"}, {"east", "Back"}};
-    if (focused() != nullptr) return {{"south", "Play"}, {"west", "Options"}, {"north", "Favorite"}, {"back", "View"}, {"east", tab == Tab::Home ? "Exit" : "Back"}};
-    if (tab == Tab::Search && keys) return {{"south", "Results"}, {"west", "Delete"}, {"east", "Back"}};
-    if (tab == Tab::Search) return {{"south", "Type"}, {"west", "Delete"}, {"north", "Space"}, {"back", "View"}, {"east", "Back"}};
-    if (tab == Tab::Systems) return {{"south", "Open"}, {"back", "View"}, {"east", "Back"}};
-    if (tab == Tab::Settings && onPage) return pageHints(settings, "Back");
-    if (tab == Tab::Settings) return {{"south", "Open"}, {"east", "Back"}};
-    return {{"south", "Settings"}, {"east", tab == Tab::Home ? "Exit" : "Back"}};
+    if (view != nullptr) return pageHints(*view, view == &menu && menu.depth == 1 ? tls("Resume") : tls("Back"));
+    if (onTabs) return {{"south", tls("Choose")}, {"east", tls("Back")}};
+    if (focused() != nullptr) return {{"south", tls("Play")}, {"west", tls("Options")}, {"north", tls("Favorite")}, {"back", tls("View")}, {"east", tab == Tab::Home ? tls("Exit") : tls("Back")}};
+    if (tab == Tab::Search && keys) return {{"south", tls("Results")}, {"west", tls("Delete")}, {"east", tls("Back")}};
+    if (tab == Tab::Search) return {{"south", tls("Type")}, {"west", tls("Delete")}, {"north", tls("Space")}, {"back", tls("View")}, {"east", tls("Back")}};
+    if (tab == Tab::Systems) return {{"south", tls("Open")}, {"back", tls("View")}, {"east", tls("Back")}};
+    if (tab == Tab::Settings && onPage) return pageHints(settings, tls("Back"));
+    if (tab == Tab::Settings) return {{"south", tls("Open")}, {"east", tls("Back")}};
+    return {{"south", tls("Settings")}, {"east", tab == Tab::Home ? tls("Exit") : tls("Back")}};
 }
 
 void Ui::drawFooter() {
@@ -726,7 +731,7 @@ void Ui::drawFooter() {
     for (auto each = all.rbegin(); each != all.rend(); ++each) {
         const float right = x;
         x -= canvas.text(x, middle, each->second, {.size = 15, .color = color, .side = Side::Right}) + 8;
-        const float wide = buttons == "keyboard" ? std::max(26.0f, canvas.widthOf(each->first == "south" ? "Enter" : each->first == "east" ? "Esc" : each->first == "west" && each->second == "Delete" ? "Backspace" : "X", 13, true) + 14) : 26;
+        const float wide = buttons == "keyboard" ? std::max(26.0f, canvas.widthOf(each->first == "south" ? "Enter" : each->first == "east" ? "Esc" : each->first == "west" && each->second == tls("Delete") ? "Backspace" : "X", 13, true) + 14) : 26;
         x -= wide;
         drawGlyph(each->first, x, middle, 26, color);
         hit({x - 8, bar.y, right - x + 16, FOOTER}, nullptr, [this, does = DOES.at(each->first)] { press(does); });
@@ -758,7 +763,7 @@ void Ui::drawTab() {
         case Tab::Home: drawHome(area); break;
         case Tab::Games:
             if (allGames.empty()) drawNothing(area, library.empty);
-            else drawGames(area, allGrid, allGames, Place::Games, "All games", countOf(allGames.size()));
+            else drawGames(area, allGrid, allGames, Place::Games, tls("All games"), countOf(allGames.size()));
             break;
         case Tab::Systems:
             if (system.empty()) drawSystems(area);

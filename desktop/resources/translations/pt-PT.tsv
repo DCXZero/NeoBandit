@@ -1,0 +1,502 @@
+Undo	Anular
+Redo	Refazer
+Cut	Cortar
+Copy	Copiar
+Paste	Colar
+Delete	Eliminar
+Select All	Selecionar tudo
+About NeoBandit	Acerca do NeoBandit
+Version %1 (test version)	Versão %1 (versão de teste)
+Copy the version, to report a problem	Copiar a versão, para comunicar um problema
+A light emulator for many systems. Free software, under the GNU General Public License version 3.	Um emulador leve para muitos sistemas. Software livre, sob a Licença Pública Geral GNU versão 3.
+Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.	Baseado no Lemuroid, de Filippo Scognamiglio (Swordfish90). Os emuladores são os núcleos do libretro, dos seus próprios autores.
+Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.	Sem relação com os fabricantes dos sistemas que emula. Os nomes são marcas dos seus donos. Não inclui jogos nem ficheiros de BIOS.
+License	Licença
+Project	Projeto
+Used for	Usado para
+Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Obrigado a todas as pessoas por trás destes projetos. O NeoBandit não existiria sem elas.
+System	Sistema
+Core	Núcleo
+Open its games folder:	Abrir a respetiva pasta de jogos:
+Emulated systems	Sistemas emulados
+Every system NeoBandit plays, and the core that emulates it.	Todos os sistemas que o NeoBandit suporta, e o núcleo que os emula.
+Video and sound	Vídeo e som
+Looking for games	A procurar jogos
+Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Boas-vindas ao NeoBandit. Escolhe a pasta com os teus jogos em Configurações, Biblioteca.
+No games were found in your folders. You can add another one in Settings, Library.	Não foram encontrados jogos nas tuas pastas. Podes adicionar outra em Configurações, Biblioteca.
+Added to favorites	Adicionado aos favoritos
+Removed from favorites	Removido dos favoritos
+Desktop version	Versão de secretária
+Close NeoBandit	Fechar o NeoBandit
+This game isn't there any more	Este jogo já não está lá
+Play	Jogar
+Restart from the beginning	Recomeçar do início
+Name of %1	Nome de %1
+Artwork for %1	Imagem de %1
+This picture can't be used:	Esta imagem não pode ser usada:
+Documents	Documentos
+Downloads	Transferências
+Pictures	Imagens
+Disk	Disco
+Choose this folder	Escolher esta pasta
+Save state	Gravar estado
+Load state	Carregar estado
+Disc	Disco
+Save a screenshot	Gravar uma captura
+Edit touch controls	Editar controlos táteis
+Reset the game	Reiniciar o jogo
+Close game	Fechar jogo
+Close the game	Fechar o jogo
+Disc %1	Disco %1
+The core of %1 has no cheats.	O núcleo de %1 não tem batotas.
+All of RetroArch's cheats are already here.	Todas as batotas do RetroArch já estão aqui.
+Restored 1 cheat.	1 batota restaurada.
+Restored %1 cheats.	%1 batotas restauradas.
+Looking for cheats	A procurar batotas
+Options	Opções
+Add a cheat	Adicionar uma batota
+The cheats couldn't be saved. They'll be here until the game is closed.	Não foi possível gravar as batotas. Ficam aqui até o jogo ser fechado.
+Delete "%1"?	Eliminar "%1"?
+Cheats you added or imported can't be restored.	As batotas que adicionaste ou importaste não podem ser restauradas.
+Restore RetroArch cheats brings back the deleted ones.	Restaurar cheats do RetroArch traz de volta as eliminadas.
+Name of the cheat	Nome da batota
+Its code, with + between lines	O código, com + entre as linhas
+This cheat is already here.	Esta batota já está aqui.
+FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	O FBNeo não tem batotas para este jogo, ou não foi possível transferi-las ao iniciar.
+Continue	Continuar
+Games you haven't played, others each day	Jogos que não jogaste, outros a cada dia
+Space	Espaço
+Clear	Limpar
+1 game	1 jogo
+%1 games	%1 jogos
+Search your games	Procura nos teus jogos
+No games with that name	Nenhum jogo com esse nome
+Type	Escrever
+Change	Mudar
+Choose	Escolher
+Favorite	Favorito
+View	Vista
+Open	Abrir
+All games	Todos os jogos
+They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Precisam de reiniciar o jogo. Os núcleos que não podem usar Vulkan continuam a usar OpenGL, na placa que o sistema escolher.
+Cross	Cruz
+Circle	Círculo
+Square	Quadrado
+Triangle	Triângulo
+The language changes the next time NeoBandit starts.	O idioma muda na próxima vez que o NeoBandit abrir.
+App color	Cor da aplicação
+Tint the background with the app color	Tingir o fundo com a cor da aplicação
+When the app starts	Ao abrir a aplicação
+Start in the full screen UI	Começar na interface de ecrã inteiro
+Open the last game when the app starts	Abrir o último jogo ao iniciar a aplicação
+Screenshots	Capturas de ecrã
+Folder for screenshots	Pasta das capturas de ecrã
+Use the default folder	Usar a pasta predefinida
+Updates	Atualizações
+Check now	Verificar agora
+Reset all settings	Repor todas as configurações
+Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Repor todas as configurações, incluindo as dos controlos e dos sistemas?\n\nAs tuas pastas de jogos, favoritos, tempo de jogo, gravações e capas são mantidos.
+Games folders	Pastas de jogos
+Remove this folder?	Remover esta pasta?
+Removing a folder here doesn't delete any file, and favorites and play time are kept.	Remover uma pasta daqui não elimina nenhum ficheiro, e os favoritos e o tempo de jogo são mantidos.
+Remove	Remover
+Add a folder	Adicionar uma pasta
+Choose your games folder	Escolhe a tua pasta de jogos
+Look for new games	Procurar novos jogos
+Rebuild the library	Reconstruir a biblioteca
+Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Os jogos em %1, e nas pastas dentro destas, também são encontrados. Os que estão numa pasta com o nome do sistema ("PSX", "Dreamcast", "FBNeo"...) são sempre reconhecidos.
+Artwork	Imagens
+Download it as games are shown	Transferir à medida que os jogos aparecem
+Download all artwork	Transferir todas as imagens
+Downloading artwork	A transferir imagens
+Download all cheats	Transferir todas as batotas
+Filter and artwork of each system	Filtro e imagens de cada sistema
+Filter and artwork	Filtro e imagens
+From other emulators	De outros emuladores
+Import saves	Importar gravações
+The other emulator's folder, or a ZIP file	A pasta do outro emulador, ou um ficheiro ZIP
+Import RetroArch artwork	Importar imagens do RetroArch
+BIOS files	Ficheiros de BIOS
+Picture	Imagem
+Graphics	Gráficos
+Graphics API	API gráfica
+Automatic	Automático
+Graphics card	Placa gráfica
+Frame rate	Taxa de fotogramas
+Max FPS	FPS máximo
+Place of the FPS	Posição dos FPS
+Sound	Som
+%1 (not connected)	%1 (não ligado)
+For Nintendo DS games. They only hear it while you hold L2.	Para jogos de Nintendo DS. Só o ouvem enquanto manténs L2.
+Games continue from where you left them. What you save inside the game is always kept.	Os jogos continuam onde os deixaste. O que gravas dentro do jogo é sempre mantido.
+Every %1 minutes	A cada %1 minutos
+While playing	Durante o jogo
+Other	Outros
+Pause on focus loss	Pausar ao mudar de janela
+Default is the filter in Video and sound, and the artwork in Library.	Padrão é o filtro em Vídeo e som, e a imagem em Biblioteca.
+It has none.	Não tem nenhuma.
+Delete the shader cache	Eliminar a cache de shaders
+The shader cache couldn't be deleted:	Não foi possível eliminar a cache de shaders:
+Close the game to delete it.	Fecha o jogo para a eliminar.
+Reset this system	Repor este sistema
+Set the core settings of %1 back to their defaults?	Repor as configurações do núcleo de %1?
+Smooth	Suave
+Sharp	Nítido
+Keep it	Manter
+Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Coloca-os em %1 ou em qualquer uma das tuas pastas de jogos, e depois procura novos jogos. Só alguns sistemas precisam deles.
+Who plays with what	Quem joga com o quê
+Player %1	Jogador %1
+Not used	Não usado
+Automatic: not used	Automático: não usado
+Automatic: player %1	Automático: jogador %1
+Keyboard	Teclado
+Buttons in games	Botões nos jogos
+Strength	Intensidade
+Touch controls	Controlos táteis
+Show them when the screen is touched	Mostrar quando o ecrã é tocado
+Leave empty	Deixar vazio
+Reset keyboard	Repor teclado
+Reset gamepad	Repor comando
+Reset %1?	Repor %1?
+Every button goes back to its default.	Todos os botões voltam à predefinição.
+Press the key for %1	Prime a tecla para %1
+Esc leaves it as it was.	Esc deixa como estava.
+Press the gamepad's button for %1, or move its stick.	Prime o botão do comando para %1, ou move o analógico.
+After a few seconds it stays as it was.	Após alguns segundos fica como estava.
+%1 is now %2	%1 agora é %2
+%1 is now %2, and no longer %3	%1 agora é %2, e já não é %3
+This copy of NeoBandit was built without Google Drive.	Esta cópia do NeoBandit foi compilada sem o Google Drive.
+Last sync: %1	Última sincronização: %1
+Not synced yet	Ainda não sincronizado
+Unlink	Desassociar
+Link	Associar
+Stop syncing with Google Drive on this computer?\n\nNo save is deleted, here or there, and your other devices stay linked.	Parar de sincronizar com o Google Drive neste computador?\n\nNenhuma gravação é eliminada, nem aqui nem lá, e os teus outros dispositivos continuam associados.
+Answer Google's question in your browser. It needs a mouse or a keyboard.	Responde à pergunta do Google no teu navegador. É preciso um rato ou um teclado.
+Linked	Associado
+Linked to %1	Associado a %1
+Your saves, on every device linked to the same account. It opens your browser.	As tuas gravações, em todos os dispositivos associados à mesma conta. Abre o teu navegador.
+Sync now	Sincronizar agora
+Syncing: %1 of %2	A sincronizar: %1 de %2
+Syncing	A sincronizar
+When the app starts, and before and after each game.	Ao iniciar a aplicação, e antes e depois de cada jogo.
+When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Quando um jogo foi jogado em dois dispositivos sem sincronizar entre eles, ganha a gravação mais recente, e a outra fica ao lado, terminada em .backup1.
+They only load where the core has the same version.	Só carregam onde o núcleo tem a mesma versão.
+Version %1	Versão %1
+Credits and licenses	Créditos e licenças
+Up	Cima
+Down	Baixo
+Left	Esquerda
+Right	Direita
+A on Nintendo 64	A na Nintendo 64
+B on Nintendo 64	B na Nintendo 64
+Z on Nintendo 64	Z na Nintendo 64
+Fast-forward (hold)	Avanço rápido (manter)
+Fast-forward on/off	Ligar/desligar avanço rápido
+Turbo (hold)	Turbo (manter)
+Next state slot	Ranhura de estado seguinte
+Screenshot	Captura de ecrã
+Next video filter	Filtro de vídeo seguinte
+Pause	Pausa
+Next disc	Disco seguinte
+Full screen	Ecrã inteiro
+Key %1	Tecla %1
+Left stick right	Analógico esquerdo para a direita
+Left stick left	Analógico esquerdo para a esquerda
+Left stick down	Analógico esquerdo para baixo
+Left stick up	Analógico esquerdo para cima
+Right stick right	Analógico direito para a direita
+Right stick left	Analógico direito para a esquerda
+Right stick down	Analógico direito para baixo
+Right stick up	Analógico direito para cima
+Left trigger	Gatilho esquerdo
+Right trigger	Gatilho direito
+Bottom (A, ✕)	Inferior (A, ✕)
+Right (B, ○)	Direito (B, ○)
+Left (X, □)	Esquerdo (X, □)
+Top (Y, △)	Superior (Y, △)
+Back, Share	Back, Share
+Guide, PS	Guia, PS
+Start, Options	Start, Options
+Left stick press	Premir analógico esquerdo
+Right stick press	Premir analógico direito
+Left shoulder	Botão superior esquerdo
+Right shoulder	Botão superior direito
+D-pad up	Direcional para cima
+D-pad down	Direcional para baixo
+D-pad left	Direcional para a esquerda
+D-pad right	Direcional para a direita
+Right paddle 1	Patilha direita 1
+Left paddle 1	Patilha esquerda 1
+Right paddle 2	Patilha direita 2
+Left paddle 2	Patilha esquerda 2
+Touchpad press	Premir touchpad
+Button %1	Botão %1
+Add	Adicionar
+Brings back the database's cheats you deleted. Yours aren't touched.	Traz de volta as batotas da base de dados que eliminaste. As tuas não são alteradas.
+Find more on GameHacking.org	Encontra mais em GameHacking.org
+Delete the %1 selected cheats?	Eliminar as %1 batotas selecionadas?
+Import cheats	Importar batotas
+All files	Todos os ficheiros
+This file can't be read: %1	Não é possível ler este ficheiro: %1
+No valid cheat codes found in this file.	Nenhum código válido neste ficheiro.
+No new cheats found in this file.	Nenhuma batota nova neste ficheiro.
+Imported 1 cheat.	1 batota importada.
+Imported %1 cheats.	%1 batotas importadas.
+Skipped %1 that aren't valid codes.	%1 ignoradas por não serem códigos válidos.
+Export cheats	Exportar batotas
+Cheats exported.	Batotas exportadas.
+The cheats couldn't be exported: %1	Não foi possível exportar as batotas: %1
+This game's cheats file can't be read:	Não é possível ler o ficheiro de batotas deste jogo:
+The cheats aren't in the database any more.	As batotas já não estão na base de dados.
+The cheats for this game couldn't be downloaded. Check your connection and try again.	Não foi possível transferir as batotas deste jogo. Verifica a ligação e tenta de novo.
+Gamepad	Comando
+Turbo on: %1	Turbo ligado: %1
+Turbo off: %1	Turbo desligado: %1
+%1 connected	%1 ligado
+%1 disconnected	%1 desligado
+Insert coin	Inserir moeda
+Microphone	Microfone
+Close the console	Fechar a consola
+Button	Botão
+Buttons	Botões
+D-pad	Direcional
+Left stick	Analógico esquerdo
+Left stick, which moves the d-pad here	Analógico esquerdo, que aqui move o direcional
+C buttons	Botões C
+Right stick	Analógico direito
+Keys on PlayStation and PSP	Teclas na PlayStation e PSP
+Keys on Nintendo 64	Teclas na Nintendo 64
+Game	Jogo
+Save states	Estados gravados
+Picture and sound	Imagem e som
+Touch screen	Ecrã tátil
+Mouse	Rato
+On consoles without a stick, the left stick's keys move the d-pad.	Em consolas sem analógico, as teclas do analógico esquerdo movem o direcional.
+DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	Os jogos de DOS recebem todas as teclas menos a de ecrã inteiro: mantém Ctrl para as da aplicação (Ctrl+F1 para o menu).
+Change them in Tools > Settings > Controls.	Muda-as em Ferramentas > Configurações > Controlos.
+Any console	Qualquer consola
+Names as on	Nomes como na
+Set every key back to its default, the shortcuts' too?	Repor todas as teclas, também as dos atalhos?
+Set every button of %1 back to its default, the shortcuts' too?	Repor todos os botões de %1, também os dos atalhos?
+The keyboard has its default keys again.	O teclado tem de novo as teclas predefinidas.
+The gamepad has its default buttons again.	O comando tem de novo os botões predefinidos.
+Shortcuts	Atalhos
+Players	Jogadores
+not used	não usado
+player %1	jogador %1
+No gamepad connected	Nenhum comando ligado
+Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Clica num e depois prime a tecla que queres. Shift+clique adiciona uma segunda, e o clique direito deixa-o sem nenhuma.
+Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	As tuas teclas são as mesmas em todas as consolas, só mudam os nomes. PlayStation e PSP têm teclas próprias para ✕ ○ □ △, e a Nintendo 64 para A, B e Z.
+What the app does while you play.	O que a aplicação faz enquanto jogas.
+This console doesn't have it	Esta consola não o tem
+%1 has no key now.	%1 já não tem tecla.
+%1 has no gamepad button now.	%1 já não tem botão do comando.
+This key can't be used. Press another, or Esc.	Esta tecla não pode ser usada. Prime outra, ou Esc.
+Ctrl and Alt are for the menus. Press another key, or Esc.	Ctrl e Alt são para os menus. Prime outra tecla, ou Esc.
+NeoBandit can't write to %1	O NeoBandit não consegue gravar em %1
+Remove favorite	Remover dos favoritos
+The browser couldn't be opened.	Não foi possível abrir o navegador.
+Google Drive wasn't linked.	O Google Drive não foi associado.
+Done.	Pronto.
+You can close this page and go back to NeoBandit.	Podes fechar esta página e voltar ao NeoBandit.
+Google didn't give access: %1	O Google não deu acesso: %1
+Google Drive's answer wasn't understood.	A resposta do Google Drive não foi compreendida.
+Google's answer wasn't understood.	A resposta do Google não foi compreendida.
+Google asks you to link your account again.	O Google pede que associes a tua conta de novo.
+This file can't be opened:	Não é possível abrir este ficheiro:
+This zip is damaged:	Este zip está danificado:
+The game couldn't be taken out of this zip:	Não foi possível extrair o jogo deste zip:
+This isn't a game NeoBandit can open:	O NeoBandit não consegue abrir este jogo:
+No core for %1	Nenhum núcleo para %1
+%1 min	%1 min
+%1 h %2 min	%1 h %2 min
+Last played %1	Jogado pela última vez: %1
+Played %1	Jogado durante %1
+Downloading	A transferir
+Gamepad test	Teste do comando
+Connect a gamepad to try it here	Liga um comando para o experimentares aqui
+Keyboard %1	Teclado %1
+Your saves and settings are in this folder until it can:	Até conseguir, as tuas gravações e configurações ficam nesta pasta:
+It starts again, as if it was turned off and on. What you haven't saved will be lost.	Começa de novo, como se tivesse sido desligado e ligado. O que não gravaste será perdido.
+Grid of covers	Grelha de capas
+Details next to the list	Detalhes ao lado da lista
+The full screen UI can't be drawn on this computer. The log says why.	A interface de ecrã inteiro não pode ser mostrada neste computador. O registo diz porquê.
+This folder can't be read: %1	Não é possível ler esta pasta: %1
+The cheats couldn't be downloaded. Is there a connection?	Não foi possível transferir as batotas. Há ligação?
+The cheats are downloaded	As batotas foram transferidas
+Google Drive couldn't be synced: %1	Não foi possível sincronizar o Google Drive: %1
+Google Drive: %1 files couldn't be synced. The log says why.	Google Drive: %1 ficheiros não foram sincronizados. O registo diz porquê.
+Google Drive: %1 sent, %2 received	Google Drive: %1 enviados, %2 recebidos
+Google Drive couldn't be linked:	Não foi possível associar o Google Drive:
+This is the latest version.	Esta é a versão mais recente.
+NeoBandit %1 is available	O NeoBandit %1 está disponível
+Open its page to download it? It opens your browser.	Abrir a página para o transferir? Abre o teu navegador.
+Open its page	Abrir a página
+Open its page to download it?	Abrir a página para o transferir?
+Updates couldn't be checked:	Não foi possível verificar as atualizações:
+File	Ficheiro
+Open game	Abrir jogo
+Recent games	Jogos recentes
+Add games folder	Adicionar pasta de jogos
+Rescan library	Atualizar biblioteca
+Saves from a folder	Gravações de uma pasta
+Choose the other emulator's folder, or the one with its saves	Escolhe a pasta do outro emulador, ou a que tem as gravações
+Saves from a ZIP file	Gravações de um ficheiro ZIP
+Choose the ZIP file with the saves	Escolhe o ficheiro ZIP com as gravações
+ZIP files	Ficheiros ZIP
+RetroArch artwork	Imagens do RetroArch
+Open the NeoBandit folder	Abrir a pasta do NeoBandit
+State %1	Estado %1
+Next	Seguinte
+Bigger covers	Capas maiores
+Smaller covers	Capas menores
+Toolbar	Barra de ferramentas
+Full screen UI	Interface de ecrã inteiro
+Tools	Ferramentas
+Rebuild library	Reconstruir biblioteca
+Keys	Teclas
+Show the log	Mostrar o registo
+None yet	Ainda nenhum
+Play a game from anywhere	Jogar um jogo de qualquer lugar
+Start the game again	Recomeçar o jogo
+Change the disc	Trocar o disco
+Fast	Rápido
+Filter	Filtro
+Keys and gamepad buttons	Teclas e botões do comando
+Most played	Mais jogados
+Size of the covers	Tamanho das capas
+Choose the folder with your games, or put them in this one:	Escolhe a pasta com os teus jogos, ou coloca-os nesta:
+Dropping a game here plays it.	Larga um jogo aqui para o jogar.
+No games were found in your folders.	Não foram encontrados jogos nas tuas pastas.
+Nothing matches "%1".	Nada corresponde a "%1".
+Nothing here yet.	Ainda não há nada aqui.
+Play %1	Jogar %1
+Play the last game again	Jogar de novo o último jogo
+Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Todos os jogos são verificados de novo, o que pode demorar. Os favoritos, o tempo de jogo e as gravações são mantidos.
+Rebuild the library?	Reconstruir a biblioteca?
+Rebuild	Reconstruir
+Close the game first: its saves are synced when it ends.	Fecha primeiro o jogo: as gravações são sincronizadas quando termina.
+Skip	Saltar
+Choose RetroArch's folder, or its thumbnails folder	Escolhe a pasta do RetroArch, ou a respetiva pasta de miniaturas
+Importing artwork	A importar imagens
+There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	Não há imagens do RetroArch nessa pasta. Estão na pasta "thumbnails" do RetroArch.
+Imported 1 picture.	1 imagem importada.
+Imported %1 pictures.	%1 imagens importadas.
+%1 were already here, and weren't replaced.	%1 já estavam aqui, e não foram substituídas.
+%1 couldn't be copied. Is the disk full?	Não foi possível copiar %1. O disco está cheio?
+Close the game first.	Fecha primeiro o jogo.
+What they replace is kept next to them, as ".backup1".	O que substituem fica ao lado, como ".backup1".
+Import the saves and states in this place?	Importar as gravações e os estados deste lugar?
+Some saves couldn't be written. Is the disk full?	Não foi possível escrever algumas gravações. O disco está cheio?
+No saves were imported.	Nenhuma gravação foi importada.
+Imported: %1 saves and %2 states.	Importados: %1 gravações e %2 estados.
+%1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 ficheiros não são de nenhum sistema conhecido: coloca-os numa pasta com o nome dele ("gba", "psx"...).
+%1 files were skipped: older copies, or a format that can't be used.	%1 ficheiros ignorados: cópias mais antigas, ou um formato que não pode ser usado.
+The saves they replaced are kept next to them, as ".backup1".	As gravações substituídas ficam ao lado, como ".backup1".
+State slot for gamepads	Ranhura de estado para comandos
+State slot for %1	Ranhura de estado para %1
+Cheats changed	Batotas alteradas
+Cheats off	Batotas desligadas
+Cheats on: %1	Batotas ligadas: %1
+Show in its folder	Mostrar na pasta
+It's saved first, and continues from here the next time.	É gravado primeiro, e continua daqui da próxima vez.
+What you haven't saved will be lost.	O que não gravaste será perdido.
+Close %1?	Fechar %1?
+Getting your saves from Google Drive	A obter as tuas gravações do Google Drive
+Waiting for Google Drive	A aguardar o Google Drive
+Starting %1	A iniciar %1
+Menu	Menu
+Leave full screen	Sair do ecrã inteiro
+Which system is this game for?	De que sistema é este jogo?
+Games in a folder named after their system ("PSX", "Dreamcast") open without asking.	Os jogos numa pasta com o nome do sistema ("PSX", "Dreamcast") abrem sem perguntar.
+State slot %1	Ranhura de estado %1
+This game has a single disc	Este jogo tem um único disco
+This system has no fast-forward	Este sistema não tem avanço rápido
+Sound on	Som ligado
+Earlier autosave %1	Gravação automática anterior %1
+Only for %1	Só para %1
+Looking for games: %1	A procurar jogos: %1
+Syncing with Google Drive	A sincronizar com o Google Drive
+Downloading cheats: %1 of %2	A transferir batotas: %1 de %2
+Downloading covers: %1 of %2	A transferir capas: %1 de %2
+The game isn't answering. Close it without saving?	O jogo não responde. Fechar sem gravar?
+Sending your saves to Google Drive	A enviar as tuas gravações para o Google Drive
+Add to %1	Adicionar a %1
+Open in %1	Abrir no %1
+The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	O controlador da placa gráfica deixou de funcionar, por isso o jogo foi fechado.\nSe voltar a acontecer, atualiza o controlador, ou muda o que desenha os jogos em Configurações, Vídeo e som.
+Saved state %1	Estado %1 gravado
+State not saved	Estado não gravado
+Loaded earlier autosave %1	Gravação automática anterior %1 carregada
+Earlier autosave %1 can't be loaded	Não é possível carregar a gravação automática anterior %1
+Loaded autosave	Gravação automática carregada
+Loaded state %1	Estado %1 carregado
+State %1 can't be loaded	Não é possível carregar o estado %1
+Screenshot saved	Captura gravada
+The screenshot couldn't be saved	Não foi possível gravar a captura
+Starting	A iniciar
+Choosing OpenGL in Settings, Video and sound may help.	Escolher OpenGL em Configurações, Vídeo e som, pode ajudar.
+This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	O controlador gráfico deste computador não oferece OpenGL 3.\nAtualizá-lo pode ajudar.
+The graphics card's driver crashed, and the game was opened again	O controlador da placa gráfica falhou, e o jogo foi aberto de novo
+The graphics card's driver crashed, but the game goes on	O controlador da placa gráfica falhou, mas o jogo continua
+Paused	Em pausa
+Sound off	Som desligado
+Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Prime um botão num comando, ou uma tecla num teclado, para ver qual é. Vários podem ser o mesmo jogador.
+Press a button on a gamepad to see which one it is. Several can be the same player.	Prime um botão num comando para ver qual é. Vários podem ser o mesmo jogador.
+Keyboards	Teclados
+As above	Como acima
+This game needs BIOS files:	Este jogo precisa de ficheiros de BIOS:
+Put them in	Coloca-os em
+This game couldn't be started:	Não foi possível iniciar este jogo:
+The core is missing: %1	Falta o núcleo: %1
+The game's save couldn't be written!	Não foi possível escrever a gravação do jogo!
+The game's save isn't the autosave's: starting from the save	A gravação do jogo não é a da gravação automática: a começar pela gravação
+The autosave kept crashing: loading an older one	A gravação automática falhava sempre: a carregar uma mais antiga
+The autosave kept crashing: starting without it	A gravação automática falhava sempre: a começar sem ela
+Continuing from your autosave	A continuar da tua gravação automática
+Scale2x	Scale2x
+Medium	Média
+Same as screen	Igual ao ecrã
+FPS and speed	FPS e velocidade
+When a gamepad is on	Quando há um comando ligado
+Found	Encontrado
+Not needed	Não é preciso
+Required	Obrigatório
+Recommended	Recomendado
+Optional	Opcional
+Add folder	Adicionar pasta
+Each system can have artwork of its own, in Filter and artwork.	Cada sistema pode ter a sua própria imagem, em Filtro e imagens.
+For every game at once	Para todos os jogos de uma vez
+Download artwork	Transferir imagens
+Download cheats	Transferir batotas
+Choose the folder for screenshots	Escolhe a pasta para as capturas de ecrã
+Screenshots folder	Pasta das capturas de ecrã
+Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	As tuas gravações, em todos os dispositivos associados à mesma conta: a aplicação Android também as tem. Estão numa pasta oculta do NeoBandit no teu Drive, a única que consegue ver.
+When	Quando
+Answer Google's question in your browser.	Responde à pergunta do Google no teu navegador.
+Not linked.	Não associado.
+Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Os jogos continuam onde os deixaste. Desligado, começam do início; o que gravas dentro do jogo é sempre mantido.
+Gamepad rumble	Vibração do comando
+Window	Janela
+Start games in full screen	Iniciar jogos em ecrã inteiro
+They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	Escondem-se quando se usa uma tecla ou um comando. O tamanho e a posição estão no menu do jogo, Editar controlos táteis.
+Each system can have a filter of its own, in Filter and artwork.	Cada sistema pode ter o seu próprio filtro, em Filtro e imagens.
+On the keyboard: %1.	No teclado: %1.
+In Core settings it can stay on, or be a pretend one that blows.	Em Configurações dos núcleos pode ficar sempre ligado, ou ser um simulado que sopra.
+Reset all video filters	Repor todos os filtros de vídeo
+Set the video filter of every system back to Default?	Repor o filtro de vídeo de todos os sistemas para Padrão?
+Reset all artwork types	Repor todos os tipos de imagem
+Set the artwork type of every system back to Default?	Repor o tipo de imagem de todos os sistemas para Padrão?
+Reset every system	Repor todos os sistemas
+Set the core settings of every system back to their defaults?	Repor as configurações dos núcleos de todos os sistemas?
+Delete the shader cache (%1)	Eliminar a cache de shaders (%1)
+The shader cache is empty	A cache de shaders está vazia
+Open the BIOS folder	Abrir a pasta de BIOS
+Right-click the autosave for the earlier ones.	Clica com o botão direito na gravação automática para ver as anteriores.
+Arcade and Neo Geo	Arcade e Neo Geo
+Arcade	Arcade
+DOS computers	Computadores DOS
+Others	Outros
+By	Por
+For	Para
+Description	Descrição
+30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 é mais leve e poupa bateria. Os jogos destas consolas não passam de 60 (alguns chegam a 75), e o avanço rápido mostra 60 no máximo. A velocidade do jogo nunca muda.

@@ -13,6 +13,7 @@
 #include "card.h"
 #include "keyboards.h"
 #include "settings.h"
+#include "translate.h"
 
 namespace app {
 
@@ -30,9 +31,9 @@ PlayersPage::PlayersPage(Settings& settings, const Keyboards& keyboards, const s
         : QWidget(parent), settings(settings), keyboards(keyboards), gamepads(gamepads) {
     // The keys pressed to try a keyboard aren't for a button.
     setFocusPolicy(Qt::StrongFocus);
-    auto* card = new Card("Who plays with what");
-    card->note(QString("Press a button on a gamepad%1 to see which one it is. Several can be the same player.")
-                       .arg(SEVERAL_KEYBOARDS ? ", or a key on a keyboard," : ""));
+    auto* card = new Card(tl("Who plays with what"));
+    card->note(tl(SEVERAL_KEYBOARDS ? "Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player."
+                                      : "Press a button on a gamepad to see which one it is. Several can be the same player."));
     auto* holder = new QWidget;
     place = new QVBoxLayout(holder);
     place->setContentsMargins(0, 4, 0, 0);
@@ -64,8 +65,8 @@ void PlayersPage::refresh() {
         choice->setAccessibleName(name);
         choice->setMinimumWidth(190);
         if (!automatic.isEmpty()) choice->addItem(automatic, QVariant());
-        for (int i = 0; i < Controls::PLAYERS; i++) choice->addItem(QString("Player %1").arg(i + 1), i);
-        choice->addItem("Not used", Controls::NOBODY);
+        for (int i = 0; i < Controls::PLAYERS; i++) choice->addItem(tl("Player %1").arg(i + 1), i);
+        choice->addItem(tl("Not used"), Controls::NOBODY);
         choice->setCurrentIndex(!player ? 0 : std::max(0, choice->findData(*player)));
         connect(choice, &QComboBox::activated, this, [this, choice, set] {
             const auto chosen = choice->currentData();
@@ -81,18 +82,18 @@ void PlayersPage::refresh() {
         const auto id = QString::fromStdString(pad.key);
         const auto own = settings.playerOf(id);
         const auto name = QString::fromStdString(pad.name) + (pad.number > 1 ? QString(" (%1)").arg(pad.number) : QString());
-        add(id, name, own ? QString("Automatic") : pad.player < 0 ? QString("Automatic: not used") : QString("Automatic: player %1").arg(pad.player + 1), own,
+        add(id, name, own ? tl("Automatic") : pad.player < 0 ? tl("Automatic: not used") : tl("Automatic: player %1").arg(pad.player + 1), own,
             [this, id](std::optional<int> player) { settings.setPlayerOf(id, player); });
     }
     // One is just the keyboard.
     const auto& used = keyboards.used();
     const bool several = used.size() > 1 || std::ranges::any_of(used, [&](const auto& each) { return settings.playerOf(KEYBOARD_PLAYER + each.id).has_value(); });
-    add(several ? QString("-") : used.empty() ? QString() : used.front().id, several ? "Keyboards" : "Keyboard", {}, settings.keyboardPlayer(),
+    add(several ? QString("-") : used.empty() ? QString() : used.front().id, several ? tl("Keyboards") : tl("Keyboard"), {}, settings.keyboardPlayer(),
         [this](std::optional<int> player) { settings.setKeyboardPlayer(*player); });
     for (const auto& each : used) {
         if (!several) break;
         const auto id = KEYBOARD_PLAYER + each.id;
-        add(each.id, "    " + each.name, "As above", settings.playerOf(id), [this, id](std::optional<int> player) { settings.setPlayerOf(id, player); });
+        add(each.id, "    " + each.name, tl("As above"), settings.playerOf(id), [this, id](std::optional<int> player) { settings.setPlayerOf(id, player); });
     }
     place->addWidget(table);
     showUsed(last);

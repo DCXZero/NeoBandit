@@ -98,6 +98,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
+      - name: Check the translations
+        run: python3 desktop/translations.py
       - name: Fetch the engine's headers
         run: git submodule update --init --depth 1 modules/libretrodroid/src/main/cpp/libretro/libretro-common
       # The first line is Qt's, the second SDL's: each leaves out what it doesn't find.

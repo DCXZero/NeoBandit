@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // NeoBandit.
 #include "gamepadpicture.h"
+#include "translate.h"
 
 #include <QBuffer>
 #include <QPainter>
@@ -140,7 +141,7 @@ QString withSymbols(QString html, const QFont& font, const QColor& color) {
 
 GamepadPicture::GamepadPicture(QWidget* parent) : QWidget(parent) {
     setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
-    setAccessibleName("Gamepad test");
+    setAccessibleName(tl("Gamepad test"));
 }
 
 QSize GamepadPicture::sizeHint() const { return {int(std::ceil(HEIGHT * PICTURE.width() / PICTURE.height())), int(HEIGHT) + 2 * fontMetrics().lineSpacing() + 10}; }
@@ -248,7 +249,7 @@ void GamepadPicture::paintEvent(QPaintEvent*) {
     if (!connected) {
         painter.setFont(font());
         painter.setPen(palette().color(QPalette::Text));
-        painter.drawText(QRectF(0, HEIGHT + 6, width(), height() - HEIGHT), Qt::AlignHCenter | Qt::AlignTop, "Connect a gamepad to try it here");
+        painter.drawText(QRectF(0, HEIGHT + 6, width(), height() - HEIGHT), Qt::AlignHCenter | Qt::AlignTop, tl("Connect a gamepad to try it here"));
         return;
     }
     // Numbers show a worn stick that doesn't come back to the middle.

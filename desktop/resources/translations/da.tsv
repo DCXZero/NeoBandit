@@ -1,0 +1,502 @@
+Undo	Fortryd
+Redo	Gentag
+Cut	Klip
+Copy	Kopiér
+Paste	Sæt ind
+Delete	Slet
+Select All	Vælg alt
+About NeoBandit	Om NeoBandit
+Version %1 (test version)	Version %1 (testversion)
+Copy the version, to report a problem	Kopiér versionen for at rapportere et problem
+A light emulator for many systems. Free software, under the GNU General Public License version 3.	En let emulator til mange systemer. Fri software under GNU General Public License version 3.
+Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.	Baseret på Lemuroid af Filippo Scognamiglio (Swordfish90). Emulatorerne er libretros cores, af deres egne udviklere.
+Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.	Ikke tilknyttet producenterne af de systemer, den emulerer. Navnene er deres ejeres varemærker. Spil og BIOS-filer følger ikke med.
+License	Licens
+Project	Projekt
+Used for	Bruges til
+Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Tak til alle bag disse projekter. Uden dem ville NeoBandit ikke findes.
+System	System
+Core	Core
+Open its games folder:	Åbn dets spilmappe:
+Emulated systems	Emulerede systemer
+Every system NeoBandit plays, and the core that emulates it.	Alle systemer, NeoBandit kan spille, og den core, der emulerer dem.
+Video and sound	Billede og lyd
+Looking for games	Leder efter spil
+Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Velkommen til NeoBandit. Vælg mappen med dine spil i Indstillinger, Bibliotek.
+No games were found in your folders. You can add another one in Settings, Library.	Der blev ikke fundet spil i dine mapper. Du kan tilføje en anden i Indstillinger, Bibliotek.
+Added to favorites	Føjet til favoritter
+Removed from favorites	Fjernet fra favoritter
+Desktop version	Skrivebordsversion
+Close NeoBandit	Luk NeoBandit
+This game isn't there any more	Dette spil er der ikke længere
+Play	Spil
+Restart from the beginning	Start forfra
+Name of %1	Navn på %1
+Artwork for %1	Billede til %1
+This picture can't be used:	Dette billede kan ikke bruges:
+Documents	Dokumenter
+Downloads	Overførsler
+Pictures	Billeder
+Disk	Disk
+Choose this folder	Vælg denne mappe
+Save state	Gem status
+Load state	Indlæs status
+Disc	Disk
+Save a screenshot	Gem et skærmbillede
+Edit touch controls	Rediger touch-styring
+Reset the game	Nulstil spillet
+Close game	Luk spil
+Close the game	Luk spillet
+Disc %1	Disk %1
+The core of %1 has no cheats.	Coren til %1 har ingen snydekoder.
+All of RetroArch's cheats are already here.	Alle RetroArchs snydekoder er her allerede.
+Restored 1 cheat.	1 snydekode gendannet.
+Restored %1 cheats.	%1 snydekoder gendannet.
+Looking for cheats	Leder efter snydekoder
+Options	Valgmuligheder
+Add a cheat	Tilføj en snydekode
+The cheats couldn't be saved. They'll be here until the game is closed.	Snydekoderne kunne ikke gemmes. De er her, indtil spillet lukkes.
+Delete "%1"?	Slet "%1"?
+Cheats you added or imported can't be restored.	Snydekoder, du har tilføjet eller importeret, kan ikke gendannes.
+Restore RetroArch cheats brings back the deleted ones.	Gendan RetroArch-snydekoder henter de slettede tilbage.
+Name of the cheat	Snydekodens navn
+Its code, with + between lines	Dens kode, med + mellem linjerne
+This cheat is already here.	Denne snydekode er her allerede.
+FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo har ingen snydekoder til dette spil, eller de kunne ikke hentes, da det startede.
+Continue	Fortsæt
+Games you haven't played, others each day	Spil, du ikke har spillet, nye hver dag
+Space	Mellemrum
+Clear	Ryd
+1 game	1 spil
+%1 games	%1 spil
+Search your games	Søg i dine spil
+No games with that name	Ingen spil med det navn
+Type	Skriv
+Change	Skift
+Choose	Vælg
+Favorite	Favorit
+View	Visning
+Open	Åbn
+All games	Alle spil
+They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Kræver, at spillet genstartes. Cores, der ikke kan bruge Vulkan, bruger stadig OpenGL på det kort, systemet vælger.
+Cross	Kryds
+Circle	Cirkel
+Square	Firkant
+Triangle	Trekant
+The language changes the next time NeoBandit starts.	Sproget skifter, næste gang NeoBandit starter.
+App color	Appens farve
+Tint the background with the app color	Ton baggrunden med appens farve
+When the app starts	Når appen starter
+Start in the full screen UI	Start i fuldskærmsvisningen
+Open the last game when the app starts	Åbn det seneste spil, når appen starter
+Screenshots	Skærmbilleder
+Folder for screenshots	Mappe til skærmbilleder
+Use the default folder	Brug standardmappen
+Updates	Opdateringer
+Check now	Søg nu
+Reset all settings	Nulstil alle indstillinger
+Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Sæt alle indstillinger tilbage til standard, også styringens og systemernes?\n\nDine spilmapper, favoritter, spilletid, gemte spil og covers beholdes.
+Games folders	Spilmapper
+Remove this folder?	Fjern denne mappe?
+Removing a folder here doesn't delete any file, and favorites and play time are kept.	At fjerne en mappe her sletter ingen filer, og favoritter og spilletid beholdes.
+Remove	Fjern
+Add a folder	Tilføj en mappe
+Choose your games folder	Vælg din spilmappe
+Look for new games	Led efter nye spil
+Rebuild the library	Genopbyg biblioteket
+Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Spil i %1 og i mapper inde i den findes også. Dem i en mappe med navn efter deres system ("PSX", "Dreamcast", "FBNeo"...) genkendes altid.
+Artwork	Billeder
+Download it as games are shown	Hent dem, når spil vises
+Download all artwork	Hent alle billeder
+Downloading artwork	Henter billeder
+Download all cheats	Hent alle snydekoder
+Filter and artwork of each system	Filter og billeder for hvert system
+Filter and artwork	Filter og billeder
+From other emulators	Fra andre emulatorer
+Import saves	Importér gemte spil
+The other emulator's folder, or a ZIP file	Den anden emulators mappe eller en ZIP-fil
+Import RetroArch artwork	Importér billeder fra RetroArch
+BIOS files	BIOS-filer
+Picture	Billede
+Graphics	Grafik
+Graphics API	Grafik-API
+Automatic	Automatisk
+Graphics card	Grafikkort
+Frame rate	Billedhastighed
+Max FPS	Maks. FPS
+Place of the FPS	Placering af FPS
+Sound	Lyd
+%1 (not connected)	%1 (ikke tilsluttet)
+For Nintendo DS games. They only hear it while you hold L2.	Til Nintendo DS-spil. De hører den kun, mens du holder L2.
+Games continue from where you left them. What you save inside the game is always kept.	Spil fortsætter, hvor du slap. Det, du gemmer i selve spillet, beholdes altid.
+Every %1 minutes	Hvert %1. minut
+While playing	Under spil
+Other	Andet
+Pause on focus loss	Pause, når vinduet mister fokus
+Default is the filter in Video and sound, and the artwork in Library.	Standard er filteret i Billede og lyd og billedet i Bibliotek.
+It has none.	Den har ingen.
+Delete the shader cache	Slet shader-cachen
+The shader cache couldn't be deleted:	Shader-cachen kunne ikke slettes:
+Close the game to delete it.	Luk spillet for at slette den.
+Reset this system	Nulstil dette system
+Set the core settings of %1 back to their defaults?	Sæt core-indstillingerne for %1 tilbage til standard?
+Smooth	Blød
+Sharp	Skarp
+Keep it	Behold
+Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Læg dem i %1 eller i en af dine spilmapper, og led så efter nye spil. Kun nogle systemer har brug for dem.
+Who plays with what	Hvem spiller med hvad
+Player %1	Spiller %1
+Not used	Bruges ikke
+Automatic: not used	Automatisk: bruges ikke
+Automatic: player %1	Automatisk: spiller %1
+Keyboard	Tastatur
+Buttons in games	Knapper i spil
+Strength	Styrke
+Touch controls	Touch-styring
+Show them when the screen is touched	Vis den, når skærmen berøres
+Leave empty	Lad stå tom
+Reset keyboard	Nulstil tastatur
+Reset gamepad	Nulstil controller
+Reset %1?	Nulstil %1?
+Every button goes back to its default.	Alle knapper vender tilbage til standard.
+Press the key for %1	Tryk på tasten til %1
+Esc leaves it as it was.	Esc lader det være, som det var.
+Press the gamepad's button for %1, or move its stick.	Tryk på controllerens knap til %1, eller bevæg dens stick.
+After a few seconds it stays as it was.	Efter et par sekunder forbliver det, som det var.
+%1 is now %2	%1 er nu %2
+%1 is now %2, and no longer %3	%1 er nu %2 og ikke længere %3
+This copy of NeoBandit was built without Google Drive.	Denne kopi af NeoBandit er bygget uden Google Drive.
+Last sync: %1	Seneste synkronisering: %1
+Not synced yet	Ikke synkroniseret endnu
+Unlink	Fjern tilknytning
+Link	Tilknyt
+Stop syncing with Google Drive on this computer?\n\nNo save is deleted, here or there, and your other devices stay linked.	Stop synkronisering med Google Drive på denne computer?\n\nIngen gemte spil slettes, hverken her eller der, og dine andre enheder forbliver tilknyttet.
+Answer Google's question in your browser. It needs a mouse or a keyboard.	Besvar Googles spørgsmål i din browser. Det kræver en mus eller et tastatur.
+Linked	Tilknyttet
+Linked to %1	Tilknyttet %1
+Your saves, on every device linked to the same account. It opens your browser.	Dine gemte spil på alle enheder, der er tilknyttet samme konto. Det åbner din browser.
+Sync now	Synkronisér nu
+Syncing: %1 of %2	Synkroniserer: %1 af %2
+Syncing	Synkroniserer
+When the app starts, and before and after each game.	Når appen starter, og før og efter hvert spil.
+When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Når et spil er spillet på to enheder uden synkronisering imellem, vinder det nyeste gemte spil, og det andet bliver ved siden af med endelsen .backup1.
+They only load where the core has the same version.	De indlæses kun, hvor coren har samme version.
+Version %1	Version %1
+Credits and licenses	Bidragydere og licenser
+Up	Op
+Down	Ned
+Left	Venstre
+Right	Højre
+A on Nintendo 64	A på Nintendo 64
+B on Nintendo 64	B på Nintendo 64
+Z on Nintendo 64	Z på Nintendo 64
+Fast-forward (hold)	Spol frem (hold)
+Fast-forward on/off	Spol frem til/fra
+Turbo (hold)	Turbo (hold)
+Next state slot	Næste statusplads
+Screenshot	Skærmbillede
+Next video filter	Næste videofilter
+Pause	Pause
+Next disc	Næste disk
+Full screen	Fuld skærm
+Key %1	Tast %1
+Left stick right	Venstre stick til højre
+Left stick left	Venstre stick til venstre
+Left stick down	Venstre stick ned
+Left stick up	Venstre stick op
+Right stick right	Højre stick til højre
+Right stick left	Højre stick til venstre
+Right stick down	Højre stick ned
+Right stick up	Højre stick op
+Left trigger	Venstre aftrækker
+Right trigger	Højre aftrækker
+Bottom (A, ✕)	Nederst (A, ✕)
+Right (B, ○)	Højre (B, ○)
+Left (X, □)	Venstre (X, □)
+Top (Y, △)	Øverst (Y, △)
+Back, Share	Back, Share
+Guide, PS	Guide, PS
+Start, Options	Start, Options
+Left stick press	Tryk på venstre stick
+Right stick press	Tryk på højre stick
+Left shoulder	Venstre skulderknap
+Right shoulder	Højre skulderknap
+D-pad up	D-pad op
+D-pad down	D-pad ned
+D-pad left	D-pad venstre
+D-pad right	D-pad højre
+Right paddle 1	Højre paddle 1
+Left paddle 1	Venstre paddle 1
+Right paddle 2	Højre paddle 2
+Left paddle 2	Venstre paddle 2
+Touchpad press	Tryk på touchpad
+Button %1	Knap %1
+Add	Tilføj
+Brings back the database's cheats you deleted. Yours aren't touched.	Henter de af databasens snydekoder tilbage, som du har slettet. Dine egne røres ikke.
+Find more on GameHacking.org	Find flere på GameHacking.org
+Delete the %1 selected cheats?	Slet de %1 valgte snydekoder?
+Import cheats	Importér snydekoder
+All files	Alle filer
+This file can't be read: %1	Denne fil kan ikke læses: %1
+No valid cheat codes found in this file.	Ingen gyldige snydekoder i denne fil.
+No new cheats found in this file.	Ingen nye snydekoder i denne fil.
+Imported 1 cheat.	1 snydekode importeret.
+Imported %1 cheats.	%1 snydekoder importeret.
+Skipped %1 that aren't valid codes.	Sprang %1 ugyldige koder over.
+Export cheats	Eksportér snydekoder
+Cheats exported.	Snydekoder eksporteret.
+The cheats couldn't be exported: %1	Snydekoderne kunne ikke eksporteres: %1
+This game's cheats file can't be read:	Dette spils fil med snydekoder kan ikke læses:
+The cheats aren't in the database any more.	Snydekoderne er ikke længere i databasen.
+The cheats for this game couldn't be downloaded. Check your connection and try again.	Snydekoderne til dette spil kunne ikke hentes. Tjek din forbindelse, og prøv igen.
+Gamepad	Controller
+Turbo on: %1	Turbo til: %1
+Turbo off: %1	Turbo fra: %1
+%1 connected	%1 tilsluttet
+%1 disconnected	%1 frakoblet
+Insert coin	Indkast mønt
+Microphone	Mikrofon
+Close the console	Luk konsollen sammen
+Button	Knap
+Buttons	Knapper
+D-pad	D-pad
+Left stick	Venstre stick
+Left stick, which moves the d-pad here	Venstre stick, som her flytter d-pad'en
+C buttons	C-knapper
+Right stick	Højre stick
+Keys on PlayStation and PSP	Taster på PlayStation og PSP
+Keys on Nintendo 64	Taster på Nintendo 64
+Game	Spil
+Save states	Gemte statusser
+Picture and sound	Billede og lyd
+Touch screen	Touchskærm
+Mouse	Mus
+On consoles without a stick, the left stick's keys move the d-pad.	På konsoller uden stick flytter venstre sticks taster d-pad'en.
+DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	DOS-spil får alle taster undtagen den til fuld skærm: Hold Ctrl for appens (Ctrl+F1 for menuen).
+Change them in Tools > Settings > Controls.	Skift dem i Værktøjer > Indstillinger > Styring.
+Any console	Alle konsoller
+Names as on	Navne som på
+Set every key back to its default, the shortcuts' too?	Sæt alle taster tilbage til standard, også genvejenes?
+Set every button of %1 back to its default, the shortcuts' too?	Sæt alle knapper på %1 tilbage til standard, også genvejenes?
+The keyboard has its default keys again.	Tastaturet har sine standardtaster igen.
+The gamepad has its default buttons again.	Controlleren har sine standardknapper igen.
+Shortcuts	Genveje
+Players	Spillere
+not used	bruges ikke
+player %1	spiller %1
+No gamepad connected	Ingen controller tilsluttet
+Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Klik på en, og tryk så på tasten til den. Shift+klik tilføjer en ekstra, højreklik lader den være uden.
+Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Dine taster er de samme på alle konsoller, kun navnene skifter. PlayStation og PSP har deres egne taster til ✕ ○ □ △, og Nintendo 64 til A, B og Z.
+What the app does while you play.	Hvad appen gør, mens du spiller.
+This console doesn't have it	Denne konsol har den ikke
+%1 has no key now.	%1 har ingen tast nu.
+%1 has no gamepad button now.	%1 har ingen controllerknap nu.
+This key can't be used. Press another, or Esc.	Denne tast kan ikke bruges. Tryk på en anden eller Esc.
+Ctrl and Alt are for the menus. Press another key, or Esc.	Ctrl og Alt er til menuerne. Tryk på en anden tast eller Esc.
+NeoBandit can't write to %1	NeoBandit kan ikke skrive til %1
+Remove favorite	Fjern favorit
+The browser couldn't be opened.	Browseren kunne ikke åbnes.
+Google Drive wasn't linked.	Google Drive blev ikke tilknyttet.
+Done.	Færdig.
+You can close this page and go back to NeoBandit.	Du kan lukke denne side og gå tilbage til NeoBandit.
+Google didn't give access: %1	Google gav ikke adgang: %1
+Google Drive's answer wasn't understood.	Google Drives svar blev ikke forstået.
+Google's answer wasn't understood.	Googles svar blev ikke forstået.
+Google asks you to link your account again.	Google beder dig tilknytte din konto igen.
+This file can't be opened:	Denne fil kan ikke åbnes:
+This zip is damaged:	Denne zip-fil er beskadiget:
+The game couldn't be taken out of this zip:	Spillet kunne ikke tages ud af denne zip-fil:
+This isn't a game NeoBandit can open:	NeoBandit kan ikke åbne dette spil:
+No core for %1	Ingen core til %1
+%1 min	%1 min
+%1 h %2 min	%1 t %2 min
+Last played %1	Senest spillet: %1
+Played %1	Spillet i %1
+Downloading	Henter
+Gamepad test	Controllertest
+Connect a gamepad to try it here	Tilslut en controller for at prøve den her
+Keyboard %1	Tastatur %1
+Your saves and settings are in this folder until it can:	Indtil den kan, er dine gemte spil og indstillinger i denne mappe:
+It starts again, as if it was turned off and on. What you haven't saved will be lost.	Det starter forfra, som om det blev slukket og tændt. Det, du ikke har gemt, går tabt.
+Grid of covers	Gitter af covers
+Details next to the list	Detaljer ved siden af listen
+The full screen UI can't be drawn on this computer. The log says why.	Fuldskærmsvisningen kan ikke vises på denne computer. Loggen siger hvorfor.
+This folder can't be read: %1	Denne mappe kan ikke læses: %1
+The cheats couldn't be downloaded. Is there a connection?	Snydekoderne kunne ikke hentes. Er der forbindelse?
+The cheats are downloaded	Snydekoderne er hentet
+Google Drive couldn't be synced: %1	Google Drive kunne ikke synkroniseres: %1
+Google Drive: %1 files couldn't be synced. The log says why.	Google Drive: %1 filer kunne ikke synkroniseres. Loggen siger hvorfor.
+Google Drive: %1 sent, %2 received	Google Drive: %1 sendt, %2 modtaget
+Google Drive couldn't be linked:	Google Drive kunne ikke tilknyttes:
+This is the latest version.	Dette er den nyeste version.
+NeoBandit %1 is available	NeoBandit %1 er tilgængelig
+Open its page to download it? It opens your browser.	Åbn siden for at hente den? Det åbner din browser.
+Open its page	Åbn siden
+Open its page to download it?	Åbn siden for at hente den?
+Updates couldn't be checked:	Der kunne ikke søges efter opdateringer:
+File	Filer
+Open game	Åbn spil
+Recent games	Seneste spil
+Add games folder	Tilføj spilmappe
+Rescan library	Opdater bibliotek
+Saves from a folder	Gemte spil fra en mappe
+Choose the other emulator's folder, or the one with its saves	Vælg den anden emulators mappe eller den med dens gemte spil
+Saves from a ZIP file	Gemte spil fra en ZIP-fil
+Choose the ZIP file with the saves	Vælg ZIP-filen med de gemte spil
+ZIP files	ZIP-filer
+RetroArch artwork	Billeder fra RetroArch
+Open the NeoBandit folder	Åbn NeoBandit-mappen
+State %1	Status %1
+Next	Næste
+Bigger covers	Større covers
+Smaller covers	Mindre covers
+Toolbar	Værktøjslinje
+Full screen UI	Fuldskærmsvisning
+Tools	Værktøjer
+Rebuild library	Genopbyg bibliotek
+Keys	Taster
+Show the log	Vis loggen
+None yet	Ingen endnu
+Play a game from anywhere	Spil et spil hvor som helst fra
+Start the game again	Start spillet forfra
+Change the disc	Skift disk
+Fast	Hurtig
+Filter	Filter
+Keys and gamepad buttons	Taster og controllerknapper
+Most played	Mest spillede
+Size of the covers	Størrelse på covers
+Choose the folder with your games, or put them in this one:	Vælg mappen med dine spil, eller læg dem i denne:
+Dropping a game here plays it.	Slip et spil her for at spille det.
+No games were found in your folders.	Der blev ikke fundet spil i dine mapper.
+Nothing matches "%1".	Intet passer til "%1".
+Nothing here yet.	Intet her endnu.
+Play %1	Spil %1
+Play the last game again	Spil det seneste spil igen
+Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Alle spil tjekkes igen, hvilket kan tage lidt tid. Favoritter, spilletid og gemte spil beholdes.
+Rebuild the library?	Genopbyg biblioteket?
+Rebuild	Genopbyg
+Close the game first: its saves are synced when it ends.	Luk spillet først: Dets gemte spil synkroniseres, når det slutter.
+Skip	Spring over
+Choose RetroArch's folder, or its thumbnails folder	Vælg RetroArchs mappe eller dens mappe med miniaturer
+Importing artwork	Importerer billeder
+There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	Der er ingen billeder fra RetroArch i den mappe. De er i RetroArchs mappe "thumbnails".
+Imported 1 picture.	1 billede importeret.
+Imported %1 pictures.	%1 billeder importeret.
+%1 were already here, and weren't replaced.	%1 var her allerede og blev ikke erstattet.
+%1 couldn't be copied. Is the disk full?	%1 kunne ikke kopieres. Er disken fuld?
+Close the game first.	Luk spillet først.
+What they replace is kept next to them, as ".backup1".	Det, de erstatter, beholdes ved siden af som ".backup1".
+Import the saves and states in this place?	Importér gemte spil og statusser herfra?
+Some saves couldn't be written. Is the disk full?	Nogle gemte spil kunne ikke skrives. Er disken fuld?
+No saves were imported.	Ingen gemte spil blev importeret.
+Imported: %1 saves and %2 states.	Importeret: %1 gemte spil og %2 statusser.
+%1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 filer hører ikke til noget kendt system: Læg dem i en mappe med dets navn ("gba", "psx"...).
+%1 files were skipped: older copies, or a format that can't be used.	%1 filer blev sprunget over: ældre kopier eller et format, der ikke kan bruges.
+The saves they replaced are kept next to them, as ".backup1".	De erstattede gemte spil beholdes ved siden af som ".backup1".
+State slot for gamepads	Statusplads til controllere
+State slot for %1	Statusplads til %1
+Cheats changed	Snydekoder ændret
+Cheats off	Snydekoder fra
+Cheats on: %1	Snydekoder til: %1
+Show in its folder	Vis i mappen
+It's saved first, and continues from here the next time.	Det gemmes først og fortsætter herfra næste gang.
+What you haven't saved will be lost.	Det, du ikke har gemt, går tabt.
+Close %1?	Luk %1?
+Getting your saves from Google Drive	Henter dine gemte spil fra Google Drive
+Waiting for Google Drive	Venter på Google Drive
+Starting %1	Starter %1
+Menu	Menu
+Leave full screen	Forlad fuld skærm
+Which system is this game for?	Hvilket system er dette spil til?
+Games in a folder named after their system ("PSX", "Dreamcast") open without asking.	Spil i en mappe med navn efter deres system ("PSX", "Dreamcast") åbner uden at spørge.
+State slot %1	Statusplads %1
+This game has a single disc	Dette spil har kun én disk
+This system has no fast-forward	Dette system kan ikke spole frem
+Sound on	Lyd til
+Earlier autosave %1	Tidligere autogem %1
+Only for %1	Kun for %1
+Looking for games: %1	Leder efter spil: %1
+Syncing with Google Drive	Synkroniserer med Google Drive
+Downloading cheats: %1 of %2	Henter snydekoder: %1 af %2
+Downloading covers: %1 of %2	Henter covers: %1 af %2
+The game isn't answering. Close it without saving?	Spillet svarer ikke. Luk det uden at gemme?
+Sending your saves to Google Drive	Sender dine gemte spil til Google Drive
+Add to %1	Føj til %1
+Open in %1	Åbn i %1
+The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Grafikkortets driver holdt op med at virke, så spillet blev lukket.\nHvis det sker igen, så opdater driveren, eller skift det, der tegner spillene, i Indstillinger, Billede og lyd.
+Saved state %1	Status %1 gemt
+State not saved	Status ikke gemt
+Loaded earlier autosave %1	Tidligere autogem %1 indlæst
+Earlier autosave %1 can't be loaded	Tidligere autogem %1 kan ikke indlæses
+Loaded autosave	Autogem indlæst
+Loaded state %1	Status %1 indlæst
+State %1 can't be loaded	Status %1 kan ikke indlæses
+Screenshot saved	Skærmbillede gemt
+The screenshot couldn't be saved	Skærmbilledet kunne ikke gemmes
+Starting	Starter
+Choosing OpenGL in Settings, Video and sound may help.	At vælge OpenGL i Indstillinger, Billede og lyd kan hjælpe.
+This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Denne computers grafikdriver tilbyder ikke OpenGL 3.\nAt opdatere driveren kan hjælpe.
+The graphics card's driver crashed, and the game was opened again	Grafikkortets driver gik ned, og spillet blev åbnet igen
+The graphics card's driver crashed, but the game goes on	Grafikkortets driver gik ned, men spillet fortsætter
+Paused	På pause
+Sound off	Lyd fra
+Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Tryk på en knap på en controller eller en tast på et tastatur for at se, hvilken det er. Flere kan være samme spiller.
+Press a button on a gamepad to see which one it is. Several can be the same player.	Tryk på en knap på en controller for at se, hvilken det er. Flere kan være samme spiller.
+Keyboards	Tastaturer
+As above	Som ovenfor
+This game needs BIOS files:	Dette spil kræver BIOS-filer:
+Put them in	Læg dem i
+This game couldn't be started:	Dette spil kunne ikke startes:
+The core is missing: %1	Coren mangler: %1
+The game's save couldn't be written!	Spillets gemte fil kunne ikke skrives!
+The game's save isn't the autosave's: starting from the save	Spillets gemte fil er ikke autogemmets: starter fra den gemte fil
+The autosave kept crashing: loading an older one	Autogemmet blev ved med at gå ned: indlæser et ældre
+The autosave kept crashing: starting without it	Autogemmet blev ved med at gå ned: starter uden det
+Continuing from your autosave	Fortsætter fra dit autogem
+Scale2x	Scale2x
+Medium	Mellem
+Same as screen	Som skærmen
+FPS and speed	FPS og hastighed
+When a gamepad is on	Når en controller er tændt
+Found	Fundet
+Not needed	Ikke nødvendig
+Required	Påkrævet
+Recommended	Anbefalet
+Optional	Valgfri
+Add folder	Tilføj mappe
+Each system can have artwork of its own, in Filter and artwork.	Hvert system kan have sit eget billede i Filter og billeder.
+For every game at once	For alle spil på én gang
+Download artwork	Hent billeder
+Download cheats	Hent snydekoder
+Choose the folder for screenshots	Vælg mappen til skærmbilleder
+Screenshots folder	Mappe til skærmbilleder
+Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Dine gemte spil på alle enheder, der er tilknyttet samme konto: Android-appen har dem også. De er i en skjult NeoBandit-mappe i dit Drev, den eneste den kan se.
+When	Hvornår
+Answer Google's question in your browser.	Besvar Googles spørgsmål i din browser.
+Not linked.	Ikke tilknyttet.
+Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Spil fortsætter, hvor du slap. Slået fra starter de forfra; det, du gemmer i selve spillet, beholdes altid.
+Gamepad rumble	Vibration i controlleren
+Window	Vindue
+Start games in full screen	Start spil i fuld skærm
+They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	De skjules, når en tast eller en controller bruges. Deres størrelse og placering er i spillets menu, Rediger touch-styring.
+Each system can have a filter of its own, in Filter and artwork.	Hvert system kan have sit eget filter i Filter og billeder.
+On the keyboard: %1.	På tastaturet: %1.
+In Core settings it can stay on, or be a pretend one that blows.	I Core-indstillinger kan den forblive tændt eller være en simuleret, der puster.
+Reset all video filters	Nulstil alle videofiltre
+Set the video filter of every system back to Default?	Sæt videofilteret for alle systemer tilbage til Standard?
+Reset all artwork types	Nulstil alle billedtyper
+Set the artwork type of every system back to Default?	Sæt billedtypen for alle systemer tilbage til Standard?
+Reset every system	Nulstil alle systemer
+Set the core settings of every system back to their defaults?	Sæt core-indstillingerne for alle systemer tilbage til standard?
+Delete the shader cache (%1)	Slet shader-cachen (%1)
+The shader cache is empty	Shader-cachen er tom
+Open the BIOS folder	Åbn BIOS-mappen
+Right-click the autosave for the earlier ones.	Højreklik på autogemmet for de tidligere.
+Arcade and Neo Geo	Arcade og Neo Geo
+Arcade	Arcade
+DOS computers	DOS-computere
+Others	Andre
+By	Af
+For	Til
+Description	Beskrivelse
+30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 er lettere og sparer på batteriet. Spil til disse konsoller når ikke over 60 (nogle få når 75), og spol frem viser højst 60. Spillets hastighed ændres aldrig.

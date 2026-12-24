@@ -1,0 +1,502 @@
+Undo	Αναίρεση
+Redo	Επανάληψη
+Cut	Αποκοπή
+Copy	Αντιγραφή
+Paste	Επικόλληση
+Delete	Διαγραφή
+Select All	Επιλογή όλων
+About NeoBandit	Σχετικά με το NeoBandit
+Version %1 (test version)	Έκδοση %1 (δοκιμαστική έκδοση)
+Copy the version, to report a problem	Αντιγραφή της έκδοσης, για αναφορά προβλήματος
+A light emulator for many systems. Free software, under the GNU General Public License version 3.	Ένας ελαφρύς εξομοιωτής για πολλά συστήματα. Ελεύθερο λογισμικό, με άδεια GNU General Public License έκδοση 3.
+Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.	Βασισμένο στο Lemuroid, του Filippo Scognamiglio (Swordfish90). Οι εξομοιωτές είναι οι πυρήνες του libretro, από τους δικούς τους δημιουργούς.
+Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.	Δεν σχετίζεται με τους κατασκευαστές των συστημάτων που εξομοιώνει. Τα ονόματα είναι σήματα των κατόχων τους. Δεν περιλαμβάνονται παιχνίδια ή αρχεία BIOS.
+License	Άδεια
+Project	Έργο
+Used for	Χρησιμοποιείται για
+Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Ευχαριστούμε όλους όσοι βρίσκονται πίσω από αυτά τα έργα. Χωρίς αυτούς το NeoBandit δεν θα υπήρχε.
+System	Σύστημα
+Core	Πυρήνας
+Open its games folder:	Άνοιγμα του φακέλου παιχνιδιών του:
+Emulated systems	Συστήματα που εξομοιώνονται
+Every system NeoBandit plays, and the core that emulates it.	Κάθε σύστημα που παίζει το NeoBandit, και ο πυρήνας που το εξομοιώνει.
+Video and sound	Εικόνα και ήχος
+Looking for games	Αναζήτηση παιχνιδιών
+Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Καλώς ήρθατε στο NeoBandit. Επιλέξτε τον φάκελο με τα παιχνίδια σας στις Ρυθμίσεις, Βιβλιοθήκη.
+No games were found in your folders. You can add another one in Settings, Library.	Δεν βρέθηκαν παιχνίδια στους φακέλους σας. Μπορείτε να προσθέσετε άλλον στις Ρυθμίσεις, Βιβλιοθήκη.
+Added to favorites	Προστέθηκε στα αγαπημένα
+Removed from favorites	Αφαιρέθηκε από τα αγαπημένα
+Desktop version	Έκδοση υπολογιστή
+Close NeoBandit	Κλείσιμο του NeoBandit
+This game isn't there any more	Αυτό το παιχνίδι δεν υπάρχει πια εκεί
+Play	Παίξτε
+Restart from the beginning	Επανεκκίνηση από την αρχή
+Name of %1	Όνομα για %1
+Artwork for %1	Εικόνα για %1
+This picture can't be used:	Αυτή η εικόνα δεν μπορεί να χρησιμοποιηθεί:
+Documents	Έγγραφα
+Downloads	Λήψεις
+Pictures	Εικόνες
+Disk	Μονάδα δίσκου
+Choose this folder	Επιλογή αυτού του φακέλου
+Save state	Αποθήκευση κατάστασης
+Load state	Φόρτωση κατάστασης
+Disc	Δίσκος
+Save a screenshot	Αποθήκευση στιγμιότυπου
+Edit touch controls	Επεξεργασία χειρισμού αφής
+Reset the game	Επαναφορά του παιχνιδιού
+Close game	Κλείσιμο παιχνιδιού
+Close the game	Κλείσιμο του παιχνιδιού
+Disc %1	Δίσκος %1
+The core of %1 has no cheats.	Ο πυρήνας του %1 δεν έχει κωδικούς.
+All of RetroArch's cheats are already here.	Όλοι οι κωδικοί του RetroArch είναι ήδη εδώ.
+Restored 1 cheat.	1 κωδικός επαναφέρθηκε.
+Restored %1 cheats.	%1 κωδικοί επαναφέρθηκαν.
+Looking for cheats	Αναζήτηση κωδικών
+Options	Επιλογές
+Add a cheat	Προσθήκη κωδικού
+The cheats couldn't be saved. They'll be here until the game is closed.	Δεν ήταν δυνατή η αποθήκευση των κωδικών. Θα είναι εδώ μέχρι να κλείσει το παιχνίδι.
+Delete "%1"?	Διαγραφή του «%1»;
+Cheats you added or imported can't be restored.	Οι κωδικοί που προσθέσατε ή εισαγάγατε δεν μπορούν να επαναφερθούν.
+Restore RetroArch cheats brings back the deleted ones.	Η επαναφορά κωδικών RetroArch φέρνει πίσω τους διαγραμμένους.
+Name of the cheat	Όνομα του κωδικού
+Its code, with + between lines	Ο κωδικός, με + ανάμεσα στις γραμμές
+This cheat is already here.	Αυτός ο κωδικός είναι ήδη εδώ.
+FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	Το FBNeo δεν έχει κωδικούς για αυτό το παιχνίδι, ή δεν ήταν δυνατή η λήψη τους κατά την εκκίνηση.
+Continue	Συνέχεια
+Games you haven't played, others each day	Παιχνίδια που δεν έχετε παίξει, άλλα κάθε μέρα
+Space	Κενό
+Clear	Εκκαθάριση
+1 game	1 παιχνίδι
+%1 games	%1 παιχνίδια
+Search your games	Αναζήτηση στα παιχνίδια σας
+No games with that name	Κανένα παιχνίδι με αυτό το όνομα
+Type	Πληκτρολόγηση
+Change	Αλλαγή
+Choose	Επιλογή
+Favorite	Αγαπημένο
+View	Προβολή
+Open	Άνοιγμα
+All games	Όλα τα παιχνίδια
+They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Απαιτείται επανεκκίνηση του παιχνιδιού. Οι πυρήνες που δεν υποστηρίζουν Vulkan χρησιμοποιούν πάντα OpenGL, στην κάρτα που επιλέγει το σύστημα.
+Cross	Σταυρός
+Circle	Κύκλος
+Square	Τετράγωνο
+Triangle	Τρίγωνο
+The language changes the next time NeoBandit starts.	Η γλώσσα αλλάζει την επόμενη φορά που θα ξεκινήσει το NeoBandit.
+App color	Χρώμα εφαρμογής
+Tint the background with the app color	Χρωματισμός του φόντου με το χρώμα της εφαρμογής
+When the app starts	Κατά την εκκίνηση της εφαρμογής
+Start in the full screen UI	Εκκίνηση στο περιβάλλον πλήρους οθόνης
+Open the last game when the app starts	Άνοιγμα του τελευταίου παιχνιδιού κατά την εκκίνηση
+Screenshots	Στιγμιότυπα οθόνης
+Folder for screenshots	Φάκελος στιγμιότυπων
+Use the default folder	Χρήση του προεπιλεγμένου φακέλου
+Updates	Ενημερώσεις
+Check now	Έλεγχος τώρα
+Reset all settings	Επαναφορά όλων των ρυθμίσεων
+Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Επαναφορά κάθε ρύθμισης στην προεπιλογή, και του χειρισμού και των συστημάτων;\n\nΟι φάκελοι παιχνιδιών, τα αγαπημένα, ο χρόνος παιχνιδιού, οι αποθηκεύσεις και τα εξώφυλλα διατηρούνται.
+Games folders	Φάκελοι παιχνιδιών
+Remove this folder?	Αφαίρεση αυτού του φακέλου;
+Removing a folder here doesn't delete any file, and favorites and play time are kept.	Η αφαίρεση ενός φακέλου από εδώ δεν διαγράφει κανένα αρχείο, και τα αγαπημένα και ο χρόνος παιχνιδιού διατηρούνται.
+Remove	Αφαίρεση
+Add a folder	Προσθήκη φακέλου
+Choose your games folder	Επιλέξτε τον φάκελο παιχνιδιών σας
+Look for new games	Αναζήτηση νέων παιχνιδιών
+Rebuild the library	Αναδόμηση της βιβλιοθήκης
+Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Βρίσκονται επίσης τα παιχνίδια στο %1 και στους φακέλους μέσα του. Όσα είναι σε φάκελο με το όνομα του συστήματός τους («PSX», «Dreamcast», «FBNeo»...) αναγνωρίζονται πάντα.
+Artwork	Εικόνες
+Download it as games are shown	Λήψη καθώς εμφανίζονται τα παιχνίδια
+Download all artwork	Λήψη όλων των εικόνων
+Downloading artwork	Λήψη εικόνων
+Download all cheats	Λήψη όλων των κωδικών
+Filter and artwork of each system	Φίλτρο και εικόνες κάθε συστήματος
+Filter and artwork	Φίλτρο και εικόνες
+From other emulators	Από άλλους εξομοιωτές
+Import saves	Εισαγωγή αποθηκεύσεων
+The other emulator's folder, or a ZIP file	Ο φάκελος του άλλου εξομοιωτή, ή ένα αρχείο ZIP
+Import RetroArch artwork	Εισαγωγή εικόνων του RetroArch
+BIOS files	Αρχεία BIOS
+Picture	Εικόνα
+Graphics	Γραφικά
+Graphics API	API γραφικών
+Automatic	Αυτόματα
+Graphics card	Κάρτα γραφικών
+Frame rate	Ρυθμός καρέ
+Max FPS	Μέγιστα FPS
+Place of the FPS	Θέση των FPS
+Sound	Ήχος
+%1 (not connected)	%1 (μη συνδεδεμένο)
+For Nintendo DS games. They only hear it while you hold L2.	Για παιχνίδια Nintendo DS. Το ακούν μόνο όσο κρατάτε το L2.
+Games continue from where you left them. What you save inside the game is always kept.	Τα παιχνίδια συνεχίζουν από εκεί που τα αφήσατε. Ό,τι αποθηκεύετε μέσα στο παιχνίδι διατηρείται πάντα.
+Every %1 minutes	Κάθε %1 λεπτά
+While playing	Κατά το παιχνίδι
+Other	Άλλα
+Pause on focus loss	Παύση όταν αλλάζετε παράθυρο
+Default is the filter in Video and sound, and the artwork in Library.	Προεπιλογή είναι το φίλτρο στο Εικόνα και ήχος, και η εικόνα στη Βιβλιοθήκη.
+It has none.	Δεν έχει καμία.
+Delete the shader cache	Διαγραφή της προσωρινής μνήμης shader
+The shader cache couldn't be deleted:	Δεν ήταν δυνατή η διαγραφή της προσωρινής μνήμης shader:
+Close the game to delete it.	Κλείστε το παιχνίδι για να τη διαγράψετε.
+Reset this system	Επαναφορά αυτού του συστήματος
+Set the core settings of %1 back to their defaults?	Επαναφορά των ρυθμίσεων πυρήνα του %1 στις προεπιλογές;
+Smooth	Ομαλό
+Sharp	Ευκρινές
+Keep it	Διατήρηση
+Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Βάλτε τα στο %1 ή σε οποιονδήποτε φάκελο παιχνιδιών σας, και μετά αναζητήστε νέα παιχνίδια. Τα χρειάζονται μόνο ορισμένα συστήματα.
+Who plays with what	Ποιος παίζει με τι
+Player %1	Παίκτης %1
+Not used	Δεν χρησιμοποιείται
+Automatic: not used	Αυτόματα: δεν χρησιμοποιείται
+Automatic: player %1	Αυτόματα: παίκτης %1
+Keyboard	Πληκτρολόγιο
+Buttons in games	Κουμπιά στα παιχνίδια
+Strength	Ένταση
+Touch controls	Χειρισμός αφής
+Show them when the screen is touched	Εμφάνιση όταν αγγίζεται η οθόνη
+Leave empty	Να μείνει κενό
+Reset keyboard	Επαναφορά πληκτρολογίου
+Reset gamepad	Επαναφορά χειριστηρίου
+Reset %1?	Επαναφορά του %1;
+Every button goes back to its default.	Όλα τα κουμπιά επιστρέφουν στις προεπιλογές.
+Press the key for %1	Πατήστε το πλήκτρο για %1
+Esc leaves it as it was.	Το Esc το αφήνει όπως ήταν.
+Press the gamepad's button for %1, or move its stick.	Πατήστε το κουμπί του χειριστηρίου για %1, ή κουνήστε τον μοχλό του.
+After a few seconds it stays as it was.	Μετά από λίγα δευτερόλεπτα μένει όπως ήταν.
+%1 is now %2	%1 είναι τώρα %2
+%1 is now %2, and no longer %3	%1 είναι τώρα %2, και όχι πια %3
+This copy of NeoBandit was built without Google Drive.	Αυτό το αντίγραφο του NeoBandit φτιάχτηκε χωρίς Google Drive.
+Last sync: %1	Τελευταίος συγχρονισμός: %1
+Not synced yet	Δεν έχει συγχρονιστεί ακόμα
+Unlink	Αποσύνδεση
+Link	Σύνδεση
+Stop syncing with Google Drive on this computer?\n\nNo save is deleted, here or there, and your other devices stay linked.	Διακοπή του συγχρονισμού με το Google Drive σε αυτόν τον υπολογιστή;\n\nΚαμία αποθήκευση δεν διαγράφεται, ούτε εδώ ούτε εκεί, και οι άλλες συσκευές σας μένουν συνδεδεμένες.
+Answer Google's question in your browser. It needs a mouse or a keyboard.	Απαντήστε στην ερώτηση της Google στο πρόγραμμα περιήγησης. Χρειάζεται ποντίκι ή πληκτρολόγιο.
+Linked	Συνδεδεμένο
+Linked to %1	Συνδεδεμένο με %1
+Your saves, on every device linked to the same account. It opens your browser.	Οι αποθηκεύσεις σας, σε κάθε συσκευή συνδεδεμένη με τον ίδιο λογαριασμό. Ανοίγει το πρόγραμμα περιήγησης.
+Sync now	Συγχρονισμός τώρα
+Syncing: %1 of %2	Συγχρονισμός: %1 από %2
+Syncing	Συγχρονισμός
+When the app starts, and before and after each game.	Κατά την εκκίνηση της εφαρμογής, και πριν και μετά από κάθε παιχνίδι.
+When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Όταν ένα παιχνίδι παίχτηκε σε δύο συσκευές χωρίς συγχρονισμό ενδιάμεσα, κερδίζει η νεότερη αποθήκευση, και η άλλη μένει δίπλα, με κατάληξη .backup1.
+They only load where the core has the same version.	Φορτώνουν μόνο όπου ο πυρήνας έχει την ίδια έκδοση.
+Version %1	Έκδοση %1
+Credits and licenses	Συντελεστές και άδειες
+Up	Πάνω
+Down	Κάτω
+Left	Αριστερά
+Right	Δεξιά
+A on Nintendo 64	A στο Nintendo 64
+B on Nintendo 64	B στο Nintendo 64
+Z on Nintendo 64	Z στο Nintendo 64
+Fast-forward (hold)	Γρήγορη προώθηση (κρατήστε)
+Fast-forward on/off	Γρήγορη προώθηση ναι/όχι
+Turbo (hold)	Turbo (κρατήστε)
+Next state slot	Επόμενη θέση κατάστασης
+Screenshot	Στιγμιότυπο
+Next video filter	Επόμενο φίλτρο εικόνας
+Pause	Παύση
+Next disc	Επόμενος δίσκος
+Full screen	Πλήρης οθόνη
+Key %1	Πλήκτρο %1
+Left stick right	Αριστερός μοχλός δεξιά
+Left stick left	Αριστερός μοχλός αριστερά
+Left stick down	Αριστερός μοχλός κάτω
+Left stick up	Αριστερός μοχλός πάνω
+Right stick right	Δεξιός μοχλός δεξιά
+Right stick left	Δεξιός μοχλός αριστερά
+Right stick down	Δεξιός μοχλός κάτω
+Right stick up	Δεξιός μοχλός πάνω
+Left trigger	Αριστερή σκανδάλη
+Right trigger	Δεξιά σκανδάλη
+Bottom (A, ✕)	Κάτω (A, ✕)
+Right (B, ○)	Δεξί (B, ○)
+Left (X, □)	Αριστερό (X, □)
+Top (Y, △)	Πάνω (Y, △)
+Back, Share	Back, Share
+Guide, PS	Guide, PS
+Start, Options	Start, Options
+Left stick press	Πάτημα αριστερού μοχλού
+Right stick press	Πάτημα δεξιού μοχλού
+Left shoulder	Αριστερό πάνω κουμπί
+Right shoulder	Δεξί πάνω κουμπί
+D-pad up	Σταυρός πάνω
+D-pad down	Σταυρός κάτω
+D-pad left	Σταυρός αριστερά
+D-pad right	Σταυρός δεξιά
+Right paddle 1	Δεξί πτερύγιο 1
+Left paddle 1	Αριστερό πτερύγιο 1
+Right paddle 2	Δεξί πτερύγιο 2
+Left paddle 2	Αριστερό πτερύγιο 2
+Touchpad press	Πάτημα touchpad
+Button %1	Κουμπί %1
+Add	Προσθήκη
+Brings back the database's cheats you deleted. Yours aren't touched.	Φέρνει πίσω τους κωδικούς της βάσης δεδομένων που διαγράψατε. Οι δικοί σας δεν αλλάζουν.
+Find more on GameHacking.org	Βρείτε περισσότερους στο GameHacking.org
+Delete the %1 selected cheats?	Διαγραφή των %1 επιλεγμένων κωδικών;
+Import cheats	Εισαγωγή κωδικών
+All files	Όλα τα αρχεία
+This file can't be read: %1	Αυτό το αρχείο δεν μπορεί να διαβαστεί: %1
+No valid cheat codes found in this file.	Δεν υπάρχουν έγκυροι κωδικοί σε αυτό το αρχείο.
+No new cheats found in this file.	Δεν υπάρχουν νέοι κωδικοί σε αυτό το αρχείο.
+Imported 1 cheat.	1 κωδικός εισήχθη.
+Imported %1 cheats.	%1 κωδικοί εισήχθησαν.
+Skipped %1 that aren't valid codes.	Παραλείφθηκαν %1 μη έγκυροι.
+Export cheats	Εξαγωγή κωδικών
+Cheats exported.	Οι κωδικοί εξήχθησαν.
+The cheats couldn't be exported: %1	Δεν ήταν δυνατή η εξαγωγή των κωδικών: %1
+This game's cheats file can't be read:	Το αρχείο κωδικών αυτού του παιχνιδιού δεν μπορεί να διαβαστεί:
+The cheats aren't in the database any more.	Οι κωδικοί δεν υπάρχουν πια στη βάση δεδομένων.
+The cheats for this game couldn't be downloaded. Check your connection and try again.	Δεν ήταν δυνατή η λήψη των κωδικών για αυτό το παιχνίδι. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.
+Gamepad	Χειριστήριο
+Turbo on: %1	Turbo ενεργό: %1
+Turbo off: %1	Turbo ανενεργό: %1
+%1 connected	Συνδέθηκε: %1
+%1 disconnected	Αποσυνδέθηκε: %1
+Insert coin	Εισαγωγή κέρματος
+Microphone	Μικρόφωνο
+Close the console	Κλείσιμο του καπακιού της κονσόλας
+Button	Κουμπί
+Buttons	Κουμπιά
+D-pad	Σταυρός
+Left stick	Αριστερός μοχλός
+Left stick, which moves the d-pad here	Αριστερός μοχλός, που εδώ κινεί τον σταυρό
+C buttons	Κουμπιά C
+Right stick	Δεξιός μοχλός
+Keys on PlayStation and PSP	Πλήκτρα σε PlayStation και PSP
+Keys on Nintendo 64	Πλήκτρα σε Nintendo 64
+Game	Παιχνίδι
+Save states	Αποθηκευμένες καταστάσεις
+Picture and sound	Εικόνα και ήχος
+Touch screen	Οθόνη αφής
+Mouse	Ποντίκι
+On consoles without a stick, the left stick's keys move the d-pad.	Σε κονσόλες χωρίς μοχλό, τα πλήκτρα του αριστερού μοχλού κινούν τον σταυρό.
+DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	Τα παιχνίδια DOS λαμβάνουν όλα τα πλήκτρα εκτός από της πλήρους οθόνης: κρατήστε Ctrl για αυτά της εφαρμογής (Ctrl+F1 για το μενού).
+Change them in Tools > Settings > Controls.	Αλλάξτε τα στο Εργαλεία > Ρυθμίσεις > Χειρισμός.
+Any console	Κάθε κονσόλα
+Names as on	Ονόματα όπως σε
+Set every key back to its default, the shortcuts' too?	Επαναφορά κάθε πλήκτρου στην προεπιλογή, και των συντομεύσεων;
+Set every button of %1 back to its default, the shortcuts' too?	Επαναφορά κάθε κουμπιού του %1 στην προεπιλογή, και των συντομεύσεων;
+The keyboard has its default keys again.	Το πληκτρολόγιο έχει ξανά τα προεπιλεγμένα πλήκτρα.
+The gamepad has its default buttons again.	Το χειριστήριο έχει ξανά τα προεπιλεγμένα κουμπιά.
+Shortcuts	Συντομεύσεις
+Players	Παίκτες
+not used	δεν χρησιμοποιείται
+player %1	παίκτης %1
+No gamepad connected	Κανένα συνδεδεμένο χειριστήριο
+Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Κάντε κλικ σε ένα και μετά πατήστε το πλήκτρο του. Shift+κλικ προσθέτει δεύτερο, δεξί κλικ το αφήνει χωρίς.
+Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Τα πλήκτρα σας είναι ίδια σε κάθε κονσόλα, μόνο τα ονόματα αλλάζουν. Τα PlayStation και PSP έχουν δικά τους πλήκτρα για ✕ ○ □ △, και το Nintendo 64 για A, B και Z.
+What the app does while you play.	Τι κάνει η εφαρμογή ενώ παίζετε.
+This console doesn't have it	Αυτή η κονσόλα δεν το έχει
+%1 has no key now.	%1: δεν έχει πλέον πλήκτρο.
+%1 has no gamepad button now.	%1: δεν έχει πλέον κουμπί χειριστηρίου.
+This key can't be used. Press another, or Esc.	Αυτό το πλήκτρο δεν μπορεί να χρησιμοποιηθεί. Πατήστε άλλο, ή Esc.
+Ctrl and Alt are for the menus. Press another key, or Esc.	Τα Ctrl και Alt είναι για τα μενού. Πατήστε άλλο πλήκτρο, ή Esc.
+NeoBandit can't write to %1	Το NeoBandit δεν μπορεί να γράψει στο %1
+Remove favorite	Αφαίρεση αγαπημένου
+The browser couldn't be opened.	Δεν ήταν δυνατό το άνοιγμα του προγράμματος περιήγησης.
+Google Drive wasn't linked.	Το Google Drive δεν συνδέθηκε.
+Done.	Έγινε.
+You can close this page and go back to NeoBandit.	Μπορείτε να κλείσετε αυτή τη σελίδα και να επιστρέψετε στο NeoBandit.
+Google didn't give access: %1	Η Google δεν έδωσε πρόσβαση: %1
+Google Drive's answer wasn't understood.	Η απάντηση του Google Drive δεν έγινε κατανοητή.
+Google's answer wasn't understood.	Η απάντηση της Google δεν έγινε κατανοητή.
+Google asks you to link your account again.	Η Google σάς ζητά να συνδέσετε ξανά τον λογαριασμό σας.
+This file can't be opened:	Αυτό το αρχείο δεν μπορεί να ανοίξει:
+This zip is damaged:	Αυτό το zip είναι κατεστραμμένο:
+The game couldn't be taken out of this zip:	Δεν ήταν δυνατή η εξαγωγή του παιχνιδιού από αυτό το zip:
+This isn't a game NeoBandit can open:	Το NeoBandit δεν μπορεί να ανοίξει αυτό το παιχνίδι:
+No core for %1	Κανένας πυρήνας για %1
+%1 min	%1 λ.
+%1 h %2 min	%1 ώ. %2 λ.
+Last played %1	Τελευταία φορά: %1
+Played %1	Χρόνος παιχνιδιού: %1
+Downloading	Λήψη
+Gamepad test	Δοκιμή χειριστηρίου
+Connect a gamepad to try it here	Συνδέστε ένα χειριστήριο για να το δοκιμάσετε εδώ
+Keyboard %1	Πληκτρολόγιο %1
+Your saves and settings are in this folder until it can:	Μέχρι τότε, οι αποθηκεύσεις και οι ρυθμίσεις σας είναι σε αυτόν τον φάκελο:
+It starts again, as if it was turned off and on. What you haven't saved will be lost.	Ξεκινά πάλι, σαν να έσβησε και να άναψε. Ό,τι δεν έχετε αποθηκεύσει θα χαθεί.
+Grid of covers	Πλέγμα εξωφύλλων
+Details next to the list	Λεπτομέρειες δίπλα στη λίστα
+The full screen UI can't be drawn on this computer. The log says why.	Το περιβάλλον πλήρους οθόνης δεν μπορεί να εμφανιστεί σε αυτόν τον υπολογιστή. Το αρχείο καταγραφής λέει γιατί.
+This folder can't be read: %1	Αυτός ο φάκελος δεν μπορεί να διαβαστεί: %1
+The cheats couldn't be downloaded. Is there a connection?	Δεν ήταν δυνατή η λήψη των κωδικών. Υπάρχει σύνδεση;
+The cheats are downloaded	Οι κωδικοί λήφθηκαν
+Google Drive couldn't be synced: %1	Δεν ήταν δυνατός ο συγχρονισμός με το Google Drive: %1
+Google Drive: %1 files couldn't be synced. The log says why.	Google Drive: %1 αρχεία δεν συγχρονίστηκαν. Το αρχείο καταγραφής λέει γιατί.
+Google Drive: %1 sent, %2 received	Google Drive: στάλθηκαν %1, λήφθηκαν %2
+Google Drive couldn't be linked:	Δεν ήταν δυνατή η σύνδεση του Google Drive:
+This is the latest version.	Αυτή είναι η νεότερη έκδοση.
+NeoBandit %1 is available	Το NeoBandit %1 είναι διαθέσιμο
+Open its page to download it? It opens your browser.	Άνοιγμα της σελίδας λήψης; Ανοίγει το πρόγραμμα περιήγησης.
+Open its page	Άνοιγμα της σελίδας
+Open its page to download it?	Άνοιγμα της σελίδας λήψης;
+Updates couldn't be checked:	Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις:
+File	Αρχείο
+Open game	Άνοιγμα παιχνιδιού
+Recent games	Πρόσφατα παιχνίδια
+Add games folder	Προσθήκη φακέλου παιχνιδιών
+Rescan library	Ανανέωση βιβλιοθήκης
+Saves from a folder	Αποθηκεύσεις από φάκελο
+Choose the other emulator's folder, or the one with its saves	Επιλέξτε τον φάκελο του άλλου εξομοιωτή, ή αυτόν με τις αποθηκεύσεις του
+Saves from a ZIP file	Αποθηκεύσεις από αρχείο ZIP
+Choose the ZIP file with the saves	Επιλέξτε το αρχείο ZIP με τις αποθηκεύσεις
+ZIP files	Αρχεία ZIP
+RetroArch artwork	Εικόνες του RetroArch
+Open the NeoBandit folder	Άνοιγμα του φακέλου NeoBandit
+State %1	Κατάσταση %1
+Next	Επόμενο
+Bigger covers	Μεγαλύτερα εξώφυλλα
+Smaller covers	Μικρότερα εξώφυλλα
+Toolbar	Γραμμή εργαλείων
+Full screen UI	Περιβάλλον πλήρους οθόνης
+Tools	Εργαλεία
+Rebuild library	Αναδόμηση βιβλιοθήκης
+Keys	Πλήκτρα
+Show the log	Εμφάνιση του αρχείου καταγραφής
+None yet	Κανένα ακόμα
+Play a game from anywhere	Παίξτε ένα παιχνίδι από οπουδήποτε
+Start the game again	Ξεκινήστε πάλι το παιχνίδι
+Change the disc	Αλλαγή δίσκου
+Fast	Γρήγορα
+Filter	Φίλτρο
+Keys and gamepad buttons	Πλήκτρα και κουμπιά χειριστηρίου
+Most played	Περισσότερο παιγμένα
+Size of the covers	Μέγεθος εξωφύλλων
+Choose the folder with your games, or put them in this one:	Επιλέξτε τον φάκελο με τα παιχνίδια σας, ή βάλτε τα σε αυτόν:
+Dropping a game here plays it.	Αφήστε ένα παιχνίδι εδώ για να το παίξετε.
+No games were found in your folders.	Δεν βρέθηκαν παιχνίδια στους φακέλους σας.
+Nothing matches "%1".	Τίποτα δεν ταιριάζει με «%1».
+Nothing here yet.	Τίποτα εδώ ακόμα.
+Play %1	Παίξτε %1
+Play the last game again	Παίξτε ξανά το τελευταίο παιχνίδι
+Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Κάθε παιχνίδι ελέγχεται ξανά, και αυτό μπορεί να πάρει λίγη ώρα. Τα αγαπημένα, ο χρόνος παιχνιδιού και οι αποθηκεύσεις διατηρούνται.
+Rebuild the library?	Αναδόμηση της βιβλιοθήκης;
+Rebuild	Αναδόμηση
+Close the game first: its saves are synced when it ends.	Κλείστε πρώτα το παιχνίδι: οι αποθηκεύσεις του συγχρονίζονται όταν τελειώνει.
+Skip	Παράλειψη
+Choose RetroArch's folder, or its thumbnails folder	Επιλέξτε τον φάκελο του RetroArch, ή τον φάκελο μικρογραφιών του
+Importing artwork	Εισαγωγή εικόνων
+There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	Δεν υπάρχουν εικόνες του RetroArch σε αυτόν τον φάκελο. Είναι στον φάκελο «thumbnails» του RetroArch.
+Imported 1 picture.	1 εικόνα εισήχθη.
+Imported %1 pictures.	%1 εικόνες εισήχθησαν.
+%1 were already here, and weren't replaced.	%1 ήταν ήδη εδώ, και δεν αντικαταστάθηκαν.
+%1 couldn't be copied. Is the disk full?	%1 δεν αντιγράφηκαν. Είναι γεμάτος ο δίσκος;
+Close the game first.	Κλείστε πρώτα το παιχνίδι.
+What they replace is kept next to them, as ".backup1".	Ό,τι αντικαθιστούν μένει δίπλα, ως «.backup1».
+Import the saves and states in this place?	Εισαγωγή των αποθηκεύσεων και καταστάσεων από εδώ;
+Some saves couldn't be written. Is the disk full?	Ορισμένες αποθηκεύσεις δεν γράφτηκαν. Είναι γεμάτος ο δίσκος;
+No saves were imported.	Δεν εισήχθη καμία αποθήκευση.
+Imported: %1 saves and %2 states.	Εισήχθησαν: %1 αποθηκεύσεις και %2 καταστάσεις.
+%1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 αρχεία δεν ανήκουν σε κανένα γνωστό σύστημα: βάλτε τα σε φάκελο με το όνομά του («gba», «psx»...).
+%1 files were skipped: older copies, or a format that can't be used.	%1 αρχεία παραλείφθηκαν: παλαιότερα αντίγραφα, ή μορφή που δεν μπορεί να χρησιμοποιηθεί.
+The saves they replaced are kept next to them, as ".backup1".	Οι αποθηκεύσεις που αντικαταστάθηκαν μένουν δίπλα, ως «.backup1».
+State slot for gamepads	Θέση κατάστασης για χειριστήρια
+State slot for %1	Θέση κατάστασης για %1
+Cheats changed	Οι κωδικοί άλλαξαν
+Cheats off	Κωδικοί ανενεργοί
+Cheats on: %1	Κωδικοί ενεργοί: %1
+Show in its folder	Εμφάνιση στον φάκελό του
+It's saved first, and continues from here the next time.	Αποθηκεύεται πρώτα, και την επόμενη φορά συνεχίζει από εδώ.
+What you haven't saved will be lost.	Ό,τι δεν έχετε αποθηκεύσει θα χαθεί.
+Close %1?	Κλείσιμο του %1;
+Getting your saves from Google Drive	Λήψη των αποθηκεύσεών σας από το Google Drive
+Waiting for Google Drive	Αναμονή για το Google Drive
+Starting %1	Εκκίνηση: %1
+Menu	Μενού
+Leave full screen	Έξοδος από πλήρη οθόνη
+Which system is this game for?	Για ποιο σύστημα είναι αυτό το παιχνίδι;
+Games in a folder named after their system ("PSX", "Dreamcast") open without asking.	Τα παιχνίδια σε φάκελο με το όνομα του συστήματός τους («PSX», «Dreamcast») ανοίγουν χωρίς ερώτηση.
+State slot %1	Θέση κατάστασης %1
+This game has a single disc	Αυτό το παιχνίδι έχει μόνο έναν δίσκο
+This system has no fast-forward	Αυτό το σύστημα δεν έχει γρήγορη προώθηση
+Sound on	Ήχος ενεργός
+Earlier autosave %1	Προηγούμενη αυτόματη αποθήκευση %1
+Only for %1	Μόνο για %1
+Looking for games: %1	Αναζήτηση παιχνιδιών: %1
+Syncing with Google Drive	Συγχρονισμός με το Google Drive
+Downloading cheats: %1 of %2	Λήψη κωδικών: %1 από %2
+Downloading covers: %1 of %2	Λήψη εξωφύλλων: %1 από %2
+The game isn't answering. Close it without saving?	Το παιχνίδι δεν ανταποκρίνεται. Κλείσιμο χωρίς αποθήκευση;
+Sending your saves to Google Drive	Αποστολή των αποθηκεύσεών σας στο Google Drive
+Add to %1	Προσθήκη στο %1
+Open in %1	Άνοιγμα στο %1
+The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Το πρόγραμμα οδήγησης της κάρτας γραφικών σταμάτησε, και το παιχνίδι έκλεισε.\nΑν ξανασυμβεί, ενημερώστε το, ή αλλάξτε αυτό που σχεδιάζει τα παιχνίδια στις Ρυθμίσεις, Εικόνα και ήχος.
+Saved state %1	Η κατάσταση %1 αποθηκεύτηκε
+State not saved	Η κατάσταση δεν αποθηκεύτηκε
+Loaded earlier autosave %1	Η προηγούμενη αυτόματη αποθήκευση %1 φορτώθηκε
+Earlier autosave %1 can't be loaded	Η προηγούμενη αυτόματη αποθήκευση %1 δεν μπορεί να φορτωθεί
+Loaded autosave	Η αυτόματη αποθήκευση φορτώθηκε
+Loaded state %1	Η κατάσταση %1 φορτώθηκε
+State %1 can't be loaded	Η κατάσταση %1 δεν μπορεί να φορτωθεί
+Screenshot saved	Το στιγμιότυπο αποθηκεύτηκε
+The screenshot couldn't be saved	Δεν ήταν δυνατή η αποθήκευση του στιγμιότυπου
+Starting	Εκκίνηση
+Choosing OpenGL in Settings, Video and sound may help.	Ίσως βοηθήσει η επιλογή OpenGL στις Ρυθμίσεις, Εικόνα και ήχος.
+This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Το πρόγραμμα οδήγησης γραφικών αυτού του υπολογιστή δεν προσφέρει OpenGL 3.\nΗ ενημέρωσή του ίσως βοηθήσει.
+The graphics card's driver crashed, and the game was opened again	Το πρόγραμμα οδήγησης της κάρτας γραφικών κατέρρευσε, και το παιχνίδι άνοιξε ξανά
+The graphics card's driver crashed, but the game goes on	Το πρόγραμμα οδήγησης της κάρτας γραφικών κατέρρευσε, αλλά το παιχνίδι συνεχίζει
+Paused	Σε παύση
+Sound off	Ήχος ανενεργός
+Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Πατήστε ένα κουμπί σε χειριστήριο, ή ένα πλήκτρο σε πληκτρολόγιο, για να δείτε ποιο είναι. Πολλά μπορούν να είναι ο ίδιος παίκτης.
+Press a button on a gamepad to see which one it is. Several can be the same player.	Πατήστε ένα κουμπί σε χειριστήριο για να δείτε ποιο είναι. Πολλά μπορούν να είναι ο ίδιος παίκτης.
+Keyboards	Πληκτρολόγια
+As above	Όπως παραπάνω
+This game needs BIOS files:	Αυτό το παιχνίδι χρειάζεται αρχεία BIOS:
+Put them in	Βάλτε τα στο
+This game couldn't be started:	Δεν ήταν δυνατή η εκκίνηση αυτού του παιχνιδιού:
+The core is missing: %1	Λείπει ο πυρήνας: %1
+The game's save couldn't be written!	Δεν ήταν δυνατή η εγγραφή της αποθήκευσης του παιχνιδιού!
+The game's save isn't the autosave's: starting from the save	Η αποθήκευση του παιχνιδιού δεν είναι της αυτόματης αποθήκευσης: εκκίνηση από την αποθήκευση
+The autosave kept crashing: loading an older one	Η αυτόματη αποθήκευση κατέρρεε συνεχώς: φόρτωση παλαιότερης
+The autosave kept crashing: starting without it	Η αυτόματη αποθήκευση κατέρρεε συνεχώς: εκκίνηση χωρίς αυτήν
+Continuing from your autosave	Συνέχεια από την αυτόματη αποθήκευση
+Scale2x	Scale2x
+Medium	Μέτρια
+Same as screen	Ίδια με την οθόνη
+FPS and speed	FPS και ταχύτητα
+When a gamepad is on	Όταν είναι ανοιχτό ένα χειριστήριο
+Found	Βρέθηκε
+Not needed	Δεν χρειάζεται
+Required	Απαιτείται
+Recommended	Συνιστάται
+Optional	Προαιρετικό
+Add folder	Προσθήκη φακέλου
+Each system can have artwork of its own, in Filter and artwork.	Κάθε σύστημα μπορεί να έχει τη δική του εικόνα, στο Φίλτρο και εικόνες.
+For every game at once	Για όλα τα παιχνίδια μαζί
+Download artwork	Λήψη εικόνων
+Download cheats	Λήψη κωδικών
+Choose the folder for screenshots	Επιλέξτε τον φάκελο για στιγμιότυπα
+Screenshots folder	Φάκελος στιγμιότυπων
+Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Οι αποθηκεύσεις σας, σε κάθε συσκευή συνδεδεμένη με τον ίδιο λογαριασμό: τις έχει και η εφαρμογή Android. Είναι σε έναν κρυφό φάκελο του NeoBandit στο Drive σας, τον μόνο που μπορεί να δει.
+When	Πότε
+Answer Google's question in your browser.	Απαντήστε στην ερώτηση της Google στο πρόγραμμα περιήγησης.
+Not linked.	Δεν είναι συνδεδεμένο.
+Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Τα παιχνίδια συνεχίζουν από εκεί που τα αφήσατε. Ανενεργό, ξεκινούν από την αρχή· ό,τι αποθηκεύετε μέσα στο παιχνίδι διατηρείται πάντα.
+Gamepad rumble	Δόνηση χειριστηρίου
+Window	Παράθυρο
+Start games in full screen	Εκκίνηση παιχνιδιών σε πλήρη οθόνη
+They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	Κρύβονται όταν χρησιμοποιείται πλήκτρο ή χειριστήριο. Το μέγεθος και η θέση τους είναι στο μενού του παιχνιδιού, Επεξεργασία χειρισμού αφής.
+Each system can have a filter of its own, in Filter and artwork.	Κάθε σύστημα μπορεί να έχει το δικό του φίλτρο, στο Φίλτρο και εικόνες.
+On the keyboard: %1.	Στο πληκτρολόγιο: %1.
+In Core settings it can stay on, or be a pretend one that blows.	Στις Ρυθμίσεις πυρήνων μπορεί να μένει ενεργό, ή να είναι ένα εικονικό που φυσά.
+Reset all video filters	Επαναφορά όλων των φίλτρων εικόνας
+Set the video filter of every system back to Default?	Επαναφορά του φίλτρου εικόνας κάθε συστήματος στην Προεπιλογή;
+Reset all artwork types	Επαναφορά όλων των τύπων εικόνων
+Set the artwork type of every system back to Default?	Επαναφορά του τύπου εικόνων κάθε συστήματος στην Προεπιλογή;
+Reset every system	Επαναφορά όλων των συστημάτων
+Set the core settings of every system back to their defaults?	Επαναφορά των ρυθμίσεων πυρήνα κάθε συστήματος στις προεπιλογές;
+Delete the shader cache (%1)	Διαγραφή της προσωρινής μνήμης shader (%1)
+The shader cache is empty	Η προσωρινή μνήμη shader είναι κενή
+Open the BIOS folder	Άνοιγμα του φακέλου BIOS
+Right-click the autosave for the earlier ones.	Δεξί κλικ στην αυτόματη αποθήκευση για τις προηγούμενες.
+Arcade and Neo Geo	Arcade και Neo Geo
+Arcade	Arcade
+DOS computers	Υπολογιστές DOS
+Others	Άλλα
+By	Από
+For	Για
+Description	Περιγραφή
+30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	Τα 30 είναι πιο ελαφριά και εξοικονομούν μπαταρία. Τα παιχνίδια αυτών των κονσολών δεν ξεπερνούν τα 60 (λίγα φτάνουν τα 75), και η γρήγορη προώθηση δείχνει έως 60. Η ταχύτητα του παιχνιδιού δεν αλλάζει ποτέ.

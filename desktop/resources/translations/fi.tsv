@@ -1,0 +1,502 @@
+Undo	Kumoa
+Redo	Tee uudelleen
+Cut	Leikkaa
+Copy	Kopioi
+Paste	Liitä
+Delete	Poista
+Select All	Valitse kaikki
+About NeoBandit	Tietoja NeoBanditista
+Version %1 (test version)	Versio %1 (testiversio)
+Copy the version, to report a problem	Kopioi versio ongelman ilmoittamista varten
+A light emulator for many systems. Free software, under the GNU General Public License version 3.	Kevyt emulaattori monille järjestelmille. Vapaa ohjelmisto, lisenssinä GNU General Public License versio 3.
+Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.	Perustuu Filippo Scognamiglion (Swordfish90) Lemuroidiin. Emulaattorit ovat libretron ytimiä, omien tekijöidensä.
+Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.	Ei yhteyttä emuloitujen järjestelmien valmistajiin. Nimet ovat omistajiensa tavaramerkkejä. Pelejä tai BIOS-tiedostoja ei sisälly mukaan.
+License	Lisenssi
+Project	Projekti
+Used for	Käyttö
+Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Kiitos kaikille näiden projektien tekijöille. Ilman heitä NeoBanditia ei olisi.
+System	Järjestelmä
+Core	Ydin
+Open its games folder:	Avaa sen pelikansio:
+Emulated systems	Emuloidut järjestelmät
+Every system NeoBandit plays, and the core that emulates it.	Kaikki NeoBanditin tukemat järjestelmät ja ydin, joka emuloi niitä.
+Video and sound	Kuva ja ääni
+Looking for games	Etsitään pelejä
+Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Tervetuloa NeoBanditiin. Valitse pelikansiosi kohdassa Asetukset, Kirjasto.
+No games were found in your folders. You can add another one in Settings, Library.	Kansioistasi ei löytynyt pelejä. Voit lisätä toisen kohdassa Asetukset, Kirjasto.
+Added to favorites	Lisätty suosikkeihin
+Removed from favorites	Poistettu suosikeista
+Desktop version	Työpöytäversio
+Close NeoBandit	Sulje NeoBandit
+This game isn't there any more	Tämä peli ei ole enää siellä
+Play	Pelaa
+Restart from the beginning	Aloita alusta
+Name of %1	Nimi: %1
+Artwork for %1	Kuva: %1
+This picture can't be used:	Tätä kuvaa ei voi käyttää:
+Documents	Asiakirjat
+Downloads	Lataukset
+Pictures	Kuvat
+Disk	Asema
+Choose this folder	Valitse tämä kansio
+Save state	Tallenna tila
+Load state	Lataa tila
+Disc	Levy
+Save a screenshot	Tallenna kuvakaappaus
+Edit touch controls	Muokkaa kosketusohjaimia
+Reset the game	Nollaa peli
+Close game	Sulje peli
+Close the game	Sulje peli
+Disc %1	Levy %1
+The core of %1 has no cheats.	Järjestelmän %1 ytimellä ei ole huijauskoodeja.
+All of RetroArch's cheats are already here.	Kaikki RetroArchin huijauskoodit ovat jo täällä.
+Restored 1 cheat.	1 huijauskoodi palautettu.
+Restored %1 cheats.	%1 huijauskoodia palautettu.
+Looking for cheats	Etsitään huijauskoodeja
+Options	Valinnat
+Add a cheat	Lisää huijauskoodi
+The cheats couldn't be saved. They'll be here until the game is closed.	Huijauskoodeja ei voitu tallentaa. Ne ovat täällä, kunnes peli suljetaan.
+Delete "%1"?	Poistetaanko ”%1”?
+Cheats you added or imported can't be restored.	Lisäämiäsi tai tuomiasi huijauskoodeja ei voi palauttaa.
+Restore RetroArch cheats brings back the deleted ones.	RetroArchin huijauskoodien palautus tuo poistetut takaisin.
+Name of the cheat	Huijauskoodin nimi
+Its code, with + between lines	Sen koodi, rivien välissä +
+This cheat is already here.	Tämä huijauskoodi on jo täällä.
+FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeossa ei ole huijauskoodeja tähän peliin, tai niitä ei voitu ladata käynnistyksessä.
+Continue	Jatka
+Games you haven't played, others each day	Pelejä, joita et ole pelannut, joka päivä eri
+Space	Välilyönti
+Clear	Tyhjennä
+1 game	1 peli
+%1 games	%1 peliä
+Search your games	Etsi peleistäsi
+No games with that name	Ei tämän nimisiä pelejä
+Type	Kirjoita
+Change	Muuta
+Choose	Valitse
+Favorite	Suosikki
+View	Näkymä
+Open	Avaa
+All games	Kaikki pelit
+They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Peli on käynnistettävä uudelleen. Ytimet, jotka eivät tue Vulkania, käyttävät yhä OpenGL:ää järjestelmän valitsemalla kortilla.
+Cross	Risti
+Circle	Ympyrä
+Square	Neliö
+Triangle	Kolmio
+The language changes the next time NeoBandit starts.	Kieli vaihtuu, kun NeoBandit seuraavan kerran käynnistyy.
+App color	Sovelluksen väri
+Tint the background with the app color	Sävytä tausta sovelluksen värillä
+When the app starts	Kun sovellus käynnistyy
+Start in the full screen UI	Aloita koko näytön käyttöliittymässä
+Open the last game when the app starts	Avaa viimeisin peli, kun sovellus käynnistyy
+Screenshots	Kuvakaappaukset
+Folder for screenshots	Kuvakaappausten kansio
+Use the default folder	Käytä oletuskansiota
+Updates	Päivitykset
+Check now	Tarkista nyt
+Reset all settings	Palauta kaikki asetukset
+Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Palautetaanko kaikki asetukset oletuksiin, myös ohjainten ja järjestelmien?\n\nPelikansiot, suosikit, peliaika, tallennukset ja kansikuvat säilyvät.
+Games folders	Pelikansiot
+Remove this folder?	Poistetaanko tämä kansio?
+Removing a folder here doesn't delete any file, and favorites and play time are kept.	Kansion poistaminen tästä ei poista tiedostoja, ja suosikit ja peliaika säilyvät.
+Remove	Poista luettelosta
+Add a folder	Lisää kansio
+Choose your games folder	Valitse pelikansiosi
+Look for new games	Etsi uusia pelejä
+Rebuild the library	Rakenna kirjasto uudelleen
+Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Myös kansion %1 ja sen alikansioiden pelit löytyvät. Järjestelmänsä nimisessä kansiossa (”PSX”, ”Dreamcast”, ”FBNeo”...) olevat tunnistetaan aina.
+Artwork	Kuvat
+Download it as games are shown	Lataa ne, kun pelejä näytetään
+Download all artwork	Lataa kaikki kuvat
+Downloading artwork	Ladataan kuvia
+Download all cheats	Lataa kaikki huijauskoodit
+Filter and artwork of each system	Järjestelmäkohtainen suodatin ja kuvat
+Filter and artwork	Suodatin ja kuvat
+From other emulators	Muista emulaattoreista
+Import saves	Tuo tallennuksia
+The other emulator's folder, or a ZIP file	Toisen emulaattorin kansio tai ZIP-tiedosto
+Import RetroArch artwork	Tuo kuvat RetroArchista
+BIOS files	BIOS-tiedostot
+Picture	Kuva
+Graphics	Grafiikka
+Graphics API	Grafiikkarajapinta
+Automatic	Automaattinen
+Graphics card	Näytönohjain
+Frame rate	Kuvataajuus
+Max FPS	Suurin FPS
+Place of the FPS	FPS:n paikka
+Sound	Ääni
+%1 (not connected)	%1 (ei yhdistetty)
+For Nintendo DS games. They only hear it while you hold L2.	Nintendo DS -peleille. Ne kuulevat sen vain, kun pidät L2:ta painettuna.
+Games continue from where you left them. What you save inside the game is always kept.	Pelit jatkuvat siitä, mihin jäit. Pelin sisällä tallentamasi säilyy aina.
+Every %1 minutes	%1 minuutin välein
+While playing	Pelin aikana
+Other	Muut
+Pause on focus loss	Tauko, kun ikkuna vaihtuu
+Default is the filter in Video and sound, and the artwork in Library.	Oletus on kohdan Kuva ja ääni suodatin ja Kirjaston kuva.
+It has none.	Sillä ei ole niitä.
+Delete the shader cache	Poista varjostinvälimuisti
+The shader cache couldn't be deleted:	Varjostinvälimuistia ei voitu poistaa:
+Close the game to delete it.	Sulje peli, jotta sen voi poistaa.
+Reset this system	Palauta tämä järjestelmä
+Set the core settings of %1 back to their defaults?	Palautetaanko järjestelmän %1 ytimen asetukset oletuksiin?
+Smooth	Pehmeä
+Sharp	Terävä
+Keep it	Säilytä
+Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Laita ne kansioon %1 tai mihin tahansa pelikansioosi ja etsi sitten uusia pelejä. Vain jotkin järjestelmät tarvitsevat niitä.
+Who plays with what	Kuka pelaa milläkin
+Player %1	Pelaaja %1
+Not used	Ei käytössä
+Automatic: not used	Automaattinen: ei käytössä
+Automatic: player %1	Automaattinen: pelaaja %1
+Keyboard	Näppäimistö
+Buttons in games	Painikkeet peleissä
+Strength	Voimakkuus
+Touch controls	Kosketusohjaimet
+Show them when the screen is touched	Näytä, kun näyttöä kosketetaan
+Leave empty	Jätä tyhjäksi
+Reset keyboard	Palauta näppäimistö
+Reset gamepad	Palauta ohjain
+Reset %1?	Palautetaanko %1?
+Every button goes back to its default.	Kaikki painikkeet palaavat oletuksiin.
+Press the key for %1	Paina näppäintä toiminnolle %1
+Esc leaves it as it was.	Esc jättää sen ennalleen.
+Press the gamepad's button for %1, or move its stick.	Paina ohjaimen painiketta toiminnolle %1 tai liikuta sen tikkua.
+After a few seconds it stays as it was.	Muutaman sekunnin kuluttua se jää ennalleen.
+%1 is now %2	%1 on nyt %2
+%1 is now %2, and no longer %3	%1 on nyt %2 eikä enää %3
+This copy of NeoBandit was built without Google Drive.	Tämä NeoBandit-kopio on koottu ilman Google Drivea.
+Last sync: %1	Viimeisin synkronointi: %1
+Not synced yet	Ei vielä synkronoitu
+Unlink	Poista linkitys
+Link	Linkitä
+Stop syncing with Google Drive on this computer?\n\nNo save is deleted, here or there, and your other devices stay linked.	Lopetetaanko synkronointi Google Driven kanssa tällä tietokoneella?\n\nTallennuksia ei poisteta täältä eikä sieltä, ja muut laitteesi pysyvät linkitettyinä.
+Answer Google's question in your browser. It needs a mouse or a keyboard.	Vastaa Googlen kysymykseen selaimessasi. Siihen tarvitaan hiiri tai näppäimistö.
+Linked	Linkitetty
+Linked to %1	Linkitetty tiliin %1
+Your saves, on every device linked to the same account. It opens your browser.	Tallennuksesi jokaisella laitteella, joka on linkitetty samaan tiliin. Avaa selaimesi.
+Sync now	Synkronoi nyt
+Syncing: %1 of %2	Synkronoidaan: %1/%2
+Syncing	Synkronoidaan
+When the app starts, and before and after each game.	Kun sovellus käynnistyy sekä ennen jokaista peliä ja sen jälkeen.
+When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Kun peliä on pelattu kahdella laitteella ilman synkronointia välissä, uusin tallennus voittaa ja toinen jää viereen päätteellä .backup1.
+They only load where the core has the same version.	Ne latautuvat vain, kun ytimen versio on sama.
+Version %1	Versio %1
+Credits and licenses	Tekijät ja lisenssit
+Up	Ylös
+Down	Alas
+Left	Vasen
+Right	Oikea
+A on Nintendo 64	A Nintendo 64:ssä
+B on Nintendo 64	B Nintendo 64:ssä
+Z on Nintendo 64	Z Nintendo 64:ssä
+Fast-forward (hold)	Pikakelaus (pidä)
+Fast-forward on/off	Pikakelaus päälle/pois
+Turbo (hold)	Turbo (pidä)
+Next state slot	Seuraava tilapaikka
+Screenshot	Kuvakaappaus
+Next video filter	Seuraava videosuodatin
+Pause	Tauko
+Next disc	Seuraava levy
+Full screen	Koko näyttö
+Key %1	Näppäin %1
+Left stick right	Vasen tikku oikealle
+Left stick left	Vasen tikku vasemmalle
+Left stick down	Vasen tikku alas
+Left stick up	Vasen tikku ylös
+Right stick right	Oikea tikku oikealle
+Right stick left	Oikea tikku vasemmalle
+Right stick down	Oikea tikku alas
+Right stick up	Oikea tikku ylös
+Left trigger	Vasen liipaisin
+Right trigger	Oikea liipaisin
+Bottom (A, ✕)	Alin (A, ✕)
+Right (B, ○)	Oikea (B, ○)
+Left (X, □)	Vasen (X, □)
+Top (Y, △)	Ylin (Y, △)
+Back, Share	Back, Share
+Guide, PS	Guide, PS
+Start, Options	Start, Options
+Left stick press	Vasemman tikun painallus
+Right stick press	Oikean tikun painallus
+Left shoulder	Vasen olkapainike
+Right shoulder	Oikea olkapainike
+D-pad up	Ristiohjain ylös
+D-pad down	Ristiohjain alas
+D-pad left	Ristiohjain vasen
+D-pad right	Ristiohjain oikea
+Right paddle 1	Oikea siiveke 1
+Left paddle 1	Vasen siiveke 1
+Right paddle 2	Oikea siiveke 2
+Left paddle 2	Vasen siiveke 2
+Touchpad press	Kosketuslevyn painallus
+Button %1	Painike %1
+Add	Lisää
+Brings back the database's cheats you deleted. Yours aren't touched.	Tuo takaisin tietokannan huijauskoodit, jotka olet poistanut. Omiisi ei kosketa.
+Find more on GameHacking.org	Löydä lisää osoitteesta GameHacking.org
+Delete the %1 selected cheats?	Poistetaanko %1 valittua huijauskoodia?
+Import cheats	Tuo huijauskoodeja
+All files	Kaikki tiedostot
+This file can't be read: %1	Tätä tiedostoa ei voi lukea: %1
+No valid cheat codes found in this file.	Tiedostossa ei ole kelvollisia huijauskoodeja.
+No new cheats found in this file.	Tiedostossa ei ole uusia huijauskoodeja.
+Imported 1 cheat.	1 huijauskoodi tuotu.
+Imported %1 cheats.	%1 huijauskoodia tuotu.
+Skipped %1 that aren't valid codes.	Ohitettu %1 virheellistä koodia.
+Export cheats	Vie huijauskoodit
+Cheats exported.	Huijauskoodit viety.
+The cheats couldn't be exported: %1	Huijauskoodeja ei voitu viedä: %1
+This game's cheats file can't be read:	Tämän pelin huijauskooditiedostoa ei voi lukea:
+The cheats aren't in the database any more.	Huijauskoodit eivät ole enää tietokannassa.
+The cheats for this game couldn't be downloaded. Check your connection and try again.	Tämän pelin huijauskoodeja ei voitu ladata. Tarkista yhteys ja yritä uudelleen.
+Gamepad	Ohjain
+Turbo on: %1	Turbo päällä: %1
+Turbo off: %1	Turbo pois: %1
+%1 connected	%1 yhdistetty
+%1 disconnected	%1 irrotettu
+Insert coin	Syötä kolikko
+Microphone	Mikrofoni
+Close the console	Sulje konsolin kansi
+Button	Painike
+Buttons	Painikkeet
+D-pad	Ristiohjain
+Left stick	Vasen tikku
+Left stick, which moves the d-pad here	Vasen tikku, joka liikuttaa tässä ristiohjainta
+C buttons	C-painikkeet
+Right stick	Oikea tikku
+Keys on PlayStation and PSP	Näppäimet PlayStationissa ja PSP:ssä
+Keys on Nintendo 64	Näppäimet Nintendo 64:ssä
+Game	Peli
+Save states	Tallennetut tilat
+Picture and sound	Kuva ja ääni
+Touch screen	Kosketusnäyttö
+Mouse	Hiiri
+On consoles without a stick, the left stick's keys move the d-pad.	Konsoleissa, joissa ei ole tikkua, vasemman tikun näppäimet liikuttavat ristiohjainta.
+DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	DOS-pelit saavat kaikki näppäimet paitsi koko näytön näppäimen: pidä Ctrl painettuna sovelluksen näppäimiä varten (Ctrl+F1 avaa valikon).
+Change them in Tools > Settings > Controls.	Muuta niitä kohdassa Työkalut > Asetukset > Ohjaimet.
+Any console	Mikä tahansa konsoli
+Names as on	Nimet kuten
+Set every key back to its default, the shortcuts' too?	Palautetaanko kaikki näppäimet oletuksiin, myös pikanäppäimet?
+Set every button of %1 back to its default, the shortcuts' too?	Palautetaanko ohjaimen %1 kaikki painikkeet oletuksiin, myös pikatoiminnot?
+The keyboard has its default keys again.	Näppäimistöllä on taas oletusnäppäimet.
+The gamepad has its default buttons again.	Ohjaimella on taas oletuspainikkeet.
+Shortcuts	Pikatoiminnot
+Players	Pelaajat
+not used	ei käytössä
+player %1	pelaaja %1
+No gamepad connected	Ei yhdistettyä ohjainta
+Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Napsauta painiketta ja paina sitten sen näppäintä. Vaihto+napsautus lisää toisen, hiiren oikea painike jättää sen ilman.
+Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Näppäimesi ovat samat kaikissa konsoleissa, vain nimet vaihtuvat. PlayStationissa ja PSP:ssä on omat näppäimet painikkeille ✕ ○ □ △ ja Nintendo 64:ssä painikkeille A, B ja Z.
+What the app does while you play.	Mitä sovellus tekee, kun pelaat.
+This console doesn't have it	Tässä konsolissa ei ole sitä
+%1 has no key now.	%1 on nyt ilman näppäintä.
+%1 has no gamepad button now.	%1 on nyt ilman ohjaimen painiketta.
+This key can't be used. Press another, or Esc.	Tätä näppäintä ei voi käyttää. Paina toista tai Esc.
+Ctrl and Alt are for the menus. Press another key, or Esc.	Ctrl ja Alt ovat valikoita varten. Paina toista näppäintä tai Esc.
+NeoBandit can't write to %1	NeoBandit ei voi kirjoittaa kansioon %1
+Remove favorite	Poista suosikeista
+The browser couldn't be opened.	Selainta ei voitu avata.
+Google Drive wasn't linked.	Google Drivea ei linkitetty.
+Done.	Valmis.
+You can close this page and go back to NeoBandit.	Voit sulkea tämän sivun ja palata NeoBanditiin.
+Google didn't give access: %1	Google ei antanut käyttöoikeutta: %1
+Google Drive's answer wasn't understood.	Google Driven vastausta ei ymmärretty.
+Google's answer wasn't understood.	Googlen vastausta ei ymmärretty.
+Google asks you to link your account again.	Google pyytää sinua linkittämään tilisi uudelleen.
+This file can't be opened:	Tätä tiedostoa ei voi avata:
+This zip is damaged:	Tämä zip on vioittunut:
+The game couldn't be taken out of this zip:	Peliä ei voitu purkaa tästä zipistä:
+This isn't a game NeoBandit can open:	NeoBandit ei voi avata tätä peliä:
+No core for %1	Ei ydintä järjestelmälle %1
+%1 min	%1 min
+%1 h %2 min	%1 t %2 min
+Last played %1	Pelattu viimeksi: %1
+Played %1	Peliaika: %1
+Downloading	Ladataan
+Gamepad test	Ohjaimen testi
+Connect a gamepad to try it here	Yhdistä ohjain kokeillaksesi sitä täällä
+Keyboard %1	Näppäimistö %1
+Your saves and settings are in this folder until it can:	Siihen asti tallennuksesi ja asetuksesi ovat tässä kansiossa:
+It starts again, as if it was turned off and on. What you haven't saved will be lost.	Se alkaa alusta, kuin se olisi sammutettu ja käynnistetty. Tallentamaton menetetään.
+Grid of covers	Kansikuvaruudukko
+Details next to the list	Tiedot luettelon vieressä
+The full screen UI can't be drawn on this computer. The log says why.	Koko näytön käyttöliittymää ei voi näyttää tällä tietokoneella. Syy on lokissa.
+This folder can't be read: %1	Tätä kansiota ei voi lukea: %1
+The cheats couldn't be downloaded. Is there a connection?	Huijauskoodeja ei voitu ladata. Onko yhteyttä?
+The cheats are downloaded	Huijauskoodit on ladattu
+Google Drive couldn't be synced: %1	Google Drivea ei voitu synkronoida: %1
+Google Drive: %1 files couldn't be synced. The log says why.	Google Drive: %1 tiedostoa ei voitu synkronoida. Syy on lokissa.
+Google Drive: %1 sent, %2 received	Google Drive: %1 lähetetty, %2 vastaanotettu
+Google Drive couldn't be linked:	Google Drivea ei voitu linkittää:
+This is the latest version.	Tämä on uusin versio.
+NeoBandit %1 is available	NeoBandit %1 on saatavilla
+Open its page to download it? It opens your browser.	Avataanko sen lataussivu? Se avaa selaimesi.
+Open its page	Avaa sivu
+Open its page to download it?	Avataanko sen lataussivu?
+Updates couldn't be checked:	Päivityksiä ei voitu tarkistaa:
+File	Tiedosto
+Open game	Avaa peli
+Recent games	Viimeisimmät pelit
+Add games folder	Lisää pelikansio
+Rescan library	Päivitä kirjasto
+Saves from a folder	Tallennukset kansiosta
+Choose the other emulator's folder, or the one with its saves	Valitse toisen emulaattorin kansio tai se, jossa sen tallennukset ovat
+Saves from a ZIP file	Tallennukset ZIP-tiedostosta
+Choose the ZIP file with the saves	Valitse ZIP-tiedosto, jossa tallennukset ovat
+ZIP files	ZIP-tiedostot
+RetroArch artwork	Kuvat RetroArchista
+Open the NeoBandit folder	Avaa NeoBandit-kansio
+State %1	Tila %1
+Next	Seuraava
+Bigger covers	Suuremmat kansikuvat
+Smaller covers	Pienemmät kansikuvat
+Toolbar	Työkalupalkki
+Full screen UI	Koko näytön käyttöliittymä
+Tools	Työkalut
+Rebuild library	Rakenna kirjasto uudelleen
+Keys	Näppäimet
+Show the log	Näytä loki
+None yet	Ei vielä yhtään
+Play a game from anywhere	Pelaa peliä mistä tahansa
+Start the game again	Aloita peli uudelleen
+Change the disc	Vaihda levy
+Fast	Nopea
+Filter	Suodatin
+Keys and gamepad buttons	Näppäimet ja ohjaimen painikkeet
+Most played	Pelatuimmat
+Size of the covers	Kansikuvien koko
+Choose the folder with your games, or put them in this one:	Valitse pelikansiosi tai laita pelit tähän:
+Dropping a game here plays it.	Pudota peli tähän pelataksesi sitä.
+No games were found in your folders.	Kansioistasi ei löytynyt pelejä.
+Nothing matches "%1".	Mikään ei vastaa hakua ”%1”.
+Nothing here yet.	Täällä ei ole vielä mitään.
+Play %1	Pelaa: %1
+Play the last game again	Pelaa viimeisintä peliä uudelleen
+Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Kaikki pelit tarkistetaan uudelleen, mikä voi kestää hetken. Suosikit, peliaika ja tallennukset säilyvät.
+Rebuild the library?	Rakennetaanko kirjasto uudelleen?
+Rebuild	Rakenna uudelleen
+Close the game first: its saves are synced when it ends.	Sulje ensin peli: sen tallennukset synkronoidaan, kun se päättyy.
+Skip	Ohita
+Choose RetroArch's folder, or its thumbnails folder	Valitse RetroArchin kansio tai sen pikkukuvakansio
+Importing artwork	Tuodaan kuvia
+There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	Kansiossa ei ole RetroArchin kuvia. Ne ovat RetroArchin kansiossa ”thumbnails”.
+Imported 1 picture.	1 kuva tuotu.
+Imported %1 pictures.	%1 kuvaa tuotu.
+%1 were already here, and weren't replaced.	%1 oli jo täällä, eikä niitä korvattu.
+%1 couldn't be copied. Is the disk full?	%1 kuvaa ei voitu kopioida. Onko levy täynnä?
+Close the game first.	Sulje ensin peli.
+What they replace is kept next to them, as ".backup1".	Korvatut säilytetään vieressä päätteellä ”.backup1”.
+Import the saves and states in this place?	Tuodaanko tämän paikan tallennukset ja tilat?
+Some saves couldn't be written. Is the disk full?	Joitakin tallennuksia ei voitu kirjoittaa. Onko levy täynnä?
+No saves were imported.	Tallennuksia ei tuotu.
+Imported: %1 saves and %2 states.	Tuotu: %1 tallennusta ja %2 tilaa.
+%1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 tiedostoa ei kuulu millekään tunnetulle järjestelmälle: laita ne sen nimiseen kansioon (”gba”, ”psx”...).
+%1 files were skipped: older copies, or a format that can't be used.	%1 tiedostoa ohitettu: vanhempia kopioita tai muoto, jota ei voi käyttää.
+The saves they replaced are kept next to them, as ".backup1".	Korvatut tallennukset säilytetään vieressä päätteellä ”.backup1”.
+State slot for gamepads	Tilapaikka ohjaimille
+State slot for %1	Tilapaikka: %1
+Cheats changed	Huijauskoodit muutettu
+Cheats off	Huijauskoodit pois
+Cheats on: %1	Huijauskoodeja päällä: %1
+Show in its folder	Näytä kansiossa
+It's saved first, and continues from here the next time.	Se tallennetaan ensin, ja se jatkuu tästä ensi kerralla.
+What you haven't saved will be lost.	Tallentamaton menetetään.
+Close %1?	Suljetaanko %1?
+Getting your saves from Google Drive	Haetaan tallennuksiasi Google Drivesta
+Waiting for Google Drive	Odotetaan Google Drivea
+Starting %1	Käynnistetään %1
+Menu	Valikko
+Leave full screen	Poistu koko näytöstä
+Which system is this game for?	Mille järjestelmälle tämä peli on?
+Games in a folder named after their system ("PSX", "Dreamcast") open without asking.	Järjestelmänsä nimisessä kansiossa (”PSX”, ”Dreamcast”) olevat pelit avautuvat kysymättä.
+State slot %1	Tilapaikka %1
+This game has a single disc	Tällä pelillä on vain yksi levy
+This system has no fast-forward	Tätä järjestelmää ei voi pikakelata
+Sound on	Ääni päällä
+Earlier autosave %1	Aiempi automaattitallennus %1
+Only for %1	Vain: %1
+Looking for games: %1	Etsitään pelejä: %1
+Syncing with Google Drive	Synkronoidaan Google Driven kanssa
+Downloading cheats: %1 of %2	Ladataan huijauskoodeja: %1/%2
+Downloading covers: %1 of %2	Ladataan kansikuvia: %1/%2
+The game isn't answering. Close it without saving?	Peli ei vastaa. Suljetaanko se tallentamatta?
+Sending your saves to Google Drive	Lähetetään tallennuksiasi Google Driveen
+Add to %1	Lisää kohteeseen %1
+Open in %1	Avaa ohjelmassa %1
+The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Näytönohjaimen ajuri lakkasi toimimasta, joten peli suljettiin.\nJos näin käy uudelleen, päivitä ajuri tai vaihda pelien piirtotapa kohdassa Asetukset, Kuva ja ääni.
+Saved state %1	Tila %1 tallennettu
+State not saved	Tilaa ei tallennettu
+Loaded earlier autosave %1	Aiempi automaattitallennus %1 ladattu
+Earlier autosave %1 can't be loaded	Aiempaa automaattitallennusta %1 ei voi ladata
+Loaded autosave	Automaattitallennus ladattu
+Loaded state %1	Tila %1 ladattu
+State %1 can't be loaded	Tilaa %1 ei voi ladata
+Screenshot saved	Kuvakaappaus tallennettu
+The screenshot couldn't be saved	Kuvakaappausta ei voitu tallentaa
+Starting	Käynnistetään
+Choosing OpenGL in Settings, Video and sound may help.	OpenGL:n valitseminen kohdassa Asetukset, Kuva ja ääni voi auttaa.
+This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Tämän tietokoneen grafiikka-ajuri ei tue OpenGL 3:a.\nAjurin päivittäminen voi auttaa.
+The graphics card's driver crashed, and the game was opened again	Näytönohjaimen ajuri kaatui, ja peli avattiin uudelleen
+The graphics card's driver crashed, but the game goes on	Näytönohjaimen ajuri kaatui, mutta peli jatkuu
+Paused	Tauolla
+Sound off	Ääni pois
+Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Paina ohjaimen painiketta tai näppäimistön näppäintä nähdäksesi, mikä se on. Useampi voi olla sama pelaaja.
+Press a button on a gamepad to see which one it is. Several can be the same player.	Paina ohjaimen painiketta nähdäksesi, mikä se on. Useampi voi olla sama pelaaja.
+Keyboards	Näppäimistöt
+As above	Kuten yllä
+This game needs BIOS files:	Tämä peli tarvitsee BIOS-tiedostoja:
+Put them in	Laita ne kansioon
+This game couldn't be started:	Tätä peliä ei voitu käynnistää:
+The core is missing: %1	Ydin puuttuu: %1
+The game's save couldn't be written!	Pelin tallennusta ei voitu kirjoittaa!
+The game's save isn't the autosave's: starting from the save	Pelin tallennus ei ole automaattitallennuksen: aloitetaan tallennuksesta
+The autosave kept crashing: loading an older one	Automaattitallennus kaatui toistuvasti: ladataan vanhempi
+The autosave kept crashing: starting without it	Automaattitallennus kaatui toistuvasti: aloitetaan ilman sitä
+Continuing from your autosave	Jatketaan automaattitallennuksesta
+Scale2x	Scale2x
+Medium	Keskitaso
+Same as screen	Sama kuin näyttö
+FPS and speed	FPS ja nopeus
+When a gamepad is on	Kun ohjain on päällä
+Found	Löytyi
+Not needed	Ei tarvita
+Required	Pakollinen
+Recommended	Suositeltu
+Optional	Valinnainen
+Add folder	Lisää kansio
+Each system can have artwork of its own, in Filter and artwork.	Jokaisella järjestelmällä voi olla oma kuvansa kohdassa Suodatin ja kuvat.
+For every game at once	Kaikille peleille kerralla
+Download artwork	Lataa kuvat
+Download cheats	Lataa huijauskoodit
+Choose the folder for screenshots	Valitse kansio kuvakaappauksille
+Screenshots folder	Kuvakaappauskansio
+Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Tallennuksesi jokaisella laitteella, joka on linkitetty samaan tiliin: myös Android-sovelluksella on ne. Ne ovat Drivesi piilotetussa NeoBandit-kansiossa, ainoassa jonka se näkee.
+When	Milloin
+Answer Google's question in your browser.	Vastaa Googlen kysymykseen selaimessasi.
+Not linked.	Ei linkitetty.
+Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Pelit jatkuvat siitä, mihin jäit. Pois päältä ne alkavat alusta; pelin sisällä tallentamasi säilyy aina.
+Gamepad rumble	Ohjaimen värinä
+Window	Ikkuna
+Start games in full screen	Käynnistä pelit koko näytössä
+They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	Ne piiloutuvat, kun näppäintä tai ohjainta käytetään. Niiden koko ja paikka ovat pelin valikossa, Muokkaa kosketusohjaimia.
+Each system can have a filter of its own, in Filter and artwork.	Jokaisella järjestelmällä voi olla oma suodattimensa kohdassa Suodatin ja kuvat.
+On the keyboard: %1.	Näppäimistöllä: %1.
+In Core settings it can stay on, or be a pretend one that blows.	Ytimien asetuksissa se voi olla aina päällä tai simuloitu, joka puhaltaa.
+Reset all video filters	Palauta kaikki videosuodattimet
+Set the video filter of every system back to Default?	Palautetaanko kaikkien järjestelmien videosuodattimeksi Oletus?
+Reset all artwork types	Palauta kaikki kuvatyypit
+Set the artwork type of every system back to Default?	Palautetaanko kaikkien järjestelmien kuvatyypiksi Oletus?
+Reset every system	Palauta kaikki järjestelmät
+Set the core settings of every system back to their defaults?	Palautetaanko kaikkien järjestelmien ytimien asetukset oletuksiin?
+Delete the shader cache (%1)	Poista varjostinvälimuisti (%1)
+The shader cache is empty	Varjostinvälimuisti on tyhjä
+Open the BIOS folder	Avaa BIOS-kansio
+Right-click the autosave for the earlier ones.	Näet aiemmat napsauttamalla automaattitallennusta hiiren oikealla.
+Arcade and Neo Geo	Kolikkopelit ja Neo Geo
+Arcade	Kolikkopelit
+DOS computers	DOS-tietokoneet
+Others	Muut
+By	Tekijä
+For	Kohde
+Description	Kuvaus
+30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 on kevyempi ja säästää akkua. Näiden konsolien pelit eivät ylitä 60:tä (muutama yltää 75:een), ja pikakelaus näyttää enintään 60. Pelin nopeus ei koskaan muutu.

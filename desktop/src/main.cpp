@@ -9,6 +9,7 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QIcon>
+#include <QLocale>
 #include <QMessageBox>
 #include <QStandardPaths>
 #include <QStyleFactory>
@@ -27,6 +28,8 @@
 #include "platform_sdl.h"
 #include "savesimport.h"
 #include "util/files.h"
+#include "settings.h"
+#include "translate.h"
 
 #ifdef _WIN32
 // Laptops with two graphics cards: the fast one. The drivers look for these in the .exe.
@@ -92,8 +95,8 @@ std::unique_ptr<app::DataFolder> findData(const std::string& asked, const QStrin
         return std::make_unique<app::DataFolder>(documents, local);
     } catch (const std::exception&) {
         // Windows' ransomware protection keeps unknown programs out of Documents.
-        problem = "NeoBandit can't write to " + QDir::toNativeSeparators(QString::fromStdString(documents)).toStdString() +
-                  "\n\nYour saves and settings are in this folder until it can:\n" + QDir::toNativeSeparators(QString::fromStdString(local)).toStdString();
+        problem = app::tl("NeoBandit can't write to %1").arg(QDir::toNativeSeparators(QString::fromStdString(documents))).toStdString() +
+                  "\n\n" + app::tls("Your saves and settings are in this folder until it can:") + '\n' + QDir::toNativeSeparators(QString::fromStdString(local)).toStdString();
         return std::make_unique<app::DataFolder>(local, local);
     }
 }
@@ -157,6 +160,8 @@ int main(int argc, char** argv) {
         std::string problem;
         const auto data = findData(options.dataFolder, program, problem);
         app::openLog(data->logFile());
+        app::loadLanguage(app::Settings(QString::fromStdString(data->settingsFile())).language());
+        QApplication::setLayoutDirection(QLocale(app::languageInUse()).textDirection());
         if (!gamesToList.empty()) return listGames(gamesToList, *data, program);
         if (!savesToImport.empty()) return importSaves(savesToImport, *data, program);
         app::MainWindow window(options, *data, program);

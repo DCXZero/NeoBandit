@@ -11,6 +11,7 @@
 
 #include "catalog/catalog.h"
 #include "saves/saves.h"
+#include "translate.h"
 #include "util/files.h"
 
 namespace fs = std::filesystem;
@@ -34,7 +35,7 @@ DataFolder::DataFolder(std::string root, std::string localFolder) : path(std::mo
         created(folder);
         const char test = 0;
         const auto testFile = join(folder, "write-test.tmp");
-        if (!writeFile(testFile, &test, 1)) throw std::runtime_error("Can't write to the folder " + folder);
+        if (!writeFile(testFile, &test, 1)) throw std::runtime_error(tl("NeoBandit can't write to %1").arg(QString::fromStdString(folder)).toStdString());
         lemuroid::files::remove(testFile);
     }
     created(bios());

@@ -3,12 +3,16 @@
 #include "bigpages.h"
 
 #include <QApplication>
+#include <QDataStream>
 #include <QDir>
 #include <QFileInfo>
+#include <QFont>
+#include <QFontDatabase>
 #include <QImageReader>
 #include <QKeyEvent>
 #include <QPainter>
 #include <QPalette>
+#include <QRawFont>
 #include <QStorageInfo>
 
 #include <algorithm>
@@ -18,6 +22,8 @@
 #include "mainwindow.h"
 #include "saves/saves.h"
 #include "texts.h"
+#include "platform_sdl.h"
+#include "translate.h"
 
 namespace catalog = lemuroid::catalog;
 using bigscreen::Ui;
@@ -38,6 +44,39 @@ std::string_view viewOf(const QByteArray& bytes) { return {bytes.constData(), si
 bigscreen::Fonts fonts() {
     static const auto medium = resourceFile(":/fonts/Inter-Medium.otf"), bold = resourceFile(":/fonts/Inter-SemiBold.otf");
     return {viewOf(medium), viewOf(bold)};
+}
+
+/** The file of a font of the system's that has these letters, made of the parts that drawing needs; empty if there's none. */
+std::vector<uint8_t> fontWith(QFontDatabase::WritingSystem writing, const QString& letters) {
+    const auto partsOf = [&letters](const QRawFont& font) {
+        std::vector<std::pair<QByteArray, QByteArray>> parts;
+        if (!font.isValid() || !std::ranges::all_of(letters, [&font](QChar letter) { return font.supportsCharacter(letter); })) return parts;
+        for (const char* name : {"CFF ", "cmap", "glyf", "head", "hhea", "hmtx", "loca", "maxp"}) if (const auto part = font.fontTable(name); !part.isEmpty()) parts.emplace_back(name, part);
+        const auto has = [&parts](const char* name) { return std::ranges::any_of(parts, [name](const auto& part) { return part.first == name; }); };
+        if (!has("cmap") || !has("head") || !has("hhea") || !has("hmtx") || (!has("CFF ") && !(has("glyf") && has("loca")))) parts.clear();
+        return parts;
+    };
+    auto parts = partsOf(QRawFont::fromFont(QFont(), writing));
+    for (const auto& family : QFontDatabase::families(writing)) {
+        if (!parts.empty()) break;
+        parts = partsOf(QRawFont::fromFont(QFont(family), writing));
+    }
+    if (parts.empty()) return {};
+    QByteArray file;
+    QDataStream stream(&file, QIODevice::WriteOnly);
+    const bool outlines = parts.front().first == "CFF ";
+    stream << quint32(outlines ? 0x4f54544f : 0x00010000) << quint16(parts.size()) << quint16(0) << quint16(0) << quint16(0);
+    auto at = quint32(12 + 16 * parts.size());
+    for (const auto& [name, part] : parts) {
+        stream.writeRawData(name.constData(), 4);
+        stream << quint32(0) << at << quint32(part.size());
+        at += quint32(part.size() + 3) & ~3u;
+    }
+    for (const auto& [name, part] : parts) {
+        stream.writeRawData(part.constData(), int(part.size()));
+        for (auto i = part.size(); i % 4 != 0; i++) stream << quint8(0);
+    }
+    return {file.begin(), file.end()};
 }
 
 bigscreen::Color colorOf(const QColor& color) { return bigscreen::solid(color.rgb() & 0xffffff); }
@@ -92,8 +131,8 @@ void BigScreen::start() {
     sendGraphics();
     updateLook();
     updateLibrary();
-    std::vector<bigscreen::Category> categories {{"General", "settings"}, {"Library", "games"}, {"Video and sound", "filter"}, {"Games", "play"},
-                                                 {"Controls", "controls"}, {"Cloud saves", "save"}, {"About", "credits"}};
+    std::vector<bigscreen::Category> categories {{tls("General"), "settings"}, {tls("Library"), "games"}, {tls("Video and sound"), "filter"}, {tls("Games"), "play"},
+                                                 {tls("Controls"), "controls"}, {tls("Cloud saves"), "save"}, {tls("About"), "credits"}};
     std::array<bigscreen::View, bigscreen::PLACES> views;
     for (size_t i = 0; i < views.size(); i++) views[i] = bigscreen::View(window.settings.bigScreenView(int(i)));
     window.player->withBigScreen([categories = std::move(categories), views](Ui& ui) mutable {
@@ -158,9 +197,9 @@ void BigScreen::updateLibrary() {
         const auto group = systemGroup(*system);
         if (const int count = counts.take(group); count > 0) library.systems.push_back({group.toStdString(), groupName(group).toStdString(), count});
     }
-    library.empty = window.library.scanning() ? "Looking for games..." :
-                    window.settings.gameFolders().isEmpty() ? "Welcome to NeoBandit. Choose the folder with your games in Settings, Library." :
-                    "No games were found in your folders. You can add another one in Settings, Library.";
+    library.empty = window.library.scanning() ? tls("Looking for games...") :
+                    window.settings.gameFolders().isEmpty() ? tls("Welcome to NeoBandit. Choose the folder with your games in Settings, Library.") :
+                    tls("No games were found in your folders. You can add another one in Settings, Library.");
     findLetters();
     window.player->withBigScreen([library = std::move(library)](Ui& ui) mutable { ui.setLibrary(std::move(library)); });
 }
@@ -169,28 +208,39 @@ void BigScreen::forgetCovers() {
     if (on) window.player->withBigScreen([](Ui& ui) { ui.forgetPictures("cover:"); ui.forgetPictures("hero:"); });
 }
 
-/** Chinese, Japanese and Korean letters, from the system's own fonts: only for those who have games with them. */
+/** The letters that ours lack, from the system's own fonts: those of the language, and of the names of the games. */
 void BigScreen::findLetters() {
-    if (lettersFound) return;
-    const auto needs = [](const Game& game) { return std::ranges::any_of(game.title, [](QChar each) { return each.unicode() >= 0x2e80; }); };
-    if (std::ranges::none_of(window.library.games(), needs)) return;
-    lettersFound = true;
-    pool.start([this] {
-#ifdef _WIN32
-        const auto folder = qEnvironmentVariable("SystemRoot", "C:/Windows") + "/Fonts/";
-        const QStringList files {folder + "YuGothM.ttc", folder + "meiryo.ttc", folder + "msgothic.ttc", folder + "msyh.ttc", folder + "malgun.ttf"};
-#else
-        const QStringList files {"/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc",
-                                 "/usr/share/fonts/google-noto-sans-cjk-fonts/NotoSansCJK-Regular.ttc", "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf"};
-#endif
-        for (const auto& path : files) {
-            const auto bytes = resourceFile(path);
-            if (bytes.isEmpty()) continue;
-            std::vector<uint8_t> font(bytes.begin(), bytes.end());
+    struct Writing {
+        QFontDatabase::WritingSystem system;
+        const char* language;
+        /** Some that only a font for it has. Arabic's: as they look in words, which is how they're drawn. */
+        QString letters;
+        char16_t first, last;
+    };
+    static const std::vector<Writing> ALL = {
+        {QFontDatabase::Japanese, "ja", "\u3042\u30a2\u8aad", 0x3040, 0x30ff}, {QFontDatabase::Korean, "ko", "\uac00\ud55c", 0xac00, 0xd7a3},
+        {QFontDatabase::SimplifiedChinese, "zh-CN", "\u8bfb\u4e2d", 0, 0}, {QFontDatabase::TraditionalChinese, "zh-TW", "\u8b80\u4e2d", 0x4e00, 0x9fff},
+        {QFontDatabase::Arabic, "ar", "\ufefb\ufee3\u061f", 0x600, 0x6ff}, {QFontDatabase::Hebrew, "he", "\u05d0\u05ea", 0x590, 0x5ff},
+    };
+    std::vector<Writing> wanted;
+    const auto& games = window.library.games();
+    const auto want = [&](const Writing& each) { if (!lettersFound.contains(each.system)) { lettersFound.insert(each.system); wanted.push_back(each); } };
+    // The language's first: Chinese and Japanese write some letters in their own way.
+    for (const auto& each : ALL) if (languageInUse() == each.language) want(each);
+    for (const auto& each : ALL) {
+        if (each.first != 0 && std::ranges::any_of(games, [&](const Game& game) { return std::ranges::any_of(game.title, [&](QChar letter) { return letter >= each.first && letter <= each.last; }); })) want(each);
+    }
+    if (wanted.empty()) return;
+    pool.start([this, wanted] {
+        for (const auto& each : wanted) {
+            auto font = fontWith(each.system, each.letters);
+            if (font.empty()) {
+                logLine("No font for " + QFontDatabase::writingSystemName(each.system).toStdString());
+                continue;
+            }
             QMetaObject::invokeMethod(this, [this, font = std::move(font)]() mutable {
                 window.player->withBigScreen([font = std::move(font)](Ui& ui) mutable { ui.addLetters(std::move(font)); });
             });
-            return;
         }
     });
 }
@@ -303,7 +353,7 @@ void BigScreen::changeFavorite(const std::string& path) {
         if (game == nullptr) return;
         const bool now = !game->favorite;
         window.library.setFavorite(path, now);
-        toast(now ? "Added to favorites" : "Removed from favorites");
+        toast(now ? tl("Added to favorites") : tl("Removed from favorites"));
     });
 }
 
@@ -315,8 +365,8 @@ void BigScreen::showExit() {
     run([this] {
         if (!levels(Surface::Popup).empty()) return;
         open(Surface::Popup, [this] {
-            return Page {.title = "Exit", .rows = {action("Desktop version", [this] { window.setBigScreen(false); }, "fullscreen"),
-                                                   action("Close NeoBandit", [this] {
+            return Page {.title = tls("Exit"), .rows = {action(tl("Desktop version"), [this] { window.setBigScreen(false); }, "fullscreen"),
+                                                   action(tl("Close NeoBandit"), [this] {
                                                        close(Surface::Popup);
                                                        window.close();
                                                    }, "close")}};
@@ -332,7 +382,7 @@ void BigScreen::showOptions(const std::string& path) {
 
 BigScreen::Page BigScreen::optionsPage(const QString& path) {
     const auto* found = window.library.find(path);
-    if (found == nullptr) return {.title = "This game isn't there any more"};
+    if (found == nullptr) return {.title = tls("This game isn't there any more")};
     const auto game = *found;
     Page page {.title = game.title.toStdString(), .subtitle = systemName(*game.system).toStdString()};
     const auto item = [&](const QString& text, const QString& icon, std::function<void()> does) {
@@ -341,13 +391,13 @@ BigScreen::Page BigScreen::optionsPage(const QString& path) {
             does();
         }, icon));
     };
-    item("Play", "play", [this, game] { window.openGame(game.path, game.system); });
-    item("Restart from the beginning", "reset", [this, game] { window.openGame(game.path, game.system, true); });
-    item(game.favorite ? "Remove from favorites" : "Add to favorites", game.favorite ? "star-empty" : "star", [this, path] { changeFavorite(path.toStdString()); });
+    item(tl("Play"), "play", [this, game] { window.openGame(game.path, game.system); });
+    item(tl("Restart from the beginning"), "reset", [this, game] { window.openGame(game.path, game.system, true); });
+    item(game.favorite ? tl("Remove from favorites") : tl("Add to favorites"), game.favorite ? "star-empty" : "star", [this, path] { changeFavorite(path.toStdString()); });
     item(text(game.hasOwnName() ? "game_context_menu_custom_name_dialog_title" : "game_context_menu_add_custom_name"), "list", [this, game] {
         constexpr size_t MOST = 120;
         window.player->withBigScreen([this, game](Ui& ui) {
-            ui.askText("Name of " + game.usualTitle.toStdString(), game.title.toStdString(), MOST, [this, path = game.path](const std::string& name) {
+            ui.askText(tl("Name of %1").arg(game.usualTitle).toStdString(), game.title.toStdString(), MOST, [this, path = game.path](const std::string& name) {
                 window.library.setName(path, QString::fromStdString(name).trimmed());
             });
         });
@@ -356,8 +406,8 @@ BigScreen::Page BigScreen::optionsPage(const QString& path) {
     item(text("game_context_menu_add_custom_artwork"), "covers", [this, game] {
         QStringList kinds;
         for (const auto& kind : QImageReader::supportedImageFormats()) kinds << QString::fromLatin1(kind);
-        browse(Surface::Popup, "Artwork for " + game.title, kinds, [this, game](const QString& picture) {
-            if (!window.covers.setOwn(game, picture)) return tell("This picture can't be used:\n" + QDir::toNativeSeparators(picture));
+        browse(Surface::Popup, tl("Artwork for %1").arg(game.title), kinds, [this, game](const QString& picture) {
+            if (!window.covers.setOwn(game, picture)) return tell(tl("This picture can't be used:") + '\n' + QDir::toNativeSeparators(picture));
             window.player->withBigScreen([path = game.path.toStdString()](Ui& ui) {
                 ui.forgetPictures("cover:" + path + '@');
                 ui.forgetPictures("hero:" + path + '@');
@@ -395,7 +445,7 @@ BigScreen::Page BigScreen::surePage(const QString& title, const QString& text, c
     auto yes = action(does, std::move(then));
     yes.danger = true;
     // Whichever it's on.
-    return {.title = title.toStdString(), .subtitle = text.toStdString(), .rows = {action("Cancel", [this] {
+    return {.title = title.toStdString(), .subtitle = text.toStdString(), .rows = {action(tl("Cancel"), [this] {
         goBack(!levels(Surface::Popup).empty() ? Surface::Popup : Surface::Menu);
     }), std::move(yes)}};
 }
@@ -471,17 +521,17 @@ void BigScreen::browse(Surface surface, const QString& title, const QStringList&
             page.rows.push_back(link(name, [this, folder, how] { browseIn(folder, how); }, "open", QDir::toNativeSeparators(folder)));
         };
         const auto standard = [](QStandardPaths::StandardLocation where) { return QStandardPaths::writableLocation(where); };
-        place("Home", standard(QStandardPaths::HomeLocation));
-        place("Documents", standard(QStandardPaths::DocumentsLocation));
-        place("Downloads", standard(QStandardPaths::DownloadLocation));
-        place("Pictures", standard(QStandardPaths::PicturesLocation));
+        place(tl("Home"), standard(QStandardPaths::HomeLocation));
+        place(tl("Documents"), standard(QStandardPaths::DocumentsLocation));
+        place(tl("Downloads"), standard(QStandardPaths::DownloadLocation));
+        place(tl("Pictures"), standard(QStandardPaths::PicturesLocation));
         for (const auto& volume : QStorageInfo::mountedVolumes()) {
             const auto root = volume.rootPath();
 #ifndef _WIN32
             // Linux has many that aren't disks.
             if (root != "/" && !root.startsWith("/media/") && !root.startsWith("/run/media/") && !root.startsWith("/mnt")) continue;
 #endif
-            if (volume.isValid() && volume.isReady()) place(volume.displayName() == root ? "Disk" : volume.displayName(), root);
+            if (volume.isValid() && volume.isReady()) place(volume.displayName() == root ? tl("Disk") : volume.displayName(), root);
         }
         return page;
     });
@@ -496,10 +546,10 @@ void BigScreen::browseIn(const QString& folder, const std::shared_ptr<Browsing>&
                 how->done(path);
             };
         };
-        if (how->kinds.isEmpty()) page.rows.push_back(action("Choose this folder", choose(folder), "check-light"));
+        if (how->kinds.isEmpty()) page.rows.push_back(action(tl("Choose this folder"), choose(folder), "check-light"));
         const QDir place(folder);
         const auto up = QFileInfo(folder).path();
-        if (up != folder) page.rows.push_back(link("Up", [this, up, how] { browseIn(up, how); }, "open"));
+        if (up != folder) page.rows.push_back(link(tl("Up"), [this, up, how] { browseIn(up, how); }, "open"));
         for (const auto& name : place.entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name | QDir::IgnoreCase | QDir::LocaleAware)) {
             page.rows.push_back(link(name, [this, path = place.filePath(name), how] { browseIn(path, how); }, "open"));
         }
@@ -595,30 +645,30 @@ BigScreen::Page BigScreen::menuPage() {
     };
     const auto to = [this](Page (BigScreen::*make)()) { return [this, make] { open(Surface::Menu, [this, make] { return (this->*make)(); }); }; };
     auto& rows = page.rows;
-    rows.push_back(action("Resume", then([this] { if (window.paused) window.setPaused(false); }), "play"));
-    rows.push_back(link("Save state", [this] { open(Surface::Menu, [this] { return statesPage(false); }); }, "save"));
-    rows.push_back(link("Load state", [this] { open(Surface::Menu, [this] { return statesPage(true); }); }, "load"));
+    rows.push_back(action(tl("Resume"), then([this] { if (window.paused) window.setPaused(false); }), "play"));
+    rows.push_back(link(tl("Save state"), [this] { open(Surface::Menu, [this] { return statesPage(false); }); }, "save"));
+    rows.push_back(link(tl("Load state"), [this] { open(Surface::Menu, [this] { return statesPage(true); }); }, "load"));
     const auto withIcon = [](Row row, const char* icon) {
         row.icon = icon;
         return row;
     };
-    if (window.canFastForward) rows.push_back(withIcon(toggle(MENU, "Fast-forward", window.fastForwardLocked, [this](bool now) { window.lockFastForward(now); }), "fast"));
-    rows.push_back(link("Cheats", [this] { showCheats(); }, "cheats"));
+    if (window.canFastForward) rows.push_back(withIcon(toggle(MENU, tl("Fast-forward"), window.fastForwardLocked, [this](bool now) { window.lockFastForward(now); }), "fast"));
+    rows.push_back(link(tl("Cheats"), [this] { showCheats(); }, "cheats"));
     QString filterName;
     for (const auto& [id, name] : videoFilters()) if (id == window.currentFilter()) filterName = name;
-    rows.push_back(link("Video filter", to(&BigScreen::filterPage), "filter", filterName));
-    if (window.currentFilter() == "hd") rows.push_back(link("HD mode quality", to(&BigScreen::qualityPage), "quality", hdQualities()[window.settings.hdQuality()]));
-    if (window.disks > 1) rows.push_back(link("Disc", to(&BigScreen::discsPage), "disc", QString::number(window.disk + 1)));
-    rows.push_back(withIcon(toggle(MENU, "Mute", window.muted, [this](bool now) { window.setMuted(now); }), "mute"));
-    rows.push_back(action("Save a screenshot", then([this] { window.player->saveScreenshot(); }), "camera"));
-    rows.push_back(link("Controls", [this] { open(Surface::Menu, [this] { return controlsPage(Surface::Menu); }); }, "controls"));
-    if (window.hasTouch && window.settings.touchControls()) rows.push_back(action("Edit touch controls", then([this] { window.editTouchControls(); }), "touch"));
-    rows.push_back(link("Settings", [this] { open(Surface::Menu, [this] { return allSettingsPage(Surface::Menu); }); }, "settings"));
-    rows.push_back(link("Reset", [this, then] {
-        open(Surface::Menu, [this, then] { return surePage("Reset", MainWindow::resettingText(), "Reset the game", then([this] { window.player->reset(); })); });
+    rows.push_back(link(tl("Video filter"), to(&BigScreen::filterPage), "filter", filterName));
+    if (window.currentFilter() == "hd") rows.push_back(link(tl("HD mode quality"), to(&BigScreen::qualityPage), "quality", hdQualities()[window.settings.hdQuality()]));
+    if (window.disks > 1) rows.push_back(link(tl("Disc"), to(&BigScreen::discsPage), "disc", QString::number(window.disk + 1)));
+    rows.push_back(withIcon(toggle(MENU, tl("Mute"), window.muted, [this](bool now) { window.setMuted(now); }), "mute"));
+    rows.push_back(action(tl("Save a screenshot"), then([this] { window.player->saveScreenshot(); }), "camera"));
+    rows.push_back(link(tl("Controls"), [this] { open(Surface::Menu, [this] { return controlsPage(Surface::Menu); }); }, "controls"));
+    if (window.hasTouch && window.settings.touchControls()) rows.push_back(action(tl("Edit touch controls"), then([this] { window.editTouchControls(); }), "touch"));
+    rows.push_back(link(tl("Settings"), [this] { open(Surface::Menu, [this] { return allSettingsPage(Surface::Menu); }); }, "settings"));
+    rows.push_back(link(tl("Reset"), [this, then] {
+        open(Surface::Menu, [this, then] { return surePage(tl("Reset"), MainWindow::resettingText(), tl("Reset the game"), then([this] { window.player->reset(); })); });
     }, "reset"));
-    rows.push_back(link("Close game", [this, then] {
-        open(Surface::Menu, [this, then] { return surePage("Close game", window.closingText(), "Close the game", then([this] { window.player->closeGame(); })); });
+    rows.push_back(link(tl("Close game"), [this, then] {
+        open(Surface::Menu, [this, then] { return surePage(tl("Close game"), window.closingText(), tl("Close the game"), then([this] { window.player->closeGame(); })); });
     }, "close"));
     return page;
 }
@@ -640,14 +690,14 @@ BigScreen::Row BigScreen::stateRow(const StateSlot& state, bool toLoad) {
 
 BigScreen::Page BigScreen::statesPage(bool toLoad) {
     if (window.playingSystem == nullptr) return {};
-    Page page {.title = toLoad ? "Load state" : "Save state", .subtitle = plain(window.playingTitle)};
+    Page page {.title = toLoad ? tls("Load state") : tls("Save state"), .subtitle = plain(window.playingTitle)};
     for (const auto& state : window.stateSlots(toLoad)) {
         page.rows.push_back(stateRow(state, toLoad));
         if (page.start < 0 && !page.rows.back().disabled) page.start = int(page.rows.size()) - 1;
         if (state.earlier.empty()) continue;
-        page.rows.push_back(link("Earlier autosaves", [this, earlier = state.earlier] {
+        page.rows.push_back(link(tl("Earlier autosaves"), [this, earlier = state.earlier] {
             open(Surface::Menu, [this, earlier] {
-                Page page {.title = "Earlier autosaves", .subtitle = plain(window.playingTitle)};
+                Page page {.title = tls("Earlier autosaves"), .subtitle = plain(window.playingTitle)};
                 for (const auto& each : earlier) {
                     page.rows.push_back(stateRow(each, true));
                     page.rows.back().disabled = false;
@@ -660,7 +710,7 @@ BigScreen::Page BigScreen::statesPage(bool toLoad) {
 }
 
 BigScreen::Page BigScreen::filterPage() {
-    Page page {.title = "Video filter", .subtitle = plain(window.playingTitle), .clear = true};
+    Page page {.title = tls("Video filter"), .subtitle = plain(window.playingTitle), .clear = true};
     for (const auto& [id, name] : videoFilters()) {
         auto row = action(name, [this, id = id] {
             window.setFilter(id);
@@ -675,7 +725,7 @@ BigScreen::Page BigScreen::filterPage() {
 }
 
 BigScreen::Page BigScreen::qualityPage() {
-    Page page {.title = "HD mode quality", .subtitle = plain(window.playingTitle), .start = window.settings.hdQuality(), .clear = true};
+    Page page {.title = tls("HD mode quality"), .subtitle = plain(window.playingTitle), .start = window.settings.hdQuality(), .clear = true};
     for (int i = 0; i < int(hdQualities().size()); i++) {
         auto row = action(hdQualities()[i], [this, i] {
             window.settings.setHdQuality(i);
@@ -689,9 +739,9 @@ BigScreen::Page BigScreen::qualityPage() {
 }
 
 BigScreen::Page BigScreen::discsPage() {
-    Page page {.title = "Disc", .subtitle = plain(window.playingTitle), .start = window.disk};
+    Page page {.title = tls("Disc"), .subtitle = plain(window.playingTitle), .start = window.disk};
     for (int i = 0; i < window.disks; i++) {
-        auto row = action(QString("Disc %1").arg(i + 1), [this, i] {
+        auto row = action(tl("Disc %1").arg(i + 1), [this, i] {
             close(Surface::Menu);
             window.player->changeDisk(i);
         });
@@ -717,7 +767,7 @@ void BigScreen::showCheats() {
         window.player->askOptions();
         return open(Surface::Menu, [this] { return fbneoPage(); });
     }
-    if (!lemuroid::cheats::coreAppliesCheats(core)) return tell("The " + systemName(*window.playingSystem) + " core has no cheats.");
+    if (!lemuroid::cheats::coreAppliesCheats(core)) return tell(tl("The core of %1 has no cheats.").arg(systemName(*window.playingSystem)));
     if (!cheats) {
         cheats = window.cheatsOfGame();
         cheatsReady = false;
@@ -728,12 +778,12 @@ void BigScreen::showCheats() {
         });
         connect(cheats.get(), &CheatStore::failed, this, [this](const QString& problem) { cheatsNews = problem; refresh(); });
         connect(cheats.get(), &CheatStore::restored, this, [this](int count) {
-            toast(count == 0 ? QString("All of RetroArch's cheats are already here.") : count == 1 ? QString("Restored 1 cheat.") : QString("Restored %1 cheats.").arg(count));
+            toast(count == 0 ? tl("All of RetroArch's cheats are already here.") : count == 1 ? tl("Restored 1 cheat.") : tl("Restored %1 cheats.").arg(count));
             refresh();
         });
     }
     open(Surface::Menu, [this] { return cheatsPage(); });
-    cheatsNews = "Looking for cheats...";
+    cheatsNews = tl("Looking for cheats...");
     cheats->load();
 }
 
@@ -744,24 +794,24 @@ void BigScreen::sendCheats() {
 
 BigScreen::Page BigScreen::cheatsPage() {
     using lemuroid::cheats::sameCheat;
-    Page page {.title = "Cheats", .subtitle = plain(window.playingTitle), .optionsText = "Options"};
+    Page page {.title = tls("Cheats"), .subtitle = plain(window.playingTitle), .optionsText = tls("Options")};
     if (!cheats) return page;
     if (!cheatsReady) {
         page.rows.push_back(note(cheatsNews));
-        if (cheatsNews != "Looking for cheats...") page.rows.push_back(action("Try again", [this] {
-            cheatsNews = "Looking for cheats...";
+        if (cheatsNews != tl("Looking for cheats...")) page.rows.push_back(action(tl("Try again"), [this] {
+            cheatsNews = tl("Looking for cheats...");
             show(Surface::Menu);
             cheats->load();
         }));
         return page;
     }
     page.rows.push_back(note(text("cheats_warning"), true));
-    page.rows.push_back(link("Add a cheat", [this] { editCheat(std::nullopt); }));
-    if (cheats->inDatabase()) page.rows.push_back(action("Restore RetroArch cheats", [this] { cheats->restore(); }));
+    page.rows.push_back(link(tl("Add a cheat"), [this] { editCheat(std::nullopt); }));
+    if (cheats->inDatabase()) page.rows.push_back(action(tl("Restore RetroArch cheats"), [this] { cheats->restore(); }));
     const auto& list = cheats->cheats();
-    if (list.empty()) page.rows.push_back(note("No cheats found for this game. You can add your own."));
+    if (list.empty()) page.rows.push_back(note(tl("No cheats found for this game. You can add your own.")));
     const auto change = [this](CheatList now) {
-        if (!cheats->change(std::move(now))) toast("The cheats couldn't be saved. They'll be here until the game is closed.");
+        if (!cheats->change(std::move(now))) toast(tl("The cheats couldn't be saved. They'll be here until the game is closed."));
         // Deleted ones can't stay on.
         std::erase_if(window.cheatsOn, [this](const auto& cheat) { return std::ranges::none_of(cheats->cheats(), [&](const auto& other) { return sameCheat(other, cheat); }); });
         sendCheats();
@@ -771,7 +821,7 @@ BigScreen::Page BigScreen::cheatsPage() {
         for (const auto& cheat : list) if (cheat.custom == own) section.push_back(cheat);
         if (section.empty()) continue;
         std::ranges::stable_sort(section, [](const auto& a, const auto& b) { return a.pinned && !b.pinned; });
-        page.rows.push_back(heading(own ? "Your cheats" : "RetroArch database"));
+        page.rows.push_back(heading(own ? tl("Your cheats") : "RetroArch database"));
         for (const auto& cheat : section) {
             const bool isOn = std::ranges::any_of(window.cheatsOn, [&](const auto& other) { return sameCheat(other, cheat); });
             auto row = toggle(Surface::Menu, (cheat.pinned ? "★ " : "") + QString::fromStdString(cheat.description), isOn, [this, cheat](bool now) {
@@ -789,11 +839,11 @@ BigScreen::Page BigScreen::cheatsPage() {
                         });
                     };
                     Page page {.title = cheat.description};
-                    page.rows.push_back(item(cheat.pinned ? "Unpin" : "Pin to top", [this, cheat, change] { change(lemuroid::cheats::setPinned(cheats->cheats(), {cheat}, !cheat.pinned)); }));
-                    page.rows.push_back(item("Edit", [this, cheat] { editCheat(cheat); }));
-                    page.rows.push_back(item("Delete", [this, cheat, change] {
-                        ask("Delete", "Delete \"" + QString::fromStdString(cheat.description) + "\"?\n" + (cheat.custom ? "Cheats you added or imported can't be restored." :
-                                "You can bring it back with Restore RetroArch cheats."), "Delete", [this, cheat, change] { if (cheats) change(lemuroid::cheats::removeCheats(cheats->cheats(), {cheat})); });
+                    page.rows.push_back(item(cheat.pinned ? tl("Unpin") : tl("Pin to top"), [this, cheat, change] { change(lemuroid::cheats::setPinned(cheats->cheats(), {cheat}, !cheat.pinned)); }));
+                    page.rows.push_back(item(tl("Edit"), [this, cheat] { editCheat(cheat); }));
+                    page.rows.push_back(item(tl("Delete"), [this, cheat, change] {
+                        ask(tl("Delete"), tl("Delete \"%1\"?").arg(QString::fromStdString(cheat.description)) + '\n' + (cheat.custom ? tl("Cheats you added or imported can't be restored.") :
+                                tl("Restore RetroArch cheats brings back the deleted ones.")), tl("Delete"), [this, cheat, change] { if (cheats) change(lemuroid::cheats::removeCheats(cheats->cheats(), {cheat})); });
                     }));
                     return page;
                 });
@@ -809,14 +859,14 @@ void BigScreen::editCheat(std::optional<lemuroid::cheats::Cheat> cheat) {
     namespace cheat_ = lemuroid::cheats;
     static constexpr size_t MOST_NAME = cheat_::MAX_DESCRIPTION_LENGTH, MOST_CODE = 4096;
     window.player->withBigScreen([this, cheat](Ui& ui) {
-        ui.askText("Name of the cheat", cheat ? cheat->description : "", MOST_NAME, [this, cheat](const std::string& name) {
+        ui.askText(tls("Name of the cheat"), cheat ? cheat->description : "", MOST_NAME, [this, cheat](const std::string& name) {
             window.player->withBigScreen([this, cheat, name](Ui& ui) {
-                ui.askText("Its code, with + between lines", cheat ? cheat->code : "", std::max(MOST_CODE, cheat ? cheat->code.size() : 0), [this, cheat, name](const std::string& typed) {
+                ui.askText(tls("Its code, with + between lines"), cheat ? cheat->code : "", std::max(MOST_CODE, cheat ? cheat->code.size() : 0), [this, cheat, name](const std::string& typed) {
                     if (!cheats) return;
                     auto lines = typed;
                     std::ranges::replace(lines, '+', '\n');
                     const auto code = cheat_::codeFromLines(lines);
-                    if (code.empty() || !cheat_::isValidCode(code)) return tell("Not a valid cheat code");
+                    if (code.empty() || !cheat_::isValidCode(code)) return tell(tl("Not a valid cheat code"));
                     auto edited = cheat.value_or(cheat_::Cheat {});
                     if (!cheat) edited.custom = true;
                     edited.code = code;
@@ -827,10 +877,10 @@ void BigScreen::editCheat(std::optional<lemuroid::cheats::Cheat> cheat) {
                         for (auto& each : window.cheatsOn) if (cheat_::sameCheat(each, *cheat)) each = edited;
                         list = cheat_::editCheat(list, *cheat, edited);
                     } else {
-                        if (std::ranges::any_of(list, [&](const auto& other) { return cheat_::sameCheat(other, edited); })) return toast("This cheat is already here.");
+                        if (std::ranges::any_of(list, [&](const auto& other) { return cheat_::sameCheat(other, edited); })) return toast(tl("This cheat is already here."));
                         list.push_back(edited);
                     }
-                    if (!cheats->change(std::move(list))) toast("The cheats couldn't be saved. They'll be here until the game is closed.");
+                    if (!cheats->change(std::move(list))) toast(tl("The cheats couldn't be saved. They'll be here until the game is closed."));
                     sendCheats();
                 });
             });
@@ -840,13 +890,13 @@ void BigScreen::editCheat(std::optional<lemuroid::cheats::Cheat> cheat) {
 
 BigScreen::Page BigScreen::fbneoPage() {
     namespace fbneo = lemuroid::cheats::fbneo;
-    Page page {.title = "Cheats", .subtitle = plain(window.playingTitle)};
+    Page page {.title = tls("Cheats"), .subtitle = plain(window.playingTitle)};
     if (!cheatsReady) {
-        page.rows.push_back(note("Looking for cheats..."));
+        page.rows.push_back(note(tl("Looking for cheats...")));
         return page;
     }
     const auto options = fbneo::parseOptions(fbneoCheats);
-    page.rows.push_back(options.empty() ? note("FBNeo has no cheats for this game, or they couldn't be downloaded when it started.") : note(text("cheats_warning"), true));
+    page.rows.push_back(options.empty() ? note(tl("FBNeo has no cheats for this game, or they couldn't be downloaded when it started.")) : note(text("cheats_warning"), true));
     for (const auto& option : options) {
         auto now = option.values.front();
         for (const auto& value : fbneoValues) if (value.key == option.key && std::ranges::count(option.values, value.value) > 0) now = value.value;

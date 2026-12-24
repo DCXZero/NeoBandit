@@ -1,0 +1,502 @@
+Undo	元に戻す
+Redo	やり直す
+Cut	切り取り
+Copy	コピー
+Paste	貼り付け
+Delete	削除
+Select All	すべて選択
+About NeoBandit	NeoBandit について
+Version %1 (test version)	バージョン %1（テスト版）
+Copy the version, to report a problem	バージョンをコピー（問題の報告用）
+A light emulator for many systems. Free software, under the GNU General Public License version 3.	多くの機種に対応した軽量エミュレーター。GNU General Public License バージョン 3 の自由ソフトウェアです。
+Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.	Filippo Scognamiglio（Swordfish90）の Lemuroid をもとにしています。エミュレーターは libretro のコアで、それぞれの作者によるものです。
+Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.	エミュレートする機種のメーカーとは関係ありません。名称は各所有者の商標です。ゲームや BIOS ファイルは含まれません。
+License	ライセンス
+Project	プロジェクト
+Used for	用途
+Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	これらのプロジェクトに関わるすべての方に感謝します。皆さんなしに NeoBandit はありませんでした。
+System	機種
+Core	コア
+Open its games folder:	この機種のゲームフォルダを開く:
+Emulated systems	対応機種
+Every system NeoBandit plays, and the core that emulates it.	NeoBandit で遊べるすべての機種と、そのコアです。
+Video and sound	映像と音声
+Looking for games	ゲームを検索中
+Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	NeoBandit へようこそ。設定のライブラリで、ゲームのフォルダを選んでください。
+No games were found in your folders. You can add another one in Settings, Library.	フォルダにゲームが見つかりませんでした。設定のライブラリで、別のフォルダを追加できます。
+Added to favorites	お気に入りに追加しました
+Removed from favorites	お気に入りから削除しました
+Desktop version	デスクトップ版
+Close NeoBandit	NeoBandit を終了
+This game isn't there any more	このゲームはもうそこにありません
+Play	プレイ
+Restart from the beginning	最初からやり直す
+Name of %1	%1 の名前
+Artwork for %1	%1 の画像
+This picture can't be used:	この画像は使えません:
+Documents	ドキュメント
+Downloads	ダウンロード
+Pictures	ピクチャ
+Disk	ドライブ
+Choose this folder	このフォルダを選択
+Save state	状態を保存
+Load state	状態をロード
+Disc	ディスク
+Save a screenshot	スクリーンショットを保存
+Edit touch controls	タッチ操作を編集
+Reset the game	ゲームをリセット
+Close game	ゲームを終了
+Close the game	ゲームを終了
+Disc %1	ディスク %1
+The core of %1 has no cheats.	%1 のコアにチートはありません。
+All of RetroArch's cheats are already here.	RetroArch のチートはすべてここにあります。
+Restored 1 cheat.	チートを 1 件復元しました。
+Restored %1 cheats.	チートを %1 件復元しました。
+Looking for cheats	チートを検索中
+Options	オプション
+Add a cheat	チートを追加
+The cheats couldn't be saved. They'll be here until the game is closed.	チートを保存できませんでした。ゲームを終了するまでここに残ります。
+Delete "%1"?	「%1」を削除しますか？
+Cheats you added or imported can't be restored.	自分で追加またはインポートしたチートは復元できません。
+Restore RetroArch cheats brings back the deleted ones.	RetroArch のチートを復元すると、削除したものが戻ります。
+Name of the cheat	チートの名前
+Its code, with + between lines	コード（行の間は + で区切る）
+This cheat is already here.	このチートはすでにあります。
+FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo にこのゲームのチートがないか、起動時にダウンロードできませんでした。
+Continue	続ける
+Games you haven't played, others each day	まだ遊んでいないゲーム（毎日変わります）
+Space	スペース
+Clear	消去
+1 game	1 本のゲーム
+%1 games	%1 本のゲーム
+Search your games	ゲームを検索
+No games with that name	その名前のゲームはありません
+Type	入力
+Change	変更
+Choose	選択
+Favorite	お気に入り
+View	表示
+Open	開く
+All games	すべてのゲーム
+They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	ゲームの再起動が必要です。Vulkan を使えないコアは、システムが選ぶカードで OpenGL を使います。
+Cross	バツ
+Circle	マル
+Square	シカク
+Triangle	サンカク
+The language changes the next time NeoBandit starts.	言語は次回 NeoBandit を起動したときに変わります。
+App color	アプリの色
+Tint the background with the app color	背景をアプリの色で染める
+When the app starts	アプリの起動時
+Start in the full screen UI	全画面インターフェースで起動
+Open the last game when the app starts	アプリの起動時に最後のゲームを開く
+Screenshots	スクリーンショット
+Folder for screenshots	スクリーンショットのフォルダ
+Use the default folder	既定のフォルダを使う
+Updates	アップデート
+Check now	今すぐ確認
+Reset all settings	すべての設定をリセット
+Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	操作と機種の設定も含め、すべての設定を既定に戻しますか？\n\nゲームフォルダ、お気に入り、プレイ時間、セーブ、カバーは残ります。
+Games folders	ゲームフォルダ
+Remove this folder?	このフォルダを外しますか？
+Removing a folder here doesn't delete any file, and favorites and play time are kept.	ここからフォルダを外してもファイルは削除されず、お気に入りとプレイ時間も残ります。
+Remove	外す
+Add a folder	フォルダを追加
+Choose your games folder	ゲームフォルダを選択
+Look for new games	新しいゲームを検索
+Rebuild the library	ライブラリを再構築
+Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	%1 とその中のフォルダにあるゲームも見つかります。機種名のフォルダ（「PSX」「Dreamcast」「FBNeo」など）にあるものは必ず認識されます。
+Artwork	アートワーク
+Download it as games are shown	ゲームの表示に合わせてダウンロード
+Download all artwork	すべてのアートワークをダウンロード
+Downloading artwork	アートワークをダウンロード中
+Download all cheats	すべてのチートをダウンロード
+Filter and artwork of each system	機種ごとのフィルターとアートワーク
+Filter and artwork	フィルターとアートワーク
+From other emulators	ほかのエミュレーターから
+Import saves	セーブをインポート
+The other emulator's folder, or a ZIP file	ほかのエミュレーターのフォルダ、または ZIP ファイル
+Import RetroArch artwork	RetroArch のアートワークをインポート
+BIOS files	BIOS ファイル
+Picture	画面
+Graphics	グラフィック
+Graphics API	グラフィック API
+Automatic	自動
+Graphics card	グラフィックカード
+Frame rate	フレームレート
+Max FPS	最大 FPS
+Place of the FPS	FPS の位置
+Sound	音声
+%1 (not connected)	%1（未接続）
+For Nintendo DS games. They only hear it while you hold L2.	ニンテンドー DS のゲーム用。L2 を押している間だけ聞こえます。
+Games continue from where you left them. What you save inside the game is always kept.	ゲームは前回の続きから始まります。ゲーム内でセーブしたものは常に残ります。
+Every %1 minutes	%1 分ごと
+While playing	プレイ中
+Other	その他
+Pause on focus loss	ほかのウィンドウに切り替えたら一時停止
+Default is the filter in Video and sound, and the artwork in Library.	「デフォルト」は、映像と音声のフィルターとライブラリのアートワークです。
+It has none.	ありません。
+Delete the shader cache	シェーダーキャッシュを削除
+The shader cache couldn't be deleted:	シェーダーキャッシュを削除できませんでした:
+Close the game to delete it.	削除するにはゲームを終了してください。
+Reset this system	この機種をリセット
+Set the core settings of %1 back to their defaults?	%1 のコア設定を既定に戻しますか？
+Smooth	なめらか
+Sharp	くっきり
+Keep it	残す
+Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	%1 またはいずれかのゲームフォルダに置いてから、新しいゲームを検索してください。必要なのは一部の機種だけです。
+Who plays with what	だれが何で遊ぶか
+Player %1	プレイヤー %1
+Not used	使わない
+Automatic: not used	自動: 使わない
+Automatic: player %1	自動: プレイヤー %1
+Keyboard	キーボード
+Buttons in games	ゲームでのボタン
+Strength	強さ
+Touch controls	タッチ操作
+Show them when the screen is touched	画面に触れたときに表示
+Leave empty	空にする
+Reset keyboard	キーボードをリセット
+Reset gamepad	コントローラーをリセット
+Reset %1?	%1 をリセットしますか？
+Every button goes back to its default.	すべてのボタンが既定に戻ります。
+Press the key for %1	%1 のキーを押してください
+Esc leaves it as it was.	Esc で元のままにします。
+Press the gamepad's button for %1, or move its stick.	%1 のボタンを押すか、スティックを動かしてください。
+After a few seconds it stays as it was.	数秒たつと元のままになります。
+%1 is now %2	%1 は %2 になりました
+%1 is now %2, and no longer %3	%1 は %3 ではなく %2 になりました
+This copy of NeoBandit was built without Google Drive.	この NeoBandit は Google ドライブなしでビルドされています。
+Last sync: %1	最後の同期: %1
+Not synced yet	まだ同期していません
+Unlink	リンク解除
+Link	リンク
+Stop syncing with Google Drive on this computer?\n\nNo save is deleted, here or there, and your other devices stay linked.	このコンピューターで Google ドライブとの同期をやめますか？\n\nこちらでもドライブでもセーブは削除されず、ほかの端末のリンクもそのままです。
+Answer Google's question in your browser. It needs a mouse or a keyboard.	ブラウザで Google の質問に答えてください。マウスかキーボードが必要です。
+Linked	リンク済み
+Linked to %1	%1 にリンク済み
+Your saves, on every device linked to the same account. It opens your browser.	同じアカウントにリンクしたすべての端末でセーブを使えます。ブラウザが開きます。
+Sync now	今すぐ同期
+Syncing: %1 of %2	同期中: %1 / %2
+Syncing	同期中
+When the app starts, and before and after each game.	アプリの起動時と、各ゲームの前後。
+When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	間に同期せず 2 台の端末で遊んだ場合は新しいセーブが優先され、もう一方は末尾に .backup1 を付けて隣に残ります。
+They only load where the core has the same version.	コアのバージョンが同じ場合だけロードできます。
+Version %1	バージョン %1
+Credits and licenses	クレジットとライセンス
+Up	上
+Down	下
+Left	左
+Right	右
+A on Nintendo 64	Nintendo 64 の A
+B on Nintendo 64	Nintendo 64 の B
+Z on Nintendo 64	Nintendo 64 の Z
+Fast-forward (hold)	早送り（押している間）
+Fast-forward on/off	早送りのオン/オフ
+Turbo (hold)	連射（押している間）
+Next state slot	次の状態スロット
+Screenshot	スクリーンショット
+Next video filter	次の映像フィルター
+Pause	一時停止
+Next disc	次のディスク
+Full screen	全画面
+Key %1	キー %1
+Left stick right	左スティック右
+Left stick left	左スティック左
+Left stick down	左スティック下
+Left stick up	左スティック上
+Right stick right	右スティック右
+Right stick left	右スティック左
+Right stick down	右スティック下
+Right stick up	右スティック上
+Left trigger	左トリガー
+Right trigger	右トリガー
+Bottom (A, ✕)	下（A、✕）
+Right (B, ○)	右（B、○）
+Left (X, □)	左（X、□）
+Top (Y, △)	上（Y、△）
+Back, Share	Back、Share
+Guide, PS	Guide、PS
+Start, Options	Start、Options
+Left stick press	左スティック押し込み
+Right stick press	右スティック押し込み
+Left shoulder	左ショルダー
+Right shoulder	右ショルダー
+D-pad up	十字キー上
+D-pad down	十字キー下
+D-pad left	十字キー左
+D-pad right	十字キー右
+Right paddle 1	右パドル 1
+Left paddle 1	左パドル 1
+Right paddle 2	右パドル 2
+Left paddle 2	左パドル 2
+Touchpad press	タッチパッド押し込み
+Button %1	ボタン %1
+Add	追加
+Brings back the database's cheats you deleted. Yours aren't touched.	削除したデータベースのチートを戻します。自分のチートは変わりません。
+Find more on GameHacking.org	GameHacking.org でもっと探す
+Delete the %1 selected cheats?	選択した %1 件のチートを削除しますか？
+Import cheats	チートをインポート
+All files	すべてのファイル
+This file can't be read: %1	このファイルは読めません: %1
+No valid cheat codes found in this file.	このファイルに有効なチートコードはありません。
+No new cheats found in this file.	このファイルに新しいチートはありません。
+Imported 1 cheat.	チートを 1 件インポートしました。
+Imported %1 cheats.	チートを %1 件インポートしました。
+Skipped %1 that aren't valid codes.	無効なコード %1 件をスキップしました。
+Export cheats	チートをエクスポート
+Cheats exported.	チートをエクスポートしました。
+The cheats couldn't be exported: %1	チートをエクスポートできませんでした: %1
+This game's cheats file can't be read:	このゲームのチートファイルは読めません:
+The cheats aren't in the database any more.	チートはもうデータベースにありません。
+The cheats for this game couldn't be downloaded. Check your connection and try again.	このゲームのチートをダウンロードできませんでした。接続を確認して、もう一度お試しください。
+Gamepad	コントローラー
+Turbo on: %1	連射オン: %1
+Turbo off: %1	連射オフ: %1
+%1 connected	%1 を接続しました
+%1 disconnected	%1 の接続が切れました
+Insert coin	コインを入れる
+Microphone	マイク
+Close the console	本体を閉じる
+Button	ボタン
+Buttons	ボタン
+D-pad	十字キー
+Left stick	左スティック
+Left stick, which moves the d-pad here	左スティック（ここでは十字キーを動かします）
+C buttons	C ボタン
+Right stick	右スティック
+Keys on PlayStation and PSP	PlayStation と PSP のキー
+Keys on Nintendo 64	Nintendo 64 のキー
+Game	ゲーム
+Save states	保存した状態
+Picture and sound	画面と音声
+Touch screen	タッチ画面
+Mouse	マウス
+On consoles without a stick, the left stick's keys move the d-pad.	スティックのない機種では、左スティックのキーで十字キーを動かします。
+DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	DOS のゲームには全画面以外のすべてのキーが送られます。アプリのキーは Ctrl を押しながら使います（メニューは Ctrl+F1）。
+Change them in Tools > Settings > Controls.	ツール > 設定 > 操作 で変更できます。
+Any console	すべての機種
+Names as on	名前の表示
+Set every key back to its default, the shortcuts' too?	ショートカットも含め、すべてのキーを既定に戻しますか？
+Set every button of %1 back to its default, the shortcuts' too?	ショートカットも含め、%1 のすべてのボタンを既定に戻しますか？
+The keyboard has its default keys again.	キーボードを既定のキーに戻しました。
+The gamepad has its default buttons again.	コントローラーを既定のボタンに戻しました。
+Shortcuts	ショートカット
+Players	プレイヤー
+not used	使わない
+player %1	プレイヤー %1
+No gamepad connected	コントローラーが接続されていません
+Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	クリックしてから、割り当てるキーを押します。Shift+クリックで 2 つ目を追加、右クリックでなしにします。
+Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	キーはどの機種でも同じで、名前だけが変わります。PlayStation と PSP には ✕ ○ □ △ の、Nintendo 64 には A、B、Z の専用キーがあります。
+What the app does while you play.	プレイ中のアプリの操作です。
+This console doesn't have it	この機種にはありません
+%1 has no key now.	%1 のキーをなくしました。
+%1 has no gamepad button now.	%1 のコントローラーボタンをなくしました。
+This key can't be used. Press another, or Esc.	このキーは使えません。別のキーか Esc を押してください。
+Ctrl and Alt are for the menus. Press another key, or Esc.	Ctrl と Alt はメニュー用です。別のキーか Esc を押してください。
+NeoBandit can't write to %1	NeoBandit は %1 に書き込めません
+Remove favorite	お気に入りから削除
+The browser couldn't be opened.	ブラウザを開けませんでした。
+Google Drive wasn't linked.	Google ドライブはリンクされませんでした。
+Done.	完了。
+You can close this page and go back to NeoBandit.	このページを閉じて NeoBandit に戻れます。
+Google didn't give access: %1	Google がアクセスを許可しませんでした: %1
+Google Drive's answer wasn't understood.	Google ドライブの応答を理解できませんでした。
+Google's answer wasn't understood.	Google の応答を理解できませんでした。
+Google asks you to link your account again.	Google がアカウントの再リンクを求めています。
+This file can't be opened:	このファイルは開けません:
+This zip is damaged:	この zip は壊れています:
+The game couldn't be taken out of this zip:	この zip からゲームを取り出せませんでした:
+This isn't a game NeoBandit can open:	NeoBandit はこのゲームを開けません:
+No core for %1	%1 のコアがありません
+%1 min	%1 分
+%1 h %2 min	%1 時間 %2 分
+Last played %1	最後のプレイ: %1
+Played %1	プレイ時間: %1
+Downloading	ダウンロード中
+Gamepad test	コントローラーのテスト
+Connect a gamepad to try it here	コントローラーを接続すると、ここで試せます
+Keyboard %1	キーボード %1
+Your saves and settings are in this folder until it can:	それまで、セーブと設定はこのフォルダにあります:
+It starts again, as if it was turned off and on. What you haven't saved will be lost.	電源を入れ直したように最初から始まります。保存していないものは失われます。
+Grid of covers	カバーのグリッド
+Details next to the list	リストの横に詳細
+The full screen UI can't be drawn on this computer. The log says why.	このコンピューターでは全画面インターフェースを表示できません。理由はログにあります。
+This folder can't be read: %1	このフォルダは読めません: %1
+The cheats couldn't be downloaded. Is there a connection?	チートをダウンロードできませんでした。接続していますか？
+The cheats are downloaded	チートをダウンロードしました
+Google Drive couldn't be synced: %1	Google ドライブと同期できませんでした: %1
+Google Drive: %1 files couldn't be synced. The log says why.	Google ドライブ: %1 個のファイルを同期できませんでした。理由はログにあります。
+Google Drive: %1 sent, %2 received	Google ドライブ: 送信 %1、受信 %2
+Google Drive couldn't be linked:	Google ドライブをリンクできませんでした:
+This is the latest version.	最新バージョンです。
+NeoBandit %1 is available	NeoBandit %1 が公開されています
+Open its page to download it? It opens your browser.	ダウンロードページを開きますか？ブラウザが開きます。
+Open its page	ページを開く
+Open its page to download it?	ダウンロードページを開きますか？
+Updates couldn't be checked:	アップデートを確認できませんでした:
+File	ファイル
+Open game	ゲームを開く
+Recent games	最近のゲーム
+Add games folder	ゲームフォルダを追加
+Rescan library	ライブラリを更新
+Saves from a folder	フォルダのセーブ
+Choose the other emulator's folder, or the one with its saves	ほかのエミュレーターのフォルダ、またはセーブのあるフォルダを選択
+Saves from a ZIP file	ZIP ファイルのセーブ
+Choose the ZIP file with the saves	セーブの入った ZIP ファイルを選択
+ZIP files	ZIP ファイル
+RetroArch artwork	RetroArch のアートワーク
+Open the NeoBandit folder	NeoBandit フォルダを開く
+State %1	状態 %1
+Next	次へ
+Bigger covers	カバーを大きく
+Smaller covers	カバーを小さく
+Toolbar	ツールバー
+Full screen UI	全画面インターフェース
+Tools	ツール
+Rebuild library	ライブラリを再構築
+Keys	キー
+Show the log	ログを表示
+None yet	まだありません
+Play a game from anywhere	好きな場所のゲームを遊ぶ
+Start the game again	ゲームを最初から始める
+Change the disc	ディスクを交換
+Fast	高速
+Filter	フィルター
+Keys and gamepad buttons	キーとコントローラーのボタン
+Most played	よく遊ぶゲーム
+Size of the covers	カバーの大きさ
+Choose the folder with your games, or put them in this one:	ゲームのフォルダを選ぶか、このフォルダに入れてください:
+Dropping a game here plays it.	ここにゲームをドロップすると遊べます。
+No games were found in your folders.	フォルダにゲームが見つかりませんでした。
+Nothing matches "%1".	「%1」に一致するものはありません。
+Nothing here yet.	まだ何もありません。
+Play %1	%1 をプレイ
+Play the last game again	最後のゲームをもう一度遊ぶ
+Every game is checked again, which can take a while. Favorites, play time and saves are kept.	すべてのゲームを調べ直すため、時間がかかることがあります。お気に入り、プレイ時間、セーブは残ります。
+Rebuild the library?	ライブラリを再構築しますか？
+Rebuild	再構築
+Close the game first: its saves are synced when it ends.	先にゲームを終了してください。セーブは終了時に同期されます。
+Skip	スキップ
+Choose RetroArch's folder, or its thumbnails folder	RetroArch のフォルダ、またはそのサムネイルのフォルダを選択
+Importing artwork	アートワークをインポート中
+There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	そのフォルダに RetroArch のアートワークはありません。RetroArch の「thumbnails」フォルダにあります。
+Imported 1 picture.	画像を 1 枚インポートしました。
+Imported %1 pictures.	画像を %1 枚インポートしました。
+%1 were already here, and weren't replaced.	%1 枚はすでにあるため、置き換えませんでした。
+%1 couldn't be copied. Is the disk full?	%1 枚をコピーできませんでした。ディスクがいっぱいですか？
+Close the game first.	先にゲームを終了してください。
+What they replace is kept next to them, as ".backup1".	置き換えられたものは「.backup1」として隣に残ります。
+Import the saves and states in this place?	この場所のセーブと状態をインポートしますか？
+Some saves couldn't be written. Is the disk full?	一部のセーブを書き込めませんでした。ディスクがいっぱいですか？
+No saves were imported.	インポートしたセーブはありません。
+Imported: %1 saves and %2 states.	インポート完了: セーブ %1、状態 %2。
+%1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 個のファイルは機種が不明です。機種名のフォルダ（「gba」「psx」など）に入れてください。
+%1 files were skipped: older copies, or a format that can't be used.	%1 個のファイルをスキップしました。古いコピーか、使えない形式です。
+The saves they replaced are kept next to them, as ".backup1".	置き換えたセーブは「.backup1」として隣に残ります。
+State slot for gamepads	コントローラーの状態スロット
+State slot for %1	%1 の状態スロット
+Cheats changed	チートを変更しました
+Cheats off	チートオフ
+Cheats on: %1	チートオン: %1
+Show in its folder	フォルダに表示
+It's saved first, and continues from here the next time.	先に保存され、次回はここから続きます。
+What you haven't saved will be lost.	保存していないものは失われます。
+Close %1?	%1 を終了しますか？
+Getting your saves from Google Drive	Google ドライブからセーブを取得中
+Waiting for Google Drive	Google ドライブを待っています
+Starting %1	%1 を起動中
+Menu	メニュー
+Leave full screen	全画面を終了
+Which system is this game for?	このゲームはどの機種のものですか？
+Games in a folder named after their system ("PSX", "Dreamcast") open without asking.	機種名のフォルダ（「PSX」「Dreamcast」など）にあるゲームは、確認なしで開きます。
+State slot %1	状態スロット %1
+This game has a single disc	このゲームのディスクは 1 枚だけです
+This system has no fast-forward	この機種では早送りできません
+Sound on	音声オン
+Earlier autosave %1	以前の自動セーブ %1
+Only for %1	%1 のみ
+Looking for games: %1	ゲームを検索中: %1
+Syncing with Google Drive	Google ドライブと同期中
+Downloading cheats: %1 of %2	チートをダウンロード中: %1 / %2
+Downloading covers: %1 of %2	カバーをダウンロード中: %1 / %2
+The game isn't answering. Close it without saving?	ゲームが応答しません。保存せずに終了しますか？
+Sending your saves to Google Drive	Google ドライブへセーブを送信中
+Add to %1	%1 に追加
+Open in %1	%1 で開く
+The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	グラフィックカードのドライバーが停止したため、ゲームを終了しました。\nまた起きる場合は、ドライバーを更新するか、設定の映像と音声でゲームの描画方法を変えてください。
+Saved state %1	状態 %1 を保存しました
+State not saved	状態は保存されませんでした
+Loaded earlier autosave %1	以前の自動セーブ %1 をロードしました
+Earlier autosave %1 can't be loaded	以前の自動セーブ %1 をロードできません
+Loaded autosave	自動セーブをロードしました
+Loaded state %1	状態 %1 をロードしました
+State %1 can't be loaded	状態 %1 をロードできません
+Screenshot saved	スクリーンショットを保存しました
+The screenshot couldn't be saved	スクリーンショットを保存できませんでした
+Starting	起動中
+Choosing OpenGL in Settings, Video and sound may help.	設定の映像と音声で OpenGL を選ぶと直ることがあります。
+This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	このコンピューターのグラフィックドライバーは OpenGL 3 に対応していません。\nドライバーを更新すると直ることがあります。
+The graphics card's driver crashed, and the game was opened again	グラフィックカードのドライバーが停止し、ゲームを開き直しました
+The graphics card's driver crashed, but the game goes on	グラフィックカードのドライバーが停止しましたが、ゲームは続いています
+Paused	一時停止中
+Sound off	音声オフ
+Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	コントローラーのボタンかキーボードのキーを押すと、どれか分かります。複数を同じプレイヤーにできます。
+Press a button on a gamepad to see which one it is. Several can be the same player.	コントローラーのボタンを押すと、どれか分かります。複数を同じプレイヤーにできます。
+Keyboards	キーボード
+As above	上と同じ
+This game needs BIOS files:	このゲームには BIOS ファイルが必要です:
+Put them in	置き場所:
+This game couldn't be started:	このゲームを起動できませんでした:
+The core is missing: %1	コアがありません: %1
+The game's save couldn't be written!	ゲームのセーブを書き込めませんでした！
+The game's save isn't the autosave's: starting from the save	ゲームのセーブが自動セーブと違うため、セーブから始めます
+The autosave kept crashing: loading an older one	自動セーブで停止し続けたため、古いものをロードします
+The autosave kept crashing: starting without it	自動セーブで停止し続けたため、使わずに始めます
+Continuing from your autosave	自動セーブの続きから
+Scale2x	Scale2x
+Medium	中
+Same as screen	画面と同じ
+FPS and speed	FPS と速度
+When a gamepad is on	コントローラーがオンのとき
+Found	あり
+Not needed	不要
+Required	必須
+Recommended	推奨
+Optional	任意
+Add folder	フォルダを追加
+Each system can have artwork of its own, in Filter and artwork.	フィルターとアートワークで、機種ごとに変えられます。
+For every game at once	すべてのゲームを一度に
+Download artwork	アートワークをダウンロード
+Download cheats	チートをダウンロード
+Choose the folder for screenshots	スクリーンショットのフォルダを選択
+Screenshots folder	スクリーンショットのフォルダ
+Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	同じアカウントにリンクしたすべての端末でセーブを使えます（Android アプリも同じ）。ドライブ内の NeoBandit の隠しフォルダにあり、アプリが見られるのはそこだけです。
+When	タイミング
+Answer Google's question in your browser.	ブラウザで Google の質問に答えてください。
+Not linked.	リンクしていません。
+Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	ゲームは前回の続きから始まります。オフにすると最初から始まります。ゲーム内でセーブしたものは常に残ります。
+Gamepad rumble	コントローラーの振動
+Window	ウィンドウ
+Start games in full screen	ゲームを全画面で始める
+They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	キーやコントローラーを使うと隠れます。大きさと位置は、ゲームのメニューの「タッチ操作を編集」で変えられます。
+Each system can have a filter of its own, in Filter and artwork.	フィルターとアートワークで、機種ごとに変えられます。
+On the keyboard: %1.	キーボードでは %1。
+In Core settings it can stay on, or be a pretend one that blows.	コア設定で、常にオンにしたり、息を吹きかける擬似マイクにしたりできます。
+Reset all video filters	すべての映像フィルターをリセット
+Set the video filter of every system back to Default?	すべての機種の映像フィルターを「デフォルト」に戻しますか？
+Reset all artwork types	すべてのアートワークの種類をリセット
+Set the artwork type of every system back to Default?	すべての機種のアートワークの種類を「デフォルト」に戻しますか？
+Reset every system	すべての機種をリセット
+Set the core settings of every system back to their defaults?	すべての機種のコア設定を既定に戻しますか？
+Delete the shader cache (%1)	シェーダーキャッシュを削除（%1）
+The shader cache is empty	シェーダーキャッシュは空です
+Open the BIOS folder	BIOS フォルダを開く
+Right-click the autosave for the earlier ones.	以前のものは、自動セーブを右クリックすると表示されます。
+Arcade and Neo Geo	アーケードとネオジオ
+Arcade	アーケード
+DOS computers	DOS パソコン
+Others	その他
+By	作者
+For	対象
+Description	説明
+30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 は軽く、バッテリーを節約します。これらの機種のゲームは 60 を超えず（一部は 75）、早送りの表示も最大 60 です。ゲームの速度は変わりません。

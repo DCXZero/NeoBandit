@@ -12,6 +12,7 @@
 #include "card.h"
 #include "settings.h"
 #include "texts.h"
+#include "translate.h"
 
 namespace app {
 
@@ -20,7 +21,7 @@ namespace touch = lemuroid::touch;
 TouchDialog::TouchDialog(Settings& settings, const lemuroid::catalog::ControllerConfig& controller, touch::Orientation orientation, bool fastForwards, QWidget* parent)
         : QDialog(parent), settings(settings), key(QString::fromStdString(touch::preferenceKey(controller.touchControllerId, orientation))),
           now(settings.touchPlace(key)) {
-    setWindowTitle(EDIT_TOUCH);
+    setWindowTitle(tl(EDIT_TOUCH));
     auto* card = new Card;
     std::vector<std::pair<QSlider*, float touch::Settings::*>> sliders;
     const auto add = [&](const char* name, float touch::Settings::*value, float least = 0) {
@@ -52,7 +53,7 @@ TouchDialog::TouchDialog(Settings& settings, const lemuroid::catalog::Controller
     if (fastForwards) check("settings_title_fast_forward_button", settings.touchFastForward(), &Settings::setTouchFastForward);
     check("settings_title_turbo_button", settings.touchTurbo(), &Settings::setTouchTurbo);
 
-    auto* reset = new QPushButton("Reset");
+    auto* reset = new QPushButton(tl("Reset"));
     reset->setAutoDefault(false);
     connect(reset, &QPushButton::clicked, this, [this, sliders] {
         now = touch::defaultSettings(0, 0, 0);
@@ -63,7 +64,7 @@ TouchDialog::TouchDialog(Settings& settings, const lemuroid::catalog::Controller
         this->settings.setTouchPlace(key, now);
         emit changed();
     });
-    auto* done = new QPushButton("Done");
+    auto* done = new QPushButton(tl("Done"));
     done->setDefault(true);
     connect(done, &QPushButton::clicked, this, &QDialog::accept);
     auto* buttons = new QHBoxLayout;

@@ -8,6 +8,8 @@
 #include <QHash>
 #include <QXmlStreamReader>
 
+#include "translate.h"
+
 namespace app {
 
 namespace {
@@ -28,10 +30,11 @@ QString unescaped(QString text) {
     return result;
 }
 
-QHash<QString, QString> load() {
+/** [language]: a folder of them; empty: the English ones. */
+QHash<QString, QString> load(const QString& language) {
     QHash<QString, QString> texts;
-    for (const auto* name : {":/texts/systems.xml", ":/texts/shared.xml", ":/texts/app.xml"}) {
-        QFile file(name);
+    for (const auto* name : {"systems.xml", "shared.xml", "app.xml"}) {
+        QFile file(":/texts/" + language + (language.isEmpty() ? "" : "/") + name);
         if (!file.open(QIODevice::ReadOnly)) continue;
         QXmlStreamReader xml(&file);
         while (!xml.atEnd()) {
@@ -45,8 +48,22 @@ QHash<QString, QString> load() {
 
 } // namespace
 
+QHash<QString, QString> translatedTexts() {
+    const auto english = load({}), translated = load(languageInUse());
+    QHash<QString, QString> result;
+    // The same one of two with the same English text, every time.
+    auto ids = translated.keys();
+    std::ranges::sort(ids);
+    for (const auto& id : ids) if (const auto from = english.value(id); !from.isEmpty() && !result.contains(from)) result.insert(from, translated.value(id));
+    return result;
+}
+
 QString text(const std::string& id) {
-    static const auto texts = load();
+    static const auto texts = [] {
+        auto all = load({});
+        if (languageInUse() != "en") all.insert(load(languageInUse()));
+        return all;
+    }();
     return texts.value(QString::fromStdString(id));
 }
 
@@ -72,11 +89,11 @@ QString fullSystemName(const lemuroid::catalog::GameSystem& system) {
         {"NES", "Nintendo Entertainment System (NES) / Famicom"}, {"SNES", "Super Nintendo Entertainment System (SNES) / Super Famicom"},
         {"PSP", "PlayStation Portable (PSP)"},
         {"SG1000", "Sega SG-1000"}, {"GENESIS", "Sega Genesis / Mega Drive"}, {"SEGACD", "Sega CD / Mega-CD"}, {"DREAMCAST", "Sega Dreamcast"}, {"GG", "Sega Game Gear"},
-        {"FBNEO", "Arcade and Neo Geo"}, {"MAME2003PLUS", "Arcade"},
-        {"PC_ENGINE", "PC Engine / TurboGrafx-16"}, {"INTELLIVISION", "Mattel Intellivision"}, {"DOS", "DOS computers"},
+        {"FBNEO", later("Arcade and Neo Geo")}, {"MAME2003PLUS", later("Arcade")},
+        {"PC_ENGINE", "PC Engine / TurboGrafx-16"}, {"INTELLIVISION", "Mattel Intellivision"}, {"DOS", later("DOS computers")},
     };
     auto name = names.value(QString::fromStdString(system.id));
-    return name.isEmpty() ? systemName(system) : name;
+    return name.isEmpty() ? systemName(system) : tl(name);
 }
 
 QString coreTitle(const lemuroid::catalog::GameSystem& system) {
@@ -104,7 +121,7 @@ QString systemGroup(const lemuroid::catalog::GameSystem& system) {
 }
 
 QString groupName(const QString& group) {
-    if (group == "arcade") return "Arcade";
+    if (group == "arcade") return tl("Arcade");
     for (const auto* system : lemuroid::catalog::visibleSystems()) {
         if (systemGroup(*system) == group) return systemName(*system);
     }
@@ -117,10 +134,10 @@ const std::vector<Maker>& systemsByMaker() {
             {"Nintendo", {"NES", "SNES", "N64", "VIRTUALBOY", "GB", "GBC", "GBA", "NDS", "NINTENDO_3DS", "POKEMINI"}},
             {"Sony", {"PSX", "PSP"}},
             {"Sega", {"SG1000", "SMS", "GENESIS", "SEGACD", "SEGA32X", "DREAMCAST", "GG"}},
-            {"Arcade", {"FBNEO", "MAME2003PLUS"}},
+            {later("Arcade"), {"FBNEO", "MAME2003PLUS"}},
             {"SNK", {"NEOGEOCD", "NGP", "NGC"}},
             {"Atari", {"ATARI2600", "ATARI5200", "ATARI7800", "LYNX"}},
-            {"Others", {"PC_ENGINE", "WS", "WSC", "COLECOVISION", "INTELLIVISION", "VECTREX", "DOS"}},
+            {later("Others"), {"PC_ENGINE", "WS", "WSC", "COLECOVISION", "INTELLIVISION", "VECTREX", "DOS"}},
         };
         auto left = lemuroid::catalog::visibleSystems();
         std::vector<Maker> makers;

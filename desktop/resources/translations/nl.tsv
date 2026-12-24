@@ -1,0 +1,502 @@
+Undo	Ongedaan maken
+Redo	Opnieuw
+Cut	Knippen
+Copy	Kopiëren
+Paste	Plakken
+Delete	Verwijderen
+Select All	Alles selecteren
+About NeoBandit	Over NeoBandit
+Version %1 (test version)	Versie %1 (testversie)
+Copy the version, to report a problem	De versie kopiëren, om een probleem te melden
+A light emulator for many systems. Free software, under the GNU General Public License version 3.	Een lichte emulator voor veel systemen. Vrije software, onder de GNU General Public License versie 3.
+Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.	Gebaseerd op Lemuroid, van Filippo Scognamiglio (Swordfish90). De emulators zijn de cores van libretro, van hun eigen makers.
+Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.	Niet verbonden aan de makers van de systemen die het emuleert. Hun namen zijn merken van hun eigenaren. Games en BIOS-bestanden zijn niet inbegrepen.
+License	Licentie
+Project	Project
+Used for	Gebruikt voor
+Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Dank aan iedereen achter deze projecten. Zonder hen zou NeoBandit niet bestaan.
+System	Systeem
+Core	Core
+Open its games folder:	De gamemap ervan openen:
+Emulated systems	Geëmuleerde systemen
+Every system NeoBandit plays, and the core that emulates it.	Elk systeem dat NeoBandit speelt, en de core die het emuleert.
+Video and sound	Beeld en geluid
+Looking for games	Games zoeken
+Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Welkom bij NeoBandit. Kies de map met je games in Instellingen, Bibliotheek.
+No games were found in your folders. You can add another one in Settings, Library.	Geen games gevonden in je mappen. Je kunt een andere toevoegen in Instellingen, Bibliotheek.
+Added to favorites	Toegevoegd aan favorieten
+Removed from favorites	Verwijderd uit favorieten
+Desktop version	Desktopversie
+Close NeoBandit	NeoBandit sluiten
+This game isn't there any more	Deze game is er niet meer
+Play	Spelen
+Restart from the beginning	Opnieuw vanaf het begin
+Name of %1	Naam van %1
+Artwork for %1	Afbeelding voor %1
+This picture can't be used:	Deze afbeelding kan niet worden gebruikt:
+Documents	Documenten
+Downloads	Downloads
+Pictures	Afbeeldingen
+Disk	Schijf
+Choose this folder	Deze map kiezen
+Save state	State opslaan
+Load state	State laden
+Disc	Disc
+Save a screenshot	Schermafbeelding opslaan
+Edit touch controls	Aanraakbesturing bewerken
+Reset the game	De game resetten
+Close game	Game sluiten
+Close the game	De game sluiten
+Disc %1	Disc %1
+The core of %1 has no cheats.	De core van %1 heeft geen cheats.
+All of RetroArch's cheats are already here.	Alle cheats van RetroArch staan hier al.
+Restored 1 cheat.	1 cheat hersteld.
+Restored %1 cheats.	%1 cheats hersteld.
+Looking for cheats	Cheats zoeken
+Options	Opties
+Add a cheat	Cheat toevoegen
+The cheats couldn't be saved. They'll be here until the game is closed.	De cheats konden niet worden opgeslagen. Ze blijven hier tot de game wordt gesloten.
+Delete "%1"?	"%1" verwijderen?
+Cheats you added or imported can't be restored.	Cheats die je hebt toegevoegd of geïmporteerd kunnen niet worden hersteld.
+Restore RetroArch cheats brings back the deleted ones.	RetroArch-cheats herstellen brengt de verwijderde terug.
+Name of the cheat	Naam van de cheat
+Its code, with + between lines	De code, met + tussen de regels
+This cheat is already here.	Deze cheat staat hier al.
+FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo heeft geen cheats voor deze game, of ze konden bij het starten niet worden gedownload.
+Continue	Doorgaan
+Games you haven't played, others each day	Games die je nog niet hebt gespeeld, elke dag andere
+Space	Spatie
+Clear	Wissen
+1 game	1 game
+%1 games	%1 games
+Search your games	Je games doorzoeken
+No games with that name	Geen games met die naam
+Type	Typen
+Change	Wijzigen
+Choose	Kiezen
+Favorite	Favoriet
+View	Weergave
+Open	Openen
+All games	Alle games
+They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Hiervoor moet de game opnieuw starten. Cores die Vulkan niet kunnen gebruiken, gebruiken nog steeds OpenGL, op de kaart die het systeem kiest.
+Cross	Kruisje
+Circle	Rondje
+Square	Vierkantje
+Triangle	Driehoekje
+The language changes the next time NeoBandit starts.	De taal verandert de volgende keer dat NeoBandit start.
+App color	Appkleur
+Tint the background with the app color	De achtergrond tinten met de appkleur
+When the app starts	Als de app start
+Start in the full screen UI	Starten in de volledig-schermweergave
+Open the last game when the app starts	De laatste game openen als de app start
+Screenshots	Schermafbeeldingen
+Folder for screenshots	Map voor schermafbeeldingen
+Use the default folder	De standaardmap gebruiken
+Updates	Updates
+Check now	Nu controleren
+Reset all settings	Alle instellingen resetten
+Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Alle instellingen terugzetten op standaard, ook die van de besturing en de systemen?\n\nJe gamemappen, favorieten, speeltijd, saves en hoesjes blijven bewaard.
+Games folders	Gamemappen
+Remove this folder?	Deze map verwijderen?
+Removing a folder here doesn't delete any file, and favorites and play time are kept.	Een map hier verwijderen wist geen bestanden, en favorieten en speeltijd blijven bewaard.
+Remove	Verwijderen uit lijst
+Add a folder	Map toevoegen
+Choose your games folder	Kies je gamemap
+Look for new games	Nieuwe games zoeken
+Rebuild the library	De bibliotheek opnieuw opbouwen
+Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Games in %1, en in mappen daarbinnen, worden ook gevonden. Die in een map met de naam van hun systeem ("PSX", "Dreamcast", "FBNeo"...) worden altijd herkend.
+Artwork	Afbeeldingen
+Download it as games are shown	Downloaden als games worden getoond
+Download all artwork	Alle afbeeldingen downloaden
+Downloading artwork	Afbeeldingen downloaden
+Download all cheats	Alle cheats downloaden
+Filter and artwork of each system	Filter en afbeeldingen per systeem
+Filter and artwork	Filter en afbeeldingen
+From other emulators	Van andere emulators
+Import saves	Saves importeren
+The other emulator's folder, or a ZIP file	De map van de andere emulator, of een ZIP-bestand
+Import RetroArch artwork	Afbeeldingen van RetroArch importeren
+BIOS files	BIOS-bestanden
+Picture	Beeld
+Graphics	Grafisch
+Graphics API	Grafische API
+Automatic	Automatisch
+Graphics card	Videokaart
+Frame rate	Beeldsnelheid
+Max FPS	Max. FPS
+Place of the FPS	Plaats van de FPS
+Sound	Geluid
+%1 (not connected)	%1 (niet verbonden)
+For Nintendo DS games. They only hear it while you hold L2.	Voor Nintendo DS-games. Ze horen het alleen terwijl je L2 vasthoudt.
+Games continue from where you left them. What you save inside the game is always kept.	Games gaan verder waar je was gebleven. Wat je in de game opslaat, blijft altijd bewaard.
+Every %1 minutes	Elke %1 minuten
+While playing	Tijdens het spelen
+Other	Overig
+Pause on focus loss	Pauzeren bij wisselen van venster
+Default is the filter in Video and sound, and the artwork in Library.	Standaard is het filter in Beeld en geluid, en de afbeelding in Bibliotheek.
+It has none.	Het heeft er geen.
+Delete the shader cache	De shadercache verwijderen
+The shader cache couldn't be deleted:	De shadercache kon niet worden verwijderd:
+Close the game to delete it.	Sluit de game om deze te verwijderen.
+Reset this system	Dit systeem resetten
+Set the core settings of %1 back to their defaults?	De core-instellingen van %1 terugzetten op standaard?
+Smooth	Vloeiend
+Sharp	Scherp
+Keep it	Behouden
+Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Zet ze in %1 of in een van je gamemappen, en zoek daarna nieuwe games. Alleen sommige systemen hebben ze nodig.
+Who plays with what	Wie waarmee speelt
+Player %1	Speler %1
+Not used	Niet gebruikt
+Automatic: not used	Automatisch: niet gebruikt
+Automatic: player %1	Automatisch: speler %1
+Keyboard	Toetsenbord
+Buttons in games	Knoppen in games
+Strength	Sterkte
+Touch controls	Aanraakbesturing
+Show them when the screen is touched	Tonen als het scherm wordt aangeraakt
+Leave empty	Leeg laten
+Reset keyboard	Toetsenbord resetten
+Reset gamepad	Gamepad resetten
+Reset %1?	%1 resetten?
+Every button goes back to its default.	Elke knop gaat terug naar standaard.
+Press the key for %1	Druk op de toets voor %1
+Esc leaves it as it was.	Esc laat het zoals het was.
+Press the gamepad's button for %1, or move its stick.	Druk op de gamepadknop voor %1, of beweeg de stick.
+After a few seconds it stays as it was.	Na een paar seconden blijft het zoals het was.
+%1 is now %2	%1 is nu %2
+%1 is now %2, and no longer %3	%1 is nu %2, en niet meer %3
+This copy of NeoBandit was built without Google Drive.	Deze kopie van NeoBandit is gebouwd zonder Google Drive.
+Last sync: %1	Laatste synchronisatie: %1
+Not synced yet	Nog niet gesynchroniseerd
+Unlink	Ontkoppelen
+Link	Koppelen
+Stop syncing with Google Drive on this computer?\n\nNo save is deleted, here or there, and your other devices stay linked.	Stoppen met synchroniseren met Google Drive op deze computer?\n\nEr wordt geen save verwijderd, hier niet en daar niet, en je andere apparaten blijven gekoppeld.
+Answer Google's question in your browser. It needs a mouse or a keyboard.	Beantwoord de vraag van Google in je browser. Daar is een muis of toetsenbord voor nodig.
+Linked	Gekoppeld
+Linked to %1	Gekoppeld aan %1
+Your saves, on every device linked to the same account. It opens your browser.	Je saves, op elk apparaat dat aan hetzelfde account is gekoppeld. Het opent je browser.
+Sync now	Nu synchroniseren
+Syncing: %1 of %2	Synchroniseren: %1 van %2
+Syncing	Synchroniseren
+When the app starts, and before and after each game.	Als de app start, en voor en na elke game.
+When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Als een game op twee apparaten is gespeeld zonder synchronisatie ertussen, wint de nieuwste save, en blijft de andere ernaast staan, eindigend op .backup1.
+They only load where the core has the same version.	Ze laden alleen waar de core dezelfde versie heeft.
+Version %1	Versie %1
+Credits and licenses	Credits en licenties
+Up	Omhoog
+Down	Omlaag
+Left	Links
+Right	Rechts
+A on Nintendo 64	A op Nintendo 64
+B on Nintendo 64	B op Nintendo 64
+Z on Nintendo 64	Z op Nintendo 64
+Fast-forward (hold)	Vooruitspoelen (ingedrukt houden)
+Fast-forward on/off	Vooruitspoelen aan/uit
+Turbo (hold)	Turbo (ingedrukt houden)
+Next state slot	Volgend stateslot
+Screenshot	Schermafbeelding
+Next video filter	Volgend videofilter
+Pause	Pauze
+Next disc	Volgende disc
+Full screen	Volledig scherm
+Key %1	Toets %1
+Left stick right	Linkerstick rechts
+Left stick left	Linkerstick links
+Left stick down	Linkerstick omlaag
+Left stick up	Linkerstick omhoog
+Right stick right	Rechterstick rechts
+Right stick left	Rechterstick links
+Right stick down	Rechterstick omlaag
+Right stick up	Rechterstick omhoog
+Left trigger	Linkertrekker
+Right trigger	Rechtertrekker
+Bottom (A, ✕)	Onder (A, ✕)
+Right (B, ○)	Rechts (B, ○)
+Left (X, □)	Links (X, □)
+Top (Y, △)	Boven (Y, △)
+Back, Share	Back, Share
+Guide, PS	Guide, PS
+Start, Options	Start, Options
+Left stick press	Linkerstick indrukken
+Right stick press	Rechterstick indrukken
+Left shoulder	Linkerschouderknop
+Right shoulder	Rechterschouderknop
+D-pad up	D-pad omhoog
+D-pad down	D-pad omlaag
+D-pad left	D-pad links
+D-pad right	D-pad rechts
+Right paddle 1	Rechterpaddle 1
+Left paddle 1	Linkerpaddle 1
+Right paddle 2	Rechterpaddle 2
+Left paddle 2	Linkerpaddle 2
+Touchpad press	Touchpad indrukken
+Button %1	Knop %1
+Add	Toevoegen
+Brings back the database's cheats you deleted. Yours aren't touched.	Brengt de cheats uit de database terug die je hebt verwijderd. Die van jou blijven ongemoeid.
+Find more on GameHacking.org	Meer vinden op GameHacking.org
+Delete the %1 selected cheats?	De %1 geselecteerde cheats verwijderen?
+Import cheats	Cheats importeren
+All files	Alle bestanden
+This file can't be read: %1	Dit bestand kan niet worden gelezen: %1
+No valid cheat codes found in this file.	Geen geldige cheatcodes in dit bestand.
+No new cheats found in this file.	Geen nieuwe cheats in dit bestand.
+Imported 1 cheat.	1 cheat geïmporteerd.
+Imported %1 cheats.	%1 cheats geïmporteerd.
+Skipped %1 that aren't valid codes.	%1 overgeslagen omdat ze niet geldig zijn.
+Export cheats	Cheats exporteren
+Cheats exported.	Cheats geëxporteerd.
+The cheats couldn't be exported: %1	De cheats konden niet worden geëxporteerd: %1
+This game's cheats file can't be read:	Het cheatbestand van deze game kan niet worden gelezen:
+The cheats aren't in the database any more.	De cheats staan niet meer in de database.
+The cheats for this game couldn't be downloaded. Check your connection and try again.	De cheats voor deze game konden niet worden gedownload. Controleer je verbinding en probeer het opnieuw.
+Gamepad	Gamepad
+Turbo on: %1	Turbo aan: %1
+Turbo off: %1	Turbo uit: %1
+%1 connected	%1 verbonden
+%1 disconnected	%1 niet meer verbonden
+Insert coin	Munt inwerpen
+Microphone	Microfoon
+Close the console	De console dichtklappen
+Button	Knop
+Buttons	Knoppen
+D-pad	D-pad
+Left stick	Linkerstick
+Left stick, which moves the d-pad here	Linkerstick, die hier de d-pad beweegt
+C buttons	C-knoppen
+Right stick	Rechterstick
+Keys on PlayStation and PSP	Toetsen op PlayStation en PSP
+Keys on Nintendo 64	Toetsen op Nintendo 64
+Game	Game
+Save states	Savestates
+Picture and sound	Beeld en geluid
+Touch screen	Aanraakscherm
+Mouse	Muis
+On consoles without a stick, the left stick's keys move the d-pad.	Op consoles zonder stick bewegen de toetsen van de linkerstick de d-pad.
+DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	DOS-games krijgen elke toets behalve die voor volledig scherm: houd Ctrl ingedrukt voor die van de app (Ctrl+F1 voor het menu).
+Change them in Tools > Settings > Controls.	Wijzig ze in Extra > Instellingen > Besturing.
+Any console	Elke console
+Names as on	Namen zoals op
+Set every key back to its default, the shortcuts' too?	Elke toets terugzetten op standaard, ook die van de sneltoetsen?
+Set every button of %1 back to its default, the shortcuts' too?	Elke knop van %1 terugzetten op standaard, ook die van de sneltoetsen?
+The keyboard has its default keys again.	Het toetsenbord heeft weer de standaardtoetsen.
+The gamepad has its default buttons again.	De gamepad heeft weer de standaardknoppen.
+Shortcuts	Sneltoetsen
+Players	Spelers
+not used	niet gebruikt
+player %1	speler %1
+No gamepad connected	Geen gamepad verbonden
+Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Klik op een knop en druk op de toets ervoor. Shift+klik voegt een tweede toe, rechtsklikken laat hem leeg.
+Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Je toetsen zijn op elke console hetzelfde, alleen de namen veranderen. PlayStation en PSP hebben eigen toetsen voor ✕ ○ □ △, en Nintendo 64 voor A, B en Z.
+What the app does while you play.	Wat de app doet terwijl je speelt.
+This console doesn't have it	Deze console heeft dit niet
+%1 has no key now.	%1 heeft nu geen toets.
+%1 has no gamepad button now.	%1 heeft nu geen gamepadknop.
+This key can't be used. Press another, or Esc.	Deze toets kan niet worden gebruikt. Druk op een andere, of op Esc.
+Ctrl and Alt are for the menus. Press another key, or Esc.	Ctrl en Alt zijn voor de menu's. Druk op een andere toets, of op Esc.
+NeoBandit can't write to %1	NeoBandit kan niet schrijven naar %1
+Remove favorite	Verwijderen uit favorieten
+The browser couldn't be opened.	De browser kon niet worden geopend.
+Google Drive wasn't linked.	Google Drive is niet gekoppeld.
+Done.	Klaar.
+You can close this page and go back to NeoBandit.	Je kunt deze pagina sluiten en teruggaan naar NeoBandit.
+Google didn't give access: %1	Google gaf geen toegang: %1
+Google Drive's answer wasn't understood.	Het antwoord van Google Drive werd niet begrepen.
+Google's answer wasn't understood.	Het antwoord van Google werd niet begrepen.
+Google asks you to link your account again.	Google vraagt je om je account opnieuw te koppelen.
+This file can't be opened:	Dit bestand kan niet worden geopend:
+This zip is damaged:	Dit zipbestand is beschadigd:
+The game couldn't be taken out of this zip:	De game kon niet uit dit zipbestand worden gehaald:
+This isn't a game NeoBandit can open:	NeoBandit kan deze game niet openen:
+No core for %1	Geen core voor %1
+%1 min	%1 min
+%1 h %2 min	%1 u %2 min
+Last played %1	Laatst gespeeld: %1
+Played %1	%1 gespeeld
+Downloading	Downloaden
+Gamepad test	Gamepadtest
+Connect a gamepad to try it here	Verbind een gamepad om hem hier te testen
+Keyboard %1	Toetsenbord %1
+Your saves and settings are in this folder until it can:	Tot dat lukt, staan je saves en instellingen in deze map:
+It starts again, as if it was turned off and on. What you haven't saved will be lost.	Hij start opnieuw, alsof hij uit en aan is gezet. Wat je niet hebt opgeslagen, gaat verloren.
+Grid of covers	Raster van hoesjes
+Details next to the list	Details naast de lijst
+The full screen UI can't be drawn on this computer. The log says why.	De volledig-schermweergave kan niet worden getoond op deze computer. Het logboek zegt waarom.
+This folder can't be read: %1	Deze map kan niet worden gelezen: %1
+The cheats couldn't be downloaded. Is there a connection?	De cheats konden niet worden gedownload. Is er verbinding?
+The cheats are downloaded	De cheats zijn gedownload
+Google Drive couldn't be synced: %1	Google Drive kon niet worden gesynchroniseerd: %1
+Google Drive: %1 files couldn't be synced. The log says why.	Google Drive: %1 bestanden konden niet worden gesynchroniseerd. Het logboek zegt waarom.
+Google Drive: %1 sent, %2 received	Google Drive: %1 verzonden, %2 ontvangen
+Google Drive couldn't be linked:	Google Drive kon niet worden gekoppeld:
+This is the latest version.	Dit is de nieuwste versie.
+NeoBandit %1 is available	NeoBandit %1 is beschikbaar
+Open its page to download it? It opens your browser.	De pagina openen om te downloaden? Het opent je browser.
+Open its page	De pagina openen
+Open its page to download it?	De pagina openen om te downloaden?
+Updates couldn't be checked:	Er kon niet op updates worden gecontroleerd:
+File	Bestand
+Open game	Game openen
+Recent games	Recente games
+Add games folder	Gamemap toevoegen
+Rescan library	Bibliotheek vernieuwen
+Saves from a folder	Saves uit een map
+Choose the other emulator's folder, or the one with its saves	Kies de map van de andere emulator, of die met de saves
+Saves from a ZIP file	Saves uit een ZIP-bestand
+Choose the ZIP file with the saves	Kies het ZIP-bestand met de saves
+ZIP files	ZIP-bestanden
+RetroArch artwork	Afbeeldingen van RetroArch
+Open the NeoBandit folder	De NeoBandit-map openen
+State %1	State %1
+Next	Volgende
+Bigger covers	Grotere hoesjes
+Smaller covers	Kleinere hoesjes
+Toolbar	Werkbalk
+Full screen UI	Volledig-schermweergave
+Tools	Extra
+Rebuild library	Bibliotheek opnieuw opbouwen
+Keys	Toetsen
+Show the log	Het logboek tonen
+None yet	Nog geen
+Play a game from anywhere	Een game van een willekeurige plek spelen
+Start the game again	De game opnieuw beginnen
+Change the disc	Van disc wisselen
+Fast	Snel
+Filter	Filter
+Keys and gamepad buttons	Toetsen en gamepadknoppen
+Most played	Meest gespeeld
+Size of the covers	Grootte van de hoesjes
+Choose the folder with your games, or put them in this one:	Kies de map met je games, of zet ze in deze:
+Dropping a game here plays it.	Sleep een game hierheen om hem te spelen.
+No games were found in your folders.	Geen games gevonden in je mappen.
+Nothing matches "%1".	Niets komt overeen met "%1".
+Nothing here yet.	Hier is nog niets.
+Play %1	%1 spelen
+Play the last game again	De laatste game weer spelen
+Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Elke game wordt opnieuw gecontroleerd, wat even kan duren. Favorieten, speeltijd en saves blijven bewaard.
+Rebuild the library?	De bibliotheek opnieuw opbouwen?
+Rebuild	Opnieuw opbouwen
+Close the game first: its saves are synced when it ends.	Sluit eerst de game: de saves worden gesynchroniseerd als hij stopt.
+Skip	Overslaan
+Choose RetroArch's folder, or its thumbnails folder	Kies de map van RetroArch, of de map met miniaturen
+Importing artwork	Afbeeldingen importeren
+There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	Er zijn geen afbeeldingen van RetroArch in die map. Ze staan in de map "thumbnails" van RetroArch.
+Imported 1 picture.	1 afbeelding geïmporteerd.
+Imported %1 pictures.	%1 afbeeldingen geïmporteerd.
+%1 were already here, and weren't replaced.	%1 stonden hier al, en zijn niet vervangen.
+%1 couldn't be copied. Is the disk full?	%1 konden niet worden gekopieerd. Is de schijf vol?
+Close the game first.	Sluit eerst de game.
+What they replace is kept next to them, as ".backup1".	Wat ze vervangen blijft ernaast staan, als ".backup1".
+Import the saves and states in this place?	De saves en states op deze plek importeren?
+Some saves couldn't be written. Is the disk full?	Sommige saves konden niet worden geschreven. Is de schijf vol?
+No saves were imported.	Er zijn geen saves geïmporteerd.
+Imported: %1 saves and %2 states.	Geïmporteerd: %1 saves en %2 states.
+%1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 bestanden horen bij geen bekend systeem: zet ze in een map met de naam ervan ("gba", "psx"...).
+%1 files were skipped: older copies, or a format that can't be used.	%1 bestanden overgeslagen: oudere kopieën, of een formaat dat niet kan worden gebruikt.
+The saves they replaced are kept next to them, as ".backup1".	De vervangen saves blijven ernaast staan, als ".backup1".
+State slot for gamepads	Stateslot voor gamepads
+State slot for %1	Stateslot voor %1
+Cheats changed	Cheats gewijzigd
+Cheats off	Cheats uit
+Cheats on: %1	Cheats aan: %1
+Show in its folder	In de map tonen
+It's saved first, and continues from here the next time.	Hij wordt eerst opgeslagen, en gaat de volgende keer hier verder.
+What you haven't saved will be lost.	Wat je niet hebt opgeslagen, gaat verloren.
+Close %1?	%1 sluiten?
+Getting your saves from Google Drive	Je saves ophalen van Google Drive
+Waiting for Google Drive	Wachten op Google Drive
+Starting %1	%1 starten
+Menu	Menu
+Leave full screen	Volledig scherm verlaten
+Which system is this game for?	Voor welk systeem is deze game?
+Games in a folder named after their system ("PSX", "Dreamcast") open without asking.	Games in een map met de naam van hun systeem ("PSX", "Dreamcast") openen zonder te vragen.
+State slot %1	Stateslot %1
+This game has a single disc	Deze game heeft maar één disc
+This system has no fast-forward	Dit systeem kan niet vooruitspoelen
+Sound on	Geluid aan
+Earlier autosave %1	Eerdere autosave %1
+Only for %1	Alleen voor %1
+Looking for games: %1	Games zoeken: %1
+Syncing with Google Drive	Synchroniseren met Google Drive
+Downloading cheats: %1 of %2	Cheats downloaden: %1 van %2
+Downloading covers: %1 of %2	Hoesjes downloaden: %1 van %2
+The game isn't answering. Close it without saving?	De game reageert niet. Sluiten zonder op te slaan?
+Sending your saves to Google Drive	Je saves naar Google Drive sturen
+Add to %1	Toevoegen aan %1
+Open in %1	Openen in %1
+The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Het stuurprogramma van de videokaart werkt niet meer, dus de game is gesloten.\nAls het weer gebeurt, werk het stuurprogramma dan bij, of wijzig wat de games tekent in Instellingen, Beeld en geluid.
+Saved state %1	State %1 opgeslagen
+State not saved	State niet opgeslagen
+Loaded earlier autosave %1	Eerdere autosave %1 geladen
+Earlier autosave %1 can't be loaded	Eerdere autosave %1 kan niet worden geladen
+Loaded autosave	Autosave geladen
+Loaded state %1	State %1 geladen
+State %1 can't be loaded	State %1 kan niet worden geladen
+Screenshot saved	Schermafbeelding opgeslagen
+The screenshot couldn't be saved	De schermafbeelding kon niet worden opgeslagen
+Starting	Starten
+Choosing OpenGL in Settings, Video and sound may help.	OpenGL kiezen in Instellingen, Beeld en geluid kan helpen.
+This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Het grafische stuurprogramma van deze computer biedt geen OpenGL 3.\nHet bijwerken kan helpen.
+The graphics card's driver crashed, and the game was opened again	Het stuurprogramma van de videokaart crashte, en de game is weer geopend
+The graphics card's driver crashed, but the game goes on	Het stuurprogramma van de videokaart crashte, maar de game gaat door
+Paused	Gepauzeerd
+Sound off	Geluid uit
+Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Druk op een knop op een gamepad, of een toets op een toetsenbord, om te zien welke het is. Meerdere kunnen dezelfde speler zijn.
+Press a button on a gamepad to see which one it is. Several can be the same player.	Druk op een knop op een gamepad om te zien welke het is. Meerdere kunnen dezelfde speler zijn.
+Keyboards	Toetsenborden
+As above	Zoals hierboven
+This game needs BIOS files:	Deze game heeft BIOS-bestanden nodig:
+Put them in	Zet ze in
+This game couldn't be started:	Deze game kon niet worden gestart:
+The core is missing: %1	De core ontbreekt: %1
+The game's save couldn't be written!	De save van de game kon niet worden geschreven!
+The game's save isn't the autosave's: starting from the save	De save van de game is niet die van de autosave: starten vanaf de save
+The autosave kept crashing: loading an older one	De autosave bleef crashen: een oudere wordt geladen
+The autosave kept crashing: starting without it	De autosave bleef crashen: starten zonder
+Continuing from your autosave	Verder vanaf je autosave
+Scale2x	Scale2x
+Medium	Gemiddeld
+Same as screen	Gelijk aan het scherm
+FPS and speed	FPS en snelheid
+When a gamepad is on	Als er een gamepad aan staat
+Found	Gevonden
+Not needed	Niet nodig
+Required	Vereist
+Recommended	Aanbevolen
+Optional	Optioneel
+Add folder	Map toevoegen
+Each system can have artwork of its own, in Filter and artwork.	Elk systeem kan een eigen afbeelding hebben, in Filter en afbeeldingen.
+For every game at once	Voor alle games tegelijk
+Download artwork	Afbeeldingen downloaden
+Download cheats	Cheats downloaden
+Choose the folder for screenshots	Kies de map voor schermafbeeldingen
+Screenshots folder	Map voor schermafbeeldingen
+Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Je saves, op elk apparaat dat aan hetzelfde account is gekoppeld: de Android-app heeft ze ook. Ze staan in een verborgen map van NeoBandit in je Drive, de enige die het kan zien.
+When	Wanneer
+Answer Google's question in your browser.	Beantwoord de vraag van Google in je browser.
+Not linked.	Niet gekoppeld.
+Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Games gaan verder waar je was gebleven. Uitgeschakeld beginnen ze vanaf het begin; wat je in de game opslaat, blijft altijd bewaard.
+Gamepad rumble	Trillen van de gamepad
+Window	Venster
+Start games in full screen	Games starten in volledig scherm
+They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	Ze verdwijnen als een toets of gamepad wordt gebruikt. Hun grootte en plaats staan in het menu van de game, Aanraakbesturing bewerken.
+Each system can have a filter of its own, in Filter and artwork.	Elk systeem kan een eigen filter hebben, in Filter en afbeeldingen.
+On the keyboard: %1.	Op het toetsenbord: %1.
+In Core settings it can stay on, or be a pretend one that blows.	In Core-instellingen kan hij aan blijven staan, of een nagebootste zijn die blaast.
+Reset all video filters	Alle videofilters resetten
+Set the video filter of every system back to Default?	Het videofilter van elk systeem terugzetten op Standaard?
+Reset all artwork types	Alle afbeeldingstypen resetten
+Set the artwork type of every system back to Default?	Het afbeeldingstype van elk systeem terugzetten op Standaard?
+Reset every system	Alle systemen resetten
+Set the core settings of every system back to their defaults?	De core-instellingen van elk systeem terugzetten op standaard?
+Delete the shader cache (%1)	De shadercache verwijderen (%1)
+The shader cache is empty	De shadercache is leeg
+Open the BIOS folder	De BIOS-map openen
+Right-click the autosave for the earlier ones.	Klik met rechts op de autosave voor de eerdere.
+Arcade and Neo Geo	Arcade en Neo Geo
+Arcade	Arcade
+DOS computers	DOS-computers
+Others	Overige
+By	Door
+For	Voor
+Description	Beschrijving
+30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 is lichter en spaart de accu. Games van deze consoles gaan niet boven 60 (enkele halen 75), en vooruitspoelen toont er hooguit 60. De snelheid van de game verandert nooit.

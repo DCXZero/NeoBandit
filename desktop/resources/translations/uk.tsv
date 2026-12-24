@@ -1,0 +1,502 @@
+Undo	Скасувати
+Redo	Повторити
+Cut	Вирізати
+Copy	Копіювати
+Paste	Вставити
+Delete	Видалити
+Select All	Вибрати все
+About NeoBandit	Про NeoBandit
+Version %1 (test version)	Версія %1 (тестова версія)
+Copy the version, to report a problem	Скопіювати версію, щоб повідомити про проблему
+A light emulator for many systems. Free software, under the GNU General Public License version 3.	Легкий емулятор багатьох систем. Вільне ПЗ за ліцензією GNU General Public License версії 3.
+Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.	Створено на основі Lemuroid від Філіппо Сконьямільйо (Swordfish90). Емулятори — це ядра libretro, створені їхніми власними авторами.
+Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.	Не пов'язаний із виробниками систем, які емулює. Назви є товарними знаками їхніх власників. Ігри та файли BIOS не входять до складу.
+License	Ліцензія
+Project	Проєкт
+Used for	Для чого
+Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Дякуємо всім, хто стоїть за цими проєктами. Без них NeoBandit не існував би.
+System	Система
+Core	Ядро
+Open its games folder:	Відкрити її теку з іграми:
+Emulated systems	Емульовані системи
+Every system NeoBandit plays, and the core that emulates it.	Усі системи, які підтримує NeoBandit, і ядро, що їх емулює.
+Video and sound	Відео та звук
+Looking for games	Пошук ігор
+Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Вітаємо в NeoBandit. Виберіть теку з іграми в розділі Налаштування, Бібліотека.
+No games were found in your folders. You can add another one in Settings, Library.	У ваших теках ігор не знайдено. Додати іншу можна в розділі Налаштування, Бібліотека.
+Added to favorites	Додано до обраного
+Removed from favorites	Видалено з обраного
+Desktop version	Версія для комп'ютера
+Close NeoBandit	Закрити NeoBandit
+This game isn't there any more	Цієї гри там більше немає
+Play	Грати
+Restart from the beginning	Почати спочатку
+Name of %1	Назва: %1
+Artwork for %1	Зображення: %1
+This picture can't be used:	Це зображення не можна використати:
+Documents	Документи
+Downloads	Завантаження
+Pictures	Зображення
+Disk	Диск
+Choose this folder	Вибрати цю теку
+Save state	Зберегти стан
+Load state	Завантажити стан
+Disc	Диск
+Save a screenshot	Зберегти знімок екрана
+Edit touch controls	Редагувати сенсорне керування
+Reset the game	Перезапустити гру
+Close game	Закрити гру
+Close the game	Закрити гру
+Disc %1	Диск %1
+The core of %1 has no cheats.	Ядро системи %1 не має читів.
+All of RetroArch's cheats are already here.	Усі чити RetroArch уже тут.
+Restored 1 cheat.	Відновлено 1 чит.
+Restored %1 cheats.	Відновлено читів: %1.
+Looking for cheats	Пошук читів
+Options	Параметри
+Add a cheat	Додати чит
+The cheats couldn't be saved. They'll be here until the game is closed.	Не вдалося зберегти чити. Вони будуть тут, доки гру не закрито.
+Delete "%1"?	Видалити «%1»?
+Cheats you added or imported can't be restored.	Додані або імпортовані вами чити відновити не можна.
+Restore RetroArch cheats brings back the deleted ones.	Відновлення читів RetroArch поверне видалені.
+Name of the cheat	Назва чита
+Its code, with + between lines	Його код, з + між рядками
+This cheat is already here.	Цей чит уже тут.
+FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo не має читів для цієї гри, або їх не вдалося завантажити під час запуску.
+Continue	Продовжити
+Games you haven't played, others each day	Ігри, у які ви ще не грали, щодня інші
+Space	Пробіл
+Clear	Очистити
+1 game	1 гра
+%1 games	Ігор: %1
+Search your games	Пошук серед ваших ігор
+No games with that name	Немає ігор із такою назвою
+Type	Ввести
+Change	Змінити
+Choose	Вибрати
+Favorite	Обране
+View	Вигляд
+Open	Відкрити
+All games	Усі ігри
+They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Потрібен перезапуск гри. Ядра без підтримки Vulkan і далі використовують OpenGL на відеокарті, яку вибере система.
+Cross	Хрестик
+Circle	Кружечок
+Square	Квадрат
+Triangle	Трикутник
+The language changes the next time NeoBandit starts.	Мова зміниться під час наступного запуску NeoBandit.
+App color	Колір застосунку
+Tint the background with the app color	Забарвлювати тло кольором застосунку
+When the app starts	Під час запуску застосунку
+Start in the full screen UI	Запускати в повноекранному інтерфейсі
+Open the last game when the app starts	Відкривати останню гру під час запуску застосунку
+Screenshots	Знімки екрана
+Folder for screenshots	Тека для знімків екрана
+Use the default folder	Використовувати типову теку
+Updates	Оновлення
+Check now	Перевірити зараз
+Reset all settings	Скинути всі налаштування
+Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Повернути всі налаштування до типових, зокрема керування та систем?\n\nТеки з іграми, обране, час гри, збереження та обкладинки залишаться.
+Games folders	Теки з іграми
+Remove this folder?	Прибрати цю теку?
+Removing a folder here doesn't delete any file, and favorites and play time are kept.	Якщо прибрати теку звідси, файли не видаляться, а обране й час гри залишаться.
+Remove	Прибрати
+Add a folder	Додати теку
+Choose your games folder	Виберіть теку з іграми
+Look for new games	Шукати нові ігри
+Rebuild the library	Перебудувати бібліотеку
+Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Ігри в %1 і в теках усередині теж знаходяться. Ігри в теці з назвою своєї системи («PSX», «Dreamcast», «FBNeo»...) розпізнаються завжди.
+Artwork	Зображення
+Download it as games are shown	Завантажувати в міру показу ігор
+Download all artwork	Завантажити всі зображення
+Downloading artwork	Завантаження зображень
+Download all cheats	Завантажити всі чити
+Filter and artwork of each system	Фільтр і зображення для кожної системи
+Filter and artwork	Фільтр і зображення
+From other emulators	З інших емуляторів
+Import saves	Імпортувати збереження
+The other emulator's folder, or a ZIP file	Тека іншого емулятора або ZIP-файл
+Import RetroArch artwork	Імпортувати зображення RetroArch
+BIOS files	Файли BIOS
+Picture	Картинка
+Graphics	Графіка
+Graphics API	Графічний API
+Automatic	Автоматично
+Graphics card	Відеокарта
+Frame rate	Частота кадрів
+Max FPS	Макс. FPS
+Place of the FPS	Розташування FPS
+Sound	Звук
+%1 (not connected)	%1 (не під'єднано)
+For Nintendo DS games. They only hear it while you hold L2.	Для ігор Nintendo DS. Вони чують його, лише поки ви тримаєте L2.
+Games continue from where you left them. What you save inside the game is always kept.	Ігри продовжуються з місця, де ви зупинилися. Те, що ви зберігаєте в самій грі, залишається завжди.
+Every %1 minutes	Кожні %1 хв
+While playing	Під час гри
+Other	Інше
+Pause on focus loss	Пауза під час переходу в інше вікно
+Default is the filter in Video and sound, and the artwork in Library.	Типово — це фільтр із розділу Відео та звук і зображення з розділу Бібліотека.
+It has none.	Ця система їх не має.
+Delete the shader cache	Видалити кеш шейдерів
+The shader cache couldn't be deleted:	Не вдалося видалити кеш шейдерів:
+Close the game to delete it.	Закрийте гру, щоб видалити його.
+Reset this system	Скинути цю систему
+Set the core settings of %1 back to their defaults?	Повернути налаштування ядра системи %1 до типових?
+Smooth	Згладжено
+Sharp	Чітко
+Keep it	Залишити
+Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Помістіть їх у %1 або в будь-яку теку з іграми, а потім запустіть пошук нових ігор. Вони потрібні лише деяким системам.
+Who plays with what	Хто на чому грає
+Player %1	Гравець %1
+Not used	Не використовується
+Automatic: not used	Автоматично: не використовується
+Automatic: player %1	Автоматично: гравець %1
+Keyboard	Клавіатура
+Buttons in games	Кнопки в іграх
+Strength	Сила
+Touch controls	Сенсорне керування
+Show them when the screen is touched	Показувати після дотику до екрана
+Leave empty	Залишити порожнім
+Reset keyboard	Скинути клавіатуру
+Reset gamepad	Скинути геймпад
+Reset %1?	Скинути: %1?
+Every button goes back to its default.	Усі кнопки повернуться до типових.
+Press the key for %1	Натисніть клавішу для: %1
+Esc leaves it as it was.	Esc залишить усе як було.
+Press the gamepad's button for %1, or move its stick.	Натисніть кнопку геймпада для: %1, або нахиліть стік.
+After a few seconds it stays as it was.	Через кілька секунд усе залишиться як було.
+%1 is now %2	%1 — тепер %2
+%1 is now %2, and no longer %3	%1 — тепер %2, а не %3
+This copy of NeoBandit was built without Google Drive.	Цю копію NeoBandit зібрано без Google Диска.
+Last sync: %1	Остання синхронізація: %1
+Not synced yet	Ще не синхронізовано
+Unlink	Від'єднати
+Link	Під'єднати
+Stop syncing with Google Drive on this computer?\n\nNo save is deleted, here or there, and your other devices stay linked.	Припинити синхронізацію з Google Диском на цьому комп'ютері?\n\nЖодне збереження не видалиться ні тут, ні там, а інші ваші пристрої залишаться під'єднаними.
+Answer Google's question in your browser. It needs a mouse or a keyboard.	Дайте відповідь на запитання Google у браузері. Потрібна миша або клавіатура.
+Linked	Під'єднано
+Linked to %1	Під'єднано до %1
+Your saves, on every device linked to the same account. It opens your browser.	Ваші збереження на кожному пристрої, під'єднаному до того самого облікового запису. Відкриється браузер.
+Sync now	Синхронізувати зараз
+Syncing: %1 of %2	Синхронізація: %1 з %2
+Syncing	Синхронізація
+When the app starts, and before and after each game.	Під час запуску застосунку, а також до й після кожної гри.
+When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Якщо грали на двох пристроях без синхронізації між ними, залишається найновіше збереження, а інше зберігається поруч із закінченням .backup1.
+They only load where the core has the same version.	Завантажуються лише там, де ядро має ту саму версію.
+Version %1	Версія %1
+Credits and licenses	Автори та ліцензії
+Up	Вгору
+Down	Вниз
+Left	Ліворуч
+Right	Праворуч
+A on Nintendo 64	A на Nintendo 64
+B on Nintendo 64	B на Nintendo 64
+Z on Nintendo 64	Z на Nintendo 64
+Fast-forward (hold)	Перемотування (утримувати)
+Fast-forward on/off	Перемотування увімк./вимк.
+Turbo (hold)	Турбо (утримувати)
+Next state slot	Наступний слот стану
+Screenshot	Знімок екрана
+Next video filter	Наступний відеофільтр
+Pause	Пауза
+Next disc	Наступний диск
+Full screen	Повний екран
+Key %1	Клавіша %1
+Left stick right	Лівий стік праворуч
+Left stick left	Лівий стік ліворуч
+Left stick down	Лівий стік униз
+Left stick up	Лівий стік угору
+Right stick right	Правий стік праворуч
+Right stick left	Правий стік ліворуч
+Right stick down	Правий стік униз
+Right stick up	Правий стік угору
+Left trigger	Лівий курок
+Right trigger	Правий курок
+Bottom (A, ✕)	Нижня (A, ✕)
+Right (B, ○)	Права (B, ○)
+Left (X, □)	Ліва (X, □)
+Top (Y, △)	Верхня (Y, △)
+Back, Share	Back, Share
+Guide, PS	Guide, PS
+Start, Options	Start, Options
+Left stick press	Натискання лівого стіка
+Right stick press	Натискання правого стіка
+Left shoulder	Лівий бампер
+Right shoulder	Правий бампер
+D-pad up	Хрестовина вгору
+D-pad down	Хрестовина вниз
+D-pad left	Хрестовина ліворуч
+D-pad right	Хрестовина праворуч
+Right paddle 1	Права пелюстка 1
+Left paddle 1	Ліва пелюстка 1
+Right paddle 2	Права пелюстка 2
+Left paddle 2	Ліва пелюстка 2
+Touchpad press	Натискання тачпада
+Button %1	Кнопка %1
+Add	Додати
+Brings back the database's cheats you deleted. Yours aren't touched.	Повертає видалені вами чити з бази даних. Ваші власні не змінюються.
+Find more on GameHacking.org	Більше на GameHacking.org
+Delete the %1 selected cheats?	Видалити вибрані чити (%1)?
+Import cheats	Імпортувати чити
+All files	Усі файли
+This file can't be read: %1	Не вдається прочитати цей файл: %1
+No valid cheat codes found in this file.	У цьому файлі немає дійсних кодів.
+No new cheats found in this file.	У цьому файлі немає нових читів.
+Imported 1 cheat.	Імпортовано 1 чит.
+Imported %1 cheats.	Імпортовано читів: %1.
+Skipped %1 that aren't valid codes.	Пропущено недійсних кодів: %1.
+Export cheats	Експортувати чити
+Cheats exported.	Чити експортовано.
+The cheats couldn't be exported: %1	Не вдалося експортувати чити: %1
+This game's cheats file can't be read:	Не вдається прочитати файл читів цієї гри:
+The cheats aren't in the database any more.	Читів більше немає в базі даних.
+The cheats for this game couldn't be downloaded. Check your connection and try again.	Не вдалося завантажити чити для цієї гри. Перевірте з'єднання та спробуйте ще раз.
+Gamepad	Геймпад
+Turbo on: %1	Турбо увімкнено: %1
+Turbo off: %1	Турбо вимкнено: %1
+%1 connected	Під'єднано: %1
+%1 disconnected	Від'єднано: %1
+Insert coin	Вкинути монету
+Microphone	Мікрофон
+Close the console	Закрити кришку консолі
+Button	Кнопка
+Buttons	Кнопки
+D-pad	Хрестовина
+Left stick	Лівий стік
+Left stick, which moves the d-pad here	Лівий стік, який тут керує хрестовиною
+C buttons	Кнопки C
+Right stick	Правий стік
+Keys on PlayStation and PSP	Клавіші на PlayStation і PSP
+Keys on Nintendo 64	Клавіші на Nintendo 64
+Game	Гра
+Save states	Збережені стани
+Picture and sound	Картинка та звук
+Touch screen	Сенсорний екран
+Mouse	Миша
+On consoles without a stick, the left stick's keys move the d-pad.	На консолях без стіка клавіші лівого стіка керують хрестовиною.
+DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	Ігри DOS отримують усі клавіші, крім повноекранної: утримуйте Ctrl для клавіш застосунку (Ctrl+F1 — меню).
+Change them in Tools > Settings > Controls.	Змінити їх можна в розділі Інструменти > Налаштування > Керування.
+Any console	Будь-яка консоль
+Names as on	Назви як на
+Set every key back to its default, the shortcuts' too?	Повернути всі клавіші до типових, зокрема швидких дій?
+Set every button of %1 back to its default, the shortcuts' too?	Повернути всі кнопки (%1) до типових, зокрема швидких дій?
+The keyboard has its default keys again.	Клавіатура знову має типові клавіші.
+The gamepad has its default buttons again.	Геймпад знову має типові кнопки.
+Shortcuts	Швидкі дії
+Players	Гравці
+not used	не використовується
+player %1	гравець %1
+No gamepad connected	Геймпад не під'єднано
+Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Клацніть кнопку, а потім натисніть клавішу для неї. Shift+клацання додає другу, клацання правою залишає без клавіші.
+Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Ваші клавіші однакові на всіх консолях, змінюються лише назви. PlayStation і PSP мають власні клавіші для ✕ ○ □ △, а Nintendo 64 — для A, B і Z.
+What the app does while you play.	Що робить застосунок, поки ви граєте.
+This console doesn't have it	Ця консоль цього не має
+%1 has no key now.	%1: клавіші більше немає.
+%1 has no gamepad button now.	%1: кнопки геймпада більше немає.
+This key can't be used. Press another, or Esc.	Цю клавішу не можна використати. Натисніть іншу або Esc.
+Ctrl and Alt are for the menus. Press another key, or Esc.	Ctrl і Alt призначені для меню. Натисніть іншу клавішу або Esc.
+NeoBandit can't write to %1	NeoBandit не може записувати в %1
+Remove favorite	Видалити з обраного
+The browser couldn't be opened.	Не вдалося відкрити браузер.
+Google Drive wasn't linked.	Google Диск не під'єднано.
+Done.	Готово.
+You can close this page and go back to NeoBandit.	Можна закрити цю сторінку й повернутися до NeoBandit.
+Google didn't give access: %1	Google не надав доступу: %1
+Google Drive's answer wasn't understood.	Не вдалося зрозуміти відповідь Google Диска.
+Google's answer wasn't understood.	Не вдалося зрозуміти відповідь Google.
+Google asks you to link your account again.	Google просить під'єднати обліковий запис знову.
+This file can't be opened:	Не вдається відкрити цей файл:
+This zip is damaged:	Цей zip-файл пошкоджено:
+The game couldn't be taken out of this zip:	Не вдалося видобути гру з цього zip-файлу:
+This isn't a game NeoBandit can open:	NeoBandit не може відкрити цю гру:
+No core for %1	Немає ядра для %1
+%1 min	%1 хв
+%1 h %2 min	%1 год %2 хв
+Last played %1	Остання гра: %1
+Played %1	Час гри: %1
+Downloading	Завантаження
+Gamepad test	Перевірка геймпада
+Connect a gamepad to try it here	Під'єднайте геймпад, щоб випробувати його тут
+Keyboard %1	Клавіатура %1
+Your saves and settings are in this folder until it can:	Доти ваші збереження та налаштування містяться в цій теці:
+It starts again, as if it was turned off and on. What you haven't saved will be lost.	Гра почнеться знову, ніби її вимкнули й увімкнули. Незбережене буде втрачено.
+Grid of covers	Сітка обкладинок
+Details next to the list	Подробиці поруч зі списком
+The full screen UI can't be drawn on this computer. The log says why.	Повноекранний інтерфейс не можна показати на цьому комп'ютері. Причину вказано в журналі.
+This folder can't be read: %1	Не вдається прочитати цю теку: %1
+The cheats couldn't be downloaded. Is there a connection?	Не вдалося завантажити чити. Чи є з'єднання?
+The cheats are downloaded	Чити завантажено
+Google Drive couldn't be synced: %1	Не вдалося синхронізувати Google Диск: %1
+Google Drive: %1 files couldn't be synced. The log says why.	Google Диск: не синхронізовано файлів: %1. Причину вказано в журналі.
+Google Drive: %1 sent, %2 received	Google Диск: надіслано %1, отримано %2
+Google Drive couldn't be linked:	Не вдалося під'єднати Google Диск:
+This is the latest version.	Це найновіша версія.
+NeoBandit %1 is available	Доступний NeoBandit %1
+Open its page to download it? It opens your browser.	Відкрити сторінку завантаження? Відкриється браузер.
+Open its page	Відкрити сторінку
+Open its page to download it?	Відкрити сторінку завантаження?
+Updates couldn't be checked:	Не вдалося перевірити оновлення:
+File	Файл
+Open game	Відкрити гру
+Recent games	Нещодавні ігри
+Add games folder	Додати теку з іграми
+Rescan library	Оновити бібліотеку
+Saves from a folder	Збереження з теки
+Choose the other emulator's folder, or the one with its saves	Виберіть теку іншого емулятора або теку з його збереженнями
+Saves from a ZIP file	Збереження із ZIP-файлу
+Choose the ZIP file with the saves	Виберіть ZIP-файл зі збереженнями
+ZIP files	ZIP-файли
+RetroArch artwork	Зображення RetroArch
+Open the NeoBandit folder	Відкрити теку NeoBandit
+State %1	Стан %1
+Next	Далі
+Bigger covers	Більші обкладинки
+Smaller covers	Менші обкладинки
+Toolbar	Панель інструментів
+Full screen UI	Повноекранний інтерфейс
+Tools	Інструменти
+Rebuild library	Перебудувати бібліотеку
+Keys	Клавіші
+Show the log	Показати журнал
+None yet	Ще немає
+Play a game from anywhere	Запустити гру з будь-якого місця
+Start the game again	Почати гру знову
+Change the disc	Змінити диск
+Fast	Швидко
+Filter	Фільтр
+Keys and gamepad buttons	Клавіші та кнопки геймпада
+Most played	Найчастіше
+Size of the covers	Розмір обкладинок
+Choose the folder with your games, or put them in this one:	Виберіть теку з іграми або помістіть їх у цю:
+Dropping a game here plays it.	Перетягніть сюди гру, щоб зіграти в неї.
+No games were found in your folders.	У ваших теках ігор не знайдено.
+Nothing matches "%1".	Нічого не знайдено за запитом «%1».
+Nothing here yet.	Тут поки нічого немає.
+Play %1	Грати в %1
+Play the last game again	Знову запустити останню гру
+Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Усі ігри перевіряються знову, це може тривати якийсь час. Обране, час гри та збереження залишаться.
+Rebuild the library?	Перебудувати бібліотеку?
+Rebuild	Перебудувати
+Close the game first: its saves are synced when it ends.	Спочатку закрийте гру: її збереження синхронізуються після завершення.
+Skip	Пропустити
+Choose RetroArch's folder, or its thumbnails folder	Виберіть теку RetroArch або його теку мініатюр
+Importing artwork	Імпорт зображень
+There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	У цій теці немає зображень RetroArch. Вони в теці «thumbnails» програми RetroArch.
+Imported 1 picture.	Імпортовано 1 зображення.
+Imported %1 pictures.	Імпортовано зображень: %1.
+%1 were already here, and weren't replaced.	Уже були тут і не замінені: %1.
+%1 couldn't be copied. Is the disk full?	Не вдалося скопіювати: %1. Диск заповнений?
+Close the game first.	Спочатку закрийте гру.
+What they replace is kept next to them, as ".backup1".	Те, що вони замінюють, залишиться поруч як «.backup1».
+Import the saves and states in this place?	Імпортувати звідси збереження та стани?
+Some saves couldn't be written. Is the disk full?	Деякі збереження не вдалося записати. Диск заповнений?
+No saves were imported.	Збережень не імпортовано.
+Imported: %1 saves and %2 states.	Імпортовано: збережень %1, станів %2.
+%1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	Файли, що не належать жодній відомій системі: %1. Помістіть їх у теку з її назвою («gba», «psx»...).
+%1 files were skipped: older copies, or a format that can't be used.	Пропущено файлів: %1. Це старіші копії або непридатний формат.
+The saves they replaced are kept next to them, as ".backup1".	Замінені збереження залишилися поруч як «.backup1».
+State slot for gamepads	Слот стану для геймпадів
+State slot for %1	Слот стану для %1
+Cheats changed	Чити змінено
+Cheats off	Чити вимкнено
+Cheats on: %1	Увімкнено читів: %1
+Show in its folder	Показати в теці
+It's saved first, and continues from here the next time.	Спочатку вона збережеться і наступного разу продовжиться звідси.
+What you haven't saved will be lost.	Незбережене буде втрачено.
+Close %1?	Закрити %1?
+Getting your saves from Google Drive	Отримання збережень із Google Диска
+Waiting for Google Drive	Очікування Google Диска
+Starting %1	Запуск: %1
+Menu	Меню
+Leave full screen	Вийти з повноекранного режиму
+Which system is this game for?	Для якої системи ця гра?
+Games in a folder named after their system ("PSX", "Dreamcast") open without asking.	Ігри в теці з назвою своєї системи («PSX», «Dreamcast») відкриваються без запитань.
+State slot %1	Слот стану %1
+This game has a single disc	Ця гра має лише один диск
+This system has no fast-forward	Ця система не має перемотування
+Sound on	Звук увімкнено
+Earlier autosave %1	Попереднє автозбереження %1
+Only for %1	Лише для %1
+Looking for games: %1	Пошук ігор: %1
+Syncing with Google Drive	Синхронізація з Google Диском
+Downloading cheats: %1 of %2	Завантаження читів: %1 з %2
+Downloading covers: %1 of %2	Завантаження обкладинок: %1 з %2
+The game isn't answering. Close it without saving?	Гра не відповідає. Закрити її без збереження?
+Sending your saves to Google Drive	Надсилання збережень на Google Диск
+Add to %1	Додати до %1
+Open in %1	Відкрити в %1
+The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Драйвер відеокарти перестав працювати, тому гру закрито.\nЯкщо це повториться, оновіть драйвер або змініть спосіб малювання ігор у розділі Налаштування, Відео та звук.
+Saved state %1	Стан %1 збережено
+State not saved	Стан не збережено
+Loaded earlier autosave %1	Попереднє автозбереження %1 завантажено
+Earlier autosave %1 can't be loaded	Не вдається завантажити попереднє автозбереження %1
+Loaded autosave	Автозбереження завантажено
+Loaded state %1	Стан %1 завантажено
+State %1 can't be loaded	Не вдається завантажити стан %1
+Screenshot saved	Знімок екрана збережено
+The screenshot couldn't be saved	Не вдалося зберегти знімок екрана
+Starting	Запуск
+Choosing OpenGL in Settings, Video and sound may help.	Може допомогти вибір OpenGL у розділі Налаштування, Відео та звук.
+This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Графічний драйвер цього комп'ютера не підтримує OpenGL 3.\nМоже допомогти його оновлення.
+The graphics card's driver crashed, and the game was opened again	Стався збій драйвера відеокарти, гру відкрито знову
+The graphics card's driver crashed, but the game goes on	Стався збій драйвера відеокарти, але гра триває
+Paused	Пауза
+Sound off	Звук вимкнено
+Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Натисніть кнопку на геймпаді або клавішу на клавіатурі, щоб побачити, який це пристрій. Кілька пристроїв можуть бути одним гравцем.
+Press a button on a gamepad to see which one it is. Several can be the same player.	Натисніть кнопку на геймпаді, щоб побачити, який це. Кілька можуть бути одним гравцем.
+Keyboards	Клавіатури
+As above	Як вище
+This game needs BIOS files:	Цій грі потрібні файли BIOS:
+Put them in	Помістіть їх у
+This game couldn't be started:	Не вдалося запустити цю гру:
+The core is missing: %1	Відсутнє ядро: %1
+The game's save couldn't be written!	Не вдалося записати збереження гри!
+The game's save isn't the autosave's: starting from the save	Збереження гри не збігається з автозбереженням: запуск зі збереження
+The autosave kept crashing: loading an older one	Автозбереження постійно спричиняло збій: завантажується старіше
+The autosave kept crashing: starting without it	Автозбереження постійно спричиняло збій: запуск без нього
+Continuing from your autosave	Продовження з автозбереження
+Scale2x	Scale2x
+Medium	Середня
+Same as screen	Як в екрана
+FPS and speed	FPS і швидкість
+When a gamepad is on	Коли увімкнено геймпад
+Found	Знайдено
+Not needed	Не потрібен
+Required	Обов'язковий
+Recommended	Рекомендований
+Optional	Необов'язковий
+Add folder	Додати теку
+Each system can have artwork of its own, in Filter and artwork.	Кожна система може мати власне зображення, у розділі Фільтр і зображення.
+For every game at once	Для всіх ігор одразу
+Download artwork	Завантажити зображення
+Download cheats	Завантажити чити
+Choose the folder for screenshots	Виберіть теку для знімків екрана
+Screenshots folder	Тека знімків екрана
+Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Ваші збереження на кожному пристрої, під'єднаному до того самого облікового запису: їх має і застосунок для Android. Вони в прихованій теці NeoBandit на вашому Диску, єдиній, яку він бачить.
+When	Коли
+Answer Google's question in your browser.	Дайте відповідь на запитання Google у браузері.
+Not linked.	Не під'єднано.
+Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Ігри продовжуються з місця, де ви зупинилися. Якщо вимкнено, вони починаються спочатку; те, що ви зберігаєте в самій грі, залишається завжди.
+Gamepad rumble	Вібрація геймпада
+Window	Вікно
+Start games in full screen	Запускати ігри на весь екран
+They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	Вони зникають, коли використовується клавіша або геймпад. Їхній розмір і розташування — у меню гри, Редагувати сенсорне керування.
+Each system can have a filter of its own, in Filter and artwork.	Кожна система може мати власний фільтр, у розділі Фільтр і зображення.
+On the keyboard: %1.	На клавіатурі: %1.
+In Core settings it can stay on, or be a pretend one that blows.	У налаштуваннях ядер він може бути завжди ввімкненим або бути імітацією, яка дме.
+Reset all video filters	Скинути всі відеофільтри
+Set the video filter of every system back to Default?	Повернути відеофільтр усіх систем до значення Типово?
+Reset all artwork types	Скинути всі типи зображень
+Set the artwork type of every system back to Default?	Повернути тип зображень усіх систем до значення Типово?
+Reset every system	Скинути всі системи
+Set the core settings of every system back to their defaults?	Повернути налаштування ядер усіх систем до типових?
+Delete the shader cache (%1)	Видалити кеш шейдерів (%1)
+The shader cache is empty	Кеш шейдерів порожній
+Open the BIOS folder	Відкрити теку BIOS
+Right-click the autosave for the earlier ones.	Попередні — клацанням правою кнопкою на автозбереженні.
+Arcade and Neo Geo	Аркади та Neo Geo
+Arcade	Аркади
+DOS computers	Комп'ютери DOS
+Others	Інші
+By	Автор
+For	Для
+Description	Опис
+30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 легше й заощаджує заряд. Ігри цих консолей не перевищують 60 (деякі сягають 75), а перемотування показує щонайбільше 60. Швидкість гри ніколи не змінюється.

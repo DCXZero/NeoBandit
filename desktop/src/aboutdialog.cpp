@@ -22,6 +22,7 @@
 
 #include "texts.h"
 #include "theme.h"
+#include "translate.h"
 #include "updates.h"
 
 namespace app {
@@ -84,7 +85,7 @@ QTreeWidgetItem* addSection(QTreeWidget* tree, const QString& name) {
 } // namespace
 
 AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
-    setWindowTitle("About NeoBandit");
+    setWindowTitle(tl("About NeoBandit"));
     auto* picture = new QLabel;
     const QPixmap raccoon(":/app.png");
     const auto ratio = devicePixelRatioF();
@@ -97,12 +98,12 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
     font.setPointSizeF(font.pointSizeF() * 2);
     font.setBold(true);
     name->setFont(font);
-    const QString version = QString("Version ") + APP_VERSION + " (test version)";
+    const QString version = tl("Version %1 (test version)").arg(APP_VERSION);
     auto* versionText = new QLabel(version);
     versionText->setForegroundRole(QPalette::PlaceholderText);
     auto* copy = new QToolButton;
     copy->setIcon(icon("copy"));
-    copy->setToolTip("Copy the version, to report a problem");
+    copy->setToolTip(tl("Copy the version, to report a problem"));
     connect(copy, &QToolButton::clicked, this, [version] {
         QApplication::clipboard()->setText("NeoBandit, " + version + ", " + QSysInfo::prettyProductName() + ", Qt " + qVersion());
     });
@@ -116,9 +117,9 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
     texts->addStretch();
     texts->addWidget(name);
     texts->addLayout(versionRow);
-    texts->addWidget(paragraph("A light emulator for many systems. Free software, under the GNU General Public License version 3."));
-    texts->addWidget(paragraph("Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors."));
-    auto* disclaimer = paragraph("Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.");
+    texts->addWidget(paragraph(tl("A light emulator for many systems. Free software, under the GNU General Public License version 3.")));
+    texts->addWidget(paragraph(tl("Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.")));
+    auto* disclaimer = paragraph(tl("Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included."));
     disclaimer->setForegroundRole(QPalette::PlaceholderText);
     texts->addWidget(disclaimer);
     texts->addStretch();
@@ -137,11 +138,11 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
         bottom->addWidget(made);
         return made;
     };
-    button("credits", "Credits", [this] { showCredits(); });
-    button("license", "License", [this] { showLicense(); });
+    button("credits", tl("Credits"), [this] { showCredits(); });
+    button("license", tl("License"), [this] { showLicense(); });
     button("", "GitHub", [] { QDesktopServices::openUrl(QUrl(PAGE)); });
     bottom->addStretch();
-    button("", "Close", [this] { close(); })->setDefault(true);
+    button("", tl("Close"), [this] { close(); })->setDefault(true);
 
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(24, 24, 24, 18);
@@ -156,11 +157,11 @@ void AboutDialog::showLicense() {
     auto* text = new QPlainTextEdit(resource(":/data/COPYING"));
     text->setReadOnly(true);
     text->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
-    showWindow(this, "License", text, {720, 600});
+    showWindow(this, tl("License"), text, {720, 600});
 }
 
 void AboutDialog::showCredits() {
-    auto* tree = sectionList({"Project", "By", "Used for", "License"});
+    auto* tree = sectionList({tl("Project"), tl("By"), tl("Used for"), tl("License")});
     QTreeWidgetItem* section = nullptr;
     // "# Section", or: project, authors, use, licence and page, with tabs between them.
     for (const auto& line : resource(":/data/credits.tsv").split('\n', Qt::SkipEmptyParts)) {
@@ -184,16 +185,16 @@ void AboutDialog::showCredits() {
         if (const auto url = item->data(0, URL_ROLE).toString(); !url.isEmpty()) QDesktopServices::openUrl(QUrl(url));
     };
     connect(tree, &QTreeWidget::itemClicked, tree, [open](QTreeWidgetItem* item, int column) { if (column == 0) open(item); });
-    showWindow(this, "Credits", tree, {900, 640}, "Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.");
+    showWindow(this, tl("Credits"), tree, {900, 640}, tl("Thank you to everyone behind these projects. NeoBandit wouldn't exist without them."));
 }
 
 void showSystems(QWidget* parent, const DataFolder& data) {
-    auto* tree = sectionList({"System", "Core", {}});
+    auto* tree = sectionList({tl("System"), tl("Core"), {}});
     tree->setSelectionMode(QAbstractItemView::NoSelection);
     tree->setFocusPolicy(Qt::NoFocus);
     tree->setIconSize({22, 22});
     for (const auto& maker : systemsByMaker()) {
-        auto* section = addSection(tree, maker.name);
+        auto* section = addSection(tree, tl(maker.name));
         bool second = false;
         for (const auto* system : maker.systems) {
             auto* item = new QTreeWidgetItem(section, {fullSystemName(*system), coreTitle(*system)});
@@ -206,7 +207,7 @@ void showSystems(QWidget* parent, const DataFolder& data) {
             folder->setIcon(icon("load"));
             folder->setIconSize({18, 18});
             const auto path = data.roms(*system);
-            folder->setToolTip("Open its games folder:\n" + QDir::toNativeSeparators(QString::fromStdString(path)));
+            folder->setToolTip(tl("Open its games folder:") + '\n' + QDir::toNativeSeparators(QString::fromStdString(path)));
             QObject::connect(folder, &QToolButton::clicked, tree, [path = QString::fromStdString(path)] {
                 QDir().mkpath(path);
                 QDesktopServices::openUrl(QUrl::fromLocalFile(path));
@@ -218,7 +219,7 @@ void showSystems(QWidget* parent, const DataFolder& data) {
     tree->header()->setStretchLastSection(false);
     tree->header()->setSectionResizeMode(0, QHeaderView::Stretch);
     for (const int column : {1, 2}) tree->header()->setSectionResizeMode(column, QHeaderView::ResizeToContents);
-    showWindow(parent, "Emulated systems", tree, {640, 620}, "Every system NeoBandit plays, and the core that emulates it.");
+    showWindow(parent, tl("Emulated systems"), tree, {640, 620}, tl("Every system NeoBandit plays, and the core that emulates it."));
 }
 
 } // namespace app

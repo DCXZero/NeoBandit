@@ -1,0 +1,502 @@
+Undo	Hoàn tác
+Redo	Làm lại
+Cut	Cắt
+Copy	Sao chép
+Paste	Dán
+Delete	Xóa
+Select All	Chọn tất cả
+About NeoBandit	Giới thiệu về NeoBandit
+Version %1 (test version)	Phiên bản %1 (bản thử nghiệm)
+Copy the version, to report a problem	Sao chép phiên bản, để báo lỗi
+A light emulator for many systems. Free software, under the GNU General Public License version 3.	Trình giả lập nhẹ cho nhiều hệ máy. Phần mềm tự do, theo Giấy phép Công cộng GNU phiên bản 3.
+Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.	Dựa trên Lemuroid của Filippo Scognamiglio (Swordfish90). Các trình giả lập là lõi libretro, do các tác giả của chúng tạo ra.
+Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.	Không liên kết với nhà sản xuất các hệ máy được giả lập. Tên gọi là nhãn hiệu của chủ sở hữu. Không kèm trò chơi hay tệp BIOS.
+License	Giấy phép
+Project	Dự án
+Used for	Dùng cho
+Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Cảm ơn tất cả những người đứng sau các dự án này. Không có họ sẽ không có NeoBandit.
+System	Hệ máy
+Core	Lõi
+Open its games folder:	Mở thư mục trò chơi của hệ máy:
+Emulated systems	Các hệ máy được giả lập
+Every system NeoBandit plays, and the core that emulates it.	Mọi hệ máy NeoBandit chơi được, và lõi giả lập chúng.
+Video and sound	Hình ảnh và âm thanh
+Looking for games	Đang tìm trò chơi
+Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Chào mừng đến với NeoBandit. Chọn thư mục chứa trò chơi trong Cài đặt, Thư viện.
+No games were found in your folders. You can add another one in Settings, Library.	Không tìm thấy trò chơi trong các thư mục của bạn. Bạn có thể thêm thư mục khác trong Cài đặt, Thư viện.
+Added to favorites	Đã thêm vào mục yêu thích
+Removed from favorites	Đã xóa khỏi mục yêu thích
+Desktop version	Bản máy tính
+Close NeoBandit	Đóng NeoBandit
+This game isn't there any more	Trò chơi này không còn ở đó
+Play	Chơi
+Restart from the beginning	Bắt đầu lại từ đầu
+Name of %1	Tên của %1
+Artwork for %1	Hình của %1
+This picture can't be used:	Không thể dùng hình này:
+Documents	Tài liệu
+Downloads	Tải xuống
+Pictures	Hình ảnh
+Disk	Ổ đĩa
+Choose this folder	Chọn thư mục này
+Save state	Lưu trạng thái
+Load state	Tải trạng thái
+Disc	Đĩa
+Save a screenshot	Lưu ảnh chụp màn hình
+Edit touch controls	Sửa nút cảm ứng
+Reset the game	Đặt lại trò chơi
+Close game	Đóng trò chơi
+Close the game	Đóng trò chơi
+Disc %1	Đĩa %1
+The core of %1 has no cheats.	Lõi của %1 không có mã gian lận.
+All of RetroArch's cheats are already here.	Mọi mã gian lận của RetroArch đã có ở đây.
+Restored 1 cheat.	Đã khôi phục 1 mã.
+Restored %1 cheats.	Đã khôi phục %1 mã.
+Looking for cheats	Đang tìm mã gian lận
+Options	Tùy chọn
+Add a cheat	Thêm mã gian lận
+The cheats couldn't be saved. They'll be here until the game is closed.	Không lưu được mã gian lận. Chúng sẽ ở đây đến khi đóng trò chơi.
+Delete "%1"?	Xóa “%1”?
+Cheats you added or imported can't be restored.	Không thể khôi phục các mã bạn đã thêm hoặc nhập.
+Restore RetroArch cheats brings back the deleted ones.	Khôi phục mã RetroArch sẽ đưa các mã đã xóa trở lại.
+Name of the cheat	Tên mã gian lận
+Its code, with + between lines	Mã của nó, với + giữa các dòng
+This cheat is already here.	Mã gian lận này đã có ở đây.
+FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo không có mã cho trò chơi này, hoặc không tải xuống được khi khởi động.
+Continue	Tiếp tục
+Games you haven't played, others each day	Những trò chơi bạn chưa chơi, mỗi ngày một khác
+Space	Dấu cách
+Clear	Xóa hết
+1 game	1 trò chơi
+%1 games	%1 trò chơi
+Search your games	Tìm trong trò chơi của bạn
+No games with that name	Không có trò chơi nào tên này
+Type	Nhập
+Change	Thay đổi
+Choose	Chọn
+Favorite	Yêu thích
+View	Kiểu xem
+Open	Mở
+All games	Tất cả trò chơi
+They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Cần khởi động lại trò chơi. Lõi không dùng được Vulkan vẫn dùng OpenGL, trên card do hệ thống chọn.
+Cross	Chữ thập
+Circle	Tròn
+Square	Vuông
+Triangle	Tam giác
+The language changes the next time NeoBandit starts.	Ngôn ngữ sẽ đổi vào lần khởi động NeoBandit tiếp theo.
+App color	Màu ứng dụng
+Tint the background with the app color	Nhuộm nền bằng màu ứng dụng
+When the app starts	Khi mở ứng dụng
+Start in the full screen UI	Bắt đầu ở giao diện toàn màn hình
+Open the last game when the app starts	Mở trò chơi gần nhất khi mở ứng dụng
+Screenshots	Ảnh chụp màn hình
+Folder for screenshots	Thư mục ảnh chụp màn hình
+Use the default folder	Dùng thư mục mặc định
+Updates	Cập nhật
+Check now	Kiểm tra ngay
+Reset all settings	Đặt lại mọi cài đặt
+Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Đưa mọi cài đặt về mặc định, kể cả của điều khiển và hệ máy?\n\nThư mục trò chơi, mục yêu thích, thời gian chơi, bản lưu và ảnh bìa vẫn được giữ.
+Games folders	Thư mục trò chơi
+Remove this folder?	Gỡ thư mục này?
+Removing a folder here doesn't delete any file, and favorites and play time are kept.	Gỡ thư mục ở đây không xóa tệp nào, mục yêu thích và thời gian chơi vẫn được giữ.
+Remove	Gỡ
+Add a folder	Thêm thư mục
+Choose your games folder	Chọn thư mục trò chơi của bạn
+Look for new games	Tìm trò chơi mới
+Rebuild the library	Dựng lại thư viện
+Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Trò chơi trong %1 và các thư mục con cũng được tìm thấy. Trò chơi trong thư mục mang tên hệ máy (“PSX”, “Dreamcast”, “FBNeo”...) luôn được nhận ra.
+Artwork	Hình minh họa
+Download it as games are shown	Tải xuống khi trò chơi được hiển thị
+Download all artwork	Tải xuống mọi hình
+Downloading artwork	Đang tải hình xuống
+Download all cheats	Tải xuống mọi mã gian lận
+Filter and artwork of each system	Bộ lọc và hình của từng hệ máy
+Filter and artwork	Bộ lọc và hình
+From other emulators	Từ trình giả lập khác
+Import saves	Nhập bản lưu
+The other emulator's folder, or a ZIP file	Thư mục của trình giả lập khác, hoặc tệp ZIP
+Import RetroArch artwork	Nhập hình của RetroArch
+BIOS files	Tệp BIOS
+Picture	Hình
+Graphics	Đồ họa
+Graphics API	API đồ họa
+Automatic	Tự động
+Graphics card	Card đồ họa
+Frame rate	Tốc độ khung hình
+Max FPS	FPS tối đa
+Place of the FPS	Vị trí FPS
+Sound	Âm thanh
+%1 (not connected)	%1 (chưa kết nối)
+For Nintendo DS games. They only hear it while you hold L2.	Cho trò chơi Nintendo DS. Chúng chỉ nghe khi bạn giữ L2.
+Games continue from where you left them. What you save inside the game is always kept.	Trò chơi tiếp tục từ chỗ bạn dừng. Những gì bạn lưu trong trò chơi luôn được giữ.
+Every %1 minutes	Mỗi %1 phút
+While playing	Khi đang chơi
+Other	Khác
+Pause on focus loss	Tạm dừng khi chuyển cửa sổ
+Default is the filter in Video and sound, and the artwork in Library.	Mặc định là bộ lọc trong Hình ảnh và âm thanh, và hình trong Thư viện.
+It has none.	Hệ máy này không có.
+Delete the shader cache	Xóa bộ nhớ đệm shader
+The shader cache couldn't be deleted:	Không xóa được bộ nhớ đệm shader:
+Close the game to delete it.	Đóng trò chơi để xóa.
+Reset this system	Đặt lại hệ máy này
+Set the core settings of %1 back to their defaults?	Đưa cài đặt lõi của %1 về mặc định?
+Smooth	Mượt
+Sharp	Sắc nét
+Keep it	Giữ nguyên
+Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Đặt chúng vào %1 hoặc bất kỳ thư mục trò chơi nào, rồi tìm trò chơi mới. Chỉ một số hệ máy cần.
+Who plays with what	Ai chơi bằng gì
+Player %1	Người chơi %1
+Not used	Không dùng
+Automatic: not used	Tự động: không dùng
+Automatic: player %1	Tự động: người chơi %1
+Keyboard	Bàn phím
+Buttons in games	Nút trong trò chơi
+Strength	Độ mạnh
+Touch controls	Nút cảm ứng
+Show them when the screen is touched	Hiện khi chạm vào màn hình
+Leave empty	Để trống
+Reset keyboard	Đặt lại bàn phím
+Reset gamepad	Đặt lại tay cầm
+Reset %1?	Đặt lại %1?
+Every button goes back to its default.	Mọi nút trở về mặc định.
+Press the key for %1	Nhấn phím cho %1
+Esc leaves it as it was.	Esc để giữ như cũ.
+Press the gamepad's button for %1, or move its stick.	Nhấn nút trên tay cầm cho %1, hoặc di chuyển cần.
+After a few seconds it stays as it was.	Sau vài giây sẽ giữ như cũ.
+%1 is now %2	%1 giờ là %2
+%1 is now %2, and no longer %3	%1 giờ là %2, không còn là %3
+This copy of NeoBandit was built without Google Drive.	Bản NeoBandit này được dựng không có Google Drive.
+Last sync: %1	Đồng bộ lần cuối: %1
+Not synced yet	Chưa đồng bộ
+Unlink	Hủy liên kết
+Link	Liên kết
+Stop syncing with Google Drive on this computer?\n\nNo save is deleted, here or there, and your other devices stay linked.	Ngừng đồng bộ với Google Drive trên máy tính này?\n\nKhông bản lưu nào bị xóa, ở đây hay ở đó, và các thiết bị khác vẫn được liên kết.
+Answer Google's question in your browser. It needs a mouse or a keyboard.	Trả lời câu hỏi của Google trong trình duyệt. Cần chuột hoặc bàn phím.
+Linked	Đã liên kết
+Linked to %1	Đã liên kết với %1
+Your saves, on every device linked to the same account. It opens your browser.	Bản lưu của bạn, trên mọi thiết bị liên kết cùng tài khoản. Sẽ mở trình duyệt.
+Sync now	Đồng bộ ngay
+Syncing: %1 of %2	Đang đồng bộ: %1/%2
+Syncing	Đang đồng bộ
+When the app starts, and before and after each game.	Khi mở ứng dụng, và trước và sau mỗi trò chơi.
+When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Khi một trò chơi được chơi trên hai thiết bị mà không đồng bộ ở giữa, bản lưu mới nhất được dùng, bản kia ở bên cạnh với đuôi .backup1.
+They only load where the core has the same version.	Chỉ tải được khi lõi có cùng phiên bản.
+Version %1	Phiên bản %1
+Credits and licenses	Ghi công và giấy phép
+Up	Lên
+Down	Xuống
+Left	Trái
+Right	Phải
+A on Nintendo 64	A trên Nintendo 64
+B on Nintendo 64	B trên Nintendo 64
+Z on Nintendo 64	Z trên Nintendo 64
+Fast-forward (hold)	Tua nhanh (giữ)
+Fast-forward on/off	Bật/tắt tua nhanh
+Turbo (hold)	Turbo (giữ)
+Next state slot	Ô trạng thái tiếp theo
+Screenshot	Chụp màn hình
+Next video filter	Bộ lọc hình tiếp theo
+Pause	Tạm dừng
+Next disc	Đĩa tiếp theo
+Full screen	Toàn màn hình
+Key %1	Phím %1
+Left stick right	Cần trái sang phải
+Left stick left	Cần trái sang trái
+Left stick down	Cần trái xuống
+Left stick up	Cần trái lên
+Right stick right	Cần phải sang phải
+Right stick left	Cần phải sang trái
+Right stick down	Cần phải xuống
+Right stick up	Cần phải lên
+Left trigger	Cò trái
+Right trigger	Cò phải
+Bottom (A, ✕)	Dưới (A, ✕)
+Right (B, ○)	Phải (B, ○)
+Left (X, □)	Trái (X, □)
+Top (Y, △)	Trên (Y, △)
+Back, Share	Back, Share
+Guide, PS	Guide, PS
+Start, Options	Start, Options
+Left stick press	Nhấn cần trái
+Right stick press	Nhấn cần phải
+Left shoulder	Nút vai trái
+Right shoulder	Nút vai phải
+D-pad up	D-pad lên
+D-pad down	D-pad xuống
+D-pad left	D-pad trái
+D-pad right	D-pad phải
+Right paddle 1	Lẫy phải 1
+Left paddle 1	Lẫy trái 1
+Right paddle 2	Lẫy phải 2
+Left paddle 2	Lẫy trái 2
+Touchpad press	Nhấn bàn di chuột
+Button %1	Nút %1
+Add	Thêm
+Brings back the database's cheats you deleted. Yours aren't touched.	Đưa lại các mã của cơ sở dữ liệu mà bạn đã xóa. Mã của bạn không bị ảnh hưởng.
+Find more on GameHacking.org	Tìm thêm trên GameHacking.org
+Delete the %1 selected cheats?	Xóa %1 mã đã chọn?
+Import cheats	Nhập mã gian lận
+All files	Tất cả tệp
+This file can't be read: %1	Không đọc được tệp này: %1
+No valid cheat codes found in this file.	Không có mã hợp lệ trong tệp này.
+No new cheats found in this file.	Không có mã mới trong tệp này.
+Imported 1 cheat.	Đã nhập 1 mã.
+Imported %1 cheats.	Đã nhập %1 mã.
+Skipped %1 that aren't valid codes.	Đã bỏ qua %1 mã không hợp lệ.
+Export cheats	Xuất mã gian lận
+Cheats exported.	Đã xuất mã gian lận.
+The cheats couldn't be exported: %1	Không xuất được mã gian lận: %1
+This game's cheats file can't be read:	Không đọc được tệp mã gian lận của trò chơi này:
+The cheats aren't in the database any more.	Mã gian lận không còn trong cơ sở dữ liệu.
+The cheats for this game couldn't be downloaded. Check your connection and try again.	Không tải xuống được mã cho trò chơi này. Hãy kiểm tra kết nối và thử lại.
+Gamepad	Tay cầm
+Turbo on: %1	Bật turbo: %1
+Turbo off: %1	Tắt turbo: %1
+%1 connected	Đã kết nối %1
+%1 disconnected	Đã ngắt kết nối %1
+Insert coin	Bỏ xu
+Microphone	Micrô
+Close the console	Gập máy lại
+Button	Nút
+Buttons	Các nút
+D-pad	D-pad
+Left stick	Cần trái
+Left stick, which moves the d-pad here	Cần trái, ở đây dùng để di chuyển D-pad
+C buttons	Các nút C
+Right stick	Cần phải
+Keys on PlayStation and PSP	Phím trên PlayStation và PSP
+Keys on Nintendo 64	Phím trên Nintendo 64
+Game	Trò chơi
+Save states	Trạng thái đã lưu
+Picture and sound	Hình và âm thanh
+Touch screen	Màn hình cảm ứng
+Mouse	Chuột
+On consoles without a stick, the left stick's keys move the d-pad.	Trên máy không có cần, các phím của cần trái sẽ di chuyển D-pad.
+DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	Trò chơi DOS nhận mọi phím trừ phím toàn màn hình: giữ Ctrl để dùng phím của ứng dụng (Ctrl+F1 để mở menu).
+Change them in Tools > Settings > Controls.	Thay đổi trong Công cụ > Cài đặt > Điều khiển.
+Any console	Mọi máy
+Names as on	Tên như trên
+Set every key back to its default, the shortcuts' too?	Đưa mọi phím về mặc định, kể cả phím tắt?
+Set every button of %1 back to its default, the shortcuts' too?	Đưa mọi nút của %1 về mặc định, kể cả nút tắt?
+The keyboard has its default keys again.	Bàn phím đã trở về phím mặc định.
+The gamepad has its default buttons again.	Tay cầm đã trở về nút mặc định.
+Shortcuts	Phím tắt
+Players	Người chơi
+not used	không dùng
+player %1	người chơi %1
+No gamepad connected	Chưa kết nối tay cầm
+Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Nhấp vào một nút, rồi nhấn phím cho nó. Shift+nhấp thêm phím thứ hai, nhấp chuột phải để không có phím.
+Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Phím của bạn giống nhau trên mọi máy, chỉ tên thay đổi. PlayStation và PSP có phím riêng cho ✕ ○ □ △, Nintendo 64 có phím riêng cho A, B và Z.
+What the app does while you play.	Những việc ứng dụng làm khi bạn chơi.
+This console doesn't have it	Máy này không có
+%1 has no key now.	%1 giờ không có phím.
+%1 has no gamepad button now.	%1 giờ không có nút tay cầm.
+This key can't be used. Press another, or Esc.	Không dùng được phím này. Nhấn phím khác, hoặc Esc.
+Ctrl and Alt are for the menus. Press another key, or Esc.	Ctrl và Alt dành cho menu. Nhấn phím khác, hoặc Esc.
+NeoBandit can't write to %1	NeoBandit không ghi được vào %1
+Remove favorite	Xóa khỏi mục yêu thích
+The browser couldn't be opened.	Không mở được trình duyệt.
+Google Drive wasn't linked.	Chưa liên kết Google Drive.
+Done.	Xong.
+You can close this page and go back to NeoBandit.	Bạn có thể đóng trang này và quay lại NeoBandit.
+Google didn't give access: %1	Google không cấp quyền truy cập: %1
+Google Drive's answer wasn't understood.	Không hiểu được phản hồi của Google Drive.
+Google's answer wasn't understood.	Không hiểu được phản hồi của Google.
+Google asks you to link your account again.	Google yêu cầu bạn liên kết lại tài khoản.
+This file can't be opened:	Không mở được tệp này:
+This zip is damaged:	Tệp zip này bị hỏng:
+The game couldn't be taken out of this zip:	Không lấy được trò chơi ra khỏi tệp zip này:
+This isn't a game NeoBandit can open:	NeoBandit không mở được trò chơi này:
+No core for %1	Không có lõi cho %1
+%1 min	%1 phút
+%1 h %2 min	%1 giờ %2 phút
+Last played %1	Chơi lần cuối: %1
+Played %1	Đã chơi %1
+Downloading	Đang tải xuống
+Gamepad test	Thử tay cầm
+Connect a gamepad to try it here	Kết nối tay cầm để thử ở đây
+Keyboard %1	Bàn phím %1
+Your saves and settings are in this folder until it can:	Cho đến lúc đó, bản lưu và cài đặt của bạn nằm trong thư mục này:
+It starts again, as if it was turned off and on. What you haven't saved will be lost.	Trò chơi bắt đầu lại, như vừa tắt rồi bật. Những gì chưa lưu sẽ mất.
+Grid of covers	Lưới ảnh bìa
+Details next to the list	Chi tiết bên cạnh danh sách
+The full screen UI can't be drawn on this computer. The log says why.	Không hiển thị được giao diện toàn màn hình trên máy tính này. Nhật ký ghi lý do.
+This folder can't be read: %1	Không đọc được thư mục này: %1
+The cheats couldn't be downloaded. Is there a connection?	Không tải xuống được mã gian lận. Có kết nối không?
+The cheats are downloaded	Đã tải xuống mã gian lận
+Google Drive couldn't be synced: %1	Không đồng bộ được Google Drive: %1
+Google Drive: %1 files couldn't be synced. The log says why.	Google Drive: không đồng bộ được %1 tệp. Nhật ký ghi lý do.
+Google Drive: %1 sent, %2 received	Google Drive: đã gửi %1, đã nhận %2
+Google Drive couldn't be linked:	Không liên kết được Google Drive:
+This is the latest version.	Đây là phiên bản mới nhất.
+NeoBandit %1 is available	Đã có NeoBandit %1
+Open its page to download it? It opens your browser.	Mở trang để tải xuống? Sẽ mở trình duyệt.
+Open its page	Mở trang
+Open its page to download it?	Mở trang để tải xuống?
+Updates couldn't be checked:	Không kiểm tra được bản cập nhật:
+File	Tệp
+Open game	Mở trò chơi
+Recent games	Trò chơi gần đây
+Add games folder	Thêm thư mục trò chơi
+Rescan library	Làm mới thư viện
+Saves from a folder	Bản lưu từ thư mục
+Choose the other emulator's folder, or the one with its saves	Chọn thư mục của trình giả lập khác, hoặc thư mục chứa bản lưu
+Saves from a ZIP file	Bản lưu từ tệp ZIP
+Choose the ZIP file with the saves	Chọn tệp ZIP chứa bản lưu
+ZIP files	Tệp ZIP
+RetroArch artwork	Hình của RetroArch
+Open the NeoBandit folder	Mở thư mục NeoBandit
+State %1	Trạng thái %1
+Next	Tiếp theo
+Bigger covers	Ảnh bìa lớn hơn
+Smaller covers	Ảnh bìa nhỏ hơn
+Toolbar	Thanh công cụ
+Full screen UI	Giao diện toàn màn hình
+Tools	Công cụ
+Rebuild library	Dựng lại thư viện
+Keys	Phím
+Show the log	Hiện nhật ký
+None yet	Chưa có
+Play a game from anywhere	Chơi trò chơi từ bất kỳ đâu
+Start the game again	Chơi lại từ đầu
+Change the disc	Đổi đĩa
+Fast	Nhanh
+Filter	Bộ lọc
+Keys and gamepad buttons	Phím và nút tay cầm
+Most played	Chơi nhiều nhất
+Size of the covers	Cỡ ảnh bìa
+Choose the folder with your games, or put them in this one:	Chọn thư mục chứa trò chơi, hoặc đặt chúng vào thư mục này:
+Dropping a game here plays it.	Thả trò chơi vào đây để chơi.
+No games were found in your folders.	Không tìm thấy trò chơi trong các thư mục của bạn.
+Nothing matches "%1".	Không có gì khớp với “%1”.
+Nothing here yet.	Chưa có gì ở đây.
+Play %1	Chơi %1
+Play the last game again	Chơi lại trò chơi gần nhất
+Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Mọi trò chơi được kiểm tra lại, có thể mất một lúc. Mục yêu thích, thời gian chơi và bản lưu vẫn được giữ.
+Rebuild the library?	Dựng lại thư viện?
+Rebuild	Dựng lại
+Close the game first: its saves are synced when it ends.	Hãy đóng trò chơi trước: bản lưu được đồng bộ khi trò chơi kết thúc.
+Skip	Bỏ qua
+Choose RetroArch's folder, or its thumbnails folder	Chọn thư mục của RetroArch, hoặc thư mục hình thu nhỏ của nó
+Importing artwork	Đang nhập hình
+There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	Không có hình của RetroArch trong thư mục đó. Chúng nằm trong thư mục “thumbnails” của RetroArch.
+Imported 1 picture.	Đã nhập 1 hình.
+Imported %1 pictures.	Đã nhập %1 hình.
+%1 were already here, and weren't replaced.	%1 hình đã có ở đây và không bị thay thế.
+%1 couldn't be copied. Is the disk full?	Không sao chép được %1 hình. Ổ đĩa đầy chăng?
+Close the game first.	Hãy đóng trò chơi trước.
+What they replace is kept next to them, as ".backup1".	Những gì bị thay thế được giữ bên cạnh, dưới dạng “.backup1”.
+Import the saves and states in this place?	Nhập bản lưu và trạng thái ở nơi này?
+Some saves couldn't be written. Is the disk full?	Không ghi được một số bản lưu. Ổ đĩa đầy chăng?
+No saves were imported.	Không có bản lưu nào được nhập.
+Imported: %1 saves and %2 states.	Đã nhập: %1 bản lưu và %2 trạng thái.
+%1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 tệp không thuộc hệ máy nào đã biết: đặt chúng vào thư mục mang tên hệ máy (“gba”, “psx”...).
+%1 files were skipped: older copies, or a format that can't be used.	Đã bỏ qua %1 tệp: bản sao cũ hơn, hoặc định dạng không dùng được.
+The saves they replaced are kept next to them, as ".backup1".	Bản lưu bị thay thế được giữ bên cạnh, dưới dạng “.backup1”.
+State slot for gamepads	Ô trạng thái cho tay cầm
+State slot for %1	Ô trạng thái cho %1
+Cheats changed	Đã thay đổi mã gian lận
+Cheats off	Đã tắt mã gian lận
+Cheats on: %1	Mã gian lận đang bật: %1
+Show in its folder	Hiện trong thư mục
+It's saved first, and continues from here the next time.	Trò chơi được lưu trước, và lần sau sẽ tiếp tục từ đây.
+What you haven't saved will be lost.	Những gì chưa lưu sẽ mất.
+Close %1?	Đóng %1?
+Getting your saves from Google Drive	Đang lấy bản lưu của bạn từ Google Drive
+Waiting for Google Drive	Đang chờ Google Drive
+Starting %1	Đang khởi động %1
+Menu	Menu
+Leave full screen	Thoát toàn màn hình
+Which system is this game for?	Trò chơi này thuộc hệ máy nào?
+Games in a folder named after their system ("PSX", "Dreamcast") open without asking.	Trò chơi trong thư mục mang tên hệ máy (“PSX”, “Dreamcast”) sẽ mở mà không hỏi.
+State slot %1	Ô trạng thái %1
+This game has a single disc	Trò chơi này chỉ có một đĩa
+This system has no fast-forward	Hệ máy này không tua nhanh được
+Sound on	Bật tiếng
+Earlier autosave %1	Bản tự động lưu trước đó %1
+Only for %1	Chỉ cho %1
+Looking for games: %1	Đang tìm trò chơi: %1
+Syncing with Google Drive	Đang đồng bộ với Google Drive
+Downloading cheats: %1 of %2	Đang tải mã gian lận: %1/%2
+Downloading covers: %1 of %2	Đang tải ảnh bìa: %1/%2
+The game isn't answering. Close it without saving?	Trò chơi không phản hồi. Đóng mà không lưu?
+Sending your saves to Google Drive	Đang gửi bản lưu của bạn lên Google Drive
+Add to %1	Thêm vào %1
+Open in %1	Mở trong %1
+The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Trình điều khiển card đồ họa ngừng hoạt động, nên trò chơi đã bị đóng.\nNếu lại xảy ra, hãy cập nhật trình điều khiển, hoặc đổi API vẽ trò chơi trong Cài đặt, Hình ảnh và âm thanh.
+Saved state %1	Đã lưu trạng thái %1
+State not saved	Chưa lưu trạng thái
+Loaded earlier autosave %1	Đã tải bản tự động lưu trước đó %1
+Earlier autosave %1 can't be loaded	Không tải được bản tự động lưu trước đó %1
+Loaded autosave	Đã tải bản tự động lưu
+Loaded state %1	Đã tải trạng thái %1
+State %1 can't be loaded	Không tải được trạng thái %1
+Screenshot saved	Đã lưu ảnh chụp màn hình
+The screenshot couldn't be saved	Không lưu được ảnh chụp màn hình
+Starting	Đang khởi động
+Choosing OpenGL in Settings, Video and sound may help.	Chọn OpenGL trong Cài đặt, Hình ảnh và âm thanh có thể giúp được.
+This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Trình điều khiển đồ họa của máy tính này không có OpenGL 3.\nCập nhật nó có thể giúp được.
+The graphics card's driver crashed, and the game was opened again	Trình điều khiển card đồ họa bị lỗi, và trò chơi đã được mở lại
+The graphics card's driver crashed, but the game goes on	Trình điều khiển card đồ họa bị lỗi, nhưng trò chơi vẫn tiếp tục
+Paused	Đã tạm dừng
+Sound off	Tắt tiếng
+Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Nhấn một nút trên tay cầm, hoặc một phím trên bàn phím, để xem đó là cái nào. Nhiều cái có thể là cùng một người chơi.
+Press a button on a gamepad to see which one it is. Several can be the same player.	Nhấn một nút trên tay cầm để xem đó là cái nào. Nhiều cái có thể là cùng một người chơi.
+Keyboards	Bàn phím
+As above	Như trên
+This game needs BIOS files:	Trò chơi này cần tệp BIOS:
+Put them in	Đặt chúng vào
+This game couldn't be started:	Không khởi động được trò chơi này:
+The core is missing: %1	Thiếu lõi: %1
+The game's save couldn't be written!	Không ghi được bản lưu của trò chơi!
+The game's save isn't the autosave's: starting from the save	Bản lưu của trò chơi không khớp với bản tự động lưu: bắt đầu từ bản lưu
+The autosave kept crashing: loading an older one	Bản tự động lưu liên tục gây lỗi: đang tải bản cũ hơn
+The autosave kept crashing: starting without it	Bản tự động lưu liên tục gây lỗi: bắt đầu không dùng nó
+Continuing from your autosave	Tiếp tục từ bản tự động lưu
+Scale2x	Scale2x
+Medium	Trung bình
+Same as screen	Như màn hình
+FPS and speed	FPS và tốc độ
+When a gamepad is on	Khi có tay cầm đang bật
+Found	Đã có
+Not needed	Không cần
+Required	Bắt buộc
+Recommended	Nên có
+Optional	Tùy chọn
+Add folder	Thêm thư mục
+Each system can have artwork of its own, in Filter and artwork.	Mỗi hệ máy có thể có hình riêng, trong Bộ lọc và hình.
+For every game at once	Cho mọi trò chơi cùng lúc
+Download artwork	Tải hình xuống
+Download cheats	Tải mã gian lận xuống
+Choose the folder for screenshots	Chọn thư mục cho ảnh chụp màn hình
+Screenshots folder	Thư mục ảnh chụp màn hình
+Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Bản lưu của bạn, trên mọi thiết bị liên kết cùng tài khoản: ứng dụng Android cũng có. Chúng nằm trong thư mục ẩn của NeoBandit trên Drive của bạn, nơi duy nhất nó thấy được.
+When	Khi nào
+Answer Google's question in your browser.	Trả lời câu hỏi của Google trong trình duyệt.
+Not linked.	Chưa liên kết.
+Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Trò chơi tiếp tục từ chỗ bạn dừng. Khi tắt, chúng bắt đầu từ đầu; những gì bạn lưu trong trò chơi luôn được giữ.
+Gamepad rumble	Rung tay cầm
+Window	Cửa sổ
+Start games in full screen	Bắt đầu trò chơi ở toàn màn hình
+They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	Chúng ẩn đi khi dùng phím hoặc tay cầm. Kích thước và vị trí nằm trong menu của trò chơi, Sửa nút cảm ứng.
+Each system can have a filter of its own, in Filter and artwork.	Mỗi hệ máy có thể có bộ lọc riêng, trong Bộ lọc và hình.
+On the keyboard: %1.	Trên bàn phím: %1.
+In Core settings it can stay on, or be a pretend one that blows.	Trong Cài đặt lõi, micrô có thể luôn bật, hoặc là micrô giả lập biết thổi.
+Reset all video filters	Đặt lại mọi bộ lọc hình
+Set the video filter of every system back to Default?	Đưa bộ lọc hình của mọi hệ máy về Mặc định?
+Reset all artwork types	Đặt lại mọi loại hình
+Set the artwork type of every system back to Default?	Đưa loại hình của mọi hệ máy về Mặc định?
+Reset every system	Đặt lại mọi hệ máy
+Set the core settings of every system back to their defaults?	Đưa cài đặt lõi của mọi hệ máy về mặc định?
+Delete the shader cache (%1)	Xóa bộ nhớ đệm shader (%1)
+The shader cache is empty	Bộ nhớ đệm shader trống
+Open the BIOS folder	Mở thư mục BIOS
+Right-click the autosave for the earlier ones.	Nhấp chuột phải vào bản tự động lưu để xem các bản trước.
+Arcade and Neo Geo	Arcade và Neo Geo
+Arcade	Arcade
+DOS computers	Máy tính DOS
+Others	Khác
+By	Bởi
+For	Cho
+Description	Mô tả
+30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 nhẹ hơn và tiết kiệm pin. Trò chơi của các máy này không vượt quá 60 (một số ít đạt 75), và tua nhanh hiển thị tối đa 60. Tốc độ trò chơi không bao giờ thay đổi.

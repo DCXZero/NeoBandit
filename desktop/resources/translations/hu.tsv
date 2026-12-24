@@ -1,0 +1,502 @@
+Undo	Visszavonás
+Redo	Újra
+Cut	Kivágás
+Copy	Másolás
+Paste	Beillesztés
+Delete	Törlés
+Select All	Összes kijelölése
+About NeoBandit	A NeoBandit névjegye
+Version %1 (test version)	%1 verzió (tesztverzió)
+Copy the version, to report a problem	A verzió másolása hibajelentéshez
+A light emulator for many systems. Free software, under the GNU General Public License version 3.	Könnyű emulátor sok rendszerhez. Szabad szoftver, a GNU General Public License 3-as verziója alatt.
+Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.	Filippo Scognamiglio (Swordfish90) Lemuroidján alapul. Az emulátorok a libretro magjai, a saját szerzőiktől.
+Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.	Nem áll kapcsolatban az emulált rendszerek gyártóival. A nevek a tulajdonosaik védjegyei. Játékokat és BIOS-fájlokat nem tartalmaz.
+License	Licenc
+Project	Projekt
+Used for	Mire való
+Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Köszönet mindenkinek, aki e projektek mögött áll. Nélkülük a NeoBandit nem létezne.
+System	Rendszer
+Core	Mag
+Open its games folder:	A játékmappája megnyitása:
+Emulated systems	Emulált rendszerek
+Every system NeoBandit plays, and the core that emulates it.	Minden rendszer, amelyet a NeoBandit futtat, és az azt emuláló mag.
+Video and sound	Kép és hang
+Looking for games	Játékok keresése
+Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Üdvözöl a NeoBandit. Válaszd ki a játékaid mappáját itt: Beállítások, Könyvtár.
+No games were found in your folders. You can add another one in Settings, Library.	Nincs játék a mappáidban. Másikat itt adhatsz hozzá: Beállítások, Könyvtár.
+Added to favorites	Hozzáadva a kedvencekhez
+Removed from favorites	Eltávolítva a kedvencekből
+Desktop version	Asztali verzió
+Close NeoBandit	A NeoBandit bezárása
+This game isn't there any more	Ez a játék már nincs ott
+Play	Játék
+Restart from the beginning	Újrakezdés az elejétől
+Name of %1	%1 neve
+Artwork for %1	%1 képe
+This picture can't be used:	Ez a kép nem használható:
+Documents	Dokumentumok
+Downloads	Letöltések
+Pictures	Képek
+Disk	Meghajtó
+Choose this folder	E mappa kiválasztása
+Save state	Állapot mentése
+Load state	Állapot betöltése
+Disc	Lemez
+Save a screenshot	Képernyőkép mentése
+Edit touch controls	Érintésvezérlés szerkesztése
+Reset the game	A játék újraindítása
+Close game	Játék bezárása
+Close the game	A játék bezárása
+Disc %1	%1. lemez
+The core of %1 has no cheats.	A(z) %1 magjához nincsenek csalások.
+All of RetroArch's cheats are already here.	A RetroArch minden csalása már itt van.
+Restored 1 cheat.	1 csalás visszaállítva.
+Restored %1 cheats.	%1 csalás visszaállítva.
+Looking for cheats	Csalások keresése
+Options	Lehetőségek
+Add a cheat	Csalás hozzáadása
+The cheats couldn't be saved. They'll be here until the game is closed.	A csalásokat nem sikerült menteni. A játék bezárásáig itt maradnak.
+Delete "%1"?	Törlöd ezt: „%1”?
+Cheats you added or imported can't be restored.	Az általad hozzáadott vagy importált csalások nem állíthatók vissza.
+Restore RetroArch cheats brings back the deleted ones.	A RetroArch-csalások visszaállítása visszahozza a törölteket.
+Name of the cheat	A csalás neve
+Its code, with + between lines	A kódja, a sorok között + jellel
+This cheat is already here.	Ez a csalás már itt van.
+FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	Az FBNeo nem ismer csalást ehhez a játékhoz, vagy indításkor nem sikerült letölteni.
+Continue	Folytatás
+Games you haven't played, others each day	Játékok, amelyekkel még nem játszottál, minden nap mások
+Space	Szóköz
+Clear	Törlés
+1 game	1 játék
+%1 games	%1 játék
+Search your games	Keresés a játékaid között
+No games with that name	Nincs ilyen nevű játék
+Type	Beírás
+Change	Módosítás
+Choose	Kiválasztás
+Favorite	Kedvenc
+View	Nézet
+Open	Megnyitás
+All games	Minden játék
+They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	A játékot újra kell indítani. A Vulkant nem támogató magok továbbra is OpenGL-t használnak, a rendszer által választott kártyán.
+Cross	Kereszt
+Circle	Kör
+Square	Négyzet
+Triangle	Háromszög
+The language changes the next time NeoBandit starts.	A nyelv a NeoBandit következő indításakor változik meg.
+App color	Az alkalmazás színe
+Tint the background with the app color	A háttér színezése az alkalmazás színével
+When the app starts	Az alkalmazás indulásakor
+Start in the full screen UI	Indítás a teljes képernyős felületen
+Open the last game when the app starts	Az utolsó játék megnyitása az alkalmazás indulásakor
+Screenshots	Képernyőképek
+Folder for screenshots	A képernyőképek mappája
+Use the default folder	Az alapértelmezett mappa használata
+Updates	Frissítések
+Check now	Ellenőrzés most
+Reset all settings	Minden beállítás visszaállítása
+Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Visszaállítod az összes beállítást, a vezérlését és a rendszerekét is?\n\nA játékmappák, a kedvencek, a játékidő, a mentések és a borítók megmaradnak.
+Games folders	Játékmappák
+Remove this folder?	Eltávolítod ezt a mappát?
+Removing a folder here doesn't delete any file, and favorites and play time are kept.	Egy mappa eltávolítása innen nem töröl fájlt, a kedvencek és a játékidő is megmaradnak.
+Remove	Eltávolítás
+Add a folder	Mappa hozzáadása
+Choose your games folder	Válaszd ki a játékmappádat
+Look for new games	Új játékok keresése
+Rebuild the library	A könyvtár újraépítése
+Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	A(z) %1 mappában és a benne lévő mappákban lévő játékokat is megtalálja. A rendszerük nevét viselő mappában lévőket („PSX”, „Dreamcast”, „FBNeo”...) mindig felismeri.
+Artwork	Képek
+Download it as games are shown	Letöltés a játékok megjelenésekor
+Download all artwork	Minden kép letöltése
+Downloading artwork	Képek letöltése
+Download all cheats	Minden csalás letöltése
+Filter and artwork of each system	Rendszerenkénti szűrő és képek
+Filter and artwork	Szűrő és képek
+From other emulators	Más emulátorokból
+Import saves	Mentések importálása
+The other emulator's folder, or a ZIP file	A másik emulátor mappája vagy egy ZIP-fájl
+Import RetroArch artwork	RetroArch-képek importálása
+BIOS files	BIOS-fájlok
+Picture	Kép
+Graphics	Grafika
+Graphics API	Grafikus API
+Automatic	Automatikus
+Graphics card	Videokártya
+Frame rate	Képkockasebesség
+Max FPS	Max. FPS
+Place of the FPS	Az FPS helye
+Sound	Hang
+%1 (not connected)	%1 (nincs csatlakoztatva)
+For Nintendo DS games. They only hear it while you hold L2.	Nintendo DS-játékokhoz. Csak akkor hallják, amíg az L2-t nyomva tartod.
+Games continue from where you left them. What you save inside the game is always kept.	A játékok ott folytatódnak, ahol abbahagytad. Amit a játékban mentesz, mindig megmarad.
+Every %1 minutes	%1 percenként
+While playing	Játék közben
+Other	Egyéb
+Pause on focus loss	Szünet, ha másik ablakra váltasz
+Default is the filter in Video and sound, and the artwork in Library.	Az Alapértelmezett a Kép és hang szűrője és a Könyvtár képe.
+It has none.	Nincs neki.
+Delete the shader cache	A shader-gyorsítótár törlése
+The shader cache couldn't be deleted:	A shader-gyorsítótárat nem sikerült törölni:
+Close the game to delete it.	A törléshez zárd be a játékot.
+Reset this system	E rendszer visszaállítása
+Set the core settings of %1 back to their defaults?	Visszaállítod a(z) %1 magbeállításait az alapértelmezettre?
+Smooth	Lágy
+Sharp	Éles
+Keep it	Megtartás
+Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Tedd őket ide: %1, vagy bármelyik játékmappádba, majd keress új játékokat. Csak néhány rendszernek kellenek.
+Who plays with what	Ki mivel játszik
+Player %1	%1. játékos
+Not used	Nem használt
+Automatic: not used	Automatikus: nem használt
+Automatic: player %1	Automatikus: %1. játékos
+Keyboard	Billentyűzet
+Buttons in games	Gombok a játékokban
+Strength	Erősség
+Touch controls	Érintésvezérlés
+Show them when the screen is touched	Megjelenítés a képernyő érintésekor
+Leave empty	Üresen hagyás
+Reset keyboard	Billentyűzet visszaállítása
+Reset gamepad	Kontroller visszaállítása
+Reset %1?	Visszaállítod: %1?
+Every button goes back to its default.	Minden gomb visszaáll az alapértelmezettre.
+Press the key for %1	Nyomd meg a billentyűt ehhez: %1
+Esc leaves it as it was.	Az Esc változatlanul hagyja.
+Press the gamepad's button for %1, or move its stick.	Nyomd meg a kontroller gombját ehhez: %1, vagy mozdítsd a karját.
+After a few seconds it stays as it was.	Néhány másodperc után változatlan marad.
+%1 is now %2	%1 mostantól %2
+%1 is now %2, and no longer %3	%1 mostantól %2, és már nem %3
+This copy of NeoBandit was built without Google Drive.	A NeoBandit e példánya Google Drive nélkül készült.
+Last sync: %1	Utolsó szinkronizálás: %1
+Not synced yet	Még nincs szinkronizálva
+Unlink	Leválasztás
+Link	Összekapcsolás
+Stop syncing with Google Drive on this computer?\n\nNo save is deleted, here or there, and your other devices stay linked.	Leállítod a Google Drive-szinkronizálást ezen a számítógépen?\n\nEgyetlen mentés sem törlődik, sem itt, sem ott, és a többi eszközöd összekapcsolva marad.
+Answer Google's question in your browser. It needs a mouse or a keyboard.	Válaszolj a Google kérdésére a böngésződben. Ehhez egér vagy billentyűzet kell.
+Linked	Összekapcsolva
+Linked to %1	Összekapcsolva: %1
+Your saves, on every device linked to the same account. It opens your browser.	A mentéseid minden eszközön, amely ugyanahhoz a fiókhoz kapcsolódik. Megnyitja a böngésződet.
+Sync now	Szinkronizálás most
+Syncing: %1 of %2	Szinkronizálás: %1 / %2
+Syncing	Szinkronizálás
+When the app starts, and before and after each game.	Az alkalmazás indulásakor, valamint minden játék előtt és után.
+When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Ha két eszközön játszottak köztes szinkronizálás nélkül, a legújabb mentés nyer, a másik mellette marad .backup1 végződéssel.
+They only load where the core has the same version.	Csak ott tölthetők be, ahol a mag verziója azonos.
+Version %1	%1 verzió
+Credits and licenses	Készítők és licencek
+Up	Fel
+Down	Le
+Left	Balra
+Right	Jobbra
+A on Nintendo 64	A a Nintendo 64-en
+B on Nintendo 64	B a Nintendo 64-en
+Z on Nintendo 64	Z a Nintendo 64-en
+Fast-forward (hold)	Gyorsítás (nyomva tartva)
+Fast-forward on/off	Gyorsítás be/ki
+Turbo (hold)	Turbó (nyomva tartva)
+Next state slot	Következő állapothely
+Screenshot	Képernyőkép
+Next video filter	Következő videoszűrő
+Pause	Szünet
+Next disc	Következő lemez
+Full screen	Teljes képernyő
+Key %1	%1 billentyű
+Left stick right	Bal kar jobbra
+Left stick left	Bal kar balra
+Left stick down	Bal kar le
+Left stick up	Bal kar fel
+Right stick right	Jobb kar jobbra
+Right stick left	Jobb kar balra
+Right stick down	Jobb kar le
+Right stick up	Jobb kar fel
+Left trigger	Bal ravasz
+Right trigger	Jobb ravasz
+Bottom (A, ✕)	Alsó (A, ✕)
+Right (B, ○)	Jobb (B, ○)
+Left (X, □)	Bal (X, □)
+Top (Y, △)	Felső (Y, △)
+Back, Share	Back, Share
+Guide, PS	Guide, PS
+Start, Options	Start, Options
+Left stick press	Bal kar lenyomása
+Right stick press	Jobb kar lenyomása
+Left shoulder	Bal vállgomb
+Right shoulder	Jobb vállgomb
+D-pad up	Iránypad fel
+D-pad down	Iránypad le
+D-pad left	Iránypad balra
+D-pad right	Iránypad jobbra
+Right paddle 1	Jobb lapát 1
+Left paddle 1	Bal lapát 1
+Right paddle 2	Jobb lapát 2
+Left paddle 2	Bal lapát 2
+Touchpad press	Érintőpad lenyomása
+Button %1	%1. gomb
+Add	Hozzáadás
+Brings back the database's cheats you deleted. Yours aren't touched.	Visszahozza az adatbázis általad törölt csalásait. A sajátjaidhoz nem nyúl.
+Find more on GameHacking.org	További csalások: GameHacking.org
+Delete the %1 selected cheats?	Törlöd a kijelölt %1 csalást?
+Import cheats	Csalások importálása
+All files	Minden fájl
+This file can't be read: %1	Ez a fájl nem olvasható: %1
+No valid cheat codes found in this file.	Nincs érvényes csaláskód ebben a fájlban.
+No new cheats found in this file.	Nincs új csalás ebben a fájlban.
+Imported 1 cheat.	1 csalás importálva.
+Imported %1 cheats.	%1 csalás importálva.
+Skipped %1 that aren't valid codes.	%1 érvénytelen kód kihagyva.
+Export cheats	Csalások exportálása
+Cheats exported.	Csalások exportálva.
+The cheats couldn't be exported: %1	A csalásokat nem sikerült exportálni: %1
+This game's cheats file can't be read:	A játék csalásfájlja nem olvasható:
+The cheats aren't in the database any more.	A csalások már nincsenek az adatbázisban.
+The cheats for this game couldn't be downloaded. Check your connection and try again.	A játék csalásait nem sikerült letölteni. Ellenőrizd a kapcsolatot, és próbáld újra.
+Gamepad	Kontroller
+Turbo on: %1	Turbó be: %1
+Turbo off: %1	Turbó ki: %1
+%1 connected	%1 csatlakoztatva
+%1 disconnected	%1 leválasztva
+Insert coin	Érme bedobása
+Microphone	Mikrofon
+Close the console	A konzol összecsukása
+Button	Gomb
+Buttons	Gombok
+D-pad	Iránypad
+Left stick	Bal kar
+Left stick, which moves the d-pad here	Bal kar, amely itt az iránypadot mozgatja
+C buttons	C gombok
+Right stick	Jobb kar
+Keys on PlayStation and PSP	Billentyűk PlayStationön és PSP-n
+Keys on Nintendo 64	Billentyűk Nintendo 64-en
+Game	Játék
+Save states	Mentett állapotok
+Picture and sound	Kép és hang
+Touch screen	Érintőképernyő
+Mouse	Egér
+On consoles without a stick, the left stick's keys move the d-pad.	Kar nélküli konzolokon a bal kar billentyűi az iránypadot mozgatják.
+DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	A DOS-játékok a teljes képernyő kivételével minden billentyűt megkapnak: az alkalmazáséihoz tartsd nyomva a Ctrl-t (Ctrl+F1 a menü).
+Change them in Tools > Settings > Controls.	Itt módosíthatod: Eszközök > Beállítások > Vezérlés.
+Any console	Bármely konzol
+Names as on	Nevek, mint ezen:
+Set every key back to its default, the shortcuts' too?	Minden billentyűt visszaállítasz, a gyorsparancsokét is?
+Set every button of %1 back to its default, the shortcuts' too?	A(z) %1 minden gombját visszaállítod, a gyorsparancsokét is?
+The keyboard has its default keys again.	A billentyűzet ismét az alapértelmezett billentyűket használja.
+The gamepad has its default buttons again.	A kontroller ismét az alapértelmezett gombokat használja.
+Shortcuts	Gyorsparancsok
+Players	Játékosok
+not used	nem használt
+player %1	%1. játékos
+No gamepad connected	Nincs csatlakoztatott kontroller
+Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Kattints az egyikre, majd nyomd meg a hozzá tartozó billentyűt. Shift+kattintás egy másodikat ad hozzá, a jobb kattintás üresen hagyja.
+Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	A billentyűid minden konzolon azonosak, csak a nevek változnak. A PlayStation és a PSP külön billentyűket használ ehhez: ✕ ○ □ △, a Nintendo 64 pedig ehhez: A, B és Z.
+What the app does while you play.	Amit az alkalmazás játék közben tesz.
+This console doesn't have it	Ezen a konzolon nincs ilyen
+%1 has no key now.	%1: most nincs billentyűje.
+%1 has no gamepad button now.	%1: most nincs kontrollergombja.
+This key can't be used. Press another, or Esc.	Ez a billentyű nem használható. Nyomj meg egy másikat vagy az Esc-et.
+Ctrl and Alt are for the menus. Press another key, or Esc.	A Ctrl és az Alt a menüké. Nyomj meg egy másik billentyűt vagy az Esc-et.
+NeoBandit can't write to %1	A NeoBandit nem tud ide írni: %1
+Remove favorite	Kedvenc eltávolítása
+The browser couldn't be opened.	A böngészőt nem sikerült megnyitni.
+Google Drive wasn't linked.	A Google Drive nem lett összekapcsolva.
+Done.	Kész.
+You can close this page and go back to NeoBandit.	Bezárhatod ezt az oldalt, és visszatérhetsz a NeoBandithoz.
+Google didn't give access: %1	A Google nem adott hozzáférést: %1
+Google Drive's answer wasn't understood.	A Google Drive válasza nem értelmezhető.
+Google's answer wasn't understood.	A Google válasza nem értelmezhető.
+Google asks you to link your account again.	A Google kéri, hogy kapcsold össze újra a fiókodat.
+This file can't be opened:	Ez a fájl nem nyitható meg:
+This zip is damaged:	Ez a zip sérült:
+The game couldn't be taken out of this zip:	A játékot nem sikerült kicsomagolni ebből a zipből:
+This isn't a game NeoBandit can open:	A NeoBandit nem tudja megnyitni ezt a játékot:
+No core for %1	Nincs mag ehhez: %1
+%1 min	%1 perc
+%1 h %2 min	%1 óra %2 perc
+Last played %1	Utoljára játszva: %1
+Played %1	Játékidő: %1
+Downloading	Letöltés
+Gamepad test	Kontrollerteszt
+Connect a gamepad to try it here	Csatlakoztass egy kontrollert, hogy itt kipróbáld
+Keyboard %1	%1. billentyűzet
+Your saves and settings are in this folder until it can:	Addig a mentéseid és beállításaid ebben a mappában vannak:
+It starts again, as if it was turned off and on. What you haven't saved will be lost.	Újraindul, mintha ki- és bekapcsolták volna. Amit nem mentettél, elvész.
+Grid of covers	Borítórács
+Details next to the list	Részletek a lista mellett
+The full screen UI can't be drawn on this computer. The log says why.	A teljes képernyős felület nem jeleníthető meg ezen a számítógépen. Az okot a napló írja le.
+This folder can't be read: %1	Ez a mappa nem olvasható: %1
+The cheats couldn't be downloaded. Is there a connection?	A csalásokat nem sikerült letölteni. Van kapcsolat?
+The cheats are downloaded	A csalások letöltve
+Google Drive couldn't be synced: %1	A Google Drive-ot nem sikerült szinkronizálni: %1
+Google Drive: %1 files couldn't be synced. The log says why.	Google Drive: %1 fájlt nem sikerült szinkronizálni. Az okot a napló írja le.
+Google Drive: %1 sent, %2 received	Google Drive: %1 elküldve, %2 fogadva
+Google Drive couldn't be linked:	A Google Drive-ot nem sikerült összekapcsolni:
+This is the latest version.	Ez a legújabb verzió.
+NeoBandit %1 is available	Elérhető a NeoBandit %1
+Open its page to download it? It opens your browser.	Megnyitod a letöltési oldalát? A böngésződ nyílik meg.
+Open its page	Az oldal megnyitása
+Open its page to download it?	Megnyitod a letöltési oldalát?
+Updates couldn't be checked:	A frissítéseket nem sikerült ellenőrizni:
+File	Fájl
+Open game	Játék megnyitása
+Recent games	Legutóbbi játékok
+Add games folder	Játékmappa hozzáadása
+Rescan library	Könyvtár frissítése
+Saves from a folder	Mentések mappából
+Choose the other emulator's folder, or the one with its saves	Válaszd ki a másik emulátor mappáját vagy a mentéseit tartalmazót
+Saves from a ZIP file	Mentések ZIP-fájlból
+Choose the ZIP file with the saves	Válaszd ki a mentéseket tartalmazó ZIP-fájlt
+ZIP files	ZIP-fájlok
+RetroArch artwork	RetroArch-képek
+Open the NeoBandit folder	A NeoBandit mappa megnyitása
+State %1	%1. állapot
+Next	Következő
+Bigger covers	Nagyobb borítók
+Smaller covers	Kisebb borítók
+Toolbar	Eszköztár
+Full screen UI	Teljes képernyős felület
+Tools	Eszközök
+Rebuild library	Könyvtár újraépítése
+Keys	Billentyűk
+Show the log	A napló megjelenítése
+None yet	Még nincs
+Play a game from anywhere	Játék indítása bárhonnan
+Start the game again	A játék újrakezdése
+Change the disc	Lemezcsere
+Fast	Gyors
+Filter	Szűrő
+Keys and gamepad buttons	Billentyűk és kontrollergombok
+Most played	Legtöbbet játszott
+Size of the covers	A borítók mérete
+Choose the folder with your games, or put them in this one:	Válaszd ki a játékaid mappáját, vagy tedd őket ebbe:
+Dropping a game here plays it.	Húzz ide egy játékot az indításához.
+No games were found in your folders.	Nincs játék a mappáidban.
+Nothing matches "%1".	Nincs találat erre: „%1”.
+Nothing here yet.	Itt még nincs semmi.
+Play %1	%1 indítása
+Play the last game again	Az utolsó játék újra
+Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Minden játékot újra ellenőriz, ami eltarthat egy ideig. A kedvencek, a játékidő és a mentések megmaradnak.
+Rebuild the library?	Újraépíted a könyvtárat?
+Rebuild	Újraépítés
+Close the game first: its saves are synced when it ends.	Előbb zárd be a játékot: a mentései a végén szinkronizálódnak.
+Skip	Kihagyás
+Choose RetroArch's folder, or its thumbnails folder	Válaszd ki a RetroArch mappáját vagy a bélyegképmappáját
+Importing artwork	Képek importálása
+There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	Ebben a mappában nincsenek RetroArch-képek. A RetroArch „thumbnails” mappájában vannak.
+Imported 1 picture.	1 kép importálva.
+Imported %1 pictures.	%1 kép importálva.
+%1 were already here, and weren't replaced.	%1 már itt volt, ezeket nem cserélte le.
+%1 couldn't be copied. Is the disk full?	%1 képet nem sikerült másolni. Megtelt a lemez?
+Close the game first.	Előbb zárd be a játékot.
+What they replace is kept next to them, as ".backup1".	Amit lecserélnek, mellettük marad „.backup1” néven.
+Import the saves and states in this place?	Importálod az itteni mentéseket és állapotokat?
+Some saves couldn't be written. Is the disk full?	Néhány mentést nem sikerült kiírni. Megtelt a lemez?
+No saves were imported.	Nem lett mentés importálva.
+Imported: %1 saves and %2 states.	Importálva: %1 mentés és %2 állapot.
+%1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 fájl egyik ismert rendszerhez sem tartozik: tedd őket a rendszer nevét viselő mappába („gba”, „psx”...).
+%1 files were skipped: older copies, or a format that can't be used.	%1 fájl kihagyva: régebbi másolatok vagy nem használható formátum.
+The saves they replaced are kept next to them, as ".backup1".	A lecserélt mentések mellettük maradtak „.backup1” néven.
+State slot for gamepads	Állapothely kontrollerekhez
+State slot for %1	Állapothely ehhez: %1
+Cheats changed	Csalások módosítva
+Cheats off	Csalások ki
+Cheats on: %1	Csalások be: %1
+Show in its folder	Megjelenítés a mappájában
+It's saved first, and continues from here the next time.	Előbb menti, és legközelebb innen folytatódik.
+What you haven't saved will be lost.	Amit nem mentettél, elvész.
+Close %1?	Bezárod: %1?
+Getting your saves from Google Drive	Mentések lekérése a Google Drive-ról
+Waiting for Google Drive	Várakozás a Google Drive-ra
+Starting %1	%1 indítása
+Menu	Menü
+Leave full screen	Kilépés a teljes képernyőből
+Which system is this game for?	Melyik rendszerhez való ez a játék?
+Games in a folder named after their system ("PSX", "Dreamcast") open without asking.	A rendszerük nevét viselő mappában („PSX”, „Dreamcast”) lévő játékok kérdés nélkül megnyílnak.
+State slot %1	%1. állapothely
+This game has a single disc	Ennek a játéknak csak egy lemeze van
+This system has no fast-forward	Ez a rendszer nem gyorsítható
+Sound on	Hang be
+Earlier autosave %1	%1. korábbi automatikus mentés
+Only for %1	Csak ehhez: %1
+Looking for games: %1	Játékok keresése: %1
+Syncing with Google Drive	Szinkronizálás a Google Drive-val
+Downloading cheats: %1 of %2	Csalások letöltése: %1 / %2
+Downloading covers: %1 of %2	Borítók letöltése: %1 / %2
+The game isn't answering. Close it without saving?	A játék nem válaszol. Bezárod mentés nélkül?
+Sending your saves to Google Drive	Mentések küldése a Google Drive-ra
+Add to %1	Hozzáadás ehhez: %1
+Open in %1	Megnyitás ezzel: %1
+The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	A videokártya illesztőprogramja leállt, ezért a játék bezárult.\nHa ismét előfordul, frissítsd az illesztőprogramot, vagy módosítsd a játékok kirajzolásának módját itt: Beállítások, Kép és hang.
+Saved state %1	%1. állapot mentve
+State not saved	Az állapot nincs mentve
+Loaded earlier autosave %1	%1. korábbi automatikus mentés betöltve
+Earlier autosave %1 can't be loaded	A(z) %1. korábbi automatikus mentés nem tölthető be
+Loaded autosave	Automatikus mentés betöltve
+Loaded state %1	%1. állapot betöltve
+State %1 can't be loaded	A(z) %1. állapot nem tölthető be
+Screenshot saved	Képernyőkép mentve
+The screenshot couldn't be saved	A képernyőképet nem sikerült menteni
+Starting	Indítás
+Choosing OpenGL in Settings, Video and sound may help.	Segíthet, ha az OpenGL-t választod itt: Beállítások, Kép és hang.
+This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	A számítógép grafikus illesztőprogramja nem támogatja az OpenGL 3-at.\nA frissítése segíthet.
+The graphics card's driver crashed, and the game was opened again	A videokártya illesztőprogramja összeomlott, a játék újra megnyílt
+The graphics card's driver crashed, but the game goes on	A videokártya illesztőprogramja összeomlott, de a játék folytatódik
+Paused	Szüneteltetve
+Sound off	Hang ki
+Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Nyomj meg egy gombot egy kontrolleren vagy billentyűzeten, hogy lásd, melyik az. Több is lehet ugyanaz a játékos.
+Press a button on a gamepad to see which one it is. Several can be the same player.	Nyomj meg egy gombot egy kontrolleren, hogy lásd, melyik az. Több is lehet ugyanaz a játékos.
+Keyboards	Billentyűzetek
+As above	Mint fent
+This game needs BIOS files:	Ehhez a játékhoz BIOS-fájlok kellenek:
+Put them in	Tedd őket ide:
+This game couldn't be started:	Ezt a játékot nem sikerült elindítani:
+The core is missing: %1	Hiányzik a mag: %1
+The game's save couldn't be written!	A játék mentését nem sikerült kiírni!
+The game's save isn't the autosave's: starting from the save	A játék mentése nem az automatikus mentésé: indítás a mentésből
+The autosave kept crashing: loading an older one	Az automatikus mentés folyton összeomlott: egy régebbi betöltése
+The autosave kept crashing: starting without it	Az automatikus mentés folyton összeomlott: indítás nélküle
+Continuing from your autosave	Folytatás az automatikus mentésből
+Scale2x	Scale2x
+Medium	Közepes
+Same as screen	Mint a képernyő
+FPS and speed	FPS és sebesség
+When a gamepad is on	Ha be van kapcsolva egy kontroller
+Found	Megvan
+Not needed	Nem kell
+Required	Kötelező
+Recommended	Ajánlott
+Optional	Nem kötelező
+Add folder	Mappa hozzáadása
+Each system can have artwork of its own, in Filter and artwork.	Minden rendszernek saját képe lehet itt: Szűrő és képek.
+For every game at once	Minden játékhoz egyszerre
+Download artwork	Képek letöltése
+Download cheats	Csalások letöltése
+Choose the folder for screenshots	Válaszd ki a képernyőképek mappáját
+Screenshots folder	Képernyőképek mappája
+Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	A mentéseid minden eszközön, amely ugyanahhoz a fiókhoz kapcsolódik: az androidos alkalmazásban is ott vannak. A Drive-od egy rejtett NeoBandit mappájában vannak, csak ezt láthatja.
+When	Mikor
+Answer Google's question in your browser.	Válaszolj a Google kérdésére a böngésződben.
+Not linked.	Nincs összekapcsolva.
+Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	A játékok ott folytatódnak, ahol abbahagytad. Kikapcsolva az elejéről indulnak; amit a játékban mentesz, mindig megmarad.
+Gamepad rumble	A kontroller rezgése
+Window	Ablak
+Start games in full screen	Játékok indítása teljes képernyőn
+They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	Eltűnnek, ha billentyűt vagy kontrollert használsz. A méretük és a helyük a játék menüjében van: Érintésvezérlés szerkesztése.
+Each system can have a filter of its own, in Filter and artwork.	Minden rendszernek saját szűrője lehet itt: Szűrő és képek.
+On the keyboard: %1.	Billentyűzeten: %1.
+In Core settings it can stay on, or be a pretend one that blows.	A magbeállításokban bekapcsolva maradhat, vagy lehet egy szimulált, amely fúj.
+Reset all video filters	Minden videoszűrő visszaállítása
+Set the video filter of every system back to Default?	Minden rendszer videoszűrőjét visszaállítod erre: Alapértelmezett?
+Reset all artwork types	Minden képtípus visszaállítása
+Set the artwork type of every system back to Default?	Minden rendszer képtípusát visszaállítod erre: Alapértelmezett?
+Reset every system	Minden rendszer visszaállítása
+Set the core settings of every system back to their defaults?	Minden rendszer magbeállításait visszaállítod az alapértelmezettre?
+Delete the shader cache (%1)	A shader-gyorsítótár törlése (%1)
+The shader cache is empty	A shader-gyorsítótár üres
+Open the BIOS folder	A BIOS-mappa megnyitása
+Right-click the autosave for the earlier ones.	A korábbiakhoz kattints jobb gombbal az automatikus mentésre.
+Arcade and Neo Geo	Játéktermi és Neo Geo
+Arcade	Játéktermi
+DOS computers	DOS-számítógépek
+Others	Egyéb
+By	Készítette
+For	Ehhez
+Description	Leírás
+30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	A 30 könnyebb és kíméli az akkumulátort. E konzolok játékai nem lépik túl a 60-at (néhány eléri a 75-öt), és a gyorsítás legfeljebb 60-at mutat. A játék sebessége sosem változik.

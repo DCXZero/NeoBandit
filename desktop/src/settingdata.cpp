@@ -11,6 +11,7 @@
 #include "coreoptions/coreoptions.h"
 #include "screenslayout.h"
 #include "texts.h"
+#include "translate.h"
 
 namespace catalog = lemuroid::catalog;
 namespace coreoptions = lemuroid::coreoptions;
@@ -19,13 +20,13 @@ namespace app {
 
 const std::vector<std::pair<QString, QString>>& videoFilters() {
     static const std::vector<std::pair<QString, QString>> filters = {
-        {"auto", "Auto"}, {"hd", "HD mode"}, {"crt", "CRT"}, {"lcd", "LCD"}, {"smooth", "Smooth"}, {"sharp", "Sharp"}, {"scale2x", "Scale2x"},
+        {"auto", tl("Auto")}, {"hd", tl("HD mode")}, {"crt", "CRT"}, {"lcd", "LCD"}, {"smooth", tl("Smooth")}, {"sharp", tl("Sharp")}, {"scale2x", tl("Scale2x")},
     };
     return filters;
 }
 
 const QStringList& hdQualities() {
-    static const QStringList names = {"Low", "Medium", "High"};
+    static const QStringList names = {tl("Low"), tl("Medium"), tl("High")};
     return names;
 }
 
@@ -35,15 +36,15 @@ const std::vector<int>& maxFpsChoices() {
     return all;
 }
 
-QString maxFpsName(int fps) { return fps == 0 ? QString("Same as screen") : QString::number(fps); }
+QString maxFpsName(int fps) { return fps == 0 ? tl("Same as screen") : QString::number(fps); }
 
 const QStringList& fpsModes() {
-    static const QStringList names = {"Off", "FPS and speed", "Detailed"};
+    static const QStringList names = {tl("Off"), tl("FPS and speed"), tl("Detailed")};
     return names;
 }
 
 const QStringList& bigScreenStarts() {
-    static const QStringList names = {"Never", "When a gamepad is on", "Always"};
+    static const QStringList names = {tl("Never"), tl("When a gamepad is on"), tl("Always")};
     return names;
 }
 
@@ -135,11 +136,11 @@ std::optional<FilterAdvice> filterAdvice(const Settings& settings, const std::st
 
 QString BiosFile::stateName() const {
     switch (state) {
-        case State::Found: return "Found";
-        case State::NotNeeded: return "Not needed";
-        case State::Required: return "Required";
-        case State::Recommended: return "Recommended";
-        default: return "Optional";
+        case State::Found: return tl("Found");
+        case State::NotNeeded: return tl("Not needed");
+        case State::Required: return tl("Required");
+        case State::Recommended: return tl("Recommended");
+        default: return tl("Optional");
     }
 }
 

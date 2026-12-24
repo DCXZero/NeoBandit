@@ -24,6 +24,8 @@
 #include <windows.h>
 #endif
 
+#include "translate.h"
+
 namespace app {
 
 namespace {
@@ -61,17 +63,17 @@ struct Preset {
 };
 // The same on Android (APP_COLOR_PRESETS in LemuroidTheme.kt): [base] is the colour itself, [light] the accent on dark and [dark] on light.
 constexpr Preset PRESETS[] = {
-    {"red", "Red", {0xffe61927, 0xffff9086, 0xffcd001b}},
-    {"orange", "Orange", {0xffff9213, 0xffffa14c, 0xff995400}},
-    {"yellow", "Yellow", {0xfffdd000, 0xfff7d14a, 0xff7a6300}},
-    {"green", "Green", {0xff008734, 0xff67ce7a, 0xff00762c}},
-    {"teal", "Teal", {0xff00837c, 0xff4ecbc1, 0xff00726c}},
-    {"cyan", "Cyan", {0xff00b7dc, 0xff4fd6f2, 0xff006f87}},
-    {"blue", "Blue", {0xff0072e4, 0xff81b7ff, 0xff0063c8}},
-    {"indigo", "Indigo", {0xff6062f2, 0xffa1adff, 0xff5351e0}},
-    {"purple", "Purple", {0xff974ee6, 0xffc59dff, 0xff873bd4}},
-    {"pink", "Pink", {0xffd72886, 0xffff87bb, 0xffc40477}},
-    {"gray", "Gray", {0xff747474, 0xffb6b6b6, 0xff636363}},
+    {"red", later("Red"), {0xffe61927, 0xffff9086, 0xffcd001b}},
+    {"orange", later("Orange"), {0xffff9213, 0xffffa14c, 0xff995400}},
+    {"yellow", later("Yellow"), {0xfffdd000, 0xfff7d14a, 0xff7a6300}},
+    {"green", later("Green"), {0xff008734, 0xff67ce7a, 0xff00762c}},
+    {"teal", later("Teal"), {0xff00837c, 0xff4ecbc1, 0xff00726c}},
+    {"cyan", later("Cyan"), {0xff00b7dc, 0xff4fd6f2, 0xff006f87}},
+    {"blue", later("Blue"), {0xff0072e4, 0xff81b7ff, 0xff0063c8}},
+    {"indigo", later("Indigo"), {0xff6062f2, 0xffa1adff, 0xff5351e0}},
+    {"purple", later("Purple"), {0xff974ee6, 0xffc59dff, 0xff873bd4}},
+    {"pink", later("Pink"), {0xffd72886, 0xffff87bb, 0xffc40477}},
+    {"gray", later("Gray"), {0xff747474, 0xffb6b6b6, 0xff636363}},
 };
 constexpr const char* BLUE = "blue";
 
@@ -322,7 +324,7 @@ protected:
 
 std::vector<AccentColor> accentColors() {
     std::vector<AccentColor> colors;
-    for (const auto& preset : PRESETS) colors.push_back({preset.id, preset.name, QColor::fromRgb(preset.accent.base)});
+    for (const auto& preset : PRESETS) colors.push_back({preset.id, tl(preset.name), QColor::fromRgb(preset.accent.base)});
     return colors;
 }
 

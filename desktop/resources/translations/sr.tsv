@@ -1,0 +1,502 @@
+Undo	Опозови
+Redo	Понови
+Cut	Исеци
+Copy	Копирај
+Paste	Налепи
+Delete	Избриши
+Select All	Изабери све
+About NeoBandit	О програму NeoBandit
+Version %1 (test version)	Верзија %1 (пробна верзија)
+Copy the version, to report a problem	Копирај верзију, за пријаву проблема
+A light emulator for many systems. Free software, under the GNU General Public License version 3.	Лаган емулатор за много система. Слободан софтвер, под ГНУ-овом општом јавном лиценцом верзије 3.
+Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.	Заснован на Lemuroid-у, аутора Филипа Скоњамиља (Swordfish90). Емулатори су језгра libretro-а, од њихових аутора.
+Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.	Није повезан са произвођачима система које емулира. Називи су жигови својих власника. Игре и BIOS датотеке нису укључене.
+License	Лиценца
+Project	Пројекат
+Used for	Користи се за
+Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Хвала свима који стоје иза ових пројеката. Без њих NeoBandit не би постојао.
+System	Систем
+Core	Језгро
+Open its games folder:	Отвори његову фасциклу са играма:
+Emulated systems	Емулирани системи
+Every system NeoBandit plays, and the core that emulates it.	Сви системи које NeoBandit покреће, и језгро које их емулира.
+Video and sound	Слика и звук
+Looking for games	Тражење игара
+Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Добро дошли у NeoBandit. Изаберите фасциклу са играма у Подешавања, Библиотека.
+No games were found in your folders. You can add another one in Settings, Library.	У вашим фасциклама нема игара. Другу можете додати у Подешавања, Библиотека.
+Added to favorites	Додато у омиљене
+Removed from favorites	Уклоњено из омиљених
+Desktop version	Верзија за рачунар
+Close NeoBandit	Затвори NeoBandit
+This game isn't there any more	Ова игра више није тамо
+Play	Играј
+Restart from the beginning	Крени из почетка
+Name of %1	Назив: %1
+Artwork for %1	Слика: %1
+This picture can't be used:	Ова слика не може да се користи:
+Documents	Документи
+Downloads	Преузимања
+Pictures	Слике
+Disk	Диск
+Choose this folder	Изабери ову фасциклу
+Save state	Сачувај стање
+Load state	Учитај стање
+Disc	Диск
+Save a screenshot	Сачувај снимак екрана
+Edit touch controls	Уреди контроле на додир
+Reset the game	Ресетуј игру
+Close game	Затвори игру
+Close the game	Затвори игру
+Disc %1	Диск %1
+The core of %1 has no cheats.	Језгро за %1 нема варалице.
+All of RetroArch's cheats are already here.	Све варалице из RetroArch-а су већ овде.
+Restored 1 cheat.	Враћена је 1 варалица.
+Restored %1 cheats.	Враћено варалица: %1.
+Looking for cheats	Тражење варалица
+Options	Опције
+Add a cheat	Додај варалицу
+The cheats couldn't be saved. They'll be here until the game is closed.	Варалице нису сачуване. Биће овде док се игра не затвори.
+Delete "%1"?	Избрисати „%1“?
+Cheats you added or imported can't be restored.	Варалице које сте додали или увезли не могу да се врате.
+Restore RetroArch cheats brings back the deleted ones.	Враћање RetroArch варалица враћа избрисане.
+Name of the cheat	Назив варалице
+Its code, with + between lines	Њен код, са + између редова
+This cheat is already here.	Ова варалица је већ овде.
+FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo нема варалице за ову игру, или нису могле да се преузму при покретању.
+Continue	Настави
+Games you haven't played, others each day	Игре које нисте играли, сваког дана друге
+Space	Размак
+Clear	Обриши
+1 game	1 игра
+%1 games	Игара: %1
+Search your games	Претражите своје игре
+No games with that name	Нема игара са тим називом
+Type	Унеси
+Change	Промени
+Choose	Изабери
+Favorite	Омиљена
+View	Приказ
+Open	Отвори
+All games	Све игре
+They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Потребно је поново покренути игру. Језгра која не могу да користе Vulkan и даље користе OpenGL, на картици коју изабере систем.
+Cross	Крстић
+Circle	Круг
+Square	Квадрат
+Triangle	Троугао
+The language changes the next time NeoBandit starts.	Језик се мења при следећем покретању програма NeoBandit.
+App color	Боја апликације
+Tint the background with the app color	Обој позадину бојом апликације
+When the app starts	При покретању апликације
+Start in the full screen UI	Покрени у интерфејсу преко целог екрана
+Open the last game when the app starts	Отвори последњу игру при покретању апликације
+Screenshots	Снимци екрана
+Folder for screenshots	Фасцикла за снимке екрана
+Use the default folder	Користи подразумевану фасциклу
+Updates	Ажурирања
+Check now	Провери сада
+Reset all settings	Ресетуј сва подешавања
+Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Вратити сва подешавања на подразумевана, укључујући контроле и системе?\n\nФасцикле са играма, омиљене, време играња, сачуване игре и омоти остају.
+Games folders	Фасцикле са играма
+Remove this folder?	Уклонити ову фасциклу?
+Removing a folder here doesn't delete any file, and favorites and play time are kept.	Уклањање фасцикле одавде не брише ниједну датотеку, а омиљене и време играња остају.
+Remove	Уклони
+Add a folder	Додај фасциклу
+Choose your games folder	Изаберите фасциклу са играма
+Look for new games	Тражи нове игре
+Rebuild the library	Поново изгради библиотеку
+Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Проналазе се и игре у %1 и у фасциклама унутар ње. Оне у фасцикли са називом свог система („PSX“, „Dreamcast“, „FBNeo“...) увек се препознају.
+Artwork	Слике
+Download it as games are shown	Преузимај их како се игре приказују
+Download all artwork	Преузми све слике
+Downloading artwork	Преузимање слика
+Download all cheats	Преузми све варалице
+Filter and artwork of each system	Филтер и слике за сваки систем
+Filter and artwork	Филтер и слике
+From other emulators	Из других емулатора
+Import saves	Увези сачуване игре
+The other emulator's folder, or a ZIP file	Фасцикла другог емулатора или ZIP датотека
+Import RetroArch artwork	Увези слике из RetroArch-а
+BIOS files	BIOS датотеке
+Picture	Слика
+Graphics	Графика
+Graphics API	Графички API
+Automatic	Аутоматски
+Graphics card	Графичка картица
+Frame rate	Број слика у секунди
+Max FPS	Највише FPS
+Place of the FPS	Положај FPS-а
+Sound	Звук
+%1 (not connected)	%1 (није повезано)
+For Nintendo DS games. They only hear it while you hold L2.	За Nintendo DS игре. Чују га само док држите L2.
+Games continue from where you left them. What you save inside the game is always kept.	Игре се настављају тамо где сте стали. Оно што сачувате у самој игри увек остаје.
+Every %1 minutes	На сваких %1 мин
+While playing	Током играња
+Other	Остало
+Pause on focus loss	Пауза при преласку у други прозор
+Default is the filter in Video and sound, and the artwork in Library.	Подразумевано је филтер из одељка Слика и звук и слика из одељка Библиотека.
+It has none.	Нема ниједну.
+Delete the shader cache	Избриши кеш шејдера
+The shader cache couldn't be deleted:	Кеш шејдера није могао да се избрише:
+Close the game to delete it.	Затворите игру да бисте га избрисали.
+Reset this system	Ресетуј овај систем
+Set the core settings of %1 back to their defaults?	Вратити подешавања језгра за %1 на подразумевана?
+Smooth	Глатко
+Sharp	Оштро
+Keep it	Задржи
+Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Ставите их у %1 или у било коју фасциклу са играма, па потражите нове игре. Потребне су само неким системима.
+Who plays with what	Ко чиме игра
+Player %1	Играч %1
+Not used	Не користи се
+Automatic: not used	Аутоматски: не користи се
+Automatic: player %1	Аутоматски: играч %1
+Keyboard	Тастатура
+Buttons in games	Дугмад у играма
+Strength	Јачина
+Touch controls	Контроле на додир
+Show them when the screen is touched	Прикажи их када се додирне екран
+Leave empty	Остави празно
+Reset keyboard	Ресетуј тастатуру
+Reset gamepad	Ресетуј контролер
+Reset %1?	Ресетовати %1?
+Every button goes back to its default.	Сва дугмад се враћају на подразумевана.
+Press the key for %1	Притисните тастер за: %1
+Esc leaves it as it was.	Esc оставља како је било.
+Press the gamepad's button for %1, or move its stick.	Притисните дугме контролера за: %1, или померите палицу.
+After a few seconds it stays as it was.	После неколико секунди остаје како је било.
+%1 is now %2	%1 је сада %2
+%1 is now %2, and no longer %3	%1 је сада %2, а више није %3
+This copy of NeoBandit was built without Google Drive.	Ова копија програма NeoBandit направљена је без Google диска.
+Last sync: %1	Последња синхронизација: %1
+Not synced yet	Још није синхронизовано
+Unlink	Прекини везу
+Link	Повежи
+Stop syncing with Google Drive on this computer?\n\nNo save is deleted, here or there, and your other devices stay linked.	Прекинути синхронизацију са Google диском на овом рачунару?\n\nНиједна сачувана игра се не брише, ни овде ни тамо, а остали уређаји остају повезани.
+Answer Google's question in your browser. It needs a mouse or a keyboard.	Одговорите на Google-ово питање у прегледачу. Потребан је миш или тастатура.
+Linked	Повезано
+Linked to %1	Повезано са %1
+Your saves, on every device linked to the same account. It opens your browser.	Ваше сачуване игре, на сваком уређају повезаном са истим налогом. Отвара прегледач.
+Sync now	Синхронизуј сада
+Syncing: %1 of %2	Синхронизација: %1 од %2
+Syncing	Синхронизација
+When the app starts, and before and after each game.	При покретању апликације, и пре и после сваке игре.
+When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Када се игра играла на два уређаја без синхронизације између, побеђује најновија, а друга остаје поред, са наставком .backup1.
+They only load where the core has the same version.	Учитавају се само тамо где језгро има исту верзију.
+Version %1	Верзија %1
+Credits and licenses	Заслуге и лиценце
+Up	Горе
+Down	Доле
+Left	Лево
+Right	Десно
+A on Nintendo 64	A на Nintendo 64
+B on Nintendo 64	B на Nintendo 64
+Z on Nintendo 64	Z на Nintendo 64
+Fast-forward (hold)	Убрзање (држи)
+Fast-forward on/off	Убрзање укључи/искључи
+Turbo (hold)	Турбо (држи)
+Next state slot	Следеће место стања
+Screenshot	Снимак екрана
+Next video filter	Следећи видео филтер
+Pause	Пауза
+Next disc	Следећи диск
+Full screen	Цео екран
+Key %1	Тастер %1
+Left stick right	Лева палица удесно
+Left stick left	Лева палица улево
+Left stick down	Лева палица надоле
+Left stick up	Лева палица нагоре
+Right stick right	Десна палица удесно
+Right stick left	Десна палица улево
+Right stick down	Десна палица надоле
+Right stick up	Десна палица нагоре
+Left trigger	Леви окидач
+Right trigger	Десни окидач
+Bottom (A, ✕)	Доње (A, ✕)
+Right (B, ○)	Десно (B, ○)
+Left (X, □)	Лево (X, □)
+Top (Y, △)	Горње (Y, △)
+Back, Share	Back, Share
+Guide, PS	Guide, PS
+Start, Options	Start, Options
+Left stick press	Притисак леве палице
+Right stick press	Притисак десне палице
+Left shoulder	Лево раме
+Right shoulder	Десно раме
+D-pad up	Крстић нагоре
+D-pad down	Крстић надоле
+D-pad left	Крстић улево
+D-pad right	Крстић удесно
+Right paddle 1	Десна полуга 1
+Left paddle 1	Лева полуга 1
+Right paddle 2	Десна полуга 2
+Left paddle 2	Лева полуга 2
+Touchpad press	Притисак додирне плоче
+Button %1	Дугме %1
+Add	Додај
+Brings back the database's cheats you deleted. Yours aren't touched.	Враћа варалице из базе које сте избрисали. Ваше се не мењају.
+Find more on GameHacking.org	Пронађите још на GameHacking.org
+Delete the %1 selected cheats?	Избрисати изабране варалице (%1)?
+Import cheats	Увези варалице
+All files	Све датотеке
+This file can't be read: %1	Ова датотека не може да се прочита: %1
+No valid cheat codes found in this file.	У овој датотеци нема исправних кодова.
+No new cheats found in this file.	У овој датотеци нема нових варалица.
+Imported 1 cheat.	Увезена је 1 варалица.
+Imported %1 cheats.	Увезено варалица: %1.
+Skipped %1 that aren't valid codes.	Прескочено неисправних кодова: %1.
+Export cheats	Извези варалице
+Cheats exported.	Варалице су извезене.
+The cheats couldn't be exported: %1	Варалице нису могле да се извезу: %1
+This game's cheats file can't be read:	Датотека са варалицама ове игре не може да се прочита:
+The cheats aren't in the database any more.	Варалице више нису у бази.
+The cheats for this game couldn't be downloaded. Check your connection and try again.	Варалице за ову игру нису могле да се преузму. Проверите везу и покушајте поново.
+Gamepad	Контролер
+Turbo on: %1	Турбо укључен: %1
+Turbo off: %1	Турбо искључен: %1
+%1 connected	Повезано: %1
+%1 disconnected	Прекинута веза: %1
+Insert coin	Убаци новчић
+Microphone	Микрофон
+Close the console	Затвори поклопац конзоле
+Button	Дугме
+Buttons	Дугмад
+D-pad	Крстић
+Left stick	Лева палица
+Left stick, which moves the d-pad here	Лева палица, која овде помера крстић
+C buttons	C дугмад
+Right stick	Десна палица
+Keys on PlayStation and PSP	Тастери на PlayStation и PSP
+Keys on Nintendo 64	Тастери на Nintendo 64
+Game	Игра
+Save states	Сачувана стања
+Picture and sound	Слика и звук
+Touch screen	Екран на додир
+Mouse	Миш
+On consoles without a stick, the left stick's keys move the d-pad.	На конзолама без палице, тастери леве палице померају крстић.
+DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	DOS игре добијају све тастере осим оног за цео екран: држите Ctrl за тастере апликације (Ctrl+F1 за мени).
+Change them in Tools > Settings > Controls.	Промените их у Алатке > Подешавања > Контроле.
+Any console	Било која конзола
+Names as on	Називи као на
+Set every key back to its default, the shortcuts' too?	Вратити све тастере на подразумеване, и оне за пречице?
+Set every button of %1 back to its default, the shortcuts' too?	Вратити сву дугмад (%1) на подразумевану, и ону за пречице?
+The keyboard has its default keys again.	Тастатура поново има подразумеване тастере.
+The gamepad has its default buttons again.	Контролер поново има подразумевану дугмад.
+Shortcuts	Пречице
+Players	Играчи
+not used	не користи се
+player %1	играч %1
+No gamepad connected	Ниједан контролер није повезан
+Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Кликните на дугме, па притисните тастер за њега. Shift+клик додаје други, десни клик га оставља без тастера.
+Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Ваши тастери су исти на свакој конзоли, мењају се само називи. PlayStation и PSP имају своје тастере за ✕ ○ □ △, а Nintendo 64 за A, B и Z.
+What the app does while you play.	Шта апликација ради док играте.
+This console doesn't have it	Ова конзола то нема
+%1 has no key now.	%1: сада нема тастер.
+%1 has no gamepad button now.	%1: сада нема дугме контролера.
+This key can't be used. Press another, or Esc.	Овај тастер не може да се користи. Притисните други, или Esc.
+Ctrl and Alt are for the menus. Press another key, or Esc.	Ctrl и Alt су за меније. Притисните други тастер, или Esc.
+NeoBandit can't write to %1	NeoBandit не може да пише у %1
+Remove favorite	Уклони из омиљених
+The browser couldn't be opened.	Прегледач није могао да се отвори.
+Google Drive wasn't linked.	Google диск није повезан.
+Done.	Готово.
+You can close this page and go back to NeoBandit.	Можете затворити ову страницу и вратити се у NeoBandit.
+Google didn't give access: %1	Google није дао приступ: %1
+Google Drive's answer wasn't understood.	Одговор Google диска није разумљив.
+Google's answer wasn't understood.	Одговор Google-а није разумљив.
+Google asks you to link your account again.	Google тражи да поново повежете налог.
+This file can't be opened:	Ова датотека не може да се отвори:
+This zip is damaged:	Овај zip је оштећен:
+The game couldn't be taken out of this zip:	Игра није могла да се извади из овог zip-а:
+This isn't a game NeoBandit can open:	NeoBandit не може да отвори ову игру:
+No core for %1	Нема језгра за %1
+%1 min	%1 мин
+%1 h %2 min	%1 ч %2 мин
+Last played %1	Последњи пут: %1
+Played %1	Време играња: %1
+Downloading	Преузимање
+Gamepad test	Проба контролера
+Connect a gamepad to try it here	Повежите контролер да бисте га овде испробали
+Keyboard %1	Тастатура %1
+Your saves and settings are in this folder until it can:	Дотле су ваше сачуване игре и подешавања у овој фасцикли:
+It starts again, as if it was turned off and on. What you haven't saved will be lost.	Креће из почетка, као да је угашена и упаљена. Оно што нисте сачували биће изгубљено.
+Grid of covers	Мрежа омота
+Details next to the list	Детаљи поред списка
+The full screen UI can't be drawn on this computer. The log says why.	Интерфејс преко целог екрана не може да се прикаже на овом рачунару. Разлог је у дневнику.
+This folder can't be read: %1	Ова фасцикла не може да се прочита: %1
+The cheats couldn't be downloaded. Is there a connection?	Варалице нису могле да се преузму. Има ли везе?
+The cheats are downloaded	Варалице су преузете
+Google Drive couldn't be synced: %1	Google диск није могао да се синхронизује: %1
+Google Drive: %1 files couldn't be synced. The log says why.	Google диск: несинхронизованих датотека: %1. Разлог је у дневнику.
+Google Drive: %1 sent, %2 received	Google диск: послато %1, примљено %2
+Google Drive couldn't be linked:	Google диск није могао да се повеже:
+This is the latest version.	Ово је најновија верзија.
+NeoBandit %1 is available	Доступан је NeoBandit %1
+Open its page to download it? It opens your browser.	Отворити страницу за преузимање? Отвара прегледач.
+Open its page	Отвори страницу
+Open its page to download it?	Отворити страницу за преузимање?
+Updates couldn't be checked:	Провера ажурирања није успела:
+File	Датотека
+Open game	Отвори игру
+Recent games	Недавне игре
+Add games folder	Додај фасциклу са играма
+Rescan library	Освежи библиотеку
+Saves from a folder	Сачуване игре из фасцикле
+Choose the other emulator's folder, or the one with its saves	Изаберите фасциклу другог емулатора, или ону са његовим сачуваним играма
+Saves from a ZIP file	Сачуване игре из ZIP датотеке
+Choose the ZIP file with the saves	Изаберите ZIP датотеку са сачуваним играма
+ZIP files	ZIP датотеке
+RetroArch artwork	Слике из RetroArch-а
+Open the NeoBandit folder	Отвори фасциклу NeoBandit
+State %1	Стање %1
+Next	Следеће
+Bigger covers	Већи омоти
+Smaller covers	Мањи омоти
+Toolbar	Трака са алаткама
+Full screen UI	Интерфејс преко целог екрана
+Tools	Алатке
+Rebuild library	Поново изгради библиотеку
+Keys	Тастери
+Show the log	Прикажи дневник
+None yet	Још нема
+Play a game from anywhere	Покрените игру са било ког места
+Start the game again	Почните игру поново
+Change the disc	Замени диск
+Fast	Брзо
+Filter	Филтер
+Keys and gamepad buttons	Тастери и дугмад контролера
+Most played	Најчешће игране
+Size of the covers	Величина омота
+Choose the folder with your games, or put them in this one:	Изаберите фасциклу са играма, или их ставите у ову:
+Dropping a game here plays it.	Превуците игру овде да бисте је играли.
+No games were found in your folders.	У вашим фасциклама нема игара.
+Nothing matches "%1".	Ништа не одговара упиту „%1“.
+Nothing here yet.	Овде још нема ничега.
+Play %1	Играј %1
+Play the last game again	Поново играј последњу игру
+Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Све игре се поново проверавају, што може да потраје. Омиљене, време играња и сачуване игре остају.
+Rebuild the library?	Поново изградити библиотеку?
+Rebuild	Изгради поново
+Close the game first: its saves are synced when it ends.	Прво затворите игру: њене сачуване игре се синхронизују када се заврши.
+Skip	Прескочи
+Choose RetroArch's folder, or its thumbnails folder	Изаберите фасциклу RetroArch-а, или његову фасциклу са сличицама
+Importing artwork	Увоз слика
+There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	У тој фасцикли нема слика из RetroArch-а. Оне су у RetroArch-овој фасцикли „thumbnails“.
+Imported 1 picture.	Увезена је 1 слика.
+Imported %1 pictures.	Увезено слика: %1.
+%1 were already here, and weren't replaced.	Већ су биле овде и нису замењене: %1.
+%1 couldn't be copied. Is the disk full?	Није копирано: %1. Да ли је диск пун?
+Close the game first.	Прво затворите игру.
+What they replace is kept next to them, as ".backup1".	Оно што замене остаје поред, као „.backup1“.
+Import the saves and states in this place?	Увести сачуване игре и стања са овог места?
+Some saves couldn't be written. Is the disk full?	Неке сачуване игре нису могле да се упишу. Да ли је диск пун?
+No saves were imported.	Ниједна сачувана игра није увезена.
+Imported: %1 saves and %2 states.	Увезено: сачуваних игара %1, стања %2.
+%1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	Датотеке које не припадају ниједном познатом систему: %1. Ставите их у фасциклу са његовим називом („gba“, „psx“...).
+%1 files were skipped: older copies, or a format that can't be used.	Прескочених датотека: %1. То су старије копије или формат који не може да се користи.
+The saves they replaced are kept next to them, as ".backup1".	Замењене сачуване игре остају поред, као „.backup1“.
+State slot for gamepads	Место стања за контролере
+State slot for %1	Место стања за %1
+Cheats changed	Варалице су измењене
+Cheats off	Варалице су искључене
+Cheats on: %1	Укључених варалица: %1
+Show in its folder	Прикажи у фасцикли
+It's saved first, and continues from here the next time.	Прво се чува, и следећи пут се наставља одавде.
+What you haven't saved will be lost.	Оно што нисте сачували биће изгубљено.
+Close %1?	Затворити %1?
+Getting your saves from Google Drive	Преузимање сачуваних игара са Google диска
+Waiting for Google Drive	Чекање на Google диск
+Starting %1	Покретање: %1
+Menu	Мени
+Leave full screen	Напусти цео екран
+Which system is this game for?	За који систем је ова игра?
+Games in a folder named after their system ("PSX", "Dreamcast") open without asking.	Игре у фасцикли са називом свог система („PSX“, „Dreamcast“) отварају се без питања.
+State slot %1	Место стања %1
+This game has a single disc	Ова игра има само један диск
+This system has no fast-forward	Овај систем нема убрзање
+Sound on	Звук је укључен
+Earlier autosave %1	Раније аутоматско чување %1
+Only for %1	Само за %1
+Looking for games: %1	Тражење игара: %1
+Syncing with Google Drive	Синхронизација са Google диском
+Downloading cheats: %1 of %2	Преузимање варалица: %1 од %2
+Downloading covers: %1 of %2	Преузимање омота: %1 од %2
+The game isn't answering. Close it without saving?	Игра не реагује. Затворити је без чувања?
+Sending your saves to Google Drive	Слање сачуваних игара на Google диск
+Add to %1	Додај у %1
+Open in %1	Отвори у %1
+The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Управљачки програм графичке картице је престао да ради, па је игра затворена.\nАко се понови, ажурирајте га, или промените оно што исцртава игре у Подешавања, Слика и звук.
+Saved state %1	Стање %1 је сачувано
+State not saved	Стање није сачувано
+Loaded earlier autosave %1	Раније аутоматско чување %1 је учитано
+Earlier autosave %1 can't be loaded	Раније аутоматско чување %1 не може да се учита
+Loaded autosave	Аутоматско чување је учитано
+Loaded state %1	Стање %1 је учитано
+State %1 can't be loaded	Стање %1 не може да се учита
+Screenshot saved	Снимак екрана је сачуван
+The screenshot couldn't be saved	Снимак екрана није могао да се сачува
+Starting	Покретање
+Choosing OpenGL in Settings, Video and sound may help.	Избор OpenGL-а у Подешавања, Слика и звук може да помогне.
+This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Графички управљачки програм овог рачунара не нуди OpenGL 3.\nЊегово ажурирање може да помогне.
+The graphics card's driver crashed, and the game was opened again	Управљачки програм графичке картице се срушио, и игра је поново отворена
+The graphics card's driver crashed, but the game goes on	Управљачки програм графичке картице се срушио, али игра се наставља
+Paused	Паузирано
+Sound off	Звук је искључен
+Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Притисните дугме на контролеру или тастер на тастатури да видите који је то. Више њих може бити исти играч.
+Press a button on a gamepad to see which one it is. Several can be the same player.	Притисните дугме на контролеру да видите који је то. Више њих може бити исти играч.
+Keyboards	Тастатуре
+As above	Као изнад
+This game needs BIOS files:	Овој игри су потребне BIOS датотеке:
+Put them in	Ставите их у
+This game couldn't be started:	Ова игра није могла да се покрене:
+The core is missing: %1	Недостаје језгро: %1
+The game's save couldn't be written!	Сачувана игра није могла да се упише!
+The game's save isn't the autosave's: starting from the save	Сачувана игра није од аутоматског чувања: креће се од сачуване игре
+The autosave kept crashing: loading an older one	Аутоматско чување се стално рушило: учитава се старије
+The autosave kept crashing: starting without it	Аутоматско чување се стално рушило: креће се без њега
+Continuing from your autosave	Наставља се од аутоматског чувања
+Scale2x	Scale2x
+Medium	Средње
+Same as screen	Као екран
+FPS and speed	FPS и брзина
+When a gamepad is on	Када је контролер укључен
+Found	Пронађен
+Not needed	Није потребан
+Required	Обавезан
+Recommended	Препоручен
+Optional	Опциони
+Add folder	Додај фасциклу
+Each system can have artwork of its own, in Filter and artwork.	Сваки систем може имати своју слику, у Филтер и слике.
+For every game at once	За све игре одједном
+Download artwork	Преузми слике
+Download cheats	Преузми варалице
+Choose the folder for screenshots	Изаберите фасциклу за снимке екрана
+Screenshots folder	Фасцикла снимака екрана
+Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Ваше сачуване игре, на сваком уређају повезаном са истим налогом: има их и Android апликација. Оне су у скривеној фасцикли NeoBandit на вашем диску, једином месту које може да види.
+When	Када
+Answer Google's question in your browser.	Одговорите на Google-ово питање у прегледачу.
+Not linked.	Није повезано.
+Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Игре се настављају тамо где сте стали. Искључено, крећу из почетка; оно што сачувате у самој игри увек остаје.
+Gamepad rumble	Вибрација контролера
+Window	Прозор
+Start games in full screen	Покрећи игре преко целог екрана
+They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	Скривају се када се користи тастер или контролер. Њихова величина и положај су у менију игре, Уреди контроле на додир.
+Each system can have a filter of its own, in Filter and artwork.	Сваки систем може имати свој филтер, у Филтер и слике.
+On the keyboard: %1.	На тастатури: %1.
+In Core settings it can stay on, or be a pretend one that blows.	У подешавањима језгара може остати укључен, или бити симулиран, који дува.
+Reset all video filters	Ресетуј све видео филтере
+Set the video filter of every system back to Default?	Вратити видео филтер свих система на Подразумевано?
+Reset all artwork types	Ресетуј све врсте слика
+Set the artwork type of every system back to Default?	Вратити врсту слика свих система на Подразумевано?
+Reset every system	Ресетуј све системе
+Set the core settings of every system back to their defaults?	Вратити подешавања језгара свих система на подразумевана?
+Delete the shader cache (%1)	Избриши кеш шејдера (%1)
+The shader cache is empty	Кеш шејдера је празан
+Open the BIOS folder	Отвори BIOS фасциклу
+Right-click the autosave for the earlier ones.	Десни клик на аутоматско чување за ранија.
+Arcade and Neo Geo	Аркаде и Neo Geo
+Arcade	Аркаде
+DOS computers	DOS рачунари
+Others	Остало
+By	Аутор
+For	За
+Description	Опис
+30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 је лакше и штеди батерију. Игре ових конзола не прелазе 60 (неколико достиже 75), а убрзање приказује највише 60. Брзина игре се никада не мења.

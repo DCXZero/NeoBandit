@@ -1,0 +1,502 @@
+Undo	실행 취소
+Redo	다시 실행
+Cut	잘라내기
+Copy	복사
+Paste	붙여넣기
+Delete	삭제
+Select All	모두 선택
+About NeoBandit	NeoBandit 정보
+Version %1 (test version)	버전 %1 (테스트 버전)
+Copy the version, to report a problem	문제 신고를 위해 버전 복사
+A light emulator for many systems. Free software, under the GNU General Public License version 3.	여러 기종을 위한 가벼운 에뮬레이터. GNU 일반 공중 사용 허가서 버전 3을 따르는 자유 소프트웨어입니다.
+Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.	Filippo Scognamiglio(Swordfish90)의 Lemuroid를 기반으로 합니다. 에뮬레이터는 각 제작자가 만든 libretro 코어입니다.
+Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.	에뮬레이션하는 기종의 제조사와 관련이 없습니다. 이름은 각 소유자의 상표입니다. 게임이나 BIOS 파일은 포함되어 있지 않습니다.
+License	라이선스
+Project	프로젝트
+Used for	용도
+Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	이 프로젝트들을 만든 모든 분께 감사드립니다. 그분들이 없었다면 NeoBandit도 없었을 것입니다.
+System	기종
+Core	코어
+Open its games folder:	이 기종의 게임 폴더 열기:
+Emulated systems	지원 기종
+Every system NeoBandit plays, and the core that emulates it.	NeoBandit에서 실행되는 모든 기종과 이를 에뮬레이션하는 코어입니다.
+Video and sound	화면 및 소리
+Looking for games	게임 찾는 중
+Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	NeoBandit에 오신 것을 환영합니다. 설정의 라이브러리에서 게임이 있는 폴더를 선택하세요.
+No games were found in your folders. You can add another one in Settings, Library.	폴더에서 게임을 찾지 못했습니다. 설정의 라이브러리에서 다른 폴더를 추가할 수 있습니다.
+Added to favorites	즐겨찾기에 추가됨
+Removed from favorites	즐겨찾기에서 제거됨
+Desktop version	데스크톱 버전
+Close NeoBandit	NeoBandit 닫기
+This game isn't there any more	이 게임은 더 이상 그곳에 없습니다
+Play	플레이
+Restart from the beginning	처음부터 다시 시작
+Name of %1	%1의 이름
+Artwork for %1	%1의 이미지
+This picture can't be used:	이 이미지는 사용할 수 없습니다:
+Documents	문서
+Downloads	다운로드
+Pictures	사진
+Disk	드라이브
+Choose this folder	이 폴더 선택
+Save state	상태 저장
+Load state	상태 불러오기
+Disc	디스크
+Save a screenshot	스크린샷 저장
+Edit touch controls	터치 컨트롤 편집
+Reset the game	게임 리셋
+Close game	게임 닫기
+Close the game	게임 닫기
+Disc %1	디스크 %1
+The core of %1 has no cheats.	%1 코어에는 치트가 없습니다.
+All of RetroArch's cheats are already here.	RetroArch의 모든 치트가 이미 있습니다.
+Restored 1 cheat.	치트 1개를 복원했습니다.
+Restored %1 cheats.	치트 %1개를 복원했습니다.
+Looking for cheats	치트 찾는 중
+Options	옵션
+Add a cheat	치트 추가
+The cheats couldn't be saved. They'll be here until the game is closed.	치트를 저장하지 못했습니다. 게임을 닫을 때까지 여기에 남아 있습니다.
+Delete "%1"?	“%1”을(를) 삭제할까요?
+Cheats you added or imported can't be restored.	직접 추가하거나 가져온 치트는 복원할 수 없습니다.
+Restore RetroArch cheats brings back the deleted ones.	RetroArch 치트 복원을 사용하면 삭제한 치트가 돌아옵니다.
+Name of the cheat	치트 이름
+Its code, with + between lines	코드(줄 사이는 +로 구분)
+This cheat is already here.	이 치트는 이미 있습니다.
+FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo에 이 게임의 치트가 없거나, 시작할 때 다운로드하지 못했습니다.
+Continue	계속
+Games you haven't played, others each day	아직 하지 않은 게임, 매일 바뀝니다
+Space	스페이스
+Clear	지우기
+1 game	게임 1개
+%1 games	게임 %1개
+Search your games	게임 검색
+No games with that name	그 이름의 게임이 없습니다
+Type	입력
+Change	변경
+Choose	선택
+Favorite	즐겨찾기
+View	보기
+Open	열기
+All games	모든 게임
+They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	게임을 다시 시작해야 합니다. Vulkan을 쓸 수 없는 코어는 시스템이 고른 카드에서 계속 OpenGL을 사용합니다.
+Cross	엑스
+Circle	동그라미
+Square	네모
+Triangle	세모
+The language changes the next time NeoBandit starts.	언어는 다음에 NeoBandit을 시작할 때 바뀝니다.
+App color	앱 색상
+Tint the background with the app color	배경을 앱 색상으로 물들이기
+When the app starts	앱을 시작할 때
+Start in the full screen UI	전체 화면 인터페이스로 시작
+Open the last game when the app starts	앱을 시작할 때 마지막 게임 열기
+Screenshots	스크린샷
+Folder for screenshots	스크린샷 폴더
+Use the default folder	기본 폴더 사용
+Updates	업데이트
+Check now	지금 확인
+Reset all settings	모든 설정 초기화
+Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	컨트롤과 기종 설정을 포함한 모든 설정을 기본값으로 되돌릴까요?\n\n게임 폴더, 즐겨찾기, 플레이 시간, 세이브, 커버는 유지됩니다.
+Games folders	게임 폴더
+Remove this folder?	이 폴더를 제거할까요?
+Removing a folder here doesn't delete any file, and favorites and play time are kept.	여기서 폴더를 제거해도 파일은 삭제되지 않으며, 즐겨찾기와 플레이 시간도 유지됩니다.
+Remove	제거
+Add a folder	폴더 추가
+Choose your games folder	게임 폴더 선택
+Look for new games	새 게임 찾기
+Rebuild the library	라이브러리 다시 만들기
+Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	%1 및 그 안의 폴더에 있는 게임도 찾습니다. 기종 이름의 폴더(“PSX”, “Dreamcast”, “FBNeo”...)에 있는 게임은 항상 인식됩니다.
+Artwork	아트워크
+Download it as games are shown	게임이 표시될 때 다운로드
+Download all artwork	모든 아트워크 다운로드
+Downloading artwork	아트워크 다운로드 중
+Download all cheats	모든 치트 다운로드
+Filter and artwork of each system	기종별 필터와 아트워크
+Filter and artwork	필터와 아트워크
+From other emulators	다른 에뮬레이터에서
+Import saves	세이브 가져오기
+The other emulator's folder, or a ZIP file	다른 에뮬레이터의 폴더 또는 ZIP 파일
+Import RetroArch artwork	RetroArch 아트워크 가져오기
+BIOS files	BIOS 파일
+Picture	화면
+Graphics	그래픽
+Graphics API	그래픽 API
+Automatic	자동
+Graphics card	그래픽 카드
+Frame rate	프레임 속도
+Max FPS	최대 FPS
+Place of the FPS	FPS 위치
+Sound	소리
+%1 (not connected)	%1 (연결 안 됨)
+For Nintendo DS games. They only hear it while you hold L2.	닌텐도 DS 게임용입니다. L2를 누르고 있는 동안에만 들립니다.
+Games continue from where you left them. What you save inside the game is always kept.	게임은 멈춘 곳에서 이어집니다. 게임 안에서 저장한 것은 항상 유지됩니다.
+Every %1 minutes	%1분마다
+While playing	플레이 중
+Other	기타
+Pause on focus loss	다른 창으로 전환하면 일시정지
+Default is the filter in Video and sound, and the artwork in Library.	기본값은 화면 및 소리의 필터와 라이브러리의 아트워크입니다.
+It has none.	없습니다.
+Delete the shader cache	셰이더 캐시 삭제
+The shader cache couldn't be deleted:	셰이더 캐시를 삭제하지 못했습니다:
+Close the game to delete it.	삭제하려면 게임을 닫으세요.
+Reset this system	이 기종 초기화
+Set the core settings of %1 back to their defaults?	%1의 코어 설정을 기본값으로 되돌릴까요?
+Smooth	부드럽게
+Sharp	선명하게
+Keep it	유지
+Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	%1 또는 게임 폴더 중 아무 곳에나 넣은 다음 새 게임을 찾으세요. 일부 기종에만 필요합니다.
+Who plays with what	누가 무엇으로 플레이하는지
+Player %1	플레이어 %1
+Not used	사용 안 함
+Automatic: not used	자동: 사용 안 함
+Automatic: player %1	자동: 플레이어 %1
+Keyboard	키보드
+Buttons in games	게임 버튼
+Strength	세기
+Touch controls	터치 컨트롤
+Show them when the screen is touched	화면을 터치하면 표시
+Leave empty	비워 두기
+Reset keyboard	키보드 초기화
+Reset gamepad	컨트롤러 초기화
+Reset %1?	%1을(를) 초기화할까요?
+Every button goes back to its default.	모든 버튼이 기본값으로 돌아갑니다.
+Press the key for %1	%1에 쓸 키를 누르세요
+Esc leaves it as it was.	Esc를 누르면 그대로 둡니다.
+Press the gamepad's button for %1, or move its stick.	%1에 쓸 컨트롤러 버튼을 누르거나 스틱을 움직이세요.
+After a few seconds it stays as it was.	몇 초가 지나면 그대로 유지됩니다.
+%1 is now %2	%1: 이제 %2입니다
+%1 is now %2, and no longer %3	%1: 이제 %3이(가) 아니라 %2입니다
+This copy of NeoBandit was built without Google Drive.	이 NeoBandit은 Google Drive 없이 빌드되었습니다.
+Last sync: %1	마지막 동기화: %1
+Not synced yet	아직 동기화하지 않음
+Unlink	연결 해제
+Link	연결
+Stop syncing with Google Drive on this computer?\n\nNo save is deleted, here or there, and your other devices stay linked.	이 컴퓨터에서 Google Drive 동기화를 중지할까요?\n\n여기에서도 Drive에서도 세이브가 삭제되지 않으며, 다른 기기는 계속 연결됩니다.
+Answer Google's question in your browser. It needs a mouse or a keyboard.	브라우저에서 Google의 질문에 답하세요. 마우스나 키보드가 필요합니다.
+Linked	연결됨
+Linked to %1	%1에 연결됨
+Your saves, on every device linked to the same account. It opens your browser.	같은 계정에 연결된 모든 기기에서 세이브를 사용합니다. 브라우저가 열립니다.
+Sync now	지금 동기화
+Syncing: %1 of %2	동기화 중: %1/%2
+Syncing	동기화 중
+When the app starts, and before and after each game.	앱을 시작할 때와 각 게임의 전후.
+When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	중간에 동기화하지 않고 두 기기에서 플레이한 경우 최신 세이브가 우선하며, 다른 세이브는 .backup1로 끝나는 이름으로 옆에 남습니다.
+They only load where the core has the same version.	코어 버전이 같은 곳에서만 불러올 수 있습니다.
+Version %1	버전 %1
+Credits and licenses	제작진 및 라이선스
+Up	위
+Down	아래
+Left	왼쪽
+Right	오른쪽
+A on Nintendo 64	닌텐도 64의 A
+B on Nintendo 64	닌텐도 64의 B
+Z on Nintendo 64	닌텐도 64의 Z
+Fast-forward (hold)	빨리 감기(누르고 있기)
+Fast-forward on/off	빨리 감기 켜기/끄기
+Turbo (hold)	터보(누르고 있기)
+Next state slot	다음 상태 슬롯
+Screenshot	스크린샷
+Next video filter	다음 영상 필터
+Pause	일시정지
+Next disc	다음 디스크
+Full screen	전체 화면
+Key %1	키 %1
+Left stick right	왼쪽 스틱 오른쪽
+Left stick left	왼쪽 스틱 왼쪽
+Left stick down	왼쪽 스틱 아래
+Left stick up	왼쪽 스틱 위
+Right stick right	오른쪽 스틱 오른쪽
+Right stick left	오른쪽 스틱 왼쪽
+Right stick down	오른쪽 스틱 아래
+Right stick up	오른쪽 스틱 위
+Left trigger	왼쪽 트리거
+Right trigger	오른쪽 트리거
+Bottom (A, ✕)	아래쪽 (A, ✕)
+Right (B, ○)	오른쪽 (B, ○)
+Left (X, □)	왼쪽 (X, □)
+Top (Y, △)	위쪽 (Y, △)
+Back, Share	Back, Share
+Guide, PS	Guide, PS
+Start, Options	Start, Options
+Left stick press	왼쪽 스틱 누르기
+Right stick press	오른쪽 스틱 누르기
+Left shoulder	왼쪽 숄더 버튼
+Right shoulder	오른쪽 숄더 버튼
+D-pad up	방향 패드 위
+D-pad down	방향 패드 아래
+D-pad left	방향 패드 왼쪽
+D-pad right	방향 패드 오른쪽
+Right paddle 1	오른쪽 패들 1
+Left paddle 1	왼쪽 패들 1
+Right paddle 2	오른쪽 패들 2
+Left paddle 2	왼쪽 패들 2
+Touchpad press	터치패드 누르기
+Button %1	버튼 %1
+Add	추가
+Brings back the database's cheats you deleted. Yours aren't touched.	삭제한 데이터베이스 치트를 되돌립니다. 직접 만든 치트는 바뀌지 않습니다.
+Find more on GameHacking.org	GameHacking.org에서 더 찾기
+Delete the %1 selected cheats?	선택한 치트 %1개를 삭제할까요?
+Import cheats	치트 가져오기
+All files	모든 파일
+This file can't be read: %1	이 파일을 읽을 수 없습니다: %1
+No valid cheat codes found in this file.	이 파일에 올바른 치트 코드가 없습니다.
+No new cheats found in this file.	이 파일에 새 치트가 없습니다.
+Imported 1 cheat.	치트 1개를 가져왔습니다.
+Imported %1 cheats.	치트 %1개를 가져왔습니다.
+Skipped %1 that aren't valid codes.	잘못된 코드 %1개를 건너뛰었습니다.
+Export cheats	치트 내보내기
+Cheats exported.	치트를 내보냈습니다.
+The cheats couldn't be exported: %1	치트를 내보내지 못했습니다: %1
+This game's cheats file can't be read:	이 게임의 치트 파일을 읽을 수 없습니다:
+The cheats aren't in the database any more.	치트가 더 이상 데이터베이스에 없습니다.
+The cheats for this game couldn't be downloaded. Check your connection and try again.	이 게임의 치트를 다운로드하지 못했습니다. 연결을 확인하고 다시 시도하세요.
+Gamepad	컨트롤러
+Turbo on: %1	터보 켜짐: %1
+Turbo off: %1	터보 꺼짐: %1
+%1 connected	%1 연결됨
+%1 disconnected	%1 연결 끊김
+Insert coin	코인 넣기
+Microphone	마이크
+Close the console	본체 닫기
+Button	버튼
+Buttons	버튼
+D-pad	방향 패드
+Left stick	왼쪽 스틱
+Left stick, which moves the d-pad here	왼쪽 스틱(여기서는 방향 패드를 움직임)
+C buttons	C 버튼
+Right stick	오른쪽 스틱
+Keys on PlayStation and PSP	PlayStation 및 PSP 키
+Keys on Nintendo 64	닌텐도 64 키
+Game	게임
+Save states	저장된 상태
+Picture and sound	화면 및 소리
+Touch screen	터치스크린
+Mouse	마우스
+On consoles without a stick, the left stick's keys move the d-pad.	스틱이 없는 기종에서는 왼쪽 스틱의 키가 방향 패드를 움직입니다.
+DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	DOS 게임은 전체 화면 키를 뺀 모든 키를 받습니다. 앱의 키는 Ctrl을 누른 채 사용하세요(메뉴는 Ctrl+F1).
+Change them in Tools > Settings > Controls.	도구 > 설정 > 컨트롤에서 변경하세요.
+Any console	모든 기종
+Names as on	이름 표시 방식
+Set every key back to its default, the shortcuts' too?	단축키를 포함해 모든 키를 기본값으로 되돌릴까요?
+Set every button of %1 back to its default, the shortcuts' too?	단축 버튼을 포함해 %1의 모든 버튼을 기본값으로 되돌릴까요?
+The keyboard has its default keys again.	키보드가 다시 기본 키를 사용합니다.
+The gamepad has its default buttons again.	컨트롤러가 다시 기본 버튼을 사용합니다.
+Shortcuts	단축키
+Players	플레이어
+not used	사용 안 함
+player %1	플레이어 %1
+No gamepad connected	연결된 컨트롤러 없음
+Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	하나를 클릭한 다음 사용할 키를 누르세요. Shift+클릭은 두 번째 키를 추가하고, 오른쪽 클릭은 키를 없앱니다.
+Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	키는 모든 기종에서 같고 이름만 바뀝니다. PlayStation과 PSP에는 ✕ ○ □ △, 닌텐도 64에는 A, B, Z 전용 키가 있습니다.
+What the app does while you play.	플레이하는 동안 앱이 하는 일입니다.
+This console doesn't have it	이 기종에는 없습니다
+%1 has no key now.	%1: 이제 키가 없습니다.
+%1 has no gamepad button now.	%1: 이제 컨트롤러 버튼이 없습니다.
+This key can't be used. Press another, or Esc.	이 키는 사용할 수 없습니다. 다른 키나 Esc를 누르세요.
+Ctrl and Alt are for the menus. Press another key, or Esc.	Ctrl과 Alt는 메뉴용입니다. 다른 키나 Esc를 누르세요.
+NeoBandit can't write to %1	NeoBandit이 %1에 쓸 수 없습니다
+Remove favorite	즐겨찾기에서 제거
+The browser couldn't be opened.	브라우저를 열지 못했습니다.
+Google Drive wasn't linked.	Google Drive가 연결되지 않았습니다.
+Done.	완료.
+You can close this page and go back to NeoBandit.	이 페이지를 닫고 NeoBandit으로 돌아가도 됩니다.
+Google didn't give access: %1	Google이 접근을 허용하지 않았습니다: %1
+Google Drive's answer wasn't understood.	Google Drive의 응답을 이해할 수 없습니다.
+Google's answer wasn't understood.	Google의 응답을 이해할 수 없습니다.
+Google asks you to link your account again.	Google이 계정을 다시 연결하라고 요청합니다.
+This file can't be opened:	이 파일을 열 수 없습니다:
+This zip is damaged:	이 zip 파일이 손상되었습니다:
+The game couldn't be taken out of this zip:	이 zip에서 게임을 꺼내지 못했습니다:
+This isn't a game NeoBandit can open:	NeoBandit에서 이 게임을 열 수 없습니다:
+No core for %1	%1용 코어 없음
+%1 min	%1분
+%1 h %2 min	%1시간 %2분
+Last played %1	마지막 플레이: %1
+Played %1	플레이 시간: %1
+Downloading	다운로드 중
+Gamepad test	컨트롤러 테스트
+Connect a gamepad to try it here	컨트롤러를 연결하면 여기서 시험해 볼 수 있습니다
+Keyboard %1	키보드 %1
+Your saves and settings are in this folder until it can:	그때까지 세이브와 설정은 이 폴더에 있습니다:
+It starts again, as if it was turned off and on. What you haven't saved will be lost.	껐다 켠 것처럼 다시 시작합니다. 저장하지 않은 것은 사라집니다.
+Grid of covers	커버 격자
+Details next to the list	목록 옆에 상세 정보
+The full screen UI can't be drawn on this computer. The log says why.	이 컴퓨터에서는 전체 화면 인터페이스를 표시할 수 없습니다. 이유는 로그에 있습니다.
+This folder can't be read: %1	이 폴더를 읽을 수 없습니다: %1
+The cheats couldn't be downloaded. Is there a connection?	치트를 다운로드하지 못했습니다. 연결되어 있나요?
+The cheats are downloaded	치트를 다운로드했습니다
+Google Drive couldn't be synced: %1	Google Drive를 동기화하지 못했습니다: %1
+Google Drive: %1 files couldn't be synced. The log says why.	Google Drive: 파일 %1개를 동기화하지 못했습니다. 이유는 로그에 있습니다.
+Google Drive: %1 sent, %2 received	Google Drive: %1개 보냄, %2개 받음
+Google Drive couldn't be linked:	Google Drive를 연결하지 못했습니다:
+This is the latest version.	최신 버전입니다.
+NeoBandit %1 is available	NeoBandit %1 버전이 나왔습니다
+Open its page to download it? It opens your browser.	다운로드 페이지를 열까요? 브라우저가 열립니다.
+Open its page	페이지 열기
+Open its page to download it?	다운로드 페이지를 열까요?
+Updates couldn't be checked:	업데이트를 확인하지 못했습니다:
+File	파일
+Open game	게임 열기
+Recent games	최근 게임
+Add games folder	게임 폴더 추가
+Rescan library	라이브러리 새로 고침
+Saves from a folder	폴더의 세이브
+Choose the other emulator's folder, or the one with its saves	다른 에뮬레이터의 폴더 또는 세이브가 있는 폴더를 선택하세요
+Saves from a ZIP file	ZIP 파일의 세이브
+Choose the ZIP file with the saves	세이브가 들어 있는 ZIP 파일을 선택하세요
+ZIP files	ZIP 파일
+RetroArch artwork	RetroArch 아트워크
+Open the NeoBandit folder	NeoBandit 폴더 열기
+State %1	상태 %1
+Next	다음
+Bigger covers	커버 크게
+Smaller covers	커버 작게
+Toolbar	도구 모음
+Full screen UI	전체 화면 인터페이스
+Tools	도구
+Rebuild library	라이브러리 다시 만들기
+Keys	키
+Show the log	로그 보기
+None yet	아직 없음
+Play a game from anywhere	아무 곳에서나 게임 플레이
+Start the game again	게임을 처음부터 시작
+Change the disc	디스크 교체
+Fast	빠르게
+Filter	필터
+Keys and gamepad buttons	키와 컨트롤러 버튼
+Most played	가장 많이 플레이함
+Size of the covers	커버 크기
+Choose the folder with your games, or put them in this one:	게임이 있는 폴더를 선택하거나 이 폴더에 넣으세요:
+Dropping a game here plays it.	여기에 게임을 끌어다 놓으면 플레이합니다.
+No games were found in your folders.	폴더에서 게임을 찾지 못했습니다.
+Nothing matches "%1".	“%1”과(와) 일치하는 것이 없습니다.
+Nothing here yet.	아직 아무것도 없습니다.
+Play %1	%1 플레이
+Play the last game again	마지막 게임 다시 플레이
+Every game is checked again, which can take a while. Favorites, play time and saves are kept.	모든 게임을 다시 확인하므로 시간이 걸릴 수 있습니다. 즐겨찾기, 플레이 시간, 세이브는 유지됩니다.
+Rebuild the library?	라이브러리를 다시 만들까요?
+Rebuild	다시 만들기
+Close the game first: its saves are synced when it ends.	먼저 게임을 닫으세요. 세이브는 게임이 끝날 때 동기화됩니다.
+Skip	건너뛰기
+Choose RetroArch's folder, or its thumbnails folder	RetroArch 폴더 또는 그 섬네일 폴더를 선택하세요
+Importing artwork	아트워크 가져오는 중
+There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	그 폴더에 RetroArch 아트워크가 없습니다. RetroArch의 “thumbnails” 폴더에 있습니다.
+Imported 1 picture.	이미지 1개를 가져왔습니다.
+Imported %1 pictures.	이미지 %1개를 가져왔습니다.
+%1 were already here, and weren't replaced.	%1개는 이미 있어서 바꾸지 않았습니다.
+%1 couldn't be copied. Is the disk full?	%1개를 복사하지 못했습니다. 디스크가 가득 찼나요?
+Close the game first.	먼저 게임을 닫으세요.
+What they replace is kept next to them, as ".backup1".	바뀐 원본은 “.backup1”로 옆에 남습니다.
+Import the saves and states in this place?	이곳의 세이브와 상태를 가져올까요?
+Some saves couldn't be written. Is the disk full?	일부 세이브를 쓰지 못했습니다. 디스크가 가득 찼나요?
+No saves were imported.	가져온 세이브가 없습니다.
+Imported: %1 saves and %2 states.	가져옴: 세이브 %1개, 상태 %2개.
+%1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	파일 %1개의 기종을 알 수 없습니다. 기종 이름의 폴더(“gba”, “psx”...)에 넣으세요.
+%1 files were skipped: older copies, or a format that can't be used.	파일 %1개를 건너뛰었습니다. 더 오래된 사본이거나 사용할 수 없는 형식입니다.
+The saves they replaced are kept next to them, as ".backup1".	바뀐 세이브는 “.backup1”로 옆에 남습니다.
+State slot for gamepads	컨트롤러용 상태 슬롯
+State slot for %1	%1용 상태 슬롯
+Cheats changed	치트가 변경됨
+Cheats off	치트 꺼짐
+Cheats on: %1	켜진 치트: %1
+Show in its folder	폴더에서 보기
+It's saved first, and continues from here the next time.	먼저 저장되며, 다음에 여기서 이어집니다.
+What you haven't saved will be lost.	저장하지 않은 것은 사라집니다.
+Close %1?	%1을(를) 닫을까요?
+Getting your saves from Google Drive	Google Drive에서 세이브를 가져오는 중
+Waiting for Google Drive	Google Drive를 기다리는 중
+Starting %1	%1 시작 중
+Menu	메뉴
+Leave full screen	전체 화면 끝내기
+Which system is this game for?	이 게임은 어느 기종용인가요?
+Games in a folder named after their system ("PSX", "Dreamcast") open without asking.	기종 이름의 폴더(“PSX”, “Dreamcast”)에 있는 게임은 묻지 않고 열립니다.
+State slot %1	상태 슬롯 %1
+This game has a single disc	이 게임은 디스크가 하나뿐입니다
+This system has no fast-forward	이 기종은 빨리 감기를 지원하지 않습니다
+Sound on	소리 켜짐
+Earlier autosave %1	이전 자동 저장 %1
+Only for %1	%1만
+Looking for games: %1	게임 찾는 중: %1
+Syncing with Google Drive	Google Drive와 동기화 중
+Downloading cheats: %1 of %2	치트 다운로드 중: %1/%2
+Downloading covers: %1 of %2	커버 다운로드 중: %1/%2
+The game isn't answering. Close it without saving?	게임이 응답하지 않습니다. 저장하지 않고 닫을까요?
+Sending your saves to Google Drive	Google Drive로 세이브를 보내는 중
+Add to %1	%1에 추가
+Open in %1	%1에서 열기
+The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	그래픽 카드 드라이버가 작동을 멈춰 게임을 닫았습니다.\n다시 발생하면 드라이버를 업데이트하거나 설정의 화면 및 소리에서 게임을 그리는 방식을 바꾸세요.
+Saved state %1	상태 %1 저장됨
+State not saved	상태가 저장되지 않음
+Loaded earlier autosave %1	이전 자동 저장 %1 불러옴
+Earlier autosave %1 can't be loaded	이전 자동 저장 %1을(를) 불러올 수 없음
+Loaded autosave	자동 저장 불러옴
+Loaded state %1	상태 %1 불러옴
+State %1 can't be loaded	상태 %1을(를) 불러올 수 없음
+Screenshot saved	스크린샷 저장됨
+The screenshot couldn't be saved	스크린샷을 저장하지 못했습니다
+Starting	시작 중
+Choosing OpenGL in Settings, Video and sound may help.	설정의 화면 및 소리에서 OpenGL을 선택하면 도움이 될 수 있습니다.
+This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	이 컴퓨터의 그래픽 드라이버는 OpenGL 3을 지원하지 않습니다.\n드라이버를 업데이트하면 도움이 될 수 있습니다.
+The graphics card's driver crashed, and the game was opened again	그래픽 카드 드라이버가 중단되어 게임을 다시 열었습니다
+The graphics card's driver crashed, but the game goes on	그래픽 카드 드라이버가 중단되었지만 게임은 계속됩니다
+Paused	일시정지됨
+Sound off	소리 꺼짐
+Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	컨트롤러의 버튼이나 키보드의 키를 누르면 어느 것인지 표시됩니다. 여러 개가 같은 플레이어일 수 있습니다.
+Press a button on a gamepad to see which one it is. Several can be the same player.	컨트롤러의 버튼을 누르면 어느 것인지 표시됩니다. 여러 개가 같은 플레이어일 수 있습니다.
+Keyboards	키보드
+As above	위와 같음
+This game needs BIOS files:	이 게임에는 BIOS 파일이 필요합니다:
+Put them in	넣을 위치:
+This game couldn't be started:	이 게임을 시작하지 못했습니다:
+The core is missing: %1	코어가 없습니다: %1
+The game's save couldn't be written!	게임의 세이브를 쓰지 못했습니다!
+The game's save isn't the autosave's: starting from the save	게임의 세이브가 자동 저장과 다릅니다: 세이브에서 시작
+The autosave kept crashing: loading an older one	자동 저장이 계속 중단됨: 더 오래된 것을 불러옴
+The autosave kept crashing: starting without it	자동 저장이 계속 중단됨: 자동 저장 없이 시작
+Continuing from your autosave	자동 저장에서 이어서 시작
+Scale2x	Scale2x
+Medium	중간
+Same as screen	화면과 같게
+FPS and speed	FPS와 속도
+When a gamepad is on	컨트롤러가 켜져 있을 때
+Found	있음
+Not needed	필요 없음
+Required	필수
+Recommended	권장
+Optional	선택 사항
+Add folder	폴더 추가
+Each system can have artwork of its own, in Filter and artwork.	필터와 아트워크에서 기종마다 다른 아트워크를 쓸 수 있습니다.
+For every game at once	모든 게임을 한 번에
+Download artwork	아트워크 다운로드
+Download cheats	치트 다운로드
+Choose the folder for screenshots	스크린샷 폴더 선택
+Screenshots folder	스크린샷 폴더
+Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	같은 계정에 연결된 모든 기기에서 세이브를 사용하며, Android 앱에도 있습니다. Drive의 숨겨진 NeoBandit 폴더에 있으며, 앱은 그 폴더만 볼 수 있습니다.
+When	시점
+Answer Google's question in your browser.	브라우저에서 Google의 질문에 답하세요.
+Not linked.	연결되지 않음.
+Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	게임은 멈춘 곳에서 이어집니다. 끄면 처음부터 시작합니다. 게임 안에서 저장한 것은 항상 유지됩니다.
+Gamepad rumble	컨트롤러 진동
+Window	창
+Start games in full screen	게임을 전체 화면으로 시작
+They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	키나 컨트롤러를 사용하면 숨겨집니다. 크기와 위치는 게임 메뉴의 터치 컨트롤 편집에 있습니다.
+Each system can have a filter of its own, in Filter and artwork.	필터와 아트워크에서 기종마다 다른 필터를 쓸 수 있습니다.
+On the keyboard: %1.	키보드에서는 %1.
+In Core settings it can stay on, or be a pretend one that blows.	코어 설정에서 항상 켜 두거나, 바람을 부는 가상 마이크로 바꿀 수 있습니다.
+Reset all video filters	모든 영상 필터 초기화
+Set the video filter of every system back to Default?	모든 기종의 영상 필터를 기본값으로 되돌릴까요?
+Reset all artwork types	모든 아트워크 종류 초기화
+Set the artwork type of every system back to Default?	모든 기종의 아트워크 종류를 기본값으로 되돌릴까요?
+Reset every system	모든 기종 초기화
+Set the core settings of every system back to their defaults?	모든 기종의 코어 설정을 기본값으로 되돌릴까요?
+Delete the shader cache (%1)	셰이더 캐시 삭제 (%1)
+The shader cache is empty	셰이더 캐시가 비어 있음
+Open the BIOS folder	BIOS 폴더 열기
+Right-click the autosave for the earlier ones.	이전 것은 자동 저장을 오른쪽 클릭하면 볼 수 있습니다.
+Arcade and Neo Geo	아케이드 및 네오지오
+Arcade	아케이드
+DOS computers	DOS 컴퓨터
+Others	기타
+By	제작
+For	대상
+Description	설명
+30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30은 더 가볍고 배터리를 아낍니다. 이 기종들의 게임은 60을 넘지 않으며(일부는 75), 빨리 감기도 최대 60으로 표시됩니다. 게임 속도는 바뀌지 않습니다.

@@ -45,6 +45,7 @@
 #include "texts.h"
 #include "theme.h"
 #include "vulkanwindow.h"
+#include "translate.h"
 
 namespace catalog = lemuroid::catalog;
 namespace coreoptions = lemuroid::coreoptions;
@@ -93,13 +94,12 @@ QPushButton* plainButton(const QString& name) {
 SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, Drive& drive, const std::vector<Controls::Gamepad>& gamepads,
                                const catalog::GameSystem* playing, bool hasTouch, QWidget* parent)
         : QDialog(parent), settings(settings), data(data), drive(drive), controlsPage(new ControlsPage(settings, gamepads, playing)), playing(playing), hasTouch(hasTouch) {
-    setWindowTitle("Settings");
+    setWindowTitle(tl("Settings"));
     // The controls need the most, and all of it fits on a 720p screen.
     const auto room = parentWidget()->screen()->availableSize();
     resize(std::min(1160, room.width() - 40), std::min(620, room.height() - 50));
     auto* pages = new QStackedWidget;
     names = new QListWidget;
-    names->setFixedWidth(150);
     names->setObjectName("sidebar");
     names->setFrameShape(QFrame::NoFrame);
     // Its rows are measured before it's shown, and the style makes them taller.
@@ -108,17 +108,18 @@ SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, Drive
         names->addItem(name);
         pages->addWidget(page);
     };
-    add("General", generalPage());
-    add("Library", libraryPage());
-    add("Video and sound", videoPage());
-    add("Games", gamesPage());
-    add("Filter and artwork", bySystemPage());
-    add("Core settings", coresPage());
-    add("BIOS files", biosPage());
+    add(tl("General"), generalPage());
+    add(tl("Library"), libraryPage());
+    add(tl("Video and sound"), videoPage());
+    add(tl("Games"), gamesPage());
+    add(tl("Filter and artwork"), bySystemPage());
+    add(tl("Core settings"), coresPage());
+    add(tl("BIOS files"), biosPage());
     if (drive.available()) add(text("settings_title_save_sync"), drivePage());
     // Last: see showControls().
-    add("Controls", controlsPage);
+    add(tl("Controls"), controlsPage);
     connect(names, &QListWidget::currentRowChanged, pages, &QStackedWidget::setCurrentIndex);
+    names->setFixedWidth(std::max(150, names->sizeHintForColumn(0) + 12));
     names->setCurrentRow(0);
 
     auto* buttons = new QDialogButtonBox(QDialogButtonBox::Close);
@@ -136,7 +137,7 @@ SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, Drive
 void SettingsDialog::showControls() { names->setCurrentRow(names->count() - 1); }
 
 QWidget* SettingsDialog::libraryPage() {
-    auto* games = new Card("Games folders");
+    auto* games = new Card(tl("Games folders"));
     auto* folders = new QListWidget;
     folders->setObjectName("folders");
     for (const auto& folder : settings.gameFolders()) folders->addItem(QDir::toNativeSeparators(folder));
@@ -150,12 +151,12 @@ QWidget* SettingsDialog::libraryPage() {
         settings.setGameFolders(list);
         emit foldersChanged();
     };
-    auto* addButton = new QPushButton("Add folder...");
-    auto* removeButton = new QPushButton("Remove");
+    auto* addButton = new QPushButton(tl("Add folder..."));
+    auto* removeButton = new QPushButton(tl("Remove"));
     removeButton->setEnabled(false);
     connect(folders, &QListWidget::currentRowChanged, removeButton, [removeButton](int row) { removeButton->setEnabled(row >= 0); });
     connect(addButton, &QPushButton::clicked, this, [this, folders, save] {
-        const auto folder = QFileDialog::getExistingDirectory(this, "Choose a games folder");
+        const auto folder = QFileDialog::getExistingDirectory(this, tl("Choose your games folder"));
         if (folder.isEmpty() || !folders->findItems(QDir::toNativeSeparators(folder), Qt::MatchExactly).isEmpty()) return;
         folders->addItem(QDir::toNativeSeparators(folder));
         save();
@@ -165,21 +166,21 @@ QWidget* SettingsDialog::libraryPage() {
         save();
     });
     games->buttons({addButton, removeButton});
-    games->note("Games in " + native(data.roms()) + ", and in folders inside these, are found too. Those in a folder named after their system (\"PSX\", \"Dreamcast\", "
-                "\"FBNeo\"...) are always recognized. Removing a folder here doesn't delete any file, and favorites and play time are kept.");
+    games->note(tl("Games in %1, and in folders inside these, are found too. Those in a folder named after their system (\"PSX\", \"Dreamcast\", \"FBNeo\"...) are always recognized.").arg(native(data.roms())) + ' ' +
+                tl("Removing a folder here doesn't delete any file, and favorites and play time are kept."));
 
-    auto* artwork = new Card("Artwork");
+    auto* artwork = new Card(tl("Artwork"));
     std::vector<std::pair<QVariant, QString>> kinds;
-    for (const auto& kind : artworks()) kinds.emplace_back(kind.id, kind.name);
-    artwork->row("Type", choice(kinds, settings.artwork(), [this](const QVariant& id) { settings.setArtwork(id.toString()); emit coversChanged(); }));
-    artwork->add(check("Download it as games are shown", settings.downloadCovers(), [this](bool on) { settings.setDownloadCovers(on); emit coversChanged(); }));
-    artwork->note("Each system can have artwork of its own, in Filter and artwork.");
-    auto* downloads = new Card("For every game at once");
-    auto* covers = plainButton("Download artwork");
+    for (const auto& kind : artworks()) kinds.emplace_back(kind.id, tl(kind.name));
+    artwork->row(tl("Artwork type"), choice(kinds, settings.artwork(), [this](const QVariant& id) { settings.setArtwork(id.toString()); emit coversChanged(); }));
+    artwork->add(check(tl("Download it as games are shown"), settings.downloadCovers(), [this](bool on) { settings.setDownloadCovers(on); emit coversChanged(); }));
+    artwork->note(tl("Each system can have artwork of its own, in Filter and artwork."));
+    auto* downloads = new Card(tl("For every game at once"));
+    auto* covers = plainButton(tl("Download artwork"));
     connect(covers, &QPushButton::clicked, this, &SettingsDialog::downloadAllCovers);
-    auto* cheats = plainButton("Download cheats");
+    auto* cheats = plainButton(tl("Download cheats"));
     connect(cheats, &QPushButton::clicked, this, &SettingsDialog::downloadAllCheats);
-    auto* retroArch = plainButton("Import RetroArch artwork...");
+    auto* retroArch = plainButton(tl("Import RetroArch artwork..."));
     connect(retroArch, &QPushButton::clicked, this, &SettingsDialog::importCovers);
     downloads->buttons({covers, cheats, retroArch});
     auto* page = new QWidget;
@@ -244,13 +245,17 @@ QIcon dot(const QColor& color) {
 }
 
 QWidget* SettingsDialog::generalPage() {
-    auto* look = new Card("Appearance");
-    auto* tint = check("Tint the background with the app color", settings.backgroundTint(), [this](bool on) {
+    auto* look = new Card(tl("Appearance"));
+    std::vector<std::pair<QVariant, QString>> all {{QString(), tl("Follow system")}};
+    for (const auto& [id, name] : languages()) all.emplace_back(id, name);
+    look->row(text("settings_title_language"), choice(all, settings.language(), [this](const QVariant& language) { settings.setLanguage(language.toString()); }));
+    look->note(tl("The language changes the next time NeoBandit starts."));
+    auto* tint = check(tl("Tint the background with the app color"), settings.backgroundTint(), [this](bool on) {
         settings.setBackgroundTint(on);
         emit themeChanged();
     });
     tint->setEnabled(settings.theme() != "black");
-    look->row("Theme", choice({{"system", "Follow system"}, {"light", "Light"}, {"dark", "Dark"}, {"black", "OLED Black"}}, settings.theme(), [this, tint](const QVariant& theme) {
+    look->row(tl("Theme"), choice({{"system", tl("Follow system")}, {"light", tl("Light")}, {"dark", tl("Dark")}, {"black", tl("OLED Black")}}, settings.theme(), [this, tint](const QVariant& theme) {
         settings.setTheme(theme.toString());
         tint->setEnabled(settings.theme() != "black");
         emit themeChanged();
@@ -258,7 +263,7 @@ QWidget* SettingsDialog::generalPage() {
     std::vector<std::pair<QVariant, QString>> names;
     std::vector<QColor> samples;
     if (systemHasAccent()) {
-        names.emplace_back("system", "Follow system");
+        names.emplace_back("system", tl("Follow system"));
         samples.emplace_back();
     }
     for (const auto& [id, name, sample] : accentColors()) {
@@ -270,20 +275,20 @@ QWidget* SettingsDialog::generalPage() {
         emit themeChanged();
     });
     for (int i = 0; i < color->count(); i++) if (samples[size_t(i)].isValid()) color->setItemIcon(i, dot(samples[size_t(i)]));
-    look->row("App color", color);
+    look->row(tl("App color"), color);
     look->add(tint);
-    auto* start = new Card("Start");
-    start->row("Start screen", choice({{0, "All games"}, {1, "Favorites"}, {2, "Recent"}, {3, "Most played"}, {4, "Discover"}}, settings.startScreen(),
+    auto* start = new Card(tl("When the app starts"));
+    start->row(tl("Start screen"), choice({{0, tl("All games")}, {1, tl("Favorites")}, {2, tl("Recent")}, {3, tl("Most played")}, {4, tl("Discover")}}, settings.startScreen(),
                                      [this](const QVariant& kind) { settings.setStartScreen(kind.toInt()); }));
     std::vector<std::pair<QVariant, QString>> starts;
     for (int i = 0; i < int(bigScreenStarts().size()); i++) starts.emplace_back(i, bigScreenStarts()[i]);
-    start->row("Full screen UI", choice(starts, settings.startBigScreen(), [this](const QVariant& when) { settings.setStartBigScreen(when.toInt()); }));
-    start->add(check("Open the last game when the app starts", settings.openLastGame(), [this](bool on) { settings.setOpenLastGame(on); }));
+    start->row(tl("Full screen UI"), choice(starts, settings.startBigScreen(), [this](const QVariant& when) { settings.setStartBigScreen(when.toInt()); }));
+    start->add(check(tl("Open the last game when the app starts"), settings.openLastGame(), [this](bool on) { settings.setOpenLastGame(on); }));
     auto* screenshots = new QLineEdit(QDir::toNativeSeparators(settings.screenshots()));
     screenshots->setReadOnly(true);
-    auto* open = new QPushButton("Open");
-    auto* choose = new QPushButton("Choose...");
-    auto* usual = new QPushButton("Default");
+    auto* open = new QPushButton(tl("Open"));
+    auto* choose = new QPushButton(tl("Choose..."));
+    auto* usual = new QPushButton(tl("Default"));
     for (auto* button : {open, choose, usual}) button->setAutoDefault(false);
     const auto setScreenshots = [this, screenshots](const QString& folder) {
         settings.setScreenshots(folder);
@@ -299,23 +304,23 @@ QWidget* SettingsDialog::generalPage() {
         // The nearest one that is there.
         QDir from(settings.screenshots());
         while (!from.exists() && !from.isRoot()) from.setPath(QFileInfo(from.path()).path());
-        const auto folder = QFileDialog::getExistingDirectory(this, "Choose the folder for screenshots", from.path());
+        const auto folder = QFileDialog::getExistingDirectory(this, tl("Choose the folder for screenshots"), from.path());
         if (!folder.isEmpty()) setScreenshots(folder);
     });
     connect(usual, &QPushButton::clicked, this, [setScreenshots] { setScreenshots({}); });
-    auto* pictures = new Card("Screenshots folder");
+    auto* pictures = new Card(tl("Screenshots folder"));
     pictures->add(screenshots);
     pictures->buttons({open, choose, usual});
-    auto* updates = new Card("Updates");
-    updates->row("Check for updates", choice({{0, "Never"}, {1, "Daily"}, {7, "Weekly"}, {30, "Monthly"}}, settings.updateDays(),
+    auto* updates = new Card(tl("Updates"));
+    updates->row(tl("Check for updates"), choice({{0, tl("Never")}, {1, tl("Daily")}, {7, tl("Weekly")}, {30, tl("Monthly")}}, settings.updateDays(),
                                              [this](const QVariant& days) { settings.setUpdateDays(days.toInt()); }));
-    auto* now = plainButton("Check now");
+    auto* now = plainButton(tl("Check now"));
     connect(now, &QPushButton::clicked, this, &SettingsDialog::checkForUpdates);
     updates->buttons({now});
-    auto* reset = plainButton("Reset all settings...");
+    auto* reset = plainButton(tl("Reset all settings..."));
     connect(reset, &QPushButton::clicked, this, [this] {
-        if (!confirm(this, "Reset all settings", "Set every setting back to its default, the controls and the systems' included?\n\n"
-                "Your games folders, favorites, play time, saves and covers are kept.", "Reset")) return;
+        if (!confirm(this, tl("Reset all settings"), tl("Set every setting back to its default, the controls and the systems' included?\n\n"
+                "Your games folders, favorites, play time, saves and covers are kept."), tl("Reset"))) return;
         emit resetAll();
         // It still shows the old ones.
         close();
@@ -333,17 +338,17 @@ QWidget* SettingsDialog::drivePage() {
     auto* state = new QLabel;
     state->setWordWrap(true);
     account->add(state);
-    auto* link = plainButton("Link...");
-    auto* now = plainButton("Sync now");
+    auto* link = plainButton(tl("Link..."));
+    auto* now = plainButton(tl("Sync now"));
     account->buttons({link, now});
-    account->note("Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder "
-                  "of NeoBandit's in your Drive, the only one it can see. When a game was played on two devices without a sync between them, the newest "
-                  "save wins, and the other one stays next to it, ending in .backup1.");
-    auto* always = new Card("When");
+    account->note(tl("Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder "
+                  "of NeoBandit's in your Drive, the only one it can see.") + ' ' +
+                  tl("When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1."));
+    auto* always = new Card(tl("When"));
     always->add(check(text("settings_save_sync_enable_auto"), settings.autoSync(), [this](bool on) { settings.setAutoSync(on); }));
-    always->note("When the app starts, and before and after each game.");
+    always->note(tl("When the app starts, and before and after each game."));
     auto* states = new Card(text("settings_save_sync_include_states"));
-    states->note(text("settings_save_sync_include_states_description") + ". They only load where the core has the same version.");
+    states->note(text("settings_save_sync_include_states_description") + ". " + tl("They only load where the core has the same version."));
     const auto choices = [this](bool heavy) {
         const auto offered = systemsWithStates(heavy);
         auto* table = new QWidget;
@@ -386,23 +391,23 @@ QWidget* SettingsDialog::drivePage() {
     states->add(choices(true).first);
 
     const auto update = [this, state, link, now] {
-        const auto last = drive.lastSync().isValid() ? "Last sync: " + QLocale().toString(drive.lastSync().toLocalTime(), QLocale::ShortFormat) : QString("Not synced yet");
-        state->setText(drive.linking() ? "Answer Google's question in your browser." :
-                       !drive.linked() ? QString("Not linked.") : "Linked" + (drive.account().isEmpty() ? QString() : " to " + drive.account()) + ".\n" + (drive.syncing() ? "Syncing..." : last));
-        link->setText(drive.linking() ? "Cancel" : drive.linked() ? "Unlink" : "Link...");
+        const auto last = drive.lastSync().isValid() ? tl("Last sync: %1").arg(QLocale().toString(drive.lastSync().toLocalTime(), QLocale::ShortFormat)) : tl("Not synced yet");
+        state->setText(drive.linking() ? tl("Answer Google's question in your browser.") :
+                       !drive.linked() ? tl("Not linked.") : (drive.account().isEmpty() ? tl("Linked") : tl("Linked to %1").arg(drive.account())) + ".\n" + (drive.syncing() ? tl("Syncing...") : last));
+        link->setText(drive.linking() ? tl("Cancel") : drive.linked() ? tl("Unlink") : tl("Link..."));
         link->setEnabled(!drive.syncing());
         now->setEnabled(drive.linked() && !drive.syncing() && !drive.linking());
     };
     connect(link, &QPushButton::clicked, this, [this, update] {
         if (drive.linking()) drive.cancelLink();
         else if (!drive.linked()) emit linkDrive();
-        else if (confirm(this, "Unlink", "Stop syncing with Google Drive on this computer?\n\nNo save is deleted, here or there, and your other devices stay linked.", "Unlink")) drive.unlink();
+        else if (confirm(this, tl("Unlink"), tl("Stop syncing with Google Drive on this computer?\n\nNo save is deleted, here or there, and your other devices stay linked."), tl("Unlink"))) drive.unlink();
         update();
     });
     connect(now, &QPushButton::clicked, this, [this, update] { emit syncDrive(); update(); });
     connect(&drive, &Drive::changed, state, update);
     connect(&drive, &Drive::linkEnded, state, update);
-    connect(&drive, &Drive::progress, state, [state](int done, int all) { state->setText(QString("Syncing: %1 of %2").arg(done).arg(all)); });
+    connect(&drive, &Drive::progress, state, [state](int done, int all) { state->setText(tl("Syncing: %1 of %2").arg(done).arg(all)); });
     connect(&drive, &Drive::finished, state, update);
     update();
     auto* page = new QWidget;
@@ -413,50 +418,50 @@ QWidget* SettingsDialog::drivePage() {
 }
 
 QWidget* SettingsDialog::gamesPage() {
-    auto* fast = new Card("Fast-forward");
-    fast->row("Speed", choice({{2, "x2"}, {4, "x4"}, {6, "x6"}, {8, "x8"}}, settings.fastForwardSpeed(),
+    auto* fast = new Card(tl("Fast-forward"));
+    fast->row(tl("Speed"), choice({{2, "x2"}, {4, "x4"}, {6, "x6"}, {8, "x8"}}, settings.fastForwardSpeed(),
                               [this](const QVariant& speed) { settings.setFastForwardSpeed(speed.toInt()); }));
     auto* lower = percentage(settings.fastForwardVolume(), [this](int volume) { settings.setFastForwardVolume(volume); });
     lower->setEnabled(settings.fastForwardSound() == "lower");
-    fast->row("Sound", choice({{"normal", "Normal"}, {"lower", "Lower volume"}, {"mute", "Mute"}}, settings.fastForwardSound(),
+    fast->row(tl("Sound"), choice({{"normal", tl("Normal")}, {"lower", tl("Lower volume")}, {"mute", tl("Mute")}}, settings.fastForwardSound(),
                               [this, lower](const QVariant& sound) {
         settings.setFastForwardSound(sound.toString());
         lower->setEnabled(sound == "lower");
     }));
-    fast->row("Lower volume", lower);
-    auto* saves = new Card("Autosave");
-    saves->add(check("Autosave on exit", settings.autoSave(), [this](bool on) { settings.setAutoSave(on); }));
-    saves->note("Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.");
-    saves->row("While playing", choice({{0, "Off"}, {5, "Every 5 minutes"}, {10, "Every 10 minutes"}, {15, "Every 15 minutes"},
-                                                   {20, "Every 20 minutes"}, {25, "Every 25 minutes"}, {30, "Every 30 minutes"}}, settings.autoSaveMinutes(),
+    fast->row(tl("Lower volume"), lower);
+    auto* saves = new Card(tl("Autosave"));
+    saves->add(check(tl("Autosave on exit"), settings.autoSave(), [this](bool on) { settings.setAutoSave(on); }));
+    saves->note(tl("Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept."));
+    saves->row(tl("While playing"), choice({{0, tl("Off")}, {5, tl("Every 5 minutes")}, {10, tl("Every 10 minutes")}, {15, tl("Every 15 minutes")},
+                                                   {20, tl("Every 20 minutes")}, {25, tl("Every 25 minutes")}, {30, tl("Every 30 minutes")}}, settings.autoSaveMinutes(),
                                                   [this](const QVariant& minutes) { settings.setAutoSaveMinutes(minutes.toInt()); }));
     auto* strength = percentage(settings.rumbleStrength(), [this](int value) { settings.setRumbleStrength(value); });
     strength->setEnabled(settings.rumble());
-    auto* rumble = new Card("Gamepad rumble");
-    rumble->add(check("Rumble", settings.rumble(), [this, strength](bool on) {
+    auto* rumble = new Card(tl("Gamepad rumble"));
+    rumble->add(check(tl("Rumble"), settings.rumble(), [this, strength](bool on) {
         settings.setRumble(on);
         strength->setEnabled(on);
     }));
-    rumble->row("Strength", strength);
-    auto* window = new Card("Window");
-    window->add(check("Start games in full screen", settings.startFullscreen(), [this](bool on) { settings.setStartFullscreen(on); }));
-    window->add(check("Pause on focus loss", settings.pauseInBackground(), [this](bool on) { settings.setPauseInBackground(on); }));
+    rumble->row(tl("Strength"), strength);
+    auto* window = new Card(tl("Window"));
+    window->add(check(tl("Start games in full screen"), settings.startFullscreen(), [this](bool on) { settings.setStartFullscreen(on); }));
+    window->add(check(tl("Pause on focus loss"), settings.pauseInBackground(), [this](bool on) { settings.setPauseInBackground(on); }));
     auto* page = new QWidget;
     auto* layout = pageLayout(page);
     for (auto* card : {saves, window, fast, rumble}) layout->addWidget(card);
     if (hasTouch) {
-        auto* touch = new Card("Touch controls");
+        auto* touch = new Card(tl("Touch controls"));
         auto* fastButton = check(text("settings_title_fast_forward_button"), settings.touchFastForward(), [this](bool on) { settings.setTouchFastForward(on); });
         auto* turboButton = check(text("settings_title_turbo_button"), settings.touchTurbo(), [this](bool on) { settings.setTouchTurbo(on); });
         const auto show = [fastButton, turboButton](bool on) { for (auto* each : {fastButton, turboButton}) each->setEnabled(on); };
-        touch->add(check("Show them when the screen is touched", settings.touchControls(), [this, show](bool on) {
+        touch->add(check(tl("Show them when the screen is touched"), settings.touchControls(), [this, show](bool on) {
             settings.setTouchControls(on);
             show(on);
         }));
         show(settings.touchControls());
         touch->add(fastButton);
         touch->add(turboButton);
-        touch->note("They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.");
+        touch->note(tl("They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls."));
         layout->addWidget(touch);
     }
     layout->addStretch();
@@ -466,7 +471,7 @@ QWidget* SettingsDialog::gamesPage() {
 /** The names come later: asking the drivers may take a moment. */
 QComboBox* SettingsDialog::graphicsCardChoice() {
     const auto chosen = settings.graphicsCard();
-    std::vector<std::pair<QVariant, QString>> all {{QString(), "Automatic"}};
+    std::vector<std::pair<QVariant, QString>> all {{QString(), tl("Automatic")}};
     if (!chosen.isEmpty()) all.emplace_back(chosen, chosen);
     auto* box = choice(all, chosen, [this](const QVariant& name) { settings.setGraphicsCard(name.toString()); });
     box->setEnabled(settings.vulkan());
@@ -482,46 +487,46 @@ QComboBox* SettingsDialog::graphicsCardChoice() {
 }
 
 QWidget* SettingsDialog::videoPage() {
-    auto* picture = new Card("Picture");
+    auto* picture = new Card(tl("Picture"));
     std::vector<std::pair<QVariant, QString>> filters, qualities;
     for (const auto& [id, name] : videoFilters()) filters.emplace_back(id, name);
     for (int i = 0; i < int(hdQualities().size()); i++) qualities.emplace_back(i, hdQualities()[i]);
-    picture->row("Video filter", choice(filters, settings.filter(), [this](const QVariant& filter) { settings.setFilter(filter.toString()); }));
-    picture->row("HD mode quality", choice(qualities, settings.hdQuality(), [this](const QVariant& quality) { settings.setHdQuality(quality.toInt()); }));
+    picture->row(tl("Video filter"), choice(filters, settings.filter(), [this](const QVariant& filter) { settings.setFilter(filter.toString()); }));
+    picture->row(tl("HD mode quality"), choice(qualities, settings.hdQuality(), [this](const QVariant& quality) { settings.setHdQuality(quality.toInt()); }));
     picture->add(warningBox(text("video_filter_warning")));
-    picture->note("Each system can have a filter of its own, in Filter and artwork.");
+    picture->note(tl("Each system can have a filter of its own, in Filter and artwork."));
     picture->add(check(text("settings_title_immersive_mode"), settings.immersive(), [this](bool on) { settings.setImmersive(on); }));
     picture->note(text("settings_description_immersive_mode") + ".");
-    auto* graphics = new Card("Graphics");
+    auto* graphics = new Card(tl("Graphics"));
     auto* card = graphicsCardChoice();
-    graphics->row("Graphics API", choice({{false, "OpenGL"}, {true, "Vulkan"}}, settings.vulkan(), [this, card](const QVariant& on) {
+    graphics->row(tl("Graphics API"), choice({{false, "OpenGL"}, {true, "Vulkan"}}, settings.vulkan(), [this, card](const QVariant& on) {
         settings.setVulkan(on.toBool());
         card->setEnabled(on.toBool());
     }));
-    graphics->row("Graphics card", card);
-    graphics->note("Need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.");
+    graphics->row(tl("Graphics card"), card);
+    graphics->note(tl("They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses."));
     std::vector<std::pair<QVariant, QString>> limits;
     for (const int fps : maxFpsChoices()) limits.emplace_back(fps, maxFpsName(fps));
-    auto* rate = new Card("Frame rate");
-    rate->row("Max FPS", choice(limits, settings.maxFps(), [this](const QVariant& fps) { settings.setMaxFps(fps.toInt()); }));
-    rate->note("30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. "
-               "The game's speed never changes.");
+    auto* rate = new Card(tl("Frame rate"));
+    rate->row(tl("Max FPS"), choice(limits, settings.maxFps(), [this](const QVariant& fps) { settings.setMaxFps(fps.toInt()); }));
+    rate->note(tl("30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. "
+                  "The game's speed never changes."));
     std::vector<std::pair<QVariant, QString>> modes;
     for (int i = 0; i < int(fpsModes().size()); i++) modes.emplace_back(i, fpsModes()[i]);
-    rate->row("Show FPS", choice(modes, settings.fpsMode(), [this](const QVariant& mode) { settings.setFpsMode(mode.toInt()); }));
-    rate->row("Place of the FPS", choice({{false, "Top left"}, {true, "Top right"}}, settings.fpsOnRight(),
+    rate->row(tl("Show FPS"), choice(modes, settings.fpsMode(), [this](const QVariant& mode) { settings.setFpsMode(mode.toInt()); }));
+    rate->row(tl("Place of the FPS"), choice({{false, tl("Top left")}, {true, tl("Top right")}}, settings.fpsOnRight(),
                                          [this](const QVariant& right) { settings.setFpsOnRight(right.toBool()); }));
-    auto* sound = new Card("Sound");
-    sound->row("Volume", percentage(settings.volume(), [this](int volume) { settings.setVolume(volume); }));
-    std::vector<std::pair<QVariant, QString>> inputs {{QString::fromStdString(DEFAULT_MICROPHONE), "Follow system"}, {QString::fromStdString(NO_MICROPHONE), "Off"}};
+    auto* sound = new Card(tl("Sound"));
+    sound->row(tl("Volume"), percentage(settings.volume(), [this](int volume) { settings.setVolume(volume); }));
+    std::vector<std::pair<QVariant, QString>> inputs {{QString::fromStdString(DEFAULT_MICROPHONE), tl("Follow system")}, {QString::fromStdString(NO_MICROPHONE), tl("Off")}};
     for (const auto& name : microphones()) inputs.emplace_back(QString::fromStdString(name), QString::fromStdString(name));
     const auto chosen = settings.microphone();
-    if (std::none_of(inputs.begin(), inputs.end(), [&](const auto& input) { return input.first == chosen; })) inputs.emplace_back(chosen, chosen + " (not connected)");
+    if (std::none_of(inputs.begin(), inputs.end(), [&](const auto& input) { return input.first == chosen; })) inputs.emplace_back(chosen, tl("%1 (not connected)").arg(chosen));
     const auto key = settings.keyboard().of(Action::L2);
-    auto* listening = new Card("Microphone");
-    listening->row("Microphone", choice(inputs, chosen, [this](const QVariant& name) { settings.setMicrophone(name.toString()); }));
-    listening->note("For Nintendo DS games. They only hear it while you hold L2" + (key.empty() ? QString() : " (" + QString::fromStdString(keyName(key.front())) + " on the keyboard)") +
-                          ". In Core settings it can stay on, or be a pretend one that blows.");
+    auto* listening = new Card(tl("Microphone"));
+    listening->row(tl("Microphone"), choice(inputs, chosen, [this](const QVariant& name) { settings.setMicrophone(name.toString()); }));
+    listening->note(tl("For Nintendo DS games. They only hear it while you hold L2.") + ' ' + (key.empty() ? QString() : tl("On the keyboard: %1.").arg(QString::fromStdString(keyName(key.front()))) + ' ') +
+                          tl("In Core settings it can stay on, or be a pretend one that blows."));
     auto* page = new QWidget;
     auto* layout = pageLayout(page);
     for (auto* card : {picture, graphics, rate, sound, listening}) layout->addWidget(card);
@@ -534,7 +539,7 @@ QWidget* SettingsDialog::bySystemPage() {
     const auto box = [&](std::vector<ChoiceBox*>& all, const std::vector<std::pair<QString, QString>>& choices, const QString& name, const QString& now, QGridLayout* grid, int line, const std::function<void(const QString&)>& change) {
         auto* widget = new ChoiceBox;
         if (!name.isEmpty()) widget->setObjectName(name);
-        widget->addItem("Default", QString());
+        widget->addItem(tl("Default"), QString());
         for (const auto& [id, shown] : choices) widget->addItem(shown, id);
         widget->setCurrentIndex(std::max(0, widget->findData(now)));
         connect(widget, &QComboBox::activated, this, [widget, change] { change(widget->currentData().toString()); });
@@ -542,19 +547,19 @@ QWidget* SettingsDialog::bySystemPage() {
         all.push_back(widget);
     };
     std::vector<std::pair<QString, QString>> artwork;
-    for (const auto& kind : artworks()) artwork.emplace_back(kind.id, kind.name);
+    for (const auto& kind : artworks()) artwork.emplace_back(kind.id, tl(kind.name));
     auto* content = new QWidget;
     auto* inside = pageLayout(content);
     for (const auto& maker : systemsByMaker()) {
-        auto* card = new Card(maker.name);
+        auto* card = new Card(tl(maker.name));
         inside->addWidget(card);
         auto* table = new QWidget;
         auto* grid = new QGridLayout(table);
         grid->setContentsMargins(0, 0, 0, 0);
         grid->setVerticalSpacing(5);
         grid->setColumnStretch(1, 1);
-        grid->addWidget(noteLabel("Video filter"), 0, 2);
-        grid->addWidget(noteLabel("Artwork"), 0, 3);
+        grid->addWidget(noteLabel(tl("Video filter")), 0, 2);
+        grid->addWidget(noteLabel(tl("Artwork")), 0, 3);
         card->add(table);
         int line = 1;
         for (const auto* system : maker.systems) {
@@ -574,16 +579,16 @@ QWidget* SettingsDialog::bySystemPage() {
             line++;
         }
     }
-    auto* resetFilters = plainButton("Reset all video filters...");
+    auto* resetFilters = plainButton(tl("Reset all video filters..."));
     connect(resetFilters, &QPushButton::clicked, this, [this, filters] {
-        if (!confirm(this, "Reset all video filters", "Set the video filter of every system back to Default?", "Reset")) return;
+        if (!confirm(this, tl("Reset all video filters"), tl("Set the video filter of every system back to Default?"), tl("Reset"))) return;
         settings.clearSystemFilters();
         for (auto* each : filters) each->setCurrentIndex(0);
         emit playChanged();
     });
-    auto* resetArtwork = plainButton("Reset all artwork types...");
+    auto* resetArtwork = plainButton(tl("Reset all artwork types..."));
     connect(resetArtwork, &QPushButton::clicked, this, [this, kinds] {
-        if (!confirm(this, "Reset all artwork types", "Set the artwork type of every system back to Default?", "Reset")) return;
+        if (!confirm(this, tl("Reset all artwork types"), tl("Set the artwork type of every system back to Default?"), tl("Reset"))) return;
         settings.clearSystemArtworks();
         for (auto* each : kinds) each->setCurrentIndex(0);
         emit coversChanged();
@@ -595,7 +600,7 @@ QWidget* SettingsDialog::bySystemPage() {
     // As wide as the cards, without their margin.
     warning->setMaximumWidth(PAGE_WIDTH - 6);
     layout->addWidget(warning);
-    layout->addWidget(noteLabel("Default is the filter in Video and sound, and the artwork in Library."));
+    layout->addWidget(noteLabel(tl("Default is the filter in Video and sound, and the artwork in Library.")));
     layout->addWidget(scrolling(content), 1);
     auto* buttons = new QHBoxLayout;
     buttons->addWidget(resetFilters);
@@ -623,7 +628,7 @@ QWidget* SettingsDialog::coresPage() {
     // By row; none for the makers' names.
     std::vector<const catalog::GameSystem*> systems;
     for (const auto& maker : systemsByMaker()) {
-        auto* title = new QListWidgetItem(maker.name, list);
+        auto* title = new QListWidgetItem(tl(maker.name), list);
         title->setFlags(Qt::NoItemFlags);
         systems.push_back(nullptr);
         for (const auto* system : maker.systems) {
@@ -643,17 +648,17 @@ QWidget* SettingsDialog::coresPage() {
     list->setCurrentRow(playing != nullptr && now != systems.end() ? int(now - systems.begin()) : 1);
     layout->addWidget(list);
     layout->addWidget(scroll, 1);
-    auto* one = plainButton("Reset this system...");
+    auto* one = plainButton(tl("Reset this system..."));
     connect(one, &QPushButton::clicked, this, [this, systems, list, show] {
         const int row = list->currentRow();
         const auto* system = row >= 0 ? systems[size_t(row)] : nullptr;
-        if (system == nullptr || !confirm(this, "Reset this system", "Set the core settings of " + systemName(*system) + " back to their defaults?", "Reset")) return;
+        if (system == nullptr || !confirm(this, "Reset this system", tl("Set the core settings of %1 back to their defaults?").arg(systemName(*system)), "Reset")) return;
         resetSystem(*system);
         show(row);
     });
-    auto* all = plainButton("Reset every system...");
+    auto* all = plainButton(tl("Reset every system..."));
     connect(all, &QPushButton::clicked, this, [this, systems, list, show] {
-        if (!confirm(this, "Reset every system", "Set the core settings of every system back to their defaults?", "Reset")) return;
+        if (!confirm(this, tl("Reset every system"), tl("Set the core settings of every system back to their defaults?"), tl("Reset"))) return;
         for (const auto* system : systems) if (system != nullptr) resetSystem(*system);
         show(list->currentRow());
     });
@@ -684,7 +689,7 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
     page->addWidget(card);
 
     const auto all = coreSettings(system);
-    if (all.empty()) card->note("It has none.");
+    if (all.empty()) card->note(tl("It has none."));
     bool anyRestart = false;
     int section = all.empty() ? 0 : all.front().setting.section;
 
@@ -740,14 +745,14 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
         page->addWidget(card);
     }
     if (anyRestart) {
-        page->addWidget(warningBox("* Needs a game restart"));
+        page->addWidget(warningBox("* " + tl("Needs a game restart")));
     }
 }
 
 void SettingsDialog::askForFilter(const std::string& coreId) {
     const auto advice = filterAdvice(settings, coreId);
     if (!advice) return;
-    const int choice = choose(this, "Video filter", advice->message, {"Smooth", "Sharp"}, "Keep it");
+    const int choice = choose(this, tl("Video filter"), advice->message, {tl("Smooth"), tl("Sharp")}, tl("Keep it"));
     if (choice < 0) return;
     const QString filter = choice == 0 ? "smooth" : "sharp";
     for (const auto& id : advice->systems) {
@@ -766,29 +771,28 @@ void SettingsDialog::addShaderCache(const std::string& coreId, QCheckBox* on, Ca
         qint64 size = 0;
         QDirIterator files(folder, QDir::Files | QDir::Hidden, QDirIterator::Subdirectories);
         while (files.hasNext()) size += files.nextFileInfo().size();
-        button->setText(size > 0 ? "Delete the shader cache (" + QLocale().formattedDataSize(size, 1, QLocale::DataSizeTraditionalFormat) + ")" : "The shader cache is empty");
+        button->setText(size > 0 ? tl("Delete the shader cache (%1)").arg(QLocale().formattedDataSize(size, 1, QLocale::DataSizeTraditionalFormat)) : tl("The shader cache is empty"));
         button->setEnabled(size > 0 && !busy);
     };
     const auto clear = [this, folder, busy, refresh] {
         // A game has it open: it goes when the next one starts.
         if (busy) return;
-        if (QDir(folder).exists() && !QDir(folder).removeRecursively()) warn(this, "The shader cache couldn't be deleted:\n" + QDir::toNativeSeparators(folder));
+        if (QDir(folder).exists() && !QDir(folder).removeRecursively()) warn(this, tl("The shader cache couldn't be deleted:") + '\n' + QDir::toNativeSeparators(folder));
         refresh();
     };
     connect(button, &QPushButton::clicked, this, clear);
     connect(on, &QCheckBox::toggled, this, [clear](bool checked) { if (!checked) clear(); });
     refresh();
     card->buttons({button});
-    if (busy) card->note("Close the game to delete it.");
+    if (busy) card->note(tl("Close the game to delete it."));
 }
 
 QWidget* SettingsDialog::biosPage() {
     auto* page = new QWidget;
     auto* layout = new QVBoxLayout(page);
-    layout->addWidget(noteLabel("Put them in " + native(data.bios()) + " or in any of your games folders, then rescan the library. "
-                           "Only some systems need them."));
+    layout->addWidget(noteLabel(tl("Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.").arg(native(data.bios()))));
     auto* tree = new QTreeWidget;
-    tree->setHeaderLabels({"File", "For", "Description", ""});
+    tree->setHeaderLabels({tl("File"), tl("For"), tl("Description"), ""});
     tree->setRootIsDecorated(false);
     tree->setObjectName("files");
     tree->setSelectionMode(QAbstractItemView::NoSelection);
@@ -801,7 +805,7 @@ QWidget* SettingsDialog::biosPage() {
     // Each as wide as what it has; the last one takes the rest.
     for (int column = 0; column < 3; column++) tree->header()->setSectionResizeMode(column, QHeaderView::ResizeToContents);
     layout->addWidget(tree, 1);
-    auto* open = new QPushButton("Open the BIOS folder");
+    auto* open = new QPushButton(tl("Open the BIOS folder"));
     connect(open, &QPushButton::clicked, this, [this] { QDesktopServices::openUrl(QUrl::fromLocalFile(QString::fromStdString(data.bios()))); });
     layout->addWidget(open, 0, Qt::AlignLeft);
     return page;

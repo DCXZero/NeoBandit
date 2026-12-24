@@ -1,0 +1,502 @@
+Undo	Geri al
+Redo	Yinele
+Cut	Kes
+Copy	Kopyala
+Paste	Yapıştır
+Delete	Sil
+Select All	Tümünü seç
+About NeoBandit	NeoBandit hakkında
+Version %1 (test version)	Sürüm %1 (deneme sürümü)
+Copy the version, to report a problem	Sorun bildirmek için sürümü kopyala
+A light emulator for many systems. Free software, under the GNU General Public License version 3.	Birçok sistem için hafif bir emülatör. GNU Genel Kamu Lisansı sürüm 3 altında özgür yazılım.
+Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.	Filippo Scognamiglio'nun (Swordfish90) Lemuroid'ini temel alır. Emülatörler, kendi yazarlarının yaptığı libretro çekirdekleridir.
+Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.	Emüle ettiği sistemlerin üreticileriyle bağlantısı yoktur. Adlar sahiplerinin markalarıdır. Oyun veya BIOS dosyası içermez.
+License	Lisans
+Project	Proje
+Used for	Kullanım amacı
+Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Bu projelerin arkasındaki herkese teşekkürler. Onlar olmasa NeoBandit olmazdı.
+System	Sistem
+Core	Çekirdek
+Open its games folder:	Oyun klasörünü aç:
+Emulated systems	Emüle edilen sistemler
+Every system NeoBandit plays, and the core that emulates it.	NeoBandit'in çalıştırdığı tüm sistemler ve onları emüle eden çekirdek.
+Video and sound	Görüntü ve ses
+Looking for games	Oyunlar aranıyor
+Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	NeoBandit'e hoş geldin. Oyunlarının klasörünü Ayarlar, Kitaplık bölümünden seç.
+No games were found in your folders. You can add another one in Settings, Library.	Klasörlerinde oyun bulunamadı. Ayarlar, Kitaplık bölümünden başka bir klasör ekleyebilirsin.
+Added to favorites	Favorilere eklendi
+Removed from favorites	Favorilerden kaldırıldı
+Desktop version	Masaüstü sürümü
+Close NeoBandit	NeoBandit'i kapat
+This game isn't there any more	Bu oyun artık orada değil
+Play	Oyna
+Restart from the beginning	Baştan başlat
+Name of %1	%1 için ad
+Artwork for %1	%1 için resim
+This picture can't be used:	Bu resim kullanılamıyor:
+Documents	Belgeler
+Downloads	İndirilenler
+Pictures	Resimler
+Disk	Sürücü
+Choose this folder	Bu klasörü seç
+Save state	Durumu kaydet
+Load state	Durumu yükle
+Disc	Disk
+Save a screenshot	Ekran görüntüsü kaydet
+Edit touch controls	Dokunmatik kontrolleri düzenle
+Reset the game	Oyunu sıfırla
+Close game	Oyunu kapat
+Close the game	Oyunu kapat
+Disc %1	Disk %1
+The core of %1 has no cheats.	%1 çekirdeğinde hile yok.
+All of RetroArch's cheats are already here.	RetroArch hilelerinin hepsi zaten burada.
+Restored 1 cheat.	1 hile geri yüklendi.
+Restored %1 cheats.	%1 hile geri yüklendi.
+Looking for cheats	Hileler aranıyor
+Options	Seçenekler
+Add a cheat	Hile ekle
+The cheats couldn't be saved. They'll be here until the game is closed.	Hileler kaydedilemedi. Oyun kapanana kadar burada kalacaklar.
+Delete "%1"?	“%1” silinsin mi?
+Cheats you added or imported can't be restored.	Eklediğin veya içe aktardığın hileler geri yüklenemez.
+Restore RetroArch cheats brings back the deleted ones.	RetroArch hilelerini geri yüklemek silinenleri geri getirir.
+Name of the cheat	Hilenin adı
+Its code, with + between lines	Kodu, satırlar arasında + ile
+This cheat is already here.	Bu hile zaten burada.
+FBNeo has no cheats for this game, or they couldn't be downloaded when it started.	FBNeo'da bu oyun için hile yok veya başlarken indirilemedi.
+Continue	Devam et
+Games you haven't played, others each day	Oynamadığın oyunlar, her gün farklı
+Space	Boşluk
+Clear	Temizle
+1 game	1 oyun
+%1 games	%1 oyun
+Search your games	Oyunlarında ara
+No games with that name	Bu adda oyun yok
+Type	Yaz
+Change	Değiştir
+Choose	Seç
+Favorite	Favori
+View	Görünüm
+Open	Aç
+All games	Tüm oyunlar
+They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Oyunun yeniden başlatılması gerekir. Vulkan kullanamayan çekirdekler, sistemin seçtiği kartta OpenGL kullanmayı sürdürür.
+Cross	Çarpı
+Circle	Daire
+Square	Kare
+Triangle	Üçgen
+The language changes the next time NeoBandit starts.	Dil, NeoBandit bir sonraki açılışında değişir.
+App color	Uygulama rengi
+Tint the background with the app color	Arka planı uygulama rengiyle renklendir
+When the app starts	Uygulama açılırken
+Start in the full screen UI	Tam ekran arayüzünde başla
+Open the last game when the app starts	Uygulama açılırken son oyunu aç
+Screenshots	Ekran görüntüleri
+Folder for screenshots	Ekran görüntüsü klasörü
+Use the default folder	Varsayılan klasörü kullan
+Updates	Güncellemeler
+Check now	Şimdi denetle
+Reset all settings	Tüm ayarları sıfırla
+Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Kontrollerin ve sistemlerin ayarları dahil tüm ayarlar varsayılana dönsün mü?\n\nOyun klasörlerin, favorilerin, oynama süren, kayıtların ve kapakların korunur.
+Games folders	Oyun klasörleri
+Remove this folder?	Bu klasör kaldırılsın mı?
+Removing a folder here doesn't delete any file, and favorites and play time are kept.	Bir klasörü buradan kaldırmak dosya silmez; favoriler ve oynama süresi korunur.
+Remove	Kaldır
+Add a folder	Klasör ekle
+Choose your games folder	Oyun klasörünü seç
+Look for new games	Yeni oyun ara
+Rebuild the library	Kitaplığı yeniden oluştur
+Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	%1 klasöründeki ve onun içindeki klasörlerdeki oyunlar da bulunur. Sisteminin adını taşıyan klasördekiler (“PSX”, “Dreamcast”, “FBNeo”...) her zaman tanınır.
+Artwork	Resimler
+Download it as games are shown	Oyunlar gösterildikçe indir
+Download all artwork	Tüm resimleri indir
+Downloading artwork	Resimler indiriliyor
+Download all cheats	Tüm hileleri indir
+Filter and artwork of each system	Her sistemin filtresi ve resimleri
+Filter and artwork	Filtre ve resimler
+From other emulators	Diğer emülatörlerden
+Import saves	Kayıtları içe aktar
+The other emulator's folder, or a ZIP file	Diğer emülatörün klasörü veya bir ZIP dosyası
+Import RetroArch artwork	RetroArch resimlerini içe aktar
+BIOS files	BIOS dosyaları
+Picture	Görüntü
+Graphics	Grafik
+Graphics API	Grafik API'si
+Automatic	Otomatik
+Graphics card	Ekran kartı
+Frame rate	Kare hızı
+Max FPS	En yüksek FPS
+Place of the FPS	FPS konumu
+Sound	Ses
+%1 (not connected)	%1 (bağlı değil)
+For Nintendo DS games. They only hear it while you hold L2.	Nintendo DS oyunları için. Yalnızca L2 basılıyken duyarlar.
+Games continue from where you left them. What you save inside the game is always kept.	Oyunlar kaldığın yerden devam eder. Oyunun içinde kaydettiklerin her zaman korunur.
+Every %1 minutes	%1 dakikada bir
+While playing	Oynarken
+Other	Diğer
+Pause on focus loss	Başka pencereye geçince duraklat
+Default is the filter in Video and sound, and the artwork in Library.	Varsayılan, Görüntü ve ses bölümündeki filtre ve Kitaplık bölümündeki resimdir.
+It has none.	Hiç yok.
+Delete the shader cache	Gölgelendirici önbelleğini sil
+The shader cache couldn't be deleted:	Gölgelendirici önbelleği silinemedi:
+Close the game to delete it.	Silmek için oyunu kapat.
+Reset this system	Bu sistemi sıfırla
+Set the core settings of %1 back to their defaults?	%1 çekirdek ayarları varsayılana dönsün mü?
+Smooth	Yumuşak
+Sharp	Keskin
+Keep it	Koru
+Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Onları %1 klasörüne veya oyun klasörlerinden birine koy, sonra yeni oyun ara. Yalnızca bazı sistemlere gerekir.
+Who plays with what	Kim neyle oynuyor
+Player %1	Oyuncu %1
+Not used	Kullanılmıyor
+Automatic: not used	Otomatik: kullanılmıyor
+Automatic: player %1	Otomatik: oyuncu %1
+Keyboard	Klavye
+Buttons in games	Oyunlardaki düğmeler
+Strength	Güç
+Touch controls	Dokunmatik kontroller
+Show them when the screen is touched	Ekrana dokunulunca göster
+Leave empty	Boş bırak
+Reset keyboard	Klavyeyi sıfırla
+Reset gamepad	Oyun kolunu sıfırla
+Reset %1?	%1 sıfırlansın mı?
+Every button goes back to its default.	Tüm düğmeler varsayılana döner.
+Press the key for %1	%1 için tuşa bas
+Esc leaves it as it was.	Esc olduğu gibi bırakır.
+Press the gamepad's button for %1, or move its stick.	%1 için oyun kolunun düğmesine bas veya çubuğunu oynat.
+After a few seconds it stays as it was.	Birkaç saniye sonra olduğu gibi kalır.
+%1 is now %2	%1 artık %2
+%1 is now %2, and no longer %3	%1 artık %2, %3 değil
+This copy of NeoBandit was built without Google Drive.	Bu NeoBandit kopyası Google Drive olmadan derlendi.
+Last sync: %1	Son eşitleme: %1
+Not synced yet	Henüz eşitlenmedi
+Unlink	Bağlantıyı kaldır
+Link	Bağla
+Stop syncing with Google Drive on this computer?\n\nNo save is deleted, here or there, and your other devices stay linked.	Bu bilgisayarda Google Drive ile eşitleme durdurulsun mu?\n\nNe buradan ne oradan kayıt silinir; diğer cihazların bağlı kalır.
+Answer Google's question in your browser. It needs a mouse or a keyboard.	Google'ın sorusunu tarayıcında yanıtla. Fare veya klavye gerekir.
+Linked	Bağlı
+Linked to %1	%1 hesabına bağlı
+Your saves, on every device linked to the same account. It opens your browser.	Kayıtların, aynı hesaba bağlı her cihazda. Tarayıcını açar.
+Sync now	Şimdi eşitle
+Syncing: %1 of %2	Eşitleniyor: %1/%2
+Syncing	Eşitleniyor
+When the app starts, and before and after each game.	Uygulama açılırken ve her oyundan önce ve sonra.
+When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Bir oyun arada eşitleme olmadan iki cihazda oynandıysa en yeni kayıt kazanır, diğeri .backup1 uzantısıyla yanında kalır.
+They only load where the core has the same version.	Yalnızca çekirdek sürümü aynıysa yüklenir.
+Version %1	Sürüm %1
+Credits and licenses	Emeği geçenler ve lisanslar
+Up	Yukarı
+Down	Aşağı
+Left	Sol
+Right	Sağ
+A on Nintendo 64	Nintendo 64'te A
+B on Nintendo 64	Nintendo 64'te B
+Z on Nintendo 64	Nintendo 64'te Z
+Fast-forward (hold)	Hızlı ileri (basılı tut)
+Fast-forward on/off	Hızlı ileri aç/kapat
+Turbo (hold)	Turbo (basılı tut)
+Next state slot	Sonraki durum yuvası
+Screenshot	Ekran görüntüsü
+Next video filter	Sonraki video filtresi
+Pause	Duraklat
+Next disc	Sonraki disk
+Full screen	Tam ekran
+Key %1	%1 tuşu
+Left stick right	Sol çubuk sağa
+Left stick left	Sol çubuk sola
+Left stick down	Sol çubuk aşağı
+Left stick up	Sol çubuk yukarı
+Right stick right	Sağ çubuk sağa
+Right stick left	Sağ çubuk sola
+Right stick down	Sağ çubuk aşağı
+Right stick up	Sağ çubuk yukarı
+Left trigger	Sol tetik
+Right trigger	Sağ tetik
+Bottom (A, ✕)	Alt (A, ✕)
+Right (B, ○)	Sağ (B, ○)
+Left (X, □)	Sol (X, □)
+Top (Y, △)	Üst (Y, △)
+Back, Share	Back, Share
+Guide, PS	Guide, PS
+Start, Options	Start, Options
+Left stick press	Sol çubuğa basma
+Right stick press	Sağ çubuğa basma
+Left shoulder	Sol omuz düğmesi
+Right shoulder	Sağ omuz düğmesi
+D-pad up	Yön tuşu yukarı
+D-pad down	Yön tuşu aşağı
+D-pad left	Yön tuşu sol
+D-pad right	Yön tuşu sağ
+Right paddle 1	Sağ kanatçık 1
+Left paddle 1	Sol kanatçık 1
+Right paddle 2	Sağ kanatçık 2
+Left paddle 2	Sol kanatçık 2
+Touchpad press	Dokunmatik yüzeye basma
+Button %1	Düğme %1
+Add	Ekle
+Brings back the database's cheats you deleted. Yours aren't touched.	Veritabanından sildiğin hileleri geri getirir. Seninkilere dokunulmaz.
+Find more on GameHacking.org	GameHacking.org adresinde daha fazlasını bul
+Delete the %1 selected cheats?	Seçili %1 hile silinsin mi?
+Import cheats	Hileleri içe aktar
+All files	Tüm dosyalar
+This file can't be read: %1	Bu dosya okunamıyor: %1
+No valid cheat codes found in this file.	Bu dosyada geçerli hile kodu yok.
+No new cheats found in this file.	Bu dosyada yeni hile yok.
+Imported 1 cheat.	1 hile içe aktarıldı.
+Imported %1 cheats.	%1 hile içe aktarıldı.
+Skipped %1 that aren't valid codes.	%1 geçersiz kod atlandı.
+Export cheats	Hileleri dışa aktar
+Cheats exported.	Hileler dışa aktarıldı.
+The cheats couldn't be exported: %1	Hileler dışa aktarılamadı: %1
+This game's cheats file can't be read:	Bu oyunun hile dosyası okunamıyor:
+The cheats aren't in the database any more.	Hileler artık veritabanında değil.
+The cheats for this game couldn't be downloaded. Check your connection and try again.	Bu oyunun hileleri indirilemedi. Bağlantını denetleyip yeniden dene.
+Gamepad	Oyun kolu
+Turbo on: %1	Turbo açık: %1
+Turbo off: %1	Turbo kapalı: %1
+%1 connected	%1 bağlandı
+%1 disconnected	%1 bağlantısı kesildi
+Insert coin	Jeton at
+Microphone	Mikrofon
+Close the console	Konsolun kapağını kapat
+Button	Düğme
+Buttons	Düğmeler
+D-pad	Yön tuşları
+Left stick	Sol çubuk
+Left stick, which moves the d-pad here	Sol çubuk, burada yön tuşlarını oynatır
+C buttons	C düğmeleri
+Right stick	Sağ çubuk
+Keys on PlayStation and PSP	PlayStation ve PSP tuşları
+Keys on Nintendo 64	Nintendo 64 tuşları
+Game	Oyun
+Save states	Durum kayıtları
+Picture and sound	Görüntü ve ses
+Touch screen	Dokunmatik ekran
+Mouse	Fare
+On consoles without a stick, the left stick's keys move the d-pad.	Çubuğu olmayan konsollarda sol çubuğun tuşları yön tuşlarını oynatır.
+DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	DOS oyunları tam ekran tuşu dışındaki her tuşu alır: uygulamanınkiler için Ctrl'yi basılı tut (menü için Ctrl+F1).
+Change them in Tools > Settings > Controls.	Araçlar > Ayarlar > Kontroller bölümünden değiştir.
+Any console	Herhangi bir konsol
+Names as on	Adlar şunun gibi:
+Set every key back to its default, the shortcuts' too?	Kısayollarınki dahil tüm tuşlar varsayılana dönsün mü?
+Set every button of %1 back to its default, the shortcuts' too?	%1 için kısayollarınki dahil tüm düğmeler varsayılana dönsün mü?
+The keyboard has its default keys again.	Klavye yeniden varsayılan tuşlarında.
+The gamepad has its default buttons again.	Oyun kolu yeniden varsayılan düğmelerinde.
+Shortcuts	Kısayollar
+Players	Oyuncular
+not used	kullanılmıyor
+player %1	oyuncu %1
+No gamepad connected	Bağlı oyun kolu yok
+Click one, then press the key for it. Shift+click adds a second one, right-click leaves it with none.	Birine tıkla, sonra onun tuşuna bas. Shift+tıklama ikincisini ekler, sağ tıklama tuşsuz bırakır.
+Your keys are the same on every console, only the names change. PlayStation and PSP have their own keys for ✕ ○ □ △, and Nintendo 64 for A, B and Z.	Tuşların her konsolda aynıdır, yalnızca adlar değişir. PlayStation ve PSP'nin ✕ ○ □ △ için, Nintendo 64'ün de A, B ve Z için kendi tuşları vardır.
+What the app does while you play.	Sen oynarken uygulamanın yaptıkları.
+This console doesn't have it	Bu konsolda yok
+%1 has no key now.	%1 için artık tuş yok.
+%1 has no gamepad button now.	%1 için artık oyun kolu düğmesi yok.
+This key can't be used. Press another, or Esc.	Bu tuş kullanılamaz. Başka bir tuşa veya Esc'e bas.
+Ctrl and Alt are for the menus. Press another key, or Esc.	Ctrl ve Alt menüler içindir. Başka bir tuşa veya Esc'e bas.
+NeoBandit can't write to %1	NeoBandit %1 konumuna yazamıyor
+Remove favorite	Favorilerden kaldır
+The browser couldn't be opened.	Tarayıcı açılamadı.
+Google Drive wasn't linked.	Google Drive bağlanmadı.
+Done.	Tamamlandı.
+You can close this page and go back to NeoBandit.	Bu sayfayı kapatıp NeoBandit'e dönebilirsin.
+Google didn't give access: %1	Google erişim vermedi: %1
+Google Drive's answer wasn't understood.	Google Drive'ın yanıtı anlaşılamadı.
+Google's answer wasn't understood.	Google'ın yanıtı anlaşılamadı.
+Google asks you to link your account again.	Google hesabını yeniden bağlamanı istiyor.
+This file can't be opened:	Bu dosya açılamıyor:
+This zip is damaged:	Bu zip bozuk:
+The game couldn't be taken out of this zip:	Oyun bu zip'ten çıkarılamadı:
+This isn't a game NeoBandit can open:	NeoBandit bu oyunu açamıyor:
+No core for %1	%1 için çekirdek yok
+%1 min	%1 dk
+%1 h %2 min	%1 sa %2 dk
+Last played %1	Son oynama: %1
+Played %1	Oynama süresi: %1
+Downloading	İndiriliyor
+Gamepad test	Oyun kolu denemesi
+Connect a gamepad to try it here	Burada denemek için bir oyun kolu bağla
+Keyboard %1	Klavye %1
+Your saves and settings are in this folder until it can:	O zamana kadar kayıtların ve ayarların bu klasörde:
+It starts again, as if it was turned off and on. What you haven't saved will be lost.	Kapatılıp açılmış gibi yeniden başlar. Kaydetmediklerin kaybolur.
+Grid of covers	Kapak ızgarası
+Details next to the list	Listenin yanında ayrıntılar
+The full screen UI can't be drawn on this computer. The log says why.	Tam ekran arayüzü bu bilgisayarda gösterilemiyor. Nedeni günlükte yazıyor.
+This folder can't be read: %1	Bu klasör okunamıyor: %1
+The cheats couldn't be downloaded. Is there a connection?	Hileler indirilemedi. Bağlantı var mı?
+The cheats are downloaded	Hileler indirildi
+Google Drive couldn't be synced: %1	Google Drive eşitlenemedi: %1
+Google Drive: %1 files couldn't be synced. The log says why.	Google Drive: %1 dosya eşitlenemedi. Nedeni günlükte yazıyor.
+Google Drive: %1 sent, %2 received	Google Drive: %1 gönderildi, %2 alındı
+Google Drive couldn't be linked:	Google Drive bağlanamadı:
+This is the latest version.	Bu en yeni sürüm.
+NeoBandit %1 is available	NeoBandit %1 çıktı
+Open its page to download it? It opens your browser.	İndirmek için sayfası açılsın mı? Tarayıcını açar.
+Open its page	Sayfasını aç
+Open its page to download it?	İndirmek için sayfası açılsın mı?
+Updates couldn't be checked:	Güncellemeler denetlenemedi:
+File	Dosya
+Open game	Oyun aç
+Recent games	Son oyunlar
+Add games folder	Oyun klasörü ekle
+Rescan library	Kitaplığı yenile
+Saves from a folder	Klasörden kayıtlar
+Choose the other emulator's folder, or the one with its saves	Diğer emülatörün klasörünü veya kayıtlarının olduğu klasörü seç
+Saves from a ZIP file	ZIP dosyasından kayıtlar
+Choose the ZIP file with the saves	Kayıtların olduğu ZIP dosyasını seç
+ZIP files	ZIP dosyaları
+RetroArch artwork	RetroArch resimleri
+Open the NeoBandit folder	NeoBandit klasörünü aç
+State %1	Durum %1
+Next	Sonraki
+Bigger covers	Daha büyük kapaklar
+Smaller covers	Daha küçük kapaklar
+Toolbar	Araç çubuğu
+Full screen UI	Tam ekran arayüzü
+Tools	Araçlar
+Rebuild library	Kitaplığı yeniden oluştur
+Keys	Tuşlar
+Show the log	Günlüğü göster
+None yet	Henüz yok
+Play a game from anywhere	Herhangi bir yerden oyun oyna
+Start the game again	Oyunu yeniden başlat
+Change the disc	Diski değiştir
+Fast	Hızlı
+Filter	Filtre
+Keys and gamepad buttons	Tuşlar ve oyun kolu düğmeleri
+Most played	En çok oynanan
+Size of the covers	Kapak boyutu
+Choose the folder with your games, or put them in this one:	Oyunlarının klasörünü seç veya onları buna koy:
+Dropping a game here plays it.	Oynamak için buraya bir oyun bırak.
+No games were found in your folders.	Klasörlerinde oyun bulunamadı.
+Nothing matches "%1".	“%1” ile eşleşen yok.
+Nothing here yet.	Burada henüz bir şey yok.
+Play %1	%1 oyna
+Play the last game again	Son oyunu yeniden oyna
+Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Tüm oyunlar yeniden denetlenir, bu biraz sürebilir. Favoriler, oynama süresi ve kayıtlar korunur.
+Rebuild the library?	Kitaplık yeniden oluşturulsun mu?
+Rebuild	Yeniden oluştur
+Close the game first: its saves are synced when it ends.	Önce oyunu kapat: kayıtları oyun bitince eşitlenir.
+Skip	Atla
+Choose RetroArch's folder, or its thumbnails folder	RetroArch klasörünü veya küçük resim klasörünü seç
+Importing artwork	Resimler içe aktarılıyor
+There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	O klasörde RetroArch resmi yok. Resimler RetroArch'ın “thumbnails” klasöründedir.
+Imported 1 picture.	1 resim içe aktarıldı.
+Imported %1 pictures.	%1 resim içe aktarıldı.
+%1 were already here, and weren't replaced.	%1 tanesi zaten buradaydı, değiştirilmedi.
+%1 couldn't be copied. Is the disk full?	%1 tanesi kopyalanamadı. Disk dolu mu?
+Close the game first.	Önce oyunu kapat.
+What they replace is kept next to them, as ".backup1".	Yerine geçtikleri, yanında “.backup1” olarak kalır.
+Import the saves and states in this place?	Buradaki kayıtlar ve durumlar içe aktarılsın mı?
+Some saves couldn't be written. Is the disk full?	Bazı kayıtlar yazılamadı. Disk dolu mu?
+No saves were imported.	Hiç kayıt içe aktarılmadı.
+Imported: %1 saves and %2 states.	İçe aktarıldı: %1 kayıt ve %2 durum.
+%1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 dosya bilinen bir sisteme ait değil: onları sistemin adını taşıyan bir klasöre koy (“gba”, “psx”...).
+%1 files were skipped: older copies, or a format that can't be used.	%1 dosya atlandı: daha eski kopyalar veya kullanılamayan bir biçim.
+The saves they replaced are kept next to them, as ".backup1".	Yerine geçilen kayıtlar yanında “.backup1” olarak kalır.
+State slot for gamepads	Oyun kolları için durum yuvası
+State slot for %1	%1 için durum yuvası
+Cheats changed	Hileler değişti
+Cheats off	Hileler kapalı
+Cheats on: %1	Açık hileler: %1
+Show in its folder	Klasöründe göster
+It's saved first, and continues from here the next time.	Önce kaydedilir ve bir dahaki sefere buradan devam eder.
+What you haven't saved will be lost.	Kaydetmediklerin kaybolur.
+Close %1?	%1 kapatılsın mı?
+Getting your saves from Google Drive	Kayıtların Google Drive'dan alınıyor
+Waiting for Google Drive	Google Drive bekleniyor
+Starting %1	%1 başlatılıyor
+Menu	Menü
+Leave full screen	Tam ekrandan çık
+Which system is this game for?	Bu oyun hangi sistem için?
+Games in a folder named after their system ("PSX", "Dreamcast") open without asking.	Sisteminin adını taşıyan klasördeki oyunlar (“PSX”, “Dreamcast”) sormadan açılır.
+State slot %1	Durum yuvası %1
+This game has a single disc	Bu oyunun tek diski var
+This system has no fast-forward	Bu sistemde hızlı ileri yok
+Sound on	Ses açık
+Earlier autosave %1	Önceki otomatik kayıt %1
+Only for %1	Yalnızca %1 için
+Looking for games: %1	Oyunlar aranıyor: %1
+Syncing with Google Drive	Google Drive ile eşitleniyor
+Downloading cheats: %1 of %2	Hileler indiriliyor: %1/%2
+Downloading covers: %1 of %2	Kapaklar indiriliyor: %1/%2
+The game isn't answering. Close it without saving?	Oyun yanıt vermiyor. Kaydetmeden kapatılsın mı?
+Sending your saves to Google Drive	Kayıtların Google Drive'a gönderiliyor
+Add to %1	%1 konumuna ekle
+Open in %1	%1 ile aç
+The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Ekran kartının sürücüsü çalışmayı durdurdu, bu yüzden oyun kapatıldı.\nYeniden olursa sürücüyü güncelle veya oyunları neyin çizdiğini Ayarlar, Görüntü ve ses bölümünden değiştir.
+Saved state %1	Durum %1 kaydedildi
+State not saved	Durum kaydedilmedi
+Loaded earlier autosave %1	Önceki otomatik kayıt %1 yüklendi
+Earlier autosave %1 can't be loaded	Önceki otomatik kayıt %1 yüklenemiyor
+Loaded autosave	Otomatik kayıt yüklendi
+Loaded state %1	Durum %1 yüklendi
+State %1 can't be loaded	Durum %1 yüklenemiyor
+Screenshot saved	Ekran görüntüsü kaydedildi
+The screenshot couldn't be saved	Ekran görüntüsü kaydedilemedi
+Starting	Başlatılıyor
+Choosing OpenGL in Settings, Video and sound may help.	Ayarlar, Görüntü ve ses bölümünden OpenGL'i seçmek işe yarayabilir.
+This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Bu bilgisayarın grafik sürücüsünde OpenGL 3 yok.\nSürücüyü güncellemek işe yarayabilir.
+The graphics card's driver crashed, and the game was opened again	Ekran kartının sürücüsü çöktü ve oyun yeniden açıldı
+The graphics card's driver crashed, but the game goes on	Ekran kartının sürücüsü çöktü ama oyun devam ediyor
+Paused	Duraklatıldı
+Sound off	Ses kapalı
+Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Hangisi olduğunu görmek için bir oyun kolunun düğmesine veya bir klavyenin tuşuna bas. Birkaçı aynı oyuncu olabilir.
+Press a button on a gamepad to see which one it is. Several can be the same player.	Hangisi olduğunu görmek için bir oyun kolunun düğmesine bas. Birkaçı aynı oyuncu olabilir.
+Keyboards	Klavyeler
+As above	Yukarıdaki gibi
+This game needs BIOS files:	Bu oyuna BIOS dosyaları gerekir:
+Put them in	Şuraya koy:
+This game couldn't be started:	Bu oyun başlatılamadı:
+The core is missing: %1	Çekirdek eksik: %1
+The game's save couldn't be written!	Oyunun kaydı yazılamadı!
+The game's save isn't the autosave's: starting from the save	Oyunun kaydı otomatik kaydınki değil: kayıttan başlanıyor
+The autosave kept crashing: loading an older one	Otomatik kayıt sürekli çöküyordu: daha eskisi yükleniyor
+The autosave kept crashing: starting without it	Otomatik kayıt sürekli çöküyordu: onsuz başlanıyor
+Continuing from your autosave	Otomatik kaydından devam ediliyor
+Scale2x	Scale2x
+Medium	Orta
+Same as screen	Ekranla aynı
+FPS and speed	FPS ve hız
+When a gamepad is on	Oyun kolu açıkken
+Found	Bulundu
+Not needed	Gerekmez
+Required	Gerekli
+Recommended	Önerilir
+Optional	İsteğe bağlı
+Add folder	Klasör ekle
+Each system can have artwork of its own, in Filter and artwork.	Her sistemin kendi resmi olabilir: Filtre ve resimler.
+For every game at once	Tüm oyunlar için tek seferde
+Download artwork	Resimleri indir
+Download cheats	Hileleri indir
+Choose the folder for screenshots	Ekran görüntüsü klasörünü seç
+Screenshots folder	Ekran görüntüsü klasörü
+Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Kayıtların, aynı hesaba bağlı her cihazda: Android uygulamasında da var. Drive'ında NeoBandit'in görebildiği tek yer olan gizli klasöründe dururlar.
+When	Ne zaman
+Answer Google's question in your browser.	Google'ın sorusunu tarayıcında yanıtla.
+Not linked.	Bağlı değil.
+Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Oyunlar kaldığın yerden devam eder. Kapalıyken baştan başlarlar; oyunun içinde kaydettiklerin her zaman korunur.
+Gamepad rumble	Oyun kolu titreşimi
+Window	Pencere
+Start games in full screen	Oyunları tam ekranda başlat
+They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	Bir tuş veya oyun kolu kullanılınca gizlenirler. Boyutları ve yerleri oyunun menüsünde: Dokunmatik kontrolleri düzenle.
+Each system can have a filter of its own, in Filter and artwork.	Her sistemin kendi filtresi olabilir: Filtre ve resimler.
+On the keyboard: %1.	Klavyede: %1.
+In Core settings it can stay on, or be a pretend one that blows.	Çekirdek ayarlarında açık kalabilir veya üfleyen bir taklit olabilir.
+Reset all video filters	Tüm video filtrelerini sıfırla
+Set the video filter of every system back to Default?	Tüm sistemlerin video filtresi Varsayılan'a dönsün mü?
+Reset all artwork types	Tüm resim türlerini sıfırla
+Set the artwork type of every system back to Default?	Tüm sistemlerin resim türü Varsayılan'a dönsün mü?
+Reset every system	Tüm sistemleri sıfırla
+Set the core settings of every system back to their defaults?	Tüm sistemlerin çekirdek ayarları varsayılana dönsün mü?
+Delete the shader cache (%1)	Gölgelendirici önbelleğini sil (%1)
+The shader cache is empty	Gölgelendirici önbelleği boş
+Open the BIOS folder	BIOS klasörünü aç
+Right-click the autosave for the earlier ones.	Öncekiler için otomatik kayda sağ tıkla.
+Arcade and Neo Geo	Arcade ve Neo Geo
+Arcade	Arcade
+DOS computers	DOS bilgisayarları
+Others	Diğerleri
+By	Yapan
+For	Şunun için
+Description	Açıklama
+30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 daha hafiftir ve pilden tasarruf eder. Bu konsolların oyunları 60'ı geçmez (birkaçı 75'e ulaşır), hızlı ileri de en fazla 60 gösterir. Oyunun hızı asla değişmez.

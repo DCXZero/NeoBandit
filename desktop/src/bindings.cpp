@@ -8,6 +8,7 @@
 #include <charconv>
 
 #include "keys.h"
+#include "translate.h"
 
 namespace app {
 
@@ -18,15 +19,15 @@ struct Name {
 };
 
 constexpr std::array<Name, ACTIONS> NAMES = {{
-    {"b", "B"}, {"y", "Y"}, {"select", "Select"}, {"start", "Start"}, {"up", "Up"}, {"down", "Down"}, {"left", "Left"}, {"right", "Right"},
+    {"b", "B"}, {"y", "Y"}, {"select", "Select"}, {"start", "Start"}, {"up", later("Up")}, {"down", later("Down")}, {"left", later("Left")}, {"right", later("Right")},
     {"a", "A"}, {"x", "X"}, {"l", "L"}, {"r", "R"}, {"l2", "L2"}, {"r2", "R2"}, {"l3", "L3"}, {"r3", "R3"},
-    {"left_stick_left", "Left"}, {"left_stick_right", "Right"}, {"left_stick_up", "Up"}, {"left_stick_down", "Down"},
-    {"right_stick_left", "Left"}, {"right_stick_right", "Right"}, {"right_stick_up", "Up"}, {"right_stick_down", "Down"},
-    {"playstation_cross", "Cross"}, {"playstation_circle", "Circle"}, {"playstation_square", "Square"}, {"playstation_triangle", "Triangle"},
-    {"n64_a", "A on Nintendo 64"}, {"n64_b", "B on Nintendo 64"}, {"n64_z", "Z on Nintendo 64"},
-    {"menu", "Game menu"}, {"fast_forward", "Fast-forward (hold)"}, {"fast_forward_toggle", "Fast-forward on/off"}, {"turbo", "Turbo (hold)"}, {"save_state", "Save state"}, {"load_state", "Load state"},
-    {"next_slot", "Next state slot"}, {"screenshot", "Screenshot"}, {"mute", "Mute"}, {"next_filter", "Next video filter"}, {"show_fps", "Show FPS"},
-    {"cheats", "Cheats"}, {"pause", "Pause"}, {"next_disc", "Next disc"}, {"full_screen", "Full screen"},
+    {"left_stick_left", later("Left")}, {"left_stick_right", later("Right")}, {"left_stick_up", later("Up")}, {"left_stick_down", later("Down")},
+    {"right_stick_left", later("Left")}, {"right_stick_right", later("Right")}, {"right_stick_up", later("Up")}, {"right_stick_down", later("Down")},
+    {"playstation_cross", later("Cross")}, {"playstation_circle", later("Circle")}, {"playstation_square", later("Square")}, {"playstation_triangle", later("Triangle")},
+    {"n64_a", later("A on Nintendo 64")}, {"n64_b", later("B on Nintendo 64")}, {"n64_z", later("Z on Nintendo 64")},
+    {"menu", later("Game menu")}, {"fast_forward", later("Fast-forward (hold)")}, {"fast_forward_toggle", later("Fast-forward on/off")}, {"turbo", later("Turbo (hold)")}, {"save_state", later("Save state")}, {"load_state", later("Load state")},
+    {"next_slot", later("Next state slot")}, {"screenshot", later("Screenshot")}, {"mute", later("Mute")}, {"next_filter", later("Next video filter")}, {"show_fps", later("Show FPS")},
+    {"cheats", later("Cheats")}, {"pause", later("Pause")}, {"next_disc", later("Next disc")}, {"full_screen", later("Full screen")},
 }};
 
 Bindings make(std::initializer_list<std::pair<Action, std::vector<int>>> list) {
@@ -38,7 +39,7 @@ Bindings make(std::initializer_list<std::pair<Action, std::vector<int>>> list) {
 } // namespace
 
 const char* actionId(Action action) { return NAMES[size_t(action)].id; }
-const char* actionName(Action action) { return NAMES[size_t(action)].name; }
+QString actionName(Action action) { return tl(NAMES[size_t(action)].name); }
 
 KeySet keySetOf(const std::string& systemId) {
     if (systemId == "PSX" || systemId == "PSP") return KeySet::PlayStation;
@@ -137,45 +138,45 @@ std::string keyName(int code) {
     if (place == SDL_SCANCODE_ESCAPE) return "Esc";
     if (const auto written = writtenOn(place); !written.empty()) return written;
     const char* name = SDL_GetScancodeName(place);
-    return name != nullptr && *name != 0 ? name : "Key " + std::to_string(code);
+    return name != nullptr && *name != 0 ? tls(name) : tl("Key %1").arg(code).toStdString();
 }
 
 std::string gamepadCodeName(int code) {
     if (code >= FIRST_AXIS_CODE) {
         const bool positive = (code - FIRST_AXIS_CODE) % 2 != 0;
         switch ((code - FIRST_AXIS_CODE) / 2) {
-            case SDL_GAMEPAD_AXIS_LEFTX: return positive ? "Left stick right" : "Left stick left";
-            case SDL_GAMEPAD_AXIS_LEFTY: return positive ? "Left stick down" : "Left stick up";
-            case SDL_GAMEPAD_AXIS_RIGHTX: return positive ? "Right stick right" : "Right stick left";
-            case SDL_GAMEPAD_AXIS_RIGHTY: return positive ? "Right stick down" : "Right stick up";
-            case SDL_GAMEPAD_AXIS_LEFT_TRIGGER: return "Left trigger";
-            case SDL_GAMEPAD_AXIS_RIGHT_TRIGGER: return "Right trigger";
+            case SDL_GAMEPAD_AXIS_LEFTX: return positive ? tls("Left stick right") : tls("Left stick left");
+            case SDL_GAMEPAD_AXIS_LEFTY: return positive ? tls("Left stick down") : tls("Left stick up");
+            case SDL_GAMEPAD_AXIS_RIGHTX: return positive ? tls("Right stick right") : tls("Right stick left");
+            case SDL_GAMEPAD_AXIS_RIGHTY: return positive ? tls("Right stick down") : tls("Right stick up");
+            case SDL_GAMEPAD_AXIS_LEFT_TRIGGER: return tls("Left trigger");
+            case SDL_GAMEPAD_AXIS_RIGHT_TRIGGER: return tls("Right trigger");
             default: break;
         }
     }
     switch (code) {
         // Xbox, PlayStation: the same place.
-        case SDL_GAMEPAD_BUTTON_SOUTH: return "Bottom (A, \u2715)";
-        case SDL_GAMEPAD_BUTTON_EAST: return "Right (B, \u25CB)";
-        case SDL_GAMEPAD_BUTTON_WEST: return "Left (X, \u25A1)";
-        case SDL_GAMEPAD_BUTTON_NORTH: return "Top (Y, \u25B3)";
-        case SDL_GAMEPAD_BUTTON_BACK: return "Back, Share";
-        case SDL_GAMEPAD_BUTTON_GUIDE: return "Guide, PS";
-        case SDL_GAMEPAD_BUTTON_START: return "Start, Options";
-        case SDL_GAMEPAD_BUTTON_LEFT_STICK: return "Left stick press";
-        case SDL_GAMEPAD_BUTTON_RIGHT_STICK: return "Right stick press";
-        case SDL_GAMEPAD_BUTTON_LEFT_SHOULDER: return "Left shoulder";
-        case SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER: return "Right shoulder";
-        case SDL_GAMEPAD_BUTTON_DPAD_UP: return "D-pad up";
-        case SDL_GAMEPAD_BUTTON_DPAD_DOWN: return "D-pad down";
-        case SDL_GAMEPAD_BUTTON_DPAD_LEFT: return "D-pad left";
-        case SDL_GAMEPAD_BUTTON_DPAD_RIGHT: return "D-pad right";
-        case SDL_GAMEPAD_BUTTON_RIGHT_PADDLE1: return "Right paddle 1";
-        case SDL_GAMEPAD_BUTTON_LEFT_PADDLE1: return "Left paddle 1";
-        case SDL_GAMEPAD_BUTTON_RIGHT_PADDLE2: return "Right paddle 2";
-        case SDL_GAMEPAD_BUTTON_LEFT_PADDLE2: return "Left paddle 2";
-        case SDL_GAMEPAD_BUTTON_TOUCHPAD: return "Touchpad press";
-        default: return "Button " + std::to_string(code);
+        case SDL_GAMEPAD_BUTTON_SOUTH: return tls("Bottom (A, \u2715)");
+        case SDL_GAMEPAD_BUTTON_EAST: return tls("Right (B, \u25CB)");
+        case SDL_GAMEPAD_BUTTON_WEST: return tls("Left (X, \u25A1)");
+        case SDL_GAMEPAD_BUTTON_NORTH: return tls("Top (Y, \u25B3)");
+        case SDL_GAMEPAD_BUTTON_BACK: return tls("Back, Share");
+        case SDL_GAMEPAD_BUTTON_GUIDE: return tls("Guide, PS");
+        case SDL_GAMEPAD_BUTTON_START: return tls("Start, Options");
+        case SDL_GAMEPAD_BUTTON_LEFT_STICK: return tls("Left stick press");
+        case SDL_GAMEPAD_BUTTON_RIGHT_STICK: return tls("Right stick press");
+        case SDL_GAMEPAD_BUTTON_LEFT_SHOULDER: return tls("Left shoulder");
+        case SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER: return tls("Right shoulder");
+        case SDL_GAMEPAD_BUTTON_DPAD_UP: return tls("D-pad up");
+        case SDL_GAMEPAD_BUTTON_DPAD_DOWN: return tls("D-pad down");
+        case SDL_GAMEPAD_BUTTON_DPAD_LEFT: return tls("D-pad left");
+        case SDL_GAMEPAD_BUTTON_DPAD_RIGHT: return tls("D-pad right");
+        case SDL_GAMEPAD_BUTTON_RIGHT_PADDLE1: return tls("Right paddle 1");
+        case SDL_GAMEPAD_BUTTON_LEFT_PADDLE1: return tls("Left paddle 1");
+        case SDL_GAMEPAD_BUTTON_RIGHT_PADDLE2: return tls("Right paddle 2");
+        case SDL_GAMEPAD_BUTTON_LEFT_PADDLE2: return tls("Left paddle 2");
+        case SDL_GAMEPAD_BUTTON_TOUCHPAD: return tls("Touchpad press");
+        default: return tl("Button %1").arg(code).toStdString();
     }
 }
 

@@ -2,6 +2,8 @@
 // NeoBandit.
 #pragma once
 
+#include "translate.h"
+
 #include <QDialog>
 
 #include "catalog/catalog.h"
@@ -11,7 +13,7 @@ namespace app {
 
 class Settings;
 
-inline constexpr const char* EDIT_TOUCH = "Edit touch controls";
+inline constexpr const char* EDIT_TOUCH = later("Edit touch controls");
 
 /** The size and place of the touch controls, seen in the game behind as they change. */
 class TouchDialog : public QDialog {

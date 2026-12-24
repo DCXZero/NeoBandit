@@ -19,6 +19,7 @@
 #include "saves/saves.h"
 #include "saves/statefiles.h"
 #include "screenslayout.h"
+#include "translate.h"
 #include "util/files.h"
 
 namespace saves = lemuroid::saves;
@@ -116,7 +117,7 @@ Session::Session(GameFile game, const DataFolder& data, const std::string& cores
     if (!missing.empty()) {
         std::string list;
         for (const auto& name : missing) list += "\n    " + name;
-        throw std::runtime_error("This game needs BIOS files:" + list + "\n\nPut them in\n" + native(data.bios()));
+        throw std::runtime_error(tls("This game needs BIOS files:") + list + "\n\n" + tls("Put them in") + '\n' + native(data.bios()));
     }
     try {
         startCore(coresFolder, choices, extraOptions, filter, refreshRate, prepareGraphics);
@@ -124,7 +125,9 @@ Session::Session(GameFile game, const DataFolder& data, const std::string& cores
         engine().destroy();
         startIsGood();
         logLine(std::string("The game didn't start: ") + error.what());
-        throw std::runtime_error("This game couldn't be started:\n" + file.fileName + "\n\n" + error.what());
+        // The core gives no reason when it can't read the game.
+        const std::string reason = error.what();
+        throw std::runtime_error(tls("This game couldn't be started:") + '\n' + file.fileName + (reason == "Cannot load game" ? "" : "\n\n" + reason));
     }
 }
 
@@ -133,7 +136,7 @@ void Session::startCore(const std::string& coresFolder,
                         const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const VideoFilter& filter,
                         float refreshRate, const PrepareGraphics& prepareGraphics) {
     const auto corePath = files::join(coresFolder, coreFileName(*file.core));
-    if (!files::exists(corePath)) throw std::runtime_error("The core is missing: " + native(corePath));
+    if (!files::exists(corePath)) throw std::runtime_error(tl("The core is missing: %1").arg(QString::fromStdString(native(corePath))).toStdString());
     logLine("Game: " + file.fileName + " (" + file.system->id + ", " + file.core->coreName + ")");
 
     std::vector<Variable> variables;
@@ -276,7 +279,7 @@ void Session::writeBatterySave() {
         batteryBackupKept = true;
     }
     if (writeFile(path, save.data(), save.size())) batterySave = std::move(save);
-    else warn("The game's save couldn't be written!");
+    else warn(tls("The game's save couldn't be written!"));
 }
 
 // Save states
@@ -358,7 +361,7 @@ void Session::prepareAutoSave() {
     }
     if (save && saves::saveReplacesAutoSave(crc, save->data(), save->size(), files::modifiedTimeMs(savePath), kept)) {
         autoSaveUnused = true;
-        warn("The game's save isn't the autosave's: starting from the save");
+        warn(tls("The game's save isn't the autosave's: starting from the save"));
         return;
     }
     const auto id = file.system->folder + "/" + file.fileName;
@@ -381,7 +384,7 @@ void Session::prepareAutoSave() {
         state = readState(saves::backupName(name, *backup), pendingDisk);
     }
     autoSaveUnused = backup.has_value() || !state;
-    if (backup) warn(state ? "The autosave kept crashing: loading an older one" : "The autosave kept crashing: starting without it");
+    if (backup) warn(state ? tls("The autosave kept crashing: loading an older one") : tls("The autosave kept crashing: starting without it"));
     if (state) {
         pendingState = std::move(*state);
         const auto text = std::to_string(failures + 1) + " " + id;
@@ -399,10 +402,10 @@ void Session::restoreAutoSave() {
     if (restore(pendingState, pendingDisk)) {
         logLine("Autosave loaded");
         // An older one was already told.
-        if (!autoSaveUnused) message = {"load", "Continuing from your autosave"};
+        if (!autoSaveUnused) message = {"load", tls("Continuing from your autosave")};
         pendingState.clear();
     } else if (++restoreAttempts >= RESTORE_ATTEMPTS) {
-        warn("The autosave couldn't be loaded");
+        warn(tls("The autosave couldn't be loaded"));
         pendingState.clear();
         autoSaveUnused = true;
     }
