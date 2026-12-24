@@ -294,6 +294,8 @@ You can close this page and go back to NeoBandit.	Voit sulkea tämän sivun ja p
 Google didn't give access: %1	Google ei antanut käyttöoikeutta: %1
 Google Drive's answer wasn't understood.	Google Driven vastausta ei ymmärretty.
 Google's answer wasn't understood.	Googlen vastausta ei ymmärretty.
+GitHub's answer wasn't understood.	GitHubin vastausta ei ymmärretty.
+NeoBandit needs the permission to keep its own data in your Google Drive: tick it on Google's page.	NeoBandit tarvitsee luvan säilyttää omia tietojaan Google Drivessasi: valitse se Googlen sivulla.
 Google asks you to link your account again.	Google pyytää sinua linkittämään tilisi uudelleen.
 This file can't be opened:	Tätä tiedostoa ei voi avata:
 This zip is damaged:	Tämä zip on vioittunut:

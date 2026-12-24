@@ -195,6 +195,7 @@ public:
 
     /** The full-screen UI, in the place of the library, and over a game for its menu. [host]: it must be there until the thread ends. */
     void startBigScreen(bigscreen::Host& host, bigscreen::Fonts fonts, BigScreenGraphics graphics);
+    /** bigScreenStopped() tells when. */
     void stopBigScreen();
     /** For it, on its thread. Nothing if it isn't on. */
     void withBigScreen(std::function<void(bigscreen::Ui&)> what);
@@ -228,6 +229,8 @@ signals:
     void bigScreenUsed();
     /** The full-screen UI has something in the window; false: it can't be drawn here. */
     void bigScreenReady(bool works);
+    /** The full-screen UI doesn't draw any more, or it didn't. */
+    void bigScreenStopped();
     /** The button for the full-screen UI, with neither it nor a game. */
     void bigScreenWanted();
     void options(const std::vector<lemuroid::cheats::fbneo::Variable>& variables, const std::vector<lemuroid::catalog::CoreVariable>& values);

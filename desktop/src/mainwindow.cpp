@@ -179,6 +179,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         if (options.frames) QCoreApplication::exit(1);
         else warn(this, tl("The full screen UI can't be drawn on this computer. The log says why."));
     });
+    connect(player.get(), &Player::bigScreenStopped, this, [this] { if (leaving && !std::exchange(undrawn, true)) close(); });
     connect(player.get(), &Player::disksChanged, this, &MainWindow::setDisks);
     connect(player.get(), &Player::shortcut, this, [this](Action action, bool down) {
         // A dialog or a menu is in front.
@@ -1025,6 +1026,7 @@ void MainWindow::resetSettings() {
     toolbar->setVisible(settings.toolbar() && !fullscreen);
     updateView();
     updateTheme();
+    bigScreen->updateViews();
 }
 
 /** Only for the game, and only when it matters which keyboard it is: gameKey() has the same keys, of all of them together. */
@@ -2008,6 +2010,14 @@ void MainWindow::closeEvent(QCloseEvent* event) {
             unsynced = false;
             close();
         });
+        return;
+    }
+    // Closing takes away what the full-screen UI draws in, from another thread: it stops first.
+    if (!undrawn) {
+        event->ignore();
+        if (std::exchange(leaving, true)) return;
+        bigScreen->stop();
+        player->stopBigScreen();
         return;
     }
     event->accept();

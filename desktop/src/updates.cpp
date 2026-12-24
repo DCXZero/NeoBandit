@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // NeoBandit.
 #include "updates.h"
+#include "translate.h"
 
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -38,7 +39,7 @@ void Updates::check() {
         reply->deleteLater();
         const auto releases = QJsonDocument::fromJson(reply->readAll());
         if (reply->error() != QNetworkReply::NoError || !releases.isArray()) {
-            emit failed(reply->error() != QNetworkReply::NoError ? reply->errorString() : "GitHub's answer wasn't understood.");
+            emit failed(reply->error() != QNetworkReply::NoError ? reply->errorString() : tl("GitHub's answer wasn't understood."));
             return;
         }
         QString best = APP_VERSION, page;

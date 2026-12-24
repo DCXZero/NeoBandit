@@ -294,6 +294,8 @@ You can close this page and go back to NeoBandit.	このページを閉じて Ne
 Google didn't give access: %1	Google がアクセスを許可しませんでした: %1
 Google Drive's answer wasn't understood.	Google ドライブの応答を理解できませんでした。
 Google's answer wasn't understood.	Google の応答を理解できませんでした。
+GitHub's answer wasn't understood.	GitHub の応答を理解できませんでした。
+NeoBandit needs the permission to keep its own data in your Google Drive: tick it on Google's page.	NeoBandit には、Google ドライブに自身のデータを保存する権限が必要です。Google のページでチェックを入れてください。
 Google asks you to link your account again.	Google がアカウントの再リンクを求めています。
 This file can't be opened:	このファイルは開けません:
 This zip is damaged:	この zip は壊れています:

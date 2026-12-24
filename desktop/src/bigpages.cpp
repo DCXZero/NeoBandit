@@ -133,12 +133,15 @@ void BigScreen::start() {
     updateLibrary();
     std::vector<bigscreen::Category> categories {{tls("General"), "settings"}, {tls("Library"), "games"}, {tls("Video and sound"), "filter"}, {tls("Games"), "play"},
                                                  {tls("Controls"), "controls"}, {tls("Cloud saves"), "save"}, {tls("About"), "credits"}};
+    window.player->withBigScreen([categories = std::move(categories)](Ui& ui) mutable { ui.setCategories(std::move(categories)); });
+    updateViews();
+}
+
+void BigScreen::updateViews() {
+    if (!on) return;
     std::array<bigscreen::View, bigscreen::PLACES> views;
     for (size_t i = 0; i < views.size(); i++) views[i] = bigscreen::View(window.settings.bigScreenView(int(i)));
-    window.player->withBigScreen([categories = std::move(categories), views](Ui& ui) mutable {
-        ui.setCategories(std::move(categories));
-        ui.setViews(views);
-    });
+    window.player->withBigScreen([views](Ui& ui) { ui.setViews(views); });
 }
 
 void BigScreen::stop() {
@@ -451,7 +454,9 @@ BigScreen::Page BigScreen::surePage(const QString& title, const QString& text, c
 }
 
 void BigScreen::wait(const QString& text, const QString& button, std::function<void()> does) {
-    const auto stop = [does = std::move(does)] { if (does) does(); };
+    // A button may be pressed when it's just over, with what it uses gone.
+    waiting = std::make_shared<std::function<void()>>(std::move(does));
+    const auto stop = [current = std::weak_ptr(waiting)] { if (const auto does = current.lock(); does && *does) (*does)(); };
     open(Surface::Popup, [text, button, stop] {
         Page page {.title = text.toStdString()};
         if (!button.isNull()) page.rows.push_back(action(button, stop));
@@ -461,11 +466,12 @@ void BigScreen::wait(const QString& text, const QString& button, std::function<v
 }
 
 void BigScreen::endWait() {
+    waiting.reset();
     // Something may have come over it.
     auto& all = levels(Surface::Popup);
-    const auto waiting = std::ranges::find_if(all, [](const Level& level) { return level.back != nullptr; });
-    if (waiting == all.end()) return;
-    all.erase(waiting);
+    const auto itsLevel = std::ranges::find_if(all, [](const Level& level) { return level.back != nullptr; });
+    if (itsLevel == all.end()) return;
+    all.erase(itsLevel);
     show(Surface::Popup);
 }
 

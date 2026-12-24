@@ -168,8 +168,9 @@ void Drive::link(const std::function<bool(const QUrl&)>& openBrowser) {
     server = std::make_unique<QTcpServer>();
     // Only this computer can reach it.
     if (!server->listen(QHostAddress::LocalHost)) return endLink(server->errorString());
-    connect(server.get(), &QTcpServer::newConnection, this, [this] {
-        while (auto* socket = server->nextPendingConnection()) {
+    // The browser may come once more after the answer, when it isn't [server] any more.
+    connect(server.get(), &QTcpServer::newConnection, this, [this, from = server.get()] {
+        while (auto* socket = from->nextPendingConnection()) {
             connect(socket, &QTcpSocket::disconnected, socket, &QObject::deleteLater);
             connect(socket, &QTcpSocket::readyRead, this, [this, socket] { readCallback(socket); });
         }
@@ -229,7 +230,7 @@ void Drive::readCallback(QTcpSocket* socket) {
         if (json["refresh_token"].toString().isEmpty()) return endLink(problemOf(*reply, answer));
         // Google lets the user untick it.
         if (!json["scope"].toString().split(' ').contains(DRIVE_SCOPE)) {
-            return endLink("NeoBandit needs the permission to keep its own data in your Google Drive: tick it on Google's page.");
+            return endLink(tl("NeoBandit needs the permission to keep its own data in your Google Drive: tick it on Google's page."));
         }
         const auto token = json["refresh_token"].toString();
         accessToken = json["access_token"].toString();

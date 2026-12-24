@@ -398,11 +398,13 @@ void Player::startBigScreen(bigscreen::Host& host, bigscreen::Fonts fonts, BigSc
 
 void Player::stopBigScreen() {
     post([this] {
-        if (!ui) return;
-        dropBigScreenGraphics();
-        ui.reset();
-        updatePause();
-        redraw = true;
+        if (ui) {
+            dropBigScreenGraphics();
+            ui.reset();
+            updatePause();
+            redraw = true;
+        }
+        emit bigScreenStopped();
     });
 }
 

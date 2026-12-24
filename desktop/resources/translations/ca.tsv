@@ -294,6 +294,8 @@ You can close this page and go back to NeoBandit.	Pots tancar aquesta pàgina i 
 Google didn't give access: %1	Google no ha donat accés: %1
 Google Drive's answer wasn't understood.	No s'ha entès la resposta de Google Drive.
 Google's answer wasn't understood.	No s'ha entès la resposta de Google.
+GitHub's answer wasn't understood.	No s'ha entès la resposta de GitHub.
+NeoBandit needs the permission to keep its own data in your Google Drive: tick it on Google's page.	NeoBandit necessita el permís per desar les seves dades al teu Google Drive: marca'l a la pàgina de Google.
 Google asks you to link your account again.	Google et demana que tornis a vincular el compte.
 This file can't be opened:	No es pot obrir aquest fitxer:
 This zip is damaged:	Aquest zip està malmès:

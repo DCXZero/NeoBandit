@@ -192,7 +192,7 @@ BigScreen::Page BigScreen::libraryPage(Surface on) {
 
     page.rows.push_back(heading(tl("From other emulators")));
     page.rows.push_back(link(tl("Import saves"), [this, on] { browse(on, tl("The other emulator's folder, or a ZIP file"), {"zip"}, [this](const QString& source) { window.importSaves(source); }); }));
-    page.rows.push_back(link(tl("Import RetroArch artwork"), [this, on] { browse(on, "RetroArch's folder, or its thumbnails folder", {}, [this](const QString& folder) { window.importCoversFrom(folder); }); }));
+    page.rows.push_back(link(tl("Import RetroArch artwork"), [this, on] { browse(on, tl("Choose RetroArch's folder, or its thumbnails folder"), {}, [this](const QString& folder) { window.importCoversFrom(folder); }); }));
 
     page.rows.push_back(heading("BIOS"));
     page.rows.push_back(link(tl("BIOS files"), [this, on] { open(on, [this] { return biosPage(); }); }));

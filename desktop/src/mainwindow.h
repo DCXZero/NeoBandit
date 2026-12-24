@@ -280,6 +280,8 @@ private:
     bool touched = false, hasTouch = false, touchShown = false;
     bool playing = false, keyboardGame = false, touchGame = false;
     bool paused = false, wasMaximized = false, behindDialog = false, seen = false, closing = false, anyFailed = false;
+    /** Closing: the full-screen UI is asked to stop, and it has. */
+    bool leaving = false, undrawn = false;
     /** Ours: on Windows Qt can lose track of it, and then neither its keys nor showNormal() leave it. */
     bool fullscreen = false;
     int slot = 0;

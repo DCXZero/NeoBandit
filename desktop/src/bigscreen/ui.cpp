@@ -181,7 +181,8 @@ static std::string lower(std::string text) {
 
 void Ui::search() {
     found.clear();
-    const auto wanted = lower(searchKeys.typed);
+    // As the names are: with every language's small letters.
+    const auto wanted = QString::fromStdString(searchKeys.typed).toLower().toStdString();
     for (int i = 0; i < int(library.games.size()); i++) if (library.games[size_t(i)].search.find(wanted) != std::string::npos) found.push_back(i);
     foundGrid = {};
     foundGrid.count = int(found.size());
@@ -192,8 +193,11 @@ void Ui::show(Surface surface, int depth, Page page) {
     const int before = view.depth;
     view.open(depth, std::move(page));
     if (surface == Surface::Settings && (depth < 2 && before < 2) && !view.row()) onPage = false;
-    // What the choices were for may be gone.
-    if (depth != before) picker = {};
+    if (depth != before) {
+        // What the choices were for may be gone, and what's on the screen is of another page.
+        picker = {};
+        hits.clear();
+    }
     if (depth == 0) view = {};
     changed = true;
 }
@@ -439,8 +443,10 @@ void Ui::accept() {
 }
 
 void Ui::back() {
-    if (asked) asked.reset();
-    else if (picker.depth > 0) picker = {};
+    if (asked) {
+        asked.reset();
+        hits.clear();
+    } else if (picker.depth > 0) picker = {};
     else if (popup.depth > 0) host.back(Surface::Popup);
     else if (inGame) host.back(Surface::Menu);
     else if (onTabs) onTabs = false;
@@ -557,9 +563,11 @@ void Ui::pressKey(Keyboard& keyboard, bool search) {
     }
 }
 
+static size_t lettersIn(const std::string& text) { return size_t(std::ranges::count_if(text, [](char each) { return (each & 0xc0) != 0x80; })); }
+
 void Ui::write(const std::string& text) {
     auto* keyboard = writing();
-    if (keyboard == nullptr || keyboard->typed.size() + text.size() > (asked ? asked->most : 60)) return;
+    if (keyboard == nullptr || lettersIn(keyboard->typed) + lettersIn(text) > (asked ? asked->most : 60)) return;
     if (!asked && keyboard->typed.empty() && text == " ") return;
     keyboard->typed += text;
     if (!asked) search();
@@ -579,6 +587,7 @@ void Ui::erase() {
 void Ui::finishText() {
     host.run([done = asked->done, text = asked->keyboard.typed] { done(text); });
     asked.reset();
+    hits.clear();
     changed = true;
 }
 

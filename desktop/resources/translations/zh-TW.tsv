@@ -294,6 +294,8 @@ You can close this page and go back to NeoBandit.	你可以關閉此頁面並返
 Google didn't give access: %1	Google 未授予存取權：%1
 Google Drive's answer wasn't understood.	無法理解 Google 雲端硬碟的回應。
 Google's answer wasn't understood.	無法理解 Google 的回應。
+GitHub's answer wasn't understood.	無法理解 GitHub 的回應。
+NeoBandit needs the permission to keep its own data in your Google Drive: tick it on Google's page.	NeoBandit 需要在您的 Google 雲端硬碟中儲存自身資料的權限：請在 Google 的頁面上勾選。
 Google asks you to link your account again.	Google 要求你重新連結帳戶。
 This file can't be opened:	無法開啟此檔案：
 This zip is damaged:	此 zip 已損壞：

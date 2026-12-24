@@ -652,7 +652,7 @@ QWidget* SettingsDialog::coresPage() {
     connect(one, &QPushButton::clicked, this, [this, systems, list, show] {
         const int row = list->currentRow();
         const auto* system = row >= 0 ? systems[size_t(row)] : nullptr;
-        if (system == nullptr || !confirm(this, "Reset this system", tl("Set the core settings of %1 back to their defaults?").arg(systemName(*system)), "Reset")) return;
+        if (system == nullptr || !confirm(this, tl("Reset this system"), tl("Set the core settings of %1 back to their defaults?").arg(systemName(*system)), tl("Reset"))) return;
         resetSystem(*system);
         show(row);
     });

@@ -294,6 +294,8 @@ You can close this page and go back to NeoBandit.	이 페이지를 닫고 NeoBan
 Google didn't give access: %1	Google이 접근을 허용하지 않았습니다: %1
 Google Drive's answer wasn't understood.	Google Drive의 응답을 이해할 수 없습니다.
 Google's answer wasn't understood.	Google의 응답을 이해할 수 없습니다.
+GitHub's answer wasn't understood.	GitHub의 응답을 이해할 수 없습니다.
+NeoBandit needs the permission to keep its own data in your Google Drive: tick it on Google's page.	NeoBandit이 자체 데이터를 Google Drive에 보관하려면 권한이 필요합니다. Google 페이지에서 선택하세요.
 Google asks you to link your account again.	Google이 계정을 다시 연결하라고 요청합니다.
 This file can't be opened:	이 파일을 열 수 없습니다:
 This zip is damaged:	이 zip 파일이 손상되었습니다:

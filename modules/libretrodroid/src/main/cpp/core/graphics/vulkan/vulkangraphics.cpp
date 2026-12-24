@@ -697,10 +697,12 @@ void VulkanGraphics::drawPartsNow(const VulkanShader& shader, const ShaderValues
     // Together: more room may be in another buffer.
     const size_t cornersSize = mesh.cornerCount * sizeof(Corner), indicesSize = mesh.indexCount * sizeof(uint16_t);
     const auto [bytes, offset] = room(cornersSize + indicesSize);
-    std::memcpy(bytes, mesh.corners, cornersSize);
-    // Vulkan's -1 is the top.
+    // Vulkan's -1 is the top. Only written: reading this memory back can be slow.
     auto* corners = reinterpret_cast<Corner*>(bytes);
-    for (size_t i = 0; i < mesh.cornerCount; i++) corners[i].y = float(screenHeight) - corners[i].y;
+    for (size_t i = 0; i < mesh.cornerCount; i++) {
+        const auto& each = mesh.corners[i];
+        corners[i] = {each.x, float(screenHeight) - each.y, each.u, each.v, each.color};
+    }
     std::memcpy(bytes + cornersSize, mesh.indices, indicesSize);
     const auto buffer = frame().data.buffer;
 

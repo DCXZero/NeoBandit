@@ -294,6 +294,8 @@ You can close this page and go back to NeoBandit.	你可以关闭此页面并返
 Google didn't give access: %1	Google 未授予访问权限：%1
 Google Drive's answer wasn't understood.	无法理解 Google 云端硬盘的回应。
 Google's answer wasn't understood.	无法理解 Google 的回应。
+GitHub's answer wasn't understood.	无法理解 GitHub 的回应。
+NeoBandit needs the permission to keep its own data in your Google Drive: tick it on Google's page.	NeoBandit 需要在您的 Google 云端硬盘中保存自身数据的权限：请在 Google 的页面上勾选。
 Google asks you to link your account again.	Google 要求你重新关联账号。
 This file can't be opened:	无法打开此文件：
 This zip is damaged:	此 zip 已损坏：

@@ -53,6 +53,7 @@ public:
     /** The graphics in the settings, for the next time it's drawn with no game. */
     void sendGraphics();
     void updateLook();
+    void updateViews();
     void updateLibrary();
     /** They are of another kind now. */
     void forgetCovers();
@@ -74,7 +75,7 @@ public:
 
     void toast(const QString& text);
     void tell(const QString& text);
-    void ask(const QString& title, const QString& text, const QString& action, std::function<void()> does);
+    void ask(const QString& title, const QString& text, const QString& does, std::function<void()> then);
     /** Until endWait(). [button]: null: there's none. */
     void wait(const QString& text, const QString& button, std::function<void()> does);
     void endWait();
@@ -154,7 +155,7 @@ private:
     Page discsPage();
     Page cheatsPage();
     Page fbneoPage();
-    Page surePage(const QString& title, const QString& text, const QString& action, std::function<void()> does);
+    Page surePage(const QString& title, const QString& text, const QString& does, std::function<void()> then);
     void sendCheats();
     void editCheat(std::optional<lemuroid::cheats::Cheat> cheat);
 
@@ -176,6 +177,8 @@ private:
         QString name;
     };
     std::optional<Listening> listening;
+    /** What the button of wait() does, until it's over. */
+    std::shared_ptr<std::function<void()>> waiting;
     QTimer listeningEnds, pictures;
     /** The running game's; it may end while they are downloaded. */
     std::shared_ptr<CheatStore> cheats;

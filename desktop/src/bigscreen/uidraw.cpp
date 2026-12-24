@@ -398,6 +398,10 @@ void Ui::drawTyped(const Box& box, const Keyboard& keyboard, const std::string& 
     if (keyboard.typed.empty()) canvas.text(x, middle, hint, {.size = 19, .color = look.muted, .most = box.right() - x - 16});
     // Its end, where the user is.
     std::string_view text = keyboard.typed;
+    // More never fits, and measuring a long code takes long.
+    constexpr size_t MOST = 400;
+    if (text.size() > MOST) text.remove_prefix(text.size() - MOST);
+    while (!text.empty() && (text.front() & 0xc0) == 0x80) text.remove_prefix(1);
     const float room = box.right() - x - 20;
     while (!text.empty() && canvas.widthOf(text, 19, true) > room) {
         text.remove_prefix(1);
