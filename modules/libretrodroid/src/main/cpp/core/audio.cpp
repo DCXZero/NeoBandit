@@ -118,7 +118,7 @@ void Audio::write(const int16_t *data, size_t frames) {
         timeStretch.finish(data, frames, stretched);
         stretchedFor = 1.0;
     }
-    fifoBuffer->write(stretched.data(), static_cast<int32_t>(stretched.size() / 2));
+    if (!stretched.empty()) fifoBuffer->write(stretched.data(), static_cast<int32_t>(stretched.size() / 2));
 }
 
 void Audio::setPlaybackSpeed(const double newPlaybackSpeed) {
