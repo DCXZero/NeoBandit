@@ -102,12 +102,20 @@ void Audio::write(const int16_t *data, size_t frames) {
     }
     stretched.clear();
     if (speed > 1.0) {
-        // Half full when all goes well. With less, the device doesn't reach the speed: more of the
-        // sound is kept, instead of leaving gaps in it.
-        const double full = 2.0 * fifoBuffer->getFramesAvailable() / fifoBuffer->getCapacityInFrames();
-        timeStretch.process(data, frames, speed * std::min(full, 1.25), stretched);
+        // A device may not reach the speed: the one it has is learned from how full the buffer is, so
+        // that more of the sound is kept instead of leaving gaps in it.
+        if (speed != stretchedFor) {
+            stretchedFor = stretchSpeed = speed;
+        }
+        // The stretched sound comes in pieces: a part of one counts as already there.
+        const double coming = 0.0045 * inputSampleRate;
+        const double off = 2.0 * (fifoBuffer->getFramesAvailable() + coming) / fifoBuffer->getCapacityInFrames() - 1.0;
+        const double seconds = static_cast<double>(frames) / inputSampleRate / speed;
+        stretchSpeed = std::clamp(stretchSpeed * (1.0 + off * seconds), 1.0, speed * 1.05);
+        timeStretch.process(data, frames, stretchSpeed * (1.0 + 0.3 * off), stretched);
     } else {
         timeStretch.finish(data, frames, stretched);
+        stretchedFor = 1.0;
     }
     fifoBuffer->write(stretched.data(), static_cast<int32_t>(stretched.size() / 2));
 }

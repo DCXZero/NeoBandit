@@ -98,6 +98,9 @@ private:
     /** Of the emulation thread, like what it gives. */
     TimeStretch timeStretch;
     std::vector<int16_t> stretched;
+    /** The speed it's for, and the one the game really runs at. */
+    double stretchedFor = 1.0;
+    double stretchSpeed = 1.0;
 
     std::atomic<double> playbackSpeed { 1.0 };
     std::atomic<float> volume { 1.0f };
