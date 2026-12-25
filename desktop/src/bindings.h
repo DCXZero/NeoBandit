@@ -35,6 +35,9 @@ constexpr bool isShortcut(Action action) { return int(action) >= FIRST_SHORTCUT;
 enum class KeySet { Common, PlayStation, Nintendo64, Fbneo, FbneoSix, Mame };
 KeySet keySetOf(const std::string& systemId);
 constexpr bool isArcade(KeySet set) { return set >= KeySet::Fbneo; }
+constexpr bool isArcade(Action action) { return action >= Action::ArcadeA && action <= Action::ArcadeF; }
+/** "A" to "F", as on the machine. */
+inline QString arcadeName(Action action) { return QString(QChar('A' + int(action) - int(Action::ArcadeA))); }
 
 /** The action whose keys press a console's [button] (the RetroPad's). */
 constexpr Action keyedAs(Action button, KeySet set) {
@@ -82,7 +85,7 @@ constexpr bool canShareKeys(Action a, Action b) {
         if (action == Action::L2) return COMMON | SONY | ARCADE;
         if (action >= Action::Cross && action <= Action::Triangle) return SONY;
         if (action >= Action::N64A && action <= Action::N64Z) return N64;
-        if (action >= Action::ArcadeA && action <= Action::ArcadeF) return ARCADE;
+        if (isArcade(action)) return ARCADE;
         return COMMON | SONY | N64 | ARCADE;
     };
     return (usedOn(a) & usedOn(b)) == 0;

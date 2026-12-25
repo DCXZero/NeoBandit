@@ -260,6 +260,10 @@ TEST_CASE_FIXTURE(Fixture, "keyboard: Z X C V B N are A to F in arcade games") {
     // The others are as anywhere.
     press(SDL_SCANCODE_RETURN);
     CHECK(held[0] == Set {RETRO_DEVICE_ID_JOYPAD_START});
+    // Named as on the machine.
+    press(SDL_SCANCODE_T);
+    press(SDL_SCANCODE_C);
+    CHECK(controls.takeMessage().text == "Turbo on: C");
 }
 
 TEST_CASE_FIXTURE(Fixture, "keyboard: WASD is the stick, or the d-pad on consoles without one") {

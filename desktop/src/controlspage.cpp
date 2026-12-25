@@ -89,8 +89,8 @@ std::vector<ControlSection> buttonSections(const catalog::GameSystem* system) {
         const auto button = std::ranges::find(has.buttons, int(action), &touch::ButtonName::id);
         const auto key = keyedAs(action, keySet);
         // An arcade machine's six have its names, also the two that only some games have.
-        if (isArcade(keySet) && key != action) {
-            buttons.rows.push_back({QString(QChar('A' + int(key) - int(Action::ArcadeA))), key, action});
+        if (isArcade(key)) {
+            buttons.rows.push_back({arcadeName(key), key, action});
             continue;
         }
         const bool used = system == nullptr || button != has.buttons.end();

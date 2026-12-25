@@ -42,7 +42,7 @@ Bindings make(std::initializer_list<std::pair<Action, std::vector<int>>> list) {
 const char* actionId(Action action) { return NAMES[size_t(action)].id; }
 QString actionName(Action action) {
     const auto name = tl(NAMES[size_t(action)].name);
-    return action >= Action::ArcadeA && action <= Action::ArcadeF ? name + " (" + tl("Arcade") + ')' : name;
+    return isArcade(action) ? name + " (" + tl("Arcade") + ')' : name;
 }
 
 KeySet keySetOf(const std::string& systemId) {

@@ -18,6 +18,7 @@ Keys, gamepad buttons and the app's shortcuts can be changed in the settings, un
 Games start in full screen: F11 leaves it, and shows the menus. Tools > Settings > Games turns it off.
 Keyboard: WASD or the arrows to move, Z X C V for A B Y X (on PlayStation: Cross,
 Square, Circle, Triangle), or J K L I in their places on the controller, Enter is Start and Backspace is Select.
+In arcade games, Z X C V B N are the buttons A to F.
 Space held is fast-forward, and Tab turns it on and off. T held is turbo.
 F2 next video filter, F3 FPS, F4 cheats, F5 save state, F6 load state, F7 next state slot, F8 screenshot. Mute has no key until you give it one.
 Screenshots go to Pictures > Screenshots > NeoBandit; Tools > Settings > General changes it.
@@ -30,7 +31,7 @@ Switch (not Switch 2). Their Guide, PS or Home button opens the game's menu.
 
 With a gamepad on, the app starts in its full screen UI, made for gamepads and TVs: LB and RB change the tab, A plays,
 X shows a game's options, Y makes it a favorite, View changes between large tiles, small tiles and a list, and B in Home
-goes back to the desktop version or closes the app. View > Full screen UI opens it too, and so does the Guide, PS or Home
+goes back to the desktop version or closes the app. F11 and the Full screen button open and close it too, and so does the Guide, PS or Home
 button. It works with keys, the mouse and touch as well. Tools > Settings > General chooses when the app starts in it.
 
 Artwork is downloaded as games are shown. File > Import > RetroArch artwork copies what RetroArch already has.

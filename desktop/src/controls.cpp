@@ -289,7 +289,8 @@ uint32_t Controls::withTurbo(int player, uint32_t buttons) {
         } else if (does == Does::Pass && pressed) {
             own.plain |= mask;
         } else if (does == Does::Consumed && pressed) {
-            message = {"turbo", tl(turbo.buttons(player).contains(button) ? "Turbo on: %1" : "Turbo off: %1").arg(actionName(Action(button))).toStdString()};
+            const auto name = keyedAs(Action(button), keySet);
+            message = {"turbo", tl(turbo.buttons(player).contains(button) ? "Turbo on: %1" : "Turbo off: %1").arg(isArcade(name) ? arcadeName(name) : actionName(Action(button))).toStdString()};
         }
     }
     own.held = buttons;
@@ -533,7 +534,7 @@ void Controls::send() {
             const auto key = keyedAs(Action(button), keySet);
             if (!hasKeys(Action(button), keySet) || ofKeys(key) <= 0) continue;
             // An arcade machine's A is always A: the game's remaps are for the places on a gamepad.
-            (isArcade(keySet) && key != Action(button) ? byName : buttons) |= bit(unsigned(button));
+            (isArcade(key) ? byName : buttons) |= bit(unsigned(button));
         }
         take(ofKeys);
         if (player == 0) {
