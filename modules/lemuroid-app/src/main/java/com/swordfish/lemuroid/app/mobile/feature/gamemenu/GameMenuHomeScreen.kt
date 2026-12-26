@@ -293,7 +293,7 @@ private fun VolumeDialog(
     val preferences = remember { SharedPreferencesHelper.getSharedPreferences(context) }
     val key = stringResource(R.string.pref_key_game_volume)
     var volume by remember {
-        mutableFloatStateOf(preferences.getInt(key, SettingsManager.DEFAULT_GAME_VOLUME_STEPS).toFloat())
+        mutableFloatStateOf(preferences.getInt(key, SettingsManager.DEFAULT_GAME_VOLUME).toFloat())
     }
     var mute by remember { mutableStateOf(muted) }
     AlertDialog(

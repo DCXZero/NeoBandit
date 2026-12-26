@@ -93,7 +93,7 @@ public:
     QDateTime lastUpdateCheck() const { return store.value("app/lastUpdateCheck").toDateTime(); }
     void setLastUpdateCheck(const QDateTime& time) { store.setValue("app/lastUpdateCheck", time); }
 
-    // Defaults as on Android, except for full screen, the volume and the pause with another window in front.
+    // Defaults as on Android, except for full screen and the pause with another window in front.
     QString filter() const { return store.value("video/filter", "hd").toString(); }
     void setFilter(const QString& filter) { store.setValue("video/filter", filter); }
     /** Of a system (its database name); empty: the general one. */

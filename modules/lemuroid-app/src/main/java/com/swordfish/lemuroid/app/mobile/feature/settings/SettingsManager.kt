@@ -85,7 +85,7 @@ class SettingsManager(
         floatPreference(R.string.pref_key_fast_forward_volume, 10, DEFAULT_FAST_FORWARD_VOLUME_STEPS)
 
     /** NeoBandit: game volume, from 0.0 to 1.0 (stored in steps of 10%). */
-    suspend fun gameVolume() = floatPreference(R.string.pref_key_game_volume, 10, DEFAULT_GAME_VOLUME_STEPS)
+    suspend fun gameVolume() = floatPreference(R.string.pref_key_game_volume, GAME_VOLUME_STEPS, DEFAULT_GAME_VOLUME)
 
     suspend fun showFastForwardButton() = booleanPreference(R.string.pref_key_fast_forward_button, true)
 
@@ -213,7 +213,8 @@ class SettingsManager(
         const val DEFAULT_HD_MODE_QUALITY = 1
 
         const val DEFAULT_RUMBLE_STRENGTH_STEPS = 5
-        const val DEFAULT_GAME_VOLUME_STEPS = 10
+        const val GAME_VOLUME_STEPS = 10
+        const val DEFAULT_GAME_VOLUME = 5
 
         const val FAST_FORWARD_BUTTON_DEFAULT = "default"
         const val FAST_FORWARD_BUTTON_SHOW = "show"

@@ -606,8 +606,8 @@ private fun ChoiceRow(
 /** Volume as a slider: Left and Right change it while the row has the focus. */
 @Composable
 private fun VolumeRow() {
-    val max = SettingsManager.DEFAULT_GAME_VOLUME_STEPS
-    val state = intPreferenceState(stringResource(R.string.pref_key_game_volume), max)
+    val max = SettingsManager.GAME_VOLUME_STEPS
+    val state = intPreferenceState(stringResource(R.string.pref_key_game_volume), SettingsManager.DEFAULT_GAME_VOLUME)
     val value = state.value.coerceIn(0, max)
     val rightToLeft = LocalLayoutDirection.current == LayoutDirection.Rtl
     TVListRow(

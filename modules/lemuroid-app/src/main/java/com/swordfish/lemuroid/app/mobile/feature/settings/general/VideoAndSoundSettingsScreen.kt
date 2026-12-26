@@ -115,7 +115,7 @@ fun VideoAndSoundSettingsScreen(
             val volume =
                 intPreferenceState(
                     key = stringResource(id = R.string.pref_key_game_volume),
-                    default = SettingsManager.DEFAULT_GAME_VOLUME_STEPS,
+                    default = SettingsManager.DEFAULT_GAME_VOLUME,
                 )
             LemuroidSettingsSlider(
                 enabled = true,
