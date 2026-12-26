@@ -223,7 +223,7 @@
     <string name="first_launch_setup_message">Configurează câteva lucruri înainte să începi. Poți redeschide asta din Setări > Setări generale > Setări avansate.</string>
     <string name="first_launch_setup_step_done">Gata</string>
     <string name="first_launch_setup_not_now">Nu acum</string>
-    <string name="shader_filter_names_hd">Mod HD (Upscaling)</string>
+    <string name="shader_filter_names_hd">Mod HD</string>
     <string name="hd_mode_title">Mod HD</string>
     <string name="settings_description_tv_first_launch_setup">Redeschide configurarea: dosarul NeoBandit, dosarul de ROM-uri și importul salvărilor</string>
     <string name="tv_setup_title">NeoBandit pe acest televizor</string>

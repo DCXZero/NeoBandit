@@ -235,7 +235,7 @@
     <string name="first_launch_setup_message">Still inn noen ting før du begynner. Du kan åpne dette igjen under Innstillinger > Generelt > Avanserte innstillinger.</string>
     <string name="first_launch_setup_step_done">Ferdig</string>
     <string name="first_launch_setup_not_now">Ikke nå</string>
-    <string name="shader_filter_names_hd">HD-modus (Oppskalering)</string>
+    <string name="shader_filter_names_hd">HD-modus</string>
     <string name="hd_mode_title">HD-modus</string>
     <string name="settings_description_tv_first_launch_setup">Åpner oppsettet igjen: NeoBandit-mappen, ROM-mappen og import av lagrede spill</string>
     <string name="tv_setup_title">NeoBandit på denne TV-en</string>

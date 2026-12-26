@@ -67,7 +67,7 @@
     <string name="first_launch_setup_message">Stel \'n paar dinge op voordat jy begin. Jy kan dit later weer oopmaak by Instellings > Algemeen > Gevorderde instellings.</string>
     <string name="first_launch_setup_step_done">Klaar</string>
     <string name="first_launch_setup_not_now">Nie nou nie</string>
-    <string name="shader_filter_names_hd">HD-modus (Opskaling)</string>
+    <string name="shader_filter_names_hd">HD-modus</string>
     <string name="hd_mode_title">HD-modus</string>
     <string name="settings_description_tv_first_launch_setup">Maak die opstelling weer oop: NeoBandit-vouer, ROM-vouer en invoer van gestoorde speletjies</string>
     <string name="tv_setup_title">NeoBandit op hierdie TV</string>

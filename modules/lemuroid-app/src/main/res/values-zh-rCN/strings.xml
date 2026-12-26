@@ -235,7 +235,7 @@
     <string name="first_launch_setup_message">开始前先完成几项设置。之后可以在“设置 > 常规 > 高级设置”中再次打开。</string>
     <string name="first_launch_setup_step_done">已完成</string>
     <string name="first_launch_setup_not_now">以后再说</string>
-    <string name="shader_filter_names_hd">高清模式（放大）</string>
+    <string name="shader_filter_names_hd">高清模式</string>
     <string name="hd_mode_title">高清模式</string>
     <string name="settings_description_tv_first_launch_setup">再次打开设置向导：NeoBandit 文件夹、ROM 文件夹和导入存档</string>
     <string name="tv_setup_title">在此电视上使用 NeoBandit</string>

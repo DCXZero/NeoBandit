@@ -240,7 +240,7 @@
     <string name="first_launch_setup_message">Configura alcune cose prima di iniziare. Puoi riaprire questa schermata da Impostazioni > Generale > Impostazioni avanzate.</string>
     <string name="first_launch_setup_step_done">Fatto</string>
     <string name="first_launch_setup_not_now">Non ora</string>
-    <string name="shader_filter_names_hd">Modalità HD (Upscaling)</string>
+    <string name="shader_filter_names_hd">Modalità HD</string>
     <string name="hd_mode_title">Modalità HD</string>
     <string name="settings_description_tv_first_launch_setup">Riapri la configurazione: cartella NeoBandit, cartella delle ROM e importazione dei salvataggi</string>
     <string name="tv_setup_title">NeoBandit su questa TV</string>

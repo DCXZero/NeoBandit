@@ -180,7 +180,7 @@
     <string name="first_launch_setup_message">כדאי להגדיר כמה דברים לפני שמתחילים. אפשר לפתוח את זה שוב דרך הגדרות > כללי > הגדרות מתקדמות.</string>
     <string name="first_launch_setup_step_done">בוצע</string>
     <string name="first_launch_setup_not_now">לא עכשיו</string>
-    <string name="shader_filter_names_hd">מצב HD (הגדלת רזולוציה)</string>
+    <string name="shader_filter_names_hd">מצב HD</string>
     <string name="hd_mode_title">מצב HD</string>
     <string name="settings_description_tv_first_launch_setup">פותח שוב את ההגדרה: תיקיית NeoBandit, תיקיית ROM וייבוא שמירות</string>
     <string name="tv_setup_title">NeoBandit בטלוויזיה הזו</string>

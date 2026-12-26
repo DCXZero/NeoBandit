@@ -229,7 +229,7 @@
     <string name="first_launch_setup_message">Määritä muutama asia ennen aloittamista. Voit avata tämän uudelleen kohdasta Asetukset > Yleiset > Edistyneet asetukset.</string>
     <string name="first_launch_setup_step_done">Valmis</string>
     <string name="first_launch_setup_not_now">Ei nyt</string>
-    <string name="shader_filter_names_hd">HD-tila (Skaalaus)</string>
+    <string name="shader_filter_names_hd">HD-tila</string>
     <string name="hd_mode_title">HD-tila</string>
     <string name="settings_description_tv_first_launch_setup">Avaa käyttöönoton uudelleen: NeoBandit-kansio, ROM-kansio ja tallennusten tuonti</string>
     <string name="tv_setup_title">NeoBandit tässä televisiossa</string>

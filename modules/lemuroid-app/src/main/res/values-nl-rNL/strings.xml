@@ -237,7 +237,7 @@
     <string name="first_launch_setup_message">Stel een paar dingen in voordat je begint. Je kunt dit later opnieuw openen via Instellingen > Algemeen > Geavanceerde instellingen.</string>
     <string name="first_launch_setup_step_done">Klaar</string>
     <string name="first_launch_setup_not_now">Niet nu</string>
-    <string name="shader_filter_names_hd">HD-modus (Opschalen)</string>
+    <string name="shader_filter_names_hd">HD-modus</string>
     <string name="hd_mode_title">HD-modus</string>
     <string name="settings_description_tv_first_launch_setup">Opent de installatie opnieuw: NeoBandit-map, ROM-map en opslagbestanden importeren</string>
     <string name="tv_setup_title">NeoBandit op deze tv</string>

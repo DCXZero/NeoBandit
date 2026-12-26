@@ -235,7 +235,7 @@
     <string name="first_launch_setup_message">Ustaw kilka rzeczy przed rozpoczęciem. Możesz to później ponownie otworzyć w Ustawienia > Ogólne > Ustawienia zaawansowane.</string>
     <string name="first_launch_setup_step_done">Gotowe</string>
     <string name="first_launch_setup_not_now">Nie teraz</string>
-    <string name="shader_filter_names_hd">Tryb HD (Skalowanie w górę)</string>
+    <string name="shader_filter_names_hd">Tryb HD</string>
     <string name="hd_mode_title">Tryb HD</string>
     <string name="settings_description_tv_first_launch_setup">Ponownie otwiera konfigurację: folder NeoBandit, folder z ROM-ami i import zapisów</string>
     <string name="tv_setup_title">NeoBandit na tym telewizorze</string>
