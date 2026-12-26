@@ -34,7 +34,9 @@ Switch (not Switch 2). Their Guide, PS or Home button opens the game's menu.
 With a gamepad on, the app starts in its full screen UI, made for gamepads and TVs: LB and RB change the tab, A plays,
 X shows a game's options, Y makes it a favorite, View changes between large tiles, small tiles and a list, and B in Home
 goes back to the desktop version or closes the app. F11 and the Full screen button open and close it too, and the Guide, PS or Home
-button opens it. It works with keys, the mouse and touch as well. Tools > Settings > General chooses which one the app starts in.
+button opens it. It works with the mouse and touch as well, and with the keys
+of the games: WASD or the arrows move, Q and E change the tab, Z or Enter chooses, X, Esc or Backspace goes back,
+C shows a game's options, V makes it a favorite and Tab changes the view. Tools > Settings > General chooses which one the app starts in.
 
 Artwork is downloaded as games are shown. File > Import > RetroArch artwork copies what RetroArch already has.
 Colors: Tools > Settings > General has the light, dark and OLED black themes, and the app's color.

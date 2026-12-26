@@ -282,15 +282,27 @@ void BigScreen::key(const QKeyEvent& event) {
         case Qt::Key_Right: button = Button::Right; break;
         case Qt::Key_Return: case Qt::Key_Enter: button = Button::Accept; break;
         case Qt::Key_Escape: button = Button::Back; break;
-        case Qt::Key_X: case Qt::Key_Menu: button = Button::Options; break;
-        case Qt::Key_Y: button = Button::Favorite; break;
-        case Qt::Key_V: button = Button::View; break;
-        case Qt::Key_Q: case Qt::Key_Backtab: button = Button::PreviousTab; break;
-        case Qt::Key_E: case Qt::Key_Tab: button = Button::NextTab; break;
+        case Qt::Key_Menu: button = Button::Options; break;
+        case Qt::Key_Tab: button = Button::View; break;
+        case Qt::Key_Backtab: button = Button::PreviousTab; break;
         case Qt::Key_PageUp: button = Button::PageUp; break;
         case Qt::Key_PageDown: button = Button::PageDown; break;
         case Qt::Key_F1: button = Button::Menu; break;
-        default: break;
+        default:
+            // The keys of a game, by their place as in a game.
+            switch (toSdl(event, true).key.scancode) {
+                case SDL_SCANCODE_W: button = Button::Up; break;
+                case SDL_SCANCODE_S: button = Button::Down; break;
+                case SDL_SCANCODE_A: button = Button::Left; break;
+                case SDL_SCANCODE_D: button = Button::Right; break;
+                case SDL_SCANCODE_Z: button = Button::Accept; break;
+                case SDL_SCANCODE_X: button = Button::Back; break;
+                case SDL_SCANCODE_C: button = Button::Options; break;
+                case SDL_SCANCODE_V: button = Button::Favorite; break;
+                case SDL_SCANCODE_Q: button = Button::PreviousTab; break;
+                case SDL_SCANCODE_E: button = Button::NextTab; break;
+                default: break;
+            }
     }
     const bool erases = event.key() == Qt::Key_Backspace;
     const auto text = event.text();

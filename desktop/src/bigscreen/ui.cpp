@@ -322,6 +322,8 @@ void Ui::key(std::optional<Button> button, const std::string& text, bool erases,
             changed = true;
             return;
         }
+        // Q and E are for writing.
+        if (button == Button::View) button = Button::NextTab;
     }
     if (held) return;
     if (erases) button = Button::Back;
