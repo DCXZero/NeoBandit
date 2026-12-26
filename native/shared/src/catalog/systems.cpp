@@ -1030,8 +1030,10 @@ const std::vector<GameSystem>& allSystems() {
                                 {"480x272", "value_resolution_native_272p"},
                                 {"960x544", "value_scale_2x_544p"},
                             },
-                            .description = "setting_description_internal_resolution",
+                            .description = "setting_description_internal_resolution_reopen",
                             .raisesResolution = true,
+                            // With Vulkan. OpenGL changes it at once.
+                            .needsRestart = true,
                         },
                         {
                             .key = "ppsspp_button_preference",
