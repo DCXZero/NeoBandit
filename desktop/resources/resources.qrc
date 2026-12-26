@@ -2,7 +2,6 @@
     <qresource prefix="/">
         <file>fonts/Inter-Medium.otf</file>
         <file>fonts/Inter-SemiBold.otf</file>
-        <file>app.png</file>
         <file>gamecontrollerdb.txt</file>
         <file>touch/alt_down.png</file>
         <file>touch/alt_left.png</file>

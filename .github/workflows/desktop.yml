@@ -45,7 +45,7 @@ jobs:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_DESKTOP_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_DESKTOP_CLIENT_SECRET }}
         run: |
-          cmake -S desktop -B build-desktop -G Ninja -DCMAKE_TOOLCHAIN_FILE="$PWD/desktop/mingw-toolchain.cmake" \
+          cmake -S desktop -B build-desktop -G Ninja -DNEOBANDIT_TEST_ICON=ON -DCMAKE_TOOLCHAIN_FILE="$PWD/desktop/mingw-toolchain.cmake" \
             -DQt6_DIR="$PWD/qt/windows/lib/cmake/Qt6" -DQT_HOST_PATH="$PWD/qt/linux" \
             -DNEOBANDIT_GOOGLE_CLIENT_ID="$GOOGLE_CLIENT_ID" -DNEOBANDIT_GOOGLE_CLIENT_SECRET="$GOOGLE_CLIENT_SECRET"
           ninja -C build-desktop neobandit
@@ -124,7 +124,7 @@ jobs:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_DESKTOP_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_DESKTOP_CLIENT_SECRET }}
         run: |
-          cmake -S desktop -B build-desktop -G Ninja -DQt6_DIR="$PWD/qt/linux/lib/cmake/Qt6" \
+          cmake -S desktop -B build-desktop -G Ninja -DNEOBANDIT_TEST_ICON=ON -DQt6_DIR="$PWD/qt/linux/lib/cmake/Qt6" \
             -DNEOBANDIT_GOOGLE_CLIENT_ID="$GOOGLE_CLIENT_ID" -DNEOBANDIT_GOOGLE_CLIENT_SECRET="$GOOGLE_CLIENT_SECRET"
           for driver in PULSEAUDIO PIPEWIRE ALSA; do
             grep -rqs "define SDL_AUDIO_DRIVER_$driver 1" build-desktop/_deps/sdl3-build/ || { echo "::error::No $driver sound"; exit 1; }

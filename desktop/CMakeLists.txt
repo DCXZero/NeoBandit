@@ -55,7 +55,14 @@ find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Network Sql)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
+option(NEOBANDIT_TEST_ICON "The red icon of test builds" OFF)
+set(APP_ICON app)
+if(NEOBANDIT_TEST_ICON)
+    set(APP_ICON app-test)
+endif()
+
 qt_add_executable(neobandit WIN32
+        resources/${APP_ICON}.qrc
         resources/resources.qrc
         src/main.cpp
         src/aboutdialog.cpp
@@ -128,6 +135,9 @@ if(WIN32)
     target_link_options(neobandit PRIVATE -static)
     target_link_libraries(neobandit PRIVATE pdh hid)
     target_sources(neobandit PRIVATE src/windows/neobandit.rc)
+    if(NEOBANDIT_TEST_ICON)
+        set_source_files_properties(src/windows/neobandit.rc PROPERTIES COMPILE_DEFINITIONS TEST_ICON)
+    endif()
 else()
     find_package(Threads REQUIRED)
     target_link_libraries(neobandit PRIVATE Threads::Threads)

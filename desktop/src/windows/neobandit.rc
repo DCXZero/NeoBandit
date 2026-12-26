@@ -1,6 +1,10 @@
 #include <windows.h>
 
+#ifdef TEST_ICON
+IDI_ICON1 ICON "neobandit-test.ico"
+#else
 IDI_ICON1 ICON "neobandit.ico"
+#endif
 CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "neobandit.manifest"
 
 VS_VERSION_INFO VERSIONINFO
