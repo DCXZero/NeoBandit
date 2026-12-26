@@ -149,7 +149,7 @@ private:
     /** True if the key was for the app or the game, and nothing else should see it. */
     bool gameKey(const QKeyEvent& event, bool down);
     bool shortcut(const QKeyEvent& event);
-    /** F11 and Alt+Enter; Escape too, but in a game it's for the menu. */
+    /** The key for the full-screen UI, Alt+Enter, and Escape to leave it: in a game that one is for the menu. */
     bool fullscreenKey(const QKeyEvent& event);
     void run(Action action, bool down);
     void setPaused(bool pause);
@@ -173,6 +173,9 @@ private:
     void lockFastForward(bool lock);
     void nextFilter();
     void setFpsMode(int mode);
+    /** Between the window and the full-screen UI, with a game or without: F11, Alt+Enter and the button. */
+    void switchUi();
+    /** The window itself: only for setBigScreen(). */
     void setFullscreen(bool full);
     void setCoverSize(int size);
     void changeCoverSize(int by);
@@ -288,6 +291,8 @@ private:
     bool leaving = false, undrawn = false;
     /** Ours: on Windows Qt can lose track of it, and then neither its keys nor showNormal() leave it. */
     bool fullscreen = false;
+    /** The full-screen UI came with the game, and goes with it ("Start games in full screen"). */
+    bool untilGameEnds = false;
     int slot = 0;
     /** Until the app closes. */
     bool muted = false;

@@ -108,7 +108,7 @@ BigScreen::Page BigScreen::generalPage(Surface on) {
     page.rows.push_back(std::move(tint));
 
     page.rows.push_back(heading(tl("When the app starts")));
-    page.rows.push_back(choice(on, tl("Start in the full screen UI"), {{0, bigScreenStarts()[0]}, {1, bigScreenStarts()[1]}, {2, bigScreenStarts()[2]}}, settings.startBigScreen(),
+    page.rows.push_back(choice(on, tl("Start in"), {{0, bigScreenStarts()[0]}, {1, bigScreenStarts()[1]}, {2, bigScreenStarts()[2]}}, settings.startBigScreen(),
                                [this](const QVariant& when) { window.settings.setStartBigScreen(when.toInt()); }));
     page.rows.push_back(toggle(on, tl("Open the last game when the app starts"), settings.openLastGame(), [this](bool now) { window.settings.setOpenLastGame(now); }));
 

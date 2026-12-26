@@ -15,7 +15,8 @@ from before stay in Load state, as Earlier autosave 1 and 2 (big ones, such as P
 Click a game's star to add it to your favorites, or right-click the game to give it a name or a cover of your own.
 Discover shows games you haven't played, others each day. F1 shows the keys; during a game, F1 or Escape opens the menu. The settings are in Tools > Settings.
 Keys, gamepad buttons and the app's shortcuts can be changed in the settings, under Controls, and so can who plays with what. The picture there moves with your gamepad, to test it.
-Games start in full screen: F11 leaves it, and shows the menus. Tools > Settings > Games turns it off.
+F11 changes between the window and the full screen UI, also during a game. Games start in full screen:
+Tools > Settings > Games turns it off.
 Keyboard: WASD or the arrows to move, Z X C V for A B Y X (on PlayStation: Cross,
 Square, Circle, Triangle), or J K L I in their places on the controller, Enter is Start and Backspace is Select.
 In arcade games, Z X C V B N are the buttons A to F.
@@ -31,8 +32,8 @@ Switch (not Switch 2). Their Guide, PS or Home button opens the game's menu.
 
 With a gamepad on, the app starts in its full screen UI, made for gamepads and TVs: LB and RB change the tab, A plays,
 X shows a game's options, Y makes it a favorite, View changes between large tiles, small tiles and a list, and B in Home
-goes back to the desktop version or closes the app. F11 and the Full screen button open and close it too, and so does the Guide, PS or Home
-button. It works with keys, the mouse and touch as well. Tools > Settings > General chooses when the app starts in it.
+goes back to the desktop version or closes the app. F11 and the Full screen button open and close it too, and the Guide, PS or Home
+button opens it. It works with keys, the mouse and touch as well. Tools > Settings > General chooses which one the app starts in.
 
 Artwork is downloaded as games are shown. File > Import > RetroArch artwork copies what RetroArch already has.
 Colors: Tools > Settings > General has the light, dark and OLED black themes, and the app's color.

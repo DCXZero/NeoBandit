@@ -79,7 +79,7 @@ The language changes the next time NeoBandit starts.	Ngôn ngữ sẽ đổi và
 App color	Màu ứng dụng
 Tint the background with the app color	Nhuộm nền bằng màu ứng dụng
 When the app starts	Khi mở ứng dụng
-Start in the full screen UI	Bắt đầu ở giao diện toàn màn hình
+Start in	Khởi động ở
 Open the last game when the app starts	Mở trò chơi gần nhất khi mở ứng dụng
 Screenshots	Ảnh chụp màn hình
 Folder for screenshots	Thư mục ảnh chụp màn hình
@@ -458,7 +458,7 @@ By position	Theo vị trí
 Button icons	Biểu tượng nút
 Uncapped	Không giới hạn
 FPS and speed	FPS và tốc độ
-When a gamepad is on	Khi có tay cầm đang bật
+Full screen UI (when a gamepad is on)	Giao diện toàn màn hình (khi có tay cầm đang bật)
 Found	Đã có
 Not needed	Không cần
 Required	Bắt buộc

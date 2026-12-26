@@ -445,8 +445,7 @@ void MainWindow::createMenus() {
     });
     toolbarAction->setCheckable(true);
     toolbarAction->setChecked(settings.toolbar());
-    viewMenu->addAction(tl("Full screen U&I"), this, [this] { setBigScreen(true); });
-    fullscreenAction = keyed(viewMenu->addAction(tl("F&ull screen"), this, [this] { setFullscreen(!fullscreen); }), Action::FullScreen);
+    fullscreenAction = keyed(viewMenu->addAction(tl("Full screen U&I"), this, &MainWindow::switchUi), Action::FullScreen);
     fullscreenAction->setCheckable(true);
 
     auto* tools = menuBar()->addMenu(tl("&Tools"));
@@ -524,7 +523,7 @@ void MainWindow::createToolbar() {
     toolbar->addSeparator();
     button("controls", tl("Controls"), tl("Keys and gamepad buttons"), [this] { showSettings(true); });
     button("settings", tl("Settings"), tl("Settings"), [this] { showSettings(); });
-    fullscreenButton = button("fullscreen", tl("Full screen"), {}, [this] { setFullscreen(!fullscreen); });
+    fullscreenButton = button("fullscreen", tl("Full screen UI"), {}, [this] { switchUi(); });
     toolbar->setVisible(settings.toolbar());
 }
 
@@ -765,8 +764,6 @@ void MainWindow::updateActions() {
     // In a game it's for the menu.
     keysAction->setShortcut(playing ? QKeySequence() : QKeySequence(Qt::Key_F1));
     fullscreenAction->setChecked(fullscreen);
-    fullscreenAction->setEnabled(playing);
-    fullscreenButton->setToolTip(playing ? tl("Full screen") : tl("Full screen UI"));
     discButton->setVisible(playing && disks > 1);
     for (auto* button : gameButtons) button->setEnabled(playing);
     pauseButton->setIcon(icon(paused ? "play" : "pause"));
@@ -1341,7 +1338,7 @@ void MainWindow::connectView(GameView* made) {
             if (point.does == Does::Up) uiFinger.reset();
         }
     });
-    connect(made, &GameView::doubleClicked, this, [this] { if (playing && !bigScreen->takesInput() && !touchGame && !touchShown) setFullscreen(!fullscreen); });
+    connect(made, &GameView::doubleClicked, this, [this] { if (playing && !bigScreen->takesInput() && !touchGame && !touchShown) switchUi(); });
     const auto follow = [this, made](QScreen* screen) {
         if (screen == nullptr) return;
         player->setRefreshRate(float(screen->refreshRate()));
@@ -1397,7 +1394,10 @@ void MainWindow::gameStarted(const QString& path, const QString& systemId, const
     setWindowTitle(title + " - " + NAME);
     statusBar()->hide();
     if (!playingPath.isEmpty()) library.setPlayed(playingPath);
-    if (settings.startFullscreen() && !options.frames && !closing) setFullscreen(true);
+    if (settings.startFullscreen() && !options.frames && !closing && !bigScreen->isOn()) {
+        setBigScreen(true);
+        untilGameEnds = true;
+    }
     // With the touch controls, their menu button is there to see.
     if (fullscreen && !touched) {
         // The menus went away with no hint of how to get them back.
@@ -1408,7 +1408,7 @@ void MainWindow::gameStarted(const QString& path, const QString& systemId, const
         // DOS games keep the keys for themselves, except with Ctrl; Ctrl+Escape is Windows'.
         if (!menu.empty()) keys = (keyboardGame ? "Ctrl+" + keyName(menu.back()) : keyName(menu.front())) + ": " + tls("Menu") + "\n";
         if (!padMenu.empty()) keys = codeName(false, padMenu.front()).toStdString() + (menu.empty() ? "" : " / ") + (menu.empty() ? ": " + tls("Menu") + "\n" : keys);
-        if (bigScreen->isOn()) player->hint({"fullscreen", keys.substr(0, keys.find('\n'))});
+        if (!untilGameEnds) player->hint({"fullscreen", keys.substr(0, keys.find('\n'))});
         else player->hint({"fullscreen", keys + (leave.empty() ? "Alt+Enter" : keyName(leave.front())) + ": " + tls("Leave full screen")});
     }
     updateCursor();
@@ -1455,8 +1455,8 @@ void MainWindow::gameStopped(qint64 seconds) {
     }
     setWindowTitle(NAME);
     statusBar()->clearMessage();
+    if (untilGameEnds) setBigScreen(false);
     if (!bigScreen->isOn()) {
-        setFullscreen(false);
         statusBar()->show();
         pages->setCurrentIndex(0);
         grid->setFocus();
@@ -1534,7 +1534,7 @@ bool MainWindow::fullscreenKey(const QKeyEvent& event) {
     const bool chosen = !alt && action != nullptr && *action == Action::FullScreen &&
                         ((playing && !keyboardGame) || event.text().isEmpty() || !event.text().front().isPrint());
     if (!(alt && enter) && !chosen && !(event.key() == Qt::Key_Escape && fullscreen && !playing)) return false;
-    if (!event.isAutoRepeat()) setFullscreen(!fullscreen);
+    if (!event.isAutoRepeat()) switchUi();
     return true;
 }
 
@@ -1585,7 +1585,7 @@ void MainWindow::run(Action action, bool down) {
         case Action::Screenshot: player->saveScreenshot(); break;
         case Action::Mute: setMuted(!muted); break;
         case Action::Cheats: showCheats(); break;
-        case Action::FullScreen: setFullscreen(!fullscreen); break;
+        case Action::FullScreen: switchUi(); break;
         default: break;
     }
 }
@@ -1734,7 +1734,7 @@ void MainWindow::showGameMenu() {
         items.push_back({.icon = "controls", .text = tl("Controls"), .detail = {}, .does = [this] { showSettings(true); }});
         if (hasTouch && settings.touchControls()) items.push_back({.icon = "touch", .text = tl(EDIT_TOUCH), .detail = {}, .does = [this] { editTouchControls(); }});
         items.push_back({.icon = "settings", .text = tl("Settings"), .detail = {}, .does = [this] { showSettings(); }});
-        items.push_back({.icon = "fullscreen", .text = fullscreen ? tl("Leave full screen") : tl("Full screen"), .detail = {}, .does = [this] { setFullscreen(!fullscreen); }});
+        items.push_back({.icon = "fullscreen", .text = tl("Full screen UI"), .detail = {}, .does = [this] { switchUi(); }});
         items.push_back({.icon = "reset", .text = tl("Reset"), .detail = {}, .page = [this] {
             return std::vector<MenuItem> {{.icon = {}, .text = tl("Cancel"), .detail = {}, .back = true},
                                           {.icon = {}, .text = tl("Reset the game"), .detail = {}, .does = [this] { player->reset(); }}};
@@ -1902,15 +1902,13 @@ void MainWindow::nextFilter() {
     player->tell({"filter", all[next].second.toStdString()});
 }
 
+void MainWindow::switchUi() {
+    // Not while a game is starting.
+    if (bigScreen->isOn() || playing || launches == 0) setBigScreen(!bigScreen->isOn());
+}
+
 void MainWindow::setFullscreen(bool full) {
     if (full == fullscreen) return;
-    // The library's is the UI made for it. Not while a game is starting.
-    if (full && !playing && !bigScreen->isOn()) {
-        if (launches == 0) setBigScreen(true);
-        return;
-    }
-    // The way out of that one too.
-    if (!full && bigScreen->isOn()) return setBigScreen(false);
     fullscreen = full;
     if (!fullscreen) player->hint({});
     const bool known = isFullScreen();
@@ -1949,6 +1947,7 @@ void MainWindow::start() {
 }
 
 void MainWindow::setBigScreen(bool on) {
+    untilGameEnds = false;
     if (on == bigScreen->isOn()) return;
     if (on) {
         cursorAway = true;

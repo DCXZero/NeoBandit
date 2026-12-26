@@ -79,7 +79,7 @@ The language changes the next time NeoBandit starts.	语言会在下次启动 Ne
 App color	应用颜色
 Tint the background with the app color	用应用颜色为背景着色
 When the app starts	应用启动时
-Start in the full screen UI	以全屏界面启动
+Start in	启动界面
 Open the last game when the app starts	应用启动时打开上次的游戏
 Screenshots	截图
 Folder for screenshots	截图文件夹
@@ -458,7 +458,7 @@ By position	按位置
 Button icons	按键图标
 Uncapped	无限制
 FPS and speed	FPS 和速度
-When a gamepad is on	手柄开启时
+Full screen UI (when a gamepad is on)	全屏界面（手柄开启时）
 Found	已找到
 Not needed	不需要
 Required	必需

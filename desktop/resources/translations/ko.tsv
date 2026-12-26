@@ -79,7 +79,7 @@ The language changes the next time NeoBandit starts.	언어는 다음에 NeoBand
 App color	앱 색상
 Tint the background with the app color	배경을 앱 색상으로 물들이기
 When the app starts	앱을 시작할 때
-Start in the full screen UI	전체 화면 인터페이스로 시작
+Start in	시작 화면 방식
 Open the last game when the app starts	앱을 시작할 때 마지막 게임 열기
 Screenshots	스크린샷
 Folder for screenshots	스크린샷 폴더
@@ -458,7 +458,7 @@ By position	위치로 표시
 Button icons	버튼 아이콘
 Uncapped	제한 없음
 FPS and speed	FPS와 속도
-When a gamepad is on	컨트롤러가 켜져 있을 때
+Full screen UI (when a gamepad is on)	전체 화면 인터페이스 (컨트롤러가 켜져 있을 때)
 Found	있음
 Not needed	필요 없음
 Required	필수

@@ -79,7 +79,7 @@ The language changes the next time NeoBandit starts.	Die taal verander die volge
 App color	Toepassingskleur
 Tint the background with the app color	Kleur die agtergrond met die toepassing se kleur
 When the app starts	Wanneer die toepassing begin
-Start in the full screen UI	Begin in die volskermkoppelvlak
+Start in	Begin in
 Open the last game when the app starts	Maak die laaste speletjie oop wanneer die toepassing begin
 Screenshots	Skermskote
 Folder for screenshots	Gids vir skermskote
@@ -458,7 +458,7 @@ By position	Volgens posisie
 Button icons	Knoppie-ikone
 Uncapped	Onbeperk
 FPS and speed	FPS en spoed
-When a gamepad is on	Wanneer 'n speelkontrole aan is
+Full screen UI (when a gamepad is on)	Volskermkoppelvlak (wanneer 'n speelkontrole aan is)
 Found	Gevind
 Not needed	Nie nodig nie
 Required	Vereis

@@ -79,7 +79,7 @@ The language changes the next time NeoBandit starts.	Язык изменится
 App color	Цвет приложения
 Tint the background with the app color	Окрашивать фон в цвет приложения
 When the app starts	При запуске приложения
-Start in the full screen UI	Запускать в полноэкранном интерфейсе
+Start in	Запускать в
 Open the last game when the app starts	Открывать последнюю игру при запуске приложения
 Screenshots	Снимки экрана
 Folder for screenshots	Папка для снимков экрана
@@ -458,7 +458,7 @@ By position	По расположению
 Button icons	Значки кнопок
 Uncapped	Без ограничений
 FPS and speed	FPS и скорость
-When a gamepad is on	Когда включён геймпад
+Full screen UI (when a gamepad is on)	Полноэкранный интерфейс (когда включён геймпад)
 Found	Найден
 Not needed	Не нужен
 Required	Обязателен

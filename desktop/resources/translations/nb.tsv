@@ -79,7 +79,7 @@ The language changes the next time NeoBandit starts.	Språket endres neste gang 
 App color	Appens farge
 Tint the background with the app color	Ton bakgrunnen med appens farge
 When the app starts	Når appen starter
-Start in the full screen UI	Start i fullskjermvisningen
+Start in	Start i
 Open the last game when the app starts	Åpne det siste spillet når appen starter
 Screenshots	Skjermbilder
 Folder for screenshots	Mappe for skjermbilder
@@ -458,7 +458,7 @@ By position	Etter plassering
 Button icons	Knappeikoner
 Uncapped	Ubegrenset
 FPS and speed	FPS og hastighet
-When a gamepad is on	Når en håndkontroll er på
+Full screen UI (when a gamepad is on)	Fullskjermvisning (når en håndkontroll er på)
 Found	Funnet
 Not needed	Ikke nødvendig
 Required	Påkrevd

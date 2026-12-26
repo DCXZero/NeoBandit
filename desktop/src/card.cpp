@@ -2,6 +2,7 @@
 // NeoBandit.
 #include "card.h"
 
+#include <algorithm>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QScrollArea>
@@ -29,7 +30,8 @@ void Card::row(const QString& name, QWidget* control) {
     auto* line = new QHBoxLayout;
     auto* label = new QLabel(name);
     label->setBuddy(control);
-    control->setFixedWidth(CONTROL);
+    // Wider for a long text, up to half a page.
+    control->setFixedWidth(std::clamp(control->sizeHint().width(), CONTROL, 2 * CONTROL));
     line->addWidget(label, 1);
     line->addWidget(control);
     rows->addLayout(line);

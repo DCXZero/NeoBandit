@@ -677,6 +677,7 @@ BigScreen::Page BigScreen::menuPage() {
     rows.push_back(link(tl("Controls"), [this] { open(Surface::Menu, [this] { return controlsPage(Surface::Menu); }); }, "controls"));
     if (window.hasTouch && window.settings.touchControls()) rows.push_back(action(tl("Edit touch controls"), then([this] { window.editTouchControls(); }), "touch"));
     rows.push_back(link(tl("Settings"), [this] { open(Surface::Menu, [this] { return allSettingsPage(Surface::Menu); }); }, "settings"));
+    rows.push_back(action(tl("Desktop version"), then([this] { window.setBigScreen(false); }), "fullscreen"));
     rows.push_back(link(tl("Reset"), [this, then] {
         open(Surface::Menu, [this, then] { return surePage(tl("Reset"), MainWindow::resettingText(), tl("Reset the game"), then([this] { window.player->reset(); })); });
     }, "reset"));

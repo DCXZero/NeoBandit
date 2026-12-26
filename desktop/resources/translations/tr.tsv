@@ -79,7 +79,7 @@ The language changes the next time NeoBandit starts.	Dil, NeoBandit bir sonraki 
 App color	Uygulama rengi
 Tint the background with the app color	Arka planı uygulama rengiyle renklendir
 When the app starts	Uygulama açılırken
-Start in the full screen UI	Tam ekran arayüzünde başla
+Start in	Başlangıç arayüzü
 Open the last game when the app starts	Uygulama açılırken son oyunu aç
 Screenshots	Ekran görüntüleri
 Folder for screenshots	Ekran görüntüsü klasörü
@@ -458,7 +458,7 @@ By position	Konuma göre
 Button icons	Düğme simgeleri
 Uncapped	Sınırsız
 FPS and speed	FPS ve hız
-When a gamepad is on	Oyun kolu açıkken
+Full screen UI (when a gamepad is on)	Tam ekran arayüzü (oyun kolu açıkken)
 Found	Bulundu
 Not needed	Gerekmez
 Required	Gerekli

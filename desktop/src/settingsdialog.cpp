@@ -278,11 +278,11 @@ QWidget* SettingsDialog::generalPage() {
     look->row(tl("App color"), color);
     look->add(tint);
     auto* start = new Card(tl("When the app starts"));
-    start->row(tl("Start screen"), choice({{0, tl("All games")}, {1, tl("Favorites")}, {2, tl("Recent")}, {3, tl("Most played")}, {4, tl("Discover")}}, settings.startScreen(),
-                                     [this](const QVariant& kind) { settings.setStartScreen(kind.toInt()); }));
     std::vector<std::pair<QVariant, QString>> starts;
     for (int i = 0; i < int(bigScreenStarts().size()); i++) starts.emplace_back(i, bigScreenStarts()[i]);
-    start->row(tl("Full screen UI"), choice(starts, settings.startBigScreen(), [this](const QVariant& when) { settings.setStartBigScreen(when.toInt()); }));
+    start->row(tl("Start in"), choice(starts, settings.startBigScreen(), [this](const QVariant& when) { settings.setStartBigScreen(when.toInt()); }));
+    start->row(tl("Start screen"), choice({{0, tl("All games")}, {1, tl("Favorites")}, {2, tl("Recent")}, {3, tl("Most played")}, {4, tl("Discover")}}, settings.startScreen(),
+                                     [this](const QVariant& kind) { settings.setStartScreen(kind.toInt()); }));
     start->add(check(tl("Open the last game when the app starts"), settings.openLastGame(), [this](bool on) { settings.setOpenLastGame(on); }));
     auto* screenshots = new QLineEdit(QDir::toNativeSeparators(settings.screenshots()));
     screenshots->setReadOnly(true);

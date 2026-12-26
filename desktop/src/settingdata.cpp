@@ -47,7 +47,7 @@ const QStringList& fpsModes() {
 }
 
 const QStringList& bigScreenStarts() {
-    static const QStringList names = {tl("Never"), tl("When a gamepad is on"), tl("Always")};
+    static const QStringList names = {tl("Desktop version"), tl("Full screen UI (when a gamepad is on)"), tl("Full screen UI")};
     return names;
 }
 

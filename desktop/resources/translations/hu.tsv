@@ -79,7 +79,7 @@ The language changes the next time NeoBandit starts.	A nyelv a NeoBandit követk
 App color	Az alkalmazás színe
 Tint the background with the app color	A háttér színezése az alkalmazás színével
 When the app starts	Az alkalmazás indulásakor
-Start in the full screen UI	Indítás a teljes képernyős felületen
+Start in	Indítás módja
 Open the last game when the app starts	Az utolsó játék megnyitása az alkalmazás indulásakor
 Screenshots	Képernyőképek
 Folder for screenshots	A képernyőképek mappája
@@ -458,7 +458,7 @@ By position	Elhelyezkedés szerint
 Button icons	Gombikonok
 Uncapped	Korlátlan
 FPS and speed	FPS és sebesség
-When a gamepad is on	Ha be van kapcsolva egy kontroller
+Full screen UI (when a gamepad is on)	Teljes képernyős felület (ha be van kapcsolva egy kontroller)
 Found	Megvan
 Not needed	Nem kell
 Required	Kötelező

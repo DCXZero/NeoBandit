@@ -79,7 +79,7 @@ The language changes the next time NeoBandit starts.	Limba se schimbă la următ
 App color	Culoarea aplicației
 Tint the background with the app color	Colorează fundalul cu culoarea aplicației
 When the app starts	La pornirea aplicației
-Start in the full screen UI	Pornește în interfața pe tot ecranul
+Start in	Pornește în
 Open the last game when the app starts	Deschide ultimul joc la pornirea aplicației
 Screenshots	Capturi de ecran
 Folder for screenshots	Dosar pentru capturi de ecran
@@ -458,7 +458,7 @@ By position	După poziție
 Button icons	Pictogramele butoanelor
 Uncapped	Nelimitat
 FPS and speed	FPS și viteză
-When a gamepad is on	Când este pornit un controller
+Full screen UI (when a gamepad is on)	Interfață pe tot ecranul (când este pornit un controller)
 Found	Găsit
 Not needed	Nu e necesar
 Required	Obligatoriu
