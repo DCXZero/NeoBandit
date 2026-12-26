@@ -31,6 +31,8 @@
 #include "session.h"
 #include "systemstats.h"
 #include "touchcontrols.h"
+#include "vulkanstarts.h"
+#include "vulkanwindow.h"
 
 namespace libretrodroid { struct VulkanWindow; }
 
@@ -79,8 +81,7 @@ struct Launch {
     std::string path;
     /** Known from the library; null: found from the file. */
     const lemuroid::catalog::GameSystem* system = nullptr;
-    /** Drawn with Vulkan, if the core and the computer can. */
-    bool vulkan = false;
+    GraphicsApi graphicsApi = GraphicsApi::OpenGL;
     /** Vulkan's, by its name; empty: the fastest one. */
     std::string graphicsCard;
     float refreshRate = 60;
@@ -124,7 +125,7 @@ using GetScreen = std::function<Screen(const std::optional<WantedOpenGl>& openGl
 
 /** What the full-screen UI is drawn with while no game runs. */
 struct BigScreenGraphics {
-    bool vulkan = false;
+    GraphicsApi api = GraphicsApi::OpenGL;
     std::string card;
     float refreshRate = 60;
     bool operator==(const BigScreenGraphics&) const = default;
@@ -272,8 +273,8 @@ private:
     std::string fpsText(double seconds, uint32_t emulated, uint32_t pictures, double gameFps);
     void present();
     libretrodroid::Graphics& graphics() const;
-    /** The window, ready for Vulkan with this graphics card; null: it doesn't work here. */
-    std::shared_ptr<const libretrodroid::VulkanWindow> vulkanScreen(const std::string& card);
+    /** The window, ready for Vulkan with this graphics card; null: it's OpenGL's turn. */
+    std::shared_ptr<const libretrodroid::VulkanWindow> vulkanScreen(GraphicsApi api, const std::string& card);
     /** With no game. */
     void runBigScreen();
     bool startBigScreenGraphics();
@@ -306,9 +307,9 @@ private:
     QWindow* surface = nullptr;
     /** Null: it's drawn with Vulkan. */
     std::unique_ptr<QOpenGLContext> context;
-    /** The graphics card Vulkan uses; empty: it doesn't work here. Not known until a game wants it, and
-     *  another one if the user chooses it. */
-    std::optional<std::string> vulkanName;
+    /** The one Vulkan uses. Not known until a game wants it, and another one if the user chooses it. */
+    std::optional<VulkanCard> vulkanHere;
+    VulkanStarts vulkanStarts;
     std::string chosenCard;
     /** The running game's, with what the user changed since. */
     Launch launched;

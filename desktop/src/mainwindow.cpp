@@ -1264,7 +1264,7 @@ void MainWindow::openGame(QString path, const catalog::GameSystem* system, bool 
     launch.extraOptions = options.coreOptions;
     if (!options.frames) launch.prepare = [this](const GameFile& game) { if (game.core->id == "FBNEO") getFbneoCheats(game.fileName, data); };
     launch.touched = touched;
-    launch.vulkan = settings.vulkan();
+    launch.graphicsApi = settings.graphicsApi();
     launch.graphicsCard = settings.graphicsCard().toStdString();
     if (const auto* screen = view->screen(); screen != nullptr && screen->refreshRate() > 0) launch.refreshRate = float(screen->refreshRate());
     launches++;

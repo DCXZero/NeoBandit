@@ -20,7 +20,6 @@ Core	Mag
 Open its games folder:	A játékmappája megnyitása:
 Emulated systems	Emulált rendszerek
 Every system NeoBandit plays, and the core that emulates it.	Minden rendszer, amelyet a NeoBandit futtat, és az azt emuláló mag.
-Video and sound	Kép és hang
 Looking for games	Játékok keresése
 Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Üdvözöl a NeoBandit. Válaszd ki a játékaid mappáját itt: Beállítások, Könyvtár.
 No games were found in your folders. You can add another one in Settings, Library.	Nincs játék a mappáidban. Másikat itt adhatsz hozzá: Beállítások, Könyvtár.
@@ -69,7 +68,6 @@ Search your games	Keresés a játékaid között
 No games with that name	Nincs ilyen nevű játék
 Type	Beírás
 Change	Módosítás
-All games	Minden játék
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	A játékot újra kell indítani. A Vulkant nem támogató magok továbbra is OpenGL-t használnak, a rendszer által választott kártyán.
 Cross	Kereszt
 Circle	Kör
@@ -78,13 +76,11 @@ Triangle	Háromszög
 The language changes the next time NeoBandit starts.	A nyelv a NeoBandit következő indításakor változik meg.
 App color	Az alkalmazás színe
 Tint the background with the app color	A háttér színezése az alkalmazás színével
-When the app starts	Az alkalmazás indulásakor
 Start in	Indítás módja
 Open the last game when the app starts	Az utolsó játék megnyitása az alkalmazás indulásakor
 Screenshots	Képernyőképek
 Folder for screenshots	A képernyőképek mappája
 Use the default folder	Az alapértelmezett mappa használata
-Updates	Frissítések
 Check now	Ellenőrzés most
 Reset all settings	Minden beállítás visszaállítása
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Visszaállítod az összes beállítást, a vezérlését és a rendszerekét is?\n\nA játékmappák, a kedvencek, a játékidő, a mentések és a borítók megmaradnak.
@@ -97,27 +93,19 @@ Choose your games folder	Válaszd ki a játékmappádat
 Look for new games	Új játékok keresése
 Rebuild the library	A könyvtár újraépítése
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	A(z) %1 mappában és a benne lévő mappákban lévő játékokat is megtalálja. A rendszerük nevét viselő mappában lévőket („PSX”, „Dreamcast”, „FBNeo”...) mindig felismeri.
-Artwork	Képek
 Download it as games are shown	Letöltés a játékok megjelenésekor
 Download all artwork	Minden kép letöltése
 Downloading artwork	Képek letöltése
 Download all cheats	Minden csalás letöltése
 Filter and artwork of each system	Rendszerenkénti szűrő és képek
 Filter and artwork	Szűrő és képek
-From other emulators	Más emulátorokból
 Import saves	Mentések importálása
 The other emulator's folder, or a ZIP file	A másik emulátor mappája vagy egy ZIP-fájl
 Import RetroArch artwork	RetroArch-képek importálása
 BIOS files	BIOS-fájlok
-Picture	Kép
-Graphics	Grafika
-Graphics API	Grafikus API
-Automatic	Automatikus
 Graphics card	Videokártya
-Frame rate	Képkockasebesség
 Max FPS	Max. FPS
 Place of the FPS	Az FPS helye
-Sound	Hang
 %1 (not connected)	%1 (nincs csatlakoztatva)
 For Nintendo DS games. They only hear it while you hold L2.	Nintendo DS-játékokhoz. Csak akkor hallják, amíg az L2-t nyomva tartod.
 Games continue from where you left them. What you save inside the game is always kept.	A játékok ott folytatódnak, ahol abbahagytad. Amit a játékban mentesz, mindig megmarad.
@@ -144,7 +132,6 @@ Automatic: player %1	Automatikus: %1. játékos
 Keyboard	Billentyűzet
 Buttons in games	Gombok a játékokban
 Strength	Erősség
-Touch controls	Érintésvezérlés
 Show them when the screen is touched	Megjelenítés a képernyő érintésekor
 Leave empty	Üresen hagyás
 Reset keyboard	Billentyűzet visszaállítása

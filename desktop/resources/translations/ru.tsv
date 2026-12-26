@@ -20,7 +20,6 @@ Core	Ядро
 Open its games folder:	Открыть её папку с играми:
 Emulated systems	Эмулируемые системы
 Every system NeoBandit plays, and the core that emulates it.	Все системы, которые поддерживает NeoBandit, и ядро, которое их эмулирует.
-Video and sound	Видео и звук
 Looking for games	Поиск игр
 Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Добро пожаловать в NeoBandit. Выберите папку с играми в разделе Настройки, Библиотека.
 No games were found in your folders. You can add another one in Settings, Library.	В ваших папках игр не найдено. Добавить другую можно в разделе Настройки, Библиотека.
@@ -69,7 +68,6 @@ Search your games	Поиск по вашим играм
 No games with that name	Нет игр с таким названием
 Type	Ввести
 Change	Изменить
-All games	Все игры
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Требуется перезапуск игры. Ядра без поддержки Vulkan всё равно используют OpenGL на видеокарте, которую выберет система.
 Cross	Крестик
 Circle	Кружок
@@ -78,13 +76,11 @@ Triangle	Треугольник
 The language changes the next time NeoBandit starts.	Язык изменится при следующем запуске NeoBandit.
 App color	Цвет приложения
 Tint the background with the app color	Окрашивать фон в цвет приложения
-When the app starts	При запуске приложения
 Start in	Запускать в
 Open the last game when the app starts	Открывать последнюю игру при запуске приложения
 Screenshots	Снимки экрана
 Folder for screenshots	Папка для снимков экрана
 Use the default folder	Использовать папку по умолчанию
-Updates	Обновления
 Check now	Проверить сейчас
 Reset all settings	Сбросить все настройки
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Вернуть все настройки к значениям по умолчанию, включая управление и системы?\n\nПапки с играми, избранное, время игры, сохранения и обложки останутся.
@@ -97,27 +93,19 @@ Choose your games folder	Выберите папку с играми
 Look for new games	Искать новые игры
 Rebuild the library	Перестроить библиотеку
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Игры в %1 и во вложенных папках тоже находятся. Игры в папке с названием своей системы («PSX», «Dreamcast», «FBNeo»...) распознаются всегда.
-Artwork	Изображения
 Download it as games are shown	Скачивать по мере показа игр
 Download all artwork	Скачать все изображения
 Downloading artwork	Скачивание изображений
 Download all cheats	Скачать все читы
 Filter and artwork of each system	Фильтр и изображения для каждой системы
 Filter and artwork	Фильтр и изображения
-From other emulators	Из других эмуляторов
 Import saves	Импортировать сохранения
 The other emulator's folder, or a ZIP file	Папка другого эмулятора или ZIP-файл
 Import RetroArch artwork	Импортировать изображения RetroArch
 BIOS files	Файлы BIOS
-Picture	Картинка
-Graphics	Графика
-Graphics API	Графический API
-Automatic	Автоматически
 Graphics card	Видеокарта
-Frame rate	Частота кадров
 Max FPS	Макс. FPS
 Place of the FPS	Положение FPS
-Sound	Звук
 %1 (not connected)	%1 (не подключено)
 For Nintendo DS games. They only hear it while you hold L2.	Для игр Nintendo DS. Они слышат его, только пока вы держите L2.
 Games continue from where you left them. What you save inside the game is always kept.	Игры продолжаются с того места, где вы остановились. То, что вы сохраняете в самой игре, остаётся всегда.
@@ -144,7 +132,6 @@ Automatic: player %1	Автоматически: игрок %1
 Keyboard	Клавиатура
 Buttons in games	Кнопки в играх
 Strength	Сила
-Touch controls	Сенсорное управление
 Show them when the screen is touched	Показывать при касании экрана
 Leave empty	Оставить пустым
 Reset keyboard	Сбросить клавиатуру

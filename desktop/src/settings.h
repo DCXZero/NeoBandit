@@ -103,9 +103,9 @@ public:
     /** 0 (low) to 2 (high): how much work HD mode gives the graphics card. */
     int hdQuality() const { return qBound(0, store.value("video/hdQuality", 2).toInt(), 2); }
     void setHdQuality(int quality) { store.setValue("video/hdQuality", quality); }
-    /** Games are drawn with it, those that can; the rest, with OpenGL. */
-    bool vulkan() const { return store.value("video/vulkan", false).toBool(); }
-    void setVulkan(bool on) { store.setValue("video/vulkan", on); }
+    /** With Vulkan, those that can; the rest, with OpenGL. */
+    GraphicsApi graphicsApi() const { return GraphicsApi(qBound(0, store.value("video/graphicsApi").toInt(), 2)); }
+    void setGraphicsApi(GraphicsApi api) { store.setValue("video/graphicsApi", int(api)); }
     /** The graphics card that Vulkan uses, by its name; empty: the fastest one. */
     QString graphicsCard() const { return store.value("video/graphicsCard").toString(); }
     void setGraphicsCard(const QString& name) { setOwn("video/", "graphicsCard", name); }

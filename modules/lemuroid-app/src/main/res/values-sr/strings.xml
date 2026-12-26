@@ -202,7 +202,6 @@
     <string name="fast_forward_audio_names_lower">Тише</string>
     <string name="game_menu_fast_forward_speed">Брзина убрзавања</string>
     <string name="settings_category_library">Библиотека</string>
-    <string name="settings_category_saves">Сачуване игре</string>
     <string name="main_folder_not_set">Није подешено: изаберите где ће бити фасцикла NeoBandit</string>
     <string name="main_folder_setting_title">Фасцикла NeoBandit</string>
     <string name="main_folder_card_title">Направи фасциклу NeoBandit</string>
@@ -525,7 +524,6 @@
     <string name="settings_category_appearance">Изглед</string>
     <string name="settings_category_video_and_sound">Видео и звук</string>
     <string name="settings_category_controls">Контроле</string>
-    <string name="settings_category_more">Још</string>
     <string name="cheats_read_failed">Није могуће прочитати датотеку са варањима за ову игру. Покушајте поново.</string>
     <string name="no_document_picker">Овај уређај нема апликацију за избор датотека или фасцикли.</string>
     <string name="game_toast_save_state_failed">Стање тренутно не може да се сачува</string>
@@ -540,4 +538,16 @@
     <string name="game_menu_restart_message">Игра почиње испочетка. Све што нисте сачували биће изгубљено.</string>
     <string name="core_settings_delete_shader_cache">Избриши кеш шејдера</string>
     <string name="core_settings_shader_cache_empty">Празно</string>
+    <string name="title_all_games">Све игре</string>
+    <string name="settings_category_start">При покретању апликације</string>
+    <string name="settings_category_updates">Ажурирања</string>
+    <string name="settings_category_artwork">Слике</string>
+    <string name="settings_category_other_emulators">Из других емулатора</string>
+    <string name="settings_category_picture">Слика</string>
+    <string name="settings_category_frame_rate">Број слика у секунди</string>
+    <string name="settings_category_sound">Звук</string>
+    <string name="settings_category_touch_controls">Контроле на додир</string>
+    <string name="settings_category_graphics">Графика</string>
+    <string name="settings_title_graphics_api">Графички API</string>
+    <string name="graphics_api_automatic">Аутоматски</string>
 </resources>

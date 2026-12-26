@@ -23,7 +23,7 @@
     <string name="game_page_search_suggestion">Search games</string>
 
     <string name="settings_category_general">General</string>
-    <string name="settings_category_fast_forward">Fast Forward</string>
+    <string name="settings_category_fast_forward">Fast-forward</string>
     <string name="settings_title_fast_forward_speed">Fast-forward speed</string>
     <string name="settings_title_fast_forward_audio">Audio while fast-forwarding</string>
     <string name="settings_title_fast_forward_volume">Fast-forward volume</string>
@@ -58,7 +58,6 @@
     <string name="fast_forward_audio_names_lower">Lower volume</string>
     <string name="game_menu_fast_forward_speed">Fast-forward speed</string>
     <string name="settings_category_library">Library</string>
-    <string name="settings_category_saves">Saves</string>
     <string name="main_folder_not_set">Not set: choose where the NeoBandit folder goes</string>
     <string name="main_folder_setting_title">NeoBandit folder</string>
     <string name="main_folder_card_title">Create NeoBandit folder</string>
@@ -573,9 +572,8 @@
     <string name="touch_buttons_all_systems">All systems</string>
     <string name="touch_buttons_per_system">Per system</string>
     <string name="settings_category_appearance">Appearance</string>
-    <string name="settings_category_video_and_sound">Video and Sound</string>
+    <string name="settings_category_video_and_sound">Video and sound</string>
     <string name="settings_category_controls">Controls</string>
-    <string name="settings_category_more">More</string>
     <string name="cheats_read_failed">Couldn\'t read this game\'s cheats file. Try again.</string>
     <string name="no_document_picker">This device has no app to choose files or folders.</string>
     <string name="game_toast_save_state_failed">Cannot save a state now</string>
@@ -590,4 +588,16 @@
     <string name="game_menu_restart_message">The game starts again. Anything you haven\'t saved will be lost.</string>
     <string name="core_settings_delete_shader_cache">Delete shader cache</string>
     <string name="core_settings_shader_cache_empty">Empty</string>
+    <string name="title_all_games">All games</string>
+    <string name="settings_category_start">When the app starts</string>
+    <string name="settings_category_updates">Updates</string>
+    <string name="settings_category_artwork">Artwork</string>
+    <string name="settings_category_other_emulators">From other emulators</string>
+    <string name="settings_category_picture">Picture</string>
+    <string name="settings_category_frame_rate">Frame rate</string>
+    <string name="settings_category_sound">Sound</string>
+    <string name="settings_category_touch_controls">Touch controls</string>
+    <string name="settings_category_graphics">Graphics</string>
+    <string name="settings_title_graphics_api">Graphics API</string>
+    <string name="graphics_api_automatic">Automatic</string>
 </resources>

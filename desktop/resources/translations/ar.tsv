@@ -20,7 +20,6 @@ Core	النواة
 Open its games folder:	فتح مجلد ألعابه:
 Emulated systems	الأنظمة المحاكاة
 Every system NeoBandit plays, and the core that emulates it.	كل نظام يشغله NeoBandit، والنواة التي تحاكيه.
-Video and sound	الصورة والصوت
 Looking for games	جارٍ البحث عن الألعاب
 Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	مرحبًا بك في NeoBandit. اختر مجلد ألعابك من الإعدادات، المكتبة.
 No games were found in your folders. You can add another one in Settings, Library.	لم يُعثر على ألعاب في مجلداتك. يمكنك إضافة مجلد آخر من الإعدادات، المكتبة.
@@ -69,7 +68,6 @@ Search your games	ابحث في ألعابك
 No games with that name	لا توجد ألعاب بهذا الاسم
 Type	كتابة
 Change	تغيير
-All games	كل الألعاب
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	يتطلب إعادة تشغيل اللعبة. النوى التي لا تدعم Vulkan تستمر في استخدام OpenGL، على البطاقة التي يختارها النظام.
 Cross	علامة ×
 Circle	دائرة
@@ -78,13 +76,11 @@ Triangle	مثلث
 The language changes the next time NeoBandit starts.	تتغير اللغة عند التشغيل القادم لـ NeoBandit.
 App color	لون التطبيق
 Tint the background with the app color	تلوين الخلفية بلون التطبيق
-When the app starts	عند بدء التطبيق
 Start in	البدء في
 Open the last game when the app starts	فتح آخر لعبة عند بدء التطبيق
 Screenshots	لقطات الشاشة
 Folder for screenshots	مجلد لقطات الشاشة
 Use the default folder	استخدام المجلد الافتراضي
-Updates	التحديثات
 Check now	التحقق الآن
 Reset all settings	إعادة ضبط كل الإعدادات
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	إعادة كل الإعدادات إلى قيمها الافتراضية، بما فيها إعدادات التحكم والأنظمة؟\n\nتبقى مجلدات ألعابك والمفضلة ووقت اللعب والحفظ والأغلفة.
@@ -97,27 +93,19 @@ Choose your games folder	اختر مجلد ألعابك
 Look for new games	البحث عن ألعاب جديدة
 Rebuild the library	إعادة بناء المكتبة
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	يُعثر أيضًا على الألعاب في %1 وفي المجلدات داخله. الألعاب في مجلد باسم نظامها ("PSX"، "Dreamcast"، "FBNeo"...) تُعرف دائمًا.
-Artwork	الصور الفنية
 Download it as games are shown	تنزيلها عند عرض الألعاب
 Download all artwork	تنزيل كل الصور
 Downloading artwork	جارٍ تنزيل الصور
 Download all cheats	تنزيل كل أكواد الغش
 Filter and artwork of each system	الفلتر والصور لكل نظام
 Filter and artwork	الفلتر والصور
-From other emulators	من محاكيات أخرى
 Import saves	استيراد الحفظ
 The other emulator's folder, or a ZIP file	مجلد المحاكي الآخر، أو ملف ZIP
 Import RetroArch artwork	استيراد صور RetroArch
 BIOS files	ملفات BIOS
-Picture	الصورة
-Graphics	الرسوميات
-Graphics API	واجهة الرسوميات
-Automatic	تلقائي
 Graphics card	بطاقة الرسوميات
-Frame rate	معدل الإطارات
 Max FPS	أقصى FPS
 Place of the FPS	موضع FPS
-Sound	الصوت
 %1 (not connected)	%1 (غير متصل)
 For Nintendo DS games. They only hear it while you hold L2.	لألعاب Nintendo DS. لا تسمعه إلا أثناء الضغط المطول على L2.
 Games continue from where you left them. What you save inside the game is always kept.	تتابع الألعاب من حيث توقفت. ما تحفظه داخل اللعبة يبقى دائمًا.
@@ -144,7 +132,6 @@ Automatic: player %1	تلقائي: اللاعب %1
 Keyboard	لوحة المفاتيح
 Buttons in games	الأزرار في الألعاب
 Strength	القوة
-Touch controls	أزرار اللمس
 Show them when the screen is touched	إظهارها عند لمس الشاشة
 Leave empty	تركه فارغًا
 Reset keyboard	إعادة ضبط لوحة المفاتيح

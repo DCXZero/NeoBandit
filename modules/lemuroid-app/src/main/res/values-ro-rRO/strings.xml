@@ -190,7 +190,6 @@
     <string name="fast_forward_audio_names_lower">Volum redus</string>
     <string name="game_menu_fast_forward_speed">Viteza derulării rapide</string>
     <string name="settings_category_library">Bibliotecă</string>
-    <string name="settings_category_saves">Salvări</string>
     <string name="main_folder_not_set">Nesetat: alege unde va fi dosarul NeoBandit</string>
     <string name="main_folder_setting_title">Dosarul NeoBandit</string>
     <string name="main_folder_card_title">Creează dosarul NeoBandit</string>
@@ -513,7 +512,6 @@
     <string name="settings_category_appearance">Aspect</string>
     <string name="settings_category_video_and_sound">Video și sunet</string>
     <string name="settings_category_controls">Comenzi</string>
-    <string name="settings_category_more">Mai mult</string>
     <string name="cheats_read_failed">Fișierul de coduri al acestui joc nu a putut fi citit. Încearcă din nou.</string>
     <string name="no_document_picker">Acest dispozitiv nu are o aplicație pentru alegerea fișierelor sau a folderelor.</string>
     <string name="game_toast_save_state_failed">Nu se poate salva o stare acum</string>
@@ -528,4 +526,16 @@
     <string name="game_menu_restart_message">Jocul începe din nou. Tot ce nu ai salvat se va pierde.</string>
     <string name="core_settings_delete_shader_cache">Șterge memoria cache pentru shadere</string>
     <string name="core_settings_shader_cache_empty">Goală</string>
+    <string name="title_all_games">Toate jocurile</string>
+    <string name="settings_category_start">La pornirea aplicației</string>
+    <string name="settings_category_updates">Actualizări</string>
+    <string name="settings_category_artwork">Imagini</string>
+    <string name="settings_category_other_emulators">Din alte emulatoare</string>
+    <string name="settings_category_picture">Imagine</string>
+    <string name="settings_category_frame_rate">Rată de cadre</string>
+    <string name="settings_category_sound">Sunet</string>
+    <string name="settings_category_touch_controls">Comenzi tactile</string>
+    <string name="settings_category_graphics">Grafică</string>
+    <string name="settings_title_graphics_api">API grafic</string>
+    <string name="graphics_api_automatic">Automat</string>
 </resources>

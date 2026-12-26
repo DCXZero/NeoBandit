@@ -20,7 +20,6 @@ Core	Ядро
 Open its games folder:	Відкрити її теку з іграми:
 Emulated systems	Емульовані системи
 Every system NeoBandit plays, and the core that emulates it.	Усі системи, які підтримує NeoBandit, і ядро, що їх емулює.
-Video and sound	Відео та звук
 Looking for games	Пошук ігор
 Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Вітаємо в NeoBandit. Виберіть теку з іграми в розділі Налаштування, Бібліотека.
 No games were found in your folders. You can add another one in Settings, Library.	У ваших теках ігор не знайдено. Додати іншу можна в розділі Налаштування, Бібліотека.
@@ -69,7 +68,6 @@ Search your games	Пошук серед ваших ігор
 No games with that name	Немає ігор із такою назвою
 Type	Ввести
 Change	Змінити
-All games	Усі ігри
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Потрібен перезапуск гри. Ядра без підтримки Vulkan і далі використовують OpenGL на відеокарті, яку вибере система.
 Cross	Хрестик
 Circle	Кружечок
@@ -78,13 +76,11 @@ Triangle	Трикутник
 The language changes the next time NeoBandit starts.	Мова зміниться під час наступного запуску NeoBandit.
 App color	Колір застосунку
 Tint the background with the app color	Забарвлювати тло кольором застосунку
-When the app starts	Під час запуску застосунку
 Start in	Запускати в
 Open the last game when the app starts	Відкривати останню гру під час запуску застосунку
 Screenshots	Знімки екрана
 Folder for screenshots	Тека для знімків екрана
 Use the default folder	Використовувати типову теку
-Updates	Оновлення
 Check now	Перевірити зараз
 Reset all settings	Скинути всі налаштування
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Повернути всі налаштування до типових, зокрема керування та систем?\n\nТеки з іграми, обране, час гри, збереження та обкладинки залишаться.
@@ -97,27 +93,19 @@ Choose your games folder	Виберіть теку з іграми
 Look for new games	Шукати нові ігри
 Rebuild the library	Перебудувати бібліотеку
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Ігри в %1 і в теках усередині теж знаходяться. Ігри в теці з назвою своєї системи («PSX», «Dreamcast», «FBNeo»...) розпізнаються завжди.
-Artwork	Зображення
 Download it as games are shown	Завантажувати в міру показу ігор
 Download all artwork	Завантажити всі зображення
 Downloading artwork	Завантаження зображень
 Download all cheats	Завантажити всі чити
 Filter and artwork of each system	Фільтр і зображення для кожної системи
 Filter and artwork	Фільтр і зображення
-From other emulators	З інших емуляторів
 Import saves	Імпортувати збереження
 The other emulator's folder, or a ZIP file	Тека іншого емулятора або ZIP-файл
 Import RetroArch artwork	Імпортувати зображення RetroArch
 BIOS files	Файли BIOS
-Picture	Картинка
-Graphics	Графіка
-Graphics API	Графічний API
-Automatic	Автоматично
 Graphics card	Відеокарта
-Frame rate	Частота кадрів
 Max FPS	Макс. FPS
 Place of the FPS	Розташування FPS
-Sound	Звук
 %1 (not connected)	%1 (не під'єднано)
 For Nintendo DS games. They only hear it while you hold L2.	Для ігор Nintendo DS. Вони чують його, лише поки ви тримаєте L2.
 Games continue from where you left them. What you save inside the game is always kept.	Ігри продовжуються з місця, де ви зупинилися. Те, що ви зберігаєте в самій грі, залишається завжди.
@@ -144,7 +132,6 @@ Automatic: player %1	Автоматично: гравець %1
 Keyboard	Клавіатура
 Buttons in games	Кнопки в іграх
 Strength	Сила
-Touch controls	Сенсорне керування
 Show them when the screen is touched	Показувати після дотику до екрана
 Leave empty	Залишити порожнім
 Reset keyboard	Скинути клавіатуру

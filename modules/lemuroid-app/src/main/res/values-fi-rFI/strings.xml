@@ -196,7 +196,6 @@
     <string name="fast_forward_audio_names_lower">Hiljaisempi</string>
     <string name="game_menu_fast_forward_speed">Pikakelauksen nopeus</string>
     <string name="settings_category_library">Kirjasto</string>
-    <string name="settings_category_saves">Tallennukset</string>
     <string name="main_folder_not_set">Ei asetettu: valitse NeoBandit-kansion sijainti</string>
     <string name="main_folder_setting_title">NeoBandit-kansio</string>
     <string name="main_folder_card_title">Luo NeoBandit-kansio</string>
@@ -520,7 +519,6 @@
     <string name="settings_category_appearance">Ulkoasu</string>
     <string name="settings_category_video_and_sound">Kuva ja ääni</string>
     <string name="settings_category_controls">Ohjaimet</string>
-    <string name="settings_category_more">Lisää</string>
     <string name="cheats_read_failed">Pelin huijaustiedostoa ei voitu lukea. Yritä uudelleen.</string>
     <string name="no_document_picker">Tässä laitteessa ei ole sovellusta tiedostojen tai kansioiden valitsemiseen.</string>
     <string name="game_toast_save_state_failed">Tilaa ei voi tallentaa nyt</string>
@@ -535,4 +533,16 @@
     <string name="game_menu_restart_message">Peli alkaa alusta. Kaikki tallentamaton menetetään.</string>
     <string name="core_settings_delete_shader_cache">Poista varjostinvälimuisti</string>
     <string name="core_settings_shader_cache_empty">Tyhjä</string>
+    <string name="title_all_games">Kaikki pelit</string>
+    <string name="settings_category_start">Kun sovellus käynnistyy</string>
+    <string name="settings_category_updates">Päivitykset</string>
+    <string name="settings_category_artwork">Kuvat</string>
+    <string name="settings_category_other_emulators">Muista emulaattoreista</string>
+    <string name="settings_category_picture">Kuva</string>
+    <string name="settings_category_frame_rate">Kuvataajuus</string>
+    <string name="settings_category_sound">Ääni</string>
+    <string name="settings_category_touch_controls">Kosketusohjaimet</string>
+    <string name="settings_category_graphics">Grafiikka</string>
+    <string name="settings_title_graphics_api">Grafiikkarajapinta</string>
+    <string name="graphics_api_automatic">Automaattinen</string>
 </resources>

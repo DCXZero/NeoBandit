@@ -20,7 +20,6 @@ Core	ליבה
 Open its games folder:	פתיחת תיקיית המשחקים שלה:
 Emulated systems	מערכות מדומות
 Every system NeoBandit plays, and the core that emulates it.	כל המערכות ש-NeoBandit מריץ, והליבה שמדמה אותן.
-Video and sound	וידאו וקול
 Looking for games	מתבצע חיפוש משחקים
 Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	ברוכים הבאים ל-NeoBandit. בחרו את תיקיית המשחקים שלכם בהגדרות, ספרייה.
 No games were found in your folders. You can add another one in Settings, Library.	לא נמצאו משחקים בתיקיות שלכם. אפשר להוסיף תיקייה אחרת בהגדרות, ספרייה.
@@ -69,7 +68,6 @@ Search your games	חיפוש במשחקים שלכם
 No games with that name	אין משחקים בשם הזה
 Type	הקלדה
 Change	שינוי
-All games	כל המשחקים
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	נדרשת הפעלה מחדש של המשחק. ליבות שלא תומכות ב-Vulkan ממשיכות להשתמש ב-OpenGL, בכרטיס שהמערכת בוחרת.
 Cross	איקס
 Circle	עיגול
@@ -78,13 +76,11 @@ Triangle	משולש
 The language changes the next time NeoBandit starts.	השפה תשתנה בהפעלה הבאה של NeoBandit.
 App color	צבע האפליקציה
 Tint the background with the app color	צביעת הרקע בצבע האפליקציה
-When the app starts	בהפעלת האפליקציה
 Start in	התחלה ב
 Open the last game when the app starts	פתיחת המשחק האחרון בהפעלת האפליקציה
 Screenshots	צילומי מסך
 Folder for screenshots	תיקייה לצילומי מסך
 Use the default folder	שימוש בתיקיית ברירת המחדל
-Updates	עדכונים
 Check now	בדיקה עכשיו
 Reset all settings	איפוס כל ההגדרות
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	להחזיר את כל ההגדרות לברירת המחדל, כולל אלה של הפקדים והמערכות?\n\nתיקיות המשחקים, המועדפים, זמן המשחק, השמירות והעטיפות יישארו.
@@ -97,27 +93,19 @@ Choose your games folder	בחרו את תיקיית המשחקים שלכם
 Look for new games	חיפוש משחקים חדשים
 Rebuild the library	בניית הספרייה מחדש
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	גם משחקים ב-%1 ובתיקיות שבתוכה נמצאים. משחקים בתיקייה בשם המערכת שלהם ("PSX", "Dreamcast", "FBNeo"...) מזוהים תמיד.
-Artwork	תמונות משחק
 Download it as games are shown	הורדה כשמשחקים מוצגים
 Download all artwork	הורדת כל התמונות
 Downloading artwork	מתבצעת הורדת תמונות
 Download all cheats	הורדת כל הצ'יטים
 Filter and artwork of each system	מסנן ותמונות לכל מערכת
 Filter and artwork	מסנן ותמונות
-From other emulators	מאמולטורים אחרים
 Import saves	ייבוא שמירות
 The other emulator's folder, or a ZIP file	התיקייה של האמולטור האחר, או קובץ ZIP
 Import RetroArch artwork	ייבוא התמונות של RetroArch
 BIOS files	קובצי BIOS
-Picture	תמונה
-Graphics	גרפיקה
-Graphics API	API גרפי
-Automatic	אוטומטי
 Graphics card	כרטיס מסך
-Frame rate	קצב פריימים
 Max FPS	FPS מרבי
 Place of the FPS	מיקום ה-FPS
-Sound	קול
 %1 (not connected)	%1 (לא מחובר)
 For Nintendo DS games. They only hear it while you hold L2.	למשחקי Nintendo DS. הם שומעים אותו רק בזמן שמחזיקים את L2.
 Games continue from where you left them. What you save inside the game is always kept.	משחקים ממשיכים מהמקום שבו הפסקתם. מה ששומרים בתוך המשחק נשמר תמיד.
@@ -144,7 +132,6 @@ Automatic: player %1	אוטומטי: שחקן %1
 Keyboard	מקלדת
 Buttons in games	כפתורים במשחקים
 Strength	עוצמה
-Touch controls	פקדי מגע
 Show them when the screen is touched	הצגה בנגיעה במסך
 Leave empty	להשאיר ריק
 Reset keyboard	איפוס המקלדת

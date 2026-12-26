@@ -20,7 +20,6 @@ Core	コア
 Open its games folder:	この機種のゲームフォルダを開く:
 Emulated systems	対応機種
 Every system NeoBandit plays, and the core that emulates it.	NeoBandit で遊べるすべての機種と、そのコアです。
-Video and sound	映像と音声
 Looking for games	ゲームを検索中
 Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	NeoBandit へようこそ。設定のライブラリで、ゲームのフォルダを選んでください。
 No games were found in your folders. You can add another one in Settings, Library.	フォルダにゲームが見つかりませんでした。設定のライブラリで、別のフォルダを追加できます。
@@ -69,7 +68,6 @@ Search your games	ゲームを検索
 No games with that name	その名前のゲームはありません
 Type	入力
 Change	変更
-All games	すべてのゲーム
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	ゲームの再起動が必要です。Vulkan を使えないコアは、システムが選ぶカードで OpenGL を使います。
 Cross	バツ
 Circle	マル
@@ -78,13 +76,11 @@ Triangle	サンカク
 The language changes the next time NeoBandit starts.	言語は次回 NeoBandit を起動したときに変わります。
 App color	アプリの色
 Tint the background with the app color	背景をアプリの色で染める
-When the app starts	アプリの起動時
 Start in	起動時の画面
 Open the last game when the app starts	アプリの起動時に最後のゲームを開く
 Screenshots	スクリーンショット
 Folder for screenshots	スクリーンショットのフォルダ
 Use the default folder	既定のフォルダを使う
-Updates	アップデート
 Check now	今すぐ確認
 Reset all settings	すべての設定をリセット
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	操作と機種の設定も含め、すべての設定を既定に戻しますか？\n\nゲームフォルダ、お気に入り、プレイ時間、セーブ、カバーは残ります。
@@ -97,27 +93,19 @@ Choose your games folder	ゲームフォルダを選択
 Look for new games	新しいゲームを検索
 Rebuild the library	ライブラリを再構築
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	%1 とその中のフォルダにあるゲームも見つかります。機種名のフォルダ（「PSX」「Dreamcast」「FBNeo」など）にあるものは必ず認識されます。
-Artwork	アートワーク
 Download it as games are shown	ゲームの表示に合わせてダウンロード
 Download all artwork	すべてのアートワークをダウンロード
 Downloading artwork	アートワークをダウンロード中
 Download all cheats	すべてのチートをダウンロード
 Filter and artwork of each system	機種ごとのフィルターとアートワーク
 Filter and artwork	フィルターとアートワーク
-From other emulators	ほかのエミュレーターから
 Import saves	セーブをインポート
 The other emulator's folder, or a ZIP file	ほかのエミュレーターのフォルダ、または ZIP ファイル
 Import RetroArch artwork	RetroArch のアートワークをインポート
 BIOS files	BIOS ファイル
-Picture	画面
-Graphics	グラフィック
-Graphics API	グラフィック API
-Automatic	自動
 Graphics card	グラフィックカード
-Frame rate	フレームレート
 Max FPS	最大 FPS
 Place of the FPS	FPS の位置
-Sound	音声
 %1 (not connected)	%1（未接続）
 For Nintendo DS games. They only hear it while you hold L2.	ニンテンドー DS のゲーム用。L2 を押している間だけ聞こえます。
 Games continue from where you left them. What you save inside the game is always kept.	ゲームは前回の続きから始まります。ゲーム内でセーブしたものは常に残ります。
@@ -144,7 +132,6 @@ Automatic: player %1	自動: プレイヤー %1
 Keyboard	キーボード
 Buttons in games	ゲームでのボタン
 Strength	強さ
-Touch controls	タッチ操作
 Show them when the screen is touched	画面に触れたときに表示
 Leave empty	空にする
 Reset keyboard	キーボードをリセット

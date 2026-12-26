@@ -20,7 +20,6 @@ Core	Nucli
 Open its games folder:	Obre la seva carpeta de jocs:
 Emulated systems	Sistemes emulats
 Every system NeoBandit plays, and the core that emulates it.	Tots els sistemes que admet NeoBandit, i el nucli que els emula.
-Video and sound	Vídeo i so
 Looking for games	S'estan cercant jocs
 Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Et donem la benvinguda a NeoBandit. Tria la carpeta amb els teus jocs a Configuració, Biblioteca.
 No games were found in your folders. You can add another one in Settings, Library.	No s'han trobat jocs a les teves carpetes. En pots afegir una altra a Configuració, Biblioteca.
@@ -69,7 +68,6 @@ Search your games	Cerca als teus jocs
 No games with that name	Cap joc amb aquest nom
 Type	Escriu
 Change	Canvia
-All games	Tots els jocs
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Cal reiniciar el joc. Els nuclis que no poden usar Vulkan continuen usant OpenGL, a la targeta que triï el sistema.
 Cross	Creu
 Circle	Cercle
@@ -78,13 +76,11 @@ Triangle	Triangle
 The language changes the next time NeoBandit starts.	La llengua canvia la propera vegada que s'obri NeoBandit.
 App color	Color de l'aplicació
 Tint the background with the app color	Tenyeix el fons amb el color de l'aplicació
-When the app starts	En obrir l'aplicació
 Start in	Inicia en
 Open the last game when the app starts	Obre l'últim joc en iniciar l'aplicació
 Screenshots	Captures de pantalla
 Folder for screenshots	Carpeta de les captures
 Use the default folder	Fes servir la carpeta predeterminada
-Updates	Actualitzacions
 Check now	Comprova-ho ara
 Reset all settings	Restableix tota la configuració
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Vols tornar tota la configuració als valors predeterminats, inclosos els controls i els sistemes?\n\nEs conserven les teves carpetes de jocs, preferits, temps de joc, partides i caràtules.
@@ -97,27 +93,19 @@ Choose your games folder	Tria la teva carpeta de jocs
 Look for new games	Cerca jocs nous
 Rebuild the library	Reconstrueix la biblioteca
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	També es troben els jocs de %1 i de les carpetes de dins d'aquestes. Els d'una carpeta amb el nom del seu sistema ("PSX", "Dreamcast", "FBNeo"...) sempre es reconeixen.
-Artwork	Imatges
 Download it as games are shown	Baixa-les a mesura que es mostren els jocs
 Download all artwork	Baixa totes les imatges
 Downloading artwork	S'estan baixant les imatges
 Download all cheats	Baixa tots els trucs
 Filter and artwork of each system	Filtre i imatges de cada sistema
 Filter and artwork	Filtre i imatges
-From other emulators	D'altres emuladors
 Import saves	Importa partides
 The other emulator's folder, or a ZIP file	La carpeta de l'altre emulador, o un fitxer ZIP
 Import RetroArch artwork	Importa les imatges de RetroArch
 BIOS files	Fitxers BIOS
-Picture	Imatge
-Graphics	Gràfics
-Graphics API	API gràfica
-Automatic	Automàtic
 Graphics card	Targeta gràfica
-Frame rate	Velocitat de fotogrames
 Max FPS	FPS màxims
 Place of the FPS	Posició dels FPS
-Sound	So
 %1 (not connected)	%1 (no connectat)
 For Nintendo DS games. They only hear it while you hold L2.	Per a jocs de Nintendo DS. Només el senten mentre mantens L2.
 Games continue from where you left them. What you save inside the game is always kept.	Els jocs continuen on els vas deixar. El que deses dins del joc sempre es conserva.
@@ -144,7 +132,6 @@ Automatic: player %1	Automàtic: jugador %1
 Keyboard	Teclat
 Buttons in games	Botons als jocs
 Strength	Intensitat
-Touch controls	Controls tàctils
 Show them when the screen is touched	Mostra'ls quan es toca la pantalla
 Leave empty	Deixa-ho buit
 Reset keyboard	Restableix el teclat

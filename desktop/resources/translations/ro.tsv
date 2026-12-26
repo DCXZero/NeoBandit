@@ -20,7 +20,6 @@ Core	Nucleu
 Open its games folder:	Deschide dosarul lui de jocuri:
 Emulated systems	Sisteme emulate
 Every system NeoBandit plays, and the core that emulates it.	Toate sistemele pe care le rulează NeoBandit și nucleul care le emulează.
-Video and sound	Video și sunet
 Looking for games	Se caută jocuri
 Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Bun venit în NeoBandit. Alege dosarul cu jocurile tale în Setări, Bibliotecă.
 No games were found in your folders. You can add another one in Settings, Library.	Nu s-au găsit jocuri în dosarele tale. Poți adăuga altul în Setări, Bibliotecă.
@@ -69,7 +68,6 @@ Search your games	Caută în jocurile tale
 No games with that name	Niciun joc cu acest nume
 Type	Scrie
 Change	Schimbă
-All games	Toate jocurile
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Necesită repornirea jocului. Nucleele care nu pot folosi Vulkan folosesc în continuare OpenGL, pe placa aleasă de sistem.
 Cross	Cruce
 Circle	Cerc
@@ -78,13 +76,11 @@ Triangle	Triunghi
 The language changes the next time NeoBandit starts.	Limba se schimbă la următoarea pornire a NeoBandit.
 App color	Culoarea aplicației
 Tint the background with the app color	Colorează fundalul cu culoarea aplicației
-When the app starts	La pornirea aplicației
 Start in	Pornește în
 Open the last game when the app starts	Deschide ultimul joc la pornirea aplicației
 Screenshots	Capturi de ecran
 Folder for screenshots	Dosar pentru capturi de ecran
 Use the default folder	Folosește dosarul implicit
-Updates	Actualizări
 Check now	Verifică acum
 Reset all settings	Resetează toate setările
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Readuci toate setările la valorile implicite, inclusiv cele ale comenzilor și sistemelor?\n\nDosarele de jocuri, favoritele, timpul de joc, salvările și coperțile se păstrează.
@@ -97,27 +93,19 @@ Choose your games folder	Alege dosarul tău de jocuri
 Look for new games	Caută jocuri noi
 Rebuild the library	Reconstruiește biblioteca
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Sunt găsite și jocurile din %1 și din dosarele aflate în interior. Cele dintr-un dosar cu numele sistemului lor („PSX”, „Dreamcast”, „FBNeo”...) sunt mereu recunoscute.
-Artwork	Imagini
 Download it as games are shown	Descarcă-le când sunt afișate jocurile
 Download all artwork	Descarcă toate imaginile
 Downloading artwork	Se descarcă imaginile
 Download all cheats	Descarcă toate trucurile
 Filter and artwork of each system	Filtru și imagini pentru fiecare sistem
 Filter and artwork	Filtru și imagini
-From other emulators	Din alte emulatoare
 Import saves	Importă salvări
 The other emulator's folder, or a ZIP file	Dosarul celuilalt emulator sau un fișier ZIP
 Import RetroArch artwork	Importă imaginile RetroArch
 BIOS files	Fișiere BIOS
-Picture	Imagine
-Graphics	Grafică
-Graphics API	API grafic
-Automatic	Automat
 Graphics card	Placă grafică
-Frame rate	Rată de cadre
 Max FPS	FPS maxim
 Place of the FPS	Poziția FPS
-Sound	Sunet
 %1 (not connected)	%1 (neconectat)
 For Nintendo DS games. They only hear it while you hold L2.	Pentru jocuri Nintendo DS. Îl aud doar cât timp ții apăsat L2.
 Games continue from where you left them. What you save inside the game is always kept.	Jocurile continuă de unde ai rămas. Ce salvezi în joc se păstrează mereu.
@@ -144,7 +132,6 @@ Automatic: player %1	Automat: jucătorul %1
 Keyboard	Tastatură
 Buttons in games	Butoane în jocuri
 Strength	Intensitate
-Touch controls	Comenzi tactile
 Show them when the screen is touched	Afișează-le la atingerea ecranului
 Leave empty	Lasă gol
 Reset keyboard	Resetează tastatura

@@ -20,7 +20,6 @@ Core	Core
 Open its games folder:	Åbn dets spilmappe:
 Emulated systems	Emulerede systemer
 Every system NeoBandit plays, and the core that emulates it.	Alle systemer, NeoBandit kan spille, og den core, der emulerer dem.
-Video and sound	Billede og lyd
 Looking for games	Leder efter spil
 Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Velkommen til NeoBandit. Vælg mappen med dine spil i Indstillinger, Bibliotek.
 No games were found in your folders. You can add another one in Settings, Library.	Der blev ikke fundet spil i dine mapper. Du kan tilføje en anden i Indstillinger, Bibliotek.
@@ -69,7 +68,6 @@ Search your games	Søg i dine spil
 No games with that name	Ingen spil med det navn
 Type	Skriv
 Change	Skift
-All games	Alle spil
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Kræver, at spillet genstartes. Cores, der ikke kan bruge Vulkan, bruger stadig OpenGL på det kort, systemet vælger.
 Cross	Kryds
 Circle	Cirkel
@@ -78,13 +76,11 @@ Triangle	Trekant
 The language changes the next time NeoBandit starts.	Sproget skifter, næste gang NeoBandit starter.
 App color	Appens farve
 Tint the background with the app color	Ton baggrunden med appens farve
-When the app starts	Når appen starter
 Start in	Start i
 Open the last game when the app starts	Åbn det seneste spil, når appen starter
 Screenshots	Skærmbilleder
 Folder for screenshots	Mappe til skærmbilleder
 Use the default folder	Brug standardmappen
-Updates	Opdateringer
 Check now	Søg nu
 Reset all settings	Nulstil alle indstillinger
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Sæt alle indstillinger tilbage til standard, også styringens og systemernes?\n\nDine spilmapper, favoritter, spilletid, gemte spil og covers beholdes.
@@ -97,27 +93,19 @@ Choose your games folder	Vælg din spilmappe
 Look for new games	Led efter nye spil
 Rebuild the library	Genopbyg biblioteket
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Spil i %1 og i mapper inde i den findes også. Dem i en mappe med navn efter deres system ("PSX", "Dreamcast", "FBNeo"...) genkendes altid.
-Artwork	Billeder
 Download it as games are shown	Hent dem, når spil vises
 Download all artwork	Hent alle billeder
 Downloading artwork	Henter billeder
 Download all cheats	Hent alle snydekoder
 Filter and artwork of each system	Filter og billeder for hvert system
 Filter and artwork	Filter og billeder
-From other emulators	Fra andre emulatorer
 Import saves	Importér gemte spil
 The other emulator's folder, or a ZIP file	Den anden emulators mappe eller en ZIP-fil
 Import RetroArch artwork	Importér billeder fra RetroArch
 BIOS files	BIOS-filer
-Picture	Billede
-Graphics	Grafik
-Graphics API	Grafik-API
-Automatic	Automatisk
 Graphics card	Grafikkort
-Frame rate	Billedhastighed
 Max FPS	Maks. FPS
 Place of the FPS	Placering af FPS
-Sound	Lyd
 %1 (not connected)	%1 (ikke tilsluttet)
 For Nintendo DS games. They only hear it while you hold L2.	Til Nintendo DS-spil. De hører den kun, mens du holder L2.
 Games continue from where you left them. What you save inside the game is always kept.	Spil fortsætter, hvor du slap. Det, du gemmer i selve spillet, beholdes altid.
@@ -144,7 +132,6 @@ Automatic: player %1	Automatisk: spiller %1
 Keyboard	Tastatur
 Buttons in games	Knapper i spil
 Strength	Styrke
-Touch controls	Touch-styring
 Show them when the screen is touched	Vis den, når skærmen berøres
 Leave empty	Lad stå tom
 Reset keyboard	Nulstil tastatur

@@ -202,7 +202,6 @@
     <string name="fast_forward_audio_names_lower">Тихіше</string>
     <string name="game_menu_fast_forward_speed">Швидкість прискорення</string>
     <string name="settings_category_library">Бібліотека</string>
-    <string name="settings_category_saves">Збереження</string>
     <string name="main_folder_not_set">Не задано: виберіть, де буде папка NeoBandit</string>
     <string name="main_folder_setting_title">Папка NeoBandit</string>
     <string name="main_folder_card_title">Створити папку NeoBandit</string>
@@ -525,7 +524,6 @@
     <string name="settings_category_appearance">Вигляд</string>
     <string name="settings_category_video_and_sound">Відео та звук</string>
     <string name="settings_category_controls">Керування</string>
-    <string name="settings_category_more">Більше</string>
     <string name="cheats_read_failed">Не вдалося прочитати файл чітів цієї гри. Спробуйте ще раз.</string>
     <string name="no_document_picker">На цьому пристрої немає застосунку для вибору файлів або папок.</string>
     <string name="game_toast_save_state_failed">Зараз неможливо зберегти стан</string>
@@ -540,4 +538,16 @@
     <string name="game_menu_restart_message">Гра почнеться заново. Усе незбережене буде втрачено.</string>
     <string name="core_settings_delete_shader_cache">Видалити кеш шейдерів</string>
     <string name="core_settings_shader_cache_empty">Порожньо</string>
+    <string name="title_all_games">Усі ігри</string>
+    <string name="settings_category_start">Під час запуску застосунку</string>
+    <string name="settings_category_updates">Оновлення</string>
+    <string name="settings_category_artwork">Зображення</string>
+    <string name="settings_category_other_emulators">З інших емуляторів</string>
+    <string name="settings_category_picture">Картинка</string>
+    <string name="settings_category_frame_rate">Частота кадрів</string>
+    <string name="settings_category_sound">Звук</string>
+    <string name="settings_category_touch_controls">Сенсорне керування</string>
+    <string name="settings_category_graphics">Графіка</string>
+    <string name="settings_title_graphics_api">Графічний API</string>
+    <string name="graphics_api_automatic">Автоматично</string>
 </resources>

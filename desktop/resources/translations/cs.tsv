@@ -20,7 +20,6 @@ Core	Jádro
 Open its games folder:	Otevřít jeho složku s hrami:
 Emulated systems	Emulované systémy
 Every system NeoBandit plays, and the core that emulates it.	Všechny systémy, které NeoBandit umí, a jádro, které je emuluje.
-Video and sound	Obraz a zvuk
 Looking for games	Hledání her
 Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Vítejte v NeoBandit. Složku se svými hrami vyberte v Nastavení, Knihovna.
 No games were found in your folders. You can add another one in Settings, Library.	Ve vašich složkách nebyly nalezeny žádné hry. Další můžete přidat v Nastavení, Knihovna.
@@ -69,7 +68,6 @@ Search your games	Hledat ve vašich hrách
 No games with that name	Žádné hry s tímto názvem
 Type	Psát
 Change	Změnit
-All games	Všechny hry
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Vyžaduje restart hry. Jádra, která neumí Vulkan, dál používají OpenGL na kartě, kterou zvolí systém.
 Cross	Křížek
 Circle	Kolečko
@@ -78,13 +76,11 @@ Triangle	Trojúhelník
 The language changes the next time NeoBandit starts.	Jazyk se změní při příštím spuštění NeoBandit.
 App color	Barva aplikace
 Tint the background with the app color	Zabarvit pozadí barvou aplikace
-When the app starts	Při spuštění aplikace
 Start in	Spustit v
 Open the last game when the app starts	Při spuštění aplikace otevřít poslední hru
 Screenshots	Snímky obrazovky
 Folder for screenshots	Složka pro snímky obrazovky
 Use the default folder	Použít výchozí složku
-Updates	Aktualizace
 Check now	Zkontrolovat nyní
 Reset all settings	Obnovit všechna nastavení
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Vrátit všechna nastavení na výchozí, včetně ovládání a systémů?\n\nVaše složky s hrami, oblíbené, herní čas, uložené pozice a obaly zůstanou zachovány.
@@ -97,27 +93,19 @@ Choose your games folder	Vyberte složku s hrami
 Look for new games	Vyhledat nové hry
 Rebuild the library	Znovu sestavit knihovnu
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Hry v %1 a ve složkách uvnitř se najdou také. Ty ve složce s názvem svého systému („PSX“, „Dreamcast“, „FBNeo“...) se vždy rozpoznají.
-Artwork	Obrázky
 Download it as games are shown	Stahovat při zobrazení her
 Download all artwork	Stáhnout všechny obrázky
 Downloading artwork	Stahování obrázků
 Download all cheats	Stáhnout všechny cheaty
 Filter and artwork of each system	Filtr a obrázky každého systému
 Filter and artwork	Filtr a obrázky
-From other emulators	Z jiných emulátorů
 Import saves	Importovat uložené pozice
 The other emulator's folder, or a ZIP file	Složka jiného emulátoru nebo soubor ZIP
 Import RetroArch artwork	Importovat obrázky z RetroArch
 BIOS files	Soubory BIOS
-Picture	Obraz
-Graphics	Grafika
-Graphics API	Grafické API
-Automatic	Automaticky
 Graphics card	Grafická karta
-Frame rate	Snímková frekvence
 Max FPS	Max. FPS
 Place of the FPS	Umístění FPS
-Sound	Zvuk
 %1 (not connected)	%1 (nepřipojeno)
 For Nintendo DS games. They only hear it while you hold L2.	Pro hry Nintendo DS. Slyší ho, jen když držíte L2.
 Games continue from where you left them. What you save inside the game is always kept.	Hry pokračují tam, kde jste skončili. Co uložíte přímo ve hře, se vždy zachová.
@@ -144,7 +132,6 @@ Automatic: player %1	Automaticky: hráč %1
 Keyboard	Klávesnice
 Buttons in games	Tlačítka ve hrách
 Strength	Síla
-Touch controls	Dotykové ovládání
 Show them when the screen is touched	Zobrazit při dotyku obrazovky
 Leave empty	Nechat prázdné
 Reset keyboard	Obnovit klávesnici

@@ -20,7 +20,6 @@ Core	Језгро
 Open its games folder:	Отвори његову фасциклу са играма:
 Emulated systems	Емулирани системи
 Every system NeoBandit plays, and the core that emulates it.	Сви системи које NeoBandit покреће, и језгро које их емулира.
-Video and sound	Слика и звук
 Looking for games	Тражење игара
 Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Добро дошли у NeoBandit. Изаберите фасциклу са играма у Подешавања, Библиотека.
 No games were found in your folders. You can add another one in Settings, Library.	У вашим фасциклама нема игара. Другу можете додати у Подешавања, Библиотека.
@@ -69,7 +68,6 @@ Search your games	Претражите своје игре
 No games with that name	Нема игара са тим називом
 Type	Унеси
 Change	Промени
-All games	Све игре
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Потребно је поново покренути игру. Језгра која не могу да користе Vulkan и даље користе OpenGL, на картици коју изабере систем.
 Cross	Крстић
 Circle	Круг
@@ -78,13 +76,11 @@ Triangle	Троугао
 The language changes the next time NeoBandit starts.	Језик се мења при следећем покретању програма NeoBandit.
 App color	Боја апликације
 Tint the background with the app color	Обој позадину бојом апликације
-When the app starts	При покретању апликације
 Start in	Покрени у
 Open the last game when the app starts	Отвори последњу игру при покретању апликације
 Screenshots	Снимци екрана
 Folder for screenshots	Фасцикла за снимке екрана
 Use the default folder	Користи подразумевану фасциклу
-Updates	Ажурирања
 Check now	Провери сада
 Reset all settings	Ресетуј сва подешавања
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Вратити сва подешавања на подразумевана, укључујући контроле и системе?\n\nФасцикле са играма, омиљене, време играња, сачуване игре и омоти остају.
@@ -97,27 +93,19 @@ Choose your games folder	Изаберите фасциклу са играма
 Look for new games	Тражи нове игре
 Rebuild the library	Поново изгради библиотеку
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Проналазе се и игре у %1 и у фасциклама унутар ње. Оне у фасцикли са називом свог система („PSX“, „Dreamcast“, „FBNeo“...) увек се препознају.
-Artwork	Слике
 Download it as games are shown	Преузимај их како се игре приказују
 Download all artwork	Преузми све слике
 Downloading artwork	Преузимање слика
 Download all cheats	Преузми све варалице
 Filter and artwork of each system	Филтер и слике за сваки систем
 Filter and artwork	Филтер и слике
-From other emulators	Из других емулатора
 Import saves	Увези сачуване игре
 The other emulator's folder, or a ZIP file	Фасцикла другог емулатора или ZIP датотека
 Import RetroArch artwork	Увези слике из RetroArch-а
 BIOS files	BIOS датотеке
-Picture	Слика
-Graphics	Графика
-Graphics API	Графички API
-Automatic	Аутоматски
 Graphics card	Графичка картица
-Frame rate	Број слика у секунди
 Max FPS	Највише FPS
 Place of the FPS	Положај FPS-а
-Sound	Звук
 %1 (not connected)	%1 (није повезано)
 For Nintendo DS games. They only hear it while you hold L2.	За Nintendo DS игре. Чују га само док држите L2.
 Games continue from where you left them. What you save inside the game is always kept.	Игре се настављају тамо где сте стали. Оно што сачувате у самој игри увек остаје.
@@ -144,7 +132,6 @@ Automatic: player %1	Аутоматски: играч %1
 Keyboard	Тастатура
 Buttons in games	Дугмад у играма
 Strength	Јачина
-Touch controls	Контроле на додир
 Show them when the screen is touched	Прикажи их када се додирне екран
 Leave empty	Остави празно
 Reset keyboard	Ресетуј тастатуру

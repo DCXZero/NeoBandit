@@ -20,7 +20,6 @@ Core	Núcleo
 Open its games folder:	Abrir a pasta de jogos dele:
 Emulated systems	Sistemas emulados
 Every system NeoBandit plays, and the core that emulates it.	Todos os sistemas que o NeoBandit roda, e o núcleo que os emula.
-Video and sound	Vídeo e som
 Looking for games	Procurando jogos
 Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Boas-vindas ao NeoBandit. Escolha a pasta com seus jogos em Configurações, Biblioteca.
 No games were found in your folders. You can add another one in Settings, Library.	Nenhum jogo foi encontrado nas suas pastas. Você pode adicionar outra em Configurações, Biblioteca.
@@ -69,7 +68,6 @@ Search your games	Procure nos seus jogos
 No games with that name	Nenhum jogo com esse nome
 Type	Digitar
 Change	Mudar
-All games	Todos os jogos
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Precisam reiniciar o jogo. Os núcleos que não podem usar Vulkan continuam usando OpenGL, na placa que o sistema escolher.
 Cross	Xis
 Circle	Círculo
@@ -78,13 +76,11 @@ Triangle	Triângulo
 The language changes the next time NeoBandit starts.	O idioma muda na próxima vez que o NeoBandit abrir.
 App color	Cor do aplicativo
 Tint the background with the app color	Tingir o fundo com a cor do aplicativo
-When the app starts	Ao abrir o aplicativo
 Start in	Iniciar em
 Open the last game when the app starts	Abrir o último jogo ao iniciar o aplicativo
 Screenshots	Capturas de tela
 Folder for screenshots	Pasta das capturas de tela
 Use the default folder	Usar a pasta padrão
-Updates	Atualizações
 Check now	Verificar agora
 Reset all settings	Redefinir todas as configurações
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Voltar todas as configurações ao padrão, incluindo as dos controles e dos sistemas?\n\nSuas pastas de jogos, favoritos, tempo de jogo, saves e capas são mantidos.
@@ -97,27 +93,19 @@ Choose your games folder	Escolha sua pasta de jogos
 Look for new games	Procurar novos jogos
 Rebuild the library	Reconstruir a biblioteca
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Jogos em %1, e nas pastas dentro destas, também são encontrados. Os que estão em uma pasta com o nome do sistema ("PSX", "Dreamcast", "FBNeo"...) são sempre reconhecidos.
-Artwork	Imagens
 Download it as games are shown	Baixar conforme os jogos aparecem
 Download all artwork	Baixar todas as imagens
 Downloading artwork	Baixando imagens
 Download all cheats	Baixar todas as trapaças
 Filter and artwork of each system	Filtro e imagens de cada sistema
 Filter and artwork	Filtro e imagens
-From other emulators	De outros emuladores
 Import saves	Importar saves
 The other emulator's folder, or a ZIP file	A pasta do outro emulador, ou um arquivo ZIP
 Import RetroArch artwork	Importar imagens do RetroArch
 BIOS files	Arquivos de BIOS
-Picture	Imagem
-Graphics	Gráficos
-Graphics API	API gráfica
-Automatic	Automático
 Graphics card	Placa de vídeo
-Frame rate	Taxa de quadros
 Max FPS	FPS máximo
 Place of the FPS	Posição do FPS
-Sound	Som
 %1 (not connected)	%1 (não conectado)
 For Nintendo DS games. They only hear it while you hold L2.	Para jogos de Nintendo DS. Eles só ouvem enquanto você segura L2.
 Games continue from where you left them. What you save inside the game is always kept.	Os jogos continuam de onde você parou. O que você salva dentro do jogo é sempre mantido.
@@ -144,7 +132,6 @@ Automatic: player %1	Automático: jogador %1
 Keyboard	Teclado
 Buttons in games	Botões nos jogos
 Strength	Intensidade
-Touch controls	Controles de toque
 Show them when the screen is touched	Mostrar quando a tela é tocada
 Leave empty	Deixar vazio
 Reset keyboard	Redefinir teclado

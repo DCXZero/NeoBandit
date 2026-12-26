@@ -201,7 +201,6 @@
     <string name="fast_forward_audio_names_lower">Snížit hlasitost</string>
     <string name="game_menu_fast_forward_speed">Rychlost zrychlení</string>
     <string name="settings_category_library">Knihovna</string>
-    <string name="settings_category_saves">Uložené hry</string>
     <string name="main_folder_not_set">Nenastaveno: zvolte, kde bude složka NeoBandit</string>
     <string name="main_folder_setting_title">Složka NeoBandit</string>
     <string name="main_folder_card_title">Vytvořit složku NeoBandit</string>
@@ -525,7 +524,6 @@
     <string name="settings_category_appearance">Vzhled</string>
     <string name="settings_category_video_and_sound">Obraz a zvuk</string>
     <string name="settings_category_controls">Ovládání</string>
-    <string name="settings_category_more">Další</string>
     <string name="cheats_read_failed">Soubor s cheaty této hry nelze přečíst. Zkuste to znovu.</string>
     <string name="no_document_picker">Toto zařízení nemá aplikaci pro výběr souborů nebo složek.</string>
     <string name="game_toast_save_state_failed">Stav teď nelze uložit</string>
@@ -540,4 +538,16 @@
     <string name="game_menu_restart_message">Hra začne znovu. Vše, co jste neuložili, bude ztraceno.</string>
     <string name="core_settings_delete_shader_cache">Smazat mezipaměť shaderů</string>
     <string name="core_settings_shader_cache_empty">Prázdná</string>
+    <string name="title_all_games">Všechny hry</string>
+    <string name="settings_category_start">Při spuštění aplikace</string>
+    <string name="settings_category_updates">Aktualizace</string>
+    <string name="settings_category_artwork">Obrázky</string>
+    <string name="settings_category_other_emulators">Z jiných emulátorů</string>
+    <string name="settings_category_picture">Obraz</string>
+    <string name="settings_category_frame_rate">Snímková frekvence</string>
+    <string name="settings_category_sound">Zvuk</string>
+    <string name="settings_category_touch_controls">Dotykové ovládání</string>
+    <string name="settings_category_graphics">Grafika</string>
+    <string name="settings_title_graphics_api">Grafické API</string>
+    <string name="graphics_api_automatic">Automaticky</string>
 </resources>

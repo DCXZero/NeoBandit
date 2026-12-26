@@ -51,7 +51,7 @@ LibretroDroid& engine() { return LibretroDroid::getInstance(); }
 } // namespace
 
 Player::Player(const DataFolder& data, std::string coresFolder, AskSystem ask, GetScreen getScreen)
-        : data(data), coresFolder(std::move(coresFolder)), ask(std::move(ask)), getScreen(std::move(getScreen)) {
+        : data(data), coresFolder(std::move(coresFolder)), ask(std::move(ask)), getScreen(std::move(getScreen)), vulkanStarts(data.vulkanFile()) {
     setObjectName(QStringLiteral("Game"));
     start(QThread::HighPriority);
 }
@@ -585,7 +585,7 @@ void Player::doOpen(const Launch& launch) {
         const auto* system = game->system;
         // Asked for while the core loads.
         ::Environment::getInstance().setUsername(game->core->id == "MELONDS" ? launch.dsUsername : std::string());
-        const auto window = launch.vulkan ? vulkanScreen(launch.graphicsCard) : nullptr;
+        const auto window = vulkanScreen(launch.graphicsApi, launch.graphicsCard);
         engine().useVulkan(window);
         auto extraOptions = launch.extraOptions;
         // It draws with what its option says, which is OpenGL in the app's defaults.
@@ -594,7 +594,7 @@ void Player::doOpen(const Launch& launch) {
                                             play.filterFor(*system), play.autoSave, launch.fromStart, vsync ? refreshRate : 0, [this, &withVulkan] {
             const auto& wanted = ::Environment::getInstance();
             withVulkan = engine().drawsWithVulkan();
-            if (withVulkan) graphicsVendor = *vulkanName;
+            if (withVulkan) graphicsVendor = vulkanHere->name;
             // Also for the cores that can't draw with Vulkan.
             else useScreen(WantedOpenGl {wanted.wantsCoreProfile(), wanted.wantedGLVersion(), !uncapped});
             return std::pair(width, height);
@@ -643,6 +643,12 @@ void Player::doOpen(const Launch& launch) {
         updateFastForward();
     } catch (const std::exception& problem) {
         logLine(std::string("Error: ") + problem.what());
+        vulkanStarts.worked();
+        if (withVulkan && !session && launch.graphicsApi == GraphicsApi::Automatic) {
+            auto withOpenGl = launch;
+            withOpenGl.graphicsApi = GraphicsApi::OpenGL;
+            return doOpen(withOpenGl);
+        }
         emit failed(QString::fromUtf8(problem.what()) + (withVulkan ? "\n\n" + tl("Choosing OpenGL in Settings, Video and sound may help.") : QString()));
         // It says that it stopped.
         if (session) return doClose();
@@ -654,13 +660,17 @@ void Player::doOpen(const Launch& launch) {
     }
 }
 
-std::shared_ptr<const libretrodroid::VulkanWindow> Player::vulkanScreen(const std::string& card) {
-    if (vulkanName == "" && chosenCard == card) return nullptr;
+std::shared_ptr<const libretrodroid::VulkanWindow> Player::vulkanScreen(GraphicsApi api, const std::string& card) {
+    if (std::exchange(chosenCard, card) != card) vulkanHere.reset();
+    const bool automatic = api == GraphicsApi::Automatic;
+    const auto fits = [&] { return !vulkanHere->name.empty() && (!automatic || vulkanHere->good); };
+    if (api == GraphicsApi::OpenGL || (vulkanHere && !fits()) || (automatic && !vulkanStarts.begin())) return nullptr;
     useScreen({});
     auto window = vulkanWindow(surface->winId(), vsync, card);
-    if (!vulkanName || chosenCard != card) vulkanName = vulkanCard(*window);
-    chosenCard = card;
-    return vulkanName->empty() ? nullptr : window;
+    if (!vulkanHere) vulkanHere = vulkanCard(*window);
+    if (fits()) return window;
+    vulkanStarts.worked();
+    return nullptr;
 }
 
 void Player::useScreen(const std::optional<WantedOpenGl>& openGl) {
@@ -709,14 +719,14 @@ void Player::recoverGraphics() {
         unload();
         // Windows takes a few seconds to start the driver again.
         const auto window = vulkanWindow(surface->winId(), vsync, chosenCard);
-        vulkanName = vulkanCard(*window);
-        for (int tries = 0; tries < CRASH_TRIES && vulkanName->empty(); tries++) {
+        vulkanHere = vulkanCard(*window);
+        for (int tries = 0; tries < CRASH_TRIES && vulkanHere->name.empty(); tries++) {
             QThread::msleep(CRASH_WAIT);
-            vulkanName = vulkanCard(*window);
+            vulkanHere = vulkanCard(*window);
         }
-        if (vulkanName->empty()) {
+        if (vulkanHere->name.empty()) {
             // The next game asks again.
-            vulkanName.reset();
+            vulkanHere.reset();
             play.autoSave.onExit = choice;
             emit failed(tl(GRAPHICS_LOST));
             emit stopped(std::chrono::duration_cast<std::chrono::seconds>(played).count());
@@ -779,6 +789,7 @@ void Player::unload() {
     lookAtTouch();
     forgetTexts();
     session.reset();
+    vulkanStarts.worked();
     if (ui) ui->setInGame(false);
     controls->setGame(nullptr, nullptr);
     stats.stop();
@@ -881,13 +892,11 @@ bool Player::startBigScreenGraphics() {
     vsync = QSurfaceFormat::defaultFormat().swapInterval() > 0;
     refreshRate = uiWith.refreshRate;
     uiNew = true;
-    if (uiWith.vulkan) {
-        try {
-            uiWindow = vulkanScreen(uiWith.card);
-            if (uiWindow) uiGraphics = std::make_unique<libretrodroid::VulkanGraphics>(uiWindow.get(), nullptr, false);
-        } catch (const std::exception& problem) {
-            logLine(std::string("No Vulkan for the full-screen UI: ") + problem.what());
-        }
+    try {
+        uiWindow = vulkanScreen(uiWith.api, uiWith.card);
+        if (uiWindow) uiGraphics = std::make_unique<libretrodroid::VulkanGraphics>(uiWindow.get(), nullptr, false);
+    } catch (const std::exception& problem) {
+        logLine(std::string("No Vulkan for the full-screen UI: ") + problem.what());
     }
     if (uiGraphics) return true;
     uiWindow.reset();
@@ -906,6 +915,7 @@ void Player::dropBigScreenGraphics() {
     if (ui) ui->forgetGraphics();
     if (!uiGraphics) return;
     uiGraphics.reset();
+    vulkanStarts.worked();
     uiWindow.reset();
     if (context) context->doneCurrent();
     context.reset();
@@ -943,7 +953,7 @@ void Player::recoverBigScreen() {
     for (int tries = 0; !again && tries <= CRASH_TRIES; tries++) {
         // Windows takes a few seconds to start the driver again.
         QThread::msleep(CRASH_WAIT);
-        vulkanName.reset();
+        vulkanHere.reset();
         if (startBigScreenGraphics()) return;
     }
     ui.reset();
@@ -980,6 +990,7 @@ void Player::present() {
         }
     }
     const auto now = lastPresent = steady_clock::now();
+    if (vulkanStarts.since() && now - *vulkanStarts.since() > std::chrono::seconds(5)) vulkanStarts.worked();
     if (paused || !session) return;
 
     uint32_t emulated = 0, pictures = 0;

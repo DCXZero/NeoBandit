@@ -157,7 +157,7 @@ void BigScreen::stop() {
 
 void BigScreen::sendGraphics() {
     if (!on) return;
-    BigScreenGraphics graphics {window.settings.vulkan(), window.settings.graphicsCard().toStdString(), 60};
+    BigScreenGraphics graphics {window.settings.graphicsApi(), window.settings.graphicsCard().toStdString(), 60};
     if (const auto* screen = window.screen(); screen != nullptr && screen->refreshRate() > 0) graphics.refreshRate = float(screen->refreshRate());
     window.player->startBigScreen(*this, fonts(), graphics);
 }

@@ -15,6 +15,7 @@ import com.swordfish.lemuroid.app.shared.cheats.FbneoCheats
 import com.swordfish.lemuroid.app.shared.coreoptions.CoreOptionsCache
 import com.swordfish.lemuroid.app.shared.coreoptions.DSUsername
 import com.swordfish.lemuroid.app.shared.game.AutomaticControllerDetector
+import com.swordfish.lemuroid.app.shared.game.GraphicsApi
 import com.swordfish.lemuroid.app.shared.game.ShaderChooser
 import com.swordfish.lemuroid.app.shared.input.ButtonRemaps
 import com.swordfish.lemuroid.app.shared.rumble.RumbleManager
@@ -106,6 +107,18 @@ class GameViewModelRetroGameView(
         isTV ||
             landscape
                 ?: (appContext.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE)
+
+    /** NeoBandit: the game is drawn with Vulkan (see [GraphicsApi]). */
+    private var usesVulkan = false
+
+    /** NeoBandit: with an error that Vulkan may have caused. */
+    private var failed = false
+
+    /** NeoBandit: Azahar draws with what its option says, which is OpenGL in the app's defaults. */
+    private fun withGraphicsApi(variables: List<CoreVariable>): List<CoreVariable> {
+        if (!usesVulkan || systemCoreConfig.coreID != CoreID.CITRA) return variables
+        return variables.filter { it.key != CITRA_GRAPHICS } + CoreVariable(CITRA_GRAPHICS, "Vulkan")
+    }
 
     private fun screensLayoutKey(): String? =
         when (systemCoreConfig.coreID) {
@@ -293,6 +306,14 @@ class GameViewModelRetroGameView(
                             gameLoader.coreSavesBackup.update(systemCoreConfig.coreID, restore = false)
                         }
                         detectAutomaticController(loadingState.gameData)
+                        usesVulkan =
+                            withContext(Dispatchers.IO) {
+                                GraphicsApi.usesVulkan(
+                                    appContext,
+                                    settingsManager.graphicsApi(),
+                                    systemCoreConfig.coreID,
+                                )
+                            }
                         val retroViewData =
                             buildRetroViewData(
                                 applicationContext,
@@ -403,7 +424,7 @@ class GameViewModelRetroGameView(
             systemDirectory = gameData.systemDirectory.absolutePath
             savesDirectory = gameData.savesDirectory
             variables =
-                withScreenLayout(gameData.coreVariables.toList(), isLandscape())
+                withGraphicsApi(withScreenLayout(gameData.coreVariables.toList(), isLandscape()))
                     .map { Variable(it.key, it.value) }
                     .toTypedArray()
             saveRAMState = gameData.saveRAMData
@@ -427,6 +448,7 @@ class GameViewModelRetroGameView(
             enableMicrophone = requestMicrophone
             immersiveMode = buildImmersiveModeConfiguration(enableImmersiveMode)
             this.halfFrameRate = halfFrameRate
+            vulkan = usesVulkan
         }
 
     private fun buildImmersiveModeConfiguration(enableImmersiveMode: Boolean): ImmersiveMode? =
@@ -475,8 +497,20 @@ class GameViewModelRetroGameView(
         }
 
         owner.launchOnState(Lifecycle.State.RESUMED) {
+            waitGLEvent<GLRetroView.GLRetroEvents.FrameRendered>()
+            // The core may not have drawn anything yet.
+            delay(5.seconds)
+            if (usesVulkan && !failed) GraphicsApi.worked(appContext, systemCoreConfig.coreID)
+        }
+
+        owner.launchOnState(Lifecycle.State.RESUMED) {
             initializeRumbleFlow()
         }
+    }
+
+    override fun onDestroy(owner: LifecycleOwner) {
+        if (usesVulkan && !failed) GraphicsApi.worked(appContext, systemCoreConfig.coreID)
+        super.onDestroy(owner)
     }
 
     private suspend fun initializeCoreVariablesFlow() {
@@ -484,7 +518,7 @@ class GameViewModelRetroGameView(
             waitRetroGameViewInitialized()
             val options = coreVariablesManager.getOptionsForCore(systemCoreConfig, loadedGameFileName)
             automaticControllerActive = controllerConfigsManager.usesAutomatic(system.id, systemCoreConfig)
-            updateCoreVariables(withScreenLayout(options, landscape ?: isLandscape()))
+            updateCoreVariables(withGraphicsApi(withScreenLayout(options, landscape ?: isLandscape())))
         } catch (e: Exception) {
             Timber.e(e)
         }
@@ -518,6 +552,8 @@ class GameViewModelRetroGameView(
 
     private fun handleRetroViewError(errorCode: Int) {
         Timber.e("Error in GLRetroView $errorCode")
+        // The others are about the game's files, whatever it's drawn with.
+        failed = errorCode == GLRetroView.ERROR_GENERIC
         val gameLoaderError =
             when (errorCode) {
                 GLRetroView.ERROR_GL_NOT_COMPATIBLE -> GameLoaderError.GLIncompatible
@@ -568,6 +604,9 @@ class GameViewModelRetroGameView(
 
 /** NeoBandit: Azahar's screens layout core option. */
 private const val CITRA_LAYOUT = "citra_layout_option"
+
+/** NeoBandit: Azahar's graphics API core option. */
+private const val CITRA_GRAPHICS = "citra_graphics_api"
 
 /** NeoBandit: melonDS DS's first and second screens layouts. */
 private const val DS_LAYOUT1 = "melonds_screen_layout1"

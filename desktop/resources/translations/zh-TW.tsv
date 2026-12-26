@@ -20,7 +20,6 @@ Core	核心
 Open its games folder:	開啟它的遊戲資料夾：
 Emulated systems	支援的機種
 Every system NeoBandit plays, and the core that emulates it.	NeoBandit 能執行的所有機種，以及模擬它們的核心。
-Video and sound	影像和聲音
 Looking for games	正在尋找遊戲
 Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	歡迎使用 NeoBandit。請在「設定」的「遊戲庫」中選擇遊戲所在的資料夾。
 No games were found in your folders. You can add another one in Settings, Library.	在你的資料夾中找不到遊戲。可以在「設定」的「遊戲庫」中新增其他資料夾。
@@ -69,7 +68,6 @@ Search your games	搜尋你的遊戲
 No games with that name	沒有這個名稱的遊戲
 Type	輸入
 Change	變更
-All games	所有遊戲
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	需要重新啟動遊戲。無法使用 Vulkan 的核心仍使用 OpenGL，並在系統選擇的顯示卡上執行。
 Cross	叉
 Circle	圓圈
@@ -78,13 +76,11 @@ Triangle	三角
 The language changes the next time NeoBandit starts.	語言會在下次啟動 NeoBandit 時變更。
 App color	應用程式顏色
 Tint the background with the app color	以應用程式顏色為背景著色
-When the app starts	應用程式啟動時
 Start in	啟動介面
 Open the last game when the app starts	應用程式啟動時開啟上次的遊戲
 Screenshots	螢幕截圖
 Folder for screenshots	螢幕截圖資料夾
 Use the default folder	使用預設資料夾
-Updates	更新
 Check now	立即檢查
 Reset all settings	重設所有設定
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	將所有設定還原為預設值，包括控制和機種的設定？\n\n遊戲資料夾、我的最愛、遊戲時間、存檔和封面都會保留。
@@ -97,27 +93,19 @@ Choose your games folder	選擇你的遊戲資料夾
 Look for new games	尋找新遊戲
 Rebuild the library	重建遊戲庫
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	%1 及其子資料夾中的遊戲也會被找到。放在以機種命名的資料夾（「PSX」、「Dreamcast」、「FBNeo」等）中的遊戲一定能辨識。
-Artwork	圖片素材
 Download it as games are shown	顯示遊戲時下載
 Download all artwork	下載所有圖片
 Downloading artwork	正在下載圖片
 Download all cheats	下載所有金手指
 Filter and artwork of each system	每個機種的濾鏡和圖片
 Filter and artwork	濾鏡和圖片
-From other emulators	來自其他模擬器
 Import saves	匯入存檔
 The other emulator's folder, or a ZIP file	其他模擬器的資料夾，或 ZIP 檔案
 Import RetroArch artwork	匯入 RetroArch 的圖片
 BIOS files	BIOS 檔案
-Picture	畫面
-Graphics	圖形
-Graphics API	圖形 API
-Automatic	自動
 Graphics card	顯示卡
-Frame rate	畫面更新率
 Max FPS	最大 FPS
 Place of the FPS	FPS 位置
-Sound	聲音
 %1 (not connected)	%1（未連接）
 For Nintendo DS games. They only hear it while you hold L2.	用於 Nintendo DS 遊戲。只有按住 L2 時遊戲才聽得到。
 Games continue from where you left them. What you save inside the game is always kept.	遊戲會從上次離開的地方繼續。你在遊戲內儲存的內容一律保留。
@@ -144,7 +132,6 @@ Automatic: player %1	自動：玩家 %1
 Keyboard	鍵盤
 Buttons in games	遊戲中的按鍵
 Strength	強度
-Touch controls	觸控按鍵
 Show them when the screen is touched	觸碰螢幕時顯示
 Leave empty	留空
 Reset keyboard	重設鍵盤

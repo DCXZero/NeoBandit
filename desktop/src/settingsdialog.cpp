@@ -474,7 +474,7 @@ QComboBox* SettingsDialog::graphicsCardChoice() {
     std::vector<std::pair<QVariant, QString>> all {{QString(), tl("Automatic")}};
     if (!chosen.isEmpty()) all.emplace_back(chosen, chosen);
     auto* box = choice(all, chosen, [this](const QVariant& name) { settings.setGraphicsCard(name.toString()); });
-    box->setEnabled(settings.vulkan());
+    box->setEnabled(settings.graphicsApi() != GraphicsApi::OpenGL);
     QThreadPool::globalInstance()->start([box = QPointer(box)] {
         QStringList names;
         for (const auto& name : graphicsCards()) names << QString::fromStdString(name);
@@ -499,9 +499,9 @@ QWidget* SettingsDialog::videoPage() {
     picture->note(text("settings_description_immersive_mode") + ".");
     auto* graphics = new Card(tl("Graphics"));
     auto* card = graphicsCardChoice();
-    graphics->row(tl("Graphics API"), choice({{false, "OpenGL"}, {true, "Vulkan"}}, settings.vulkan(), [this, card](const QVariant& on) {
-        settings.setVulkan(on.toBool());
-        card->setEnabled(on.toBool());
+    graphics->row(tl("Graphics API"), choice({{0, tl("Automatic")}, {1, "OpenGL"}, {2, "Vulkan"}}, int(settings.graphicsApi()), [this, card](const QVariant& api) {
+        settings.setGraphicsApi(GraphicsApi(api.toInt()));
+        card->setEnabled(settings.graphicsApi() != GraphicsApi::OpenGL);
     }));
     graphics->row(tl("Graphics card"), card);
     graphics->note(tl("They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses."));

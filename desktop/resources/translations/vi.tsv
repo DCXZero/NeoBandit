@@ -20,7 +20,6 @@ Core	Lõi
 Open its games folder:	Mở thư mục trò chơi của hệ máy:
 Emulated systems	Các hệ máy được giả lập
 Every system NeoBandit plays, and the core that emulates it.	Mọi hệ máy NeoBandit chơi được, và lõi giả lập chúng.
-Video and sound	Hình ảnh và âm thanh
 Looking for games	Đang tìm trò chơi
 Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Chào mừng đến với NeoBandit. Chọn thư mục chứa trò chơi trong Cài đặt, Thư viện.
 No games were found in your folders. You can add another one in Settings, Library.	Không tìm thấy trò chơi trong các thư mục của bạn. Bạn có thể thêm thư mục khác trong Cài đặt, Thư viện.
@@ -69,7 +68,6 @@ Search your games	Tìm trong trò chơi của bạn
 No games with that name	Không có trò chơi nào tên này
 Type	Nhập
 Change	Thay đổi
-All games	Tất cả trò chơi
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Cần khởi động lại trò chơi. Lõi không dùng được Vulkan vẫn dùng OpenGL, trên card do hệ thống chọn.
 Cross	Chữ thập
 Circle	Tròn
@@ -78,13 +76,11 @@ Triangle	Tam giác
 The language changes the next time NeoBandit starts.	Ngôn ngữ sẽ đổi vào lần khởi động NeoBandit tiếp theo.
 App color	Màu ứng dụng
 Tint the background with the app color	Nhuộm nền bằng màu ứng dụng
-When the app starts	Khi mở ứng dụng
 Start in	Khởi động ở
 Open the last game when the app starts	Mở trò chơi gần nhất khi mở ứng dụng
 Screenshots	Ảnh chụp màn hình
 Folder for screenshots	Thư mục ảnh chụp màn hình
 Use the default folder	Dùng thư mục mặc định
-Updates	Cập nhật
 Check now	Kiểm tra ngay
 Reset all settings	Đặt lại mọi cài đặt
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Đưa mọi cài đặt về mặc định, kể cả của điều khiển và hệ máy?\n\nThư mục trò chơi, mục yêu thích, thời gian chơi, bản lưu và ảnh bìa vẫn được giữ.
@@ -97,27 +93,19 @@ Choose your games folder	Chọn thư mục trò chơi của bạn
 Look for new games	Tìm trò chơi mới
 Rebuild the library	Dựng lại thư viện
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Trò chơi trong %1 và các thư mục con cũng được tìm thấy. Trò chơi trong thư mục mang tên hệ máy (“PSX”, “Dreamcast”, “FBNeo”...) luôn được nhận ra.
-Artwork	Hình minh họa
 Download it as games are shown	Tải xuống khi trò chơi được hiển thị
 Download all artwork	Tải xuống mọi hình
 Downloading artwork	Đang tải hình xuống
 Download all cheats	Tải xuống mọi mã gian lận
 Filter and artwork of each system	Bộ lọc và hình của từng hệ máy
 Filter and artwork	Bộ lọc và hình
-From other emulators	Từ trình giả lập khác
 Import saves	Nhập bản lưu
 The other emulator's folder, or a ZIP file	Thư mục của trình giả lập khác, hoặc tệp ZIP
 Import RetroArch artwork	Nhập hình của RetroArch
 BIOS files	Tệp BIOS
-Picture	Hình
-Graphics	Đồ họa
-Graphics API	API đồ họa
-Automatic	Tự động
 Graphics card	Card đồ họa
-Frame rate	Tốc độ khung hình
 Max FPS	FPS tối đa
 Place of the FPS	Vị trí FPS
-Sound	Âm thanh
 %1 (not connected)	%1 (chưa kết nối)
 For Nintendo DS games. They only hear it while you hold L2.	Cho trò chơi Nintendo DS. Chúng chỉ nghe khi bạn giữ L2.
 Games continue from where you left them. What you save inside the game is always kept.	Trò chơi tiếp tục từ chỗ bạn dừng. Những gì bạn lưu trong trò chơi luôn được giữ.
@@ -144,7 +132,6 @@ Automatic: player %1	Tự động: người chơi %1
 Keyboard	Bàn phím
 Buttons in games	Nút trong trò chơi
 Strength	Độ mạnh
-Touch controls	Nút cảm ứng
 Show them when the screen is touched	Hiện khi chạm vào màn hình
 Leave empty	Để trống
 Reset keyboard	Đặt lại bàn phím

@@ -20,7 +20,6 @@ Core	Cœur
 Open its games folder:	Ouvrir son dossier de jeux :
 Emulated systems	Systèmes émulés
 Every system NeoBandit plays, and the core that emulates it.	Tous les systèmes pris en charge par NeoBandit, et le cœur qui les émule.
-Video and sound	Vidéo et son
 Looking for games	Recherche de jeux
 Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Bienvenue dans NeoBandit. Choisissez le dossier de vos jeux dans Paramètres, Bibliothèque.
 No games were found in your folders. You can add another one in Settings, Library.	Aucun jeu trouvé dans vos dossiers. Vous pouvez en ajouter un autre dans Paramètres, Bibliothèque.
@@ -69,7 +68,6 @@ Search your games	Rechercher dans vos jeux
 No games with that name	Aucun jeu de ce nom
 Type	Taper
 Change	Modifier
-All games	Tous les jeux
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Nécessitent un redémarrage du jeu. Les cœurs qui ne peuvent pas utiliser Vulkan utilisent toujours OpenGL, sur la carte choisie par le système.
 Cross	Croix
 Circle	Rond
@@ -78,13 +76,11 @@ Triangle	Triangle
 The language changes the next time NeoBandit starts.	La langue changera au prochain démarrage de NeoBandit.
 App color	Couleur de l'application
 Tint the background with the app color	Teinter le fond avec la couleur de l'application
-When the app starts	Au démarrage de l'application
 Start in	Démarrer dans
 Open the last game when the app starts	Ouvrir le dernier jeu au démarrage de l'application
 Screenshots	Captures d'écran
 Folder for screenshots	Dossier des captures d'écran
 Use the default folder	Utiliser le dossier par défaut
-Updates	Mises à jour
 Check now	Vérifier maintenant
 Reset all settings	Réinitialiser tous les paramètres
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Remettre tous les paramètres par défaut, y compris ceux des commandes et des systèmes ?\n\nVos dossiers de jeux, favoris, temps de jeu, sauvegardes et jaquettes sont conservés.
@@ -97,27 +93,19 @@ Choose your games folder	Choisissez votre dossier de jeux
 Look for new games	Chercher de nouveaux jeux
 Rebuild the library	Reconstruire la bibliothèque
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Les jeux dans %1, et dans les dossiers à l'intérieur de ceux-ci, sont aussi trouvés. Ceux d'un dossier portant le nom de leur système (« PSX », « Dreamcast », « FBNeo »...) sont toujours reconnus.
-Artwork	Illustrations
 Download it as games are shown	Les télécharger à l'affichage des jeux
 Download all artwork	Télécharger toutes les illustrations
 Downloading artwork	Téléchargement des illustrations
 Download all cheats	Télécharger tous les codes
 Filter and artwork of each system	Filtre et illustrations de chaque système
 Filter and artwork	Filtre et illustrations
-From other emulators	D'autres émulateurs
 Import saves	Importer des sauvegardes
 The other emulator's folder, or a ZIP file	Le dossier de l'autre émulateur, ou un fichier ZIP
 Import RetroArch artwork	Importer les illustrations de RetroArch
 BIOS files	Fichiers BIOS
-Picture	Image
-Graphics	Graphismes
-Graphics API	API graphique
-Automatic	Automatique
 Graphics card	Carte graphique
-Frame rate	Fréquence d'images
 Max FPS	FPS maximum
 Place of the FPS	Position des FPS
-Sound	Son
 %1 (not connected)	%1 (non connecté)
 For Nintendo DS games. They only hear it while you hold L2.	Pour les jeux Nintendo DS. Ils ne l'entendent que lorsque vous maintenez L2.
 Games continue from where you left them. What you save inside the game is always kept.	Les jeux reprennent là où vous les avez laissés. Ce que vous sauvegardez dans le jeu est toujours conservé.
@@ -144,7 +132,6 @@ Automatic: player %1	Automatique : joueur %1
 Keyboard	Clavier
 Buttons in games	Boutons dans les jeux
 Strength	Intensité
-Touch controls	Commandes tactiles
 Show them when the screen is touched	Les afficher quand l'écran est touché
 Leave empty	Laisser vide
 Reset keyboard	Réinitialiser le clavier

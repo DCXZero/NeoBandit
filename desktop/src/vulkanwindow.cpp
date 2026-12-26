@@ -58,12 +58,12 @@ std::shared_ptr<const VulkanWindow> vulkanWindow(unsigned long long id, bool vsy
     return result;
 }
 
-std::string vulkanCard(const VulkanWindow& window) {
+VulkanCard vulkanCard(const VulkanWindow& window) {
     try {
         const libretrodroid::VulkanDevice tried(&window, nullptr, false);
         VkPhysicalDeviceProperties about {};
         tried.vk.vkGetPhysicalDeviceProperties(tried.gpu, &about);
-        return about.deviceName;
+        return {about.deviceName, tried.isGood()};
     } catch (const std::exception& problem) {
         logLine(std::string("No Vulkan here: ") + problem.what());
         return {};

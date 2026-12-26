@@ -202,7 +202,6 @@
     <string name="fast_forward_audio_names_lower">Volume réduit</string>
     <string name="game_menu_fast_forward_speed">Vitesse d’avance rapide</string>
     <string name="settings_category_library">Bibliothèque</string>
-    <string name="settings_category_saves">Sauvegardes</string>
     <string name="main_folder_not_set">Non défini: choisissez l’emplacement du dossier NeoBandit</string>
     <string name="main_folder_setting_title">Dossier NeoBandit</string>
     <string name="main_folder_card_title">Créer le dossier NeoBandit</string>
@@ -525,7 +524,6 @@
     <string name="settings_category_appearance">Apparence</string>
     <string name="settings_category_video_and_sound">Vidéo et son</string>
     <string name="settings_category_controls">Commandes</string>
-    <string name="settings_category_more">Plus</string>
     <string name="cheats_read_failed">Impossible de lire le fichier de codes de triche de ce jeu. Réessayez.</string>
     <string name="no_document_picker">Cet appareil n\'a aucune application pour choisir des fichiers ou des dossiers.</string>
     <string name="game_toast_save_state_failed">Impossible d\'enregistrer un état maintenant</string>
@@ -540,4 +538,16 @@
     <string name="game_menu_restart_message">Le jeu va recommencer. Tout ce que vous n\'avez pas sauvegardé sera perdu.</string>
     <string name="core_settings_delete_shader_cache">Supprimer le cache des shaders</string>
     <string name="core_settings_shader_cache_empty">Vide</string>
+    <string name="title_all_games">Tous les jeux</string>
+    <string name="settings_category_start">Au démarrage de l\'application</string>
+    <string name="settings_category_updates">Mises à jour</string>
+    <string name="settings_category_artwork">Illustrations</string>
+    <string name="settings_category_other_emulators">D\'autres émulateurs</string>
+    <string name="settings_category_picture">Image</string>
+    <string name="settings_category_frame_rate">Fréquence d\'images</string>
+    <string name="settings_category_sound">Son</string>
+    <string name="settings_category_touch_controls">Commandes tactiles</string>
+    <string name="settings_category_graphics">Graphismes</string>
+    <string name="settings_title_graphics_api">API graphique</string>
+    <string name="graphics_api_automatic">Automatique</string>
 </resources>

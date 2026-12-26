@@ -203,7 +203,6 @@
     <string name="fast_forward_audio_names_lower">音量を下げる</string>
     <string name="game_menu_fast_forward_speed">早送りの速度</string>
     <string name="settings_category_library">ライブラリ</string>
-    <string name="settings_category_saves">セーブデータ</string>
     <string name="main_folder_not_set">未設定です：NeoBandit フォルダの場所を選んでください</string>
     <string name="main_folder_setting_title">NeoBandit フォルダ</string>
     <string name="main_folder_card_title">NeoBandit フォルダを作成</string>
@@ -526,7 +525,6 @@
     <string name="settings_category_appearance">外観</string>
     <string name="settings_category_video_and_sound">映像とサウンド</string>
     <string name="settings_category_controls">操作</string>
-    <string name="settings_category_more">その他</string>
     <string name="cheats_read_failed">このゲームのチートファイルを読み込めませんでした。もう一度お試しください。</string>
     <string name="no_document_picker">この端末にはファイルやフォルダを選択するアプリがありません。</string>
     <string name="game_toast_save_state_failed">今はステートを保存できません</string>
@@ -541,4 +539,16 @@
     <string name="game_menu_restart_message">ゲームを最初から起動します。保存していない進行状況は失われます。</string>
     <string name="core_settings_delete_shader_cache">シェーダーキャッシュを削除</string>
     <string name="core_settings_shader_cache_empty">空</string>
+    <string name="title_all_games">すべてのゲーム</string>
+    <string name="settings_category_start">アプリの起動時</string>
+    <string name="settings_category_updates">アップデート</string>
+    <string name="settings_category_artwork">アートワーク</string>
+    <string name="settings_category_other_emulators">ほかのエミュレーターから</string>
+    <string name="settings_category_picture">画面</string>
+    <string name="settings_category_frame_rate">フレームレート</string>
+    <string name="settings_category_sound">音声</string>
+    <string name="settings_category_touch_controls">タッチ操作</string>
+    <string name="settings_category_graphics">グラフィック</string>
+    <string name="settings_title_graphics_api">グラフィック API</string>
+    <string name="graphics_api_automatic">自動</string>
 </resources>

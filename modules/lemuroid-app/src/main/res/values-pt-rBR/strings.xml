@@ -202,7 +202,6 @@
     <string name="fast_forward_audio_names_lower">Volume baixo</string>
     <string name="game_menu_fast_forward_speed">Velocidade do avanço rápido</string>
     <string name="settings_category_library">Biblioteca</string>
-    <string name="settings_category_saves">Saves</string>
     <string name="main_folder_not_set">Não definida: escolha onde fica a pasta NeoBandit</string>
     <string name="main_folder_setting_title">Pasta NeoBandit</string>
     <string name="main_folder_card_title">Criar a pasta NeoBandit</string>
@@ -525,7 +524,6 @@
     <string name="settings_category_appearance">Aparência</string>
     <string name="settings_category_video_and_sound">Vídeo e som</string>
     <string name="settings_category_controls">Controles</string>
-    <string name="settings_category_more">Mais</string>
     <string name="cheats_read_failed">Não foi possível ler o arquivo de trapaças deste jogo. Tente novamente.</string>
     <string name="no_document_picker">Este dispositivo não tem um app para escolher arquivos ou pastas.</string>
     <string name="game_toast_save_state_failed">Não é possível salvar um estado agora</string>
@@ -540,4 +538,16 @@
     <string name="game_menu_restart_message">O jogo vai recomeçar. Tudo o que você não salvou será perdido.</string>
     <string name="core_settings_delete_shader_cache">Excluir o cache de shaders</string>
     <string name="core_settings_shader_cache_empty">Vazio</string>
+    <string name="title_all_games">Todos os jogos</string>
+    <string name="settings_category_start">Ao abrir o aplicativo</string>
+    <string name="settings_category_updates">Atualizações</string>
+    <string name="settings_category_artwork">Imagens</string>
+    <string name="settings_category_other_emulators">De outros emuladores</string>
+    <string name="settings_category_picture">Imagem</string>
+    <string name="settings_category_frame_rate">Taxa de quadros</string>
+    <string name="settings_category_sound">Som</string>
+    <string name="settings_category_touch_controls">Controles de toque</string>
+    <string name="settings_category_graphics">Gráficos</string>
+    <string name="settings_title_graphics_api">API gráfica</string>
+    <string name="graphics_api_automatic">Automático</string>
 </resources>

@@ -20,7 +20,6 @@ Core	Çekirdek
 Open its games folder:	Oyun klasörünü aç:
 Emulated systems	Emüle edilen sistemler
 Every system NeoBandit plays, and the core that emulates it.	NeoBandit'in çalıştırdığı tüm sistemler ve onları emüle eden çekirdek.
-Video and sound	Görüntü ve ses
 Looking for games	Oyunlar aranıyor
 Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	NeoBandit'e hoş geldin. Oyunlarının klasörünü Ayarlar, Kitaplık bölümünden seç.
 No games were found in your folders. You can add another one in Settings, Library.	Klasörlerinde oyun bulunamadı. Ayarlar, Kitaplık bölümünden başka bir klasör ekleyebilirsin.
@@ -69,7 +68,6 @@ Search your games	Oyunlarında ara
 No games with that name	Bu adda oyun yok
 Type	Yaz
 Change	Değiştir
-All games	Tüm oyunlar
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Oyunun yeniden başlatılması gerekir. Vulkan kullanamayan çekirdekler, sistemin seçtiği kartta OpenGL kullanmayı sürdürür.
 Cross	Çarpı
 Circle	Daire
@@ -78,13 +76,11 @@ Triangle	Üçgen
 The language changes the next time NeoBandit starts.	Dil, NeoBandit bir sonraki açılışında değişir.
 App color	Uygulama rengi
 Tint the background with the app color	Arka planı uygulama rengiyle renklendir
-When the app starts	Uygulama açılırken
 Start in	Başlangıç arayüzü
 Open the last game when the app starts	Uygulama açılırken son oyunu aç
 Screenshots	Ekran görüntüleri
 Folder for screenshots	Ekran görüntüsü klasörü
 Use the default folder	Varsayılan klasörü kullan
-Updates	Güncellemeler
 Check now	Şimdi denetle
 Reset all settings	Tüm ayarları sıfırla
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Kontrollerin ve sistemlerin ayarları dahil tüm ayarlar varsayılana dönsün mü?\n\nOyun klasörlerin, favorilerin, oynama süren, kayıtların ve kapakların korunur.
@@ -97,27 +93,19 @@ Choose your games folder	Oyun klasörünü seç
 Look for new games	Yeni oyun ara
 Rebuild the library	Kitaplığı yeniden oluştur
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	%1 klasöründeki ve onun içindeki klasörlerdeki oyunlar da bulunur. Sisteminin adını taşıyan klasördekiler (“PSX”, “Dreamcast”, “FBNeo”...) her zaman tanınır.
-Artwork	Resimler
 Download it as games are shown	Oyunlar gösterildikçe indir
 Download all artwork	Tüm resimleri indir
 Downloading artwork	Resimler indiriliyor
 Download all cheats	Tüm hileleri indir
 Filter and artwork of each system	Her sistemin filtresi ve resimleri
 Filter and artwork	Filtre ve resimler
-From other emulators	Diğer emülatörlerden
 Import saves	Kayıtları içe aktar
 The other emulator's folder, or a ZIP file	Diğer emülatörün klasörü veya bir ZIP dosyası
 Import RetroArch artwork	RetroArch resimlerini içe aktar
 BIOS files	BIOS dosyaları
-Picture	Görüntü
-Graphics	Grafik
-Graphics API	Grafik API'si
-Automatic	Otomatik
 Graphics card	Ekran kartı
-Frame rate	Kare hızı
 Max FPS	En yüksek FPS
 Place of the FPS	FPS konumu
-Sound	Ses
 %1 (not connected)	%1 (bağlı değil)
 For Nintendo DS games. They only hear it while you hold L2.	Nintendo DS oyunları için. Yalnızca L2 basılıyken duyarlar.
 Games continue from where you left them. What you save inside the game is always kept.	Oyunlar kaldığın yerden devam eder. Oyunun içinde kaydettiklerin her zaman korunur.
@@ -144,7 +132,6 @@ Automatic: player %1	Otomatik: oyuncu %1
 Keyboard	Klavye
 Buttons in games	Oyunlardaki düğmeler
 Strength	Güç
-Touch controls	Dokunmatik kontroller
 Show them when the screen is touched	Ekrana dokunulunca göster
 Leave empty	Boş bırak
 Reset keyboard	Klavyeyi sıfırla

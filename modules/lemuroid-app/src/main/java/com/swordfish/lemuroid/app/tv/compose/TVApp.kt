@@ -118,7 +118,7 @@ internal enum class TVSection(
     val label: Int,
 ) {
     HOME(R.string.title_home),
-    GAMES(R.string.title_games),
+    GAMES(R.string.title_all_games),
     SYSTEMS(R.string.title_systems),
     SEARCH(R.string.title_search),
     SETTINGS(R.string.title_settings),
@@ -471,7 +471,7 @@ private fun SectionPage(
         }
 
         TVSection.GAMES -> {
-            GamesPage(stringResource(R.string.title_games), TVLayoutKey.GAMES, allGames, callbacks)
+            GamesPage(stringResource(R.string.title_all_games), TVLayoutKey.GAMES, allGames, callbacks)
         }
 
         TVSection.SYSTEMS -> {

@@ -136,8 +136,6 @@ private fun DetailedTable(
     modifier: Modifier,
 ) {
     val na = stringResource(R.string.performance_na)
-    val app = stringResource(R.string.performance_app)
-    val device = stringResource(R.string.performance_device)
     val yes = stringResource(R.string.performance_yes)
     val no = stringResource(R.string.performance_no)
     val speedColor = speedColor(speedPercent)
@@ -181,11 +179,11 @@ private fun DetailedTable(
             separator()
             number(stats?.gpuTemp, "°C", temperatureColor(stats?.gpuTemp))
         }
-        TableRow("RAM", textStyle) {
-            withStyle(LABEL) { append("$app ") }
+        TableRow("RAM", textStyle)
+        TableRow("  " + stringResource(R.string.performance_app), textStyle) {
             number(stats?.appRam, "%", usageColor(stats?.appRam))
-            separator()
-            withStyle(LABEL) { append("$device ") }
+        }
+        TableRow("  " + stringResource(R.string.performance_device), textStyle) {
             number(stats?.deviceRam, "%", usageColor(stats?.deviceRam))
         }
         Separator()
@@ -204,7 +202,7 @@ private fun DetailedTable(
 private fun TableRow(
     label: String,
     textStyle: TextStyle,
-    values: AnnotatedString.Builder.() -> Unit,
+    values: AnnotatedString.Builder.() -> Unit = {},
 ) {
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(text = label, style = textStyle.merge(LABEL.toTextStyle()))

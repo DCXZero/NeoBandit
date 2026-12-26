@@ -42,6 +42,8 @@ public:
     /** An empty folder for a game taken out of its zip. */
     std::string newCache() const;
     std::string settingsFile() const;
+    /** See VulkanStarts. */
+    std::string vulkanFile() const;
     /** Favorites, play time and the user's names for games. */
     std::string playedFile() const;
     std::string libraryFile() const;

@@ -202,7 +202,6 @@
     <string name="fast_forward_audio_names_lower">降低音量</string>
     <string name="game_menu_fast_forward_speed">快进速度</string>
     <string name="settings_category_library">游戏库</string>
-    <string name="settings_category_saves">存档</string>
     <string name="main_folder_not_set">未设置：请选择 NeoBandit 文件夹的位置</string>
     <string name="main_folder_setting_title">NeoBandit 文件夹</string>
     <string name="main_folder_card_title">创建 NeoBandit 文件夹</string>
@@ -523,7 +522,6 @@
     <string name="settings_category_appearance">外观</string>
     <string name="settings_category_video_and_sound">视频和声音</string>
     <string name="settings_category_controls">控制</string>
-    <string name="settings_category_more">更多</string>
     <string name="cheats_read_failed">无法读取此游戏的金手指文件。请重试。</string>
     <string name="no_document_picker">此设备没有可用于选择文件或文件夹的应用。</string>
     <string name="game_toast_save_state_failed">现在无法保存状态</string>
@@ -538,4 +536,16 @@
     <string name="game_menu_restart_message">游戏将重新开始，未保存的进度会丢失。</string>
     <string name="core_settings_delete_shader_cache">删除着色器缓存</string>
     <string name="core_settings_shader_cache_empty">空</string>
+    <string name="title_all_games">所有游戏</string>
+    <string name="settings_category_start">应用启动时</string>
+    <string name="settings_category_updates">更新</string>
+    <string name="settings_category_artwork">图片素材</string>
+    <string name="settings_category_other_emulators">来自其他模拟器</string>
+    <string name="settings_category_picture">画面</string>
+    <string name="settings_category_frame_rate">帧率</string>
+    <string name="settings_category_sound">声音</string>
+    <string name="settings_category_touch_controls">触摸按键</string>
+    <string name="settings_category_graphics">图形</string>
+    <string name="settings_title_graphics_api">图形 API</string>
+    <string name="graphics_api_automatic">自动</string>
 </resources>

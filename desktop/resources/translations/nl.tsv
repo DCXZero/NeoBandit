@@ -20,7 +20,6 @@ Core	Core
 Open its games folder:	De gamemap ervan openen:
 Emulated systems	Geëmuleerde systemen
 Every system NeoBandit plays, and the core that emulates it.	Elk systeem dat NeoBandit speelt, en de core die het emuleert.
-Video and sound	Beeld en geluid
 Looking for games	Games zoeken
 Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Welkom bij NeoBandit. Kies de map met je games in Instellingen, Bibliotheek.
 No games were found in your folders. You can add another one in Settings, Library.	Geen games gevonden in je mappen. Je kunt een andere toevoegen in Instellingen, Bibliotheek.
@@ -69,7 +68,6 @@ Search your games	Je games doorzoeken
 No games with that name	Geen games met die naam
 Type	Typen
 Change	Wijzigen
-All games	Alle games
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Hiervoor moet de game opnieuw starten. Cores die Vulkan niet kunnen gebruiken, gebruiken nog steeds OpenGL, op de kaart die het systeem kiest.
 Cross	Kruisje
 Circle	Rondje
@@ -78,13 +76,11 @@ Triangle	Driehoekje
 The language changes the next time NeoBandit starts.	De taal verandert de volgende keer dat NeoBandit start.
 App color	Appkleur
 Tint the background with the app color	De achtergrond tinten met de appkleur
-When the app starts	Als de app start
 Start in	Starten in
 Open the last game when the app starts	De laatste game openen als de app start
 Screenshots	Schermafbeeldingen
 Folder for screenshots	Map voor schermafbeeldingen
 Use the default folder	De standaardmap gebruiken
-Updates	Updates
 Check now	Nu controleren
 Reset all settings	Alle instellingen resetten
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Alle instellingen terugzetten op standaard, ook die van de besturing en de systemen?\n\nJe gamemappen, favorieten, speeltijd, saves en hoesjes blijven bewaard.
@@ -97,27 +93,19 @@ Choose your games folder	Kies je gamemap
 Look for new games	Nieuwe games zoeken
 Rebuild the library	De bibliotheek opnieuw opbouwen
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Games in %1, en in mappen daarbinnen, worden ook gevonden. Die in een map met de naam van hun systeem ("PSX", "Dreamcast", "FBNeo"...) worden altijd herkend.
-Artwork	Afbeeldingen
 Download it as games are shown	Downloaden als games worden getoond
 Download all artwork	Alle afbeeldingen downloaden
 Downloading artwork	Afbeeldingen downloaden
 Download all cheats	Alle cheats downloaden
 Filter and artwork of each system	Filter en afbeeldingen per systeem
 Filter and artwork	Filter en afbeeldingen
-From other emulators	Van andere emulators
 Import saves	Saves importeren
 The other emulator's folder, or a ZIP file	De map van de andere emulator, of een ZIP-bestand
 Import RetroArch artwork	Afbeeldingen van RetroArch importeren
 BIOS files	BIOS-bestanden
-Picture	Beeld
-Graphics	Grafisch
-Graphics API	Grafische API
-Automatic	Automatisch
 Graphics card	Videokaart
-Frame rate	Beeldsnelheid
 Max FPS	Max. FPS
 Place of the FPS	Plaats van de FPS
-Sound	Geluid
 %1 (not connected)	%1 (niet verbonden)
 For Nintendo DS games. They only hear it while you hold L2.	Voor Nintendo DS-games. Ze horen het alleen terwijl je L2 vasthoudt.
 Games continue from where you left them. What you save inside the game is always kept.	Games gaan verder waar je was gebleven. Wat je in de game opslaat, blijft altijd bewaard.
@@ -144,7 +132,6 @@ Automatic: player %1	Automatisch: speler %1
 Keyboard	Toetsenbord
 Buttons in games	Knoppen in games
 Strength	Sterkte
-Touch controls	Aanraakbesturing
 Show them when the screen is touched	Tonen als het scherm wordt aangeraakt
 Leave empty	Leeg laten
 Reset keyboard	Toetsenbord resetten

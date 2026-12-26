@@ -227,7 +227,7 @@ BigScreen::Page BigScreen::videoPage(Surface on) {
     }));
 
     page.rows.push_back(heading(tl("Graphics")));
-    page.rows.push_back(choice(on, tl("Graphics API"), {{false, "OpenGL"}, {true, "Vulkan"}}, settings.vulkan(), change([](Settings& to, const QVariant& vulkan) { to.setVulkan(vulkan.toBool()); })));
+    page.rows.push_back(choice(on, tl("Graphics API"), {{0, tl("Automatic")}, {1, "OpenGL"}, {2, "Vulkan"}}, int(settings.graphicsApi()), change([](Settings& to, const QVariant& api) { to.setGraphicsApi(GraphicsApi(api.toInt())); })));
     if (!cardsKnown) {
         // Asking the drivers may take a moment.
         cardsKnown = true;
@@ -244,7 +244,7 @@ BigScreen::Page BigScreen::videoPage(Surface on) {
     for (const auto& name : cards) choices.emplace_back(name, name);
     if (const auto chosen = settings.graphicsCard(); !chosen.isEmpty() && !cards.contains(chosen)) choices.emplace_back(chosen, chosen);
     auto card = choice(on, tl("Graphics card"), choices, settings.graphicsCard(), change([](Settings& to, const QVariant& name) { to.setGraphicsCard(name.toString()); }));
-    card.disabled = !settings.vulkan();
+    card.disabled = settings.graphicsApi() == GraphicsApi::OpenGL;
     page.rows.push_back(std::move(card));
     page.rows.push_back(note(tl(NATIVE_NOTE)));
 

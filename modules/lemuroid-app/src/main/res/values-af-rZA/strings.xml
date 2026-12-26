@@ -34,7 +34,6 @@
     <string name="fast_forward_audio_names_lower">Sagter</string>
     <string name="game_menu_fast_forward_speed">Spoed van vinnig vorentoe</string>
     <string name="settings_category_library">Biblioteek</string>
-    <string name="settings_category_saves">Gestoorde speletjies</string>
     <string name="main_folder_not_set">Nie gestel nie: kies waar die NeoBandit-vouer moet wees</string>
     <string name="main_folder_setting_title">NeoBandit-vouer</string>
     <string name="main_folder_card_title">Skep die NeoBandit-vouer</string>
@@ -505,7 +504,6 @@
     <string name="settings_category_appearance">Voorkoms</string>
     <string name="settings_category_video_and_sound">Video en klank</string>
     <string name="settings_category_controls">Kontroles</string>
-    <string name="settings_category_more">Meer</string>
     <string name="cheats_read_failed">Kon nie hierdie speletjie se kullerylêer lees nie. Probeer weer.</string>
     <string name="no_document_picker">Hierdie toestel het geen program om lêers of vouers te kies nie.</string>
     <string name="game_toast_save_state_failed">Kan nie nou \'n toestand stoor nie</string>
@@ -520,4 +518,16 @@
     <string name="game_menu_restart_message">Die speletjie begin oor. Enigiets wat jy nie gestoor het nie, gaan verlore.</string>
     <string name="core_settings_delete_shader_cache">Vee skakeerderkas uit</string>
     <string name="core_settings_shader_cache_empty">Leeg</string>
+    <string name="title_all_games">Alle speletjies</string>
+    <string name="settings_category_start">Wanneer die toepassing begin</string>
+    <string name="settings_category_updates">Opdaterings</string>
+    <string name="settings_category_artwork">Prente</string>
+    <string name="settings_category_other_emulators">Van ander emuleerders</string>
+    <string name="settings_category_picture">Prent</string>
+    <string name="settings_category_frame_rate">Raamkoers</string>
+    <string name="settings_category_sound">Klank</string>
+    <string name="settings_category_touch_controls">Raakkontroles</string>
+    <string name="settings_category_graphics">Grafika</string>
+    <string name="settings_title_graphics_api">Grafika-API</string>
+    <string name="graphics_api_automatic">Outomaties</string>
 </resources>

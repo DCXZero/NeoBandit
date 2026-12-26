@@ -20,7 +20,6 @@ Core	Ydin
 Open its games folder:	Avaa sen pelikansio:
 Emulated systems	Emuloidut järjestelmät
 Every system NeoBandit plays, and the core that emulates it.	Kaikki NeoBanditin tukemat järjestelmät ja ydin, joka emuloi niitä.
-Video and sound	Kuva ja ääni
 Looking for games	Etsitään pelejä
 Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Tervetuloa NeoBanditiin. Valitse pelikansiosi kohdassa Asetukset, Kirjasto.
 No games were found in your folders. You can add another one in Settings, Library.	Kansioistasi ei löytynyt pelejä. Voit lisätä toisen kohdassa Asetukset, Kirjasto.
@@ -69,7 +68,6 @@ Search your games	Etsi peleistäsi
 No games with that name	Ei tämän nimisiä pelejä
 Type	Kirjoita
 Change	Muuta
-All games	Kaikki pelit
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Peli on käynnistettävä uudelleen. Ytimet, jotka eivät tue Vulkania, käyttävät yhä OpenGL:ää järjestelmän valitsemalla kortilla.
 Cross	Risti
 Circle	Ympyrä
@@ -78,13 +76,11 @@ Triangle	Kolmio
 The language changes the next time NeoBandit starts.	Kieli vaihtuu, kun NeoBandit seuraavan kerran käynnistyy.
 App color	Sovelluksen väri
 Tint the background with the app color	Sävytä tausta sovelluksen värillä
-When the app starts	Kun sovellus käynnistyy
 Start in	Käynnistystila
 Open the last game when the app starts	Avaa viimeisin peli, kun sovellus käynnistyy
 Screenshots	Kuvakaappaukset
 Folder for screenshots	Kuvakaappausten kansio
 Use the default folder	Käytä oletuskansiota
-Updates	Päivitykset
 Check now	Tarkista nyt
 Reset all settings	Palauta kaikki asetukset
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Palautetaanko kaikki asetukset oletuksiin, myös ohjainten ja järjestelmien?\n\nPelikansiot, suosikit, peliaika, tallennukset ja kansikuvat säilyvät.
@@ -97,27 +93,19 @@ Choose your games folder	Valitse pelikansiosi
 Look for new games	Etsi uusia pelejä
 Rebuild the library	Rakenna kirjasto uudelleen
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Myös kansion %1 ja sen alikansioiden pelit löytyvät. Järjestelmänsä nimisessä kansiossa (”PSX”, ”Dreamcast”, ”FBNeo”...) olevat tunnistetaan aina.
-Artwork	Kuvat
 Download it as games are shown	Lataa ne, kun pelejä näytetään
 Download all artwork	Lataa kaikki kuvat
 Downloading artwork	Ladataan kuvia
 Download all cheats	Lataa kaikki huijauskoodit
 Filter and artwork of each system	Järjestelmäkohtainen suodatin ja kuvat
 Filter and artwork	Suodatin ja kuvat
-From other emulators	Muista emulaattoreista
 Import saves	Tuo tallennuksia
 The other emulator's folder, or a ZIP file	Toisen emulaattorin kansio tai ZIP-tiedosto
 Import RetroArch artwork	Tuo kuvat RetroArchista
 BIOS files	BIOS-tiedostot
-Picture	Kuva
-Graphics	Grafiikka
-Graphics API	Grafiikkarajapinta
-Automatic	Automaattinen
 Graphics card	Näytönohjain
-Frame rate	Kuvataajuus
 Max FPS	Suurin FPS
 Place of the FPS	FPS:n paikka
-Sound	Ääni
 %1 (not connected)	%1 (ei yhdistetty)
 For Nintendo DS games. They only hear it while you hold L2.	Nintendo DS -peleille. Ne kuulevat sen vain, kun pidät L2:ta painettuna.
 Games continue from where you left them. What you save inside the game is always kept.	Pelit jatkuvat siitä, mihin jäit. Pelin sisällä tallentamasi säilyy aina.
@@ -144,7 +132,6 @@ Automatic: player %1	Automaattinen: pelaaja %1
 Keyboard	Näppäimistö
 Buttons in games	Painikkeet peleissä
 Strength	Voimakkuus
-Touch controls	Kosketusohjaimet
 Show them when the screen is touched	Näytä, kun näyttöä kosketetaan
 Leave empty	Jätä tyhjäksi
 Reset keyboard	Palauta näppäimistö

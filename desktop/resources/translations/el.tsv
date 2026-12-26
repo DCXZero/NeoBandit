@@ -20,7 +20,6 @@ Core	Πυρήνας
 Open its games folder:	Άνοιγμα του φακέλου παιχνιδιών του:
 Emulated systems	Συστήματα που εξομοιώνονται
 Every system NeoBandit plays, and the core that emulates it.	Κάθε σύστημα που παίζει το NeoBandit, και ο πυρήνας που το εξομοιώνει.
-Video and sound	Εικόνα και ήχος
 Looking for games	Αναζήτηση παιχνιδιών
 Welcome to NeoBandit. Choose the folder with your games in Settings, Library.	Καλώς ήρθατε στο NeoBandit. Επιλέξτε τον φάκελο με τα παιχνίδια σας στις Ρυθμίσεις, Βιβλιοθήκη.
 No games were found in your folders. You can add another one in Settings, Library.	Δεν βρέθηκαν παιχνίδια στους φακέλους σας. Μπορείτε να προσθέσετε άλλον στις Ρυθμίσεις, Βιβλιοθήκη.
@@ -69,7 +68,6 @@ Search your games	Αναζήτηση στα παιχνίδια σας
 No games with that name	Κανένα παιχνίδι με αυτό το όνομα
 Type	Πληκτρολόγηση
 Change	Αλλαγή
-All games	Όλα τα παιχνίδια
 They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Απαιτείται επανεκκίνηση του παιχνιδιού. Οι πυρήνες που δεν υποστηρίζουν Vulkan χρησιμοποιούν πάντα OpenGL, στην κάρτα που επιλέγει το σύστημα.
 Cross	Σταυρός
 Circle	Κύκλος
@@ -78,13 +76,11 @@ Triangle	Τρίγωνο
 The language changes the next time NeoBandit starts.	Η γλώσσα αλλάζει την επόμενη φορά που θα ξεκινήσει το NeoBandit.
 App color	Χρώμα εφαρμογής
 Tint the background with the app color	Χρωματισμός του φόντου με το χρώμα της εφαρμογής
-When the app starts	Κατά την εκκίνηση της εφαρμογής
 Start in	Έναρξη σε
 Open the last game when the app starts	Άνοιγμα του τελευταίου παιχνιδιού κατά την εκκίνηση
 Screenshots	Στιγμιότυπα οθόνης
 Folder for screenshots	Φάκελος στιγμιότυπων
 Use the default folder	Χρήση του προεπιλεγμένου φακέλου
-Updates	Ενημερώσεις
 Check now	Έλεγχος τώρα
 Reset all settings	Επαναφορά όλων των ρυθμίσεων
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Επαναφορά κάθε ρύθμισης στην προεπιλογή, και του χειρισμού και των συστημάτων;\n\nΟι φάκελοι παιχνιδιών, τα αγαπημένα, ο χρόνος παιχνιδιού, οι αποθηκεύσεις και τα εξώφυλλα διατηρούνται.
@@ -97,27 +93,19 @@ Choose your games folder	Επιλέξτε τον φάκελο παιχνιδιώ
 Look for new games	Αναζήτηση νέων παιχνιδιών
 Rebuild the library	Αναδόμηση της βιβλιοθήκης
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Βρίσκονται επίσης τα παιχνίδια στο %1 και στους φακέλους μέσα του. Όσα είναι σε φάκελο με το όνομα του συστήματός τους («PSX», «Dreamcast», «FBNeo»...) αναγνωρίζονται πάντα.
-Artwork	Εικόνες
 Download it as games are shown	Λήψη καθώς εμφανίζονται τα παιχνίδια
 Download all artwork	Λήψη όλων των εικόνων
 Downloading artwork	Λήψη εικόνων
 Download all cheats	Λήψη όλων των κωδικών
 Filter and artwork of each system	Φίλτρο και εικόνες κάθε συστήματος
 Filter and artwork	Φίλτρο και εικόνες
-From other emulators	Από άλλους εξομοιωτές
 Import saves	Εισαγωγή αποθηκεύσεων
 The other emulator's folder, or a ZIP file	Ο φάκελος του άλλου εξομοιωτή, ή ένα αρχείο ZIP
 Import RetroArch artwork	Εισαγωγή εικόνων του RetroArch
 BIOS files	Αρχεία BIOS
-Picture	Εικόνα
-Graphics	Γραφικά
-Graphics API	API γραφικών
-Automatic	Αυτόματα
 Graphics card	Κάρτα γραφικών
-Frame rate	Ρυθμός καρέ
 Max FPS	Μέγιστα FPS
 Place of the FPS	Θέση των FPS
-Sound	Ήχος
 %1 (not connected)	%1 (μη συνδεδεμένο)
 For Nintendo DS games. They only hear it while you hold L2.	Για παιχνίδια Nintendo DS. Το ακούν μόνο όσο κρατάτε το L2.
 Games continue from where you left them. What you save inside the game is always kept.	Τα παιχνίδια συνεχίζουν από εκεί που τα αφήσατε. Ό,τι αποθηκεύετε μέσα στο παιχνίδι διατηρείται πάντα.
@@ -144,7 +132,6 @@ Automatic: player %1	Αυτόματα: παίκτης %1
 Keyboard	Πληκτρολόγιο
 Buttons in games	Κουμπιά στα παιχνίδια
 Strength	Ένταση
-Touch controls	Χειρισμός αφής
 Show them when the screen is touched	Εμφάνιση όταν αγγίζεται η οθόνη
 Leave empty	Να μείνει κενό
 Reset keyboard	Επαναφορά πληκτρολογίου

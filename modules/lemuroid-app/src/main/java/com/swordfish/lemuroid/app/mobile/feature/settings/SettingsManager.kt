@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import androidx.core.content.edit
 import com.fredporciuncula.flow.preferences.FlowSharedPreferences
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.shared.game.GraphicsApi
 import com.swordfish.lemuroid.app.shared.settings.HDModeQuality
 import com.swordfish.lemuroid.common.math.Fraction
 import com.swordfish.lemuroid.lib.library.GameSystem
@@ -140,6 +141,9 @@ class SettingsManager(
 
     /** NeoBandit: 30 fps mode, to save battery. */
     suspend fun halfFrameRate() = booleanPreference(R.string.pref_key_half_frame_rate, false)
+
+    /** NeoBandit: one of [GraphicsApi.ALL]. */
+    suspend fun graphicsApi() = stringPreference(R.string.pref_key_graphics_api, GraphicsApi.AUTOMATIC)
 
     private suspend fun booleanPreference(
         keyId: Int,
