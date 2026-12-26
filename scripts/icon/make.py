@@ -3,6 +3,7 @@ Makes every icon and banner of the app from the pictures in this folder: python3
   head.webp   the head alone, with its glow on a transparent background
   icon.jpg    the same head on its background
   banner.jpg  the head and the name
+  mono.webp   the head in one colour, white on black, for themed icons
   debug.webp  the icon of debug and test builds
 Needs Pillow, numpy and scipy.
 """
@@ -68,12 +69,16 @@ BACK = picture(np.pad(whole * keep + smooth * (1 - keep), [(round(N * 14 / 80),)
 
 # Android's icon is 108 units wide and shows the 72 in the middle, cut to any shape. The head fills the
 # circle, the smallest of those shapes, without touching its edge.
-edge = np.argwhere(solid & ~nd.binary_erosion(solid)).astype(float)
-centre = edge.mean(0)
-for i in range(1, 20000):  # smallest circle around the head
-    far = edge[np.argmax(((edge - centre)**2).sum(1))]
-    centre += (far - centre) / (i + 1)
-radius = np.sqrt(((edge - centre)**2).sum(1).max())
+def circle(shape):  # the smallest one around it
+    edge = np.argwhere(shape & ~nd.binary_erosion(shape)).astype(float)
+    centre = edge.mean(0)
+    for i in range(1, 20000):
+        far = edge[np.argmax(((edge - centre)**2).sum(1))]
+        centre += (far - centre) / (i + 1)
+    return centre, np.sqrt(((edge - centre)**2).sum(1).max())
+
+
+centre, radius = circle(solid)
 CIRCLE = 34.6  # of 36
 
 
@@ -85,12 +90,11 @@ def layer(image, pixels, around=centre, unit=None):  # on the 108 units
     return big.resize((pixels, pixels), Image.LANCZOS)
 
 
-# The coloured icon again as one shape: the light parts, for themed icons.
-light = nd.gaussian_filter(head[..., :3] @ [.3, .59, .11], 1)
-inside = nd.gaussian_filter(nd.binary_erosion(solid, iterations=14).astype(float), 2)
-mono = np.zeros((size, size, 4))
-mono[..., 3] = np.clip((light - 36) / 24, 0, 1) * inside * 255
-MONO = Image.fromarray(mono.round().astype('uint8'), 'RGBA')
+# Themed icons: only its transparency counts, the system gives it its colour.
+light = np.array(Image.open(HERE + 'mono.webp').convert('L')).astype(float)
+light = np.clip((light - 40) / 175, 0, 1) * 255  # without the specks of its JPEG
+MONO = Image.fromarray(np.dstack([np.zeros(light.shape + (3,)), light]).round().astype('uint8'), 'RGBA')
+mono_centre, mono_radius = circle(light > 128)
 
 
 def visible(pixels, shape, around=centre, unit=None):  # the 72 units, cut to a shape
@@ -115,8 +119,9 @@ wide = (right - left) / 66  # in squares, 3 units of room on each side
 DENSITIES = (('mdpi', 1), ('hdpi', 1.5), ('xhdpi', 2), ('xxhdpi', 3), ('xxxhdpi', 4))
 for name, scale in DENSITIES:
     whole_size, shown = round(108 * scale), round(48 * scale)
-    for image, kind in ((HEAD, 'foreground'), (MONO, 'monochrome')):
-        save(layer(image, whole_size), f'{APP}res/drawable-{name}/lemuroid_launcher_{kind}.webp', lossless=True, method=6)
+    for image, kind in ((layer(HEAD, whole_size), 'foreground'),
+                        (layer(MONO, whole_size, mono_centre, mono_radius / CIRCLE), 'monochrome')):
+        save(image, f'{APP}res/drawable-{name}/lemuroid_launcher_{kind}.webp', lossless=True, method=6)
     path = f'{APP}res/mipmap-{name}/lemuroid_launcher'
     save(BACK.resize((whole_size,) * 2, Image.LANCZOS), path + '_background.png', optimize=True)
     save(visible(shown, 'square', middle, wide), path + '.png', optimize=True)
