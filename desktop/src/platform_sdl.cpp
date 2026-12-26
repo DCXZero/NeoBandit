@@ -6,8 +6,12 @@
 
 #include <SDL3/SDL.h>
 
+#include <QDesktopServices>
+#include <QDir>
+#include <QFileInfo>
 #include <QOpenGLContext>
 #include <QProcess>
+#include <QUrl>
 
 #include <cstdio>
 #include <filesystem>
@@ -17,6 +21,8 @@
 
 #ifdef _WIN32
 #include <windows.h>
+
+#include <shlobj.h>
 #endif
 
 #include "audiooutput.h"
@@ -60,6 +66,32 @@ void openLog(const std::string& path) {
     SetUnhandledExceptionFilter(logCrash);
 #else
     logFile = std::fopen(path.c_str(), "w");
+#endif
+}
+
+void showInFolder(const QString& path) {
+    const auto openFolder = [path] { QDesktopServices::openUrl(QUrl::fromLocalFile(QFileInfo(path).absolutePath())); };
+#ifdef _WIN32
+    PIDLIST_ABSOLUTE item = nullptr;
+    const auto name = QDir::toNativeSeparators(QFileInfo(path).absoluteFilePath()).toStdWString();
+    const bool shown = SUCCEEDED(SHParseDisplayName(name.c_str(), nullptr, &item, 0, nullptr)) && SUCCEEDED(SHOpenFolderAndSelectItems(item, 0, nullptr, 0));
+    CoTaskMemFree(item);
+    if (!shown) openFolder();
+#else
+    // What the desktops' file managers have for this. A comma would start another file.
+    const auto url = QUrl::fromLocalFile(QFileInfo(path).absoluteFilePath()).toEncoded().replace(",", "%2C");
+    auto* tool = new QProcess;
+    QObject::connect(tool, &QProcess::finished, tool, [tool, openFolder](int code) {
+        if (code != 0) openFolder();
+        tool->deleteLater();
+    });
+    QObject::connect(tool, &QProcess::errorOccurred, tool, [tool, openFolder](QProcess::ProcessError error) {
+        if (error != QProcess::FailedToStart) return;
+        openFolder();
+        tool->deleteLater();
+    });
+    tool->start("dbus-send", {"--session", "--print-reply", "--dest=org.freedesktop.FileManager1", "/org/freedesktop/FileManager1",
+                              "org.freedesktop.FileManager1.ShowItems", "array:string:" + QString::fromLatin1(url), "string:"});
 #endif
 }
 

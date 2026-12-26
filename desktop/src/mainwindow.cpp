@@ -464,7 +464,7 @@ void MainWindow::createMenus() {
     keysAction = help->addAction(tl("&Keys"), QKeySequence(Qt::Key_F1), this, &MainWindow::showKeys);
     help->addAction(tl("Emulated &systems"), this, [this] { showSystems(this, data); });
     help->addAction(tl("Check for &updates"), this, [this] { checkForUpdates(true); });
-    help->addAction(tl("Show the &log"), this, [this] { QDesktopServices::openUrl(QUrl::fromLocalFile(QFileInfo(QString::fromStdString(data.logFile())).absolutePath())); });
+    help->addAction(tl("Show the &log"), this, [this] { showInFolder(QString::fromStdString(data.logFile())); });
     help->addAction(tl("&About"), this, &MainWindow::showAbout);
     // With the menu bar hidden (full screen) their shortcuts still work.
     for (auto* menu : {file, gameMenu, viewMenu, tools}) for (auto* action : menu->actions()) if (!action->shortcut().isEmpty()) addAction(action);
@@ -1164,7 +1164,7 @@ void MainWindow::showContextMenu(const QPoint& place) {
     });
     if (covers.hasOwn(game)) menu.addAction(text("game_context_menu_remove_custom_artwork"), this, [this, game] { covers.removeOwn(game); });
     menu.addSeparator();
-    menu.addAction(tl("Show in its folder"), this, [game] { QDesktopServices::openUrl(QUrl::fromLocalFile(QFileInfo(game.path).absolutePath())); });
+    menu.addAction(tl("Show in its folder"), this, [game] { showInFolder(game.path); });
     menu.exec(grid->viewport()->mapToGlobal(place));
 }
 
