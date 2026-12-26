@@ -226,7 +226,7 @@
     <string name="import_covers_result">RetroArchista tuotiin %1$d kansikuvaa.</string>
     <string name="import_covers_failed">RetroArchin thumbnails-kansiota ei löytynyt, tai NeoBandit-kansiota ei ole asetettu.</string>
     <string name="first_launch_setup_title">Tervetuloa NeoBanditiin</string>
-    <string name="first_launch_setup_message">Määritä muutama asia ennen aloittamista. Voit avata tämän uudelleen kohdasta Asetukset > Edistyneet asetukset.</string>
+    <string name="first_launch_setup_message">Määritä muutama asia ennen aloittamista. Voit avata tämän uudelleen kohdasta Asetukset > Yleiset > Edistyneet asetukset.</string>
     <string name="first_launch_setup_step_done">Valmis</string>
     <string name="first_launch_setup_not_now">Ei nyt</string>
     <string name="shader_filter_names_hd">HD-tila (Skaalaus)</string>

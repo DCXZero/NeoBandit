@@ -231,7 +231,7 @@
     <string name="import_covers_result">Z RetroArch bylo importováno obalů: %1$d.</string>
     <string name="import_covers_failed">Složka thumbnails aplikace RetroArch nebyla nalezena, nebo složka NeoBandit není nastavená.</string>
     <string name="first_launch_setup_title">Vítejte v NeoBandit</string>
-    <string name="first_launch_setup_message">Před začátkem nastavte pár věcí. Znovu to můžete otevřít v Nastavení > Pokročilé nastavení.</string>
+    <string name="first_launch_setup_message">Před začátkem nastavte pár věcí. Znovu to můžete otevřít v Nastavení > Obecné > Pokročilé nastavení.</string>
     <string name="first_launch_setup_step_done">Hotovo</string>
     <string name="first_launch_setup_not_now">Teď ne</string>
     <string name="shader_filter_names_hd">Režim HD (Zvětšení)</string>

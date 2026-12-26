@@ -95,7 +95,7 @@
     <string name="import_covers_result">%1$d borító importálva a RetroArchból.</string>
     <string name="import_covers_failed">Nem található a RetroArch thumbnails mappája, vagy nincs beállítva a NeoBandit mappa.</string>
     <string name="first_launch_setup_title">Üdvözöl a NeoBandit</string>
-    <string name="first_launch_setup_message">Indulás előtt állíts be néhány dolgot. Ezt később újra megnyithatod a Beállítások > Speciális beállítások menüben.</string>
+    <string name="first_launch_setup_message">Indulás előtt állíts be néhány dolgot. Ezt később újra megnyithatod a Beállítások > Általános > Speciális beállítások menüben.</string>
     <string name="first_launch_setup_step_done">Kész</string>
     <string name="first_launch_setup_not_now">Most nem</string>
     <string name="shader_filter_names_hd">HD mód (Felskálázás)</string>

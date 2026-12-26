@@ -141,9 +141,10 @@ for name, pixels in (('favicon', 64), ('icon-192', 192), ('icon', 512)):
 if os.path.isdir(ROOT + 'desktop'):
     def drawn(pixels):
         return (fitted(FLAT, 2) if pixels <= 48 else fitted(HEAD, 12)).resize((pixels, pixels), Image.LANCZOS)
-    save(drawn(256), ROOT + 'desktop/resources/app.png', optimize=True)
+    # About shows it at up to 630 (a 4K screen at 300%).
+    save(drawn(630), ROOT + 'desktop/resources/app.png', optimize=True)
     data = []
-    for pixels in (16, 20, 24, 32, 40, 48, 64, 128, 256):
+    for pixels in (16, 20, 24, 30, 32, 36, 40, 48, 60, 64, 72, 96, 128, 256):
         out = io.BytesIO()
         drawn(pixels).save(out, 'PNG', optimize=True)
         data.append((pixels, out.getvalue()))

@@ -233,7 +233,7 @@
     <string name="import_covers_result">RetroArch から %1$d 件のカバー画像をインポートしました。</string>
     <string name="import_covers_failed">RetroArch の thumbnails フォルダが見つからないか、NeoBandit フォルダが設定されていません。</string>
     <string name="first_launch_setup_title">NeoBandit へようこそ</string>
-    <string name="first_launch_setup_message">始める前にいくつか設定しましょう。この画面は 設定 > 詳細設定 からもう一度開けます。</string>
+    <string name="first_launch_setup_message">始める前にいくつか設定しましょう。この画面は 設定 > 全般 > 詳細設定 からもう一度開けます。</string>
     <string name="first_launch_setup_step_done">完了</string>
     <string name="first_launch_setup_not_now">後で</string>
     <string name="shader_filter_names_hd">HD モード（アップスケーリング）</string>

@@ -234,7 +234,7 @@
     <string name="import_covers_result">RetroArch에서 커버 이미지 %1$d개를 가져왔습니다.</string>
     <string name="import_covers_failed">RetroArch의 thumbnails 폴더를 찾을 수 없거나 NeoBandit 폴더가 설정되지 않았습니다.</string>
     <string name="first_launch_setup_title">NeoBandit에 오신 것을 환영합니다</string>
-    <string name="first_launch_setup_message">시작하기 전에 몇 가지를 설정하세요. 나중에 설정 > 고급 설정에서 다시 열 수 있습니다.</string>
+    <string name="first_launch_setup_message">시작하기 전에 몇 가지를 설정하세요. 나중에 설정 > 일반 > 고급 설정에서 다시 열 수 있습니다.</string>
     <string name="first_launch_setup_step_done">완료</string>
     <string name="first_launch_setup_not_now">나중에</string>
     <string name="shader_filter_names_hd">HD 모드 (업스케일링)</string>

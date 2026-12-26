@@ -214,7 +214,7 @@
     <string name="import_covers_result">Đã nhập %1$d ảnh bìa từ RetroArch.</string>
     <string name="import_covers_failed">Không tìm thấy thư mục thumbnails của RetroArch, hoặc thư mục NeoBandit chưa được thiết lập.</string>
     <string name="first_launch_setup_title">Chào mừng đến với NeoBandit</string>
-    <string name="first_launch_setup_message">Thiết lập vài thứ trước khi bắt đầu. Bạn có thể mở lại phần này trong Cài đặt > Cài đặt nâng cao.</string>
+    <string name="first_launch_setup_message">Thiết lập vài thứ trước khi bắt đầu. Bạn có thể mở lại phần này trong Cài đặt > Cài đặt chung > Cài đặt nâng cao.</string>
     <string name="first_launch_setup_step_done">Xong</string>
     <string name="first_launch_setup_not_now">Để sau</string>
     <string name="shader_filter_names_hd">Chế độ HD (Nâng độ phân giải)</string>

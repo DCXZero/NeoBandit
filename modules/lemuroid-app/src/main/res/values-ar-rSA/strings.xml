@@ -231,7 +231,7 @@
     <string name="import_covers_result">تم استيراد %1$d غلافًا من RetroArch.</string>
     <string name="import_covers_failed">تعذر العثور على مجلد thumbnails في RetroArch، أو لم يتم إعداد مجلد NeoBandit.</string>
     <string name="first_launch_setup_title">مرحبًا بك في NeoBandit</string>
-    <string name="first_launch_setup_message">اضبط بعض الأمور قبل أن تبدأ. يمكنك فتح هذا مرة أخرى من الإعدادات > إعدادات متقدمة.</string>
+    <string name="first_launch_setup_message">اضبط بعض الأمور قبل أن تبدأ. يمكنك فتح هذا مرة أخرى من الإعدادات > عام > إعدادات متقدمة.</string>
     <string name="first_launch_setup_step_done">تم</string>
     <string name="first_launch_setup_not_now">ليس الآن</string>
     <string name="shader_filter_names_hd">وضع HD (رفع الدقة)</string>

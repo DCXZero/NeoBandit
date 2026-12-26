@@ -232,7 +232,7 @@
     <string name="import_covers_result">%1$d jaquettes importées depuis RetroArch.</string>
     <string name="import_covers_failed">Dossier thumbnails de RetroArch introuvable, ou le dossier NeoBandit n’est pas configuré.</string>
     <string name="first_launch_setup_title">Bienvenue dans NeoBandit</string>
-    <string name="first_launch_setup_message">Configurez quelques éléments avant de commencer. Vous pourrez rouvrir cet écran depuis Paramètres > Paramètres avancés.</string>
+    <string name="first_launch_setup_message">Configurez quelques éléments avant de commencer. Vous pourrez rouvrir cet écran depuis Paramètres > Général > Paramètres avancés.</string>
     <string name="first_launch_setup_step_done">Terminé</string>
     <string name="first_launch_setup_not_now">Pas maintenant</string>
     <string name="shader_filter_names_hd">Mode HD (Mise à l\'échelle)</string>

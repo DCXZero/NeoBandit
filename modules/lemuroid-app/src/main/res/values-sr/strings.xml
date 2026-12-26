@@ -232,7 +232,7 @@
     <string name="import_covers_result">Увезено омота из RetroArch-а: %1$d.</string>
     <string name="import_covers_failed">RetroArch фасцикла thumbnails није пронађена или фасцикла NeoBandit није подешена.</string>
     <string name="first_launch_setup_title">Добро дошли у NeoBandit</string>
-    <string name="first_launch_setup_message">Подесите неколико ствари пре почетка. Ово можете поново отворити у Подешавања > Напредна подешавања.</string>
+    <string name="first_launch_setup_message">Подесите неколико ствари пре почетка. Ово можете поново отворити у Подешавања > Опште > Напредна подешавања.</string>
     <string name="first_launch_setup_step_done">Готово</string>
     <string name="first_launch_setup_not_now">Не сада</string>
     <string name="shader_filter_names_hd">HD режим (Повећање резолуције)</string>

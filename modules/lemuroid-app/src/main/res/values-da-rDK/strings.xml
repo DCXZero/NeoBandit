@@ -232,7 +232,7 @@
     <string name="import_covers_result">%1$d covers importeret fra RetroArch.</string>
     <string name="import_covers_failed">RetroArchs thumbnails-mappe blev ikke fundet, eller NeoBandit-mappen er ikke konfigureret.</string>
     <string name="first_launch_setup_title">Velkommen til NeoBandit</string>
-    <string name="first_launch_setup_message">Indstil et par ting, før du går i gang. Du kan åbne dette igen under Indstillinger > Avancerede Indstillinger.</string>
+    <string name="first_launch_setup_message">Indstil et par ting, før du går i gang. Du kan åbne dette igen under Indstillinger > Generelt > Avancerede Indstillinger.</string>
     <string name="first_launch_setup_step_done">Færdig</string>
     <string name="first_launch_setup_not_now">Ikke nu</string>
     <string name="shader_filter_names_hd">HD-tilstand (Opskalering)</string>

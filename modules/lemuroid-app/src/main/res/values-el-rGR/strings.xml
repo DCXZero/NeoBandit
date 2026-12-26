@@ -232,7 +232,7 @@
     <string name="import_covers_result">Εισήχθησαν %1$d εξώφυλλα από το RetroArch.</string>
     <string name="import_covers_failed">Δεν βρέθηκε ο φάκελος thumbnails του RetroArch ή ο φάκελος NeoBandit δεν έχει ρυθμιστεί.</string>
     <string name="first_launch_setup_title">Καλώς ήρθατε στο NeoBandit</string>
-    <string name="first_launch_setup_message">Ρυθμίστε μερικά πράγματα πριν ξεκινήσετε. Μπορείτε να το ανοίξετε ξανά από Ρυθμίσεις > Σύνθετες ρυθμίσεις.</string>
+    <string name="first_launch_setup_message">Ρυθμίστε μερικά πράγματα πριν ξεκινήσετε. Μπορείτε να το ανοίξετε ξανά από Ρυθμίσεις > Γενικά > Σύνθετες ρυθμίσεις.</string>
     <string name="first_launch_setup_step_done">Ολοκληρώθηκε</string>
     <string name="first_launch_setup_not_now">Όχι τώρα</string>
     <string name="shader_filter_names_hd">Λειτουργία HD (Αναβάθμιση ανάλυσης)</string>

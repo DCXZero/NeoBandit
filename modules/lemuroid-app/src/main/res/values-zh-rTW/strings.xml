@@ -215,7 +215,7 @@
     <string name="import_covers_result">已從 RetroArch 匯入 %1$d 個封面。</string>
     <string name="import_covers_failed">找不到 RetroArch 的 thumbnails 資料夾，或尚未設定 NeoBandit 資料夾。</string>
     <string name="first_launch_setup_title">歡迎使用 NeoBandit</string>
-    <string name="first_launch_setup_message">開始前先完成幾項設定。之後可以在「設定 > 進階設定」中再次開啟。</string>
+    <string name="first_launch_setup_message">開始前先完成幾項設定。之後可以在「設定 > 一般設定 > 進階設定」中再次開啟。</string>
     <string name="first_launch_setup_step_done">已完成</string>
     <string name="first_launch_setup_not_now">暫時不要</string>
     <string name="shader_filter_names_hd">高畫質模式（放大）</string>

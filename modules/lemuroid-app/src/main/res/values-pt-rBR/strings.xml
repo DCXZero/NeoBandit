@@ -232,7 +232,7 @@
     <string name="import_covers_result">%1$d capas importadas do RetroArch.</string>
     <string name="import_covers_failed">A pasta thumbnails do RetroArch não foi encontrada, ou a pasta NeoBandit não está configurada.</string>
     <string name="first_launch_setup_title">Boas-vindas ao NeoBandit</string>
-    <string name="first_launch_setup_message">Configure algumas coisas antes de começar. Você pode abrir isto de novo em Configurações > Configurações avançadas.</string>
+    <string name="first_launch_setup_message">Configure algumas coisas antes de começar. Você pode abrir isto de novo em Configurações > Geral > Configurações avançadas.</string>
     <string name="first_launch_setup_step_done">Concluído</string>
     <string name="first_launch_setup_not_now">Agora não</string>
     <string name="shader_filter_names_hd">Modo HD (Upscaling)</string>

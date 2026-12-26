@@ -232,7 +232,7 @@
     <string name="import_covers_result">%1$d omslag ble importert fra RetroArch.</string>
     <string name="import_covers_failed">Fant ikke RetroArchs thumbnails-mappe, eller NeoBandit-mappen er ikke konfigurert.</string>
     <string name="first_launch_setup_title">Velkommen til NeoBandit</string>
-    <string name="first_launch_setup_message">Still inn noen ting før du begynner. Du kan åpne dette igjen under Innstillinger > Avanserte innstillinger.</string>
+    <string name="first_launch_setup_message">Still inn noen ting før du begynner. Du kan åpne dette igjen under Innstillinger > Generelt > Avanserte innstillinger.</string>
     <string name="first_launch_setup_step_done">Ferdig</string>
     <string name="first_launch_setup_not_now">Ikke nå</string>
     <string name="shader_filter_names_hd">HD-modus (Oppskalering)</string>
