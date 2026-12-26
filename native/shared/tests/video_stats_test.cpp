@@ -15,7 +15,11 @@ TEST_CASE("Shader choice") {
     using video::HdQuality;
     CHECK(video::autoFilter("NES") == Shader::CRT);
     CHECK(video::autoFilter("GBA") == Shader::LCD);
-    CHECK(video::autoFilter("DREAMCAST") == Shader::Default);
+    CHECK(video::autoFilter("NDS") == Shader::LCD);
+    CHECK(video::autoFilter("DREAMCAST") == Shader::Sharp);
+    CHECK(video::autoFilter("PSP") == Shader::Sharp);
+    CHECK(video::autoFilter("NINTENDO_3DS") == Shader::Sharp);
+    CHECK(video::autoFilter("VECTREX") == Shader::Default);
     CHECK(video::autoFilter("VIRTUALBOY") == Shader::Sharp);
     CHECK(video::autoFilter("UNKNOWN") == Shader::Default);
 
