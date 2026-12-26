@@ -461,9 +461,6 @@
     <string name="core_settings_ds_username">DS 用户名</string>
     <string name="core_settings_ds_username_none">未设置</string>
     <string name="core_settings_ds_username_description">最多 10 个字符。下次启动游戏时生效。</string>
-    <string name="video_filter_resolution_message">自动（CRT、LCD）和 HD 视频滤镜是为原始分辨率设计的，在更高分辨率下效果不佳。请为 %1$s 选择滤镜。\n你可以随时在“视频滤镜”中更改。</string>
-    <string name="video_filter_resolution_message_chosen">%1$s 视频滤镜是为原始分辨率设计的，在更高分辨率下可能效果不佳。可以为 %2$s 更换滤镜，或保留它。\n你可以随时在“视频滤镜”中更改。</string>
-    <string name="video_filter_keep">保留</string>
     <string name="settings_title_app_color">主题颜色</string>
     <string name="app_color_wallpaper">壁纸</string>
     <string name="app_color_wallpaper_vivid">壁纸（鲜艳）</string>

@@ -31,7 +31,6 @@ sealed interface ShaderConfig {
 
     /** NeoBandit: light pixel-art upscalers. */
     object Scale2x : ShaderConfig
-    object XBR : ShaderConfig
 
     data class CUT(
         val useDynamicBlend: Boolean = true,

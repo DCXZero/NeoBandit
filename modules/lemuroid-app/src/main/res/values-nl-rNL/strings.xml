@@ -461,9 +461,6 @@
     <string name="core_settings_ds_username">DS-gebruikersnaam</string>
     <string name="core_settings_ds_username_none">Niet ingesteld</string>
     <string name="core_settings_ds_username_description">Maximaal 10 tekens. Geldt vanaf de volgende keer dat een game start.</string>
-    <string name="video_filter_resolution_message">De videofilters Automatisch (CRT, LCD) en HD zijn gemaakt voor de originele resolutie en zien er bij hogere resoluties niet goed uit. Kies het filter voor %1$s.\nJe kunt het altijd wijzigen bij Videofilter.</string>
-    <string name="video_filter_resolution_message_chosen">Het videofilter %1$s is gemaakt voor de originele resolutie en ziet er bij hogere resoluties mogelijk niet goed uit. Wijzig het filter voor %2$s of behoud het.\nJe kunt het altijd wijzigen bij Videofilter.</string>
-    <string name="video_filter_keep">Behouden</string>
     <string name="settings_title_app_color">Themakleur</string>
     <string name="app_color_wallpaper">Achtergrond</string>
     <string name="app_color_wallpaper_vivid">Achtergrond (levendig)</string>

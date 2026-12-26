@@ -461,9 +461,6 @@
     <string name="core_settings_ds_username">DS-brukernavn</string>
     <string name="core_settings_ds_username_none">Ikke angitt</string>
     <string name="core_settings_ds_username_description">Opptil 10 tegn. Gjelder neste gang et spill starter.</string>
-    <string name="video_filter_resolution_message">Videofiltrene Auto (CRT, LCD) og HD er laget for den opprinnelige oppløsningen og ser ikke bra ut ved høyere. Velg filter for %1$s.\nDu kan når som helst endre det under Videofilter.</string>
-    <string name="video_filter_resolution_message_chosen">Videofilteret %1$s er laget for den opprinnelige oppløsningen og ser kanskje ikke bra ut ved høyere. Bytt filter for %2$s, eller behold det.\nDu kan når som helst endre det under Videofilter.</string>
-    <string name="video_filter_keep">Behold</string>
     <string name="settings_title_app_color">Temafarge</string>
     <string name="app_color_wallpaper">Bakgrunn</string>
     <string name="app_color_wallpaper_vivid">Bakgrunn (livlig)</string>

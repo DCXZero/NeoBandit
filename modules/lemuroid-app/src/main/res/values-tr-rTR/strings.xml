@@ -462,9 +462,6 @@ $SYSTEMS.
     <string name="core_settings_ds_username">DS kullanıcı adı</string>
     <string name="core_settings_ds_username_none">Ayarlanmadı</string>
     <string name="core_settings_ds_username_description">En fazla 10 karakter. Bir oyun bir sonraki başladığında uygulanır.</string>
-    <string name="video_filter_resolution_message">Otomatik (CRT, LCD) ve HD video filtreleri orijinal çözünürlük için yapılmıştır ve daha yüksek çözünürlüklerde iyi görünmez. %1$s için filtreyi seçin.\nİstediğiniz zaman Video filtresi\'nden değiştirebilirsiniz.</string>
-    <string name="video_filter_resolution_message_chosen">%1$s video filtresi orijinal çözünürlük için yapılmıştır ve daha yüksek çözünürlüklerde iyi görünmeyebilir. %2$s için filtreyi değiştirin veya koruyun.\nİstediğiniz zaman Video filtresi\'nden değiştirebilirsiniz.</string>
-    <string name="video_filter_keep">Koru</string>
     <string name="settings_title_app_color">Tema rengi</string>
     <string name="app_color_wallpaper">Duvar kağıdı</string>
     <string name="app_color_wallpaper_vivid">Duvar kağıdı (canlı)</string>

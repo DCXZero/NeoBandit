@@ -128,10 +128,20 @@ std::vector<std::string> missingBiosFiles(
     return missing;
 }
 
-std::vector<bool> detected(const std::string& systemDirectory) {
-    std::vector<bool> result;
-    for (const auto& bios : supportedBios()) {
-        result.push_back(files::exists(files::join(systemDirectory, bios.libretroFileName)));
+std::vector<Listed> listed(const std::string& systemDirectory) {
+    std::vector<Listed> result;
+    std::unordered_map<std::string, size_t> groups;
+    const auto& all = supportedBios();
+    for (size_t i = 0; i < all.size(); i++) {
+        const bool found = files::exists(files::join(systemDirectory, all[i].libretroFileName));
+        if (!all[i].group.empty()) {
+            const auto [group, first] = groups.emplace(all[i].group, result.size());
+            if (!first) {
+                result[group->second].found |= found;
+                continue;
+            }
+        }
+        result.push_back({i, found});
     }
     return result;
 }

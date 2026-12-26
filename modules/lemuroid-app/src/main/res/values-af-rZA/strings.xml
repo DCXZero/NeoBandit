@@ -442,9 +442,6 @@
     <string name="core_settings_ds_username">DS-gebruikersnaam</string>
     <string name="core_settings_ds_username_none">Nie gestel nie</string>
     <string name="core_settings_ds_username_description">Tot 10 karakters. Geld die volgende keer dat \'n speletjie begin.</string>
-    <string name="video_filter_resolution_message">Die Outo- (CRT, LCD) en HD-videofilters is vir die oorspronklike resolusie gemaak en lyk nie goed by hoër resolusies nie. Kies die filter vir %1$s.\nJy kan dit enige tyd in Videofilter verander.</string>
-    <string name="video_filter_resolution_message_chosen">Die %1$s-videofilter is vir die oorspronklike resolusie gemaak en lyk dalk nie goed by hoër resolusies nie. Verander die filter vir %2$s, of hou dit.\nJy kan dit enige tyd in Videofilter verander.</string>
-    <string name="video_filter_keep">Hou</string>
     <string name="settings_title_app_color">Temakleur</string>
     <string name="app_color_wallpaper">Muurpapier</string>
     <string name="app_color_wallpaper_vivid">Muurpapier (helder)</string>

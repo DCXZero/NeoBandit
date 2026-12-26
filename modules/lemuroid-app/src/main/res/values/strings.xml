@@ -533,9 +533,6 @@
     <string name="core_settings_ds_username">DS username</string>
     <string name="core_settings_ds_username_none">Not set</string>
     <string name="core_settings_ds_username_description">Up to 10 characters. Applies the next time a game starts.</string>
-    <string name="video_filter_resolution_message">The Auto (CRT, LCD) and HD video filters are made for the original resolution and don\'t look good at higher ones. Choose the filter for %1$s.\nYou can change it anytime in Video filter.</string>
-    <string name="video_filter_resolution_message_chosen">The %1$s video filter is made for the original resolution and may not look good at higher ones. Switch the filter for %2$s, or keep it.\nYou can change it anytime in Video filter.</string>
-    <string name="video_filter_keep">Keep</string>
     <string name="settings_title_app_color">Theme color</string>
     <string name="app_color_wallpaper">Wallpaper</string>
     <string name="app_color_wallpaper_vivid">Wallpaper (vivid)</string>

@@ -49,8 +49,6 @@ struct ExposedSetting {
     std::optional<std::string> description = std::nullopt;
     /** The values offered, instead of all the core's. The core must accept them. */
     std::optional<std::vector<std::string>> offeredValues = std::nullopt;
-    /** An internal resolution: its first value is the native one. */
-    bool raisesResolution = false;
     /** Values the app turns into core values itself (the screens layout's "auto"). */
     std::vector<std::string> appValues = {};
     /** The core reads it only when a game starts: a change shows after a restart. */

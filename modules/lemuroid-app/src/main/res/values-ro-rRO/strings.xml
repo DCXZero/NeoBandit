@@ -449,9 +449,6 @@
     <string name="core_settings_ds_username">Nume de utilizator DS</string>
     <string name="core_settings_ds_username_none">Nesetat</string>
     <string name="core_settings_ds_username_description">Până la 10 caractere. Se aplică la următoarea pornire a unui joc.</string>
-    <string name="video_filter_resolution_message">Filtrele video Automat (CRT, LCD) și HD sunt făcute pentru rezoluția originală și nu arată bine la rezoluții mai mari. Alege filtrul pentru %1$s.\nÎl poți schimba oricând din Filtru video.</string>
-    <string name="video_filter_resolution_message_chosen">Filtrul video %1$s este făcut pentru rezoluția originală și s-ar putea să nu arate bine la rezoluții mai mari. Schimbă filtrul pentru %2$s sau păstrează-l.\nÎl poți schimba oricând din Filtru video.</string>
-    <string name="video_filter_keep">Păstrează</string>
     <string name="settings_title_app_color">Culoarea temei</string>
     <string name="app_color_wallpaper">Imagine de fundal</string>
     <string name="app_color_wallpaper_vivid">Imagine de fundal (intens)</string>

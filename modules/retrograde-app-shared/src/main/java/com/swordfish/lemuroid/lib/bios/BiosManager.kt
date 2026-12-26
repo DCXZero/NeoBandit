@@ -37,9 +37,12 @@ class BiosManager(
 
     @Deprecated("Use the suspend variant")
     fun getBiosInfo(): BiosInfo {
-        val detected = nativeDetected(systemDirectory())
-        val (present, missing) = SUPPORTED_BIOS.withIndex().partition { detected[it.index] }
-        return BiosInfo(present.map { it.value }, missing.map { it.value })
+        val listed = nativeListed(systemDirectory()).toList().chunked(2)
+        val (present, missing) = listed.partition { (_, found) -> found == 1 }
+        return BiosInfo(
+            present.map { (index) -> SUPPORTED_BIOS[index] },
+            missing.map { (index) -> SUPPORTED_BIOS[index] },
+        )
     }
 
     suspend fun getBiosInfoAsync(): BiosInfo =
@@ -154,7 +157,7 @@ class BiosManager(
             systemDirectory: String,
         ): Array<String>
 
-        @JvmStatic private external fun nativeDetected(systemDirectory: String): BooleanArray
+        @JvmStatic private external fun nativeListed(systemDirectory: String): IntArray
 
         @JvmStatic private external fun nativeDeleteBiosBefore(
             systemDirectory: String,

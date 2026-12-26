@@ -461,9 +461,6 @@
     <string name="core_settings_ds_username">Имя пользователя DS</string>
     <string name="core_settings_ds_username_none">Не задано</string>
     <string name="core_settings_ds_username_description">До 10 символов. Применяется при следующем запуске игры.</string>
-    <string name="video_filter_resolution_message">Видеофильтры «Автоматически» (CRT, LCD) и HD рассчитаны на исходное разрешение и плохо выглядят при более высоком. Выберите фильтр для %1$s.\nЕго можно изменить в любой момент в разделе «Видеофильтр».</string>
-    <string name="video_filter_resolution_message_chosen">Видеофильтр «%1$s» рассчитан на исходное разрешение и может плохо выглядеть при более высоком. Смените фильтр для %2$s или оставьте его.\nЕго можно изменить в любой момент в разделе «Видеофильтр».</string>
-    <string name="video_filter_keep">Оставить</string>
     <string name="settings_title_app_color">Цвет темы</string>
     <string name="app_color_wallpaper">Обои</string>
     <string name="app_color_wallpaper_vivid">Обои (ярче)</string>

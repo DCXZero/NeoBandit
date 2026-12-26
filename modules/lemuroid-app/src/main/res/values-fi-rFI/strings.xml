@@ -457,9 +457,6 @@
     <string name="core_settings_ds_username">DS-käyttäjänimi</string>
     <string name="core_settings_ds_username_none">Ei asetettu</string>
     <string name="core_settings_ds_username_description">Enintään 10 merkkiä. Tulee voimaan, kun peli seuraavan kerran käynnistyy.</string>
-    <string name="video_filter_resolution_message">Videosuotimet Automaattinen (CRT, LCD) ja HD on tehty alkuperäiselle resoluutiolle, eivätkä ne näytä hyviltä korkeammilla. Valitse suodin kohteelle %1$s.\nVoit vaihtaa sen milloin tahansa kohdassa Videosuodin.</string>
-    <string name="video_filter_resolution_message_chosen">Videosuodin %1$s on tehty alkuperäiselle resoluutiolle, eikä se välttämättä näytä hyvältä korkeammilla. Vaihda suodin kohteelle %2$s tai pidä se.\nVoit vaihtaa sen milloin tahansa kohdassa Videosuodin.</string>
-    <string name="video_filter_keep">Pidä</string>
     <string name="settings_title_app_color">Teeman väri</string>
     <string name="app_color_wallpaper">Taustakuva</string>
     <string name="app_color_wallpaper_vivid">Taustakuva (eloisa)</string>

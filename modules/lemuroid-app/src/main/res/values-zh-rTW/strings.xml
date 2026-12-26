@@ -458,9 +458,6 @@
     <string name="core_settings_ds_username">DS 使用者名稱</string>
     <string name="core_settings_ds_username_none">未設定</string>
     <string name="core_settings_ds_username_description">最多 10 個字元。下次啟動遊戲時生效。</string>
-    <string name="video_filter_resolution_message">自動（CRT、LCD）與 HD 視訊濾鏡是為原始解析度設計的，在更高解析度下效果不佳。請為 %1$s 選擇濾鏡。\n你可以隨時在「視訊濾鏡」中變更。</string>
-    <string name="video_filter_resolution_message_chosen">%1$s 視訊濾鏡是為原始解析度設計的，在更高解析度下可能效果不佳。可以為 %2$s 更換濾鏡，或保留它。\n你可以隨時在「視訊濾鏡」中變更。</string>
-    <string name="video_filter_keep">保留</string>
     <string name="settings_title_app_color">主題顏色</string>
     <string name="app_color_wallpaper">桌布</string>
     <string name="app_color_wallpaper_vivid">桌布（鮮豔）</string>

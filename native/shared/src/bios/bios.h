@@ -41,7 +41,7 @@ struct Bios {
      */
     std::optional<std::vector<int64_t>> sizes = std::nullopt;
     Need need = Need::Required;
-    /** One file of a group is enough, e.g. any version of a console for the same region. */
+    /** One file of a group is enough, e.g. any version of a console for the same region. Only its first is in the lists. */
     std::string group = {};
 
     const std::string& displayName() const { return externalName ? *externalName : libretroFileName; }
@@ -76,8 +76,15 @@ std::vector<std::string> missingBiosFiles(
     const std::string& systemDirectory
 );
 
-/** For each of supportedBios(), whether it's in [systemDirectory]. */
-std::vector<bool> detected(const std::string& systemDirectory);
+struct Listed {
+    /** Index in supportedBios(). */
+    size_t index;
+    /** It's in the system folder, or another one of its group is. */
+    bool found;
+};
+
+/** What to show: the files the cores need, one of each group. */
+std::vector<Listed> listed(const std::string& systemDirectory);
 
 /** Deletes known BIOS files last seen before [timestampMs] (a scan touches the ones it finds). */
 void deleteBiosBefore(const std::string& systemDirectory, int64_t timestampMs);

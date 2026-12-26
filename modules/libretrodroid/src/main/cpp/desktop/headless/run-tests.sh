@@ -88,7 +88,7 @@ TEST_CORE_NAME="FinalBurn Neo" check "state from another FBNeo version" --core "
     --frames 50 --check-state --refused-state "$WORK/roms/test.bin.long"
 # A core that draws with OpenGL and asks for its framebuffer once: it must stay the same one.
 HARDWARE=(--core "$BUILD/lemuroid-test-core.so" --game "$WORK/roms/hardware.bin" --frames 120 --expect-picture)
-for start in default cut3 xbr; do
+for start in default cut3 scale2x; do
     check "hardware core, filter changes from $start" "${HARDWARE[@]}" --shader "$start" \
         --new-shader 20:crt --new-shader 30:cut3 --new-shader 40:default --new-shader 50:cut2 --new-shader 100:sharp
     check "hardware core, lost graphics context, $start" "${HARDWARE[@]}" --shader "$start" \
@@ -97,7 +97,7 @@ done
 # A filter changed while the game repeats its picture looks as if it had been on from the start.
 STILL=(--core "$BUILD/lemuroid-test-core.so" --game "$WORK/roms/still.bin" --frames 30 --expect-picture)
 STILL_NAMES=()
-for change in "default cut3 3" "cut3 xbr 3" "cut3 default 3" "xbr crt 3" "sharp default 2" "default crt 2"; do
+for change in "default cut3 3" "cut3 scale2x 3" "cut3 default 3" "scale2x crt 3" "sharp default 2" "default crt 2"; do
     read -r from to gles <<< "$change"
     for drawing in "--speed 1" "--speed 2" "--skip-duplicates"; do
         name="still picture, filter $from to $to, OpenGL ES $gles, $drawing"
@@ -152,7 +152,7 @@ check "cheat pcsx_rearmed (GameShark)" --core "$WORK/cores/pcsx_rearmed_libretro
 # 2048 runs without a game. No state check: it seeds its random tiles from the clock.
 check "2048 (no game)" --core "$WORK/cores/2048_libretro.so" --frames 200 --press 30:start:5 --press 90:right:5 \
     --expect-picture --expect-input
-for shader in default crt lcd sharp cut cut2 cut3 scale2x xbr; do
+for shader in default crt lcd sharp cut cut2 cut3 scale2x; do
     for gles in 3 2; do
         check "shader $shader, OpenGL ES $gles" --core "$WORK/cores/fceumm_libretro.so" \
             --game "$WORK/roms/test.nes" --frames 60 --shader "$shader" --gles "$gles" --expect-picture

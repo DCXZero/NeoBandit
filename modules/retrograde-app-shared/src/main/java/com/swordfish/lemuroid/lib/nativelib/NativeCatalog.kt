@@ -116,7 +116,6 @@ internal object NativeCatalog {
         val section: Int,
         val description: String?,
         val offeredValues: List<String>?,
-        val raisesResolution: Boolean,
         val appValues: List<String>,
         val needsRestart: Boolean,
     )
@@ -268,7 +267,6 @@ internal object NativeCatalog {
             section = section,
             descriptionId = description?.let { stringId(it) },
             offeredValues = offeredValues?.let { ArrayList(it) },
-            raisesResolution = raisesResolution,
             appValues = appValues.toSet(),
             needsRestart = needsRestart,
         )

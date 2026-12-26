@@ -40,9 +40,6 @@ data class LemuroidCoreOption(
     /** NeoBandit: shown with the choices (e.g. a warning), if any. */
     fun getDescription(context: Context): String? = exposedSetting.descriptionId?.let { context.getString(it) }
 
-    /** NeoBandit: an internal resolution, whose first value is the native one. */
-    fun raisesResolution(): Boolean = exposedSetting.raisesResolution
-
     /** NeoBandit: a change shows after the game is restarted. */
     fun needsRestart(): Boolean = exposedSetting.needsRestart
 

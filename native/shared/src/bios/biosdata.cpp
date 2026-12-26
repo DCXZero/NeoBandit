@@ -273,6 +273,16 @@ const std::vector<Bios>& supportedBios() {
         },
         // The core makes the zoom table (ng-lo.rom, 000-lo.lo) itself.
         {
+            .libretroFileName = "neocd/uni-bioscd.rom",
+            .md5 = "08CA8B2DBA6662E8024F9E789711C6FC",
+            .description = "Neo Geo CD Universe BIOS",
+            .systemId = "NEOGEOCD",
+            .externalCRC32 = "FF3ABC59",
+            .externalName = "uni-bioscd.rom",
+            .need = Need::Recommended,
+            .group = "Neo Geo CD",
+        },
+        {
             .libretroFileName = "neocd/neocd_f.rom",
             .md5 = "8834880C33164CCBE6476B559F3E37DE",
             .description = "Neo Geo CD Front Loader",
@@ -359,16 +369,6 @@ const std::vector<Bios>& supportedBios() {
             .systemId = "NEOGEOCD",
             .externalCRC32 = "DF9DE490",
             .externalName = "neocd.bin",
-            .need = Need::Recommended,
-            .group = "Neo Geo CD",
-        },
-        {
-            .libretroFileName = "neocd/uni-bioscd.rom",
-            .md5 = "08CA8B2DBA6662E8024F9E789711C6FC",
-            .description = "Neo Geo CD Universe BIOS",
-            .systemId = "NEOGEOCD",
-            .externalCRC32 = "FF3ABC59",
-            .externalName = "uni-bioscd.rom",
             .need = Need::Recommended,
             .group = "Neo Geo CD",
         },
