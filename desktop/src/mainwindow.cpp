@@ -1905,6 +1905,7 @@ void MainWindow::nextFilter() {
 void MainWindow::switchUi() {
     // Not while a game is starting.
     if (bigScreen->isOn() || playing || launches == 0) setBigScreen(!bigScreen->isOn());
+    else updateActions();
 }
 
 void MainWindow::setFullscreen(bool full) {

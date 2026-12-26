@@ -41,6 +41,8 @@ public:
     /** The memory's kind for [bits], with [wanted] properties and, if there is one, [preferred] too. */
     uint32_t memoryType(uint32_t bits, VkMemoryPropertyFlags wanted, VkMemoryPropertyFlags preferred = 0) const;
 
+    /** Without a surface, wait for the next setWindow(). */
+    bool windowComesBack() const { return window != nullptr && window->comesBack; }
     /** Before the window goes. */
     void dropSurface();
     /** The window took its surface away: another one. Nothing may use the old one any more. */

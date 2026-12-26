@@ -57,6 +57,8 @@ struct VulkanWindow {
     std::vector<const char*> instanceExtensions;
     /** Null: there is no window, pictures are only read back. */
     std::function<VkSurfaceKHR(VkInstance instance, PFN_vkGetInstanceProcAddr get)> createSurface;
+    /** A phone's goes away with the app's screen, and setWindow() tells when there's another. */
+    bool comesBack = false;
     /** Wait for the screen, or not (pictures may tear). */
     bool vsync = true;
     /** The graphics card the user chose, by its name; empty, or not there any more: the fastest one. */

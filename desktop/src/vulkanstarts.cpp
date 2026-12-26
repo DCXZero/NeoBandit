@@ -10,21 +10,37 @@
 
 namespace app {
 
+constexpr int MOST = 2;
+
+void VulkanStarts::write(int crashes) {
+    QFile counter(QString::fromStdString(file));
+    if (counter.open(QIODevice::WriteOnly)) counter.write(QByteArray::number(crashes));
+}
+
 bool VulkanStarts::begin() {
     if (begun) return true;
-    constexpr int MOST = 2;
     // Until there may be a new driver.
     constexpr int DAYS = 30;
     QFile counter(QString::fromStdString(file));
-    const int before = counter.open(QIODevice::ReadOnly) ? counter.readAll().trimmed().toInt() : 0;
+    before = counter.open(QIODevice::ReadOnly) ? counter.readAll().trimmed().toInt() : 0;
     counter.close();
     if (before >= MOST && QFileInfo(counter).lastModified().daysTo(QDateTime::currentDateTime()) < DAYS) {
         logLine("Vulkan crashed the last times: games are drawn with OpenGL");
         return false;
     }
-    if (counter.open(QIODevice::WriteOnly)) counter.write(QByteArray::number(before + 1));
+    write(before + 1);
     begun = std::chrono::steady_clock::now();
     return true;
+}
+
+void VulkanStarts::cancel() {
+    if (before == 0) return worked();
+    if (std::exchange(begun, std::nullopt)) write(before);
+}
+
+void VulkanStarts::failed() {
+    begun.reset();
+    write(MOST);
 }
 
 void VulkanStarts::worked() {

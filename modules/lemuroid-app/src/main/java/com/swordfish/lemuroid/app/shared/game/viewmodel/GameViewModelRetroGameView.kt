@@ -303,6 +303,7 @@ class GameViewModelRetroGameView(
                         // NeoBandit: saves the core wrote in app storage during the game are backed
                         // up to the NeoBandit folder when the game process closes, after the pending saves.
                         com.swordfish.lemuroid.app.mobile.feature.game.GameService.setExitTask {
+                            if (usesVulkan && !failed) GraphicsApi.worked(appContext, systemCoreConfig.coreID)
                             gameLoader.coreSavesBackup.update(systemCoreConfig.coreID, restore = false)
                         }
                         detectAutomaticController(loadingState.gameData)
@@ -500,17 +501,14 @@ class GameViewModelRetroGameView(
             waitGLEvent<GLRetroView.GLRetroEvents.FrameRendered>()
             // The core may not have drawn anything yet.
             delay(5.seconds)
-            if (usesVulkan && !failed) GraphicsApi.worked(appContext, systemCoreConfig.coreID)
+            if (usesVulkan && !failed) {
+                withContext(Dispatchers.IO) { GraphicsApi.worked(appContext, systemCoreConfig.coreID) }
+            }
         }
 
         owner.launchOnState(Lifecycle.State.RESUMED) {
             initializeRumbleFlow()
         }
-    }
-
-    override fun onDestroy(owner: LifecycleOwner) {
-        if (usesVulkan && !failed) GraphicsApi.worked(appContext, systemCoreConfig.coreID)
-        super.onDestroy(owner)
     }
 
     private suspend fun initializeCoreVariablesFlow() {
@@ -553,7 +551,10 @@ class GameViewModelRetroGameView(
     private fun handleRetroViewError(errorCode: Int) {
         Timber.e("Error in GLRetroView $errorCode")
         // The others are about the game's files, whatever it's drawn with.
-        failed = errorCode == GLRetroView.ERROR_GENERIC
+        if (usesVulkan && errorCode == GLRetroView.ERROR_GENERIC) {
+            failed = true
+            GraphicsApi.failed(appContext, systemCoreConfig.coreID)
+        }
         val gameLoaderError =
             when (errorCode) {
                 GLRetroView.ERROR_GL_NOT_COMPATIBLE -> GameLoaderError.GLIncompatible

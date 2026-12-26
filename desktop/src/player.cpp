@@ -570,12 +570,15 @@ void Player::doOpen(const Launch& launch) {
     dropBigScreenGraphics();
     if (!launch.again) played = {};
     bool withVulkan = false;
+    const bool automatic = launch.graphicsApi == GraphicsApi::Automatic;
+    const auto* chosen = launch.system;
     try {
-        auto game = openGameFile(launch.path, data, ask, launch.system);
+        auto game = openGameFile(launch.path, data, ask, chosen);
         if (!game) {
             emit stopped(std::chrono::duration_cast<std::chrono::seconds>(played).count());
             return;
         }
+        chosen = game->system;
         if (launch.prepare) launch.prepare(*game);
         uncapped = play.maxFps == PlaySettings::UNCAPPED;
         vsync = !uncapped && QSurfaceFormat::defaultFormat().swapInterval() > 0;
@@ -591,10 +594,13 @@ void Player::doOpen(const Launch& launch) {
         // It draws with what its option says, which is OpenGL in the app's defaults.
         if (window && game->core->id == "CITRA") extraOptions.insert(extraOptions.begin(), {"citra_graphics_api", "Vulkan"});
         session = std::make_unique<Session>(std::move(*game), data, coresFolder, launch.choices, extraOptions,
-                                            play.filterFor(*system), play.autoSave, launch.fromStart, vsync ? refreshRate : 0, [this, &withVulkan] {
+                                            play.filterFor(*system), play.autoSave, launch.fromStart, vsync ? refreshRate : 0, [this, &withVulkan, automatic] {
             const auto& wanted = ::Environment::getInstance();
             withVulkan = engine().drawsWithVulkan();
-            if (withVulkan) graphicsVendor = vulkanHere->name;
+            if (withVulkan) {
+                graphicsVendor = vulkanHere->name;
+                if (automatic) vulkanStarts.begin();
+            }
             // Also for the cores that can't draw with Vulkan.
             else useScreen(WantedOpenGl {wanted.wantsCoreProfile(), wanted.wantedGLVersion(), !uncapped});
             return std::pair(width, height);
@@ -644,10 +650,14 @@ void Player::doOpen(const Launch& launch) {
     } catch (const std::exception& problem) {
         logLine(std::string("Error: ") + problem.what());
         vulkanStarts.worked();
-        if (withVulkan && !session && launch.graphicsApi == GraphicsApi::Automatic) {
+        if (withVulkan && !session && automatic) {
             auto withOpenGl = launch;
             withOpenGl.graphicsApi = GraphicsApi::OpenGL;
-            return doOpen(withOpenGl);
+            withOpenGl.system = chosen;
+            doOpen(withOpenGl);
+            // It wasn't the game: the next ones don't try it either, until the app closes.
+            if (session && vulkanHere) vulkanHere->good = false;
+            return;
         }
         emit failed(QString::fromUtf8(problem.what()) + (withVulkan ? "\n\n" + tl("Choosing OpenGL in Settings, Video and sound may help.") : QString()));
         // It says that it stopped.
@@ -668,9 +678,9 @@ std::shared_ptr<const libretrodroid::VulkanWindow> Player::vulkanScreen(Graphics
     useScreen({});
     auto window = vulkanWindow(surface->winId(), vsync, card);
     if (!vulkanHere) vulkanHere = vulkanCard(*window);
-    if (fits()) return window;
-    vulkanStarts.worked();
-    return nullptr;
+    // What draws with it begins it again.
+    if (automatic) vulkanStarts.cancel();
+    return fits() ? window : nullptr;
 }
 
 void Player::useScreen(const std::optional<WantedOpenGl>& openGl) {
@@ -710,7 +720,9 @@ void Player::recoverGraphics() {
     const auto now = steady_clock::now();
     const bool again = lastCrash && now - *lastCrash < std::chrono::seconds(15);
     lastCrash = now;
-    if (!again && ::Environment::getInstance().isUseVulkan()) {
+    const bool toOpenGl = again && !context && launched.graphicsApi == GraphicsApi::Automatic;
+    if (toOpenGl) vulkanStarts.failed();
+    if (toOpenGl || (!again && ::Environment::getInstance().isUseVulkan())) {
         // These cores (PPSSPP, Azahar) can't start their Vulkan again: the game is opened again where it was. Its
         // state isn't in the graphics card.
         const auto choice = std::exchange(play.autoSave.onExit, true);
@@ -719,12 +731,12 @@ void Player::recoverGraphics() {
         unload();
         // Windows takes a few seconds to start the driver again.
         const auto window = vulkanWindow(surface->winId(), vsync, chosenCard);
-        vulkanHere = vulkanCard(*window);
-        for (int tries = 0; tries < CRASH_TRIES && vulkanHere->name.empty(); tries++) {
+        if (!toOpenGl) vulkanHere = vulkanCard(*window);
+        for (int tries = 0; !toOpenGl && tries < CRASH_TRIES && vulkanHere->name.empty(); tries++) {
             QThread::msleep(CRASH_WAIT);
             vulkanHere = vulkanCard(*window);
         }
-        if (vulkanHere->name.empty()) {
+        if (!toOpenGl && vulkanHere->name.empty()) {
             // The next game asks again.
             vulkanHere.reset();
             play.autoSave.onExit = choice;
@@ -894,6 +906,7 @@ bool Player::startBigScreenGraphics() {
     uiNew = true;
     try {
         uiWindow = vulkanScreen(uiWith.api, uiWith.card);
+        if (uiWindow && uiWith.api == GraphicsApi::Automatic) vulkanStarts.begin();
         if (uiWindow) uiGraphics = std::make_unique<libretrodroid::VulkanGraphics>(uiWindow.get(), nullptr, false);
     } catch (const std::exception& problem) {
         logLine(std::string("No Vulkan for the full-screen UI: ") + problem.what());
@@ -948,8 +961,13 @@ void Player::recoverBigScreen() {
     const auto now = steady_clock::now();
     const bool again = lastCrash && now - *lastCrash < std::chrono::seconds(15);
     lastCrash = now;
+    const bool toOpenGl = again && uiWindow && uiWith.api == GraphicsApi::Automatic;
     uiGraphics->contextLost();
     dropBigScreenGraphics();
+    if (toOpenGl) {
+        vulkanStarts.failed();
+        if (startBigScreenGraphics()) return;
+    }
     for (int tries = 0; !again && tries <= CRASH_TRIES; tries++) {
         // Windows takes a few seconds to start the driver again.
         QThread::msleep(CRASH_WAIT);

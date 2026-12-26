@@ -40,6 +40,7 @@ std::string findDriver(bool onlyGood) {
 
 std::shared_ptr<const VulkanWindow> window() {
     auto result = std::make_shared<VulkanWindow>();
+    result->comesBack = true;
     result->instanceExtensions = {VK_KHR_SURFACE_EXTENSION_NAME, VK_KHR_ANDROID_SURFACE_EXTENSION_NAME};
     result->createSurface = [](VkInstance instance, PFN_vkGetInstanceProcAddr get) {
         VkSurfaceKHR surface = VK_NULL_HANDLE;

@@ -2,6 +2,7 @@ package com.swordfish.lemuroid.app.shared.settings
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.swordfish.lemuroid.app.shared.game.GraphicsApi
 import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
 import com.swordfish.lemuroid.app.shared.storage.cache.CacheCleanerWork
 import com.swordfish.lemuroid.lib.library.covers.CustomCoverManager
@@ -26,6 +27,7 @@ class SettingsInteractor(
         @Suppress("DEPRECATION")
         resetKeeping(SharedPreferencesHelper.getLegacySharedPreferences(context))
         resetKeeping(SharedPreferencesHelper.getSharedPreferences(context))
+        GraphicsApi.reset(context)
         LibraryIndexScheduler.scheduleLibrarySync(context.applicationContext)
         CacheCleanerWork.enqueueCleanCacheAll(context.applicationContext)
         // Hundreds of MB: not on the main thread.

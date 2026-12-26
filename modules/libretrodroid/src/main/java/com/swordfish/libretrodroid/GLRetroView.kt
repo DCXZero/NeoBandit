@@ -558,8 +558,23 @@ class GLRetroView(
             egl.eglChooseConfig(display, wanted, configs, configs.size, count)
             // The first ones are those with the most colors: too many for a screen of 8 bits each.
             val all = configs.filterNotNull()
-            return all.firstOrNull { it.has(EGL10.EGL_RED_SIZE, 8) && it.has(EGL10.EGL_ALPHA_SIZE, 0) } ?: all.first()
+            return all.firstOrNull { it.has(EGL10.EGL_RED_SIZE, 8) && it.has(EGL10.EGL_ALPHA_SIZE, 0) }
+                ?: all.firstOrNull { it.has(EGL10.EGL_RED_SIZE, 8) }
+                ?: all.first()
         }
+    }
+
+    /** NeoBandit: only used on the main thread. */
+    private var hasSurface = false
+
+    override fun surfaceCreated(holder: SurfaceHolder) {
+        hasSurface = true
+        super.surfaceCreated(holder)
+    }
+
+    override fun surfaceDestroyed(holder: SurfaceHolder) {
+        hasSurface = false
+        super.surfaceDestroyed(holder)
     }
 
     /** NeoBandit: the core can't draw with Vulkan: OpenGL gets the screen, as if it had just appeared. */
@@ -567,7 +582,7 @@ class GLRetroView(
         KtUtils.runOnUIThread {
             isVulkanScreen = false
             // In the background, it's made when the app is back.
-            if (!holder.surface.isValid) return@runOnUIThread
+            if (!hasSurface) return@runOnUIThread
             surfaceDestroyed(holder)
             surfaceCreated(holder)
             surfaceChanged(holder, 0, width, height)

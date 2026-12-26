@@ -858,6 +858,7 @@ void VulkanGraphics::makeWindowImages() {
     if (surfaceLost || result == VK_ERROR_SURFACE_LOST_KHR) {
         // As PCSX2: some drivers take it away when the screen changes.
         surfaceLost = false;
+        if (device.windowComesBack()) return device.dropSurface();
         device.remakeSurface();
         result = vk.vkGetPhysicalDeviceSurfaceCapabilitiesKHR(device.gpu, device.surface, &can);
     }
@@ -912,7 +913,9 @@ void VulkanGraphics::makeWindowImages() {
     info.presentMode = mode;
     info.clipped = VK_TRUE;
     if (device.takesImagesInfo) info.pNext = device.imagesInfo();
-    VulkanDevice::check(vk.vkCreateSwapchainKHR(device.device, &info, nullptr, &windowImages), "can't draw on the window");
+    result = vk.vkCreateSwapchainKHR(device.device, &info, nullptr, &windowImages);
+    if (result == VK_ERROR_SURFACE_LOST_KHR && device.windowComesBack()) return device.dropSurface();
+    VulkanDevice::check(result, "can't draw on the window");
     vk.vkGetSwapchainImagesKHR(device.device, windowImages, &count, nullptr);
     std::vector<VkImage> images(count);
     vk.vkGetSwapchainImagesKHR(device.device, windowImages, &count, images.data());
