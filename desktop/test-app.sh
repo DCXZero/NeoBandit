@@ -86,7 +86,7 @@ done
 
 echo "== Vulkan"
 mkdir -p vulkan
-printf '[video]\nvulkan=true\n' > vulkan/settings.ini
+printf '[video]\ngraphicsApi=2\n' > vulkan/settings.ini
 # As it is, and without a driver: OpenGL takes its place. The last game's core only has OpenGL.
 for try in "test.nes" "test.nes none" "empty.vec"; do
     read -r game driver <<< "$try"
@@ -110,18 +110,20 @@ echo "== Touch controls"
 # Drawn with both; the picture isn't the same as without them.
 for vulkan in false true; do
     mkdir -p touch
-    printf '[video]\nvulkan=%s\n' $vulkan > touch/settings.ini
+    printf '[video]\ngraphicsApi=%s\n' $([[ $vulkan == true ]] && echo 2 || echo 1) > touch/settings.ini
     for how in "" --touch; do
         timeout 100 "$EXE" --data touch --cores "$APP/cores" --restart --frames 200 $how --screenshot "touch$how.bmp" games/test.nes > /dev/null 2>&1 || fail "touch controls, Vulkan $vulkan: exit code $?"
     done
     without=$(colours touch.bmp) with=$(colours touch--touch.bmp)
-    if [[ $with -gt $without ]]; then echo "ok    touch controls, Vulkan $vulkan ($without colours, with them $with)"; else fail "touch controls, Vulkan $vulkan: not drawn"; fi
+    drew=$(grep -q "Graphics: " touch/log.txt && echo false || echo true)
+    if [[ ${NEEDS_VULKAN:-0} == 1 && $drew != "$vulkan" ]]; then fail "touch controls, Vulkan $vulkan: drawn with the other one"
+    elif [[ $with -gt $without ]]; then echo "ok    touch controls, Vulkan $vulkan ($without colours, with them $with)"; else fail "touch controls, Vulkan $vulkan: not drawn"; fi
 done
 
 echo "== Full screen UI"
 for vulkan in false true; do
     mkdir -p bigscreen
-    printf '[video]\nvulkan=%s\n' $vulkan > bigscreen/settings.ini
+    printf '[video]\ngraphicsApi=%s\n' $([[ $vulkan == true ]] && echo 2 || echo 1) > bigscreen/settings.ini
     rm -f picture.bmp
     timeout 100 "$EXE" --data bigscreen --cores "$APP/cores" --library "library/Mis juegos ñ" --fullscreen-ui --frames 200 --screenshot picture.bmp > /dev/null 2>&1
     status=$?
