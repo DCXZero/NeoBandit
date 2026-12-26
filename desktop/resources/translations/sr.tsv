@@ -123,7 +123,7 @@ Set the core settings of %1 back to their defaults?	Вратити подеша�
 Smooth	Глатко
 Sharp	Оштро
 Keep it	Задржи
-Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Ставите их у %1 или у било коју фасциклу са играма, па потражите нове игре. Потребне су само неким системима.
+Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Ставите их у %1 или у било коју фасциклу са играма, па притисните „Освежи“. Потребне су само неким системима.
 Who plays with what	Ко чиме игра
 Player %1	Играч %1
 Not used	Не користи се
@@ -447,7 +447,6 @@ Uncapped	Без ограничења
 FPS and speed	FPS и брзина
 Full screen UI (when a gamepad is on)	Интерфејс преко целог екрана (када је контролер укључен)
 Found	Пронађен
-Not needed	Није потребан
 Required	Обавезан
 Recommended	Препоручен
 Optional	Опциони
@@ -479,6 +478,7 @@ Set the core settings of every system back to their defaults?	Вратити п�
 Delete the shader cache (%1)	Избриши кеш шејдера (%1)
 The shader cache is empty	Кеш шејдера је празан
 Open the BIOS folder	Отвори BIOS фасциклу
+Refresh	Освежи
 Right-click the autosave for the earlier ones.	Десни клик на аутоматско чување за ранија.
 Arcade and Neo Geo	Аркаде и Neo Geo
 Arcade	Аркаде

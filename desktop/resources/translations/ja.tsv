@@ -123,7 +123,7 @@ Set the core settings of %1 back to their defaults?	%1 のコア設定を既定�
 Smooth	なめらか
 Sharp	くっきり
 Keep it	残す
-Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	%1 またはいずれかのゲームフォルダに置いてから、新しいゲームを検索してください。必要なのは一部の機種だけです。
+Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	%1 またはいずれかのゲームフォルダに置いてから、「更新」を押してください。必要なのは一部の機種だけです。
 Who plays with what	だれが何で遊ぶか
 Player %1	プレイヤー %1
 Not used	使わない
@@ -447,7 +447,6 @@ Uncapped	無制限
 FPS and speed	FPS と速度
 Full screen UI (when a gamepad is on)	全画面インターフェース（コントローラーがオンのとき）
 Found	あり
-Not needed	不要
 Required	必須
 Recommended	推奨
 Optional	任意
@@ -479,6 +478,7 @@ Set the core settings of every system back to their defaults?	すべての機種
 Delete the shader cache (%1)	シェーダーキャッシュを削除（%1）
 The shader cache is empty	シェーダーキャッシュは空です
 Open the BIOS folder	BIOS フォルダを開く
+Refresh	更新
 Right-click the autosave for the earlier ones.	以前のものは、自動セーブを右クリックすると表示されます。
 Arcade and Neo Geo	アーケードとネオジオ
 Arcade	アーケード

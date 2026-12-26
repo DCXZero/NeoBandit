@@ -123,7 +123,7 @@ Set the core settings of %1 back to their defaults?	Palautetaanko järjestelmän
 Smooth	Pehmeä
 Sharp	Terävä
 Keep it	Säilytä
-Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Laita ne kansioon %1 tai mihin tahansa pelikansioosi ja etsi sitten uusia pelejä. Vain jotkin järjestelmät tarvitsevat niitä.
+Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Laita ne kansioon %1 tai mihin tahansa pelikansioosi ja paina sitten ”Päivitä”. Vain jotkin järjestelmät tarvitsevat niitä.
 Who plays with what	Kuka pelaa milläkin
 Player %1	Pelaaja %1
 Not used	Ei käytössä
@@ -447,7 +447,6 @@ Uncapped	Rajoittamaton
 FPS and speed	FPS ja nopeus
 Full screen UI (when a gamepad is on)	Koko näytön käyttöliittymä (kun ohjain on päällä)
 Found	Löytyi
-Not needed	Ei tarvita
 Required	Pakollinen
 Recommended	Suositeltu
 Optional	Valinnainen
@@ -479,6 +478,7 @@ Set the core settings of every system back to their defaults?	Palautetaanko kaik
 Delete the shader cache (%1)	Poista varjostinvälimuisti (%1)
 The shader cache is empty	Varjostinvälimuisti on tyhjä
 Open the BIOS folder	Avaa BIOS-kansio
+Refresh	Päivitä
 Right-click the autosave for the earlier ones.	Näet aiemmat napsauttamalla automaattitallennusta hiiren oikealla.
 Arcade and Neo Geo	Kolikkopelit ja Neo Geo
 Arcade	Kolikkopelit

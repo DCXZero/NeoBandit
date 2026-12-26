@@ -123,7 +123,7 @@ Set the core settings of %1 back to their defaults?	Die Core-Einstellungen von %
 Smooth	Weich
 Sharp	Scharf
 Keep it	Behalten
-Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Lege sie in %1 oder in einen deiner Spieleordner und suche dann nach neuen Spielen. Nur manche Systeme brauchen sie.
+Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Lege sie in %1 oder in einen deiner Spieleordner und drücke dann auf „Aktualisieren“. Nur manche Systeme brauchen sie.
 Who plays with what	Wer womit spielt
 Player %1	Spieler %1
 Not used	Nicht verwendet
@@ -447,7 +447,6 @@ Uncapped	Unbegrenzt
 FPS and speed	FPS und Tempo
 Full screen UI (when a gamepad is on)	Vollbild-Oberfläche (wenn ein Gamepad an ist)
 Found	Gefunden
-Not needed	Nicht nötig
 Required	Erforderlich
 Recommended	Empfohlen
 Optional	Optional
@@ -479,6 +478,7 @@ Set the core settings of every system back to their defaults?	Die Core-Einstellu
 Delete the shader cache (%1)	Shader-Cache löschen (%1)
 The shader cache is empty	Der Shader-Cache ist leer
 Open the BIOS folder	BIOS-Ordner öffnen
+Refresh	Aktualisieren
 Right-click the autosave for the earlier ones.	Rechtsklick auf den Autosave zeigt die früheren.
 Arcade and Neo Geo	Arcade und Neo Geo
 Arcade	Arcade

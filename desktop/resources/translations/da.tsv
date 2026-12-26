@@ -123,7 +123,7 @@ Set the core settings of %1 back to their defaults?	Sæt core-indstillingerne fo
 Smooth	Blød
 Sharp	Skarp
 Keep it	Behold
-Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Læg dem i %1 eller i en af dine spilmapper, og led så efter nye spil. Kun nogle systemer har brug for dem.
+Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Læg dem i %1 eller i en af dine spilmapper, og tryk så på “Opdater”. Kun nogle systemer har brug for dem.
 Who plays with what	Hvem spiller med hvad
 Player %1	Spiller %1
 Not used	Bruges ikke
@@ -447,7 +447,6 @@ Uncapped	Ubegrænset
 FPS and speed	FPS og hastighed
 Full screen UI (when a gamepad is on)	Fuldskærmsvisning (når en controller er tændt)
 Found	Fundet
-Not needed	Ikke nødvendig
 Required	Påkrævet
 Recommended	Anbefalet
 Optional	Valgfri
@@ -479,6 +478,7 @@ Set the core settings of every system back to their defaults?	Sæt core-indstill
 Delete the shader cache (%1)	Slet shader-cachen (%1)
 The shader cache is empty	Shader-cachen er tom
 Open the BIOS folder	Åbn BIOS-mappen
+Refresh	Opdater
 Right-click the autosave for the earlier ones.	Højreklik på autogemmet for de tidligere.
 Arcade and Neo Geo	Arcade og Neo Geo
 Arcade	Arcade

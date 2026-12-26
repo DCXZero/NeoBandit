@@ -123,7 +123,7 @@ Set the core settings of %1 back to their defaults?	Vrátit nastavení jádra sy
 Smooth	Hladký
 Sharp	Ostrý
 Keep it	Ponechat
-Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Dejte je do %1 nebo do kterékoli složky s hrami a pak vyhledejte nové hry. Potřebují je jen některé systémy.
+Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Dejte je do %1 nebo do kterékoli složky s hrami a pak stiskněte „Obnovit“. Potřebují je jen některé systémy.
 Who plays with what	Kdo hraje s čím
 Player %1	Hráč %1
 Not used	Nepoužito
@@ -447,7 +447,6 @@ Uncapped	Bez omezení
 FPS and speed	FPS a rychlost
 Full screen UI (when a gamepad is on)	Celoobrazovkové rozhraní (když je zapnutý ovladač)
 Found	Nalezen
-Not needed	Není potřeba
 Required	Vyžadován
 Recommended	Doporučen
 Optional	Volitelný
@@ -479,6 +478,7 @@ Set the core settings of every system back to their defaults?	Vrátit nastavení
 Delete the shader cache (%1)	Smazat mezipaměť shaderů (%1)
 The shader cache is empty	Mezipaměť shaderů je prázdná
 Open the BIOS folder	Otevřít složku BIOS
+Refresh	Obnovit
 Right-click the autosave for the earlier ones.	Dřívější zobrazíte kliknutím pravým tlačítkem na automatické uložení.
 Arcade and Neo Geo	Arkády a Neo Geo
 Arcade	Arkády

@@ -123,7 +123,7 @@ Set the core settings of %1 back to their defaults?	Вернуть настро�
 Smooth	Сглаженно
 Sharp	Чётко
 Keep it	Оставить
-Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Поместите их в %1 или в любую из папок с играми, затем запустите поиск новых игр. Они нужны только некоторым системам.
+Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Поместите их в %1 или в любую из папок с играми, затем нажмите «Обновить». Они нужны только некоторым системам.
 Who plays with what	Кто на чём играет
 Player %1	Игрок %1
 Not used	Не используется
@@ -447,7 +447,6 @@ Uncapped	Без ограничений
 FPS and speed	FPS и скорость
 Full screen UI (when a gamepad is on)	Полноэкранный интерфейс (когда включён геймпад)
 Found	Найден
-Not needed	Не нужен
 Required	Обязателен
 Recommended	Рекомендуется
 Optional	Необязателен
@@ -479,6 +478,7 @@ Set the core settings of every system back to their defaults?	Вернуть н�
 Delete the shader cache (%1)	Удалить кэш шейдеров (%1)
 The shader cache is empty	Кэш шейдеров пуст
 Open the BIOS folder	Открыть папку BIOS
+Refresh	Обновить
 Right-click the autosave for the earlier ones.	Предыдущие — по правому щелчку на автосохранении.
 Arcade and Neo Geo	Аркады и Neo Geo
 Arcade	Аркады

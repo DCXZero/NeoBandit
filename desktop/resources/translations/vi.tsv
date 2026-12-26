@@ -123,7 +123,7 @@ Set the core settings of %1 back to their defaults?	Đưa cài đặt lõi của
 Smooth	Mượt
 Sharp	Sắc nét
 Keep it	Giữ nguyên
-Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Đặt chúng vào %1 hoặc bất kỳ thư mục trò chơi nào, rồi tìm trò chơi mới. Chỉ một số hệ máy cần.
+Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Đặt chúng vào %1 hoặc bất kỳ thư mục trò chơi nào, rồi nhấn “Làm mới”. Chỉ một số hệ máy cần.
 Who plays with what	Ai chơi bằng gì
 Player %1	Người chơi %1
 Not used	Không dùng
@@ -447,7 +447,6 @@ Uncapped	Không giới hạn
 FPS and speed	FPS và tốc độ
 Full screen UI (when a gamepad is on)	Giao diện toàn màn hình (khi có tay cầm đang bật)
 Found	Đã có
-Not needed	Không cần
 Required	Bắt buộc
 Recommended	Nên có
 Optional	Tùy chọn
@@ -479,6 +478,7 @@ Set the core settings of every system back to their defaults?	Đưa cài đặt 
 Delete the shader cache (%1)	Xóa bộ nhớ đệm shader (%1)
 The shader cache is empty	Bộ nhớ đệm shader trống
 Open the BIOS folder	Mở thư mục BIOS
+Refresh	Làm mới
 Right-click the autosave for the earlier ones.	Nhấp chuột phải vào bản tự động lưu để xem các bản trước.
 Arcade and Neo Geo	Arcade và Neo Geo
 Arcade	Arcade

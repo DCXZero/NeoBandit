@@ -23,6 +23,7 @@
 #include <QPointer>
 #include <QPushButton>
 #include <QScrollArea>
+#include <QScrollBar>
 #include <QSlider>
 #include <QScreen>
 #include <QStackedWidget>
@@ -791,25 +792,43 @@ void SettingsDialog::addShaderCache(const std::string& coreId, QCheckBox* on, Ca
 QWidget* SettingsDialog::biosPage() {
     auto* page = new QWidget;
     auto* layout = new QVBoxLayout(page);
-    layout->addWidget(noteLabel(tl("Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.").arg(native(data.bios()))));
-    auto* tree = new QTreeWidget;
-    tree->setHeaderLabels({tl("File"), tl("For"), tl("Description"), ""});
-    tree->setRootIsDecorated(false);
-    tree->setObjectName("files");
-    tree->setSelectionMode(QAbstractItemView::NoSelection);
+    layout->addWidget(noteLabel(tl("Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.").arg(native(data.bios()))));
+    biosTree = new QTreeWidget;
+    biosTree->setHeaderLabels({tl("File"), tl("For"), tl("Description"), ""});
+    biosTree->setRootIsDecorated(false);
+    biosTree->setObjectName("files");
+    biosTree->setSelectionMode(QAbstractItemView::NoSelection);
+    // Each as wide as what it has; the last one takes the rest.
+    for (int column = 0; column < 3; column++) biosTree->header()->setSectionResizeMode(column, QHeaderView::ResizeToContents);
+    layout->addWidget(biosTree, 1);
+    auto* open = new QPushButton(tl("Open the BIOS folder"));
+    connect(open, &QPushButton::clicked, this, [this] { QDesktopServices::openUrl(QUrl::fromLocalFile(QString::fromStdString(data.bios()))); });
+    biosRefresh = new QPushButton(tl("Refresh"));
+    // Looking for games also puts the BIOS files it finds in their place; updateBios() comes after.
+    connect(biosRefresh, &QPushButton::clicked, this, [this] {
+        biosRefresh->setEnabled(false);
+        emit lookForGames();
+    });
+    auto* buttons = new QHBoxLayout;
+    buttons->addWidget(open);
+    buttons->addWidget(biosRefresh);
+    buttons->addStretch();
+    layout->addLayout(buttons);
+    updateBios();
+    return page;
+}
+
+void SettingsDialog::updateBios() {
+    biosRefresh->setEnabled(true);
+    const int scrolled = biosTree->verticalScrollBar()->value();
+    biosTree->clear();
     for (const auto& file : biosFiles(data)) {
-        auto* item = new QTreeWidgetItem(tree, {file.name, file.system, file.description, file.stateName()});
+        auto* item = new QTreeWidgetItem(biosTree, {file.name, file.system, file.description, file.stateName()});
         if (file.state == BiosFile::State::Found) item->setForeground(3, QColor(70, 170, 90));
         else if (file.state == BiosFile::State::Required) item->setForeground(3, QColor(225, 75, 75));
         else item->setForeground(3, palette().color(QPalette::PlaceholderText));
     }
-    // Each as wide as what it has; the last one takes the rest.
-    for (int column = 0; column < 3; column++) tree->header()->setSectionResizeMode(column, QHeaderView::ResizeToContents);
-    layout->addWidget(tree, 1);
-    auto* open = new QPushButton(tl("Open the BIOS folder"));
-    connect(open, &QPushButton::clicked, this, [this] { QDesktopServices::openUrl(QUrl::fromLocalFile(QString::fromStdString(data.bios()))); });
-    layout->addWidget(open, 0, Qt::AlignLeft);
-    return page;
+    biosTree->verticalScrollBar()->setValue(scrolled);
 }
 
 } // namespace app

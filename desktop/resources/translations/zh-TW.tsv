@@ -123,7 +123,7 @@ Set the core settings of %1 back to their defaults?	將 %1 的核心設定還原
 Smooth	平滑
 Sharp	銳利
 Keep it	保留
-Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	將它們放入 %1 或任一遊戲資料夾，然後尋找新遊戲。只有部分機種需要。
+Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	將它們放入 %1 或任一遊戲資料夾，然後按「重新整理」。只有部分機種需要。
 Who plays with what	誰用什麼玩
 Player %1	玩家 %1
 Not used	未使用
@@ -447,7 +447,6 @@ Uncapped	無限制
 FPS and speed	FPS 和速度
 Full screen UI (when a gamepad is on)	全螢幕介面（手把開啟時）
 Found	已找到
-Not needed	不需要
 Required	必要
 Recommended	建議
 Optional	選用
@@ -479,6 +478,7 @@ Set the core settings of every system back to their defaults?	將所有機種的
 Delete the shader cache (%1)	刪除著色器快取（%1）
 The shader cache is empty	著色器快取是空的
 Open the BIOS folder	開啟 BIOS 資料夾
+Refresh	重新整理
 Right-click the autosave for the earlier ones.	在自動存檔上按右鍵可查看較早的存檔。
 Arcade and Neo Geo	大型電玩和 Neo Geo
 Arcade	大型電玩

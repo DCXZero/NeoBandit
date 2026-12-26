@@ -140,7 +140,6 @@ std::optional<FilterAdvice> filterAdvice(const Settings& settings, const std::st
 QString BiosFile::stateName() const {
     switch (state) {
         case State::Found: return tl("Found");
-        case State::NotNeeded: return tl("Not needed");
         case State::Required: return tl("Required");
         case State::Recommended: return tl("Recommended");
         default: return tl("Optional");
@@ -156,8 +155,9 @@ std::vector<BiosFile> biosFiles(const DataFolder& data) {
     for (size_t i = 0; i < all.size(); i++) {
         using lemuroid::bios::Need;
         using State = BiosFile::State;
+        if (!detected[i] && !all[i].group.empty() && groupsFound.contains(all[i].group)) continue;
         const auto* system = catalog::findSystemById(all[i].systemId);
-        const auto state = detected[i] ? State::Found : !all[i].group.empty() && groupsFound.contains(all[i].group) ? State::NotNeeded :
+        const auto state = detected[i] ? State::Found :
                            all[i].need == Need::Required ? State::Required : all[i].need == Need::Recommended ? State::Recommended : State::Optional;
         files.push_back({QString::fromStdString(all[i].displayName()), system != nullptr ? systemName(*system) : QString(), QString::fromStdString(all[i].description), state});
     }

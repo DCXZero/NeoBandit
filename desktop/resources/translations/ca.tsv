@@ -123,7 +123,7 @@ Set the core settings of %1 back to their defaults?	Vols tornar la configuració
 Smooth	Suau
 Sharp	Nítid
 Keep it	Conserva
-Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Posa'ls a %1 o a qualsevol de les teves carpetes de jocs, i després cerca jocs nous. Només alguns sistemes els necessiten.
+Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Posa'ls a %1 o a qualsevol de les teves carpetes de jocs, i després prem «Actualitza». Només alguns sistemes els necessiten.
 Who plays with what	Qui juga amb què
 Player %1	Jugador %1
 Not used	Sense usar
@@ -447,7 +447,6 @@ Uncapped	Sense límit
 FPS and speed	FPS i velocitat
 Full screen UI (when a gamepad is on)	Interfície de pantalla completa (quan hi ha un comandament encès)
 Found	Trobat
-Not needed	No cal
 Required	Obligatori
 Recommended	Recomanat
 Optional	Opcional
@@ -479,6 +478,7 @@ Set the core settings of every system back to their defaults?	Vols tornar la con
 Delete the shader cache (%1)	Suprimeix la memòria cau de shaders (%1)
 The shader cache is empty	La memòria cau de shaders és buida
 Open the BIOS folder	Obre la carpeta de BIOS
+Refresh	Actualitza
 Right-click the autosave for the earlier ones.	Fes clic dret al desament automàtic per veure els anteriors.
 Arcade and Neo Geo	Arcade i Neo Geo
 Arcade	Arcade

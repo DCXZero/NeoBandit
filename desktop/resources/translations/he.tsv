@@ -123,7 +123,7 @@ Set the core settings of %1 back to their defaults?	להחזיר את הגדרו
 Smooth	חלק
 Sharp	חד
 Keep it	שמירה
-Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	שימו אותם ב-%1 או בכל אחת מתיקיות המשחקים, ואז חפשו משחקים חדשים. רק חלק מהמערכות צריכות אותם.
+Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	שימו אותם ב-%1 או בכל אחת מתיקיות המשחקים, ואז לחצו על "רענון". רק חלק מהמערכות צריכות אותם.
 Who plays with what	מי משחק עם מה
 Player %1	שחקן %1
 Not used	לא בשימוש
@@ -447,7 +447,6 @@ Uncapped	ללא הגבלה
 FPS and speed	FPS ומהירות
 Full screen UI (when a gamepad is on)	ממשק מסך מלא (כשבקר מופעל)
 Found	נמצא
-Not needed	לא נדרש
 Required	נדרש
 Recommended	מומלץ
 Optional	אופציונלי
@@ -479,6 +478,7 @@ Set the core settings of every system back to their defaults?	להחזיר את 
 Delete the shader cache (%1)	מחיקת מטמון השיידרים (%1)
 The shader cache is empty	מטמון השיידרים ריק
 Open the BIOS folder	פתיחת תיקיית ה-BIOS
+Refresh	רענון
 Right-click the autosave for the earlier ones.	לחיצה ימנית על השמירה האוטומטית מציגה את הקודמות.
 Arcade and Neo Geo	ארקייד ו-Neo Geo
 Arcade	ארקייד

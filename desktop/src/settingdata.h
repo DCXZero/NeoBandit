@@ -62,9 +62,10 @@ std::optional<FilterAdvice> filterAdvice(const Settings& settings, const std::st
 
 struct BiosFile {
     QString name, system, description;
-    enum class State { Found, NotNeeded, Required, Recommended, Optional } state;
+    enum class State { Found, Required, Recommended, Optional } state;
     QString stateName() const;
 };
+/** Without those another one takes the place of, such as a second version for the same region. */
 std::vector<BiosFile> biosFiles(const DataFolder& data);
 
 } // namespace app

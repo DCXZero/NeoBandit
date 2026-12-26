@@ -123,7 +123,7 @@ Set the core settings of %1 back to their defaults?	Återställa core-inställni
 Smooth	Mjuk
 Sharp	Skarp
 Keep it	Behåll
-Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Lägg dem i %1 eller i någon av dina spelmappar, och leta sedan efter nya spel. Bara vissa system behöver dem.
+Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Lägg dem i %1 eller i någon av dina spelmappar, och tryck sedan på ”Uppdatera”. Bara vissa system behöver dem.
 Who plays with what	Vem spelar med vad
 Player %1	Spelare %1
 Not used	Används inte
@@ -447,7 +447,6 @@ Uncapped	Obegränsat
 FPS and speed	FPS och hastighet
 Full screen UI (when a gamepad is on)	Helskärmsgränssnitt (när en handkontroll är på)
 Found	Hittad
-Not needed	Behövs inte
 Required	Krävs
 Recommended	Rekommenderas
 Optional	Valfri
@@ -479,6 +478,7 @@ Set the core settings of every system back to their defaults?	Återställa core-
 Delete the shader cache (%1)	Ta bort shadercachen (%1)
 The shader cache is empty	Shadercachen är tom
 Open the BIOS folder	Öppna BIOS-mappen
+Refresh	Uppdatera
 Right-click the autosave for the earlier ones.	Högerklicka på autosparningen för de tidigare.
 Arcade and Neo Geo	Arkad och Neo Geo
 Arcade	Arkad

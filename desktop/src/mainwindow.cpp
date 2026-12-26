@@ -232,6 +232,8 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         updateEmptyText();
         // Also when nothing changed: it isn't looking any more.
         if (count == 0) bigScreen->updateLibrary();
+        // Its list of BIOS files.
+        bigScreen->refresh();
         if (!problem.isEmpty()) bigScreen->toast(tl("This folder can't be read: %1").arg(QDir::toNativeSeparators(problem)));
     });
     connect(&covers, &Covers::progress, this, [this](int done, int all) {
@@ -989,6 +991,8 @@ void MainWindow::showSettings(bool atControls) {
     connect(player.get(), &Player::gamepadState, &controls, &ControlsPage::gamepadState);
     connect(player.get(), &Player::gamepadsChanged, &controls, &ControlsPage::setGamepads);
     connect(&dialog, &SettingsDialog::foldersChanged, this, [this] { library.scan(folders()); updateEmptyText(); });
+    connect(&dialog, &SettingsDialog::lookForGames, this, &MainWindow::rescan);
+    connect(&library, &Library::scanFinished, &dialog, &SettingsDialog::updateBios);
     connect(&dialog, &SettingsDialog::coversChanged, this, &MainWindow::updateCovers);
     connect(&dialog, &SettingsDialog::downloadAllCovers, this, [this] { covers.downloadAll(library.games()); });
     connect(&dialog, &SettingsDialog::importCovers, this, &MainWindow::importCovers);

@@ -17,6 +17,8 @@
 class QCheckBox;
 class QComboBox;
 class QListWidget;
+class QPushButton;
+class QTreeWidget;
 class QVBoxLayout;
 
 namespace app {
@@ -35,9 +37,12 @@ public:
     ControlsPage& controls() { return *controlsPage; }
     /** Goes to their page. */
     void showControls();
+    /** Those in their folder now. */
+    void updateBios();
 
 signals:
     void foldersChanged();
+    void lookForGames();
     void coversChanged();
     void downloadAllCovers();
     void importCovers();
@@ -73,6 +78,8 @@ private:
     void resetSystem(const lemuroid::catalog::GameSystem& system);
 
     Settings& settings;
+    QTreeWidget* biosTree = nullptr;
+    QPushButton* biosRefresh = nullptr;
     const DataFolder& data;
     Drive& drive;
     ControlsPage* controlsPage;

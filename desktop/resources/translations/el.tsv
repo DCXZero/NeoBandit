@@ -123,7 +123,7 @@ Set the core settings of %1 back to their defaults?	Επαναφορά των ρ
 Smooth	Ομαλό
 Sharp	Ευκρινές
 Keep it	Διατήρηση
-Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Βάλτε τα στο %1 ή σε οποιονδήποτε φάκελο παιχνιδιών σας, και μετά αναζητήστε νέα παιχνίδια. Τα χρειάζονται μόνο ορισμένα συστήματα.
+Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Βάλτε τα στο %1 ή σε οποιονδήποτε φάκελο παιχνιδιών σας, και μετά πατήστε «Ανανέωση». Τα χρειάζονται μόνο ορισμένα συστήματα.
 Who plays with what	Ποιος παίζει με τι
 Player %1	Παίκτης %1
 Not used	Δεν χρησιμοποιείται
@@ -447,7 +447,6 @@ Uncapped	Χωρίς όριο
 FPS and speed	FPS και ταχύτητα
 Full screen UI (when a gamepad is on)	Περιβάλλον πλήρους οθόνης (όταν είναι ανοιχτό ένα χειριστήριο)
 Found	Βρέθηκε
-Not needed	Δεν χρειάζεται
 Required	Απαιτείται
 Recommended	Συνιστάται
 Optional	Προαιρετικό
@@ -479,6 +478,7 @@ Set the core settings of every system back to their defaults?	Επαναφορά
 Delete the shader cache (%1)	Διαγραφή της προσωρινής μνήμης shader (%1)
 The shader cache is empty	Η προσωρινή μνήμη shader είναι κενή
 Open the BIOS folder	Άνοιγμα του φακέλου BIOS
+Refresh	Ανανέωση
 Right-click the autosave for the earlier ones.	Δεξί κλικ στην αυτόματη αποθήκευση για τις προηγούμενες.
 Arcade and Neo Geo	Arcade και Neo Geo
 Arcade	Arcade

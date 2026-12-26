@@ -123,7 +123,7 @@ Set the core settings of %1 back to their defaults?	Readuci setările nucleului 
 Smooth	Neted
 Sharp	Clar
 Keep it	Păstrează
-Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Pune-le în %1 sau în oricare dintre dosarele tale de jocuri, apoi caută jocuri noi. Doar unele sisteme au nevoie de ele.
+Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Pune-le în %1 sau în oricare dintre dosarele tale de jocuri, apoi apasă „Reîmprospătează”. Doar unele sisteme au nevoie de ele.
 Who plays with what	Cine joacă și cu ce
 Player %1	Jucătorul %1
 Not used	Nefolosit
@@ -447,7 +447,6 @@ Uncapped	Nelimitat
 FPS and speed	FPS și viteză
 Full screen UI (when a gamepad is on)	Interfață pe tot ecranul (când este pornit un controller)
 Found	Găsit
-Not needed	Nu e necesar
 Required	Obligatoriu
 Recommended	Recomandat
 Optional	Opțional
@@ -479,6 +478,7 @@ Set the core settings of every system back to their defaults?	Readuci setările 
 Delete the shader cache (%1)	Șterge memoria cache de shadere (%1)
 The shader cache is empty	Memoria cache de shadere este goală
 Open the BIOS folder	Deschide dosarul BIOS
+Refresh	Reîmprospătează
 Right-click the autosave for the earlier ones.	Clic dreapta pe salvarea automată pentru cele anterioare.
 Arcade and Neo Geo	Arcade și Neo Geo
 Arcade	Arcade

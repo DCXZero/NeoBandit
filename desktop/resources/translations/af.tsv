@@ -123,7 +123,7 @@ Set the core settings of %1 back to their defaults?	Stel die kerninstellings van
 Smooth	Glad
 Sharp	Skerp
 Keep it	Behou
-Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.	Sit dit in %1 of in enige van jou speletjiegidse, en soek dan nuwe speletjies. Net sommige stelsels het dit nodig.
+Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Sit dit in %1 of in enige van jou speletjiegidse, en druk dan “Verfris”. Net sommige stelsels het dit nodig.
 Who plays with what	Wie met wat speel
 Player %1	Speler %1
 Not used	Nie gebruik nie
@@ -447,7 +447,6 @@ Uncapped	Onbeperk
 FPS and speed	FPS en spoed
 Full screen UI (when a gamepad is on)	Volskermkoppelvlak (wanneer 'n speelkontrole aan is)
 Found	Gevind
-Not needed	Nie nodig nie
 Required	Vereis
 Recommended	Aanbeveel
 Optional	Opsioneel
@@ -479,6 +478,7 @@ Set the core settings of every system back to their defaults?	Stel die kerninste
 Delete the shader cache (%1)	Skrap die shader-kas (%1)
 The shader cache is empty	Die shader-kas is leeg
 Open the BIOS folder	Maak die BIOS-gids oop
+Refresh	Verfris
 Right-click the autosave for the earlier ones.	Regsklik op die outostoor vir die vroeëres.
 Arcade and Neo Geo	Arkade en Neo Geo
 Arcade	Arkade

@@ -437,7 +437,11 @@ void BigScreen::askForFilter(const std::string& coreId) {
 
 BigScreen::Page BigScreen::biosPage() {
     Page page {.title = tls("BIOS files")};
-    page.rows.push_back(note(tl("Put them in %1 or in any of your games folders, then look for new games. Only some systems need them.").arg(native(window.data.bios()))));
+    page.rows.push_back(note(tl("Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.").arg(native(window.data.bios()))));
+    page.rows.push_back(action(tl("Refresh"), [this] {
+        window.rescan();
+        toast(tl("Looking for games..."));
+    }));
     for (const auto& file : biosFiles(window.data)) {
         auto row = action(file.name, {}, {}, file.stateName());
         row.detail = (file.system + (file.description.isEmpty() ? "" : " · " + file.description)).toStdString();
