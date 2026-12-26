@@ -235,7 +235,7 @@
     <string name="first_launch_setup_message">Подесите неколико ствари пре почетка. Ово можете поново отворити у Подешавања > Опште > Напредна подешавања.</string>
     <string name="first_launch_setup_step_done">Готово</string>
     <string name="first_launch_setup_not_now">Не сада</string>
-    <string name="shader_filter_names_hd">HD режим (Повећање резолуције)</string>
+    <string name="shader_filter_names_hd">HD режим</string>
     <string name="hd_mode_title">HD режим</string>
     <string name="settings_description_tv_first_launch_setup">Поново отвара подешавање: фасцикла NeoBandit, фасцикла са ROM-овима и увоз сачуваних игара</string>
     <string name="tv_setup_title">NeoBandit на овом телевизору</string>

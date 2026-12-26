@@ -142,7 +142,7 @@
     <string name="first_launch_setup_message">Configura algunes coses abans de començar. Pots tornar a obrir això des de Configuració > General > Configuració avançada.</string>
     <string name="first_launch_setup_step_done">Fet</string>
     <string name="first_launch_setup_not_now">Ara no</string>
-    <string name="shader_filter_names_hd">Mode HD (Augment de resolució)</string>
+    <string name="shader_filter_names_hd">Mode HD</string>
     <string name="hd_mode_title">Mode HD</string>
     <string name="settings_description_tv_first_launch_setup">Torna a obrir la configuració: carpeta NeoBandit, carpeta de ROM i importació de partides</string>
     <string name="tv_setup_title">NeoBandit en aquest televisor</string>

@@ -92,7 +92,7 @@
     <string name="first_launch_setup_message">Set up a few things before you start. You can open this again from Settings > General > Advanced settings.</string>
     <string name="first_launch_setup_step_done">Done</string>
     <string name="first_launch_setup_not_now">Not now</string>
-    <string name="shader_filter_names_hd">HD mode (Upscaling)</string>
+    <string name="shader_filter_names_hd">HD mode</string>
     <string name="hd_mode_title">HD mode</string>
     <string name="settings_description_tv_first_launch_setup">Open the setup again: NeoBandit folder, ROMs folder and Import Saves</string>
     <string name="tv_setup_title">NeoBandit on this TV</string>
@@ -368,7 +368,7 @@
     <string name="shader_filter_names_smooth">Smooth (Bilinear)</string>
     <string name="shader_filter_names_crt">CRT (Scanlines)</string>
     <string name="shader_filter_names_lcd">LCD (Pixel grid)</string>
-    <string name="shader_filter_names_scale2x">Finer pixels (Scale2x)</string>
+    <string name="shader_filter_names_scale2x">Finer Pixels (Scale2x)</string>
 
     <string name="viewport_alignment_names_top">Top</string>
     <string name="viewport_alignment_names_center">Center</string>

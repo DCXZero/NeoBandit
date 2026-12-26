@@ -234,7 +234,7 @@
     <string name="first_launch_setup_message">Před začátkem nastavte pár věcí. Znovu to můžete otevřít v Nastavení > Obecné > Pokročilé nastavení.</string>
     <string name="first_launch_setup_step_done">Hotovo</string>
     <string name="first_launch_setup_not_now">Teď ne</string>
-    <string name="shader_filter_names_hd">Režim HD (Zvětšení)</string>
+    <string name="shader_filter_names_hd">Režim HD</string>
     <string name="hd_mode_title">Režim HD</string>
     <string name="settings_description_tv_first_launch_setup">Znovu otevře nastavení: složka NeoBandit, složka s ROMy a import uložených her</string>
     <string name="tv_setup_title">NeoBandit na této televizi</string>

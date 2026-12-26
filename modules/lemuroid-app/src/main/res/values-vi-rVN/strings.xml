@@ -217,7 +217,7 @@
     <string name="first_launch_setup_message">Thiết lập vài thứ trước khi bắt đầu. Bạn có thể mở lại phần này trong Cài đặt > Cài đặt chung > Cài đặt nâng cao.</string>
     <string name="first_launch_setup_step_done">Xong</string>
     <string name="first_launch_setup_not_now">Để sau</string>
-    <string name="shader_filter_names_hd">Chế độ HD (Nâng độ phân giải)</string>
+    <string name="shader_filter_names_hd">Chế độ HD</string>
     <string name="hd_mode_title">Chế độ HD</string>
     <string name="settings_description_tv_first_launch_setup">Mở lại phần thiết lập: thư mục NeoBandit, thư mục ROM và nhập dữ liệu lưu</string>
     <string name="tv_setup_title">NeoBandit trên TV này</string>

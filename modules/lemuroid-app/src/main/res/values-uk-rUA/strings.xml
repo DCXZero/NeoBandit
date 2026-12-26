@@ -235,7 +235,7 @@
     <string name="first_launch_setup_message">Налаштуйте кілька речей перед початком. Цей екран можна знову відкрити в Налаштування > Загальне > Додаткові параметри.</string>
     <string name="first_launch_setup_step_done">Готово</string>
     <string name="first_launch_setup_not_now">Не зараз</string>
-    <string name="shader_filter_names_hd">HD-режим (Апскейлінг)</string>
+    <string name="shader_filter_names_hd">HD-режим</string>
     <string name="hd_mode_title">HD-режим</string>
     <string name="settings_description_tv_first_launch_setup">Знову відкриває налаштування: папка NeoBandit, папка з ROM та імпорт збережень</string>
     <string name="tv_setup_title">NeoBandit на цьому телевізорі</string>

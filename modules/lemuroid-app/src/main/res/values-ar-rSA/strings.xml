@@ -234,7 +234,7 @@
     <string name="first_launch_setup_message">اضبط بعض الأمور قبل أن تبدأ. يمكنك فتح هذا مرة أخرى من الإعدادات > عام > إعدادات متقدمة.</string>
     <string name="first_launch_setup_step_done">تم</string>
     <string name="first_launch_setup_not_now">ليس الآن</string>
-    <string name="shader_filter_names_hd">وضع HD (رفع الدقة)</string>
+    <string name="shader_filter_names_hd">وضع HD</string>
     <string name="hd_mode_title">وضع HD</string>
     <string name="settings_description_tv_first_launch_setup">يفتح الإعداد مرة أخرى: مجلد NeoBandit ومجلد ROM واستيراد ملفات الحفظ</string>
     <string name="tv_setup_title">NeoBandit على هذا التلفزيون</string>

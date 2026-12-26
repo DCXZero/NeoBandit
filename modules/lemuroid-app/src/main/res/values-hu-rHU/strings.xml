@@ -98,7 +98,7 @@
     <string name="first_launch_setup_message">Indulás előtt állíts be néhány dolgot. Ezt később újra megnyithatod a Beállítások > Általános > Speciális beállítások menüben.</string>
     <string name="first_launch_setup_step_done">Kész</string>
     <string name="first_launch_setup_not_now">Most nem</string>
-    <string name="shader_filter_names_hd">HD mód (Felskálázás)</string>
+    <string name="shader_filter_names_hd">HD mód</string>
     <string name="hd_mode_title">HD mód</string>
     <string name="settings_description_tv_first_launch_setup">Újra megnyitja a beállítást: NeoBandit mappa, ROM-mappa és mentések importálása</string>
     <string name="tv_setup_title">NeoBandit ezen a tévén</string>

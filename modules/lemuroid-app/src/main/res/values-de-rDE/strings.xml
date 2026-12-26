@@ -235,7 +235,7 @@
     <string name="first_launch_setup_message">Richte ein paar Dinge ein, bevor du loslegst. Du kannst das später unter Einstellungen > Allgemein > Erweiterte Einstellungen erneut öffnen.</string>
     <string name="first_launch_setup_step_done">Fertig</string>
     <string name="first_launch_setup_not_now">Nicht jetzt</string>
-    <string name="shader_filter_names_hd">HD-Modus (Hochskalierung)</string>
+    <string name="shader_filter_names_hd">HD-Modus</string>
     <string name="hd_mode_title">HD-Modus</string>
     <string name="settings_description_tv_first_launch_setup">Öffnet die Einrichtung erneut: NeoBandit-Ordner, ROM-Ordner und Spielstände importieren</string>
     <string name="tv_setup_title">NeoBandit auf diesem Fernseher</string>

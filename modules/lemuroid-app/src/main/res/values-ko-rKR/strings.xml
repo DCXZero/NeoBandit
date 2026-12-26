@@ -237,7 +237,7 @@
     <string name="first_launch_setup_message">시작하기 전에 몇 가지를 설정하세요. 나중에 설정 > 일반 > 고급 설정에서 다시 열 수 있습니다.</string>
     <string name="first_launch_setup_step_done">완료</string>
     <string name="first_launch_setup_not_now">나중에</string>
-    <string name="shader_filter_names_hd">HD 모드 (업스케일링)</string>
+    <string name="shader_filter_names_hd">HD 모드</string>
     <string name="hd_mode_title">HD 모드</string>
     <string name="settings_description_tv_first_launch_setup">설정을 다시 엽니다: NeoBandit 폴더, ROM 폴더, 세이브 가져오기</string>
     <string name="tv_setup_title">이 TV에서 NeoBandit 사용</string>
