@@ -377,7 +377,7 @@
     <string name="shortcut_menu">Открыть меню</string>
     <string name="shortcut_quick_load">Быстрая загрузка</string>
     <string name="shortcut_quick_save">Быстрое сохранение</string>
-    <string name="shortcut_fast_forward">Перемотка</string>
+    <string name="shortcut_fast_forward">Перемотка (переключить)</string>
     <string name="shortcut_turbo">Турбо</string>
     <string name="settings_gamepad_not_set">Не задано</string>
     <string name="settings_gamepad_no_devices">Контроллеры не подключены</string>

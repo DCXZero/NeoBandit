@@ -358,7 +358,7 @@
     <string name="shortcut_menu">Menü megnyitása</string>
     <string name="shortcut_quick_load">Gyors betöltés</string>
     <string name="shortcut_quick_save">Gyors mentés</string>
-    <string name="shortcut_fast_forward">Gyorsítás</string>
+    <string name="shortcut_fast_forward">Gyorsítás (váltás)</string>
     <string name="shortcut_turbo">Turbó</string>
     <string name="settings_gamepad_not_set">Nincs beállítva</string>
     <string name="settings_gamepad_no_devices">Nincs csatlakoztatott kontroller</string>

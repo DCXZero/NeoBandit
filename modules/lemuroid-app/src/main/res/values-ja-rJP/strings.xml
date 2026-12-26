@@ -380,7 +380,7 @@
     <string name="shortcut_menu">メニューを開く</string>
     <string name="shortcut_quick_load">クイックロード</string>
     <string name="shortcut_quick_save">クイックセーブ</string>
-    <string name="shortcut_fast_forward">早送り</string>
+    <string name="shortcut_fast_forward">早送り（切り替え）</string>
     <string name="shortcut_turbo">連射</string>
     <string name="settings_gamepad_not_set">未設定</string>
     <string name="settings_gamepad_no_devices">コントローラーが接続されていません</string>

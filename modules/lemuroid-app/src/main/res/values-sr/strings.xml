@@ -377,7 +377,7 @@
     <string name="shortcut_menu">Отвори мени</string>
     <string name="shortcut_quick_load">Брзо учитавање</string>
     <string name="shortcut_quick_save">Брзо чување</string>
-    <string name="shortcut_fast_forward">Убрзавање</string>
+    <string name="shortcut_fast_forward">Убрзавање (пребаци)</string>
     <string name="shortcut_turbo">Турбо</string>
     <string name="settings_gamepad_not_set">Није подешено</string>
     <string name="settings_gamepad_no_devices">Нема повезаних контролера</string>

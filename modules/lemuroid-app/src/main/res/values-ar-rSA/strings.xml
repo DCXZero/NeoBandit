@@ -376,7 +376,7 @@
     <string name="shortcut_menu">فتح القائمة</string>
     <string name="shortcut_quick_load">تحميل سريع</string>
     <string name="shortcut_quick_save">حفظ سريع</string>
-    <string name="shortcut_fast_forward">تقديم سريع</string>
+    <string name="shortcut_fast_forward">تقديم سريع (تبديل)</string>
     <string name="shortcut_turbo">تيربو</string>
     <string name="settings_gamepad_not_set">غير محدد</string>
     <string name="settings_gamepad_no_devices">لا توجد أذرع تحكم متصلة</string>

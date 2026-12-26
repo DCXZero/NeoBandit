@@ -373,7 +373,7 @@
     <string name="shortcut_menu">Avaa valikko</string>
     <string name="shortcut_quick_load">Pikalataus</string>
     <string name="shortcut_quick_save">Pikatallennus</string>
-    <string name="shortcut_fast_forward">Pikakelaus</string>
+    <string name="shortcut_fast_forward">Pikakelaus (vaihda)</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Ei asetettu</string>
     <string name="settings_gamepad_no_devices">Ei yhdistettyjä ohjaimia</string>

@@ -452,7 +452,7 @@
     <string name="shortcut_menu">Open menu</string>
     <string name="shortcut_quick_load">Quick load</string>
     <string name="shortcut_quick_save">Quick save</string>
-    <string name="shortcut_fast_forward">Fast-forward</string>
+    <string name="shortcut_fast_forward">Fast-forward (toggle)</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Not set</string>
     <string name="settings_gamepad_no_devices">No controllers connected</string>

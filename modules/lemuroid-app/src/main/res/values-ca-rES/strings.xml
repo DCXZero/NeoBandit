@@ -358,7 +358,7 @@
     <string name="shortcut_menu">Obre el menú</string>
     <string name="shortcut_quick_load">Càrrega ràpida</string>
     <string name="shortcut_quick_save">Desament ràpid</string>
-    <string name="shortcut_fast_forward">Avançament ràpid</string>
+    <string name="shortcut_fast_forward">Avançament ràpid (commuta)</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Sense assignar</string>
     <string name="settings_gamepad_no_devices">No hi ha cap comandament connectat</string>

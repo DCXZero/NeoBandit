@@ -375,7 +375,7 @@
     <string name="shortcut_menu">Mở menu</string>
     <string name="shortcut_quick_load">Tải nhanh</string>
     <string name="shortcut_quick_save">Lưu nhanh</string>
-    <string name="shortcut_fast_forward">Tua nhanh</string>
+    <string name="shortcut_fast_forward">Tua nhanh (bật/tắt)</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Chưa đặt</string>
     <string name="settings_gamepad_no_devices">Không có tay cầm nào được kết nối</string>

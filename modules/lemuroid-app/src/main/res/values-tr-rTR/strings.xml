@@ -378,7 +378,7 @@ $SYSTEMS.
     <string name="shortcut_menu">Menüyü aç</string>
     <string name="shortcut_quick_load">Hızlı yükle</string>
     <string name="shortcut_quick_save">Hızlı kaydet</string>
-    <string name="shortcut_fast_forward">İleri sar</string>
+    <string name="shortcut_fast_forward">İleri sar (aç/kapat)</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Ayarlanmadı</string>
     <string name="settings_gamepad_no_devices">Bağlı kumanda yok</string>
