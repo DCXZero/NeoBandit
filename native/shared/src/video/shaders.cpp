@@ -17,8 +17,8 @@ struct SystemShaders {
 };
 
 const std::map<std::string, SystemShaders>& systems() {
-    // Home consoles of the CRT era get scanlines, handhelds the LCD pixel grid; Dreamcast's 480-line
-    // picture and Vectrex's vector lines look best smooth.
+    // Home consoles of the CRT era get scanlines, handhelds the LCD pixel grid. The newer ones have
+    // too many pixels for either: they're sharp. Vectrex's vector lines look best smooth.
     static const std::map<std::string, SystemShaders> table = {
         {"GBA", {Shader::LCD, Kind::Mobile16}},
         {"GBC", {Shader::LCD, Kind::Mobile8}},
@@ -30,7 +30,7 @@ const std::map<std::string, SystemShaders>& systems() {
         {"SNES", {Shader::CRT, Kind::Bits16}},
         {"FBNEO", {Shader::CRT, Kind::Bits32}},
         {"SMS", {Shader::CRT, Kind::Bits8}},
-        {"PSP", {Shader::LCD, Kind::Modern}},
+        {"PSP", {Shader::Sharp, Kind::Modern}},
         {"NDS", {Shader::LCD, Kind::Bits32}},
         {"GG", {Shader::LCD, Kind::Mobile8}},
         {"ATARI2600", {Shader::CRT, Kind::Bits8}},
@@ -44,11 +44,11 @@ const std::map<std::string, SystemShaders>& systems() {
         {"NGC", {Shader::LCD, Kind::Mobile8}},
         {"WS", {Shader::LCD, Kind::Mobile16}},
         {"WSC", {Shader::LCD, Kind::Mobile16}},
-        {"NINTENDO_3DS", {Shader::LCD, Kind::Modern}},
+        {"NINTENDO_3DS", {Shader::Sharp, Kind::Modern}},
         {"SG1000", {Shader::CRT, Kind::Bits8}},
         {"SEGA32X", {Shader::CRT, Kind::Bits32}},
         {"ATARI5200", {Shader::CRT, Kind::Bits8}},
-        {"DREAMCAST", {Shader::Default, Kind::Modern}},
+        {"DREAMCAST", {Shader::Sharp, Kind::Modern}},
         {"NEOGEOCD", {Shader::CRT, Kind::Bits32}},
         {"VIRTUALBOY", {Shader::Sharp, Kind::Mobile8}},
         {"POKEMINI", {Shader::LCD, Kind::Mobile8}},
