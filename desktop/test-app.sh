@@ -87,7 +87,7 @@ done
 echo "== Vulkan"
 mkdir -p vulkan
 printf '[video]\ngraphicsApi=2\n' > vulkan/settings.ini
-# As it is, and without a driver: OpenGL takes its place. The last game's core only has OpenGL.
+# As it is, and without a driver: OpenGL takes its place. The last game's core draws by itself, with either.
 for try in "test.nes" "test.nes none" "empty.vec"; do
     read -r game driver <<< "$try"
     rm -f picture.bmp
@@ -102,7 +102,6 @@ for try in "test.nes" "test.nes none" "empty.vec"; do
     elif [[ $count -lt 2 ]]; then fail "$try with Vulkan: no picture"
     elif [[ $try == test.nes && $there == no && ${NEEDS_VULKAN:-0} == 1 ]]; then fail "$try: Vulkan doesn't work here"; grep "No Vulkan here" vulkan/log.txt
     elif [[ $try == test.nes && $there == yes && $how != Vulkan ]]; then fail "$try: not drawn with Vulkan"
-    elif [[ $try == empty.vec && $how != OpenGL ]]; then fail "$try: not drawn with OpenGL"
     else echo "ok    $try, Vulkan here: $there, drawn with $how ($count colours)"; fi
 done
 
