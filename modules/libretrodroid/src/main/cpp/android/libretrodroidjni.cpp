@@ -26,6 +26,7 @@
 
 #include "libretrodroid.h"
 #include "vfs/vfs.h"
+#include "vulkanscreen.h"
 #include "log.h"
 #include "core.h"
 #include "audio.h"
@@ -357,6 +358,41 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_onSurfaceC
     }
 }
 
+JNIEXPORT jstring JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_findVulkan(
+    JNIEnv* env,
+    jclass obj,
+    jboolean onlyGood
+) {
+    const auto driver = vulkanscreen::findDriver(onlyGood);
+    return driver.empty() ? nullptr : env->NewStringUTF(driver.c_str());
+}
+
+JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_useVulkan(
+    JNIEnv* env,
+    jclass obj,
+    jboolean use
+) {
+    LibretroDroid::getInstance().useVulkan(use ? vulkanscreen::window() : nullptr);
+}
+
+JNIEXPORT jboolean JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_drawsWithVulkan(
+    JNIEnv* env,
+    jclass obj
+) {
+    return LibretroDroid::getInstance().drawsWithVulkan();
+}
+
+JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_setVulkanSurface(
+    JNIEnv* env,
+    jclass obj,
+    jobject surface
+) {
+    // What draws on the old one goes before it, and the new one is there before anything draws on it.
+    if (surface == nullptr) LibretroDroid::getInstance().setWindow(false);
+    vulkanscreen::setSurface(env, surface);
+    if (surface != nullptr) LibretroDroid::getInstance().setWindow(true);
+}
+
 JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_onSurfaceCreated(
     JNIEnv* env,
     jclass obj
@@ -645,6 +681,7 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_step(
 ) {
     try {
         LibretroDroid::getInstance().step();
+        if (!LibretroDroid::getInstance().present()) throw std::runtime_error("The graphics card's driver crashed");
     } catch (std::exception &exception) {
         // NeoBandit: a C++ exception reaching Java's frame would end the app with no message.
         LOGE("Error in step: %s", exception.what());

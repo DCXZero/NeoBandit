@@ -46,6 +46,9 @@ class GLRetroViewData(context: Context) {
     var preferLowLatencyAudio: Boolean = true
     var skipDuplicateFrames: Boolean = false
 
+    /** NeoBandit: drawn with Vulkan, if the core can. The phone must have it (see [LibretroDroid.findVulkan]). */
+    var vulkan: Boolean = false
+
     /** NeoBandit: 30 fps mode: one picture every two frames; the game keeps its normal speed. */
     var halfFrameRate: Boolean = false
     var enableMicrophone: Boolean = false

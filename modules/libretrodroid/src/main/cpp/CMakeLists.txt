@@ -4,6 +4,7 @@ cmake_minimum_required(VERSION 3.13.2)
 # (android/: JNI, Oboe audio, microphone, folder access, game files).
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++17 -Wall")
 
+set(LEMUROID_VULKAN ON CACHE BOOL "" FORCE)
 add_subdirectory(core)
 
 # Let's include oboe
@@ -21,6 +22,7 @@ set (LIBRETRO_COMMON
 add_library(libretrodroid SHARED
         android/libretrodroidjni.cpp
         android/platform_android.cpp
+        android/vulkanscreen.cpp
         android/oboeaudiooutput.cpp
         android/keycodes.cpp
         android/gamefiles.cpp

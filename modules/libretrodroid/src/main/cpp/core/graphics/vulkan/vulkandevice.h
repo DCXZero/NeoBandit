@@ -41,11 +41,18 @@ public:
     /** The memory's kind for [bits], with [wanted] properties and, if there is one, [preferred] too. */
     uint32_t memoryType(uint32_t bits, VkMemoryPropertyFlags wanted, VkMemoryPropertyFlags preferred = 0) const;
 
+    /** Before the window goes. */
+    void dropSurface();
     /** The window took its surface away: another one. Nothing may use the old one any more. */
     void remakeSurface();
 
     /** The graphics cards here, by name, to choose one; those that are really the processor are left out. Empty: no Vulkan. */
     static std::vector<std::string> cards();
+
+    /** For the automatic choice: a graphics card and a driver that games work better with than with OpenGL. */
+    bool isGood() const;
+    /** The graphics card's name and its driver's version. */
+    std::string driver() const;
 
     /** Only if takesImagesInfo. */
     const void* imagesInfo() const { return window->imagesInfo; }

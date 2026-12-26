@@ -19,6 +19,7 @@
 
 #include <android/log.h>
 #include <EGL/egl.h>
+#include <dlfcn.h>
 
 #include "platform.h"
 #include "oboeaudiooutput.h"
@@ -40,6 +41,12 @@ void log(LogLevel level, const char* tag, const char* format, va_list args) {
 
 retro_proc_address_t glProcAddress(const char* symbol) {
     return eglGetProcAddress(symbol);
+}
+
+void* vulkanLoader() {
+    // Android 7 is the first with one.
+    static void* const library = dlopen("libvulkan.so", RTLD_NOW);
+    return library != nullptr ? dlsym(library, "vkGetInstanceProcAddr") : nullptr;
 }
 
 std::unique_ptr<AudioOutput> createAudioOutput() {

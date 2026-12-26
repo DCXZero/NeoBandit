@@ -47,6 +47,7 @@ public:
     void draw(const Draw& draw) override;
     void readScreen(const Area& area, uint8_t* pixels) override;
     void present() override;
+    void setWindow(bool there) override;
     bool isBroken() const override { return broken || coreshield::crashed(); }
 
     void setCoreScreen(unsigned, unsigned, bool, bool) override {}

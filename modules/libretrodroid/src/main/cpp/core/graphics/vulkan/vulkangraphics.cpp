@@ -905,7 +905,8 @@ void VulkanGraphics::makeWindowImages() {
     info.imageExtent = windowSize;
     info.imageArrayLayers = 1;
     info.imageUsage = VK_IMAGE_USAGE_TRANSFER_DST_BIT;
-    info.preTransform = can.currentTransform;
+    // As it's drawn: a phone on its side is turned by the system.
+    info.preTransform = (can.supportedTransforms & VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR) != 0 ? VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR : can.currentTransform;
     info.compositeAlpha = (can.supportedCompositeAlpha & VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR) != 0
         ? VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR : VK_COMPOSITE_ALPHA_INHERIT_BIT_KHR;
     info.presentMode = mode;
@@ -960,6 +961,22 @@ void VulkanGraphics::waitForScreen() {
 
 void VulkanGraphics::present() {
     if (!isBroken()) orStop([this] { show(); });
+}
+
+void VulkanGraphics::setWindow(bool there) {
+    if (there == (device.surface != VK_NULL_HANDLE)) return;
+    orStop([&] {
+        if (!there) {
+            {
+                const std::lock_guard<std::recursive_mutex> lock(device.queueLock);
+                vk.vkDeviceWaitIdle(device.device);
+            }
+            freeWindowImages();
+            device.dropSurface();
+        } else device.remakeSurface();
+        windowChanged = true;
+        surfaceLost = hidden = false;
+    });
 }
 
 void VulkanGraphics::show() {

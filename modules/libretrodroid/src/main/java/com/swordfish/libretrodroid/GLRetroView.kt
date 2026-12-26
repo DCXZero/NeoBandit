@@ -30,6 +30,7 @@ import android.view.Display
 import android.view.InputDevice
 import android.view.KeyEvent
 import android.view.MotionEvent
+import android.view.SurfaceHolder
 import android.view.WindowManager
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleObserver
@@ -46,7 +47,10 @@ import kotlinx.coroutines.launch
 import java.util.Locale
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import javax.microedition.khronos.egl.EGL10
 import javax.microedition.khronos.egl.EGLConfig
+import javax.microedition.khronos.egl.EGLDisplay
+import javax.microedition.khronos.egl.EGLSurface
 import javax.microedition.khronos.opengles.GL10
 import kotlin.properties.Delegates
 
@@ -116,6 +120,10 @@ class GLRetroView(
 
     private val openGLESVersion: Int
 
+    /** NeoBandit: the screen is Vulkan's. Until a core that only has OpenGL asks for it (see [useOpenGl]). */
+    @Volatile
+    private var isVulkanScreen = data.vulkan
+
     private var isGameLoaded = false
     private var isEmulationReady = false
     private var isAborted = false
@@ -131,6 +139,10 @@ class GLRetroView(
         openGLESVersion = getGLESVersion(context)
         preserveEGLContextOnPause = true
         setEGLContextClientVersion(openGLESVersion)
+        if (isVulkanScreen) {
+            setEGLConfigChooser(VulkanConfigChooser())
+            setEGLWindowSurfaceFactory(VulkanSurfaceFactory())
+        }
         setRenderer(Renderer())
         keepScreenOn = true
     }
@@ -139,6 +151,7 @@ class GLRetroView(
     fun onCreate(lifecycleOwner: LifecycleOwner) = catchExceptions {
         lifecycle = lifecycleOwner.lifecycle
         LibretroDroid.initSaf(context.applicationContext)
+        LibretroDroid.useVulkan(data.vulkan)
         LibretroDroid.create(
             openGLESVersion,
             data.coreFilePath,
@@ -494,8 +507,77 @@ class GLRetroView(
         }
     }
 
+    /**
+     * NeoBandit: with Vulkan everything of GLSurfaceView stays the same (its thread, the order of its events),
+     * but its OpenGL draws on a tiny picture that nobody sees, and Vulkan has the screen.
+     */
+    private inner class VulkanSurfaceFactory : EGLWindowSurfaceFactory {
+        override fun createWindowSurface(
+            egl: EGL10,
+            display: EGLDisplay,
+            config: EGLConfig,
+            nativeWindow: Any,
+        ): EGLSurface? {
+            if (isVulkanScreen) {
+                LibretroDroid.setVulkanSurface((nativeWindow as SurfaceHolder).surface)
+                val size = intArrayOf(EGL10.EGL_WIDTH, 1, EGL10.EGL_HEIGHT, 1, EGL10.EGL_NONE)
+                return egl.eglCreatePbufferSurface(display, config, size)
+            }
+            // As GLSurfaceView's own: the surface may have just gone, and it tries again.
+            return runCatching { egl.eglCreateWindowSurface(display, config, nativeWindow, null) }
+                .onFailure { Log.e(TAG_LOG, "eglCreateWindowSurface", it) }
+                .getOrNull()
+        }
+
+        override fun destroySurface(egl: EGL10, display: EGLDisplay, surface: EGLSurface) {
+            LibretroDroid.setVulkanSurface(null)
+            egl.eglDestroySurface(display, surface)
+        }
+    }
+
+    /** NeoBandit: as GLSurfaceView's own, for both kinds of surface. */
+    private inner class VulkanConfigChooser : EGLConfigChooser {
+        override fun chooseConfig(egl: EGL10, display: EGLDisplay): EGLConfig {
+            val wanted = intArrayOf(
+                EGL10.EGL_SURFACE_TYPE, EGL10.EGL_WINDOW_BIT or EGL10.EGL_PBUFFER_BIT,
+                EGL10.EGL_RENDERABLE_TYPE, if (openGLESVersion >= 3) EGL_OPENGL_ES3_BIT else EGL_OPENGL_ES2_BIT,
+                EGL10.EGL_RED_SIZE, 8,
+                EGL10.EGL_GREEN_SIZE, 8,
+                EGL10.EGL_BLUE_SIZE, 8,
+                EGL10.EGL_DEPTH_SIZE, 16,
+                EGL10.EGL_NONE,
+            )
+            fun EGLConfig.has(what: Int, size: Int): Boolean {
+                val value = IntArray(1)
+                egl.eglGetConfigAttrib(display, this, what, value)
+                return value[0] == size
+            }
+            val count = IntArray(1)
+            egl.eglChooseConfig(display, wanted, null, 0, count)
+            val configs = arrayOfNulls<EGLConfig>(count[0])
+            egl.eglChooseConfig(display, wanted, configs, configs.size, count)
+            // The first ones are those with the most colors: too many for a screen of 8 bits each.
+            val all = configs.filterNotNull()
+            return all.firstOrNull { it.has(EGL10.EGL_RED_SIZE, 8) && it.has(EGL10.EGL_ALPHA_SIZE, 0) } ?: all.first()
+        }
+    }
+
+    /** NeoBandit: the core can't draw with Vulkan: OpenGL gets the screen, as if it had just appeared. */
+    private fun useOpenGl() {
+        KtUtils.runOnUIThread {
+            isVulkanScreen = false
+            // In the background, it's made when the app is back.
+            if (!holder.surface.isValid) return@runOnUIThread
+            surfaceDestroyed(holder)
+            surfaceCreated(holder)
+            surfaceChanged(holder, 0, width, height)
+        }
+    }
+
     // These functions are called from the GL thread.
     private fun initializeCore() = catchExceptions {
+        // Vulkan loses nothing with OpenGL's context.
+        if (isGameLoaded && LibretroDroid.drawsWithVulkan()) return@catchExceptions
         if (isGameLoaded) {
             // NeoBandit: Android took the graphics context away while the game was in the background:
             // everything drawn with is made again (the screen stayed black).
@@ -511,6 +593,7 @@ class GLRetroView(
             LibretroDroid.unserializeSRAM(data.saveRAMState)
             data.saveRAMState = null
         }
+        if (data.vulkan && !LibretroDroid.drawsWithVulkan()) useOpenGl()
         LibretroDroid.onSurfaceCreated()
         isGameLoaded = true
 
@@ -680,6 +763,8 @@ class GLRetroView(
     companion object {
         private val TAG_LOG = GLRetroView::class.java.simpleName
         private const val EMULATION_THREAD_TIMEOUT_SECONDS = 10L
+        private const val EGL_OPENGL_ES2_BIT = 4
+        private const val EGL_OPENGL_ES3_BIT = 0x40
 
         const val MOTION_SOURCE_DPAD = LibretroDroid.MOTION_SOURCE_DPAD
         const val MOTION_SOURCE_ANALOG_LEFT = LibretroDroid.MOTION_SOURCE_ANALOG_LEFT

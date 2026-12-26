@@ -100,6 +100,10 @@ public:
     /** NeoBandit: to draw over the game's picture, from the thread that runs it. Null without a game. */
     Graphics* getGraphics() { return graphics.get(); }
     void onSurfaceChanged(unsigned int width, unsigned int height);
+    /** NeoBandit: the window for Vulkan went away, or there is one again. From the drawing thread. */
+    void setWindow(bool there);
+    /** NeoBandit: after step(): shows its picture (Vulkan). False: the graphics card's driver crashed. */
+    bool present();
 
     void create(
         unsigned int GLESVersion,
@@ -290,6 +294,8 @@ private:
     std::unique_ptr<Audio> audio;
     // NeoBandit: what the video draws with; it goes after it.
     std::unique_ptr<Graphics> graphics;
+    /** While showing, which waits for the screen: apart from coreLock, or others would never get that one. After it. */
+    std::mutex showLock;
     std::shared_ptr<const struct VulkanWindow> vulkanWindow;
     std::unique_ptr<Video> video;
     std::unique_ptr<FPSSync> fpsSync;

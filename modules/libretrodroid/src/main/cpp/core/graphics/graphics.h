@@ -148,6 +148,8 @@ public:
     virtual void readScreen(const Area& area, uint8_t* pixels) = 0;
     /** Shows the screen on the window, for the APIs that do it themselves (with OpenGL, the app does). */
     virtual void present() {}
+    /** The window went away (a phone's app in the background), or there's one again. Meanwhile nothing is shown. */
+    virtual void setWindow(bool there) { (void) there; }
     /** The driver gave up: nothing more is drawn. */
     virtual bool isBroken() const { return false; }
 

@@ -83,6 +83,18 @@ public class LibretroDroid {
     /** NeoBandit: the username told to cores (empty: none). Set before the game starts. */
     public static native void setUsername(String username);
 
+    /**
+     * NeoBandit: the graphics card's name and driver if Vulkan works here, or null. [onlyGood]: also null if OpenGL
+     * is the better choice.
+     */
+    public static native String findVulkan(boolean onlyGood);
+    /** NeoBandit: before create(): games are drawn with Vulkan, if their core can. */
+    public static native void useVulkan(boolean use);
+    /** NeoBandit: once the game is loaded: some cores only have OpenGL. */
+    public static native boolean drawsWithVulkan();
+    /** NeoBandit: what Vulkan draws on. Null before it goes away. From the drawing thread. */
+    public static native void setVulkanSurface(android.view.Surface surface);
+
     public static native void create(
         int GLESVersion,
         String coreFilePath,

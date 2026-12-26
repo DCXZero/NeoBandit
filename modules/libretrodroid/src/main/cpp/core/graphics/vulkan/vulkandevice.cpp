@@ -113,8 +113,13 @@ void VulkanDevice::destroy() {
     }
 }
 
-void VulkanDevice::remakeSurface() {
+void VulkanDevice::dropSurface() {
     vk.vkDestroySurfaceKHR(instance, surface, nullptr);
+    surface = VK_NULL_HANDLE;
+}
+
+void VulkanDevice::remakeSurface() {
+    dropSurface();
     surface = window->createSurface(instance, vk.vkGetInstanceProcAddr);
     VkBool32 shows = VK_FALSE;
     if (surface != VK_NULL_HANDLE) vk.vkGetPhysicalDeviceSurfaceSupportKHR(gpu, queueFamily, surface, &shows);
@@ -213,6 +218,21 @@ VkPhysicalDevice VulkanDevice::chooseGpu() {
     }
     if (best == VK_NULL_HANDLE) throw std::runtime_error("No graphics card here works with Vulkan");
     return best;
+}
+
+bool VulkanDevice::isGood() const {
+    VkPhysicalDeviceProperties about {};
+    vk.vkGetPhysicalDeviceProperties(gpu, &about);
+    // The processor drawing by itself (virtual machines) is faster at OpenGL; the drivers with only the first
+    // Vulkan are the oldest ones; and PowerVR's draw many games wrong, so PPSSPP leaves them out too.
+    constexpr uint32_t POWERVR = 0x1010;
+    return about.deviceType != VK_PHYSICAL_DEVICE_TYPE_CPU && about.apiVersion >= VK_API_VERSION_1_1 && about.vendorID != POWERVR;
+}
+
+std::string VulkanDevice::driver() const {
+    VkPhysicalDeviceProperties about {};
+    vk.vkGetPhysicalDeviceProperties(gpu, &about);
+    return std::string(about.deviceName) + ", " + std::to_string(about.driverVersion);
 }
 
 std::vector<std::string> VulkanDevice::cards() {

@@ -256,6 +256,18 @@ bool LibretroDroid::drawsWithVulkan() const {
     return vulkanWindow != nullptr && (!Environment::getInstance().isUseHwAcceleration() || Environment::getInstance().isUseVulkan());
 }
 
+void LibretroDroid::setWindow(bool there) {
+    std::lock_guard<std::mutex> lock(coreLock);
+    if (graphics) graphics->setWindow(there);
+}
+
+bool LibretroDroid::present() {
+    std::lock_guard<std::mutex> lock(showLock);
+    if (!graphics) return true;
+    graphics->present();
+    return !graphics->isBroken();
+}
+
 void LibretroDroid::remakeGraphics(const std::function<void()>& newContext) {
     {
         std::lock_guard<std::mutex> lock(coreLock);
@@ -495,6 +507,7 @@ void LibretroDroid::destroy() {
     // unloading it in the middle crashed.
     auto loading = lockLoading();
     std::lock_guard<std::mutex> lock(coreLock);
+    std::lock_guard<std::mutex> showing(showLock);
 
     LOGD("Performing libretrodroid destroy");
 
