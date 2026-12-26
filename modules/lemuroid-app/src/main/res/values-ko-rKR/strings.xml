@@ -377,7 +377,7 @@
     <string name="shortcut_menu">메뉴 열기</string>
     <string name="shortcut_quick_load">빠른 불러오기</string>
     <string name="shortcut_quick_save">빠른 저장</string>
-    <string name="shortcut_fast_forward">빨리 감기</string>
+    <string name="shortcut_fast_forward">빨리 감기(전환)</string>
     <string name="shortcut_turbo">터보</string>
     <string name="settings_gamepad_not_set">설정 안 됨</string>
     <string name="settings_gamepad_no_devices">연결된 컨트롤러 없음</string>

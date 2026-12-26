@@ -377,7 +377,7 @@
     <string name="shortcut_menu">Menu openen</string>
     <string name="shortcut_quick_load">Snel laden</string>
     <string name="shortcut_quick_save">Snel opslaan</string>
-    <string name="shortcut_fast_forward">Vooruitspoelen</string>
+    <string name="shortcut_fast_forward">Vooruitspoelen (schakelen)</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Niet ingesteld</string>
     <string name="settings_gamepad_no_devices">Geen controllers verbonden</string>

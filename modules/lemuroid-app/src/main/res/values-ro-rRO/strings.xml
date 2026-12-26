@@ -365,7 +365,7 @@
     <string name="shortcut_menu">Deschide meniul</string>
     <string name="shortcut_quick_load">Încărcare rapidă</string>
     <string name="shortcut_quick_save">Salvare rapidă</string>
-    <string name="shortcut_fast_forward">Derulare rapidă</string>
+    <string name="shortcut_fast_forward">Derulare rapidă (comută)</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Nesetat</string>
     <string name="settings_gamepad_no_devices">Niciun controller conectat</string>

@@ -377,7 +377,7 @@
     <string name="shortcut_menu">Åbn menu</string>
     <string name="shortcut_quick_load">Hurtig indlæsning</string>
     <string name="shortcut_quick_save">Hurtig gemning</string>
-    <string name="shortcut_fast_forward">Spol frem</string>
+    <string name="shortcut_fast_forward">Spol frem (skift)</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Ikke angivet</string>
     <string name="settings_gamepad_no_devices">Ingen controllere tilsluttet</string>

@@ -374,7 +374,7 @@
     <string name="shortcut_menu">開啟選單</string>
     <string name="shortcut_quick_load">快速讀取</string>
     <string name="shortcut_quick_save">快速儲存</string>
-    <string name="shortcut_fast_forward">快轉</string>
+    <string name="shortcut_fast_forward">快轉（切換）</string>
     <string name="shortcut_turbo">連發</string>
     <string name="settings_gamepad_not_set">未設定</string>
     <string name="settings_gamepad_no_devices">未連接控制器</string>

@@ -376,7 +376,7 @@
     <string name="shortcut_menu">Otevřít nabídku</string>
     <string name="shortcut_quick_load">Rychlé načtení</string>
     <string name="shortcut_quick_save">Rychlé uložení</string>
-    <string name="shortcut_fast_forward">Přetáčení vpřed</string>
+    <string name="shortcut_fast_forward">Přetáčení vpřed (přepnout)</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Nenastaveno</string>
     <string name="settings_gamepad_no_devices">Není připojen žádný ovladač</string>

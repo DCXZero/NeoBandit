@@ -377,7 +377,7 @@
     <string name="shortcut_menu">Menü öffnen</string>
     <string name="shortcut_quick_load">Schnell laden</string>
     <string name="shortcut_quick_save">Schnell speichern</string>
-    <string name="shortcut_fast_forward">Vorspulen</string>
+    <string name="shortcut_fast_forward">Vorspulen (umschalten)</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Nicht festgelegt</string>
     <string name="settings_gamepad_no_devices">Keine Controller verbunden</string>

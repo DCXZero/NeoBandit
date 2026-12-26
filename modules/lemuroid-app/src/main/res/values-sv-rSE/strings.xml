@@ -377,7 +377,7 @@
     <string name="shortcut_menu">Öppna meny</string>
     <string name="shortcut_quick_load">Snabbladdning</string>
     <string name="shortcut_quick_save">Snabbsparning</string>
-    <string name="shortcut_fast_forward">Snabbspola</string>
+    <string name="shortcut_fast_forward">Snabbspola (växla)</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Inte inställd</string>
     <string name="settings_gamepad_no_devices">Inga handkontroller anslutna</string>

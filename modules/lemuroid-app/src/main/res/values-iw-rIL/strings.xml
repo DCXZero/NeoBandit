@@ -369,7 +369,7 @@
     <string name="shortcut_menu">פתיחת התפריט</string>
     <string name="shortcut_quick_load">טעינה מהירה</string>
     <string name="shortcut_quick_save">שמירה מהירה</string>
-    <string name="shortcut_fast_forward">הרצה מהירה</string>
+    <string name="shortcut_fast_forward">הרצה מהירה (החלפה)</string>
     <string name="shortcut_turbo">טורבו</string>
     <string name="settings_gamepad_not_set">לא הוגדר</string>
     <string name="settings_gamepad_no_devices">אין בקרים מחוברים</string>

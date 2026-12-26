@@ -377,7 +377,7 @@
     <string name="shortcut_menu">Åpne meny</string>
     <string name="shortcut_quick_load">Hurtiglasting</string>
     <string name="shortcut_quick_save">Hurtiglagring</string>
-    <string name="shortcut_fast_forward">Spol fremover</string>
+    <string name="shortcut_fast_forward">Spol fremover (veksle)</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Ikke angitt</string>
     <string name="settings_gamepad_no_devices">Ingen kontrollere tilkoblet</string>

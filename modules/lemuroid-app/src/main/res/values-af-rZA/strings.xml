@@ -358,7 +358,7 @@
     <string name="shortcut_menu">Maak kieslys oop</string>
     <string name="shortcut_quick_load">Vinnige laai</string>
     <string name="shortcut_quick_save">Vinnige stoor</string>
-    <string name="shortcut_fast_forward">Vinnig vorentoe</string>
+    <string name="shortcut_fast_forward">Vinnig vorentoe (wissel)</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Nie gestel nie</string>
     <string name="settings_gamepad_no_devices">Geen beheerders gekoppel nie</string>

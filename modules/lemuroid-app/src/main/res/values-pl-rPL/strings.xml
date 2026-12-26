@@ -377,7 +377,7 @@
     <string name="shortcut_menu">Otwórz menu</string>
     <string name="shortcut_quick_load">Szybkie wczytanie</string>
     <string name="shortcut_quick_save">Szybki zapis</string>
-    <string name="shortcut_fast_forward">Przewijanie</string>
+    <string name="shortcut_fast_forward">Przewijanie (przełącz)</string>
     <string name="shortcut_turbo">Turbo</string>
     <string name="settings_gamepad_not_set">Nie ustawiono</string>
     <string name="settings_gamepad_no_devices">Brak podłączonych kontrolerów</string>
