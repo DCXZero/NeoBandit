@@ -372,10 +372,8 @@ BigScreen::Page BigScreen::corePage(const catalog::GameSystem& system, Surface o
             Choices choices;
             for (const auto& value : each.values) choices.emplace_back(QString::fromStdString(value), each.nameOf(value));
             const auto current = each.values[size_t(lemuroid::coreoptions::currentIndex(each.values, now))];
-            page.rows.push_back(choice(on, name, choices, QString::fromStdString(current), [this, &system, each, current](const QVariant& chosen) {
-                const auto value = chosen.toString().toStdString();
-                changeCore(system, each, value);
-                if (each.setting.raisesResolution && value != each.values.front() && value != current) askForFilter(system.cores.front().coreId);
+            page.rows.push_back(choice(on, name, choices, QString::fromStdString(current), [this, &system, each](const QVariant& chosen) {
+                changeCore(system, each, chosen.toString().toStdString());
             }));
         }
         if (each.setting.description) if (const auto more = text(*each.setting.description); !more.isEmpty()) page.rows.push_back(note(more, true));
@@ -416,23 +414,6 @@ BigScreen::Page BigScreen::corePage(const catalog::GameSystem& system, Surface o
         }));
     }
     return page;
-}
-
-void BigScreen::askForFilter(const std::string& coreId) {
-    const auto advice = filterAdvice(window.settings, coreId);
-    if (!advice) return;
-    open(Surface::Popup, [this, advice] {
-        Page page {.title = tls("Video filter"), .subtitle = advice->message.toStdString()};
-        for (const auto& [id, name] : {std::pair<QString, QString> {"smooth", tl("Smooth")}, {"sharp", tl("Sharp")}}) {
-            page.rows.push_back(action(name, [this, advice, id = id] {
-                for (const auto& system : advice->systems) window.settings.setSystemFilter(system, id);
-                window.updatePlay();
-                goBack(Surface::Popup);
-            }));
-        }
-        page.rows.push_back(action(tl("Keep it"), [this] { goBack(Surface::Popup); }));
-        return page;
-    });
 }
 
 BigScreen::Page BigScreen::biosPage() {

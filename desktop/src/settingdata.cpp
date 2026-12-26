@@ -5,7 +5,6 @@
 #include <QFile>
 
 #include <algorithm>
-#include <set>
 
 #include "bios/bios.h"
 #include "coreoptions/coreoptions.h"
@@ -114,29 +113,6 @@ void CoreSetting::choose(Settings& settings, const std::string& value) const {
     else settings.setCoreChoice(key, QString::fromStdString(value));
 }
 
-std::optional<FilterAdvice> filterAdvice(const Settings& settings, const std::string& coreId) {
-    FilterAdvice advice;
-    QStringList names;
-    QString chosen;
-    for (const auto* system : catalog::systemsForCore(coreId)) {
-        const auto id = QString::fromStdString(system->dbName);
-        const auto own = settings.systemFilter(id);
-        const auto filter = own.isEmpty() ? settings.filter() : own;
-        if (filter == "smooth" || filter == "sharp") continue;
-        advice.systems.push_back(id);
-        names << systemName(*system);
-        // Not one of the automatic ones: the user wanted it.
-        if (filter != "auto" && filter != "hd" && chosen.isEmpty()) {
-            for (const auto& [each, name] : videoFilters()) if (each == filter) chosen = name;
-        }
-    }
-    if (advice.systems.empty()) return std::nullopt;
-    advice.message = text(chosen.isEmpty() ? "video_filter_resolution_message" : "video_filter_resolution_message_chosen");
-    if (!chosen.isEmpty()) advice.message.replace("%1$s", chosen).replace("%2$s", names.join(", "));
-    else advice.message.replace("%1$s", names.join(", "));
-    return advice;
-}
-
 QString BiosFile::stateName() const {
     switch (state) {
         case State::Found: return tl("Found");
@@ -147,19 +123,14 @@ QString BiosFile::stateName() const {
 }
 
 std::vector<BiosFile> biosFiles(const DataFolder& data) {
-    const auto& all = lemuroid::bios::supportedBios();
-    const auto detected = lemuroid::bios::detected(data.bios());
-    std::set<std::string> groupsFound;
-    for (size_t i = 0; i < all.size(); i++) if (detected[i]) groupsFound.insert(all[i].group);
     std::vector<BiosFile> files;
-    for (size_t i = 0; i < all.size(); i++) {
+    for (const auto& [index, found] : lemuroid::bios::listed(data.bios())) {
         using lemuroid::bios::Need;
         using State = BiosFile::State;
-        if (!detected[i] && !all[i].group.empty() && groupsFound.contains(all[i].group)) continue;
-        const auto* system = catalog::findSystemById(all[i].systemId);
-        const auto state = detected[i] ? State::Found :
-                           all[i].need == Need::Required ? State::Required : all[i].need == Need::Recommended ? State::Recommended : State::Optional;
-        files.push_back({QString::fromStdString(all[i].displayName()), system != nullptr ? systemName(*system) : QString(), QString::fromStdString(all[i].description), state});
+        const auto& bios = lemuroid::bios::supportedBios()[index];
+        const auto* system = catalog::findSystemById(bios.systemId);
+        const auto state = found ? State::Found : bios.need == Need::Required ? State::Required : bios.need == Need::Recommended ? State::Recommended : State::Optional;
+        files.push_back({QString::fromStdString(bios.displayName()), system != nullptr ? systemName(*system) : QString(), QString::fromStdString(bios.description), state});
     }
     return files;
 }

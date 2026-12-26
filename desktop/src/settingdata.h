@@ -52,20 +52,12 @@ struct CoreSetting {
 };
 std::vector<CoreSetting> coreSettings(const lemuroid::catalog::GameSystem& system);
 
-/** The video filters made for the console's own resolution, once it's raised: what to say, and the systems to change. */
-struct FilterAdvice {
-    std::vector<QString> systems;
-    QString message;
-};
-/** Nothing: they have one that is good for it. */
-std::optional<FilterAdvice> filterAdvice(const Settings& settings, const std::string& coreId);
-
 struct BiosFile {
     QString name, system, description;
     enum class State { Found, Required, Recommended, Optional } state;
     QString stateName() const;
 };
-/** Without those another one takes the place of, such as a second version for the same region. */
+/** Those the cores need, see lemuroid::bios::listed(). */
 std::vector<BiosFile> biosFiles(const DataFolder& data);
 
 } // namespace app

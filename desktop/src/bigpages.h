@@ -134,7 +134,6 @@ private:
     Page statesSyncPage(Surface on);
     Page creditsPage();
     Page buttonsPage(const QString& gamepad, const QString& name, Surface on);
-    void askForFilter(const std::string& coreId);
     void changeCore(const lemuroid::catalog::GameSystem& system, const CoreSetting& setting, const std::string& value);
     void resetCore(const lemuroid::catalog::GameSystem& system);
     /** [gamepad]: its kind; empty: the keyboard. */

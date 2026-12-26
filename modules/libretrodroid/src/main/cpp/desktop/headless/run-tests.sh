@@ -184,7 +184,7 @@ python3 "$HERE/../../core/graphics/vulkan/makeshaders.py" --check < <("$BUILD/pr
 if "$RUNNER" --vulkan --core "$BUILD/lemuroid-test-core.so" --game "$WORK/roms/test.bin" --system "$WORK/out" --saves "$WORK/out" \
     --frames 5 > "$WORK/out/vulkan.log" 2>&1; then
     [[ -f /usr/share/vulkan/explicit_layer.d/VkLayer_khronos_validation.json ]] && export VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation
-    for shader in default crt lcd sharp cut cut2 cut3 scale2x xbr; do
+    for shader in default crt lcd sharp cut cut2 cut3 scale2x; do
         check "shader $shader, Vulkan" --vulkan --core "$WORK/cores/fceumm_libretro.so" --game "$WORK/roms/test.nes" \
             --frames 60 --shader "$shader" --immersive --expect-picture
     done

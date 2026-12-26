@@ -538,9 +538,8 @@ QWidget* SettingsDialog::videoPage() {
 
 QWidget* SettingsDialog::bySystemPage() {
     std::vector<ChoiceBox*> filters, kinds;
-    const auto box = [&](std::vector<ChoiceBox*>& all, const std::vector<std::pair<QString, QString>>& choices, const QString& name, const QString& now, QGridLayout* grid, int line, const std::function<void(const QString&)>& change) {
+    const auto box = [&](std::vector<ChoiceBox*>& all, const std::vector<std::pair<QString, QString>>& choices, const QString& now, QGridLayout* grid, int line, const std::function<void(const QString&)>& change) {
         auto* widget = new ChoiceBox;
-        if (!name.isEmpty()) widget->setObjectName(name);
         widget->addItem(tl("Default"), QString());
         for (const auto& [id, shown] : choices) widget->addItem(shown, id);
         widget->setCurrentIndex(std::max(0, widget->findData(now)));
@@ -570,11 +569,11 @@ QWidget* SettingsDialog::bySystemPage() {
             grid->addWidget(picture, line, 0);
             grid->addWidget(new QLabel(systemName(*system)), line, 1);
             const auto dbName = QString::fromStdString(system->dbName);
-            box(filters, videoFilters(), "filter:" + dbName, settings.systemFilter(dbName), grid, line, [this, dbName](const QString& id) {
+            box(filters, videoFilters(), settings.systemFilter(dbName), grid, line, [this, dbName](const QString& id) {
                 settings.setSystemFilter(dbName, id);
                 emit playChanged();
             });
-            box(kinds, artwork, QString(), settings.systemArtwork(dbName), grid, line, [this, dbName](const QString& id) {
+            box(kinds, artwork, settings.systemArtwork(dbName), grid, line, [this, dbName](const QString& id) {
                 settings.setSystemArtwork(dbName, id);
                 emit coversChanged();
             });
@@ -725,11 +724,7 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
             auto* choice = new ChoiceBox;
             for (const auto& value : values) choice->addItem(each.nameOf(value), QString::fromStdString(value));
             choice->setCurrentIndex(coreoptions::currentIndex(values, current));
-            connect(choice, &QComboBox::activated, this, [this, choice, store, coreId, raises = setting.raisesResolution, last = choice->currentIndex()](int index) mutable {
-                store(choice->currentData().toString());
-                if (raises && index > 0 && index != last) askForFilter(coreId.toStdString());
-                last = index;
-            });
+            connect(choice, &QComboBox::activated, this, [choice, store] { store(choice->currentData().toString()); });
             card->row(QString(name).replace('&', "&&"), choice);
         }
         if (setting.description) if (const auto more = text(*setting.description); !more.isEmpty()) card->add(warningBox(more));
@@ -749,19 +744,6 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
     if (anyRestart) {
         page->addWidget(warningBox("* " + tl("Needs a game restart")));
     }
-}
-
-void SettingsDialog::askForFilter(const std::string& coreId) {
-    const auto advice = filterAdvice(settings, coreId);
-    if (!advice) return;
-    const int choice = choose(this, tl("Video filter"), advice->message, {tl("Smooth"), tl("Sharp")}, tl("Keep it"));
-    if (choice < 0) return;
-    const QString filter = choice == 0 ? "smooth" : "sharp";
-    for (const auto& id : advice->systems) {
-        settings.setSystemFilter(id, filter);
-        if (auto* box = findChild<QComboBox*>("filter:" + id)) box->setCurrentIndex(box->findData(filter));
-    }
-    emit playChanged();
 }
 
 /** What the cache takes, with a button to delete it. Turning it off deletes it too. */
