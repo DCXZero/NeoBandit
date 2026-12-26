@@ -492,7 +492,9 @@ QWidget* SettingsDialog::videoPage() {
     std::vector<std::pair<QVariant, QString>> filters, qualities;
     for (const auto& [id, name] : videoFilters()) filters.emplace_back(id, name);
     for (int i = 0; i < int(hdQualities().size()); i++) qualities.emplace_back(i, hdQualities()[i]);
-    picture->row(tl("Video filter"), choice(filters, settings.filter(), [this](const QVariant& filter) { settings.setFilter(filter.toString()); }));
+    auto* filter = choice(filters, settings.filter(), [this](const QVariant& id) { settings.setFilter(id.toString()); });
+    filter->setSizeAdjustPolicy(QComboBox::AdjustToContents);
+    picture->row(tl("Video filter"), filter);
     picture->row(tl("HD mode quality"), choice(qualities, settings.hdQuality(), [this](const QVariant& quality) { settings.setHdQuality(quality.toInt()); }));
     picture->add(warningBox(text("video_filter_warning")));
     picture->note(tl("Each system can have a filter of its own, in Filter and artwork."));
@@ -542,6 +544,7 @@ QWidget* SettingsDialog::bySystemPage() {
         auto* widget = new ChoiceBox;
         widget->addItem(tl("Default"), QString());
         for (const auto& [id, shown] : choices) widget->addItem(shown, id);
+        if (&all == &filters) widget->setSizeAdjustPolicy(QComboBox::AdjustToContents);
         widget->setCurrentIndex(std::max(0, widget->findData(now)));
         connect(widget, &QComboBox::activated, this, [widget, change] { change(widget->currentData().toString()); });
         grid->addWidget(widget, line, &all == &filters ? 2 : 3);

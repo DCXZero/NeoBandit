@@ -26,7 +26,7 @@ constexpr std::array<Name, ACTIONS> NAMES = {{
     {"playstation_cross", later("Cross")}, {"playstation_circle", later("Circle")}, {"playstation_square", later("Square")}, {"playstation_triangle", later("Triangle")},
     {"n64_a", later("A on Nintendo 64")}, {"n64_b", later("B on Nintendo 64")}, {"n64_z", later("Z on Nintendo 64")},
     {"arcade_a", "A"}, {"arcade_b", "B"}, {"arcade_c", "C"}, {"arcade_d", "D"}, {"arcade_e", "E"}, {"arcade_f", "F"},
-    {"menu", later("Game menu")}, {"fast_forward", later("Fast-forward (hold)")}, {"fast_forward_toggle", later("Fast-forward on/off")}, {"turbo", later("Turbo (hold)")}, {"save_state", later("Save state")}, {"load_state", later("Load state")},
+    {"menu", later("Game menu")}, {"fast_forward", later("Fast-forward (hold)")}, {"fast_forward_toggle", later("Fast-forward (toggle)")}, {"turbo", later("Turbo (hold)")}, {"save_state", later("Save state")}, {"load_state", later("Load state")},
     {"next_slot", later("Next state slot")}, {"screenshot", later("Screenshot")}, {"mute", later("Mute")}, {"next_filter", later("Next video filter")}, {"show_fps", later("Show FPS")},
     {"cheats", later("Cheats")}, {"pause", later("Pause")}, {"next_disc", later("Next disc")}, {"full_screen", later("Full screen")},
 }};
