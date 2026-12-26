@@ -125,6 +125,8 @@ public:
     enum class Pointer { Down, Move, Up, Cancel };
     void pointer(Pointer what, float x, float y);
     void optionsAt(float x, float y);
+    /** The finger that is down has been there for a while: the options, as with a right click. */
+    void hold();
     /** Of a wheel: lines, up is more. */
     void wheel(float x, float y, float lines);
 

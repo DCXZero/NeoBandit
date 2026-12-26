@@ -211,6 +211,8 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     qApp->installEventFilter(this);
 
     connect(&library, &Library::changed, this, &MainWindow::updateLibrary);
+    uiHold.setSingleShot(true);
+    connect(&uiHold, &QTimer::timeout, this, [this] { if (bigScreen->takesInput()) player->withBigScreen([](bigscreen::Ui& ui) { ui.hold(); }); });
     connect(&library, &Library::changed, bigScreen.get(), &BigScreen::updateLibrary);
     connect(&library, &Library::favoriteChanged, bigScreen.get(), &BigScreen::updateLibrary);
     connect(&library, &Library::favoriteChanged, this, [this](int row) {
@@ -346,7 +348,7 @@ void MainWindow::createMenus() {
     connect(recentMenu, &QMenu::aboutToShow, this, &MainWindow::fillRecent);
     file->addSeparator();
     file->addAction(tl("&Add games folder..."), this, &MainWindow::addGamesFolder);
-    file->addAction(tl("Re&scan library"), QKeySequence("Ctrl+R"), this, &MainWindow::rescan);
+    rescanAction = file->addAction(tl("Re&scan library"), QKeySequence(Qt::Key_F5), this, &MainWindow::rescan);
     auto* importMenu = file->addMenu(tl("&Import"));
     importMenu->addAction(tl("Saves from a &folder..."), this, [this] {
         const auto folder = QFileDialog::getExistingDirectory(this, tl("Choose the other emulator's folder, or the one with its saves"));
@@ -763,8 +765,10 @@ void MainWindow::updateActions() {
     muteAction->setChecked(muted);
     fastButton->setEnabled(playing && canFastForward);
     fastButton->setChecked(playing && fastForwardLocked);
-    // In a game it's for the menu.
-    keysAction->setShortcut(playing ? QKeySequence() : QKeySequence(Qt::Key_F1));
+    // In a game F1 is for the menu, and F5 for nothing. The full screen UI has its own.
+    const bool inLibrary = !playing && !bigScreen->isOn();
+    keysAction->setShortcut(inLibrary ? QKeySequence(Qt::Key_F1) : QKeySequence());
+    rescanAction->setShortcut(inLibrary ? QKeySequence(Qt::Key_F5) : QKeySequence());
     fullscreenAction->setChecked(fullscreen);
     discButton->setVisible(playing && disks > 1);
     for (auto* button : gameButtons) button->setEnabled(playing);
@@ -1333,13 +1337,20 @@ void MainWindow::connectView(GameView* made) {
         using Does = TouchPoint::Does;
         if (points.empty()) {
             uiFinger.reset();
+            uiHold.stop();
             return toUi(0, 0, [](Ui& ui, float x, float y) { ui.pointer(Ui::Pointer::Cancel, x, y); });
         }
         for (const auto& point : points) {
-            if (point.does == Does::Down && !uiFinger) uiFinger = point.id;
+            if (point.does == Does::Down && !uiFinger) {
+                uiFinger = point.id;
+                uiHold.start(QGuiApplication::styleHints()->mousePressAndHoldInterval());
+            }
             if (uiFinger != point.id) continue;
             toUi(point.x, point.y, [what = point.does == Does::Down ? Ui::Pointer::Down : point.does == Does::Up ? Ui::Pointer::Up : Ui::Pointer::Move](Ui& ui, float x, float y) { ui.pointer(what, x, y); });
-            if (point.does == Does::Up) uiFinger.reset();
+            if (point.does == Does::Up) {
+                uiFinger.reset();
+                uiHold.stop();
+            }
         }
     });
     connect(made, &GameView::doubleClicked, this, [this] { if (playing && !bigScreen->takesInput() && !touchGame && !touchShown) switchUi(); });
@@ -1968,6 +1979,7 @@ void MainWindow::setBigScreen(bool on) {
         }
     }
     updateCursor();
+    updateActions();
 }
 
 void MainWindow::tell(const QString& text, bool problem) {

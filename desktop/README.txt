@@ -21,11 +21,12 @@ Keyboard: WASD or the arrows to move, Z X C V for A B Y X (on PlayStation: Cross
 Square, Circle, Triangle), or J K L I in their places on the controller, Enter is Start and Backspace is Select.
 In arcade games, Z X C V B N are the buttons A to F.
 Space held is fast-forward, and Tab turns it on and off. T held is turbo.
-F2 next video filter, F3 FPS, F4 cheats, F5 save state, F6 load state, F7 next state slot, F8 screenshot. Mute has no key until you give it one.
+F2 next video filter, F3 FPS, F6 save state, F7 load state, F8 screenshot. Cheats, the next state slot and mute have no key
+until you give them one. Outside of a game, F5 looks for new games.
 Screenshots go to Pictures > Screenshots > NeoBandit; Tools > Settings > General changes it.
 On a touch screen, touching the game shows touch controls; a key or a gamepad hides them. Their
-size and place are in the game's menu, under "Edit touch controls". In the library, a tap plays a game
-and holding it shows its menu.
+size and place are in the game's menu, under "Edit touch controls". In the library and the full screen UI,
+a tap plays a game and holding it shows its menu.
 
 Gamepads work when plugged in, before or during a game: Xbox and others with XInput, PlayStation and
 Switch (not Switch 2). Their Guide, PS or Home button opens the game's menu.
@@ -44,7 +45,7 @@ Immersive mode, in Tools > Settings > Video and sound, fills the black bars with
 Cloud saves, in the settings of the versions that have them, keeps your saves in Google Drive, shared with NeoBandit
 on Android.
 
-Cheats: F4 during a game, or Game > Cheats. RetroArch's are downloaded, and you can add or import your own.
+Cheats: in the game's menu, or Game > Cheats. RetroArch's are downloaded, and you can add or import your own.
 
 A folder named after its system ("PSX", "Dreamcast", "FBNeo"...) tells which system its games are for.
 Games that aren't recognized, and aren't in such a folder, don't show up in the library.

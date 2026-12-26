@@ -250,6 +250,7 @@ private:
     QActionGroup* diskActions = nullptr;
     QAction* muteAction = nullptr;
     QAction* keysAction = nullptr;
+    QAction* rescanAction = nullptr;
     QAction* pauseAction = nullptr;
     QAction* systemFilterAction = nullptr;
     QAction* fullscreenAction = nullptr;
@@ -280,6 +281,8 @@ private:
     int launches = 0;
     /** The finger that the full-screen UI follows. */
     std::optional<int> uiFinger;
+    /** Until it has been held for long enough to show the options. */
+    QTimer uiHold;
     /** In the full-screen UI, hidden by keys and gamepads until the mouse moves. */
     bool cursorAway = false;
     /** Since the app started: a gamepad that's on by then opens the full-screen UI. */

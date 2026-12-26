@@ -94,8 +94,8 @@ const Bindings& defaultKeys() {
         {Action::RightStickUp, {SDL_SCANCODE_KP_8}}, {Action::RightStickDown, {SDL_SCANCODE_KP_2}},
         {Action::Menu, {SDL_SCANCODE_ESCAPE, SDL_SCANCODE_F1}}, {Action::FastForward, {SDL_SCANCODE_SPACE}}, {Action::FastForwardToggle, {SDL_SCANCODE_TAB}},
         {Action::Turbo, {SDL_SCANCODE_T}}, {Action::NextFilter, {SDL_SCANCODE_F2}}, {Action::ShowFps, {SDL_SCANCODE_F3}},
-        {Action::Cheats, {SDL_SCANCODE_F4}}, {Action::SaveState, {SDL_SCANCODE_F5}}, {Action::LoadState, {SDL_SCANCODE_F6}},
-        {Action::NextSlot, {SDL_SCANCODE_F7}}, {Action::Screenshot, {SDL_SCANCODE_F8}},
+        // F5 looks for new games, outside of a game.
+        {Action::SaveState, {SDL_SCANCODE_F6}}, {Action::LoadState, {SDL_SCANCODE_F7}}, {Action::Screenshot, {SDL_SCANCODE_F8}},
         {Action::FullScreen, {SDL_SCANCODE_F11}},
     });
     return keys;

@@ -676,6 +676,22 @@ void Ui::optionsAt(float x, float y) {
     }
 }
 
+void Ui::hold() {
+    if (!held || held->dragged || writing() != nullptr) return;
+    for (auto each = hits.rbegin(); each != hits.rend(); ++each) {
+        if (!each->box.has(held->x, held->y)) continue;
+        if (!each->focus || each->does) return;
+        each->focus();
+        changed = true;
+        // Without options, it's a slow tap.
+        const auto all = hints();
+        if (std::none_of(all.begin(), all.end(), [](const auto& hint) { return hint.first == "west"; })) return;
+        held.reset();
+        press(Button::Options);
+        return;
+    }
+}
+
 void Ui::wheel(float x, float y, float lines) {
     toUnits(x, y);
     for (auto each = areas.rbegin(); each != areas.rend(); ++each) {

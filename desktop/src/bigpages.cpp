@@ -269,6 +269,11 @@ void BigScreen::key(const QKeyEvent& event) {
     }
     // Those of the app's own menus and the system's.
     if ((event.modifiers() & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier)) != 0 && (event.modifiers() & Qt::GroupSwitchModifier) == 0) return;
+    if (event.key() == Qt::Key_F5) {
+        if (event.isAutoRepeat() || window.playing) return;
+        window.rescan();
+        return toast(tl("Looking for games..."));
+    }
     std::optional<Button> button;
     switch (event.key()) {
         case Qt::Key_Up: button = Button::Up; break;
