@@ -233,7 +233,7 @@ $SYSTEMS.
     <string name="import_covers_result">RetroArch\'tan %1$d kapak görseli içe aktarıldı.</string>
     <string name="import_covers_failed">RetroArch\'ın thumbnails klasörü bulunamadı veya NeoBandit klasörü ayarlanmadı.</string>
     <string name="first_launch_setup_title">NeoBandit\'e hoş geldiniz</string>
-    <string name="first_launch_setup_message">Başlamadan önce birkaç şeyi ayarlayın. Bunu daha sonra Ayarlar > Gelişmiş Ayarlar\'dan yeniden açabilirsiniz.</string>
+    <string name="first_launch_setup_message">Başlamadan önce birkaç şeyi ayarlayın. Bunu daha sonra Ayarlar > Genel > Gelişmiş Ayarlar\'dan yeniden açabilirsiniz.</string>
     <string name="first_launch_setup_step_done">Tamamlandı</string>
     <string name="first_launch_setup_not_now">Şimdi değil</string>
     <string name="shader_filter_names_hd">HD modu (Ölçek büyütme)</string>

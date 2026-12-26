@@ -220,7 +220,7 @@
     <string name="import_covers_result">Au fost importate %1$d coperți din RetroArch.</string>
     <string name="import_covers_failed">Dosarul thumbnails al RetroArch nu a fost găsit sau dosarul NeoBandit nu este configurat.</string>
     <string name="first_launch_setup_title">Bun venit în NeoBandit</string>
-    <string name="first_launch_setup_message">Configurează câteva lucruri înainte să începi. Poți redeschide asta din Setări > Setări avansate.</string>
+    <string name="first_launch_setup_message">Configurează câteva lucruri înainte să începi. Poți redeschide asta din Setări > Setări generale > Setări avansate.</string>
     <string name="first_launch_setup_step_done">Gata</string>
     <string name="first_launch_setup_not_now">Nu acum</string>
     <string name="shader_filter_names_hd">Mod HD (Upscaling)</string>

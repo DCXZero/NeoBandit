@@ -177,7 +177,7 @@
     <string name="import_covers_result">יובאו %1$d עטיפות מ-RetroArch.</string>
     <string name="import_covers_failed">תיקיית thumbnails של RetroArch לא נמצאה, או שתיקיית NeoBandit לא הוגדרה.</string>
     <string name="first_launch_setup_title">ברוכים הבאים ל-NeoBandit</string>
-    <string name="first_launch_setup_message">כדאי להגדיר כמה דברים לפני שמתחילים. אפשר לפתוח את זה שוב דרך הגדרות > הגדרות מתקדמות.</string>
+    <string name="first_launch_setup_message">כדאי להגדיר כמה דברים לפני שמתחילים. אפשר לפתוח את זה שוב דרך הגדרות > כללי > הגדרות מתקדמות.</string>
     <string name="first_launch_setup_step_done">בוצע</string>
     <string name="first_launch_setup_not_now">לא עכשיו</string>
     <string name="shader_filter_names_hd">מצב HD (הגדלת רזולוציה)</string>

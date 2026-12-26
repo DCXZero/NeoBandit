@@ -232,7 +232,7 @@
     <string name="import_covers_result">Імпортовано обкладинок з RetroArch: %1$d.</string>
     <string name="import_covers_failed">Не знайдено папку thumbnails RetroArch, або папку NeoBandit не налаштовано.</string>
     <string name="first_launch_setup_title">Вітаємо в NeoBandit</string>
-    <string name="first_launch_setup_message">Налаштуйте кілька речей перед початком. Цей екран можна знову відкрити в Налаштування > Додаткові параметри.</string>
+    <string name="first_launch_setup_message">Налаштуйте кілька речей перед початком. Цей екран можна знову відкрити в Налаштування > Загальне > Додаткові параметри.</string>
     <string name="first_launch_setup_step_done">Готово</string>
     <string name="first_launch_setup_not_now">Не зараз</string>
     <string name="shader_filter_names_hd">HD-режим (Апскейлінг)</string>

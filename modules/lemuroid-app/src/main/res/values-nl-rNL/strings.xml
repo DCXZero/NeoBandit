@@ -234,7 +234,7 @@
     <string name="import_covers_result">%1$d hoesjes geïmporteerd uit RetroArch.</string>
     <string name="import_covers_failed">De thumbnails-map van RetroArch is niet gevonden, of de NeoBandit-map is niet ingesteld.</string>
     <string name="first_launch_setup_title">Welkom bij NeoBandit</string>
-    <string name="first_launch_setup_message">Stel een paar dingen in voordat je begint. Je kunt dit later opnieuw openen via Instellingen > Geavanceerde instellingen.</string>
+    <string name="first_launch_setup_message">Stel een paar dingen in voordat je begint. Je kunt dit later opnieuw openen via Instellingen > Algemeen > Geavanceerde instellingen.</string>
     <string name="first_launch_setup_step_done">Klaar</string>
     <string name="first_launch_setup_not_now">Niet nu</string>
     <string name="shader_filter_names_hd">HD-modus (Opschalen)</string>

@@ -64,7 +64,7 @@
     <string name="import_covers_result">%1$d omslae uit RetroArch ingevoer.</string>
     <string name="import_covers_failed">Kon nie RetroArch se thumbnails-vouer vind nie, of die NeoBandit-vouer is nie opgestel nie.</string>
     <string name="first_launch_setup_title">Welkom by NeoBandit</string>
-    <string name="first_launch_setup_message">Stel \'n paar dinge op voordat jy begin. Jy kan dit later weer oopmaak by Instellings > Gevorderde instellings.</string>
+    <string name="first_launch_setup_message">Stel \'n paar dinge op voordat jy begin. Jy kan dit later weer oopmaak by Instellings > Algemeen > Gevorderde instellings.</string>
     <string name="first_launch_setup_step_done">Klaar</string>
     <string name="first_launch_setup_not_now">Nie nou nie</string>
     <string name="shader_filter_names_hd">HD-modus (Opskaling)</string>
