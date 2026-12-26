@@ -120,8 +120,6 @@ The shader cache couldn't be deleted:	De shadercache kon niet worden verwijderd:
 Close the game to delete it.	Sluit de game om deze te verwijderen.
 Reset this system	Dit systeem resetten
 Set the core settings of %1 back to their defaults?	De core-instellingen van %1 terugzetten op standaard?
-Smooth	Vloeiend
-Sharp	Scherp
 Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Zet ze in %1 of in een van je gamemappen, en druk daarna op ‘Vernieuwen’. Alleen sommige systemen hebben ze nodig.
 Who plays with what	Wie waarmee speelt
 Player %1	Speler %1
@@ -436,7 +434,6 @@ The game's save isn't the autosave's: starting from the save	De save van de game
 The autosave kept crashing: loading an older one	De autosave bleef crashen: een oudere wordt geladen
 The autosave kept crashing: starting without it	De autosave bleef crashen: starten zonder
 Continuing from your autosave	Verder vanaf je autosave
-Scale2x	Scale2x
 Medium	Gemiddeld
 Same as screen	Gelijk aan het scherm
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Onbeperkt wacht niet op het scherm: minder vertraging, maar het beeld kan scheuren. Vooruitspoelen gaat ook boven 60. Het spel moet opnieuw worden gestart.

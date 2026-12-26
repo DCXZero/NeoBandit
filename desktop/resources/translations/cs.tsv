@@ -120,8 +120,6 @@ The shader cache couldn't be deleted:	Mezipaměť shaderů se nepodařilo smazat
 Close the game to delete it.	Pro smazání zavřete hru.
 Reset this system	Obnovit tento systém
 Set the core settings of %1 back to their defaults?	Vrátit nastavení jádra systému %1 na výchozí?
-Smooth	Hladký
-Sharp	Ostrý
 Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Dejte je do %1 nebo do kterékoli složky s hrami a pak stiskněte „Obnovit“. Potřebují je jen některé systémy.
 Who plays with what	Kdo hraje s čím
 Player %1	Hráč %1
@@ -436,7 +434,6 @@ The game's save isn't the autosave's: starting from the save	Uložená pozice hr
 The autosave kept crashing: loading an older one	Automatické uložení stále padalo: načítá se starší
 The autosave kept crashing: starting without it	Automatické uložení stále padalo: spouští se bez něj
 Continuing from your autosave	Pokračuje se z automatického uložení
-Scale2x	Scale2x
 Medium	Střední
 Same as screen	Jako obrazovka
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Bez omezení se nečeká na obrazovku: menší zpoždění, ale obraz se může trhat. I zrychlení překročí 60. Vyžaduje restart hry.

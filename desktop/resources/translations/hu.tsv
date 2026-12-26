@@ -120,8 +120,6 @@ The shader cache couldn't be deleted:	A shader-gyorsítótárat nem sikerült t�
 Close the game to delete it.	A törléshez zárd be a játékot.
 Reset this system	E rendszer visszaállítása
 Set the core settings of %1 back to their defaults?	Visszaállítod a(z) %1 magbeállításait az alapértelmezettre?
-Smooth	Lágy
-Sharp	Éles
 Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Tedd őket ide: %1, vagy bármelyik játékmappádba, majd nyomd meg a „Frissítés” gombot. Csak néhány rendszernek kellenek.
 Who plays with what	Ki mivel játszik
 Player %1	%1. játékos
@@ -436,7 +434,6 @@ The game's save isn't the autosave's: starting from the save	A játék mentése 
 The autosave kept crashing: loading an older one	Az automatikus mentés folyton összeomlott: egy régebbi betöltése
 The autosave kept crashing: starting without it	Az automatikus mentés folyton összeomlott: indítás nélküle
 Continuing from your autosave	Folytatás az automatikus mentésből
-Scale2x	Scale2x
 Medium	Közepes
 Same as screen	Mint a képernyő
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	A korlátlan nem vár a képernyőre: kisebb késés, de a kép széttörhet. A gyorsítás is 60 fölé megy. A játékot újra kell indítani.

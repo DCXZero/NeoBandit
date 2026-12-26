@@ -120,8 +120,6 @@ The shader cache couldn't be deleted:	Nie udało się usunąć pamięci podręcz
 Close the game to delete it.	Zamknij grę, aby ją usunąć.
 Reset this system	Zresetuj ten system
 Set the core settings of %1 back to their defaults?	Przywrócić domyślne ustawienia rdzenia systemu %1?
-Smooth	Gładki
-Sharp	Ostry
 Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Umieść je w %1 lub w dowolnym folderze z grami, a potem naciśnij „Odśwież”. Potrzebują ich tylko niektóre systemy.
 Who plays with what	Kto czym gra
 Player %1	Gracz %1
@@ -436,7 +434,6 @@ The game's save isn't the autosave's: starting from the save	Zapis gry nie pocho
 The autosave kept crashing: loading an older one	Autozapis ciągle powodował awarie: wczytywanie starszego
 The autosave kept crashing: starting without it	Autozapis ciągle powodował awarie: uruchamianie bez niego
 Continuing from your autosave	Kontynuacja od autozapisu
-Scale2x	Scale2x
 Medium	Średnia
 Same as screen	Jak ekran
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Bez limitu nie czeka na ekran: mniejsze opóźnienie, ale obraz może się rozrywać. Przyspieszenie też przekracza 60. Wymaga ponownego uruchomienia gry.

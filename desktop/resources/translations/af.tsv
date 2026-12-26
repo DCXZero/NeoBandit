@@ -120,8 +120,6 @@ The shader cache couldn't be deleted:	Die shader-kas kon nie geskrap word nie:
 Close the game to delete it.	Maak die speletjie toe om dit te skrap.
 Reset this system	Stel hierdie stelsel terug
 Set the core settings of %1 back to their defaults?	Stel die kerninstellings van %1 terug na hul verstek?
-Smooth	Glad
-Sharp	Skerp
 Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Sit dit in %1 of in enige van jou speletjiegidse, en druk dan “Verfris”. Net sommige stelsels het dit nodig.
 Who plays with what	Wie met wat speel
 Player %1	Speler %1
@@ -436,7 +434,6 @@ The game's save isn't the autosave's: starting from the save	Die speletjie se ge
 The autosave kept crashing: loading an older one	Die outostoor het aanhou omval: laai 'n ouer een
 The autosave kept crashing: starting without it	Die outostoor het aanhou omval: begin daarsonder
 Continuing from your autosave	Gaan voort vanaf jou outostoor
-Scale2x	Scale2x
 Medium	Medium
 Same as screen	Dieselfde as skerm
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Onbeperk wag nie vir die skerm nie: minder vertraging, maar die beeld kan skeur. Vinnig vorentoe gaan ook oor 60. Die speletjie moet herbegin word.

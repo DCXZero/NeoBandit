@@ -120,8 +120,6 @@ The shader cache couldn't be deleted:	Shader-hurtigbufferen kunne ikke slettes:
 Close the game to delete it.	Lukk spillet for å slette den.
 Reset this system	Tilbakestill dette systemet
 Set the core settings of %1 back to their defaults?	Sette core-innstillingene for %1 tilbake til standard?
-Smooth	Myk
-Sharp	Skarp
 Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Legg dem i %1 eller i en av spillmappene dine, og trykk deretter på «Oppdater». Bare noen systemer trenger dem.
 Who plays with what	Hvem spiller med hva
 Player %1	Spiller %1
@@ -436,7 +434,6 @@ The game's save isn't the autosave's: starting from the save	Spillets lagring er
 The autosave kept crashing: loading an older one	Autolagringen krasjet hele tiden: laster inn en eldre
 The autosave kept crashing: starting without it	Autolagringen krasjet hele tiden: starter uten den
 Continuing from your autosave	Fortsetter fra autolagringen din
-Scale2x	Scale2x
 Medium	Middels
 Same as screen	Samme som skjermen
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Ubegrenset venter ikke på skjermen: mindre forsinkelse, men bildet kan rives opp. Hurtigspoling går også over 60. Spillet må startes på nytt.

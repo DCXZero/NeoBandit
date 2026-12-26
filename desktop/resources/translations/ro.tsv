@@ -120,8 +120,6 @@ The shader cache couldn't be deleted:	Memoria cache de shadere nu a putut fi șt
 Close the game to delete it.	Închide jocul pentru a o șterge.
 Reset this system	Resetează acest sistem
 Set the core settings of %1 back to their defaults?	Readuci setările nucleului pentru %1 la valorile implicite?
-Smooth	Neted
-Sharp	Clar
 Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Pune-le în %1 sau în oricare dintre dosarele tale de jocuri, apoi apasă „Reîmprospătează”. Doar unele sisteme au nevoie de ele.
 Who plays with what	Cine joacă și cu ce
 Player %1	Jucătorul %1
@@ -436,7 +434,6 @@ The game's save isn't the autosave's: starting from the save	Salvarea jocului nu
 The autosave kept crashing: loading an older one	Salvarea automată se bloca mereu: se încarcă una mai veche
 The autosave kept crashing: starting without it	Salvarea automată se bloca mereu: se pornește fără ea
 Continuing from your autosave	Se continuă de la salvarea automată
-Scale2x	Scale2x
 Medium	Medie
 Same as screen	Ca ecranul
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Nelimitat nu așteaptă ecranul: întârziere mai mică, dar imaginea se poate rupe. Și derularea rapidă trece de 60. Jocul trebuie repornit.

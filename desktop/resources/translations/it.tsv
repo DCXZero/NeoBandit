@@ -120,8 +120,6 @@ The shader cache couldn't be deleted:	Non è stato possibile eliminare la cache 
 Close the game to delete it.	Chiudi il gioco per eliminarla.
 Reset this system	Ripristina questo sistema
 Set the core settings of %1 back to their defaults?	Riportare le impostazioni del core di %1 ai valori predefiniti?
-Smooth	Morbido
-Sharp	Nitido
 Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Mettili in %1 o in una qualsiasi delle tue cartelle dei giochi, poi premi «Aggiorna». Servono solo ad alcuni sistemi.
 Who plays with what	Chi gioca con cosa
 Player %1	Giocatore %1
@@ -436,7 +434,6 @@ The game's save isn't the autosave's: starting from the save	Il salvataggio del 
 The autosave kept crashing: loading an older one	Il salvataggio automatico continuava a bloccarsi: ne viene caricato uno precedente
 The autosave kept crashing: starting without it	Il salvataggio automatico continuava a bloccarsi: si parte senza
 Continuing from your autosave	Si riprende dal salvataggio automatico
-Scale2x	Scale2x
 Medium	Media
 Same as screen	Come lo schermo
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Illimitato non aspetta lo schermo: meno ritardo, ma l'immagine può spezzarsi. Anche l'avanzamento rapido supera 60. Il gioco va riavviato.

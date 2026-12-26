@@ -120,8 +120,6 @@ The shader cache couldn't be deleted:	Не вдалося видалити ке�
 Close the game to delete it.	Закрийте гру, щоб видалити його.
 Reset this system	Скинути цю систему
 Set the core settings of %1 back to their defaults?	Повернути налаштування ядра системи %1 до типових?
-Smooth	Згладжено
-Sharp	Чітко
 Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Помістіть їх у %1 або в будь-яку теку з іграми, а потім натисніть «Оновити». Вони потрібні лише деяким системам.
 Who plays with what	Хто на чому грає
 Player %1	Гравець %1
@@ -436,7 +434,6 @@ The game's save isn't the autosave's: starting from the save	Збереженн�
 The autosave kept crashing: loading an older one	Автозбереження постійно спричиняло збій: завантажується старіше
 The autosave kept crashing: starting without it	Автозбереження постійно спричиняло збій: запуск без нього
 Continuing from your autosave	Продовження з автозбереження
-Scale2x	Scale2x
 Medium	Середня
 Same as screen	Як в екрана
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Без обмежень гра не чекає на екран: затримка менша, але зображення може розриватися. Прискорення теж перевищує 60. Потрібен перезапуск гри.

@@ -120,8 +120,6 @@ The shader cache couldn't be deleted:	No s'ha pogut suprimir la memòria cau de 
 Close the game to delete it.	Tanca el joc per suprimir-la.
 Reset this system	Restableix aquest sistema
 Set the core settings of %1 back to their defaults?	Vols tornar la configuració del nucli de %1 als valors predeterminats?
-Smooth	Suau
-Sharp	Nítid
 Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Posa'ls a %1 o a qualsevol de les teves carpetes de jocs, i després prem «Actualitza». Només alguns sistemes els necessiten.
 Who plays with what	Qui juga amb què
 Player %1	Jugador %1
@@ -436,7 +434,6 @@ The game's save isn't the autosave's: starting from the save	La partida del joc 
 The autosave kept crashing: loading an older one	El desament automàtic fallava sempre: se'n carrega un d'anterior
 The autosave kept crashing: starting without it	El desament automàtic fallava sempre: es comença sense
 Continuing from your autosave	Es continua des del desament automàtic
-Scale2x	Scale2x
 Medium	Mitjana
 Same as screen	Com la pantalla
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	«Sense límit» no espera la pantalla: menys retard, però la imatge es pot tallar. L'avanç ràpid també passa de 60. Cal reiniciar el joc.

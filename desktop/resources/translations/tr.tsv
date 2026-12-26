@@ -120,8 +120,6 @@ The shader cache couldn't be deleted:	Gölgelendirici önbelleği silinemedi:
 Close the game to delete it.	Silmek için oyunu kapat.
 Reset this system	Bu sistemi sıfırla
 Set the core settings of %1 back to their defaults?	%1 çekirdek ayarları varsayılana dönsün mü?
-Smooth	Yumuşak
-Sharp	Keskin
 Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Onları %1 klasörüne veya oyun klasörlerinden birine koy, sonra “Yenile” düğmesine bas. Yalnızca bazı sistemlere gerekir.
 Who plays with what	Kim neyle oynuyor
 Player %1	Oyuncu %1
@@ -436,7 +434,6 @@ The game's save isn't the autosave's: starting from the save	Oyunun kaydı otoma
 The autosave kept crashing: loading an older one	Otomatik kayıt sürekli çöküyordu: daha eskisi yükleniyor
 The autosave kept crashing: starting without it	Otomatik kayıt sürekli çöküyordu: onsuz başlanıyor
 Continuing from your autosave	Otomatik kaydından devam ediliyor
-Scale2x	Scale2x
 Medium	Orta
 Same as screen	Ekranla aynı
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Sınırsız ekranı beklemez: gecikme azalır ama görüntü yırtılabilir. Hızlı ileri sarma da 60'ı aşar. Oyunun yeniden başlatılması gerekir.

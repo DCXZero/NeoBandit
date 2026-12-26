@@ -120,8 +120,6 @@ The shader cache couldn't be deleted:	O cache de shaders não pôde ser excluíd
 Close the game to delete it.	Feche o jogo para excluí-lo.
 Reset this system	Redefinir este sistema
 Set the core settings of %1 back to their defaults?	Voltar as configurações do núcleo de %1 ao padrão?
-Smooth	Suave
-Sharp	Nítido
 Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Coloque-os em %1 ou em qualquer uma das suas pastas de jogos, e depois pressione “Atualizar”. Só alguns sistemas precisam deles.
 Who plays with what	Quem joga com o quê
 Player %1	Jogador %1
@@ -436,7 +434,6 @@ The game's save isn't the autosave's: starting from the save	O save do jogo não
 The autosave kept crashing: loading an older one	O salvamento automático travava sempre: carregando um mais antigo
 The autosave kept crashing: starting without it	O salvamento automático travava sempre: começando sem ele
 Continuing from your autosave	Continuando do seu salvamento automático
-Scale2x	Scale2x
 Medium	Média
 Same as screen	Igual à tela
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Sem limite não espera a tela: menos atraso, mas a imagem pode se partir. O avanço rápido também passa de 60. É preciso reiniciar o jogo.

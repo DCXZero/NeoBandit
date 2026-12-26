@@ -120,8 +120,6 @@ The shader cache couldn't be deleted:	Δεν ήταν δυνατή η διαγρ
 Close the game to delete it.	Κλείστε το παιχνίδι για να τη διαγράψετε.
 Reset this system	Επαναφορά αυτού του συστήματος
 Set the core settings of %1 back to their defaults?	Επαναφορά των ρυθμίσεων πυρήνα του %1 στις προεπιλογές;
-Smooth	Ομαλό
-Sharp	Ευκρινές
 Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Βάλτε τα στο %1 ή σε οποιονδήποτε φάκελο παιχνιδιών σας, και μετά πατήστε «Ανανέωση». Τα χρειάζονται μόνο ορισμένα συστήματα.
 Who plays with what	Ποιος παίζει με τι
 Player %1	Παίκτης %1
@@ -436,7 +434,6 @@ The game's save isn't the autosave's: starting from the save	Η αποθήκευ
 The autosave kept crashing: loading an older one	Η αυτόματη αποθήκευση κατέρρεε συνεχώς: φόρτωση παλαιότερης
 The autosave kept crashing: starting without it	Η αυτόματη αποθήκευση κατέρρεε συνεχώς: εκκίνηση χωρίς αυτήν
 Continuing from your autosave	Συνέχεια από την αυτόματη αποθήκευση
-Scale2x	Scale2x
 Medium	Μέτρια
 Same as screen	Ίδια με την οθόνη
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Το «Χωρίς όριο» δεν περιμένει την οθόνη: μικρότερη καθυστέρηση, αλλά η εικόνα μπορεί να σπάει. Και η γρήγορη προώθηση ξεπερνά τα 60. Χρειάζεται επανεκκίνηση του παιχνιδιού.

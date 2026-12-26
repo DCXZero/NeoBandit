@@ -120,8 +120,6 @@ The shader cache couldn't be deleted:	Не удалось удалить кэш 
 Close the game to delete it.	Закройте игру, чтобы удалить его.
 Reset this system	Сбросить эту систему
 Set the core settings of %1 back to their defaults?	Вернуть настройки ядра системы %1 к значениям по умолчанию?
-Smooth	Сглаженно
-Sharp	Чётко
 Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	Поместите их в %1 или в любую из папок с играми, затем нажмите «Обновить». Они нужны только некоторым системам.
 Who plays with what	Кто на чём играет
 Player %1	Игрок %1
@@ -436,7 +434,6 @@ The game's save isn't the autosave's: starting from the save	Сохранени�
 The autosave kept crashing: loading an older one	Автосохранение постоянно вызывало сбой: загружается более старое
 The autosave kept crashing: starting without it	Автосохранение постоянно вызывало сбой: запуск без него
 Continuing from your autosave	Продолжение с автосохранения
-Scale2x	Scale2x
 Medium	Среднее
 Same as screen	Как у экрана
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Без ограничений игра не ждёт экран: задержка меньше, но изображение может разрываться. Ускорение тоже превышает 60. Нужен перезапуск игры.

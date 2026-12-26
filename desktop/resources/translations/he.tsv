@@ -120,8 +120,6 @@ The shader cache couldn't be deleted:	לא ניתן היה למחוק את מט�
 Close the game to delete it.	יש לסגור את המשחק כדי למחוק אותו.
 Reset this system	איפוס המערכת הזו
 Set the core settings of %1 back to their defaults?	להחזיר את הגדרות הליבה של %1 לברירת המחדל?
-Smooth	חלק
-Sharp	חד
 Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.	שימו אותם ב-%1 או בכל אחת מתיקיות המשחקים, ואז לחצו על "רענון". רק חלק מהמערכות צריכות אותם.
 Who plays with what	מי משחק עם מה
 Player %1	שחקן %1
@@ -436,7 +434,6 @@ The game's save isn't the autosave's: starting from the save	שמירת המשח
 The autosave kept crashing: loading an older one	השמירה האוטומטית קרסה שוב ושוב: נטענת ישנה יותר
 The autosave kept crashing: starting without it	השמירה האוטומטית קרסה שוב ושוב: מתחילים בלעדיה
 Continuing from your autosave	ממשיכים מהשמירה האוטומטית
-Scale2x	Scale2x
 Medium	בינוני
 Same as screen	כמו המסך
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	ללא הגבלה לא ממתין למסך: פחות השהיה, אבל התמונה עלולה להיקרע. גם ההרצה המהירה עוברת את 60. צריך להפעיל מחדש את המשחק.
