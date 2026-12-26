@@ -97,6 +97,14 @@ MONO = Image.fromarray(np.dstack([np.zeros(light.shape + (3,)), light]).round().
 mono_centre, mono_radius = circle(light > 128)
 
 
+def notification(image, pixels):  # Android's small icon in the status bar: 24 units, the drawing 23 of them
+    image = image.crop(image.getbbox())
+    side = round(max(image.size) * 24 / 23)
+    out = Image.new('RGBA', (side, side))
+    out.paste(image, ((side - image.width) // 2, (side - image.height) // 2))
+    return out.resize((pixels, pixels), Image.LANCZOS)
+
+
 def visible(pixels, shape, around=centre, unit=None):  # the 72 units, cut to a shape
     out = BACK.convert('RGBA').resize((1296, 1296), Image.LANCZOS)
     out.alpha_composite(layer(HEAD, 1296, around, unit))
@@ -122,6 +130,7 @@ for name, scale in DENSITIES:
     for image, kind in ((layer(HEAD, whole_size), 'foreground'),
                         (layer(MONO, whole_size, mono_centre, mono_radius / CIRCLE), 'monochrome')):
         save(image, f'{APP}res/drawable-{name}/lemuroid_launcher_{kind}.webp', lossless=True, method=6)
+    save(notification(MONO, round(24 * scale)), f'{APP}res/drawable-{name}/ic_lemuroid_tiny.webp', lossless=True, method=6)
     path = f'{APP}res/mipmap-{name}/lemuroid_launcher'
     save(BACK.resize((whole_size,) * 2, Image.LANCZOS), path + '_background.png', optimize=True)
     save(visible(shown, 'square', middle, wide), path + '.png', optimize=True)
@@ -180,6 +189,7 @@ for name, scale in DENSITIES:
     whole_size, shown = round(108 * scale), round(48 * scale)
     for image, kind in ((RED_FACE, 'foreground'), (RED_MONO, 'monochrome')):
         save(image.resize((whole_size,) * 2, Image.LANCZOS), f'{DEBUG}drawable-{name}/lemuroid_launcher_{kind}.webp', lossless=True, method=6)
+    save(notification(RED_MONO, round(24 * scale)), f'{DEBUG}drawable-{name}/ic_lemuroid_tiny.webp', lossless=True, method=6)
     path = f'{DEBUG}mipmap-{name}/lemuroid_launcher'
     save(RED_BACK.resize((whole_size,) * 2, Image.LANCZOS), path + '_background.png', optimize=True)
     save(red_icon(shown, 'square'), path + '.png', optimize=True)
