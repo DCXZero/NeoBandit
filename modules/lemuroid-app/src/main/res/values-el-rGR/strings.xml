@@ -202,7 +202,6 @@
     <string name="fast_forward_audio_names_lower">Χαμηλότερη ένταση</string>
     <string name="game_menu_fast_forward_speed">Ταχύτητα γρήγορης προώθησης</string>
     <string name="settings_category_library">Βιβλιοθήκη</string>
-    <string name="settings_category_saves">Αποθηκεύσεις</string>
     <string name="main_folder_not_set">Δεν έχει οριστεί: επιλέξτε πού θα είναι ο φάκελος NeoBandit</string>
     <string name="main_folder_setting_title">Φάκελος NeoBandit</string>
     <string name="main_folder_card_title">Δημιουργία φακέλου NeoBandit</string>
@@ -524,7 +523,6 @@
     <string name="settings_category_appearance">Εμφάνιση</string>
     <string name="settings_category_video_and_sound">Βίντεο και ήχος</string>
     <string name="settings_category_controls">Χειρισμός</string>
-    <string name="settings_category_more">Περισσότερα</string>
     <string name="cheats_read_failed">Δεν ήταν δυνατή η ανάγνωση του αρχείου κόλπων αυτού του παιχνιδιού. Δοκίμασε ξανά.</string>
     <string name="no_document_picker">Αυτή η συσκευή δεν έχει εφαρμογή για επιλογή αρχείων ή φακέλων.</string>
     <string name="game_toast_save_state_failed">Δεν είναι δυνατή η αποθήκευση κατάστασης τώρα</string>
@@ -539,4 +537,16 @@
     <string name="game_menu_restart_message">Το παιχνίδι ξεκινά από την αρχή. Ό,τι δεν έχετε αποθηκεύσει θα χαθεί.</string>
     <string name="core_settings_delete_shader_cache">Διαγραφή κρυφής μνήμης shader</string>
     <string name="core_settings_shader_cache_empty">Κενή</string>
+    <string name="title_all_games">Όλα τα παιχνίδια</string>
+    <string name="settings_category_start">Κατά την εκκίνηση της εφαρμογής</string>
+    <string name="settings_category_updates">Ενημερώσεις</string>
+    <string name="settings_category_artwork">Εικόνες</string>
+    <string name="settings_category_other_emulators">Από άλλους εξομοιωτές</string>
+    <string name="settings_category_picture">Εικόνα</string>
+    <string name="settings_category_frame_rate">Ρυθμός καρέ</string>
+    <string name="settings_category_sound">Ήχος</string>
+    <string name="settings_category_touch_controls">Χειρισμός αφής</string>
+    <string name="settings_category_graphics">Γραφικά</string>
+    <string name="settings_title_graphics_api">API γραφικών</string>
+    <string name="graphics_api_automatic">Αυτόματα</string>
 </resources>

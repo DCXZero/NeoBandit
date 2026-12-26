@@ -203,7 +203,6 @@ $SYSTEMS.
     <string name="fast_forward_audio_names_lower">Sesi kıs</string>
     <string name="game_menu_fast_forward_speed">Hızlı ileri sarma hızı</string>
     <string name="settings_category_library">Kitaplık</string>
-    <string name="settings_category_saves">Kayıtlar</string>
     <string name="main_folder_not_set">Ayarlanmadı: NeoBandit klasörünün yerini seçin</string>
     <string name="main_folder_setting_title">NeoBandit klasörü</string>
     <string name="main_folder_card_title">NeoBandit klasörü oluştur</string>
@@ -525,7 +524,6 @@ $SYSTEMS.
     <string name="settings_category_appearance">Görünüm</string>
     <string name="settings_category_video_and_sound">Video ve ses</string>
     <string name="settings_category_controls">Kontroller</string>
-    <string name="settings_category_more">Daha fazla</string>
     <string name="cheats_read_failed">Bu oyunun hile dosyası okunamadı. Tekrar deneyin.</string>
     <string name="no_document_picker">Bu cihazda dosya veya klasör seçecek bir uygulama yok.</string>
     <string name="game_toast_save_state_failed">Şu anda durum kaydedilemiyor</string>
@@ -540,4 +538,16 @@ $SYSTEMS.
     <string name="game_menu_restart_message">Oyun yeniden başlar. Kaydetmediğiniz her şey kaybolur.</string>
     <string name="core_settings_delete_shader_cache">Gölgelendirici önbelleğini sil</string>
     <string name="core_settings_shader_cache_empty">Boş</string>
+    <string name="title_all_games">Tüm oyunlar</string>
+    <string name="settings_category_start">Uygulama açılırken</string>
+    <string name="settings_category_updates">Güncellemeler</string>
+    <string name="settings_category_artwork">Resimler</string>
+    <string name="settings_category_other_emulators">Diğer emülatörlerden</string>
+    <string name="settings_category_picture">Görüntü</string>
+    <string name="settings_category_frame_rate">Kare hızı</string>
+    <string name="settings_category_sound">Ses</string>
+    <string name="settings_category_touch_controls">Dokunmatik kontroller</string>
+    <string name="settings_category_graphics">Grafik</string>
+    <string name="settings_title_graphics_api">Grafik API\'si</string>
+    <string name="graphics_api_automatic">Otomatik</string>
 </resources>

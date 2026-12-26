@@ -57,10 +57,15 @@ import com.swordfish.lemuroid.app.mobile.feature.settings.bios.BiosSettingsViewM
 import com.swordfish.lemuroid.app.mobile.feature.settings.cores.CoreSettingsScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.fastforward.FastForwardSettingsScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.fastforward.TouchButtonsSettingsScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.general.ControlsSettingsScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.CoreDownloads
+import com.swordfish.lemuroid.app.mobile.feature.settings.general.GamesSettingsScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.general.GeneralSettingsScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.general.LibrarySettingsScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.LocalCoreDownloads
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.SettingsScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.SettingsViewModel
+import com.swordfish.lemuroid.app.mobile.feature.settings.general.VideoAndSoundSettingsScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.inputdevices.InputDevicesSettingsScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.inputdevices.InputDevicesSettingsViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.savesync.SaveSyncSettingsScreen
@@ -390,13 +395,22 @@ class MainActivity :
                     composable(MainRoute.SETTINGS) {
                         SettingsScreen(
                             modifier = Modifier.padding(padding),
+                            isSaveSyncSupported = saveSyncManager.isSupported(),
+                            navController = navController,
+                        )
+                    }
+                    composable(MainRoute.SETTINGS_GENERAL) {
+                        GeneralSettingsScreen(modifier = Modifier.padding(padding), navController = navController)
+                    }
+                    composable(MainRoute.SETTINGS_LIBRARY) {
+                        LibrarySettingsScreen(
+                            modifier = Modifier.padding(padding),
                             viewModel =
                                 viewModel(
                                     factory =
                                         SettingsViewModel.Factory(
                                             applicationContext,
                                             settingsInteractor,
-                                            saveSyncManager,
                                             FlowSharedPreferences(
                                                 SharedPreferencesHelper.getLegacySharedPreferences(
                                                     applicationContext,
@@ -406,6 +420,15 @@ class MainActivity :
                                 ),
                             navController = navController,
                         )
+                    }
+                    composable(MainRoute.SETTINGS_VIDEO) {
+                        VideoAndSoundSettingsScreen(modifier = Modifier.padding(padding), navController = navController)
+                    }
+                    composable(MainRoute.SETTINGS_GAMES) {
+                        GamesSettingsScreen(modifier = Modifier.padding(padding), navController = navController)
+                    }
+                    composable(MainRoute.SETTINGS_CONTROLS) {
+                        ControlsSettingsScreen(modifier = Modifier.padding(padding), navController = navController)
                     }
                     composable(MainRoute.SETTINGS_ADVANCED) {
                         AdvancedSettingsScreen(

@@ -203,7 +203,6 @@
     <string name="fast_forward_audio_names_lower">Lägre volym</string>
     <string name="game_menu_fast_forward_speed">Snabbspolningshastighet</string>
     <string name="settings_category_library">Bibliotek</string>
-    <string name="settings_category_saves">Sparfiler</string>
     <string name="main_folder_not_set">Inte vald: välj var NeoBandit-mappen ska ligga</string>
     <string name="main_folder_setting_title">NeoBandit-mappen</string>
     <string name="main_folder_card_title">Skapa NeoBandit-mappen</string>
@@ -524,7 +523,6 @@
     <string name="settings_category_appearance">Utseende</string>
     <string name="settings_category_video_and_sound">Video och ljud</string>
     <string name="settings_category_controls">Kontroller</string>
-    <string name="settings_category_more">Mer</string>
     <string name="cheats_read_failed">Det gick inte att läsa spelets fuskfil. Försök igen.</string>
     <string name="no_document_picker">Den här enheten har ingen app för att välja filer eller mappar.</string>
     <string name="game_toast_save_state_failed">Kan inte spara ett tillstånd nu</string>
@@ -539,4 +537,16 @@
     <string name="game_menu_restart_message">Spelet startar om. Allt du inte har sparat går förlorat.</string>
     <string name="core_settings_delete_shader_cache">Ta bort shadercache</string>
     <string name="core_settings_shader_cache_empty">Tom</string>
+    <string name="title_all_games">Alla spel</string>
+    <string name="settings_category_start">När appen startar</string>
+    <string name="settings_category_updates">Uppdateringar</string>
+    <string name="settings_category_artwork">Bilder</string>
+    <string name="settings_category_other_emulators">Från andra emulatorer</string>
+    <string name="settings_category_picture">Bild</string>
+    <string name="settings_category_frame_rate">Bildfrekvens</string>
+    <string name="settings_category_sound">Ljud</string>
+    <string name="settings_category_touch_controls">Pekkontroller</string>
+    <string name="settings_category_graphics">Grafik</string>
+    <string name="settings_title_graphics_api">Grafik-API</string>
+    <string name="graphics_api_automatic">Automatiskt</string>
 </resources>

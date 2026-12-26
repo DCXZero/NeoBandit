@@ -202,7 +202,6 @@
     <string name="fast_forward_audio_names_lower">Leiser</string>
     <string name="game_menu_fast_forward_speed">Vorspul-Geschwindigkeit</string>
     <string name="settings_category_library">Bibliothek</string>
-    <string name="settings_category_saves">Spielstände</string>
     <string name="main_folder_not_set">Nicht festgelegt: wähle, wo der NeoBandit-Ordner liegen soll</string>
     <string name="main_folder_setting_title">NeoBandit-Ordner</string>
     <string name="main_folder_card_title">NeoBandit-Ordner erstellen</string>
@@ -524,7 +523,6 @@
     <string name="settings_category_appearance">Darstellung</string>
     <string name="settings_category_video_and_sound">Video und Ton</string>
     <string name="settings_category_controls">Steuerung</string>
-    <string name="settings_category_more">Mehr</string>
     <string name="cheats_read_failed">Die Cheat-Datei dieses Spiels konnte nicht gelesen werden. Versuche es erneut.</string>
     <string name="no_document_picker">Dieses Gerät hat keine App zum Auswählen von Dateien oder Ordnern.</string>
     <string name="game_toast_save_state_failed">Spielstand kann gerade nicht gespeichert werden</string>
@@ -539,4 +537,16 @@
     <string name="game_menu_restart_message">Das Spiel startet neu. Alles, was du nicht gespeichert hast, geht verloren.</string>
     <string name="core_settings_delete_shader_cache">Shader-Cache löschen</string>
     <string name="core_settings_shader_cache_empty">Leer</string>
+    <string name="title_all_games">Alle Spiele</string>
+    <string name="settings_category_start">Beim Start der App</string>
+    <string name="settings_category_updates">Updates</string>
+    <string name="settings_category_artwork">Bilder</string>
+    <string name="settings_category_other_emulators">Von anderen Emulatoren</string>
+    <string name="settings_category_picture">Bild</string>
+    <string name="settings_category_frame_rate">Bildrate</string>
+    <string name="settings_category_sound">Ton</string>
+    <string name="settings_category_touch_controls">Touch-Steuerung</string>
+    <string name="settings_category_graphics">Grafik</string>
+    <string name="settings_title_graphics_api">Grafik-API</string>
+    <string name="graphics_api_automatic">Automatisch</string>
 </resources>

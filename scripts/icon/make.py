@@ -1,6 +1,9 @@
 """
-Makes every icon of the app from the pictures in this folder: python3 scripts/icon/make.py
-The banners (ic_banner.png, and tvBanner.png and featureGraphic.png for the store) are pictures of their own.
+Makes every icon and banner of the app from the three pictures in this folder: python3 scripts/icon/make.py
+  head.webp   the head alone, with its glow on a transparent background
+  icon.jpg    the same head on its background
+  banner.jpg  the head and the name
+Debug builds have an icon of their own (red, in src/debug), which this doesn't touch.
 Needs Pillow, numpy and scipy.
 """
 import io, os, struct
@@ -8,75 +11,146 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 
-HERE=os.path.dirname(os.path.abspath(__file__))+'/'
-ROOT=os.path.normpath(HERE+'../..')+'/'
+HERE = os.path.dirname(os.path.abspath(__file__)) + '/'
+ROOT = os.path.normpath(HERE + '../..') + '/'
+APP = ROOT + 'modules/lemuroid-app/src/main/'
+rng = np.random.default_rng(1)
 
-from scipy import ndimage as nd
-img=np.array(Image.open(HERE+'raccoon-android.jpg').convert('RGB')).astype(float)
-# The head, outline included: raccoon-small.png is the same drawing cut out, 711 pixels wide at (156, 215 - 57).
-s=np.zeros((1024,1024),bool); cut=np.array(Image.open(HERE+'raccoon-small.png').getchannel('A'))>127
-s[158:158+cut.shape[0],156:156+cut.shape[1]]=cut
-# smooth background: fitted where there's neither head nor glow
-N=1024; yy,xx=np.mgrid[0:N,0:N]/N-.5; far=nd.distance_transform_edt(~s)>95
-centers=[(i,j) for i in np.linspace(-.6,.6,6) for j in np.linspace(-.6,.6,6)]
-def basis(x,y): return np.stack([np.ones_like(x)]+[np.exp(-((x-c)**2+(y-r)**2)/(2*.27**2)) for r,c in centers],-1)
-sel=np.zeros_like(far); sel[::8,::8]=True; sel&=far
-B=basis(xx[sel],yy[sel]); L=1e-1*np.eye(B.shape[1]); L[0,0]=0
-C=np.linalg.solve(B.T@B+L,B.T@img[sel])
-bg=np.clip(basis(xx,yy)@C,0,255)
-# head opaque, glow as what it adds to the background
-diff=np.clip(img-bg,0,None); d=nd.distance_transform_edt(~s)
-ga=diff.max(-1)/255*np.clip((140-d)/60,0,1); ga=np.where(ga<.012,0,ga)
-soft=np.clip(nd.gaussian_filter(s.astype(float),1.2),0,1)
-al=soft+(1-soft)*ga
-glow=diff/np.maximum(diff.max(-1,keepdims=True),1)*255
-col=(img*soft[...,None]+glow*((1-soft)*ga)[...,None])/np.maximum(al,1e-6)[...,None]
-fg=np.dstack([col,al*255])
-F=Image.fromarray(np.clip(fg,0,255).round().astype('uint8'),'RGBA')
-# dither: no bands in the dark gradient
-rng=np.random.default_rng(1)
-def picture(x): return Image.fromarray(np.clip(x+rng.uniform(-.5,.5,x.shape),0,255).round().astype('uint8'),'RGB')
-BG=picture(bg)
-debug=np.dstack([bg.max(-1)*1.9+20,bg.min(-1)*.5,bg.min(-1)*.6+4]); DB=picture(debug)
-# themed icon: the light parts
-lum=nd.gaussian_filter(img@[.3,.59,.11],.8); inside=nd.gaussian_filter(nd.binary_erosion(s,iterations=9).astype(float),1.5)
-M=np.zeros((N,N,4)); M[...,3]=np.clip((lum-34)/22,0,1)*inside*255; MONO=Image.fromarray(M.round().astype('uint8'),'RGBA')
-K=.945; cy=525
-def layer(i,size,k=K):  # head on the 108dp canvas, centred
-    w=round(N*k*2); big=Image.new('RGBA',(N*2,N*2)); big.alpha_composite(i,(N//2,N//2+(512-cy)))
-    c=N; h=N/2/k; return big.crop((round(c-h),round(c-h),round(c+h),round(c+h))).resize((size,size),Image.LANCZOS)
-def full(b,size,k=K):
-    o=b.convert('RGBA').resize((size*2,size*2),Image.LANCZOS); o.alpha_composite(layer(F,size*2,k)); return o.resize((size,size),Image.LANCZOS)
-def visible(b,size,shape,k=K):
-    o=full(b,1296,k).crop((216,216,1080,1080)); m=Image.new('L',(864*2,)*2); q=ImageDraw.Draw(m)
-    if shape=='round': q.ellipse((8,8,1719,1719),fill=255)
-    elif shape=='square': q.rounded_rectangle((8,8,1719,1719),330,fill=255)
-    else: q.rectangle((0,0,1728,1728),fill=255)
-    o.putalpha(m.resize(o.size,Image.LANCZOS)); return o.resize((size,size),Image.LANCZOS)
-R=ROOT+'modules/lemuroid-app/src/'
-def save(i,p,**k): os.makedirs(os.path.dirname(p),exist_ok=True); i.save(p,**k)
-for q,m in (('mdpi',1),('hdpi',1.5),('xhdpi',2),('xxhdpi',3),('xxxhdpi',4)):
-    c=round(108*m); l=round(48*m)
-    save(layer(F,c),f'{R}main/res/drawable-{q}/lemuroid_launcher_foreground.webp',lossless=True,method=6)
-    save(layer(MONO,c),f'{R}main/res/drawable-{q}/lemuroid_launcher_monochrome.webp',lossless=True,method=6)
-    for v,b in (('main',BG),('debug',DB)):
-        d=f'{R}{v}/res/mipmap-{q}/lemuroid_launcher'
-        save(b.resize((c,c),Image.LANCZOS),d+'_background.png',optimize=True)
-        save(visible(b,l,'square'),d+'.png',optimize=True); save(visible(b,l,'round'),d+'_round.png',optimize=True)
-store=visible(BG,512,'full').convert('RGB')
-save(store,R+'main/lemuroid_launcher-web.png',optimize=True); save(store,ROOT+'fastlane/metadata/android/en-US/images/icon.png',optimize=True)
-save(visible(BG,160,'full').convert('RGB'),R+'main/res/mipmap-xhdpi/lemuroid_tv_channel.png',optimize=True)
+
+def save(image, path, **options):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    image.save(path, **options)
+
+
+def picture(pixels, mode='RGB'):  # dithered: no bands in the dark gradients
+    return Image.fromarray(np.clip(pixels + rng.uniform(-.5, .5, pixels.shape), 0, 255).round().astype('uint8'), mode)
+
+
+# The head. Its glow is cut by the picture's edges, so it fades out before them; faint specks go too.
+head = np.array(Image.open(HERE + 'head.webp')).astype(float)
+size = head.shape[0]
+solid = nd.binary_fill_holes(head[..., 3] >= 128)
+top, left = [np.where(solid.any(1 - axis))[0][0] for axis in (0, 1)]
+bottom, right = [np.where(solid.any(1 - axis))[0][-1] + 1 for axis in (0, 1)]
+away = nd.distance_transform_edt(~solid)
+border = np.minimum.reduce(np.meshgrid(*[np.minimum(np.arange(size), size - 1 - np.arange(size))] * 2))
+glow = head[..., 3] * np.clip(border / 12, 0, 1) * np.clip((110 - away) / 40, 0, 1)
+glow[(away > 0) & (glow < 5)] = 0
+head[..., 3] = np.where(solid, head[..., 3], glow)
+flat = head.copy()  # without the glow: small sizes, where it only blurs
+flat[..., 3] = np.where(away <= 1, head[..., 3], 0)
+HEAD, FLAT = [Image.fromarray(x.round().astype('uint8'), 'RGBA') for x in (head, flat)]
+
+
+def fitted(image, margin):  # a square with the head as wide as it fits
+    side = right - left + 2 * margin
+    x, y = (left + right - side) // 2, (top + bottom - side) // 2
+    out = Image.new('RGBA', (side, side))
+    out.paste(image, (-x, -y))
+    return out
+
+
+# The background without the head: where the head and its glow were, the colours around them, blended.
+SCALE, X, Y = .7266, 140.3, 139.5  # where head.webp is in icon.jpg
+whole = np.array(Image.open(HERE + 'icon.jpg').convert('RGB')).astype(float)
+N = whole.shape[0]
+at = np.linspace(0, N - 1, N)
+place = lambda c, o: (c - o) / SCALE
+there = nd.map_coordinates(solid.astype(float), np.meshgrid(place(at, Y), place(at, X), indexing='ij'), order=1) > .5
+off = nd.distance_transform_edt(~there)
+known = off > 60
+blur = lambda x: nd.gaussian_filter(x, 70, truncate=8)
+sums = blur(known.astype(float))
+smooth = np.stack([blur(whole[..., i] * known) / np.maximum(sums, 1e-6) for i in range(3)], -1)
+keep = np.clip((off - 25) / 45, 0, 1)[..., None]
+# The picture is 80 of the 108 units, so that its lines show; the rest, only seen when the icon moves, mirrors it.
+BACK = picture(np.pad(whole * keep + smooth * (1 - keep), [(round(N * 14 / 80),) * 2] * 2 + [(0, 0)], 'reflect'))
+
+# Android's icon is 108 units wide and shows the 72 in the middle, cut to any shape. The head fills the
+# circle, the smallest of those shapes, without touching its edge.
+edge = np.argwhere(solid & ~nd.binary_erosion(solid)).astype(float)
+centre = edge.mean(0)
+for i in range(1, 20000):  # smallest circle around the head
+    far = edge[np.argmax(((edge - centre)**2).sum(1))]
+    centre += (far - centre) / (i + 1)
+radius = np.sqrt(((edge - centre)**2).sum(1).max())
+CIRCLE = 34.6  # of 36
+
+
+def layer(image, pixels, around=centre, unit=None):  # on the 108 units
+    unit = unit or radius / CIRCLE  # pixels of the drawing in one unit
+    half = 54 * unit
+    big = Image.new('RGBA', (round(2 * half),) * 2)
+    big.paste(image, (round(half - around[1]), round(half - around[0])))
+    return big.resize((pixels, pixels), Image.LANCZOS)
+
+
+# The coloured icon again as one shape: the light parts, for themed icons.
+light = nd.gaussian_filter(head[..., :3] @ [.3, .59, .11], 1)
+inside = nd.gaussian_filter(nd.binary_erosion(solid, iterations=14).astype(float), 2)
+mono = np.zeros((size, size, 4))
+mono[..., 3] = np.clip((light - 36) / 24, 0, 1) * inside * 255
+MONO = Image.fromarray(mono.round().astype('uint8'), 'RGBA')
+
+
+def visible(pixels, shape, around=centre, unit=None):  # the 72 units, cut to a shape
+    out = BACK.convert('RGBA').resize((1296, 1296), Image.LANCZOS)
+    out.alpha_composite(layer(HEAD, 1296, around, unit))
+    out = out.crop((216, 216, 1080, 1080))
+    mask = Image.new('L', (1728, 1728))
+    draw = ImageDraw.Draw(mask)
+    if shape == 'round': draw.ellipse((8, 8, 1719, 1719), fill=255)
+    elif shape == 'square': draw.rounded_rectangle((8, 8, 1719, 1719), 330, fill=255)
+    else: draw.rectangle((0, 0, 1728, 1728), fill=255)
+    out.putalpha(mask.resize(out.size, Image.LANCZOS))
+    return out.resize((pixels, pixels), Image.LANCZOS)
+
+
+middle = np.array([(top + bottom) / 2, (left + right) / 2])
+wide = (right - left) / 66  # in squares, 3 units of room on each side
+
+for name, scale in (('mdpi', 1), ('hdpi', 1.5), ('xhdpi', 2), ('xxhdpi', 3), ('xxxhdpi', 4)):
+    whole_size, shown = round(108 * scale), round(48 * scale)
+    for image, kind in ((HEAD, 'foreground'), (MONO, 'monochrome')):
+        save(layer(image, whole_size), f'{APP}res/drawable-{name}/lemuroid_launcher_{kind}.webp', lossless=True, method=6)
+    path = f'{APP}res/mipmap-{name}/lemuroid_launcher'
+    save(BACK.resize((whole_size,) * 2, Image.LANCZOS), path + '_background.png', optimize=True)
+    save(visible(shown, 'square', middle, wide), path + '.png', optimize=True)
+    save(visible(shown, 'round'), path + '_round.png', optimize=True)
+store = visible(512, 'full', middle, wide).convert('RGB')
+IMAGES = ROOT + 'fastlane/metadata/android/en-US/images/'
+save(store, APP + 'lemuroid_launcher-web.png', optimize=True)
+save(store, IMAGES + 'icon.png', optimize=True)
+save(visible(160, 'full', middle, wide).convert('RGB'), APP + 'res/mipmap-xhdpi/lemuroid_tv_channel.png', optimize=True)
+
+# Banners: Android TV's home screen, Google Play's TV banner and feature graphic, and the picture of links to the website.
+banner = Image.open(HERE + 'banner.jpg').convert('RGB')
+W, H = banner.size
+save(banner.resize((320, 180), Image.LANCZOS), APP + 'res/mipmap-xhdpi/ic_banner.png', optimize=True)
+save(banner.resize((1280, 720), Image.LANCZOS), IMAGES + 'tvBanner.png', optimize=True)
+tall = W * 500 / 1024
+save(banner.resize((1024, 500), Image.LANCZOS, box=(0, (H - tall) / 2, W, (H + tall) / 2)), IMAGES + 'featureGraphic.png', optimize=True)
+tall = W * 630 / 1200
+save(banner.resize((1200, 630), Image.LANCZOS, box=(0, (H - tall) / 2, W, (H + tall) / 2)), ROOT + 'docs/assets/banner.jpg', quality=90)
+
 # The website's: rounded, to go on its dark pages.
-for n,z in (('favicon',64),('icon-192',192),('icon',512)): save(visible(BG,z,'square'),f'{ROOT}docs/assets/{n}.png',optimize=True)
+for name, pixels in (('favicon', 64), ('icon-192', 192), ('icon', 512)):
+    save(visible(pixels, 'square', middle, wide), f'{ROOT}docs/assets/{name}.png', optimize=True)
 
-# Windows and Linux: transparent, without the glow in the small sizes, where it only blurs.
-if os.path.isdir(ROOT+'desktop'):
-    glow,small=Image.open(HERE+'raccoon.png'),Image.open(HERE+'raccoon-small.png')
-    fit=lambda i,z:i.resize((z,z),Image.LANCZOS)
-    fit(glow,256).save(ROOT+'desktop/resources/app.png',optimize=True)
-    data=[]
-    for z in (16,20,24,32,40,48,64,128,256):
-        b=io.BytesIO(); fit(small if z<=32 else glow,z).save(b,'PNG',optimize=True); data.append((z,b.getvalue()))
-    o=struct.pack('<HHH',0,1,len(data)); at=6+16*len(data)
-    for z,b in data: o+=struct.pack('<BBBBHHII',z%256,z%256,0,0,1,32,len(b),at); at+=len(b)
-    open(ROOT+'desktop/src/windows/neobandit.ico','wb').write(o+b''.join(b for _,b in data))
+# Windows and Linux: transparent, the head from side to side.
+if os.path.isdir(ROOT + 'desktop'):
+    def drawn(pixels):
+        return (fitted(FLAT, 2) if pixels <= 48 else fitted(HEAD, 12)).resize((pixels, pixels), Image.LANCZOS)
+    save(drawn(256), ROOT + 'desktop/resources/app.png', optimize=True)
+    data = []
+    for pixels in (16, 20, 24, 32, 40, 48, 64, 128, 256):
+        out = io.BytesIO()
+        drawn(pixels).save(out, 'PNG', optimize=True)
+        data.append((pixels, out.getvalue()))
+    ico = struct.pack('<HHH', 0, 1, len(data))
+    start = 6 + 16 * len(data)
+    for pixels, png in data:
+        ico += struct.pack('<BBBBHHII', pixels % 256, pixels % 256, 0, 0, 1, 32, len(png), start)
+        start += len(png)
+    with open(ROOT + 'desktop/src/windows/neobandit.ico', 'wb') as file:
+        file.write(ico + b''.join(png for _, png in data))

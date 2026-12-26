@@ -201,7 +201,6 @@
     <string name="fast_forward_audio_names_lower">خفض الصوت</string>
     <string name="game_menu_fast_forward_speed">سرعة التقديم السريع</string>
     <string name="settings_category_library">المكتبة</string>
-    <string name="settings_category_saves">الحفظ</string>
     <string name="main_folder_not_set">غير محدد: اختر مكان مجلد NeoBandit</string>
     <string name="main_folder_setting_title">مجلد NeoBandit</string>
     <string name="main_folder_card_title">إنشاء مجلد NeoBandit</string>
@@ -527,7 +526,6 @@
     <string name="settings_category_appearance">المظهر</string>
     <string name="settings_category_video_and_sound">الفيديو والصوت</string>
     <string name="settings_category_controls">التحكم</string>
-    <string name="settings_category_more">المزيد</string>
     <string name="cheats_read_failed">تعذّرت قراءة ملف الغش لهذه اللعبة. حاول مرة أخرى.</string>
     <string name="no_document_picker">لا يحتوي هذا الجهاز على تطبيق لاختيار الملفات أو المجلدات.</string>
     <string name="game_toast_save_state_failed">لا يمكن حفظ حالة الآن</string>
@@ -542,4 +540,16 @@
     <string name="game_menu_restart_message">ستبدأ اللعبة من جديد، وسيُفقد كل ما لم تحفظه.</string>
     <string name="core_settings_delete_shader_cache">حذف ذاكرة التظليل المؤقتة</string>
     <string name="core_settings_shader_cache_empty">فارغة</string>
+    <string name="title_all_games">كل الألعاب</string>
+    <string name="settings_category_start">عند بدء التطبيق</string>
+    <string name="settings_category_updates">التحديثات</string>
+    <string name="settings_category_artwork">الصور الفنية</string>
+    <string name="settings_category_other_emulators">من محاكيات أخرى</string>
+    <string name="settings_category_picture">الصورة</string>
+    <string name="settings_category_frame_rate">معدل الإطارات</string>
+    <string name="settings_category_sound">الصوت</string>
+    <string name="settings_category_touch_controls">أزرار اللمس</string>
+    <string name="settings_category_graphics">الرسوميات</string>
+    <string name="settings_title_graphics_api">واجهة الرسوميات</string>
+    <string name="graphics_api_automatic">تلقائي</string>
 </resources>

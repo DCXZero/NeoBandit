@@ -184,7 +184,6 @@
     <string name="fast_forward_audio_names_lower">Giảm âm lượng</string>
     <string name="game_menu_fast_forward_speed">Tốc độ tua nhanh</string>
     <string name="settings_category_library">Thư viện</string>
-    <string name="settings_category_saves">Dữ liệu lưu</string>
     <string name="main_folder_not_set">Chưa đặt: hãy chọn nơi đặt thư mục NeoBandit</string>
     <string name="main_folder_setting_title">Thư mục NeoBandit</string>
     <string name="main_folder_card_title">Tạo thư mục NeoBandit</string>
@@ -521,7 +520,6 @@
     <string name="settings_category_appearance">Giao diện</string>
     <string name="settings_category_video_and_sound">Hình ảnh và âm thanh</string>
     <string name="settings_category_controls">Điều khiển</string>
-    <string name="settings_category_more">Thêm</string>
     <string name="cheats_read_failed">Không thể đọc tệp mã gian lận của trò chơi này. Hãy thử lại.</string>
     <string name="no_document_picker">Thiết bị này không có ứng dụng để chọn tệp hoặc thư mục.</string>
     <string name="game_toast_save_state_failed">Không thể lưu trạng thái lúc này</string>
@@ -536,4 +534,16 @@
     <string name="game_menu_restart_message">Trò chơi sẽ bắt đầu lại. Mọi thứ bạn chưa lưu sẽ bị mất.</string>
     <string name="core_settings_delete_shader_cache">Xóa bộ nhớ đệm shader</string>
     <string name="core_settings_shader_cache_empty">Trống</string>
+    <string name="title_all_games">Tất cả trò chơi</string>
+    <string name="settings_category_start">Khi mở ứng dụng</string>
+    <string name="settings_category_updates">Cập nhật</string>
+    <string name="settings_category_artwork">Hình minh họa</string>
+    <string name="settings_category_other_emulators">Từ trình giả lập khác</string>
+    <string name="settings_category_picture">Hình</string>
+    <string name="settings_category_frame_rate">Tốc độ khung hình</string>
+    <string name="settings_category_sound">Âm thanh</string>
+    <string name="settings_category_touch_controls">Nút cảm ứng</string>
+    <string name="settings_category_graphics">Đồ họa</string>
+    <string name="settings_title_graphics_api">API đồ họa</string>
+    <string name="graphics_api_automatic">Tự động</string>
 </resources>

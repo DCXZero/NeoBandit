@@ -202,7 +202,6 @@
     <string name="fast_forward_audio_names_lower">Lavere lydstyrke</string>
     <string name="game_menu_fast_forward_speed">Hastighed for hurtig fremspoling</string>
     <string name="settings_category_library">Bibliotek</string>
-    <string name="settings_category_saves">Gemte spil</string>
     <string name="main_folder_not_set">Ikke valgt: vælg, hvor NeoBandit-mappen skal ligge</string>
     <string name="main_folder_setting_title">NeoBandit-mappen</string>
     <string name="main_folder_card_title">Opret NeoBandit-mappen</string>
@@ -524,7 +523,6 @@
     <string name="settings_category_appearance">Udseende</string>
     <string name="settings_category_video_and_sound">Video og lyd</string>
     <string name="settings_category_controls">Styring</string>
-    <string name="settings_category_more">Mere</string>
     <string name="cheats_read_failed">Kunne ikke læse spillets snydefil. Prøv igen.</string>
     <string name="no_document_picker">Denne enhed har ingen app til at vælge filer eller mapper.</string>
     <string name="game_toast_save_state_failed">Kan ikke gemme en tilstand nu</string>
@@ -539,4 +537,16 @@
     <string name="game_menu_restart_message">Spillet starter forfra. Alt, du ikke har gemt, går tabt.</string>
     <string name="core_settings_delete_shader_cache">Slet shadercache</string>
     <string name="core_settings_shader_cache_empty">Tom</string>
+    <string name="title_all_games">Alle spil</string>
+    <string name="settings_category_start">Når appen starter</string>
+    <string name="settings_category_updates">Opdateringer</string>
+    <string name="settings_category_artwork">Billeder</string>
+    <string name="settings_category_other_emulators">Fra andre emulatorer</string>
+    <string name="settings_category_picture">Billede</string>
+    <string name="settings_category_frame_rate">Billedhastighed</string>
+    <string name="settings_category_sound">Lyd</string>
+    <string name="settings_category_touch_controls">Touch-styring</string>
+    <string name="settings_category_graphics">Grafik</string>
+    <string name="settings_title_graphics_api">Grafik-API</string>
+    <string name="graphics_api_automatic">Automatisk</string>
 </resources>

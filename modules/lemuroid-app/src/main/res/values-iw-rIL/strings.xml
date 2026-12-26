@@ -147,7 +147,6 @@
     <string name="fast_forward_audio_names_lower">עוצמה נמוכה יותר</string>
     <string name="game_menu_fast_forward_speed">מהירות הרצה מהירה</string>
     <string name="settings_category_library">ספרייה</string>
-    <string name="settings_category_saves">שמירות</string>
     <string name="main_folder_not_set">לא הוגדרה: יש לבחור היכן תהיה תיקיית NeoBandit</string>
     <string name="main_folder_setting_title">תיקיית NeoBandit</string>
     <string name="main_folder_card_title">יצירת תיקיית NeoBandit</string>
@@ -517,7 +516,6 @@
     <string name="settings_category_appearance">מראה</string>
     <string name="settings_category_video_and_sound">וידאו וצליל</string>
     <string name="settings_category_controls">שליטה</string>
-    <string name="settings_category_more">עוד</string>
     <string name="cheats_read_failed">לא ניתן לקרוא את קובץ הצ\'יטים של המשחק. נסה שוב.</string>
     <string name="no_document_picker">אין במכשיר הזה אפליקציה לבחירת קבצים או תיקיות.</string>
     <string name="game_toast_save_state_failed">לא ניתן לשמור מצב כעת</string>
@@ -532,4 +530,16 @@
     <string name="game_menu_restart_message">המשחק יתחיל מחדש. כל מה שלא שמרת יאבד.</string>
     <string name="core_settings_delete_shader_cache">מחיקת מטמון ההצללות</string>
     <string name="core_settings_shader_cache_empty">ריק</string>
+    <string name="title_all_games">כל המשחקים</string>
+    <string name="settings_category_start">בהפעלת האפליקציה</string>
+    <string name="settings_category_updates">עדכונים</string>
+    <string name="settings_category_artwork">תמונות משחק</string>
+    <string name="settings_category_other_emulators">מאמולטורים אחרים</string>
+    <string name="settings_category_picture">תמונה</string>
+    <string name="settings_category_frame_rate">קצב פריימים</string>
+    <string name="settings_category_sound">קול</string>
+    <string name="settings_category_touch_controls">פקדי מגע</string>
+    <string name="settings_category_graphics">גרפיקה</string>
+    <string name="settings_title_graphics_api">API גרפי</string>
+    <string name="graphics_api_automatic">אוטומטי</string>
 </resources>

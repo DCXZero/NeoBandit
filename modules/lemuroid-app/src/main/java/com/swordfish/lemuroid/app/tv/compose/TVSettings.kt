@@ -43,7 +43,6 @@ import androidx.compose.material.icons.filled.Gamepad
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.PictureInPicture
 import androidx.compose.material.icons.filled.PlayArrow
@@ -56,6 +55,7 @@ import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.filled.Vibration
+import androidx.compose.material.icons.filled.VideogameAsset
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -132,12 +132,13 @@ private enum class TVSettingsCategory(
     val label: Int,
     val icon: ImageVector,
 ) {
+    GENERAL(R.string.settings_category_general, Icons.Filled.Tune),
     LIBRARY(R.string.settings_category_library, Icons.Filled.Apps),
-    APPEARANCE(R.string.settings_category_appearance, Icons.Filled.Palette),
     VIDEO_AND_SOUND(R.string.settings_category_video_and_sound, Icons.Filled.Tv),
-    SAVES(R.string.settings_category_saves, Icons.Filled.Save),
+    GAMES(R.string.title_games, Icons.Filled.VideogameAsset),
     CONTROLS(R.string.settings_category_controls, Icons.Filled.SportsEsports),
-    MORE(R.string.settings_category_more, Icons.Filled.MoreHoriz),
+    CLOUD_SAVES(R.string.settings_title_save_sync, Icons.Filled.Cloud),
+    ABOUT(R.string.settings_title_about, Icons.Filled.Info),
 }
 
 /** A setting with a few options, chosen in a dialog. */
@@ -165,7 +166,7 @@ internal fun SettingsScreen(
     actions: TVActions,
 ) {
     var choice by remember { mutableStateOf<TVChoice?>(null) }
-    var category by rememberSaveable { mutableStateOf(TVSettingsCategory.LIBRARY) }
+    var category by rememberSaveable { mutableStateOf(TVSettingsCategory.GENERAL) }
     var inRows by remember { mutableStateOf(false) }
     val categories = remember { TVSettingsCategory.entries.associateWith { FocusRequester() } }
     val focusManager = LocalFocusManager.current
@@ -201,7 +202,11 @@ internal fun SettingsScreen(
                     }.focusGroup(),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            TVSettingsCategory.entries.forEach { each ->
+            val shown =
+                TVSettingsCategory.entries.filter {
+                    it != TVSettingsCategory.CLOUD_SAVES || actions.saveSyncManager.isSupported()
+                }
+            shown.forEach { each ->
                 CategoryRow(
                     each,
                     selected = each == category,
@@ -279,6 +284,51 @@ private fun LazyListScope.settingsRows(
     onChoice: (TVChoice) -> Unit,
 ) {
     when (category) {
+        TVSettingsCategory.GENERAL -> {
+            item("theme") { ThemeRow(onChoice) }
+            item("color") { ThemeColorRow(onChoice) }
+            item("tint") {
+                SwitchRow(
+                    R.string.pref_key_background_tint,
+                    R.string.settings_title_background_tint,
+                    R.string.settings_description_background_tint,
+                    Icons.Filled.Contrast,
+                    default = true,
+                    enabled = !LocalPureBlack.current,
+                )
+            }
+            item("start") {
+                val state =
+                    indexPreferenceState(
+                        R.string.pref_key_start_screen,
+                        "home",
+                        stringListResource(R.array.tv_start_screen_values),
+                    )
+                ChoiceRow(
+                    stringResource(R.string.settings_title_start_screen),
+                    stringListResource(R.array.tv_start_screen_display_names),
+                    state.value,
+                    Icons.Filled.Home,
+                    onChoice,
+                ) { state.value = it }
+            }
+            item("last") {
+                SwitchRow(
+                    R.string.pref_key_open_last_game,
+                    R.string.settings_title_open_last_game,
+                    R.string.settings_description_open_last_game,
+                    Icons.Filled.PlayArrow,
+                )
+            }
+            item("all") {
+                TVListRow(
+                    stringResource(R.string.tv_all_settings),
+                    { actions.openSettings(null) },
+                    icon = Icons.Filled.Tune,
+                )
+            }
+        }
+
         TVSettingsCategory.LIBRARY -> {
             item("rescan") {
                 // One row that changes, not two: the focus stays on it when the scan starts or ends.
@@ -308,44 +358,6 @@ private fun LazyListScope.settingsRows(
                     { actions.openSettings(MainRoute.SETTINGS_DOWNLOADS) },
                     supporting = stringResource(R.string.downloads_description),
                     icon = Icons.Filled.Download,
-                )
-            }
-        }
-
-        TVSettingsCategory.APPEARANCE -> {
-            item("last") {
-                SwitchRow(
-                    R.string.pref_key_open_last_game,
-                    R.string.settings_title_open_last_game,
-                    R.string.settings_description_open_last_game,
-                    Icons.Filled.PlayArrow,
-                )
-            }
-            item("start") {
-                val state =
-                    indexPreferenceState(
-                        R.string.pref_key_start_screen,
-                        "home",
-                        stringListResource(R.array.tv_start_screen_values),
-                    )
-                ChoiceRow(
-                    stringResource(R.string.settings_title_start_screen),
-                    stringListResource(R.array.tv_start_screen_display_names),
-                    state.value,
-                    Icons.Filled.Home,
-                    onChoice,
-                ) { state.value = it }
-            }
-            item("theme") { ThemeRow(onChoice) }
-            item("color") { ThemeColorRow(onChoice) }
-            item("tint") {
-                SwitchRow(
-                    R.string.pref_key_background_tint,
-                    R.string.settings_title_background_tint,
-                    R.string.settings_description_background_tint,
-                    Icons.Filled.Contrast,
-                    default = true,
-                    enabled = !LocalPureBlack.current,
                 )
             }
             item("artwork") {
@@ -413,7 +425,7 @@ private fun LazyListScope.settingsRows(
             }
         }
 
-        TVSettingsCategory.SAVES -> {
+        TVSettingsCategory.GAMES -> {
             item("autosave") {
                 SwitchRow(
                     R.string.pref_key_autosave,
@@ -438,24 +450,20 @@ private fun LazyListScope.settingsRows(
                     onChoice,
                 ) { state.value = it }
             }
-            if (actions.saveSyncManager.isSupported()) {
-                item("cloud") {
-                    TVListRow(
-                        stringResource(R.string.settings_title_save_sync),
-                        { actions.openSettings(MainRoute.SETTINGS_SAVE_SYNC) },
-                        icon = Icons.Filled.Cloud,
+            item("ffspeed") {
+                val state =
+                    indexPreferenceState(
+                        R.string.pref_key_fast_forward_speed,
+                        SettingsManager.DEFAULT_FAST_FORWARD_SPEED,
+                        stringListResource(R.array.pref_key_fast_forward_speed_values),
                     )
-                }
-            }
-            if (actions.saveSyncManager.isSupported() && actions.saveSyncManager.isConfigured()) {
-                item("sync") {
-                    // Never disabled (a disabled row drops the focus): ignored while work is running.
-                    TVListRow(
-                        stringResource(R.string.save_sync),
-                        { if (!home.indexInProgress) SaveSyncWork.enqueueManualWork(actions.appContext) },
-                        icon = Icons.Filled.CloudSync,
-                    )
-                }
+                ChoiceRow(
+                    stringResource(R.string.settings_title_fast_forward_speed),
+                    stringListResource(R.array.pref_key_fast_forward_speed_display_names),
+                    state.value,
+                    Icons.Filled.FastForward,
+                    onChoice,
+                ) { state.value = it }
             }
         }
 
@@ -476,31 +484,29 @@ private fun LazyListScope.settingsRows(
                     default = true,
                 )
             }
-            item("ffspeed") {
-                val state =
-                    indexPreferenceState(
-                        R.string.pref_key_fast_forward_speed,
-                        SettingsManager.DEFAULT_FAST_FORWARD_SPEED,
-                        stringListResource(R.array.pref_key_fast_forward_speed_values),
+        }
+
+        TVSettingsCategory.CLOUD_SAVES -> {
+            item("cloud") {
+                TVListRow(
+                    stringResource(R.string.settings_title_save_sync),
+                    { actions.openSettings(MainRoute.SETTINGS_SAVE_SYNC) },
+                    icon = Icons.Filled.Cloud,
+                )
+            }
+            if (actions.saveSyncManager.isConfigured()) {
+                item("sync") {
+                    // Never disabled (a disabled row drops the focus): ignored while work is running.
+                    TVListRow(
+                        stringResource(R.string.save_sync),
+                        { if (!home.indexInProgress) SaveSyncWork.enqueueManualWork(actions.appContext) },
+                        icon = Icons.Filled.CloudSync,
                     )
-                ChoiceRow(
-                    stringResource(R.string.settings_title_fast_forward_speed),
-                    stringListResource(R.array.pref_key_fast_forward_speed_display_names),
-                    state.value,
-                    Icons.Filled.FastForward,
-                    onChoice,
-                ) { state.value = it }
+                }
             }
         }
 
-        TVSettingsCategory.MORE -> {
-            item("all") {
-                TVListRow(
-                    stringResource(R.string.tv_all_settings),
-                    { actions.openSettings(null) },
-                    icon = Icons.Filled.Tune,
-                )
-            }
+        TVSettingsCategory.ABOUT -> {
             item("about") {
                 TVListRow(
                     stringResource(R.string.settings_title_about),
