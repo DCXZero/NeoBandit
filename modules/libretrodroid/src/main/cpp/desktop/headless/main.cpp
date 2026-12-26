@@ -108,7 +108,7 @@ struct Options {
         "  --frames N             frames to run (default 300)\n"
         "  --size WxH             screen size (default 640x480)\n"
         "  --gles 2|3             OpenGL ES version given to the engine (default 3)\n"
-        "  --shader NAME          default crt lcd sharp cut cut2 cut3 scale2x xbr (default: default)\n"
+        "  --shader NAME          default crt lcd sharp cut cut2 cut3 scale2x (default: default)\n"
         "  --speed N              fast-forward speed (default 1)\n"
         "  --max-fps N            fewer pictures a second, or more in fast-forward; checks how many there are\n"
         "  --new-surface F        before frame F, the screen is made again as after a lost graphics context\n"
@@ -166,7 +166,7 @@ libretrodroid::ShaderManager::Type shaderType(const std::string& name) {
         { "default", Type::SHADER_DEFAULT }, { "crt", Type::SHADER_CRT }, { "lcd", Type::SHADER_LCD },
         { "sharp", Type::SHADER_SHARP }, { "cut", Type::SHADER_UPSCALE_CUT },
         { "cut2", Type::SHADER_UPSCALE_CUT2 }, { "cut3", Type::SHADER_UPSCALE_CUT3 },
-        { "scale2x", Type::SHADER_SCALE2X }, { "xbr", Type::SHADER_XBR },
+        { "scale2x", Type::SHADER_SCALE2X },
     };
     auto it = types.find(name);
     if (it == types.end()) usage(("unknown shader: " + name).c_str());

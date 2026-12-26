@@ -459,9 +459,6 @@
     <string name="core_settings_ds_username">Tên người dùng DS</string>
     <string name="core_settings_ds_username_none">Chưa đặt</string>
     <string name="core_settings_ds_username_description">Tối đa 10 ký tự. Áp dụng ở lần khởi động trò chơi tiếp theo.</string>
-    <string name="video_filter_resolution_message">Bộ lọc video Tự động (CRT, LCD) và HD được làm cho độ phân giải gốc và không đẹp ở độ phân giải cao hơn. Chọn bộ lọc cho %1$s.\nBạn có thể đổi bất cứ lúc nào trong Bộ lọc video.</string>
-    <string name="video_filter_resolution_message_chosen">Bộ lọc video %1$s được làm cho độ phân giải gốc và có thể không đẹp ở độ phân giải cao hơn. Đổi bộ lọc cho %2$s hoặc giữ nguyên.\nBạn có thể đổi bất cứ lúc nào trong Bộ lọc video.</string>
-    <string name="video_filter_keep">Giữ</string>
     <string name="settings_title_app_color">Màu giao diện</string>
     <string name="app_color_wallpaper">Hình nền</string>
     <string name="app_color_wallpaper_vivid">Hình nền (rực rỡ)</string>

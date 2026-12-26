@@ -59,6 +59,26 @@ TEST_CASE("BIOS: no two entries are the same file") {
     }
 }
 
+TEST_CASE("BIOS lists: one of each group, found when any of it is there") {
+    std::string directory = tempDirectory();
+    const auto found = [&](const std::string& file) -> std::optional<bool> {
+        for (const auto& one : bios::listed(directory)) {
+            if (bios::supportedBios()[one.index].libretroFileName == file) return one.found;
+        }
+        return std::nullopt;
+    };
+    CHECK(bios::listed(directory).size() == 34);
+    CHECK(found("scph5501.bin") == false);
+    CHECK(found("neocd/uni-bioscd.rom") == false);
+    CHECK_FALSE(found("scph1001.bin"));
+
+    writeFile(files::join(directory, "scph1001.bin"), "x");
+    CHECK(bios::listed(directory).size() == 34);
+    CHECK(found("scph5501.bin") == true);
+    CHECK(found("scph5500.bin") == false);
+    CHECK_FALSE(found("scph1001.bin"));
+}
+
 TEST_CASE("missing BIOS follow the game's region") {
     const auto* segaCd = catalog::findSystemById("SEGACD");
     REQUIRE(segaCd);

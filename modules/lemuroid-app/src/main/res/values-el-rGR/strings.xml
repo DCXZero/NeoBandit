@@ -461,9 +461,6 @@
     <string name="core_settings_ds_username">Όνομα χρήστη DS</string>
     <string name="core_settings_ds_username_none">Δεν έχει οριστεί</string>
     <string name="core_settings_ds_username_description">Έως 10 χαρακτήρες. Ισχύει την επόμενη φορά που ξεκινά ένα παιχνίδι.</string>
-    <string name="video_filter_resolution_message">Τα φίλτρα βίντεο Αυτόματο (CRT, LCD) και HD είναι φτιαγμένα για την αρχική ανάλυση και δεν φαίνονται καλά σε υψηλότερες. Επιλέξτε το φίλτρο για %1$s.\nΜπορείτε να το αλλάξετε οποτεδήποτε στο Φίλτρο βίντεο.</string>
-    <string name="video_filter_resolution_message_chosen">Το φίλτρο βίντεο %1$s είναι φτιαγμένο για την αρχική ανάλυση και ίσως δεν φαίνεται καλά σε υψηλότερες. Αλλάξτε το φίλτρο για %2$s ή κρατήστε το.\nΜπορείτε να το αλλάξετε οποτεδήποτε στο Φίλτρο βίντεο.</string>
-    <string name="video_filter_keep">Διατήρηση</string>
     <string name="settings_title_app_color">Χρώμα θέματος</string>
     <string name="app_color_wallpaper">Ταπετσαρία</string>
     <string name="app_color_wallpaper_vivid">Ταπετσαρία (έντονο)</string>

@@ -881,7 +881,6 @@ const std::vector<GameSystem>& allSystems() {
                                 {"960x720", "value_scale_3x_720p"},
                             },
                             .description = "setting_description_internal_resolution_reopen",
-                            .raisesResolution = true,
                             .needsRestart = true,
                         },
                         {
@@ -978,7 +977,6 @@ const std::vector<GameSystem>& allSystems() {
                                 {"enabled", "value_scale_2x_480p"},
                             },
                             .description = "setting_description_internal_resolution",
-                            .raisesResolution = true,
                         },
                         {
                             .key = "pcsx_rearmed_show_bios_bootlogo",
@@ -1031,7 +1029,6 @@ const std::vector<GameSystem>& allSystems() {
                                 {"960x544", "value_scale_2x_544p"},
                             },
                             .description = "setting_description_internal_resolution_reopen",
-                            .raisesResolution = true,
                             // With Vulkan. OpenGL changes it at once.
                             .needsRestart = true,
                         },
@@ -1600,7 +1597,6 @@ const std::vector<GameSystem>& allSystems() {
                                 {"1280x960", "value_scale_2x_960p"},
                             },
                             .description = "setting_description_internal_resolution",
-                            .raisesResolution = true,
                         },
                     },
                     .defaultSettings = {
@@ -1819,7 +1815,6 @@ const std::vector<GameSystem>& allSystems() {
                                 {"2", "value_scale_2x_480p"},
                             },
                             .description = "setting_description_internal_resolution",
-                            .raisesResolution = true,
                         },
                     },
                     // Azahar (Citra's successor). It picks Vulkan on Android by default;

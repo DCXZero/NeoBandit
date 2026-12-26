@@ -33,7 +33,7 @@ static void print(const libretrodroid::ShaderSource& shader) {
 }
 
 int main() {
-    for (int type = 0; type <= int(ShaderManager::Type::SHADER_XBR); type++) {
+    for (int type = 0; type <= int(ShaderManager::Type::SHADER_SCALE2X); type++) {
         for (const auto& pass : ShaderManager::getShader({ ShaderManager::Type(type), {} }).passes) print(pass.source);
     }
     const libretrodroid::ImmersiveMode immersive;

@@ -453,9 +453,6 @@
     <string name="core_settings_ds_username">שם משתמש ב-DS</string>
     <string name="core_settings_ds_username_none">לא הוגדר</string>
     <string name="core_settings_ds_username_description">עד 10 תווים. ייכנס לתוקף בהפעלת המשחק הבאה.</string>
-    <string name="video_filter_resolution_message">מסנני הווידאו אוטומטי (CRT, LCD) ו-HD מיועדים לרזולוציה המקורית ולא נראים טוב ברזולוציות גבוהות יותר. בחרו מסנן עבור %1$s.\nאפשר לשנות אותו בכל עת במסנן וידאו.</string>
-    <string name="video_filter_resolution_message_chosen">מסנן הווידאו %1$s מיועד לרזולוציה המקורית ועלול לא להיראות טוב ברזולוציות גבוהות יותר. החליפו את המסנן עבור %2$s או השאירו אותו.\nאפשר לשנות אותו בכל עת במסנן וידאו.</string>
-    <string name="video_filter_keep">השאר</string>
     <string name="settings_title_app_color">צבע ערכת הנושא</string>
     <string name="app_color_wallpaper">טפט</string>
     <string name="app_color_wallpaper_vivid">טפט (חי)</string>

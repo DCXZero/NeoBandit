@@ -442,9 +442,6 @@
     <string name="core_settings_ds_username">DS felhasználónév</string>
     <string name="core_settings_ds_username_none">Nincs megadva</string>
     <string name="core_settings_ds_username_description">Legfeljebb 10 karakter. A következő játékindításkor lép életbe.</string>
-    <string name="video_filter_resolution_message">Az Automatikus (CRT, LCD) és a HD videószűrő az eredeti felbontáshoz készült, nagyobb felbontáson nem néz ki jól. Válaszd ki a szűrőt ehhez: %1$s.\nBármikor módosíthatod a Videószűrőben.</string>
-    <string name="video_filter_resolution_message_chosen">A(z) %1$s videószűrő az eredeti felbontáshoz készült, és nagyobb felbontáson nem biztos, hogy jól néz ki. Válts szűrőt ehhez: %2$s, vagy tartsd meg.\nBármikor módosíthatod a Videószűrőben.</string>
-    <string name="video_filter_keep">Megtartás</string>
     <string name="settings_title_app_color">Téma színe</string>
     <string name="app_color_wallpaper">Háttérkép</string>
     <string name="app_color_wallpaper_vivid">Háttérkép (élénk)</string>

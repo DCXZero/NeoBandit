@@ -442,9 +442,6 @@
     <string name="core_settings_ds_username">Nom d\'usuari de la DS</string>
     <string name="core_settings_ds_username_none">No definit</string>
     <string name="core_settings_ds_username_description">Fins a 10 caràcters. S\'aplica la propera vegada que s\'iniciï un joc.</string>
-    <string name="video_filter_resolution_message">Els filtres de vídeo Automàtic (CRT, LCD) i HD estan fets per a la resolució original i no es veuen bé a resolucions més altes. Tria el filtre per a %1$s.\nEl pots canviar quan vulguis a Filtre de vídeo.</string>
-    <string name="video_filter_resolution_message_chosen">El filtre de vídeo %1$s està fet per a la resolució original i pot no veure\'s bé a resolucions més altes. Canvia el filtre per a %2$s o mantén-lo.\nEl pots canviar quan vulguis a Filtre de vídeo.</string>
-    <string name="video_filter_keep">Mantén</string>
     <string name="settings_title_app_color">Color del tema</string>
     <string name="app_color_wallpaper">Fons de pantalla</string>
     <string name="app_color_wallpaper_vivid">Fons de pantalla (viu)</string>

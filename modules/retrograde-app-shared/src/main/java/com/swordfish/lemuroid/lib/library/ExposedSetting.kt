@@ -23,11 +23,6 @@ data class ExposedSetting(
      */
     val offeredValues: ArrayList<String>? = null,
     /**
-     * NeoBandit: an internal resolution: its first value is the native one. Raising it offers to
-     * change video filters made for the native resolution.
-     */
-    val raisesResolution: Boolean = false,
-    /**
      * NeoBandit: values the app turns into core values itself (the screens layout's "auto"):
      * offered although the core doesn't list them.
      */

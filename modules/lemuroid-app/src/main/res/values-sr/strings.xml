@@ -461,9 +461,6 @@
     <string name="core_settings_ds_username">DS корисничко име</string>
     <string name="core_settings_ds_username_none">Није подешено</string>
     <string name="core_settings_ds_username_description">До 10 знакова. Примењује се при следећем покретању игре.</string>
-    <string name="video_filter_resolution_message">Видео филтери Аутоматски (CRT, LCD) и HD су направљени за изворну резолуцију и не изгледају добро на већим. Изаберите филтер за %1$s.\nМожете га променити било када у Видео филтеру.</string>
-    <string name="video_filter_resolution_message_chosen">Видео филтер %1$s је направљен за изворну резолуцију и можда неће добро изгледати на већим. Промените филтер за %2$s или га задржите.\nМожете га променити било када у Видео филтеру.</string>
-    <string name="video_filter_keep">Задржи</string>
     <string name="settings_title_app_color">Боја теме</string>
     <string name="app_color_wallpaper">Позадина</string>
     <string name="app_color_wallpaper_vivid">Позадина (живље)</string>

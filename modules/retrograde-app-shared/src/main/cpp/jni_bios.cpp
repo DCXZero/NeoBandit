@@ -83,16 +83,18 @@ JNIEXPORT jobjectArray JNICALL Java_com_swordfish_lemuroid_lib_bios_BiosManager_
     return result;
 }
 
-JNIEXPORT jbooleanArray JNICALL Java_com_swordfish_lemuroid_lib_bios_BiosManager_nativeDetected(
+/** { index, 1 if found } of each, one after the other. */
+JNIEXPORT jintArray JNICALL Java_com_swordfish_lemuroid_lib_bios_BiosManager_nativeListed(
     JNIEnv* env, jclass, jstring systemDirectory
 ) {
-    auto detected = bios::detected(jni::fromJava(env, systemDirectory));
-    jbooleanArray result = env->NewBooleanArray(static_cast<jsize>(detected.size()));
-    if (result == nullptr) return nullptr; // OutOfMemoryError pending
-    for (size_t i = 0; i < detected.size(); i++) {
-        jboolean value = detected[i] ? JNI_TRUE : JNI_FALSE;
-        env->SetBooleanArrayRegion(result, static_cast<jsize>(i), 1, &value);
+    std::vector<jint> values;
+    for (const auto& one : bios::listed(jni::fromJava(env, systemDirectory))) {
+        values.push_back(static_cast<jint>(one.index));
+        values.push_back(one.found ? 1 : 0);
     }
+    jintArray result = env->NewIntArray(static_cast<jsize>(values.size()));
+    if (result == nullptr) return nullptr; // OutOfMemoryError pending
+    env->SetIntArrayRegion(result, 0, static_cast<jsize>(values.size()), values.data());
     return result;
 }
 
