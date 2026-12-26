@@ -1,16 +1,9 @@
-# NeoBandit: builds the test versions for Windows and Linux and tries them there, on each push to the desktop branch
-# or by hand (GitHub > Actions > "Desktop app" > "Run workflow").
+# NeoBandit: builds the test versions for Windows and Linux and tries them there, only when started by hand
+# (GitHub > Actions > "Desktop app" > "Run workflow").
 name: Desktop app
 
 on:
   workflow_dispatch:
-  push:
-    branches: [desktop]
-    paths:
-      - 'desktop/**'
-      - 'native/shared/**'
-      - 'modules/libretrodroid/src/main/cpp/**'
-      - '.github/workflows/desktop.yml'
 
 permissions:
   contents: read
