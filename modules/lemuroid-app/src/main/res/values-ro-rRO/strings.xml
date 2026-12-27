@@ -517,6 +517,7 @@
     <string name="game_menu_state_autosave_backup">Salvare automată anterioară %1$d</string>
     <string name="game_toast_autosave_unreadable">Salvarea automată nu a putut fi citită. Este păstrată și nu va fi înlocuită de data aceasta.</string>
     <string name="game_toast_autosave_backup_loaded">Salvarea automată nu a putut fi încărcată: a fost încărcată una anterioară</string>
+    <string name="game_toast_patch_unusable">Patch-ul %1$s nu poate fi folosit: este deteriorat sau făcut pentru altă versiune a jocului.</string>
     <string name="game_toast_autosave_failed">Salvarea automată nu a putut fi încărcată</string>
     <string name="game_menu_autosave_backups_title">Salvări automate anterioare</string>
     <string name="game_toast_save_no_storage">Spațiu de stocare plin: progresul nu a fost salvat. Salvarea anterioară este păstrată.</string>

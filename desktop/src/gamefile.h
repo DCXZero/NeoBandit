@@ -19,8 +19,10 @@ struct GameFile {
     const lemuroid::catalog::Core* core = nullptr;
     /** What the user opened: its name is the saves' name. */
     std::string fileName;
-    /** What the core opens: the file itself, or the game taken out of a zip. */
+    /** What the core opens: the file itself, or a copy: taken out of a zip, or with a patch. */
     std::string path;
+    /** The name of a patch next to the game that can't be used: the game starts without it. */
+    std::string unusablePatch;
 
     std::string title() const;
 };

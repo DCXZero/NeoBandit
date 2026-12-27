@@ -529,6 +529,7 @@
     <string name="game_menu_state_autosave_backup">Starší automatické uložení %1$d</string>
     <string name="game_toast_autosave_unreadable">Automatické uložení nelze přečíst. Zůstane zachováno a tentokrát nebude nahrazeno.</string>
     <string name="game_toast_autosave_backup_loaded">Automatické uložení nelze načíst: místo něj bylo načteno starší</string>
+    <string name="game_toast_patch_unusable">Patch %1$s nelze použít: je poškozený, nebo je pro jinou verzi hry.</string>
     <string name="game_toast_autosave_failed">Automatické uložení nelze načíst</string>
     <string name="game_menu_autosave_backups_title">Starší automatická uložení</string>
     <string name="game_toast_save_no_storage">Úložiště je plné: postup nebyl uložen. Předchozí uložení zůstává.</string>

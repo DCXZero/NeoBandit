@@ -529,6 +529,7 @@
     <string name="game_menu_state_autosave_backup">Autoguardado anterior %1$d</string>
     <string name="game_toast_autosave_unreadable">No se pudo leer el autoguardado. Se conserva tal cual y esta vez no se reemplazará.</string>
     <string name="game_toast_autosave_backup_loaded">No se pudo cargar el autoguardado: se cargó uno anterior</string>
+    <string name="game_toast_patch_unusable">No se puede usar el parche %1$s: está dañado o es para otra versión del juego.</string>
     <string name="game_toast_autosave_failed">No se pudo cargar el autoguardado</string>
     <string name="game_menu_autosave_backups_title">Autoguardados anteriores</string>
     <string name="game_toast_save_no_storage">Almacenamiento lleno: no se guardó el progreso. Se conserva el guardado anterior.</string>

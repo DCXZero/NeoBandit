@@ -12,6 +12,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.game.GameService
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.shared.cheats.CheatSession
@@ -203,6 +204,9 @@ class BaseGameScreenViewModel(
         if (gameData.autoSaveUnreadable) saves.onAutoSaveUnreadable(notify = !gameData.autoSaveFromBackup)
         if (gameData.autoSaveFromBackup) saves.onAutoSaveFromBackup()
         if (gameData.autoSaveCrashed) saves.onAutoSaveCrashed()
+        gameData.unusablePatch?.let {
+            sideEffects.showToast(appContext.getString(R.string.game_toast_patch_unusable, it))
+        }
         viewModelScope.launch { saves.watchStart() }
         viewModelScope.launch {
             gameData.quickSaveData?.let {

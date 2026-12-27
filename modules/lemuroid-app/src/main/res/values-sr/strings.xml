@@ -529,6 +529,7 @@
     <string name="game_menu_state_autosave_backup">Раније аутоматско чување %1$d</string>
     <string name="game_toast_autosave_unreadable">Аутоматско чување није могло да се прочита. Задржава се и овај пут неће бити замењено.</string>
     <string name="game_toast_autosave_backup_loaded">Аутоматско чување није могло да се учита: учитано је раније</string>
+    <string name="game_toast_patch_unusable">Закрпа %1$s не може да се користи: оштећена је или је за другу верзију игре.</string>
     <string name="game_toast_autosave_failed">Аутоматско чување није могло да се учита</string>
     <string name="game_menu_autosave_backups_title">Ранија аутоматска чувања</string>
     <string name="game_toast_save_no_storage">Складиште је пуно: напредак није сачуван. Претходно чување је задржано.</string>

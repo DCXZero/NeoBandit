@@ -510,6 +510,7 @@
     <string name="game_menu_state_autosave_backup">Desament automàtic anterior %1$d</string>
     <string name="game_toast_autosave_unreadable">No s\'ha pogut llegir el desament automàtic. Es conserva tal com és i aquesta vegada no se substituirà.</string>
     <string name="game_toast_autosave_backup_loaded">No s\'ha pogut carregar el desament automàtic: s\'ha carregat un d\'anterior</string>
+    <string name="game_toast_patch_unusable">No es pot fer servir el pedaç %1$s: està malmès o és per a una altra versió del joc.</string>
     <string name="game_toast_autosave_failed">No s\'ha pogut carregar el desament automàtic</string>
     <string name="game_menu_autosave_backups_title">Desaments automàtics anteriors</string>
     <string name="game_toast_save_no_storage">Emmagatzematge ple: no s\'ha desat el progrés. Es conserva la desada anterior.</string>

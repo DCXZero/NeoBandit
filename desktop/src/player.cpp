@@ -27,6 +27,7 @@
 #include "platform_sdl.h"
 #include "remapfile.h"
 #include "screenslayout.h"
+#include "texts.h"
 #include "translate.h"
 #include "vulkanwindow.h"
 
@@ -647,6 +648,9 @@ void Player::doOpen(const Launch& launch) {
         tellDisks();
         updatePause();
         updateFastForward();
+        if (const auto& patch = session->game().unusablePatch; !patch.empty() && !launch.again) {
+            show({"warning", text("game_toast_patch_unusable").replace("%1$s", QString::fromStdString(patch)).toStdString(), true});
+        }
     } catch (const std::exception& problem) {
         logLine(std::string("Error: ") + problem.what());
         vulkanStarts.worked();

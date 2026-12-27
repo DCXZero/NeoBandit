@@ -419,7 +419,9 @@ class GameViewModelRetroGameView(
                 }
             }
             gameSupportsVirtualFileSystem = systemCoreConfig.supportsLibretroVFS
-            gameContentUri = gameData.game.fileUri.takeIf { it.startsWith("content://") }
+            // A patched copy isn't in the folder.
+            val isPatched = (gameData.gameFiles as? RomFiles.Virtual)?.patched == true
+            gameContentUri = gameData.game.fileUri.takeIf { it.startsWith("content://") && !isPatched }
             gameLinkDirectory = File(appContext.cacheDir, "game-links").absolutePath
 
             systemDirectory = gameData.systemDirectory.absolutePath

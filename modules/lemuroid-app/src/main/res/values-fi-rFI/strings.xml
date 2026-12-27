@@ -524,6 +524,7 @@
     <string name="game_menu_state_autosave_backup">Aiempi automaattitallennus %1$d</string>
     <string name="game_toast_autosave_unreadable">Automaattitallennusta ei voitu lukea. Se säilytetään eikä sitä korvata tällä kertaa.</string>
     <string name="game_toast_autosave_backup_loaded">Automaattitallennusta ei voitu ladata: sen sijaan ladattiin aiempi</string>
+    <string name="game_toast_patch_unusable">Korjaustiedostoa %1$s ei voi käyttää: se on vioittunut tai tehty pelin toiselle versiolle.</string>
     <string name="game_toast_autosave_failed">Automaattitallennusta ei voitu ladata</string>
     <string name="game_menu_autosave_backups_title">Aiemmat automaattitallennukset</string>
     <string name="game_toast_save_no_storage">Tallennustila täynnä: edistymistä ei tallennettu. Edellinen tallennus säilyy.</string>

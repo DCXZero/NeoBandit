@@ -527,6 +527,7 @@
     <string name="game_menu_state_autosave_backup">较早的自动存档 %1$d</string>
     <string name="game_toast_autosave_unreadable">无法读取自动存档。它会原样保留，本次不会被覆盖。</string>
     <string name="game_toast_autosave_backup_loaded">无法加载自动存档：已改为加载较早的存档</string>
+    <string name="game_toast_patch_unusable">无法使用补丁 %1$s：补丁已损坏，或适用于游戏的其他版本。</string>
     <string name="game_toast_autosave_failed">无法加载自动存档</string>
     <string name="game_menu_autosave_backups_title">较早的自动存档</string>
     <string name="game_toast_save_no_storage">存储空间已满：进度未保存。之前的存档已保留。</string>

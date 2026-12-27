@@ -15,6 +15,7 @@ add_library(lemuroid_shared STATIC
         src/library/metadata.cpp
         src/library/filegroups.cpp
         src/library/covers.cpp
+        src/library/patches.cpp
         src/util/jsonreader.cpp
         src/util/numbers.cpp
         src/saves/saves.cpp
@@ -60,6 +61,7 @@ if (LEMUROID_SHARED_TESTS)
             tests/zip_test.cpp
             tests/filegroups_test.cpp
             tests/covers_test.cpp
+            tests/patches_test.cpp
             tests/saves_test.cpp
             tests/importnames_test.cpp
             tests/cheats_test.cpp

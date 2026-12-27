@@ -9,6 +9,8 @@
 #include <fstream>
 #include <stdexcept>
 
+#include "library/patches.h"
+#include "platform_sdl.h"
 #include "saves/saves.h"
 #include "scanner/serialscanner.h"
 #include "translate.h"
@@ -118,6 +120,48 @@ const lemuroid::zip::Entry* gameIn(const std::vector<lemuroid::zip::Entry>& entr
     return best;
 }
 
+/** The patch next to the game, with the name of its file (which can be a zip) or of the game inside. */
+fs::path patchOf(const fs::path& file, const GameFile& game) {
+    for (const auto& name : {game.fileName, utf8(pathOf(game.path).filename())}) {
+        for (const auto& patch : lemuroid::patches::patchNames(name)) {
+            std::error_code error;
+            if (const auto path = file.parent_path() / pathOf(patch); fs::is_regular_file(path, error)) return path;
+        }
+    }
+    return {};
+}
+
+/** ROM hacks and translations: the core opens a patched copy. The game's file never changes. */
+void applyPatch(GameFile& game, const fs::path& file, const DataFolder& data) {
+    using lemuroid::patches::Result;
+    const auto name = utf8(pathOf(game.path).filename());
+    if (!lemuroid::patches::canPatch(name)) return;
+    const auto patch = patchOf(file, game);
+    if (patch.empty()) return;
+    const auto patchName = utf8(patch.filename());
+    auto result = Result::WrongGame;
+    std::error_code error;
+    try {
+        const auto size = fs::file_size(pathOf(game.path), error);
+        auto contents = !error && size <= lemuroid::patches::MAX_SIZE ? readFile(game.path) : std::nullopt;
+        const auto changes = readFile(utf8(patch));
+        if (contents && changes) result = lemuroid::patches::applyPatch(*contents, *changes);
+        if (result == Result::Applied) {
+            // Not where a game from a zip is: it has the same name.
+            const auto target = lemuroid::files::join(data.newCache(), name);
+            if (!writeFile(target, contents->data(), contents->size())) throw std::runtime_error("no room for the patched copy");
+            game.path = target;
+        }
+    } catch (const std::exception& problem) {
+        // Also out of memory: it needs the game twice.
+        logLine("Patch: " + std::string(problem.what()));
+        result = Result::Damaged;
+    }
+    const bool usable = result == Result::Applied || result == Result::AlreadyApplied;
+    logLine("Patch: " + patchName + (result == Result::Applied ? "" : usable ? " (the game already has it)" : result == Result::WrongGame ? " is for another game" : " is damaged"));
+    if (!usable) game.unusablePatch = patchName;
+}
+
 } // namespace
 
 std::string GameFile::title() const { return lemuroid::saves::romStem(fileName); }
@@ -187,6 +231,7 @@ std::optional<GameFile> openGameFile(const std::string& path, const DataFolder& 
     game.config = &system->cores.front();
     game.core = lemuroid::catalog::findCore(game.config->coreId);
     if (game.core == nullptr) throw std::runtime_error(tl("No core for %1").arg(QString::fromStdString(system->libretroFullName)).toStdString());
+    applyPatch(game, file, data);
     return game;
 }
 

@@ -9,10 +9,14 @@ import android.os.ParcelFileDescriptor
  * them (see LibretroDroid). Nothing is copied to a cache.
  */
 sealed class RomFiles {
-    /** [archiveEntry]: when the only file is a zip holding a single ROM, that ROM's name in the zip. */
+    /**
+     * [archiveEntry]: when the only file is a zip holding a single ROM, that ROM's name in the zip.
+     * [patched]: a copy with a patch, not the file in the library (see GamePatches).
+     */
     data class Virtual(
         val files: List<Entry>,
         val archiveEntry: String? = null,
+        val patched: Boolean = false,
     ) : RomFiles() {
         data class Entry(
             val filePath: String,

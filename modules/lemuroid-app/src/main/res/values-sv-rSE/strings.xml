@@ -528,6 +528,7 @@
     <string name="game_menu_state_autosave_backup">Tidigare autosparning %1$d</string>
     <string name="game_toast_autosave_unreadable">Autosparningen kunde inte läsas. Den behålls och ersätts inte den här gången.</string>
     <string name="game_toast_autosave_backup_loaded">Autosparningen kunde inte läsas in: en tidigare lästes in i stället</string>
+    <string name="game_toast_patch_unusable">Patchen %1$s kan inte användas: den är skadad eller gjord för en annan version av spelet.</string>
     <string name="game_toast_autosave_failed">Autosparningen kunde inte läsas in</string>
     <string name="game_menu_autosave_backups_title">Tidigare autosparningar</string>
     <string name="game_toast_save_no_storage">Lagringen är full: framsteg sparades inte. Den tidigare sparningen behålls.</string>

@@ -93,11 +93,12 @@ class GameLoader(
                     throw GameLoaderException(GameLoaderError.MissingBiosFiles(missingBiosFiles))
                 }
 
-                val gameFiles =
+                val patches =
                     runCatching {
                         val dataFiles = retrogradeDatabase.dataFileDao().selectDataFilesForGame(game.id)
-                        lemuroidLibrary.getGameFiles(game, dataFiles)
+                        GamePatches(appContext).apply(game, lemuroidLibrary.getGameFiles(game, dataFiles))
                     }.getOrElse { throw it }
+                val gameFiles = patches.files
 
                 // NeoBandit: the game's files are open from here: close them if loading stops.
                 val prepared =
@@ -122,6 +123,7 @@ class GameLoader(
                             prepared.autoSaveUnreadable,
                             prepared.autoSaveFromBackup,
                             prepared.autoSaveCrashed,
+                            patches.unusable,
                         ),
                     ),
                 )
@@ -274,6 +276,8 @@ class GameLoader(
         val autoSaveFromBackup: Boolean = false,
         /** NeoBandit: it kept crashing the game and no backup is left: the game starts without it. */
         val autoSaveCrashed: Boolean = false,
+        /** NeoBandit: the name of a patch next to the game that can't be used: the game starts without it. */
+        val unusablePatch: String? = null,
     )
 
     companion object {

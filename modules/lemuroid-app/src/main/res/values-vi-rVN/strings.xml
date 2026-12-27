@@ -525,6 +525,7 @@
     <string name="game_menu_state_autosave_backup">Bản tự động lưu trước %1$d</string>
     <string name="game_toast_autosave_unreadable">Không đọc được bản tự động lưu. Bản này được giữ nguyên và lần này sẽ không bị thay thế.</string>
     <string name="game_toast_autosave_backup_loaded">Không tải được bản tự động lưu: đã tải một bản trước đó thay thế</string>
+    <string name="game_toast_patch_unusable">Không thể dùng bản vá %1$s: bản vá bị hỏng hoặc dành cho phiên bản khác của trò chơi.</string>
     <string name="game_toast_autosave_failed">Không tải được bản tự động lưu</string>
     <string name="game_menu_autosave_backups_title">Các bản tự động lưu trước</string>
     <string name="game_toast_save_no_storage">Bộ nhớ đầy: tiến trình chưa được lưu. Bản lưu trước vẫn được giữ.</string>

@@ -528,6 +528,7 @@
     <string name="game_menu_state_autosave_backup">Früherer Autosave %1$d</string>
     <string name="game_toast_autosave_unreadable">Der Autosave konnte nicht gelesen werden. Er bleibt erhalten und wird diesmal nicht ersetzt.</string>
     <string name="game_toast_autosave_backup_loaded">Der Autosave konnte nicht geladen werden: Stattdessen wurde ein früherer geladen</string>
+    <string name="game_toast_patch_unusable">Der Patch %1$s kann nicht verwendet werden: Er ist beschädigt oder für eine andere Version des Spiels.</string>
     <string name="game_toast_autosave_failed">Der Autosave konnte nicht geladen werden</string>
     <string name="game_menu_autosave_backups_title">Frühere Autosaves</string>
     <string name="game_toast_save_no_storage">Speicher voll: Fortschritt nicht gespeichert. Der vorherige Spielstand bleibt erhalten.</string>

@@ -11,6 +11,7 @@ add_library(lemuroidshared SHARED
         jni_bios.cpp
         jni_library.cpp
         jni_covers.cpp
+        jni_patches.cpp
         jni_saves.cpp
         jni_cheats.cpp
         jni_coreoptions.cpp
