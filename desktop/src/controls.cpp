@@ -360,12 +360,12 @@ void Controls::listen(const std::string& id) {
 std::optional<int> Controls::pressed(const SDL_Event& event) {
     if (event.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN) {
         const auto* pad = padOf(event.gbutton.which);
-        if (pad != nullptr && (listened == ANY || pad->id == listened)) return int(event.gbutton.button);
+        if (pad != nullptr && pad->id == listened) return int(event.gbutton.button);
     } else if (event.type == SDL_EVENT_GAMEPAD_AXIS_MOTION) {
         auto* pad = padOf(event.gaxis.which);
         if (pad == nullptr) return std::nullopt;
         const auto change = crossed(*pad, event.gaxis);
-        if (change && change->second && (listened == ANY || pad->id == listened)) return change->first;
+        if (change && change->second && pad->id == listened) return change->first;
     }
     return std::nullopt;
 }

@@ -156,7 +156,7 @@ public:
     void showTouchControls();
     void setControls(ControlsConfig config);
     /** gamepadPressed() tells the next button of this kind of gamepad; empty: enough. The game gets none
-     *  meanwhile. Controls::ANY: of any gamepad, and all of them until told otherwise. */
+     *  meanwhile. */
     void listenTo(const std::string& gamepadId);
     /** gamepadState() tells what this kind of gamepad does; empty: enough. The game and the app's shortcuts
      *  get nothing meanwhile. */
@@ -203,8 +203,9 @@ public:
     /** Saves and closes the game, waiting for it at most this long: the computer is turning off. */
     void closeNow(int milliseconds);
 
-    /** The full-screen UI, in the place of the library, and over a game for its menu. [host]: it must be there until the thread ends. */
-    void startBigScreen(bigscreen::Host& host, bigscreen::Fonts fonts, BigScreenGraphics graphics);
+    /** The full-screen UI, in the place of the library, and over a game for its menu. [host]: it must be there until the thread ends.
+     *  [onlyMenu]: only over the game that is running; it goes with it. */
+    void startBigScreen(bigscreen::Host& host, bigscreen::Fonts fonts, BigScreenGraphics graphics, bool onlyMenu);
     /** bigScreenStopped() tells when. */
     void stopBigScreen();
     /** For it, on its thread. Nothing if it isn't on. */
@@ -331,6 +332,7 @@ private:
     /** The full-screen UI, when it's on. */
     std::unique_ptr<bigscreen::Ui> ui;
     BigScreenGraphics uiWith;
+    bool uiOnlyMenu = false;
     /** Its own; null while a game runs. */
     std::unique_ptr<libretrodroid::Graphics> uiGraphics;
     std::shared_ptr<const libretrodroid::VulkanWindow> uiWindow;
@@ -358,7 +360,7 @@ private:
     int width = 0, height = 0;
     float density = 1;
 
-    bool listening = false, listeningToAll = false;
+    bool listening = false;
     std::string watched;
     std::optional<Controls::GamepadState> lastSeen;
     std::vector<std::string> cheats;

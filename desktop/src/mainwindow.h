@@ -167,7 +167,6 @@ private:
     /** The settings, to the player and the menus. */
     void updatePlay();
     void showActivity();
-    void showGameMenu();
     /** The places for states, with what they have. [toLoad]: with the autosaves. */
     std::vector<StateSlot> stateSlots(bool toLoad) const;
     void showStates(bool toLoad);
@@ -323,6 +322,8 @@ private:
 
     /** Before the player, which calls it. */
     std::unique_ptr<BigScreen> bigScreen;
+    /** The last shortcut was from the keyboard, not from a gamepad. */
+    bool keysUsed = true;
     /** Last: it uses the view, and ends first. */
     std::unique_ptr<Player> player;
     Keyboards keyboards {this};

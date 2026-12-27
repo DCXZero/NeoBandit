@@ -34,6 +34,7 @@ struct StateSlot;
 
 /**
  * What the full-screen UI shows and does: the library, the settings and the menu of the running game, as its pages.
+ * That menu is also the one of the window's UI, with none of the rest.
  * The UI itself runs on the player's thread; this is on the window's, and does with it what its own menus would.
  */
 class BigScreen : public QObject, public bigscreen::Host {
@@ -49,7 +50,10 @@ public:
 
     void start();
     void stop();
-    bool isOn() const { return on; }
+    /** Instead of the window's UI. */
+    bool isOn() const { return whole; }
+    /** What is asked or told goes in it: it's on, or its menu is over the game. */
+    bool isOpen() const { return whole || menuOpen(); }
     /** The graphics in the settings, for the next time it's drawn with no game. */
     void sendGraphics();
     void updateLook();
@@ -71,6 +75,7 @@ public:
     void gameStopped(const QString& file);
     /** Of the running game, or away. */
     void showMenu();
+    void closeMenu();
     void showCheats();
 
     void toast(const QString& text);
@@ -99,7 +104,9 @@ private:
         /** It goes when the game ends. */
         bool ofGame = false;
     };
+    bool menuOpen() const { return !stacks[size_t(Surface::Menu)].empty() || !stacks[size_t(Surface::Popup)].empty(); }
     std::vector<Level>& levels(Surface surface) { return stacks[size_t(surface)]; }
+    void prepare();
     void open(Surface surface, std::function<Page()> make, std::function<void()> back = {});
     void show(Surface surface);
     void goBack(Surface surface);
@@ -168,7 +175,8 @@ private:
     void findLetters();
 
     MainWindow& window;
-    bool on = false;
+    /** The UI is there; and it's more than the game's menu. */
+    bool on = false, whole = false;
     std::array<std::vector<Level>, 3> stacks;
     int category = 0;
     /** Asked to the drivers once. */

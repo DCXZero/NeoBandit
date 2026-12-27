@@ -60,8 +60,8 @@ void Canvas::addLetters(std::vector<uint8_t> file) {
     }
 }
 
-void Canvas::begin(unsigned width, unsigned height) {
-    pixels = std::max(0.1f, std::min(float(width) / 1280, float(height) / 720));
+void Canvas::begin(unsigned width, unsigned height, float least) {
+    pixels = std::max({0.1f, std::min(float(width) / 1280, float(height) / 720), std::min({least, float(width) / 600, float(height) / 540})});
     w = float(width) / pixels;
     h = float(height) / pixels;
     ImGui::SetCurrentContext(context);

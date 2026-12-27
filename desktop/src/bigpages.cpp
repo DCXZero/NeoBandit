@@ -129,10 +129,9 @@ BigScreen::~BigScreen() { pool.waitForDone(); }
 // The UI
 
 void BigScreen::start() {
-    if (on) return;
-    on = true;
-    sendGraphics();
-    updateLook();
+    if (whole) return;
+    whole = true;
+    prepare();
     updateLibrary();
     std::vector<bigscreen::Category> categories {{tls("General"), "settings"}, {tls("Library"), "games"}, {tls("Video and sound"), "filter"}, {tls("Games"), "play"},
                                                  {tls("Controls"), "controls"}, {tls("Cloud saves"), "save"}, {tls("About"), "credits"}};
@@ -141,8 +140,17 @@ void BigScreen::start() {
     updateViews();
 }
 
+/** Whether it's for everything or only for the menu. */
+void BigScreen::prepare() {
+    const bool before = std::exchange(on, true);
+    sendGraphics();
+    // A new one has none.
+    if (!before) lettersFound.clear();
+    updateLook();
+}
+
 void BigScreen::updateViews() {
-    if (!on) return;
+    if (!whole) return;
     std::array<bigscreen::View, bigscreen::PLACES> views;
     for (size_t i = 0; i < views.size(); i++) views[i] = bigscreen::View(window.settings.bigScreenView(int(i)));
     window.player->withBigScreen([views](Ui& ui) { ui.setViews(views); });
@@ -150,6 +158,12 @@ void BigScreen::updateViews() {
 
 void BigScreen::stop() {
     if (!on) return;
+    whole = false;
+    // The menu stays open, now over the window's UI.
+    if (window.playing) {
+        levels(Surface::Settings).clear();
+        return sendGraphics();
+    }
     on = false;
     endListening();
     for (auto& each : stacks) each.clear();
@@ -160,7 +174,7 @@ void BigScreen::sendGraphics() {
     if (!on) return;
     BigScreenGraphics graphics {window.settings.graphicsApi(), window.settings.graphicsCard().toStdString(), 60};
     if (const auto* screen = window.screen(); screen != nullptr && screen->refreshRate() > 0) graphics.refreshRate = float(screen->refreshRate());
-    window.player->startBigScreen(*this, fonts(), graphics);
+    window.player->startBigScreen(*this, fonts(), graphics, !whole);
 }
 
 void BigScreen::updateLook() {
@@ -180,7 +194,7 @@ void BigScreen::updateLook() {
 }
 
 void BigScreen::updateLibrary() {
-    if (!on) return;
+    if (!whole) return;
     bigscreen::Library library;
     const auto& games = window.library.games();
     QHash<QString, int> places, counts;
@@ -230,12 +244,13 @@ void BigScreen::findLetters() {
         {QFontDatabase::Arabic, "ar", "\ufefb\ufee3\u061f", 0x600, 0x6ff}, {QFontDatabase::Hebrew, "he", "\u05d0\u05ea", 0x590, 0x5ff},
     };
     std::vector<Writing> wanted;
-    const auto& games = window.library.games();
+    QStringList titles {window.playingTitle};
+    if (whole) for (const auto& game : window.library.games()) titles << game.title;
     const auto want = [&](const Writing& each) { if (!lettersFound.contains(each.system)) { lettersFound.insert(each.system); wanted.push_back(each); } };
     // The language's first: Chinese and Japanese write some letters in their own way.
     for (const auto& each : ALL) if (languageInUse() == each.language) want(each);
     for (const auto& each : ALL) {
-        if (each.first != 0 && std::ranges::any_of(games, [&](const Game& game) { return std::ranges::any_of(game.title, [&](QChar letter) { return letter >= each.first && letter <= each.last; }); })) want(each);
+        if (each.first != 0 && std::ranges::any_of(titles, [&](const QString& title) { return std::ranges::any_of(title, [&](QChar letter) { return letter >= each.first && letter <= each.last; }); })) want(each);
     }
     if (wanted.empty()) return;
     pool.start([this, wanted] {
@@ -252,7 +267,7 @@ void BigScreen::findLetters() {
     });
 }
 
-bool BigScreen::takesInput() const { return on && (!window.playing || !stacks[size_t(Surface::Menu)].empty() || !stacks[size_t(Surface::Popup)].empty()); }
+bool BigScreen::takesInput() const { return on && (menuOpen() || (whole && !window.playing)); }
 
 void BigScreen::key(const QKeyEvent& event) {
     using bigscreen::Button;
@@ -305,6 +320,9 @@ void BigScreen::key(const QKeyEvent& event) {
                 default: break;
             }
     }
+    // What opened it closes it too.
+    const auto* action = window.keyboard.find(toSdl(event, true).key.scancode);
+    if (!button && window.playing && action != nullptr && *action == Action::Menu) button = Button::Menu;
     const bool erases = event.key() == Qt::Key_Backspace;
     const auto text = event.text();
     const auto written = !text.isEmpty() && text.front().isPrint() ? text.toStdString() : std::string();
@@ -653,19 +671,36 @@ void BigScreen::gameStopped(const QString& file) {
         if (std::erase_if(all, [](const Level& level) { return level.ofGame; }) > 0) show(surface);
     }
     if (listening) endListening();
+    // The menu's went with the game.
+    if (!whole) {
+        for (auto& each : stacks) each.clear();
+        on = false;
+        return;
+    }
     sendGraphics();
     if (!file.isEmpty()) window.player->withBigScreen([path = file.toStdString()](Ui& ui) { ui.forgetPictures("hero:" + path + '@'); });
 }
 
 void BigScreen::showMenu() {
-    if (!on || !window.playing || window.playingSystem == nullptr) return;
+    if (!window.playing || window.playingSystem == nullptr) return;
     if (!levels(Surface::Menu).empty()) return close(Surface::Menu);
+    prepare();
+    findLetters();
+    if (window.keysUsed) window.player->withBigScreen([](Ui& ui) { ui.setButtons("keyboard"); });
     open(Surface::Menu, [this] { return menuPage(); });
+}
+
+void BigScreen::closeMenu() {
+    for (const auto surface : {Surface::Popup, Surface::Menu}) close(surface);
 }
 
 BigScreen::Page BigScreen::menuPage() {
     if (window.playingSystem == nullptr) return {};
-    Page page {.title = plain(window.playingTitle), .subtitle = plain(systemName(*window.playingSystem))};
+    const auto& path = window.playingPath;
+    QStringList about {systemName(*window.playingSystem)};
+    if (const auto* game = window.library.find(path)) about << playedTexts(*game);
+    Page page {.title = plain(window.playingTitle), .subtitle = about.join(" · ").toStdString(), .picture = path.isEmpty() ? "" : "cover:" + path.toStdString(),
+               .otherPicture = "system:" + systemGroup(*window.playingSystem).toStdString()};
     constexpr auto MENU = Surface::Menu;
     // The game goes on.
     const auto then = [this](auto does) {
@@ -680,17 +715,22 @@ BigScreen::Page BigScreen::menuPage() {
         row.icon = icon;
         return row;
     };
-    // In the order of Android's menu.
+    // In each column, in the order of Android's menu.
     rows.push_back(action(tl("Resume"), then([this] { if (window.paused) window.setPaused(false); }), "play"));
     rows.push_back(link(tl("Save state"), [this] { open(Surface::Menu, [this] { return statesPage(false); }); }, "save"));
     rows.push_back(link(tl("Load state"), [this] { open(Surface::Menu, [this] { return statesPage(true); }); }, "load"));
     if (window.disks > 1) rows.push_back(link(tl("Disc"), to(&BigScreen::discsPage), "disc", QString::number(window.disk + 1)));
+    rows.push_back(link(tl("Cheats"), [this] { showCheats(); }, "cheats"));
+    rows.push_back(action(tl("Save a screenshot"), then([this] { window.player->saveScreenshot(); }), "camera"));
+    if (window.canFastForward) rows.push_back(withIcon(toggle(MENU, tl("Fast-forward"), window.fastForwardLocked, [this](bool now) { window.lockFastForward(now); }), "fast"));
     rows.push_back(link(tl("Restart"), [this, then] {
         open(Surface::Menu, [this, then] { return surePage(tl("Restart"), MainWindow::resettingText(), tl("Restart"), then([this] { window.player->reset(); })); });
     }, "reset"));
     rows.push_back(link(tl("Close game"), [this, then] {
         open(Surface::Menu, [this, then] { return surePage(tl("Close game"), window.closingText(), tl("Close the game"), then([this] { window.player->closeGame(); })); });
     }, "close"));
+    // Beside them: how it's seen, and what's set.
+    const auto firstOnes = rows.size();
     QString filterName;
     for (const auto& [id, name] : videoFilters()) if (id == window.currentFilter()) filterName = name;
     rows.push_back(link(tl("Video filter"), to(&BigScreen::filterPage), "filter", filterName));
@@ -703,16 +743,14 @@ BigScreen::Page BigScreen::menuPage() {
     Choices fps;
     for (int i = 0; i < int(fpsModes().size()); i++) fps.emplace_back(i, fpsModes()[i]);
     rows.push_back(withIcon(choice(MENU, tl("Show FPS"), fps, window.settings.fpsMode(), [this](const QVariant& mode) { window.setFpsMode(mode.toInt()); }), "fps"));
-    rows.push_back(action(tl("Save a screenshot"), then([this] { window.player->saveScreenshot(); }), "camera"));
-    if (window.canFastForward) rows.push_back(withIcon(toggle(MENU, tl("Fast-forward"), window.fastForwardLocked, [this](bool now) { window.lockFastForward(now); }), "fast"));
     if (window.hasTouch && window.settings.touchControls()) rows.push_back(action(tl("Edit touch controls"), then([this] { window.editTouchControls(); }), "touch"));
-    rows.push_back(link(tl("Cheats"), [this] { showCheats(); }, "cheats"));
     if (hasCoreSettings(*window.playingSystem)) {
         rows.push_back(link(tl("Core settings"), [this, system = window.playingSystem] { open(Surface::Menu, [this, system] { return corePage(*system, Surface::Menu); }); }, "games"));
     }
     rows.push_back(link(tl("Controls"), [this] { open(Surface::Menu, [this] { return controlsPage(Surface::Menu); }); }, "controls"));
     rows.push_back(link(tl("Settings"), [this] { open(Surface::Menu, [this] { return allSettingsPage(Surface::Menu); }); }, "settings"));
-    rows.push_back(action(tl("Desktop version"), then([this] { window.setBigScreen(false); }), "fullscreen"));
+    rows.push_back(action(whole ? tl("Desktop version") : tl("Full screen UI"), then([this] { window.switchUi(); }), "fullscreen"));
+    for (auto i = firstOnes; i < rows.size(); i++) rows[i].second = true;
     return page;
 }
 
@@ -733,21 +771,21 @@ BigScreen::Row BigScreen::stateRow(const StateSlot& state, bool toLoad) {
 
 BigScreen::Page BigScreen::statesPage(bool toLoad) {
     if (window.playingSystem == nullptr) return {};
-    Page page {.title = toLoad ? tls("Load state") : tls("Save state"), .subtitle = plain(window.playingTitle)};
+    Page page {.title = toLoad ? tls("Load state") : tls("Save state"), .subtitle = plain(window.playingTitle), .cards = true};
     for (const auto& state : window.stateSlots(toLoad)) {
         page.rows.push_back(stateRow(state, toLoad));
         if (page.start < 0 && !page.rows.back().disabled) page.start = int(page.rows.size()) - 1;
         if (state.earlier.empty()) continue;
         page.rows.push_back(link(tl("Earlier autosaves"), [this, earlier = state.earlier] {
             open(Surface::Menu, [this, earlier] {
-                Page page {.title = tls("Earlier autosaves"), .subtitle = plain(window.playingTitle)};
+                Page page {.title = tls("Earlier autosaves"), .subtitle = plain(window.playingTitle), .cards = true};
                 for (const auto& each : earlier) {
                     page.rows.push_back(stateRow(each, true));
                     page.rows.back().disabled = false;
                 }
                 return page;
             });
-        }));
+        }, "load"));
     }
     return page;
 }

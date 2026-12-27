@@ -87,7 +87,6 @@ qt_add_executable(neobandit WIN32
         src/droplabel.cpp
         src/gamefile.cpp
         src/gamelist.cpp
-        src/gamemenu.cpp
         src/gameview.cpp
         src/keyboards.cpp
         src/keys.cpp

@@ -76,8 +76,7 @@ public:
     /** The app's shortcut that a gamepad's button does in [event], and whether it was pressed or let go. */
     std::optional<std::pair<Action, bool>> shortcut(const SDL_Event& event);
 
-    /** From now on pressed() looks for a button of this kind of gamepad, or of ANY. */
-    static constexpr const char* ANY = "*";
+    /** From now on pressed() looks for a button of this kind of gamepad. */
     void listen(const std::string& id);
     /** The code of the button or axis pressed in [event], if it's what listen() waits for. */
     std::optional<int> pressed(const SDL_Event& event);

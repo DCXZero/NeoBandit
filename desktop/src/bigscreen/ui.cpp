@@ -55,25 +55,64 @@ void Ui::PageView::open(int newDepth, Page newPage) {
     focus = std::clamp(start, 0, std::max(0, count - 1));
     for (int i = 0; i < count && !page.rows[size_t(focus)].canFocus(); i++) focus = (focus + 1) % count;
     if (!same) scroll = {};
+    if (!same || places.size() != page.rows.size()) places.clear();
     follow = !same;
 }
 
 Row* Ui::PageView::row() { return depth > 0 && focus >= 0 && size_t(focus) < page.rows.size() && page.rows[size_t(focus)].canFocus() ? &page.rows[size_t(focus)] : nullptr; }
 
-void Ui::PageView::wrap(int from, int dy) {
-    for (int to = from; to >= 0 && to < int(page.rows.size()); to += dy) if (page.rows[size_t(to)].canFocus()) {
-        focus = to;
-        follow = true;
-        return;
+/** One over the other. */
+static bool inColumn(const Box& one, const Box& other) { return one.x < other.right() && other.x < one.right(); }
+
+int Ui::PageView::next(int dy) const {
+    // Not drawn yet.
+    if (size_t(focus) >= places.size()) return -1;
+    const auto& here = places[size_t(focus)];
+    int found = -1;
+    float least = 0;
+    for (int i = 0; i < int(places.size()); i++) {
+        const auto& place = places[size_t(i)];
+        const float away = float(dy) * (place.y - here.y);
+        if (away <= 0 || !page.rows[size_t(i)].canFocus() || (!page.cards && !inColumn(place, here))) continue;
+        // The last line of pictures may be shorter: its closest one.
+        const float far = away * 100 + std::abs(place.x - here.x);
+        if (found < 0 || far < least) found = i, least = far;
     }
+    return found;
+}
+
+void Ui::PageView::wrap(int dy) {
+    int found = -1;
+    for (int i = 0; i < int(places.size()); i++) {
+        if (!page.rows[size_t(i)].canFocus() || (size_t(focus) < places.size() && !inColumn(places[size_t(i)], places[size_t(focus)]))) continue;
+        if (found < 0 || float(dy) * (places[size_t(i)].y - places[size_t(found)].y) < 0) found = i;
+    }
+    if (found < 0) return;
+    focus = found;
+    follow = true;
+}
+
+bool Ui::PageView::aside(int dx) {
+    if (dx == 0 || size_t(focus) >= places.size()) return false;
+    const auto& here = places[size_t(focus)];
+    int found = -1;
+    float least = 0;
+    for (int i = 0; i < int(places.size()); i++) {
+        const auto& place = places[size_t(i)];
+        const float away = float(dx) * (place.x - here.x), across = std::abs(place.y - here.y);
+        if (away <= 0 || !page.rows[size_t(i)].canFocus() || (page.cards && across > 1)) continue;
+        const float far = away + across * 100;
+        if (found < 0 || far < least) found = i, least = far;
+    }
+    if (found < 0) return false;
+    focus = found;
+    return follow = true;
 }
 
 bool Ui::PageView::move(int dy) {
-    for (int to = focus + dy; to >= 0 && to < int(page.rows.size()); to += dy) {
-        if (!page.rows[size_t(to)].canFocus()) continue;
+    if (const int to = next(dy); to >= 0) {
         focus = to;
-        follow = true;
-        return true;
+        return follow = true;
     }
     // What's left are only texts to read.
     const float before = scroll.target;
@@ -284,6 +323,8 @@ void Ui::press(Button button) {
         else if (button == Button::Menu) finishText();
         return;
     }
+    // Out of the menu, wherever in it.
+    if (picker.depth > 0 && inGame && popup.depth == 0 && button == Button::Menu) picker = {};
     if (picker.depth > 0) return;
     if (popup.depth > 0 || inGame) {
         auto& view = popup.depth > 0 ? popup : menu;
@@ -334,8 +375,10 @@ void Ui::move(int dx, int dy) {
     if (picker.depth > 0 || popup.depth > 0 || inGame) {
         auto& view = picker.depth > 0 ? picker : popup.depth > 0 ? popup : menu;
         // Around: what's last is as near as what's first.
-        if (dy == 0) useRow(view, dx);
-        else if (!view.move(dy)) view.wrap(dy > 0 ? 0 : int(view.page.rows.size()) - 1, dy);
+        if (dy == 0) {
+            const auto* row = view.row();
+            if ((row != nullptr && row->kind == Row::Kind::Slider) || !view.aside(dx)) useRow(view, dx);
+        } else if (!view.move(dy)) view.wrap(dy);
         return;
     }
     if (onTabs) {

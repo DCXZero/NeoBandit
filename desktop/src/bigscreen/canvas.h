@@ -49,7 +49,7 @@ struct Fonts {
 
 /**
  * What the full-screen UI draws on. Its units are those of a screen 720 lines high or more, and 1280 across or
- * more, whatever the real one has. Shapes and letters are Dear ImGui's, drawn with our own graphics.
+ * more, whatever the real one has; in small windows, fewer. Shapes and letters are Dear ImGui's, drawn with our own graphics.
  */
 class Canvas {
 public:
@@ -65,8 +65,8 @@ public:
     void setMirrored(bool on) { mirrored = on; }
     bool isMirrored() const { return mirrored; }
 
-    /** In pixels. */
-    void begin(unsigned width, unsigned height);
+    /** In pixels. [least]: pixels of a unit, for the letters to be readable, unless too little would fit. */
+    void begin(unsigned width, unsigned height, float least = 0);
     void end(libretrodroid::Graphics& graphics);
     /** Before the graphics are gone. */
     void forget();

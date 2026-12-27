@@ -150,7 +150,6 @@ void Player::listenTo(const std::string& gamepadId) {
         SDL_FlushEvents(SDL_EVENT_GAMEPAD_AXIS_MOTION, SDL_EVENT_GAMEPAD_BUTTON_UP);
         controls->listen(gamepadId);
         listening = !gamepadId.empty();
-        listeningToAll = gamepadId == Controls::ANY;
     });
 }
 
@@ -411,8 +410,11 @@ void Player::stopAfter(unsigned frames, const std::string& picture) {
     post([this, frames, picture] { frameLimit = frames; screenshot = picture; });
 }
 
-void Player::startBigScreen(bigscreen::Host& host, bigscreen::Fonts fonts, BigScreenGraphics graphics) {
-    post([this, &host, fonts, graphics = std::move(graphics)] {
+void Player::startBigScreen(bigscreen::Host& host, bigscreen::Fonts fonts, BigScreenGraphics graphics, bool onlyMenu) {
+    post([this, &host, fonts, graphics = std::move(graphics), onlyMenu] {
+        // Its game may have just ended.
+        if (onlyMenu && !session) return;
+        uiOnlyMenu = onlyMenu;
         if (!ui) {
             ui = std::make_unique<bigscreen::Ui>(host, fonts, QGuiApplication::isRightToLeft());
             ui->setInGame(session != nullptr);
@@ -496,6 +498,7 @@ void Player::run() {
             if (ui) runBigScreen();
             continue;
         }
+        if (bigScreenShown()) updateStatus();
         if (!paused || redraw || (bigScreenShown() && ui->needsDraw())) {
             redraw = false;
             drawFrame();
@@ -537,7 +540,7 @@ void Player::handleGamepads() {
             emit gamepadsChanged(controls->gamepads());
         } else if (listening) {
             if (const auto code = controls->pressed(event)) {
-                listening = listeningToAll;
+                listening = false;
                 emit gamepadPressed(*code);
             }
         } else if (bigScreenShown() && watched.empty()) {
@@ -554,7 +557,14 @@ void Player::handleGamepads() {
             if (inFront && event.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN && event.gbutton.button == SDL_GAMEPAD_BUTTON_GUIDE) emit bigScreenWanted();
         } else if (session && watched.empty()) {
             // Pause also works while paused, but not with another window in front.
-            if (const auto known = controls->shortcut(event); known && !(paused && inBackground)) emit shortcut(known->first, known->second);
+            if (const auto known = controls->shortcut(event); known && !(paused && inBackground)) {
+                // The menu it may open shows its buttons.
+                if (known->first == Action::Menu) {
+                    uiGamepad = event.type == SDL_EVENT_GAMEPAD_AXIS_MOTION ? event.gaxis.which : event.gbutton.which;
+                    if (ui) ui->setButtons(controls->styleOf(uiGamepad));
+                }
+                emit shortcut(known->first, known->second);
+            }
             else if (!paused) {
                 if (controls->plays(event)) touchControls->otherUsed(false);
                 controls->handle(event);
@@ -827,6 +837,7 @@ void Player::unload() {
     forgetTexts();
     session.reset();
     vulkanStarts.worked();
+    if (uiOnlyMenu) ui.reset();
     if (ui) ui->setInGame(false);
     controls->setGame(nullptr, nullptr);
     stats.stop();
@@ -908,9 +919,12 @@ void Player::drawTexts() {
     const auto opacity = [this, now](const Timed& each) { return paused ? 1 : each.opacity(now); };
     // Not over the touch controls.
     const auto side = touchControls->shown() ? Overlay::Place::Bottom : Overlay::Place::BottomLeft;
-    const int above = messageText.draw(graphics, message.notice, side, width, height, opacity(message));
     // The menu has its own.
-    if (!menu) hintText.draw(graphics, keysHint.notice, side, width, height, opacity(keysHint), above);
+    if (!menu) {
+        const int above = messageText.draw(graphics, message.notice, side, width, height, opacity(message));
+        hintText.draw(graphics, keysHint.notice, side, width, height, opacity(keysHint), above);
+    }
+    if (menu && ui->coversGame()) return ui->draw(graphics, unsigned(width), unsigned(height), density);
     // For as long as they're on, one under another in the corner that the FPS don't use.
     const auto corner = play.fpsOnRight ? Overlay::Place::TopLeft : Overlay::Place::TopRight;
     int below = 0;
@@ -919,7 +933,7 @@ void Player::drawTexts() {
     }
     if (play.muted) mutedText.draw(graphics, {"mute", tls("Sound off")}, corner, width, height, 1, below);
     if (play.fps != PlaySettings::Fps::Off) fpsOverlay.draw(graphics, {{}, fpsLine}, play.fpsOnRight ? Overlay::Place::TopRight : Overlay::Place::TopLeft, width, height);
-    if (menu) ui->draw(graphics, unsigned(width), unsigned(height));
+    if (menu) ui->draw(graphics, unsigned(width), unsigned(height), density);
 }
 
 libretrodroid::Graphics& Player::graphics() const { return uiGraphics ? *uiGraphics : *engine().getGraphics(); }
@@ -971,7 +985,7 @@ void Player::runBigScreen() {
     redraw = false;
     uiGraphics->setScreenSize(unsigned(width), unsigned(height));
     uiGraphics->clearScreen();
-    ui->draw(*uiGraphics, unsigned(width), unsigned(height));
+    ui->draw(*uiGraphics, unsigned(width), unsigned(height), density);
     if (frameLimit && ++framesRun >= *frameLimit) {
         if (!screenshot.empty()) saveScreen();
         frameLimit.reset();

@@ -32,6 +32,8 @@ struct Row {
     bool marked = false;
     /** It leads to another page. */
     bool more = false;
+    /** In the page's second column, where there's room for two. */
+    bool second = false;
     std::function<void()> does = {};
     std::function<void(int)> set = {};
     /** For the gamepad's left button, as Page::optionsText says. */
@@ -42,12 +44,16 @@ struct Row {
 
 struct Page {
     std::string title = {}, subtitle = {};
+    /** Next to its title: a picture's name, and that of another for when there isn't one. */
+    std::string picture = {}, otherPicture = {};
     std::vector<Row> rows = {};
     /** The row to start on; -1: where it was, or the first. */
     int start = -1;
     std::string optionsText = {};
     /** In a game: its picture isn't darkened, to see what the page changes in it. */
     bool clear = false;
+    /** Its rows are pictures side by side, with their texts under them. */
+    bool cards = false;
 };
 
 } // namespace bigscreen

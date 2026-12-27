@@ -107,6 +107,8 @@ public:
     void setInGame(bool inGame);
     /** There's something to draw, and to use the buttons for. */
     bool isShown() const;
+    /** The game is seen behind it only for its looks: nothing over its picture can be read. */
+    bool coversGame() const { return menu.depth > 0 && !menu.page.clear; }
 
     /** An empty one: there isn't any. */
     void givePicture(const std::string& name, unsigned width, unsigned height, Pixels pixels);
@@ -132,7 +134,8 @@ public:
 
     /** Something changed since the last draw, or is still moving. */
     bool needsDraw() const { return changed || moving; }
-    void draw(libretrodroid::Graphics& graphics, unsigned width, unsigned height);
+    /** [density]: of the screen. Over a game in a small window, the letters keep a size that can be read. */
+    void draw(libretrodroid::Graphics& graphics, unsigned width, unsigned height, float density);
     /** The graphics are about to go. */
     void forgetGraphics();
 
@@ -167,12 +170,17 @@ private:
         /** Of the pages before. */
         std::vector<int> earlier;
         Glide scroll;
-        std::vector<float> tops;
+        /** Of the rows, from the page's corner; as they were last drawn. */
+        std::vector<Box> places;
         bool follow = false;
         void open(int newDepth, Page newPage);
         bool move(int dy);
-        /** To the first row from this one on that can have the focus. */
-        void wrap(int from, int dy);
+        /** To the row at the other end. */
+        void wrap(int dy);
+        /** To the row beside, if there's one. */
+        bool aside(int dx);
+        /** The closest row that way, or none: -1. */
+        int next(int dy) const;
         Row* row();
     };
     struct Keyboard {
@@ -245,12 +253,17 @@ private:
     void drawSettings(const Box& area);
     void drawPage(const Box& area, PageView& view, bool active);
     void drawRow(const Box& box, const Row& row, bool focus);
+    void drawCard(const Box& box, const Row& row, bool focus);
+    /** A state's. */
+    void drawPreview(const Box& box, const Row& row, Color color, float shown);
     void drawPopup(PageView& view, const std::function<void()>& close);
     void drawMenu();
     void drawTextPopup();
     void drawKeyboard(const Box& box, Keyboard& keyboard, bool active, bool search);
     void drawTyped(const Box& box, const Keyboard& keyboard, const std::string& hint, bool withIcon);
     void drawFooter();
+    /** The time and the battery. */
+    void drawStatus(float middle);
     void drawToast();
     void drawTile(const Game& game, const Box& box, float zoom, bool focus, bool texts);
     /** [size]: without the zoom. */
@@ -266,7 +279,7 @@ private:
     float drawPicture(const std::string& name, const Box& box, Color tint = WHITE, float round = 0, std::pair<float, float> size = {});
     void drawIcon(const std::string& name, const Box& box, Color color) { drawPicture("icon:" + name, box, color); }
     void outline(const Box& box, float round, float opacity = 1);
-    /** Sets the page's tops for this width. Returns its height. */
+    /** Sets the page's places for this width. Returns its height. */
     float layOut(PageView& view, float wide);
     static float eased(float amount) { return 1 - (1 - amount) * (1 - amount); }
     void glide(Glide& glide);
@@ -276,6 +289,8 @@ private:
     const std::vector<std::vector<Key>>& keysOf(const Keyboard& keyboard, bool search);
     std::vector<std::pair<std::string, std::string>> hints() const;
     void freePictures();
+    /** For warnings, over the window's color. */
+    Color red() const;
     Color soft(float amount) const { return faded(look.dark ? WHITE : BLACK, amount); }
 
     Host& host;
