@@ -99,7 +99,6 @@
     <string name="game_toast_quick_save_loaded">Prędkie Władowanie</string>
     <string name="game_toast_quick_save_saved">Prędki Zapis</string>
     <string name="empty_view_default">Brak elementów</string>
-    <string name="core_settings_category_preferences">Preferencje</string>
     <string name="core_settings_category_controllers">Kontrolery</string>
     <string name="core_settings_controller">Kontroler %1$s</string>
     <string name="game_menu_title">Menu gry</string>

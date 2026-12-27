@@ -297,7 +297,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                             }
                         }
                         composable(GameMenuRoute.HOME) {
-                            GameMenuHomeScreen(navController, gameMenuRequest, ::onResult, ::onSetting)
+                            GameMenuHomeScreen(navController, withChanges(gameMenuRequest), ::onResult, ::onSetting)
                         }
                         composable(GameMenuRoute.SAVE) {
                             GameMenuStatesScreen(
@@ -454,6 +454,18 @@ class GameMenuActivity : RetrogradeComponentActivity() {
     }
 
     private var pendingResult = Intent()
+
+    /** [request] with what was changed in the menu so far: its first page is made again on each visit. */
+    private fun withChanges(request: GameMenuRequest): GameMenuRequest =
+        request.copy(
+            audioEnabled =
+                pendingResult.getBooleanExtra(GameMenuContract.RESULT_ENABLE_AUDIO, request.audioEnabled),
+            fastForwardEnabled =
+                pendingResult.getBooleanExtra(GameMenuContract.RESULT_ENABLE_FAST_FORWARD, request.fastForwardEnabled),
+            currentTiltConfiguration =
+                pendingResult.serializable<TiltConfiguration>(GameMenuContract.RESULT_CHANGE_TILT_CONFIG)
+                    ?: request.currentTiltConfiguration,
+        )
 
     // NeoBandit: the HD mode quality slider changes the setting without closing the menu, so the
     // game is told to reload its shader whenever the menu closes with a different quality.

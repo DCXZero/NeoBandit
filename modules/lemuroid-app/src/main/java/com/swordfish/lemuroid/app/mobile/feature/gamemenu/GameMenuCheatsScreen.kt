@@ -235,7 +235,10 @@ fun GameMenuCheatsScreen(
                                     if (parsed.cheats.isEmpty()) {
                                         null
                                     } else {
-                                        store.importCheats(game, parsed.cheats, current) to parsed.skipped
+                                        // The game's list goes with its file, even if the page closes meanwhile.
+                                        val imported = store.importCheats(game, parsed.cheats, current)
+                                        CheatSession.setCheats(game.id, imported.first)
+                                        imported to parsed.skipped
                                     }
                                 }
                             }.getOrNull()
@@ -461,7 +464,11 @@ fun GameMenuCheatsScreen(
                                         scope.launch {
                                             withCheats { current ->
                                                 val result =
-                                                    withContext(Dispatchers.IO) { store.restoreDatabase(game, current) }
+                                                    withContext(Dispatchers.IO) {
+                                                        store
+                                                            .restoreDatabase(game, current)
+                                                            ?.also { CheatSession.setCheats(game.id, it.first) }
+                                                    }
                                                 restoring = false
                                                 when {
                                                     result == null -> {

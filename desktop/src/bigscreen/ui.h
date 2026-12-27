@@ -243,7 +243,7 @@ private:
     void drawSystems(const Box& area);
     void drawSearch(const Box& area);
     void drawSettings(const Box& area);
-    void drawPage(const Box& area, PageView& view, bool active, float textSize);
+    void drawPage(const Box& area, PageView& view, bool active);
     void drawRow(const Box& box, const Row& row, bool focus);
     void drawPopup(PageView& view, const std::function<void()>& close);
     void drawMenu();
@@ -258,9 +258,9 @@ private:
     void drawHero(const Game& game, const Box& box, float zoom, bool focus);
     void drawNothing(const Box& area, const std::string& text);
     void drawTitle(float x, float y, const std::string& title, const std::string& detail);
-    /** Returns how wide it is. */
     /** What a key has written on it, for one of a gamepad's buttons. */
     std::string keyOf(const std::string& button);
+    /** Returns how wide it is. */
     float drawGlyph(const std::string& button, float x, float middle, float high, Color color);
     /** [size]: without the zoom, if there's one. Returns how solid it is: 0, it isn't there yet. */
     float drawPicture(const std::string& name, const Box& box, Color tint = WHITE, float round = 0, std::pair<float, float> size = {});

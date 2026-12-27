@@ -98,7 +98,6 @@
     <string name="game_toast_quick_save_loaded">Nopea ladattu</string>
     <string name="game_toast_quick_save_saved">Nopea tallennus</string>
     <string name="empty_view_default">Ei Kohteita</string>
-    <string name="core_settings_category_preferences">Asetukset</string>
     <string name="core_settings_category_controllers">Ohjaimet</string>
     <string name="core_settings_controller">Ohjain %1$s</string>
     <string name="game_menu_title">Pelivalikko</string>

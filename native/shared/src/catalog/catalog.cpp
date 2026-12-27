@@ -117,19 +117,9 @@ void writeSystem(json::Writer& w, const GameSystem& system) {
     w.key("libretroFullName").string(system.libretroFullName);
     w.key("title").string(system.title);
     w.key("shortTitle").string(system.shortTitle);
-    w.key("uniqueExtensions").strings(system.uniqueExtensions);
-    w.key("supportedExtensions").strings(system.extensions());
     w.key("hasMultiDiskSupport").boolean(system.hasMultiDiskSupport);
     w.key("fastForwardSupport").boolean(system.fastForwardSupport);
     w.key("hasTouchScreen").boolean(system.hasTouchScreen);
-    const auto& scan = system.scanOptions;
-    w.key("scanOptions").beginObject()
-        .key("scanByFilename").boolean(scan.scanByFilename)
-        .key("scanByUniqueExtension").boolean(scan.scanByUniqueExtension)
-        .key("scanByPathAndFilename").boolean(scan.scanByPathAndFilename)
-        .key("scanByPathAndSupportedExtensions").boolean(scan.scanByPathAndSupportedExtensions)
-        .key("scanBySimilarSerial").boolean(scan.scanBySimilarSerial)
-        .endObject();
     w.key("cores").beginArray();
     for (const auto& core : system.cores) writeCoreConfig(w, core);
     w.endArray();

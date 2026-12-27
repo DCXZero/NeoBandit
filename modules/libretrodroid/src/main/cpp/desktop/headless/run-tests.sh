@@ -7,7 +7,7 @@
 #   modules/libretrodroid/src/main/cpp/desktop/headless/run-tests.sh [WORK_DIR]
 #
 # DESKTOP_GL=1 draws with desktop OpenGL (as on Windows) instead of OpenGL ES.
-# SANITIZE=1 builds with AddressSanitizer and UndefinedBehaviorSanitizer (clang).
+# SANITIZE=1 builds with AddressSanitizer and UndefinedBehaviorSanitizer (clang), optimised: the speed checks need it.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -19,7 +19,7 @@ CMAKE_ARGS=(-G Ninja)
 [[ "${DESKTOP_GL:-0}" == 1 ]] && CMAKE_ARGS+=(-DLEMUROID_DESKTOP_GL=ON)
 if [[ "${SANITIZE:-0}" == 1 ]]; then
     CMAKE_ARGS+=(-DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_COMPILER=clang++
-        "-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer")
+        "-DCMAKE_CXX_FLAGS=-O2 -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer")
     export ASAN_OPTIONS=detect_leaks=0
 fi
 cmake -S "$HERE/.." -B "$BUILD" "${CMAKE_ARGS[@]}" > /dev/null
@@ -75,7 +75,7 @@ done
 
 # The test core (testcore.cpp): unusual but allowed behaviour, at normal speed and fast-forward.
 TEST=(--core "$BUILD/lemuroid-test-core.so" --frames 120 --expect-picture --expect-audio --expect-fps 50
-    --expect-disks 3 --expect-ram 0=1 --expect-ram 1=1 --expect-ram 2=1)
+    --expect-disks 3 --expect-ram "0=1" --expect-ram "1=1" --expect-ram "2=1")
 printf 'game' > "$WORK/roms/test.bin"
 cp "$WORK/roms/test.bin" "$WORK/roms/refuse.bin"
 cp "$WORK/roms/test.bin" "$WORK/roms/hardware.bin"

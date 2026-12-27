@@ -99,7 +99,6 @@
     <string name="game_toast_quick_save_loaded">تحميل سريع</string>
     <string name="game_toast_quick_save_saved">حفظ سريع</string>
     <string name="empty_view_default">لا توجد عناصر</string>
-    <string name="core_settings_category_preferences">التفضيلات</string>
     <string name="core_settings_category_controllers">التحكم</string>
     <string name="core_settings_controller">التحكم %1$s</string>
     <string name="game_menu_title">قائمة اللعبة</string>

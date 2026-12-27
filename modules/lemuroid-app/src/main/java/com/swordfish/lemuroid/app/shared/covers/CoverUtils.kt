@@ -1,10 +1,7 @@
 package com.swordfish.lemuroid.app.shared.covers
 
 import android.content.Context
-import android.widget.ImageView
 import coil.ImageLoader
-import coil.imageLoader
-import coil.load
 import coil.memory.MemoryCache
 import coil.request.CachePolicy
 import com.swordfish.lemuroid.common.drawable.TextDrawable
@@ -13,19 +10,6 @@ import com.swordfish.lemuroid.lib.library.db.entity.Game
 import kotlinx.coroutines.Dispatchers
 
 object CoverUtils {
-    fun loadCover(
-        game: Game,
-        imageView: ImageView?,
-    ) {
-        if (imageView == null) return
-
-        imageView.load(coverData(imageView.context, game), imageView.context.imageLoader) {
-            val fallbackDrawable = getFallbackDrawable(game)
-            fallback(fallbackDrawable)
-            error(fallbackDrawable)
-        }
-    }
-
     /**
      * What to load for a game's artwork: the user's custom cover if set, otherwise a [CoverRequest]
      * for the artwork type chosen in Settings (found or downloaded by [CoverStore]).

@@ -80,9 +80,10 @@ private:
     std::unique_ptr<int16_t[]> temporaryAudioBuffer = nullptr;
     // Stereo frames temporaryAudioBuffer holds (the most read from the FIFO in one callback).
     int32_t temporaryAudioBufferFrames = 0;
-    // NeoBandit: guards the buffers, which a reopened output (e.g. Bluetooth) replaces while
-    // the emulation thread writes to them.
-    std::mutex buffersMutex;
+    // NeoBandit: a reopened output (e.g. Bluetooth) replaces the buffers while the emulation thread
+    // writes to them (first one) and the audio thread reads them (second one). Two, so that those
+    // never meet: the audio thread doesn't wait, it would be silent.
+    std::mutex writerMutex, buffersMutex;
 
     std::unique_ptr<AudioOutput> output;
 

@@ -82,7 +82,7 @@ float Ui::drawPicture(const std::string& name, const Box& box, Color tint, float
         shown.asked = true;
         host.askPicture(name, width, height);
     }
-    // drawPictures() makes the texture before the next frame.
+    // draw() makes the texture before the next frame.
     if (!shown.picture) return 0;
     // The buttons' and icons' come with their text.
     const bool atOnce = name.starts_with("icon:") || name.starts_with("button:");
@@ -490,7 +490,7 @@ void Ui::drawSettings(const Box& area) {
         inside = {inside.x, inside.y + 44, inside.w, inside.h - 44};
     }
     const auto first = hits.size();
-    drawPage(inside, settings, onPage && !onTabs, 16);
+    drawPage(inside, settings, onPage && !onTabs);
     for (auto i = first; i < hits.size(); i++) {
         hits[i].focus = [this, was = std::move(hits[i].focus)] {
             onPage = true;
@@ -516,8 +516,7 @@ float Ui::layOut(PageView& view, float wide) {
     return top;
 }
 
-void Ui::drawPage(const Box& area, PageView& view, bool active, float textSize) {
-    (void)textSize;
+void Ui::drawPage(const Box& area, PageView& view, bool active) {
     const float all = layOut(view, area.w);
     const auto& rows = view.page.rows;
     view.scroll.most = all - area.h;
@@ -645,7 +644,7 @@ void Ui::drawPopup(PageView& view, const std::function<void()>& close) {
     float y = box.y + 18;
     if (!view.page.title.empty()) y += canvas.paragraph(box.x + 30, y, w - 60, view.page.title, 19, look.text, true) + 6;
     if (!view.page.subtitle.empty()) canvas.paragraph(box.x + 30, y, w - 60, view.page.subtitle, 14, look.muted);
-    drawPage({box.x + 12, box.y + top, w - 24, rows}, view, true, 16);
+    drawPage({box.x + 12, box.y + top, w - 24, rows}, view, true);
 }
 
 void Ui::drawMenu() {
@@ -658,7 +657,7 @@ void Ui::drawMenu() {
     float y = 24;
     y += canvas.paragraph(34, y, wide - 60, menu.page.title, 22, look.text, true) + 4;
     y += canvas.paragraph(34, y, wide - 60, menu.page.subtitle, 14, look.muted) + 12;
-    drawPage({16, y, wide - 32, h - y - 12}, menu, popup.depth == 0 && picker.depth == 0 && !asked, 16);
+    drawPage({16, y, wide - 32, h - y - 12}, menu, popup.depth == 0 && picker.depth == 0 && !asked);
 }
 
 void Ui::drawTextPopup() {

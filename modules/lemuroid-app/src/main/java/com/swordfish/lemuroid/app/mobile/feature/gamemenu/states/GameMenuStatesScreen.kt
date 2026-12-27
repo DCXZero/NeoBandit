@@ -50,7 +50,7 @@ fun GameMenuStatesScreen(
         state.value.entries.forEach { entry ->
             StateSlotRow(
                 entry,
-                onClick = { onStateClicked(entry.slot) },
+                onClick = { if (entry.onlyBackups) backupsOf = entry else onStateClicked(entry.slot) },
                 // NeoBandit: holding the Autosave lists the earlier autosaves kept as backups.
                 onLongClick = if (entry.backups.isNotEmpty()) ({ backupsOf = entry }) else null,
             )

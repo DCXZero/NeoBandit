@@ -13,14 +13,9 @@ using namespace lemuroid;
 
 namespace {
 
-std::optional<std::string> optionalString(JNIEnv* env, jstring text) {
-    if (text == nullptr) return std::nullopt;
-    return jni::fromJava(env, text);
-}
-
 std::optional<std::string> element(JNIEnv* env, jobjectArray array, int index) {
     auto text = static_cast<jstring>(env->GetObjectArrayElement(array, index));
-    auto result = optionalString(env, text);
+    auto result = jni::optionalFromJava(env, text);
     if (text != nullptr) env->DeleteLocalRef(text);
     return result;
 }
@@ -44,28 +39,14 @@ std::optional<metadata::Rom> romFromJava(JNIEnv* env, jobjectArray row) {
     return rom;
 }
 
-jobjectArray strings(JNIEnv* env, const std::vector<std::optional<std::string>>& values) {
-    jclass stringClass = env->FindClass("java/lang/String");
-    jobjectArray result = env->NewObjectArray(static_cast<jsize>(values.size()), stringClass, nullptr);
-    if (result == nullptr) return nullptr; // OutOfMemoryError pending
-    for (size_t i = 0; i < values.size(); i++) {
-        if (!values[i]) continue;
-        jstring text = jni::toJava(env, *values[i]);
-        env->SetObjectArrayElement(result, static_cast<jsize>(i), text);
-        env->DeleteLocalRef(text);
-    }
-    env->DeleteLocalRef(stringClass);
-    return result;
-}
-
 metadata::File fileFromJava(JNIEnv* env, jstring name, jlong size, jstring crc, jstring serial, jstring path, jstring systemDbName) {
     return metadata::File{
         .name = jni::fromJava(env, name),
         .size = size,
-        .crc = optionalString(env, crc),
-        .serial = optionalString(env, serial),
-        .path = optionalString(env, path),
-        .systemDbName = optionalString(env, systemDbName),
+        .crc = jni::optionalFromJava(env, crc),
+        .serial = jni::optionalFromJava(env, serial),
+        .path = jni::optionalFromJava(env, path),
+        .systemDbName = jni::optionalFromJava(env, systemDbName),
     };
 }
 
@@ -74,8 +55,7 @@ metadata::File fileFromJava(JNIEnv* env, jstring name, jlong size, jstring crc, 
 extern "C" {
 
 JNIEXPORT jobjectArray JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeLibraryScan_nativeArcadeSystems(JNIEnv* env, jclass) {
-    const auto& systems = metadata::arcadeSystems();
-    return strings(env, std::vector<std::optional<std::string>>(systems.begin(), systems.end()));
+    return jni::stringsToJava(env, metadata::arcadeSystems());
 }
 
 JNIEXPORT jboolean JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeLibraryScan_nativeNeedsArcadeLookup(
@@ -83,7 +63,7 @@ JNIEXPORT jboolean JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeLibra
 ) {
     metadata::File file;
     file.name = jni::fromJava(env, name);
-    file.path = optionalString(env, path);
+    file.path = jni::optionalFromJava(env, path);
     return metadata::needsArcadeLookup(file) && !metadata::isArcadeBios(file) ? JNI_TRUE : JNI_FALSE;
 }
 
@@ -112,7 +92,7 @@ JNIEXPORT jobjectArray JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeL
         if (!metadata) return nullptr;
         std::optional<std::string> score;
         if (metadata->score) score = std::to_string(*metadata->score);
-        return strings(env, {metadata->name, metadata->system, metadata->romName, metadata->developer, metadata->thumbnail, score});
+        return jni::optionalStringsToJava(env, {metadata->name, metadata->system, metadata->romName, metadata->developer, metadata->thumbnail, score});
     });
 }
 

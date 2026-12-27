@@ -461,7 +461,11 @@ class BaseGameScreenViewModel(
                 // states (PSP, 3DS...), so it runs in the game process after the screen has closed;
                 // the process stays alive until it's done (see GameService).
                 // With no game running (it failed to start) there's nothing to save: just close.
-                val snapshot = saves.captureSaveSnapshot(true)
+                // When it can't be taken (the core is stuck), the game closes all the same.
+                val snapshot =
+                    runCatching { saves.captureSaveSnapshot(true) }
+                        .onFailure { Timber.e(it, "Could not take the game's save") }
+                        .getOrNull()
                 if (snapshot != null) GameService.schedule { saves.writeSaveSnapshot(snapshot) }
                 saves.onClosedNormally()
                 sideEffects.requestSuccessfulFinish()

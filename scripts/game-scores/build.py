@@ -54,10 +54,9 @@ for r in csv.DictReader(open('parents.csv')):
     g=Q(r['g'])
     if g in sitelinks: sitelinks[g]=max(sitelinks[g],int(r['psl']))
 labels=collections.defaultdict(set)
-for fn in ('labels.csv','labels2.csv'):
-    for r in csv.DictReader(open(fn)):
-        for n in variants(norm(r['l'])):
-            if len(n)>=3: labels[Q(r['g'])].add(n)
+for r in csv.DictReader(open('labels.csv')):
+    for n in variants(norm(r['l'])):
+        if len(n)>=3: labels[Q(r['g'])].add(n)
 FAME_TOP=40
 def fame(sl): return max(10.0, min(100.0, 100*math.log1p(sl)/math.log1p(FAME_TOP)))
 def game_scores(g):
@@ -74,7 +73,7 @@ BAD=re.compile(r'\((?:[^)]*\b)?(Pirate|Hack|Proto|Prototype|Beta|Demo|Sample|Kio
 rows=[r for r in rows if not BAD.search(r[1] or '')]
 idx=collections.defaultdict(list)
 base={}
-for i,name,sysn,serial,title in rows:
+for i,name,sysn,_serial,title in rows:
     b=norm(title if sysn in ('fbneo','mame2003plus') and title else name or '')
     base[i]=b; idx[(sysn,b)].append(i)
     b2=re.sub(r' (version|edition)$','',b)
@@ -100,22 +99,22 @@ def u(a,b): par[f(a)]=f(b)
 PREFIXES={'SHVC','SNSP','SNSN','SNSA','SNSE','DMG','CGB','AGB','NTR','TWL','CTR','KTR','NUS','MGB','VUE','MIN'}
 CODE_SYS={'gb','gbc','gba','nds','3ds','n64','snes','virtualboy','pokemini'}
 bycode=collections.defaultdict(list)
-for i,name,sysn,serial,title in rows:
+for i,_name,sysn,serial,_title in rows:
     if sysn in CODE_SYS and serial:
         parts=[p for p in serial.split('-') if re.fullmatch(r'[A-Z0-9]{4}',p) and p not in PREFIXES]
         if len(parts)==1 and not re.fullmatch(r'\d{4}',parts[0]): bycode[(sysn,parts[0][:3])].append(i)
-for k,l in list(idx.items())+list(bycode.items()):
+for l in list(idx.values())+list(bycode.values()):
     for x in l[1:]: u(l[0],x)
 groups=collections.defaultdict(list)
 for i,*_ in rows: groups[f(i)].append(i)
 final={}
-for gid,members in groups.items():
+for members in groups.values():
     scored={i:max(direct[i]) for i in members if direct[i]}
     if not scored: continue
     fill=statistics.mean(scored.values())
     for i in members: final[i]=round(scored.get(i,fill))
 by_sys=collections.Counter(); tot=collections.Counter()
-for i,name,sysn,serial,title in cur.execute('select id,name,system,serial,title from games').fetchall():
+for i,_name,sysn,_serial,_title in cur.execute('select id,name,system,serial,title from games').fetchall():
     tot[sysn]+=1
     if i in final: by_sys[sysn]+=1
 print('wikidata games',len(plats),'matched',matched_games,'rows direct',sum(1 for v in direct.values() if v),'rows final',len(final))

@@ -114,7 +114,6 @@ struct ScanOptions {
     bool scanByUniqueExtension = true;
     bool scanByPathAndFilename = false;
     bool scanByPathAndSupportedExtensions = true;
-    bool scanBySimilarSerial = false;
 };
 
 struct GameSystem {

@@ -11,7 +11,7 @@ ROMS="$(cd "$(dirname "$0")/.." && pwd)/modules/libretrodroid/src/main/cpp/deskt
 PYTHON="$(command -v python3 || command -v python)"
 EXE="$APP/neobandit"; [[ -f "$APP/NeoBandit.exe" ]] && EXE="$APP/NeoBandit.exe"
 mkdir -p "$RESULTS/games"
-cd "$RESULTS"
+cd "$RESULTS" || exit 1
 failures=0
 fail() { echo "FAIL  $1"; failures=$((failures + 1)); }
 
@@ -109,7 +109,7 @@ echo "== Touch controls"
 # Drawn with both; the picture isn't the same as without them.
 for vulkan in false true; do
     mkdir -p touch
-    printf '[video]\ngraphicsApi=%s\n' $([[ $vulkan == true ]] && echo 2 || echo 1) > touch/settings.ini
+    printf '[video]\ngraphicsApi=%s\n' "$([[ $vulkan == true ]] && echo 2 || echo 1)" > touch/settings.ini
     for how in "" --touch; do
         timeout 100 "$EXE" --data touch --cores "$APP/cores" --restart --frames 200 $how --screenshot "touch$how.bmp" games/test.nes > /dev/null 2>&1 || fail "touch controls, Vulkan $vulkan: exit code $?"
     done
@@ -122,7 +122,7 @@ done
 echo "== Full screen UI"
 for vulkan in false true; do
     mkdir -p bigscreen
-    printf '[video]\ngraphicsApi=%s\n' $([[ $vulkan == true ]] && echo 2 || echo 1) > bigscreen/settings.ini
+    printf '[video]\ngraphicsApi=%s\n' "$([[ $vulkan == true ]] && echo 2 || echo 1)" > bigscreen/settings.ini
     rm -f picture.bmp
     timeout 100 "$EXE" --data bigscreen --cores "$APP/cores" --library "library/Mis juegos ñ" --fullscreen-ui --frames 200 --screenshot picture.bmp > /dev/null 2>&1
     status=$?

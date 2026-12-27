@@ -278,7 +278,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     });
     connect(&drive, &Drive::linkEnded, this, [this](const QString& problem) {
         // The browser is in front.
-        auto* front = QApplication::activeModalWidget() != nullptr ? QApplication::activeModalWidget() : this;
+        auto* front = frontWindow();
         front->raise();
         front->activateWindow();
         if (problem.isEmpty()) syncDrive(nullptr, true);
@@ -286,7 +286,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     });
     connect(&updates, &Updates::checked, this, [this](const QString& version, const QString& page) {
         settings.setLastUpdateCheck(QDateTime::currentDateTime());
-        auto* parent = QApplication::activeModalWidget() != nullptr ? QApplication::activeModalWidget() : this;
+        auto* parent = frontWindow();
         if (version.isEmpty()) {
             if (updateAsked) tell(tl("This is the latest version."));
         } else if (bigScreen->isOn()) {
@@ -898,7 +898,7 @@ void MainWindow::waitForDrive(const catalog::GameSystem* system, const QString& 
 
 void MainWindow::importCovers() {
     // From the menu or the settings.
-    const auto folder = QFileDialog::getExistingDirectory(QApplication::activeWindow(), tl("Choose RetroArch's folder, or its thumbnails folder"), retroArchThumbnails());
+    const auto folder = QFileDialog::getExistingDirectory(frontWindow(), tl("Choose RetroArch's folder, or its thumbnails folder"), retroArchThumbnails());
     if (!folder.isEmpty()) importCoversFrom(folder);
 }
 
@@ -915,8 +915,8 @@ void MainWindow::importCoversFrom(const QString& folder) {
 }
 
 void MainWindow::chooseSaves(bool zip) {
-    const auto source = zip ? QFileDialog::getOpenFileName(this, tl("Choose the ZIP file with the saves"), {}, tl("ZIP files") + " (*.zip)")
-                            : QFileDialog::getExistingDirectory(this, tl("Choose the other emulator's folder, or the one with its saves"));
+    const auto source = zip ? QFileDialog::getOpenFileName(frontWindow(), tl("Choose the ZIP file with the saves"), {}, tl("ZIP files") + " (*.zip)")
+                            : QFileDialog::getExistingDirectory(frontWindow(), tl("Choose the other emulator's folder, or the one with its saves"));
     if (!source.isEmpty()) importSaves(source);
 }
 
@@ -928,7 +928,7 @@ void MainWindow::importSaves(const QString& source) {
     }
     const auto question = QDir::toNativeSeparators(source) + "\n\n" + tl("What they replace is kept next to them, as \".backup1\".");
     if (bigScreen->isOn()) return bigScreen->ask(tl("Import the saves and states in this place?"), question + "\n\n" + text("import_saves_confirm_warning"), tl("Import"), [this, source] { doImportSaves(source); });
-    if (confirm(this, tl("Import saves"), tl("Import the saves and states in this place?") + '\n' + question, tl("Import"), text("import_saves_confirm_warning"))) doImportSaves(source);
+    if (confirm(frontWindow(), tl("Import saves"), tl("Import the saves and states in this place?") + '\n' + question, tl("Import"), text("import_saves_confirm_warning"))) doImportSaves(source);
 }
 
 void MainWindow::doImportSaves(const QString& source) {
@@ -1411,7 +1411,7 @@ void MainWindow::gameStarted(const QString& path, const QString& systemId, const
     // Every game starts with its cheats off.
     cheatsOn.clear();
     setSlot(0);
-    setWindowTitle(title + " - " + NAME);
+    setWindowTitle(playingTitle + " - " + NAME);
     statusBar()->hide();
     if (!playingPath.isEmpty()) library.setPlayed(playingPath);
     if (settings.startFullscreen() && !options.frames && !closing && !bigScreen->isOn()) {
@@ -1996,9 +1996,14 @@ void MainWindow::setBigScreen(bool on) {
     updateActions();
 }
 
+QWidget* MainWindow::frontWindow() {
+    auto* dialog = QApplication::activeModalWidget();
+    return dialog != nullptr ? dialog : this;
+}
+
 void MainWindow::tell(const QString& text, bool problem) {
     if (bigScreen->isOn()) return bigScreen->tell(text);
-    auto* parent = QApplication::activeModalWidget() != nullptr ? QApplication::activeModalWidget() : this;
+    auto* parent = frontWindow();
     if (problem) warn(parent, text);
     else QMessageBox::information(parent, NAME, text);
 }

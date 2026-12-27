@@ -44,15 +44,19 @@ class InputDeviceManager(
         getEnabledInputsObservable()
             .flatMapLatest { devices ->
                 val allDeviceBindingsFlows = devices.map { device -> getBindingsFlow(device).map { device to it } }
-                combine(allDeviceBindingsFlows) { it.toMap() }
+                combineToMap(allDeviceBindingsFlows)
             }.map { bindings -> { bindings[it] ?: mapOf() } }
 
     fun getGameShortcutsObservable(): Flow<Map<InputDevice, List<GameShortcut>>> =
         getEnabledInputsObservable()
             .flatMapLatest { devices ->
                 val allShortcutFlows = devices.map { device -> getShortcutBindingsFlow(device).map { device to it } }
-                combine(allShortcutFlows) { it.toMap() }
+                combineToMap(allShortcutFlows)
             }
+
+    /** Combining no flows at all gives nothing, not even an empty map: with no controllers it's empty. */
+    private fun <T> combineToMap(flows: List<Flow<Pair<InputDevice, T>>>): Flow<Map<InputDevice, T>> =
+        if (flows.isEmpty()) flowOf(emptyMap()) else combine(flows) { it.toMap() }
 
     fun getGamePadsPortMapperObservable(): Flow<(InputDevice?) -> Int?> {
         return getEnabledInputsObservable().map { gamePads ->
@@ -110,14 +114,6 @@ class InputDeviceManager(
                     "",
                 )
             parseBindingsPreference(preference, inputDevice)
-        }
-
-    suspend fun getCurrentShortcuts(inputDevice: InputDevice): List<GameShortcut> =
-        withContext(Dispatchers.IO) {
-            GameShortcutType.entries.mapNotNull { type ->
-                val preference = sharedPreferences.getString(computeGameShortcutPreference(inputDevice, type), "")
-                parseShortcutPreference(preference, inputDevice, type)
-            }
         }
 
     private fun parseBindingsPreference(
@@ -200,8 +196,11 @@ class InputDeviceManager(
             }
 
         return result
-            .onSubscription { inputManager.registerInputDeviceListener(listener, null) }
-            .onEach { rememberGamePads(it) }
+            .onSubscription {
+                inputManager.registerInputDeviceListener(listener, null)
+                // One connected before the listener was there.
+                result.value = getAllGamePads()
+            }.onEach { rememberGamePads(it) }
             .onCompletion { inputManager.unregisterInputDeviceListener(listener) }
     }
 
@@ -362,14 +361,6 @@ class InputDeviceManager(
 
         fun computeKeyBindingGamePadPreference(inputDevice: InputDevice) =
             "${GAME_PAD_BINDING_PREFERENCE_BASE_KEY}_${getSharedPreferencesId(inputDevice)}"
-
-        fun computeKeyBindingRetroKeyPreference(
-            inputDevice: InputDevice,
-            retroKey: RetroKey,
-        ): String {
-            val keyCode = retroKey.keyCode
-            return "${GAME_PAD_BINDING_PREFERENCE_BASE_KEY}_${getSharedPreferencesId(inputDevice)}_$keyCode"
-        }
 
         val OUTPUT_KEYS: List<RetroKey> =
             retroKeysOf(

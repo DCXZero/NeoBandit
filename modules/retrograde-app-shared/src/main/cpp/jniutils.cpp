@@ -114,6 +114,20 @@ jobjectArray stringsToJava(JNIEnv* env, const std::vector<std::string>& values) 
     return result;
 }
 
+jobjectArray optionalStringsToJava(JNIEnv* env, const std::vector<std::optional<std::string>>& values) {
+    jclass stringClass = env->FindClass("java/lang/String");
+    jobjectArray result = env->NewObjectArray(static_cast<jsize>(values.size()), stringClass, nullptr);
+    if (result == nullptr) return nullptr; // OutOfMemoryError pending
+    for (size_t i = 0; i < values.size(); i++) {
+        if (!values[i]) continue;
+        jstring text = toJava(env, *values[i]);
+        env->SetObjectArrayElement(result, static_cast<jsize>(i), text);
+        env->DeleteLocalRef(text);
+    }
+    env->DeleteLocalRef(stringClass);
+    return result;
+}
+
 std::vector<int> intsFromJava(JNIEnv* env, jintArray array) {
     std::vector<int> result;
     if (array == nullptr) return result;

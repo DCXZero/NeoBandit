@@ -21,12 +21,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.Lifecycle
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.main.SCREEN_FADE_MS
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidGameCard
@@ -34,9 +32,7 @@ import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidGrid
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidLayout
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidTextSize
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidViewMode
-import com.swordfish.lemuroid.app.utils.android.ComposableLifecycle
 import com.swordfish.lemuroid.lib.library.db.entity.Game
-import kotlinx.coroutines.launch
 
 @Composable
 fun HomeScreen(
@@ -46,19 +42,6 @@ fun HomeScreen(
     onGameLongClick: (Game) -> Unit,
     onGameFavoriteToggle: (Game, Boolean) -> Unit,
 ) {
-    val context = LocalContext.current
-    val applicationContext = context.applicationContext
-
-    ComposableLifecycle { _, event ->
-        when (event) {
-            Lifecycle.Event.ON_RESUME -> {
-                viewModel.updatePermissions(applicationContext)
-            }
-
-            else -> { }
-        }
-    }
-
     val state = viewModel.getViewStates().collectAsState()
 
     // NeoBandit: the setup cards (folders, notifications, microphone, Import Saves) are on the

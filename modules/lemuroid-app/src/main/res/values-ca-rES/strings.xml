@@ -61,7 +61,6 @@
     <string name="game_toast_settings_button_using_gamepad">S\'ha detectat el gamepad. Accediu al menú de configuració amb %1$s.</string>
     <string name="game_toast_load_state_failed">No es pot carregar aquest estat</string>
     <string name="empty_view_default">Sense elements</string>
-    <string name="core_settings_category_preferences">Preferències</string>
     <string name="core_settings_category_controllers">Comandaments</string>
     <string name="core_settings_controller">Comandament %1$s</string>
     <string name="game_menu_title">Menú de jocs</string>

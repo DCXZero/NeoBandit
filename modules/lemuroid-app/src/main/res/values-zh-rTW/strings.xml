@@ -92,7 +92,6 @@
     <string name="game_toast_settings_button_using_gamepad">檢測到遊戲控制器。 請至設置選單設定 %1$s</string>
     <string name="game_toast_load_state_failed">無法讀取這個遊戲存檔</string>
     <string name="empty_view_default">沒有任何項目</string>
-    <string name="core_settings_category_preferences">偏好設定</string>
     <string name="core_settings_category_controllers">控制器</string>
     <string name="core_settings_controller">控制器 %1$s</string>
     <string name="game_menu_title">遊戲選單</string>

@@ -243,7 +243,6 @@
     <string name="game_toast_quick_save_loaded">Gyorsbetöltve</string>
     <string name="game_toast_quick_save_saved">Gyorsmentve</string>
     <string name="empty_view_default">Nincsenek elemek</string>
-    <string name="core_settings_category_preferences">Beállítások</string>
     <string name="core_settings_category_controllers">Kontrollerek</string>
     <string name="core_settings_controller">%1$s. kontroller</string>
     <string name="game_menu_title">Játékmenü</string>

@@ -125,7 +125,12 @@ class GLRetroView(
     private var isVulkanScreen = data.vulkan
 
     private var isGameLoaded = false
+
+    // Set on the main thread or the drawing one, and read by the other.
+    @Volatile
     private var isEmulationReady = false
+
+    @Volatile
     private var isAborted = false
 
     private val retroGLEventsSubject = MutableSharedFlow<GLRetroEvents>(1)

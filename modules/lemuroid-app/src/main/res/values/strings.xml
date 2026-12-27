@@ -254,7 +254,6 @@
 
     <string name="empty_view_default">No Items</string>
 
-    <string name="core_settings_category_preferences">Preferences</string>
     <string name="core_settings_category_controllers">Controllers</string>
     <string name="core_settings_controller">Controller %1$s</string>
 

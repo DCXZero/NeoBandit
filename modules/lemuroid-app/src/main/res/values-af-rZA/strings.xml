@@ -241,7 +241,6 @@
     <string name="game_toast_quick_save_loaded">Vinnig gelaai</string>
     <string name="game_toast_quick_save_saved">Vinnig gestoor</string>
     <string name="empty_view_default">Geen items</string>
-    <string name="core_settings_category_preferences">Voorkeure</string>
     <string name="core_settings_category_controllers">Beheerders</string>
     <string name="core_settings_controller">Beheerder %1$s</string>
     <string name="game_menu_title">Speletjiespyskaart</string>

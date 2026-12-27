@@ -73,8 +73,7 @@ public:
 
     /** Shows it, for the first time. */
     void start();
-    /** [fromStart]: not from its autosave. */
-    /** [path]: a copy, since the library may change while it waits. */
+    /** [path]: a copy, since the library may change while it waits. [fromStart]: not from its autosave. */
     void openGame(QString path, const lemuroid::catalog::GameSystem* system = nullptr, bool fromStart = false);
 
 protected:
@@ -109,6 +108,8 @@ private:
     void fillRecent();
     /** The full-screen UI instead of the menus, the library and the settings' window; a game goes on. */
     void setBigScreen(bool on);
+    /** What a new dialog goes over: the open one, or this. */
+    QWidget* frontWindow();
     /** What happened, in a window of the UI that is on. */
     void tell(const QString& text, bool problem = false);
     /** The same, for what doesn't have to be read. */

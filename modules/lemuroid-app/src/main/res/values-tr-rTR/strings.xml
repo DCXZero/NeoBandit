@@ -99,7 +99,6 @@
     <string name="game_toast_quick_save_loaded">Hızlı kayıt yüklendi</string>
     <string name="game_toast_quick_save_saved">Hızlı kayıt kaydedildi</string>
     <string name="empty_view_default">Öğe bulunamadı</string>
-    <string name="core_settings_category_preferences">Tercihler</string>
     <string name="core_settings_category_controllers">Kontroller</string>
     <string name="core_settings_controller">%1$s Kontrolleri</string>
     <string name="game_menu_title">Oyun Menüsü</string>

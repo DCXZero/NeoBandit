@@ -18,11 +18,9 @@ class LemuroidPadTheme {
 
     val foregroundPadding: Dp = 8.dp
 
-    private val icons = gray(0.0f, 0.50f)
-    private val iconsPressed = gray(1.0f, 0.50f)
+    val icons = gray(0.0f, 0.50f)
 
-    private val level3Fill = gray(1.0f, 0.50f)
-    private val level3FillPressed = gray(0.0f, 0.50f)
+    val foregroundFill = gray(1.0f, 0.50f)
     val level3Shadow = DefaultShadowColor.copy(0.05f)
     val level3ShadowWidth = 4.dp
 
@@ -31,20 +29,6 @@ class LemuroidPadTheme {
     val level1Fill = gray(0.08f, 0.45f)
     val level1Shadow = DefaultShadowColor.copy(0.10f)
     val level1ShadowWidth = 4.dp
-
-    fun foregroundFill(pressed: Boolean): Color =
-        if (pressed) {
-            level3FillPressed
-        } else {
-            level3Fill
-        }
-
-    fun icons(pressed: Boolean): Color =
-        if (pressed) {
-            iconsPressed
-        } else {
-            icons
-        }
 }
 
 val LocalLemuroidPadTheme =

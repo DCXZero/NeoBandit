@@ -17,10 +17,6 @@ class SettingsInteractor(
     private val retrogradeDb: RetrogradeDatabase,
     private val customCoverManager: CustomCoverManager,
 ) {
-    fun changeLocalStorageFolder() {
-        StorageFrameworkPickerLauncher.pickFolder(context)
-    }
-
     fun resetAllSettings() {
         // NeoBandit: the chosen folders (and setup already done) are kept: clearing them emptied
         // the library and sent saves to app storage, though the dialog says saves are kept.

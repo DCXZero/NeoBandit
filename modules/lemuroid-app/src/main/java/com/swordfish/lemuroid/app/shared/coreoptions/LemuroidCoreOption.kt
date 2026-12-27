@@ -60,6 +60,4 @@ data class LemuroidCoreOption(
             coreOption.coreDefault,
             getCurrentValue(),
         )
-
-    fun getCurrentIndex(): Int = NativeCoreOptions.currentIndex(getEntriesValues(), getCurrentValue())
 }

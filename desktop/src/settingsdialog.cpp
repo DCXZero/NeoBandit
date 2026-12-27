@@ -250,7 +250,7 @@ QCheckBox* SettingsDialog::check(const QString& name, bool on, const std::functi
 }
 
 /** A round sample of a colour. */
-QIcon dot(const QColor& color) {
+static QIcon dot(const QColor& color) {
     QPixmap picture(64, 64);
     picture.fill(Qt::transparent);
     QPainter painter(&picture);

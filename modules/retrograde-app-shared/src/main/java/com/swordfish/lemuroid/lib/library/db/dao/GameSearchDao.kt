@@ -104,6 +104,7 @@ class GameSearchDao(
                     FROM fts_games
                     JOIN games ON games.id = fts_games.docid
                     WHERE ${if (tokens.isEmpty()) "0" else "fts_games MATCH ?"}
+                    ORDER BY COALESCE(games.customName, games.title) COLLATE NOCASE ASC, games.id DESC
                 """,
                 if (tokens.isEmpty()) emptyArray() else arrayOf(match),
             ),

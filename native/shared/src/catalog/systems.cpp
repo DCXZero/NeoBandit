@@ -591,7 +591,6 @@ const std::vector<GameSystem>& allSystems() {
             .scanOptions = {
                 .scanByFilename = false,
                 .scanByUniqueExtension = false,
-                .scanBySimilarSerial = true,
             },
             .supportedExtensions = {"cue", "iso", "chd"},
         },

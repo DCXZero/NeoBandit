@@ -46,6 +46,24 @@
 
 namespace libretrodroid {
 
+/** A Java array's bytes, given back also when what reads them throws. */
+struct JavaBytes {
+    JavaBytes(JNIEnv* env, jbyteArray array)
+        : data(env->GetByteArrayElements(array, nullptr)), size(env->GetArrayLength(array)), env(env), array(array) {
+        if (data == nullptr) throw std::bad_alloc();
+    }
+    ~JavaBytes() { env->ReleaseByteArrayElements(array, data, JNI_ABORT); }
+    JavaBytes(const JavaBytes&) = delete;
+    JavaBytes& operator=(const JavaBytes&) = delete;
+
+    jbyte* const data;
+    const jsize size;
+
+private:
+    JNIEnv* const env;
+    const jbyteArray array;
+};
+
 extern "C" {
 #include "utils/utils.h"
 #include "libretro.h"
@@ -195,13 +213,8 @@ JNIEXPORT jboolean JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_unseri
     jbyteArray state
 ) {
     try {
-        jboolean isCopy = JNI_FALSE;
-        jbyte* data = env->GetByteArrayElements(state, &isCopy);
-        if (data == nullptr) throw std::bad_alloc();
-        jsize size = env->GetArrayLength(state);
-
-        bool result = LibretroDroid::getInstance().unserializeState(data, size);
-        env->ReleaseByteArrayElements(state, data, JNI_ABORT);
+        const JavaBytes bytes(env, state);
+        bool result = LibretroDroid::getInstance().unserializeState(bytes.data, bytes.size);
 
         return result ? JNI_TRUE : JNI_FALSE;
 
@@ -291,14 +304,8 @@ JNIEXPORT jboolean JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_unseri
     jbyteArray sram
 ) {
     try {
-        jboolean isCopy = JNI_FALSE;
-        jbyte* data = env->GetByteArrayElements(sram, &isCopy);
-        if (data == nullptr) throw std::bad_alloc();
-        jsize size = env->GetArrayLength(sram);
-
-        bool loaded = LibretroDroid::getInstance().unserializeSRAM(data, size);
-
-        env->ReleaseByteArrayElements(sram, data, JNI_ABORT);
+        const JavaBytes bytes(env, sram);
+        bool loaded = LibretroDroid::getInstance().unserializeSRAM(bytes.data, bytes.size);
         return loaded ? JNI_TRUE : JNI_FALSE;
 
     } catch (std::exception &exception) {

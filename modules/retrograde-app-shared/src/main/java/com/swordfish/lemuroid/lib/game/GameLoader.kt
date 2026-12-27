@@ -41,6 +41,7 @@ import com.swordfish.lemuroid.lib.saves.ShaderCaches
 import com.swordfish.lemuroid.lib.saves.StatesManager
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import com.swordfish.lemuroid.lib.storage.RomFiles
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import timber.log.Timber
@@ -93,11 +94,8 @@ class GameLoader(
                     throw GameLoaderException(GameLoaderError.MissingBiosFiles(missingBiosFiles))
                 }
 
-                val patches =
-                    runCatching {
-                        val dataFiles = retrogradeDatabase.dataFileDao().selectDataFilesForGame(game.id)
-                        GamePatches(appContext).apply(game, lemuroidLibrary.getGameFiles(game, dataFiles))
-                    }.getOrElse { throw it }
+                val dataFiles = retrogradeDatabase.dataFileDao().selectDataFilesForGame(game.id)
+                val patches = GamePatches(appContext).apply(game, lemuroidLibrary.getGameFiles(game, dataFiles))
                 val gameFiles = patches.files
 
                 // NeoBandit: the game's files are open from here: close them if loading stops.
@@ -129,6 +127,8 @@ class GameLoader(
                 )
             } catch (e: GameLoaderException) {
                 Timber.e(e, "Error while preparing game")
+                throw e
+            } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 Timber.e(e, "Error while preparing game")

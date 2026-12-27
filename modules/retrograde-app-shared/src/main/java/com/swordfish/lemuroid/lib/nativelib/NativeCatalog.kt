@@ -49,22 +49,10 @@ internal object NativeCatalog {
         val libretroFullName: String,
         val title: String,
         val shortTitle: String,
-        val uniqueExtensions: List<String>,
-        val supportedExtensions: List<String>,
         val hasMultiDiskSupport: Boolean,
         val fastForwardSupport: Boolean,
         val hasTouchScreen: Boolean,
-        val scanOptions: ScanOptionsData,
         val cores: List<CoreConfigData>,
-    )
-
-    @Serializable
-    private class ScanOptionsData(
-        val scanByFilename: Boolean,
-        val scanByUniqueExtension: Boolean,
-        val scanByPathAndFilename: Boolean,
-        val scanByPathAndSupportedExtensions: Boolean,
-        val scanBySimilarSerial: Boolean,
     )
 
     @Serializable
@@ -198,16 +186,6 @@ internal object NativeCatalog {
             titleResId = stringId(title),
             shortTitleResId = stringId(shortTitle),
             systemCoreConfigs = cores.map { it.toSystemCoreConfig(id) },
-            uniqueExtensions = uniqueExtensions,
-            scanOptions =
-                GameSystem.Companion.ScanOptions(
-                    scanByFilename = scanOptions.scanByFilename,
-                    scanByUniqueExtension = scanOptions.scanByUniqueExtension,
-                    scanByPathAndFilename = scanOptions.scanByPathAndFilename,
-                    scanByPathAndSupportedExtensions = scanOptions.scanByPathAndSupportedExtensions,
-                    scanBySimilarSerial = scanOptions.scanBySimilarSerial,
-                ),
-            supportedExtensions = supportedExtensions,
             hasMultiDiskSupport = hasMultiDiskSupport,
             fastForwardSupport = fastForwardSupport,
             hasTouchScreen = hasTouchScreen,

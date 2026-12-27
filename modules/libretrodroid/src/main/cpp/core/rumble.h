@@ -32,7 +32,7 @@ public:
 
 private:
     std::array<RumbleState, 4> rumbleStates;
-    std::array<bool, 4> dirtyStates;
+    std::array<bool, 4> dirtyStates {};
 };
 
 }

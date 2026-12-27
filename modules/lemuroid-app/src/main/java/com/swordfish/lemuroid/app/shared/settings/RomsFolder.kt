@@ -25,11 +25,7 @@ object RomsFolder {
         }
 
     /** Called after the user picked a custom ROMs folder with Android's folder picker. */
-    @Suppress("UNUSED_PARAMETER")
-    suspend fun onCustomFolderPicked(
-        context: Context,
-        treeUri: Uri,
-    ) = withContext(Dispatchers.IO) {
+    fun onCustomFolderPicked(context: Context) {
         // The library scan adds missing system folders, if the folder is organized in them.
         setLocation(context, LOCATION_CUSTOM)
     }

@@ -99,7 +99,6 @@
     <string name="game_toast_quick_save_loaded">Hurtig indlæst</string>
     <string name="game_toast_quick_save_saved">Hurtig gemt</string>
     <string name="empty_view_default">Ingen filer</string>
-    <string name="core_settings_category_preferences">Indstillinger</string>
     <string name="core_settings_category_controllers">Controllere</string>
     <string name="core_settings_controller">Controller %1$s</string>
     <string name="game_menu_title">Spilmenu</string>

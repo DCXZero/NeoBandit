@@ -9,6 +9,7 @@ import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.io.File
 import java.io.FileOutputStream
+import java.io.IOException
 
 /**
  * Manages custom cover artwork files stored in the app's private external storage.
@@ -50,7 +51,7 @@ class CustomCoverManager(
      * Copies the image at [sourceUri] into private storage and returns the local
      * file:// URI string that should be persisted in [Game.customCoverUri].
      *
-     * Any previously stored cover for this game is deleted first so that
+     * Any previously stored cover for this game is deleted so that
      * switching from e.g. a .jpg to a .webp doesn't leave an orphan.
      */
     suspend fun importCover(
@@ -58,17 +59,19 @@ class CustomCoverManager(
         sourceUri: Uri,
     ): String =
         withContext(Dispatchers.IO) {
-            // Remove any existing cover regardless of its extension
-            deleteCoversForGameId(gameId)
-
-            val ext = extensionForUri(sourceUri)
-            val destFile = coverFileForGame(gameId, ext)
-            appContext.contentResolver.openInputStream(sourceUri)?.use { input ->
-                FileOutputStream(destFile).use { output ->
-                    input.copyTo(output)
-                }
-            } ?: throw IllegalStateException("Cannot open input stream for $sourceUri")
-            Uri.fromFile(destFile).toString()
+            // Copied first: the current cover stays when the new one can't be read.
+            val newFile = File(getCoversDirectory(), "new_$gameId.tmp")
+            try {
+                appContext.contentResolver.openInputStream(sourceUri)?.use { input ->
+                    FileOutputStream(newFile).use { output -> input.copyTo(output) }
+                } ?: throw IOException("Cannot open input stream for $sourceUri")
+                deleteCoversForGameId(gameId)
+                val destFile = coverFileForGame(gameId, extensionForUri(sourceUri))
+                if (!newFile.renameTo(destFile)) throw IOException("Could not save ${destFile.name}")
+                Uri.fromFile(destFile).toString()
+            } finally {
+                newFile.delete()
+            }
         }
 
     /** Deletes the locally-stored cover for [gameId], regardless of extension. */

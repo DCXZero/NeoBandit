@@ -24,7 +24,7 @@ class ReviewManager {
         activity: Activity,
         sessionTimeMillis: Long,
     ) {
-        // Only sessions which lasted more than 10 minutes considered good sessions
+        // Only sessions which lasted more than 5 minutes are considered good sessions
         if (sessionTimeMillis < MIN_GAME_SESSION_LENGTH) {
             return
         }

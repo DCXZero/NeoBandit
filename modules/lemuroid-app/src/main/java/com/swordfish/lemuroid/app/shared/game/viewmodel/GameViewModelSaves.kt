@@ -258,7 +258,11 @@ class GameViewModelSaves(
                 0
             }
         // An empty state means the core couldn't save one: don't write it over a good save.
-        val state = retroGameView.serializeState(useEmulationThread).takeIf { it.isNotEmpty() } ?: return null
+        val state =
+            runCatching { retroGameView.serializeState(useEmulationThread) }
+                .onFailure { Timber.e(it, "Could not take a save state") }
+                .getOrNull()
+                ?.takeIf { it.isNotEmpty() } ?: return null
         return SaveState(
             state,
             SaveState.Metadata(currentDisk, systemCoreConfig.statesVersion),
@@ -310,7 +314,7 @@ class GameViewModelSaves(
 
     fun saveQuickSave() {
         val state = runCatching { getCurrentSaveState() }.getOrNull()
-        if (state == null || state.state.isEmpty()) {
+        if (state == null) {
             sideEffects.showToast(appContext.getString(R.string.game_toast_save_state_failed))
             return
         }

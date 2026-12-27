@@ -31,7 +31,5 @@ data class Cheat(
 
         /** NeoBandit: to and from the shared C++ cheats code (native/shared/src/cheats). */
         fun fromEntry(entry: NativeCheats.Entry) = Cheat(entry.description, entry.code, entry.custom, entry.pinned)
-
-        const val CODE_SEPARATOR = "+"
     }
 }

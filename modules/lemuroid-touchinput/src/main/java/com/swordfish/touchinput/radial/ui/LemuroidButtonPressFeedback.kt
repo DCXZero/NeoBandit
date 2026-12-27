@@ -73,10 +73,7 @@ fun LemuroidButtonPressFeedback(
                 contentAlignment = Alignment.Center,
             ) {
                 LemuroidControlBackground()
-                LemuroidButtonForeground(
-                    pressed = remember { mutableStateOf(false) },
-                    icon = icon,
-                )
+                LemuroidButtonForeground(icon)
 
                 CircularProgressIndicator(
                     modifier =
@@ -84,7 +81,7 @@ fun LemuroidButtonPressFeedback(
                             .fillMaxSize(0.625f)
                             .align(Alignment.Center),
                     progress = { animatedProgress },
-                    color = LocalLemuroidPadTheme.current.icons(false),
+                    color = LocalLemuroidPadTheme.current.icons,
                     trackColor = Color.Transparent,
                 )
             }

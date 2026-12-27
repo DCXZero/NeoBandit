@@ -99,7 +99,6 @@
     <string name="game_toast_quick_save_loaded">Cargado rápido</string>
     <string name="game_toast_quick_save_saved">Guardado rápido</string>
     <string name="empty_view_default">Sin objetos</string>
-    <string name="core_settings_category_preferences">Preferencias</string>
     <string name="core_settings_category_controllers">Mandos</string>
     <string name="core_settings_controller">Mando %1$s</string>
     <string name="game_menu_title">Menú de juegos</string>

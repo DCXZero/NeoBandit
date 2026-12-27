@@ -104,11 +104,6 @@ JNIEXPORT jstring JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeCoreOp
             jni::fromJava(env, current)));
 }
 
-JNIEXPORT jint JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeCoreOptions_nativeCurrentIndex(
-        JNIEnv* env, jclass, jobjectArray entryValues, jstring current) {
-    return coreoptions::currentIndex(jni::stringsFromJava(env, entryValues), jni::fromJava(env, current));
-}
-
 JNIEXPORT jboolean JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeCoreOptions_nativeIsSwitch(
         JNIEnv* env, jclass, jobjectArray entryValues) {
     return coreoptions::isSwitch(jni::stringsFromJava(env, entryValues));

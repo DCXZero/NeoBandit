@@ -54,16 +54,20 @@ std::string withoutMetadata(const std::string& name) {
     return files::lowercase(name).ends_with(METADATA) ? name.substr(0, name.size() - std::string(METADATA).size()) : name;
 }
 
-/** Lemuroid's own names to RetroArch's: "Game.gba.slot1" -> "Game.state1", "Game.gba.state" -> "Game.state.auto". */
+/**
+ * Lemuroid's own names to RetroArch's: "Game.gba.slot1" -> "Game.state1", "Game.gba.state" -> "Game.state.auto".
+ * And RetroArch's slot 0, "Game.state", which isn't one of the app's, goes to the last one: the others keep their numbers.
+ */
 std::string retroArchStateName(const std::string& name) {
     const auto state = withoutMetadata(name);
     const auto info = name.substr(state.size());
     const auto [rom, ending] = splitEnding(state);
     const auto [stem, extension] = splitEnding(rom);
-    if (stem.empty() || extension.empty() || !std::all_of(extension.begin(), extension.end(), [](char c) { return isWord(c) && c != '_'; })) return name;
-    if (isSlot(ending)) return stem + ".state" + ending.back() + info;
-    if (ending == "state" && catalog::findByUniqueExtension(extension) != nullptr) return stem + ".state.auto" + info;
-    return name;
+    if (!stem.empty() && !extension.empty() && std::all_of(extension.begin(), extension.end(), [](char c) { return isWord(c) && c != '_'; })) {
+        if (isSlot(ending)) return stem + ".state" + ending.back() + info;
+        if (ending == "state" && catalog::findByUniqueExtension(extension) != nullptr) return stem + ".state.auto" + info;
+    }
+    return ending == "state" ? slotName(rom + ".rom", MAX_STATES - 1) + info : name;
 }
 
 /** Only letters and digits, without what's in brackets and words that come and go. */

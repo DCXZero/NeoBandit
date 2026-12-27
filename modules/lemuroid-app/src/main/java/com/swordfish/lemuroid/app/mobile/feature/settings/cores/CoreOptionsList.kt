@@ -58,7 +58,6 @@ fun CoreOptionsList(
     lemuroidDefaults: Map<String, String>,
     inGame: Boolean = false,
 ) {
-    val context = LocalContext.current
     // Bumped by "Reset to defaults": every setting then goes back to its default.
     var resetAll by remember { mutableIntStateOf(0) }
     var confirmResetAll by rememberSaveable { mutableStateOf(false) }

@@ -7,7 +7,6 @@ import com.fredporciuncula.flow.preferences.FlowSharedPreferences
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.game.GraphicsApi
 import com.swordfish.lemuroid.app.shared.settings.HDModeQuality
-import com.swordfish.lemuroid.common.math.Fraction
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import dagger.Lazy
@@ -187,7 +186,7 @@ class SettingsManager(
             sharedPreferences
                 .getInt(getString(keyId), defaultNumerator)
                 .asFlow()
-                .map { Fraction(it, denominator).floatValue }
+                .map { it.toFloat() / denominator }
                 .first()
         }
 
@@ -324,7 +323,6 @@ class SettingsManager(
             }
         }
 
-        const val FAST_FORWARD_AUDIO_NORMAL = "normal"
         const val FAST_FORWARD_AUDIO_MUTE = "mute"
         const val FAST_FORWARD_AUDIO_LOWER = "lower"
     }

@@ -27,11 +27,6 @@ class PPSSPPAssetsManager : CoreID.AssetsManager {
         }
 
         try {
-            // The "full" APK carries the files itself.
-            directoriesManager.openBundledAsset(BUNDLED_ASSETS_FILE)?.let { stream ->
-                extract(directoriesManager, ZipInputStream(stream), sharedPreferences)
-                return
-            }
             val response = coreUpdaterApi.downloadZip(CoresRelease.PPSSPP_ASSETS_URL)
             handleSuccess(directoriesManager, response, sharedPreferences)
         } catch (e: Throwable) {
@@ -53,14 +48,6 @@ class PPSSPPAssetsManager : CoreID.AssetsManager {
         sharedPreferences: SharedPreferences,
     ) {
         val zip = response.body() ?: throw java.io.IOException("Empty response for the PPSSPP files")
-        extract(directoriesManager, zip, sharedPreferences)
-    }
-
-    private suspend fun extract(
-        directoriesManager: DirectoriesManager,
-        zip: ZipInputStream,
-        sharedPreferences: SharedPreferences,
-    ) {
         val coreAssetsDirectory = getAssetsDirectory(directoriesManager)
         coreAssetsDirectory.deleteRecursively()
         coreAssetsDirectory.mkdirs()
@@ -114,7 +101,5 @@ class PPSSPPAssetsManager : CoreID.AssetsManager {
         const val PPSSPP_ASSETS_VERSION_KEY = "ppsspp_assets_version_key"
 
         const val PPSSPP_ASSETS_FOLDER_NAME = "PPSSPP"
-
-        private const val BUNDLED_ASSETS_FILE = "ppsspp-assets.zip"
     }
 }

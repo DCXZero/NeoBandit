@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// NeoBandit: the rules of SavesImporter.kt.
+// NeoBandit: the rules for importing saves.
 #ifndef LEMUROID_SHARED_IMPORTNAMES_H
 #define LEMUROID_SHARED_IMPORTNAMES_H
 
@@ -43,6 +43,8 @@ public:
         std::string romFileName, title;
         /** The console's folder. */
         std::string system;
+        /** For whoever asks: which of its games this is. */
+        int index = 0;
     };
 
     explicit SaveMatcher(const std::vector<Game>& games);

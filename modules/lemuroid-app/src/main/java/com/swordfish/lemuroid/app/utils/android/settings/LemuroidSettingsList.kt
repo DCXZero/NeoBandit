@@ -289,17 +289,6 @@ fun SettingsRadioRows(
 ) {
     val isTV = rememberIsTV()
     val tvRowPadding = if (isTV) Modifier.padding(horizontal = 12.dp) else Modifier
-    // With a remote, the chosen value takes the focus when the dialog opens.
-    val selectedFocus = remember { FocusRequester() }
-    val initialIndex = remember { state.value }
-    if (isTV) {
-        LaunchedEffect(Unit) {
-            repeat(DIALOG_FOCUS_TRIES) {
-                delay(DIALOG_FOCUS_DELAY_MS)
-                if (runCatching { selectedFocus.requestFocus() }.isSuccess) return@LaunchedEffect
-            }
-        }
-    }
     Column(modifier = Modifier.fillMaxWidth().selectableGroup()) {
         items.forEachIndexed { index, item ->
             Row(

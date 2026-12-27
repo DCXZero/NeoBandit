@@ -96,9 +96,9 @@ def main():
     known = systems()
     with ThreadPoolExecutor(6) as pool:
         lists = list(pool.map(lambda system: covers(work, *system), known))
-    text = "".join(f"#{system}\n" + "".join(name + "\n" for name in names) for (system, _), (_, names) in zip(known, lists))
+    text = "".join(f"#{system}\n" + "".join(name + "\n" for name in names) for (system, _), (_, names) in zip(known, lists, strict=True))
     OUTPUT.write_text(text, encoding="utf-8")
-    for (system, _), (total, names) in zip(known, lists):
+    for (system, _), (total, names) in zip(known, lists, strict=True):
         print(f"{system:14} {total:6} pictures, {len(names):6} listed")
     print(f"{OUTPUT}: {len(text) // 1024} KB")
 

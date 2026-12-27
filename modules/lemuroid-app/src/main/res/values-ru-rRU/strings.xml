@@ -99,7 +99,6 @@
     <string name="game_toast_quick_save_loaded">Быстрая загрузка</string>
     <string name="game_toast_quick_save_saved">Быстрое сохранение</string>
     <string name="empty_view_default">Нет элементов</string>
-    <string name="core_settings_category_preferences">Предпочтения</string>
     <string name="core_settings_category_controllers">Контроллеры</string>
     <string name="core_settings_controller">Контроллер %1$s</string>
     <string name="game_menu_title">Меню игры</string>

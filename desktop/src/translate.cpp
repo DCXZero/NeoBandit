@@ -32,7 +32,7 @@ QString found(const QString& english) {
     // What opens a window is called as what it's for.
     if (text.isNull() && key.endsWith("...")) if (text = all.value(key.chopped(3)); !text.isNull()) text += "...";
     // The letter for Alt: the first, where people type with letters. Two with the same one take turns.
-    if (!text.isNull() && key.size() < english.size() && text[0].isLetter() && text[0].unicode() < 0x500) text.prepend('&');
+    if (!text.isEmpty() && key.size() < english.size() && text[0].isLetter() && text[0].unicode() < 0x500) text.prepend('&');
     return text;
 }
 

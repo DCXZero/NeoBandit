@@ -15,7 +15,7 @@ object DocumentFileParser {
         context: Context,
         baseStorageFile: BaseStorageFile,
     ): StorageFile =
-        if (baseStorageFile.extension == "zip") {
+        if (baseStorageFile.extension.equals("zip", ignoreCase = true)) {
             Timber.d("Detected zip file. ${baseStorageFile.name}")
             parseZipFile(context, baseStorageFile)
         } else {

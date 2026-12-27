@@ -6,9 +6,6 @@ import com.swordfish.lemuroid.metadata.libretrodb.db.entity.LibretroRom
 
 @Dao
 interface GameDao {
-    @Query("SELECT * FROM games WHERE romName LIKE :romName")
-    suspend fun findByName(romName: String): List<LibretroRom>?
-
     /** NeoBandit: hacks and translations have the original's file name too: the original first. */
     @Query(
         "SELECT * FROM games WHERE romName = :romName " +

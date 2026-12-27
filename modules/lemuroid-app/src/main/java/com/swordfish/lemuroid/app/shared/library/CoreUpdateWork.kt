@@ -92,6 +92,9 @@ class CoreUpdateWork(
             }
         }
 
+        // Cancelled, or replaced by a newer request (which includes these cores): nothing failed.
+        if (isStopped) return Result.success()
+
         // NeoBandit: cores left out for lack of storage get a notification saying so.
         val status = runCatching { coreUpdater.coreStatus(applicationContext, cores) }.getOrNull()
         status?.let {

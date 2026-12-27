@@ -115,7 +115,7 @@ class StorageAccessFrameworkProvider(
         cursor.use {
             while (it.moveToNext()) {
                 val documentId = it.getString(0)
-                val documentName = it.getString(1)
+                val documentName = it.getString(1) ?: continue
                 val documentSize = it.getLong(2)
                 val mimeType = it.getString(3)
 
@@ -123,8 +123,8 @@ class StorageAccessFrameworkProvider(
                     // NeoBandit: hidden folders and NeoBandit's own covers/saves/states folders
                     // (when the ROMs folder is the NeoBandit folder itself) hold no games: thousands
                     // of cover images would only slow the scan down.
-                    val name = documentName ?: ""
-                    if (!name.startsWith(".") && name.lowercase() !in SKIPPED_FOLDERS) resultDirectories.add(documentId)
+                    val isSkipped = documentName.startsWith(".") || documentName.lowercase() in SKIPPED_FOLDERS
+                    if (!isSkipped) resultDirectories.add(documentId)
                 } else {
                     val documentUri =
                         DocumentsContract.buildDocumentUriUsingTree(

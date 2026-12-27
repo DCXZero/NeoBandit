@@ -324,11 +324,7 @@ class MainActivity :
                             modifier = Modifier.padding(padding),
                             viewModel =
                                 viewModel(
-                                    factory =
-                                        HomeViewModel.Factory(
-                                            applicationContext,
-                                            retrogradeDb,
-                                        ),
+                                    factory = HomeViewModel.Factory(retrogradeDb),
                                 ),
                             onGameClick = onGameClick,
                             onGameLongClick = onGameLongClick,
@@ -410,7 +406,6 @@ class MainActivity :
                                     factory =
                                         SettingsViewModel.Factory(
                                             applicationContext,
-                                            settingsInteractor,
                                             FlowSharedPreferences(
                                                 SharedPreferencesHelper.getLegacySharedPreferences(
                                                     applicationContext,

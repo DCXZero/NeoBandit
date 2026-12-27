@@ -5,7 +5,6 @@ buildscript {
     }
     dependencies {
         classpath(deps.plugins.android)
-        classpath(deps.plugins.navigationSafeArgs)
         classpath(deps.plugins.kotlinGradlePlugin)
     }
 }

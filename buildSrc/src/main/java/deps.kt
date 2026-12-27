@@ -24,7 +24,6 @@ object deps {
         const val serialization   = "1.13.0"
         const val fragment        = "1.9.1"
         const val activity        = "1.13.0"
-        const val libretrodroid   = "0.14.0"
         const val composeBom      = "2026.12.00"
         const val coroutines      = "1.11.0"
 
@@ -37,7 +36,6 @@ object deps {
         object androidx {
             object appcompat {
                 const val appcompat = "androidx.appcompat:appcompat:1.8.0"
-                const val recyclerView = "androidx.recyclerview:recyclerview:1.4.0"
                 const val constraintLayout = "androidx.constraintlayout:constraintlayout:2.2.2"
             }
             object leanback {
@@ -47,11 +45,9 @@ object deps {
             object ktx {
                 const val core = "androidx.core:core-ktx:1.19.1"
                 const val coreKtx = "androidx.core:core-ktx:1.19.1"
-                const val collection = "androidx.collection:collection-ktx:1.7.0"
             }
             object lifecycle {
                 const val commonJava8 = "androidx.lifecycle:lifecycle-common-java8:${versions.lifecycle}"
-                const val processor = "androidx.lifecycle:lifecycle-compiler:${versions.lifecycle}"
                 const val runtime = "androidx.lifecycle:lifecycle-runtime-ktx:${versions.lifecycle}"
                 const val viewModelCompose = "androidx.lifecycle:lifecycle-viewmodel-compose:${versions.lifecycle}"
             }
@@ -64,8 +60,6 @@ object deps {
                 const val compose = "androidx.paging:paging-compose:${versions.paging}"
             }
             object navigation {
-                const val navigationFragment = "androidx.navigation:navigation-fragment-ktx:${versions.navigation}"
-                const val navigationUi = "androidx.navigation:navigation-ui-ktx:${versions.navigation}"
                 const val compose = "androidx.navigation:navigation-compose:${versions.navigation}"
             }
             object room {
@@ -89,7 +83,6 @@ object deps {
                 const val composeBom = "androidx.compose:compose-bom:${versions.composeBom}"
                 const val material3 = "androidx.compose.material3:material3"
                 const val extendedIcons = "androidx.compose.material:material-icons-extended"
-                const val coreIcons = "androidx.compose.material:material-icons-core"
                 const val tooling = "androidx.compose.ui:ui-tooling"
                 const val toolingPreview = "androidx.compose.ui:ui-tooling-preview"
                 const val geometry = "androidx.compose.ui:ui-geometry"
@@ -98,8 +91,6 @@ object deps {
                 const val ui = "androidx.compose.ui:ui"
 
                 object accompanist {
-                    const val systemUiController = "com.google.accompanist:accompanist-systemuicontroller:${versions.accompanist}"
-                    const val navigationMaterial = "com.google.accompanist:accompanist-navigation-material:${versions.accompanist}"
                     const val drawablePainter = "com.google.accompanist:accompanist-drawablepainter:${versions.accompanist}"
                 }
             }
@@ -145,12 +136,10 @@ object deps {
         object composeSettings {
             const val uiTiles = "com.github.alorma.compose-settings:ui-tiles:3.5.0"
             const val uiTilesExtended = "com.github.alorma.compose-settings:ui-tiles-extended:3.5.0"
-            const val diskStorage = "com.github.alorma:compose-settings-storage-disk:2.0.0"
             const val memoryStorage = "com.github.alorma:compose-settings-storage-memory:2.0.0"
         }
 
         const val kotlinxCoroutinesAndroid = "org.jetbrains.kotlinx:kotlinx-coroutines-android:${versions.coroutines}"
-        const val okio                     = "com.squareup.okio:okio:3.18.2"
         const val okHttp3                  = "com.squareup.okhttp3:okhttp:${versions.okHttp}"
         const val retrofit                 = "com.squareup.retrofit2:retrofit:${versions.retrofit}"
         const val flowPreferences          = "com.fredporciuncula:flow-preferences:1.9.1"
@@ -159,13 +148,10 @@ object deps {
         const val guava                    = "com.google.guava:guava:33.8.0-android"
         const val harmony                  = "com.frybits.harmony:harmony:1.2.7"
         const val startup                  = "androidx.startup:startup-runtime:1.2.0"
-        const val libretrodroid            = "com.github.Swordfish90:LibretroDroid:${versions.libretrodroid}"
-//        const val libretrodroid            = "com.swordfish:libretrodroid:unspecified"
     }
 
     object plugins {
         const val android = "com.android.tools.build:gradle:9.5.3"
-        const val navigationSafeArgs = "androidx.navigation:navigation-safe-args-gradle-plugin:${versions.navigation}"
         const val kotlinGradlePlugin = "org.jetbrains.kotlin:kotlin-gradle-plugin:${versions.kotlin}"
     }
 }

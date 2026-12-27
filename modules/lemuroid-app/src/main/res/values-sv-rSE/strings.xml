@@ -99,7 +99,6 @@
     <string name="game_toast_quick_save_loaded">Snabb laddad</string>
     <string name="game_toast_quick_save_saved">Snabb sparad</string>
     <string name="empty_view_default">Inga objekt</string>
-    <string name="core_settings_category_preferences">Inställningar</string>
     <string name="core_settings_category_controllers">Handkontroller</string>
     <string name="core_settings_controller">Handkontroll %1$s</string>
     <string name="game_menu_title">Spelmeny</string>

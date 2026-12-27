@@ -99,7 +99,7 @@ class MainTVActivity :
         if (savedInstanceState == null) openLastGameIfAsked()
     }
 
-    /** NeoBandit: "Open last game on start" (Settings > Interface), as on phones. */
+    /** NeoBandit: "Open last game on start" (Settings > General), as on phones. */
     private fun openLastGameIfAsked() {
         if (intent?.action != Intent.ACTION_MAIN) return
         if (intent?.getBooleanExtra(NotificationsManager.EXTRA_FROM_NOTIFICATION, false) == true) return

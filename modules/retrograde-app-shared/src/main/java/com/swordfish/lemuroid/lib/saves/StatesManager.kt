@@ -20,8 +20,8 @@ import timber.log.Timber
 import java.io.File
 
 /**
- * Save states (resume point and slots). Like battery saves they live only in the SAVES folder:
- * NeoBandit/states/<system> or the ROMs folder. App storage (states/<core>) is a fallback used
+ * Save states (resume point and slots). Like battery saves they live only in the NeoBandit folder:
+ * states/<system>. App storage (states/<core>) is a fallback used
  * while that folder can't be reached; anything left there moves into the folder on the next access.
  */
 class StatesManager(
@@ -246,7 +246,7 @@ class StatesManager(
         coreName: String,
     ): Set<String>? {
         val storage = externalSavesStorage ?: return null
-        val folder = ExternalSavesStorage.safely("open states") { storage.statesFolder(game, coreName) } ?: return null
+        val folder = ExternalSavesStorage.safely("open states") { storage.statesFolder(game) } ?: return null
         val names = ExternalSavesStorage.safely("list states") { folder.lastModifiedTimes().keys } ?: return null
         val fallback = File(directoriesManager.getStatesDirectory(), coreName).list()?.toSet() ?: emptySet()
         return names + fallback
@@ -276,7 +276,7 @@ class StatesManager(
         coreName: String,
     ): ExternalSavesStorage.SaveFolder? {
         val storage = externalSavesStorage ?: return null
-        val folder = ExternalSavesStorage.safely("open states") { storage.statesFolder(game, coreName) } ?: return null
+        val folder = ExternalSavesStorage.safely("open states") { storage.statesFolder(game) } ?: return null
         ExternalSavesStorage.safely("move states") { moveFallbackStates(game, coreName, folder) }
         ExternalSavesStorage.safely("convert states") {
             storage.importedStatesFolder()?.let { copyImportedRetroArchStates(game, it, folder) }
@@ -486,7 +486,7 @@ class StatesManager(
     }
 
     // NeoBandit: RetroArch's state names, so states can be shared with RetroArch:
-    // the Autosave slot is RetroArch's auto state, slots 1-4 are its slots 1-4.
+    // the Autosave slot is RetroArch's auto state, slots 1-8 are its slots 1-8.
     private fun getAutoSaveFileName(game: Game) = NativeSaves.autoSaveName(game.fileName)
 
     /** NeoBandit: "Game.state.auto.bak1" (newest) and ".bak2" (import backups are ".backup1"...). */

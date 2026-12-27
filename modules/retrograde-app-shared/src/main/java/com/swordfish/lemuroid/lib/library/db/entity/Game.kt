@@ -19,7 +19,6 @@
 
 package com.swordfish.lemuroid.lib.library.db.entity
 
-import androidx.recyclerview.widget.DiffUtil
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
@@ -59,21 +58,4 @@ data class Game(
     val score: Int? = null,
 ) : Serializable {
     fun displayName(): String = customName ?: title
-
-    fun displayCoverUrl(): String? = customCoverUri ?: coverFrontUrl
-
-    companion object {
-        val DIFF_CALLBACK =
-            object : DiffUtil.ItemCallback<Game>() {
-                override fun areItemsTheSame(
-                    oldItem: Game,
-                    newItem: Game,
-                ): Boolean = oldItem.id == newItem.id
-
-                override fun areContentsTheSame(
-                    oldItem: Game,
-                    newItem: Game,
-                ): Boolean = oldItem == newItem
-            }
-    }
 }

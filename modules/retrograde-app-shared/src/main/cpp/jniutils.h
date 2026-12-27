@@ -48,6 +48,8 @@ R guarded(JNIEnv* env, R fallback, F&& body) noexcept {
 std::vector<std::string> stringsFromJava(JNIEnv* env, jobjectArray array);
 /** UTF-8 texts as a Java String[]. */
 jobjectArray stringsToJava(JNIEnv* env, const std::vector<std::string>& values);
+/** The same, with null for those that are missing. */
+jobjectArray optionalStringsToJava(JNIEnv* env, const std::vector<std::optional<std::string>>& values);
 /** A Java int[] as ints (empty for null). */
 std::vector<int> intsFromJava(JNIEnv* env, jintArray array);
 /** Ints as a Java int[]. */

@@ -7,6 +7,7 @@
 
 #include "jniutils.h"
 #include "saves/coresaves.h"
+#include "saves/importnames.h"
 #include "saves/saves.h"
 #include "saves/statefiles.h"
 
@@ -29,24 +30,6 @@ jbyteArray toJava(JNIEnv* env, const std::vector<uint8_t>& bytes) {
     return result;
 }
 
-jobjectArray strings(JNIEnv* env, const std::vector<std::optional<std::string>>& values) {
-    jclass stringClass = env->FindClass("java/lang/String");
-    jobjectArray result = env->NewObjectArray(static_cast<jsize>(values.size()), stringClass, nullptr);
-    if (result == nullptr) return nullptr; // OutOfMemoryError pending
-    for (size_t i = 0; i < values.size(); i++) {
-        if (!values[i]) continue;
-        jstring text = jni::toJava(env, *values[i]);
-        env->SetObjectArrayElement(result, static_cast<jsize>(i), text);
-        env->DeleteLocalRef(text);
-    }
-    env->DeleteLocalRef(stringClass);
-    return result;
-}
-
-jobjectArray strings(JNIEnv* env, const std::vector<std::string>& values) {
-    return strings(env, std::vector<std::optional<std::string>>(values.begin(), values.end()));
-}
-
 std::set<std::string> stringSet(JNIEnv* env, jobjectArray array) {
     std::set<std::string> result;
     jsize count = env->GetArrayLength(array);
@@ -66,12 +49,7 @@ jobjectArray planToJava(JNIEnv* env, const std::vector<saves::Operation>& plan) 
         flat.emplace_back(operation.from);
         flat.emplace_back(operation.to);
     }
-    return strings(env, flat);
-}
-
-std::optional<std::string> optionalString(JNIEnv* env, jstring text) {
-    if (text == nullptr) return std::nullopt;
-    return jni::fromJava(env, text);
+    return jni::optionalStringsToJava(env, flat);
 }
 
 }
@@ -80,21 +58,17 @@ std::optional<std::string> optionalString(JNIEnv* env, jstring text) {
 
 extern "C" {
 
-/** { MAX_STATES, MAX_AUTOSAVE_BACKUPS, MAX_SAVE_BACKUPS, FAILURES_BEFORE_BACKUP }. */
+/** { MAX_STATES, MAX_AUTOSAVE_BACKUPS, FAILURES_BEFORE_BACKUP }. */
 JNIEXPORT jintArray JNICALL SAVES(nativeConstants)(JNIEnv* env, jclass) {
-    jint values[4] = {saves::MAX_STATES, saves::MAX_AUTOSAVE_BACKUPS, saves::MAX_SAVE_BACKUPS, saves::FAILURES_BEFORE_BACKUP};
-    jintArray result = env->NewIntArray(4);
+    jint values[3] = {saves::MAX_STATES, saves::MAX_AUTOSAVE_BACKUPS, saves::FAILURES_BEFORE_BACKUP};
+    jintArray result = env->NewIntArray(3);
     if (result == nullptr) return nullptr; // OutOfMemoryError pending
-    env->SetIntArrayRegion(result, 0, 4, values);
+    env->SetIntArrayRegion(result, 0, 3, values);
     return result;
 }
 
 JNIEXPORT jlong JNICALL SAVES(nativeSyncToleranceMs)(JNIEnv*, jclass) {
     return saves::SYNC_TOLERANCE_MS;
-}
-
-JNIEXPORT jstring JNICALL SAVES(nativeAutoBackupSuffix)(JNIEnv* env, jclass) {
-    return jni::toJava(env, std::string(saves::AUTO_BACKUP_SUFFIX));
 }
 
 /** kind: 0 save RAM, 1 .sav, 2 autosave, 3 slot [slot], 4 preview slot [slot]. */
@@ -120,7 +94,7 @@ JNIEXPORT jstring JNICALL SAVES(nativeMetadataName)(JNIEnv* env, jclass, jstring
 /** retroArchOnly: the autosave and slots; otherwise the autosave backups too. */
 JNIEXPORT jobjectArray JNICALL SAVES(nativeStateNames)(JNIEnv* env, jclass, jstring romFileName, jboolean retroArchOnly) {
     auto rom = jni::fromJava(env, romFileName);
-    return strings(env, retroArchOnly ? saves::retroArchStateNames(rom) : saves::allStateNames(rom));
+    return jni::stringsToJava(env, retroArchOnly ? saves::retroArchStateNames(rom) : saves::allStateNames(rom));
 }
 
 JNIEXPORT jstring JNICALL SAVES(nativeStateStem)(JNIEnv* env, jclass, jstring fileName) {
@@ -169,7 +143,7 @@ JNIEXPORT jint JNICALL SAVES(nativeBackupToUse)(JNIEnv*, jclass, jint failedStar
 }
 
 JNIEXPORT jstring JNICALL SAVES(nativeEncodeMetadata)(JNIEnv* env, jclass, jint diskIndex, jint version, jstring coreName, jstring saveCrc) {
-    return jni::toJava(env, saves::encodeMetadata({diskIndex, version, optionalString(env, coreName), optionalString(env, saveCrc)}));
+    return jni::toJava(env, saves::encodeMetadata({diskIndex, version, jni::optionalFromJava(env, coreName), jni::optionalFromJava(env, saveCrc)}));
 }
 
 JNIEXPORT jstring JNICALL SAVES(nativeSaveCrc)(JNIEnv* env, jclass, jbyteArray save) {
@@ -182,7 +156,7 @@ JNIEXPORT jstring JNICALL SAVES(nativeSaveCrc)(JNIEnv* env, jclass, jbyteArray s
 JNIEXPORT jboolean JNICALL SAVES(nativeSaveReplacesAutoSave)(JNIEnv* env, jclass, jstring autoSaveCrc, jbyteArray save, jlong saveTime, jlong autoSaveTime) {
     return jni::guarded(env, static_cast<jboolean>(JNI_FALSE), [&]() -> jboolean {
         auto data = copyBytes(env, save);
-        return saves::saveReplacesAutoSave(optionalString(env, autoSaveCrc), data.data(), data.size(), saveTime, autoSaveTime) ? JNI_TRUE : JNI_FALSE;
+        return saves::saveReplacesAutoSave(jni::optionalFromJava(env, autoSaveCrc), data.data(), data.size(), saveTime, autoSaveTime) ? JNI_TRUE : JNI_FALSE;
     });
 }
 
@@ -190,7 +164,7 @@ JNIEXPORT jboolean JNICALL SAVES(nativeSaveReplacesAutoSave)(JNIEnv* env, jclass
 JNIEXPORT jobjectArray JNICALL SAVES(nativeDecodeMetadata)(JNIEnv* env, jclass, jstring json) {
     return jni::guarded(env, static_cast<jobjectArray>(nullptr), [&]() -> jobjectArray {
         auto metadata = saves::decodeMetadata(jni::fromJava(env, json));
-        return strings(env, {std::to_string(metadata.diskIndex), std::to_string(metadata.version), metadata.coreName, metadata.saveCrc});
+        return jni::optionalStringsToJava(env, {std::to_string(metadata.diskIndex), std::to_string(metadata.version), metadata.coreName, metadata.saveCrc});
     });
 }
 
@@ -237,7 +211,7 @@ JNIEXPORT jstring JNICALL SAVES(nativeOwnedRoot)(JNIEnv* env, jclass, jstring co
 }
 
 JNIEXPORT jboolean JNICALL SAVES(nativeInScope)(JNIEnv* env, jclass, jstring path, jstring owned) {
-    return coresaves::inScope(jni::fromJava(env, path), optionalString(env, owned)) ? JNI_TRUE : JNI_FALSE;
+    return coresaves::inScope(jni::fromJava(env, path), jni::optionalFromJava(env, owned)) ? JNI_TRUE : JNI_FALSE;
 }
 
 JNIEXPORT jboolean JNICALL SAVES(nativeIsCoreSaveFolder)(JNIEnv* env, jclass, jstring path) {
@@ -262,6 +236,52 @@ JNIEXPORT jlong JNICALL SAVES(nativeCoreSaveMaxBytes)(JNIEnv*, jclass) {
 
 JNIEXPORT jstring JNICALL SAVES(nativeCoreSavesBackupFolder)(JNIEnv* env, jclass) {
     return jni::toJava(env, std::string(coresaves::BACKUP_FOLDER));
+}
+
+/** 0: a battery save, 1: a state, -1: can't be used. */
+JNIEXPORT jint JNICALL SAVES(nativeImportKind)(JNIEnv* env, jclass, jstring fileName) {
+    const auto kind = saves::importKind(jni::fromJava(env, fileName));
+    return kind ? static_cast<jint>(*kind) : -1;
+}
+
+JNIEXPORT jboolean JNICALL SAVES(nativeIsSavesFolder)(JNIEnv* env, jclass, jstring name) {
+    return saves::isSavesFolder(jni::fromJava(env, name)) ? JNI_TRUE : JNI_FALSE;
+}
+
+JNIEXPORT jstring JNICALL SAVES(nativeImportStem)(JNIEnv* env, jclass, jstring fileName) {
+    return jni::toJava(env, saves::importStem(jni::fromJava(env, fileName)));
+}
+
+JNIEXPORT jstring JNICALL SAVES(nativeImportSystem)(JNIEnv* env, jclass, jstring folderName, jstring fileName) {
+    return jni::toJava(env, saves::importSystem(jni::fromJava(env, folderName), jni::fromJava(env, fileName)));
+}
+
+/** [romFileName] null: no game matched. */
+JNIEXPORT jstring JNICALL SAVES(nativeImportedName)(JNIEnv* env, jclass, jstring fileName, jstring romFileName) {
+    return jni::toJava(env, saves::importedName(jni::fromJava(env, fileName), jni::fromJava(env, romFileName)));
+}
+
+/** The game (its place in [romFileNames]) of each save; -1: none. [systems]: the consoles' folders, null when unknown. */
+JNIEXPORT jintArray JNICALL SAVES(nativeMatchSaves)(JNIEnv* env, jclass, jobjectArray stems, jobjectArray systems, jobjectArray romFileNames,
+                                                    jobjectArray titles, jobjectArray gameSystems) {
+    return jni::guarded(env, static_cast<jintArray>(nullptr), [&]() -> jintArray {
+        const auto roms = jni::stringsFromJava(env, romFileNames);
+        const auto names = jni::stringsFromJava(env, titles);
+        const auto folders = jni::stringsFromJava(env, gameSystems);
+        std::vector<saves::SaveMatcher::Game> games;
+        for (size_t i = 0; i < roms.size(); i++) games.push_back({roms[i], names.at(i), folders.at(i), static_cast<int>(i)});
+        const saves::SaveMatcher matcher(games);
+
+        const auto saveStems = jni::stringsFromJava(env, stems);
+        const auto saveSystems = jni::stringsFromJava(env, systems);
+        std::vector<int> result;
+        for (size_t i = 0; i < saveStems.size(); i++) {
+            const auto& system = saveSystems.at(i);
+            const auto* game = matcher.find(saveStems[i], system.empty() ? std::nullopt : std::optional(system));
+            result.push_back(game != nullptr ? game->index : -1);
+        }
+        return jni::intsToJava(env, result);
+    });
 }
 
 }

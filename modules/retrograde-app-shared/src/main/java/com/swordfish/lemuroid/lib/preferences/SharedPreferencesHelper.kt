@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.preference.PreferenceManager
 import com.frybits.harmony.getHarmonySharedPreferences
-import com.swordfish.lemuroid.common.preferences.SharedPreferencesDataStore
 import com.swordfish.lemuroid.lib.R
 
 object SharedPreferencesHelper {
@@ -18,9 +17,6 @@ object SharedPreferencesHelper {
     /** NeoBandit: the Google sign-in of the GitHub version (never in Android's backups: backup_rules.xml). */
     fun getDriveAccountPreferences(context: Context): SharedPreferences =
         context.getHarmonySharedPreferences("google_drive_account")
-
-    fun getSharedPreferencesDataStore(context: Context): SharedPreferencesDataStore =
-        SharedPreferencesDataStore(getSharedPreferences(context))
 
     /** Default shared preferences does not work with multi-process. It's currently used only for
      *  stored directory which are only read in the main process.*/

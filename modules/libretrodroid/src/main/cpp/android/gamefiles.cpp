@@ -80,7 +80,7 @@ void GameFiles::load(
     if (!archiveEntry.empty() && singleFile && !Utils::hasExtension(system_info.valid_extensions, "zip")) {
         std::string romName = archiveEntry.substr(archiveEntry.find_last_of('/') + 1);
         std::string virtualDirectory = virtualFiles[0].getFileName();
-        virtualDirectory = virtualDirectory.substr(0, virtualDirectory.find_last_of('/') + 1);
+        virtualDirectory.resize(virtualDirectory.find_last_of('/') + 1);
 
         struct retro_game_info game_info {};
         game_info.meta = nullptr;

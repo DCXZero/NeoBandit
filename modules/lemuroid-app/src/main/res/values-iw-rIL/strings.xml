@@ -81,7 +81,6 @@
     <string name="game_toast_settings_button_using_gamepad">זוהה שלט חיצוני. גש למסך ההגדרות עם %1$s.</string>
     <string name="game_toast_load_state_failed">טעינת מצב משחק זו נכשלה</string>
     <string name="empty_view_default">אין שום דבר</string>
-    <string name="core_settings_category_preferences">העדפות</string>
     <string name="core_settings_category_controllers">בקרי משחק</string>
     <string name="core_settings_controller">בקר %1$s</string>
     <string name="game_menu_title">תפריט משחק</string>

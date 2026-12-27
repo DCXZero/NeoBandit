@@ -43,6 +43,8 @@ class GameMenuStatesViewModel(
         val preview: Bitmap?,
         /** NeoBandit: earlier autosaves, listed when the Autosave row is held. */
         val backups: List<BackupEntry> = emptyList(),
+        /** There's no autosave, only backups of it. */
+        val onlyBackups: Boolean = false,
     )
 
     data class BackupEntry(
@@ -124,9 +126,13 @@ class GameMenuStatesViewModel(
                     emptyList()
                 }
 
-            // A missing autosave with backups left can still be held to reach them.
+            // A missing autosave with backups left still leads to them.
             val autoSaveWithBackups =
-                autoSaveEntry.copy(backups = backups, enabled = autoSaveEntry.enabled || backups.isNotEmpty())
+                autoSaveEntry.copy(
+                    backups = backups,
+                    enabled = autoSaveEntry.enabled || backups.isNotEmpty(),
+                    onlyBackups = !autoSaveInfo.exists && backups.isNotEmpty(),
+                )
             emit(State(listOf(autoSaveWithBackups) + entries))
         }
 }

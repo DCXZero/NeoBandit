@@ -19,12 +19,6 @@ dependencies {
     api(project(":lemuroid-drive-sync"))
     implementation(deps.libs.play.playServices)
     implementation(deps.libs.play.coroutine)
-    implementation(deps.libs.androidx.lifecycle.commonJava8)
-
-    implementation(deps.libs.androidx.appcompat.constraintLayout)
-    implementation(deps.libs.material)
-
-    implementation(deps.libs.dagger.core)
 
     implementation(deps.libs.kotlinxCoroutinesAndroid)
 }

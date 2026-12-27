@@ -26,7 +26,7 @@ class LinearResampler : public Resampler {
 public:
     void resample(const int16_t *source, int32_t inputFrames, int16_t *sink, int32_t sinkFrames) override;
     LinearResampler() = default;
-    virtual ~LinearResampler() = default;
+    ~LinearResampler() override = default;
 };
 
 } //namespace libretrodroid

@@ -36,10 +36,10 @@ class TVFolderPickerLauncher : ImmersiveActivity() {
             val currentValue: String? = sharedPreferences.getString(preferenceKey, null)
             val newValue = resultData?.extras?.getString(TVFolderPickerActivity.RESULT_DIRECTORY_PATH)
 
-            if (newValue.toString() != currentValue) {
+            if (newValue != null && newValue != currentValue) {
                 sharedPreferences.edit().apply {
-                    this.putString(preferenceKey, newValue.toString())
-                    this.commit()
+                    this.putString(preferenceKey, newValue)
+                    this.apply()
                 }
             }
 

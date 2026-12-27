@@ -175,6 +175,7 @@ void GameMenu::gamepadPressed(int code) {
         case SDL_GAMEPAD_BUTTON_DPAD_UP: case axisCode(SDL_GAMEPAD_AXIS_LEFTY, false): move(-1); break;
         case SDL_GAMEPAD_BUTTON_DPAD_DOWN: case axisCode(SDL_GAMEPAD_AXIS_LEFTY, true): move(1); break;
         case SDL_GAMEPAD_BUTTON_DPAD_RIGHT: case axisCode(SDL_GAMEPAD_AXIS_LEFTX, true): right(); break;
+        case SDL_GAMEPAD_BUTTON_DPAD_LEFT: case axisCode(SDL_GAMEPAD_AXIS_LEFTX, false): if (pages.size() > 1) back(); break;
         case SDL_GAMEPAD_BUTTON_SOUTH: choose(); break;
         case SDL_GAMEPAD_BUTTON_EAST: back(); break;
         case SDL_GAMEPAD_BUTTON_START: reject(); break;
@@ -190,7 +191,7 @@ bool GameMenu::eventFilter(QObject* object, QEvent* event) {
         case Qt::Key_Down: case Qt::Key_S: move(1); break;
         case Qt::Key_Return: case Qt::Key_Enter: case Qt::Key_Space: if (!key.isAutoRepeat()) choose(); break;
         case Qt::Key_Right: case Qt::Key_D: right(); break;
-        case Qt::Key_Left: if (pages.size() > 1) back(); break;
+        case Qt::Key_Left: case Qt::Key_A: if (pages.size() > 1) back(); break;
         case Qt::Key_Escape: case Qt::Key_Backspace: if (!key.isAutoRepeat()) back(); break;
         default: return QDialog::eventFilter(object, event);
     }

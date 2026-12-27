@@ -24,7 +24,6 @@ import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
-import androidx.room.Update
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import kotlinx.coroutines.flow.Flow
 
@@ -48,9 +47,6 @@ interface GameDao {
     @Query("SELECT COUNT(*) FROM games")
     suspend fun count(): Int
 
-    @Query("SELECT * FROM games WHERE fileName = :fileName")
-    suspend fun selectByFileName(fileName: String): List<Game>
-
     /** Games whose file name is [stem] plus an extension (LIKE wildcards in [stem] may add extra rows). */
     @Query("SELECT * FROM games WHERE fileName LIKE :stem || '.%'")
     suspend fun selectByFileStem(stem: String): List<Game>
@@ -59,10 +55,10 @@ interface GameDao {
     fun selectByLastIndexedAtLessThan(lastIndexedAt: Long): List<Game>
 
     /** NeoBandit: the TV's Games tab. */
-    @Query("SELECT * FROM games ORDER BY COALESCE(customName, title) ASC, id DESC")
+    @Query("SELECT * FROM games ORDER BY COALESCE(customName, title) COLLATE NOCASE ASC, id DESC")
     fun selectAllByTitle(): PagingSource<Int, Game>
 
-    @Query("SELECT * FROM games WHERE isFavorite = 1 ORDER BY COALESCE(customName, title) ASC")
+    @Query("SELECT * FROM games WHERE isFavorite = 1 ORDER BY COALESCE(customName, title) COLLATE NOCASE ASC")
     fun selectFavorites(): PagingSource<Int, Game>
 
     // NeoBandit: favorites are included, Recent is the full play history.
@@ -70,13 +66,10 @@ interface GameDao {
     fun selectFirstRecents(limit: Int): Flow<List<Game>>
 
     @Query("SELECT * FROM games WHERE isFavorite = 1 ORDER BY lastPlayedAt DESC LIMIT :limit")
-    fun selectFirstFavoritesRecents(limit: Int): Flow<List<Game>>
+    fun selectFirstFavorites(limit: Int): Flow<List<Game>>
 
     @Query("SELECT * FROM games WHERE lastPlayedAt IS NOT NULL ORDER BY lastPlayedAt DESC LIMIT :limit")
     suspend fun asyncSelectFirstRecents(limit: Int): List<Game>
-
-    @Query("SELECT * FROM games WHERE isFavorite = 1 ORDER BY lastPlayedAt DESC LIMIT :limit")
-    fun selectFirstFavorites(limit: Int): Flow<List<Game>>
 
     // NeoBandit: single-field updates, so a game object loaded earlier (e.g. in a list) can't
     // overwrite newer data such as play time or last played.
@@ -152,10 +145,16 @@ interface GameDao {
     @Query("SELECT * FROM games WHERE id IN (:ids)")
     suspend fun selectByIds(ids: List<Int>): List<Game>
 
-    @Query("SELECT * FROM games WHERE systemId = :systemId ORDER BY COALESCE(customName, title) ASC, id DESC")
+    @Query(
+        "SELECT * FROM games WHERE systemId = :systemId " +
+            "ORDER BY COALESCE(customName, title) COLLATE NOCASE ASC, id DESC",
+    )
     fun selectBySystem(systemId: String): PagingSource<Int, Game>
 
-    @Query("SELECT * FROM games WHERE systemId IN (:systemIds) ORDER BY COALESCE(customName, title) ASC, id DESC")
+    @Query(
+        "SELECT * FROM games WHERE systemId IN (:systemIds) " +
+            "ORDER BY COALESCE(customName, title) COLLATE NOCASE ASC, id DESC",
+    )
     fun selectBySystems(systemIds: List<String>): PagingSource<Int, Game>
 
     @Query("SELECT DISTINCT systemId FROM games ORDER BY systemId ASC")
@@ -172,12 +171,6 @@ interface GameDao {
 
     @Query("DELETE FROM games WHERE systemId IN (:systemIds)")
     fun deleteBySystems(systemIds: List<String>): Int
-
-    @Update
-    suspend fun update(game: Game)
-
-    @Update
-    fun update(games: List<Game>)
 
     /** NeoBandit: scans only touch lastIndexedAt, so a favorite or play time saved meanwhile isn't undone. */
     @Query("UPDATE games SET lastIndexedAt = :lastIndexedAt WHERE id IN (:ids)")

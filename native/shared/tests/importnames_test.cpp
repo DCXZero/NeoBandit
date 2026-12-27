@@ -25,8 +25,11 @@ TEST_CASE("Imported saves: the game's name in the file's") {
     CHECK(importedName("Game.sav", "") == "Game.srm");
     CHECK(importedName("Game.gba.slot3", "") == "Game.state3");
     CHECK(importedName("Game.gba.state.metadata", "") == "Game.state.auto.metadata");
-    // RetroArch's slot 0 of a game with a dot in its name.
-    CHECK(importedName("Dr. Mario.state", "") == "Dr. Mario.state");
+    // RetroArch's slot 0: the app has none.
+    CHECK(importedName("Game.state", "") == "Game.state8");
+    CHECK(importedName("game.state", "Game (USA).gba") == "Game (USA).state8");
+    // And of a game with a dot in its name.
+    CHECK(importedName("Dr. Mario.state", "") == "Dr. Mario.state8");
     CHECK(importedName("emerald.state2", "Pokemon - Emerald Version (USA, Europe).gba") == "Pokemon - Emerald Version (USA, Europe).state2");
 }
 

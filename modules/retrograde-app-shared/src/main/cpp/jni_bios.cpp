@@ -45,11 +45,7 @@ JNIEXPORT jintArray JNICALL Java_com_swordfish_lemuroid_lib_bios_BiosManager_nat
     if (crc != nullptr) checksum = jni::fromJava(env, crc);
     auto match = bios::find(jni::fromJava(env, name), size, checksum);
     if (!match) return nullptr;
-    jint values[2] = { static_cast<jint>(match->index), match->byCrc ? 1 : 0 };
-    jintArray result = env->NewIntArray(2);
-    if (result == nullptr) return nullptr; // OutOfMemoryError pending
-    env->SetIntArrayRegion(result, 0, 2, values);
-    return result;
+    return jni::intsToJava(env, {static_cast<int>(match->index), match->byCrc ? 1 : 0});
 }
 
 JNIEXPORT jboolean JNICALL Java_com_swordfish_lemuroid_lib_bios_BiosManager_nativeIsKnownBiosName(
@@ -71,31 +67,19 @@ JNIEXPORT jobjectArray JNICALL Java_com_swordfish_lemuroid_lib_bios_BiosManager_
             break;
         }
     }
-    jclass stringClass = env->FindClass("java/lang/String");
-    jobjectArray result = env->NewObjectArray(static_cast<jsize>(missing.size()), stringClass, nullptr);
-    if (result == nullptr) return nullptr; // OutOfMemoryError pending
-    env->DeleteLocalRef(stringClass);
-    for (size_t i = 0; i < missing.size(); i++) {
-        jstring text = jni::toJava(env, missing[i]);
-        env->SetObjectArrayElement(result, static_cast<jsize>(i), text);
-        env->DeleteLocalRef(text);
-    }
-    return result;
+    return jni::stringsToJava(env, missing);
 }
 
 /** { index, 1 if found } of each, one after the other. */
 JNIEXPORT jintArray JNICALL Java_com_swordfish_lemuroid_lib_bios_BiosManager_nativeListed(
     JNIEnv* env, jclass, jstring systemDirectory
 ) {
-    std::vector<jint> values;
+    std::vector<int> values;
     for (const auto& one : bios::listed(jni::fromJava(env, systemDirectory))) {
-        values.push_back(static_cast<jint>(one.index));
+        values.push_back(static_cast<int>(one.index));
         values.push_back(one.found ? 1 : 0);
     }
-    jintArray result = env->NewIntArray(static_cast<jsize>(values.size()));
-    if (result == nullptr) return nullptr; // OutOfMemoryError pending
-    env->SetIntArrayRegion(result, 0, static_cast<jsize>(values.size()), values.data());
-    return result;
+    return jni::intsToJava(env, values);
 }
 
 JNIEXPORT void JNICALL Java_com_swordfish_lemuroid_lib_bios_BiosManager_nativeDeleteBiosBefore(

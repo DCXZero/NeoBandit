@@ -1,7 +1,6 @@
 plugins {
     id("com.android.application")
     id("com.google.devtools.ksp")
-    id("androidx.navigation.safeargs.kotlin")
     id("kotlinx-serialization")
     id("androidx.baselineprofile")
     id("org.jetbrains.kotlin.plugin.compose")
@@ -143,8 +142,6 @@ dependencies {
     "freeImplementation"(project(":lemuroid-app-ext-free"))
     "playImplementation"(project(":lemuroid-app-ext-play"))
 
-    implementation(deps.libs.androidx.navigation.navigationFragment)
-    implementation(deps.libs.androidx.navigation.navigationUi)
     implementation(deps.libs.androidx.navigation.compose)
     implementation(deps.libs.material)
     implementation(deps.libs.coil.coil)
@@ -159,7 +156,6 @@ dependencies {
     implementation(deps.libs.arch.work.runtimeKtx)
     implementation(deps.libs.androidx.lifecycle.commonJava8)
 
-    implementation(deps.libs.androidx.appcompat.recyclerView)
     implementation(deps.libs.androidx.paging.common)
     implementation(deps.libs.androidx.paging.runtime)
     implementation(deps.libs.androidx.room.common)
@@ -170,14 +166,11 @@ dependencies {
     implementation(deps.libs.dagger.core)
     implementation(deps.libs.kotlinxCoroutinesAndroid)
     implementation(deps.libs.okHttp3)
-    implementation(deps.libs.okio)
     implementation(deps.libs.retrofit)
     implementation(deps.libs.flowPreferences)
-    implementation(deps.libs.androidx.documentfile)
     // WorkManager's ListenableFuture: the Play build's Google libraries otherwise leave only an empty stub.
     implementation(deps.libs.guava)
     implementation(deps.libs.androidx.leanback.tvProvider)
-    implementation(deps.libs.harmony)
     implementation(deps.libs.startup)
     implementation(deps.libs.kotlin.serialization)
     implementation(deps.libs.kotlin.serializationJson)
@@ -194,7 +187,6 @@ dependencies {
 
     implementation(deps.libs.composeSettings.uiTiles)
     implementation(deps.libs.composeSettings.uiTilesExtended)
-    implementation(deps.libs.composeSettings.diskStorage)
     implementation(deps.libs.composeSettings.memoryStorage)
 
     implementation(project(":libretrodroid"))

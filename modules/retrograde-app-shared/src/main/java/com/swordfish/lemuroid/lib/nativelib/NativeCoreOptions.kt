@@ -90,11 +90,6 @@ object NativeCoreOptions {
         current: String,
     ): String = nativeDefaultValue(entryValues.toTypedArray(), lemuroidDefault, coreDefault, current)
 
-    fun currentIndex(
-        entryValues: List<String>,
-        current: String,
-    ): Int = nativeCurrentIndex(entryValues.toTypedArray(), current)
-
     fun isSwitch(entryValues: List<String>): Boolean = nativeIsSwitch(entryValues.toTypedArray())
 
     fun snapshotOptions(
@@ -167,11 +162,6 @@ object NativeCoreOptions {
         coreDefault: String?,
         current: String,
     ): String
-
-    @JvmStatic private external fun nativeCurrentIndex(
-        entryValues: Array<String>,
-        current: String,
-    ): Int
 
     @JvmStatic private external fun nativeIsSwitch(entryValues: Array<String>): Boolean
 

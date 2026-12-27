@@ -13,12 +13,8 @@ import com.swordfish.lemuroid.app.utils.android.displayErrorDialog
 import com.swordfish.lemuroid.lib.android.RetrogradeActivity
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
-import kotlinx.coroutines.DelicateCoroutinesApi
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-@OptIn(DelicateCoroutinesApi::class)
 class StorageFrameworkPickerLauncher : RetrogradeActivity() {
     @Inject
     lateinit var directoriesManager: DirectoriesManager
@@ -77,16 +73,8 @@ class StorageFrameworkPickerLauncher : RetrogradeActivity() {
                 }
             }
 
-            val pickedUri = resultData?.data
-            if (pickedUri != null) {
-                // Creates one folder per system if the chosen folder is empty, then scans.
-                GlobalScope.launch {
-                    RomsFolder.onCustomFolderPicked(applicationContext, pickedUri)
-                    startLibraryIndexWork()
-                }
-            } else {
-                startLibraryIndexWork()
-            }
+            if (newValue != null) RomsFolder.onCustomFolderPicked(applicationContext)
+            LibraryIndexScheduler.scheduleLibrarySync(applicationContext)
         }
         finish()
     }
@@ -116,10 +104,6 @@ class StorageFrameworkPickerLauncher : RetrogradeActivity() {
         val readWrite = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
         runCatching { contentResolver.takePersistableUriPermission(uri, readWrite) }
             .onFailure { contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
-    }
-
-    private fun startLibraryIndexWork() {
-        LibraryIndexScheduler.scheduleLibrarySync(applicationContext)
     }
 
     companion object {

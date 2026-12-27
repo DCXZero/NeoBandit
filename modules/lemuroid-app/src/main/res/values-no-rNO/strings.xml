@@ -99,7 +99,6 @@
     <string name="game_toast_quick_save_loaded">Hurtig lastet</string>
     <string name="game_toast_quick_save_saved">Rask lagret</string>
     <string name="empty_view_default">Ingen elementer</string>
-    <string name="core_settings_category_preferences">Preferanser</string>
     <string name="core_settings_category_controllers">Kontrollere</string>
     <string name="core_settings_controller">Kontroller %1$s</string>
     <string name="game_menu_title">Spill meny</string>

@@ -9,11 +9,9 @@ dependencies {
 
     implementation(deps.libs.androidx.room.runtime)
     implementation(deps.libs.androidx.room.ktx)
-    implementation(deps.libs.dagger.core)
     implementation(deps.libs.kotlinxCoroutinesAndroid)
 
     ksp(deps.libs.androidx.room.compiler)
-    ksp(deps.libs.dagger.compiler)
 }
 
 android {

@@ -99,7 +99,6 @@
     <string name="game_toast_quick_save_loaded">Γρήγορη φόρτωση</string>
     <string name="game_toast_quick_save_saved">Γρήγορη αποθήκευση</string>
     <string name="empty_view_default">Δεν υπάρχουν στοιχεία</string>
-    <string name="core_settings_category_preferences">Προτιμήσεις</string>
     <string name="core_settings_category_controllers">Χειριστήρια</string>
     <string name="core_settings_controller">Χειριστήριο %1$s</string>
     <string name="game_menu_title">Μενού παιχνιδιού</string>

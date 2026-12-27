@@ -45,7 +45,7 @@ Audio::~Audio() {
 }
 
 void Audio::configureBuffers(int32_t outputSampleRate) {
-    std::lock_guard<std::mutex> lock(buffersMutex);
+    std::scoped_lock lock(writerMutex, buffersMutex);
     if (outputSampleRate > 0) {
         int32_t audioBufferSize = computeAudioBufferSize();
         baseConversionFactor = (double) inputSampleRate / outputSampleRate;
@@ -93,7 +93,7 @@ void Audio::stop() {
 }
 
 void Audio::write(const int16_t *data, size_t frames) {
-    std::lock_guard<std::mutex> lock(buffersMutex);
+    std::lock_guard<std::mutex> lock(writerMutex);
     // No output (it couldn't be opened): the sound is dropped.
     if (fifoBuffer == nullptr) return;
     const double speed = playbackSpeed.load();

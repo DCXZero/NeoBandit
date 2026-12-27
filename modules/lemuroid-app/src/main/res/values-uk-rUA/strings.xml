@@ -99,7 +99,6 @@
     <string name="game_toast_quick_save_loaded">Швидко завантажити</string>
     <string name="game_toast_quick_save_saved">Швидке збереження</string>
     <string name="empty_view_default">Немає елементів</string>
-    <string name="core_settings_category_preferences">Налаштування</string>
     <string name="core_settings_category_controllers">Контролери</string>
     <string name="core_settings_controller">Контролер %1$s</string>
     <string name="game_menu_title">Меню гри</string>

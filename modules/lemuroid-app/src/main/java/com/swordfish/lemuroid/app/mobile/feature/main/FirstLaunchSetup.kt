@@ -354,8 +354,6 @@ private fun SetupCard(
     onAction: () -> Unit,
     secondaryActionId: Int? = null,
     onSecondaryAction: () -> Unit = { },
-    tertiaryActionId: Int? = null,
-    onTertiaryAction: () -> Unit = { },
     focusRequester: FocusRequester? = null,
 ) {
     // NeoBandit: a card goes away once its step is done (but stays, marked done, when the setup is
@@ -374,8 +372,6 @@ private fun SetupCard(
             onAction,
             secondaryActionId,
             onSecondaryAction,
-            tertiaryActionId,
-            onTertiaryAction,
             focusRequester,
         )
     }
@@ -391,8 +387,6 @@ private fun SetupCardContent(
     onAction: () -> Unit,
     secondaryActionId: Int?,
     onSecondaryAction: () -> Unit,
-    tertiaryActionId: Int? = null,
-    onTertiaryAction: () -> Unit = { },
     focusRequester: FocusRequester? = null,
 ) {
     ElevatedCard(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
@@ -422,11 +416,6 @@ private fun SetupCardContent(
             }
             Text(text = stringResource(messageId), style = MaterialTheme.typography.bodyMedium)
             Row(modifier = Modifier.align(Alignment.End), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (tertiaryActionId != null) {
-                    TextButton(modifier = Modifier.focusOutline(), onClick = onTertiaryAction, enabled = enabled) {
-                        Text(stringResource(id = tertiaryActionId))
-                    }
-                }
                 if (secondaryActionId != null) {
                     TextButton(modifier = Modifier.focusOutline(), onClick = onSecondaryAction, enabled = enabled) {
                         Text(stringResource(id = secondaryActionId))

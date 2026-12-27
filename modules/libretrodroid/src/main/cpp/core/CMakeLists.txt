@@ -13,7 +13,6 @@ add_library(libretrodroid_core STATIC
         audio.cpp
         timestretch.cpp
         resamplers/linearresampler.cpp
-        resamplers/sincresampler.cpp
         fpssync.cpp
         environment.cpp
         input.cpp
@@ -23,7 +22,6 @@ add_library(libretrodroid_core STATIC
         utils/utils.cpp
         utils/libretrodroidexception.cpp
         utils/rect.cpp
-        errorcodes.cpp
 )
 
 set_target_properties(libretrodroid_core PROPERTIES POSITION_INDEPENDENT_CODE ON)

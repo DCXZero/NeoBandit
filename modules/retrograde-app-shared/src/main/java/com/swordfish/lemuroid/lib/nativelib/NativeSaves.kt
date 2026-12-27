@@ -16,10 +16,8 @@ object NativeSaves {
 
     val maxStates: Int get() = constants[0]
     val maxAutosaveBackups: Int get() = constants[1]
-    val maxSaveBackups: Int get() = constants[2]
-    val failuresBeforeBackup: Int get() = constants[3]
+    val failuresBeforeBackup: Int get() = constants[2]
     val syncToleranceMs: Long by lazy { nativeSyncToleranceMs() }
-    val autoBackupSuffix: String by lazy { nativeAutoBackupSuffix() }
 
     fun saveRamName(romFileName: String): String = nativeFileName(0, romFileName, 0)
 
@@ -161,11 +159,52 @@ object NativeSaves {
     val coreSaveMaxBytes: Long by lazy { nativeCoreSaveMaxBytes() }
     val coreSavesBackupFolder: String by lazy { nativeCoreSavesBackupFolder() }
 
+    /** What a file from another emulator is; null for those that can't be used. */
+    enum class ImportKind { BATTERY, STATE }
+
+    fun importKind(fileName: String): ImportKind? = ImportKind.entries.getOrNull(nativeImportKind(fileName))
+
+    /** The folders with the saves inside an emulator's main folder. */
+    fun isSavesFolder(name: String): Boolean = nativeIsSavesFolder(name)
+
+    /** "Game.state.auto" -> "Game"; "Game.gba.slot1.metadata" -> "Game.gba". */
+    fun importStem(fileName: String): String = nativeImportStem(fileName)
+
+    /** The console's folder, from the folder the file is in or the ROM's extension in its name. */
+    fun importSystem(
+        folderName: String,
+        fileName: String,
+    ): String? = nativeImportSystem(folderName, fileName)
+
+    /** The name here: the ROM's (null: the file's own) with RetroArch's endings. */
+    fun importedName(
+        fileName: String,
+        romFileName: String?,
+    ): String = nativeImportedName(fileName, romFileName)
+
+    /** A game a save may belong to; [system] is its console's folder. */
+    data class ImportGame(
+        val romFileName: String,
+        val title: String,
+        val system: String,
+    )
+
+    /** The game (its place in [games]) of each save, given by its stem and its console's folder; null: none. */
+    fun matchSaves(
+        saves: List<Pair<String, String?>>,
+        games: List<ImportGame>,
+    ): List<Int?> =
+        nativeMatchSaves(
+            saves.map { it.first }.toTypedArray(),
+            saves.map { it.second }.toTypedArray(),
+            games.map { it.romFileName }.toTypedArray(),
+            games.map { it.title }.toTypedArray(),
+            games.map { it.system }.toTypedArray(),
+        ).map { index -> index.takeIf { it >= 0 } }
+
     @JvmStatic private external fun nativeConstants(): IntArray
 
     @JvmStatic private external fun nativeSyncToleranceMs(): Long
-
-    @JvmStatic private external fun nativeAutoBackupSuffix(): String
 
     @JvmStatic private external fun nativeFileName(
         kind: Int,
@@ -271,4 +310,28 @@ object NativeSaves {
     @JvmStatic private external fun nativeCoreSaveMaxBytes(): Long
 
     @JvmStatic private external fun nativeCoreSavesBackupFolder(): String
+
+    @JvmStatic private external fun nativeImportKind(fileName: String): Int
+
+    @JvmStatic private external fun nativeIsSavesFolder(name: String): Boolean
+
+    @JvmStatic private external fun nativeImportStem(fileName: String): String
+
+    @JvmStatic private external fun nativeImportSystem(
+        folderName: String,
+        fileName: String,
+    ): String?
+
+    @JvmStatic private external fun nativeImportedName(
+        fileName: String,
+        romFileName: String?,
+    ): String
+
+    @JvmStatic private external fun nativeMatchSaves(
+        stems: Array<String>,
+        systems: Array<String?>,
+        romFileNames: Array<String>,
+        titles: Array<String>,
+        gameSystems: Array<String>,
+    ): IntArray
 }

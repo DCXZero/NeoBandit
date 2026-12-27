@@ -77,7 +77,7 @@ class CoverStore(
     ): File = File(localCoversDirectory, "${target.systemFolder}/${target.artworkType.folderName}/$name.png")
 
     private fun findInLocalFolder(target: CoverTarget): File? =
-        target.names
+        target.storedNames
             .map { localFile(target, it) }
             .firstOrNull { it.exists() && it.length() > 0 }
 
@@ -111,7 +111,7 @@ class CoverStore(
 
     private fun findInMainFolder(target: CoverTarget): Uri? {
         val listing = mainFolderListing(target) ?: return null
-        return target.names.firstNotNullOfOrNull { listing.files["$it.png"] }
+        return target.storedNames.firstNotNullOfOrNull { listing.files["$it.png"] }
     }
 
     private fun saveToMainFolder(

@@ -17,4 +17,7 @@ data class CoverTarget(
     val databaseName: String? = null,
 ) {
     val exactName: String get() = names.first()
+
+    /** Names a file on the device may have: imported artwork can have libretro's. */
+    val storedNames: List<String> get() = (names + listOfNotNull(databaseName)).distinct()
 }

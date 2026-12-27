@@ -99,7 +99,6 @@
     <string name="game_toast_quick_save_loaded">Chargement rapide</string>
     <string name="game_toast_quick_save_saved">Sauvegarde rapide</string>
     <string name="empty_view_default">Aucun élément</string>
-    <string name="core_settings_category_preferences">Paramètres</string>
     <string name="core_settings_category_controllers">Manettes</string>
     <string name="core_settings_controller">Manette %1$s</string>
     <string name="game_menu_title">Menu du jeu</string>

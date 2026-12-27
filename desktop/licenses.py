@@ -212,7 +212,7 @@ Some of the cores can't be sold or used commercially: FinalBurn Neo, Genesis Plu
         writer.add(library, [("", readable(Path(f"/usr/share/doc/{library}/copyright").read_bytes()))])
 
     writer.heading("The emulators (cores), and what's in them")
-    for (name, authors, _, _, url), texts in zip(credits, cores):
+    for (name, authors, _, _, url), texts in zip(credits, cores, strict=True):
         writer.add(f"{name} ({url})", texts, "By " + authors)
     text = writer.end()
     (HERE / "THIRD-PARTY-LICENSES.txt").write_text(text)

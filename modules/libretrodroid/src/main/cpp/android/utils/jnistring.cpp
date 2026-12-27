@@ -29,10 +29,6 @@ JniString::~JniString() {
     if (owned) env->ReleaseStringUTFChars(javaString, nativeString);
 }
 
-const char* JniString::cString() {
-    return strdup(nativeString);
-}
-
 std::string JniString::stdString() {
     return std::string(nativeString);
 }

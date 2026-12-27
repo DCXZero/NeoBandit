@@ -28,11 +28,8 @@ class ExternalSavesStorage(
         mainFolder.folder(MainFolder.SAVES, systemFolder(game))?.let { SaveFolder.Document(it) }
 
     /** Folder for [game]'s save states, or null if the NeoBandit folder can't be reached. */
-    @Suppress("UNUSED_PARAMETER")
-    fun statesFolder(
-        game: Game,
-        coreName: String,
-    ): SaveFolder? = mainFolder.folder(MainFolder.STATES, systemFolder(game))?.let { SaveFolder.Document(it) }
+    fun statesFolder(game: Game): SaveFolder? =
+        mainFolder.folder(MainFolder.STATES, systemFolder(game))?.let { SaveFolder.Document(it) }
 
     /**
      * Where "Import Saves from other Emulators" puts files whose system isn't known, as they are:

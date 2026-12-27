@@ -9,7 +9,6 @@
 
 namespace bigscreen {
 
-using app::tl;
 using app::tls;
 
 using namespace std::chrono_literals;

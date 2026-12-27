@@ -21,7 +21,6 @@ package com.swordfish.lemuroid.lib.library
 
 import androidx.annotation.StringRes
 import com.swordfish.lemuroid.lib.nativelib.NativeCatalog
-import java.util.Locale
 
 data class GameSystem(
     val id: SystemID,
@@ -31,9 +30,6 @@ data class GameSystem(
     @StringRes
     val shortTitleResId: Int,
     val systemCoreConfigs: List<SystemCoreConfig>,
-    val uniqueExtensions: List<String>,
-    val scanOptions: ScanOptions = ScanOptions(),
-    val supportedExtensions: List<String> = uniqueExtensions,
     val hasMultiDiskSupport: Boolean = false,
     val fastForwardSupport: Boolean = true,
     val hasTouchScreen: Boolean = false,
@@ -53,21 +49,10 @@ data class GameSystem(
         fun isHidden(systemId: String): Boolean = HIDDEN_SYSTEMS.any { it.dbname == systemId }
 
         private val byIdCache by lazy { mapOf(*SYSTEMS.map { it.id.dbname to it }.toTypedArray()) }
-        private val byExtensionCache by lazy {
-            val mutableMap = mutableMapOf<String, GameSystem>()
-            for (system in VISIBLE_SYSTEMS) {
-                for (extension in system.uniqueExtensions) {
-                    mutableMap[extension.lowercase(Locale.US)] = system
-                }
-            }
-            mutableMap.toMap()
-        }
 
         fun findById(id: String): GameSystem = byIdCache.getValue(id)
 
         fun all() = VISIBLE_SYSTEMS
-
-        fun getSupportedExtensions(): List<String> = VISIBLE_SYSTEMS.flatMap { it.supportedExtensions }
 
         /** NeoBandit: cores of the systems shown in the app. */
         fun visibleCores(): List<CoreID> = CoreID.values().filter { findSystemForCore(it).isNotEmpty() }
@@ -88,16 +73,5 @@ data class GameSystem(
                     it.coreID == coreID
                 }
             }
-
-        fun findByUniqueFileExtension(fileExtension: String): GameSystem? =
-            byExtensionCache[fileExtension.lowercase(Locale.US)]
-
-        data class ScanOptions(
-            val scanByFilename: Boolean = true,
-            val scanByUniqueExtension: Boolean = true,
-            val scanByPathAndFilename: Boolean = false,
-            val scanByPathAndSupportedExtensions: Boolean = true,
-            val scanBySimilarSerial: Boolean = false,
-        )
     }
 }

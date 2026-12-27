@@ -15,11 +15,8 @@ dependencies {
 
     implementation(deps.libs.arch.work.runtime)
     implementation(deps.libs.arch.work.runtimeKtx)
-    implementation(deps.libs.androidx.appcompat.appcompat)
     implementation(deps.libs.androidx.preferences.preferencesKtx)
-    implementation(deps.libs.androidx.ktx.collection)
     implementation(deps.libs.androidx.ktx.core)
-    implementation(deps.libs.androidx.ktx.coreKtx)
     implementation(deps.libs.androidx.fragment.fragment)
     implementation(deps.libs.androidx.fragment.ktx)
     implementation(deps.libs.androidx.activity.activity)
@@ -34,15 +31,11 @@ dependencies {
     implementation(deps.libs.androidx.documentfile)
     implementation(deps.libs.dagger.android.core)
     implementation(deps.libs.dagger.android.support)
-    implementation(deps.libs.okHttp3)
-    implementation(deps.libs.okio)
     implementation(deps.libs.retrofit)
     implementation(deps.libs.kotlin.serialization)
     implementation(deps.libs.kotlin.serializationJson)
     implementation(deps.libs.harmony)
-    implementation(deps.libs.material)
     implementation(deps.libs.kotlinxCoroutinesAndroid)
-    implementation(deps.libs.flowPreferences)
 
     ksp(deps.libs.androidx.room.compiler)
 }

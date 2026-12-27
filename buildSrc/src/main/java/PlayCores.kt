@@ -44,9 +44,6 @@ object PlayCores {
     /** Folder the module's libraries are unpacked to (<abi>/lib<core>_libretro_android.so). */
     fun libsDir(project: Project): File = project.layout.buildDirectory.dir("coreLibs").get().asFile
 
-    /** Core names (e.g. "fbneo") of all on-demand cores, from the Play module names. */
-    fun coreNames(rootDir: File): List<String> = moduleNames(rootDir).map { it.removePrefix("lemuroid_core_") }
-
     /**
      * Registers the download of [libraryName] (e.g. "fbneo") into [outputDir] and runs it before native
      * libraries are merged. Play modules add [placeholders] for ABIs the core isn't built for.
@@ -71,54 +68,6 @@ object PlayCores {
         }
     }
 
-    /** Registers the download of a release file (e.g. "ppsspp-assets.zip") into [outputDir], before assets are merged. */
-    fun registerFetchFile(
-        project: Project,
-        fileName: String,
-        outputDir: File,
-    ) {
-        val fetch =
-            project.tasks.register("fetchCoreFile_" + fileName.replace(Regex("[^A-Za-z0-9]"), "_"), FetchCoreFile::class.java) {
-                file.set(fileName)
-                version.set(coresVersion(project.rootDir))
-                this.outputDir.set(outputDir)
-            }
-        project.tasks.configureEach {
-            if ((name.startsWith("merge") && name.endsWith("Assets")) || name.contains("lint", ignoreCase = true)) dependsOn(fetch)
-        }
-    }
-
-    abstract class FetchCoreFile : DefaultTask() {
-        @get:Input
-        abstract val file: Property<String>
-
-        @get:Input
-        abstract val version: Property<String>
-
-        @get:OutputDirectory
-        abstract val outputDir: DirectoryProperty
-
-        @TaskAction
-        fun fetch() {
-            val output = outputDir.get().asFile
-            output.deleteRecursively()
-            output.mkdirs()
-            // NeoBandit: retried, and checked against the release's SHA256SUMS like the cores.
-            val baseUrl = "$REPOSITORY_URL${version.get()}/"
-            val expectedHash =
-                downloadWithRetry(baseUrl + "SHA256SUMS").toString(Charsets.UTF_8).lines()
-                    .mapNotNull { line -> line.trim().split(Regex("\\s+")).takeIf { it.size == 2 } }
-                    .firstOrNull { (_, name) -> name.removePrefix("*") == file.get() }
-                    ?.get(0)
-            val data = downloadWithRetry(baseUrl + file.get())
-            if (expectedHash != null) {
-                val hash = MessageDigest.getInstance("SHA-256").digest(data).joinToString("") { "%02x".format(it) }
-                check(hash == expectedHash) { "Checksum mismatch for ${file.get()}" }
-            }
-            File(output, file.get()).writeBytes(data)
-        }
-    }
-
     abstract class FetchCoreLibraries : DefaultTask() {
         @get:Input
         abstract val library: Property<String>
@@ -140,7 +89,7 @@ object PlayCores {
             val baseUrl = "$REPOSITORY_URL${version.get()}/"
             val zipSuffix = "-lib${library.get()}_libretro_android.so.zip"
             val checksums =
-                download(baseUrl + "SHA256SUMS").toString(Charsets.UTF_8).lines()
+                downloadWithRetry(baseUrl + "SHA256SUMS").toString(Charsets.UTF_8).lines()
                     .mapNotNull { line -> line.trim().split(Regex("\\s+")).takeIf { it.size == 2 } }
                     .associate { (hash, name) -> name.removePrefix("*") to hash }
                     .filterKeys { it.endsWith(zipSuffix) }
@@ -150,7 +99,7 @@ object PlayCores {
             output.deleteRecursively()
             checksums.forEach { (zipName, expectedHash) ->
                 val abi = zipName.removeSuffix(zipSuffix)
-                val data = download(baseUrl + zipName)
+                val data = downloadWithRetry(baseUrl + zipName)
                 val hash = MessageDigest.getInstance("SHA-256").digest(data).joinToString("") { "%02x".format(it) }
                 check(hash == expectedHash) { "Checksum mismatch for $zipName" }
                 unzip(data, File(output, abi))
@@ -165,8 +114,6 @@ object PlayCores {
                 logger.lifecycle("Core ${library.get()}: $abi not available, placeholder added")
             }
         }
-
-        private fun download(url: String): ByteArray = downloadWithRetry(url)
 
         private fun unzip(
             data: ByteArray,

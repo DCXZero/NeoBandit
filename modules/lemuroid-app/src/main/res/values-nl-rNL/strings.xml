@@ -99,7 +99,6 @@
     <string name="game_toast_quick_save_loaded">Snel geladen</string>
     <string name="game_toast_quick_save_saved">Snel opgeslagen</string>
     <string name="empty_view_default">Geen Items</string>
-    <string name="core_settings_category_preferences">Voorkeuren</string>
     <string name="core_settings_category_controllers">Controllers</string>
     <string name="core_settings_controller">Controller %1$s</string>
     <string name="game_menu_title">Spelmenu</string>

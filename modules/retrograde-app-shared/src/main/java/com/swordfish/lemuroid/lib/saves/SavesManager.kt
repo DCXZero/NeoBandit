@@ -15,8 +15,8 @@ import timber.log.Timber
 import java.io.File
 
 /**
- * In-game (battery) saves. They live only in the SAVES folder ([ExternalSavesStorage]): the
- * NeoBandit folder (saves/<system>/<rom>.srm) or the ROMs folder. App storage is a fallback used
+ * In-game (battery) saves. They live only in the NeoBandit folder ([ExternalSavesStorage]):
+ * saves/<system>/<rom>.srm. App storage is a fallback used
  * while that folder can't be reached; anything left there moves into the folder on the next access.
  */
 class SavesManager(
@@ -219,8 +219,6 @@ class SavesManager(
         }
         file.delete()
     }
-
-    fun saveRAMFileName(game: Game) = getSaveRAMFileName(game)
 
     private fun getFallbackFile(fileName: String): File = File(directoriesManager.getSavesDirectory(), fileName)
 

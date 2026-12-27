@@ -38,8 +38,7 @@ public:
     void setDownloadCovers(bool on) { store.setValue("library/covers", on); }
     int coverSize() const { return qBound(100, store.value("library/coverSize", 160).toInt(), 280); }
     void setCoverSize(int size) { store.setValue("library/coverSize", size); }
-    /** One game per row, instead of a grid of covers. */
-    /** Each of the library's pages has its own; the systems share one. */
+    /** One game per row, instead of a grid of covers. Each of the library's pages has its own; the systems share one. */
     bool listView(const QString& page) const { return store.value("library/listView-" + page, false).toBool(); }
     void setListView(const QString& page, bool on) { store.setValue("library/listView-" + page, on); }
     /** The chosen game's art and details, next to the list. */
@@ -84,12 +83,12 @@ public:
     /** The full-screen UI, for gamepads: 0, never; 1, if there's a gamepad; 2, always. */
     int startBigScreen() const { return qBound(0, store.value("app/bigScreen", 1).toInt(), 2); }
     void setStartBigScreen(int when) { store.setValue("app/bigScreen", when); }
-    /** Of its places: a bigscreen::View. */
+    /** Of the full-screen UI's places: a bigscreen::View. */
     int bigScreenView(int place) const { return qBound(0, store.value(QString("app/bigScreenView%1").arg(place), 0).toInt(), 2); }
-    /** Of the full screen UI: bigscreen::Tab. */
+    void setBigScreenView(int place, int view) { store.setValue(QString("app/bigScreenView%1").arg(place), view); }
+    /** A bigscreen::Tab. */
     int bigScreenTab() const { return qBound(0, store.value("app/bigScreenTab", 0).toInt(), 2); }
     void setBigScreenTab(int tab) { store.setValue("app/bigScreenTab", tab); }
-    void setBigScreenView(int place, int view) { store.setValue(QString("app/bigScreenView%1").arg(place), view); }
     /** Days between checks for updates; 0: never. */
     int updateDays() const { return qMax(0, store.value("app/updateDays", 7).toInt()); }
     void setUpdateDays(int days) { store.setValue("app/updateDays", days); }

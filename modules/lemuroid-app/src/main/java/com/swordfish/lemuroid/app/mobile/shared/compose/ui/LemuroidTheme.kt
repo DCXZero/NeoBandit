@@ -27,7 +27,7 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 
 /**
- * NeoBandit theme options (Settings > Interface): Theme (light, dark or black for OLED screens), App color (the
+ * NeoBandit theme options (Settings > General): Theme (light, dark or black for OLED screens), App color (the
  * wallpaper's, the wallpaper's made more vivid, or a fixed colour) and Tint
  * background (its soft light and shades behind everything). Changes apply right away.
  */
@@ -47,7 +47,7 @@ fun AppTheme(
     AppColors(dark, dark && themeChoice == THEME_BLACK, content)
 }
 
-/** NeoBandit: values of the Theme setting (Settings > Interface and the first-launch setup). */
+/** NeoBandit: values of the Theme setting (Settings > General and the first-launch setup). */
 const val THEME_SYSTEM = "system"
 const val THEME_DARK = "dark"
 const val THEME_LIGHT = "light"

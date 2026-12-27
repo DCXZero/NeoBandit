@@ -34,7 +34,7 @@ fun LemuroidGameTexts(
 ) {
     val context = LocalContext.current
     val subtitle =
-        remember(game.id) {
+        remember(game) {
             GameUtils.getGameSubtitle(context, game)
         }
 
