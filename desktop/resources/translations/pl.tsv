@@ -136,7 +136,6 @@ When the app starts, and before and after each game.	Przy uruchomieniu aplikacji
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Gdy grano na dwóch urządzeniach bez synchronizacji pomiędzy, wygrywa najnowszy zapis, a drugi zostaje obok z końcówką .backup1.
 They only load where the core has the same version.	Wczytują się tylko tam, gdzie rdzeń ma tę samą wersję.
 Version %1	Wersja %1
-Credits and licenses	Autorzy i licencje
 Third-party licenses	Licencje innych projektów
 Up	Góra
 Down	Dół
@@ -185,7 +184,6 @@ Right paddle 2	Prawa łopatka 2
 Left paddle 2	Lewa łopatka 2
 Touchpad press	Wciśnięcie touchpada
 Button %1	Przycisk %1
-Add	Dodaj
 Brings back the database's cheats you deleted. Yours aren't touched.	Przywraca usunięte przez Ciebie kody z bazy danych. Twoje własne pozostają bez zmian.
 Find more on GameHacking.org	Znajdź więcej na GameHacking.org
 Delete the %1 selected cheats?	Usunąć wybrane kody (%1)?
@@ -352,9 +350,6 @@ Imported: %1 saves and %2 states.	Zaimportowano: zapisy %1, stany %2.
 The saves they replaced are kept next to them, as ".backup1".	Zastąpione zapisy zostały obok jako „.backup1”.
 State slot for gamepads	Miejsce stanu dla kontrolerów
 State slot for %1	Miejsce stanu dla %1
-Cheats changed	Kody zmienione
-Cheats off	Kody wyłączone
-Cheats on: %1	Włączone kody: %1
 Show in its folder	Pokaż w folderze
 It's saved first, and continues from here the next time.	Najpierw zostanie zapisana i następnym razem będzie kontynuowana stąd.
 What you haven't saved will be lost.	Niezapisany postęp zostanie utracony.
@@ -445,7 +440,6 @@ Delete the shader cache (%1)	Usuń pamięć podręczną shaderów (%1)
 The shader cache is empty	Pamięć podręczna shaderów jest pusta
 Open the BIOS folder	Otwórz folder BIOS
 Refresh	Odśwież
-Right-click the autosave for the earlier ones.	Kliknij autozapis prawym przyciskiem, aby zobaczyć wcześniejsze.
 Arcade and Neo Geo	Automaty i Neo Geo
 Arcade	Automaty
 DOS computers	Komputery DOS
@@ -457,3 +451,5 @@ Description	Opis
 Resume	Wznów
 Save	Zapisz
 Load	Załaduj
+Add another	Dodaj kolejny
+Copied	Skopiowano

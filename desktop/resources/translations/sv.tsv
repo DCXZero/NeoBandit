@@ -136,7 +136,6 @@ When the app starts, and before and after each game.	När appen startar, och fö
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	När ett spel har spelats på två enheter utan synkronisering emellan vinner den nyaste sparningen, och den andra ligger kvar bredvid, med ändelsen .backup1.
 They only load where the core has the same version.	De laddas bara där coren har samma version.
 Version %1	Version %1
-Credits and licenses	Medverkande och licenser
 Third-party licenses	Tredjepartslicenser
 Up	Upp
 Down	Ned
@@ -185,7 +184,6 @@ Right paddle 2	Höger paddel 2
 Left paddle 2	Vänster paddel 2
 Touchpad press	Tryck på pekplattan
 Button %1	Knapp %1
-Add	Lägg till
 Brings back the database's cheats you deleted. Yours aren't touched.	Hämtar tillbaka de av databasens fusk som du tagit bort. Dina egna rörs inte.
 Find more on GameHacking.org	Hitta fler på GameHacking.org
 Delete the %1 selected cheats?	Ta bort de %1 valda fusken?
@@ -352,9 +350,6 @@ Imported: %1 saves and %2 states.	Importerat: %1 sparningar och %2 lägen.
 The saves they replaced are kept next to them, as ".backup1".	Sparningarna de ersatte behålls bredvid, som ".backup1".
 State slot for gamepads	Lägesplats för handkontroller
 State slot for %1	Lägesplats för %1
-Cheats changed	Fusk ändrade
-Cheats off	Fusk av
-Cheats on: %1	Fusk på: %1
 Show in its folder	Visa i mappen
 It's saved first, and continues from here the next time.	Det sparas först, och fortsätter härifrån nästa gång.
 What you haven't saved will be lost.	Det du inte har sparat går förlorat.
@@ -445,7 +440,6 @@ Delete the shader cache (%1)	Ta bort shadercachen (%1)
 The shader cache is empty	Shadercachen är tom
 Open the BIOS folder	Öppna BIOS-mappen
 Refresh	Uppdatera
-Right-click the autosave for the earlier ones.	Högerklicka på autosparningen för de tidigare.
 Arcade and Neo Geo	Arkad och Neo Geo
 Arcade	Arkad
 DOS computers	DOS-datorer
@@ -457,3 +451,5 @@ Description	Beskrivning
 Resume	Återuppta
 Save	Spara
 Load	Ladda
+Add another	Lägg till en till
+Copied	Kopierat

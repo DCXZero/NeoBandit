@@ -136,7 +136,6 @@ When the app starts, and before and after each game.	Au démarrage de l'applicat
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Quand un jeu a été utilisé sur deux appareils sans synchronisation entre les deux, la sauvegarde la plus récente l'emporte, et l'autre reste à côté, avec la fin .backup1.
 They only load where the core has the same version.	Ils ne se chargent que là où le cœur a la même version.
 Version %1	Version %1
-Credits and licenses	Crédits et licences
 Third-party licenses	Licences tierces
 Up	Haut
 Down	Bas
@@ -185,7 +184,6 @@ Right paddle 2	Palette droite 2
 Left paddle 2	Palette gauche 2
 Touchpad press	Clic du pavé tactile
 Button %1	Bouton %1
-Add	Ajouter
 Brings back the database's cheats you deleted. Yours aren't touched.	Ramène les codes de la base de données que vous avez supprimés. Les vôtres ne changent pas.
 Find more on GameHacking.org	En trouver d'autres sur GameHacking.org
 Delete the %1 selected cheats?	Supprimer les %1 codes sélectionnés ?
@@ -352,9 +350,6 @@ Imported: %1 saves and %2 states.	Importés : %1 sauvegardes et %2 états.
 The saves they replaced are kept next to them, as ".backup1".	Les sauvegardes remplacées sont gardées à côté, avec la fin « .backup1 ».
 State slot for gamepads	Emplacement d'état pour les manettes
 State slot for %1	Emplacement d'état pour %1
-Cheats changed	Codes modifiés
-Cheats off	Codes désactivés
-Cheats on: %1	Codes activés : %1
 Show in its folder	Afficher dans son dossier
 It's saved first, and continues from here the next time.	Il est d'abord sauvegardé, et reprendra d'ici la prochaine fois.
 What you haven't saved will be lost.	Ce que vous n'avez pas sauvegardé sera perdu.
@@ -445,7 +440,6 @@ Delete the shader cache (%1)	Supprimer le cache des shaders (%1)
 The shader cache is empty	Le cache des shaders est vide
 Open the BIOS folder	Ouvrir le dossier des BIOS
 Refresh	Actualiser
-Right-click the autosave for the earlier ones.	Clic droit sur la sauvegarde auto pour voir les précédentes.
 Arcade and Neo Geo	Arcade et Neo Geo
 Arcade	Arcade
 DOS computers	Ordinateurs DOS
@@ -457,3 +451,5 @@ Description	Description
 Resume	Reprendre
 Save	Sauvegarder
 Load	Charger
+Add another	En ajouter un autre
+Copied	Copié

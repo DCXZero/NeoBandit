@@ -20,17 +20,31 @@
 #include "bigscreen/ui.h"
 #include "bindings.h"
 #include "catalog/catalog.h"
-#include "cheats/cheats.h"
+#include "cheatstore.h"
 #include "settingdata.h"
 
 class QKeyEvent;
 
 namespace app {
 
-class CheatStore;
 class MainWindow;
 struct Game;
-struct StateSlot;
+
+/** A place for a save state, as its lists show it. */
+struct StateSlot {
+    /** Session's: from 0, or an autosave. */
+    int slot = 0;
+    QString name;
+    /** When it was saved, or that it's empty. */
+    QString when;
+    /** Empty: there is none. */
+    QString picture = {};
+    bool used = false;
+    /** The autosave isn't for the user to write. */
+    bool choosable = true;
+    /** The autosave's: those of the sessions before. */
+    std::vector<StateSlot> earlier = {};
+};
 
 /**
  * What the full-screen UI shows and does: the library, the settings and the menu of the running game, as its pages.
@@ -76,7 +90,16 @@ public:
     /** Of the running game, or away. */
     void showMenu();
     void closeMenu();
+    // Pages of that menu, right away.
+    void showStates(bool toLoad);
     void showCheats();
+    void askToReset();
+    void askToClose();
+
+    /** What the app is busy with; empty: nothing. */
+    void setActivity(const QString& text);
+    /** The game at [path] opens once one is chosen. */
+    void chooseSystem(const QString& path, const std::vector<const lemuroid::catalog::GameSystem*>& systems);
 
     void toast(const QString& text);
     void tell(const QString& text);
@@ -107,6 +130,8 @@ private:
     bool menuOpen() const { return !stacks[size_t(Surface::Menu)].empty() || !stacks[size_t(Surface::Popup)].empty(); }
     std::vector<Level>& levels(Surface surface) { return stacks[size_t(surface)]; }
     void prepare();
+    /** With the menu's surface free, for a page of the running game. False: there's no game. */
+    bool overGame();
     void open(Surface surface, std::function<Page()> make, std::function<void()> back = {});
     void show(Surface surface);
     void goBack(Surface surface);
@@ -143,12 +168,14 @@ private:
     Page biosPage();
     Page statesSyncPage(Surface on);
     Page creditsPage();
+    Page licensePage();
     Page buttonsPage(const QString& gamepad, const QString& name, Surface on);
     void changeCore(const lemuroid::catalog::GameSystem& system, const CoreSetting& setting, const std::string& value);
     void addReset(Page& page, const QString& name, const QString& question, const std::function<void()>& does);
     void resetCore(const lemuroid::catalog::GameSystem& system);
     /** [gamepad]: its kind; empty: the keyboard. */
-    void waitForButton(const QString& gamepad, Action action, const QString& name);
+    /** [another]: next to the one it has. */
+    void waitForButton(const QString& gamepad, Action action, const QString& name, bool another);
     void chooseButton(int code);
     void endListening();
 
@@ -163,11 +190,24 @@ private:
     Page filterPage();
     Page qualityPage();
     Page discsPage();
+    void openStates(bool toLoad);
+    void openReset();
+    void openClose();
+    void openCheats();
     Page cheatsPage();
+    Page cheatOptionsPage(const lemuroid::cheats::Cheat& cheat);
+    Page selectCheatsPage();
     Page fbneoPage();
+    Row cheatSearchRow();
+    CheatList cheatsShown(bool own) const;
     Page surePage(const QString& title, const QString& text, const QString& does, std::function<void()> then);
     void sendCheats();
-    void editCheat(std::optional<lemuroid::cheats::Cheat> cheat);
+    void changeCheats(CheatList list);
+    /** Asks first. [then]: before they go. */
+    void deleteCheats(const CheatList& chosen, const std::function<void()>& then = {});
+    void importCheats(const QString& path);
+    void exportCheats(const QString& folder);
+    void editCheat(const std::optional<lemuroid::cheats::Cheat>& cheat);
 
     Page optionsPage(const QString& path);
     void findPicture(const QString& name, unsigned width, unsigned height);
@@ -186,6 +226,7 @@ private:
         QString gamepad;
         Action action;
         QString name;
+        bool another;
     };
     std::optional<Listening> listening;
     /** What the button of wait() does, until it's over. */
@@ -193,10 +234,14 @@ private:
     QTimer listeningEnds, pictures;
     /** The running game's; it may end while they are downloaded. */
     std::shared_ptr<CheatStore> cheats;
-    QString cheatsNews;
+    QString cheatsNews, cheatSearch;
+    CheatList cheatsSelected;
     bool cheatsReady = false;
     std::vector<lemuroid::cheats::fbneo::Variable> fbneoCheats;
     std::vector<lemuroid::catalog::CoreVariable> fbneoValues;
+    QString activity;
+    /** Whose names the buttons have in their page; null: any console's. */
+    const lemuroid::catalog::GameSystem* namesOn = nullptr;
     /** QFontDatabase::WritingSystem: the ones looked for already. */
     QSet<int> lettersFound;
     QThreadPool pool;

@@ -48,7 +48,9 @@ void Ui::PageView::open(int newDepth, Page newPage) {
         earlier[size_t(depth) - 1] = focus;
     }
     const bool earlierPage = newDepth > 0 && newDepth < depth && size_t(newDepth) <= earlier.size();
-    const int start = same ? focus : earlierPage ? earlier[size_t(newDepth) - 1] : newPage.start;
+    // Until now there was only something to read.
+    const bool stays = same && row() != nullptr;
+    const int start = stays ? focus : earlierPage ? earlier[size_t(newDepth) - 1] : newPage.start;
     page = std::move(newPage);
     depth = newDepth;
     const int count = int(page.rows.size());
@@ -56,7 +58,7 @@ void Ui::PageView::open(int newDepth, Page newPage) {
     for (int i = 0; i < count && !page.rows[size_t(focus)].canFocus(); i++) focus = (focus + 1) % count;
     if (!same) scroll = {};
     if (!same || places.size() != page.rows.size()) places.clear();
-    follow = !same;
+    follow = !same || (!stays && row() != nullptr);
 }
 
 Row* Ui::PageView::row() { return depth > 0 && focus >= 0 && size_t(focus) < page.rows.size() && page.rows[size_t(focus)].canFocus() ? &page.rows[size_t(focus)] : nullptr; }
@@ -143,6 +145,12 @@ void Ui::setStatus(const std::string& newClock, int newBattery) {
     changed = true;
 }
 
+void Ui::setActivity(const std::string& text) {
+    if (text == activity) return;
+    activity = text;
+    changed = true;
+}
+
 /** The focus stays on its game, wherever it is now. */
 void Ui::stay(Grid& grid, const std::vector<int>& before, const std::vector<int>& after, const Library& old) {
     grid.count = int(after.size());
@@ -168,6 +176,7 @@ void Ui::setLibrary(Library newLibrary) {
     const std::string title = size_t(strip) < oldStrips.size() ? oldStrips[size_t(strip)].title : "";
     if (!library.recent.empty()) strips.push_back({tls("Continue"), "", library.recent, true, {}});
     if (!library.favorites.empty()) strips.push_back({tls("Favorites"), "", library.favorites, false, {}});
+    if (!library.mostPlayed.empty()) strips.push_back({tls("Most played"), "", library.mostPlayed, false, {}});
     if (!library.discover.empty()) strips.push_back({tls("Discover"), tls("Games you haven't played, others each day"), library.discover, false, {}});
     strip = 0;
     for (int i = 0; i < int(strips.size()); i++) {

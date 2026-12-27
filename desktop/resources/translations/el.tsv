@@ -136,7 +136,6 @@ When the app starts, and before and after each game.	Κατά την εκκίν�
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Όταν ένα παιχνίδι παίχτηκε σε δύο συσκευές χωρίς συγχρονισμό ενδιάμεσα, κερδίζει η νεότερη αποθήκευση, και η άλλη μένει δίπλα, με κατάληξη .backup1.
 They only load where the core has the same version.	Φορτώνουν μόνο όπου ο πυρήνας έχει την ίδια έκδοση.
 Version %1	Έκδοση %1
-Credits and licenses	Συντελεστές και άδειες
 Third-party licenses	Άδειες τρίτων
 Up	Πάνω
 Down	Κάτω
@@ -185,7 +184,6 @@ Right paddle 2	Δεξί πτερύγιο 2
 Left paddle 2	Αριστερό πτερύγιο 2
 Touchpad press	Πάτημα touchpad
 Button %1	Κουμπί %1
-Add	Προσθήκη
 Brings back the database's cheats you deleted. Yours aren't touched.	Φέρνει πίσω τους κωδικούς της βάσης δεδομένων που διαγράψατε. Οι δικοί σας δεν αλλάζουν.
 Find more on GameHacking.org	Βρείτε περισσότερους στο GameHacking.org
 Delete the %1 selected cheats?	Διαγραφή των %1 επιλεγμένων κωδικών;
@@ -352,9 +350,6 @@ Imported: %1 saves and %2 states.	Εισήχθησαν: %1 αποθηκεύσε�
 The saves they replaced are kept next to them, as ".backup1".	Οι αποθηκεύσεις που αντικαταστάθηκαν μένουν δίπλα, ως «.backup1».
 State slot for gamepads	Θέση κατάστασης για χειριστήρια
 State slot for %1	Θέση κατάστασης για %1
-Cheats changed	Οι κωδικοί άλλαξαν
-Cheats off	Κωδικοί ανενεργοί
-Cheats on: %1	Κωδικοί ενεργοί: %1
 Show in its folder	Εμφάνιση στον φάκελό του
 It's saved first, and continues from here the next time.	Αποθηκεύεται πρώτα, και την επόμενη φορά συνεχίζει από εδώ.
 What you haven't saved will be lost.	Ό,τι δεν έχετε αποθηκεύσει θα χαθεί.
@@ -445,7 +440,6 @@ Delete the shader cache (%1)	Διαγραφή της προσωρινής μνή
 The shader cache is empty	Η προσωρινή μνήμη shader είναι κενή
 Open the BIOS folder	Άνοιγμα του φακέλου BIOS
 Refresh	Ανανέωση
-Right-click the autosave for the earlier ones.	Δεξί κλικ στην αυτόματη αποθήκευση για τις προηγούμενες.
 Arcade and Neo Geo	Arcade και Neo Geo
 Arcade	Arcade
 DOS computers	Υπολογιστές DOS
@@ -457,3 +451,5 @@ Description	Περιγραφή
 Resume	Συνέχεια
 Save	Αποθήκευση
 Load	Φόρτωση
+Add another	Προσθήκη ακόμη ενός
+Copied	Αντιγράφηκε

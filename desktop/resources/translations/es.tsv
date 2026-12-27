@@ -136,7 +136,6 @@ When the app starts, and before and after each game.	Al iniciar la aplicación, 
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Si se jugó en dos dispositivos sin sincronizar entre medias, gana la partida más reciente, y la otra se queda a su lado, terminada en .backup1.
 They only load where the core has the same version.	Solo se cargan donde el núcleo tiene la misma versión.
 Version %1	Versión %1
-Credits and licenses	Créditos y licencias
 Third-party licenses	Licencias de terceros
 Up	Arriba
 Down	Abajo
@@ -185,7 +184,6 @@ Right paddle 2	Paleta derecha 2
 Left paddle 2	Paleta izquierda 2
 Touchpad press	Pulsar panel táctil
 Button %1	Botón %1
-Add	Añadir
 Brings back the database's cheats you deleted. Yours aren't touched.	Recupera los trucos de la base de datos que borraste. Los tuyos no se tocan.
 Find more on GameHacking.org	Encuentra más en GameHacking.org
 Delete the %1 selected cheats?	¿Borrar los %1 trucos seleccionados?
@@ -352,9 +350,6 @@ Imported: %1 saves and %2 states.	Importados: %1 partidas y %2 estados.
 The saves they replaced are kept next to them, as ".backup1".	Las partidas que reemplazaron se conservan a su lado, como ".backup1".
 State slot for gamepads	Ranura de estado para mandos
 State slot for %1	Ranura de estado para %1
-Cheats changed	Trucos cambiados
-Cheats off	Trucos desactivados
-Cheats on: %1	Trucos activados: %1
 Show in its folder	Mostrar en su carpeta
 It's saved first, and continues from here the next time.	Antes se guarda, y la próxima vez continúa desde aquí.
 What you haven't saved will be lost.	Se perderá lo que no hayas guardado.
@@ -445,7 +440,6 @@ Delete the shader cache (%1)	Borrar la caché de shaders (%1)
 The shader cache is empty	La caché de shaders está vacía
 Open the BIOS folder	Abrir la carpeta de BIOS
 Refresh	Actualizar
-Right-click the autosave for the earlier ones.	Haz clic derecho en el autoguardado para ver los anteriores.
 Arcade and Neo Geo	Arcade y Neo Geo
 Arcade	Arcade
 DOS computers	Ordenadores DOS
@@ -457,3 +451,5 @@ Description	Descripción
 Resume	Continuar
 Save	Guardar
 Load	Cargar
+Add another	Añadir otro
+Copied	Copiado

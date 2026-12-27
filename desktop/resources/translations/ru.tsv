@@ -136,7 +136,6 @@ When the app starts, and before and after each game.	При запуске пр�
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Если играли на двух устройствах без синхронизации между ними, остаётся самое новое сохранение, а другое хранится рядом с окончанием .backup1.
 They only load where the core has the same version.	Загружаются только там, где у ядра та же версия.
 Version %1	Версия %1
-Credits and licenses	Авторы и лицензии
 Third-party licenses	Лицензии сторонних проектов
 Up	Вверх
 Down	Вниз
@@ -185,7 +184,6 @@ Right paddle 2	Правый лепесток 2
 Left paddle 2	Левый лепесток 2
 Touchpad press	Нажатие тачпада
 Button %1	Кнопка %1
-Add	Добавить
 Brings back the database's cheats you deleted. Yours aren't touched.	Возвращает удалённые вами читы из базы данных. Ваши собственные не изменятся.
 Find more on GameHacking.org	Найти другие на GameHacking.org
 Delete the %1 selected cheats?	Удалить выбранные читы (%1)?
@@ -352,9 +350,6 @@ Imported: %1 saves and %2 states.	Импортировано: сохранени
 The saves they replaced are kept next to them, as ".backup1".	Заменённые сохранения остались рядом как «.backup1».
 State slot for gamepads	Слот состояния для геймпадов
 State slot for %1	Слот состояния для %1
-Cheats changed	Читы изменены
-Cheats off	Читы выключены
-Cheats on: %1	Включено читов: %1
 Show in its folder	Показать в папке
 It's saved first, and continues from here the next time.	Сначала она сохранится и в следующий раз продолжится отсюда.
 What you haven't saved will be lost.	Несохранённое будет потеряно.
@@ -445,7 +440,6 @@ Delete the shader cache (%1)	Удалить кэш шейдеров (%1)
 The shader cache is empty	Кэш шейдеров пуст
 Open the BIOS folder	Открыть папку BIOS
 Refresh	Обновить
-Right-click the autosave for the earlier ones.	Предыдущие — по правому щелчку на автосохранении.
 Arcade and Neo Geo	Аркады и Neo Geo
 Arcade	Аркады
 DOS computers	Компьютеры DOS
@@ -457,3 +451,5 @@ Description	Описание
 Resume	Продолжить
 Save	Сохранить
 Load	Загрузить
+Add another	Добавить ещё
+Copied	Скопировано

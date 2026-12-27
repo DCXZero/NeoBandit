@@ -136,7 +136,6 @@ When the app starts, and before and after each game.	Az alkalmazás indulásakor
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Ha két eszközön játszottak köztes szinkronizálás nélkül, a legújabb mentés nyer, a másik mellette marad .backup1 végződéssel.
 They only load where the core has the same version.	Csak ott tölthetők be, ahol a mag verziója azonos.
 Version %1	%1 verzió
-Credits and licenses	Készítők és licencek
 Third-party licenses	Harmadik felek licencei
 Up	Fel
 Down	Le
@@ -185,7 +184,6 @@ Right paddle 2	Jobb lapát 2
 Left paddle 2	Bal lapát 2
 Touchpad press	Érintőpad lenyomása
 Button %1	%1. gomb
-Add	Hozzáadás
 Brings back the database's cheats you deleted. Yours aren't touched.	Visszahozza az adatbázis általad törölt csalásait. A sajátjaidhoz nem nyúl.
 Find more on GameHacking.org	További csalások: GameHacking.org
 Delete the %1 selected cheats?	Törlöd a kijelölt %1 csalást?
@@ -352,9 +350,6 @@ Imported: %1 saves and %2 states.	Importálva: %1 mentés és %2 állapot.
 The saves they replaced are kept next to them, as ".backup1".	A lecserélt mentések mellettük maradtak „.backup1” néven.
 State slot for gamepads	Állapothely kontrollerekhez
 State slot for %1	Állapothely ehhez: %1
-Cheats changed	Csalások módosítva
-Cheats off	Csalások ki
-Cheats on: %1	Csalások be: %1
 Show in its folder	Megjelenítés a mappájában
 It's saved first, and continues from here the next time.	Előbb menti, és legközelebb innen folytatódik.
 What you haven't saved will be lost.	Amit nem mentettél, elvész.
@@ -445,7 +440,6 @@ Delete the shader cache (%1)	A shader-gyorsítótár törlése (%1)
 The shader cache is empty	A shader-gyorsítótár üres
 Open the BIOS folder	A BIOS-mappa megnyitása
 Refresh	Frissítés
-Right-click the autosave for the earlier ones.	A korábbiakhoz kattints jobb gombbal az automatikus mentésre.
 Arcade and Neo Geo	Játéktermi és Neo Geo
 Arcade	Játéktermi
 DOS computers	DOS-számítógépek
@@ -457,3 +451,5 @@ Description	Leírás
 Resume	Folytatás
 Save	Mentés
 Load	Betöltés
+Add another	Még egy hozzáadása
+Copied	Másolva

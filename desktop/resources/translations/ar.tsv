@@ -136,7 +136,6 @@ When the app starts, and before and after each game.	عند بدء التطبي�
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	إذا لُعبت لعبة على جهازين دون مزامنة بينهما، يُعتمد أحدث حفظ، ويبقى الآخر بجانبه منتهيًا بـ .backup1.
 They only load where the core has the same version.	لا تُحمّل إلا حيث يكون للنواة الإصدار نفسه.
 Version %1	الإصدار %1
-Credits and licenses	المساهمون والرخص
 Third-party licenses	تراخيص الأطراف الثالثة
 Up	أعلى
 Down	أسفل
@@ -185,7 +184,6 @@ Right paddle 2	المقبض الأيمن 2
 Left paddle 2	المقبض الأيسر 2
 Touchpad press	ضغط لوحة اللمس
 Button %1	الزر %1
-Add	إضافة
 Brings back the database's cheats you deleted. Yours aren't touched.	تعيد أكواد قاعدة البيانات التي حذفتها. لا تُمس أكوادك.
 Find more on GameHacking.org	اعثر على المزيد في GameHacking.org
 Delete the %1 selected cheats?	حذف الأكواد المحددة (%1)؟
@@ -352,9 +350,6 @@ Imported: %1 saves and %2 states.	استُورد: الحفظ %1، الحالات
 The saves they replaced are kept next to them, as ".backup1".	ما استُبدل من الحفظ يبقى بجانبه باسم ".backup1".
 State slot for gamepads	خانة الحالة لأيدي التحكم
 State slot for %1	خانة الحالة لـ %1
-Cheats changed	تغيرت أكواد الغش
-Cheats off	أكواد الغش متوقفة
-Cheats on: %1	أكواد الغش العاملة: %1
 Show in its folder	إظهار في مجلده
 It's saved first, and continues from here the next time.	تُحفظ أولًا، وتتابع من هنا في المرة القادمة.
 What you haven't saved will be lost.	ما لم تحفظه سيضيع.
@@ -445,7 +440,6 @@ Delete the shader cache (%1)	حذف ذاكرة التظليل المؤقتة (%1
 The shader cache is empty	ذاكرة التظليل المؤقتة فارغة
 Open the BIOS folder	فتح مجلد BIOS
 Refresh	تحديث
-Right-click the autosave for the earlier ones.	انقر بالزر الأيمن على الحفظ التلقائي لرؤية السابقة.
 Arcade and Neo Geo	الأركيد وNeo Geo
 Arcade	الأركيد
 DOS computers	حواسيب DOS
@@ -457,3 +451,5 @@ Description	الوصف
 Resume	استئناف
 Save	حفظ
 Load	تحميل
+Add another	إضافة آخر
+Copied	تم النسخ

@@ -30,7 +30,6 @@ namespace app {
 
 namespace {
 
-constexpr const char* PAGE = "https://github.com/DCXZero/NeoBandit";
 constexpr int URL_ROLE = Qt::UserRole;
 
 QString resource(const QString& name) {
@@ -99,15 +98,12 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
     font.setPointSizeF(font.pointSizeF() * 2);
     font.setBold(true);
     name->setFont(font);
-    const QString version = tl("Version %1 (test version)").arg(APP_VERSION);
-    auto* versionText = new QLabel(version);
+    auto* versionText = new QLabel(tl("Version %1 (test version)").arg(APP_VERSION));
     versionText->setForegroundRole(QPalette::PlaceholderText);
     auto* copy = new QToolButton;
     copy->setIcon(icon("copy"));
     copy->setToolTip(tl("Copy the version, to report a problem"));
-    connect(copy, &QToolButton::clicked, this, [version] {
-        QApplication::clipboard()->setText("NeoBandit, " + version + ", " + QSysInfo::prettyProductName() + ", Qt " + qVersion());
-    });
+    connect(copy, &QToolButton::clicked, this, [] { QApplication::clipboard()->setText(versionReport()); });
     auto* versionRow = new QHBoxLayout;
     versionRow->addWidget(versionText);
     versionRow->addWidget(copy);
@@ -141,7 +137,7 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
     };
     button("credits", tl("Credits"), [this] { showCredits(); });
     button("license", tl("License"), [this] { showLicense(); });
-    button("", "GitHub", [] { QDesktopServices::openUrl(QUrl(PAGE)); });
+    button("", "GitHub", [] { QDesktopServices::openUrl(QUrl(PROJECT_PAGE)); });
     bottom->addStretch();
     button("", tl("Close"), [this] { close(); })->setDefault(true);
 
@@ -195,6 +191,7 @@ void AboutDialog::showCredits() {
     showWindow(this, tl("Credits"), tree, {900, 640}, tl("Thank you to everyone behind these projects. NeoBandit wouldn't exist without them."));
 }
 
+QString versionReport() { return "NeoBandit, " + tl("Version %1 (test version)").arg(APP_VERSION) + ", " + QSysInfo::prettyProductName() + ", Qt " + qVersion(); }
 QString othersLicenses() { return QCoreApplication::applicationDirPath() + "/THIRD-PARTY-LICENSES.txt"; }
 
 void showSystems(QWidget* parent, const DataFolder& data) {

@@ -136,7 +136,6 @@ When the app starts, and before and after each game.	Als de app start, en voor e
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Als een game op twee apparaten is gespeeld zonder synchronisatie ertussen, wint de nieuwste save, en blijft de andere ernaast staan, eindigend op .backup1.
 They only load where the core has the same version.	Ze laden alleen waar de core dezelfde versie heeft.
 Version %1	Versie %1
-Credits and licenses	Credits en licenties
 Third-party licenses	Licenties van derden
 Up	Omhoog
 Down	Omlaag
@@ -185,7 +184,6 @@ Right paddle 2	Rechterpaddle 2
 Left paddle 2	Linkerpaddle 2
 Touchpad press	Touchpad indrukken
 Button %1	Knop %1
-Add	Toevoegen
 Brings back the database's cheats you deleted. Yours aren't touched.	Brengt de cheats uit de database terug die je hebt verwijderd. Die van jou blijven ongemoeid.
 Find more on GameHacking.org	Meer vinden op GameHacking.org
 Delete the %1 selected cheats?	De %1 geselecteerde cheats verwijderen?
@@ -352,9 +350,6 @@ Imported: %1 saves and %2 states.	Geïmporteerd: %1 saves en %2 states.
 The saves they replaced are kept next to them, as ".backup1".	De vervangen saves blijven ernaast staan, als ".backup1".
 State slot for gamepads	Stateslot voor gamepads
 State slot for %1	Stateslot voor %1
-Cheats changed	Cheats gewijzigd
-Cheats off	Cheats uit
-Cheats on: %1	Cheats aan: %1
 Show in its folder	In de map tonen
 It's saved first, and continues from here the next time.	Hij wordt eerst opgeslagen, en gaat de volgende keer hier verder.
 What you haven't saved will be lost.	Wat je niet hebt opgeslagen, gaat verloren.
@@ -445,7 +440,6 @@ Delete the shader cache (%1)	De shadercache verwijderen (%1)
 The shader cache is empty	De shadercache is leeg
 Open the BIOS folder	De BIOS-map openen
 Refresh	Vernieuwen
-Right-click the autosave for the earlier ones.	Klik met rechts op de autosave voor de eerdere.
 Arcade and Neo Geo	Arcade en Neo Geo
 Arcade	Arcade
 DOS computers	DOS-computers
@@ -457,3 +451,5 @@ Description	Beschrijving
 Resume	Hervatten
 Save	Opslaan
 Load	Laden
+Add another	Nog een toevoegen
+Copied	Gekopieerd

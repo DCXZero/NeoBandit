@@ -136,7 +136,6 @@ When the app starts, and before and after each game.	Beim Start der App sowie vo
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Wurde ein Spiel ohne Synchronisierung auf zwei Geräten gespielt, gilt der neueste Spielstand; der andere bleibt mit der Endung .backup1 daneben.
 They only load where the core has the same version.	Sie laden nur, wo der Core dieselbe Version hat.
 Version %1	Version %1
-Credits and licenses	Mitwirkende und Lizenzen
 Third-party licenses	Lizenzen von Drittanbietern
 Up	Hoch
 Down	Runter
@@ -185,7 +184,6 @@ Right paddle 2	Rechtes Paddle 2
 Left paddle 2	Linkes Paddle 2
 Touchpad press	Touchpad drücken
 Button %1	Taste %1
-Add	Hinzufügen
 Brings back the database's cheats you deleted. Yours aren't touched.	Bringt gelöschte Cheats der Datenbank zurück. Deine eigenen bleiben unberührt.
 Find more on GameHacking.org	Mehr auf GameHacking.org finden
 Delete the %1 selected cheats?	Die %1 ausgewählten Cheats löschen?
@@ -352,9 +350,6 @@ Imported: %1 saves and %2 states.	Importiert: %1 Spielstände und %2 Zustände.
 The saves they replaced are kept next to them, as ".backup1".	Die ersetzten Spielstände bleiben mit der Endung „.backup1“ daneben.
 State slot for gamepads	Zustandsplatz für Gamepads
 State slot for %1	Zustandsplatz für %1
-Cheats changed	Cheats geändert
-Cheats off	Cheats aus
-Cheats on: %1	Cheats an: %1
 Show in its folder	Im Ordner anzeigen
 It's saved first, and continues from here the next time.	Es wird vorher gespeichert und geht nächstes Mal hier weiter.
 What you haven't saved will be lost.	Was du nicht gespeichert hast, geht verloren.
@@ -445,7 +440,6 @@ Delete the shader cache (%1)	Shader-Cache löschen (%1)
 The shader cache is empty	Der Shader-Cache ist leer
 Open the BIOS folder	BIOS-Ordner öffnen
 Refresh	Aktualisieren
-Right-click the autosave for the earlier ones.	Rechtsklick auf den Autosave zeigt die früheren.
 Arcade and Neo Geo	Arcade und Neo Geo
 Arcade	Arcade
 DOS computers	DOS-Computer
@@ -457,3 +451,5 @@ Description	Beschreibung
 Resume	Fortsetzen
 Save	Speichern
 Load	Laden
+Add another	Weitere hinzufügen
+Copied	Kopiert

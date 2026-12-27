@@ -136,7 +136,6 @@ When the app starts, and before and after each game.	アプリの起動時と、
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	間に同期せず 2 台の端末で遊んだ場合は新しいセーブが優先され、もう一方は末尾に .backup1 を付けて隣に残ります。
 They only load where the core has the same version.	コアのバージョンが同じ場合だけロードできます。
 Version %1	バージョン %1
-Credits and licenses	クレジットとライセンス
 Third-party licenses	サードパーティのライセンス
 Up	上
 Down	下
@@ -185,7 +184,6 @@ Right paddle 2	右パドル 2
 Left paddle 2	左パドル 2
 Touchpad press	タッチパッド押し込み
 Button %1	ボタン %1
-Add	追加
 Brings back the database's cheats you deleted. Yours aren't touched.	削除したデータベースのチートを戻します。自分のチートは変わりません。
 Find more on GameHacking.org	GameHacking.org でもっと探す
 Delete the %1 selected cheats?	選択した %1 件のチートを削除しますか？
@@ -352,9 +350,6 @@ Imported: %1 saves and %2 states.	インポート完了: セーブ %1、状態 %
 The saves they replaced are kept next to them, as ".backup1".	置き換えたセーブは「.backup1」として隣に残ります。
 State slot for gamepads	コントローラーの状態スロット
 State slot for %1	%1 の状態スロット
-Cheats changed	チートを変更しました
-Cheats off	チートオフ
-Cheats on: %1	チートオン: %1
 Show in its folder	フォルダに表示
 It's saved first, and continues from here the next time.	先に保存され、次回はここから続きます。
 What you haven't saved will be lost.	保存していないものは失われます。
@@ -445,7 +440,6 @@ Delete the shader cache (%1)	シェーダーキャッシュを削除（%1）
 The shader cache is empty	シェーダーキャッシュは空です
 Open the BIOS folder	BIOS フォルダを開く
 Refresh	更新
-Right-click the autosave for the earlier ones.	以前のものは、自動セーブを右クリックすると表示されます。
 Arcade and Neo Geo	アーケードとネオジオ
 Arcade	アーケード
 DOS computers	DOS パソコン
@@ -457,3 +451,5 @@ Description	説明
 Resume	再開
 Save	保存
 Load	読み込み
+Add another	もう1つ追加
+Copied	コピーしました

@@ -136,7 +136,6 @@ When the app starts, and before and after each game.	Kun sovellus käynnistyy se
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Kun peliä on pelattu kahdella laitteella ilman synkronointia välissä, uusin tallennus voittaa ja toinen jää viereen päätteellä .backup1.
 They only load where the core has the same version.	Ne latautuvat vain, kun ytimen versio on sama.
 Version %1	Versio %1
-Credits and licenses	Tekijät ja lisenssit
 Third-party licenses	Kolmansien osapuolten lisenssit
 Up	Ylös
 Down	Alas
@@ -185,7 +184,6 @@ Right paddle 2	Oikea siiveke 2
 Left paddle 2	Vasen siiveke 2
 Touchpad press	Kosketuslevyn painallus
 Button %1	Painike %1
-Add	Lisää
 Brings back the database's cheats you deleted. Yours aren't touched.	Tuo takaisin tietokannan huijauskoodit, jotka olet poistanut. Omiisi ei kosketa.
 Find more on GameHacking.org	Löydä lisää osoitteesta GameHacking.org
 Delete the %1 selected cheats?	Poistetaanko %1 valittua huijauskoodia?
@@ -352,9 +350,6 @@ Imported: %1 saves and %2 states.	Tuotu: %1 tallennusta ja %2 tilaa.
 The saves they replaced are kept next to them, as ".backup1".	Korvatut tallennukset säilytetään vieressä päätteellä ”.backup1”.
 State slot for gamepads	Tilapaikka ohjaimille
 State slot for %1	Tilapaikka: %1
-Cheats changed	Huijauskoodit muutettu
-Cheats off	Huijauskoodit pois
-Cheats on: %1	Huijauskoodeja päällä: %1
 Show in its folder	Näytä kansiossa
 It's saved first, and continues from here the next time.	Se tallennetaan ensin, ja se jatkuu tästä ensi kerralla.
 What you haven't saved will be lost.	Tallentamaton menetetään.
@@ -445,7 +440,6 @@ Delete the shader cache (%1)	Poista varjostinvälimuisti (%1)
 The shader cache is empty	Varjostinvälimuisti on tyhjä
 Open the BIOS folder	Avaa BIOS-kansio
 Refresh	Päivitä
-Right-click the autosave for the earlier ones.	Näet aiemmat napsauttamalla automaattitallennusta hiiren oikealla.
 Arcade and Neo Geo	Kolikkopelit ja Neo Geo
 Arcade	Kolikkopelit
 DOS computers	DOS-tietokoneet
@@ -457,3 +451,5 @@ Description	Kuvaus
 Resume	Jatka
 Save	Tallenna
 Load	Lataa
+Add another	Lisää toinen
+Copied	Kopioitu

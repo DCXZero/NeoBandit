@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // NeoBandit.
+#include <QClipboard>
 #include <QDesktopServices>
 #include <QDir>
 #include <QDirIterator>
 #include <QFile>
+#include <QGuiApplication>
 #include <QLocale>
-#include <QPointer>
+#include <QRegularExpression>
+#include <QSysInfo>
 #include <QThreadPool>
 #include <QUrl>
 
@@ -19,6 +22,7 @@
 #include "coversimport.h"
 #include "mainwindow.h"
 #include "microphone.h"
+#include "platform_sdl.h"
 #include "saves/saves.h"
 #include "texts.h"
 #include "theme.h"
@@ -35,6 +39,9 @@ namespace app {
 namespace {
 
 constexpr const char* NATIVE_NOTE = later("They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.");
+
+/** In the system's file manager, or its program for that file. */
+void openPath(const QString& path) { QDesktopServices::openUrl(QUrl::fromLocalFile(path)); }
 
 QString native(const std::string& path) { return QDir::toNativeSeparators(QString::fromStdString(path)); }
 
@@ -62,7 +69,7 @@ BigScreen::Page BigScreen::categoryPage(int chosen, Surface on) {
 BigScreen::Page BigScreen::allSettingsPage(Surface on) {
     Page page {.title = tls("Settings")};
     // The controls and the core's are in the menu itself.
-    const std::pair<int, const char*> all[] = {{0, "settings"}, {1, "games"}, {2, "filter"}, {3, "play"}, {5, "save"}};
+    const std::pair<int, const char*> all[] = {{0, "settings"}, {1, "games"}, {2, "filter"}, {3, "play"}, {5, "save"}, {6, "credits"}};
     for (const auto& [number, icon] : all) {
         page.rows.push_back(link(QString::fromStdString(categoryPage(number, on).title), [this, number, on] { open(on, [this, number, on] { return categoryPage(number, on); }); }, icon));
     }
@@ -112,6 +119,11 @@ BigScreen::Page BigScreen::generalPage(Surface on) {
                                [this](const QVariant& tab) { window.settings.setBigScreenTab(tab.toInt()); }));
     page.rows.push_back(toggle(on, tl("Open last game on launch"), settings.openLastGame(), [this](bool now) { window.settings.setOpenLastGame(now); }));
 
+    page.rows.push_back(heading(tl("Desktop version")));
+    page.rows.push_back(choice(on, tl("Start screen"), {{0, tl("All games")}, {1, tl("Favorites")}, {2, tl("Recent")}, {3, tl("Most played")}, {4, tl("Discover")}}, settings.startScreen(),
+                               [this](const QVariant& kind) { window.settings.setStartScreen(kind.toInt()); }));
+    page.rows.push_back(toggle(on, tl("Start games in full screen"), settings.startFullscreen(), [this](bool now) { window.settings.setStartFullscreen(now); }));
+
     page.rows.push_back(heading(tl("Screenshots")));
     const auto setScreenshots = [this, on](const QString& folder) {
         window.settings.setScreenshots(folder);
@@ -122,6 +134,10 @@ BigScreen::Page BigScreen::generalPage(Surface on) {
     folder.detail = QDir::toNativeSeparators(settings.screenshots()).toStdString();
     page.rows.push_back(std::move(folder));
     page.rows.push_back(action(tl("Use the default folder"), [setScreenshots] { setScreenshots({}); }));
+    page.rows.push_back(action(tl("Open"), [this] {
+        QDir().mkpath(window.settings.screenshots());
+        openPath(window.settings.screenshots());
+    }));
 
     page.rows.push_back(heading(tl("Updates")));
     page.rows.push_back(choice(on, tl("Check for updates"), {{0, tl("Never")}, {1, tl("Daily")}, {7, tl("Weekly")}, {30, tl("Monthly")}}, settings.updateDays(), [this](const QVariant& days) { window.settings.setUpdateDays(days.toInt()); }));
@@ -142,6 +158,16 @@ BigScreen::Page BigScreen::generalPage(Surface on) {
 BigScreen::Page BigScreen::libraryPage(Surface on) {
     auto& settings = window.settings;
     Page page {.title = tls("Library")};
+    // Not over a running one.
+    if (on == Surface::Settings) {
+        auto any = link(tl("Open game"), [this, on] {
+            QStringList kinds;
+            for (const auto& extension : gameExtensions()) kinds << QString::fromStdString(extension);
+            browse(on, tl("Open game"), kinds, [this](const QString& path) { window.openGame(path); });
+        });
+        any.detail = tls("Play a game from anywhere");
+        page.rows.push_back(std::move(any));
+    }
     page.rows.push_back(heading(tl("Games folders")));
     for (const auto& folder : settings.gameFolders()) {
         auto row = action(QDir::toNativeSeparators(folder), [this, on, folder] {
@@ -166,6 +192,7 @@ BigScreen::Page BigScreen::libraryPage(Surface on) {
         toast(tl("Looking for games..."));
     }));
     page.rows.push_back(action(tl("Rebuild the library"), [this] { window.rebuildLibrary(); }));
+    page.rows.push_back(action(tl("Open the &NeoBandit folder").remove('&'), [this] { openPath(QString::fromStdString(window.data.root())); }));
     page.rows.push_back(note(tl("Games in %1, and in folders inside these, are found too. Those in a folder named after their system (\"PSX\", \"Dreamcast\", \"FBNeo\"...) are always recognized.").arg(native(window.data.roms()))));
 
     auto bios = link("BIOS", [this, on] { open(on, [this] { return biosPage(); }); });
@@ -479,6 +506,11 @@ BigScreen::Page BigScreen::biosPage() {
         window.rescan();
         toast(tl("Looking for games..."));
     }));
+    page.rows.push_back(action(tl("Open the BIOS folder"), [this] {
+        const auto folder = QString::fromStdString(window.data.bios());
+        QDir().mkpath(folder);
+        openPath(folder);
+    }));
     for (const auto& file : biosFiles(window.data)) {
         auto row = action(file.name, {}, {}, file.stateName());
         row.detail = (file.system + (file.description.isEmpty() ? "" : " · " + file.description)).toStdString();
@@ -512,7 +544,14 @@ BigScreen::Page BigScreen::controlsPage(Surface on) {
                own ? tl("Automatic") : pad.player < 0 ? tl("Automatic: not used") : tl("Automatic: player %1").arg(pad.player + 1), own,
                [this, id](std::optional<int> chosen) { window.settings.setPlayerOf(id, chosen); });
     }
-    player(tl("Keyboard"), {}, settings.keyboardPlayer(), [this](std::optional<int> chosen) { window.settings.setKeyboardPlayer(chosen.value_or(0)); });
+    // One is just the keyboard.
+    const auto& used = window.keyboards.used();
+    const bool several = used.size() > 1 || std::ranges::any_of(used, [&](const auto& each) { return settings.playerOf(KEYBOARD_PLAYER + each.id).has_value(); });
+    player(several ? tl("Keyboards") : tl("Keyboard"), {}, settings.keyboardPlayer(), [this](std::optional<int> chosen) { window.settings.setKeyboardPlayer(chosen.value_or(0)); });
+    if (several) for (const auto& each : used) {
+        const auto id = KEYBOARD_PLAYER + each.id;
+        player(each.name, tl("As above"), settings.playerOf(id), [this, id](std::optional<int> chosen) { window.settings.setPlayerOf(id, chosen); });
+    }
 
     Choices icons;
     for (const auto& [id, name] : buttonIcons()) icons.emplace_back(id, name);
@@ -527,9 +566,15 @@ BigScreen::Page BigScreen::controlsPage(Surface on) {
         const auto id = QString::fromStdString(pad.id), name = QString::fromStdString(pad.name);
         if (kinds.contains(id)) continue;
         kinds << id;
-        page.rows.push_back(link(name, [this, on, id, name] { open(on, [this, on, id, name] { return buttonsPage(id, name, on); }); }, "controls"));
+        page.rows.push_back(link(name, [this, on, id, name] {
+            namesOn = window.playingSystem;
+            open(on, [this, on, id, name] { return buttonsPage(id, name, on); });
+        }, "controls"));
     }
-    page.rows.push_back(link(tl("Keyboard"), [this, on] { open(on, [this, on] { return buttonsPage({}, tl("Keyboard"), on); }); }, "controls"));
+    page.rows.push_back(link(tl("Keyboard"), [this, on] {
+        namesOn = window.playingSystem;
+        open(on, [this, on] { return buttonsPage({}, tl("Keyboard"), on); });
+    }, "controls"));
 
     page.rows.push_back(heading(tl("Rumble")));
     page.rows.push_back(toggle(on, tl("Rumble"), settings.rumble(), [this](bool now) {
@@ -562,7 +607,11 @@ BigScreen::Page BigScreen::controlsPage(Surface on) {
 BigScreen::Page BigScreen::buttonsPage(const QString& gamepad, const QString& name, Surface on) {
     const bool keyboard = gamepad.isEmpty();
     const auto bindings = keyboard ? window.settings.keyboard() : window.settings.gamepad(gamepad);
-    Page page {.title = name.toStdString(), .subtitle = tls("Buttons in games"), .optionsText = tls("Leave empty")};
+    Page page {.title = name.toStdString(), .subtitle = tls("Buttons in games"), .optionsText = tls("Options")};
+    Choices consoles {{QString(), tl("Any console")}};
+    for (const auto& maker : systemsByMaker()) for (const auto* system : maker.systems) consoles.emplace_back(QString::fromStdString(system->id), systemName(*system));
+    page.rows.push_back(choice(on, tl("Names as on"), consoles, namesOn != nullptr ? QString::fromStdString(namesOn->id) : QString(),
+                               [this](const QVariant& id) { namesOn = catalog::findSystemById(id.toString().toStdString()); }));
     const auto add = [&](const std::vector<ControlSection>& sections) {
         for (const auto& section : sections) {
             bool first = true;
@@ -573,19 +622,27 @@ BigScreen::Page BigScreen::buttonsPage(const QString& gamepad, const QString& na
                 QStringList codes;
                 for (const int code : bindings.of(*does)) codes << written(keyboard, code);
                 const auto title = fullName(*does, row.name);
-                auto line = action(title, [this, gamepad, does = *does, title] { waitForButton(gamepad, does, title); }, {}, codes.isEmpty() ? tl("None") : codes.join(", "));
-                line.options = [this, on, gamepad, does = *does] {
-                    auto now = gamepad.isEmpty() ? window.settings.keyboard() : window.settings.gamepad(gamepad);
-                    now.codes[size_t(does)].clear();
-                    gamepad.isEmpty() ? window.settings.setKeyboard(now) : window.settings.setGamepad(gamepad, now);
-                    window.updateControls();
-                    show(on);
+                auto line = action(title, [this, gamepad, does = *does, title] { waitForButton(gamepad, does, title, false); }, {}, codes.isEmpty() ? tl("None") : codes.join(", "));
+                line.options = [this, on, gamepad, does = *does, title] {
+                    open(Surface::Popup, [this, on, gamepad, does, title] {
+                        return Page {.title = title.toStdString(), .rows = {action(tl("Add another"), [this, gamepad, does, title] {
+                            close(Surface::Popup);
+                            waitForButton(gamepad, does, title, true);
+                        }), action(tl("Leave empty"), [this, on, gamepad, does] {
+                            close(Surface::Popup);
+                            auto now = gamepad.isEmpty() ? window.settings.keyboard() : window.settings.gamepad(gamepad);
+                            now.codes[size_t(does)].clear();
+                            gamepad.isEmpty() ? window.settings.setKeyboard(now) : window.settings.setGamepad(gamepad, now);
+                            window.updateControls();
+                            show(on);
+                        })}};
+                    });
                 };
                 page.rows.push_back(std::move(line));
             }
         }
     };
-    add(buttonSections(window.playingSystem));
+    add(buttonSections(namesOn));
     add(shortcutSections());
     page.rows.push_back(heading(""));
     page.rows.push_back(action(keyboard ? tl("Reset keyboard") : tl("Reset gamepad"), [this, on, gamepad, name] {
@@ -598,8 +655,8 @@ BigScreen::Page BigScreen::buttonsPage(const QString& gamepad, const QString& na
     return page;
 }
 
-void BigScreen::waitForButton(const QString& gamepad, Action action, const QString& name) {
-    listening = Listening {gamepad, action, name};
+void BigScreen::waitForButton(const QString& gamepad, Action action, const QString& name, bool another) {
+    listening = Listening {gamepad, action, name, another};
     listeningEnds.start();
     wait(gamepad.isEmpty() ? tl("Press the key for %1").arg(name) + "\n\n" + tl("Esc leaves it as it was.") : tl("Press the gamepad's button for %1, or move its stick.").arg(name) + "\n\n" + tl("After a few seconds it stays as it was."),
          {}, [this] { endListening(); });
@@ -609,10 +666,10 @@ void BigScreen::waitForButton(const QString& gamepad, Action action, const QStri
 void BigScreen::gamepadPressed(int code) { if (listening && !listening->gamepad.isEmpty()) chooseButton(code); }
 
 void BigScreen::chooseButton(int code) {
-    const auto [gamepad, action, name] = *listening;
+    const auto [gamepad, action, name, another] = *listening;
     const bool keyboard = gamepad.isEmpty();
     auto bindings = keyboard ? window.settings.keyboard() : window.settings.gamepad(gamepad);
-    bindings.codes[size_t(action)].clear();
+    if (!another) bindings.codes[size_t(action)].clear();
     const auto* loser = bindings.set(action, Bindings::MOST, code);
     const auto lost = loser != nullptr ? fullName(*loser, actionName(*loser)) : QString();
     keyboard ? window.settings.setKeyboard(bindings) : window.settings.setGamepad(gamepad, bindings);
@@ -710,25 +767,39 @@ BigScreen::Page BigScreen::aboutPage(Surface on) {
     auto version = action("NeoBandit", {}, {}, tl("Version %1").arg(APP_VERSION));
     version.detail = tls("A light emulator for many systems. Free software, under the GNU General Public License version 3.");
     page.rows.push_back(std::move(version));
+    page.rows.push_back(action(tl("Copy the version, to report a problem"), [this] {
+        QGuiApplication::clipboard()->setText(versionReport());
+        toast(tl("Copied"));
+    }));
     page.rows.push_back(action(tl("Check for updates"), [this] { window.checkForUpdates(true); }));
+    page.rows.push_back(action(tl("Show the &log").remove('&'), [this] { showInFolder(QString::fromStdString(window.data.logFile())); }));
+    page.rows.push_back(action("GitHub", [] { QDesktopServices::openUrl(QUrl(PROJECT_PAGE)); }));
     page.rows.push_back(link(tl("Emulated systems"), [this, on] {
-        open(on, [] {
+        open(on, [this] {
             Page page {.title = tls("Emulated systems")};
             for (const auto& maker : systemsByMaker()) {
                 page.rows.push_back(heading(tl(maker.name)));
-                for (const auto* system : maker.systems) page.rows.push_back(action(fullSystemName(*system), {}, {}, coreTitle(*system)));
+                for (const auto* system : maker.systems) {
+                    // Its games folder.
+                    page.rows.push_back(action(fullSystemName(*system), [path = QString::fromStdString(window.data.roms(*system))] {
+                        QDir().mkpath(path);
+                        openPath(path);
+                    }, "open", coreTitle(*system)));
+                }
             }
             return page;
         });
     }));
-    page.rows.push_back(link(tl("Credits and licenses"), [this, on] { open(on, [this] { return creditsPage(); }); }));
+    page.rows.push_back(link(tl("Credits"), [this, on] { open(on, [this] { return creditsPage(); }); }));
+    page.rows.push_back(link(tl("License"), [this, on] { open(on, [this] { return licensePage(); }); }));
+    page.rows.push_back(action(tl("Third-party licenses"), [] { openPath(othersLicenses()); }));
     page.rows.push_back(note(tl("Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.") + "\n\n" +
                              tl("Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.")));
     return page;
 }
 
 BigScreen::Page BigScreen::creditsPage() {
-    Page page {.title = tls("Credits and licenses")};
+    Page page {.title = tls("Credits")};
     QFile file(":/data/credits.tsv");
     if (!file.open(QIODevice::ReadOnly)) return page;
     for (const auto& line : QString::fromUtf8(file.readAll()).split('\n', Qt::SkipEmptyParts)) {
@@ -738,12 +809,20 @@ BigScreen::Page BigScreen::creditsPage() {
         }
         const auto fields = line.split('\t');
         if (fields.size() != 5) continue;
-        auto row = action(fields[0], {}, {}, fields[3]);
+        auto row = action(fields[0], [page = fields[4]] { if (!page.isEmpty()) QDesktopServices::openUrl(QUrl(page)); }, {}, fields[3]);
         row.detail = (fields[1] + (fields[2].isEmpty() ? "" : " · " + fields[2])).toStdString();
         page.rows.push_back(std::move(row));
     }
-    page.rows.push_back(heading(tl("Third-party licenses")));
-    page.rows.push_back(note(QDir::toNativeSeparators(othersLicenses())));
+    return page;
+}
+
+BigScreen::Page BigScreen::licensePage() {
+    Page page {.title = tls("License"), .subtitle = "NeoBandit"};
+    QFile file(":/data/COPYING");
+    if (!file.open(QIODevice::ReadOnly)) return page;
+    // Its lines are cut for another width.
+    static const QRegularExpression empty("\\n\\s*\\n");
+    for (const auto& paragraph : QString::fromUtf8(file.readAll()).split(empty, Qt::SkipEmptyParts)) page.rows.push_back(note(paragraph.simplified()));
     return page;
 }
 

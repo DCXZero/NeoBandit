@@ -136,7 +136,6 @@ When the app starts, and before and after each game.	При покретању �
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Када се игра играла на два уређаја без синхронизације између, побеђује најновија, а друга остаје поред, са наставком .backup1.
 They only load where the core has the same version.	Учитавају се само тамо где језгро има исту верзију.
 Version %1	Верзија %1
-Credits and licenses	Заслуге и лиценце
 Third-party licenses	Лиценце трећих страна
 Up	Горе
 Down	Доле
@@ -185,7 +184,6 @@ Right paddle 2	Десна полуга 2
 Left paddle 2	Лева полуга 2
 Touchpad press	Притисак додирне плоче
 Button %1	Дугме %1
-Add	Додај
 Brings back the database's cheats you deleted. Yours aren't touched.	Враћа варалице из базе које сте избрисали. Ваше се не мењају.
 Find more on GameHacking.org	Пронађите још на GameHacking.org
 Delete the %1 selected cheats?	Избрисати изабране варалице (%1)?
@@ -352,9 +350,6 @@ Imported: %1 saves and %2 states.	Увезено: сачуваних игара 
 The saves they replaced are kept next to them, as ".backup1".	Замењене сачуване игре остају поред, као „.backup1“.
 State slot for gamepads	Место стања за контролере
 State slot for %1	Место стања за %1
-Cheats changed	Варалице су измењене
-Cheats off	Варалице су искључене
-Cheats on: %1	Укључених варалица: %1
 Show in its folder	Прикажи у фасцикли
 It's saved first, and continues from here the next time.	Прво се чува, и следећи пут се наставља одавде.
 What you haven't saved will be lost.	Оно што нисте сачували биће изгубљено.
@@ -445,7 +440,6 @@ Delete the shader cache (%1)	Избриши кеш шејдера (%1)
 The shader cache is empty	Кеш шејдера је празан
 Open the BIOS folder	Отвори BIOS фасциклу
 Refresh	Освежи
-Right-click the autosave for the earlier ones.	Десни клик на аутоматско чување за ранија.
 Arcade and Neo Geo	Аркаде и Neo Geo
 Arcade	Аркаде
 DOS computers	DOS рачунари
@@ -457,3 +451,5 @@ Description	Опис
 Resume	Настави
 Save	Сачувај
 Load	Учитај
+Add another	Додај још један
+Copied	Копирано

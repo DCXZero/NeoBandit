@@ -136,7 +136,6 @@ When the app starts, and before and after each game.	Når appen starter, og før
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Når et spill er spilt på to enheter uten synkronisering imellom, vinner den nyeste lagringen, og den andre blir liggende ved siden av, med endelsen .backup1.
 They only load where the core has the same version.	De lastes bare inn der coren har samme versjon.
 Version %1	Versjon %1
-Credits and licenses	Bidragsytere og lisenser
 Third-party licenses	Tredjepartslisenser
 Up	Opp
 Down	Ned
@@ -185,7 +184,6 @@ Right paddle 2	Høyre padle 2
 Left paddle 2	Venstre padle 2
 Touchpad press	Trykk på styreplaten
 Button %1	Knapp %1
-Add	Legg til
 Brings back the database's cheats you deleted. Yours aren't touched.	Henter tilbake juksekodene fra databasen som du har slettet. Dine egne røres ikke.
 Find more on GameHacking.org	Finn flere på GameHacking.org
 Delete the %1 selected cheats?	Slette de %1 valgte juksekodene?
@@ -352,9 +350,6 @@ Imported: %1 saves and %2 states.	Importert: %1 lagringer og %2 hurtiglagringer.
 The saves they replaced are kept next to them, as ".backup1".	Lagringene de erstattet, beholdes ved siden av, som «.backup1».
 State slot for gamepads	Hurtiglagerplass for håndkontroller
 State slot for %1	Hurtiglagerplass for %1
-Cheats changed	Juksekoder endret
-Cheats off	Juksekoder av
-Cheats on: %1	Juksekoder på: %1
 Show in its folder	Vis i mappen
 It's saved first, and continues from here the next time.	Det lagres først, og fortsetter herfra neste gang.
 What you haven't saved will be lost.	Det du ikke har lagret, går tapt.
@@ -445,7 +440,6 @@ Delete the shader cache (%1)	Slett shader-hurtigbufferen (%1)
 The shader cache is empty	Shader-hurtigbufferen er tom
 Open the BIOS folder	Åpne BIOS-mappen
 Refresh	Oppdater
-Right-click the autosave for the earlier ones.	Høyreklikk på autolagringen for de tidligere.
 Arcade and Neo Geo	Arkade og Neo Geo
 Arcade	Arkade
 DOS computers	DOS-datamaskiner
@@ -457,3 +451,5 @@ Description	Beskrivelse
 Resume	Fortsett
 Save	Lagre
 Load	Last inn
+Add another	Legg til en til
+Copied	Kopiert

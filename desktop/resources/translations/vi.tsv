@@ -136,7 +136,6 @@ When the app starts, and before and after each game.	Khi mở ứng dụng, và 
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Khi một trò chơi được chơi trên hai thiết bị mà không đồng bộ ở giữa, bản lưu mới nhất được dùng, bản kia ở bên cạnh với đuôi .backup1.
 They only load where the core has the same version.	Chỉ tải được khi lõi có cùng phiên bản.
 Version %1	Phiên bản %1
-Credits and licenses	Ghi công và giấy phép
 Third-party licenses	Giấy phép của bên thứ ba
 Up	Lên
 Down	Xuống
@@ -185,7 +184,6 @@ Right paddle 2	Lẫy phải 2
 Left paddle 2	Lẫy trái 2
 Touchpad press	Nhấn bàn di chuột
 Button %1	Nút %1
-Add	Thêm
 Brings back the database's cheats you deleted. Yours aren't touched.	Đưa lại các mã của cơ sở dữ liệu mà bạn đã xóa. Mã của bạn không bị ảnh hưởng.
 Find more on GameHacking.org	Tìm thêm trên GameHacking.org
 Delete the %1 selected cheats?	Xóa %1 mã đã chọn?
@@ -352,9 +350,6 @@ Imported: %1 saves and %2 states.	Đã nhập: %1 bản lưu và %2 trạng thá
 The saves they replaced are kept next to them, as ".backup1".	Bản lưu bị thay thế được giữ bên cạnh, dưới dạng “.backup1”.
 State slot for gamepads	Ô trạng thái cho tay cầm
 State slot for %1	Ô trạng thái cho %1
-Cheats changed	Đã thay đổi mã gian lận
-Cheats off	Đã tắt mã gian lận
-Cheats on: %1	Mã gian lận đang bật: %1
 Show in its folder	Hiện trong thư mục
 It's saved first, and continues from here the next time.	Trò chơi được lưu trước, và lần sau sẽ tiếp tục từ đây.
 What you haven't saved will be lost.	Những gì chưa lưu sẽ mất.
@@ -445,7 +440,6 @@ Delete the shader cache (%1)	Xóa bộ nhớ đệm shader (%1)
 The shader cache is empty	Bộ nhớ đệm shader trống
 Open the BIOS folder	Mở thư mục BIOS
 Refresh	Làm mới
-Right-click the autosave for the earlier ones.	Nhấp chuột phải vào bản tự động lưu để xem các bản trước.
 Arcade and Neo Geo	Arcade và Neo Geo
 Arcade	Arcade
 DOS computers	Máy tính DOS
@@ -457,3 +451,5 @@ Description	Mô tả
 Resume	Tiếp tục
 Save	Lưu
 Load	Tải
+Add another	Thêm một nút nữa
+Copied	Đã sao chép

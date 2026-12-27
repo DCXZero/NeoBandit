@@ -136,7 +136,6 @@ When the app starts, and before and after each game.	Uygulama açılırken ve he
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Bir oyun arada eşitleme olmadan iki cihazda oynandıysa en yeni kayıt kazanır, diğeri .backup1 uzantısıyla yanında kalır.
 They only load where the core has the same version.	Yalnızca çekirdek sürümü aynıysa yüklenir.
 Version %1	Sürüm %1
-Credits and licenses	Emeği geçenler ve lisanslar
 Third-party licenses	Üçüncü taraf lisansları
 Up	Yukarı
 Down	Aşağı
@@ -185,7 +184,6 @@ Right paddle 2	Sağ kanatçık 2
 Left paddle 2	Sol kanatçık 2
 Touchpad press	Dokunmatik yüzeye basma
 Button %1	Düğme %1
-Add	Ekle
 Brings back the database's cheats you deleted. Yours aren't touched.	Veritabanından sildiğin hileleri geri getirir. Seninkilere dokunulmaz.
 Find more on GameHacking.org	GameHacking.org adresinde daha fazlasını bul
 Delete the %1 selected cheats?	Seçili %1 hile silinsin mi?
@@ -352,9 +350,6 @@ Imported: %1 saves and %2 states.	İçe aktarıldı: %1 kayıt ve %2 durum.
 The saves they replaced are kept next to them, as ".backup1".	Yerine geçilen kayıtlar yanında “.backup1” olarak kalır.
 State slot for gamepads	Oyun kolları için durum yuvası
 State slot for %1	%1 için durum yuvası
-Cheats changed	Hileler değişti
-Cheats off	Hileler kapalı
-Cheats on: %1	Açık hileler: %1
 Show in its folder	Klasöründe göster
 It's saved first, and continues from here the next time.	Önce kaydedilir ve bir dahaki sefere buradan devam eder.
 What you haven't saved will be lost.	Kaydetmediklerin kaybolur.
@@ -445,7 +440,6 @@ Delete the shader cache (%1)	Gölgelendirici önbelleğini sil (%1)
 The shader cache is empty	Gölgelendirici önbelleği boş
 Open the BIOS folder	BIOS klasörünü aç
 Refresh	Yenile
-Right-click the autosave for the earlier ones.	Öncekiler için otomatik kayda sağ tıkla.
 Arcade and Neo Geo	Arcade ve Neo Geo
 Arcade	Arcade
 DOS computers	DOS bilgisayarları
@@ -457,3 +451,5 @@ Description	Açıklama
 Resume	Devam Et
 Save	Kaydet
 Load	Yükle
+Add another	Bir tane daha ekle
+Copied	Kopyalandı

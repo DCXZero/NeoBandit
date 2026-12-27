@@ -164,10 +164,8 @@ public:
     void setPaused(bool paused);
     /** The keyboard went elsewhere: nothing stays held. */
     void releaseKeys();
-    /** How a paused game looks: dark, lit under a window that darkens it itself, or lit to see what a menu changes in it. */
-    enum class Light { Dark, Covered, Lit };
-    /** The app isn't in front, or one of its windows is over the game: it waits. */
-    void setInBackground(bool background, Light light);
+    /** The app isn't in front, or one of its windows is over the game: it waits. [lit]: not darkened, to see what a window changes in it. */
+    void setInBackground(bool background, bool lit);
     /** While its key is held; and [lock]: until it's turned off, or the game ends. */
     void setFastForward(bool held);
     void lockFastForward(bool lock);
@@ -368,7 +366,7 @@ private:
     /** Paused, but the game changed (a state was loaded): one frame shows it. */
     bool runOnce = false;
     bool fastForward = false, fastHeld = false, fastLocked = false;
-    Light light = Light::Dark;
+    bool lit = false;
     struct Timed {
         Notice notice;
         std::chrono::steady_clock::time_point start, end;

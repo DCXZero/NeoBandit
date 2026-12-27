@@ -136,7 +136,6 @@ When the app starts, and before and after each game.	La pornirea aplicației și
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Când un joc a fost jucat pe două dispozitive fără sincronizare între ele, câștigă cea mai nouă salvare, iar cealaltă rămâne alături, cu finalul .backup1.
 They only load where the core has the same version.	Se încarcă doar unde nucleul are aceeași versiune.
 Version %1	Versiunea %1
-Credits and licenses	Credite și licențe
 Third-party licenses	Licențe ale terților
 Up	Sus
 Down	Jos
@@ -185,7 +184,6 @@ Right paddle 2	Padela dreaptă 2
 Left paddle 2	Padela stângă 2
 Touchpad press	Apăsare touchpad
 Button %1	Butonul %1
-Add	Adaugă
 Brings back the database's cheats you deleted. Yours aren't touched.	Aduce înapoi trucurile din baza de date pe care le-ai șters. Ale tale nu sunt atinse.
 Find more on GameHacking.org	Găsește mai multe pe GameHacking.org
 Delete the %1 selected cheats?	Ștergi trucurile selectate (%1)?
@@ -352,9 +350,6 @@ Imported: %1 saves and %2 states.	Importate: salvări %1, stări %2.
 The saves they replaced are kept next to them, as ".backup1".	Salvările înlocuite rămân alături, ca „.backup1”.
 State slot for gamepads	Slot de stare pentru controllere
 State slot for %1	Slot de stare pentru %1
-Cheats changed	Trucuri modificate
-Cheats off	Trucuri oprite
-Cheats on: %1	Trucuri pornite: %1
 Show in its folder	Arată în dosar
 It's saved first, and continues from here the next time.	Este salvat mai întâi și data viitoare continuă de aici.
 What you haven't saved will be lost.	Ce nu ai salvat se va pierde.
@@ -445,7 +440,6 @@ Delete the shader cache (%1)	Șterge memoria cache de shadere (%1)
 The shader cache is empty	Memoria cache de shadere este goală
 Open the BIOS folder	Deschide dosarul BIOS
 Refresh	Reîmprospătează
-Right-click the autosave for the earlier ones.	Clic dreapta pe salvarea automată pentru cele anterioare.
 Arcade and Neo Geo	Arcade și Neo Geo
 Arcade	Arcade
 DOS computers	Calculatoare DOS
@@ -457,3 +451,5 @@ Description	Descriere
 Resume	Reluaţi
 Save	Salvare
 Load	Încărcare
+Add another	Adaugă încă unul
+Copied	Copiat

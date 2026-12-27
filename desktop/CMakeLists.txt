@@ -66,6 +66,7 @@ qt_add_executable(neobandit WIN32
         resources/resources.qrc
         src/main.cpp
         src/aboutdialog.cpp
+        src/bigcheats.cpp
         src/bigpages.cpp
         src/bigsettings.cpp
         src/bigscreen/canvas.cpp
@@ -73,7 +74,6 @@ qt_add_executable(neobandit WIN32
         src/bigscreen/ui.cpp
         src/bigscreen/uidraw.cpp
         src/bindings.cpp
-        src/cheatsdialog.cpp
         src/cheatstore.cpp
         src/controllertypes.cpp
         src/controls.cpp
@@ -103,7 +103,6 @@ qt_add_executable(neobandit WIN32
         src/session.cpp
         src/settingdata.cpp
         src/settingsdialog.cpp
-        src/statesdialog.cpp
         src/card.cpp
         src/menubuttons.cpp
         src/messages.cpp

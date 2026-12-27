@@ -136,7 +136,6 @@ When the app starts, and before and after each game.	En iniciar l'aplicació, i 
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Quan s'ha jugat en dos dispositius sense sincronitzar entremig, guanya la partida més recent, i l'altra es queda al costat, acabada en .backup1.
 They only load where the core has the same version.	Només es carreguen on el nucli té la mateixa versió.
 Version %1	Versió %1
-Credits and licenses	Crèdits i llicències
 Third-party licenses	Llicències de tercers
 Up	Amunt
 Down	Avall
@@ -185,7 +184,6 @@ Right paddle 2	Paleta dreta 2
 Left paddle 2	Paleta esquerra 2
 Touchpad press	Prem el tauler tàctil
 Button %1	Botó %1
-Add	Afegeix
 Brings back the database's cheats you deleted. Yours aren't touched.	Recupera els trucs de la base de dades que has suprimit. Els teus no es toquen.
 Find more on GameHacking.org	Troba'n més a GameHacking.org
 Delete the %1 selected cheats?	Vols suprimir els %1 trucs seleccionats?
@@ -352,9 +350,6 @@ Imported: %1 saves and %2 states.	Importats: %1 partides i %2 estats.
 The saves they replaced are kept next to them, as ".backup1".	Les partides substituïdes es conserven al costat, com a ".backup1".
 State slot for gamepads	Ranura d'estat per a comandaments
 State slot for %1	Ranura d'estat per a %1
-Cheats changed	Trucs canviats
-Cheats off	Trucs desactivats
-Cheats on: %1	Trucs activats: %1
 Show in its folder	Mostra a la seva carpeta
 It's saved first, and continues from here the next time.	Primer es desa, i la propera vegada continua des d'aquí.
 What you haven't saved will be lost.	Es perdrà el que no hagis desat.
@@ -445,7 +440,6 @@ Delete the shader cache (%1)	Suprimeix la memòria cau de shaders (%1)
 The shader cache is empty	La memòria cau de shaders és buida
 Open the BIOS folder	Obre la carpeta de BIOS
 Refresh	Actualitza
-Right-click the autosave for the earlier ones.	Fes clic dret al desament automàtic per veure els anteriors.
 Arcade and Neo Geo	Arcade i Neo Geo
 Arcade	Arcade
 DOS computers	Ordinadors DOS
@@ -457,3 +451,5 @@ Description	Descripció
 Resume	Reprèn
 Save	Desar
 Load	Carrega
+Add another	Afegeix-ne un altre
+Copied	Copiat

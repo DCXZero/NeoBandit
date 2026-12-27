@@ -136,7 +136,6 @@ When the app starts, and before and after each game.	应用启动时，以及每
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	如果在两台设备上玩过同一游戏而中间没有同步，则以最新的存档为准，另一份会以 .backup1 结尾保留在旁边。
 They only load where the core has the same version.	只有核心版本相同时才能读取。
 Version %1	版本 %1
-Credits and licenses	鸣谢与许可证
 Third-party licenses	第三方许可证
 Up	上
 Down	下
@@ -185,7 +184,6 @@ Right paddle 2	右背键 2
 Left paddle 2	左背键 2
 Touchpad press	按下触摸板
 Button %1	按键 %1
-Add	添加
 Brings back the database's cheats you deleted. Yours aren't touched.	找回你删除的数据库金手指。你自己的不受影响。
 Find more on GameHacking.org	在 GameHacking.org 上查找更多
 Delete the %1 selected cheats?	删除选中的 %1 个金手指？
@@ -352,9 +350,6 @@ Imported: %1 saves and %2 states.	已导入：%1 个存档和 %2 个状态。
 The saves they replaced are kept next to them, as ".backup1".	被替换的存档以“.backup1”保留在旁边。
 State slot for gamepads	手柄使用的状态栏位
 State slot for %1	%1 使用的状态栏位
-Cheats changed	金手指已更改
-Cheats off	金手指已关闭
-Cheats on: %1	已开启的金手指：%1
 Show in its folder	在文件夹中显示
 It's saved first, and continues from here the next time.	游戏会先保存，下次从这里继续。
 What you haven't saved will be lost.	未保存的内容将会丢失。
@@ -445,7 +440,6 @@ Delete the shader cache (%1)	删除着色器缓存（%1）
 The shader cache is empty	着色器缓存为空
 Open the BIOS folder	打开 BIOS 文件夹
 Refresh	刷新
-Right-click the autosave for the earlier ones.	右键点击自动存档可查看较早的存档。
 Arcade and Neo Geo	街机和 Neo Geo
 Arcade	街机
 DOS computers	DOS 电脑
@@ -457,3 +451,5 @@ Description	说明
 Resume	继续
 Save	保存
 Load	载入
+Add another	再添加一个
+Copied	已复制

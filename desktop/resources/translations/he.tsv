@@ -136,7 +136,6 @@ When the app starts, and before and after each game.	בהפעלת האפליקצ
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	כששיחקו בשני מכשירים בלי סנכרון ביניהם, השמירה החדשה ביותר קובעת, והאחרת נשארת לידה עם הסיומת .backup1.
 They only load where the core has the same version.	הם נטענים רק כשגרסת הליבה זהה.
 Version %1	גרסה %1
-Credits and licenses	קרדיטים ורישיונות
 Third-party licenses	רישיונות צד שלישי
 Up	למעלה
 Down	למטה
@@ -185,7 +184,6 @@ Right paddle 2	ידית ימנית 2
 Left paddle 2	ידית שמאלית 2
 Touchpad press	לחיצה על משטח המגע
 Button %1	כפתור %1
-Add	הוספה
 Brings back the database's cheats you deleted. Yours aren't touched.	מחזיר את הצ'יטים של מסד הנתונים שמחקתם. שלכם לא משתנים.
 Find more on GameHacking.org	עוד ב-GameHacking.org
 Delete the %1 selected cheats?	למחוק את %1 הצ'יטים שנבחרו?
@@ -352,9 +350,6 @@ Imported: %1 saves and %2 states.	יובאו: %1 שמירות ו-%2 מצבים.
 The saves they replaced are kept next to them, as ".backup1".	השמירות שהוחלפו נשארות לידם, בתור ".backup1".
 State slot for gamepads	חריץ מצב לבקרים
 State slot for %1	חריץ מצב עבור %1
-Cheats changed	הצ'יטים השתנו
-Cheats off	הצ'יטים כבויים
-Cheats on: %1	צ'יטים פועלים: %1
 Show in its folder	הצגה בתיקייה
 It's saved first, and continues from here the next time.	המשחק נשמר קודם, וימשיך מכאן בפעם הבאה.
 What you haven't saved will be lost.	מה שלא שמרתם יאבד.
@@ -445,7 +440,6 @@ Delete the shader cache (%1)	מחיקת מטמון השיידרים (%1)
 The shader cache is empty	מטמון השיידרים ריק
 Open the BIOS folder	פתיחת תיקיית ה-BIOS
 Refresh	רענון
-Right-click the autosave for the earlier ones.	לחיצה ימנית על השמירה האוטומטית מציגה את הקודמות.
 Arcade and Neo Geo	ארקייד ו-Neo Geo
 Arcade	ארקייד
 DOS computers	מחשבי DOS
@@ -457,3 +451,5 @@ Description	תיאור
 Resume	המשך
 Save	שמור
 Load	טען
+Add another	הוספת עוד אחד
+Copied	הועתק

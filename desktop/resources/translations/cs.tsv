@@ -136,7 +136,6 @@ When the app starts, and before and after each game.	Při spuštění aplikace a
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Když se hra hrála na dvou zařízeních bez synchronizace mezi nimi, vyhraje nejnovější pozice a druhá zůstane vedle s koncovkou .backup1.
 They only load where the core has the same version.	Načtou se jen tam, kde má jádro stejnou verzi.
 Version %1	Verze %1
-Credits and licenses	Autoři a licence
 Third-party licenses	Licence třetích stran
 Up	Nahoru
 Down	Dolů
@@ -185,7 +184,6 @@ Right paddle 2	Pravé pádlo 2
 Left paddle 2	Levé pádlo 2
 Touchpad press	Stisk touchpadu
 Button %1	Tlačítko %1
-Add	Přidat
 Brings back the database's cheats you deleted. Yours aren't touched.	Vrátí cheaty z databáze, které jste smazali. Vaše vlastní zůstanou beze změny.
 Find more on GameHacking.org	Další najdete na GameHacking.org
 Delete the %1 selected cheats?	Smazat vybrané cheaty (%1)?
@@ -352,9 +350,6 @@ Imported: %1 saves and %2 states.	Importováno: pozice %1, stavy %2.
 The saves they replaced are kept next to them, as ".backup1".	Nahrazené pozice zůstaly vedle jako „.backup1“.
 State slot for gamepads	Pozice stavu pro ovladače
 State slot for %1	Pozice stavu pro %1
-Cheats changed	Cheaty změněny
-Cheats off	Cheaty vypnuty
-Cheats on: %1	Zapnuté cheaty: %1
 Show in its folder	Zobrazit ve složce
 It's saved first, and continues from here the next time.	Nejprve se uloží a příště bude pokračovat odsud.
 What you haven't saved will be lost.	Co jste neuložili, bude ztraceno.
@@ -445,7 +440,6 @@ Delete the shader cache (%1)	Smazat mezipaměť shaderů (%1)
 The shader cache is empty	Mezipaměť shaderů je prázdná
 Open the BIOS folder	Otevřít složku BIOS
 Refresh	Obnovit
-Right-click the autosave for the earlier ones.	Dřívější zobrazíte kliknutím pravým tlačítkem na automatické uložení.
 Arcade and Neo Geo	Arkády a Neo Geo
 Arcade	Arkády
 DOS computers	Počítače DOS
@@ -457,3 +451,5 @@ Description	Popis
 Resume	Pokračovat
 Save	Uložit
 Load	Načíst
+Add another	Přidat další
+Copied	Zkopírováno

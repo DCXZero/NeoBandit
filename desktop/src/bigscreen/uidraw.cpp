@@ -814,6 +814,7 @@ void Ui::drawFooter() {
         hit({x - 8, bar.y, right - x + 16, FOOTER}, nullptr, [this, does = DOES.at(each->first)] { press(does); });
         x -= 26;
     }
+    if (!inGame) canvas.text(MARGIN, middle, activity, {.size = 15, .color = faded(color, 0.7f), .most = x - MARGIN});
 }
 
 void Ui::drawToast() {

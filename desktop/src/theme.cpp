@@ -203,7 +203,6 @@ const char* const STYLE = R"(
     QTreeWidget::item { min-height: 28px; padding: 0 4px; border: 0; }
     QTreeWidget::item:selected { background: @hover; }
     QTreeWidget#files::item { min-height: 24px; padding-right: 28px; }
-    QListWidget#states { background: @window; outline: 0; }
     QSplitter::handle { background: @line; }
     QStatusBar { background: transparent; color: @muted; border-top: 1px solid @line; }
     QStatusBar::item { border: 0; }

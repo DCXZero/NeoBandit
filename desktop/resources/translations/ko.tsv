@@ -136,7 +136,6 @@ When the app starts, and before and after each game.	앱을 시작할 때와 각
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	중간에 동기화하지 않고 두 기기에서 플레이한 경우 최신 세이브가 우선하며, 다른 세이브는 .backup1로 끝나는 이름으로 옆에 남습니다.
 They only load where the core has the same version.	코어 버전이 같은 곳에서만 불러올 수 있습니다.
 Version %1	버전 %1
-Credits and licenses	제작진 및 라이선스
 Third-party licenses	타사 라이선스
 Up	위
 Down	아래
@@ -185,7 +184,6 @@ Right paddle 2	오른쪽 패들 2
 Left paddle 2	왼쪽 패들 2
 Touchpad press	터치패드 누르기
 Button %1	버튼 %1
-Add	추가
 Brings back the database's cheats you deleted. Yours aren't touched.	삭제한 데이터베이스 치트를 되돌립니다. 직접 만든 치트는 바뀌지 않습니다.
 Find more on GameHacking.org	GameHacking.org에서 더 찾기
 Delete the %1 selected cheats?	선택한 치트 %1개를 삭제할까요?
@@ -352,9 +350,6 @@ Imported: %1 saves and %2 states.	가져옴: 세이브 %1개, 상태 %2개.
 The saves they replaced are kept next to them, as ".backup1".	바뀐 세이브는 “.backup1”로 옆에 남습니다.
 State slot for gamepads	컨트롤러용 상태 슬롯
 State slot for %1	%1용 상태 슬롯
-Cheats changed	치트가 변경됨
-Cheats off	치트 꺼짐
-Cheats on: %1	켜진 치트: %1
 Show in its folder	폴더에서 보기
 It's saved first, and continues from here the next time.	먼저 저장되며, 다음에 여기서 이어집니다.
 What you haven't saved will be lost.	저장하지 않은 것은 사라집니다.
@@ -445,7 +440,6 @@ Delete the shader cache (%1)	셰이더 캐시 삭제 (%1)
 The shader cache is empty	셰이더 캐시가 비어 있음
 Open the BIOS folder	BIOS 폴더 열기
 Refresh	새로 고침
-Right-click the autosave for the earlier ones.	이전 것은 자동 저장을 오른쪽 클릭하면 볼 수 있습니다.
 Arcade and Neo Geo	아케이드 및 네오지오
 Arcade	아케이드
 DOS computers	DOS 컴퓨터
@@ -457,3 +451,5 @@ Description	설명
 Resume	계속하기
 Save	저장
 Load	불러오기
+Add another	하나 더 추가
+Copied	복사됨

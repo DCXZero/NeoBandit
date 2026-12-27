@@ -20,6 +20,12 @@ private:
     void showCredits();
 };
 
+/** The app's page. */
+constexpr const char* PROJECT_PAGE = "https://github.com/DCXZero/NeoBandit";
+
+/** The version and the system, for who is told of a problem. */
+QString versionReport();
+
 /** The file with the licences of everything else in the app, next to it. */
 QString othersLicenses();
 

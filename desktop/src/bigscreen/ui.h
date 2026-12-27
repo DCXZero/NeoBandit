@@ -41,7 +41,7 @@ struct Library {
     std::vector<Game> games;
     std::vector<System> systems;
     /** Of the games, by their place. */
-    std::vector<int> recent, favorites, discover;
+    std::vector<int> recent, favorites, mostPlayed, discover;
     /** Why there are no games. */
     std::string empty;
 };
@@ -95,6 +95,8 @@ public:
     bool hasKeyboard() const { return buttons == "keyboard"; }
     /** [battery]: percent; -1: none. */
     void setStatus(const std::string& clock, int battery);
+    /** What the app is busy with, below; empty: nothing. */
+    void setActivity(const std::string& text);
     void addLetters(std::vector<uint8_t> font);
 
     /** [depth]: how many pages back leads out; 0: the surface goes away. */
@@ -302,7 +304,7 @@ private:
     Library library;
     std::vector<Category> categories;
     std::array<View, PLACES> views {};
-    std::string buttons = "generic", clock;
+    std::string buttons = "generic", clock, activity;
     int battery = -1;
 
     Tab tab = Tab::Home;

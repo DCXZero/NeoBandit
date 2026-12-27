@@ -26,7 +26,6 @@
 #include "library.h"
 #include "player.h"
 #include "settings.h"
-#include "statesdialog.h"
 #include "updates.h"
 #include "veil.h"
 
@@ -123,8 +122,6 @@ private:
     QString closingText() const;
     /** Whether the user lets the running game go. */
     bool mayClose();
-    void askToClose();
-    void askToReset();
     void checkForUpdates(bool asked);
     void linkDrive();
     /** [system]: only its saves; null: all. [asked]: by the user, who is told if it fails. */
@@ -139,7 +136,6 @@ private:
     void showContextMenu(const QPoint& place);
     void showAbout();
     void showKeys();
-    void showCheats();
     /** Of the running game, made the first time. */
     std::shared_ptr<CheatStore> cheatsOfGame();
     /** Those that are on, to the game. Returns how many. */
@@ -169,7 +165,6 @@ private:
     void showActivity();
     /** The places for states, with what they have. [toLoad]: with the autosaves. */
     std::vector<StateSlot> stateSlots(bool toLoad) const;
-    void showStates(bool toLoad);
     void setSlot(int chosen);
     void setDisks(int current, int all);
     void setMuted(bool mute);
@@ -310,6 +305,8 @@ private:
     QString playingFile;
     Bindings keyboard;
     std::vector<Controls::Gamepad> gamepads;
+    /** The game that was asked for last. */
+    QString openingPath;
     /** The library's game that is running. */
     QString playingPath;
     const lemuroid::catalog::GameSystem* playingSystem = nullptr;

@@ -409,9 +409,6 @@ TEST_CASE("gamepad") {
         controls.listen("another");
         pad.button(SDL_GAMEPAD_BUTTON_BACK, true);
         CHECK_FALSE(next().has_value());
-        controls.listen(Controls::ANY);
-        pad.button(SDL_GAMEPAD_BUTTON_EAST, true);
-        CHECK(next() == SDL_GAMEPAD_BUTTON_EAST);
     }
 }
 

@@ -164,10 +164,10 @@ void Player::setPaused(bool pause) {
     post([this, pause] { pausedByUser = pause; updatePause(); });
 }
 
-void Player::setInBackground(bool background, Light how) {
-    post([this, background, how] {
+void Player::setInBackground(bool background, bool nowLit) {
+    post([this, background, nowLit] {
         inBackground = background;
-        if (std::exchange(light, how) != how) redraw = true;
+        if (std::exchange(lit, nowLit) != nowLit) redraw = true;
         updatePause();
     });
 }
@@ -911,10 +911,11 @@ void Player::drawTexts() {
     message.ends(now);
     keysHint.ends(now);
     touchControls->draw(graphics, fastLocked);
-    // Not twice under a window that darkens it too, unless the user paused it: it stays as it was.
     const bool menu = bigScreenShown();
-    if (!menu && light != Light::Lit && (pausedByUser || (paused && light != Light::Covered))) shade.darken(graphics, 0.7f, width, height);
-    if (paused && !menu && light != Light::Lit) centerText.draw(graphics, {"pause", tls("Paused")}, Overlay::Place::Center, width, height);
+    if (paused && !menu && !lit) {
+        shade.darken(graphics, 0.7f, width, height);
+        centerText.draw(graphics, {"pause", tls("Paused")}, Overlay::Place::Center, width, height);
+    }
     // Paused, they're only drawn once.
     const auto opacity = [this, now](const Timed& each) { return paused ? 1 : each.opacity(now); };
     // Not over the touch controls.

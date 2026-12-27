@@ -136,7 +136,6 @@ When the app starts, and before and after each game.	Wanneer die toepassing begi
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Wanneer 'n speletjie op twee toestelle gespeel is sonder 'n sinkronisering tussenin, wen die nuutste, en die ander bly langsaan, met die einde .backup1.
 They only load where the core has the same version.	Hulle laai net waar die kern dieselfde weergawe het.
 Version %1	Weergawe %1
-Credits and licenses	Erkennings en lisensies
 Third-party licenses	Derdepartylisensies
 Up	Op
 Down	Af
@@ -185,7 +184,6 @@ Right paddle 2	Regterspaan 2
 Left paddle 2	Linkerspaan 2
 Touchpad press	Druk raakvlak
 Button %1	Knoppie %1
-Add	Voeg by
 Brings back the database's cheats you deleted. Yours aren't touched.	Bring die databasis se kodes terug wat jy geskrap het. Joune word nie geraak nie.
 Find more on GameHacking.org	Vind meer op GameHacking.org
 Delete the %1 selected cheats?	Skrap die %1 gekose kodes?
@@ -352,9 +350,6 @@ Imported: %1 saves and %2 states.	Ingevoer: %1 gestoorde speletjies en %2 toesta
 The saves they replaced are kept next to them, as ".backup1".	Die gestoorde speletjies wat hulle vervang het, word langsaan gehou, as ".backup1".
 State slot for gamepads	Toestandgleuf vir speelkontroles
 State slot for %1	Toestandgleuf vir %1
-Cheats changed	Kodes verander
-Cheats off	Kodes af
-Cheats on: %1	Kodes aan: %1
 Show in its folder	Wys in sy gids
 It's saved first, and continues from here the next time.	Dit word eers gestoor, en gaan volgende keer hiervandaan voort.
 What you haven't saved will be lost.	Wat jy nie gestoor het nie, sal verlore gaan.
@@ -445,7 +440,6 @@ Delete the shader cache (%1)	Skrap die shader-kas (%1)
 The shader cache is empty	Die shader-kas is leeg
 Open the BIOS folder	Maak die BIOS-gids oop
 Refresh	Verfris
-Right-click the autosave for the earlier ones.	Regsklik op die outostoor vir die vroeëres.
 Arcade and Neo Geo	Arkade en Neo Geo
 Arcade	Arkade
 DOS computers	DOS-rekenaars
@@ -457,3 +451,5 @@ Description	Beskrywing
 Resume	Hervat
 Save	Stoor
 Load	Laai
+Add another	Voeg nog een by
+Copied	Gekopieer
