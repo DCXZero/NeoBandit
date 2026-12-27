@@ -32,7 +32,6 @@ Name of %1	Nom de %1
 Artwork for %1	Image de %1
 This picture can't be used:	Cette image ne peut pas être utilisée :
 Documents	Documents
-Downloads	Téléchargements
 Pictures	Images
 Disk	Disque
 Choose this folder	Choisir ce dossier
@@ -72,7 +71,6 @@ Folder for screenshots	Dossier des captures d'écran
 Use the default folder	Utiliser le dossier par défaut
 Reset all settings	Réinitialiser tous les paramètres
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Remettre tous les paramètres par défaut, y compris ceux des commandes et des systèmes ?\n\nVos dossiers de jeux, favoris, temps de jeu, sauvegardes et jaquettes sont conservés.
-Games folders	Dossiers de jeux
 Remove this folder?	Retirer ce dossier ?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Retirer un dossier d'ici ne supprime aucun fichier, et les favoris et le temps de jeu sont conservés.
 Remove	Retirer

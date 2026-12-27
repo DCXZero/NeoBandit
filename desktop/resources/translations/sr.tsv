@@ -32,7 +32,6 @@ Name of %1	Назив: %1
 Artwork for %1	Слика: %1
 This picture can't be used:	Ова слика не може да се користи:
 Documents	Документи
-Downloads	Преузимања
 Pictures	Слике
 Disk	Диск
 Choose this folder	Изабери ову фасциклу
@@ -72,7 +71,6 @@ Folder for screenshots	Фасцикла за снимке екрана
 Use the default folder	Користи подразумевану фасциклу
 Reset all settings	Ресетуј сва подешавања
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Вратити сва подешавања на подразумевана, укључујући контроле и системе?\n\nФасцикле са играма, омиљене, време играња, сачуване игре и омоти остају.
-Games folders	Фасцикле са играма
 Remove this folder?	Уклонити ову фасциклу?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Уклањање фасцикле одавде не брише ниједну датотеку, а омиљене и време играња остају.
 Remove	Уклони

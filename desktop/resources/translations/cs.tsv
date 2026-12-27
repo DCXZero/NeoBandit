@@ -32,7 +32,6 @@ Name of %1	Název: %1
 Artwork for %1	Obrázek: %1
 This picture can't be used:	Tento obrázek nelze použít:
 Documents	Dokumenty
-Downloads	Stažené
 Pictures	Obrázky
 Disk	Disk
 Choose this folder	Vybrat tuto složku
@@ -72,7 +71,6 @@ Folder for screenshots	Složka pro snímky obrazovky
 Use the default folder	Použít výchozí složku
 Reset all settings	Obnovit všechna nastavení
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Vrátit všechna nastavení na výchozí, včetně ovládání a systémů?\n\nVaše složky s hrami, oblíbené, herní čas, uložené pozice a obaly zůstanou zachovány.
-Games folders	Složky s hrami
 Remove this folder?	Odebrat tuto složku?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Odebrání složky odsud nesmaže žádný soubor a oblíbené i herní čas zůstanou zachovány.
 Remove	Odebrat

@@ -32,7 +32,6 @@ Name of %1	Nimi: %1
 Artwork for %1	Kuva: %1
 This picture can't be used:	Tätä kuvaa ei voi käyttää:
 Documents	Asiakirjat
-Downloads	Lataukset
 Pictures	Kuvat
 Disk	Asema
 Choose this folder	Valitse tämä kansio
@@ -72,7 +71,6 @@ Folder for screenshots	Kuvakaappausten kansio
 Use the default folder	Käytä oletuskansiota
 Reset all settings	Palauta kaikki asetukset
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Palautetaanko kaikki asetukset oletuksiin, myös ohjainten ja järjestelmien?\n\nPelikansiot, suosikit, peliaika, tallennukset ja kansikuvat säilyvät.
-Games folders	Pelikansiot
 Remove this folder?	Poistetaanko tämä kansio?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Kansion poistaminen tästä ei poista tiedostoja, ja suosikit ja peliaika säilyvät.
 Remove	Poista luettelosta

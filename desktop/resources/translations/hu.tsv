@@ -32,7 +32,6 @@ Name of %1	%1 neve
 Artwork for %1	%1 képe
 This picture can't be used:	Ez a kép nem használható:
 Documents	Dokumentumok
-Downloads	Letöltések
 Pictures	Képek
 Disk	Meghajtó
 Choose this folder	E mappa kiválasztása
@@ -72,7 +71,6 @@ Folder for screenshots	A képernyőképek mappája
 Use the default folder	Az alapértelmezett mappa használata
 Reset all settings	Minden beállítás visszaállítása
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Visszaállítod az összes beállítást, a vezérlését és a rendszerekét is?\n\nA játékmappák, a kedvencek, a játékidő, a mentések és a borítók megmaradnak.
-Games folders	Játékmappák
 Remove this folder?	Eltávolítod ezt a mappát?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Egy mappa eltávolítása innen nem töröl fájlt, a kedvencek és a játékidő is megmaradnak.
 Remove	Eltávolítás

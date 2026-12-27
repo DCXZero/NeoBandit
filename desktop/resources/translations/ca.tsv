@@ -32,7 +32,6 @@ Name of %1	Nom de %1
 Artwork for %1	Imatge de %1
 This picture can't be used:	Aquesta imatge no es pot fer servir:
 Documents	Documents
-Downloads	Baixades
 Pictures	Imatges
 Disk	Disc
 Choose this folder	Tria aquesta carpeta
@@ -72,7 +71,6 @@ Folder for screenshots	Carpeta de les captures
 Use the default folder	Fes servir la carpeta predeterminada
 Reset all settings	Restableix tota la configuració
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Vols tornar tota la configuració als valors predeterminats, inclosos els controls i els sistemes?\n\nEs conserven les teves carpetes de jocs, preferits, temps de joc, partides i caràtules.
-Games folders	Carpetes de jocs
 Remove this folder?	Vols treure aquesta carpeta?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Treure una carpeta d'aquí no suprimeix cap fitxer, i es conserven els preferits i el temps de joc.
 Remove	Treu

@@ -32,7 +32,6 @@ Name of %1	Название: %1
 Artwork for %1	Изображение: %1
 This picture can't be used:	Это изображение нельзя использовать:
 Documents	Документы
-Downloads	Загрузки
 Pictures	Изображения
 Disk	Диск
 Choose this folder	Выбрать эту папку
@@ -72,7 +71,6 @@ Folder for screenshots	Папка для снимков экрана
 Use the default folder	Использовать папку по умолчанию
 Reset all settings	Сбросить все настройки
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Вернуть все настройки к значениям по умолчанию, включая управление и системы?\n\nПапки с играми, избранное, время игры, сохранения и обложки останутся.
-Games folders	Папки с играми
 Remove this folder?	Убрать эту папку?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Если убрать папку отсюда, файлы не удалятся, а избранное и время игры останутся.
 Remove	Убрать

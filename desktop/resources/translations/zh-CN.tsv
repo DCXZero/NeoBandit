@@ -32,7 +32,6 @@ Name of %1	%1 的名称
 Artwork for %1	%1 的图片
 This picture can't be used:	无法使用这张图片：
 Documents	文档
-Downloads	下载
 Pictures	图片
 Disk	驱动器
 Choose this folder	选择此文件夹
@@ -72,7 +71,6 @@ Folder for screenshots	截图文件夹
 Use the default folder	使用默认文件夹
 Reset all settings	重置所有设置
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	将所有设置恢复为默认值，包括控制和机种的设置？\n\n游戏文件夹、收藏、游戏时间、存档和封面都会保留。
-Games folders	游戏文件夹
 Remove this folder?	移除此文件夹？
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	从这里移除文件夹不会删除任何文件，收藏和游戏时间也会保留。
 Remove	移除

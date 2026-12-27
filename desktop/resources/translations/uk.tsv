@@ -32,7 +32,6 @@ Name of %1	Назва: %1
 Artwork for %1	Зображення: %1
 This picture can't be used:	Це зображення не можна використати:
 Documents	Документи
-Downloads	Завантаження
 Pictures	Зображення
 Disk	Диск
 Choose this folder	Вибрати цю теку
@@ -72,7 +71,6 @@ Folder for screenshots	Тека для знімків екрана
 Use the default folder	Використовувати типову теку
 Reset all settings	Скинути всі налаштування
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Повернути всі налаштування до типових, зокрема керування та систем?\n\nТеки з іграми, обране, час гри, збереження та обкладинки залишаться.
-Games folders	Теки з іграми
 Remove this folder?	Прибрати цю теку?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Якщо прибрати теку звідси, файли не видаляться, а обране й час гри залишаться.
 Remove	Прибрати

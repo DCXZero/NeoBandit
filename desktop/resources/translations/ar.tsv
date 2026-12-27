@@ -32,7 +32,6 @@ Name of %1	اسم %1
 Artwork for %1	صورة %1
 This picture can't be used:	لا يمكن استخدام هذه الصورة:
 Documents	المستندات
-Downloads	التنزيلات
 Pictures	الصور
 Disk	القرص
 Choose this folder	اختيار هذا المجلد
@@ -72,7 +71,6 @@ Folder for screenshots	مجلد لقطات الشاشة
 Use the default folder	استخدام المجلد الافتراضي
 Reset all settings	إعادة ضبط كل الإعدادات
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	إعادة كل الإعدادات إلى قيمها الافتراضية، بما فيها إعدادات التحكم والأنظمة؟\n\nتبقى مجلدات ألعابك والمفضلة ووقت اللعب والحفظ والأغلفة.
-Games folders	مجلدات الألعاب
 Remove this folder?	إزالة هذا المجلد؟
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	إزالة مجلد من هنا لا تحذف أي ملف، وتبقى المفضلة ووقت اللعب.
 Remove	إزالة

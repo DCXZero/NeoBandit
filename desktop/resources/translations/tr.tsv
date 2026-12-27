@@ -32,7 +32,6 @@ Name of %1	%1 için ad
 Artwork for %1	%1 için resim
 This picture can't be used:	Bu resim kullanılamıyor:
 Documents	Belgeler
-Downloads	İndirilenler
 Pictures	Resimler
 Disk	Sürücü
 Choose this folder	Bu klasörü seç
@@ -72,7 +71,6 @@ Folder for screenshots	Ekran görüntüsü klasörü
 Use the default folder	Varsayılan klasörü kullan
 Reset all settings	Tüm ayarları sıfırla
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Kontrollerin ve sistemlerin ayarları dahil tüm ayarlar varsayılana dönsün mü?\n\nOyun klasörlerin, favorilerin, oynama süren, kayıtların ve kapakların korunur.
-Games folders	Oyun klasörleri
 Remove this folder?	Bu klasör kaldırılsın mı?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Bir klasörü buradan kaldırmak dosya silmez; favoriler ve oynama süresi korunur.
 Remove	Kaldır

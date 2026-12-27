@@ -32,7 +32,6 @@ Name of %1	%1 の名前
 Artwork for %1	%1 の画像
 This picture can't be used:	この画像は使えません:
 Documents	ドキュメント
-Downloads	ダウンロード
 Pictures	ピクチャ
 Disk	ドライブ
 Choose this folder	このフォルダを選択
@@ -72,7 +71,6 @@ Folder for screenshots	スクリーンショットのフォルダ
 Use the default folder	既定のフォルダを使う
 Reset all settings	すべての設定をリセット
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	操作と機種の設定も含め、すべての設定を既定に戻しますか？\n\nゲームフォルダ、お気に入り、プレイ時間、セーブ、カバーは残ります。
-Games folders	ゲームフォルダ
 Remove this folder?	このフォルダを外しますか？
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	ここからフォルダを外してもファイルは削除されず、お気に入りとプレイ時間も残ります。
 Remove	外す

@@ -32,7 +32,6 @@ Name of %1	%1의 이름
 Artwork for %1	%1의 이미지
 This picture can't be used:	이 이미지는 사용할 수 없습니다:
 Documents	문서
-Downloads	다운로드
 Pictures	사진
 Disk	드라이브
 Choose this folder	이 폴더 선택
@@ -72,7 +71,6 @@ Folder for screenshots	스크린샷 폴더
 Use the default folder	기본 폴더 사용
 Reset all settings	모든 설정 초기화
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	컨트롤과 기종 설정을 포함한 모든 설정을 기본값으로 되돌릴까요?\n\n게임 폴더, 즐겨찾기, 플레이 시간, 세이브, 커버는 유지됩니다.
-Games folders	게임 폴더
 Remove this folder?	이 폴더를 제거할까요?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	여기서 폴더를 제거해도 파일은 삭제되지 않으며, 즐겨찾기와 플레이 시간도 유지됩니다.
 Remove	제거

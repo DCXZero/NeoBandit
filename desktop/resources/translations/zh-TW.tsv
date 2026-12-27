@@ -32,7 +32,6 @@ Name of %1	%1 的名稱
 Artwork for %1	%1 的圖片
 This picture can't be used:	無法使用這張圖片：
 Documents	文件
-Downloads	下載
 Pictures	圖片
 Disk	磁碟機
 Choose this folder	選擇此資料夾
@@ -72,7 +71,6 @@ Folder for screenshots	螢幕截圖資料夾
 Use the default folder	使用預設資料夾
 Reset all settings	重設所有設定
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	將所有設定還原為預設值，包括控制和機種的設定？\n\n遊戲資料夾、我的最愛、遊戲時間、存檔和封面都會保留。
-Games folders	遊戲資料夾
 Remove this folder?	移除此資料夾？
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	從這裡移除資料夾不會刪除任何檔案，我的最愛和遊戲時間也會保留。
 Remove	移除
