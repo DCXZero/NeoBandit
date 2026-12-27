@@ -323,7 +323,7 @@ void Player::reset() {
         if (!cheats.empty()) sendCheats();
         runOnce = true;
     });
-    tell({"reset", tls("Reset")});
+    tell({"reset", tls("Restart")});
 }
 
 void Player::tell(Notice notice) {

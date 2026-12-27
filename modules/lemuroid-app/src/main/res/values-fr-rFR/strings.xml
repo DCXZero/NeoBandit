@@ -53,7 +53,7 @@
     <string name="reset_settings_warning_message_description">NeoBandit va revenir à ses paramètres par défaut. Vos sauvegardes et états sont conservés. Les favoris, l\'historique de jeu, les noms et les jaquettes personnalisés sont effacés.</string>
     <string name="settings_title_save_sync">Sauvegarde dans le Nuage</string>
     <string name="settings_description_save_sync">Sauvegardez et synchronisez vos sauvegardes dans le nuage</string>
-    <string name="settings_save_sync_refresh">Synchronisation manuelle</string>
+    <string name="settings_save_sync_refresh">Synchroniser maintenant</string>
     <string name="settings_save_sync_refresh_description">Effectuer une synchronisation manuelle maintenant\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Synchronisation automatique</string>
     <string name="settings_save_sync_enable_auto_description">Effectuer automatiquement une synchronisation avant et après une session de jeu lorsque vous êtes connecté au Wifi</string>
@@ -69,8 +69,8 @@
     <string name="settings_save_sync_light_states_all_off">Désactiver toutes les légères</string>
     <string name="game_context_menu_add_to_favorites">Ajouter aux favoris</string>
     <string name="game_context_menu_remove_from_favorites">Supprimer des favoris</string>
-    <string name="game_context_menu_resume">Reprendre</string>
-    <string name="game_context_menu_restart">Redémarrer</string>
+    <string name="game_context_menu_resume">Jouer</string>
+    <string name="game_context_menu_restart">Recommencer depuis le début</string>
     <string name="game_context_menu_create_shortcut">Ajouter à l\'écran d\'accueil</string>
     <string name="home_notification_title">Activer les notifications</string>
     <string name="home_notification_message">NeoBandit utilise des notifications pour vous informer lorsqu\'un jeu ou une opération est en cours d\'exécution en arrière-plan.</string>
@@ -79,14 +79,14 @@
     <string name="home_microphone_action">Activer</string>
     <string name="home_empty_title">Sélectionnez le dossier contenant les ROMs</string>
     <string name="home_empty_message">NeoBandit a besoin de scanner un répertoire contenant des ROMs.\nCela peut prendre quelques minutes.</string>
-    <string name="game_menu_save">Sauvegarder</string>
-    <string name="game_menu_load">Charger</string>
+    <string name="game_menu_save">Sauvegarder l\'état</string>
+    <string name="game_menu_load">Charger l\'état</string>
     <string name="game_menu_restart">Redémarrer</string>
-    <string name="game_menu_quit">Quitter</string>
+    <string name="game_menu_quit">Fermer le jeu</string>
     <string name="game_menu_settings">Paramètres</string>
     <string name="game_menu_state">Sauvegarde Instantanée %1$s</string>
-    <string name="game_menu_change_disk_button">Changer de disque</string>
-    <string name="game_menu_edit_touch_controls">Modifier les contrôles</string>
+    <string name="game_menu_change_disk_button">Disque</string>
+    <string name="game_menu_edit_touch_controls">Modifier les commandes tactiles</string>
     <string name="game_menu_mute_audio">Silence</string>
     <string name="game_menu_fast_forward">Avance rapide</string>
     <string name="game_menu_change_disk_disk">Disque %1$s</string>
@@ -226,7 +226,7 @@
     <string name="import_source_folder">Dossier</string>
     <string name="import_source_zip">Fichier ZIP</string>
     <string name="import_saves_started">Importation des sauvegardes…</string>
-    <string name="import_covers_title">Importer les jaquettes de RetroArch</string>
+    <string name="import_covers_title">Importer les illustrations de RetroArch</string>
     <string name="import_covers_description">Copie les jaquettes du dossier thumbnails de RetroArch dans le dossier NeoBandit</string>
     <string name="import_covers_running">Importation des jaquettes…</string>
     <string name="import_covers_result">%1$d jaquettes importées depuis RetroArch.</string>
@@ -501,7 +501,7 @@
     <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">Sauvegardes NeoBandit</string>
     <string name="documents_core_saves">Sauvegardes des cœurs</string>
-    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_fps">FPS et vitesse</string>
     <string name="framerate_mode_detailed">Détaillé</string>
     <string name="framerate_detailed_note">Certains appareils ne permettent pas de lire toutes les valeurs.</string>
     <string name="framerate_position">Position</string>

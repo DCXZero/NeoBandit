@@ -28,7 +28,6 @@ Removed from favorites	Uit gunstelinge verwyder
 Desktop version	Rekenaarweergawe
 Close NeoBandit	Maak NeoBandit toe
 This game isn't there any more	Hierdie speletjie is nie meer daar nie
-Restart from the beginning	Begin weer van voor af
 Name of %1	Naam van %1
 Artwork for %1	Prent vir %1
 This picture can't be used:	Hierdie prent kan nie gebruik word nie:
@@ -37,13 +36,7 @@ Downloads	Aflaaie
 Pictures	Prente
 Disk	Skyf
 Choose this folder	Kies hierdie gids
-Save state	Stoor toestand
-Load state	Laai toestand
-Disc	Skyf
 Save a screenshot	Stoor 'n skermskoot
-Edit touch controls	Wysig raakkontroles
-Reset the game	Stel die speletjie terug
-Close game	Maak speletjie toe
 Close the game	Maak die speletjie toe
 Disc %1	Skyf %1
 The core of %1 has no cheats.	Die kern van %1 het geen kullerkodes nie.
@@ -51,7 +44,6 @@ All of RetroArch's cheats are already here.	Al RetroArch se kodes is reeds hier.
 Restored 1 cheat.	1 kode herstel.
 Restored %1 cheats.	%1 kodes herstel.
 Looking for cheats	Soek tans kodes
-Add a cheat	Voeg 'n kode by
 The cheats couldn't be saved. They'll be here until the game is closed.	Die kodes kon nie gestoor word nie. Hulle sal hier wees totdat die speletjie toegemaak word.
 Delete "%1"?	Skrap "%1"?
 Cheats you added or imported can't be restored.	Kodes wat jy bygevoeg of ingevoer het, kan nie herstel word nie.
@@ -74,14 +66,10 @@ Circle	Sirkel
 Square	Vierkant
 Triangle	Driehoek
 The language changes the next time NeoBandit starts.	Die taal verander die volgende keer as NeoBandit begin.
-App color	Toepassingskleur
-Tint the background with the app color	Kleur die agtergrond met die toepassing se kleur
 Start in	Begin in
-Open the last game when the app starts	Maak die laaste speletjie oop wanneer die toepassing begin
 Screenshots	Skermskote
 Folder for screenshots	Gids vir skermskote
 Use the default folder	Gebruik die verstekgids
-Check now	Kyk nou
 Reset all settings	Stel alle instellings terug
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Stel elke instelling terug na sy verstek, ook die kontroles en stelsels s'n?\n\nJou speletjiegidse, gunstelinge, speeltyd, gestoorde speletjies en omslae word behou.
 Games folders	Speletjiegidse
@@ -90,28 +78,20 @@ Removing a folder here doesn't delete any file, and favorites and play time are 
 Remove	Verwyder
 Add a folder	Voeg 'n gids by
 Choose your games folder	Kies jou speletjiegids
-Look for new games	Soek nuwe speletjies
 Rebuild the library	Herbou die biblioteek
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Speletjies in %1, en in gidse daarbinne, word ook gevind. Dié in 'n gids met hul stelsel se naam ("PSX", "Dreamcast", "FBNeo"...) word altyd herken.
 Download it as games are shown	Laai dit af soos speletjies gewys word
 Download all artwork	Laai alle prente af
 Downloading artwork	Laai tans prente af
 Download all cheats	Laai alle kodes af
-Filter and artwork of each system	Filter en prente van elke stelsel
 Filter and artwork	Filter en prente
-Import saves	Voer gestoorde speletjies in
 The other emulator's folder, or a ZIP file	Die ander emuleerder se gids, of 'n ZIP-lêer
-Import RetroArch artwork	Voer RetroArch-prente in
-BIOS files	BIOS-lêers
 Graphics card	Grafiese kaart
 Max FPS	Maks. FPS
-Place of the FPS	Plek van die FPS
 %1 (not connected)	%1 (nie gekoppel nie)
 For Nintendo DS games. They only hear it while you hold L2.	Vir Nintendo DS-speletjies. Hulle hoor dit net terwyl jy L2 hou.
 Games continue from where you left them. What you save inside the game is always kept.	Speletjies gaan voort waar jy opgehou het. Wat jy in die speletjie stoor, word altyd behou.
 Every %1 minutes	Elke %1 minute
-While playing	Terwyl jy speel
-Other	Ander
 Pause on focus loss	Pouse wanneer die venster fokus verloor
 Default is the filter in Video and sound, and the artwork in Library.	Verstek is die filter in Video en klank, en die prent in Biblioteek.
 It has none.	Dit het geen nie.
@@ -128,7 +108,6 @@ Automatic: not used	Outomaties: nie gebruik nie
 Automatic: player %1	Outomaties: speler %1
 Keyboard	Sleutelbord
 Buttons in games	Knoppies in speletjies
-Strength	Sterkte
 Show them when the screen is touched	Wys dit wanneer die skerm geraak word
 Leave empty	Los leeg
 Reset keyboard	Stel sleutelbord terug
@@ -151,7 +130,6 @@ Answer Google's question in your browser. It needs a mouse or a keyboard.	Beantw
 Linked	Gekoppel
 Linked to %1	Gekoppel aan %1
 Your saves, on every device linked to the same account. It opens your browser.	Jou gestoorde speletjies, op elke toestel wat aan dieselfde rekening gekoppel is. Dit maak jou blaaier oop.
-Sync now	Sinkroniseer nou
 Syncing: %1 of %2	Sinkroniseer tans: %1 van %2
 Syncing	Sinkroniseer tans
 When the app starts, and before and after each game.	Wanneer die toepassing begin, en voor en ná elke speletjie.
@@ -297,7 +275,6 @@ Gamepad test	Speelkontroletoets
 Connect a gamepad to try it here	Koppel 'n speelkontrole om dit hier te probeer
 Keyboard %1	Sleutelbord %1
 Your saves and settings are in this folder until it can:	Totdat dit kan, is jou gestoorde speletjies en instellings in hierdie gids:
-It starts again, as if it was turned off and on. What you haven't saved will be lost.	Dit begin weer, asof dit af- en aangeskakel is. Wat jy nie gestoor het nie, sal verlore gaan.
 Grid of covers	Rooster van omslae
 Details next to the list	Besonderhede langs die lys
 The full screen UI can't be drawn on this computer. The log says why.	Die volskermkoppelvlak kan nie op hierdie rekenaar gewys word nie. Die log sê hoekom.
@@ -433,13 +410,11 @@ The game's save isn't the autosave's: starting from the save	Die speletjie se ge
 The autosave kept crashing: loading an older one	Die outostoor het aanhou omval: laai 'n ouer een
 The autosave kept crashing: starting without it	Die outostoor het aanhou omval: begin daarsonder
 Continuing from your autosave	Gaan voort vanaf jou outostoor
-Medium	Medium
 Same as screen	Dieselfde as skerm
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Onbeperk wag nie vir die skerm nie: minder vertraging, maar die beeld kan skeur. Vinnig vorentoe gaan ook oor 60. Die speletjie moet herbegin word.
 By position	Volgens posisie
 Button icons	Knoppie-ikone
 Uncapped	Onbeperk
-FPS and speed	FPS en spoed
 Full screen UI (when a gamepad is on)	Volskermkoppelvlak (wanneer 'n speelkontrole aan is)
 Found	Gevind
 Required	Vereis
@@ -447,9 +422,6 @@ Recommended	Aanbeveel
 Optional	Opsioneel
 Add folder	Voeg gids by
 Each system can have artwork of its own, in Filter and artwork.	Elke stelsel kan sy eie prent hê, in Filter en prente.
-For every game at once	Vir alle speletjies gelyk
-Download artwork	Laai prente af
-Download cheats	Laai kodes af
 Choose the folder for screenshots	Kies die gids vir skermskote
 Screenshots folder	Skermskootgids
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Jou gestoorde speletjies, op elke toestel wat aan dieselfde rekening gekoppel is: die Android-toepassing het dit ook. Dit is in 'n versteekte gids van NeoBandit in jou Drive, die enigste een wat dit kan sien.
@@ -457,7 +429,6 @@ When	Wanneer
 Answer Google's question in your browser.	Beantwoord Google se vraag in jou blaaier.
 Not linked.	Nie gekoppel nie.
 Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Speletjies gaan voort waar jy opgehou het. As dit af is, begin hulle van voor af; wat jy in die speletjie stoor, word altyd behou.
-Gamepad rumble	Speelkontrolevibrasie
 Window	Venster
 Start games in full screen	Begin speletjies in volskerm
 They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	Hulle verdwyn wanneer 'n sleutel of speelkontrole gebruik word. Hul grootte en plek is in die speletjie se kieslys, Wysig raakkontroles.
@@ -483,3 +454,6 @@ By	Deur
 For	Vir
 Description	Beskrywing
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 is ligter en spaar batterykrag. Speletjies van hierdie konsoles gaan nie bo 60 nie ('n paar bereik 75), en vinnig vorentoe wys hoogstens 60. Die speletjie se spoed verander nooit.
+Resume	Hervat
+Save	Stoor
+Load	Laai

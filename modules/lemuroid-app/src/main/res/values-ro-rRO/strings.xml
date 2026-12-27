@@ -53,7 +53,7 @@
     <string name="reset_settings_warning_message_description">Aceasta va readuce NeoBandit la setările implicite. Salvările și stările tale sunt păstrate. Favoritele, istoricul de joc, numele și copertele personalizate sunt șterse.</string>
     <string name="settings_title_save_sync">Salvare în cloud</string>
     <string name="settings_description_save_sync">Fă o copie de rezervă și sincronizează salvările tale în cloud</string>
-    <string name="settings_save_sync_refresh">Sincronizare manuală</string>
+    <string name="settings_save_sync_refresh">Sincronizează acum</string>
     <string name="settings_save_sync_refresh_description">Efectuează acum o sincronizare manuală\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Auto-Sincronizare</string>
     <string name="settings_save_sync_enable_auto_description">Efectuează automat o sincronizare înainte și după o sesiune de joc când este conectat la Wifi</string>
@@ -69,8 +69,8 @@
     <string name="settings_save_sync_light_states_all_off">Dezactivează-le pe toate cele ușoare</string>
     <string name="game_context_menu_add_to_favorites">Adaugă la favorite</string>
     <string name="game_context_menu_remove_from_favorites">Șterge din Favoriți</string>
-    <string name="game_context_menu_resume">Reluaţi</string>
-    <string name="game_context_menu_restart">Reporniţi</string>
+    <string name="game_context_menu_resume">Joacă</string>
+    <string name="game_context_menu_restart">Repornește de la început</string>
     <string name="game_context_menu_create_shortcut">Adaugă pe ecranul de pornire</string>
     <string name="home_notification_title">Activați notificările</string>
     <string name="home_notification_message">NeoBandit folosește notificări pentru a te anunța când un joc sau o activitate rulează în fundal.</string>
@@ -79,14 +79,14 @@
     <string name="home_microphone_action">Activare</string>
     <string name="home_empty_title">Alege directorul de ROM-uri</string>
     <string name="home_empty_message">NeoBandit trebuie să scaneze un director care conține fișiere ROM.\nAcest lucru ar putea dura până la câteva minute.</string>
-    <string name="game_menu_save">Salvare</string>
-    <string name="game_menu_load">Încărcare</string>
+    <string name="game_menu_save">Salvează starea</string>
+    <string name="game_menu_load">Încarcă starea</string>
     <string name="game_menu_restart">Reporniţi</string>
-    <string name="game_menu_quit">Ieși</string>
+    <string name="game_menu_quit">Închide jocul</string>
     <string name="game_menu_settings">Setări</string>
     <string name="game_menu_state">Status: %1$s</string>
-    <string name="game_menu_change_disk_button">Schimbă discul</string>
-    <string name="game_menu_edit_touch_controls">Editați comenzile</string>
+    <string name="game_menu_change_disk_button">Disc</string>
+    <string name="game_menu_edit_touch_controls">Editează comenzile tactile</string>
     <string name="game_menu_mute_audio">Mut</string>
     <string name="game_menu_fast_forward">Derulați rapid înainte</string>
     <string name="game_menu_change_disk_disk">Discul %1$s</string>
@@ -214,7 +214,7 @@
     <string name="import_source_folder">Dosar</string>
     <string name="import_source_zip">Fișier ZIP</string>
     <string name="import_saves_started">Se importă salvările…</string>
-    <string name="import_covers_title">Importă coperțile din RetroArch</string>
+    <string name="import_covers_title">Importă imaginile RetroArch</string>
     <string name="import_covers_description">Copiază coperțile din dosarul thumbnails al RetroArch în dosarul NeoBandit</string>
     <string name="import_covers_running">Se importă coperțile…</string>
     <string name="import_covers_result">Au fost importate %1$d coperți din RetroArch.</string>
@@ -489,7 +489,7 @@
     <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">Salvări NeoBandit</string>
     <string name="documents_core_saves">Salvările nucleelor</string>
-    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_fps">FPS și viteză</string>
     <string name="framerate_mode_detailed">Detaliat</string>
     <string name="framerate_detailed_note">Unele dispozitive nu permit citirea tuturor valorilor.</string>
     <string name="framerate_position">Poziție</string>

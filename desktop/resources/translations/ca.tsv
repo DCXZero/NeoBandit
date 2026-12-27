@@ -28,7 +28,6 @@ Removed from favorites	Tret dels preferits
 Desktop version	Versió d'escriptori
 Close NeoBandit	Tanca NeoBandit
 This game isn't there any more	Aquest joc ja no hi és
-Restart from the beginning	Torna a començar des del principi
 Name of %1	Nom de %1
 Artwork for %1	Imatge de %1
 This picture can't be used:	Aquesta imatge no es pot fer servir:
@@ -37,13 +36,7 @@ Downloads	Baixades
 Pictures	Imatges
 Disk	Disc
 Choose this folder	Tria aquesta carpeta
-Save state	Desa l'estat
-Load state	Carrega l'estat
-Disc	Disc
 Save a screenshot	Desa una captura
-Edit touch controls	Edita els controls tàctils
-Reset the game	Reinicia el joc
-Close game	Tanca el joc
 Close the game	Tanca el joc
 Disc %1	Disc %1
 The core of %1 has no cheats.	El nucli de %1 no té trucs.
@@ -51,7 +44,6 @@ All of RetroArch's cheats are already here.	Tots els trucs de RetroArch ja són 
 Restored 1 cheat.	1 truc restaurat.
 Restored %1 cheats.	%1 trucs restaurats.
 Looking for cheats	S'estan cercant trucs
-Add a cheat	Afegeix un truc
 The cheats couldn't be saved. They'll be here until the game is closed.	No s'han pogut desar els trucs. Seran aquí fins que es tanqui el joc.
 Delete "%1"?	Vols suprimir "%1"?
 Cheats you added or imported can't be restored.	Els trucs que has afegit o importat no es poden restaurar.
@@ -74,14 +66,10 @@ Circle	Cercle
 Square	Quadrat
 Triangle	Triangle
 The language changes the next time NeoBandit starts.	La llengua canvia la propera vegada que s'obri NeoBandit.
-App color	Color de l'aplicació
-Tint the background with the app color	Tenyeix el fons amb el color de l'aplicació
 Start in	Inicia en
-Open the last game when the app starts	Obre l'últim joc en iniciar l'aplicació
 Screenshots	Captures de pantalla
 Folder for screenshots	Carpeta de les captures
 Use the default folder	Fes servir la carpeta predeterminada
-Check now	Comprova-ho ara
 Reset all settings	Restableix tota la configuració
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Vols tornar tota la configuració als valors predeterminats, inclosos els controls i els sistemes?\n\nEs conserven les teves carpetes de jocs, preferits, temps de joc, partides i caràtules.
 Games folders	Carpetes de jocs
@@ -90,28 +78,20 @@ Removing a folder here doesn't delete any file, and favorites and play time are 
 Remove	Treu
 Add a folder	Afegeix una carpeta
 Choose your games folder	Tria la teva carpeta de jocs
-Look for new games	Cerca jocs nous
 Rebuild the library	Reconstrueix la biblioteca
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	També es troben els jocs de %1 i de les carpetes de dins d'aquestes. Els d'una carpeta amb el nom del seu sistema ("PSX", "Dreamcast", "FBNeo"...) sempre es reconeixen.
 Download it as games are shown	Baixa-les a mesura que es mostren els jocs
 Download all artwork	Baixa totes les imatges
 Downloading artwork	S'estan baixant les imatges
 Download all cheats	Baixa tots els trucs
-Filter and artwork of each system	Filtre i imatges de cada sistema
 Filter and artwork	Filtre i imatges
-Import saves	Importa partides
 The other emulator's folder, or a ZIP file	La carpeta de l'altre emulador, o un fitxer ZIP
-Import RetroArch artwork	Importa les imatges de RetroArch
-BIOS files	Fitxers BIOS
 Graphics card	Targeta gràfica
 Max FPS	FPS màxims
-Place of the FPS	Posició dels FPS
 %1 (not connected)	%1 (no connectat)
 For Nintendo DS games. They only hear it while you hold L2.	Per a jocs de Nintendo DS. Només el senten mentre mantens L2.
 Games continue from where you left them. What you save inside the game is always kept.	Els jocs continuen on els vas deixar. El que deses dins del joc sempre es conserva.
 Every %1 minutes	Cada %1 minuts
-While playing	Mentre jugues
-Other	Altres
 Pause on focus loss	Pausa en canviar de finestra
 Default is the filter in Video and sound, and the artwork in Library.	Predeterminat és el filtre de Vídeo i so, i la imatge de Biblioteca.
 It has none.	No en té cap.
@@ -128,7 +108,6 @@ Automatic: not used	Automàtic: sense usar
 Automatic: player %1	Automàtic: jugador %1
 Keyboard	Teclat
 Buttons in games	Botons als jocs
-Strength	Intensitat
 Show them when the screen is touched	Mostra'ls quan es toca la pantalla
 Leave empty	Deixa-ho buit
 Reset keyboard	Restableix el teclat
@@ -151,7 +130,6 @@ Answer Google's question in your browser. It needs a mouse or a keyboard.	Respon
 Linked	Vinculat
 Linked to %1	Vinculat a %1
 Your saves, on every device linked to the same account. It opens your browser.	Les teves partides, a tots els dispositius vinculats al mateix compte. Obre el navegador.
-Sync now	Sincronitza ara
 Syncing: %1 of %2	S'està sincronitzant: %1 de %2
 Syncing	S'està sincronitzant
 When the app starts, and before and after each game.	En iniciar l'aplicació, i abans i després de cada joc.
@@ -297,7 +275,6 @@ Gamepad test	Prova del comandament
 Connect a gamepad to try it here	Connecta un comandament per provar-lo aquí
 Keyboard %1	Teclat %1
 Your saves and settings are in this folder until it can:	Mentrestant, les teves partides i la configuració són en aquesta carpeta:
-It starts again, as if it was turned off and on. What you haven't saved will be lost.	Torna a començar, com si s'hagués apagat i encès. Es perdrà el que no hagis desat.
 Grid of covers	Graella de caràtules
 Details next to the list	Detalls al costat de la llista
 The full screen UI can't be drawn on this computer. The log says why.	La interfície de pantalla completa no es pot mostrar en aquest ordinador. El registre diu per què.
@@ -433,13 +410,11 @@ The game's save isn't the autosave's: starting from the save	La partida del joc 
 The autosave kept crashing: loading an older one	El desament automàtic fallava sempre: se'n carrega un d'anterior
 The autosave kept crashing: starting without it	El desament automàtic fallava sempre: es comença sense
 Continuing from your autosave	Es continua des del desament automàtic
-Medium	Mitjana
 Same as screen	Com la pantalla
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	«Sense límit» no espera la pantalla: menys retard, però la imatge es pot tallar. L'avanç ràpid també passa de 60. Cal reiniciar el joc.
 By position	Per posició
 Button icons	Icones dels botons
 Uncapped	Sense límit
-FPS and speed	FPS i velocitat
 Full screen UI (when a gamepad is on)	Interfície de pantalla completa (quan hi ha un comandament encès)
 Found	Trobat
 Required	Obligatori
@@ -447,9 +422,6 @@ Recommended	Recomanat
 Optional	Opcional
 Add folder	Afegeix una carpeta
 Each system can have artwork of its own, in Filter and artwork.	Cada sistema pot tenir la seva pròpia imatge, a Filtre i imatges.
-For every game at once	Per a tots els jocs alhora
-Download artwork	Baixa les imatges
-Download cheats	Baixa els trucs
 Choose the folder for screenshots	Tria la carpeta per a les captures
 Screenshots folder	Carpeta de les captures
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Les teves partides, a tots els dispositius vinculats al mateix compte: l'aplicació d'Android també les té. Són en una carpeta oculta de NeoBandit al teu Drive, l'única que pot veure.
@@ -457,7 +429,6 @@ When	Quan
 Answer Google's question in your browser.	Respon la pregunta de Google al navegador.
 Not linked.	Sense vincular.
 Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Els jocs continuen on els vas deixar. Si està desactivat, comencen des del principi; el que deses dins del joc sempre es conserva.
-Gamepad rumble	Vibració del comandament
 Window	Finestra
 Start games in full screen	Inicia els jocs a pantalla completa
 They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	S'amaguen quan es fa servir una tecla o un comandament. La mida i la posició són al menú del joc, Edita els controls tàctils.
@@ -483,3 +454,6 @@ By	Per
 For	Per a
 Description	Descripció
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 és més lleuger i estalvia bateria. Els jocs d'aquestes consoles no passen de 60 (alguns arriben a 75), i l'avançament ràpid en mostra 60 com a màxim. La velocitat del joc no canvia mai.
+Resume	Reprèn
+Save	Desar
+Load	Carrega

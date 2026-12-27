@@ -53,7 +53,7 @@
     <string name="reset_settings_warning_message_description">Hiermee worden de standaardinstellingen van NeoBandit hersteld. Je opgeslagen spellen en states blijven bewaard. Favorieten, speelgeschiedenis, eigen namen en eigen covers worden gewist.</string>
     <string name="settings_title_save_sync">Cloud-saves</string>
     <string name="settings_description_save_sync">Maak een back-up en synchroniseer uw saves in de cloud</string>
-    <string name="settings_save_sync_refresh">Handmatig synchroniseren</string>
+    <string name="settings_save_sync_refresh">Nu synchroniseren</string>
     <string name="settings_save_sync_refresh_description">Voer nu een handmatige synchronisatie uit\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Auto-sync</string>
     <string name="settings_save_sync_enable_auto_description">Automatisch een synchronisatie uitvoeren voor en na een spelsessie wanneer verbonden met Wifi</string>
@@ -69,8 +69,8 @@
     <string name="settings_save_sync_light_states_all_off">Alle lichte uitschakelen</string>
     <string name="game_context_menu_add_to_favorites">Toevoegen aan favorieten</string>
     <string name="game_context_menu_remove_from_favorites">Verwijderen uit favorieten</string>
-    <string name="game_context_menu_resume">Hervatten</string>
-    <string name="game_context_menu_restart">Herstarten</string>
+    <string name="game_context_menu_resume">Spelen</string>
+    <string name="game_context_menu_restart">Opnieuw vanaf het begin</string>
     <string name="game_context_menu_create_shortcut">Toevoegen aan startscherm</string>
     <string name="home_notification_title">Meldingen inschakelen</string>
     <string name="home_notification_message">NeoBandit gebruikt meldingen om je te laten weten wanneer een spel of bewerking op de achtergrond draait.</string>
@@ -79,17 +79,17 @@
     <string name="home_microphone_action">Inschakelen</string>
     <string name="home_empty_title">Selecteer ROM-map</string>
     <string name="home_empty_message">NeoBandit moet een map met ROM-bestanden scannen.\nDit kan enkele minuten duren.</string>
-    <string name="game_menu_save">Opslaan</string>
-    <string name="game_menu_load">Laden</string>
+    <string name="game_menu_save">State opslaan</string>
+    <string name="game_menu_load">State laden</string>
     <string name="game_menu_restart">Herstarten</string>
-    <string name="game_menu_quit">Afsluiten</string>
+    <string name="game_menu_quit">Game sluiten</string>
     <string name="game_menu_settings">Instellingen</string>
     <string name="game_menu_state">State %1$s</string>
-    <string name="game_menu_change_disk_button">Schijf wisselen</string>
-    <string name="game_menu_edit_touch_controls">Bediening bewerken</string>
+    <string name="game_menu_change_disk_button">Disc</string>
+    <string name="game_menu_edit_touch_controls">Aanraakbesturing bewerken</string>
     <string name="game_menu_mute_audio">Dempen</string>
     <string name="game_menu_fast_forward">Vooruitspoelen</string>
-    <string name="game_menu_change_disk_disk">Schijf %1$s</string>
+    <string name="game_menu_change_disk_disk">Disc %1$s</string>
     <string name="game_menu_tilt_sensor">Kantelen Sensor</string>
     <string name="game_menu_center_tilt">Kanteling centreren</string>
     <string name="game_menu_center_tilt_description">Houd het apparaat vast zoals je speelt en tik. Het spel gaat verder met die positie als midden.</string>
@@ -228,7 +228,7 @@
     <string name="import_source_folder">Map</string>
     <string name="import_source_zip">ZIP-bestand</string>
     <string name="import_saves_started">Opslagbestanden importeren…</string>
-    <string name="import_covers_title">Hoesjes van RetroArch importeren</string>
+    <string name="import_covers_title">Afbeeldingen van RetroArch importeren</string>
     <string name="import_covers_description">Kopieert hoesjes uit de thumbnails-map van RetroArch naar de NeoBandit-map</string>
     <string name="import_covers_running">Hoesjes importeren…</string>
     <string name="import_covers_result">%1$d hoesjes geïmporteerd uit RetroArch.</string>
@@ -500,7 +500,7 @@
     <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">NeoBandit-saves</string>
     <string name="documents_core_saves">Core-saves</string>
-    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_fps">FPS en snelheid</string>
     <string name="framerate_mode_detailed">Gedetailleerd</string>
     <string name="framerate_detailed_note">Sommige apparaten staan niet toe dat alle waarden worden gelezen.</string>
     <string name="framerate_position">Positie</string>

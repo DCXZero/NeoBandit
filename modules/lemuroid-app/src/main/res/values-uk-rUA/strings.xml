@@ -53,7 +53,7 @@
     <string name="reset_settings_warning_message_description">Налаштування NeoBandit буде скинуто до стандартних. Ваші збереження й стани залишаться. Обране, історію ігор, власні назви й обкладинки буде видалено.</string>
     <string name="settings_title_save_sync">Зберігати в хмарі</string>
     <string name="settings_description_save_sync">Резервне копіювання і синхронізація збереження в хмарі</string>
-    <string name="settings_save_sync_refresh">Ручна синхронізація</string>
+    <string name="settings_save_sync_refresh">Синхронізувати зараз</string>
     <string name="settings_save_sync_refresh_description">Виконати ручну синхронізацію зараз\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Автосинхронізація</string>
     <string name="settings_save_sync_enable_auto_description">Автоматично виконувати синхронізацію перед та після ігрового сеансу при підключенні до Wi-Fi</string>
@@ -69,8 +69,8 @@
     <string name="settings_save_sync_light_states_all_off">Вимкнути всі легкі</string>
     <string name="game_context_menu_add_to_favorites">Додати в обране</string>
     <string name="game_context_menu_remove_from_favorites">Видалити з обраного</string>
-    <string name="game_context_menu_resume">Поновити</string>
-    <string name="game_context_menu_restart">Перезапуск</string>
+    <string name="game_context_menu_resume">Грати</string>
+    <string name="game_context_menu_restart">Почати спочатку</string>
     <string name="game_context_menu_create_shortcut">Додати на головний екран</string>
     <string name="home_notification_title">Увімкнути сповіщення</string>
     <string name="home_notification_message">NeoBandit використовує сповіщення, щоб повідомити, коли гра або операція працює у фоновому режимі.</string>
@@ -79,14 +79,14 @@
     <string name="home_microphone_action">Увімкнути</string>
     <string name="home_empty_title">Виберіть каталог ROM</string>
     <string name="home_empty_message">Лемуроїд повинен сканувати каталог, що містить ROM файли.\nЦе може зайняти до декількох хвилин.</string>
-    <string name="game_menu_save">Зберегти</string>
-    <string name="game_menu_load">Завантажити</string>
+    <string name="game_menu_save">Зберегти стан</string>
+    <string name="game_menu_load">Завантажити стан</string>
     <string name="game_menu_restart">Перезапуск</string>
-    <string name="game_menu_quit">Вийти</string>
+    <string name="game_menu_quit">Закрити гру</string>
     <string name="game_menu_settings">Налаштування</string>
     <string name="game_menu_state">Стан %1$s</string>
-    <string name="game_menu_change_disk_button">Змінити Диск</string>
-    <string name="game_menu_edit_touch_controls">Змінити елементи керування</string>
+    <string name="game_menu_change_disk_button">Диск</string>
+    <string name="game_menu_edit_touch_controls">Редагувати сенсорне керування</string>
     <string name="game_menu_mute_audio">Вимкнути звук</string>
     <string name="game_menu_fast_forward">Перемотати вперед</string>
     <string name="game_menu_change_disk_disk">Диск %1$s</string>
@@ -226,7 +226,7 @@
     <string name="import_source_folder">Папка</string>
     <string name="import_source_zip">ZIP-файл</string>
     <string name="import_saves_started">Імпорт збережень…</string>
-    <string name="import_covers_title">Імпорт обкладинок RetroArch</string>
+    <string name="import_covers_title">Імпортувати зображення RetroArch</string>
     <string name="import_covers_description">Копіює обкладинки з папки thumbnails RetroArch до папки NeoBandit</string>
     <string name="import_covers_running">Імпорт обкладинок…</string>
     <string name="import_covers_result">Імпортовано обкладинок з RetroArch: %1$d.</string>
@@ -501,7 +501,7 @@
     <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">Збереження NeoBandit</string>
     <string name="documents_core_saves">Збереження ядер</string>
-    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_fps">FPS і швидкість</string>
     <string name="framerate_mode_detailed">Детально</string>
     <string name="framerate_detailed_note">Деякі пристрої не дозволяють прочитати всі значення.</string>
     <string name="framerate_position">Розташування</string>

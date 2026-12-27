@@ -53,7 +53,7 @@
     <string name="reset_settings_warning_message_description">Dette tilbakestiller NeoBandit til standardinnstillingene. Lagringene og tilstandene dine beholdes. Favoritter, spillhistorikk, egne navn og egne omslag slettes.</string>
     <string name="settings_title_save_sync">Sky lagring</string>
     <string name="settings_description_save_sync">Sikkerhetskopier og synkroniser lagringer i skyen</string>
-    <string name="settings_save_sync_refresh">Manuell synkronisering</string>
+    <string name="settings_save_sync_refresh">Synkroniser nå</string>
     <string name="settings_save_sync_refresh_description">Utfør en manuell synkronisering nå\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Automatisk synkronisering</string>
     <string name="settings_save_sync_enable_auto_description">Automatisk synkronisere før og etter en spillesesjon når wifi er koblet til</string>
@@ -69,8 +69,8 @@
     <string name="settings_save_sync_light_states_all_off">Slå av alle de lette</string>
     <string name="game_context_menu_add_to_favorites">Legg til favoritter</string>
     <string name="game_context_menu_remove_from_favorites">Fjern fra favoritter</string>
-    <string name="game_context_menu_resume">Fortsett</string>
-    <string name="game_context_menu_restart">Start på nytt</string>
+    <string name="game_context_menu_resume">Spill</string>
+    <string name="game_context_menu_restart">Start på nytt fra begynnelsen</string>
     <string name="game_context_menu_create_shortcut">Legg til på startskjermen</string>
     <string name="home_notification_title">Aktiver varsler</string>
     <string name="home_notification_message">NeoBandit bruker varsler for å fortelle deg når et spill eller en operasjon kjører i bakgrunnen.</string>
@@ -79,17 +79,17 @@
     <string name="home_microphone_action">Aktiver</string>
     <string name="home_empty_title">Velg ROM-katalog</string>
     <string name="home_empty_message">NeoBandit trenger å skanne en mappe som inneholder ROM-filer.\nDette kan ta opptil noen få minutter.</string>
-    <string name="game_menu_save">Lagre</string>
-    <string name="game_menu_load">Last inn</string>
+    <string name="game_menu_save">Lagre hurtiglager</string>
+    <string name="game_menu_load">Last inn hurtiglager</string>
     <string name="game_menu_restart">Start på nytt</string>
-    <string name="game_menu_quit">Avslutt</string>
+    <string name="game_menu_quit">Lukk spill</string>
     <string name="game_menu_settings">Innstillinger</string>
     <string name="game_menu_state">Hurtiglager %1$s</string>
-    <string name="game_menu_change_disk_button">Endre disk</string>
-    <string name="game_menu_edit_touch_controls">Rediger kontroller</string>
+    <string name="game_menu_change_disk_button">Plate</string>
+    <string name="game_menu_edit_touch_controls">Rediger berøringskontroller</string>
     <string name="game_menu_mute_audio">Lydløs</string>
     <string name="game_menu_fast_forward">Spol fremover</string>
-    <string name="game_menu_change_disk_disk">Disk %1$s</string>
+    <string name="game_menu_change_disk_disk">Plate %1$s</string>
     <string name="game_menu_tilt_sensor">Vipp sensor</string>
     <string name="game_menu_center_tilt">Sentrer helning</string>
     <string name="game_menu_center_tilt_description">Hold enheten slik du spiller, og trykk. Spillet fortsetter med den posisjonen som midten.</string>
@@ -226,7 +226,7 @@
     <string name="import_source_folder">Mappe</string>
     <string name="import_source_zip">ZIP-fil</string>
     <string name="import_saves_started">Importerer lagrede spill…</string>
-    <string name="import_covers_title">Importer omslag fra RetroArch</string>
+    <string name="import_covers_title">Importer bilder fra RetroArch</string>
     <string name="import_covers_description">Kopierer omslag fra RetroArchs thumbnails-mappe til NeoBandit-mappen</string>
     <string name="import_covers_running">Importerer omslag…</string>
     <string name="import_covers_result">%1$d omslag ble importert fra RetroArch.</string>
@@ -500,7 +500,7 @@
     <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">NeoBandit lagrede spill</string>
     <string name="documents_core_saves">Kjernenes lagrede spill</string>
-    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_fps">FPS og hastighet</string>
     <string name="framerate_mode_detailed">Detaljert</string>
     <string name="framerate_detailed_note">Noen enheter tillater ikke at alle verdier leses.</string>
     <string name="framerate_position">Plassering</string>

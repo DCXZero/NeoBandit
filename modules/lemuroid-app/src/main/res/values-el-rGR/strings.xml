@@ -53,7 +53,7 @@
     <string name="reset_settings_warning_message_description">Αυτό θα επαναφέρει το NeoBandit στις προεπιλεγμένες ρυθμίσεις. Οι αποθηκεύσεις και οι καταστάσεις σας διατηρούνται. Τα αγαπημένα, το ιστορικό παιχνιδιού, τα προσαρμοσμένα ονόματα και εξώφυλλα διαγράφονται.</string>
     <string name="settings_title_save_sync">Αποθηκευμένα στο Cloud</string>
     <string name="settings_description_save_sync">Δημιουργία αντίγραφου ασφαλείας και συγχρονισμός των saves στο cloud</string>
-    <string name="settings_save_sync_refresh">Χειροκίνητος συγχρονισμός</string>
+    <string name="settings_save_sync_refresh">Συγχρονισμός τώρα</string>
     <string name="settings_save_sync_refresh_description">Εκτέλεση χειροκίνητου συγχρονισμού τώρα\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Αυτόματος Συγχρονισμός</string>
     <string name="settings_save_sync_enable_auto_description">Αυτόματη εκτέλεση συγχρονισμού πριν και μετά από μια συνεδρία κατά τη σύνδεση με το Wifi</string>
@@ -69,8 +69,8 @@
     <string name="settings_save_sync_light_states_all_off">Απενεργοποίηση όλων των ελαφριών</string>
     <string name="game_context_menu_add_to_favorites">Προσθήκη στα αγαπημένα</string>
     <string name="game_context_menu_remove_from_favorites">Αφαίρεση από τα αγαπημένα</string>
-    <string name="game_context_menu_resume">Συνέχεια</string>
-    <string name="game_context_menu_restart">Επανεκκίνηση</string>
+    <string name="game_context_menu_resume">Παίξτε</string>
+    <string name="game_context_menu_restart">Επανεκκίνηση από την αρχή</string>
     <string name="game_context_menu_create_shortcut">Προσθήκη στην αρχική οθόνη</string>
     <string name="home_notification_title">Ενεργοποίηση ειδοποιήσεων</string>
     <string name="home_notification_message">Το NeoBandit χρησιμοποιεί ειδοποιήσεις για να σας ενημερώνει όταν ένα παιχνίδι ή μια λειτουργία τρέχει στο παρασκήνιο.</string>
@@ -79,14 +79,14 @@
     <string name="home_microphone_action">Ενεργοποίηση</string>
     <string name="home_empty_title">Επιλέξτε ένα ευρετήριο με ROMs</string>
     <string name="home_empty_message">Το NeoBandit χρειάζεται να σαρώσει έναν φάκελο οπού περιέχει ROMs.\nΑυτό μπορεί να διαρκέσει μερικά λεπτά.</string>
-    <string name="game_menu_save">Αποθήκευση</string>
-    <string name="game_menu_load">Φόρτωση</string>
+    <string name="game_menu_save">Αποθήκευση κατάστασης</string>
+    <string name="game_menu_load">Φόρτωση κατάστασης</string>
     <string name="game_menu_restart">Επανεκκίνηση</string>
-    <string name="game_menu_quit">Έξοδος</string>
+    <string name="game_menu_quit">Κλείσιμο παιχνιδιού</string>
     <string name="game_menu_settings">Ρυθμίσεις</string>
     <string name="game_menu_state">Κατάσταση: %1$s</string>
-    <string name="game_menu_change_disk_button">Αλλαγή Δίσκου</string>
-    <string name="game_menu_edit_touch_controls">Επεξεργασία Εικονικών Κουμπιών</string>
+    <string name="game_menu_change_disk_button">Δίσκος</string>
+    <string name="game_menu_edit_touch_controls">Επεξεργασία χειρισμού αφής</string>
     <string name="game_menu_mute_audio">Σίγαση</string>
     <string name="game_menu_fast_forward">Γρήγορη κίνηση</string>
     <string name="game_menu_change_disk_disk">Δίσκος %1$s</string>
@@ -226,7 +226,7 @@
     <string name="import_source_folder">Φάκελος</string>
     <string name="import_source_zip">Αρχείο ZIP</string>
     <string name="import_saves_started">Εισαγωγή αποθηκεύσεων…</string>
-    <string name="import_covers_title">Εισαγωγή εξωφύλλων από το RetroArch</string>
+    <string name="import_covers_title">Εισαγωγή εικόνων του RetroArch</string>
     <string name="import_covers_description">Αντιγράφει εξώφυλλα από τον φάκελο thumbnails του RetroArch στον φάκελο NeoBandit</string>
     <string name="import_covers_running">Εισαγωγή εξωφύλλων…</string>
     <string name="import_covers_result">Εισήχθησαν %1$d εξώφυλλα από το RetroArch.</string>
@@ -500,7 +500,7 @@
     <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">Αποθηκεύσεις NeoBandit</string>
     <string name="documents_core_saves">Αποθηκεύσεις πυρήνων</string>
-    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_fps">FPS και ταχύτητα</string>
     <string name="framerate_mode_detailed">Λεπτομερές</string>
     <string name="framerate_detailed_note">Ορισμένες συσκευές δεν επιτρέπουν την ανάγνωση όλων των τιμών.</string>
     <string name="framerate_position">Θέση</string>

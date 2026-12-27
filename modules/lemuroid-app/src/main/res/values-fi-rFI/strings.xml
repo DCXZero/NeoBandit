@@ -53,7 +53,7 @@
     <string name="reset_settings_warning_message_description">Tämä palauttaa NeoBanditin oletusasetukset. Tallennuksesi ja tilasi säilyvät. Suosikit, pelihistoria, omat nimet ja omat kansikuvat poistetaan.</string>
     <string name="settings_title_save_sync">Pilvi tallentaa</string>
     <string name="settings_description_save_sync">Varmuuskopioi ja synkronoi tallenteet pilvessä</string>
-    <string name="settings_save_sync_refresh">Manuaalinen Synkronointi</string>
+    <string name="settings_save_sync_refresh">Synkronoi nyt</string>
     <string name="settings_save_sync_refresh_description">Suorita manuaalinen synkronointi nyt\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Automaattinen Synkronointi</string>
     <string name="settings_save_sync_enable_auto_description">Suorita synkronointi automaattisesti ennen ja jälkeen pelin istuntoa Wifiin yhdistettynä</string>
@@ -69,8 +69,8 @@
     <string name="settings_save_sync_light_states_all_off">Poista kaikki kevyet käytöstä</string>
     <string name="game_context_menu_add_to_favorites">Lisää suosikkeihin</string>
     <string name="game_context_menu_remove_from_favorites">Poista suosikeista</string>
-    <string name="game_context_menu_resume">Jatka</string>
-    <string name="game_context_menu_restart">Käynnistä Uudelleen</string>
+    <string name="game_context_menu_resume">Pelaa</string>
+    <string name="game_context_menu_restart">Aloita alusta</string>
     <string name="game_context_menu_create_shortcut">Lisää aloitusnäytölle</string>
     <string name="home_notification_title">Ota ilmoitukset käyttöön</string>
     <string name="home_notification_message">NeoBandit käyttää ilmoituksia ilmoittaakseen sinulle, milloin peli tai operaatio on käynnissä taustalla.</string>
@@ -79,14 +79,14 @@
     <string name="home_microphone_action">Aktivoi</string>
     <string name="home_empty_title">Valitse ROMien hakemisto</string>
     <string name="home_empty_message">NeoBandit tarvitsee skannata ROM -tiedostoja sisältävän hakemiston.\nTämä saattaa kestää jopa muutaman minuutin.</string>
-    <string name="game_menu_save">Tallenna</string>
-    <string name="game_menu_load">Lataa</string>
+    <string name="game_menu_save">Tallenna tila</string>
+    <string name="game_menu_load">Lataa tila</string>
     <string name="game_menu_restart">Käynnistä Uudelleen</string>
-    <string name="game_menu_quit">Lopeta</string>
+    <string name="game_menu_quit">Sulje peli</string>
     <string name="game_menu_settings">Asetukset</string>
     <string name="game_menu_state">Tila %1$s</string>
-    <string name="game_menu_change_disk_button">Vaihda Levy</string>
-    <string name="game_menu_edit_touch_controls">Muokkaa Ohjaimia</string>
+    <string name="game_menu_change_disk_button">Levy</string>
+    <string name="game_menu_edit_touch_controls">Muokkaa kosketusohjaimia</string>
     <string name="game_menu_mute_audio">Mykistä</string>
     <string name="game_menu_fast_forward">Nopea Eteenpäin</string>
     <string name="game_menu_change_disk_disk">Levy %1$s</string>
@@ -220,7 +220,7 @@
     <string name="import_source_folder">Kansio</string>
     <string name="import_source_zip">ZIP-tiedosto</string>
     <string name="import_saves_started">Tuodaan tallennuksia…</string>
-    <string name="import_covers_title">Tuo RetroArchin kansikuvat</string>
+    <string name="import_covers_title">Tuo kuvat RetroArchista</string>
     <string name="import_covers_description">Kopioi kansikuvat RetroArchin thumbnails-kansiosta NeoBandit-kansioon</string>
     <string name="import_covers_running">Tuodaan kansikuvia…</string>
     <string name="import_covers_result">RetroArchista tuotiin %1$d kansikuvaa.</string>
@@ -496,7 +496,7 @@
     <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">NeoBandit-tallennukset</string>
     <string name="documents_core_saves">Ytimien tallennukset</string>
-    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_fps">FPS ja nopeus</string>
     <string name="framerate_mode_detailed">Tarkka</string>
     <string name="framerate_detailed_note">Kaikki laitteet eivät salli kaikkien arvojen lukemista.</string>
     <string name="framerate_position">Sijainti</string>

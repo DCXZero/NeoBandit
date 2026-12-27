@@ -28,7 +28,6 @@ Removed from favorites	הוסר מהמועדפים
 Desktop version	גרסת מחשב
 Close NeoBandit	סגירת NeoBandit
 This game isn't there any more	המשחק הזה כבר לא נמצא שם
-Restart from the beginning	התחלה מחדש מההתחלה
 Name of %1	שם עבור %1
 Artwork for %1	תמונה עבור %1
 This picture can't be used:	אי אפשר להשתמש בתמונה הזו:
@@ -37,13 +36,7 @@ Downloads	הורדות
 Pictures	תמונות
 Disk	כונן
 Choose this folder	בחירת התיקייה הזו
-Save state	שמירת מצב
-Load state	טעינת מצב
-Disc	דיסק
 Save a screenshot	שמירת צילום מסך
-Edit touch controls	עריכת פקדי המגע
-Reset the game	איפוס המשחק
-Close game	סגירת משחק
 Close the game	סגירת המשחק
 Disc %1	דיסק %1
 The core of %1 has no cheats.	לליבה של %1 אין צ'יטים.
@@ -51,7 +44,6 @@ All of RetroArch's cheats are already here.	כל הצ'יטים של RetroArch כ
 Restored 1 cheat.	צ'יט אחד שוחזר.
 Restored %1 cheats.	%1 צ'יטים שוחזרו.
 Looking for cheats	מתבצע חיפוש צ'יטים
-Add a cheat	הוספת צ'יט
 The cheats couldn't be saved. They'll be here until the game is closed.	לא ניתן היה לשמור את הצ'יטים. הם יישארו כאן עד לסגירת המשחק.
 Delete "%1"?	למחוק את "%1"?
 Cheats you added or imported can't be restored.	אי אפשר לשחזר צ'יטים שהוספתם או ייבאתם.
@@ -74,14 +66,10 @@ Circle	עיגול
 Square	ריבוע
 Triangle	משולש
 The language changes the next time NeoBandit starts.	השפה תשתנה בהפעלה הבאה של NeoBandit.
-App color	צבע האפליקציה
-Tint the background with the app color	צביעת הרקע בצבע האפליקציה
 Start in	התחלה ב
-Open the last game when the app starts	פתיחת המשחק האחרון בהפעלת האפליקציה
 Screenshots	צילומי מסך
 Folder for screenshots	תיקייה לצילומי מסך
 Use the default folder	שימוש בתיקיית ברירת המחדל
-Check now	בדיקה עכשיו
 Reset all settings	איפוס כל ההגדרות
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	להחזיר את כל ההגדרות לברירת המחדל, כולל אלה של הפקדים והמערכות?\n\nתיקיות המשחקים, המועדפים, זמן המשחק, השמירות והעטיפות יישארו.
 Games folders	תיקיות משחקים
@@ -90,28 +78,20 @@ Removing a folder here doesn't delete any file, and favorites and play time are 
 Remove	הסרה
 Add a folder	הוספת תיקייה
 Choose your games folder	בחרו את תיקיית המשחקים שלכם
-Look for new games	חיפוש משחקים חדשים
 Rebuild the library	בניית הספרייה מחדש
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	גם משחקים ב-%1 ובתיקיות שבתוכה נמצאים. משחקים בתיקייה בשם המערכת שלהם ("PSX", "Dreamcast", "FBNeo"...) מזוהים תמיד.
 Download it as games are shown	הורדה כשמשחקים מוצגים
 Download all artwork	הורדת כל התמונות
 Downloading artwork	מתבצעת הורדת תמונות
 Download all cheats	הורדת כל הצ'יטים
-Filter and artwork of each system	מסנן ותמונות לכל מערכת
 Filter and artwork	מסנן ותמונות
-Import saves	ייבוא שמירות
 The other emulator's folder, or a ZIP file	התיקייה של האמולטור האחר, או קובץ ZIP
-Import RetroArch artwork	ייבוא התמונות של RetroArch
-BIOS files	קובצי BIOS
 Graphics card	כרטיס מסך
 Max FPS	FPS מרבי
-Place of the FPS	מיקום ה-FPS
 %1 (not connected)	%1 (לא מחובר)
 For Nintendo DS games. They only hear it while you hold L2.	למשחקי Nintendo DS. הם שומעים אותו רק בזמן שמחזיקים את L2.
 Games continue from where you left them. What you save inside the game is always kept.	משחקים ממשיכים מהמקום שבו הפסקתם. מה ששומרים בתוך המשחק נשמר תמיד.
 Every %1 minutes	כל %1 דקות
-While playing	בזמן משחק
-Other	אחר
 Pause on focus loss	השהיה במעבר לחלון אחר
 Default is the filter in Video and sound, and the artwork in Library.	ברירת המחדל היא המסנן שבווידאו וקול, והתמונה שבספרייה.
 It has none.	אין לה כאלה.
@@ -128,7 +108,6 @@ Automatic: not used	אוטומטי: לא בשימוש
 Automatic: player %1	אוטומטי: שחקן %1
 Keyboard	מקלדת
 Buttons in games	כפתורים במשחקים
-Strength	עוצמה
 Show them when the screen is touched	הצגה בנגיעה במסך
 Leave empty	להשאיר ריק
 Reset keyboard	איפוס המקלדת
@@ -151,7 +130,6 @@ Answer Google's question in your browser. It needs a mouse or a keyboard.	ענו
 Linked	מקושר
 Linked to %1	מקושר אל %1
 Your saves, on every device linked to the same account. It opens your browser.	השמירות שלכם, בכל מכשיר שמקושר לאותו חשבון. נפתח בדפדפן.
-Sync now	סנכרון עכשיו
 Syncing: %1 of %2	מתבצע סנכרון: %1 מתוך %2
 Syncing	מתבצע סנכרון
 When the app starts, and before and after each game.	בהפעלת האפליקציה, ולפני כל משחק ואחריו.
@@ -297,7 +275,6 @@ Gamepad test	בדיקת בקר
 Connect a gamepad to try it here	חברו בקר כדי לנסות אותו כאן
 Keyboard %1	מקלדת %1
 Your saves and settings are in this folder until it can:	עד אז, השמירות וההגדרות שלכם נמצאות בתיקייה הזו:
-It starts again, as if it was turned off and on. What you haven't saved will be lost.	המשחק יתחיל מחדש, כאילו כובה והודלק. מה שלא שמרתם יאבד.
 Grid of covers	רשת עטיפות
 Details next to the list	פרטים ליד הרשימה
 The full screen UI can't be drawn on this computer. The log says why.	אי אפשר להציג את ממשק המסך המלא במחשב הזה. הסיבה מופיעה ביומן.
@@ -433,13 +410,11 @@ The game's save isn't the autosave's: starting from the save	שמירת המשח
 The autosave kept crashing: loading an older one	השמירה האוטומטית קרסה שוב ושוב: נטענת ישנה יותר
 The autosave kept crashing: starting without it	השמירה האוטומטית קרסה שוב ושוב: מתחילים בלעדיה
 Continuing from your autosave	ממשיכים מהשמירה האוטומטית
-Medium	בינוני
 Same as screen	כמו המסך
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	ללא הגבלה לא ממתין למסך: פחות השהיה, אבל התמונה עלולה להיקרע. גם ההרצה המהירה עוברת את 60. צריך להפעיל מחדש את המשחק.
 By position	לפי מיקום
 Button icons	סמלי הכפתורים
 Uncapped	ללא הגבלה
-FPS and speed	FPS ומהירות
 Full screen UI (when a gamepad is on)	ממשק מסך מלא (כשבקר מופעל)
 Found	נמצא
 Required	נדרש
@@ -447,9 +422,6 @@ Recommended	מומלץ
 Optional	אופציונלי
 Add folder	הוספת תיקייה
 Each system can have artwork of its own, in Filter and artwork.	לכל מערכת יכולה להיות תמונה משלה, במסנן ותמונות.
-For every game at once	לכל המשחקים בבת אחת
-Download artwork	הורדת תמונות
-Download cheats	הורדת צ'יטים
 Choose the folder for screenshots	בחרו את התיקייה לצילומי מסך
 Screenshots folder	תיקיית צילומי מסך
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	השמירות שלכם, בכל מכשיר שמקושר לאותו חשבון: גם באפליקציית Android. הן בתיקייה נסתרת של NeoBandit ב-Drive שלכם, היחידה שהוא יכול לראות.
@@ -457,7 +429,6 @@ When	מתי
 Answer Google's question in your browser.	ענו על השאלה של Google בדפדפן.
 Not linked.	לא מקושר.
 Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	משחקים ממשיכים מהמקום שבו הפסקתם. כשכבוי, הם מתחילים מההתחלה; מה ששומרים בתוך המשחק נשמר תמיד.
-Gamepad rumble	רטט בבקר
 Window	חלון
 Start games in full screen	התחלת משחקים במסך מלא
 They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	הם נעלמים כשמשתמשים במקש או בבקר. הגודל והמיקום שלהם בתפריט המשחק, עריכת פקדי המגע.
@@ -483,3 +454,6 @@ By	מאת
 For	עבור
 Description	תיאור
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 קל יותר וחוסך סוללה. משחקים של הקונסולות האלה לא עוברים 60 (מעטים מגיעים ל-75), והרצה מהירה מציגה לכל היותר 60. מהירות המשחק לא משתנה אף פעם.
+Resume	המשך
+Save	שמור
+Load	טען

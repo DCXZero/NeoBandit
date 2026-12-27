@@ -384,18 +384,9 @@ ControlsPage::ControlsPage(Settings& settings, const std::vector<Controls::Gamep
         });
         return button;
     };
-    auto* tabs = new QHBoxLayout;
-    auto* group = new QButtonGroup(this);
-    for (const auto& [name, each] : {std::pair(tl("Buttons"), BUTTONS), std::pair(tl("Shortcuts"), SHORTCUTS), std::pair(tl("Players"), PLAYERS)}) {
-        auto* button = new QPushButton(name);
-        button->setObjectName("tab");
-        button->setCheckable(true);
-        button->setChecked(each == BUTTONS);
-        button->setAutoDefault(false);
-        group->addButton(button);
-        connect(button, &QPushButton::clicked, this, [this, each] { showTab(each); });
-        tabs->addWidget(button);
-    }
+    tabs = new QHBoxLayout;
+    group = new QButtonGroup(this);
+    for (const auto& [name, each] : {std::pair(tl("Buttons"), BUTTONS), std::pair(tl("Shortcuts"), SHORTCUTS), std::pair(tl("Players"), PLAYERS)}) addTabButton(name, each);
     tabs->addStretch();
     resetKeyboard = reset(tl("Reset keyboard"), true);
     resetGamepad = reset(tl("Reset gamepad"), false);
@@ -459,19 +450,37 @@ void ControlsPage::setGamepads(const std::vector<Controls::Gamepad>& gamepads) {
     if (isVisible()) emit watch(gamepad());
 }
 
-void ControlsPage::setPlayers(QWidget* page) { pages->addWidget(page); }
+void ControlsPage::addTabButton(const QString& name, int number) {
+    auto* button = new QPushButton(name);
+    button->setObjectName("tab");
+    button->setCheckable(true);
+    button->setChecked(number == BUTTONS);
+    button->setAutoDefault(false);
+    group->addButton(button);
+    connect(button, &QPushButton::clicked, this, [this, number] { showTab(number); });
+    tabs->insertWidget(number, button);
+}
+
+void ControlsPage::setPlayers(QWidget* page) { pages->insertWidget(1, page); }
+
+void ControlsPage::addTab(const QString& name, QWidget* page) {
+    addTabButton(name, PLAYERS + 1 + int(others.size()));
+    others.push_back(page);
+    pages->addWidget(page);
+}
 
 /** Any text: it's not read as HTML. */
 void ControlsPage::say(const QString& text) {
     message->setText(withSymbols(text.toHtmlEscaped().replace('\n', "<br>"), message->font(), palette().color(QPalette::Text)));
 }
 
-void ControlsPage::showTab(Tab chosen) {
+void ControlsPage::showTab(int chosen) {
     cancel();
     tab = chosen;
     names->setVisible(tab == BUTTONS);
-    resetKeyboard->setVisible(tab != PLAYERS);
-    resetGamepad->setVisible(tab != PLAYERS);
+    resetKeyboard->setVisible(tab < PLAYERS);
+    resetGamepad->setVisible(tab < PLAYERS);
+    if (tab > PLAYERS) return pages->setCurrentWidget(others[size_t(tab - PLAYERS - 1)]);
     pages->setCurrentIndex(tab == PLAYERS ? 1 : 0);
     if (tab == PLAYERS) return void(pages->currentWidget()->setFocus());
     showRows();

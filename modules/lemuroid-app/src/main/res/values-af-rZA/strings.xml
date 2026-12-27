@@ -58,7 +58,7 @@
     <string name="import_source_folder">Vouer</string>
     <string name="import_source_zip">ZIP-lêer</string>
     <string name="import_saves_started">Voer gestoorde speletjies in…</string>
-    <string name="import_covers_title">Voer RetroArch-omslae in</string>
+    <string name="import_covers_title">Voer RetroArch-prente in</string>
     <string name="import_covers_description">Kopieer omslae uit RetroArch se thumbnails-vouer na die NeoBandit-vouer</string>
     <string name="import_covers_running">Voer omslae in…</string>
     <string name="import_covers_result">%1$d omslae uit RetroArch ingevoer.</string>
@@ -106,7 +106,7 @@
     <string name="artwork_type_names_title">Titelskerm</string>
     <string name="artwork_type_names_default">Verstek (%1$s)</string>
     <string name="settings_hd_quality_low">Laag</string>
-    <string name="settings_hd_quality_mid">Middel</string>
+    <string name="settings_hd_quality_mid">Medium</string>
     <string name="settings_hd_quality_high">Hoog</string>
     <string name="settings_title_viewport_alignment">Posisie van speletjieskerm</string>
     <string name="game_context_menu_add_custom_name">Voeg eie naam by</string>
@@ -211,8 +211,8 @@
     <string name="settings_save_sync_light_states_all_off">Skakel al die ligtes af</string>
     <string name="game_context_menu_add_to_favorites">Voeg by gunstelinge</string>
     <string name="game_context_menu_remove_from_favorites">Verwyder uit gunstelinge</string>
-    <string name="game_context_menu_resume">Hervat</string>
-    <string name="game_context_menu_restart">Begin oor</string>
+    <string name="game_context_menu_resume">Speel</string>
+    <string name="game_context_menu_restart">Begin weer van voor af</string>
     <string name="game_context_menu_create_shortcut">Voeg by tuisskerm</string>
     <string name="home_notification_title">Aktiveer kennisgewings</string>
     <string name="home_notification_message">NeoBandit gebruik kennisgewings om jou te laat weet wanneer \'n speletjie of bewerking in die agtergrond loop.</string>
@@ -221,14 +221,14 @@
     <string name="home_microphone_action">Aktiveer</string>
     <string name="home_empty_title">Kies ROM-vouer</string>
     <string name="home_empty_message">Gebruik die verstek-NeoBandit-vouer of kies jou eie ROM-vouer.</string>
-    <string name="game_menu_save">Stoor</string>
-    <string name="game_menu_load">Laai</string>
+    <string name="game_menu_save">Stoor toestand</string>
+    <string name="game_menu_load">Laai toestand</string>
     <string name="game_menu_restart">Begin oor</string>
-    <string name="game_menu_quit">Verlaat</string>
+    <string name="game_menu_quit">Maak speletjie toe</string>
     <string name="game_menu_settings">Instellings</string>
     <string name="game_menu_state">Toestand %1$s</string>
-    <string name="game_menu_change_disk_button">Verander skyf</string>
-    <string name="game_menu_edit_touch_controls">Wysig kontroles</string>
+    <string name="game_menu_change_disk_button">Skyf</string>
+    <string name="game_menu_edit_touch_controls">Wysig raakkontroles</string>
     <string name="game_menu_mute_audio">Demp</string>
     <string name="game_menu_fast_forward">Vinnig vorentoe</string>
     <string name="game_menu_change_disk_disk">Skyf %1$s</string>
@@ -481,7 +481,7 @@
     <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">NeoBandit-stoorlêers</string>
     <string name="documents_core_saves">Kern-stoorlêers</string>
-    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_fps">FPS en spoed</string>
     <string name="framerate_mode_detailed">Gedetailleerd</string>
     <string name="framerate_detailed_note">Sommige toestelle laat nie toe dat alle waardes gelees word nie.</string>
     <string name="framerate_position">Posisie</string>

@@ -53,7 +53,7 @@
     <string name="reset_settings_warning_message_description">Настройки NeoBandit будут сброшены до стандартных. Ваши сохранения и состояния останутся. Избранное, история игр, свои названия и обложки будут удалены.</string>
     <string name="settings_title_save_sync">Облачные сохранения</string>
     <string name="settings_description_save_sync">Резервирование и синхронизация ваших сохранений в облаке</string>
-    <string name="settings_save_sync_refresh">Ручная синхронизация</string>
+    <string name="settings_save_sync_refresh">Синхронизировать сейчас</string>
     <string name="settings_save_sync_refresh_description">Выполнить ручную синхронизацию\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Автосинхронизация</string>
     <string name="settings_save_sync_enable_auto_description">Автоматически выполнять синхронизацию до и после сеанса игры при подключении к Wi-Fi</string>
@@ -69,8 +69,8 @@
     <string name="settings_save_sync_light_states_all_off">Выключить все лёгкие</string>
     <string name="game_context_menu_add_to_favorites">Добавить в избранное</string>
     <string name="game_context_menu_remove_from_favorites">Удалить из избранного</string>
-    <string name="game_context_menu_resume">Продолжить</string>
-    <string name="game_context_menu_restart">Перезапустить</string>
+    <string name="game_context_menu_resume">Играть</string>
+    <string name="game_context_menu_restart">Начать сначала</string>
     <string name="game_context_menu_create_shortcut">Добавить на главный экран</string>
     <string name="home_notification_title">Включить уведомления</string>
     <string name="home_notification_message">NeoBandit использует уведомления, чтобы сообщить, когда игра или операция выполняется в фоновом режиме.</string>
@@ -79,14 +79,14 @@
     <string name="home_microphone_action">Включить</string>
     <string name="home_empty_title">Выберите каталог ROM-файлов</string>
     <string name="home_empty_message">NeoBandit необходимо отсканировать каталог, содержащий ROM-файлы.\nЭто может занять несколько минут.</string>
-    <string name="game_menu_save">Сохранить</string>
-    <string name="game_menu_load">Загрузить</string>
+    <string name="game_menu_save">Сохранить состояние</string>
+    <string name="game_menu_load">Загрузить состояние</string>
     <string name="game_menu_restart">Перезагрузка</string>
-    <string name="game_menu_quit">Выход</string>
+    <string name="game_menu_quit">Закрыть игру</string>
     <string name="game_menu_settings">Настройки</string>
     <string name="game_menu_state">Состояние %1$s</string>
-    <string name="game_menu_change_disk_button">Сменить диск</string>
-    <string name="game_menu_edit_touch_controls">Настроить управление</string>
+    <string name="game_menu_change_disk_button">Диск</string>
+    <string name="game_menu_edit_touch_controls">Изменить сенсорное управление</string>
     <string name="game_menu_mute_audio">Заглушить звук</string>
     <string name="game_menu_fast_forward">Ускорение</string>
     <string name="game_menu_change_disk_disk">Диск %1$s</string>
@@ -228,7 +228,7 @@
     <string name="import_source_folder">Папка</string>
     <string name="import_source_zip">ZIP-файл</string>
     <string name="import_saves_started">Импорт сохранений…</string>
-    <string name="import_covers_title">Импорт обложек RetroArch</string>
+    <string name="import_covers_title">Импортировать изображения RetroArch</string>
     <string name="import_covers_description">Скопировать обложки из папки thumbnails RetroArch в папку NeoBandit</string>
     <string name="import_covers_running">Импорт обложек…</string>
     <string name="import_covers_result">Импортировано обложек из RetroArch: %1$d.</string>
@@ -502,7 +502,7 @@
     <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">Сохранения NeoBandit</string>
     <string name="documents_core_saves">Сохранения ядер</string>
-    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_fps">FPS и скорость</string>
     <string name="framerate_mode_detailed">Подробно</string>
     <string name="framerate_detailed_note">Некоторые устройства не позволяют прочитать все значения.</string>
     <string name="framerate_position">Положение</string>

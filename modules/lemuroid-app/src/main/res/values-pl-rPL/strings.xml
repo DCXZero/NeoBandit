@@ -53,7 +53,7 @@
     <string name="reset_settings_warning_message_description">Spowoduje to przywrócenie domyślnych ustawień NeoBandit. Twoje zapisy i stany zostaną zachowane. Ulubione, historia gry, własne nazwy i własne okładki zostaną usunięte.</string>
     <string name="settings_title_save_sync">Zapisy w chmurze</string>
     <string name="settings_description_save_sync">Utwórz kopię zapasową i zsynchronizuj swoje zapisy w chmurze</string>
-    <string name="settings_save_sync_refresh">Ręczna synchronizacja</string>
+    <string name="settings_save_sync_refresh">Synchronizuj teraz</string>
     <string name="settings_save_sync_refresh_description">Wykonaj ręczną synchronizację teraz\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Auto-synchronizacja</string>
     <string name="settings_save_sync_enable_auto_description">Automatycznie wykonaj synchronizację przed i po sesji gry po połączeniu z siecią Wi-Fi</string>
@@ -69,8 +69,8 @@
     <string name="settings_save_sync_light_states_all_off">Wyłącz wszystkie lekkie</string>
     <string name="game_context_menu_add_to_favorites">Dodaj do ulubionych</string>
     <string name="game_context_menu_remove_from_favorites">Usuń z ulubionych</string>
-    <string name="game_context_menu_resume">Wznów</string>
-    <string name="game_context_menu_restart">Zrestartuj</string>
+    <string name="game_context_menu_resume">Graj</string>
+    <string name="game_context_menu_restart">Zacznij od początku</string>
     <string name="game_context_menu_create_shortcut">Dodaj do ekranu głównego</string>
     <string name="home_notification_title">Włącz powiadomienia</string>
     <string name="home_notification_message">NeoBandit używa powiadomień, aby dać Ci znać, gdy gra lub operacja działa w tle.</string>
@@ -79,17 +79,17 @@
     <string name="home_microphone_action">Włącz</string>
     <string name="home_empty_title">Wybierz katalog plików ROM</string>
     <string name="home_empty_message">NeoBandit musi przeskanować katalog zawierający pliki ROM.\nMoże to potrwać do kilku minut.</string>
-    <string name="game_menu_save">Zapisz</string>
-    <string name="game_menu_load">Załaduj</string>
+    <string name="game_menu_save">Zapisz stan</string>
+    <string name="game_menu_load">Wczytaj stan</string>
     <string name="game_menu_restart">Zrestartuj</string>
-    <string name="game_menu_quit">Wyjdź</string>
+    <string name="game_menu_quit">Zamknij grę</string>
     <string name="game_menu_settings">Ustawienia</string>
     <string name="game_menu_state">Stan %1$s</string>
-    <string name="game_menu_change_disk_button">Zmień dysk</string>
-    <string name="game_menu_edit_touch_controls">Edytuj sterowanie</string>
+    <string name="game_menu_change_disk_button">Płyta</string>
+    <string name="game_menu_edit_touch_controls">Edytuj sterowanie dotykowe</string>
     <string name="game_menu_mute_audio">Wycisz</string>
     <string name="game_menu_fast_forward">Przyśpiesz</string>
-    <string name="game_menu_change_disk_disk">Dysk %1$s</string>
+    <string name="game_menu_change_disk_disk">Płyta %1$s</string>
     <string name="game_menu_tilt_sensor">Czujnik Przechylenia</string>
     <string name="game_menu_center_tilt">Wyśrodkuj przechylenie</string>
     <string name="game_menu_center_tilt_description">Trzymaj urządzenie tak jak podczas gry i dotknij. Gra wznowi się, a ta pozycja stanie się środkiem.</string>
@@ -226,7 +226,7 @@
     <string name="import_source_folder">Folder</string>
     <string name="import_source_zip">Plik ZIP</string>
     <string name="import_saves_started">Importowanie zapisów…</string>
-    <string name="import_covers_title">Importuj okładki z RetroArch</string>
+    <string name="import_covers_title">Importuj obrazy z RetroArch</string>
     <string name="import_covers_description">Kopiuje okładki z folderu thumbnails RetroArch do folderu NeoBandit</string>
     <string name="import_covers_running">Importowanie okładek…</string>
     <string name="import_covers_result">Zaimportowano okładki z RetroArch: %1$d.</string>
@@ -502,7 +502,7 @@
     <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">Zapisy NeoBandit</string>
     <string name="documents_core_saves">Zapisy rdzeni</string>
-    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_fps">FPS i szybkość</string>
     <string name="framerate_mode_detailed">Szczegółowy</string>
     <string name="framerate_detailed_note">Niektóre urządzenia nie pozwalają odczytać wszystkich wartości.</string>
     <string name="framerate_position">Położenie</string>

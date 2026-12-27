@@ -28,7 +28,6 @@ Removed from favorites	Fjernet fra favoritter
 Desktop version	Skrivebordsversion
 Close NeoBandit	Luk NeoBandit
 This game isn't there any more	Dette spil er der ikke længere
-Restart from the beginning	Start forfra
 Name of %1	Navn på %1
 Artwork for %1	Billede til %1
 This picture can't be used:	Dette billede kan ikke bruges:
@@ -37,13 +36,7 @@ Downloads	Overførsler
 Pictures	Billeder
 Disk	Disk
 Choose this folder	Vælg denne mappe
-Save state	Gem status
-Load state	Indlæs status
-Disc	Disk
 Save a screenshot	Gem et skærmbillede
-Edit touch controls	Rediger touch-styring
-Reset the game	Nulstil spillet
-Close game	Luk spil
 Close the game	Luk spillet
 Disc %1	Disk %1
 The core of %1 has no cheats.	Coren til %1 har ingen snydekoder.
@@ -51,7 +44,6 @@ All of RetroArch's cheats are already here.	Alle RetroArchs snydekoder er her al
 Restored 1 cheat.	1 snydekode gendannet.
 Restored %1 cheats.	%1 snydekoder gendannet.
 Looking for cheats	Leder efter snydekoder
-Add a cheat	Tilføj en snydekode
 The cheats couldn't be saved. They'll be here until the game is closed.	Snydekoderne kunne ikke gemmes. De er her, indtil spillet lukkes.
 Delete "%1"?	Slet "%1"?
 Cheats you added or imported can't be restored.	Snydekoder, du har tilføjet eller importeret, kan ikke gendannes.
@@ -74,14 +66,10 @@ Circle	Cirkel
 Square	Firkant
 Triangle	Trekant
 The language changes the next time NeoBandit starts.	Sproget skifter, næste gang NeoBandit starter.
-App color	Appens farve
-Tint the background with the app color	Ton baggrunden med appens farve
 Start in	Start i
-Open the last game when the app starts	Åbn det seneste spil, når appen starter
 Screenshots	Skærmbilleder
 Folder for screenshots	Mappe til skærmbilleder
 Use the default folder	Brug standardmappen
-Check now	Søg nu
 Reset all settings	Nulstil alle indstillinger
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Sæt alle indstillinger tilbage til standard, også styringens og systemernes?\n\nDine spilmapper, favoritter, spilletid, gemte spil og covers beholdes.
 Games folders	Spilmapper
@@ -90,28 +78,20 @@ Removing a folder here doesn't delete any file, and favorites and play time are 
 Remove	Fjern
 Add a folder	Tilføj en mappe
 Choose your games folder	Vælg din spilmappe
-Look for new games	Led efter nye spil
 Rebuild the library	Genopbyg biblioteket
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Spil i %1 og i mapper inde i den findes også. Dem i en mappe med navn efter deres system ("PSX", "Dreamcast", "FBNeo"...) genkendes altid.
 Download it as games are shown	Hent dem, når spil vises
 Download all artwork	Hent alle billeder
 Downloading artwork	Henter billeder
 Download all cheats	Hent alle snydekoder
-Filter and artwork of each system	Filter og billeder for hvert system
 Filter and artwork	Filter og billeder
-Import saves	Importér gemte spil
 The other emulator's folder, or a ZIP file	Den anden emulators mappe eller en ZIP-fil
-Import RetroArch artwork	Importér billeder fra RetroArch
-BIOS files	BIOS-filer
 Graphics card	Grafikkort
 Max FPS	Maks. FPS
-Place of the FPS	Placering af FPS
 %1 (not connected)	%1 (ikke tilsluttet)
 For Nintendo DS games. They only hear it while you hold L2.	Til Nintendo DS-spil. De hører den kun, mens du holder L2.
 Games continue from where you left them. What you save inside the game is always kept.	Spil fortsætter, hvor du slap. Det, du gemmer i selve spillet, beholdes altid.
 Every %1 minutes	Hvert %1. minut
-While playing	Under spil
-Other	Andet
 Pause on focus loss	Pause, når vinduet mister fokus
 Default is the filter in Video and sound, and the artwork in Library.	Standard er filteret i Billede og lyd og billedet i Bibliotek.
 It has none.	Den har ingen.
@@ -128,7 +108,6 @@ Automatic: not used	Automatisk: bruges ikke
 Automatic: player %1	Automatisk: spiller %1
 Keyboard	Tastatur
 Buttons in games	Knapper i spil
-Strength	Styrke
 Show them when the screen is touched	Vis den, når skærmen berøres
 Leave empty	Lad stå tom
 Reset keyboard	Nulstil tastatur
@@ -151,7 +130,6 @@ Answer Google's question in your browser. It needs a mouse or a keyboard.	Besvar
 Linked	Tilknyttet
 Linked to %1	Tilknyttet %1
 Your saves, on every device linked to the same account. It opens your browser.	Dine gemte spil på alle enheder, der er tilknyttet samme konto. Det åbner din browser.
-Sync now	Synkronisér nu
 Syncing: %1 of %2	Synkroniserer: %1 af %2
 Syncing	Synkroniserer
 When the app starts, and before and after each game.	Når appen starter, og før og efter hvert spil.
@@ -297,7 +275,6 @@ Gamepad test	Controllertest
 Connect a gamepad to try it here	Tilslut en controller for at prøve den her
 Keyboard %1	Tastatur %1
 Your saves and settings are in this folder until it can:	Indtil den kan, er dine gemte spil og indstillinger i denne mappe:
-It starts again, as if it was turned off and on. What you haven't saved will be lost.	Det starter forfra, som om det blev slukket og tændt. Det, du ikke har gemt, går tabt.
 Grid of covers	Gitter af covers
 Details next to the list	Detaljer ved siden af listen
 The full screen UI can't be drawn on this computer. The log says why.	Fuldskærmsvisningen kan ikke vises på denne computer. Loggen siger hvorfor.
@@ -433,13 +410,11 @@ The game's save isn't the autosave's: starting from the save	Spillets gemte fil 
 The autosave kept crashing: loading an older one	Autogemmet blev ved med at gå ned: indlæser et ældre
 The autosave kept crashing: starting without it	Autogemmet blev ved med at gå ned: starter uden det
 Continuing from your autosave	Fortsætter fra dit autogem
-Medium	Mellem
 Same as screen	Som skærmen
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Ubegrænset venter ikke på skærmen: mindre forsinkelse, men billedet kan flænges. Hurtig fremspoling går også over 60. Spillet skal genstartes.
 By position	Efter placering
 Button icons	Knapikoner
 Uncapped	Ubegrænset
-FPS and speed	FPS og hastighed
 Full screen UI (when a gamepad is on)	Fuldskærmsvisning (når en controller er tændt)
 Found	Fundet
 Required	Påkrævet
@@ -447,9 +422,6 @@ Recommended	Anbefalet
 Optional	Valgfri
 Add folder	Tilføj mappe
 Each system can have artwork of its own, in Filter and artwork.	Hvert system kan have sit eget billede i Filter og billeder.
-For every game at once	For alle spil på én gang
-Download artwork	Hent billeder
-Download cheats	Hent snydekoder
 Choose the folder for screenshots	Vælg mappen til skærmbilleder
 Screenshots folder	Mappe til skærmbilleder
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Dine gemte spil på alle enheder, der er tilknyttet samme konto: Android-appen har dem også. De er i en skjult NeoBandit-mappe i dit Drev, den eneste den kan se.
@@ -457,7 +429,6 @@ When	Hvornår
 Answer Google's question in your browser.	Besvar Googles spørgsmål i din browser.
 Not linked.	Ikke tilknyttet.
 Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Spil fortsætter, hvor du slap. Slået fra starter de forfra; det, du gemmer i selve spillet, beholdes altid.
-Gamepad rumble	Vibration i controlleren
 Window	Vindue
 Start games in full screen	Start spil i fuld skærm
 They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	De skjules, når en tast eller en controller bruges. Deres størrelse og placering er i spillets menu, Rediger touch-styring.
@@ -483,3 +454,6 @@ By	Af
 For	Til
 Description	Beskrivelse
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 er lettere og sparer på batteriet. Spil til disse konsoller når ikke over 60 (nogle få når 75), og spol frem viser højst 60. Spillets hastighed ændres aldrig.
+Resume	Fortsæt
+Save	Gem
+Load	Indlæs

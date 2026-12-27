@@ -12,7 +12,9 @@
 #include "controls.h"
 #include "settings.h"
 
+class QButtonGroup;
 class QComboBox;
+class QHBoxLayout;
 class QLabel;
 class QPushButton;
 class QScrollArea;
@@ -60,8 +62,10 @@ public:
     ControlsPage(Settings& settings, const std::vector<Controls::Gamepad>& gamepads, const lemuroid::catalog::GameSystem* system, QWidget* parent = nullptr);
     ~ControlsPage() override;
 
-    /** What is in the last tab. */
+    /** What is in the players' tab. */
     void setPlayers(QWidget* page);
+    /** After the others. */
+    void addTab(const QString& name, QWidget* page);
     void setGamepads(const std::vector<Controls::Gamepad>& gamepads);
     /** The gamepad button that listen() asked for. */
     void gamepadPressed(int code);
@@ -100,8 +104,10 @@ private:
 
     /** The gamepad on the right; empty: none is connected. */
     QString gamepad() const;
+    /** Then those of addTab(). */
     enum Tab { BUTTONS, SHORTCUTS, PLAYERS };
-    void showTab(Tab chosen);
+    void addTabButton(const QString& name, int number);
+    void showTab(int chosen);
     void showRows();
     void say(const QString& text);
     void showCodes();
@@ -123,7 +129,10 @@ private:
     QPushButton *resetKeyboard, *resetGamepad;
     QWidget* names;
     QStackedWidget* pages;
-    Tab tab = BUTTONS;
+    QHBoxLayout* tabs;
+    QButtonGroup* group;
+    std::vector<QWidget*> others;
+    int tab = BUTTONS;
     GamepadPicture* picture;
     QScrollArea* list;
     QLabel* message;

@@ -28,7 +28,6 @@ Removed from favorites	Favorilerden kaldırıldı
 Desktop version	Masaüstü sürümü
 Close NeoBandit	NeoBandit'i kapat
 This game isn't there any more	Bu oyun artık orada değil
-Restart from the beginning	Baştan başlat
 Name of %1	%1 için ad
 Artwork for %1	%1 için resim
 This picture can't be used:	Bu resim kullanılamıyor:
@@ -37,13 +36,7 @@ Downloads	İndirilenler
 Pictures	Resimler
 Disk	Sürücü
 Choose this folder	Bu klasörü seç
-Save state	Durumu kaydet
-Load state	Durumu yükle
-Disc	Disk
 Save a screenshot	Ekran görüntüsü kaydet
-Edit touch controls	Dokunmatik kontrolleri düzenle
-Reset the game	Oyunu sıfırla
-Close game	Oyunu kapat
 Close the game	Oyunu kapat
 Disc %1	Disk %1
 The core of %1 has no cheats.	%1 çekirdeğinde hile yok.
@@ -51,7 +44,6 @@ All of RetroArch's cheats are already here.	RetroArch hilelerinin hepsi zaten bu
 Restored 1 cheat.	1 hile geri yüklendi.
 Restored %1 cheats.	%1 hile geri yüklendi.
 Looking for cheats	Hileler aranıyor
-Add a cheat	Hile ekle
 The cheats couldn't be saved. They'll be here until the game is closed.	Hileler kaydedilemedi. Oyun kapanana kadar burada kalacaklar.
 Delete "%1"?	“%1” silinsin mi?
 Cheats you added or imported can't be restored.	Eklediğin veya içe aktardığın hileler geri yüklenemez.
@@ -74,14 +66,10 @@ Circle	Daire
 Square	Kare
 Triangle	Üçgen
 The language changes the next time NeoBandit starts.	Dil, NeoBandit bir sonraki açılışında değişir.
-App color	Uygulama rengi
-Tint the background with the app color	Arka planı uygulama rengiyle renklendir
 Start in	Başlangıç arayüzü
-Open the last game when the app starts	Uygulama açılırken son oyunu aç
 Screenshots	Ekran görüntüleri
 Folder for screenshots	Ekran görüntüsü klasörü
 Use the default folder	Varsayılan klasörü kullan
-Check now	Şimdi denetle
 Reset all settings	Tüm ayarları sıfırla
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Kontrollerin ve sistemlerin ayarları dahil tüm ayarlar varsayılana dönsün mü?\n\nOyun klasörlerin, favorilerin, oynama süren, kayıtların ve kapakların korunur.
 Games folders	Oyun klasörleri
@@ -90,28 +78,20 @@ Removing a folder here doesn't delete any file, and favorites and play time are 
 Remove	Kaldır
 Add a folder	Klasör ekle
 Choose your games folder	Oyun klasörünü seç
-Look for new games	Yeni oyun ara
 Rebuild the library	Kitaplığı yeniden oluştur
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	%1 klasöründeki ve onun içindeki klasörlerdeki oyunlar da bulunur. Sisteminin adını taşıyan klasördekiler (“PSX”, “Dreamcast”, “FBNeo”...) her zaman tanınır.
 Download it as games are shown	Oyunlar gösterildikçe indir
 Download all artwork	Tüm resimleri indir
 Downloading artwork	Resimler indiriliyor
 Download all cheats	Tüm hileleri indir
-Filter and artwork of each system	Her sistemin filtresi ve resimleri
 Filter and artwork	Filtre ve resimler
-Import saves	Kayıtları içe aktar
 The other emulator's folder, or a ZIP file	Diğer emülatörün klasörü veya bir ZIP dosyası
-Import RetroArch artwork	RetroArch resimlerini içe aktar
-BIOS files	BIOS dosyaları
 Graphics card	Ekran kartı
 Max FPS	En yüksek FPS
-Place of the FPS	FPS konumu
 %1 (not connected)	%1 (bağlı değil)
 For Nintendo DS games. They only hear it while you hold L2.	Nintendo DS oyunları için. Yalnızca L2 basılıyken duyarlar.
 Games continue from where you left them. What you save inside the game is always kept.	Oyunlar kaldığın yerden devam eder. Oyunun içinde kaydettiklerin her zaman korunur.
 Every %1 minutes	%1 dakikada bir
-While playing	Oynarken
-Other	Diğer
 Pause on focus loss	Başka pencereye geçince duraklat
 Default is the filter in Video and sound, and the artwork in Library.	Varsayılan, Görüntü ve ses bölümündeki filtre ve Kitaplık bölümündeki resimdir.
 It has none.	Hiç yok.
@@ -128,7 +108,6 @@ Automatic: not used	Otomatik: kullanılmıyor
 Automatic: player %1	Otomatik: oyuncu %1
 Keyboard	Klavye
 Buttons in games	Oyunlardaki düğmeler
-Strength	Güç
 Show them when the screen is touched	Ekrana dokunulunca göster
 Leave empty	Boş bırak
 Reset keyboard	Klavyeyi sıfırla
@@ -151,7 +130,6 @@ Answer Google's question in your browser. It needs a mouse or a keyboard.	Google
 Linked	Bağlı
 Linked to %1	%1 hesabına bağlı
 Your saves, on every device linked to the same account. It opens your browser.	Kayıtların, aynı hesaba bağlı her cihazda. Tarayıcını açar.
-Sync now	Şimdi eşitle
 Syncing: %1 of %2	Eşitleniyor: %1/%2
 Syncing	Eşitleniyor
 When the app starts, and before and after each game.	Uygulama açılırken ve her oyundan önce ve sonra.
@@ -297,7 +275,6 @@ Gamepad test	Oyun kolu denemesi
 Connect a gamepad to try it here	Burada denemek için bir oyun kolu bağla
 Keyboard %1	Klavye %1
 Your saves and settings are in this folder until it can:	O zamana kadar kayıtların ve ayarların bu klasörde:
-It starts again, as if it was turned off and on. What you haven't saved will be lost.	Kapatılıp açılmış gibi yeniden başlar. Kaydetmediklerin kaybolur.
 Grid of covers	Kapak ızgarası
 Details next to the list	Listenin yanında ayrıntılar
 The full screen UI can't be drawn on this computer. The log says why.	Tam ekran arayüzü bu bilgisayarda gösterilemiyor. Nedeni günlükte yazıyor.
@@ -433,13 +410,11 @@ The game's save isn't the autosave's: starting from the save	Oyunun kaydı otoma
 The autosave kept crashing: loading an older one	Otomatik kayıt sürekli çöküyordu: daha eskisi yükleniyor
 The autosave kept crashing: starting without it	Otomatik kayıt sürekli çöküyordu: onsuz başlanıyor
 Continuing from your autosave	Otomatik kaydından devam ediliyor
-Medium	Orta
 Same as screen	Ekranla aynı
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Sınırsız ekranı beklemez: gecikme azalır ama görüntü yırtılabilir. Hızlı ileri sarma da 60'ı aşar. Oyunun yeniden başlatılması gerekir.
 By position	Konuma göre
 Button icons	Düğme simgeleri
 Uncapped	Sınırsız
-FPS and speed	FPS ve hız
 Full screen UI (when a gamepad is on)	Tam ekran arayüzü (oyun kolu açıkken)
 Found	Bulundu
 Required	Gerekli
@@ -447,9 +422,6 @@ Recommended	Önerilir
 Optional	İsteğe bağlı
 Add folder	Klasör ekle
 Each system can have artwork of its own, in Filter and artwork.	Her sistemin kendi resmi olabilir: Filtre ve resimler.
-For every game at once	Tüm oyunlar için tek seferde
-Download artwork	Resimleri indir
-Download cheats	Hileleri indir
 Choose the folder for screenshots	Ekran görüntüsü klasörünü seç
 Screenshots folder	Ekran görüntüsü klasörü
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Kayıtların, aynı hesaba bağlı her cihazda: Android uygulamasında da var. Drive'ında NeoBandit'in görebildiği tek yer olan gizli klasöründe dururlar.
@@ -457,7 +429,6 @@ When	Ne zaman
 Answer Google's question in your browser.	Google'ın sorusunu tarayıcında yanıtla.
 Not linked.	Bağlı değil.
 Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Oyunlar kaldığın yerden devam eder. Kapalıyken baştan başlarlar; oyunun içinde kaydettiklerin her zaman korunur.
-Gamepad rumble	Oyun kolu titreşimi
 Window	Pencere
 Start games in full screen	Oyunları tam ekranda başlat
 They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	Bir tuş veya oyun kolu kullanılınca gizlenirler. Boyutları ve yerleri oyunun menüsünde: Dokunmatik kontrolleri düzenle.
@@ -483,3 +454,6 @@ By	Yapan
 For	Şunun için
 Description	Açıklama
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 daha hafiftir ve pilden tasarruf eder. Bu konsolların oyunları 60'ı geçmez (birkaçı 75'e ulaşır), hızlı ileri de en fazla 60 gösterir. Oyunun hızı asla değişmez.
+Resume	Devam Et
+Save	Kaydet
+Load	Yükle

@@ -53,7 +53,7 @@
     <string name="reset_settings_warning_message_description">NeoBandit을 기본 설정으로 초기화합니다. 저장 데이터와 상태는 유지됩니다. 즐겨찾기, 플레이 기록, 사용자 지정 이름과 커버는 삭제됩니다.</string>
     <string name="settings_title_save_sync">클라우드 저장</string>
     <string name="settings_description_save_sync">세이브 데이터를 클라우드에 백업 및 동기화합니다</string>
-    <string name="settings_save_sync_refresh">수동 동기화</string>
+    <string name="settings_save_sync_refresh">지금 동기화</string>
     <string name="settings_save_sync_refresh_description">지금 바로 수동 동기화를 수행합니다\n%1$s</string>
     <string name="settings_save_sync_enable_auto">자동 동기화</string>
     <string name="settings_save_sync_enable_auto_description">Wi-Fi에 연결되어 있을 때 게임을 종료하면 자동으로 동기화를 수행합니다</string>
@@ -69,8 +69,8 @@
     <string name="settings_save_sync_light_states_all_off">가벼운 항목 모두 끄기</string>
     <string name="game_context_menu_add_to_favorites">즐겨찾기에 추가</string>
     <string name="game_context_menu_remove_from_favorites">즐겨찾기에서 제거</string>
-    <string name="game_context_menu_resume">계속하기</string>
-    <string name="game_context_menu_restart">다시 시작</string>
+    <string name="game_context_menu_resume">플레이</string>
+    <string name="game_context_menu_restart">처음부터 다시 시작</string>
     <string name="game_context_menu_create_shortcut">홈 화면에 추가</string>
     <string name="home_notification_title">알림 사용</string>
     <string name="home_notification_message">NeoBandit이 게임 또는 배경 작업을 실행 중일 때 알림을 표시합니다.</string>
@@ -79,14 +79,14 @@
     <string name="home_microphone_action">활성화</string>
     <string name="home_empty_title">ROM 디렉토리 선택</string>
     <string name="home_empty_message">NeoBandit이 검색할 ROM 파일이 담긴 디렉토리가 필요합니다.\n이 과정은 몇 분 정도 걸립니다.</string>
-    <string name="game_menu_save">저장</string>
-    <string name="game_menu_load">불러오기</string>
+    <string name="game_menu_save">상태 저장</string>
+    <string name="game_menu_load">상태 불러오기</string>
     <string name="game_menu_restart">다시 시작</string>
-    <string name="game_menu_quit">종료</string>
+    <string name="game_menu_quit">게임 닫기</string>
     <string name="game_menu_settings">설정</string>
     <string name="game_menu_state">상태 %1$s</string>
-    <string name="game_menu_change_disk_button">디스크 변경</string>
-    <string name="game_menu_edit_touch_controls">컨트롤 변경</string>
+    <string name="game_menu_change_disk_button">디스크</string>
+    <string name="game_menu_edit_touch_controls">터치 컨트롤 편집</string>
     <string name="game_menu_mute_audio">음소거</string>
     <string name="game_menu_fast_forward">빨리 감기</string>
     <string name="game_menu_change_disk_disk">디스크 %1$s</string>
@@ -228,7 +228,7 @@
     <string name="import_source_folder">폴더</string>
     <string name="import_source_zip">ZIP 파일</string>
     <string name="import_saves_started">세이브 가져오는 중…</string>
-    <string name="import_covers_title">RetroArch 커버 이미지 가져오기</string>
+    <string name="import_covers_title">RetroArch 아트워크 가져오기</string>
     <string name="import_covers_description">RetroArch의 thumbnails 폴더에서 NeoBandit 폴더로 커버 이미지를 복사합니다</string>
     <string name="import_covers_running">커버 이미지 가져오는 중…</string>
     <string name="import_covers_result">RetroArch에서 커버 이미지 %1$d개를 가져왔습니다.</string>
@@ -499,7 +499,7 @@
     <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">NeoBandit 저장 데이터</string>
     <string name="documents_core_saves">코어 저장 데이터</string>
-    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_fps">FPS와 속도</string>
     <string name="framerate_mode_detailed">자세히</string>
     <string name="framerate_detailed_note">일부 기기에서는 모든 값을 읽을 수 없습니다.</string>
     <string name="framerate_position">위치</string>

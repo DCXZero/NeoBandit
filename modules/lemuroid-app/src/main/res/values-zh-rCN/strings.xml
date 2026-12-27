@@ -53,7 +53,7 @@
     <string name="reset_settings_warning_message_description">这会将 NeoBandit 恢复为默认设置。你的存档和即时存档会保留。收藏、游玩记录、自定义名称和封面将被清除。</string>
     <string name="settings_title_save_sync">云端保存</string>
     <string name="settings_description_save_sync">备份并同步您在云端上的存档</string>
-    <string name="settings_save_sync_refresh">手动同步</string>
+    <string name="settings_save_sync_refresh">立即同步</string>
     <string name="settings_save_sync_refresh_description">现在执行手动同步\n%1$s</string>
     <string name="settings_save_sync_enable_auto">自动同步</string>
     <string name="settings_save_sync_enable_auto_description">当连接到 Wifi 时，在游戏会话前后自动执行同步</string>
@@ -69,8 +69,8 @@
     <string name="settings_save_sync_light_states_all_off">关闭所有较小的</string>
     <string name="game_context_menu_add_to_favorites">添加到收藏</string>
     <string name="game_context_menu_remove_from_favorites">从收藏中移除</string>
-    <string name="game_context_menu_resume">继续</string>
-    <string name="game_context_menu_restart">重新开始</string>
+    <string name="game_context_menu_resume">开始游戏</string>
+    <string name="game_context_menu_restart">从头重新开始</string>
     <string name="game_context_menu_create_shortcut">添加到主屏幕</string>
     <string name="home_notification_title">开启推送</string>
     <string name="home_notification_message">NeoBandit 使用通知让您知道游戏或操作正在后台运行。</string>
@@ -79,17 +79,17 @@
     <string name="home_microphone_action">启用</string>
     <string name="home_empty_title">选择 ROM 目录</string>
     <string name="home_empty_message">NeoBandit 需要扫描一个包含 ROM 文件的目录。\n这可能需要几分钟的时间。</string>
-    <string name="game_menu_save">保存</string>
-    <string name="game_menu_load">载入</string>
+    <string name="game_menu_save">保存状态</string>
+    <string name="game_menu_load">读取状态</string>
     <string name="game_menu_restart">重新开始</string>
-    <string name="game_menu_quit">退出</string>
+    <string name="game_menu_quit">关闭游戏</string>
     <string name="game_menu_settings">设置</string>
     <string name="game_menu_state">状态 %1$s</string>
-    <string name="game_menu_change_disk_button">更换碟片</string>
-    <string name="game_menu_edit_touch_controls">编辑触控按键</string>
+    <string name="game_menu_change_disk_button">光盘</string>
+    <string name="game_menu_edit_touch_controls">编辑触摸按键</string>
     <string name="game_menu_mute_audio">静音</string>
     <string name="game_menu_fast_forward">快进</string>
-    <string name="game_menu_change_disk_disk">碟片 %1$s</string>
+    <string name="game_menu_change_disk_disk">光盘 %1$s</string>
     <string name="game_menu_tilt_sensor">倾斜传感器</string>
     <string name="game_menu_center_tilt">倾斜居中</string>
     <string name="game_menu_center_tilt_description">按你玩游戏时的姿势拿好设备再点按。游戏继续后，该姿势即为中心。</string>
@@ -226,7 +226,7 @@
     <string name="import_source_folder">文件夹</string>
     <string name="import_source_zip">ZIP 文件</string>
     <string name="import_saves_started">正在导入存档…</string>
-    <string name="import_covers_title">导入 RetroArch 封面</string>
+    <string name="import_covers_title">导入 RetroArch 的图片</string>
     <string name="import_covers_description">将 RetroArch thumbnails 文件夹中的封面复制到 NeoBandit 文件夹</string>
     <string name="import_covers_running">正在导入封面…</string>
     <string name="import_covers_result">已从 RetroArch 导入 %1$d 个封面。</string>
@@ -499,7 +499,7 @@
     <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">NeoBandit 存档</string>
     <string name="documents_core_saves">核心存档</string>
-    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_fps">FPS 和速度</string>
     <string name="framerate_mode_detailed">详细</string>
     <string name="framerate_detailed_note">部分设备不允许读取所有数值。</string>
     <string name="framerate_position">位置</string>

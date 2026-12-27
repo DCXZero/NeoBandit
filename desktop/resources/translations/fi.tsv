@@ -28,7 +28,6 @@ Removed from favorites	Poistettu suosikeista
 Desktop version	Työpöytäversio
 Close NeoBandit	Sulje NeoBandit
 This game isn't there any more	Tämä peli ei ole enää siellä
-Restart from the beginning	Aloita alusta
 Name of %1	Nimi: %1
 Artwork for %1	Kuva: %1
 This picture can't be used:	Tätä kuvaa ei voi käyttää:
@@ -37,13 +36,7 @@ Downloads	Lataukset
 Pictures	Kuvat
 Disk	Asema
 Choose this folder	Valitse tämä kansio
-Save state	Tallenna tila
-Load state	Lataa tila
-Disc	Levy
 Save a screenshot	Tallenna kuvakaappaus
-Edit touch controls	Muokkaa kosketusohjaimia
-Reset the game	Nollaa peli
-Close game	Sulje peli
 Close the game	Sulje peli
 Disc %1	Levy %1
 The core of %1 has no cheats.	Järjestelmän %1 ytimellä ei ole huijauskoodeja.
@@ -51,7 +44,6 @@ All of RetroArch's cheats are already here.	Kaikki RetroArchin huijauskoodit ova
 Restored 1 cheat.	1 huijauskoodi palautettu.
 Restored %1 cheats.	%1 huijauskoodia palautettu.
 Looking for cheats	Etsitään huijauskoodeja
-Add a cheat	Lisää huijauskoodi
 The cheats couldn't be saved. They'll be here until the game is closed.	Huijauskoodeja ei voitu tallentaa. Ne ovat täällä, kunnes peli suljetaan.
 Delete "%1"?	Poistetaanko ”%1”?
 Cheats you added or imported can't be restored.	Lisäämiäsi tai tuomiasi huijauskoodeja ei voi palauttaa.
@@ -74,14 +66,10 @@ Circle	Ympyrä
 Square	Neliö
 Triangle	Kolmio
 The language changes the next time NeoBandit starts.	Kieli vaihtuu, kun NeoBandit seuraavan kerran käynnistyy.
-App color	Sovelluksen väri
-Tint the background with the app color	Sävytä tausta sovelluksen värillä
 Start in	Käynnistystila
-Open the last game when the app starts	Avaa viimeisin peli, kun sovellus käynnistyy
 Screenshots	Kuvakaappaukset
 Folder for screenshots	Kuvakaappausten kansio
 Use the default folder	Käytä oletuskansiota
-Check now	Tarkista nyt
 Reset all settings	Palauta kaikki asetukset
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Palautetaanko kaikki asetukset oletuksiin, myös ohjainten ja järjestelmien?\n\nPelikansiot, suosikit, peliaika, tallennukset ja kansikuvat säilyvät.
 Games folders	Pelikansiot
@@ -90,28 +78,20 @@ Removing a folder here doesn't delete any file, and favorites and play time are 
 Remove	Poista luettelosta
 Add a folder	Lisää kansio
 Choose your games folder	Valitse pelikansiosi
-Look for new games	Etsi uusia pelejä
 Rebuild the library	Rakenna kirjasto uudelleen
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Myös kansion %1 ja sen alikansioiden pelit löytyvät. Järjestelmänsä nimisessä kansiossa (”PSX”, ”Dreamcast”, ”FBNeo”...) olevat tunnistetaan aina.
 Download it as games are shown	Lataa ne, kun pelejä näytetään
 Download all artwork	Lataa kaikki kuvat
 Downloading artwork	Ladataan kuvia
 Download all cheats	Lataa kaikki huijauskoodit
-Filter and artwork of each system	Järjestelmäkohtainen suodatin ja kuvat
 Filter and artwork	Suodatin ja kuvat
-Import saves	Tuo tallennuksia
 The other emulator's folder, or a ZIP file	Toisen emulaattorin kansio tai ZIP-tiedosto
-Import RetroArch artwork	Tuo kuvat RetroArchista
-BIOS files	BIOS-tiedostot
 Graphics card	Näytönohjain
 Max FPS	Suurin FPS
-Place of the FPS	FPS:n paikka
 %1 (not connected)	%1 (ei yhdistetty)
 For Nintendo DS games. They only hear it while you hold L2.	Nintendo DS -peleille. Ne kuulevat sen vain, kun pidät L2:ta painettuna.
 Games continue from where you left them. What you save inside the game is always kept.	Pelit jatkuvat siitä, mihin jäit. Pelin sisällä tallentamasi säilyy aina.
 Every %1 minutes	%1 minuutin välein
-While playing	Pelin aikana
-Other	Muut
 Pause on focus loss	Tauko, kun ikkuna vaihtuu
 Default is the filter in Video and sound, and the artwork in Library.	Oletus on kohdan Kuva ja ääni suodatin ja Kirjaston kuva.
 It has none.	Sillä ei ole niitä.
@@ -128,7 +108,6 @@ Automatic: not used	Automaattinen: ei käytössä
 Automatic: player %1	Automaattinen: pelaaja %1
 Keyboard	Näppäimistö
 Buttons in games	Painikkeet peleissä
-Strength	Voimakkuus
 Show them when the screen is touched	Näytä, kun näyttöä kosketetaan
 Leave empty	Jätä tyhjäksi
 Reset keyboard	Palauta näppäimistö
@@ -151,7 +130,6 @@ Answer Google's question in your browser. It needs a mouse or a keyboard.	Vastaa
 Linked	Linkitetty
 Linked to %1	Linkitetty tiliin %1
 Your saves, on every device linked to the same account. It opens your browser.	Tallennuksesi jokaisella laitteella, joka on linkitetty samaan tiliin. Avaa selaimesi.
-Sync now	Synkronoi nyt
 Syncing: %1 of %2	Synkronoidaan: %1/%2
 Syncing	Synkronoidaan
 When the app starts, and before and after each game.	Kun sovellus käynnistyy sekä ennen jokaista peliä ja sen jälkeen.
@@ -297,7 +275,6 @@ Gamepad test	Ohjaimen testi
 Connect a gamepad to try it here	Yhdistä ohjain kokeillaksesi sitä täällä
 Keyboard %1	Näppäimistö %1
 Your saves and settings are in this folder until it can:	Siihen asti tallennuksesi ja asetuksesi ovat tässä kansiossa:
-It starts again, as if it was turned off and on. What you haven't saved will be lost.	Se alkaa alusta, kuin se olisi sammutettu ja käynnistetty. Tallentamaton menetetään.
 Grid of covers	Kansikuvaruudukko
 Details next to the list	Tiedot luettelon vieressä
 The full screen UI can't be drawn on this computer. The log says why.	Koko näytön käyttöliittymää ei voi näyttää tällä tietokoneella. Syy on lokissa.
@@ -433,13 +410,11 @@ The game's save isn't the autosave's: starting from the save	Pelin tallennus ei 
 The autosave kept crashing: loading an older one	Automaattitallennus kaatui toistuvasti: ladataan vanhempi
 The autosave kept crashing: starting without it	Automaattitallennus kaatui toistuvasti: aloitetaan ilman sitä
 Continuing from your autosave	Jatketaan automaattitallennuksesta
-Medium	Keskitaso
 Same as screen	Sama kuin näyttö
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Rajoittamaton ei odota näyttöä: vähemmän viivettä, mutta kuva voi repeillä. Myös pikakelaus ylittää 60. Peli on käynnistettävä uudelleen.
 By position	Sijainnin mukaan
 Button icons	Painikkeiden kuvakkeet
 Uncapped	Rajoittamaton
-FPS and speed	FPS ja nopeus
 Full screen UI (when a gamepad is on)	Koko näytön käyttöliittymä (kun ohjain on päällä)
 Found	Löytyi
 Required	Pakollinen
@@ -447,9 +422,6 @@ Recommended	Suositeltu
 Optional	Valinnainen
 Add folder	Lisää kansio
 Each system can have artwork of its own, in Filter and artwork.	Jokaisella järjestelmällä voi olla oma kuvansa kohdassa Suodatin ja kuvat.
-For every game at once	Kaikille peleille kerralla
-Download artwork	Lataa kuvat
-Download cheats	Lataa huijauskoodit
 Choose the folder for screenshots	Valitse kansio kuvakaappauksille
 Screenshots folder	Kuvakaappauskansio
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Tallennuksesi jokaisella laitteella, joka on linkitetty samaan tiliin: myös Android-sovelluksella on ne. Ne ovat Drivesi piilotetussa NeoBandit-kansiossa, ainoassa jonka se näkee.
@@ -457,7 +429,6 @@ When	Milloin
 Answer Google's question in your browser.	Vastaa Googlen kysymykseen selaimessasi.
 Not linked.	Ei linkitetty.
 Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Pelit jatkuvat siitä, mihin jäit. Pois päältä ne alkavat alusta; pelin sisällä tallentamasi säilyy aina.
-Gamepad rumble	Ohjaimen värinä
 Window	Ikkuna
 Start games in full screen	Käynnistä pelit koko näytössä
 They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	Ne piiloutuvat, kun näppäintä tai ohjainta käytetään. Niiden koko ja paikka ovat pelin valikossa, Muokkaa kosketusohjaimia.
@@ -483,3 +454,6 @@ By	Tekijä
 For	Kohde
 Description	Kuvaus
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 on kevyempi ja säästää akkua. Näiden konsolien pelit eivät ylitä 60:tä (muutama yltää 75:een), ja pikakelaus näyttää enintään 60. Pelin nopeus ei koskaan muutu.
+Resume	Jatka
+Save	Tallenna
+Load	Lataa

@@ -28,7 +28,6 @@ Removed from favorites	أُزيلت من المفضلة
 Desktop version	إصدار سطح المكتب
 Close NeoBandit	إغلاق NeoBandit
 This game isn't there any more	لم تعد هذه اللعبة موجودة هناك
-Restart from the beginning	البدء من جديد
 Name of %1	اسم %1
 Artwork for %1	صورة %1
 This picture can't be used:	لا يمكن استخدام هذه الصورة:
@@ -37,13 +36,7 @@ Downloads	التنزيلات
 Pictures	الصور
 Disk	القرص
 Choose this folder	اختيار هذا المجلد
-Save state	حفظ الحالة
-Load state	تحميل الحالة
-Disc	القرص
 Save a screenshot	حفظ لقطة شاشة
-Edit touch controls	تعديل أزرار اللمس
-Reset the game	إعادة تشغيل اللعبة
-Close game	إغلاق اللعبة
 Close the game	إغلاق اللعبة
 Disc %1	القرص %1
 The core of %1 has no cheats.	نواة %1 ليس لها أكواد غش.
@@ -51,7 +44,6 @@ All of RetroArch's cheats are already here.	كل أكواد RetroArch موجود
 Restored 1 cheat.	استُعيد كود واحد.
 Restored %1 cheats.	الأكواد المستعادة: %1.
 Looking for cheats	جارٍ البحث عن أكواد الغش
-Add a cheat	إضافة كود غش
 The cheats couldn't be saved. They'll be here until the game is closed.	تعذر حفظ أكواد الغش. ستبقى هنا حتى تُغلق اللعبة.
 Delete "%1"?	حذف "%1"؟
 Cheats you added or imported can't be restored.	لا يمكن استعادة الأكواد التي أضفتها أو استوردتها.
@@ -74,14 +66,10 @@ Circle	دائرة
 Square	مربع
 Triangle	مثلث
 The language changes the next time NeoBandit starts.	تتغير اللغة عند التشغيل القادم لـ NeoBandit.
-App color	لون التطبيق
-Tint the background with the app color	تلوين الخلفية بلون التطبيق
 Start in	البدء في
-Open the last game when the app starts	فتح آخر لعبة عند بدء التطبيق
 Screenshots	لقطات الشاشة
 Folder for screenshots	مجلد لقطات الشاشة
 Use the default folder	استخدام المجلد الافتراضي
-Check now	التحقق الآن
 Reset all settings	إعادة ضبط كل الإعدادات
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	إعادة كل الإعدادات إلى قيمها الافتراضية، بما فيها إعدادات التحكم والأنظمة؟\n\nتبقى مجلدات ألعابك والمفضلة ووقت اللعب والحفظ والأغلفة.
 Games folders	مجلدات الألعاب
@@ -90,28 +78,20 @@ Removing a folder here doesn't delete any file, and favorites and play time are 
 Remove	إزالة
 Add a folder	إضافة مجلد
 Choose your games folder	اختر مجلد ألعابك
-Look for new games	البحث عن ألعاب جديدة
 Rebuild the library	إعادة بناء المكتبة
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	يُعثر أيضًا على الألعاب في %1 وفي المجلدات داخله. الألعاب في مجلد باسم نظامها ("PSX"، "Dreamcast"، "FBNeo"...) تُعرف دائمًا.
 Download it as games are shown	تنزيلها عند عرض الألعاب
 Download all artwork	تنزيل كل الصور
 Downloading artwork	جارٍ تنزيل الصور
 Download all cheats	تنزيل كل أكواد الغش
-Filter and artwork of each system	الفلتر والصور لكل نظام
 Filter and artwork	الفلتر والصور
-Import saves	استيراد الحفظ
 The other emulator's folder, or a ZIP file	مجلد المحاكي الآخر، أو ملف ZIP
-Import RetroArch artwork	استيراد صور RetroArch
-BIOS files	ملفات BIOS
 Graphics card	بطاقة الرسوميات
 Max FPS	أقصى FPS
-Place of the FPS	موضع FPS
 %1 (not connected)	%1 (غير متصل)
 For Nintendo DS games. They only hear it while you hold L2.	لألعاب Nintendo DS. لا تسمعه إلا أثناء الضغط المطول على L2.
 Games continue from where you left them. What you save inside the game is always kept.	تتابع الألعاب من حيث توقفت. ما تحفظه داخل اللعبة يبقى دائمًا.
 Every %1 minutes	كل %1 دقيقة
-While playing	أثناء اللعب
-Other	أخرى
 Pause on focus loss	إيقاف مؤقت عند الانتقال إلى نافذة أخرى
 Default is the filter in Video and sound, and the artwork in Library.	الافتراضي هو الفلتر في الصورة والصوت، والصورة في المكتبة.
 It has none.	ليس له أي منها.
@@ -128,7 +108,6 @@ Automatic: not used	تلقائي: غير مستخدم
 Automatic: player %1	تلقائي: اللاعب %1
 Keyboard	لوحة المفاتيح
 Buttons in games	الأزرار في الألعاب
-Strength	القوة
 Show them when the screen is touched	إظهارها عند لمس الشاشة
 Leave empty	تركه فارغًا
 Reset keyboard	إعادة ضبط لوحة المفاتيح
@@ -151,7 +130,6 @@ Answer Google's question in your browser. It needs a mouse or a keyboard.	أجب
 Linked	مرتبط
 Linked to %1	مرتبط بـ %1
 Your saves, on every device linked to the same account. It opens your browser.	ملفات حفظك على كل جهاز مرتبط بالحساب نفسه. يفتح متصفحك.
-Sync now	مزامنة الآن
 Syncing: %1 of %2	جارٍ المزامنة: %1 من %2
 Syncing	جارٍ المزامنة
 When the app starts, and before and after each game.	عند بدء التطبيق، وقبل كل لعبة وبعدها.
@@ -297,7 +275,6 @@ Gamepad test	اختبار يد التحكم
 Connect a gamepad to try it here	صِل يد تحكم لتجربتها هنا
 Keyboard %1	لوحة المفاتيح %1
 Your saves and settings are in this folder until it can:	حتى ذلك الحين، ملفات حفظك وإعداداتك في هذا المجلد:
-It starts again, as if it was turned off and on. What you haven't saved will be lost.	تبدأ من جديد، كأنها أُطفئت وشُغّلت. ما لم تحفظه سيضيع.
 Grid of covers	شبكة الأغلفة
 Details next to the list	التفاصيل بجانب القائمة
 The full screen UI can't be drawn on this computer. The log says why.	لا يمكن عرض واجهة ملء الشاشة على هذا الحاسوب. السجل يوضح السبب.
@@ -433,13 +410,11 @@ The game's save isn't the autosave's: starting from the save	حفظ اللعبة
 The autosave kept crashing: loading an older one	استمر تعطل الحفظ التلقائي: يُحمّل حفظ أقدم
 The autosave kept crashing: starting without it	استمر تعطل الحفظ التلقائي: يبدأ بدونه
 Continuing from your autosave	المتابعة من حفظك التلقائي
-Medium	متوسط
 Same as screen	مثل الشاشة
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	«بلا حد» لا ينتظر الشاشة: تأخير أقل، لكن الصورة قد تتقطع. التسريع يتجاوز 60 أيضًا. يتطلب إعادة تشغيل اللعبة.
 By position	حسب الموضع
 Button icons	أيقونات الأزرار
 Uncapped	بلا حد
-FPS and speed	FPS والسرعة
 Full screen UI (when a gamepad is on)	واجهة ملء الشاشة (عند تشغيل يد تحكم)
 Found	موجود
 Required	مطلوب
@@ -447,9 +422,6 @@ Recommended	موصى به
 Optional	اختياري
 Add folder	إضافة مجلد
 Each system can have artwork of its own, in Filter and artwork.	يمكن أن يكون لكل نظام صورته الخاصة، في الفلتر والصور.
-For every game at once	لكل الألعاب دفعة واحدة
-Download artwork	تنزيل الصور
-Download cheats	تنزيل أكواد الغش
 Choose the folder for screenshots	اختر مجلد لقطات الشاشة
 Screenshots folder	مجلد لقطات الشاشة
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	ملفات حفظك على كل جهاز مرتبط بالحساب نفسه: تطبيق Android لديه أيضًا. هي في مجلد مخفي لـ NeoBandit في Drive الخاص بك، وهو الوحيد الذي يراه.
@@ -457,7 +429,6 @@ When	متى
 Answer Google's question in your browser.	أجب عن سؤال Google في متصفحك.
 Not linked.	غير مرتبط.
 Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	تتابع الألعاب من حيث توقفت. عند الإيقاف تبدأ من البداية؛ وما تحفظه داخل اللعبة يبقى دائمًا.
-Gamepad rumble	اهتزاز يد التحكم
 Window	النافذة
 Start games in full screen	بدء الألعاب في ملء الشاشة
 They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	تختفي عند استخدام مفتاح أو يد تحكم. حجمها وموضعها في قائمة اللعبة، تعديل أزرار اللمس.
@@ -483,3 +454,6 @@ By	من
 For	لـ
 Description	الوصف
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 أخف ويوفر البطارية. ألعاب هذه الأجهزة لا تتجاوز 60 (قليل منها يبلغ 75)، والتسريع يعرض 60 كحد أقصى. سرعة اللعبة لا تتغير أبدًا.
+Resume	استئناف
+Save	حفظ
+Load	تحميل

@@ -587,7 +587,9 @@ void Ui::drawRow(const Box& box, const Row& row, bool focus) {
     } else if (row.kind == Row::Kind::Slider) {
         const auto number = std::to_string(row.chosen) + row.unit;
         canvas.text(right, middle, number, {.size = 15, .color = quiet, .side = Side::Right});
-        const Box bar {right - 72 - 180, middle - 2.5f, 180, 5};
+        // Shorter in the menu, for the name to fit.
+        const float wide = std::clamp(right - 72 - 14 - x - canvas.measure(row.text, 16, true) - 2, 50.0f, 180.0f);
+        const Box bar {right - 72 - wide, middle - 2.5f, wide, 5};
         const float part = row.most > row.least ? float(row.chosen - row.least) / float(row.most - row.least) : 0;
         canvas.fill(bar, focus ? 0x50ffffff : solid(look.dark ? 0x555555 : 0xc0c0c0), 2.5f);
         canvas.fill({bar.x, bar.y, bar.w * part, bar.h}, focus ? look.onBase : look.accent, 2.5f);

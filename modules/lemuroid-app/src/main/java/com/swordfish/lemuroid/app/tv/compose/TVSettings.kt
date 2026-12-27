@@ -50,6 +50,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Timer
@@ -363,6 +364,14 @@ private fun LazyListScope.settingsRows(
                     icon = Icons.Filled.Download,
                 )
             }
+            item("bios") {
+                TVListRow(
+                    stringResource(R.string.settings_title_display_bios_info),
+                    { actions.openSettings(MainRoute.SETTINGS_BIOS) },
+                    supporting = stringResource(R.string.settings_description_display_bios_info),
+                    icon = Icons.Filled.Memory,
+                )
+            }
             item("artwork") {
                 val state =
                     indexPreferenceState(
@@ -396,7 +405,6 @@ private fun LazyListScope.settingsRows(
                     trailing = { RowValue(filterNames.getOrNull(filter.value).orEmpty()) },
                 )
             }
-            item("volume") { VolumeRow() }
             item("fps") {
                 // Off, FPS or Detailed, with a note on values devices don't let apps read.
                 val context = LocalContext.current
@@ -436,6 +444,7 @@ private fun LazyListScope.settingsRows(
                     onChoice,
                 ) { api.value = it }
             }
+            item("volume") { VolumeRow() }
         }
 
         TVSettingsCategory.GAMES -> {
@@ -478,6 +487,14 @@ private fun LazyListScope.settingsRows(
                     onChoice,
                 ) { state.value = it }
             }
+            item("cores") {
+                TVListRow(
+                    stringResource(R.string.settings_title_core_settings),
+                    { actions.openSettings(MainRoute.SETTINGS_CORES) },
+                    supporting = stringResource(R.string.settings_description_core_settings),
+                    icon = Icons.Filled.Settings,
+                )
+            }
         }
 
         TVSettingsCategory.CONTROLS -> {
@@ -511,7 +528,7 @@ private fun LazyListScope.settingsRows(
                 item("sync") {
                     // Never disabled (a disabled row drops the focus): ignored while work is running.
                     TVListRow(
-                        stringResource(R.string.save_sync),
+                        stringResource(R.string.settings_save_sync_refresh),
                         { if (!home.indexInProgress) SaveSyncWork.enqueueManualWork(actions.appContext) },
                         icon = Icons.Filled.CloudSync,
                     )

@@ -28,7 +28,6 @@ Removed from favorites	Rimosso dai preferiti
 Desktop version	Versione desktop
 Close NeoBandit	Chiudi NeoBandit
 This game isn't there any more	Questo gioco non c'è più
-Restart from the beginning	Ricomincia dall'inizio
 Name of %1	Nome di %1
 Artwork for %1	Immagine di %1
 This picture can't be used:	Questa immagine non può essere usata:
@@ -37,13 +36,7 @@ Downloads	Download
 Pictures	Immagini
 Disk	Disco
 Choose this folder	Scegli questa cartella
-Save state	Salva stato
-Load state	Carica stato
-Disc	Disco
 Save a screenshot	Salva uno screenshot
-Edit touch controls	Modifica controlli touch
-Reset the game	Riavvia il gioco
-Close game	Chiudi gioco
 Close the game	Chiudi il gioco
 Disc %1	Disco %1
 The core of %1 has no cheats.	Il core di %1 non ha trucchi.
@@ -51,7 +44,6 @@ All of RetroArch's cheats are already here.	Tutti i trucchi di RetroArch sono gi
 Restored 1 cheat.	1 trucco ripristinato.
 Restored %1 cheats.	%1 trucchi ripristinati.
 Looking for cheats	Ricerca dei trucchi
-Add a cheat	Aggiungi un trucco
 The cheats couldn't be saved. They'll be here until the game is closed.	Non è stato possibile salvare i trucchi. Resteranno qui finché il gioco non viene chiuso.
 Delete "%1"?	Eliminare "%1"?
 Cheats you added or imported can't be restored.	I trucchi che hai aggiunto o importato non possono essere ripristinati.
@@ -74,14 +66,10 @@ Circle	Cerchio
 Square	Quadrato
 Triangle	Triangolo
 The language changes the next time NeoBandit starts.	La lingua cambia al prossimo avvio di NeoBandit.
-App color	Colore dell'app
-Tint the background with the app color	Colora lo sfondo con il colore dell'app
 Start in	Avvia in
-Open the last game when the app starts	Apri l'ultimo gioco all'avvio dell'app
 Screenshots	Screenshot
 Folder for screenshots	Cartella degli screenshot
 Use the default folder	Usa la cartella predefinita
-Check now	Controlla ora
 Reset all settings	Ripristina tutte le impostazioni
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Riportare tutte le impostazioni ai valori predefiniti, comprese quelle dei controlli e dei sistemi?\n\nLe cartelle dei giochi, i preferiti, il tempo di gioco, i salvataggi e le copertine restano.
 Games folders	Cartelle dei giochi
@@ -90,28 +78,20 @@ Removing a folder here doesn't delete any file, and favorites and play time are 
 Remove	Rimuovi
 Add a folder	Aggiungi una cartella
 Choose your games folder	Scegli la cartella dei giochi
-Look for new games	Cerca nuovi giochi
 Rebuild the library	Ricostruisci la libreria
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Vengono trovati anche i giochi in %1 e nelle cartelle al loro interno. Quelli in una cartella con il nome del loro sistema ("PSX", "Dreamcast", "FBNeo"...) sono sempre riconosciuti.
 Download it as games are shown	Scaricale quando i giochi vengono mostrati
 Download all artwork	Scarica tutte le immagini
 Downloading artwork	Download delle immagini
 Download all cheats	Scarica tutti i trucchi
-Filter and artwork of each system	Filtro e immagini di ogni sistema
 Filter and artwork	Filtro e immagini
-Import saves	Importa salvataggi
 The other emulator's folder, or a ZIP file	La cartella dell'altro emulatore, o un file ZIP
-Import RetroArch artwork	Importa le immagini di RetroArch
-BIOS files	File BIOS
 Graphics card	Scheda grafica
 Max FPS	FPS massimi
-Place of the FPS	Posizione degli FPS
 %1 (not connected)	%1 (non collegato)
 For Nintendo DS games. They only hear it while you hold L2.	Per i giochi Nintendo DS. Lo sentono solo mentre tieni premuto L2.
 Games continue from where you left them. What you save inside the game is always kept.	I giochi riprendono da dove li hai lasciati. Quello che salvi nel gioco resta sempre.
 Every %1 minutes	Ogni %1 minuti
-While playing	Durante il gioco
-Other	Altro
 Pause on focus loss	Pausa quando si cambia finestra
 Default is the filter in Video and sound, and the artwork in Library.	Predefinito è il filtro in Video e audio, e l'immagine in Libreria.
 It has none.	Non ne ha.
@@ -128,7 +108,6 @@ Automatic: not used	Automatico: non usato
 Automatic: player %1	Automatico: giocatore %1
 Keyboard	Tastiera
 Buttons in games	Pulsanti nei giochi
-Strength	Intensità
 Show them when the screen is touched	Mostrali quando si tocca lo schermo
 Leave empty	Lascia vuoto
 Reset keyboard	Ripristina tastiera
@@ -151,7 +130,6 @@ Answer Google's question in your browser. It needs a mouse or a keyboard.	Rispon
 Linked	Collegato
 Linked to %1	Collegato a %1
 Your saves, on every device linked to the same account. It opens your browser.	I tuoi salvataggi, su ogni dispositivo collegato allo stesso account. Apre il browser.
-Sync now	Sincronizza ora
 Syncing: %1 of %2	Sincronizzazione: %1 di %2
 Syncing	Sincronizzazione
 When the app starts, and before and after each game.	All'avvio dell'app, e prima e dopo ogni gioco.
@@ -297,7 +275,6 @@ Gamepad test	Prova del controller
 Connect a gamepad to try it here	Collega un controller per provarlo qui
 Keyboard %1	Tastiera %1
 Your saves and settings are in this folder until it can:	Fino ad allora, i tuoi salvataggi e le impostazioni sono in questa cartella:
-It starts again, as if it was turned off and on. What you haven't saved will be lost.	Ricomincia, come se fosse stato spento e riacceso. Quello che non hai salvato andrà perso.
 Grid of covers	Griglia di copertine
 Details next to the list	Dettagli accanto all'elenco
 The full screen UI can't be drawn on this computer. The log says why.	L'interfaccia a schermo intero non può essere mostrata su questo computer. Il registro dice perché.
@@ -433,13 +410,11 @@ The game's save isn't the autosave's: starting from the save	Il salvataggio del 
 The autosave kept crashing: loading an older one	Il salvataggio automatico continuava a bloccarsi: ne viene caricato uno precedente
 The autosave kept crashing: starting without it	Il salvataggio automatico continuava a bloccarsi: si parte senza
 Continuing from your autosave	Si riprende dal salvataggio automatico
-Medium	Media
 Same as screen	Come lo schermo
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Illimitato non aspetta lo schermo: meno ritardo, ma l'immagine può spezzarsi. Anche l'avanzamento rapido supera 60. Il gioco va riavviato.
 By position	Per posizione
 Button icons	Icone dei pulsanti
 Uncapped	Illimitato
-FPS and speed	FPS e velocità
 Full screen UI (when a gamepad is on)	Interfaccia a schermo intero (quando un controller è acceso)
 Found	Trovato
 Required	Richiesto
@@ -447,9 +422,6 @@ Recommended	Consigliato
 Optional	Facoltativo
 Add folder	Aggiungi cartella
 Each system can have artwork of its own, in Filter and artwork.	Ogni sistema può avere la propria immagine, in Filtro e immagini.
-For every game at once	Per tutti i giochi insieme
-Download artwork	Scarica immagini
-Download cheats	Scarica trucchi
 Choose the folder for screenshots	Scegli la cartella per gli screenshot
 Screenshots folder	Cartella degli screenshot
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	I tuoi salvataggi, su ogni dispositivo collegato allo stesso account: li ha anche l'app Android. Sono in una cartella nascosta di NeoBandit nel tuo Drive, l'unica che può vedere.
@@ -457,7 +429,6 @@ When	Quando
 Answer Google's question in your browser.	Rispondi alla domanda di Google nel browser.
 Not linked.	Non collegato.
 Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	I giochi riprendono da dove li hai lasciati. Se disattivato, ricominciano dall'inizio; quello che salvi nel gioco resta sempre.
-Gamepad rumble	Vibrazione del controller
 Window	Finestra
 Start games in full screen	Avvia i giochi a schermo intero
 They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	Si nascondono quando si usa un tasto o un controller. Dimensione e posizione sono nel menu del gioco, Modifica controlli touch.
@@ -483,3 +454,6 @@ By	Di
 For	Per
 Description	Descrizione
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 è più leggero e risparmia batteria. I giochi di queste console non superano 60 (alcuni arrivano a 75), e l'avanti veloce ne mostra al massimo 60. La velocità del gioco non cambia mai.
+Resume	Riprendi
+Save	Salva
+Load	Carica

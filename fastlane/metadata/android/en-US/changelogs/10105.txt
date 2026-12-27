@@ -8,6 +8,6 @@
 - Turbo buttons remembered for each game
 - Favorites and play time kept when changing folder
 - Better cheats: import GameHacking.org files
-- More covers found
+- ROM hack patches
 - New settings and in-game menu
 - Many fixes

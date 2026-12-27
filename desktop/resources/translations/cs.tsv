@@ -28,7 +28,6 @@ Removed from favorites	Odebráno z oblíbených
 Desktop version	Verze pro počítač
 Close NeoBandit	Zavřít NeoBandit
 This game isn't there any more	Tato hra už tam není
-Restart from the beginning	Začít od začátku
 Name of %1	Název: %1
 Artwork for %1	Obrázek: %1
 This picture can't be used:	Tento obrázek nelze použít:
@@ -37,13 +36,7 @@ Downloads	Stažené
 Pictures	Obrázky
 Disk	Disk
 Choose this folder	Vybrat tuto složku
-Save state	Uložit stav
-Load state	Načíst stav
-Disc	Disk
 Save a screenshot	Uložit snímek obrazovky
-Edit touch controls	Upravit dotykové ovládání
-Reset the game	Resetovat hru
-Close game	Zavřít hru
 Close the game	Zavřít hru
 Disc %1	Disk %1
 The core of %1 has no cheats.	Jádro systému %1 nemá cheaty.
@@ -51,7 +44,6 @@ All of RetroArch's cheats are already here.	Všechny cheaty z RetroArch už tu j
 Restored 1 cheat.	Obnoven 1 cheat.
 Restored %1 cheats.	Obnovené cheaty: %1.
 Looking for cheats	Hledání cheatů
-Add a cheat	Přidat cheat
 The cheats couldn't be saved. They'll be here until the game is closed.	Cheaty se nepodařilo uložit. Zůstanou tu do zavření hry.
 Delete "%1"?	Smazat „%1“?
 Cheats you added or imported can't be restored.	Cheaty, které jste přidali nebo importovali, nelze obnovit.
@@ -74,14 +66,10 @@ Circle	Kolečko
 Square	Čtverec
 Triangle	Trojúhelník
 The language changes the next time NeoBandit starts.	Jazyk se změní při příštím spuštění NeoBandit.
-App color	Barva aplikace
-Tint the background with the app color	Zabarvit pozadí barvou aplikace
 Start in	Spustit v
-Open the last game when the app starts	Při spuštění aplikace otevřít poslední hru
 Screenshots	Snímky obrazovky
 Folder for screenshots	Složka pro snímky obrazovky
 Use the default folder	Použít výchozí složku
-Check now	Zkontrolovat nyní
 Reset all settings	Obnovit všechna nastavení
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Vrátit všechna nastavení na výchozí, včetně ovládání a systémů?\n\nVaše složky s hrami, oblíbené, herní čas, uložené pozice a obaly zůstanou zachovány.
 Games folders	Složky s hrami
@@ -90,28 +78,20 @@ Removing a folder here doesn't delete any file, and favorites and play time are 
 Remove	Odebrat
 Add a folder	Přidat složku
 Choose your games folder	Vyberte složku s hrami
-Look for new games	Vyhledat nové hry
 Rebuild the library	Znovu sestavit knihovnu
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Hry v %1 a ve složkách uvnitř se najdou také. Ty ve složce s názvem svého systému („PSX“, „Dreamcast“, „FBNeo“...) se vždy rozpoznají.
 Download it as games are shown	Stahovat při zobrazení her
 Download all artwork	Stáhnout všechny obrázky
 Downloading artwork	Stahování obrázků
 Download all cheats	Stáhnout všechny cheaty
-Filter and artwork of each system	Filtr a obrázky každého systému
 Filter and artwork	Filtr a obrázky
-Import saves	Importovat uložené pozice
 The other emulator's folder, or a ZIP file	Složka jiného emulátoru nebo soubor ZIP
-Import RetroArch artwork	Importovat obrázky z RetroArch
-BIOS files	Soubory BIOS
 Graphics card	Grafická karta
 Max FPS	Max. FPS
-Place of the FPS	Umístění FPS
 %1 (not connected)	%1 (nepřipojeno)
 For Nintendo DS games. They only hear it while you hold L2.	Pro hry Nintendo DS. Slyší ho, jen když držíte L2.
 Games continue from where you left them. What you save inside the game is always kept.	Hry pokračují tam, kde jste skončili. Co uložíte přímo ve hře, se vždy zachová.
 Every %1 minutes	Každých %1 min
-While playing	Při hraní
-Other	Ostatní
 Pause on focus loss	Pozastavit při přepnutí okna
 Default is the filter in Video and sound, and the artwork in Library.	Výchozí je filtr v Obraz a zvuk a obrázek v Knihovně.
 It has none.	Nemá žádná.
@@ -128,7 +108,6 @@ Automatic: not used	Automaticky: nepoužito
 Automatic: player %1	Automaticky: hráč %1
 Keyboard	Klávesnice
 Buttons in games	Tlačítka ve hrách
-Strength	Síla
 Show them when the screen is touched	Zobrazit při dotyku obrazovky
 Leave empty	Nechat prázdné
 Reset keyboard	Obnovit klávesnici
@@ -151,7 +130,6 @@ Answer Google's question in your browser. It needs a mouse or a keyboard.	Odpov�
 Linked	Propojeno
 Linked to %1	Propojeno s %1
 Your saves, on every device linked to the same account. It opens your browser.	Vaše uložené pozice na každém zařízení propojeném se stejným účtem. Otevře se prohlížeč.
-Sync now	Synchronizovat nyní
 Syncing: %1 of %2	Synchronizace: %1 z %2
 Syncing	Synchronizace
 When the app starts, and before and after each game.	Při spuštění aplikace a před každou hrou i po ní.
@@ -297,7 +275,6 @@ Gamepad test	Test ovladače
 Connect a gamepad to try it here	Připojte ovladač a vyzkoušejte ho zde
 Keyboard %1	Klávesnice %1
 Your saves and settings are in this folder until it can:	Do té doby jsou vaše uložené pozice a nastavení v této složce:
-It starts again, as if it was turned off and on. What you haven't saved will be lost.	Začne znovu, jako by se vypnula a zapnula. Co jste neuložili, bude ztraceno.
 Grid of covers	Mřížka obalů
 Details next to the list	Podrobnosti vedle seznamu
 The full screen UI can't be drawn on this computer. The log says why.	Celoobrazovkové rozhraní nelze na tomto počítači zobrazit. Důvod je v protokolu.
@@ -433,13 +410,11 @@ The game's save isn't the autosave's: starting from the save	Uložená pozice hr
 The autosave kept crashing: loading an older one	Automatické uložení stále padalo: načítá se starší
 The autosave kept crashing: starting without it	Automatické uložení stále padalo: spouští se bez něj
 Continuing from your autosave	Pokračuje se z automatického uložení
-Medium	Střední
 Same as screen	Jako obrazovka
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Bez omezení se nečeká na obrazovku: menší zpoždění, ale obraz se může trhat. I zrychlení překročí 60. Vyžaduje restart hry.
 By position	Podle polohy
 Button icons	Ikony tlačítek
 Uncapped	Bez omezení
-FPS and speed	FPS a rychlost
 Full screen UI (when a gamepad is on)	Celoobrazovkové rozhraní (když je zapnutý ovladač)
 Found	Nalezen
 Required	Vyžadován
@@ -447,9 +422,6 @@ Recommended	Doporučen
 Optional	Volitelný
 Add folder	Přidat složku
 Each system can have artwork of its own, in Filter and artwork.	Každý systém může mít vlastní obrázek, ve Filtr a obrázky.
-For every game at once	Pro všechny hry najednou
-Download artwork	Stáhnout obrázky
-Download cheats	Stáhnout cheaty
 Choose the folder for screenshots	Vyberte složku pro snímky obrazovky
 Screenshots folder	Složka snímků obrazovky
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Vaše uložené pozice na každém zařízení propojeném se stejným účtem: má je i aplikace pro Android. Jsou ve skryté složce NeoBandit na vašem Disku, jediné, kterou aplikace vidí.
@@ -457,7 +429,6 @@ When	Kdy
 Answer Google's question in your browser.	Odpovězte na dotaz Googlu v prohlížeči.
 Not linked.	Nepropojeno.
 Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Hry pokračují tam, kde jste skončili. Po vypnutí začínají od začátku; co uložíte přímo ve hře, se vždy zachová.
-Gamepad rumble	Vibrace ovladače
 Window	Okno
 Start games in full screen	Spouštět hry na celou obrazovku
 They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	Skryjí se, když použijete klávesu nebo ovladač. Velikost a umístění jsou v nabídce hry, Upravit dotykové ovládání.
@@ -483,3 +454,6 @@ By	Autor
 For	Pro
 Description	Popis
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 je lehčí a šetří baterii. Hry pro tyto konzole nepřesahují 60 (několik dosáhne 75) a rychle vpřed ukáže nejvýše 60. Rychlost hry se nikdy nemění.
+Resume	Pokračovat
+Save	Uložit
+Load	Načíst

@@ -28,7 +28,6 @@ Removed from favorites	Borttagen från favoriter
 Desktop version	Skrivbordsversion
 Close NeoBandit	Stäng NeoBandit
 This game isn't there any more	Det här spelet finns inte kvar
-Restart from the beginning	Starta om från början
 Name of %1	Namn på %1
 Artwork for %1	Bild för %1
 This picture can't be used:	Den här bilden kan inte användas:
@@ -37,13 +36,7 @@ Downloads	Hämtningar
 Pictures	Bilder
 Disk	Disk
 Choose this folder	Välj den här mappen
-Save state	Spara läge
-Load state	Ladda läge
-Disc	Skiva
 Save a screenshot	Spara en skärmbild
-Edit touch controls	Redigera pekkontroller
-Reset the game	Återställ spelet
-Close game	Stäng spel
 Close the game	Stäng spelet
 Disc %1	Skiva %1
 The core of %1 has no cheats.	Coren för %1 har inget fusk.
@@ -51,7 +44,6 @@ All of RetroArch's cheats are already here.	Allt fusk från RetroArch finns reda
 Restored 1 cheat.	1 fusk återställt.
 Restored %1 cheats.	%1 fusk återställda.
 Looking for cheats	Letar efter fusk
-Add a cheat	Lägg till ett fusk
 The cheats couldn't be saved. They'll be here until the game is closed.	Fusken kunde inte sparas. De finns här tills spelet stängs.
 Delete "%1"?	Ta bort "%1"?
 Cheats you added or imported can't be restored.	Fusk som du har lagt till eller importerat kan inte återställas.
@@ -74,14 +66,10 @@ Circle	Cirkel
 Square	Fyrkant
 Triangle	Triangel
 The language changes the next time NeoBandit starts.	Språket ändras nästa gång NeoBandit startar.
-App color	Appens färg
-Tint the background with the app color	Tona bakgrunden med appens färg
 Start in	Starta i
-Open the last game when the app starts	Öppna det senaste spelet när appen startar
 Screenshots	Skärmbilder
 Folder for screenshots	Mapp för skärmbilder
 Use the default folder	Använd standardmappen
-Check now	Sök nu
 Reset all settings	Återställ alla inställningar
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Återställa alla inställningar till standard, även kontrollernas och systemens?\n\nDina spelmappar, favoriter, speltid, sparningar och omslag behålls.
 Games folders	Spelmappar
@@ -90,28 +78,20 @@ Removing a folder here doesn't delete any file, and favorites and play time are 
 Remove	Ta bort från listan
 Add a folder	Lägg till en mapp
 Choose your games folder	Välj din spelmapp
-Look for new games	Leta efter nya spel
 Rebuild the library	Bygg om biblioteket
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Spel i %1, och i mappar inuti den, hittas också. De i en mapp med systemets namn ("PSX", "Dreamcast", "FBNeo"...) känns alltid igen.
 Download it as games are shown	Hämta dem när spel visas
 Download all artwork	Hämta alla bilder
 Downloading artwork	Hämtar bilder
 Download all cheats	Hämta allt fusk
-Filter and artwork of each system	Filter och bilder för varje system
 Filter and artwork	Filter och bilder
-Import saves	Importera sparningar
 The other emulator's folder, or a ZIP file	Den andra emulatorns mapp, eller en ZIP-fil
-Import RetroArch artwork	Importera bilder från RetroArch
-BIOS files	BIOS-filer
 Graphics card	Grafikkort
 Max FPS	Max FPS
-Place of the FPS	Plats för FPS
 %1 (not connected)	%1 (inte ansluten)
 For Nintendo DS games. They only hear it while you hold L2.	För Nintendo DS-spel. De hör den bara medan du håller in L2.
 Games continue from where you left them. What you save inside the game is always kept.	Spel fortsätter där du slutade. Det du sparar i själva spelet behålls alltid.
 Every %1 minutes	Var %1:e minut
-While playing	Under spel
-Other	Övrigt
 Pause on focus loss	Pausa när fönstret tappar fokus
 Default is the filter in Video and sound, and the artwork in Library.	Standard är filtret i Bild och ljud, och bilden i Bibliotek.
 It has none.	Det har inga.
@@ -128,7 +108,6 @@ Automatic: not used	Automatiskt: används inte
 Automatic: player %1	Automatiskt: spelare %1
 Keyboard	Tangentbord
 Buttons in games	Knappar i spel
-Strength	Styrka
 Show them when the screen is touched	Visa dem när skärmen vidrörs
 Leave empty	Lämna tom
 Reset keyboard	Återställ tangentbord
@@ -151,7 +130,6 @@ Answer Google's question in your browser. It needs a mouse or a keyboard.	Svara 
 Linked	Kopplat
 Linked to %1	Kopplat till %1
 Your saves, on every device linked to the same account. It opens your browser.	Dina sparningar, på alla enheter som är kopplade till samma konto. Det öppnar din webbläsare.
-Sync now	Synkronisera nu
 Syncing: %1 of %2	Synkroniserar: %1 av %2
 Syncing	Synkroniserar
 When the app starts, and before and after each game.	När appen startar, och före och efter varje spel.
@@ -297,7 +275,6 @@ Gamepad test	Test av handkontroll
 Connect a gamepad to try it here	Anslut en handkontroll för att prova den här
 Keyboard %1	Tangentbord %1
 Your saves and settings are in this folder until it can:	Tills det går finns dina sparningar och inställningar i den här mappen:
-It starts again, as if it was turned off and on. What you haven't saved will be lost.	Det startar om, som om det stängts av och slagits på. Det du inte har sparat går förlorat.
 Grid of covers	Rutnät med omslag
 Details next to the list	Detaljer bredvid listan
 The full screen UI can't be drawn on this computer. The log says why.	Helskärmsgränssnittet kan inte visas på den här datorn. Loggen säger varför.
@@ -433,13 +410,11 @@ The game's save isn't the autosave's: starting from the save	Spelets sparning ä
 The autosave kept crashing: loading an older one	Autosparningen kraschade hela tiden: laddar en äldre
 The autosave kept crashing: starting without it	Autosparningen kraschade hela tiden: startar utan den
 Continuing from your autosave	Fortsätter från din autosparning
-Medium	Medel
 Same as screen	Samma som skärmen
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Obegränsat väntar inte på skärmen: mindre fördröjning, men bilden kan rivas. Snabbspolning går också över 60. Spelet måste startas om.
 By position	Efter placering
 Button icons	Knappikoner
 Uncapped	Obegränsat
-FPS and speed	FPS och hastighet
 Full screen UI (when a gamepad is on)	Helskärmsgränssnitt (när en handkontroll är på)
 Found	Hittad
 Required	Krävs
@@ -447,9 +422,6 @@ Recommended	Rekommenderas
 Optional	Valfri
 Add folder	Lägg till mapp
 Each system can have artwork of its own, in Filter and artwork.	Varje system kan ha en egen bild, i Filter och bilder.
-For every game at once	För alla spel på en gång
-Download artwork	Hämta bilder
-Download cheats	Hämta fusk
 Choose the folder for screenshots	Välj mappen för skärmbilder
 Screenshots folder	Mapp för skärmbilder
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Dina sparningar, på alla enheter som är kopplade till samma konto: Android-appen har dem också. De finns i en dold NeoBandit-mapp på din Drive, den enda som den kan se.
@@ -457,7 +429,6 @@ When	När
 Answer Google's question in your browser.	Svara på Googles fråga i din webbläsare.
 Not linked.	Inte kopplat.
 Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Spel fortsätter där du slutade. Avstängt börjar de från början; det du sparar i själva spelet behålls alltid.
-Gamepad rumble	Vibration i handkontrollen
 Window	Fönster
 Start games in full screen	Starta spel i helskärm
 They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	De döljs när en tangent eller handkontroll används. Deras storlek och plats finns i spelets meny, Redigera pekkontroller.
@@ -483,3 +454,6 @@ By	Av
 For	För
 Description	Beskrivning
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 är lättare och sparar batteri. Spel till de här konsolerna går inte över 60 (några få når 75), och snabbspolning visar högst 60. Spelets hastighet ändras aldrig.
+Resume	Återuppta
+Save	Spara
+Load	Ladda

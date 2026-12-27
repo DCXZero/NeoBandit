@@ -53,7 +53,7 @@
     <string name="reset_settings_warning_message_description">سيؤدي هذا إلى إعادة NeoBandit إلى إعداداته الافتراضية. سيتم الاحتفاظ بملفات الحفظ والحالات. سيتم مسح المفضلة وسجل اللعب والأسماء والأغلفة المخصصة.</string>
     <string name="settings_title_save_sync">الحفظ السحابي</string>
     <string name="settings_description_save_sync">النسخ الاحتياطي ومزامنة عمليات الحفظ على السحابة</string>
-    <string name="settings_save_sync_refresh">مزامنة يدويّة</string>
+    <string name="settings_save_sync_refresh">مزامنة الآن</string>
     <string name="settings_save_sync_refresh_description">إجراء مزامنة يدوية الآن\n%1$s</string>
     <string name="settings_save_sync_enable_auto">المزامنة التلقائية</string>
     <string name="settings_save_sync_enable_auto_description">إجراء المزامنة تلقائياً قبل جلسة اللعب وبعدها عند الاتصال بشبكة Wifi</string>
@@ -69,8 +69,8 @@
     <string name="settings_save_sync_light_states_all_off">إيقاف كل الخفيفة</string>
     <string name="game_context_menu_add_to_favorites">إضافة إلى المفضلة</string>
     <string name="game_context_menu_remove_from_favorites">إزالة من المفضلة</string>
-    <string name="game_context_menu_resume">استئناف</string>
-    <string name="game_context_menu_restart">إعادة التشغيل</string>
+    <string name="game_context_menu_resume">العب</string>
+    <string name="game_context_menu_restart">البدء من جديد</string>
     <string name="game_context_menu_create_shortcut">إضافة إلى الشاشة الرئيسية</string>
     <string name="home_notification_title">تمكين الإشعارات</string>
     <string name="home_notification_message">يستخدم NeoBandit الإشعارات لإعلامك عندما تكون اللعبة أو العملية قيد التشغيل في الخلفية.</string>
@@ -79,14 +79,14 @@
     <string name="home_microphone_action">تفعيل</string>
     <string name="home_empty_title">حدد مجلد ROM</string>
     <string name="home_empty_message">يحتاج NeoBandit إلى فحص المجلد الذي يحتوي على ملفات ROM.\nقد يستغرق ذلك بضع دقائق.</string>
-    <string name="game_menu_save">حفظ</string>
-    <string name="game_menu_load">تحميل</string>
+    <string name="game_menu_save">حفظ الحالة</string>
+    <string name="game_menu_load">تحميل الحالة</string>
     <string name="game_menu_restart">إعادة التشغيل</string>
-    <string name="game_menu_quit">الخروج</string>
+    <string name="game_menu_quit">إغلاق اللعبة</string>
     <string name="game_menu_settings">الإعدادات</string>
     <string name="game_menu_state">الحالة %1$s</string>
-    <string name="game_menu_change_disk_button">تغيير القرص</string>
-    <string name="game_menu_edit_touch_controls">تعديل عناصر التحكم</string>
+    <string name="game_menu_change_disk_button">القرص</string>
+    <string name="game_menu_edit_touch_controls">تعديل أزرار اللمس</string>
     <string name="game_menu_mute_audio">كتم</string>
     <string name="game_menu_fast_forward">التقديم السريع</string>
     <string name="game_menu_change_disk_disk">القرص %1$s</string>
@@ -225,7 +225,7 @@
     <string name="import_source_folder">مجلد</string>
     <string name="import_source_zip">ملف ZIP</string>
     <string name="import_saves_started">جارٍ استيراد ملفات الحفظ…</string>
-    <string name="import_covers_title">استيراد أغلفة RetroArch</string>
+    <string name="import_covers_title">استيراد صور RetroArch</string>
     <string name="import_covers_description">ينسخ الأغلفة من مجلد thumbnails في RetroArch إلى مجلد NeoBandit</string>
     <string name="import_covers_running">جارٍ استيراد الأغلفة…</string>
     <string name="import_covers_result">تم استيراد %1$d غلافًا من RetroArch.</string>
@@ -273,7 +273,7 @@
     <string name="artwork_type_names_title">شاشة العنوان</string>
     <string name="artwork_type_names_default">الافتراضي (%1$s)</string>
     <string name="settings_hd_quality_low">منخفضة</string>
-    <string name="settings_hd_quality_mid">متوسطة</string>
+    <string name="settings_hd_quality_mid">متوسط</string>
     <string name="settings_hd_quality_high">عالية</string>
     <string name="settings_title_viewport_alignment">موضع شاشة اللعبة</string>
     <string name="game_context_menu_add_custom_name">إضافة اسم مخصص</string>
@@ -503,7 +503,7 @@
     <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">حفظ NeoBandit</string>
     <string name="documents_core_saves">حفظ النوى</string>
-    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_fps">FPS والسرعة</string>
     <string name="framerate_mode_detailed">مفصّل</string>
     <string name="framerate_detailed_note">بعض الأجهزة لا تسمح بقراءة جميع القيم.</string>
     <string name="framerate_position">الموضع</string>

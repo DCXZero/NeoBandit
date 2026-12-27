@@ -53,7 +53,7 @@
     <string name="reset_settings_warning_message_description">Ово ће вратити NeoBandit на подразумевана подешавања. Ваша сачувања и стања се задржавају. Омиљене, историја играња, прилагођена имена и омоти се бришу.</string>
     <string name="settings_title_save_sync">Чувања на облаку</string>
     <string name="settings_description_save_sync">Прави и синхронизуј резервне копије чувања на облаку</string>
-    <string name="settings_save_sync_refresh">Ручна синхронизација</string>
+    <string name="settings_save_sync_refresh">Синхронизуј сада</string>
     <string name="settings_save_sync_refresh_description">Уради ручну синхронизацију сада\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Аутоматска синхронизација</string>
     <string name="settings_save_sync_enable_auto_description">Аутоматски уради синхронизацију пре и после играчке сесије када си повезан на Wi-Fi</string>
@@ -69,8 +69,8 @@
     <string name="settings_save_sync_light_states_all_off">Искључи сва лака</string>
     <string name="game_context_menu_add_to_favorites">Додајте у омиљено</string>
     <string name="game_context_menu_remove_from_favorites">Уклоните из омиљених</string>
-    <string name="game_context_menu_resume">Настави</string>
-    <string name="game_context_menu_restart">Рестартуј</string>
+    <string name="game_context_menu_resume">Играј</string>
+    <string name="game_context_menu_restart">Крени из почетка</string>
     <string name="game_context_menu_create_shortcut">Додај на почетни екран</string>
     <string name="home_notification_title">Омогући обавештења</string>
     <string name="home_notification_message">NeoBandit користи обавештења да бисте знали када игра или операције ради у позадини.</string>
@@ -79,14 +79,14 @@
     <string name="home_microphone_action">Омогући</string>
     <string name="home_empty_title">Изаберите директоријум са ROM-овима</string>
     <string name="home_empty_message">NeoBandit мора да скенира директоријум са ROM датотекама.\nОво може потрајати до неколико минута.</string>
-    <string name="game_menu_save">Сачувај</string>
-    <string name="game_menu_load">Учитај</string>
+    <string name="game_menu_save">Сачувај стање</string>
+    <string name="game_menu_load">Учитај стање</string>
     <string name="game_menu_restart">Рестартуј</string>
-    <string name="game_menu_quit">Изађи</string>
+    <string name="game_menu_quit">Затвори игру</string>
     <string name="game_menu_settings">Подешавања</string>
     <string name="game_menu_state">Стање %1$s</string>
-    <string name="game_menu_change_disk_button">Промените диск</string>
-    <string name="game_menu_edit_touch_controls">Измените контроле</string>
+    <string name="game_menu_change_disk_button">Диск</string>
+    <string name="game_menu_edit_touch_controls">Уреди контроле на додир</string>
     <string name="game_menu_mute_audio">Нечујно</string>
     <string name="game_menu_fast_forward">Убрзано</string>
     <string name="game_menu_change_disk_disk">Диск %1$s</string>
@@ -226,7 +226,7 @@
     <string name="import_source_folder">Фасцикла</string>
     <string name="import_source_zip">ZIP датотека</string>
     <string name="import_saves_started">Увоз сачуваних игара…</string>
-    <string name="import_covers_title">Увоз омота из RetroArch-а</string>
+    <string name="import_covers_title">Увези слике из RetroArch-а</string>
     <string name="import_covers_description">Копира омоте из RetroArch фасцикле thumbnails у фасциклу NeoBandit</string>
     <string name="import_covers_running">Увоз омота…</string>
     <string name="import_covers_result">Увезено омота из RetroArch-а: %1$d.</string>
@@ -274,7 +274,7 @@
     <string name="artwork_type_names_title">Насловни екран</string>
     <string name="artwork_type_names_default">Подразумевано (%1$s)</string>
     <string name="settings_hd_quality_low">Ниска</string>
-    <string name="settings_hd_quality_mid">Средња</string>
+    <string name="settings_hd_quality_mid">Средње</string>
     <string name="settings_hd_quality_high">Висока</string>
     <string name="settings_title_viewport_alignment">Положај екрана игре</string>
     <string name="game_context_menu_add_custom_name">Додај прилагођени назив</string>
@@ -501,7 +501,7 @@
     <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">NeoBandit сачувано</string>
     <string name="documents_core_saves">Сачувано језгара</string>
-    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_fps">FPS и брзина</string>
     <string name="framerate_mode_detailed">Детаљно</string>
     <string name="framerate_detailed_note">Неки уређаји не дозвољавају читање свих вредности.</string>
     <string name="framerate_position">Положај</string>

@@ -53,7 +53,7 @@
     <string name="reset_settings_warning_message_description">Dette nulstiller NeoBandit til standardindstillingerne. Dine gemte spil og tilstande bevares. Favoritter, spilhistorik, egne navne og egne covers slettes.</string>
     <string name="settings_title_save_sync">Cloud-lagring</string>
     <string name="settings_description_save_sync">Sikkerhedskopier og synkroniserer dine gemte spil i Cloud</string>
-    <string name="settings_save_sync_refresh">Manuel synkronisering</string>
+    <string name="settings_save_sync_refresh">Synkronisér nu</string>
     <string name="settings_save_sync_refresh_description">Udfør en manuel synkronisering nu\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Auto-Synkronisering</string>
     <string name="settings_save_sync_enable_auto_description">Udfør automatisk en synkronisering før og efter en spilsession, når den er tilsluttet Wifi</string>
@@ -69,8 +69,8 @@
     <string name="settings_save_sync_light_states_all_off">Slå alle de lette fra</string>
     <string name="game_context_menu_add_to_favorites">Tilføj til favoritter</string>
     <string name="game_context_menu_remove_from_favorites">Fjern fra Favoritter</string>
-    <string name="game_context_menu_resume">Fortsæt</string>
-    <string name="game_context_menu_restart">Genstart</string>
+    <string name="game_context_menu_resume">Spil</string>
+    <string name="game_context_menu_restart">Start forfra</string>
     <string name="game_context_menu_create_shortcut">Føj til startskærm</string>
     <string name="home_notification_title">Aktiver notifikationer</string>
     <string name="home_notification_message">NeoBandit bruger notifikationer til at lade dig vide, når et spil eller en operation kører i baggrunden.</string>
@@ -79,14 +79,14 @@
     <string name="home_microphone_action">Aktiver</string>
     <string name="home_empty_title">Vælg ROMs-mappe</string>
     <string name="home_empty_message">NeoBandit skanner mappen med ROM-filer.\nDette kan tage op til et par minutter.</string>
-    <string name="game_menu_save">Gem</string>
-    <string name="game_menu_load">Indlæs</string>
+    <string name="game_menu_save">Gem status</string>
+    <string name="game_menu_load">Indlæs status</string>
     <string name="game_menu_restart">Genstart</string>
-    <string name="game_menu_quit">Afslut</string>
+    <string name="game_menu_quit">Luk spil</string>
     <string name="game_menu_settings">Indstillinger</string>
     <string name="game_menu_state">Status %1$s</string>
-    <string name="game_menu_change_disk_button">Skift Disk</string>
-    <string name="game_menu_edit_touch_controls">Rediger kontrol</string>
+    <string name="game_menu_change_disk_button">Disk</string>
+    <string name="game_menu_edit_touch_controls">Rediger touch-styring</string>
     <string name="game_menu_mute_audio">Slå lyden fra</string>
     <string name="game_menu_fast_forward">Spol frem</string>
     <string name="game_menu_change_disk_disk">Disk %1$s</string>
@@ -226,7 +226,7 @@
     <string name="import_source_folder">Mappe</string>
     <string name="import_source_zip">ZIP-fil</string>
     <string name="import_saves_started">Importerer gemte spil…</string>
-    <string name="import_covers_title">Importér covers fra RetroArch</string>
+    <string name="import_covers_title">Importér billeder fra RetroArch</string>
     <string name="import_covers_description">Kopierer covers fra RetroArchs thumbnails-mappe til NeoBandit-mappen</string>
     <string name="import_covers_running">Importerer covers…</string>
     <string name="import_covers_result">%1$d covers importeret fra RetroArch.</string>
@@ -500,7 +500,7 @@
     <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">NeoBandit gemte spil</string>
     <string name="documents_core_saves">Kernernes gemte spil</string>
-    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_fps">FPS og hastighed</string>
     <string name="framerate_mode_detailed">Detaljeret</string>
     <string name="framerate_detailed_note">Nogle enheder tillader ikke, at alle værdier aflæses.</string>
     <string name="framerate_position">Placering</string>

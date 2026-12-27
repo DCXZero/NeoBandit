@@ -72,7 +72,7 @@ namespace app {
 namespace {
 
 constexpr const char* NAME = "NeoBandit";
-constexpr const char* RESETTING = later("It starts again, as if it was turned off and on. What you haven't saved will be lost.");
+constexpr const char* RESETTING = later("The game starts again. Anything you haven't saved will be lost.");
 constexpr int KIND_ROLE = Qt::UserRole, GROUP_ROLE = Qt::UserRole + 1;
 
 /** The driver gives its newest version compatible with the one asked for; some only give the newest
@@ -350,14 +350,8 @@ void MainWindow::createMenus() {
     file->addAction(tl("&Add games folder..."), this, &MainWindow::addGamesFolder);
     rescanAction = file->addAction(tl("Re&scan library"), QKeySequence(Qt::Key_F5), this, &MainWindow::rescan);
     auto* importMenu = file->addMenu(tl("&Import"));
-    importMenu->addAction(tl("Saves from a &folder..."), this, [this] {
-        const auto folder = QFileDialog::getExistingDirectory(this, tl("Choose the other emulator's folder, or the one with its saves"));
-        if (!folder.isEmpty()) importSaves(folder);
-    });
-    importMenu->addAction(tl("Saves from a &ZIP file..."), this, [this] {
-        const auto zip = QFileDialog::getOpenFileName(this, tl("Choose the ZIP file with the saves"), {}, tl("ZIP files") + " (*.zip)");
-        if (!zip.isEmpty()) importSaves(zip);
-    });
+    importMenu->addAction(tl("Saves from a &folder..."), this, [this] { chooseSaves(false); });
+    importMenu->addAction(tl("Saves from a &ZIP file..."), this, [this] { chooseSaves(true); });
     importMenu->addAction(tl("&RetroArch artwork..."), this, &MainWindow::importCovers);
     file->addSeparator();
     file->addAction(tl("Open the &NeoBandit folder"), this, [this] {
@@ -392,7 +386,7 @@ void MainWindow::createMenus() {
     diskActions = new QActionGroup(this);
     setDisks(0, 0);
     gameMenu->addSeparator();
-    gameMenu->addAction(tl("&Reset..."), this, &MainWindow::askToReset);
+    gameMenu->addAction(tl("&Restart..."), this, &MainWindow::askToReset);
     gameMenu->addAction(tl("&Close game..."), QKeySequence("Ctrl+W"), this, &MainWindow::askToClose);
 
     auto* viewMenu = menuBar()->addMenu(tl("&View"));
@@ -454,7 +448,7 @@ void MainWindow::createMenus() {
 
     auto* tools = menuBar()->addMenu(tl("&Tools"));
     tools->addAction(tl("&Settings..."), QKeySequence("Ctrl+,"), this, [this] { showSettings(); });
-    tools->addAction(tl("&Controls..."), this, [this] { showSettings(true); });
+    tools->addAction(tl("&Controls..."), this, [this] { showSettings(SettingsPage::Controls); });
     tools->addSeparator();
     tools->addAction(tl("Download all &artwork"), this, [this] { covers.downloadAll(library.games()); });
     tools->addAction(tl("Download all c&heats"), this, [this] { cheatDownloads.start(library.games()); });
@@ -507,7 +501,7 @@ void MainWindow::createToolbar() {
     continueButton = button("play", tl("Continue"), {}, [this] { openLastGame(); });
     toolbar->addSeparator();
     pauseButton = button("pause", tl("Pause"), tl("Pause"), [this] { setPaused(!paused); });
-    gameButtons << pauseButton << button("reset", tl("Reset"), tl("Start the game again"), [this] { askToReset(); })
+    gameButtons << pauseButton << button("reset", tl("Restart"), tl("Start the game again"), [this] { askToReset(); })
                 << button("close", tl("Close"), tl("Close the game"), [this] { askToClose(); });
     toolbar->addSeparator();
     gameButtons << button("save", tl("Save"), tl("Save state"), [this] { showStates(false); })
@@ -525,7 +519,7 @@ void MainWindow::createToolbar() {
     space->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     toolbar->addWidget(space);
     toolbar->addSeparator();
-    button("controls", tl("Controls"), tl("Keys and gamepad buttons"), [this] { showSettings(true); });
+    button("controls", tl("Controls"), tl("Keys and gamepad buttons"), [this] { showSettings(SettingsPage::Controls); });
     button("settings", tl("Settings"), tl("Settings"), [this] { showSettings(); });
     fullscreenButton = button("fullscreen", tl("Full screen UI"), {}, [this] { switchUi(); });
     toolbar->setVisible(settings.toolbar());
@@ -920,6 +914,12 @@ void MainWindow::importCoversFrom(const QString& folder) {
     tell(lines.join("\n\n"), result.failed > 0);
 }
 
+void MainWindow::chooseSaves(bool zip) {
+    const auto source = zip ? QFileDialog::getOpenFileName(this, tl("Choose the ZIP file with the saves"), {}, tl("ZIP files") + " (*.zip)")
+                            : QFileDialog::getExistingDirectory(this, tl("Choose the other emulator's folder, or the one with its saves"));
+    if (!source.isEmpty()) importSaves(source);
+}
+
 void MainWindow::importSaves(const QString& source) {
     if (launches > 0) {
         // It would write its own over them when it closes.
@@ -977,9 +977,10 @@ void MainWindow::chooseGame() {
     if (!path.isEmpty()) openGame(path);
 }
 
-void MainWindow::showSettings(bool atControls) {
+void MainWindow::showSettings(SettingsPage page) {
     SettingsDialog dialog(settings, data, drive, gamepads, playingSystem, hasTouch, this);
-    if (atControls) dialog.showControls();
+    if (page == SettingsPage::Controls) dialog.showControls();
+    if (page == SettingsPage::Cores) dialog.showCores();
     connect(&dialog, &SettingsDialog::themeChanged, this, &MainWindow::updateTheme);
     auto& controls = dialog.controls();
     connect(&controls, &ControlsPage::changed, this, &MainWindow::updateControls);
@@ -999,6 +1000,7 @@ void MainWindow::showSettings(bool atControls) {
     connect(&library, &Library::scanFinished, &dialog, &SettingsDialog::updateBios);
     connect(&dialog, &SettingsDialog::coversChanged, this, &MainWindow::updateCovers);
     connect(&dialog, &SettingsDialog::downloadAllCovers, this, [this] { covers.downloadAll(library.games()); });
+    connect(&dialog, &SettingsDialog::chooseSaves, this, &MainWindow::chooseSaves);
     connect(&dialog, &SettingsDialog::importCovers, this, &MainWindow::importCovers);
     connect(&dialog, &SettingsDialog::downloadAllCheats, this, [this] { cheatDownloads.start(library.games()); });
     connect(&dialog, &SettingsDialog::playChanged, this, &MainWindow::updatePlay);
@@ -1248,7 +1250,7 @@ void MainWindow::askToClose() {
 }
 
 void MainWindow::askToReset() {
-    if (playing && confirm(this, tl("Reset"), tl("Reset %1?").arg(playingTitle) + "\n\n" + tl(RESETTING), tl("Reset"))) player->reset();
+    if (playing && confirm(this, tl("Restart"), playingTitle + "\n\n" + tl(RESETTING), tl("Restart"))) player->reset();
 }
 
 void MainWindow::openGame(QString path, const catalog::GameSystem* system, bool fromStart) {
@@ -1731,33 +1733,43 @@ void MainWindow::showGameMenu() {
         }
         return items;
     };
+    const auto fpsItems = [this] {
+        std::vector<MenuItem> items;
+        for (int i = 0; i < int(fpsModes().size()); i++) {
+            items.push_back({.icon = {}, .text = fpsModes()[i], .detail = {}, .does = [this, i] { setFpsMode(i); }, .stays = true, .chosen = i == settings.fpsMode()});
+        }
+        return items;
+    };
     const auto first = [=, this] {
         std::vector<MenuItem> items;
+        // In the order of Android's menu.
         items.push_back({.icon = "play", .text = tl("Resume"), .detail = {}, .does = [this] { if (paused) setPaused(false); }});
         items.push_back({.icon = "save", .text = tl("Save state"), .detail = {}, .page = [stateItems] { return stateItems(false); }});
         items.push_back({.icon = "load", .text = tl("Load state"), .detail = {}, .page = [stateItems] { return stateItems(true); }});
-        if (canFastForward) items.push_back({.icon = "fast", .text = tl("Fast-forward"), .detail = fastForwardLocked ? tl("On") : tl("Off"),
-                                             .does = [this] { lockFastForward(!fastForwardLocked); }});
-        items.push_back({.icon = "cheats", .text = tl("Cheats"), .detail = {}, .does = [this] { showCheats(); }});
-        QString filterName;
-        for (const auto& [id, name] : videoFilters()) if (id == currentFilter()) filterName = name;
-        items.push_back({.icon = "filter", .text = tl("Video filter"), .detail = filterName, .page = filterItems, .pageWarning = text("video_filter_warning"), .pageSeesGame = true});
-        if (currentFilter() == "hd") items.push_back({.icon = "quality", .text = tl("HD mode quality"), .detail = hdQualities()[settings.hdQuality()], .page = qualityItems, .pageSeesGame = true});
         if (disks > 1) items.push_back({.icon = "disc", .text = tl("Disc"), .detail = QString::number(disk + 1), .page = diskItems});
-        items.push_back({.icon = "mute", .text = tl("Mute"), .detail = muted ? tl("On") : tl("Off"), .does = [this] { setMuted(!muted); }});
-        items.push_back({.icon = "camera", .text = tl("Save a screenshot"), .detail = {}, .does = [this] { player->saveScreenshot(); }});
-        items.push_back({.icon = "controls", .text = tl("Controls"), .detail = {}, .does = [this] { showSettings(true); }});
-        if (hasTouch && settings.touchControls()) items.push_back({.icon = "touch", .text = tl(EDIT_TOUCH), .detail = {}, .does = [this] { editTouchControls(); }});
-        items.push_back({.icon = "settings", .text = tl("Settings"), .detail = {}, .does = [this] { showSettings(); }});
-        items.push_back({.icon = "fullscreen", .text = tl("Full screen UI"), .detail = {}, .does = [this] { switchUi(); }});
-        items.push_back({.icon = "reset", .text = tl("Reset"), .detail = {}, .page = [this] {
+        items.push_back({.icon = "reset", .text = tl("Restart"), .detail = {}, .page = [this] {
             return std::vector<MenuItem> {{.icon = {}, .text = tl("Cancel"), .detail = {}, .back = true},
-                                          {.icon = {}, .text = tl("Reset the game"), .detail = {}, .does = [this] { player->reset(); }}};
+                                          {.icon = {}, .text = tl("Restart"), .detail = {}, .does = [this] { player->reset(); }}};
         }, .pageTitle = tl(RESETTING)});
         items.push_back({.icon = "close", .text = tl("Close game"), .detail = {}, .page = [this] {
             return std::vector<MenuItem> {{.icon = {}, .text = tl("Cancel"), .detail = {}, .back = true},
                                           {.icon = {}, .text = tl("Close the game"), .detail = {}, .does = [this] { player->closeGame(); }}};
         }, .pageTitle = closingText()});
+        QString filterName;
+        for (const auto& [id, name] : videoFilters()) if (id == currentFilter()) filterName = name;
+        items.push_back({.icon = "filter", .text = tl("Video filter"), .detail = filterName, .page = filterItems, .pageWarning = text("video_filter_warning"), .pageSeesGame = true});
+        if (currentFilter() == "hd") items.push_back({.icon = "quality", .text = tl("HD mode quality"), .detail = hdQualities()[settings.hdQuality()], .page = qualityItems, .pageSeesGame = true});
+        items.push_back({.icon = "mute", .text = tl("Mute"), .detail = muted ? tl("On") : tl("Off"), .does = [this] { setMuted(!muted); }});
+        items.push_back({.icon = "fps", .text = tl("Show FPS"), .detail = fpsModes()[settings.fpsMode()], .page = fpsItems, .pageSeesGame = true});
+        items.push_back({.icon = "camera", .text = tl("Save a screenshot"), .detail = {}, .does = [this] { player->saveScreenshot(); }});
+        if (canFastForward) items.push_back({.icon = "fast", .text = tl("Fast-forward"), .detail = fastForwardLocked ? tl("On") : tl("Off"),
+                                             .does = [this] { lockFastForward(!fastForwardLocked); }});
+        if (hasTouch && settings.touchControls()) items.push_back({.icon = "touch", .text = tl(EDIT_TOUCH), .detail = {}, .does = [this] { editTouchControls(); }});
+        items.push_back({.icon = "cheats", .text = tl("Cheats"), .detail = {}, .does = [this] { showCheats(); }});
+        if (!coreSettings(*playingSystem).empty()) items.push_back({.icon = "games", .text = tl("Core settings"), .detail = {}, .does = [this] { showSettings(SettingsPage::Cores); }});
+        items.push_back({.icon = "controls", .text = tl("Controls"), .detail = {}, .does = [this] { showSettings(SettingsPage::Controls); }});
+        items.push_back({.icon = "settings", .text = tl("Settings"), .detail = {}, .does = [this] { showSettings(); }});
+        items.push_back({.icon = "fullscreen", .text = tl("Full screen UI"), .detail = {}, .does = [this] { switchUi(); }});
         return items;
     };
     std::function<void()> chosen;

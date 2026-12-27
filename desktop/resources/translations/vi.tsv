@@ -28,7 +28,6 @@ Removed from favorites	Đã xóa khỏi mục yêu thích
 Desktop version	Bản máy tính
 Close NeoBandit	Đóng NeoBandit
 This game isn't there any more	Trò chơi này không còn ở đó
-Restart from the beginning	Bắt đầu lại từ đầu
 Name of %1	Tên của %1
 Artwork for %1	Hình của %1
 This picture can't be used:	Không thể dùng hình này:
@@ -37,13 +36,7 @@ Downloads	Tải xuống
 Pictures	Hình ảnh
 Disk	Ổ đĩa
 Choose this folder	Chọn thư mục này
-Save state	Lưu trạng thái
-Load state	Tải trạng thái
-Disc	Đĩa
 Save a screenshot	Lưu ảnh chụp màn hình
-Edit touch controls	Sửa nút cảm ứng
-Reset the game	Đặt lại trò chơi
-Close game	Đóng trò chơi
 Close the game	Đóng trò chơi
 Disc %1	Đĩa %1
 The core of %1 has no cheats.	Lõi của %1 không có mã gian lận.
@@ -51,7 +44,6 @@ All of RetroArch's cheats are already here.	Mọi mã gian lận của RetroArch
 Restored 1 cheat.	Đã khôi phục 1 mã.
 Restored %1 cheats.	Đã khôi phục %1 mã.
 Looking for cheats	Đang tìm mã gian lận
-Add a cheat	Thêm mã gian lận
 The cheats couldn't be saved. They'll be here until the game is closed.	Không lưu được mã gian lận. Chúng sẽ ở đây đến khi đóng trò chơi.
 Delete "%1"?	Xóa “%1”?
 Cheats you added or imported can't be restored.	Không thể khôi phục các mã bạn đã thêm hoặc nhập.
@@ -74,14 +66,10 @@ Circle	Tròn
 Square	Vuông
 Triangle	Tam giác
 The language changes the next time NeoBandit starts.	Ngôn ngữ sẽ đổi vào lần khởi động NeoBandit tiếp theo.
-App color	Màu ứng dụng
-Tint the background with the app color	Nhuộm nền bằng màu ứng dụng
 Start in	Khởi động ở
-Open the last game when the app starts	Mở trò chơi gần nhất khi mở ứng dụng
 Screenshots	Ảnh chụp màn hình
 Folder for screenshots	Thư mục ảnh chụp màn hình
 Use the default folder	Dùng thư mục mặc định
-Check now	Kiểm tra ngay
 Reset all settings	Đặt lại mọi cài đặt
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Đưa mọi cài đặt về mặc định, kể cả của điều khiển và hệ máy?\n\nThư mục trò chơi, mục yêu thích, thời gian chơi, bản lưu và ảnh bìa vẫn được giữ.
 Games folders	Thư mục trò chơi
@@ -90,28 +78,20 @@ Removing a folder here doesn't delete any file, and favorites and play time are 
 Remove	Gỡ
 Add a folder	Thêm thư mục
 Choose your games folder	Chọn thư mục trò chơi của bạn
-Look for new games	Tìm trò chơi mới
 Rebuild the library	Dựng lại thư viện
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Trò chơi trong %1 và các thư mục con cũng được tìm thấy. Trò chơi trong thư mục mang tên hệ máy (“PSX”, “Dreamcast”, “FBNeo”...) luôn được nhận ra.
 Download it as games are shown	Tải xuống khi trò chơi được hiển thị
 Download all artwork	Tải xuống mọi hình
 Downloading artwork	Đang tải hình xuống
 Download all cheats	Tải xuống mọi mã gian lận
-Filter and artwork of each system	Bộ lọc và hình của từng hệ máy
 Filter and artwork	Bộ lọc và hình
-Import saves	Nhập bản lưu
 The other emulator's folder, or a ZIP file	Thư mục của trình giả lập khác, hoặc tệp ZIP
-Import RetroArch artwork	Nhập hình của RetroArch
-BIOS files	Tệp BIOS
 Graphics card	Card đồ họa
 Max FPS	FPS tối đa
-Place of the FPS	Vị trí FPS
 %1 (not connected)	%1 (chưa kết nối)
 For Nintendo DS games. They only hear it while you hold L2.	Cho trò chơi Nintendo DS. Chúng chỉ nghe khi bạn giữ L2.
 Games continue from where you left them. What you save inside the game is always kept.	Trò chơi tiếp tục từ chỗ bạn dừng. Những gì bạn lưu trong trò chơi luôn được giữ.
 Every %1 minutes	Mỗi %1 phút
-While playing	Khi đang chơi
-Other	Khác
 Pause on focus loss	Tạm dừng khi chuyển cửa sổ
 Default is the filter in Video and sound, and the artwork in Library.	Mặc định là bộ lọc trong Hình ảnh và âm thanh, và hình trong Thư viện.
 It has none.	Hệ máy này không có.
@@ -128,7 +108,6 @@ Automatic: not used	Tự động: không dùng
 Automatic: player %1	Tự động: người chơi %1
 Keyboard	Bàn phím
 Buttons in games	Nút trong trò chơi
-Strength	Độ mạnh
 Show them when the screen is touched	Hiện khi chạm vào màn hình
 Leave empty	Để trống
 Reset keyboard	Đặt lại bàn phím
@@ -151,7 +130,6 @@ Answer Google's question in your browser. It needs a mouse or a keyboard.	Trả 
 Linked	Đã liên kết
 Linked to %1	Đã liên kết với %1
 Your saves, on every device linked to the same account. It opens your browser.	Bản lưu của bạn, trên mọi thiết bị liên kết cùng tài khoản. Sẽ mở trình duyệt.
-Sync now	Đồng bộ ngay
 Syncing: %1 of %2	Đang đồng bộ: %1/%2
 Syncing	Đang đồng bộ
 When the app starts, and before and after each game.	Khi mở ứng dụng, và trước và sau mỗi trò chơi.
@@ -297,7 +275,6 @@ Gamepad test	Thử tay cầm
 Connect a gamepad to try it here	Kết nối tay cầm để thử ở đây
 Keyboard %1	Bàn phím %1
 Your saves and settings are in this folder until it can:	Cho đến lúc đó, bản lưu và cài đặt của bạn nằm trong thư mục này:
-It starts again, as if it was turned off and on. What you haven't saved will be lost.	Trò chơi bắt đầu lại, như vừa tắt rồi bật. Những gì chưa lưu sẽ mất.
 Grid of covers	Lưới ảnh bìa
 Details next to the list	Chi tiết bên cạnh danh sách
 The full screen UI can't be drawn on this computer. The log says why.	Không hiển thị được giao diện toàn màn hình trên máy tính này. Nhật ký ghi lý do.
@@ -433,13 +410,11 @@ The game's save isn't the autosave's: starting from the save	Bản lưu của tr
 The autosave kept crashing: loading an older one	Bản tự động lưu liên tục gây lỗi: đang tải bản cũ hơn
 The autosave kept crashing: starting without it	Bản tự động lưu liên tục gây lỗi: bắt đầu không dùng nó
 Continuing from your autosave	Tiếp tục từ bản tự động lưu
-Medium	Trung bình
 Same as screen	Như màn hình
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Không giới hạn sẽ không chờ màn hình: ít trễ hơn, nhưng hình có thể bị xé. Tua nhanh cũng vượt quá 60. Cần khởi động lại trò chơi.
 By position	Theo vị trí
 Button icons	Biểu tượng nút
 Uncapped	Không giới hạn
-FPS and speed	FPS và tốc độ
 Full screen UI (when a gamepad is on)	Giao diện toàn màn hình (khi có tay cầm đang bật)
 Found	Đã có
 Required	Bắt buộc
@@ -447,9 +422,6 @@ Recommended	Nên có
 Optional	Tùy chọn
 Add folder	Thêm thư mục
 Each system can have artwork of its own, in Filter and artwork.	Mỗi hệ máy có thể có hình riêng, trong Bộ lọc và hình.
-For every game at once	Cho mọi trò chơi cùng lúc
-Download artwork	Tải hình xuống
-Download cheats	Tải mã gian lận xuống
 Choose the folder for screenshots	Chọn thư mục cho ảnh chụp màn hình
 Screenshots folder	Thư mục ảnh chụp màn hình
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Bản lưu của bạn, trên mọi thiết bị liên kết cùng tài khoản: ứng dụng Android cũng có. Chúng nằm trong thư mục ẩn của NeoBandit trên Drive của bạn, nơi duy nhất nó thấy được.
@@ -457,7 +429,6 @@ When	Khi nào
 Answer Google's question in your browser.	Trả lời câu hỏi của Google trong trình duyệt.
 Not linked.	Chưa liên kết.
 Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Trò chơi tiếp tục từ chỗ bạn dừng. Khi tắt, chúng bắt đầu từ đầu; những gì bạn lưu trong trò chơi luôn được giữ.
-Gamepad rumble	Rung tay cầm
 Window	Cửa sổ
 Start games in full screen	Bắt đầu trò chơi ở toàn màn hình
 They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	Chúng ẩn đi khi dùng phím hoặc tay cầm. Kích thước và vị trí nằm trong menu của trò chơi, Sửa nút cảm ứng.
@@ -483,3 +454,6 @@ By	Bởi
 For	Cho
 Description	Mô tả
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 nhẹ hơn và tiết kiệm pin. Trò chơi của các máy này không vượt quá 60 (một số ít đạt 75), và tua nhanh hiển thị tối đa 60. Tốc độ trò chơi không bao giờ thay đổi.
+Resume	Tiếp tục
+Save	Lưu
+Load	Tải

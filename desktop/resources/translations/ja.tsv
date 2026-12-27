@@ -28,7 +28,6 @@ Removed from favorites	お気に入りから削除しました
 Desktop version	デスクトップ版
 Close NeoBandit	NeoBandit を終了
 This game isn't there any more	このゲームはもうそこにありません
-Restart from the beginning	最初からやり直す
 Name of %1	%1 の名前
 Artwork for %1	%1 の画像
 This picture can't be used:	この画像は使えません:
@@ -37,13 +36,7 @@ Downloads	ダウンロード
 Pictures	ピクチャ
 Disk	ドライブ
 Choose this folder	このフォルダを選択
-Save state	状態を保存
-Load state	状態をロード
-Disc	ディスク
 Save a screenshot	スクリーンショットを保存
-Edit touch controls	タッチ操作を編集
-Reset the game	ゲームをリセット
-Close game	ゲームを終了
 Close the game	ゲームを終了
 Disc %1	ディスク %1
 The core of %1 has no cheats.	%1 のコアにチートはありません。
@@ -51,7 +44,6 @@ All of RetroArch's cheats are already here.	RetroArch のチートはすべて�
 Restored 1 cheat.	チートを 1 件復元しました。
 Restored %1 cheats.	チートを %1 件復元しました。
 Looking for cheats	チートを検索中
-Add a cheat	チートを追加
 The cheats couldn't be saved. They'll be here until the game is closed.	チートを保存できませんでした。ゲームを終了するまでここに残ります。
 Delete "%1"?	「%1」を削除しますか？
 Cheats you added or imported can't be restored.	自分で追加またはインポートしたチートは復元できません。
@@ -74,14 +66,10 @@ Circle	マル
 Square	シカク
 Triangle	サンカク
 The language changes the next time NeoBandit starts.	言語は次回 NeoBandit を起動したときに変わります。
-App color	アプリの色
-Tint the background with the app color	背景をアプリの色で染める
 Start in	起動時の画面
-Open the last game when the app starts	アプリの起動時に最後のゲームを開く
 Screenshots	スクリーンショット
 Folder for screenshots	スクリーンショットのフォルダ
 Use the default folder	既定のフォルダを使う
-Check now	今すぐ確認
 Reset all settings	すべての設定をリセット
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	操作と機種の設定も含め、すべての設定を既定に戻しますか？\n\nゲームフォルダ、お気に入り、プレイ時間、セーブ、カバーは残ります。
 Games folders	ゲームフォルダ
@@ -90,28 +78,20 @@ Removing a folder here doesn't delete any file, and favorites and play time are 
 Remove	外す
 Add a folder	フォルダを追加
 Choose your games folder	ゲームフォルダを選択
-Look for new games	新しいゲームを検索
 Rebuild the library	ライブラリを再構築
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	%1 とその中のフォルダにあるゲームも見つかります。機種名のフォルダ（「PSX」「Dreamcast」「FBNeo」など）にあるものは必ず認識されます。
 Download it as games are shown	ゲームの表示に合わせてダウンロード
 Download all artwork	すべてのアートワークをダウンロード
 Downloading artwork	アートワークをダウンロード中
 Download all cheats	すべてのチートをダウンロード
-Filter and artwork of each system	機種ごとのフィルターとアートワーク
 Filter and artwork	フィルターとアートワーク
-Import saves	セーブをインポート
 The other emulator's folder, or a ZIP file	ほかのエミュレーターのフォルダ、または ZIP ファイル
-Import RetroArch artwork	RetroArch のアートワークをインポート
-BIOS files	BIOS ファイル
 Graphics card	グラフィックカード
 Max FPS	最大 FPS
-Place of the FPS	FPS の位置
 %1 (not connected)	%1（未接続）
 For Nintendo DS games. They only hear it while you hold L2.	ニンテンドー DS のゲーム用。L2 を押している間だけ聞こえます。
 Games continue from where you left them. What you save inside the game is always kept.	ゲームは前回の続きから始まります。ゲーム内でセーブしたものは常に残ります。
 Every %1 minutes	%1 分ごと
-While playing	プレイ中
-Other	その他
 Pause on focus loss	ほかのウィンドウに切り替えたら一時停止
 Default is the filter in Video and sound, and the artwork in Library.	「デフォルト」は、映像と音声のフィルターとライブラリのアートワークです。
 It has none.	ありません。
@@ -128,7 +108,6 @@ Automatic: not used	自動: 使わない
 Automatic: player %1	自動: プレイヤー %1
 Keyboard	キーボード
 Buttons in games	ゲームでのボタン
-Strength	強さ
 Show them when the screen is touched	画面に触れたときに表示
 Leave empty	空にする
 Reset keyboard	キーボードをリセット
@@ -151,7 +130,6 @@ Answer Google's question in your browser. It needs a mouse or a keyboard.	ブラ
 Linked	リンク済み
 Linked to %1	%1 にリンク済み
 Your saves, on every device linked to the same account. It opens your browser.	同じアカウントにリンクしたすべての端末でセーブを使えます。ブラウザが開きます。
-Sync now	今すぐ同期
 Syncing: %1 of %2	同期中: %1 / %2
 Syncing	同期中
 When the app starts, and before and after each game.	アプリの起動時と、各ゲームの前後。
@@ -297,7 +275,6 @@ Gamepad test	コントローラーのテスト
 Connect a gamepad to try it here	コントローラーを接続すると、ここで試せます
 Keyboard %1	キーボード %1
 Your saves and settings are in this folder until it can:	それまで、セーブと設定はこのフォルダにあります:
-It starts again, as if it was turned off and on. What you haven't saved will be lost.	電源を入れ直したように最初から始まります。保存していないものは失われます。
 Grid of covers	カバーのグリッド
 Details next to the list	リストの横に詳細
 The full screen UI can't be drawn on this computer. The log says why.	このコンピューターでは全画面インターフェースを表示できません。理由はログにあります。
@@ -433,13 +410,11 @@ The game's save isn't the autosave's: starting from the save	ゲームのセー�
 The autosave kept crashing: loading an older one	自動セーブで停止し続けたため、古いものをロードします
 The autosave kept crashing: starting without it	自動セーブで停止し続けたため、使わずに始めます
 Continuing from your autosave	自動セーブの続きから
-Medium	中
 Same as screen	画面と同じ
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	「無制限」は画面を待ちません。遅延は減りますが、映像がずれて見えることがあります。早送りも60を超えます。ゲームの再起動が必要です。
 By position	位置で表示
 Button icons	ボタンのアイコン
 Uncapped	無制限
-FPS and speed	FPS と速度
 Full screen UI (when a gamepad is on)	全画面インターフェース（コントローラーがオンのとき）
 Found	あり
 Required	必須
@@ -447,9 +422,6 @@ Recommended	推奨
 Optional	任意
 Add folder	フォルダを追加
 Each system can have artwork of its own, in Filter and artwork.	フィルターとアートワークで、機種ごとに変えられます。
-For every game at once	すべてのゲームを一度に
-Download artwork	アートワークをダウンロード
-Download cheats	チートをダウンロード
 Choose the folder for screenshots	スクリーンショットのフォルダを選択
 Screenshots folder	スクリーンショットのフォルダ
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	同じアカウントにリンクしたすべての端末でセーブを使えます（Android アプリも同じ）。ドライブ内の NeoBandit の隠しフォルダにあり、アプリが見られるのはそこだけです。
@@ -457,7 +429,6 @@ When	タイミング
 Answer Google's question in your browser.	ブラウザで Google の質問に答えてください。
 Not linked.	リンクしていません。
 Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	ゲームは前回の続きから始まります。オフにすると最初から始まります。ゲーム内でセーブしたものは常に残ります。
-Gamepad rumble	コントローラーの振動
 Window	ウィンドウ
 Start games in full screen	ゲームを全画面で始める
 They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	キーやコントローラーを使うと隠れます。大きさと位置は、ゲームのメニューの「タッチ操作を編集」で変えられます。
@@ -483,3 +454,6 @@ By	作者
 For	対象
 Description	説明
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 は軽く、バッテリーを節約します。これらの機種のゲームは 60 を超えず（一部は 75）、早送りの表示も最大 60 です。ゲームの速度は変わりません。
+Resume	再開
+Save	保存
+Load	読み込み

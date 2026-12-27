@@ -37,6 +37,7 @@ public:
     ControlsPage& controls() { return *controlsPage; }
     /** Goes to their page. */
     void showControls();
+    void showCores();
     /** Those in their folder now. */
     void updateBios();
 
@@ -45,6 +46,7 @@ signals:
     void lookForGames();
     void coversChanged();
     void downloadAllCovers();
+    void chooseSaves(bool zip);
     void importCovers();
     void downloadAllCheats();
     /** What the game that runs uses. */
@@ -61,6 +63,8 @@ private:
     QWidget* generalPage();
     QWidget* libraryPage();
     QWidget* gamesPage();
+    QWidget* rumblePage();
+    QWidget* touchPage();
     QWidget* videoPage();
     QWidget* bySystemPage();
     QWidget* coresPage();
@@ -86,6 +90,7 @@ private:
     /** The computer has a touch screen. */
     const bool hasTouch;
     QListWidget* names;
+    int controlsRow = 0, coresRow = 0;
 };
 
 } // namespace app

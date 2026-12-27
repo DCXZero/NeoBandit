@@ -53,7 +53,7 @@
     <string name="reset_settings_warning_message_description">Bu işlem NeoBandit\'i varsayılan ayarlarına sıfırlar. Kayıtlarınız ve durumlarınız korunur. Favoriler, oyun geçmişi, özel adlar ve özel kapaklar silinir.</string>
     <string name="settings_title_save_sync">Bulut Depolama</string>
     <string name="settings_description_save_sync">Kayıtlarınızı, buluta yedekleyin ve eşitleyin</string>
-    <string name="settings_save_sync_refresh">Manuel Eşitleme</string>
+    <string name="settings_save_sync_refresh">Şimdi eşitle</string>
     <string name="settings_save_sync_refresh_description">Manuel eşitlemeyi şimdi yapın\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Otomatik eşitleme</string>
     <string name="settings_save_sync_enable_auto_description">Wi-Fi ağına bağlandığında oyun oturumundan önce ve sonra eşitlemeyi otomatik yapar</string>
@@ -69,8 +69,8 @@
     <string name="settings_save_sync_light_states_all_off">Tüm hafifleri kapat</string>
     <string name="game_context_menu_add_to_favorites">Favorilere Ekle</string>
     <string name="game_context_menu_remove_from_favorites">Favorilerden Kaldır</string>
-    <string name="game_context_menu_resume">Devam Et</string>
-    <string name="game_context_menu_restart">Yeniden Başlat</string>
+    <string name="game_context_menu_resume">Oyna</string>
+    <string name="game_context_menu_restart">Baştan başlat</string>
     <string name="game_context_menu_create_shortcut">Ana ekrana ekle</string>
     <string name="home_notification_title">Bildirimleri Aç</string>
     <string name="home_notification_message">NeoBandit, bir oyun veya işlemin arka planda çalıştığını size bildirmek için bildirimleri kullanır.</string>
@@ -79,17 +79,17 @@
     <string name="home_microphone_action">Etkinleştir</string>
     <string name="home_empty_title">ROMların konumunu seç</string>
     <string name="home_empty_message">NeoBandit\'in ROM dosyalarını içeren dizini taraması gerekiyor.\n Bu birkaç dakika sürebilir.</string>
-    <string name="game_menu_save">Kaydet</string>
-    <string name="game_menu_load">Yükle</string>
+    <string name="game_menu_save">Durumu kaydet</string>
+    <string name="game_menu_load">Durumu yükle</string>
     <string name="game_menu_restart">Yeniden başlat</string>
-    <string name="game_menu_quit">Çık</string>
+    <string name="game_menu_quit">Oyunu kapat</string>
     <string name="game_menu_settings">Ayarlar</string>
     <string name="game_menu_state">Durum %1$s</string>
-    <string name="game_menu_change_disk_button">Disk değiştir</string>
-    <string name="game_menu_edit_touch_controls">Kontrolleri düzenle</string>
+    <string name="game_menu_change_disk_button">Disk</string>
+    <string name="game_menu_edit_touch_controls">Dokunmatik kontrolleri düzenle</string>
     <string name="game_menu_mute_audio">Sesi Kapat</string>
     <string name="game_menu_fast_forward">Hızlı-İleri</string>
-    <string name="game_menu_change_disk_disk">%1$s Diski</string>
+    <string name="game_menu_change_disk_disk">Disk %1$s</string>
     <string name="game_menu_tilt_sensor">Hareket Sensörü</string>
     <string name="game_menu_center_tilt">Eğimi ortala</string>
     <string name="game_menu_center_tilt_description">Cihazı oynadığınız gibi tutun ve dokunun. Oyun devam eder ve bu konum merkez olur.</string>
@@ -227,7 +227,7 @@ $SYSTEMS.
     <string name="import_source_folder">Klasör</string>
     <string name="import_source_zip">ZIP dosyası</string>
     <string name="import_saves_started">Kayıtlar içe aktarılıyor…</string>
-    <string name="import_covers_title">RetroArch kapak görsellerini içe aktar</string>
+    <string name="import_covers_title">RetroArch resimlerini içe aktar</string>
     <string name="import_covers_description">RetroArch\'ın thumbnails klasöründeki kapak görsellerini NeoBandit klasörüne kopyalar</string>
     <string name="import_covers_running">Kapak görselleri içe aktarılıyor…</string>
     <string name="import_covers_result">RetroArch\'tan %1$d kapak görseli içe aktarıldı.</string>
@@ -501,7 +501,7 @@ $SYSTEMS.
     <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">NeoBandit kayıtları</string>
     <string name="documents_core_saves">Çekirdek kayıtları</string>
-    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_fps">FPS ve hız</string>
     <string name="framerate_mode_detailed">Ayrıntılı</string>
     <string name="framerate_detailed_note">Bazı cihazlar tüm değerlerin okunmasına izin vermez.</string>
     <string name="framerate_position">Konum</string>

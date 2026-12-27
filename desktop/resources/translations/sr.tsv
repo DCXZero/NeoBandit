@@ -28,7 +28,6 @@ Removed from favorites	Уклоњено из омиљених
 Desktop version	Верзија за рачунар
 Close NeoBandit	Затвори NeoBandit
 This game isn't there any more	Ова игра више није тамо
-Restart from the beginning	Крени из почетка
 Name of %1	Назив: %1
 Artwork for %1	Слика: %1
 This picture can't be used:	Ова слика не може да се користи:
@@ -37,13 +36,7 @@ Downloads	Преузимања
 Pictures	Слике
 Disk	Диск
 Choose this folder	Изабери ову фасциклу
-Save state	Сачувај стање
-Load state	Учитај стање
-Disc	Диск
 Save a screenshot	Сачувај снимак екрана
-Edit touch controls	Уреди контроле на додир
-Reset the game	Ресетуј игру
-Close game	Затвори игру
 Close the game	Затвори игру
 Disc %1	Диск %1
 The core of %1 has no cheats.	Језгро за %1 нема варалице.
@@ -51,7 +44,6 @@ All of RetroArch's cheats are already here.	Све варалице из RetroAr
 Restored 1 cheat.	Враћена је 1 варалица.
 Restored %1 cheats.	Враћено варалица: %1.
 Looking for cheats	Тражење варалица
-Add a cheat	Додај варалицу
 The cheats couldn't be saved. They'll be here until the game is closed.	Варалице нису сачуване. Биће овде док се игра не затвори.
 Delete "%1"?	Избрисати „%1“?
 Cheats you added or imported can't be restored.	Варалице које сте додали или увезли не могу да се врате.
@@ -74,14 +66,10 @@ Circle	Круг
 Square	Квадрат
 Triangle	Троугао
 The language changes the next time NeoBandit starts.	Језик се мења при следећем покретању програма NeoBandit.
-App color	Боја апликације
-Tint the background with the app color	Обој позадину бојом апликације
 Start in	Покрени у
-Open the last game when the app starts	Отвори последњу игру при покретању апликације
 Screenshots	Снимци екрана
 Folder for screenshots	Фасцикла за снимке екрана
 Use the default folder	Користи подразумевану фасциклу
-Check now	Провери сада
 Reset all settings	Ресетуј сва подешавања
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Вратити сва подешавања на подразумевана, укључујући контроле и системе?\n\nФасцикле са играма, омиљене, време играња, сачуване игре и омоти остају.
 Games folders	Фасцикле са играма
@@ -90,28 +78,20 @@ Removing a folder here doesn't delete any file, and favorites and play time are 
 Remove	Уклони
 Add a folder	Додај фасциклу
 Choose your games folder	Изаберите фасциклу са играма
-Look for new games	Тражи нове игре
 Rebuild the library	Поново изгради библиотеку
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Проналазе се и игре у %1 и у фасциклама унутар ње. Оне у фасцикли са називом свог система („PSX“, „Dreamcast“, „FBNeo“...) увек се препознају.
 Download it as games are shown	Преузимај их како се игре приказују
 Download all artwork	Преузми све слике
 Downloading artwork	Преузимање слика
 Download all cheats	Преузми све варалице
-Filter and artwork of each system	Филтер и слике за сваки систем
 Filter and artwork	Филтер и слике
-Import saves	Увези сачуване игре
 The other emulator's folder, or a ZIP file	Фасцикла другог емулатора или ZIP датотека
-Import RetroArch artwork	Увези слике из RetroArch-а
-BIOS files	BIOS датотеке
 Graphics card	Графичка картица
 Max FPS	Највише FPS
-Place of the FPS	Положај FPS-а
 %1 (not connected)	%1 (није повезано)
 For Nintendo DS games. They only hear it while you hold L2.	За Nintendo DS игре. Чују га само док држите L2.
 Games continue from where you left them. What you save inside the game is always kept.	Игре се настављају тамо где сте стали. Оно што сачувате у самој игри увек остаје.
 Every %1 minutes	На сваких %1 мин
-While playing	Током играња
-Other	Остало
 Pause on focus loss	Пауза при преласку у други прозор
 Default is the filter in Video and sound, and the artwork in Library.	Подразумевано је филтер из одељка Слика и звук и слика из одељка Библиотека.
 It has none.	Нема ниједну.
@@ -128,7 +108,6 @@ Automatic: not used	Аутоматски: не користи се
 Automatic: player %1	Аутоматски: играч %1
 Keyboard	Тастатура
 Buttons in games	Дугмад у играма
-Strength	Јачина
 Show them when the screen is touched	Прикажи их када се додирне екран
 Leave empty	Остави празно
 Reset keyboard	Ресетуј тастатуру
@@ -151,7 +130,6 @@ Answer Google's question in your browser. It needs a mouse or a keyboard.	Одг
 Linked	Повезано
 Linked to %1	Повезано са %1
 Your saves, on every device linked to the same account. It opens your browser.	Ваше сачуване игре, на сваком уређају повезаном са истим налогом. Отвара прегледач.
-Sync now	Синхронизуј сада
 Syncing: %1 of %2	Синхронизација: %1 од %2
 Syncing	Синхронизација
 When the app starts, and before and after each game.	При покретању апликације, и пре и после сваке игре.
@@ -297,7 +275,6 @@ Gamepad test	Проба контролера
 Connect a gamepad to try it here	Повежите контролер да бисте га овде испробали
 Keyboard %1	Тастатура %1
 Your saves and settings are in this folder until it can:	Дотле су ваше сачуване игре и подешавања у овој фасцикли:
-It starts again, as if it was turned off and on. What you haven't saved will be lost.	Креће из почетка, као да је угашена и упаљена. Оно што нисте сачували биће изгубљено.
 Grid of covers	Мрежа омота
 Details next to the list	Детаљи поред списка
 The full screen UI can't be drawn on this computer. The log says why.	Интерфејс преко целог екрана не може да се прикаже на овом рачунару. Разлог је у дневнику.
@@ -433,13 +410,11 @@ The game's save isn't the autosave's: starting from the save	Сачувана и
 The autosave kept crashing: loading an older one	Аутоматско чување се стално рушило: учитава се старије
 The autosave kept crashing: starting without it	Аутоматско чување се стално рушило: креће се без њега
 Continuing from your autosave	Наставља се од аутоматског чувања
-Medium	Средње
 Same as screen	Као екран
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Без ограничења се не чека екран: мање кашњење, али слика може да се цепа. И убрзање прелази 60. Потребно је поново покренути игру.
 By position	По положају
 Button icons	Иконе дугмади
 Uncapped	Без ограничења
-FPS and speed	FPS и брзина
 Full screen UI (when a gamepad is on)	Интерфејс преко целог екрана (када је контролер укључен)
 Found	Пронађен
 Required	Обавезан
@@ -447,9 +422,6 @@ Recommended	Препоручен
 Optional	Опциони
 Add folder	Додај фасциклу
 Each system can have artwork of its own, in Filter and artwork.	Сваки систем може имати своју слику, у Филтер и слике.
-For every game at once	За све игре одједном
-Download artwork	Преузми слике
-Download cheats	Преузми варалице
 Choose the folder for screenshots	Изаберите фасциклу за снимке екрана
 Screenshots folder	Фасцикла снимака екрана
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Ваше сачуване игре, на сваком уређају повезаном са истим налогом: има их и Android апликација. Оне су у скривеној фасцикли NeoBandit на вашем диску, једином месту које може да види.
@@ -457,7 +429,6 @@ When	Када
 Answer Google's question in your browser.	Одговорите на Google-ово питање у прегледачу.
 Not linked.	Није повезано.
 Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Игре се настављају тамо где сте стали. Искључено, крећу из почетка; оно што сачувате у самој игри увек остаје.
-Gamepad rumble	Вибрација контролера
 Window	Прозор
 Start games in full screen	Покрећи игре преко целог екрана
 They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	Скривају се када се користи тастер или контролер. Њихова величина и положај су у менију игре, Уреди контроле на додир.
@@ -483,3 +454,6 @@ By	Аутор
 For	За
 Description	Опис
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 је лакше и штеди батерију. Игре ових конзола не прелазе 60 (неколико достиже 75), а убрзање приказује највише 60. Брзина игре се никада не мења.
+Resume	Настави
+Save	Сачувај
+Load	Учитај

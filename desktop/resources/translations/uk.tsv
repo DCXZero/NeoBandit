@@ -28,7 +28,6 @@ Removed from favorites	Видалено з обраного
 Desktop version	Версія для комп'ютера
 Close NeoBandit	Закрити NeoBandit
 This game isn't there any more	Цієї гри там більше немає
-Restart from the beginning	Почати спочатку
 Name of %1	Назва: %1
 Artwork for %1	Зображення: %1
 This picture can't be used:	Це зображення не можна використати:
@@ -37,13 +36,7 @@ Downloads	Завантаження
 Pictures	Зображення
 Disk	Диск
 Choose this folder	Вибрати цю теку
-Save state	Зберегти стан
-Load state	Завантажити стан
-Disc	Диск
 Save a screenshot	Зберегти знімок екрана
-Edit touch controls	Редагувати сенсорне керування
-Reset the game	Перезапустити гру
-Close game	Закрити гру
 Close the game	Закрити гру
 Disc %1	Диск %1
 The core of %1 has no cheats.	Ядро системи %1 не має читів.
@@ -51,7 +44,6 @@ All of RetroArch's cheats are already here.	Усі чити RetroArch уже т�
 Restored 1 cheat.	Відновлено 1 чит.
 Restored %1 cheats.	Відновлено читів: %1.
 Looking for cheats	Пошук читів
-Add a cheat	Додати чит
 The cheats couldn't be saved. They'll be here until the game is closed.	Не вдалося зберегти чити. Вони будуть тут, доки гру не закрито.
 Delete "%1"?	Видалити «%1»?
 Cheats you added or imported can't be restored.	Додані або імпортовані вами чити відновити не можна.
@@ -74,14 +66,10 @@ Circle	Кружечок
 Square	Квадрат
 Triangle	Трикутник
 The language changes the next time NeoBandit starts.	Мова зміниться під час наступного запуску NeoBandit.
-App color	Колір застосунку
-Tint the background with the app color	Забарвлювати тло кольором застосунку
 Start in	Запускати в
-Open the last game when the app starts	Відкривати останню гру під час запуску застосунку
 Screenshots	Знімки екрана
 Folder for screenshots	Тека для знімків екрана
 Use the default folder	Використовувати типову теку
-Check now	Перевірити зараз
 Reset all settings	Скинути всі налаштування
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Повернути всі налаштування до типових, зокрема керування та систем?\n\nТеки з іграми, обране, час гри, збереження та обкладинки залишаться.
 Games folders	Теки з іграми
@@ -90,28 +78,20 @@ Removing a folder here doesn't delete any file, and favorites and play time are 
 Remove	Прибрати
 Add a folder	Додати теку
 Choose your games folder	Виберіть теку з іграми
-Look for new games	Шукати нові ігри
 Rebuild the library	Перебудувати бібліотеку
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Ігри в %1 і в теках усередині теж знаходяться. Ігри в теці з назвою своєї системи («PSX», «Dreamcast», «FBNeo»...) розпізнаються завжди.
 Download it as games are shown	Завантажувати в міру показу ігор
 Download all artwork	Завантажити всі зображення
 Downloading artwork	Завантаження зображень
 Download all cheats	Завантажити всі чити
-Filter and artwork of each system	Фільтр і зображення для кожної системи
 Filter and artwork	Фільтр і зображення
-Import saves	Імпортувати збереження
 The other emulator's folder, or a ZIP file	Тека іншого емулятора або ZIP-файл
-Import RetroArch artwork	Імпортувати зображення RetroArch
-BIOS files	Файли BIOS
 Graphics card	Відеокарта
 Max FPS	Макс. FPS
-Place of the FPS	Розташування FPS
 %1 (not connected)	%1 (не під'єднано)
 For Nintendo DS games. They only hear it while you hold L2.	Для ігор Nintendo DS. Вони чують його, лише поки ви тримаєте L2.
 Games continue from where you left them. What you save inside the game is always kept.	Ігри продовжуються з місця, де ви зупинилися. Те, що ви зберігаєте в самій грі, залишається завжди.
 Every %1 minutes	Кожні %1 хв
-While playing	Під час гри
-Other	Інше
 Pause on focus loss	Пауза під час переходу в інше вікно
 Default is the filter in Video and sound, and the artwork in Library.	Типово — це фільтр із розділу Відео та звук і зображення з розділу Бібліотека.
 It has none.	Ця система їх не має.
@@ -128,7 +108,6 @@ Automatic: not used	Автоматично: не використовуєтьс�
 Automatic: player %1	Автоматично: гравець %1
 Keyboard	Клавіатура
 Buttons in games	Кнопки в іграх
-Strength	Сила
 Show them when the screen is touched	Показувати після дотику до екрана
 Leave empty	Залишити порожнім
 Reset keyboard	Скинути клавіатуру
@@ -151,7 +130,6 @@ Answer Google's question in your browser. It needs a mouse or a keyboard.	Дай
 Linked	Під'єднано
 Linked to %1	Під'єднано до %1
 Your saves, on every device linked to the same account. It opens your browser.	Ваші збереження на кожному пристрої, під'єднаному до того самого облікового запису. Відкриється браузер.
-Sync now	Синхронізувати зараз
 Syncing: %1 of %2	Синхронізація: %1 з %2
 Syncing	Синхронізація
 When the app starts, and before and after each game.	Під час запуску застосунку, а також до й після кожної гри.
@@ -297,7 +275,6 @@ Gamepad test	Перевірка геймпада
 Connect a gamepad to try it here	Під'єднайте геймпад, щоб випробувати його тут
 Keyboard %1	Клавіатура %1
 Your saves and settings are in this folder until it can:	Доти ваші збереження та налаштування містяться в цій теці:
-It starts again, as if it was turned off and on. What you haven't saved will be lost.	Гра почнеться знову, ніби її вимкнули й увімкнули. Незбережене буде втрачено.
 Grid of covers	Сітка обкладинок
 Details next to the list	Подробиці поруч зі списком
 The full screen UI can't be drawn on this computer. The log says why.	Повноекранний інтерфейс не можна показати на цьому комп'ютері. Причину вказано в журналі.
@@ -433,13 +410,11 @@ The game's save isn't the autosave's: starting from the save	Збереженн�
 The autosave kept crashing: loading an older one	Автозбереження постійно спричиняло збій: завантажується старіше
 The autosave kept crashing: starting without it	Автозбереження постійно спричиняло збій: запуск без нього
 Continuing from your autosave	Продовження з автозбереження
-Medium	Середня
 Same as screen	Як в екрана
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Без обмежень гра не чекає на екран: затримка менша, але зображення може розриватися. Прискорення теж перевищує 60. Потрібен перезапуск гри.
 By position	За розташуванням
 Button icons	Значки кнопок
 Uncapped	Без обмежень
-FPS and speed	FPS і швидкість
 Full screen UI (when a gamepad is on)	Повноекранний інтерфейс (коли увімкнено геймпад)
 Found	Знайдено
 Required	Обов'язковий
@@ -447,9 +422,6 @@ Recommended	Рекомендований
 Optional	Необов'язковий
 Add folder	Додати теку
 Each system can have artwork of its own, in Filter and artwork.	Кожна система може мати власне зображення, у розділі Фільтр і зображення.
-For every game at once	Для всіх ігор одразу
-Download artwork	Завантажити зображення
-Download cheats	Завантажити чити
 Choose the folder for screenshots	Виберіть теку для знімків екрана
 Screenshots folder	Тека знімків екрана
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Ваші збереження на кожному пристрої, під'єднаному до того самого облікового запису: їх має і застосунок для Android. Вони в прихованій теці NeoBandit на вашому Диску, єдиній, яку він бачить.
@@ -457,7 +429,6 @@ When	Коли
 Answer Google's question in your browser.	Дайте відповідь на запитання Google у браузері.
 Not linked.	Не під'єднано.
 Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Ігри продовжуються з місця, де ви зупинилися. Якщо вимкнено, вони починаються спочатку; те, що ви зберігаєте в самій грі, залишається завжди.
-Gamepad rumble	Вібрація геймпада
 Window	Вікно
 Start games in full screen	Запускати ігри на весь екран
 They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	Вони зникають, коли використовується клавіша або геймпад. Їхній розмір і розташування — у меню гри, Редагувати сенсорне керування.
@@ -483,3 +454,6 @@ By	Автор
 For	Для
 Description	Опис
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 легше й заощаджує заряд. Ігри цих консолей не перевищують 60 (деякі сягають 75), а перемотування показує щонайбільше 60. Швидкість гри ніколи не змінюється.
+Resume	Поновити
+Save	Зберегти
+Load	Завантажити

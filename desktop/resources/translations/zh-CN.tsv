@@ -28,7 +28,6 @@ Removed from favorites	已从收藏中移除
 Desktop version	桌面版
 Close NeoBandit	关闭 NeoBandit
 This game isn't there any more	这个游戏已经不在那里了
-Restart from the beginning	从头重新开始
 Name of %1	%1 的名称
 Artwork for %1	%1 的图片
 This picture can't be used:	无法使用这张图片：
@@ -37,13 +36,7 @@ Downloads	下载
 Pictures	图片
 Disk	驱动器
 Choose this folder	选择此文件夹
-Save state	保存状态
-Load state	读取状态
-Disc	光盘
 Save a screenshot	保存截图
-Edit touch controls	编辑触摸按键
-Reset the game	重置游戏
-Close game	关闭游戏
 Close the game	关闭游戏
 Disc %1	光盘 %1
 The core of %1 has no cheats.	%1 的核心没有金手指。
@@ -51,7 +44,6 @@ All of RetroArch's cheats are already here.	RetroArch 的所有金手指都已�
 Restored 1 cheat.	已恢复 1 个金手指。
 Restored %1 cheats.	已恢复 %1 个金手指。
 Looking for cheats	正在查找金手指
-Add a cheat	添加金手指
 The cheats couldn't be saved. They'll be here until the game is closed.	无法保存金手指。它们会保留到游戏关闭为止。
 Delete "%1"?	删除“%1”？
 Cheats you added or imported can't be restored.	你添加或导入的金手指无法恢复。
@@ -74,14 +66,10 @@ Circle	圆圈
 Square	方块
 Triangle	三角
 The language changes the next time NeoBandit starts.	语言会在下次启动 NeoBandit 时更改。
-App color	应用颜色
-Tint the background with the app color	用应用颜色为背景着色
 Start in	启动界面
-Open the last game when the app starts	应用启动时打开上次的游戏
 Screenshots	截图
 Folder for screenshots	截图文件夹
 Use the default folder	使用默认文件夹
-Check now	立即检查
 Reset all settings	重置所有设置
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	将所有设置恢复为默认值，包括控制和机种的设置？\n\n游戏文件夹、收藏、游戏时间、存档和封面都会保留。
 Games folders	游戏文件夹
@@ -90,28 +78,20 @@ Removing a folder here doesn't delete any file, and favorites and play time are 
 Remove	移除
 Add a folder	添加文件夹
 Choose your games folder	选择你的游戏文件夹
-Look for new games	查找新游戏
 Rebuild the library	重建游戏库
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	%1 及其子文件夹中的游戏也会被找到。放在以机种命名的文件夹（“PSX”、“Dreamcast”、“FBNeo”等）中的游戏总能识别。
 Download it as games are shown	显示游戏时下载
 Download all artwork	下载所有图片
 Downloading artwork	正在下载图片
 Download all cheats	下载所有金手指
-Filter and artwork of each system	每个机种的滤镜和图片
 Filter and artwork	滤镜和图片
-Import saves	导入存档
 The other emulator's folder, or a ZIP file	其他模拟器的文件夹，或 ZIP 文件
-Import RetroArch artwork	导入 RetroArch 的图片
-BIOS files	BIOS 文件
 Graphics card	显卡
 Max FPS	最大 FPS
-Place of the FPS	FPS 位置
 %1 (not connected)	%1（未连接）
 For Nintendo DS games. They only hear it while you hold L2.	用于 Nintendo DS 游戏。只有按住 L2 时游戏才能听到。
 Games continue from where you left them. What you save inside the game is always kept.	游戏会从上次离开的地方继续。你在游戏内保存的内容始终保留。
 Every %1 minutes	每 %1 分钟
-While playing	游戏过程中
-Other	其他
 Pause on focus loss	切换窗口时暂停
 Default is the filter in Video and sound, and the artwork in Library.	“默认”是指“视频和声音”中的滤镜和“游戏库”中的图片。
 It has none.	它没有任何设置。
@@ -128,7 +108,6 @@ Automatic: not used	自动：未使用
 Automatic: player %1	自动：玩家 %1
 Keyboard	键盘
 Buttons in games	游戏中的按键
-Strength	强度
 Show them when the screen is touched	触摸屏幕时显示
 Leave empty	留空
 Reset keyboard	重置键盘
@@ -151,7 +130,6 @@ Answer Google's question in your browser. It needs a mouse or a keyboard.	请在
 Linked	已关联
 Linked to %1	已关联到 %1
 Your saves, on every device linked to the same account. It opens your browser.	在关联同一账号的每台设备上使用你的存档。将打开浏览器。
-Sync now	立即同步
 Syncing: %1 of %2	正在同步：%1/%2
 Syncing	正在同步
 When the app starts, and before and after each game.	应用启动时，以及每次游戏前后。
@@ -297,7 +275,6 @@ Gamepad test	手柄测试
 Connect a gamepad to try it here	连接手柄即可在此测试
 Keyboard %1	键盘 %1
 Your saves and settings are in this folder until it can:	在此之前，你的存档和设置位于此文件夹：
-It starts again, as if it was turned off and on. What you haven't saved will be lost.	游戏会像关机再开机一样重新开始。未保存的内容将会丢失。
 Grid of covers	封面网格
 Details next to the list	列表旁显示详情
 The full screen UI can't be drawn on this computer. The log says why.	无法在这台电脑上显示全屏界面。原因请查看日志。
@@ -433,13 +410,11 @@ The game's save isn't the autosave's: starting from the save	游戏存档与自�
 The autosave kept crashing: loading an older one	自动存档多次崩溃：正在读取较早的存档
 The autosave kept crashing: starting without it	自动存档多次崩溃：不使用它启动
 Continuing from your autosave	从自动存档继续
-Medium	中
 Same as screen	与屏幕相同
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	无限制不等待屏幕：延迟更低，但画面可能撕裂。快进也会超过 60。需要重新启动游戏。
 By position	按位置
 Button icons	按键图标
 Uncapped	无限制
-FPS and speed	FPS 和速度
 Full screen UI (when a gamepad is on)	全屏界面（手柄开启时）
 Found	已找到
 Required	必需
@@ -447,9 +422,6 @@ Recommended	推荐
 Optional	可选
 Add folder	添加文件夹
 Each system can have artwork of its own, in Filter and artwork.	可在“滤镜和图片”中为每个机种单独设置图片。
-For every game at once	一次下载所有游戏的
-Download artwork	下载图片
-Download cheats	下载金手指
 Choose the folder for screenshots	选择截图文件夹
 Screenshots folder	截图文件夹
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	在关联同一账号的每台设备上使用你的存档，Android 应用中也有。它们存放在云端硬盘中 NeoBandit 的隐藏文件夹里，它只能看到这个文件夹。
@@ -457,7 +429,6 @@ When	时机
 Answer Google's question in your browser.	请在浏览器中回答 Google 的问题。
 Not linked.	未关联。
 Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	游戏会从上次离开的地方继续。关闭后，游戏会从头开始；你在游戏内保存的内容始终保留。
-Gamepad rumble	手柄震动
 Window	窗口
 Start games in full screen	以全屏启动游戏
 They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	使用键盘或手柄时会隐藏。大小和位置可在游戏菜单的“编辑触摸按键”中更改。
@@ -483,3 +454,6 @@ By	作者
 For	用于
 Description	说明
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 更轻量，也更省电。这些主机的游戏不超过 60（少数达到 75），快进时最多也只显示 60。游戏速度始终不变。
+Resume	继续
+Save	保存
+Load	载入

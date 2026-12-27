@@ -675,32 +675,43 @@ BigScreen::Page BigScreen::menuPage() {
     };
     const auto to = [this](Page (BigScreen::*make)()) { return [this, make] { open(Surface::Menu, [this, make] { return (this->*make)(); }); }; };
     auto& rows = page.rows;
-    rows.push_back(action(tl("Resume"), then([this] { if (window.paused) window.setPaused(false); }), "play"));
-    rows.push_back(link(tl("Save state"), [this] { open(Surface::Menu, [this] { return statesPage(false); }); }, "save"));
-    rows.push_back(link(tl("Load state"), [this] { open(Surface::Menu, [this] { return statesPage(true); }); }, "load"));
     const auto withIcon = [](Row row, const char* icon) {
         row.icon = icon;
         return row;
     };
-    if (window.canFastForward) rows.push_back(withIcon(toggle(MENU, tl("Fast-forward"), window.fastForwardLocked, [this](bool now) { window.lockFastForward(now); }), "fast"));
-    rows.push_back(link(tl("Cheats"), [this] { showCheats(); }, "cheats"));
-    QString filterName;
-    for (const auto& [id, name] : videoFilters()) if (id == window.currentFilter()) filterName = name;
-    rows.push_back(link(tl("Video filter"), to(&BigScreen::filterPage), "filter", filterName));
-    if (window.currentFilter() == "hd") rows.push_back(link(tl("HD mode quality"), to(&BigScreen::qualityPage), "quality", hdQualities()[window.settings.hdQuality()]));
+    // In the order of Android's menu.
+    rows.push_back(action(tl("Resume"), then([this] { if (window.paused) window.setPaused(false); }), "play"));
+    rows.push_back(link(tl("Save state"), [this] { open(Surface::Menu, [this] { return statesPage(false); }); }, "save"));
+    rows.push_back(link(tl("Load state"), [this] { open(Surface::Menu, [this] { return statesPage(true); }); }, "load"));
     if (window.disks > 1) rows.push_back(link(tl("Disc"), to(&BigScreen::discsPage), "disc", QString::number(window.disk + 1)));
-    rows.push_back(withIcon(toggle(MENU, tl("Mute"), window.muted, [this](bool now) { window.setMuted(now); }), "mute"));
-    rows.push_back(action(tl("Save a screenshot"), then([this] { window.player->saveScreenshot(); }), "camera"));
-    rows.push_back(link(tl("Controls"), [this] { open(Surface::Menu, [this] { return controlsPage(Surface::Menu); }); }, "controls"));
-    if (window.hasTouch && window.settings.touchControls()) rows.push_back(action(tl("Edit touch controls"), then([this] { window.editTouchControls(); }), "touch"));
-    rows.push_back(link(tl("Settings"), [this] { open(Surface::Menu, [this] { return allSettingsPage(Surface::Menu); }); }, "settings"));
-    rows.push_back(action(tl("Desktop version"), then([this] { window.setBigScreen(false); }), "fullscreen"));
-    rows.push_back(link(tl("Reset"), [this, then] {
-        open(Surface::Menu, [this, then] { return surePage(tl("Reset"), MainWindow::resettingText(), tl("Reset the game"), then([this] { window.player->reset(); })); });
+    rows.push_back(link(tl("Restart"), [this, then] {
+        open(Surface::Menu, [this, then] { return surePage(tl("Restart"), MainWindow::resettingText(), tl("Restart"), then([this] { window.player->reset(); })); });
     }, "reset"));
     rows.push_back(link(tl("Close game"), [this, then] {
         open(Surface::Menu, [this, then] { return surePage(tl("Close game"), window.closingText(), tl("Close the game"), then([this] { window.player->closeGame(); })); });
     }, "close"));
+    QString filterName;
+    for (const auto& [id, name] : videoFilters()) if (id == window.currentFilter()) filterName = name;
+    rows.push_back(link(tl("Video filter"), to(&BigScreen::filterPage), "filter", filterName));
+    if (window.currentFilter() == "hd") rows.push_back(link(tl("HD mode quality"), to(&BigScreen::qualityPage), "quality", hdQualities()[window.settings.hdQuality()]));
+    rows.push_back(withIcon(slider(tl("Volume"), window.settings.volume(), [this](int volume) {
+        window.settings.setVolume(volume);
+        window.updatePlay();
+    }), "sound"));
+    rows.push_back(withIcon(toggle(MENU, tl("Mute"), window.muted, [this](bool now) { window.setMuted(now); }), "mute"));
+    Choices fps;
+    for (int i = 0; i < int(fpsModes().size()); i++) fps.emplace_back(i, fpsModes()[i]);
+    rows.push_back(withIcon(choice(MENU, tl("Show FPS"), fps, window.settings.fpsMode(), [this](const QVariant& mode) { window.setFpsMode(mode.toInt()); }), "fps"));
+    rows.push_back(action(tl("Save a screenshot"), then([this] { window.player->saveScreenshot(); }), "camera"));
+    if (window.canFastForward) rows.push_back(withIcon(toggle(MENU, tl("Fast-forward"), window.fastForwardLocked, [this](bool now) { window.lockFastForward(now); }), "fast"));
+    if (window.hasTouch && window.settings.touchControls()) rows.push_back(action(tl("Edit touch controls"), then([this] { window.editTouchControls(); }), "touch"));
+    rows.push_back(link(tl("Cheats"), [this] { showCheats(); }, "cheats"));
+    if (!coreSettings(*window.playingSystem).empty()) {
+        rows.push_back(link(tl("Core settings"), [this, system = window.playingSystem] { open(Surface::Menu, [this, system] { return corePage(*system, Surface::Menu); }); }, "games"));
+    }
+    rows.push_back(link(tl("Controls"), [this] { open(Surface::Menu, [this] { return controlsPage(Surface::Menu); }); }, "controls"));
+    rows.push_back(link(tl("Settings"), [this] { open(Surface::Menu, [this] { return allSettingsPage(Surface::Menu); }); }, "settings"));
+    rows.push_back(action(tl("Desktop version"), then([this] { window.setBigScreen(false); }), "fullscreen"));
     return page;
 }
 
@@ -837,7 +848,7 @@ BigScreen::Page BigScreen::cheatsPage() {
         return page;
     }
     page.rows.push_back(note(text("cheats_warning"), true));
-    page.rows.push_back(link(tl("Add a cheat"), [this] { editCheat(std::nullopt); }));
+    page.rows.push_back(link(tl("Add cheat"), [this] { editCheat(std::nullopt); }));
     if (cheats->inDatabase()) page.rows.push_back(action(tl("Restore RetroArch cheats"), [this] { cheats->restore(); }));
     const auto& list = cheats->cheats();
     if (list.empty()) page.rows.push_back(note(tl("No cheats found for this game. You can add your own.")));

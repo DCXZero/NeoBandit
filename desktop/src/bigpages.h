@@ -128,7 +128,10 @@ private:
     Page allSettingsPage(Surface on);
     /** Each with its own page. */
     Page systemsPage(const QString& title, Surface on, const std::function<Page(const lemuroid::catalog::GameSystem&, Surface)>& page);
-    Page systemLookPage(const lemuroid::catalog::GameSystem& system, Surface on);
+    Page choicesPage(const QString& title, Surface on, const Choices& all, const std::function<QString(const QString&)>& now,
+                     const std::function<void(const QString&, const QString&)>& set);
+    Page systemFiltersPage(Surface on);
+    Page systemArtworksPage(Surface on);
     Page corePage(const lemuroid::catalog::GameSystem& system, Surface on);
     Page biosPage();
     Page statesSyncPage(Surface on);

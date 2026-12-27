@@ -28,7 +28,6 @@ Removed from favorites	Удалено из избранного
 Desktop version	Версия для компьютера
 Close NeoBandit	Закрыть NeoBandit
 This game isn't there any more	Этой игры там больше нет
-Restart from the beginning	Начать сначала
 Name of %1	Название: %1
 Artwork for %1	Изображение: %1
 This picture can't be used:	Это изображение нельзя использовать:
@@ -37,13 +36,7 @@ Downloads	Загрузки
 Pictures	Изображения
 Disk	Диск
 Choose this folder	Выбрать эту папку
-Save state	Сохранить состояние
-Load state	Загрузить состояние
-Disc	Диск
 Save a screenshot	Сохранить снимок экрана
-Edit touch controls	Изменить сенсорное управление
-Reset the game	Перезапустить игру
-Close game	Закрыть игру
 Close the game	Закрыть игру
 Disc %1	Диск %1
 The core of %1 has no cheats.	У ядра системы %1 нет читов.
@@ -51,7 +44,6 @@ All of RetroArch's cheats are already here.	Все читы RetroArch уже з�
 Restored 1 cheat.	Восстановлен 1 чит.
 Restored %1 cheats.	Восстановлено читов: %1.
 Looking for cheats	Поиск читов
-Add a cheat	Добавить чит
 The cheats couldn't be saved. They'll be here until the game is closed.	Не удалось сохранить читы. Они будут здесь, пока игра не закрыта.
 Delete "%1"?	Удалить «%1»?
 Cheats you added or imported can't be restored.	Добавленные или импортированные вами читы восстановить нельзя.
@@ -74,14 +66,10 @@ Circle	Кружок
 Square	Квадрат
 Triangle	Треугольник
 The language changes the next time NeoBandit starts.	Язык изменится при следующем запуске NeoBandit.
-App color	Цвет приложения
-Tint the background with the app color	Окрашивать фон в цвет приложения
 Start in	Запускать в
-Open the last game when the app starts	Открывать последнюю игру при запуске приложения
 Screenshots	Снимки экрана
 Folder for screenshots	Папка для снимков экрана
 Use the default folder	Использовать папку по умолчанию
-Check now	Проверить сейчас
 Reset all settings	Сбросить все настройки
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Вернуть все настройки к значениям по умолчанию, включая управление и системы?\n\nПапки с играми, избранное, время игры, сохранения и обложки останутся.
 Games folders	Папки с играми
@@ -90,28 +78,20 @@ Removing a folder here doesn't delete any file, and favorites and play time are 
 Remove	Убрать
 Add a folder	Добавить папку
 Choose your games folder	Выберите папку с играми
-Look for new games	Искать новые игры
 Rebuild the library	Перестроить библиотеку
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Игры в %1 и во вложенных папках тоже находятся. Игры в папке с названием своей системы («PSX», «Dreamcast», «FBNeo»...) распознаются всегда.
 Download it as games are shown	Скачивать по мере показа игр
 Download all artwork	Скачать все изображения
 Downloading artwork	Скачивание изображений
 Download all cheats	Скачать все читы
-Filter and artwork of each system	Фильтр и изображения для каждой системы
 Filter and artwork	Фильтр и изображения
-Import saves	Импортировать сохранения
 The other emulator's folder, or a ZIP file	Папка другого эмулятора или ZIP-файл
-Import RetroArch artwork	Импортировать изображения RetroArch
-BIOS files	Файлы BIOS
 Graphics card	Видеокарта
 Max FPS	Макс. FPS
-Place of the FPS	Положение FPS
 %1 (not connected)	%1 (не подключено)
 For Nintendo DS games. They only hear it while you hold L2.	Для игр Nintendo DS. Они слышат его, только пока вы держите L2.
 Games continue from where you left them. What you save inside the game is always kept.	Игры продолжаются с того места, где вы остановились. То, что вы сохраняете в самой игре, остаётся всегда.
 Every %1 minutes	Каждые %1 мин
-While playing	Во время игры
-Other	Другое
 Pause on focus loss	Пауза при переходе в другое окно
 Default is the filter in Video and sound, and the artwork in Library.	По умолчанию — это фильтр из раздела Видео и звук и изображение из раздела Библиотека.
 It has none.	У этой системы их нет.
@@ -128,7 +108,6 @@ Automatic: not used	Автоматически: не используется
 Automatic: player %1	Автоматически: игрок %1
 Keyboard	Клавиатура
 Buttons in games	Кнопки в играх
-Strength	Сила
 Show them when the screen is touched	Показывать при касании экрана
 Leave empty	Оставить пустым
 Reset keyboard	Сбросить клавиатуру
@@ -151,7 +130,6 @@ Answer Google's question in your browser. It needs a mouse or a keyboard.	Отв
 Linked	Подключено
 Linked to %1	Подключено к %1
 Your saves, on every device linked to the same account. It opens your browser.	Ваши сохранения на каждом устройстве, подключённом к тому же аккаунту. Откроется браузер.
-Sync now	Синхронизировать сейчас
 Syncing: %1 of %2	Синхронизация: %1 из %2
 Syncing	Синхронизация
 When the app starts, and before and after each game.	При запуске приложения, а также до и после каждой игры.
@@ -297,7 +275,6 @@ Gamepad test	Проверка геймпада
 Connect a gamepad to try it here	Подключите геймпад, чтобы проверить его здесь
 Keyboard %1	Клавиатура %1
 Your saves and settings are in this folder until it can:	До тех пор ваши сохранения и настройки находятся в этой папке:
-It starts again, as if it was turned off and on. What you haven't saved will be lost.	Игра начнётся заново, как после выключения и включения. Несохранённое будет потеряно.
 Grid of covers	Сетка обложек
 Details next to the list	Подробности рядом со списком
 The full screen UI can't be drawn on this computer. The log says why.	Полноэкранный интерфейс нельзя показать на этом компьютере. Причина указана в журнале.
@@ -433,13 +410,11 @@ The game's save isn't the autosave's: starting from the save	Сохранени�
 The autosave kept crashing: loading an older one	Автосохранение постоянно вызывало сбой: загружается более старое
 The autosave kept crashing: starting without it	Автосохранение постоянно вызывало сбой: запуск без него
 Continuing from your autosave	Продолжение с автосохранения
-Medium	Среднее
 Same as screen	Как у экрана
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Без ограничений игра не ждёт экран: задержка меньше, но изображение может разрываться. Ускорение тоже превышает 60. Нужен перезапуск игры.
 By position	По расположению
 Button icons	Значки кнопок
 Uncapped	Без ограничений
-FPS and speed	FPS и скорость
 Full screen UI (when a gamepad is on)	Полноэкранный интерфейс (когда включён геймпад)
 Found	Найден
 Required	Обязателен
@@ -447,9 +422,6 @@ Recommended	Рекомендуется
 Optional	Необязателен
 Add folder	Добавить папку
 Each system can have artwork of its own, in Filter and artwork.	У каждой системы может быть своё изображение, в разделе Фильтр и изображения.
-For every game at once	Для всех игр сразу
-Download artwork	Скачать изображения
-Download cheats	Скачать читы
 Choose the folder for screenshots	Выберите папку для снимков экрана
 Screenshots folder	Папка снимков экрана
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Ваши сохранения на каждом устройстве, подключённом к тому же аккаунту: они есть и в приложении для Android. Они хранятся в скрытой папке NeoBandit на вашем Диске, единственной, которую оно видит.
@@ -457,7 +429,6 @@ When	Когда
 Answer Google's question in your browser.	Ответьте на вопрос Google в браузере.
 Not linked.	Не подключено.
 Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Игры продолжаются с того места, где вы остановились. Если выключено, они начинаются сначала; то, что вы сохраняете в самой игре, остаётся всегда.
-Gamepad rumble	Вибрация геймпада
 Window	Окно
 Start games in full screen	Запускать игры на полный экран
 They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	Они скрываются, когда используется клавиша или геймпад. Их размер и положение — в меню игры, Изменить сенсорное управление.
@@ -483,3 +454,6 @@ By	Автор
 For	Для
 Description	Описание
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 легче и экономит заряд. Игры этих консолей не превышают 60 (некоторые достигают 75), а перемотка показывает не более 60. Скорость игры никогда не меняется.
+Resume	Продолжить
+Save	Сохранить
+Load	Загрузить

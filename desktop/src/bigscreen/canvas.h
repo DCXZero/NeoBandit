@@ -104,6 +104,8 @@ public:
     /** In as many lines as it needs. Returns how high they are. */
     float paragraph(float x, float top, float wide, std::string_view text, float size, Color color, bool bold = false);
     float heightOf(std::string_view text, float wide, float size, bool bold = false) const;
+    /** Of a joined() text. */
+    float measure(std::string_view text, float size, bool bold) const;
 
 private:
     ImFont* font(bool bold) const { return bold ? boldFont : mediumFont; }
@@ -111,8 +113,6 @@ private:
     /** On the screen. */
     float placeOf(float x, float wide) const { return mirrored ? w - x - wide : x; }
     Box placeOf(const Box& box) const { return {placeOf(box.x, box.w), box.y, box.w, box.h}; }
-    /** Of a joined() text. */
-    float measure(std::string_view text, float size, bool bold) const;
     void write(float x, float top, std::string_view line, float size, Color color, bool bold);
 
     ImGuiContext* context;

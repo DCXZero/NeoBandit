@@ -39,7 +39,7 @@ of the games: WASD or the arrows move, Q and E change the tab, Z or Enter choose
 C shows a game's options, V makes it a favorite and Tab changes the view. Tools > Settings > General chooses which one the app starts in.
 
 Artwork is downloaded as games are shown. File > Import > RetroArch artwork copies what RetroArch already has.
-Colors: Tools > Settings > General has the light, dark and OLED black themes, and the app's color.
+Colors: Tools > Settings > General has the light, dark and OLED black themes, and the theme color.
 Nintendo DS games hear your microphone while you hold L2 (1 on the keyboard). Tools > Settings > Video and sound chooses
 which one, or turns it off. If they hear nothing, check that Windows lets desktop apps use it: Settings > Privacy > Microphone.
 
@@ -48,6 +48,10 @@ Cloud saves, in the settings of the versions that have them, keeps your saves in
 on Android.
 
 Cheats: in the game's menu, or Game > Cheats. RetroArch's are downloaded, and you can add or import your own.
+
+ROM hacks and translations: put the patch (.bps, .ups or .ips) next to the game, with the same name ("Game.sfc" and "Game.bps").
+It's used each time the game starts, and the game's file isn't changed. Works with games in a zip too, not with discs of
+several files, CHD or arcade games. A hack keeps the saves of its game: to have both, make a copy of the game with another name.
 
 A folder named after its system ("PSX", "Dreamcast", "FBNeo"...) tells which system its games are for.
 Games that aren't recognized, and aren't in such a folder, don't show up in the library.

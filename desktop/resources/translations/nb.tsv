@@ -28,7 +28,6 @@ Removed from favorites	Fjernet fra favoritter
 Desktop version	Skrivebordsversjon
 Close NeoBandit	Lukk NeoBandit
 This game isn't there any more	Dette spillet er ikke der lenger
-Restart from the beginning	Start på nytt fra begynnelsen
 Name of %1	Navn på %1
 Artwork for %1	Bilde for %1
 This picture can't be used:	Dette bildet kan ikke brukes:
@@ -37,13 +36,7 @@ Downloads	Nedlastinger
 Pictures	Bilder
 Disk	Disk
 Choose this folder	Velg denne mappen
-Save state	Lagre hurtiglager
-Load state	Last inn hurtiglager
-Disc	Plate
 Save a screenshot	Lagre et skjermbilde
-Edit touch controls	Rediger berøringskontroller
-Reset the game	Tilbakestill spillet
-Close game	Lukk spill
 Close the game	Lukk spillet
 Disc %1	Plate %1
 The core of %1 has no cheats.	Coren for %1 har ingen juksekoder.
@@ -51,7 +44,6 @@ All of RetroArch's cheats are already here.	Alle juksekodene fra RetroArch er he
 Restored 1 cheat.	1 juksekode gjenopprettet.
 Restored %1 cheats.	%1 juksekoder gjenopprettet.
 Looking for cheats	Leter etter juksekoder
-Add a cheat	Legg til en juksekode
 The cheats couldn't be saved. They'll be here until the game is closed.	Juksekodene kunne ikke lagres. De er her til spillet lukkes.
 Delete "%1"?	Slette «%1»?
 Cheats you added or imported can't be restored.	Juksekoder du har lagt til eller importert, kan ikke gjenopprettes.
@@ -74,14 +66,10 @@ Circle	Sirkel
 Square	Firkant
 Triangle	Trekant
 The language changes the next time NeoBandit starts.	Språket endres neste gang NeoBandit starter.
-App color	Appens farge
-Tint the background with the app color	Ton bakgrunnen med appens farge
 Start in	Start i
-Open the last game when the app starts	Åpne det siste spillet når appen starter
 Screenshots	Skjermbilder
 Folder for screenshots	Mappe for skjermbilder
 Use the default folder	Bruk standardmappen
-Check now	Se etter nå
 Reset all settings	Tilbakestill alle innstillinger
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Sette alle innstillinger tilbake til standard, også for kontroller og systemer?\n\nSpillmappene, favorittene, spilletiden, lagringene og omslagene dine beholdes.
 Games folders	Spillmapper
@@ -90,28 +78,20 @@ Removing a folder here doesn't delete any file, and favorites and play time are 
 Remove	Fjern
 Add a folder	Legg til en mappe
 Choose your games folder	Velg spillmappen din
-Look for new games	Let etter nye spill
 Rebuild the library	Bygg biblioteket på nytt
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Spill i %1, og i mapper inni den, blir også funnet. De i en mappe med navnet på systemet («PSX», «Dreamcast», «FBNeo»...) gjenkjennes alltid.
 Download it as games are shown	Last dem ned når spill vises
 Download all artwork	Last ned alle bilder
 Downloading artwork	Laster ned bilder
 Download all cheats	Last ned alle juksekoder
-Filter and artwork of each system	Filter og bilder for hvert system
 Filter and artwork	Filter og bilder
-Import saves	Importer lagringer
 The other emulator's folder, or a ZIP file	Mappen til den andre emulatoren, eller en ZIP-fil
-Import RetroArch artwork	Importer bilder fra RetroArch
-BIOS files	BIOS-filer
 Graphics card	Grafikkort
 Max FPS	Maks FPS
-Place of the FPS	Plassering av FPS
 %1 (not connected)	%1 (ikke tilkoblet)
 For Nintendo DS games. They only hear it while you hold L2.	For Nintendo DS-spill. De hører den bare mens du holder L2.
 Games continue from where you left them. What you save inside the game is always kept.	Spill fortsetter der du slapp. Det du lagrer i selve spillet, beholdes alltid.
 Every %1 minutes	Hvert %1. minutt
-While playing	Under spilling
-Other	Annet
 Pause on focus loss	Pause når vinduet mister fokus
 Default is the filter in Video and sound, and the artwork in Library.	Standard er filteret i Bilde og lyd, og bildet i Bibliotek.
 It has none.	Den har ingen.
@@ -128,7 +108,6 @@ Automatic: not used	Automatisk: ikke i bruk
 Automatic: player %1	Automatisk: spiller %1
 Keyboard	Tastatur
 Buttons in games	Knapper i spill
-Strength	Styrke
 Show them when the screen is touched	Vis dem når skjermen berøres
 Leave empty	La stå tom
 Reset keyboard	Tilbakestill tastatur
@@ -151,7 +130,6 @@ Answer Google's question in your browser. It needs a mouse or a keyboard.	Svar p
 Linked	Tilkoblet
 Linked to %1	Koblet til %1
 Your saves, on every device linked to the same account. It opens your browser.	Lagringene dine, på alle enheter som er koblet til samme konto. Det åpner nettleseren.
-Sync now	Synkroniser nå
 Syncing: %1 of %2	Synkroniserer: %1 av %2
 Syncing	Synkroniserer
 When the app starts, and before and after each game.	Når appen starter, og før og etter hvert spill.
@@ -297,7 +275,6 @@ Gamepad test	Test av håndkontroll
 Connect a gamepad to try it here	Koble til en håndkontroll for å prøve den her
 Keyboard %1	Tastatur %1
 Your saves and settings are in this folder until it can:	Til det går, er lagringene og innstillingene dine i denne mappen:
-It starts again, as if it was turned off and on. What you haven't saved will be lost.	Det starter på nytt, som om det ble slått av og på. Det du ikke har lagret, går tapt.
 Grid of covers	Rutenett med omslag
 Details next to the list	Detaljer ved siden av listen
 The full screen UI can't be drawn on this computer. The log says why.	Fullskjermvisningen kan ikke vises på denne datamaskinen. Loggen sier hvorfor.
@@ -433,13 +410,11 @@ The game's save isn't the autosave's: starting from the save	Spillets lagring er
 The autosave kept crashing: loading an older one	Autolagringen krasjet hele tiden: laster inn en eldre
 The autosave kept crashing: starting without it	Autolagringen krasjet hele tiden: starter uten den
 Continuing from your autosave	Fortsetter fra autolagringen din
-Medium	Middels
 Same as screen	Samme som skjermen
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Ubegrenset venter ikke på skjermen: mindre forsinkelse, men bildet kan rives opp. Hurtigspoling går også over 60. Spillet må startes på nytt.
 By position	Etter plassering
 Button icons	Knappeikoner
 Uncapped	Ubegrenset
-FPS and speed	FPS og hastighet
 Full screen UI (when a gamepad is on)	Fullskjermvisning (når en håndkontroll er på)
 Found	Funnet
 Required	Påkrevd
@@ -447,9 +422,6 @@ Recommended	Anbefalt
 Optional	Valgfri
 Add folder	Legg til mappe
 Each system can have artwork of its own, in Filter and artwork.	Hvert system kan ha sitt eget bilde, i Filter og bilder.
-For every game at once	For alle spill samtidig
-Download artwork	Last ned bilder
-Download cheats	Last ned juksekoder
 Choose the folder for screenshots	Velg mappen for skjermbilder
 Screenshots folder	Mappe for skjermbilder
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Lagringene dine, på alle enheter som er koblet til samme konto: Android-appen har dem også. De er i en skjult NeoBandit-mappe i Disken din, den eneste den kan se.
@@ -457,7 +429,6 @@ When	Når
 Answer Google's question in your browser.	Svar på spørsmålet fra Google i nettleseren.
 Not linked.	Ikke tilkoblet.
 Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Spill fortsetter der du slapp. Slått av starter de fra begynnelsen; det du lagrer i selve spillet, beholdes alltid.
-Gamepad rumble	Vibrasjon i håndkontrollen
 Window	Vindu
 Start games in full screen	Start spill i fullskjerm
 They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	De skjules når en tast eller håndkontroll brukes. Størrelse og plassering er i spillets meny, Rediger berøringskontroller.
@@ -483,3 +454,6 @@ By	Av
 For	For
 Description	Beskrivelse
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 er lettere og sparer batteri. Spill til disse konsollene går ikke over 60 (noen få når 75), og spoling fremover viser høyst 60. Spillets hastighet endres aldri.
+Resume	Fortsett
+Save	Lagre
+Load	Last inn

@@ -53,7 +53,7 @@
     <string name="reset_settings_warning_message_description">NeoBandit の設定を初期状態に戻します。セーブデータとステートはそのまま残ります。お気に入り、プレイ履歴、カスタム名、カスタムカバーは消去されます。</string>
     <string name="settings_title_save_sync">クラウドセーブ</string>
     <string name="settings_description_save_sync">セーブデータをクラウドにバックアップして同期する</string>
-    <string name="settings_save_sync_refresh">手動同期</string>
+    <string name="settings_save_sync_refresh">今すぐ同期</string>
     <string name="settings_save_sync_refresh_description">手動同期を実行します\n%1$s</string>
     <string name="settings_save_sync_enable_auto">自動同期</string>
     <string name="settings_save_sync_enable_auto_description">Wi-Fi接続時に、ゲームプレイの前後に自動的に同期を実行します</string>
@@ -69,8 +69,8 @@
     <string name="settings_save_sync_light_states_all_off">軽いものをすべてオフにする</string>
     <string name="game_context_menu_add_to_favorites">お気に入りに追加</string>
     <string name="game_context_menu_remove_from_favorites">お気に入りから削除</string>
-    <string name="game_context_menu_resume">再開</string>
-    <string name="game_context_menu_restart">再起動</string>
+    <string name="game_context_menu_resume">プレイ</string>
+    <string name="game_context_menu_restart">最初からやり直す</string>
     <string name="game_context_menu_create_shortcut">ホーム画面に追加</string>
     <string name="home_notification_title">通知を有効化</string>
     <string name="home_notification_message">NeoBandit は、ゲームや操作がバックグラウンドで実行されているときに通知を使用します。</string>
@@ -80,14 +80,14 @@
     <string name="home_empty_title">ROMディレクトリを選択</string>
     <string name="home_empty_message">NeoBanditはROMファイルが入ったディレクトリをスキャンする必要があります。
 \nこれには数分かかる場合があります。</string>
-    <string name="game_menu_save">保存</string>
-    <string name="game_menu_load">読み込み</string>
+    <string name="game_menu_save">状態を保存</string>
+    <string name="game_menu_load">状態をロード</string>
     <string name="game_menu_restart">再起動</string>
-    <string name="game_menu_quit">終了</string>
+    <string name="game_menu_quit">ゲームを終了</string>
     <string name="game_menu_settings">設定</string>
     <string name="game_menu_state">一時保存 %1$s</string>
-    <string name="game_menu_change_disk_button">ディスクの変更</string>
-    <string name="game_menu_edit_touch_controls">コントロールを編集</string>
+    <string name="game_menu_change_disk_button">ディスク</string>
+    <string name="game_menu_edit_touch_controls">タッチ操作を編集</string>
     <string name="game_menu_mute_audio">ミュート</string>
     <string name="game_menu_fast_forward">早送り</string>
     <string name="game_menu_change_disk_disk">ディスク %1$s</string>
@@ -227,7 +227,7 @@
     <string name="import_source_folder">フォルダ</string>
     <string name="import_source_zip">ZIP ファイル</string>
     <string name="import_saves_started">セーブデータをインポートしています…</string>
-    <string name="import_covers_title">RetroArch のカバー画像をインポート</string>
+    <string name="import_covers_title">RetroArch のアートワークをインポート</string>
     <string name="import_covers_description">RetroArch の thumbnails フォルダから NeoBandit フォルダにカバー画像をコピーします</string>
     <string name="import_covers_running">カバー画像をインポートしています…</string>
     <string name="import_covers_result">RetroArch から %1$d 件のカバー画像をインポートしました。</string>
@@ -502,7 +502,7 @@
     <!-- NeoBandit: the system file manager entry (saves and states only) and its two folders -->
     <string name="documents_root_title">NeoBandit セーブデータ</string>
     <string name="documents_core_saves">コアのセーブデータ</string>
-    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_fps">FPS と速度</string>
     <string name="framerate_mode_detailed">詳細</string>
     <string name="framerate_detailed_note">一部のデバイスではすべての値を読み取れません。</string>
     <string name="framerate_position">位置</string>

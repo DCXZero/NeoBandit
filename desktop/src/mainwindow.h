@@ -100,6 +100,8 @@ private:
     QStringList folders() const;
     void openLastGame();
     void waitFor(const QString& text, std::atomic<bool>* cancelled, const std::function<void()>& task);
+    /** Of another emulator: from its folder, or a ZIP file. */
+    void chooseSaves(bool zip);
     void importSaves(const QString& source);
     void doImportSaves(const QString& source);
     void importCovers();
@@ -131,7 +133,8 @@ private:
     void addGamesFolder();
     void addFolder(const QString& folder);
     void chooseGame();
-    void showSettings(bool atControls = false);
+    enum class SettingsPage { First, Controls, Cores };
+    void showSettings(SettingsPage page = SettingsPage::First);
     void showContextMenu(const QPoint& place);
     void showAbout();
     void showKeys();

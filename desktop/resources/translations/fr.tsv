@@ -28,7 +28,6 @@ Removed from favorites	Retiré des favoris
 Desktop version	Version de bureau
 Close NeoBandit	Fermer NeoBandit
 This game isn't there any more	Ce jeu n'est plus là
-Restart from the beginning	Recommencer depuis le début
 Name of %1	Nom de %1
 Artwork for %1	Image de %1
 This picture can't be used:	Cette image ne peut pas être utilisée :
@@ -37,13 +36,7 @@ Downloads	Téléchargements
 Pictures	Images
 Disk	Disque
 Choose this folder	Choisir ce dossier
-Save state	Sauvegarder l'état
-Load state	Charger l'état
-Disc	Disque
 Save a screenshot	Enregistrer une capture
-Edit touch controls	Modifier les commandes tactiles
-Reset the game	Réinitialiser le jeu
-Close game	Fermer le jeu
 Close the game	Fermer le jeu
 Disc %1	Disque %1
 The core of %1 has no cheats.	Le cœur de %1 n'a pas de codes de triche.
@@ -51,7 +44,6 @@ All of RetroArch's cheats are already here.	Tous les codes de RetroArch sont dé
 Restored 1 cheat.	1 code restauré.
 Restored %1 cheats.	%1 codes restaurés.
 Looking for cheats	Recherche de codes
-Add a cheat	Ajouter un code
 The cheats couldn't be saved. They'll be here until the game is closed.	Les codes n'ont pas pu être enregistrés. Ils resteront ici jusqu'à la fermeture du jeu.
 Delete "%1"?	Supprimer « %1 » ?
 Cheats you added or imported can't be restored.	Les codes que vous avez ajoutés ou importés ne peuvent pas être restaurés.
@@ -74,14 +66,10 @@ Circle	Rond
 Square	Carré
 Triangle	Triangle
 The language changes the next time NeoBandit starts.	La langue changera au prochain démarrage de NeoBandit.
-App color	Couleur de l'application
-Tint the background with the app color	Teinter le fond avec la couleur de l'application
 Start in	Démarrer dans
-Open the last game when the app starts	Ouvrir le dernier jeu au démarrage de l'application
 Screenshots	Captures d'écran
 Folder for screenshots	Dossier des captures d'écran
 Use the default folder	Utiliser le dossier par défaut
-Check now	Vérifier maintenant
 Reset all settings	Réinitialiser tous les paramètres
 Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept.	Remettre tous les paramètres par défaut, y compris ceux des commandes et des systèmes ?\n\nVos dossiers de jeux, favoris, temps de jeu, sauvegardes et jaquettes sont conservés.
 Games folders	Dossiers de jeux
@@ -90,28 +78,20 @@ Removing a folder here doesn't delete any file, and favorites and play time are 
 Remove	Retirer
 Add a folder	Ajouter un dossier
 Choose your games folder	Choisissez votre dossier de jeux
-Look for new games	Chercher de nouveaux jeux
 Rebuild the library	Reconstruire la bibliothèque
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Les jeux dans %1, et dans les dossiers à l'intérieur de ceux-ci, sont aussi trouvés. Ceux d'un dossier portant le nom de leur système (« PSX », « Dreamcast », « FBNeo »...) sont toujours reconnus.
 Download it as games are shown	Les télécharger à l'affichage des jeux
 Download all artwork	Télécharger toutes les illustrations
 Downloading artwork	Téléchargement des illustrations
 Download all cheats	Télécharger tous les codes
-Filter and artwork of each system	Filtre et illustrations de chaque système
 Filter and artwork	Filtre et illustrations
-Import saves	Importer des sauvegardes
 The other emulator's folder, or a ZIP file	Le dossier de l'autre émulateur, ou un fichier ZIP
-Import RetroArch artwork	Importer les illustrations de RetroArch
-BIOS files	Fichiers BIOS
 Graphics card	Carte graphique
 Max FPS	FPS maximum
-Place of the FPS	Position des FPS
 %1 (not connected)	%1 (non connecté)
 For Nintendo DS games. They only hear it while you hold L2.	Pour les jeux Nintendo DS. Ils ne l'entendent que lorsque vous maintenez L2.
 Games continue from where you left them. What you save inside the game is always kept.	Les jeux reprennent là où vous les avez laissés. Ce que vous sauvegardez dans le jeu est toujours conservé.
 Every %1 minutes	Toutes les %1 minutes
-While playing	Pendant le jeu
-Other	Autres
 Pause on focus loss	Pause en changeant de fenêtre
 Default is the filter in Video and sound, and the artwork in Library.	Par défaut est le filtre de Vidéo et son, et l'illustration de Bibliothèque.
 It has none.	Il n'en a aucun.
@@ -128,7 +108,6 @@ Automatic: not used	Automatique : non utilisé
 Automatic: player %1	Automatique : joueur %1
 Keyboard	Clavier
 Buttons in games	Boutons dans les jeux
-Strength	Intensité
 Show them when the screen is touched	Les afficher quand l'écran est touché
 Leave empty	Laisser vide
 Reset keyboard	Réinitialiser le clavier
@@ -151,7 +130,6 @@ Answer Google's question in your browser. It needs a mouse or a keyboard.	Répon
 Linked	Associé
 Linked to %1	Associé à %1
 Your saves, on every device linked to the same account. It opens your browser.	Vos sauvegardes, sur tous les appareils associés au même compte. Cela ouvre votre navigateur.
-Sync now	Synchroniser maintenant
 Syncing: %1 of %2	Synchronisation : %1 sur %2
 Syncing	Synchronisation
 When the app starts, and before and after each game.	Au démarrage de l'application, et avant et après chaque jeu.
@@ -297,7 +275,6 @@ Gamepad test	Test de la manette
 Connect a gamepad to try it here	Connectez une manette pour l'essayer ici
 Keyboard %1	Clavier %1
 Your saves and settings are in this folder until it can:	Vos sauvegardes et paramètres sont dans ce dossier en attendant :
-It starts again, as if it was turned off and on. What you haven't saved will be lost.	Il redémarre, comme s'il avait été éteint puis rallumé. Ce que vous n'avez pas sauvegardé sera perdu.
 Grid of covers	Grille de jaquettes
 Details next to the list	Détails à côté de la liste
 The full screen UI can't be drawn on this computer. The log says why.	L'interface plein écran ne peut pas être affichée sur cet ordinateur. Le journal dit pourquoi.
@@ -433,13 +410,11 @@ The game's save isn't the autosave's: starting from the save	La sauvegarde du je
 The autosave kept crashing: loading an older one	La sauvegarde auto plantait sans cesse : chargement d'une plus ancienne
 The autosave kept crashing: starting without it	La sauvegarde auto plantait sans cesse : démarrage sans elle
 Continuing from your autosave	Reprise depuis votre sauvegarde auto
-Medium	Moyenne
 Same as screen	Comme l'écran
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Illimité n'attend pas l'écran : moins de délai, mais l'image peut se déchirer. L'avance rapide dépasse aussi 60. Le jeu doit être redémarré.
 By position	Par position
 Button icons	Icônes des boutons
 Uncapped	Illimité
-FPS and speed	FPS et vitesse
 Full screen UI (when a gamepad is on)	Interface plein écran (quand une manette est allumée)
 Found	Trouvé
 Required	Requis
@@ -447,9 +422,6 @@ Recommended	Recommandé
 Optional	Facultatif
 Add folder	Ajouter un dossier
 Each system can have artwork of its own, in Filter and artwork.	Chaque système peut avoir sa propre illustration, dans Filtre et illustrations.
-For every game at once	Pour tous les jeux à la fois
-Download artwork	Télécharger les illustrations
-Download cheats	Télécharger les codes
 Choose the folder for screenshots	Choisissez le dossier des captures d'écran
 Screenshots folder	Dossier des captures d'écran
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Vos sauvegardes, sur tous les appareils associés au même compte : l'application Android les a aussi. Elles sont dans un dossier caché de NeoBandit sur votre Drive, le seul qu'il peut voir.
@@ -457,7 +429,6 @@ When	Quand
 Answer Google's question in your browser.	Répondez à la question de Google dans votre navigateur.
 Not linked.	Non associé.
 Games continue from where you left them. Off, they start from the beginning; what you save inside the game is always kept.	Les jeux reprennent là où vous les avez laissés. Désactivé, ils commencent au début ; ce que vous sauvegardez dans le jeu est toujours conservé.
-Gamepad rumble	Vibration de la manette
 Window	Fenêtre
 Start games in full screen	Démarrer les jeux en plein écran
 They hide when a key or a gamepad is used. Their size and place are in the game's menu, Edit touch controls.	Elles se cachent quand une touche ou une manette est utilisée. Leur taille et leur position sont dans le menu du jeu, Modifier les commandes tactiles.
@@ -483,3 +454,6 @@ By	Par
 For	Pour
 Description	Description
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 est plus léger et économise la batterie. Les jeux de ces consoles ne dépassent pas 60 (quelques-uns atteignent 75), et l'avance rapide en affiche 60 au maximum. La vitesse du jeu ne change jamais.
+Resume	Reprendre
+Save	Sauvegarder
+Load	Charger

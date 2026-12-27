@@ -83,7 +83,7 @@
     <string name="import_source_folder">Folder</string>
     <string name="import_source_zip">ZIP file</string>
     <string name="import_saves_started">Importing saves…</string>
-    <string name="import_covers_title">Import RetroArch Covers</string>
+    <string name="import_covers_title">Import RetroArch artwork</string>
     <string name="import_covers_description">Copy covers from RetroArch\'s thumbnails folder into the NeoBandit folder</string>
     <string name="import_covers_running">Importing covers…</string>
     <string name="import_covers_result">Imported %1$d covers from RetroArch.</string>
@@ -110,7 +110,7 @@
     <string name="home_import_saves_title">Import Saves</string>
     <string name="home_import_saves_message">Import your saves from other emulators or folders.</string>
     <string name="home_import_saves_action">Import Saves</string>
-    <string name="settings_title_import_saves">Import Saves</string>
+    <string name="settings_title_import_saves">Import saves</string>
     <string name="settings_description_import_saves">From RetroArch or other emulators</string>
     <string name="import_saves_result">Imported %1$d battery saves and %2$d save states. %3$d skipped (already up to date or not readable).</string>
     <string name="import_saves_failed">No saves found there, or the NeoBandit folder isn\'t set up.</string>
@@ -138,7 +138,7 @@
 
     <string name="settings_description_hd_quality">Adjust the quality of HD mode</string>
     <string name="settings_hd_quality_low">Low</string>
-    <string name="settings_hd_quality_mid">Mid</string>
+    <string name="settings_hd_quality_mid">Medium</string>
     <string name="settings_hd_quality_high">High</string>
 
     <string name="settings_title_viewport_alignment">Game screen position</string>
@@ -181,7 +181,7 @@
 
     <string name="settings_title_save_sync">Cloud saves</string>
     <string name="settings_description_save_sync">Back up and Sync your saves on the cloud</string>
-    <string name="settings_save_sync_refresh">Manual Sync</string>
+    <string name="settings_save_sync_refresh">Sync now</string>
     <string name="settings_save_sync_refresh_description">Perform a manual Sync now\n%1$s</string>
     <string name="settings_save_sync_enable_auto">Auto-Sync</string>
     <string name="settings_save_sync_enable_auto_description">Automatically perform a Sync before and after a game session when connected to Wifi</string>
@@ -198,8 +198,8 @@
 
     <string name="game_context_menu_add_to_favorites">Add to favorites</string>
     <string name="game_context_menu_remove_from_favorites">Remove from favorites</string>
-    <string name="game_context_menu_resume">Resume</string>
-    <string name="game_context_menu_restart">Restart</string>
+    <string name="game_context_menu_resume">Play</string>
+    <string name="game_context_menu_restart">Restart from the beginning</string>
     <string name="game_context_menu_create_shortcut">Add to home screen</string>
 
     <string name="game_context_menu_add_custom_name">Add custom name</string>
@@ -220,10 +220,10 @@
     <string name="home_roms_main_action">NeoBandit folder</string>
 
 
-    <string name="game_menu_save">Save</string>
-    <string name="game_menu_load">Load</string>
+    <string name="game_menu_save">Save state</string>
+    <string name="game_menu_load">Load state</string>
     <string name="game_menu_restart">Restart</string>
-    <string name="game_menu_quit">Quit</string>
+    <string name="game_menu_quit">Close game</string>
     <string name="game_menu_settings">Settings</string>
     <string name="game_menu_state">State %1$s</string>
     <string name="game_menu_state_autosave">Autosave</string>
@@ -236,12 +236,12 @@
     <string name="settings_title_menus_portrait">Menus always in portrait</string>
     <string name="settings_description_menus_portrait">App\'s menus always in portrait mode, even when games are set to landscape</string>
     <string name="game_menu_state_autosave_automatic">Saved automatically</string>
-    <string name="game_menu_change_disk_button">Change Disk</string>
-    <string name="game_menu_edit_touch_controls">Edit Controls</string>
+    <string name="game_menu_change_disk_button">Disc</string>
+    <string name="game_menu_edit_touch_controls">Edit touch controls</string>
     <string name="game_menu_mute_audio">Mute</string>
-    <string name="game_menu_fast_forward">Fast-Forward</string>
-    <string name="game_menu_change_disk_disk">Disk %1$s</string>
-    <string name="game_menu_tilt_sensor">Tilt Sensor</string>
+    <string name="game_menu_fast_forward">Fast-forward</string>
+    <string name="game_menu_change_disk_disk">Disc %1$s</string>
+    <string name="game_menu_tilt_sensor">Tilt sensor</string>
     <string name="game_menu_center_tilt">Center tilt</string>
     <string name="game_menu_center_tilt_description">Hold the device the way you play, then tap. The game resumes with that position as the center.</string>
 
@@ -551,7 +551,7 @@
     <!-- NeoBandit: the system file manager entry (saves and states only) -->
     <string name="documents_root_title">NeoBandit Saves</string>
     <string name="documents_core_saves">Core saves</string>
-    <string name="framerate_mode_fps">FPS</string>
+    <string name="framerate_mode_fps">FPS and speed</string>
     <string name="framerate_mode_detailed">Detailed</string>
     <string name="framerate_detailed_note">Some devices don\'t allow all values to be read.</string>
     <string name="framerate_position">Position</string>
