@@ -129,7 +129,7 @@ BigScreen::~BigScreen() { pool.waitForDone(); }
 
 // The UI
 
-void BigScreen::start() {
+void BigScreen::start(const std::optional<bigscreen::Where>& place) {
     if (whole) return;
     whole = true;
     prepare();
@@ -137,8 +137,10 @@ void BigScreen::start() {
     std::vector<bigscreen::Category> categories {{tls("General"), "settings"}, {tls("Library"), "games"}, {tls("Video and sound"), "filter"}, {tls("Games"), "play"},
                                                  {tls("Controls"), "controls"}, {tls("Cloud saves"), "save"}, {tls("About"), "credits"}};
     window.player->withBigScreen([categories = std::move(categories)](Ui& ui) mutable { ui.setCategories(std::move(categories)); });
-    window.player->withBigScreen([tab = bigscreen::Tab(window.settings.bigScreenTab())](Ui& ui) { ui.openTab(tab); });
+    window.player->withBigScreen([place = place.value_or(bigscreen::Where {bigscreen::Tab(window.settings.bigScreenTab()), {}, {}, {}})](Ui& ui) { ui.goTo(place); });
     updateViews();
+    // The menu of a game that is running has a row for the other UI.
+    refresh();
 }
 
 /** Whether it's for everything or only for the menu. */
@@ -158,12 +160,14 @@ void BigScreen::updateViews() {
     window.player->withBigScreen([views](Ui& ui) { ui.setViews(views); });
 }
 
-void BigScreen::stop() {
+void BigScreen::stop(bool stay) {
     if (!on) return;
+    if (whole && stay) window.player->withBigScreen([this](Ui& ui) { run([this, place = ui.where()] { window.showPlace(place); }); });
     whole = false;
     // The menu stays open, now over the window's UI.
     if (window.playing) {
         levels(Surface::Settings).clear();
+        refresh();
         return sendGraphics();
     }
     on = false;

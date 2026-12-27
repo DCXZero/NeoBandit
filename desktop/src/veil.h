@@ -25,13 +25,13 @@ private:
     void follow();
 };
 
-/** While a game opens. Only the small circle in the middle is drawn again. */
+/** While a game or the full-screen UI opens. Only the small circle in the middle is drawn again. */
 class LoadingVeil : public Veil {
     Q_OBJECT
 
 public:
     explicit LoadingVeil(QWidget* window);
-    /** Not at once: many games open right away, and it would only be a flash. */
+    /** Not at once: most open right away, and it would only be a flash. */
     void begin(const QString& text);
     void end();
     const QString& shownText() const { return text; }

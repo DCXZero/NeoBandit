@@ -175,6 +175,13 @@ private:
     void switchUi();
     /** The window itself: only for setBigScreen(). */
     void setFullscreen(bool full);
+    /** Over a game in full screen: the keys of its menu and, [withUi], of the other UI. */
+    void hintKeys(bool withUi);
+    /** The page and the game of the library, for the full-screen UI and from it. */
+    bigscreen::Where placeShown() const;
+    void showPlace(const bigscreen::Where& place);
+    /** False: it isn't on this page. */
+    bool selectGame(const QString& path);
     void setCoverSize(int size);
     void changeCoverSize(int by);
     QString libraryPage() const;
@@ -202,6 +209,8 @@ private:
     bool updateAsked = false;
 
     QStackedWidget* pages = nullptr;
+    /** Nothing: until the full-screen UI draws. The library is only for the window. */
+    QWidget* blankPage = nullptr;
     /** Where the game is drawn, and the page with it: the ones for OpenGL, or for Vulkan. */
     QWidget* gamePage = nullptr;
     GameView* view = nullptr;
@@ -294,6 +303,12 @@ private:
     bool fullscreen = false;
     /** The full-screen UI came with the game, and goes with it ("Start games in full screen"). */
     bool untilGameEnds = false;
+    /** Changed of UI while the game was starting: it stays in that one, whatever the settings say. */
+    bool uiSwitched = false;
+    /** Of the game that is starting. */
+    QString startingText;
+    /** Until the full-screen UI draws. */
+    QElapsedTimer uiStarting;
     int slot = 0;
     /** Until the app closes. */
     bool muted = false;

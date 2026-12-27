@@ -203,6 +203,8 @@ public:
 
     /** The full-screen UI, in the place of the library, and over a game for its menu. [host]: it must be there until the thread ends.
      *  [onlyMenu]: only over the game that is running; it goes with it. */
+    /** Starts the graphics card's driver ahead of the first game or full-screen UI, which would wait for it. */
+    void wakeGraphics(GraphicsApi api, const std::string& card);
     void startBigScreen(bigscreen::Host& host, bigscreen::Fonts fonts, BigScreenGraphics graphics, bool onlyMenu);
     /** bigScreenStopped() tells when. */
     void stopBigScreen();
@@ -362,6 +364,9 @@ private:
     std::string watched;
     std::optional<Controls::GamepadState> lastSeen;
     std::vector<std::string> cheats;
+    /** The window has just appeared or changed: what's drawn may not be seen yet, so what stands still is drawn again until then. */
+    std::chrono::steady_clock::time_point settledAt {};
+    void unsettle();
     bool pausedByUser = false, inBackground = false, paused = false, redraw = false;
     /** Paused, but the game changed (a state was loaded): one frame shows it. */
     bool runOnce = false;

@@ -70,6 +70,16 @@ VulkanCard vulkanCard(const VulkanWindow& window) {
     }
 }
 
+void wakeVulkan(const std::string& card) {
+    VulkanWindow none;
+    none.card = card;
+    try {
+        const libretrodroid::VulkanDevice woken(&none, nullptr, false);
+    } catch (const std::exception& problem) {
+        logLine(std::string("No Vulkan here: ") + problem.what());
+    }
+}
+
 std::vector<std::string> graphicsCards() { return libretrodroid::VulkanDevice::cards(); }
 
 } // namespace app

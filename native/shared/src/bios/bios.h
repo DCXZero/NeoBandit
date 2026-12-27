@@ -89,6 +89,18 @@ std::vector<Listed> listed(const std::string& systemDirectory);
 /** Deletes known BIOS files last seen before [timestampMs] (a scan touches the ones it finds). */
 void deleteBiosBefore(const std::string& systemDirectory, int64_t timestampMs);
 
+struct Tidied {
+    /** File names. */
+    std::vector<std::string> moved, removed;
+};
+
+/**
+ * Leaves one copy of each known BIOS file that is somewhere in [systemDirectory], such as in a folder that the user
+ * dropped in it: in the place where its core looks. The other copies go if they are the same, byte by byte, and so do
+ * the folders that are empty. Files that differ, and those the app doesn't know, stay as they are.
+ */
+Tidied tidy(const std::string& systemDirectory);
+
 /**
  * Imports a found BIOS (a scan found [match] at [timestampMs]). Returns the path to copy the file to
  * (the platform writes it to "<path>.tmp" and renames it), or nothing when the copy there is kept

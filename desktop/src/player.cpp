@@ -51,6 +51,10 @@ LibretroDroid& engine() { return LibretroDroid::getInstance(); }
 
 } // namespace
 
+static std::string sinceText(steady_clock::time_point start) {
+    return std::to_string(std::chrono::duration_cast<std::chrono::milliseconds>(steady_clock::now() - start).count()) + " ms";
+}
+
 Player::Player(const DataFolder& data, std::string coresFolder, AskSystem ask, GetScreen getScreen)
         : data(data), coresFolder(std::move(coresFolder)), ask(std::move(ask)), getScreen(std::move(getScreen)), vulkanStarts(data.vulkanFile()) {
     setObjectName(QStringLiteral("Game"));
@@ -389,12 +393,18 @@ void Player::resize(int newWidth, int newHeight, float newDensity) {
         density = newDensity;
         touchControls->resize(width, height, density);
         if (session) engine().onSurfaceChanged(unsigned(width), unsigned(height));
-        redraw = true;
+        unsettle();
     });
 }
 
 void Player::drawAgain() {
-    post([this] { redraw = true; });
+    post([this] { unsettle(); });
+}
+
+void Player::unsettle() {
+    // A single picture could be lost, and in the full-screen UI the next one may only come when the clock changes.
+    settledAt = steady_clock::now() + std::chrono::seconds(2);
+    redraw = true;
 }
 
 void Player::setRefreshRate(float rate) {
@@ -408,6 +418,17 @@ void Player::setRefreshRate(float rate) {
 
 void Player::stopAfter(unsigned frames, const std::string& picture) {
     post([this, frames, picture] { frameLimit = frames; screenshot = picture; });
+}
+
+void Player::wakeGraphics(GraphicsApi api, const std::string& card) {
+    post([this, api, card] {
+        // Not after it crashed the app twice, whatever was chosen: the app would never open.
+        if (session || ui || vulkanHere || api == GraphicsApi::OpenGL || !vulkanStarts.begin()) return;
+        const auto starting = steady_clock::now();
+        wakeVulkan(card);
+        vulkanStarts.cancel();
+        logLine("The graphics driver took " + sinceText(starting));
+    });
 }
 
 void Player::startBigScreen(bigscreen::Host& host, bigscreen::Fonts fonts, BigScreenGraphics graphics, bool onlyMenu) {
@@ -472,6 +493,7 @@ void Player::run() {
     // Gamepads work with no SDL window, and come and go from a thread that isn't the main one.
     SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1");
     SDL_SetHint(SDL_HINT_JOYSTICK_THREAD, "1");
+    const auto starting = steady_clock::now();
     if (!SDL_Init(SDL_INIT_GAMEPAD)) logLine(std::string("No gamepads: ") + SDL_GetError());
     // More gamepads than the ones SDL knows by itself. Steam's and the user's own (SDL_GAMECONTROLLERCONFIG) still come first.
     if (QFile known(":/gamecontrollerdb.txt"); known.open(QIODevice::ReadOnly)) {
@@ -482,10 +504,12 @@ void Player::run() {
     // Without PulseAudio's: SDL's own size, as long as PipeWire's usual turn.
     const auto* driver = SDL_GetCurrentAudioDriver();
     if (driver != nullptr && std::string_view(driver) == "pipewire") SDL_ResetHint(SDL_HINT_AUDIO_DEVICE_SAMPLE_FRAMES);
+    logLine("Gamepads and sound took " + sinceText(starting));
     controls = std::make_unique<Controls>();
     touchControls = std::make_unique<TouchControls>(*controls);
 
     while (!quit) {
+        if ((session || uiGraphics) && steady_clock::now() < settledAt && surface->isExposed()) redraw = true;
         const bool menu = bigScreenShown() && (redraw || ui->needsDraw() || (!session && (!uiGraphics || frameLimit)));
         const bool idle = !menu && (!session || (paused && !redraw && !message.shown() && !keysHint.shown()));
         // Wakes now and then for gamepads that come and go; often when a button of theirs can do something.
@@ -951,6 +975,11 @@ bool Player::startBigScreenGraphics() {
     vsync = QSurfaceFormat::defaultFormat().swapInterval() > 0;
     refreshRate = uiWith.refreshRate;
     uiNew = true;
+    const auto starting = steady_clock::now();
+    const auto done = [&starting] {
+        logLine("The full-screen UI's graphics took " + sinceText(starting));
+        return true;
+    };
     try {
         uiWindow = vulkanScreen(uiWith.api, uiWith.card);
         if (uiWindow && uiWith.api == GraphicsApi::Automatic) vulkanStarts.begin();
@@ -958,7 +987,7 @@ bool Player::startBigScreenGraphics() {
     } catch (const std::exception& problem) {
         logLine(std::string("No Vulkan for the full-screen UI: ") + problem.what());
     }
-    if (uiGraphics) return true;
+    if (uiGraphics) return done();
     uiWindow.reset();
     try {
         useScreen(WantedOpenGl {});
@@ -968,7 +997,7 @@ bool Player::startBigScreenGraphics() {
         context.reset();
         return false;
     }
-    return true;
+    return done();
 }
 
 void Player::dropBigScreenGraphics() {

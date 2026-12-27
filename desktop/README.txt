@@ -15,7 +15,7 @@ from before stay in Load state, as Earlier autosave 1 and 2 (big ones, such as P
 Click a game's star to add it to your favorites, or right-click the game to give it a name or a cover of your own.
 Discover shows games you haven't played, others each day. F1 shows the keys; during a game, F1 or Escape opens the menu. The settings are in Tools > Settings.
 Keys, gamepad buttons and the app's shortcuts can be changed in the settings, under Controls, and so can who plays with what. The picture there moves with your gamepad, to test it.
-F11 changes between the window and the full screen UI, also during a game. Games start in full screen:
+F11 or Alt+Enter changes between the window and the full screen UI at any time, also during a game. Games start in full screen:
 Tools > Settings > Games turns it off.
 Keyboard: WASD or the arrows to move, Z X C V for A B Y X (on PlayStation: Cross,
 Square, Circle, Triangle), or J K L I in their places on the controller, Enter is Start and Backspace is Select.
@@ -58,7 +58,7 @@ Games that aren't recognized, and aren't in such a folder, don't show up in the 
 
 Your files are in Documents, in NeoBandit (File > Open the NeoBandit folder), laid out as on Android:
   ROMS      your games, if you want them there: other folders can be added in the settings
-  bios      BIOS files, for the systems that need them
+  bios      BIOS files, for the systems that need them: put them here, in folders or not, and each goes to its place
   saves     the games' own saves
   states    save states and autosaves
   state-previews  their pictures

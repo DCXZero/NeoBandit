@@ -70,6 +70,9 @@ namespace {
 
 constexpr const char* NAME = "NeoBandit";
 constexpr const char* RESETTING = later("The game starts again. Anything you haven't saved will be lost.");
+/** The app is still starting, in milliseconds: a gamepad that comes by then was there before. */
+constexpr int STARTING = 2500;
+
 constexpr int KIND_ROLE = Qt::UserRole, GROUP_ROLE = Qt::UserRole + 1;
 
 /** The driver gives its newest version compatible with the one asked for; some only give the newest
@@ -112,6 +115,8 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     detailsAction->setChecked(settings.details());
     connect(detailsAction, &QAction::toggled, this, [this](bool on) { settings.setDetails(on); updateView(); });
     pages->addWidget(createLibraryPage());
+    blankPage = new QWidget;
+    pages->addWidget(blankPage);
     setCentralWidget(pages);
     createMenus();
     createToolbar();
@@ -154,7 +159,6 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     connect(player.get(), &Player::gamepadsChanged, this, [this](const std::vector<Controls::Gamepad>& now) {
         gamepads = now;
         bigScreen->refresh();
-        constexpr int STARTING = 2500;
         if (!now.empty() && settings.startBigScreen() == 1 && !options.frames && launches == 0 && options.game.empty() && !settings.openLastGame() && isActiveWindow() &&
             QApplication::activeModalWidget() == nullptr && !running.hasExpired(STARTING)) setBigScreen(true);
     });
@@ -166,7 +170,10 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     });
     connect(player.get(), &Player::bigScreenReady, this, [this](bool works) {
         if (!bigScreen->isOn()) return;
+        loading->end();
         if (works) {
+            if (uiStarting.isValid()) logLine("The full-screen UI was ready after " + std::to_string(uiStarting.elapsed()) + " ms");
+            uiStarting.invalidate();
             pages->setCurrentWidget(gamePage);
             gamePage->setFocus();
             view->requestActivate();
@@ -320,6 +327,8 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     rescan();
     if (!options.frames && options.game.empty() && settings.openLastGame()) QTimer::singleShot(0, this, &MainWindow::openLastGame);
     // A game that is about to open syncs what it needs.
+    // Once the window is there.
+    if (!options.frames) QTimer::singleShot(500, this, [this] { if (launches == 0 && !bigScreen->isOn()) player->wakeGraphics(settings.graphicsApi(), settings.graphicsCard().toStdString()); });
     if (!options.frames && settings.autoSync()) QTimer::singleShot(1000, this, [this] { if (launches == 0) syncDrive(nullptr, false); });
     const auto last = settings.lastUpdateCheck();
     if (!options.frames && settings.updateDays() > 0 && (!last.isValid() || last.daysTo(QDateTime::currentDateTime()) >= settings.updateDays())) {
@@ -670,19 +679,64 @@ void MainWindow::updateLibrary() {
     const int scrolled = scrollBar->value();
     model->reload();
     updateSidebar();
-    if (!selected.isEmpty()) {
-        for (int row = 0; row < filter->rowCount(); row++) {
-            const auto index = filter->index(row, 0);
-            if (index.data(GameModel::PathRole).toString() == selected) {
-                grid->setCurrentIndex(index);
-                break;
-            }
-        }
-    }
+    if (!selected.isEmpty()) selectGame(selected);
     // Laid out after this returns.
     QTimer::singleShot(0, grid, [this, scrolled] { grid->verticalScrollBar()->setValue(scrolled); });
     updateEmptyText();
     updateActions();
+}
+
+bool MainWindow::selectGame(const QString& path) {
+    for (int row = 0; row < filter->rowCount(); row++) {
+        const auto index = filter->index(row, 0);
+        if (index.data(GameModel::PathRole).toString() != path) continue;
+        grid->setCurrentIndex(index);
+        return true;
+    }
+    return false;
+}
+
+bigscreen::Where MainWindow::placeShown() const {
+    using bigscreen::Shelf;
+    using Kind = GameFilter::Kind;
+    bigscreen::Where place {bigscreen::Tab::Games, Shelf::None, {}, grid->currentIndex().data(GameModel::PathRole).toString().toStdString()};
+    const auto* item = sidebar->currentItem();
+    if (item == nullptr) return place;
+    const auto on = [&place](Shelf shelf) {
+        place.tab = bigscreen::Tab::Home;
+        place.shelf = shelf;
+    };
+    switch (Kind(item->data(KIND_ROLE).toInt())) {
+        case Kind::All: break;
+        case Kind::Favorites: on(Shelf::Favorites); break;
+        case Kind::Recent: on(Shelf::Recent); break;
+        case Kind::MostPlayed: on(Shelf::MostPlayed); break;
+        case Kind::Discover: on(Shelf::Discover); break;
+        case Kind::Group:
+            place.tab = bigscreen::Tab::Systems;
+            place.system = item->data(GROUP_ROLE).toString().toStdString();
+            break;
+    }
+    return place;
+}
+
+void MainWindow::showPlace(const bigscreen::Where& place) {
+    using bigscreen::Shelf;
+    using Kind = GameFilter::Kind;
+    const auto group = QString::fromStdString(place.system), game = QString::fromStdString(place.game);
+    // Nothing chosen there, such as in the settings: the page stays.
+    if (group.isEmpty() && game.isEmpty()) return;
+    const auto kind = !group.isEmpty() ? Kind::Group : place.shelf == Shelf::Favorites ? Kind::Favorites : place.shelf == Shelf::Recent ? Kind::Recent :
+                      place.shelf == Shelf::MostPlayed ? Kind::MostPlayed : place.shelf == Shelf::Discover ? Kind::Discover : Kind::All;
+    for (int i = 0; i < sidebar->count(); i++) {
+        auto* item = sidebar->item(i);
+        // The title of the systems has none.
+        if (item->data(KIND_ROLE).isValid() && Kind(item->data(KIND_ROLE).toInt()) == kind && item->data(GROUP_ROLE).toString() == group) sidebar->setCurrentItem(item);
+    }
+    if (game.isEmpty() || selectGame(game)) return;
+    // What was being searched for here hides it.
+    search->clear();
+    selectGame(game);
 }
 
 void MainWindow::updateSidebar() {
@@ -1247,7 +1301,9 @@ void MainWindow::openGame(QString path, const catalog::GameSystem* system, bool 
     launches++;
     player->open(std::move(launch));
     const auto* game = library.find(path);
-    if (!options.frames && !bigScreen->isOn()) loading->begin(tl("Starting %1").arg(game != nullptr ? game->title : QFileInfo(path).fileName()));
+    startingText = tl("Starting %1").arg(game != nullptr ? game->title : QFileInfo(path).fileName());
+    uiSwitched = false;
+    if (!options.frames && !bigScreen->isOn()) loading->begin(startingText);
 }
 
 void MainWindow::useScreen(bool vulkan, bool vsync) {
@@ -1359,6 +1415,7 @@ void MainWindow::gameStarted(const QString& path, const QString& systemId, const
     playing = true;
     paused = false;
     loading->end();
+    uiStarting.invalidate();
     pages->setCurrentWidget(gamePage);
     gamePage->setFocus();
     keyboardGame = usesKeyboard;
@@ -1378,28 +1435,31 @@ void MainWindow::gameStarted(const QString& path, const QString& systemId, const
     setWindowTitle(playingTitle + " - " + NAME);
     statusBar()->hide();
     if (!playingPath.isEmpty()) library.setPlayed(playingPath);
-    if (settings.startFullscreen() && !options.frames && !closing && !bigScreen->isOn()) {
+    if (settings.startFullscreen() && !uiSwitched && !options.frames && !closing && !bigScreen->isOn()) {
         setBigScreen(true);
         untilGameEnds = true;
-    }
-    // With the touch controls, their menu button is there to see.
-    if (fullscreen && !touched) {
-        // The menus went away with no hint of how to get them back.
-        const auto& menu = keyboard.of(Action::Menu);
-        const auto& leave = keyboard.of(Action::FullScreen);
-        const auto padMenu = gamepads.empty() ? std::vector<int>() : settings.gamepad(QString::fromStdString(gamepads.front().id)).of(Action::Menu);
-        std::string keys;
-        // DOS games keep the keys for themselves, except with Ctrl; Ctrl+Escape is Windows'.
-        if (!menu.empty()) keys = (keyboardGame ? "Ctrl+" + keyName(menu.back()) : keyName(menu.front())) + ": " + tls("Menu") + "\n";
-        if (!padMenu.empty()) keys = codeName(false, padMenu.front()).toStdString() + (menu.empty() ? "" : " / ") + (menu.empty() ? ": " + tls("Menu") + "\n" : keys);
-        if (!untilGameEnds) player->hint({"fullscreen", keys.substr(0, keys.find('\n'))});
-        else player->hint({"fullscreen", keys + (leave.empty() ? "Alt+Enter" : keyName(leave.front())) + ": " + tls("Leave full screen")});
-    }
+    } else if (fullscreen) hintKeys(uiSwitched);
     updateCursor();
     updateActions();
     updatePlay();
     updateBackground();
     view->requestActivate();
+}
+
+void MainWindow::hintKeys(bool withUi) {
+    // With the touch controls, their menu button is there to see.
+    if (touched) return;
+    // The menus went away with no hint of how to get them back.
+    const auto& menu = keyboard.of(Action::Menu);
+    const auto& leave = keyboard.of(Action::FullScreen);
+    const auto padMenu = gamepads.empty() ? std::vector<int>() : settings.gamepad(QString::fromStdString(gamepads.front().id)).of(Action::Menu);
+    std::string keys;
+    // DOS games keep the keys for themselves, except with Ctrl; Ctrl+Escape is Windows'.
+    if (!menu.empty()) keys = keyboardGame ? "Ctrl+" + keyName(menu.back()) : keyName(menu.front());
+    if (!padMenu.empty()) keys = codeName(false, padMenu.front()).toStdString() + (keys.empty() ? "" : " / ") + keys;
+    if (!keys.empty()) keys += ": " + tls("Menu");
+    if (withUi) keys += (keys.empty() ? "" : "\n") + (leave.empty() ? "Alt+Enter" : keyName(leave.front())) + ": " + tls("Desktop version");
+    player->hint({"fullscreen", keys});
 }
 
 void MainWindow::gameStopped(qint64 seconds) {
@@ -1472,7 +1532,7 @@ bool MainWindow::eventFilter(QObject* object, QEvent* event) {
         return true;
     }
     // Keys arrive at a window first, then at the part of it that has the focus: once is enough.
-    if ((type == QEvent::KeyPress || type == QEvent::KeyRelease) && object->isWindowType() && pages->currentWidget() == gamePage &&
+    if ((type == QEvent::KeyPress || type == QEvent::KeyRelease) && object->isWindowType() && playing && pages->currentWidget() == gamePage &&
         QApplication::activeModalWidget() == nullptr && QApplication::activePopupWidget() == nullptr) {
         if (gameKey(*static_cast<QKeyEvent*>(event), type == QEvent::KeyPress)) return true;
     } else if (type == QEvent::KeyPress && object->isWindowType() && !playing && QApplication::activeModalWidget() == nullptr &&
@@ -1668,14 +1728,8 @@ void MainWindow::changeEvent(QEvent* event) {
     if (event->type() == QEvent::WindowStateChange) {
         updateBackground();
 #ifndef _WIN32
-        // The window manager has its own keys for it.
-        if (fullscreen != isFullScreen() && !isMinimized()) {
-            fullscreen = isFullScreen();
-            menuBar()->setVisible(!fullscreen);
-            toolbar->setVisible(!fullscreen && settings.toolbar());
-            statusBar()->setVisible(!fullscreen && !playing);
-            updateCursor();
-        }
+        // The window manager has its own keys for it: they change the UI too. It may still be on its way.
+        QTimer::singleShot(0, this, [this] { if (!leaving && fullscreen != isFullScreen() && !isMinimized()) setBigScreen(isFullScreen()); });
 #endif
         if (fullscreenAction != nullptr) fullscreenAction->setChecked(fullscreen);
     }
@@ -1760,9 +1814,9 @@ void MainWindow::nextFilter() {
 }
 
 void MainWindow::switchUi() {
-    // Not while a game is starting.
-    if (bigScreen->isOn() || playing || launches == 0) setBigScreen(!bigScreen->isOn());
-    else updateActions();
+    // The game that is starting goes where the user went.
+    uiSwitched = launches > 0 && !playing;
+    setBigScreen(!bigScreen->isOn());
 }
 
 void MainWindow::setFullscreen(bool full) {
@@ -1772,7 +1826,7 @@ void MainWindow::setFullscreen(bool full) {
     const bool known = isFullScreen();
     if (full) {
         // The app may be closed from here.
-        if (!options.frames) settings.setWindowGeometry(saveGeometry());
+        if (!options.frames && !known) settings.setWindowGeometry(saveGeometry());
         wasMaximized = isMaximized();
         menuBar()->hide();
         toolbar->hide();
@@ -1805,19 +1859,29 @@ void MainWindow::start() {
 }
 
 void MainWindow::setBigScreen(bool on) {
-    untilGameEnds = false;
+    const bool wasForGame = std::exchange(untilGameEnds, false);
     if (on == bigScreen->isOn()) return;
     if (on) {
         cursorAway = true;
-        bigScreen->start();
+        // Not as the app starts.
+        bigScreen->start(isVisible() && running.hasExpired(STARTING) ? std::optional(placeShown()) : std::nullopt);
+        // The library never shows in full screen, not even for a moment.
+        if (!playing) {
+            pages->setCurrentWidget(blankPage);
+            uiStarting.start();
+        }
         setFullscreen(true);
+        if (!playing && !options.frames) loading->begin(launches > 0 ? startingText : tl("Starting..."));
+        if (playing) hintKeys(true);
         updateBackground();
     } else {
-        bigScreen->stop();
+        bigScreen->stop(!wasForGame);
         setFullscreen(false);
         if (!playing) {
             pages->setCurrentIndex(0);
             grid->setFocus();
+            if (launches > 0) loading->begin(startingText);
+            else loading->end();
         }
     }
     updateCursor();
@@ -1893,7 +1957,7 @@ void MainWindow::closeEvent(QCloseEvent* event) {
     if (!undrawn) {
         event->ignore();
         if (std::exchange(leaving, true)) return;
-        bigScreen->stop();
+        bigScreen->stop(false);
         player->stopBigScreen();
         return;
     }

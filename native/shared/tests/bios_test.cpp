@@ -114,3 +114,58 @@ TEST_CASE("import keeps a present copy and replaces an unverified one") {
     bios::deleteBiosBefore(directory, 8000);
     CHECK_FALSE(files::exists(path));
 }
+
+TEST_CASE("tidy: one copy of each BIOS, where its core looks") {
+    namespace fs = std::filesystem;
+    const std::string directory = tempDirectory();
+    const auto at = [&](const std::string& name) { return files::join(directory, name); };
+    const auto put = [&](const std::string& name, const std::string& contents) {
+        fs::create_directories(files::pathOf(at(name)).parent_path());
+        writeFile(at(name), contents);
+    };
+    const std::string boot(512, 'l'), logo(256, 'g'), otherLogo(256, 'h');
+    put("Mine/Arcade/pgm.zip", "pgm");
+    put("Mine/Arcade/neogeo.zip", "neogeo");
+    put("fbneo/neogeo.zip", "neogeo");
+    put("Mine/lynxboot.img", boot);
+    put("lynxboot.img", boot);
+    put("Mine/gb_bios.bin", otherLogo);
+    put("gb_bios.bin", logo);
+    put("Copy/skns.zip", "skns");
+    put("Mine/skns.zip", "skns");
+    put("Mupen64plus/mupen64plus.ini", "settings");
+    put("Mine/notes.txt", "mine");
+    fs::create_directories(files::pathOf(at("Empty/Inside")));
+
+    const auto tidied = bios::tidy(directory);
+    CHECK(tidied.moved == std::vector<std::string> {"skns.zip", "pgm.zip"});
+    CHECK(std::set<std::string>(tidied.removed.begin(), tidied.removed.end()) == std::set<std::string> {"neogeo.zip", "lynxboot.img", "skns.zip"});
+    for (const char* name : {"fbneo/pgm.zip", "fbneo/neogeo.zip", "fbneo/skns.zip", "lynxboot.img", "gb_bios.bin", "Mupen64plus/mupen64plus.ini", "Mine/notes.txt"}) {
+        CHECK_MESSAGE(files::exists(at(name)), name);
+    }
+    // Another version: it isn't a copy.
+    CHECK(files::exists(at("Mine/gb_bios.bin")));
+    for (const char* name : {"Mine/Arcade", "Mine/lynxboot.img", "Copy", "Empty"}) CHECK_MESSAGE(!files::exists(at(name)), name);
+
+    const auto again = bios::tidy(directory);
+    CHECK(again.moved.empty());
+    CHECK(again.removed.empty());
+    CHECK(bios::tidy(at("nowhere")).moved.empty());
+}
+
+TEST_CASE("tidy: links stay, and so does the file they lead to") {
+    namespace fs = std::filesystem;
+    const std::string directory = tempDirectory();
+    fs::create_directories(files::pathOf(files::join(directory, "Mine")));
+    const auto file = files::join(directory, "Mine/lynxboot.img"), link = files::join(directory, "lynxboot.img");
+    writeFile(file, std::string(512, 'l'));
+    std::error_code error;
+    fs::create_symlink(files::pathOf(file), files::pathOf(link), error);
+    // Windows may not let us make one.
+    if (error) return;
+    const auto tidied = bios::tidy(directory);
+    CHECK(tidied.moved.empty());
+    CHECK(tidied.removed.empty());
+    CHECK(files::exists(file));
+    CHECK(files::exists(link));
+}

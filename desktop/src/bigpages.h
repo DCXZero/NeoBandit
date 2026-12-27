@@ -62,8 +62,10 @@ public:
     explicit BigScreen(MainWindow& window);
     ~BigScreen() override;
 
-    void start();
-    void stop();
+    /** [place]: what the window's library shows, to go on from there; null: the start screen of the settings. */
+    void start(const std::optional<bigscreen::Where>& place);
+    /** [stay]: the window's library goes on from where this one was. */
+    void stop(bool stay);
     /** Instead of the window's UI. */
     bool isOn() const { return whole; }
     /** What is asked or told goes in it: it's on, or its menu is over the game. */

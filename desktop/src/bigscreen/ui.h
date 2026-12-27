@@ -55,6 +55,18 @@ enum class View { Large, Small, List };
 enum class Place { Home, Games, Systems, SystemGames, Search };
 constexpr size_t PLACES = 5;
 enum class Tab { Home, Games, Systems, Search, Settings };
+/** The rows of Home. */
+enum class Shelf { None, Recent, Favorites, MostPlayed, Discover };
+/** What the library shows, to go on from there in the window's UI and back. */
+struct Where {
+    Tab tab = Tab::Home;
+    /** Of Home. */
+    Shelf shelf = Shelf::None;
+    /** Of Systems: the one whose games show, or empty. */
+    std::string system;
+    /** The path of the one with the focus, or empty. */
+    std::string game;
+};
 
 /** Pages of the app: the settings', the menu's of a running game, and one over anything. */
 enum class Surface { Settings, Menu, Popup };
@@ -103,6 +115,8 @@ public:
     /** [depth]: how many pages back leads out; 0: the surface goes away. */
     void show(Surface surface, int depth, Page page);
     void openTab(Tab tab);
+    void goTo(const Where& place);
+    Where where() const;
     void toast(const std::string& text);
     /** A keyboard on the screen. [done] runs on the app's thread, and not if the user goes back. [between]: what lines that are pasted get between them. */
     void askText(const std::string& title, const std::string& text, size_t most, std::function<void(std::string)> done, char between = ' ');
@@ -170,6 +184,7 @@ private:
         void set(int to);
     };
     struct Strip {
+        Shelf shelf = Shelf::None;
         std::string title, detail;
         std::vector<int> games;
         /** Its first one is big. */

@@ -366,15 +366,11 @@ void Library::copyBios(const QString& path, const lemuroid::bios::Match& match) 
     logLine("BIOS copied: " + QFileInfo(path).fileName().toStdString());
 }
 
-/** Some cores look in a folder of their own, such as dc: the files put next to it are copied there. */
+/** Some cores look in a folder of their own, such as dc: the files put anywhere in the BIOS folder go there. */
 void Library::sortBios() const {
-    QStringList files;
-    QDirIterator walk(biosFolder, QDir::Files | QDir::NoDotAndDotDot, QDirIterator::Subdirectories);
-    while (walk.hasNext()) files << walk.next();
-    for (const auto& path : files) {
-        const QFileInfo info(path);
-        if (const auto match = lemuroid::bios::find(info.fileName().toStdString(), info.size(), std::nullopt)) copyBios(path, *match);
-    }
+    const auto tidied = lemuroid::bios::tidy(biosFolder.toStdString());
+    for (const auto& name : tidied.moved) logLine("BIOS put in its place: " + name);
+    for (const auto& name : tidied.removed) logLine("BIOS that was there twice, one removed: " + name);
 }
 
 /** Returns a folder that couldn't be read, or nothing. */

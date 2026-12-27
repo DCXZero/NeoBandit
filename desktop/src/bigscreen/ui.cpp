@@ -174,10 +174,10 @@ void Ui::setLibrary(Library newLibrary) {
 
     auto oldStrips = std::exchange(strips, {});
     const std::string title = size_t(strip) < oldStrips.size() ? oldStrips[size_t(strip)].title : "";
-    if (!library.recent.empty()) strips.push_back({tls("Continue"), "", library.recent, true, {}});
-    if (!library.favorites.empty()) strips.push_back({tls("Favorites"), "", library.favorites, false, {}});
-    if (!library.mostPlayed.empty()) strips.push_back({tls("Most played"), "", library.mostPlayed, false, {}});
-    if (!library.discover.empty()) strips.push_back({tls("Discover"), tls("Games you haven't played, others each day"), library.discover, false, {}});
+    if (!library.recent.empty()) strips.push_back({Shelf::Recent, tls("Continue"), "", library.recent, true, {}});
+    if (!library.favorites.empty()) strips.push_back({Shelf::Favorites, tls("Favorites"), "", library.favorites, false, {}});
+    if (!library.mostPlayed.empty()) strips.push_back({Shelf::MostPlayed, tls("Most played"), "", library.mostPlayed, false, {}});
+    if (!library.discover.empty()) strips.push_back({Shelf::Discover, tls("Discover"), tls("Games you haven't played, others each day"), library.discover, false, {}});
     strip = 0;
     for (int i = 0; i < int(strips.size()); i++) {
         auto& each = strips[size_t(i)];
@@ -258,6 +258,36 @@ void Ui::openTab(Tab to) {
     tab = to;
     if (tab == Tab::Settings && settings.depth == 0) host.openCategory(category);
     changed = true;
+}
+
+void Ui::goTo(const Where& place) {
+    openTab(place.tab);
+    if (tab == Tab::Home) {
+        const auto wanted = std::ranges::find(strips, place.shelf, &Strip::shelf);
+        if (wanted != strips.end()) strip = int(wanted - strips.begin());
+        followStrip = true;
+    } else if (const auto wanted = std::ranges::find(library.systems, place.system, &System::id); tab == Tab::Systems && wanted != library.systems.end()) {
+        systemsGrid.set(int(wanted - library.systems.begin()));
+        systemsGrid.follow = true;
+        showSystem(place.system);
+    }
+    auto* grid = gamesGrid();
+    const auto* games = gamesShown();
+    if (grid == nullptr) return;
+    const auto game = std::ranges::find_if(*games, [&](int each) { return library.games[size_t(each)].path == place.game; });
+    if (game == games->end()) return;
+    onTabs = false;
+    grid->set(int(game - games->begin()));
+    grid->follow = true;
+}
+
+Where Ui::where() const {
+    auto& self = const_cast<Ui&>(*this);
+    Where place {tab, tab == Tab::Home && !strips.empty() ? strips[size_t(strip)].shelf : Shelf::None, tab == Tab::Systems ? system : std::string(), {}};
+    const auto* grid = self.gamesGrid();
+    const auto* games = self.gamesShown();
+    if (grid != nullptr && size_t(grid->focus) < games->size()) place.game = library.games[size_t((*games)[size_t(grid->focus)])].path;
+    return place;
 }
 
 void Ui::toast(const std::string& text) {

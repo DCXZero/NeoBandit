@@ -25,6 +25,9 @@ struct VulkanCard {
 /** Tries Vulkan on the window. */
 VulkanCard vulkanCard(const libretrodroid::VulkanWindow& window);
 
+/** Starts [card]'s driver, with nothing to draw on. The first time takes a while, up to many seconds on some computers; the next ones don't. */
+void wakeVulkan(const std::string& card);
+
 /** The names of those that Vulkan can use. It may take a moment: it starts their drivers. */
 std::vector<std::string> graphicsCards();
 
