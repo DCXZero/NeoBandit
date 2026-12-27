@@ -253,6 +253,7 @@ void Ui::show(Surface surface, int depth, Page page) {
 }
 
 void Ui::openTab(Tab to) {
+    passing = false;
     if (tab == Tab::Settings && to != tab) onPage = false;
     if (to != tab || to != Tab::Systems) system.clear();
     tab = to;
@@ -271,6 +272,7 @@ void Ui::goTo(const Where& place) {
         systemsGrid.follow = true;
         showSystem(place.system);
     }
+    if (tab == Tab::Search) waitAtSearch();
     auto* grid = gamesGrid();
     const auto* games = gamesShown();
     if (grid == nullptr) return;
@@ -308,7 +310,7 @@ bool Ui::isShown() const { return !inGame || menu.depth > 0 || popup.depth > 0 |
 
 Ui::Keyboard* Ui::writing() {
     if (asked) return &asked->keyboard;
-    if (picker.depth > 0 || popup.depth > 0 || inGame || tab != Tab::Search || onResults || onTabs) return nullptr;
+    if (picker.depth > 0 || popup.depth > 0 || inGame || tab != Tab::Search || onResults || onTabs || library.games.empty()) return nullptr;
     return &searchKeys;
 }
 
@@ -462,6 +464,8 @@ void Ui::move(int dx, int dy) {
         return;
     }
     if (onTabs) {
+        // From here they're walked one by one.
+        passing = false;
         if (dx != 0) changeTab(dx);
         else if (dy > 0) onTabs = false;
         return;
@@ -486,7 +490,8 @@ void Ui::move(int dx, int dy) {
             break;
         }
         case Tab::Search:
-            if (!onResults) moveKey(searchKeys, dx, dy, true);
+            if (library.games.empty()) onTabs = dy < 0;
+            else if (!onResults) moveKey(searchKeys, dx, dy, true);
             else if (!foundGrid.move(dx, dy)) {
                 if (dx < 0) onResults = false;
                 else if (dy < 0) onTabs = true;
@@ -557,14 +562,16 @@ void Ui::accept() {
         return;
     }
     if (const auto* game = focused()) return host.play(game->path);
+    if (tab != Tab::Settings && library.games.empty()) {
+        if (!library.choose.empty()) host.chooseGames();
+        return;
+    }
     if (tab == Tab::Search) return pressKey(searchKeys, true);
     if (tab == Tab::Systems && size_t(systemsGrid.focus) < library.systems.size()) return showSystem(library.systems[size_t(systemsGrid.focus)].id);
     if (tab == Tab::Settings) {
         if (onPage) return useRow(settings, 0);
         onPage = settings.row() != nullptr;
     }
-    // There are no games: the way to say where they are.
-    if ((tab == Tab::Home || tab == Tab::Games) && library.games.empty()) openTab(Tab::Settings);
 }
 
 void Ui::back() {
@@ -574,7 +581,10 @@ void Ui::back() {
     } else if (picker.depth > 0) picker = {};
     else if (popup.depth > 0) host.back(Surface::Popup);
     else if (inGame) host.back(Surface::Menu);
-    else if (onTabs) onTabs = false;
+    else if (onTabs && passing) {
+        onTabs = false;
+        openTab(Tab::Home);
+    } else if (onTabs) onTabs = false;
     else if (tab == Tab::Settings && onPage) {
         if (settings.depth > 1) host.back(Surface::Settings);
         else onPage = false;
@@ -586,7 +596,15 @@ void Ui::back() {
 
 void Ui::changeTab(int by) {
     constexpr int TABS = 5;
+    // Where the user was before passing by the search.
+    if (passing) onTabs = false;
     openTab(Tab((int(tab) + by + TABS) % TABS));
+    if (tab == Tab::Search) waitAtSearch();
+}
+
+void Ui::waitAtSearch() {
+    if (onTabs || onResults) return;
+    onTabs = passing = true;
 }
 
 void Ui::nextView() {

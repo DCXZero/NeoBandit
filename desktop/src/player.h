@@ -201,10 +201,10 @@ public:
     /** Saves and closes the game, waiting for it at most this long: the computer is turning off. */
     void closeNow(int milliseconds);
 
-    /** The full-screen UI, in the place of the library, and over a game for its menu. [host]: it must be there until the thread ends.
-     *  [onlyMenu]: only over the game that is running; it goes with it. */
     /** Starts the graphics card's driver ahead of the first game or full-screen UI, which would wait for it. */
     void wakeGraphics(GraphicsApi api, const std::string& card);
+    /** The full-screen UI, in the place of the library, and over a game for its menu. [host]: it must be there until the thread ends.
+     *  [onlyMenu]: only over the game that is running; it goes with it. */
     void startBigScreen(bigscreen::Host& host, bigscreen::Fonts fonts, BigScreenGraphics graphics, bool onlyMenu);
     /** bigScreenStopped() tells when. */
     void stopBigScreen();

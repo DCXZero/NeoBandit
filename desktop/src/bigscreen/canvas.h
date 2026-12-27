@@ -110,8 +110,8 @@ public:
     /** [middle]: of the line. Returns how wide it is. */
     float text(float x, float middle, std::string_view text, const Text& how);
     float widthOf(std::string_view text, float size, bool bold = false) const;
-    /** In as many lines as it needs. Returns how high they are. */
-    float paragraph(float x, float top, float wide, std::string_view text, float size, Color color, bool bold = false);
+    /** In as many lines as it needs, each in the middle if [centered]. Returns how high they are. */
+    float paragraph(float x, float top, float wide, std::string_view text, float size, Color color, bool bold = false, bool centered = false);
     float heightOf(std::string_view text, float wide, float size, bool bold = false) const;
     /** Of a joined() text. */
     float measure(std::string_view text, float size, bool bold) const;

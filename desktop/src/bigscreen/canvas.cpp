@@ -243,9 +243,10 @@ float Canvas::heightOf(std::string_view text, float wide, float size, bool bold)
     return float(linesOf(font(bold), size * pixels * LINE, joined(text), wide * pixels, nullptr)) * size * LINE;
 }
 
-float Canvas::paragraph(float x, float top, float wide, std::string_view text, float size, Color color, bool bold) {
+float Canvas::paragraph(float x, float top, float wide, std::string_view text, float size, Color color, bool bold, bool centered) {
     return size * LINE * float(linesOf(font(bold), size * pixels * LINE, joined(text), wide * pixels, [&](std::string_view line, int number) {
-        write(placeOf(x, mirrored ? measure(line, size, bold) : 0), top + float(number) * size * LINE, line, size, color, bold);
+        const float used = mirrored || centered ? measure(line, size, bold) : 0;
+        write(placeOf(x + (centered ? (wide - used) / 2 : 0), used), top + float(number) * size * LINE, line, size, color, bold);
     }));
 }
 

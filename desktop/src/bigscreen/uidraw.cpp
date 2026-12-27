@@ -173,7 +173,24 @@ void Ui::drawTitle(float x, float y, const std::string& title, const std::string
 
 void Ui::drawNothing(const Box& area, const std::string& text) {
     const float wide = std::min(620.0f, area.w - 80), high = canvas.heightOf(text, wide, 18);
-    canvas.paragraph(area.x + (area.w - std::min(wide, canvas.widthOf(text, 18))) / 2, area.y + (area.h - high) / 2, wide, text, 18, look.muted);
+    canvas.paragraph(area.x + (area.w - wide) / 2, area.y + (area.h - high) / 2, wide, text, 18, look.muted, false, true);
+}
+
+void Ui::drawNoGames(const Box& area) {
+    if (library.choose.empty()) return drawNothing(area, library.empty);
+    constexpr float TITLE = 26, TEXT = 18, GAP = 14, BUTTON = 48;
+    const float wide = std::min(720.0f, area.w - 80), x = area.x + (area.w - wide) / 2;
+    const float title = library.emptyTitle.empty() ? 0 : canvas.heightOf(library.emptyTitle, wide, TITLE, true) + GAP;
+    float y = area.y + (area.h - title - canvas.heightOf(library.empty, wide, TEXT) - 2 * GAP - BUTTON) / 2;
+    if (title > 0) canvas.paragraph(x, y, wide, library.emptyTitle, TITLE, look.text, true, true);
+    y += title;
+    y += canvas.paragraph(x, y, wide, library.empty, TEXT, look.muted, false, true) + 2 * GAP;
+    const float across = std::min(wide, canvas.widthOf(library.choose, 17, true) + 56);
+    const Box button {area.x + (area.w - across) / 2, y, across, BUTTON};
+    canvas.fill(button, look.base, BUTTON / 2);
+    canvas.text(button.x + across / 2, y + BUTTON / 2, library.choose, {.size = 17, .color = look.onBase, .bold = true, .side = Side::Center, .most = across - 32});
+    if (!onTabs) canvas.outline(button.grown(5), look.accent, BUTTON / 2 + 5, 3);
+    hit(button, [this] { onTabs = false; });
 }
 
 // Games.
@@ -314,7 +331,7 @@ void Ui::drawList(const Box& area, Grid& grid, const std::vector<int>& games, bo
 // The tabs.
 
 void Ui::drawHome(const Box& area) {
-    if (strips.empty()) return drawNothing(area, library.empty);
+    if (strips.empty()) return drawNoGames(area);
     const float size = viewOf(Place::Home) == View::Large ? 150 : 110, high = size + TEXTS, section = 46 + high + 18, gap = size * 20 / 150;
     homeScroll.most = 8 + float(strips.size()) * section - area.h;
     if (std::exchange(followStrip, false)) homeScroll.to(strip == 0 ? 0 : (float(strip) + 0.5f) * section - area.h / 2);
@@ -403,10 +420,10 @@ void Ui::drawSystems(const Box& area) {
     };
     for (int i = 0; i < grid.count; i++) if (i != grid.focus) draw(i);
     if (grid.count > 0) draw(grid.focus);
-    else drawNothing(area, library.empty);
+    else drawNoGames(area);
 }
 
-void Ui::drawTyped(const Box& box, const Keyboard& keyboard, const std::string& hint, bool withIcon) {
+void Ui::drawTyped(const Box& box, const Keyboard& keyboard, const std::string& hint, bool withIcon, bool active) {
     canvas.fill(box, look.dark ? 0x4d000000 : 0x14000000, 12);
     float x = box.x + 16;
     if (withIcon) {
@@ -427,7 +444,7 @@ void Ui::drawTyped(const Box& box, const Keyboard& keyboard, const std::string& 
         while (!text.empty() && (text.front() & 0xc0) == 0x80) text.remove_prefix(1);
     }
     const float wide = canvas.text(x, middle, text, {.size = 19, .color = look.text, .bold = true});
-    canvas.fill({x + wide + (text.empty() ? -6.0f : 2.0f), middle - 12, 2, 24}, look.accent);
+    if (active) canvas.fill({x + wide + (text.empty() ? -6.0f : 2.0f), middle - 12, 2, 24}, look.accent);
 }
 
 void Ui::drawKeyboard(const Box& box, Keyboard& keyboard, bool active, bool search) {
@@ -456,11 +473,11 @@ void Ui::drawKeyboard(const Box& box, Keyboard& keyboard, bool active, bool sear
 }
 
 void Ui::drawSearch(const Box& area) {
+    if (library.games.empty()) return drawNoGames(area);
     const float x = area.x + MARGIN, y = area.y + 18, wide = 470;
-    drawTyped({x, y, wide, 52}, searchKeys, tls("Search your games"), true);
+    drawTyped({x, y, wide, 52}, searchKeys, tls("Search your games"), true, writing() == &searchKeys);
     drawKeyboard({x, y + 66, wide, 0}, searchKeys, !onResults && !onTabs, true);
     const Box results {x + wide + 34, area.y, area.w - MARGIN - wide - 34 - x, area.h};
-    if (library.games.empty()) return drawNothing(results, library.empty);
     if (found.empty()) return drawNothing(results, tls("No games with that name"));
     const bool active = onResults && !onTabs;
     const auto view = viewOf(Place::Search);
@@ -828,7 +845,7 @@ void Ui::drawTextPopup() {
     const Box box {(screen.w - w) / 2, (screen.h - h - FOOTER) / 2, w, h};
     canvas.fill(box, look.raised, 18);
     canvas.paragraph(box.x + 24, box.y + 18, w - 48, asked->title, 19, look.text, true);
-    drawTyped({box.x + 24, box.y + 32 + high, w - 48, 52}, asked->keyboard, "", false);
+    drawTyped({box.x + 24, box.y + 32 + high, w - 48, 52}, asked->keyboard, "", false, true);
     drawKeyboard({box.x + 24, box.y + 98 + high, w - 48, 0}, asked->keyboard, true, false);
 }
 
@@ -893,12 +910,17 @@ std::vector<std::pair<std::string, std::string>> Ui::hints() const {
     if (view != nullptr) return pageHints(*view, view == &menu && menu.depth == 1 ? tls("Resume") : tls("Back"));
     if (onTabs) return {{"south", tls("Choose")}, {"east", tls("Back")}};
     if (focused() != nullptr) return {{"south", tls("Play")}, {"west", tls("Options")}, {"north", tls("Favorite")}, {"back", tls("View")}, {"east", tab == Tab::Home ? tls("Exit") : tls("Back")}};
+    if (tab != Tab::Settings && library.games.empty()) {
+        Hints all {{"east", tab == Tab::Home ? tls("Exit") : tls("Back")}};
+        if (!library.choose.empty()) all.insert(all.begin(), {"south", tls("Choose")});
+        return all;
+    }
     if (tab == Tab::Search && keys) return {{"south", tls("Results")}, {"west", tls("Delete")}, {"east", tls("Back")}};
     if (tab == Tab::Search) return {{"south", tls("Type")}, {"west", tls("Delete")}, {"north", tls("Space")}, {"back", tls("View")}, {"east", tls("Back")}};
     if (tab == Tab::Systems) return {{"south", tls("Open")}, {"back", tls("View")}, {"east", tls("Back")}};
     if (tab == Tab::Settings && onPage) return pageHints(settings, tls("Back"));
     if (tab == Tab::Settings) return {{"south", tls("Open")}, {"east", tls("Back")}};
-    return {{"south", tls("Settings")}, {"east", tab == Tab::Home ? tls("Exit") : tls("Back")}};
+    return {{"east", tab == Tab::Home ? tls("Exit") : tls("Back")}};
 }
 
 void Ui::drawFooter() {
@@ -948,7 +970,7 @@ void Ui::drawTab() {
     switch (tab) {
         case Tab::Home: drawHome(area); break;
         case Tab::Games:
-            if (allGames.empty()) drawNothing(area, library.empty);
+            if (allGames.empty()) drawNoGames(area);
             else drawGames(area, allGrid, allGames, Place::Games, tls("All games"), countOf(allGames.size()));
             break;
         case Tab::Systems:

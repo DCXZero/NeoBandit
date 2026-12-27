@@ -43,8 +43,10 @@ struct Library {
     std::vector<System> systems;
     /** Of the games, by their place. */
     std::vector<int> recent, favorites, mostPlayed, discover;
-    /** Why there are no games. */
-    std::string empty;
+    /** What shows when there are no games: a title, or none, and why. */
+    std::string emptyTitle, empty;
+    /** The button that chooses their folder, or none. */
+    std::string choose;
 };
 struct Category {
     std::string text, icon;
@@ -84,6 +86,8 @@ public:
     virtual void showOptions(const std::string& path) = 0;
     virtual void changeFavorite(const std::string& path) = 0;
     virtual void setView(Place place, View view) = 0;
+    /** The user looks for the folder with the games. */
+    virtual void chooseGames() = 0;
     /** Leave the UI, or the app. */
     virtual void showExit() = 0;
     /** The app calls givePicture() with it. */
@@ -245,6 +249,8 @@ private:
     void accept();
     void back();
     void changeTab(int by);
+    /** On the search's tab, not yet in it. */
+    void waitAtSearch();
     void nextView();
     void leap(int by);
     void useRow(PageView& view, int change);
@@ -291,7 +297,7 @@ private:
     void drawMenu();
     void drawTextPopup();
     void drawKeyboard(const Box& box, Keyboard& keyboard, bool active, bool search);
-    void drawTyped(const Box& box, const Keyboard& keyboard, const std::string& hint, bool withIcon);
+    void drawTyped(const Box& box, const Keyboard& keyboard, const std::string& hint, bool withIcon, bool active);
     void drawFooter();
     /** The time and the battery. */
     void drawStatus(float middle);
@@ -301,6 +307,8 @@ private:
     void drawArtwork(const Game& game, const Box& box, float size, float round);
     void drawHero(const Game& game, const Box& box, float zoom, bool focus);
     void drawNothing(const Box& area, const std::string& text);
+    /** Why there are no games, and the button to say where they are. */
+    void drawNoGames(const Box& area);
     void drawTitle(float x, float y, const std::string& title, const std::string& detail);
     /** What a key has written on it, for one of a gamepad's buttons. */
     std::string keyOf(const std::string& button);
@@ -338,6 +346,8 @@ private:
 
     Tab tab = Tab::Home;
     bool onTabs = false;
+    /** The user came to the search from the tab beside, maybe on the way to another one: its keyboard would take the keys that change tabs. */
+    bool passing = false;
     std::vector<Strip> strips;
     int strip = 0;
     bool followStrip = false;

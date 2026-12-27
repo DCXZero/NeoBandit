@@ -120,6 +120,7 @@ public:
     void showOptions(const std::string& path) override;
     void changeFavorite(const std::string& path) override;
     void setView(bigscreen::Place place, bigscreen::View view) override;
+    void chooseGames() override;
     void showExit() override;
     void askPicture(const std::string& name, unsigned width, unsigned height) override;
 

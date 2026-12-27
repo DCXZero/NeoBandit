@@ -326,9 +326,9 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     updateActions();
     rescan();
     if (!options.frames && options.game.empty() && settings.openLastGame()) QTimer::singleShot(0, this, &MainWindow::openLastGame);
-    // A game that is about to open syncs what it needs.
     // Once the window is there.
     if (!options.frames) QTimer::singleShot(500, this, [this] { if (launches == 0 && !bigScreen->isOn()) player->wakeGraphics(settings.graphicsApi(), settings.graphicsCard().toStdString()); });
+    // A game that is about to open syncs what it needs.
     if (!options.frames && settings.autoSync()) QTimer::singleShot(1000, this, [this] { if (launches == 0) syncDrive(nullptr, false); });
     const auto last = settings.lastUpdateCheck();
     if (!options.frames && settings.updateDays() > 0 && (!last.isValid() || last.daysTo(QDateTime::currentDateTime()) >= settings.updateDays())) {
@@ -358,7 +358,7 @@ void MainWindow::createMenus() {
     connect(recentMenu, &QMenu::aboutToShow, this, &MainWindow::fillRecent);
     file->addSeparator();
     file->addAction(tl("&Add games folder..."), this, &MainWindow::addGamesFolder);
-    rescanAction = file->addAction(tl("Re&scan library"), QKeySequence(Qt::Key_F5), this, &MainWindow::rescan);
+    rescanAction = file->addAction(tl("Re&scan library"), QKeySequence(Qt::Key_F5), this, [this] { rescan(); });
     auto* importMenu = file->addMenu(tl("&Import"));
     importMenu->addAction(tl("Saves from a &folder..."), this, [this] { chooseSaves(false); });
     importMenu->addAction(tl("Saves from a &ZIP file..."), this, [this] { chooseSaves(true); });
@@ -795,9 +795,9 @@ void MainWindow::updateSidebar() {
 void MainWindow::updateEmptyText() {
     const bool noFolders = settings.gameFolders().isEmpty();
     const bool noGames = library.games().empty();
-    if (noFolders && noGames) empty->setText("<h2>" + tl("Welcome to NeoBandit") + "</h2>" + tl("Choose the folder with your games, or put them in this one:") + "<br>" +
+    if (library.scanning() && noGames) empty->setText(tl("Looking for games..."));
+    else if (noFolders && noGames) empty->setText("<h2>" + tl("Welcome to NeoBandit") + "</h2>" + tl("Choose the folder with your games, or put them in this one:") + "<br>" +
                                               QDir::toNativeSeparators(QString::fromStdString(data.roms())).toHtmlEscaped() + "<br><br>" + tl("Dropping a game here plays it."));
-    else if (library.scanning() && noGames) empty->setText(tl("Looking for games..."));
     else if (noGames) empty->setText(tl("No games were found in your folders."));
     else if (!search->text().isEmpty()) empty->setText(tl("Nothing matches \"%1\".").arg(search->text().toHtmlEscaped()));
     else empty->setText(tl("Nothing here yet."));
@@ -843,23 +843,19 @@ QStringList MainWindow::folders() const {
     return all;
 }
 
-void MainWindow::rescan() {
-    library.scan(folders());
+void MainWindow::rescan(bool everything) {
+    library.scan(folders(), everything);
     // There may be a connection now.
     covers.retry();
     updateEmptyText();
+    // Also there: it's looking for them.
+    if (library.games().empty()) bigScreen->updateLibrary();
 }
 
 void MainWindow::rebuildLibrary() {
     const QString text = tl("Every game is checked again, which can take a while. Favorites, play time and saves are kept.");
-    if (bigScreen->isOpen()) return bigScreen->ask(tl("Rebuild the library?"), text, tl("Rebuild"), [this] { doRebuildLibrary(); });
-    if (confirm(this, tl("Rebuild library"), tl("Rebuild the library?") + "\n\n" + text, tl("Rebuild"))) doRebuildLibrary();
-}
-
-void MainWindow::doRebuildLibrary() {
-    library.scan(folders(), true);
-    covers.retry();
-    updateEmptyText();
+    if (bigScreen->isOpen()) return bigScreen->ask(tl("Rebuild the library?"), text, tl("Rebuild"), [this] { rescan(true); });
+    if (confirm(this, tl("Rebuild library"), tl("Rebuild the library?") + "\n\n" + text, tl("Rebuild"))) rescan(true);
 }
 
 void MainWindow::openLastGame() {
@@ -1058,7 +1054,7 @@ void MainWindow::showSettings(SettingsPage page) {
     connect(player.get(), &Player::gamepadState, &controls, &ControlsPage::gamepadState);
     connect(player.get(), &Player::gamepadsChanged, &controls, &ControlsPage::setGamepads);
     connect(&dialog, &SettingsDialog::foldersChanged, this, [this] { library.scan(folders()); updateEmptyText(); });
-    connect(&dialog, &SettingsDialog::lookForGames, this, &MainWindow::rescan);
+    connect(&dialog, &SettingsDialog::lookForGames, this, [this] { rescan(); });
     connect(&library, &Library::scanFinished, &dialog, &SettingsDialog::updateBios);
     connect(&dialog, &SettingsDialog::coversChanged, this, &MainWindow::updateCovers);
     connect(&dialog, &SettingsDialog::downloadAllCovers, this, [this] { covers.downloadAll(library.games()); });

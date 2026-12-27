@@ -227,9 +227,17 @@ void BigScreen::updateLibrary() {
         const auto group = systemGroup(*system);
         if (const int count = counts.take(group); count > 0) library.systems.push_back({group.toStdString(), groupName(group).toStdString(), count});
     }
-    library.empty = window.library.scanning() ? tls("Looking for games...") :
-                    window.settings.gameFolders().isEmpty() ? tls("Welcome to NeoBandit. Choose the folder with your games in Settings, Library.") :
-                    tls("No games were found in your folders. You can add another one in Settings, Library.");
+    if (window.library.scanning()) {
+        library.empty = tls("Looking for games...");
+    } else {
+        // As in the window's UI.
+        library.choose = tls("Choose your games folder...");
+        const auto roms = QDir::toNativeSeparators(QString::fromStdString(window.data.roms())).toStdString();
+        if (window.settings.gameFolders().isEmpty()) {
+            library.emptyTitle = tls("Welcome to NeoBandit");
+            library.empty = tls("Choose the folder with your games, or put them in this one:") + '\n' + roms;
+        } else library.empty = tls("No games were found in your folders.");
+    }
     findLetters();
     window.player->withBigScreen([library = std::move(library)](Ui& ui) mutable { ui.setLibrary(std::move(library)); });
 }
@@ -431,6 +439,13 @@ void BigScreen::showExit() {
                                                        window.close();
                                                    }, "close")}};
         });
+    });
+}
+
+void BigScreen::chooseGames() {
+    run([this] {
+        if (!levels(Surface::Popup).empty()) return;
+        browse(Surface::Popup, tl("Choose your games folder"), {}, [this](const QString& folder) { window.addFolder(folder); });
     });
 }
 
