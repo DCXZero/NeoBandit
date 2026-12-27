@@ -65,7 +65,7 @@ Point at(const Control& control, float degrees, float distance = 0.6f) {
 } // namespace
 
 TEST_CASE("Touch layouts: every controller, on every kind of screen") {
-    CHECK(controllerNames().size() == 24);
+    CHECK(controllerNames().size() == 25);
     for (const auto& name : controllerNames()) {
         CAPTURE(name);
         for (bool landscape : {false, true}) {
@@ -118,6 +118,17 @@ TEST_CASE("The buttons of each controller, for a list") {
     CHECK(sony.rightStick);
     CHECK_FALSE(sony.cButtons);
     CHECK(sony.buttons.front().icon == Icon::Cross);
+    const auto dreamcast = buttonsOf("DREAMCAST");
+    const auto called = [&](int id) { return std::ranges::find(dreamcast.buttons, id, &ButtonName::id)->label; };
+    REQUIRE(dreamcast.buttons.size() == 7);
+    CHECK(called(b::B) == "A");
+    CHECK(called(b::A) == "B");
+    CHECK(called(b::Y) == "X");
+    CHECK(called(b::X) == "Y");
+    CHECK(called(b::L2) == "L");
+    CHECK(called(b::R2) == "R");
+    CHECK(dreamcast.leftStick);
+    CHECK_FALSE(dreamcast.rightStick);
     for (const auto& name : controllerNames()) {
         std::set<int> ids;
         for (const auto& button : buttonsOf(name).buttons) CHECK(ids.insert(button.id).second);

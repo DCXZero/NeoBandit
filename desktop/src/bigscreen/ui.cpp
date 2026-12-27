@@ -330,7 +330,9 @@ void Ui::setGamepad(const app::Controls::GamepadState& state) {
     const auto now = std::chrono::steady_clock::now();
     if (!gamepad.down(SDL_GAMEPAD_BUTTON_EAST)) backHeld.reset();
     else if (!backHeld) backHeld = now;
-    if (gamepadShown().empty() || (backHeld && now - *backHeld > LONG)) {
+    const auto* view = pageShown();
+    // Without it, nothing could be held to leave.
+    if (view == nullptr || !view->page.gamepad || !view->page.gamepad->connected || (backHeld && now - *backHeld > LONG)) {
         testing = false;
         changed = true;
     }

@@ -26,4 +26,5 @@ enum class TouchControllerID {
     WS_LANDSCAPE,
     WS_PORTRAIT,
     NINTENDO_3DS,
+    DREAMCAST,
 }

@@ -129,6 +129,14 @@ const ControllerConfig PSP {
     .tiltConfigurations = {"TILT_CONFIGURATION_DISABLED", "TILT_CONFIGURATION_CROSS", "TILT_CONFIGURATION_ANALOG_LEFT", "TILT_CONFIGURATION_L_R"},
 };
 
+const ControllerConfig DREAMCAST {
+    .name = "default",
+    .displayName = "controller_default",
+    .touchControllerId = "DREAMCAST",
+    .allowTouchRotation = true,
+    .tiltConfigurations = {"TILT_CONFIGURATION_DISABLED", "TILT_CONFIGURATION_CROSS", "TILT_CONFIGURATION_ANALOG_LEFT", "TILT_CONFIGURATION_L2_R2"},
+};
+
 const ControllerConfig FB_NEO_4 {
     .name = "default_4",
     .displayName = "controller_arcade_4",
@@ -1578,8 +1586,8 @@ const std::vector<GameSystem>& allSystems() {
                 {
                     .coreId = "FLYCAST",
                     .controllers = {
-                        {0, {PSX_DUALSHOCK}},
-                        {1, {PSX_DUALSHOCK}},
+                        {0, {DREAMCAST}},
+                        {1, {DREAMCAST}},
                     },
                     .exposedSettings = {
                         {

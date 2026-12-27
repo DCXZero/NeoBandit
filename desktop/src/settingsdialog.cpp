@@ -300,9 +300,9 @@ QWidget* SettingsDialog::generalPage() {
     start->row(tl("Start in"), choice(starts, settings.startBigScreen(), [this](const QVariant& when) { settings.setStartBigScreen(when.toInt()); }));
     start->row(tl("Start screen"), choice({{0, tl("All games")}, {1, tl("Favorites")}, {2, tl("Recent")}, {3, tl("Most played")}, {4, tl("Discover")}}, settings.startScreen(),
                                      [this](const QVariant& kind) { settings.setStartScreen(kind.toInt()); }));
+    start->add(check(tl("Open last game on launch"), settings.openLastGame(), [this](bool on) { settings.setOpenLastGame(on); }));
     auto* big = new Card(tl("Full screen UI"));
     big->row(tl("Start screen"), choice({{0, tl("Home")}, {1, tl("All games")}, {2, tl("Systems")}}, settings.bigScreenTab(), [this](const QVariant& tab) { settings.setBigScreenTab(tab.toInt()); }));
-    start->add(check(tl("Open last game on launch"), settings.openLastGame(), [this](bool on) { settings.setOpenLastGame(on); }));
     auto* screenshots = new QLineEdit(QDir::toNativeSeparators(settings.screenshots()));
     screenshots->setReadOnly(true);
     auto* open = new QPushButton(tl("Open"));
@@ -346,7 +346,7 @@ QWidget* SettingsDialog::generalPage() {
     });
     auto* page = new QWidget;
     auto* layout = pageLayout(page);
-    for (auto* card : {look, start, pictures, updates}) layout->addWidget(card);
+    for (auto* card : {look, start, big, pictures, updates}) layout->addWidget(card);
     layout->addStretch();
     layout->addWidget(reset, 0, Qt::AlignLeft);
     return scrolling(page);

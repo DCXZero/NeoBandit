@@ -221,6 +221,11 @@ std::map<std::string, Definition> makeDefinitions() {
                             .right = faces(PLAYSTATION, 0, {PS_R1, PS_R2, start(2), rightStick}),
                             .sticks = true};
 
+    // L and R are its triggers.
+    all["DREAMCAST"] = {.left = cross({shoulder(L2, "L", 120), leftStick}),
+                        .right = faces({{A, "B"}, {B, "A"}, {Y, "X"}, {X, "Y"}}, 0, {shoulder(R2, "R", 60), start(2, 1)}),
+                        .sticks = true};
+
     // The C-buttons are the right stick.
     Around cButtons;
     cButtons.type = Around::Type::Cross;
@@ -505,6 +510,12 @@ private:
             const float difference = lowest - s->circles.bottom;
             s->drop = difference < ALIGN_TOLERANCE ? 0 : std::min(difference, MAX_DIAL_DROP);
             s->raise = difference - s->drop;
+            // Start and Select don't go down with it.
+            for (const auto& around : s->side->around) {
+                if (!around.lifted) continue;
+                const Rect r = placeAround(around, s->rotation, systemScale, screen_.landscape);
+                s->circles.top = std::min(s->circles.top, r.top - s->drop);
+            }
         }
     }
 
