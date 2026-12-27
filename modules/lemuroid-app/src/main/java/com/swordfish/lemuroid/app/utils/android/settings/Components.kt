@@ -265,10 +265,14 @@ fun LemuroidCardSettingsGroup(
                     CardDefaults.outlinedCardBorder()
                 }
             OutlinedCard(border = border) {
-                if (title != null) {
-                    SettingsGroupTitleSmall(title)
+                // With the rows' own padding, as much room above and below as at the sides.
+                val top = if (title == null) CARD_EDGE_PADDING else 0.dp
+                Column(modifier = Modifier.padding(top = top, bottom = CARD_EDGE_PADDING)) {
+                    if (title != null) {
+                        SettingsGroupTitleSmall(title)
+                    }
+                    content()
                 }
-                content()
             }
         }
     }
@@ -431,5 +435,6 @@ private val ROW_MIN_HEIGHT = 48.dp
 private val SLIDER_HEIGHT = 32.dp
 private val SLIDER_THUMB_SIZE = 18.dp
 private val SLIDER_TRACK_HEIGHT = 4.dp
+private val CARD_EDGE_PADDING = 6.dp
 private val ROW_VERTICAL_PADDING = 10.dp
 private val COMPACT_VALUE_MAX_WIDTH = 160.dp

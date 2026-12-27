@@ -76,7 +76,6 @@ fun SettingsScreen(
                 navController,
                 MainRoute.SETTINGS_ADVANCED,
                 Icons.Filled.Build,
-                R.string.settings_title_low_latency_audio,
                 R.string.main_folder_setting_title,
                 R.string.settings_title_reset_settings,
             )
@@ -93,7 +92,7 @@ private fun Category(
     icon: ImageVector,
     vararg examples: Int,
 ) {
-    val names = examples.map { stringResource(it) }.joinToString(" · ")
+    val names = examples.map { stringResource(it) }.joinToString("\u00A0· ")
     LemuroidSettingsMenuLink(
         icon = { Icon(icon, contentDescription = null) },
         title = { Text(text = stringResource(route.titleId)) },
