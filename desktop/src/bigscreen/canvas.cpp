@@ -171,6 +171,24 @@ void Canvas::glow(float x, float y, float wide, float high, Color color) {
 
 void Canvas::circle(float x, float y, float radius, Color color) { list->AddCircleFilled({placeOf(x, 0) * pixels, y * pixels}, radius * pixels, color); }
 
+std::vector<ImVec2> Canvas::onScreen(const Box& place, float size, const std::vector<Point>& points) const {
+    const auto box = placeOf(place);
+    std::vector<ImVec2> all;
+    all.reserve(points.size());
+    for (const auto& point : points) all.emplace_back((box.x + point.x * size) * pixels, (box.y + point.y * size) * pixels);
+    return all;
+}
+
+void Canvas::shape(const Box& place, float size, const std::vector<Point>& points, Color color) {
+    const auto all = onScreen(place, size, points);
+    list->AddConcavePolyFilled(all.data(), int(all.size()), color);
+}
+
+void Canvas::line(const Box& place, float size, const std::vector<Point>& points, Color color, float thick, bool closed) {
+    const auto all = onScreen(place, size, points);
+    list->AddPolyline(all.data(), int(all.size()), color, thick * size * pixels, closed ? ImDrawFlags_Closed : 0);
+}
+
 void Canvas::picture(const Picture& picture, const Box& place, Color tint, float round) {
     const auto box = placeOf(place);
     list->AddImageRounded(idOf(picture), corner(box, pixels), otherCorner(box, pixels), {0, 0}, {1, 1}, tint, round * pixels);

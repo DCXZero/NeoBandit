@@ -192,6 +192,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     hasTouch = touched = options.touch;
     for (const auto* device : QInputDevice::devices()) hasTouch |= device->type() == QInputDevice::DeviceType::TouchScreen;
     connect(&keyboards, &Keyboards::key, this, &MainWindow::keyOf);
+    connect(&keyboards, &Keyboards::key, bigScreen.get(), [this](const QString& id, SDL_Scancode, bool down) { if (down) bigScreen->keyboardUsed(id); });
     updateControls();
     updatePlay();
     connect(player.get(), &Player::turboChanged, this, [this](const QString& path, const QString& buttons) {

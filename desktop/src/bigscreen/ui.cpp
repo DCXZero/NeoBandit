@@ -315,8 +315,45 @@ const Game* Ui::focused() const {
     return &library.games[size_t((*games)[size_t(grid->focus)])];
 }
 
+const Ui::PageView* Ui::pageShown() const { return inGame ? (menu.depth > 0 ? &menu : nullptr) : tab == Tab::Settings && settings.depth > 0 ? &settings : nullptr; }
+
+std::string Ui::gamepadShown() const {
+    const auto* view = pageShown();
+    return view != nullptr && view->page.gamepad ? view->page.gamepad->id : std::string();
+}
+
+void Ui::setGamepad(const app::Controls::GamepadState& state) {
+    if (state != gamepad) changed = true;
+    gamepad = state;
+    if (!testing) return;
+    constexpr auto LONG = 1s;
+    const auto now = std::chrono::steady_clock::now();
+    if (!gamepad.down(SDL_GAMEPAD_BUTTON_EAST)) backHeld.reset();
+    else if (!backHeld) backHeld = now;
+    if (gamepadShown().empty() || (backHeld && now - *backHeld > LONG)) {
+        testing = false;
+        changed = true;
+    }
+}
+
+void Ui::testGamepad() {
+    testing = !testing;
+    backHeld.reset();
+    changed = true;
+}
+
+void Ui::deviceUsed(const std::string& device) {
+    if (device == lastDevice) return;
+    lastDevice = device;
+    changed = true;
+}
+
 void Ui::press(Button button) {
     changed = true;
+    if (testing) {
+        if (button == Button::Back || button == Button::Menu) testing = false;
+        return;
+    }
     switch (button) {
         case Button::Up: return move(0, -1);
         case Button::Down: return move(0, 1);

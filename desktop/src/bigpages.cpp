@@ -6,6 +6,7 @@
 #include <QDataStream>
 #include <QClipboard>
 #include <QDir>
+#include <QFileDialog>
 #include <QFileInfo>
 #include <QGuiApplication>
 #include <QKeySequence>
@@ -572,6 +573,15 @@ BigScreen::Row BigScreen::choice(Surface surface, const QString& text, const Cho
 // Files
 
 void BigScreen::browse(Surface surface, const QString& title, const QStringList& kinds, std::function<void(const QString&)> done) {
+    if (!whole && !kinds.contains(FOLDERS)) {
+        // The system's own; in full screen a gamepad couldn't use it.
+        QStringList patterns;
+        for (const auto& kind : kinds) patterns << "*." + kind;
+        const auto path = kinds.isEmpty() ? QFileDialog::getExistingDirectory(&window, title) : QFileDialog::getOpenFileName(&window, title, {}, title + " (" + patterns.join(' ') + ')');
+        // Not if the game it was for ended meanwhile.
+        if (!path.isEmpty() && !levels(surface).empty()) done(path);
+        return;
+    }
     const auto how = std::make_shared<Browsing>(Browsing {surface, title, kinds, std::move(done), levels(surface).size()});
     open(surface, [this, how] {
         Page page {.title = plain(how->title)};
@@ -605,7 +615,7 @@ void BigScreen::browseIn(const QString& folder, const std::shared_ptr<Browsing>&
                 how->done(path);
             };
         };
-        if (how->kinds.isEmpty()) page.rows.push_back(action(tl("Choose this folder"), choose(folder), "check-light"));
+        if (how->kinds.isEmpty() || how->kinds.contains(FOLDERS)) page.rows.push_back(action(tl("Choose this folder"), choose(folder), "check-light"));
         const QDir place(folder);
         const auto up = QFileInfo(folder).path();
         if (up != folder) page.rows.push_back(link(tl("Up"), [this, up, how] { browseIn(up, how); }, "open"));
@@ -614,7 +624,7 @@ void BigScreen::browseIn(const QString& folder, const std::shared_ptr<Browsing>&
         }
         if (!how->kinds.isEmpty()) {
             QStringList patterns;
-            for (const auto& kind : how->kinds) patterns << "*." + kind;
+            for (const auto& kind : how->kinds) if (kind != FOLDERS) patterns << "*." + kind;
             for (const auto& name : place.entryList(patterns, QDir::Files, QDir::Name | QDir::IgnoreCase | QDir::LocaleAware)) page.rows.push_back(action(name, choose(place.filePath(name)), how->kinds.contains("png") ? "covers" : "list"));
         }
         return page;
@@ -639,7 +649,14 @@ void BigScreen::findPicture(const QString& name, unsigned width, unsigned height
     bool fill = false;
     if (name == "app") file = ":/app.png";
     else if (kind == "icon") file = ":/icons/" + rest + ".png";
-    else if (kind == "button") file = ":/buttons/" + rest + ".png";
+    else if (kind == "button") {
+        file = ":/buttons/" + rest.section('#', 0, 0) + ".png";
+        if (rest.contains('#')) {
+            const auto color = rest.section('#', 1).toUInt();
+            image = buttonPicture(std::exchange(file, {}), qRgb(int(color & 0xff), int(color >> 8 & 0xff), int(color >> 16 & 0xff)));
+        }
+    }
+    else if (kind == "gamepad") file = ":/gamepad/" + rest + ".png";
     else if (kind == "system") file = ":/systems/" + rest + ".png";
     // Its date makes it another picture when it changes.
     else if (kind == "state") file = rest.section('?', 0, -2);

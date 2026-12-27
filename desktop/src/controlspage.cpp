@@ -157,6 +157,20 @@ QString buttonPictureName(int code) {
     return names.value(code);
 }
 
+QImage buttonPicture(const QString& file, QRgb color) {
+    QImage image(file);
+    if (image.isNull()) return image;
+    image = image.convertToFormat(QImage::Format_ARGB32);
+    for (int y = 0; y < image.height(); y++) {
+        auto* line = reinterpret_cast<QRgb*>(image.scanLine(y));
+        for (int x = 0; x < image.width(); x++) {
+            const auto pixel = line[x];
+            if (std::min({qRed(pixel), qGreen(pixel), qBlue(pixel)}) > 225) line[x] = qRgba(qRed(color), qGreen(color), qBlue(color), qAlpha(pixel));
+        }
+    }
+    return image;
+}
+
 namespace {
 
 // Pictures
@@ -227,21 +241,6 @@ QString pictureFile(int code, const std::string& style) {
     return QString(":/buttons/%1/%2.png").arg(QString::fromStdString(style), name);
 }
 
-/** A gamepad's button; its white parts in the text's colour. Null: there's no picture of it. */
-QImage buttonPicture(int code, const std::string& style, QRgb color) {
-    QImage image(pictureFile(code, style));
-    if (image.isNull()) return image;
-    image = image.convertToFormat(QImage::Format_ARGB32);
-    for (int y = 0; y < image.height(); y++) {
-        auto* line = reinterpret_cast<QRgb*>(image.scanLine(y));
-        for (int x = 0; x < image.width(); x++) {
-            const auto pixel = line[x];
-            if (std::min({qRed(pixel), qGreen(pixel), qBlue(pixel)}) > 225) line[x] = qRgba(qRed(color), qGreen(color), qBlue(color), qAlpha(pixel));
-        }
-    }
-    return image;
-}
-
 /** The keys, or the gamepad's buttons, one next to another. */
 QPixmap codesPicture(const std::vector<int>& codes, bool keyboard, const std::string& style, const QFont& given, const QPalette& palette, double ratio) {
     auto font = given;
@@ -256,7 +255,7 @@ QPixmap codesPicture(const std::vector<int>& codes, bool keyboard, const std::st
     int width = 0;
     const auto color = palette.color(QPalette::Text);
     for (const int code : codes) {
-        Part part {keyboard ? QImage() : buttonPicture(code, style, color.rgb()), {}, PICTURE};
+        Part part {keyboard ? QImage() : buttonPicture(pictureFile(code, style), color.rgb()), {}, PICTURE};
         if (part.image.isNull()) {
             part.text = !keyboard && code == SDL_GAMEPAD_BUTTON_GUIDE && style == "playstation" ? QString("PS") : codeName(keyboard, code);
             part.width = std::max(PICTURE - 4, metrics.horizontalAdvance(part.text) + 10);
@@ -600,11 +599,9 @@ void ControlsPage::showCodes() {
     showPicture();
 }
 
-/** Its buttons have the names of what they do on the chosen console. */
-void ControlsPage::showPicture() {
+std::array<QString, 4> faceLabels(const catalog::GameSystem* system, const Bindings& buttons) {
     std::array<QString, 4> labels;
-    const auto system = systems->currentData().toString().toStdString();
-    const auto sections = buttonSections(catalog::findSystemById(system));
+    const auto sections = buttonSections(system);
     for (size_t i = 0; i < labels.size(); i++) {
         const auto* action = buttons.find(int(i));
         if (action == nullptr) continue;
@@ -612,7 +609,11 @@ void ControlsPage::showPicture() {
         // "Insert coin" doesn't fit.
         if (labels[i].size() > 2) labels[i].clear();
     }
-    picture->setLabels(labels);
+    return labels;
+}
+
+void ControlsPage::showPicture() {
+    picture->setLabels(faceLabels(catalog::findSystemById(systems->currentData().toString().toStdString()), buttons));
     picture->setConnected(!gamepad().isEmpty());
 }
 

@@ -21,6 +21,7 @@
 #include "coreoptions/coreoptions.h"
 #include "coversimport.h"
 #include "mainwindow.h"
+#include "gamepadpicture.h"
 #include "microphone.h"
 #include "platform_sdl.h"
 #include "saves/saves.h"
@@ -223,7 +224,7 @@ BigScreen::Page BigScreen::libraryPage(Surface on) {
     page.rows.push_back(link(tl("Artwork type per system"), [this, on] { open(on, [this, on] { return systemArtworksPage(on); }); }));
 
     page.rows.push_back(heading(tl("From other emulators")));
-    page.rows.push_back(link(tl("Import saves"), [this, on] { browse(on, tl("The other emulator's folder, or a ZIP file"), {"zip"}, [this](const QString& source) { window.importSaves(source); }); }));
+    page.rows.push_back(link(tl("Import saves"), [this, on] { browse(on, tl("The other emulator's folder, or a ZIP file"), {FOLDERS, "zip"}, [this](const QString& source) { window.importSaves(source); }); }));
     page.rows.push_back(link(tl("Import RetroArch artwork"), [this, on] { browse(on, tl("Choose RetroArch's folder, or its thumbnails folder"), {}, [this](const QString& folder) { window.importCoversFrom(folder); }); }));
 
     return page;
@@ -527,6 +528,7 @@ BigScreen::Page BigScreen::controlsPage(Surface on) {
     auto& settings = window.settings;
     Page page {.title = tls("Controls")};
     page.rows.push_back(heading(tl("Who plays with what")));
+    if (!window.gamepads.empty()) page.rows.push_back(note(tl("Press a button on a gamepad to see which one it is. Several can be the same player.")));
     const auto player = [&](const QString& name, const QString& automatic, std::optional<int> now, std::function<void(std::optional<int>)> set) {
         Choices all;
         if (!automatic.isEmpty()) all.emplace_back(QVariant(), automatic);
@@ -543,6 +545,7 @@ BigScreen::Page BigScreen::controlsPage(Surface on) {
         player(QString::fromStdString(pad.name) + (pad.number > 1 ? QString(" (%1)").arg(pad.number) : QString()),
                own ? tl("Automatic") : pad.player < 0 ? tl("Automatic: not used") : tl("Automatic: player %1").arg(pad.player + 1), own,
                [this, id](std::optional<int> chosen) { window.settings.setPlayerOf(id, chosen); });
+        page.rows.back().device = pad.key;
     }
     // One is just the keyboard.
     const auto& used = window.keyboards.used();
@@ -551,6 +554,7 @@ BigScreen::Page BigScreen::controlsPage(Surface on) {
     if (several) for (const auto& each : used) {
         const auto id = KEYBOARD_PLAYER + each.id;
         player(each.name, tl("As above"), settings.playerOf(id), [this, id](std::optional<int> chosen) { window.settings.setPlayerOf(id, chosen); });
+        page.rows.back().device = id.toStdString();
     }
 
     Choices icons;
@@ -608,6 +612,16 @@ BigScreen::Page BigScreen::buttonsPage(const QString& gamepad, const QString& na
     const bool keyboard = gamepad.isEmpty();
     const auto bindings = keyboard ? window.settings.keyboard() : window.settings.gamepad(gamepad);
     Page page {.title = name.toStdString(), .subtitle = tls("Buttons in games"), .optionsText = tls("Options")};
+    if (!keyboard) {
+        bigscreen::GamepadView view {.id = gamepad.toStdString(), .shapes = gamepadShapes()};
+        const auto labels = faceLabels(namesOn, bindings);
+        for (size_t i = 0; i < labels.size(); i++) view.labels[i] = gamepadLabel(labels[i]);
+        view.connected = std::ranges::find(window.gamepads, view.id, &Controls::Gamepad::id) != window.gamepads.end();
+        page.gamepad = std::move(view);
+        auto test = action(tl("Gamepad test"), [this] { window.player->withBigScreen([](Ui& ui) { ui.testGamepad(); }); }, "controls");
+        test.disabled = !page.gamepad->connected;
+        page.rows.push_back(std::move(test));
+    }
     Choices consoles {{QString(), tl("Any console")}};
     for (const auto& maker : systemsByMaker()) for (const auto* system : maker.systems) consoles.emplace_back(QString::fromStdString(system->id), systemName(*system));
     page.rows.push_back(choice(on, tl("Names as on"), consoles, namesOn != nullptr ? QString::fromStdString(namesOn->id) : QString(),
@@ -623,6 +637,7 @@ BigScreen::Page BigScreen::buttonsPage(const QString& gamepad, const QString& na
                 for (const int code : bindings.of(*does)) codes << written(keyboard, code);
                 const auto title = fullName(*does, row.name);
                 auto line = action(title, [this, gamepad, does = *does, title] { waitForButton(gamepad, does, title, false); }, {}, codes.isEmpty() ? tl("None") : codes.join(", "));
+                if (!keyboard) line.codes = bindings.of(*does);
                 line.options = [this, on, gamepad, does = *does, title] {
                     open(Surface::Popup, [this, on, gamepad, does, title] {
                         return Page {.title = title.toStdString(), .rows = {action(tl("Add another"), [this, gamepad, does, title] {
@@ -661,6 +676,10 @@ void BigScreen::waitForButton(const QString& gamepad, Action action, const QStri
     wait(gamepad.isEmpty() ? tl("Press the key for %1").arg(name) + "\n\n" + tl("Esc leaves it as it was.") : tl("Press the gamepad's button for %1, or move its stick.").arg(name) + "\n\n" + tl("After a few seconds it stays as it was."),
          {}, [this] { endListening(); });
     if (!gamepad.isEmpty()) window.player->listenTo(gamepad.toStdString());
+}
+
+void BigScreen::keyboardUsed(const QString& id) {
+    if (on && !id.isEmpty()) window.player->withBigScreen([id = (KEYBOARD_PLAYER + id).toStdString()](Ui& ui) { ui.deviceUsed(id); });
 }
 
 void BigScreen::gamepadPressed(int code) { if (listening && !listening->gamepad.isEmpty()) chooseButton(code); }

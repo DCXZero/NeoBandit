@@ -83,6 +83,8 @@ public:
     void key(const QKeyEvent& event);
     /** A gamepad's button, while one is waited for. */
     void gamepadPressed(int code);
+    /** Keyboards::Keyboard::id. */
+    void keyboardUsed(const QString& id);
 
     void gameStarted();
     /** [file]: its path, or empty. */
@@ -180,6 +182,8 @@ private:
     void endListening();
 
     /** Folders to choose from, or with [kinds] ("png") files. */
+    /** Among the kinds of browse(): a folder can be chosen too. */
+    static constexpr const char* FOLDERS = "/";
     void browse(Surface surface, const QString& title, const QStringList& kinds, std::function<void(const QString&)> done);
     void browseIn(const QString& folder, const std::shared_ptr<struct Browsing>& how);
 

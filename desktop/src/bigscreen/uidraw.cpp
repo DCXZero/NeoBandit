@@ -154,7 +154,8 @@ std::string Ui::keyOf(const std::string& button) {
 
 float Ui::drawGlyph(const std::string& button, float x, float middle, float high, Color color) {
     if (buttons != "keyboard") {
-        drawPicture("button:" + buttons + '/' + button, {x, middle - high / 2, high, high});
+        // Its white parts in this color: they can't be seen on a light window.
+        drawPicture("button:" + buttons + '/' + button + (color == WHITE ? std::string() : '#' + std::to_string(color & 0xffffff)), {x, middle - high / 2, high, high});
         return high;
     }
     const auto text = keyOf(button);
@@ -529,7 +530,113 @@ float Ui::layOut(PageView& view, float wide) {
     return std::max(tops[0], tops[1]);
 }
 
-void Ui::drawPage(const Box& area, PageView& view, bool active) {
+/** Lit from inside: the picture's own shades still show. */
+static void light(Canvas& canvas, const Box& place, float size, const std::vector<Point>& shape, Color color) {
+    for (const float width : {30.0f, 20.0f, 11.0f}) canvas.line(place, size, shape, faded(color, 0.18f), width, true);
+    canvas.shape(place, size, shape, faded(color, 0.84f));
+}
+
+Box Ui::drawGamepad(const Box& area, PageView& view) {
+    constexpr float GAP = 24, LEAST_ROWS = 400, NUMBERS = 56;
+    const auto& shown = *view.page.gamepad;
+    const auto& shapes = *shown.shapes;
+    const float ratio = shapes.body.h / shapes.body.w;
+    // Next to the rows, or over them where there's no room.
+    const bool aside = area.w >= LEAST_ROWS * 1.8f;
+    const float wide = aside ? std::min(area.w - LEAST_ROWS - GAP, area.w * 0.5f) : std::min(area.w, area.h * 0.4f / ratio);
+    const float high = wide * ratio, size = wide / shapes.body.w;
+    const Box body {aside ? area.right() - wide : area.x + (area.w - wide) / 2, area.y + (aside ? std::max(0.0f, (area.h - high - NUMBERS) / 2) : 0), wide, high};
+    // Of a box in the picture. It's never mirrored.
+    const auto placed = [&](const Box& box) {
+        const float x = box.x * size, w = box.w * size;
+        return Box {canvas.isMirrored() ? body.right() - x - w : body.x + x, body.y + box.y * size, w, box.h * size};
+    };
+    const auto around = [](Point middle, float radius) { return Box {middle.x - radius, middle.y - radius, radius * 2, radius * 2}; };
+    const float bright = shown.connected ? 1 : 0.45f;
+    drawPicture("gamepad:body", body, faded(WHITE, bright));
+
+    // Where the buttons of the row are; not in the test, which is for the real ones.
+    const auto* row = view.row();
+    const auto isOf = [&](int code) { return !testing && row != nullptr && std::ranges::find(row->codes, code) != row->codes.end(); };
+    const auto mark = [&](const std::vector<Point>& shape) { canvas.line(body, size, shape, look.accent, 9, true); };
+    for (const auto& [button, shape] : shapes.buttons) {
+        if (gamepad.down(button)) light(canvas, body, size, shape, look.base);
+        if (isOf(button)) mark(shape);
+    }
+    for (const int side : {0, 1}) {
+        const int trigger = side == 0 ? SDL_GAMEPAD_AXIS_LEFT_TRIGGER : SDL_GAMEPAD_AXIS_RIGHT_TRIGGER;
+        const auto& shape = shapes.triggers[size_t(side)];
+        // Filled from below, as far as it's pressed.
+        if (const float pressed = gamepad.axes[size_t(trigger)]; pressed > 0.01f) {
+            const auto [top, bottom] = std::ranges::minmax(shape, {}, &Point::y);
+            const float start = pressed > 0.98f ? top.y - 20 : bottom.y - (bottom.y - top.y) * pressed;
+            canvas.clip(placed({0, start, shapes.body.w, bottom.y + 20 - start}));
+            light(canvas, body, size, shape, look.base);
+            canvas.unclip();
+        }
+        if (isOf(app::axisCode(trigger, true))) mark(shape);
+
+        const int x = side == 0 ? SDL_GAMEPAD_AXIS_LEFTX : SDL_GAMEPAD_AXIS_RIGHTX, y = side == 0 ? SDL_GAMEPAD_AXIS_LEFTY : SDL_GAMEPAD_AXIS_RIGHTY;
+        const auto middle = shapes.sticks[size_t(side)];
+        const auto moved = [&](float right, float down) { return Point {middle.x + right * shapes.stickMoves, middle.y + down * shapes.stickMoves}; };
+        const auto circle = [&](Point at) {
+            auto points = shapes.stick;
+            for (auto& point : points) point = {point.x + at.x, point.y + at.y};
+            return points;
+        };
+        const auto now = moved(gamepad.axes[size_t(x)], gamepad.axes[size_t(y)]);
+        const bool pressed = gamepad.down(side == 0 ? SDL_GAMEPAD_BUTTON_LEFT_STICK : SDL_GAMEPAD_BUTTON_RIGHT_STICK);
+        if (pressed) light(canvas, body, size, circle(now), look.base);
+        drawPicture("gamepad:stick", placed(around(now, shapes.stickSize)), faded(WHITE, bright));
+        if (pressed) canvas.shape(body, size, circle(now), faded(look.base, 0.6f));
+        if (isOf(side == 0 ? SDL_GAMEPAD_BUTTON_LEFT_STICK : SDL_GAMEPAD_BUTTON_RIGHT_STICK)) mark(circle(now));
+        for (const bool more : {false, true}) {
+            if (isOf(app::axisCode(x, more))) mark(circle(moved(more ? 1 : -1, 0)));
+            if (isOf(app::axisCode(y, more))) mark(circle(moved(0, more ? 1 : -1)));
+        }
+    }
+    for (size_t i = 0; i < shapes.face.size(); i++) {
+        const auto& label = shown.labels[i];
+        const auto color = gamepad.down(int(i)) ? look.onBase : faded(solid(0xe4e6ea), bright);
+        const auto middle = shapes.face[i];
+        if (label.line.empty()) {
+            const auto place = placed(around(middle, 50));
+            canvas.text(place.x + place.w / 2, place.y + place.h / 2, label.text,
+                        {.size = shapes.faceSize * size * (label.text.size() > 1 ? 0.8f : 1.15f), .color = color, .bold = true, .side = Side::Center});
+            continue;
+        }
+        for (const auto* line : {&label.line, &label.other}) {
+            if (line->empty()) continue;
+            auto points = *line;
+            for (auto& point : points) point = {point.x + middle.x, point.y + middle.y};
+            canvas.line(body, size, points, color, shapes.faceSize * 0.15f, label.closed);
+        }
+    }
+
+    const float below = body.bottom() + 16;
+    if (!shown.connected) {
+        canvas.text(body.x + wide / 2, below, tls("Connect a gamepad to try it here"), {.size = 15, .color = look.text, .side = Side::Center, .most = wide});
+    } else {
+        // A worn stick doesn't come back to the middle.
+        const auto percent = [&](int axis) { return std::to_string(std::lround(gamepad.axes[size_t(axis)] * 100)) + '%'; };
+        const auto numbers = [&](const Box& place, Side side, const char* name, int trigger, int x, int y) {
+            // On the picture's own side.
+            const bool right = (side == Side::Right) != canvas.isMirrored();
+            const Canvas::Text how {.size = 14, .color = look.muted, .side = right ? Side::Right : Side::Left, .most = place.w};
+            canvas.text(right ? place.right() : place.x, below, std::string(name) + "  " + percent(trigger), how);
+            canvas.text(right ? place.right() : place.x, below + 20, "Stick  " + percent(x) + ", " + percent(y), how);
+        };
+        const float half = shapes.body.w / 2;
+        numbers(placed({0, 0, half, 1}), Side::Left, "L2", SDL_GAMEPAD_AXIS_LEFT_TRIGGER, SDL_GAMEPAD_AXIS_LEFTX, SDL_GAMEPAD_AXIS_LEFTY);
+        numbers(placed({half, 0, half, 1}), Side::Right, "R2", SDL_GAMEPAD_AXIS_RIGHT_TRIGGER, SDL_GAMEPAD_AXIS_RIGHTX, SDL_GAMEPAD_AXIS_RIGHTY);
+    }
+    if (aside) return {area.x, area.y, area.w - wide - GAP, area.h};
+    const float used = high + NUMBERS;
+    return {area.x, area.y + used, area.w, area.h - used};
+}
+
+void Ui::drawPage(const Box& whole, PageView& view, bool active) {
+    const auto area = view.page.gamepad ? drawGamepad(whole, view) : whole;
     const float all = layOut(view, area.w);
     const auto& rows = view.page.rows;
     view.scroll.most = all - area.h;
@@ -601,7 +708,7 @@ void Ui::drawRow(const Box& box, const Row& row, bool focus) {
     } else {
         const auto* choice = row.kind == Row::Kind::Choice && size_t(row.chosen) < row.choices.size() ? &row.choices[size_t(row.chosen)]
                              : row.kind == Row::Kind::Action && !row.choices.empty() ? row.choices.data() : nullptr;
-        if (row.marked) {
+        if (row.marked || (!row.device.empty() && row.device == lastDevice)) {
             canvas.circle(right - 8, middle, 5, focus ? look.onBase : look.accent);
             right -= 28;
         }
@@ -707,7 +814,7 @@ void Ui::drawMenu() {
     canvas.text(x, 68, page.subtitle, {.size = 15, .color = look.muted, .most = most});
     drawStatus(44);
     const float wide = w - 2 * margin;
-    const bool whole = page.cards || std::ranges::any_of(page.rows, &Row::second);
+    const bool whole = page.cards || page.gamepad || std::ranges::any_of(page.rows, &Row::second);
     drawPage({margin, MENU_HEADER, whole ? wide : std::min(wide, MENU_WIDE), h - MENU_HEADER - FOOTER - 8}, menu, active);
 }
 
@@ -770,6 +877,7 @@ void Ui::drawStatus(float middle) {
 std::vector<std::pair<std::string, std::string>> Ui::hints() const {
     using Hints = std::vector<std::pair<std::string, std::string>>;
     const bool keys = buttons == "keyboard";
+    if (testing) return {{"east", keys ? tls("Back") : tls("Back (hold)")}};
     if (asked && keys) return {{"south", tls("Done")}, {"west", tls("Delete")}, {"east", tls("Cancel")}};
     if (asked) return {{"south", tls("Type")}, {"west", tls("Delete")}, {"north", tls("Space")}, {"east", tls("Cancel")}};
     const auto* view = picker.depth > 0 ? &picker : popup.depth > 0 ? &popup : inGame ? &menu : nullptr;

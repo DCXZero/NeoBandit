@@ -3,8 +3,10 @@
 #pragma once
 
 #include <QHash>
+#include <QImage>
 #include <QWidget>
 
+#include <array>
 #include <optional>
 #include <vector>
 
@@ -37,6 +39,8 @@ struct ControlSection {
 };
 /** The games' buttons. Always the same rows, so that nothing moves from a console to another. Null: any console. */
 std::vector<ControlSection> buttonSections(const lemuroid::catalog::GameSystem* system);
+/** On a gamepad's bottom, right, left and top buttons: what they do on this console. */
+std::array<QString, 4> faceLabels(const lemuroid::catalog::GameSystem* system, const Bindings& buttons);
 /** What the app does. */
 std::vector<ControlSection> shortcutSections();
 /** Said when a key is taken from another action: "Up" alone could be three things. */
@@ -45,6 +49,8 @@ QString fullName(Action action, const QString& name);
 QString codeName(bool keyboard, int code);
 /** The name of a gamepad button's picture in resources/buttons; empty: there's none. */
 QString buttonPictureName(int code);
+/** One of those pictures, its white parts in this color. Null: it isn't there. */
+QImage buttonPicture(const QString& file, QRgb color);
 
 /** What each key does, for the help window. */
 QString keysHelp(const Bindings& keys);

@@ -139,6 +139,57 @@ QString withSymbols(QString html, const QFont& font, const QColor& color) {
     return html;
 }
 
+/** Its points, from the picture's corner. */
+static std::vector<bigscreen::Point> pointsOf(const QPainterPath& path, QPointF from) {
+    // Round also at 4K.
+    constexpr double SHARP = 3;
+    auto points = path.toFillPolygon(QTransform::fromScale(SHARP, SHARP));
+    // The first one again: it's closed anyway.
+    if (points.isClosed()) points.removeLast();
+    std::vector<bigscreen::Point> all;
+    for (const auto& point : points) all.push_back({float(point.x() / SHARP - from.x()), float(point.y() / SHARP - from.y())});
+    return all;
+}
+
+std::shared_ptr<const bigscreen::GamepadShapes> gamepadShapes() {
+    static const auto all = [] {
+        const auto from = PICTURE.topLeft();
+        const auto point = [&](QPointF place) { return bigscreen::Point {float(place.x() - from.x()), float(place.y() - from.y())}; };
+        auto shapes = std::make_shared<bigscreen::GamepadShapes>();
+        shapes->body = {0, 0, float(PICTURE.width()), float(PICTURE.height())};
+        for (const auto& [button, shape] : allButtons()) shapes->buttons[button] = pointsOf(shape, from);
+        shapes->triggers = {pointsOf(trigger(), from), pointsOf(mirrored(trigger()), from)};
+        shapes->sticks = {point(LEFT_STICK), point(RIGHT_STICK)};
+        shapes->stick = pointsOf(circle({0, 0}, STICK), {0, 0});
+        shapes->stickSize = float(STICK);
+        shapes->stickMoves = float(STICK_MOVES);
+        for (size_t i = 0; i < FACE.size(); i++) shapes->face[i] = point(FACE[i]);
+        shapes->faceSize = float(FACE_RADIUS);
+        return shapes;
+    }();
+    return all;
+}
+
+bigscreen::GamepadView::Label gamepadLabel(const QString& label) {
+    bigscreen::GamepadView::Label made {.text = label.toStdString()};
+    const auto path = symbol(label, FACE_RADIUS * 0.5);
+    if (path.isEmpty()) return made;
+    if (label == "\u2715") {
+        const auto lines = path.toSubpathPolygons();
+        const auto points = [&](int line) {
+            std::vector<bigscreen::Point> all;
+            for (const auto& each : lines[line]) all.push_back({float(each.x()), float(each.y())});
+            return all;
+        };
+        made.line = points(0);
+        made.other = points(1);
+    } else {
+        made.line = pointsOf(path, {0, 0});
+        made.closed = true;
+    }
+    return made;
+}
+
 GamepadPicture::GamepadPicture(QWidget* parent) : QWidget(parent) {
     setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
     setAccessibleName(tl("Gamepad test"));

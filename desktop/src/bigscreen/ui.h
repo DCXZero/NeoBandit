@@ -8,6 +8,7 @@
 #include <optional>
 #include <utility>
 
+#include "controls.h"
 #include "page.h"
 
 namespace bigscreen {
@@ -118,6 +119,15 @@ public:
     void lookForPictures();
     /** Those whose names, with an @ at the end, start like this. */
     void forgetPictures(const std::string& start);
+
+    /** The gamepad that the page shows, if any: its id. */
+    std::string gamepadShown() const;
+    void setGamepad(const app::Controls::GamepadState& state);
+    /** Until back is pressed on a keyboard, or held on the gamepad, its buttons only show in the picture. */
+    void testGamepad();
+    bool isTesting() const { return testing; }
+    /** This gamepad or keyboard was used: the rows about it show it. */
+    void deviceUsed(const std::string& device);
 
     void press(Button button);
     /** A key: what it writes, for where the user can write, or else its button. [held]: it's repeating, and only writes. */
@@ -234,6 +244,8 @@ private:
     Keyboard* writing();
     void search();
     const Game* focused() const;
+    /** The page that the buttons are for, under a picker or a question too. */
+    const PageView* pageShown() const;
     std::optional<Place> place() const;
     View viewOf(Place place) const { return views[size_t(place)]; }
     /** The games of the tab, null where there's none. */
@@ -254,6 +266,8 @@ private:
     void drawSearch(const Box& area);
     void drawSettings(const Box& area);
     void drawPage(const Box& area, PageView& view, bool active);
+    /** Over [area]: the page's gamepad. Returns what's left for the rows. */
+    Box drawGamepad(const Box& area, PageView& view);
     void drawRow(const Box& box, const Row& row, bool focus);
     void drawCard(const Box& box, const Row& row, bool focus);
     /** A state's. */
@@ -334,6 +348,12 @@ private:
     std::string toastText;
     std::chrono::steady_clock::time_point toastEnd {};
     bool inGame = false;
+
+    app::Controls::GamepadState gamepad;
+    bool testing = false;
+    /** How long back has been held in the test. */
+    std::optional<std::chrono::steady_clock::time_point> backHeld;
+    std::string lastDevice;
 
     std::map<std::string, Shown> pictures;
     uint64_t frame = 0;

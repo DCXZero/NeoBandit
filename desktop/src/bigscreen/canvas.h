@@ -17,6 +17,7 @@
 struct ImDrawList;
 struct ImFont;
 struct ImGuiContext;
+struct ImVec2;
 
 namespace bigscreen {
 
@@ -34,6 +35,10 @@ struct Box {
     bool has(float px, float py) const { return px >= x && px < right() && py >= y && py < bottom(); }
     Box grown(float by) const { return {x - by, y - by, w + 2 * by, h + 2 * by}; }
     Box moved(float dx, float dy) const { return {x + dx, y + dy, w, h}; }
+};
+
+struct Point {
+    float x = 0, y = 0;
 };
 
 /** Rows of red, green, blue and opacity, which the others are multiplied by already. */
@@ -85,6 +90,10 @@ public:
     /** Fades away from its middle. */
     void glow(float x, float y, float wide, float high, Color color);
     void circle(float x, float y, float radius, Color color);
+    /** Of any form. [points]: from the corner of [place], and [size] times bigger. Never mirrored, as what pictures have in them. */
+    void shape(const Box& place, float size, const std::vector<Point>& points, Color color);
+    /** Along them, and back to the first one if it's [closed]. [thick]: also in their size. */
+    void line(const Box& place, float size, const std::vector<Point>& points, Color color, float thick, bool closed);
     void picture(const libretrodroid::Picture& picture, const Box& box, Color tint = WHITE, float round = 0);
     void clip(const Box& box);
     void unclip();
@@ -112,6 +121,7 @@ private:
     void updateTextures(libretrodroid::Graphics& graphics);
     /** On the screen. */
     float placeOf(float x, float wide) const { return mirrored ? w - x - wide : x; }
+    std::vector<ImVec2> onScreen(const Box& place, float size, const std::vector<Point>& points) const;
     Box placeOf(const Box& box) const { return {placeOf(box.x, box.w), box.y, box.w, box.h}; }
     void write(float x, float top, std::string_view line, float size, Color color, bool bold);
 

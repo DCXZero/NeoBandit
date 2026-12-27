@@ -545,6 +545,11 @@ void Player::handleGamepads() {
             }
         } else if (bigScreenShown() && watched.empty()) {
             if (!inFront) continue;
+            if (const auto used = controls->used(event); !used.empty()) ui->deviceUsed(used);
+            if (ui->isTesting()) {
+                menuButtons.releaseAll();
+                continue;
+            }
             auto button = menuButtons.pressed(event, steady_clock::now());
             // What opened it closes it too.
             if (session) if (const auto known = controls->shortcut(event); known && known->first == Action::Menu) button = known->second ? std::optional(bigscreen::Button::Menu) : std::nullopt;
@@ -573,6 +578,7 @@ void Player::handleGamepads() {
     }
     if (!bigScreenShown() || !inFront || listening) menuButtons.releaseAll();
     else if (const auto again = menuButtons.repeated(steady_clock::now())) ui->press(*again);
+    if (bigScreenShown()) if (const auto shown = ui->gamepadShown(); !shown.empty() || ui->isTesting()) ui->setGamepad(inFront ? controls->stateOf(shown) : Controls::GamepadState());
     if (watched.empty()) return;
     if (const auto now = controls->stateOf(watched); now != lastSeen) {
         lastSeen = now;

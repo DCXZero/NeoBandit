@@ -8,6 +8,7 @@
 #include <array>
 #include <vector>
 
+#include "bigscreen/page.h"
 #include "controls.h"
 
 class QPainter;
@@ -19,6 +20,10 @@ bool drawSymbol(QPainter& painter, const QString& label, QPointF place, double s
 
 /** [html] with PlayStation's symbols drawn, a line tall: many fonts have them in odd sizes. */
 QString withSymbols(QString html, const QFont& font, const QColor& color);
+
+/** For the full-screen UI, which draws it itself. */
+std::shared_ptr<const bigscreen::GamepadShapes> gamepadShapes();
+bigscreen::GamepadView::Label gamepadLabel(const QString& label);
 
 /** A gamepad whose sticks move and buttons light up with the real one, to try it. */
 class GamepadPicture : public QWidget {

@@ -2,7 +2,11 @@
 // NeoBandit.
 #pragma once
 
+#include <array>
 #include <functional>
+#include <map>
+#include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -14,6 +18,39 @@ struct Choice {
     std::string text, detail = {};
     /** Not see-through: a dot of it is next to the text. */
     Color color = 0;
+};
+
+/** What the drawing of a gamepad needs, as the pictures "gamepad:body" and "gamepad:stick" are: in the units of the first. */
+struct GamepadShapes {
+    using Shape = std::vector<Point>;
+    Box body;
+    /** By SDL's number. */
+    std::map<int, Shape> buttons;
+    std::array<Shape, 2> triggers;
+    std::array<Point, 2> sticks;
+    /** Around its middle. */
+    Shape stick;
+    float stickSize = 0, stickMoves = 0;
+    /** Bottom, right, left, top. */
+    std::array<Point, 4> face;
+    float faceSize = 0;
+};
+
+/** A gamepad next to a page's rows, that does what the real one does. */
+struct GamepadView {
+    /** Controls::Gamepad::id. */
+    std::string id;
+    std::shared_ptr<const GamepadShapes> shapes;
+    struct Label {
+        std::string text;
+        /** Instead of the text, around its middle: some fonts have PlayStation's in odd sizes. */
+        GamepadShapes::Shape line = {};
+        bool closed = false;
+        /** A cross needs another. */
+        GamepadShapes::Shape other = {};
+    };
+    std::array<Label, 4> labels = {};
+    bool connected = false;
 };
 
 /** One line of a page. Its functions run on the app's thread. */
@@ -36,6 +73,10 @@ struct Row {
     bool second = false;
     std::function<void()> does = {};
     std::function<void(int)> set = {};
+    /** Its gamepad's buttons, as in Bindings: the GamepadView shows where they are. */
+    std::vector<int> codes = {};
+    /** The gamepad or keyboard it's about: it has a dot when that one is used. */
+    std::string device = {};
     /** For the gamepad's left button, as Page::optionsText says. */
     std::function<void()> options = {};
 
@@ -54,6 +95,7 @@ struct Page {
     bool clear = false;
     /** Its rows are pictures side by side, with their texts under them. */
     bool cards = false;
+    std::optional<GamepadView> gamepad = {};
 };
 
 } // namespace bigscreen
