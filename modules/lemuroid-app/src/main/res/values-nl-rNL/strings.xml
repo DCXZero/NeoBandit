@@ -10,13 +10,11 @@
     <string name="discover">Ontdekken</string>
     <string name="rescan">Herscannen</string>
     <string name="stop">Stop</string>
-    <string name="directory">Map</string>
     <string name="display_filter">Videofilter</string>
     <string name="ok">OK</string>
     <string name="cancel">Annuleren</string>
     <string name="settings">Instellingen</string>
     <string name="save_sync">Save-synchronisatie</string>
-    <string name="show_all">Alles tonen</string>
     <string name="back">Terug</string>
     <string name="close">Sluiten</string>
     <string name="game_page_search_suggestion">Spellen zoeken</string>
@@ -26,7 +24,6 @@
     <string name="settings_title_enable_touch_feedback">Trillen bij aanraking</string>
     <string name="settings_title_tilt_sensitivity">Sensitiviteit van kantelsensor</string>
     <string name="settings_title_hd_quality">HD-modus kwaliteit</string>
-    <string name="settings_description_hd_quality">De kwaliteit van HD-modus aanpassen</string>
     <string name="settings_title_immersive_mode">Meeslepende modus</string>
     <string name="settings_description_immersive_mode">Dynamisch kleuren van de achtergrond gebaseerd op de spelvisuals</string>
     <string name="settings_title_gamepad_settings">Fysieke controllers</string>
@@ -123,19 +120,13 @@
     <string name="system_grid_details">%1$s games</string>
     <string name="tv_folder_picker_title">Selecteer ROM-map</string>
     <string name="tv_folder_picker_action_choose">Selecteer</string>
-    <string name="tv_folder_picker_action_cancel">Annuleren</string>
     <string name="tv_folder_storage_primary">Primaire opslag</string>
     <string name="tv_folder_storage_secondary">Secundaire opslag %1$s</string>
     <string name="tv_folder_storage_title">Kies opslag</string>
-    <string name="tv_home_section_favorites">Favorieten</string>
-    <string name="tv_home_section_recents">Recent</string>
-    <string name="tv_home_section_systems">Systemen</string>
-    <string name="tv_home_section_settings">Instellingen</string>
     <string name="gamepad_binding_update_title">‘RetroPad %1$s’ associëren</string>
     <string name="gamepad_binding_update_description">Druk op een knop op uw \"%1$s\"</string>
     <string name="shortcut_binding_update_title">‘RetroPad %1$s’ associëren</string>
     <string name="shortcut_binding_update_description">Druk op de eerste, dan de tweede knop om een combinatie te koppelen aan je \"%1$s\"</string>
-    <string name="tv_search_results">Spellen</string>
     <string name="tv_game_message_missing_gamepad">Gamepads zijn vereist om te spelen. Gelieve er een te verbinden.</string>
     <string name="game_interactory_busy">Wacht tot de lopende opdrachten zijn voltooid</string>
     <string name="game_interactor_notification_permission_required">Schakel meldingen van Start in om door te gaan</string>
@@ -237,7 +228,6 @@
     <string name="first_launch_setup_not_now">Niet nu</string>
     <string name="shader_filter_names_hd">HD-modus</string>
     <string name="hd_mode_title">HD-modus</string>
-    <string name="settings_description_tv_first_launch_setup">Opent de installatie opnieuw: NeoBandit-map, ROM-map en opslagbestanden importeren</string>
     <string name="tv_setup_title">NeoBandit op deze tv</string>
     <string name="tv_setup_app_folder_message">Deze tv heeft geen mapkiezer, dus NeoBandit gebruikt een eigen map. Kopieer je games naar de map van elke console:</string>
     <string name="tv_setup_console_folder">console</string>
@@ -318,7 +308,6 @@
     <string name="downloads_message">NeoBandit downloadt emulatorcores, covers en cheats wanneer ze nodig zijn. Je kunt ze nu downloaden, via wifi zodat er geen mobiele data wordt gebruikt.</string>
     <string name="downloads_covers">Covers voor alle games</string>
     <string name="downloads_all_cores">Alle cores</string>
-    <string name="downloads_core_installed">Gedownload</string>
     <string name="downloads_wifi_only">Alleen via wifi</string>
     <string name="downloads_action">Downloaden</string>
     <string name="downloads_started">Wordt op de achtergrond gedownload. Met \"Alleen via wifi\" wacht het op een wifiverbinding.</string>
@@ -342,7 +331,6 @@
     <string name="data_saver_turn_on">Aanzetten</string>
     <string name="data_saver_turn_off">Uitzetten</string>
     <string name="settings_title_video_filter_per_system">Videofilter per systeem</string>
-    <string name="settings_description_video_filter_per_system">Kies een ander videofilter voor bepaalde systemen</string>
     <string name="downloads_section_included">Inbegrepen in de app</string>
     <string name="downloads_section_downloaded">Gedownload</string>
     <string name="downloads_section_available">Beschikbaar om te downloaden</string>
@@ -351,7 +339,6 @@
     <string name="theme_dark">Donker</string>
     <string name="theme_black">Puur zwart (OLED)</string>
     <string name="theme_light">Licht</string>
-    <string name="setup_theme_message">Kies een donker of licht uiterlijk, of volg de instelling van je telefoon. Je kunt dit later wijzigen in Instellingen.</string>
     <string name="update_mobile_data_message">Mobiele data is in gebruik en Databesparing staat aan. Wil je de update via mobiele data downloaden?</string>
     <string name="update_download_anyway">Downloaden</string>
     <string name="video_filter_only_for_system">Alleen voor %1$s</string>
@@ -404,11 +391,7 @@
     <string name="cheats_credit">Cheats uit de cheatdatabase van libretro, CC BY-SA 4.0. Sommige cheats gaan pas uit nadat je het spel opnieuw start.</string>
     <string name="about_credits_cheats">Cheats: cheatdatabase van libretro (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Cheats voor alle spellen</string>
-    <string name="downloads_cores">Emulatorcores</string>
     <string name="downloads_cores_selected">%1$d van %2$d te downloaden</string>
-    <string name="downloads_cores_all_installed">Alles gedownload</string>
-    <string name="downloads_show_cores">Cores tonen</string>
-    <string name="downloads_hide_cores">Cores verbergen</string>
     <string name="cheats_download_notification_title">Cheats downloaden</string>
     <string name="cheats_download_notification_message">De cheats van je spellen worden gedownload</string>
     <string name="cheats_download_result_title">Cheats gedownload</string>

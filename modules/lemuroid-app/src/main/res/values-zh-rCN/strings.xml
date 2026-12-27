@@ -10,13 +10,11 @@
     <string name="discover">发现</string>
     <string name="rescan">重新扫描</string>
     <string name="stop">停止</string>
-    <string name="directory">目录</string>
     <string name="display_filter">视频滤镜</string>
     <string name="ok">确定</string>
     <string name="cancel">取消</string>
     <string name="settings">设置</string>
     <string name="save_sync">保存同步</string>
-    <string name="show_all">全部显示</string>
     <string name="back">返回</string>
     <string name="close">关闭</string>
     <string name="game_page_search_suggestion">搜索游戏</string>
@@ -26,7 +24,6 @@
     <string name="settings_title_enable_touch_feedback">触摸振动</string>
     <string name="settings_title_tilt_sensitivity">倾斜灵敏度</string>
     <string name="settings_title_hd_quality">高清模式</string>
-    <string name="settings_description_hd_quality">调整高清模式的质量</string>
     <string name="settings_title_immersive_mode">沉浸模式</string>
     <string name="settings_description_immersive_mode">动态颜色基于游戏视觉背景</string>
     <string name="settings_title_gamepad_settings">实体控制器</string>
@@ -123,19 +120,13 @@
     <string name="system_grid_details">%1$s 个游戏</string>
     <string name="tv_folder_picker_title">选择 ROM 目录</string>
     <string name="tv_folder_picker_action_choose">选择</string>
-    <string name="tv_folder_picker_action_cancel">取消</string>
     <string name="tv_folder_storage_primary">主存储</string>
     <string name="tv_folder_storage_secondary">副存储 %1$s</string>
     <string name="tv_folder_storage_title">选择存储</string>
-    <string name="tv_home_section_favorites">收藏</string>
-    <string name="tv_home_section_recents">最近</string>
-    <string name="tv_home_section_systems">系统</string>
-    <string name="tv_home_section_settings">设置</string>
     <string name="gamepad_binding_update_title">关联 \"RetroPad %1$s\"</string>
     <string name="gamepad_binding_update_description">按下你的 \"%1$s\" 上的一个按钮</string>
     <string name="shortcut_binding_update_title">关联 \"快捷方式 %1$s\"</string>
     <string name="shortcut_binding_update_description">按第一个按钮，然后按第二个按钮将组合绑定到您的\"%1$s\"</string>
-    <string name="tv_search_results">游戏</string>
     <string name="tv_game_message_missing_gamepad">需要手柄才能玩。 请连接手柄。</string>
     <string name="game_interactory_busy">等待进行中的操作完成</string>
     <string name="mobile_settings_help">帮助</string>
@@ -235,7 +226,6 @@
     <string name="first_launch_setup_not_now">以后再说</string>
     <string name="shader_filter_names_hd">高清模式</string>
     <string name="hd_mode_title">高清模式</string>
-    <string name="settings_description_tv_first_launch_setup">再次打开设置向导：NeoBandit 文件夹、ROM 文件夹和导入存档</string>
     <string name="tv_setup_title">在此电视上使用 NeoBandit</string>
     <string name="tv_setup_app_folder_message">此电视没有文件夹选择器，因此 NeoBandit 使用自己的文件夹。请将游戏复制到对应主机的文件夹中：</string>
     <string name="tv_setup_console_folder">主机</string>
@@ -318,7 +308,6 @@
     <string name="downloads_message">NeoBandit 会在需要时下载模拟器核心、封面和金手指。你也可以现在下载，通过 Wi-Fi 下载以免消耗移动数据。</string>
     <string name="downloads_covers">所有游戏的封面</string>
     <string name="downloads_all_cores">所有核心</string>
-    <string name="downloads_core_installed">已下载</string>
     <string name="downloads_wifi_only">仅通过 Wi-Fi</string>
     <string name="downloads_action">下载</string>
     <string name="downloads_started">正在后台下载。选择“仅通过 Wi-Fi”时会等待 Wi-Fi 连接。</string>
@@ -342,7 +331,6 @@
     <string name="data_saver_turn_on">开启</string>
     <string name="data_saver_turn_off">关闭</string>
     <string name="settings_title_video_filter_per_system">按系统设置视频滤镜</string>
-    <string name="settings_description_video_filter_per_system">为特定系统选择不同的视频滤镜</string>
     <string name="downloads_section_included">应用内置</string>
     <string name="downloads_section_downloaded">已下载</string>
     <string name="downloads_section_available">可下载</string>
@@ -351,7 +339,6 @@
     <string name="theme_dark">深色</string>
     <string name="theme_black">纯黑 (OLED)</string>
     <string name="theme_light">浅色</string>
-    <string name="setup_theme_message">选择深色或浅色外观，或跟随手机设置。你可以稍后在设置中更改。</string>
     <string name="update_mobile_data_message">正在使用移动数据，且流量节省程序已开启。要使用移动数据下载更新吗？</string>
     <string name="update_download_anyway">下载</string>
     <string name="video_filter_only_for_system">仅限 %1$s</string>
@@ -404,11 +391,7 @@
     <string name="cheats_credit">金手指来自 libretro 金手指数据库，CC BY-SA 4.0。部分金手指需重启游戏后才会关闭。</string>
     <string name="about_credits_cheats">金手指：libretro 金手指数据库 (libretro-database)，CC BY-SA 4.0</string>
     <string name="downloads_cheats">所有游戏的金手指</string>
-    <string name="downloads_cores">模拟器核心</string>
     <string name="downloads_cores_selected">待下载 %1$d / %2$d</string>
-    <string name="downloads_cores_all_installed">已全部下载</string>
-    <string name="downloads_show_cores">显示核心</string>
-    <string name="downloads_hide_cores">隐藏核心</string>
     <string name="cheats_download_notification_title">正在下载金手指</string>
     <string name="cheats_download_notification_message">正在下载你游戏的金手指</string>
     <string name="cheats_download_result_title">金手指已下载</string>

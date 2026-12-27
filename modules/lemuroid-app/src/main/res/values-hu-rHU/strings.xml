@@ -10,13 +10,11 @@
     <string name="discover">Felfedezés</string>
     <string name="rescan">Beolvasás</string>
     <string name="stop">Megállítás</string>
-    <string name="directory">Könyvtár</string>
     <string name="display_filter">Videószűrő</string>
     <string name="ok">OK</string>
     <string name="cancel">Mégse</string>
     <string name="settings">Beállítások</string>
     <string name="save_sync">Mentés szinkronizáció</string>
-    <string name="show_all">Összes</string>
     <string name="settings_category_general">Általános</string>
     <string name="settings_title_enable_autosave">Automatikus mentés</string>
     <string name="settings_title_enable_touch_feedback">Érintéskor vibrálás</string>
@@ -100,7 +98,6 @@
     <string name="first_launch_setup_not_now">Most nem</string>
     <string name="shader_filter_names_hd">HD mód</string>
     <string name="hd_mode_title">HD mód</string>
-    <string name="settings_description_tv_first_launch_setup">Újra megnyitja a beállítást: NeoBandit mappa, ROM-mappa és mentések importálása</string>
     <string name="tv_setup_title">NeoBandit ezen a tévén</string>
     <string name="tv_setup_app_folder_message">Ezen a tévén nincs mappaválasztó, ezért a NeoBandit saját mappát használ. Másold a játékaidat az egyes konzolok mappájába:</string>
     <string name="tv_setup_console_folder">konzol</string>
@@ -178,7 +175,6 @@
     <string name="game_page_search_suggestion">Játékok keresése</string>
     <string name="settings_description_enable_autosave">Automatikus mentés a játék bezárásakor vagy a NeoBandit elhagyásakor</string>
     <string name="settings_title_hd_quality">HD mód minősége</string>
-    <string name="settings_description_hd_quality">A HD mód minőségének beállítása</string>
     <string name="settings_title_immersive_mode">Magával ragadó mód</string>
     <string name="settings_description_immersive_mode">A játék hátterét dinamikusan a képernyőn látható színekkel színezi</string>
     <string name="settings_description_display_bios_info">Az észlelt és támogatott BIOS-fájlok megjelenítése</string>
@@ -261,19 +257,13 @@
     <string name="system_grid_details">%1$s játék</string>
     <string name="tv_folder_picker_title">ROM-mappa kiválasztása</string>
     <string name="tv_folder_picker_action_choose">Kiválasztás</string>
-    <string name="tv_folder_picker_action_cancel">Mégse</string>
     <string name="tv_folder_storage_primary">Elsődleges tárhely</string>
     <string name="tv_folder_storage_secondary">Másodlagos tárhely %1$s</string>
     <string name="tv_folder_storage_title">Tárhely kiválasztása</string>
-    <string name="tv_home_section_favorites">Kedvencek</string>
-    <string name="tv_home_section_recents">Legutóbbiak</string>
-    <string name="tv_home_section_systems">Rendszerek</string>
-    <string name="tv_home_section_settings">Beállítások</string>
     <string name="gamepad_binding_update_title">„RetroPad %1$s” hozzárendelése</string>
     <string name="gamepad_binding_update_description">Nyomj meg egy gombot ezen: „%1$s”</string>
     <string name="shortcut_binding_update_title">„%1$s gyorsgomb” hozzárendelése</string>
     <string name="shortcut_binding_update_description">Nyomj meg egy gombot, vagy kombinációhoz két gombot egymás után ezen: „%1$s”</string>
-    <string name="tv_search_results">Játékok</string>
     <string name="tv_game_message_missing_gamepad">A játékhoz kontroller szükséges. Csatlakoztass egyet.</string>
     <string name="game_interactory_busy">Várd meg, amíg a folyamatban lévő műveletek befejeződnek</string>
     <string name="mobile_settings_help">Súgó</string>
@@ -297,7 +287,6 @@
     <string name="downloads_message">A NeoBandit akkor tölti le az emulátormagokat, borítókat és csalásokat, amikor szükség van rájuk. Most is letöltheted őket, Wi-Fin keresztül, hogy ne fogyjon a mobiladat.</string>
     <string name="downloads_covers">Borítók az összes játékhoz</string>
     <string name="downloads_all_cores">Összes mag</string>
-    <string name="downloads_core_installed">Letöltve</string>
     <string name="downloads_wifi_only">Csak Wi-Fin</string>
     <string name="downloads_action">Letöltés</string>
     <string name="downloads_started">Letöltés a háttérben. A \"Csak Wi-Fin\" beállítással Wi-Fi-kapcsolatra vár.</string>
@@ -323,7 +312,6 @@
     <string name="data_saver_turn_on">Bekapcsolás</string>
     <string name="data_saver_turn_off">Kikapcsolás</string>
     <string name="settings_title_video_filter_per_system">Videószűrő rendszerenként</string>
-    <string name="settings_description_video_filter_per_system">Más videószűrő választása adott rendszerekhez</string>
     <string name="downloads_section_included">Az alkalmazás része</string>
     <string name="downloads_section_downloaded">Letöltve</string>
     <string name="downloads_section_available">Letölthető</string>
@@ -332,7 +320,6 @@
     <string name="theme_dark">Sötét</string>
     <string name="theme_black">Tiszta fekete (OLED)</string>
     <string name="theme_light">Világos</string>
-    <string name="setup_theme_message">Válassz sötét vagy világos megjelenést, vagy kövesd a telefon beállítását. Később a Beállításokban módosíthatod.</string>
     <string name="update_mobile_data_message">Mobiladatot használsz, és az Adatforgalom-csökkentő be van kapcsolva. Letöltöd a frissítést mobiladaton?</string>
     <string name="update_download_anyway">Letöltés</string>
     <string name="video_filter_only_for_system">Csak ehhez: %1$s</string>
@@ -385,11 +372,7 @@
     <string name="cheats_credit">Csalások a libretro csalásadatbázisából, CC BY-SA 4.0. Néhány csalás csak a játék újraindítása után kapcsol ki.</string>
     <string name="about_credits_cheats">Csalások: a libretro csalásadatbázisa (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Csalások minden játékhoz</string>
-    <string name="downloads_cores">Emulátormagok</string>
     <string name="downloads_cores_selected">%2$d-ből %1$d letöltendő</string>
-    <string name="downloads_cores_all_installed">Mind letöltve</string>
-    <string name="downloads_show_cores">Magok megjelenítése</string>
-    <string name="downloads_hide_cores">Magok elrejtése</string>
     <string name="cheats_download_notification_title">Csalások letöltése</string>
     <string name="cheats_download_notification_message">A játékaid csalásainak letöltése</string>
     <string name="cheats_download_result_title">Csalások letöltve</string>

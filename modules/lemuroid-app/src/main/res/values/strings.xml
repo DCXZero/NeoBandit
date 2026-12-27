@@ -10,13 +10,11 @@
     <string name="discover">Discover</string>
     <string name="rescan">Rescan</string>
     <string name="stop">Stop</string>
-    <string name="directory">Directory</string>
     <string name="display_filter">Video filter</string>
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
     <string name="settings">Settings</string>
     <string name="save_sync">Save Sync</string>
-    <string name="show_all">Show All</string>
     <string name="back">Back</string>
     <string name="close">Close</string>
 
@@ -94,7 +92,6 @@
     <string name="first_launch_setup_not_now">Not now</string>
     <string name="shader_filter_names_hd">HD mode</string>
     <string name="hd_mode_title">HD mode</string>
-    <string name="settings_description_tv_first_launch_setup">Open the setup again: NeoBandit folder, ROMs folder and Import Saves</string>
     <string name="tv_setup_title">NeoBandit on this TV</string>
     <string name="tv_setup_app_folder_message">This TV has no folder picker, so NeoBandit uses its own folder. Copy your games into the folder of each console:</string>
     <string name="tv_setup_console_folder">console</string>
@@ -136,7 +133,6 @@
     <string name="settings_title_tilt_sensitivity">Tilt sensor sensitivity</string>
     <string name="settings_title_hd_quality">HD mode quality</string>
 
-    <string name="settings_description_hd_quality">Adjust the quality of HD mode</string>
     <string name="settings_hd_quality_low">Low</string>
     <string name="settings_hd_quality_mid">Medium</string>
     <string name="settings_hd_quality_high">High</string>
@@ -299,7 +295,6 @@
 
     <string name="tv_folder_picker_title">Select ROMs Directory</string>
     <string name="tv_folder_picker_action_choose">Select</string>
-    <string name="tv_folder_picker_action_cancel">Cancel</string>
     <string name="tv_folder_storage_primary">Primary storage</string>
     <string name="tv_folder_storage_secondary">Secondary storage %1$s</string>
     <string name="tv_folder_storage_title">Choose storage</string>
@@ -324,17 +319,12 @@
     <string name="tv_discover_detail">Games you haven\'t played, others each day</string>
     <string name="tv_hold_ok">Hold OK</string>
     <string name="tv_search_hint">Search games</string>
-    <string name="tv_home_section_favorites">Favorites</string>
-    <string name="tv_home_section_recents">Recent</string>
-    <string name="tv_home_section_systems">Systems</string>
-    <string name="tv_home_section_settings">Settings</string>
 
     <string name="gamepad_binding_update_title">Associate \"RetroPad %1$s\"</string>
     <string name="gamepad_binding_update_description">Press a button on your \"%1$s\"</string>
     <string name="shortcut_binding_update_title">Associate \"Shortcut %1$s\"</string>
     <string name="shortcut_binding_update_description">Press one button, or two buttons one after the other for a combo, on your \"%1$s\"</string>
 
-    <string name="tv_search_results">Games</string>
     <string name="tv_game_message_missing_gamepad">Gamepads are required to play. Please connect one.</string>
 
 
@@ -394,7 +384,6 @@
     <string name="downloads_message">NeoBandit downloads emulator cores, covers and cheats when they\'re needed. You can download them now, over Wi-Fi so mobile data isn\'t used.</string>
     <string name="downloads_covers">Covers for all games</string>
     <string name="downloads_all_cores">All cores</string>
-    <string name="downloads_core_installed">Downloaded</string>
     <string name="downloads_wifi_only">Only over Wi-Fi</string>
     <string name="downloads_action">Download</string>
     <string name="downloads_started">Downloading in the background. With \"Only over Wi-Fi\" it waits for a Wi-Fi connection.</string>
@@ -417,7 +406,6 @@
     <string name="data_saver_turn_on">Turn on</string>
     <string name="data_saver_turn_off">Turn off</string>
     <string name="settings_title_video_filter_per_system">Video filter per system</string>
-    <string name="settings_description_video_filter_per_system">Choose a different video filter for specific systems</string>
     <string name="downloads_section_included">Included with the app</string>
     <string name="downloads_section_downloaded">Downloaded</string>
     <string name="downloads_section_available">Available for download</string>
@@ -426,7 +414,6 @@
     <string name="theme_dark">Dark</string>
     <string name="theme_black">OLED Black</string>
     <string name="theme_light">Light</string>
-    <string name="setup_theme_message">Choose a dark or light look, or follow your phone\'s setting. You can change this later in Settings.</string>
     <string name="update_mobile_data_message">Mobile data is in use and Data saver is on, do you want to download the update on mobile data?</string>
     <string name="update_download_anyway">Download</string>
     <string name="video_filter_only_for_system">Only for %1$s</string>
@@ -479,11 +466,7 @@
     <string name="cheats_credit">Cheats from libretro\'s cheat database, CC BY-SA 4.0. Some cheats only turn off after restarting the game.</string>
     <string name="about_credits_cheats">Cheats: libretro\'s cheat database (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Cheats for all games</string>
-    <string name="downloads_cores">Emulator cores</string>
     <string name="downloads_cores_selected">%1$d of %2$d to download</string>
-    <string name="downloads_cores_all_installed">All downloaded</string>
-    <string name="downloads_show_cores">Show cores</string>
-    <string name="downloads_hide_cores">Hide cores</string>
     <string name="cheats_download_notification_title">Downloading cheats</string>
     <string name="cheats_download_notification_message">Downloading the cheats for your games</string>
     <string name="cheats_download_result_title">Cheats downloaded</string>

@@ -10,13 +10,11 @@
     <string name="discover">Upptäck</string>
     <string name="rescan">Sök på nytt</string>
     <string name="stop">Stopp</string>
-    <string name="directory">Katalog</string>
     <string name="display_filter">Videofilter</string>
     <string name="ok">OK</string>
     <string name="cancel">Avbryt</string>
     <string name="settings">Inställningar</string>
     <string name="save_sync">Spara synkronisering</string>
-    <string name="show_all">Visa alla</string>
     <string name="back">Bakåt</string>
     <string name="close">Stäng</string>
     <string name="game_page_search_suggestion">Sök efter spel</string>
@@ -26,7 +24,6 @@
     <string name="settings_title_enable_touch_feedback">Vibrera vid tryck</string>
     <string name="settings_title_tilt_sensitivity">Lutningsgivarens känslighet</string>
     <string name="settings_title_hd_quality">HD-lägeskvalitet</string>
-    <string name="settings_description_hd_quality">Justera kvaliteten för HD-läget</string>
     <string name="settings_title_immersive_mode">Omslutande läge</string>
     <string name="settings_description_immersive_mode">Färgar bakgrunden dynamiskt baserat på spelets grafik</string>
     <string name="settings_title_gamepad_settings">Fysiska handkontroller</string>
@@ -123,19 +120,13 @@
     <string name="system_grid_details">%1$s spel</string>
     <string name="tv_folder_picker_title">Välj ROM-katalog</string>
     <string name="tv_folder_picker_action_choose">Välj</string>
-    <string name="tv_folder_picker_action_cancel">Avbryt</string>
     <string name="tv_folder_storage_primary">Primär lagring</string>
     <string name="tv_folder_storage_secondary">Sekundär lagring %1$s</string>
     <string name="tv_folder_storage_title">Välj lagringsplats</string>
-    <string name="tv_home_section_favorites">Favoriter</string>
-    <string name="tv_home_section_recents">Senast använda</string>
-    <string name="tv_home_section_systems">System</string>
-    <string name="tv_home_section_settings">Inställningar</string>
     <string name="gamepad_binding_update_title">Koppla \"Retropad %1$s\"</string>
     <string name="gamepad_binding_update_description">Tryck på en knapp på din \"%1$s\"</string>
     <string name="shortcut_binding_update_title">Associera \"Genväg %1$s\"</string>
     <string name="shortcut_binding_update_description">Tryck på den första, och sedan på den andra knappen för att binda en combo på din \"%1$s\"</string>
-    <string name="tv_search_results">Spel</string>
     <string name="tv_game_message_missing_gamepad">En handkontroll krävs för att spela. Vänligen anslut en.</string>
     <string name="game_interactory_busy">Vänta på att de pågående operationerna slutförs</string>
     <string name="game_interactor_notification_permission_required">Aktivera aviseringar från Hem för att fortsätta</string>
@@ -236,7 +227,6 @@
     <string name="first_launch_setup_not_now">Inte nu</string>
     <string name="shader_filter_names_hd">HD-läge</string>
     <string name="hd_mode_title">HD-läge</string>
-    <string name="settings_description_tv_first_launch_setup">Öppnar konfigurationen igen: NeoBandit-mappen, ROM-mappen och import av sparfiler</string>
     <string name="tv_setup_title">NeoBandit på den här tv:n</string>
     <string name="tv_setup_app_folder_message">Den här tv:n saknar mappväljare, så NeoBandit använder sin egen mapp. Kopiera dina spel till mappen för varje konsol:</string>
     <string name="tv_setup_console_folder">konsol</string>
@@ -318,7 +308,6 @@
     <string name="downloads_message">NeoBandit laddar ner emulatorkärnor, omslag och fusk när de behövs. Du kan ladda ner dem nu, via Wi-Fi så att mobildata inte används.</string>
     <string name="downloads_covers">Omslag för alla spel</string>
     <string name="downloads_all_cores">Alla kärnor</string>
-    <string name="downloads_core_installed">Nedladdad</string>
     <string name="downloads_wifi_only">Endast via wifi</string>
     <string name="downloads_action">Ladda ned</string>
     <string name="downloads_started">Laddar ned i bakgrunden. Med \"Endast via wifi\" väntar den på en wifi-anslutning.</string>
@@ -342,7 +331,6 @@
     <string name="data_saver_turn_on">Slå på</string>
     <string name="data_saver_turn_off">Stäng av</string>
     <string name="settings_title_video_filter_per_system">Videofilter per system</string>
-    <string name="settings_description_video_filter_per_system">Välj ett annat videofilter för vissa system</string>
     <string name="downloads_section_included">Ingår i appen</string>
     <string name="downloads_section_downloaded">Nedladdade</string>
     <string name="downloads_section_available">Tillgängliga för nedladdning</string>
@@ -351,7 +339,6 @@
     <string name="theme_dark">Mörkt</string>
     <string name="theme_black">Helsvart (OLED)</string>
     <string name="theme_light">Ljust</string>
-    <string name="setup_theme_message">Välj ett mörkt eller ljust utseende, eller följ telefonens inställning. Du kan ändra detta senare i Inställningar.</string>
     <string name="update_mobile_data_message">Mobildata används och Databesparing är på. Vill du ladda ned uppdateringen via mobildata?</string>
     <string name="update_download_anyway">Ladda ned</string>
     <string name="video_filter_only_for_system">Endast för %1$s</string>
@@ -404,11 +391,7 @@
     <string name="cheats_credit">Fusk från libretros fuskdatabas, CC BY-SA 4.0. Vissa fusk stängs av först när spelet startas om.</string>
     <string name="about_credits_cheats">Fusk: libretros fuskdatabas (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Fusk för alla spel</string>
-    <string name="downloads_cores">Emulatorkärnor</string>
     <string name="downloads_cores_selected">%1$d av %2$d att ladda ner</string>
-    <string name="downloads_cores_all_installed">Alla nedladdade</string>
-    <string name="downloads_show_cores">Visa kärnor</string>
-    <string name="downloads_hide_cores">Dölj kärnor</string>
     <string name="cheats_download_notification_title">Laddar ner fusk</string>
     <string name="cheats_download_notification_message">Laddar ner fusket för dina spel</string>
     <string name="cheats_download_result_title">Fusk nedladdat</string>

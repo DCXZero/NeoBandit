@@ -10,13 +10,11 @@
     <string name="discover">Löydä</string>
     <string name="rescan">Uudelleen</string>
     <string name="stop">Pysäytä</string>
-    <string name="directory">Hakemisto</string>
     <string name="display_filter">Videosuodatin</string>
     <string name="ok">Ok</string>
     <string name="cancel">Peruuta</string>
     <string name="settings">Asetukset</string>
     <string name="save_sync">Tallenna Synkronointi</string>
-    <string name="show_all">Näytä Kaikki</string>
     <string name="back">Takaisin</string>
     <string name="close">Sulje</string>
     <string name="game_page_search_suggestion">Etsi pelejä</string>
@@ -26,7 +24,6 @@
     <string name="settings_title_enable_touch_feedback">Värinä kosketettaessa</string>
     <string name="settings_title_tilt_sensitivity">Kallistusanturin herkkyys</string>
     <string name="settings_title_hd_quality">HD-tilan laatu</string>
-    <string name="settings_description_hd_quality">Säädä HD-tilan laatua</string>
     <string name="settings_title_immersive_mode">Immersive mode</string>
     <string name="settings_description_immersive_mode">Dynaamisesti värittää pelin visuaalisiin kuviin perustuvan taustan</string>
     <string name="settings_title_gamepad_settings">Fyysiset ohjaimet</string>
@@ -122,19 +119,13 @@
     <string name="system_grid_details">%1$s peliä</string>
     <string name="tv_folder_picker_title">Valitse ROMien Hakemisto</string>
     <string name="tv_folder_picker_action_choose">Valitse</string>
-    <string name="tv_folder_picker_action_cancel">Peruuta</string>
     <string name="tv_folder_storage_primary">Ensisijainen tallennustila</string>
     <string name="tv_folder_storage_secondary">Toissijainen tallennustila %1$s</string>
     <string name="tv_folder_storage_title">Valitse tallennustila</string>
-    <string name="tv_home_section_favorites">Suosikit</string>
-    <string name="tv_home_section_recents">Viimeisimmät</string>
-    <string name="tv_home_section_systems">Järjestelmät</string>
-    <string name="tv_home_section_settings">Asetukset</string>
     <string name="gamepad_binding_update_title">Liitä \"RetroPad %1$s\"</string>
     <string name="gamepad_binding_update_description">Paina painiketta \"%1$s\"</string>
     <string name="shortcut_binding_update_title">Liitä \"Pikakuvake %1$s\"</string>
     <string name="shortcut_binding_update_description">Paina ensimmäistä, sitten toista painiketta sitomaan combo sinun \"%1$s\"</string>
-    <string name="tv_search_results">Pelit</string>
     <string name="tv_game_message_missing_gamepad">Pelitassut vaaditaan pelaamaan. Ole hyvä ja yhdistä yksi.</string>
     <string name="game_interactory_busy">Odota, että vireillä olevat toimet saatetaan päätökseen</string>
     <string name="mobile_settings_help">Ohje</string>
@@ -229,7 +220,6 @@
     <string name="first_launch_setup_not_now">Ei nyt</string>
     <string name="shader_filter_names_hd">HD-tila</string>
     <string name="hd_mode_title">HD-tila</string>
-    <string name="settings_description_tv_first_launch_setup">Avaa käyttöönoton uudelleen: NeoBandit-kansio, ROM-kansio ja tallennusten tuonti</string>
     <string name="tv_setup_title">NeoBandit tässä televisiossa</string>
     <string name="tv_setup_app_folder_message">Tässä televisiossa ei ole kansionvalitsinta, joten NeoBandit käyttää omaa kansiotaan. Kopioi pelisi kunkin konsolin kansioon:</string>
     <string name="tv_setup_console_folder">konsoli</string>
@@ -314,7 +304,6 @@
     <string name="downloads_message">NeoBandit lataa emulaattoriytimet, kansikuvat ja huijauskoodit tarvittaessa. Voit ladata ne nyt, Wi-Fin kautta, jotta mobiilidataa ei kulu.</string>
     <string name="downloads_covers">Kaikkien pelien kansikuvat</string>
     <string name="downloads_all_cores">Kaikki ytimet</string>
-    <string name="downloads_core_installed">Ladattu</string>
     <string name="downloads_wifi_only">Vain Wi-Fin kautta</string>
     <string name="downloads_action">Lataa</string>
     <string name="downloads_started">Ladataan taustalla. Asetuksella \"Vain Wi-Fin kautta\" odotetaan Wi-Fi-yhteyttä.</string>
@@ -338,7 +327,6 @@
     <string name="data_saver_turn_on">Ota käyttöön</string>
     <string name="data_saver_turn_off">Poista käytöstä</string>
     <string name="settings_title_video_filter_per_system">Videosuodatin järjestelmittäin</string>
-    <string name="settings_description_video_filter_per_system">Valitse eri videosuodatin tietyille järjestelmille</string>
     <string name="downloads_section_included">Sisältyy sovellukseen</string>
     <string name="downloads_section_downloaded">Ladattu</string>
     <string name="downloads_section_available">Ladattavissa</string>
@@ -347,7 +335,6 @@
     <string name="theme_dark">Tumma</string>
     <string name="theme_black">Täysin musta (OLED)</string>
     <string name="theme_light">Vaalea</string>
-    <string name="setup_theme_message">Valitse tumma tai vaalea ulkoasu tai puhelimen asetus. Voit muuttaa tätä myöhemmin asetuksissa.</string>
     <string name="update_mobile_data_message">Mobiilidata on käytössä ja Datan säästö on päällä. Haluatko ladata päivityksen mobiilidatalla?</string>
     <string name="update_download_anyway">Lataa</string>
     <string name="video_filter_only_for_system">Vain: %1$s</string>
@@ -400,11 +387,7 @@
     <string name="cheats_credit">Huijauskoodit libretron koodiluettelosta, CC BY-SA 4.0. Jotkin koodit poistuvat käytöstä vasta, kun peli käynnistetään uudelleen.</string>
     <string name="about_credits_cheats">Huijauskoodit: libretron koodiluettelo (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Huijauskoodit kaikille peleille</string>
-    <string name="downloads_cores">Emulaattoriytimet</string>
     <string name="downloads_cores_selected">Ladattavana %1$d / %2$d</string>
-    <string name="downloads_cores_all_installed">Kaikki ladattu</string>
-    <string name="downloads_show_cores">Näytä ytimet</string>
-    <string name="downloads_hide_cores">Piilota ytimet</string>
     <string name="cheats_download_notification_title">Ladataan huijauskoodeja</string>
     <string name="cheats_download_notification_message">Ladataan pelien huijauskoodeja</string>
     <string name="cheats_download_result_title">Huijauskoodit ladattu</string>

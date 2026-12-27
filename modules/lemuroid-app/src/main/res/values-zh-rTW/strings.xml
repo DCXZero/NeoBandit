@@ -10,13 +10,11 @@
     <string name="discover">探索</string>
     <string name="rescan">重新掃描</string>
     <string name="stop">停止</string>
-    <string name="directory">資料夾</string>
     <string name="display_filter">視訊濾鏡</string>
     <string name="ok">確定</string>
     <string name="cancel">取消</string>
     <string name="settings">設定</string>
     <string name="save_sync">同步存檔</string>
-    <string name="show_all">全部顯示</string>
     <string name="back">返回</string>
     <string name="close">關閉</string>
     <string name="game_page_search_suggestion">搜尋遊戲</string>
@@ -26,7 +24,6 @@
     <string name="settings_title_enable_touch_feedback">觸控時震動</string>
     <string name="settings_title_tilt_sensitivity">傾斜感應器敏感度</string>
     <string name="settings_title_hd_quality">高清質量模式</string>
-    <string name="settings_description_hd_quality">調整高清模式的質量</string>
     <string name="settings_title_gamepad_settings">實體控制器</string>
     <string name="settings_description_gamepad_settings">配置外接遊戲手把和鍵盤 </string>
     <string name="settings_retropad_button_name">%1$s 鍵</string>
@@ -115,17 +112,11 @@
     <string name="system_grid_details">%1$s 個遊戲</string>
     <string name="tv_folder_picker_title">選擇 ROMs 目錄</string>
     <string name="tv_folder_picker_action_choose">選擇</string>
-    <string name="tv_folder_picker_action_cancel">取消</string>
     <string name="tv_folder_storage_primary">主存儲</string>
     <string name="tv_folder_storage_secondary">副儲存 %1$s</string>
     <string name="tv_folder_storage_title">選擇存儲</string>
-    <string name="tv_home_section_favorites">最愛</string>
-    <string name="tv_home_section_recents">最新的</string>
-    <string name="tv_home_section_systems">遊戲機</string>
-    <string name="tv_home_section_settings">設定</string>
     <string name="gamepad_binding_update_title">關聯 \"RetroPad %1$s\"</string>
     <string name="gamepad_binding_update_description">按下按鈕 \"%1$s\"</string>
-    <string name="tv_search_results">遊戲</string>
     <string name="tv_game_message_missing_gamepad">需要遊戲手柄才能玩，請進行連接。</string>
     <string name="game_interactory_busy">操作處理中，請稍待片刻。</string>
     <string name="mobile_settings_help">幫助</string>
@@ -218,7 +209,6 @@
     <string name="first_launch_setup_not_now">暫時不要</string>
     <string name="shader_filter_names_hd">高畫質模式</string>
     <string name="hd_mode_title">高畫質模式</string>
-    <string name="settings_description_tv_first_launch_setup">再次開啟設定精靈：NeoBandit 資料夾、ROM 資料夾和匯入存檔</string>
     <string name="tv_setup_title">在這台電視上使用 NeoBandit</string>
     <string name="tv_setup_app_folder_message">這台電視沒有資料夾選擇器，因此 NeoBandit 會使用自己的資料夾。請將遊戲複製到對應主機的資料夾：</string>
     <string name="tv_setup_console_folder">主機</string>
@@ -315,7 +305,6 @@
     <string name="downloads_message">NeoBandit 會在需要時下載模擬器核心、封面和金手指。你也可以現在下載，透過 Wi-Fi 下載以免使用行動數據。</string>
     <string name="downloads_covers">所有遊戲的封面</string>
     <string name="downloads_all_cores">所有核心</string>
-    <string name="downloads_core_installed">已下載</string>
     <string name="downloads_wifi_only">僅透過 Wi-Fi</string>
     <string name="downloads_action">下載</string>
     <string name="downloads_started">正在背景下載。選擇「僅透過 Wi-Fi」時會等待 Wi-Fi 連線。</string>
@@ -339,7 +328,6 @@
     <string name="data_saver_turn_on">開啟</string>
     <string name="data_saver_turn_off">關閉</string>
     <string name="settings_title_video_filter_per_system">依系統設定視訊濾鏡</string>
-    <string name="settings_description_video_filter_per_system">為特定系統選擇不同的視訊濾鏡</string>
     <string name="downloads_section_included">應用程式內建</string>
     <string name="downloads_section_downloaded">已下載</string>
     <string name="downloads_section_available">可下載</string>
@@ -348,7 +336,6 @@
     <string name="theme_dark">深色</string>
     <string name="theme_black">純黑 (OLED)</string>
     <string name="theme_light">淺色</string>
-    <string name="setup_theme_message">選擇深色或淺色外觀，或跟隨手機設定。你可以稍後在設定中變更。</string>
     <string name="update_mobile_data_message">正在使用行動數據，且數據節省模式已開啟。要使用行動數據下載更新嗎？</string>
     <string name="update_download_anyway">下載</string>
     <string name="video_filter_only_for_system">僅限 %1$s</string>
@@ -401,11 +388,7 @@
     <string name="cheats_credit">金手指來自 libretro 金手指資料庫，CC BY-SA 4.0。部分金手指需重新啟動遊戲後才會關閉。</string>
     <string name="about_credits_cheats">金手指：libretro 金手指資料庫 (libretro-database)，CC BY-SA 4.0</string>
     <string name="downloads_cheats">所有遊戲的金手指</string>
-    <string name="downloads_cores">模擬器核心</string>
     <string name="downloads_cores_selected">待下載 %1$d / %2$d</string>
-    <string name="downloads_cores_all_installed">已全部下載</string>
-    <string name="downloads_show_cores">顯示核心</string>
-    <string name="downloads_hide_cores">隱藏核心</string>
     <string name="cheats_download_notification_title">正在下載金手指</string>
     <string name="cheats_download_notification_message">正在下載你遊戲的金手指</string>
     <string name="cheats_download_result_title">金手指已下載</string>

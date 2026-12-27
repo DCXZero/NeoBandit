@@ -10,13 +10,11 @@
     <string name="discover">Descobrir</string>
     <string name="rescan">Reanalisar</string>
     <string name="stop">Parar</string>
-    <string name="directory">Pasta</string>
     <string name="display_filter">Filtro de vídeo</string>
     <string name="ok">OK</string>
     <string name="cancel">Cancelar</string>
     <string name="settings">Configurações</string>
     <string name="save_sync">Gravar Sincronização</string>
-    <string name="show_all">Mostrar Todos</string>
     <string name="back">Voltar</string>
     <string name="close">Fechar</string>
     <string name="game_page_search_suggestion">Pesquisar jogos</string>
@@ -26,7 +24,6 @@
     <string name="settings_title_enable_touch_feedback">Vibrar ao toque</string>
     <string name="settings_title_tilt_sensitivity">Sensibilidade do sensor de inclinação</string>
     <string name="settings_title_hd_quality">Qualidade HD</string>
-    <string name="settings_description_hd_quality">Ajustar a qualidade do HD</string>
     <string name="settings_title_immersive_mode">Modo imersivo</string>
     <string name="settings_description_immersive_mode">Colore o fundo dinamicamente com base no visual do jogo</string>
     <string name="settings_title_gamepad_settings">Comandos físicos</string>
@@ -123,19 +120,13 @@
     <string name="system_grid_details">%1$s jogos</string>
     <string name="tv_folder_picker_title">Seleccionar directório de ROMs</string>
     <string name="tv_folder_picker_action_choose">Seleccionar</string>
-    <string name="tv_folder_picker_action_cancel">Cancelar</string>
     <string name="tv_folder_storage_primary">Armazenamento principal</string>
     <string name="tv_folder_storage_secondary">Armazenamento secundário %1$s</string>
     <string name="tv_folder_storage_title">Seleccionar armazenamento</string>
-    <string name="tv_home_section_favorites">Favoritos</string>
-    <string name="tv_home_section_recents">Recente</string>
-    <string name="tv_home_section_systems">Sistemas</string>
-    <string name="tv_home_section_settings">Configurações</string>
     <string name="gamepad_binding_update_title">Associar \"RetroPad %1$s\"</string>
     <string name="gamepad_binding_update_description">Pressione um botão no seu\"%1$s\"</string>
     <string name="shortcut_binding_update_title">Associar \"Atalho %1$s\"</string>
     <string name="shortcut_binding_update_description">Pressione o primeiro, depois o segundo botão para vincular um combo no seu \"%1$s\"</string>
-    <string name="tv_search_results">Jogos</string>
     <string name="tv_game_message_missing_gamepad">É necessário comandos para jogar. Por favor, conecte um.</string>
     <string name="game_interactory_busy">Aguarde pela conclusão das operações pendentes</string>
     <string name="mobile_settings_help">Ajuda</string>
@@ -235,7 +226,6 @@
     <string name="first_launch_setup_not_now">Agora não</string>
     <string name="shader_filter_names_hd">Modo HD</string>
     <string name="hd_mode_title">Modo HD</string>
-    <string name="settings_description_tv_first_launch_setup">Abre novamente a configuração: pasta NeoBandit, pasta de ROMs e importar jogos guardados</string>
     <string name="tv_setup_title">NeoBandit nesta TV</string>
     <string name="tv_setup_app_folder_message">Esta TV não tem seletor de pastas, por isso o NeoBandit utiliza a sua própria pasta. Copie os seus jogos para a pasta de cada consola:</string>
     <string name="tv_setup_console_folder">consola</string>
@@ -318,7 +308,6 @@
     <string name="downloads_message">O NeoBandit transfere núcleos de emulação, capas e batotas quando são necessários. Podes transferi-los agora, por Wi-Fi para não usar dados móveis.</string>
     <string name="downloads_covers">Capas de todos os jogos</string>
     <string name="downloads_all_cores">Todos os núcleos</string>
-    <string name="downloads_core_installed">Transferido</string>
     <string name="downloads_wifi_only">Só por Wi-Fi</string>
     <string name="downloads_action">Transferir</string>
     <string name="downloads_started">A transferir em segundo plano. Com \"Só por Wi-Fi\" aguarda uma ligação Wi-Fi.</string>
@@ -342,7 +331,6 @@
     <string name="data_saver_turn_on">Ativar</string>
     <string name="data_saver_turn_off">Desativar</string>
     <string name="settings_title_video_filter_per_system">Filtro de vídeo por sistema</string>
-    <string name="settings_description_video_filter_per_system">Escolher outro filtro de vídeo para sistemas específicos</string>
     <string name="downloads_section_included">Incluídos na aplicação</string>
     <string name="downloads_section_downloaded">Transferidos</string>
     <string name="downloads_section_available">Disponíveis para transferir</string>
@@ -351,7 +339,6 @@
     <string name="theme_dark">Escuro</string>
     <string name="theme_black">Preto puro (OLED)</string>
     <string name="theme_light">Claro</string>
-    <string name="setup_theme_message">Escolha um aspeto escuro ou claro, ou siga a definição do telemóvel. Pode alterar isto mais tarde nas Definições.</string>
     <string name="update_mobile_data_message">Os dados móveis estão em uso e a Poupança de dados está ativada. Quer transferir a atualização com dados móveis?</string>
     <string name="update_download_anyway">Transferir</string>
     <string name="video_filter_only_for_system">Apenas para %1$s</string>
@@ -404,11 +391,7 @@
     <string name="cheats_credit">Batotas da base de dados de batotas da libretro, CC BY-SA 4.0. Algumas batotas só são desativadas ao reiniciar o jogo.</string>
     <string name="about_credits_cheats">Batotas: base de dados de batotas da libretro (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Batotas de todos os jogos</string>
-    <string name="downloads_cores">Núcleos de emulação</string>
     <string name="downloads_cores_selected">%1$d de %2$d por transferir</string>
-    <string name="downloads_cores_all_installed">Todos transferidos</string>
-    <string name="downloads_show_cores">Mostrar núcleos</string>
-    <string name="downloads_hide_cores">Ocultar núcleos</string>
     <string name="cheats_download_notification_title">A transferir batotas</string>
     <string name="cheats_download_notification_message">A transferir as batotas dos teus jogos</string>
     <string name="cheats_download_result_title">Batotas transferidas</string>

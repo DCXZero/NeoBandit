@@ -10,13 +10,11 @@
     <string name="discover">Discover</string>
     <string name="rescan">再読み込み</string>
     <string name="stop">停止</string>
-    <string name="directory">ディレクトリ</string>
     <string name="display_filter">ビデオフィルター</string>
     <string name="ok">OK</string>
     <string name="cancel">キャンセル</string>
     <string name="settings">設定</string>
     <string name="save_sync">セーブデータを同期</string>
-    <string name="show_all">すべて表示</string>
     <string name="back">戻る</string>
     <string name="close">閉じる</string>
     <string name="game_page_search_suggestion">ゲームを検索</string>
@@ -26,7 +24,6 @@
     <string name="settings_title_enable_touch_feedback">タッチ時に振動</string>
     <string name="settings_title_tilt_sensitivity">傾きセンサーの感度</string>
     <string name="settings_title_hd_quality">HDモードの品質</string>
-    <string name="settings_description_hd_quality">HDモードの画質を調整する</string>
     <string name="settings_title_immersive_mode">没入モード</string>
     <string name="settings_description_immersive_mode">ゲームのビジュアルに基づいて背景を動的に色付けします</string>
     <string name="settings_title_gamepad_settings">物理コントローラー</string>
@@ -124,19 +121,13 @@
     <string name="system_grid_details">%1$s ゲーム</string>
     <string name="tv_folder_picker_title">ROMディレクトリを選択</string>
     <string name="tv_folder_picker_action_choose">選択</string>
-    <string name="tv_folder_picker_action_cancel">キャンセル</string>
     <string name="tv_folder_storage_primary">プライマリストレージ</string>
     <string name="tv_folder_storage_secondary">セカンダリストレージ %1$s</string>
     <string name="tv_folder_storage_title">ストレージを選択</string>
-    <string name="tv_home_section_favorites">お気に入り</string>
-    <string name="tv_home_section_recents">最近のもの</string>
-    <string name="tv_home_section_systems">システム</string>
-    <string name="tv_home_section_settings">設定</string>
     <string name="gamepad_binding_update_title">アソシエイト\"RetroPad %1$s\"</string>
     <string name="gamepad_binding_update_description">\"%1$s\" のボタンを押してください</string>
     <string name="shortcut_binding_update_title">\"ショートカット %1$s\" を関連付けます</string>
     <string name="shortcut_binding_update_description">最初のボタンを押し、次に2番目のボタンを押してコンボ\"%1$s\"をバインドします</string>
-    <string name="tv_search_results">ゲーム</string>
     <string name="tv_game_message_missing_gamepad">ゲームパッドが必要です。接続してください。</string>
     <string name="game_interactory_busy">保留中の操作が完了するまで待ちます</string>
     <string name="mobile_settings_help">ヘルプ</string>
@@ -236,7 +227,6 @@
     <string name="first_launch_setup_not_now">後で</string>
     <string name="shader_filter_names_hd">HD モード</string>
     <string name="hd_mode_title">HD モード</string>
-    <string name="settings_description_tv_first_launch_setup">セットアップをもう一度開きます: NeoBandit フォルダ、ROM フォルダ、セーブデータのインポート</string>
     <string name="tv_setup_title">このテレビでの NeoBandit</string>
     <string name="tv_setup_app_folder_message">このテレビにはフォルダ選択がないため、NeoBandit は専用のフォルダを使います。ゲームを各機種のフォルダにコピーしてください:</string>
     <string name="tv_setup_console_folder">機種</string>
@@ -321,7 +311,6 @@
     <string name="downloads_message">NeoBandit はエミュレーターコア、カバー、チートを必要なときにダウンロードします。今すぐダウンロードすることもできます。モバイルデータを使わないよう Wi-Fi 経由で行います。</string>
     <string name="downloads_covers">すべてのゲームのカバー</string>
     <string name="downloads_all_cores">すべてのコア</string>
-    <string name="downloads_core_installed">ダウンロード済み</string>
     <string name="downloads_wifi_only">Wi-Fi のみ</string>
     <string name="downloads_action">ダウンロード</string>
     <string name="downloads_started">バックグラウンドでダウンロードしています。「Wi-Fi のみ」の場合は Wi-Fi 接続を待ちます。</string>
@@ -345,7 +334,6 @@
     <string name="data_saver_turn_on">オンにする</string>
     <string name="data_saver_turn_off">オフにする</string>
     <string name="settings_title_video_filter_per_system">システムごとのビデオフィルター</string>
-    <string name="settings_description_video_filter_per_system">特定のシステムで別のビデオフィルターを選びます</string>
     <string name="downloads_section_included">アプリに含まれるもの</string>
     <string name="downloads_section_downloaded">ダウンロード済み</string>
     <string name="downloads_section_available">ダウンロード可能</string>
@@ -354,7 +342,6 @@
     <string name="theme_dark">ダーク</string>
     <string name="theme_black">純黒 (OLED)</string>
     <string name="theme_light">ライト</string>
-    <string name="setup_theme_message">ダークかライト、またはスマートフォンの設定に従うかを選びます。あとで設定から変更できます。</string>
     <string name="update_mobile_data_message">モバイルデータを使用中で、データセーバーがオンです。モバイルデータでアップデートをダウンロードしますか？</string>
     <string name="update_download_anyway">ダウンロード</string>
     <string name="video_filter_only_for_system">%1$s のみ</string>
@@ -407,11 +394,7 @@
     <string name="cheats_credit">libretro のチートデータベースより、CC BY-SA 4.0。一部のチートはゲームを再起動するまでオフになりません。</string>
     <string name="about_credits_cheats">チート: libretro のチートデータベース (libretro-database)、CC BY-SA 4.0</string>
     <string name="downloads_cheats">すべてのゲームのチート</string>
-    <string name="downloads_cores">エミュレーターコア</string>
     <string name="downloads_cores_selected">%2$d 個中 %1$d 個をダウンロード</string>
-    <string name="downloads_cores_all_installed">すべてダウンロード済み</string>
-    <string name="downloads_show_cores">コアを表示</string>
-    <string name="downloads_hide_cores">コアを隠す</string>
     <string name="cheats_download_notification_title">チートをダウンロード中</string>
     <string name="cheats_download_notification_message">ゲームのチートをダウンロードしています</string>
     <string name="cheats_download_result_title">チートをダウンロードしました</string>

@@ -10,13 +10,11 @@
     <string name="discover">Откријте</string>
     <string name="rescan">Поново скенирај</string>
     <string name="stop">Заустави</string>
-    <string name="directory">Директоријум</string>
     <string name="display_filter">Видео филтер</string>
     <string name="ok">У реду</string>
     <string name="cancel">Откажи</string>
     <string name="settings">Подешавања</string>
     <string name="save_sync">Сачувај синхронизацију</string>
-    <string name="show_all">Прикажи све</string>
     <string name="back">Назад</string>
     <string name="close">Затвори</string>
     <string name="game_page_search_suggestion">Претражите игре</string>
@@ -26,7 +24,6 @@
     <string name="settings_title_enable_touch_feedback">Вибрирај на додир</string>
     <string name="settings_title_tilt_sensitivity">Сензитивност сензора нагиба</string>
     <string name="settings_title_hd_quality">Квалитет HD режима</string>
-    <string name="settings_description_hd_quality">Прилагодите квалитет HD режима</string>
     <string name="settings_title_immersive_mode">Имерзивни режим</string>
     <string name="settings_description_immersive_mode">Динамично боји позадину на основу визуала игре</string>
     <string name="settings_title_gamepad_settings">Fizički kontroleri</string>
@@ -123,19 +120,13 @@
     <string name="system_grid_details">%1$s игара</string>
     <string name="tv_folder_picker_title">Изаберите директоријум са ROM-овима</string>
     <string name="tv_folder_picker_action_choose">Изаберите</string>
-    <string name="tv_folder_picker_action_cancel">Откажи</string>
     <string name="tv_folder_storage_primary">Примарно складиште</string>
     <string name="tv_folder_storage_secondary">Секундарно складиште %1$s</string>
     <string name="tv_folder_storage_title">Изаберите складиште</string>
-    <string name="tv_home_section_favorites">Омиљено</string>
-    <string name="tv_home_section_recents">Скорашње</string>
-    <string name="tv_home_section_systems">Системи</string>
-    <string name="tv_home_section_settings">Подешавања</string>
     <string name="gamepad_binding_update_title">Асоцирај \"RetroPad %1$s\"</string>
     <string name="gamepad_binding_update_description">Притисните тастер на Вашем \"%1$s\"</string>
     <string name="shortcut_binding_update_title">Асоцирај \"Пречица %1$s\"</string>
     <string name="shortcut_binding_update_description">Притисните први па онда други тастер да повежете комбо на Вашем \"%1$s\"</string>
-    <string name="tv_search_results">Игре</string>
     <string name="tv_game_message_missing_gamepad">Гејмпадови су неопходни за игру. Молимо Вас да их повежете.</string>
     <string name="game_interactory_busy">Сачекајте за текуће операције да се заврше</string>
     <string name="mobile_settings_help">Помоћ</string>
@@ -235,7 +226,6 @@
     <string name="first_launch_setup_not_now">Не сада</string>
     <string name="shader_filter_names_hd">HD режим</string>
     <string name="hd_mode_title">HD режим</string>
-    <string name="settings_description_tv_first_launch_setup">Поново отвара подешавање: фасцикла NeoBandit, фасцикла са ROM-овима и увоз сачуваних игара</string>
     <string name="tv_setup_title">NeoBandit на овом телевизору</string>
     <string name="tv_setup_app_folder_message">Овај телевизор нема бирач фасцикли, па NeoBandit користи сопствену фасциклу. Копирајте игре у фасциклу сваке конзоле:</string>
     <string name="tv_setup_console_folder">конзола</string>
@@ -318,7 +308,6 @@
     <string name="downloads_message">NeoBandit преузима језгра емулатора, омоте и варалице када су потребни. Можете их преузети сада, преко Wi-Fi мреже да се не троше мобилни подаци.</string>
     <string name="downloads_covers">Омоти за све игре</string>
     <string name="downloads_all_cores">Сва језгра</string>
-    <string name="downloads_core_installed">Преузето</string>
     <string name="downloads_wifi_only">Само преко Wi-Fi мреже</string>
     <string name="downloads_action">Преузми</string>
     <string name="downloads_started">Преузимање у позадини. Са опцијом \"Само преко Wi-Fi мреже\" чека Wi-Fi везу.</string>
@@ -342,7 +331,6 @@
     <string name="data_saver_turn_on">Укључи</string>
     <string name="data_saver_turn_off">Искључи</string>
     <string name="settings_title_video_filter_per_system">Видео филтер по систему</string>
-    <string name="settings_description_video_filter_per_system">Изабери други видео филтер за одређене системе</string>
     <string name="downloads_section_included">Укључено у апликацију</string>
     <string name="downloads_section_downloaded">Преузето</string>
     <string name="downloads_section_available">Доступно за преузимање</string>
@@ -351,7 +339,6 @@
     <string name="theme_dark">Тамна</string>
     <string name="theme_black">Потпуно црна (OLED)</string>
     <string name="theme_light">Светла</string>
-    <string name="setup_theme_message">Изабери тамни или светли изглед или подешавање телефона. Ово можеш касније да промениш у Подешавањима.</string>
     <string name="update_mobile_data_message">Користе се мобилни подаци и Уштеда података је укључена. Да ли желиш да преузмеш ажурирање преко мобилних података?</string>
     <string name="update_download_anyway">Преузми</string>
     <string name="video_filter_only_for_system">Само за %1$s</string>
@@ -404,11 +391,7 @@
     <string name="cheats_credit">Варалице из базе варалица libretro, CC BY-SA 4.0. Неке варалице се искључују тек после поновног покретања игре.</string>
     <string name="about_credits_cheats">Варалице: база варалица libretro (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Варалице за све игре</string>
-    <string name="downloads_cores">Језгра емулатора</string>
     <string name="downloads_cores_selected">За преузимање: %1$d од %2$d</string>
-    <string name="downloads_cores_all_installed">Све преузето</string>
-    <string name="downloads_show_cores">Прикажи језгра</string>
-    <string name="downloads_hide_cores">Сакриј језгра</string>
     <string name="cheats_download_notification_title">Преузимање варалица</string>
     <string name="cheats_download_notification_message">Преузимају се варалице за ваше игре</string>
     <string name="cheats_download_result_title">Варалице преузете</string>

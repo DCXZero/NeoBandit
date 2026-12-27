@@ -10,13 +10,11 @@
     <string name="discover">Opdag</string>
     <string name="rescan">Scan igen</string>
     <string name="stop">Stop</string>
-    <string name="directory">Mappe</string>
     <string name="display_filter">Videofilter</string>
     <string name="ok">Ok</string>
     <string name="cancel">Annullér</string>
     <string name="settings">Indstillinger</string>
     <string name="save_sync">Gem Synkronisering</string>
-    <string name="show_all">Vis alle</string>
     <string name="back">Tilbage</string>
     <string name="close">Luk</string>
     <string name="game_page_search_suggestion">Søg i spil</string>
@@ -26,7 +24,6 @@
     <string name="settings_title_enable_touch_feedback">Vibrér ved berøring</string>
     <string name="settings_title_tilt_sensitivity">Tilt sensor følsomhed</string>
     <string name="settings_title_hd_quality">HD-mode kvalitet</string>
-    <string name="settings_description_hd_quality">Juster kvaliteten af HD-tilstand</string>
     <string name="settings_title_immersive_mode">Fuldskærmstilstand</string>
     <string name="settings_description_immersive_mode">Dynamisk farver baggrunden baseret på spil visuals</string>
     <string name="settings_title_gamepad_settings">Fysiske controllere</string>
@@ -123,19 +120,13 @@
     <string name="system_grid_details">%1$s spil</string>
     <string name="tv_folder_picker_title">Vælg ROMs-mappe</string>
     <string name="tv_folder_picker_action_choose">Vælg</string>
-    <string name="tv_folder_picker_action_cancel">Annullér</string>
     <string name="tv_folder_storage_primary">Primær lagerplads</string>
     <string name="tv_folder_storage_secondary">Sekundær lagerplads %1$s</string>
     <string name="tv_folder_storage_title">Vælg lagerplads</string>
-    <string name="tv_home_section_favorites">Favoritter</string>
-    <string name="tv_home_section_recents">Seneste</string>
-    <string name="tv_home_section_systems">Systemer</string>
-    <string name="tv_home_section_settings">Indstillinger</string>
     <string name="gamepad_binding_update_title">Forbind til \"RetroPad %1$s\"</string>
     <string name="gamepad_binding_update_description">Tryk på en knap på din \"%1$s\"</string>
     <string name="shortcut_binding_update_title">Tilknyt \"Genvej %1$s\"</string>
     <string name="shortcut_binding_update_description">Tryk på den første, derefter anden knap for at binde en combo på din \"%1$s\"</string>
-    <string name="tv_search_results">Spil</string>
     <string name="tv_game_message_missing_gamepad">Gamepads er påkrævet for at spille. Tilslut venligst en.</string>
     <string name="game_interactory_busy">Vent til processen er afsluttet</string>
     <string name="mobile_settings_help">Hjælp</string>
@@ -235,7 +226,6 @@
     <string name="first_launch_setup_not_now">Ikke nu</string>
     <string name="shader_filter_names_hd">HD-tilstand</string>
     <string name="hd_mode_title">HD-tilstand</string>
-    <string name="settings_description_tv_first_launch_setup">Åbner opsætningen igen: NeoBandit-mappen, ROM-mappen og import af gemte spil</string>
     <string name="tv_setup_title">NeoBandit på dette tv</string>
     <string name="tv_setup_app_folder_message">Dette tv har ingen mappevælger, så NeoBandit bruger sin egen mappe. Kopiér dine spil til mappen for hver konsol:</string>
     <string name="tv_setup_console_folder">konsol</string>
@@ -318,7 +308,6 @@
     <string name="downloads_message">NeoBandit downloader emulatorkerner, covers og snydekoder, når der er brug for dem. Du kan downloade dem nu, via Wi-Fi så der ikke bruges mobildata.</string>
     <string name="downloads_covers">Covers til alle spil</string>
     <string name="downloads_all_cores">Alle kerner</string>
-    <string name="downloads_core_installed">Downloadet</string>
     <string name="downloads_wifi_only">Kun over Wi-Fi</string>
     <string name="downloads_action">Download</string>
     <string name="downloads_started">Downloader i baggrunden. Med \"Kun over Wi-Fi\" venter den på en Wi-Fi-forbindelse.</string>
@@ -342,7 +331,6 @@
     <string name="data_saver_turn_on">Slå til</string>
     <string name="data_saver_turn_off">Slå fra</string>
     <string name="settings_title_video_filter_per_system">Videofilter pr. system</string>
-    <string name="settings_description_video_filter_per_system">Vælg et andet videofilter for bestemte systemer</string>
     <string name="downloads_section_included">Inkluderet i appen</string>
     <string name="downloads_section_downloaded">Downloadet</string>
     <string name="downloads_section_available">Kan downloades</string>
@@ -351,7 +339,6 @@
     <string name="theme_dark">Mørkt</string>
     <string name="theme_black">Helt sort (OLED)</string>
     <string name="theme_light">Lyst</string>
-    <string name="setup_theme_message">Vælg et mørkt eller lyst udseende, eller følg telefonens indstilling. Du kan ændre det senere i Indstillinger.</string>
     <string name="update_mobile_data_message">Mobildata er i brug, og Datasparefunktion er slået til. Vil du downloade opdateringen via mobildata?</string>
     <string name="update_download_anyway">Download</string>
     <string name="video_filter_only_for_system">Kun til %1$s</string>
@@ -404,11 +391,7 @@
     <string name="cheats_credit">Snydekoder fra libretros snydekodedatabase, CC BY-SA 4.0. Nogle snydekoder slås først fra, når spillet genstartes.</string>
     <string name="about_credits_cheats">Snydekoder: libretros snydekodedatabase (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Snydekoder til alle spil</string>
-    <string name="downloads_cores">Emulatorkerner</string>
     <string name="downloads_cores_selected">%1$d af %2$d skal downloades</string>
-    <string name="downloads_cores_all_installed">Alle downloadet</string>
-    <string name="downloads_show_cores">Vis kerner</string>
-    <string name="downloads_hide_cores">Skjul kerner</string>
     <string name="cheats_download_notification_title">Downloader snydekoder</string>
     <string name="cheats_download_notification_message">Downloader snydekoderne til dine spil</string>
     <string name="cheats_download_result_title">Snydekoder downloadet</string>

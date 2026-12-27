@@ -10,13 +10,11 @@
     <string name="discover">Utforsk</string>
     <string name="rescan">Skann</string>
     <string name="stop">Stopp</string>
-    <string name="directory">Katalog</string>
     <string name="display_filter">Videofilter</string>
     <string name="ok">OK</string>
     <string name="cancel">Avbryt</string>
     <string name="settings">Innstillinger</string>
     <string name="save_sync">Lagre synkronisering</string>
-    <string name="show_all">Vis alle</string>
     <string name="back">Tilbake</string>
     <string name="close">Lukk</string>
     <string name="game_page_search_suggestion">Søk etter spill</string>
@@ -26,7 +24,6 @@
     <string name="settings_title_enable_touch_feedback">Vibrer ved berøring</string>
     <string name="settings_title_tilt_sensitivity">Følsomhet for tilt sensor</string>
     <string name="settings_title_hd_quality">HD-modus kvalitet</string>
-    <string name="settings_description_hd_quality">Juster kvaliteten til HD-modus</string>
     <string name="settings_title_immersive_mode">Fullskjermsmodus</string>
     <string name="settings_description_immersive_mode">Dynamisk farger bakgrunnen basert på spillbilder</string>
     <string name="settings_title_gamepad_settings">Fysiske kontrollere</string>
@@ -123,19 +120,13 @@
     <string name="system_grid_details">%1$s spill</string>
     <string name="tv_folder_picker_title">Velg ROM katalog</string>
     <string name="tv_folder_picker_action_choose">Velg</string>
-    <string name="tv_folder_picker_action_cancel">Avbryt</string>
     <string name="tv_folder_storage_primary">Primærlagring</string>
     <string name="tv_folder_storage_secondary">Sekundærlagring %1$s</string>
     <string name="tv_folder_storage_title">Velg lagring</string>
-    <string name="tv_home_section_favorites">Favoritter</string>
-    <string name="tv_home_section_recents">Nylig</string>
-    <string name="tv_home_section_systems">Systemer</string>
-    <string name="tv_home_section_settings">Innstillinger</string>
     <string name="gamepad_binding_update_title">Tilknytt \"RetroPad %1$s\"</string>
     <string name="gamepad_binding_update_description">Trykk en knapp på din \"%1$s\"</string>
     <string name="shortcut_binding_update_title">Assosiert \"Snarvei %1$s\"</string>
     <string name="shortcut_binding_update_description">Trykk først og så andre-knappen for å binde en combo på din \"%1$s\"</string>
-    <string name="tv_search_results">Spill</string>
     <string name="tv_game_message_missing_gamepad">Spillkontroller er påkrevd for å spille. Vennligst koble til en.</string>
     <string name="game_interactory_busy">Vent på at pågående operasjoner fullføres</string>
     <string name="mobile_settings_help">Hjelp</string>
@@ -235,7 +226,6 @@
     <string name="first_launch_setup_not_now">Ikke nå</string>
     <string name="shader_filter_names_hd">HD-modus</string>
     <string name="hd_mode_title">HD-modus</string>
-    <string name="settings_description_tv_first_launch_setup">Åpner oppsettet igjen: NeoBandit-mappen, ROM-mappen og import av lagrede spill</string>
     <string name="tv_setup_title">NeoBandit på denne TV-en</string>
     <string name="tv_setup_app_folder_message">Denne TV-en har ingen mappevelger, så NeoBandit bruker sin egen mappe. Kopier spillene dine til mappen for hver konsoll:</string>
     <string name="tv_setup_console_folder">konsoll</string>
@@ -318,7 +308,6 @@
     <string name="downloads_message">NeoBandit laster ned emulatorkjerner, omslag og juksekoder når de trengs. Du kan laste dem ned nå, via Wi-Fi så mobildata ikke brukes.</string>
     <string name="downloads_covers">Omslag for alle spill</string>
     <string name="downloads_all_cores">Alle kjerner</string>
-    <string name="downloads_core_installed">Lastet ned</string>
     <string name="downloads_wifi_only">Bare over Wi-Fi</string>
     <string name="downloads_action">Last ned</string>
     <string name="downloads_started">Laster ned i bakgrunnen. Med \"Bare over Wi-Fi\" venter den på en Wi-Fi-tilkobling.</string>
@@ -342,7 +331,6 @@
     <string name="data_saver_turn_on">Slå på</string>
     <string name="data_saver_turn_off">Slå av</string>
     <string name="settings_title_video_filter_per_system">Videofilter per system</string>
-    <string name="settings_description_video_filter_per_system">Velg et annet videofilter for bestemte systemer</string>
     <string name="downloads_section_included">Inkludert i appen</string>
     <string name="downloads_section_downloaded">Lastet ned</string>
     <string name="downloads_section_available">Tilgjengelig for nedlasting</string>
@@ -351,7 +339,6 @@
     <string name="theme_dark">Mørkt</string>
     <string name="theme_black">Helsvart (OLED)</string>
     <string name="theme_light">Lyst</string>
-    <string name="setup_theme_message">Velg et mørkt eller lyst utseende, eller følg telefonens innstilling. Du kan endre dette senere i Innstillinger.</string>
     <string name="update_mobile_data_message">Mobildata er i bruk og Datasparing er på. Vil du laste ned oppdateringen over mobildata?</string>
     <string name="update_download_anyway">Last ned</string>
     <string name="video_filter_only_for_system">Bare for %1$s</string>
@@ -404,11 +391,7 @@
     <string name="cheats_credit">Juksekoder fra libretros juksekodedatabase, CC BY-SA 4.0. Noen juksekoder slås først av når spillet startes på nytt.</string>
     <string name="about_credits_cheats">Juksekoder: libretros juksekodedatabase (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Juksekoder for alle spill</string>
-    <string name="downloads_cores">Emulatorkjerner</string>
     <string name="downloads_cores_selected">%1$d av %2$d skal lastes ned</string>
-    <string name="downloads_cores_all_installed">Alle lastet ned</string>
-    <string name="downloads_show_cores">Vis kjerner</string>
-    <string name="downloads_hide_cores">Skjul kjerner</string>
     <string name="cheats_download_notification_title">Laster ned juksekoder</string>
     <string name="cheats_download_notification_message">Laster ned juksekodene for spillene dine</string>
     <string name="cheats_download_result_title">Juksekoder lastet ned</string>

@@ -71,7 +71,14 @@ fun SettingsScreen(
                 R.string.settings_title_gamepad_settings,
                 R.string.settings_title_enable_rumble,
             )
-            if (isSaveSyncSupported) Category(navController, MainRoute.SETTINGS_SAVE_SYNC, Icons.Filled.Cloud)
+            if (isSaveSyncSupported) {
+                Category(
+                    navController,
+                    MainRoute.SETTINGS_SAVE_SYNC,
+                    Icons.Filled.Cloud,
+                    R.string.settings_description_save_sync,
+                )
+            }
             Category(
                 navController,
                 MainRoute.SETTINGS_ADVANCED,
@@ -79,12 +86,17 @@ fun SettingsScreen(
                 R.string.main_folder_setting_title,
                 R.string.settings_title_reset_settings,
             )
-            Category(navController, MainRoute.SETTINGS_ABOUT, Icons.Filled.Info)
+            Category(
+                navController,
+                MainRoute.SETTINGS_ABOUT,
+                Icons.Filled.Info,
+                R.string.settings_description_about,
+            )
         }
     }
 }
 
-/** A category's row: its name, and a few of the settings in it. */
+/** A category's row: its name, and a few of the settings in it, or what it's for. */
 @Composable
 private fun Category(
     navController: NavController,
@@ -96,7 +108,7 @@ private fun Category(
     LemuroidSettingsMenuLink(
         icon = { Icon(icon, contentDescription = null) },
         title = { Text(text = stringResource(route.titleId)) },
-        subtitle = if (names.isEmpty()) null else ({ Text(text = names) }),
+        subtitle = { Text(text = names) },
         onClick = { navController.navigateToRoute(route) },
     )
 }

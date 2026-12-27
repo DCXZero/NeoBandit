@@ -10,13 +10,11 @@
     <string name="discover">Найти</string>
     <string name="rescan">Сканировать повторно</string>
     <string name="stop">Остановить</string>
-    <string name="directory">Каталог</string>
     <string name="display_filter">Видеофильтр</string>
     <string name="ok">ОК</string>
     <string name="cancel">Отмена</string>
     <string name="settings">Настройки</string>
     <string name="save_sync">Сохранить синхронизацию</string>
-    <string name="show_all">Показать всё</string>
     <string name="back">Назад</string>
     <string name="close">Закрыть</string>
     <string name="game_page_search_suggestion">Поиск игр</string>
@@ -26,7 +24,6 @@
     <string name="settings_title_enable_touch_feedback">Вибрация при нажатии</string>
     <string name="settings_title_tilt_sensitivity">Чувствительность датчика наклона</string>
     <string name="settings_title_hd_quality">Качество HD-режима</string>
-    <string name="settings_description_hd_quality">Настройка качества HD-режима</string>
     <string name="settings_title_immersive_mode">Режим погружения</string>
     <string name="settings_description_immersive_mode">Динамически меняет цвет фона в соответствие с изображением игры</string>
     <string name="settings_title_gamepad_settings">Физические контроллеры</string>
@@ -123,19 +120,13 @@
     <string name="system_grid_details">%1$s игр</string>
     <string name="tv_folder_picker_title">Выберите каталог ROM-файлов</string>
     <string name="tv_folder_picker_action_choose">Выбрать</string>
-    <string name="tv_folder_picker_action_cancel">Отмена</string>
     <string name="tv_folder_storage_primary">Основное хранилище</string>
     <string name="tv_folder_storage_secondary">Дополнительное хранилище %1$s</string>
     <string name="tv_folder_storage_title">Выбрать хранилище</string>
-    <string name="tv_home_section_favorites">Избранное</string>
-    <string name="tv_home_section_recents">Недавние</string>
-    <string name="tv_home_section_systems">Системы</string>
-    <string name="tv_home_section_settings">Настройки</string>
     <string name="gamepad_binding_update_title">Привязка «RetroPad %1$s»</string>
     <string name="gamepad_binding_update_description">Нажмите кнопку на вашем \"%1$s\"</string>
     <string name="shortcut_binding_update_title">Привязка \"Сочетания клавиш %1$s\"</string>
     <string name="shortcut_binding_update_description">Нажмите первую, затем вторую кнопки, чтобы назначить сочетание клавиш для действия «%1$s»</string>
-    <string name="tv_search_results">Игры</string>
     <string name="tv_game_message_missing_gamepad">Для игры необходимы контроллеры. Пожалуйста, подключите один.</string>
     <string name="game_interactory_busy">Дождитесь завершения текущих операций</string>
     <string name="game_interactor_notification_permission_required">Для продолжения включите уведомления на главном экране</string>
@@ -237,7 +228,6 @@
     <string name="first_launch_setup_not_now">Не сейчас</string>
     <string name="shader_filter_names_hd">HD-режим</string>
     <string name="hd_mode_title">HD-режим</string>
-    <string name="settings_description_tv_first_launch_setup">Снова открыть настройку: папка NeoBandit, папка с ROM и импорт сохранений</string>
     <string name="tv_setup_title">NeoBandit на этом телевизоре</string>
     <string name="tv_setup_app_folder_message">На этом телевизоре нет выбора папок, поэтому NeoBandit использует свою папку. Скопируйте игры в папку каждой консоли:</string>
     <string name="tv_setup_console_folder">консоль</string>
@@ -318,7 +308,6 @@
     <string name="downloads_message">NeoBandit скачивает ядра эмуляторов, обложки и читы, когда они нужны. Вы можете скачать их сейчас, по Wi-Fi, чтобы не тратить мобильный трафик.</string>
     <string name="downloads_covers">Обложки всех игр</string>
     <string name="downloads_all_cores">Все ядра</string>
-    <string name="downloads_core_installed">Загружено</string>
     <string name="downloads_wifi_only">Только по Wi-Fi</string>
     <string name="downloads_action">Загрузить</string>
     <string name="downloads_started">Загрузка в фоне. С параметром \"Только по Wi-Fi\" она ждёт подключения к Wi-Fi.</string>
@@ -342,7 +331,6 @@
     <string name="data_saver_turn_on">Включить</string>
     <string name="data_saver_turn_off">Выключить</string>
     <string name="settings_title_video_filter_per_system">Видеофильтр для каждой системы</string>
-    <string name="settings_description_video_filter_per_system">Выбрать другой видеофильтр для отдельных систем</string>
     <string name="downloads_section_included">Встроены в приложение</string>
     <string name="downloads_section_downloaded">Загружены</string>
     <string name="downloads_section_available">Доступны для загрузки</string>
@@ -351,7 +339,6 @@
     <string name="theme_dark">Тёмная</string>
     <string name="theme_black">Чисто чёрный (OLED)</string>
     <string name="theme_light">Светлая</string>
-    <string name="setup_theme_message">Выберите тёмное или светлое оформление либо настройку телефона. Это можно изменить позже в настройках.</string>
     <string name="update_mobile_data_message">Используется мобильный интернет, и включена экономия трафика. Скачать обновление через мобильный интернет?</string>
     <string name="update_download_anyway">Скачать</string>
     <string name="video_filter_only_for_system">Только для %1$s</string>
@@ -404,11 +391,7 @@
     <string name="cheats_credit">Читы из базы читов libretro, CC BY-SA 4.0. Некоторые читы отключаются только после перезапуска игры.</string>
     <string name="about_credits_cheats">Читы: база читов libretro (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Читы для всех игр</string>
-    <string name="downloads_cores">Ядра эмуляторов</string>
     <string name="downloads_cores_selected">К загрузке: %1$d из %2$d</string>
-    <string name="downloads_cores_all_installed">Все скачаны</string>
-    <string name="downloads_show_cores">Показать ядра</string>
-    <string name="downloads_hide_cores">Скрыть ядра</string>
     <string name="cheats_download_notification_title">Загрузка читов</string>
     <string name="cheats_download_notification_message">Скачиваются читы для ваших игр</string>
     <string name="cheats_download_result_title">Читы скачаны</string>

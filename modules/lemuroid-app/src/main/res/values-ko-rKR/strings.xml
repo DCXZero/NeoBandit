@@ -10,13 +10,11 @@
     <string name="discover">발견하기</string>
     <string name="rescan">다시 검색</string>
     <string name="stop">중단</string>
-    <string name="directory">디렉토리</string>
     <string name="display_filter">비디오 필터</string>
     <string name="ok">확인</string>
     <string name="cancel">취소</string>
     <string name="settings">설정</string>
     <string name="save_sync">세이브 동기화</string>
-    <string name="show_all">모두 표시</string>
     <string name="back">뒤로</string>
     <string name="close">닫기</string>
     <string name="game_page_search_suggestion">게임 검색</string>
@@ -26,7 +24,6 @@
     <string name="settings_title_enable_touch_feedback">터치 시 진동</string>
     <string name="settings_title_tilt_sensitivity">기울임 센서 감도</string>
     <string name="settings_title_hd_quality">HD 모드 품질</string>
-    <string name="settings_description_hd_quality">HD 모드의 품질을 설정합니다</string>
     <string name="settings_title_immersive_mode">몰입형 모드</string>
     <string name="settings_description_immersive_mode">게임 화면에 따라 배경 색상을 동적으로 변경합니다</string>
     <string name="settings_title_gamepad_settings">물리 컨트롤러</string>
@@ -123,19 +120,13 @@
     <string name="system_grid_details">%1$s개의 게임</string>
     <string name="tv_folder_picker_title">ROM 디렉토리 선택</string>
     <string name="tv_folder_picker_action_choose">선택</string>
-    <string name="tv_folder_picker_action_cancel">취소</string>
     <string name="tv_folder_storage_primary">주 저장소</string>
     <string name="tv_folder_storage_secondary">보조 저장소 %1$s</string>
     <string name="tv_folder_storage_title">저장소 선택</string>
-    <string name="tv_home_section_favorites">즐겨찾기</string>
-    <string name="tv_home_section_recents">최근 실행</string>
-    <string name="tv_home_section_systems">시스템</string>
-    <string name="tv_home_section_settings">설정</string>
     <string name="gamepad_binding_update_title">\"RetroPad %1$s\" 연결하기</string>
     <string name="gamepad_binding_update_description">\"%1$s\"의 버튼을 눌러주세요</string>
     <string name="shortcut_binding_update_title">\"단축키 %1$s\" 연결하기</string>
     <string name="shortcut_binding_update_description">\"%1$s\"에서 첫 번째 버튼을 누른 뒤, 두 번째 버튼을 눌러 단축키를 설정하세요</string>
-    <string name="tv_search_results">게임</string>
     <string name="tv_game_message_missing_gamepad">게임패드가 필요합니다. 게임패드를 연결해주세요.</string>
     <string name="game_interactory_busy">현재 작업이 완료될 때까지 기다려주세요</string>
     <string name="game_interactor_notification_permission_required">계속하려면 홈에서 알림 사용을 허용해주세요</string>
@@ -237,7 +228,6 @@
     <string name="first_launch_setup_not_now">나중에</string>
     <string name="shader_filter_names_hd">HD 모드</string>
     <string name="hd_mode_title">HD 모드</string>
-    <string name="settings_description_tv_first_launch_setup">설정을 다시 엽니다: NeoBandit 폴더, ROM 폴더, 세이브 가져오기</string>
     <string name="tv_setup_title">이 TV에서 NeoBandit 사용</string>
     <string name="tv_setup_app_folder_message">이 TV에는 폴더 선택기가 없어서 NeoBandit이 자체 폴더를 사용합니다. 게임을 각 콘솔의 폴더에 복사하세요:</string>
     <string name="tv_setup_console_folder">콘솔</string>
@@ -318,7 +308,6 @@
     <string name="downloads_message">NeoBandit은 에뮬레이터 코어, 커버, 치트를 필요할 때 다운로드합니다. 지금 다운로드할 수도 있으며, 모바일 데이터를 쓰지 않도록 Wi-Fi로 받습니다.</string>
     <string name="downloads_covers">모든 게임의 커버</string>
     <string name="downloads_all_cores">모든 코어</string>
-    <string name="downloads_core_installed">다운로드됨</string>
     <string name="downloads_wifi_only">Wi-Fi에서만</string>
     <string name="downloads_action">다운로드</string>
     <string name="downloads_started">백그라운드에서 다운로드 중입니다. \"Wi-Fi에서만\"을 선택하면 Wi-Fi 연결을 기다립니다.</string>
@@ -342,7 +331,6 @@
     <string name="data_saver_turn_on">켜기</string>
     <string name="data_saver_turn_off">끄기</string>
     <string name="settings_title_video_filter_per_system">시스템별 비디오 필터</string>
-    <string name="settings_description_video_filter_per_system">특정 시스템에 다른 비디오 필터를 선택합니다</string>
     <string name="downloads_section_included">앱에 포함됨</string>
     <string name="downloads_section_downloaded">다운로드됨</string>
     <string name="downloads_section_available">다운로드 가능</string>
@@ -351,7 +339,6 @@
     <string name="theme_dark">어둡게</string>
     <string name="theme_black">완전한 검정 (OLED)</string>
     <string name="theme_light">밝게</string>
-    <string name="setup_theme_message">어두운 화면이나 밝은 화면을 선택하거나 휴대전화 설정을 따릅니다. 나중에 설정에서 바꿀 수 있습니다.</string>
     <string name="update_mobile_data_message">모바일 데이터를 사용 중이며 데이터 절약 모드가 켜져 있습니다. 모바일 데이터로 업데이트를 다운로드할까요?</string>
     <string name="update_download_anyway">다운로드</string>
     <string name="video_filter_only_for_system">%1$s 전용</string>
@@ -404,11 +391,7 @@
     <string name="cheats_credit">libretro 치트 데이터베이스의 치트, CC BY-SA 4.0. 일부 치트는 게임을 다시 시작해야 꺼집니다.</string>
     <string name="about_credits_cheats">치트: libretro 치트 데이터베이스 (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">모든 게임의 치트</string>
-    <string name="downloads_cores">에뮬레이터 코어</string>
     <string name="downloads_cores_selected">%2$d개 중 %1$d개 다운로드</string>
-    <string name="downloads_cores_all_installed">모두 다운로드됨</string>
-    <string name="downloads_show_cores">코어 보기</string>
-    <string name="downloads_hide_cores">코어 숨기기</string>
     <string name="cheats_download_notification_title">치트 다운로드 중</string>
     <string name="cheats_download_notification_message">게임의 치트를 다운로드하는 중</string>
     <string name="cheats_download_result_title">치트 다운로드 완료</string>

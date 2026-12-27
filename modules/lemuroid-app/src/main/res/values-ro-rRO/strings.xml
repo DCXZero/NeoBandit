@@ -10,13 +10,11 @@
     <string name="discover">Descoperă</string>
     <string name="rescan">Rescanează</string>
     <string name="stop">Oprire</string>
-    <string name="directory">Dosar</string>
     <string name="display_filter">Filtru video</string>
     <string name="ok">OK</string>
     <string name="cancel">Anulare</string>
     <string name="settings">Setări</string>
     <string name="save_sync">Salvează sincronizarea</string>
-    <string name="show_all">Afișare toate</string>
     <string name="back">Înapoi</string>
     <string name="close">Închide</string>
     <string name="game_page_search_suggestion">Caută jocuri</string>
@@ -26,7 +24,6 @@
     <string name="settings_title_enable_touch_feedback">Vibrează la atingere</string>
     <string name="settings_title_tilt_sensitivity">Sensibilitate senzor înclinare</string>
     <string name="settings_title_hd_quality">Calitate mod HD</string>
-    <string name="settings_description_hd_quality">Reglaţi calitatea modului HD</string>
     <string name="settings_title_immersive_mode">Mod imersiv</string>
     <string name="settings_description_immersive_mode">Culoare dinamic fundalul bazat pe vizualizarea jocului</string>
     <string name="settings_title_gamepad_settings">Controlere fizice</string>
@@ -117,19 +114,13 @@
     <string name="system_grid_details">Partide %1$s</string>
     <string name="tv_folder_picker_title">Selectează directorul ROM-urilor</string>
     <string name="tv_folder_picker_action_choose">Selectați</string>
-    <string name="tv_folder_picker_action_cancel">Anulați</string>
     <string name="tv_folder_storage_primary">Stocare principală</string>
     <string name="tv_folder_storage_secondary">Stocare secundară %1$s</string>
     <string name="tv_folder_storage_title">Alege stocarea</string>
-    <string name="tv_home_section_favorites">Favorite</string>
-    <string name="tv_home_section_recents">Recente</string>
-    <string name="tv_home_section_systems">Sisteme</string>
-    <string name="tv_home_section_settings">Setări</string>
     <string name="gamepad_binding_update_title">Asociați „RetroPad %1$s”</string>
     <string name="gamepad_binding_update_description">Apăsați un buton pe „%1$s”</string>
     <string name="shortcut_binding_update_title">Asociază \"Scurtătură %1$s\"</string>
     <string name="shortcut_binding_update_description">Apăsați primul, apoi al doilea buton pentru a lega o combinație pe \"%1$s</string>
-    <string name="tv_search_results">Jocuri</string>
     <string name="tv_game_message_missing_gamepad">Jocurile sunt necesare pentru a juca. Vă rugăm să conectați unul.</string>
     <string name="game_interactory_busy">Așteptați ca operațiunile în așteptare să se finalizeze</string>
     <string name="mobile_settings_help">Ajutor</string>
@@ -223,7 +214,6 @@
     <string name="first_launch_setup_not_now">Nu acum</string>
     <string name="shader_filter_names_hd">Mod HD</string>
     <string name="hd_mode_title">Mod HD</string>
-    <string name="settings_description_tv_first_launch_setup">Redeschide configurarea: dosarul NeoBandit, dosarul de ROM-uri și importul salvărilor</string>
     <string name="tv_setup_title">NeoBandit pe acest televizor</string>
     <string name="tv_setup_app_folder_message">Acest televizor nu are selector de dosare, așa că NeoBandit folosește propriul dosar. Copiază jocurile în dosarul fiecărei console:</string>
     <string name="tv_setup_console_folder">consolă</string>
@@ -306,7 +296,6 @@
     <string name="downloads_message">NeoBandit descarcă nucleele de emulare, copertele și trucurile când sunt necesare. Le poți descărca acum, prin Wi-Fi, ca să nu folosești date mobile.</string>
     <string name="downloads_covers">Coperte pentru toate jocurile</string>
     <string name="downloads_all_cores">Toate nucleele</string>
-    <string name="downloads_core_installed">Descărcat</string>
     <string name="downloads_wifi_only">Doar prin Wi-Fi</string>
     <string name="downloads_action">Descarcă</string>
     <string name="downloads_started">Se descarcă în fundal. Cu \"Doar prin Wi-Fi\" așteaptă o conexiune Wi-Fi.</string>
@@ -330,7 +319,6 @@
     <string name="data_saver_turn_on">Activează</string>
     <string name="data_saver_turn_off">Dezactivează</string>
     <string name="settings_title_video_filter_per_system">Filtru video pe sistem</string>
-    <string name="settings_description_video_filter_per_system">Alege alt filtru video pentru anumite sisteme</string>
     <string name="downloads_section_included">Incluse în aplicație</string>
     <string name="downloads_section_downloaded">Descărcate</string>
     <string name="downloads_section_available">Disponibile pentru descărcare</string>
@@ -339,7 +327,6 @@
     <string name="theme_dark">Întunecată</string>
     <string name="theme_black">Negru pur (OLED)</string>
     <string name="theme_light">Luminoasă</string>
-    <string name="setup_theme_message">Alege un aspect întunecat sau luminos ori urmează setarea telefonului. Poți schimba asta mai târziu din Setări.</string>
     <string name="update_mobile_data_message">Folosești date mobile și Economizorul de date este activat. Vrei să descarci actualizarea prin date mobile?</string>
     <string name="update_download_anyway">Descarcă</string>
     <string name="video_filter_only_for_system">Doar pentru %1$s</string>
@@ -392,11 +379,7 @@
     <string name="cheats_credit">Trucuri din baza de date de trucuri libretro, CC BY-SA 4.0. Unele trucuri se dezactivează doar după repornirea jocului.</string>
     <string name="about_credits_cheats">Trucuri: baza de date de trucuri libretro (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Trucuri pentru toate jocurile</string>
-    <string name="downloads_cores">Nuclee de emulare</string>
     <string name="downloads_cores_selected">%1$d din %2$d de descărcat</string>
-    <string name="downloads_cores_all_installed">Toate descărcate</string>
-    <string name="downloads_show_cores">Arată nucleele</string>
-    <string name="downloads_hide_cores">Ascunde nucleele</string>
     <string name="cheats_download_notification_title">Se descarcă trucurile</string>
     <string name="cheats_download_notification_message">Se descarcă trucurile jocurilor tale</string>
     <string name="cheats_download_result_title">Trucuri descărcate</string>

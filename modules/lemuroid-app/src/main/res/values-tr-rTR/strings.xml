@@ -10,13 +10,11 @@
     <string name="discover">Keşfet</string>
     <string name="rescan">Tekrar tara</string>
     <string name="stop">Dur</string>
-    <string name="directory">Dizin</string>
     <string name="display_filter">Video filtresi</string>
     <string name="ok">Tamam</string>
     <string name="cancel">Vazgeç</string>
     <string name="settings">Ayarlar</string>
     <string name="save_sync">Yedeklemeyi Kaydet</string>
-    <string name="show_all">Tümünü Göster</string>
     <string name="back">Geri Gön</string>
     <string name="close">Kapat</string>
     <string name="game_page_search_suggestion">Oyun ara</string>
@@ -26,7 +24,6 @@
     <string name="settings_title_enable_touch_feedback">Dokunurken titret</string>
     <string name="settings_title_tilt_sensitivity">Hareket sensörü hassasiyeti</string>
     <string name="settings_title_hd_quality">HD mod kalitesi</string>
-    <string name="settings_description_hd_quality">HD modun kalitesini ayarla</string>
     <string name="settings_title_immersive_mode">Sürükleyici mod</string>
     <string name="settings_description_immersive_mode">Oyun görsellerine göre arka planı dinamik olarak renklendirir</string>
     <string name="settings_title_gamepad_settings">Fiziksel kumandalar</string>
@@ -123,19 +120,13 @@
     <string name="system_grid_details">%1$s oyunlar</string>
     <string name="tv_folder_picker_title">ROMların konumunu seç</string>
     <string name="tv_folder_picker_action_choose">Seç</string>
-    <string name="tv_folder_picker_action_cancel">Vazgeç</string>
     <string name="tv_folder_storage_primary">Ana Depolama</string>
     <string name="tv_folder_storage_secondary">Yedek Depolama %1$s</string>
     <string name="tv_folder_storage_title">Depolama Alanını Seçin</string>
-    <string name="tv_home_section_favorites">Favoriler</string>
-    <string name="tv_home_section_recents">En son</string>
-    <string name="tv_home_section_systems">Sistemler</string>
-    <string name="tv_home_section_settings">Ayarlar</string>
     <string name="gamepad_binding_update_title">\"RetroPad %1$s\" ata</string>
     <string name="gamepad_binding_update_description">\"%1$s\" üzerinde bir tuşa basın</string>
     <string name="shortcut_binding_update_title">\"Kısayol %1$s\" ile ilişkilendirilmiş</string>
     <string name="shortcut_binding_update_description">\"%1$s\" karakterinize bir kombo atamak için önce birinci, sonra ikinci düğmeye basın</string>
-    <string name="tv_search_results">Oyunlar</string>
     <string name="tv_game_message_missing_gamepad">Gamepad\'ler oynamak için gerekli. Lütfen birini bağlayın.</string>
     <string name="game_interactory_busy">çalışmakta olan işlemlerin bitmesini bekleyin!</string>
     <string name="mobile_settings_help">Yardım</string>
@@ -236,7 +227,6 @@ $SYSTEMS.
     <string name="first_launch_setup_not_now">Şimdi değil</string>
     <string name="shader_filter_names_hd">HD modu</string>
     <string name="hd_mode_title">HD modu</string>
-    <string name="settings_description_tv_first_launch_setup">Kurulumu yeniden açar: NeoBandit klasörü, ROM klasörü ve kayıtları içe aktarma</string>
     <string name="tv_setup_title">Bu TV\'de NeoBandit</string>
     <string name="tv_setup_app_folder_message">Bu TV\'de klasör seçici yok, bu yüzden NeoBandit kendi klasörünü kullanır. Oyunlarınızı her konsolun klasörüne kopyalayın:</string>
     <string name="tv_setup_console_folder">konsol</string>
@@ -319,7 +309,6 @@ $SYSTEMS.
     <string name="downloads_message">NeoBandit emülatör çekirdeklerini, kapakları ve hileleri gerektiğinde indirir. Bunları şimdi, mobil veri kullanılmaması için Wi-Fi üzerinden indirebilirsiniz.</string>
     <string name="downloads_covers">Tüm oyunların kapakları</string>
     <string name="downloads_all_cores">Tüm çekirdekler</string>
-    <string name="downloads_core_installed">İndirildi</string>
     <string name="downloads_wifi_only">Yalnızca Wi-Fi ile</string>
     <string name="downloads_action">İndir</string>
     <string name="downloads_started">Arka planda indiriliyor. \"Yalnızca Wi-Fi ile\" seçiliyse Wi-Fi bağlantısını bekler.</string>
@@ -343,7 +332,6 @@ $SYSTEMS.
     <string name="data_saver_turn_on">Aç</string>
     <string name="data_saver_turn_off">Kapat</string>
     <string name="settings_title_video_filter_per_system">Sisteme göre video filtresi</string>
-    <string name="settings_description_video_filter_per_system">Belirli sistemler için farklı bir video filtresi seçin</string>
     <string name="downloads_section_included">Uygulamaya dahil</string>
     <string name="downloads_section_downloaded">İndirildi</string>
     <string name="downloads_section_available">İndirilebilir</string>
@@ -352,7 +340,6 @@ $SYSTEMS.
     <string name="theme_dark">Koyu</string>
     <string name="theme_black">Saf siyah (OLED)</string>
     <string name="theme_light">Açık</string>
-    <string name="setup_theme_message">Koyu veya açık görünümü seçin ya da telefonun ayarını takip edin. Bunu daha sonra Ayarlar\'dan değiştirebilirsiniz.</string>
     <string name="update_mobile_data_message">Mobil veri kullanılıyor ve Veri tasarrufu açık. Güncelleme mobil veriyle indirilsin mi?</string>
     <string name="update_download_anyway">İndir</string>
     <string name="video_filter_only_for_system">Yalnızca %1$s için</string>
@@ -405,11 +392,7 @@ $SYSTEMS.
     <string name="cheats_credit">Hileler libretro hile veritabanından, CC BY-SA 4.0. Bazı hileler yalnızca oyun yeniden başlatıldıktan sonra kapanır.</string>
     <string name="about_credits_cheats">Hileler: libretro hile veritabanı (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Tüm oyunların hileleri</string>
-    <string name="downloads_cores">Emülatör çekirdekleri</string>
     <string name="downloads_cores_selected">%2$d çekirdekten %1$d indirilecek</string>
-    <string name="downloads_cores_all_installed">Tümü indirildi</string>
-    <string name="downloads_show_cores">Çekirdekleri göster</string>
-    <string name="downloads_hide_cores">Çekirdekleri gizle</string>
     <string name="cheats_download_notification_title">Hileler indiriliyor</string>
     <string name="cheats_download_notification_message">Oyunlarınızın hileleri indiriliyor</string>
     <string name="cheats_download_result_title">Hileler indirildi</string>

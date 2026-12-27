@@ -10,13 +10,11 @@
     <string name="discover">Découvrez</string>
     <string name="rescan">Rescanner</string>
     <string name="stop">Arrêter</string>
-    <string name="directory">Dossier</string>
     <string name="display_filter">Filtre vidéo</string>
     <string name="ok">OK</string>
     <string name="cancel">Annuler</string>
     <string name="settings">Paramètres</string>
     <string name="save_sync">Synchroniser la sauvegarde</string>
-    <string name="show_all">Tout afficher</string>
     <string name="back">Retour</string>
     <string name="close">Fermer</string>
     <string name="game_page_search_suggestion">Rechercher des jeux</string>
@@ -26,7 +24,6 @@
     <string name="settings_title_enable_touch_feedback">Vibrer au toucher</string>
     <string name="settings_title_tilt_sensitivity">Sensibilité du capteur d\'inclinaison</string>
     <string name="settings_title_hd_quality">Qualité du mode HD</string>
-    <string name="settings_description_hd_quality">Ajuster la qualité du mode HD</string>
     <string name="settings_title_immersive_mode">Mode immersif</string>
     <string name="settings_description_immersive_mode">Couleurs dynamiquement l\'arrière-plan en fonction des visuels du jeu</string>
     <string name="settings_title_gamepad_settings">Manettes physiques</string>
@@ -123,19 +120,13 @@
     <string name="system_grid_details">%1$s jeux</string>
     <string name="tv_folder_picker_title">Sélectionnez le dossier contenant les ROMs</string>
     <string name="tv_folder_picker_action_choose">Sélectionner</string>
-    <string name="tv_folder_picker_action_cancel">Annuler</string>
     <string name="tv_folder_storage_primary">Stockage principal</string>
     <string name="tv_folder_storage_secondary">Stockage secondaire %1$s</string>
     <string name="tv_folder_storage_title">Choisir un espace de stockage</string>
-    <string name="tv_home_section_favorites">Favoris</string>
-    <string name="tv_home_section_recents">Récent</string>
-    <string name="tv_home_section_systems">Consoles</string>
-    <string name="tv_home_section_settings">Paramètres</string>
     <string name="gamepad_binding_update_title">Associer \"RetroPad %1$s\"</string>
     <string name="gamepad_binding_update_description">Appuyez sur un bouton sur votre \"%1$s\"</string>
     <string name="shortcut_binding_update_title">Associer \"Raccourci %1$s\"</string>
     <string name="shortcut_binding_update_description">Appuyez sur le premier, puis sur le deuxième bouton pour lier une combinaison sur votre «%1$s»</string>
-    <string name="tv_search_results">Jeux</string>
     <string name="tv_game_message_missing_gamepad">Les manettes sont nécessaires pour jouer. Veuillez en connecter une.</string>
     <string name="game_interactory_busy">Attendez que l\'opération se termine</string>
     <string name="mobile_settings_help">Aide</string>
@@ -235,7 +226,6 @@
     <string name="first_launch_setup_not_now">Pas maintenant</string>
     <string name="shader_filter_names_hd">Mode HD</string>
     <string name="hd_mode_title">Mode HD</string>
-    <string name="settings_description_tv_first_launch_setup">Rouvre la configuration : dossier NeoBandit, dossier des ROMs et importation des sauvegardes</string>
     <string name="tv_setup_title">NeoBandit sur ce téléviseur</string>
     <string name="tv_setup_app_folder_message">Ce téléviseur n’a pas de sélecteur de dossier, NeoBandit utilise donc son propre dossier. Copiez vos jeux dans le dossier de chaque console :</string>
     <string name="tv_setup_console_folder">console</string>
@@ -318,7 +308,6 @@
     <string name="downloads_message">NeoBandit télécharge les cœurs d\'émulation, les jaquettes et les codes de triche quand ils sont nécessaires. Vous pouvez les télécharger maintenant, en Wi-Fi pour ne pas utiliser de données mobiles.</string>
     <string name="downloads_covers">Jaquettes de tous les jeux</string>
     <string name="downloads_all_cores">Tous les cœurs</string>
-    <string name="downloads_core_installed">Téléchargé</string>
     <string name="downloads_wifi_only">Uniquement en Wi-Fi</string>
     <string name="downloads_action">Télécharger</string>
     <string name="downloads_started">Téléchargement en arrière-plan. Avec \"Uniquement en Wi-Fi\", il attend une connexion Wi-Fi.</string>
@@ -342,7 +331,6 @@
     <string name="data_saver_turn_on">Activer</string>
     <string name="data_saver_turn_off">Désactiver</string>
     <string name="settings_title_video_filter_per_system">Filtre vidéo par système</string>
-    <string name="settings_description_video_filter_per_system">Choisir un autre filtre vidéo pour certains systèmes</string>
     <string name="downloads_section_included">Inclus dans l\'application</string>
     <string name="downloads_section_downloaded">Téléchargés</string>
     <string name="downloads_section_available">Disponibles au téléchargement</string>
@@ -351,7 +339,6 @@
     <string name="theme_dark">Sombre</string>
     <string name="theme_black">Noir pur (OLED)</string>
     <string name="theme_light">Clair</string>
-    <string name="setup_theme_message">Choisissez un affichage sombre ou clair, ou suivez le réglage du téléphone. Vous pourrez le modifier plus tard dans les Paramètres.</string>
     <string name="update_mobile_data_message">Les données mobiles sont utilisées et l\'Économiseur de données est activé. Voulez-vous télécharger la mise à jour avec les données mobiles ?</string>
     <string name="update_download_anyway">Télécharger</string>
     <string name="video_filter_only_for_system">Uniquement pour %1$s</string>
@@ -404,11 +391,7 @@
     <string name="cheats_credit">Codes de la base de codes de triche de libretro, CC BY-SA 4.0. Certains codes ne se désactivent qu\'après avoir redémarré le jeu.</string>
     <string name="about_credits_cheats">Codes de triche : base de codes de libretro (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Codes de triche de tous les jeux</string>
-    <string name="downloads_cores">Cœurs d\'émulation</string>
     <string name="downloads_cores_selected">%1$d sur %2$d à télécharger</string>
-    <string name="downloads_cores_all_installed">Tous téléchargés</string>
-    <string name="downloads_show_cores">Afficher les cœurs</string>
-    <string name="downloads_hide_cores">Masquer les cœurs</string>
     <string name="cheats_download_notification_title">Téléchargement des codes de triche</string>
     <string name="cheats_download_notification_message">Téléchargement des codes de triche de vos jeux</string>
     <string name="cheats_download_result_title">Codes de triche téléchargés</string>

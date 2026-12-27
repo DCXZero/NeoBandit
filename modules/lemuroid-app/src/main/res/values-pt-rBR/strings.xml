@@ -10,13 +10,11 @@
     <string name="discover">Descubra</string>
     <string name="rescan">Verificar novamente</string>
     <string name="stop">Parar</string>
-    <string name="directory">Diretório</string>
     <string name="display_filter">Filtro de vídeo</string>
     <string name="ok">OK</string>
     <string name="cancel">Cancelar</string>
     <string name="settings">Configurações</string>
     <string name="save_sync">Salvar Sincronização</string>
-    <string name="show_all">Mostrar todos</string>
     <string name="back">Voltar</string>
     <string name="close">Fechar</string>
     <string name="game_page_search_suggestion">Pesquisar jogos</string>
@@ -26,7 +24,6 @@
     <string name="settings_title_enable_touch_feedback">Vibrar no toque</string>
     <string name="settings_title_tilt_sensitivity">Sensibilidade do sensor de inclinação</string>
     <string name="settings_title_hd_quality">Qualidade do modo HD</string>
-    <string name="settings_description_hd_quality">Ajustar a qualidade do modo HD</string>
     <string name="settings_title_immersive_mode">Modo imersivo</string>
     <string name="settings_description_immersive_mode">Colore o fundo dinamicamente com base no visual do jogo</string>
     <string name="settings_title_gamepad_settings">Controles físicos</string>
@@ -123,19 +120,13 @@
     <string name="system_grid_details">%1$s Jogos</string>
     <string name="tv_folder_picker_title">Selecionar diretório das ROMs</string>
     <string name="tv_folder_picker_action_choose">Selecionar</string>
-    <string name="tv_folder_picker_action_cancel">Cancelar</string>
     <string name="tv_folder_storage_primary">Armazenamento Principal</string>
     <string name="tv_folder_storage_secondary">Armazenamento secundário %1$s</string>
     <string name="tv_folder_storage_title">Selecionar armazenamento</string>
-    <string name="tv_home_section_favorites">Favoritos</string>
-    <string name="tv_home_section_recents">Recente</string>
-    <string name="tv_home_section_systems">Sistemas</string>
-    <string name="tv_home_section_settings">Configurações</string>
     <string name="gamepad_binding_update_title">Associe \"RetroPad %1$s\"</string>
     <string name="gamepad_binding_update_description">Pressione um botão em seu\"%1$s\"</string>
     <string name="shortcut_binding_update_title">Vincular \"Atalho %1$s\"</string>
     <string name="shortcut_binding_update_description">Pressione o primeiro e depois o segundo botão para configurar um combo no seu \"%1$s\"</string>
-    <string name="tv_search_results">Jogos</string>
     <string name="tv_game_message_missing_gamepad">Controles são necessários para jogar. Por favor, conecte um.</string>
     <string name="game_interactory_busy">Aguarde a conclusão das operações pendentes</string>
     <string name="mobile_settings_help">Ajuda</string>
@@ -235,7 +226,6 @@
     <string name="first_launch_setup_not_now">Agora não</string>
     <string name="shader_filter_names_hd">Modo HD</string>
     <string name="hd_mode_title">Modo HD</string>
-    <string name="settings_description_tv_first_launch_setup">Abre a configuração de novo: pasta NeoBandit, pasta de ROMs e importar saves</string>
     <string name="tv_setup_title">NeoBandit nesta TV</string>
     <string name="tv_setup_app_folder_message">Esta TV não tem seletor de pastas, então o NeoBandit usa a própria pasta. Copie seus jogos para a pasta de cada console:</string>
     <string name="tv_setup_console_folder">console</string>
@@ -318,7 +308,6 @@
     <string name="downloads_message">O NeoBandit baixa núcleos de emulação, capas e trapaças quando são necessários. Você pode baixá-los agora, pelo Wi-Fi para não usar dados móveis.</string>
     <string name="downloads_covers">Capas de todos os jogos</string>
     <string name="downloads_all_cores">Todos os núcleos</string>
-    <string name="downloads_core_installed">Baixado</string>
     <string name="downloads_wifi_only">Somente pelo Wi-Fi</string>
     <string name="downloads_action">Baixar</string>
     <string name="downloads_started">Baixando em segundo plano. Com \"Somente pelo Wi-Fi\" ele espera uma conexão Wi-Fi.</string>
@@ -342,7 +331,6 @@
     <string name="data_saver_turn_on">Ativar</string>
     <string name="data_saver_turn_off">Desativar</string>
     <string name="settings_title_video_filter_per_system">Filtro de vídeo por sistema</string>
-    <string name="settings_description_video_filter_per_system">Escolha outro filtro de vídeo para sistemas específicos</string>
     <string name="downloads_section_included">Incluídos no app</string>
     <string name="downloads_section_downloaded">Baixados</string>
     <string name="downloads_section_available">Disponíveis para baixar</string>
@@ -351,7 +339,6 @@
     <string name="theme_dark">Escuro</string>
     <string name="theme_black">Preto puro (OLED)</string>
     <string name="theme_light">Claro</string>
-    <string name="setup_theme_message">Escolha uma aparência escura ou clara, ou siga a configuração do celular. Você pode mudar isso depois nas Configurações.</string>
     <string name="update_mobile_data_message">Os dados móveis estão em uso e a Economia de dados está ativada. Quer baixar a atualização usando dados móveis?</string>
     <string name="update_download_anyway">Baixar</string>
     <string name="video_filter_only_for_system">Só para %1$s</string>
@@ -404,11 +391,7 @@
     <string name="cheats_credit">Trapaças do banco de dados de trapaças da libretro, CC BY-SA 4.0. Algumas trapaças só são desativadas ao reiniciar o jogo.</string>
     <string name="about_credits_cheats">Trapaças: banco de dados de trapaças da libretro (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Trapaças de todos os jogos</string>
-    <string name="downloads_cores">Núcleos de emulação</string>
     <string name="downloads_cores_selected">%1$d de %2$d para baixar</string>
-    <string name="downloads_cores_all_installed">Todos baixados</string>
-    <string name="downloads_show_cores">Mostrar núcleos</string>
-    <string name="downloads_hide_cores">Ocultar núcleos</string>
     <string name="cheats_download_notification_title">Baixando trapaças</string>
     <string name="cheats_download_notification_message">Baixando as trapaças dos seus jogos</string>
     <string name="cheats_download_result_title">Trapaças baixadas</string>

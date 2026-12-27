@@ -10,13 +10,11 @@
     <string name="discover">Descobreix</string>
     <string name="rescan">Tornar a escanejar</string>
     <string name="stop">Aturar</string>
-    <string name="directory">Directori</string>
     <string name="display_filter">Filtre de vídeo</string>
     <string name="ok">D\'acord</string>
     <string name="cancel">Cancel·la</string>
     <string name="settings">Configuració</string>
     <string name="save_sync">Desa sincronització</string>
-    <string name="show_all">Mostra\'ls tots</string>
     <string name="back">Torna</string>
     <string name="close">Tanca</string>
     <string name="settings_category_general">General</string>
@@ -67,11 +65,6 @@
     <string name="library_index_notification_title">Escaneig de ROMs en curs</string>
     <string name="library_index_notification_message">Això pot trigar uns minuts</string>
     <string name="save_sync_notification_message">Això pot trigar uns minuts</string>
-    <string name="tv_home_section_favorites">Preferits</string>
-    <string name="tv_home_section_recents">Recents</string>
-    <string name="tv_home_section_systems">Sistemes</string>
-    <string name="tv_home_section_settings">Configuració</string>
-    <string name="tv_search_results">Jocs</string>
     <string name="mobile_settings_help">Ajuda</string>
     <!-- NeoBandit -->
     <string name="home_frequently_played">Jugats sovint</string>
@@ -142,7 +135,6 @@
     <string name="first_launch_setup_not_now">Ara no</string>
     <string name="shader_filter_names_hd">Mode HD</string>
     <string name="hd_mode_title">Mode HD</string>
-    <string name="settings_description_tv_first_launch_setup">Torna a obrir la configuració: carpeta NeoBandit, carpeta de ROM i importació de partides</string>
     <string name="tv_setup_title">NeoBandit en aquest televisor</string>
     <string name="tv_setup_app_folder_message">Aquest televisor no té selector de carpetes, així que NeoBandit fa servir la seva pròpia carpeta. Copia els jocs a la carpeta de cada consola:</string>
     <string name="tv_setup_console_folder">consola</string>
@@ -219,7 +211,6 @@
     <string name="settings_description_enable_autosave">Desa automàticament en tancar el joc o sortir de NeoBandit</string>
     <string name="settings_title_tilt_sensitivity">Sensibilitat del sensor d\'inclinació</string>
     <string name="settings_title_hd_quality">Qualitat del mode HD</string>
-    <string name="settings_description_hd_quality">Ajusta la qualitat del mode HD</string>
     <string name="settings_title_immersive_mode">Mode immersiu</string>
     <string name="settings_description_immersive_mode">Acoloreix dinàmicament el fons del joc amb els colors de la pantalla</string>
     <string name="settings_gamepad_title_reset_bindings">Restableix les assignacions</string>
@@ -265,7 +256,6 @@
     <string name="system_grid_details">%1$s jocs</string>
     <string name="tv_folder_picker_title">Selecciona la carpeta de ROM</string>
     <string name="tv_folder_picker_action_choose">Selecciona</string>
-    <string name="tv_folder_picker_action_cancel">Cancel·la</string>
     <string name="tv_folder_storage_primary">Emmagatzematge principal</string>
     <string name="tv_folder_storage_secondary">Emmagatzematge secundari %1$s</string>
     <string name="tv_folder_storage_title">Tria l\'emmagatzematge</string>
@@ -297,7 +287,6 @@
     <string name="downloads_message">NeoBandit baixa els nuclis d\'emulació, les caràtules i els trucs quan calen. Pots baixar-los ara, per Wi-Fi per no fer servir dades mòbils.</string>
     <string name="downloads_covers">Portades de tots els jocs</string>
     <string name="downloads_all_cores">Tots els nuclis</string>
-    <string name="downloads_core_installed">Baixat</string>
     <string name="downloads_wifi_only">Només amb Wi-Fi</string>
     <string name="downloads_action">Baixa</string>
     <string name="downloads_started">S\'està baixant en segon pla. Amb \"Només amb Wi-Fi\" espera una connexió Wi-Fi.</string>
@@ -323,7 +312,6 @@
     <string name="data_saver_turn_on">Activa</string>
     <string name="data_saver_turn_off">Desactiva</string>
     <string name="settings_title_video_filter_per_system">Filtre de vídeo per sistema</string>
-    <string name="settings_description_video_filter_per_system">Tria un altre filtre de vídeo per a sistemes concrets</string>
     <string name="downloads_section_included">Inclosos a l\'aplicació</string>
     <string name="downloads_section_downloaded">Baixats</string>
     <string name="downloads_section_available">Disponibles per baixar</string>
@@ -332,7 +320,6 @@
     <string name="theme_dark">Fosc</string>
     <string name="theme_black">Negre pur (OLED)</string>
     <string name="theme_light">Clar</string>
-    <string name="setup_theme_message">Tria un aspecte fosc o clar, o segueix la configuració del telèfon. Ho pots canviar més endavant a Configuració.</string>
     <string name="update_mobile_data_message">S\'estan fent servir dades mòbils i l\'estalvi de dades està activat. Vols baixar l\'actualització amb dades mòbils?</string>
     <string name="update_download_anyway">Baixa</string>
     <string name="video_filter_only_for_system">Només per a %1$s</string>
@@ -385,11 +372,7 @@
     <string name="cheats_credit">Trucs de la base de dades de trucs de libretro, CC BY-SA 4.0. Alguns trucs només es desactiven en reiniciar el joc.</string>
     <string name="about_credits_cheats">Trucs: base de dades de trucs de libretro (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Trucs de tots els jocs</string>
-    <string name="downloads_cores">Nuclis d\'emulació</string>
     <string name="downloads_cores_selected">%1$d de %2$d per baixar</string>
-    <string name="downloads_cores_all_installed">Tots baixats</string>
-    <string name="downloads_show_cores">Mostra els nuclis</string>
-    <string name="downloads_hide_cores">Amaga els nuclis</string>
     <string name="cheats_download_notification_title">Baixant trucs</string>
     <string name="cheats_download_notification_message">Baixant els trucs dels teus jocs</string>
     <string name="cheats_download_result_title">Trucs baixats</string>

@@ -10,13 +10,11 @@
     <string name="discover">Odkrywaj</string>
     <string name="rescan">Zeskanuj</string>
     <string name="stop">Wstrzymaj</string>
-    <string name="directory">Folder z plikami</string>
     <string name="display_filter">Filtr wideo</string>
     <string name="ok">OK</string>
     <string name="cancel">Anuluj</string>
     <string name="settings">Ustawienia</string>
     <string name="save_sync">Synchronizacja zapisów</string>
-    <string name="show_all">Pokaż wszystko</string>
     <string name="back">Wróć</string>
     <string name="close">Zamknij</string>
     <string name="game_page_search_suggestion">Szukaj gry</string>
@@ -26,7 +24,6 @@
     <string name="settings_title_enable_touch_feedback">Wibruj przy dotknięciu</string>
     <string name="settings_title_tilt_sensitivity">Czułość czujnika nachylenia</string>
     <string name="settings_title_hd_quality">Jakość trybu HD</string>
-    <string name="settings_description_hd_quality">Dostosuj jakość trybu HD</string>
     <string name="settings_title_immersive_mode">Tryb pełnoekranowy</string>
     <string name="settings_description_immersive_mode">Dynamicznie koloryzuje tło na podstawie wizualizacji gry</string>
     <string name="settings_title_gamepad_settings">Kontrolery fizyczne</string>
@@ -123,19 +120,13 @@
     <string name="system_grid_details">%1$s gry/gier</string>
     <string name="tv_folder_picker_title">Wybierz katalog plików ROM</string>
     <string name="tv_folder_picker_action_choose">Wybierz</string>
-    <string name="tv_folder_picker_action_cancel">Anuluj</string>
     <string name="tv_folder_storage_primary">Pamięć wewnętrzna</string>
     <string name="tv_folder_storage_secondary">Druga pamięć %1$s</string>
     <string name="tv_folder_storage_title">Wybierz pamięć</string>
-    <string name="tv_home_section_favorites">Ulubione</string>
-    <string name="tv_home_section_recents">Ostatnie</string>
-    <string name="tv_home_section_systems">Systemy</string>
-    <string name="tv_home_section_settings">Ustawienia</string>
     <string name="gamepad_binding_update_title">Powiąż \"RetroPad %1$s\"</string>
     <string name="gamepad_binding_update_description">Naciśnij przycisk na Twoim \"%1$s\"</string>
     <string name="shortcut_binding_update_title">Powiąż \"RetroPad %1$s\"</string>
     <string name="shortcut_binding_update_description">Naciśnij pierwszy, a następnie drugi przycisk, aby powiązać kombinację \"%1$s\"</string>
-    <string name="tv_search_results">Gry</string>
     <string name="tv_game_message_missing_gamepad">Gamepady są wymagane do gry. Prosimy o podłączenie jednego z nich.</string>
     <string name="game_interactory_busy">Poczekaj na zakończenie trwających operacji</string>
     <string name="mobile_settings_help">Pomoc</string>
@@ -235,7 +226,6 @@
     <string name="first_launch_setup_not_now">Nie teraz</string>
     <string name="shader_filter_names_hd">Tryb HD</string>
     <string name="hd_mode_title">Tryb HD</string>
-    <string name="settings_description_tv_first_launch_setup">Ponownie otwiera konfigurację: folder NeoBandit, folder z ROM-ami i import zapisów</string>
     <string name="tv_setup_title">NeoBandit na tym telewizorze</string>
     <string name="tv_setup_app_folder_message">Ten telewizor nie ma wyboru folderów, więc NeoBandit używa własnego folderu. Skopiuj gry do folderu każdej konsoli:</string>
     <string name="tv_setup_console_folder">konsola</string>
@@ -318,7 +308,6 @@
     <string name="downloads_message">NeoBandit pobiera rdzenie emulatorów, okładki i kody, gdy są potrzebne. Możesz pobrać je teraz, przez Wi-Fi, aby nie zużywać danych komórkowych.</string>
     <string name="downloads_covers">Okładki wszystkich gier</string>
     <string name="downloads_all_cores">Wszystkie rdzenie</string>
-    <string name="downloads_core_installed">Pobrano</string>
     <string name="downloads_wifi_only">Tylko przez Wi-Fi</string>
     <string name="downloads_action">Pobierz</string>
     <string name="downloads_started">Pobieranie w tle. Przy opcji \"Tylko przez Wi-Fi\" czeka na połączenie Wi-Fi.</string>
@@ -342,7 +331,6 @@
     <string name="data_saver_turn_on">Włącz</string>
     <string name="data_saver_turn_off">Wyłącz</string>
     <string name="settings_title_video_filter_per_system">Filtr wideo dla systemu</string>
-    <string name="settings_description_video_filter_per_system">Wybierz inny filtr wideo dla wybranych systemów</string>
     <string name="downloads_section_included">Wbudowane w aplikację</string>
     <string name="downloads_section_downloaded">Pobrane</string>
     <string name="downloads_section_available">Do pobrania</string>
@@ -351,7 +339,6 @@
     <string name="theme_dark">Ciemny</string>
     <string name="theme_black">Czysta czerń (OLED)</string>
     <string name="theme_light">Jasny</string>
-    <string name="setup_theme_message">Wybierz ciemny lub jasny wygląd albo ustawienie telefonu. Możesz to zmienić później w Ustawieniach.</string>
     <string name="update_mobile_data_message">Używasz danych komórkowych, a Oszczędzanie danych jest włączone. Pobrać aktualizację przez dane komórkowe?</string>
     <string name="update_download_anyway">Pobierz</string>
     <string name="video_filter_only_for_system">Tylko dla: %1$s</string>
@@ -404,11 +391,7 @@
     <string name="cheats_credit">Kody z bazy kodów libretro, CC BY-SA 4.0. Niektóre kody wyłączają się dopiero po ponownym uruchomieniu gry.</string>
     <string name="about_credits_cheats">Kody: baza kodów libretro (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Kody do wszystkich gier</string>
-    <string name="downloads_cores">Rdzenie emulatorów</string>
     <string name="downloads_cores_selected">Do pobrania: %1$d z %2$d</string>
-    <string name="downloads_cores_all_installed">Wszystkie pobrane</string>
-    <string name="downloads_show_cores">Pokaż rdzenie</string>
-    <string name="downloads_hide_cores">Ukryj rdzenie</string>
     <string name="cheats_download_notification_title">Pobieranie kodów</string>
     <string name="cheats_download_notification_message">Pobieranie kodów do twoich gier</string>
     <string name="cheats_download_result_title">Kody pobrane</string>

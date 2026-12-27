@@ -10,13 +10,11 @@
     <string name="discover">اكتشف</string>
     <string name="rescan">إعادة المسح</string>
     <string name="stop">إيقاف</string>
-    <string name="directory">المجلد</string>
     <string name="display_filter">فلتر الفيديو</string>
     <string name="ok">موافق</string>
     <string name="cancel">إلغاء</string>
     <string name="settings">الإعدادات</string>
     <string name="save_sync">حفظ المزامنة</string>
-    <string name="show_all">عرض الكل</string>
     <string name="back">رجوع</string>
     <string name="close">إغلاق</string>
     <string name="game_page_search_suggestion">البحث عن الألعاب</string>
@@ -26,7 +24,6 @@
     <string name="settings_title_enable_touch_feedback">اهتزاز عند اللمس</string>
     <string name="settings_title_tilt_sensitivity">حساسية مستشعر الميل</string>
     <string name="settings_title_hd_quality">وضع الجودة عالي الدقة</string>
-    <string name="settings_description_hd_quality">ضبط جودة الوضع عالي الدِّقَّة</string>
     <string name="settings_title_immersive_mode">وضع الغمار</string>
     <string name="settings_description_immersive_mode">تلوين الخلفية بشكل ديناميكي استناداً إلى مرئيات اللعبة</string>
     <string name="settings_title_gamepad_settings">وحدات التحكم الفعلية</string>
@@ -123,19 +120,13 @@
     <string name="system_grid_details">%1$s ألعاب</string>
     <string name="tv_folder_picker_title">حدد مجلد ROM</string>
     <string name="tv_folder_picker_action_choose">اختر</string>
-    <string name="tv_folder_picker_action_cancel">إلغاء</string>
     <string name="tv_folder_storage_primary">وحدة التخزين الرئيسية</string>
     <string name="tv_folder_storage_secondary">وحدة التخزين الثانوية %1$s</string>
     <string name="tv_folder_storage_title">اختر وحدة التخزين</string>
-    <string name="tv_home_section_favorites">المفضلات</string>
-    <string name="tv_home_section_recents">المستخدمة مؤخّراً</string>
-    <string name="tv_home_section_systems">الأنظمة</string>
-    <string name="tv_home_section_settings">الإعدادات</string>
     <string name="gamepad_binding_update_title">ارتبط بـ \"RetroPad %1$s\"</string>
     <string name="gamepad_binding_update_description">اضغط على زر على \"%1$s\"</string>
     <string name="shortcut_binding_update_title">ربط \"الاختصار %1$s\"</string>
     <string name="shortcut_binding_update_description">اضغط على الزر الأول، ثم ثانية لربط مجموعة على \"%1$s\"</string>
-    <string name="tv_search_results">الأعاب</string>
     <string name="tv_game_message_missing_gamepad">وحدة التحكم مطلوبة للعب. الرجاء توصيل واحدة منها.</string>
     <string name="game_interactory_busy">انتظر حتى تكتمل العمليات المعلقة</string>
     <string name="mobile_settings_help">مساعدة</string>
@@ -234,7 +225,6 @@
     <string name="first_launch_setup_not_now">ليس الآن</string>
     <string name="shader_filter_names_hd">وضع HD</string>
     <string name="hd_mode_title">وضع HD</string>
-    <string name="settings_description_tv_first_launch_setup">يفتح الإعداد مرة أخرى: مجلد NeoBandit ومجلد ROM واستيراد ملفات الحفظ</string>
     <string name="tv_setup_title">NeoBandit على هذا التلفزيون</string>
     <string name="tv_setup_app_folder_message">لا يحتوي هذا التلفزيون على أداة لاختيار المجلدات، لذا يستخدم NeoBandit مجلده الخاص. انسخ ألعابك إلى مجلد كل جهاز:</string>
     <string name="tv_setup_console_folder">الجهاز</string>
@@ -317,7 +307,6 @@
     <string name="downloads_message">يُنزّل NeoBandit أنوية المحاكاة والأغلفة وأكواد الغش عند الحاجة إليها. يمكنك تنزيلها الآن عبر Wi-Fi حتى لا تُستخدم بيانات الجوال.</string>
     <string name="downloads_covers">أغلفة جميع الألعاب</string>
     <string name="downloads_all_cores">جميع النوى</string>
-    <string name="downloads_core_installed">تم التنزيل</string>
     <string name="downloads_wifi_only">عبر Wi-Fi فقط</string>
     <string name="downloads_action">تنزيل</string>
     <string name="downloads_started">جارٍ التنزيل في الخلفية. مع خيار \"عبر Wi-Fi فقط\" ينتظر الاتصال بشبكة Wi-Fi.</string>
@@ -341,7 +330,6 @@
     <string name="data_saver_turn_on">تشغيل</string>
     <string name="data_saver_turn_off">إيقاف</string>
     <string name="settings_title_video_filter_per_system">فلتر الفيديو لكل نظام</string>
-    <string name="settings_description_video_filter_per_system">اختر فلتر فيديو مختلفًا لأنظمة معينة</string>
     <string name="downloads_section_included">مضمّنة في التطبيق</string>
     <string name="downloads_section_downloaded">تم التنزيل</string>
     <string name="downloads_section_available">متاحة للتنزيل</string>
@@ -350,7 +338,6 @@
     <string name="theme_dark">داكن</string>
     <string name="theme_black">أسود خالص (OLED)</string>
     <string name="theme_light">فاتح</string>
-    <string name="setup_theme_message">اختر مظهرًا داكنًا أو فاتحًا، أو اتبع إعداد هاتفك. يمكنك تغيير ذلك لاحقًا من الإعدادات.</string>
     <string name="update_mobile_data_message">بيانات الجوال قيد الاستخدام وموفّر البيانات مفعّل، هل تريد تنزيل التحديث عبر بيانات الجوال؟</string>
     <string name="update_download_anyway">تنزيل</string>
     <string name="video_filter_only_for_system">لـ %1$s فقط</string>
@@ -403,11 +390,7 @@
     <string name="cheats_credit">أكواد الغش من قاعدة بيانات الغش في libretro، CC BY-SA 4.0. بعض الأكواد لا تتوقف إلا بعد إعادة تشغيل اللعبة.</string>
     <string name="about_credits_cheats">أكواد الغش: قاعدة بيانات الغش في libretro (libretro-database)، CC BY-SA 4.0</string>
     <string name="downloads_cheats">أكواد الغش لكل الألعاب</string>
-    <string name="downloads_cores">أنوية المحاكاة</string>
     <string name="downloads_cores_selected">للتنزيل: %1$d من %2$d</string>
-    <string name="downloads_cores_all_installed">تم تنزيلها كلها</string>
-    <string name="downloads_show_cores">إظهار الأنوية</string>
-    <string name="downloads_hide_cores">إخفاء الأنوية</string>
     <string name="cheats_download_notification_title">جارٍ تنزيل أكواد الغش</string>
     <string name="cheats_download_notification_message">جارٍ تنزيل أكواد الغش لألعابك</string>
     <string name="cheats_download_result_title">تم تنزيل أكواد الغش</string>

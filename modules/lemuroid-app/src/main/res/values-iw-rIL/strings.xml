@@ -10,13 +10,11 @@
     <string name="discover">גלה עוד</string>
     <string name="rescan">סריקה מחדש</string>
     <string name="stop">עצור</string>
-    <string name="directory">ספריה</string>
     <string name="display_filter">מסנן וידאו</string>
     <string name="ok">בסדר</string>
     <string name="cancel">ביטול</string>
     <string name="settings">הגדרות</string>
     <string name="save_sync">שמור סנכרון</string>
-    <string name="show_all">הראה הכל</string>
     <string name="settings_category_general">כללי</string>
     <string name="settings_title_enable_autosave">מצב שמירה אוטומטית</string>
     <string name="settings_title_enable_touch_feedback">רטט במגע</string>
@@ -93,11 +91,9 @@
     <string name="game_loader_error_save">משהו רע התרחש עם קובץ השמירה. אם הבעיה אינה מפסיקה, נסה לבטל את השמירה האוטומטית.</string>
     <string name="system_grid_details">%1$s משחקים</string>
     <string name="tv_folder_picker_action_choose">בחר</string>
-    <string name="tv_folder_picker_action_cancel">בטל</string>
     <string name="tv_folder_storage_primary">מקום אחסון ראשי</string>
     <string name="tv_folder_storage_secondary">מקום אחסון משני %1$s</string>
     <string name="tv_folder_storage_title">בחר מקום אחסון</string>
-    <string name="tv_home_section_favorites">אהובים</string>
     <string name="mobile_settings_help">עזרה</string>
     <string name="lemuroid_help_content"><![CDATA[&#8226;כיצד להשתמש ב-NeoBandit?</b><br/>
         העתק את כל קבצי ה-ROM שלך אל תיקייה לבחירתך במכשיר ובחר אותה מתוך הגדרות האפליקציה. ניתן ליצור תיקיות משנה (לקונסולות ספציפיות למשל) באותה תיקייה ראשית. לאחר השלמת הסריקה המשחקים אמורים להופיע.<br/><br/>
@@ -180,7 +176,6 @@
     <string name="first_launch_setup_not_now">לא עכשיו</string>
     <string name="shader_filter_names_hd">מצב HD</string>
     <string name="hd_mode_title">מצב HD</string>
-    <string name="settings_description_tv_first_launch_setup">פותח שוב את ההגדרה: תיקיית NeoBandit, תיקיית ROM וייבוא שמירות</string>
     <string name="tv_setup_title">NeoBandit בטלוויזיה הזו</string>
     <string name="tv_setup_app_folder_message">לטלוויזיה הזו אין בורר תיקיות, ולכן NeoBandit משתמש בתיקייה משלו. יש להעתיק את המשחקים לתיקייה של כל קונסולה:</string>
     <string name="tv_setup_console_folder">קונסולה</string>
@@ -258,7 +253,6 @@
     <string name="game_page_search_suggestion">חיפוש משחקים</string>
     <string name="settings_description_enable_autosave">שמירה אוטומטית בעת סגירת המשחק או יציאה מ-NeoBandit</string>
     <string name="settings_title_hd_quality">איכות מצב HD</string>
-    <string name="settings_description_hd_quality">כוונון האיכות של מצב HD</string>
     <string name="settings_title_immersive_mode">מצב סוחף</string>
     <string name="settings_description_immersive_mode">צובע את רקע המשחק באופן דינמי בצבעים שעל המסך</string>
     <string name="home_notification_title">הפעלת התראות</string>
@@ -277,14 +271,10 @@
     <string name="game_loader_error_missing_bios">נראה שחסר ה-BIOS הנדרש. יש לשים אותו בתיקיית ה-ROM ולסרוק מחדש. קבצים נדרשים: %1$s</string>
     <string name="dialog_saf_not_found">המכשיר הזה לא תומך בבורר הקבצים StorageAccessFramework. יש להעתיק ידנית קובצי ROM לא דחוסים אל %1$s ולהקיש על סריקה מחדש.</string>
     <string name="tv_folder_picker_title">בחירת תיקיית ROM</string>
-    <string name="tv_home_section_recents">אחרונים</string>
-    <string name="tv_home_section_systems">מערכות</string>
-    <string name="tv_home_section_settings">הגדרות</string>
     <string name="gamepad_binding_update_title">שיוך \"RetroPad %1$s\"</string>
     <string name="gamepad_binding_update_description">יש ללחוץ על כפתור ב-\"%1$s\"</string>
     <string name="shortcut_binding_update_title">שיוך \"קיצור דרך %1$s\"</string>
     <string name="shortcut_binding_update_description">יש ללחוץ על כפתור אחד, או על שני כפתורים בזה אחר זה לשילוב, ב-\"%1$s\"</string>
-    <string name="tv_search_results">משחקים</string>
     <string name="tv_game_message_missing_gamepad">כדי לשחק צריך בקר. יש לחבר בקר.</string>
     <string name="game_interactory_busy">יש להמתין לסיום הפעולות הממתינות</string>
     <string name="shader_filter_names_auto">אוטומטי</string>
@@ -308,7 +298,6 @@
     <string name="downloads_message">NeoBandit מוריד ליבות אמולציה, עטיפות וצ\'יטים כשצריך אותם. אפשר להוריד אותם עכשיו, דרך Wi-Fi כדי לא להשתמש בנתונים סלולריים.</string>
     <string name="downloads_covers">עטיפות לכל המשחקים</string>
     <string name="downloads_all_cores">כל הליבות</string>
-    <string name="downloads_core_installed">הורד</string>
     <string name="downloads_wifi_only">רק ב-Wi-Fi</string>
     <string name="downloads_action">הורדה</string>
     <string name="downloads_started">מוריד ברקע. עם \"רק ב-Wi-Fi\" ההורדה ממתינה לחיבור Wi-Fi.</string>
@@ -334,7 +323,6 @@
     <string name="data_saver_turn_on">הפעלה</string>
     <string name="data_saver_turn_off">כיבוי</string>
     <string name="settings_title_video_filter_per_system">מסנן וידאו לפי מערכת</string>
-    <string name="settings_description_video_filter_per_system">בחירת מסנן וידאו אחר למערכות מסוימות</string>
     <string name="downloads_section_included">כלולות באפליקציה</string>
     <string name="downloads_section_downloaded">הורדו</string>
     <string name="downloads_section_available">זמינות להורדה</string>
@@ -343,7 +331,6 @@
     <string name="theme_dark">כהה</string>
     <string name="theme_black">שחור מלא (OLED)</string>
     <string name="theme_light">בהיר</string>
-    <string name="setup_theme_message">בחר מראה כהה או בהיר, או לפי הגדרת הטלפון. אפשר לשנות זאת מאוחר יותר בהגדרות.</string>
     <string name="update_mobile_data_message">נעשה שימוש בחבילת גלישה וחוסך הנתונים פועל. להוריד את העדכון בחבילת הגלישה?</string>
     <string name="update_download_anyway">הורדה</string>
     <string name="video_filter_only_for_system">רק עבור %1$s</string>
@@ -396,11 +383,7 @@
     <string name="cheats_credit">צ\'יטים ממאגר הצ\'יטים של libretro, CC BY-SA 4.0. חלק מהצ\'יטים נכבים רק אחרי הפעלה מחדש של המשחק.</string>
     <string name="about_credits_cheats">צ\'יטים: מאגר הצ\'יטים של libretro (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">צ\'יטים לכל המשחקים</string>
-    <string name="downloads_cores">ליבות אמולציה</string>
     <string name="downloads_cores_selected">להורדה: %1$d מתוך %2$d</string>
-    <string name="downloads_cores_all_installed">הכול הורד</string>
-    <string name="downloads_show_cores">הצג ליבות</string>
-    <string name="downloads_hide_cores">הסתר ליבות</string>
     <string name="cheats_download_notification_title">מוריד צ\'יטים</string>
     <string name="cheats_download_notification_message">מוריד את הצ\'יטים למשחקים שלך</string>
     <string name="cheats_download_result_title">הצ\'יטים הורדו</string>

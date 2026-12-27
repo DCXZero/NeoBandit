@@ -10,13 +10,11 @@
     <string name="discover">Entdecken</string>
     <string name="rescan">Erneut scannen</string>
     <string name="stop">Stopp</string>
-    <string name="directory">Verzeichnis</string>
     <string name="display_filter">Videofilter</string>
     <string name="ok">OK</string>
     <string name="cancel">Abbrechen</string>
     <string name="settings">Einstellungen</string>
     <string name="save_sync">Synchronisation speichern</string>
-    <string name="show_all">Alle anzeigen</string>
     <string name="back">Zurück</string>
     <string name="close">Schließen</string>
     <string name="game_page_search_suggestion">Spielsuche</string>
@@ -26,7 +24,6 @@
     <string name="settings_title_enable_touch_feedback">Vibrieren bei Berührung</string>
     <string name="settings_title_tilt_sensitivity">Neigungssensor Empfindlichkeit</string>
     <string name="settings_title_hd_quality">HD-Modus Qualität</string>
-    <string name="settings_description_hd_quality">Qualität des HD-Modus anpassen</string>
     <string name="settings_title_immersive_mode">Immersive-Modus</string>
     <string name="settings_description_immersive_mode">Dynamische Farben des Hintergrunds basierend auf Spielvisuellen</string>
     <string name="settings_title_gamepad_settings">Physische Controller</string>
@@ -123,19 +120,13 @@
     <string name="system_grid_details">%1$s Spiele</string>
     <string name="tv_folder_picker_title">Wähle ROMs Verzeichnis</string>
     <string name="tv_folder_picker_action_choose">Auswählen</string>
-    <string name="tv_folder_picker_action_cancel">Abbrechen</string>
     <string name="tv_folder_storage_primary">Hauptspeicher</string>
     <string name="tv_folder_storage_secondary">Sekundärer Speicher %1$s</string>
     <string name="tv_folder_storage_title">Speicher auswählen</string>
-    <string name="tv_home_section_favorites">Favoriten</string>
-    <string name="tv_home_section_recents">Zuletzt benutzt</string>
-    <string name="tv_home_section_systems">Systeme</string>
-    <string name="tv_home_section_settings">Einstellungen</string>
     <string name="gamepad_binding_update_title">Ordne \"RetroPad %1$s\" zu</string>
     <string name="gamepad_binding_update_description">Drücke eine Taste auf deinem \"%1$s\"</string>
     <string name="shortcut_binding_update_title">Verknüpfen Sie \"Verknüpfung %1$s\"</string>
     <string name="shortcut_binding_update_description">Drücken Sie die erste, dann die zweite Taste, um eine Kombo auf Ihre \"%1$s \" zu binden</string>
-    <string name="tv_search_results">Spiele</string>
     <string name="tv_game_message_missing_gamepad">Controller sind zum Spielen erforderlich. Bitte eines verbinden.</string>
     <string name="game_interactory_busy">Warte, bis der Vorgang abgeschlossen ist</string>
     <string name="mobile_settings_help">Hilfe</string>
@@ -235,7 +226,6 @@
     <string name="first_launch_setup_not_now">Nicht jetzt</string>
     <string name="shader_filter_names_hd">HD-Modus</string>
     <string name="hd_mode_title">HD-Modus</string>
-    <string name="settings_description_tv_first_launch_setup">Öffnet die Einrichtung erneut: NeoBandit-Ordner, ROM-Ordner und Spielstände importieren</string>
     <string name="tv_setup_title">NeoBandit auf diesem Fernseher</string>
     <string name="tv_setup_app_folder_message">Dieser Fernseher hat keine Ordnerauswahl, daher verwendet NeoBandit einen eigenen Ordner. Kopiere deine Spiele in den Ordner der jeweiligen Konsole:</string>
     <string name="tv_setup_console_folder">konsole</string>
@@ -318,7 +308,6 @@
     <string name="downloads_message">NeoBandit lädt Emulator-Cores, Cover und Cheats herunter, wenn sie gebraucht werden. Du kannst sie jetzt herunterladen, über WLAN, damit keine mobilen Daten verbraucht werden.</string>
     <string name="downloads_covers">Cover für alle Spiele</string>
     <string name="downloads_all_cores">Alle Cores</string>
-    <string name="downloads_core_installed">Heruntergeladen</string>
     <string name="downloads_wifi_only">Nur über WLAN</string>
     <string name="downloads_action">Herunterladen</string>
     <string name="downloads_started">Wird im Hintergrund heruntergeladen. Mit \"Nur über WLAN\" wartet es auf eine WLAN-Verbindung.</string>
@@ -342,7 +331,6 @@
     <string name="data_saver_turn_on">Einschalten</string>
     <string name="data_saver_turn_off">Ausschalten</string>
     <string name="settings_title_video_filter_per_system">Videofilter pro System</string>
-    <string name="settings_description_video_filter_per_system">Einen anderen Videofilter für bestimmte Systeme wählen</string>
     <string name="downloads_section_included">In der App enthalten</string>
     <string name="downloads_section_downloaded">Heruntergeladen</string>
     <string name="downloads_section_available">Zum Herunterladen verfügbar</string>
@@ -351,7 +339,6 @@
     <string name="theme_dark">Dunkel</string>
     <string name="theme_black">Reines Schwarz (OLED)</string>
     <string name="theme_light">Hell</string>
-    <string name="setup_theme_message">Wähle ein dunkles oder helles Design oder folge der Einstellung deines Handys. Du kannst das später in den Einstellungen ändern.</string>
     <string name="update_mobile_data_message">Mobile Daten werden genutzt und der Datensparmodus ist an. Möchtest du das Update über mobile Daten herunterladen?</string>
     <string name="update_download_anyway">Herunterladen</string>
     <string name="video_filter_only_for_system">Nur für %1$s</string>
@@ -404,11 +391,7 @@
     <string name="cheats_credit">Cheats aus der Cheat-Datenbank von libretro, CC BY-SA 4.0. Manche Cheats werden erst nach einem Neustart des Spiels deaktiviert.</string>
     <string name="about_credits_cheats">Cheats: Cheat-Datenbank von libretro (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Cheats für alle Spiele</string>
-    <string name="downloads_cores">Emulator-Cores</string>
     <string name="downloads_cores_selected">%1$d von %2$d zum Herunterladen</string>
-    <string name="downloads_cores_all_installed">Alle heruntergeladen</string>
-    <string name="downloads_show_cores">Cores anzeigen</string>
-    <string name="downloads_hide_cores">Cores ausblenden</string>
     <string name="cheats_download_notification_title">Cheats werden heruntergeladen</string>
     <string name="cheats_download_notification_message">Die Cheats deiner Spiele werden heruntergeladen</string>
     <string name="cheats_download_result_title">Cheats heruntergeladen</string>

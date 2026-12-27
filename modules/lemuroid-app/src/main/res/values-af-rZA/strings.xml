@@ -69,7 +69,6 @@
     <string name="first_launch_setup_not_now">Nie nou nie</string>
     <string name="shader_filter_names_hd">HD-modus</string>
     <string name="hd_mode_title">HD-modus</string>
-    <string name="settings_description_tv_first_launch_setup">Maak die opstelling weer oop: NeoBandit-vouer, ROM-vouer en invoer van gestoorde speletjies</string>
     <string name="tv_setup_title">NeoBandit op hierdie TV</string>
     <string name="tv_setup_app_folder_message">Hierdie TV het geen vouerkieser nie, dus gebruik NeoBandit sy eie vouer. Kopieer jou speletjies na die vouer van elke konsole:</string>
     <string name="tv_setup_console_folder">konsole</string>
@@ -152,13 +151,11 @@
     <string name="discover">Ontdek</string>
     <string name="rescan">Skandeer weer</string>
     <string name="stop">Stop</string>
-    <string name="directory">Vouer</string>
     <string name="display_filter">Videofilter</string>
     <string name="ok">Goed</string>
     <string name="cancel">Kanselleer</string>
     <string name="settings">Instellings</string>
     <string name="save_sync">Stoorsinkronisering</string>
-    <string name="show_all">Wys alles</string>
     <string name="back">Terug</string>
     <string name="close">Maak toe</string>
     <string name="game_page_search_suggestion">Soek speletjies</string>
@@ -168,7 +165,6 @@
     <string name="settings_title_enable_touch_feedback">Vibreer by aanraking</string>
     <string name="settings_title_tilt_sensitivity">Sensitiwiteit van kantelsensor</string>
     <string name="settings_title_hd_quality">HD-moduskwaliteit</string>
-    <string name="settings_description_hd_quality">Stel die kwaliteit van HD-modus in</string>
     <string name="settings_title_immersive_mode">Meesleurende modus</string>
     <string name="settings_description_immersive_mode">Kleur die speletjie se agtergrond dinamies met die kleure op die skerm</string>
     <string name="settings_title_gamepad_settings">Fisiese beheerders</string>
@@ -259,19 +255,13 @@
     <string name="system_grid_details">%1$s speletjies</string>
     <string name="tv_folder_picker_title">Kies ROM-vouer</string>
     <string name="tv_folder_picker_action_choose">Kies</string>
-    <string name="tv_folder_picker_action_cancel">Kanselleer</string>
     <string name="tv_folder_storage_primary">Primêre berging</string>
     <string name="tv_folder_storage_secondary">Sekondêre berging %1$s</string>
     <string name="tv_folder_storage_title">Kies berging</string>
-    <string name="tv_home_section_favorites">Gunstelinge</string>
-    <string name="tv_home_section_recents">Onlangs</string>
-    <string name="tv_home_section_systems">Stelsels</string>
-    <string name="tv_home_section_settings">Instellings</string>
     <string name="gamepad_binding_update_title">Koppel \"RetroPad %1$s\"</string>
     <string name="gamepad_binding_update_description">Druk \'n knoppie op jou \"%1$s\"</string>
     <string name="shortcut_binding_update_title">Koppel \"Kortpad %1$s\"</string>
     <string name="shortcut_binding_update_description">Druk een knoppie, of twee knoppies na mekaar vir \'n kombinasie, op jou \"%1$s\"</string>
-    <string name="tv_search_results">Speletjies</string>
     <string name="tv_game_message_missing_gamepad">Jy het \'n beheerder nodig om te speel. Koppel asseblief een.</string>
     <string name="game_interactory_busy">Wag totdat die hangende bewerkings klaar is</string>
     <string name="mobile_settings_help">Hulp</string>
@@ -297,7 +287,6 @@
     <string name="downloads_message">NeoBandit laai emulatorkerns, omslae en kullerkodes af wanneer dit nodig is. Jy kan dit nou aflaai, oor Wi-Fi sodat mobiele data nie gebruik word nie.</string>
     <string name="downloads_covers">Omslae vir alle speletjies</string>
     <string name="downloads_all_cores">Alle kerne</string>
-    <string name="downloads_core_installed">Afgelaai</string>
     <string name="downloads_wifi_only">Slegs oor Wi-Fi</string>
     <string name="downloads_action">Laai af</string>
     <string name="downloads_started">Laai in die agtergrond af. Met \"Slegs oor Wi-Fi\" wag dit vir \'n Wi-Fi-verbinding.</string>
@@ -323,7 +312,6 @@
     <string name="data_saver_turn_on">Skakel aan</string>
     <string name="data_saver_turn_off">Skakel af</string>
     <string name="settings_title_video_filter_per_system">Videofilter per stelsel</string>
-    <string name="settings_description_video_filter_per_system">Kies \'n ander videofilter vir spesifieke stelsels</string>
     <string name="downloads_section_included">Ingesluit by die toep</string>
     <string name="downloads_section_downloaded">Afgelaai</string>
     <string name="downloads_section_available">Beskikbaar om af te laai</string>
@@ -332,7 +320,6 @@
     <string name="theme_dark">Donker</string>
     <string name="theme_black">Suiwer swart (OLED)</string>
     <string name="theme_light">Lig</string>
-    <string name="setup_theme_message">Kies \'n donker of ligte voorkoms, of volg jou foon se instelling. Jy kan dit later in Instellings verander.</string>
     <string name="update_mobile_data_message">Mobiele data word gebruik en Datatbespaarder is aan. Wil jy die opdatering oor mobiele data aflaai?</string>
     <string name="update_download_anyway">Laai af</string>
     <string name="video_filter_only_for_system">Net vir %1$s</string>
@@ -385,11 +372,7 @@
     <string name="cheats_credit">Kullerkodes uit libretro se kullerkode-databasis, CC BY-SA 4.0. Sommige kullerkodes skakel eers af nadat die speletjie herbegin is.</string>
     <string name="about_credits_cheats">Kullerkodes: libretro se kullerkode-databasis (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Kullerkodes vir alle speletjies</string>
-    <string name="downloads_cores">Emulatorkerns</string>
     <string name="downloads_cores_selected">%1$d van %2$d om af te laai</string>
-    <string name="downloads_cores_all_installed">Almal afgelaai</string>
-    <string name="downloads_show_cores">Wys kerns</string>
-    <string name="downloads_hide_cores">Versteek kerns</string>
     <string name="cheats_download_notification_title">Laai kullerkodes af</string>
     <string name="cheats_download_notification_message">Laai die kullerkodes vir jou speletjies af</string>
     <string name="cheats_download_result_title">Kullerkodes afgelaai</string>

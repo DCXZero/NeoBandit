@@ -16,6 +16,7 @@ import androidx.navigation.NavHostController
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.main.FirstLaunchSetup
 import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
+import com.swordfish.lemuroid.app.mobile.feature.main.goBack
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.MainFolderSetting
 import com.swordfish.lemuroid.app.tv.setup.TVSetupActivity
 import com.swordfish.lemuroid.app.tv.shared.TVHelper
@@ -92,7 +93,9 @@ private fun FactoryResetDialog(
             TextButton(
                 onClick = {
                     viewModel.resetAllSettings()
-                    navController.popBackStack(MainRoute.SETTINGS.route, false)
+                    onDismiss()
+                    // On a TV this page may have been opened on its own.
+                    navController.goBack(MainRoute.SETTINGS_ADVANCED)
                 },
             ) {
                 Text(text = stringResource(id = R.string.ok))

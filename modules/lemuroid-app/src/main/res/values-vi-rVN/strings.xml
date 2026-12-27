@@ -10,13 +10,11 @@
     <string name="discover">Khám phá</string>
     <string name="rescan">Quét lại</string>
     <string name="stop">Dừng</string>
-    <string name="directory">Thư mục</string>
     <string name="display_filter">Bộ lọc video</string>
     <string name="ok">OK</string>
     <string name="cancel">Hủy</string>
     <string name="settings">Cài đặt</string>
     <string name="save_sync">Đồng bộ và lưu lại</string>
-    <string name="show_all">Hiện tất cả</string>
     <string name="back">Trở lại</string>
     <string name="close">Đóng</string>
     <string name="game_page_search_suggestion">Tìm trò chơi</string>
@@ -26,7 +24,6 @@
     <string name="settings_title_enable_touch_feedback">Rung khi chạm</string>
     <string name="settings_title_tilt_sensitivity">Độ nhạy cảm biến nghiêng</string>
     <string name="settings_title_hd_quality">Chất lượng chế độ HD</string>
-    <string name="settings_description_hd_quality">Điều chỉnh chất lượng của chế độ HD</string>
     <string name="settings_title_gamepad_settings">Tay cầm vật lý</string>
     <string name="settings_description_gamepad_settings">Thiết lập gamepad và bàn phím bên ngoài</string>
     <string name="settings_retropad_button_name">RetroPad %1$s</string>
@@ -114,16 +111,10 @@
     <string name="system_grid_details">%1$s trò chơi</string>
     <string name="tv_folder_picker_title">Chọn thư mục chứa ROM</string>
     <string name="tv_folder_picker_action_choose">Chọn</string>
-    <string name="tv_folder_picker_action_cancel">Hủy</string>
     <string name="tv_folder_storage_primary">Kho lưu trữ chính</string>
     <string name="tv_folder_storage_secondary">Kho lưu trữ phụ %1$s</string>
     <string name="tv_folder_storage_title">Chọn kho lưu trữ</string>
-    <string name="tv_home_section_favorites">Yêu thích</string>
-    <string name="tv_home_section_recents">Gần đây</string>
-    <string name="tv_home_section_systems">Hệ thống</string>
-    <string name="tv_home_section_settings">Cài đặt</string>
     <string name="gamepad_binding_update_description">Nhấn một nút trên \"%1$s\" của bạn</string>
-    <string name="tv_search_results">Trò chơi</string>
     <string name="tv_game_message_missing_gamepad">Yêu cầu có gamepad để chơi. Vui lòng kết nối một cái.</string>
     <string name="game_interactory_busy">Hãy đợi các hoạt động đang chờ được hoàn tất</string>
     <string name="mobile_settings_help">Trợ giúp</string>
@@ -217,7 +208,6 @@
     <string name="first_launch_setup_not_now">Để sau</string>
     <string name="shader_filter_names_hd">Chế độ HD</string>
     <string name="hd_mode_title">Chế độ HD</string>
-    <string name="settings_description_tv_first_launch_setup">Mở lại phần thiết lập: thư mục NeoBandit, thư mục ROM và nhập dữ liệu lưu</string>
     <string name="tv_setup_title">NeoBandit trên TV này</string>
     <string name="tv_setup_app_folder_message">TV này không có công cụ chọn thư mục, nên NeoBandit dùng thư mục riêng. Hãy sao chép trò chơi vào thư mục của từng hệ máy:</string>
     <string name="tv_setup_console_folder">hệ máy</string>
@@ -316,7 +306,6 @@
     <string name="downloads_message">NeoBandit tải lõi giả lập, ảnh bìa và mã gian lận khi cần. Bạn có thể tải chúng ngay bây giờ, qua Wi-Fi để không dùng dữ liệu di động.</string>
     <string name="downloads_covers">Ảnh bìa cho mọi trò chơi</string>
     <string name="downloads_all_cores">Tất cả lõi</string>
-    <string name="downloads_core_installed">Đã tải</string>
     <string name="downloads_wifi_only">Chỉ qua Wi-Fi</string>
     <string name="downloads_action">Tải xuống</string>
     <string name="downloads_started">Đang tải trong nền. Với \"Chỉ qua Wi-Fi\", việc tải sẽ chờ kết nối Wi-Fi.</string>
@@ -340,7 +329,6 @@
     <string name="data_saver_turn_on">Bật</string>
     <string name="data_saver_turn_off">Tắt</string>
     <string name="settings_title_video_filter_per_system">Bộ lọc video theo hệ máy</string>
-    <string name="settings_description_video_filter_per_system">Chọn bộ lọc video khác cho một số hệ máy</string>
     <string name="downloads_section_included">Có sẵn trong ứng dụng</string>
     <string name="downloads_section_downloaded">Đã tải</string>
     <string name="downloads_section_available">Có thể tải xuống</string>
@@ -349,7 +337,6 @@
     <string name="theme_dark">Tối</string>
     <string name="theme_black">Đen tuyền (OLED)</string>
     <string name="theme_light">Sáng</string>
-    <string name="setup_theme_message">Chọn giao diện tối hoặc sáng, hoặc theo cài đặt của điện thoại. Bạn có thể thay đổi sau trong Cài đặt.</string>
     <string name="update_mobile_data_message">Đang dùng dữ liệu di động và Trình tiết kiệm dữ liệu đang bật. Bạn có muốn tải bản cập nhật bằng dữ liệu di động không?</string>
     <string name="update_download_anyway">Tải xuống</string>
     <string name="video_filter_only_for_system">Chỉ cho %1$s</string>
@@ -402,11 +389,7 @@
     <string name="cheats_credit">Mã gian lận từ cơ sở dữ liệu của libretro, CC BY-SA 4.0. Một số mã chỉ tắt sau khi khởi động lại trò chơi.</string>
     <string name="about_credits_cheats">Mã gian lận: cơ sở dữ liệu mã gian lận của libretro (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Mã gian lận cho mọi trò chơi</string>
-    <string name="downloads_cores">Lõi giả lập</string>
     <string name="downloads_cores_selected">Cần tải %1$d/%2$d</string>
-    <string name="downloads_cores_all_installed">Đã tải tất cả</string>
-    <string name="downloads_show_cores">Hiện lõi</string>
-    <string name="downloads_hide_cores">Ẩn lõi</string>
     <string name="cheats_download_notification_title">Đang tải mã gian lận</string>
     <string name="cheats_download_notification_message">Đang tải mã gian lận cho trò chơi của bạn</string>
     <string name="cheats_download_result_title">Đã tải mã gian lận</string>
