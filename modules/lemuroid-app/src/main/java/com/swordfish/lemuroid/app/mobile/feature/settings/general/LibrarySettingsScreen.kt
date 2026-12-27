@@ -55,20 +55,36 @@ fun LibrarySettingsScreen(
         }
 
     LemuroidSettingsPage(modifier = modifier) {
-        LemuroidCardSettingsGroup {
+        LemuroidCardSettingsGroup(
+            title = { Text(text = stringResource(id = R.string.settings_category_games_folders)) },
+        ) {
             if (scanInProgress) {
                 LemuroidSettingsMenuLink(
                     title = { Text(text = stringResource(id = R.string.stop)) },
+                    subtitle = { Text(text = stringResource(id = R.string.library_index_notification_title)) },
                     onClick = { LibraryIndexScheduler.cancelLibrarySync(context) },
                 )
             } else {
                 LemuroidSettingsMenuLink(
                     title = { Text(text = stringResource(id = R.string.rescan)) },
+                    subtitle = { Text(text = stringResource(id = R.string.settings_description_rescan)) },
                     onClick = { LibraryIndexScheduler.scheduleLibrarySync(context) },
                     enabled = !indexingInProgress,
                 )
             }
             RomsFolderSettings(enabled = !indexingInProgress, currentCustomFolderName = currentDirectoryName)
+            LemuroidSettingsMenuLink(
+                title = { Text(text = stringResource(id = R.string.settings_title_display_bios_info)) },
+                subtitle = {
+                    Text(text = stringResource(id = R.string.settings_description_display_bios_info))
+                },
+                enabled = !indexingInProgress,
+                onClick = { navController.navigateToRoute(MainRoute.SETTINGS_BIOS) },
+            )
+        }
+        LemuroidCardSettingsGroup(
+            title = { Text(text = stringResource(id = R.string.settings_category_downloads)) },
+        ) {
             DownloadsSetting(navController)
             LemuroidSettingsSwitch(
                 state = booleanPreferenceState(DownloadSettings.PREF_WIFI_ONLY, DownloadSettings.DEFAULT_WIFI_ONLY),
@@ -79,14 +95,6 @@ fun LibrarySettingsScreen(
                     LibraryIndexScheduler.cancelCoreUpdate(context.applicationContext)
                     LibraryIndexScheduler.scheduleCoreUpdate(context.applicationContext)
                 },
-            )
-            LemuroidSettingsMenuLink(
-                title = { Text(text = stringResource(id = R.string.settings_title_display_bios_info)) },
-                subtitle = {
-                    Text(text = stringResource(id = R.string.settings_description_display_bios_info))
-                },
-                enabled = !indexingInProgress,
-                onClick = { navController.navigateToRoute(MainRoute.SETTINGS_BIOS) },
             )
         }
         LemuroidCardSettingsGroup(

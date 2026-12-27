@@ -43,7 +43,6 @@
     <string name="settings_title_reset_settings">Tehdasasetusten palautus</string>
     <string name="settings_description_reset_settings">Nollaa NeoBandit tehdasasetuksiinsa</string>
     <string name="settings_title_advanced_settings">Edistyneet asetukset</string>
-    <string name="settings_description_advanced_settings">Näytä lisäasetukset</string>
     <string name="settings_title_low_latency_audio">Suosi alhaisen latenssin ääntä</string>
     <string name="settings_description_low_latency_audio">Vähentää äänilatenssia tuetuissa laitteissa; voi lisätä ääniglitches</string>
     <string name="settings_title_enable_rumble">Kelaa</string>
@@ -225,7 +224,7 @@
     <string name="import_covers_result">RetroArchista tuotiin %1$d kansikuvaa.</string>
     <string name="import_covers_failed">RetroArchin thumbnails-kansiota ei löytynyt, tai NeoBandit-kansiota ei ole asetettu.</string>
     <string name="first_launch_setup_title">Tervetuloa NeoBanditiin</string>
-    <string name="first_launch_setup_message">Määritä muutama asia ennen aloittamista. Voit avata tämän uudelleen kohdasta Asetukset > Yleiset > Edistyneet asetukset.</string>
+    <string name="first_launch_setup_message">Määritä muutama asia ennen aloittamista. Voit avata tämän uudelleen kohdasta Asetukset > Edistyneet asetukset.</string>
     <string name="first_launch_setup_step_done">Valmis</string>
     <string name="first_launch_setup_not_now">Ei nyt</string>
     <string name="shader_filter_names_hd">HD-tila</string>
@@ -533,6 +532,9 @@
     <string name="title_all_games">Kaikki pelit</string>
     <string name="settings_category_start">Kun sovellus käynnistyy</string>
     <string name="settings_category_updates">Päivitykset</string>
+    <string name="settings_category_games_folders">Pelikansiot</string>
+    <string name="settings_category_downloads">Lataukset</string>
+    <string name="settings_description_rescan">Etsi uusia pelejä</string>
     <string name="settings_category_artwork">Kuvat</string>
     <string name="settings_category_other_emulators">Muista emulaattoreista</string>
     <string name="settings_category_picture">Kuva</string>

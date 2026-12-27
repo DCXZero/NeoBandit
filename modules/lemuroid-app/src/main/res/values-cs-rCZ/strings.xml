@@ -43,7 +43,6 @@
     <string name="settings_title_reset_settings">Obnovení továrního nastavení</string>
     <string name="settings_description_reset_settings">Resetovat NeoBandit do továrního nastavení</string>
     <string name="settings_title_advanced_settings">Pokročilé nastavení</string>
-    <string name="settings_description_advanced_settings">Zobrazit pokročilé nastavení</string>
     <string name="settings_title_low_latency_audio">Preferovat zvuk s nízkou latencí</string>
     <string name="settings_description_low_latency_audio">Snížit latenci zvuku na podporovaných zařízeních; může způsobit nepříjemné zvuky</string>
     <string name="settings_title_enable_rumble">Vibrace</string>
@@ -230,7 +229,7 @@
     <string name="import_covers_result">Z RetroArch bylo importováno obalů: %1$d.</string>
     <string name="import_covers_failed">Složka thumbnails aplikace RetroArch nebyla nalezena, nebo složka NeoBandit není nastavená.</string>
     <string name="first_launch_setup_title">Vítejte v NeoBandit</string>
-    <string name="first_launch_setup_message">Před začátkem nastavte pár věcí. Znovu to můžete otevřít v Nastavení > Obecné > Pokročilé nastavení.</string>
+    <string name="first_launch_setup_message">Před začátkem nastavte pár věcí. Znovu to můžete otevřít v Nastavení > Pokročilé nastavení.</string>
     <string name="first_launch_setup_step_done">Hotovo</string>
     <string name="first_launch_setup_not_now">Teď ne</string>
     <string name="shader_filter_names_hd">Režim HD</string>
@@ -538,6 +537,9 @@
     <string name="title_all_games">Všechny hry</string>
     <string name="settings_category_start">Při spuštění aplikace</string>
     <string name="settings_category_updates">Aktualizace</string>
+    <string name="settings_category_games_folders">Složky s hrami</string>
+    <string name="settings_category_downloads">Stažené</string>
+    <string name="settings_description_rescan">Vyhledat nové hry</string>
     <string name="settings_category_artwork">Obrázky</string>
     <string name="settings_category_other_emulators">Z jiných emulátorů</string>
     <string name="settings_category_picture">Obraz</string>

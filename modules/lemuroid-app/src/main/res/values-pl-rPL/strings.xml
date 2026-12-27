@@ -43,7 +43,6 @@
     <string name="settings_title_reset_settings">Przywróć ustawienia fabryczne</string>
     <string name="settings_description_reset_settings">Zresetuj NeoBandit do ustawień fabrycznych</string>
     <string name="settings_title_advanced_settings">Ustawienia zaawansowane</string>
-    <string name="settings_description_advanced_settings">Wyświetl ustawienia zaawansowane</string>
     <string name="settings_title_low_latency_audio">Preferuj dźwięk o niskim opóźnieniu</string>
     <string name="settings_description_low_latency_audio">Zmniejsza opóźnienie dźwięku na obsługiwanych urządzeniach; może zwiększyć występowanie błędów dźwięku</string>
     <string name="settings_title_enable_rumble">Wibracje</string>
@@ -231,7 +230,7 @@
     <string name="import_covers_result">Zaimportowano okładki z RetroArch: %1$d.</string>
     <string name="import_covers_failed">Nie znaleziono folderu thumbnails RetroArch lub folder NeoBandit nie jest ustawiony.</string>
     <string name="first_launch_setup_title">Witaj w NeoBandit</string>
-    <string name="first_launch_setup_message">Ustaw kilka rzeczy przed rozpoczęciem. Możesz to później ponownie otworzyć w Ustawienia > Ogólne > Ustawienia zaawansowane.</string>
+    <string name="first_launch_setup_message">Ustaw kilka rzeczy przed rozpoczęciem. Możesz to później ponownie otworzyć w Ustawienia > Ustawienia zaawansowane.</string>
     <string name="first_launch_setup_step_done">Gotowe</string>
     <string name="first_launch_setup_not_now">Nie teraz</string>
     <string name="shader_filter_names_hd">Tryb HD</string>
@@ -539,6 +538,9 @@
     <string name="title_all_games">Wszystkie gry</string>
     <string name="settings_category_start">Przy uruchomieniu aplikacji</string>
     <string name="settings_category_updates">Aktualizacje</string>
+    <string name="settings_category_games_folders">Foldery z grami</string>
+    <string name="settings_category_downloads">Pobrane</string>
+    <string name="settings_description_rescan">Wyszukaj nowe gry</string>
     <string name="settings_category_artwork">Obrazy</string>
     <string name="settings_category_other_emulators">Z innych emulatorów</string>
     <string name="settings_category_picture">Obraz</string>

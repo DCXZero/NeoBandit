@@ -43,7 +43,6 @@
     <string name="settings_title_reset_settings">Fabrieksinstellingen herstellen</string>
     <string name="settings_description_reset_settings">NeoBandit terugzetten naar fabrieksinstellingen</string>
     <string name="settings_title_advanced_settings">Geavanceerde instellingen</string>
-    <string name="settings_description_advanced_settings">Geavanceerde en experimentele instellingen</string>
     <string name="settings_title_low_latency_audio">Audio met lage latentie</string>
     <string name="settings_description_low_latency_audio">Vermindert audiovertraging op ondersteunde apparaten, maar kan zorgen voor audio-glitches</string>
     <string name="settings_title_enable_rumble">Trilling</string>
@@ -233,7 +232,7 @@
     <string name="import_covers_result">%1$d hoesjes geïmporteerd uit RetroArch.</string>
     <string name="import_covers_failed">De thumbnails-map van RetroArch is niet gevonden, of de NeoBandit-map is niet ingesteld.</string>
     <string name="first_launch_setup_title">Welkom bij NeoBandit</string>
-    <string name="first_launch_setup_message">Stel een paar dingen in voordat je begint. Je kunt dit later opnieuw openen via Instellingen > Algemeen > Geavanceerde instellingen.</string>
+    <string name="first_launch_setup_message">Stel een paar dingen in voordat je begint. Je kunt dit later opnieuw openen via Instellingen > Geavanceerde instellingen.</string>
     <string name="first_launch_setup_step_done">Klaar</string>
     <string name="first_launch_setup_not_now">Niet nu</string>
     <string name="shader_filter_names_hd">HD-modus</string>
@@ -537,6 +536,9 @@
     <string name="title_all_games">Alle games</string>
     <string name="settings_category_start">Als de app start</string>
     <string name="settings_category_updates">Updates</string>
+    <string name="settings_category_games_folders">Gamemappen</string>
+    <string name="settings_category_downloads">Downloads</string>
+    <string name="settings_description_rescan">Nieuwe games zoeken</string>
     <string name="settings_category_artwork">Afbeeldingen</string>
     <string name="settings_category_other_emulators">Van andere emulators</string>
     <string name="settings_category_picture">Beeld</string>

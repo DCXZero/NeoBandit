@@ -32,7 +32,9 @@ fun ControlsSettingsScreen(
 ) {
     val isTV = rememberIsTV()
     LemuroidSettingsPage(modifier = modifier) {
-        LemuroidCardSettingsGroup {
+        LemuroidCardSettingsGroup(
+            title = { Text(text = stringResource(id = R.string.settings_category_general)) },
+        ) {
             LemuroidSettingsMenuLink(
                 title = { Text(text = stringResource(id = R.string.settings_title_gamepad_settings)) },
                 subtitle = {

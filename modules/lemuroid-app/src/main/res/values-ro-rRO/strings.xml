@@ -43,7 +43,6 @@
     <string name="settings_title_reset_settings">Resetare la valorile din fabrică</string>
     <string name="settings_description_reset_settings">Resetați NeoBandit la setările sale din fabrică</string>
     <string name="settings_title_advanced_settings">Setări avansate</string>
-    <string name="settings_description_advanced_settings">Afișează setările avansate</string>
     <string name="settings_title_low_latency_audio">Preferă audio cu latență mică</string>
     <string name="settings_description_low_latency_audio">Reduceți latența audio pe dispozitivele acceptate; poate crește numărul de glitch-uri</string>
     <string name="settings_title_enable_rumble">Vibrație de Controler</string>
@@ -219,7 +218,7 @@
     <string name="import_covers_result">Au fost importate %1$d coperți din RetroArch.</string>
     <string name="import_covers_failed">Dosarul thumbnails al RetroArch nu a fost găsit sau dosarul NeoBandit nu este configurat.</string>
     <string name="first_launch_setup_title">Bun venit în NeoBandit</string>
-    <string name="first_launch_setup_message">Configurează câteva lucruri înainte să începi. Poți redeschide asta din Setări > Setări generale > Setări avansate.</string>
+    <string name="first_launch_setup_message">Configurează câteva lucruri înainte să începi. Poți redeschide asta din Setări > Setări avansate.</string>
     <string name="first_launch_setup_step_done">Gata</string>
     <string name="first_launch_setup_not_now">Nu acum</string>
     <string name="shader_filter_names_hd">Mod HD</string>
@@ -526,6 +525,9 @@
     <string name="title_all_games">Toate jocurile</string>
     <string name="settings_category_start">La pornirea aplicației</string>
     <string name="settings_category_updates">Actualizări</string>
+    <string name="settings_category_games_folders">Dosare de jocuri</string>
+    <string name="settings_category_downloads">Descărcări</string>
+    <string name="settings_description_rescan">Caută jocuri noi</string>
     <string name="settings_category_artwork">Imagini</string>
     <string name="settings_category_other_emulators">Din alte emulatoare</string>
     <string name="settings_category_picture">Imagine</string>

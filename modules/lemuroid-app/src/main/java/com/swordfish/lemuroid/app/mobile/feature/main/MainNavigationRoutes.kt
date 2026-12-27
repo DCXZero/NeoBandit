@@ -102,18 +102,12 @@ enum class MainRoute(
     SETTINGS_ADVANCED(
         route = "settings/advanced",
         titleId = R.string.settings_title_advanced_settings,
-        parent = SETTINGS_GENERAL,
+        parent = SETTINGS,
         showBottomNavigation = false,
     ),
     SETTINGS_CORES(
         route = "settings/cores",
         titleId = R.string.settings_title_core_settings,
-        parent = SETTINGS_GAMES,
-        showBottomNavigation = false,
-    ),
-    SETTINGS_FAST_FORWARD(
-        route = "settings/fastforward",
-        titleId = R.string.settings_category_fast_forward,
         parent = SETTINGS_GAMES,
         showBottomNavigation = false,
     ),

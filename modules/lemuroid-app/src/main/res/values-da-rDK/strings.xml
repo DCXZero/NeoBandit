@@ -43,7 +43,6 @@
     <string name="settings_title_reset_settings">Gendan fabriksindstillinger</string>
     <string name="settings_description_reset_settings">Nulstil NeoBandit til fabriksindstillinger</string>
     <string name="settings_title_advanced_settings">Avancerede Indstillinger</string>
-    <string name="settings_description_advanced_settings">Vis avancerede indstillinger</string>
     <string name="settings_title_low_latency_audio">Foretræk low-latency lyd</string>
     <string name="settings_description_low_latency_audio">Reducer latency på understøttede enheder; kan øge antallet af lydfejl</string>
     <string name="settings_title_enable_rumble">Rumble</string>
@@ -231,7 +230,7 @@
     <string name="import_covers_result">%1$d covers importeret fra RetroArch.</string>
     <string name="import_covers_failed">RetroArchs thumbnails-mappe blev ikke fundet, eller NeoBandit-mappen er ikke konfigureret.</string>
     <string name="first_launch_setup_title">Velkommen til NeoBandit</string>
-    <string name="first_launch_setup_message">Indstil et par ting, før du går i gang. Du kan åbne dette igen under Indstillinger > Generelt > Avancerede Indstillinger.</string>
+    <string name="first_launch_setup_message">Indstil et par ting, før du går i gang. Du kan åbne dette igen under Indstillinger > Avancerede Indstillinger.</string>
     <string name="first_launch_setup_step_done">Færdig</string>
     <string name="first_launch_setup_not_now">Ikke nu</string>
     <string name="shader_filter_names_hd">HD-tilstand</string>
@@ -537,6 +536,9 @@
     <string name="title_all_games">Alle spil</string>
     <string name="settings_category_start">Når appen starter</string>
     <string name="settings_category_updates">Opdateringer</string>
+    <string name="settings_category_games_folders">Spilmapper</string>
+    <string name="settings_category_downloads">Overførsler</string>
+    <string name="settings_description_rescan">Søg efter nye spil</string>
     <string name="settings_category_artwork">Billeder</string>
     <string name="settings_category_other_emulators">Fra andre emulatorer</string>
     <string name="settings_category_picture">Billede</string>

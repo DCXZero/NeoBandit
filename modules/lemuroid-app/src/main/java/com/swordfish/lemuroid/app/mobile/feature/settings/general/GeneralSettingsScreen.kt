@@ -109,15 +109,6 @@ fun GeneralSettingsScreen(
                 )
             }
         }
-        LemuroidCardSettingsGroup {
-            LemuroidSettingsMenuLink(
-                title = { Text(text = stringResource(id = R.string.settings_title_advanced_settings)) },
-                subtitle = {
-                    Text(text = stringResource(id = R.string.settings_description_advanced_settings))
-                },
-                onClick = { navController.navigateToRoute(MainRoute.SETTINGS_ADVANCED) },
-            )
-        }
     }
 }
 

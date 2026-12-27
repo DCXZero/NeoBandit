@@ -41,7 +41,6 @@
     <string name="settings_title_reset_settings">重設所有資料</string>
     <string name="settings_description_reset_settings">將 NeoBandit 重置為出廠設置</string>
     <string name="settings_title_advanced_settings">進階設定</string>
-    <string name="settings_description_advanced_settings">顯示進階設定</string>
     <string name="settings_title_low_latency_audio">偏好低延遲音頻</string>
     <string name="settings_description_low_latency_audio">在支持的設備上減少音頻延遲，可能會增加音頻閃爍</string>
     <string name="settings_title_enable_rumble">震動</string>
@@ -214,7 +213,7 @@
     <string name="import_covers_result">已從 RetroArch 匯入 %1$d 個封面。</string>
     <string name="import_covers_failed">找不到 RetroArch 的 thumbnails 資料夾，或尚未設定 NeoBandit 資料夾。</string>
     <string name="first_launch_setup_title">歡迎使用 NeoBandit</string>
-    <string name="first_launch_setup_message">開始前先完成幾項設定。之後可以在「設定 > 一般設定 > 進階設定」中再次開啟。</string>
+    <string name="first_launch_setup_message">開始前先完成幾項設定。之後可以在「設定 > 進階設定」中再次開啟。</string>
     <string name="first_launch_setup_step_done">已完成</string>
     <string name="first_launch_setup_not_now">暫時不要</string>
     <string name="shader_filter_names_hd">高畫質模式</string>
@@ -533,6 +532,9 @@
     <string name="title_all_games">所有遊戲</string>
     <string name="settings_category_start">應用程式啟動時</string>
     <string name="settings_category_updates">更新</string>
+    <string name="settings_category_games_folders">遊戲資料夾</string>
+    <string name="settings_category_downloads">下載</string>
+    <string name="settings_description_rescan">尋找新遊戲</string>
     <string name="settings_category_artwork">圖片素材</string>
     <string name="settings_category_other_emulators">來自其他模擬器</string>
     <string name="settings_category_picture">畫面</string>

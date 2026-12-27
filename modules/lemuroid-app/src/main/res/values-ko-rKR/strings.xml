@@ -43,7 +43,6 @@
     <string name="settings_title_reset_settings">설정 초기화</string>
     <string name="settings_description_reset_settings">NeoBandit을 초기 설정으로 되돌립니다</string>
     <string name="settings_title_advanced_settings">고급 설정</string>
-    <string name="settings_description_advanced_settings">고급 설정 표시</string>
     <string name="settings_title_low_latency_audio">저지연 오디오 선호</string>
     <string name="settings_description_low_latency_audio">지원되는 기기에서 오디오 레이턴시를 줄입니다. 오디오 문제가 발생할 수 있습니다</string>
     <string name="settings_title_enable_rumble">진동</string>
@@ -233,7 +232,7 @@
     <string name="import_covers_result">RetroArch에서 커버 이미지 %1$d개를 가져왔습니다.</string>
     <string name="import_covers_failed">RetroArch의 thumbnails 폴더를 찾을 수 없거나 NeoBandit 폴더가 설정되지 않았습니다.</string>
     <string name="first_launch_setup_title">NeoBandit에 오신 것을 환영합니다</string>
-    <string name="first_launch_setup_message">시작하기 전에 몇 가지를 설정하세요. 나중에 설정 > 일반 > 고급 설정에서 다시 열 수 있습니다.</string>
+    <string name="first_launch_setup_message">시작하기 전에 몇 가지를 설정하세요. 나중에 설정 > 고급 설정에서 다시 열 수 있습니다.</string>
     <string name="first_launch_setup_step_done">완료</string>
     <string name="first_launch_setup_not_now">나중에</string>
     <string name="shader_filter_names_hd">HD 모드</string>
@@ -536,6 +535,9 @@
     <string name="title_all_games">모든 게임</string>
     <string name="settings_category_start">앱을 시작할 때</string>
     <string name="settings_category_updates">업데이트</string>
+    <string name="settings_category_games_folders">게임 폴더</string>
+    <string name="settings_category_downloads">다운로드</string>
+    <string name="settings_description_rescan">새 게임을 찾습니다</string>
     <string name="settings_category_artwork">아트워크</string>
     <string name="settings_category_other_emulators">다른 에뮬레이터에서</string>
     <string name="settings_category_picture">화면</string>

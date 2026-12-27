@@ -89,7 +89,7 @@
     <string name="import_covers_result">Imported %1$d covers from RetroArch.</string>
     <string name="import_covers_failed">Could not find RetroArch\'s thumbnails folder, or the NeoBandit folder isn\'t set up.</string>
     <string name="first_launch_setup_title">Welcome to NeoBandit</string>
-    <string name="first_launch_setup_message">Set up a few things before you start. You can open this again from Settings > General > Advanced settings.</string>
+    <string name="first_launch_setup_message">Set up a few things before you start. You can open this again from Settings > Advanced settings.</string>
     <string name="first_launch_setup_step_done">Done</string>
     <string name="first_launch_setup_not_now">Not now</string>
     <string name="shader_filter_names_hd">HD mode</string>
@@ -166,7 +166,6 @@
     <string name="settings_description_reset_settings">Reset NeoBandit to its factory settings</string>
 
     <string name="settings_title_advanced_settings">Advanced settings</string>
-    <string name="settings_description_advanced_settings">Display advanced settings</string>
     <string name="settings_title_low_latency_audio">Prefer low-latency audio</string>
     <string name="settings_description_low_latency_audio">Reduce audio latency on supported devices; might increase audio glitches</string>
 
@@ -588,6 +587,9 @@
     <string name="title_all_games">All games</string>
     <string name="settings_category_start">When the app starts</string>
     <string name="settings_category_updates">Updates</string>
+    <string name="settings_category_games_folders">Games folders</string>
+    <string name="settings_category_downloads">Downloads</string>
+    <string name="settings_description_rescan">Look for new games</string>
     <string name="settings_category_artwork">Artwork</string>
     <string name="settings_category_other_emulators">From other emulators</string>
     <string name="settings_category_picture">Picture</string>

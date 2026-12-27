@@ -43,7 +43,6 @@
     <string name="settings_title_reset_settings">Сбросить настройки</string>
     <string name="settings_description_reset_settings">Сброс настроек NeoBandit к начальным значениям</string>
     <string name="settings_title_advanced_settings">Дополнительные настройки</string>
-    <string name="settings_description_advanced_settings">Показать дополнительные параметры</string>
     <string name="settings_title_low_latency_audio">Звук с низкой задержкой</string>
     <string name="settings_description_low_latency_audio">Снижает задержку звука на поддерживаемых устройствах; может увеличить искажения звука</string>
     <string name="settings_title_enable_rumble">Вибрация</string>
@@ -233,7 +232,7 @@
     <string name="import_covers_result">Импортировано обложек из RetroArch: %1$d.</string>
     <string name="import_covers_failed">Не найдена папка thumbnails RetroArch, или папка NeoBandit не настроена.</string>
     <string name="first_launch_setup_title">Добро пожаловать в NeoBandit</string>
-    <string name="first_launch_setup_message">Настройте несколько вещей перед началом. Этот экран можно снова открыть в разделе Настройки > Общие > Дополнительные настройки.</string>
+    <string name="first_launch_setup_message">Настройте несколько вещей перед началом. Этот экран можно снова открыть в разделе Настройки > Дополнительные настройки.</string>
     <string name="first_launch_setup_step_done">Готово</string>
     <string name="first_launch_setup_not_now">Не сейчас</string>
     <string name="shader_filter_names_hd">HD-режим</string>
@@ -539,6 +538,9 @@
     <string name="title_all_games">Все игры</string>
     <string name="settings_category_start">При запуске приложения</string>
     <string name="settings_category_updates">Обновления</string>
+    <string name="settings_category_games_folders">Папки с играми</string>
+    <string name="settings_category_downloads">Загрузки</string>
+    <string name="settings_description_rescan">Найти новые игры</string>
     <string name="settings_category_artwork">Изображения</string>
     <string name="settings_category_other_emulators">Из других эмуляторов</string>
     <string name="settings_category_picture">Картинка</string>

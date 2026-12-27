@@ -95,7 +95,7 @@
     <string name="import_covers_result">%1$d borító importálva a RetroArchból.</string>
     <string name="import_covers_failed">Nem található a RetroArch thumbnails mappája, vagy nincs beállítva a NeoBandit mappa.</string>
     <string name="first_launch_setup_title">Üdvözöl a NeoBandit</string>
-    <string name="first_launch_setup_message">Indulás előtt állíts be néhány dolgot. Ezt később újra megnyithatod a Beállítások > Általános > Speciális beállítások menüben.</string>
+    <string name="first_launch_setup_message">Indulás előtt állíts be néhány dolgot. Ezt később újra megnyithatod a Beállítások > Speciális beállítások menüben.</string>
     <string name="first_launch_setup_step_done">Kész</string>
     <string name="first_launch_setup_not_now">Most nem</string>
     <string name="shader_filter_names_hd">HD mód</string>
@@ -187,7 +187,6 @@
     <string name="settings_title_reset_settings">Gyári visszaállítás</string>
     <string name="settings_description_reset_settings">A NeoBandit visszaállítása a gyári beállításokra</string>
     <string name="settings_title_advanced_settings">Speciális beállítások</string>
-    <string name="settings_description_advanced_settings">Speciális beállítások megjelenítése</string>
     <string name="settings_title_low_latency_audio">Alacsony késleltetésű hang előnyben</string>
     <string name="settings_description_low_latency_audio">Csökkenti a hang késleltetését a támogatott eszközökön; több hanghibát okozhat</string>
     <string name="settings_title_enable_rumble">Rezgés</string>
@@ -518,6 +517,9 @@
     <string name="title_all_games">Minden játék</string>
     <string name="settings_category_start">Az alkalmazás indulásakor</string>
     <string name="settings_category_updates">Frissítések</string>
+    <string name="settings_category_games_folders">Játékmappák</string>
+    <string name="settings_category_downloads">Letöltések</string>
+    <string name="settings_description_rescan">Új játékok keresése</string>
     <string name="settings_category_artwork">Képek</string>
     <string name="settings_category_other_emulators">Más emulátorokból</string>
     <string name="settings_category_picture">Kép</string>

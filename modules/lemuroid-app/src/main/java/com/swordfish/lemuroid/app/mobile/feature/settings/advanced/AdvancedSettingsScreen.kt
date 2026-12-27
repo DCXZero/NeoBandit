@@ -48,9 +48,7 @@ private fun GeneralSettings(
     val factoryResetDialogState = remember { mutableStateOf(false) }
     val context = LocalContext.current
 
-    LemuroidCardSettingsGroup(
-        title = { Text(text = stringResource(id = R.string.settings_category_general)) },
-    ) {
+    LemuroidCardSettingsGroup {
         LemuroidSettingsSwitch(
             state = booleanPreferenceState(R.string.pref_key_low_latency_audio, false),
             title = { Text(text = stringResource(id = R.string.settings_title_low_latency_audio)) },

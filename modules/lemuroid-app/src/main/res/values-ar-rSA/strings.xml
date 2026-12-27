@@ -43,7 +43,6 @@
     <string name="settings_title_reset_settings">إعادة تعيين جميع الإعدادات</string>
     <string name="settings_description_reset_settings">إعادة تعيين NeoBandit إلى إعدادات المصنع</string>
     <string name="settings_title_advanced_settings">إعدادات متقدمة</string>
-    <string name="settings_description_advanced_settings">عرض الإعدادات المتقدمة</string>
     <string name="settings_title_low_latency_audio">تفضيل صوت مباشر</string>
     <string name="settings_description_low_latency_audio">تقليل تأخير الصوت على الأجهزة المدعومة، قد يؤدي ذلك إلى زيادة اخطاء في الصوت</string>
     <string name="settings_title_enable_rumble">الاهتزاز</string>
@@ -230,7 +229,7 @@
     <string name="import_covers_result">تم استيراد %1$d غلافًا من RetroArch.</string>
     <string name="import_covers_failed">تعذر العثور على مجلد thumbnails في RetroArch، أو لم يتم إعداد مجلد NeoBandit.</string>
     <string name="first_launch_setup_title">مرحبًا بك في NeoBandit</string>
-    <string name="first_launch_setup_message">اضبط بعض الأمور قبل أن تبدأ. يمكنك فتح هذا مرة أخرى من الإعدادات > عام > إعدادات متقدمة.</string>
+    <string name="first_launch_setup_message">اضبط بعض الأمور قبل أن تبدأ. يمكنك فتح هذا مرة أخرى من الإعدادات > إعدادات متقدمة.</string>
     <string name="first_launch_setup_step_done">تم</string>
     <string name="first_launch_setup_not_now">ليس الآن</string>
     <string name="shader_filter_names_hd">وضع HD</string>
@@ -540,6 +539,9 @@
     <string name="title_all_games">كل الألعاب</string>
     <string name="settings_category_start">عند بدء التطبيق</string>
     <string name="settings_category_updates">التحديثات</string>
+    <string name="settings_category_games_folders">مجلدات الألعاب</string>
+    <string name="settings_category_downloads">التنزيلات</string>
+    <string name="settings_description_rescan">البحث عن ألعاب جديدة</string>
     <string name="settings_category_artwork">الصور الفنية</string>
     <string name="settings_category_other_emulators">من محاكيات أخرى</string>
     <string name="settings_category_picture">الصورة</string>

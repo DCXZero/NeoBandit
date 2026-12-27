@@ -43,7 +43,6 @@
     <string name="settings_title_reset_settings">Επαναφορά εργοστασιακών ρυθμίσεων</string>
     <string name="settings_description_reset_settings">Επαναφορά του NeoBandit στις εργοστασιακές του ρυθμίσεις</string>
     <string name="settings_title_advanced_settings">Σύνθετες ρυθμίσεις</string>
-    <string name="settings_description_advanced_settings">Εμφάνιση σύνθετων ρυθμίσεων</string>
     <string name="settings_title_low_latency_audio">Προτιμήστε low-latency ήχο</string>
     <string name="settings_description_low_latency_audio">Μείωση καθυστέρησης ήχου σε υποστηριζόμενες συσκευές; μπορεί να αυξήσει τα glitches στον ήχο</string>
     <string name="settings_title_enable_rumble">Δόνηση</string>
@@ -231,7 +230,7 @@
     <string name="import_covers_result">Εισήχθησαν %1$d εξώφυλλα από το RetroArch.</string>
     <string name="import_covers_failed">Δεν βρέθηκε ο φάκελος thumbnails του RetroArch ή ο φάκελος NeoBandit δεν έχει ρυθμιστεί.</string>
     <string name="first_launch_setup_title">Καλώς ήρθατε στο NeoBandit</string>
-    <string name="first_launch_setup_message">Ρυθμίστε μερικά πράγματα πριν ξεκινήσετε. Μπορείτε να το ανοίξετε ξανά από Ρυθμίσεις > Γενικά > Σύνθετες ρυθμίσεις.</string>
+    <string name="first_launch_setup_message">Ρυθμίστε μερικά πράγματα πριν ξεκινήσετε. Μπορείτε να το ανοίξετε ξανά από Ρυθμίσεις > Σύνθετες ρυθμίσεις.</string>
     <string name="first_launch_setup_step_done">Ολοκληρώθηκε</string>
     <string name="first_launch_setup_not_now">Όχι τώρα</string>
     <string name="shader_filter_names_hd">Λειτουργία HD</string>
@@ -537,6 +536,9 @@
     <string name="title_all_games">Όλα τα παιχνίδια</string>
     <string name="settings_category_start">Κατά την εκκίνηση της εφαρμογής</string>
     <string name="settings_category_updates">Ενημερώσεις</string>
+    <string name="settings_category_games_folders">Φάκελοι παιχνιδιών</string>
+    <string name="settings_category_downloads">Λήψεις</string>
+    <string name="settings_description_rescan">Αναζήτηση για νέα παιχνίδια</string>
     <string name="settings_category_artwork">Εικόνες</string>
     <string name="settings_category_other_emulators">Από άλλους εξομοιωτές</string>
     <string name="settings_category_picture">Εικόνα</string>

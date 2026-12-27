@@ -43,7 +43,6 @@
     <string name="settings_title_reset_settings">Fabrika ayarlarına sıfırla</string>
     <string name="settings_description_reset_settings">NeoBandit\'i fabrika ayarlarına sıfırla</string>
     <string name="settings_title_advanced_settings">Gelişmiş Ayarlar</string>
-    <string name="settings_description_advanced_settings">Gelişmiş ayarları göster</string>
     <string name="settings_title_low_latency_audio">Düşük gecikmeli sesi tercih et</string>
     <string name="settings_description_low_latency_audio">Desteklenen cihazlarda ses gecikmesini azaltır ancak ses sorunları artabilir</string>
     <string name="settings_title_enable_rumble">Titreşim</string>
@@ -232,7 +231,7 @@ $SYSTEMS.
     <string name="import_covers_result">RetroArch\'tan %1$d kapak görseli içe aktarıldı.</string>
     <string name="import_covers_failed">RetroArch\'ın thumbnails klasörü bulunamadı veya NeoBandit klasörü ayarlanmadı.</string>
     <string name="first_launch_setup_title">NeoBandit\'e hoş geldiniz</string>
-    <string name="first_launch_setup_message">Başlamadan önce birkaç şeyi ayarlayın. Bunu daha sonra Ayarlar > Genel > Gelişmiş Ayarlar\'dan yeniden açabilirsiniz.</string>
+    <string name="first_launch_setup_message">Başlamadan önce birkaç şeyi ayarlayın. Bunu daha sonra Ayarlar > Gelişmiş Ayarlar\'dan yeniden açabilirsiniz.</string>
     <string name="first_launch_setup_step_done">Tamamlandı</string>
     <string name="first_launch_setup_not_now">Şimdi değil</string>
     <string name="shader_filter_names_hd">HD modu</string>
@@ -538,6 +537,9 @@ $SYSTEMS.
     <string name="title_all_games">Tüm oyunlar</string>
     <string name="settings_category_start">Uygulama açılırken</string>
     <string name="settings_category_updates">Güncellemeler</string>
+    <string name="settings_category_games_folders">Oyun klasörleri</string>
+    <string name="settings_category_downloads">İndirilenler</string>
+    <string name="settings_description_rescan">Yeni oyunları ara</string>
     <string name="settings_category_artwork">Resimler</string>
     <string name="settings_category_other_emulators">Diğer emülatörlerden</string>
     <string name="settings_category_picture">Görüntü</string>

@@ -43,7 +43,6 @@
     <string name="settings_title_reset_settings">Restablecimiento de fábrica</string>
     <string name="settings_description_reset_settings">Restablecer NeoBandit a su configuración de fábrica</string>
     <string name="settings_title_advanced_settings">Configuración avanzada</string>
-    <string name="settings_description_advanced_settings">Mostrar la configuración avanzada</string>
     <string name="settings_title_low_latency_audio">Preferir audio de baja latencia</string>
     <string name="settings_description_low_latency_audio">Reduce la latencia de audio en los dispositivos compatibles; puede aumentar los fallos de audio</string>
     <string name="settings_title_enable_rumble">Vibración</string>
@@ -232,7 +231,7 @@
     <string name="import_covers_result">Se importaron %1$d carátulas de RetroArch.</string>
     <string name="import_covers_failed">No se encontró la carpeta thumbnails de RetroArch, o la carpeta NeoBandit no está configurada.</string>
     <string name="first_launch_setup_title">Te damos la bienvenida a NeoBandit</string>
-    <string name="first_launch_setup_message">Configura algunas cosas antes de empezar. Puedes volver a abrir esto desde Configuración > General > Configuración avanzada.</string>
+    <string name="first_launch_setup_message">Configura algunas cosas antes de empezar. Puedes volver a abrir esto desde Configuración > Configuración avanzada.</string>
     <string name="first_launch_setup_step_done">Hecho</string>
     <string name="first_launch_setup_not_now">Ahora no</string>
     <string name="shader_filter_names_hd">Modo HD</string>
@@ -538,6 +537,9 @@
     <string name="title_all_games">Todos los juegos</string>
     <string name="settings_category_start">Al abrir la aplicación</string>
     <string name="settings_category_updates">Actualizaciones</string>
+    <string name="settings_category_games_folders">Carpetas de juegos</string>
+    <string name="settings_category_downloads">Descargas</string>
+    <string name="settings_description_rescan">Buscar juegos nuevos</string>
     <string name="settings_category_artwork">Imágenes</string>
     <string name="settings_category_other_emulators">De otros emuladores</string>
     <string name="settings_category_picture">Imagen</string>

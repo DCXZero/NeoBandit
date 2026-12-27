@@ -201,10 +201,10 @@ fun GameMenuHomeScreen(
 
         // NeoBandit: FPS counter and 30 fps mode.
         val frameRateContext = LocalContext.current
-        // FPS overlay: Off, FPS or Detailed (the same setting as in Settings > Display).
+        // FPS overlay: Off, FPS or Detailed (the same setting as in Settings > Video and sound).
         FramerateModeItem(onSetting)
 
-        // NeoBandit: 30 fps mode (the same setting as in Settings > Display).
+        // NeoBandit: 30 fps mode (the same setting as in Settings > Video and sound).
         val halfFrameRateKey = stringResource(id = R.string.pref_key_half_frame_rate)
         LemuroidSettingsSwitch(
             title = { Text(text = stringResource(id = R.string.settings_title_half_frame_rate)) },
@@ -422,7 +422,7 @@ private fun FastForwardItems(
 
     if (!isTV) {
         val systemId = gameMenuRequest.game.systemId
-        // The same per-console choice as Settings > Controls > FF and Turbo buttons.
+        // The same per-console choice as Settings > Controls > Fast-forward and turbo touch buttons.
         ButtonShownSwitch(
             title = R.string.settings_title_fast_forward_button,
             icon = rememberVectorPainter(Icons.Filled.SmartButton),
@@ -441,7 +441,7 @@ private fun TouchControlsItems(
 ) {
     val context = LocalContext.current
     val systemId = gameMenuRequest.game.systemId
-    // The same per-console choice as Settings > Touch controls > Turbo button per system.
+    // The same per-console choice as Settings > Controls > Fast-forward and turbo touch buttons.
     ButtonShownSwitch(
         title = R.string.settings_title_turbo_button,
         icon = rememberVectorPainter(Icons.Filled.Bolt),

@@ -31,6 +31,7 @@ import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.BatterySaver
+import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.CloudSync
@@ -143,6 +144,7 @@ private enum class TVSettingsCategory(
     GAMES(R.string.title_games, Icons.Filled.VideogameAsset),
     CONTROLS(R.string.settings_category_controls, Icons.Filled.SportsEsports),
     CLOUD_SAVES(R.string.settings_title_save_sync, Icons.Filled.Cloud),
+    ADVANCED(R.string.settings_title_advanced_settings, Icons.Filled.Build),
     ABOUT(R.string.settings_title_about, Icons.Filled.Info),
 }
 
@@ -542,6 +544,16 @@ private fun LazyListScope.settingsRows(
                         icon = Icons.Filled.CloudSync,
                     )
                 }
+            }
+        }
+
+        TVSettingsCategory.ADVANCED -> {
+            item("advanced") {
+                TVListRow(
+                    stringResource(R.string.settings_title_advanced_settings),
+                    { actions.openSettings(MainRoute.SETTINGS_ADVANCED) },
+                    icon = Icons.Filled.Build,
+                )
             }
         }
 

@@ -64,7 +64,7 @@
     <string name="import_covers_result">%1$d omslae uit RetroArch ingevoer.</string>
     <string name="import_covers_failed">Kon nie RetroArch se thumbnails-vouer vind nie, of die NeoBandit-vouer is nie opgestel nie.</string>
     <string name="first_launch_setup_title">Welkom by NeoBandit</string>
-    <string name="first_launch_setup_message">Stel \'n paar dinge op voordat jy begin. Jy kan dit later weer oopmaak by Instellings > Algemeen > Gevorderde instellings.</string>
+    <string name="first_launch_setup_message">Stel \'n paar dinge op voordat jy begin. Jy kan dit later weer oopmaak by Instellings > Gevorderde instellings.</string>
     <string name="first_launch_setup_step_done">Klaar</string>
     <string name="first_launch_setup_not_now">Nie nou nie</string>
     <string name="shader_filter_names_hd">HD-modus</string>
@@ -185,7 +185,6 @@
     <string name="settings_title_reset_settings">Fabrieksterugstelling</string>
     <string name="settings_description_reset_settings">Stel NeoBandit terug na sy fabrieksinstellings</string>
     <string name="settings_title_advanced_settings">Gevorderde instellings</string>
-    <string name="settings_description_advanced_settings">Wys gevorderde instellings</string>
     <string name="settings_title_low_latency_audio">Verkies lae-latensie-klank</string>
     <string name="settings_description_low_latency_audio">Verminder klankvertraging op ondersteunde toestelle; kan meer klankfoute veroorsaak</string>
     <string name="settings_title_enable_rumble">Vibrasie</string>
@@ -518,6 +517,9 @@
     <string name="title_all_games">Alle speletjies</string>
     <string name="settings_category_start">Wanneer die toepassing begin</string>
     <string name="settings_category_updates">Opdaterings</string>
+    <string name="settings_category_games_folders">Speletjiegidse</string>
+    <string name="settings_category_downloads">Aflaaie</string>
+    <string name="settings_description_rescan">Soek na nuwe speletjies</string>
     <string name="settings_category_artwork">Prente</string>
     <string name="settings_category_other_emulators">Van ander emuleerders</string>
     <string name="settings_category_picture">Prent</string>

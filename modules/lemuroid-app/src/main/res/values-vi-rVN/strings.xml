@@ -41,7 +41,6 @@
     <string name="settings_title_reset_settings">Đặt lại dữ liệu gốc</string>
     <string name="settings_description_reset_settings">Đặt lại NeoBandit về cài đặt gốc</string>
     <string name="settings_title_advanced_settings">Cài đặt nâng cao</string>
-    <string name="settings_description_advanced_settings">Hiển thị cài đặt nâng cao</string>
     <string name="settings_title_low_latency_audio">Ưu tiên âm thanh độ trễ thấp</string>
     <string name="settings_description_low_latency_audio">Giảm độ trễ âm thanh ở các thiết bị được hỗ trợ; có thể làm tăng lỗi âm thanh</string>
     <string name="settings_title_enable_rumble">Rumble</string>
@@ -213,7 +212,7 @@
     <string name="import_covers_result">Đã nhập %1$d ảnh bìa từ RetroArch.</string>
     <string name="import_covers_failed">Không tìm thấy thư mục thumbnails của RetroArch, hoặc thư mục NeoBandit chưa được thiết lập.</string>
     <string name="first_launch_setup_title">Chào mừng đến với NeoBandit</string>
-    <string name="first_launch_setup_message">Thiết lập vài thứ trước khi bắt đầu. Bạn có thể mở lại phần này trong Cài đặt > Cài đặt chung > Cài đặt nâng cao.</string>
+    <string name="first_launch_setup_message">Thiết lập vài thứ trước khi bắt đầu. Bạn có thể mở lại phần này trong Cài đặt > Cài đặt nâng cao.</string>
     <string name="first_launch_setup_step_done">Xong</string>
     <string name="first_launch_setup_not_now">Để sau</string>
     <string name="shader_filter_names_hd">Chế độ HD</string>
@@ -534,6 +533,9 @@
     <string name="title_all_games">Tất cả trò chơi</string>
     <string name="settings_category_start">Khi mở ứng dụng</string>
     <string name="settings_category_updates">Cập nhật</string>
+    <string name="settings_category_games_folders">Thư mục trò chơi</string>
+    <string name="settings_category_downloads">Tải xuống</string>
+    <string name="settings_description_rescan">Tìm trò chơi mới</string>
     <string name="settings_category_artwork">Hình minh họa</string>
     <string name="settings_category_other_emulators">Từ trình giả lập khác</string>
     <string name="settings_category_picture">Hình</string>

@@ -43,7 +43,6 @@
     <string name="settings_title_reset_settings">Фабричко ресетовање</string>
     <string name="settings_description_reset_settings">Ресетуј NeoBandit на фабричка подешавања</string>
     <string name="settings_title_advanced_settings">Напредна подешавања</string>
-    <string name="settings_description_advanced_settings">Прикажи напредна подешавања</string>
     <string name="settings_title_low_latency_audio">Преферирај звук ниске латенције</string>
     <string name="settings_description_low_latency_audio">Смањи звучну латенцију на подржаним уређајима; може повећати звучне кварове</string>
     <string name="settings_title_enable_rumble">Тутњава</string>
@@ -231,7 +230,7 @@
     <string name="import_covers_result">Увезено омота из RetroArch-а: %1$d.</string>
     <string name="import_covers_failed">RetroArch фасцикла thumbnails није пронађена или фасцикла NeoBandit није подешена.</string>
     <string name="first_launch_setup_title">Добро дошли у NeoBandit</string>
-    <string name="first_launch_setup_message">Подесите неколико ствари пре почетка. Ово можете поново отворити у Подешавања > Опште > Напредна подешавања.</string>
+    <string name="first_launch_setup_message">Подесите неколико ствари пре почетка. Ово можете поново отворити у Подешавања > Напредна подешавања.</string>
     <string name="first_launch_setup_step_done">Готово</string>
     <string name="first_launch_setup_not_now">Не сада</string>
     <string name="shader_filter_names_hd">HD режим</string>
@@ -538,6 +537,9 @@
     <string name="title_all_games">Све игре</string>
     <string name="settings_category_start">При покретању апликације</string>
     <string name="settings_category_updates">Ажурирања</string>
+    <string name="settings_category_games_folders">Фасцикле са играма</string>
+    <string name="settings_category_downloads">Преузимања</string>
+    <string name="settings_description_rescan">Потражи нове игре</string>
     <string name="settings_category_artwork">Слике</string>
     <string name="settings_category_other_emulators">Из других емулатора</string>
     <string name="settings_category_picture">Слика</string>

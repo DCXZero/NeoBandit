@@ -2,6 +2,7 @@ package com.swordfish.lemuroid.app.mobile.feature.settings.general
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
+import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.SportsEsports
@@ -71,6 +72,14 @@ fun SettingsScreen(
                 R.string.settings_title_enable_rumble,
             )
             if (isSaveSyncSupported) Category(navController, MainRoute.SETTINGS_SAVE_SYNC, Icons.Filled.Cloud)
+            Category(
+                navController,
+                MainRoute.SETTINGS_ADVANCED,
+                Icons.Filled.Build,
+                R.string.settings_title_low_latency_audio,
+                R.string.main_folder_setting_title,
+                R.string.settings_title_reset_settings,
+            )
             Category(navController, MainRoute.SETTINGS_ABOUT, Icons.Filled.Info)
         }
     }

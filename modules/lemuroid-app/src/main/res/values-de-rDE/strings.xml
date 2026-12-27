@@ -43,7 +43,6 @@
     <string name="settings_title_reset_settings">Auf Werkseinstellungen zurücksetzen</string>
     <string name="settings_description_reset_settings">NeoBandit auf Werkseinstellungen zurücksetzen</string>
     <string name="settings_title_advanced_settings">Erweiterte Einstellungen</string>
-    <string name="settings_description_advanced_settings">Erweiterte Einstellungen anzeigen</string>
     <string name="settings_title_low_latency_audio">Bevorzuge latenzarmen Ton</string>
     <string name="settings_description_low_latency_audio">Reduziert die Audio-Latenz auf unterstützten Geräten; erhöht möglicherweise Audiofehler</string>
     <string name="settings_title_enable_rumble">Rumble</string>
@@ -231,7 +230,7 @@
     <string name="import_covers_result">%1$d Cover aus RetroArch importiert.</string>
     <string name="import_covers_failed">Der thumbnails-Ordner von RetroArch wurde nicht gefunden, oder der NeoBandit-Ordner ist nicht eingerichtet.</string>
     <string name="first_launch_setup_title">Willkommen bei NeoBandit</string>
-    <string name="first_launch_setup_message">Richte ein paar Dinge ein, bevor du loslegst. Du kannst das später unter Einstellungen > Allgemein > Erweiterte Einstellungen erneut öffnen.</string>
+    <string name="first_launch_setup_message">Richte ein paar Dinge ein, bevor du loslegst. Du kannst das später unter Einstellungen > Erweiterte Einstellungen erneut öffnen.</string>
     <string name="first_launch_setup_step_done">Fertig</string>
     <string name="first_launch_setup_not_now">Nicht jetzt</string>
     <string name="shader_filter_names_hd">HD-Modus</string>
@@ -537,6 +536,9 @@
     <string name="title_all_games">Alle Spiele</string>
     <string name="settings_category_start">Beim Start der App</string>
     <string name="settings_category_updates">Updates</string>
+    <string name="settings_category_games_folders">Spieleordner</string>
+    <string name="settings_category_downloads">Downloads</string>
+    <string name="settings_description_rescan">Nach neuen Spielen suchen</string>
     <string name="settings_category_artwork">Bilder</string>
     <string name="settings_category_other_emulators">Von anderen Emulatoren</string>
     <string name="settings_category_picture">Bild</string>
