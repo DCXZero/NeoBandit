@@ -164,6 +164,10 @@ void Controls::setGame(const lemuroid::catalog::GameSystem* system, const lemuro
     keySet = system != nullptr ? keySetOf(system->id) : KeySet::Common;
 }
 
+void Controls::setControllers(const std::map<int, const lemuroid::catalog::ControllerConfig*>& types) {
+    for (const auto& [port, type] : types) if (port >= 0 && port < PLAYERS) controllers[size_t(port)] = type;
+}
+
 void Controls::setConfig(ControlsConfig given) {
     releaseAll();
     config = std::move(given);

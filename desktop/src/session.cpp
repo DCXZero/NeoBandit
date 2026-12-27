@@ -173,7 +173,8 @@ void Session::startCore(const std::string& coresFolder,
     const auto [width, height] = prepareGraphics();
     engine().onSurfaceCreated();
     engine().onSurfaceChanged(unsigned(width), unsigned(height));
-    chooseControllers();
+    controllerTypes = ControllerTypes(*file.system, file.title(), file.path, choices);
+    applyControllers();
     started = lastBatteryCheck = steady_clock::now();
     engine().resume();
 }
@@ -195,19 +196,26 @@ Session::~Session() {
     logLine("Game closed");
 }
 
-void Session::chooseControllers() {
+/** Tells the core. Where all of a port's are the same one for it, only the touch controls change. */
+void Session::applyControllers() {
     const auto offered = engine().getControllers();
-    for (const auto& port : file.config->controllers) {
-        if (port.configs.empty() || port.port < 0 || size_t(port.port) >= offered.size()) continue;
-        const auto& wanted = port.configs.front();
-        for (const auto& type : offered[size_t(port.port)]) {
-            if ((wanted.libretroId && int(type.id) == *wanted.libretroId) ||
-                (wanted.libretroDescriptor && type.description == *wanted.libretroDescriptor)) {
-                engine().setControllerType(unsigned(port.port), type.id);
+    for (const auto& [port, wanted] : controllerTypes.types()) {
+        if (port < 0 || size_t(port) >= offered.size()) continue;
+        for (const auto& type : offered[size_t(port)]) {
+            if ((wanted->libretroId && int(type.id) == *wanted->libretroId) ||
+                (wanted->libretroDescriptor && type.description == *wanted->libretroDescriptor)) {
+                engine().setControllerType(unsigned(port), type.id);
+                logLine("Controller " + std::to_string(port + 1) + ": " + type.description);
                 break;
             }
         }
     }
+}
+
+bool Session::chooseController(const std::string& key, const std::string& name) {
+    if (!controllerTypes.choose(key, name)) return false;
+    applyControllers();
+    return true;
 }
 
 void Session::step() {

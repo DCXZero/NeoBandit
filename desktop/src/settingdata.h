@@ -52,6 +52,19 @@ struct CoreSetting {
 };
 std::vector<CoreSetting> coreSettings(const lemuroid::catalog::GameSystem& system);
 
+/** A port of a console with more than one kind of controller. */
+struct ControllerSetting {
+    QString key, name;
+    /** What's stored, and its name; the first one is the default, which isn't kept. */
+    std::vector<std::pair<QString, QString>> kinds;
+
+    QString chosen(const Settings& settings) const;
+    void choose(Settings& settings, const QString& kind) const;
+};
+std::vector<ControllerSetting> controllerSettings(const lemuroid::catalog::GameSystem& system);
+/** Of the core or of the controllers. */
+bool hasCoreSettings(const lemuroid::catalog::GameSystem& system);
+
 struct BiosFile {
     QString name, system, description;
     enum class State { Found, Required, Recommended, Optional } state;

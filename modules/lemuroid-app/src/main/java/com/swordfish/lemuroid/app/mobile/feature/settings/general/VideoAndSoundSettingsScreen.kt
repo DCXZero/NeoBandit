@@ -52,13 +52,13 @@ fun VideoAndSoundSettingsScreen(
                 subtitle = { Text(text = filterNames.getOrElse(filter.value) { "" }) },
                 onClick = { navController.navigateToRoute(MainRoute.SETTINGS_VIDEO_FILTER) },
             )
-            // A TV doesn't rotate, and the game is centred filling its screen.
+            LemuroidSettingsSwitch(
+                state = booleanPreferenceState(R.string.pref_key_enable_immersive_mode, false),
+                title = { Text(text = stringResource(id = R.string.settings_title_immersive_mode)) },
+                subtitle = { Text(text = stringResource(id = R.string.settings_description_immersive_mode)) },
+            )
+            // A TV doesn't rotate, and the game is centred on its screen.
             if (!isTV) {
-                LemuroidSettingsSwitch(
-                    state = booleanPreferenceState(R.string.pref_key_enable_immersive_mode, false),
-                    title = { Text(text = stringResource(id = R.string.settings_title_immersive_mode)) },
-                    subtitle = { Text(text = stringResource(id = R.string.settings_description_immersive_mode)) },
-                )
                 LemuroidSettingsList(
                     state =
                         indexPreferenceState(

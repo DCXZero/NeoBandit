@@ -11,6 +11,7 @@
 #include <utility>
 #include <vector>
 
+#include "controllertypes.h"
 #include "coreoptions/coreoptions.h"
 #include "datafolder.h"
 #include "gamefile.h"
@@ -74,6 +75,11 @@ public:
     static constexpr int earlierAutoSave(int sessions) { return AUTOSAVE - sessions; }
     /** 0: it's a state or the autosave. */
     static constexpr int sessionsBefore(int slot) { return slot < AUTOSAVE ? AUTOSAVE - slot : 0; }
+    const ControllerTypes::Types& controllers() const { return controllerTypes.types(); }
+    /** The user chose another one; see ControllerTypes::choose. */
+    bool chooseController(const std::string& key, const std::string& name);
+    /** The game's own buttons, once an arcade core has said them. */
+    void setSixButtons(std::optional<bool> six) { controllerTypes.setSixButtons(six); }
     /** From 0. False: there's no such disc. */
     bool changeDisk(int disk);
     /** Called with each autosave, while the game's picture is still there. */
@@ -90,7 +96,7 @@ private:
                    const std::vector<lemuroid::coreoptions::StoredValue>& choices,
                    const std::vector<lemuroid::catalog::CoreVariable>& extraOptions, const VideoFilter& filter,
                    float refreshRate, const PrepareGraphics& prepareGraphics);
-    void chooseControllers();
+    void applyControllers();
     void loadBatterySave();
     void writeBatterySave();
     void prepareAutoSave();
@@ -106,6 +112,7 @@ private:
     void keepAutoSave(bool whateverItsSize);
 
     GameFile file;
+    ControllerTypes controllerTypes;
     const DataFolder& data;
     std::string savesFolder, statesFolder;
     Notice message;

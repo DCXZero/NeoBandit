@@ -173,7 +173,9 @@ QWidget* SettingsDialog::libraryPage() {
         delete folders->takeItem(folders->currentRow());
         save();
     });
-    games->buttons({addButton, removeButton});
+    auto* rescanButton = new QPushButton(tl("Rescan"));
+    connect(rescanButton, &QPushButton::clicked, this, &SettingsDialog::lookForGames);
+    games->buttons({addButton, removeButton, rescanButton});
     games->note(tl("Games in %1, and in folders inside these, are found too. Those in a folder named after their system (\"PSX\", \"Dreamcast\", \"FBNeo\"...) are always recognized.").arg(native(data.roms())) + ' ' +
                 tl("Removing a folder here doesn't delete any file, and favorites and play time are kept."));
 
@@ -710,6 +712,10 @@ void SettingsDialog::resetSystem(const catalog::GameSystem& system) {
         settings.clearCoreChoice(each.key);
         emit coreOptionChanged(coreId, QString::fromStdString(each.setting.key), QString::fromStdString(each.initial));
     }
+    for (const auto& each : controllerSettings(system)) {
+        each.choose(settings, each.kinds.front().first);
+        emit controllerChanged(each.key, each.kinds.front().first);
+    }
 }
 
 void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* page) {
@@ -721,7 +727,7 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
     page->addWidget(card);
 
     const auto all = coreSettings(system);
-    if (all.empty()) card->note(tl("It has none."));
+    if (!hasCoreSettings(system)) card->note(tl("It has none."));
     bool anyRestart = false;
     int section = all.empty() ? 0 : all.front().setting.section;
 
@@ -771,6 +777,18 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
         card->row(text("core_settings_ds_username"), name);
         card->note(text("core_settings_ds_username_description"));
         page->addWidget(card);
+    }
+    if (const auto controllers = controllerSettings(system); !controllers.empty()) {
+        // The console's name is on the first card.
+        if (!all.empty()) page->addWidget(card = new Card(text("core_settings_category_controllers")));
+        for (const auto& each : controllers) {
+            std::vector<std::pair<QVariant, QString>> kinds;
+            for (const auto& [id, name] : each.kinds) kinds.emplace_back(id, name);
+            card->row(each.name, choice(kinds, each.chosen(settings), [this, each](const QVariant& kind) {
+                each.choose(settings, kind.toString());
+                emit controllerChanged(each.key, kind.toString());
+            }));
+        }
     }
     if (anyRestart) {
         page->addWidget(warningBox("* " + tl("Needs a game restart")));

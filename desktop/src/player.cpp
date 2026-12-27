@@ -225,6 +225,25 @@ void Player::applyRumble() {
     if (!on) for (int player = 0; player < Controls::PLAYERS; player++) controls->rumble(player, 0, 0);
 }
 
+void Player::setController(const std::string& key, const std::string& name) {
+    post([this, key, name] {
+        if (!session || !session->chooseController(key, name)) return;
+        applyControllers();
+        // For when the game starts again by itself.
+        std::erase_if(launched.choices, [&](const auto& choice) { return choice.preferenceKey == key; });
+        launched.choices.push_back({key, name});
+        redraw = true;
+    });
+}
+
+/** What the session has now, to those that play with it. */
+void Player::applyControllers() {
+    controls->setControllers(session->controllers());
+    const auto first = session->controllers().find(0);
+    firstController = first != session->controllers().end() ? first->second : nullptr;
+    touchControls->setController(firstController);
+}
+
 void Player::setOption(const std::string& coreId, const lemuroid::catalog::CoreVariable& option) {
     post([this, coreId, option] {
         if (!session || session->game().core->id != coreId) return;
@@ -622,6 +641,7 @@ void Player::doOpen(const Launch& launch) {
         controls->setGame(session->game().system, session->game().config, remaps, launch.turbo);
         touchControls->resize(width, height, density);
         touchControls->setGame(&session->game(), remaps, launch.touched);
+        applyControllers();
         path = QString::fromStdString(launch.path);
         launched = launch;
         crashNews.clear();
@@ -801,6 +821,7 @@ void Player::unload() {
     controls->releaseAll();
     keepScreenOn(false, surface->winId());
     launched.touched = touchControls->shown();
+    firstController = nullptr;
     touchControls->setGame(nullptr);
     lookAtTouch();
     forgetTexts();
@@ -842,7 +863,8 @@ void Player::lookAtArcadeButtons() {
     const auto& core = ::Environment::getInstance();
     if (core.hasPunchesAndKicks()) controls->usePunchesAndKicks();
     const auto buttons = core.getJoypadButtons();
-    if (lemuroid::input::arcadeSixButtons({buttons.begin(), buttons.end()}).value_or(false)) touchControls->useSixButtons();
+    session->setSixButtons(lemuroid::input::arcadeSixButtons({buttons.begin(), buttons.end()}));
+    applyControllers();
 }
 
 void Player::drawFrame() {

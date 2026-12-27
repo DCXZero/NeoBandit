@@ -108,6 +108,8 @@ BigScreen::Page BigScreen::generalPage(Surface on) {
     page.rows.push_back(heading(tl("When the app starts")));
     page.rows.push_back(choice(on, tl("Start in"), {{0, bigScreenStarts()[0]}, {1, bigScreenStarts()[1]}, {2, bigScreenStarts()[2]}}, settings.startBigScreen(),
                                [this](const QVariant& when) { window.settings.setStartBigScreen(when.toInt()); }));
+    page.rows.push_back(choice(on, tl("Start screen"), {{0, tl("Home")}, {1, tl("All games")}, {2, tl("Systems")}}, settings.bigScreenTab(),
+                               [this](const QVariant& tab) { window.settings.setBigScreenTab(tab.toInt()); }));
     page.rows.push_back(toggle(on, tl("Open last game on launch"), settings.openLastGame(), [this](bool now) { window.settings.setOpenLastGame(now); }));
 
     page.rows.push_back(heading(tl("Screenshots")));
@@ -293,7 +295,13 @@ BigScreen::Page BigScreen::gamesPage(Surface on) {
     lower.disabled = settings.fastForwardSound() != "lower";
     page.rows.push_back(std::move(lower));
     page.rows.push_back(link(tl("Core settings"), [this, on] {
-        open(on, [this, on] { return systemsPage(tl("Core settings"), on, [this](const auto& system, Surface where) { return corePage(system, where); }); });
+        open(on, [this, on] {
+            auto page = systemsPage(tl("Core settings"), on, [this](const auto& system, Surface where) { return corePage(system, where); });
+            addReset(page, tl("Reset every system"), tl("Set the core settings of every system back to their defaults?"), [this] {
+                for (const auto& maker : systemsByMaker()) for (const auto* system : maker.systems) resetCore(*system);
+            });
+            return page;
+        });
     }));
     page.rows.push_back(heading(tl("Window")));
     page.rows.push_back(toggle(on, tl("Pause on focus loss"), settings.pauseInBackground(), change([](Settings& to, bool now) { to.setPauseInBackground(now); })));
@@ -338,17 +346,34 @@ BigScreen::Page BigScreen::systemFiltersPage(Surface on) {
         window.updatePlay();
     });
     page.rows.push_back(note(text("video_filter_warning"), true));
+    addReset(page, tl("Reset all video filters"), tl("Set the video filter of every system back to Default?"), [this, on] {
+        window.settings.clearSystemFilters();
+        window.updatePlay();
+        show(on);
+    });
     return page;
 }
 
 BigScreen::Page BigScreen::systemArtworksPage(Surface on) {
     Choices kinds {{QString(), tl("Default")}};
     for (const auto& kind : artworks()) kinds.emplace_back(kind.id, tl(kind.name));
-    return choicesPage(tl("Artwork type per system"), on, kinds, [this](const QString& system) { return window.settings.systemArtwork(system); },
+    auto page = choicesPage(tl("Artwork type per system"), on, kinds, [this](const QString& system) { return window.settings.systemArtwork(system); },
                        [this](const QString& system, const QString& kind) {
         window.settings.setSystemArtwork(system, kind);
         window.updateCovers();
     });
+    addReset(page, tl("Reset all artwork types"), tl("Set the artwork type of every system back to Default?"), [this, on] {
+        window.settings.clearSystemArtworks();
+        window.updateCovers();
+        show(on);
+    });
+    return page;
+}
+
+/** Below everything, and it asks first. */
+void BigScreen::addReset(Page& page, const QString& name, const QString& question, const std::function<void()>& does) {
+    page.rows.push_back(heading(""));
+    page.rows.push_back(action(name, [this, name, question, does] { ask(name, question, tl("Reset"), does); }));
 }
 
 void BigScreen::changeCore(const catalog::GameSystem& system, const CoreSetting& setting, const std::string& value) {
@@ -360,13 +385,17 @@ void BigScreen::changeCore(const catalog::GameSystem& system, const CoreSetting&
 void BigScreen::resetCore(const catalog::GameSystem& system) {
     if (system.cores.front().coreId == "MELONDS") window.settings.setDsUsername({});
     for (const auto& each : coreSettings(system)) if (!window.settings.coreChoice(each.key).isEmpty()) changeCore(system, each, each.initial);
+    for (const auto& each : controllerSettings(system)) {
+        each.choose(window.settings, each.kinds.front().first);
+        window.player->setController(each.key.toStdString(), each.kinds.front().first.toStdString());
+    }
 }
 
 BigScreen::Page BigScreen::corePage(const catalog::GameSystem& system, Surface on) {
     const auto& core = system.cores.front().coreId;
     Page page {.title = systemName(system).toStdString(), .subtitle = tls("Core settings")};
     const auto all = coreSettings(system);
-    if (all.empty()) page.rows.push_back(note(tl("It has none.")));
+    if (!hasCoreSettings(system)) page.rows.push_back(note(tl("It has none.")));
     bool anyRestart = false;
     int section = all.empty() ? 0 : all.front().setting.section;
     const auto cache = lemuroid::saves::shaderCache(core);
@@ -419,8 +448,19 @@ BigScreen::Page BigScreen::corePage(const catalog::GameSystem& system, Surface o
         row.detail = text("core_settings_ds_username_description").toStdString();
         page.rows.push_back(std::move(row));
     }
+    if (const auto controllers = controllerSettings(system); !controllers.empty()) {
+        page.rows.push_back(heading(text("core_settings_category_controllers")));
+        for (const auto& each : controllers) {
+            Choices kinds;
+            for (const auto& [id, name] : each.kinds) kinds.emplace_back(id, name);
+            page.rows.push_back(choice(on, each.name, kinds, each.chosen(window.settings), [this, each](const QVariant& kind) {
+                each.choose(window.settings, kind.toString());
+                window.player->setController(each.key.toStdString(), kind.toString().toStdString());
+            }));
+        }
+    }
     if (anyRestart) page.rows.push_back(note("* " + tl("Needs a game restart"), true));
-    if (!all.empty()) {
+    if (hasCoreSettings(system)) {
         page.rows.push_back(heading(""));
         page.rows.push_back(action(tl("Reset this system"), [this, on, &system] {
             ask(tl("Reset this system"), tl("Set the core settings of %1 back to their defaults?").arg(systemName(system)), tl("Reset"), [this, on, &system] {

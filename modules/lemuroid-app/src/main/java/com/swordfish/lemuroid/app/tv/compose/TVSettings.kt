@@ -40,6 +40,7 @@ import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.FastForward
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Gamepad
+import androidx.compose.material.icons.filled.Gradient
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Info
@@ -403,6 +404,14 @@ private fun LazyListScope.settingsRows(
                     { actions.openSettings(MainRoute.SETTINGS_VIDEO_FILTER) },
                     icon = Icons.Filled.AutoAwesome,
                     trailing = { RowValue(filterNames.getOrNull(filter.value).orEmpty()) },
+                )
+            }
+            item("immersive") {
+                SwitchRow(
+                    R.string.pref_key_enable_immersive_mode,
+                    R.string.settings_title_immersive_mode,
+                    R.string.settings_description_immersive_mode,
+                    Icons.Filled.Gradient,
                 )
             }
             item("fps") {

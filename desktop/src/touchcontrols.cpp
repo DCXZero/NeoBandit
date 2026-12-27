@@ -130,7 +130,7 @@ QImage drawn(const touch::Shape& shape, int width, int height, const std::vector
 
 void TouchControls::setGame(const GameFile* game, const lemuroid::input::Remaps& gameRemaps, bool touched) {
     hide();
-    controller = sixButtons = nullptr;
+    controller = nullptr;
     keypad.clear();
     keypadSticks = {};
     keypadShown = keysUsed = false;
@@ -141,8 +141,6 @@ void TouchControls::setGame(const GameFile* game, const lemuroid::input::Remaps&
     fastForwards = game->system->fastForwardSupport;
     for (const auto& port : game->config->controllers) {
         if (port.port == 0 && !port.configs.empty() && !port.configs.front().touchControllerId.empty()) controller = &port.configs.front();
-        // The arcade cores' second one.
-        if (port.port == 0 && port.configs.size() > 1 && port.configs[1].touchControllerId == "ARCADE_6") sixButtons = &port.configs[1];
     }
     keypad = lemuroid::input::keypadFor(game->core->id);
     const auto own = gameRemaps.find(0);
@@ -157,9 +155,9 @@ void TouchControls::setGame(const GameFile* game, const lemuroid::input::Remaps&
     if (touched && settings.enabled && !(touchGame && controls.hasGamepad())) show();
 }
 
-void TouchControls::useSixButtons() {
-    if (sixButtons == nullptr) return;
-    controller = sixButtons;
+void TouchControls::setController(const lemuroid::catalog::ControllerConfig* now) {
+    if (now == nullptr || now == controller || now->touchControllerId.empty()) return;
+    controller = now;
     if (visible) lay();
 }
 

@@ -137,6 +137,7 @@ void BigScreen::start() {
     std::vector<bigscreen::Category> categories {{tls("General"), "settings"}, {tls("Library"), "games"}, {tls("Video and sound"), "filter"}, {tls("Games"), "play"},
                                                  {tls("Controls"), "controls"}, {tls("Cloud saves"), "save"}, {tls("About"), "credits"}};
     window.player->withBigScreen([categories = std::move(categories)](Ui& ui) mutable { ui.setCategories(std::move(categories)); });
+    window.player->withBigScreen([tab = bigscreen::Tab(window.settings.bigScreenTab())](Ui& ui) { ui.openTab(tab); });
     updateViews();
 }
 
@@ -706,7 +707,7 @@ BigScreen::Page BigScreen::menuPage() {
     if (window.canFastForward) rows.push_back(withIcon(toggle(MENU, tl("Fast-forward"), window.fastForwardLocked, [this](bool now) { window.lockFastForward(now); }), "fast"));
     if (window.hasTouch && window.settings.touchControls()) rows.push_back(action(tl("Edit touch controls"), then([this] { window.editTouchControls(); }), "touch"));
     rows.push_back(link(tl("Cheats"), [this] { showCheats(); }, "cheats"));
-    if (!coreSettings(*window.playingSystem).empty()) {
+    if (hasCoreSettings(*window.playingSystem)) {
         rows.push_back(link(tl("Core settings"), [this, system = window.playingSystem] { open(Surface::Menu, [this, system] { return corePage(*system, Surface::Menu); }); }, "games"));
     }
     rows.push_back(link(tl("Controls"), [this] { open(Surface::Menu, [this] { return controlsPage(Surface::Menu); }); }, "controls"));

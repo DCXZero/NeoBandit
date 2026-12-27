@@ -11,6 +11,7 @@
 #include <QWaitCondition>
 
 #include <algorithm>
+#include <atomic>
 #include <chrono>
 #include <deque>
 #include <functional>
@@ -173,6 +174,10 @@ public:
     /** For the game that runs and the next ones. */
     void setPlay(PlaySettings settings);
     void setOption(const std::string& coreId, const lemuroid::catalog::CoreVariable& option);
+    /** [key]: the settings', see ControllerTypes. */
+    void setController(const std::string& key, const std::string& name);
+    /** The first player's now; null: no game. From any thread. */
+    const lemuroid::catalog::ControllerConfig* controller() const { return firstController; }
     /** The cheats that are on, for as long as the game runs. */
     void setCheats(std::vector<std::string> codes);
     /** Asks for the core's options: they come in options(). */
@@ -266,6 +271,8 @@ private:
     void show(Notice notice);
     void updateFastForward();
     void lookAtArcadeButtons();
+    void applyControllers();
+    std::atomic<const lemuroid::catalog::ControllerConfig*> firstController = nullptr;
     void drawFrame();
     void drawTexts();
     void applySound();

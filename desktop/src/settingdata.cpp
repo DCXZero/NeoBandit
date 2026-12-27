@@ -7,7 +7,9 @@
 #include <algorithm>
 
 #include "bios/bios.h"
+#include "controllertypes.h"
 #include "coreoptions/coreoptions.h"
+#include "input/controllers.h"
 #include "screenslayout.h"
 #include "texts.h"
 
@@ -89,6 +91,30 @@ std::vector<CoreSetting> coreSettings(const catalog::GameSystem& system) {
     }
     return result;
 }
+
+std::vector<ControllerSetting> controllerSettings(const catalog::GameSystem& system) {
+    std::vector<ControllerSetting> result;
+    for (const auto& port : system.cores.front().controllers) {
+        if (port.configs.size() < 2) continue;
+        ControllerSetting setting {QString::fromStdString(ControllerTypes::keyOf(system, port.port)), text("core_settings_controller").replace("%1$s", QString::number(port.port + 1)), {}};
+        if (lemuroid::input::supportsAutomatic(port.port, port.configs)) setting.kinds.emplace_back(lemuroid::input::AUTOMATIC, text("controller_automatic"));
+        for (const auto& kind : port.configs) setting.kinds.emplace_back(QString::fromStdString(kind.name), text(kind.displayName));
+        result.push_back(std::move(setting));
+    }
+    return result;
+}
+
+QString ControllerSetting::chosen(const Settings& settings) const {
+    const auto own = settings.coreChoice(key);
+    return own.isEmpty() ? kinds.front().first : own;
+}
+
+void ControllerSetting::choose(Settings& settings, const QString& kind) const {
+    if (kind == kinds.front().first) settings.clearCoreChoice(key);
+    else settings.setCoreChoice(key, kind);
+}
+
+bool hasCoreSettings(const catalog::GameSystem& system) { return !coreSettings(system).empty() || !controllerSettings(system).empty(); }
 
 QString CoreSetting::name() const {
     const auto name = text(setting.title);

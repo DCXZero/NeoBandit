@@ -78,7 +78,12 @@ std::vector<ControlSection> buttonSections(const catalog::GameSystem* system) {
     touch::ControllerButtons has;
     if (system != nullptr) {
         const auto& ports = system->cores.front().controllers;
-        if (!ports.empty() && !ports.front().configs.empty()) has = touch::buttonsOf(ports.front().configs.front().touchControllerId);
+        // Of its controllers, the one with the most: the user can choose it, or the game.
+        if (!ports.empty()) for (const auto& kind : ports.front().configs) {
+            const auto its = touch::buttonsOf(kind.touchControllerId);
+            const auto size = [](const auto& one) { return one.buttons.size() + (one.leftStick ? 1 : 0) + (one.rightStick ? 1 : 0); };
+            if (size(its) > size(has)) has = its;
+        }
     } else {
         has.leftStick = has.rightStick = true;
     }

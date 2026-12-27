@@ -138,6 +138,7 @@ private:
     Page creditsPage();
     Page buttonsPage(const QString& gamepad, const QString& name, Surface on);
     void changeCore(const lemuroid::catalog::GameSystem& system, const CoreSetting& setting, const std::string& value);
+    void addReset(Page& page, const QString& name, const QString& question, const std::function<void()>& does);
     void resetCore(const lemuroid::catalog::GameSystem& system);
     /** [gamepad]: its kind; empty: the keyboard. */
     void waitForButton(const QString& gamepad, Action action, const QString& name);

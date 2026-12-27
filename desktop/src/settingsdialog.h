@@ -46,6 +46,7 @@ signals:
     void lookForGames();
     void coversChanged();
     void downloadAllCovers();
+    void controllerChanged(const QString& key, const QString& name);
     void chooseSaves(bool zip);
     void importCovers();
     void downloadAllCheats();

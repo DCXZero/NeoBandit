@@ -1008,6 +1008,9 @@ void MainWindow::showSettings(SettingsPage page) {
     connect(&dialog, &SettingsDialog::linkDrive, this, &MainWindow::linkDrive);
     connect(&dialog, &SettingsDialog::syncDrive, this, [this] { syncDrive(nullptr, true); });
     connect(&dialog, &SettingsDialog::resetAll, this, &MainWindow::resetSettings);
+    connect(&dialog, &SettingsDialog::controllerChanged, this, [this](const QString& key, const QString& name) {
+        player->setController(key.toStdString(), name.toStdString());
+    });
     connect(&dialog, &SettingsDialog::coreOptionChanged, this, [this](const QString& core, const QString& key, const QString& value) {
         player->setOption(core.toStdString(), {key.toStdString(), value.toStdString()});
     });
@@ -1766,7 +1769,7 @@ void MainWindow::showGameMenu() {
                                              .does = [this] { lockFastForward(!fastForwardLocked); }});
         if (hasTouch && settings.touchControls()) items.push_back({.icon = "touch", .text = tl(EDIT_TOUCH), .detail = {}, .does = [this] { editTouchControls(); }});
         items.push_back({.icon = "cheats", .text = tl("Cheats"), .detail = {}, .does = [this] { showCheats(); }});
-        if (!coreSettings(*playingSystem).empty()) items.push_back({.icon = "games", .text = tl("Core settings"), .detail = {}, .does = [this] { showSettings(SettingsPage::Cores); }});
+        if (hasCoreSettings(*playingSystem)) items.push_back({.icon = "games", .text = tl("Core settings"), .detail = {}, .does = [this] { showSettings(SettingsPage::Cores); }});
         items.push_back({.icon = "controls", .text = tl("Controls"), .detail = {}, .does = [this] { showSettings(SettingsPage::Controls); }});
         items.push_back({.icon = "settings", .text = tl("Settings"), .detail = {}, .does = [this] { showSettings(); }});
         items.push_back({.icon = "fullscreen", .text = tl("Full screen UI"), .detail = {}, .does = [this] { switchUi(); }});
@@ -1803,8 +1806,7 @@ void MainWindow::showGameMenu() {
 
 void MainWindow::editTouchControls() {
     if (!playing || playingSystem == nullptr) return;
-    const catalog::ControllerConfig* controller = nullptr;
-    for (const auto& port : playingSystem->cores.front().controllers) if (port.port == 0 && !port.configs.empty()) controller = &port.configs.front();
+    const auto* controller = player->controller();
     if (controller == nullptr) return;
     const auto orientation = [this] { return view->width() > view->height() ? lemuroid::touch::Orientation::Landscape : lemuroid::touch::Orientation::Portrait; };
     TouchDialog dialog(settings, *controller, orientation(), canFastForward, this);

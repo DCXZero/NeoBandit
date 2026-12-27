@@ -8,6 +8,7 @@
 #include <bitset>
 #include <chrono>
 #include <cstdint>
+#include <map>
 #include <optional>
 #include <string>
 #include <utility>
@@ -67,6 +68,8 @@ public:
      *  [turbo]: its buttons with turbo on, as turboChanged() gave them. */
     void setGame(const lemuroid::catalog::GameSystem* system, const lemuroid::catalog::SystemCoreConfig* config,
                  lemuroid::input::Remaps remaps = {}, const std::string& turbo = {});
+    /** By port: those the game has now, when they aren't the console's first ones. */
+    void setControllers(const std::map<int, const lemuroid::catalog::ControllerConfig*>& types);
     /** An FBNeo game with three punches and three kicks. It says it once it has started. */
     void usePunchesAndKicks() { keySet = KeySet::FbneoSix; }
 
