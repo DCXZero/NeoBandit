@@ -283,6 +283,8 @@ void BigScreen::editCheat(const std::optional<lemuroid::cheats::Cheat>& cheat) {
                     } else {
                         if (contains(list, edited)) return toast(tl("This cheat is already here."));
                         list.push_back(edited);
+                        // The new one is seen.
+                        cheatSearch.clear();
                     }
                     changeCheats(std::move(list));
                 }, '+');

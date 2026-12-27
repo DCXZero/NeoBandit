@@ -832,7 +832,8 @@ void MainWindow::waitFor(const QString& text, std::atomic<bool>* cancelled, cons
     QEventLoop loop;
     connect(work.get(), &QThread::finished, &loop, &QEventLoop::quit);
     work->start();
-    if (!bigScreen->isOpen()) waiting.show();
+    // Over the window's UI, one that keeps the rest from being used meanwhile.
+    if (!bigScreen->isOn()) waiting.show();
     else bigScreen->wait(text, cancelled != nullptr ? tl("Cancel") : QString(), [cancelled] { if (cancelled != nullptr) *cancelled = true; });
     loop.exec();
     bigScreen->endWait();
@@ -879,7 +880,7 @@ void MainWindow::waitForDrive(const catalog::GameSystem* system, const QString& 
         skipped = true;
         drive.stop();
     };
-    if (bigScreen->isOpen()) {
+    if (bigScreen->isOn()) {
         // Its own is instead of this one.
         waiting.reset();
         bigScreen->wait(text, tl("Skip"), skip);

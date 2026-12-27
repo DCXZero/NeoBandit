@@ -224,7 +224,8 @@ BigScreen::Page BigScreen::libraryPage(Surface on) {
     page.rows.push_back(link(tl("Artwork type per system"), [this, on] { open(on, [this, on] { return systemArtworksPage(on); }); }));
 
     page.rows.push_back(heading(tl("From other emulators")));
-    page.rows.push_back(link(tl("Import saves"), [this, on] { browse(on, tl("The other emulator's folder, or a ZIP file"), {FOLDERS, "zip"}, [this](const QString& source) { window.importSaves(source); }); }));
+    // A running game would write over them.
+    if (on == Surface::Settings) page.rows.push_back(link(tl("Import saves"), [this, on] { browse(on, tl("The other emulator's folder, or a ZIP file"), {FOLDERS, "zip"}, [this](const QString& source) { window.importSaves(source); }); }));
     page.rows.push_back(link(tl("Import RetroArch artwork"), [this, on] { browse(on, tl("Choose RetroArch's folder, or its thumbnails folder"), {}, [this](const QString& folder) { window.importCoversFrom(folder); }); }));
 
     return page;

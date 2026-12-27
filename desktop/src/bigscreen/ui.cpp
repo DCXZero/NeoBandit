@@ -247,6 +247,8 @@ void Ui::show(Surface surface, int depth, Page page) {
         hits.clear();
     }
     if (depth == 0) view = {};
+    // What was being written was for it.
+    if (surface == Surface::Menu && depth == 0 && before > 0) asked.reset();
     changed = true;
 }
 

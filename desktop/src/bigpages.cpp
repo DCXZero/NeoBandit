@@ -702,6 +702,8 @@ void BigScreen::gameStopped(const QString& file) {
     if (!whole) {
         for (auto& each : stacks) each.clear();
         on = false;
+        // The whole UI may have ended just after the game.
+        window.player->stopBigScreen();
         return;
     }
     sendGraphics();
@@ -762,6 +764,8 @@ void BigScreen::chooseSystem(const QString& path, const std::vector<const catalo
 }
 
 void BigScreen::closeMenu() {
+    // The next button pressed would be taken, with nothing saying so.
+    if (listening) endListening();
     for (const auto surface : {Surface::Popup, Surface::Menu}) close(surface);
 }
 
