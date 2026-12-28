@@ -185,7 +185,7 @@
     <string name="update_download_failed">アップデートをダウンロードできませんでした。代わりに GitHub を開きます。</string>
     <string name="settings_title_language">言語</string>
     <string name="settings_description_language">端末とは別に、アプリの言語を選びます</string>
-    <string name="settings_title_background_tint">背景に色を付ける</string>
+    <string name="settings_title_background_tint">背景の色合い</string>
     <string name="settings_description_background_tint">アプリの背景にテーマカラーの柔らかな光を加えます</string>
     <string name="fast_forward_audio_names_normal">通常</string>
     <string name="fast_forward_audio_names_mute">ミュート</string>

@@ -101,7 +101,7 @@ BigScreen::Page BigScreen::generalPage(Surface on) {
     });
     for (size_t i = 0; i < samples.size(); i++) if (samples[i].isValid()) color.choices[i].color = bigscreen::solid(samples[i].rgb() & 0xffffff);
     page.rows.push_back(std::move(color));
-    auto tint = toggle(on, tl("Tint background"), settings.backgroundTint(), [this](bool now) {
+    auto tint = toggle(on, tl("Background tint"), settings.backgroundTint(), [this](bool now) {
         window.settings.setBackgroundTint(now);
         window.updateTheme();
     });

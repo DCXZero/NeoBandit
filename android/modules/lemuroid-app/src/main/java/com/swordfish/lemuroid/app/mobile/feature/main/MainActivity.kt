@@ -620,7 +620,7 @@ private const val START_SCREEN_SYSTEMS = "systems"
 /**
  * NeoBandit: the page background with a soft glow of the theme's accent colour from the top-left
  * corner and a fainter one from the bottom-right, for a little depth. A static gradient, so it costs
- * no battery. None with Tint background off or the black theme.
+ * no battery. None with Background tint off or the black theme.
  */
 @Composable
 internal fun Modifier.softCornerLight(): Modifier {

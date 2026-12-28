@@ -186,7 +186,7 @@
     <string name="update_download_failed">업데이트를 다운로드할 수 없습니다. 대신 GitHub를 엽니다.</string>
     <string name="settings_title_language">언어</string>
     <string name="settings_description_language">기기 언어와 별도로 앱 언어를 선택합니다</string>
-    <string name="settings_title_background_tint">배경에 색조 넣기</string>
+    <string name="settings_title_background_tint">배경 색조</string>
     <string name="settings_description_background_tint">앱 배경에 테마 색상의 은은한 빛을 더합니다</string>
     <string name="fast_forward_audio_names_normal">보통</string>
     <string name="fast_forward_audio_names_mute">음소거</string>

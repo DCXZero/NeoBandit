@@ -263,7 +263,7 @@ static QIcon dot(const QColor& color) {
 
 QWidget* SettingsDialog::generalPage() {
     auto* look = new Card(tl("Appearance"));
-    auto* tint = check(tl("Tint background"), settings.backgroundTint(), [this](bool on) {
+    auto* tint = check(tl("Background tint"), settings.backgroundTint(), [this](bool on) {
         settings.setBackgroundTint(on);
         emit themeChanged();
     });

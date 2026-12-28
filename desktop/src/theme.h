@@ -21,7 +21,7 @@ struct Look {
     /** Of what's chosen or on: "system", or one of accentColors(). */
     QString color;
     /** The accent colour's light behind everything. Never on black. */
-    bool tint = true;
+    bool tint = false;
 };
 
 struct AccentColor {

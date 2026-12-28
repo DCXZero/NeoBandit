@@ -75,7 +75,7 @@ fun ThemeSettingsScreen(modifier: Modifier = Modifier) {
             // The black theme's background is always plain.
             LemuroidSettingsSwitch(
                 enabled = !LocalPureBlack.current,
-                state = booleanPreferenceState(R.string.pref_key_background_tint, true),
+                state = booleanPreferenceState(R.string.pref_key_background_tint, false),
                 title = { Text(text = stringResource(id = R.string.settings_title_background_tint)) },
                 subtitle = { Text(text = stringResource(id = R.string.settings_description_background_tint)) },
             )

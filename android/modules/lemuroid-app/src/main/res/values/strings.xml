@@ -49,7 +49,7 @@
     <string name="update_download_failed">Couldn\'t download the update. Opening GitHub instead.</string>
     <string name="settings_title_language">Language</string>
     <string name="settings_description_language">Choose the app\'s language, separately from your device\'s</string>
-    <string name="settings_title_background_tint">Tint background</string>
+    <string name="settings_title_background_tint">Background tint</string>
     <string name="settings_description_background_tint">A soft light of the theme color on the app\'s background</string>
     <string name="fast_forward_audio_names_normal">Normal</string>
     <string name="fast_forward_audio_names_mute">Mute</string>

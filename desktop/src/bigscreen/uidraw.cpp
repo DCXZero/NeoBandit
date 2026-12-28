@@ -874,7 +874,7 @@ void Ui::drawPopup(PageView& view, const std::function<void()>& close) {
     drawPage({box.x + 12, box.y + top, w - 24, rows}, view, true);
 }
 
-/** Tint background: the accent colour's light in two corners. */
+/** Background tint: the accent colour's light in two corners. */
 void Ui::drawGlow() {
     if (look.glow <= 0) return;
     const float w = canvas.width(), h = canvas.height();

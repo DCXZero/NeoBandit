@@ -61,7 +61,7 @@ private fun AppColors(
 ) {
     val context = LocalContext.current
     val appColor by rememberStringPreference(stringResource(R.string.pref_key_app_color), defaultAppColor())
-    val tint by rememberBooleanPreference(stringResource(R.string.pref_key_background_tint), true)
+    val tint by rememberBooleanPreference(stringResource(R.string.pref_key_background_tint), false)
 
     val baseColors = remember(appColor, darkTheme) { appColorScheme(context, appColor, darkTheme) }
     val colors =
@@ -165,7 +165,7 @@ val LocalDarkTheme = staticCompositionLocalOf { true }
 val LocalPureBlack = staticCompositionLocalOf { false }
 
 /** NeoBandit: true when the background has the accent colour's soft light (never on pure black). */
-val LocalBackgroundTint = staticCompositionLocalOf { true }
+val LocalBackgroundTint = staticCompositionLocalOf { false }
 
 /** NeoBandit: every colour of [target], animated when it changes (theme switches). */
 @Composable

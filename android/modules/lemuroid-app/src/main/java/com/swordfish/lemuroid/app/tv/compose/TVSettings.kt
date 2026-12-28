@@ -300,7 +300,6 @@ private fun LazyListScope.settingsRows(
                     R.string.settings_title_background_tint,
                     R.string.settings_description_background_tint,
                     Icons.Filled.Contrast,
-                    default = true,
                     enabled = !LocalPureBlack.current,
                 )
             }
