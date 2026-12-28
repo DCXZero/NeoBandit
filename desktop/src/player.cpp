@@ -669,7 +669,7 @@ void Player::doOpen(const Launch& launch) {
             const auto& wanted = ::Environment::getInstance();
             if (engine().drawsWithVulkan() || engine().drawsWithDirect3D()) {
                 drawnWith = with;
-                // Cores only know 11.
+                // Cores get 11.
                 if (wanted.isUseDirect3D()) drawnWith.api = GraphicsApi::Direct3D11;
                 logGraphics();
                 graphicsVendor = with.card;

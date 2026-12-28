@@ -31,8 +31,8 @@
 namespace libretrodroid::direct3d {
 
 /**
- * Direct3D 12, the one of the Xbox. The screen is a picture of ours, copied to the window when it's shown. No core
- * draws with it.
+ * Direct3D 12, the one of the Xbox. The screen is a picture of ours, copied to the window when it's shown. Cores that
+ * draw by themselves get 11 instead.
  */
 class Direct3D12Graphics : public Graphics {
 public:

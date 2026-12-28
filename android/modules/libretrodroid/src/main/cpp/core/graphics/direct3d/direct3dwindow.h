@@ -40,7 +40,7 @@ struct Direct3DWindow {
 class Graphics;
 
 /**
- * Throws when there is none to draw with. [forCore]: it draws with it too, which only 11 has. It keeps the window.
+ * Throws when there is none to draw with. [forCore]: it draws with it too, which is always with 11. It keeps the window.
  */
 std::unique_ptr<Graphics> createDirect3D(std::shared_ptr<const Direct3DWindow> window, bool forCore);
 /** The name of the graphics card that this window would be drawn with; empty: Direct3D doesn't work. */
