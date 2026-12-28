@@ -19,7 +19,7 @@ import tempfile
 
 VALUES = """layout(push_constant) uniform Values {
     vec4 foregroundBounds;
-    vec2 textureSize, consoleSize, direction;
+    vec2 textureSize, consoleSize, direction, shownSize;
     float screenDensity, blendFactor, opacity;
 };
 """

@@ -142,6 +142,13 @@ void Video::renderFrame(bool force) {
     draw.values.consoleSize[0] = float(frameWidth) / consoleScale;
     draw.values.consoleSize[1] = float(frameHeight) / consoleScale;
     draw.values.screenDensity = getScreenDensity();
+    // Its corners: 0, 0; then 0, 1; then 1, 0. It may be on its side.
+    const auto& corners = videoLayout.getForegroundVertices();
+    const auto length = [&](size_t corner) {
+        return std::hypot((corners[corner] - corners[0]) * float(screen.width) / 2, (corners[corner + 1] - corners[1]) * float(screen.height) / 2);
+    };
+    draw.values.shownSize[0] = length(4);
+    draw.values.shownSize[1] = length(2);
     for (size_t i = 0; i < shaders.size(); i++) {
         const bool last = i + 1 == shaders.size();
         draw.shader = shaders[i].get();

@@ -29,7 +29,7 @@ namespace libretrodroid {
 
 #include "shaders.inc"
 
-static_assert(sizeof(ShaderValues) == 13 * sizeof(float) && offsetof(ShaderValues, textureSize) == 16 && offsetof(ShaderValues, screenDensity) == 40,
+static_assert(sizeof(ShaderValues) == 15 * sizeof(float) && offsetof(ShaderValues, textureSize) == 16 && offsetof(ShaderValues, screenDensity) == 48,
               "as makeshaders.py lays it out");
 
 static constexpr VkFormat SCREEN_FORMAT = VK_FORMAT_R8G8B8A8_UNORM;

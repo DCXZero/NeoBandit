@@ -37,6 +37,16 @@ void VideoLayout::updateBuffers() {
     updateRelativeForegroundBounds();
 }
 
+/**
+ * NeoBandit: the picture's edges are the screen's pixels', so that a filter's lines are sharp. Half a pixel
+ * (common in the middle) goes down, also when it comes out a little more: both ends of an edge go the same way.
+ */
+static float toWholePixel(float place, unsigned size) {
+    if (size == 0) return place;
+    const float half = float(size) / 2;
+    return std::floor((place + 1) * half + 0.49F) / half - 1;
+}
+
 void VideoLayout::updateForegroundVertices() {
     float cosTheta = cos(-rotation);
     float sinTheta = sin(-rotation);
@@ -102,8 +112,8 @@ void VideoLayout::updateForegroundVertices() {
         float finalX = rawX * factorX + viewportXOffset;
         float finalY = rawY * factorY - viewportYOffset;
 
-        rotatedQuad[i][0] = finalX;
-        rotatedQuad[i][1] = finalY;
+        rotatedQuad[i][0] = toWholePixel(finalX, screenWidth);
+        rotatedQuad[i][1] = toWholePixel(finalY, screenHeight);
     }
 
     foregroundVertices[0] = rotatedQuad[0][0];

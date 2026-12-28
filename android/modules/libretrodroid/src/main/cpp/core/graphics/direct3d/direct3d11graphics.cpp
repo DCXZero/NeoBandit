@@ -27,7 +27,7 @@
 
 namespace libretrodroid::direct3d {
 
-static_assert(sizeof(ShaderValues) == 13 * sizeof(float) && offsetof(ShaderValues, textureSize) == 16 && offsetof(ShaderValues, screenDensity) == 40,
+static_assert(sizeof(ShaderValues) == 15 * sizeof(float) && offsetof(ShaderValues, textureSize) == 16 && offsetof(ShaderValues, screenDensity) == 48,
               "as the shaders have it");
 
 template<typename Work>

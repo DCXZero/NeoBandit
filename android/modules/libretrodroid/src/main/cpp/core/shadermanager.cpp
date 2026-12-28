@@ -35,23 +35,29 @@ const std::string ShaderManager::defaultShaderVertex =
     "uniform lowp sampler2D texture;\n"
     "uniform HIGHP vec2 textureSize;\n"
     "uniform HIGHP vec2 consoleSize;\n"
+    "uniform HIGHP vec2 shownSize;\n"
     "\n"
     "varying mediump float screenMaskStrength;\n"
-    "varying mediump float smoothMask;\n"
-    "varying HIGHP float screenPixel;\n"
+    "varying mediump vec2 smoothMask;\n"
+    "varying HIGHP vec2 screenPixel;\n"
     "varying HIGHP vec2 coords;\n"
     "varying HIGHP vec2 screenCoords;\n"
     "varying HIGHP vec2 consoleCoords;\n"
     "void main() {\n"
     "  coords = vCoordinate;\n"
     "  screenCoords = coords * textureSize;\n"
-    "  consoleCoords = coords * consoleSize;\n"
-    // Two or three screen pixels are too few for a smooth line or dot (it would come out uneven, or not
-    // at all): then the line is one of them, the first of each console pixel.
-    "  HIGHP float pixelSize = screenDensity * textureSize.y / consoleSize.y;\n"
+    // Two or three screen pixels are too few for a smooth line or dot: then the line is one of them.
+    // Up to four, it comes every so many whole ones, the nearest to the console's pixels: were it at
+    // each of those, one line would be two screen pixels from the next, another three.
+    "  HIGHP vec2 pixelSize = shownSize / consoleSize;\n"
+    "  screenMaskStrength = smoothstep(1.4, 2.0, min(pixelSize.x, pixelSize.y));\n"
+    "  HIGHP vec2 whole = max(floor(pixelSize + 0.5), 2.0);\n"
+    "  HIGHP vec2 fits = step(abs(pixelSize - whole) * consoleSize, vec2(0.5));\n"
+    "  HIGHP vec2 small = step(pixelSize, vec2(4.0));\n"
+    "  pixelSize = mix(pixelSize, whole, small);\n"
+    "  consoleCoords = coords * shownSize / pixelSize;\n"
     "  screenPixel = 1.0 / pixelSize;\n"
-    "  smoothMask = smoothstep(2.0, 6.0, pixelSize);\n"
-    "  screenMaskStrength = smoothstep(1.4, 2.0, pixelSize);\n"
+    "  smoothMask = mix(vec2(1.0), smoothstep(vec2(2.0), vec2(6.0), pixelSize), max(fits, small));\n"
     "  gl_Position = vPosition;\n"
     "}\n";
 
@@ -85,22 +91,32 @@ const std::string ShaderManager::crtShaderFragment =
     "varying HIGHP vec2 screenCoords;\n"
     "varying HIGHP vec2 consoleCoords;\n"
     "varying mediump float screenMaskStrength;\n"
-    "varying mediump float smoothMask;\n"
-    "varying HIGHP float screenPixel;\n"
+    "varying mediump vec2 smoothMask;\n"
+    "varying HIGHP vec2 screenPixel;\n"
     "\n"
     "#define INTENSITY 0.30\n"
     "#define BRIGHTBOOST 0.30\n"
+    "\n"
+    // The line's share of this screen pixel.
+    "HIGHP vec2 lines(HIGHP vec2 place) {\n"
+    "  HIGHP vec2 away = abs(fract(place - 0.5 * screenPixel + 0.5) - 0.5) / screenPixel;\n"
+    "  return clamp(1.0 - away, 0.0, 1.0);\n"
+    "}\n"
+    "\n"
+    // The smooth line's darkness, added up from 0 to there: a screen pixel gets its average, not one point's.
+    "HIGHP float sum(HIGHP float place) {\n"
+    "  HIGHP float middle = fract(place) - 0.5;\n"
+    "  return 0.5 * floor(place) + middle * abs(middle);\n"
+    "}\n"
     "\n"
     "void main() {\n"
     "  lowp vec3 texel = texture2D(texture, coords).rgb;\n"
     "  lowp vec3 pixelHigh = ((1.0 + BRIGHTBOOST) - (0.2 * texel)) * texel;\n"
     "  lowp vec3 pixelLow  = ((1.0 - INTENSITY) + (0.1 * texel)) * texel;\n"
     "\n"
-    "  HIGHP vec2 consolePixel = fract(consoleCoords);\n"
-    "  HIGHP vec2 coords = consolePixel * 2.0 - vec2(1.0);\n"
-    "\n"
-    "  lowp float line = step(screenPixel, consolePixel.y);\n"
-    "  lowp float mask = mix(line, 1.0 - abs(coords.y), smoothMask);\n"
+    "  HIGHP float place = fract(consoleCoords.y), reach = 0.5 * screenPixel.y;\n"
+    "  mediump float curve = 1.0 - (sum(place + reach) - sum(place - reach)) / screenPixel.y;\n"
+    "  mediump float mask = mix(1.0 - lines(consoleCoords).y, curve, smoothMask.y);\n"
     "\n"
     "  gl_FragColor = vec4(mix(texel, mix(pixelLow, pixelHigh, mask), screenMaskStrength), 1.0);\n"
     "}\n";
@@ -121,11 +137,23 @@ const std::string ShaderManager::lcdShaderFragment =
     "varying HIGHP vec2 screenCoords;\n"
     "varying HIGHP vec2 consoleCoords;\n"
     "varying mediump float screenMaskStrength;\n"
-    "varying mediump float smoothMask;\n"
-    "varying HIGHP float screenPixel;\n"
+    "varying mediump vec2 smoothMask;\n"
+    "varying HIGHP vec2 screenPixel;\n"
     "\n"
     "#define INTENSITY 0.25\n"
     "#define BRIGHTBOOST 0.25\n"
+    "\n"
+    // The line's share of this screen pixel.
+    "HIGHP vec2 lines(HIGHP vec2 place) {\n"
+    "  HIGHP vec2 away = abs(fract(place - 0.5 * screenPixel + 0.5) - 0.5) / screenPixel;\n"
+    "  return clamp(1.0 - away, 0.0, 1.0);\n"
+    "}\n"
+    "\n"
+    // The smooth dot's darkness, added up as the CRT filter's line.
+    "HIGHP vec2 sum(HIGHP vec2 place) {\n"
+    "  HIGHP vec2 middle = fract(place) - 0.5;\n"
+    "  return (floor(place) + 4.0 * middle * middle * middle) / 3.0;\n"
+    "}\n"
     "\n"
     "void main() {\n"
     "  mediump vec2 threshold = vec2(1.0 / screenDensity);\n"
@@ -137,12 +165,10 @@ const std::string ShaderManager::lcdShaderFragment =
     "  lowp vec3 pixelHigh = ((1.0 + BRIGHTBOOST) - (0.2 * texel)) * texel;\n"
     "  lowp vec3 pixelLow  = ((1.0 - INTENSITY) + (0.1 * texel)) * texel;\n"
     "\n"
-    "  HIGHP vec2 consolePixel = fract(consoleCoords);\n"
-    "  HIGHP vec2 coords = consolePixel * 2.0 - vec2(1.0);\n"
-    "  coords = coords * coords;\n"
-    "\n"
-    "  lowp float grid = 0.5 * (step(screenPixel, consolePixel.x) + step(screenPixel, consolePixel.y));\n"
-    "  mediump float mask = mix(grid, 1.0 - coords.x - coords.y, smoothMask);\n"
+    "  HIGHP vec2 place = fract(consoleCoords), reach = 0.5 * screenPixel;\n"
+    "  mediump vec2 curve = (sum(place + reach) - sum(place - reach)) / screenPixel;\n"
+    "  mediump vec2 dark = mix(0.5 * lines(consoleCoords), curve, smoothMask);\n"
+    "  mediump float mask = 1.0 - dark.x - dark.y;\n"
     "\n"
     "  gl_FragColor = vec4(mix(texel, mix(pixelLow, pixelHigh, mask), screenMaskStrength), 1.0);\n"
     "}\n";
@@ -1547,7 +1573,8 @@ bool same(vec3 a, vec3 b) {
 }
 
 void main() {
-  HIGHP vec2 pos = coords * textureSize;
+  // A little more: a screen pixel just between two would take either, by rounding.
+  HIGHP vec2 pos = coords * textureSize + 0.002;
   HIGHP vec2 base = (floor(pos) + 0.5) / textureSize;
   vec2 fp = fract(pos);
   vec3 E = px(base, 0.0, 0.0);

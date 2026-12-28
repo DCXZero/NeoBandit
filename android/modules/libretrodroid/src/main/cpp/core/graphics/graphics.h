@@ -78,6 +78,8 @@ public:
 struct ShaderValues {
     float foregroundBounds[4] = {};
     float textureSize[2] = {}, consoleSize[2] = {}, direction[2] = {};
+    /** On the screen, in pixels, along the picture's own width and height. */
+    float shownSize[2] = {};
     float screenDensity = 0, blendFactor = 0, opacity = 0;
 };
 

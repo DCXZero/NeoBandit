@@ -155,6 +155,7 @@ public:
         textureSize = place("textureSize");
         consoleSize = place("consoleSize");
         direction = place("direction");
+        shownSize = place("shownSize");
         screenDensity = place("screenDensity");
         blendFactor = place("blendFactor");
         opacity = place("opacity");
@@ -171,6 +172,7 @@ public:
         glUniform2f(textureSize, values.textureSize[0], values.textureSize[1]);
         glUniform2f(consoleSize, values.consoleSize[0], values.consoleSize[1]);
         glUniform2f(direction, values.direction[0], values.direction[1]);
+        glUniform2f(shownSize, values.shownSize[0], values.shownSize[1]);
         glUniform1f(screenDensity, values.screenDensity);
         glUniform1f(blendFactor, values.blendFactor);
         glUniform1f(opacity, values.opacity);
@@ -181,7 +183,7 @@ public:
 
 private:
     const GlGraphics& owner;
-    GLint picture = -1, foregroundBounds = -1, textureSize = -1, consoleSize = -1, direction = -1;
+    GLint picture = -1, foregroundBounds = -1, textureSize = -1, consoleSize = -1, direction = -1, shownSize = -1;
     GLint screenDensity = -1, blendFactor = -1, opacity = -1;
 };
 
