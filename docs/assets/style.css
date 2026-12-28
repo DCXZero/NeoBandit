@@ -180,6 +180,11 @@ td:last-child, th:last-child { padding-right: 0; }
 .name .picture { width: 38px; height: 38px; }
 .name .picture img { width: 31px; height: 31px; }
 .platform { margin-bottom: 18px; }
+#yours { margin: 24px 0 32px; }
+#yours p { margin: 14px 0 0; }
+[hidden] { display: none !important; }
+button.btn { font-family: inherit; cursor: pointer; }
+.btn.off, .btn.off:hover { background: var(--surface-2); color: var(--text-2); transform: none; }
 .platform h2 { margin: 0 0 2px; }
 .platform table { margin-top: 6px; }
 .downloads td:first-child { width: 25%; font-weight: 600; }
