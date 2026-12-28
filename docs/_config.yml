@@ -1,6 +1,8 @@
 title: NeoBandit
-description: A free, open-source retro game emulator for Android.
-theme: jekyll-theme-minimal
-# Only the privacy policy is published; the Play Console notes stay in the repo.
+description: Free and open-source multi-system retro game emulator. No ads, no tracking.
+defaults:
+  - scope: {path: ""}
+    values: {layout: default}
+# The Play Console notes stay in the repo.
 exclude:
   - play-console.md

@@ -1,0 +1,21 @@
+# The download page. A file without a url shows "Coming soon". For a release, fill them in: links such as
+# https://github.com/DCXZero/NeoBandit/releases/latest/download/NeoBandit-windows-setup.exe
+# always give the last release's file, so they only have to be written once.
+- system: Windows
+  needs: 64-bit Windows 10 or 11
+  files:
+    - name: Installer
+      about: For most people. Installs it for you or for everyone, and updates the one you have.
+      url:
+    - name: Portable (.zip)
+      about: Extract it anywhere and open NeoBandit.exe.
+      url:
+- system: Linux
+  needs: a 64-bit Linux from 2024 on, such as Linux Mint 22 or Ubuntu 24.04
+  files:
+    - name: AppImage
+      about: For most people. Allow it to run in its Properties, then open it.
+      url:
+    - name: Portable (.tar.xz)
+      about: Extract it anywhere and start neobandit.
+      url:

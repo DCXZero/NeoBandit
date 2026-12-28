@@ -5,6 +5,8 @@ permalink: /privacy/
 
 <!-- Copy of PRIVACY.md for GitHub Pages: keep the two in sync. -->
 
+# Privacy policy
+
 _Last updated: 23 December 2026_
 
 NeoBandit is a free, open-source emulator for Android, Android TV, Windows and Linux. It has no ads, no

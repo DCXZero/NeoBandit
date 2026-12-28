@@ -1,0 +1,25 @@
+---
+title: Systems
+permalink: /systems/
+description: The systems NeoBandit runs, with the emulator core, game files and BIOS of each one.
+---
+<h1>Systems</h1>
+<p>NeoBandit doesn't include games or BIOS files: use your own, legally obtained. Nintendo DS, 3DS, PSP and Dreamcast need a fast device, and on Android 3DS needs a 64-bit one.</p>
+{% for group in site.data.systems %}
+<h2>{{ group.maker }}</h2>
+<table class="systems">
+  <thead><tr><th>System</th><th>Core</th><th>Files</th><th>BIOS</th></tr></thead>
+  <tbody>
+  {% for system in group.systems %}<tr><td>{{ system.name }}</td><td data-name="Core"><a href="{{ system.url }}">{{ system.core }}</a></td><td data-name="Files">{{ system.files }}</td><td data-name="BIOS">{% if system.bios == "needed" %}<b>Needed</b>: {{ system.bios_files }}{% elsif system.bios %}Recommended: {{ system.bios_files }}{% endif %}</td></tr>
+  {% endfor %}</tbody>
+</table>
+{% endfor %}
+<h2>About the files</h2>
+<ul>
+  <li>Games can also be in a .zip, each in its own.</li>
+  <li>Arcade games go in a folder named FBNeo or MAME.</li>
+  <li>Other games are recognized by themselves. If one isn't, put it in a folder named after its system, such as PSX or SegaCD.</li>
+  <li>DOS games: put the game in a .zip and change the end of its name to .dosz.</li>
+  <li>BIOS files go in the bios folder, inside your NeoBandit folder.</li>
+  <li><b>Needed</b>: games don't start without it. <b>Recommended</b>: more games work with it. The rest need none.</li>
+</ul>
