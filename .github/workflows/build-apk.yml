@@ -56,3 +56,18 @@ jobs:
           retention-days: 30
           path: neobandit-test-armeabi-v7a.apk
           archive: false
+
+      # Emulators on a PC, Android TV's too: most have one of these.
+      - name: Upload the APK for 64-bit emulators
+        uses: actions/upload-artifact@v7
+        with:
+          retention-days: 30
+          path: neobandit-test-x86_64.apk
+          archive: false
+
+      - name: Upload the APK for 32-bit emulators
+        uses: actions/upload-artifact@v7
+        with:
+          retention-days: 30
+          path: neobandit-test-x86.apk
+          archive: false
