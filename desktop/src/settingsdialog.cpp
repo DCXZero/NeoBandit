@@ -876,7 +876,7 @@ void SettingsDialog::updateBios() {
             label->setAlignment(Qt::AlignCenter);
             label->setToolTip(file.stateName());
             biosTree->setItemWidget(item, 3, label);
-        } else if (file.state == BiosFile::State::Required) item->setForeground(3, QColor(225, 75, 75));
+        } else if (file.state == BiosFile::State::Required) item->setForeground(3, QColor(0xef4444));
         else item->setForeground(3, palette().color(QPalette::PlaceholderText));
     }
     biosTree->verticalScrollBar()->setValue(scrolled);

@@ -44,15 +44,35 @@ object SeededColors {
     /** As light as [color], without its colour. */
     fun gray(color: Color): Color = Color(Hct.from(0.0, 0.0, Hct.fromInt(color.toArgb()).tone).toInt())
 
-    /** A fixed colour's scheme, with its own accents instead of Material's. */
+    /** A fixed colour's scheme, with its own shades instead of Material's; those have only what's almost neutral. */
     fun scheme(
         preset: AppColorPreset,
         dark: Boolean,
     ): ColorScheme {
         val chroma = chromaOf(preset.base)
+        val (accent, other) = if (dark) preset.light to preset.dark else preset.dark to preset.light
+        val (container, content) = if (dark) preset.deep to preset.soft else preset.soft to preset.deep
         return scheme(preset.base, dark, if (chroma < MUTED_CHROMA) chroma else maxOf(PRIMARY_CHROMA, chroma))
-            .withAccents(Color(if (dark) preset.light else preset.dark), Color(if (dark) preset.dark else preset.light))
+            .withAccents(Color(accent), Color(other))
+            .withContainers(Color(container), Color(content))
     }
+
+    /** One colour for all that's coloured. */
+    private fun ColorScheme.withContainers(
+        container: Color,
+        content: Color,
+    ) = copy(
+        primaryContainer = container,
+        onPrimaryContainer = content,
+        secondary = primary,
+        onSecondary = onPrimary,
+        secondaryContainer = container,
+        onSecondaryContainer = content,
+        tertiary = primary,
+        onTertiary = onPrimary,
+        tertiaryContainer = container,
+        onTertiaryContainer = content,
+    )
 
     /** From the hue of [seed], with strong accents that can be read. */
     fun vividScheme(

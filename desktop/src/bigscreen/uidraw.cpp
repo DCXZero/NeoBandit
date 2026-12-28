@@ -33,7 +33,7 @@ constexpr float BAND = 148, BUTTON_ICON = 20, BUTTON_ICON_SPACE = 28;
 /** Under a tile: its game's name and system. */
 constexpr float TEXTS = 46;
 constexpr float ZOOM = 0.06f;
-constexpr Color SHADE = 0x99000000, STAR = solid(0xffc800), RED = solid(0xff6b6b), DARK_RED = solid(0xc01c28);
+constexpr Color SHADE = 0x99000000, STAR = solid(0xffc800), RED = solid(0xf87171), DARK_RED = solid(0xdc2626);
 
 /** [turn]: 0 to 1, around the wheel of colors. */
 Color colorOf(float turn, float saturation, float lightness) {
@@ -756,7 +756,7 @@ void Ui::drawRow(const Box& box, const Row& row, bool focus) {
         const auto color = faded(focus ? look.onBase : look.accent, shown);
         if (row.chosen != 0) {
             canvas.fill(place, color, 5);
-            drawIcon("check-light", {x + 2, middle - 9, 18, 18}, focus ? look.base : look.dark ? solid(0x10202f) : WHITE);
+            drawIcon("check-light", {x + 2, middle - 9, 18, 18}, focus ? look.base : look.dark ? BLACK : WHITE);
         } else canvas.outline(place, focus ? color : quiet, 5, 2);
         x += 36;
     }
@@ -766,7 +766,7 @@ void Ui::drawRow(const Box& box, const Row& row, bool focus) {
     if (row.kind == Row::Kind::Switch && !row.check) {
         const bool on = row.chosen != 0;
         canvas.fill({right - 44, middle - 12, 44, 24}, faded(on ? (focus ? look.onBase : look.accent) : solid(look.dark ? 0x5a5a5a : 0xa0a0a0), shown), 12);
-        canvas.circle(on ? right - 12 : right - 32, middle, 9, on ? (focus ? look.base : solid(look.dark ? 0x10202f : 0xffffff)) : WHITE);
+        canvas.circle(on ? right - 12 : right - 32, middle, 9, on ? (focus ? look.base : look.dark ? BLACK : WHITE) : WHITE);
         right -= 58;
     } else if (row.kind == Row::Kind::Slider) {
         const auto number = std::to_string(row.chosen) + row.unit;

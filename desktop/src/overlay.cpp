@@ -44,7 +44,7 @@ QImage Overlay::drawn(const Notice& notice, int fontSize) {
         painter.drawRoundedRect(QRectF(picture.rect()).adjusted(line / 2, line / 2, -line / 2, -line / 2), corner, corner);
         if (iconSize > 0) {
             const auto image = tinted(QImage(QString::fromStdString(":/icons/" + notice.icon + ".png")).scaled(iconSize, iconSize, Qt::KeepAspectRatio, Qt::SmoothTransformation),
-                                      notice.problem ? QColor(255, 112, 112) : QColor(240, 240, 240));
+                                      notice.problem ? QColor(0xf87171) : QColor(240, 240, 240));
             painter.drawImage(side, above + (inside - iconSize) / 2, image);
         }
         painter.translate(side + iconSize + gap, above + (inside - textHeight) / 2);

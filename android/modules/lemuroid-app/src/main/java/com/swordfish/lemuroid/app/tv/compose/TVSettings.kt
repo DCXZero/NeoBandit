@@ -113,7 +113,7 @@ import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER_V
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalDarkTheme
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalPureBlack
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_SYSTEM
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.appColorScheme
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.appColorSample
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.defaultAppColor
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.wallpaperColorsSupported
 import com.swordfish.lemuroid.app.shared.covers.ArtworkType
@@ -609,7 +609,7 @@ private fun ThemeColorRow(onChoice: (TVChoice) -> Unit) {
             }
             APP_COLOR_PRESETS.forEachIndexed { i, (value, _) -> add(value to presetNames[i]) }
         }
-    val dots = remember(dark) { entries.map { (value, _) -> appColorScheme(context, value, dark).primary } }
+    val dots = remember(dark) { entries.map { (value, _) -> appColorSample(context, value, dark) } }
     val state = indexPreferenceState(R.string.pref_key_app_color, defaultAppColor(), entries.map { it.first })
     ChoiceRow(
         stringResource(R.string.settings_title_app_color),

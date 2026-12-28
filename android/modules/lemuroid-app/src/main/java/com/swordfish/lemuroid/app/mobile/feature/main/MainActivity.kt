@@ -84,6 +84,7 @@ import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppNightMode
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalBackgroundTint
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalTintColor
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_SYSTEM
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.ThemedSystemBars
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberStringPreference
@@ -635,7 +636,7 @@ private const val START_SCREEN_SYSTEMS = "systems"
 @Composable
 internal fun Modifier.tintedBackground(): Modifier {
     val background = MaterialTheme.colorScheme.background
-    val most = if (LocalBackgroundTint.current) background.withHueOf(MaterialTheme.colorScheme.primary) else background
+    val most = if (LocalBackgroundTint.current) background.withHueOf(LocalTintColor.current) else background
     var size by remember { mutableStateOf(IntSize.Zero) }
     // For another size, the last one is there until the new one is made; for other colours, none.
     val colors = background to most

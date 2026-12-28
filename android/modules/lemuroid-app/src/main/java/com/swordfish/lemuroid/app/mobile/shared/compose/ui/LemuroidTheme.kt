@@ -64,6 +64,7 @@ private fun AppColors(
     val tint by rememberBooleanPreference(stringResource(R.string.pref_key_background_tint), true)
 
     val baseColors = remember(appColor, darkTheme) { appColorScheme(context, appColor, darkTheme) }
+    val tintColor = remember(appColor, darkTheme) { appColorSample(context, appColor, darkTheme) }
     val colors =
         when {
             pureBlack -> baseColors.pureBlack()
@@ -80,6 +81,7 @@ private fun AppColors(
         CompositionLocalProvider(
             LocalPureBlack provides pureBlack,
             LocalBackgroundTint provides (tint && !pureBlack),
+            LocalTintColor provides tintColor,
             LocalDarkTheme provides darkTheme,
         ) {
             // NeoBandit: a clear focus highlight for the D-pad on TVs.
@@ -104,14 +106,21 @@ const val APP_COLOR_WALLPAPER_VIVID = "wallpaper_vivid"
 private const val APP_COLOR_BLUE = "blue"
 
 /**
- * NeoBandit: a fixed colour: [base] is the colour itself, [light] the accent on the dark theme and [dark]
- * the one on the light theme, both easy to read there.
+ * NeoBandit: a fixed colour: [base] is the colour itself (also the Background tint's), [light] the accent on
+ * the dark theme and [dark] the one on the light theme, both easy to read there. [soft] and [deep] are behind
+ * what's selected on the light and the dark theme, and the text on each other.
  */
 class AppColorPreset(
     val base: Int,
     val light: Int,
     val dark: Int,
+    val soft: Int,
+    val deep: Int,
 )
+
+private fun preset(vararg rgb: Int) = rgb.map { it or OPAQUE }.let { AppColorPreset(it[0], it[1], it[2], it[3], it[4]) }
+
+private const val OPAQUE = 0xFF000000.toInt()
 
 /**
  * NeoBandit: the App color setting's fixed colours, the same on the desktop (PRESETS in theme.cpp). Tailwind CSS's
@@ -119,26 +128,26 @@ class AppColorPreset(
  */
 val APP_COLOR_PRESETS: List<Pair<String, AppColorPreset>> =
     listOf(
-        "red" to AppColorPreset(0xFFDC2626.toInt(), 0xFFF87171.toInt(), 0xFFB91C1C.toInt()),
-        "orange" to AppColorPreset(0xFFF97316.toInt(), 0xFFFB923C.toInt(), 0xFFC2410C.toInt()),
-        "amber" to AppColorPreset(0xFFF59E0B.toInt(), 0xFFFBBF24.toInt(), 0xFFB45309.toInt()),
-        "yellow" to AppColorPreset(0xFFEAB308.toInt(), 0xFFFACC15.toInt(), 0xFFA16207.toInt()),
-        "lime" to AppColorPreset(0xFF84CC16.toInt(), 0xFFA3E635.toInt(), 0xFF4D7C0F.toInt()),
-        "green" to AppColorPreset(0xFF22C55E.toInt(), 0xFF4ADE80.toInt(), 0xFF15803D.toInt()),
-        "emerald" to AppColorPreset(0xFF10B981.toInt(), 0xFF34D399.toInt(), 0xFF047857.toInt()),
-        "teal" to AppColorPreset(0xFF14B8A6.toInt(), 0xFF2DD4BF.toInt(), 0xFF0F766E.toInt()),
-        "cyan" to AppColorPreset(0xFF06B6D4.toInt(), 0xFF22D3EE.toInt(), 0xFF0E7490.toInt()),
-        "sky" to AppColorPreset(0xFF0EA5E9.toInt(), 0xFF38BDF8.toInt(), 0xFF0369A1.toInt()),
-        "blue" to AppColorPreset(0xFF2563EB.toInt(), 0xFF60A5FA.toInt(), 0xFF1D4ED8.toInt()),
-        "indigo" to AppColorPreset(0xFF4F46E5.toInt(), 0xFF818CF8.toInt(), 0xFF4338CA.toInt()),
-        "violet" to AppColorPreset(0xFF7C3AED.toInt(), 0xFFA78BFA.toInt(), 0xFF6D28D9.toInt()),
-        "purple" to AppColorPreset(0xFF9333EA.toInt(), 0xFFC084FC.toInt(), 0xFF7E22CE.toInt()),
-        "fuchsia" to AppColorPreset(0xFFC026D3.toInt(), 0xFFE879F9.toInt(), 0xFFA21CAF.toInt()),
-        "pink" to AppColorPreset(0xFFDB2777.toInt(), 0xFFF472B6.toInt(), 0xFFBE185D.toInt()),
-        "rose" to AppColorPreset(0xFFE11D48.toInt(), 0xFFFB7185.toInt(), 0xFFBE123C.toInt()),
-        "brown" to AppColorPreset(0xFF966440.toInt(), 0xFFC69A7B.toInt(), 0xFF7D5236.toInt()),
-        "slate" to AppColorPreset(0xFF64748B.toInt(), 0xFF94A3B8.toInt(), 0xFF475569.toInt()),
-        "gray" to AppColorPreset(0xFF737373.toInt(), 0xFFA3A3A3.toInt(), 0xFF525252.toInt()),
+        "red" to preset(0xDC2626, 0xF87171, 0xB91C1C, 0xFECACA, 0x991B1B),
+        "orange" to preset(0xF97316, 0xFB923C, 0xC2410C, 0xFED7AA, 0x9A3412),
+        "amber" to preset(0xF59E0B, 0xFBBF24, 0xB45309, 0xFDE68A, 0x92400E),
+        "yellow" to preset(0xEAB308, 0xFACC15, 0xA16207, 0xFEF08A, 0x854D0E),
+        "lime" to preset(0x84CC16, 0xA3E635, 0x4D7C0F, 0xD9F99D, 0x3F6212),
+        "green" to preset(0x22C55E, 0x4ADE80, 0x15803D, 0xBBF7D0, 0x166534),
+        "emerald" to preset(0x10B981, 0x34D399, 0x047857, 0xA7F3D0, 0x065F46),
+        "teal" to preset(0x14B8A6, 0x2DD4BF, 0x0F766E, 0x99F6E4, 0x115E59),
+        "cyan" to preset(0x06B6D4, 0x22D3EE, 0x0E7490, 0xA5F3FC, 0x155E75),
+        "sky" to preset(0x0EA5E9, 0x38BDF8, 0x0369A1, 0xBAE6FD, 0x075985),
+        "blue" to preset(0x2563EB, 0x60A5FA, 0x1D4ED8, 0xBFDBFE, 0x1E40AF),
+        "indigo" to preset(0x4F46E5, 0x818CF8, 0x4338CA, 0xC7D2FE, 0x3730A3),
+        "violet" to preset(0x7C3AED, 0xA78BFA, 0x6D28D9, 0xDDD6FE, 0x5B21B6),
+        "purple" to preset(0x9333EA, 0xC084FC, 0x7E22CE, 0xE9D5FF, 0x6B21A8),
+        "fuchsia" to preset(0xC026D3, 0xE879F9, 0xA21CAF, 0xF5D0FE, 0x86198F),
+        "pink" to preset(0xDB2777, 0xF472B6, 0xBE185D, 0xFBCFE8, 0x9D174D),
+        "rose" to preset(0xE11D48, 0xFB7185, 0xBE123C, 0xFECDD3, 0x9F1239),
+        "brown" to preset(0x966440, 0xC69A7B, 0x7D5236, 0xEAD5C6, 0x5E3D28),
+        "slate" to preset(0x64748B, 0x94A3B8, 0x475569, 0xCBD5E1, 0x334155),
+        "gray" to preset(0x737373, 0xA3A3A3, 0x525252, 0xD4D4D4, 0x404040),
     )
 
 /** Wallpaper colours need Android 12. */
@@ -168,6 +177,15 @@ fun appColorScheme(
     return if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
 }
 
+/** NeoBandit: an App color value's own colour: in the list of colours and for the Background tint. */
+fun appColorSample(
+    context: Context,
+    appColor: String,
+    darkTheme: Boolean,
+): Color =
+    APP_COLOR_PRESETS.firstOrNull { it.first == appColor }?.let { Color(it.second.base) }
+        ?: appColorScheme(context, appColor, darkTheme).primary
+
 private const val MIN_VIVID_SEED_CHROMA = 6.0
 private val TINTED_WHITE = Color(0xFFF4F4F4)
 
@@ -179,6 +197,9 @@ val LocalPureBlack = staticCompositionLocalOf { false }
 
 /** NeoBandit: true when the background has the accent colour's hue (never on pure black). */
 val LocalBackgroundTint = staticCompositionLocalOf { false }
+
+/** NeoBandit: the Background tint's colour, as on the desktop. */
+val LocalTintColor = staticCompositionLocalOf { Color.Gray }
 
 /** NeoBandit: every colour of [target], animated when it changes (theme switches). */
 @Composable
