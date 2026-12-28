@@ -293,6 +293,8 @@ void Ui::drawTiles(const Box& area, Grid& grid, const std::vector<int>& games, f
 void Ui::drawList(const Box& area, Grid& grid, const std::vector<int>& games, bool withArtwork, bool active) {
     constexpr float ROW = 56;
     grid.columns = 1;
+    // One less than those that show: the last one is still there after it.
+    grid.page = std::max(1, int(area.h / ROW) - 1);
     const float wide = withArtwork ? area.w * 0.56f : area.w;
     const Box rows {area.x, area.y, wide, area.h};
     grid.scroll.most = float(games.size()) * ROW + 16 - area.h;

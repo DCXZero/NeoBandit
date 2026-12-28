@@ -355,6 +355,7 @@ private fun TellFocusedGame(
     val focus = LocalTVFocus.current
     DisposableEffect(game) {
         focus.game = game
+        focus.lastGameId = game.id
         onDispose { if (focus.game === game) focus.game = null }
     }
 }
@@ -585,6 +586,7 @@ internal enum class TVLayoutKey(
 ) {
     HOME("tv_view_layout_home", LemuroidLayout.TILES_LARGE, tilesOnly = true),
     GAMES("tv_view_layout_games", LemuroidLayout.TILES_LARGE),
+    FAVORITES("tv_view_layout_favorites", LemuroidLayout.TILES_LARGE),
     SYSTEMS("tv_view_layout_systems", LemuroidLayout.TILES_LARGE, tilesOnly = true),
     SYSTEM_GAMES("tv_view_layout_system_games", LemuroidLayout.TILES_LARGE),
     SEARCH("tv_view_layout_search", LemuroidLayout.LIST),
@@ -669,6 +671,21 @@ internal fun GamesPage(
             if (startGame.tryFocus()) return@LaunchedEffect
             delay(FIRST_GAME_FOCUS_DELAY_MS)
         }
+    }
+
+    // The focused game may leave the page (no longer a favorite): the next one takes the focus, or the tabs.
+    var countBefore by remember(gamesFlow) { mutableIntStateOf(0) }
+    LaunchedEffect(gamesFlow, games.itemCount) {
+        val fewer = games.itemCount < countBefore
+        countBefore = games.itemCount
+        val listed = games.itemSnapshotList.items.any { it.id == focus.lastGameId }
+        if (!fewer || listed || focus.game != null || focus.tabsHaveFocus) return@LaunchedEffect
+        startAt = focus.gameIndex.coerceIn(0, (games.itemCount - 1).coerceAtLeast(0))
+        repeat(if (games.itemCount > 0) FIRST_GAME_FOCUS_TRIES else 0) {
+            delay(FIRST_GAME_FOCUS_DELAY_MS)
+            if (focus.game != null || startGame.tryFocus()) return@LaunchedEffect
+        }
+        focus.focusTabs()
     }
 
     Column(modifier = Modifier.fillMaxSize()) {

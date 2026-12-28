@@ -17,6 +17,12 @@ using namespace std::chrono_literals;
 
 bool Ui::Grid::move(int dx, int dy) {
     if (count == 0) return false;
+    if (dx != 0 && page > 0) {
+        const int before = focus;
+        set(focus + dx * page);
+        follow = true;
+        return focus != before;
+    }
     const int column = focus % columns;
     int to = focus + dx;
     if (dx < 0 && column == 0) return false;

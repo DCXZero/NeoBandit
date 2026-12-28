@@ -179,6 +179,8 @@ private:
     /** Things in rows and columns. */
     struct Grid {
         int focus = 0, columns = 1, count = 0;
+        /** Of a list: how many rows left and right go. */
+        int page = 0;
         Glide scroll;
         /** To the focus, the next time it's drawn. */
         bool follow = false;

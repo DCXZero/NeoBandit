@@ -60,12 +60,18 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -119,6 +125,7 @@ internal enum class TVSection(
 ) {
     HOME(R.string.title_home),
     GAMES(R.string.title_all_games),
+    FAVORITES(R.string.favorites),
     SYSTEMS(R.string.title_systems),
     SEARCH(R.string.title_search),
     SETTINGS(R.string.title_settings),
@@ -158,6 +165,9 @@ internal class TVFocus {
     /** The focused game, for the gamepad's buttons and the hints; its place in its page, for the views. */
     var game by mutableStateOf<Game?>(null)
     var gameIndex = 0
+
+    /** The last one that had the focus, also after losing it. */
+    var lastGameId: Int? = null
     var onSystem by mutableStateOf(false)
 
     /** The page's views, if it has any. */
@@ -414,7 +424,7 @@ private fun rememberFocusPage(focus: TVFocus): () -> Unit {
     }
 }
 
-/** The Start screen setting (Home, Games or Systems). */
+/** The Start screen setting (Home, All games, Favorites or Systems). */
 private fun startSection(context: Context): TVSection {
     val value =
         SharedPreferencesHelper
@@ -422,6 +432,7 @@ private fun startSection(context: Context): TVSection {
             .getString(context.getString(R.string.pref_key_start_screen), "home")
     return when (value) {
         "games" -> TVSection.GAMES
+        "favorites" -> TVSection.FAVORITES
         "systems" -> TVSection.SYSTEMS
         else -> TVSection.HOME
     }
@@ -465,6 +476,8 @@ private fun SectionPage(
     val scope = rememberCoroutineScope()
     val allGames =
         remember { buildFlowPaging(PAGE_SIZE, scope) { retrogradeDb.gameDao().selectAllByTitle() } }
+    val favorites =
+        remember { buildFlowPaging(PAGE_SIZE, scope) { retrogradeDb.gameDao().selectFavorites() } }
     when (section) {
         TVSection.HOME -> {
             HomeScreen(home, callbacks, actions)
@@ -472,6 +485,10 @@ private fun SectionPage(
 
         TVSection.GAMES -> {
             GamesPage(stringResource(R.string.title_all_games), TVLayoutKey.GAMES, allGames, callbacks)
+        }
+
+        TVSection.FAVORITES -> {
+            GamesPage(stringResource(R.string.favorites), TVLayoutKey.FAVORITES, favorites, callbacks)
         }
 
         TVSection.SYSTEMS -> {
@@ -551,6 +568,7 @@ private fun TVHeader(
         currentOnSelected(target, false)
     }
     val rightToLeft = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val (tabStyle, tabPadding) = rememberTabLook()
 
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = PAGE_MARGIN).height(HEADER_HEIGHT),
@@ -579,12 +597,14 @@ private fun TVHeader(
                             if (!focus.tabs.getValue(focus.selected).requestFocus()) cancelFocusChange()
                         }
                     }.focusGroup(),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(TAB_GAP),
         ) {
             TVSection.entries.forEach { item ->
                 Tab(
                     text = stringResource(item.label),
                     selected = item == selected,
+                    style = tabStyle,
+                    padding = tabPadding,
                     modifier =
                         Modifier
                             .focusRequester(focus.tabs.getValue(item))
@@ -602,18 +622,39 @@ private fun TVHeader(
             }
         }
         ButtonGlyph(buttons, if (rightToLeft) TVButton.LEFT_SHOULDER else TVButton.RIGHT_SHOULDER)
-        Spacer(Modifier.weight(1f))
         val muted = MaterialTheme.colorScheme.onSurfaceVariant
         if (scanning) {
             Text(
                 stringResource(R.string.tv_scanning),
                 style = MaterialTheme.typography.labelLarge,
+                modifier = Modifier.weight(1f),
                 color = muted,
+                textAlign = TextAlign.End,
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
+        } else {
+            Spacer(Modifier.weight(1f))
         }
         if (scanning || busy) M3ProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
         Text(rememberClock(), style = MaterialTheme.typography.titleMedium, color = muted, maxLines = 1)
+    }
+}
+
+/** The tabs' texts and the room beside them: closer, and then smaller, where a language's names need it. */
+@Composable
+private fun rememberTabLook(): Pair<TextStyle, Dp> {
+    val usual = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold)
+    val measurer = rememberTextMeasurer()
+    val names = TVSection.entries.map { stringResource(it.label) }
+    val screen = LocalConfiguration.current.screenWidthDp.dp
+    val density = LocalDensity.current
+    return remember(names, screen, density, usual) {
+        val texts = with(density) { names.sumOf { measurer.measure(it, usual, maxLines = 1).size.width }.toDp() }
+        val room = screen - PAGE_MARGIN * 2 - BESIDE_TABS - TAB_GAP * (names.size - 1)
+        val padding = ((room - texts) / (names.size * 2)).coerceIn(9.dp, 16.dp)
+        val scale = ((room - padding * (names.size * 2)) / texts).coerceAtMost(1f)
+        usual.copy(fontSize = usual.fontSize * scale) to padding
     }
 }
 
@@ -621,6 +662,8 @@ private fun TVHeader(
 private fun Tab(
     text: String,
     selected: Boolean,
+    style: TextStyle,
+    padding: Dp,
     modifier: Modifier,
     onClick: () -> Unit,
 ) {
@@ -642,9 +685,9 @@ private fun Tab(
             ButtonDefaults.border(
                 focusedBorder = Border(BorderStroke(2.dp, colors.primary), inset = 4.dp, shape = CircleShape),
             ),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 7.dp),
+        contentPadding = PaddingValues(horizontal = padding, vertical = 7.dp),
     ) {
-        Text(text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 1)
+        Text(text, style = style, maxLines = 1)
     }
 }
 
@@ -728,6 +771,10 @@ private fun AppIcon(size: Dp) {
 }
 
 private val HEADER_HEIGHT = 68.dp
+private val TAB_GAP = 6.dp
+
+/** The icon, the two buttons, what turns while busy, the clock, and the space between them. */
+private val BESIDE_TABS = 270.dp
 private val FOOTER_HEIGHT = 40.dp
 private const val MINUTE_MS = 60_000L
 private const val SECTION_SWITCH_DELAY_MS = 60L
