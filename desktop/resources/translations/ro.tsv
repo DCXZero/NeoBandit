@@ -133,7 +133,6 @@ When the app starts, and before and after each game.	La pornirea aplicației și
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Când un joc a fost jucat pe două dispozitive fără sincronizare între ele, câștigă cea mai nouă salvare, iar cealaltă rămâne alături, cu finalul .backup1.
 They only load where the core has the same version.	Se încarcă doar unde nucleul are aceeași versiune.
 Version %1	Versiunea %1
-Third-party licenses	Licențe ale terților
 Up	Sus
 Down	Jos
 Left	Stânga

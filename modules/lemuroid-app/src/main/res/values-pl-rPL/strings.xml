@@ -354,6 +354,7 @@
     <string name="about_credits">Podziękowania</string>
     <string name="about_credits_lemuroid">NeoBandit powstał na bazie Lemuroid autorstwa Swordfish90 i współtwórców</string>
     <string name="about_credits_libretro">Rdzenie emulatorów, bazy danych gier i okładki od libretro i ich autorów</string>
+    <string name="about_licenses">Licencje innych projektów</string>
     <string name="about_cores">Rdzenie emulatorów</string>
     <string name="about_license_noncommercial">Darmowe do użytku niekomercyjnego</string>
     <string name="about_credits_description">Lemuroid, libretro i rdzenie emulatorów</string>

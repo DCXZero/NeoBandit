@@ -133,7 +133,6 @@ When the app starts, and before and after each game.	Uygulama açılırken ve he
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Bir oyun arada eşitleme olmadan iki cihazda oynandıysa en yeni kayıt kazanır, diğeri .backup1 uzantısıyla yanında kalır.
 They only load where the core has the same version.	Yalnızca çekirdek sürümü aynıysa yüklenir.
 Version %1	Sürüm %1
-Third-party licenses	Üçüncü taraf lisansları
 Up	Yukarı
 Down	Aşağı
 Left	Sol

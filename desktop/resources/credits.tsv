@@ -46,6 +46,8 @@ PCRE2	Philip Hazel and contributors	Text searches, in Qt	BSD	https://github.com/
 Dear ImGui	Omar Cornut and contributors	Text and shapes of the full screen UI	MIT	https://github.com/ocornut/imgui
 OpenGL headers	The Khronos Group	Graphics	MIT	https://registry.khronos.org/OpenGL/
 Vulkan headers	The Khronos Group	Graphics	Apache 2.0	https://github.com/KhronosGroup/Vulkan-Headers
+Inno Setup	Jordan Russell, Martijn Laan	The installer for Windows	Inno Setup License	https://jrsoftware.org/isinfo.php
+AppImage runtime	probonopd and contributors	Opens the AppImage on Linux	MIT	https://github.com/AppImage/type2-runtime
 # Data and pictures
 Inter	Rasmus Andersson and contributors	The full screen UI's letters	SIL OFL 1.1	https://rsms.me/inter/
 libretro-database	libretro and contributors	Names of games, cheats	CC BY-SA 4.0	https://github.com/libretro/libretro-database

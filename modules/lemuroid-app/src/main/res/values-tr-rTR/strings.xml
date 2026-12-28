@@ -355,6 +355,7 @@ $SYSTEMS.
     <string name="about_credits">Emeği geçenler</string>
     <string name="about_credits_lemuroid">NeoBandit, Swordfish90 ve katkıda bulunanların Lemuroid\'i üzerine kuruludur</string>
     <string name="about_credits_libretro">Emülatör çekirdekleri, oyun veritabanları ve kapaklar: libretro ve yazarları</string>
+    <string name="about_licenses">Üçüncü taraf lisansları</string>
     <string name="about_cores">Emülatör çekirdekleri</string>
     <string name="about_license_noncommercial">Ticari olmayan kullanım için ücretsiz</string>
     <string name="about_credits_description">Lemuroid, libretro ve emülatör çekirdekleri</string>

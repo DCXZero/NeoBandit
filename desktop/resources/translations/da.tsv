@@ -133,7 +133,6 @@ When the app starts, and before and after each game.	Når appen starter, og før
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Når et spil er spillet på to enheder uden synkronisering imellem, vinder det nyeste gemte spil, og det andet bliver ved siden af med endelsen .backup1.
 They only load where the core has the same version.	De indlæses kun, hvor coren har samme version.
 Version %1	Version %1
-Third-party licenses	Tredjepartslicenser
 Up	Op
 Down	Ned
 Left	Venstre

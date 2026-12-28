@@ -352,6 +352,7 @@
     <string name="about_credits">Ghi công</string>
     <string name="about_credits_lemuroid">NeoBandit được xây dựng dựa trên Lemuroid của Swordfish90 và những người đóng góp</string>
     <string name="about_credits_libretro">Lõi giả lập, cơ sở dữ liệu trò chơi và ảnh bìa từ libretro và các tác giả</string>
+    <string name="about_licenses">Giấy phép của bên thứ ba</string>
     <string name="about_cores">Lõi giả lập</string>
     <string name="about_license_noncommercial">Miễn phí cho mục đích phi thương mại</string>
     <string name="about_credits_description">Lemuroid, libretro và các lõi giả lập</string>

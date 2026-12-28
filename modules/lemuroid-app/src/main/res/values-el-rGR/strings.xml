@@ -354,6 +354,7 @@
     <string name="about_credits">Ευχαριστίες</string>
     <string name="about_credits_lemuroid">Το NeoBandit βασίζεται στο Lemuroid του Swordfish90 και των συνεισφερόντων του</string>
     <string name="about_credits_libretro">Πυρήνες εξομοιωτών, βάσεις δεδομένων παιχνιδιών και εξώφυλλα από το libretro και τους δημιουργούς τους</string>
+    <string name="about_licenses">Άδειες τρίτων</string>
     <string name="about_cores">Πυρήνες εξομοιωτών</string>
     <string name="about_license_noncommercial">Δωρεάν για μη εμπορική χρήση</string>
     <string name="about_credits_description">Lemuroid, libretro και οι πυρήνες εξομοιωτών</string>

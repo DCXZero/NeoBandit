@@ -133,7 +133,6 @@ When the app starts, and before and after each game.	При запуске пр�
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Если играли на двух устройствах без синхронизации между ними, остаётся самое новое сохранение, а другое хранится рядом с окончанием .backup1.
 They only load where the core has the same version.	Загружаются только там, где у ядра та же версия.
 Version %1	Версия %1
-Third-party licenses	Лицензии сторонних проектов
 Up	Вверх
 Down	Вниз
 Left	Влево

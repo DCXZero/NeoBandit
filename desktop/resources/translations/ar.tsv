@@ -133,7 +133,6 @@ When the app starts, and before and after each game.	عند بدء التطبي�
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	إذا لُعبت لعبة على جهازين دون مزامنة بينهما، يُعتمد أحدث حفظ، ويبقى الآخر بجانبه منتهيًا بـ .backup1.
 They only load where the core has the same version.	لا تُحمّل إلا حيث يكون للنواة الإصدار نفسه.
 Version %1	الإصدار %1
-Third-party licenses	تراخيص الأطراف الثالثة
 Up	أعلى
 Down	أسفل
 Left	يسار

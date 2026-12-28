@@ -429,6 +429,7 @@
     <string name="about_credits">Credits</string>
     <string name="about_credits_lemuroid">NeoBandit is built on Lemuroid by Swordfish90 and its contributors</string>
     <string name="about_credits_libretro">Emulator cores, game databases and covers by libretro and their authors</string>
+    <string name="about_licenses">Third-party licenses</string>
     <string name="about_cores">Emulator cores</string>
     <string name="about_license_noncommercial">Free for non-commercial use</string>
     <string name="about_credits_description">Lemuroid, libretro and the emulator cores</string>

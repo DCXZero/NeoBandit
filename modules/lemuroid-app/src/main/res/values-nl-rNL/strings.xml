@@ -354,6 +354,7 @@
     <string name="about_credits">Dankwoord</string>
     <string name="about_credits_lemuroid">NeoBandit is gebaseerd op Lemuroid van Swordfish90 en zijn bijdragers</string>
     <string name="about_credits_libretro">Emulatorcores, gamedatabases en covers van libretro en hun makers</string>
+    <string name="about_licenses">Licenties van derden</string>
     <string name="about_cores">Emulatorcores</string>
     <string name="about_license_noncommercial">Gratis voor niet-commercieel gebruik</string>
     <string name="about_credits_description">Lemuroid, libretro en de emulatorcores</string>

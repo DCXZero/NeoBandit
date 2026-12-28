@@ -133,7 +133,6 @@ When the app starts, and before and after each game.	Κατά την εκκίν�
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Όταν ένα παιχνίδι παίχτηκε σε δύο συσκευές χωρίς συγχρονισμό ενδιάμεσα, κερδίζει η νεότερη αποθήκευση, και η άλλη μένει δίπλα, με κατάληξη .backup1.
 They only load where the core has the same version.	Φορτώνουν μόνο όπου ο πυρήνας έχει την ίδια έκδοση.
 Version %1	Έκδοση %1
-Third-party licenses	Άδειες τρίτων
 Up	Πάνω
 Down	Κάτω
 Left	Αριστερά

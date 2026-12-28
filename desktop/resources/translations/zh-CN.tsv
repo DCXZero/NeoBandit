@@ -133,7 +133,6 @@ When the app starts, and before and after each game.	应用启动时，以及每
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	如果在两台设备上玩过同一游戏而中间没有同步，则以最新的存档为准，另一份会以 .backup1 结尾保留在旁边。
 They only load where the core has the same version.	只有核心版本相同时才能读取。
 Version %1	版本 %1
-Third-party licenses	第三方许可证
 Up	上
 Down	下
 Left	左

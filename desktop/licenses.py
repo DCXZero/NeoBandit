@@ -160,6 +160,42 @@ class Writer:
         return "\n\n\n".join(self.parts) + "\n"
 
 
+def android(writer, apache):
+    """The libraries of the Android app's build files: buildSrc/src/main/java/deps.kt."""
+    writer.heading("Only for Android")
+    writer.add("Libraries under the Apache License", [("", apache)], """AndroidX, Jetpack Compose, Material Components, Accompanist: The Android Open Source Project, https://developer.android.com/jetpack
+Kotlin, kotlinx.coroutines, kotlinx.serialization: JetBrains, https://kotlinlang.org
+Oboe: Google, https://github.com/google/oboe
+Dagger, Guava, Gson, Error Prone, J2ObjC and AutoValue annotations, Google API, HTTP and OAuth clients: Google, https://github.com/google
+OkHttp, Okio, Retrofit: Square, https://square.github.io
+Coil: Coil Contributors, https://coil-kt.github.io/coil
+Timber: Jake Wharton, https://github.com/JakeWharton/timber
+Flow Preferences: Fred Porciuncula, https://github.com/tfcporciuncula/flow-preferences
+Harmony: Pablo Baxter, https://github.com/pablobaxter/Harmony
+Apache HttpComponents, Commons Codec, Commons Logging: The Apache Software Foundation, https://www.apache.org
+gRPC, OpenCensus: their authors, https://grpc.io, https://opencensus.io
+JSpecify, Jakarta Inject: their authors, https://jspecify.dev, https://github.com/jakartaee/inject""")
+    writer.add("Compose Settings (https://github.com/alorma/Compose-Settings)", [("", download("alorma/Compose-Settings/main/LICENSE"))])
+    writer.add("Google Auth Library (https://github.com/googleapis/google-auth-library-java)", [("", download("googleapis/google-auth-library-java/main/LICENSE"))])
+    writer.add("Google Play services, Play Feature Delivery and In-App Review", [],
+               "Only in the Google Play version. By Google, under its own terms: https://developer.android.com/studio/terms and https://developer.android.com/guide/playcore/license")
+
+
+def installer(writer):
+    writer.add("Inno Setup, the installer (https://jrsoftware.org/isinfo.php)", [("", download("jrsoftware/issrc/main/license.txt"))])
+
+
+def appimage(writer):
+    """The program at the start of the AppImage, which package.sh downloads, and what's in it."""
+    writer.heading("Only for the AppImage: the program that opens it")
+    writer.add("AppImage type 2 runtime (https://github.com/AppImage/type2-runtime)", [("", download("AppImage/type2-runtime/main/LICENSE"))],
+               "Its page has its source code, and how it's built with the ones below.")
+    for name, page, path in (("squashfuse", "https://github.com/vasi/squashfuse", "vasi/squashfuse/master/LICENSE"), ("libfuse", "https://github.com/libfuse/libfuse", "libfuse/libfuse/master/LGPL2.txt"),
+                             ("Zstandard", "https://github.com/facebook/zstd", "facebook/zstd/dev/LICENSE"), ("mimalloc", "https://github.com/microsoft/mimalloc", "microsoft/mimalloc/main/LICENSE"),
+                             ("musl", "https://musl.libc.org", "ifduyue/musl/master/COPYRIGHT")):
+        writer.add(f"{name} ({page})", [("", download(path))])
+
+
 def main():
     work, qt, sdl = (Path(each).resolve() for each in sys.argv[1:4])
     work.mkdir(parents=True, exist_ok=True)
@@ -207,9 +243,12 @@ Some of the cores can't be sold or used commercially: FinalBurn Neo, Genesis Plu
     writer.heading("Only for Windows")
     writer.add("MinGW-w64", [(file, download(f"mingw-w64/mingw-w64/master/{path}")) for file, path in (
         ("runtime", "COPYING.MinGW-w64-runtime/COPYING.MinGW-w64-runtime.txt"), ("winpthreads", "mingw-w64-libraries/winpthreads/COPYING"))])
+    installer(writer)
     writer.heading("Only for Linux: the files in the lib folder")
     for library in ("libxcb-cursor0", "libxcb-icccm4", "libxcb-image0", "libxcb-keysyms1", "libxcb-render-util0", "libxcb-shape0", "libxcb-util1", "libxcb-xkb1", "libxkbcommon-x11-0"):
         writer.add(library, [("", readable(Path(f"/usr/share/doc/{library}/copyright").read_bytes()))])
+    appimage(writer)
+    android(writer, apache)
 
     writer.heading("The emulators (cores), and what's in them")
     for (name, authors, _, _, url), texts in zip(credits, cores, strict=True):

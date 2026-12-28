@@ -351,6 +351,7 @@
     <string name="about_credits">致謝</string>
     <string name="about_credits_lemuroid">NeoBandit 以 Swordfish90 及其貢獻者開發的 Lemuroid 為基礎</string>
     <string name="about_credits_libretro">模擬器核心、遊戲資料庫與封面來自 libretro 及其作者</string>
+    <string name="about_licenses">第三方授權條款</string>
     <string name="about_cores">模擬器核心</string>
     <string name="about_license_noncommercial">非商業用途免費</string>
     <string name="about_credits_description">Lemuroid、libretro 與模擬器核心</string>

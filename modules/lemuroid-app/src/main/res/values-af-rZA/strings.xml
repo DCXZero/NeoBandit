@@ -335,6 +335,7 @@
     <string name="about_credits">Erkennings</string>
     <string name="about_credits_lemuroid">NeoBandit is gebou op Lemuroid deur Swordfish90 en sy bydraers</string>
     <string name="about_credits_libretro">Emulator-kerne, speletjiedatabasisse en omslae deur libretro en hul outeurs</string>
+    <string name="about_licenses">Derdepartylisensies</string>
     <string name="about_cores">Emulator-kerne</string>
     <string name="about_license_noncommercial">Gratis vir nie-kommersiële gebruik</string>
     <string name="about_credits_description">Lemuroid, libretro en die emulator-kerne</string>

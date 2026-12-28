@@ -354,6 +354,7 @@
     <string name="about_credits">Захвалнице</string>
     <string name="about_credits_lemuroid">NeoBandit је заснован на Lemuroid-у који су направили Swordfish90 и сарадници</string>
     <string name="about_credits_libretro">Језгра емулатора, базе података игара и омоти од libretro-а и њихових аутора</string>
+    <string name="about_licenses">Лиценце трећих страна</string>
     <string name="about_cores">Језгра емулатора</string>
     <string name="about_license_noncommercial">Бесплатно за некомерцијалну употребу</string>
     <string name="about_credits_description">Lemuroid, libretro и језгра емулатора</string>

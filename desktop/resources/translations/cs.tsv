@@ -133,7 +133,6 @@ When the app starts, and before and after each game.	Při spuštění aplikace a
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Když se hra hrála na dvou zařízeních bez synchronizace mezi nimi, vyhraje nejnovější pozice a druhá zůstane vedle s koncovkou .backup1.
 They only load where the core has the same version.	Načtou se jen tam, kde má jádro stejnou verzi.
 Version %1	Verze %1
-Third-party licenses	Licence třetích stran
 Up	Nahoru
 Down	Dolů
 Left	Vlevo

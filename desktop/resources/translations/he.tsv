@@ -133,7 +133,6 @@ When the app starts, and before and after each game.	בהפעלת האפליקצ
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	כששיחקו בשני מכשירים בלי סנכרון ביניהם, השמירה החדשה ביותר קובעת, והאחרת נשארת לידה עם הסיומת .backup1.
 They only load where the core has the same version.	הם נטענים רק כשגרסת הליבה זהה.
 Version %1	גרסה %1
-Third-party licenses	רישיונות צד שלישי
 Up	למעלה
 Down	למטה
 Left	שמאלה

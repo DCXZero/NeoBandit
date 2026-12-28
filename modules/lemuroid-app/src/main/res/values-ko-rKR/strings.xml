@@ -354,6 +354,7 @@
     <string name="about_credits">크레딧</string>
     <string name="about_credits_lemuroid">NeoBandit은 Swordfish90과 기여자들이 만든 Lemuroid를 기반으로 합니다</string>
     <string name="about_credits_libretro">에뮬레이터 코어, 게임 데이터베이스 및 커버: libretro와 각 제작자</string>
+    <string name="about_licenses">타사 라이선스</string>
     <string name="about_cores">에뮬레이터 코어</string>
     <string name="about_license_noncommercial">비상업적 용도로 무료</string>
     <string name="about_credits_description">Lemuroid, libretro 및 에뮬레이터 코어</string>

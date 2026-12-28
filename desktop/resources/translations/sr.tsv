@@ -133,7 +133,6 @@ When the app starts, and before and after each game.	При покретању �
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Када се игра играла на два уређаја без синхронизације између, побеђује најновија, а друга остаје поред, са наставком .backup1.
 They only load where the core has the same version.	Учитавају се само тамо где језгро има исту верзију.
 Version %1	Верзија %1
-Third-party licenses	Лиценце трећих страна
 Up	Горе
 Down	Доле
 Left	Лево

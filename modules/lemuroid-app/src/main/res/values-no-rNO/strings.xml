@@ -354,6 +354,7 @@
     <string name="about_credits">Takk til</string>
     <string name="about_credits_lemuroid">NeoBandit bygger på Lemuroid av Swordfish90 og bidragsyterne</string>
     <string name="about_credits_libretro">Emulatorkjerner, spilldatabaser og omslag fra libretro og deres forfattere</string>
+    <string name="about_licenses">Tredjepartslisenser</string>
     <string name="about_cores">Emulatorkjerner</string>
     <string name="about_license_noncommercial">Gratis for ikke-kommersiell bruk</string>
     <string name="about_credits_description">Lemuroid, libretro og emulatorkjernene</string>

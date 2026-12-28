@@ -133,7 +133,6 @@ When the app starts, and before and after each game.	Ao iniciar o aplicativo, e 
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Quando um jogo foi jogado em dois dispositivos sem sincronizar entre eles, o save mais recente vence, e o outro fica ao lado, terminando em .backup1.
 They only load where the core has the same version.	Eles só carregam onde o núcleo tem a mesma versão.
 Version %1	Versão %1
-Third-party licenses	Licenças de terceiros
 Up	Cima
 Down	Baixo
 Left	Esquerda

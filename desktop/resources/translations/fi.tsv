@@ -133,7 +133,6 @@ When the app starts, and before and after each game.	Kun sovellus käynnistyy se
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Kun peliä on pelattu kahdella laitteella ilman synkronointia välissä, uusin tallennus voittaa ja toinen jää viereen päätteellä .backup1.
 They only load where the core has the same version.	Ne latautuvat vain, kun ytimen versio on sama.
 Version %1	Versio %1
-Third-party licenses	Kolmansien osapuolten lisenssit
 Up	Ylös
 Down	Alas
 Left	Vasen

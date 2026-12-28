@@ -133,7 +133,6 @@ When the app starts, and before and after each game.	Az alkalmazás indulásakor
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Ha két eszközön játszottak köztes szinkronizálás nélkül, a legújabb mentés nyer, a másik mellette marad .backup1 végződéssel.
 They only load where the core has the same version.	Csak ott tölthetők be, ahol a mag verziója azonos.
 Version %1	%1 verzió
-Third-party licenses	Harmadik felek licencei
 Up	Fel
 Down	Le
 Left	Balra

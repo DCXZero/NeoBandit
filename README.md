@@ -40,6 +40,7 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 - Import games library with full UI support
 - Game covers: box art, screenshot or title screen
 - Games, saves and covers folder for easy backup
+
 **Saves**
 - Autosave on game exit and periodically while playing
 - 8 save states per game, plus quick save/load
@@ -47,6 +48,7 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 - RetroArch saves compatible
 - Import saves from other emulators
 - Google Drive save sync
+
 **Playing**
 - Fast-forward x2, x4, x6, x8
 - Turbo buttons
@@ -55,11 +57,13 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 - Video filters
 - FPS and performance overlay
 - High scores in FBNeo arcade games
+
 **Controls**
 - Touch controls
 - Gamepads with button remapping and rumble
 - Local multiplayer
 - Tilt sensor
+
 **App**
 - Full Android TV support
 - Light, dark, pure black and wallpaper color themes
@@ -107,6 +111,8 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 Nintendo DS, 3DS, PSP and Dreamcast need a fast device.
 
 NeoBandit doesn't include any games: use your own legally obtained game files.
+
+How to add games, BIOS files, controls, saves, cheats and more: [the wiki](https://dcxzero.github.io/NeoBandit/wiki/).
 
 ## Support development
 

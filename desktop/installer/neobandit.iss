@@ -71,6 +71,7 @@ Type: files; Name: "{localappdata}\NeoBandit\drive.json"
 Type: files; Name: "{localappdata}\NeoBandit\vulkan-starts.txt"
 Type: files; Name: "{localappdata}\NeoBandit\starting.txt"
 Type: files; Name: "{localappdata}\NeoBandit\log.txt"
+Type: files; Name: "{localappdata}\NeoBandit\log-crash.txt"
 Type: dirifempty; Name: "{localappdata}\NeoBandit"
 
 [Languages]

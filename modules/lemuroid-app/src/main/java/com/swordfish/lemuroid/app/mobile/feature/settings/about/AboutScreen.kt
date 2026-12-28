@@ -64,6 +64,11 @@ fun AboutScreen(modifier: Modifier = Modifier) {
                 subtitle = { Text(text = stringResource(R.string.about_credits_description)) },
                 onClick = { showCredits = true },
             )
+            LemuroidSettingsMenuLink(
+                title = { Text(text = stringResource(R.string.about_licenses)) },
+                subtitle = { Text(text = "GPL, LGPL, MPL, Apache, MIT, BSD, zlib") },
+                onClick = { context.openUrl(LICENSES_URL) },
+            )
         }
     }
     if (showCredits) CreditsDialog(onDismiss = { showCredits = false })
@@ -160,6 +165,8 @@ private fun Context.openUrl(url: String) {
 private const val APP_NAME = "NeoBandit"
 private const val DEVELOPER = "DCXZero"
 private const val REPO_URL = "https://github.com/DCXZero/NeoBandit"
+private const val LICENSES_URL =
+    "https://raw.githubusercontent.com/DCXZero/NeoBandit/master/desktop/THIRD-PARTY-LICENSES.txt"
 private val ICON_SIZE = 88.dp
 
 /** Name and license (null: free for non-commercial use only) of each core. */

@@ -133,7 +133,6 @@ When the app starts, and before and after each game.	アプリの起動時と、
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	間に同期せず 2 台の端末で遊んだ場合は新しいセーブが優先され、もう一方は末尾に .backup1 を付けて隣に残ります。
 They only load where the core has the same version.	コアのバージョンが同じ場合だけロードできます。
 Version %1	バージョン %1
-Third-party licenses	サードパーティのライセンス
 Up	上
 Down	下
 Left	左

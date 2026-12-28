@@ -133,7 +133,6 @@ When the app starts, and before and after each game.	Khi mở ứng dụng, và 
 When a game was played on two devices without a sync between them, the newest save wins, and the other one stays next to it, ending in .backup1.	Khi một trò chơi được chơi trên hai thiết bị mà không đồng bộ ở giữa, bản lưu mới nhất được dùng, bản kia ở bên cạnh với đuôi .backup1.
 They only load where the core has the same version.	Chỉ tải được khi lõi có cùng phiên bản.
 Version %1	Phiên bản %1
-Third-party licenses	Giấy phép của bên thứ ba
 Up	Lên
 Down	Xuống
 Left	Trái

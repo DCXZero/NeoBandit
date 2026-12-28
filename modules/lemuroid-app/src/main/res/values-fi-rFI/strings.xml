@@ -350,6 +350,7 @@
     <string name="about_credits">Kiitokset</string>
     <string name="about_credits_lemuroid">NeoBandit perustuu Swordfish90:n ja sen avustajien Lemuroidiin</string>
     <string name="about_credits_libretro">Emulaattoriytimet, pelitietokannat ja kannet: libretro ja niiden tekijät</string>
+    <string name="about_licenses">Kolmansien osapuolten lisenssit</string>
     <string name="about_cores">Emulaattoriytimet</string>
     <string name="about_license_noncommercial">Ilmainen ei-kaupalliseen käyttöön</string>
     <string name="about_credits_description">Lemuroid, libretro ja emulaattoriytimet</string>
