@@ -151,7 +151,7 @@ private fun KeyGlyph(text: String) {
         modifier =
             Modifier
                 .heightIn(min = 22.dp)
-                .background(content.copy(alpha = 0.16f), RoundedCornerShape(6.dp))
+                .background(content.copy(alpha = 0.16f), RoundedCornerShape(4.dp))
                 .padding(horizontal = 7.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -163,7 +163,7 @@ private fun KeyGlyph(text: String) {
 private fun IconGlyph(icon: ImageVector) {
     val content = MaterialTheme.colorScheme.onBackground
     Box(
-        modifier = Modifier.size(22.dp).background(content.copy(alpha = 0.16f), RoundedCornerShape(6.dp)),
+        modifier = Modifier.size(22.dp).background(content.copy(alpha = 0.16f), RoundedCornerShape(4.dp)),
         contentAlignment = Alignment.Center,
     ) {
         Icon(icon, contentDescription = null, modifier = Modifier.size(14.dp), tint = content)

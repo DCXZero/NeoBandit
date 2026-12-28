@@ -7,8 +7,10 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
@@ -23,8 +25,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
+
+/** On TVs: the corners of the desktop's full screen UI. */
+private val TV_SHAPES =
+    Shapes(
+        small = RoundedCornerShape(4.dp),
+        medium = RoundedCornerShape(6.dp),
+        large = RoundedCornerShape(9.dp),
+        extraLarge = RoundedCornerShape(9.dp),
+    )
 
 /**
  * NeoBandit theme options (Settings > General): Theme (light, dark or black for OLED screens), App color (the
@@ -75,9 +87,16 @@ private fun AppColors(
             else -> baseColors.plainBackground(darkTheme)
         }
 
+    val isTV =
+        remember {
+            com.swordfish.lemuroid.app.tv.shared.TVHelper
+                .isTV(context)
+        }
+
     // NeoBandit: standard Material 3 colours (the main screens add the Background tint).
     // Switching theme, app color or pure black fades the colours instead of jumping.
-    MaterialTheme(colorScheme = animateColorScheme(colors)) {
+    val shapes = if (isTV) TV_SHAPES else MaterialTheme.shapes
+    MaterialTheme(colorScheme = animateColorScheme(colors), shapes = shapes) {
         CompositionLocalProvider(
             LocalPureBlack provides pureBlack,
             LocalBackgroundTint provides (tint && !pureBlack),
@@ -85,11 +104,6 @@ private fun AppColors(
             LocalDarkTheme provides darkTheme,
         ) {
             // NeoBandit: a clear focus highlight for the D-pad on TVs.
-            val isTV =
-                remember {
-                    com.swordfish.lemuroid.app.tv.shared.TVHelper
-                        .isTV(context)
-                }
             if (isTV) {
                 val highlight = FocusHighlightIndication(MaterialTheme.colorScheme.primary)
                 CompositionLocalProvider(LocalIndication provides highlight, content = content)

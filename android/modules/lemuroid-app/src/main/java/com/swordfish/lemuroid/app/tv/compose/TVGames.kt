@@ -134,7 +134,7 @@ import androidx.compose.material3.Text as M3Text
 
 private val LARGE_CARD_WIDTH = 150.dp
 private val SMALL_CARD_WIDTH = 110.dp
-private val COVER_SHAPE = RoundedCornerShape(12.dp)
+private val COVER_SHAPE = RoundedCornerShape(6.dp)
 
 /** A tile's name and console, under it. */
 private val TILE_TEXTS_HEIGHT = 46.dp
@@ -145,7 +145,7 @@ private const val FOCUSED_SCALE = 1.04f
 /** Around what's focused, a little away from it as in the desktop app. */
 @Composable
 private fun focusBorder() =
-    Border(BorderStroke(3.dp, MaterialTheme.colorScheme.primary), inset = 3.dp, shape = RoundedCornerShape(14.dp))
+    Border(BorderStroke(3.dp, MaterialTheme.colorScheme.primary), inset = 3.dp, shape = RoundedCornerShape(8.dp))
 
 /**
  * The page's view (large tiles, small tiles, list), in its header at the end. It never takes the

@@ -848,5 +848,5 @@ internal fun TVListRow(
     )
 }
 
-private val PANEL_SHAPE = RoundedCornerShape(16.dp)
-private val ROW_SHAPE = RoundedCornerShape(11.dp)
+private val PANEL_SHAPE = RoundedCornerShape(9.dp)
+private val ROW_SHAPE = RoundedCornerShape(6.dp)
