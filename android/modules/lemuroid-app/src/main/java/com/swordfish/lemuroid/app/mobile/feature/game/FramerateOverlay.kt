@@ -247,10 +247,11 @@ private fun temperatureColor(celsius: Float?) =
         else -> RED
     }
 
-private val PANEL_COLOR = Color.Black.copy(alpha = 0.55f)
-private val GREEN = Color(0xFF81C784)
-private val YELLOW = Color(0xFFFFD54F)
-private val RED = Color(0xFFFF7070)
+// As on desktop: nearly black, and 10% of the game.
+private val PANEL_COLOR = Color(0xE6121214)
+private val GREEN = Color(0xFF30D158)
+private val YELLOW = Color(0xFFFFD60A)
+private val RED = Color(0xFFFF453A)
 private val LABEL = SpanStyle(color = Color.White.copy(alpha = 0.6f))
 private val GREYED = SpanStyle(color = Color.White.copy(alpha = 0.4f))
 private val UNIT = SpanStyle(color = Color.White.copy(alpha = 0.6f), fontSize = 0.8.em)

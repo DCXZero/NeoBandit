@@ -1156,7 +1156,7 @@ void Player::present() {
 
 /** As on Android: new pictures a second and the game's speed; and how busy the computer is. */
 std::string Player::fpsText(double seconds, uint32_t emulated, uint32_t pictures, double gameFps) {
-    constexpr const char *WHITE = "#f0f0f0", *GREEN = "#81c784", *YELLOW = "#ffd54f", *ORANGE = "#ffab66", *RED = "#ff7070", *DIM = "#a0a0a4";
+    constexpr const char *WHITE = "#f0f0f0", *GREEN = "#30d158", *YELLOW = "#ffd60a", *ORANGE = "#ff9f0a", *RED = "#ff453a", *DIM = "#a0a0a4";
     const auto colored = [](const std::string& text, const char* color) { return "<span style=\"color:" + std::string(color) + "\">" + text + "</span>"; };
     const auto fps = std::lround(pictures / seconds);
     const auto speed = gameFps > 0 ? std::lround(emulated / seconds / gameFps * 100) : 0;
