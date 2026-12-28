@@ -73,11 +73,13 @@ public:
     /** Shows it, for the first time. */
     void start();
     /** [path]: a copy, since the library may change while it waits. [fromStart]: not from its autosave. */
-    void openGame(QString path, const lemuroid::catalog::GameSystem* system = nullptr, bool fromStart = false);
+    /** [mayCloseOther]: the user has already agreed to close the one that is running. */
+    void openGame(QString path, const lemuroid::catalog::GameSystem* system = nullptr, bool fromStart = false, bool mayCloseOther = false);
 
 protected:
     void closeEvent(QCloseEvent* event) override;
     void dragEnterEvent(QDragEnterEvent* event) override;
+    void dragMoveEvent(QDragMoveEvent* event) override;
     void dragLeaveEvent(QDragLeaveEvent* event) override;
     void dropEvent(QDropEvent* event) override;
     void changeEvent(QEvent* event) override;
@@ -123,6 +125,9 @@ private:
     QString closingText() const;
     /** Whether the user lets the running game go. */
     bool mayClose();
+    /** Answers whoever drags it, too. */
+    bool takesDrop(QDropEvent& event) const;
+    void openDropped(const QString& path);
     void checkForUpdates(bool asked);
     void linkDrive();
     /** [system]: only its saves; null: all. [asked]: by the user, who is told if it fails. */

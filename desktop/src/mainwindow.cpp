@@ -1274,9 +1274,9 @@ bool MainWindow::mayClose() {
     return !playing || options.frames || confirm(this, tl("Close game"), tl("Close %1?").arg(playingTitle) + (keepsPlace() ? "\n\n" + closingText() : QString()), tl("Close"), keepsPlace() ? QString() : closingText());
 }
 
-void MainWindow::openGame(QString path, const catalog::GameSystem* system, bool fromStart) {
+void MainWindow::openGame(QString path, const catalog::GameSystem* system, bool fromStart, bool mayCloseOther) {
     // One is on its way: a second double-click.
-    if (waitingForDrive || (launches > 0 && !playing) || !mayClose()) return;
+    if (waitingForDrive || (launches > 0 && !playing) || (!mayCloseOther && !mayClose())) return;
     const auto* known = library.find(path);
     const auto* itsSystem = system != nullptr ? system : known != nullptr ? known->system : nullptr;
     const bool recent = drive.lastSync().isValid() && drive.lastSync().secsTo(QDateTime::currentDateTime()) < 60;
@@ -1521,6 +1521,14 @@ bool MainWindow::eventFilter(QObject* object, QEvent* event) {
     const auto type = event->type();
     if (type == QEvent::TouchBegin) setTouched(true);
     else if ((type == QEvent::MouseMove || type == QEvent::MouseButtonPress) && static_cast<QMouseEvent*>(event)->source() == Qt::MouseEventNotSynthesized) setTouched(options.touch);
+    // What is dropped on the game or the full-screen UI, which are a window in this one.
+    if (type >= QEvent::DragEnter && type <= QEvent::Drop && qobject_cast<GameView*>(object) != nullptr) {
+        if (type == QEvent::DragEnter) dragEnterEvent(static_cast<QDragEnterEvent*>(event));
+        else if (type == QEvent::DragMove) dragMoveEvent(static_cast<QDragMoveEvent*>(event));
+        else if (type == QEvent::DragLeave) dragLeaveEvent(static_cast<QDragLeaveEvent*>(event));
+        else dropEvent(static_cast<QDropEvent*>(event));
+        return true;
+    }
     if (type == QEvent::KeyPress && object->isWindowType() && bigScreen->takesInput() && QApplication::activeModalWidget() == nullptr && QApplication::activePopupWidget() == nullptr) {
         const auto& key = *static_cast<QKeyEvent*>(event);
         // Escape is its Back.
@@ -1965,28 +1973,47 @@ void MainWindow::closeEvent(QCloseEvent* event) {
     QCoreApplication::exit(anyFailed ? 1 : 0);
 }
 
-void MainWindow::dragEnterEvent(QDragEnterEvent* event) {
-    const auto urls = event->mimeData()->urls();
-    if (urls.isEmpty() || !urls.first().isLocalFile()) return;
+bool MainWindow::takesDrop(QDropEvent& event) const {
+    const auto urls = event.mimeData()->urls();
+    if (urls.isEmpty() || !urls.first().isLocalFile() || bigScreen->isWaiting()) {
+        event.ignore();
+        return false;
+    }
     // Never a move, even with Shift held: that would delete the game from its folder.
-    event->setDropAction(Qt::CopyAction);
-    event->accept();
-    showDropLabel(*event->mimeData(), QFileInfo(urls.first().toLocalFile()).isDir() ? tl("Add to %1") : tl("Open in %1"));
+    event.setDropAction(Qt::CopyAction);
+    event.accept();
+    return true;
 }
 
+void MainWindow::dragEnterEvent(QDragEnterEvent* event) {
+    if (!takesDrop(*event)) return;
+    const auto& dragged = *event->mimeData();
+    showDropLabel(dragged, QFileInfo(dragged.urls().first().toLocalFile()).isDir() ? tl("Add to %1") : tl("Open in %1"));
+}
+
+void MainWindow::dragMoveEvent(QDragMoveEvent* event) { takesDrop(*event); }
 void MainWindow::dragLeaveEvent(QDragLeaveEvent*) { clearDropLabel(); }
 
 void MainWindow::dropEvent(QDropEvent* event) {
     clearDropLabel();
-    const auto urls = event->mimeData()->urls();
-    if (urls.isEmpty() || !urls.first().isLocalFile()) return;
-    event->setDropAction(Qt::CopyAction);
-    event->accept();
+    if (!takesDrop(*event)) return;
     // Once the drop has ended: until then the other program waits, and the cursor shows it as refused.
-    QTimer::singleShot(0, this, [this, path = urls.first().toLocalFile()] {
-        if (QFileInfo(path).isDir()) addFolder(path);
-        else openGame(path);
-    });
+    QTimer::singleShot(0, this, [this, path = event->mimeData()->urls().first().toLocalFile()] { openDropped(path); });
+}
+
+void MainWindow::openDropped(const QString& path) {
+    if (bigScreen->isWaiting()) return;
+    // The keyboard is still the other program's.
+    activateWindow();
+    if (QFileInfo(path).isDir()) {
+        addFolder(path);
+        return bigScreen->toast(tl("Looking for games..."));
+    }
+    if (!bigScreen->isOpen()) return openGame(path);
+    if (playing) return bigScreen->askToOpen(path);
+    // A question or a list over the library isn't answered any more.
+    if (launches == 0) bigScreen->closeMenu();
+    openGame(path);
 }
 
 } // namespace app

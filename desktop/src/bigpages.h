@@ -82,6 +82,8 @@ public:
 
     /** The keyboard, the mouse and the fingers are for it: there's no game, or its menu is open. */
     bool takesInput() const;
+    /** For something that has to end first, with a message about it. */
+    bool isWaiting() const { return waiting != nullptr; }
     void key(const QKeyEvent& event);
     /** A gamepad's button, while one is waited for. */
     void gamepadPressed(int code);
@@ -99,6 +101,8 @@ public:
     void showCheats();
     void askToReset();
     void askToClose();
+    /** Another game, in place of the one that is running. */
+    void askToOpen(const QString& path);
 
     /** What the app is busy with; empty: nothing. */
     void setActivity(const QString& text);

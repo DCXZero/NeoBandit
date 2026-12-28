@@ -770,6 +770,15 @@ void BigScreen::showStates(bool toLoad) { if (overGame()) openStates(toLoad); }
 void BigScreen::askToReset() { if (overGame()) openReset(); }
 void BigScreen::askToClose() { if (overGame()) openClose(); }
 
+void BigScreen::askToOpen(const QString& path) {
+    if (!overGame()) return;
+    const bool kept = window.keepsPlace();
+    ask(tl("Close game"), tl("Close %1?").arg(window.playingTitle) + (kept ? "\n\n" + window.closingText() : QString()), tl("Close"), [this, path] {
+        closeMenu();
+        window.openGame(path, nullptr, false, true);
+    }, kept ? QString() : window.closingText());
+}
+
 void BigScreen::openStates(bool toLoad) { open(Surface::Menu, [this, toLoad] { return statesPage(toLoad); }); }
 
 void BigScreen::openReset() {
