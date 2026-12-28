@@ -347,6 +347,11 @@
     <string name="settings_description_about">버전, 크레딧 및 라이선스</string>
     <string name="about_version">버전 %1$s</string>
     <string name="about_developer">제작: %1$s</string>
+    <string name="about_description">30개가 넘는 시스템의 게임을 하나의 앱에서 즐기세요. 상태 저장, 치트, 빨리 감기, 비디오 필터를 지원합니다.</string>
+    <string name="about_free">무료 오픈 소스. 광고도 추적도 없습니다.</string>
+    <string name="about_disclaimer">에뮬레이션하는 기종의 제조사와 관련이 없습니다. 이름은 각 소유자의 상표입니다. 게임이나 BIOS 파일은 포함되어 있지 않습니다.</string>
+    <string name="about_website">웹사이트</string>
+    <string name="about_wiki_description">NeoBandit 사용 방법</string>
     <string name="about_source_code">소스 코드</string>
     <string name="about_source_code_description">무료 오픈 소스, GPL-3.0 라이선스</string>
     <string name="about_report_problem">문제 신고</string>

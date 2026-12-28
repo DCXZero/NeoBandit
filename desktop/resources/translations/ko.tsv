@@ -8,9 +8,6 @@ Select All	모두 선택
 About NeoBandit	NeoBandit 정보
 Version %1 (test version)	버전 %1 (테스트 버전)
 Copy the version, to report a problem	문제 신고를 위해 버전 복사
-A light emulator for many systems. Free software, under the GNU General Public License version 3.	여러 기종을 위한 가벼운 에뮬레이터. GNU 일반 공중 사용 허가서 버전 3을 따르는 자유 소프트웨어입니다.
-Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.	Filippo Scognamiglio(Swordfish90)의 Lemuroid를 기반으로 합니다. 에뮬레이터는 각 제작자가 만든 libretro 코어입니다.
-Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.	에뮬레이션하는 기종의 제조사와 관련이 없습니다. 이름은 각 소유자의 상표입니다. 게임이나 BIOS 파일은 포함되어 있지 않습니다.
 License	라이선스
 Project	프로젝트
 Used for	용도

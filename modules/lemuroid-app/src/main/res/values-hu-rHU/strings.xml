@@ -328,6 +328,11 @@
     <string name="settings_description_about">Verzió, köszönetnyilvánítás és licencek</string>
     <string name="about_version">Verzió: %1$s</string>
     <string name="about_developer">Készítette: %1$s</string>
+    <string name="about_description">Több mint 30 rendszer játékai egy alkalmazásban, állásmentésekkel, csalásokkal, gyorsítással és videószűrőkkel.</string>
+    <string name="about_free">Ingyenes és nyílt forráskódú. Nincs reklám, nincs követés.</string>
+    <string name="about_disclaimer">Nem áll kapcsolatban az emulált rendszerek gyártóival. A nevek a tulajdonosaik védjegyei. Játékokat és BIOS-fájlokat nem tartalmaz.</string>
+    <string name="about_website">Webhely</string>
+    <string name="about_wiki_description">A NeoBandit használata</string>
     <string name="about_source_code">Forráskód</string>
     <string name="about_source_code_description">Ingyenes és nyílt forráskódú, GPL-3.0 licenc alatt</string>
     <string name="about_report_problem">Probléma jelentése</string>

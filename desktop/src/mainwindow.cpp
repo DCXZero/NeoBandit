@@ -466,9 +466,13 @@ void MainWindow::createMenus() {
 
     auto* help = menuBar()->addMenu(tl("&Help"));
     keysAction = help->addAction(tl("&Keys"), QKeySequence(Qt::Key_F1), this, &MainWindow::showKeys);
+    help->addAction("&Wiki", this, [] { QDesktopServices::openUrl(QUrl(WIKI)); });
+    help->addAction(text("about_report_problem"), this, [] { QDesktopServices::openUrl(QUrl(PROBLEMS_PAGE)); });
+    help->addSeparator();
     help->addAction(tl("Emulated &systems"), this, [this] { showSystems(this, data); });
     help->addAction(tl("Check for &updates"), this, [this] { checkForUpdates(true); });
     help->addAction(tl("Show the &log"), this, [this] { showInFolder(QString::fromStdString(data.logFile())); });
+    help->addSeparator();
     help->addAction(tl("&About"), this, &MainWindow::showAbout);
     // As the toolbar's buttons.
     for (auto* menu : {file, gameMenu, viewMenu, tools, help}) connect(menu, &QMenu::aboutToShow, this, [this] { bigScreen->closeMenu(); });

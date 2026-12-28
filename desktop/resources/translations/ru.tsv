@@ -8,9 +8,6 @@ Select All	Выделить всё
 About NeoBandit	О NeoBandit
 Version %1 (test version)	Версия %1 (тестовая версия)
 Copy the version, to report a problem	Скопировать версию, чтобы сообщить о проблеме
-A light emulator for many systems. Free software, under the GNU General Public License version 3.	Лёгкий эмулятор множества систем. Свободное ПО по лицензии GNU General Public License версии 3.
-Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.	Основан на Lemuroid Филиппо Сконьямильо (Swordfish90). Эмуляторы — это ядра libretro, созданные их собственными авторами.
-Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.	Не связан с производителями эмулируемых систем. Названия — товарные знаки их владельцев. Игры и файлы BIOS не включены.
 License	Лицензия
 Project	Проект
 Used for	Для чего

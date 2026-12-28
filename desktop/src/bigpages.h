@@ -162,6 +162,7 @@ private:
     Page controlsPage(Surface on);
     Page drivePage(Surface on);
     Page aboutPage(Surface on);
+    Page aboutApp();
     Page categoryPage(int category, Surface on);
     Page allSettingsPage(Surface on);
     /** Each with its own page. */

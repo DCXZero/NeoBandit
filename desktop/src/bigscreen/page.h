@@ -87,7 +87,7 @@ struct Row {
 
 struct Page {
     std::string title = {}, subtitle = {};
-    /** Next to its title: a picture's name, and that of another for when there isn't one. */
+    /** Next to its title, or beside a dialog's texts: a picture's name, and that of another for when there isn't one. */
     std::string picture = {}, otherPicture = {};
     std::vector<Row> rows = {};
     /** The row to start on; -1: where it was, or the first. */

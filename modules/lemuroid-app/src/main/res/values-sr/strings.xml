@@ -347,6 +347,11 @@
     <string name="settings_description_about">Верзија, захвалнице и лиценце</string>
     <string name="about_version">Верзија %1$s</string>
     <string name="about_developer">Аутор: %1$s</string>
+    <string name="about_description">Играјте игре са више од 30 система у једној апликацији, уз сачувана стања, шифре, убрзавање и видео филтере.</string>
+    <string name="about_free">Бесплатно и отвореног кода. Без реклама, без праћења.</string>
+    <string name="about_disclaimer">Није повезан са произвођачима система које емулира. Називи су жигови својих власника. Игре и BIOS датотеке нису укључене.</string>
+    <string name="about_website">Веб-сајт</string>
+    <string name="about_wiki_description">Како се користи NeoBandit</string>
     <string name="about_source_code">Изворни код</string>
     <string name="about_source_code_description">Бесплатно и отвореног кода, под лиценцом GPL-3.0</string>
     <string name="about_report_problem">Пријави проблем</string>

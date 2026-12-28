@@ -348,6 +348,11 @@ $SYSTEMS.
     <string name="settings_description_about">Sürüm, emeği geçenler ve lisanslar</string>
     <string name="about_version">Sürüm %1$s</string>
     <string name="about_developer">Geliştiren: %1$s</string>
+    <string name="about_description">30’dan fazla sistemin oyunlarını tek uygulamada oynayın: durum kayıtları, hileler, hızlı ileri sarma ve video filtreleri.</string>
+    <string name="about_free">Ücretsiz ve açık kaynak. Reklam yok, takip yok.</string>
+    <string name="about_disclaimer">Emüle ettiği sistemlerin üreticileriyle bağlantısı yoktur. Adlar sahiplerinin markalarıdır. Oyun veya BIOS dosyası içermez.</string>
+    <string name="about_website">Web sitesi</string>
+    <string name="about_wiki_description">NeoBandit nasıl kullanılır</string>
     <string name="about_source_code">Kaynak kodu</string>
     <string name="about_source_code_description">Ücretsiz ve açık kaynak, GPL-3.0 lisanslı</string>
     <string name="about_report_problem">Sorun bildir</string>

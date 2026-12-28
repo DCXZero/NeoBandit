@@ -22,6 +22,12 @@ private:
 
 /** The app's page. */
 constexpr const char* PROJECT_PAGE = "https://github.com/DCXZero/NeoBandit";
+constexpr const char* PROBLEMS_PAGE = "https://github.com/DCXZero/NeoBandit/issues";
+constexpr const char* WEBSITE = "https://dcxzero.github.io/NeoBandit/";
+constexpr const char* WIKI = "https://dcxzero.github.io/NeoBandit/wiki/";
+
+/** Of the About pages, under the app's name. */
+QString versionLine();
 
 /** The version and the system, for who is told of a problem. */
 QString versionReport();

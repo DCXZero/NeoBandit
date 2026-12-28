@@ -98,7 +98,7 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
     font.setPointSizeF(font.pointSizeF() * 2);
     font.setBold(true);
     name->setFont(font);
-    auto* versionText = new QLabel(tl("Version %1 (test version)").arg(APP_VERSION));
+    auto* versionText = new QLabel(versionLine());
     versionText->setForegroundRole(QPalette::PlaceholderText);
     auto* copy = new QToolButton;
     copy->setIcon(icon("copy"));
@@ -114,9 +114,9 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
     texts->addStretch();
     texts->addWidget(name);
     texts->addLayout(versionRow);
-    texts->addWidget(paragraph(tl("A light emulator for many systems. Free software, under the GNU General Public License version 3.")));
-    texts->addWidget(paragraph(tl("Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.")));
-    auto* disclaimer = paragraph(tl("Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included."));
+    texts->addWidget(paragraph(text("about_description")));
+    texts->addWidget(paragraph(text("about_free")));
+    auto* disclaimer = paragraph(text("about_disclaimer"));
     disclaimer->setForegroundRole(QPalette::PlaceholderText);
     texts->addWidget(disclaimer);
     texts->addStretch();
@@ -135,9 +135,10 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
         bottom->addWidget(made);
         return made;
     };
+    button("website", text("about_website"), [] { QDesktopServices::openUrl(QUrl(WEBSITE)); });
+    button("source", "GitHub", [] { QDesktopServices::openUrl(QUrl(PROJECT_PAGE)); });
     button("credits", tl("Credits"), [this] { showCredits(); });
     button("license", tl("License"), [this] { showLicense(); });
-    button("", "GitHub", [] { QDesktopServices::openUrl(QUrl(PROJECT_PAGE)); });
     bottom->addStretch();
     button("", tl("Close"), [this] { close(); })->setDefault(true);
 
@@ -153,10 +154,10 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
 void AboutDialog::showLicense() {
     auto* tabs = new QTabWidget;
     const auto add = [&](const QString& name, const QString& file) {
-        auto* text = new QPlainTextEdit(resource(file));
-        text->setReadOnly(true);
-        text->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
-        tabs->addTab(text, name);
+        auto* shown = new QPlainTextEdit(resource(file));
+        shown->setReadOnly(true);
+        shown->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
+        tabs->addTab(shown, name);
     };
     add("NeoBandit", ":/data/COPYING");
     add(tl("Third-party licenses"), othersLicenses());
@@ -191,6 +192,7 @@ void AboutDialog::showCredits() {
     showWindow(this, tl("Credits"), tree, {900, 640}, tl("Thank you to everyone behind these projects. NeoBandit wouldn't exist without them."));
 }
 
+QString versionLine() { return tl("Version %1 (test version)").arg(APP_VERSION) + " · " + text("about_developer").replace("%1$s", "DCXZero"); }
 QString versionReport() { return "NeoBandit, " + tl("Version %1 (test version)").arg(APP_VERSION) + ", " + QSysInfo::prettyProductName() + ", Qt " + qVersion(); }
 QString othersLicenses() { return QCoreApplication::applicationDirPath() + "/THIRD-PARTY-LICENSES.txt"; }
 

@@ -347,6 +347,11 @@
     <string name="settings_description_about">Versão, créditos e licenças</string>
     <string name="about_version">Versão %1$s</string>
     <string name="about_developer">Por %1$s</string>
+    <string name="about_description">Jogue jogos de mais de 30 sistemas numa só aplicação, com estados guardados, batotas, avanço rápido e filtros de vídeo.</string>
+    <string name="about_free">Gratuita e de código aberto. Sem anúncios, sem rastreio.</string>
+    <string name="about_disclaimer">Sem relação com os fabricantes dos sistemas que emula. Os nomes são marcas dos seus donos. Não inclui jogos nem ficheiros de BIOS.</string>
+    <string name="about_website">Website</string>
+    <string name="about_wiki_description">Como usar o NeoBandit</string>
     <string name="about_source_code">Código-fonte</string>
     <string name="about_source_code_description">Gratuito e de código aberto, licenciado sob GPL-3.0</string>
     <string name="about_report_problem">Comunicar um problema</string>

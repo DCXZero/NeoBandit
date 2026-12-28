@@ -792,16 +792,19 @@ BigScreen::Page BigScreen::statesSyncPage(Surface on) {
 
 BigScreen::Page BigScreen::aboutPage(Surface on) {
     Page page {.title = tls("About")};
-    auto version = action("NeoBandit", {}, {}, tl("Version %1").arg(APP_VERSION));
-    version.detail = tls("A light emulator for many systems. Free software, under the GNU General Public License version 3.");
-    page.rows.push_back(std::move(version));
+    page.rows.push_back(link("NeoBandit", [this] { open(Surface::Popup, [this] { return aboutApp(); }); }, {}, tl("Version %1").arg(APP_VERSION)));
+    page.rows.back().detail = text("settings_description_about").toStdString();
+    page.rows.push_back(heading(tl("&Help").remove(QRegularExpression("\\(&.\\)|&"))));
+    page.rows.push_back(action("Wiki", [] { QDesktopServices::openUrl(QUrl(WIKI)); }));
+    page.rows.back().detail = text("about_wiki_description").toStdString();
+    page.rows.push_back(action(text("about_report_problem"), [] { QDesktopServices::openUrl(QUrl(PROBLEMS_PAGE)); }));
+    page.rows.back().detail = text("about_report_problem_description").toStdString();
     page.rows.push_back(action(tl("Copy the version, to report a problem"), [this] {
         QGuiApplication::clipboard()->setText(versionReport());
         toast(tl("Copied"));
     }));
-    page.rows.push_back(action(tl("Check for updates"), [this] { window.checkForUpdates(true); }));
     page.rows.push_back(action(tl("Show the &log").remove('&'), [this] { showInFolder(QString::fromStdString(window.data.logFile())); }));
-    page.rows.push_back(action("GitHub", [] { QDesktopServices::openUrl(QUrl(PROJECT_PAGE)); }));
+    page.rows.push_back(action(tl("Check for updates"), [this] { window.checkForUpdates(true); }));
     page.rows.push_back(link(tl("Emulated systems"), [this, on] {
         open(on, [this] {
             Page page {.title = tls("Emulated systems")};
@@ -818,11 +821,19 @@ BigScreen::Page BigScreen::aboutPage(Surface on) {
             return page;
         });
     }));
-    page.rows.push_back(link(tl("Credits"), [this, on] { open(on, [this] { return creditsPage(); }); }));
-    page.rows.push_back(link(tl("License"), [this, on] { open(on, [this] { return licensePage(); }); }));
-    page.rows.push_back(action(tl("Third-party licenses"), [] { openPath(othersLicenses()); }));
-    page.rows.push_back(note(tl("Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.") + "\n\n" +
-                             tl("Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.")));
+    return page;
+}
+
+/** As the window's About. */
+BigScreen::Page BigScreen::aboutApp() {
+    Page page {.title = "NeoBandit", .subtitle = versionLine().toStdString(), .picture = "app", .dialog = true};
+    page.rows.push_back(note(text("about_description")));
+    page.rows.push_back(note(text("about_free")));
+    page.rows.push_back(note(text("about_disclaimer")));
+    page.rows.push_back(action(text("about_website"), [] { QDesktopServices::openUrl(QUrl(WEBSITE)); }));
+    page.rows.push_back(action("GitHub", [] { QDesktopServices::openUrl(QUrl(PROJECT_PAGE)); }));
+    page.rows.push_back(action(tl("Credits"), [this] { open(Surface::Popup, [this] { return creditsPage(); }); }));
+    page.rows.push_back(action(tl("License"), [this] { open(Surface::Popup, [this] { return licensePage(); }); }));
     return page;
 }
 
@@ -846,6 +857,7 @@ BigScreen::Page BigScreen::creditsPage() {
 
 BigScreen::Page BigScreen::licensePage() {
     Page page {.title = tls("License"), .subtitle = "NeoBandit"};
+    page.rows.push_back(action(tl("Third-party licenses"), [] { openPath(othersLicenses()); }, "open"));
     QFile file(":/data/COPYING");
     if (!file.open(QIODevice::ReadOnly)) return page;
     // Its lines are cut for another width.

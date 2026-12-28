@@ -346,6 +346,11 @@
     <string name="settings_description_about">Verze, poděkování a licence</string>
     <string name="about_version">Verze %1$s</string>
     <string name="about_developer">Autor: %1$s</string>
+    <string name="about_description">Hrajte hry z více než 30 systémů v jedné aplikaci, s uloženými stavy, cheaty, zrychlením a filtry obrazu.</string>
+    <string name="about_free">Zdarma a s otevřeným zdrojovým kódem. Bez reklam a sledování.</string>
+    <string name="about_disclaimer">Bez vazby na výrobce emulovaných systémů. Názvy jsou ochranné známky svých vlastníků. Hry ani soubory BIOS nejsou součástí.</string>
+    <string name="about_website">Webové stránky</string>
+    <string name="about_wiki_description">Jak používat NeoBandit</string>
     <string name="about_source_code">Zdrojový kód</string>
     <string name="about_source_code_description">Zdarma a open source, pod licencí GPL-3.0</string>
     <string name="about_report_problem">Nahlásit problém</string>

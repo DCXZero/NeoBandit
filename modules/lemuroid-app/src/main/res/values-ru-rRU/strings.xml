@@ -347,6 +347,11 @@
     <string name="settings_description_about">Версия, благодарности и лицензии</string>
     <string name="about_version">Версия %1$s</string>
     <string name="about_developer">Автор: %1$s</string>
+    <string name="about_description">Игры более чем 30 систем в одном приложении: сохранение состояний, читы, ускорение и видеофильтры.</string>
+    <string name="about_free">Бесплатно, с открытым исходным кодом. Без рекламы и слежки.</string>
+    <string name="about_disclaimer">Не связан с производителями эмулируемых систем. Названия — товарные знаки их владельцев. Игры и файлы BIOS не включены.</string>
+    <string name="about_website">Веб-сайт</string>
+    <string name="about_wiki_description">Как пользоваться NeoBandit</string>
     <string name="about_source_code">Исходный код</string>
     <string name="about_source_code_description">Бесплатно и с открытым кодом, лицензия GPL-3.0</string>
     <string name="about_report_problem">Сообщить о проблеме</string>

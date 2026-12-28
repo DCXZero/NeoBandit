@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,6 +35,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.BuildConfig
 import com.swordfish.lemuroid.R
@@ -41,7 +44,7 @@ import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGro
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
 
-/** NeoBandit: app icon, name, version and developer, links, and credits (in a dialog). */
+/** NeoBandit: what the app is, links, and credits (in a dialog). The Windows and Linux app has the same. */
 @Composable
 fun AboutScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -49,6 +52,16 @@ fun AboutScreen(modifier: Modifier = Modifier) {
     LemuroidSettingsPage(modifier = modifier.fillMaxSize()) {
         AboutHeader()
         LemuroidCardSettingsGroup {
+            LemuroidSettingsMenuLink(
+                title = { Text(text = stringResource(R.string.about_website)) },
+                subtitle = { Text(text = WEBSITE_URL.removePrefix("https://")) },
+                onClick = { context.openUrl(WEBSITE_URL) },
+            )
+            LemuroidSettingsMenuLink(
+                title = { Text(text = "Wiki") },
+                subtitle = { Text(text = stringResource(R.string.about_wiki_description)) },
+                onClick = { context.openUrl("$WEBSITE_URL/wiki/") },
+            )
             LemuroidSettingsMenuLink(
                 title = { Text(text = stringResource(R.string.about_source_code)) },
                 subtitle = { Text(text = stringResource(R.string.about_source_code_description)) },
@@ -70,6 +83,7 @@ fun AboutScreen(modifier: Modifier = Modifier) {
                 onClick = { context.openUrl(LICENSES_URL) },
             )
         }
+        AboutParagraph(R.string.about_disclaimer, MaterialTheme.typography.bodySmall)
     }
     if (showCredits) CreditsDialog(onDismiss = { showCredits = false })
 }
@@ -110,7 +124,24 @@ private fun AboutHeader() {
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        Spacer(modifier = Modifier.height(8.dp))
+        AboutParagraph(R.string.about_description, MaterialTheme.typography.bodyMedium)
+        AboutParagraph(R.string.about_free, MaterialTheme.typography.bodyMedium)
     }
+}
+
+@Composable
+private fun AboutParagraph(
+    @StringRes text: Int,
+    style: TextStyle,
+) {
+    Text(
+        text = stringResource(text),
+        style = style,
+        textAlign = TextAlign.Center,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 4.dp),
+    )
 }
 
 @Composable
@@ -165,6 +196,7 @@ private fun Context.openUrl(url: String) {
 private const val APP_NAME = "NeoBandit"
 private const val DEVELOPER = "DCXZero"
 private const val REPO_URL = "https://github.com/DCXZero/NeoBandit"
+private const val WEBSITE_URL = "https://dcxzero.github.io/NeoBandit"
 private const val LICENSES_URL =
     "https://raw.githubusercontent.com/DCXZero/NeoBandit/master/desktop/THIRD-PARTY-LICENSES.txt"
 private val ICON_SIZE = 88.dp

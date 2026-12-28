@@ -161,12 +161,14 @@
         <file>icons/search.png</file>
         <file>icons/settings.png</file>
         <file>icons/sound.png</file>
+        <file>icons/source.png</file>
         <file>icons/star.png</file>
         <file>icons/star-empty.png</file>
         <file>icons/touch.png</file>
         <file>icons/turbo.png</file>
         <file>icons/caution.png</file>
         <file>icons/warning.png</file>
+        <file>icons/website.png</file>
         <file>systems/3ds.png</file>
         <file>systems/arcade.png</file>
         <file>systems/atari2600.png</file>

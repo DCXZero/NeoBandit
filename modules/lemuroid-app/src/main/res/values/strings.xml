@@ -422,6 +422,11 @@
     <string name="settings_description_about">Version, credits and licenses</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_developer">By %1$s</string>
+    <string name="about_description">Play games from more than 30 systems in one app, with save states, cheats, fast-forward and video filters.</string>
+    <string name="about_free">Free and open source. No ads, no tracking.</string>
+    <string name="about_disclaimer">Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.</string>
+    <string name="about_website">Website</string>
+    <string name="about_wiki_description">How to use NeoBandit</string>
     <string name="about_source_code">Source code</string>
     <string name="about_source_code_description">Free and open source, licensed under GPL-3.0</string>
     <string name="about_report_problem">Report a problem</string>

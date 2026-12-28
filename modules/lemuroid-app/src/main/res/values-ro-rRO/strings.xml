@@ -335,6 +335,11 @@
     <string name="settings_description_about">Versiune, mulțumiri și licențe</string>
     <string name="about_version">Versiunea %1$s</string>
     <string name="about_developer">De %1$s</string>
+    <string name="about_description">Joacă jocuri de pe peste 30 de sisteme într-o singură aplicație, cu stări salvate, coduri, derulare rapidă și filtre video.</string>
+    <string name="about_free">Gratuită și cu sursă deschisă. Fără reclame, fără urmărire.</string>
+    <string name="about_disclaimer">Fără legătură cu producătorii sistemelor emulate. Numele sunt mărci ale proprietarilor lor. Nu sunt incluse jocuri sau fișiere BIOS.</string>
+    <string name="about_website">Site web</string>
+    <string name="about_wiki_description">Cum se folosește NeoBandit</string>
     <string name="about_source_code">Cod sursă</string>
     <string name="about_source_code_description">Gratuit și open source, licențiat sub GPL-3.0</string>
     <string name="about_report_problem">Raportează o problemă</string>

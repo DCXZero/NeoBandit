@@ -25,6 +25,8 @@ constexpr float ROW_EDGE = 18, MENU_HEADER = 102, MENU_SIDE = 400, MENU_WIDE = 8
 constexpr float LEAST_SCALE = 1.13f;
 /** In a warning's box: around its text, and its picture with the space after it. */
 constexpr float WARNING_EDGE = 14, WARNING_ICON = 32;
+/** Of a dialog's picture, beside its texts. */
+constexpr float BESIDE = 180;
 /** Under a tile: its game's name and system. */
 constexpr float TEXTS = 46;
 constexpr float ZOOM = 0.06f;
@@ -541,15 +543,21 @@ float Ui::layOut(PageView& view, float wide) {
     };
     if (view.page.dialog) {
         constexpr float EDGE = 18, BETWEEN = 10, HIGH = 44;
-        const float most = wide - 2 * EDGE;
+        const float most = wide - 2 * EDGE, beside = view.page.picture.empty() ? 0 : BESIDE + 12;
         float top = 0, each = 110, buttons = 0;
         for (const auto& row : rows) if (row.canFocus()) buttons++, each = std::max(each, canvas.widthOf(row.text, 16, true) + 44);
         const bool aside = each * buttons + BETWEEN * (buttons - 1) <= most;
+        if (aside && beside > 0) each = (most - BETWEEN * (buttons - 1)) / buttons;
         float x = wide - EDGE - (each + BETWEEN) * buttons + BETWEEN;
+        bool first = true;
         for (const auto& row : rows) {
+            // The buttons are under the picture. The title is beside it too.
+            if (row.canFocus() && std::exchange(first, false) && beside > 0) top = std::max(top + 12, BESIDE - 50);
             if (!row.canFocus()) {
-                view.places.push_back({EDGE, top, most, highOf(row, most)});
-                top = view.places.back().bottom() + 14;
+                // Next to the picture, in line with the title.
+                const float inset = beside > 0 ? beside - EDGE : 0;
+                view.places.push_back({EDGE + inset, top, most - inset, highOf(row, most - inset)});
+                top = view.places.back().bottom() + (beside > 0 ? 0 : 14);
             } else if (aside) {
                 view.places.push_back({x, top, each, HIGH});
                 x += each + BETWEEN;
@@ -840,19 +848,23 @@ void Ui::drawPopup(PageView& view, const std::function<void()>& close) {
     canvas.fill(screen, SHADE);
     hit(screen, nullptr, close);
     const bool wide = std::ranges::any_of(view.page.rows, [](const Row& row) { return row.kind != Row::Kind::Action || !row.detail.empty() || !row.value.empty(); });
-    const float w = std::min(view.page.dialog ? 540.0f : wide ? 640.0f : 450.0f, canvas.width() - 40);
-    float top = 18;
-    if (!view.page.title.empty()) top += canvas.heightOf(view.page.title, w - 60, 19, true) + 6;
-    if (!view.page.subtitle.empty()) top += canvas.heightOf(view.page.subtitle, w - 60, 14) + 6;
+    const bool pictured = view.page.dialog && !view.page.picture.empty();
+    const float w = std::min(pictured ? 760.0f : view.page.dialog ? 540.0f : wide ? 640.0f : 450.0f, canvas.width() - 40);
+    const float beside = pictured ? BESIDE + 12 : 0, texts = w - 60 - beside, size = pictured ? 28 : 19;
+    float top = pictured ? 24 : 18;
+    const float start = top;
+    if (!view.page.title.empty()) top += canvas.heightOf(view.page.title, texts, size, true) + 6;
+    if (!view.page.subtitle.empty()) top += canvas.heightOf(view.page.subtitle, texts, 14) + 6;
     top += 6;
     const float rows = std::min(layOut(view, w - 24), canvas.height() - 2 * FOOTER - 30 - top);
     const Box box {(canvas.width() - w) / 2, (canvas.height() - top - rows - 14) / 2, w, top + rows + 14};
     canvas.fill(box, look.raised, 18);
     // A click on it doesn't close it.
     hit(box, nullptr, [] {});
-    float y = box.y + 18;
-    if (!view.page.title.empty()) y += canvas.paragraph(box.x + 30, y, w - 60, view.page.title, 19, look.text, true) + 6;
-    if (!view.page.subtitle.empty()) canvas.paragraph(box.x + 30, y, w - 60, view.page.subtitle, 14, look.muted);
+    if (pictured) drawPicture(view.page.picture, {box.x + 24, box.y + start + 4, BESIDE, BESIDE});
+    float y = box.y + start;
+    if (!view.page.title.empty()) y += canvas.paragraph(box.x + 30 + beside, y, texts, view.page.title, size, look.text, true) + 6;
+    if (!view.page.subtitle.empty()) canvas.paragraph(box.x + 30 + beside, y, texts, view.page.subtitle, 14, look.muted);
     drawPage({box.x + 12, box.y + top, w - 24, rows}, view, true);
 }
 

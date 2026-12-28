@@ -343,6 +343,11 @@
     <string name="settings_description_about">Versio, kiitokset ja lisenssit</string>
     <string name="about_version">Versio %1$s</string>
     <string name="about_developer">Tekijä: %1$s</string>
+    <string name="about_description">Pelaa yli 30 järjestelmän pelejä yhdessä sovelluksessa: tilatallennukset, huijauskoodit, pikakelaus ja videosuodattimet.</string>
+    <string name="about_free">Ilmainen ja avoimen lähdekoodin. Ei mainoksia, ei seurantaa.</string>
+    <string name="about_disclaimer">Ei yhteyttä emuloitujen järjestelmien valmistajiin. Nimet ovat omistajiensa tavaramerkkejä. Pelejä tai BIOS-tiedostoja ei sisälly mukaan.</string>
+    <string name="about_website">Verkkosivusto</string>
+    <string name="about_wiki_description">NeoBanditin käyttöohje</string>
     <string name="about_source_code">Lähdekoodi</string>
     <string name="about_source_code_description">Ilmainen ja avointa lähdekoodia, GPL-3.0-lisenssi</string>
     <string name="about_report_problem">Ilmoita ongelmasta</string>

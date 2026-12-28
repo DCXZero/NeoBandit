@@ -8,9 +8,6 @@ Select All	تحديد الكل
 About NeoBandit	حول NeoBandit
 Version %1 (test version)	الإصدار %1 (إصدار تجريبي)
 Copy the version, to report a problem	نسخ الإصدار، للإبلاغ عن مشكلة
-A light emulator for many systems. Free software, under the GNU General Public License version 3.	محاكي خفيف لأنظمة كثيرة. برنامج حر، برخصة جنو العمومية الإصدار 3.
-Based on Lemuroid, by Filippo Scognamiglio (Swordfish90). The emulators are libretro's cores, by their own authors.	مبني على Lemuroid من Filippo Scognamiglio (Swordfish90). المحاكيات هي نوى libretro، من مؤلفيها.
-Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.	لا علاقة له بصانعي الأنظمة التي يحاكيها. الأسماء علامات تجارية لأصحابها. لا يتضمن ألعابًا أو ملفات BIOS.
 License	الرخصة
 Project	المشروع
 Used for	يُستخدم في

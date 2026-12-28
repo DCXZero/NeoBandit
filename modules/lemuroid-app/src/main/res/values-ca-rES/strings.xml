@@ -328,6 +328,11 @@
     <string name="settings_description_about">Versió, crèdits i llicències</string>
     <string name="about_version">Versió %1$s</string>
     <string name="about_developer">Per %1$s</string>
+    <string name="about_description">Juga a jocs de més de 30 sistemes en una sola aplicació, amb estats desats, trucs, avanç ràpid i filtres de vídeo.</string>
+    <string name="about_free">Gratuït i de codi obert. Sense anuncis ni seguiment.</string>
+    <string name="about_disclaimer">Sense relació amb els fabricants dels sistemes que emula. Els noms són marques dels seus propietaris. No s\'inclouen jocs ni fitxers BIOS.</string>
+    <string name="about_website">Lloc web</string>
+    <string name="about_wiki_description">Com fer servir NeoBandit</string>
     <string name="about_source_code">Codi font</string>
     <string name="about_source_code_description">Lliure i de codi obert, amb llicència GPL-3.0</string>
     <string name="about_report_problem">Informa d\'un problema</string>
