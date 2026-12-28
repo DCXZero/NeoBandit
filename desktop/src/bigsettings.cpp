@@ -514,12 +514,20 @@ BigScreen::Page BigScreen::biosPage() {
         QDir().mkpath(folder);
         openPath(folder);
     }));
-    for (const auto& file : biosFiles(window.data)) {
+    const auto files = biosFiles(window.data);
+    std::string longest;
+    for (const auto& file : files) {
+        const auto name = file.stateName();
+        if (file.state != BiosFile::State::Found && name.size() > QString::fromStdString(longest).size()) longest = name.toStdString();
+    }
+    if (longest.empty()) longest = tls("Found");
+    for (const auto& file : files) {
         const bool found = file.state == BiosFile::State::Found;
         auto row = action(file.name, {}, {}, found ? QString() : file.stateName());
         row.detail = (file.system + (file.description.isEmpty() ? "" : " · " + file.description)).toStdString();
         row.danger = file.state == BiosFile::State::Required;
         row.found = found;
+        row.longest = longest;
         page.rows.push_back(std::move(row));
     }
     return page;

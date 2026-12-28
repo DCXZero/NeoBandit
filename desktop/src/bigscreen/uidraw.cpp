@@ -777,9 +777,11 @@ void Ui::drawRow(const Box& box, const Row& row, bool focus) {
             canvas.circle(right - 8, middle, 5, focus ? look.onBase : look.accent);
             right -= 28;
         }
-        if (row.found) {
-            drawPicture(look.dark ? "icon:found-dark" : "icon:found-light", {right - 22, middle - 11, 22, 22});
-            right -= 36;
+        if (!row.longest.empty()) {
+            const float wide = canvas.measure(row.longest, 15, false), center = right - wide / 2;
+            if (row.found) drawPicture(look.dark ? "icon:found-dark" : "icon:found-light", {center - 11, middle - 11, 22, 22});
+            else canvas.text(center, middle, row.value, {.size = 15, .color = quiet, .side = Side::Center});
+            right -= wide + 14;
         }
         if (row.more) {
             canvas.text(right, middle - 1, canvas.isMirrored() ? "‹" : "›", {.size = 20, .color = quiet, .side = Side::Right});
@@ -791,7 +793,7 @@ void Ui::drawRow(const Box& box, const Row& row, bool focus) {
             right -= 32;
         }
         const auto& value = row.kind == Row::Kind::Choice && choice != nullptr ? choice->text : row.value;
-        if (!value.empty()) right -= canvas.text(right, middle, value, {.size = 15, .color = quiet, .side = Side::Right, .most = box.w * 0.5f}) + 14;
+        if (!value.empty() && row.longest.empty()) right -= canvas.text(right, middle, value, {.size = 15, .color = quiet, .side = Side::Right, .most = box.w * 0.5f}) + 14;
     }
 
     const float most = right - x;

@@ -69,6 +69,8 @@ struct Row {
     bool marked = false;
     /** A file that's there: a green check instead of its value. */
     bool found = false;
+    /** For a list's values to be centered one under the other: the longest of them. */
+    std::string longest = {};
     /** A switch that only selects it, for something else. */
     bool check = false;
     /** It leads to another page. */

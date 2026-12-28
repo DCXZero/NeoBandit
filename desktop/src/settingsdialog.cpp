@@ -826,8 +826,9 @@ QWidget* SettingsDialog::biosPage() {
     biosTree->setRootIsDecorated(false);
     biosTree->setObjectName("files");
     biosTree->setSelectionMode(QAbstractItemView::NoSelection);
-    // Each as wide as what it has; the last one takes the rest.
-    for (int column = 0; column < 3; column++) biosTree->header()->setSectionResizeMode(column, QHeaderView::ResizeToContents);
+    // Each as wide as what it has.
+    biosTree->header()->setStretchLastSection(false);
+    for (int column = 0; column < 4; column++) biosTree->header()->setSectionResizeMode(column, QHeaderView::ResizeToContents);
     layout->addWidget(biosTree, 1);
     auto* open = new QPushButton(tl("Open the BIOS folder"));
     connect(open, &QPushButton::clicked, this, [this] { QDesktopServices::openUrl(QUrl::fromLocalFile(QString::fromStdString(data.bios()))); });
@@ -855,14 +856,20 @@ void SettingsDialog::updateBios() {
     biosRefresh->setEnabled(true);
     const int scrolled = biosTree->verticalScrollBar()->value();
     biosTree->clear();
-    const QIcon found(palette().color(QPalette::Window).lightness() < 128 ? ":/icons/found-dark.png" : ":/icons/found-light.png");
+    const QIcon check(palette().color(QPalette::Window).lightness() < 128 ? ":/icons/found-dark.png" : ":/icons/found-light.png");
+    const auto found = check.pixmap(QSize(16, 16), devicePixelRatioF());
     for (const auto& file : biosFiles(data)) {
         auto* item = new QTreeWidgetItem(biosTree, {file.name, file.system, file.description, file.stateName()});
+        item->setTextAlignment(3, Qt::AlignCenter);
         if (file.state == BiosFile::State::Found) {
             item->setText(3, {});
-            item->setIcon(3, found);
-            item->setToolTip(3, file.stateName());
             item->setData(3, Qt::AccessibleTextRole, file.stateName());
+            // An item's own icon can't be centered.
+            auto* label = new QLabel;
+            label->setPixmap(found);
+            label->setAlignment(Qt::AlignCenter);
+            label->setToolTip(file.stateName());
+            biosTree->setItemWidget(item, 3, label);
         } else if (file.state == BiosFile::State::Required) item->setForeground(3, QColor(225, 75, 75));
         else item->setForeground(3, palette().color(QPalette::PlaceholderText));
     }
