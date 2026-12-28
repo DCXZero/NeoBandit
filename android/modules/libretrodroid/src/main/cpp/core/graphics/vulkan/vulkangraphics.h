@@ -185,6 +185,8 @@ private:
     /** Pictures given to the window since its were made, and whether the driver tells when each is seen. */
     uint64_t shown = 0;
     bool waitsForShown = false;
+    /** After one that took too long: how many more must be on time before it waits for them again. */
+    uint32_t untilWait = 0;
 
     // Of a core that draws with Vulkan: what it gave with its last picture.
     retro_hw_render_interface_vulkan forCores {};

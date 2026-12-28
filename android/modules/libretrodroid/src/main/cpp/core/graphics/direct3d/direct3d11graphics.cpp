@@ -399,7 +399,22 @@ void Direct3D11Graphics::present() {
     if (!broken) orStop([this] { show(); });
 }
 
-void Direct3D11Graphics::skipPresent() { context->Flush(); }
+void Direct3D11Graphics::skipPresent() {
+    if (!broken) orStop([this] {
+        // Not before the last one is done, as the window's pictures do: a slow graphics card would be left further and further behind.
+        if (skipped) {
+            BOOL done = FALSE;
+            HRESULT result = S_FALSE;
+            while ((result = context->GetData(skipped.Get(), &done, sizeof(done), 0)) == S_FALSE) Sleep(1);
+            check(result, "it stopped working");
+        } else {
+            const CD3D11_QUERY_DESC about(D3D11_QUERY_EVENT);
+            check(device->CreateQuery(&about, &skipped), "no way to know when it's done");
+        }
+        context->End(skipped.Get());
+        context->Flush();
+    });
+}
 
 void Direct3D11Graphics::show() {
     startScreen();

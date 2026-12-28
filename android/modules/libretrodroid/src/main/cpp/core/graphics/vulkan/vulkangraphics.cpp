@@ -709,7 +709,7 @@ void VulkanGraphics::drawPartsNow(const VulkanShader& shader, const ShaderValues
 void VulkanGraphics::readScreen(const Area& area, uint8_t* pixels) {
     // Black, if it can't.
     std::memset(pixels, 0, size_t(area.width) * area.height * 4);
-    if (!isBroken()) orStop([&] { read(area, pixels); });
+    if (!isBroken() && area.width > 0 && area.height > 0) orStop([&] { read(area, pixels); });
 }
 
 void VulkanGraphics::read(const Area& area, uint8_t* pixels) {
@@ -906,6 +906,7 @@ void VulkanGraphics::makeWindowImages() {
     const VkSemaphoreCreateInfo semaphore {VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO};
     VulkanDevice::check(vk.vkCreateSemaphore(device.device, &semaphore, nullptr, &windowImageReady), "no semaphore");
     shown = 0;
+    untilWait = 0;
     for (const auto image : images) {
         WindowImage each {image};
         VulkanDevice::check(vk.vkCreateSemaphore(device.device, &semaphore, nullptr, &each.drawn), "no semaphore");
@@ -924,8 +925,6 @@ void VulkanGraphics::takeWindowImage() {
         uint32_t index = 0;
         const auto result = vk.vkAcquireNextImageKHR(device.device, windowImages, WAIT, windowImageReady, VK_NULL_HANDLE, &index);
         if (result == VK_SUCCESS || result == VK_SUBOPTIMAL_KHR) windowImage = index;
-        // Seen again: new ones, to wait for the screen as before (see waitForScreen()).
-        if (windowImage && hidden && vsync && device.tellsWhenShown && !waitsForShown) windowChanged = true;
         hidden = result == VK_TIMEOUT;
         surfaceLost = result == VK_ERROR_SURFACE_LOST_KHR;
         if (result == VK_ERROR_DEVICE_LOST) stopWorking(result);
@@ -937,9 +936,18 @@ void VulkanGraphics::takeWindowImage() {
 void VulkanGraphics::waitForScreen() {
     if (!waitsForShown || shown < 2 || windowChanged) return;
     constexpr uint64_t WAIT = 100'000'000;
-    const auto result = vk.vkWaitForPresentKHR(device.device, windowImages, shown - 1, WAIT);
-    // Nobody sees the window, or the driver doesn't tell: the wait for its next picture has to do.
-    if (result != VK_SUCCESS && result != VK_SUBOPTIMAL_KHR) waitsForShown = false;
+    // About a second.
+    constexpr uint32_t ENOUGH = 60;
+    const bool asks = untilWait > 0;
+    // One old enough to have been shown: the window has no room for more.
+    const uint64_t old = shown - std::min<uint64_t>(shown, windowImageList.size());
+    if (asks && old == 0) return;
+    const auto result = vk.vkWaitForPresentKHR(device.device, windowImages, asks ? old : shown - 1, asks ? 0 : WAIT);
+    // Nobody sees the window (a locked screen), or the driver doesn't tell: the wait for its next picture has to
+    // do, until those shown have been told of for a while.
+    if (result == VK_TIMEOUT) untilWait = ENOUGH;
+    else if (result < 0) waitsForShown = false;
+    else if (asks) untilWait--;
 }
 
 void VulkanGraphics::present() {

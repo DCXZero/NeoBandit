@@ -109,6 +109,8 @@ private:
     Image screen;
     bool screenIsNew = true;
     WindowPictures shown;
+    /** Tells when what the last skipPresent() gave to the graphics card is done. */
+    ComPtr<ID3D11Query> skipped;
 
     // Of a core that draws with it.
     retro_hw_render_interface_d3d11 forCores {};
