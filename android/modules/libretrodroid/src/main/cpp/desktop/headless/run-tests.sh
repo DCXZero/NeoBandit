@@ -197,7 +197,8 @@ if "$RUNNER" --vulkan --core "$BUILD/lemuroid-test-core.so" --game "$WORK/roms/t
     done
     check "test core, Vulkan" "${TEST[@]}" --vulkan --game "$WORK/roms/test.bin"
     check "test core, crashed driver, Vulkan" "${TEST[@]}" --vulkan --game "$WORK/roms/test.bin" --lose-graphics 60
-    check "test core, minimized, Vulkan" "${TEST[@]}" --vulkan --game "$WORK/roms/test.bin" --frames 600 --minimized
+    # AddressSanitizer keeps what was freed for a while: here it would look like a leak.
+    ASAN_OPTIONS="${ASAN_OPTIONS:-}:quarantine_size_mb=1" check "test core, minimized, Vulkan" "${TEST[@]}" --vulkan --game "$WORK/roms/test.bin" --frames 600 --minimized
     check "test core, new shape, Vulkan" "${TEST[@]}" --vulkan --game "$WORK/roms/wide.bin" --expect-shape 4
     for way in "" -commands -semaphores -negotiate1 -negotiate2 -negotiate2-commands -bigger-semaphores -opengl; do
         cp "$WORK/roms/test.bin" "$WORK/roms/hardware$way.bin"
