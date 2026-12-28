@@ -286,7 +286,10 @@ private:
     void drawHome(const Box& area);
     void drawGames(const Box& area, Grid& grid, const std::vector<int>& games, Place place, const std::string& title, const std::string& detail);
     void drawList(const Box& area, Grid& grid, const std::vector<int>& games, bool withArtwork, bool active);
-    void drawTiles(const Box& area, Grid& grid, const std::vector<int>& games, float size, float top, bool active);
+    /** [least]: of a tile, across. [top]: what's over the first ones. */
+    void drawTiles(const Box& area, Grid& grid, const std::vector<int>& games, float least, float top, bool active);
+    /** [shown]: how much of what scrolls is seen at once. */
+    void drawScrollbar(const Box& place, const Glide& glide, float shown);
     void drawSystems(const Box& area);
     void drawSearch(const Box& area);
     void drawSettings(const Box& area);

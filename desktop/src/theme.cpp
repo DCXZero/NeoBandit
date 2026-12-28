@@ -382,6 +382,23 @@ float tintAt(float x, float y) {
     return much * much * (3 - 2 * much);
 }
 
+QImage tintPicture(const QSize& size, QRgb window, QRgb most) {
+    const std::array from {float(qRed(window)), float(qGreen(window)), float(qBlue(window))}, to {float(qRed(most)), float(qGreen(most)), float(qBlue(most))};
+    QImage image(size, QImage::Format_RGB32);
+    for (int y = 0; y < size.height(); y++) {
+        auto* line = reinterpret_cast<QRgb*>(image.scanLine(y));
+        for (int x = 0; x < size.width(); x++) {
+            const float much = tintAt(float(x) / float(size.width()), float(y) / float(size.height()));
+            // Less than a step.
+            const uint32_t mixed = (uint32_t(x) * 73856093u ^ uint32_t(y) * 19349663u) * 2654435761u;
+            const float noise = float(mixed >> 24) / 256;
+            const auto part = [&](size_t i) { return int(from[i] + (to[i] - from[i]) * much + noise); };
+            line[x] = qRgb(part(0), part(1), part(2));
+        }
+    }
+    return image;
+}
+
 void paintTint(QPainter& painter, const QWidget& window) {
     if (!tint.shows()) return;
     using Kind = std::tuple<QSize, qreal, QRgb, QRgb>;
@@ -393,21 +410,7 @@ void paintTint(QPainter& painter, const QWidget& window) {
     const Kind kind {size, ratio, tint.window, tint.most};
     auto found = std::ranges::find(pictures, kind, &std::pair<Kind, QPixmap>::first);
     if (found == pictures.end()) {
-        const std::array from {float(qRed(tint.window)), float(qGreen(tint.window)), float(qBlue(tint.window))};
-        const std::array to {float(qRed(tint.most)), float(qGreen(tint.most)), float(qBlue(tint.most))};
-        QImage image(size, QImage::Format_RGB32);
-        for (int y = 0; y < size.height(); y++) {
-            auto* line = reinterpret_cast<QRgb*>(image.scanLine(y));
-            for (int x = 0; x < size.width(); x++) {
-                const float much = tintAt(float(x) / float(size.width()), float(y) / float(size.height()));
-                // Less than a step of noise: without it, so few steps so far apart are seen as bands.
-                const uint32_t mixed = (uint32_t(x) * 73856093u ^ uint32_t(y) * 19349663u) * 2654435761u;
-                const float noise = float(mixed >> 24) / 256;
-                const auto part = [&](size_t i) { return int(from[i] + (to[i] - from[i]) * much + noise); };
-                line[x] = qRgb(part(0), part(1), part(2));
-            }
-        }
-        auto picture = QPixmap::fromImage(std::move(image));
+        auto picture = QPixmap::fromImage(tintPicture(size, tint.window, tint.most));
         picture.setDevicePixelRatio(ratio);
         if (pictures.size() == MOST) pictures.pop_back();
         found = pictures.insert(pictures.begin(), {kind, std::move(picture)});

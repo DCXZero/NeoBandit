@@ -140,7 +140,7 @@ private val COVER_SHAPE = RoundedCornerShape(12.dp)
 private val TILE_TEXTS_HEIGHT = 46.dp
 
 /** Drawn on top, the other cards don't move. */
-private const val FOCUSED_SCALE = 1.07f
+private const val FOCUSED_SCALE = 1.04f
 
 /** Around what's focused, a little away from it as in the desktop app. */
 @Composable
@@ -315,7 +315,7 @@ private fun GameRow(
             state = rowState,
             // Room above and below for the focused card's zoom.
             contentPadding = PaddingValues(horizontal = PAGE_MARGIN, vertical = 10.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(TILE_GAP),
         ) {
             itemsIndexed(games, key = { _, it -> it.id }) { index, game ->
                 GameCard(
@@ -750,7 +750,7 @@ private fun GamesGrid(
         modifier = Modifier.fillMaxSize().focusRestorer(startGame),
         contentPadding = PaddingValues(start = PAGE_MARGIN, end = PAGE_MARGIN, top = 12.dp, bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(TILE_GAP),
     ) {
         items(games.itemCount, key = { index -> games.peek(index)?.id ?: -index }) { index ->
             games[index]?.let { game ->
@@ -987,8 +987,8 @@ internal fun SystemsScreen(
             state = gridState,
             modifier = Modifier.fillMaxSize().focusRestorer(entry),
             contentPadding = PaddingValues(start = PAGE_MARGIN, end = PAGE_MARGIN, top = 12.dp, bottom = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            verticalArrangement = Arrangement.spacedBy(TILE_GAP),
+            horizontalArrangement = Arrangement.spacedBy(TILE_GAP),
         ) {
             items(systems, key = { it.metaSystem.name }) { system ->
                 val modifier = if (system.metaSystem.name == entryName) Modifier.focusRequester(entry) else Modifier
@@ -1049,6 +1049,9 @@ internal fun SearchScreen(
         )
     }
 }
+
+/** Between tiles: the same as in the desktop's full-screen UI. */
+private val TILE_GAP = 12.dp
 
 /** The big tile's width for its height. */
 private const val HERO_SHAPE = 2.1f

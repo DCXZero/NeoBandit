@@ -99,6 +99,26 @@ bigscreen::Pixels pixelsOf(const QImage& image, unsigned width, unsigned height,
     return pixels;
 }
 
+/** Without the empty space around it, and as big to the eye as the others: wide ones aren't as high, nor square ones as wide, as what they're drawn in. */
+bigscreen::Pixels systemPixels(const QImage& source, unsigned width, unsigned height) {
+    constexpr double PART = 0.42;
+    constexpr int SEEN = 20;
+    const auto image = source.convertToFormat(QImage::Format_ARGB32_Premultiplied);
+    QRect shape;
+    for (int y = 0; y < image.height(); y++) {
+        const auto* line = reinterpret_cast<const QRgb*>(image.constScanLine(y));
+        for (int x = 0; x < image.width(); x++) if (qAlpha(line[x]) > SEEN) shape |= QRect(x, y, 1, 1);
+    }
+    if (shape.isEmpty()) return {};
+    const double scale = std::min({double(width) / shape.width(), double(height) / shape.height(), std::sqrt(PART * width * height / (double(shape.width()) * shape.height()))});
+    const QSize size {std::max(1, int(shape.width() * scale)), std::max(1, int(shape.height() * scale))};
+    QImage picture(int(width), int(height), QImage::Format_ARGB32_Premultiplied);
+    picture.fill(Qt::transparent);
+    QPainter(&picture).drawImage((picture.width() - size.width()) / 2, (picture.height() - size.height()) / 2,
+                                 image.copy(shape).scaled(size, Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
+    return pixelsOf(picture, width, height, false);
+}
+
 } // namespace
 
 struct Browsing {
@@ -699,6 +719,17 @@ void BigScreen::give(const QString& name, unsigned width, unsigned height, bigsc
 void BigScreen::findPicture(const QString& name, unsigned width, unsigned height) {
     if (!on) return;
     const auto kind = name.section(':', 0, 0), rest = name.section(':', 1);
+    if (kind == "tint") {
+        const auto colorAt = [&rest](int part) {
+            const auto color = rest.section(':', part, part).toUInt();
+            return qRgb(int(color & 0xff), int(color >> 8 & 0xff), int(color >> 16 & 0xff));
+        };
+        pool.start([this, name, width, height, from = colorAt(0), to = colorAt(1)] {
+            auto pixels = pixelsOf(tintPicture({int(width), int(height)}, from, to), width, height, false);
+            QMetaObject::invokeMethod(this, [this, name, width, height, pixels = std::move(pixels)]() mutable { give(name, width, height, std::move(pixels)); });
+        });
+        return;
+    }
     QString file;
     QImage image;
     bool fill = false;
@@ -728,10 +759,10 @@ void BigScreen::findPicture(const QString& name, unsigned width, unsigned height
         if (file.isEmpty()) image = window.covers.get(*game).toImage();
         if (file.isEmpty() && image.isNull()) return give(name, width, height, {});
     }
-    pool.start([this, name, width, height, file, image, fill] {
+    pool.start([this, name, width, height, file, image, fill, system = kind == "system"] {
         const auto source = !file.isEmpty() ? QImage(file) : image;
         // The icons are only a shape: white, for the UI to color.
-        auto pixels = pixelsOf(source, width, height, fill);
+        auto pixels = system ? systemPixels(source, width, height) : pixelsOf(source, width, height, fill);
         QMetaObject::invokeMethod(this, [this, name, width, height, pixels = std::move(pixels)]() mutable { give(name, width, height, std::move(pixels)); });
     });
 }
