@@ -846,14 +846,24 @@ QWidget* SettingsDialog::biosPage() {
     return page;
 }
 
+void SettingsDialog::changeEvent(QEvent* event) {
+    QDialog::changeEvent(event);
+    if (event->type() == QEvent::PaletteChange && biosTree != nullptr) updateBios();
+}
+
 void SettingsDialog::updateBios() {
     biosRefresh->setEnabled(true);
     const int scrolled = biosTree->verticalScrollBar()->value();
     biosTree->clear();
+    const QIcon found(palette().color(QPalette::Window).lightness() < 128 ? ":/icons/found-dark.png" : ":/icons/found-light.png");
     for (const auto& file : biosFiles(data)) {
         auto* item = new QTreeWidgetItem(biosTree, {file.name, file.system, file.description, file.stateName()});
-        if (file.state == BiosFile::State::Found) item->setForeground(3, QColor(70, 170, 90));
-        else if (file.state == BiosFile::State::Required) item->setForeground(3, QColor(225, 75, 75));
+        if (file.state == BiosFile::State::Found) {
+            item->setText(3, {});
+            item->setIcon(3, found);
+            item->setToolTip(3, file.stateName());
+            item->setData(3, Qt::AccessibleTextRole, file.stateName());
+        } else if (file.state == BiosFile::State::Required) item->setForeground(3, QColor(225, 75, 75));
         else item->setForeground(3, palette().color(QPalette::PlaceholderText));
     }
     biosTree->verticalScrollBar()->setValue(scrolled);

@@ -145,6 +145,8 @@
         <file>icons/quality.png</file>
         <file>icons/disc.png</file>
         <file>icons/games.png</file>
+        <file>icons/found-dark.png</file>
+        <file>icons/found-light.png</file>
         <file>icons/license.png</file>
         <file>icons/list.png</file>
         <file>icons/most.png</file>

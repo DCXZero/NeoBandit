@@ -515,10 +515,11 @@ BigScreen::Page BigScreen::biosPage() {
         openPath(folder);
     }));
     for (const auto& file : biosFiles(window.data)) {
-        auto row = action(file.name, {}, {}, file.stateName());
+        const bool found = file.state == BiosFile::State::Found;
+        auto row = action(file.name, {}, {}, found ? QString() : file.stateName());
         row.detail = (file.system + (file.description.isEmpty() ? "" : " · " + file.description)).toStdString();
         row.danger = file.state == BiosFile::State::Required;
-        row.marked = file.state == BiosFile::State::Found;
+        row.found = found;
         page.rows.push_back(std::move(row));
     }
     return page;

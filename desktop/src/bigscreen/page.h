@@ -67,6 +67,8 @@ struct Row {
     bool disabled = false, danger = false;
     /** The one of the list in use. */
     bool marked = false;
+    /** A file that's there: a green check instead of its value. */
+    bool found = false;
     /** A switch that only selects it, for something else. */
     bool check = false;
     /** It leads to another page. */

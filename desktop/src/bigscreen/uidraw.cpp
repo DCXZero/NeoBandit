@@ -777,6 +777,10 @@ void Ui::drawRow(const Box& box, const Row& row, bool focus) {
             canvas.circle(right - 8, middle, 5, focus ? look.onBase : look.accent);
             right -= 28;
         }
+        if (row.found) {
+            drawPicture(look.dark ? "icon:found-dark" : "icon:found-light", {right - 22, middle - 11, 22, 22});
+            right -= 36;
+        }
         if (row.more) {
             canvas.text(right, middle - 1, canvas.isMirrored() ? "‹" : "›", {.size = 20, .color = quiet, .side = Side::Right});
             right -= 18;

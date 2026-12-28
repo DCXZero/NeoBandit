@@ -40,6 +40,8 @@ public:
     void showCores();
     /** Those in their folder now. */
     void updateBios();
+    /** The BIOS list has colours of the theme. */
+    void changeEvent(QEvent* event) override;
 
 signals:
     void foldersChanged();
