@@ -70,7 +70,7 @@ public:
     /** "system" or one of accentColors(). */
     QString accentColor() const { return store.value("app/color", "system").toString(); }
     void setAccentColor(const QString& color) { store.setValue("app/color", color); }
-    bool backgroundTint() const { return store.value("app/backgroundTint", false).toBool(); }
+    bool backgroundTint() const { return store.value("app/backgroundTint", true).toBool(); }
     void setBackgroundTint(bool on) { store.setValue("app/backgroundTint", on); }
     Look look() const { return {theme(), accentColor(), backgroundTint()}; }
     /** The part of the library shown first: a GameFilter::Kind other than Group. */

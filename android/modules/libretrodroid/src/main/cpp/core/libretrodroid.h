@@ -94,6 +94,9 @@ public:
     /** NeoBandit: before create(): games are drawn with Vulkan, on this window. */
     void useVulkan(std::shared_ptr<const struct VulkanWindow> window) { vulkanWindow = std::move(window); }
 #endif
+    /** NeoBandit: before onSurfaceCreated(), which draws with these instead of its own; they may be used again after the game.
+     *  Not for cores that draw with Vulkan: those take part in how theirs are made. */
+    void useGraphics(std::shared_ptr<Graphics> ready) { readyGraphics = std::move(ready); }
     /** NeoBandit: once the game is loaded: false for OpenGL, which needs its context before
      *  onSurfaceCreated(). It is chosen by useVulkan(), but some cores only have OpenGL. */
     bool drawsWithVulkan() const;
@@ -293,7 +296,7 @@ private:
     std::string gameFilePath;
     std::unique_ptr<Audio> audio;
     // NeoBandit: what the video draws with; it goes after it.
-    std::unique_ptr<Graphics> graphics;
+    std::shared_ptr<Graphics> graphics, readyGraphics;
     /** While showing, which waits for the screen: apart from coreLock, or others would never get that one. After it. */
     std::mutex showLock;
     std::shared_ptr<const struct VulkanWindow> vulkanWindow;

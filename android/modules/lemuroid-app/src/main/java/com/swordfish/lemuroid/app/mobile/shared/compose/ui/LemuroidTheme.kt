@@ -61,7 +61,7 @@ private fun AppColors(
 ) {
     val context = LocalContext.current
     val appColor by rememberStringPreference(stringResource(R.string.pref_key_app_color), defaultAppColor())
-    val tint by rememberBooleanPreference(stringResource(R.string.pref_key_background_tint), false)
+    val tint by rememberBooleanPreference(stringResource(R.string.pref_key_background_tint), true)
 
     val baseColors = remember(appColor, darkTheme) { appColorScheme(context, appColor, darkTheme) }
     val colors =

@@ -23,7 +23,7 @@ constexpr float MARGIN = 48, HEADER = 84, FOOTER = 52;
 /** Between a row's edge and what it has in it. */
 constexpr float ROW_EDGE = 18;
 /** Of the game's menu: its header, the column over a clear picture, and the widest that a single column of rows gets. */
-constexpr float MENU_HEADER = 102, MENU_SIDE = 400, MENU_WIDE = 860;
+constexpr float MENU_HEADER = 102, MENU_TOP = 20, MENU_SIDE = 400, MENU_WIDE = 860;
 /** Letters of a game's menu in a small window: pixels of a unit at least, for each of the screen's density. */
 constexpr float LEAST_SCALE = 1.13f;
 /** In a warning's box: around its text, and its picture with the space after it. */
@@ -939,26 +939,28 @@ void Ui::drawMenu() {
     const bool whole = page.cards || page.gamepad || std::ranges::any_of(page.rows, &Row::second);
     // A single column is in the middle, with its title over it.
     const float used = whole ? wide : std::min(wide, MENU_WIDE), left = (w - used) / 2;
+    Box area {left, MENU_HEADER, used, h - MENU_HEADER - FOOTER - 8};
+    // The first page is in the middle, its header with it: the same space over it as under it.
+    float top = MENU_TOP;
+    if (menu.depth == 1) {
+        const float space = std::max(0.0f, (area.h + 8 - MENU_TOP - layOut(menu, area.w)) / 2);
+        top += space;
+        area.y += space;
+        area.h -= space;
+    }
     // As far from the edges as what the rows have in them.
     float x = left + ROW_EDGE;
     if (!page.picture.empty() || !page.otherPicture.empty()) {
-        const Box place {x, 20, 64, 64};
+        const Box place {x, top, 64, 64};
         const auto there = pictures.find(page.picture + '@' + std::to_string(std::lround(place.w * canvas.scale())) + 'x' + std::to_string(std::lround(place.h * canvas.scale())));
         if (there == pictures.end() || there->second.opacity < 1) drawPicture(page.otherPicture, place);
         if (!page.picture.empty()) drawPicture(page.picture, place, WHITE, 8);
         x = place.right() + 18;
     }
     const float most = w - margin - ROW_EDGE - 170 - x;
-    canvas.text(x, 40, page.title, {.size = 25, .color = look.text, .bold = true, .most = most});
-    canvas.text(x, 68, page.subtitle, {.size = 15, .color = look.muted, .most = most});
-    drawStatus(44, w - margin - ROW_EDGE);
-    Box area {left, MENU_HEADER, used, h - MENU_HEADER - FOOTER - 8};
-    // The first page has the same space over its rows as under them.
-    if (menu.depth == 1) {
-        const float space = std::max(0.0f, (area.h - layOut(menu, area.w)) / 2);
-        area.y += space;
-        area.h -= space;
-    }
+    canvas.text(x, top + 20, page.title, {.size = 25, .color = look.text, .bold = true, .most = most});
+    canvas.text(x, top + 48, page.subtitle, {.size = 15, .color = look.muted, .most = most});
+    drawStatus(top + 24, w - margin - ROW_EDGE);
     drawPage(area, menu, active);
 }
 

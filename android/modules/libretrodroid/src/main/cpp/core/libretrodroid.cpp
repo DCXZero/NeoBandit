@@ -293,9 +293,9 @@ void LibretroDroid::onSurfaceCreated() {
     // What was made with the old context went with it.
     if (graphics) graphics->contextLost();
     video = nullptr;
-    graphics = nullptr;
+    graphics = std::exchange(readyGraphics, nullptr);
 #ifdef LEMUROID_VULKAN
-    if (drawsWithVulkan()) {
+    if (!graphics && drawsWithVulkan()) {
         const auto* negotiation = reinterpret_cast<const VulkanDevice::Negotiation*>(Environment::getInstance().isUseVulkan() ? Environment::getInstance().getNegotiation() : nullptr);
         graphics = std::make_unique<VulkanGraphics>(vulkanWindow.get(), negotiation, Environment::getInstance().isUseVulkan());
     }
@@ -525,6 +525,7 @@ void LibretroDroid::destroy() {
     gameContents = nullptr;
 
     freeVideo();
+    readyGraphics = nullptr;
     vulkanWindow = nullptr;
     core = nullptr;
     rumble = nullptr;

@@ -35,7 +35,7 @@
 #include "vulkanstarts.h"
 #include "vulkanwindow.h"
 
-namespace libretrodroid { struct VulkanWindow; }
+namespace libretrodroid { class VulkanGraphics; struct VulkanWindow; }
 
 class QOpenGLContext;
 class QWindow;
@@ -208,6 +208,8 @@ public:
     void startBigScreen(bigscreen::Host& host, bigscreen::Fonts fonts, BigScreenGraphics graphics, bool onlyMenu);
     /** bigScreenStopped() tells when. */
     void stopBigScreen();
+    /** Before stopBigScreen(): the window goes too, and nothing may be left that draws on it. */
+    void leaveWindow();
     /** For it, on its thread. Nothing if it isn't on. */
     void withBigScreen(std::function<void(bigscreen::Ui&)> what);
     /** The app is in front, with no window of its own over it: the UI takes the gamepads. */
@@ -283,6 +285,11 @@ private:
     libretrodroid::Graphics& graphics() const;
     /** The window, ready for Vulkan with this graphics card; null: it's OpenGL's turn. */
     std::shared_ptr<const libretrodroid::VulkanWindow> vulkanScreen(GraphicsApi api, const std::string& card);
+    /**
+     * The one of the whole app, for the full-screen UI and the games whose cores don't draw with Vulkan themselves. Made
+     * again for each, some drivers and the programs that draw over games crash sooner or later (NVIDIA's overlay), and it's slow.
+     */
+    std::shared_ptr<libretrodroid::VulkanGraphics> vulkanGraphics(std::shared_ptr<const libretrodroid::VulkanWindow> window);
     /** With no game. */
     void runBigScreen();
     bool startBigScreenGraphics();
@@ -334,8 +341,13 @@ private:
     BigScreenGraphics uiWith;
     bool uiOnlyMenu = false;
     /** Its own; null while a game runs. */
-    std::unique_ptr<libretrodroid::Graphics> uiGraphics;
-    std::shared_ptr<const libretrodroid::VulkanWindow> uiWindow;
+    std::shared_ptr<libretrodroid::Graphics> uiGraphics;
+    bool uiWithVulkan = false;
+    /** See vulkanGraphics(); null: not made yet. With the window and graphics card that it's for. */
+    std::shared_ptr<libretrodroid::VulkanGraphics> vulkan;
+    unsigned long long vulkanOn = 0;
+    std::string vulkanFor;
+    bool leaving = false;
     MenuButtons menuButtons;
     bool inFront = true;
     /** What it drew is new for the window. */

@@ -458,6 +458,13 @@ void Player::stopBigScreen() {
     });
 }
 
+void Player::leaveWindow() {
+    post([this] {
+        leaving = true;
+        if (!uiGraphics && !session) vulkan.reset();
+    });
+}
+
 void Player::withBigScreen(std::function<void(bigscreen::Ui&)> what) {
     post([this, what = std::move(what)] {
         if (!ui) return;
@@ -541,6 +548,7 @@ void Player::run() {
     }
     doClose();
     dropBigScreenGraphics();
+    vulkan.reset();
     ui.reset();
     touchControls.reset();
     controls.reset();
@@ -654,12 +662,15 @@ void Player::doOpen(const Launch& launch) {
         // It draws with what its option says, which is OpenGL in the app's defaults.
         if (window && game->core->id == "CITRA") extraOptions.insert(extraOptions.begin(), {"citra_graphics_api", "Vulkan"});
         session = std::make_unique<Session>(std::move(*game), data, coresFolder, launch.choices, extraOptions,
-                                            play.filterFor(*system), play.autoSave, launch.fromStart, vsync ? refreshRate : 0, [this, &withVulkan, automatic] {
+                                            play.filterFor(*system), play.autoSave, launch.fromStart, vsync ? refreshRate : 0, [this, &withVulkan, &window, automatic] {
             const auto& wanted = ::Environment::getInstance();
             withVulkan = engine().drawsWithVulkan();
             if (withVulkan) {
                 graphicsVendor = vulkanHere->name;
                 if (automatic) vulkanStarts.begin();
+                // Two can't draw on a window.
+                if (wanted.isUseVulkan()) vulkan.reset();
+                else engine().useGraphics(vulkanGraphics(window));
             }
             // Also for the cores that can't draw with Vulkan.
             else useScreen(WantedOpenGl {wanted.wantsCoreProfile(), wanted.wantedGLVersion(), !uncapped});
@@ -736,6 +747,7 @@ void Player::doOpen(const Launch& launch) {
 
 std::shared_ptr<const libretrodroid::VulkanWindow> Player::vulkanScreen(GraphicsApi api, const std::string& card) {
     if (std::exchange(chosenCard, card) != card) vulkanHere.reset();
+    if (api == GraphicsApi::OpenGL) vulkan.reset();
     const bool automatic = api == GraphicsApi::Automatic;
     const auto fits = [&] { return !vulkanHere->name.empty() && (!automatic || vulkanHere->good); };
     if (api == GraphicsApi::OpenGL || (vulkanHere && !fits()) || (automatic && !vulkanStarts.begin())) return nullptr;
@@ -745,6 +757,27 @@ std::shared_ptr<const libretrodroid::VulkanWindow> Player::vulkanScreen(Graphics
     // What draws with it begins it again.
     if (automatic) vulkanStarts.cancel();
     return fits() ? window : nullptr;
+}
+
+std::shared_ptr<libretrodroid::VulkanGraphics> Player::vulkanGraphics(std::shared_ptr<const libretrodroid::VulkanWindow> window) {
+    const auto id = surface->winId();
+    if (vulkan && !vulkan->isBroken() && vulkanOn == id && vulkanFor == window->card) {
+        vulkan->setVsync(window->vsync);
+        return vulkan;
+    }
+    // Before the new one: two can't draw on a window.
+    vulkan.reset();
+    // It uses the window's as long as it's there.
+    struct Both {
+        explicit Both(std::shared_ptr<const libretrodroid::VulkanWindow> on) : window(std::move(on)), graphics(window.get(), nullptr, false) {}
+        const std::shared_ptr<const libretrodroid::VulkanWindow> window;
+        libretrodroid::VulkanGraphics graphics;
+    };
+    vulkanOn = id;
+    vulkanFor = window->card;
+    const auto both = std::make_shared<Both>(std::move(window));
+    vulkan = std::shared_ptr<libretrodroid::VulkanGraphics>(both, &both->graphics);
+    return vulkan;
 }
 
 void Player::useScreen(const std::optional<WantedOpenGl>& openGl) {
@@ -779,6 +812,7 @@ bool Player::graphicsCrashed() const {
 
 void Player::recoverGraphics() {
     logLine("The graphics card's driver crashed");
+    vulkan.reset();
     // As PCSX2: something that crashes it every time would never end.
     bool recovered = false;
     const auto now = steady_clock::now();
@@ -824,8 +858,10 @@ void Player::recoverGraphics() {
             if (tries > 0) QThread::msleep(CRASH_WAIT);
             try {
                 const auto& wanted = ::Environment::getInstance();
-                const auto newContext = [&] { useScreen(WantedOpenGl {wanted.wantsCoreProfile(), wanted.wantedGLVersion(), !uncapped}); };
-                engine().remakeGraphics(context ? std::function<void()>(newContext) : nullptr);
+                engine().remakeGraphics([&] {
+                    if (context) useScreen(WantedOpenGl {wanted.wantsCoreProfile(), wanted.wantedGLVersion(), !uncapped});
+                    else engine().useGraphics(vulkanGraphics(vulkanWindow(surface->winId(), vsync, chosenCard)));
+                });
                 recovered = true;
             } catch (const std::exception& problem) {
                 logLine(std::string("Not back yet: ") + problem.what());
@@ -981,14 +1017,14 @@ bool Player::startBigScreenGraphics() {
         return true;
     };
     try {
-        uiWindow = vulkanScreen(uiWith.api, uiWith.card);
-        if (uiWindow && uiWith.api == GraphicsApi::Automatic) vulkanStarts.begin();
-        if (uiWindow) uiGraphics = std::make_unique<libretrodroid::VulkanGraphics>(uiWindow.get(), nullptr, false);
+        const auto window = vulkanScreen(uiWith.api, uiWith.card);
+        if (window && uiWith.api == GraphicsApi::Automatic) vulkanStarts.begin();
+        if (window) uiGraphics = vulkanGraphics(window);
     } catch (const std::exception& problem) {
         logLine(std::string("No Vulkan for the full-screen UI: ") + problem.what());
     }
+    uiWithVulkan = uiGraphics != nullptr;
     if (uiGraphics) return done();
-    uiWindow.reset();
     try {
         useScreen(WantedOpenGl {});
         uiGraphics = std::make_unique<libretrodroid::GlGraphics>(3);
@@ -1004,8 +1040,8 @@ void Player::dropBigScreenGraphics() {
     if (ui) ui->forgetGraphics();
     if (!uiGraphics) return;
     uiGraphics.reset();
+    if (leaving) vulkan.reset();
     vulkanStarts.worked();
-    uiWindow.reset();
     if (context) context->doneCurrent();
     context.reset();
 }
@@ -1037,9 +1073,10 @@ void Player::recoverBigScreen() {
     const auto now = steady_clock::now();
     const bool again = lastCrash && now - *lastCrash < std::chrono::seconds(15);
     lastCrash = now;
-    const bool toOpenGl = again && uiWindow && uiWith.api == GraphicsApi::Automatic;
+    const bool toOpenGl = again && uiWithVulkan && uiWith.api == GraphicsApi::Automatic;
     uiGraphics->contextLost();
     dropBigScreenGraphics();
+    vulkan.reset();
     if (toOpenGl) {
         vulkanStarts.failed();
         if (startBigScreenGraphics()) return;

@@ -48,6 +48,8 @@ public:
     void readScreen(const Area& area, uint8_t* pixels) override;
     void present() override;
     void setWindow(bool there) override;
+    /** As VulkanWindow::vsync, which it starts with. */
+    void setVsync(bool on);
     bool isBroken() const override { return broken || coreshield::crashed(); }
 
     void setCoreScreen(unsigned, unsigned, bool, bool) override {}
@@ -147,7 +149,8 @@ private:
 
     VulkanDevice device;
     const VulkanFunctions& vk;
-    const bool forCore, vsync;
+    const bool forCore;
+    bool vsync;
     std::atomic<bool> broken { false };
 
     VkDescriptorSetLayout setLayout = VK_NULL_HANDLE;

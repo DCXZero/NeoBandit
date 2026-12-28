@@ -966,6 +966,10 @@ void VulkanGraphics::present() {
     if (!isBroken()) orStop([this] { show(); });
 }
 
+void VulkanGraphics::setVsync(bool on) {
+    if (std::exchange(vsync, on) != on) windowChanged = true;
+}
+
 void VulkanGraphics::setWindow(bool there) {
     if (there == (device.surface != VK_NULL_HANDLE)) return;
     orStop([&] {

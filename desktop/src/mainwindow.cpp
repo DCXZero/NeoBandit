@@ -1955,6 +1955,7 @@ void MainWindow::closeEvent(QCloseEvent* event) {
     if (!undrawn) {
         event->ignore();
         if (std::exchange(leaving, true)) return;
+        player->leaveWindow();
         bigScreen->stop(false);
         player->stopBigScreen();
         return;
