@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# Installs, updates and removes the app without asking anything, in Git Bash on Windows:
+#   desktop/test-installer.sh NEOBANDIT-SETUP.EXE APP_FOLDER
+# APP_FOLDER: the extracted zip, which has to be the same.
+set -uo pipefail
+
+SETUP="$(realpath "$1")"
+APP="$(realpath "$2")"
+LOCAL="$(cygpath "$LOCALAPPDATA")"
+PLACE="$LOCAL/Programs/NeoBandit"
+SHORTCUT="$(cygpath "$APPDATA")/Microsoft/Windows/Start Menu/Programs/NeoBandit.lnk"
+KEY='HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\NeoBandit'
+failures=0
+check() {
+    local what="$1"
+    shift
+    if "$@"; then echo "ok    $what"; else echo "FAIL  $what"; failures=$((failures + 1)); fi
+}
+absent() { [[ ! -e "$1" ]]; }
+registered() { MSYS_NO_PATHCONV=1 reg query "$KEY" > /dev/null 2>&1; }
+unregistered() { ! registered; }
+same() { diff -rq "$APP" "$1" | grep -v "Uninstall.exe\|mine.txt" | { ! grep .; }; }
+# Git Bash would take /S for a folder.
+quietly() { MSYS_NO_PATHCONV=1 "$@"; }
+# It goes on from a copy of itself after it ends.
+uninstall() {
+    quietly "$PLACE/Uninstall.exe" /S
+    for _ in {1..60}; do unregistered && absent "$PLACE/Uninstall.exe" && break; sleep 1; done
+}
+
+check "installs" quietly "$SETUP" /S
+check "the same files as the zip" same "$PLACE"
+check "in the Start menu" test -f "$SHORTCUT"
+check "in Windows' list of apps" registered
+
+# An update: files of older versions go away, the user's stay.
+echo mine > "$PLACE/mine.txt"
+mkdir -p "$LOCAL/NeoBandit/covers" "$LOCAL/NeoBandit/saves"
+echo cover > "$LOCAL/NeoBandit/covers/a.png"
+echo save > "$LOCAL/NeoBandit/saves/a.srm"
+check "updates" quietly "$SETUP" /S
+check "the same files after the update" same "$PLACE"
+check "the update keeps other files" test -f "$PLACE/mine.txt"
+check "the update keeps the covers" test -f "$LOCAL/NeoBandit/covers/a.png"
+check "still in the Start menu" test -f "$SHORTCUT"
+
+"$PLACE/NeoBandit.exe" --data "$(cygpath -w "$PWD/running")" &
+sleep 5
+quietly "$SETUP" /S
+check "doesn't update while the app is open" test $? == 2
+check "nothing removed while it was open" same "$PLACE"
+taskkill //F //IM NeoBandit.exe > /dev/null
+wait
+sleep 2
+
+uninstall
+check "removed from Windows' list of apps" unregistered
+check "removed from the Start menu" absent "$SHORTCUT"
+check "removed the app" absent "$PLACE/NeoBandit.exe"
+check "removed the cores" absent "$PLACE/cores"
+check "removed the covers" absent "$LOCAL/NeoBandit/covers"
+check "kept other files" test -f "$PLACE/mine.txt"
+check "kept the saves" test -f "$LOCAL/NeoBandit/saves/a.srm"
+rm -r "$PLACE" "$LOCAL/NeoBandit" running
+
+# Without spaces: NSIS doesn't take the folder in quotes.
+check "installs in another folder" quietly "$SETUP" /S "/D=$(cygpath -w "$LOCAL")\\Other\\NeoBandit"
+PLACE="$LOCAL/Other/NeoBandit"
+check "the same files there" same "$PLACE"
+uninstall
+check "removed the folder" absent "$PLACE"
+
+[[ $failures == 0 ]] && echo "all checks passed"
+exit $((failures > 0))

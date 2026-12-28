@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=NeoBandit
+GenericName=Emulator
+Comment=Play the games of many consoles
+Exec=neobandit %f
+Icon=io.github.dcxzero.NeoBandit
+Terminal=false
+Categories=Game;Emulator;
+Keywords=emulator;games;retro;console;libretro;
+StartupWMClass=NeoBandit

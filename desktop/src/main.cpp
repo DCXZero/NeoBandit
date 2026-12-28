@@ -88,7 +88,10 @@ int importSaves(const std::string& source, const app::DataFolder& data, const QS
  */
 std::unique_ptr<app::DataFolder> findData(const std::string& asked, const QString& program, std::string& problem) {
     if (!asked.empty()) return std::make_unique<app::DataFolder>(asked, asked);
-    if (QFileInfo::exists(program + "/portable.txt")) return std::make_unique<app::DataFolder>(program.toStdString(), program.toStdString());
+    // An AppImage's own folder can't be written to: the one the AppImage is in. (APPIMAGE may also be another program's, that started this one.)
+    const auto image = qEnvironmentVariable("APPIMAGE");
+    const auto beside = !image.isEmpty() && QFileInfo(qEnvironmentVariable("APPDIR")) == QFileInfo(program) ? QFileInfo(image).absolutePath() : program;
+    if (QFileInfo::exists(beside + "/portable.txt")) return std::make_unique<app::DataFolder>(beside.toStdString(), beside.toStdString());
     const auto in = [](QStandardPaths::StandardLocation place) { return (QStandardPaths::writableLocation(place) + '/' + QCoreApplication::applicationName()).toStdString(); };
     const auto documents = in(QStandardPaths::DocumentsLocation), local = in(QStandardPaths::GenericDataLocation);
     try {
@@ -130,6 +133,10 @@ int main(int argc, char** argv) {
     // The same on every Windows and Linux. Its colours: applyTheme().
     QApplication::setStyle(QStyleFactory::create("Fusion"));
     QApplication::setWindowIcon(QIcon(":/app.png"));
+#ifdef __linux__
+    // The name of desktop/linux's .desktop file, so the desktop knows whose the windows are.
+    QGuiApplication::setDesktopFileName("io.github.dcxzero.NeoBandit");
+#endif
 
     app::Options options;
     std::string gamesToList, savesToImport;

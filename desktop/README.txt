@@ -4,9 +4,10 @@ NeoBandit for Windows and Linux - test version
 Needs a graphics driver with OpenGL 3 or newer, and 64-bit Windows 10 or 11, or a 64-bit Linux from 2024 on, such as
 Linux Mint 22 or Ubuntu 24.04.
 
-1. Extract this folder anywhere.
-2. Windows: start NeoBandit.exe. Windows may warn that the app isn't known: More info > Run anyway.
-   Linux: start neobandit.
+1. Windows: open NeoBandit-windows-setup.exe, which installs it for you alone, or extract neobandit-windows.zip anywhere and start
+   NeoBandit.exe. Windows may warn that the app isn't known: More info > Run anyway.
+2. Linux: allow the AppImage to run (its Properties > Permissions) and open it, or extract neobandit-linux.tar.xz anywhere and
+   start neobandit.
 3. Choose your games folder. The library finds the games in it, and in the folders inside.
 
 Double-click a game to play it. Ctrl+O, or dropping a file on the window, opens a game that isn't in the library.
@@ -67,7 +68,9 @@ Your files are in Documents, in NeoBandit (File > Open the NeoBandit folder), la
   remaps    optional: RetroArch's .rmp files, to change one game's buttons (remaps/FinalBurn Neo/mslug3.rmp)
   settings.ini, playtime.json   settings; favorites, play time and names
 What can be made or downloaded again is in AppData\Local\NeoBandit (Linux: ~/.local/share/NeoBandit): covers, the games list and log.txt.
-To keep everything next to the app instead, make an empty file called portable.txt there.
+To keep everything next to the app instead (also next to the AppImage), make an empty file called portable.txt there.
+To update, install the new version over the old one, or replace the zip's folder or the AppImage. Uninstalling on Windows
+(Settings > Apps) keeps your files in Documents.
 Up to test 10 those folders were called Lemuroid-S: rename them to NeoBandit to keep your saves and settings.
 Saves can be copied from there and back. States only
 load when both devices have the same version of the core.

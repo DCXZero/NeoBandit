@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+env:
+  # The red icon of test builds, also for the installer and the AppImage.
+  NEOBANDIT_TEST_ICON: "ON"
+
 jobs:
   build:
     name: Build for Windows
@@ -19,7 +23,7 @@ jobs:
       - name: Install the compiler
         run: |
           sudo apt-get update -q
-          sudo apt-get install -yq --no-install-recommends ninja-build g++-mingw-w64-x86-64-posix libz-mingw-w64-dev
+          sudo apt-get install -yq --no-install-recommends ninja-build g++-mingw-w64-x86-64-posix libz-mingw-w64-dev nsis
       # Half an hour the first time; kept until its script changes.
       - name: Qt from the last time
         id: qt
@@ -38,7 +42,7 @@ jobs:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_DESKTOP_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_DESKTOP_CLIENT_SECRET }}
         run: |
-          cmake -S desktop -B build-desktop -G Ninja -DNEOBANDIT_TEST_ICON=ON -DCMAKE_TOOLCHAIN_FILE="$PWD/desktop/mingw-toolchain.cmake" \
+          cmake -S desktop -B build-desktop -G Ninja -DNEOBANDIT_TEST_ICON="$NEOBANDIT_TEST_ICON" -DCMAKE_TOOLCHAIN_FILE="$PWD/desktop/mingw-toolchain.cmake" \
             -DQt6_DIR="$PWD/qt/windows/lib/cmake/Qt6" -DQT_HOST_PATH="$PWD/qt/linux" \
             -DNEOBANDIT_GOOGLE_CLIENT_ID="$GOOGLE_CLIENT_ID" -DNEOBANDIT_GOOGLE_CLIENT_SECRET="$GOOGLE_CLIENT_SECRET"
           ninja -C build-desktop neobandit
@@ -49,12 +53,17 @@ jobs:
             echo "::warning::No GOOGLE_DESKTOP_CLIENT_ID or GOOGLE_DESKTOP_CLIENT_SECRET: built without cloud saves"
           fi
       - name: Add the cores
-        run: desktop/package.sh build-desktop/neobandit.exe neobandit-windows.zip
+        run: desktop/package.sh build-desktop/neobandit.exe cores neobandit-windows.zip NeoBandit-windows-setup.exe
       - uses: actions/upload-artifact@v7
         with:
           retention-days: 30
           name: neobandit-windows
           path: neobandit-windows.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          retention-days: 30
+          name: neobandit-windows-setup
+          path: NeoBandit-windows-setup.exe
 
   test:
     name: Test on Windows
@@ -65,10 +74,18 @@ jobs:
       - uses: actions/download-artifact@v7
         with:
           name: neobandit-windows
+      - uses: actions/download-artifact@v7
+        with:
+          name: neobandit-windows-setup
+      - name: Extract
+        run: 7z x -y neobandit-windows.zip > $null
+      - name: Install it, update it and remove it
+        shell: bash
+        run: desktop/test-installer.sh NeoBandit-windows-setup.exe NeoBandit
       - name: Run the app
+        if: always()
         shell: bash
         run: |
-          7z x -y neobandit-windows.zip > /dev/null
           # The test machine has no graphics card: Mesa draws with the processor.
           curl -sfL -o mesa.7z https://github.com/pal1000/mesa-dist-win/releases/download/26.3.2/mesa3d-26.3.2-release-msvc.7z
           7z x -y -omesa mesa.7z x64/opengl32.dll x64/libgallium_wgl.dll > /dev/null
@@ -99,7 +116,7 @@ jobs:
       - name: Install the libraries
         run: |
           sudo apt-get update -q
-          sudo apt-get install -yq --no-install-recommends ninja-build zlib1g-dev \
+          sudo apt-get install -yq --no-install-recommends ninja-build squashfs-tools zlib1g-dev \
             libgl-dev libegl-dev libfontconfig-dev libfreetype-dev libssl-dev libx11-dev libx11-xcb-dev libsm-dev libice-dev libxcb1-dev libxcb-cursor-dev libxcb-icccm4-dev libxcb-image0-dev libxcb-keysyms1-dev libxcb-randr0-dev libxcb-render-util0-dev libxcb-shape0-dev libxcb-shm0-dev libxcb-sync-dev libxcb-util-dev libxcb-xfixes0-dev libxcb-xinerama0-dev libxcb-xkb-dev libxkbcommon-dev libxkbcommon-x11-dev \
             libasound2-dev libpulse-dev libpipewire-0.3-dev libudev-dev libdbus-1-dev libusb-1.0-0-dev
       # Kept until its script changes.
@@ -117,7 +134,7 @@ jobs:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_DESKTOP_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_DESKTOP_CLIENT_SECRET }}
         run: |
-          cmake -S desktop -B build-desktop -G Ninja -DNEOBANDIT_TEST_ICON=ON -DQt6_DIR="$PWD/qt/linux/lib/cmake/Qt6" \
+          cmake -S desktop -B build-desktop -G Ninja -DNEOBANDIT_TEST_ICON="$NEOBANDIT_TEST_ICON" -DQt6_DIR="$PWD/qt/linux/lib/cmake/Qt6" \
             -DNEOBANDIT_GOOGLE_CLIENT_ID="$GOOGLE_CLIENT_ID" -DNEOBANDIT_GOOGLE_CLIENT_SECRET="$GOOGLE_CLIENT_SECRET"
           for driver in PULSEAUDIO PIPEWIRE ALSA; do
             grep -rqs "define SDL_AUDIO_DRIVER_$driver 1" build-desktop/_deps/sdl3-build/ || { echo "::error::No $driver sound"; exit 1; }
@@ -125,12 +142,17 @@ jobs:
           ninja -C build-desktop neobandit
           strip build-desktop/neobandit
       - name: Add the cores
-        run: desktop/package.sh build-desktop/neobandit neobandit-linux.tar.xz
+        run: desktop/package.sh build-desktop/neobandit cores neobandit-linux.tar.xz NeoBandit-linux-x86_64.AppImage
       - uses: actions/upload-artifact@v7
         with:
           retention-days: 30
           name: neobandit-linux
           path: neobandit-linux.tar.xz
+      - uses: actions/upload-artifact@v7
+        with:
+          retention-days: 30
+          name: neobandit-linux-appimage
+          path: NeoBandit-linux-x86_64.AppImage
 
   test-linux:
     name: Test on Linux
@@ -141,6 +163,9 @@ jobs:
       - uses: actions/download-artifact@v7
         with:
           name: neobandit-linux
+      - uses: actions/download-artifact@v7
+        with:
+          name: neobandit-linux-appimage
       - name: Run the app
         run: |
           sudo apt-get update -q
@@ -148,6 +173,15 @@ jobs:
           tar -xf neobandit-linux.tar.xz
           if ldd NeoBandit/neobandit | grep "not found"; then exit 1; fi
           NEEDS_VULKAN=1 SDL_AUDIO_DRIVER=dummy xvfb-run -a -s "-screen 0 1280x800x24" desktop/test-app.sh NeoBandit results-linux
+      # In a folder with portable.txt, so the game's autosave ends up next to it.
+      - name: Run the AppImage
+        run: |
+          mkdir appimage && cd appimage
+          mv ../NeoBandit-linux-x86_64.AppImage . && chmod +x NeoBandit-linux-x86_64.AppImage && touch portable.txt
+          python3 ../modules/libretrodroid/src/main/cpp/desktop/headless/testroms/make_nes.py test.nes
+          SDL_AUDIO_DRIVER=dummy timeout 100 xvfb-run -a -s "-screen 0 1280x800x24" ./NeoBandit-linux-x86_64.AppImage --frames 400 test.nes
+          grep "Autosave written" log.txt
+          test -n "$(find states -name 'test.state.auto*')"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
