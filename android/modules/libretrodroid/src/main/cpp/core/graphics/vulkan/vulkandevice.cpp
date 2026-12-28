@@ -82,6 +82,10 @@ VulkanDevice::VulkanDevice(const VulkanWindow* window, const Negotiation* negoti
         if (surface != VK_NULL_HANDLE) {
             LIBRETRODROID_VULKAN_SWAPCHAIN_FUNCTIONS(LIBRETRODROID_VULKAN_LOAD)
             if (vk.vkCreateSwapchainKHR == nullptr) throw std::runtime_error("Vulkan can't draw on windows");
+            // The only thing that drivers may not have of what showing pictures needs.
+            VkSurfaceCapabilitiesKHR can {};
+            check(vk.vkGetPhysicalDeviceSurfaceCapabilitiesKHR(gpu, surface, &can), "the window is gone");
+            if ((can.supportedUsageFlags & VK_IMAGE_USAGE_TRANSFER_DST_BIT) == 0) throw std::runtime_error("Vulkan can't copy pictures to the window");
             if (tellsWhenShown) {
                 LIBRETRODROID_VULKAN_SHOWN_FUNCTIONS(LIBRETRODROID_VULKAN_LOAD)
                 tellsWhenShown = vk.vkWaitForPresentKHR != nullptr;
@@ -94,6 +98,7 @@ VulkanDevice::VulkanDevice(const VulkanWindow* window, const Negotiation* negoti
     }
     VkPhysicalDeviceProperties about {};
     vk.vkGetPhysicalDeviceProperties(gpu, &about);
+    largestPicture = about.limits.maxImageDimension2D;
     LOGI("Vulkan %u.%u.%u on %s", VK_VERSION_MAJOR(about.apiVersion), VK_VERSION_MINOR(about.apiVersion), VK_VERSION_PATCH(about.apiVersion), about.deviceName);
 }
 

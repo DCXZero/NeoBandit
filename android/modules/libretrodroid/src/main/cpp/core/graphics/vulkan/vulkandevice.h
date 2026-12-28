@@ -69,6 +69,8 @@ public:
     VkDevice device = VK_NULL_HANDLE;
     VkQueue queue = VK_NULL_HANDLE;
     uint32_t queueFamily = 0;
+    /** The most pixels of a picture's side. */
+    uint32_t largestPicture = 0;
     /** It can wait until a picture is on the screen (vkWaitForPresentKHR). */
     bool tellsWhenShown = false;
     /** VulkanWindow::imagesInfo can be used. */

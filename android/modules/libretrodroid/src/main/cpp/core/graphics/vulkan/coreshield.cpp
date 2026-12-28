@@ -68,6 +68,7 @@ using Submit2 = VkResult (VKAPI_PTR*)(VkQueue queue, uint32_t count, const void*
 #define LIBRETRODROID_SHIELDED(F) \
     F(vkQueueSubmit, PFN_vkQueueSubmit) F(vkQueueWaitIdle, PFN_vkQueueWaitIdle) F(vkDeviceWaitIdle, PFN_vkDeviceWaitIdle) \
     F(vkWaitForFences, PFN_vkWaitForFences) F(vkGetFenceStatus, PFN_vkGetFenceStatus) \
+    F(vkGetQueryPoolResults, PFN_vkGetQueryPoolResults) \
     F(vkWaitSemaphores, PFN_vkWaitSemaphoresKHR) F(vkWaitSemaphoresKHR, PFN_vkWaitSemaphoresKHR) \
     F(vkQueueSubmit2, Submit2) F(vkQueueSubmit2KHR, Submit2)
 #define LIBRETRODROID_SHIELDED_NAME(name, type) constexpr const char* NAME_##name = #name;

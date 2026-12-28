@@ -291,6 +291,7 @@ std::unique_ptr<Picture> VulkanGraphics::createTarget(unsigned width, unsigned h
 
 VulkanGraphics::VulkanGraphics(const VulkanWindow* window, const VulkanDevice::Negotiation* negotiation, bool forCore)
     : device(window, negotiation, forCore), vk(device.vk), forCore(forCore), vsync(window == nullptr || window->vsync) {
+    largest = device.largestPicture;
     try {
         makeFixedParts();
         changeScreen(1, 1);
@@ -445,6 +446,7 @@ void VulkanGraphics::destroy() {
 // Memory
 
 VulkanGraphics::Image VulkanGraphics::makeImage(unsigned width, unsigned height, VkFormat format, VkImageUsageFlags usage, bool target) {
+    if (std::max(width, height) > largest) throw std::runtime_error("The graphics card has no pictures of " + std::to_string(width) + "x" + std::to_string(height));
     Image made;
     try {
         VkImageCreateInfo info {VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO};
@@ -719,7 +721,11 @@ void VulkanGraphics::drawPartsNow(const VulkanShader& shader, const ShaderValues
         const auto* picture = static_cast<const VulkanPicture*>(part.picture);
         if (picture->view == VK_NULL_HANDLE) continue;
         if (std::exchange(bound, picture) != picture) bind(*picture, *picture, values);
-        const VkRect2D inside {{part.inside.x, int(screenHeight) - part.inside.y - int(part.inside.height)}, {part.inside.width, part.inside.height}};
+        // It can't start before the screen.
+        const int right = part.inside.x + int(part.inside.width), bottom = int(screenHeight) - part.inside.y;
+        const int left = std::max(part.inside.x, 0), top = std::max(bottom - int(part.inside.height), 0);
+        if (right <= left || bottom <= top) continue;
+        const VkRect2D inside {{left, top}, {uint32_t(right - left), uint32_t(bottom - top)}};
         vk.vkCmdSetScissor(commands, 0, 1, &inside);
         vk.vkCmdDrawIndexed(commands, part.indexCount, 1, part.firstIndex, 0, 0);
     }
@@ -877,6 +883,8 @@ void VulkanGraphics::makeWindowImages() {
     if (formats.empty()) throw std::runtime_error("Vulkan can't draw on the window");
     // Colors as they are, as with OpenGL.
     auto format = formats.front();
+    // Any will do.
+    if (format.format == VK_FORMAT_UNDEFINED) format.format = VK_FORMAT_B8G8R8A8_UNORM;
     for (const auto& each : formats) {
         const bool plain = each.format == VK_FORMAT_B8G8R8A8_UNORM || each.format == VK_FORMAT_R8G8B8A8_UNORM;
         if (plain && each.colorSpace == VK_COLOR_SPACE_SRGB_NONLINEAR_KHR) {
@@ -908,8 +916,12 @@ void VulkanGraphics::makeWindowImages() {
     info.imageUsage = VK_IMAGE_USAGE_TRANSFER_DST_BIT;
     // As it's drawn: a phone on its side is turned by the system.
     info.preTransform = (can.supportedTransforms & VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR) != 0 ? VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR : can.currentTransform;
-    info.compositeAlpha = (can.supportedCompositeAlpha & VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR) != 0
-        ? VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR : VK_COMPOSITE_ALPHA_INHERIT_BIT_KHR;
+    // There's always one; our pictures are opaque for all of them.
+    for (const auto each : {VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR, VK_COMPOSITE_ALPHA_INHERIT_BIT_KHR, VK_COMPOSITE_ALPHA_PRE_MULTIPLIED_BIT_KHR,
+                            VK_COMPOSITE_ALPHA_POST_MULTIPLIED_BIT_KHR}) {
+        info.compositeAlpha = each;
+        if ((can.supportedCompositeAlpha & each) != 0) break;
+    }
     info.presentMode = mode;
     info.clipped = VK_TRUE;
     if (device.takesImagesInfo) info.pNext = device.imagesInfo();
@@ -933,19 +945,15 @@ void VulkanGraphics::makeWindowImages() {
 void VulkanGraphics::takeWindowImage() {
     // Twice: the window's size may have just changed.
     for (int tries = 0; tries < 2 && !windowImage && device.surface != VK_NULL_HANDLE; tries++) {
-        try {
-            if (windowChanged || windowImages == VK_NULL_HANDLE) makeWindowImages();
-        } catch (const std::exception& problem) {
-            LOGE("%s", problem.what());
-            broken = true;
-            return;
-        }
+        if (windowChanged || windowImages == VK_NULL_HANDLE) makeWindowImages();
         if (windowImages == VK_NULL_HANDLE) return;
         // Not forever: a hidden window may never be shown again. The game goes on at about its speed.
         const uint64_t WAIT = hidden ? 16'000'000 : 100'000'000;
         uint32_t index = 0;
         const auto result = vk.vkAcquireNextImageKHR(device.device, windowImages, WAIT, windowImageReady, VK_NULL_HANDLE, &index);
         if (result == VK_SUCCESS || result == VK_SUBOPTIMAL_KHR) windowImage = index;
+        // Seen again: new ones, to wait for the screen as before (see waitForScreen()).
+        if (windowImage && hidden && vsync && device.tellsWhenShown && !waitsForShown) windowChanged = true;
         hidden = result == VK_TIMEOUT;
         surfaceLost = result == VK_ERROR_SURFACE_LOST_KHR;
         if (result == VK_ERROR_DEVICE_LOST) stopWorking(result);

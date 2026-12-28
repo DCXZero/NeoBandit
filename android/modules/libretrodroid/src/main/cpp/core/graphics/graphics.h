@@ -152,6 +152,8 @@ public:
     virtual void setWindow(bool there) { (void) there; }
     /** The driver gave up: nothing more is drawn. */
     virtual bool isBroken() const { return false; }
+    /** The most pixels that a picture can have on a side. */
+    unsigned largestPicture() const { return largest; }
 
     /** Over the screen's picture. */
     void drawOver(const Picture& picture, const Area& area, float opacity);
@@ -184,6 +186,7 @@ protected:
     virtual void drawParts(const Shader& shader, const ShaderValues& values, const Mesh& mesh, const MeshPart* parts, size_t count) = 0;
 
     unsigned screenWidth = 0, screenHeight = 0;
+    unsigned largest = 4096;
 
 private:
     std::unique_ptr<Shader> overShader, meshShader;

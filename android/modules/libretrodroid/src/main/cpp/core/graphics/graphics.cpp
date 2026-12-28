@@ -64,7 +64,7 @@ void main() {
 }
 
 void Graphics::drawMesh(const Mesh& mesh, const MeshPart* parts, size_t count) {
-    if (count == 0 || mesh.indexCount == 0 || screenWidth == 0 || screenHeight == 0) return;
+    if (isBroken() || count == 0 || mesh.indexCount == 0 || screenWidth == 0 || screenHeight == 0) return;
     if (!meshShader) meshShader = createShader(meshShaderSource());
     if (!meshShader) throw std::runtime_error("Cannot create the shader of the menus");
     ShaderValues values;
@@ -74,6 +74,7 @@ void Graphics::drawMesh(const Mesh& mesh, const MeshPart* parts, size_t count) {
 }
 
 void Graphics::drawOver(const Picture& picture, const Area& area, float opacity) {
+    if (isBroken()) return;
     if (!overShader) overShader = createShader(overShaderSource());
     if (!overShader) throw std::runtime_error("Cannot create the shader of the texts");
     // The first row at the top.

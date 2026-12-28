@@ -245,6 +245,9 @@ GlGraphics::GlGraphics(int version) : version(version) {
     logString("Renderer", GL_RENDERER);
     logString("Extensions", GL_EXTENSIONS);
     initializeGLESLogCallbackIfNeeded();
+    GLint most = 0;
+    glGetIntegerv(GL_MAX_TEXTURE_SIZE, &most);
+    if (most > 0) largest = unsigned(most);
     glUseProgram(0);
 }
 

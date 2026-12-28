@@ -103,7 +103,7 @@ void Video::updatePasses() {
     game->setLinear(chain.linearTexture);
     for (size_t i = 0; i + 1 < chain.passes.size(); i++) {
         const auto& pass = chain.passes[i];
-        const auto scaled = [&pass](unsigned size) { return unsigned(std::max(std::lround(float(size) * pass.scale), 1L)); };
+        const auto scaled = [&](unsigned size) { return std::clamp(unsigned(std::lround(float(size) * pass.scale)), 1u, graphics.largestPicture()); };
         passes.push_back(graphics.createTarget(scaled(game->width), scaled(game->height), pass.linear, false));
     }
 }
@@ -112,6 +112,8 @@ void Video::renderFrame(bool force) {
     // [force]: draw the last picture again even if it didn't change (fast-forward steps without a new
     // picture). Drawing nothing would show the screen's other buffer, an older picture (ghosting).
     if (!force && skipDuplicateFrames && !isDirty) return;
+    // The core may be the one calling: a filter that can't be made would end the app.
+    if (graphics.isBroken()) return;
     isDirty = false;
 
     graphics.clearScreen();

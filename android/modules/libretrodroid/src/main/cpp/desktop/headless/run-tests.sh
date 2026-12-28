@@ -47,7 +47,7 @@ rm -rf "$CHECKS" && mkdir -p "$CHECKS"
 checks=0
 run_check() {
     local dir="$1" name="$2" output; shift 2
-    if output=$(LEMUROID_LOG=error "$RUNNER" --system "$dir" --saves "$dir" "$@" 2>&1) && [[ "$output" != *VUID-* ]]; then
+    if output=$(LEMUROID_LOG=error "$RUNNER" --system "$dir" --saves "$dir" "$@" 2>&1) && [[ "$output" != *VUID-* && "$output" != *SYNC-HAZARD* ]]; then
         echo "ok    $name" > "$dir/result"
     else
         { echo "FAIL  $name"; echo "$output" | sed 's/^/      /'; } > "$dir/result"
@@ -178,15 +178,21 @@ for shader in default crt lcd sharp cut cut2 cut3 scale2x; do
     done
 done
 
+COMPARED=()
+rm -f "$WORK"/out/*-opengl.ppm "$WORK"/out/*-vulkan.ppm
 # Vulkan: the filters, and each way a core can draw with it (testcorevulkan.cpp).
 python3 "$HERE/../../core/graphics/vulkan/makeshaders.py" --check < <("$BUILD/print-shaders") > "$WORK/out/shaders.log" 2>&1 ||
     { echo "FAIL  Vulkan's shaders.inc is older than the shaders"; cat "$WORK/out/shaders.log"; failures=$((failures + 1)); }
 if "$RUNNER" --vulkan --core "$BUILD/lemuroid-test-core.so" --game "$WORK/roms/test.bin" --system "$WORK/out" --saves "$WORK/out" \
     --frames 5 > "$WORK/out/vulkan.log" 2>&1; then
-    [[ -f /usr/share/vulkan/explicit_layer.d/VkLayer_khronos_validation.json ]] && export VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation
+    [[ -f /usr/share/vulkan/explicit_layer.d/VkLayer_khronos_validation.json ]] && export VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation \
+        VK_LAYER_ENABLES=VK_VALIDATION_FEATURE_ENABLE_SYNCHRONIZATION_VALIDATION_EXT
     for shader in default crt lcd sharp cut cut2 cut3 scale2x; do
         check "shader $shader, Vulkan" --vulkan --core "$WORK/cores/fceumm_libretro.so" --game "$WORK/roms/test.nes" \
-            --frames 60 --shader "$shader" --immersive --expect-picture
+            --frames 60 --shader "$shader" --immersive --expect-picture --screenshot "$WORK/out/$shader-vulkan.ppm"
+        check "shader $shader, OpenGL, to compare" --core "$WORK/cores/fceumm_libretro.so" --game "$WORK/roms/test.nes" \
+            --frames 60 --shader "$shader" --immersive --expect-picture --screenshot "$WORK/out/$shader-opengl.ppm"
+        COMPARED+=("$shader")
     done
     check "test core, Vulkan" "${TEST[@]}" --vulkan --game "$WORK/roms/test.bin"
     check "test core, crashed driver, Vulkan" "${TEST[@]}" --vulkan --game "$WORK/roms/test.bin" --lose-graphics 60
@@ -209,6 +215,12 @@ for i in "${!STILL_NAMES[@]}"; do
     if ! cmp "$WORK/out/still-$i.start.ppm" "$WORK/out/still-$i.changed.ppm"; then
         echo "FAIL  ${STILL_NAMES[$i]}: another picture"; failures=$((failures + 1))
     fi
+done
+
+# Every API draws the same: the roundings may be a little different.
+for shader in "${COMPARED[@]}"; do
+    python3 "$HERE/samepicture.py" "$WORK/out/$shader-opengl.ppm" "$WORK/out/$shader-vulkan.ppm" ||
+        { echo "FAIL  shader $shader: Vulkan's picture isn't OpenGL's"; failures=$((failures + 1)); }
 done
 
 if (( failures > 0 )); then echo "$failures check(s) failed"; exit 1; fi
