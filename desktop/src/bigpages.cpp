@@ -502,28 +502,24 @@ BigScreen::Page BigScreen::optionsPage(const QString& path) {
 
 void BigScreen::tell(const QString& text) {
     open(Surface::Popup, [this, text] {
-        return Page {.title = text.toStdString(), .rows = {action("OK", [this] { goBack(Surface::Popup); })}};
+        return Page {.title = text.toStdString(), .rows = {action("OK", [this] { goBack(Surface::Popup); })}, .dialog = true};
     });
     // Why a game ended is still to be read once it has.
     levels(Surface::Popup).back().ofGame = false;
 }
 
-void BigScreen::ask(const QString& title, const QString& text, const QString& does, std::function<void()> then) {
-    open(Surface::Popup, [this, title, text, does, then = std::move(then)] {
-        return surePage(title, text, does, [this, then] {
+void BigScreen::ask(const QString& title, const QString& text, const QString& does, std::function<void()> then, const QString& warning) {
+    open(Surface::Popup, [this, title, text, does, then = std::move(then), warning] {
+        Page page {.title = title.toStdString(), .subtitle = text.toStdString(), .dialog = true};
+        if (!warning.isEmpty()) page.rows.push_back(note(warning, true));
+        page.rows.push_back(action(tl("Cancel"), [this] { goBack(Surface::Popup); }));
+        page.rows.push_back(action(does, [this, then] {
             goBack(Surface::Popup);
             then();
-        });
+        }));
+        page.rows.back().danger = true;
+        return page;
     });
-}
-
-BigScreen::Page BigScreen::surePage(const QString& title, const QString& text, const QString& does, std::function<void()> then) {
-    auto yes = action(does, std::move(then));
-    yes.danger = true;
-    // Whichever it's on.
-    return {.title = title.toStdString(), .subtitle = text.toStdString(), .rows = {action(tl("Cancel"), [this] {
-        goBack(!levels(Surface::Popup).empty() ? Surface::Popup : Surface::Menu);
-    }), std::move(yes)}};
 }
 
 void BigScreen::wait(const QString& text, const QString& button, std::function<void()> does) {
@@ -531,7 +527,7 @@ void BigScreen::wait(const QString& text, const QString& button, std::function<v
     waiting = std::make_shared<std::function<void()>>(std::move(does));
     const auto stop = [current = std::weak_ptr(waiting)] { if (const auto does = current.lock(); does && *does) (*does)(); };
     open(Surface::Popup, [text, button, stop] {
-        Page page {.title = text.toStdString()};
+        Page page {.title = text.toStdString(), .dialog = true};
         if (!button.isNull()) page.rows.push_back(action(button, stop));
         return page;
     }, stop);
@@ -592,15 +588,41 @@ BigScreen::Row BigScreen::choice(Surface surface, const QString& text, const Cho
 // Files
 
 void BigScreen::browse(Surface surface, const QString& title, const QStringList& kinds, std::function<void(const QString&)> done) {
-    if (!whole && !kinds.contains(FOLDERS)) {
-        // The system's own; in full screen a gamepad couldn't use it.
-        QStringList patterns;
-        for (const auto& kind : kinds) patterns << "*." + kind;
-        const auto path = kinds.isEmpty() ? QFileDialog::getExistingDirectory(&window, title) : QFileDialog::getOpenFileName(&window, title, {}, title + " (" + patterns.join(' ') + ')');
-        // Not if the game it was for ended meanwhile.
-        if (!path.isEmpty() && !levels(surface).empty()) done(path);
+    // A gamepad can't use the system's own window; for anything else it's the easiest.
+    window.player->withBigScreen([this, surface, title, kinds, done = std::move(done)](Ui& ui) {
+        run([this, surface, title, kinds, done, gamepad = ui.usesGamepad()] {
+            // The game that the page was for may have ended.
+            if (!on || (surface != Surface::Popup && levels(surface).empty())) return;
+            gamepad ? browseHere(surface, title, kinds, done) : browseOutside(surface, title, kinds, done);
+        });
+    });
+}
+
+void BigScreen::browseOutside(Surface surface, const QString& title, const QStringList& kinds, const std::function<void(const QString&)>& done) {
+    if (kinds.contains(FOLDERS)) {
+        // The system's window has either.
+        auto files = kinds;
+        files.removeAll(FOLDERS);
+        open(Surface::Popup, [this, surface, title, files, done] {
+            const auto kind = [&](const QString& name, const QString& icon, const QStringList& chosen) {
+                return action(name, [this, surface, title, chosen, done] {
+                    goBack(Surface::Popup);
+                    browseOutside(surface, title, chosen, done);
+                }, icon);
+            };
+            return Page {.title = plain(title), .rows = {kind(tl("Folder"), "open", {}), kind(tl("ZIP files"), "list", files)}};
+        });
         return;
     }
+    QStringList patterns;
+    for (const auto& kind : kinds) patterns << "*." + kind;
+    const auto pages = levels(surface).size();
+    const auto path = kinds.isEmpty() ? QFileDialog::getExistingDirectory(&window, title) : QFileDialog::getOpenFileName(&window, title, {}, title + " (" + patterns.join(' ') + ')');
+    // Not if the game it was for ended meanwhile.
+    if (!path.isEmpty() && on && levels(surface).size() >= pages) done(path);
+}
+
+void BigScreen::browseHere(Surface surface, const QString& title, const QStringList& kinds, std::function<void(const QString&)> done) {
     const auto how = std::make_shared<Browsing>(Browsing {surface, title, kinds, std::move(done), levels(surface).size()});
     open(surface, [this, how] {
         Page page {.title = plain(how->title)};
@@ -750,21 +772,18 @@ void BigScreen::askToClose() { if (overGame()) openClose(); }
 void BigScreen::openStates(bool toLoad) { open(Surface::Menu, [this, toLoad] { return statesPage(toLoad); }); }
 
 void BigScreen::openReset() {
-    open(Surface::Menu, [this] {
-        return surePage(tl("Restart"), MainWindow::resettingText(), tl("Restart"), [this] {
-            close(Surface::Menu);
-            if (window.playing) window.player->reset();
-        });
-    });
+    ask(tl("Restart"), {}, tl("Restart"), [this] {
+        closeMenu();
+        if (window.playing) window.player->reset();
+    }, MainWindow::resettingText());
 }
 
 void BigScreen::openClose() {
-    open(Surface::Menu, [this] {
-        return surePage(tl("Close game"), window.closingText(), tl("Close the game"), [this] {
-            close(Surface::Menu);
-            if (window.playing) window.player->closeGame();
-        });
-    });
+    const bool kept = window.keepsPlace();
+    ask(tl("Close game"), kept ? window.closingText() : QString(), tl("Close the game"), [this] {
+        closeMenu();
+        if (window.playing) window.player->closeGame();
+    }, kept ? QString() : window.closingText());
 }
 
 void BigScreen::chooseSystem(const QString& path, const std::vector<const catalog::GameSystem*>& systems) {
@@ -813,12 +832,12 @@ BigScreen::Page BigScreen::menuPage() {
     rows.push_back(action(tl("Resume"), then([this] { if (window.paused) window.setPaused(false); }), "play"));
     rows.push_back(link(tl("Save state"), [this] { openStates(false); }, "save"));
     rows.push_back(link(tl("Load state"), [this] { openStates(true); }, "load"));
-    if (window.disks > 1) rows.push_back(link(tl("Disc"), to(&BigScreen::discsPage), "disc", QString::number(window.disk + 1)));
+    if (window.disks > 1) rows.push_back(action(tl("Disc"), [this] { open(Surface::Popup, [this] { return discsPage(); }); }, "disc", QString::number(window.disk + 1)));
     rows.push_back(link(tl("Cheats"), [this] { openCheats(); }, "cheats"));
     rows.push_back(action(tl("Save a screenshot"), then([this] { window.player->saveScreenshot(); }), "camera"));
     if (window.canFastForward) rows.push_back(withIcon(toggle(MENU, tl("Fast-forward"), window.fastForwardLocked, [this](bool now) { window.lockFastForward(now); }), "fast"));
-    rows.push_back(link(tl("Restart"), [this] { openReset(); }, "reset"));
-    rows.push_back(link(tl("Close game"), [this] { openClose(); }, "close"));
+    rows.push_back(action(tl("Restart"), [this] { openReset(); }, "reset"));
+    rows.push_back(action(tl("Close game"), [this] { openClose(); }, "close"));
     // Beside them: how it's seen, and what's set.
     const auto firstOnes = rows.size();
     QString filterName;
@@ -917,10 +936,10 @@ BigScreen::Page BigScreen::qualityPage() {
 }
 
 BigScreen::Page BigScreen::discsPage() {
-    Page page {.title = tls("Disc"), .subtitle = plain(window.playingTitle), .start = window.disk};
+    Page page {.title = tls("Disc"), .start = window.disk};
     for (int i = 0; i < window.disks; i++) {
         auto row = action(tl("Disc %1").arg(i + 1), [this, i] {
-            close(Surface::Menu);
+            closeMenu();
             window.player->changeDisk(i);
         });
         row.marked = i == window.disk;

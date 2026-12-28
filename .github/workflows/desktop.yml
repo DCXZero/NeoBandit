@@ -46,6 +46,8 @@ jobs:
             -DQt6_DIR="$PWD/qt/windows/lib/cmake/Qt6" -DQT_HOST_PATH="$PWD/qt/linux" \
             -DNEOBANDIT_GOOGLE_CLIENT_ID="$GOOGLE_CLIENT_ID" -DNEOBANDIT_GOOGLE_CLIENT_SECRET="$GOOGLE_CLIENT_SECRET"
           ninja -C build-desktop neobandit
+          # What the places in the log of a crash are.
+          x86_64-w64-mingw32-nm -nC build-desktop/neobandit.exe > neobandit-windows-symbols.txt
           x86_64-w64-mingw32-strip build-desktop/neobandit.exe
           if grep -aq apps.googleusercontent.com build-desktop/neobandit.exe && [ -n "$GOOGLE_CLIENT_SECRET" ]; then
             echo "::notice::Built with cloud saves"
@@ -59,6 +61,11 @@ jobs:
           retention-days: 30
           name: neobandit-windows
           path: neobandit-windows.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          retention-days: 30
+          name: symbols-windows
+          path: neobandit-windows-symbols.txt
 
   test:
     name: Installer and tests on Windows
@@ -145,6 +152,7 @@ jobs:
             grep -rqs "define SDL_AUDIO_DRIVER_$driver 1" build-desktop/_deps/sdl3-build/ || { echo "::error::No $driver sound"; exit 1; }
           done
           ninja -C build-desktop neobandit
+          nm -nC build-desktop/neobandit > neobandit-linux-symbols.txt
           strip build-desktop/neobandit
       - name: Add the cores
         run: desktop/package.sh build-desktop/neobandit cores neobandit-linux.tar.xz NeoBandit-linux-x86_64.AppImage
@@ -153,6 +161,11 @@ jobs:
           retention-days: 30
           name: neobandit-linux
           path: neobandit-linux.tar.xz
+      - uses: actions/upload-artifact@v7
+        with:
+          retention-days: 30
+          name: symbols-linux
+          path: neobandit-linux-symbols.txt
       - uses: actions/upload-artifact@v7
         with:
           retention-days: 30

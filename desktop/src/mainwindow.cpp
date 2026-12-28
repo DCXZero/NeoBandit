@@ -985,7 +985,7 @@ void MainWindow::importSaves(const QString& source) {
         return;
     }
     const auto question = QDir::toNativeSeparators(source) + "\n\n" + tl("What they replace is kept next to them, as \".backup1\".");
-    if (bigScreen->isOpen()) return bigScreen->ask(tl("Import the saves and states in this place?"), question + "\n\n" + text("import_saves_confirm_warning"), tl("Import"), [this, source] { doImportSaves(source); });
+    if (bigScreen->isOpen()) return bigScreen->ask(tl("Import the saves and states in this place?"), question, tl("Import"), [this, source] { doImportSaves(source); }, text("import_saves_confirm_warning"));
     if (confirm(frontWindow(), tl("Import saves"), tl("Import the saves and states in this place?") + '\n' + question, tl("Import"), text("import_saves_confirm_warning"))) doImportSaves(source);
 }
 
@@ -1260,13 +1260,14 @@ void MainWindow::updateDetails() {
 
 // Games
 
+bool MainWindow::keepsPlace() const { return settings.autoSave() && playingSystem != nullptr && playingSystem->cores.front().statesSupported; }
+
 QString MainWindow::closingText() const {
-    const bool kept = settings.autoSave() && playingSystem != nullptr && playingSystem->cores.front().statesSupported;
-    return kept ? tl("It's saved first, and continues from here the next time.") : tl("What you haven't saved will be lost.");
+    return keepsPlace() ? tl("It's saved first, and continues from here the next time.") : tl("What you haven't saved will be lost.");
 }
 
 bool MainWindow::mayClose() {
-    return !playing || options.frames || confirm(this, tl("Close game"), tl("Close %1?").arg(playingTitle) + "\n\n" + closingText(), tl("Close"));
+    return !playing || options.frames || confirm(this, tl("Close game"), tl("Close %1?").arg(playingTitle) + (keepsPlace() ? "\n\n" + closingText() : QString()), tl("Close"), keepsPlace() ? QString() : closingText());
 }
 
 void MainWindow::openGame(QString path, const catalog::GameSystem* system, bool fromStart) {

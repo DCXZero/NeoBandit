@@ -110,6 +110,8 @@ public:
     /** "xbox", "playstation", "switch", "generic"; or "keyboard". */
     void setButtons(const std::string& style);
     bool hasKeyboard() const { return buttons == "keyboard"; }
+    /** It was the last thing used, not a keyboard, a mouse or a finger. */
+    bool usesGamepad() const { return !hasKeyboard() && !pointed; }
     /** [battery]: percent; -1: none. */
     void setStatus(const std::string& clock, int battery);
     /** What the app is busy with, below; empty: nothing. */
@@ -290,6 +292,8 @@ private:
     /** Over [area]: the page's gamepad. Returns what's left for the rows. */
     Box drawGamepad(const Box& area, PageView& view);
     void drawRow(const Box& box, const Row& row, bool focus);
+    void drawWarning(const Box& box, const std::string& text);
+    void drawButton(const Box& box, const Row& row, bool focus);
     void drawCard(const Box& box, const Row& row, bool focus);
     /** A state's. */
     void drawPreview(const Box& box, const Row& row, Color color, float shown);
@@ -300,7 +304,7 @@ private:
     void drawTyped(const Box& box, const Keyboard& keyboard, const std::string& hint, bool withIcon, bool active);
     void drawFooter();
     /** The time and the battery. */
-    void drawStatus(float middle);
+    void drawStatus(float middle, float right);
     void drawToast();
     void drawTile(const Game& game, const Box& box, float zoom, bool focus, bool texts);
     /** [size]: without the zoom. */
@@ -330,6 +334,8 @@ private:
     void freePictures();
     /** For warnings, over the window's color. */
     Color red() const;
+    /** Of the game's menu, over its picture. */
+    Color overGame() const;
     Color soft(float amount) const { return faded(look.dark ? WHITE : BLACK, amount); }
 
     Host& host;
@@ -343,6 +349,8 @@ private:
     std::array<View, PLACES> views {};
     std::string buttons = "generic", clock, activity;
     int battery = -1;
+    /** The mouse or a finger was used after the buttons. */
+    bool pointed = false;
 
     Tab tab = Tab::Home;
     bool onTabs = false;

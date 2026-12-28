@@ -133,6 +133,7 @@ void Ui::setInGame(bool now) { inGame = now; changed = true; }
 void Ui::addLetters(std::vector<uint8_t> font) { canvas.addLetters(std::move(font)); changed = true; }
 
 void Ui::setButtons(const std::string& style) {
+    pointed = false;
     if (style == buttons) return;
     buttons = style;
     changed = true;
@@ -766,6 +767,7 @@ void Ui::pointer(Pointer what, float x, float y) {
     toUnits(x, y);
     switch (what) {
         case Pointer::Down:
+            pointed = true;
             held = Held {x, y, x, y};
             break;
         case Pointer::Move: {

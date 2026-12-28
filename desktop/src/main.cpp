@@ -168,6 +168,7 @@ int main(int argc, char** argv) {
         else options.game = clean(argument);
     }
 
+    int result = 1;
     try {
         const auto program = QCoreApplication::applicationDirPath();
         std::string problem;
@@ -175,16 +176,19 @@ int main(int argc, char** argv) {
         app::openLog(data->logFile());
         app::loadLanguage(app::Settings(QString::fromStdString(data->settingsFile())).language());
         QApplication::setLayoutDirection(QLocale(app::languageInUse()).textDirection());
-        if (!gamesToList.empty()) return listGames(gamesToList, *data, program);
-        if (!savesToImport.empty()) return importSaves(savesToImport, *data, program);
-        app::MainWindow window(options, *data, program);
-        window.start();
-        if (!problem.empty() && !options.frames) app::warn(&window, QString::fromStdString(problem));
-        if (!options.game.empty()) window.openGame(QString::fromStdString(options.game), nullptr, options.fromStart);
-        return QCoreApplication::exec();
+        if (!gamesToList.empty()) result = listGames(gamesToList, *data, program);
+        else if (!savesToImport.empty()) result = importSaves(savesToImport, *data, program);
+        else {
+            app::MainWindow window(options, *data, program);
+            window.start();
+            if (!problem.empty() && !options.frames) app::warn(&window, QString::fromStdString(problem));
+            if (!options.game.empty()) window.openGame(QString::fromStdString(options.game), nullptr, options.fromStart);
+            result = QCoreApplication::exec();
+        }
     } catch (const std::exception& problem) {
         app::logLine(std::string("Error: ") + problem.what());
         if (!options.frames) QMessageBox::critical(nullptr, "NeoBandit", QString::fromUtf8(problem.what()));
-        return 1;
     }
+    app::closeLog();
+    return result;
 }

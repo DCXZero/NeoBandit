@@ -117,7 +117,9 @@ private:
     void resetSettings();
     static QString resettingText();
     void keyOf(const QString& keyboardId, SDL_Scancode place, bool down);
-    /** What happens to the game's progress when it's closed. */
+    /** Closing the running game saves where it is. */
+    bool keepsPlace() const;
+    /** What happens to its progress then. */
     QString closingText() const;
     /** Whether the user lets the running game go. */
     bool mayClose();

@@ -13,16 +13,22 @@
 #include <QProcess>
 #include <QUrl>
 
+#include <array>
+#include <csignal>
 #include <cstdio>
 #include <filesystem>
+#include <fstream>
 #include <memory>
 #include <mutex>
+#include <utility>
 #include <vector>
 
 #ifdef _WIN32
 #include <windows.h>
 
 #include <shlobj.h>
+#else
+#include <execinfo.h>
 #endif
 
 #include "audiooutput.h"
@@ -35,25 +41,95 @@ namespace {
 std::mutex logLock;
 std::FILE* logFile = nullptr;
 
+/** The last line of a session with no crash. */
+constexpr const char* CLOSED = "Closed";
+constexpr int MOST_FRAMES = 40;
+
 #ifdef _WIN32
-/** A crash: which file (the app, a core, the graphics driver) and where in it. */
-LONG WINAPI logCrash(EXCEPTION_POINTERS* info) {
-    const auto* record = info->ExceptionRecord;
+/** Where in which file: the app, a core, the graphics driver. */
+void logPlace(const char* what, const void* address) {
     HMODULE module = nullptr;
     char name[MAX_PATH] = "?";
-    if (GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
-                           static_cast<LPCSTR>(record->ExceptionAddress), &module)) {
+    if (GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, static_cast<LPCSTR>(address), &module)) {
         GetModuleFileNameA(module, name, sizeof(name));
     }
-    // No lock: the thread that crashed may hold it.
-    if (logFile != nullptr) {
-        std::fprintf(logFile, "CRASH 0x%08lX in %s at +0x%llX\n", record->ExceptionCode, name,
-                     static_cast<unsigned long long>(static_cast<char*>(record->ExceptionAddress) - reinterpret_cast<char*>(module)));
-        std::fflush(logFile);
+    std::fprintf(logFile, "%s %s +0x%llX\n", what, name, static_cast<unsigned long long>(static_cast<const char*>(address) - reinterpret_cast<char*>(module)));
+    std::fflush(logFile);
+}
+
+/** What was running, from the last to the first. No lock in these: the thread that crashed may hold it. */
+void logStack(CONTEXT context) {
+    for (int i = 0; i < MOST_FRAMES && context.Rip != 0; i++) {
+        logPlace("  in", reinterpret_cast<void*>(context.Rip));
+        DWORD64 base = 0;
+        if (auto* function = RtlLookupFunctionEntry(context.Rip, &base, nullptr)) {
+            void* data = nullptr;
+            DWORD64 frame = 0;
+            RtlVirtualUnwind(UNW_FLAG_NHANDLER, base, context.Rip, function, &context, &data, &frame, nullptr);
+        } else {
+            // It has nothing on the stack but where it goes back to.
+            context.Rip = *reinterpret_cast<DWORD64*>(context.Rsp);
+            context.Rsp += 8;
+        }
+    }
+}
+
+LONG WINAPI logCrash(EXCEPTION_POINTERS* info) {
+    // It may be called again for the same one.
+    static bool told = false;
+    if (logFile != nullptr && !std::exchange(told, true)) {
+        std::fprintf(logFile, "CRASH 0x%08lX\n", info->ExceptionRecord->ExceptionCode);
+        logPlace("  at", info->ExceptionRecord->ExceptionAddress);
+        logStack(*info->ContextRecord);
     }
     return EXCEPTION_CONTINUE_SEARCH;
 }
+
+/** The app or a core gave up: an error that nothing took care of. */
+void logAbort(int) {
+    if (logFile == nullptr) return;
+    std::fprintf(logFile, "CRASH: abort\n");
+    CONTEXT context;
+    RtlCaptureContext(&context);
+    logStack(context);
+}
+
+void watchCrashes() {
+    SetUnhandledExceptionFilter(logCrash);
+    std::signal(SIGABRT, logAbort);
+}
+#else
+void logCrash(int signal) {
+    if (logFile != nullptr) {
+        // No lock: the thread that crashed may hold it.
+        const int file = fileno(logFile);
+        dprintf(file, "CRASH: signal %d\n", signal);
+        std::array<void*, MOST_FRAMES> frames;
+        backtrace_symbols_fd(frames.data(), backtrace(frames.data(), MOST_FRAMES), file);
+    }
+    // The system's own, now that ours is gone.
+    raise(signal);
+}
+
+void watchCrashes() {
+    struct sigaction action {};
+    action.sa_handler = logCrash;
+    action.sa_flags = int(SA_RESETHAND) | SA_NODEFER | SA_ONSTACK;
+    for (const int signal : {SIGSEGV, SIGBUS, SIGILL, SIGFPE, SIGABRT}) sigaction(signal, &action, nullptr);
+    // The first one loads a library, which a crash may not let it do.
+    std::array<void*, 1> none;
+    backtrace(none.data(), 1);
+}
 #endif
+
+/** Whether the session of a log ended without a crash. */
+bool endedWell(const std::filesystem::path& path) {
+    std::ifstream file(path);
+    std::string line, last;
+    while (std::getline(file, line)) if (!line.empty()) last = line;
+    if (!last.empty() && last.back() == '\r') last.pop_back();
+    return last.empty() || last == CLOSED;
+}
 
 } // namespace
 
@@ -61,13 +137,20 @@ namespace app {
 
 void openLog(const std::string& path) {
     std::lock_guard<std::mutex> guard(logLock);
+    // The log of a crash stays until the next one, however many times the app is opened after it.
+    const auto place = lemuroid::files::pathOf(path);
+    std::error_code problem;
+    if (!endedWell(place)) std::filesystem::rename(place, place.parent_path() / "log-crash.txt", problem);
+    // It couldn't be moved: the app is open twice. Then both write in it.
 #ifdef _WIN32
-    logFile = _wfopen(lemuroid::files::pathOf(path).c_str(), L"w");
-    SetUnhandledExceptionFilter(logCrash);
+    logFile = _wfopen(place.c_str(), problem ? L"a" : L"w");
 #else
-    logFile = std::fopen(path.c_str(), "w");
+    logFile = std::fopen(path.c_str(), problem ? "a" : "w");
 #endif
+    watchCrashes();
 }
+
+void closeLog() { logLine(CLOSED); }
 
 void showInFolder(const QString& path) {
     const auto openFolder = [path] { QDesktopServices::openUrl(QUrl::fromLocalFile(QFileInfo(path).absolutePath())); };

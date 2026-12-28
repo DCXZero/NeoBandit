@@ -67,6 +67,8 @@ struct Row {
     bool disabled = false, danger = false;
     /** The one of the list in use. */
     bool marked = false;
+    /** A switch that only selects it, for something else. */
+    bool check = false;
     /** It leads to another page. */
     bool more = false;
     /** In the page's second column, where there's room for two. */
@@ -95,6 +97,8 @@ struct Page {
     bool clear = false;
     /** Its rows are pictures side by side, with their texts under them. */
     bool cards = false;
+    /** A question or some news: its rows are buttons side by side, under its notes. */
+    bool dialog = false;
     std::optional<GamepadView> gamepad = {};
 };
 

@@ -95,11 +95,11 @@ void BigScreen::changeCheats(CheatList list) {
 void BigScreen::deleteCheats(const CheatList& chosen, const std::function<void()>& then) {
     const bool own = std::ranges::any_of(chosen, [](const auto& cheat) { return cheat.custom; });
     const auto what = chosen.size() == 1 ? tl("Delete \"%1\"?").arg(QString::fromStdString(chosen.front().description)) : tl("Delete the %1 selected cheats?").arg(chosen.size());
-    ask(tl("Delete"), what + '\n' + (own ? tl("Cheats you added or imported can't be restored.") : tl("Restore RetroArch cheats brings back the deleted ones.")), tl("Delete"), [this, chosen, then] {
+    ask(tl("Delete"), own ? what : what + '\n' + tl("Restore RetroArch cheats brings back the deleted ones."), tl("Delete"), [this, chosen, then] {
         if (!cheats) return;
         if (then) then();
         changeCheats(lemuroid::cheats::removeCheats(cheats->cheats(), chosen));
-    });
+    }, own ? tl("Cheats you added or imported can't be restored.") : QString());
 }
 
 BigScreen::Row BigScreen::cheatSearchRow() {
@@ -226,6 +226,7 @@ BigScreen::Page BigScreen::selectCheatsPage() {
             std::erase_if(cheatsSelected, [&](const auto& other) { return sameCheat(other, cheat); });
             if (now) cheatsSelected.push_back(cheat);
         }));
+        page.rows.back().check = true;
     }
     return page;
 }

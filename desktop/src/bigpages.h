@@ -107,7 +107,8 @@ public:
 
     void toast(const QString& text);
     void tell(const QString& text);
-    void ask(const QString& title, const QString& text, const QString& does, std::function<void()> then);
+    /** [warning]: under the text, in red. */
+    void ask(const QString& title, const QString& text, const QString& does, std::function<void()> then, const QString& warning = {});
     /** Until endWait(). [button]: null: there's none. */
     void wait(const QString& text, const QString& button, std::function<void()> does);
     void endWait();
@@ -188,6 +189,10 @@ private:
     /** Among the kinds of browse(): a folder can be chosen too. */
     static constexpr const char* FOLDERS = "/";
     void browse(Surface surface, const QString& title, const QStringList& kinds, std::function<void(const QString&)> done);
+    /** In the system's own window. */
+    void browseOutside(Surface surface, const QString& title, const QStringList& kinds, const std::function<void(const QString&)>& done);
+    /** In pages, for a gamepad. */
+    void browseHere(Surface surface, const QString& title, const QStringList& kinds, std::function<void(const QString&)> done);
     void browseIn(const QString& folder, const std::shared_ptr<struct Browsing>& how);
 
     // The game's menu.
@@ -207,7 +212,6 @@ private:
     Page fbneoPage();
     Row cheatSearchRow();
     CheatList cheatsShown(bool own) const;
-    Page surePage(const QString& title, const QString& text, const QString& does, std::function<void()> then);
     void sendCheats();
     void changeCheats(CheatList list);
     /** Asks first. [then]: before they go. */
