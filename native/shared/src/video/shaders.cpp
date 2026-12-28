@@ -18,7 +18,8 @@ struct SystemShaders {
 
 const std::map<std::string, SystemShaders>& systems() {
     // Home consoles of the CRT era get scanlines, handhelds the LCD pixel grid. The newer ones have
-    // too many pixels for either: they're sharp. Vectrex's vector lines look best smooth.
+    // too many pixels for either, and PC monitors showed no gaps between the lines of DOS games (each
+    // was drawn twice): they're sharp. Vectrex's vector lines look best smooth.
     static const std::map<std::string, SystemShaders> table = {
         {"GBA", {Shader::LCD, Kind::Mobile16}},
         {"GBC", {Shader::LCD, Kind::Mobile8}},
@@ -39,7 +40,7 @@ const std::map<std::string, SystemShaders>& systems() {
         {"ATARI7800", {Shader::CRT, Kind::Bits8}},
         {"PC_ENGINE", {Shader::CRT, Kind::Bits16}},
         {"LYNX", {Shader::LCD, Kind::Mobile8}},
-        {"DOS", {Shader::CRT, Kind::Bits32}},
+        {"DOS", {Shader::Sharp, Kind::Bits32}},
         {"NGP", {Shader::LCD, Kind::Mobile8}},
         {"NGC", {Shader::LCD, Kind::Mobile8}},
         {"WS", {Shader::LCD, Kind::Mobile16}},

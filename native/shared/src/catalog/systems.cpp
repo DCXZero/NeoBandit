@@ -1712,6 +1712,11 @@ const std::vector<GameSystem>& allSystems() {
                             },
                         },
                     },
+                    .defaultSettings = {
+                        // NeoBandit: the console's own pixels, for the app's video filters. The core would
+                        // enlarge them and draw its own dots (only from 2x).
+                        {"pokemini_video_scale", "1x"},
+                    },
                     .rumbleSupported = true,
                 },
             },
