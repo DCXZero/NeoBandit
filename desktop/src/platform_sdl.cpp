@@ -29,6 +29,9 @@
 #include <shlobj.h>
 #else
 #include <execinfo.h>
+#include <fcntl.h>
+#include <sys/file.h>
+#include <unistd.h>
 #endif
 
 #include "audiooutput.h"
@@ -131,6 +134,19 @@ bool endedWell(const std::filesystem::path& path) {
     return last.empty() || last == CLOSED;
 }
 
+/** The app is open twice: the log isn't a crash's, but the other one's. On Windows it can't be moved then. */
+bool inUse([[maybe_unused]] const std::filesystem::path& path) {
+#ifdef _WIN32
+    return false;
+#else
+    const int file = open(path.c_str(), O_RDONLY | O_CLOEXEC);
+    if (file < 0) return false;
+    const bool taken = flock(file, LOCK_EX | LOCK_NB) != 0;
+    close(file);
+    return taken;
+#endif
+}
+
 } // namespace
 
 namespace app {
@@ -139,13 +155,19 @@ void openLog(const std::string& path) {
     std::lock_guard<std::mutex> guard(logLock);
     // The log of a crash stays until the next one, however many times the app is opened after it.
     const auto place = lemuroid::files::pathOf(path);
-    std::error_code problem;
-    if (!endedWell(place)) std::filesystem::rename(place, place.parent_path() / "log-crash.txt", problem);
-    // It couldn't be moved: the app is open twice. Then both write in it.
+    bool shared = inUse(place);
+    if (!shared && !endedWell(place)) {
+        std::error_code problem;
+        std::filesystem::rename(place, place.parent_path() / "log-crash.txt", problem);
+        shared = bool(problem);
+    }
+    // With the app open twice, both write in it.
 #ifdef _WIN32
-    logFile = _wfopen(place.c_str(), problem ? L"a" : L"w");
+    logFile = _wfopen(place.c_str(), shared ? L"a" : L"w");
 #else
-    logFile = std::fopen(path.c_str(), problem ? "a" : "w");
+    logFile = std::fopen(path.c_str(), shared ? "ae" : "we");
+    // Until the app ends, however it does; not in the programs it opens ("e").
+    if (logFile != nullptr) flock(fileno(logFile), LOCK_EX | LOCK_NB);
 #endif
     watchCrashes();
 }

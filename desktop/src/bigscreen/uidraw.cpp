@@ -19,8 +19,10 @@ using Side = Canvas::Text::Side;
 namespace {
 
 constexpr float MARGIN = 48, HEADER = 84, FOOTER = 52;
+/** Between a row's edge and what it has in it. */
+constexpr float ROW_EDGE = 18;
 /** Of the game's menu: its header, the column over a clear picture, and the widest that a single column of rows gets. */
-constexpr float ROW_EDGE = 18, MENU_HEADER = 102, MENU_SIDE = 400, MENU_WIDE = 860;
+constexpr float MENU_HEADER = 102, MENU_SIDE = 400, MENU_WIDE = 860;
 /** Letters of a game's menu in a small window: pixels of a unit at least, for each of the screen's density. */
 constexpr float LEAST_SCALE = 1.13f;
 /** In a warning's box: around its text, and its picture with the space after it. */

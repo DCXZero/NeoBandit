@@ -186,9 +186,9 @@ private:
     void chooseButton(int code);
     void endListening();
 
-    /** Folders to choose from, or with [kinds] ("png") files. */
     /** Among the kinds of browse(): a folder can be chosen too. */
     static constexpr const char* FOLDERS = "/";
+    /** Folders to choose from, or with [kinds] ("png") files. */
     void browse(Surface surface, const QString& title, const QStringList& kinds, std::function<void(const QString&)> done);
     /** In the system's own window. */
     void browseOutside(Surface surface, const QString& title, const QStringList& kinds, const std::function<void(const QString&)>& done);

@@ -849,7 +849,12 @@ QWidget* SettingsDialog::biosPage() {
 
 void SettingsDialog::changeEvent(QEvent* event) {
     QDialog::changeEvent(event);
-    if (event->type() == QEvent::PaletteChange && biosTree != nullptr) updateBios();
+    if (event->type() == QEvent::PaletteChange && biosTree != nullptr) {
+        // It may still be looking for them.
+        const bool ready = biosRefresh->isEnabled();
+        updateBios();
+        biosRefresh->setEnabled(ready);
+    }
 }
 
 void SettingsDialog::updateBios() {
