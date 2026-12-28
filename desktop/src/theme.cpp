@@ -347,7 +347,7 @@ void applyTheme(const Look& look) {
     systemInUse.reset();
     const auto colors = withAccent(black ? pureBlack(DARK) : dark ? DARK : look.tint ? LIGHT : plainWhite(LIGHT), accentOf(look.color), dark);
     glow = {};
-    if (look.tint && !black) glow = {.window = colors.window, .light = colors.highlight, .strength = dark ? 0.3f : 0.2f};
+    if (look.tint && !black) glow = {.window = colors.window, .light = colors.highlight, .strength = glowStrength(dark)};
     QApplication::setPalette(paletteOf(colors));
     static auto* dresser = [] {
         auto* filter = new WindowDresser(qApp);

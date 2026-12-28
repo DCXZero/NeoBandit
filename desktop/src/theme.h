@@ -38,6 +38,8 @@ QString accentInUse(const QString& chosen);
 /** Again when the system's change (QStyleHints::colorSchemeChanged). */
 void applyTheme(const Look& look);
 
+/** Of the accent colour's light behind both UIs. */
+inline float glowStrength(bool dark) { return dark ? 0.17f : 0.12f; }
 /** The accent colour's light in the corners of the app's windows, as on Android. Under what they show; none without Look::tint or on black. */
 void paintGlow(QPainter& painter, const QWidget& window);
 

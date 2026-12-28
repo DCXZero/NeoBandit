@@ -26,6 +26,7 @@
 #include "mainwindow.h"
 #include "saves/saves.h"
 #include "texts.h"
+#include "theme.h"
 #include "platform_sdl.h"
 #include "translate.h"
 
@@ -195,7 +196,7 @@ void BigScreen::updateLook() {
     look.onBase = colorOf(palette.color(QPalette::HighlightedText));
     look.accent = colorOf(palette.color(QPalette::Accent));
     look.dark = palette.color(QPalette::Window).lightness() < 128;
-    look.glow = !window.settings.backgroundTint() || window.settings.theme() == "black" ? 0 : look.dark ? 0.3f : 0.2f;
+    look.glow = !window.settings.backgroundTint() || window.settings.theme() == "black" ? 0 : glowStrength(look.dark);
     window.player->withBigScreen([look](Ui& ui) { ui.setLook(look); });
 }
 

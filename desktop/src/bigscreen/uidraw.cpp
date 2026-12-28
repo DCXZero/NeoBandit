@@ -868,6 +868,14 @@ void Ui::drawPopup(PageView& view, const std::function<void()>& close) {
     drawPage({box.x + 12, box.y + top, w - 24, rows}, view, true);
 }
 
+/** Tint background: the accent colour's light in two corners. */
+void Ui::drawGlow() {
+    if (look.glow <= 0) return;
+    const float w = canvas.width(), h = canvas.height();
+    canvas.glow(0, 0, w * 0.6f, h * 0.7f, faded(look.base, look.glow));
+    canvas.glow(w, h, w * 0.6f, h * 0.7f, faded(look.base, look.glow * 0.6f));
+}
+
 void Ui::drawMenu() {
     const float w = canvas.width(), h = canvas.height(), margin = std::min(MARGIN, w * 0.04f);
     const auto& page = menu.page;
@@ -884,6 +892,7 @@ void Ui::drawMenu() {
         return drawPage({16, y, panel.w - 32, h - y - 12}, menu, active);
     }
     canvas.fill({0, 0, w, h}, overGame());
+    drawGlow();
     hit({0, 0, w, h}, nullptr, [] {});
     const float wide = w - 2 * margin;
     const bool whole = page.cards || page.gamepad || std::ranges::any_of(page.rows, &Row::second);
@@ -1045,10 +1054,7 @@ void Ui::drawToast() {
 void Ui::drawTab() {
     const float w = canvas.width(), h = canvas.height();
     canvas.fill({0, 0, w, h}, look.window);
-    if (look.glow > 0) {
-        canvas.glow(0, 0, w * 0.6f, h * 0.7f, faded(look.base, look.glow));
-        canvas.glow(w, h, w * 0.6f, h * 0.7f, faded(look.base, look.glow * 0.6f));
-    }
+    drawGlow();
     const Box area {0, HEADER, w, h - HEADER - FOOTER};
     canvas.clip(area);
     switch (tab) {

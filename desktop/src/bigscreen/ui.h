@@ -298,6 +298,7 @@ private:
     /** A state's. */
     void drawPreview(const Box& box, const Row& row, Color color, float shown);
     void drawPopup(PageView& view, const std::function<void()>& close);
+    void drawGlow();
     void drawMenu();
     void drawTextPopup();
     void drawKeyboard(const Box& box, Keyboard& keyboard, bool active, bool search);
