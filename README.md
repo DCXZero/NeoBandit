@@ -1,10 +1,10 @@
 # NeoBandit
 
-Multi-system retro game emulator.<br>
+Multi-system game emulator.<br>
 Free and open-source. No ads, no tracking.
 
-Choose your games folder and play: 30+ systems in one simple app.<br>
-Save states, cheats, fast-forward and video filters are there when you want them.
+30+ systems in one app.<br>
+Save states, cheats, fast-forward, video filters and more.
 
 ## Download
 
@@ -15,6 +15,8 @@ Help it get published on Google Play Store by joining the test and installing th
    https://groups.google.com/g/lemuroid-s-closed-test
 2. **Become a tester** and install the app:<br>
    https://play.google.com/apps/testing/app.dcxzero.lemuroids
+3. Install NeoBandit from PlayStore.<br>
+   https://play.google.com/store/apps/details?id=app.dcxzero.lemuroids
 
 You need to join both links to join the closed test and install the app.<br>
 If Play Store says the app isn't available, wait a few minutes after joining the group and try again.
@@ -34,23 +36,18 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 ## Features
 
 **Games and library**
-
 - 30+ systems, with up-to-date cores
 - Import games library with full UI support
 - Game covers: box art, screenshot or title screen
 - Games, saves and covers folder for easy backup
-
 **Saves**
-
 - Autosave on game exit and periodically while playing
 - 8 save states per game, plus quick save/load
 - Save backups
 - RetroArch saves compatible
 - Import saves from other emulators
 - Google Drive save sync
-
 **Playing**
-
 - Fast-forward x2, x4, x6, x8
 - Turbo buttons
 - Cheats
@@ -58,16 +55,12 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 - Video filters
 - FPS and performance overlay
 - High scores in FBNeo arcade games
-
 **Controls**
-
 - Touch controls
 - Gamepads with button remapping and rumble
 - Local multiplayer
 - Tilt sensor
-
 **App**
-
 - Full Android TV support
 - Light, dark, pure black and wallpaper color themes
 - 30 languages
