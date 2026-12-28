@@ -1,10 +1,10 @@
 # NeoBandit
 
-Multi-system game emulator.<br>
-Free and open-source.
+Multi-system retro game emulator.<br>
+Free and open-source. No ads, no tracking.
 
-Unofficial fork of [Lemuroid](https://github.com/Swordfish90/Lemuroid), built on [libretro](https://www.libretro.com/).<br>
-Lemuroid's ease of use with features inspired by [RetroArch](https://github.com/libretro/RetroArch).
+Choose your games folder and play: 30+ systems in one simple app.<br>
+Save states, cheats, fast-forward and video filters are there when you want them.
 
 ## Download
 
@@ -121,6 +121,8 @@ NeoBandit is free and always will be. If you'd like to support it, you can leave
 [Ko-fi](https://ko-fi.com/dcxzero). Thank you!
 
 ## Credits
+
+NeoBandit is based on [Lemuroid](https://github.com/Swordfish90/Lemuroid) by Swordfish90, and is not affiliated with it.
 
 [Lemuroid](https://github.com/Swordfish90/Lemuroid) and [LibretroDroid](https://github.com/Swordfish90/LibretroDroid) by
 Swordfish90, [RetroArch](https://github.com/libretro/RetroArch) and the [libretro](https://www.libretro.com/) project, and the

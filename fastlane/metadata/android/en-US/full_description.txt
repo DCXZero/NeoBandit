@@ -1,8 +1,8 @@
-Multi-system game emulator.
-Free and open-source.
+Multi-system retro game emulator.
+Free and open-source. No ads, no tracking.
 
-Unofficial fork of Lemuroid, built on libretro.
-Lemuroid's ease of use with features inspired by RetroArch.
+Choose your games folder and play: 30+ systems in one simple app.
+Save states, cheats, fast-forward and video filters are there when you want them.
 
 
 Features:
@@ -83,7 +83,7 @@ Nintendo DS, 3DS, PSP and Dreamcast need a fast device.
 
 NeoBandit doesn't include any games: use your own legally obtained game files.
 
-NeoBandit is an unofficial fork of Lemuroid by Swordfish90 and is not affiliated with the original project. Licensed under GPL-3.0.
+NeoBandit is based on Lemuroid by Swordfish90 and is not affiliated with it. Built on libretro. Licensed under GPL-3.0.
 Website: https://dcxzero.github.io/NeoBandit
 Source code: https://github.com/DCXZero/NeoBandit
 
