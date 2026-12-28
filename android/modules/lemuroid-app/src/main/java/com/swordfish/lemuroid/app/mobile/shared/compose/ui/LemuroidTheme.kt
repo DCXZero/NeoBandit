@@ -114,22 +114,31 @@ class AppColorPreset(
 )
 
 /**
- * NeoBandit: the App color setting's fixed colours, the same on the desktop (PRESETS in theme.cpp). Only [AppColorPreset.light] is
- * stronger here, where it fills buttons and switches too.
+ * NeoBandit: the App color setting's fixed colours, the same on the desktop (PRESETS in theme.cpp). Tailwind CSS's
+ * (MIT License, Copyright (c) Tailwind Labs, Inc.), except brown.
  */
 val APP_COLOR_PRESETS: List<Pair<String, AppColorPreset>> =
     listOf(
-        "red" to AppColorPreset(0xFFE61927.toInt(), 0xFFFF6059.toInt(), 0xFFCD001B.toInt()),
-        "orange" to AppColorPreset(0xFFFF9213.toInt(), 0xFFFF9213.toInt(), 0xFF995400.toInt()),
-        "yellow" to AppColorPreset(0xFFFDD000.toInt(), 0xFFFACD00.toInt(), 0xFF7A6300.toInt()),
-        "green" to AppColorPreset(0xFF008734.toInt(), 0xFF2FC860.toInt(), 0xFF00762C.toInt()),
-        "teal" to AppColorPreset(0xFF00837C.toInt(), 0xFF00CABF.toInt(), 0xFF00726C.toInt()),
-        "cyan" to AppColorPreset(0xFF00B7DC.toInt(), 0xFF00CCF5.toInt(), 0xFF006F87.toInt()),
-        "blue" to AppColorPreset(0xFF0072E4.toInt(), 0xFF5095FF.toInt(), 0xFF0063C8.toInt()),
-        "indigo" to AppColorPreset(0xFF6062F2.toInt(), 0xFF878AFF.toInt(), 0xFF5351E0.toInt()),
-        "purple" to AppColorPreset(0xFF974EE6.toInt(), 0xFFB777FF.toInt(), 0xFF873BD4.toInt()),
-        "pink" to AppColorPreset(0xFFD72886.toInt(), 0xFFFF54A7.toInt(), 0xFFC40477.toInt()),
-        "gray" to AppColorPreset(0xFF747474.toInt(), 0xFFB6B6B6.toInt(), 0xFF636363.toInt()),
+        "red" to AppColorPreset(0xFFDC2626.toInt(), 0xFFF87171.toInt(), 0xFFB91C1C.toInt()),
+        "orange" to AppColorPreset(0xFFF97316.toInt(), 0xFFFB923C.toInt(), 0xFFC2410C.toInt()),
+        "amber" to AppColorPreset(0xFFF59E0B.toInt(), 0xFFFBBF24.toInt(), 0xFFB45309.toInt()),
+        "yellow" to AppColorPreset(0xFFEAB308.toInt(), 0xFFFACC15.toInt(), 0xFFA16207.toInt()),
+        "lime" to AppColorPreset(0xFF84CC16.toInt(), 0xFFA3E635.toInt(), 0xFF4D7C0F.toInt()),
+        "green" to AppColorPreset(0xFF22C55E.toInt(), 0xFF4ADE80.toInt(), 0xFF15803D.toInt()),
+        "emerald" to AppColorPreset(0xFF10B981.toInt(), 0xFF34D399.toInt(), 0xFF047857.toInt()),
+        "teal" to AppColorPreset(0xFF14B8A6.toInt(), 0xFF2DD4BF.toInt(), 0xFF0F766E.toInt()),
+        "cyan" to AppColorPreset(0xFF06B6D4.toInt(), 0xFF22D3EE.toInt(), 0xFF0E7490.toInt()),
+        "sky" to AppColorPreset(0xFF0EA5E9.toInt(), 0xFF38BDF8.toInt(), 0xFF0369A1.toInt()),
+        "blue" to AppColorPreset(0xFF2563EB.toInt(), 0xFF60A5FA.toInt(), 0xFF1D4ED8.toInt()),
+        "indigo" to AppColorPreset(0xFF4F46E5.toInt(), 0xFF818CF8.toInt(), 0xFF4338CA.toInt()),
+        "violet" to AppColorPreset(0xFF7C3AED.toInt(), 0xFFA78BFA.toInt(), 0xFF6D28D9.toInt()),
+        "purple" to AppColorPreset(0xFF9333EA.toInt(), 0xFFC084FC.toInt(), 0xFF7E22CE.toInt()),
+        "fuchsia" to AppColorPreset(0xFFC026D3.toInt(), 0xFFE879F9.toInt(), 0xFFA21CAF.toInt()),
+        "pink" to AppColorPreset(0xFFDB2777.toInt(), 0xFFF472B6.toInt(), 0xFFBE185D.toInt()),
+        "rose" to AppColorPreset(0xFFE11D48.toInt(), 0xFFFB7185.toInt(), 0xFFBE123C.toInt()),
+        "brown" to AppColorPreset(0xFF966440.toInt(), 0xFFC69A7B.toInt(), 0xFF7D5236.toInt()),
+        "slate" to AppColorPreset(0xFF64748B.toInt(), 0xFF94A3B8.toInt(), 0xFF475569.toInt()),
+        "gray" to AppColorPreset(0xFF737373.toInt(), 0xFFA3A3A3.toInt(), 0xFF525252.toInt()),
     )
 
 /** Wallpaper colours need Android 12. */

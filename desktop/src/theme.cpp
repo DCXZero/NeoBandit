@@ -61,19 +61,29 @@ struct Preset {
     const char *id, *name;
     Accent accent;
 };
+// Tailwind CSS's (MIT License, Copyright (c) Tailwind Labs, Inc.), except brown.
 // The same on Android (APP_COLOR_PRESETS in LemuroidTheme.kt): [base] is the colour itself, [light] the accent on dark and [dark] on light.
 constexpr Preset PRESETS[] = {
-    {"red", later("Red"), {0xffe61927, 0xffff9086, 0xffcd001b}},
-    {"orange", later("Orange"), {0xffff9213, 0xffffa14c, 0xff995400}},
-    {"yellow", later("Yellow"), {0xfffdd000, 0xfff7d14a, 0xff7a6300}},
-    {"green", later("Green"), {0xff008734, 0xff67ce7a, 0xff00762c}},
-    {"teal", later("Teal"), {0xff00837c, 0xff4ecbc1, 0xff00726c}},
-    {"cyan", later("Cyan"), {0xff00b7dc, 0xff4fd6f2, 0xff006f87}},
-    {"blue", later("Blue"), {0xff0072e4, 0xff81b7ff, 0xff0063c8}},
-    {"indigo", later("Indigo"), {0xff6062f2, 0xffa1adff, 0xff5351e0}},
-    {"purple", later("Purple"), {0xff974ee6, 0xffc59dff, 0xff873bd4}},
-    {"pink", later("Pink"), {0xffd72886, 0xffff87bb, 0xffc40477}},
-    {"gray", later("Gray"), {0xff747474, 0xffb6b6b6, 0xff636363}},
+    {"red", later("Red"), {0xffdc2626, 0xfff87171, 0xffb91c1c}},
+    {"orange", later("Orange"), {0xfff97316, 0xfffb923c, 0xffc2410c}},
+    {"amber", later("Amber"), {0xfff59e0b, 0xfffbbf24, 0xffb45309}},
+    {"yellow", later("Yellow"), {0xffeab308, 0xfffacc15, 0xffa16207}},
+    {"lime", later("Lime"), {0xff84cc16, 0xffa3e635, 0xff4d7c0f}},
+    {"green", later("Green"), {0xff22c55e, 0xff4ade80, 0xff15803d}},
+    {"emerald", later("Emerald"), {0xff10b981, 0xff34d399, 0xff047857}},
+    {"teal", later("Teal"), {0xff14b8a6, 0xff2dd4bf, 0xff0f766e}},
+    {"cyan", later("Cyan"), {0xff06b6d4, 0xff22d3ee, 0xff0e7490}},
+    {"sky", later("Sky"), {0xff0ea5e9, 0xff38bdf8, 0xff0369a1}},
+    {"blue", later("Blue"), {0xff2563eb, 0xff60a5fa, 0xff1d4ed8}},
+    {"indigo", later("Indigo"), {0xff4f46e5, 0xff818cf8, 0xff4338ca}},
+    {"violet", later("Violet"), {0xff7c3aed, 0xffa78bfa, 0xff6d28d9}},
+    {"purple", later("Purple"), {0xff9333ea, 0xffc084fc, 0xff7e22ce}},
+    {"fuchsia", later("Fuchsia"), {0xffc026d3, 0xffe879f9, 0xffa21caf}},
+    {"pink", later("Pink"), {0xffdb2777, 0xfff472b6, 0xffbe185d}},
+    {"rose", later("Rose"), {0xffe11d48, 0xfffb7185, 0xffbe123c}},
+    {"brown", later("Brown"), {0xff966440, 0xffc69a7b, 0xff7d5236}},
+    {"slate", later("Slate"), {0xff64748b, 0xff94a3b8, 0xff475569}},
+    {"gray", later("Gray"), {0xff737373, 0xffa3a3a3, 0xff525252}},
 };
 constexpr const char* BLUE = "blue";
 

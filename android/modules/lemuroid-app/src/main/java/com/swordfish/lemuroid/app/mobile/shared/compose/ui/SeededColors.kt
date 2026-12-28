@@ -36,6 +36,9 @@ object SeededColors {
     private const val NEUTRAL_VARIANT_CHROMA = 10.0
     private const val GRAY_CHROMA = 6.0
 
+    /** Brown and slate have less; the rest of their schemes isn't more colourful than they are. */
+    private const val MUTED_CHROMA = 32.0
+
     fun chromaOf(argb: Int): Double = Hct.fromInt(argb).chroma
 
     /** As light as [color], without its colour. */
@@ -45,9 +48,11 @@ object SeededColors {
     fun scheme(
         preset: AppColorPreset,
         dark: Boolean,
-    ): ColorScheme =
-        scheme(preset.base, dark, maxOf(PRIMARY_CHROMA, chromaOf(preset.base)))
+    ): ColorScheme {
+        val chroma = chromaOf(preset.base)
+        return scheme(preset.base, dark, if (chroma < MUTED_CHROMA) chroma else maxOf(PRIMARY_CHROMA, chroma))
             .withAccents(Color(if (dark) preset.light else preset.dark), Color(if (dark) preset.dark else preset.light))
+    }
 
     /** From the hue of [seed], with strong accents that can be read. */
     fun vividScheme(
@@ -76,7 +81,7 @@ object SeededColors {
         primaryChroma: Double = PRIMARY_CHROMA,
     ): ColorScheme {
         val hue = Hct.fromInt(seed).hue
-        val most = chromaOf(seed).let { if (it < GRAY_CHROMA) 0.0 else Double.MAX_VALUE }
+        val most = if (chromaOf(seed) < GRAY_CHROMA) 0.0 else primaryChroma
 
         fun palette(
             chroma: Double,
