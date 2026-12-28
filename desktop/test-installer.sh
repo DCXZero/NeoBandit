@@ -76,5 +76,19 @@ check "the same files there" same "$PLACE"
 uninstall
 check "removed the folder" absent "$PLACE"
 
+# The test machine's user is an administrator.
+PLACE="$(cygpath "$PROGRAMFILES")/NeoBandit"
+SHORTCUT="$(cygpath "$PROGRAMDATA")/Microsoft/Windows/Start Menu/Programs/NeoBandit.lnk"
+KEY="${KEY/HKCU/HKLM}"
+check "installs for everyone" quietly "$SETUP" /ALLUSERS
+check "the same files in Program Files" same "$PLACE"
+check "in everyone's Start menu" test -f "$SHORTCUT"
+check "in everyone's list of apps" registered
+check "updates it for everyone, without being told" quietly "$SETUP"
+check "not in the user's folder" absent "$LOCAL/Programs/NeoBandit"
+uninstall
+check "removed it for everyone" absent "$PLACE"
+check "removed from everyone's Start menu" absent "$SHORTCUT"
+
 [[ $failures == 0 ]] && echo "all checks passed"
 exit $((failures > 0))

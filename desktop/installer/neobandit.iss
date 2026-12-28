@@ -1,8 +1,8 @@
 ﻿; SPDX-License-Identifier: GPL-3.0-or-later
-; NeoBandit's installer for Windows, for the current user only: it needs no administrator. Made on Windows by Inno Setup 7:
+; NeoBandit's installer for Windows, for the current user or, as administrator, for everyone. Made on Windows by Inno Setup 7:
 ;   ISCC /DApp=FOLDER [/DTest] /O"OUTPUT FOLDER" neobandit.iss
 ; App: the full path of the extracted zip. Test: with the red icon.
-; NeoBandit-windows-setup.exe /VERYSILENT installs it without asking anything, and /DIR=FOLDER somewhere else.
+; NeoBandit-windows-setup.exe /VERYSILENT installs it without asking anything: /ALLUSERS for everyone, /DIR=FOLDER somewhere else.
 
 [Setup]
 AppId=NeoBandit
@@ -17,7 +17,10 @@ SetupArchitecture=x64
 ; Qt's.
 MinVersion=10.0.17763
 PrivilegesRequired=lowest
-DefaultDirName={localappdata}\Programs\NeoBandit
+; Asks who it's for. Updates don't: they do what the last one did.
+PrivilegesRequiredOverridesAllowed=dialog
+; Program Files, or AppData\Local\Programs.
+DefaultDirName={autopf}\NeoBandit
 DisableProgramGroupPage=yes
 DisableReadyPage=yes
 ; The app makes it (main.cpp): neither this nor the uninstaller goes on while the app is open.
@@ -50,14 +53,14 @@ Type: files; Name: "{app}\cores\*_libretro.dll"
 Source: "{#App}\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
 
 [Icons]
-Name: "{userprograms}\NeoBandit"; Filename: "{app}\NeoBandit.exe"
-Name: "{userdesktop}\NeoBandit"; Filename: "{app}\NeoBandit.exe"; Tasks: desktop
+Name: "{autoprograms}\NeoBandit"; Filename: "{app}\NeoBandit.exe"
+Name: "{autodesktop}\NeoBandit"; Filename: "{app}\NeoBandit.exe"; Tasks: desktop
 
 [Run]
 Filename: "{app}\NeoBandit.exe"; Description: "{cm:LaunchProgram,NeoBandit}"; Flags: nowait postinstall skipifsilent
 
 [UninstallDelete]
-; What the app downloads or makes again (DataFolder's local folder). When it can't write in Documents, the saves are here too,
+; What the app downloads or makes again (DataFolder's local folder), of the user who uninstalls it. When it can't write in Documents, the saves are here too,
 ; and they stay.
 Type: filesandordirs; Name: "{localappdata}\NeoBandit\covers"
 Type: filesandordirs; Name: "{localappdata}\NeoBandit\cache"

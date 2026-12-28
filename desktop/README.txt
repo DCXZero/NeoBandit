@@ -4,8 +4,8 @@ NeoBandit for Windows and Linux - test version
 Needs a graphics driver with OpenGL 3 or newer, and 64-bit Windows 10 or 11, or a 64-bit Linux from 2024 on, such as
 Linux Mint 22 or Ubuntu 24.04.
 
-1. Windows: open NeoBandit-windows-setup.exe, which installs it for you alone, or extract neobandit-windows.zip anywhere and start
-   NeoBandit.exe. Windows may warn that the app isn't known: More info > Run anyway.
+1. Windows: open NeoBandit-windows-setup.exe, which installs it for you alone or for everyone, or extract
+   neobandit-windows.zip anywhere and start NeoBandit.exe. Windows may warn that the app isn't known: More info > Run anyway.
 2. Linux: allow the AppImage to run (its Properties > Permissions) and open it, or extract neobandit-linux.tar.xz anywhere and
    start neobandit.
 3. Choose your games folder. The library finds the games in it, and in the folders inside.
