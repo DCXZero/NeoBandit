@@ -2,6 +2,7 @@ package com.swordfish.lemuroid.app.mobile.feature.main
 
 import android.app.Activity
 import android.content.Intent
+import android.graphics.Bitmap
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -22,17 +23,22 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.fromHtml
+import androidx.compose.ui.unit.IntSize
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
@@ -114,6 +120,9 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
+import kotlin.math.roundToInt
+import kotlin.math.sqrt
+import android.graphics.Color as AndroidColor
 
 @OptIn(DelicateCoroutinesApi::class)
 class MainActivity :
@@ -621,27 +630,61 @@ private const val START_SCREEN_SYSTEMS = "systems"
 /**
  * NeoBandit: the page background, with Background tint as Windows 11's own windows have it: the accent colour's hue in
  * a wide soft area left of the middle, as bright as the rest. The same on the desktop (tintOf() and tintAt() in
- * theme.cpp). A static gradient, so it costs no battery. None on the black theme.
+ * theme.cpp). A picture made once for the page's size, so it costs no battery. None on the black theme.
  */
 @Composable
 internal fun Modifier.tintedBackground(): Modifier {
     val background = MaterialTheme.colorScheme.background
     val most = if (LocalBackgroundTint.current) background.withHueOf(MaterialTheme.colorScheme.primary) else background
-    return drawBehind {
+    var size by remember { mutableStateOf(IntSize.Zero) }
+    // For another size, the last one is there until the new one is made; for other colours, none.
+    val colors = background to most
+    val tint by produceState<Pair<Pair<Color, Color>, ImageBitmap>?>(null, colors, size) {
+        val empty = most == background || size.width == 0 || size.height == 0
+        value = if (empty) null else colors to withContext(Dispatchers.Default) { tintPicture(size, background, most) }
+    }
+    return onSizeChanged { size = it }.drawBehind {
         drawRect(background)
-        if (most == background) return@drawBehind
-        val center = Offset(size.width * 0.34f, size.height * 0.45f)
-        val radius = size.width * 0.6f
-        val stops =
-            Array(TINT_STOPS + 1) {
-                val away = it / TINT_STOPS.toFloat()
-                val much = ((1 - away) / 0.75f).coerceAtMost(1f)
-                away to most.copy(alpha = much * much * (3 - 2 * much))
-            }
-        scale(scaleX = 1f, scaleY = size.height * 1.1f / radius, pivot = center) {
-            drawCircle(Brush.radialGradient(*stops, center = center, radius = radius), radius, center)
+        val picture = tint?.takeIf { it.first == colors }?.second ?: return@drawBehind
+        val whole = IntSize(this.size.width.roundToInt(), this.size.height.roundToInt())
+        drawImage(picture, dstSize = whole, filterQuality = FilterQuality.None)
+    }
+}
+
+/** At half the size, which isn't seen: a quarter of the memory. */
+private fun tintPicture(
+    size: IntSize,
+    from: Color,
+    to: Color,
+): ImageBitmap {
+    val width = (size.width + 1) / 2
+    val height = (size.height + 1) / 2
+    // How much tint there is, by the distance squared to the middle of the area: 1 is its edge.
+    val steps =
+        IntArray(TINT_STEPS + 1) {
+            val much = ((1 - sqrt(it / TINT_STEPS.toFloat())) / 0.75f).coerceAtMost(1f)
+            (much * much * (3 - 2 * much) * TINT_ONE).toInt()
+        }
+    val across = FloatArray(width) { ((it / width.toFloat() - 0.34f) / 0.6f).let { away -> away * away } }
+    val start = from.toArgb()
+    val end = to.toArgb()
+    val red = AndroidColor.red(end) - AndroidColor.red(start)
+    val green = AndroidColor.green(end) - AndroidColor.green(start)
+    val blue = AndroidColor.blue(end) - AndroidColor.blue(start)
+    val pixels = IntArray(width * height)
+    for (y in 0 until height) {
+        val down = ((y / height.toFloat() - 0.45f) / 1.1f).let { it * it }
+        for (x in 0 until width) {
+            val much = steps[((across[x] + down) * TINT_STEPS).toInt().coerceAtMost(TINT_STEPS)]
+            // Less than a step of noise: without it, so few steps so far apart are seen as bands.
+            val noise = ((x * 73856093) xor (y * 19349663)) * -1640531527 ushr 16
+            pixels[y * width + x] = start +
+                ((red * much + noise shr 16) shl 16) +
+                ((green * much + noise shr 16) shl 8) +
+                (blue * much + noise shr 16)
         }
     }
+    return Bitmap.createBitmap(pixels, width, height, Bitmap.Config.ARGB_8888).asImageBitmap()
 }
 
 /** What [accent] has over a gray that's as bright, on this colour. Pale ones tint less. */
@@ -657,7 +700,9 @@ private fun Color.withHueOf(accent: Color): Color {
     return Color(part(red, accent.red), part(green, accent.green), part(blue, accent.blue))
 }
 
-private const val TINT_STOPS = 12
+/** Parts of the tint's distance, and what all of the tint is in [tintPicture]'s whole numbers. */
+private const val TINT_STEPS = 4096
+private const val TINT_ONE = 1 shl 16
 private const val DARK_THEME_TINT = 15 / 255f
 private const val LIGHT_THEME_TINT = 10 / 255f
 private const val PALE_ACCENT = 48 / 255f

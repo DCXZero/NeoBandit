@@ -28,6 +28,7 @@ object SeededColors {
 
     /** More than any colour has. */
     private const val MAX_CHROMA = 200.0
+    private const val SOFT_CHROMA = 56.0
     private const val SECONDARY_CHROMA = 40.0
     private const val TERTIARY_CHROMA = 40.0
     private const val TERTIARY_HUE_SHIFT = 60.0
@@ -48,14 +49,16 @@ object SeededColors {
         scheme(preset.base, dark, maxOf(PRIMARY_CHROMA, chromaOf(preset.base)))
             .withAccents(Color(if (dark) preset.light else preset.dark), Color(if (dark) preset.dark else preset.light))
 
-    /** From the hue of [seed], with the strongest accents of it that can be read. */
+    /** From the hue of [seed], with strong accents that can be read. */
     fun vividScheme(
         seed: Int,
         dark: Boolean,
     ): ColorScheme {
         val hue = Hct.fromInt(seed).hue
         // Each hue is strongest at a tone of its own.
-        val onDark = (62..76 step 2).map { Hct.from(hue, MAX_CHROMA, it.toDouble()) }.maxBy { it.chroma }
+        val strongest = (62..76 step 2).map { Hct.from(hue, MAX_CHROMA, it.toDouble()) }.maxBy { it.chroma }
+        // Softer and a little lighter than that one, which glares on a dark page.
+        val onDark = Hct.from(hue, minOf(strongest.chroma * 0.85, SOFT_CHROMA), strongest.tone + 4)
         val onLight = Hct.from(hue, MAX_CHROMA, 43.0)
         val (accent, other) = if (dark) onDark to onLight else onLight to onDark
         return scheme(seed, dark, VIVID_CHROMA).withAccents(Color(accent.toInt()), Color(other.toInt()))
