@@ -75,8 +75,11 @@ included.
   Google's own page in your browser in the others. NeoBandit never sees your password.
 - **What is kept on your device:** the account's email address and, except in the Google Play version, the
   key Google gives the app to use that folder. Both are deleted when you unlink the account.
-- **What it is used for:** only for syncing your saves. NeoBandit does not use or share data from Google
-  for anything else.
+- **How it is protected:** everything sent to or received from Google is encrypted (HTTPS). On your device,
+  the key is kept in the app's private storage on Android, and in a file of your own user account on
+  Windows and Linux.
+- **What it is used for:** only for syncing your saves. Data from Google is never used for advertising, never
+  sold, never shared with anyone, and never used to develop or train AI or machine learning models.
 - **Turning it off:** unlink the account in the app at any time. In the Google Play version this also
   withdraws NeoBandit's access to your Drive. The other versions only forget the account on that device, so
   that your other devices stay linked: you can withdraw access for all of them at
