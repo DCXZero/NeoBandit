@@ -712,7 +712,7 @@ bigscreen::Where MainWindow::placeShown() const {
     };
     switch (Kind(item->data(KIND_ROLE).toInt())) {
         case Kind::All: break;
-        case Kind::Favorites: on(Shelf::Favorites); break;
+        case Kind::Favorites: place.tab = bigscreen::Tab::Favorites; break;
         case Kind::Recent: on(Shelf::Recent); break;
         case Kind::MostPlayed: on(Shelf::MostPlayed); break;
         case Kind::Discover: on(Shelf::Discover); break;
@@ -730,7 +730,7 @@ void MainWindow::showPlace(const bigscreen::Where& place) {
     const auto group = QString::fromStdString(place.system), game = QString::fromStdString(place.game);
     // Nothing chosen there, such as in the settings: the page stays.
     if (group.isEmpty() && game.isEmpty()) return;
-    const auto kind = !group.isEmpty() ? Kind::Group : place.shelf == Shelf::Favorites ? Kind::Favorites : place.shelf == Shelf::Recent ? Kind::Recent :
+    const auto kind = !group.isEmpty() ? Kind::Group : place.tab == bigscreen::Tab::Favorites || place.shelf == Shelf::Favorites ? Kind::Favorites : place.shelf == Shelf::Recent ? Kind::Recent :
                       place.shelf == Shelf::MostPlayed ? Kind::MostPlayed : place.shelf == Shelf::Discover ? Kind::Discover : Kind::All;
     for (int i = 0; i < sidebar->count(); i++) {
         auto* item = sidebar->item(i);

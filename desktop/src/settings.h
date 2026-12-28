@@ -87,7 +87,7 @@ public:
     int bigScreenView(int place) const { return qBound(0, store.value(QString("app/bigScreenView%1").arg(place), 0).toInt(), 2); }
     void setBigScreenView(int place, int view) { store.setValue(QString("app/bigScreenView%1").arg(place), view); }
     /** A bigscreen::Tab. */
-    int bigScreenTab() const { return qBound(0, store.value("app/bigScreenTab", 0).toInt(), 2); }
+    int bigScreenTab() const { return qBound(0, store.value("app/bigScreenTab", 0).toInt(), 3); }
     void setBigScreenTab(int tab) { store.setValue("app/bigScreenTab", tab); }
     /** Days between checks for updates; 0: never. */
     int updateDays() const { return qMax(0, store.value("app/updateDays", 7).toInt()); }

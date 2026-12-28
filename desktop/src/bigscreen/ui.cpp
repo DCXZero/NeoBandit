@@ -172,6 +172,7 @@ void Ui::setLibrary(Library newLibrary) {
     const auto before = std::exchange(allGames, {});
     for (int i = 0; i < int(library.games.size()); i++) allGames.push_back(i);
     stay(allGrid, before, allGames, old);
+    stay(favoritesGrid, old.favorites, library.favorites, old);
 
     auto oldStrips = std::exchange(strips, {});
     const std::string title = size_t(strip) < oldStrips.size() ? oldStrips[size_t(strip)].title : "";
@@ -319,6 +320,7 @@ std::optional<Place> Ui::place() const {
     switch (tab) {
         case Tab::Home: return Place::Home;
         case Tab::Games: return Place::Games;
+        case Tab::Favorites: return Place::Favorites;
         case Tab::Systems: return system.empty() ? Place::Systems : Place::SystemGames;
         case Tab::Search: return Place::Search;
         default: return std::nullopt;
@@ -328,6 +330,7 @@ std::optional<Place> Ui::place() const {
 Ui::Grid* Ui::gamesGrid() {
     if (tab == Tab::Home) return strips.empty() ? nullptr : &strips[size_t(strip)].grid;
     if (tab == Tab::Games) return &allGrid;
+    if (tab == Tab::Favorites) return &favoritesGrid;
     if (tab == Tab::Systems && !system.empty()) return &systemGrid;
     if (tab == Tab::Search && onResults) return &foundGrid;
     return nullptr;
@@ -336,6 +339,7 @@ Ui::Grid* Ui::gamesGrid() {
 std::vector<int>* Ui::gamesShown() {
     if (tab == Tab::Home) return strips.empty() ? nullptr : &strips[size_t(strip)].games;
     if (tab == Tab::Games) return &allGames;
+    if (tab == Tab::Favorites) return &library.favorites;
     if (tab == Tab::Systems && !system.empty()) return &systemGames;
     if (tab == Tab::Search && onResults) return &found;
     return nullptr;
@@ -485,6 +489,9 @@ void Ui::move(int dx, int dy) {
         case Tab::Games:
             if (!allGrid.move(dx, dy) && dy < 0) onTabs = true;
             break;
+        case Tab::Favorites:
+            if (!favoritesGrid.move(dx, dy) && dy < 0) onTabs = true;
+            break;
         case Tab::Systems: {
             auto& grid = system.empty() ? systemsGrid : systemGrid;
             if (!grid.move(dx, dy) && dy < 0) onTabs = true;
@@ -596,7 +603,7 @@ void Ui::back() {
 }
 
 void Ui::changeTab(int by) {
-    constexpr int TABS = 5;
+    constexpr int TABS = 6;
     // Where the user was before passing by the search.
     if (passing) onTabs = false;
     openTab(Tab((int(tab) + by + TABS) % TABS));
@@ -616,7 +623,7 @@ void Ui::nextView() {
     view = View((int(view) + 1) % kinds);
     followStrip = true;
     for (auto& each : strips) each.grid.follow = true;
-    for (auto* each : {&allGrid, &systemGrid, &systemsGrid, &foundGrid}) each->follow = true;
+    for (auto* each : {&allGrid, &favoritesGrid, &systemGrid, &systemsGrid, &foundGrid}) each->follow = true;
     host.setView(*where, view);
 }
 

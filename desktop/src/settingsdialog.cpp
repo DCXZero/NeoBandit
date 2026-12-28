@@ -302,7 +302,7 @@ QWidget* SettingsDialog::generalPage() {
                                      [this](const QVariant& kind) { settings.setStartScreen(kind.toInt()); }));
     start->add(check(tl("Open last game on launch"), settings.openLastGame(), [this](bool on) { settings.setOpenLastGame(on); }));
     auto* big = new Card(tl("Full screen UI"));
-    big->row(tl("Start screen"), choice({{0, tl("Home")}, {1, tl("All games")}, {2, tl("Systems")}}, settings.bigScreenTab(), [this](const QVariant& tab) { settings.setBigScreenTab(tab.toInt()); }));
+    big->row(tl("Start screen"), choice({{0, tl("Home")}, {1, tl("All games")}, {2, tl("Favorites")}, {3, tl("Systems")}}, settings.bigScreenTab(), [this](const QVariant& tab) { settings.setBigScreenTab(tab.toInt()); }));
     auto* screenshots = new QLineEdit(QDir::toNativeSeparators(settings.screenshots()));
     screenshots->setReadOnly(true);
     auto* open = new QPushButton(tl("Open"));

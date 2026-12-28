@@ -982,19 +982,26 @@ void Ui::drawTextPopup() {
 // Around it all.
 
 void Ui::drawHeader() {
-    static const std::array<std::string, 5> TABS = {tls("Home"), tls("All games"), tls("Systems"), tls("Search"), tls("Settings")};
+    static const std::array<std::string, 6> TABS = {tls("Home"), tls("All games"), tls("Favorites"), tls("Systems"), tls("Search"), tls("Settings")};
+    // For the clock and the battery, whatever they say: the names don't move with them.
+    constexpr float STATUS = 215;
     const float middle = 44;
     float x = MARGIN;
     drawPicture("app", {x, middle - 18, 36, 36});
     x += 54;
     x += drawGlyph(canvas.isMirrored() ? "right_shoulder" : "left_shoulder", x, middle, 28, look.text) + 12;
-    for (int i = 0; i < 5; i++) {
-        const float wide = canvas.widthOf(TABS[size_t(i)], 17, true) + 36;
+    // Closer, and then smaller, where a language's names need it: up to the clock, with the other button after them.
+    float texts = 0;
+    for (const auto& each : TABS) texts += canvas.widthOf(each, 17, true);
+    const float count = float(TABS.size()), most = canvas.width() - MARGIN - STATUS - x - 34, edge = std::clamp((most - texts) / count - 6, 20.0f, 36.0f);
+    const float size = 17 * std::min(1.0f, (most - (edge + 6) * count) / texts);
+    for (int i = 0; i < int(TABS.size()); i++) {
+        const float wide = canvas.widthOf(TABS[size_t(i)], size, true) + edge;
         const Box box {x, middle - 20, wide, 40};
         const bool here = int(tab) == i;
         if (here) canvas.fill(box, look.base, 20);
         if (here && onTabs) canvas.outline(box.grown(5), look.accent, 25, 3);
-        canvas.text(x + wide / 2, middle, TABS[size_t(i)], {.size = 17, .color = here ? look.onBase : look.muted, .bold = true, .side = Side::Center});
+        canvas.text(x + wide / 2, middle, TABS[size_t(i)], {.size = size, .color = here ? look.onBase : look.muted, .bold = true, .side = Side::Center});
         hit(box, nullptr, [this, i] {
             onTabs = false;
             openTab(Tab(i));
@@ -1105,6 +1112,11 @@ void Ui::drawTab() {
         case Tab::Games:
             if (allGames.empty()) drawNoGames(area);
             else drawGames(area, allGrid, allGames, Place::Games, tls("All games"), countOf(allGames.size()));
+            break;
+        case Tab::Favorites:
+            if (allGames.empty()) drawNoGames(area);
+            else if (library.favorites.empty()) drawNothing(area, tls("Nothing here yet."));
+            else drawGames(area, favoritesGrid, library.favorites, Place::Favorites, tls("Favorites"), countOf(library.favorites.size()));
             break;
         case Tab::Systems:
             if (system.empty()) drawSystems(area);

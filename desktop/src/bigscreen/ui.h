@@ -54,9 +54,9 @@ struct Category {
 
 enum class View { Large, Small, List };
 /** Those that remember their view. */
-enum class Place { Home, Games, Systems, SystemGames, Search };
-constexpr size_t PLACES = 5;
-enum class Tab { Home, Games, Systems, Search, Settings };
+enum class Place { Home, Games, Systems, SystemGames, Search, Favorites };
+constexpr size_t PLACES = 6;
+enum class Tab { Home, Games, Favorites, Systems, Search, Settings };
 /** The rows of Home. */
 enum class Shelf { None, Recent, Favorites, MostPlayed, Discover };
 /** What the library shows, to go on from there in the window's UI and back. */
@@ -366,7 +366,7 @@ private:
     Glide homeScroll;
     std::vector<int> allGames, systemGames, found;
     std::string system;
-    Grid allGrid, systemGrid, systemsGrid, foundGrid;
+    Grid allGrid, favoritesGrid, systemGrid, systemsGrid, foundGrid;
     Keyboard searchKeys;
     bool onResults = false;
     int category = 0;

@@ -116,7 +116,7 @@ BigScreen::Page BigScreen::generalPage(Surface on) {
     page.rows.push_back(heading(tl("When the app starts")));
     page.rows.push_back(choice(on, tl("Start in"), {{0, bigScreenStarts()[0]}, {1, bigScreenStarts()[1]}, {2, bigScreenStarts()[2]}}, settings.startBigScreen(),
                                [this](const QVariant& when) { window.settings.setStartBigScreen(when.toInt()); }));
-    page.rows.push_back(choice(on, tl("Start screen"), {{0, tl("Home")}, {1, tl("All games")}, {2, tl("Systems")}}, settings.bigScreenTab(),
+    page.rows.push_back(choice(on, tl("Start screen"), {{0, tl("Home")}, {1, tl("All games")}, {2, tl("Favorites")}, {3, tl("Systems")}}, settings.bigScreenTab(),
                                [this](const QVariant& tab) { window.settings.setBigScreenTab(tab.toInt()); }));
     page.rows.push_back(toggle(on, tl("Open last game on launch"), settings.openLastGame(), [this](bool now) { window.settings.setOpenLastGame(now); }));
 
