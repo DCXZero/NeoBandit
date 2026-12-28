@@ -829,7 +829,13 @@ QWidget* SettingsDialog::biosPage() {
     biosTree->setSelectionMode(QAbstractItemView::NoSelection);
     // Each as wide as what it has.
     biosTree->header()->setStretchLastSection(false);
-    for (int column = 0; column < 4; column++) biosTree->header()->setSectionResizeMode(column, QHeaderView::ResizeToContents);
+    for (int column = 0; column < 3; column++) biosTree->header()->setSectionResizeMode(column, QHeaderView::ResizeToContents);
+    // Checks aren't counted: always as wide as the longest text, with the space that theme.cpp gives it.
+    int widest = 0;
+    using enum BiosFile::State;
+    for (const auto state : {Found, Required, Recommended, Optional}) widest = std::max(widest, biosTree->fontMetrics().horizontalAdvance(BiosFile {{}, {}, {}, state}.stateName()));
+    biosTree->header()->setSectionResizeMode(3, QHeaderView::Fixed);
+    biosTree->header()->resizeSection(3, widest + 40);
     layout->addWidget(biosTree, 1);
     auto* open = new QPushButton(tl("Open the BIOS folder"));
     connect(open, &QPushButton::clicked, this, [this] { QDesktopServices::openUrl(QUrl::fromLocalFile(QString::fromStdString(data.bios()))); });
