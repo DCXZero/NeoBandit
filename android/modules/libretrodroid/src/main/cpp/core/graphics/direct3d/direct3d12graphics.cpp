@@ -217,7 +217,9 @@ std::unique_ptr<Picture> Direct3D12Graphics::createTarget(unsigned width, unsign
 
 ComPtr<ID3D12Device> Direct3D12Graphics::makeDevice(IDXGIFactory2& factory, const Direct3DWindow& window) {
     static const auto create = systemFunction<PFN_D3D12_CREATE_DEVICE>(L"d3d12.dll", "D3D12CreateDevice");
-    if (window.checked) {
+    // Once: turned on again, it would take away the devices that there are.
+    static bool checking = false;
+    if (window.checked && !std::exchange(checking, true)) {
         ComPtr<ID3D12Debug> checks;
         const auto get = systemFunction<PFN_D3D12_GET_DEBUG_INTERFACE>(L"d3d12.dll", "D3D12GetDebugInterface");
         if (SUCCEEDED(get(IID_PPV_ARGS(&checks)))) checks->EnableDebugLayer();

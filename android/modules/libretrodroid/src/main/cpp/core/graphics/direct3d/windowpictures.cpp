@@ -143,12 +143,12 @@ void WindowPictures::resize(unsigned width, unsigned height) {
 HRESULT WindowPictures::show(bool vsync) {
     // Those that nobody waited for are counted too, and the first one is free.
     if (vsync && !waited && taken != nullptr) while (WaitForSingleObject(taken, 0) == WAIT_OBJECT_0) {}
-    waited = vsync;
     const auto result = chain->Present(vsync ? 1 : 0, !vsync && (flags & DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING) != 0 ? DXGI_PRESENT_ALLOW_TEARING : 0);
     // Not forever: a hidden window may not be shown again.
     constexpr DWORD MOST = 100;
+    waited = false;
     if (result == DXGI_STATUS_OCCLUDED) Sleep(10);
-    else if (vsync && SUCCEEDED(result) && taken != nullptr) WaitForSingleObject(taken, MOST);
+    else if (vsync && SUCCEEDED(result) && taken != nullptr) waited = WaitForSingleObject(taken, MOST) == WAIT_OBJECT_0;
     return result;
 }
 
