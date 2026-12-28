@@ -28,7 +28,7 @@ constexpr float MENU_HEADER = 102, MENU_TOP = 20, MENU_SIDE = 400, MENU_WIDE = 8
 constexpr float LEAST_SCALE = 1.13f;
 /** In a warning's box: around its text, and its picture with the space after it. */
 constexpr float WARNING_EDGE = 14, WARNING_ICON = 32;
-/** Of a dialog's picture, beside its texts. */
+/** Of a dialog: the band with its picture and title, and the icons of its buttons. */
 constexpr float BAND = 148, BUTTON_ICON = 20, BUTTON_ICON_SPACE = 28;
 /** Under a tile: its game's name and system. */
 constexpr float TEXTS = 46;

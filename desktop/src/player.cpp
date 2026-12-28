@@ -42,6 +42,8 @@ namespace {
 constexpr int PREVIEW_SIZE = 400;
 constexpr std::chrono::seconds MESSAGE_TIME {3}, HINT_TIME {12};
 
+/** With the library on the screen. */
+constexpr std::chrono::minutes VULKAN_KEPT {2};
 /** How often, and every how many milliseconds, a crashed driver is asked whether it's back. */
 constexpr int CRASH_TRIES = 10, CRASH_WAIT = 500;
 constexpr const char* GRAPHICS_LOST = later("The graphics card's driver stopped working, so the game was closed.\n"
@@ -527,6 +529,8 @@ void Player::run() {
         handleGamepads();
         if (!session) {
             if (ui) runBigScreen();
+            // A laptop's graphics card can't sleep with it.
+            else if (vulkan && steady_clock::now() - lastPresent > VULKAN_KEPT) vulkan.reset();
             continue;
         }
         if (bigScreenShown()) updateStatus();
@@ -746,8 +750,9 @@ void Player::doOpen(const Launch& launch) {
 }
 
 std::shared_ptr<const libretrodroid::VulkanWindow> Player::vulkanScreen(GraphicsApi api, const std::string& card) {
-    if (std::exchange(chosenCard, card) != card) vulkanHere.reset();
-    if (api == GraphicsApi::OpenGL) vulkan.reset();
+    const bool another = std::exchange(chosenCard, card) != card;
+    if (another) vulkanHere.reset();
+    if (another || api == GraphicsApi::OpenGL) vulkan.reset();
     const bool automatic = api == GraphicsApi::Automatic;
     const auto fits = [&] { return !vulkanHere->name.empty() && (!automatic || vulkanHere->good); };
     if (api == GraphicsApi::OpenGL || (vulkanHere && !fits()) || (automatic && !vulkanStarts.begin())) return nullptr;
