@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -28,12 +29,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import com.swordfish.lemuroid.R
@@ -105,40 +110,68 @@ internal fun FramerateCounter(
             Modifier
                 .background(PANEL_COLOR, RoundedCornerShape(6.dp))
                 .padding(horizontal = 8.dp, vertical = 5.dp)
-        if (detailed) {
-            DetailedTable(screenFps, speedPercent, stats, textStyle, panel)
-        } else {
-            Text(text = simpleText(screenFps, speedPercent), style = textStyle, modifier = panel)
+        val columns = rememberColumns(textStyle)
+        Column(modifier = panel.width(IntrinsicSize.Max)) {
+            val color = speedColor(speedPercent)
+            TableRow(
+                "FPS",
+                textStyle,
+                columns,
+                single = !detailed,
+            ) { withStyle(SpanStyle(color = color)) { append("$screenFps") } }
+            TableRow(stringResource(R.string.performance_speed), textStyle, columns, single = !detailed) {
+                withStyle(SpanStyle(color = color)) { append("$speedPercent") }
+                withStyle(UNIT) { append("%") }
+            }
+            if (detailed) DeviceRows(stats, textStyle, columns)
         }
     }
 }
 
-/** "60 FPS  100%", the numbers coloured by the game's speed. */
-private fun simpleText(
-    screenFps: Int,
-    speedPercent: Int,
-): AnnotatedString {
-    val color = speedColor(speedPercent)
-    return buildAnnotatedString {
-        withStyle(SpanStyle(color = color)) { append("$screenFps") }
-        withStyle(LABEL) { append(" FPS  ") }
-        withStyle(SpanStyle(color = color)) { append("$speedPercent") }
-        withStyle(UNIT) { append("%") }
+/** Widths for the widest values, so that the panel keeps its size as they change. */
+private class Columns(
+    val usage: Dp,
+    val temperature: Dp,
+    val throttling: Dp,
+)
+
+@Composable
+private fun rememberColumns(textStyle: TextStyle): Columns {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val na = stringResource(R.string.performance_na)
+    val yes = stringResource(R.string.performance_yes)
+    val no = stringResource(R.string.performance_no)
+    return remember(measurer, density, textStyle, na, yes, no) {
+        fun widest(vararg values: AnnotatedString) =
+            with(density) { values.maxOf { measurer.measure(it, textStyle, softWrap = false).size.width }.toDp() }
+
+        fun value(
+            number: String,
+            unit: String,
+        ) = buildAnnotatedString {
+            append(number)
+            withStyle(UNIT) { append(unit) }
+        }
+        val missing = AnnotatedString(na)
+        Columns(
+            // Fast-forward goes past 1000%.
+            usage = widest(value("0000", "%"), value("~100", "%"), missing),
+            temperature = widest(value("100", "°C"), missing),
+            throttling = widest(AnnotatedString(yes), AnnotatedString(no), missing),
+        )
     }
 }
 
 @Composable
-private fun DetailedTable(
-    screenFps: Int,
-    speedPercent: Int,
+private fun DeviceRows(
     stats: PerformanceStats.Sample?,
     textStyle: TextStyle,
-    modifier: Modifier,
+    columns: Columns,
 ) {
     val na = stringResource(R.string.performance_na)
     val yes = stringResource(R.string.performance_yes)
     val no = stringResource(R.string.performance_no)
-    val speedColor = speedColor(speedPercent)
 
     fun AnnotatedString.Builder.number(
         value: Float?,
@@ -154,40 +187,40 @@ private fun DetailedTable(
         withStyle(UNIT) { append(unit) }
     }
 
-    fun AnnotatedString.Builder.separator() = withStyle(LABEL) { append("  ") }
-
-    Column(modifier = modifier.width(IntrinsicSize.Max)) {
-        TableRow("FPS", textStyle) { withStyle(SpanStyle(color = speedColor)) { append("$screenFps") } }
-        TableRow(stringResource(R.string.performance_speed), textStyle) {
-            withStyle(SpanStyle(color = speedColor)) { append("$speedPercent") }
-            withStyle(UNIT) { append("%") }
-        }
-        Separator()
-        TableRow("CPU", textStyle) {
-            number(stats?.appCpu, "%", usageColor(stats?.appCpu))
-            separator()
-            number(stats?.cpuTemp, "°C", temperatureColor(stats?.cpuTemp))
-        }
-        TableRow("GPU", textStyle) {
-            // "~": estimated from the GPU's clock speed (the device has no load file apps can read).
-            number(
-                stats?.gpuUsage,
-                "%",
-                usageColor(stats?.gpuUsage),
-                prefix = if (stats?.gpuUsageEstimated == true) "~" else "",
-            )
-            separator()
-            number(stats?.gpuTemp, "°C", temperatureColor(stats?.gpuTemp))
-        }
-        TableRow("RAM", textStyle)
-        TableRow("  " + stringResource(R.string.performance_app), textStyle) {
-            number(stats?.appRam, "%", usageColor(stats?.appRam))
-        }
-        TableRow("  " + stringResource(R.string.performance_device), textStyle) {
-            number(stats?.deviceRam, "%", usageColor(stats?.deviceRam))
-        }
-        Separator()
-        TableRow(stringResource(R.string.performance_throttling), textStyle) {
+    Separator()
+    TableRow(
+        "CPU",
+        textStyle,
+        columns,
+        temperature = { number(stats?.cpuTemp, "°C", temperatureColor(stats?.cpuTemp)) },
+    ) {
+        number(stats?.appCpu, "%", usageColor(stats?.appCpu))
+    }
+    TableRow(
+        "GPU",
+        textStyle,
+        columns,
+        temperature = { number(stats?.gpuTemp, "°C", temperatureColor(stats?.gpuTemp)) },
+    ) {
+        // "~": estimated from the GPU's clock speed (the device has no load file apps can read).
+        number(
+            stats?.gpuUsage,
+            "%",
+            usageColor(stats?.gpuUsage),
+            prefix = if (stats?.gpuUsageEstimated == true) "~" else "",
+        )
+    }
+    TableRow("RAM", textStyle, columns)
+    TableRow("  " + stringResource(R.string.performance_app), textStyle, columns) {
+        number(stats?.appRam, "%", usageColor(stats?.appRam))
+    }
+    TableRow("  " + stringResource(R.string.performance_device), textStyle, columns) {
+        number(stats?.deviceRam, "%", usageColor(stats?.deviceRam))
+    }
+    Separator()
+    Row(modifier = Modifier.fillMaxWidth()) {
+        Label(stringResource(R.string.performance_throttling), textStyle)
+        Value(textStyle, columns.throttling) {
             when (stats?.throttling) {
                 null -> withStyle(GREYED) { append(na) }
                 true -> withStyle(SpanStyle(color = RED)) { append(yes) }
@@ -197,19 +230,41 @@ private fun DetailedTable(
     }
 }
 
-/** A table line: the dim label on the left, the values on the right. */
+/** A table line: the dim label on the left, then usage and temperature, each in its column. [single]: only the first. */
 @Composable
 private fun TableRow(
     label: String,
     textStyle: TextStyle,
-    values: AnnotatedString.Builder.() -> Unit = {},
+    columns: Columns,
+    single: Boolean = false,
+    temperature: AnnotatedString.Builder.() -> Unit = {},
+    usage: AnnotatedString.Builder.() -> Unit = {},
 ) {
-    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(text = label, style = textStyle.merge(LABEL.toTextStyle()))
-        Spacer(modifier = Modifier.weight(1f))
-        Text(text = buildAnnotatedString(values), style = textStyle, modifier = Modifier.padding(start = 12.dp))
+    Row(modifier = Modifier.fillMaxWidth()) {
+        Label(label, textStyle)
+        Value(textStyle, columns.usage, usage)
+        if (!single) Value(textStyle, columns.temperature, temperature)
     }
 }
+
+@Composable
+private fun RowScope.Label(
+    text: String,
+    textStyle: TextStyle,
+) = Text(text = text, style = textStyle.merge(LABEL.toTextStyle()), softWrap = false, modifier = Modifier.weight(1f))
+
+@Composable
+private fun Value(
+    textStyle: TextStyle,
+    width: Dp,
+    text: AnnotatedString.Builder.() -> Unit,
+) = Text(
+    text = buildAnnotatedString(text),
+    style = textStyle,
+    textAlign = TextAlign.End,
+    softWrap = false,
+    modifier = Modifier.padding(start = 8.dp).widthIn(min = width),
+)
 
 @Composable
 private fun Separator() {

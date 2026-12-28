@@ -4,6 +4,7 @@
 
 #include <QAbstractTextDocumentLayout>
 #include <QFont>
+#include <QFontMetrics>
 #include <QImage>
 #include <QPainter>
 #include <QTextDocument>
@@ -26,8 +27,18 @@ QImage Overlay::drawn(const Notice& notice, int fontSize) {
     QTextDocument document;
     document.setDefaultFont(font);
     document.setDocumentMargin(0);
-    if (table) document.setHtml(QString::fromStdString(notice.text));
-    else document.setPlainText(QString::fromStdString(notice.text));
+    if (table) {
+        // A width given as {text} is that text's.
+        auto html = QString::fromStdString(notice.text);
+        for (auto start = html.indexOf('{'); start >= 0; start = html.indexOf('{', start)) {
+            const auto length = html.indexOf('}', start) - start + 1;
+            if (length <= 0) break;
+            html.replace(start, length, QString::number(QFontMetrics(font).horizontalAdvance(html.mid(start + 1, length - 2))));
+        }
+        document.setHtml(html);
+    } else {
+        document.setPlainText(QString::fromStdString(notice.text));
+    }
     const int textWidth = int(std::ceil(document.size().width())), textHeight = int(std::ceil(document.size().height()));
     const int side = table ? fontSize / 2 : fontSize * 7 / 10, above = table ? fontSize / 4 : fontSize / 2;
     const int iconSize = notice.icon.empty() ? 0 : fontSize * 13 / 10, gap = iconSize > 0 && textWidth > 0 ? fontSize / 2 : 0;

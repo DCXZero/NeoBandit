@@ -1143,8 +1143,6 @@ std::string Player::fpsText(double seconds, uint32_t emulated, uint32_t pictures
     const auto speed = gameFps > 0 ? std::lround(emulated / seconds / gameFps * 100) : 0;
     const auto* speedColor = speed >= 95 ? GREEN : speed >= 80 ? YELLOW : RED;
     const auto fpsNumber = colored(std::to_string(fps), speedColor), speedNumber = colored(std::to_string(speed), speedColor) + colored("%", DIM);
-    if (play.fps == PlaySettings::Fps::Simple) return fpsNumber + colored(" FPS&nbsp;&nbsp;", DIM) + speedNumber;
-
     const auto load = stats.latest();
     const auto number = [&](const std::optional<float>& value, const char* unit, float high, float tooHigh) {
         if (!value) return std::string();
@@ -1154,20 +1152,26 @@ std::string Player::fpsText(double seconds, uint32_t emulated, uint32_t pictures
         if (!value) return std::string();
         return colored(std::to_string(std::lround(*value)) + "\u00b0C", *value < warm ? GREEN : *value < hot ? YELLOW : *value < tooHot ? ORANGE : RED);
     };
-    // As on Android: the names on the left, the values on the right.
+    // As on Android: the names on the left, then the values, each kind in a column with room for the widest
+    // (fast-forward goes past 1000%), so that the panel keeps its size as they change.
+    const bool detailed = play.fps == PlaySettings::Fps::Detailed, temperatures = detailed && (load.cpuTemperature || load.gpuTemperature);
+    const auto cell = [](const char* widest, const std::string& value) {
+        return "<td width=\"{" + std::string(widest) + "}\" align=\"right\">" + value + "</td>";
+    };
     std::string table = "<table cellspacing=\"0\" cellpadding=\"0\">";
     const auto row = [&](const char* name, const std::string& first, const std::string& second = {}) {
         if (first.empty() && second.empty()) return;
-        const auto* space = first.empty() || second.empty() ? "" : "&nbsp;&nbsp;&nbsp;";
-        table += "<tr><td>" + colored(name, DIM) + "&nbsp;&nbsp;&nbsp;</td><td align=\"right\">" + first + space + second + "</td></tr>";
+        table += "<tr><td>" + colored(name, DIM) + "&nbsp;&nbsp;</td>" + cell("0000%", first) + (temperatures ? cell("00100\u00b0C", second) : "") + "</tr>";
     };
     row("FPS", fpsNumber);
     row(tls("Speed").c_str(), speedNumber);
-    row("CPU", number(load.cpu, "%", 75, 90), degrees(load.cpuTemperature, 70, 85, 95));
-    row("GPU", number(load.gpu, "%", 75, 90), degrees(load.gpuTemperature, 65, 80, 90));
-    if (load.appMemory || load.allMemory) row("RAM", "&nbsp;");
-    row(("&nbsp;&nbsp;" + tls("App")).c_str(), number(load.appMemory, "%", 75, 90));
-    row(("&nbsp;&nbsp;" + tls("Device")).c_str(), number(load.allMemory, "%", 75, 90));
+    if (detailed) {
+        row("CPU", number(load.cpu, "%", 75, 90), degrees(load.cpuTemperature, 70, 85, 95));
+        row("GPU", number(load.gpu, "%", 75, 90), degrees(load.gpuTemperature, 65, 80, 90));
+        if (load.appMemory || load.allMemory) row("RAM", "&nbsp;");
+        row(("&nbsp;&nbsp;" + tls("App")).c_str(), number(load.appMemory, "%", 75, 90));
+        row(("&nbsp;&nbsp;" + tls("Device")).c_str(), number(load.allMemory, "%", 75, 90));
+    }
     return table + "</table>";
 }
 
