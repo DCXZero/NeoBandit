@@ -3,6 +3,8 @@ description: Free and open-source multi-system game emulator. No ads, no trackin
 defaults:
   - scope: {path: ""}
     values: {layout: default}
+  - scope: {path: wiki}
+    values: {layout: wiki}
 # The Play Console notes stay in the repo.
 exclude:
   - play-console.md

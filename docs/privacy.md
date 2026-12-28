@@ -8,7 +8,7 @@ text: true
 
 # Privacy policy
 
-_Last updated: 23 December 2026_
+_Last updated: 28 December 2026_
 
 NeoBandit is a free, open-source emulator for Android, Android TV, Windows and Linux. It has no ads, no
 analytics and no tracking, and its developer does not collect, store or share any personal data. This
@@ -31,8 +31,8 @@ Your games, saves, save states, BIOS files, covers, cheats and settings stay on 
   Android may keep NeoBandit's settings and games list, but not your games, saves or Google sign-in, in
   your Google account.
 - **Windows and Linux:** in the NeoBandit folder in your Documents, and in the app's local data folder
-  (AppData\Local\NeoBandit on Windows) for covers, the games list and a log of what the app did. The log
-  is never sent anywhere. NeoBandit also reads the games folders you add, and saves screenshots to your
+  (AppData\Local\NeoBandit on Windows) for covers, the games list and logs of what the app did. The
+  logs are never sent anywhere. NeoBandit also reads the games folders you add, and saves screenshots to your
   Pictures folder or the one you choose.
 
 ## Internet connections
@@ -49,6 +49,8 @@ NeoBandit connects to the internet only for these things:
   FinalBurn Neo cheat databases on GitHub, based on the game's name. The button that looks for more cheats
   opens your browser at gamehacking.org, or at a DuckDuckGo search for it, with the game's name or
   checksum in the address.
+- **Games that go online.** A few Nintendo DS and Dreamcast games have online features of their own. If you
+  use them, the emulator connects to the servers the game asks for, which are run by other people.
 - **Google Drive save sync (optional, off until you link an account).** See below.
 - **Update check (not in the Google Play version).** As often as you choose in Settings, or never,
   NeoBandit asks GitHub for the latest release. On Android, if you choose to update, it downloads the new
@@ -94,7 +96,7 @@ stores is on your device or in your own Google Drive, and you can delete it your
 - **On Android:** delete the NeoBandit folder (saves, states, covers), and uninstall the app or
   clear its data in Android Settings > Apps > NeoBandit > Storage.
 - **On Windows and Linux:** File > Open the NeoBandit folder shows where your files are. Delete that
-  folder, the app's local data folder (AppData\Local\NeoBandit on Windows, ~/.local/share/NeoBandit on
+  folder and, unless the Windows installer's uninstaller already did, the app's local data folder (AppData\Local\NeoBandit on Windows, ~/.local/share/NeoBandit on
   Linux) and the app itself.
 - **In Google Drive (save sync):** unlink the account in the app, then open
   [Google Drive](https://drive.google.com) > Settings > Manage apps > NeoBandit > Options >

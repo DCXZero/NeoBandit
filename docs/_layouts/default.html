@@ -18,7 +18,7 @@
   <div class="wrap">
     <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/icon-192.png' | relative_url }}" alt="" width="34" height="34">NeoBandit</a>
     <nav>
-      {% assign links = "Features,Systems,FAQ" | split: "," %}{% for link in links %}{% capture url %}/{{ link | downcase }}/{% endcapture %}<a href="{{ url | relative_url }}"{% if page.url == url %} aria-current="page"{% endif %}>{{ link }}</a>
+      {% assign links = "Features,Systems,Wiki,FAQ" | split: "," %}{% for link in links %}{% capture url %}/{{ link | downcase }}/{% endcapture %}<a href="{{ url | relative_url }}"{% if page.url contains url %} aria-current="page"{% endif %}>{{ link }}</a>
       {% endfor %}<a href="https://github.com/DCXZero/NeoBandit">GitHub</a>
     </nav>
     <a class="btn btn-primary btn-sm" href="{{ '/download/' | relative_url }}">Download</a>
@@ -36,7 +36,7 @@
         <a class="brand" href="{{ '/' | relative_url }}" style="margin-bottom:12px"><img src="{{ '/assets/icon-192.png' | relative_url }}" alt="" width="34" height="34">NeoBandit</a>
         <p style="margin:0">Free and open-source, by <a href="https://dcxzero.github.io/" style="display:inline">DCXZero</a>.</p>
       </div>
-      <div><h4>App</h4><a href="{{ '/features/' | relative_url }}">Features</a><a href="{{ '/systems/' | relative_url }}">Systems</a><a href="{{ '/download/' | relative_url }}">Download</a><a href="{{ '/faq/' | relative_url }}">FAQ</a></div>
+      <div><h4>App</h4><a href="{{ '/features/' | relative_url }}">Features</a><a href="{{ '/systems/' | relative_url }}">Systems</a><a href="{{ '/download/' | relative_url }}">Download</a><a href="{{ '/wiki/' | relative_url }}">Wiki</a><a href="{{ '/faq/' | relative_url }}">FAQ</a></div>
       <div><h4>Project</h4><a href="https://github.com/DCXZero/NeoBandit">GitHub</a><a href="https://github.com/DCXZero/NeoBandit/issues">Report a problem</a><a href="https://ko-fi.com/dcxzero">Support on Ko-fi</a></div>
       <div><h4>Legal</h4><a href="{{ '/privacy/' | relative_url }}">Privacy policy</a><a href="https://github.com/DCXZero/NeoBandit/blob/master/COPYING">License (GPL-3.0)</a></div>
     </div>
