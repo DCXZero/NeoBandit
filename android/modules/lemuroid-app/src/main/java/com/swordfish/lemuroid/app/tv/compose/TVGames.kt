@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -55,9 +56,11 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -77,6 +80,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -84,6 +88,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
 import androidx.paging.LoadState
@@ -115,11 +120,13 @@ import com.swordfish.lemuroid.lib.library.db.entity.Game
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.launch
 import androidx.compose.material3.OutlinedTextField as M3OutlinedTextField
 import androidx.compose.material3.Text as M3Text
 
@@ -781,10 +788,46 @@ private fun GamesList(
     val state = rememberLazyListState(initialFirstVisibleItemIndex = startAt)
     // The big cover follows the focus: the next few games' covers are loaded ahead, at its size.
     PrefetchCovers(games, big = true) { focusedIndex }
+
+    // Left and right skip a page. The game they go to takes the focus once it's there.
+    val scope = rememberCoroutineScope()
+    val forward = if (LocalLayoutDirection.current == LayoutDirection.Rtl) Key.DirectionLeft else Key.DirectionRight
+    val pageGame = remember { FocusRequester() }
+    var pageTo by remember(games) { mutableStateOf<Int?>(null) }
+    var skipping by remember { mutableStateOf<Job?>(null) }
+
+    fun skipPage(by: Int): Boolean {
+        // A held button goes on from the game that is still to take the focus.
+        val from = pageTo?.takeIf { skipping?.isActive == true } ?: focusedIndex
+        val to = (from + by * state.rowsInPage()).coerceIn(0, (games.itemCount - 1).coerceAtLeast(0))
+        if (to == from) return false
+        skipping?.cancel()
+        pageTo = to
+        skipping =
+            scope.launch {
+                val first = (state.firstVisibleItemIndex + to - from).coerceAtLeast(0)
+                state.scrollToItem(first, state.firstVisibleItemScrollOffset)
+                repeat(FIRST_GAME_FOCUS_TRIES) {
+                    withFrameNanos {}
+                    if (pageGame.tryFocus()) return@launch
+                    delay(FIRST_GAME_FOCUS_DELAY_MS)
+                }
+            }
+        return true
+    }
     Row(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             state = state,
-            modifier = Modifier.weight(1f).fillMaxHeight().focusRestorer(startGame),
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .onPreviewKeyEvent { event ->
+                        val sideways = event.key == Key.DirectionLeft || event.key == Key.DirectionRight
+                        if (!sideways || event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                        // At the end another press leaves the list, for the view button; not a held one.
+                        skipPage(if (event.key == forward) 1 else -1) || event.nativeKeyEvent.repeatCount > 0
+                    }.focusRestorer(startGame),
             contentPadding = PaddingValues(start = PAGE_MARGIN - 8.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
@@ -805,7 +848,10 @@ private fun GamesList(
                     supporting = systemName(context, game),
                     onClick = { callbacks.onGame(game) },
                     onLongClick = { callbacks.onOptions(game) },
-                    modifier = if (index == startAt) Modifier.focusRequester(startGame) else Modifier,
+                    modifier =
+                        Modifier
+                            .then(if (index == startAt) Modifier.focusRequester(startGame) else Modifier)
+                            .then(if (index == pageTo) Modifier.focusRequester(pageGame) else Modifier),
                     interactionSource = interaction,
                 )
             }
@@ -853,6 +899,13 @@ private fun GamesList(
             }
         }
     }
+}
+
+/** How many rows a page skips: one less than those that show, so the last one is still there after it. */
+private fun LazyListState.rowsInPage(): Int {
+    val area = layoutInfo
+    val whole = area.visibleItemsInfo.count { it.offset >= 0 && it.offset + it.size <= area.viewportEndOffset }
+    return (whole - 1).coerceAtLeast(1)
 }
 
 /** Covers of the games just below the screen are loaded ahead, so they show at once when scrolled to. */
