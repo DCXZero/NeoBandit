@@ -151,21 +151,27 @@ void Canvas::blend(const Box& box, Color first, Color last, float round) {
     ImGui::ShadeVertsLinearColorGradientKeepAlpha(list, start, list->VtxBuffer.Size, corner(placeOf(box), pixels), otherCorner(placeOf(box), pixels), first, last);
 }
 
-void Canvas::glow(float x, float y, float wide, float high, Color color) {
-    constexpr int PARTS = 64;
-    x = placeOf(x, 0);
+void Canvas::background(Color color, Color most, float (*much)(float x, float y)) {
+    constexpr int ACROSS = 48, DOWN = 27;
     const ImVec2 point = list->_Data->TexUvWhitePixel;
-    list->PrimReserve(PARTS * 3, PARTS + 1);
+    list->PrimReserve(ACROSS * DOWN * 6, (ACROSS + 1) * (DOWN + 1));
     const auto first = ImDrawIdx(list->_VtxCurrentIdx);
-    list->PrimWriteVtx({x * pixels, y * pixels}, point, color);
-    for (int i = 0; i < PARTS; i++) {
-        const float turn = float(i) / PARTS * 6.2831853f;
-        list->PrimWriteVtx({(x + std::cos(turn) * wide) * pixels, (y + std::sin(turn) * high) * pixels}, point, faded(color, 0));
+    for (int row = 0; row <= DOWN; row++) {
+        for (int column = 0; column <= ACROSS; column++) {
+            const float x = float(column) / ACROSS, y = float(row) / DOWN, part = much(x, y);
+            Color mixed = color & 0xff000000;
+            for (const int shift : {0, 8, 16}) {
+                const float from = float(color >> shift & 0xff), to = float(most >> shift & 0xff);
+                mixed |= uint32_t(from + (to - from) * part + 0.5f) << shift;
+            }
+            list->PrimWriteVtx({x * width() * pixels, y * height() * pixels}, point, mixed);
+        }
     }
-    for (int i = 0; i < PARTS; i++) {
-        list->PrimWriteIdx(first);
-        list->PrimWriteIdx(ImDrawIdx(first + 1 + i));
-        list->PrimWriteIdx(ImDrawIdx(first + 1 + (i + 1) % PARTS));
+    for (int row = 0; row < DOWN; row++) {
+        for (int column = 0; column < ACROSS; column++) {
+            const int corner = first + row * (ACROSS + 1) + column;
+            for (const int each : {0, 1, ACROSS + 2, 0, ACROSS + 2, ACROSS + 1}) list->PrimWriteIdx(ImDrawIdx(corner + each));
+        }
     }
 }
 

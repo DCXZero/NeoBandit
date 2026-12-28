@@ -78,7 +78,7 @@ import androidx.tv.material3.Text
 import androidx.tv.material3.darkColorScheme
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
-import com.swordfish.lemuroid.app.mobile.feature.main.softCornerLight
+import com.swordfish.lemuroid.app.mobile.feature.main.tintedBackground
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalDarkTheme
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_LIGHT
@@ -358,7 +358,7 @@ private fun TVContent(
             modifier =
                 Modifier
                     .fillMaxSize()
-                    .softCornerLight()
+                    .tintedBackground()
                     .onPreviewKeyEvent { event ->
                         buttons = buttonsOf(event.nativeKeyEvent) ?: buttons
                         if (event.key !in GAMEPAD_BUTTONS) return@onPreviewKeyEvent false

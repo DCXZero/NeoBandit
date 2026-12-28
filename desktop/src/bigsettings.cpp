@@ -837,12 +837,13 @@ BigScreen::Page BigScreen::aboutPage(Surface on) {
 BigScreen::Page BigScreen::aboutApp() {
     Page page {.title = "NeoBandit", .subtitle = versionLine().toStdString(), .picture = "app", .dialog = true};
     page.rows.push_back(note(text("about_description")));
+    page.rows.back().strong = true;
     page.rows.push_back(note(text("about_free")));
     page.rows.push_back(note(text("about_disclaimer")));
-    page.rows.push_back(action(text("about_website"), [] { QDesktopServices::openUrl(QUrl(WEBSITE)); }));
-    page.rows.push_back(action("GitHub", [] { QDesktopServices::openUrl(QUrl(PROJECT_PAGE)); }));
-    page.rows.push_back(action(tl("Credits"), [this] { open(Surface::Popup, [this] { return creditsPage(); }); }));
-    page.rows.push_back(action(tl("License"), [this] { open(Surface::Popup, [this] { return licensePage(); }); }));
+    page.rows.push_back(action(text("about_website"), [] { QDesktopServices::openUrl(QUrl(WEBSITE)); }, "website"));
+    page.rows.push_back(action("GitHub", [] { QDesktopServices::openUrl(QUrl(PROJECT_PAGE)); }, "source"));
+    page.rows.push_back(action(tl("Credits"), [this] { open(Surface::Popup, [this] { return creditsPage(); }); }, "credits"));
+    page.rows.push_back(action(tl("License"), [this] { open(Surface::Popup, [this] { return licensePage(); }); }, "license"));
     return page;
 }
 

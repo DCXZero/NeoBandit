@@ -67,11 +67,14 @@ private fun AppColors(
     val colors =
         when {
             pureBlack -> baseColors.pureBlack()
-            tint -> baseColors
+
+            // White has no room for a tint that's as bright.
+            tint && !darkTheme -> baseColors.plainBackground(darkTheme).copy(background = TINTED_WHITE)
+
             else -> baseColors.plainBackground(darkTheme)
         }
 
-    // NeoBandit: standard Material 3 colours (the main screens add soft light in two corners).
+    // NeoBandit: standard Material 3 colours (the main screens add the Background tint).
     // Switching theme, app color or pure black fades the colours instead of jumping.
     MaterialTheme(colorScheme = animateColorScheme(colors)) {
         CompositionLocalProvider(
@@ -157,6 +160,7 @@ fun appColorScheme(
 }
 
 private const val MIN_VIVID_SEED_CHROMA = 6.0
+private val TINTED_WHITE = Color(0xFFF4F4F4)
 
 /** NeoBandit: true when the app shows its dark theme (from the Theme setting or the system). */
 val LocalDarkTheme = staticCompositionLocalOf { true }
@@ -164,7 +168,7 @@ val LocalDarkTheme = staticCompositionLocalOf { true }
 /** NeoBandit: true when the pure black theme is showing. */
 val LocalPureBlack = staticCompositionLocalOf { false }
 
-/** NeoBandit: true when the background has the accent colour's soft light (never on pure black). */
+/** NeoBandit: true when the background has the accent colour's hue (never on pure black). */
 val LocalBackgroundTint = staticCompositionLocalOf { false }
 
 /** NeoBandit: every colour of [target], animated when it changes (theme switches). */

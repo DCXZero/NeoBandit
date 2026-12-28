@@ -87,8 +87,8 @@ public:
     void across(const Box& box, Color left, float rightOpacity, float round);
     /** From its top left corner to the other one; as solid as [first] everywhere. */
     void blend(const Box& box, Color first, Color last, float round);
-    /** Fades away from its middle. */
-    void glow(float x, float y, float wide, float high, Color color);
+    /** The whole screen, from [color] to [most] by what [much] says of each place (0 to 1 across and down). As solid as [color] everywhere. */
+    void background(Color color, Color most, float (*much)(float x, float y));
     void circle(float x, float y, float radius, Color color);
     /** Of any form. [points]: from the corner of [place], and [size] times bigger. Never mirrored, as what pictures have in them. */
     void shape(const Box& place, float size, const std::vector<Point>& points, Color color);

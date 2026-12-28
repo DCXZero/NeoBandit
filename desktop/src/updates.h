@@ -9,7 +9,7 @@ class QNetworkAccessManager;
 
 namespace app {
 
-constexpr const char* APP_VERSION = "0.3";
+constexpr const char* APP_VERSION = "1.2.0";
 
 /** Asks GitHub for a newer version for this system. Nothing is downloaded. */
 class Updates : public QObject {

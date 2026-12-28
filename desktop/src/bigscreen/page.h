@@ -65,6 +65,8 @@ struct Row {
     int least = 0, most = 100, step = 1;
     std::string unit = {};
     bool disabled = false, danger = false;
+    /** A note that's as clear as the rest. */
+    bool strong = false;
     /** The one of the list in use. */
     bool marked = false;
     /** A file that's there: a green check instead of its value. */
@@ -91,7 +93,7 @@ struct Row {
 
 struct Page {
     std::string title = {}, subtitle = {};
-    /** Next to its title, or beside a dialog's texts: a picture's name, and that of another for when there isn't one. */
+    /** Next to its title, or in the band at a dialog's top: a picture's name, and that of another for when there isn't one. */
     std::string picture = {}, otherPicture = {};
     std::vector<Row> rows = {};
     /** The row to start on; -1: where it was, or the first. */

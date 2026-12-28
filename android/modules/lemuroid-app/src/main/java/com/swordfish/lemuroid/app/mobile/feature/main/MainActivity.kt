@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
@@ -292,8 +293,8 @@ class MainActivity :
                     .value
 
             Scaffold(
-                // NeoBandit: the page background, with soft light in two corners (see softCornerLight).
-                modifier = Modifier.softCornerLight(),
+                // NeoBandit: the page background, with the Background tint.
+                modifier = Modifier.tintedBackground(),
                 containerColor = androidx.compose.ui.graphics.Color.Transparent,
                 // A transparent container has no matching text colour: set it, or text turns black.
                 contentColor = MaterialTheme.colorScheme.onBackground,
@@ -618,44 +619,45 @@ private const val START_SCREEN_FAVORITES = "favorites"
 private const val START_SCREEN_SYSTEMS = "systems"
 
 /**
- * NeoBandit: the page background with a soft glow of the theme's accent colour from the top-left
- * corner and a fainter one from the bottom-right, for a little depth. A static gradient, so it costs
- * no battery. None with Background tint off or the black theme.
+ * NeoBandit: the page background, with Background tint as Windows 11's own windows have it: the accent colour's hue in
+ * a wide soft area left of the middle, as bright as the rest. The same on the desktop (tintOf() and tintAt() in
+ * theme.cpp). A static gradient, so it costs no battery. None on the black theme.
  */
 @Composable
-internal fun Modifier.softCornerLight(): Modifier {
-    val colors = MaterialTheme.colorScheme
-    val background = colors.background
-    val light = colors.primaryContainer
-    val tint = LocalBackgroundTint.current
-    val strength = if (background.luminance() > 0.5f) LIGHT_THEME_GLOW else DARK_THEME_GLOW
+internal fun Modifier.tintedBackground(): Modifier {
+    val background = MaterialTheme.colorScheme.background
+    val most = if (LocalBackgroundTint.current) background.withHueOf(MaterialTheme.colorScheme.primary) else background
     return drawBehind {
         drawRect(background)
-        if (!tint) return@drawBehind
-
-        fun glow(
-            center: Offset,
-            radiusX: Float,
-            radiusY: Float,
-            alpha: Float,
-        ) {
-            scale(scaleX = 1f, scaleY = radiusY / radiusX, pivot = center) {
-                drawCircle(
-                    brush =
-                        Brush.radialGradient(
-                            listOf(light.copy(alpha = alpha), light.copy(alpha = 0f)),
-                            center,
-                            radiusX,
-                        ),
-                    radius = radiusX,
-                    center = center,
-                )
+        if (most == background) return@drawBehind
+        val center = Offset(size.width * 0.34f, size.height * 0.45f)
+        val radius = size.width * 0.6f
+        val stops =
+            Array(TINT_STOPS + 1) {
+                val away = it / TINT_STOPS.toFloat()
+                val much = ((1 - away) / 0.75f).coerceAtMost(1f)
+                away to most.copy(alpha = much * much * (3 - 2 * much))
             }
+        scale(scaleX = 1f, scaleY = size.height * 1.1f / radius, pivot = center) {
+            drawCircle(Brush.radialGradient(*stops, center = center, radius = radius), radius, center)
         }
-        glow(Offset.Zero, size.width * 0.9f, size.height * 0.45f, strength)
-        glow(Offset(size.width, size.height), size.width * 0.8f, size.height * 0.4f, strength * 0.7f)
     }
 }
 
-private const val DARK_THEME_GLOW = 0.32f
-private const val LIGHT_THEME_GLOW = 0.3f
+/** What [accent] has over a gray that's as bright, on this colour. Pale ones tint less. */
+private fun Color.withHueOf(accent: Color): Color {
+    val gray = 0.2126f * accent.red + 0.7152f * accent.green + 0.0722f * accent.blue
+    val range = maxOf(accent.red, accent.green, accent.blue) - minOf(accent.red, accent.green, accent.blue)
+    val much = (if (luminance() > 0.5f) LIGHT_THEME_TINT else DARK_THEME_TINT) / range.coerceAtLeast(PALE_ACCENT)
+
+    fun part(
+        own: Float,
+        its: Float,
+    ) = (own + (its - gray) * much).coerceIn(0f, 1f)
+    return Color(part(red, accent.red), part(green, accent.green), part(blue, accent.blue))
+}
+
+private const val TINT_STOPS = 12
+private const val DARK_THEME_TINT = 15 / 255f
+private const val LIGHT_THEME_TINT = 10 / 255f
+private const val PALE_ACCENT = 48 / 255f

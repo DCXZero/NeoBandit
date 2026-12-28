@@ -7,6 +7,7 @@
 
 #include "bindings.h"
 #include "ui.h"
+#include "theme.h"
 #include "translate.h"
 
 namespace bigscreen {
@@ -28,7 +29,7 @@ constexpr float LEAST_SCALE = 1.13f;
 /** In a warning's box: around its text, and its picture with the space after it. */
 constexpr float WARNING_EDGE = 14, WARNING_ICON = 32;
 /** Of a dialog's picture, beside its texts. */
-constexpr float BESIDE = 180;
+constexpr float BAND = 148, BUTTON_ICON = 20, BUTTON_ICON_SPACE = 28;
 /** Under a tile: its game's name and system. */
 constexpr float TEXTS = 46;
 constexpr float ZOOM = 0.06f;
@@ -545,24 +546,27 @@ float Ui::layOut(PageView& view, float wide) {
     };
     if (view.page.dialog) {
         constexpr float EDGE = 18, BETWEEN = 10, HIGH = 44;
-        const float most = wide - 2 * EDGE, beside = view.page.picture.empty() ? 0 : BESIDE + 12;
-        float top = 0, each = 110, buttons = 0;
-        for (const auto& row : rows) if (row.canFocus()) buttons++, each = std::max(each, canvas.widthOf(row.text, 16, true) + 44);
-        const bool aside = each * buttons + BETWEEN * (buttons - 1) <= most;
-        if (aside && beside > 0) each = (most - BETWEEN * (buttons - 1)) / buttons;
-        float x = wide - EDGE - (each + BETWEEN) * buttons + BETWEEN;
+        const float most = wide - 2 * EDGE, between = view.page.picture.empty() ? 14 : 0;
+        const bool pictured = !view.page.picture.empty();
+        const auto wideOf = [this](const Row& row) { return canvas.widthOf(row.text, 16, true) + 44 + (row.icon.empty() ? 0 : BUTTON_ICON_SPACE); };
+        float top = 0, each = 110, buttons = 0, all = 0;
+        for (const auto& row : rows) if (row.canFocus()) buttons++, each = std::max(each, wideOf(row)), all += wideOf(row);
+        const float room = most - BETWEEN * (buttons - 1);
+        // Under a picture they take the whole width: all the same, or as their texts need.
+        const bool same = each * buttons <= room, aside = same || (pictured && all <= room);
+        if (same && pictured) each = room / buttons;
+        float x = same ? wide - EDGE - (each + BETWEEN) * buttons + BETWEEN : EDGE;
         bool first = true;
         for (const auto& row : rows) {
-            // The buttons are under the picture. The title is beside it too.
-            if (row.canFocus() && std::exchange(first, false) && beside > 0) top = std::max(top + 12, BESIDE - 50);
+            if (row.canFocus() && std::exchange(first, false)) top += 14 - between;
             if (!row.canFocus()) {
-                // Next to the picture, in line with the title.
-                const float inset = beside > 0 ? beside - EDGE : 0;
-                view.places.push_back({EDGE + inset, top, most - inset, highOf(row, most - inset)});
-                top = view.places.back().bottom() + (beside > 0 ? 0 : 14);
+                // A text has the edge in it already (see drawRow), a warning's box hasn't.
+                const float edge = row.danger ? EDGE : 0;
+                view.places.push_back({edge, top, wide - 2 * edge, highOf(row, wide - 2 * edge)});
+                top = view.places.back().bottom() + between;
             } else if (aside) {
-                view.places.push_back({x, top, each, HIGH});
-                x += each + BETWEEN;
+                view.places.push_back({x, top, same ? each : wideOf(row) + (room - all) / buttons, HIGH});
+                x = view.places.back().right() + BETWEEN;
             } else {
                 view.places.push_back({EDGE, top, most, HIGH});
                 top += HIGH + BETWEEN;
@@ -720,7 +724,7 @@ void Ui::drawPage(const Box& whole, PageView& view, bool active) {
     canvas.unclip();
     if (view.scroll.most > 1) {
         const float high = std::max(30.0f, area.h * area.h / all);
-        canvas.fill({area.right() + 2, area.y + (area.h - high) * view.scroll.now / view.scroll.most, 4, high}, soft(0.2f), 2);
+        canvas.fill({area.right() + 2, area.y + (area.h - high) * view.scroll.now / view.scroll.most, 4, high}, soft(0.4f), 2);
     }
 }
 
@@ -732,7 +736,7 @@ void Ui::drawRow(const Box& box, const Row& row, bool focus) {
     }
     if (row.kind == Row::Kind::Note) {
         if (row.danger) return drawWarning(box, row.text);
-        canvas.paragraph(x, box.y + 6, box.w - 36, row.text, 15, look.muted);
+        canvas.paragraph(x, box.y + 6, box.w - 36, row.text, 15, row.strong ? look.text : look.muted);
         return;
     }
     if (focus) canvas.fill(box, look.base, 11);
@@ -820,7 +824,13 @@ void Ui::drawWarning(const Box& box, const std::string& text) {
 /** Of a dialog. */
 void Ui::drawButton(const Box& box, const Row& row, bool focus) {
     canvas.fill(box, focus ? look.base : soft(0.09f), 10);
-    canvas.text(box.x + box.w / 2, box.y + box.h / 2, row.text, {.size = 16, .color = focus ? look.onBase : row.danger ? red() : look.text, .bold = true, .side = Side::Center, .most = box.w - 24});
+    const auto color = focus ? look.onBase : row.danger ? red() : look.text;
+    const float space = row.icon.empty() ? 0 : BUTTON_ICON_SPACE, most = box.w - 24 - space, middle = box.y + box.h / 2;
+    if (!row.icon.empty()) {
+        const float used = space + std::min(most, canvas.widthOf(row.text, 16, true));
+        drawIcon(row.icon, {box.x + (box.w - used) / 2, middle - BUTTON_ICON / 2, BUTTON_ICON, BUTTON_ICON}, color);
+    }
+    canvas.text(box.x + (box.w + space) / 2, middle, row.text, {.size = 16, .color = color, .bold = true, .side = Side::Center, .most = most});
 }
 
 void Ui::drawPreview(const Box& box, const Row& row, Color color, float shown) {
@@ -849,6 +859,13 @@ void Ui::drawCard(const Box& box, const Row& row, bool focus) {
     canvas.text(place.x + 4, place.bottom() + 41, row.detail, {.size = 13, .color = quiet, .most = place.w - 8});
 }
 
+/** As solid as [first]. */
+static Color mixed(Color first, Color second, float part) {
+    Color result = first & 0xff000000;
+    for (const int shift : {0, 8, 16}) result |= uint32_t(std::lerp(float(first >> shift & 0xff), float(second >> shift & 0xff), part) + 0.5f) << shift;
+    return result;
+}
+
 void Ui::drawPopup(PageView& view, const std::function<void()>& close) {
     const Box screen {0, 0, canvas.width(), canvas.height()};
     hits.clear();
@@ -858,31 +875,48 @@ void Ui::drawPopup(PageView& view, const std::function<void()>& close) {
     const bool wide = std::ranges::any_of(view.page.rows, [](const Row& row) { return row.kind != Row::Kind::Action || !row.detail.empty() || !row.value.empty(); });
     const bool pictured = view.page.dialog && !view.page.picture.empty();
     const float w = std::min(pictured ? 760.0f : view.page.dialog ? 540.0f : wide ? 640.0f : 450.0f, canvas.width() - 40);
-    const float beside = pictured ? BESIDE + 12 : 0, texts = w - 60 - beside, size = pictured ? 28 : 19;
-    float top = pictured ? 24 : 18;
-    const float start = top;
-    if (!view.page.title.empty()) top += canvas.heightOf(view.page.title, texts, size, true) + 6;
-    if (!view.page.subtitle.empty()) top += canvas.heightOf(view.page.subtitle, texts, 14) + 6;
+    constexpr float START = 18, ROUND = 18;
+    const float texts = w - 60;
+    float top = pictured ? BAND + 10 : START;
+    if (!pictured && !view.page.title.empty()) top += canvas.heightOf(view.page.title, texts, 19, true) + 6;
+    if (!pictured && !view.page.subtitle.empty()) top += canvas.heightOf(view.page.subtitle, texts, 14) + 6;
     top += 6;
     const float rows = std::min(layOut(view, w - 24), canvas.height() - 2 * FOOTER - 30 - top);
     const Box box {(canvas.width() - w) / 2, (canvas.height() - top - rows - 14) / 2, w, top + rows + 14};
-    canvas.fill(box, look.raised, 18);
+    const auto raised = withTint(look.raised);
+    canvas.fill(box, raised, ROUND);
     // A click on it doesn't close it.
     hit(box, nullptr, [] {});
-    if (pictured) drawPicture(view.page.picture, {box.x + 24, box.y + start + 4, BESIDE, BESIDE});
-    float y = box.y + start;
-    if (!view.page.title.empty()) y += canvas.paragraph(box.x + 30 + beside, y, texts, view.page.title, size, look.text, true) + 6;
-    if (!view.page.subtitle.empty()) canvas.paragraph(box.x + 30 + beside, y, texts, view.page.subtitle, 14, look.muted);
+    if (pictured) {
+        // A band of the accent color, with the round corners of the box only at the top.
+        const Box band {box.x, box.y, w, BAND};
+        canvas.clip(band);
+        canvas.blend({band.x, band.y, band.w, band.h + ROUND}, mixed(raised, look.base, look.dark ? 0.5f : 0.35f), mixed(raised, look.base, 0.08f), ROUND);
+        canvas.unclip();
+        constexpr float EDGE = 24, SIZE = BAND - 2 * EDGE;
+        drawPicture(view.page.picture, {band.x + 30, band.y + EDGE, SIZE, SIZE});
+        const float x = band.x + 30 + SIZE + 24, most = band.right() - 30 - x, middle = band.y + BAND / 2;
+        canvas.text(x, middle - 14, view.page.title, {.size = 34, .color = look.text, .bold = true, .most = most});
+        canvas.text(x, middle + 20, view.page.subtitle, {.size = 15, .color = faded(look.text, 0.75f), .most = most});
+    } else {
+        float y = box.y + START;
+        if (!view.page.title.empty()) y += canvas.paragraph(box.x + 30, y, texts, view.page.title, 19, look.text, true) + 6;
+        if (!view.page.subtitle.empty()) canvas.paragraph(box.x + 30, y, texts, view.page.subtitle, 14, look.muted);
+    }
+    canvas.outline(box, soft(0.1f), ROUND, 1);
     drawPage({box.x + 12, box.y + top, w - 24, rows}, view, true);
 }
 
-/** Background tint: the accent colour's light in two corners. */
-void Ui::drawGlow() {
-    if (look.glow <= 0) return;
-    const float w = canvas.width(), h = canvas.height();
-    canvas.glow(0, 0, w * 0.6f, h * 0.7f, faded(look.base, look.glow));
-    canvas.glow(w, h, w * 0.6f, h * 0.7f, faded(look.base, look.glow * 0.6f));
+Color Ui::withTint(Color color) const {
+    Color tinted = color & 0xff000000;
+    for (const int shift : {0, 8, 16}) {
+        const auto part = [shift](Color of) { return int(of >> shift & 0xff); };
+        tinted |= uint32_t(std::clamp(part(color) + part(look.tint) - part(look.window), 0, 255)) << shift;
+    }
+    return tinted;
 }
+
+void Ui::drawBackground(Color color) { canvas.background(color, withTint(color), app::tintAt); }
 
 void Ui::drawMenu() {
     const float w = canvas.width(), h = canvas.height(), margin = std::min(MARGIN, w * 0.04f);
@@ -899,8 +933,7 @@ void Ui::drawMenu() {
         y += canvas.paragraph(34, y, panel.w - 60, page.subtitle, 14, look.muted) + 12;
         return drawPage({16, y, panel.w - 32, h - y - 12}, menu, active);
     }
-    canvas.fill({0, 0, w, h}, overGame());
-    drawGlow();
+    drawBackground(overGame());
     hit({0, 0, w, h}, nullptr, [] {});
     const float wide = w - 2 * margin;
     const bool whole = page.cards || page.gamepad || std::ranges::any_of(page.rows, &Row::second);
@@ -937,7 +970,8 @@ void Ui::drawTextPopup() {
     hit(screen, nullptr, [] {});
     const float w = std::min(640.0f, canvas.width() - 40), high = canvas.heightOf(asked->title, w - 48, 19, true), h = 18 + high + 14 + 52 + 14 + 6 * 51 + 18;
     const Box box {(screen.w - w) / 2, (screen.h - h - FOOTER) / 2, w, h};
-    canvas.fill(box, look.raised, 18);
+    canvas.fill(box, withTint(look.raised), 18);
+    canvas.outline(box, soft(0.1f), 18, 1);
     canvas.paragraph(box.x + 24, box.y + 18, w - 48, asked->title, 19, look.text, true);
     drawTyped({box.x + 24, box.y + 32 + high, w - 48, 52}, asked->keyboard, "", false, true);
     drawKeyboard({box.x + 24, box.y + 98 + high, w - 48, 0}, asked->keyboard, true, false);
@@ -1061,8 +1095,7 @@ void Ui::drawToast() {
 
 void Ui::drawTab() {
     const float w = canvas.width(), h = canvas.height();
-    canvas.fill({0, 0, w, h}, look.window);
-    drawGlow();
+    drawBackground(look.window);
     const Box area {0, HEADER, w, h - HEADER - FOOTER};
     canvas.clip(area);
     switch (tab) {

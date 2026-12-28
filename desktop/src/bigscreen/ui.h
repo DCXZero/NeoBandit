@@ -20,8 +20,8 @@ struct Look {
     Color window = solid(0x1f1f1f), raised = solid(0x282828), text = solid(0xececec), muted = solid(0x9c9c9c);
     /** Behind what's chosen, what's over it, and the lines around the focus. */
     Color base = solid(0x0072e4), onBase = WHITE, accent = solid(0x81b7ff);
-    /** Of the base color, at the corners. */
-    float glow = 0;
+    /** The window's color where the background tint is the strongest; the same: none. */
+    Color tint = window;
     bool dark = true;
 };
 
@@ -298,7 +298,8 @@ private:
     /** A state's. */
     void drawPreview(const Box& box, const Row& row, Color color, float shown);
     void drawPopup(PageView& view, const std::function<void()>& close);
-    void drawGlow();
+    /** Behind everything, with the tint. [color]: the window's, or how it is over a game. */
+    void drawBackground(Color color);
     void drawMenu();
     void drawTextPopup();
     void drawKeyboard(const Box& box, Keyboard& keyboard, bool active, bool search);
@@ -337,6 +338,8 @@ private:
     Color red() const;
     /** Of the game's menu, over its picture. */
     Color overGame() const;
+    /** [color] with what the tint adds to the window's, where it's the strongest. */
+    Color withTint(Color color) const;
     Color soft(float amount) const { return faded(look.dark ? WHITE : BLACK, amount); }
 
     Host& host;

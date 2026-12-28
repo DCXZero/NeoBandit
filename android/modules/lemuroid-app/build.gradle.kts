@@ -10,8 +10,8 @@ android {
     defaultConfig {
         // NeoBandit: versionCode = major * 10000 + minor * 100 + patch (1.1.0 -> 10100); each
         // version has its changelog in fastlane/metadata/android/en-US/changelogs/<versionCode>.txt.
-        versionCode = 10105
-        versionName = "1.1.5"
+        versionCode = 10200
+        versionName = "1.2.0"
         applicationId = "app.dcxzero.lemuroids"
     }
     flavorDimensions += listOf("opensource", "cores")

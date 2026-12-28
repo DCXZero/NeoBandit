@@ -20,7 +20,7 @@ struct Look {
     QString theme;
     /** Of what's chosen or on: "system", or one of accentColors(). */
     QString color;
-    /** The accent colour's light behind everything. Never on black. */
+    /** The accent colour's hue behind everything. Never on black. */
     bool tint = false;
 };
 
@@ -38,10 +38,15 @@ QString accentInUse(const QString& chosen);
 /** Again when the system's change (QStyleHints::colorSchemeChanged). */
 void applyTheme(const Look& look);
 
-/** Of the accent colour's light behind both UIs. */
-inline float glowStrength(bool dark) { return dark ? 0.17f : 0.12f; }
-/** The accent colour's light in the corners of the app's windows, as on Android. Under what they show; none without Look::tint or on black. */
-void paintGlow(QPainter& painter, const QWidget& window);
+/**
+ * Background tint, as Windows 11's own windows have it and the same on Android (tintedBackground() in MainActivity.kt): [window] with the
+ * accent's hue where the tint is the strongest, and as bright as before.
+ */
+QRgb tintOf(QRgb window, QRgb accent);
+/** How much of tintOf() there is at a place, from 0 to 1 across and down: a wide soft area, left of the middle. */
+float tintAt(float x, float y);
+/** The tint of the app's windows, under what they show; none without Look::tint or on black. */
+void paintTint(QPainter& painter, const QWidget& window);
 
 /** The system's accent colour is in use, and isn't the one applyTheme() found any more. */
 bool accentChanged();

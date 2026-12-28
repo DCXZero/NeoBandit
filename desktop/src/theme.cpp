@@ -77,12 +77,12 @@ constexpr Preset PRESETS[] = {
 };
 constexpr const char* BLUE = "blue";
 
-/** The light behind the windows: no strength, none. */
-struct Glow {
-    QRgb window = 0, light = 0;
-    float strength = 0;
+/** Behind the windows: from their colour to the tint's. The same: none. */
+struct Tint {
+    QRgb window = 0, most = 0;
+    bool shows() const { return window != most; }
 };
-Glow glow;
+Tint tint;
 
 /** Nothing when the system's isn't used. */
 std::optional<Accent> systemInUse;
@@ -242,15 +242,15 @@ const char* const STYLE = R"(
 
     QScrollBar:vertical { background: transparent; width: 12px; }
     QScrollBar:horizontal { background: transparent; height: 12px; }
-    QScrollBar::handle { background: @hover; border-radius: 4px; margin: 2px; }
+    QScrollBar::handle { background: @disabled; border-radius: 4px; margin: 2px; }
     QScrollBar::handle:vertical { min-height: 32px; }
     QScrollBar::handle:horizontal { min-width: 32px; }
-    QScrollBar::handle:hover { background: @disabled; }
+    QScrollBar::handle:hover, QScrollBar::handle:pressed { background: @muted; }
     QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; }
     QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
 )";
 
-QString styleOf(const Colors& c, bool dark, bool glows) {
+QString styleOf(const Colors& c, bool dark, bool tints) {
     // The longer names first: one may start like another.
     const std::pair<const char*, QRgb> names[] = {
         {"@highlightedText", c.highlightedText}, {"@highlight", c.highlight}, {"@window", c.window}, {"@base", c.base}, {"@raised", c.raised},
@@ -258,9 +258,9 @@ QString styleOf(const Colors& c, bool dark, bool glows) {
     };
     QString style = STYLE;
     for (const auto& [name, color] : names) style.replace(name, QColor::fromRgb(color).name());
-    // Lets the light through; it's a bit stronger where the window's own colour is.
+    // Lets the tint through.
     auto pane = QColor::fromRgb(c.base);
-    if (glows) pane.setAlpha(dark ? 150 : 170);
+    if (tints) pane.setAlpha(dark ? 70 : 120);
     style.replace("@pane", pane.name(QColor::HexArgb));
     return style.replace("@check", dark ? "check-dark" : "check-light");
 }
@@ -299,7 +299,7 @@ protected:
             if (window->isWindow() && !window->testAttribute(Qt::WA_TranslucentBackground) && (qobject_cast<QDialog*>(window) != nullptr || qobject_cast<QMainWindow*>(window) != nullptr)) {
                 QPainter painter(window);
                 painter.setClipRegion(static_cast<QPaintEvent*>(event)->region());
-                paintGlow(painter, *window);
+                paintTint(painter, *window);
             }
         }
         if (event->type() == QEvent::Polish) {
@@ -346,8 +346,7 @@ void applyTheme(const Look& look) {
     const bool dark = theme == "dark" || black || (theme != "light" && hints->colorScheme() != Qt::ColorScheme::Light);
     systemInUse.reset();
     const auto colors = withAccent(black ? pureBlack(DARK) : dark ? DARK : look.tint ? LIGHT : plainWhite(LIGHT), accentOf(look.color), dark);
-    glow = {};
-    if (look.tint && !black) glow = {.window = colors.window, .light = colors.highlight, .strength = glowStrength(dark)};
+    tint = {.window = colors.window, .most = look.tint && !black ? tintOf(colors.window, colors.highlight) : colors.window};
     QApplication::setPalette(paletteOf(colors));
     static auto* dresser = [] {
         auto* filter = new WindowDresser(qApp);
@@ -355,36 +354,46 @@ void applyTheme(const Look& look) {
         return filter;
     }();
     Q_UNUSED(dresser)
-    qApp->setStyleSheet(styleOf(colors, dark, glow.strength > 0));
+    qApp->setStyleSheet(styleOf(colors, dark, tint.shows()));
 }
 
-void paintGlow(QPainter& painter, const QWidget& window) {
-    if (glow.strength <= 0) return;
+QRgb tintOf(QRgb window, QRgb accent) {
+    // What the accent has over a gray that's as bright. Pale ones tint less.
+    constexpr float PALE = 48, DARK_MOST = 15, LIGHT_MOST = 10;
+    const std::array from {qRed(window), qGreen(window), qBlue(window)}, to {qRed(accent), qGreen(accent), qBlue(accent)};
+    const float gray = 0.2126f * float(to[0]) + 0.7152f * float(to[1]) + 0.0722f * float(to[2]);
+    const float range = float(std::ranges::max(to) - std::ranges::min(to)), most = qGreen(window) < 128 ? DARK_MOST : LIGHT_MOST;
+    const auto part = [&](size_t i) { return std::clamp(int(std::lround(float(from[i]) + (float(to[i]) - gray) * most / std::max(range, PALE))), 0, 255); };
+    return qRgb(part(0), part(1), part(2));
+}
+
+float tintAt(float x, float y) {
+    const float away = std::hypot((x - 0.34f) / 0.6f, (y - 0.45f) / 1.1f), much = std::clamp((1 - away) / 0.75f, 0.0f, 1.0f);
+    return much * much * (3 - 2 * much);
+}
+
+void paintTint(QPainter& painter, const QWidget& window) {
+    if (!tint.shows()) return;
     using Kind = std::tuple<QSize, qreal, QRgb, QRgb>;
     // The last ones, the newest first: a dialog and the window under it are painted by turns.
     static std::vector<std::pair<Kind, QPixmap>> pictures;
     constexpr size_t MOST = 3;
     const auto ratio = window.devicePixelRatioF();
     const auto size = (QSizeF(window.size()) * ratio).toSize();
-    const Kind kind {size, ratio, glow.window, glow.light};
+    const Kind kind {size, ratio, tint.window, tint.most};
     auto found = std::ranges::find(pictures, kind, &std::pair<Kind, QPixmap>::first);
     if (found == pictures.end()) {
-        // Android's: an ellipse from the top left corner, and a weaker one from the bottom right.
-        const float across = 1 / (size.width() * 0.9f), down = 1 / (size.height() * 0.75f);
-        const float across2 = 1 / (size.width() * 0.8f), down2 = 1 / (size.height() * 0.6f);
-        const std::array from {float(qRed(glow.window)), float(qGreen(glow.window)), float(qBlue(glow.window))};
-        const std::array to {float(qRed(glow.light)), float(qGreen(glow.light)), float(qBlue(glow.light))};
+        const std::array from {float(qRed(tint.window)), float(qGreen(tint.window)), float(qBlue(tint.window))};
+        const std::array to {float(qRed(tint.most)), float(qGreen(tint.most)), float(qBlue(tint.most))};
         QImage image(size, QImage::Format_RGB32);
         for (int y = 0; y < size.height(); y++) {
             auto* line = reinterpret_cast<QRgb*>(image.scanLine(y));
-            const float dy = y * down, dy2 = (size.height() - y) * down2;
             for (int x = 0; x < size.width(); x++) {
-                const float dx = x * across, dx2 = (size.width() - x) * across2;
-                const float light = glow.strength * (std::max(0.0f, 1 - std::sqrt(dx * dx + dy * dy)) + 0.6f * std::max(0.0f, 1 - std::sqrt(dx2 * dx2 + dy2 * dy2)));
+                const float much = tintAt(float(x) / float(size.width()), float(y) / float(size.height()));
                 // Less than a step of noise: without it, so few steps so far apart are seen as bands.
                 const uint32_t mixed = (uint32_t(x) * 73856093u ^ uint32_t(y) * 19349663u) * 2654435761u;
                 const float noise = float(mixed >> 24) / 256;
-                const auto part = [&](size_t i) { return int(from[i] + (to[i] - from[i]) * light + noise); };
+                const auto part = [&](size_t i) { return int(from[i] + (to[i] - from[i]) * much + noise); };
                 line[x] = qRgb(part(0), part(1), part(2));
             }
         }
