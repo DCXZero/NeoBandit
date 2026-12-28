@@ -21,7 +21,7 @@ namespace app {
 const std::vector<std::pair<QString, QString>>& videoFilters() {
     static const std::vector<std::pair<QString, QString>> filters = {
         {"auto", text("shader_filter_names_auto")}, {"hd", text("shader_filter_names_hd")},
-        {"smooth", text("shader_filter_names_smooth")}, {"sharp", text("shader_filter_names_sharp")}, {"scale2x", text("shader_filter_names_scale2x")},
+        {"sharp", text("shader_filter_names_sharp")}, {"scale2x", text("shader_filter_names_scale2x")}, {"smooth", text("shader_filter_names_smooth")},
         {"crt", text("shader_filter_names_crt")}, {"lcd", text("shader_filter_names_lcd")},
     };
     return filters;
