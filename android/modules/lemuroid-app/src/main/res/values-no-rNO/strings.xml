@@ -347,7 +347,7 @@
     <string name="settings_description_about">Versjon, takk og lisenser</string>
     <string name="about_version">Versjon %1$s</string>
     <string name="about_developer">Av %1$s</string>
-    <string name="about_description">Spill spill fra mer enn 30 systemer i én app, med lagrede tilstander, juksekoder, spoling og videofiltre.</string>
+    <string name="about_description">Spillemulator for mange systemer.\nOver 30 systemer i én app.\nLagrede tilstander, juksekoder, spoling, videofiltre og mer.</string>
     <string name="about_free">Gratis og åpen kildekode. Ingen reklame, ingen sporing.</string>
     <string name="about_disclaimer">Ikke tilknyttet produsentene av systemene den emulerer. Navnene er eiernes varemerker. Spill og BIOS-filer følger ikke med.</string>
     <string name="about_website">Nettsted</string>

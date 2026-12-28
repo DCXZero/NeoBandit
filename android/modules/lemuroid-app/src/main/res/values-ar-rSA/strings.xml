@@ -346,7 +346,7 @@
     <string name="settings_description_about">الإصدار والشكر والتراخيص</string>
     <string name="about_version">الإصدار %1$s</string>
     <string name="about_developer">بواسطة %1$s</string>
-    <string name="about_description">العب ألعاب أكثر من 30 نظامًا في تطبيق واحد، مع حالات الحفظ والغش والتسريع ومرشحات الفيديو.</string>
+    <string name="about_description">محاكي ألعاب متعدد الأنظمة.\nأكثر من 30 نظامًا في تطبيق واحد.\nحالات الحفظ والغش والتسريع ومرشحات الفيديو والمزيد.</string>
     <string name="about_free">مجاني ومفتوح المصدر. بلا إعلانات وبلا تتبع.</string>
     <string name="about_disclaimer">لا علاقة له بصانعي الأنظمة التي يحاكيها. الأسماء علامات تجارية لأصحابها. لا يتضمن ألعابًا أو ملفات BIOS.</string>
     <string name="about_website">الموقع الإلكتروني</string>

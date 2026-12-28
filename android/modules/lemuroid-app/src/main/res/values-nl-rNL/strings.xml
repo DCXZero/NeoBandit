@@ -347,7 +347,7 @@
     <string name="settings_description_about">Versie, dankwoord en licenties</string>
     <string name="about_version">Versie %1$s</string>
     <string name="about_developer">Door %1$s</string>
-    <string name="about_description">Speel games van meer dan 30 systemen in één app, met opgeslagen standen, cheats, vooruitspoelen en videofilters.</string>
+    <string name="about_description">Game-emulator voor meerdere systemen.\nMeer dan 30 systemen in één app.\nOpgeslagen standen, cheats, vooruitspoelen, videofilters en meer.</string>
     <string name="about_free">Gratis en open source. Geen advertenties, geen tracking.</string>
     <string name="about_disclaimer">Niet verbonden aan de makers van de systemen die het emuleert. Hun namen zijn merken van hun eigenaren. Games en BIOS-bestanden zijn niet inbegrepen.</string>
     <string name="about_website">Website</string>

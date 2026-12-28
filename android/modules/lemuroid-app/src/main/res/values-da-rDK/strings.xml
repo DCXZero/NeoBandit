@@ -347,7 +347,7 @@
     <string name="settings_description_about">Version, tak til og licenser</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_developer">Af %1$s</string>
-    <string name="about_description">Spil spil fra mere end 30 systemer i én app, med gemte tilstande, snydekoder, hurtig fremspoling og videofiltre.</string>
+    <string name="about_description">Spilemulator til mange systemer.\nMere end 30 systemer i én app.\nGemte tilstande, snydekoder, hurtig fremspoling, videofiltre og mere.</string>
     <string name="about_free">Gratis og open source. Ingen reklamer, ingen sporing.</string>
     <string name="about_disclaimer">Ikke tilknyttet producenterne af de systemer, den emulerer. Navnene er deres ejeres varemærker. Spil og BIOS-filer følger ikke med.</string>
     <string name="about_website">Websted</string>

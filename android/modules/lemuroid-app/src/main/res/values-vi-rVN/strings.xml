@@ -345,7 +345,7 @@
     <string name="settings_description_about">Phiên bản, ghi công và giấy phép</string>
     <string name="about_version">Phiên bản %1$s</string>
     <string name="about_developer">Bởi %1$s</string>
-    <string name="about_description">Chơi game của hơn 30 hệ máy trong một ứng dụng, với lưu trạng thái, mã gian lận, tua nhanh và bộ lọc video.</string>
+    <string name="about_description">Trình giả lập game đa hệ máy.\nHơn 30 hệ máy trong một ứng dụng.\nLưu trạng thái, mã gian lận, tua nhanh, bộ lọc video và hơn thế nữa.</string>
     <string name="about_free">Miễn phí và mã nguồn mở. Không quảng cáo, không theo dõi.</string>
     <string name="about_disclaimer">Không liên kết với nhà sản xuất các hệ máy được giả lập. Tên gọi là nhãn hiệu của chủ sở hữu. Không kèm trò chơi hay tệp BIOS.</string>
     <string name="about_website">Trang web</string>

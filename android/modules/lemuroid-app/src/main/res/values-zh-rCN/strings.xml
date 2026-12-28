@@ -347,7 +347,7 @@
     <string name="settings_description_about">版本、致谢和许可</string>
     <string name="about_version">版本 %1$s</string>
     <string name="about_developer">作者：%1$s</string>
-    <string name="about_description">在一个应用中畅玩 30 多种系统的游戏，支持即时存档、金手指、快进和视频滤镜。</string>
+    <string name="about_description">多系统游戏模拟器。\n一个应用，30 多种系统。\n即时存档、金手指、快进、视频滤镜等。</string>
     <string name="about_free">免费开源。无广告，无跟踪。</string>
     <string name="about_disclaimer">与所模拟机种的制造商无关。名称均为其所有者的商标。不包含任何游戏或 BIOS 文件。</string>
     <string name="about_website">网站</string>

@@ -347,7 +347,7 @@
     <string name="settings_description_about">Верзија, захвалнице и лиценце</string>
     <string name="about_version">Верзија %1$s</string>
     <string name="about_developer">Аутор: %1$s</string>
-    <string name="about_description">Играјте игре са више од 30 система у једној апликацији, уз сачувана стања, шифре, убрзавање и видео филтере.</string>
+    <string name="about_description">Емулатор игара за више система.\nПреко 30 система у једној апликацији.\nСачувана стања, шифре, убрзавање, видео филтери и још много тога.</string>
     <string name="about_free">Бесплатно и отвореног кода. Без реклама, без праћења.</string>
     <string name="about_disclaimer">Није повезан са произвођачима система које емулира. Називи су жигови својих власника. Игре и BIOS датотеке нису укључене.</string>
     <string name="about_website">Веб-сајт</string>

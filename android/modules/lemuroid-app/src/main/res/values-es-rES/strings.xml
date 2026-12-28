@@ -347,7 +347,7 @@
     <string name="settings_description_about">Versión, créditos y licencias</string>
     <string name="about_version">Versión %1$s</string>
     <string name="about_developer">Por %1$s</string>
-    <string name="about_description">Juega a juegos de más de 30 sistemas en una sola aplicación, con estados guardados, trucos, avance rápido y filtros de vídeo.</string>
+    <string name="about_description">Emulador de juegos multisistema.\nMás de 30 sistemas en una sola aplicación.\nEstados guardados, trucos, avance rápido, filtros de vídeo y más.</string>
     <string name="about_free">Gratis y de código abierto. Sin anuncios ni rastreo.</string>
     <string name="about_disclaimer">Sin relación con los fabricantes de los sistemas que emula. Sus nombres son marcas de sus dueños. No se incluyen juegos ni archivos BIOS.</string>
     <string name="about_website">Sitio web</string>

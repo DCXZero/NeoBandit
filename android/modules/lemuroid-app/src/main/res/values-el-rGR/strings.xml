@@ -347,7 +347,7 @@
     <string name="settings_description_about">Έκδοση, ευχαριστίες και άδειες</string>
     <string name="about_version">Έκδοση %1$s</string>
     <string name="about_developer">Από %1$s</string>
-    <string name="about_description">Παίξτε παιχνίδια από περισσότερα από 30 συστήματα σε μία εφαρμογή, με αποθηκευμένες καταστάσεις, cheats, γρήγορη προώθηση και φίλτρα βίντεο.</string>
+    <string name="about_description">Εξομοιωτής παιχνιδιών πολλών συστημάτων.\nΠάνω από 30 συστήματα σε μία εφαρμογή.\nΑποθηκευμένες καταστάσεις, cheats, γρήγορη προώθηση, φίλτρα βίντεο και άλλα.</string>
     <string name="about_free">Δωρεάν και ανοιχτού κώδικα. Χωρίς διαφημίσεις, χωρίς παρακολούθηση.</string>
     <string name="about_disclaimer">Δεν σχετίζεται με τους κατασκευαστές των συστημάτων που εξομοιώνει. Τα ονόματα είναι σήματα των κατόχων τους. Δεν περιλαμβάνονται παιχνίδια ή αρχεία BIOS.</string>
     <string name="about_website">Ιστότοπος</string>

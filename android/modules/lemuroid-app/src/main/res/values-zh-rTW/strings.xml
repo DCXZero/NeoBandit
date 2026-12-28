@@ -344,7 +344,7 @@
     <string name="settings_description_about">版本、致謝與授權</string>
     <string name="about_version">版本 %1$s</string>
     <string name="about_developer">作者：%1$s</string>
-    <string name="about_description">在一個應用程式中暢玩 30 多種系統的遊戲，支援即時存檔、金手指、快轉和影像濾鏡。</string>
+    <string name="about_description">多系統遊戲模擬器。\n一個應用程式，30 多種系統。\n即時存檔、金手指、快轉、影像濾鏡等。</string>
     <string name="about_free">免費開源。無廣告，無追蹤。</string>
     <string name="about_disclaimer">與所模擬機種的製造商無關。名稱均為其所有者的商標。不包含任何遊戲或 BIOS 檔案。</string>
     <string name="about_website">網站</string>

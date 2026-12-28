@@ -347,7 +347,7 @@
     <string name="settings_description_about">Version, tack och licenser</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_developer">Av %1$s</string>
-    <string name="about_description">Spela spel från mer än 30 system i en app, med sparade tillstånd, fusk, snabbspolning och videofilter.</string>
+    <string name="about_description">Spelemulator för många system.\nÖver 30 system i en app.\nSparade tillstånd, fusk, snabbspolning, videofilter och mer.</string>
     <string name="about_free">Gratis och öppen källkod. Ingen reklam, ingen spårning.</string>
     <string name="about_disclaimer">Inte ansluten till tillverkarna av systemen den emulerar. Namnen är deras ägares varumärken. Inga spel eller BIOS-filer ingår.</string>
     <string name="about_website">Webbplats</string>

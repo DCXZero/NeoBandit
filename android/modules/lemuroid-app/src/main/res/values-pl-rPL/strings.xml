@@ -347,7 +347,7 @@
     <string name="settings_description_about">Wersja, podziękowania i licencje</string>
     <string name="about_version">Wersja %1$s</string>
     <string name="about_developer">Autor: %1$s</string>
-    <string name="about_description">Graj w gry z ponad 30 systemów w jednej aplikacji, z zapisami stanu, kodami, przewijaniem i filtrami obrazu.</string>
+    <string name="about_description">Emulator gier z wielu systemów.\nPonad 30 systemów w jednej aplikacji.\nZapisy stanu, kody, przewijanie, filtry obrazu i więcej.</string>
     <string name="about_free">Darmowa i otwartoźródłowa. Bez reklam i śledzenia.</string>
     <string name="about_disclaimer">Bez związku z producentami emulowanych systemów. Nazwy są znakami towarowymi ich właścicieli. Nie zawiera gier ani plików BIOS.</string>
     <string name="about_website">Strona internetowa</string>
