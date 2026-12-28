@@ -427,7 +427,7 @@ void Player::wakeGraphics(GraphicsApi api, const std::string& card) {
         // Not after it crashed the app twice, whatever was chosen: the app would never open.
         if (session || ui || vulkanHere || api == GraphicsApi::OpenGL || !vulkanStarts.begin()) return;
         const auto starting = steady_clock::now();
-        wakeVulkan(card);
+        wakeVulkan(cardChoice(card));
         vulkanStarts.cancel();
         logLine("The graphics driver took " + sinceText(starting));
     });
@@ -750,14 +750,17 @@ void Player::doOpen(const Launch& launch) {
 }
 
 std::shared_ptr<const libretrodroid::VulkanWindow> Player::vulkanScreen(GraphicsApi api, const std::string& card) {
-    const bool another = std::exchange(chosenCard, card) != card;
+    // Only looked at here, when something starts: a charger that comes or goes doesn't change a running game's card.
+    auto now = cardChoice(card);
+    const bool another = chosenCard != now;
+    chosenCard = std::move(now);
     if (another) vulkanHere.reset();
     if (another || api == GraphicsApi::OpenGL) vulkan.reset();
     const bool automatic = api == GraphicsApi::Automatic;
     const auto fits = [&] { return !vulkanHere->name.empty() && (!automatic || vulkanHere->good); };
     if (api == GraphicsApi::OpenGL || (vulkanHere && !fits()) || (automatic && !vulkanStarts.begin())) return nullptr;
     useScreen({});
-    auto window = vulkanWindow(surface->winId(), vsync, card);
+    auto window = vulkanWindow(surface->winId(), vsync, chosenCard);
     if (!vulkanHere) vulkanHere = vulkanCard(*window);
     // What draws with it begins it again.
     if (automatic) vulkanStarts.cancel();
@@ -766,7 +769,7 @@ std::shared_ptr<const libretrodroid::VulkanWindow> Player::vulkanScreen(Graphics
 
 std::shared_ptr<libretrodroid::VulkanGraphics> Player::vulkanGraphics(std::shared_ptr<const libretrodroid::VulkanWindow> window) {
     const auto id = surface->winId();
-    if (vulkan && !vulkan->isBroken() && vulkanOn == id && vulkanFor == window->card) {
+    if (vulkan && !vulkan->isBroken() && vulkanOn == id && vulkanFor == chosenCard) {
         vulkan->setVsync(window->vsync);
         return vulkan;
     }
@@ -779,7 +782,7 @@ std::shared_ptr<libretrodroid::VulkanGraphics> Player::vulkanGraphics(std::share
         libretrodroid::VulkanGraphics graphics;
     };
     vulkanOn = id;
-    vulkanFor = window->card;
+    vulkanFor = chosenCard;
     const auto both = std::make_shared<Both>(std::move(window));
     vulkan = std::shared_ptr<libretrodroid::VulkanGraphics>(both, &both->graphics);
     return vulkan;

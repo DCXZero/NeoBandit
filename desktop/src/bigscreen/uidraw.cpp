@@ -249,6 +249,7 @@ void Ui::drawHero(const Game& game, const Box& box, float zoom, bool focus) {
 
 void Ui::drawTiles(const Box& area, Grid& grid, const std::vector<int>& games, float size, float top, bool active) {
     constexpr float GAP = 20;
+    grid.page = 0;
     grid.columns = std::max(1, int((area.w - 2 * MARGIN + GAP) / (size + GAP)));
     const float gap = grid.columns > 1 ? (area.w - 2 * MARGIN - float(grid.columns) * size) / float(grid.columns - 1) : 0;
     const float cell = size + TEXTS + GAP;

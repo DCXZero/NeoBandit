@@ -10,6 +10,7 @@
 #include "vulkanwindow.h"
 
 #include <QGuiApplication>
+#include <SDL3/SDL_power.h>
 
 #include "platform_sdl.h"
 
@@ -17,10 +18,15 @@ using libretrodroid::VulkanWindow;
 
 namespace app {
 
-std::shared_ptr<const VulkanWindow> vulkanWindow(unsigned long long id, bool vsync, const std::string& card) {
+CardChoice cardChoice(const std::string& chosen) {
+    return {chosen, chosen.empty() && SDL_GetPowerInfo(nullptr, nullptr) == SDL_POWERSTATE_ON_BATTERY};
+}
+
+std::shared_ptr<const VulkanWindow> vulkanWindow(unsigned long long id, bool vsync, const CardChoice& card) {
     auto result = std::make_shared<VulkanWindow>();
     result->vsync = vsync;
-    result->card = card;
+    result->card = card.name;
+    result->savesPower = card.savesPower;
 #ifdef _WIN32
     result->instanceExtensions = {VK_KHR_SURFACE_EXTENSION_NAME, VK_KHR_WIN32_SURFACE_EXTENSION_NAME};
     // Full screen stays a window like any other, as in RetroArch: the driver would take the whole screen for
@@ -70,9 +76,10 @@ VulkanCard vulkanCard(const VulkanWindow& window) {
     }
 }
 
-void wakeVulkan(const std::string& card) {
+void wakeVulkan(const CardChoice& card) {
     VulkanWindow none;
-    none.card = card;
+    none.card = card.name;
+    none.savesPower = card.savesPower;
     try {
         const libretrodroid::VulkanDevice woken(&none, nullptr, false);
     } catch (const std::exception& problem) {

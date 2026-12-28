@@ -54,6 +54,7 @@ Search your games	Søg i dine spil
 No games with that name	Ingen spil med det navn
 Type	Skriv
 Change	Skift
+On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.	På batteri bruger Automatisk det integrerede kort: det sparer strøm, men krævende spil kan køre langsommere.
 Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Cores, der ikke kan bruge Vulkan, bruger stadig OpenGL på det kort, systemet vælger.
 Cross	Kryds
 Circle	Cirkel

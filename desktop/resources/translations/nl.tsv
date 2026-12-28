@@ -54,6 +54,7 @@ Search your games	Je games doorzoeken
 No games with that name	Geen games met die naam
 Type	Typen
 Change	Wijzigen
+On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.	Op de accu gebruikt Automatisch de geïntegreerde kaart: dat spaart stroom, maar zware games kunnen trager draaien.
 Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Cores die Vulkan niet kunnen gebruiken, gebruiken nog steeds OpenGL, op de kaart die het systeem kiest.
 Cross	Kruisje
 Circle	Rondje

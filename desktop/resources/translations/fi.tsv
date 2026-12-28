@@ -54,6 +54,7 @@ Search your games	Etsi peleistäsi
 No games with that name	Ei tämän nimisiä pelejä
 Type	Kirjoita
 Change	Muuta
+On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.	Akkukäytössä Automaattinen käyttää integroitua näytönohjainta: se säästää virtaa, mutta raskaat pelit voivat toimia hitaammin.
 Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Ytimet, jotka eivät tue Vulkania, käyttävät yhä OpenGL:ää järjestelmän valitsemalla kortilla.
 Cross	Risti
 Circle	Ympyrä

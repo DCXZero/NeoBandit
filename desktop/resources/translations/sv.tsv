@@ -54,6 +54,7 @@ Search your games	Sök bland dina spel
 No games with that name	Inga spel med det namnet
 Type	Skriv
 Change	Ändra
+On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.	På batteri använder Automatiskt det integrerade kortet: det sparar ström, men krävande spel kan gå långsammare.
 Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Cores som inte kan använda Vulkan använder fortfarande OpenGL, på det kort som systemet väljer.
 Cross	Kryss
 Circle	Cirkel

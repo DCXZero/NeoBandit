@@ -201,15 +201,16 @@ VkPhysicalDevice VulkanDevice::chooseGpu() {
     });
     VkPhysicalDevice best = VK_NULL_HANDLE;
     int bestScore = -1;
+    const bool savesPower = window != nullptr && window->savesPower;
     for (const auto each : all) {
         uint32_t family = 0;
         if (!findQueueFamily(each, &family)) continue;
         VkPhysicalDeviceProperties about {};
         vk.vkGetPhysicalDeviceProperties(each, &about);
-        // The fast one of a laptop; the processor drawing by itself only when there's nothing else.
+        // The fast one of a laptop, or the one that saves its battery; the processor drawing by itself only when there's nothing else.
         const int score = window != nullptr && !window->card.empty() && window->card == about.deviceName ? 4
-            : about.deviceType == VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU ? 3
-            : about.deviceType == VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU ? 2
+            : about.deviceType == VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU ? (savesPower ? 2 : 3)
+            : about.deviceType == VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU ? (savesPower ? 3 : 2)
             : about.deviceType == VK_PHYSICAL_DEVICE_TYPE_CPU ? 0 : 1;
         if (score > bestScore) {
             best = each;

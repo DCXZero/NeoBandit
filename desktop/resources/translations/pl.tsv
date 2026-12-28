@@ -54,6 +54,7 @@ Search your games	Szukaj wśród swoich gier
 No games with that name	Brak gier o tej nazwie
 Type	Pisz
 Change	Zmień
+On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.	Na baterii opcja Automatycznie używa zintegrowanej karty: oszczędza energię, ale wymagające gry mogą działać wolniej.
 Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Rdzenie, które nie obsługują Vulkan, nadal używają OpenGL na karcie wybranej przez system.
 Cross	Krzyżyk
 Circle	Kółko

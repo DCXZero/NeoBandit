@@ -540,6 +540,7 @@ QWidget* SettingsDialog::videoPage() {
     }));
     graphics->row(tl("Graphics card"), card);
     graphics->add(warningBox(text(REOPEN)));
+    graphics->note(tl("On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower."));
     graphics->note(tl("Cores that can't use Vulkan still use OpenGL, on the card that the system chooses."));
     std::vector<std::pair<QVariant, QString>> limits;
     for (const int fps : maxFpsChoices()) limits.emplace_back(fps, maxFpsName(fps));

@@ -54,6 +54,7 @@ Search your games	Hledat ve vašich hrách
 No games with that name	Žádné hry s tímto názvem
 Type	Psát
 Change	Změnit
+On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.	Při napájení z baterie používá Automaticky integrovanou kartu: šetří energii, ale náročné hry mohou běžet pomaleji.
 Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Jádra, která neumí Vulkan, dál používají OpenGL na kartě, kterou zvolí systém.
 Cross	Křížek
 Circle	Kolečko

@@ -63,6 +63,8 @@ struct VulkanWindow {
     bool vsync = true;
     /** The graphics card the user chose, by its name; empty, or not there any more: the fastest one. */
     std::string card;
+    /** Instead of the fastest one, the one that saves battery: a laptop's integrated one. */
+    bool savesPower = false;
     /** An extension that the window's pictures are made with, if the driver has it, and what it wants to know. */
     const char* imagesExtension = nullptr;
     const void* imagesInfo = nullptr;

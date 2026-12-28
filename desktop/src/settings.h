@@ -108,7 +108,7 @@ public:
     /** With Vulkan, those that can; the rest, with OpenGL. */
     GraphicsApi graphicsApi() const { return GraphicsApi(qBound(0, store.value("video/graphicsApi").toInt(), 2)); }
     void setGraphicsApi(GraphicsApi api) { store.setValue("video/graphicsApi", int(api)); }
-    /** The graphics card that Vulkan uses, by its name; empty: the fastest one. */
+    /** The graphics card that Vulkan uses, by its name; empty: the fastest one, or on battery the one that saves it. */
     QString graphicsCard() const { return store.value("video/graphicsCard").toString(); }
     void setGraphicsCard(const QString& name) { setOwn("video/", "graphicsCard", name); }
     /** The picture's colors around it. */

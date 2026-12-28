@@ -54,6 +54,7 @@ Search your games	Претражите своје игре
 No games with that name	Нема игара са тим називом
 Type	Унеси
 Change	Промени
+On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.	На батерији, Аутоматски користи интегрисану картицу: штеди енергију, али захтевне игре могу да раде спорије.
 Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Језгра која не могу да користе Vulkan и даље користе OpenGL, на картици коју изабере систем.
 Cross	Крстић
 Circle	Круг

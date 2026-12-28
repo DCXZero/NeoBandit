@@ -325,7 +325,7 @@ private:
     /** The one Vulkan uses. Not known until a game wants it, and another one if the user chooses it. */
     std::optional<VulkanCard> vulkanHere;
     VulkanStarts vulkanStarts;
-    std::string chosenCard;
+    CardChoice chosenCard;
     /** The running game's, with what the user changed since. */
     Launch launched;
     /** Goes before the game's first message. */
@@ -346,7 +346,7 @@ private:
     /** See vulkanGraphics(); null: not made yet. With the window and graphics card that it's for. */
     std::shared_ptr<libretrodroid::VulkanGraphics> vulkan;
     unsigned long long vulkanOn = 0;
-    std::string vulkanFor;
+    CardChoice vulkanFor;
     bool leaving = false;
     MenuButtons menuButtons;
     bool inFront = true;

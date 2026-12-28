@@ -54,6 +54,7 @@ Search your games	Rechercher dans vos jeux
 No games with that name	Aucun jeu de ce nom
 Type	Taper
 Change	Modifier
+On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.	Sur batterie, Automatique utilise la carte intégrée : elle économise l'énergie, mais les jeux exigeants peuvent être plus lents.
 Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Les cœurs qui ne peuvent pas utiliser Vulkan utilisent toujours OpenGL, sur la carte choisie par le système.
 Cross	Croix
 Circle	Rond

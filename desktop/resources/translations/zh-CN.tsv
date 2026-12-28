@@ -54,6 +54,7 @@ Search your games	搜索你的游戏
 No games with that name	没有这个名称的游戏
 Type	输入
 Change	更改
+On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.	使用电池时，“自动”会使用集成显卡：更省电，但大型游戏可能会变慢。
 Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	不能使用 Vulkan 的核心仍使用 OpenGL，并在系统选择的显卡上运行。
 Cross	叉
 Circle	圆圈

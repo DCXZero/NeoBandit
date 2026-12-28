@@ -54,6 +54,7 @@ Search your games	חיפוש במשחקים שלכם
 No games with that name	אין משחקים בשם הזה
 Type	הקלדה
 Change	שינוי
+On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.	בסוללה, אוטומטי משתמש בכרטיס המובנה: זה חוסך בחשמל, אבל משחקים כבדים עלולים לרוץ לאט יותר.
 Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	ליבות שלא תומכות ב-Vulkan ממשיכות להשתמש ב-OpenGL, בכרטיס שהמערכת בוחרת.
 Cross	איקס
 Circle	עיגול

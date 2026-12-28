@@ -54,6 +54,7 @@ Search your games	Caută în jocurile tale
 No games with that name	Niciun joc cu acest nume
 Type	Scrie
 Change	Schimbă
+On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.	Pe baterie, Automat folosește placa integrată: economisește energie, dar jocurile solicitante pot rula mai lent.
 Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Nucleele care nu pot folosi Vulkan folosesc în continuare OpenGL, pe placa aleasă de sistem.
 Cross	Cruce
 Circle	Cerc

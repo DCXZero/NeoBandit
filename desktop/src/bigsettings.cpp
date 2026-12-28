@@ -284,6 +284,7 @@ BigScreen::Page BigScreen::videoPage(Surface on) {
     card.disabled = settings.graphicsApi() == GraphicsApi::OpenGL;
     page.rows.push_back(std::move(card));
     page.rows.push_back(note(text(REOPEN), true));
+    page.rows.push_back(note(tl("On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.")));
     page.rows.push_back(note(tl(NATIVE_NOTE)));
 
     page.rows.push_back(heading(tl("Sound")));
