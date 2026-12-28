@@ -21,24 +21,20 @@ object NativeInput {
         port: Int,
     ): String = nativeControllerPreferenceKey(systemDbName, coreName, port)
 
-    fun supportsAutomatic(
-        port: Int,
-        controllerNames: List<String>,
-    ): Boolean = nativeSupportsAutomatic(port, controllerNames.toTypedArray())
+    fun supportsAutomatic(names: List<String>) = nativeSupportsAutomatic(names.toTypedArray())
 
     /** The position of the port's controller in [controllerNames]. */
     fun chooseController(
-        port: Int,
         controllerNames: List<String>,
         chosen: String?,
         sixButtons: Boolean?,
         vertical: Boolean?,
-    ): Int = nativeChooseController(port, controllerNames.toTypedArray(), chosen, sixButtons.toInt(), vertical.toInt())
+    ): Int = nativeChooseController(controllerNames.toTypedArray(), chosen, sixButtons.toInt(), vertical.toInt())
 
     fun usesAutomatic(
-        port0ControllerNames: List<String>,
+        controllerNames: List<String>,
         chosen: String?,
-    ): Boolean = nativeUsesAutomatic(port0ControllerNames.toTypedArray(), chosen)
+    ): Boolean = nativeUsesAutomatic(controllerNames.toTypedArray(), chosen)
 
     /** Bytes to read from the start of a Mega Drive / Mega-CD game for [segaIoSupport]. */
     const val SEGA_HEAD_BYTES = 512 + 16384
@@ -191,13 +187,9 @@ object NativeInput {
         port: Int,
     ): String
 
-    @JvmStatic private external fun nativeSupportsAutomatic(
-        port: Int,
-        names: Array<String>,
-    ): Boolean
+    @JvmStatic private external fun nativeSupportsAutomatic(names: Array<String>): Boolean
 
     @JvmStatic private external fun nativeChooseController(
-        port: Int,
         names: Array<String>,
         chosen: String?,
         sixButtons: Int,

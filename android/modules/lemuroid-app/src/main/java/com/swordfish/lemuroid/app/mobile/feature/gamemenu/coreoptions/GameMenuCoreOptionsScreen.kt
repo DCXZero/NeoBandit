@@ -67,7 +67,7 @@ private fun ControllersOptions(
     ) {
         visibleControllers.forEach { (port, controllerConfigs) ->
             // NeoBandit: "Automatic" (the default where offered) picks 4/3 or 6 buttons per game.
-            val automatic = ControllerConfigsManager.supportsAutomatic(port, controllerConfigs!!)
+            val automatic = ControllerConfigsManager.supportsAutomatic(controllerConfigs!!)
             val names =
                 (if (automatic) listOf(ControllerConfigsManager.AUTOMATIC) else emptyList()) +
                     controllerConfigs.map { it.name }

@@ -23,22 +23,21 @@ inline constexpr const char* AUTOMATIC = "automatic";
 /** Where a port's controller type is stored. */
 std::string controllerPreferenceKey(const std::string& systemDbName, const std::string& coreName, int port);
 
-/** Genesis, Mega-CD, 32X and arcade (a 6-button choice) and WonderSwan (a portrait choice): port 0. */
-bool supportsAutomatic(int port, const std::vector<catalog::ControllerConfig>& controllers);
+/** Genesis, Mega-CD, 32X and arcade (a 6-button choice) and WonderSwan (a portrait choice). */
+bool supportsAutomatic(const std::vector<catalog::ControllerConfig>& controllers);
 
 /**
  * The position in [controllers] of the port's controller: [chosen] (the stored type, if any), or for
  * "Automatic" the one the game wants ([sixButtons], [vertical]: unknown when absent).
  */
 int chooseController(
-        int port,
         const std::vector<catalog::ControllerConfig>& controllers,
         const std::optional<std::string>& chosen,
         std::optional<bool> sixButtons,
         std::optional<bool> vertical);
 
-/** Whether port 0 uses "Automatic" ([chosen]: the stored type, if any). */
-bool usesAutomatic(const std::vector<catalog::ControllerConfig>& port0Controllers, const std::optional<std::string>& chosen);
+/** Whether a port uses "Automatic" ([chosen]: the stored type, if any). */
+bool usesAutomatic(const std::vector<catalog::ControllerConfig>& controllers, const std::optional<std::string>& chosen);
 
 /** Bytes read from the start of a Mega Drive / Mega-CD game: enough for a .smd's header and first block. */
 inline constexpr int SEGA_HEAD_BYTES = 512 + 16384;

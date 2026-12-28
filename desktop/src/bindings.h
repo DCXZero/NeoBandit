@@ -32,7 +32,7 @@ constexpr int FIRST_SHORTCUT = int(Action::Menu);
 constexpr bool isShortcut(Action action) { return int(action) >= FIRST_SHORTCUT; }
 
 /** Consoles whose controllers are so different that some buttons have keys of their own. */
-enum class KeySet { Common, PlayStation, Nintendo64, Fbneo, FbneoSix, Mame };
+enum class KeySet { Common, PlayStation, Nintendo64, Fbneo, Mame, ArcadeSix };
 KeySet keySetOf(const std::string& systemId);
 constexpr bool isArcade(KeySet set) { return set >= KeySet::Fbneo; }
 constexpr bool isArcade(Action action) { return action >= Action::ArcadeA && action <= Action::ArcadeF; }
@@ -59,8 +59,8 @@ constexpr Action keyedAs(Action button, KeySet set) {
         }
     }
     if (isArcade(set)) {
-        // FBNeo puts the six of a fighting game as on the machine: punches above, kicks below.
-        const bool six = set == KeySet::FbneoSix, mame = set == KeySet::Mame;
+        // The six of a fighting game are as on the machine: punches above, kicks below.
+        const bool six = set == KeySet::ArcadeSix, mame = set == KeySet::Mame;
         switch (button) {
             case Action::B: return six ? Action::ArcadeD : Action::ArcadeA;
             case Action::A: return six ? Action::ArcadeE : Action::ArcadeB;

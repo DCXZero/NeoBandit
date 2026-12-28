@@ -81,7 +81,7 @@ TEST_CASE("Genesis: A, B, C and X, Y, Z from left to right, as the core reads th
 }
 
 TEST_CASE("Touch layouts: every controller, on every kind of screen") {
-    CHECK(controllerNames().size() == 25);
+    CHECK(controllerNames().size() == 31);
     for (const auto& name : controllerNames()) {
         CAPTURE(name);
         for (bool landscape : {false, true}) {
@@ -145,11 +145,58 @@ TEST_CASE("The buttons of each controller, for a list") {
     CHECK(called(b::R2) == "R");
     CHECK(dreamcast.leftStick);
     CHECK_FALSE(dreamcast.rightStick);
+    // The right one is I.
+    CHECK(buttonsOf("PCE").buttons.front().id == b::A);
+    CHECK(buttonsOf("PCE").buttons.front().label == "I");
+    CHECK(buttonsOf("VIRTUALBOY").rightStick);
+    CHECK_FALSE(buttonsOf("VIRTUALBOY").cButtons);
+    CHECK(buttonsOf("WS_LANDSCAPE").buttons.size() == 7);
     for (const auto& name : controllerNames()) {
         std::set<int> ids;
         for (const auto& button : buttonsOf(name).buttons) CHECK(ids.insert(button.id).second);
         CHECK_MESSAGE(!ids.empty(), name);
     }
+}
+
+TEST_CASE("Touch layouts: Start and Select are level with each other; one alone goes down with its dial") {
+    for (const bool landscape : {false, true}) {
+        const auto screen = phone(landscape);
+        const auto top = [&](const char* controller, uint32_t button) {
+            for (const auto& control : layOut(controller, screen).controls) {
+                for (const auto& spot : control.spots) if (spot.buttons == button) return control.rect.top;
+            }
+            FAIL(controller);
+            return 0.0f;
+        };
+        for (const char* both : {"PSP", "NINTENDO_3DS", "PSX", "SNES", "VIRTUALBOY"}) {
+            CAPTURE(both);
+            CHECK(std::abs(top(both, mask(b::START)) - top(both, mask(b::SELECT))) < 2);
+        }
+        // As far above R as with a Select on the other side of a dial that isn't let down.
+        const float dreamcast = top("DREAMCAST", mask(b::R2)) - top("DREAMCAST", mask(b::START));
+        const float psp = top("PSP", mask(b::R1)) - top("PSP", mask(b::START));
+        CHECK(psp > dreamcast + 50);
+        if (!landscape) CHECK(std::abs(dreamcast) < 40);
+    }
+}
+
+TEST_CASE("Touch: the second d-pads of WonderSwan and Virtual Boy") {
+    Engine swan = engineFor("WS_LANDSCAPE", phone());
+    const auto y1 = spot(swan, mask(b::R2));
+    CHECK(y1.label == "Y1");
+    swan.down(0, y1.rect.centerX(), y1.rect.centerY(), 0);
+    CHECK(swan.pad().buttons == mask(b::R2));
+
+    // Virtual Boy's is the right stick.
+    Engine virtualBoy = engineFor("VIRTUALBOY", phone());
+    for (const auto& control : virtualBoy.layout().controls) {
+        if (control.kind != Control::Kind::Cross || control.key == dpad(virtualBoy).key) continue;
+        const auto right = at(control, 0);
+        virtualBoy.down(0, right.x, right.y, 0);
+    }
+    CHECK(virtualBoy.pad().rightX == doctest::Approx(1));
+    CHECK(virtualBoy.pad().leftX == 0);
+    CHECK(virtualBoy.pad().buttons == 0);
 }
 
 TEST_CASE("Touch layouts: no controls, the whole screen for the game") {

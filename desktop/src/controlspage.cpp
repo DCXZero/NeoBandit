@@ -20,6 +20,7 @@
 #include <algorithm>
 
 #include "gamepadpicture.h"
+#include "input/keypad.h"
 #include "keys.h"
 #include "messages.h"
 #include "settingdata.h"
@@ -83,6 +84,11 @@ std::vector<ControlSection> buttonSections(const catalog::GameSystem* system) {
             const auto its = touch::buttonsOf(kind.touchControllerId);
             const auto size = [](const auto& one) { return one.buttons.size() + (one.leftStick ? 1 : 0) + (one.rightStick ? 1 : 0); };
             if (size(its) > size(has)) has = its;
+        }
+        // Those that are keys of its number keypad.
+        for (const auto& key : lemuroid::input::keypadFor(system->cores.front().coreId)) {
+            if (key.kind != lemuroid::input::KeypadKey::Kind::Button) continue;
+            if (std::ranges::find(has.buttons, key.code, &touch::ButtonName::id) == has.buttons.end()) has.buttons.push_back({key.code, key.label});
         }
     } else {
         has.leftStick = has.rightStick = true;

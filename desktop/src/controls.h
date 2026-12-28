@@ -71,7 +71,7 @@ public:
     /** By port: those the game has now, when they aren't the console's first ones. */
     void setControllers(const std::map<int, const lemuroid::catalog::ControllerConfig*>& types);
     /** An FBNeo game with three punches and three kicks. It says it once it has started. */
-    void usePunchesAndKicks() { keySet = KeySet::FbneoSix; }
+    void usePunchesAndKicks() { keySet = KeySet::ArcadeSix; }
 
     /** The app's shortcut that a gamepad's button does in [event], and whether it was pressed or let go. */
     std::optional<std::pair<Action, bool>> shortcut(const SDL_Event& event);
@@ -196,6 +196,7 @@ private:
     std::array<Keys, 1 + PLAYERS> keyboards;
     bool keyboardGame = false;
     KeySet keySet = KeySet::Common;
+    bool mame = false;
     bool touching = false;
     /** Held in a DOS game, with what each was when pressed: Shift may change it before it's let go. */
     std::vector<std::pair<SDL_Scancode, SDL_Keycode>> gameKeys;

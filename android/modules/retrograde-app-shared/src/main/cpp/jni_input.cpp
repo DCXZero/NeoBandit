@@ -81,14 +81,14 @@ JNIEXPORT jstring JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeInput_
 }
 
 JNIEXPORT jboolean JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeInput_nativeSupportsAutomatic(
-        JNIEnv* env, jclass, jint port, jobjectArray names) {
-    return input::supportsAutomatic(port, controllersFromJava(env, names));
+        JNIEnv* env, jclass, jobjectArray names) {
+    return input::supportsAutomatic(controllersFromJava(env, names));
 }
 
 JNIEXPORT jint JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeInput_nativeChooseController(
-        JNIEnv* env, jclass, jint port, jobjectArray names, jstring chosen, jint sixButtons, jint vertical) {
+        JNIEnv* env, jclass, jobjectArray names, jstring chosen, jint sixButtons, jint vertical) {
     return input::chooseController(
-            port, controllersFromJava(env, names), jni::optionalFromJava(env, chosen), optionalBool(sixButtons), optionalBool(vertical));
+            controllersFromJava(env, names), jni::optionalFromJava(env, chosen), optionalBool(sixButtons), optionalBool(vertical));
 }
 
 JNIEXPORT jboolean JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeInput_nativeUsesAutomatic(

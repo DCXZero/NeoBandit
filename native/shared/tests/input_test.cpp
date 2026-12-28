@@ -24,20 +24,19 @@ TEST_CASE("Controller types") {
     auto plain = controllers({"default", "other"});
 
     CHECK(controllerPreferenceKey("md", "genesis_plus_gx", 0) == "pref_key_controller_type_md_genesis_plus_gx_0");
-    CHECK(supportsAutomatic(0, genesis));
-    CHECK_FALSE(supportsAutomatic(1, genesis));
-    CHECK_FALSE(supportsAutomatic(0, plain));
+    CHECK(supportsAutomatic(genesis));
+    CHECK_FALSE(supportsAutomatic(plain));
 
-    CHECK(chooseController(0, genesis, std::nullopt, true, std::nullopt) == 1);
-    CHECK(chooseController(0, genesis, std::nullopt, false, std::nullopt) == 0);
-    CHECK(chooseController(0, genesis, std::nullopt, std::nullopt, std::nullopt) == 0);
-    CHECK(chooseController(0, genesis, std::string("automatic"), true, std::nullopt) == 1);
-    CHECK(chooseController(0, genesis, std::string("default"), true, std::nullopt) == 0);
-    CHECK(chooseController(0, genesis, std::string("gone"), true, std::nullopt) == 0);
-    CHECK(chooseController(0, swan, std::nullopt, std::nullopt, true) == 1);
-    CHECK(chooseController(0, swan, std::nullopt, std::nullopt, std::nullopt) == 0);
-    CHECK(chooseController(0, plain, std::string("other"), std::nullopt, std::nullopt) == 1);
-    CHECK(chooseController(0, plain, std::string("automatic"), true, std::nullopt) == 0);
+    CHECK(chooseController(genesis, std::nullopt, true, std::nullopt) == 1);
+    CHECK(chooseController(genesis, std::nullopt, false, std::nullopt) == 0);
+    CHECK(chooseController(genesis, std::nullopt, std::nullopt, std::nullopt) == 0);
+    CHECK(chooseController(genesis, std::string("automatic"), true, std::nullopt) == 1);
+    CHECK(chooseController(genesis, std::string("default"), true, std::nullopt) == 0);
+    CHECK(chooseController(genesis, std::string("gone"), true, std::nullopt) == 0);
+    CHECK(chooseController(swan, std::nullopt, std::nullopt, true) == 1);
+    CHECK(chooseController(swan, std::nullopt, std::nullopt, std::nullopt) == 0);
+    CHECK(chooseController(plain, std::string("other"), std::nullopt, std::nullopt) == 1);
+    CHECK(chooseController(plain, std::string("automatic"), true, std::nullopt) == 0);
 
     CHECK(usesAutomatic(genesis, std::nullopt));
     CHECK(usesAutomatic(genesis, std::string("automatic")));

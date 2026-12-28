@@ -54,7 +54,7 @@ ControllerTypes::ControllerTypes(const catalog::GameSystem& system, const std::s
     for (const auto& port : system.cores.front().controllers) {
         const auto choice = std::ranges::find(choices, keyOf(system, port.port), &lemuroid::coreoptions::StoredValue::preferenceKey);
         if (choice != choices.end()) chosen[port.port] = choice->value;
-        if (!input::supportsAutomatic(port.port, port.configs)) continue;
+        if (!input::supportsAutomatic(port.configs)) continue;
         // Arcade cores say it themselves.
         const auto has = [&](std::string_view controller) { return std::ranges::find(port.configs, controller, &catalog::ControllerConfig::touchControllerId) != port.configs.end(); };
         if (has("GENESIS_6")) sixButtons = input::segaSixButtons(title, ioSupport(path));
@@ -68,7 +68,7 @@ void ControllerTypes::update() {
     if (system == nullptr) return;
     for (const auto& port : system->cores.front().controllers) {
         const auto choice = chosen.find(port.port);
-        const int index = input::chooseController(port.port, port.configs, choice != chosen.end() ? std::optional(choice->second) : std::nullopt, sixButtons, vertical);
+        const int index = input::chooseController(port.configs, choice != chosen.end() ? std::optional(choice->second) : std::nullopt, sixButtons, vertical);
         if (index >= 0) now[port.port] = &port.configs[size_t(index)];
     }
 }

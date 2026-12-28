@@ -162,10 +162,13 @@ void Controls::setGame(const lemuroid::catalog::GameSystem* system, const lemuro
     }
     keyboardGame = system != nullptr && system->id == "DOS";
     keySet = system != nullptr ? keySetOf(system->id) : KeySet::Common;
+    mame = keySet == KeySet::Mame;
 }
 
 void Controls::setControllers(const std::map<int, const lemuroid::catalog::ControllerConfig*>& types) {
     for (const auto& [port, type] : types) if (port >= 0 && port < PLAYERS) controllers[size_t(port)] = type;
+    // MAME's follow the kind of controller.
+    if (mame && controllers[0] != nullptr) keySet = controllers[0]->touchControllerId == "ARCADE_6" ? KeySet::ArcadeSix : KeySet::Mame;
 }
 
 void Controls::setConfig(ControlsConfig given) {

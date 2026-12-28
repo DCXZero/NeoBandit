@@ -97,7 +97,7 @@ std::vector<ControllerSetting> controllerSettings(const catalog::GameSystem& sys
     for (const auto& port : system.cores.front().controllers) {
         if (port.configs.size() < 2) continue;
         ControllerSetting setting {QString::fromStdString(ControllerTypes::keyOf(system, port.port)), text("core_settings_controller").replace("%1$s", QString::number(port.port + 1)), {}};
-        if (lemuroid::input::supportsAutomatic(port.port, port.configs)) setting.kinds.emplace_back(lemuroid::input::AUTOMATIC, text("controller_automatic"));
+        if (lemuroid::input::supportsAutomatic(port.configs)) setting.kinds.emplace_back(lemuroid::input::AUTOMATIC, text("controller_automatic"));
         for (const auto& kind : port.configs) setting.kinds.emplace_back(QString::fromStdString(kind.name), text(kind.displayName));
         result.push_back(std::move(setting));
     }

@@ -63,7 +63,7 @@ struct Face {
 
 /** Something at an angle around the dial (0 right, 90 up). */
 struct Around {
-    enum class Type { Button, Stick, Cross, Space };
+    enum class Type { Button, Stick, Cross, Faces, Space };
     Type type = Type::Button;
     float angle = 90;
     /** Landscape's own angle; the outer side there covers less of the picture. */
@@ -74,9 +74,13 @@ struct Around {
     float scale = 1;
     /** Start, Select...: rarely pressed, so they have the function buttons' size. */
     bool system = false;
-    /** Stays level with the other side's when the dial is let down. */
+    /** Stays level with the other side's when the dial is let down (with none there, it goes down too). */
     bool lifted = false;
     Direction direction = Direction::LeftStick;
+    /** A cross's; the Nintendo 64's C-buttons have none. */
+    bool diagonals = true;
+    /** A small dial of buttons. */
+    std::vector<Face> faces;
     /** Turns back this many times with the dial's rotation. */
     float counterRotation = 0;
     /** Fingers slide onto it. */
@@ -156,6 +160,16 @@ Around stick(Direction direction) {
     return a;
 }
 
+/** A second d-pad, on the right stick. */
+Around rightCross() {
+    Around a;
+    a.type = Around::Type::Cross;
+    a.angle = -100;
+    a.scale = 2;
+    a.direction = Direction::RightStick;
+    return a;
+}
+
 /** Keeps the room of the other side's button, so both dials get the same size and height. */
 Around space() {
     Around a;
@@ -227,11 +241,8 @@ std::map<std::string, Definition> makeDefinitions() {
                         .sticks = true};
 
     // The C-buttons are the right stick.
-    Around cButtons;
-    cButtons.type = Around::Type::Cross;
-    cButtons.angle = -100;
-    cButtons.scale = 2;
-    cButtons.direction = Direction::RightStick;
+    Around cButtons = rightCross();
+    cButtons.diagonals = false;
     all["N64"] = {.left = cross({leftStick, L, shoulder(L2, "Z", 60)}),
                   .right = faces({{B, "A"}, {Y, "B"}, {L2, "Z"}}, 90, {R, start(2), cButtons}),
                   .sticks = true};
@@ -252,11 +263,21 @@ std::map<std::string, Definition> makeDefinitions() {
     joystickButton.composites = false;
     all["ATARI2600"] = {.left = cross({consoleSwitch(L1, "DIFF.A", 120), consoleSwitch(L2, "DIFF.B", 60)}),
                         .right = joystickButton};
-    all["ATARI7800"] = {.left = cross({select(2, 0)}), .right = faces(pair("2", "1"), 0, {start(2, 0)})};
+    all["ATARI7800"] = {.left = cross({consoleSwitch(SELECT, "SELECT", 120), consoleSwitch(X, "RESET", 60)}),
+                        .right = faces(pair("2", "1"), 0, {consoleSwitch(START, "PAUSE", 60)})};
+    // The rest of its number keypad is a button of the app; most games start with 1 or 2.
+    all["COLECOVISION"] = {.left = cross({consoleSwitch(Y, "1", 120)}),
+                           .right = faces(pair("R", "L"), 0, {consoleSwitch(X, "2", 60)})};
+    // Select: Pause. Start: Start.
+    all["ATARI5200"] = {.left = cross({select(2, 0)}), .right = faces(pair("1", "2"), 0, {start(2, 0)})};
+    // Select swaps the two controllers, which some games need.
+    all["INTELLIVISION"] = {.left = cross({select(2, 0)}),
+                            .right = faces({{B, "R"}, {A, "L"}, {Y, "TOP"}}, 30, {start(2, 0)})};
+    all["VECTREX"] = {.left = cross({}), .right = faces({{A, "1"}, {B, "2"}, {Y, "4"}, {X, "3"}}, 0, {})};
     all["SMS"] = {.left = cross({space()}), .right = faces(pair("2", "1"), 0, {start(2, 0)})};
     all["GG"] = {.left = cross({space()}), .right = faces(pair("2", "1"), -30, {start(2, 0)})};
     all["NGP"] = {.left = cross({space()}), .right = faces(pair("B", "A"), -30, {start(2, 0)})};
-    all["PCE"] = {.left = cross({select(2, 0)}), .right = faces(pair("II", "I"), 0, {start(2, 0)})};
+    all["PCE"] = {.left = cross({select(2, 0)}), .right = faces(pair("I", "II"), 0, {start(2, 0)})};
     all["LYNX"] = {.left = cross({shoulder(L1, "OPTION 1", 120), shoulder(R1, "OPTION 2", 60)}),
                    .right = faces(pair("A", "B"), -15, {start(2, 0)})};
 
@@ -268,9 +289,24 @@ std::map<std::string, Definition> makeDefinitions() {
     all["DOS"] = {.left = cross({PS_L1, PS_L2, select(2), leftStick, keyboard}),
                   .right = faces(ABXY, 0, {PS_R1, PS_R2, start(2), rightStick}),
                   .sticks = true};
-    all["WS_LANDSCAPE"] = {.left = cross({space()}), .right = faces(pair("A", "B"), -30, {start(2)})};
-    all["WS_PORTRAIT"] = {.left = cross({space()}),
-                          .right = faces({{A, "X3"}, {B, "X4"}, {Y, "X1"}, {X, "X2"}}, 0, {start(2)})};
+    // Its second d-pad is four buttons.
+    Around yButtons;
+    yButtons.type = Around::Type::Faces;
+    yButtons.angle = -80;
+    yButtons.scale = 2;
+    yButtons.faces = {{R1, "Y2"}, {L2, "Y3"}, {L1, "Y4"}, {R2, "Y1"}};
+    all["WS_LANDSCAPE"] = {.left = cross({space(), yButtons}),
+                           .right = faces(pair("A", "B"), -30, {start(2)}),
+                           .sticks = true};
+    // Held upright, its A and B are above.
+    all["WS_PORTRAIT"] = {.left = cross({shoulder(L1, "A", 120)}),
+                          .right = faces({{A, "X3"}, {B, "X4"}, {Y, "X1"}, {X, "X2"}}, 0,
+                                         {shoulder(R1, "B", 60), start(2, 1)})};
+    all["VIRTUALBOY"] = {.left = cross({L, select(2, 1)}),
+                         .right = faces(pair("A", "B"), -30, {R, start(2, 1), rightCross()}),
+                         .sticks = true};
+    all["POKEMINI"] = {.left = cross({shoulder(L1, "SHAKE", 120)}),
+                       .right = faces(pair("A", "B"), -30, {shoulder(R1, "C", 60)})};
     return all;
 }
 
@@ -443,6 +479,9 @@ public:
         minFunction_ = px(MIN_FUNCTION_BUTTON);
         maxDial_ = std::max(px((screen.landscape ? DIAL_LANDSCAPE : DIAL_PORTRAIT) * scale), minDial_);
         maxFunction_ = std::max(px(FUNCTION_BUTTON * scale), minFunction_);
+        const auto lifted = [](const Side& side) { return std::ranges::any_of(side.around, &Around::lifted); };
+        level_ = lifted(definition.left) && lifted(definition.right);
+
         // Beside a stick under the circles the function row goes up a bit, in the outer corner.
         spacing_ = !definition.sticks ? FUNCTION_ROW_SPACING : screen.landscape ? -0.1f : -0.3f;
 
@@ -454,8 +493,8 @@ public:
         right_.left = false;
         right_.rotation = -settings.rotation * MAX_ROTATION;
         if (definition.touchscreen && !definition.sticks) {
-            // DS: the microphone and closing the console (L2 and L3: see Input::setMelonDsButtons).
-            right_.functions = {L2, L3};
+            // DS: closing the console and, beside Menu, the microphone (L3 and L2: see Input::setMelonDsButtons).
+            right_.functions = {L3, L2};
         }
         if (screen.keypadButton) right_.functions.push_back(KEYPAD);
         right_.functions.push_back(MENU);
@@ -511,7 +550,8 @@ private:
             const float difference = lowest - s->circles.bottom;
             s->drop = difference < ALIGN_TOLERANCE ? 0 : std::min(difference, MAX_DIAL_DROP);
             s->raise = difference - s->drop;
-            // Start and Select don't go down with it.
+            // Start and Select don't go down with it, to stay level. One alone does, to be in reach.
+            if (!level_) continue;
             for (const auto& around : s->side->around) {
                 if (!around.lifted) continue;
                 const Rect r = placeAround(around, s->rotation, systemScale, screen_.landscape);
@@ -618,7 +658,7 @@ private:
             if (around.type == Around::Type::Space) continue;
             Rect r = placeAround(around, s.rotation, systemScale_, screen_.landscape);
             // Start and Select stay level with the other side's when this dial is let down.
-            const float lift = around.lifted ? std::round(s.drop * dial_) : 0;
+            const float lift = level_ && around.lifted ? std::round(s.drop * dial_) : 0;
             r = inset({center.x + r.left * dial_, center.y + r.top * dial_ - lift, center.x + r.right * dial_,
                        center.y + r.bottom * dial_ - lift},
                       padding_);
@@ -627,6 +667,11 @@ private:
             if (around.type == Around::Type::Button) {
                 control = singleButton(key, r, around.id, around.icon, around.label);
                 control.slides = around.slides;
+            } else if (around.type == Around::Type::Faces) {
+                control.key = key;
+                control.rect = r;
+                control.slides = true;
+                addFaces(control, around.faces, 0, true);
             } else {
                 control.key = key;
                 control.rect = r;
@@ -636,7 +681,7 @@ private:
                     control.stickButton = mask(around.id);
                 } else {
                     control.kind = Control::Kind::Cross;
-                    control.diagonals = false;
+                    control.diagonals = around.diagonals;
                     addDirections(control, true);
                 }
             }
@@ -678,6 +723,8 @@ private:
     const Definition& definition_;
     const Screen& screen_;
     Solved left_, right_;
+    /** Both sides have a Start, a Select or the like, to keep level. */
+    bool level_ = false;
     float padding_ = 0, marginX_ = 0, marginY_ = 0;
     float minDial_ = 0, maxDial_ = 0, minFunction_ = 0, maxFunction_ = 0;
     float spacing_ = 0, systemScale_ = 1, dial_ = 1, function_ = 1, sideWidth_ = 0;
@@ -746,7 +793,9 @@ ControllerButtons buttonsOf(const std::string& controller) {
         for (const auto& around : side->around) {
             if (around.type == Around::Type::Stick || around.type == Around::Type::Cross) {
                 (around.direction == Direction::RightStick ? result.rightStick : result.leftStick) = true;
-                result.cButtons = result.cButtons || around.type == Around::Type::Cross;
+                result.cButtons = result.cButtons || !around.diagonals;
+            } else if (around.type == Around::Type::Faces) {
+                for (const auto& face : around.faces) add(face.id, face.label, face.icon);
             } else if (around.type == Around::Type::Button) {
                 if (around.system) last.push_back({around.id, around.label, around.icon});
                 else add(around.id, around.label, around.icon);

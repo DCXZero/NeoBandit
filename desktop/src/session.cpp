@@ -210,6 +210,13 @@ void Session::applyControllers() {
             }
         }
     }
+    // PicoDrive (32X) has it as an option: without it X, Y, Z and Mode do nothing.
+    if (file.core->id == "PICODRIVE") {
+        for (const auto& [port, wanted] : controllerTypes.types()) {
+            if (port > 1) continue;
+            engine().updateVariable({"picodrive_input" + std::to_string(port + 1), wanted->name == "default_6" ? "6 button pad" : "3 button pad", ""});
+        }
+    }
 }
 
 bool Session::chooseController(const std::string& key, const std::string& name) {

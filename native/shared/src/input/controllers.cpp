@@ -111,18 +111,17 @@ std::string controllerPreferenceKey(const std::string& systemDbName, const std::
     return "pref_key_controller_type_" + systemDbName + "_" + coreName + "_" + std::to_string(port);
 }
 
-bool supportsAutomatic(int port, const std::vector<catalog::ControllerConfig>& controllers) {
-    return port == 0 && controllers.size() == 2 && (hasName(controllers, SIX_BUTTONS) || hasName(controllers, PORTRAIT));
+bool supportsAutomatic(const std::vector<catalog::ControllerConfig>& controllers) {
+    return controllers.size() == 2 && (hasName(controllers, SIX_BUTTONS) || hasName(controllers, PORTRAIT));
 }
 
 int chooseController(
-        int port,
         const std::vector<catalog::ControllerConfig>& controllers,
         const std::optional<std::string>& chosen,
         std::optional<bool> sixButtons,
         std::optional<bool> vertical) {
     if (controllers.empty()) return -1;
-    bool automatic = supportsAutomatic(port, controllers);
+    bool automatic = supportsAutomatic(controllers);
     std::optional<std::string> name = chosen;
     if (!name && automatic) name = AUTOMATIC;
 
@@ -142,8 +141,8 @@ int chooseController(
     return first([&](const auto& it) { return name && it.name == *name; });
 }
 
-bool usesAutomatic(const std::vector<catalog::ControllerConfig>& port0Controllers, const std::optional<std::string>& chosen) {
-    if (!supportsAutomatic(0, port0Controllers)) return false;
+bool usesAutomatic(const std::vector<catalog::ControllerConfig>& controllers, const std::optional<std::string>& chosen) {
+    if (!supportsAutomatic(controllers)) return false;
     return !chosen || *chosen == AUTOMATIC;
 }
 

@@ -34,15 +34,55 @@ const ControllerConfig SNES {
     .tiltConfigurations = {"TILT_CONFIGURATION_DISABLED", "TILT_CONFIGURATION_CROSS", "TILT_CONFIGURATION_L_R"},
 };
 
-// NeoBandit: the SNES pad, but a gamepad's d-pad and left stick only move the d-pad: Gearcoleco
+// NeoBandit: a gamepad's d-pad and left stick only move the d-pad: Gearcoleco
 // reads the left stick as keypad 9 (up/down) and 0 (left/right).
 const ControllerConfig COLECOVISION {
     .name = "default",
     .displayName = "controller_default",
-    .touchControllerId = "SNES",
+    .touchControllerId = "COLECOVISION",
     .mergeDPADAndLeftStickEvents = true,
     .mergeIntoDPADOnly = true,
+    .tiltConfigurations = {"TILT_CONFIGURATION_DISABLED", "TILT_CONFIGURATION_CROSS"},
+};
+
+const ControllerConfig ATARI_5200 {
+    .name = "default",
+    .displayName = "controller_default",
+    .touchControllerId = "ATARI5200",
+    .mergeDPADAndLeftStickEvents = true,
+    .tiltConfigurations = {"TILT_CONFIGURATION_DISABLED", "TILT_CONFIGURATION_CROSS"},
+};
+
+const ControllerConfig INTELLIVISION {
+    .name = "default",
+    .displayName = "controller_default",
+    .touchControllerId = "INTELLIVISION",
+    .mergeDPADAndLeftStickEvents = true,
+    .tiltConfigurations = {"TILT_CONFIGURATION_DISABLED", "TILT_CONFIGURATION_CROSS"},
+};
+
+const ControllerConfig VECTREX {
+    .name = "default",
+    .displayName = "controller_default",
+    .touchControllerId = "VECTREX",
+    .mergeDPADAndLeftStickEvents = true,
+    .tiltConfigurations = {"TILT_CONFIGURATION_DISABLED", "TILT_CONFIGURATION_CROSS"},
+};
+
+const ControllerConfig VIRTUALBOY {
+    .name = "default",
+    .displayName = "controller_default",
+    .touchControllerId = "VIRTUALBOY",
+    .mergeDPADAndLeftStickEvents = true,
     .tiltConfigurations = {"TILT_CONFIGURATION_DISABLED", "TILT_CONFIGURATION_CROSS", "TILT_CONFIGURATION_L_R"},
+};
+
+const ControllerConfig POKEMINI {
+    .name = "default",
+    .displayName = "controller_default",
+    .touchControllerId = "POKEMINI",
+    .mergeDPADAndLeftStickEvents = true,
+    .tiltConfigurations = {"TILT_CONFIGURATION_DISABLED", "TILT_CONFIGURATION_CROSS"},
 };
 
 const ControllerConfig SMS {
@@ -160,6 +200,7 @@ const ControllerConfig MAME_2003_4 {
     .displayName = "controller_arcade_4",
     .touchControllerId = "ARCADE_4",
     .mergeDPADAndLeftStickEvents = true,
+    .libretroDescriptor = "RetroPad",
     .tiltConfigurations = {"TILT_CONFIGURATION_DISABLED", "TILT_CONFIGURATION_CROSS"},
 };
 
@@ -168,6 +209,8 @@ const ControllerConfig MAME_2003_6 {
     .displayName = "controller_arcade_6",
     .touchControllerId = "ARCADE_6",
     .mergeDPADAndLeftStickEvents = true,
+    // Its two rows of three are the machine's, as in FBNeo. With "RetroPad", punches and kicks are mixed up.
+    .libretroDescriptor = "6-Button",
     .tiltConfigurations = {"TILT_CONFIGURATION_DISABLED", "TILT_CONFIGURATION_CROSS"},
 };
 
@@ -1159,6 +1202,9 @@ const std::vector<GameSystem>& allSystems() {
                     .coreId = "MAME2003PLUS",
                     .controllers = {
                         {0, {MAME_2003_4, MAME_2003_6}},
+                        {1, {MAME_2003_4, MAME_2003_6}},
+                        {2, {MAME_2003_4, MAME_2003_6}},
+                        {3, {MAME_2003_4, MAME_2003_6}},
                     },
                     .defaultSettings = {
                         // NeoBandit: its save files go straight in NeoBandit/saves/mame (see
@@ -1573,8 +1619,8 @@ const std::vector<GameSystem>& allSystems() {
                 {
                     .coreId = "A5200",
                     .controllers = {
-                        {0, {SNES}},
-                        {1, {SNES}},
+                        {0, {ATARI_5200}},
+                        {1, {ATARI_5200}},
                     },
                 },
             },
@@ -1683,8 +1729,12 @@ const std::vector<GameSystem>& allSystems() {
                 {
                     .coreId = "MEDNAFEN_VB",
                     .controllers = {
-                        {0, {SNES}},
-                        {1, {SNES}},
+                        {0, {VIRTUALBOY}},
+                        {1, {VIRTUALBOY}},
+                    },
+                    .defaultSettings = {
+                        // NeoBandit: the right stick is its second d-pad.
+                        {"vb_right_analog_to_digital", "enabled"},
                     },
                 },
             },
@@ -1702,8 +1752,8 @@ const std::vector<GameSystem>& allSystems() {
                 {
                     .coreId = "POKEMINI",
                     .controllers = {
-                        {0, {GBA}},
-                        {1, {GBA}},
+                        {0, {POKEMINI}},
+                        {1, {POKEMINI}},
                     },
                     .exposedSettings = {
                         {
@@ -1749,8 +1799,8 @@ const std::vector<GameSystem>& allSystems() {
                 {
                     .coreId = "VECX",
                     .controllers = {
-                        {0, {SNES}},
-                        {1, {SNES}},
+                        {0, {VECTREX}},
+                        {1, {VECTREX}},
                     },
                 },
             },
@@ -1790,8 +1840,8 @@ const std::vector<GameSystem>& allSystems() {
                 {
                     .coreId = "FREEINTV",
                     .controllers = {
-                        {0, {SNES}},
-                        {1, {SNES}},
+                        {0, {INTELLIVISION}},
+                        {1, {INTELLIVISION}},
                     },
                     .requiredBIOSFiles = {"exec.bin", "grom.bin"},
                 },

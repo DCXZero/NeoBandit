@@ -35,7 +35,6 @@ class ControllerConfigsManager(
 
                     val index =
                         NativeInput.chooseController(
-                            port,
                             controllers.map { it.name },
                             currentName,
                             sixButtons,
@@ -47,33 +46,29 @@ class ControllerConfigsManager(
                 }
         }
 
-    /** NeoBandit: whether the system/core is told it uses the "Automatic" controller type. */
+    /** NeoBandit: whether any of the system's players uses the "Automatic" controller type. */
     suspend fun usesAutomatic(
         systemId: SystemID,
         systemCoreConfig: SystemCoreConfig,
     ): Boolean =
         withContext(Dispatchers.IO) {
-            val controllers = systemCoreConfig.controllerConfigs[0] ?: return@withContext false
-            val name =
-                sharedPreferences.get().getString(
-                    getSharedPreferencesId(systemId.dbname, systemCoreConfig.coreID, 0),
-                    null,
-                )
-            NativeInput.usesAutomatic(controllers.map { it.name }, name)
+            systemCoreConfig.controllerConfigs.any { (port, controllers) ->
+                val name =
+                    sharedPreferences.get().getString(
+                        getSharedPreferencesId(systemId.dbname, systemCoreConfig.coreID, port),
+                        null,
+                    )
+                NativeInput.usesAutomatic(controllers.map { it.name }, name)
+            }
         }
 
     companion object {
         /** NeoBandit: the controller type picking 4/3 or 6 buttons per game (see AutomaticControllerDetector). */
         const val AUTOMATIC = NativeInput.AUTOMATIC
 
-        /**
-         * Genesis, Mega-CD, 32X and arcade (a 6-button choice) and WonderSwan (a portrait choice):
-         * the first controller.
-         */
-        fun supportsAutomatic(
-            port: Int,
-            controllers: List<ControllerConfig>,
-        ): Boolean = NativeInput.supportsAutomatic(port, controllers.map { it.name })
+        /** Genesis, Mega-CD, 32X and arcade (a 6-button choice) and WonderSwan (a portrait choice). */
+        fun supportsAutomatic(controllers: List<ControllerConfig>): Boolean =
+            NativeInput.supportsAutomatic(controllers.map { it.name })
 
         fun getSharedPreferencesId(
             systemId: String,

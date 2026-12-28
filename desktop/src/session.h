@@ -79,7 +79,10 @@ public:
     /** The user chose another one; see ControllerTypes::choose. */
     bool chooseController(const std::string& key, const std::string& name);
     /** The game's own buttons, once an arcade core has said them. */
-    void setSixButtons(std::optional<bool> six) { controllerTypes.setSixButtons(six); }
+    void setSixButtons(std::optional<bool> six) {
+        controllerTypes.setSixButtons(six);
+        applyControllers();
+    }
     /** From 0. False: there's no such disc. */
     bool changeDisk(int disk);
     /** Called with each autosave, while the game's picture is still there. */

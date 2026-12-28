@@ -27,4 +27,10 @@ enum class TouchControllerID {
     WS_PORTRAIT,
     NINTENDO_3DS,
     DREAMCAST,
+    COLECOVISION,
+    ATARI5200,
+    INTELLIVISION,
+    VECTREX,
+    VIRTUALBOY,
+    POKEMINI,
 }
