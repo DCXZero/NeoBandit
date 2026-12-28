@@ -120,6 +120,8 @@
     <string name="system_grid_details">%1$s παιχνίδια</string>
     <string name="tv_folder_picker_title">Επιλέξτε ένα φάκελο με ROMs</string>
     <string name="tv_folder_picker_action_choose">Επιλέξτε</string>
+    <string name="folder_picker_new_folder">Νέος φάκελος</string>
+    <string name="folder_picker_new_folder_failed">Δεν ήταν δυνατή η δημιουργία του φακέλου εδώ.</string>
     <string name="tv_folder_storage_primary">Κύριος αποθηκευτικός χώρος</string>
     <string name="tv_folder_storage_secondary">Δευτερεύων χώρος αποθήκευσης %1$s</string>
     <string name="tv_folder_storage_title">Επιλογή αποθηκευτικού χώρου</string>

@@ -120,6 +120,8 @@
     <string name="system_grid_details">%1$s ігор</string>
     <string name="tv_folder_picker_title">Вибрати директорію з ROM</string>
     <string name="tv_folder_picker_action_choose">Обрати</string>
+    <string name="folder_picker_new_folder">Нова папка</string>
+    <string name="folder_picker_new_folder_failed">Не вдалося створити папку тут.</string>
     <string name="tv_folder_storage_primary">Основне сховище</string>
     <string name="tv_folder_storage_secondary">Вторинне сховище %1$s</string>
     <string name="tv_folder_storage_title">Обрати сховище</string>

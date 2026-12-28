@@ -112,6 +112,8 @@
     <string name="system_grid_details">%1$s 個遊戲</string>
     <string name="tv_folder_picker_title">選擇 ROMs 目錄</string>
     <string name="tv_folder_picker_action_choose">選擇</string>
+    <string name="folder_picker_new_folder">新增資料夾</string>
+    <string name="folder_picker_new_folder_failed">無法在此處建立資料夾。</string>
     <string name="tv_folder_storage_primary">主存儲</string>
     <string name="tv_folder_storage_secondary">副儲存 %1$s</string>
     <string name="tv_folder_storage_title">選擇存儲</string>

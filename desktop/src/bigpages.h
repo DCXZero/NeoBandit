@@ -199,6 +199,7 @@ private:
     /** In pages, for a gamepad. */
     void browseHere(Surface surface, const QString& title, const QStringList& kinds, std::function<void(const QString&)> done);
     void browseIn(const QString& folder, const std::shared_ptr<struct Browsing>& how);
+    void createFolder(const QString& parent, const QString& name, const std::shared_ptr<struct Browsing>& how);
 
     // The game's menu.
     Page menuPage();

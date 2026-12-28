@@ -10,9 +10,12 @@ import android.os.Bundle
 import android.os.Environment
 import android.os.storage.StorageManager
 import android.os.storage.StorageVolume
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -25,6 +28,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.CreateNewFolder
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Storage
 import androidx.compose.runtime.Composable
@@ -34,6 +38,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -47,11 +52,13 @@ import androidx.core.content.ContextCompat
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.mobile.feature.main.CustomNameDialog
 import com.swordfish.lemuroid.app.tv.compose.TVAppTheme
 import com.swordfish.lemuroid.app.tv.compose.TVListRow
 import com.swordfish.lemuroid.app.tv.shared.BaseTVActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
@@ -143,6 +150,32 @@ private fun FolderPicker(
     }
     val entries = loaded.orEmpty()
 
+    // Making a folder needs a permission of its own. Android grants it with no question to who can read.
+    var naming by remember { mutableStateOf(false) }
+    val writePermission =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) naming = true else context.toast(R.string.storage_permission_denied)
+        }
+    val scope = rememberCoroutineScope()
+    if (naming && current != null) {
+        CustomNameDialog(
+            initialName = NEW_FOLDER_NAME,
+            title = stringResource(R.string.folder_picker_new_folder),
+            onDismiss = { naming = false },
+            onConfirm = { name ->
+                naming = false
+                scope.launch {
+                    val folder = withContext(Dispatchers.IO) { createFolder(current, name) }
+                    if (folder != null) {
+                        path = path + folder.absolutePath
+                    } else {
+                        context.toast(R.string.folder_picker_new_folder_failed)
+                    }
+                }
+            },
+        )
+    }
+
     val firstRow = remember(current) { FocusRequester() }
     LaunchedEffect(current, loaded != null) {
         delay(FOCUS_DELAY_MS)
@@ -187,6 +220,13 @@ private fun FolderPicker(
                         modifier = Modifier.focusRequester(firstRow),
                     )
                 }
+                item(key = "new") {
+                    TVListRow(
+                        headline = stringResource(R.string.folder_picker_new_folder),
+                        icon = Icons.Default.CreateNewFolder,
+                        onClick = { writePermission.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE) },
+                    )
+                }
             }
             items(entries, key = { it.file.absolutePath }) { entry ->
                 TVListRow(
@@ -206,6 +246,19 @@ private fun FolderPicker(
             }
         }
     }
+}
+
+private fun Context.toast(
+    @StringRes text: Int,
+) = Toast.makeText(this, text, Toast.LENGTH_LONG).show()
+
+/** The folder, also if it was already there; null if it can't be: a name Android refuses, or a drive it only reads. */
+private fun createFolder(
+    parent: File,
+    name: String,
+): File? {
+    if ('/' in name || name == "." || name == "..") return null
+    return File(parent, name).takeIf { it.isDirectory || it.mkdir() }
 }
 
 /** The device's own storage first, then USB drives and cards, with the names Android gives them. */
@@ -263,3 +316,4 @@ private fun volumePath(volume: StorageVolume): String? =
     }
 
 private const val FOCUS_DELAY_MS = 50L
+private const val NEW_FOLDER_NAME = "ROMS"

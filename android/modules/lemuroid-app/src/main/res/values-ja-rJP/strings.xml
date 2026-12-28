@@ -121,6 +121,8 @@
     <string name="system_grid_details">%1$s ゲーム</string>
     <string name="tv_folder_picker_title">ROMディレクトリを選択</string>
     <string name="tv_folder_picker_action_choose">選択</string>
+    <string name="folder_picker_new_folder">新しいフォルダ</string>
+    <string name="folder_picker_new_folder_failed">ここにフォルダを作成できませんでした。</string>
     <string name="tv_folder_storage_primary">プライマリストレージ</string>
     <string name="tv_folder_storage_secondary">セカンダリストレージ %1$s</string>
     <string name="tv_folder_storage_title">ストレージを選択</string>

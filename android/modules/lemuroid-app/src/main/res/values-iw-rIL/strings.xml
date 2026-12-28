@@ -91,6 +91,8 @@
     <string name="game_loader_error_save">משהו רע התרחש עם קובץ השמירה. אם הבעיה אינה מפסיקה, נסה לבטל את השמירה האוטומטית.</string>
     <string name="system_grid_details">%1$s משחקים</string>
     <string name="tv_folder_picker_action_choose">בחר</string>
+    <string name="folder_picker_new_folder">תיקייה חדשה</string>
+    <string name="folder_picker_new_folder_failed">לא ניתן היה ליצור את התיקייה כאן.</string>
     <string name="tv_folder_storage_primary">מקום אחסון ראשי</string>
     <string name="tv_folder_storage_secondary">מקום אחסון משני %1$s</string>
     <string name="tv_folder_storage_title">בחר מקום אחסון</string>

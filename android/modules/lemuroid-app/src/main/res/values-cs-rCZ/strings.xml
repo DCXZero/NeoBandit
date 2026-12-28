@@ -120,6 +120,8 @@
     <string name="system_grid_details">%1$s her</string>
     <string name="tv_folder_picker_title">Zvolit složku s ROMkami</string>
     <string name="tv_folder_picker_action_choose">Zvolit</string>
+    <string name="folder_picker_new_folder">Nová složka</string>
+    <string name="folder_picker_new_folder_failed">Složku zde nelze vytvořit.</string>
     <string name="tv_folder_storage_primary">Primární úložiště</string>
     <string name="tv_folder_storage_secondary">Sekundární úložiště %1$s</string>
     <string name="tv_folder_storage_title">Vyberte úložiště</string>

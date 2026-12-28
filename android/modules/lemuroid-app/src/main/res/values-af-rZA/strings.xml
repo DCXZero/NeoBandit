@@ -255,6 +255,8 @@
     <string name="system_grid_details">%1$s speletjies</string>
     <string name="tv_folder_picker_title">Kies ROM-vouer</string>
     <string name="tv_folder_picker_action_choose">Kies</string>
+    <string name="folder_picker_new_folder">Nuwe gids</string>
+    <string name="folder_picker_new_folder_failed">Die gids kon nie hier geskep word nie.</string>
     <string name="tv_folder_storage_primary">Primêre berging</string>
     <string name="tv_folder_storage_secondary">Sekondêre berging %1$s</string>
     <string name="tv_folder_storage_title">Kies berging</string>

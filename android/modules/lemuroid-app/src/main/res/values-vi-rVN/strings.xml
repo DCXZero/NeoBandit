@@ -111,6 +111,8 @@
     <string name="system_grid_details">%1$s trò chơi</string>
     <string name="tv_folder_picker_title">Chọn thư mục chứa ROM</string>
     <string name="tv_folder_picker_action_choose">Chọn</string>
+    <string name="folder_picker_new_folder">Thư mục mới</string>
+    <string name="folder_picker_new_folder_failed">Không thể tạo thư mục tại đây.</string>
     <string name="tv_folder_storage_primary">Kho lưu trữ chính</string>
     <string name="tv_folder_storage_secondary">Kho lưu trữ phụ %1$s</string>
     <string name="tv_folder_storage_title">Chọn kho lưu trữ</string>

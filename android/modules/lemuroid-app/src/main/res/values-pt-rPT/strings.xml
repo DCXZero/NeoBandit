@@ -120,6 +120,8 @@
     <string name="system_grid_details">%1$s jogos</string>
     <string name="tv_folder_picker_title">Seleccionar directório de ROMs</string>
     <string name="tv_folder_picker_action_choose">Seleccionar</string>
+    <string name="folder_picker_new_folder">Nova pasta</string>
+    <string name="folder_picker_new_folder_failed">Não foi possível criar a pasta aqui.</string>
     <string name="tv_folder_storage_primary">Armazenamento principal</string>
     <string name="tv_folder_storage_secondary">Armazenamento secundário %1$s</string>
     <string name="tv_folder_storage_title">Seleccionar armazenamento</string>

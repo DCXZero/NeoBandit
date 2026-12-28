@@ -119,6 +119,8 @@
     <string name="system_grid_details">%1$s peliä</string>
     <string name="tv_folder_picker_title">Valitse ROMien Hakemisto</string>
     <string name="tv_folder_picker_action_choose">Valitse</string>
+    <string name="folder_picker_new_folder">Uusi kansio</string>
+    <string name="folder_picker_new_folder_failed">Kansiota ei voitu luoda tänne.</string>
     <string name="tv_folder_storage_primary">Ensisijainen tallennustila</string>
     <string name="tv_folder_storage_secondary">Toissijainen tallennustila %1$s</string>
     <string name="tv_folder_storage_title">Valitse tallennustila</string>

@@ -120,6 +120,8 @@
     <string name="system_grid_details">%1$s spill</string>
     <string name="tv_folder_picker_title">Velg ROM katalog</string>
     <string name="tv_folder_picker_action_choose">Velg</string>
+    <string name="folder_picker_new_folder">Ny mappe</string>
+    <string name="folder_picker_new_folder_failed">Mappen kunne ikke opprettes her.</string>
     <string name="tv_folder_storage_primary">Primærlagring</string>
     <string name="tv_folder_storage_secondary">Sekundærlagring %1$s</string>
     <string name="tv_folder_storage_title">Velg lagring</string>

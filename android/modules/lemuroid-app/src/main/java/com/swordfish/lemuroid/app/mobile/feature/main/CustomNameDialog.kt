@@ -17,6 +17,7 @@ import com.swordfish.lemuroid.R
 @Composable
 fun CustomNameDialog(
     initialName: String,
+    title: String = stringResource(R.string.game_context_menu_custom_name_dialog_title),
     onDismiss: () -> Unit,
     onConfirm: (String) -> Unit,
 ) {
@@ -24,7 +25,7 @@ fun CustomNameDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(text = stringResource(id = R.string.game_context_menu_custom_name_dialog_title)) },
+        title = { Text(text = title) },
         text = {
             OutlinedTextField(
                 value = text,

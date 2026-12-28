@@ -120,6 +120,8 @@
     <string name="system_grid_details">%1$s jeux</string>
     <string name="tv_folder_picker_title">Sélectionnez le dossier contenant les ROMs</string>
     <string name="tv_folder_picker_action_choose">Sélectionner</string>
+    <string name="folder_picker_new_folder">Nouveau dossier</string>
+    <string name="folder_picker_new_folder_failed">Impossible de créer le dossier ici.</string>
     <string name="tv_folder_storage_primary">Stockage principal</string>
     <string name="tv_folder_storage_secondary">Stockage secondaire %1$s</string>
     <string name="tv_folder_storage_title">Choisir un espace de stockage</string>

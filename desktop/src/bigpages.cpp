@@ -658,6 +658,11 @@ void BigScreen::browseIn(const QString& folder, const std::shared_ptr<Browsing>&
             };
         };
         if (how->kinds.isEmpty() || how->kinds.contains(FOLDERS)) page.rows.push_back(action(tl("Choose this folder"), choose(folder), "check-light"));
+        if (how->kinds.isEmpty()) page.rows.push_back(action(tl("New folder"), [this, folder, how] {
+            window.player->withBigScreen([this, folder, how](Ui& ui) {
+                ui.askText(tls("New folder"), "", 100, [this, folder, how](const std::string& typed) { createFolder(folder, QString::fromStdString(typed).trimmed(), how); });
+            });
+        }, "new-folder"));
         const QDir place(folder);
         const auto up = QFileInfo(folder).path();
         if (up != folder) page.rows.push_back(link(tl("Up"), [this, up, how] { browseIn(up, how); }, "open"));
@@ -671,6 +676,14 @@ void BigScreen::browseIn(const QString& folder, const std::shared_ptr<Browsing>&
         }
         return page;
     });
+}
+
+void BigScreen::createFolder(const QString& parent, const QString& name, const std::shared_ptr<Browsing>& how) {
+    if (name.isEmpty() || !on || levels(how->surface).size() <= how->left) return;
+    const QDir place(parent);
+    const auto path = place.filePath(name);
+    if (name.contains('/') || name.contains('\\') || name == "." || name == ".." || !(QFileInfo(path).isDir() || place.mkdir(name))) return tell(tl("The folder couldn't be created here."));
+    browseIn(path, how);
 }
 
 // Pictures

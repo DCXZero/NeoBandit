@@ -120,6 +120,8 @@
     <string name="system_grid_details">%1$s gry/gier</string>
     <string name="tv_folder_picker_title">Wybierz katalog plików ROM</string>
     <string name="tv_folder_picker_action_choose">Wybierz</string>
+    <string name="folder_picker_new_folder">Nowy folder</string>
+    <string name="folder_picker_new_folder_failed">Nie udało się utworzyć folderu w tym miejscu.</string>
     <string name="tv_folder_storage_primary">Pamięć wewnętrzna</string>
     <string name="tv_folder_storage_secondary">Druga pamięć %1$s</string>
     <string name="tv_folder_storage_title">Wybierz pamięć</string>

@@ -120,6 +120,8 @@
     <string name="system_grid_details">%1$s oyunlar</string>
     <string name="tv_folder_picker_title">ROMların konumunu seç</string>
     <string name="tv_folder_picker_action_choose">Seç</string>
+    <string name="folder_picker_new_folder">Yeni klasör</string>
+    <string name="folder_picker_new_folder_failed">Klasör burada oluşturulamadı.</string>
     <string name="tv_folder_storage_primary">Ana Depolama</string>
     <string name="tv_folder_storage_secondary">Yedek Depolama %1$s</string>
     <string name="tv_folder_storage_title">Depolama Alanını Seçin</string>

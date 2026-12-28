@@ -257,6 +257,8 @@
     <string name="system_grid_details">%1$s játék</string>
     <string name="tv_folder_picker_title">ROM-mappa kiválasztása</string>
     <string name="tv_folder_picker_action_choose">Kiválasztás</string>
+    <string name="folder_picker_new_folder">Új mappa</string>
+    <string name="folder_picker_new_folder_failed">A mappát nem sikerült itt létrehozni.</string>
     <string name="tv_folder_storage_primary">Elsődleges tárhely</string>
     <string name="tv_folder_storage_secondary">Másodlagos tárhely %1$s</string>
     <string name="tv_folder_storage_title">Tárhely kiválasztása</string>

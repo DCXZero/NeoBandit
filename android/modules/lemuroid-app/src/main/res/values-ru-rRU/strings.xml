@@ -120,6 +120,8 @@
     <string name="system_grid_details">%1$s игр</string>
     <string name="tv_folder_picker_title">Выберите каталог ROM-файлов</string>
     <string name="tv_folder_picker_action_choose">Выбрать</string>
+    <string name="folder_picker_new_folder">Новая папка</string>
+    <string name="folder_picker_new_folder_failed">Не удалось создать папку здесь.</string>
     <string name="tv_folder_storage_primary">Основное хранилище</string>
     <string name="tv_folder_storage_secondary">Дополнительное хранилище %1$s</string>
     <string name="tv_folder_storage_title">Выбрать хранилище</string>

@@ -120,6 +120,8 @@
     <string name="system_grid_details">%1$s ألعاب</string>
     <string name="tv_folder_picker_title">حدد مجلد ROM</string>
     <string name="tv_folder_picker_action_choose">اختر</string>
+    <string name="folder_picker_new_folder">مجلد جديد</string>
+    <string name="folder_picker_new_folder_failed">تعذّر إنشاء المجلد هنا.</string>
     <string name="tv_folder_storage_primary">وحدة التخزين الرئيسية</string>
     <string name="tv_folder_storage_secondary">وحدة التخزين الثانوية %1$s</string>
     <string name="tv_folder_storage_title">اختر وحدة التخزين</string>
