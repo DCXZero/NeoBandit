@@ -398,6 +398,8 @@ private:
     std::string lastDevice;
 
     std::map<std::string, Shown> pictures;
+    /** The screen's size when its background was last drawn. */
+    std::pair<float, float> tintSize;
     uint64_t frame = 0;
     std::vector<Hit> hits;
     std::vector<ScrollArea> areas;

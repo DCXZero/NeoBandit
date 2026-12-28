@@ -975,6 +975,11 @@ void Ui::drawBackground(Color color) {
     const Box screen {0, 0, canvas.width(), canvas.height()};
     if (look.tint == look.window) return canvas.fill(screen, color);
     // The picture's colors are without bands (see app::tintPicture). Until it's there, and while the window changes its size, they are only blended.
+    const std::pair size {screen.w * canvas.scale(), screen.h * canvas.scale()};
+    if (std::exchange(tintSize, size) != size) {
+        moving = true;
+        return canvas.background(color, withTint(color), app::tintAt);
+    }
     const auto name = "tint:" + std::to_string(color & 0xffffff) + ':' + std::to_string(withTint(color) & 0xffffff);
     if (drawPicture(name, screen, faded(WHITE, float(color >> 24) / 255)) == 0) canvas.background(color, withTint(color), app::tintAt);
 }
