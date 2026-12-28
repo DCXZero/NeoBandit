@@ -160,9 +160,7 @@
     <string name="value_psp_button_cross">✕ Крстић</string>
     <string name="value_psp_button_circle">○ Кружић</string>
     <string name="setting_description_internal_resolution">Захтевно!\nПотребан је моћан уређај!\nИгре могу да успоре, троше више батерије и прегреју уређај.</string>
-    <string name="setting_description_internal_resolution_reopen">Захтевно!\nПотребан је моћан уређај!\nИгре могу да успоре, троше више батерије и прегреју уређај.\nПримењује се након затварања и поновног отварања игре.</string>
     <string name="setting_description_demanding">Захтевно!\nПотребан је моћан уређај!</string>
-    <string name="setting_description_demanding_reopen">Захтевно!\nПотребан је моћан уређај!\nПримењује се након затварања и поновног отварања игре.</string>
     <string name="value_resolution_native_240p">Изворна (240p)</string>
     <string name="value_resolution_native_272p">Изворна (272p)</string>
     <string name="value_resolution_native_480p">Изворна (480p)</string>

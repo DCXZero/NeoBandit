@@ -57,7 +57,7 @@ Search your games	חיפוש במשחקים שלכם
 No games with that name	אין משחקים בשם הזה
 Type	הקלדה
 Change	שינוי
-They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	נדרשת הפעלה מחדש של המשחק. ליבות שלא תומכות ב-Vulkan ממשיכות להשתמש ב-OpenGL, בכרטיס שהמערכת בוחרת.
+Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	ליבות שלא תומכות ב-Vulkan ממשיכות להשתמש ב-OpenGL, בכרטיס שהמערכת בוחרת.
 Cross	איקס
 Circle	עיגול
 Square	ריבוע
@@ -401,7 +401,7 @@ The autosave kept crashing: loading an older one	השמירה האוטומטית
 The autosave kept crashing: starting without it	השמירה האוטומטית קרסה שוב ושוב: מתחילים בלעדיה
 Continuing from your autosave	ממשיכים מהשמירה האוטומטית
 Same as screen	כמו המסך
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	ללא הגבלה לא ממתין למסך: פחות השהיה, אבל התמונה עלולה להיקרע. גם ההרצה המהירה עוברת את 60. צריך להפעיל מחדש את המשחק.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	ללא הגבלה לא ממתין למסך: פחות השהיה, אבל התמונה עלולה להיקרע. גם ההרצה המהירה עוברת את 60. ייכנס לתוקף לאחר סגירת המשחק ופתיחתו מחדש.
 By position	לפי מיקום
 Button icons	סמלי הכפתורים
 Uncapped	ללא הגבלה

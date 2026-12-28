@@ -57,7 +57,7 @@ Search your games	ゲームを検索
 No games with that name	その名前のゲームはありません
 Type	入力
 Change	変更
-They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	ゲームの再起動が必要です。Vulkan を使えないコアは、システムが選ぶカードで OpenGL を使います。
+Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Vulkan を使えないコアは、システムが選ぶカードで OpenGL を使います。
 Cross	バツ
 Circle	マル
 Square	シカク
@@ -401,7 +401,7 @@ The autosave kept crashing: loading an older one	自動セーブで停止し続�
 The autosave kept crashing: starting without it	自動セーブで停止し続けたため、使わずに始めます
 Continuing from your autosave	自動セーブの続きから
 Same as screen	画面と同じ
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	「無制限」は画面を待ちません。遅延は減りますが、映像がずれて見えることがあります。早送りも60を超えます。ゲームの再起動が必要です。
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	「無制限」は画面を待ちません。遅延は減りますが、映像がずれて見えることがあります。早送りも60を超えます。ゲームを閉じて開き直すと反映されます。
 By position	位置で表示
 Button icons	ボタンのアイコン
 Uncapped	無制限

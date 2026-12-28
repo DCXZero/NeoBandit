@@ -51,7 +51,7 @@ struct ExposedSetting {
     std::optional<std::vector<std::string>> offeredValues = std::nullopt;
     /** Values the app turns into core values itself (the screens layout's "auto"). */
     std::vector<std::string> appValues = {};
-    /** The core reads it only when a game starts: a change shows after a restart. */
+    /** The core reads it only when a game starts: a change shows after closing and opening it again. */
     bool needsRestart = false;
 };
 

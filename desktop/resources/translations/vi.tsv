@@ -57,7 +57,7 @@ Search your games	Tìm trong trò chơi của bạn
 No games with that name	Không có trò chơi nào tên này
 Type	Nhập
 Change	Thay đổi
-They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Cần khởi động lại trò chơi. Lõi không dùng được Vulkan vẫn dùng OpenGL, trên card do hệ thống chọn.
+Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Lõi không dùng được Vulkan vẫn dùng OpenGL, trên card do hệ thống chọn.
 Cross	Chữ thập
 Circle	Tròn
 Square	Vuông
@@ -401,7 +401,7 @@ The autosave kept crashing: loading an older one	Bản tự động lưu liên t
 The autosave kept crashing: starting without it	Bản tự động lưu liên tục gây lỗi: bắt đầu không dùng nó
 Continuing from your autosave	Tiếp tục từ bản tự động lưu
 Same as screen	Như màn hình
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Không giới hạn sẽ không chờ màn hình: ít trễ hơn, nhưng hình có thể bị xé. Tua nhanh cũng vượt quá 60. Cần khởi động lại trò chơi.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Không giới hạn sẽ không chờ màn hình: ít trễ hơn, nhưng hình có thể bị xé. Tua nhanh cũng vượt quá 60. Áp dụng sau khi đóng và mở lại trò chơi.
 By position	Theo vị trí
 Button icons	Biểu tượng nút
 Uncapped	Không giới hạn

@@ -527,9 +527,9 @@ QWidget* SettingsDialog::videoPage() {
     auto* filter = choice(filters, settings.filter(), [this](const QVariant& id) { settings.setFilter(id.toString()); });
     filter->setSizeAdjustPolicy(QComboBox::AdjustToContents);
     picture->row(tl("Video filter"), filter);
-    picture->row(tl("HD mode quality"), choice(qualities, settings.hdQuality(), [this](const QVariant& quality) { settings.setHdQuality(quality.toInt()); }));
     picture->add(warningBox(text("video_filter_warning")));
     picture->note(tl("Each system can have a filter of its own, in Filter and artwork."));
+    picture->row(tl("HD mode quality"), choice(qualities, settings.hdQuality(), [this](const QVariant& quality) { settings.setHdQuality(quality.toInt()); }));
     picture->add(check(text("settings_title_immersive_mode"), settings.immersive(), [this](bool on) { settings.setImmersive(on); }));
     picture->note(text("settings_description_immersive_mode") + ".");
     auto* graphics = new Card(tl("Graphics"));
@@ -539,7 +539,8 @@ QWidget* SettingsDialog::videoPage() {
         card->setEnabled(settings.graphicsApi() != GraphicsApi::OpenGL);
     }));
     graphics->row(tl("Graphics card"), card);
-    graphics->note(tl("They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses."));
+    graphics->add(warningBox(text(REOPEN)));
+    graphics->note(tl("Cores that can't use Vulkan still use OpenGL, on the card that the system chooses."));
     std::vector<std::pair<QVariant, QString>> limits;
     for (const int fps : maxFpsChoices()) limits.emplace_back(fps, maxFpsName(fps));
     auto* rate = new Card(tl("Frame rate"));
@@ -730,7 +731,6 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
 
     const auto all = coreSettings(system);
     if (!hasCoreSettings(system)) card->note(tl("It has none."));
-    bool anyRestart = false;
     int section = all.empty() ? 0 : all.front().setting.section;
 
     for (const auto& each : all) {
@@ -747,11 +747,7 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
             card = new Card;
             page->addWidget(card);
         }
-        auto name = each.name();
-        if (setting.needsRestart) {
-            name += " *";
-            anyRestart = true;
-        }
+        const auto name = each.name();
         if (each.isSwitch()) {
             // A single "&" would underline the next letter.
             auto* box = new QCheckBox(QString(name).replace('&', "&&"));
@@ -767,6 +763,7 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
             card->row(QString(name).replace('&', "&&"), choice);
         }
         if (setting.description) if (const auto more = text(*setting.description); !more.isEmpty()) card->add(warningBox(more));
+        if (setting.needsRestart) card->add(warningBox(text(REOPEN)));
     }
     if (core->id == "MELONDS") {
         auto* name = new QLineEdit(settings.dsUsername());
@@ -778,6 +775,7 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
         card = new Card;
         card->row(text("core_settings_ds_username"), name);
         card->note(text("core_settings_ds_username_description"));
+        card->add(warningBox(text(REOPEN)));
         page->addWidget(card);
     }
     if (const auto controllers = controllerSettings(system); !controllers.empty()) {
@@ -791,9 +789,6 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
                 emit controllerChanged(each.key, kind.toString());
             }));
         }
-    }
-    if (anyRestart) {
-        page->addWidget(warningBox("* " + tl("Needs a game restart")));
     }
 }
 

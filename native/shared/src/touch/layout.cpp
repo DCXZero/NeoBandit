@@ -236,8 +236,9 @@ std::map<std::string, Definition> makeDefinitions() {
                   .right = faces({{B, "A"}, {Y, "B"}, {L2, "Z"}}, 90, {R, start(2), cButtons}),
                   .sticks = true};
 
-    all["GENESIS_3"] = {.left = cross({select(2, 0)}),
-                        .right = faces({{A, "C"}, {Y, "A"}, {B, "B"}}, -30, {start(2, 0)})};
+    // A, B, C from left to right. Mode is only on the pad with six buttons.
+    all["GENESIS_3"] = {.left = cross({space()}),
+                        .right = faces({{A, "C"}, {B, "B"}, {Y, "A"}}, -30, {start(2, 0)})};
     all["GENESIS_6"] = {.left = cross({select(0), start(1)}),
                         .right = sixButtons({{L1, "X"}, {X, "Y"}, {R1, "Z"}, {Y, "A"}, {B, "B"}, {A, "C"}})};
     all["ARCADE_6"] = {.left = cross({select(0, -1, Icon::Coin), start(1)}, Direction::DpadAndLeftStick),

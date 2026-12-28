@@ -57,7 +57,7 @@ Search your games	搜尋你的遊戲
 No games with that name	沒有這個名稱的遊戲
 Type	輸入
 Change	變更
-They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	需要重新啟動遊戲。無法使用 Vulkan 的核心仍使用 OpenGL，並在系統選擇的顯示卡上執行。
+Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	無法使用 Vulkan 的核心仍使用 OpenGL，並在系統選擇的顯示卡上執行。
 Cross	叉
 Circle	圓圈
 Square	方塊
@@ -401,7 +401,7 @@ The autosave kept crashing: loading an older one	自動存檔多次當機：正�
 The autosave kept crashing: starting without it	自動存檔多次當機：不使用它啟動
 Continuing from your autosave	從自動存檔繼續
 Same as screen	與螢幕相同
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	無限制不等待螢幕：延遲更低，但畫面可能撕裂。快轉也會超過 60。需要重新啟動遊戲。
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	無限制不等待螢幕：延遲更低，但畫面可能撕裂。快轉也會超過 60。關閉並重新開啟遊戲後生效。
 By position	依位置
 Button icons	按鈕圖示
 Uncapped	無限制

@@ -1,11 +1,11 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings.cores
 
 import android.text.format.Formatter
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -117,6 +117,11 @@ private fun CoreOptionRow(
     var confirmReset by rememberSaveable { mutableStateOf(false) }
 
     val description = remember(option) { option.getDescription(context) }
+    val warnings =
+        listOfNotNull(
+            description,
+            stringResource(R.string.core_settings_applies_after_reopening).takeIf { option.needsRestart() },
+        )
     // A setting with a description (a warning) is a list, so it's read before choosing.
     val values = option.getEntriesValues()
     // Two choices, one of them "disabled" (Genesis "low-pass"): a switch, stored as the core's value.
@@ -127,23 +132,25 @@ private fun CoreOptionRow(
         DeleteShaderCacheWhenOff(coreID, option, booleanState)
         LemuroidSettingsSwitch(
             state = booleanState,
-            title = { OptionTitle(option) },
+            title = { Text(text = option.getDisplayName(context)) },
             onLongClick = { confirmReset = true },
         )
+        Warnings(warnings, Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
     } else if (description == null && onOff) {
         val indexState = indexPreferenceState(key, default, values)
         LemuroidSettingsSwitch(
             state = remember(indexState, onIndex) { OnOffState(indexState, onIndex) },
-            title = { OptionTitle(option) },
+            title = { Text(text = option.getDisplayName(context)) },
             onLongClick = { confirmReset = true },
         )
+        Warnings(warnings, Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
     } else {
         val indexState = indexPreferenceState(key, default, values)
         LemuroidSettingsList(
-            title = { OptionTitle(option) },
+            title = { Text(text = option.getDisplayName(context)) },
             items = option.getEntries(context),
             state = indexState,
-            subtitle = description?.let { { WarningBox(text = it) } },
+            subtitle = if (warnings.isEmpty()) null else ({ Warnings(warnings) }),
             onLongClick = { confirmReset = true },
         )
     }
@@ -229,19 +236,15 @@ private fun ShaderCacheRow(
     )
 }
 
-/** The setting's name, with a note under it when a change shows only after a restart. */
+/** Each in its own box, one after the other. */
 @Composable
-private fun OptionTitle(option: LemuroidCoreOption) {
-    val context = LocalContext.current
-    Column {
-        Text(text = option.getDisplayName(context))
-        if (option.needsRestart()) {
-            Text(
-                text = stringResource(R.string.core_settings_needs_restart),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+private fun Warnings(
+    warnings: List<String>,
+    modifier: Modifier = Modifier,
+) {
+    if (warnings.isEmpty()) return
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        warnings.forEach { WarningBox(text = it) }
     }
 }
 
@@ -289,12 +292,17 @@ private fun DSUsernameRow(resetAll: Int) {
             onDismissRequest = { editing = false },
             title = { Text(text = stringResource(R.string.core_settings_ds_username)) },
             text = {
-                OutlinedTextField(
-                    value = text,
-                    onValueChange = { text = it.take(DSUsername.MAX_LENGTH) },
-                    singleLine = true,
-                    supportingText = { Text(text = stringResource(R.string.core_settings_ds_username_description)) },
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = text,
+                        onValueChange = { text = it.take(DSUsername.MAX_LENGTH) },
+                        singleLine = true,
+                        supportingText = {
+                            Text(text = stringResource(R.string.core_settings_ds_username_description))
+                        },
+                    )
+                    WarningBox(text = stringResource(R.string.core_settings_applies_after_reopening))
+                }
             },
             confirmButton = {
                 TextButton(onClick = {

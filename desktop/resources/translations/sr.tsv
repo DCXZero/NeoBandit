@@ -57,7 +57,7 @@ Search your games	Претражите своје игре
 No games with that name	Нема игара са тим називом
 Type	Унеси
 Change	Промени
-They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Потребно је поново покренути игру. Језгра која не могу да користе Vulkan и даље користе OpenGL, на картици коју изабере систем.
+Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Језгра која не могу да користе Vulkan и даље користе OpenGL, на картици коју изабере систем.
 Cross	Крстић
 Circle	Круг
 Square	Квадрат
@@ -401,7 +401,7 @@ The autosave kept crashing: loading an older one	Аутоматско чувањ
 The autosave kept crashing: starting without it	Аутоматско чување се стално рушило: креће се без њега
 Continuing from your autosave	Наставља се од аутоматског чувања
 Same as screen	Као екран
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Без ограничења се не чека екран: мање кашњење, али слика може да се цепа. И убрзање прелази 60. Потребно је поново покренути игру.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Без ограничења се не чека екран: мање кашњење, али слика може да се цепа. И убрзање прелази 60. Примењује се након затварања и поновног отварања игре.
 By position	По положају
 Button icons	Иконе дугмади
 Uncapped	Без ограничења

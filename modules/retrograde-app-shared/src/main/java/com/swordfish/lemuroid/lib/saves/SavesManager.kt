@@ -209,12 +209,14 @@ class SavesManager(
         if (file.length() > 0) {
             val folderTime = folder.lastModifiedTimes()[file.name]
             // The copy in app storage exists because a write to the folder failed, so it wins unless
-            // the folder's copy is clearly newer.
-            if (NativeSaves.fallbackWins(folderTime, file.lastModified())) {
+            // the folder's copy is clearly newer. NeoCD writes one too, the same as the folder's.
+            val data = file.readBytesAtomic()
+            val isSame = folderTime != null && folder.read(file.name)?.data?.contentEquals(data) == true
+            if (!isSame && NativeSaves.fallbackWins(folderTime, file.lastModified())) {
                 // NeoBandit: the app copy may come from a session played while the folder couldn't be
                 // reached: keep the folder's copy as "<name>.backupN" rather than losing it.
                 if (folderTime != null) folder.backup(file.name)
-                folder.write(file.name, file.readBytesAtomic())
+                folder.write(file.name, data)
             }
         }
         file.delete()

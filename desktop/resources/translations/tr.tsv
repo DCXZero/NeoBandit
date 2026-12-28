@@ -57,7 +57,7 @@ Search your games	Oyunlarında ara
 No games with that name	Bu adda oyun yok
 Type	Yaz
 Change	Değiştir
-They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Oyunun yeniden başlatılması gerekir. Vulkan kullanamayan çekirdekler, sistemin seçtiği kartta OpenGL kullanmayı sürdürür.
+Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Vulkan kullanamayan çekirdekler, sistemin seçtiği kartta OpenGL kullanmayı sürdürür.
 Cross	Çarpı
 Circle	Daire
 Square	Kare
@@ -401,7 +401,7 @@ The autosave kept crashing: loading an older one	Otomatik kayıt sürekli çök�
 The autosave kept crashing: starting without it	Otomatik kayıt sürekli çöküyordu: onsuz başlanıyor
 Continuing from your autosave	Otomatik kaydından devam ediliyor
 Same as screen	Ekranla aynı
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Sınırsız ekranı beklemez: gecikme azalır ama görüntü yırtılabilir. Hızlı ileri sarma da 60'ı aşar. Oyunun yeniden başlatılması gerekir.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Sınırsız ekranı beklemez: gecikme azalır ama görüntü yırtılabilir. Hızlı ileri sarma da 60'ı aşar. Oyun kapatılıp yeniden açıldıktan sonra uygulanır.
 By position	Konuma göre
 Button icons	Düğme simgeleri
 Uncapped	Sınırsız

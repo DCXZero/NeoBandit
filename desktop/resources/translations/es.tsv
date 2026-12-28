@@ -57,7 +57,7 @@ Search your games	Busca en tus juegos
 No games with that name	No hay juegos con ese nombre
 Type	Escribir
 Change	Cambiar
-They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Necesitan reiniciar el juego. Los núcleos que no pueden usar Vulkan siguen usando OpenGL, en la tarjeta que elija el sistema.
+Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Los núcleos que no pueden usar Vulkan siguen usando OpenGL, en la tarjeta que elija el sistema.
 Cross	Cruz
 Circle	Círculo
 Square	Cuadrado
@@ -401,7 +401,7 @@ The autosave kept crashing: loading an older one	El autoguardado fallaba una y o
 The autosave kept crashing: starting without it	El autoguardado fallaba una y otra vez: se empieza sin él
 Continuing from your autosave	Continuando desde tu autoguardado
 Same as screen	Igual que la pantalla
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Sin límite no espera a la pantalla: menos retraso, pero la imagen puede cortarse. El avance rápido también pasa de 60. Hay que reiniciar el juego.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Sin límite no espera a la pantalla: menos retraso, pero la imagen puede cortarse. El avance rápido también pasa de 60. Se aplica al cerrar y volver a abrir el juego.
 By position	Por posición
 Button icons	Iconos de los botones
 Uncapped	Sin límite

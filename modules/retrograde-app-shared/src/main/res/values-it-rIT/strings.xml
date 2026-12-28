@@ -160,9 +160,7 @@
     <string name="value_psp_button_cross">✕ Croce</string>
     <string name="value_psp_button_circle">○ Cerchio</string>
     <string name="setting_description_internal_resolution">Impegnativo!\nServe un dispositivo potente!\nI giochi possono rallentare, consumare più batteria e surriscaldare il dispositivo.</string>
-    <string name="setting_description_internal_resolution_reopen">Impegnativo!\nServe un dispositivo potente!\nI giochi possono rallentare, consumare più batteria e surriscaldare il dispositivo.\nSi applica dopo aver chiuso e riaperto il gioco.</string>
     <string name="setting_description_demanding">Impegnativo!\nServe un dispositivo potente!</string>
-    <string name="setting_description_demanding_reopen">Impegnativo!\nServe un dispositivo potente!\nSi applica dopo aver chiuso e riaperto il gioco.</string>
     <string name="value_resolution_native_240p">Nativa (240p)</string>
     <string name="value_resolution_native_272p">Nativa (272p)</string>
     <string name="value_resolution_native_480p">Nativa (480p)</string>

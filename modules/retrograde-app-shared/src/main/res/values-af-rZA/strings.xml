@@ -143,9 +143,7 @@
     <string name="value_psp_button_cross">✕ Kruis</string>
     <string name="value_psp_button_circle">○ Sirkel</string>
     <string name="setting_description_internal_resolution">Veeleisend!\nHet \'n kragtige toestel nodig!\nSpeletjies kan stadiger loop, meer battery gebruik en die toestel oorverhit.</string>
-    <string name="setting_description_internal_resolution_reopen">Veeleisend!\nHet \'n kragtige toestel nodig!\nSpeletjies kan stadiger loop, meer battery gebruik en die toestel oorverhit.\nGeld nadat die speletjie gesluit en weer oopgemaak is.</string>
     <string name="setting_description_demanding">Veeleisend!\nHet \'n kragtige toestel nodig!</string>
-    <string name="setting_description_demanding_reopen">Veeleisend!\nHet \'n kragtige toestel nodig!\nGeld nadat die speletjie gesluit en weer oopgemaak is.</string>
     <string name="value_resolution_native_240p">Oorspronklik (240p)</string>
     <string name="value_resolution_native_272p">Oorspronklik (272p)</string>
     <string name="value_resolution_native_480p">Oorspronklik (480p)</string>

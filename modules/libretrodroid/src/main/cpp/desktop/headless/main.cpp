@@ -73,6 +73,7 @@ struct Options {
     libretrodroid::ShaderManager::Type shader = libretrodroid::ShaderManager::Type::SHADER_DEFAULT;
     std::vector<Variable> variables;
     std::vector<Press> presses;
+    std::vector<std::pair<unsigned, unsigned>> controllers;
     std::vector<std::string> cheats;
     std::optional<std::pair<unsigned, int>> expectSram;
     std::vector<std::pair<unsigned, int>> expectRam;
@@ -122,6 +123,7 @@ struct Options {
         "  --option KEY=VALUE     core option, repeatable\n"
         "  --press F:BUTTON[:N[:PORT]]  hold BUTTON from frame F for N frames (default 1), repeatable;\n"
         "                         buttons: a b x y l r l2 r2 l3 r3 start select up down left right\n"
+        "  --controller PORT=TYPE  plugs that libretro device type in, as the apps do, repeatable\n"
         "  --tap F:BUTTON         taps the touch controls between frame F-1 and F, too short to be seen\n"
         "                         held (the engine must still count it), repeatable\n"
         "  --cheat CODE           turns on a cheat (libretro format, lines joined with +), repeatable\n"
@@ -262,6 +264,11 @@ Options parseOptions(int argc, char** argv) {
             press.duration = 2;
             press.tap = true;
             options.presses.push_back(press);
+        }
+        else if (arg == "--controller") {
+            auto parts = split(value(), '=');
+            if (parts.size() != 2) usage("--controller takes PORT=TYPE");
+            options.controllers.emplace_back(parseUnsigned(parts[0], "port"), parseUnsigned(parts[1], "type"));
         }
         else if (arg == "--cheat") options.cheats.push_back(value());
         else if (arg == "--expect-sram") {
@@ -497,6 +504,8 @@ public:
             retro_game_info noGame {};
             engine.loadGame(noGame);
         }
+
+        for (auto [port, type] : options.controllers) engine.setControllerType(port, type);
 
         uint32_t emulated = 0, pictures = 0;
         double fps = 0.0;

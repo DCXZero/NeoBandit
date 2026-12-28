@@ -64,6 +64,22 @@ Point at(const Control& control, float degrees, float distance = 0.6f) {
 
 } // namespace
 
+TEST_CASE("Genesis: A, B, C and X, Y, Z from left to right, as the core reads them") {
+    for (bool landscape : {false, true}) {
+        for (const std::string name : {"GENESIS_3", "GENESIS_6"}) {
+            const auto engine = engineFor(name, phone(landscape));
+            CHECK(spot(engine, mask(b::Y)).label == "A");
+            CHECK(spot(engine, mask(b::B)).label == "B");
+            CHECK(spot(engine, mask(b::A)).label == "C");
+            CHECK(middle(engine, mask(b::Y)).x < middle(engine, mask(b::B)).x);
+            CHECK(middle(engine, mask(b::B)).x < middle(engine, mask(b::A)).x);
+        }
+        const auto six = engineFor("GENESIS_6", phone(landscape));
+        CHECK(middle(six, mask(b::L1)).x < middle(six, mask(b::X)).x);
+        CHECK(middle(six, mask(b::X)).x < middle(six, mask(b::R1)).x);
+    }
+}
+
 TEST_CASE("Touch layouts: every controller, on every kind of screen") {
     CHECK(controllerNames().size() == 25);
     for (const auto& name : controllerNames()) {

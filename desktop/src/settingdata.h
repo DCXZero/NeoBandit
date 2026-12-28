@@ -32,7 +32,10 @@ const std::vector<int>& maxFpsChoices();
 QString maxFpsName(int fps);
 /** The pictures of the gamepads' buttons: Settings::buttonIcons() and its name. */
 std::vector<std::pair<QString, QString>> buttonIcons();
-inline constexpr const char* UNCAPPED_NOTE = later("Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.");
+/** Android's text for the settings that a game reads when it starts. */
+inline constexpr const char* REOPEN = "core_settings_applies_after_reopening";
+
+inline constexpr const char* UNCAPPED_NOTE = later("Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.");
 
 /** A core's setting that can be changed. */
 struct CoreSetting {

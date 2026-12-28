@@ -27,7 +27,7 @@ data class ExposedSetting(
      * offered although the core doesn't list them.
      */
     val appValues: Set<String> = emptySet(),
-    /** NeoBandit: the core reads it only when a game starts: a change shows after a restart. */
+    /** NeoBandit: the core reads it only when a game starts: a change shows after reopening it. */
     val needsRestart: Boolean = false,
 ) : Serializable {
     data class Value(

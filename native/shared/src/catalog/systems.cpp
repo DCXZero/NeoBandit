@@ -134,6 +134,8 @@ const ControllerConfig DREAMCAST {
     .displayName = "controller_default",
     .touchControllerId = "DREAMCAST",
     .allowTouchRotation = true,
+    // Without it Flycast has no controller plugged in, nor the memory cards that go in it.
+    .libretroDescriptor = "Controller",
     .tiltConfigurations = {"TILT_CONFIGURATION_DISABLED", "TILT_CONFIGURATION_CROSS", "TILT_CONFIGURATION_ANALOG_LEFT", "TILT_CONFIGURATION_L2_R2"},
 };
 
@@ -591,6 +593,9 @@ const std::vector<GameSystem>& allSystems() {
                     .defaultSettings = {
                         // NeoBandit: the low-pass filter of the original consoles, on by default.
                         {"genesis_plus_gx_audio_filter", "low-pass"},
+                        // Saves per game: the console's memory only holds a few games.
+                        {"genesis_plus_gx_system_bram", "per game"},
+                        {"genesis_plus_gx_cart_bram", "per game"},
                     },
                     .regionalBIOSFiles = {{"Europe", "bios_CD_E.bin"}, {"Japan", "bios_CD_J.bin"}, {"USA", "bios_CD_U.bin"}},
                 },
@@ -887,7 +892,7 @@ const std::vector<GameSystem>& allSystems() {
                                 {"640x480", "value_scale_2x_480p"},
                                 {"960x720", "value_scale_3x_720p"},
                             },
-                            .description = "setting_description_internal_resolution_reopen",
+                            .description = "setting_description_internal_resolution",
                             .needsRestart = true,
                         },
                         {
@@ -898,7 +903,7 @@ const std::vector<GameSystem>& allSystems() {
                                 {"2", "value_scale_2x"},
                                 {"4", "value_scale_4x"},
                             },
-                            .description = "setting_description_demanding_reopen",
+                            .description = "setting_description_demanding",
                             .needsRestart = true,
                         },
                         {
@@ -999,6 +1004,8 @@ const std::vector<GameSystem>& allSystems() {
                     .defaultSettings = {
                         {"pcsx_rearmed_drc", "enabled"},
                         {"pcsx_rearmed_frameskip_type", "disabled"},
+                        // The second memory card per game too, like the first.
+                        {"pcsx_rearmed_memcard2", "serial"},
                     },
                     .rumbleSupported = true,
                     .supportsLibretroVFS = true,
@@ -1035,7 +1042,7 @@ const std::vector<GameSystem>& allSystems() {
                                 {"480x272", "value_resolution_native_272p"},
                                 {"960x544", "value_scale_2x_544p"},
                             },
-                            .description = "setting_description_internal_resolution_reopen",
+                            .description = "setting_description_internal_resolution",
                             // With Vulkan. OpenGL changes it at once.
                             .needsRestart = true,
                         },
@@ -1588,6 +1595,8 @@ const std::vector<GameSystem>& allSystems() {
                     .controllers = {
                         {0, {DREAMCAST}},
                         {1, {DREAMCAST}},
+                        {2, {DREAMCAST}},
+                        {3, {DREAMCAST}},
                     },
                     .exposedSettings = {
                         {
@@ -1608,6 +1617,10 @@ const std::vector<GameSystem>& allSystems() {
                     },
                     .defaultSettings = {
                         {"reicast_frame_skipping", "disabled"},
+                        // NeoBandit: memory cards per game, for players 1 and 2.
+                        {"reicast_per_content_vmus", "All VMUs"},
+                        {"reicast_device_port3_slot1", "None"},
+                        {"reicast_device_port4_slot1", "None"},
                     },
                     .heavyStates = true,
                     .rumbleSupported = true,
@@ -1645,6 +1658,8 @@ const std::vector<GameSystem>& allSystems() {
                     .defaultSettings = {
                         // NeoBandit: the CD loading screens are skipped (the core's default).
                         {"neocd_loadskip", "On"},
+                        // Saves per game.
+                        {"neocd_per_content_saves", "On"},
                     },
                     .supportsLibretroVFS = true,
                 },

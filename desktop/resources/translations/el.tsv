@@ -57,7 +57,7 @@ Search your games	Αναζήτηση στα παιχνίδια σας
 No games with that name	Κανένα παιχνίδι με αυτό το όνομα
 Type	Πληκτρολόγηση
 Change	Αλλαγή
-They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Απαιτείται επανεκκίνηση του παιχνιδιού. Οι πυρήνες που δεν υποστηρίζουν Vulkan χρησιμοποιούν πάντα OpenGL, στην κάρτα που επιλέγει το σύστημα.
+Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Οι πυρήνες που δεν υποστηρίζουν Vulkan χρησιμοποιούν πάντα OpenGL, στην κάρτα που επιλέγει το σύστημα.
 Cross	Σταυρός
 Circle	Κύκλος
 Square	Τετράγωνο
@@ -401,7 +401,7 @@ The autosave kept crashing: loading an older one	Η αυτόματη αποθή�
 The autosave kept crashing: starting without it	Η αυτόματη αποθήκευση κατέρρεε συνεχώς: εκκίνηση χωρίς αυτήν
 Continuing from your autosave	Συνέχεια από την αυτόματη αποθήκευση
 Same as screen	Ίδια με την οθόνη
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Το «Χωρίς όριο» δεν περιμένει την οθόνη: μικρότερη καθυστέρηση, αλλά η εικόνα μπορεί να σπάει. Και η γρήγορη προώθηση ξεπερνά τα 60. Χρειάζεται επανεκκίνηση του παιχνιδιού.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Το «Χωρίς όριο» δεν περιμένει την οθόνη: μικρότερη καθυστέρηση, αλλά η εικόνα μπορεί να σπάει. Και η γρήγορη προώθηση ξεπερνά τα 60. Ισχύει αφού κλείσετε και ανοίξετε ξανά το παιχνίδι.
 By position	Κατά θέση
 Button icons	Εικονίδια κουμπιών
 Uncapped	Χωρίς όριο

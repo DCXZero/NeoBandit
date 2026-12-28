@@ -57,7 +57,7 @@ Search your games	게임 검색
 No games with that name	그 이름의 게임이 없습니다
 Type	입력
 Change	변경
-They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	게임을 다시 시작해야 합니다. Vulkan을 쓸 수 없는 코어는 시스템이 고른 카드에서 계속 OpenGL을 사용합니다.
+Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Vulkan을 쓸 수 없는 코어는 시스템이 고른 카드에서 계속 OpenGL을 사용합니다.
 Cross	엑스
 Circle	동그라미
 Square	네모
@@ -401,7 +401,7 @@ The autosave kept crashing: loading an older one	자동 저장이 계속 중단�
 The autosave kept crashing: starting without it	자동 저장이 계속 중단됨: 자동 저장 없이 시작
 Continuing from your autosave	자동 저장에서 이어서 시작
 Same as screen	화면과 같게
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	제한 없음은 화면을 기다리지 않습니다. 지연은 줄지만 화면이 찢어져 보일 수 있습니다. 빨리 감기도 60을 넘습니다. 게임을 다시 시작해야 합니다.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	제한 없음은 화면을 기다리지 않습니다. 지연은 줄지만 화면이 찢어져 보일 수 있습니다. 빨리 감기도 60을 넘습니다. 게임을 닫았다가 다시 열면 적용됩니다.
 By position	위치로 표시
 Button icons	버튼 아이콘
 Uncapped	제한 없음

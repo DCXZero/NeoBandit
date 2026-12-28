@@ -57,7 +57,7 @@ Search your games	Caută în jocurile tale
 No games with that name	Niciun joc cu acest nume
 Type	Scrie
 Change	Schimbă
-They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Necesită repornirea jocului. Nucleele care nu pot folosi Vulkan folosesc în continuare OpenGL, pe placa aleasă de sistem.
+Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Nucleele care nu pot folosi Vulkan folosesc în continuare OpenGL, pe placa aleasă de sistem.
 Cross	Cruce
 Circle	Cerc
 Square	Pătrat
@@ -401,7 +401,7 @@ The autosave kept crashing: loading an older one	Salvarea automată se bloca mer
 The autosave kept crashing: starting without it	Salvarea automată se bloca mereu: se pornește fără ea
 Continuing from your autosave	Se continuă de la salvarea automată
 Same as screen	Ca ecranul
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Nelimitat nu așteaptă ecranul: întârziere mai mică, dar imaginea se poate rupe. Și derularea rapidă trece de 60. Jocul trebuie repornit.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Nelimitat nu așteaptă ecranul: întârziere mai mică, dar imaginea se poate rupe. Și derularea rapidă trece de 60. Se aplică după închiderea și redeschiderea jocului.
 By position	După poziție
 Button icons	Pictogramele butoanelor
 Uncapped	Nelimitat

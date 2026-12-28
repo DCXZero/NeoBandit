@@ -375,7 +375,7 @@
     <string name="about_credits_icons">系统图标：RetroArch 的 Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">金手指</string>
     <string name="video_filter_warning">中等性能影响\n视频滤镜可能会让游戏在性能较弱的设备上变慢。</string>
-    <string name="core_settings_needs_restart">需要重启游戏</string>
+    <string name="core_settings_applies_after_reopening">关闭并重新打开游戏后生效。</string>
     <string name="cheats_warning">金手指可能会损坏存档。\n开启前请先即时存档。\n建议一次只开启一个。\n部分金手指可能在重启游戏前一直有效。</string>
     <string name="cheats_loading">正在查找金手指…</string>
     <string name="cheats_none">未找到此游戏的金手指。你可以自己添加。</string>
@@ -441,7 +441,7 @@
     <string name="core_settings_reset">恢复</string>
     <string name="core_settings_ds_username">DS 用户名</string>
     <string name="core_settings_ds_username_none">未设置</string>
-    <string name="core_settings_ds_username_description">最多 10 个字符。下次启动游戏时生效。</string>
+    <string name="core_settings_ds_username_description">最多 10 个字符。</string>
     <string name="settings_title_app_color">主题颜色</string>
     <string name="app_color_wallpaper">壁纸</string>
     <string name="app_color_wallpaper_vivid">壁纸（鲜艳）</string>

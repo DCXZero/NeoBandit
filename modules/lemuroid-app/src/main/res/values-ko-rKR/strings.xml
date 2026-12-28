@@ -375,7 +375,7 @@
     <string name="about_credits_icons">시스템 아이콘: RetroArch의 Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">치트</string>
     <string name="video_filter_warning">성능에 보통 수준의 영향\n비디오 필터는 성능이 낮은 기기에서 게임을 느리게 할 수 있습니다.</string>
-    <string name="core_settings_needs_restart">게임을 다시 시작해야 합니다</string>
+    <string name="core_settings_applies_after_reopening">게임을 닫았다가 다시 열면 적용됩니다.</string>
     <string name="cheats_warning">치트로 저장 데이터가 손상될 수 있습니다.\n켜기 전에 상태 저장을 만드세요.\n한 번에 하나만 켜는 것을 권장합니다.\n일부 치트는 게임을 다시 시작할 때까지 켜져 있을 수 있습니다.</string>
     <string name="cheats_loading">치트 찾는 중…</string>
     <string name="cheats_none">이 게임의 치트를 찾지 못했습니다. 직접 추가할 수 있습니다.</string>
@@ -441,7 +441,7 @@
     <string name="core_settings_reset">재설정</string>
     <string name="core_settings_ds_username">DS 사용자 이름</string>
     <string name="core_settings_ds_username_none">설정 안 됨</string>
-    <string name="core_settings_ds_username_description">최대 10자. 다음에 게임을 시작할 때 적용됩니다.</string>
+    <string name="core_settings_ds_username_description">최대 10자.</string>
     <string name="settings_title_app_color">테마 색상</string>
     <string name="app_color_wallpaper">배경화면</string>
     <string name="app_color_wallpaper_vivid">배경화면(선명하게)</string>

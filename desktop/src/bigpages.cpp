@@ -911,13 +911,13 @@ BigScreen::Page BigScreen::filterPage() {
         if (row.marked) page.start = int(page.rows.size());
         page.rows.push_back(std::move(row));
     }
+    page.rows.push_back(note(text("video_filter_warning"), true));
     const auto system = QString::fromStdString(window.playingSystem->dbName);
     page.rows.push_back(toggle(Surface::Menu, tl("&Only for %1").remove('&').arg(systemName(*window.playingSystem)), !window.settings.systemFilter(system).isEmpty(), [this, system](bool now) {
         // From the general one, or back to it.
         window.settings.setSystemFilter(system, now ? window.settings.filter() : QString());
         window.updatePlay();
     }));
-    page.rows.push_back(note(text("video_filter_warning"), true));
     return page;
 }
 

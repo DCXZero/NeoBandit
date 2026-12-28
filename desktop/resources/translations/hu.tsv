@@ -57,7 +57,7 @@ Search your games	Keresés a játékaid között
 No games with that name	Nincs ilyen nevű játék
 Type	Beírás
 Change	Módosítás
-They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	A játékot újra kell indítani. A Vulkant nem támogató magok továbbra is OpenGL-t használnak, a rendszer által választott kártyán.
+Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	A Vulkant nem támogató magok továbbra is OpenGL-t használnak, a rendszer által választott kártyán.
 Cross	Kereszt
 Circle	Kör
 Square	Négyzet
@@ -401,7 +401,7 @@ The autosave kept crashing: loading an older one	Az automatikus mentés folyton 
 The autosave kept crashing: starting without it	Az automatikus mentés folyton összeomlott: indítás nélküle
 Continuing from your autosave	Folytatás az automatikus mentésből
 Same as screen	Mint a képernyő
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	A korlátlan nem vár a képernyőre: kisebb késés, de a kép széttörhet. A gyorsítás is 60 fölé megy. A játékot újra kell indítani.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	A korlátlan nem vár a képernyőre: kisebb késés, de a kép széttörhet. A gyorsítás is 60 fölé megy. A játék bezárása és újbóli megnyitása után lép életbe.
 By position	Elhelyezkedés szerint
 Button icons	Gombikonok
 Uncapped	Korlátlan

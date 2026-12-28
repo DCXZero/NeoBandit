@@ -39,7 +39,7 @@ namespace app {
 
 namespace {
 
-constexpr const char* NATIVE_NOTE = later("They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.");
+constexpr const char* NATIVE_NOTE = later("Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.");
 
 /** In the system's file manager, or its program for that file. */
 void openPath(const QString& path) { QDesktopServices::openUrl(QUrl::fromLocalFile(path)); }
@@ -245,8 +245,8 @@ BigScreen::Page BigScreen::videoPage(Surface on) {
     for (const auto& [id, name] : videoFilters()) filters.emplace_back(id, name);
     for (int i = 0; i < int(hdQualities().size()); i++) qualities.emplace_back(i, hdQualities()[i]);
     page.rows.push_back(choice(on, tl("Video filter"), filters, settings.filter(), change([](Settings& to, const QVariant& id) { to.setFilter(id.toString()); })));
-    page.rows.push_back(choice(on, tl("HD mode quality"), qualities, settings.hdQuality(), change([](Settings& to, const QVariant& quality) { to.setHdQuality(quality.toInt()); })));
     page.rows.push_back(note(text("video_filter_warning"), true));
+    page.rows.push_back(choice(on, tl("HD mode quality"), qualities, settings.hdQuality(), change([](Settings& to, const QVariant& quality) { to.setHdQuality(quality.toInt()); })));
     auto immersive = toggle(on, text("settings_title_immersive_mode"), settings.immersive(), [this](bool now) {
         window.settings.setImmersive(now);
         window.updatePlay();
@@ -283,6 +283,7 @@ BigScreen::Page BigScreen::videoPage(Surface on) {
     auto card = choice(on, tl("Graphics card"), choices, settings.graphicsCard(), change([](Settings& to, const QVariant& name) { to.setGraphicsCard(name.toString()); }));
     card.disabled = settings.graphicsApi() == GraphicsApi::OpenGL;
     page.rows.push_back(std::move(card));
+    page.rows.push_back(note(text(REOPEN), true));
     page.rows.push_back(note(tl(NATIVE_NOTE)));
 
     page.rows.push_back(heading(tl("Sound")));
@@ -374,7 +375,8 @@ BigScreen::Page BigScreen::systemFiltersPage(Surface on) {
         window.settings.setSystemFilter(system, filter);
         window.updatePlay();
     });
-    page.rows.push_back(note(text("video_filter_warning"), true));
+    page.rows.insert(page.rows.begin(), note(text("video_filter_warning"), true));
+    if (page.start >= 0) page.start++;
     addReset(page, tl("Reset all video filters"), tl("Set the video filter of every system back to Default?"), [this, on] {
         window.settings.clearSystemFilters();
         window.updatePlay();
@@ -425,15 +427,13 @@ BigScreen::Page BigScreen::corePage(const catalog::GameSystem& system, Surface o
     Page page {.title = systemName(system).toStdString(), .subtitle = tls("Core settings")};
     const auto all = coreSettings(system);
     if (!hasCoreSettings(system)) page.rows.push_back(note(tl("It has none.")));
-    bool anyRestart = false;
     int section = all.empty() ? 0 : all.front().setting.section;
     const auto cache = lemuroid::saves::shaderCache(core);
     const auto folder = QString::fromStdString(window.data.shaderCache(core));
     const bool busy = window.playingSystem != nullptr && window.playingSystem->cores.front().coreId == core;
     for (const auto& each : all) {
         if (std::exchange(section, each.setting.section) != each.setting.section) page.rows.push_back(heading(""));
-        anyRestart |= each.setting.needsRestart;
-        const auto name = each.name() + (each.setting.needsRestart ? " *" : "");
+        const auto name = each.name();
         const auto now = each.chosen(window.settings);
         const bool isCache = cache && cache->option == each.setting.key;
         if (each.isSwitch()) {
@@ -451,6 +451,7 @@ BigScreen::Page BigScreen::corePage(const catalog::GameSystem& system, Surface o
             }));
         }
         if (each.setting.description) if (const auto more = text(*each.setting.description); !more.isEmpty()) page.rows.push_back(note(more, true));
+        if (each.setting.needsRestart) page.rows.push_back(note(text(REOPEN), true));
         if (!isCache) continue;
         qint64 size = 0;
         QDirIterator files(folder, QDir::Files | QDir::Hidden, QDirIterator::Subdirectories);
@@ -476,6 +477,7 @@ BigScreen::Page BigScreen::corePage(const catalog::GameSystem& system, Surface o
         }, {}, name.isEmpty() ? text("core_settings_ds_username_none") : name);
         row.detail = text("core_settings_ds_username_description").toStdString();
         page.rows.push_back(std::move(row));
+        page.rows.push_back(note(text(REOPEN), true));
     }
     if (const auto controllers = controllerSettings(system); !controllers.empty()) {
         page.rows.push_back(heading(text("core_settings_category_controllers")));
@@ -488,7 +490,6 @@ BigScreen::Page BigScreen::corePage(const catalog::GameSystem& system, Surface o
             }));
         }
     }
-    if (anyRestart) page.rows.push_back(note("* " + tl("Needs a game restart"), true));
     if (hasCoreSettings(system)) {
         page.rows.push_back(heading(""));
         page.rows.push_back(action(tl("Reset this system"), [this, on, &system] {
@@ -575,6 +576,13 @@ BigScreen::Page BigScreen::controlsPage(Surface on) {
             namesOn = window.playingSystem;
             open(on, [this, on, id, name] { return buttonsPage(id, name, on); });
         }, "controls"));
+        auto test = action(tl("Gamepad test"), [this, on, id, name] {
+            namesOn = window.playingSystem;
+            open(on, [this, on, id, name] { return buttonsPage(id, name, on); });
+            window.player->withBigScreen([](Ui& ui) { ui.testGamepad(); });
+        }, "check-light");
+        test.device = pad.key;
+        page.rows.push_back(std::move(test));
     }
     page.rows.push_back(link(tl("Keyboard"), [this, on] {
         namesOn = window.playingSystem;

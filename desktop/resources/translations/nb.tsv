@@ -57,7 +57,7 @@ Search your games	Søk i spillene dine
 No games with that name	Ingen spill med det navnet
 Type	Skriv
 Change	Endre
-They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Spillet må startes på nytt. Cores som ikke kan bruke Vulkan, bruker fortsatt OpenGL, på kortet systemet velger.
+Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Cores som ikke kan bruke Vulkan, bruker fortsatt OpenGL, på kortet systemet velger.
 Cross	Kryss
 Circle	Sirkel
 Square	Firkant
@@ -401,7 +401,7 @@ The autosave kept crashing: loading an older one	Autolagringen krasjet hele tide
 The autosave kept crashing: starting without it	Autolagringen krasjet hele tiden: starter uten den
 Continuing from your autosave	Fortsetter fra autolagringen din
 Same as screen	Samme som skjermen
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Ubegrenset venter ikke på skjermen: mindre forsinkelse, men bildet kan rives opp. Hurtigspoling går også over 60. Spillet må startes på nytt.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Ubegrenset venter ikke på skjermen: mindre forsinkelse, men bildet kan rives opp. Hurtigspoling går også over 60. Gjelder etter at spillet er lukket og åpnet igjen.
 By position	Etter plassering
 Button icons	Knappeikoner
 Uncapped	Ubegrenset

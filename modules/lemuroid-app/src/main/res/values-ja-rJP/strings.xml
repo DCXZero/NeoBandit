@@ -378,7 +378,7 @@
     <string name="about_credits_icons">システムアイコン: RetroArch の Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">チート</string>
     <string name="video_filter_warning">パフォーマンスへの影響：中\nビデオフィルターは性能の低い端末でゲームを遅くすることがあります。</string>
-    <string name="core_settings_needs_restart">ゲームの再起動が必要です</string>
+    <string name="core_settings_applies_after_reopening">ゲームを閉じて開き直すと反映されます。</string>
     <string name="cheats_warning">チートでセーブデータが壊れることがあります。\nオンにする前にステートセーブを作成してください。\n一度にオンにするのは1つだけにすることをおすすめします。\nゲームを再起動するまで有効なままのチートもあります。</string>
     <string name="cheats_loading">チートを検索中…</string>
     <string name="cheats_none">このゲームのチートは見つかりませんでした。自分で追加できます。</string>
@@ -444,7 +444,7 @@
     <string name="core_settings_reset">リセット</string>
     <string name="core_settings_ds_username">DSのユーザー名</string>
     <string name="core_settings_ds_username_none">未設定</string>
-    <string name="core_settings_ds_username_description">10文字まで。次にゲームを起動したときに反映されます。</string>
+    <string name="core_settings_ds_username_description">10文字まで。</string>
     <string name="settings_title_app_color">テーマの色</string>
     <string name="app_color_wallpaper">壁紙</string>
     <string name="app_color_wallpaper_vivid">壁紙（鮮やか）</string>

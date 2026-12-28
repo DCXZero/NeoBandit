@@ -372,7 +372,7 @@
     <string name="about_credits_icons">系統圖示：RetroArch 的 Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">金手指</string>
     <string name="video_filter_warning">中等效能影響\n視訊濾鏡可能會讓遊戲在效能較弱的裝置上變慢。</string>
-    <string name="core_settings_needs_restart">需要重新啟動遊戲</string>
+    <string name="core_settings_applies_after_reopening">關閉並重新開啟遊戲後生效。</string>
     <string name="cheats_warning">金手指可能會損壞存檔。\n開啟前請先建立即時存檔。\n建議一次只開啟一個。\n部分金手指可能在重新啟動遊戲前一直有效。</string>
     <string name="cheats_loading">正在尋找金手指…</string>
     <string name="cheats_none">找不到此遊戲的金手指。你可以自行新增。</string>
@@ -438,7 +438,7 @@
     <string name="core_settings_reset">還原</string>
     <string name="core_settings_ds_username">DS 使用者名稱</string>
     <string name="core_settings_ds_username_none">未設定</string>
-    <string name="core_settings_ds_username_description">最多 10 個字元。下次啟動遊戲時生效。</string>
+    <string name="core_settings_ds_username_description">最多 10 個字元。</string>
     <string name="settings_title_app_color">主題顏色</string>
     <string name="app_color_wallpaper">桌布</string>
     <string name="app_color_wallpaper_vivid">桌布（鮮豔）</string>

@@ -375,7 +375,7 @@
     <string name="about_credits_icons">Systemsymbole: Retrosystem (libretro), CC BY 4.0 von RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Cheats</string>
     <string name="video_filter_warning">Mäßige Auswirkung auf die Leistung\nVideofilter können Spiele auf schwächeren Geräten verlangsamen.</string>
-    <string name="core_settings_needs_restart">Erfordert einen Neustart des Spiels</string>
+    <string name="core_settings_applies_after_reopening">Wirkt erst, nachdem das Spiel geschlossen und wieder geöffnet wurde.</string>
     <string name="cheats_warning">Cheats können Spielstände beschädigen.\nErstelle einen Speicherstand, bevor du einen einschaltest.\nEs wird empfohlen, immer nur einen einzuschalten.\nManche Cheats bleiben eventuell aktiv, bis du das Spiel neu startest.</string>
     <string name="cheats_loading">Cheats werden gesucht…</string>
     <string name="cheats_none">Keine Cheats für dieses Spiel gefunden. Du kannst eigene hinzufügen.</string>
@@ -441,7 +441,7 @@
     <string name="core_settings_reset">Zurücksetzen</string>
     <string name="core_settings_ds_username">DS-Benutzername</string>
     <string name="core_settings_ds_username_none">Nicht festgelegt</string>
-    <string name="core_settings_ds_username_description">Bis zu 10 Zeichen. Gilt ab dem nächsten Spielstart.</string>
+    <string name="core_settings_ds_username_description">Bis zu 10 Zeichen.</string>
     <string name="settings_title_app_color">Designfarbe</string>
     <string name="app_color_wallpaper">Hintergrund</string>
     <string name="app_color_wallpaper_vivid">Hintergrund (kräftig)</string>

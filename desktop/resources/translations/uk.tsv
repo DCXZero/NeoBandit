@@ -57,7 +57,7 @@ Search your games	Пошук серед ваших ігор
 No games with that name	Немає ігор із такою назвою
 Type	Ввести
 Change	Змінити
-They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Потрібен перезапуск гри. Ядра без підтримки Vulkan і далі використовують OpenGL на відеокарті, яку вибере система.
+Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Ядра без підтримки Vulkan і далі використовують OpenGL на відеокарті, яку вибере система.
 Cross	Хрестик
 Circle	Кружечок
 Square	Квадрат
@@ -401,7 +401,7 @@ The autosave kept crashing: loading an older one	Автозбереження п
 The autosave kept crashing: starting without it	Автозбереження постійно спричиняло збій: запуск без нього
 Continuing from your autosave	Продовження з автозбереження
 Same as screen	Як в екрана
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Без обмежень гра не чекає на екран: затримка менша, але зображення може розриватися. Прискорення теж перевищує 60. Потрібен перезапуск гри.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Без обмежень гра не чекає на екран: затримка менша, але зображення може розриватися. Прискорення теж перевищує 60. Застосовується після закриття й повторного відкриття гри.
 By position	За розташуванням
 Button icons	Значки кнопок
 Uncapped	Без обмежень

@@ -376,7 +376,7 @@ $SYSTEMS.
     <string name="about_credits_icons">Sistem simgeleri: RetroArch\'ın Retrosystem (libretro), CC BY 4.0 teması · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Hileler</string>
     <string name="video_filter_warning">Orta düzeyde performans etkisi\nVideo filtreleri zayıf cihazlarda oyunları yavaşlatabilir.</string>
-    <string name="core_settings_needs_restart">Oyunun yeniden başlatılması gerekir</string>
+    <string name="core_settings_applies_after_reopening">Oyun kapatılıp yeniden açıldıktan sonra uygulanır.</string>
     <string name="cheats_warning">Hileler kayıtlarını bozabilir.\nBirini açmadan önce durum kaydı al.\nAynı anda yalnızca bir hile açman önerilir.\nBazı hileler oyunu yeniden başlatana kadar etkin kalabilir.</string>
     <string name="cheats_loading">Hileler aranıyor…</string>
     <string name="cheats_none">Bu oyun için hile bulunamadı. Kendi hilelerinizi ekleyebilirsiniz.</string>
@@ -442,7 +442,7 @@ $SYSTEMS.
     <string name="core_settings_reset">Sıfırla</string>
     <string name="core_settings_ds_username">DS kullanıcı adı</string>
     <string name="core_settings_ds_username_none">Ayarlanmadı</string>
-    <string name="core_settings_ds_username_description">En fazla 10 karakter. Bir oyun bir sonraki başladığında uygulanır.</string>
+    <string name="core_settings_ds_username_description">En fazla 10 karakter.</string>
     <string name="settings_title_app_color">Tema rengi</string>
     <string name="app_color_wallpaper">Duvar kağıdı</string>
     <string name="app_color_wallpaper_vivid">Duvar kağıdı (canlı)</string>

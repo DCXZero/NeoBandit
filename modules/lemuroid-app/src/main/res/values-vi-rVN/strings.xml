@@ -373,7 +373,7 @@
     <string name="about_credits_icons">Biểu tượng hệ máy: Retrosystem (libretro), CC BY 4.0 của RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Mã gian lận</string>
     <string name="video_filter_warning">Ảnh hưởng hiệu năng ở mức vừa\nBộ lọc video có thể làm trò chơi chậm hơn trên thiết bị yếu.</string>
-    <string name="core_settings_needs_restart">Cần khởi động lại trò chơi</string>
+    <string name="core_settings_applies_after_reopening">Áp dụng sau khi đóng và mở lại trò chơi.</string>
     <string name="cheats_warning">Mã gian lận có thể làm hỏng dữ liệu lưu.\nHãy tạo bản lưu trạng thái trước khi bật một mã.\nNên chỉ bật một mã mỗi lần.\nMột số mã có thể vẫn hoạt động cho đến khi bạn khởi động lại trò chơi.</string>
     <string name="cheats_loading">Đang tìm mã gian lận…</string>
     <string name="cheats_none">Không tìm thấy mã gian lận cho trò chơi này. Bạn có thể tự thêm.</string>
@@ -439,7 +439,7 @@
     <string name="core_settings_reset">Khôi phục</string>
     <string name="core_settings_ds_username">Tên người dùng DS</string>
     <string name="core_settings_ds_username_none">Chưa đặt</string>
-    <string name="core_settings_ds_username_description">Tối đa 10 ký tự. Áp dụng ở lần khởi động trò chơi tiếp theo.</string>
+    <string name="core_settings_ds_username_description">Tối đa 10 ký tự.</string>
     <string name="settings_title_app_color">Màu giao diện</string>
     <string name="app_color_wallpaper">Hình nền</string>
     <string name="app_color_wallpaper_vivid">Hình nền (rực rỡ)</string>

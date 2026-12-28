@@ -57,7 +57,7 @@ Search your games	Soek jou speletjies
 No games with that name	Geen speletjies met daardie naam nie
 Type	Tik
 Change	Verander
-They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Die speletjie moet herbegin. Kerne wat nie Vulkan kan gebruik nie, gebruik steeds OpenGL, op die kaart wat die stelsel kies.
+Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Kerne wat nie Vulkan kan gebruik nie, gebruik steeds OpenGL, op die kaart wat die stelsel kies.
 Cross	Kruis
 Circle	Sirkel
 Square	Vierkant
@@ -401,7 +401,7 @@ The autosave kept crashing: loading an older one	Die outostoor het aanhou omval:
 The autosave kept crashing: starting without it	Die outostoor het aanhou omval: begin daarsonder
 Continuing from your autosave	Gaan voort vanaf jou outostoor
 Same as screen	Dieselfde as skerm
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Onbeperk wag nie vir die skerm nie: minder vertraging, maar die beeld kan skeur. Vinnig vorentoe gaan ook oor 60. Die speletjie moet herbegin word.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Onbeperk wag nie vir die skerm nie: minder vertraging, maar die beeld kan skeur. Vinnig vorentoe gaan ook oor 60. Geld nadat die speletjie gesluit en weer oopgemaak is.
 By position	Volgens posisie
 Button icons	Knoppie-ikone
 Uncapped	Onbeperk

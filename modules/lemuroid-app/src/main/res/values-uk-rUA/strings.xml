@@ -374,7 +374,7 @@
     <string name="about_credits_icons">Значки систем: Retrosystem (libretro), CC BY 4.0 з RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Чити</string>
     <string name="video_filter_warning">Помірний вплив на продуктивність\nВідеофільтри можуть сповільнювати ігри на слабших пристроях.</string>
-    <string name="core_settings_needs_restart">Потрібен перезапуск гри</string>
+    <string name="core_settings_applies_after_reopening">Застосовується після закриття й повторного відкриття гри.</string>
     <string name="cheats_warning">Чити можуть пошкодити збереження.\nЗробіть збереження стану перед увімкненням.\nРекомендується вмикати лише один за раз.\nДеякі чити можуть діяти до перезапуску гри.</string>
     <string name="cheats_loading">Пошук читів…</string>
     <string name="cheats_none">Для цієї гри читів не знайдено. Ви можете додати власні.</string>
@@ -440,7 +440,7 @@
     <string name="core_settings_reset">Скинути</string>
     <string name="core_settings_ds_username">Ім\'я користувача DS</string>
     <string name="core_settings_ds_username_none">Не задано</string>
-    <string name="core_settings_ds_username_description">До 10 символів. Застосовується під час наступного запуску гри.</string>
+    <string name="core_settings_ds_username_description">До 10 символів.</string>
     <string name="settings_title_app_color">Колір теми</string>
     <string name="app_color_wallpaper">Шпалери</string>
     <string name="app_color_wallpaper_vivid">Шпалери (яскравіше)</string>

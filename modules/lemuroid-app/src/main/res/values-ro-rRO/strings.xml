@@ -363,7 +363,7 @@
     <string name="about_credits_icons">Pictogramele sistemelor: Retrosystem (libretro), CC BY 4.0 din RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Trucuri</string>
     <string name="video_filter_warning">Impact moderat asupra performanței\nFiltrele video pot încetini jocurile pe dispozitivele mai slabe.</string>
-    <string name="core_settings_needs_restart">Necesită repornirea jocului</string>
+    <string name="core_settings_applies_after_reopening">Se aplică după închiderea și redeschiderea jocului.</string>
     <string name="cheats_warning">Codurile pot strica salvările.\nFă o stare salvată înainte să pornești unul.\nSe recomandă să pornești doar unul pe rând.\nUnele coduri pot rămâne active până repornești jocul.</string>
     <string name="cheats_loading">Se caută trucuri…</string>
     <string name="cheats_none">Nu s-au găsit trucuri pentru acest joc. Poți adăuga propriile trucuri.</string>
@@ -429,7 +429,7 @@
     <string name="core_settings_reset">Resetează</string>
     <string name="core_settings_ds_username">Nume de utilizator DS</string>
     <string name="core_settings_ds_username_none">Nesetat</string>
-    <string name="core_settings_ds_username_description">Până la 10 caractere. Se aplică la următoarea pornire a unui joc.</string>
+    <string name="core_settings_ds_username_description">Până la 10 caractere.</string>
     <string name="settings_title_app_color">Culoarea temei</string>
     <string name="app_color_wallpaper">Imagine de fundal</string>
     <string name="app_color_wallpaper_vivid">Imagine de fundal (intens)</string>

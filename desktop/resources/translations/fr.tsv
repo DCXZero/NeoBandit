@@ -57,7 +57,7 @@ Search your games	Rechercher dans vos jeux
 No games with that name	Aucun jeu de ce nom
 Type	Taper
 Change	Modifier
-They need a game restart. Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Nécessitent un redémarrage du jeu. Les cœurs qui ne peuvent pas utiliser Vulkan utilisent toujours OpenGL, sur la carte choisie par le système.
+Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Les cœurs qui ne peuvent pas utiliser Vulkan utilisent toujours OpenGL, sur la carte choisie par le système.
 Cross	Croix
 Circle	Rond
 Square	Carré
@@ -401,7 +401,7 @@ The autosave kept crashing: loading an older one	La sauvegarde auto plantait san
 The autosave kept crashing: starting without it	La sauvegarde auto plantait sans cesse : démarrage sans elle
 Continuing from your autosave	Reprise depuis votre sauvegarde auto
 Same as screen	Comme l'écran
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. It needs a game restart.	Illimité n'attend pas l'écran : moins de délai, mais l'image peut se déchirer. L'avance rapide dépasse aussi 60. Le jeu doit être redémarré.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Illimité n'attend pas l'écran : moins de délai, mais l'image peut se déchirer. L'avance rapide dépasse aussi 60. S'applique après avoir fermé et rouvert le jeu.
 By position	Par position
 Button icons	Icônes des boutons
 Uncapped	Illimité
