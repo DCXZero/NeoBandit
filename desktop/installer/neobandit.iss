@@ -1,0 +1,134 @@
+﻿; SPDX-License-Identifier: GPL-3.0-or-later
+; NeoBandit's installer for Windows, for the current user only: it needs no administrator. Made on Windows by Inno Setup 7:
+;   ISCC /DApp=FOLDER [/DTest] /O"OUTPUT FOLDER" neobandit.iss
+; App: the full path of the extracted zip. Test: with the red icon.
+; NeoBandit-windows-setup.exe /VERYSILENT installs it without asking anything, and /DIR=FOLDER somewhere else.
+
+[Setup]
+AppId=NeoBandit
+AppName=NeoBandit
+AppVersion={#GetStringFileInfo(App + "\NeoBandit.exe", "FileVersion")}
+AppVerName=NeoBandit
+AppPublisher=DCXZero
+AppPublisherURL=https://github.com/DCXZero/NeoBandit
+VersionInfoVersion={#GetVersionNumbersString(App + "\NeoBandit.exe")}
+OutputBaseFilename=NeoBandit-windows-setup
+SetupArchitecture=x64
+; Qt's.
+MinVersion=10.0.17763
+PrivilegesRequired=lowest
+DefaultDirName={localappdata}\Programs\NeoBandit
+DisableProgramGroupPage=yes
+DisableReadyPage=yes
+; The app makes it (main.cpp): neither this nor the uninstaller goes on while the app is open.
+AppMutex=NeoBandit
+CloseApplications=no
+UninstallDisplayIcon={app}\NeoBandit.exe
+Compression=lzma2/max
+SolidCompression=yes
+WizardStyle=modern dynamic windows11
+WizardImageFile=side.png
+WizardImageFileDynamicDark=side.png
+WizardSmallImageFile=corner.png
+WizardSmallImageFileDynamicDark=corner.png
+#ifdef Test
+SetupIconFile=..\src\windows\neobandit-test.ico
+#else
+SetupIconFile=..\src\windows\neobandit.ico
+#endif
+; Windows' language, or English, the first one.
+ShowLanguageDialog=no
+
+[Tasks]
+Name: desktop; Description: "{cm:CreateDesktopIcon}"
+
+[InstallDelete]
+; An update may come without some of the last version's.
+Type: files; Name: "{app}\cores\*_libretro.dll"
+
+[Files]
+Source: "{#App}\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
+
+[Icons]
+Name: "{userprograms}\NeoBandit"; Filename: "{app}\NeoBandit.exe"
+Name: "{userdesktop}\NeoBandit"; Filename: "{app}\NeoBandit.exe"; Tasks: desktop
+
+[Run]
+Filename: "{app}\NeoBandit.exe"; Description: "{cm:LaunchProgram,NeoBandit}"; Flags: nowait postinstall skipifsilent
+
+[UninstallDelete]
+; What the app downloads or makes again (DataFolder's local folder). When it can't write in Documents, the saves are here too,
+; and they stay.
+Type: filesandordirs; Name: "{localappdata}\NeoBandit\covers"
+Type: filesandordirs; Name: "{localappdata}\NeoBandit\cache"
+Type: files; Name: "{localappdata}\NeoBandit\games.sqlite*"
+Type: files; Name: "{localappdata}\NeoBandit\drive.json"
+Type: files; Name: "{localappdata}\NeoBandit\vulkan-starts.txt"
+Type: files; Name: "{localappdata}\NeoBandit\starting.txt"
+Type: files; Name: "{localappdata}\NeoBandit\log.txt"
+Type: dirifempty; Name: "{localappdata}\NeoBandit"
+
+[Languages]
+; The app's. The ones in languages\ are Inno Setup's unofficial translations; what they lack is in English.
+Name: en; MessagesFile: "compiler:Default.isl"
+Name: af; MessagesFile: "compiler:Default.isl,languages\Afrikaans.isl"
+Name: ar; MessagesFile: "compiler:Languages\Arabic.isl"
+Name: ca; MessagesFile: "compiler:Languages\Catalan.isl"
+Name: cs; MessagesFile: "compiler:Languages\Czech.isl"
+Name: da; MessagesFile: "compiler:Languages\Danish.isl"
+Name: de; MessagesFile: "compiler:Languages\German.isl"
+Name: el; MessagesFile: "compiler:Default.isl,languages\Greek.isl"
+Name: es; MessagesFile: "compiler:Languages\Spanish.isl"
+Name: fi; MessagesFile: "compiler:Languages\Finnish.isl"
+Name: fr; MessagesFile: "compiler:Languages\French.isl"
+Name: he; MessagesFile: "compiler:Languages\Hebrew.isl"
+Name: hu; MessagesFile: "compiler:Languages\Hungarian.isl"
+Name: it; MessagesFile: "compiler:Languages\Italian.isl"
+Name: ja; MessagesFile: "compiler:Languages\Japanese.isl"
+Name: ko; MessagesFile: "compiler:Languages\Korean.isl"
+Name: nb; MessagesFile: "compiler:Languages\Norwegian.isl"
+Name: nl; MessagesFile: "compiler:Languages\Dutch.isl"
+Name: pl; MessagesFile: "compiler:Languages\Polish.isl"
+Name: ptbr; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
+Name: pt; MessagesFile: "compiler:Languages\Portuguese.isl"
+Name: ro; MessagesFile: "compiler:Default.isl,languages\Romanian.isl"
+Name: ru; MessagesFile: "compiler:Languages\Russian.isl"
+Name: sr; MessagesFile: "compiler:Default.isl,languages\SerbianCyrillic.isl"
+Name: sv; MessagesFile: "compiler:Languages\Swedish.isl"
+Name: tr; MessagesFile: "compiler:Languages\Turkish.isl"
+Name: uk; MessagesFile: "compiler:Languages\Ukrainian.isl"
+Name: vi; MessagesFile: "compiler:Default.isl,languages\Vietnamese.isl"
+Name: zhs; MessagesFile: "compiler:Languages\ChineseSimplified.isl"
+Name: zht; MessagesFile: "compiler:Languages\ChineseTraditional.isl"
+
+[Messages]
+en.ConfirmUninstall=Remove %1 from this computer?%n%nYour games, saves and settings, in Documents > NeoBandit, will stay.
+af.ConfirmUninstall=Verwyder %1 van hierdie rekenaar?%n%nJou speletjies, gestoorde spele en instellings, in Dokumente > NeoBandit, sal bly.
+ar.ConfirmUninstall=هل تريد إزالة %1 من هذا الكمبيوتر؟%n%nستبقى ألعابك وملفات الحفظ والإعدادات الموجودة في المستندات > NeoBandit.
+ca.ConfirmUninstall=Voleu suprimir %1 d'aquest ordinador?%n%nEls vostres jocs, partides i configuració, a Documents > NeoBandit, es conservaran.
+cs.ConfirmUninstall=Odebrat %1 z tohoto počítače?%n%nVaše hry, uložené pozice a nastavení ve složce Dokumenty > NeoBandit zůstanou.
+da.ConfirmUninstall=Vil du fjerne %1 fra denne computer?%n%nDine spil, gemte spil og indstillinger i Dokumenter > NeoBandit bliver liggende.
+de.ConfirmUninstall=%1 von diesem Computer entfernen?%n%nIhre Spiele, Spielstände und Einstellungen unter Dokumente > NeoBandit bleiben erhalten.
+el.ConfirmUninstall=Κατάργηση του %1 από αυτόν τον υπολογιστή;%n%nΤα παιχνίδια, οι αποθηκεύσεις και οι ρυθμίσεις σας, στα Έγγραφα > NeoBandit, θα παραμείνουν.
+es.ConfirmUninstall=¿Quitar %1 de este equipo?%n%nTus juegos, partidas guardadas y ajustes, en Documentos > NeoBandit, se conservarán.
+fi.ConfirmUninstall=Poistetaanko %1 tästä tietokoneesta?%n%nPelisi, tallennuksesi ja asetuksesi kansiossa Tiedostot > NeoBandit säilyvät.
+fr.ConfirmUninstall=Supprimer %1 de cet ordinateur ?%n%nVos jeux, sauvegardes et paramètres, dans Documents > NeoBandit, seront conservés.
+he.ConfirmUninstall=להסיר את %1 מהמחשב הזה?%n%nהמשחקים, השמירות וההגדרות שלך, בתיקייה מסמכים > NeoBandit, יישארו.
+hu.ConfirmUninstall=Eltávolítja a következőt erről a számítógépről: %1?%n%nA játékai, mentései és beállításai a Dokumentumok > NeoBandit mappában megmaradnak.
+it.ConfirmUninstall=Rimuovere %1 da questo computer?%n%nI tuoi giochi, salvataggi e impostazioni, in Documenti > NeoBandit, resteranno.
+ja.ConfirmUninstall=このコンピューターから %1 を削除しますか？%n%n「ドキュメント」>「NeoBandit」にあるゲーム、セーブデータ、設定は残ります。
+ko.ConfirmUninstall=이 컴퓨터에서 %1을(를) 제거할까요?%n%n문서 > NeoBandit에 있는 게임, 저장 파일, 설정은 그대로 남습니다.
+nb.ConfirmUninstall=Vil du fjerne %1 fra denne datamaskinen?%n%nSpillene, lagringene og innstillingene dine i Dokumenter > NeoBandit blir værende.
+nl.ConfirmUninstall=%1 van deze computer verwijderen?%n%nJe games, opgeslagen games en instellingen in Documenten > NeoBandit blijven staan.
+pl.ConfirmUninstall=Usunąć %1 z tego komputera?%n%nTwoje gry, zapisy i ustawienia w folderze Dokumenty > NeoBandit pozostaną.
+ptbr.ConfirmUninstall=Remover o %1 deste computador?%n%nSeus jogos, saves e configurações, em Documentos > NeoBandit, serão mantidos.
+pt.ConfirmUninstall=Remover o %1 deste computador?%n%nOs seus jogos, gravações e definições, em Documentos > NeoBandit, serão mantidos.
+ro.ConfirmUninstall=Eliminați %1 de pe acest computer?%n%nJocurile, salvările și setările din Documente > NeoBandit vor rămâne.
+ru.ConfirmUninstall=Удалить %1 с этого компьютера?%n%nВаши игры, сохранения и настройки в папке Документы > NeoBandit останутся.
+sr.ConfirmUninstall=Уклонити %1 са овог рачунара?%n%nВаше игре, сачуване позиције и подешавања у фасцикли Документи > NeoBandit остају.
+sv.ConfirmUninstall=Vill du ta bort %1 från den här datorn?%n%nDina spel, sparfiler och inställningar i Dokument > NeoBandit finns kvar.
+tr.ConfirmUninstall=%1 bu bilgisayardan kaldırılsın mı?%n%nBelgeler > NeoBandit içindeki oyunlarınız, kayıtlarınız ve ayarlarınız kalacak.
+uk.ConfirmUninstall=Видалити %1 з цього комп'ютера?%n%nВаші ігри, збереження та налаштування в папці Документи > NeoBandit залишаться.
+vi.ConfirmUninstall=Gỡ %1 khỏi máy tính này?%n%nTrò chơi, bản lưu và cài đặt của bạn trong Tài liệu > NeoBandit sẽ được giữ lại.
+zhs.ConfirmUninstall=要从此电脑中移除 %1 吗？%n%n“文档”>“NeoBandit”中的游戏、存档和设置会保留。
+zht.ConfirmUninstall=要從這部電腦移除 %1 嗎？%n%n「文件」>「NeoBandit」中的遊戲、存檔和設定會保留。

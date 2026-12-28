@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 env:
-  # The red icon of test builds, also for the installer and the AppImage.
+  # The red icon of test builds, for the app, the installer and the AppImage.
   NEOBANDIT_TEST_ICON: "ON"
 
 jobs:
@@ -23,7 +23,7 @@ jobs:
       - name: Install the compiler
         run: |
           sudo apt-get update -q
-          sudo apt-get install -yq --no-install-recommends ninja-build g++-mingw-w64-x86-64-posix libz-mingw-w64-dev nsis
+          sudo apt-get install -yq --no-install-recommends ninja-build g++-mingw-w64-x86-64-posix libz-mingw-w64-dev
       # Half an hour the first time; kept until its script changes.
       - name: Qt from the last time
         id: qt
@@ -53,20 +53,15 @@ jobs:
             echo "::warning::No GOOGLE_DESKTOP_CLIENT_ID or GOOGLE_DESKTOP_CLIENT_SECRET: built without cloud saves"
           fi
       - name: Add the cores
-        run: desktop/package.sh build-desktop/neobandit.exe cores neobandit-windows.zip NeoBandit-windows-setup.exe
+        run: desktop/package.sh build-desktop/neobandit.exe cores neobandit-windows.zip
       - uses: actions/upload-artifact@v7
         with:
           retention-days: 30
           name: neobandit-windows
           path: neobandit-windows.zip
-      - uses: actions/upload-artifact@v7
-        with:
-          retention-days: 30
-          name: neobandit-windows-setup
-          path: NeoBandit-windows-setup.exe
 
   test:
-    name: Test on Windows
+    name: Installer and tests on Windows
     needs: build
     runs-on: windows-latest
     steps:
@@ -74,11 +69,21 @@ jobs:
       - uses: actions/download-artifact@v7
         with:
           name: neobandit-windows
-      - uses: actions/download-artifact@v7
+      # Here because Inno Setup runs on Windows.
+      - name: Make the installer
+        run: |
+          7z x -y neobandit-windows.zip > $null
+          curl.exe -sfL --retry 4 -o inno.exe https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe
+          if ((Get-FileHash inno.exe).Hash -ne "8a5a6711c3766a6e5fb74f280ba0e3551e719ce94538d901fdbd1f8f9920b3f0") { throw "Not the known Inno Setup" }
+          Start-Process -Wait inno.exe "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER /DIR=$PWD\inno"
+          $test = if ($env:NEOBANDIT_TEST_ICON -eq "ON") { "/DTest" }
+          & inno\ISCC.exe /Qp "/DApp=$PWD\NeoBandit" $test "/O$PWD" desktop\installer\neobandit.iss
+          if ($LASTEXITCODE) { throw "No installer" }
+      - uses: actions/upload-artifact@v7
         with:
+          retention-days: 30
           name: neobandit-windows-setup
-      - name: Extract
-        run: 7z x -y neobandit-windows.zip > $null
+          path: NeoBandit-windows-setup.exe
       - name: Install it, update it and remove it
         shell: bash
         run: desktop/test-installer.sh NeoBandit-windows-setup.exe NeoBandit

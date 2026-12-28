@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Makes the downloads: the app, every core, the game database and the readme.
-#   desktop/package.sh NEOBANDIT.EXE CORES_FOLDER OUTPUT.zip OUTPUT.exe         Windows: portable, installer
+#   desktop/package.sh NEOBANDIT.EXE CORES_FOLDER OUTPUT.zip                    Windows; installer/neobandit.iss makes the installer of it
 #   desktop/package.sh NEOBANDIT CORES_FOLDER OUTPUT.tar.xz OUTPUT.AppImage     Linux
 # One or more outputs. Cores come from libretro's build server and are kept in CORES_FOLDER for the next time.
-# The installer needs makensis; the AppImage, mksquashfs. NEOBANDIT_TEST_ICON=ON: with the red icon.
+# The AppImage needs mksquashfs. NEOBANDIT_TEST_ICON=ON: with the red icon.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -54,19 +54,6 @@ else
     [[ -f "$APP/lib/libxcb-cursor.so.0" ]] || { echo "Missing libraries" >&2; exit 1; }
 fi
 
-installer() {
-    {
-        echo '!macro InstalledFiles'
-        (cd "$APP" && find . -type f -printf '%P\n' | sort | tr / '\\' | sed 's/.*/    Delete "$INSTDIR\\&"/')
-        (cd "$APP" && find . -mindepth 1 -depth -type d -printf '%P\n' | tr / '\\' | sed 's/.*/    RMDir "$INSTDIR\\&"/')
-        echo '!macroend'
-    } > "$WORK/files.nsh"
-    local version
-    version="$(sed -nE 's/.*APP_VERSION = "([0-9]+\.[0-9]+)".*/\1/p' "$REPO/desktop/src/updates.h")"
-    makensis -V2 -WX "-DAPP=$APP" "-DFILES=$WORK/files.nsh" "-DOUTPUT=$1" "-DVERSION=$version" "-DSIZE=$(du -sk "$APP" | cut -f1)" \
-        "-DICON=$REPO/desktop/src/windows/neobandit$ICON.ico" "$REPO/desktop/installer/neobandit.nsi"
-}
-
 # A program that opens the disk image after it and starts AppRun there. This one needs no libfuse on the computer.
 appimage() {
     local id=io.github.dcxzero.NeoBandit
@@ -87,7 +74,6 @@ for output in "$@"; do
     rm -f "$output"
     case "$SYSTEM $output" in
         windows*.zip) (cd "$WORK" && zip -qr "$output" NeoBandit) ;;
-        windows*.exe) installer "$output" ;;
         linux*.tar.xz) tar -C "$WORK" --owner=0 --group=0 -cf - NeoBandit | xz -T0 > "$output" ;;
         linux*.AppImage) appimage "$output" ;;
         *) echo "Unknown kind of file: $output" >&2; exit 1 ;;

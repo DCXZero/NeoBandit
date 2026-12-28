@@ -32,6 +32,8 @@
 #include "translate.h"
 
 #ifdef _WIN32
+#include <windows.h>
+
 // Laptops with two graphics cards: the fast one. The drivers look for these in the .exe.
 extern "C" {
 __declspec(dllexport) unsigned long NvOptimusEnablement = 1;
@@ -112,6 +114,10 @@ std::string clean(const QString& path) {
 } // namespace
 
 int main(int argc, char** argv) {
+#ifdef _WIN32
+    // For the installer, which can't replace the program while it's open. Windows closes it at the end.
+    CreateMutexW(nullptr, FALSE, L"NeoBandit");
+#endif
     SDL_SetMainReady();
     QCoreApplication::setApplicationName("NeoBandit");
     QCoreApplication::setOrganizationName("DCXZero");

@@ -9,7 +9,7 @@ APP="$(realpath "$2")"
 LOCAL="$(cygpath "$LOCALAPPDATA")"
 PLACE="$LOCAL/Programs/NeoBandit"
 SHORTCUT="$(cygpath "$APPDATA")/Microsoft/Windows/Start Menu/Programs/NeoBandit.lnk"
-KEY='HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\NeoBandit'
+KEY='HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\NeoBandit_is1'
 failures=0
 check() {
     local what="$1"
@@ -19,31 +19,33 @@ check() {
 absent() { [[ ! -e "$1" ]]; }
 registered() { MSYS_NO_PATHCONV=1 reg query "$KEY" > /dev/null 2>&1; }
 unregistered() { ! registered; }
+refused() { ! "$@"; }
 # Shows what's different.
 same() {
     local different
-    different="$(diff -rq "$APP" "$1" 2>&1 | grep -v "Uninstall.exe\|mine.txt")"
+    different="$(diff -rq "$APP" "$1" 2>&1 | grep -v "unins000\|mine.txt")"
     [[ -z "$different" ]] || { echo "$different"; return 1; }
 }
-# Git Bash would take /S for a folder.
-quietly() { MSYS_NO_PATHCONV=1 "$@"; }
+# Git Bash would take the options for folders.
+quietly() { MSYS_NO_PATHCONV=1 "$@" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART; }
 # It goes on from a copy of itself after it ends.
 uninstall() {
-    quietly "$PLACE/Uninstall.exe" /S
-    for _ in {1..60}; do unregistered && absent "$PLACE/Uninstall.exe" && break; sleep 1; done
+    quietly "$PLACE/unins000.exe"
+    for _ in {1..60}; do unregistered && absent "$PLACE/unins000.exe" && break; sleep 1; done
 }
 
-check "installs" quietly "$SETUP" /S
+check "installs" quietly "$SETUP"
 check "the same files as the zip" same "$PLACE"
 check "in the Start menu" test -f "$SHORTCUT"
 check "in Windows' list of apps" registered
 
 # An update: files of older versions go away, the user's stay.
+echo old > "$PLACE/cores/old_libretro.dll"
 echo mine > "$PLACE/mine.txt"
 mkdir -p "$LOCAL/NeoBandit/covers" "$LOCAL/NeoBandit/saves"
 echo cover > "$LOCAL/NeoBandit/covers/a.png"
 echo save > "$LOCAL/NeoBandit/saves/a.srm"
-check "updates" quietly "$SETUP" /S
+check "updates" quietly "$SETUP"
 check "the same files after the update" same "$PLACE"
 check "the update keeps other files" test -f "$PLACE/mine.txt"
 check "the update keeps the covers" test -f "$LOCAL/NeoBandit/covers/a.png"
@@ -51,8 +53,8 @@ check "still in the Start menu" test -f "$SHORTCUT"
 
 "$PLACE/NeoBandit.exe" --data "$(cygpath -w "$PWD/running")" &
 sleep 5
-quietly "$SETUP" /S
-check "doesn't update while the app is open" test $? == 2
+check "doesn't update while the app is open" refused quietly "$SETUP"
+check "doesn't uninstall while the app is open" refused quietly "$PLACE/unins000.exe"
 check "nothing removed while it was open" same "$PLACE"
 taskkill //F //IM NeoBandit.exe > /dev/null
 wait
@@ -68,9 +70,8 @@ check "kept other files" test -f "$PLACE/mine.txt"
 check "kept the saves" test -f "$LOCAL/NeoBandit/saves/a.srm"
 rm -r "$PLACE" "$LOCAL/NeoBandit" running
 
-# Without spaces: NSIS doesn't take the folder in quotes.
-check "installs in another folder" quietly "$SETUP" /S "/D=$(cygpath -w "$LOCAL")\\Other\\NeoBandit"
-PLACE="$LOCAL/Other/NeoBandit"
+check "installs in another folder" quietly "$SETUP" "/DIR=$(cygpath -w "$LOCAL")\\Other place\\NeoBandit"
+PLACE="$LOCAL/Other place/NeoBandit"
 check "the same files there" same "$PLACE"
 uninstall
 check "removed the folder" absent "$PLACE"
