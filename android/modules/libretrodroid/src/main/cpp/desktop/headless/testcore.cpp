@@ -5,15 +5,19 @@
 //
 // A game whose file name contains "refuse" isn't loaded. One containing "hardware" is drawn with OpenGL
 // ES 3 into the framebuffer asked for once, at the start, as mupen64plus does; with "bigger" too,
-// at twice the size it announced, as vecx does. If the app prefers Vulkan it's drawn with it (see
-// testcorevulkan.h for "negotiate1", "negotiate2", "commands" and "semaphores"), unless the name
+// at twice the size it announced, as vecx does. If the app prefers Vulkan or Direct3D 11 it's drawn with it (see
+// testcorehardware.h for "negotiate1", "negotiate2", "commands" and "semaphores"), unless the name
 // contains "opengl". One containing "still"
 // draws its picture once and then repeats it (no new data), as many cores do. One containing "wide" becomes
 // four times as wide as it's tall during the game. TEST_CORE_NAME changes the
 // core's name; a state of the wrong size aborts. Compiled against libretro.h only.
 
+#ifdef _WIN32
+#include <windows.h>
+#else
 #include <sys/mman.h>
 #include <unistd.h>
+#endif
 
 #include <cmath>
 #include <cstdint>
@@ -22,7 +26,7 @@
 #include <cstring>
 
 #include "libretro.h"
-#include "testcorevulkan.h"
+#include "testcorehardware.h"
 
 namespace {
 
@@ -40,6 +44,7 @@ size_t memorySize = 0;
 uint16_t* picture = nullptr;
 bool hardware = false;
 bool vulkan = false;
+bool direct3D = false;
 bool bigger = false;
 bool still = false;
 bool wide = false;
@@ -68,6 +73,9 @@ void glFunction(T& function, const char* name) {
 
 void contextReset() {
     if (vulkan) return vulkanReset(environment, WIDTH * (bigger ? 2 : 1), HEIGHT * (bigger ? 2 : 1));
+#ifdef _WIN32
+    if (direct3D) return direct3DReset(environment, WIDTH * (bigger ? 2 : 1), HEIGHT * (bigger ? 2 : 1));
+#endif
     glFunction(bindFramebuffer, "glBindFramebuffer");
     glFunction(clearColor, "glClearColor");
     glFunction(clearBuffers, "glClear");
@@ -79,16 +87,24 @@ void contextReset() {
 }
 void contextDestroy() {
     if (vulkan) vulkanDestroy();
+#ifdef _WIN32
+    if (direct3D) direct3DDestroy();
+#endif
 }
 
 /** Two colours that change every frame. */
 void drawHardware() {
     constexpr unsigned FRAMEBUFFER = 0x8D40, COLOR_BIT = 0x4000, SCISSOR_TEST = 0x0C11;
-    if (vulkan) {
+    if (vulkan || direct3D) {
         const float light = float(frame % 50 + 50) / 100.0f;
         // The same as below, from the top.
         const int top = bigger ? 30 : HEIGHT - 80;
-        vulkanDraw({light, 0.2f, 0.1f, 1.0f}, {0.1f, 0.9f, light, 1.0f}, bigger ? 170 : 20, top, bigger ? 100 : 60, bigger ? 80 : 60);
+#ifdef _WIN32
+        const auto draw = direct3D ? direct3DDraw : vulkanDraw;
+#else
+        const auto draw = vulkanDraw;
+#endif
+        draw({light, 0.2f, 0.1f, 1.0f}, {0.1f, 0.9f, light, 1.0f}, bigger ? 170 : 20, top, bigger ? 100 : 60, bigger ? 80 : 60);
         videoRefresh(RETRO_HW_FRAME_BUFFER_VALID, WIDTH * (bigger ? 2 : 1), HEIGHT * (bigger ? 2 : 1), 0);
         return;
     }
@@ -119,12 +135,22 @@ unsigned retro_api_version() { return RETRO_API_VERSION; }
 
 void retro_init() {
     // The picture's last pixel is the last byte before a page that can't be read.
+#ifdef _WIN32
+    constexpr size_t page = 4096;
+#else
     const size_t page = size_t(sysconf(_SC_PAGESIZE));
+#endif
     const size_t used = ((HEIGHT - 1) * PITCH_PIXELS + WIDTH) * 2;
     const size_t pages = (used + page - 1) / page * page;
     memorySize = pages + page;
+#ifdef _WIN32
+    DWORD before = 0;
+    memory = static_cast<uint8_t*>(VirtualAlloc(nullptr, memorySize, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE));
+    if (memory == nullptr || !VirtualProtect(memory + pages, page, PAGE_NOACCESS, &before)) fail("no memory");
+#else
     memory = static_cast<uint8_t*>(mmap(nullptr, memorySize, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0));
     if (memory == MAP_FAILED || mprotect(memory + pages, page, PROT_NONE) != 0) fail("no memory");
+#endif
     picture = reinterpret_cast<uint16_t*>(memory + pages - used);
 
     const retro_variable variables[] = {
@@ -149,7 +175,11 @@ void retro_init() {
 
 void retro_deinit() {
     if (loaded) fail("unloaded without retro_unload_game");
+#ifdef _WIN32
+    if (memory != nullptr) VirtualFree(memory, 0, MEM_RELEASE);
+#else
     if (memory != nullptr) munmap(memory, memorySize);
+#endif
     memory = nullptr;
 }
 
@@ -180,9 +210,10 @@ bool retro_load_game(const retro_game_info* game) {
     bigger = hardware && std::strstr(game->path, "bigger") != nullptr;
     if (hardware) {
         const auto wants = [game](const char* what) { return std::strstr(game->path, what) != nullptr; };
-        // A core without Vulkan.
-        if (wants("opengl") && preferred == RETRO_HW_CONTEXT_VULKAN) preferred = RETRO_HW_CONTEXT_OPENGL;
+        // A core that only has OpenGL.
+        if (wants("opengl") && (preferred == RETRO_HW_CONTEXT_VULKAN || preferred == RETRO_HW_CONTEXT_D3D11)) preferred = RETRO_HW_CONTEXT_OPENGL;
         vulkan = preferred == RETRO_HW_CONTEXT_VULKAN;
+        direct3D = preferred == RETRO_HW_CONTEXT_D3D11;
         hw.context_type = retro_hw_context_type(preferred);
         hw.context_reset = contextReset;
         hw.context_destroy = contextDestroy;
@@ -209,7 +240,7 @@ void retro_run() {
         info.timing = { 50.0, 32000.0 };
         environment(RETRO_ENVIRONMENT_SET_SYSTEM_AV_INFO, &info);
     }
-    if (hardware && !vulkan && !bigger && frame == 80) {
+    if (hardware && !vulkan && !direct3D && !bigger && frame == 80) {
         // A new picture size during the game.
         retro_game_geometry geometry { WIDTH * 2, HEIGHT * 2, WIDTH * 2, HEIGHT * 2, 0.0f };
         environment(RETRO_ENVIRONMENT_SET_GEOMETRY, &geometry);

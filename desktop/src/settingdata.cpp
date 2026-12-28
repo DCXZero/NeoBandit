@@ -49,6 +49,15 @@ const QStringList& fpsModes() {
     return names;
 }
 
+std::vector<std::pair<QVariant, QString>> graphicsApis() {
+    using enum GraphicsApi;
+    std::vector<std::pair<QVariant, QString>> all;
+    for (const auto api : {Automatic, OpenGL, Vulkan, Direct3D11, Direct3D12}) {
+        if (hasGraphicsApi(api)) all.emplace_back(int(api), api == Automatic ? tl("Automatic") : QString(nameOf(api)));
+    }
+    return all;
+}
+
 const QStringList& bigScreenStarts() {
     static const QStringList names = {tl("Desktop version"), tl("Full screen UI (when a gamepad is on)"), tl("Full screen UI")};
     return names;

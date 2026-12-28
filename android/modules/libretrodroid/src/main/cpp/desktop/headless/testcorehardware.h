@@ -13,8 +13,8 @@
  *     along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#ifndef NEOBANDIT_TESTCOREVULKAN_H
-#define NEOBANDIT_TESTCOREVULKAN_H
+#ifndef NEOBANDIT_TESTCOREHARDWARE_H
+#define NEOBANDIT_TESTCOREHARDWARE_H
 
 #include "libretro.h"
 
@@ -33,4 +33,9 @@ void vulkanDestroy();
 /** A picture of one color, with a rectangle of another on it. */
 void vulkanDraw(const float (&back)[4], const float (&front)[4], int x, int y, unsigned frontWidth, unsigned frontHeight);
 
-#endif // NEOBANDIT_TESTCOREVULKAN_H
+/** The same with Direct3D 11. */
+void direct3DReset(retro_environment_t environment, unsigned width, unsigned height);
+void direct3DDestroy();
+void direct3DDraw(const float (&back)[4], const float (&front)[4], int x, int y, unsigned frontWidth, unsigned frontHeight);
+
+#endif // NEOBANDIT_TESTCOREHARDWARE_H

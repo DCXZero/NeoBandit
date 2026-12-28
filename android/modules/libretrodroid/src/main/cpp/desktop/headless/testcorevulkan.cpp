@@ -22,7 +22,7 @@
 #include <vector>
 
 #include "libretro_vulkan.h"
-#include "testcorevulkan.h"
+#include "testcorehardware.h"
 
 namespace {
 

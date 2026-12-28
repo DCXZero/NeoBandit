@@ -84,54 +84,60 @@ for game in test.nes test.gb test.ws empty.vec "Pokémon (test).zip"; do
     done
 done
 
-echo "== Vulkan"
-mkdir -p vulkan
-printf '[video]\ngraphicsApi=2\n' > vulkan/settings.ini
-# As it is, and without a driver: OpenGL takes its place. The last game's core draws by itself, with either.
-for try in "test.nes" "test.nes none" "empty.vec"; do
-    read -r game driver <<< "$try"
+# The other graphics APIs, by their number in the settings. The Direct3D ones are always there: Windows draws with the
+# processor without a graphics card.
+apis=("1 OpenGL" "2 Vulkan")
+[[ "$EXE" == *.exe ]] && apis+=("3 Direct3D 11" "4 Direct3D 12") && export NEOBANDIT_CHECK_DIRECT3D=1
+grep -q "No Vulkan here" "test.nes-1.log" && vulkan=no || vulkan=yes
+[[ $vulkan == no && ${NEEDS_VULKAN:-0} == 1 ]] && fail "Vulkan doesn't work here" && grep "No Vulkan here" "test.nes-1.log"
+# Runs the app with an API: RUN FOLDER API ARGUMENTS. Leaves picture.bmp.
+run() {
+    local folder="$1" api="$2"
+    shift 2
+    mkdir -p "$folder"
+    printf '[video]\ngraphicsApi=%s\nfilter=%s\n%s\n' "${api%% *}" "${filter:-hd}" "${more:-}" > "$folder/settings.ini"
     rm -f picture.bmp
-    # Set but empty, it would hide every driver.
-    env ${driver:+VK_DRIVER_FILES=$driver} timeout 100 "$EXE" --data vulkan --cores "$APP/cores" --frames 200 --screenshot picture.bmp "games/$game" > /dev/null 2>&1
-    status=$?
-    cp vulkan/log.txt "vulkan-${try// /-}.log"
-    count=$([[ -f picture.bmp ]] && colours picture.bmp || echo 0)
-    how=$(grep -q "Graphics: " vulkan/log.txt && echo OpenGL || echo Vulkan)
-    there=$(grep -q "No Vulkan here" vulkan/log.txt && echo no || echo yes)
-    if [[ $status != 0 ]]; then fail "$try with Vulkan: exit code $status"; tail -5 vulkan/log.txt
-    elif [[ $count -lt 2 ]]; then fail "$try with Vulkan: no picture"
-    elif [[ $try == test.nes && $there == no && ${NEEDS_VULKAN:-0} == 1 ]]; then fail "$try: Vulkan doesn't work here"; grep "No Vulkan here" vulkan/log.txt
-    elif [[ $try == test.nes && $there == yes && $how != Vulkan ]]; then fail "$try: not drawn with Vulkan"
-    else echo "ok    $try, Vulkan here: $there, drawn with $how ($count colours)"; fi
-done
+    timeout 100 "$EXE" --data "$folder" --cores "$APP/cores" --screenshot picture.bmp "$@" > /dev/null 2>&1
+}
+# What it was drawn with, by its log.
+drawn() { sed -nE 's/.*Graphics: .*(OpenGL|Vulkan|Direct3D 1[12]).*/\1/p' "$1/log.txt" | tail -1; }
+# Checks the last run: STATUS NAME FOLDER API COLOURS.
+look() {
+    local name="$2 with ${4#* }" log="$2-${4#* }" expected="${4#* }" count=0
+    cp "$3/log.txt" "$log.log"
+    [[ -f picture.bmp ]] && cp picture.bmp "$log.bmp" && count=$(colours picture.bmp)
+    [[ $expected == Vulkan && $vulkan == no ]] && expected=OpenGL
+    if [[ $1 != 0 ]]; then fail "$name: exit code $1"; tail -5 "$log.log"
+    elif [[ $count -lt $5 ]]; then fail "$name: no picture"
+    elif [[ "$(drawn "$3")" != "$expected" ]]; then fail "$name: drawn with $(drawn "$3")"
+    elif grep "Direct3D check: " "$log.log"; then fail "$name: Direct3D's checks"
+    else echo "ok    $name ($count colours)"; fi
+}
 
-echo "== Touch controls"
-# Drawn with both; the picture isn't the same as without them.
-for vulkan in false true; do
-    mkdir -p touch
-    printf '[video]\ngraphicsApi=%s\n' "$([[ $vulkan == true ]] && echo 2 || echo 1)" > touch/settings.ini
-    for how in "" --touch; do
-        timeout 100 "$EXE" --data touch --cores "$APP/cores" --restart --frames 200 $how --screenshot "touch$how.bmp" games/test.nes > /dev/null 2>&1 || fail "touch controls, Vulkan $vulkan: exit code $?"
+echo "== Graphics APIs"
+for api in "${apis[@]}"; do
+    for filter in sharp hd smooth crt; do
+        run apis "$api" --restart --frames 200 games/test.nes
+        look $? "$filter" apis "$api" 2
+        # The same picture as OpenGL's, but for the roundings. Not CRT: at most sizes some of its lines are between two
+        # rows, and each API chooses one. The engine's tests compare it at a size where they aren't.
+        [[ $api == 1* || $filter == crt ]] || "$PYTHON" "$ROMS/../samepicture.py" "$filter-OpenGL.bmp" "$filter-${api#* }.bmp" || fail "$filter with ${api#* }: another picture"
     done
-    without=$(colours touch.bmp) with=$(colours touch--touch.bmp)
-    drew=$(grep -q "Graphics: " touch/log.txt && echo false || echo true)
-    if [[ ${NEEDS_VULKAN:-0} == 1 && $drew != "$vulkan" ]]; then fail "touch controls, Vulkan $vulkan: drawn with the other one"
-    elif [[ $with -gt $without ]]; then echo "ok    touch controls, Vulkan $vulkan ($without colours, with them $with)"; else fail "touch controls, Vulkan $vulkan: not drawn"; fi
+    filter=hd more="immersive=true" run apis "$api" --restart --frames 200 games/test.nes
+    look $? immersive apis "$api" 2
+    # Its core draws by itself, with OpenGL or Vulkan.
+    run apis "$api" --frames 200 games/empty.vec
+    look $? "empty.vec, wants ${api#* }," apis "$([[ $api == 2* ]] && echo "$api" || echo "1 OpenGL")" 2
+    # The picture isn't the same as without them.
+    run apis "$api" --restart --frames 200 --touch games/test.nes
+    look $? "touch controls" apis "$api" $(($(colours "hd-${api#* }.bmp") + 1))
+    run bigscreen "$api" --library "library/Mis juegos ñ" --fullscreen-ui --frames 200
+    look $? "full screen UI" bigscreen "$api" 100
 done
-
-echo "== Full screen UI"
-for vulkan in false true; do
-    mkdir -p bigscreen
-    printf '[video]\ngraphicsApi=%s\n' "$([[ $vulkan == true ]] && echo 2 || echo 1)" > bigscreen/settings.ini
-    rm -f picture.bmp
-    timeout 100 "$EXE" --data bigscreen --cores "$APP/cores" --library "library/Mis juegos ñ" --fullscreen-ui --frames 200 --screenshot picture.bmp > /dev/null 2>&1
-    status=$?
-    cp bigscreen/log.txt "bigscreen-$vulkan.log"
-    count=0
-    [[ -f picture.bmp ]] && cp picture.bmp "bigscreen-$vulkan.bmp" && count=$(colours picture.bmp)
-    if [[ $status != 0 ]]; then fail "full screen UI, Vulkan $vulkan: exit code $status"; tail -5 bigscreen/log.txt
-    elif [[ $count -lt 100 ]]; then fail "full screen UI, Vulkan $vulkan: not drawn"
-    else echo "ok    full screen UI, Vulkan $vulkan ($count colours)"; fi
+# Without a Vulkan driver another one takes its place. Set but empty, it would hide every driver.
+for api in "2 Vulkan" "0 Automatic"; do
+    VK_DRIVER_FILES=none run none "$api" --restart --frames 200 games/test.nes
+    look $? "without Vulkan, ${api#* }" none "$([[ $api == 0* && "$EXE" == *.exe ]] && echo "3 Direct3D 11" || echo "1 OpenGL")" 2
 done
 
 echo "== A save copied by hand"

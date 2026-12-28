@@ -143,12 +143,12 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         const catalog::GameSystem* chosen = nullptr;
         QMetaObject::invokeMethod(this, [&] { chosen = askSystem(QString::fromStdString(name), systems); }, Qt::BlockingQueuedConnection);
         return chosen;
-    }, [this](const std::optional<WantedOpenGl>& openGl) {
+    }, [this](GraphicsApi api, const WantedOpenGl& openGl) {
         Screen screen;
-        QMetaObject::invokeMethod(this, [&] { screen = getScreen(openGl); }, Qt::BlockingQueuedConnection);
+        QMetaObject::invokeMethod(this, [&] { screen = getScreen(api, openGl); }, Qt::BlockingQueuedConnection);
         return screen;
     });
-    useScreen(false);
+    useScreen(GraphicsApi::OpenGL);
     connect(player.get(), &Player::started, this, &MainWindow::gameStarted);
     connect(player.get(), &Player::stopped, this, &MainWindow::gameStopped);
     connect(player.get(), &Player::failed, this, [this](const QString& message) {
@@ -338,7 +338,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
 
 MainWindow::~MainWindow() {
     qApp->removeEventFilter(this);
-    for (const auto& screen : {openGlScreen, unsyncedScreen, vulkanScreen}) if (screen.view != nullptr) screen.view->disconnect(this);
+    for (const auto& [_, screen] : screens) screen.view->disconnect(this);
     // Saves the game, while the window it draws in is still there.
     player.reset();
 }
@@ -1305,10 +1305,11 @@ void MainWindow::openGame(QString path, const catalog::GameSystem* system, bool 
     if (!options.frames && !bigScreen->isOn()) loading->begin();
 }
 
-void MainWindow::useScreen(bool vulkan, bool vsync) {
-    auto& screen = vulkan ? vulkanScreen : vsync ? openGlScreen : unsyncedScreen;
+void MainWindow::useScreen(GraphicsApi api, bool vsync) {
+    const bool openGl = api == GraphicsApi::OpenGL;
+    auto& screen = screens[{api, vsync || !openGl}];
     if (screen.view == nullptr) {
-        screen.view = new GameView(vulkan, vsync);
+        screen.view = new GameView(openGl, vsync);
         screen.page = QWidget::createWindowContainer(screen.view);
         screen.page->setFocusPolicy(Qt::StrongFocus);
         pages->addWidget(screen.page);
@@ -1395,16 +1396,16 @@ void MainWindow::connectView(GameView* made) {
     follow(made->screen());
 }
 
-Screen MainWindow::getScreen(const std::optional<WantedOpenGl>& openGl) {
-    useScreen(!openGl, !openGl || openGl->vsync);
+Screen MainWindow::getScreen(GraphicsApi api, const WantedOpenGl& openGl) {
+    useScreen(api, openGl.vsync);
     // The library stays until its picture is there; with the size it will have.
     if (pages->currentWidget() != gamePage) gamePage->setGeometry(pages->rect());
     view->create();
     const auto size = view->pixels();
     Screen result {view, size.width(), size.height(), view->density()};
-    if (!openGl) return result;
+    if (api != GraphicsApi::OpenGL) return result;
     // Some cores only draw right in the kind they ask for. Without it, the other is the best there is.
-    if (openGl->coreProfile) result.context = createContext(view, true, std::max(std::pair(3, 2), std::pair(int(openGl->version.first), int(openGl->version.second))));
+    if (openGl.coreProfile) result.context = createContext(view, true, std::max(std::pair(3, 2), std::pair(int(openGl.version.first), int(openGl.version.second))));
     if (result.context == nullptr) result.context = createContext(view, false, {3, 0});
     if (result.context != nullptr) result.context->moveToThread(player.get());
     return result;

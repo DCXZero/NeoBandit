@@ -54,6 +54,20 @@ jobs:
           else
             echo "::warning::No GOOGLE_DESKTOP_CLIENT_ID or GOOGLE_DESKTOP_CLIENT_SECRET: built without cloud saves"
           fi
+      - name: Build the engine's tests
+        run: |
+          engine=android/modules/libretrodroid/src/main/cpp
+          python3 $engine/core/graphics/direct3d/makeshaders.py --check
+          cmake -S $engine/desktop -B build-engine -G Ninja -DCMAKE_TOOLCHAIN_FILE="$PWD/desktop/mingw-toolchain.cmake"
+          ninja -C build-engine lemuroid-headless lemuroid-test-core
+          x86_64-w64-mingw32-strip build-engine/*.exe build-engine/*.dll
+      - uses: actions/upload-artifact@v7
+        with:
+          retention-days: 30
+          name: engine-tests-windows
+          path: |
+            build-engine/*.exe
+            build-engine/*.dll
       - name: Add the cores
         run: desktop/package.sh build-desktop/neobandit.exe cores neobandit-windows.zip
       - uses: actions/upload-artifact@v7
@@ -94,6 +108,23 @@ jobs:
       - name: Install it, update it and remove it
         shell: bash
         run: desktop/test-installer.sh NeoBandit-windows-setup.exe NeoBandit
+      - uses: actions/download-artifact@v7
+        if: always()
+        with:
+          name: engine-tests-windows
+          path: engine
+      # They come with an optional feature of Windows.
+      - name: Install Direct3D's checks
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          Add-WindowsCapability -Online -Name Tools.Graphics.DirectX~~~~0.0.1.0
+          Get-Item $env:windir\System32\d3d11_*sdklayers.dll, $env:windir\System32\d3d12sdklayers.dll
+      - name: Run the engine with Direct3D
+        if: always()
+        shell: bash
+        run: android/modules/libretrodroid/src/main/cpp/desktop/headless/run-tests-windows.sh engine NeoBandit/cores results/engine
       - name: Run the app
         if: always()
         shell: bash

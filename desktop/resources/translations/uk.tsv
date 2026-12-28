@@ -55,7 +55,7 @@ No games with that name	Немає ігор із такою назвою
 Type	Ввести
 Change	Змінити
 On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.	Від батареї «Автоматично» використовує вбудовану відеокарту: це заощаджує заряд, але важкі ігри можуть працювати повільніше.
-Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Ядра без підтримки Vulkan і далі використовують OpenGL на відеокарті, яку вибере система.
+Cores that only have OpenGL use the card that the system chooses.	Ядра, які мають лише OpenGL, використовують відеокарту, яку вибере система.
 Cross	Хрестик
 Circle	Кружечок
 Square	Квадрат

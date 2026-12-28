@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NeoBandit: whether two PPM pictures are the same, but for the roundings of each graphics API."""
+"""NeoBandit: whether two PPM or BMP pictures are the same, but for the roundings of each graphics API."""
 import sys
 
 MOST = 4
@@ -7,7 +7,10 @@ MOST = 4
 
 def read(path):
     with open(path, "rb") as file:
-        _, size, _, pixels = file.read().split(b"\n", 3)
+        data = file.read()
+    if data.startswith(b"BM"):
+        return data[18:30], data[int.from_bytes(data[10:14], "little"):]
+    _, size, _, pixels = data.split(b"\n", 3)
     return size, pixels
 
 

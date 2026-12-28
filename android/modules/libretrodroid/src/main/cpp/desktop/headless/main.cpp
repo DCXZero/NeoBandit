@@ -22,8 +22,10 @@
 //
 // Run it with no arguments for the full option list.
 
+#ifndef _WIN32
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
+#endif
 
 #include <algorithm>
 #include <cmath>
@@ -42,6 +44,9 @@
 
 #include "gl.h"
 #include "graphics/vulkan/vulkanapi.h"
+#ifdef LEMUROID_DIRECT3D
+#include "graphics/direct3d/direct3dwindow.h"
+#endif
 #include "libretro.h"
 #include "libretrodroid.h"
 #include "headlessaudio.h"
@@ -70,6 +75,8 @@ struct Options {
     unsigned height = 480;
     unsigned glesVersion = 3;
     bool vulkan = false;
+    /** 11 or 12; 0: no. */
+    int direct3D = 0;
     libretrodroid::ShaderManager::Type shader = libretrodroid::ShaderManager::Type::SHADER_DEFAULT;
     std::vector<Variable> variables;
     std::vector<Press> presses;
@@ -133,6 +140,7 @@ struct Options {
         "  --immersive            the picture's colors around it\n"
         "  --lose-graphics F      the graphics card's driver crashes at frame F, and the game must go on\n"
         "  --vulkan               draws with Vulkan (cores that only have OpenGL keep it)\n"
+        "  --direct3d 11|12       the same with Direct3D, on Windows, which has no OpenGL here\n"
         "  --screenshot FILE.ppm  saves the last picture\n"
         "  --sram-in FILE         loads save memory before the first frame\n"
         "  --sram-out FILE        writes save memory after the last frame\n"
@@ -290,6 +298,7 @@ Options parseOptions(int argc, char** argv) {
             }
         }
         else if (arg == "--vulkan") options.vulkan = true;
+        else if (arg == "--direct3d") options.direct3D = std::atoi(value().c_str());
         else if (arg == "--screenshot") options.screenshot = value();
         else if (arg == "--sram-in") options.sramIn = value();
         else if (arg == "--sram-out") options.sramOut = value();
@@ -315,7 +324,8 @@ Options parseOptions(int argc, char** argv) {
     return options;
 }
 
-#ifdef LEMUROID_DESKTOP_GL
+#ifdef _WIN32
+#elif defined(LEMUROID_DESKTOP_GL)
 constexpr EGLenum GL_API = EGL_OPENGL_API;
 constexpr const char* GL_API_NAME = "OpenGL";
 #else
@@ -324,10 +334,16 @@ constexpr const char* GL_API_NAME = "OpenGL ES";
 #endif
 
 } // namespace
-/** The Vulkan driver crashes (platform_linux.cpp). */
-namespace libretrodroid { void loseVulkan(); }
+/** The driver of all but OpenGL crashes (platform_headless.cpp). */
+namespace libretrodroid { void loseGraphicsCard(); }
 namespace {
 
+#ifdef _WIN32
+class OffscreenContext {
+public:
+    OffscreenContext(unsigned, unsigned, unsigned) { throw std::runtime_error("no OpenGL here"); }
+};
+#else
 /** An offscreen OpenGL ES (or desktop OpenGL) context with a WxH pixel buffer as its screen (framebuffer 0). */
 class OffscreenContext {
 public:
@@ -397,6 +413,7 @@ private:
     EGLSurface surface = EGL_NO_SURFACE;
     EGLContext context = EGL_NO_CONTEXT;
 };
+#endif
 
 /** The screen's pixels (RGBA, top row first). */
 struct Picture {
@@ -486,6 +503,14 @@ public:
     int run() {
         auto& engine = LibretroDroid::getInstance();
         if (options.vulkan) engine.useVulkan(std::make_shared<libretrodroid::VulkanWindow>());
+#ifdef LEMUROID_DIRECT3D
+        if (options.direct3D != 0) {
+            const auto window = std::make_shared<libretrodroid::Direct3DWindow>();
+            window->version = options.direct3D;
+            window->checked = true;
+            engine.useDirect3D(window);
+        }
+#endif
 
         engine.create(
             options.glesVersion, options.core, options.systemDir, options.savesDir, options.variables,
@@ -515,7 +540,7 @@ public:
         std::printf("game: %.4f fps, aspect %.4f\n", fps, engine.getAspectRatio());
 
         // A member, so the context outlives ~Runner's engine teardown when a check throws.
-        if (!engine.drawsWithVulkan()) context.emplace(options.width, options.height, options.glesVersion);
+        if (!engine.drawsWithVulkan() && !engine.drawsWithDirect3D()) context.emplace(options.width, options.height, options.glesVersion);
         engine.onSurfaceCreated();
         engine.onSurfaceChanged(options.width, options.height);
         engine.resume();
@@ -559,7 +584,7 @@ public:
                 if (context) {
                     engine.remakeGraphics([&] { context.emplace(options.width, options.height, options.glesVersion); });
                 } else {
-                    libretrodroid::loseVulkan();
+                    libretrodroid::loseGraphicsCard();
                     runFrame(frame);
                     if (!engine.getGraphics()->isBroken()) return fail("the lost graphics card went unnoticed");
                     engine.remakeGraphics();
@@ -685,10 +710,12 @@ public:
             passed &= ok;
         }
 
+#ifndef _WIN32
         GLenum glError = context ? glGetError() : GL_NO_ERROR;
         if (glError != GL_NO_ERROR) {
             std::printf("OpenGL error 0x%x left after the run\n", glError);
         }
+#endif
 
         engine.pause();
         engine.destroy();

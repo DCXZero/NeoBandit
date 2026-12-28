@@ -6,11 +6,16 @@
 #define VK_USE_PLATFORM_XCB_KHR
 #endif
 #include "graphics/vulkan/vulkandevice.h"
+#ifdef _WIN32
+#include "graphics/direct3d/direct3dwindow.h"
+#endif
 
-#include "vulkanwindow.h"
+#include "graphicsapi.h"
 
 #include <QGuiApplication>
 #include <SDL3/SDL_power.h>
+
+#include <algorithm>
 
 #include "platform_sdl.h"
 
@@ -64,7 +69,7 @@ std::shared_ptr<const VulkanWindow> vulkanWindow(unsigned long long id, bool vsy
     return result;
 }
 
-VulkanCard vulkanCard(const VulkanWindow& window) {
+ApiCard cardOf(const VulkanWindow& window) {
     try {
         const libretrodroid::VulkanDevice tried(&window, nullptr, false);
         VkPhysicalDeviceProperties about {};
@@ -87,6 +92,47 @@ void wakeVulkan(const CardChoice& card) {
     }
 }
 
-std::vector<std::string> graphicsCards() { return libretrodroid::VulkanDevice::cards(); }
+#ifdef _WIN32
+
+std::shared_ptr<const libretrodroid::Direct3DWindow> direct3DWindow(GraphicsApi api, unsigned long long id, bool vsync, const CardChoice& card) {
+    auto result = std::make_shared<libretrodroid::Direct3DWindow>();
+    result->window = reinterpret_cast<HWND>(id);
+    result->version = api == GraphicsApi::Direct3D12 ? 12 : 11;
+    result->vsync = vsync;
+    result->card = card.name;
+    result->savesPower = card.savesPower;
+    result->checked = qEnvironmentVariableIsSet("NEOBANDIT_CHECK_DIRECT3D");
+    return result;
+}
+
+ApiCard cardOf(const libretrodroid::Direct3DWindow& window) {
+    const auto name = libretrodroid::direct3DCard(window);
+    return {name, !name.empty()};
+}
+
+#else
+
+std::shared_ptr<const libretrodroid::Direct3DWindow> direct3DWindow(GraphicsApi, unsigned long long, bool, const CardChoice&) { return nullptr; }
+ApiCard cardOf(const libretrodroid::Direct3DWindow&) { return {}; }
+
+#endif
+
+const char* nameOf(GraphicsApi api) {
+    switch (api) {
+        case GraphicsApi::OpenGL: return "OpenGL";
+        case GraphicsApi::Vulkan: return "Vulkan";
+        case GraphicsApi::Direct3D11: return "Direct3D 11";
+        case GraphicsApi::Direct3D12: return "Direct3D 12";
+        default: return "";
+    }
+}
+
+std::vector<std::string> graphicsCards() {
+    auto names = libretrodroid::VulkanDevice::cards();
+#ifdef _WIN32
+    for (auto& name : libretrodroid::direct3DCards()) if (std::find(names.begin(), names.end(), name) == names.end()) names.push_back(std::move(name));
+#endif
+    return names;
+}
 
 } // namespace app

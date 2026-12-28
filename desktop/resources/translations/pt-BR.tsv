@@ -55,7 +55,7 @@ No games with that name	Nenhum jogo com esse nome
 Type	Digitar
 Change	Mudar
 On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.	Na bateria, Automático usa a placa integrada: economiza energia, mas jogos pesados podem ficar mais lentos.
-Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Os núcleos que não podem usar Vulkan continuam usando OpenGL, na placa que o sistema escolher.
+Cores that only have OpenGL use the card that the system chooses.	Os núcleos que só têm OpenGL usam a placa que o sistema escolher.
 Cross	Xis
 Circle	Círculo
 Square	Quadrado

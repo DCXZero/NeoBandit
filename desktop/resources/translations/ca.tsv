@@ -55,7 +55,7 @@ No games with that name	Cap joc amb aquest nom
 Type	Escriu
 Change	Canvia
 On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.	Amb bateria, Automàtic usa la targeta integrada: estalvia energia, però els jocs exigents poden anar més lents.
-Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Els nuclis que no poden usar Vulkan continuen usant OpenGL, a la targeta que triï el sistema.
+Cores that only have OpenGL use the card that the system chooses.	Els nuclis que només tenen OpenGL usen la targeta que triï el sistema.
 Cross	Creu
 Circle	Cercle
 Square	Quadrat

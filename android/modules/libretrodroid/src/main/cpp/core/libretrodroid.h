@@ -94,18 +94,24 @@ public:
     /** NeoBandit: before create(): games are drawn with Vulkan, on this window. */
     void useVulkan(std::shared_ptr<const struct VulkanWindow> window) { vulkanWindow = std::move(window); }
 #endif
+#ifdef LEMUROID_DIRECT3D
+    /** NeoBandit: the same with Direct3D 11 or 12. Cores that draw with it only have 11. */
+    void useDirect3D(std::shared_ptr<const struct Direct3DWindow> window) { direct3DWindow = std::move(window); }
+#endif
     /** NeoBandit: before onSurfaceCreated(), which draws with these instead of its own; they may be used again after the game.
-     *  Not for cores that draw with Vulkan: those take part in how theirs are made. */
+     *  Not for cores that draw with the same API: those take part in how theirs are made. */
     void useGraphics(std::shared_ptr<Graphics> ready) { readyGraphics = std::move(ready); }
     /** NeoBandit: once the game is loaded: false for OpenGL, which needs its context before
      *  onSurfaceCreated(). It is chosen by useVulkan(), but some cores only have OpenGL. */
     bool drawsWithVulkan() const;
+    /** NeoBandit: the same for useDirect3D(). */
+    bool drawsWithDirect3D() const;
     /** NeoBandit: to draw over the game's picture, from the thread that runs it. Null without a game. */
     Graphics* getGraphics() { return graphics.get(); }
     void onSurfaceChanged(unsigned int width, unsigned int height);
     /** NeoBandit: the window for Vulkan went away, or there is one again. From the drawing thread. */
     void setWindow(bool there);
-    /** NeoBandit: after step(): shows its picture (Vulkan). False: the graphics card's driver crashed. */
+    /** NeoBandit: after step(): shows its picture (but with OpenGL). False: the graphics card's driver crashed. */
     bool present();
 
     void create(
@@ -300,6 +306,7 @@ private:
     /** While showing, which waits for the screen: apart from coreLock, or others would never get that one. After it. */
     std::mutex showLock;
     std::shared_ptr<const struct VulkanWindow> vulkanWindow;
+    std::shared_ptr<const struct Direct3DWindow> direct3DWindow;
     std::unique_ptr<Video> video;
     std::unique_ptr<FPSSync> fpsSync;
     /** Never replaced: the UI thread presses buttons at any time. */

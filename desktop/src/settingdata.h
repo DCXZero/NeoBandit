@@ -4,6 +4,7 @@
 
 #include <QString>
 #include <QStringList>
+#include <QVariant>
 
 #include <optional>
 #include <string>
@@ -25,6 +26,8 @@ const std::vector<std::pair<QString, QString>>& videoFilters();
 const QStringList& hdQualities();
 /** By PlaySettings::Fps. */
 const QStringList& fpsModes();
+/** What this system has: GraphicsApi and its name. */
+std::vector<std::pair<QVariant, QString>> graphicsApis();
 /** By Settings::startBigScreen. */
 const QStringList& bigScreenStarts();
 /** 0: as many as the screen shows. */
@@ -34,6 +37,8 @@ QString maxFpsName(int fps);
 std::vector<std::pair<QString, QString>> buttonIcons();
 /** Android's text for the settings that a game reads when it starts. */
 inline constexpr const char* REOPEN = "core_settings_applies_after_reopening";
+
+inline constexpr const char* NATIVE_NOTE = later("Cores that only have OpenGL use the card that the system chooses.");
 
 inline constexpr const char* UNCAPPED_NOTE = later("Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.");
 

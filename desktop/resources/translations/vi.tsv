@@ -55,7 +55,7 @@ No games with that name	Không có trò chơi nào tên này
 Type	Nhập
 Change	Thay đổi
 On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.	Khi dùng pin, Tự động sẽ dùng card tích hợp: tiết kiệm điện, nhưng game nặng có thể chạy chậm hơn.
-Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Lõi không dùng được Vulkan vẫn dùng OpenGL, trên card do hệ thống chọn.
+Cores that only have OpenGL use the card that the system chooses.	Lõi chỉ có OpenGL dùng card do hệ thống chọn.
 Cross	Chữ thập
 Circle	Tròn
 Square	Vuông

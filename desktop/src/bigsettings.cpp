@@ -28,7 +28,7 @@
 #include "texts.h"
 #include "theme.h"
 #include "translate.h"
-#include "vulkanwindow.h"
+#include "graphicsapi.h"
 
 // The settings of the full-screen UI: the same as those of the settings' window, but for what is only the desktop version's.
 
@@ -39,7 +39,6 @@ namespace app {
 
 namespace {
 
-constexpr const char* NATIVE_NOTE = later("Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.");
 
 /** In the system's file manager, or its program for that file. */
 void openPath(const QString& path) { QDesktopServices::openUrl(QUrl::fromLocalFile(path)); }
@@ -264,7 +263,7 @@ BigScreen::Page BigScreen::videoPage(Surface on) {
     page.rows.back().detail = tls(UNCAPPED_NOTE);
 
     page.rows.push_back(heading(tl("Graphics")));
-    page.rows.push_back(choice(on, tl("Graphics API"), {{0, tl("Automatic")}, {1, "OpenGL"}, {2, "Vulkan"}}, int(settings.graphicsApi()), change([](Settings& to, const QVariant& api) { to.setGraphicsApi(GraphicsApi(api.toInt())); })));
+    page.rows.push_back(choice(on, tl("Graphics API"), graphicsApis(), int(settings.graphicsApi()), change([](Settings& to, const QVariant& api) { to.setGraphicsApi(GraphicsApi(api.toInt())); })));
     if (!cardsKnown) {
         // Asking the drivers may take a moment.
         cardsKnown = true;

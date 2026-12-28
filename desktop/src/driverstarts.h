@@ -10,12 +10,13 @@
 namespace app {
 
 /**
- * Some drivers, and the programs that draw over games, crash the whole app when Vulkan starts. The automatic choice
- * counts its starts in a file until each one works, and after two crashes it's OpenGL for a month.
+ * Some drivers, and the programs that draw over games, crash the whole app when Vulkan (or another API)
+ * starts. The automatic choice counts its starts in a file until each one works, and after two crashes it isn't chosen for a month.
  */
-class VulkanStarts {
+class DriverStarts {
 public:
-    explicit VulkanStarts(std::string file) : file(std::move(file)) {}
+    /** [name]: the API's, for the log. */
+    DriverStarts(std::string file, std::string name) : file(std::move(file)), name(std::move(name)) {}
     /** False: better not. */
     bool begin();
     /** It has been drawing for a while, or stopped with no crash. */
@@ -30,7 +31,7 @@ public:
 private:
     void write(int crashes);
 
-    const std::string file;
+    const std::string file, name;
     int before = 0;
     std::optional<std::chrono::steady_clock::time_point> begun;
 };

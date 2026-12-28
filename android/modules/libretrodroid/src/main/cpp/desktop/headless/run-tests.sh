@@ -183,6 +183,7 @@ rm -f "$WORK"/out/*-opengl.ppm "$WORK"/out/*-vulkan.ppm
 # Vulkan: the filters, and each way a core can draw with it (testcorevulkan.cpp).
 python3 "$HERE/../../core/graphics/vulkan/makeshaders.py" --check < <("$BUILD/print-shaders") > "$WORK/out/shaders.log" 2>&1 ||
     { echo "FAIL  Vulkan's shaders.inc is older than the shaders"; cat "$WORK/out/shaders.log"; failures=$((failures + 1)); }
+python3 "$HERE/../../core/graphics/direct3d/makeshaders.py" --check || failures=$((failures + 1))
 if "$RUNNER" --vulkan --core "$BUILD/lemuroid-test-core.so" --game "$WORK/roms/test.bin" --system "$WORK/out" --saves "$WORK/out" \
     --frames 5 > "$WORK/out/vulkan.log" 2>&1; then
     [[ -f /usr/share/vulkan/explicit_layer.d/VkLayer_khronos_validation.json ]] && export VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation \

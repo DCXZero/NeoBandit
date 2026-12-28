@@ -45,3 +45,10 @@ if(LEMUROID_VULKAN)
     target_sources(libretrodroid_core PRIVATE graphics/vulkan/coreshield.cpp graphics/vulkan/vulkandevice.cpp graphics/vulkan/vulkangraphics.cpp)
     target_compile_definitions(libretrodroid_core PUBLIC LEMUROID_VULKAN=1)
 endif()
+
+# Direct3D 11 and 12 too, on Windows (see LibretroDroid::useDirect3D).
+if(WIN32)
+    target_sources(libretrodroid_core PRIVATE graphics/direct3d/direct3d11graphics.cpp graphics/direct3d/direct3d12graphics.cpp graphics/direct3d/windowpictures.cpp)
+    target_compile_definitions(libretrodroid_core PUBLIC LEMUROID_DIRECT3D=1)
+    target_link_libraries(libretrodroid_core PUBLIC dxguid uuid)
+endif()

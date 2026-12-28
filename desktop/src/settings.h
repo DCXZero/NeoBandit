@@ -105,10 +105,13 @@ public:
     /** 0 (low) to 2 (high): how much work HD mode gives the graphics card. */
     int hdQuality() const { return qBound(0, store.value("video/hdQuality", 2).toInt(), 2); }
     void setHdQuality(int quality) { store.setValue("video/hdQuality", quality); }
-    /** With Vulkan, those that can; the rest, with OpenGL. */
-    GraphicsApi graphicsApi() const { return GraphicsApi(qBound(0, store.value("video/graphicsApi").toInt(), 2)); }
+    /** Those that can be drawn with it; the rest, with OpenGL. One that isn't here is Automatic. */
+    GraphicsApi graphicsApi() const {
+        const auto api = GraphicsApi(store.value("video/graphicsApi").toInt());
+        return hasGraphicsApi(api) ? api : GraphicsApi::Automatic;
+    }
     void setGraphicsApi(GraphicsApi api) { store.setValue("video/graphicsApi", int(api)); }
-    /** The graphics card that Vulkan uses, by its name; empty: the fastest one, or on battery the one that saves it. */
+    /** The graphics card that the others use, by its name; empty: the fastest one, or on battery the one that saves it. */
     QString graphicsCard() const { return store.value("video/graphicsCard").toString(); }
     void setGraphicsCard(const QString& name) { setOwn("video/", "graphicsCard", name); }
     /** The picture's colors around it. */

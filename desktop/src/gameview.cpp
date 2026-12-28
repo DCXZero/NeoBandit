@@ -10,10 +10,10 @@
 
 namespace app {
 
-GameView::GameView(bool vulkan, bool vsync) {
-    // Vulkan only needs a plain window: Qt has no part in it.
-    setSurfaceType(vulkan ? QWindow::RasterSurface : QWindow::OpenGLSurface);
-    if (vulkan) return;
+GameView::GameView(bool openGl, bool vsync) {
+    // The others only need a plain window: Qt has no part in them.
+    setSurfaceType(openGl ? QWindow::OpenGLSurface : QWindow::RasterSurface);
+    if (!openGl) return;
     auto format = QSurfaceFormat::defaultFormat();
     if (!vsync) format.setSwapInterval(0);
     setFormat(format);

@@ -55,7 +55,7 @@ No games with that name	Ingen spill med det navnet
 Type	Skriv
 Change	Endre
 On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.	På batteri bruker Automatisk det integrerte kortet: det sparer strøm, men krevende spill kan gå tregere.
-Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Cores som ikke kan bruke Vulkan, bruker fortsatt OpenGL, på kortet systemet velger.
+Cores that only have OpenGL use the card that the system chooses.	Cores som bare har OpenGL, bruker kortet systemet velger.
 Cross	Kryss
 Circle	Sirkel
 Square	Firkant

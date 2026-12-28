@@ -17,25 +17,16 @@
 
 #include <algorithm>
 #include <cstddef>
-#include <cstdlib>
 #include <cstring>
 #include <iterator>
 #include <stdexcept>
 #include <utility>
 
+#include "../compiledshader.h"
 #include "log.h"
 
 namespace libretrodroid {
 
-struct CompiledShader {
-    const char* name;
-    const uint32_t* vertex;
-    size_t vertexSize;
-    const uint32_t* fragment;
-    size_t fragmentSize;
-    /** "NAME:float|NAME:int", in the order of their numbers. */
-    const char* constants;
-};
 #include "shaders.inc"
 
 static_assert(sizeof(ShaderValues) == 13 * sizeof(float) && offsetof(ShaderValues, textureSize) == 16 && offsetof(ShaderValues, screenDensity) == 40,
@@ -113,27 +104,8 @@ private:
 class VulkanGraphics::VulkanShader : public Shader {
 public:
     VulkanShader(VulkanGraphics& owner, const CompiledShader& code, const std::unordered_map<std::string, std::string>& values) : owner(owner) {
-        std::string names = code.constants;
-        while (!names.empty()) {
-            const auto colon = names.find(':'), end = std::min(names.find('|'), names.size());
-            const auto value = values.find(names.substr(0, colon));
-            if (value != values.end()) {
-                const auto number = uint32_t(numbers.size());
-                uint32_t bits = 0;
-                if (names.compare(colon + 1, end - colon - 1, "float") == 0) {
-                    const float real = std::strtof(value->second.c_str(), nullptr);
-                    std::memcpy(&bits, &real, sizeof(bits));
-                } else {
-                    bits = uint32_t(std::strtol(value->second.c_str(), nullptr, 10));
-                }
-                entries.push_back({number, uint32_t(number * sizeof(bits)), sizeof(bits)});
-                numbers.push_back(bits);
-            } else {
-                // Its own value, but its place is kept: the numbers go in order.
-                numbers.push_back(0);
-            }
-            names.erase(0, end + 1);
-        }
+        numbers = code.bitsOf(values);
+        for (uint32_t i = 0; i < numbers.size(); i++) entries.push_back({i, uint32_t(i * sizeof(uint32_t)), sizeof(uint32_t)});
         vertex = module(code.vertex, code.vertexSize);
         fragment = module(code.fragment, code.fragmentSize);
     }

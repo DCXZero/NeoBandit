@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // NeoBandit.
-#include "vulkanstarts.h"
+#include "driverstarts.h"
 
 #include <QDateTime>
 #include <QFile>
@@ -12,12 +12,12 @@ namespace app {
 
 constexpr int MOST = 2;
 
-void VulkanStarts::write(int crashes) {
+void DriverStarts::write(int crashes) {
     QFile counter(QString::fromStdString(file));
     if (counter.open(QIODevice::WriteOnly)) counter.write(QByteArray::number(crashes));
 }
 
-bool VulkanStarts::begin() {
+bool DriverStarts::begin() {
     if (begun) return true;
     // Until there may be a new driver.
     constexpr int DAYS = 30;
@@ -25,7 +25,7 @@ bool VulkanStarts::begin() {
     before = counter.open(QIODevice::ReadOnly) ? counter.readAll().trimmed().toInt() : 0;
     counter.close();
     if (before >= MOST && QFileInfo(counter).lastModified().daysTo(QDateTime::currentDateTime()) < DAYS) {
-        logLine("Vulkan crashed the last times: games are drawn with OpenGL");
+        logLine(name + " crashed the last times: it isn't used for now");
         return false;
     }
     write(before + 1);
@@ -33,17 +33,17 @@ bool VulkanStarts::begin() {
     return true;
 }
 
-void VulkanStarts::cancel() {
+void DriverStarts::cancel() {
     if (before == 0) return worked();
     if (std::exchange(begun, std::nullopt)) write(before);
 }
 
-void VulkanStarts::failed() {
+void DriverStarts::failed() {
     begun.reset();
     write(MOST);
 }
 
-void VulkanStarts::worked() {
+void DriverStarts::worked() {
     if (std::exchange(begun, std::nullopt)) QFile::remove(QString::fromStdString(file));
 }
 

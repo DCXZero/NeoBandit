@@ -108,10 +108,11 @@ public:
     const struct retro_disk_control_callback* getRetroDiskControlCallback() const;
     retro_keyboard_event_t getKeyboardCallback() const;
 
-    /** Before the core is loaded: it may draw with Vulkan, and does if it can. */
-    void setPrefersVulkan(bool value) { prefersVulkan = value; }
+    /** Before the core is loaded: it may draw with Vulkan or Direct3D 11, and does if it can. NONE: only with OpenGL. */
+    void setPreferredContext(retro_hw_context_type value) { preferred = value; }
     /** Known once the game is loaded. */
-    bool isUseVulkan() const { return useHWAcceleration && vulkan; }
+    bool isUseVulkan() const { return useHWAcceleration && drawsWith == RETRO_HW_CONTEXT_VULKAN; }
+    bool isUseDirect3D() const { return useHWAcceleration && drawsWith == RETRO_HW_CONTEXT_D3D11; }
     /** How the core wants its graphics card set up; null if it doesn't mind. */
     const retro_hw_render_context_negotiation_interface* getNegotiation() const { return negotiation; }
     /** What the core draws through: before its context reset. */
@@ -176,8 +177,7 @@ private:
 
     int pixelFormat = RETRO_PIXEL_FORMAT_0RGB1555;
     bool useHWAcceleration = false;
-    bool prefersVulkan = false;
-    bool vulkan = false;
+    retro_hw_context_type preferred = RETRO_HW_CONTEXT_NONE, drawsWith = RETRO_HW_CONTEXT_NONE;
     const retro_hw_render_context_negotiation_interface* negotiation = nullptr;
     const retro_hw_render_interface* renderInterface = nullptr;
     bool useDepth = false;

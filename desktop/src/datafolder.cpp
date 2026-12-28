@@ -68,6 +68,7 @@ std::string DataFolder::libraryFile() const { return join(local, "games.sqlite")
 std::string DataFolder::covers() const { return join(local, "covers"); }
 std::string DataFolder::driveFile() const { return join(local, "drive.json"); }
 std::string DataFolder::vulkanFile() const { return join(local, "vulkan-starts.txt"); }
+std::string DataFolder::direct3DFile() const { return join(local, "direct3d-starts.txt"); }
 std::string DataFolder::startFile() const { return join(local, "starting.txt"); }
 
 std::string DataFolder::newCache() const {

@@ -55,7 +55,7 @@ No games with that name	لا توجد ألعاب بهذا الاسم
 Type	كتابة
 Change	تغيير
 On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.	عند العمل على البطارية، يستخدم «تلقائي» البطاقة المدمجة: يوفّر الطاقة، لكن الألعاب الثقيلة قد تعمل ببطء.
-Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	النوى التي لا تدعم Vulkan تستمر في استخدام OpenGL، على البطاقة التي يختارها النظام.
+Cores that only have OpenGL use the card that the system chooses.	النوى التي لا تدعم سوى OpenGL تستخدم البطاقة التي يختارها النظام.
 Cross	علامة ×
 Circle	دائرة
 Square	مربع

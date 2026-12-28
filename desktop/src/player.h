@@ -32,10 +32,8 @@
 #include "session.h"
 #include "systemstats.h"
 #include "touchcontrols.h"
-#include "vulkanstarts.h"
-#include "vulkanwindow.h"
+#include "windowgraphics.h"
 
-namespace libretrodroid { class VulkanGraphics; struct VulkanWindow; }
 
 class QOpenGLContext;
 class QWindow;
@@ -83,7 +81,7 @@ struct Launch {
     /** Known from the library; null: found from the file. */
     const lemuroid::catalog::GameSystem* system = nullptr;
     GraphicsApi graphicsApi = GraphicsApi::OpenGL;
-    /** Vulkan's, by its name; empty: the fastest one. */
+    /** By its name, for all but OpenGL; empty: the fastest one. */
     std::string graphicsCard;
     float refreshRate = 60;
     /** Not from its autosave, which stays as an earlier one. */
@@ -111,7 +109,7 @@ struct Screen {
     /** See TouchControls::resize. */
     float density = 1;
     /** New for each game, so nothing one core leaves behind reaches the next. The player deletes it.
-     *  Null: for Vulkan, or the driver can't. */
+     *  Null: it isn't for OpenGL, or the driver can't. */
     QOpenGLContext* context = nullptr;
 };
 /** The OpenGL a core asks for. */
@@ -121,8 +119,8 @@ struct WantedOpenGl {
     /** Its pictures wait for the screen. */
     bool vsync = true;
 };
-/** Gets the window ready for a game, on its thread: for Vulkan when there's no [openGl]. */
-using GetScreen = std::function<Screen(const std::optional<WantedOpenGl>& openGl)>;
+/** Gets the window ready for a game, on its thread. [openGl] is only for that one. */
+using GetScreen = std::function<Screen(GraphicsApi api, const WantedOpenGl& openGl)>;
 
 /** What the full-screen UI is drawn with while no game runs. */
 struct BigScreenGraphics {
@@ -260,8 +258,12 @@ private:
     void sendCheats();
     void doOpen(const Launch& launch);
     void doClose();
-    /** The window for the game, and its OpenGL if it isn't drawn with Vulkan. */
-    void useScreen(const std::optional<WantedOpenGl>& openGl);
+    /** The window for the game. */
+    void takeScreen(GraphicsApi api, const WantedOpenGl& openGl = {});
+    /** With its OpenGL. */
+    void useOpenGl(const WantedOpenGl& openGl);
+    /** The window, ready for something else than OpenGL, or not. */
+    DrawnWith chooseGraphics(GraphicsApi api, const std::string& card);
     /** The graphics card's driver crashed. */
     bool graphicsCrashed() const;
     /** The game goes on, or is closed if the driver doesn't come back. */
@@ -283,13 +285,6 @@ private:
     std::string fpsText(double seconds, uint32_t emulated, uint32_t pictures, double gameFps);
     void present();
     libretrodroid::Graphics& graphics() const;
-    /** The window, ready for Vulkan with this graphics card; null: it's OpenGL's turn. */
-    std::shared_ptr<const libretrodroid::VulkanWindow> vulkanScreen(GraphicsApi api, const std::string& card);
-    /**
-     * The one of the whole app, for the full-screen UI and the games whose cores don't draw with Vulkan themselves. Made
-     * again for each, some drivers and the programs that draw over games crash sooner or later (NVIDIA's overlay), and it's slow.
-     */
-    std::shared_ptr<libretrodroid::VulkanGraphics> vulkanGraphics(std::shared_ptr<const libretrodroid::VulkanWindow> window);
     /** With no game. */
     void runBigScreen();
     bool startBigScreenGraphics();
@@ -320,12 +315,12 @@ private:
     bool quit = false;
     /** The running game's window. */
     QWindow* surface = nullptr;
-    /** Null: it's drawn with Vulkan. */
+    /** Null: it's drawn with another API. */
     std::unique_ptr<QOpenGLContext> context;
-    /** The one Vulkan uses. Not known until a game wants it, and another one if the user chooses it. */
-    std::optional<VulkanCard> vulkanHere;
-    VulkanStarts vulkanStarts;
-    CardChoice chosenCard;
+    void logGraphics() const;
+    WindowGraphics windowGraphics;
+    /** The running game, or the full-screen UI without one. */
+    DrawnWith drawnWith;
     /** The running game's, with what the user changed since. */
     Launch launched;
     /** Goes before the game's first message. */
@@ -342,11 +337,6 @@ private:
     bool uiOnlyMenu = false;
     /** Its own; null while a game runs. */
     std::shared_ptr<libretrodroid::Graphics> uiGraphics;
-    bool uiWithVulkan = false;
-    /** See vulkanGraphics(); null: not made yet. With the window and graphics card that it's for. */
-    std::shared_ptr<libretrodroid::VulkanGraphics> vulkan;
-    unsigned long long vulkanOn = 0;
-    CardChoice vulkanFor;
     bool leaving = false;
     MenuButtons menuButtons;
     bool inFront = true;

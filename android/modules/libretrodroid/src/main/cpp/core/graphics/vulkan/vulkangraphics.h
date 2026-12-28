@@ -49,7 +49,7 @@ public:
     void present() override;
     void setWindow(bool there) override;
     /** As VulkanWindow::vsync, which it starts with. */
-    void setVsync(bool on);
+    void setVsync(bool on) override;
     bool isBroken() const override { return broken || coreshield::crashed(); }
 
     void setCoreScreen(unsigned, unsigned, bool, bool) override {}

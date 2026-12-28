@@ -55,7 +55,7 @@ No games with that name	Κανένα παιχνίδι με αυτό το όνο�
 Type	Πληκτρολόγηση
 Change	Αλλαγή
 On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.	Με μπαταρία, η επιλογή Αυτόματα χρησιμοποιεί την ενσωματωμένη κάρτα: εξοικονομεί ενέργεια, αλλά τα απαιτητικά παιχνίδια μπορεί να τρέχουν πιο αργά.
-Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Οι πυρήνες που δεν υποστηρίζουν Vulkan χρησιμοποιούν πάντα OpenGL, στην κάρτα που επιλέγει το σύστημα.
+Cores that only have OpenGL use the card that the system chooses.	Οι πυρήνες που έχουν μόνο OpenGL χρησιμοποιούν την κάρτα που επιλέγει το σύστημα.
 Cross	Σταυρός
 Circle	Κύκλος
 Square	Τετράγωνο

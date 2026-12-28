@@ -46,7 +46,7 @@
 #include "microphone.h"
 #include "texts.h"
 #include "theme.h"
-#include "vulkanwindow.h"
+#include "graphicsapi.h"
 #include "translate.h"
 
 namespace catalog = lemuroid::catalog;
@@ -534,14 +534,14 @@ QWidget* SettingsDialog::videoPage() {
     picture->note(text("settings_description_immersive_mode") + ".");
     auto* graphics = new Card(tl("Graphics"));
     auto* card = graphicsCardChoice();
-    graphics->row(tl("Graphics API"), choice({{0, tl("Automatic")}, {1, "OpenGL"}, {2, "Vulkan"}}, int(settings.graphicsApi()), [this, card](const QVariant& api) {
+    graphics->row(tl("Graphics API"), choice(graphicsApis(), int(settings.graphicsApi()), [this, card](const QVariant& api) {
         settings.setGraphicsApi(GraphicsApi(api.toInt()));
         card->setEnabled(settings.graphicsApi() != GraphicsApi::OpenGL);
     }));
     graphics->row(tl("Graphics card"), card);
     graphics->add(warningBox(text(REOPEN)));
     graphics->note(tl("On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower."));
-    graphics->note(tl("Cores that can't use Vulkan still use OpenGL, on the card that the system chooses."));
+    graphics->note(tl(NATIVE_NOTE));
     std::vector<std::pair<QVariant, QString>> limits;
     for (const int fps : maxFpsChoices()) limits.emplace_back(fps, maxFpsName(fps));
     auto* rate = new Card(tl("Frame rate"));

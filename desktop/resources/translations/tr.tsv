@@ -55,7 +55,7 @@ No games with that name	Bu adda oyun yok
 Type	Yaz
 Change	Değiştir
 On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.	Pildeyken Otomatik, tümleşik kartı kullanır: güç tasarrufu sağlar, ancak ağır oyunlar daha yavaş çalışabilir.
-Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Vulkan kullanamayan çekirdekler, sistemin seçtiği kartta OpenGL kullanmayı sürdürür.
+Cores that only have OpenGL use the card that the system chooses.	Yalnızca OpenGL'i olan çekirdekler sistemin seçtiği kartı kullanır.
 Cross	Çarpı
 Circle	Daire
 Square	Kare

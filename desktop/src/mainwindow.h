@@ -212,19 +212,20 @@ private:
     QStackedWidget* pages = nullptr;
     /** Nothing: until the full-screen UI draws. The library is only for the window. */
     QWidget* blankPage = nullptr;
-    /** Where the game is drawn, and the page with it: the ones for OpenGL, or for Vulkan. */
+    /** Where the game is drawn, and the page with it: those of what draws it. */
     QWidget* gamePage = nullptr;
     GameView* view = nullptr;
     struct GameScreen {
         GameView* view = nullptr;
         QWidget* page = nullptr;
     };
-    GameScreen openGlScreen, unsyncedScreen, vulkanScreen;
+    /** By what they're for; OpenGL has another without vertical sync. */
+    std::map<std::pair<GraphicsApi, bool>, GameScreen> screens;
     /** Chooses one, made the first time. */
-    void useScreen(bool vulkan, bool vsync = true);
+    void useScreen(GraphicsApi api, bool vsync = true);
     void connectView(GameView* made);
-    /** For a game that starts: with a new OpenGL context, or for Vulkan. */
-    Screen getScreen(const std::optional<WantedOpenGl>& openGl);
+    /** See GetScreen. */
+    Screen getScreen(GraphicsApi api, const WantedOpenGl& openGl);
     QListWidget* sidebar = nullptr;
     QSplitter* splitter = nullptr;
     QToolBar* toolbar = nullptr;

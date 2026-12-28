@@ -55,7 +55,7 @@ No games with that name	Geen speletjies met daardie naam nie
 Type	Tik
 Change	Verander
 On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.	Op battery gebruik Outomaties die geïntegreerde kaart: dit spaar krag, maar swaar speletjies kan stadiger loop.
-Cores that can't use Vulkan still use OpenGL, on the card that the system chooses.	Kerne wat nie Vulkan kan gebruik nie, gebruik steeds OpenGL, op die kaart wat die stelsel kies.
+Cores that only have OpenGL use the card that the system chooses.	Kerne wat net OpenGL het, gebruik die kaart wat die stelsel kies.
 Cross	Kruis
 Circle	Sirkel
 Square	Vierkant

@@ -37,6 +37,9 @@
 #ifdef LEMUROID_VULKAN
 #include "graphics/vulkan/vulkangraphics.h"
 #endif
+#ifdef LEMUROID_DIRECT3D
+#include "graphics/direct3d/direct3dwindow.h"
+#endif
 #include "video.h"
 #include "fpssync.h"
 #include "input.h"
@@ -256,6 +259,10 @@ bool LibretroDroid::drawsWithVulkan() const {
     return vulkanWindow != nullptr && (!Environment::getInstance().isUseHwAcceleration() || Environment::getInstance().isUseVulkan());
 }
 
+bool LibretroDroid::drawsWithDirect3D() const {
+    return direct3DWindow != nullptr && (!Environment::getInstance().isUseHwAcceleration() || Environment::getInstance().isUseDirect3D());
+}
+
 void LibretroDroid::setWindow(bool there) {
     std::lock_guard<std::mutex> lock(coreLock);
     if (graphics) graphics->setWindow(there);
@@ -299,6 +306,9 @@ void LibretroDroid::onSurfaceCreated() {
         const auto* negotiation = reinterpret_cast<const VulkanDevice::Negotiation*>(Environment::getInstance().isUseVulkan() ? Environment::getInstance().getNegotiation() : nullptr);
         graphics = std::make_unique<VulkanGraphics>(vulkanWindow.get(), negotiation, Environment::getInstance().isUseVulkan());
     }
+#endif
+#ifdef LEMUROID_DIRECT3D
+    if (!graphics && drawsWithDirect3D()) graphics = createDirect3D(direct3DWindow, Environment::getInstance().isUseDirect3D());
 #endif
     if (!graphics) graphics = std::make_unique<GlGraphics>(openglESVersion);
     Environment::getInstance().setRenderInterface(graphics->coreInterface());
@@ -397,7 +407,8 @@ void LibretroDroid::create(
     Environment::getInstance().setLanguage(language);
     Environment::getInstance().setEnableVirtualFileSystem(enableVirtualFileSystem);
     Environment::getInstance().setEnableMicrophone(enableMicrophone);
-    Environment::getInstance().setPrefersVulkan(vulkanWindow != nullptr);
+    Environment::getInstance().setPreferredContext(
+        vulkanWindow != nullptr ? RETRO_HW_CONTEXT_VULKAN : direct3DWindow != nullptr ? RETRO_HW_CONTEXT_D3D11 : RETRO_HW_CONTEXT_NONE);
 
     openglESVersion = GLESVersion;
     screenRefreshRate = refreshRate;
@@ -432,7 +443,7 @@ void LibretroDroid::create(
     preferLowLatencyAudio = lowLatencyAudio;
 
     // HW accelerated cores are only supported on opengles 3.
-    if (Environment::getInstance().isUseHwAcceleration() && !drawsWithVulkan() && openglESVersion < 3) {
+    if (Environment::getInstance().isUseHwAcceleration() && !drawsWithVulkan() && !drawsWithDirect3D() && openglESVersion < 3) {
         throw LibretroDroidError("OpenGL ES 3 is required for this Core", ERROR_GL_NOT_COMPATIBLE);
     }
 
@@ -530,6 +541,7 @@ void LibretroDroid::destroy() {
     freeVideo();
     readyGraphics = nullptr;
     vulkanWindow = nullptr;
+    direct3DWindow = nullptr;
     core = nullptr;
     rumble = nullptr;
     fpsSync = nullptr;
@@ -910,6 +922,9 @@ void LibretroDroid::handleVideoRefresh(
         video->onNewFrame(data, width, height, pitch);
 
         if (video->rendersInVideoCallback()) {
+            // Cores expect another OpenGL state after this call, but with Direct3D keeping theirs costs nothing.
+            std::optional<CoreStateGuard> guard;
+            if (Environment::getInstance().isUseDirect3D()) guard.emplace(*graphics);
             video->renderFrame();
         }
     }

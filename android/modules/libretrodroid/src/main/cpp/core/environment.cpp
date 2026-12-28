@@ -55,8 +55,7 @@ void Environment::deinitialize() {
 
     pixelFormat = RETRO_PIXEL_FORMAT_0RGB1555;
     useHWAcceleration = false;
-    prefersVulkan = false;
-    vulkan = false;
+    preferred = drawsWith = RETRO_HW_CONTEXT_NONE;
     negotiation = nullptr;
     renderInterface = nullptr;
     useDepth = false;
@@ -197,7 +196,8 @@ bool Environment::environment_handle_set_hw_render(struct retro_hw_render_callba
         case RETRO_HW_CONTEXT_OPENGL_CORE:
             break;
         case RETRO_HW_CONTEXT_VULKAN:
-            if (!prefersVulkan) return false;
+        case RETRO_HW_CONTEXT_D3D11:
+            if (hw_render_callback->context_type != preferred) return false;
             break;
 #ifndef LEMUROID_DESKTOP_GL
         case RETRO_HW_CONTEXT_OPENGLES2:
@@ -214,12 +214,13 @@ bool Environment::environment_handle_set_hw_render(struct retro_hw_render_callba
     useDepth = hw_render_callback->depth;
     coreProfile = hw_render_callback->context_type == RETRO_HW_CONTEXT_OPENGL_CORE;
     glVersion = { hw_render_callback->version_major, hw_render_callback->version_minor };
-    vulkan = hw_render_callback->context_type == RETRO_HW_CONTEXT_VULKAN;
-    if (vulkan) LOGI("The core draws with Vulkan");
+    drawsWith = hw_render_callback->context_type;
+    const bool newer = isUseVulkan() || isUseDirect3D();
+    if (newer) LOGI("The core draws with %s", isUseVulkan() ? "Vulkan" : "Direct3D 11");
     else LOGI("The core draws with OpenGL %u.%u%s", glVersion.first, glVersion.second, coreProfile ? " (core)" : "");
     useStencil = hw_render_callback->stencil;
-    // Vulkan's pictures start at the top.
-    bottomLeftOrigin = hw_render_callback->bottom_left_origin && !vulkan;
+    // Their pictures start at the top.
+    bottomLeftOrigin = hw_render_callback->bottom_left_origin && !newer;
 
     hw_context_destroy = hw_render_callback->context_destroy;
     hw_context_reset = hw_render_callback->context_reset;
@@ -347,8 +348,8 @@ bool Environment::handle_callback_environment(unsigned cmd, void *data) {
 
         case RETRO_ENVIRONMENT_GET_PREFERRED_HW_RENDER: {
             LOGD("Called RETRO_ENVIRONMENT_GET_PREFERRED_HW_RENDER");
-            if (prefersVulkan) {
-                *((unsigned*) data) = retro_hw_context_type::RETRO_HW_CONTEXT_VULKAN;
+            if (preferred != RETRO_HW_CONTEXT_NONE) {
+                *((unsigned*) data) = preferred;
                 return true;
             }
 #ifdef LEMUROID_DESKTOP_GL
@@ -362,14 +363,14 @@ bool Environment::handle_callback_environment(unsigned cmd, void *data) {
         case RETRO_ENVIRONMENT_GET_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_SUPPORT: {
             // Vulkan's second version is the last one there is.
             auto* asked = static_cast<retro_hw_render_context_negotiation_interface*>(data);
-            if (!prefersVulkan || asked->interface_type != RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_VULKAN) return false;
+            if (preferred != RETRO_HW_CONTEXT_VULKAN || asked->interface_type != RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_VULKAN) return false;
             asked->interface_version = 2;
             return true;
         }
 
         case RETRO_ENVIRONMENT_SET_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE: {
             const auto* given = static_cast<const retro_hw_render_context_negotiation_interface*>(data);
-            if (!prefersVulkan || given->interface_type != RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_VULKAN) return false;
+            if (preferred != RETRO_HW_CONTEXT_VULKAN || given->interface_type != RETRO_HW_RENDER_CONTEXT_NEGOTIATION_INTERFACE_VULKAN) return false;
             negotiation = given;
             return true;
         }
