@@ -1,5 +1,5 @@
 title: NeoBandit
-description: Free and open-source multi-system retro game emulator. No ads, no tracking.
+description: Free and open-source multi-system game emulator. No ads, no tracking.
 defaults:
   - scope: {path: ""}
     values: {layout: default}

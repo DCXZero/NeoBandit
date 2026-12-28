@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% capture title %}{% if page.url == "/" %}NeoBandit: multi-system retro game emulator{% else %}{{ page.title }}{% unless page.title contains "NeoBandit" %} - NeoBandit{% endunless %}{% endif %}{% endcapture %}
+{% capture title %}{% if page.url == "/" %}NeoBandit: multi-system game emulator{% else %}{{ page.title }}{% unless page.title contains "NeoBandit" %} - NeoBandit{% endunless %}{% endif %}{% endcapture %}
 <title>{{ title }}</title>
 <meta name="description" content="{{ page.description | default: site.description }}">
 <meta property="og:title" content="{{ title }}">
