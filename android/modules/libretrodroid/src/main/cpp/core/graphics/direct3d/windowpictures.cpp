@@ -147,7 +147,8 @@ HRESULT WindowPictures::show(bool vsync) {
     // Not forever: a hidden window may not be shown again.
     constexpr DWORD MOST = 100;
     waited = false;
-    if (result == DXGI_STATUS_OCCLUDED) Sleep(10);
+    // Nobody sees it (a locked screen): about as slow as one, or games would run faster.
+    if (result == DXGI_STATUS_OCCLUDED) Sleep(16);
     else if (vsync && SUCCEEDED(result) && taken != nullptr) waited = WaitForSingleObject(taken, MOST) == WAIT_OBJECT_0;
     return result;
 }

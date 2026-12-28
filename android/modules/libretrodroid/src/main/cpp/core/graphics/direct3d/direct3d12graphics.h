@@ -50,6 +50,7 @@ public:
     void draw(const Draw& draw) override;
     void readScreen(const Area& area, uint8_t* pixels) override;
     void present() override;
+    void skipPresent() override;
     void setVsync(bool on) override { vsync = on; }
     bool isBroken() const override { return broken; }
 

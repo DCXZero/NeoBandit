@@ -148,6 +148,8 @@ public:
     virtual void readScreen(const Area& area, uint8_t* pixels) = 0;
     /** Shows the screen on the window, for the APIs that do it themselves (with OpenGL, the app does). */
     virtual void present() {}
+    /** Instead, while the window isn't on the screen (minimized): what was drawn goes to the graphics card, or it would pile up. */
+    virtual void skipPresent() {}
     /** For those: whether pictures wait for the screen. */
     virtual void setVsync(bool on) { (void) on; }
     /** The window went away (a phone's app in the background), or there's one again. Meanwhile nothing is shown. */

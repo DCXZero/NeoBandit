@@ -19,10 +19,12 @@
 #ifdef _WIN32
 #include <d3d12.h>
 #include <dxgi1_4.h>
+#include <psapi.h>
 #include <wrl/client.h>
 #else
 #include <EGL/egl.h>
 #include <dlfcn.h>
+#include <unistd.h>
 #endif
 
 #include <algorithm>
@@ -110,6 +112,22 @@ VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL instanceFunction(VkInstance instance, c
 }
 
 } // namespace
+
+/** The program's own memory now, in bytes. */
+size_t usedMemory() {
+#ifdef _WIN32
+    PROCESS_MEMORY_COUNTERS_EX now {};
+    GetProcessMemoryInfo(GetCurrentProcess(), reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&now), sizeof(now));
+    return now.PrivateUsage;
+#else
+    size_t all = 0, resident = 0;
+    if (auto* file = std::fopen("/proc/self/statm", "r")) {
+        if (std::fscanf(file, "%zu %zu", &all, &resident) != 2) resident = 0;
+        std::fclose(file);
+    }
+    return resident * size_t(sysconf(_SC_PAGESIZE));
+#endif
+}
 
 void loseGraphicsCard() {
     vulkanLost = true;

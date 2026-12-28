@@ -946,6 +946,14 @@ void VulkanGraphics::present() {
     if (!isBroken()) orStop([this] { show(); });
 }
 
+void VulkanGraphics::skipPresent() {
+    orStop([this] {
+        if (!recording && !coreRan) return;
+        submit();
+        nextFrame();
+    });
+}
+
 void VulkanGraphics::setVsync(bool on) {
     if (std::exchange(vsync, on) != on) windowChanged = true;
 }
@@ -1026,15 +1034,10 @@ void VulkanGraphics::show() {
 const retro_hw_render_interface* VulkanGraphics::coreInterface() { return reinterpret_cast<const retro_hw_render_interface*>(&forCores); }
 
 void VulkanGraphics::startCoreFrame() {
-    orStop([this] {
-        // Its last frame ends here if it wasn't shown: what came with it is used, once (semaphores), and what
-        // the core gave to the graphics card itself is done when this frame's turn comes back.
-        if (recording || coreRan) {
-            submit();
-            nextFrame();
-        }
-        coreRan = forCore;
-    });
+    // Its last frame ends here if it wasn't shown: what came with it is used, once (semaphores), and what
+    // the core gave to the graphics card itself is done when this frame's turn comes back.
+    skipPresent();
+    coreRan = forCore;
 }
 
 void VulkanGraphics::skipCorePicture() { orStop([this] { takeCoreFrame(); }); }

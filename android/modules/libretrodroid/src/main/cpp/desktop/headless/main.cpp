@@ -90,6 +90,7 @@ struct Options {
     unsigned fastForwardFps = 0;
     unsigned pace() const { return speed > 1 && fastForwardFps > 0 ? fastForwardFps : maxFps; }
     std::optional<unsigned> newSurface, loseGraphics;
+    bool minimized = false;
     std::vector<std::pair<unsigned, libretrodroid::ShaderManager::Type>> newShaders;
     std::optional<std::string> refusedState;
     std::optional<unsigned> expectFps;
@@ -138,6 +139,7 @@ struct Options {
         "  --expect-ram OFFSET=BYTE   the same for system RAM, OFFSET in hex (repeatable)\n"
         "  --skip-duplicates      a repeated picture isn't drawn again, as in the app\n"
         "  --immersive            the picture's colors around it\n"
+        "  --minimized            shows only the first and last frames, and what isn't shown can't take up memory\n"
         "  --lose-graphics F      the graphics card's driver crashes at frame F, and the game must go on\n"
         "  --vulkan               draws with Vulkan (cores that only have OpenGL keep it)\n"
         "  --direct3d 11|12       the same with Direct3D, on Windows, which has no OpenGL here\n"
@@ -231,6 +233,7 @@ Options parseOptions(int argc, char** argv) {
         else if (arg == "--speed") options.speed = std::max(1u, parseUnsigned(value(), "--speed"));
         else if (arg == "--new-surface") options.newSurface = parseUnsigned(value(), "--new-surface");
         else if (arg == "--lose-graphics") options.loseGraphics = parseUnsigned(value(), "--lose-graphics");
+        else if (arg == "--minimized") options.minimized = true;
         else if (arg == "--new-shader") {
             auto parts = split(value(), ':');
             if (parts.size() != 2) usage("--new-shader takes FRAME:NAME");
@@ -335,7 +338,7 @@ constexpr const char* GL_API_NAME = "OpenGL ES";
 
 } // namespace
 /** The driver of all but OpenGL crashes (platform_headless.cpp). */
-namespace libretrodroid { void loseGraphicsCard(); }
+namespace libretrodroid { void loseGraphicsCard(); size_t usedMemory(); }
 namespace {
 
 #ifdef _WIN32
@@ -639,6 +642,12 @@ public:
             std::printf("check max fps: %s (%.1f new pictures a second of %.1f, %.2f of the speed)\n", ok ? "ok" : "FAILED", shown, pace, speed);
             passed &= ok;
         }
+        if (options.minimized) {
+            const auto added = memoryAdded / 1024 / 1024;
+            const bool ok = added < 32;
+            std::printf("check memory: %s (%lld MB more while minimized)\n", ok ? "ok" : "FAILED", (long long) added);
+            passed &= ok;
+        }
         if (options.expectPicture) {
             size_t colours = last.colours();
             bool ok = pictures > 0 && colours > 1;
@@ -729,10 +738,20 @@ public:
     }
 
 private:
+    size_t memoryBefore = 0;
+    int64_t memoryAdded = 0;
+
     Picture runFrame(unsigned frame) {
         auto& engine = LibretroDroid::getInstance();
         applyInput(frame);
         engine.step();
+        if (options.minimized && frame >= 10 && frame + 10 < options.frames) {
+            engine.getGraphics()->skipPresent();
+            // Once everything has been made.
+            if (frame == 60) memoryBefore = libretrodroid::usedMemory();
+            if (frame + 11 == options.frames) memoryAdded = int64_t(libretrodroid::usedMemory()) - int64_t(memoryBefore);
+            return {};
+        }
         Picture picture = Picture::read(*engine.getGraphics(), options.width, options.height);
         engine.getGraphics()->present();
         uint64_t hash = picture.hash();

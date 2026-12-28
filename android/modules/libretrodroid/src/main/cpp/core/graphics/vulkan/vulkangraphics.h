@@ -47,6 +47,7 @@ public:
     void draw(const Draw& draw) override;
     void readScreen(const Area& area, uint8_t* pixels) override;
     void present() override;
+    void skipPresent() override;
     void setWindow(bool there) override;
     /** As VulkanWindow::vsync, which it starts with. */
     void setVsync(bool on) override;

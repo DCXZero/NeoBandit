@@ -399,6 +399,8 @@ void Direct3D11Graphics::present() {
     if (!broken) orStop([this] { show(); });
 }
 
+void Direct3D11Graphics::skipPresent() { context->Flush(); }
+
 void Direct3D11Graphics::show() {
     startScreen();
     if (window->window == nullptr) {

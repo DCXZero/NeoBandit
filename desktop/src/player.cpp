@@ -1101,7 +1101,7 @@ void Player::present() {
             context->swapBuffers(surface);
             if (vsync) frameQueue.shown();
         } else graphics().present();
-    }
+    } else if (!context) graphics().skipPresent();
     // Nor does the screen set the pace of a paused game's menu with no vertical sync, or the game.
     if (exposed ? !vsync && (paused || !session) : vsync) {
         const auto due = lastPresent + std::chrono::duration_cast<steady_clock::duration>(std::chrono::duration<double>(1 / (refreshRate > 0 ? refreshRate : 60)));

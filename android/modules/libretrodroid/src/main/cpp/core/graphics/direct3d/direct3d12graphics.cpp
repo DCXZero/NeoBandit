@@ -605,6 +605,13 @@ void Direct3D12Graphics::present() {
     if (!broken) orStop([this] { show(); });
 }
 
+void Direct3D12Graphics::skipPresent() {
+    if (!broken && recording) orStop([this] {
+        submit();
+        nextFrame();
+    });
+}
+
 void Direct3D12Graphics::show() {
     startScreen();
     HRESULT result = S_OK;

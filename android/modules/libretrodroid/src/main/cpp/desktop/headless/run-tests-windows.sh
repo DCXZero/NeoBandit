@@ -35,6 +35,7 @@ for api in 11 12; do
     done
     CORE=(--core "$BUILD/lemuroid-test-core.dll" --frames 100)
     check "16 bits" $api "${CORE[@]}" --game test.bin --new-shader 30:cut3
+    check "minimized" $api "${CORE[@]}" --game test.bin --frames 600 --minimized
     check "new shape" $api "${CORE[@]}" --game wide.bin --expect-shape 4
 done
 for speed in 1 4; do
