@@ -19,7 +19,12 @@ check() {
 absent() { [[ ! -e "$1" ]]; }
 registered() { MSYS_NO_PATHCONV=1 reg query "$KEY" > /dev/null 2>&1; }
 unregistered() { ! registered; }
-same() { diff -rq "$APP" "$1" | grep -v "Uninstall.exe\|mine.txt" | { ! grep .; }; }
+# Shows what's different.
+same() {
+    local different
+    different="$(diff -rq "$APP" "$1" 2>&1 | grep -v "Uninstall.exe\|mine.txt")"
+    [[ -z "$different" ]] || { echo "$different"; return 1; }
+}
 # Git Bash would take /S for a folder.
 quietly() { MSYS_NO_PATHCONV=1 "$@"; }
 # It goes on from a copy of itself after it ends.
