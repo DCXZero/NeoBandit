@@ -78,7 +78,7 @@ check "removed the folder" absent "$PLACE"
 
 # The test machine's user is an administrator.
 PLACE="$(cygpath "$PROGRAMFILES")/NeoBandit"
-SHORTCUT="$(cygpath "$PROGRAMDATA")/Microsoft/Windows/Start Menu/Programs/NeoBandit.lnk"
+SHORTCUT="$(cygpath "$ALLUSERSPROFILE")/Microsoft/Windows/Start Menu/Programs/NeoBandit.lnk"
 KEY="${KEY/HKCU/HKLM}"
 check "installs for everyone" quietly "$SETUP" /ALLUSERS
 check "the same files in Program Files" same "$PLACE"
