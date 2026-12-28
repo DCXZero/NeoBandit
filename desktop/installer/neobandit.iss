@@ -30,6 +30,8 @@ UninstallDisplayIcon={app}\NeoBandit.exe
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern dynamic windows11
+; Inno Setup's own is 120, mostly empty with so little to show.
+WizardSizePercent=100
 WizardImageFile=side.png
 WizardImageFileDynamicDark=side.png
 WizardSmallImageFile=corner.png
