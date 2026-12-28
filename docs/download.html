@@ -5,6 +5,7 @@ description: Download NeoBandit for Android, Windows and Linux.
 ---
 <h1>Download</h1>
 
+<div class="card platform">
 <h2>Android</h2>
 <p class="quiet">Phones, tablets and TVs with Android 7 or newer.</p>
 <p>NeoBandit is in Google Play's closed test, which Google asks for before an app can be published. To install it:</p>
@@ -15,15 +16,20 @@ description: Download NeoBandit for Android, Windows and Linux.
 </ol>
 <p>Please keep it installed for at least 14 days: Google counts them. If Google Play says the app isn't available, wait a few minutes after joining the group.</p>
 <table class="downloads"><tbody>
-  <tr><td>Google Play</td><td>Updates by itself.</td><td class="quiet">Coming soon</td></tr>
-  <tr><td>APK</td><td>For devices without Google Play.</td><td class="quiet">Coming soon</td></tr>
+  <tr><td>Google Play</td><td>Updates by itself.</td><td><span class="soon">Coming soon</span></td></tr>
+  <tr><td>APK</td><td>For devices without Google Play.</td><td><span class="soon">Coming soon</span></td></tr>
 </tbody></table>
+</div>
 {% for group in site.data.downloads %}
+<div class="card platform">
 <h2>{{ group.system }}</h2>
 <p class="quiet">Needs {{ group.needs }}, and a graphics driver with OpenGL 3 or newer.</p>
 <table class="downloads"><tbody>
-  {% for file in group.files %}<tr><td>{{ file.name }}</td><td>{{ file.about }}</td>{% if file.url %}<td><a class="button" href="{{ file.url }}">Download</a></td>{% else %}<td class="quiet">Coming soon</td>{% endif %}</tr>
+  {% for file in group.files %}<tr><td>{{ file.name }}</td><td>{{ file.about }}</td>{% if file.url %}<td><a class="btn btn-primary btn-sm" href="{{ file.url }}">Download</a></td>{% else %}<td><span class="soon">Coming soon</span></td>{% endif %}</tr>
   {% endfor %}</tbody></table>
+</div>
 {% endfor %}
+<div class="card platform">
 <h2>Source code</h2>
 <p>On <a href="https://github.com/DCXZero/NeoBandit">GitHub</a>, with every <a href="https://github.com/DCXZero/NeoBandit/releases">release</a>.</p>
+</div>

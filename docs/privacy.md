@@ -1,6 +1,7 @@
 ---
 title: NeoBandit Privacy Policy
 permalink: /privacy/
+text: true
 ---
 
 <!-- Copy of PRIVACY.md for GitHub Pages: keep the two in sync. -->

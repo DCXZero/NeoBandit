@@ -3,76 +3,93 @@
 - maker: Nintendo
   systems:
     - name: "NES"
+      picture: nes
       core: fceumm
       url: https://docs.libretro.com/library/fceumm/
       files: "nes"
     - name: "Super Nintendo (SNES)"
+      picture: snes
       core: snes9x
       url: https://docs.libretro.com/library/snes9x/
       files: "smc, sfc"
     - name: "Nintendo 64"
+      picture: n64
       core: mupen64plus
       url: https://docs.libretro.com/library/mupen64plus/
       files: "n64, z64"
     - name: "Game Boy"
+      picture: gb
       core: gambatte
       url: https://docs.libretro.com/library/gambatte/
       files: "gb"
     - name: "Game Boy Color"
+      picture: gbc
       core: gambatte
       url: https://docs.libretro.com/library/gambatte/
       files: "gbc"
     - name: "Game Boy Advance"
+      picture: gba
       core: mgba
       url: https://docs.libretro.com/library/mgba/
       files: "gba"
     - name: "Virtual Boy"
+      picture: virtualboy
       core: beetle_vb
       url: https://docs.libretro.com/library/beetle_vb/
       files: "vb, vboy"
     - name: "Pokémon Mini"
+      picture: pokemini
       core: pokemini
       url: https://docs.libretro.com/library/pokemini/
       files: "min"
     - name: "Nintendo DS"
+      picture: ds
       core: melonDS DS
       url: https://github.com/JesseTG/melonds-ds
       files: "nds"
       bios: recommended
       bios_files: "bios7.bin, bios9.bin, firmware.bin"
     - name: "Nintendo 3DS"
+      picture: 3ds
       core: azahar
       url: https://github.com/azahar-emu/azahar
       files: "3ds, cci"
 - maker: Sega
   systems:
     - name: "SG-1000"
+      picture: sg1000
       core: genesis_plus_gx
       url: https://docs.libretro.com/library/genesis_plus_gx/
       files: "sg"
     - name: "Master System"
+      picture: sms
       core: genesis_plus_gx
       url: https://docs.libretro.com/library/genesis_plus_gx/
       files: "sms"
     - name: "Genesis / Mega Drive"
+      picture: genesis
       core: genesis_plus_gx
       url: https://docs.libretro.com/library/genesis_plus_gx/
       files: "gen, smd, md"
     - name: "Game Gear"
+      picture: gg
       core: genesis_plus_gx
       url: https://docs.libretro.com/library/genesis_plus_gx/
       files: "gg"
     - name: "Sega CD / Mega CD"
+      picture: genesis
       core: genesis_plus_gx
       url: https://docs.libretro.com/library/genesis_plus_gx/
       files: "cue, iso, chd"
       bios: needed
       bios_files: "bios_CD_U.bin (USA), bios_CD_E.bin (Europe), bios_CD_J.bin (Japan)"
     - name: "32X"
+      picture: sega32x
       core: picodrive
       url: https://docs.libretro.com/library/picodrive/
       files: "32x"
     - name: "Dreamcast"
+      picture: dreamcast
       core: flycast
       url: https://docs.libretro.com/library/flycast/
       files: "gdi, cdi, chd, m3u"
@@ -81,58 +98,69 @@
 - maker: Sony
   systems:
     - name: "PlayStation"
+      picture: psx
       core: PCSX-ReARMed
       url: https://docs.libretro.com/library/pcsx_rearmed/
       files: "iso, pbp, chd, cue, m3u"
       bios: recommended
       bios_files: "scph5501.bin (USA), scph5502.bin (Europe), scph5500.bin (Japan)"
     - name: "PlayStation Portable (PSP)"
+      picture: psp
       core: ppsspp
       url: https://docs.libretro.com/library/ppsspp/
       files: "iso, cso, pbp"
 - maker: Arcade and SNK
   systems:
     - name: "FinalBurn Neo"
+      picture: arcade
       core: fbneo
       url: https://github.com/libretro/FBNeo/
       files: "zip"
       bios: needed
       bios_files: "only for some boards, such as neogeo.zip and pgm.zip"
     - name: "MAME 2003-Plus"
+      picture: arcade
       core: mame2003_plus
       url: https://docs.libretro.com/library/mame2003_plus/
       files: "zip"
     - name: "Neo Geo CD"
+      picture: neogeocd
       core: neocd
       url: https://docs.libretro.com/library/neocd/
       files: "cue, chd"
       bios: recommended
       bios_files: "neocd.bin"
     - name: "Neo Geo Pocket"
+      picture: ngp
       core: mednafen_ngp
       url: https://docs.libretro.com/library/beetle_neopop/
       files: "ngp"
     - name: "Neo Geo Pocket Color"
+      picture: ngp
       core: mednafen_ngp
       url: https://docs.libretro.com/library/beetle_neopop/
       files: "ngc"
 - maker: Atari
   systems:
     - name: "Atari 2600"
+      picture: atari2600
       core: stella
       url: https://docs.libretro.com/library/stella/
       files: "a26"
     - name: "Atari 5200"
+      picture: atari5200
       core: a5200
       url: https://docs.libretro.com/library/atari5200/
       files: "a52, bin"
       bios: recommended
       bios_files: "5200.rom"
     - name: "Atari 7800"
+      picture: atari7800
       core: prosystem
       url: https://docs.libretro.com/library/prosystem/
       files: "a78, bin"
     - name: "Atari Lynx"
+      picture: lynx
       core: handy
       url: https://docs.libretro.com/library/handy/
       files: "lnx"
@@ -141,34 +169,41 @@
 - maker: Others
   systems:
     - name: "PC Engine / TurboGrafx-16"
+      picture: pce
       core: beetle_pce_fast
       url: https://docs.libretro.com/library/beetle_pce_fast/
       files: "pce, bin"
     - name: "WonderSwan"
+      picture: ws
       core: beetle_cygne
       url: https://docs.libretro.com/library/beetle_cygne/
       files: "ws"
     - name: "WonderSwan Color"
+      picture: ws
       core: beetle_cygne
       url: https://docs.libretro.com/library/beetle_cygne/
       files: "wsc"
     - name: "ColecoVision"
+      picture: colecovision
       core: gearcoleco
       url: https://github.com/drhelius/Gearcoleco
       files: "col, cv, rom, bin"
       bios: needed
       bios_files: "colecovision.rom"
     - name: "Intellivision"
+      picture: intellivision
       core: freeintv
       url: https://docs.libretro.com/library/freeintv/
       files: "int, rom, bin"
       bios: needed
       bios_files: "exec.bin, grom.bin"
     - name: "Vectrex"
+      picture: vectrex
       core: vecx
       url: https://docs.libretro.com/library/vecx/
       files: "vec, gam, bin"
     - name: "DOS"
+      picture: dos
       core: dosbox_pure
       url: https://github.com/schellingb/dosbox-pure
       files: "dosz"
