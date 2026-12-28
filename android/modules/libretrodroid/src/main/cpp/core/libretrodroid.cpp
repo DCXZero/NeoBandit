@@ -426,6 +426,9 @@ void LibretroDroid::create(
 
     core->retro_init();
 
+    const auto* name = getSystemInfo().library_name;
+    input.setMelonDsButtons(name != nullptr && std::strcmp(name, "melonDS DS") == 0);
+
     preferLowLatencyAudio = lowLatencyAudio;
 
     // HW accelerated cores are only supported on opengles 3.

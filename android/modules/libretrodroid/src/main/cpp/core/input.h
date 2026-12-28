@@ -55,6 +55,12 @@ public:
 
     int16_t getInputState(unsigned port, unsigned device, unsigned index, unsigned id);
 
+    /**
+     * NeoBandit: melonDS DS has the microphone on L3 and opens and closes the console with L2 + Y.
+     * In the app they're L2 and L3.
+     */
+    void setMelonDsButtons(bool on) { melonDsButtons = on; }
+
     /** [retroId]: a RETRO_DEVICE_ID_JOYPAD_* id, or one of the diagonal ids above. */
     void onButton(unsigned int port, int retroId, bool pressed);
     void onMotionEvent(int port, int motionSource, float xAxis, float yAxis);
@@ -84,11 +90,14 @@ public:
     void clear();
 
 private:
+    int16_t stateOf(unsigned port, unsigned device, unsigned index, unsigned id);
+
     template<typename ...T>
     bool anyPressed(unsigned int port, unsigned int id, T&... args) const;
     bool anyPressed(unsigned int port, unsigned int id) const;
 
     static constexpr int MAX_PORTS = 4;
+    bool melonDsButtons = false;
     GamePadState pads[MAX_PORTS];
 
     struct Stick {

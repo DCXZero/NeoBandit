@@ -38,6 +38,22 @@ void run(Input& input) {
 
 int main() {
     {
+        Input input; // melonDS DS: L2 is the microphone (its L3), L3 closes the console (its L2 + Y).
+        constexpr unsigned L2 = RETRO_DEVICE_ID_JOYPAD_L2, L3 = RETRO_DEVICE_ID_JOYPAD_L3, Y = RETRO_DEVICE_ID_JOYPAD_Y;
+        input.setMelonDsButtons(true);
+        touch(input, 1 << L2 | 1 << Y);
+        run(input);
+        CHECK(pressed(input, L3) && pressed(input, Y) && !pressed(input, L2));
+        input.clear();
+        input.onButton(0, L3, true);
+        CHECK(pressed(input, L2) && pressed(input, Y) && !pressed(input, L3));
+        input.onButton(0, L3, false);
+        CHECK(!pressed(input, L2) && !pressed(input, Y));
+        input.setMelonDsButtons(false);
+        input.onButton(0, L3, true);
+        CHECK(pressed(input, L3) && !pressed(input, L2) && !pressed(input, Y));
+    }
+    {
         Input input; // A tap between two frames: visible for two, then gone.
         touch(input, 1 << A);
         touch(input, 0);

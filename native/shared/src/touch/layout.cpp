@@ -454,7 +454,7 @@ public:
         right_.left = false;
         right_.rotation = -settings.rotation * MAX_ROTATION;
         if (definition.touchscreen && !definition.sticks) {
-            // DS: the microphone and closing the console (the core's L2 and L3).
+            // DS: the microphone and closing the console (L2 and L3: see Input::setMelonDsButtons).
             right_.functions = {L2, L3};
         }
         if (screen.keypadButton) right_.functions.push_back(KEYPAD);

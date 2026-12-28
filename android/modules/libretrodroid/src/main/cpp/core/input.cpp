@@ -32,6 +32,17 @@ static int16_t pointerCoordinate(float screenPosition) {
 int16_t Input::getInputState(unsigned port, unsigned device, unsigned index, unsigned id) {
     if (port >= MAX_PORTS) return 0;
     std::lock_guard<std::mutex> guard(lock);
+    if (melonDsButtons && device == RETRO_DEVICE_JOYPAD) {
+        const auto pressed = [&](unsigned button) { return stateOf(port, device, index, button) != 0; };
+        constexpr unsigned MICROPHONE = RETRO_DEVICE_ID_JOYPAD_L2, CLOSE = RETRO_DEVICE_ID_JOYPAD_L3;
+        if (id == RETRO_DEVICE_ID_JOYPAD_L3) return pressed(MICROPHONE);
+        if (id == RETRO_DEVICE_ID_JOYPAD_L2) return pressed(CLOSE);
+        if (id == RETRO_DEVICE_ID_JOYPAD_Y) return pressed(id) || pressed(CLOSE);
+    }
+    return stateOf(port, device, index, id);
+}
+
+int16_t Input::stateOf(unsigned port, unsigned device, unsigned index, unsigned id) {
     if (port == 0) {
         // The touch controls come first; a gamepad on the same port does what they leave free.
         if (device == RETRO_DEVICE_JOYPAD && id < 16 && (touch.visible & (1u << id)) != 0) return 1;
