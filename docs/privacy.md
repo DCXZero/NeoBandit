@@ -4,8 +4,6 @@ permalink: /privacy/
 text: true
 ---
 
-<!-- Copy of PRIVACY.md for GitHub Pages: keep the two in sync. -->
-
 # Privacy policy
 
 _Last updated: 28 December 2026_

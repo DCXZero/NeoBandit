@@ -2,8 +2,8 @@
 # NeoBandit: compiles the shaders ahead for Vulkan (SPIR-V), so the apps don't carry a compiler.
 # Run it after changing any shader (Ubuntu: glslang-tools and spirv-tools):
 #
-#   cmake -S modules/libretrodroid/src/main/cpp/desktop -B BUILD -G Ninja && ninja -C BUILD print-shaders
-#   BUILD/print-shaders | modules/libretrodroid/src/main/cpp/core/graphics/vulkan/makeshaders.py [--check]
+#   cmake -S android/modules/libretrodroid/src/main/cpp/desktop -B BUILD -G Ninja && ninja -C BUILD print-shaders
+#   BUILD/print-shaders | android/modules/libretrodroid/src/main/cpp/core/graphics/vulkan/makeshaders.py [--check]
 #
 # It writes shaders.inc next to it; --check only tells whether the one there is up to date.
 # The sources are in OpenGL ES 2's language. What changes for Vulkan:

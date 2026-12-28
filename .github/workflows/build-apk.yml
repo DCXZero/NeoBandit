@@ -17,8 +17,8 @@ jobs:
       - name: Fetch LibretroDroid dependencies
         run: |
           git submodule update --init --depth 1 \
-            modules/libretrodroid/src/main/cpp/oboe \
-            modules/libretrodroid/src/main/cpp/libretro/libretro-common
+            android/modules/libretrodroid/src/main/cpp/oboe \
+            android/modules/libretrodroid/src/main/cpp/libretro/libretro-common
 
       - name: Set up JDK 17
         uses: actions/setup-java@v5
@@ -36,10 +36,12 @@ jobs:
           if [ -z "$NEOBANDIT_GOOGLE_CLIENT_ID" ] || [ -z "$NEOBANDIT_GOOGLE_CLIENT_SECRET" ]; then
             echo "::warning::No GOOGLE_TV_CLIENT_ID or GOOGLE_TV_CLIENT_SECRET: built without Google Drive sync"
           fi
+          cd android
           chmod +x gradlew
           ./gradlew -Dorg.gradle.jvmargs="-Xmx6g -Dfile.encoding=UTF-8" :lemuroid-app:assembleFreeDynamicDebug -PdebugOptimized
-          scripts/split-apk-by-abi.sh modules/lemuroid-app/build/outputs/apk/freeDynamic/debug/*.apk \
-            neobandit-test modules/lemuroid-app/debug.keystore android androiddebugkey android
+          cd ..
+          scripts/split-apk-by-abi.sh android/modules/lemuroid-app/build/outputs/apk/freeDynamic/debug/*.apk \
+            neobandit-test android/modules/lemuroid-app/debug.keystore android androiddebugkey android
 
       - name: Upload the phone APK
         uses: actions/upload-artifact@v7

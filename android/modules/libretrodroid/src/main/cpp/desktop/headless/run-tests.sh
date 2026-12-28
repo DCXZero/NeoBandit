@@ -4,7 +4,7 @@
 # all shaders on OpenGL ES 2 and 3, and on Vulkan where there is a driver for it; Mesa's lavapipe needs
 # no graphics card). Its validation layer, if it's there, finds what a driver lets through. Needs cmake, ninja, python3, curl, unzip and Mesa EGL/GLES.
 #
-#   modules/libretrodroid/src/main/cpp/desktop/headless/run-tests.sh [WORK_DIR]
+#   android/modules/libretrodroid/src/main/cpp/desktop/headless/run-tests.sh [WORK_DIR]
 #
 # DESKTOP_GL=1 draws with desktop OpenGL (as on Windows) instead of OpenGL ES.
 # SANITIZE=1 builds with AddressSanitizer and UndefinedBehaviorSanitizer (clang), optimised: the speed checks need it.

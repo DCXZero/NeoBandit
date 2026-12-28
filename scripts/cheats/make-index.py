@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-NeoBandit: builds the cheat index the app ships with (modules/lemuroid-app/src/main/assets/cheats-index.txt):
+NeoBandit: builds the cheat index the app ships with (android/modules/lemuroid-app/src/main/assets/cheats-index.txt):
 the names of libretro's cheat files (libretro-database, cht/), for the systems whose cores support cheats.
 The app matches a game to these names, then downloads just that file from libretro-database on GitHub.
 
@@ -27,7 +27,7 @@ with zipfile.ZipFile(sys.argv[1]) as archive:
         if folder in SYSTEMS and file.endswith(".cht") and "/" not in file:
             names[folder].append(file[:-4])
 
-out = "modules/lemuroid-app/src/main/assets/cheats-index.txt"
+out = "android/modules/lemuroid-app/src/main/assets/cheats-index.txt"
 with open(out, "w", encoding="utf-8") as f:
     for system in SYSTEMS:
         f.write(f"#{system}\n")

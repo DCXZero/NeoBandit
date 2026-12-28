@@ -1,6 +1,6 @@
 [submodule "modules/libretrodroid/src/main/cpp/oboe"]
-	path = modules/libretrodroid/src/main/cpp/oboe
+	path = android/modules/libretrodroid/src/main/cpp/oboe
 	url = https://github.com/google/oboe
 [submodule "modules/libretrodroid/src/main/cpp/libretro/libretro-common"]
-	path = modules/libretrodroid/src/main/cpp/libretro/libretro-common
+	path = android/modules/libretrodroid/src/main/cpp/libretro/libretro-common
 	url = https://github.com/libretro/libretro-common

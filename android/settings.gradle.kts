@@ -7,7 +7,7 @@ pluginManagement {
     }
 }
 
-// NeoBandit: all modules live in the modules/ folder (keeps the repository's main page short).
+// NeoBandit: all modules live in the modules/ folder.
 listOf(
     "retrograde-util",
     "retrograde-app-shared",

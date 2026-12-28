@@ -2,7 +2,7 @@
 cmake_minimum_required(VERSION 3.13.2)
 project(lemuroidshared CXX)
 
-add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../../../../native/shared lemuroid_shared)
+add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../native/shared lemuroid_shared)
 
 add_library(lemuroidshared SHARED
         jniutils.cpp

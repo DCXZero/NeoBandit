@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // NeoBandit: the touch controls of every system: which buttons there are and where they go.
 // The round layout (a dial with buttons around it) follows Lemuroid's and PadKit's
-// (Swordfish90, Apache 2.0), which this replaces. Sizes: modules/lemuroid-touchinput/SIZING.md.
+// (Swordfish90, Apache 2.0), which this replaces. Sizes: android/modules/lemuroid-touchinput/SIZING.md.
 
 #ifndef LEMUROID_SHARED_TOUCH_LAYOUT_H
 #define LEMUROID_SHARED_TOUCH_LAYOUT_H

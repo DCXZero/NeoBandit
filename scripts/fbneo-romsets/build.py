@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NeoBandit: builds modules/lemuroid-app/src/main/assets/fbneo-romsets.tsv from libretro-database's
+"""NeoBandit: builds android/modules/lemuroid-app/src/main/assets/fbneo-romsets.tsv from libretro-database's
 FBNeo DAT: for each FBNeo romset that is a clone, needs a BIOS, or is a BIOS, one tab-separated line
 
     romset  parent  bios
@@ -39,7 +39,7 @@ for name in sorted(games):
     bios = bios_of(name) or ""
     if parent or bios:
         rows.append(f"{name}\t{parent}\t{bios}\n")
-out = os.path.join(os.path.dirname(__file__), "../../modules/lemuroid-app/src/main/assets/fbneo-romsets.tsv")
+out = os.path.join(os.path.dirname(__file__), "../../android/modules/lemuroid-app/src/main/assets/fbneo-romsets.tsv")
 with open(out, "w") as f:
     f.write("romset\tparent\tbios\n")
     f.writelines(rows)

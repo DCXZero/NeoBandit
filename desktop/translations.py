@@ -10,7 +10,7 @@ import xml.etree.ElementTree as xml
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ANDROID = [HERE.parent / "modules" / module / "src/main/res/values" / name for module, name in
+ANDROID = [HERE.parent / "android/modules" / module / "src/main/res/values" / name for module, name in
            (("retrograde-app-shared", "strings-game-system.xml"), ("retrograde-app-shared", "strings.xml"), ("lemuroid-app", "strings.xml"))]
 LITERAL = r'"(?:[^"\\\n]|\\.)*"'
 # Those of Qt's own that people see: its buttons and the menu of a text.

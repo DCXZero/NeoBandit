@@ -1,7 +1,7 @@
 # Google Play Console: upload checklist for NeoBandit
 
 Everything needed to publish NeoBandit on Google Play, in the order Play Console asks for it.
-Keep the answers in sync with [PRIVACY.md](../PRIVACY.md).
+Keep the answers in sync with [privacy.md](privacy.md).
 
 ## 1. Before the first upload
 
@@ -56,8 +56,8 @@ Files in `fastlane/metadata/android/en-US/`:
 
 ## 5. App content (Policy > App content)
 
-**Privacy policy:** `https://dcxzero.github.io/NeoBandit/privacy/` (GitHub Pages from `docs/`;
-`docs/privacy.md` is a copy of `PRIVACY.md`, keep them in sync). GitHub's own file pages answer
+**Privacy policy:** `https://dcxzero.github.io/NeoBandit/privacy/` (GitHub Pages, from
+`docs/privacy.md`). GitHub's own file pages answer
 automated checks with 503, so Play Console can't use them.
 
 **Data deletion link:** `https://dcxzero.github.io/NeoBandit/privacy/#deleting-your-data`

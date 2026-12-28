@@ -48,7 +48,7 @@ target_compile_definitions(imgui PUBLIC IMGUI_DISABLE_DEMO_WINDOWS IMGUI_DISABLE
 set(LEMUROID_DESKTOP_GL ON CACHE BOOL "" FORCE)
 set(LEMUROID_VULKAN ON CACHE BOOL "" FORCE)
 include_directories(SYSTEM third_party/khronos third_party/vulkan)
-add_subdirectory(${REPO}/modules/libretrodroid/src/main/cpp/core core)
+add_subdirectory(${REPO}/android/modules/libretrodroid/src/main/cpp/core core)
 add_subdirectory(${REPO}/native/shared shared)
 
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Network Sql)
@@ -148,8 +148,8 @@ endif()
 # The game database and the names of the covers, next to the app as in the zip.
 add_custom_command(TARGET neobandit POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E make_directory $<TARGET_FILE_DIR:neobandit>/data
-        COMMAND ${CMAKE_COMMAND} -E copy_if_different ${REPO}/modules/lemuroid-metadata-libretro-db/src/main/assets/libretro-db.sqlite
-                ${REPO}/modules/lemuroid-metadata-libretro-db/src/main/assets/covers.txt
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different ${REPO}/android/modules/lemuroid-metadata-libretro-db/src/main/assets/libretro-db.sqlite
+                ${REPO}/android/modules/lemuroid-metadata-libretro-db/src/main/assets/covers.txt
                 $<TARGET_FILE_DIR:neobandit>/data
         COMMAND ${CMAKE_COMMAND} -E copy_if_different THIRD-PARTY-LICENSES.txt $<TARGET_FILE_DIR:neobandit>
         WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})

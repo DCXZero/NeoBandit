@@ -14,7 +14,7 @@ from scipy import ndimage as nd
 
 HERE = os.path.dirname(os.path.abspath(__file__)) + '/'
 ROOT = os.path.normpath(HERE + '../..') + '/'
-APP = ROOT + 'modules/lemuroid-app/src/main/'
+APP = ROOT + 'android/modules/lemuroid-app/src/main/'
 rng = np.random.default_rng(1)
 
 
@@ -184,7 +184,7 @@ def red_icon(pixels, shape):
     return cut(whole.crop((edge, edge, edge + side, edge + side)).resize((864, 864), Image.LANCZOS), pixels, shape)
 
 
-DEBUG = ROOT + 'modules/lemuroid-app/src/debug/res/'
+DEBUG = ROOT + 'android/modules/lemuroid-app/src/debug/res/'
 for name, scale in DENSITIES:
     whole_size, shown = round(108 * scale), round(48 * scale)
     for image, kind in ((RED_FACE, 'foreground'), (RED_MONO, 'monochrome')):

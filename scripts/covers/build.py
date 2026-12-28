@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-OUTPUT = REPO / "modules/lemuroid-metadata-libretro-db/src/main/assets/covers.txt"
+OUTPUT = REPO / "android/modules/lemuroid-metadata-libretro-db/src/main/assets/covers.txt"
 
 
 def systems():

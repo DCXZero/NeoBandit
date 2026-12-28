@@ -41,8 +41,8 @@ jobs:
       - name: Fetch LibretroDroid dependencies
         run: |
           git submodule update --init --depth 1 \
-            modules/libretrodroid/src/main/cpp/oboe \
-            modules/libretrodroid/src/main/cpp/libretro/libretro-common
+            android/modules/libretrodroid/src/main/cpp/oboe \
+            android/modules/libretrodroid/src/main/cpp/libretro/libretro-common
 
       - name: Set up JDK 17
         uses: actions/setup-java@v5
@@ -77,6 +77,7 @@ jobs:
           NEOBANDIT_GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_TV_CLIENT_ID }}
           NEOBANDIT_GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_TV_CLIENT_SECRET }}
         run: |
+          cd android
           chmod +x gradlew
           # Code shrinking of the whole app needs more memory than gradle.properties gives.
           ./gradlew -Dorg.gradle.jvmargs="-Xmx6g -Dfile.encoding=UTF-8" assembleFreeDynamicRelease bundlePlayDynamicRelease
@@ -86,8 +87,8 @@ jobs:
         run: |
           version="${TAG#v}"
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          code=$(grep -oP 'versionCode = \K[0-9]+' modules/lemuroid-app/build.gradle.kts)
-          out=modules/lemuroid-app/build/outputs
+          code=$(grep -oP 'versionCode = \K[0-9]+' android/modules/lemuroid-app/build.gradle.kts)
+          out=android/modules/lemuroid-app/build/outputs
           mkdir release
           scripts/split-apk-by-abi.sh "$out/apk/freeDynamic/release/lemuroid-app-free-dynamic-release.apk" \
             "release/neobandit-$version" "$RUNNER_TEMP/release.jks" \

@@ -136,8 +136,8 @@ FBNeo high scores: `hiscore.dat` by Leezer and contributors (based on the [MAMEW
 System icons: the Retrosystem theme from [RetroArch's assets](https://github.com/libretro/retroarch-assets) (libretro),
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), rendered from its SVG sources (the logo removed from the Atari 2600 icon). Retrosystem is based on BAXY Square's
 [Retroactive and Systematic themes](https://github.com/baxysquare/baxy-retroarch-themes) (MIT License). Full notices: 
-[`system-icons.txt`](modules/lemuroid-app/src/main/assets/licenses/system-icons.txt).
+[`system-icons.txt`](android/modules/lemuroid-app/src/main/assets/licenses/system-icons.txt).
 
 ## License
 
-[GPL-3.0](COPYING) · [Privacy policy](PRIVACY.md)
+[GPL-3.0](COPYING) · [Privacy policy](docs/privacy.md)

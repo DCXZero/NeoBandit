@@ -40,7 +40,7 @@ done
 APP="$WORK/NeoBandit"
 mkdir -p "$APP/cores" "$APP/data"
 for name in "${names[@]}"; do cp "$CORES/${name}_libretro.$LIBRARY" "$APP/cores/"; done
-cp "$REPO/modules/lemuroid-metadata-libretro-db/src/main/assets/"{libretro-db.sqlite,covers.txt} "$APP/data/"
+cp "$REPO/android/modules/lemuroid-metadata-libretro-db/src/main/assets/"{libretro-db.sqlite,covers.txt} "$APP/data/"
 cp "$REPO/COPYING" "$APP/LICENSE.txt"
 if [[ $SYSTEM == windows ]]; then
     cp "$EXE" "$APP/NeoBandit.exe"

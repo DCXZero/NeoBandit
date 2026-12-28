@@ -2,7 +2,7 @@
 # Today it builds the headless runner (lemuroid-headless), which runs real libretro cores offscreen
 # through OpenGL ES (Mesa EGL) and checks pictures, sound, input, states and save memory.
 #
-#   cmake -S modules/libretrodroid/src/main/cpp/desktop -B build-desktop -G Ninja
+#   cmake -S android/modules/libretrodroid/src/main/cpp/desktop -B build-desktop -G Ninja
 #   ninja -C build-desktop && build-desktop/lemuroid-headless --help
 cmake_minimum_required(VERSION 3.13.2)
 project(lemuroid_desktop CXX)
@@ -15,9 +15,9 @@ endif()
 
 # -DLEMUROID_DESKTOP_GL=ON: desktop OpenGL, as on Windows, instead of OpenGL ES.
 if(LEMUROID_DESKTOP_GL)
-    include_directories(SYSTEM ${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../desktop/third_party/khronos)
+    include_directories(SYSTEM ${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../../desktop/third_party/khronos)
 endif()
-include_directories(SYSTEM ${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../desktop/third_party/vulkan)
+include_directories(SYSTEM ${CMAKE_CURRENT_SOURCE_DIR}/../../../../../../../desktop/third_party/vulkan)
 set(LEMUROID_VULKAN ON CACHE BOOL "Can draw with Vulkan")
 add_subdirectory(../core core)
 

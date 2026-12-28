@@ -161,7 +161,7 @@ class Writer:
 
 
 def android(writer, apache):
-    """The libraries of the Android app's build files: buildSrc/src/main/java/deps.kt."""
+    """The libraries of the Android app's build files: android/buildSrc/src/main/java/deps.kt."""
     writer.heading("Only for Android")
     writer.add("Libraries under the Apache License", [("", apache)], """AndroidX, Jetpack Compose, Material Components, Accompanist: The Android Open Source Project, https://developer.android.com/jetpack
 Kotlin, kotlinx.coroutines, kotlinx.serialization: JetBrains, https://kotlinlang.org
@@ -213,7 +213,7 @@ The source code:
 Some of the cores can't be sold or used commercially: FinalBurn Neo, Genesis Plus GX, MAME 2003-Plus, PicoDrive and Snes9x.""")
 
     writer.heading("In the app")
-    droid = HERE.parent / "modules/libretrodroid/src/main/cpp"
+    droid = HERE.parent / "android/modules/libretrodroid/src/main/cpp"
     writer.add("Lemuroid, LibretroDroid (https://github.com/Swordfish90/Lemuroid)", [("", readable((HERE.parent / "COPYING").read_bytes()))],
                "Copyright (C) Filippo Scognamiglio (Swordfish90) and contributors")
     header = (droid / "libretro/libretro-common/include/libretro.h").read_text()
@@ -227,7 +227,7 @@ Some of the cores can't be sold or used commercially: FinalBurn Neo, Genesis Plu
     writer.add("Material Symbols (https://github.com/google/material-design-icons)", [("", apache)], "Copyright Google LLC")
     writer.add("Vulkan headers (https://github.com/KhronosGroup/Vulkan-Headers)", [("", apache)], "Copyright 2015-2026 The Khronos Group Inc.")
     writer.add("Retrosystem icons (https://github.com/libretro/retroarch-assets)",
-               [("", readable((HERE.parent / "modules/lemuroid-app/src/main/assets/licenses/system-icons.txt").read_bytes()))])
+               [("", readable((HERE.parent / "android/modules/lemuroid-app/src/main/assets/licenses/system-icons.txt").read_bytes()))])
     writer.add("Input Prompts (https://kenney.nl/assets/input-prompts)", [], "By Kenney. Creative Commons Zero, CC0: https://creativecommons.org/publicdomain/zero/1.0/")
     writer.add("libretro-database (https://github.com/libretro/libretro-database)", [],
                "By libretro and contributors, under Creative Commons Attribution-ShareAlike 4.0: https://creativecommons.org/licenses/by-sa/4.0/\n"

@@ -7,7 +7,7 @@ set -uo pipefail
 
 APP="$(realpath "$1")"
 RESULTS="$(realpath -m "$2")"
-ROMS="$(cd "$(dirname "$0")/.." && pwd)/modules/libretrodroid/src/main/cpp/desktop/headless/testroms"
+ROMS="$(cd "$(dirname "$0")/.." && pwd)/android/modules/libretrodroid/src/main/cpp/desktop/headless/testroms"
 PYTHON="$(command -v python3 || command -v python)"
 EXE="$APP/neobandit"; [[ -f "$APP/NeoBandit.exe" ]] && EXE="$APP/NeoBandit.exe"
 mkdir -p "$RESULTS/games"

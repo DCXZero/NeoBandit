@@ -2,7 +2,7 @@
 """
 NeoBandit: writes the app's RetroArch remap files (.rmp) for the Metal Slug games in FinalBurn Neo,
 one per romset in the game database (originals, revisions and hacks), in
-modules/lemuroid-app/src/main/assets/remaps/FinalBurn Neo/<romset>.rmp.
+android/modules/lemuroid-app/src/main/assets/remaps/FinalBurn Neo/<romset>.rmp.
 
 FinalBurn Neo's default layout: B (down) shoots, A (right) jumps, Y (left) throws bombs. These files
 change the four face buttons, for players 1 and 2: B (down) jumps, Y (left) shoots, A (right) and
@@ -12,8 +12,8 @@ Usage: scripts/remaps/make-metal-slug.py   (reads the game database in the app's
 """
 import os, sqlite3
 
-DB = "modules/lemuroid-metadata-libretro-db/src/main/assets/libretro-db.sqlite"
-OUT = "modules/lemuroid-app/src/main/assets/remaps/FinalBurn Neo"
+DB = "android/modules/lemuroid-metadata-libretro-db/src/main/assets/libretro-db.sqlite"
+OUT = "android/modules/lemuroid-app/src/main/assets/remaps/FinalBurn Neo"
 
 # RetroPad ids: B=0, Y=1, A=8, X=9 (input_playerN_btn_<button> = "<RetroPad id it sends>").
 LAYOUT = {"a": 1, "b": 8, "x": 1, "y": 0}
