@@ -1,0 +1,35 @@
+name: GitHub wiki
+
+# The website's wiki pages, copied to GitHub's wiki when they change. What's edited in GitHub's wiki is replaced.
+on:
+  push:
+    branches: [master]
+    paths: ["docs/wiki/**", "docs/_data/systems.yml", "docs/_wiki.py", ".github/workflows/wiki.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: wiki
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: docs
+      - uses: actions/checkout@v5
+        with:
+          repository: ${{ github.repository }}.wiki
+          path: wiki
+      - run: |
+          python3 docs/_wiki.py wiki
+          cd wiki
+          git add -A
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "From docs/wiki, ${GITHUB_SHA::8}"
+          git push
