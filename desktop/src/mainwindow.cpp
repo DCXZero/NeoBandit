@@ -1296,10 +1296,8 @@ void MainWindow::openGame(QString path, const catalog::GameSystem* system, bool 
     if (const auto* screen = view->screen(); screen != nullptr && screen->refreshRate() > 0) launch.refreshRate = float(screen->refreshRate());
     launches++;
     player->open(std::move(launch));
-    const auto* game = library.find(path);
-    startingText = tl("Starting %1").arg(game != nullptr ? game->title : QFileInfo(path).fileName());
     uiSwitched = false;
-    if (!options.frames && !bigScreen->isOn()) loading->begin(startingText);
+    if (!options.frames && !bigScreen->isOn()) loading->begin();
 }
 
 void MainWindow::useScreen(bool vulkan, bool vsync) {
@@ -1502,13 +1500,12 @@ const catalog::GameSystem* MainWindow::askSystem(const QString& fileName, const 
         bigScreen->chooseSystem(openingPath, systems);
         return nullptr;
     }
-    const auto text = loading->shownText();
     loading->end();
     QStringList names;
     for (const auto* system : systems) names << systemName(*system);
     bool ok = false;
     const auto chosen = QInputDialog::getItem(this, NAME, tl("Which system is this game for?") + '\n' + fileName + "\n\n" + tl("Games in a folder named after their system (\"PSX\", \"Dreamcast\") open without asking."), names, 0, false, &ok);
-    if (ok) loading->begin(text);
+    if (ok) loading->begin();
     return ok ? systems[size_t(names.indexOf(chosen))] : nullptr;
 }
 
@@ -1867,7 +1864,7 @@ void MainWindow::setBigScreen(bool on) {
             uiStarting.start();
         }
         setFullscreen(true);
-        if (!playing && !options.frames) loading->begin(launches > 0 ? startingText : tl("Starting..."));
+        if (!playing && !options.frames) loading->begin();
         if (playing) hintKeys(true);
         updateBackground();
     } else {
@@ -1876,7 +1873,7 @@ void MainWindow::setBigScreen(bool on) {
         if (!playing) {
             pages->setCurrentIndex(0);
             grid->setFocus();
-            if (launches > 0) loading->begin(startingText);
+            if (launches > 0) loading->begin();
             else loading->end();
         }
     }

@@ -304,8 +304,6 @@ private:
     bool untilGameEnds = false;
     /** Changed of UI while the game was starting: it stays in that one, whatever the settings say. */
     bool uiSwitched = false;
-    /** Of the game that is starting. */
-    QString startingText;
     /** Until the full-screen UI draws. */
     QElapsedTimer uiStarting;
     int slot = 0;

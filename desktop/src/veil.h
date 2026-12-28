@@ -32,9 +32,8 @@ class LoadingVeil : public Veil {
 public:
     explicit LoadingVeil(QWidget* window);
     /** Not at once: most open right away, and it would only be a flash. */
-    void begin(const QString& text);
+    void begin();
     void end();
-    const QString& shownText() const { return text; }
 
 protected:
     void paintEvent(QPaintEvent* event) override;
@@ -45,7 +44,6 @@ private:
     QRect circle() const;
 
     QTimer start, turn;
-    QString text;
     int angle = 0;
 };
 

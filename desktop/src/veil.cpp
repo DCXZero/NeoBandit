@@ -51,9 +51,7 @@ LoadingVeil::LoadingVeil(QWidget* window) : Veil(window) {
     });
 }
 
-void LoadingVeil::begin(const QString& what) {
-    text = what;
-    update();
+void LoadingVeil::begin() {
     if (!isVisible()) start.start();
 }
 
@@ -63,28 +61,20 @@ void LoadingVeil::end() {
     hide();
 }
 
-QRect LoadingVeil::circle() const { return {(width() - CIRCLE) / 2, height() / 2 - CIRCLE, CIRCLE, CIRCLE}; }
+QRect LoadingVeil::circle() const { return {(width() - CIRCLE) / 2, (height() - CIRCLE) / 2, CIRCLE, CIRCLE}; }
 
 void LoadingVeil::paintEvent(QPaintEvent* event) {
     Veil::paintEvent(event);
     QPainter painter(this);
     painter.setRenderHint(QPainter::Antialiasing);
-    // Under it, so the text can be read over the library's.
-    const int most = width() - 80, textWidth = std::min(fontMetrics().horizontalAdvance(text) + 4, most);
-    const QRect line((width() - textWidth) / 2, circle().bottom() + 16, textWidth, fontMetrics().height() + 4);
-    const int half = std::max(textWidth, CIRCLE) / 2 + 24;
-    const QRect card(QPoint(width() / 2 - half, circle().top() - 22), QPoint(width() / 2 + half, line.bottom() + 16));
     painter.setPen(Qt::NoPen);
     painter.setBrush(QColor(24, 24, 24));
-    painter.drawRoundedRect(card, 12, 12);
+    painter.drawRoundedRect(circle().adjusted(-24, -24, 24, 24), 12, 12);
     painter.setBrush(Qt::NoBrush);
     painter.setPen(QPen(QColor(255, 255, 255, 50), 4));
     painter.drawEllipse(circle());
     painter.setPen(QPen(palette().color(QPalette::Accent), 4, Qt::SolidLine, Qt::RoundCap));
     painter.drawArc(circle(), -angle * 16, 100 * 16);
-    if (!event->rect().intersects(line)) return;
-    painter.setPen(Qt::white);
-    painter.drawText(line, Qt::AlignCenter, fontMetrics().elidedText(text, Qt::ElideMiddle, line.width()));
 }
 
 } // namespace app
