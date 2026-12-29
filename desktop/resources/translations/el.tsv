@@ -349,7 +349,7 @@ State slot for gamepads	Θέση κατάστασης για χειριστήρ�
 State slot for %1	Θέση κατάστασης για %1
 Show in its folder	Εμφάνιση στον φάκελό του
 It's saved first, and continues from here the next time.	Αποθηκεύεται πρώτα, και την επόμενη φορά συνεχίζει από εδώ.
-What you haven't saved will be lost.	Ό,τι δεν έχετε αποθηκεύσει θα χαθεί.
+Unsaved progress will be lost.	Η μη αποθηκευμένη πρόοδος θα χαθεί.
 Close %1?	Κλείσιμο του %1;
 Getting your saves from Google Drive	Λήψη των αποθηκεύσεών σας από το Google Drive
 Waiting for Google Drive	Αναμονή για το Google Drive
@@ -372,19 +372,18 @@ Add to %1	Προσθήκη στο %1
 Open in %1	Άνοιγμα στο %1
 The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Το πρόγραμμα οδήγησης της κάρτας γραφικών σταμάτησε, και το παιχνίδι έκλεισε.\nΑν ξανασυμβεί, ενημερώστε το, ή αλλάξτε αυτό που σχεδιάζει τα παιχνίδια στις Ρυθμίσεις, Εικόνα και ήχος.
 Saved state %1	Η κατάσταση %1 αποθηκεύτηκε
-State not saved	Η κατάσταση δεν αποθηκεύτηκε
 Loaded earlier autosave %1	Η προηγούμενη αυτόματη αποθήκευση %1 φορτώθηκε
 Earlier autosave %1 can't be loaded	Η προηγούμενη αυτόματη αποθήκευση %1 δεν μπορεί να φορτωθεί
 Loaded autosave	Η αυτόματη αποθήκευση φορτώθηκε
 Loaded state %1	Η κατάσταση %1 φορτώθηκε
 State %1 can't be loaded	Η κατάσταση %1 δεν μπορεί να φορτωθεί
 Screenshot saved	Το στιγμιότυπο αποθηκεύτηκε
-The screenshot couldn't be saved	Δεν ήταν δυνατή η αποθήκευση του στιγμιότυπου
+Screenshot not saved	Δεν ήταν δυνατή η αποθήκευση του στιγμιότυπου
 Starting	Εκκίνηση
 Choosing OpenGL in Settings, Video and sound may help.	Ίσως βοηθήσει η επιλογή OpenGL στις Ρυθμίσεις, Εικόνα και ήχος.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Το πρόγραμμα οδήγησης γραφικών αυτού του υπολογιστή δεν προσφέρει OpenGL 3.\nΗ ενημέρωσή του ίσως βοηθήσει.
-The graphics card's driver crashed, and the game was opened again	Το πρόγραμμα οδήγησης της κάρτας γραφικών κατέρρευσε, και το παιχνίδι άνοιξε ξανά
-The graphics card's driver crashed, but the game goes on	Το πρόγραμμα οδήγησης της κάρτας γραφικών κατέρρευσε, αλλά το παιχνίδι συνεχίζει
+Graphics driver crashed\nThe game was reopened	Το πρόγραμμα οδήγησης γραφικών κατέρρευσε\nΤο παιχνίδι άνοιξε ξανά
+Graphics driver crashed\nThe game goes on	Το πρόγραμμα οδήγησης γραφικών κατέρρευσε\nΤο παιχνίδι συνεχίζεται
 Paused	Σε παύση
 Sound off	Ήχος ανενεργός
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Πατήστε ένα κουμπί σε χειριστήριο, ή ένα πλήκτρο σε πληκτρολόγιο, για να δείτε ποιο είναι. Πολλά μπορούν να είναι ο ίδιος παίκτης.
@@ -395,13 +394,13 @@ This game needs BIOS files:	Αυτό το παιχνίδι χρειάζεται 
 Put them in	Βάλτε τα στο
 This game couldn't be started:	Δεν ήταν δυνατή η εκκίνηση αυτού του παιχνιδιού:
 The core is missing: %1	Λείπει ο πυρήνας: %1
-The game's save couldn't be written!	Δεν ήταν δυνατή η εγγραφή της αποθήκευσης του παιχνιδιού!
-The game's save isn't the autosave's: starting from the save	Η αποθήκευση του παιχνιδιού δεν είναι της αυτόματης αποθήκευσης: εκκίνηση από την αποθήκευση
-The autosave kept crashing: loading an older one	Η αυτόματη αποθήκευση κατέρρεε συνεχώς: φόρτωση παλαιότερης
-The autosave kept crashing: starting without it	Η αυτόματη αποθήκευση κατέρρεε συνεχώς: εκκίνηση χωρίς αυτήν
-Continuing from your autosave	Συνέχεια από την αυτόματη αποθήκευση
+Game save couldn't be written	Δεν ήταν δυνατή η εγγραφή της αποθήκευσης του παιχνιδιού
+Save and autosave don't match\nStarting from the save	Η αποθήκευση και η αυτόματη αποθήκευση δεν ταιριάζουν\nΕκκίνηση από την αποθήκευση
+Autosave kept crashing\nLoading an older one	Η αυτόματη αποθήκευση κατέρρεε συνεχώς\nΦόρτωση παλαιότερης
+Autosave kept crashing\nStarting without it	Η αυτόματη αποθήκευση κατέρρεε συνεχώς\nΕκκίνηση χωρίς αυτήν
+Game restarted	Έγινε επανεκκίνηση του παιχνιδιού
 Same as screen	Ίδια με την οθόνη
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Το «Χωρίς όριο» δεν περιμένει την οθόνη: μικρότερη καθυστέρηση, αλλά η εικόνα μπορεί να σπάει. Και η γρήγορη προώθηση ξεπερνά τα 60. Ισχύει αφού κλείσετε και ανοίξετε ξανά το παιχνίδι.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Το «Χωρίς όριο» δεν περιμένει την οθόνη: μικρότερη καθυστέρηση, αλλά η εικόνα μπορεί να σπάει. Και η γρήγορη προώθηση ξεπερνά τα 60. Ισχύει αφού ανοίξετε ξανά το παιχνίδι.
 By position	Κατά θέση
 Button icons	Εικονίδια κουμπιών
 Uncapped	Χωρίς όριο

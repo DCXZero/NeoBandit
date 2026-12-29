@@ -349,7 +349,7 @@ State slot for gamepads	Statusplads til controllere
 State slot for %1	Statusplads til %1
 Show in its folder	Vis i mappen
 It's saved first, and continues from here the next time.	Det gemmes først og fortsætter herfra næste gang.
-What you haven't saved will be lost.	Det, du ikke har gemt, går tabt.
+Unsaved progress will be lost.	Ikke-gemte fremskridt går tabt.
 Close %1?	Luk %1?
 Getting your saves from Google Drive	Henter dine gemte spil fra Google Drive
 Waiting for Google Drive	Venter på Google Drive
@@ -372,19 +372,18 @@ Add to %1	Føj til %1
 Open in %1	Åbn i %1
 The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Grafikkortets driver holdt op med at virke, så spillet blev lukket.\nHvis det sker igen, så opdater driveren, eller skift det, der tegner spillene, i Indstillinger, Billede og lyd.
 Saved state %1	Status %1 gemt
-State not saved	Status ikke gemt
 Loaded earlier autosave %1	Tidligere autogem %1 indlæst
 Earlier autosave %1 can't be loaded	Tidligere autogem %1 kan ikke indlæses
 Loaded autosave	Autogem indlæst
 Loaded state %1	Status %1 indlæst
 State %1 can't be loaded	Status %1 kan ikke indlæses
 Screenshot saved	Skærmbillede gemt
-The screenshot couldn't be saved	Skærmbilledet kunne ikke gemmes
+Screenshot not saved	Skærmbilledet kunne ikke gemmes
 Starting	Starter
 Choosing OpenGL in Settings, Video and sound may help.	At vælge OpenGL i Indstillinger, Billede og lyd kan hjælpe.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Denne computers grafikdriver tilbyder ikke OpenGL 3.\nAt opdatere driveren kan hjælpe.
-The graphics card's driver crashed, and the game was opened again	Grafikkortets driver gik ned, og spillet blev åbnet igen
-The graphics card's driver crashed, but the game goes on	Grafikkortets driver gik ned, men spillet fortsætter
+Graphics driver crashed\nThe game was reopened	Grafikdriveren gik ned\nSpillet blev åbnet igen
+Graphics driver crashed\nThe game goes on	Grafikdriveren gik ned\nSpillet fortsætter
 Paused	På pause
 Sound off	Lyd fra
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Tryk på en knap på en controller eller en tast på et tastatur for at se, hvilken det er. Flere kan være samme spiller.
@@ -395,13 +394,13 @@ This game needs BIOS files:	Dette spil kræver BIOS-filer:
 Put them in	Læg dem i
 This game couldn't be started:	Dette spil kunne ikke startes:
 The core is missing: %1	Coren mangler: %1
-The game's save couldn't be written!	Spillets gemte fil kunne ikke skrives!
-The game's save isn't the autosave's: starting from the save	Spillets gemte fil er ikke autogemmets: starter fra den gemte fil
-The autosave kept crashing: loading an older one	Autogemmet blev ved med at gå ned: indlæser et ældre
-The autosave kept crashing: starting without it	Autogemmet blev ved med at gå ned: starter uden det
-Continuing from your autosave	Fortsætter fra dit autogem
+Game save couldn't be written	Spillets gemte fil kunne ikke skrives
+Save and autosave don't match\nStarting from the save	Den gemte fil og autogemmet passer ikke sammen\nStarter fra den gemte fil
+Autosave kept crashing\nLoading an older one	Autogemmet blev ved med at gå ned\nIndlæser et ældre
+Autosave kept crashing\nStarting without it	Autogemmet blev ved med at gå ned\nStarter uden det
+Game restarted	Spillet er genstartet
 Same as screen	Som skærmen
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Ubegrænset venter ikke på skærmen: mindre forsinkelse, men billedet kan flænges. Hurtig fremspoling går også over 60. Træder i kraft, når spillet lukkes og åbnes igen.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Ubegrænset venter ikke på skærmen: mindre forsinkelse, men billedet kan flænges. Hurtig fremspoling går også over 60. Træder i kraft, når spillet åbnes igen.
 By position	Efter placering
 Button icons	Knapikoner
 Uncapped	Ubegrænset

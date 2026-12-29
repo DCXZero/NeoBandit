@@ -349,7 +349,7 @@ State slot for gamepads	Слот стану для геймпадів
 State slot for %1	Слот стану для %1
 Show in its folder	Показати в теці
 It's saved first, and continues from here the next time.	Спочатку вона збережеться і наступного разу продовжиться звідси.
-What you haven't saved will be lost.	Незбережене буде втрачено.
+Unsaved progress will be lost.	Незбережений прогрес буде втрачено.
 Close %1?	Закрити %1?
 Getting your saves from Google Drive	Отримання збережень із Google Диска
 Waiting for Google Drive	Очікування Google Диска
@@ -372,19 +372,18 @@ Add to %1	Додати до %1
 Open in %1	Відкрити в %1
 The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Драйвер відеокарти перестав працювати, тому гру закрито.\nЯкщо це повториться, оновіть драйвер або змініть спосіб малювання ігор у розділі Налаштування, Відео та звук.
 Saved state %1	Стан %1 збережено
-State not saved	Стан не збережено
 Loaded earlier autosave %1	Попереднє автозбереження %1 завантажено
 Earlier autosave %1 can't be loaded	Не вдається завантажити попереднє автозбереження %1
 Loaded autosave	Автозбереження завантажено
 Loaded state %1	Стан %1 завантажено
 State %1 can't be loaded	Не вдається завантажити стан %1
 Screenshot saved	Знімок екрана збережено
-The screenshot couldn't be saved	Не вдалося зберегти знімок екрана
+Screenshot not saved	Не вдалося зберегти знімок екрана
 Starting	Запуск
 Choosing OpenGL in Settings, Video and sound may help.	Може допомогти вибір OpenGL у розділі Налаштування, Відео та звук.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Графічний драйвер цього комп'ютера не підтримує OpenGL 3.\nМоже допомогти його оновлення.
-The graphics card's driver crashed, and the game was opened again	Стався збій драйвера відеокарти, гру відкрито знову
-The graphics card's driver crashed, but the game goes on	Стався збій драйвера відеокарти, але гра триває
+Graphics driver crashed\nThe game was reopened	Збій графічного драйвера\nГру відкрито знову
+Graphics driver crashed\nThe game goes on	Збій графічного драйвера\nГра триває
 Paused	Пауза
 Sound off	Звук вимкнено
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Натисніть кнопку на геймпаді або клавішу на клавіатурі, щоб побачити, який це пристрій. Кілька пристроїв можуть бути одним гравцем.
@@ -395,13 +394,13 @@ This game needs BIOS files:	Цій грі потрібні файли BIOS:
 Put them in	Помістіть їх у
 This game couldn't be started:	Не вдалося запустити цю гру:
 The core is missing: %1	Відсутнє ядро: %1
-The game's save couldn't be written!	Не вдалося записати збереження гри!
-The game's save isn't the autosave's: starting from the save	Збереження гри не збігається з автозбереженням: запуск зі збереження
-The autosave kept crashing: loading an older one	Автозбереження постійно спричиняло збій: завантажується старіше
-The autosave kept crashing: starting without it	Автозбереження постійно спричиняло збій: запуск без нього
-Continuing from your autosave	Продовження з автозбереження
+Game save couldn't be written	Не вдалося записати збереження гри
+Save and autosave don't match\nStarting from the save	Збереження гри та автозбереження не збігаються\nЗапуск зі збереження гри
+Autosave kept crashing\nLoading an older one	Автозбереження постійно спричиняло збій\nЗавантажується старіше
+Autosave kept crashing\nStarting without it	Автозбереження постійно спричиняло збій\nЗапуск без нього
+Game restarted	Гру перезапущено
 Same as screen	Як в екрана
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Без обмежень гра не чекає на екран: затримка менша, але зображення може розриватися. Прискорення теж перевищує 60. Застосовується після закриття й повторного відкриття гри.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Без обмежень гра не чекає на екран: затримка менша, але зображення може розриватися. Прискорення теж перевищує 60. Застосовується після повторного відкриття гри.
 By position	За розташуванням
 Button icons	Значки кнопок
 Uncapped	Без обмежень

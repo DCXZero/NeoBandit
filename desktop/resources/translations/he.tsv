@@ -349,7 +349,7 @@ State slot for gamepads	חריץ מצב לבקרים
 State slot for %1	חריץ מצב עבור %1
 Show in its folder	הצגה בתיקייה
 It's saved first, and continues from here the next time.	המשחק נשמר קודם, וימשיך מכאן בפעם הבאה.
-What you haven't saved will be lost.	מה שלא שמרתם יאבד.
+Unsaved progress will be lost.	התקדמות שלא נשמרה תאבד.
 Close %1?	לסגור את %1?
 Getting your saves from Google Drive	מתקבלות השמירות שלכם מ-Google Drive
 Waiting for Google Drive	ממתין ל-Google Drive
@@ -372,19 +372,18 @@ Add to %1	הוספה אל %1
 Open in %1	פתיחה ב-%1
 The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	מנהל ההתקן של כרטיס המסך הפסיק לעבוד, ולכן המשחק נסגר.\nאם זה קורה שוב, עדכנו אותו, או שנו את מה שמצייר את המשחקים בהגדרות, וידאו וקול.
 Saved state %1	מצב %1 נשמר
-State not saved	המצב לא נשמר
 Loaded earlier autosave %1	שמירה אוטומטית קודמת %1 נטענה
 Earlier autosave %1 can't be loaded	אי אפשר לטעון את השמירה האוטומטית הקודמת %1
 Loaded autosave	השמירה האוטומטית נטענה
 Loaded state %1	מצב %1 נטען
 State %1 can't be loaded	אי אפשר לטעון את מצב %1
 Screenshot saved	צילום המסך נשמר
-The screenshot couldn't be saved	לא ניתן היה לשמור את צילום המסך
+Screenshot not saved	לא ניתן היה לשמור את צילום המסך
 Starting	מתבצעת הפעלה
 Choosing OpenGL in Settings, Video and sound may help.	בחירת OpenGL בהגדרות, וידאו וקול עשויה לעזור.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	מנהל ההתקן הגרפי של המחשב הזה לא תומך ב-OpenGL 3.\nעדכון שלו עשוי לעזור.
-The graphics card's driver crashed, and the game was opened again	מנהל ההתקן של כרטיס המסך קרס, והמשחק נפתח שוב
-The graphics card's driver crashed, but the game goes on	מנהל ההתקן של כרטיס המסך קרס, אבל המשחק ממשיך
+Graphics driver crashed\nThe game was reopened	מנהל ההתקן הגרפי קרס\nהמשחק נפתח מחדש
+Graphics driver crashed\nThe game goes on	מנהל ההתקן הגרפי קרס\nהמשחק ממשיך
 Paused	מושהה
 Sound off	הקול כבוי
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	לחצו על כפתור בבקר, או על מקש במקלדת, כדי לראות מי מהם זה. כמה מהם יכולים להיות אותו שחקן.
@@ -395,13 +394,13 @@ This game needs BIOS files:	המשחק הזה צריך קובצי BIOS:
 Put them in	שימו אותם ב-
 This game couldn't be started:	לא ניתן היה להפעיל את המשחק הזה:
 The core is missing: %1	הליבה חסרה: %1
-The game's save couldn't be written!	לא ניתן היה לכתוב את שמירת המשחק!
-The game's save isn't the autosave's: starting from the save	שמירת המשחק אינה זו של השמירה האוטומטית: מתחילים משמירת המשחק
-The autosave kept crashing: loading an older one	השמירה האוטומטית קרסה שוב ושוב: נטענת ישנה יותר
-The autosave kept crashing: starting without it	השמירה האוטומטית קרסה שוב ושוב: מתחילים בלעדיה
-Continuing from your autosave	ממשיכים מהשמירה האוטומטית
+Game save couldn't be written	לא ניתן היה לכתוב את שמירת המשחק
+Save and autosave don't match\nStarting from the save	שמירת המשחק והשמירה האוטומטית אינן תואמות\nמתחילים משמירת המשחק
+Autosave kept crashing\nLoading an older one	השמירה האוטומטית קרסה שוב ושוב\nנטענת ישנה יותר
+Autosave kept crashing\nStarting without it	השמירה האוטומטית קרסה שוב ושוב\nמתחילים בלעדיה
+Game restarted	המשחק הופעל מחדש
 Same as screen	כמו המסך
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	ללא הגבלה לא ממתין למסך: פחות השהיה, אבל התמונה עלולה להיקרע. גם ההרצה המהירה עוברת את 60. ייכנס לתוקף לאחר סגירת המשחק ופתיחתו מחדש.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	ללא הגבלה לא ממתין למסך: פחות השהיה, אבל התמונה עלולה להיקרע. גם ההרצה המהירה עוברת את 60. ייכנס לתוקף לאחר פתיחת המשחק מחדש.
 By position	לפי מיקום
 Button icons	סמלי הכפתורים
 Uncapped	ללא הגבלה

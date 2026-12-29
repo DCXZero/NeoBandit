@@ -349,7 +349,7 @@ State slot for gamepads	Ranura d'estat per a comandaments
 State slot for %1	Ranura d'estat per a %1
 Show in its folder	Mostra a la seva carpeta
 It's saved first, and continues from here the next time.	Primer es desa, i la propera vegada continua des d'aquí.
-What you haven't saved will be lost.	Es perdrà el que no hagis desat.
+Unsaved progress will be lost.	Es perdrà el progrés no desat.
 Close %1?	Vols tancar %1?
 Getting your saves from Google Drive	S'estan recuperant les teves partides de Google Drive
 Waiting for Google Drive	S'està esperant Google Drive
@@ -372,19 +372,18 @@ Add to %1	Afegeix a %1
 Open in %1	Obre a %1
 The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	El controlador de la targeta gràfica ha deixat de funcionar, i s'ha tancat el joc.\nSi torna a passar, actualitza el controlador, o canvia el que dibuixa els jocs a Configuració, Vídeo i so.
 Saved state %1	Estat %1 desat
-State not saved	Estat no desat
 Loaded earlier autosave %1	Desament automàtic anterior %1 carregat
 Earlier autosave %1 can't be loaded	No es pot carregar el desament automàtic anterior %1
 Loaded autosave	Desament automàtic carregat
 Loaded state %1	Estat %1 carregat
 State %1 can't be loaded	No es pot carregar l'estat %1
 Screenshot saved	Captura desada
-The screenshot couldn't be saved	No s'ha pogut desar la captura
+Screenshot not saved	No s'ha pogut desar la captura
 Starting	S'està iniciant
 Choosing OpenGL in Settings, Video and sound may help.	Triar OpenGL a Configuració, Vídeo i so pot ajudar.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	El controlador gràfic d'aquest ordinador no ofereix OpenGL 3.\nActualitzar-lo pot ajudar.
-The graphics card's driver crashed, and the game was opened again	El controlador de la targeta gràfica ha fallat, i el joc s'ha tornat a obrir
-The graphics card's driver crashed, but the game goes on	El controlador de la targeta gràfica ha fallat, però el joc continua
+Graphics driver crashed\nThe game was reopened	El controlador gràfic ha fallat\nEl joc s'ha tornat a obrir
+Graphics driver crashed\nThe game goes on	El controlador gràfic ha fallat\nEl joc continua
 Paused	En pausa
 Sound off	So desactivat
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Prem un botó d'un comandament, o una tecla d'un teclat, per veure quin és. Diversos poden ser el mateix jugador.
@@ -395,13 +394,13 @@ This game needs BIOS files:	Aquest joc necessita fitxers BIOS:
 Put them in	Posa'ls a
 This game couldn't be started:	No s'ha pogut iniciar aquest joc:
 The core is missing: %1	Falta el nucli: %1
-The game's save couldn't be written!	No s'ha pogut escriure la partida del joc!
-The game's save isn't the autosave's: starting from the save	La partida del joc no és la del desament automàtic: es comença des de la partida
-The autosave kept crashing: loading an older one	El desament automàtic fallava sempre: se'n carrega un d'anterior
-The autosave kept crashing: starting without it	El desament automàtic fallava sempre: es comença sense
-Continuing from your autosave	Es continua des del desament automàtic
+Game save couldn't be written	No s'ha pogut escriure la partida del joc
+Save and autosave don't match\nStarting from the save	La partida desada i el desament automàtic no coincideixen\nEs comença des de la partida desada
+Autosave kept crashing\nLoading an older one	El desament automàtic fallava sempre\nSe'n carrega un d'anterior
+Autosave kept crashing\nStarting without it	El desament automàtic fallava sempre\nEs comença sense
+Game restarted	Joc reiniciat
 Same as screen	Com la pantalla
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	«Sense límit» no espera la pantalla: menys retard, però la imatge es pot tallar. L'avanç ràpid també passa de 60. S'aplica després de tancar i tornar a obrir el joc.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	«Sense límit» no espera la pantalla: menys retard, però la imatge es pot tallar. L'avanç ràpid també passa de 60. S'aplica després de tornar a obrir el joc.
 By position	Per posició
 Button icons	Icones dels botons
 Uncapped	Sense límit

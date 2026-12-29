@@ -160,7 +160,7 @@
     <string name="value_psp_button_cross">✕ إكس</string>
     <string name="value_psp_button_circle">○ دائرة</string>
     <string name="setting_description_internal_resolution">متطلّب!\nيحتاج إلى جهاز قوي!\nقد تتباطأ الألعاب وتستهلك بطارية أكثر وتسبب سخونة الجهاز.</string>
-    <string name="setting_description_demanding">متطلّب!\nيحتاج إلى جهاز قوي!</string>
+    <string name="setting_description_demanding">تأثير متوسط على الأداء\nقد يبطئ الألعاب على الأجهزة الأضعف.</string>
     <string name="value_resolution_native_240p">الأصلية (240p)</string>
     <string name="value_resolution_native_272p">الأصلية (272p)</string>
     <string name="value_resolution_native_480p">الأصلية (480p)</string>

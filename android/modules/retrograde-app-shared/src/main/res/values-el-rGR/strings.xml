@@ -160,7 +160,7 @@
     <string name="value_psp_button_cross">✕ Σταυρός</string>
     <string name="value_psp_button_circle">○ Κύκλος</string>
     <string name="setting_description_internal_resolution">Απαιτητικό!\nΧρειάζεται ισχυρή συσκευή!\nΤα παιχνίδια μπορεί να καθυστερούν, να καταναλώνουν περισσότερη μπαταρία και να υπερθερμαίνουν τη συσκευή.</string>
-    <string name="setting_description_demanding">Απαιτητικό!\nΧρειάζεται ισχυρή συσκευή!</string>
+    <string name="setting_description_demanding">Μέτρια επίδραση στην απόδοση\nΜπορεί να επιβραδύνει τα παιχνίδια σε πιο αδύναμες συσκευές.</string>
     <string name="value_resolution_native_240p">Εγγενής (240p)</string>
     <string name="value_resolution_native_272p">Εγγενής (272p)</string>
     <string name="value_resolution_native_480p">Εγγενής (480p)</string>

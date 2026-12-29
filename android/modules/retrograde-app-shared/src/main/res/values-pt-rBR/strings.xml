@@ -160,7 +160,7 @@
     <string name="value_psp_button_cross">✕ Xis</string>
     <string name="value_psp_button_circle">○ Círculo</string>
     <string name="setting_description_internal_resolution">Exigente!\nPrecisa de um aparelho potente!\nOs jogos podem ficar lentos, gastar mais bateria e esquentar o aparelho.</string>
-    <string name="setting_description_demanding">Exigente!\nPrecisa de um aparelho potente!</string>
+    <string name="setting_description_demanding">Impacto moderado no desempenho\nPode deixar os jogos lentos em aparelhos mais fracos.</string>
     <string name="value_resolution_native_240p">Nativa (240p)</string>
     <string name="value_resolution_native_272p">Nativa (272p)</string>
     <string name="value_resolution_native_480p">Nativa (480p)</string>

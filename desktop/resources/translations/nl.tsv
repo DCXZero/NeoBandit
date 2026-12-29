@@ -349,7 +349,7 @@ State slot for gamepads	Stateslot voor gamepads
 State slot for %1	Stateslot voor %1
 Show in its folder	In de map tonen
 It's saved first, and continues from here the next time.	Hij wordt eerst opgeslagen, en gaat de volgende keer hier verder.
-What you haven't saved will be lost.	Wat je niet hebt opgeslagen, gaat verloren.
+Unsaved progress will be lost.	Niet-opgeslagen voortgang gaat verloren.
 Close %1?	%1 sluiten?
 Getting your saves from Google Drive	Je saves ophalen van Google Drive
 Waiting for Google Drive	Wachten op Google Drive
@@ -372,19 +372,18 @@ Add to %1	Toevoegen aan %1
 Open in %1	Openen in %1
 The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Het stuurprogramma van de videokaart werkt niet meer, dus de game is gesloten.\nAls het weer gebeurt, werk het stuurprogramma dan bij, of wijzig wat de games tekent in Instellingen, Beeld en geluid.
 Saved state %1	State %1 opgeslagen
-State not saved	State niet opgeslagen
 Loaded earlier autosave %1	Eerdere autosave %1 geladen
 Earlier autosave %1 can't be loaded	Eerdere autosave %1 kan niet worden geladen
 Loaded autosave	Autosave geladen
 Loaded state %1	State %1 geladen
 State %1 can't be loaded	State %1 kan niet worden geladen
 Screenshot saved	Schermafbeelding opgeslagen
-The screenshot couldn't be saved	De schermafbeelding kon niet worden opgeslagen
+Screenshot not saved	De schermafbeelding kon niet worden opgeslagen
 Starting	Starten
 Choosing OpenGL in Settings, Video and sound may help.	OpenGL kiezen in Instellingen, Beeld en geluid kan helpen.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Het grafische stuurprogramma van deze computer biedt geen OpenGL 3.\nHet bijwerken kan helpen.
-The graphics card's driver crashed, and the game was opened again	Het stuurprogramma van de videokaart crashte, en de game is weer geopend
-The graphics card's driver crashed, but the game goes on	Het stuurprogramma van de videokaart crashte, maar de game gaat door
+Graphics driver crashed\nThe game was reopened	Grafisch stuurprogramma gecrasht\nDe game is opnieuw geopend
+Graphics driver crashed\nThe game goes on	Grafisch stuurprogramma gecrasht\nDe game gaat door
 Paused	Gepauzeerd
 Sound off	Geluid uit
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Druk op een knop op een gamepad, of een toets op een toetsenbord, om te zien welke het is. Meerdere kunnen dezelfde speler zijn.
@@ -395,13 +394,13 @@ This game needs BIOS files:	Deze game heeft BIOS-bestanden nodig:
 Put them in	Zet ze in
 This game couldn't be started:	Deze game kon niet worden gestart:
 The core is missing: %1	De core ontbreekt: %1
-The game's save couldn't be written!	De save van de game kon niet worden geschreven!
-The game's save isn't the autosave's: starting from the save	De save van de game is niet die van de autosave: starten vanaf de save
-The autosave kept crashing: loading an older one	De autosave bleef crashen: een oudere wordt geladen
-The autosave kept crashing: starting without it	De autosave bleef crashen: starten zonder
-Continuing from your autosave	Verder vanaf je autosave
+Game save couldn't be written	De save van de game kon niet worden geschreven
+Save and autosave don't match\nStarting from the save	Save en autosave komen niet overeen\nStarten vanaf de save
+Autosave kept crashing\nLoading an older one	De autosave bleef crashen\nEen oudere wordt geladen
+Autosave kept crashing\nStarting without it	De autosave bleef crashen\nStarten zonder
+Game restarted	Game herstart
 Same as screen	Gelijk aan het scherm
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Onbeperkt wacht niet op het scherm: minder vertraging, maar het beeld kan scheuren. Vooruitspoelen gaat ook boven 60. Geldt nadat de game is gesloten en opnieuw geopend.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Onbeperkt wacht niet op het scherm: minder vertraging, maar het beeld kan scheuren. Vooruitspoelen gaat ook boven 60. Geldt nadat de game opnieuw is geopend.
 By position	Op positie
 Button icons	Knoppictogrammen
 Uncapped	Onbeperkt

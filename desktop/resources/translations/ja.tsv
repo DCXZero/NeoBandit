@@ -349,7 +349,7 @@ State slot for gamepads	コントローラーの状態スロット
 State slot for %1	%1 の状態スロット
 Show in its folder	フォルダに表示
 It's saved first, and continues from here the next time.	先に保存され、次回はここから続きます。
-What you haven't saved will be lost.	保存していないものは失われます。
+Unsaved progress will be lost.	保存していない進行状況は失われます。
 Close %1?	%1 を終了しますか？
 Getting your saves from Google Drive	Google ドライブからセーブを取得中
 Waiting for Google Drive	Google ドライブを待っています
@@ -372,19 +372,18 @@ Add to %1	%1 に追加
 Open in %1	%1 で開く
 The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	グラフィックカードのドライバーが停止したため、ゲームを終了しました。\nまた起きる場合は、ドライバーを更新するか、設定の映像と音声でゲームの描画方法を変えてください。
 Saved state %1	状態 %1 を保存しました
-State not saved	状態は保存されませんでした
 Loaded earlier autosave %1	以前の自動セーブ %1 をロードしました
 Earlier autosave %1 can't be loaded	以前の自動セーブ %1 をロードできません
 Loaded autosave	自動セーブをロードしました
 Loaded state %1	状態 %1 をロードしました
 State %1 can't be loaded	状態 %1 をロードできません
 Screenshot saved	スクリーンショットを保存しました
-The screenshot couldn't be saved	スクリーンショットを保存できませんでした
+Screenshot not saved	スクリーンショットを保存できませんでした
 Starting	起動中
 Choosing OpenGL in Settings, Video and sound may help.	設定の映像と音声で OpenGL を選ぶと直ることがあります。
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	このコンピューターのグラフィックドライバーは OpenGL 3 に対応していません。\nドライバーを更新すると直ることがあります。
-The graphics card's driver crashed, and the game was opened again	グラフィックカードのドライバーが停止し、ゲームを開き直しました
-The graphics card's driver crashed, but the game goes on	グラフィックカードのドライバーが停止しましたが、ゲームは続いています
+Graphics driver crashed\nThe game was reopened	グラフィックドライバーが停止しました\nゲームを開き直しました
+Graphics driver crashed\nThe game goes on	グラフィックドライバーが停止しました\nゲームは続行します
 Paused	一時停止中
 Sound off	音声オフ
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	コントローラーのボタンかキーボードのキーを押すと、どれか分かります。複数を同じプレイヤーにできます。
@@ -395,13 +394,13 @@ This game needs BIOS files:	このゲームには BIOS ファイルが必要で�
 Put them in	置き場所:
 This game couldn't be started:	このゲームを起動できませんでした:
 The core is missing: %1	コアがありません: %1
-The game's save couldn't be written!	ゲームのセーブを書き込めませんでした！
-The game's save isn't the autosave's: starting from the save	ゲームのセーブが自動セーブと違うため、セーブから始めます
-The autosave kept crashing: loading an older one	自動セーブで停止し続けたため、古いものをロードします
-The autosave kept crashing: starting without it	自動セーブで停止し続けたため、使わずに始めます
-Continuing from your autosave	自動セーブの続きから
+Game save couldn't be written	ゲームのセーブを書き込めませんでした
+Save and autosave don't match\nStarting from the save	セーブと自動セーブが一致しません\nセーブから始めます
+Autosave kept crashing\nLoading an older one	自動セーブで停止し続けました\n古いものをロードします
+Autosave kept crashing\nStarting without it	自動セーブで停止し続けました\n使わずに始めます
+Game restarted	ゲームを再起動しました
 Same as screen	画面と同じ
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	「無制限」は画面を待ちません。遅延は減りますが、映像がずれて見えることがあります。早送りも60を超えます。ゲームを閉じて開き直すと反映されます。
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	「無制限」は画面を待ちません。遅延は減りますが、映像がずれて見えることがあります。早送りも60を超えます。ゲームを開き直すと反映されます。
 By position	位置で表示
 Button icons	ボタンのアイコン
 Uncapped	無制限

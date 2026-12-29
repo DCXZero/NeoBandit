@@ -294,7 +294,7 @@ void Session::writeBatterySave() {
         batteryBackupKept = true;
     }
     if (writeFile(path, save.data(), save.size())) batterySave = std::move(save);
-    else warn(tls("The game's save couldn't be written!"));
+    else warn(tls("Game save couldn't be written"));
 }
 
 // Save states
@@ -376,7 +376,7 @@ void Session::prepareAutoSave() {
     }
     if (save && saves::saveReplacesAutoSave(crc, save->data(), save->size(), files::modifiedTimeMs(savePath), kept)) {
         autoSaveUnused = true;
-        warn(tls("The game's save isn't the autosave's: starting from the save"));
+        warn(tls("Save and autosave don't match\nStarting from the save"));
         return;
     }
     const auto id = file.system->folder + "/" + file.fileName;
@@ -399,7 +399,7 @@ void Session::prepareAutoSave() {
         state = readState(saves::backupName(name, *backup), pendingDisk);
     }
     autoSaveUnused = backup.has_value() || !state;
-    if (backup) warn(state ? tls("The autosave kept crashing: loading an older one") : tls("The autosave kept crashing: starting without it"));
+    if (backup) warn(state ? tls("Autosave kept crashing\nLoading an older one") : tls("Autosave kept crashing\nStarting without it"));
     if (state) {
         pendingState = std::move(*state);
         const auto text = std::to_string(failures + 1) + " " + id;
@@ -417,10 +417,10 @@ void Session::restoreAutoSave() {
     if (restore(pendingState, pendingDisk)) {
         logLine("Autosave loaded");
         // An older one was already told.
-        if (!autoSaveUnused) message = {"load", tls("Continuing from your autosave")};
+        if (!autoSaveUnused) message = {"load", tls("Loaded autosave")};
         pendingState.clear();
     } else if (++restoreAttempts >= RESTORE_ATTEMPTS) {
-        warn(tls("The autosave couldn't be loaded"));
+        warn(tls("Autosave couldn't be loaded"));
         pendingState.clear();
         autoSaveUnused = true;
     }

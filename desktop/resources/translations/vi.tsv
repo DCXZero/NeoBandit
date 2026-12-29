@@ -349,7 +349,7 @@ State slot for gamepads	Ô trạng thái cho tay cầm
 State slot for %1	Ô trạng thái cho %1
 Show in its folder	Hiện trong thư mục
 It's saved first, and continues from here the next time.	Trò chơi được lưu trước, và lần sau sẽ tiếp tục từ đây.
-What you haven't saved will be lost.	Những gì chưa lưu sẽ mất.
+Unsaved progress will be lost.	Tiến trình chưa lưu sẽ bị mất.
 Close %1?	Đóng %1?
 Getting your saves from Google Drive	Đang lấy bản lưu của bạn từ Google Drive
 Waiting for Google Drive	Đang chờ Google Drive
@@ -372,19 +372,18 @@ Add to %1	Thêm vào %1
 Open in %1	Mở trong %1
 The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Trình điều khiển card đồ họa ngừng hoạt động, nên trò chơi đã bị đóng.\nNếu lại xảy ra, hãy cập nhật trình điều khiển, hoặc đổi API vẽ trò chơi trong Cài đặt, Hình ảnh và âm thanh.
 Saved state %1	Đã lưu trạng thái %1
-State not saved	Chưa lưu trạng thái
 Loaded earlier autosave %1	Đã tải bản tự động lưu trước đó %1
 Earlier autosave %1 can't be loaded	Không tải được bản tự động lưu trước đó %1
 Loaded autosave	Đã tải bản tự động lưu
 Loaded state %1	Đã tải trạng thái %1
 State %1 can't be loaded	Không tải được trạng thái %1
 Screenshot saved	Đã lưu ảnh chụp màn hình
-The screenshot couldn't be saved	Không lưu được ảnh chụp màn hình
+Screenshot not saved	Không lưu được ảnh chụp màn hình
 Starting	Đang khởi động
 Choosing OpenGL in Settings, Video and sound may help.	Chọn OpenGL trong Cài đặt, Hình ảnh và âm thanh có thể giúp được.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Trình điều khiển đồ họa của máy tính này không có OpenGL 3.\nCập nhật nó có thể giúp được.
-The graphics card's driver crashed, and the game was opened again	Trình điều khiển card đồ họa bị lỗi, và trò chơi đã được mở lại
-The graphics card's driver crashed, but the game goes on	Trình điều khiển card đồ họa bị lỗi, nhưng trò chơi vẫn tiếp tục
+Graphics driver crashed\nThe game was reopened	Trình điều khiển đồ họa gặp sự cố\nĐã mở lại trò chơi
+Graphics driver crashed\nThe game goes on	Trình điều khiển đồ họa gặp sự cố\nTrò chơi vẫn tiếp tục
 Paused	Đã tạm dừng
 Sound off	Tắt tiếng
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Nhấn một nút trên tay cầm, hoặc một phím trên bàn phím, để xem đó là cái nào. Nhiều cái có thể là cùng một người chơi.
@@ -395,13 +394,13 @@ This game needs BIOS files:	Trò chơi này cần tệp BIOS:
 Put them in	Đặt chúng vào
 This game couldn't be started:	Không khởi động được trò chơi này:
 The core is missing: %1	Thiếu lõi: %1
-The game's save couldn't be written!	Không ghi được bản lưu của trò chơi!
-The game's save isn't the autosave's: starting from the save	Bản lưu của trò chơi không khớp với bản tự động lưu: bắt đầu từ bản lưu
-The autosave kept crashing: loading an older one	Bản tự động lưu liên tục gây lỗi: đang tải bản cũ hơn
-The autosave kept crashing: starting without it	Bản tự động lưu liên tục gây lỗi: bắt đầu không dùng nó
-Continuing from your autosave	Tiếp tục từ bản tự động lưu
+Game save couldn't be written	Không ghi được bản lưu của trò chơi
+Save and autosave don't match\nStarting from the save	Bản lưu và bản tự động lưu không khớp\nBắt đầu từ bản lưu
+Autosave kept crashing\nLoading an older one	Bản tự động lưu liên tục gây lỗi\nĐang tải bản cũ hơn
+Autosave kept crashing\nStarting without it	Bản tự động lưu liên tục gây lỗi\nBắt đầu không dùng nó
+Game restarted	Đã khởi động lại trò chơi
 Same as screen	Như màn hình
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Không giới hạn sẽ không chờ màn hình: ít trễ hơn, nhưng hình có thể bị xé. Tua nhanh cũng vượt quá 60. Áp dụng sau khi đóng và mở lại trò chơi.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Không giới hạn sẽ không chờ màn hình: ít trễ hơn, nhưng hình có thể bị xé. Tua nhanh cũng vượt quá 60. Áp dụng sau khi mở lại trò chơi.
 By position	Theo vị trí
 Button icons	Biểu tượng nút
 Uncapped	Không giới hạn

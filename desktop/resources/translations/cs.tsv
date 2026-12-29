@@ -349,7 +349,7 @@ State slot for gamepads	Pozice stavu pro ovladače
 State slot for %1	Pozice stavu pro %1
 Show in its folder	Zobrazit ve složce
 It's saved first, and continues from here the next time.	Nejprve se uloží a příště bude pokračovat odsud.
-What you haven't saved will be lost.	Co jste neuložili, bude ztraceno.
+Unsaved progress will be lost.	Neuložený postup bude ztracen.
 Close %1?	Zavřít %1?
 Getting your saves from Google Drive	Získávání uložených pozic z Disku Google
 Waiting for Google Drive	Čekání na Disk Google
@@ -372,19 +372,18 @@ Add to %1	Přidat do %1
 Open in %1	Otevřít v %1
 The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Ovladač grafické karty přestal fungovat, proto byla hra zavřena.\nPokud se to bude opakovat, aktualizujte ovladač, nebo změňte, co kreslí hry, v Nastavení, Obraz a zvuk.
 Saved state %1	Stav %1 uložen
-State not saved	Stav nebyl uložen
 Loaded earlier autosave %1	Dřívější automatické uložení %1 načteno
 Earlier autosave %1 can't be loaded	Dřívější automatické uložení %1 nelze načíst
 Loaded autosave	Automatické uložení načteno
 Loaded state %1	Stav %1 načten
 State %1 can't be loaded	Stav %1 nelze načíst
 Screenshot saved	Snímek obrazovky uložen
-The screenshot couldn't be saved	Snímek obrazovky se nepodařilo uložit
+Screenshot not saved	Snímek obrazovky se nepodařilo uložit
 Starting	Spouštění
 Choosing OpenGL in Settings, Video and sound may help.	Může pomoci zvolit OpenGL v Nastavení, Obraz a zvuk.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Grafický ovladač tohoto počítače nenabízí OpenGL 3.\nMůže pomoci jeho aktualizace.
-The graphics card's driver crashed, and the game was opened again	Ovladač grafické karty selhal a hra byla znovu otevřena
-The graphics card's driver crashed, but the game goes on	Ovladač grafické karty selhal, ale hra běží dál
+Graphics driver crashed\nThe game was reopened	Ovladač grafiky spadl\nHra byla znovu otevřena
+Graphics driver crashed\nThe game goes on	Ovladač grafiky spadl\nHra pokračuje
 Paused	Pozastaveno
 Sound off	Zvuk vypnut
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Stiskněte tlačítko na ovladači nebo klávesu na klávesnici a uvidíte, která to je. Více jich může být stejný hráč.
@@ -395,13 +394,13 @@ This game needs BIOS files:	Tato hra potřebuje soubory BIOS:
 Put them in	Dejte je do
 This game couldn't be started:	Tuto hru se nepodařilo spustit:
 The core is missing: %1	Chybí jádro: %1
-The game's save couldn't be written!	Uloženou pozici hry se nepodařilo zapsat!
-The game's save isn't the autosave's: starting from the save	Uložená pozice hry nepatří k automatickému uložení: spouští se z uložené pozice
-The autosave kept crashing: loading an older one	Automatické uložení stále padalo: načítá se starší
-The autosave kept crashing: starting without it	Automatické uložení stále padalo: spouští se bez něj
-Continuing from your autosave	Pokračuje se z automatického uložení
+Game save couldn't be written	Uloženou pozici hry se nepodařilo zapsat
+Save and autosave don't match\nStarting from the save	Uložená pozice a automatické uložení se neshodují\nZačíná se z uložené pozice
+Autosave kept crashing\nLoading an older one	Automatické uložení stále padalo\nNačítá se starší
+Autosave kept crashing\nStarting without it	Automatické uložení stále padalo\nSpouští se bez něj
+Game restarted	Hra restartována
 Same as screen	Jako obrazovka
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Bez omezení se nečeká na obrazovku: menší zpoždění, ale obraz se může trhat. I zrychlení překročí 60. Projeví se po zavření a opětovném otevření hry.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Bez omezení se nečeká na obrazovku: menší zpoždění, ale obraz se může trhat. I zrychlení překročí 60. Projeví se po opětovném otevření hry.
 By position	Podle polohy
 Button icons	Ikony tlačítek
 Uncapped	Bez omezení

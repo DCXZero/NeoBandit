@@ -349,7 +349,7 @@ State slot for gamepads	Slot di stato per i controller
 State slot for %1	Slot di stato per %1
 Show in its folder	Mostra nella sua cartella
 It's saved first, and continues from here the next time.	Prima viene salvato, e la prossima volta riprende da qui.
-What you haven't saved will be lost.	Quello che non hai salvato andrà perso.
+Unsaved progress will be lost.	I progressi non salvati andranno persi.
 Close %1?	Chiudere %1?
 Getting your saves from Google Drive	Recupero dei salvataggi da Google Drive
 Waiting for Google Drive	In attesa di Google Drive
@@ -372,19 +372,18 @@ Add to %1	Aggiungi a %1
 Open in %1	Apri in %1
 The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Il driver della scheda grafica ha smesso di funzionare, quindi il gioco è stato chiuso.\nSe succede di nuovo, aggiorna il driver, o cambia ciò che disegna i giochi in Impostazioni, Video e audio.
 Saved state %1	Stato %1 salvato
-State not saved	Stato non salvato
 Loaded earlier autosave %1	Salvataggio automatico precedente %1 caricato
 Earlier autosave %1 can't be loaded	Impossibile caricare il salvataggio automatico precedente %1
 Loaded autosave	Salvataggio automatico caricato
 Loaded state %1	Stato %1 caricato
 State %1 can't be loaded	Impossibile caricare lo stato %1
 Screenshot saved	Screenshot salvato
-The screenshot couldn't be saved	Non è stato possibile salvare lo screenshot
+Screenshot not saved	Non è stato possibile salvare lo screenshot
 Starting	Avvio
 Choosing OpenGL in Settings, Video and sound may help.	Scegliere OpenGL in Impostazioni, Video e audio può aiutare.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Il driver grafico di questo computer non offre OpenGL 3.\nAggiornarlo può aiutare.
-The graphics card's driver crashed, and the game was opened again	Il driver della scheda grafica si è bloccato, e il gioco è stato riaperto
-The graphics card's driver crashed, but the game goes on	Il driver della scheda grafica si è bloccato, ma il gioco continua
+Graphics driver crashed\nThe game was reopened	Il driver grafico si è bloccato\nIl gioco è stato riaperto
+Graphics driver crashed\nThe game goes on	Il driver grafico si è bloccato\nIl gioco continua
 Paused	In pausa
 Sound off	Audio disattivato
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Premi un pulsante su un controller, o un tasto su una tastiera, per vedere qual è. Più di uno può essere lo stesso giocatore.
@@ -395,13 +394,13 @@ This game needs BIOS files:	Questo gioco richiede file BIOS:
 Put them in	Mettili in
 This game couldn't be started:	Non è stato possibile avviare questo gioco:
 The core is missing: %1	Manca il core: %1
-The game's save couldn't be written!	Non è stato possibile scrivere il salvataggio del gioco!
-The game's save isn't the autosave's: starting from the save	Il salvataggio del gioco non è quello del salvataggio automatico: si parte dal salvataggio
-The autosave kept crashing: loading an older one	Il salvataggio automatico continuava a bloccarsi: ne viene caricato uno precedente
-The autosave kept crashing: starting without it	Il salvataggio automatico continuava a bloccarsi: si parte senza
-Continuing from your autosave	Si riprende dal salvataggio automatico
+Game save couldn't be written	Non è stato possibile scrivere il salvataggio del gioco
+Save and autosave don't match\nStarting from the save	Il salvataggio e quello automatico non corrispondono\nSi parte dal salvataggio
+Autosave kept crashing\nLoading an older one	Il salvataggio automatico continuava a bloccarsi\nNe viene caricato uno precedente
+Autosave kept crashing\nStarting without it	Il salvataggio automatico continuava a bloccarsi\nSi parte senza
+Game restarted	Gioco riavviato
 Same as screen	Come lo schermo
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Illimitato non aspetta lo schermo: meno ritardo, ma l'immagine può spezzarsi. Anche l'avanzamento rapido supera 60. Si applica dopo aver chiuso e riaperto il gioco.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Illimitato non aspetta lo schermo: meno ritardo, ma l'immagine può spezzarsi. Anche l'avanzamento rapido supera 60. Si applica dopo aver riaperto il gioco.
 By position	Per posizione
 Button icons	Icone dei pulsanti
 Uncapped	Illimitato

@@ -349,7 +349,7 @@ State slot for gamepads	Miejsce stanu dla kontrolerów
 State slot for %1	Miejsce stanu dla %1
 Show in its folder	Pokaż w folderze
 It's saved first, and continues from here the next time.	Najpierw zostanie zapisana i następnym razem będzie kontynuowana stąd.
-What you haven't saved will be lost.	Niezapisany postęp zostanie utracony.
+Unsaved progress will be lost.	Niezapisany postęp zostanie utracony.
 Close %1?	Zamknąć: %1?
 Getting your saves from Google Drive	Pobieranie zapisów z Dysku Google
 Waiting for Google Drive	Oczekiwanie na Dysk Google
@@ -372,19 +372,18 @@ Add to %1	Dodaj do %1
 Open in %1	Otwórz w %1
 The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Sterownik karty graficznej przestał działać, więc gra została zamknięta.\nJeśli to się powtórzy, zaktualizuj sterownik albo zmień to, co rysuje gry, w Ustawieniach, Obraz i dźwięk.
 Saved state %1	Stan %1 zapisany
-State not saved	Stan nie został zapisany
 Loaded earlier autosave %1	Wcześniejszy autozapis %1 wczytany
 Earlier autosave %1 can't be loaded	Nie można wczytać wcześniejszego autozapisu %1
 Loaded autosave	Autozapis wczytany
 Loaded state %1	Stan %1 wczytany
 State %1 can't be loaded	Nie można wczytać stanu %1
 Screenshot saved	Zrzut ekranu zapisany
-The screenshot couldn't be saved	Nie udało się zapisać zrzutu ekranu
+Screenshot not saved	Nie udało się zapisać zrzutu ekranu
 Starting	Uruchamianie
 Choosing OpenGL in Settings, Video and sound may help.	Może pomóc wybranie OpenGL w Ustawieniach, Obraz i dźwięk.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Sterownik graficzny tego komputera nie obsługuje OpenGL 3.\nMoże pomóc jego aktualizacja.
-The graphics card's driver crashed, and the game was opened again	Sterownik karty graficznej uległ awarii i gra została otwarta ponownie
-The graphics card's driver crashed, but the game goes on	Sterownik karty graficznej uległ awarii, ale gra działa dalej
+Graphics driver crashed\nThe game was reopened	Sterownik grafiki uległ awarii\nGra została ponownie otwarta
+Graphics driver crashed\nThe game goes on	Sterownik grafiki uległ awarii\nGra działa dalej
 Paused	Pauza
 Sound off	Dźwięk wyłączony
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Naciśnij przycisk kontrolera lub klawisz klawiatury, aby zobaczyć, który to. Kilka może być tym samym graczem.
@@ -395,13 +394,13 @@ This game needs BIOS files:	Ta gra wymaga plików BIOS:
 Put them in	Umieść je w
 This game couldn't be started:	Nie udało się uruchomić tej gry:
 The core is missing: %1	Brakuje rdzenia: %1
-The game's save couldn't be written!	Nie udało się zapisać postępu gry na dysku!
-The game's save isn't the autosave's: starting from the save	Zapis gry nie pochodzi z autozapisu: uruchamianie od zapisu
-The autosave kept crashing: loading an older one	Autozapis ciągle powodował awarie: wczytywanie starszego
-The autosave kept crashing: starting without it	Autozapis ciągle powodował awarie: uruchamianie bez niego
-Continuing from your autosave	Kontynuacja od autozapisu
+Game save couldn't be written	Nie udało się zapisać postępu gry na dysku
+Save and autosave don't match\nStarting from the save	Zapis gry i autozapis nie pasują do siebie\nUruchamianie z zapisu gry
+Autosave kept crashing\nLoading an older one	Autozapis ciągle powodował awarie\nWczytywanie starszego
+Autosave kept crashing\nStarting without it	Autozapis ciągle powodował awarie\nUruchamianie bez niego
+Game restarted	Gra uruchomiona od nowa
 Same as screen	Jak ekran
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Bez limitu nie czeka na ekran: mniejsze opóźnienie, ale obraz może się rozrywać. Przyspieszenie też przekracza 60. Działa po zamknięciu i ponownym otwarciu gry.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Bez limitu nie czeka na ekran: mniejsze opóźnienie, ale obraz może się rozrywać. Przyspieszenie też przekracza 60. Działa po ponownym otwarciu gry.
 By position	Według położenia
 Button icons	Ikony przycisków
 Uncapped	Bez limitu

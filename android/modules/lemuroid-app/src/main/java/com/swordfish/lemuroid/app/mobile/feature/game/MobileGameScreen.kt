@@ -100,7 +100,7 @@ fun MobileGameScreen(
                 .collectAsState(null)
 
         val fastForwardButtonVisible = remember { viewModel.isFastForwardButtonVisible() }.collectAsState(false)
-        val fastForwardActive = viewModel.fastForwardActive.collectAsState()
+        val fastForwardSpeed = viewModel.fastForwardSpeed.collectAsState()
         val turboButtonVisible = remember { viewModel.isTurboButtonVisible() }.collectAsState(false)
         val turboButtons = viewModel.turboButtons.collectAsState()
         val buttonRemaps = viewModel.retroGameView.buttonRemapsFlow.collectAsState()
@@ -162,7 +162,7 @@ fun MobileGameScreen(
                 remaps = remember(remaps) { remaps.toRetroPadTargets() },
             )
         val activeButtons =
-            (if (fastForwardActive.value) TouchButtons.mask(TouchButtons.FAST_FORWARD) else 0) or
+            (if (fastForwardSpeed.value > 1) TouchButtons.mask(TouchButtons.FAST_FORWARD) else 0) or
                 (if (keypadShown.value) TouchButtons.mask(TouchButtons.KEYPAD) else 0)
 
         val touchControls = remember { mutableStateOf<TouchControlsView?>(null) }
@@ -224,6 +224,11 @@ fun MobileGameScreen(
                 detailed = framerateCounterMode.value == SettingsManager.FRAMERATE_DETAILED,
                 right = framerateRight.value,
             )
+        }
+
+        // The touch button for it lights up instead.
+        if (!touchControlsVisibleState.value || !fastForwardButtonVisible.value) {
+            FastForwardOverlay(fastForwardSpeed.value, right = !framerateRight.value)
         }
 
         GameMessageOverlay(viewModel, centered = touchControlsVisibleState.value)

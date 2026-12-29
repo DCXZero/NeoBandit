@@ -32,6 +32,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.game.BaseGameScreenViewModel
 import com.swordfish.lemuroid.app.shared.game.GameMessage
 import kotlinx.coroutines.delay
@@ -71,20 +72,37 @@ internal fun GameMessageOverlay(
             enter = fadeIn(tween(FADE_IN_MS)),
             exit = fadeOut(tween(FADE_OUT_MS)),
         ) {
-            last?.let { MessagePanel(it) }
+            last?.let { MessagePanel(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
         }
     }
 }
 
+/** The speed of fast-forward for as long as it's on, in the top corner that the FPS don't use. */
 @Composable
-private fun MessagePanel(message: GameMessage) {
+internal fun FastForwardOverlay(
+    speed: Int,
+    right: Boolean,
+) {
+    if (speed <= 1) return
+    Box(
+        modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.displayCutout).padding(8.dp),
+        contentAlignment = if (right) Alignment.TopEnd else Alignment.TopStart,
+    ) {
+        MessagePanel(GameMessage("x$speed", R.drawable.ic_menu_fast_forward))
+    }
+}
+
+@Composable
+private fun MessagePanel(
+    message: GameMessage,
+    modifier: Modifier = Modifier,
+) {
     Row(
         modifier =
-            Modifier
+            modifier
                 .widthIn(max = 480.dp)
                 .overlayPanel()
-                .padding(horizontal = 10.dp, vertical = 7.dp)
-                .semantics { liveRegion = LiveRegionMode.Polite },
+                .padding(horizontal = 10.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {

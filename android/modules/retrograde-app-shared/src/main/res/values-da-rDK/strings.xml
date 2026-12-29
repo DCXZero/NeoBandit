@@ -160,7 +160,7 @@
     <string name="value_psp_button_cross">✕ Kryds</string>
     <string name="value_psp_button_circle">○ Cirkel</string>
     <string name="setting_description_internal_resolution">Krævende!\nKræver en kraftig enhed!\nSpil kan blive langsommere, bruge mere batteri og overophede enheden.</string>
-    <string name="setting_description_demanding">Krævende!\nKræver en kraftig enhed!</string>
+    <string name="setting_description_demanding">Moderat påvirkning af ydeevnen\nKan gøre spil langsommere på svagere enheder.</string>
     <string name="value_resolution_native_240p">Original (240p)</string>
     <string name="value_resolution_native_272p">Original (272p)</string>
     <string name="value_resolution_native_480p">Original (480p)</string>

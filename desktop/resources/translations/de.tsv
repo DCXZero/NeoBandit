@@ -349,7 +349,7 @@ State slot for gamepads	Zustandsplatz für Gamepads
 State slot for %1	Zustandsplatz für %1
 Show in its folder	Im Ordner anzeigen
 It's saved first, and continues from here the next time.	Es wird vorher gespeichert und geht nächstes Mal hier weiter.
-What you haven't saved will be lost.	Was du nicht gespeichert hast, geht verloren.
+Unsaved progress will be lost.	Nicht gespeicherter Fortschritt geht verloren.
 Close %1?	%1 schließen?
 Getting your saves from Google Drive	Deine Spielstände werden von Google Drive geholt
 Waiting for Google Drive	Warten auf Google Drive
@@ -372,19 +372,18 @@ Add to %1	Zu %1 hinzufügen
 Open in %1	In %1 öffnen
 The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Der Treiber der Grafikkarte funktioniert nicht mehr, daher wurde das Spiel geschlossen.\nWenn das wieder passiert, aktualisiere den Treiber oder ändere unter Einstellungen, Video und Ton, was die Spiele zeichnet.
 Saved state %1	Zustand %1 gespeichert
-State not saved	Zustand nicht gespeichert
 Loaded earlier autosave %1	Früherer Autosave %1 geladen
 Earlier autosave %1 can't be loaded	Früherer Autosave %1 kann nicht geladen werden
 Loaded autosave	Autosave geladen
 Loaded state %1	Zustand %1 geladen
 State %1 can't be loaded	Zustand %1 kann nicht geladen werden
 Screenshot saved	Screenshot gespeichert
-The screenshot couldn't be saved	Der Screenshot konnte nicht gespeichert werden
+Screenshot not saved	Der Screenshot konnte nicht gespeichert werden
 Starting	Wird gestartet
 Choosing OpenGL in Settings, Video and sound may help.	OpenGL unter Einstellungen, Video und Ton zu wählen, kann helfen.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Der Grafiktreiber dieses Computers bietet kein OpenGL 3.\nEin Update des Treibers kann helfen.
-The graphics card's driver crashed, and the game was opened again	Der Treiber der Grafikkarte ist abgestürzt, und das Spiel wurde wieder geöffnet
-The graphics card's driver crashed, but the game goes on	Der Treiber der Grafikkarte ist abgestürzt, aber das Spiel geht weiter
+Graphics driver crashed\nThe game was reopened	Grafiktreiber abgestürzt\nDas Spiel wurde neu geöffnet
+Graphics driver crashed\nThe game goes on	Grafiktreiber abgestürzt\nDas Spiel läuft weiter
 Paused	Pausiert
 Sound off	Ton aus
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Drücke eine Taste auf einem Gamepad oder einer Tastatur, um zu sehen, welche es ist. Mehrere können derselbe Spieler sein.
@@ -395,13 +394,13 @@ This game needs BIOS files:	Dieses Spiel braucht BIOS-Dateien:
 Put them in	Lege sie in
 This game couldn't be started:	Dieses Spiel konnte nicht gestartet werden:
 The core is missing: %1	Der Core fehlt: %1
-The game's save couldn't be written!	Der Spielstand konnte nicht geschrieben werden!
-The game's save isn't the autosave's: starting from the save	Der Spielstand passt nicht zum Autosave: Start vom Spielstand
-The autosave kept crashing: loading an older one	Der Autosave stürzte immer wieder ab: Ein älterer wird geladen
-The autosave kept crashing: starting without it	Der Autosave stürzte immer wieder ab: Start ohne ihn
-Continuing from your autosave	Weiter von deinem Autosave
+Game save couldn't be written	Der Spielstand konnte nicht geschrieben werden
+Save and autosave don't match\nStarting from the save	Spielstand und Autosave passen nicht zusammen\nStart vom Spielstand
+Autosave kept crashing\nLoading an older one	Der Autosave stürzte immer wieder ab\nEin älterer wird geladen
+Autosave kept crashing\nStarting without it	Der Autosave stürzte immer wieder ab\nStart ohne ihn
+Game restarted	Spiel neu gestartet
 Same as screen	Wie der Bildschirm
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Unbegrenzt wartet nicht auf den Bildschirm: weniger Verzögerung, aber das Bild kann zerreißen. Auch der Schnelllauf geht über 60. Wirkt erst, nachdem das Spiel geschlossen und wieder geöffnet wurde.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Unbegrenzt wartet nicht auf den Bildschirm: weniger Verzögerung, aber das Bild kann zerreißen. Auch der Schnelllauf geht über 60. Wirkt nach erneutem Öffnen des Spiels.
 By position	Nach Position
 Button icons	Tastensymbole
 Uncapped	Unbegrenzt

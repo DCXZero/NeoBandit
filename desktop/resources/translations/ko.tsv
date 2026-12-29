@@ -349,7 +349,7 @@ State slot for gamepads	컨트롤러용 상태 슬롯
 State slot for %1	%1용 상태 슬롯
 Show in its folder	폴더에서 보기
 It's saved first, and continues from here the next time.	먼저 저장되며, 다음에 여기서 이어집니다.
-What you haven't saved will be lost.	저장하지 않은 것은 사라집니다.
+Unsaved progress will be lost.	저장하지 않은 진행 상황은 사라집니다.
 Close %1?	%1을(를) 닫을까요?
 Getting your saves from Google Drive	Google Drive에서 세이브를 가져오는 중
 Waiting for Google Drive	Google Drive를 기다리는 중
@@ -372,19 +372,18 @@ Add to %1	%1에 추가
 Open in %1	%1에서 열기
 The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	그래픽 카드 드라이버가 작동을 멈춰 게임을 닫았습니다.\n다시 발생하면 드라이버를 업데이트하거나 설정의 화면 및 소리에서 게임을 그리는 방식을 바꾸세요.
 Saved state %1	상태 %1 저장됨
-State not saved	상태가 저장되지 않음
 Loaded earlier autosave %1	이전 자동 저장 %1 불러옴
 Earlier autosave %1 can't be loaded	이전 자동 저장 %1을(를) 불러올 수 없음
 Loaded autosave	자동 저장 불러옴
 Loaded state %1	상태 %1 불러옴
 State %1 can't be loaded	상태 %1을(를) 불러올 수 없음
 Screenshot saved	스크린샷 저장됨
-The screenshot couldn't be saved	스크린샷을 저장하지 못했습니다
+Screenshot not saved	스크린샷을 저장하지 못했습니다
 Starting	시작 중
 Choosing OpenGL in Settings, Video and sound may help.	설정의 화면 및 소리에서 OpenGL을 선택하면 도움이 될 수 있습니다.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	이 컴퓨터의 그래픽 드라이버는 OpenGL 3을 지원하지 않습니다.\n드라이버를 업데이트하면 도움이 될 수 있습니다.
-The graphics card's driver crashed, and the game was opened again	그래픽 카드 드라이버가 중단되어 게임을 다시 열었습니다
-The graphics card's driver crashed, but the game goes on	그래픽 카드 드라이버가 중단되었지만 게임은 계속됩니다
+Graphics driver crashed\nThe game was reopened	그래픽 드라이버가 중단됨\n게임을 다시 열었습니다
+Graphics driver crashed\nThe game goes on	그래픽 드라이버가 중단됨\n게임은 계속됩니다
 Paused	일시정지됨
 Sound off	소리 꺼짐
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	컨트롤러의 버튼이나 키보드의 키를 누르면 어느 것인지 표시됩니다. 여러 개가 같은 플레이어일 수 있습니다.
@@ -395,13 +394,13 @@ This game needs BIOS files:	이 게임에는 BIOS 파일이 필요합니다:
 Put them in	넣을 위치:
 This game couldn't be started:	이 게임을 시작하지 못했습니다:
 The core is missing: %1	코어가 없습니다: %1
-The game's save couldn't be written!	게임의 세이브를 쓰지 못했습니다!
-The game's save isn't the autosave's: starting from the save	게임의 세이브가 자동 저장과 다릅니다: 세이브에서 시작
-The autosave kept crashing: loading an older one	자동 저장이 계속 중단됨: 더 오래된 것을 불러옴
-The autosave kept crashing: starting without it	자동 저장이 계속 중단됨: 자동 저장 없이 시작
-Continuing from your autosave	자동 저장에서 이어서 시작
+Game save couldn't be written	게임의 세이브를 쓰지 못했습니다
+Save and autosave don't match\nStarting from the save	세이브와 자동 저장이 일치하지 않음\n세이브에서 시작
+Autosave kept crashing\nLoading an older one	자동 저장이 계속 중단됨\n더 오래된 것을 불러옴
+Autosave kept crashing\nStarting without it	자동 저장이 계속 중단됨\n자동 저장 없이 시작
+Game restarted	게임을 다시 시작함
 Same as screen	화면과 같게
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	제한 없음은 화면을 기다리지 않습니다. 지연은 줄지만 화면이 찢어져 보일 수 있습니다. 빨리 감기도 60을 넘습니다. 게임을 닫았다가 다시 열면 적용됩니다.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	제한 없음은 화면을 기다리지 않습니다. 지연은 줄지만 화면이 찢어져 보일 수 있습니다. 빨리 감기도 60을 넘습니다. 게임을 다시 열면 적용됩니다.
 By position	위치로 표시
 Button icons	버튼 아이콘
 Uncapped	제한 없음

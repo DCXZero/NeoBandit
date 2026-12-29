@@ -38,6 +38,9 @@ fun TVGameScreen(viewModel: BaseGameScreenViewModel) {
     }
 
     com.swordfish.lemuroid.app.mobile.feature.game
+        .FastForwardOverlay(viewModel.fastForwardSpeed.collectAsState().value, right = !framerateRight.value)
+
+    com.swordfish.lemuroid.app.mobile.feature.game
         .GameMessageOverlay(viewModel, centered = false)
 
     val isLoading =

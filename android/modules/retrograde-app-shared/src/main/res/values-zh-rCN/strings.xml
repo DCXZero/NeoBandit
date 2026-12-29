@@ -160,7 +160,7 @@
     <string name="value_psp_button_cross">✕ 叉</string>
     <string name="value_psp_button_circle">○ 圈</string>
     <string name="setting_description_internal_resolution">高负载！\n需要性能强的设备！\n游戏可能变慢、更耗电并导致设备过热。</string>
-    <string name="setting_description_demanding">高负载！\n需要性能强的设备！</string>
+    <string name="setting_description_demanding">中等性能影响\n在性能较弱的设备上可能会使游戏变慢。</string>
     <string name="value_resolution_native_240p">原生 (240p)</string>
     <string name="value_resolution_native_272p">原生 (272p)</string>
     <string name="value_resolution_native_480p">原生 (480p)</string>

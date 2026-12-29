@@ -40,7 +40,7 @@ inline constexpr const char* REOPEN = "core_settings_applies_after_reopening";
 
 inline constexpr const char* NATIVE_NOTE = later("Cores that only have OpenGL use the card that the system chooses.");
 
-inline constexpr const char* UNCAPPED_NOTE = later("Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.");
+inline constexpr const char* UNCAPPED_NOTE = later("Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.");
 
 /** A core's setting that can be changed. */
 struct CoreSetting {

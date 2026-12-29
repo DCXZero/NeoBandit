@@ -308,7 +308,7 @@ void Player::loadState(int slot) {
         runOnce = loaded;
         if (loaded) tellDisks();
         const auto text = before > 0 ? tl(loaded ? "Loaded earlier autosave %1" : "Earlier autosave %1 can't be loaded").arg(before)
-                        : automatic ? tl(loaded ? "Loaded autosave" : "The autosave couldn't be loaded")
+                        : automatic ? tl(loaded ? "Loaded autosave" : "Autosave couldn't be loaded")
                                     : tl(loaded ? "Loaded state %1" : "State %1 can't be loaded").arg(slot + 1);
         show({loaded ? "load" : "warning", text.toStdString(), !loaded});
     });
@@ -333,7 +333,7 @@ void Player::saveScreenshot() {
         name += QDateTime::currentDateTime().toString(" yyyy-MM-dd HH-mm-ss-zzz");
         writers.start([this, image = picture(), folder = QString::fromStdString(play.screenshots), name] {
             QDir().mkpath(folder);
-            tell(image.save(folder + '/' + name + ".png") ? Notice {"camera", tls("Screenshot saved")} : Notice {"warning", tls("The screenshot couldn't be saved"), true});
+            tell(image.save(folder + '/' + name + ".png") ? Notice {"camera", tls("Screenshot saved")} : Notice {"warning", tls("Screenshot not saved"), true});
         });
     });
 }
@@ -345,7 +345,7 @@ void Player::reset() {
         if (!cheats.empty()) sendCheats();
         runOnce = true;
     });
-    tell({"reset", tls("Restart")});
+    tell({"reset", tls("Game restarted")});
 }
 
 void Player::tell(Notice notice) {
@@ -831,7 +831,7 @@ void Player::recoverGraphics() {
         play.autoSave.onExit = choice;
         if (!session) return;
         session->setAutoSave(play.autoSave);
-        crashNews = tls("The graphics card's driver crashed, and the game was opened again");
+        crashNews = tls("Graphics driver crashed\nThe game was reopened");
         return show({"warning", crashNews, true});
     }
     if (!again) {
@@ -859,7 +859,7 @@ void Player::recoverGraphics() {
     framesTimed = 0;
     // The picture went with the driver: a paused game needs another one.
     if (paused) runOnce = redraw = true;
-    show({"warning", tls("The graphics card's driver crashed, but the game goes on"), true});
+    show({"warning", tls("Graphics driver crashed\nThe game goes on"), true});
 }
 
 void Player::forgetTexts() {
@@ -944,7 +944,7 @@ void Player::drawFrame() {
     }
     for (auto news : {controls->takeMessage(), session->takeMessage()}) {
         if (news.text.empty()) continue;
-        if (!crashNews.empty()) news.text = std::exchange(crashNews, {}) + ".\n" + news.text;
+        if (!crashNews.empty()) news.text = std::exchange(crashNews, {}) + "\n" + news.text;
         show(std::move(news));
     }
     engine().handleRumbleUpdates([this](int player, float weak, float strong) { controls->rumble(player, weak * play.rumble, strong * play.rumble); });
@@ -958,7 +958,8 @@ void Player::drawTexts() {
     const auto now = steady_clock::now();
     message.ends(now);
     keysHint.ends(now);
-    touchControls->draw(graphics, fastLocked);
+    const bool fast = (fastHeld || fastLocked) && session->game().system->fastForwardSupport;
+    touchControls->draw(graphics, fast);
     const bool menu = bigScreenShown();
     if (paused && !menu && !lit) {
         shade.darken(graphics, 0.7f, width, height);
@@ -977,7 +978,8 @@ void Player::drawTexts() {
     // For as long as they're on, one under another in the corner that the FPS don't use.
     const auto corner = play.fpsOnRight ? Overlay::Place::TopLeft : Overlay::Place::TopRight;
     int below = 0;
-    if ((fastHeld || fastLocked) && session->game().system->fastForwardSupport) {
+    // The button for it says so already.
+    if (fast && !touchControls->showsFastForward()) {
         below = speedText.draw(graphics, {"fast", "x" + std::to_string(play.fastForwardSpeed)}, corner, width, height);
     }
     if (play.muted) mutedText.draw(graphics, {"mute", tls("Sound off")}, corner, width, height, 1, below);

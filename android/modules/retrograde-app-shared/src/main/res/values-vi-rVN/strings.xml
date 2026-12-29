@@ -143,7 +143,7 @@
     <string name="value_psp_button_cross">✕ Chéo</string>
     <string name="value_psp_button_circle">○ Tròn</string>
     <string name="setting_description_internal_resolution">Nặng!\nCần thiết bị mạnh!\nTrò chơi có thể chậm lại, tốn pin hơn và làm thiết bị quá nóng.</string>
-    <string name="setting_description_demanding">Nặng!\nCần thiết bị mạnh!</string>
+    <string name="setting_description_demanding">Ảnh hưởng hiệu năng ở mức vừa\nCó thể làm chậm trò chơi trên thiết bị yếu hơn.</string>
     <string name="value_resolution_native_240p">Gốc (240p)</string>
     <string name="value_resolution_native_272p">Gốc (272p)</string>
     <string name="value_resolution_native_480p">Gốc (480p)</string>

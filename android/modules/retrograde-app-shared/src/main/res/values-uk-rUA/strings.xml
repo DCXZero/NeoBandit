@@ -160,7 +160,7 @@
     <string name="value_psp_button_cross">✕ Хрестик</string>
     <string name="value_psp_button_circle">○ Коло</string>
     <string name="setting_description_internal_resolution">Вимогливо!\nПотрібен потужний пристрій!\nІгри можуть сповільнюватися, більше витрачати батарею й перегрівати пристрій.</string>
-    <string name="setting_description_demanding">Вимогливо!\nПотрібен потужний пристрій!</string>
+    <string name="setting_description_demanding">Помірний вплив на продуктивність\nМоже сповільнити ігри на слабших пристроях.</string>
     <string name="value_resolution_native_240p">Рідна (240p)</string>
     <string name="value_resolution_native_272p">Рідна (272p)</string>
     <string name="value_resolution_native_480p">Рідна (480p)</string>

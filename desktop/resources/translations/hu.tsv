@@ -349,7 +349,7 @@ State slot for gamepads	Állapothely kontrollerekhez
 State slot for %1	Állapothely ehhez: %1
 Show in its folder	Megjelenítés a mappájában
 It's saved first, and continues from here the next time.	Előbb menti, és legközelebb innen folytatódik.
-What you haven't saved will be lost.	Amit nem mentettél, elvész.
+Unsaved progress will be lost.	A nem mentett haladás elvész.
 Close %1?	Bezárod: %1?
 Getting your saves from Google Drive	Mentések lekérése a Google Drive-ról
 Waiting for Google Drive	Várakozás a Google Drive-ra
@@ -372,19 +372,18 @@ Add to %1	Hozzáadás ehhez: %1
 Open in %1	Megnyitás ezzel: %1
 The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	A videokártya illesztőprogramja leállt, ezért a játék bezárult.\nHa ismét előfordul, frissítsd az illesztőprogramot, vagy módosítsd a játékok kirajzolásának módját itt: Beállítások, Kép és hang.
 Saved state %1	%1. állapot mentve
-State not saved	Az állapot nincs mentve
 Loaded earlier autosave %1	%1. korábbi automatikus mentés betöltve
 Earlier autosave %1 can't be loaded	A(z) %1. korábbi automatikus mentés nem tölthető be
 Loaded autosave	Automatikus mentés betöltve
 Loaded state %1	%1. állapot betöltve
 State %1 can't be loaded	A(z) %1. állapot nem tölthető be
 Screenshot saved	Képernyőkép mentve
-The screenshot couldn't be saved	A képernyőképet nem sikerült menteni
+Screenshot not saved	A képernyőképet nem sikerült menteni
 Starting	Indítás
 Choosing OpenGL in Settings, Video and sound may help.	Segíthet, ha az OpenGL-t választod itt: Beállítások, Kép és hang.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	A számítógép grafikus illesztőprogramja nem támogatja az OpenGL 3-at.\nA frissítése segíthet.
-The graphics card's driver crashed, and the game was opened again	A videokártya illesztőprogramja összeomlott, a játék újra megnyílt
-The graphics card's driver crashed, but the game goes on	A videokártya illesztőprogramja összeomlott, de a játék folytatódik
+Graphics driver crashed\nThe game was reopened	A grafikus illesztőprogram összeomlott\nA játék újra megnyílt
+Graphics driver crashed\nThe game goes on	A grafikus illesztőprogram összeomlott\nA játék folytatódik
 Paused	Szüneteltetve
 Sound off	Hang ki
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Nyomj meg egy gombot egy kontrolleren vagy billentyűzeten, hogy lásd, melyik az. Több is lehet ugyanaz a játékos.
@@ -395,13 +394,13 @@ This game needs BIOS files:	Ehhez a játékhoz BIOS-fájlok kellenek:
 Put them in	Tedd őket ide:
 This game couldn't be started:	Ezt a játékot nem sikerült elindítani:
 The core is missing: %1	Hiányzik a mag: %1
-The game's save couldn't be written!	A játék mentését nem sikerült kiírni!
-The game's save isn't the autosave's: starting from the save	A játék mentése nem az automatikus mentésé: indítás a mentésből
-The autosave kept crashing: loading an older one	Az automatikus mentés folyton összeomlott: egy régebbi betöltése
-The autosave kept crashing: starting without it	Az automatikus mentés folyton összeomlott: indítás nélküle
-Continuing from your autosave	Folytatás az automatikus mentésből
+Game save couldn't be written	A játék mentését nem sikerült kiírni
+Save and autosave don't match\nStarting from the save	A mentés és az automatikus mentés nem egyezik\nIndítás a mentésből
+Autosave kept crashing\nLoading an older one	Az automatikus mentés folyton összeomlott\nEgy régebbi betöltése
+Autosave kept crashing\nStarting without it	Az automatikus mentés folyton összeomlott\nIndítás nélküle
+Game restarted	Játék újraindítva
 Same as screen	Mint a képernyő
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	A korlátlan nem vár a képernyőre: kisebb késés, de a kép széttörhet. A gyorsítás is 60 fölé megy. A játék bezárása és újbóli megnyitása után lép életbe.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	A korlátlan nem vár a képernyőre: kisebb késés, de a kép széttörhet. A gyorsítás is 60 fölé megy. A játék újbóli megnyitása után lép életbe.
 By position	Elhelyezkedés szerint
 Button icons	Gombikonok
 Uncapped	Korlátlan

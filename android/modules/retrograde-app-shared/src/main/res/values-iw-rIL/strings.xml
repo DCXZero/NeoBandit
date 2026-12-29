@@ -146,7 +146,7 @@
     <string name="value_psp_button_cross">✕ איקס</string>
     <string name="value_psp_button_circle">○ עיגול</string>
     <string name="setting_description_internal_resolution">תובעני!\nדורש מכשיר חזק!\nמשחקים עלולים להאט, לצרוך יותר סוללה ולחמם את המכשיר.</string>
-    <string name="setting_description_demanding">תובעני!\nדורש מכשיר חזק!</string>
+    <string name="setting_description_demanding">השפעה בינונית על הביצועים\nעלול להאט משחקים במכשירים חלשים יותר.</string>
     <string name="value_resolution_native_240p">מקורית (240p)</string>
     <string name="value_resolution_native_272p">מקורית (272p)</string>
     <string name="value_resolution_native_480p">מקורית (480p)</string>

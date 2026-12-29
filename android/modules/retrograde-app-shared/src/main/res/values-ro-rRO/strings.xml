@@ -160,7 +160,7 @@
     <string name="value_psp_button_cross">✕ Cruce</string>
     <string name="value_psp_button_circle">○ Cerc</string>
     <string name="setting_description_internal_resolution">Solicitant!\nNecesită un dispozitiv puternic!\nJocurile pot încetini, consuma mai multă baterie și supraîncălzi dispozitivul.</string>
-    <string name="setting_description_demanding">Solicitant!\nNecesită un dispozitiv puternic!</string>
+    <string name="setting_description_demanding">Impact moderat asupra performanței\nPoate încetini jocurile pe dispozitive mai slabe.</string>
     <string name="value_resolution_native_240p">Nativă (240p)</string>
     <string name="value_resolution_native_272p">Nativă (272p)</string>
     <string name="value_resolution_native_480p">Nativă (480p)</string>

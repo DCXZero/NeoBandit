@@ -349,7 +349,7 @@ State slot for gamepads	Lägesplats för handkontroller
 State slot for %1	Lägesplats för %1
 Show in its folder	Visa i mappen
 It's saved first, and continues from here the next time.	Det sparas först, och fortsätter härifrån nästa gång.
-What you haven't saved will be lost.	Det du inte har sparat går förlorat.
+Unsaved progress will be lost.	Osparade framsteg går förlorade.
 Close %1?	Stänga %1?
 Getting your saves from Google Drive	Hämtar dina sparningar från Google Drive
 Waiting for Google Drive	Väntar på Google Drive
@@ -372,19 +372,18 @@ Add to %1	Lägg till i %1
 Open in %1	Öppna i %1
 The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Grafikkortets drivrutin slutade fungera, så spelet stängdes.\nOm det händer igen, uppdatera drivrutinen, eller ändra vad som ritar spelen i Inställningar, Bild och ljud.
 Saved state %1	Läge %1 sparat
-State not saved	Läget sparades inte
 Loaded earlier autosave %1	Tidigare autosparning %1 laddad
 Earlier autosave %1 can't be loaded	Tidigare autosparning %1 kan inte laddas
 Loaded autosave	Autosparning laddad
 Loaded state %1	Läge %1 laddat
 State %1 can't be loaded	Läge %1 kan inte laddas
 Screenshot saved	Skärmbild sparad
-The screenshot couldn't be saved	Skärmbilden kunde inte sparas
+Screenshot not saved	Skärmbilden kunde inte sparas
 Starting	Startar
 Choosing OpenGL in Settings, Video and sound may help.	Att välja OpenGL i Inställningar, Bild och ljud kan hjälpa.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Den här datorns grafikdrivrutin har inte OpenGL 3.\nAtt uppdatera drivrutinen kan hjälpa.
-The graphics card's driver crashed, and the game was opened again	Grafikkortets drivrutin kraschade, och spelet öppnades igen
-The graphics card's driver crashed, but the game goes on	Grafikkortets drivrutin kraschade, men spelet fortsätter
+Graphics driver crashed\nThe game was reopened	Grafikdrivrutinen kraschade\nSpelet öppnades igen
+Graphics driver crashed\nThe game goes on	Grafikdrivrutinen kraschade\nSpelet fortsätter
 Paused	Pausat
 Sound off	Ljud av
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Tryck på en knapp på en handkontroll, eller en tangent på ett tangentbord, för att se vilken det är. Flera kan vara samma spelare.
@@ -395,13 +394,13 @@ This game needs BIOS files:	Det här spelet behöver BIOS-filer:
 Put them in	Lägg dem i
 This game couldn't be started:	Det här spelet kunde inte startas:
 The core is missing: %1	Coren saknas: %1
-The game's save couldn't be written!	Spelets sparning kunde inte skrivas!
-The game's save isn't the autosave's: starting from the save	Spelets sparning är inte autosparningens: startar från sparningen
-The autosave kept crashing: loading an older one	Autosparningen kraschade hela tiden: laddar en äldre
-The autosave kept crashing: starting without it	Autosparningen kraschade hela tiden: startar utan den
-Continuing from your autosave	Fortsätter från din autosparning
+Game save couldn't be written	Spelets sparning kunde inte skrivas
+Save and autosave don't match\nStarting from the save	Sparningen och autosparningen stämmer inte överens\nStartar från sparningen
+Autosave kept crashing\nLoading an older one	Autosparningen kraschade hela tiden\nLaddar en äldre
+Autosave kept crashing\nStarting without it	Autosparningen kraschade hela tiden\nStartar utan den
+Game restarted	Spelet har startats om
 Same as screen	Samma som skärmen
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Obegränsat väntar inte på skärmen: mindre fördröjning, men bilden kan rivas. Snabbspolning går också över 60. Gäller när spelet har stängts och öppnats igen.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Obegränsat väntar inte på skärmen: mindre fördröjning, men bilden kan rivas. Snabbspolning går också över 60. Gäller när spelet har öppnats igen.
 By position	Efter placering
 Button icons	Knappikoner
 Uncapped	Obegränsat

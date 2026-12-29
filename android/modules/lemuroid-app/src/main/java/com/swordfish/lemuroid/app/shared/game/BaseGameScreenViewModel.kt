@@ -388,10 +388,10 @@ class BaseGameScreenViewModel(
     /** Total (frames run by the core, new pictures shown) since the game started. */
     fun getFrameCounters(): LongArray? = retroGameView.retroGameView?.getFrameCounters()
 
-    private val fastForwardActiveState = MutableStateFlow(false)
+    private val fastForwardSpeedState = MutableStateFlow(1)
 
-    /** Whether fast-forward is on, for the on-screen button's look. */
-    val fastForwardActive: StateFlow<Boolean> = fastForwardActiveState
+    /** The speed of fast-forward while it's on, 1 while it's off. */
+    val fastForwardSpeed: StateFlow<Int> = fastForwardSpeedState
 
     /** Applies the display filter / HD mode settings again, e.g. after changing them in the game menu. */
     fun refreshShader() {
@@ -442,7 +442,7 @@ class BaseGameScreenViewModel(
                 frameSpeed = speed
                 audioVolume = volume
             }
-            fastForwardActiveState.value = enabled
+            fastForwardSpeedState.value = speed
         }
     }
 

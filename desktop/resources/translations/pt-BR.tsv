@@ -349,7 +349,7 @@ State slot for gamepads	Slot de estado para controles
 State slot for %1	Slot de estado para %1
 Show in its folder	Mostrar na pasta
 It's saved first, and continues from here the next time.	Ele é salvo antes, e continua daqui na próxima vez.
-What you haven't saved will be lost.	O que você não salvou será perdido.
+Unsaved progress will be lost.	O progresso não salvo será perdido.
 Close %1?	Fechar %1?
 Getting your saves from Google Drive	Buscando seus saves no Google Drive
 Waiting for Google Drive	Aguardando o Google Drive
@@ -372,19 +372,18 @@ Add to %1	Adicionar a %1
 Open in %1	Abrir no %1
 The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	O driver da placa de vídeo parou de funcionar, então o jogo foi fechado.\nSe acontecer de novo, atualize o driver, ou mude o que desenha os jogos em Configurações, Vídeo e som.
 Saved state %1	Estado %1 salvo
-State not saved	Estado não salvo
 Loaded earlier autosave %1	Salvamento automático anterior %1 carregado
 Earlier autosave %1 can't be loaded	O salvamento automático anterior %1 não pode ser carregado
 Loaded autosave	Salvamento automático carregado
 Loaded state %1	Estado %1 carregado
 State %1 can't be loaded	O estado %1 não pode ser carregado
 Screenshot saved	Captura salva
-The screenshot couldn't be saved	A captura não pôde ser salva
+Screenshot not saved	A captura não pôde ser salva
 Starting	Iniciando
 Choosing OpenGL in Settings, Video and sound may help.	Escolher OpenGL em Configurações, Vídeo e som, pode ajudar.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	O driver de vídeo deste computador não oferece OpenGL 3.\nAtualizar o driver pode ajudar.
-The graphics card's driver crashed, and the game was opened again	O driver da placa de vídeo falhou, e o jogo foi aberto de novo
-The graphics card's driver crashed, but the game goes on	O driver da placa de vídeo falhou, mas o jogo continua
+Graphics driver crashed\nThe game was reopened	O driver de vídeo travou\nO jogo foi reaberto
+Graphics driver crashed\nThe game goes on	O driver de vídeo travou\nO jogo continua
 Paused	Pausado
 Sound off	Som desligado
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Pressione um botão em um controle, ou uma tecla em um teclado, para ver qual é. Vários podem ser o mesmo jogador.
@@ -395,13 +394,13 @@ This game needs BIOS files:	Este jogo precisa de arquivos de BIOS:
 Put them in	Coloque-os em
 This game couldn't be started:	Este jogo não pôde ser iniciado:
 The core is missing: %1	Falta o núcleo: %1
-The game's save couldn't be written!	O save do jogo não pôde ser gravado!
-The game's save isn't the autosave's: starting from the save	O save do jogo não é o do salvamento automático: começando pelo save
-The autosave kept crashing: loading an older one	O salvamento automático travava sempre: carregando um mais antigo
-The autosave kept crashing: starting without it	O salvamento automático travava sempre: começando sem ele
-Continuing from your autosave	Continuando do seu salvamento automático
+Game save couldn't be written	O save do jogo não pôde ser gravado
+Save and autosave don't match\nStarting from the save	O save e o salvamento automático não coincidem\nComeçando do save
+Autosave kept crashing\nLoading an older one	O salvamento automático travava sempre\nCarregando um mais antigo
+Autosave kept crashing\nStarting without it	O salvamento automático travava sempre\nComeçando sem ele
+Game restarted	Jogo reiniciado
 Same as screen	Igual à tela
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Sem limite não espera a tela: menos atraso, mas a imagem pode se partir. O avanço rápido também passa de 60. Vale depois de fechar e abrir o jogo de novo.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Sem limite não espera a tela: menos atraso, mas a imagem pode se partir. O avanço rápido também passa de 60. Vale depois de abrir o jogo de novo.
 By position	Por posição
 Button icons	Ícones dos botões
 Uncapped	Sem limite

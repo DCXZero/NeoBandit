@@ -349,7 +349,7 @@ State slot for gamepads	Hurtiglagerplass for håndkontroller
 State slot for %1	Hurtiglagerplass for %1
 Show in its folder	Vis i mappen
 It's saved first, and continues from here the next time.	Det lagres først, og fortsetter herfra neste gang.
-What you haven't saved will be lost.	Det du ikke har lagret, går tapt.
+Unsaved progress will be lost.	Fremgang som ikke er lagret, går tapt.
 Close %1?	Lukke %1?
 Getting your saves from Google Drive	Henter lagringene dine fra Google Drive
 Waiting for Google Drive	Venter på Google Drive
@@ -372,19 +372,18 @@ Add to %1	Legg til i %1
 Open in %1	Åpne i %1
 The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Driveren til grafikkortet sluttet å virke, så spillet ble lukket.\nHvis det skjer igjen, oppdater driveren, eller endre hva som tegner spillene i Innstillinger, Bilde og lyd.
 Saved state %1	Hurtiglager %1 lagret
-State not saved	Hurtiglageret ble ikke lagret
 Loaded earlier autosave %1	Tidligere autolagring %1 lastet inn
 Earlier autosave %1 can't be loaded	Tidligere autolagring %1 kan ikke lastes inn
 Loaded autosave	Autolagring lastet inn
 Loaded state %1	Hurtiglager %1 lastet inn
 State %1 can't be loaded	Hurtiglager %1 kan ikke lastes inn
 Screenshot saved	Skjermbilde lagret
-The screenshot couldn't be saved	Skjermbildet kunne ikke lagres
+Screenshot not saved	Skjermbildet kunne ikke lagres
 Starting	Starter
 Choosing OpenGL in Settings, Video and sound may help.	Det kan hjelpe å velge OpenGL i Innstillinger, Bilde og lyd.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Grafikkdriveren på denne datamaskinen tilbyr ikke OpenGL 3.\nDet kan hjelpe å oppdatere driveren.
-The graphics card's driver crashed, and the game was opened again	Driveren til grafikkortet krasjet, og spillet ble åpnet igjen
-The graphics card's driver crashed, but the game goes on	Driveren til grafikkortet krasjet, men spillet fortsetter
+Graphics driver crashed\nThe game was reopened	Grafikkdriveren krasjet\nSpillet ble åpnet på nytt
+Graphics driver crashed\nThe game goes on	Grafikkdriveren krasjet\nSpillet fortsetter
 Paused	På pause
 Sound off	Lyd av
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Trykk på en knapp på en håndkontroll, eller en tast på et tastatur, for å se hvilken det er. Flere kan være samme spiller.
@@ -395,13 +394,13 @@ This game needs BIOS files:	Dette spillet trenger BIOS-filer:
 Put them in	Legg dem i
 This game couldn't be started:	Dette spillet kunne ikke startes:
 The core is missing: %1	Coren mangler: %1
-The game's save couldn't be written!	Spillets lagring kunne ikke skrives!
-The game's save isn't the autosave's: starting from the save	Spillets lagring er ikke autolagringens: starter fra lagringen
-The autosave kept crashing: loading an older one	Autolagringen krasjet hele tiden: laster inn en eldre
-The autosave kept crashing: starting without it	Autolagringen krasjet hele tiden: starter uten den
-Continuing from your autosave	Fortsetter fra autolagringen din
+Game save couldn't be written	Spillets lagring kunne ikke skrives
+Save and autosave don't match\nStarting from the save	Lagringen og autolagringen stemmer ikke overens\nStarter fra lagringen
+Autosave kept crashing\nLoading an older one	Autolagringen krasjet hele tiden\nLaster inn en eldre
+Autosave kept crashing\nStarting without it	Autolagringen krasjet hele tiden\nStarter uten den
+Game restarted	Spillet er startet på nytt
 Same as screen	Samme som skjermen
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Ubegrenset venter ikke på skjermen: mindre forsinkelse, men bildet kan rives opp. Hurtigspoling går også over 60. Gjelder etter at spillet er lukket og åpnet igjen.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Ubegrenset venter ikke på skjermen: mindre forsinkelse, men bildet kan rives opp. Hurtigspoling går også over 60. Gjelder når spillet åpnes igjen.
 By position	Etter plassering
 Button icons	Knappeikoner
 Uncapped	Ubegrenset

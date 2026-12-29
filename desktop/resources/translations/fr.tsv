@@ -349,7 +349,7 @@ State slot for gamepads	Emplacement d'état pour les manettes
 State slot for %1	Emplacement d'état pour %1
 Show in its folder	Afficher dans son dossier
 It's saved first, and continues from here the next time.	Il est d'abord sauvegardé, et reprendra d'ici la prochaine fois.
-What you haven't saved will be lost.	Ce que vous n'avez pas sauvegardé sera perdu.
+Unsaved progress will be lost.	La progression non sauvegardée sera perdue.
 Close %1?	Fermer %1 ?
 Getting your saves from Google Drive	Récupération de vos sauvegardes depuis Google Drive
 Waiting for Google Drive	En attente de Google Drive
@@ -372,19 +372,18 @@ Add to %1	Ajouter à %1
 Open in %1	Ouvrir dans %1
 The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Le pilote de la carte graphique a cessé de fonctionner, donc le jeu a été fermé.\nSi cela se reproduit, mettez à jour le pilote, ou changez ce qui dessine les jeux dans Paramètres, Vidéo et son.
 Saved state %1	État %1 sauvegardé
-State not saved	État non sauvegardé
 Loaded earlier autosave %1	Sauvegarde auto précédente %1 chargée
 Earlier autosave %1 can't be loaded	La sauvegarde auto précédente %1 ne peut pas être chargée
 Loaded autosave	Sauvegarde auto chargée
 Loaded state %1	État %1 chargé
 State %1 can't be loaded	L'état %1 ne peut pas être chargé
 Screenshot saved	Capture enregistrée
-The screenshot couldn't be saved	La capture n'a pas pu être enregistrée
+Screenshot not saved	La capture n'a pas pu être enregistrée
 Starting	Démarrage
 Choosing OpenGL in Settings, Video and sound may help.	Choisir OpenGL dans Paramètres, Vidéo et son peut aider.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Le pilote graphique de cet ordinateur ne propose pas OpenGL 3.\nLe mettre à jour peut aider.
-The graphics card's driver crashed, and the game was opened again	Le pilote de la carte graphique a planté, et le jeu a été rouvert
-The graphics card's driver crashed, but the game goes on	Le pilote de la carte graphique a planté, mais le jeu continue
+Graphics driver crashed\nThe game was reopened	Le pilote graphique a planté\nLe jeu a été rouvert
+Graphics driver crashed\nThe game goes on	Le pilote graphique a planté\nLe jeu continue
 Paused	En pause
 Sound off	Son coupé
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Appuyez sur un bouton de manette, ou une touche de clavier, pour voir laquelle c'est. Plusieurs peuvent être le même joueur.
@@ -395,13 +394,13 @@ This game needs BIOS files:	Ce jeu a besoin de fichiers BIOS :
 Put them in	Mettez-les dans
 This game couldn't be started:	Ce jeu n'a pas pu être démarré :
 The core is missing: %1	Le cœur est manquant : %1
-The game's save couldn't be written!	La sauvegarde du jeu n'a pas pu être écrite !
-The game's save isn't the autosave's: starting from the save	La sauvegarde du jeu n'est pas celle de la sauvegarde auto : démarrage depuis la sauvegarde
-The autosave kept crashing: loading an older one	La sauvegarde auto plantait sans cesse : chargement d'une plus ancienne
-The autosave kept crashing: starting without it	La sauvegarde auto plantait sans cesse : démarrage sans elle
-Continuing from your autosave	Reprise depuis votre sauvegarde auto
+Game save couldn't be written	La sauvegarde du jeu n'a pas pu être écrite
+Save and autosave don't match\nStarting from the save	La sauvegarde et la sauvegarde auto ne correspondent pas\nDémarrage depuis la sauvegarde
+Autosave kept crashing\nLoading an older one	La sauvegarde auto plantait sans cesse\nChargement d'une plus ancienne
+Autosave kept crashing\nStarting without it	La sauvegarde auto plantait sans cesse\nDémarrage sans elle
+Game restarted	Jeu redémarré
 Same as screen	Comme l'écran
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Illimité n'attend pas l'écran : moins de délai, mais l'image peut se déchirer. L'avance rapide dépasse aussi 60. S'applique après avoir fermé et rouvert le jeu.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Illimité n'attend pas l'écran : moins de délai, mais l'image peut se déchirer. L'avance rapide dépasse aussi 60. S'applique après avoir rouvert le jeu.
 By position	Par position
 Button icons	Icônes des boutons
 Uncapped	Illimité

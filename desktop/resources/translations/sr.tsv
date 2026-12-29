@@ -349,7 +349,7 @@ State slot for gamepads	Место стања за контролере
 State slot for %1	Место стања за %1
 Show in its folder	Прикажи у фасцикли
 It's saved first, and continues from here the next time.	Прво се чува, и следећи пут се наставља одавде.
-What you haven't saved will be lost.	Оно што нисте сачували биће изгубљено.
+Unsaved progress will be lost.	Несачувани напредак биће изгубљен.
 Close %1?	Затворити %1?
 Getting your saves from Google Drive	Преузимање сачуваних игара са Google диска
 Waiting for Google Drive	Чекање на Google диск
@@ -372,19 +372,18 @@ Add to %1	Додај у %1
 Open in %1	Отвори у %1
 The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Управљачки програм графичке картице је престао да ради, па је игра затворена.\nАко се понови, ажурирајте га, или промените оно што исцртава игре у Подешавања, Слика и звук.
 Saved state %1	Стање %1 је сачувано
-State not saved	Стање није сачувано
 Loaded earlier autosave %1	Раније аутоматско чување %1 је учитано
 Earlier autosave %1 can't be loaded	Раније аутоматско чување %1 не може да се учита
 Loaded autosave	Аутоматско чување је учитано
 Loaded state %1	Стање %1 је учитано
 State %1 can't be loaded	Стање %1 не може да се учита
 Screenshot saved	Снимак екрана је сачуван
-The screenshot couldn't be saved	Снимак екрана није могао да се сачува
+Screenshot not saved	Снимак екрана није могао да се сачува
 Starting	Покретање
 Choosing OpenGL in Settings, Video and sound may help.	Избор OpenGL-а у Подешавања, Слика и звук може да помогне.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Графички управљачки програм овог рачунара не нуди OpenGL 3.\nЊегово ажурирање може да помогне.
-The graphics card's driver crashed, and the game was opened again	Управљачки програм графичке картице се срушио, и игра је поново отворена
-The graphics card's driver crashed, but the game goes on	Управљачки програм графичке картице се срушио, али игра се наставља
+Graphics driver crashed\nThe game was reopened	Графички драјвер се срушио\nИгра је поново отворена
+Graphics driver crashed\nThe game goes on	Графички драјвер се срушио\nИгра се наставља
 Paused	Паузирано
 Sound off	Звук је искључен
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Притисните дугме на контролеру или тастер на тастатури да видите који је то. Више њих може бити исти играч.
@@ -395,13 +394,13 @@ This game needs BIOS files:	Овој игри су потребне BIOS дат�
 Put them in	Ставите их у
 This game couldn't be started:	Ова игра није могла да се покрене:
 The core is missing: %1	Недостаје језгро: %1
-The game's save couldn't be written!	Сачувана игра није могла да се упише!
-The game's save isn't the autosave's: starting from the save	Сачувана игра није од аутоматског чувања: креће се од сачуване игре
-The autosave kept crashing: loading an older one	Аутоматско чување се стално рушило: учитава се старије
-The autosave kept crashing: starting without it	Аутоматско чување се стално рушило: креће се без њега
-Continuing from your autosave	Наставља се од аутоматског чувања
+Game save couldn't be written	Сачувана игра није могла да се упише
+Save and autosave don't match\nStarting from the save	Сачувана игра и аутоматско чување се не поклапају\nКреће се од сачуване игре
+Autosave kept crashing\nLoading an older one	Аутоматско чување се стално рушило\nУчитава се старије
+Autosave kept crashing\nStarting without it	Аутоматско чување се стално рушило\nКреће се без њега
+Game restarted	Игра је поново покренута
 Same as screen	Као екран
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Без ограничења се не чека екран: мање кашњење, али слика може да се цепа. И убрзање прелази 60. Примењује се након затварања и поновног отварања игре.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Без ограничења се не чека екран: мање кашњење, али слика може да се цепа. И убрзање прелази 60. Примењује се након поновног отварања игре.
 By position	По положају
 Button icons	Иконе дугмади
 Uncapped	Без ограничења

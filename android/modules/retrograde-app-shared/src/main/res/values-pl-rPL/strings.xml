@@ -160,7 +160,7 @@
     <string name="value_psp_button_cross">✕ Krzyżyk</string>
     <string name="value_psp_button_circle">○ Kółko</string>
     <string name="setting_description_internal_resolution">Wymagające!\nPotrzebne wydajne urządzenie!\nGry mogą zwolnić, zużywać więcej baterii i przegrzewać urządzenie.</string>
-    <string name="setting_description_demanding">Wymagające!\nPotrzebne wydajne urządzenie!</string>
+    <string name="setting_description_demanding">Umiarkowany wpływ na wydajność\nMoże spowolnić gry na słabszych urządzeniach.</string>
     <string name="value_resolution_native_240p">Natywna (240p)</string>
     <string name="value_resolution_native_272p">Natywna (272p)</string>
     <string name="value_resolution_native_480p">Natywna (480p)</string>

@@ -86,6 +86,8 @@ public:
     Wants takeWants() { return std::exchange(wants, {}); }
 
     bool shown() const { return visible; }
+    /** Its button is there, and lights up while it's on. */
+    bool showsFastForward() const { return visible && fastForwards && settings.fastForwardButton; }
     void draw(libretrodroid::Graphics& graphics, bool fastForward);
     /** Before the graphics they were drawn with are gone. */
     void forget();

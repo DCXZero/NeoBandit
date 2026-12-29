@@ -160,7 +160,7 @@
     <string name="value_psp_button_cross">✕ 엑스</string>
     <string name="value_psp_button_circle">○ 동그라미</string>
     <string name="setting_description_internal_resolution">부담이 큽니다!\n성능 좋은 기기가 필요합니다!\n게임이 느려지고, 배터리를 더 쓰고, 기기가 과열될 수 있습니다.</string>
-    <string name="setting_description_demanding">부담이 큽니다!\n성능 좋은 기기가 필요합니다!</string>
+    <string name="setting_description_demanding">성능에 보통 수준의 영향\n성능이 낮은 기기에서는 게임이 느려질 수 있습니다.</string>
     <string name="value_resolution_native_240p">기본 (240p)</string>
     <string name="value_resolution_native_272p">기본 (272p)</string>
     <string name="value_resolution_native_480p">기본 (480p)</string>

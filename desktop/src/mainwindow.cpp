@@ -70,7 +70,7 @@ namespace app {
 namespace {
 
 constexpr const char* NAME = "NeoBandit";
-constexpr const char* RESETTING = later("The game starts again. Anything you haven't saved will be lost.");
+constexpr const char* RESETTING = later("Restarts game.\nUnsaved progress will be lost.");
 /** The app is still starting, in milliseconds: a gamepad that comes by then was there before. */
 constexpr int STARTING = 2500;
 
@@ -1280,7 +1280,7 @@ void MainWindow::updateDetails() {
 bool MainWindow::keepsPlace() const { return settings.autoSave() && playingSystem != nullptr && playingSystem->cores.front().statesSupported; }
 
 QString MainWindow::closingText() const {
-    return keepsPlace() ? tl("It's saved first, and continues from here the next time.") : tl("What you haven't saved will be lost.");
+    return keepsPlace() ? tl("It's saved first, and continues from here the next time.") : tl("Unsaved progress will be lost.");
 }
 
 bool MainWindow::mayClose() {

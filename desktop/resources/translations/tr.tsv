@@ -349,7 +349,7 @@ State slot for gamepads	Oyun kolları için durum yuvası
 State slot for %1	%1 için durum yuvası
 Show in its folder	Klasöründe göster
 It's saved first, and continues from here the next time.	Önce kaydedilir ve bir dahaki sefere buradan devam eder.
-What you haven't saved will be lost.	Kaydetmediklerin kaybolur.
+Unsaved progress will be lost.	Kaydedilmemiş ilerleme kaybolur.
 Close %1?	%1 kapatılsın mı?
 Getting your saves from Google Drive	Kayıtların Google Drive'dan alınıyor
 Waiting for Google Drive	Google Drive bekleniyor
@@ -372,19 +372,18 @@ Add to %1	%1 konumuna ekle
 Open in %1	%1 ile aç
 The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Ekran kartının sürücüsü çalışmayı durdurdu, bu yüzden oyun kapatıldı.\nYeniden olursa sürücüyü güncelle veya oyunları neyin çizdiğini Ayarlar, Görüntü ve ses bölümünden değiştir.
 Saved state %1	Durum %1 kaydedildi
-State not saved	Durum kaydedilmedi
 Loaded earlier autosave %1	Önceki otomatik kayıt %1 yüklendi
 Earlier autosave %1 can't be loaded	Önceki otomatik kayıt %1 yüklenemiyor
 Loaded autosave	Otomatik kayıt yüklendi
 Loaded state %1	Durum %1 yüklendi
 State %1 can't be loaded	Durum %1 yüklenemiyor
 Screenshot saved	Ekran görüntüsü kaydedildi
-The screenshot couldn't be saved	Ekran görüntüsü kaydedilemedi
+Screenshot not saved	Ekran görüntüsü kaydedilemedi
 Starting	Başlatılıyor
 Choosing OpenGL in Settings, Video and sound may help.	Ayarlar, Görüntü ve ses bölümünden OpenGL'i seçmek işe yarayabilir.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Bu bilgisayarın grafik sürücüsünde OpenGL 3 yok.\nSürücüyü güncellemek işe yarayabilir.
-The graphics card's driver crashed, and the game was opened again	Ekran kartının sürücüsü çöktü ve oyun yeniden açıldı
-The graphics card's driver crashed, but the game goes on	Ekran kartının sürücüsü çöktü ama oyun devam ediyor
+Graphics driver crashed\nThe game was reopened	Grafik sürücüsü çöktü\nOyun yeniden açıldı
+Graphics driver crashed\nThe game goes on	Grafik sürücüsü çöktü\nOyun devam ediyor
 Paused	Duraklatıldı
 Sound off	Ses kapalı
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Hangisi olduğunu görmek için bir oyun kolunun düğmesine veya bir klavyenin tuşuna bas. Birkaçı aynı oyuncu olabilir.
@@ -395,13 +394,13 @@ This game needs BIOS files:	Bu oyuna BIOS dosyaları gerekir:
 Put them in	Şuraya koy:
 This game couldn't be started:	Bu oyun başlatılamadı:
 The core is missing: %1	Çekirdek eksik: %1
-The game's save couldn't be written!	Oyunun kaydı yazılamadı!
-The game's save isn't the autosave's: starting from the save	Oyunun kaydı otomatik kaydınki değil: kayıttan başlanıyor
-The autosave kept crashing: loading an older one	Otomatik kayıt sürekli çöküyordu: daha eskisi yükleniyor
-The autosave kept crashing: starting without it	Otomatik kayıt sürekli çöküyordu: onsuz başlanıyor
-Continuing from your autosave	Otomatik kaydından devam ediliyor
+Game save couldn't be written	Oyunun kaydı yazılamadı
+Save and autosave don't match\nStarting from the save	Oyun kaydı ile otomatik kayıt eşleşmiyor\nOyun kaydından başlanıyor
+Autosave kept crashing\nLoading an older one	Otomatik kayıt sürekli çöküyordu\nDaha eskisi yükleniyor
+Autosave kept crashing\nStarting without it	Otomatik kayıt sürekli çöküyordu\nOnsuz başlanıyor
+Game restarted	Oyun yeniden başlatıldı
 Same as screen	Ekranla aynı
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Sınırsız ekranı beklemez: gecikme azalır ama görüntü yırtılabilir. Hızlı ileri sarma da 60'ı aşar. Oyun kapatılıp yeniden açıldıktan sonra uygulanır.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Sınırsız ekranı beklemez: gecikme azalır ama görüntü yırtılabilir. Hızlı ileri sarma da 60'ı aşar. Oyun yeniden açıldıktan sonra uygulanır.
 By position	Konuma göre
 Button icons	Düğme simgeleri
 Uncapped	Sınırsız

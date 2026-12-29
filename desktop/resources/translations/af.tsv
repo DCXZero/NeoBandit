@@ -349,7 +349,7 @@ State slot for gamepads	Toestandgleuf vir speelkontroles
 State slot for %1	Toestandgleuf vir %1
 Show in its folder	Wys in sy gids
 It's saved first, and continues from here the next time.	Dit word eers gestoor, en gaan volgende keer hiervandaan voort.
-What you haven't saved will be lost.	Wat jy nie gestoor het nie, sal verlore gaan.
+Unsaved progress will be lost.	Ongestoorde vordering gaan verlore.
 Close %1?	Maak %1 toe?
 Getting your saves from Google Drive	Kry tans jou gestoorde speletjies van Google Drive af
 Waiting for Google Drive	Wag tans vir Google Drive
@@ -372,19 +372,18 @@ Add to %1	Voeg by %1
 Open in %1	Maak oop in %1
 The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	Die grafiese kaart se drywer het opgehou werk, en die speletjie is toegemaak.\nAs dit weer gebeur, dateer die drywer op, of verander wat die speletjies teken in Instellings, Video en klank.
 Saved state %1	Toestand %1 gestoor
-State not saved	Toestand nie gestoor nie
 Loaded earlier autosave %1	Vroeëre outostoor %1 gelaai
 Earlier autosave %1 can't be loaded	Vroeëre outostoor %1 kan nie gelaai word nie
 Loaded autosave	Outostoor gelaai
 Loaded state %1	Toestand %1 gelaai
 State %1 can't be loaded	Toestand %1 kan nie gelaai word nie
 Screenshot saved	Skermskoot gestoor
-The screenshot couldn't be saved	Die skermskoot kon nie gestoor word nie
+Screenshot not saved	Die skermskoot kon nie gestoor word nie
 Starting	Begin tans
 Choosing OpenGL in Settings, Video and sound may help.	Dit kan help om OpenGL in Instellings, Video en klank te kies.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Hierdie rekenaar se grafiese drywer bied nie OpenGL 3 nie.\nDit kan help om die drywer op te dateer.
-The graphics card's driver crashed, and the game was opened again	Die grafiese kaart se drywer het omgeval, en die speletjie is weer oopgemaak
-The graphics card's driver crashed, but the game goes on	Die grafiese kaart se drywer het omgeval, maar die speletjie gaan voort
+Graphics driver crashed\nThe game was reopened	Grafiese drywer het omgeval\nDie speletjie is weer oopgemaak
+Graphics driver crashed\nThe game goes on	Grafiese drywer het omgeval\nDie speletjie gaan voort
 Paused	Gepouseer
 Sound off	Klank af
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Druk 'n knoppie op 'n speelkontrole, of 'n sleutel op 'n sleutelbord, om te sien watter een dit is. Verskeie kan dieselfde speler wees.
@@ -395,13 +394,13 @@ This game needs BIOS files:	Hierdie speletjie het BIOS-lêers nodig:
 Put them in	Sit dit in
 This game couldn't be started:	Hierdie speletjie kon nie begin word nie:
 The core is missing: %1	Die kern ontbreek: %1
-The game's save couldn't be written!	Die speletjie se gestoorde lêer kon nie geskryf word nie!
-The game's save isn't the autosave's: starting from the save	Die speletjie se gestoorde lêer is nie die outostoor s'n nie: begin van die gestoorde lêer af
-The autosave kept crashing: loading an older one	Die outostoor het aanhou omval: laai 'n ouer een
-The autosave kept crashing: starting without it	Die outostoor het aanhou omval: begin daarsonder
-Continuing from your autosave	Gaan voort vanaf jou outostoor
+Game save couldn't be written	Die speletjie se gestoorde lêer kon nie geskryf word nie
+Save and autosave don't match\nStarting from the save	Die stoor en die outostoor stem nie ooreen nie\nBegin vanaf die stoor
+Autosave kept crashing\nLoading an older one	Die outostoor het aanhou omval\nLaai 'n ouer een
+Autosave kept crashing\nStarting without it	Die outostoor het aanhou omval\nBegin daarsonder
+Game restarted	Speletjie oorbegin
 Same as screen	Dieselfde as skerm
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	Onbeperk wag nie vir die skerm nie: minder vertraging, maar die beeld kan skeur. Vinnig vorentoe gaan ook oor 60. Geld nadat die speletjie gesluit en weer oopgemaak is.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Onbeperk wag nie vir die skerm nie: minder vertraging, maar die beeld kan skeur. Vinnig vorentoe gaan ook oor 60. Geld nadat die speletjie weer oopgemaak is.
 By position	Volgens posisie
 Button icons	Knoppie-ikone
 Uncapped	Onbeperk

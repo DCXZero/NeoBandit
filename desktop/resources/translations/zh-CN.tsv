@@ -349,7 +349,7 @@ State slot for gamepads	手柄使用的状态栏位
 State slot for %1	%1 使用的状态栏位
 Show in its folder	在文件夹中显示
 It's saved first, and continues from here the next time.	游戏会先保存，下次从这里继续。
-What you haven't saved will be lost.	未保存的内容将会丢失。
+Unsaved progress will be lost.	未保存的进度会丢失。
 Close %1?	关闭 %1？
 Getting your saves from Google Drive	正在从 Google 云端硬盘获取你的存档
 Waiting for Google Drive	正在等待 Google 云端硬盘
@@ -372,19 +372,18 @@ Add to %1	添加到 %1
 Open in %1	在 %1 中打开
 The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	显卡驱动程序停止工作，因此游戏已关闭。\n如果再次发生，请更新驱动程序，或在“设置”的“视频和声音”中更改绘制游戏的方式。
 Saved state %1	状态 %1 已保存
-State not saved	状态未保存
 Loaded earlier autosave %1	较早的自动存档 %1 已读取
 Earlier autosave %1 can't be loaded	无法读取较早的自动存档 %1
 Loaded autosave	自动存档已读取
 Loaded state %1	状态 %1 已读取
 State %1 can't be loaded	无法读取状态 %1
 Screenshot saved	截图已保存
-The screenshot couldn't be saved	无法保存截图
+Screenshot not saved	无法保存截图
 Starting	正在启动
 Choosing OpenGL in Settings, Video and sound may help.	在“设置”的“视频和声音”中选择 OpenGL 可能会有帮助。
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	这台电脑的显卡驱动程序不支持 OpenGL 3。\n更新驱动程序可能会有帮助。
-The graphics card's driver crashed, and the game was opened again	显卡驱动程序崩溃，游戏已重新打开
-The graphics card's driver crashed, but the game goes on	显卡驱动程序崩溃，但游戏仍在继续
+Graphics driver crashed\nThe game was reopened	显卡驱动程序崩溃\n游戏已重新打开
+Graphics driver crashed\nThe game goes on	显卡驱动程序崩溃\n游戏继续运行
 Paused	已暂停
 Sound off	声音已关闭
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	按下手柄上的按键或键盘上的键，即可看到是哪一个。多个设备可以属于同一玩家。
@@ -395,13 +394,13 @@ This game needs BIOS files:	此游戏需要 BIOS 文件：
 Put them in	请将它们放入
 This game couldn't be started:	无法启动此游戏：
 The core is missing: %1	缺少核心：%1
-The game's save couldn't be written!	无法写入游戏存档！
-The game's save isn't the autosave's: starting from the save	游戏存档与自动存档不一致：从游戏存档开始
-The autosave kept crashing: loading an older one	自动存档多次崩溃：正在读取较早的存档
-The autosave kept crashing: starting without it	自动存档多次崩溃：不使用它启动
-Continuing from your autosave	从自动存档继续
+Game save couldn't be written	无法写入游戏存档
+Save and autosave don't match\nStarting from the save	游戏存档与自动存档不一致\n从游戏存档开始
+Autosave kept crashing\nLoading an older one	自动存档多次崩溃\n正在读取较早的存档
+Autosave kept crashing\nStarting without it	自动存档多次崩溃\n不使用它启动
+Game restarted	游戏已重新启动
 Same as screen	与屏幕相同
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	无限制不等待屏幕：延迟更低，但画面可能撕裂。快进也会超过 60。关闭并重新打开游戏后生效。
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	无限制不等待屏幕：延迟更低，但画面可能撕裂。快进也会超过 60。重新打开游戏后生效。
 By position	按位置
 Button icons	按键图标
 Uncapped	无限制

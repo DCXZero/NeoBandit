@@ -349,7 +349,7 @@ State slot for gamepads	خانة الحالة لأيدي التحكم
 State slot for %1	خانة الحالة لـ %1
 Show in its folder	إظهار في مجلده
 It's saved first, and continues from here the next time.	تُحفظ أولًا، وتتابع من هنا في المرة القادمة.
-What you haven't saved will be lost.	ما لم تحفظه سيضيع.
+Unsaved progress will be lost.	سيُفقد التقدم غير المحفوظ.
 Close %1?	إغلاق %1؟
 Getting your saves from Google Drive	جارٍ جلب حفظك من Google Drive
 Waiting for Google Drive	في انتظار Google Drive
@@ -372,19 +372,18 @@ Add to %1	إضافة إلى %1
 Open in %1	فتح في %1
 The graphics card's driver stopped working, so the game was closed.\nIf it happens again, update the driver, or change what draws the games in Settings, Video and sound.	توقف تعريف بطاقة الرسوميات عن العمل، فأُغلقت اللعبة.\nإن تكرر ذلك، حدّث التعريف، أو غيّر ما يرسم الألعاب من الإعدادات، الصورة والصوت.
 Saved state %1	حُفظت الحالة %1
-State not saved	لم تُحفظ الحالة
 Loaded earlier autosave %1	حُمّل الحفظ التلقائي السابق %1
 Earlier autosave %1 can't be loaded	لا يمكن تحميل الحفظ التلقائي السابق %1
 Loaded autosave	حُمّل الحفظ التلقائي
 Loaded state %1	حُمّلت الحالة %1
 State %1 can't be loaded	لا يمكن تحميل الحالة %1
 Screenshot saved	حُفظت لقطة الشاشة
-The screenshot couldn't be saved	تعذر حفظ لقطة الشاشة
+Screenshot not saved	تعذر حفظ لقطة الشاشة
 Starting	جارٍ البدء
 Choosing OpenGL in Settings, Video and sound may help.	قد يفيد اختيار OpenGL من الإعدادات، الصورة والصوت.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	تعريف الرسوميات في هذا الحاسوب لا يوفر OpenGL 3.\nقد يفيد تحديث التعريف.
-The graphics card's driver crashed, and the game was opened again	تعطل تعريف بطاقة الرسوميات، وأُعيد فتح اللعبة
-The graphics card's driver crashed, but the game goes on	تعطل تعريف بطاقة الرسوميات، لكن اللعبة مستمرة
+Graphics driver crashed\nThe game was reopened	تعطل برنامج تشغيل الرسومات\nأُعيد فتح اللعبة
+Graphics driver crashed\nThe game goes on	تعطل برنامج تشغيل الرسومات\nاللعبة مستمرة
 Paused	متوقفة مؤقتًا
 Sound off	الصوت متوقف
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	اضغط زرًا في يد تحكم، أو مفتاحًا في لوحة مفاتيح، لترى أيها هي. يمكن لعدة أجهزة أن تكون اللاعب نفسه.
@@ -395,13 +394,13 @@ This game needs BIOS files:	تحتاج هذه اللعبة إلى ملفات BIO
 Put them in	ضعها في
 This game couldn't be started:	تعذر بدء هذه اللعبة:
 The core is missing: %1	النواة مفقودة: %1
-The game's save couldn't be written!	تعذرت كتابة حفظ اللعبة!
-The game's save isn't the autosave's: starting from the save	حفظ اللعبة لا يطابق الحفظ التلقائي: يبدأ من حفظ اللعبة
-The autosave kept crashing: loading an older one	استمر تعطل الحفظ التلقائي: يُحمّل حفظ أقدم
-The autosave kept crashing: starting without it	استمر تعطل الحفظ التلقائي: يبدأ بدونه
-Continuing from your autosave	المتابعة من حفظك التلقائي
+Game save couldn't be written	تعذرت كتابة حفظ اللعبة
+Save and autosave don't match\nStarting from the save	حفظ اللعبة لا يطابق الحفظ التلقائي\nيبدأ من حفظ اللعبة
+Autosave kept crashing\nLoading an older one	استمر تعطل الحفظ التلقائي\nيُحمّل حفظ أقدم
+Autosave kept crashing\nStarting without it	استمر تعطل الحفظ التلقائي\nيبدأ بدونه
+Game restarted	أُعيد تشغيل اللعبة
 Same as screen	مثل الشاشة
-Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after closing and reopening the game.	«بلا حد» لا ينتظر الشاشة: تأخير أقل، لكن الصورة قد تتقطع. التسريع يتجاوز 60 أيضًا. يُطبَّق بعد إغلاق اللعبة وإعادة فتحها.
+Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	«بلا حد» لا ينتظر الشاشة: تأخير أقل، لكن الصورة قد تتقطع. التسريع يتجاوز 60 أيضًا. يُطبَّق بعد إعادة فتح اللعبة.
 By position	حسب الموضع
 Button icons	أيقونات الأزرار
 Uncapped	بلا حد
