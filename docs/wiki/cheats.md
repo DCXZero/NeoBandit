@@ -13,4 +13,4 @@ Open **Cheats** in the game's menu. The list for your game is downloaded from Re
 - You can add your own codes, one per line, or import and export files.
 - A cheat is made for one version of a game. If it does nothing, your game may be from another region.
 
-The files are in the `cheats` folder, in RetroArch's .cht format. Settings > Library > Download resources gets them for all your games, to use them without a connection.
+The files are in the `cheats` folder, in RetroArch's .cht format. To get them for all your games, and use them without a connection: Settings > Library > Download resources on Android, Download all cheats on Windows and Linux.

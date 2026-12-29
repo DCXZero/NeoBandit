@@ -16,7 +16,7 @@ The first time, NeoBandit asks for:
 - **Data saver:** covers and cores are downloaded over Wi-Fi only.
 - Notifications and microphone, which are optional.
 
-Settings > Advanced settings > Rerun first-launch setup shows these steps again.
+Settings > General > Rerun first-launch setup shows these steps again.
 
 ## Cores
 
