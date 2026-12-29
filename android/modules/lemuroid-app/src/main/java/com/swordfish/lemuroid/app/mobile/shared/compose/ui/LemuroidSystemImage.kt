@@ -27,7 +27,7 @@ import com.swordfish.lemuroid.app.shared.systems.MetaSystemInfo
  */
 @Composable
 fun LemuroidSystemImage(system: MetaSystemInfo) {
-    val tile = MaterialTheme.colorScheme.surfaceContainerHigh
+    val tile = MaterialTheme.colorScheme.surfaceContainerHighest
     val tint = LocalTintColor.current
     val light = tint.copy(alpha = if (tile.luminance() > 0.5f) TOP_LIGHT_LIGHT else TOP_LIGHT_DARK)
     val lit = LocalBackgroundTint.current

@@ -19,9 +19,9 @@
     <color name="md_theme_light_errorContainer">#FFDAD6</color>
     <color name="md_theme_light_onError">#FFFFFF</color>
     <color name="md_theme_light_onErrorContainer">#410002</color>
-    <color name="md_theme_light_background">#F7F9FF</color>
+    <color name="md_theme_light_background">#F3F3F3</color>
     <color name="md_theme_light_onBackground">#181C20</color>
-    <color name="md_theme_light_surface">#F7F9FF</color>
+    <color name="md_theme_light_surface">#F3F3F3</color>
     <color name="md_theme_light_onSurface">#181C20</color>
     <color name="md_theme_light_surfaceVariant">#DEE3EB</color>
     <color name="md_theme_light_onSurfaceVariant">#42474E</color>
@@ -47,9 +47,9 @@
     <color name="md_theme_dark_errorContainer">#93000A</color>
     <color name="md_theme_dark_onError">#690005</color>
     <color name="md_theme_dark_onErrorContainer">#FFDAD6</color>
-    <color name="md_theme_dark_background">#111416</color>
+    <color name="md_theme_dark_background">#171717</color>
     <color name="md_theme_dark_onBackground">#E2E2E5</color>
-    <color name="md_theme_dark_surface">#111416</color>
+    <color name="md_theme_dark_surface">#171717</color>
     <color name="md_theme_dark_onSurface">#E2E2E5</color>
     <color name="md_theme_dark_surfaceVariant">#42474E</color>
     <color name="md_theme_dark_onSurfaceVariant">#BCC1C9</color>

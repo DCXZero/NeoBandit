@@ -562,7 +562,7 @@ void Ui::drawSettings(const Box& area) {
     if (settings.depth == 0) return;
     const float left = x + SIDE + 24;
     const Box panel {left, area.y + TOP, area.right() - MARGIN - left, area.h - 2 * TOP};
-    canvas.fill(panel, look.dark ? 0x2b000000 : 0x8cffffff, BIG_ROUND);
+    canvas.fill(panel, look.dark ? soft(0.063f) : WHITE, BIG_ROUND);
     Box inside {panel.x + 10, panel.y + 10, panel.w - 20, panel.h - 20};
     if (settings.depth > 1) {
         const float wide = canvas.text(inside.x + 18, inside.y + 18, settings.page.title, {.size = 19, .color = look.text, .bold = true, .most = inside.w * 0.6f});
@@ -938,7 +938,7 @@ void Ui::drawPopup(PageView& view, const std::function<void()>& close) {
     // As much under the rows as beside them: they have some of it in them already.
     const float rows = std::min(layOut(view, w - 24), canvas.height() - 2 * FOOTER - 30 - top), high = top + rows + (view.page.dialog ? 12 : 10);
     const Box box {(canvas.width() - w) / 2, (canvas.height() - high) / 2, w, high};
-    const auto raised = withTint(look.raised);
+    const auto raised = panelColor();
     canvas.fill(box, raised, BIG_ROUND);
     // A click on it doesn't close it.
     hit(box, nullptr, [] {});
@@ -1042,7 +1042,7 @@ void Ui::drawTextPopup() {
     hit(screen, nullptr, [] {});
     const float w = std::min(640.0f, canvas.width() - 40), high = canvas.heightOf(asked->title, w - 48, 19, true), h = 18 + high + 14 + 52 + 14 + 6 * 51 + 18;
     const Box box {(screen.w - w) / 2, (screen.h - h - FOOTER) / 2, w, h};
-    canvas.fill(box, withTint(look.raised), BIG_ROUND);
+    canvas.fill(box, panelColor(), BIG_ROUND);
     canvas.outline(box, soft(0.1f), BIG_ROUND, 1);
     canvas.paragraph(box.x + 24, box.y + 18, w - 48, asked->title, 19, look.text, true);
     drawTyped({box.x + 24, box.y + 32 + high, w - 48, 52}, asked->keyboard, "", false, true);

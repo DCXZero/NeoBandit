@@ -62,6 +62,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.alorma.compose.settings.storage.base.SettingValueState
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalPureBlack
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.panel
 import kotlin.math.roundToInt
 
 @Composable
@@ -340,7 +341,10 @@ fun LemuroidCardSettingsGroup(
                 } else {
                     CardDefaults.outlinedCardBorder()
                 }
-            OutlinedCard(border = border) {
+            OutlinedCard(
+                colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.panel),
+                border = border,
+            ) {
                 // With the rows' own padding, as much room above and below as at the sides.
                 val top = if (title == null) CARD_EDGE_PADDING else 0.dp
                 Column(modifier = Modifier.padding(top = top, bottom = CARD_EDGE_PADDING)) {

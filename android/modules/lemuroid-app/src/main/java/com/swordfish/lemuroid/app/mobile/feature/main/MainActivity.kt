@@ -608,16 +608,18 @@ private const val START_SCREEN_SYSTEMS = "systems"
 @Composable
 internal fun Modifier.tintedBackground(): Modifier {
     val background = MaterialTheme.colorScheme.background
-    val most = if (LocalBackgroundTint.current) background.withHueOf(LocalTintColor.current) else background
+    val tints = LocalBackgroundTint.current
+    val most = if (tints) background.withHueOf(LocalTintColor.current) else background
+    val plain = if (tints) background.besideTint() else background
     var size by remember { mutableStateOf(IntSize.Zero) }
     // For another size, the last one is there until the new one is made; for other colours, none.
-    val colors = background to most
+    val colors = plain to most
     val tint by produceState<Pair<Pair<Color, Color>, ImageBitmap>?>(null, colors, size) {
-        val empty = most == background || size.width == 0 || size.height == 0
-        value = if (empty) null else colors to withContext(Dispatchers.Default) { tintPicture(size, background, most) }
+        val empty = !tints || size.width == 0 || size.height == 0
+        value = if (empty) null else colors to withContext(Dispatchers.Default) { tintPicture(size, plain, most) }
     }
     return onSizeChanged { size = it }.drawBehind {
-        drawRect(background)
+        drawRect(plain)
         val picture = tint?.takeIf { it.first == colors }?.second ?: return@drawBehind
         val whole = IntSize(this.size.width.roundToInt(), this.size.height.roundToInt())
         drawImage(picture, dstSize = whole, filterQuality = FilterQuality.None)
@@ -692,6 +694,15 @@ private fun tintPicture(
     return Bitmap.createBitmap(pixels, width, height, Bitmap.Config.ARGB_8888).asImageBitmap()
 }
 
+/** Away from the tint: a little darker on dark, where gray looks lighter than a colour that's as bright. */
+private fun Color.besideTint(): Color {
+    if (luminance() > 0.5f) return this
+
+    // Never under black, which the colours fade from after the black theme.
+    fun less(part: Float) = (part - DARK_THEME_LESS).coerceAtLeast(0f)
+    return Color(less(red), less(green), less(blue))
+}
+
 /** What [accent] has over a gray that's as bright, on this colour. Pale ones tint less. */
 private fun Color.withHueOf(accent: Color): Color {
     val gray = 0.2126f * accent.red + 0.7152f * accent.green + 0.0722f * accent.blue
@@ -710,4 +721,5 @@ private const val TINT_STEPS = 4096
 private const val TINT_ONE = 1 shl 16
 private const val DARK_THEME_TINT = 15 / 255f
 private const val LIGHT_THEME_TINT = 10 / 255f
+private const val DARK_THEME_LESS = 3 / 255f
 private const val PALE_ACCENT = 48 / 255f

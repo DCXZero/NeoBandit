@@ -125,6 +125,7 @@ import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalPureBlack
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_SYSTEM
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.appColorSample
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.defaultAppColor
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.panel
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.wallpaperColorsSupported
 import com.swordfish.lemuroid.app.shared.covers.ArtworkType
 import com.swordfish.lemuroid.app.shared.game.GraphicsApi
@@ -254,7 +255,7 @@ internal fun SettingsScreen(
                 Modifier
                     .weight(1f)
                     .fillMaxHeight()
-                    .background(MaterialTheme.colorScheme.onBackground.copy(alpha = 0.05f), PANEL_SHAPE)
+                    .background(M3Theme.colorScheme.panel, PANEL_SHAPE)
                     .clip(PANEL_SHAPE)
                     .onFocusChanged { inRows = it.hasFocus }
                     .focusRequester(panel)

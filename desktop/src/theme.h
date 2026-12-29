@@ -43,9 +43,11 @@ void applyTheme(const Look& look);
  * accent's hue where the tint is the strongest, and as bright as before.
  */
 QRgb tintOf(QRgb window, QRgb accent);
+/** A window's or panel's color away from the tint: a little darker on dark, where gray looks lighter than a color that's as bright. */
+QRgb besideTint(QRgb color);
 /** How much of tintOf() there is at a place, from 0 to 1 across and down: a wide soft area, left of the middle. */
 float tintAt(float x, float y);
-/** From [window] to [most] by tintAt(), with noise that hides the bands that so few colors so far apart would make. */
+/** From [window], as besideTint() has it, to [most] by tintAt(), with noise that hides the bands that so few colors so far apart would make. */
 QImage tintPicture(const QSize& size, QRgb window, QRgb most);
 /** The tint of the app's windows, under what they show; none without Look::tint or on black. */
 void paintTint(QPainter& painter, const QWidget& window);

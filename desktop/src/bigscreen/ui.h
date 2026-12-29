@@ -17,7 +17,7 @@ namespace bigscreen {
 enum class Button { Up, Down, Left, Right, Accept, Back, Options, Favorite, PreviousTab, NextTab, PageUp, PageDown, View, Menu };
 
 struct Look {
-    Color window = solid(0x191919), raised = solid(0x1f1f1f), text = solid(0xececec), muted = solid(0x9c9c9c);
+    Color window = solid(0x171717), raised = solid(0x262626), text = solid(0xececec), muted = solid(0x9c9c9c);
     /** Behind what's chosen, what's over it, and the lines around the focus. */
     Color base = solid(0x0072e4), onBase = WHITE, accent = solid(0x81b7ff);
     /** The window's color where the background tint is the strongest; the same: none. */
@@ -347,6 +347,8 @@ private:
     Color overGame() const;
     /** [color] with what the tint adds to the window's, where it's the strongest. */
     Color withTint(Color color) const;
+    /** Of what's over the page, like a menu; white has no room for a tint. */
+    Color panelColor() const { return look.dark ? withTint(look.raised) : look.raised; }
     Color soft(float amount) const { return faded(look.dark ? WHITE : BLACK, amount); }
 
     Host& host;

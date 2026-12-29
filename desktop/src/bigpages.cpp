@@ -208,19 +208,17 @@ void BigScreen::updateLook() {
     if (!on) return;
     const auto palette = QApplication::palette();
     bigscreen::Look look;
-    const auto usual = palette.color(QPalette::Window);
-    look.dark = usual.lightness() < 128;
-    // As dark as the window's lists, which are most of it, and its dialogs over it.
-    const bool black = usual == Qt::black;
-    const auto behind = palette.color(look.dark ? QPalette::Base : QPalette::Window);
-    look.window = colorOf(behind);
-    look.raised = colorOf(look.dark && !black ? usual : palette.color(QPalette::AlternateBase));
+    const auto behind = palette.color(QPalette::Window), raised = palette.color(QPalette::AlternateBase), chosen = palette.color(QPalette::Highlight);
+    look.dark = behind.lightness() < 128;
+    const bool tints = window.settings.backgroundTint() && behind != Qt::black;
+    look.window = colorOf(tints ? QColor::fromRgb(besideTint(behind.rgb())) : behind);
+    look.raised = colorOf(tints ? QColor::fromRgb(besideTint(raised.rgb())) : raised);
+    look.tint = tints ? colorOf(QColor::fromRgb(tintOf(behind.rgb(), chosen.rgb()))) : look.window;
     look.text = colorOf(palette.color(QPalette::Text));
     look.muted = colorOf(palette.color(QPalette::PlaceholderText));
-    look.base = colorOf(palette.color(QPalette::Highlight));
+    look.base = colorOf(chosen);
     look.onBase = colorOf(palette.color(QPalette::HighlightedText));
     look.accent = colorOf(palette.color(QPalette::Accent));
-    look.tint = window.settings.backgroundTint() && !black ? colorOf(QColor::fromRgb(tintOf(behind.rgb(), palette.color(QPalette::Highlight).rgb()))) : look.window;
     window.player->withBigScreen([look](Ui& ui) { ui.setLook(look); });
 }
 

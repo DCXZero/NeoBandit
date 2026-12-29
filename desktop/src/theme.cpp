@@ -34,8 +34,9 @@ struct Colors {
     QRgb window, base, raised, hover, line, text, muted, disabled, highlight, highlightedText, accent;
 };
 
-// Neutral greys, so that the covers stand out; the accent (see accentOf) for what's chosen or on, the focus and links.
-constexpr Colors DARK {0xff1f1f1f, 0xff191919, 0xff282828, 0xff333333, 0xff2e2e2e, 0xffececec, 0xff9c9c9c, 0xff646464, 0xff0067b8, 0xffffffff, 0xff4bb2ff};
+// The same on Android (plainBackground() in LemuroidTheme.kt). Neutral greys, so that the covers stand out: Tailwind CSS's neutral-900 and neutral-800
+// behind and for what's raised. The accent (see accentOf) for what's chosen or on, the focus and links.
+constexpr Colors DARK {0xff171717, 0xff171717, 0xff262626, 0xff303030, 0xff333333, 0xffececec, 0xff9c9c9c, 0xff646464, 0xff0067b8, 0xffffffff, 0xff4bb2ff};
 constexpr Colors LIGHT {0xfff3f3f3, 0xffffffff, 0xffffffff, 0xffe6e6e6, 0xffdadada, 0xff1c1c1c, 0xff666666, 0xffa6a6a6, 0xff0067b8, 0xffffffff, 0xff006399};
 
 /** The user's colour in Windows: as chosen, and lighter and darker, to be seen on dark and on light. */
@@ -120,13 +121,6 @@ Colors pureBlack(Colors colors) {
     return colors;
 }
 
-/** What's raised is a little darker, to be seen. */
-Colors plainWhite(Colors colors) {
-    colors.window = 0xffffffff;
-    colors.raised = 0xfff3f3f3;
-    return colors;
-}
-
 /** White can't be read on it. */
 bool isLightColor(QRgb color) {
     const auto linear = [](int part) { return std::pow(part / 255.0, 2.2); };
@@ -178,7 +172,7 @@ const char* const STYLE = R"(
     QMenuBar { background: transparent; padding: 1px 6px; }
     QMenuBar::item { padding: 4px 10px; border-radius: 5px; background: transparent; }
     QMenuBar::item:selected { background: @hover; }
-    QMenu { background: @window; border: 1px solid @line; border-radius: 7px; padding: 5px; }
+    QMenu { background: @raised; border: 1px solid @line; border-radius: 7px; padding: 5px; }
     QMenu::item { padding: 6px 28px 6px 10px; border-radius: 5px; }
     QMenu::item:selected { background: @hover; }
     QMenu::item:disabled { color: @disabled; background: transparent; }
@@ -199,9 +193,7 @@ const char* const STYLE = R"(
     QListWidget#sidebar::item { padding: 4px 8px; border-radius: 6px; }
     QListWidget#sidebar::item:hover:enabled:!selected { background: @hover; }
     QListWidget#sidebar::item:selected { background: @highlight; color: @highlightedText; }
-    QFrame#card { background: @window; border: 1px solid @line; border-radius: 12px; }
-    QWidget#library { background: @pane; }
-    QListView#games, QScrollArea, QScrollArea > QWidget > QWidget { background: transparent; }
+    QWidget#library, QListView#games, QScrollArea, QScrollArea > QWidget > QWidget { background: transparent; }
     QFrame#section { background: @pane; border: 1px solid @line; border-radius: 10px; }
     QPushButton#tab { background: transparent; border: 1px solid transparent; padding: 6px 16px; }
     QPushButton#tab:hover { background: @hover; }
@@ -217,7 +209,7 @@ const char* const STYLE = R"(
     QStatusBar { background: transparent; color: @muted; border-top: 1px solid @line; }
     QStatusBar::item { border: 0; }
 
-    QPushButton { background: @raised; border: 1px solid @line; border-radius: 6px; padding: 6px 14px; }
+    QPushButton { background: @pane; border: 1px solid @line; border-radius: 6px; padding: 6px 14px; }
     QPushButton:hover { background: @hover; }
     QPushButton:pressed { background: @base; }
     QPushButton:focus { border-color: @accent; }
@@ -230,13 +222,13 @@ const char* const STYLE = R"(
     QCheckBox::indicator:hover { border-color: @accent; }
     QCheckBox::indicator:checked, QTreeView::indicator:checked, QListView::indicator:checked { background: @accent; border-color: @accent; image: url(:/icons/@check.png); }
     QCheckBox::indicator:disabled { border-color: @line; }
-    QLineEdit, QComboBox { background: @raised; border: 1px solid @line; border-radius: 6px; padding: 5px 8px; }
+    QLineEdit, QComboBox { background: @pane; border: 1px solid @line; border-radius: 6px; padding: 5px 8px; }
     QLineEdit:focus, QComboBox:focus { border-color: @accent; }
     QComboBox:hover { background: @hover; }
     QComboBox::drop-down { border: 0; width: 24px; }
     QComboBox::down-arrow { image: url(:/icons/arrow.png); width: 18px; height: 18px; }
     QComboBox { combobox-popup: 0; }
-    QComboBox QAbstractItemView { background: @window; border: 1px solid @line; border-radius: 7px; padding: 4px; outline: 0; }
+    QComboBox QAbstractItemView { background: @raised; border: 1px solid @line; border-radius: 7px; padding: 4px; outline: 0; }
     QComboBox QAbstractItemView::item { min-height: 28px; padding: 0 8px; border-radius: 5px; color: @text; }
     QComboBox QAbstractItemView::item:selected { background: @hover; }
     QHeaderView::section { background: @window; color: @muted; border: 0; border-bottom: 1px solid @line; padding: 6px 8px; }
@@ -260,7 +252,7 @@ const char* const STYLE = R"(
     QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
 )";
 
-QString styleOf(const Colors& c, bool dark, bool tints) {
+QString styleOf(const Colors& c, bool dark) {
     // The longer names first: one may start like another.
     const std::pair<const char*, QRgb> names[] = {
         {"@highlightedText", c.highlightedText}, {"@highlight", c.highlight}, {"@window", c.window}, {"@base", c.base}, {"@raised", c.raised},
@@ -268,10 +260,8 @@ QString styleOf(const Colors& c, bool dark, bool tints) {
     };
     QString style = STYLE;
     for (const auto& [name, color] : names) style.replace(name, QColor::fromRgb(color).name());
-    // Lets the tint through.
-    auto pane = QColor::fromRgb(c.base);
-    if (tints) pane.setAlpha(dark ? 70 : 120);
-    style.replace("@pane", pane.name(QColor::HexArgb));
+    // Panels, and what's on them: on dark, each as much lighter than what's behind it, and the tint shows through.
+    style.replace("@pane", QColor::fromRgba(dark ? 0x10ffffff : c.raised).name(QColor::HexArgb));
     return style.replace("@check", dark ? "check-dark" : "check-light");
 }
 
@@ -355,8 +345,8 @@ void applyTheme(const Look& look) {
     // Some Linux desktops don't say.
     const bool dark = theme == "dark" || black || (theme != "light" && hints->colorScheme() != Qt::ColorScheme::Light);
     systemInUse.reset();
-    const auto colors = withAccent(black ? pureBlack(DARK) : dark ? DARK : look.tint ? LIGHT : plainWhite(LIGHT), accentOf(look.color), dark);
-    tint = {.window = colors.window, .most = look.tint && !black ? tintOf(colors.window, colors.highlight) : colors.window};
+    const auto colors = withAccent(black ? pureBlack(DARK) : dark ? DARK : LIGHT, accentOf(look.color), dark);
+    tint = look.tint && !black ? Tint {.window = besideTint(colors.window), .most = tintOf(colors.window, colors.highlight)} : Tint {};
     QApplication::setPalette(paletteOf(colors));
     static auto* dresser = [] {
         auto* filter = new WindowDresser(qApp);
@@ -364,7 +354,12 @@ void applyTheme(const Look& look) {
         return filter;
     }();
     Q_UNUSED(dresser)
-    qApp->setStyleSheet(styleOf(colors, dark, tint.shows()));
+    qApp->setStyleSheet(styleOf(colors, dark));
+}
+
+QRgb besideTint(QRgb color) {
+    constexpr int LESS = 3;
+    return qGreen(color) < 128 ? qRgb(std::max(qRed(color) - LESS, 0), std::max(qGreen(color) - LESS, 0), std::max(qBlue(color) - LESS, 0)) : color;
 }
 
 QRgb tintOf(QRgb window, QRgb accent) {
