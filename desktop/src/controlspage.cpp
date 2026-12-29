@@ -599,9 +599,9 @@ void ControlsPage::showCodes() {
         }
         QStringList names;
         for (const int code : codes) names << codeName(place.keyboard, code);
-        const auto text = names.isEmpty() ? tl("None") : names.join(", ");
-        place.button->setToolTip("<span>" + withSymbols(text.toHtmlEscaped(), QToolTip::font(), palette().color(QPalette::ToolTipText)) + "</span>");
-        place.button->setAccessibleName(QString("%1, %2: %3").arg(place.name, place.keyboard ? tl("Keyboard") : tl("Gamepad"), text));
+        const auto keys = names.isEmpty() ? text("value_mupen64plus_mupen64plus_pak1_none") : names.join(", ");
+        place.button->setToolTip("<span>" + withSymbols(keys.toHtmlEscaped(), QToolTip::font(), palette().color(QPalette::ToolTipText)) + "</span>");
+        place.button->setAccessibleName(QString("%1, %2: %3").arg(place.name, place.keyboard ? tl("Keyboard") : tl("Gamepad"), keys));
     }
     showPicture();
 }

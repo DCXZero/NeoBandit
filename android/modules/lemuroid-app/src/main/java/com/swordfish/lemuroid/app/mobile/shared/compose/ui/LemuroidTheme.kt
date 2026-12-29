@@ -27,6 +27,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 
 /** On TVs: the corners of the desktop's full screen UI. */
@@ -113,7 +114,7 @@ private fun AppColors(
 /** NeoBandit: values of the App color setting. */
 const val APP_COLOR_WALLPAPER = "wallpaper"
 const val APP_COLOR_WALLPAPER_VIVID = "wallpaper_vivid"
-private const val APP_COLOR_BLUE = "blue"
+private const val APP_COLOR_SKY = "sky"
 
 /**
  * NeoBandit: a fixed colour: [base] is the colour itself (also the Background tint's), [light] the accent on
@@ -163,8 +164,20 @@ val APP_COLOR_PRESETS: List<Pair<String, AppColorPreset>> =
 /** Wallpaper colours need Android 12. */
 fun wallpaperColorsSupported(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
-/** NeoBandit: the App color when never chosen: the wallpaper's where there is one, blue elsewhere. */
-fun defaultAppColor(): String = if (wallpaperColorsSupported()) APP_COLOR_WALLPAPER else APP_COLOR_BLUE
+/** NeoBandit: the App color when never chosen: the wallpaper's where there is one, sky elsewhere, as on a TV. */
+@Composable
+fun defaultAppColor(): String {
+    val context = LocalContext.current
+    return remember {
+        if (wallpaperColorsSupported() &&
+            !TVHelper.isTV(context)
+        ) {
+            APP_COLOR_WALLPAPER
+        } else {
+            APP_COLOR_SKY
+        }
+    }
+}
 
 /** NeoBandit: the colour scheme for an App color value (see the setting); the default's for an unknown one. */
 fun appColorScheme(
@@ -175,7 +188,7 @@ fun appColorScheme(
     val presets = APP_COLOR_PRESETS.toMap()
     val preset = presets[appColor]
     if (preset != null || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
-        return SeededColors.scheme(preset ?: presets.getValue(APP_COLOR_BLUE), darkTheme)
+        return SeededColors.scheme(preset ?: presets.getValue(APP_COLOR_SKY), darkTheme)
     }
     if (appColor == APP_COLOR_WALLPAPER_VIVID) {
         // Android's seed colour from the wallpaper (or the colour picked in the phone's wallpaper

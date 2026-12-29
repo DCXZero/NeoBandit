@@ -83,7 +83,7 @@ struct Listed {
     bool found;
 };
 
-/** What to show: the files the cores need, one of each group. */
+/** What to show: the files the cores need, one of each group. Those that are there come last. */
 std::vector<Listed> listed(const std::string& systemDirectory);
 
 /** Deletes known BIOS files last seen before [timestampMs] (a scan touches the ones it finds). */

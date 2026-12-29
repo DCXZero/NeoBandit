@@ -90,7 +90,7 @@ constexpr Preset PRESETS[] = {
     {"slate", later("Slate"), {0xff64748b, 0xff94a3b8, 0xff475569}},
     {"gray", later("Gray"), {0xff737373, 0xffa3a3a3, 0xff525252}},
 };
-constexpr const char* BLUE = "blue";
+constexpr const char* SKY = "sky";
 
 /** Behind the windows: from their colour to the tint's. The same: none. */
 struct Tint {
@@ -107,12 +107,12 @@ const Preset* presetOf(const QString& id) {
     return found != std::end(PRESETS) ? found : nullptr;
 }
 
-/** The system's when none of the presets is chosen, or blue where it has none. */
+/** The system's when none of the presets is chosen, or sky where it has none. */
 Accent accentOf(const QString& id) {
     if (const auto* preset = presetOf(id)) return preset->accent;
     const auto system = systemAccent();
     systemInUse = system;
-    return system == Accent {} ? presetOf(BLUE)->accent : system;
+    return system == Accent {} ? presetOf(SKY)->accent : system;
 }
 
 /** As on Android: cards and bars stay a little lighter, to be seen. */
@@ -424,7 +424,7 @@ bool systemHasAccent() { return systemAccent() != Accent {}; }
 
 QString accentInUse(const QString& chosen) {
     if (presetOf(chosen) != nullptr) return chosen;
-    return systemHasAccent() ? "system" : BLUE;
+    return systemHasAccent() ? "system" : SKY;
 }
 
 void applyTheme(const Look& look) {

@@ -17,7 +17,8 @@ namespace app {
 
 namespace {
 
-constexpr int CONTROL = 210;
+constexpr int CONTROL = 210, MOST_CONTROL = 320;
+constexpr const char* IS_CONTROL = "cardControl";
 
 } // namespace
 
@@ -33,15 +34,22 @@ void Card::row(const QString& name, QWidget* control) {
     auto* line = new QHBoxLayout;
     auto* label = new QLabel(name);
     label->setBuddy(control);
-    fitWidth(control);
+    control->setFixedWidth(CONTROL);
+    control->setProperty(IS_CONTROL, true);
     line->addWidget(label, 1);
     line->addWidget(control);
     rows->addLayout(line);
 }
 
-void Card::fitWidth(QWidget* control) {
-    // Wider for a long text, up to half a page.
-    control->setFixedWidth(std::clamp(control->sizeHint().width(), CONTROL, 2 * CONTROL));
+void Card::evenOut(const QWidget& all) {
+    QList<QWidget*> controls;
+    int wide = CONTROL;
+    for (auto* each : all.findChildren<QWidget*>()) {
+        if (!each->property(IS_CONTROL).toBool()) continue;
+        controls << each;
+        wide = std::max(wide, each->sizeHint().width());
+    }
+    for (auto* each : controls) each->setFixedWidth(std::min(wide, MOST_CONTROL));
 }
 
 void Card::heading(const QString& name) {

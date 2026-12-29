@@ -102,7 +102,7 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
     versionText->setForegroundRole(QPalette::PlaceholderText);
     auto* copy = new QToolButton;
     copy->setIcon(icon("copy"));
-    copy->setToolTip(tl("Copy the version, to report a problem"));
+    copy->setToolTip(tl("Copy version info"));
     connect(copy, &QToolButton::clicked, this, [] { QApplication::clipboard()->setText(versionReport()); });
     auto* versionRow = new QHBoxLayout;
     versionRow->addWidget(versionText);

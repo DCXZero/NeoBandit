@@ -80,7 +80,7 @@ BigScreen::Page BigScreen::generalPage(Surface on) {
     auto& settings = window.settings;
     Page page {.title = tls("General")};
     page.rows.push_back(heading(tl("Appearance")));
-    page.rows.push_back(choice(on, tl("Theme"), {{"system", tl("Follow system")}, {"light", tl("Light")}, {"dark", tl("Dark")}, {"black", tl("OLED Black")}}, settings.theme(), [this](const QVariant& theme) {
+    page.rows.push_back(choice(on, tl("Theme"), {{"system", tl("Follow system")}, {"light", text("theme_light")}, {"dark", tl("Dark")}, {"black", tl("OLED Black")}}, settings.theme(), [this](const QVariant& theme) {
         window.settings.setTheme(theme.toString());
         window.updateTheme();
     }));
@@ -654,7 +654,7 @@ BigScreen::Page BigScreen::buttonsPage(const QString& gamepad, const QString& na
                 QStringList codes;
                 for (const int code : bindings.of(*does)) codes << written(keyboard, code);
                 const auto title = fullName(*does, row.name);
-                auto line = action(title, [this, gamepad, does = *does, title] { waitForButton(gamepad, does, title, false); }, {}, codes.isEmpty() ? tl("None") : codes.join(", "));
+                auto line = action(title, [this, gamepad, does = *does, title] { waitForButton(gamepad, does, title, false); }, {}, codes.isEmpty() ? text("value_mupen64plus_mupen64plus_pak1_none") : codes.join(", "));
                 if (!keyboard) line.codes = bindings.of(*does);
                 line.options = [this, on, gamepad, does = *does, title] {
                     open(Surface::Popup, [this, on, gamepad, does, title] {
@@ -808,7 +808,7 @@ BigScreen::Page BigScreen::aboutPage(Surface on) {
     page.rows.back().detail = text("about_wiki_description").toStdString();
     page.rows.push_back(action(text("about_report_problem"), [] { QDesktopServices::openUrl(QUrl(PROBLEMS_PAGE)); }));
     page.rows.back().detail = text("about_report_problem_description").toStdString();
-    page.rows.push_back(action(tl("Copy the version, to report a problem"), [this] {
+    page.rows.push_back(action(tl("Copy version info"), [this] {
         QGuiApplication::clipboard()->setText(versionReport());
         toast(tl("Copied"));
     }));

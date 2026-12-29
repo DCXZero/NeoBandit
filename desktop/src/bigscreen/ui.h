@@ -214,6 +214,8 @@ private:
         std::vector<Box> places;
         /** Of a row with one line. */
         float rowHigh = ROW;
+        /** Its letters and rows are bigger than they usually are. */
+        float grow = 1;
         bool follow = false;
         void open(int newDepth, Page newPage);
         bool move(int dy);
@@ -303,8 +305,8 @@ private:
     void drawPage(const Box& area, PageView& view, bool active);
     /** Over [area]: the page's gamepad. Returns what's left for the rows. */
     Box drawGamepad(const Box& area, PageView& view);
-    void drawRow(const Box& box, const Row& row, bool focus);
-    void drawWarning(const Box& box, const std::string& text);
+    void drawRow(const Box& box, const Row& row, bool focus, float grow);
+    void drawWarning(const Box& box, const std::string& text, float size);
     void drawButton(const Box& box, const Row& row, bool focus);
     void drawCard(const Box& box, const Row& row, bool focus);
     /** A state's. */
@@ -315,6 +317,7 @@ private:
     void drawMenu();
     /** Of what's in the game's menu, in the middle of the screen. */
     float menuWidth() const;
+    /** From the window's edges to its texts, also in the bars. */
     float menuMargin() const;
     /** Of the bars at the top and the bottom. */
     Color barColor() const;

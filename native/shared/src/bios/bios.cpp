@@ -147,6 +147,7 @@ std::vector<Listed> listed(const std::string& systemDirectory) {
         }
         result.push_back({i, found});
     }
+    std::ranges::stable_partition(result, [](const Listed& one) { return !one.found; });
     return result;
 }
 

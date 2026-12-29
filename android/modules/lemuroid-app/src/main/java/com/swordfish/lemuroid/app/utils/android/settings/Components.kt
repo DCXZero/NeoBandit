@@ -1,9 +1,13 @@
 package com.swordfish.lemuroid.app.utils.android.settings
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.BringIntoViewSpec
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -65,21 +69,50 @@ import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalPureBlack
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.panel
 import kotlin.math.roundToInt
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun LemuroidSettingsPage(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(top = 12.dp, bottom = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-        content = content,
-    )
+    val scroll = rememberScrollState()
+    val usual = LocalBringIntoViewSpec.current
+    val spec = if (LocalTVSettingsPage.current) remember(scroll, usual) { BackToTop(scroll, usual) } else usual
+    CompositionLocalProvider(LocalBringIntoViewSpec provides spec) {
+        Column(
+            modifier =
+                modifier
+                    .fillMaxWidth()
+                    .verticalScroll(scroll)
+                    .padding(top = 12.dp, bottom = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            content = content,
+        )
+    }
 }
+
+/**
+ * NeoBandit: a TV's page only scrolls to what has the focus: one of its first rows also shows what's above it, which
+ * can't have the focus.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+private class BackToTop(
+    private val scroll: ScrollState,
+    private val usual: BringIntoViewSpec,
+) : BringIntoViewSpec {
+    override fun calculateScrollDistance(
+        offset: Float,
+        size: Float,
+        containerSize: Float,
+    ): Float {
+        val place = offset + scroll.value
+        if (place + size <= containerSize * FIRST_ROWS) return -scroll.value.toFloat()
+        return usual.calculateScrollDistance(offset, size, containerSize)
+    }
+}
+
+/** How much of the page, from its top, they take. */
+private const val FIRST_ROWS = 0.7f
 
 /**
  * NeoBandit: true for the pages shown inside the TV interface: they look as its own rows do, with no cards, and

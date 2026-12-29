@@ -28,10 +28,12 @@ constexpr float ROUND = 8, BIG_ROUND = ROUND + 4, SMALL_ROUND = ROUND - 3;
 constexpr float TITLE = 26, UNDER_TITLE = 54, TOP = 12;
 /** Between a row's edge and what it has in it. */
 constexpr float ROW_EDGE = 18;
-/** Of the game's menu: its top bar, the column over a clear picture, and the widest that its rows get, in one column and in two. */
-constexpr float MENU_BAR = 88, MENU_SIDE = 400, MENU_ONE = 900, MENU_TWO = 1560;
+/** Of the game's menu: its top bar, the column over a clear picture, and how wide its pages are, all the same: what the widest one, in two columns, needs. A gamepad's picture needs more. */
+constexpr float MENU_BAR = 88, MENU_SIDE = 400, MENU_WIDE = 1040, MENU_GAMEPAD = 1360;
 /** A row in the game's menu, as the window has room for them. */
 constexpr float LEAST_ROW = 46, MOST_ROW = 64;
+/** How much bigger its rows and letters are than elsewhere, and the least room for it. */
+constexpr float MENU_GROWS = 1.125f, MENU_ROOM = 640;
 /** Letters of a game's menu in a small window: pixels of a unit at least, for each of the screen's density. */
 constexpr float LEAST_SCALE = 1.13f;
 /** In a warning's box: around its text, and its picture with the space after it. */
@@ -597,8 +599,10 @@ float Ui::layOut(PageView& view, float wide) {
         for (int i = 0; i < int(rows.size()); i++) view.places.push_back({columnAt(i % columns, columns, each, wide, canvas.scale()), float(i / columns) * (high + GAP), each, high});
         return view.places.empty() ? 0 : view.places.back().bottom();
     }
-    const auto highOf = [this](const Row& row, float wide) {
-        return row.danger ? canvas.heightOf(row.text, wide - 2 * WARNING_EDGE - WARNING_ICON, 15) + 22 : canvas.heightOf(row.text, wide - 36, 15) + 16;
+    const float grow = view.grow;
+    const auto highOf = [this, grow](const Row& row, float wide) {
+        const float size = 15 * grow;
+        return row.danger ? canvas.heightOf(row.text, wide - 2 * WARNING_EDGE - WARNING_ICON, size) + 22 : canvas.heightOf(row.text, wide - 36, size) + 16;
     };
     if (view.page.dialog) {
         constexpr float EDGE = 18, BETWEEN = 10, HIGH = 44;
@@ -635,8 +639,8 @@ float Ui::layOut(PageView& view, float wide) {
     std::array<float, 2> tops {};
     for (const auto& row : rows) {
         const size_t column = two && row.second ? 1 : 0;
-        const float high = row.kind == Row::Kind::Heading ? 38 : row.kind == Row::Kind::Note ? highOf(row, each) + (row.danger ? 8 : 0) :
-                           row.detail.empty() ? view.rowHigh : 42 + canvas.heightOf(row.detail, each * 0.68f, 13);
+        const float high = row.kind == Row::Kind::Heading ? 38 * grow : row.kind == Row::Kind::Note ? highOf(row, each) + (row.danger ? 8 : 0) :
+                           row.detail.empty() ? view.rowHigh : 42 * grow + canvas.heightOf(row.detail, each * 0.68f, 13 * grow);
         // A warning is a box: it doesn't touch the row before it.
         if (row.danger && row.kind == Row::Kind::Note && tops[column] > 0) tops[column] += 6;
         view.places.push_back({float(column) * (each + GAP), tops[column], each, high});
@@ -772,7 +776,7 @@ void Ui::drawPage(const Box& whole, PageView& view, bool active) {
         if (box.y > area.bottom() || box.bottom() < area.y) continue;
         if (view.page.cards) drawCard(box, rows[size_t(i)], active && i == view.focus);
         else if (view.page.dialog && rows[size_t(i)].canFocus()) drawButton(box, rows[size_t(i)], active && i == view.focus);
-        else drawRow(box, rows[size_t(i)], active && i == view.focus);
+        else drawRow(box, rows[size_t(i)], active && i == view.focus, view.grow);
         if (!rows[size_t(i)].canFocus()) continue;
         const float top = std::max(box.y, area.y);
         hit({box.x, top, box.w, std::min(box.bottom(), area.bottom()) - top}, [&view, i] { view.focus = i; });
@@ -787,21 +791,19 @@ void Ui::drawScrollbar(const Box& place, const Glide& glide, float shown) {
     canvas.fill({place.x, place.y + (place.h - high) * glide.now / glide.most, place.w, high}, soft(0.3f), place.w / 2);
 }
 
-void Ui::drawRow(const Box& box, const Row& row, bool focus) {
+void Ui::drawRow(const Box& box, const Row& row, bool focus, float grow) {
     float x = box.x + 18;
     if (row.kind == Row::Kind::Heading) {
-        canvas.text(x, box.y + 24, row.text, {.size = 14, .color = look.accent, .bold = true, .most = box.w - 36});
+        canvas.text(x, box.y + 24 * grow, row.text, {.size = 14 * grow, .color = look.accent, .bold = true, .most = box.w - 36});
         return;
     }
     if (row.kind == Row::Kind::Note) {
-        if (row.danger) return drawWarning(box, row.text);
-        canvas.paragraph(x, box.y + 6, box.w - 36, row.text, 15, row.strong ? look.text : look.muted);
+        if (row.danger) return drawWarning(box, row.text, 15 * grow);
+        canvas.paragraph(x, box.y + 6, box.w - 36, row.text, 15 * grow, row.strong ? look.text : look.muted);
         return;
     }
     if (focus) canvas.fill(box, look.base, ROUND);
-    // Bigger in the rows that the game's menu made higher.
-    const bool big = row.detail.empty() && box.h >= 58;
-    const float nameSize = big ? 18 : 16, valueSize = big ? 17 : 15, iconSize = big ? 28 : 24;
+    const float nameSize = 16 * grow, valueSize = 15 * grow, detailSize = 13 * grow, iconSize = std::round(24 * grow);
     const float shown = row.disabled ? 0.45f : 1;
     const auto text = faded(focus ? look.onBase : row.danger ? red() : look.text, shown), quiet = faded(focus ? look.onBase : look.muted, shown);
     const float middle = box.y + box.h / 2;
@@ -846,9 +848,9 @@ void Ui::drawRow(const Box& box, const Row& row, bool focus) {
             right -= 28;
         }
         if (!row.longest.empty()) {
-            const float wide = canvas.measure(row.longest, 15, false), center = right - wide / 2;
+            const float wide = canvas.measure(row.longest, valueSize, false), center = right - wide / 2;
             if (row.found) drawPicture(look.dark ? "icon:found-dark" : "icon:found-light", {center - 11, middle - 11, 22, 22});
-            else canvas.text(center, middle, row.value, {.size = 15, .color = quiet, .side = Side::Center});
+            else canvas.text(center, middle, row.value, {.size = valueSize, .color = quiet, .side = Side::Center});
             right -= wide + 14;
         }
         if (row.more) {
@@ -869,18 +871,18 @@ void Ui::drawRow(const Box& box, const Row& row, bool focus) {
         canvas.text(x, middle, row.text, {.size = nameSize, .color = text, .bold = true, .most = most});
         return;
     }
-    const float wide = std::min(most, box.w * 0.68f), high = canvas.heightOf(row.detail, wide, 13);
-    canvas.text(x, middle - high / 2 - 2, row.text, {.size = 16, .color = text, .bold = true, .most = most});
-    canvas.paragraph(x, middle - high / 2 + 11, wide, row.detail, 13, quiet);
+    const float wide = std::min(most, box.w * 0.68f), high = canvas.heightOf(row.detail, wide, detailSize);
+    canvas.text(x, middle - high / 2 - 2 * grow, row.text, {.size = nameSize, .color = text, .bold = true, .most = most});
+    canvas.paragraph(x, middle - high / 2 + 11 * grow, wide, row.detail, detailSize, quiet);
 }
 
 /** As in the window's UI and on Android. */
-void Ui::drawWarning(const Box& box, const std::string& text) {
-    const float wide = box.w - 2 * WARNING_EDGE - WARNING_ICON, high = canvas.heightOf(text, wide, 15);
+void Ui::drawWarning(const Box& box, const std::string& text, float size) {
+    const float wide = box.w - 2 * WARNING_EDGE - WARNING_ICON, high = canvas.heightOf(text, wide, size);
     canvas.fill({box.x, box.y, box.w, high + 22}, look.warningLine, ROUND);
     canvas.fill({box.x + 1, box.y + 1, box.w - 2, high + 20}, look.warning, ROUND - 1);
     drawIcon("warning", {box.x + WARNING_EDGE, box.y + 10, 22, 22}, look.warningIcon);
-    canvas.paragraph(box.x + WARNING_EDGE + WARNING_ICON, box.y + 11, wide, text, 15, look.warningText);
+    canvas.paragraph(box.x + WARNING_EDGE + WARNING_ICON, box.y + 11, wide, text, size, look.warningText);
 }
 
 /** Of a dialog. */
@@ -992,14 +994,9 @@ void Ui::drawBackground(Color color) {
     if (drawPicture(name, screen, faded(WHITE, float(color >> 24) / 255)) == 0) canvas.background(color, withTint(color), app::tintAt);
 }
 
-float Ui::menuWidth() const {
-    const auto& page = menu.page;
-    const bool two = page.cards || page.gamepad || std::ranges::any_of(page.rows, &Row::second);
-    // What the rows have in them starts and ends where what's in the bars does.
-    return std::min(canvas.width() - 2 * (menuMargin() - (page.cards ? 0 : ROW_EDGE)), two ? MENU_TWO : MENU_ONE);
-}
+float Ui::menuWidth() const { return std::min(canvas.width() - 2 * (std::min(MARGIN, canvas.width() * 0.04f) - ROW_EDGE), menu.page.gamepad ? MENU_GAMEPAD : MENU_WIDE); }
 
-float Ui::menuMargin() const { return std::max(std::min(MARGIN, canvas.width() * 0.04f), (canvas.width() - MENU_TWO) / 2 + ROW_EDGE); }
+float Ui::menuMargin() const { return (canvas.width() - menuWidth()) / 2 + ROW_EDGE; }
 
 void Ui::drawMenu() {
     const float w = canvas.width(), h = canvas.height();
@@ -1036,17 +1033,19 @@ void Ui::drawMenu() {
     canvas.text(x, middle + 15, page.subtitle, {.size = 15, .color = look.muted, .most = most});
     drawStatus(middle, right);
 
-    const float used = menuWidth(), space = h * 0.022f;
+    // Cards are where the rows have their texts.
+    const float used = menuWidth() - (page.cards ? 2 * ROW_EDGE : 0), space = h * 0.022f;
     Box area {(w - used) / 2, bar.bottom() + space, used, h - bar.bottom() - FOOTER - 2 * space};
     // The first page fills the room between the bars, with higher rows, or is in its middle.
-    menu.rowHigh = ROW;
+    menu.grow = h >= MENU_ROOM && w >= MENU_ROOM ? MENU_GROWS : 1;
+    menu.rowHigh = ROW * menu.grow;
     if (menu.depth == 1) {
-        const float all = layOut(menu, area.w);
+        const float all = layOut(menu, area.w), high = menu.rowHigh;
         std::array<int, 2> counts {};
         for (const auto& place : menu.places) counts[place.x > 0 ? 1 : 0]++;
         const int count = std::max({1, counts[0], counts[1]});
-        menu.rowHigh = std::clamp(std::floor(ROW + (area.h - all) / float(count)), LEAST_ROW, MOST_ROW);
-        const float over = std::max(0.0f, (area.h - all - (menu.rowHigh - ROW) * float(count)) / 2);
+        menu.rowHigh = std::clamp(std::floor(high + (area.h - all) / float(count)), LEAST_ROW, MOST_ROW);
+        const float over = std::max(0.0f, (area.h - all - (menu.rowHigh - high) * float(count)) / 2);
         area.y += over;
         area.h -= over;
     }

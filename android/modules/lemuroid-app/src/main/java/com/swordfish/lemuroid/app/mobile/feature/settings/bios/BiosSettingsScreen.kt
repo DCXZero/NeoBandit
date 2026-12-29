@@ -28,11 +28,11 @@ fun BiosScreen(
             .value
 
     LemuroidSettingsPage(modifier = modifier.fillMaxSize()) {
-        if (uiState.detected.isNotEmpty()) {
-            DetectedEntries(uiState.detected)
-        }
         if (uiState.notDetected.isNotEmpty()) {
             SupportedEntries(uiState.notDetected)
+        }
+        if (uiState.detected.isNotEmpty()) {
+            DetectedEntries(uiState.detected)
         }
     }
 }

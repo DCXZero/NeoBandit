@@ -123,6 +123,7 @@ SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, Drive
     auto* layout = new QVBoxLayout(this);
     layout->addLayout(middle, 1);
     layout->addWidget(buttons);
+    Card::evenOut(*this);
 }
 
 void SettingsDialog::showControls() { names->setCurrentRow(controlsRow); }
@@ -253,7 +254,7 @@ QWidget* SettingsDialog::generalPage() {
         emit themeChanged();
     });
     tint->setEnabled(settings.theme() != "black");
-    look->row(tl("Theme"), choice({{"system", tl("Follow system")}, {"light", tl("Light")}, {"dark", tl("Dark")}, {"black", tl("OLED Black")}}, settings.theme(), [this, tint](const QVariant& theme) {
+    look->row(tl("Theme"), choice({{"system", tl("Follow system")}, {"light", text("theme_light")}, {"dark", tl("Dark")}, {"black", tl("OLED Black")}}, settings.theme(), [this, tint](const QVariant& theme) {
         settings.setTheme(theme.toString());
         tint->setEnabled(settings.theme() != "black");
         emit themeChanged();
@@ -499,7 +500,7 @@ QComboBox* SettingsDialog::graphicsCardChoice() {
         QMetaObject::invokeMethod(qApp, [box, names] {
             if (box == nullptr) return;
             for (const auto& name : names) if (box->findData(name) < 0) box->addItem(name, name);
-            Card::fitWidth(box);
+            Card::evenOut(*box->window());
         });
     });
     return box;
@@ -775,6 +776,7 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
             }));
         }
     }
+    Card::evenOut(*this);
 }
 
 /** What the cache takes, with a button to delete it. Turning it off deletes it too. */

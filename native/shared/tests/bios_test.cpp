@@ -74,6 +74,8 @@ TEST_CASE("BIOS lists: one of each group, found when any of it is there") {
 
     writeFile(files::join(directory, "scph1001.bin"), "x");
     CHECK(bios::listed(directory).size() == 34);
+    CHECK(bios::listed(directory).back().found);
+    CHECK_FALSE(bios::listed(directory).front().found);
     CHECK(found("scph5501.bin") == true);
     CHECK(found("scph5500.bin") == false);
     CHECK_FALSE(found("scph1001.bin"));

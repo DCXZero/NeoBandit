@@ -18,10 +18,9 @@ class Card : public QFrame {
 public:
     explicit Card(const QString& title = {});
 
-    /** [control]: as wide as every other one. */
     void row(const QString& name, QWidget* control);
-    /** As wide as what it shows needs, within the limits of a row. */
-    static void fitWidth(QWidget* control);
+    /** Makes the controls of every card in it as wide as the one that needs the most, within the limits of a row. */
+    static void evenOut(const QWidget& all);
     void add(QWidget* widget);
     /** The name of a part of it. */
     void heading(const QString& name);

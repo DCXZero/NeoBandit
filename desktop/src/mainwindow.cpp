@@ -469,7 +469,7 @@ void MainWindow::createMenus() {
     keysAction = help->addAction(tl("&Keys"), QKeySequence(Qt::Key_F1), this, &MainWindow::showKeys);
     help->addAction("&Wiki", this, [] { QDesktopServices::openUrl(QUrl(WIKI)); });
     help->addAction(text("about_report_problem"), this, [] { QDesktopServices::openUrl(QUrl(PROBLEMS_PAGE)); });
-    help->addAction(tl("Copy the version, to report a problem"), this, [this] {
+    help->addAction(tl("Copy version info"), this, [this] {
         QGuiApplication::clipboard()->setText(versionReport());
         mention(tl("Copied"));
     });
