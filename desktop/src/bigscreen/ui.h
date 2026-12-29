@@ -22,6 +22,8 @@ struct Look {
     Color base = solid(0x0072e4), onBase = WHITE, accent = solid(0x81b7ff);
     /** The window's color where the background tint is the strongest; the same: none. */
     Color tint = window;
+    /** Of a warning's box. */
+    Color warning = solid(0x680a16), warningLine = warning, warningText = solid(0xffe3e6), warningIcon = warningText;
     bool dark = true;
 };
 

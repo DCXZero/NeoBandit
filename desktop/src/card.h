@@ -2,6 +2,7 @@
 // NeoBandit.
 #pragma once
 
+#include <QComboBox>
 #include <QFrame>
 
 #include <vector>
@@ -19,6 +20,8 @@ public:
 
     /** [control]: as wide as every other one. */
     void row(const QString& name, QWidget* control);
+    /** As wide as what it shows needs, within the limits of a row. */
+    static void fitWidth(QWidget* control);
     void add(QWidget* widget);
     /** The name of a part of it. */
     void heading(const QString& name);
@@ -29,6 +32,16 @@ public:
 
 private:
     QVBoxLayout* rows;
+};
+
+/** A drop-down list in a scrolling page: the wheel scrolls the page, instead of changing the choice. A choice too long for it is shortened. */
+class ChoiceBox : public QComboBox {
+public:
+    explicit ChoiceBox(QWidget* parent = nullptr);
+
+protected:
+    void paintEvent(QPaintEvent* event) override;
+    void wheelEvent(QWheelEvent* event) override;
 };
 
 QLabel* noteLabel(const QString& text);

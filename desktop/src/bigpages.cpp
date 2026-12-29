@@ -219,6 +219,11 @@ void BigScreen::updateLook() {
     look.base = colorOf(chosen);
     look.onBase = colorOf(palette.color(QPalette::HighlightedText));
     look.accent = colorOf(palette.color(QPalette::Accent));
+    const auto warning = warningColors();
+    look.warning = colorOf(QColor::fromRgb(warning.fill));
+    look.warningLine = colorOf(QColor::fromRgb(warning.line));
+    look.warningText = colorOf(QColor::fromRgb(warning.text));
+    look.warningIcon = colorOf(QColor::fromRgb(warning.icon));
     window.player->withBigScreen([look](Ui& ui) { ui.setLook(look); });
 }
 

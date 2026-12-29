@@ -3,15 +3,19 @@
 #include "theme.h"
 
 #include <QApplication>
+#include <QCheckBox>
 #include <QComboBox>
 #include <QDialog>
 #include <QIconEngine>
+#include <QLineEdit>
 #include <QMainWindow>
 #include <QMenu>
 #include <QPaintEvent>
 #include <QPainter>
 #include <QPalette>
+#include <QPushButton>
 #include <QStyleHints>
+#include <QStyleOptionButton>
 #include <QStyledItemDelegate>
 
 #include <algorithm>
@@ -166,22 +170,22 @@ QPalette paletteOf(const Colors& c) {
     return palette;
 }
 
-// @names are the colours above.
+// @names are the colours above. The boxes whose border is transparent here, and the lines, are painted by paintBoxes(): only their room is set here.
 const char* const STYLE = R"(
-    QToolTip { background: @raised; color: @text; border: 1px solid @line; border-radius: 4px; padding: 4px; }
+    QToolTip { background: transparent; color: @text; border: 1px solid transparent; padding: 4px; }
     QMenuBar { background: transparent; padding: 1px 6px; }
     QMenuBar::item { padding: 4px 10px; border-radius: 5px; background: transparent; }
     QMenuBar::item:selected { background: @hover; }
-    QMenu { background: @raised; border: 1px solid @line; border-radius: 7px; padding: 5px; }
+    QMenu { background: transparent; border: 1px solid transparent; padding: 5px; }
     QMenu::item { padding: 6px 28px 6px 10px; border-radius: 5px; }
     QMenu::item:selected { background: @hover; }
     QMenu::item:disabled { color: @disabled; background: transparent; }
-    QMenu::separator { height: 1px; background: @line; margin: 5px 8px; }
+    QMenu::separator { height: 1px; background: transparent; margin: 5px 8px; }
     QMenu::icon { padding-left: 8px; }
     QMenu::indicator { width: 14px; height: 14px; left: 8px; }
 
-    QToolBar { background: transparent; border: 0; border-bottom: 1px solid @line; padding: 2px 8px; spacing: 2px; }
-    QToolBar::separator { background: @disabled; width: 1px; margin: 8px 5px; }
+    QToolBar { background: transparent; border: 0; border-bottom: 1px solid transparent; padding: 2px 8px; spacing: 2px; }
+    QToolBar::separator { background: transparent; width: 1px; margin: 8px 5px; }
     QToolButton { border: 0; border-radius: 6px; padding: 5px 8px; background: transparent; color: @text; }
     QToolBar QToolButton { min-width: 50px; padding: 8px 4px; }
     QToolButton:hover { background: @hover; }
@@ -194,41 +198,34 @@ const char* const STYLE = R"(
     QListWidget#sidebar::item:hover:enabled:!selected { background: @hover; }
     QListWidget#sidebar::item:selected { background: @highlight; color: @highlightedText; }
     QWidget#library, QListView#games, QScrollArea, QScrollArea > QWidget > QWidget { background: transparent; }
-    QFrame#section { background: @pane; border: 1px solid @line; border-radius: 10px; }
-    QPushButton#tab { background: transparent; border: 1px solid transparent; padding: 6px 16px; }
-    QPushButton#tab:hover { background: @hover; }
-    QPushButton#tab:checked { background: @highlight; color: @highlightedText; }
-    QPushButton#tab:focus { border-color: @accent; }
-    QLabel#sizeText { background: @raised; border: 1px solid @line; border-radius: 6px; padding: 4px 8px; }
-    QListWidget#folders { border: 1px solid @line; border-radius: 6px; padding: 4px; }
+    QFrame#section { background: transparent; border: 1px solid transparent; }
+    QPushButton#tab { padding: 6px 16px; }
+    QPushButton#tab:checked { color: @highlightedText; }
+    QFrame#warning QLabel { color: @warning; }
+    QLabel#sizeText { background: transparent; border: 1px solid transparent; padding: 4px 8px; }
+    QListWidget#folders { border: 1px solid transparent; padding: 4px; }
     QTreeWidget { outline: 0; selection-background-color: @hover; selection-color: @text; }
     QTreeWidget::item { min-height: 28px; padding: 0 4px; border: 0; }
     QTreeWidget::item:selected { background: @hover; }
     QTreeWidget#files::item { min-height: 24px; padding-right: 28px; }
-    QSplitter::handle { background: @line; }
-    QStatusBar { background: transparent; color: @muted; border-top: 1px solid @line; }
+    QSplitter::handle { background: transparent; }
+    QStatusBar { background: transparent; color: @muted; border-top: 1px solid transparent; }
     QStatusBar::item { border: 0; }
 
-    QPushButton { background: @pane; border: 1px solid @line; border-radius: 6px; padding: 6px 14px; }
-    QPushButton:hover { background: @hover; }
-    QPushButton:pressed { background: @base; }
-    QPushButton:focus { border-color: @accent; }
+    QPushButton { background: transparent; border: 1px solid transparent; padding: 6px 14px; }
     QPushButton:disabled { color: @disabled; }
     QPushButton#code { padding: 0 8px; min-height: 34px; }
-    QPushButton#code:pressed { border-color: @accent; }
     QDialogButtonBox { dialogbuttonbox-buttons-have-icons: 0; }
     QCheckBox { spacing: 8px; }
-    QCheckBox::indicator, QTreeView::indicator, QListView::indicator { width: 16px; height: 16px; border: 1px solid @disabled; border-radius: 4px; background: @base; }
-    QCheckBox::indicator:hover { border-color: @accent; }
-    QCheckBox::indicator:checked, QTreeView::indicator:checked, QListView::indicator:checked { background: @accent; border-color: @accent; image: url(:/icons/@check.png); }
-    QCheckBox::indicator:disabled { border-color: @line; }
-    QLineEdit, QComboBox { background: @pane; border: 1px solid @line; border-radius: 6px; padding: 5px 8px; }
-    QLineEdit:focus, QComboBox:focus { border-color: @accent; }
-    QComboBox:hover { background: @hover; }
+    QCheckBox::indicator { width: 16px; height: 16px; border: 1px solid transparent; background: transparent; }
+    QCheckBox::indicator:checked { image: url(:/icons/@check.png); }
+    QTreeView::indicator, QListView::indicator { width: 16px; height: 16px; border: 1px solid @disabled; border-radius: 4px; background: @base; }
+    QTreeView::indicator:checked, QListView::indicator:checked { background: @accent; border-color: @accent; image: url(:/icons/@check.png); }
+    QLineEdit, QComboBox { background: transparent; border: 1px solid transparent; padding: 5px 8px; }
     QComboBox::drop-down { border: 0; width: 24px; }
     QComboBox::down-arrow { image: url(:/icons/arrow.png); width: 18px; height: 18px; }
     QComboBox { combobox-popup: 0; }
-    QComboBox QAbstractItemView { background: @raised; border: 1px solid @line; border-radius: 7px; padding: 4px; outline: 0; }
+    QComboBox QAbstractItemView { background: transparent; border: 1px solid transparent; padding: 4px; outline: 0; }
     QComboBox QAbstractItemView::item { min-height: 28px; padding: 0 8px; border-radius: 5px; color: @text; }
     QComboBox QAbstractItemView::item:selected { background: @hover; }
     QHeaderView::section { background: @window; color: @muted; border: 0; border-bottom: 1px solid @line; padding: 6px 8px; }
@@ -260,9 +257,100 @@ QString styleOf(const Colors& c, bool dark) {
     };
     QString style = STYLE;
     for (const auto& [name, color] : names) style.replace(name, QColor::fromRgb(color).name());
-    // Panels, and what's on them: on dark, each as much lighter than what's behind it, and the tint shows through.
-    style.replace("@pane", QColor::fromRgba(dark ? 0x10ffffff : c.raised).name(QColor::HexArgb));
+    style.replace("@warning", QColor::fromRgb(warningColors().text).name());
     return style.replace("@check", dark ? "check-dark" : "check-light");
+}
+
+/** The ones in use, for paintBoxes(). */
+Colors shown = DARK;
+/** Panels, and what's on them: on dark, each as much lighter than what's behind it, and the tint shows through. */
+QRgb pane = 0;
+
+constexpr WarningColors WARNING_ON_DARK {0xff680a16, 0xff680a16, 0xffffe3e6, 0xffffe3e6}, WARNING_ON_LIGHT {0xffef9a92, 0xffef9a92, 0xff3b0906, 0xff3b0906};
+
+/** The thinnest line, about one point, in the screen's own pixels. */
+qreal thinLine(const QTransform& toScreen) { return std::max(1.0, std::floor(toScreen.m11() + 0.01)); }
+
+/** The screen's whole pixels inside a place. At a scale such as 125 % its sides may be between two of them, where lines would be blurred or half cut off. */
+QRectF wholePixels(const QTransform& toScreen, const QRectF& place) {
+    const auto on = toScreen.mapRect(place);
+    return {QPointF(std::ceil(on.left() - 0.01), std::ceil(on.top() - 0.01)), QPointF(std::floor(on.right() + 0.01), std::floor(on.bottom() + 0.01))};
+}
+
+/** A round box with a thin border: as sharp and as thick on each side, at any scale. */
+void paintBox(QPainter& painter, const QRectF& place, QRgb fill, QRgb line, qreal radius) {
+    const auto toScreen = painter.deviceTransform();
+    const qreal thick = thinLine(toScreen), half = thick / 2;
+    painter.setRenderHint(QPainter::Antialiasing);
+    painter.setPen(QPen(QColor::fromRgba(line), thick / toScreen.m11()));
+    painter.setBrush(QColor::fromRgba(fill));
+    painter.drawRoundedRect(toScreen.inverted().mapRect(wholePixels(toScreen, place).adjusted(half, half, -half, -half)), radius, radius);
+}
+
+/** From a place's left and top, along its longer side. */
+void paintLine(QPainter& painter, const QRectF& place, QRgb color) {
+    const auto toScreen = painter.deviceTransform();
+    auto on = wholePixels(toScreen, place);
+    const auto from = toScreen.map(place.topLeft());
+    if (place.height() > place.width()) on = QRectF(std::round(from.x()), on.top(), thinLine(toScreen), on.height());
+    else on = QRectF(on.left(), std::round(from.y()), on.width(), thinLine(toScreen));
+    painter.fillRect(toScreen.inverted().mapRect(on), QColor::fromRgba(color));
+}
+
+/** The boxes and lines of the app's widgets, under what they show. The style's own aren't on whole pixels. */
+void paintBoxes(QWidget& widget) {
+    const QRectF all = widget.rect();
+    const bool usable = widget.isEnabled(), hovered = usable && widget.underMouse(), focused = usable && widget.hasFocus();
+    const auto name = widget.objectName();
+    const auto box = [&](QRgb fill, QRgb line, qreal radius) {
+        QPainter painter(&widget);
+        paintBox(painter, all, fill, line, radius);
+    };
+    const auto line = [&](const QRectF& place, QRgb color) {
+        QPainter painter(&widget);
+        paintLine(painter, place, color);
+    };
+    if (const auto* button = qobject_cast<QPushButton*>(&widget)) {
+        const bool tab = name == "tab", pressed = button->isDown();
+        const QRgb fill = tab && button->isChecked() ? shown.highlight : pressed && !tab ? shown.base : hovered ? shown.hover : tab ? 0 : pane;
+        box(fill, focused || (pressed && name == "code") ? shown.accent : tab ? 0 : shown.line, 6);
+    } else if (qobject_cast<QComboBox*>(&widget) != nullptr) {
+        box(hovered ? shown.hover : pane, focused ? shown.accent : shown.line, 6);
+    } else if (qobject_cast<QLineEdit*>(&widget) != nullptr) {
+        box(pane, focused ? shown.accent : shown.line, 6);
+    } else if (const auto* check = qobject_cast<QCheckBox*>(&widget)) {
+        QStyleOptionButton option;
+        option.initFrom(check);
+        const QRectF place = check->style()->subElementRect(QStyle::SE_CheckBoxIndicator, &option, check);
+        QPainter painter(&widget);
+        paintBox(painter, place, check->isChecked() ? shown.accent : shown.base, !usable ? shown.line : check->isChecked() || hovered ? shown.accent : shown.disabled, 4);
+    } else if (name == "section") {
+        box(pane, shown.line, 10);
+    } else if (name == "warning") {
+        const auto colors = warningColors();
+        box(colors.fill, colors.line, 8);
+    } else if (name == "sizeText") {
+        box(shown.raised, shown.line, 6);
+    } else if (name == "folders") {
+        box(0, shown.line, 6);
+    } else if (const auto* menu = qobject_cast<QMenu*>(&widget)) {
+        box(shown.raised, shown.line, 7);
+        for (auto* action : menu->actions()) {
+            if (action->isSeparator() && action->isVisible()) line(QRectF(menu->actionGeometry(action)).adjusted(8, 5, -8, -5), shown.line);
+        }
+    } else if (widget.inherits("QTipLabel")) {
+        box(shown.raised, shown.line, 4);
+    } else if (widget.inherits("QComboBoxListView")) {
+        box(shown.raised, shown.line, 7);
+    } else if (widget.inherits("QToolBarSeparator")) {
+        line(all.adjusted(5, 8, -5, -8), shown.disabled);
+    } else if (widget.inherits("QSplitterHandle")) {
+        line(all, shown.line);
+    } else if (widget.inherits("QToolBar")) {
+        line({0, all.height() - 1, all.width(), 1}, shown.line);
+    } else if (widget.inherits("QStatusBar")) {
+        line({0, 0, all.width(), 1}, shown.line);
+    }
 }
 
 /** A white picture, painted in the palette's colour of the moment. */
@@ -287,7 +375,7 @@ private:
     QImage mask;
 };
 
-/** Puts the light behind windows. And the system draws those of menus and tooltips square: without its frame and background, the style's round corners show. */
+/** Puts the light behind windows, and paints the boxes. And the system draws those of menus and tooltips square: without its frame and background, the style's round corners show. */
 class WindowDresser : public QObject {
 public:
     using QObject::QObject;
@@ -301,8 +389,12 @@ protected:
                 painter.setClipRegion(static_cast<QPaintEvent*>(event)->region());
                 paintTint(painter, *window);
             }
+            paintBoxes(*window);
         }
         if (event->type() == QEvent::Polish) {
+            if (qobject_cast<QPushButton*>(object) != nullptr || qobject_cast<QComboBox*>(object) != nullptr || qobject_cast<QCheckBox*>(object) != nullptr) {
+                static_cast<QWidget*>(object)->setAttribute(Qt::WA_Hover);
+            }
             if (auto* list = qobject_cast<QComboBox*>(object)) {
                 // Its own doesn't follow the style.
                 list->setItemDelegate(new QStyledItemDelegate(list));
@@ -354,6 +446,8 @@ void applyTheme(const Look& look) {
         return filter;
     }();
     Q_UNUSED(dresser)
+    shown = colors;
+    pane = dark ? 0x10ffffff : colors.raised;
     qApp->setStyleSheet(styleOf(colors, dark));
 }
 
@@ -412,6 +506,8 @@ void paintTint(QPainter& painter, const QWidget& window) {
     }
     painter.drawPixmap(0, 0, found->second);
 }
+
+WarningColors warningColors() { return qGreen(shown.window) < 128 ? WARNING_ON_DARK : WARNING_ON_LIGHT; }
 
 bool accentChanged() { return systemInUse && systemAccent() != *systemInUse; }
 

@@ -59,7 +59,7 @@ void PlayersPage::refresh() {
         mark->setFixedWidth(16);
         auto* title = new QLabel(name);
         title->setTextFormat(Qt::PlainText);
-        auto* choice = new QComboBox;
+        auto* choice = new ChoiceBox;
         // A key pressed to try a keyboard doesn't choose.
         choice->setFocusPolicy(Qt::TabFocus);
         choice->setAccessibleName(name);

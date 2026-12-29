@@ -6,6 +6,7 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QMessageBox>
+#include <QPainter>
 #include <QPushButton>
 
 #include <algorithm>
@@ -17,11 +18,22 @@ namespace app {
 
 namespace {
 
-QPixmap warningIcon(const QColor& color, int size, double ratio) {
-    auto result = QPixmap::fromImage(tinted(QImage(":/icons/warning.png").scaled(QSize(size, size) * ratio, Qt::KeepAspectRatio, Qt::SmoothTransformation), color));
-    result.setDevicePixelRatio(ratio);
-    return result;
-}
+/** The triangle of a warning's box, in the theme's colour of the moment. */
+class WarningIcon : public QWidget {
+public:
+    WarningIcon() { setFixedSize(SIZE, SIZE); }
+
+protected:
+    void paintEvent(QPaintEvent*) override {
+        const auto ratio = devicePixelRatioF();
+        auto picture = tinted(QImage(":/icons/warning.png").scaled((QSizeF(SIZE, SIZE) * ratio).toSize(), Qt::KeepAspectRatio, Qt::SmoothTransformation), QColor::fromRgb(warningColors().icon));
+        picture.setDevicePixelRatio(ratio);
+        QPainter(this).drawImage(0, 0, picture);
+    }
+
+private:
+    static constexpr int SIZE = 20;
+};
 
 void dress(QMessageBox& box) {
     box.setTextFormat(Qt::PlainText);
@@ -48,19 +60,13 @@ void dress(QMessageBox& box) {
 QFrame* warningBox(const QString& text) {
     auto* box = new QFrame;
     box->setObjectName("warning");
-    // Android's colours.
-    const bool dark = box->palette().color(QPalette::Window).lightness() < 128;
-    const QString content = dark ? "#ffe3e6" : "#3b0906";
-    box->setStyleSheet(QString("QFrame#warning { background: %1; border-radius: 8px; } QFrame#warning QLabel { color: %2; }").arg(dark ? "#680a16" : "#ef9a92", content));
-    auto* picture = new QLabel;
-    picture->setPixmap(warningIcon(QColor(content), 20, box->devicePixelRatioF()));
     auto* label = new QLabel(text);
     label->setTextFormat(Qt::PlainText);
     label->setWordWrap(true);
     auto* layout = new QHBoxLayout(box);
     layout->setContentsMargins(10, 8, 10, 8);
     layout->setSpacing(10);
-    layout->addWidget(picture, 0, Qt::AlignTop);
+    layout->addWidget(new WarningIcon, 0, Qt::AlignTop);
     layout->addWidget(label, 1);
     return box;
 }

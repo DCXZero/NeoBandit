@@ -52,6 +52,12 @@ QImage tintPicture(const QSize& size, QRgb window, QRgb most);
 /** The tint of the app's windows, under what they show; none without Look::tint or on black. */
 void paintTint(QPainter& painter, const QWidget& window);
 
+/** Of a warning's box. The same on Android (WarningBox.kt). */
+struct WarningColors {
+    QRgb fill, line, text, icon;
+};
+WarningColors warningColors();
+
 /** The system's accent colour is in use, and isn't the one applyTheme() found any more. */
 bool accentChanged();
 

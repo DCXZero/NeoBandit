@@ -866,13 +866,13 @@ void Ui::drawRow(const Box& box, const Row& row, bool focus) {
     canvas.paragraph(x, middle - high / 2 + 11, wide, row.detail, 13, quiet);
 }
 
-/** As on Android, and in the window's UI. */
+/** As in the window's UI and on Android. */
 void Ui::drawWarning(const Box& box, const std::string& text) {
-    const auto color = solid(look.dark ? 0xffe3e6 : 0x3b0906);
     const float wide = box.w - 2 * WARNING_EDGE - WARNING_ICON, high = canvas.heightOf(text, wide, 15);
-    canvas.fill({box.x, box.y, box.w, high + 22}, solid(look.dark ? 0x680a16 : 0xef9a92), ROUND);
-    drawIcon("warning", {box.x + WARNING_EDGE, box.y + 10, 22, 22}, color);
-    canvas.paragraph(box.x + WARNING_EDGE + WARNING_ICON, box.y + 11, wide, text, 15, color);
+    canvas.fill({box.x, box.y, box.w, high + 22}, look.warningLine, ROUND);
+    canvas.fill({box.x + 1, box.y + 1, box.w - 2, high + 20}, look.warning, ROUND - 1);
+    drawIcon("warning", {box.x + WARNING_EDGE, box.y + 10, 22, 22}, look.warningIcon);
+    canvas.paragraph(box.x + WARNING_EDGE + WARNING_ICON, box.y + 11, wide, text, 15, look.warningText);
 }
 
 /** Of a dialog. */

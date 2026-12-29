@@ -58,20 +58,6 @@ namespace {
 
 QString native(const std::string& path) { return QDir::toNativeSeparators(QString::fromStdString(path)); }
 
-/** A drop-down list in a scrolling page: the wheel scrolls the page, instead of changing the choice. */
-class ChoiceBox : public QComboBox {
-public:
-    ChoiceBox() {
-        setFocusPolicy(Qt::StrongFocus);
-        // A long choice, such as a microphone's name, is shortened.
-        setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
-        setMinimumContentsLength(9);
-    }
-
-protected:
-    void wheelEvent(QWheelEvent* event) override { event->ignore(); }
-};
-
 /** Wider, a setting would be too far from its name. */
 constexpr int PAGE_WIDTH = 720;
 
@@ -514,6 +500,7 @@ QComboBox* SettingsDialog::graphicsCardChoice() {
         QMetaObject::invokeMethod(qApp, [box, names] {
             if (box == nullptr) return;
             for (const auto& name : names) if (box->findData(name) < 0) box->addItem(name, name);
+            Card::fitWidth(box);
         });
     });
     return box;
@@ -525,7 +512,6 @@ QWidget* SettingsDialog::videoPage() {
     for (const auto& [id, name] : videoFilters()) filters.emplace_back(id, name);
     for (int i = 0; i < int(hdQualities().size()); i++) qualities.emplace_back(i, hdQualities()[i]);
     auto* filter = choice(filters, settings.filter(), [this](const QVariant& id) { settings.setFilter(id.toString()); });
-    filter->setSizeAdjustPolicy(QComboBox::AdjustToContents);
     picture->row(tl("Video filter"), filter);
     picture->add(warningBox(text("video_filter_warning")));
     picture->note(tl("Each system can have a filter of its own, in Filter and artwork."));
@@ -578,7 +564,6 @@ QWidget* SettingsDialog::bySystemPage() {
         auto* widget = new ChoiceBox;
         widget->addItem(tl("Default"), QString());
         for (const auto& [id, shown] : choices) widget->addItem(shown, id);
-        if (&all == &filters) widget->setSizeAdjustPolicy(QComboBox::AdjustToContents);
         widget->setCurrentIndex(std::max(0, widget->findData(now)));
         connect(widget, &QComboBox::activated, this, [widget, change] { change(widget->currentData().toString()); });
         grid->addWidget(widget, line, &all == &filters ? 2 : 3);

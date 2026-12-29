@@ -8,7 +8,10 @@
 #include <QScrollArea>
 #include <QScroller>
 #include <QScrollerProperties>
+#include <QStyleOptionComboBox>
+#include <QStylePainter>
 #include <QVBoxLayout>
+#include <QWheelEvent>
 
 namespace app {
 
@@ -30,11 +33,15 @@ void Card::row(const QString& name, QWidget* control) {
     auto* line = new QHBoxLayout;
     auto* label = new QLabel(name);
     label->setBuddy(control);
-    // Wider for a long text, up to half a page.
-    control->setFixedWidth(std::clamp(control->sizeHint().width(), CONTROL, 2 * CONTROL));
+    fitWidth(control);
     line->addWidget(label, 1);
     line->addWidget(control);
     rows->addLayout(line);
+}
+
+void Card::fitWidth(QWidget* control) {
+    // Wider for a long text, up to half a page.
+    control->setFixedWidth(std::clamp(control->sizeHint().width(), CONTROL, 2 * CONTROL));
 }
 
 void Card::heading(const QString& name) {
@@ -54,6 +61,24 @@ void Card::buttons(const std::vector<QWidget*>& all) {
 }
 
 void Card::note(const QString& text) { rows->addWidget(noteLabel(text)); }
+
+ChoiceBox::ChoiceBox(QWidget* parent) : QComboBox(parent) {
+    setFocusPolicy(Qt::StrongFocus);
+    setSizeAdjustPolicy(AdjustToContents);
+}
+
+void ChoiceBox::paintEvent(QPaintEvent*) {
+    QStylePainter painter(this);
+    QStyleOptionComboBox option;
+    initStyleOption(&option);
+    painter.drawComplexControl(QStyle::CC_ComboBox, option);
+    int room = style()->subControlRect(QStyle::CC_ComboBox, &option, QStyle::SC_ComboBoxEditField, this).width();
+    if (!option.currentIcon.isNull()) room -= option.iconSize.width() + 4;
+    option.currentText = option.fontMetrics.elidedText(option.currentText, Qt::ElideRight, room);
+    painter.drawControl(QStyle::CE_ComboBoxLabel, option);
+}
+
+void ChoiceBox::wheelEvent(QWheelEvent* event) { event->ignore(); }
 
 QLabel* noteLabel(const QString& text) {
     auto* label = new QLabel(text);

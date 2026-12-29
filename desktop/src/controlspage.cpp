@@ -2,6 +2,7 @@
 // NeoBandit.
 #include "controlspage.h"
 
+
 #include <QApplication>
 #include <QButtonGroup>
 #include <QComboBox>
@@ -19,6 +20,7 @@
 
 #include <algorithm>
 
+#include "card.h"
 #include "gamepadpicture.h"
 #include "input/keypad.h"
 #include "keys.h"
@@ -325,7 +327,7 @@ QString keysHelp(const Bindings& keys) {
 
 ControlsPage::ControlsPage(Settings& settings, const std::vector<Controls::Gamepad>& gamepads, const catalog::GameSystem* system, QWidget* parent)
         : QWidget(parent), settings(settings), keys(settings.keyboard()), buttons(defaultButtons()) {
-    systems = new QComboBox;
+    systems = new ChoiceBox;
     systems->addItem(tl("Any console"), QString());
     for (const auto& maker : systemsByMaker()) {
         for (const auto* each : maker.systems) {
@@ -339,7 +341,7 @@ ControlsPage::ControlsPage(Settings& settings, const std::vector<Controls::Gamep
     top->setContentsMargins(0, 0, 0, 0);
     top->addWidget(new QLabel(tl("Names as on")));
     top->addWidget(systems, 1);
-    auto* icons = new QComboBox;
+    auto* icons = new ChoiceBox;
     for (const auto& [id, name] : buttonIcons()) icons->addItem(name, id);
     icons->setCurrentIndex(std::max(0, icons->findData(settings.buttonIcons())));
     connect(icons, &QComboBox::activated, this, [this, icons] {
@@ -351,7 +353,7 @@ ControlsPage::ControlsPage(Settings& settings, const std::vector<Controls::Gamep
     top->addWidget(new QLabel(tl("Button icons")));
     top->addWidget(icons, 1);
 
-    devices = new QComboBox;
+    devices = new ChoiceBox;
     devices->setAccessibleName(tl("Gamepad"));
     connect(devices, &QComboBox::currentIndexChanged, this, [this] {
         cancel();
