@@ -139,7 +139,8 @@ bool GameFilter::lessThan(const QModelIndex& left, const QModelIndex& right) con
 }
 
 bool GameDelegate::fit(int width, int spacing) {
-    const int around = 2 * PADDING + spacing, room = width - spacing;
+    // One pixel less: Qt moves a column that fits exactly to the next row.
+    const int around = 2 * PADDING + spacing, room = width - spacing - 1;
     const int columns = std::max(1, int(std::lround(double(room) / (chosenSize + around))));
     return std::exchange(coverSize, list ? chosenSize : std::max(room / columns - around, 1)) != coverSize;
 }
