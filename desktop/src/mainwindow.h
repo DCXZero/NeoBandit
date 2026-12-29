@@ -118,8 +118,7 @@ private:
     QWidget* frontWindow();
     /** What happened, in a window of the UI that is on. */
     void tell(const QString& text, bool problem = false);
-    /** The same, for what doesn't have to be read. */
-    /** [forMs]: how long it stays in the status bar; 0: until there's something else. */
+    /** The same, for what doesn't have to be read. [forMs]: how long it stays in the status bar; 0: until there's something else. */
     void mention(const QString& text, int forMs = 0);
     void updateTheme();
     void updateCovers();
