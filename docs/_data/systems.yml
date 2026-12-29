@@ -129,7 +129,7 @@
       url: https://docs.libretro.com/library/neocd/
       files: "cue, chd"
       bios: recommended
-      bios_files: "neocd.bin"
+      bios_files: "uni-bioscd.rom, or another one of the console"
     - name: "Neo Geo Pocket"
       picture: ngp
       core: mednafen_ngp
