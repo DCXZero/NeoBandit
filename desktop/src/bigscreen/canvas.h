@@ -95,6 +95,10 @@ public:
     /** Along them, and back to the first one if it's [closed]. [thick]: also in their size. */
     void line(const Box& place, float size, const std::vector<Point>& points, Color color, float thick, bool closed);
     void picture(const libretrodroid::Picture& picture, const Box& box, Color tint = WHITE, float round = 0);
+    /** Where what's drawn next starts, for moveSince(). */
+    int mark() const;
+    /** Everything drawn after [mark], moved and as solid as [opacity] says. It stays inside the clip there is now. */
+    void moveSince(int mark, float dx, float dy, float opacity);
     void clip(const Box& box);
     void unclip();
 

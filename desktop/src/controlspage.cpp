@@ -593,7 +593,8 @@ void ControlsPage::showCodes() {
         if (now || codes.empty()) {
             place.button->setIcon({});
         } else {
-            const auto picture = codesPicture(codes, place.keyboard, style, font(), palette(), devicePixelRatioF());
+            // The app's colors: in a scrolling page, its own background is transparent.
+            const auto picture = codesPicture(codes, place.keyboard, style, font(), QApplication::palette(), devicePixelRatioF());
             place.button->setIcon(picture);
             place.button->setIconSize(picture.deviceIndependentSize().toSize());
         }

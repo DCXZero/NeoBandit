@@ -69,6 +69,19 @@ QVBoxLayout* pageLayout(QWidget* page) {
     return layout;
 }
 
+struct BiosItem : QTreeWidgetItem {
+    using QTreeWidgetItem::QTreeWidgetItem;
+    BiosFile::State state = BiosFile::State::Found;
+
+    /** The states go from what's needed the most to what's found. */
+    bool operator<(const QTreeWidgetItem& other) const override {
+        const int column = treeWidget()->sortColumn();
+        const auto place = [](BiosFile::State state) { return state == BiosFile::State::Found ? 9 : int(state); };
+        if (column == 3) return place(state) < place(static_cast<const BiosItem&>(other).state);
+        return QString::localeAwareCompare(text(column), other.text(column)) < 0;
+    }
+};
+
 /** A button that isn't what Enter does. */
 QPushButton* plainButton(const QString& name) {
     auto* button = new QPushButton(name);
@@ -815,6 +828,9 @@ QWidget* SettingsDialog::biosPage() {
     biosTree->setObjectName("files");
     biosTree->setFrameShape(QFrame::NoFrame);
     biosTree->setSelectionMode(QAbstractItemView::NoSelection);
+    // By a column after a click on its name; until then, and each time the window opens, as they come.
+    biosTree->header()->setSortIndicator(-1, Qt::AscendingOrder);
+    biosTree->setSortingEnabled(true);
     // Each as wide as what it has, and the descriptions take the rest.
     biosTree->header()->setStretchLastSection(false);
     for (const int column : {0, 1}) biosTree->header()->setSectionResizeMode(column, QHeaderView::ResizeToContents);
@@ -853,10 +869,13 @@ void SettingsDialog::updateBios() {
     biosRefresh->setEnabled(true);
     const int scrolled = biosTree->verticalScrollBar()->value();
     biosTree->clear();
+    // Sorted once, with all of them and their states.
+    biosTree->setSortingEnabled(false);
     const QIcon check(palette().color(QPalette::Window).lightness() < 128 ? ":/icons/found-dark.png" : ":/icons/found-light.png");
     const auto found = check.pixmap(QSize(16, 16), devicePixelRatioF());
     for (const auto& file : biosFiles(data)) {
-        auto* item = new QTreeWidgetItem(biosTree, {file.name, file.system, file.description, file.stateName()});
+        auto* item = new BiosItem(biosTree, {file.name, file.system, file.description, file.stateName()});
+        item->state = file.state;
         item->setTextAlignment(3, Qt::AlignCenter);
         if (file.state == BiosFile::State::Found) {
             item->setText(3, {});
@@ -870,6 +889,7 @@ void SettingsDialog::updateBios() {
         } else if (file.state == BiosFile::State::Required) item->setForeground(3, QColor(0xef4444));
         else item->setForeground(3, palette().color(QPalette::PlaceholderText));
     }
+    biosTree->setSortingEnabled(true);
     biosTree->verticalScrollBar()->setValue(scrolled);
 }
 

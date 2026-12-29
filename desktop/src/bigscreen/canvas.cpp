@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 #include <imgui.h>
 #include <imgui_internal.h>
@@ -198,6 +199,31 @@ void Canvas::line(const Box& place, float size, const std::vector<Point>& points
 void Canvas::picture(const Picture& picture, const Box& place, Color tint, float round) {
     const auto box = placeOf(place);
     list->AddImageRounded(idOf(picture), corner(box, pixels), otherCorner(box, pixels), {0, 0}, {1, 1}, tint, round * pixels);
+}
+
+int Canvas::mark() const { return list->VtxBuffer.Size; }
+
+void Canvas::moveSince(int mark, float dx, float dy, float opacity) {
+    // Whole pixels, for the letters.
+    const ImVec2 by {std::round((mirrored ? -dx : dx) * pixels), std::round(dy * pixels)};
+    for (int i = mark; i < list->VtxBuffer.Size; i++) {
+        auto& each = list->VtxBuffer[i];
+        each.pos.x += by.x;
+        each.pos.y += by.y;
+        each.col = faded(each.col, opacity);
+    }
+    // The clips inside this one go with it.
+    const auto outer = list->_CmdHeader.ClipRect;
+    unsigned first = 0;
+    for (auto& command : list->CmdBuffer) {
+        const auto indices = std::exchange(first, first + command.ElemCount);
+        if (command.ElemCount == 0 || int(list->IdxBuffer[int(indices)] + command.VtxOffset) < mark) continue;
+        auto& clip = command.ClipRect;
+        if (clip.x > outer.x) clip.x = std::max(outer.x, clip.x + by.x);
+        if (clip.y > outer.y) clip.y = std::max(outer.y, clip.y + by.y);
+        if (clip.z < outer.z) clip.z = std::min(outer.z, clip.z + by.x);
+        if (clip.w < outer.w) clip.w = std::min(outer.w, clip.w + by.y);
+    }
 }
 
 void Canvas::clip(const Box& box) { list->PushClipRect(corner(placeOf(box), pixels), otherCorner(placeOf(box), pixels), true); }

@@ -114,6 +114,18 @@ void Ui::animate(Grid& grid) {
     }
 }
 
+void Ui::entering(Entrance& entrance, const std::function<void()>& draws) {
+    if (entrance.part >= 1) return draws();
+    // It's there in less than a fifth of a second.
+    constexpr float SPEED = 5.5f, FAR = 36;
+    entrance.part = std::min(1.0f, entrance.part + step * SPEED);
+    const float there = eased(entrance.part);
+    const int mark = canvas.mark();
+    draws();
+    canvas.moveSince(mark, entrance.dx * FAR * (1 - there), entrance.dy * FAR * (1 - there), there);
+    moving = true;
+}
+
 void Ui::hit(const Box& box, std::function<void()> focus, std::function<void()> does) { hits.push_back({box, std::move(focus), std::move(does)}); }
 void Ui::scrolls(const Box& box, Glide& glide, bool sideways, float line) { areas.push_back({box, &glide, sideways, line}); }
 
@@ -571,13 +583,15 @@ void Ui::drawSettings(const Box& area) {
     const Box panel {left, area.y + TOP, area.right() - MARGIN - left, area.h - 2 * TOP};
     canvas.fill(panel, look.dark ? soft(0.063f) : WHITE, BIG_ROUND);
     Box inside {panel.x + 10, panel.y + 10, panel.w - 20, panel.h - 20};
-    if (settings.depth > 1) {
-        const float wide = canvas.text(inside.x + 18, inside.y + 18, settings.page.title, {.size = 19, .color = look.text, .bold = true, .most = inside.w * 0.6f});
-        canvas.text(inside.x + 32 + wide, inside.y + 19, settings.page.subtitle, {.size = 14, .color = look.muted, .most = inside.w - wide - 60});
-        inside = {inside.x, inside.y + 44, inside.w, inside.h - 44};
-    }
     const auto first = hits.size();
-    drawPage(inside, settings, onPage && !onTabs);
+    entering(settings.entrance, [&] {
+        if (settings.depth > 1) {
+            const float wide = canvas.text(inside.x + 18, inside.y + 18, settings.page.title, {.size = 19, .color = look.text, .bold = true, .most = inside.w * 0.6f});
+            canvas.text(inside.x + 32 + wide, inside.y + 19, settings.page.subtitle, {.size = 14, .color = look.muted, .most = inside.w - wide - 60});
+            inside = {inside.x, inside.y + 44, inside.w, inside.h - 44};
+        }
+        drawPage(inside, settings, onPage && !onTabs);
+    });
     for (auto i = first; i < hits.size(); i++) {
         hits[i].focus = [this, was = std::move(hits[i].focus)] {
             onPage = true;
@@ -1013,7 +1027,7 @@ void Ui::drawMenu() {
         float y = 24;
         y += canvas.paragraph(34, y, panel.w - 60, page.title, 22, look.text, true) + 4;
         y += canvas.paragraph(34, y, panel.w - 60, page.subtitle, 14, look.muted) + 12;
-        return drawPage({16, y, panel.w - 32, h - y - 12}, menu, active);
+        return entering(menu.entrance, [&] { drawPage({16, y, panel.w - 32, h - y - 12}, menu, active); });
     }
     drawBackground(overGame());
     hit({0, 0, w, h}, nullptr, [] {});
@@ -1049,7 +1063,7 @@ void Ui::drawMenu() {
         area.y += over;
         area.h -= over;
     }
-    drawPage(area, menu, active);
+    entering(menu.entrance, [&] { drawPage(area, menu, active); });
 }
 
 void Ui::drawTextPopup() {
@@ -1082,14 +1096,25 @@ void Ui::drawHeader() {
     float texts = 0;
     for (const auto& each : TABS) texts += canvas.widthOf(each, 17, true);
     const float count = float(TABS.size()), most = canvas.width() - MARGIN - STATUS - x - 34, edge = std::clamp((most - texts) / count - 6, 20.0f, 36.0f);
-    const float size = 17 * std::min(1.0f, (most - (edge + 6) * count) / texts);
+    const float size = 17 * std::min(1.0f, (most - (edge + 6) * count) / texts), there = eased(tabEntrance.part);
+    // Under all the titles: it passes by some on its way.
+    float left = x;
+    for (int i = 0; i <= int(tab); i++) {
+        const float wide = canvas.widthOf(TABS[size_t(i)], size, true) + edge;
+        if (i == int(tab)) tabMark = {left, middle - 20, wide, 40};
+        left += wide + 6;
+    }
+    if (tabEntrance.part < 1) {
+        tabMark.x = std::lerp(tabMarkBefore.x, tabMark.x, there);
+        tabMark.w = std::lerp(tabMarkBefore.w, tabMark.w, there);
+    }
+    canvas.fill(tabMark, look.base, 20);
+    if (onTabs) outline(tabMark, 20);
     for (int i = 0; i < int(TABS.size()); i++) {
         const float wide = canvas.widthOf(TABS[size_t(i)], size, true) + edge;
         const Box box {x, middle - 20, wide, 40};
         const bool here = int(tab) == i;
-        if (here) canvas.fill(box, look.base, 20);
-        if (here && onTabs) outline(box, 20);
-        canvas.text(x + wide / 2, middle, TABS[size_t(i)], {.size = size, .color = here ? look.onBase : look.muted, .bold = true, .side = Side::Center});
+        canvas.text(x + wide / 2, middle, TABS[size_t(i)], {.size = size, .color = here ? mixed(look.muted, look.onBase, there) : look.muted, .bold = true, .side = Side::Center});
         hit(box, nullptr, [this, i] {
             onTabs = false;
             openTab(Tab(i));
@@ -1195,7 +1220,24 @@ void Ui::drawTab() {
     const float w = canvas.width(), h = canvas.height();
     drawBackground(look.window);
     const Box area {0, HEADER, w, h - HEADER - FOOTER};
+    const std::pair now {tab, system};
+    if (const auto last = std::exchange(drawnTab, now); last && *last != now) {
+        // From the side where its title is, or a system's games from the right.
+        const bool after = last->first != tab ? tab > last->first : !system.empty();
+        tabEntrance = {0, after ? 1.0f : -1.0f, 0};
+        tabMarkBefore = tabMark;
+        // Both at once would be too much.
+        settings.entrance = {};
+    }
     canvas.clip(area);
+    entering(tabEntrance, [&] { drawTabContent(area); });
+    canvas.unclip();
+    // What's scrolled out of the area can't be clicked.
+    hits.push_back({{0, 0, w, HEADER}, nullptr, [] {}});
+    drawHeader();
+}
+
+void Ui::drawTabContent(const Box& area) {
     switch (tab) {
         case Tab::Home: drawHome(area); break;
         case Tab::Games:
@@ -1214,10 +1256,6 @@ void Ui::drawTab() {
         case Tab::Search: drawSearch(area); break;
         case Tab::Settings: drawSettings(area); break;
     }
-    canvas.unclip();
-    // What's scrolled out of the area can't be clicked.
-    hits.push_back({{0, 0, w, HEADER}, nullptr, [] {}});
-    drawHeader();
 }
 
 void Ui::draw(libretrodroid::Graphics& graphics, unsigned width, unsigned height, float density) {

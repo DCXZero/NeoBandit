@@ -229,6 +229,7 @@ const char* const STYLE = R"(
     QComboBox QAbstractItemView { background: transparent; border: 1px solid transparent; padding: 4px; outline: 0; }
     QComboBox QAbstractItemView::item { min-height: 28px; padding: 0 8px; border-radius: 5px; color: @text; }
     QComboBox QAbstractItemView::item:selected { background: @hover; }
+    QTreeWidget#files QHeaderView::section:hover { color: @text; }
     QHeaderView::section { background: @window; color: @muted; border: 0; border-bottom: 1px solid @line; padding: 6px 8px; }
 
     QSlider { min-height: 20px; }

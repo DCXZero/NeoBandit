@@ -57,6 +57,7 @@ void Ui::PageView::open(int newDepth, Page newPage) {
     // Until now there was only something to read.
     const bool stays = same && row() != nullptr;
     const int start = stays ? focus : earlierPage ? earlier[size_t(newDepth) - 1] : newPage.start;
+    if (depth > 0 && newDepth > 0 && newDepth != depth) entrance = {0, newDepth > depth ? 1.0f : -1.0f, 0};
     page = std::move(newPage);
     depth = newDepth;
     const int count = int(page.rows.size());
@@ -248,6 +249,11 @@ void Ui::show(Surface surface, int depth, Page page) {
     auto& view = surface == Surface::Settings ? settings : surface == Surface::Menu ? menu : popup;
     const int before = view.depth;
     view.open(depth, std::move(page));
+    // As their names are, one below another.
+    if (surface == Surface::Settings) {
+        const int last = std::exchange(pageCategory, category);
+        if (last != category && before > 0) view.entrance = {0, 0, category > last ? 1.0f : -1.0f};
+    }
     if (surface == Surface::Settings && (depth < 2 && before < 2) && !view.row()) onPage = false;
     if (depth != before) {
         // What the choices were for may be gone, and what's on the screen is of another page.

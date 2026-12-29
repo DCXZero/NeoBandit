@@ -181,6 +181,13 @@ private:
         float now = 0, target = 0, most = 0;
         void to(float where) { target = std::max(0.0f, std::min(where, most)); }
     };
+    /** A page that has just come: it fades in while it moves to its place. */
+    struct Entrance {
+        /** 1: it's there. */
+        float part = 1;
+        /** Where it comes from: 1 is the right, or below. */
+        float dx = 0, dy = 0;
+    };
     /** Things in rows and columns. */
     struct Grid {
         int focus = 0, columns = 1, count = 0;
@@ -217,6 +224,7 @@ private:
         /** Its letters and rows are bigger than they usually are. */
         float grow = 1;
         bool follow = false;
+        Entrance entrance;
         void open(int newDepth, Page newPage);
         bool move(int dy);
         /** To the row at the other end. */
@@ -291,6 +299,7 @@ private:
 
     // Drawing.
     void drawTab();
+    void drawTabContent(const Box& area);
     void drawHeader();
     void drawHome(const Box& area);
     void drawGames(const Box& area, Grid& grid, const std::vector<int>& games, Place place, const std::string& title, const std::string& detail);
@@ -349,6 +358,8 @@ private:
     static float eased(float amount) { return 1 - (1 - amount) * (1 - amount); }
     void glide(Glide& glide);
     void animate(Grid& grid);
+    /** What [draws] draws, on its way in. */
+    void entering(Entrance& entrance, const std::function<void()>& draws);
     void hit(const Box& box, std::function<void()> focus, std::function<void()> does = {});
     void scrolls(const Box& box, Glide& glide, bool sideways, float line = 60);
     const std::vector<std::vector<Key>>& keysOf(const Keyboard& keyboard, bool search);
@@ -380,6 +391,11 @@ private:
 
     Tab tab = Tab::Home;
     bool onTabs = false;
+    /** What was last drawn of the library, and how what's there now comes in. */
+    std::optional<std::pair<Tab, std::string>> drawnTab;
+    Entrance tabEntrance;
+    /** Behind the title of the tab: where it is, and where it was when the tab changed. */
+    Box tabMark, tabMarkBefore;
     /** The user came to the search from the tab beside, maybe on the way to another one: its keyboard would take the keys that change tabs. */
     bool passing = false;
     std::vector<Strip> strips;
@@ -392,6 +408,8 @@ private:
     Keyboard searchKeys;
     bool onResults = false;
     int category = 0;
+    /** The one that the settings' page is of. */
+    int pageCategory = 0;
     bool onPage = false;
     PageView settings, menu, popup, picker;
     /** The row whose choices the picker shows. */
