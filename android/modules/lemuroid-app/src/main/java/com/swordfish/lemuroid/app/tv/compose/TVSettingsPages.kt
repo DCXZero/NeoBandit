@@ -68,6 +68,7 @@ internal class TVPageState(
     var last = open
         private set
     val row = FocusRequester()
+    private var closing = false
 
     fun show(route: MainRoute) {
         // The rows go away under the focus.
@@ -78,8 +79,12 @@ internal class TVPageState(
 
     fun close() {
         focus.holdPageFocus()
+        closing = true
         open = null
     }
+
+    /** True once after a page closes: its row may also come back later, by scrolling to it. */
+    fun hasClosed() = closing.also { closing = false }
 
     /** Another category was chosen. */
     fun leave() {
@@ -115,7 +120,7 @@ internal fun PageRow(
         icon = icon,
         trailing = trailing,
     )
-    if (opened) LaunchedEffect(Unit) { pages.row.focusWhenReady() }
+    if (opened) LaunchedEffect(Unit) { if (pages.hasClosed()) pages.row.focusWhenReady() }
 }
 
 /** One of the bigger pages, opened from a row: it has the focus. */
@@ -145,7 +150,7 @@ internal fun OpenedPage(
 internal fun SettingsPage(
     route: MainRoute,
     actions: TVActions,
-    onClose: () -> Unit = {},
+    onClose: () -> Unit,
 ) {
     val sources = actions.pages
     val context = actions.appContext

@@ -193,6 +193,7 @@ internal fun SettingsScreen(
     val focus = LocalTVFocus.current
     val panel = remember { FocusRequester() }
     val pages = rememberTVPageState()
+    var resets by remember { mutableIntStateOf(0) }
 
     // Back goes from a page to its row, from the rows to their category, and only then to the tabs.
     BackHandler(enabled = inRows || pages.open != null) {
@@ -267,7 +268,13 @@ internal fun SettingsScreen(
                 if (open != null) {
                     OpenedPage(open, actions, pages::close)
                 } else if (page != null) {
-                    SettingsPage(page, actions)
+                    // Its switches are read again after a factory reset.
+                    key(resets) {
+                        SettingsPage(page, actions) {
+                            categories.getValue(category).tryFocus()
+                            resets++
+                        }
+                    }
                 } else {
                     LazyColumn(
                         modifier = Modifier.fillMaxSize().focusRestorer(),

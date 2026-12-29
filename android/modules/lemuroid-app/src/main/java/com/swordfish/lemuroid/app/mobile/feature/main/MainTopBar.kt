@@ -116,7 +116,10 @@ fun LemuroidTopAppBar(
                 enter = fadeIn(tween(SCREEN_FADE_MS)),
                 exit = fadeOut(tween(SCREEN_FADE_MS)),
             ) {
-                IconButton(onClick = { navController.popBackStack() }) {
+                // A second tap while the arrow fades out must not close the first page: the screen would be empty.
+                IconButton(
+                    onClick = { if (navController.previousBackStackEntry != null) navController.popBackStack() },
+                ) {
                     Icon(
                         Icons.AutoMirrored.Filled.ArrowBack,
                         stringResource(id = R.string.back),
