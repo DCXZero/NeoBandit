@@ -812,7 +812,7 @@ BigScreen::Page BigScreen::aboutPage(Surface on) {
         QGuiApplication::clipboard()->setText(versionReport());
         toast(tl("Copied"));
     }));
-    page.rows.push_back(action(tl("Show the &log").remove('&'), [this] { showInFolder(QString::fromStdString(window.data.logFile())); }));
+    page.rows.push_back(link(tl("Show the &log").remove('&'), [this] { open(Surface::Popup, [this] { return logPage(); }); }));
     page.rows.push_back(action(tl("Check for updates"), [this] { window.checkForUpdates(true); }));
     page.rows.push_back(link(tl("Emulated systems"), [this, on] {
         open(on, [this] {
@@ -847,6 +847,18 @@ BigScreen::Page BigScreen::aboutApp() {
     return page;
 }
 
+/** Its lines are cut for another width: only its paragraphs and lists stay. */
+void BigScreen::addText(Page& page, const QString& text) {
+    static const QRegularExpression empty("\\n\\s*\\n");
+    for (const auto& paragraph : text.split(empty, Qt::SkipEmptyParts)) {
+        auto line = paragraph.trimmed().replace("\n- ", "\r- ").replace('\n', ' ');
+        QStringList parts;
+        for (const auto& part : line.split('\r')) parts << part.simplified();
+        line = parts.join('\n');
+        if (!line.isEmpty()) page.rows.push_back(note(line));
+    }
+}
+
 BigScreen::Page BigScreen::creditsPage() {
     Page page {.title = tls("Credits")};
     QFile file(":/data/credits.tsv");
@@ -867,12 +879,57 @@ BigScreen::Page BigScreen::creditsPage() {
 
 BigScreen::Page BigScreen::licensePage() {
     Page page {.title = tls("License"), .subtitle = "NeoBandit"};
-    page.rows.push_back(action(tl("Third-party licenses"), [] { openPath(othersLicenses()); }, "open"));
+    page.rows.push_back(link(tl("Third-party licenses"), [this] { open(Surface::Popup, [this] { return othersLicensesPage(); }); }));
     QFile file(":/data/COPYING");
+    if (file.open(QIODevice::ReadOnly)) addText(page, QString::fromUtf8(file.readAll()));
+    return page;
+}
+
+/** Each project's is a page: the file is long. */
+BigScreen::Page BigScreen::othersLicensesPage() {
+    Page page {.title = tls("Third-party licenses")};
+    QFile file(othersLicenses());
     if (!file.open(QIODevice::ReadOnly)) return page;
-    // Its lines are cut for another width.
-    static const QRegularExpression empty("\\n\\s*\\n");
-    for (const auto& paragraph : QString::fromUtf8(file.readAll()).split(empty, Qt::SkipEmptyParts)) page.rows.push_back(note(paragraph.simplified()));
+    const auto all = QString::fromUtf8(file.readAll()).remove('\r');
+    // Titles have a line of these over and under them, and the projects' names are between hyphens.
+    static const QRegularExpression parts("\\n={100}\\n([^\\n]+)\\n={100}\\n|(?<=\\n\\n)\\n--- ([^\\n]+) ---\\n");
+    QString title;
+    qsizetype start = 0;
+    const auto end = [&](qsizetype at) {
+        const auto text = all.mid(start, at - start);
+        if (title.isEmpty()) return addText(page, text);
+        // What's before the projects of a part, if anything.
+        if (text.trimmed().isEmpty()) return;
+        page.rows.push_back(link(title, [this, title = title, text] {
+            open(Surface::Popup, [title, text] {
+                Page page {.title = title.toStdString()};
+                addText(page, text);
+                return page;
+            });
+        }));
+    };
+    for (const auto& match : parts.globalMatch(all)) {
+        end(match.capturedStart());
+        start = match.capturedEnd();
+        title = match.captured(2);
+        if (const auto part = match.captured(1); !part.isEmpty()) page.rows.push_back(heading(title = part));
+    }
+    end(all.size());
+    return page;
+}
+
+/** What to look at when something goes wrong: what's newest is first. */
+BigScreen::Page BigScreen::logPage() {
+    constexpr int MOST_LINES = 200;
+    Page page {.title = tl("Show the &log").remove('&').toStdString()};
+    const auto path = QString::fromStdString(window.data.logFile());
+    page.rows.push_back(action(tl("Show in its folder"), [path] { showInFolder(path); }, "open"));
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly)) return page;
+    auto lines = QString::fromUtf8(file.readAll()).split('\n', Qt::SkipEmptyParts);
+    if (lines.size() > MOST_LINES) lines = lines.last(MOST_LINES);
+    std::ranges::reverse(lines);
+    for (const auto& line : lines) page.rows.push_back(note(line.trimmed()));
     return page;
 }
 

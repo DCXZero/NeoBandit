@@ -12,7 +12,7 @@ object GraphicsApi {
     const val AUTOMATIC = "automatic"
     const val OPENGL = "opengl"
     const val VULKAN = "vulkan"
-    val ALL = listOf(AUTOMATIC, OPENGL, VULKAN)
+    val ALL = listOf(AUTOMATIC, VULKAN, OPENGL)
 
     /** The cores that draw with Vulkan themselves: what they gain is worth it. The rest only show a picture. */
     private val BETTER_WITH_VULKAN = setOf(CoreID.CITRA, CoreID.PPSSPP, CoreID.FLYCAST)

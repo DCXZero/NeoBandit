@@ -1,5 +1,9 @@
 package com.swordfish.lemuroid.app.tv.compose
 
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -22,11 +26,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeDown
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.AutoAwesome
@@ -45,12 +51,15 @@ import androidx.compose.material.icons.filled.Gradient
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.PictureInPicture
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Save
+import androidx.compose.material.icons.filled.SaveAlt
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SportsEsports
@@ -75,7 +84,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -89,7 +97,6 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -97,6 +104,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
+import androidx.tv.material3.DenseListItem
 import androidx.tv.material3.Icon
 import androidx.tv.material3.ListItem
 import androidx.tv.material3.ListItemDefaults
@@ -104,8 +112,10 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.gamemenu.framerateModeNames
+import com.swordfish.lemuroid.app.mobile.feature.main.AppUpdateRequests
 import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
+import com.swordfish.lemuroid.app.mobile.feature.settings.general.ImportSavesDialog
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.graphicsApiNames
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_PRESETS
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER
@@ -121,11 +131,13 @@ import com.swordfish.lemuroid.app.shared.game.GraphicsApi
 import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
 import com.swordfish.lemuroid.app.shared.savesync.SaveSyncWork
 import com.swordfish.lemuroid.app.tv.home.TVHomeViewModel
+import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.app.utils.android.ComposableLifecycle
 import com.swordfish.lemuroid.app.utils.android.settings.booleanPreferenceState
 import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
 import com.swordfish.lemuroid.app.utils.android.settings.intPreferenceState
 import com.swordfish.lemuroid.app.utils.android.stringListResource
+import com.swordfish.lemuroid.ext.feature.update.AppUpdater
 import kotlinx.coroutines.cancel
 import androidx.compose.material3.AlertDialog as M3AlertDialog
 import androidx.compose.material3.MaterialTheme as M3Theme
@@ -137,15 +149,17 @@ import androidx.tv.material3.LocalContentColor as TVLocalContentColor
 private enum class TVSettingsCategory(
     val label: Int,
     val icon: ImageVector,
+    /** What it shows, instead of rows. */
+    val page: MainRoute? = null,
 ) {
     GENERAL(R.string.settings_category_general, Icons.Filled.Tune),
     LIBRARY(R.string.settings_category_library, Icons.Filled.Apps),
     VIDEO_AND_SOUND(R.string.settings_category_video_and_sound, Icons.Filled.Tv),
     GAMES(R.string.title_games, Icons.Filled.VideogameAsset),
     CONTROLS(R.string.settings_category_controls, Icons.Filled.SportsEsports),
-    CLOUD_SAVES(R.string.settings_title_save_sync, Icons.Filled.Cloud),
-    ADVANCED(R.string.settings_title_advanced_settings, Icons.Filled.Build),
-    ABOUT(R.string.settings_title_about, Icons.Filled.Info),
+    CLOUD_SAVES(R.string.settings_title_save_sync, Icons.Filled.Cloud, MainRoute.SETTINGS_SAVE_SYNC),
+    ADVANCED(R.string.settings_title_advanced_settings, Icons.Filled.Build, MainRoute.SETTINGS_ADVANCED),
+    ABOUT(R.string.settings_title_about, Icons.Filled.Info, MainRoute.SETTINGS_ABOUT),
 }
 
 /** A setting with a few options, chosen in a dialog. */
@@ -162,9 +176,9 @@ private class TVChoice(
 )
 
 /**
- * The TV's own settings: the ones most used from a sofa, with the categories (in the order of All
- * settings, which has everything else) at the start and the focused one's rows next to them. They
- * change the same preferences.
+ * The TV's settings: the phone's, without those for touch and small screens, with the categories at
+ * the start and the focused one's rows next to them. They change the same preferences. The bigger
+ * pages open in place of the rows ([OpenedPage]).
  */
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -176,11 +190,14 @@ internal fun SettingsScreen(
     var category by rememberSaveable { mutableStateOf(TVSettingsCategory.GENERAL) }
     var inRows by remember { mutableStateOf(false) }
     val categories = remember { TVSettingsCategory.entries.associateWith { FocusRequester() } }
-    val focusManager = LocalFocusManager.current
-    val rightToLeft = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val focus = LocalTVFocus.current
+    val panel = remember { FocusRequester() }
+    val pages = rememberTVPageState()
 
-    // Back goes from the rows to their category, and only then to the tabs.
-    BackHandler(enabled = inRows) { categories.getValue(category).tryFocus() }
+    // Back goes from a page to its row, from the rows to their category, and only then to the tabs.
+    BackHandler(enabled = inRows || pages.open != null) {
+        if (pages.open != null) pages.close() else categories.getValue(category).tryFocus()
+    }
 
     Row(
         modifier =
@@ -190,7 +207,8 @@ internal fun SettingsScreen(
                 // From the tabs onto the open category, wherever the tab was above.
                 .focusProperties {
                     onEnter = {
-                        if (!categories.getValue(category).requestFocus()) cancelFocusChange()
+                        // A page opening or closing gives the focus itself.
+                        if (!focus.holdingPage && !categories.getValue(category).requestFocus()) cancelFocusChange()
                     }
                 }.focusGroup(),
         horizontalArrangement = Arrangement.spacedBy(24.dp),
@@ -220,8 +238,14 @@ internal fun SettingsScreen(
                     modifier =
                         Modifier
                             .focusRequester(categories.getValue(each))
-                            .onFocusChanged { if (it.isFocused) category = each },
-                ) { focusManager.moveFocus(if (rightToLeft) FocusDirection.Left else FocusDirection.Right) }
+                            // Its first row (or the last one used), not the one nearest to it.
+                            .focusProperties { end = panel }
+                            .onFocusChanged {
+                                if (!it.isFocused) return@onFocusChanged
+                                category = each
+                                pages.leave()
+                            },
+                ) { panel.tryFocus() }
             }
         }
         Box(
@@ -231,15 +255,27 @@ internal fun SettingsScreen(
                     .fillMaxHeight()
                     .background(MaterialTheme.colorScheme.onBackground.copy(alpha = 0.05f), PANEL_SHAPE)
                     .clip(PANEL_SHAPE)
-                    .onFocusChanged { inRows = it.hasFocus },
+                    .onFocusChanged { inRows = it.hasFocus }
+                    .focusRequester(panel)
+                    .focusGroup(),
         ) {
             // Each category starts at its top.
             key(category) {
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize().focusRestorer(),
-                    contentPadding = PaddingValues(10.dp),
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
-                ) { settingsRows(category, home, actions) { choice = it } }
+                val rows = rememberLazyListState()
+                val open = pages.open
+                val page = category.page
+                if (open != null) {
+                    OpenedPage(open, actions, pages::close)
+                } else if (page != null) {
+                    SettingsPage(page, actions)
+                } else {
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize().focusRestorer(),
+                        state = rows,
+                        contentPadding = PaddingValues(10.dp),
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                    ) { settingsRows(category, home, actions, pages) { choice = it } }
+                }
             }
         }
     }
@@ -255,10 +291,11 @@ private fun CategoryRow(
     onClick: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
-    ListItem(
+    // All of them fit on a TV without scrolling.
+    DenseListItem(
         selected = selected,
         onClick = onClick,
-        modifier = modifier,
+        modifier = modifier.height(48.dp),
         headlineContent = {
             Text(
                 stringResource(category.label),
@@ -283,11 +320,12 @@ private fun CategoryRow(
     )
 }
 
-/** The same rows, in the same order, as All settings; only what's worth changing from the sofa. */
+/** The same rows, in the same order, as on the phone. */
 private fun LazyListScope.settingsRows(
     category: TVSettingsCategory,
     home: TVHomeViewModel.HomeViewState,
     actions: TVActions,
+    pages: TVPageState,
     onChoice: (TVChoice) -> Unit,
 ) {
     when (category) {
@@ -327,12 +365,32 @@ private fun LazyListScope.settingsRows(
                     Icons.Filled.PlayArrow,
                 )
             }
-            item("all") {
-                TVListRow(
-                    stringResource(R.string.tv_all_settings),
-                    { actions.openSettings(null) },
-                    icon = Icons.Filled.Tune,
-                )
+            item("language") { LanguageRow() }
+            // GitHub version only.
+            if (AppUpdater(actions.appContext).isSupported) {
+                item("update") {
+                    TVListRow(
+                        stringResource(R.string.settings_title_check_updates),
+                        { AppUpdateRequests.manualCheck.tryEmit(Unit) },
+                        supporting = stringResource(R.string.settings_description_check_updates),
+                        icon = Icons.Filled.Refresh,
+                    )
+                }
+                item("updates") {
+                    val state =
+                        indexPreferenceState(
+                            AppUpdater.PREF_FREQUENCY,
+                            AppUpdater.DEFAULT_FREQUENCY,
+                            stringListResource(R.array.pref_key_update_frequency_values),
+                        )
+                    ChoiceRow(
+                        stringResource(R.string.settings_title_update_frequency),
+                        stringListResource(R.array.pref_key_update_frequency_display_names),
+                        state.value,
+                        Icons.Filled.Schedule,
+                        onChoice,
+                    ) { state.value = it }
+                }
             }
         }
 
@@ -349,6 +407,14 @@ private fun LazyListScope.settingsRows(
                             LibraryIndexScheduler.scheduleLibrarySync(actions.appContext)
                         }
                     },
+                    supporting =
+                        stringResource(
+                            if (scanning) {
+                                R.string.library_index_notification_title
+                            } else {
+                                R.string.settings_description_rescan
+                            },
+                        ),
                     icon = if (scanning) Icons.Filled.Stop else Icons.Filled.Refresh,
                 )
             }
@@ -360,19 +426,14 @@ private fun LazyListScope.settingsRows(
                 )
             }
             item("downloads") {
-                TVListRow(
-                    stringResource(R.string.downloads_title),
-                    { actions.openSettings(MainRoute.SETTINGS_DOWNLOADS) },
-                    supporting = stringResource(R.string.downloads_description),
-                    icon = Icons.Filled.Download,
-                )
+                PageRow(pages, MainRoute.SETTINGS_DOWNLOADS, Icons.Filled.Download, R.string.downloads_description)
             }
             item("bios") {
-                TVListRow(
-                    stringResource(R.string.settings_title_display_bios_info),
-                    { actions.openSettings(MainRoute.SETTINGS_BIOS) },
-                    supporting = stringResource(R.string.settings_description_display_bios_info),
-                    icon = Icons.Filled.Memory,
+                PageRow(
+                    pages,
+                    MainRoute.SETTINGS_BIOS,
+                    Icons.Filled.Memory,
+                    R.string.settings_description_display_bios_info,
                 )
             }
             item("artwork") {
@@ -390,6 +451,16 @@ private fun LazyListScope.settingsRows(
                     onChoice,
                 ) { state.value = it }
             }
+            item("artworks") {
+                PageRow(
+                    pages,
+                    MainRoute.SETTINGS_ARTWORK,
+                    Icons.Filled.PhotoLibrary,
+                    R.string.settings_description_artwork_per_system,
+                )
+            }
+            // It needs the system's file picker, which many TVs don't have.
+            if (TVHelper.isSAFSupported(actions.appContext)) item("import") { ImportSavesRow() }
         }
 
         TVSettingsCategory.VIDEO_AND_SOUND -> {
@@ -401,12 +472,9 @@ private fun LazyListScope.settingsRows(
                         SettingsManager.DEFAULT_SHADER_FILTER,
                         stringListResource(R.array.pref_key_shader_filter_values),
                     )
-                TVListRow(
-                    stringResource(R.string.display_filter),
-                    { actions.openSettings(MainRoute.SETTINGS_VIDEO_FILTER) },
-                    icon = Icons.Filled.AutoAwesome,
-                    trailing = { RowValue(filterNames.getOrNull(filter.value).orEmpty()) },
-                )
+                PageRow(pages, MainRoute.SETTINGS_VIDEO_FILTER, Icons.Filled.AutoAwesome, trailing = {
+                    RowValue(filterNames.getOrNull(filter.value).orEmpty())
+                })
             }
             item("immersive") {
                 SwitchRow(
@@ -455,7 +523,14 @@ private fun LazyListScope.settingsRows(
                     onChoice,
                 ) { api.value = it }
             }
-            item("volume") { VolumeRow() }
+            item("volume") {
+                SliderRow(
+                    R.string.pref_key_game_volume,
+                    R.string.settings_title_volume,
+                    Icons.AutoMirrored.Filled.VolumeUp,
+                    SettingsManager.DEFAULT_GAME_VOLUME,
+                )
+            }
         }
 
         TVSettingsCategory.GAMES -> {
@@ -498,22 +573,24 @@ private fun LazyListScope.settingsRows(
                     onChoice,
                 ) { state.value = it }
             }
+            item("ffsound") { FastForwardSoundRows(onChoice) }
             item("cores") {
-                TVListRow(
-                    stringResource(R.string.settings_title_core_settings),
-                    { actions.openSettings(MainRoute.SETTINGS_CORES) },
-                    supporting = stringResource(R.string.settings_description_core_settings),
-                    icon = Icons.Filled.Settings,
+                PageRow(
+                    pages,
+                    MainRoute.SETTINGS_CORES,
+                    Icons.Filled.Settings,
+                    R.string.settings_description_core_settings,
                 )
             }
         }
 
         TVSettingsCategory.CONTROLS -> {
             item("mapping") {
-                TVListRow(
-                    stringResource(R.string.settings_title_gamepad_settings),
-                    { actions.openSettings(MainRoute.SETTINGS_INPUT_DEVICES) },
-                    icon = Icons.Filled.Gamepad,
+                PageRow(
+                    pages,
+                    MainRoute.SETTINGS_INPUT_DEVICES,
+                    Icons.Filled.Gamepad,
+                    R.string.settings_description_gamepad_settings,
                 )
             }
             item("rumble") {
@@ -525,47 +602,18 @@ private fun LazyListScope.settingsRows(
                     default = true,
                 )
             }
-        }
-
-        TVSettingsCategory.CLOUD_SAVES -> {
-            item("cloud") {
-                TVListRow(
-                    stringResource(R.string.settings_title_save_sync),
-                    { actions.openSettings(MainRoute.SETTINGS_SAVE_SYNC) },
-                    icon = Icons.Filled.Cloud,
-                )
-            }
-            if (actions.saveSyncManager.isConfigured()) {
-                item("sync") {
-                    // Never disabled (a disabled row drops the focus): ignored while work is running.
-                    TVListRow(
-                        stringResource(R.string.settings_save_sync_refresh),
-                        { if (!home.indexInProgress) SaveSyncWork.enqueueManualWork(actions.appContext) },
-                        icon = Icons.Filled.CloudSync,
-                    )
-                }
-            }
-        }
-
-        TVSettingsCategory.ADVANCED -> {
-            item("advanced") {
-                TVListRow(
-                    stringResource(R.string.settings_title_advanced_settings),
-                    { actions.openSettings(MainRoute.SETTINGS_ADVANCED) },
-                    icon = Icons.Filled.Build,
+            item("strength") {
+                SliderRow(
+                    R.string.pref_key_rumble_strength,
+                    R.string.settings_title_rumble_strength,
+                    Icons.Filled.Tune,
+                    SettingsManager.DEFAULT_RUMBLE_STRENGTH_STEPS,
                 )
             }
         }
 
-        TVSettingsCategory.ABOUT -> {
-            item("about") {
-                TVListRow(
-                    stringResource(R.string.settings_title_about),
-                    { actions.openSettings(MainRoute.SETTINGS_ABOUT) },
-                    icon = Icons.Filled.Info,
-                )
-            }
-        }
+        // Only pages.
+        TVSettingsCategory.CLOUD_SAVES, TVSettingsCategory.ADVANCED, TVSettingsCategory.ABOUT -> {}
     }
 }
 
@@ -595,7 +643,7 @@ private fun ThemeRow(onChoice: (TVChoice) -> Unit) {
     ) { state.value = it }
 }
 
-/** Theme color, with each colour's dot, as in All settings. */
+/** Theme color, with each colour's dot, as on the phone. */
 @Composable
 private fun ThemeColorRow(onChoice: (TVChoice) -> Unit) {
     val context = LocalContext.current
@@ -641,15 +689,75 @@ private fun ChoiceRow(
     )
 }
 
-/** Volume as a slider: Left and Right change it while the row has the focus. */
+/** Android 13+ lets each app have its own language; some TVs lack its page. */
 @Composable
-private fun VolumeRow() {
+private fun LanguageRow() {
+    val context = LocalContext.current
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+    val page =
+        remember {
+            Intent(Settings.ACTION_APP_LOCALE_SETTINGS, Uri.fromParts("package", context.packageName, null))
+                .takeIf { it.resolveActivity(context.packageManager) != null }
+        } ?: return
+    TVListRow(
+        stringResource(R.string.settings_title_language),
+        { runCatching { context.startActivity(page) } },
+        supporting = stringResource(R.string.settings_description_language),
+        icon = Icons.Filled.Language,
+    )
+}
+
+@Composable
+private fun ImportSavesRow() {
+    var asked by remember { mutableStateOf(false) }
+    TVListRow(
+        stringResource(R.string.settings_title_import_saves),
+        { asked = true },
+        supporting = stringResource(R.string.settings_description_import_saves),
+        icon = Icons.Filled.SaveAlt,
+    )
+    ImportSavesDialog(show = asked, onDismiss = { asked = false })
+}
+
+/** Fast-forward's sound, and its volume when it's lower. */
+@Composable
+private fun FastForwardSoundRows(onChoice: (TVChoice) -> Unit) {
+    val modes = stringListResource(R.array.pref_key_fast_forward_audio_values)
+    val mode =
+        indexPreferenceState(R.string.pref_key_fast_forward_audio, SettingsManager.DEFAULT_FAST_FORWARD_AUDIO, modes)
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        ChoiceRow(
+            stringResource(R.string.settings_title_fast_forward_audio),
+            stringListResource(R.array.pref_key_fast_forward_audio_display_names),
+            mode.value,
+            Icons.AutoMirrored.Filled.VolumeDown,
+            onChoice,
+        ) { mode.value = it }
+        if (modes.getOrNull(mode.value) == SettingsManager.FAST_FORWARD_AUDIO_LOWER) {
+            SliderRow(
+                R.string.pref_key_fast_forward_volume,
+                R.string.settings_title_fast_forward_volume,
+                Icons.AutoMirrored.Filled.VolumeUp,
+                SettingsManager.DEFAULT_FAST_FORWARD_VOLUME_STEPS,
+            )
+        }
+    }
+}
+
+/** From 0 to 100%, in steps of 10: Left and Right change it while the row has the focus. */
+@Composable
+private fun SliderRow(
+    key: Int,
+    title: Int,
+    icon: ImageVector,
+    default: Int,
+) {
     val max = SettingsManager.GAME_VOLUME_STEPS
-    val state = intPreferenceState(stringResource(R.string.pref_key_game_volume), SettingsManager.DEFAULT_GAME_VOLUME)
+    val state = intPreferenceState(stringResource(key), default)
     val value = state.value.coerceIn(0, max)
     val rightToLeft = LocalLayoutDirection.current == LayoutDirection.Rtl
     TVListRow(
-        stringResource(R.string.settings_title_volume),
+        stringResource(title),
         onClick = {},
         modifier =
             Modifier.onPreviewKeyEvent { event ->
@@ -667,7 +775,7 @@ private fun VolumeRow() {
                 state.value = next
                 true
             },
-        icon = Icons.AutoMirrored.Filled.VolumeUp,
+        icon = icon,
         below = {
             val content = TVLocalContentColor.current
             Row(

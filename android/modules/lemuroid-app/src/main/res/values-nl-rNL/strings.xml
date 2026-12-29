@@ -354,8 +354,6 @@
     <string name="about_disclaimer">Niet verbonden aan de makers van de systemen die het emuleert. Hun namen zijn merken van hun eigenaren. Games en BIOS-bestanden zijn niet inbegrepen.</string>
     <string name="about_website">Website</string>
     <string name="about_wiki_description">Zo gebruik je NeoBandit</string>
-    <string name="about_source_code">Broncode</string>
-    <string name="about_source_code_description">Gratis en open source, gelicentieerd onder GPL-3.0</string>
     <string name="about_report_problem">Een probleem melden</string>
     <string name="about_report_problem_description">Een issue openen op GitHub</string>
     <string name="about_credits">Dankwoord</string>
@@ -474,7 +472,6 @@
     <string name="app_color_slate">Leisteen</string>
     <string name="app_color_gray">Grijs</string>
     <string name="controller_automatic">Automatisch (per game)</string>
-    <string name="tv_all_settings">Alle instellingen</string>
     <string name="tv_choose_roms_folder">ROM-map kiezen</string>
     <string name="tv_exit">Afsluiten</string>
     <string name="tv_exit_title">NeoBandit afsluiten?</string>

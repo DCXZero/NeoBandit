@@ -9,7 +9,6 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
 import com.swordfish.lemuroid.app.mobile.feature.main.navigateToRoute
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberIsTV
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsList
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
@@ -30,7 +29,6 @@ fun ControlsSettingsScreen(
     modifier: Modifier = Modifier,
     navController: NavController,
 ) {
-    val isTV = rememberIsTV()
     LemuroidSettingsPage(modifier = modifier) {
         LemuroidCardSettingsGroup(
             title = { Text(text = stringResource(id = R.string.settings_category_general)) },
@@ -62,40 +60,37 @@ fun ControlsSettingsScreen(
                 valueLabels = List(11) { "${it * 10}%" },
             )
         }
-        // TVs have no touch controls.
-        if (!isTV) {
-            LemuroidCardSettingsGroup(
-                title = { Text(text = stringResource(id = R.string.settings_category_touch_controls)) },
-            ) {
-                LemuroidSettingsList(
-                    state =
-                        indexPreferenceState(
-                            R.string.pref_key_haptic_feedback_mode,
-                            "press",
-                            stringListResource(R.array.pref_key_haptic_feedback_mode_values),
-                        ),
-                    title = {
-                        Text(text = stringResource(id = R.string.settings_title_enable_touch_feedback))
-                    },
-                    items = stringListResource(R.array.pref_key_haptic_feedback_mode_display_names),
-                )
-                LemuroidSettingsMenuLink(
-                    title = { Text(text = stringResource(id = R.string.touch_buttons_title)) },
-                    subtitle = { Text(text = stringResource(id = R.string.touch_buttons_description)) },
-                    onClick = { navController.navigateToRoute(MainRoute.SETTINGS_TOUCH_BUTTONS) },
-                )
-                LemuroidSettingsSlider(
-                    state =
-                        intPreferenceState(
-                            key = stringResource(id = R.string.pref_key_tilt_sensitivity_index),
-                            default = 6,
-                        ),
-                    steps = 9,
-                    valueRange = 0f..10f,
-                    enabled = true,
-                    title = { Text(text = stringResource(R.string.settings_title_tilt_sensitivity)) },
-                )
-            }
+        LemuroidCardSettingsGroup(
+            title = { Text(text = stringResource(id = R.string.settings_category_touch_controls)) },
+        ) {
+            LemuroidSettingsList(
+                state =
+                    indexPreferenceState(
+                        R.string.pref_key_haptic_feedback_mode,
+                        "press",
+                        stringListResource(R.array.pref_key_haptic_feedback_mode_values),
+                    ),
+                title = {
+                    Text(text = stringResource(id = R.string.settings_title_enable_touch_feedback))
+                },
+                items = stringListResource(R.array.pref_key_haptic_feedback_mode_display_names),
+            )
+            LemuroidSettingsMenuLink(
+                title = { Text(text = stringResource(id = R.string.touch_buttons_title)) },
+                subtitle = { Text(text = stringResource(id = R.string.touch_buttons_description)) },
+                onClick = { navController.navigateToRoute(MainRoute.SETTINGS_TOUCH_BUTTONS) },
+            )
+            LemuroidSettingsSlider(
+                state =
+                    intPreferenceState(
+                        key = stringResource(id = R.string.pref_key_tilt_sensitivity_index),
+                        default = 6,
+                    ),
+                steps = 9,
+                valueRange = 0f..10f,
+                enabled = true,
+                title = { Text(text = stringResource(R.string.settings_title_tilt_sensitivity)) },
+            )
         }
     }
 }

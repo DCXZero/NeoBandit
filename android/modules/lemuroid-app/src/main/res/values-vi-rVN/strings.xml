@@ -352,8 +352,6 @@
     <string name="about_disclaimer">Không liên kết với nhà sản xuất các hệ máy được giả lập. Tên gọi là nhãn hiệu của chủ sở hữu. Không kèm trò chơi hay tệp BIOS.</string>
     <string name="about_website">Trang web</string>
     <string name="about_wiki_description">Cách sử dụng NeoBandit</string>
-    <string name="about_source_code">Mã nguồn</string>
-    <string name="about_source_code_description">Miễn phí và mã nguồn mở, cấp phép theo GPL-3.0</string>
     <string name="about_report_problem">Báo cáo sự cố</string>
     <string name="about_report_problem_description">Mở issue trên GitHub</string>
     <string name="about_credits">Ghi công</string>
@@ -472,7 +470,6 @@
     <string name="app_color_slate">Xám đá</string>
     <string name="app_color_gray">Xám</string>
     <string name="controller_automatic">Tự động (theo trò chơi)</string>
-    <string name="tv_all_settings">Tất cả cài đặt</string>
     <string name="tv_choose_roms_folder">Chọn thư mục ROM</string>
     <string name="tv_exit">Thoát</string>
     <string name="tv_exit_title">Thoát NeoBandit?</string>

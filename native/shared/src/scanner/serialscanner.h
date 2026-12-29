@@ -26,6 +26,12 @@ struct DiskInfo {
  */
 size_t bytesNeeded(const std::string& fileName);
 
+/**
+ * True for the start of the track that a Dreamcast disc starts from, the third one of most. extractInfo()
+ * doesn't tell: the track alone isn't a game that can be opened, only the disc's .cue or .gdi is.
+ */
+bool isDreamcastTrack(const uint8_t* data, size_t size);
+
 /** Reads the serial and system from the start of a game file ([size] bytes of it). */
 DiskInfo extractInfo(const std::string& fileName, const uint8_t* data, size_t size);
 

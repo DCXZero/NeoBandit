@@ -37,6 +37,10 @@
         <intent>
             <action android:name="android.intent.action.OPEN_DOCUMENT_TREE" />
         </intent>
+        <intent>
+            <action android:name="android.settings.APP_LOCALE_SETTINGS" />
+            <data android:scheme="package" />
+        </intent>
     </queries>
 
     <application

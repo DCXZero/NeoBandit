@@ -354,8 +354,6 @@
     <string name="about_disclaimer">Δεν σχετίζεται με τους κατασκευαστές των συστημάτων που εξομοιώνει. Τα ονόματα είναι σήματα των κατόχων τους. Δεν περιλαμβάνονται παιχνίδια ή αρχεία BIOS.</string>
     <string name="about_website">Ιστότοπος</string>
     <string name="about_wiki_description">Πώς να χρησιμοποιήσετε το NeoBandit</string>
-    <string name="about_source_code">Πηγαίος κώδικας</string>
-    <string name="about_source_code_description">Δωρεάν και ανοιχτού κώδικα, με άδεια GPL-3.0</string>
     <string name="about_report_problem">Αναφορά προβλήματος</string>
     <string name="about_report_problem_description">Άνοιγμα ζητήματος στο GitHub</string>
     <string name="about_credits">Ευχαριστίες</string>
@@ -474,7 +472,6 @@
     <string name="app_color_slate">Γκρι σχιστόλιθου</string>
     <string name="app_color_gray">Γκρι</string>
     <string name="controller_automatic">Αυτόματα (ανά παιχνίδι)</string>
-    <string name="tv_all_settings">Όλες οι ρυθμίσεις</string>
     <string name="tv_choose_roms_folder">Επιλογή φακέλου ROM</string>
     <string name="tv_exit">Έξοδος</string>
     <string name="tv_exit_title">Έξοδος από το NeoBandit;</string>

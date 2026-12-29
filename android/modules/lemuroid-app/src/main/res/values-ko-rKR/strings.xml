@@ -354,8 +354,6 @@
     <string name="about_disclaimer">에뮬레이션하는 기종의 제조사와 관련이 없습니다. 이름은 각 소유자의 상표입니다. 게임이나 BIOS 파일은 포함되어 있지 않습니다.</string>
     <string name="about_website">웹사이트</string>
     <string name="about_wiki_description">NeoBandit 사용 방법</string>
-    <string name="about_source_code">소스 코드</string>
-    <string name="about_source_code_description">무료 오픈 소스, GPL-3.0 라이선스</string>
     <string name="about_report_problem">문제 신고</string>
     <string name="about_report_problem_description">GitHub에서 이슈 열기</string>
     <string name="about_credits">크레딧</string>
@@ -474,7 +472,6 @@
     <string name="app_color_slate">슬레이트</string>
     <string name="app_color_gray">회색</string>
     <string name="controller_automatic">자동 (게임별)</string>
-    <string name="tv_all_settings">모든 설정</string>
     <string name="tv_choose_roms_folder">ROM 폴더 선택</string>
     <string name="tv_exit">종료</string>
     <string name="tv_exit_title">NeoBandit을 종료할까요?</string>

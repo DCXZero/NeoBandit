@@ -1,5 +1,8 @@
 package com.swordfish.lemuroid.app.utils.android.settings
 
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -287,16 +290,19 @@ fun SettingsRadioRows(
     itemLeading: (@Composable (Int) -> Unit)? = null,
     onItemSelected: ((Int) -> Unit)? = null,
 ) {
-    val isTV = rememberIsTV()
-    val tvRowPadding = if (isTV) Modifier.padding(horizontal = 12.dp) else Modifier
+    val tvPage = LocalTVSettingsPage.current
     Column(modifier = Modifier.fillMaxWidth().selectableGroup()) {
         items.forEachIndexed { index, item ->
+            val interaction = remember { MutableInteractionSource() }
+            val focused by interaction.collectIsFocusedAsState()
             Row(
                 modifier =
                     Modifier
                         .fillMaxWidth()
                         .height(52.dp)
                         .selectable(
+                            interactionSource = interaction,
+                            indication = if (tvPage) null else LocalIndication.current,
                             enabled = enabled,
                             role = Role.RadioButton,
                             selected = state.value == index,
@@ -304,27 +310,29 @@ fun SettingsRadioRows(
                                 if (state.value != index) state.value = index
                                 onItemSelected?.invoke(index)
                             },
-                        ).padding(horizontal = 16.dp)
-                        .then(tvRowPadding),
+                        ).tvRowBackground(focused, enabled)
+                        .padding(horizontal = if (tvPage) 0.dp else 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                RadioButton(selected = state.value == index, onClick = null, enabled = enabled)
-                if (itemLeading != null) {
-                    Box(modifier = Modifier.padding(start = 16.dp)) { itemLeading(index) }
+                TVRowColors(focused) {
+                    RadioButton(selected = state.value == index, onClick = null, enabled = enabled)
+                    if (itemLeading != null) {
+                        Box(modifier = Modifier.padding(start = 16.dp)) { itemLeading(index) }
+                    }
+                    Text(
+                        text = item,
+                        style = MaterialTheme.typography.bodyLarge,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(start = 16.dp),
+                        color =
+                            if (enabled) {
+                                MaterialTheme.colorScheme.onSurface
+                            } else {
+                                MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                            },
+                    )
                 }
-                Text(
-                    text = item,
-                    style = MaterialTheme.typography.bodyLarge,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(start = 16.dp),
-                    color =
-                        if (enabled) {
-                            MaterialTheme.colorScheme.onSurface
-                        } else {
-                            MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-                        },
-                )
             }
         }
     }

@@ -13,28 +13,34 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.main.FirstLaunchSetup
-import com.swordfish.lemuroid.app.mobile.feature.main.MainActivity
+import com.swordfish.lemuroid.app.mobile.feature.settings.general.CoreDownloads
 import com.swordfish.lemuroid.app.mobile.feature.shortcuts.ShortcutsGenerator
 import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
 import com.swordfish.lemuroid.app.shared.GameInteractor
 import com.swordfish.lemuroid.app.shared.game.BaseGameActivity
 import com.swordfish.lemuroid.app.shared.game.GameLaunchHost
 import com.swordfish.lemuroid.app.shared.game.GameLauncher
+import com.swordfish.lemuroid.app.shared.input.InputDeviceManager
 import com.swordfish.lemuroid.app.shared.main.BusyActivity
 import com.swordfish.lemuroid.app.shared.main.GameLaunchTaskHandler
+import com.swordfish.lemuroid.app.shared.settings.SettingsInteractor
 import com.swordfish.lemuroid.app.tv.channel.ChannelUpdateWork
 import com.swordfish.lemuroid.app.tv.compose.TVActions
 import com.swordfish.lemuroid.app.tv.compose.TVApp
+import com.swordfish.lemuroid.app.tv.compose.TVPageSources
 import com.swordfish.lemuroid.app.tv.setup.TVSetupActivity
 import com.swordfish.lemuroid.app.tv.shared.BaseTVActivity
 import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.app.tv.shared.TVUpdateDialogs
 import com.swordfish.lemuroid.common.coroutines.safeLaunch
 import com.swordfish.lemuroid.common.displayToast
+import com.swordfish.lemuroid.lib.bios.BiosManager
+import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.lib.injection.PerActivity
 import com.swordfish.lemuroid.lib.library.covers.CustomCoverManager
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import com.swordfish.lemuroid.lib.savesync.SaveSyncManager
+import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import dagger.Provides
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -56,6 +62,18 @@ class MainTVActivity :
 
     @Inject
     lateinit var saveSyncManager: SaveSyncManager
+
+    @Inject
+    lateinit var biosManager: BiosManager
+
+    @Inject
+    lateinit var inputDeviceManager: InputDeviceManager
+
+    @Inject
+    lateinit var coreUpdater: CoreUpdater
+
+    @Inject
+    lateinit var settingsInteractor: SettingsInteractor
 
     var mainViewModel: MainTVViewModel? = null
 
@@ -82,9 +100,15 @@ class MainTVActivity :
             TVActions(
                 appContext = applicationContext,
                 gameInteractor = gameInteractor,
-                openSettings = { MainActivity.startTVSettings(this, it) },
                 saveSyncManager = saveSyncManager,
                 chooseRomsFolder = { TVHelper.launchRomsFolderPicker(this) },
+                pages =
+                    TVPageSources(
+                        biosManager,
+                        inputDeviceManager,
+                        CoreDownloads(applicationContext, retrogradeDb, coreUpdater),
+                        settingsInteractor,
+                    ),
             )
         setContent { TVApp(retrogradeDb, actions, viewModel.inProgress) }
 
@@ -160,6 +184,16 @@ class MainTVActivity :
     abstract class Module {
         @dagger.Module
         companion object {
+            @Provides
+            @PerActivity
+            @JvmStatic
+            fun settingsInteractor(
+                activity: MainTVActivity,
+                directoriesManager: DirectoriesManager,
+                retrogradeDb: RetrogradeDatabase,
+                customCoverManager: CustomCoverManager,
+            ) = SettingsInteractor(activity, directoriesManager, retrogradeDb, customCoverManager)
+
             @Provides
             @PerActivity
             @JvmStatic

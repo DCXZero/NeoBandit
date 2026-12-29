@@ -52,7 +52,7 @@ const QStringList& fpsModes() {
 std::vector<std::pair<QVariant, QString>> graphicsApis() {
     using enum GraphicsApi;
     std::vector<std::pair<QVariant, QString>> all;
-    for (const auto api : {Automatic, OpenGL, Vulkan, Direct3D11, Direct3D12}) {
+    for (const auto api : {Automatic, Vulkan, OpenGL, Direct3D12, Direct3D11}) {
         if (hasGraphicsApi(api)) all.emplace_back(int(api), api == Automatic ? tl("Automatic") : QString(nameOf(api)));
     }
     return all;

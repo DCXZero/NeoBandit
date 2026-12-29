@@ -342,8 +342,6 @@
     <string name="about_disclaimer">Fără legătură cu producătorii sistemelor emulate. Numele sunt mărci ale proprietarilor lor. Nu sunt incluse jocuri sau fișiere BIOS.</string>
     <string name="about_website">Site web</string>
     <string name="about_wiki_description">Cum se folosește NeoBandit</string>
-    <string name="about_source_code">Cod sursă</string>
-    <string name="about_source_code_description">Gratuit și open source, licențiat sub GPL-3.0</string>
     <string name="about_report_problem">Raportează o problemă</string>
     <string name="about_report_problem_description">Deschide un issue pe GitHub</string>
     <string name="about_credits">Mulțumiri</string>
@@ -462,7 +460,6 @@
     <string name="app_color_slate">Ardezie</string>
     <string name="app_color_gray">Gri</string>
     <string name="controller_automatic">Automat (în funcție de joc)</string>
-    <string name="tv_all_settings">Toate setările</string>
     <string name="tv_choose_roms_folder">Alege folderul de ROM-uri</string>
     <string name="tv_exit">Ieșire</string>
     <string name="tv_exit_title">Ieși din NeoBandit?</string>

@@ -354,8 +354,6 @@
     <string name="about_disclaimer">Inte ansluten till tillverkarna av systemen den emulerar. Namnen är deras ägares varumärken. Inga spel eller BIOS-filer ingår.</string>
     <string name="about_website">Webbplats</string>
     <string name="about_wiki_description">Så använder du NeoBandit</string>
-    <string name="about_source_code">Källkod</string>
-    <string name="about_source_code_description">Gratis och öppen källkod, licensierad under GPL-3.0</string>
     <string name="about_report_problem">Rapportera ett problem</string>
     <string name="about_report_problem_description">Öppna ett ärende på GitHub</string>
     <string name="about_credits">Tack till</string>
@@ -474,7 +472,6 @@
     <string name="app_color_slate">Skiffer</string>
     <string name="app_color_gray">Grå</string>
     <string name="controller_automatic">Automatiskt (per spel)</string>
-    <string name="tv_all_settings">Alla inställningar</string>
     <string name="tv_choose_roms_folder">Välj ROM-mapp</string>
     <string name="tv_exit">Avsluta</string>
     <string name="tv_exit_title">Avsluta NeoBandit?</string>

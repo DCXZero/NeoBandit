@@ -83,7 +83,6 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import androidx.tv.material3.darkColorScheme
 import com.swordfish.lemuroid.R
-import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
 import com.swordfish.lemuroid.app.mobile.feature.main.tintedBackground
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalDarkTheme
@@ -135,9 +134,9 @@ internal enum class TVSection(
 class TVActions(
     val appContext: Context,
     val gameInteractor: GameInteractor,
-    val openSettings: (MainRoute?) -> Unit,
     val chooseRomsFolder: () -> Unit,
     val saveSyncManager: SaveSyncManager,
+    val pages: TVPageSources,
 )
 
 internal class GameCallbacks(

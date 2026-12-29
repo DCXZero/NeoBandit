@@ -7,6 +7,7 @@
 #include <QFontMetrics>
 #include <QImage>
 #include <QPainter>
+#include <QTextBlock>
 #include <QTextDocument>
 
 #include <algorithm>
@@ -16,6 +17,8 @@
 #include "theme.h"
 
 namespace app {
+
+static const QString LINE = QChar(0x2500);
 
 QImage Overlay::drawn(const Notice& notice, int fontSize) {
     QFont font;
@@ -35,6 +38,8 @@ QImage Overlay::drawn(const Notice& notice, int fontSize) {
             if (length <= 0) break;
             html.replace(start, length, QString::number(QFontMetrics(font).horizontalAdvance(html.mid(start + 1, length - 2))));
         }
+        // Between a table's rows: a low one, for a line in it.
+        html.replace("<hr>", QString("<tr><td colspan=\"3\"><span style=\"font-size:%1px;color:transparent\">%2</span></td></tr>").arg(fontSize * 2 / 5).arg(LINE));
         document.setHtml(html);
     } else {
         document.setPlainText(QString::fromStdString(notice.text));
@@ -62,6 +67,11 @@ QImage Overlay::drawn(const Notice& notice, int fontSize) {
         QAbstractTextDocumentLayout::PaintContext context;
         context.palette.setColor(QPalette::Text, QColor(240, 240, 240));
         document.documentLayout()->draw(&painter, context);
+        for (auto block = document.begin(); block.isValid(); block = block.next()) {
+            if (block.text() != LINE) continue;
+            const auto middle = std::round(document.documentLayout()->blockBoundingRect(block).center().y());
+            painter.fillRect(QRectF(0, middle, textWidth, line), QColor(255, 255, 255, 46));
+        }
     }
     return picture;
 }

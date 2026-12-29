@@ -354,8 +354,6 @@
     <string name="about_disclaimer">Ikke tilknyttet producenterne af de systemer, den emulerer. Navnene er deres ejeres varemærker. Spil og BIOS-filer følger ikke med.</string>
     <string name="about_website">Websted</string>
     <string name="about_wiki_description">Sådan bruger du NeoBandit</string>
-    <string name="about_source_code">Kildekode</string>
-    <string name="about_source_code_description">Gratis og open source, licenseret under GPL-3.0</string>
     <string name="about_report_problem">Rapportér et problem</string>
     <string name="about_report_problem_description">Opret et issue på GitHub</string>
     <string name="about_credits">Tak til</string>
@@ -474,7 +472,6 @@
     <string name="app_color_slate">Skifer</string>
     <string name="app_color_gray">Grå</string>
     <string name="controller_automatic">Automatisk (pr. spil)</string>
-    <string name="tv_all_settings">Alle indstillinger</string>
     <string name="tv_choose_roms_folder">Vælg ROM-mappe</string>
     <string name="tv_exit">Afslut</string>
     <string name="tv_exit_title">Afslut NeoBandit?</string>

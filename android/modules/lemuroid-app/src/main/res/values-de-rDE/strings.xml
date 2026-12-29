@@ -354,8 +354,6 @@
     <string name="about_disclaimer">Keine Verbindung zu den Herstellern der emulierten Systeme. Ihre Namen sind Marken ihrer Eigentümer. Spiele oder BIOS-Dateien sind nicht enthalten.</string>
     <string name="about_website">Website</string>
     <string name="about_wiki_description">So verwendest du NeoBandit</string>
-    <string name="about_source_code">Quellcode</string>
-    <string name="about_source_code_description">Kostenlos und Open Source, lizenziert unter GPL-3.0</string>
     <string name="about_report_problem">Problem melden</string>
     <string name="about_report_problem_description">Ein Issue auf GitHub eröffnen</string>
     <string name="about_credits">Danksagungen</string>
@@ -474,7 +472,6 @@
     <string name="app_color_slate">Schiefer</string>
     <string name="app_color_gray">Grau</string>
     <string name="controller_automatic">Automatisch (je Spiel)</string>
-    <string name="tv_all_settings">Alle Einstellungen</string>
     <string name="tv_choose_roms_folder">ROM-Ordner wählen</string>
     <string name="tv_exit">Beenden</string>
     <string name="tv_exit_title">NeoBandit beenden?</string>

@@ -4,8 +4,8 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
-import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -35,7 +35,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.BuildConfig
@@ -43,11 +42,13 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
+import com.swordfish.lemuroid.app.utils.android.settings.LocalTVSettingsPage
 
 /** NeoBandit: what the app is, links, and credits (in a dialog). The Windows and Linux app has the same. */
 @Composable
 fun AboutScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    val onTV = LocalTVSettingsPage.current
     var showCredits by remember { mutableStateOf(false) }
     LemuroidSettingsPage(modifier = modifier.fillMaxSize()) {
         AboutHeader()
@@ -56,16 +57,6 @@ fun AboutScreen(modifier: Modifier = Modifier) {
                 title = { Text(text = stringResource(R.string.about_website)) },
                 subtitle = { Text(text = WEBSITE_URL.removePrefix("https://")) },
                 onClick = { context.openUrl(WEBSITE_URL) },
-            )
-            LemuroidSettingsMenuLink(
-                title = { Text(text = "Wiki") },
-                subtitle = { Text(text = stringResource(R.string.about_wiki_description)) },
-                onClick = { context.openUrl("$WEBSITE_URL/wiki/") },
-            )
-            LemuroidSettingsMenuLink(
-                title = { Text(text = stringResource(R.string.about_source_code)) },
-                subtitle = { Text(text = stringResource(R.string.about_source_code_description)) },
-                onClick = { context.openUrl(REPO_URL) },
             )
             LemuroidSettingsMenuLink(
                 title = { Text(text = stringResource(R.string.about_report_problem)) },
@@ -83,65 +74,86 @@ fun AboutScreen(modifier: Modifier = Modifier) {
                 onClick = { context.openUrl(LICENSES_URL) },
             )
         }
-        AboutParagraph(R.string.about_disclaimer, MaterialTheme.typography.bodySmall)
+        Text(
+            text = stringResource(R.string.about_disclaimer),
+            style = MaterialTheme.typography.bodySmall,
+            textAlign = if (onTV) TextAlign.Start else TextAlign.Center,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = if (onTV) 16.dp else 24.dp),
+        )
     }
     if (showCredits) CreditsDialog(onDismiss = { showCredits = false })
 }
 
 @Composable
 private fun AboutHeader() {
+    // A TV's page isn't high, and only scrolls to what has the focus.
+    if (LocalTVSettingsPage.current) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            AppIcon()
+            Column(modifier = Modifier.weight(1f)) { AboutTexts(TextAlign.Start) }
+        }
+        return
+    }
     Column(
-        modifier = Modifier.fillMaxWidth().padding(top = 24.dp, bottom = 12.dp),
+        modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 24.dp, bottom = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // The adaptive launcher icon's layers: only the middle two thirds of each layer show.
-        Box(
-            modifier = Modifier.size(ICON_SIZE).clip(RoundedCornerShape(ICON_SIZE * 0.28f)),
-            contentAlignment = Alignment.Center,
-        ) {
-            Image(
-                painter = painterResource(R.mipmap.lemuroid_launcher_background),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.requiredSize(ICON_SIZE * 1.5f),
-            )
-            Image(
-                painter = painterResource(R.drawable.lemuroid_launcher_foreground),
-                contentDescription = null,
-                modifier = Modifier.requiredSize(ICON_SIZE * 1.5f),
-            )
-        }
+        AppIcon()
         Spacer(modifier = Modifier.height(16.dp))
-        Text(text = APP_NAME, style = MaterialTheme.typography.headlineSmall)
-        Spacer(modifier = Modifier.height(4.dp))
-        Text(
-            text = stringResource(R.string.about_version, BuildConfig.VERSION_NAME),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        AboutTexts(TextAlign.Center)
+    }
+}
+
+/** The adaptive launcher icon's layers: only the middle two thirds of each layer show. */
+@Composable
+private fun AppIcon() {
+    Box(
+        modifier = Modifier.size(ICON_SIZE).clip(RoundedCornerShape(ICON_SIZE * 0.28f)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Image(
+            painter = painterResource(R.mipmap.lemuroid_launcher_background),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.requiredSize(ICON_SIZE * 1.5f),
         )
-        Text(
-            text = stringResource(R.string.about_developer, DEVELOPER),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        Image(
+            painter = painterResource(R.drawable.lemuroid_launcher_foreground),
+            contentDescription = null,
+            modifier = Modifier.requiredSize(ICON_SIZE * 1.5f),
         )
-        Spacer(modifier = Modifier.height(8.dp))
-        AboutParagraph(R.string.about_description, MaterialTheme.typography.bodyMedium)
-        AboutParagraph(R.string.about_free, MaterialTheme.typography.bodyMedium)
     }
 }
 
 @Composable
-private fun AboutParagraph(
-    @StringRes text: Int,
-    style: TextStyle,
-) {
-    Text(
-        text = stringResource(text),
-        style = style,
-        textAlign = TextAlign.Center,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 4.dp),
-    )
+private fun AboutTexts(align: TextAlign) {
+    val small = MaterialTheme.typography.bodyMedium
+    val color = MaterialTheme.colorScheme.onSurfaceVariant
+    Text(text = APP_NAME, style = MaterialTheme.typography.headlineSmall)
+    Spacer(modifier = Modifier.height(4.dp))
+    val version = stringResource(R.string.about_version, BuildConfig.VERSION_NAME)
+    val developer = stringResource(R.string.about_developer, DEVELOPER)
+    if (LocalTVSettingsPage.current) {
+        Text(text = "$version · $developer", style = small, color = color)
+    } else {
+        Text(text = version, style = small, color = color)
+        Text(text = developer, style = small, color = color)
+        Spacer(modifier = Modifier.height(8.dp))
+    }
+    listOf(R.string.about_description, R.string.about_free).forEach {
+        Text(
+            text = stringResource(it),
+            style = small,
+            textAlign = align,
+            color = color,
+            modifier = Modifier.padding(vertical = 4.dp),
+        )
+    }
 }
 
 @Composable

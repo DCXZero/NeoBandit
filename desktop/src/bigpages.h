@@ -178,8 +178,11 @@ private:
     Page corePage(const lemuroid::catalog::GameSystem& system, Surface on);
     Page biosPage();
     Page statesSyncPage(Surface on);
+    static void addText(Page& page, const QString& text);
     Page creditsPage();
     Page licensePage();
+    Page othersLicensesPage();
+    Page logPage();
     Page buttonsPage(const QString& gamepad, const QString& name, Surface on);
     void changeCore(const lemuroid::catalog::GameSystem& system, const CoreSetting& setting, const std::string& value);
     void addReset(Page& page, const QString& name, const QString& question, const std::function<void()>& does);

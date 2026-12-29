@@ -335,8 +335,6 @@
     <string name="about_disclaimer">Nem áll kapcsolatban az emulált rendszerek gyártóival. A nevek a tulajdonosaik védjegyei. Játékokat és BIOS-fájlokat nem tartalmaz.</string>
     <string name="about_website">Webhely</string>
     <string name="about_wiki_description">A NeoBandit használata</string>
-    <string name="about_source_code">Forráskód</string>
-    <string name="about_source_code_description">Ingyenes és nyílt forráskódú, GPL-3.0 licenc alatt</string>
     <string name="about_report_problem">Probléma jelentése</string>
     <string name="about_report_problem_description">Hibajegy nyitása a GitHubon</string>
     <string name="about_credits">Köszönetnyilvánítás</string>
@@ -455,7 +453,6 @@
     <string name="app_color_slate">Palaszürke</string>
     <string name="app_color_gray">Szürke</string>
     <string name="controller_automatic">Automatikus (játékonként)</string>
-    <string name="tv_all_settings">Összes beállítás</string>
     <string name="tv_choose_roms_folder">ROM-mappa kiválasztása</string>
     <string name="tv_exit">Kilépés</string>
     <string name="tv_exit_title">Kilépsz a NeoBanditból?</string>

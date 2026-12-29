@@ -353,8 +353,6 @@
     <string name="about_disclaimer">Не пов\'язаний із виробниками систем, які емулює. Назви є товарними знаками їхніх власників. Ігри та файли BIOS не входять до складу.</string>
     <string name="about_website">Вебсайт</string>
     <string name="about_wiki_description">Як користуватися NeoBandit</string>
-    <string name="about_source_code">Вихідний код</string>
-    <string name="about_source_code_description">Безкоштовно та з відкритим кодом, ліцензія GPL-3.0</string>
     <string name="about_report_problem">Повідомити про проблему</string>
     <string name="about_report_problem_description">Відкрити issue на GitHub</string>
     <string name="about_credits">Подяки</string>
@@ -473,7 +471,6 @@
     <string name="app_color_slate">Сланцевий</string>
     <string name="app_color_gray">Сірий</string>
     <string name="controller_automatic">Автоматично (для кожної гри)</string>
-    <string name="tv_all_settings">Усі налаштування</string>
     <string name="tv_choose_roms_folder">Вибрати теку з ROM</string>
     <string name="tv_exit">Вийти</string>
     <string name="tv_exit_title">Вийти з NeoBandit?</string>

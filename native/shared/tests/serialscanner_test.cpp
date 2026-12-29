@@ -80,6 +80,17 @@ TEST_CASE("Sega CD serial and region") {
     CHECK(info.serial == "MK-4407-50");
 }
 
+TEST_CASE("Dreamcast track, with whole sectors or only their data") {
+    for (const size_t offset : {size_t(0), size_t(16)}) {
+        std::vector<uint8_t> data(64 * 1024);
+        put(data, offset, "SEGA SEGAKATANA SEGA ENTERPRISES");
+        CHECK(isDreamcastTrack(data.data(), data.size()));
+        CHECK(!isDreamcastTrack(data.data(), offset + 10));
+        // Alone it isn't a game.
+        CHECK(!extractInfo("track03.bin", data.data(), data.size()).systemId);
+    }
+}
+
 TEST_CASE("small Atari bin is not a disc") {
     std::vector<uint8_t> data(4096, 0xFF);
     auto info = extractInfo("game.bin", data.data(), data.size());

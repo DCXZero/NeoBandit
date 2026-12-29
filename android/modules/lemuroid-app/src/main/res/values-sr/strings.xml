@@ -354,8 +354,6 @@
     <string name="about_disclaimer">Није повезан са произвођачима система које емулира. Називи су жигови својих власника. Игре и BIOS датотеке нису укључене.</string>
     <string name="about_website">Веб-сајт</string>
     <string name="about_wiki_description">Како се користи NeoBandit</string>
-    <string name="about_source_code">Изворни код</string>
-    <string name="about_source_code_description">Бесплатно и отвореног кода, под лиценцом GPL-3.0</string>
     <string name="about_report_problem">Пријави проблем</string>
     <string name="about_report_problem_description">Отвори issue на GitHub-у</string>
     <string name="about_credits">Захвалнице</string>
@@ -474,7 +472,6 @@
     <string name="app_color_slate">Шкриљац</string>
     <string name="app_color_gray">Сива</string>
     <string name="controller_automatic">Аутоматски (по игри)</string>
-    <string name="tv_all_settings">Сва подешавања</string>
     <string name="tv_choose_roms_folder">Изабери фасциклу са ROM-овима</string>
     <string name="tv_exit">Изађи</string>
     <string name="tv_exit_title">Изаћи из NeoBandit?</string>

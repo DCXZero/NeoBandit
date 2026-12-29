@@ -350,8 +350,6 @@
     <string name="about_disclaimer">Ei yhteyttä emuloitujen järjestelmien valmistajiin. Nimet ovat omistajiensa tavaramerkkejä. Pelejä tai BIOS-tiedostoja ei sisälly mukaan.</string>
     <string name="about_website">Verkkosivusto</string>
     <string name="about_wiki_description">NeoBanditin käyttöohje</string>
-    <string name="about_source_code">Lähdekoodi</string>
-    <string name="about_source_code_description">Ilmainen ja avointa lähdekoodia, GPL-3.0-lisenssi</string>
     <string name="about_report_problem">Ilmoita ongelmasta</string>
     <string name="about_report_problem_description">Avaa issue GitHubissa</string>
     <string name="about_credits">Kiitokset</string>
@@ -470,7 +468,6 @@
     <string name="app_color_slate">Liuskekivi</string>
     <string name="app_color_gray">Harmaa</string>
     <string name="controller_automatic">Automaattinen (pelikohtainen)</string>
-    <string name="tv_all_settings">Kaikki asetukset</string>
     <string name="tv_choose_roms_folder">Valitse ROM-kansio</string>
     <string name="tv_exit">Poistu</string>
     <string name="tv_exit_title">Poistutaanko NeoBanditista?</string>

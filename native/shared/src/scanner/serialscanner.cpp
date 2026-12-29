@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <array>
 #include <cstring>
+#include <string_view>
 #include <vector>
 
 namespace lemuroid::scanner {
@@ -262,6 +263,15 @@ DiskInfo extractInfo(const std::string& fileName, const uint8_t* data, size_t si
     if (extension == "iso" || extension == "bin") return standardExtractInfo(data, size);
     if (extension == "3ds" || extension == "cci") return extractInfoFor3DS(data, size);
     return {};
+}
+
+bool isDreamcastTrack(const uint8_t* data, size_t size) {
+    constexpr std::string_view HEADER = "SEGA SEGAKATANA";
+    // Whole sectors of a CD have 16 bytes before their data.
+    for (const size_t offset : {size_t(0), size_t(16)}) {
+        if (size >= offset + HEADER.size() && std::memcmp(data + offset, HEADER.data(), HEADER.size()) == 0) return true;
+    }
+    return false;
 }
 
 bool isGameEntry(int64_t compressedSize, int64_t archiveSize) {

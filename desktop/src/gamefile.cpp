@@ -58,13 +58,17 @@ const GameSystem* systemFromFolders(const fs::path& path) {
     return nullptr;
 }
 
-const GameSystem* systemFromHeader(const std::string& path, const std::string& name) {
-    const size_t needed = lemuroid::scanner::bytesNeeded(name);
-    if (needed == 0) return nullptr;
-    std::ifstream file(pathOf(path), std::ios::binary);
-    std::vector<uint8_t> head(needed);
-    file.read(reinterpret_cast<char*>(head.data()), std::streamsize(head.size()));
-    const auto info = lemuroid::scanner::extractInfo(name, head.data(), size_t(file.gcount()));
+std::vector<uint8_t> startOf(const fs::path& path, size_t size) {
+    std::vector<uint8_t> head(size);
+    if (size == 0) return head;
+    std::ifstream file(path, std::ios::binary);
+    file.read(reinterpret_cast<char*>(head.data()), std::streamsize(size));
+    head.resize(size_t(file.gcount()));
+    return head;
+}
+
+const GameSystem* systemFromHeader(const std::string& name, const std::vector<uint8_t>& head) {
+    const auto info = lemuroid::scanner::extractInfo(name, head.data(), head.size());
     return info.systemId ? lemuroid::catalog::findSystemByDbName(*info.systemId) : nullptr;
 }
 
@@ -81,11 +85,12 @@ std::string safeName(const std::string& entryName) {
     return name;
 }
 
-/** The disc image a .cue names: its header tells the system, the .cue doesn't. */
-std::string firstTrack(const fs::path& cue) {
+/** Of the disc of a .cue: the headers of its tracks tell it, the .cue doesn't. */
+const GameSystem* systemFromTracks(const fs::path& cue) {
     std::ifstream file(cue);
     std::string line;
-    for (int i = 0; i < 100 && std::getline(file, line); i++) {
+    constexpr int MOST_LINES = 1000;
+    for (int i = 0; i < MOST_LINES && std::getline(file, line); i++) {
         // FILE "name.bin" BINARY, or without quotes.
         const auto word = lowercase(line).find("file ");
         if (word == std::string::npos) continue;
@@ -99,9 +104,12 @@ std::string firstTrack(const fs::path& cue) {
         if (!isUtf8(name)) continue;
         const auto track = cue.parent_path() / pathOf(name);
         std::error_code error;
-        if (fs::is_regular_file(track, error)) return utf8(track);
+        if (!fs::is_regular_file(track, error)) continue;
+        const auto head = startOf(track, lemuroid::scanner::bytesNeeded(name));
+        if (const auto* system = systemFromHeader(name, head)) return system;
+        if (lemuroid::scanner::isDreamcastTrack(head.data(), head.size())) return lemuroid::catalog::findSystemByDbName("dreamcast");
     }
-    return "";
+    return nullptr;
 }
 
 /**
@@ -212,10 +220,9 @@ std::optional<GameFile> openGameFile(const std::string& path, const DataFolder& 
 
     if (system != nullptr && !opens(*system, extension)) system = nullptr;
     if (system == nullptr) system = lemuroid::catalog::findByUniqueExtension(extension);
-    if (system == nullptr) system = systemFromHeader(game.path, utf8(pathOf(game.path).filename()));
-    if (system == nullptr && extension == "cue") {
-        const auto track = firstTrack(pathOf(game.path));
-        if (!track.empty()) system = systemFromHeader(track, utf8(pathOf(track).filename()));
+    if (system == nullptr) {
+        const auto name = utf8(pathOf(game.path).filename());
+        system = extension == "cue" ? systemFromTracks(pathOf(game.path)) : systemFromHeader(name, startOf(pathOf(game.path), lemuroid::scanner::bytesNeeded(name)));
     }
     if (system == nullptr) {
         std::vector<const GameSystem*> candidates;

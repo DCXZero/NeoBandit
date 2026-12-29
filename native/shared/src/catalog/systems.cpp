@@ -1674,7 +1674,7 @@ const std::vector<GameSystem>& allSystems() {
                 },
             },
             .uniqueExtensions = {"gdi", "cdi"},
-            .supportedExtensions = {"gdi", "cdi", "chd", "m3u"},
+            .supportedExtensions = {"gdi", "cdi", "cue", "chd", "m3u"},
         },
         {
             .id = "NEOGEOCD",

@@ -1161,10 +1161,13 @@ std::string Player::fpsText(double seconds, uint32_t emulated, uint32_t pictures
     std::string table = "<table cellspacing=\"0\" cellpadding=\"0\">";
     const auto row = [&](const char* name, const std::string& first, const std::string& second = {}) {
         if (first.empty() && second.empty()) return;
-        table += "<tr><td>" + colored(name, DIM) + "&nbsp;&nbsp;</td>" + cell("0000%", first) + (temperatures ? cell("00100\u00b0C", second) : "") + "</tr>";
+        table += "<tr><td>" + colored(name, DIM) + "&nbsp;&nbsp;</td>" + cell("0000%", first) + (temperatures ? cell("000100\u00b0C", second) : "") + "</tr>";
     };
-    row("FPS", fpsNumber);
-    row(tls("Speed").c_str(), speedNumber);
+    // In the last column.
+    const auto last = [&](const char* name, const std::string& value) { row(name, temperatures ? "&nbsp;" : value, value); };
+    last("FPS", fpsNumber);
+    last(tls("Speed").c_str(), speedNumber);
+    if (detailed && (load.cpu || load.gpu || load.appMemory || load.allMemory || temperatures)) table += "<hr>";
     if (detailed) {
         row("CPU", number(load.cpu, "%", 75, 90), degrees(load.cpuTemperature, 70, 85, 95));
         row("GPU", number(load.gpu, "%", 75, 90), degrees(load.gpuTemperature, 65, 80, 90));

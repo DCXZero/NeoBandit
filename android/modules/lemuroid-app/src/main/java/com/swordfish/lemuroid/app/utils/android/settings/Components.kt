@@ -1,13 +1,17 @@
 package com.swordfish.lemuroid.app.utils.android.settings
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -16,6 +20,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -36,17 +41,24 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.alorma.compose.settings.storage.base.SettingValueState
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalPureBlack
@@ -57,28 +69,65 @@ fun LemuroidSettingsPage(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    // NeoBandit: on a TV's wide screen the settings stay a readable column in the middle.
-    val isTV =
-        com.swordfish.lemuroid.app.mobile.shared.compose.ui
-            .rememberIsTV()
-    Box(
-        modifier = modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
-        contentAlignment = Alignment.TopCenter,
-    ) {
-        Column(
-            modifier =
-                Modifier
-                    .then(if (isTV) Modifier.widthIn(max = TV_SETTINGS_MAX_WIDTH) else Modifier)
-                    .fillMaxWidth()
-                    .padding(top = 12.dp, bottom = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            content()
+    Column(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(top = 12.dp, bottom = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        content = content,
+    )
+}
+
+/**
+ * NeoBandit: true for the pages shown inside the TV interface: they look as its own rows do, with no cards, and
+ * the focused row filled with the theme colour.
+ */
+val LocalTVSettingsPage = staticCompositionLocalOf { false }
+
+/** The focused row of such a page. */
+@Composable
+internal fun Modifier.tvRowBackground(
+    focused: Boolean,
+    enabled: Boolean,
+): Modifier {
+    if (!LocalTVSettingsPage.current) return this
+    val colors = MaterialTheme.colorScheme
+    val color =
+        when {
+            !focused -> Color.Transparent
+            enabled -> colors.primary
+            else -> colors.onSurface.copy(alpha = 0.1f)
         }
+    return padding(horizontal = 10.dp).background(color, TV_ROW_SHAPE).padding(horizontal = 6.dp)
+}
+
+/** What's in the focused row of such a page: everything takes the colour that reads well on the theme's. */
+@Composable
+internal fun TVRowColors(
+    focused: Boolean,
+    content: @Composable () -> Unit,
+) {
+    if (!LocalTVSettingsPage.current || !focused) return content()
+    val colors = MaterialTheme.colorScheme
+    MaterialTheme(
+        colorScheme =
+            colors.copy(
+                primary = colors.onPrimary,
+                onPrimary = colors.primary,
+                onSurface = colors.onPrimary,
+                onSurfaceVariant = colors.onPrimary,
+                outline = colors.onPrimary,
+                surfaceContainerHighest = Color.Transparent,
+                secondaryContainer = colors.onPrimary.copy(alpha = 0.3f),
+            ),
+    ) {
+        CompositionLocalProvider(LocalContentColor provides colors.onPrimary, content = content)
     }
 }
 
-private val TV_SETTINGS_MAX_WIDTH = 880.dp
+private val TV_ROW_SHAPE = RoundedCornerShape(6.dp)
 
 /**
  * NeoBandit: when set (the in-game menu), every settings row has at least this height, whether it
@@ -190,7 +239,9 @@ private fun SettingsRow(
     onClick: (() -> Unit)?,
     onLongClick: (() -> Unit)? = null,
 ) {
-    val colors = lemuroidSettingsColor(enabled)
+    val tvPage = LocalTVSettingsPage.current
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
     Row(
         modifier =
             modifier
@@ -199,29 +250,53 @@ private fun SettingsRow(
                 .then(
                     if (onClick != null) {
                         Modifier
-                            .startButtonClick(onLongClick)
-                            .combinedClickable(enabled = enabled, onLongClick = onLongClick, onClick = onClick)
+                            .startButtonClick(onLongClick.takeIf { enabled })
+                            .combinedClickable(
+                                interactionSource = interaction,
+                                indication = if (tvPage) null else LocalIndication.current,
+                                // A TV's cursor also goes over the ones that can't be used: it's how pages scroll.
+                                enabled = enabled || tvPage,
+                                onLongClick = onLongClick.takeIf { enabled },
+                                onClick = { if (enabled) onClick() },
+                            )
                     } else {
                         Modifier
                     },
-                ).padding(horizontal = 16.dp, vertical = ROW_VERTICAL_PADDING),
+                ).tvRowBackground(focused, enabled)
+                .padding(horizontal = if (tvPage) 0.dp else 16.dp, vertical = ROW_VERTICAL_PADDING),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        if (icon != null) {
-            CompositionLocalProvider(LocalContentColor provides colors.leadingIconColor) { icon() }
-        }
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            ProvideTextStyle(MaterialTheme.typography.bodyLarge.copy(color = colors.headlineColor)) { title() }
-            if (subtitle != null) {
-                ProvideTextStyle(MaterialTheme.typography.bodyMedium.copy(color = colors.supportingTextColor)) {
-                    subtitle()
-                }
+        TVRowColors(focused && enabled) { SettingsRowContent(enabled, icon, title, subtitle, trailing) }
+    }
+}
+
+@Composable
+private fun RowScope.SettingsRowContent(
+    enabled: Boolean,
+    icon: (@Composable () -> Unit)?,
+    title: @Composable () -> Unit,
+    subtitle: (@Composable () -> Unit)?,
+    trailing: (@Composable () -> Unit)?,
+) {
+    val colors = lemuroidSettingsColor(enabled)
+    val tvPage = LocalTVSettingsPage.current
+    val type = MaterialTheme.typography
+    val titleStyle = if (tvPage) type.titleMedium.copy(fontWeight = FontWeight.SemiBold) else type.bodyLarge
+    val subtitleStyle = if (tvPage) type.bodySmall else type.bodyMedium
+    if (icon != null) {
+        CompositionLocalProvider(LocalContentColor provides colors.leadingIconColor) { icon() }
+    }
+    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        ProvideTextStyle(titleStyle.copy(color = colors.headlineColor)) { title() }
+        if (subtitle != null) {
+            ProvideTextStyle(subtitleStyle.copy(color = colors.supportingTextColor)) {
+                subtitle()
             }
         }
-        if (trailing != null) {
-            CompositionLocalProvider(LocalContentColor provides colors.trailingIconColor) { trailing() }
-        }
+    }
+    if (trailing != null) {
+        CompositionLocalProvider(LocalContentColor provides colors.trailingIconColor) { trailing() }
     }
 }
 
@@ -250,6 +325,7 @@ fun LemuroidCardSettingsGroup(
     title: @Composable (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    if (LocalTVSettingsPage.current) return LemuroidSettingsGroup(modifier, title, content)
     Surface(color = Color.Transparent, contentColor = MaterialTheme.colorScheme.onSurface) {
         Column(
             modifier =
@@ -325,6 +401,11 @@ fun LemuroidSettingsSlider(
         return
     }
 
+    if (LocalTVSettingsPage.current) {
+        TVSlider(modifier, state, steps, enabled, valueRange, title, icon, valueLabels)
+        return
+    }
+
     // Title with the current value on the right, the slider under them.
     Column(
         modifier =
@@ -353,6 +434,50 @@ fun LemuroidSettingsSlider(
             enabled = enabled,
         )
     }
+}
+
+/** On a page of the TV interface: a row, and Left and Right change it while it has the focus. */
+@Composable
+private fun TVSlider(
+    modifier: Modifier,
+    state: SettingValueState<Int>,
+    steps: Int,
+    enabled: Boolean,
+    valueRange: ClosedFloatingPointRange<Float>,
+    title: @Composable () -> Unit,
+    icon: (@Composable () -> Unit)?,
+    valueLabels: List<String>,
+) {
+    val rightToLeft = LocalLayoutDirection.current == LayoutDirection.Rtl
+    SettingsRow(
+        modifier =
+            modifier.onPreviewKeyEvent { event ->
+                val more = if (rightToLeft) Key.DirectionLeft else Key.DirectionRight
+                val less = if (rightToLeft) Key.DirectionRight else Key.DirectionLeft
+                if (!enabled || event.type != KeyEventType.KeyDown || (event.key != more && event.key != less)) {
+                    return@onPreviewKeyEvent false
+                }
+                val next = state.value + if (event.key == more) 1 else -1
+                // At either end the key moves on.
+                (next.toFloat() in valueRange).also { if (it) state.value = next }
+            },
+        enabled = enabled,
+        icon = icon,
+        title = title,
+        subtitle = valueLabels.getOrNull(state.value)?.let { { Text(text = it) } },
+        trailing = {
+            SlimSlider(
+                // The row has the focus.
+                modifier = Modifier.width(TV_SLIDER_WIDTH).focusProperties { canFocus = false },
+                value = state.value.toFloat(),
+                onValueChange = { state.value = it.roundToInt() },
+                valueRange = valueRange,
+                steps = steps,
+                enabled = enabled,
+            )
+        },
+        onClick = {},
+    )
 }
 
 /** NeoBandit: a slim slider (thin track, round handle) instead of Material's thick one. */
@@ -431,6 +556,7 @@ private fun lemuroidSettingsColor(enabled: Boolean): ListItemColors {
 }
 
 private val COMPACT_SLIDER_WIDTH = 140.dp
+private val TV_SLIDER_WIDTH = 200.dp
 private val ROW_MIN_HEIGHT = 48.dp
 private val SLIDER_HEIGHT = 32.dp
 private val SLIDER_THUMB_SIZE = 18.dp

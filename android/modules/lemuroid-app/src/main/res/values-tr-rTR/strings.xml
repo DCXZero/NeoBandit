@@ -355,8 +355,6 @@ $SYSTEMS.
     <string name="about_disclaimer">Emüle ettiği sistemlerin üreticileriyle bağlantısı yoktur. Adlar sahiplerinin markalarıdır. Oyun veya BIOS dosyası içermez.</string>
     <string name="about_website">Web sitesi</string>
     <string name="about_wiki_description">NeoBandit nasıl kullanılır</string>
-    <string name="about_source_code">Kaynak kodu</string>
-    <string name="about_source_code_description">Ücretsiz ve açık kaynak, GPL-3.0 lisanslı</string>
     <string name="about_report_problem">Sorun bildir</string>
     <string name="about_report_problem_description">GitHub\'da bir issue aç</string>
     <string name="about_credits">Emeği geçenler</string>
@@ -475,7 +473,6 @@ $SYSTEMS.
     <string name="app_color_slate">Arduvaz</string>
     <string name="app_color_gray">Gri</string>
     <string name="controller_automatic">Otomatik (oyuna göre)</string>
-    <string name="tv_all_settings">Tüm ayarlar</string>
     <string name="tv_choose_roms_folder">ROM klasörünü seç</string>
     <string name="tv_exit">Çıkış</string>
     <string name="tv_exit_title">NeoBandit\'ten çıkılsın mı?</string>

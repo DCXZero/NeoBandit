@@ -28,8 +28,8 @@ constexpr float ROUND = 8, BIG_ROUND = ROUND + 4, SMALL_ROUND = ROUND - 3;
 constexpr float TITLE = 26, UNDER_TITLE = 54, TOP = 12;
 /** Between a row's edge and what it has in it. */
 constexpr float ROW_EDGE = 18;
-/** Of the game's menu: its header, the column over a clear picture, and the widest that a single column of rows gets. */
-constexpr float MENU_HEADER = 102, MENU_TOP = 20, MENU_SIDE = 400, MENU_WIDE = 860;
+/** Of the game's menu: its header, the column over a clear picture, and the widest that its rows get, in one column and in two. */
+constexpr float MENU_HEADER = 102, MENU_TOP = 20, MENU_SIDE = 400, MENU_ONE = 760, MENU_TWO = 1000;
 /** Letters of a game's menu in a small window: pixels of a unit at least, for each of the screen's density. */
 constexpr float LEAST_SCALE = 1.13f;
 /** In a warning's box: around its text, and its picture with the space after it. */
@@ -583,7 +583,7 @@ void Ui::drawSettings(const Box& area) {
 // Pages.
 
 float Ui::layOut(PageView& view, float wide) {
-    constexpr float LEAST_COLUMN = 440, LEAST_CARD = 200;
+    constexpr float LEAST_COLUMN = 440, LEAST_CARD = 180;
     const auto& rows = view.page.rows;
     view.places.clear();
     if (view.page.cards) {
@@ -900,7 +900,7 @@ void Ui::drawPreview(const Box& box, const Row& row, Color color, float shown) {
 void Ui::drawCard(const Box& box, const Row& row, bool focus) {
     const float shown = row.disabled ? 0.45f : 1;
     const auto text = faded(focus ? look.onBase : look.text, shown), quiet = faded(focus ? look.onBase : look.muted, shown);
-    canvas.fill(box, focus ? look.base : soft(0.06f), ROUND);
+    canvas.fill(box, focus ? look.base : look.dark ? 0x4d000000 : soft(0.06f), ROUND);
     const Box place {box.x + 8, box.y + 8, box.w - 16, (box.w - 16) * 0.75f};
     if (!row.picture.empty()) drawPreview(place, row, quiet, shown);
     else drawIcon(row.icon, {place.x + place.w / 2 - 24, place.y + place.h / 2 - 24, 48, 48}, text);
@@ -984,8 +984,14 @@ void Ui::drawBackground(Color color) {
     if (drawPicture(name, screen, faded(WHITE, float(color >> 24) / 255)) == 0) canvas.background(color, withTint(color), app::tintAt);
 }
 
+float Ui::menuWidth() const {
+    const auto& page = menu.page;
+    const bool two = page.cards || page.gamepad || std::ranges::any_of(page.rows, &Row::second);
+    return std::min(canvas.width() - 2 * std::min(MARGIN, canvas.width() * 0.04f), two ? MENU_TWO : MENU_ONE);
+}
+
 void Ui::drawMenu() {
-    const float w = canvas.width(), h = canvas.height(), margin = std::min(MARGIN, w * 0.04f);
+    const float w = canvas.width(), h = canvas.height();
     const auto& page = menu.page;
     const bool active = popup.depth == 0 && picker.depth == 0 && !asked;
     if (page.clear) {
@@ -1001,10 +1007,7 @@ void Ui::drawMenu() {
     }
     drawBackground(overGame());
     hit({0, 0, w, h}, nullptr, [] {});
-    const float wide = w - 2 * margin;
-    const bool whole = page.cards || page.gamepad || std::ranges::any_of(page.rows, &Row::second);
-    // A single column is in the middle, with its title over it.
-    const float used = whole ? wide : std::min(wide, MENU_WIDE), left = (w - used) / 2;
+    const float used = menuWidth(), left = (w - used) / 2;
     Box area {left, MENU_HEADER, used, h - MENU_HEADER - FOOTER - 8};
     // The first page is in the middle, its header with it: the same space over it as under it.
     float top = MENU_TOP;
@@ -1024,10 +1027,10 @@ void Ui::drawMenu() {
         if (!page.picture.empty()) drawPicture(page.picture, place, WHITE, SMALL_ROUND);
         x = place.right() + 18;
     }
-    const float most = w - margin - edge - 170 - x;
+    const float right = left + used - edge, most = right - 170 - x;
     canvas.text(x, top + 20, page.title, {.size = 25, .color = look.text, .bold = true, .most = most});
     canvas.text(x, top + 48, page.subtitle, {.size = 15, .color = look.muted, .most = most});
-    drawStatus(top + 24, w - margin - edge);
+    drawStatus(top + 24, right);
     drawPage(area, menu, active);
 }
 
@@ -1143,7 +1146,7 @@ void Ui::drawFooter() {
     const float middle = bar.y + FOOTER / 2;
     const auto color = look.dark || clear || popup.depth > 0 || picker.depth > 0 || asked ? WHITE : look.text;
     // Under what the rows of the game's menu end with.
-    float x = bar.right() - (inGame && !clear ? std::min(MARGIN, canvas.width() * 0.04f) + (menu.page.cards ? 0 : ROW_EDGE) : MARGIN);
+    float x = bar.right() - (inGame && !clear ? (canvas.width() - menuWidth()) / 2 + (menu.page.cards ? 0 : ROW_EDGE) : MARGIN);
     const auto all = hints();
     static const std::map<std::string, Button> DOES = {{"south", Button::Accept}, {"east", Button::Back}, {"west", Button::Options}, {"north", Button::Favorite}, {"back", Button::View}};
     for (auto each = all.rbegin(); each != all.rend(); ++each) {

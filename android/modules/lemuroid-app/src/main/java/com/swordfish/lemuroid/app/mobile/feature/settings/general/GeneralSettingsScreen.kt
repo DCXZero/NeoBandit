@@ -20,7 +20,6 @@ import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER_VIVID
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_SYSTEM
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.defaultAppColor
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberIsTV
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsList
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
@@ -38,7 +37,6 @@ fun GeneralSettingsScreen(
     navController: NavController,
 ) {
     val context = LocalContext.current
-    val isTV = rememberIsTV()
     val updater = remember { AppUpdater(context.applicationContext) }
     LemuroidSettingsPage(modifier = modifier) {
         LemuroidCardSettingsGroup(
@@ -60,26 +58,24 @@ fun GeneralSettingsScreen(
                     },
                 )
             }
-            // The TV interface has no portrait mode.
-            if (!isTV) {
-                LemuroidSettingsSwitch(
-                    state = booleanPreferenceState(R.string.pref_key_menus_portrait, true),
-                    title = { Text(text = stringResource(id = R.string.settings_title_menus_portrait)) },
-                    subtitle = { Text(text = stringResource(id = R.string.settings_description_menus_portrait)) },
-                )
-            }
+            LemuroidSettingsSwitch(
+                state = booleanPreferenceState(R.string.pref_key_menus_portrait, true),
+                title = { Text(text = stringResource(id = R.string.settings_title_menus_portrait)) },
+                subtitle = { Text(text = stringResource(id = R.string.settings_description_menus_portrait)) },
+            )
         }
         LemuroidCardSettingsGroup(
             title = { Text(text = stringResource(id = R.string.settings_category_start)) },
         ) {
-            // The TV interface has an All games page, with the favorites on Home.
-            val startValues = if (isTV) R.array.tv_start_screen_values else R.array.pref_key_start_screen_values
-            val startNames =
-                if (isTV) R.array.tv_start_screen_display_names else R.array.pref_key_start_screen_display_names
             LemuroidSettingsList(
-                state = indexPreferenceState(R.string.pref_key_start_screen, "home", stringListResource(startValues)),
+                state =
+                    indexPreferenceState(
+                        R.string.pref_key_start_screen,
+                        "home",
+                        stringListResource(R.array.pref_key_start_screen_values),
+                    ),
                 title = { Text(text = stringResource(id = R.string.settings_title_start_screen)) },
-                items = stringListResource(startNames),
+                items = stringListResource(R.array.pref_key_start_screen_display_names),
             )
             LemuroidSettingsSwitch(
                 state = booleanPreferenceState(R.string.pref_key_open_last_game, false),

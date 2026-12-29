@@ -68,10 +68,10 @@ private:
     }
 };
 
-/** Made with the first drag, when there is an app for it to join. */
+/** Made with the first drag, when there is an app for it to join, and never destroyed: by then the app would be gone. */
 Label& label() {
-    static Label only;
-    return only;
+    static auto* only = new Label;
+    return *only;
 }
 
 } // namespace

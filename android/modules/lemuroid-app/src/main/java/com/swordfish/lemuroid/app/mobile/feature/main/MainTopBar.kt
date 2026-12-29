@@ -116,7 +116,7 @@ fun LemuroidTopAppBar(
                 enter = fadeIn(tween(SCREEN_FADE_MS)),
                 exit = fadeOut(tween(SCREEN_FADE_MS)),
             ) {
-                IconButton(onClick = { navController.goBack(route) }) {
+                IconButton(onClick = { navController.popBackStack() }) {
                     Icon(
                         Icons.AutoMirrored.Filled.ArrowBack,
                         stringResource(id = R.string.back),

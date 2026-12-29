@@ -11,12 +11,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.navigation.NavController
-import androidx.navigation.NavHostController
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.main.FirstLaunchSetup
-import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
-import com.swordfish.lemuroid.app.mobile.feature.main.goBack
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.MainFolderSetting
 import com.swordfish.lemuroid.app.tv.setup.TVSetupActivity
 import com.swordfish.lemuroid.app.tv.shared.TVHelper
@@ -32,19 +28,19 @@ import com.swordfish.lemuroid.app.utils.android.settings.intPreferenceState
 fun AdvancedSettingsScreen(
     modifier: Modifier = Modifier,
     viewModel: AdvancedSettingsViewModel,
-    navController: NavHostController,
+    onReset: () -> Unit,
 ) {
     LemuroidSettingsPage(
         modifier = modifier.fillMaxSize(),
     ) {
-        GeneralSettings(viewModel, navController)
+        GeneralSettings(viewModel, onReset)
     }
 }
 
 @Composable
 private fun GeneralSettings(
     viewModel: AdvancedSettingsViewModel,
-    navController: NavController,
+    onReset: () -> Unit,
 ) {
     val factoryResetDialogState = remember { mutableStateOf(false) }
     val context = LocalContext.current
@@ -72,7 +68,7 @@ private fun GeneralSettings(
     }
 
     if (factoryResetDialogState.value) {
-        FactoryResetDialog(factoryResetDialogState, viewModel, navController)
+        FactoryResetDialog(factoryResetDialogState, viewModel, onReset)
     }
 }
 
@@ -80,7 +76,7 @@ private fun GeneralSettings(
 private fun FactoryResetDialog(
     factoryResetDialogState: MutableState<Boolean>,
     viewModel: AdvancedSettingsViewModel,
-    navController: NavController,
+    onReset: () -> Unit,
 ) {
     val onDismiss = {
         factoryResetDialogState.value = false
@@ -94,8 +90,7 @@ private fun FactoryResetDialog(
                 onClick = {
                     viewModel.resetAllSettings()
                     onDismiss()
-                    // On a TV this page may have been opened on its own.
-                    navController.goBack(MainRoute.SETTINGS_ADVANCED)
+                    onReset()
                 },
             ) {
                 Text(text = stringResource(id = R.string.ok))

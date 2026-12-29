@@ -353,8 +353,6 @@
     <string name="about_disclaimer">لا علاقة له بصانعي الأنظمة التي يحاكيها. الأسماء علامات تجارية لأصحابها. لا يتضمن ألعابًا أو ملفات BIOS.</string>
     <string name="about_website">الموقع الإلكتروني</string>
     <string name="about_wiki_description">كيفية استخدام NeoBandit</string>
-    <string name="about_source_code">الشيفرة المصدرية</string>
-    <string name="about_source_code_description">مجاني ومفتوح المصدر، مرخّص بموجب GPL-3.0</string>
     <string name="about_report_problem">الإبلاغ عن مشكلة</string>
     <string name="about_report_problem_description">افتح مشكلة على GitHub</string>
     <string name="about_credits">شكر وتقدير</string>
@@ -473,7 +471,6 @@
     <string name="app_color_slate">أردوازي</string>
     <string name="app_color_gray">رمادي</string>
     <string name="controller_automatic">تلقائي (لكل لعبة)</string>
-    <string name="tv_all_settings">كل الإعدادات</string>
     <string name="tv_choose_roms_folder">اختر مجلد ROMs</string>
     <string name="tv_exit">خروج</string>
     <string name="tv_exit_title">الخروج من NeoBandit؟</string>

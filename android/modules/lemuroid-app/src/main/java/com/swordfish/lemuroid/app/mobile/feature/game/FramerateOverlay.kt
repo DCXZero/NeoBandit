@@ -113,13 +113,10 @@ internal fun FramerateCounter(
         val columns = rememberColumns(textStyle)
         Column(modifier = panel.width(IntrinsicSize.Max)) {
             val color = speedColor(speedPercent)
-            TableRow(
-                "FPS",
-                textStyle,
-                columns,
-                single = !detailed,
-            ) { withStyle(SpanStyle(color = color)) { append("$screenFps") } }
-            TableRow(stringResource(R.string.performance_speed), textStyle, columns, single = !detailed) {
+            LastColumnRow("FPS", textStyle, columns.temperature) {
+                withStyle(SpanStyle(color = color)) { append("$screenFps") }
+            }
+            LastColumnRow(stringResource(R.string.performance_speed), textStyle, columns.temperature) {
                 withStyle(SpanStyle(color = color)) { append("$speedPercent") }
                 withStyle(UNIT) { append("%") }
             }
@@ -155,9 +152,9 @@ private fun rememberColumns(textStyle: TextStyle): Columns {
         }
         val missing = AnnotatedString(na)
         Columns(
-            // Fast-forward goes past 1000%.
-            usage = widest(value("0000", "%"), value("~100", "%"), missing),
-            temperature = widest(value("100", "°C"), missing),
+            usage = widest(value("~100", "%"), missing),
+            // Also the game's speed: fast-forward goes past 1000%.
+            temperature = widest(value("100", "°C"), value("0000", "%"), missing),
             throttling = widest(AnnotatedString(yes), AnnotatedString(no), missing),
         )
     }
@@ -218,32 +215,42 @@ private fun DeviceRows(
         number(stats?.deviceRam, "%", usageColor(stats?.deviceRam))
     }
     Separator()
-    Row(modifier = Modifier.fillMaxWidth()) {
-        Label(stringResource(R.string.performance_throttling), textStyle)
-        Value(textStyle, columns.throttling) {
-            when (stats?.throttling) {
-                null -> withStyle(GREYED) { append(na) }
-                true -> withStyle(SpanStyle(color = RED)) { append(yes) }
-                false -> append(no)
-            }
+    LastColumnRow(stringResource(R.string.performance_throttling), textStyle, columns.throttling) {
+        when (stats?.throttling) {
+            null -> withStyle(GREYED) { append(na) }
+            true -> withStyle(SpanStyle(color = RED)) { append(yes) }
+            false -> append(no)
         }
     }
 }
 
-/** A table line: the dim label on the left, then usage and temperature, each in its column. [single]: only the first. */
+/** A table line: the dim label on the left, then usage and temperature, each in its column. */
 @Composable
 private fun TableRow(
     label: String,
     textStyle: TextStyle,
     columns: Columns,
-    single: Boolean = false,
     temperature: AnnotatedString.Builder.() -> Unit = {},
     usage: AnnotatedString.Builder.() -> Unit = {},
 ) {
     Row(modifier = Modifier.fillMaxWidth()) {
         Label(label, textStyle)
         Value(textStyle, columns.usage, usage)
-        if (!single) Value(textStyle, columns.temperature, temperature)
+        Value(textStyle, columns.temperature, temperature)
+    }
+}
+
+/** A line with one value, at the end. */
+@Composable
+private fun LastColumnRow(
+    label: String,
+    textStyle: TextStyle,
+    width: Dp,
+    value: AnnotatedString.Builder.() -> Unit,
+) {
+    Row(modifier = Modifier.fillMaxWidth()) {
+        Label(label, textStyle)
+        Value(textStyle, width, value)
     }
 }
 

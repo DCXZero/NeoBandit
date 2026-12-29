@@ -301,7 +301,6 @@
     <string name="tv_folder_storage_secondary">Secondary storage %1$s</string>
     <string name="tv_folder_storage_title">Choose storage</string>
     <string name="tv_scanning">Looking for games…</string>
-    <string name="tv_all_settings">All settings</string>
     <string name="tv_exit_title">Exit NeoBandit?</string>
     <string name="tv_exit">Exit</string>
     <string name="tv_choose_roms_folder">Choose ROMs folder</string>
@@ -429,8 +428,6 @@
     <string name="about_disclaimer">Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.</string>
     <string name="about_website">Website</string>
     <string name="about_wiki_description">How to use NeoBandit</string>
-    <string name="about_source_code">Source code</string>
-    <string name="about_source_code_description">Free and open source, licensed under GPL-3.0</string>
     <string name="about_report_problem">Report a problem</string>
     <string name="about_report_problem_description">Open an issue on GitHub</string>
     <string name="about_credits">Credits</string>

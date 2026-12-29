@@ -17,7 +17,7 @@ namespace bigscreen {
 enum class Button { Up, Down, Left, Right, Accept, Back, Options, Favorite, PreviousTab, NextTab, PageUp, PageDown, View, Menu };
 
 struct Look {
-    Color window = solid(0x1f1f1f), raised = solid(0x282828), text = solid(0xececec), muted = solid(0x9c9c9c);
+    Color window = solid(0x191919), raised = solid(0x1f1f1f), text = solid(0xececec), muted = solid(0x9c9c9c);
     /** Behind what's chosen, what's over it, and the lines around the focus. */
     Color base = solid(0x0072e4), onBase = WHITE, accent = solid(0x81b7ff);
     /** The window's color where the background tint is the strongest; the same: none. */
@@ -306,6 +306,8 @@ private:
     /** Behind everything, with the tint. [color]: the window's, or how it is over a game. */
     void drawBackground(Color color);
     void drawMenu();
+    /** Of what's in the game's menu, in the middle of the screen. */
+    float menuWidth() const;
     void drawTextPopup();
     void drawKeyboard(const Box& box, Keyboard& keyboard, bool active, bool search);
     void drawTyped(const Box& box, const Keyboard& keyboard, const std::string& hint, bool withIcon, bool active);

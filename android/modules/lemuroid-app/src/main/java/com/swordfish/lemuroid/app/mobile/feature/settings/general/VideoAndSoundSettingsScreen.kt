@@ -14,7 +14,6 @@ import com.swordfish.lemuroid.app.mobile.feature.gamemenu.framerateModeNames
 import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
 import com.swordfish.lemuroid.app.mobile.feature.main.navigateToRoute
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberIsTV
 import com.swordfish.lemuroid.app.shared.game.GraphicsApi
 import com.swordfish.lemuroid.app.shared.settings.OrientationSettings
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
@@ -34,7 +33,6 @@ fun VideoAndSoundSettingsScreen(
     modifier: Modifier = Modifier,
     navController: NavController,
 ) {
-    val isTV = rememberIsTV()
     LemuroidSettingsPage(modifier = modifier) {
         LemuroidCardSettingsGroup(
             title = { Text(text = stringResource(id = R.string.settings_category_picture)) },
@@ -57,29 +55,26 @@ fun VideoAndSoundSettingsScreen(
                 title = { Text(text = stringResource(id = R.string.settings_title_immersive_mode)) },
                 subtitle = { Text(text = stringResource(id = R.string.settings_description_immersive_mode)) },
             )
-            // A TV doesn't rotate, and the game is centred on its screen.
-            if (!isTV) {
-                LemuroidSettingsList(
-                    state =
-                        indexPreferenceState(
-                            R.string.pref_key_game_orientation,
-                            OrientationSettings.SYSTEM,
-                            stringListResource(R.array.pref_key_game_orientation_values),
-                        ),
-                    title = { Text(text = stringResource(id = R.string.settings_title_game_orientation)) },
-                    items = stringListResource(R.array.pref_key_game_orientation_display_names),
-                )
-                LemuroidSettingsList(
-                    state =
-                        indexPreferenceState(
-                            R.string.pref_key_viewport_alignment,
-                            "center",
-                            stringListResource(R.array.pref_key_viewport_alignment_values).toList(),
-                        ),
-                    title = { Text(text = stringResource(id = R.string.settings_title_viewport_alignment)) },
-                    items = stringListResource(R.array.pref_key_viewport_alignment_display_names),
-                )
-            }
+            LemuroidSettingsList(
+                state =
+                    indexPreferenceState(
+                        R.string.pref_key_game_orientation,
+                        OrientationSettings.SYSTEM,
+                        stringListResource(R.array.pref_key_game_orientation_values),
+                    ),
+                title = { Text(text = stringResource(id = R.string.settings_title_game_orientation)) },
+                items = stringListResource(R.array.pref_key_game_orientation_display_names),
+            )
+            LemuroidSettingsList(
+                state =
+                    indexPreferenceState(
+                        R.string.pref_key_viewport_alignment,
+                        "center",
+                        stringListResource(R.array.pref_key_viewport_alignment_values).toList(),
+                    ),
+                title = { Text(text = stringResource(id = R.string.settings_title_viewport_alignment)) },
+                items = stringListResource(R.array.pref_key_viewport_alignment_display_names),
+            )
         }
         LemuroidCardSettingsGroup(
             title = { Text(text = stringResource(id = R.string.settings_category_frame_rate)) },
@@ -133,4 +128,4 @@ fun VideoAndSoundSettingsScreen(
 
 /** NeoBandit: in the order of [GraphicsApi.ALL]. */
 @Composable
-fun graphicsApiNames() = listOf(stringResource(R.string.graphics_api_automatic), "OpenGL", "Vulkan")
+fun graphicsApiNames() = listOf(stringResource(R.string.graphics_api_automatic), "Vulkan", "OpenGL")

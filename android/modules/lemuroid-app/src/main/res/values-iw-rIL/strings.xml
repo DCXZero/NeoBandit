@@ -346,8 +346,6 @@
     <string name="about_disclaimer">ללא קשר ליצרני המערכות המדומות. השמות הם סימנים מסחריים של בעליהם. לא כלולים משחקים או קובצי BIOS.</string>
     <string name="about_website">אתר</string>
     <string name="about_wiki_description">איך להשתמש ב-NeoBandit</string>
-    <string name="about_source_code">קוד מקור</string>
-    <string name="about_source_code_description">חינמי וקוד פתוח, ברישיון GPL-3.0</string>
     <string name="about_report_problem">דיווח על בעיה</string>
     <string name="about_report_problem_description">פתיחת דיווח ב-GitHub</string>
     <string name="about_credits">קרדיטים</string>
@@ -466,7 +464,6 @@
     <string name="app_color_slate">צפחה</string>
     <string name="app_color_gray">אפור</string>
     <string name="controller_automatic">אוטומטי (לפי משחק)</string>
-    <string name="tv_all_settings">כל ההגדרות</string>
     <string name="tv_choose_roms_folder">בחירת תיקיית ROMs</string>
     <string name="tv_exit">יציאה</string>
     <string name="tv_exit_title">לצאת מ-NeoBandit?</string>

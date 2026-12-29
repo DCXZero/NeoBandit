@@ -7,10 +7,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -37,6 +40,7 @@ import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
+import com.swordfish.lemuroid.app.utils.android.settings.LocalTVSettingsPage
 import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.library.GameSystem
@@ -176,6 +180,15 @@ fun DownloadsScreen(
         }
     }
 
+    val start = {
+        started = true
+        downloads.start(selectedCores.toList(), covers, cheats, wifiOnly)
+        Toast.makeText(context, R.string.downloads_started, Toast.LENGTH_LONG).show()
+        onStarted()
+    }
+    val canStart = !started && (covers || cheats || selectedCores.isNotEmpty())
+    val onTV = LocalTVSettingsPage.current
+
     Column(modifier = modifier.fillMaxSize()) {
         LemuroidSettingsPage(modifier = Modifier.weight(1f)) {
             Text(
@@ -185,6 +198,15 @@ fun DownloadsScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             LemuroidCardSettingsGroup(title = { Text(text = stringResource(R.string.downloads_action)) }) {
+                // At the end, a remote would only get there after every core.
+                if (onTV) {
+                    LemuroidSettingsMenuLink(
+                        enabled = canStart,
+                        icon = { Icon(Icons.Filled.Download, contentDescription = null) },
+                        title = { Text(text = stringResource(R.string.downloads_action)) },
+                        onClick = start,
+                    )
+                }
                 CheckRow(stringResource(R.string.downloads_covers), null, covers) { covers = !covers }
                 CheckRow(stringResource(R.string.downloads_cheats), null, cheats) { cheats = !cheats }
                 LemuroidSettingsMenuLink(
@@ -212,16 +234,12 @@ fun DownloadsScreen(
                 }
             }
         }
+        if (onTV) return@Column
         HorizontalDivider()
         Button(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-            enabled = !started && (covers || cheats || selectedCores.isNotEmpty()),
-            onClick = {
-                started = true
-                downloads.start(selectedCores.toList(), covers, cheats, wifiOnly)
-                Toast.makeText(context, R.string.downloads_started, Toast.LENGTH_LONG).show()
-                onStarted()
-            },
+            enabled = canStart,
+            onClick = start,
         ) { Text(text = stringResource(R.string.downloads_action)) }
     }
 }

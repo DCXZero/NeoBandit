@@ -354,8 +354,6 @@
     <string name="about_disclaimer">与所模拟机种的制造商无关。名称均为其所有者的商标。不包含任何游戏或 BIOS 文件。</string>
     <string name="about_website">网站</string>
     <string name="about_wiki_description">如何使用 NeoBandit</string>
-    <string name="about_source_code">源代码</string>
-    <string name="about_source_code_description">免费开源，采用 GPL-3.0 许可</string>
     <string name="about_report_problem">报告问题</string>
     <string name="about_report_problem_description">在 GitHub 上提交 issue</string>
     <string name="about_credits">致谢</string>
@@ -474,7 +472,6 @@
     <string name="app_color_slate">石板灰</string>
     <string name="app_color_gray">灰色</string>
     <string name="controller_automatic">自动（按游戏）</string>
-    <string name="tv_all_settings">所有设置</string>
     <string name="tv_choose_roms_folder">选择 ROM 文件夹</string>
     <string name="tv_exit">退出</string>
     <string name="tv_exit_title">退出 NeoBandit？</string>

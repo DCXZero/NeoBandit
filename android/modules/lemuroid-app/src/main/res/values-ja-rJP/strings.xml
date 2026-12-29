@@ -357,8 +357,6 @@
     <string name="about_disclaimer">エミュレートする機種のメーカーとは関係ありません。名称は各所有者の商標です。ゲームや BIOS ファイルは含まれません。</string>
     <string name="about_website">ウェブサイト</string>
     <string name="about_wiki_description">NeoBandit の使い方</string>
-    <string name="about_source_code">ソースコード</string>
-    <string name="about_source_code_description">無料のオープンソース (GPL-3.0 ライセンス)</string>
     <string name="about_report_problem">問題を報告</string>
     <string name="about_report_problem_description">GitHub で Issue を作成</string>
     <string name="about_credits">クレジット</string>
@@ -477,7 +475,6 @@
     <string name="app_color_slate">スレート</string>
     <string name="app_color_gray">グレー</string>
     <string name="controller_automatic">自動（ゲームごと）</string>
-    <string name="tv_all_settings">すべての設定</string>
     <string name="tv_choose_roms_folder">ROMフォルダを選択</string>
     <string name="tv_exit">終了</string>
     <string name="tv_exit_title">NeoBanditを終了しますか?</string>

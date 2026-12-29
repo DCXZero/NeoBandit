@@ -335,8 +335,6 @@
     <string name="about_disclaimer">Sense relació amb els fabricants dels sistemes que emula. Els noms són marques dels seus propietaris. No s\'inclouen jocs ni fitxers BIOS.</string>
     <string name="about_website">Lloc web</string>
     <string name="about_wiki_description">Com fer servir NeoBandit</string>
-    <string name="about_source_code">Codi font</string>
-    <string name="about_source_code_description">Lliure i de codi obert, amb llicència GPL-3.0</string>
     <string name="about_report_problem">Informa d\'un problema</string>
     <string name="about_report_problem_description">Obre una incidència a GitHub</string>
     <string name="about_credits">Crèdits</string>
@@ -455,7 +453,6 @@
     <string name="app_color_slate">Pissarra</string>
     <string name="app_color_gray">Gris</string>
     <string name="controller_automatic">Automàtic (per joc)</string>
-    <string name="tv_all_settings">Tots els ajustos</string>
     <string name="tv_choose_roms_folder">Tria la carpeta de ROMs</string>
     <string name="tv_exit">Surt</string>
     <string name="tv_exit_title">Vols sortir de NeoBandit?</string>

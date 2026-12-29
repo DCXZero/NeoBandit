@@ -354,8 +354,6 @@
     <string name="about_disclaimer">Sem relação com os fabricantes dos sistemas que emula. Os nomes são marcas dos seus donos. Não inclui jogos nem ficheiros de BIOS.</string>
     <string name="about_website">Website</string>
     <string name="about_wiki_description">Como usar o NeoBandit</string>
-    <string name="about_source_code">Código-fonte</string>
-    <string name="about_source_code_description">Gratuito e de código aberto, licenciado sob GPL-3.0</string>
     <string name="about_report_problem">Comunicar um problema</string>
     <string name="about_report_problem_description">Abrir uma issue no GitHub</string>
     <string name="about_credits">Créditos</string>
@@ -474,7 +472,6 @@
     <string name="app_color_slate">Ardósia</string>
     <string name="app_color_gray">Cinzento</string>
     <string name="controller_automatic">Automático (por jogo)</string>
-    <string name="tv_all_settings">Todas as definições</string>
     <string name="tv_choose_roms_folder">Escolher pasta de ROMs</string>
     <string name="tv_exit">Sair</string>
     <string name="tv_exit_title">Sair do NeoBandit?</string>

@@ -163,8 +163,6 @@ class MainActivity :
 
     private val reviewManager = ReviewManager()
 
-    private var tvSettings = false
-
     private val mainViewModel: MainViewModel by viewModels {
         MainViewModel.Factory(applicationContext, saveSyncManager)
     }
@@ -174,9 +172,7 @@ class MainActivity :
         super.onCreate(savedInstanceState)
         // NeoBandit: TVs whose launcher only lists phone apps (plain Android on a TV) open this
         // screen: switch to the TV interface, which works with a remote or a controller.
-        // On TV, MainTVActivity opens this screen for the full settings (EXTRA_TV_SETTINGS).
-        tvSettings = intent?.getBooleanExtra(EXTRA_TV_SETTINGS, false) == true
-        if (TVHelper.isTV(applicationContext) && !tvSettings) {
+        if (TVHelper.isTV(applicationContext)) {
             // The launcher's action goes along, so "Open last game on start" works there too.
             startActivity(
                 Intent(this, MainTVActivity::class.java)
@@ -195,7 +191,7 @@ class MainActivity :
             reviewManager.initialize(applicationContext)
         }
 
-        if (savedInstanceState == null && !tvSettings) openLastGameIfAsked()
+        if (savedInstanceState == null) openLastGameIfAsked()
 
         setContent {
             val navController = rememberNavController()
@@ -209,7 +205,6 @@ class MainActivity :
                         FirstLaunchSetupLayer {
                             MainScreen(navController)
                         }
-                        // Also on TV's settings screen: "Check for updates" is answered by the screen in front.
                         AppUpdateDialogs()
                     }
                 }
@@ -237,10 +232,6 @@ class MainActivity :
     }
 
     private fun startScreenRoute(): MainRoute {
-        if (tvSettings) {
-            val route = intent?.getStringExtra(EXTRA_TV_ROUTE)
-            return MainRoute.entries.firstOrNull { it.name == route } ?: MainRoute.SETTINGS
-        }
         val value =
             SharedPreferencesHelper
                 .getSharedPreferences(applicationContext)
@@ -446,7 +437,7 @@ class MainActivity :
                                             settingsInteractor,
                                         ),
                                 ),
-                            navController = navController,
+                            onReset = { navController.popBackStack() },
                         )
                     }
                     composable(MainRoute.SETTINGS_ABOUT) {
@@ -469,7 +460,7 @@ class MainActivity :
                     composable(MainRoute.SETTINGS_DOWNLOADS) {
                         com.swordfish.lemuroid.app.mobile.feature.settings.general.DownloadsScreen(
                             modifier = Modifier.padding(padding),
-                            onStarted = { navController.goBack(MainRoute.SETTINGS_DOWNLOADS) },
+                            onStarted = { navController.popBackStack() },
                         )
                     }
                     composable(MainRoute.SETTINGS_VIDEO_FILTER) {
@@ -573,26 +564,6 @@ class MainActivity :
                 resultCode,
                 data,
             )
-        }
-    }
-
-    companion object {
-        private const val EXTRA_TV_SETTINGS = "tv_settings"
-        private const val EXTRA_TV_ROUTE = "tv_route"
-
-        /**
-         * NeoBandit: the phone settings screens, for the TV interface (D-pad friendly in Compose), on
-         * the main settings page or on one of its pages ([route]).
-         */
-        fun startTVSettings(
-            context: android.content.Context,
-            route: MainRoute? = null,
-        ) {
-            val intent =
-                Intent(context, MainActivity::class.java)
-                    .putExtra(EXTRA_TV_SETTINGS, true)
-                    .putExtra(EXTRA_TV_ROUTE, route?.name)
-            context.startActivity(intent)
         }
     }
 
