@@ -631,7 +631,7 @@ private const val START_SCREEN_SYSTEMS = "systems"
 /**
  * NeoBandit: the page background, with Background tint as Windows 11's own windows have it: the accent colour's hue in
  * a wide soft area left of the middle, as bright as the rest. The same on the desktop (tintOf() and tintAt() in
- * theme.cpp). Pages higher than wide would stretch it: they have two round ones in corners. A picture made once for
+ * theme.cpp). Pages higher than wide would stretch it: they have two near corners, with a quarter of the page left plain. A picture made once for
  * the page's size, so it costs no battery. None on the black theme.
  */
 @Composable
@@ -690,15 +690,14 @@ private fun tintPicture(
     val width = (size.width + 1) / 2
     val height = (size.height + 1) / 2
     val portrait = height > width
-    val ratio = width / height.toFloat()
     val first =
         if (portrait) {
-            TintArea(width, height, 0f, 0f, 1.05f, 1.05f * ratio)
+            TintArea(width, height, 0.1f, 0.1f, 1f, 0.42f)
         } else {
             TintArea(width, height, 0.34f, 0.45f, 0.6f, 1.1f)
         }
     // Over the navigation bar.
-    val second = if (portrait) TintArea(width, height, 1f, 0.86f, 0.95f, 0.95f * ratio) else null
+    val second = if (portrait) TintArea(width, height, 0.95f, 0.78f, 1f, 0.39f) else null
     val start = from.toArgb()
     val end = to.toArgb()
     val red = AndroidColor.red(end) - AndroidColor.red(start)
@@ -708,15 +707,9 @@ private fun tintPicture(
     for (y in 0 until height) {
         for (x in 0 until width) {
             val one = first.at(x, y)
-            // A little fainter, and where they meet, never more than all of the tint.
-            val much =
-                if (second ==
-                    null
-                ) {
-                    one
-                } else {
-                    one + ((TINT_ONE - one) * 0.85f * second.at(x, y) / TINT_ONE).toInt()
-                }
+            val other = if (second == null) 0 else second.at(x, y)
+            // Where they meet, never more than all of the tint.
+            val much = one + ((TINT_ONE - one).toLong() * other / TINT_ONE).toInt()
             // Less than a step of noise: without it, so few steps so far apart are seen as bands.
             val noise = ((x * 73856093) xor (y * 19349663)) * -1640531527 ushr 16
             pixels[y * width + x] = start +
