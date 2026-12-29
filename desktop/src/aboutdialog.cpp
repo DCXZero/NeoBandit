@@ -115,7 +115,7 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
     texts->addWidget(name);
     texts->addLayout(versionRow);
     texts->addWidget(paragraph(text("about_description")));
-    texts->addWidget(paragraph(text("about_free")));
+    texts->addWidget(paragraph(text("about_features")));
     auto* disclaimer = paragraph(text("about_disclaimer"));
     disclaimer->setForegroundRole(QPalette::PlaceholderText);
     texts->addWidget(disclaimer);

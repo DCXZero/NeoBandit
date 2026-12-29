@@ -838,7 +838,7 @@ BigScreen::Page BigScreen::aboutApp() {
     Page page {.title = "NeoBandit", .subtitle = versionLine().toStdString(), .picture = "app", .dialog = true};
     page.rows.push_back(note(text("about_description")));
     page.rows.back().strong = true;
-    page.rows.push_back(note(text("about_free")));
+    page.rows.push_back(note(text("about_features")));
     page.rows.push_back(note(text("about_disclaimer")));
     page.rows.push_back(action(text("about_website"), [] { QDesktopServices::openUrl(QUrl(WEBSITE)); }, "website"));
     page.rows.push_back(action("GitHub", [] { QDesktopServices::openUrl(QUrl(PROJECT_PAGE)); }, "source"));

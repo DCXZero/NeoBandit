@@ -1,8 +1,9 @@
-Multi-system retro game emulator.
-Free and open-source. No ads, no tracking.
+Multi-system game emulator.
+Light, fast, feature-rich, easy to use.
+30+ systems in one app.
 
-Choose your games folder and play: 30+ systems in one simple app.
-Save states, cheats, fast-forward and video filters are there when you want them.
+Save states, cheats, fast-forward, video filters and more.
+Free and open source. No ads, no tracking.
 
 
 Features:

@@ -73,11 +73,13 @@ import kotlin.math.roundToInt
 @Composable
 fun LemuroidSettingsPage(
     modifier: Modifier = Modifier,
+    hasHeader: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val scroll = rememberScrollState()
     val usual = LocalBringIntoViewSpec.current
-    val spec = if (LocalTVSettingsPage.current) remember(scroll, usual) { BackToTop(scroll, usual) } else usual
+    val backToTop = hasHeader && LocalTVSettingsPage.current
+    val spec = if (backToTop) remember(scroll, usual) { BackToTop(scroll, usual) } else usual
     CompositionLocalProvider(LocalBringIntoViewSpec provides spec) {
         Column(
             modifier =
@@ -92,8 +94,8 @@ fun LemuroidSettingsPage(
 }
 
 /**
- * NeoBandit: a TV's page only scrolls to what has the focus: one of its first rows also shows what's above it, which
- * can't have the focus.
+ * NeoBandit: a TV's page only scrolls to what has the focus, and a header can't have it: every row that fits on the
+ * screen together with the header shows it.
  */
 @OptIn(ExperimentalFoundationApi::class)
 private class BackToTop(
@@ -106,13 +108,10 @@ private class BackToTop(
         containerSize: Float,
     ): Float {
         val place = offset + scroll.value
-        if (place + size <= containerSize * FIRST_ROWS) return (-scroll.value).toFloat()
+        if (place + size <= containerSize) return (-scroll.value).toFloat()
         return usual.calculateScrollDistance(offset, size, containerSize)
     }
 }
-
-/** How much of the page, from its top, they take. */
-private const val FIRST_ROWS = 0.7f
 
 /**
  * NeoBandit: true for the pages shown inside the TV interface: they look as its own rows do, with no cards, and

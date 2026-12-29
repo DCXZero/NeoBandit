@@ -50,7 +50,7 @@ fun AboutScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val onTV = LocalTVSettingsPage.current
     var showCredits by remember { mutableStateOf(false) }
-    LemuroidSettingsPage(modifier = modifier.fillMaxSize()) {
+    LemuroidSettingsPage(modifier = modifier.fillMaxSize(), hasHeader = true) {
         AboutHeader()
         LemuroidCardSettingsGroup {
             LemuroidSettingsMenuLink(
@@ -145,7 +145,7 @@ private fun AboutTexts(align: TextAlign) {
         Text(text = developer, style = small, color = color)
         Spacer(modifier = Modifier.height(8.dp))
     }
-    listOf(R.string.about_description, R.string.about_free).forEach {
+    listOf(R.string.about_description, R.string.about_features).forEach {
         Text(
             text = stringResource(it),
             style = small,

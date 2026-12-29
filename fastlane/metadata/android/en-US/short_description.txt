@@ -1,1 +1,1 @@
-Multi-system retro game emulator for Android.
+Multi-system game emulator. Light, fast, feature-rich, easy to use.

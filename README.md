@@ -1,10 +1,11 @@
 # NeoBandit
 
 Multi-system game emulator.<br>
-Free and open-source. No ads, no tracking.
+Light, fast, feature-rich, easy to use.<br>
+30+ systems in one app.
 
-30+ systems in one app.<br>
-Save states, cheats, fast-forward, video filters and more.
+Save states, cheats, fast-forward, video filters and more.<br>
+Free and open source. No ads, no tracking.
 
 ## Download
 

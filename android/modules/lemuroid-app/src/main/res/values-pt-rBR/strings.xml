@@ -349,8 +349,8 @@
     <string name="settings_description_about">Versão, créditos e licenças</string>
     <string name="about_version">Versão %1$s</string>
     <string name="about_developer">Por %1$s</string>
-    <string name="about_description">Emulador de jogos multissistema.\nMais de 30 sistemas em um só app.\nEstados salvos, trapaças, avanço rápido, filtros de vídeo e mais.</string>
-    <string name="about_free">Gratuito e de código aberto. Sem anúncios, sem rastreamento.</string>
+    <string name="about_description">Emulador de jogos multissistema.\nLeve, rápido, cheio de recursos e fácil de usar.\nMais de 30 sistemas em um só app.</string>
+    <string name="about_features">Estados salvos, trapaças, avanço rápido, filtros de vídeo e mais.\nGratuito e de código aberto. Sem anúncios, sem rastreamento.</string>
     <string name="about_disclaimer">Sem relação com os fabricantes dos sistemas que emula. Os nomes são marcas de seus donos. Nenhum jogo ou arquivo de BIOS está incluído.</string>
     <string name="about_website">Site</string>
     <string name="about_wiki_description">Como usar o NeoBandit</string>

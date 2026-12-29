@@ -352,8 +352,8 @@
     <string name="settings_description_about">バージョン、クレジット、ライセンス</string>
     <string name="about_version">バージョン %1$s</string>
     <string name="about_developer">開発: %1$s</string>
-    <string name="about_description">マルチシステム対応ゲームエミュレーター。\n30 以上の機種を 1 つのアプリで。\nステートセーブ、チート、早送り、映像フィルターなど。</string>
-    <string name="about_free">無料のオープンソース。広告も追跡もありません。</string>
+    <string name="about_description">マルチシステム対応ゲームエミュレーター。\n軽くて速く、多機能で使いやすい。\n30 以上の機種を 1 つのアプリで。</string>
+    <string name="about_features">ステートセーブ、チート、早送り、映像フィルターなど。\n無料のオープンソース。広告も追跡もありません。</string>
     <string name="about_disclaimer">エミュレートする機種のメーカーとは関係ありません。名称は各所有者の商標です。ゲームや BIOS ファイルは含まれません。</string>
     <string name="about_website">ウェブサイト</string>
     <string name="about_wiki_description">NeoBandit の使い方</string>
