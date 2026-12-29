@@ -49,11 +49,11 @@ class AppUpdater(
         val intervalDays = frequencyDays() ?: return null
         val last = preferences.getLong(PREF_LAST_CHECK, 0)
         if (System.currentTimeMillis() - last < TimeUnit.DAYS.toMillis(intervalDays)) return null
-        return checkNow()
+        return checkNow().getOrNull()
     }
 
-    /** Asks GitHub for the latest release; returns it if it's newer than this app. */
-    suspend fun checkNow(): Release? =
+    /** Asks GitHub for the latest release: null if this app is as new. A failure when GitHub can't be asked. */
+    suspend fun checkNow(): Result<Release?> =
         withContext(Dispatchers.IO) {
             runCatching {
                 val request =
@@ -63,11 +63,15 @@ class AppUpdater(
                         .header("Accept", "application/vnd.github+json")
                         .header("User-Agent", "NeoBandit")
                         .build()
-                val body = client.newCall(request).execute().use { if (it.isSuccessful) it.body?.string() else null }
+                val body =
+                    client.newCall(request).execute().use {
+                        check(it.isSuccessful) { "HTTP ${it.code}" }
+                        checkNotNull(it.body) { "Empty response" }.string()
+                    }
                 // Only a check that got an answer counts: a failed one is tried again next time.
-                if (body != null) preferences.edit().putLong(PREF_LAST_CHECK, System.currentTimeMillis()).apply()
-                body?.let { parseRelease(JSONObject(it)) }?.takeIf { isNewer(it.version, currentVersion()) }
-            }.onFailure { Timber.w(it, "Update check failed") }.getOrNull()
+                preferences.edit().putLong(PREF_LAST_CHECK, System.currentTimeMillis()).apply()
+                parseRelease(JSONObject(body)).takeIf { isNewer(it.version, currentVersion()) }
+            }.onFailure { Timber.w(it, "Update check failed") }
         }
 
     /** Downloads the release's APK, reporting progress from 0 to 1. Null if it fails. */

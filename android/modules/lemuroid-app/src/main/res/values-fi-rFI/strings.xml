@@ -175,6 +175,7 @@
     <string name="settings_description_check_updates">Etsi uudempaa NeoBandit-versiota</string>
     <string name="update_checking">Tarkistetaan päivityksiä…</string>
     <string name="update_up_to_date">NeoBandit on ajan tasalla</string>
+    <string name="update_check_failed">Päivityksiä ei voitu tarkistaa.</string>
     <string name="update_available_title">NeoBandit %1$s on saatavilla</string>
     <string name="update_action">Päivitä</string>
     <string name="update_later">Myöhemmin</string>

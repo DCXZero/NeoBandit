@@ -182,6 +182,7 @@
     <string name="settings_description_check_updates">新しい NeoBandit のバージョンを確認します</string>
     <string name="update_checking">アップデートを確認しています…</string>
     <string name="update_up_to_date">NeoBandit は最新です</string>
+    <string name="update_check_failed">アップデートを確認できませんでした。</string>
     <string name="update_available_title">NeoBandit %1$s が利用できます</string>
     <string name="update_action">アップデート</string>
     <string name="update_later">後で</string>

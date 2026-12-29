@@ -22,7 +22,7 @@ class AppUpdater(
 
     suspend fun checkIfDue(): Release? = null
 
-    suspend fun checkNow(): Release? = null
+    suspend fun checkNow(): Result<Release?> = Result.success(null)
 
     suspend fun download(
         release: Release,

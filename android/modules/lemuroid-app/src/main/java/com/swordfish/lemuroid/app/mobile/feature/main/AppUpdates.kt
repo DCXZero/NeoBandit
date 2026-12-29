@@ -102,16 +102,18 @@ fun AppUpdateDialogs() {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             AppUpdateRequests.manualCheck.collect {
                 AppUpdateRequests.checking.value = true
-                val release =
+                val result =
                     try {
                         updater.checkNow()
                     } finally {
                         AppUpdateRequests.checking.value = false
                     }
+                val release = result.getOrNull()
                 if (release != null) {
                     state = UpdateState.Available(release)
                 } else {
-                    Toast.makeText(context, R.string.update_up_to_date, Toast.LENGTH_SHORT).show()
+                    val message = if (result.isSuccess) R.string.update_up_to_date else R.string.update_check_failed
+                    Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
                 }
             }
         }

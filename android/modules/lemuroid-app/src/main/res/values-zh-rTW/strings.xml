@@ -164,6 +164,7 @@
     <string name="settings_description_check_updates">檢查是否有更新的 NeoBandit 版本</string>
     <string name="update_checking">正在檢查更新…</string>
     <string name="update_up_to_date">NeoBandit 已是最新版本</string>
+    <string name="update_check_failed">無法檢查更新。</string>
     <string name="update_available_title">NeoBandit %1$s 已推出</string>
     <string name="update_action">更新</string>
     <string name="update_later">稍後</string>

@@ -182,6 +182,7 @@ $SYSTEMS.
     <string name="settings_description_check_updates">Daha yeni bir NeoBandit sürümü ara</string>
     <string name="update_checking">Güncellemeler denetleniyor…</string>
     <string name="update_up_to_date">NeoBandit güncel</string>
+    <string name="update_check_failed">Güncellemeler denetlenemedi.</string>
     <string name="update_available_title">NeoBandit %1$s kullanılabilir</string>
     <string name="update_action">Güncelle</string>
     <string name="update_later">Daha sonra</string>

@@ -131,6 +131,7 @@
     <string name="settings_description_check_updates">חיפוש גרסה חדשה יותר של NeoBandit</string>
     <string name="update_checking">מתבצעת בדיקת עדכונים…</string>
     <string name="update_up_to_date">NeoBandit מעודכן</string>
+    <string name="update_check_failed">לא ניתן היה לבדוק עדכונים.</string>
     <string name="update_available_title">NeoBandit %1$s זמין</string>
     <string name="update_action">עדכון</string>
     <string name="update_later">אחר כך</string>

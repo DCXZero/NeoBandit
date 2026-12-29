@@ -181,6 +181,7 @@
     <string name="settings_description_check_updates">Потражи новију верзију NeoBandit</string>
     <string name="update_checking">Провера ажурирања…</string>
     <string name="update_up_to_date">NeoBandit је ажуран</string>
+    <string name="update_check_failed">Провера ажурирања није успела.</string>
     <string name="update_available_title">Доступан је NeoBandit %1$s</string>
     <string name="update_action">Ажурирај</string>
     <string name="update_later">Касније</string>

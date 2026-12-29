@@ -180,6 +180,7 @@
     <string name="settings_description_check_updates">Vyhledat novější verzi NeoBandit</string>
     <string name="update_checking">Kontrola aktualizací…</string>
     <string name="update_up_to_date">NeoBandit je aktuální</string>
+    <string name="update_check_failed">Aktualizace se nepodařilo zkontrolovat.</string>
     <string name="update_available_title">Je dostupný NeoBandit %1$s</string>
     <string name="update_action">Aktualizovat</string>
     <string name="update_later">Později</string>

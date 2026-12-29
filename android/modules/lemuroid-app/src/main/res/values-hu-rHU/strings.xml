@@ -50,6 +50,7 @@
     <string name="settings_description_check_updates">Újabb NeoBandit verzió keresése</string>
     <string name="update_checking">Frissítések keresése…</string>
     <string name="update_up_to_date">A NeoBandit naprakész</string>
+    <string name="update_check_failed">A frissítéseket nem sikerült ellenőrizni.</string>
     <string name="update_available_title">Elérhető a NeoBandit %1$s</string>
     <string name="update_action">Frissítés</string>
     <string name="update_later">Később</string>

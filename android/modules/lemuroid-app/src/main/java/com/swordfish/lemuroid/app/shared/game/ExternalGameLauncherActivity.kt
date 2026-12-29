@@ -23,6 +23,7 @@ import com.swordfish.lemuroid.app.utils.android.displayErrorDialog
 import com.swordfish.lemuroid.common.animationDuration
 import com.swordfish.lemuroid.common.coroutines.safeLaunch
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -53,7 +54,9 @@ class ExternalGameLauncherActivity :
         super.onCreate(savedInstanceState)
 
         setContent { AppTheme { Waiting() } }
-        if (savedInstanceState == null) {
+        // Started again if it was left before the game opened: nothing else would close this screen.
+        launched = savedInstanceState?.getBoolean(STATE_LAUNCHED) == true
+        if (!launched) {
             val gameId = intent.data?.lastPathSegment?.toIntOrNull()
             if (gameId == null) {
                 // A broken shortcut or link.
@@ -64,6 +67,8 @@ class ExternalGameLauncherActivity :
             lifecycleScope.launch {
                 try {
                     loadGame(gameId)
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Throwable) {
                     displayErrorMessage()
                 }
@@ -123,6 +128,11 @@ class ExternalGameLauncherActivity :
         gameActivityLauncher.launch(intent)
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(STATE_LAUNCHED, launched)
+    }
+
     override fun onStop() {
         super.onStop()
         // Only once the game covers it: what's behind would be seen for a moment.
@@ -143,5 +153,9 @@ class ExternalGameLauncherActivity :
             gameLaunchTaskHandler.handleGameFinish(false, this@ExternalGameLauncherActivity, resultCode, data)
             finish()
         }
+    }
+
+    private companion object {
+        const val STATE_LAUNCHED = "launched"
     }
 }

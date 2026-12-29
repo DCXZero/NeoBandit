@@ -88,6 +88,7 @@
     <string name="settings_description_check_updates">Cerca una versió més nova de NeoBandit</string>
     <string name="update_checking">S\'estan cercant actualitzacions…</string>
     <string name="update_up_to_date">NeoBandit està actualitzat</string>
+    <string name="update_check_failed">No s\'han pogut comprovar les actualitzacions.</string>
     <string name="update_available_title">NeoBandit %1$s està disponible</string>
     <string name="update_action">Actualitza</string>
     <string name="update_later">Més tard</string>

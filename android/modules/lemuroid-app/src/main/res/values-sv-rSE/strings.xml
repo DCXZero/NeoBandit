@@ -182,6 +182,7 @@
     <string name="settings_description_check_updates">Sök efter en nyare version av NeoBandit</string>
     <string name="update_checking">Söker efter uppdateringar…</string>
     <string name="update_up_to_date">NeoBandit är uppdaterad</string>
+    <string name="update_check_failed">Det gick inte att söka efter uppdateringar.</string>
     <string name="update_available_title">NeoBandit %1$s finns tillgänglig</string>
     <string name="update_action">Uppdatera</string>
     <string name="update_later">Senare</string>

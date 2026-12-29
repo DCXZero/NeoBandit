@@ -129,6 +129,7 @@ BigScreen::Page BigScreen::cheatsPage() {
         page.rows.push_back(note(cheatsNews));
         page.rows.back().busy = cheatsNews == tl("Looking for cheats...");
         if (!page.rows.back().busy) page.rows.push_back(action(tl("Try again"), [this] {
+            if (!cheats) return;
             cheatsNews = tl("Looking for cheats...");
             show(Surface::Menu);
             cheats->load();
@@ -149,7 +150,7 @@ BigScreen::Page BigScreen::cheatsPage() {
     page.rows.push_back(link(tl("Import cheats"), [this] { browse(Surface::Menu, tl("Import cheats"), {"cht", "cheats", "cheat", "xml"}, [this](const QString& file) { importCheats(file); }); }, "load"));
     if (!list.empty()) page.rows.push_back(link(tl("Export cheats"), [this] { browse(Surface::Menu, tl("Export cheats"), {}, [this](const QString& folder) { exportCheats(folder); }); }, "save"));
     if (cheats->inDatabase()) {
-        page.rows.push_back(action(tl("Restore RetroArch cheats"), [this] { cheats->restore(); }, "refresh"));
+        page.rows.push_back(action(tl("Restore RetroArch cheats"), [this] { if (cheats) cheats->restore(); }, "refresh"));
         page.rows.back().detail = tls("Brings back the database's cheats you deleted. Yours aren't touched.");
     }
     page.rows.push_back(action(tl("Find more on GameHacking.org"), [this] {

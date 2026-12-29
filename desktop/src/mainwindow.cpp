@@ -1134,6 +1134,12 @@ void MainWindow::updateCovers() {
 
 void MainWindow::resetSettings() {
     settings.reset();
+    if (playingSystem != nullptr) {
+        // The game that's open has them all again too. What was the default already changes nothing.
+        const auto& core = playingSystem->cores.front().coreId;
+        for (const auto& each : coreSettings(*playingSystem)) player->setOption(core, {each.setting.key, each.inCore(settings, each.chosen(settings))});
+        for (const auto& each : controllerSettings(*playingSystem)) player->setController(each.key.toStdString(), each.chosen(settings).toStdString());
+    }
     updateControls();
     updatePlay();
     updateCovers();

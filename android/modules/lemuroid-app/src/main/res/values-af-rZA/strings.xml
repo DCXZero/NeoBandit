@@ -20,6 +20,7 @@
     <string name="settings_description_check_updates">Soek na \'n nuwer NeoBandit-weergawe</string>
     <string name="update_checking">Kyk vir opdaterings…</string>
     <string name="update_up_to_date">NeoBandit is op datum</string>
+    <string name="update_check_failed">Daar kon nie vir opdaterings gekyk word nie.</string>
     <string name="update_available_title">NeoBandit %1$s is beskikbaar</string>
     <string name="update_action">Dateer op</string>
     <string name="update_later">Later</string>

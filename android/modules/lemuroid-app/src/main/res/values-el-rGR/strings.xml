@@ -181,6 +181,7 @@
     <string name="settings_description_check_updates">Αναζήτηση νεότερης έκδοσης του NeoBandit</string>
     <string name="update_checking">Έλεγχος για ενημερώσεις…</string>
     <string name="update_up_to_date">Το NeoBandit είναι ενημερωμένο</string>
+    <string name="update_check_failed">Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις.</string>
     <string name="update_available_title">Το NeoBandit %1$s είναι διαθέσιμο</string>
     <string name="update_action">Ενημέρωση</string>
     <string name="update_later">Αργότερα</string>

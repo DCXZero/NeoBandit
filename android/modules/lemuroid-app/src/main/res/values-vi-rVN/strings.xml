@@ -163,6 +163,7 @@
     <string name="settings_description_check_updates">Tìm phiên bản NeoBandit mới hơn</string>
     <string name="update_checking">Đang kiểm tra bản cập nhật…</string>
     <string name="update_up_to_date">NeoBandit đã là bản mới nhất</string>
+    <string name="update_check_failed">Không kiểm tra được bản cập nhật.</string>
     <string name="update_available_title">Đã có NeoBandit %1$s</string>
     <string name="update_action">Cập nhật</string>
     <string name="update_later">Để sau</string>
