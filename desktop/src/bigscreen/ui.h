@@ -72,6 +72,9 @@ struct Where {
     std::string game;
 };
 
+/** The height of a page's row. */
+constexpr float ROW = 50;
+
 /** Pages of the app: the settings', the menu's of a running game, and one over anything. */
 enum class Surface { Settings, Menu, Popup };
 
@@ -209,6 +212,8 @@ private:
         Glide scroll;
         /** Of the rows, from the page's corner; as they were last drawn. */
         std::vector<Box> places;
+        /** Of a row with one line. */
+        float rowHigh = ROW;
         bool follow = false;
         void open(int newDepth, Page newPage);
         bool move(int dy);
@@ -310,6 +315,9 @@ private:
     void drawMenu();
     /** Of what's in the game's menu, in the middle of the screen. */
     float menuWidth() const;
+    float menuMargin() const;
+    /** Of the bars at the top and the bottom. */
+    Color barColor() const;
     void drawTextPopup();
     void drawKeyboard(const Box& box, Keyboard& keyboard, bool active, bool search);
     void drawTyped(const Box& box, const Keyboard& keyboard, const std::string& hint, bool withIcon, bool active);
