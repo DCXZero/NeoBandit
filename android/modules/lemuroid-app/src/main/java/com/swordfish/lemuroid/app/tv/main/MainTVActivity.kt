@@ -79,7 +79,7 @@ class MainTVActivity :
 
     override fun activity(): Activity = this
 
-    override fun isBusy(): Boolean = mainViewModel?.inProgress?.value ?: false
+    override fun isBusy(): Boolean = mainViewModel?.inProgress?.value != null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

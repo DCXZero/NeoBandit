@@ -17,12 +17,13 @@ class MainTVViewModel(
         override fun <T : ViewModel> create(modelClass: Class<T>): T = MainTVViewModel(appContext) as T
     }
 
+    /** NeoBandit: the name of what's running, null when nothing is. */
     val inProgress =
         PendingOperationsMonitor(appContext)
-            .anyOperationInProgress()
+            .operationNameInProgress()
             .stateIn(
                 scope = viewModelScope,
                 started = SharingStarted.Lazily,
-                initialValue = false,
+                initialValue = null,
             )
 }

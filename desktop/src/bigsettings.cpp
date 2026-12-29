@@ -198,12 +198,10 @@ BigScreen::Page BigScreen::libraryPage(Surface on) {
 
     page.rows.push_back(heading(tl("Downloads")));
     page.rows.push_back(action(tl("Download all artwork"), [this] {
-        window.covers.downloadAll(window.library.games());
-        toast(tl("Downloading artwork..."));
+        window.downloadArtwork();
     }));
     page.rows.push_back(action(tl("Download all cheats"), [this] {
-        window.cheatDownloads.start(window.library.games());
-        toast(tl("Downloading cheats..."));
+        window.downloadCheats();
     }));
 
     page.rows.push_back(heading(tl("Artwork")));

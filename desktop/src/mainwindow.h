@@ -76,6 +76,12 @@ public:
     /** [mayCloseOther]: the user has already agreed to close the one that is running. */
     void openGame(QString path, const lemuroid::catalog::GameSystem* system = nullptr, bool fromStart = false, bool mayCloseOther = false);
 
+signals:
+    /** What goes on, or empty; [all]: 0 when it isn't known how much it is. */
+    void activityChanged(const QString& text, int done, int all);
+    /** Something that is done, or that starts. */
+    void mentioned(const QString& text);
+
 protected:
     void closeEvent(QCloseEvent* event) override;
     void dragEnterEvent(QDragEnterEvent* event) override;
@@ -113,7 +119,8 @@ private:
     /** What happened, in a window of the UI that is on. */
     void tell(const QString& text, bool problem = false);
     /** The same, for what doesn't have to be read. */
-    void mention(const QString& text);
+    /** [forMs]: how long it stays in the status bar; 0: until there's something else. */
+    void mention(const QString& text, int forMs = 0);
     void updateTheme();
     void updateCovers();
     void resetSettings();
@@ -129,6 +136,8 @@ private:
     bool takesDrop(QDropEvent& event) const;
     void openDropped(const QString& path);
     void checkForUpdates(bool asked);
+    void downloadArtwork();
+    void downloadCheats();
     void linkDrive();
     /** [system]: only its saves; null: all. [asked]: by the user, who is told if it fails. */
     void syncDrive(const lemuroid::catalog::GameSystem* system, bool asked);

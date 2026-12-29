@@ -70,7 +70,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -216,10 +215,10 @@ internal val LocalTVFocus = staticCompositionLocalOf { TVFocus() }
 fun TVApp(
     retrogradeDb: RetrogradeDatabase,
     actions: TVActions,
-    busy: Flow<Boolean>,
+    inProgress: Flow<Int?>,
 ) {
     TVAppTheme {
-        TVContent(retrogradeDb, actions, busy)
+        TVContent(retrogradeDb, actions, inProgress)
     }
 }
 
@@ -281,13 +280,13 @@ private fun TVTheme(content: @Composable () -> Unit) {
 private fun TVContent(
     retrogradeDb: RetrogradeDatabase,
     actions: TVActions,
-    busy: Flow<Boolean>,
+    inProgress: Flow<Int?>,
 ) {
     val context = LocalContext.current
     val homeViewModel: TVHomeViewModel =
         viewModel(factory = TVHomeViewModel.Factory(retrogradeDb, context.applicationContext))
     val home by homeViewModel.getViewStates().collectAsState(TVHomeViewModel.HomeViewState())
-    val isBusy by busy.collectAsState(false)
+    val nameInProgress by inProgress.collectAsState(null)
 
     var section by rememberSaveable { mutableStateOf(startSection(context)) }
     var confirmExit by remember { mutableStateOf(false) }
@@ -377,7 +376,7 @@ private fun TVContent(
                         true
                     },
         ) {
-            TVHeader(section, buttons, home.scanInProgress, isBusy, ::openTab, focusPage)
+            TVHeader(section, buttons, ::openTab, focusPage)
             Box(
                 modifier =
                     Modifier
@@ -393,7 +392,7 @@ private fun TVContent(
                     openSystem = system
                 }
             }
-            TVFooter(buttons)
+            TVFooter(buttons, nameInProgress)
         }
     }
 
@@ -533,8 +532,6 @@ private fun SectionPage(
 private fun TVHeader(
     selected: TVSection,
     buttons: TVButtons,
-    scanning: Boolean,
-    busy: Boolean,
     onSelected: (TVSection, Boolean) -> Unit,
     focusPage: () -> Unit,
 ) {
@@ -622,20 +619,7 @@ private fun TVHeader(
         }
         ButtonGlyph(buttons, if (rightToLeft) TVButton.LEFT_SHOULDER else TVButton.RIGHT_SHOULDER)
         val muted = MaterialTheme.colorScheme.onSurfaceVariant
-        if (scanning) {
-            Text(
-                stringResource(R.string.tv_scanning),
-                style = MaterialTheme.typography.labelLarge,
-                modifier = Modifier.weight(1f),
-                color = muted,
-                textAlign = TextAlign.End,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        } else {
-            Spacer(Modifier.weight(1f))
-        }
-        if (scanning || busy) M3ProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+        Spacer(Modifier.weight(1f))
         Text(rememberClock(), style = MaterialTheme.typography.titleMedium, color = muted, maxLines = 1)
     }
 }
@@ -704,9 +688,12 @@ private fun rememberClock(): String {
     return remember(now) { DateFormat.getTimeFormat(context).format(Date(now)) }
 }
 
-/** What the buttons do here, at the bottom as in the desktop app. */
+/** What's running ([inProgress]: its name) and what the buttons do here, at the bottom as in the desktop app. */
 @Composable
-private fun TVFooter(buttons: TVButtons) {
+private fun TVFooter(
+    buttons: TVButtons,
+    inProgress: Int?,
+) {
     val focus = LocalTVFocus.current
     val gamepad = buttons != TVButtons.REMOTE
     val hints =
@@ -736,8 +723,25 @@ private fun TVFooter(buttons: TVButtons) {
                 .background(Color.Black.copy(alpha = if (dark) 0.28f else 0.08f))
                 .padding(horizontal = PAGE_MARGIN),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(20.dp, Alignment.End),
+        horizontalArrangement = Arrangement.spacedBy(20.dp),
     ) {
+        // TVs don't show the app's notifications, which say it on phones.
+        Row(
+            modifier = Modifier.weight(1f),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            if (inProgress != null) {
+                M3ProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                Text(
+                    stringResource(inProgress),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
         hints.forEach { (button, text) ->
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -772,8 +776,8 @@ private fun AppIcon(size: Dp) {
 private val HEADER_HEIGHT = 68.dp
 private val TAB_GAP = 6.dp
 
-/** The icon, the two buttons, what turns while busy, the clock, and the space between them. */
-private val BESIDE_TABS = 270.dp
+/** The icon, the two buttons, the clock, and the space between them. */
+private val BESIDE_TABS = 240.dp
 private val FOOTER_HEIGHT = 40.dp
 private const val MINUTE_MS = 60_000L
 private const val SECTION_SWITCH_DELAY_MS = 60L

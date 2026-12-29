@@ -329,6 +329,8 @@ void Library::scan(const QStringList& folders, bool everything) {
     worker.reset(QThread::create([this, folders, everything] { runScan(folders, everything); }));
     worker->setObjectName("Library scan");
     worker->start(QThread::LowPriority);
+    // None yet, but it's looking.
+    emit scanProgress(0);
 }
 
 /** On its own thread. */

@@ -29,6 +29,7 @@ signals:
 
 private:
     QNetworkAccessManager* network;
+    bool checking = false;
 };
 
 } // namespace app

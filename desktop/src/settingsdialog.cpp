@@ -22,6 +22,7 @@
 #include <QMenu>
 #include <QPainter>
 #include <QPointer>
+#include <QProgressBar>
 #include <QPushButton>
 #include <QScrollArea>
 #include <QScrollBar>
@@ -29,6 +30,7 @@
 #include <QScreen>
 #include <QStackedWidget>
 #include <QThreadPool>
+#include <QTimer>
 #include <QTreeWidget>
 #include <QUrl>
 #include <QVBoxLayout>
@@ -61,6 +63,9 @@ QString native(const std::string& path) { return QDir::toNativeSeparators(QStrin
 
 /** Wider, a setting would be too far from its name. */
 constexpr int PAGE_WIDTH = 720;
+
+/** For how long something that isn't going on is mentioned, in milliseconds. */
+constexpr int MENTION = 5000;
 
 /** Its cards, one below another. */
 QVBoxLayout* pageLayout(QWidget* page) {
@@ -136,9 +141,38 @@ SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, Drive
     middle->addWidget(pages, 1);
     auto* layout = new QVBoxLayout(this);
     layout->addLayout(middle, 1);
-    layout->addWidget(buttons);
+    // What goes on in the main window, which is behind this one.
+    activity = new QLabel;
+    activityBar = new QProgressBar;
+    activityBar->setFixedSize(160, 6);
+    activityBar->setTextVisible(false);
+    activityBar->hide();
+    mentioned = new QTimer(this);
+    mentioned->setSingleShot(true);
+    connect(mentioned, &QTimer::timeout, this, [this] { if (activityBar->isHidden()) activity->clear(); });
+    auto* bottom = new QHBoxLayout;
+    bottom->setSpacing(10);
+    bottom->addWidget(activity);
+    bottom->addWidget(activityBar);
+    bottom->addStretch();
+    bottom->addWidget(buttons);
+    layout->addLayout(bottom);
     // Last: in its place, as openPage() says.
     names->setCurrentRow(0);
+}
+
+void SettingsDialog::showActivity(const QString& text, int done, int all) {
+    // Nothing goes on: what was mentioned stays its time.
+    activity->setText(text.isEmpty() && mentioned->isActive() ? lastMention : text);
+    activityBar->setRange(0, all);
+    activityBar->setValue(done);
+    activityBar->setVisible(!text.isEmpty());
+}
+
+void SettingsDialog::mention(const QString& text) {
+    lastMention = text;
+    mentioned->start(MENTION);
+    if (activityBar->isHidden()) activity->setText(text);
 }
 
 void SettingsDialog::openPage(int row) {

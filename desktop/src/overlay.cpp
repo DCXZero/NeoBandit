@@ -62,7 +62,9 @@ QImage Overlay::drawn(const Notice& notice, int fontSize) {
             const auto icon = QImage(QString::fromStdString(":/icons/" + notice.icon + ".png")).scaled(iconSize, iconSize, Qt::KeepAspectRatio, Qt::SmoothTransformation);
             // The one of a problem has its own colors.
             const auto image = notice.problem ? icon : tinted(icon, QColor(245, 245, 245));
-            painter.drawImage(side, above + (inside - iconSize) / 2, image);
+            // Level with the first line.
+            const int lineHeight = int(document.firstBlock().layout()->lineAt(0).height());
+            painter.drawImage(side, above + (inside - textHeight + lineHeight - iconSize) / 2, image);
         }
         painter.translate(side + iconSize + gap, above + (inside - textHeight) / 2);
         QAbstractTextDocumentLayout::PaintContext context;

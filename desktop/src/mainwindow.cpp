@@ -73,6 +73,8 @@ constexpr const char* NAME = "NeoBandit";
 constexpr const char* RESETTING = later("Restarts game.\nUnsaved progress will be lost.");
 /** The app is still starting, in milliseconds: a gamepad that comes by then was there before. */
 constexpr int STARTING = 2500;
+/** For how long it says that something was started, in milliseconds: its progress is shown too. */
+constexpr int STARTED = 4000;
 
 constexpr int KIND_ROLE = Qt::UserRole, GROUP_ROLE = Qt::UserRole + 1;
 
@@ -239,13 +241,15 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     connect(&library, &Library::scanFinished, this, [this](const QString& problem) {
         const auto count = library.games().size();
         showActivity();
-        statusBar()->showMessage(problem.isEmpty() ? count == 1 ? tl("1 game") : tl("%1 games").arg(count) : tl("This folder can't be read: %1").arg(QDir::toNativeSeparators(problem)));
+        const auto result = problem.isEmpty() ? count == 1 ? tl("1 game") : tl("%1 games").arg(count) : tl("This folder can't be read: %1").arg(QDir::toNativeSeparators(problem));
+        statusBar()->showMessage(result);
+        emit mentioned(result);
         updateEmptyText();
         // Also when nothing changed: it isn't looking any more.
         if (count == 0) bigScreen->updateLibrary();
         // Its list of BIOS files.
         bigScreen->refresh();
-        if (!problem.isEmpty()) bigScreen->toast(tl("This folder can't be read: %1").arg(QDir::toNativeSeparators(problem)));
+        if (!problem.isEmpty()) bigScreen->toast(result);
     });
     connect(&covers, &Covers::progress, this, [this](int done, int all) {
         coversDone = done;
@@ -295,21 +299,24 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     });
     connect(&updates, &Updates::checked, this, [this](const QString& version, const QString& page) {
         settings.setLastUpdateCheck(QDateTime::currentDateTime());
+        const bool asked = std::exchange(updateAsked, false);
+        showActivity();
         auto* parent = frontWindow();
         if (version.isEmpty()) {
-            if (updateAsked) tell(tl("This is the latest version."));
+            if (asked) tell(tl("This is the latest version."));
         } else if (bigScreen->isOpen()) {
-            if (updateAsked || launches == 0) bigScreen->ask(tl("NeoBandit %1 is available").arg(version), tl("Open its page to download it? It opens your browser."), tl("Open its page"),
+            if (asked || launches == 0) bigScreen->ask(tl("NeoBandit %1 is available").arg(version), tl("Open its page to download it? It opens your browser."), tl("Open its page"),
                                                              [page] { QDesktopServices::openUrl(QUrl(page)); });
-        } else if ((updateAsked || (launches == 0 && QApplication::activeModalWidget() == nullptr)) &&
+        } else if ((asked || (launches == 0 && QApplication::activeModalWidget() == nullptr)) &&
                    QMessageBox::question(parent, NAME, tl("NeoBandit %1 is available").arg(version) + ". " + tl("Open its page to download it?")) == QMessageBox::Yes) {
             QDesktopServices::openUrl(QUrl(page));
         }
-        updateAsked = false;
     });
     connect(&updates, &Updates::failed, this, [this](const QString& problem) {
         logLine("Updates: " + problem.toStdString());
-        if (std::exchange(updateAsked, false)) tell(tl("Updates couldn't be checked:") + '\n' + problem, true);
+        const bool asked = std::exchange(updateAsked, false);
+        showActivity();
+        if (asked) tell(tl("Updates couldn't be checked:") + '\n' + problem, true);
     });
 
     if (!restoreGeometry(settings.windowGeometry())) {
@@ -461,8 +468,8 @@ void MainWindow::createMenus() {
     tools->addAction(tl("&Settings..."), QKeySequence("Ctrl+,"), this, [this] { showSettings(); });
     tools->addAction(tl("&Controls..."), this, [this] { showSettings(SettingsPage::Controls); });
     tools->addSeparator();
-    tools->addAction(tl("Download all &artwork"), this, [this] { covers.downloadAll(library.games()); });
-    tools->addAction(tl("Download all c&heats"), this, [this] { cheatDownloads.start(library.games()); });
+    tools->addAction(tl("Download all &artwork"), this, &MainWindow::downloadArtwork);
+    tools->addAction(tl("Download all c&heats"), this, &MainWindow::downloadCheats);
     tools->addAction(tl("&Rebuild library"), this, &MainWindow::rebuildLibrary);
 
     auto* help = menuBar()->addMenu(tl("&Help"));
@@ -873,8 +880,19 @@ void MainWindow::openLastGame() {
 }
 
 void MainWindow::checkForUpdates(bool asked) {
-    updateAsked = asked;
+    updateAsked = updateAsked || asked;
     updates.check();
+    showActivity();
+}
+
+void MainWindow::downloadArtwork() {
+    mention(tl("Downloading artwork..."), STARTED);
+    covers.downloadAll(library.games());
+}
+
+void MainWindow::downloadCheats() {
+    mention(tl("Downloading cheats..."), STARTED);
+    cheatDownloads.start(library.games());
 }
 
 /** Does it on another thread, with nothing else starting meanwhile. [cancelled]: set by its button; null: there's none. */
@@ -1062,13 +1080,16 @@ void MainWindow::showSettings(SettingsPage page) {
         connect(player.get(), &Player::gamepadsChanged, controls, &ControlsPage::setGamepads);
     });
     connect(&dialog, &SettingsDialog::foldersChanged, this, [this] { library.scan(folders()); updateEmptyText(); });
+    connect(this, &MainWindow::activityChanged, &dialog, &SettingsDialog::showActivity);
+    connect(this, &MainWindow::mentioned, &dialog, &SettingsDialog::mention);
+    showActivity();
     connect(&dialog, &SettingsDialog::lookForGames, this, [this] { rescan(); });
     connect(&library, &Library::scanFinished, &dialog, &SettingsDialog::updateBios);
     connect(&dialog, &SettingsDialog::coversChanged, this, &MainWindow::updateCovers);
-    connect(&dialog, &SettingsDialog::downloadAllCovers, this, [this] { covers.downloadAll(library.games()); });
+    connect(&dialog, &SettingsDialog::downloadAllCovers, this, &MainWindow::downloadArtwork);
     connect(&dialog, &SettingsDialog::chooseSaves, this, &MainWindow::chooseSaves);
     connect(&dialog, &SettingsDialog::importCovers, this, &MainWindow::importCovers);
-    connect(&dialog, &SettingsDialog::downloadAllCheats, this, [this] { cheatDownloads.start(library.games()); });
+    connect(&dialog, &SettingsDialog::downloadAllCheats, this, &MainWindow::downloadCheats);
     connect(&dialog, &SettingsDialog::playChanged, this, &MainWindow::updatePlay);
     connect(&dialog, &SettingsDialog::checkForUpdates, this, [this] { checkForUpdates(true); });
     connect(&dialog, &SettingsDialog::linkDrive, this, &MainWindow::linkDrive);
@@ -1800,11 +1821,14 @@ void MainWindow::updatePlay() {
 }
 
 void MainWindow::showActivity() {
-    const bool busy = library.scanning() || drive.syncing() || coversDone < coversAll || cheatsDone < cheatsAll;
+    const bool busy = updateAsked || library.scanning() || drive.syncing() || coversDone < coversAll || cheatsDone < cheatsAll;
     auto* text = activity->findChild<QLabel*>();
     auto* bar = activity->findChild<QProgressBar*>();
     const bool scanning = library.scanning();
-    if (scanning) {
+    if (updateAsked) {
+        text->setText(app::text("update_checking"));
+        bar->setRange(0, 0);
+    } else if (scanning) {
         text->setText(gamesFound > 0 ? tl("Looking for games: %1").arg(gamesFound) : tl("Looking for games"));
         // It isn't known how many there are.
         bar->setRange(0, 0);
@@ -1823,6 +1847,7 @@ void MainWindow::showActivity() {
     }
     activity->setVisible(busy);
     bigScreen->setActivity(busy ? text->text() : QString());
+    emit activityChanged(busy ? text->text() : QString(), bar->value(), bar->maximum());
 }
 
 void MainWindow::nextFilter() {
@@ -1920,9 +1945,10 @@ void MainWindow::tell(const QString& text, bool problem) {
     else QMessageBox::information(parent, NAME, text);
 }
 
-void MainWindow::mention(const QString& text) {
-    statusBar()->showMessage(text);
+void MainWindow::mention(const QString& text, int forMs) {
+    statusBar()->showMessage(text, forMs);
     bigScreen->toast(text);
+    emit mentioned(text);
 }
 
 QString MainWindow::resettingText() { return tl(RESETTING); }

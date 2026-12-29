@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -27,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -97,23 +99,29 @@ private fun MessagePanel(
     message: GameMessage,
     modifier: Modifier = Modifier,
 ) {
+    val style = MaterialTheme.typography.labelLarge
     Row(
         modifier =
             modifier
                 .widthIn(max = 480.dp)
                 .overlayPanel()
                 .padding(horizontal = 10.dp, vertical = 7.dp),
-        verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Icon(
-            painter = painterResource(message.icon),
-            contentDescription = null,
-            // The one of a problem has its own colors.
-            tint = if (message.isProblem) Color.Unspecified else OVERLAY_TEXT,
-            modifier = Modifier.size(18.dp),
-        )
-        Text(text = message.text, style = MaterialTheme.typography.labelLarge, color = OVERLAY_TEXT)
+        // Level with the first line.
+        Box(
+            modifier = Modifier.heightIn(min = with(LocalDensity.current) { style.lineHeight.toDp() }),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                painter = painterResource(message.icon),
+                contentDescription = null,
+                // The one of a problem has its own colors.
+                tint = if (message.isProblem) Color.Unspecified else OVERLAY_TEXT,
+                modifier = Modifier.size(18.dp),
+            )
+        }
+        Text(text = message.text, style = style, color = OVERLAY_TEXT)
     }
 }
 

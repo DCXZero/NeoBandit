@@ -17,8 +17,11 @@
 class QCheckBox;
 class QComboBox;
 class QListWidget;
+class QLabel;
+class QProgressBar;
 class QPushButton;
 class QStackedWidget;
+class QTimer;
 class QTreeWidget;
 class QVBoxLayout;
 
@@ -38,6 +41,10 @@ public:
     /** Goes to their page. */
     void showControls();
     void showCores();
+    /** At the bottom, as in the main window. Empty: nothing goes on. [all]: 0 when it isn't known. */
+    void showActivity(const QString& text, int done, int all);
+    /** For a moment, when nothing goes on. */
+    void mention(const QString& text);
     /** Those in their folder now. */
     void updateBios();
     /** The BIOS list has colours of the theme. */
@@ -88,6 +95,10 @@ private:
     void resetSystem(const lemuroid::catalog::GameSystem& system);
 
     QStackedWidget* pages;
+    QLabel* activity;
+    QProgressBar* activityBar;
+    QTimer* mentioned;
+    QString lastMention;
     /** What makes each page, until it's opened. */
     std::vector<QWidget* (SettingsDialog::*)()> unmade;
     Settings& settings;

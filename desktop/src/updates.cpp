@@ -10,6 +10,8 @@
 #include <QNetworkReply>
 #include <QVersionNumber>
 
+#include <utility>
+
 namespace app {
 
 namespace {
@@ -29,6 +31,7 @@ bool Updates::isNewer(const QString& candidate, const QString& current) {
 }
 
 void Updates::check() {
+    if (std::exchange(checking, true)) return;
     // Not only the latest: that one may be for Android alone.
     QNetworkRequest query(QUrl("https://api.github.com/repos/DCXZero/NeoBandit/releases?per_page=30"));
     query.setRawHeader("Accept", "application/vnd.github+json");
@@ -37,6 +40,7 @@ void Updates::check() {
     auto* reply = network->get(query);
     connect(reply, &QNetworkReply::finished, this, [this, reply] {
         reply->deleteLater();
+        checking = false;
         const auto releases = QJsonDocument::fromJson(reply->readAll());
         if (reply->error() != QNetworkReply::NoError || !releases.isArray()) {
             emit failed(reply->error() != QNetworkReply::NoError ? reply->errorString() : tl("GitHub's answer wasn't understood."));
