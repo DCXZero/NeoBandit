@@ -5,6 +5,7 @@
 #include <QAction>
 #include <QActionGroup>
 #include <QApplication>
+#include <QClipboard>
 #include <QCloseEvent>
 #include <QDesktopServices>
 #include <QDialogButtonBox>
@@ -468,6 +469,10 @@ void MainWindow::createMenus() {
     keysAction = help->addAction(tl("&Keys"), QKeySequence(Qt::Key_F1), this, &MainWindow::showKeys);
     help->addAction("&Wiki", this, [] { QDesktopServices::openUrl(QUrl(WIKI)); });
     help->addAction(text("about_report_problem"), this, [] { QDesktopServices::openUrl(QUrl(PROBLEMS_PAGE)); });
+    help->addAction(tl("Copy the version, to report a problem"), this, [this] {
+        QGuiApplication::clipboard()->setText(versionReport());
+        statusBar()->showMessage(tl("Copied"));
+    });
     help->addSeparator();
     help->addAction(tl("Emulated &systems"), this, [this] { showSystems(this, data); });
     help->addAction(tl("Check for &updates"), this, [this] { checkForUpdates(true); });

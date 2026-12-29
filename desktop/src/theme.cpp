@@ -266,7 +266,8 @@ Colors shown = DARK;
 /** Panels, and what's on them: on dark, each as much lighter than what's behind it, and the tint shows through. */
 QRgb pane = 0;
 
-constexpr WarningColors WARNING_ON_DARK {0xff680a16, 0xff680a16, 0xffffe3e6, 0xffffe3e6}, WARNING_ON_LIGHT {0xffef9a92, 0xffef9a92, 0xff3b0906, 0xff3b0906};
+// Tailwind CSS's reds: 950, 900, 200 and 400; 50, 200, 800 and 600.
+constexpr WarningColors WARNING_ON_DARK {0xff450a0a, 0xff7f1d1d, 0xfffecaca, 0xfff87171}, WARNING_ON_LIGHT {0xfffef2f2, 0xfffecaca, 0xff991b1b, 0xffdc2626};
 
 /** The thinnest line, about one point, in the screen's own pixels. */
 qreal thinLine(const QTransform& toScreen) { return std::max(1.0, std::floor(toScreen.m11() + 0.01)); }

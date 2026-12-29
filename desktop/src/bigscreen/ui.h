@@ -23,7 +23,7 @@ struct Look {
     /** The window's color where the background tint is the strongest; the same: none. */
     Color tint = window;
     /** Of a warning's box. */
-    Color warning = solid(0x680a16), warningLine = warning, warningText = solid(0xffe3e6), warningIcon = warningText;
+    Color warning = solid(0x450a0a), warningLine = solid(0x7f1d1d), warningText = solid(0xfecaca), warningIcon = solid(0xf87171);
     bool dark = true;
 };
 
@@ -317,7 +317,7 @@ private:
     /** The time and the battery. */
     void drawStatus(float middle, float right);
     void drawToast();
-    void drawTile(const Game& game, const Box& box, float zoom, bool focus, bool texts);
+    void drawTile(const Game& game, const Box& box, float zoom, bool focus, int nameLines);
     /** [size]: without the zoom. */
     void drawArtwork(const Game& game, const Box& box, float size, float round);
     void drawHero(const Game& game, const Box& box, float zoom, bool focus);

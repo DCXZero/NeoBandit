@@ -136,8 +136,8 @@ private val LARGE_CARD_WIDTH = 150.dp
 private val SMALL_CARD_WIDTH = 110.dp
 private val COVER_SHAPE = RoundedCornerShape(6.dp)
 
-/** A tile's name and console, under it. */
-private val TILE_TEXTS_HEIGHT = 46.dp
+/** A tile's name, in up to two lines, and console, under it. */
+private val TILE_TEXTS_HEIGHT = 66.dp
 
 /** Drawn on top, the other cards don't move. */
 private const val FOCUSED_SCALE = 1.04f
@@ -434,7 +434,7 @@ private fun GameCard(
                     text = game.displayName(),
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(

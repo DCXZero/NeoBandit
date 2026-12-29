@@ -36,8 +36,8 @@ constexpr float LEAST_SCALE = 1.13f;
 constexpr float WARNING_EDGE = 14, WARNING_ICON = 32;
 /** Of a dialog: the band with its picture and title, and the icons of its buttons. */
 constexpr float BAND = 148, BUTTON_ICON = 20, BUTTON_ICON_SPACE = 28;
-/** Under a tile: its game's name and system. */
-constexpr float TEXTS = 46;
+/** Under a tile: its game's name, in one line or two, and system. */
+constexpr float TEXTS = 46, NAME_LINE = 17, TWO_LINES = TEXTS + NAME_LINE;
 /** About how wide the tiles are: they fill the row. */
 constexpr float LARGE_TILE = 150, SMALL_TILE = 104;
 constexpr float ZOOM = 0.04f;
@@ -250,7 +250,7 @@ void Ui::drawArtwork(const Game& game, const Box& box, float size, float round) 
     drawPicture(cover, box, WHITE, round, {size, size});
 }
 
-void Ui::drawTile(const Game& game, const Box& box, float zoom, bool focus, bool texts) {
+void Ui::drawTile(const Game& game, const Box& box, float zoom, bool focus, int nameLines) {
     const auto art = box.grown(box.w * ZOOM / 2 * eased(zoom));
     drawArtwork(game, art, box.w, ROUND);
     if (game.favorite) {
@@ -259,10 +259,10 @@ void Ui::drawTile(const Game& game, const Box& box, float zoom, bool focus, bool
         drawIcon("star", {art.right() - size * 1.35f, art.y + size * 0.35f, size, size}, STAR);
     }
     if (focus) outline(art, ROUND, eased(zoom));
-    if (!texts) return;
     const bool small = box.w < 130;
-    canvas.text(box.x, box.bottom() + 21, game.title, {.size = small ? 13.0f : 14.0f, .color = look.text, .bold = true, .most = box.w});
-    canvas.text(box.x, box.bottom() + 38, game.systemName, {.size = small ? 12.0f : 13.0f, .color = look.muted, .most = box.w});
+    const float size = small ? 13 : 14;
+    const int lines = canvas.fewLines(box.x, box.bottom() + 12.5f, box.w, game.title, size, look.text, true, nameLines);
+    canvas.text(box.x, box.bottom() + 21 + float(lines) * NAME_LINE, game.systemName, {.size = small ? 12.0f : 13.0f, .color = look.muted, .most = box.w});
 }
 
 void Ui::drawHero(const Game& game, const Box& box, float zoom, bool focus) {
@@ -285,7 +285,7 @@ void Ui::drawTiles(const Box& area, Grid& grid, const std::vector<int>& games, f
     const float room = area.w - 2 * MARGIN, scale = canvas.scale();
     const auto [columns, size] = columnsOf(room, least, scale);
     grid.columns = columns;
-    const float cell = size + TEXTS + GAP;
+    const float cell = size + TWO_LINES + GAP;
     const int rows = (int(games.size()) + columns - 1) / columns;
     grid.scroll.most = mostScroll(rows, top, cell, area.h);
     if (std::exchange(grid.follow, false)) grid.scroll.to(scrollTo(grid.focus / columns, top, cell, area.h));
@@ -301,8 +301,8 @@ void Ui::drawTiles(const Box& area, Grid& grid, const std::vector<int>& games, f
         const bool focus = active && i == grid.focus;
         if (focus) continue;
         const auto box = boxOf(i);
-        drawTile(library.games[size_t(games[size_t(i)])], box, i == grid.last ? grid.lastZoom : 0, false, true);
-        hit({box.x, box.y, box.w, box.h + TEXTS}, [this, &grid, i] {
+        drawTile(library.games[size_t(games[size_t(i)])], box, i == grid.last ? grid.lastZoom : 0, false, 2);
+        hit({box.x, box.y, box.w, box.h + TWO_LINES}, [this, &grid, i] {
             onTabs = false;
             if (&grid == &foundGrid) onResults = true;
             grid.set(i);
@@ -311,8 +311,8 @@ void Ui::drawTiles(const Box& area, Grid& grid, const std::vector<int>& games, f
     // Over its neighbours.
     if (active && grid.focus >= first && grid.focus < last) {
         const auto box = boxOf(grid.focus);
-        drawTile(library.games[size_t(games[size_t(grid.focus)])], box, grid.zoom, true, true);
-        hit({box.x, box.y, box.w, box.h + TEXTS}, [this] { onTabs = false; });
+        drawTile(library.games[size_t(games[size_t(grid.focus)])], box, grid.zoom, true, 2);
+        hit({box.x, box.y, box.w, box.h + TWO_LINES}, [this] { onTabs = false; });
     }
     // What the next buttons show.
     if (!moving) for (int i = last; i < std::min(int(games.size()), last + grid.columns); i++) {
@@ -382,7 +382,10 @@ void Ui::drawHome(const Box& area) {
     const float room = area.w - 2 * MARGIN, scale = canvas.scale();
     // The same tiles as in the other tabs, in the same columns.
     const auto [columns, size] = columnsOf(room, large ? LARGE_TILE : SMALL_TILE, scale);
-    const float high = size + TEXTS, pitch = (room - size) / float(std::max(1, columns - 1)), row = UNDER_TITLE + high;
+    // Names have a second line if as many rows still fit.
+    const auto rowsWith = [&, size = size](float texts) { return std::max(1, int(area.h / (UNDER_TITLE + size + texts))); };
+    const int nameLines = rowsWith(TWO_LINES) == rowsWith(TEXTS) ? 2 : 1;
+    const float high = size + (nameLines == 2 ? TWO_LINES : TEXTS), pitch = (room - size) / float(std::max(1, columns - 1)), row = UNDER_TITLE + high;
     // Always whole rows from the top, the last ones too. The next one's title shows whole.
     const int fit = std::max(1, int(area.h / row));
     const float section = row + std::clamp((area.h - TITLE - 12) / float(fit) - row, 0.0f, large ? 12.0f : GAP);
@@ -395,7 +398,7 @@ void Ui::drawHome(const Box& area) {
         auto& grid = each.grid;
         const float y = std::round((area.y + float(s) * section - homeScroll.now) * scale) / scale;
         // The big one takes whole columns.
-        const int heroColumns = each.hero ? std::clamp(int(std::lround((high * 2.8f + GAP) / pitch)), 1, columns) : 1;
+        const int heroColumns = each.hero ? std::clamp(int(std::lround(((size + TEXTS) * 2.8f + GAP) / pitch)), 1, columns) : 1;
         const auto columnOf = [&](int i) { return i == 0 ? 0 : i + heroColumns - 1; };
         const auto boxOf = [&, size = size](int i) {
             const float x = area.x + MARGIN + std::round((float(columnOf(i)) * pitch - grid.scroll.now) * scale) / scale;
@@ -418,7 +421,7 @@ void Ui::drawHome(const Box& area) {
             const auto& game = library.games[size_t(each.games[size_t(i)])];
             const float zoom = focus ? grid.zoom : i == grid.last && s == strip ? grid.lastZoom : 0;
             if (i == 0 && each.hero) drawHero(game, box, zoom, focus);
-            else drawTile(game, box, zoom, focus, true);
+            else drawTile(game, box, zoom, focus, nameLines);
             hit({box.x, box.y, box.w, high}, [this, s, i] {
                 onTabs = false;
                 strip = s;

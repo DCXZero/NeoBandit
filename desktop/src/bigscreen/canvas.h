@@ -113,6 +113,9 @@ public:
     /** In as many lines as it needs, each in the middle if [centered]. Returns how high they are. */
     float paragraph(float x, float top, float wide, std::string_view text, float size, Color color, bool bold = false, bool centered = false);
     float heightOf(std::string_view text, float wide, float size, bool bold = false) const;
+    int linesOf(std::string_view text, float wide, float size, bool bold = false) const;
+    /** In [most] lines at most, the last one ending in dots if there's more. Returns how many there are. */
+    int fewLines(float x, float top, float wide, std::string_view text, float size, Color color, bool bold, int most);
     /** Of a joined() text. */
     float measure(std::string_view text, float size, bool bold) const;
 

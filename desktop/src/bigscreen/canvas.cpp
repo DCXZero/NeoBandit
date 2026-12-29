@@ -232,7 +232,7 @@ float Canvas::text(float x, float middle, std::string_view whole, const Text& ho
 }
 
 /** For each line of it. Returns how many there are. */
-static int linesOf(ImFont* font, float size, std::string_view text, float wide, const std::function<void(std::string_view line, int number)>& does) {
+static int eachLine(ImFont* font, float size, std::string_view text, float wide, const std::function<void(std::string_view line, int number)>& does) {
     auto* baked = font->GetFontBaked(size);
     const float scale = size / baked->Size;
     int lines = 0;
@@ -246,11 +246,27 @@ static int linesOf(ImFont* font, float size, std::string_view text, float wide, 
 }
 
 float Canvas::heightOf(std::string_view text, float wide, float size, bool bold) const {
-    return float(linesOf(font(bold), size * pixels * LINE, joined(text), wide * pixels, nullptr)) * size * LINE;
+    return float(linesOf(text, wide, size, bold)) * size * LINE;
+}
+
+int Canvas::linesOf(std::string_view text, float wide, float size, bool bold) const {
+    return eachLine(font(bold), size * pixels * LINE, joined(text), wide * pixels, nullptr);
+}
+
+int Canvas::fewLines(float x, float top, float wide, std::string_view text, float size, Color color, bool bold, int most) {
+    const auto whole = joined(text);
+    const int lines = std::min(linesOf(text, wide, size, bold), most);
+    eachLine(font(bold), size * pixels * LINE, whole, wide * pixels, [&](std::string_view line, int number) {
+        if (number >= lines) return;
+        // The last one has all the rest, for the dots.
+        if (number == lines - 1) line = std::string_view(whole).substr(size_t(line.data() - whole.data()));
+        this->text(x, top + (float(number) + 0.5f) * size * LINE, line, {.size = size, .color = color, .bold = bold, .most = wide});
+    });
+    return lines;
 }
 
 float Canvas::paragraph(float x, float top, float wide, std::string_view text, float size, Color color, bool bold, bool centered) {
-    return size * LINE * float(linesOf(font(bold), size * pixels * LINE, joined(text), wide * pixels, [&](std::string_view line, int number) {
+    return size * LINE * float(eachLine(font(bold), size * pixels * LINE, joined(text), wide * pixels, [&](std::string_view line, int number) {
         const float used = mirrored || centered ? measure(line, size, bold) : 0;
         write(placeOf(x + (centered ? (wide - used) / 2 : 0), used), top + float(number) * size * LINE, line, size, color, bold);
     }));
