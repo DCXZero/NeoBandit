@@ -631,7 +631,8 @@ private const val START_SCREEN_SYSTEMS = "systems"
 /**
  * NeoBandit: the page background, with Background tint as Windows 11's own windows have it: the accent colour's hue in
  * a wide soft area left of the middle, as bright as the rest. The same on the desktop (tintOf() and tintAt() in
- * theme.cpp). A picture made once for the page's size, so it costs no battery. None on the black theme.
+ * theme.cpp). Pages higher than wide would stretch it: they have two round ones in corners. A picture made once for
+ * the page's size, so it costs no battery. None on the black theme.
  */
 @Composable
 internal fun Modifier.tintedBackground(): Modifier {
@@ -652,6 +653,34 @@ internal fun Modifier.tintedBackground(): Modifier {
     }
 }
 
+/** A soft area of tint in a picture: its middle, and how far it goes from there, as parts of the picture. */
+private class TintArea(
+    width: Int,
+    height: Int,
+    x: Float,
+    y: Float,
+    wide: Float,
+    high: Float,
+) {
+    private val across = FloatArray(width) { ((it / width.toFloat() - x) / wide).let { away -> away * away } }
+    private val down = FloatArray(height) { ((it / height.toFloat() - y) / high).let { away -> away * away } }
+
+    /** How much tint there is, up to [TINT_ONE]. */
+    fun at(
+        x: Int,
+        y: Int,
+    ) = STEPS[((across[x] + down[y]) * TINT_STEPS).toInt().coerceAtMost(TINT_STEPS)]
+
+    private companion object {
+        /** By the distance squared to the middle: 1 is the edge. */
+        val STEPS =
+            IntArray(TINT_STEPS + 1) {
+                val much = ((1 - sqrt(it / TINT_STEPS.toFloat())) / 0.75f).coerceAtMost(1f)
+                (much * much * (3 - 2 * much) * TINT_ONE).toInt()
+            }
+    }
+}
+
 /** At half the size, which isn't seen: a quarter of the memory. */
 private fun tintPicture(
     size: IntSize,
@@ -660,13 +689,16 @@ private fun tintPicture(
 ): ImageBitmap {
     val width = (size.width + 1) / 2
     val height = (size.height + 1) / 2
-    // How much tint there is, by the distance squared to the middle of the area: 1 is its edge.
-    val steps =
-        IntArray(TINT_STEPS + 1) {
-            val much = ((1 - sqrt(it / TINT_STEPS.toFloat())) / 0.75f).coerceAtMost(1f)
-            (much * much * (3 - 2 * much) * TINT_ONE).toInt()
+    val portrait = height > width
+    val ratio = width / height.toFloat()
+    val first =
+        if (portrait) {
+            TintArea(width, height, 0f, 0f, 1.05f, 1.05f * ratio)
+        } else {
+            TintArea(width, height, 0.34f, 0.45f, 0.6f, 1.1f)
         }
-    val across = FloatArray(width) { ((it / width.toFloat() - 0.34f) / 0.6f).let { away -> away * away } }
+    // Over the navigation bar.
+    val second = if (portrait) TintArea(width, height, 1f, 0.86f, 0.95f, 0.95f * ratio) else null
     val start = from.toArgb()
     val end = to.toArgb()
     val red = AndroidColor.red(end) - AndroidColor.red(start)
@@ -674,9 +706,17 @@ private fun tintPicture(
     val blue = AndroidColor.blue(end) - AndroidColor.blue(start)
     val pixels = IntArray(width * height)
     for (y in 0 until height) {
-        val down = ((y / height.toFloat() - 0.45f) / 1.1f).let { it * it }
         for (x in 0 until width) {
-            val much = steps[((across[x] + down) * TINT_STEPS).toInt().coerceAtMost(TINT_STEPS)]
+            val one = first.at(x, y)
+            // A little fainter, and where they meet, never more than all of the tint.
+            val much =
+                if (second ==
+                    null
+                ) {
+                    one
+                } else {
+                    one + ((TINT_ONE - one) * 0.85f * second.at(x, y) / TINT_ONE).toInt()
+                }
             // Less than a step of noise: without it, so few steps so far apart are seen as bands.
             val noise = ((x * 73856093) xor (y * 19349663)) * -1640531527 ushr 16
             pixels[y * width + x] = start +
