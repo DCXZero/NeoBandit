@@ -495,8 +495,7 @@ QWidget* SettingsDialog::drivePage() {
 
 /** As the Help menu. */
 QWidget* SettingsDialog::aboutPage() {
-    auto* app = new Card;
-    app->add(new AboutPage);
+    Card* app = new AboutCard;
     auto* wiki = plainButton("Wiki");
     connect(wiki, &QPushButton::clicked, this, [] { QDesktopServices::openUrl(QUrl(WIKI)); });
     auto* problem = plainButton(text("about_report_problem"));

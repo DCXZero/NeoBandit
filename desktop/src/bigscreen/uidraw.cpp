@@ -52,7 +52,7 @@ constexpr float RING_AWAY = 4, RING = 3;
 constexpr Color LAYER = faded(solid(0x0a0a0a), 0.9f), LIGHT_LAYER = faded(solid(0xf3f3f3), 0.9f);
 /** The loading bar in small places. */
 constexpr float BAR_WIDE = 48, BAR_HIGH = 5;
-constexpr Color SHADE = 0x99000000, STAR = solid(0xfacc15), RED = solid(0xf87171), DARK_RED = solid(0xdc2626);
+constexpr Color SHADE = 0x99000000, STAR = solid(0xfbbf24), RED = solid(0xf87171), DARK_RED = solid(0xdc2626);
 
 /** [turn]: 0 to 1, around the wheel of colors. */
 Color colorOf(float turn, float saturation, float lightness) {
@@ -1015,10 +1015,11 @@ void Ui::drawPopup(PageView& view, const std::function<void()>& close) {
     // A click on it doesn't close it.
     hit(box, nullptr, [] {});
     if (pictured) {
-        // A band of the accent color, with the round corners of the box only at the top.
+        // A band with the art of the About page, with the round corners of the box only at the top.
         const Box band {box.x, box.y, w, BAND};
         canvas.clip(band);
-        canvas.blend({band.x, band.y, band.w, band.h + BIG_ROUND}, mixed(raised, look.base, look.dark ? 0.5f : 0.35f), mixed(raised, look.base, 0.08f), BIG_ROUND);
+        canvas.fill({band.x, band.y, band.w, band.h + BIG_ROUND}, look.window, BIG_ROUND);
+        drawPicture(look.dark ? "about:header-dark" : "about:header-light", band, WHITE, BIG_ROUND);
         canvas.unclip();
         constexpr float EDGE = 24, SIZE = BAND - 2 * EDGE;
         drawPicture(view.page.picture, {band.x + 30, band.y + EDGE, SIZE, SIZE});

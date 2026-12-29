@@ -3,7 +3,9 @@
 #pragma once
 
 #include <QDialog>
+#include <QPixmap>
 
+#include "card.h"
 #include "datafolder.h"
 
 class QHBoxLayout;
@@ -25,10 +27,40 @@ private:
     QHBoxLayout* bottom;
 };
 
+/** What's behind it: all over a widget, whatever its shape. */
+class AboutArt {
+public:
+    /** [round]: the widget's corners. */
+    void paint(QWidget& widget, qreal round = 0);
+
+private:
+    /** As big as the widget was the last time. */
+    QPixmap picture;
+    bool isDark = false;
+};
+
 /** The same, in a window. */
 class AboutDialog : public QDialog {
 public:
     explicit AboutDialog(QWidget* parent);
+
+protected:
+    void paintEvent(QPaintEvent* event) override;
+
+private:
+    AboutArt art;
+};
+
+/** And among the settings. */
+class AboutCard : public Card {
+public:
+    AboutCard();
+
+protected:
+    void paintEvent(QPaintEvent* event) override;
+
+private:
+    AboutArt art;
 };
 
 /** The app's page. */

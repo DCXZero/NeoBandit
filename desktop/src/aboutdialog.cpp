@@ -12,6 +12,8 @@
 #include <QHBoxLayout>
 #include <QHeaderView>
 #include <QLabel>
+#include <QPainter>
+#include <QPainterPath>
 #include <QPlainTextEdit>
 #include <QPushButton>
 #include <QSysInfo>
@@ -97,6 +99,8 @@ AboutPage::AboutPage() {
     font.setPointSizeF(font.pointSizeF() * 2);
     font.setBold(true);
     name->setFont(font);
+    // By itself, a name in Latin letters is on the left in Arabic too.
+    if (isRightToLeft()) name->setAlignment(Qt::AlignRight | Qt::AlignAbsolute | Qt::AlignVCenter);
     auto* versionText = new QLabel(versionLine());
     versionText->setForegroundRole(QPalette::PlaceholderText);
     auto* copy = new QToolButton;
@@ -124,6 +128,8 @@ AboutPage::AboutPage() {
     top->setSpacing(28);
     top->addWidget(picture, 0, Qt::AlignCenter);
     top->addLayout(texts, 1);
+    // Away from the lines of the art.
+    top->addSpacing(28);
 
     bottom = new QHBoxLayout;
     const auto button = [&](const QString& iconName, const QString& text, auto does) {
@@ -160,6 +166,33 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
     layout->addWidget(page);
     setMinimumSize(660, 390);
     resize(minimumSize());
+}
+
+void AboutArt::paint(QWidget& widget, qreal round) {
+    const bool dark = widget.palette().color(QPalette::Window).lightness() < 128;
+    const auto size = (QSizeF(widget.size()) * widget.devicePixelRatioF()).toSize();
+    if (picture.size() != size || isDark != dark) {
+        const auto scaled = QImage(dark ? ":/about/window-dark.png" : ":/about/window-light.png").scaled(size, Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
+        picture = QPixmap::fromImage(scaled.copy(QRect({(scaled.width() - size.width()) / 2, (scaled.height() - size.height()) / 2}, size)));
+        isDark = dark;
+    }
+    QPainter painter(&widget);
+    if (round > 0) {
+        QPainterPath shape;
+        shape.addRoundedRect(widget.rect(), round, round);
+        painter.setRenderHint(QPainter::Antialiasing);
+        painter.setClipPath(shape);
+    }
+    painter.drawPixmap(widget.rect(), picture);
+}
+
+void AboutDialog::paintEvent(QPaintEvent*) { art.paint(*this); }
+
+AboutCard::AboutCard() { add(new AboutPage); }
+
+void AboutCard::paintEvent(QPaintEvent* event) {
+    Card::paintEvent(event);
+    art.paint(*this, 10);
 }
 
 void AboutPage::showLicense() {

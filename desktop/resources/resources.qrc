@@ -1,5 +1,9 @@
 <RCC>
     <qresource prefix="/">
+        <file>about/header-dark.png</file>
+        <file>about/header-light.png</file>
+        <file>about/window-dark.png</file>
+        <file>about/window-light.png</file>
         <file>fonts/Inter-Medium.otf</file>
         <file>fonts/Inter-SemiBold.otf</file>
         <file>gamecontrollerdb.txt</file>

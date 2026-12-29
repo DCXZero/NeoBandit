@@ -753,6 +753,10 @@ void BigScreen::findPicture(const QString& name, unsigned width, unsigned height
     bool fill = false;
     if (name == "app") file = ":/app.png";
     else if (name == "loading") file = ":/loading.png";
+    else if (kind == "about") {
+        file = ":/about/" + rest + ".png";
+        fill = true;
+    }
     else if (kind == "icon") file = ":/icons/" + rest + ".png";
     else if (kind == "button") {
         file = ":/buttons/" + rest.section('#', 0, 0) + ".png";
