@@ -108,6 +108,7 @@ qt_add_executable(neobandit WIN32
         src/messages.cpp
         src/microphone.cpp
         src/veil.cpp
+        src/loadingbar.cpp
         src/driverstarts.cpp
         src/graphicsapi.cpp
         src/windowgraphics.cpp

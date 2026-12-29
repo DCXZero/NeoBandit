@@ -558,7 +558,7 @@ void BigScreen::wait(const QString& text, const QString& button, std::function<v
     waiting = std::make_shared<std::function<void()>>(std::move(does));
     const auto stop = [current = std::weak_ptr(waiting)] { if (const auto does = current.lock(); does && *does) (*does)(); };
     open(Surface::Popup, [text, button, stop] {
-        Page page {.title = text.toStdString(), .dialog = true};
+        Page page {.title = text.toStdString(), .dialog = true, .busy = true};
         if (!button.isNull()) page.rows.push_back(action(button, stop));
         return page;
     }, stop);
@@ -750,6 +750,7 @@ void BigScreen::findPicture(const QString& name, unsigned width, unsigned height
     QImage image;
     bool fill = false;
     if (name == "app") file = ":/app.png";
+    else if (name == "loading") file = ":/loading.png";
     else if (kind == "icon") file = ":/icons/" + rest + ".png";
     else if (kind == "button") {
         file = ":/buttons/" + rest.section('#', 0, 0) + ".png";

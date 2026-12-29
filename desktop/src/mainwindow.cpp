@@ -25,8 +25,6 @@
 #include <QMimeData>
 #include <QOpenGLContext>
 #include <QPainter>
-#include <QProgressBar>
-#include <QProgressDialog>
 #include <QPushButton>
 #include <QScrollBar>
 #include <QScreen>
@@ -51,6 +49,7 @@
 #include "coversimport.h"
 #include "droplabel.h"
 #include "keys.h"
+#include "loadingbar.h"
 #include "messages.h"
 #include "playerspage.h"
 #include "platform_sdl.h"
@@ -130,10 +129,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     activityLayout->setSpacing(10);
     activityLayout->addStretch();
     activityLayout->addWidget(new QLabel);
-    auto* activityBar = new QProgressBar;
-    activityBar->setFixedSize(160, 6);
-    activityBar->setTextVisible(false);
-    activityLayout->addWidget(activityBar);
+    activityLayout->addWidget(new LoadingBar);
     statusBar()->addPermanentWidget(activity);
     activity->hide();
     loading = new LoadingVeil(this);
@@ -897,14 +893,12 @@ void MainWindow::downloadCheats() {
 
 /** Does it on another thread, with nothing else starting meanwhile. [cancelled]: set by its button; null: there's none. */
 void MainWindow::waitFor(const QString& text, std::atomic<bool>* cancelled, const std::function<void()>& task) {
-    QProgressDialog waiting(text, cancelled != nullptr ? tl("Cancel") : QString(), 0, 0, QApplication::activeWindow());
+    auto* front = QApplication::activeWindow();
+    WaitDialog waiting(text, cancelled != nullptr ? tl("Cancel") : QString(), front != nullptr ? front : this);
     waiting.setWindowTitle(NAME);
-    waiting.setWindowModality(Qt::ApplicationModal);
     waiting.setMinimumDuration(0);
-    // Only the work's end closes it.
-    waiting.setAutoClose(false);
     waiting.setWindowFlags(Qt::Dialog | Qt::CustomizeWindowHint | Qt::WindowTitleHint);
-    if (cancelled != nullptr) connect(&waiting, &QProgressDialog::canceled, this, [cancelled] { *cancelled = true; });
+    if (cancelled != nullptr) connect(&waiting, &WaitDialog::canceled, this, [cancelled] { *cancelled = true; });
     const std::unique_ptr<QThread> work(QThread::create(task));
     QEventLoop loop;
     connect(work.get(), &QThread::finished, &loop, &QEventLoop::quit);
@@ -947,11 +941,9 @@ void MainWindow::syncDrive(const catalog::GameSystem* system, bool asked) {
 
 void MainWindow::waitForDrive(const catalog::GameSystem* system, const QString& text) {
     waitingForDrive = true;
-    QProgressDialog waiting(text, tl("Skip"), 0, 0, this);
+    WaitDialog waiting(text, tl("Skip"), this);
     waiting.setWindowTitle(NAME);
-    waiting.setWindowModality(Qt::ApplicationModal);
     waiting.setMinimumDuration(400);
-    waiting.setAutoClose(false);
     bool skipped = false;
     const auto skip = [this, &skipped] {
         skipped = true;
@@ -964,7 +956,7 @@ void MainWindow::waitForDrive(const catalog::GameSystem* system, const QString& 
     }
     QEventLoop loop;
     connect(&drive, &Drive::finished, &loop, &QEventLoop::quit);
-    connect(&waiting, &QProgressDialog::canceled, this, skip);
+    connect(&waiting, &WaitDialog::canceled, this, skip);
     // The one that is running may be long. If it's sending what was played, it only has to end.
     const bool sending = unsynced && system == unsyncedSystem;
     if (drive.syncing() && !sending) {
@@ -1337,7 +1329,7 @@ void MainWindow::openGame(QString path, const catalog::GameSystem* system, bool 
     launches++;
     player->open(std::move(launch));
     uiSwitched = false;
-    if (!options.frames && !bigScreen->isOn()) loading->begin();
+    if (!options.frames) loading->begin();
 }
 
 void MainWindow::useScreen(GraphicsApi api, bool vsync) {
@@ -1832,7 +1824,7 @@ void MainWindow::updatePlay() {
 void MainWindow::showActivity() {
     const bool busy = updateAsked || library.scanning() || drive.syncing() || coversDone < coversAll || cheatsDone < cheatsAll;
     auto* text = activity->findChild<QLabel*>();
-    auto* bar = activity->findChild<QProgressBar*>();
+    auto* bar = activity->findChild<LoadingBar*>();
     const bool scanning = library.scanning();
     if (updateAsked) {
         text->setText(app::text("update_checking"));

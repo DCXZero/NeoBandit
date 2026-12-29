@@ -22,7 +22,6 @@
 #include <QMenu>
 #include <QPainter>
 #include <QPointer>
-#include <QProgressBar>
 #include <QPushButton>
 #include <QScrollArea>
 #include <QScrollBar>
@@ -44,6 +43,7 @@
 #include "covers.h"
 #include "drive.h"
 #include "keys.h"
+#include "loadingbar.h"
 #include "messages.h"
 #include "microphone.h"
 #include "platform_sdl.h"
@@ -143,9 +143,7 @@ SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, Drive
     layout->addLayout(middle, 1);
     // What goes on in the main window, which is behind this one.
     activity = new QLabel;
-    activityBar = new QProgressBar;
-    activityBar->setFixedSize(160, 6);
-    activityBar->setTextVisible(false);
+    activityBar = new LoadingBar;
     activityBar->hide();
     mentioned = new QTimer(this);
     mentioned->setSingleShot(true);

@@ -90,6 +90,10 @@ public:
     /** The whole screen, from [color] to [most] by what [much] says of each place (0 to 1 across and down). As solid as [color] everywhere. */
     void background(Color color, Color most, float (*much)(float x, float y));
     void circle(float x, float y, float radius, Color color);
+    /** With round ends, from [first] at the left of [colors] to [last] at its right, as the screen shows them: never mirrored. */
+    void pill(const Box& box, const Box& colors, Color first, Color last);
+    /** With round ends, less and less white from its top to its bottom. */
+    void shine(const Box& box, float top, float bottom);
     /** Of any form. [points]: from the corner of [place], and [size] times bigger. Never mirrored, as what pictures have in them. */
     void shape(const Box& place, float size, const std::vector<Point>& points, Color color);
     /** Along them, and back to the first one if it's [closed]. [thick]: also in their size. */
@@ -99,6 +103,8 @@ public:
     int mark() const;
     /** Everything drawn after [mark], moved and as solid as [opacity] says. It stays inside the clip there is now. */
     void moveSince(int mark, float dx, float dy, float opacity);
+    /** Everything drawn after [mark], turned around a point, in degrees. */
+    void turnSince(int mark, float x, float y, float degrees);
     void clip(const Box& box);
     void unclip();
 
@@ -130,6 +136,8 @@ private:
     float placeOf(float x, float wide) const { return mirrored ? w - x - wide : x; }
     std::vector<ImVec2> onScreen(const Box& place, float size, const std::vector<Point>& points) const;
     Box placeOf(const Box& box) const { return {placeOf(box.x, box.w), box.y, box.w, box.h}; }
+    /** With round ends. Returns where its vertices start. */
+    int addPill(const Box& box, Color color);
     void write(float x, float top, std::string_view line, float size, Color color, bool bold);
 
     ImGuiContext* context;

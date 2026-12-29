@@ -379,7 +379,6 @@ Loaded state %1	Status %1 indlæst
 State %1 can't be loaded	Status %1 kan ikke indlæses
 Screenshot saved	Skærmbillede gemt
 Screenshot not saved	Skærmbilledet kunne ikke gemmes
-Starting	Starter
 Choosing OpenGL in Settings, Video and sound may help.	At vælge OpenGL i Indstillinger, Billede og lyd kan hjælpe.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Denne computers grafikdriver tilbyder ikke OpenGL 3.\nAt opdatere driveren kan hjælpe.
 Graphics driver crashed\nThe game was reopened	Grafikdriveren gik ned\nSpillet blev åbnet igen

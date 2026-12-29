@@ -3,16 +3,8 @@ package com.swordfish.lemuroid.app.shared.game
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -20,13 +12,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.mobile.feature.game.GameMessageOverlay
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberIsTV
 import com.swordfish.lemuroid.app.shared.game.viewmodel.GameViewModelRetroGameView
+import com.swordfish.lemuroid.app.shared.loading.LoadingLayer
+import com.swordfish.lemuroid.app.shared.loading.LoadingPanel
 import kotlinx.coroutines.delay
 
 @Composable
@@ -55,36 +48,15 @@ fun BaseGameScreen(
         Box(modifier = Modifier.fillMaxSize()) {
             gameScreen(viewModel)
             AnimatedVisibility(visible = showBusy, enter = fadeIn(), exit = fadeOut()) {
-                LoadingPanel(
-                    modifier = Modifier.background(Color.Black.copy(alpha = 0.7f)),
-                    message = stringResource(R.string.game_busy),
-                )
+                LoadingLayer(stringResource(R.string.game_busy))
             }
+            // Over all the rest. Between the touch controls, when they are there.
+            val touchControls = remember { viewModel.isTouchControllerVisible() }.collectAsState(false)
+            GameMessageOverlay(viewModel, centered = touchControls.value && !rememberIsTV())
         }
     } else {
         val message = (gameState as? GameViewModelRetroGameView.GameState.Loading)?.message
         LoadingPanel(message = message ?: stringResource(R.string.game_loading_preparing_game))
-    }
-}
-
-/** A large spinner with a message, in the middle of the screen. */
-@Composable
-private fun LoadingPanel(
-    modifier: Modifier = Modifier,
-    message: String,
-) {
-    Box(
-        modifier = modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center,
-    ) {
-        Column(
-            modifier = Modifier.wrapContentSize(),
-            verticalArrangement = Arrangement.spacedBy(20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            CircularProgressIndicator(modifier = Modifier.size(64.dp), strokeWidth = 6.dp)
-            Text(text = message, color = Color.White, style = MaterialTheme.typography.titleMedium)
-        }
     }
 }
 

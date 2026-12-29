@@ -379,7 +379,6 @@ Loaded state %1	Đã tải trạng thái %1
 State %1 can't be loaded	Không tải được trạng thái %1
 Screenshot saved	Đã lưu ảnh chụp màn hình
 Screenshot not saved	Không lưu được ảnh chụp màn hình
-Starting	Đang khởi động
 Choosing OpenGL in Settings, Video and sound may help.	Chọn OpenGL trong Cài đặt, Hình ảnh và âm thanh có thể giúp được.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Trình điều khiển đồ họa của máy tính này không có OpenGL 3.\nCập nhật nó có thể giúp được.
 Graphics driver crashed\nThe game was reopened	Trình điều khiển đồ họa gặp sự cố\nĐã mở lại trò chơi

@@ -379,7 +379,6 @@ Loaded state %1	Estado %1 carregado
 State %1 can't be loaded	Não é possível carregar o estado %1
 Screenshot saved	Captura gravada
 Screenshot not saved	Não foi possível gravar a captura
-Starting	A iniciar
 Choosing OpenGL in Settings, Video and sound may help.	Escolher OpenGL em Configurações, Vídeo e som, pode ajudar.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	O controlador gráfico deste computador não oferece OpenGL 3.\nAtualizá-lo pode ajudar.
 Graphics driver crashed\nThe game was reopened	O controlador gráfico falhou\nO jogo foi reaberto

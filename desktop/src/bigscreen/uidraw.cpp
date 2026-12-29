@@ -6,6 +6,7 @@
 #include <SDL3/SDL_scancode.h>
 
 #include "bindings.h"
+#include "loading/loading.h"
 #include "ui.h"
 #include "theme.h"
 #include "translate.h"
@@ -47,6 +48,8 @@ constexpr float LARGE_TILE = 150, SMALL_TILE = 104;
 constexpr float ZOOM = 0.04f;
 /** The line around the focus: how far from it, and how thick. */
 constexpr float RING_AWAY = 4, RING = 3;
+/** Behind the FPS and the messages, and over all that waits: Tailwind CSS's neutral-950, mostly solid. On light, what waits is under the page's color. */
+constexpr Color LAYER = faded(solid(0x0a0a0a), 0.9f), LIGHT_LAYER = faded(solid(0xf3f3f3), 0.9f);
 constexpr Color SHADE = 0x99000000, STAR = solid(0xffc800), RED = solid(0xf87171), DARK_RED = solid(0xdc2626);
 
 /** [turn]: 0 to 1, around the wheel of colors. */
@@ -143,13 +146,45 @@ float Ui::drawPicture(const std::string& name, const Box& box, Color tint, float
     // draw() makes the texture before the next frame.
     if (!shown.picture) return 0;
     // The buttons' and icons' come with their text.
-    const bool atOnce = name.starts_with("icon:") || name.starts_with("button:") || name.starts_with("tint:");
+    const bool atOnce = name.starts_with("icon:") || name == "loading" || name.starts_with("button:") || name.starts_with("tint:");
     if (shown.opacity < 1) {
         shown.opacity = atOnce ? 1 : std::min(1.0f, shown.opacity + step * 6);
         moving = true;
     }
     canvas.picture(*shown.picture, box, faded(tint, shown.opacity), round);
     return shown.opacity;
+}
+
+void Ui::drawLoadingBar(const Box& bar) {
+    namespace loading = lemuroid::loading;
+    const auto now = loading::at(loadingTime);
+    const auto first = solid(look.dark ? loading::CYAN : loading::CYAN_ON_LIGHT), last = solid(loading::PURPLE);
+    canvas.pill(bar, bar, soft(0.11f), soft(0.11f));
+    const Box light {bar.x + bar.w * now.left, bar.y, std::max(bar.h, bar.w * (now.right - now.left)), bar.h};
+    for (int i = loading::GLOWS - 1; i >= 0; i--) {
+        const auto glow = loading::glow(i, !look.dark);
+        canvas.pill(light.grown(glow.away * bar.h), bar, faded(first, glow.opacity), faded(last, glow.opacity));
+    }
+    canvas.pill(light, bar, first, last);
+    // As if it was made of glass.
+    canvas.shine({light.x + bar.h * 0.12f, light.y + bar.h * 0.08f, light.w - bar.h * 0.24f, bar.h * 0.44f}, 0.65f, 0.13f);
+    moving = true;
+}
+
+void Ui::drawLoading(const Box& box) {
+    namespace loading = lemuroid::loading;
+    const auto now = loading::at(loadingTime);
+    const float size = box.w, x = box.x + size * now.headX, y = box.y + size * now.headY;
+    const int mark = canvas.mark();
+    if (drawPicture("loading", {x, y, size, size * loading::HEAD_HIGH}) > 0) {
+        for (const float eye : {loading::LEFT_EYE, loading::RIGHT_EYE}) {
+            const float wide = size * loading::EYE_WIDE, high = size * loading::EYE_HIGH * now.eyesOpen;
+            const Box place {x + size * (eye + now.eyesX) - wide, y + size * (loading::EYE_TOP + now.eyesY) - high, 2 * wide, 2 * high};
+            canvas.pill(place, place, WHITE, WHITE);
+        }
+    }
+    canvas.turnSince(mark, x + size * loading::TURN_X, y + size * loading::TURN_Y, now.turn);
+    drawLoadingBar({box.x, box.y + size * (loading::HEAD_HIGH + loading::GAP), size, size * loading::BAR_HIGH});
 }
 
 void Ui::givePicture(const std::string& name, unsigned width, unsigned height, Pixels pixels) {
@@ -947,7 +982,7 @@ void Ui::drawPopup(PageView& view, const std::function<void()>& close) {
     const Box screen {0, 0, canvas.width(), canvas.height()};
     hits.clear();
     areas.clear();
-    canvas.fill(screen, SHADE);
+    canvas.fill(screen, !view.page.busy ? SHADE : look.dark ? LAYER : LIGHT_LAYER);
     hit(screen, nullptr, close);
     const bool wide = std::ranges::any_of(view.page.rows, [](const Row& row) { return row.kind != Row::Kind::Action || !row.detail.empty() || !row.value.empty(); });
     const bool pictured = view.page.dialog && !view.page.picture.empty();
@@ -957,6 +992,9 @@ void Ui::drawPopup(PageView& view, const std::function<void()>& close) {
     float top = pictured ? BAND + 10 : START;
     if (!pictured && !view.page.title.empty()) top += canvas.heightOf(view.page.title, texts, 19, true) + 6;
     if (!pictured && !view.page.subtitle.empty()) top += canvas.heightOf(view.page.subtitle, texts, 14) + 6;
+    constexpr float LOADING = 72, LOADING_AROUND = 16;
+    const float loadingTop = top + LOADING_AROUND;
+    if (view.page.busy) top += LOADING * lemuroid::loading::HIGH + 2 * LOADING_AROUND;
     top += 6;
     // As much under the rows as beside them: they have some of it in them already.
     const float rows = std::min(layOut(view, w - 24), canvas.height() - 2 * FOOTER - 30 - top), high = top + rows + (view.page.dialog ? 12 : 10);
@@ -982,6 +1020,7 @@ void Ui::drawPopup(PageView& view, const std::function<void()>& close) {
         if (!view.page.subtitle.empty()) canvas.paragraph(box.x + 30, y, texts, view.page.subtitle, 14, look.muted);
     }
     canvas.outline(box, soft(0.1f), BIG_ROUND, 1);
+    if (view.page.busy) drawLoading({box.x + (w - LOADING) / 2, box.y + loadingTop, LOADING, LOADING * lemuroid::loading::HIGH});
     drawPage({box.x + 12, box.y + top, w - 24, rows}, view, true);
 }
 
@@ -1190,7 +1229,8 @@ void Ui::drawFooter() {
     canvas.fill(bar, clear ? 0x90000000 : barColor());
     hit(bar, nullptr, [] {});
     const float middle = bar.y + FOOTER / 2;
-    const auto color = look.dark || clear || popup.depth > 0 || picker.depth > 0 || asked ? WHITE : look.text;
+    const bool shaded = (popup.depth > 0 && !popup.page.busy) || picker.depth > 0 || asked;
+    const auto color = look.dark || clear || shaded ? WHITE : look.text;
     float x = bar.right() - (inGame && !clear ? menuMargin() : MARGIN);
     const auto all = hints();
     static const std::map<std::string, Button> DOES = {{"south", Button::Accept}, {"east", Button::Back}, {"west", Button::Options}, {"north", Button::Favorite}, {"back", Button::View}};
@@ -1203,7 +1243,10 @@ void Ui::drawFooter() {
         hit({x - 8, bar.y, right - x + 16, FOOTER}, nullptr, [this, does = DOES.at(each->first)] { press(does); });
         x -= 26;
     }
-    if (!inGame) canvas.text(MARGIN, middle, activity, {.size = 15, .color = faded(color, 0.7f), .most = x - MARGIN});
+    if (inGame || activity.empty()) return;
+    constexpr float WIDE = 48, HIGH = 5, BEFORE = MARGIN + WIDE + 16;
+    drawLoadingBar({MARGIN, middle - HIGH / 2, WIDE, HIGH});
+    canvas.text(BEFORE, middle, activity, {.size = 15, .color = faded(color, 0.7f), .most = x - BEFORE});
 }
 
 void Ui::drawToast() {
@@ -1215,7 +1258,7 @@ void Ui::drawToast() {
     const float opacity = std::clamp(std::min(since * 10, left * 5), 0.0f, 1.0f), wide = std::min(canvas.width() - 200, canvas.widthOf(toastText, 16, true));
     const Box box {(canvas.width() - wide) / 2 - 20, canvas.height() - FOOTER - 68, wide + 40, 44};
     // As the FPS and a game's messages (overlay.cpp).
-    canvas.fill(box, faded(solid(0x0a0a0a), 0.9f * opacity), ROUND);
+    canvas.fill(box, faded(LAYER, opacity), ROUND);
     canvas.outline(box, faded(WHITE, 0.14f * opacity), ROUND, 1);
     canvas.text(canvas.width() / 2, box.y + 22, toastText, {.size = 16, .color = faded(solid(0xf5f5f5), opacity), .bold = true, .side = Side::Center, .most = wide + 1});
 }
@@ -1268,6 +1311,7 @@ void Ui::draw(libretrodroid::Graphics& graphics, unsigned width, unsigned height
     step = moving ? std::clamp(std::chrono::duration<float>(now - lastDraw).count(), 0.001f, 0.05f) : 1.0f / 60;
     lastDraw = now;
     frame++;
+    loadingTime += step;
     moving = changed = false;
 
     // A few each time: no frame takes long.

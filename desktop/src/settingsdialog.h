@@ -18,7 +18,6 @@ class QCheckBox;
 class QComboBox;
 class QListWidget;
 class QLabel;
-class QProgressBar;
 class QPushButton;
 class QStackedWidget;
 class QTimer;
@@ -29,6 +28,7 @@ namespace app {
 
 class Card;
 class Drive;
+class LoadingBar;
 
 /** The settings. Each change is kept at once; the signals tell the parts that show it now. */
 class SettingsDialog : public QDialog {
@@ -99,7 +99,7 @@ private:
 
     QStackedWidget* pages;
     QLabel* activity;
-    QProgressBar* activityBar;
+    LoadingBar* activityBar;
     QTimer* mentioned;
     QString lastMention;
     /** What makes each page, until it's opened. */

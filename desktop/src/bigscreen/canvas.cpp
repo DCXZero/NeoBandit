@@ -152,6 +152,30 @@ void Canvas::blend(const Box& box, Color first, Color last, float round) {
     ImGui::ShadeVertsLinearColorGradientKeepAlpha(list, start, list->VtxBuffer.Size, corner(placeOf(box), pixels), otherCorner(placeOf(box), pixels), first, last);
 }
 
+int Canvas::addPill(const Box& place, Color color) {
+    const auto box = placeOf(place);
+    const int start = list->VtxBuffer.Size;
+    const float round = std::min(box.w, box.h) / 2 * pixels, middle = (box.y + box.h / 2) * pixels;
+    list->PathArcTo({box.x * pixels + round, middle}, round, IM_PI / 2, IM_PI * 3 / 2);
+    list->PathArcTo({box.right() * pixels - round, middle}, round, -IM_PI / 2, IM_PI / 2);
+    list->PathFillConvex(color);
+    return start;
+}
+
+void Canvas::pill(const Box& box, const Box& colors, Color first, Color last) {
+    const int start = addPill(box, first);
+    const auto along = placeOf(colors);
+    ImGui::ShadeVertsLinearColorGradientKeepAlpha(list, start, list->VtxBuffer.Size, {along.x * pixels, 0}, {along.right() * pixels, 0}, first, last);
+}
+
+void Canvas::shine(const Box& box, float top, float bottom) {
+    for (int i = addPill(box, WHITE); i < list->VtxBuffer.Size; i++) {
+        auto& each = list->VtxBuffer[i];
+        const float down = std::clamp((each.pos.y / pixels - box.y) / box.h, 0.0f, 1.0f);
+        each.col = faded(each.col, top + (bottom - top) * down);
+    }
+}
+
 void Canvas::background(Color color, Color most, float (*much)(float x, float y)) {
     constexpr int ACROSS = 48, DOWN = 27;
     const ImVec2 point = list->_Data->TexUvWhitePixel;
@@ -223,6 +247,16 @@ void Canvas::moveSince(int mark, float dx, float dy, float opacity) {
         if (clip.y > outer.y) clip.y = std::max(outer.y, clip.y + by.y);
         if (clip.z < outer.z) clip.z = std::min(outer.z, clip.z + by.x);
         if (clip.w < outer.w) clip.w = std::min(outer.w, clip.w + by.y);
+    }
+}
+
+void Canvas::turnSince(int mark, float x, float y, float degrees) {
+    const float angle = degrees * IM_PI / 180, along = std::cos(angle), across = std::sin(angle);
+    const ImVec2 middle {placeOf(x, 0) * pixels, y * pixels};
+    for (int i = mark; i < list->VtxBuffer.Size; i++) {
+        auto& at = list->VtxBuffer[i].pos;
+        const ImVec2 from {at.x - middle.x, at.y - middle.y};
+        at = {middle.x + from.x * along - from.y * across, middle.y + from.x * across + from.y * along};
     }
 }
 

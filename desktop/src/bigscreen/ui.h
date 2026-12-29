@@ -358,6 +358,9 @@ private:
     float drawGlyph(const std::string& button, float x, float middle, float high, Color color);
     /** [size]: without the zoom, if there's one. Returns how solid it is: 0, it isn't there yet. */
     float drawPicture(const std::string& name, const Box& box, Color tint = WHITE, float round = 0, std::pair<float, float> size = {});
+    /** The loading animation (native/shared/src/loading): only its bar, or the raccoon over it, as wide as [box]. */
+    void drawLoadingBar(const Box& bar);
+    void drawLoading(const Box& box);
     void drawIcon(const std::string& name, const Box& box, Color color) { drawPicture("icon:" + name, box, color); }
     void outline(const Box& box, float round, float opacity = 1);
     /** Sets the page's places for this width. Returns its height. */
@@ -393,6 +396,8 @@ private:
     std::array<View, PLACES> views {};
     std::string buttons = "generic", clock, activity;
     int battery = -1;
+    /** Of the loading animation, in seconds. */
+    double loadingTime = 0;
     /** The mouse or a finger was used after the buttons. */
     bool pointed = false;
 

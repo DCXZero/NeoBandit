@@ -379,7 +379,6 @@ Loaded state %1	%1. állapot betöltve
 State %1 can't be loaded	A(z) %1. állapot nem tölthető be
 Screenshot saved	Képernyőkép mentve
 Screenshot not saved	A képernyőképet nem sikerült menteni
-Starting	Indítás
 Choosing OpenGL in Settings, Video and sound may help.	Segíthet, ha az OpenGL-t választod itt: Beállítások, Kép és hang.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	A számítógép grafikus illesztőprogramja nem támogatja az OpenGL 3-at.\nA frissítése segíthet.
 Graphics driver crashed\nThe game was reopened	A grafikus illesztőprogram összeomlott\nA játék újra megnyílt

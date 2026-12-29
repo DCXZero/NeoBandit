@@ -379,7 +379,6 @@ Loaded state %1	Estat %1 carregat
 State %1 can't be loaded	No es pot carregar l'estat %1
 Screenshot saved	Captura desada
 Screenshot not saved	No s'ha pogut desar la captura
-Starting	S'està iniciant
 Choosing OpenGL in Settings, Video and sound may help.	Triar OpenGL a Configuració, Vídeo i so pot ajudar.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	El controlador gràfic d'aquest ordinador no ofereix OpenGL 3.\nActualitzar-lo pot ajudar.
 Graphics driver crashed\nThe game was reopened	El controlador gràfic ha fallat\nEl joc s'ha tornat a obrir

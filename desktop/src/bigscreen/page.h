@@ -107,6 +107,8 @@ struct Page {
     bool cards = false;
     /** A question or some news: its rows are buttons side by side, under its notes. */
     bool dialog = false;
+    /** The app is busy: the loading animation, under its title. */
+    bool busy = false;
     std::optional<GamepadView> gamepad = {};
 };
 

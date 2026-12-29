@@ -47,7 +47,6 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.SelectAll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -96,6 +95,7 @@ import com.swordfish.lemuroid.app.shared.cheats.CheatFileImport
 import com.swordfish.lemuroid.app.shared.cheats.CheatSession
 import com.swordfish.lemuroid.app.shared.cheats.CheatStore
 import com.swordfish.lemuroid.app.shared.cheats.GameCrc
+import com.swordfish.lemuroid.app.shared.loading.LoadingBar
 import com.swordfish.lemuroid.app.shared.settings.launchPicker
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.SystemID
@@ -348,7 +348,7 @@ fun GameMenuCheatsScreen(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                                 ) {
-                                    CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
+                                    LoadingBar()
                                     Text(
                                         stringResource(R.string.cheats_loading),
                                         style = MaterialTheme.typography.bodyMedium,

@@ -3,12 +3,13 @@
 #pragma once
 
 #include <QDialog>
+#include <QProgressDialog>
 #include <QTimer>
 
 namespace app {
 
 /**
- * Darkens the whole app window, with something in the middle. A window of its own: the game's picture
+ * Fades the whole app window out, to dark or light as the theme, with something in the middle. A window of its own: the game's picture
  * is one too, and nothing inside the app's window can be over it.
  */
 class Veil : public QDialog {
@@ -18,6 +19,8 @@ public:
     explicit Veil(QWidget* window);
 
 protected:
+    /** As the theme. */
+    bool dark() const;
     void paintEvent(QPaintEvent* event) override;
     bool eventFilter(QObject* object, QEvent* event) override;
 
@@ -25,7 +28,22 @@ private:
     void follow();
 };
 
-/** While a game or the full-screen UI opens. Only the small circle in the middle is drawn again. */
+/** For work that everything else has to wait for: its text, the loading animation and maybe a button, over a veil on [window]. */
+class WaitDialog : public QProgressDialog {
+    Q_OBJECT
+
+public:
+    /** [button]: null: none. */
+    WaitDialog(const QString& text, const QString& button, QWidget* window);
+    void setVisible(bool visible) override;
+
+private:
+    WaitDialog(const QString& text, const QString& button, Veil* veil);
+
+    Veil* veil;
+};
+
+/** While a game or the full-screen UI opens. Only the middle, with the raccoon, is drawn again. */
 class LoadingVeil : public Veil {
     Q_OBJECT
 
@@ -41,10 +59,11 @@ protected:
     void reject() override {}
 
 private:
-    QRect circle() const;
+    /** How wide the raccoon is: in full screen, bigger on bigger screens, as all of that UI. */
+    int size() const;
+    QRect box() const;
 
-    QTimer start, turn;
-    int angle = 0;
+    QTimer start, next;
 };
 
 } // namespace app

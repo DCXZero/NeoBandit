@@ -379,7 +379,6 @@ Loaded state %1	Hurtiglager %1 lastet inn
 State %1 can't be loaded	Hurtiglager %1 kan ikke lastes inn
 Screenshot saved	Skjermbilde lagret
 Screenshot not saved	Skjermbildet kunne ikke lagres
-Starting	Starter
 Choosing OpenGL in Settings, Video and sound may help.	Det kan hjelpe å velge OpenGL i Innstillinger, Bilde og lyd.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Grafikkdriveren på denne datamaskinen tilbyr ikke OpenGL 3.\nDet kan hjelpe å oppdatere driveren.
 Graphics driver crashed\nThe game was reopened	Grafikkdriveren krasjet\nSpillet ble åpnet på nytt

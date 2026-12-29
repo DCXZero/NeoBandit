@@ -2,14 +2,17 @@ package com.swordfish.lemuroid.app.shared.game
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.app.Dialog
 import android.text.format.Formatter
-import android.view.Gravity
-import android.widget.LinearLayout
-import android.widget.ProgressBar
-import android.widget.TextView
+import androidx.activity.ComponentDialog
+import androidx.compose.ui.platform.ComposeView
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
 import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor
+import com.swordfish.lemuroid.app.shared.loading.LoadingLayer
 import com.swordfish.lemuroid.app.shared.main.GameLaunchTaskHandler
+import com.swordfish.lemuroid.app.tv.compose.TVAppTheme
+import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.common.displayToast
 import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.lib.core.CoresSelection
@@ -226,30 +229,29 @@ class GameLauncher(
             continuation.invokeOnCancellation { runCatching { dialog.dismiss() } }
         }
 
+    /** Over the whole app: nothing else can be done meanwhile. */
     private fun showCoreDownloadProgress(
         activity: Activity,
         coreID: CoreID,
-    ): AlertDialog? {
+    ): Dialog? {
         if (activity.isFinishing || activity.isDestroyed) return null
-        val padding = (24 * activity.resources.displayMetrics.density).toInt()
-        val content =
-            LinearLayout(activity).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
-                setPadding(padding, padding, padding, padding)
-                addView(ProgressBar(activity))
-                addView(
-                    TextView(activity).apply {
-                        text = activity.getString(R.string.core_downloading, coreID.coreDisplayName)
-                        setPadding(padding, 0, 0, 0)
-                    },
-                )
-            }
-        return AlertDialog
-            .Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-            .setView(content)
-            .setCancelable(false)
-            .show()
+        val message = activity.getString(R.string.core_downloading, coreID.coreDisplayName)
+        val isTV = TVHelper.isTV(activity.applicationContext)
+        return ComponentDialog(activity, android.R.style.Theme_Translucent_NoTitleBar).apply {
+            setContentView(
+                ComposeView(activity).apply {
+                    setContent {
+                        if (isTV) {
+                            TVAppTheme { LoadingLayer(message) }
+                        } else {
+                            AppTheme { LoadingLayer(message) }
+                        }
+                    }
+                },
+            )
+            setCancelable(false)
+            show()
+        }
     }
 
     private suspend fun waitForPreviousGame(activity: Activity): Boolean {

@@ -379,7 +379,6 @@ Loaded state %1	Stav %1 načten
 State %1 can't be loaded	Stav %1 nelze načíst
 Screenshot saved	Snímek obrazovky uložen
 Screenshot not saved	Snímek obrazovky se nepodařilo uložit
-Starting	Spouštění
 Choosing OpenGL in Settings, Video and sound may help.	Může pomoci zvolit OpenGL v Nastavení, Obraz a zvuk.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Grafický ovladač tohoto počítače nenabízí OpenGL 3.\nMůže pomoci jeho aktualizace.
 Graphics driver crashed\nThe game was reopened	Ovladač grafiky spadl\nHra byla znovu otevřena

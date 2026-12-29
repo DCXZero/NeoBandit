@@ -5,10 +5,10 @@ import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -27,6 +27,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.library.DownloadSettings
+import com.swordfish.lemuroid.app.shared.loading.LoadingBar
 import com.swordfish.lemuroid.ext.feature.update.AppUpdater
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -169,11 +170,10 @@ fun AppUpdateDialogs() {
                 title = { Text(stringResource(R.string.update_downloading, current.release.version)) },
                 text = {
                     val progress = current.progress
-                    if (progress != null) {
-                        LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth())
-                    } else {
-                        LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-                    }
+                    LoadingBar(
+                        modifier = Modifier.fillMaxWidth().height(6.dp),
+                        progress = if (progress != null) ({ progress }) else null,
+                    )
                 },
                 confirmButton = {},
             )

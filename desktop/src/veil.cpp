@@ -7,12 +7,15 @@
 
 #include <algorithm>
 
+#include "loadingbar.h"
+
 namespace app {
 
 namespace {
 
-constexpr int DARKNESS = 178;
-constexpr int CIRCLE = 44;
+/** On dark, what's behind the FPS and messages in a game, too (see overlay.cpp): Tailwind CSS's neutral-950. On light, the page's color. */
+constexpr QColor DARK {10, 10, 10, 230}, LIGHT {243, 243, 243, 230};
+constexpr int RACCOON = 96;
 
 } // namespace
 
@@ -32,7 +35,24 @@ bool Veil::eventFilter(QObject* object, QEvent* event) {
 void Veil::paintEvent(QPaintEvent* event) {
     QPainter painter(this);
     painter.setCompositionMode(QPainter::CompositionMode_Source);
-    painter.fillRect(event->rect(), QColor(0, 0, 0, DARKNESS));
+    painter.fillRect(event->rect(), dark() ? DARK : LIGHT);
+}
+
+bool Veil::dark() const { return palette().color(QPalette::Window).lightness() < 128; }
+
+WaitDialog::WaitDialog(const QString& text, const QString& button, QWidget* window) : WaitDialog(text, button, new Veil(window)) {}
+
+WaitDialog::WaitDialog(const QString& text, const QString& button, Veil* veil) : QProgressDialog(text, button, 0, 0, veil), veil(veil) {
+    connect(this, &QObject::destroyed, veil, &QObject::deleteLater);
+    setBar(new LoadingBar(LoadingBar::Kind::Raccoon));
+    setWindowModality(Qt::ApplicationModal);
+    // Only the work's end closes it.
+    setAutoClose(false);
+}
+
+void WaitDialog::setVisible(bool visible) {
+    veil->setVisible(visible);
+    QProgressDialog::setVisible(visible);
 }
 
 LoadingVeil::LoadingVeil(QWidget* window) : Veil(window) {
@@ -43,12 +63,10 @@ LoadingVeil::LoadingVeil(QWidget* window) : Veil(window) {
     start.setInterval(200);
     connect(&start, &QTimer::timeout, this, [this] {
         show();
-        turn.start(33);
+        next.start(LOADING_STEP);
     });
-    connect(&turn, &QTimer::timeout, this, [this] {
-        angle = (angle + 12) % 360;
-        update(circle().adjusted(-4, -4, 4, 4));
-    });
+    next.setTimerType(Qt::PreciseTimer);
+    connect(&next, &QTimer::timeout, this, [this] { update(box()); });
 }
 
 void LoadingVeil::begin() {
@@ -57,24 +75,21 @@ void LoadingVeil::begin() {
 
 void LoadingVeil::end() {
     start.stop();
-    turn.stop();
+    next.stop();
     hide();
 }
 
-QRect LoadingVeil::circle() const { return {(width() - CIRCLE) / 2, (height() - CIRCLE) / 2, CIRCLE, CIRCLE}; }
+int LoadingVeil::size() const { return parentWidget()->isFullScreen() ? std::max(RACCOON, height() * RACCOON / 720) : RACCOON; }
+
+QRect LoadingVeil::box() const {
+    const int wide = size() * 3 / 2, high = int(loadingHeight(size())) + size() / 2;
+    return {(width() - wide) / 2, (height() - high) / 2, wide, high};
+}
 
 void LoadingVeil::paintEvent(QPaintEvent* event) {
     Veil::paintEvent(event);
     QPainter painter(this);
-    painter.setRenderHint(QPainter::Antialiasing);
-    painter.setPen(Qt::NoPen);
-    painter.setBrush(QColor(24, 24, 24));
-    painter.drawRoundedRect(circle().adjusted(-24, -24, 24, 24), 12, 12);
-    painter.setBrush(Qt::NoBrush);
-    painter.setPen(QPen(QColor(255, 255, 255, 50), 4));
-    painter.drawEllipse(circle());
-    painter.setPen(QPen(palette().color(QPalette::Accent), 4, Qt::SolidLine, Qt::RoundCap));
-    painter.drawArc(circle(), -angle * 16, 100 * 16);
+    paintLoading(painter, box(), size(), dark());
 }
 
 } // namespace app

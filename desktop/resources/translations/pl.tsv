@@ -379,7 +379,6 @@ Loaded state %1	Stan %1 wczytany
 State %1 can't be loaded	Nie można wczytać stanu %1
 Screenshot saved	Zrzut ekranu zapisany
 Screenshot not saved	Nie udało się zapisać zrzutu ekranu
-Starting	Uruchamianie
 Choosing OpenGL in Settings, Video and sound may help.	Może pomóc wybranie OpenGL w Ustawieniach, Obraz i dźwięk.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Sterownik graficzny tego komputera nie obsługuje OpenGL 3.\nMoże pomóc jego aktualizacja.
 Graphics driver crashed\nThe game was reopened	Sterownik grafiki uległ awarii\nGra została ponownie otwarta

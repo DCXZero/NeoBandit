@@ -5,12 +5,10 @@
     android:layout_height="match_parent"
     android:animateLayoutChanges="true">
 
-    <ProgressBar
+    <com.swordfish.lemuroid.app.shared.loading.LoadingView
         android:id="@+id/progressBar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:indeterminate="true"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

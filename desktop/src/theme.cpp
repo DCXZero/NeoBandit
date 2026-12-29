@@ -235,8 +235,6 @@ const char* const STYLE = R"(
     QHeaderView::section { background: @window; color: @muted; border: 0; border-bottom: 1px solid @line; padding: 6px 8px; }
 
     QSlider { min-height: 20px; }
-    QProgressBar { border: 0; border-radius: 3px; background: @hover; }
-    QProgressBar::chunk { border-radius: 3px; background: @accent; }
     QSlider::groove:horizontal { height: 4px; border-radius: 2px; background: @hover; }
     QSlider::sub-page:horizontal { border-radius: 2px; background: @accent; }
     QSlider::sub-page:horizontal:disabled { background: @disabled; }

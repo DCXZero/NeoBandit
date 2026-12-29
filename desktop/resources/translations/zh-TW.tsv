@@ -379,7 +379,6 @@ Loaded state %1	狀態 %1 已載入
 State %1 can't be loaded	無法載入狀態 %1
 Screenshot saved	螢幕截圖已儲存
 Screenshot not saved	無法儲存螢幕截圖
-Starting	正在啟動
 Choosing OpenGL in Settings, Video and sound may help.	在「設定」的「影像和聲音」中選擇 OpenGL 可能會有幫助。
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	這部電腦的顯示卡驅動程式不支援 OpenGL 3。\n更新驅動程式可能會有幫助。
 Graphics driver crashed\nThe game was reopened	顯示卡驅動程式當機\n遊戲已重新開啟

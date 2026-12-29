@@ -379,7 +379,6 @@ Loaded state %1	حُمّلت الحالة %1
 State %1 can't be loaded	لا يمكن تحميل الحالة %1
 Screenshot saved	حُفظت لقطة الشاشة
 Screenshot not saved	تعذر حفظ لقطة الشاشة
-Starting	جارٍ البدء
 Choosing OpenGL in Settings, Video and sound may help.	قد يفيد اختيار OpenGL من الإعدادات، الصورة والصوت.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	تعريف الرسوميات في هذا الحاسوب لا يوفر OpenGL 3.\nقد يفيد تحديث التعريف.
 Graphics driver crashed\nThe game was reopened	تعطل برنامج تشغيل الرسومات\nأُعيد فتح اللعبة

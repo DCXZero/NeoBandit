@@ -89,6 +89,7 @@ import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_LIGHT
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_SYSTEM
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberStringPreference
 import com.swordfish.lemuroid.app.shared.GameInteractor
+import com.swordfish.lemuroid.app.shared.loading.LoadingBar
 import com.swordfish.lemuroid.app.tv.home.TVHomeViewModel
 import com.swordfish.lemuroid.common.paging.buildFlowPaging
 import com.swordfish.lemuroid.lib.library.MetaSystemID
@@ -102,7 +103,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import java.util.Date
 import androidx.compose.material3.AlertDialog as M3AlertDialog
-import androidx.compose.material3.CircularProgressIndicator as M3ProgressIndicator
 import androidx.compose.material3.LocalContentColor as M3LocalContentColor
 import androidx.compose.material3.MaterialTheme as M3Theme
 import androidx.compose.material3.Text as M3Text
@@ -732,7 +732,7 @@ private fun TVFooter(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             if (inProgress != null) {
-                M3ProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                LoadingBar()
                 Text(
                     stringResource(inProgress),
                     style = MaterialTheme.typography.labelLarge,

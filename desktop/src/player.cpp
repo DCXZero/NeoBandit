@@ -630,11 +630,6 @@ void Player::runCommands(int wait) {
 
 void Player::doOpen(const Launch& launch) {
     doClose();
-    if (ui && uiGraphics) {
-        // Its last picture stays until the game's first one.
-        ui->toast(tls("Starting..."));
-        runBigScreen();
-    }
     dropBigScreenGraphics();
     if (!launch.again) played = {};
     drawnWith = {};

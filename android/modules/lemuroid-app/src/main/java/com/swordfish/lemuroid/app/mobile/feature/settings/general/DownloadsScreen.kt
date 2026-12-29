@@ -11,7 +11,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -37,6 +36,7 @@ import com.swordfish.lemuroid.app.shared.cheats.CheatsDownloadWork
 import com.swordfish.lemuroid.app.shared.covers.CoversDownloadWork
 import com.swordfish.lemuroid.app.shared.library.DownloadSettings
 import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
+import com.swordfish.lemuroid.app.shared.loading.LoadingAnimation
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
@@ -218,7 +218,7 @@ fun DownloadsScreen(
 
             val loaded = choices
             if (loaded == null) {
-                CircularProgressIndicator(modifier = Modifier.align(Alignment.CenterHorizontally).padding(24.dp))
+                LoadingAnimation(modifier = Modifier.align(Alignment.CenterHorizontally).padding(24.dp))
             } else {
                 CoreDownloads.Section.entries.forEach { section ->
                     val cores = loaded.filter { it.section == section }

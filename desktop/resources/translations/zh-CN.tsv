@@ -379,7 +379,6 @@ Loaded state %1	状态 %1 已读取
 State %1 can't be loaded	无法读取状态 %1
 Screenshot saved	截图已保存
 Screenshot not saved	无法保存截图
-Starting	正在启动
 Choosing OpenGL in Settings, Video and sound may help.	在“设置”的“视频和声音”中选择 OpenGL 可能会有帮助。
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	这台电脑的显卡驱动程序不支持 OpenGL 3。\n更新驱动程序可能会有帮助。
 Graphics driver crashed\nThe game was reopened	显卡驱动程序崩溃\n游戏已重新打开

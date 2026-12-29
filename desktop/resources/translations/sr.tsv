@@ -379,7 +379,6 @@ Loaded state %1	Стање %1 је учитано
 State %1 can't be loaded	Стање %1 не може да се учита
 Screenshot saved	Снимак екрана је сачуван
 Screenshot not saved	Снимак екрана није могао да се сачува
-Starting	Покретање
 Choosing OpenGL in Settings, Video and sound may help.	Избор OpenGL-а у Подешавања, Слика и звук може да помогне.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Графички управљачки програм овог рачунара не нуди OpenGL 3.\nЊегово ажурирање може да помогне.
 Graphics driver crashed\nThe game was reopened	Графички драјвер се срушио\nИгра је поново отворена

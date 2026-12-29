@@ -225,3 +225,11 @@ if os.path.isdir(ROOT + 'desktop'):
     save(red_square(630), ROOT + 'desktop/resources/app-test.png', optimize=True)
     windows_icon(drawn, ROOT + 'desktop/src/windows/neobandit.ico')
     windows_icon(red_square, ROOT + 'desktop/src/windows/neobandit-test.ico')
+
+# The loading animation: the head without its eyes, which move (native/shared/src/loading says where they go).
+still = FLAT.copy()
+for x in (356, 667):
+    ImageDraw.Draw(still).ellipse((x - 46, 624 - 48, x + 46, 624 + 48), fill=still.getpixel((x - 50, 624)))
+still = still.crop((-8, 52, 1032, 972)).resize((416, 368), Image.LANCZOS)
+save(still, APP + 'res/drawable-nodpi/loading_head.webp', quality=92, method=6)
+if os.path.isdir(ROOT + 'desktop'): save(still, ROOT + 'desktop/resources/loading.png', optimize=True)

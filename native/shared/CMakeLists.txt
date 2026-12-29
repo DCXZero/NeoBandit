@@ -35,6 +35,7 @@ add_library(lemuroid_shared STATIC
         src/touch/skin.cpp
         src/video/shaders.cpp
         src/stats/sensors.cpp
+        src/loading/loading.cpp
 )
 
 set_target_properties(lemuroid_shared PROPERTIES POSITION_INDEPENDENT_CODE ON)
@@ -69,6 +70,7 @@ if (LEMUROID_SHARED_TESTS)
             tests/input_test.cpp
             tests/touch_test.cpp
             tests/touch_controls_test.cpp
+            tests/loading_test.cpp
     )
     target_include_directories(lemuroid_shared_tests PRIVATE third_party)
     target_link_libraries(lemuroid_shared_tests lemuroid_shared)

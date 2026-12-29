@@ -379,7 +379,6 @@ Loaded state %1	État %1 chargé
 State %1 can't be loaded	L'état %1 ne peut pas être chargé
 Screenshot saved	Capture enregistrée
 Screenshot not saved	La capture n'a pas pu être enregistrée
-Starting	Démarrage
 Choosing OpenGL in Settings, Video and sound may help.	Choisir OpenGL dans Paramètres, Vidéo et son peut aider.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Le pilote graphique de cet ordinateur ne propose pas OpenGL 3.\nLe mettre à jour peut aider.
 Graphics driver crashed\nThe game was reopened	Le pilote graphique a planté\nLe jeu a été rouvert

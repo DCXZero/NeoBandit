@@ -379,7 +379,6 @@ Loaded state %1	Состояние %1 загружено
 State %1 can't be loaded	Не удаётся загрузить состояние %1
 Screenshot saved	Снимок экрана сохранён
 Screenshot not saved	Не удалось сохранить снимок экрана
-Starting	Запуск
 Choosing OpenGL in Settings, Video and sound may help.	Может помочь выбор OpenGL в разделе Настройки, Видео и звук.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Графический драйвер этого компьютера не поддерживает OpenGL 3.\nМожет помочь его обновление.
 Graphics driver crashed\nThe game was reopened	Сбой графического драйвера\nИгра открыта заново

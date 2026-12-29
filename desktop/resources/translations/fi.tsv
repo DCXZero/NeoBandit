@@ -379,7 +379,6 @@ Loaded state %1	Tila %1 ladattu
 State %1 can't be loaded	Tilaa %1 ei voi ladata
 Screenshot saved	Kuvakaappaus tallennettu
 Screenshot not saved	Kuvakaappausta ei voitu tallentaa
-Starting	Käynnistetään
 Choosing OpenGL in Settings, Video and sound may help.	OpenGL:n valitseminen kohdassa Asetukset, Kuva ja ääni voi auttaa.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Tämän tietokoneen grafiikka-ajuri ei tue OpenGL 3:a.\nAjurin päivittäminen voi auttaa.
 Graphics driver crashed\nThe game was reopened	Näytönohjaimen ajuri kaatui\nPeli avattiin uudelleen

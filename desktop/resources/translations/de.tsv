@@ -379,7 +379,6 @@ Loaded state %1	Zustand %1 geladen
 State %1 can't be loaded	Zustand %1 kann nicht geladen werden
 Screenshot saved	Screenshot gespeichert
 Screenshot not saved	Der Screenshot konnte nicht gespeichert werden
-Starting	Wird gestartet
 Choosing OpenGL in Settings, Video and sound may help.	OpenGL unter Einstellungen, Video und Ton zu wählen, kann helfen.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Der Grafiktreiber dieses Computers bietet kein OpenGL 3.\nEin Update des Treibers kann helfen.
 Graphics driver crashed\nThe game was reopened	Grafiktreiber abgestürzt\nDas Spiel wurde neu geöffnet

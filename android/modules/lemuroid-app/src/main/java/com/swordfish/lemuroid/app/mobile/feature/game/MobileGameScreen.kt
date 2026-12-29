@@ -22,7 +22,6 @@ import androidx.compose.material.icons.filled.Opacity
 import androidx.compose.material.icons.filled.OpenInFull
 import androidx.compose.material.icons.filled.RotateLeft
 import androidx.compose.material3.Card
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
@@ -229,22 +228,6 @@ fun MobileGameScreen(
         // The touch button for it lights up instead.
         if (!touchControlsVisibleState.value || !fastForwardButtonVisible.value) {
             FastForwardOverlay(fastForwardSpeed.value, right = !framerateRight.value)
-        }
-
-        GameMessageOverlay(viewModel, centered = touchControlsVisibleState.value)
-
-        val isLoading =
-            viewModel.loadingState
-                .collectAsState(true)
-                .value
-
-        if (isLoading) {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center,
-            ) {
-                CircularProgressIndicator()
-            }
         }
     }
 }
