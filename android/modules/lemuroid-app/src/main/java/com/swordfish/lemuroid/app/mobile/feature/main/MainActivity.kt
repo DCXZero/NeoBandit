@@ -631,8 +631,8 @@ private const val START_SCREEN_SYSTEMS = "systems"
 /**
  * NeoBandit: the page background, with Background tint as Windows 11's own windows have it: the accent colour's hue in
  * a wide soft area left of the middle, as bright as the rest. The same on the desktop (tintOf() and tintAt() in
- * theme.cpp). Pages higher than wide would stretch it: they have two near corners, with a quarter of the page left plain. A picture made once for
- * the page's size, so it costs no battery. None on the black theme.
+ * theme.cpp). Pages higher than wide would stretch it: they have two near corners, with a third of the page left
+ * plain. A picture made once for the page's size, so it costs no battery. None on the black theme.
  */
 @Composable
 internal fun Modifier.tintedBackground(): Modifier {
@@ -692,12 +692,12 @@ private fun tintPicture(
     val portrait = height > width
     val first =
         if (portrait) {
-            TintArea(width, height, 0.1f, 0.1f, 1f, 0.42f)
+            TintArea(width, height, 0.1f, 0.1f, 0.9f, 0.4f)
         } else {
             TintArea(width, height, 0.34f, 0.45f, 0.6f, 1.1f)
         }
     // Over the navigation bar.
-    val second = if (portrait) TintArea(width, height, 0.95f, 0.78f, 1f, 0.39f) else null
+    val second = if (portrait) TintArea(width, height, 0.95f, 0.78f, 0.9f, 0.37f) else null
     val start = from.toArgb()
     val end = to.toArgb()
     val red = AndroidColor.red(end) - AndroidColor.red(start)
