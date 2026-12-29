@@ -2,7 +2,6 @@
 // NeoBandit.
 #include "controlspage.h"
 
-
 #include <QApplication>
 #include <QButtonGroup>
 #include <QComboBox>

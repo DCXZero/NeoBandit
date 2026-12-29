@@ -471,7 +471,7 @@ void MainWindow::createMenus() {
     help->addAction(text("about_report_problem"), this, [] { QDesktopServices::openUrl(QUrl(PROBLEMS_PAGE)); });
     help->addAction(tl("Copy the version, to report a problem"), this, [this] {
         QGuiApplication::clipboard()->setText(versionReport());
-        statusBar()->showMessage(tl("Copied"));
+        mention(tl("Copied"));
     });
     help->addSeparator();
     help->addAction(tl("Emulated &systems"), this, [this] { showSystems(this, data); });

@@ -79,6 +79,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -136,8 +137,17 @@ private val LARGE_CARD_WIDTH = 150.dp
 private val SMALL_CARD_WIDTH = 110.dp
 private val COVER_SHAPE = RoundedCornerShape(6.dp)
 
-/** A tile's name, in up to two lines, and console, under it. */
-private val TILE_TEXTS_HEIGHT = 66.dp
+/** Between a tile and its texts. */
+private val TILE_TEXTS_SPACE = 10.dp
+
+/** Under a tile: its name, in up to two lines, and console. Higher with the system's bigger letters. */
+@Composable
+private fun tileTextsHeight(): Dp {
+    val name = MaterialTheme.typography.bodyMedium.lineHeight
+    val console = MaterialTheme.typography.labelMedium.lineHeight
+    // Line by line: Android makes big letters less bigger than small ones.
+    return with(LocalDensity.current) { name.toDp() * 2 + console.toDp() }
+}
 
 /** Drawn on top, the other cards don't move. */
 private const val FOCUSED_SCALE = 1.04f
@@ -385,7 +395,8 @@ private fun GameCard(
     val focused by interaction.collectIsFocusedAsState()
     val colors = MaterialTheme.colorScheme
     TellFocusedGame(focused, game)
-    val heroHeight = (width ?: LARGE_CARD_WIDTH) + TILE_TEXTS_HEIGHT
+    val textsHeight = tileTextsHeight()
+    val heroHeight = (width ?: LARGE_CARD_WIDTH) + TILE_TEXTS_SPACE + textsHeight
     val place =
         when {
             hero -> Modifier.width(heroHeight * HERO_SHAPE)
@@ -429,7 +440,7 @@ private fun GameCard(
             }
         }
         if (!hero) {
-            Column(modifier = Modifier.padding(top = 10.dp).height(TILE_TEXTS_HEIGHT - 10.dp)) {
+            Column(modifier = Modifier.padding(top = TILE_TEXTS_SPACE).height(textsHeight)) {
                 Text(
                     text = game.displayName(),
                     style = MaterialTheme.typography.bodyMedium,

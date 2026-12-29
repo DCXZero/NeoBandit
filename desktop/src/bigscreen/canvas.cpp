@@ -255,12 +255,13 @@ int Canvas::linesOf(std::string_view text, float wide, float size, bool bold) co
 
 int Canvas::fewLines(float x, float top, float wide, std::string_view text, float size, Color color, bool bold, int most) {
     const auto whole = joined(text);
-    const int lines = std::min(linesOf(text, wide, size, bold), most);
+    const int all = linesOf(text, wide, size, bold), lines = std::min(all, most);
     eachLine(font(bold), size * pixels * LINE, whole, wide * pixels, [&](std::string_view line, int number) {
         if (number >= lines) return;
-        // The last one has all the rest, for the dots.
-        if (number == lines - 1) line = std::string_view(whole).substr(size_t(line.data() - whole.data()));
-        this->text(x, top + (float(number) + 0.5f) * size * LINE, line, {.size = size, .color = color, .bold = bold, .most = wide});
+        // The last one has all the rest, for the dots. The others fit: a rounded width doesn't shorten them.
+        const bool cut = number == lines - 1 && all > lines;
+        if (cut) line = std::string_view(whole).substr(size_t(line.data() - whole.data()));
+        this->text(x, top + (float(number) + 0.5f) * size * LINE, line, {.size = size, .color = color, .bold = bold, .most = cut ? wide : 1e6f});
     });
     return lines;
 }
