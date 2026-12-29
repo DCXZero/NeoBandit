@@ -9,6 +9,8 @@ namespace app {
 
 /** A warning in a page: red, with its icon, as on Android. */
 QFrame* warningBox(const QString& text);
+/** Yellow: something to know, with nothing to lose. */
+QFrame* cautionBox(const QString& text);
 
 /** Tells that something went wrong. */
 void warn(QWidget* parent, const QString& text);

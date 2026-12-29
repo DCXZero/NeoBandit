@@ -98,7 +98,7 @@ internal fun FramerateCounter(
     val (screenFps, speedPercent) = fps ?: return
     val textStyle =
         MaterialTheme.typography.labelSmall.copy(
-            color = WHITE,
+            color = OVERLAY_TEXT,
             // Digits of one width: values don't jitter as they change.
             fontFeatureSettings = "tnum",
         )
@@ -108,8 +108,7 @@ internal fun FramerateCounter(
     ) {
         val panel =
             Modifier
-                .background(PANEL_COLOR, PANEL_SHAPE)
-                .border(1.dp, PANEL_EDGE, PANEL_SHAPE)
+                .overlayPanel()
                 .padding(horizontal = 8.dp, vertical = 5.dp)
         val columns = rememberColumns(textStyle)
         Column(modifier = panel.width(IntrinsicSize.Max)) {
@@ -174,7 +173,7 @@ private fun DeviceRows(
     fun AnnotatedString.Builder.number(
         value: Float?,
         unit: String,
-        color: Color = WHITE,
+        color: Color = OVERLAY_TEXT,
         prefix: String = "",
     ) {
         if (value == null) {
@@ -298,7 +297,7 @@ private fun speedColor(percent: Int) =
 
 private fun usageColor(percent: Float?) =
     when {
-        percent == null || percent < 75f -> WHITE
+        percent == null || percent < 75f -> OVERLAY_TEXT
         percent < 90f -> YELLOW
         else -> RED
     }
@@ -311,12 +310,15 @@ private fun temperatureColor(celsius: Float?) =
         else -> RED
     }
 
+/** Behind what shows over a game: the FPS and the messages. */
+internal fun Modifier.overlayPanel() = background(PANEL_COLOR, PANEL_SHAPE).border(1.dp, PANEL_EDGE, PANEL_SHAPE)
+
 // As on desktop (Player::fpsText and overlay.cpp), all Tailwind CSS's: neutral-950 with 10% of the game, an edge
 // that keeps it apart from a dark one, neutral-100, green-500, yellow-400, orange-400, red-500, neutral-400 and neutral-500.
 private val PANEL_COLOR = Color(0xE60A0A0A)
 private val PANEL_EDGE = Color.White.copy(alpha = 0.14f)
 private val PANEL_SHAPE = RoundedCornerShape(5.dp)
-private val WHITE = Color(0xFFF5F5F5)
+internal val OVERLAY_TEXT = Color(0xFFF5F5F5)
 private val GREEN = Color(0xFF22C55E)
 private val YELLOW = Color(0xFFFACC15)
 private val ORANGE = Color(0xFFFB923C)

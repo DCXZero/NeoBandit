@@ -116,9 +116,8 @@ void Ui::animate(Grid& grid) {
 
 void Ui::entering(Entrance& entrance, const std::function<void()>& draws) {
     if (entrance.part >= 1) return draws();
-    // It's there in less than a fifth of a second.
-    constexpr float SPEED = 5.5f, FAR = 36;
-    entrance.part = std::min(1.0f, entrance.part + step * SPEED);
+    constexpr float FAR = 36;
+    entrance.part = std::min(1.0f, entrance.part + step * entrance.speed);
     const float there = eased(entrance.part);
     const int mark = canvas.mark();
     draws();
@@ -812,7 +811,7 @@ void Ui::drawRow(const Box& box, const Row& row, bool focus, float grow) {
         return;
     }
     if (row.kind == Row::Kind::Note) {
-        if (row.danger) return drawWarning(box, row.text, 15 * grow);
+        if (row.danger) return drawWarning(box, row, 15 * grow);
         canvas.paragraph(x, box.y + 6, box.w - 36, row.text, 15 * grow, row.strong ? look.text : look.muted);
         return;
     }
@@ -862,9 +861,9 @@ void Ui::drawRow(const Box& box, const Row& row, bool focus, float grow) {
             right -= 28;
         }
         if (!row.longest.empty()) {
-            const float wide = canvas.measure(row.longest, valueSize, false), center = right - wide / 2;
-            if (row.found) drawPicture(look.dark ? "icon:found-dark" : "icon:found-light", {center - 11, middle - 11, 22, 22});
-            else canvas.text(center, middle, row.value, {.size = valueSize, .color = row.danger && !focus ? faded(red(), shown) : quiet, .side = Side::Center});
+            const float wide = canvas.measure(row.longest, valueSize, false);
+            if (row.found) drawPicture(look.dark ? "icon:found-dark" : "icon:found-light", {right - wide / 2 - 11, middle - 11, 22, 22});
+            else canvas.text(right - wide, middle, row.value, {.size = valueSize, .color = row.danger && !focus ? faded(red(), shown) : quiet});
             right -= wide + 14;
         }
         if (row.more) {
@@ -891,12 +890,12 @@ void Ui::drawRow(const Box& box, const Row& row, bool focus, float grow) {
 }
 
 /** As in the window's UI and on Android. */
-void Ui::drawWarning(const Box& box, const std::string& text, float size) {
-    const float wide = box.w - 2 * WARNING_EDGE - WARNING_ICON, high = canvas.heightOf(text, wide, size);
-    canvas.fill({box.x, box.y, box.w, high + 22}, look.warningLine, ROUND);
-    canvas.fill({box.x + 1, box.y + 1, box.w - 2, high + 20}, look.warning, ROUND - 1);
-    drawIcon("warning", {box.x + WARNING_EDGE, box.y + 10, 22, 22}, look.warningIcon);
-    canvas.paragraph(box.x + WARNING_EDGE + WARNING_ICON, box.y + 11, wide, text, size, look.warningText);
+void Ui::drawWarning(const Box& box, const Row& row, float size) {
+    const float wide = box.w - 2 * WARNING_EDGE - WARNING_ICON, high = canvas.heightOf(row.text, wide, size);
+    canvas.fill({box.x, box.y, box.w, high + 22}, row.caution ? look.cautionLine : look.warningLine, ROUND);
+    canvas.fill({box.x + 1, box.y + 1, box.w - 2, high + 20}, row.caution ? look.caution : look.warning, ROUND - 1);
+    drawPicture(row.caution ? "icon:caution" : "icon:warning", {box.x + WARNING_EDGE, box.y + 10, 22, 22});
+    canvas.paragraph(box.x + WARNING_EDGE + WARNING_ICON, box.y + 11, wide, row.text, size, row.caution ? look.cautionText : look.warningText);
 }
 
 /** Of a dialog. */
@@ -1027,7 +1026,9 @@ void Ui::drawMenu() {
         float y = 24;
         y += canvas.paragraph(34, y, panel.w - 60, page.title, 22, look.text, true) + 4;
         y += canvas.paragraph(34, y, panel.w - 60, page.subtitle, 14, look.muted) + 12;
-        return entering(menu.entrance, [&] { drawPage({16, y, panel.w - 32, h - y - 12}, menu, active); });
+        canvas.clip(panel);
+        entering(menu.entrance, [&] { drawPage({16, y, panel.w - 32, h - y - 12}, menu, active); });
+        return canvas.unclip();
     }
     drawBackground(overGame());
     hit({0, 0, w, h}, nullptr, [] {});
@@ -1210,10 +1211,13 @@ void Ui::drawToast() {
     if (toastText.empty()) return;
     if (left <= 0) return toastText.clear();
     moving = true;
-    const float opacity = std::min(1.0f, left * 5), wide = std::min(canvas.width() - 200, canvas.widthOf(toastText, 16, true));
+    const auto since = std::chrono::duration<float>(lastDraw - toastStart).count();
+    const float opacity = std::clamp(std::min(since * 10, left * 5), 0.0f, 1.0f), wide = std::min(canvas.width() - 200, canvas.widthOf(toastText, 16, true));
     const Box box {(canvas.width() - wide) / 2 - 20, canvas.height() - FOOTER - 68, wide + 40, 44};
-    canvas.fill(box, faded(BLACK, 0.8f * opacity), ROUND);
-    canvas.text(canvas.width() / 2, box.y + 22, toastText, {.size = 16, .color = faded(WHITE, opacity), .bold = true, .side = Side::Center, .most = wide + 1});
+    // As the FPS and a game's messages (overlay.cpp).
+    canvas.fill(box, faded(solid(0x0a0a0a), 0.9f * opacity), ROUND);
+    canvas.outline(box, faded(WHITE, 0.14f * opacity), ROUND, 1);
+    canvas.text(canvas.width() / 2, box.y + 22, toastText, {.size = 16, .color = faded(solid(0xf5f5f5), opacity), .bold = true, .side = Side::Center, .most = wide + 1});
 }
 
 void Ui::drawTab() {
@@ -1283,12 +1287,16 @@ void Ui::draw(libretrodroid::Graphics& graphics, unsigned width, unsigned height
     hits.clear();
     areas.clear();
     canvas.begin(width, height, inGame ? density * LEAST_SCALE : 0);
+    // The menu's comes with it.
+    Entrance footer = menu.opening;
     if (!inGame) drawTab();
-    else if (menu.depth > 0) drawMenu();
-    if (popup.depth > 0) drawPopup(popup, [this] { host.back(Surface::Popup); });
-    if (picker.depth > 0) drawPopup(picker, [this] { picker = {}; });
-    if (asked) drawTextPopup();
-    drawFooter();
+    else if (menu.depth > 0) entering(menu.opening, [this] { drawMenu(); });
+    if (popup.depth > 0) entering(popup.opening, [this] { drawPopup(popup, [this] { host.back(Surface::Popup); }); });
+    if (picker.depth > 0) entering(picker.opening, [this] { drawPopup(picker, [this] { picker = {}; }); });
+    if (asked) entering(asked->opening, [this] { drawTextPopup(); });
+    // With the menu that it's of.
+    if (inGame && menu.depth > 0) entering(footer, [this] { drawFooter(); });
+    else drawFooter();
     drawToast();
     canvas.end(graphics);
     freePictures();

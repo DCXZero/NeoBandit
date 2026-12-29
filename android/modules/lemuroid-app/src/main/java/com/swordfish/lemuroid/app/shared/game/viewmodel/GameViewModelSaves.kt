@@ -54,7 +54,7 @@ class GameViewModelSaves(
     /** The autosave couldn't be read: it's kept as it is (it may be fine next time) and the user told. */
     fun onAutoSaveUnreadable(notify: Boolean = true) {
         autoSaveProtected = true
-        if (notify) sideEffects.showToast(appContext.getString(R.string.game_toast_autosave_unreadable))
+        if (notify) sideEffects.showMessage(appContext.getString(R.string.game_toast_autosave_unreadable))
     }
 
     // NeoBandit: the autosave kept crashing the game: this session's replaces it.
@@ -64,12 +64,12 @@ class GameViewModelSaves(
     /** It's kept as a backup whatever its size: the crashes may have had another cause. */
     fun onAutoSaveCrashed() {
         autoSaveCrashed = true
-        sideEffects.showToast(appContext.getString(R.string.game_toast_autosave_failed))
+        sideEffects.showMessage(appContext.getString(R.string.game_toast_autosave_failed))
     }
 
     /** NeoBandit: the autosave was damaged or kept crashing the game: a backup was loaded instead. */
     fun onAutoSaveFromBackup() {
-        sideEffects.showToast(appContext.getString(R.string.game_toast_autosave_backup_loaded))
+        sideEffects.showMessage(appContext.getString(R.string.game_toast_autosave_backup_loaded))
     }
 
     /**
@@ -106,14 +106,14 @@ class GameViewModelSaves(
         if (index < 0) return
         val state = getCurrentSaveState()
         if (state == null) {
-            sideEffects.showToast(appContext.getString(R.string.game_toast_save_state_failed))
+            sideEffects.showMessage(appContext.getString(R.string.game_toast_save_state_failed))
             return
         }
         try {
             statesManager.setSlotSave(game, state, systemCoreConfig.coreID, index)
         } catch (e: NoStorageException) {
             Timber.w(e)
-            sideEffects.showToast(appContext.getString(R.string.game_toast_save_no_storage))
+            sideEffects.showMessage(appContext.getString(R.string.game_toast_save_no_storage))
             return
         }
         runCatching {
@@ -145,7 +145,7 @@ class GameViewModelSaves(
                     }
 
                 if (!loaded) {
-                    sideEffects.showToast(appContext.getString(R.string.game_toast_load_state_failed))
+                    sideEffects.showMessage(appContext.getString(R.string.game_toast_load_state_failed))
                 }
             }
         } catch (e: Throwable) {
@@ -154,7 +154,7 @@ class GameViewModelSaves(
                     is IncompatibleStateException -> R.string.error_message_incompatible_state
                     else -> R.string.game_toast_load_state_failed
                 }
-            sideEffects.showToast(appContext.getString(errorMessageId))
+            sideEffects.showMessage(appContext.getString(errorMessageId))
         }
     }
 
@@ -218,7 +218,7 @@ class GameViewModelSaves(
                 noStorage = true
             }
         }
-        if (noStorage) sideEffects.showToast(appContext.getString(R.string.game_toast_save_no_storage))
+        if (noStorage) sideEffects.showMessage(appContext.getString(R.string.game_toast_save_no_storage))
     }
 
     // On some cores unserialize fails with no reason. So we need to try multiple times.
@@ -241,7 +241,7 @@ class GameViewModelSaves(
                 }
             val message =
                 if (restored) R.string.game_toast_autosave_backup_loaded else R.string.game_toast_autosave_failed
-            sideEffects.showToast(appContext.getString(message))
+            sideEffects.showMessage(appContext.getString(message))
         } catch (e: Throwable) {
             Timber.e(e, "Error while loading auto-save")
         } finally {
@@ -315,18 +315,24 @@ class GameViewModelSaves(
     fun saveQuickSave() {
         val state = runCatching { getCurrentSaveState() }.getOrNull()
         if (state == null) {
-            sideEffects.showToast(appContext.getString(R.string.game_toast_save_state_failed))
+            sideEffects.showMessage(appContext.getString(R.string.game_toast_save_state_failed))
             return
         }
         currentQuickSave = state
-        sideEffects.showToast(appContext.getString(R.string.game_toast_quick_save_saved))
+        sideEffects.showMessage(appContext.getString(R.string.game_toast_quick_save_saved), R.drawable.ic_menu_save)
     }
 
     fun loadQuickSave() {
         val state = currentQuickSave ?: return
         val loaded = runCatching { loadSaveState(state) }.getOrDefault(false)
-        val message = if (loaded) R.string.game_toast_quick_save_loaded else R.string.game_toast_load_state_failed
-        sideEffects.showToast(appContext.getString(message))
+        if (loaded) {
+            sideEffects.showMessage(
+                appContext.getString(R.string.game_toast_quick_save_loaded),
+                R.drawable.ic_menu_load,
+            )
+        } else {
+            sideEffects.showMessage(appContext.getString(R.string.game_toast_load_state_failed))
+        }
     }
 
     private companion object {

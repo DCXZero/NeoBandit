@@ -223,7 +223,10 @@ void BigScreen::updateLook() {
     look.warning = colorOf(QColor::fromRgb(warning.fill));
     look.warningLine = colorOf(QColor::fromRgb(warning.line));
     look.warningText = colorOf(QColor::fromRgb(warning.text));
-    look.warningIcon = colorOf(QColor::fromRgb(warning.icon));
+    const auto caution = warningColors(true);
+    look.caution = colorOf(QColor::fromRgb(caution.fill));
+    look.cautionLine = colorOf(QColor::fromRgb(caution.line));
+    look.cautionText = colorOf(QColor::fromRgb(caution.text));
     window.player->withBigScreen([look](Ui& ui) { ui.setLook(look); });
 }
 
@@ -577,6 +580,12 @@ void BigScreen::endWait() {
 static std::string plain(const QString& text) { return text.toStdString(); }
 
 BigScreen::Row BigScreen::heading(const QString& text) { return {.kind = Row::Kind::Heading, .text = plain(text)}; }
+BigScreen::Row BigScreen::caution(const QString& text) {
+    auto row = note(text, true);
+    row.caution = true;
+    return row;
+}
+
 BigScreen::Row BigScreen::note(const QString& text, bool warning) { return {.kind = Row::Kind::Note, .text = plain(text), .danger = warning}; }
 BigScreen::Row BigScreen::action(const QString& text, std::function<void()> does, const QString& icon, const QString& value) {
     return {.text = plain(text), .value = plain(value), .icon = plain(icon), .does = std::move(does)};
@@ -972,7 +981,7 @@ BigScreen::Page BigScreen::filterPage() {
         if (row.marked) page.start = int(page.rows.size());
         page.rows.push_back(std::move(row));
     }
-    page.rows.push_back(note(text("video_filter_warning"), true));
+    page.rows.push_back(caution(text("video_filter_warning")));
     const auto system = QString::fromStdString(window.playingSystem->dbName);
     page.rows.push_back(toggle(Surface::Menu, tl("&Only for %1").remove('&').arg(systemName(*window.playingSystem)), !window.settings.systemFilter(system).isEmpty(), [this, system](bool now) {
         // From the general one, or back to it.

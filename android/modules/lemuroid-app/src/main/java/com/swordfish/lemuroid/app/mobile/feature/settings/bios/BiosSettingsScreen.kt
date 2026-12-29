@@ -58,8 +58,8 @@ fun BiosEntry(
         title = { Text(text = file.bios.displayName()) },
         subtitle = { Text(text = "$system · ${file.bios.description}") },
         action = {
-            Box(modifier = Modifier.width(stateWidth), contentAlignment = Alignment.Center) {
-                if (file.found) FoundCheck() else NeedText(file.bios.need)
+            Box(modifier = Modifier.width(stateWidth), contentAlignment = Alignment.CenterStart) {
+                if (file.found) FoundCheck(Modifier.align(Alignment.Center)) else NeedText(file.bios.need)
             }
         },
         onClick = { },
@@ -73,7 +73,7 @@ private fun nameOf(need: Bios.Need) =
         Bios.Need.Optional -> R.string.settings_bios_optional
     }
 
-/** Every state is centered in the same width. */
+/** The states start one below another, and the checks are in the middle of them. */
 @Composable
 private fun widestState(): Dp {
     val measurer = rememberTextMeasurer()
@@ -94,10 +94,10 @@ private fun NeedText(need: Bios.Need) {
 }
 
 @Composable
-private fun FoundCheck() {
+private fun FoundCheck(modifier: Modifier) {
     Image(
         painter = painterResource(if (LocalDarkTheme.current) R.drawable.ic_found_dark else R.drawable.ic_found_light),
         contentDescription = stringResource(R.string.settings_bios_found),
-        modifier = Modifier.size(22.dp),
+        modifier = modifier.size(22.dp),
     )
 }

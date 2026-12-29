@@ -1829,7 +1829,7 @@ void MainWindow::nextFilter() {
     size_t next = 0;
     for (size_t i = 0; i < all.size(); i++) if (all[i].first == currentFilter()) next = (i + 1) % all.size();
     setFilter(all[next].first);
-    player->tell({"filter", all[next].second.toStdString()});
+    player->tell({"filter", (tl("Video filter") + ": " + all[next].second).toStdString()});
 }
 
 void MainWindow::switchUi() {

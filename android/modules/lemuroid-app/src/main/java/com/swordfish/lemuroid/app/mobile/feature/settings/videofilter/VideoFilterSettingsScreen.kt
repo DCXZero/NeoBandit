@@ -18,7 +18,7 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.settings.ResetAllSystemsButton
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.mobile.feature.settings.resetPreferencesWithPrefix
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.WarningBox
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.CautionBox
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsList
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
@@ -55,7 +55,7 @@ fun VideoFilterSettingsScreen(modifier: Modifier = Modifier) {
 
     LemuroidSettingsPage(modifier = modifier.fillMaxSize()) {
         // NeoBandit: filters cost speed on every frame; heavy ones slow weak TVs and phones down.
-        WarningBox(
+        CautionBox(
             text = stringResource(R.string.video_filter_warning),
             modifier = Modifier.padding(horizontal = 16.dp),
         )

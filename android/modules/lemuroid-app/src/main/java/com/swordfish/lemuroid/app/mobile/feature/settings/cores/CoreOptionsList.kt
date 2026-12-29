@@ -27,7 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
 import com.alorma.compose.settings.storage.base.SettingValueState
 import com.swordfish.lemuroid.R
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.WarningBox
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.CautionBox
 import com.swordfish.lemuroid.app.shared.coreoptions.DSUsername
 import com.swordfish.lemuroid.app.shared.coreoptions.LemuroidCoreOption
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsList
@@ -244,7 +244,7 @@ private fun Warnings(
 ) {
     if (warnings.isEmpty()) return
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        warnings.forEach { WarningBox(text = it) }
+        warnings.forEach { CautionBox(text = it) }
     }
 }
 
@@ -301,7 +301,7 @@ private fun DSUsernameRow(resetAll: Int) {
                             Text(text = stringResource(R.string.core_settings_ds_username_description))
                         },
                     )
-                    WarningBox(text = stringResource(R.string.core_settings_applies_after_reopening))
+                    CautionBox(text = stringResource(R.string.core_settings_applies_after_reopening))
                 }
             },
             confirmButton = {

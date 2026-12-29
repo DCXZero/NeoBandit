@@ -1,5 +1,8 @@
 package com.swordfish.lemuroid.app.shared.game.viewmodel
 
+import androidx.annotation.DrawableRes
+import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.shared.game.GameMessage
 import com.swordfish.touchinput.radial.sensors.TiltConfiguration
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -17,8 +20,8 @@ class GameViewModelSideEffects(
             val tiltConfigurations: List<TiltConfiguration>,
         ) : UiEffect
 
-        data class ShowToast(
-            val message: String,
+        data class ShowMessage(
+            val message: GameMessage,
         ) : UiEffect
 
         data object SuccessfulFinish : UiEffect
@@ -38,10 +41,13 @@ class GameViewModelSideEffects(
 
     fun getUiEffects(): Flow<UiEffect> = uiEffects
 
-    fun showToast(message: String) {
+    fun showMessage(
+        text: String,
+        @DrawableRes icon: Int = R.drawable.ic_warning,
+    ) {
         scope.launch {
             withContext(Dispatchers.Main) {
-                uiEffects.emit(UiEffect.ShowToast(message))
+                uiEffects.emit(UiEffect.ShowMessage(GameMessage(text, icon)))
             }
         }
     }

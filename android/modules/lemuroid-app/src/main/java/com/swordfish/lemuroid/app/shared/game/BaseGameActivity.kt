@@ -322,8 +322,8 @@ abstract class BaseGameActivity : ImmersiveActivity() {
                         )
                     }
 
-                    is GameViewModelSideEffects.UiEffect.ShowToast -> {
-                        displayToast(it.message)
+                    is GameViewModelSideEffects.UiEffect.ShowMessage -> {
+                        showMessage(it.message)
                     }
 
                     is GameViewModelSideEffects.UiEffect.SuccessfulFinish -> {
@@ -391,7 +391,18 @@ abstract class BaseGameActivity : ImmersiveActivity() {
         return super.onKeyUp(keyCode, event)
     }
 
+    /** NeoBandit: over the game, or as the system's where the game isn't on the screen. */
+    protected fun showMessage(message: GameMessage) {
+        if (finishTriggered || isFinishing || !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+            displayToast(message.text)
+        } else {
+            baseGameScreenViewModel.showMessage(message)
+        }
+    }
+
     private fun performSuccessfulActivityFinish() {
+        // It would go with the game before it's read, e.g. that the storage is full.
+        baseGameScreenViewModel.takeMessage()?.takeIf { it.isNew() }?.let { displayToast(it.text) }
         val resultIntent =
             Intent().apply {
                 putExtra(PLAY_GAME_RESULT_SESSION_DURATION, System.currentTimeMillis() - startGameTime)

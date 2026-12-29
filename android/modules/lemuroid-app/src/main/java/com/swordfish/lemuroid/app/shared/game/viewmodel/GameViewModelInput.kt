@@ -309,7 +309,7 @@ class GameViewModelInput(
                                 R.string.game_toast_settings_button_using_gamepad,
                                 it.name,
                             )
-                        sideEffects.showToast(message)
+                        sideEffects.showMessage(message, R.drawable.ic_gamepad)
                     }
             }
     }

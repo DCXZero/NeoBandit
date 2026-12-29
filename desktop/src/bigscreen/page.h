@@ -65,13 +65,15 @@ struct Row {
     int least = 0, most = 100, step = 1;
     std::string unit = {};
     bool disabled = false, danger = false;
+    /** With danger, a note about something to know, with nothing to lose: yellow. */
+    bool caution = false;
     /** A note that's as clear as the rest. */
     bool strong = false;
     /** The one of the list in use. */
     bool marked = false;
     /** A file that's there: a green check instead of its value. */
     bool found = false;
-    /** For a list's values to be centered one under the other: the longest of them. */
+    /** For a list's values to start one under the other, and its checks to be in the middle of them: the longest of them. */
     std::string longest = {};
     /** A switch that only selects it, for something else. */
     bool check = false;

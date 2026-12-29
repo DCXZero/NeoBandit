@@ -405,7 +405,7 @@ QWidget* SettingsDialog::drivePage() {
     states->buttons({everyLight});
     states->add(lightTable);
     states->heading(text("settings_save_sync_heavy_states"));
-    states->add(warningBox(text("settings_save_sync_heavy_states_warning")));
+    states->add(cautionBox(text("settings_save_sync_heavy_states_warning")));
     states->add(choices(true).first);
 
     const auto update = [this, state, link, now] {
@@ -526,7 +526,7 @@ QWidget* SettingsDialog::videoPage() {
     for (int i = 0; i < int(hdQualities().size()); i++) qualities.emplace_back(i, hdQualities()[i]);
     auto* filter = choice(filters, settings.filter(), [this](const QVariant& id) { settings.setFilter(id.toString()); });
     picture->row(tl("Video filter"), filter);
-    picture->add(warningBox(text("video_filter_warning")));
+    picture->add(cautionBox(text("video_filter_warning")));
     picture->note(tl("Each system can have a filter of its own, in Filter and artwork."));
     picture->row(tl("HD mode quality"), choice(qualities, settings.hdQuality(), [this](const QVariant& quality) { settings.setHdQuality(quality.toInt()); }));
     picture->add(check(text("settings_title_immersive_mode"), settings.immersive(), [this](bool on) { settings.setImmersive(on); }));
@@ -538,7 +538,7 @@ QWidget* SettingsDialog::videoPage() {
         card->setEnabled(settings.graphicsApi() != GraphicsApi::OpenGL);
     }));
     graphics->row(tl("Graphics card"), card);
-    graphics->add(warningBox(text(REOPEN)));
+    graphics->add(cautionBox(text(REOPEN)));
     graphics->note(tl("On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower."));
     graphics->note(tl(NATIVE_NOTE));
     std::vector<std::pair<QVariant, QString>> limits;
@@ -632,7 +632,7 @@ QWidget* SettingsDialog::bySystemPage() {
     auto* page = new QWidget;
     auto* layout = new QVBoxLayout(page);
     layout->setContentsMargins(0, 0, 0, 0);
-    auto* warning = warningBox(text("video_filter_warning"));
+    auto* warning = cautionBox(text("video_filter_warning"));
     // As wide as the cards, without their margin.
     warning->setMaximumWidth(PAGE_WIDTH - 6);
     layout->addWidget(warning);
@@ -762,8 +762,8 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
             connect(choice, &QComboBox::activated, this, [choice, store] { store(choice->currentData().toString()); });
             card->row(QString(name).replace('&', "&&"), choice);
         }
-        if (setting.description) if (const auto more = text(*setting.description); !more.isEmpty()) card->add(warningBox(more));
-        if (setting.needsRestart) card->add(warningBox(text(REOPEN)));
+        if (setting.description) if (const auto more = text(*setting.description); !more.isEmpty()) card->add(cautionBox(more));
+        if (setting.needsRestart) card->add(cautionBox(text(REOPEN)));
     }
     if (core->id == "MELONDS") {
         auto* name = new QLineEdit(settings.dsUsername());
@@ -775,7 +775,7 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
         card = new Card;
         card->row(text("core_settings_ds_username"), name);
         card->note(text("core_settings_ds_username_description"));
-        card->add(warningBox(text(REOPEN)));
+        card->add(cautionBox(text(REOPEN)));
         page->addWidget(card);
     }
     if (const auto controllers = controllerSettings(system); !controllers.empty()) {
@@ -876,7 +876,6 @@ void SettingsDialog::updateBios() {
     for (const auto& file : biosFiles(data)) {
         auto* item = new BiosItem(biosTree, {file.name, file.system, file.description, file.stateName()});
         item->state = file.state;
-        item->setTextAlignment(3, Qt::AlignCenter);
         if (file.state == BiosFile::State::Found) {
             item->setText(3, {});
             item->setData(3, Qt::AccessibleTextRole, file.stateName());

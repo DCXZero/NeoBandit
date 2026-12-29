@@ -58,6 +58,7 @@ void Ui::PageView::open(int newDepth, Page newPage) {
     const bool stays = same && row() != nullptr;
     const int start = stays ? focus : earlierPage ? earlier[size_t(newDepth) - 1] : newPage.start;
     if (depth > 0 && newDepth > 0 && newDepth != depth) entrance = {0, newDepth > depth ? 1.0f : -1.0f, 0};
+    if (depth == 0 && newDepth > 0) opening = OPENING;
     page = std::move(newPage);
     depth = newDepth;
     const int count = int(page.rows.size());
@@ -307,13 +308,16 @@ Where Ui::where() const {
 }
 
 void Ui::toast(const std::string& text) {
+    const auto now = std::chrono::steady_clock::now();
+    // One after another stays there.
+    if (toastText.empty()) toastStart = now;
     toastText = text;
-    toastEnd = std::chrono::steady_clock::now() + 2500ms;
+    toastEnd = now + 2500ms;
     changed = true;
 }
 
 void Ui::askText(const std::string& title, const std::string& text, size_t most, std::function<void(std::string)> done, char between) {
-    asked = Asked {title, most, std::move(done), between, {}};
+    asked = Asked {title, most, std::move(done), between, {}, OPENING};
     asked->keyboard.typed = text;
     changed = true;
 }

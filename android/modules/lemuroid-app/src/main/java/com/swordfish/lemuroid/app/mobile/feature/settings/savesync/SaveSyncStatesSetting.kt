@@ -27,7 +27,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.alorma.compose.settings.storage.base.SettingValueState
 import com.swordfish.lemuroid.R
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.WarningBox
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.CautionBox
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
 
 /**
@@ -81,7 +81,7 @@ fun SaveSyncStatesSetting(
                 }
                 CoreChoices(state, light)
                 SectionTitle(stringResource(id = R.string.settings_save_sync_heavy_states))
-                WarningBox(text = stringResource(id = R.string.settings_save_sync_heavy_states_warning))
+                CautionBox(text = stringResource(id = R.string.settings_save_sync_heavy_states_warning))
                 CoreChoices(state, heavy)
             }
         },

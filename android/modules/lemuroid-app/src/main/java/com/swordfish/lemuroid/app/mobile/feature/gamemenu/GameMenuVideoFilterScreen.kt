@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.WarningBox
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.CautionBox
 import com.swordfish.lemuroid.app.utils.android.settings.SlimSlider
 import com.swordfish.lemuroid.app.utils.android.stringListResource
 import com.swordfish.lemuroid.lib.library.GameSystem
@@ -87,7 +87,7 @@ fun GameMenuVideoFilterScreen(
                 .verticalScroll(rememberScrollState()),
     ) {
         // NeoBandit: filters cost speed on every frame; heavy ones slow weak TVs and phones down.
-        WarningBox(
+        CautionBox(
             text = stringResource(R.string.video_filter_warning),
             modifier = Modifier.padding(16.dp),
         )

@@ -244,7 +244,7 @@ BigScreen::Page BigScreen::videoPage(Surface on) {
     for (const auto& [id, name] : videoFilters()) filters.emplace_back(id, name);
     for (int i = 0; i < int(hdQualities().size()); i++) qualities.emplace_back(i, hdQualities()[i]);
     page.rows.push_back(choice(on, tl("Video filter"), filters, settings.filter(), change([](Settings& to, const QVariant& id) { to.setFilter(id.toString()); })));
-    page.rows.push_back(note(text("video_filter_warning"), true));
+    page.rows.push_back(caution(text("video_filter_warning")));
     page.rows.push_back(choice(on, tl("HD mode quality"), qualities, settings.hdQuality(), change([](Settings& to, const QVariant& quality) { to.setHdQuality(quality.toInt()); })));
     auto immersive = toggle(on, text("settings_title_immersive_mode"), settings.immersive(), [this](bool now) {
         window.settings.setImmersive(now);
@@ -282,7 +282,7 @@ BigScreen::Page BigScreen::videoPage(Surface on) {
     auto card = choice(on, tl("Graphics card"), choices, settings.graphicsCard(), change([](Settings& to, const QVariant& name) { to.setGraphicsCard(name.toString()); }));
     card.disabled = settings.graphicsApi() == GraphicsApi::OpenGL;
     page.rows.push_back(std::move(card));
-    page.rows.push_back(note(text(REOPEN), true));
+    page.rows.push_back(caution(text(REOPEN)));
     page.rows.push_back(note(tl("On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.")));
     page.rows.push_back(note(tl(NATIVE_NOTE)));
 
@@ -375,7 +375,7 @@ BigScreen::Page BigScreen::systemFiltersPage(Surface on) {
         window.settings.setSystemFilter(system, filter);
         window.updatePlay();
     });
-    page.rows.insert(page.rows.begin(), note(text("video_filter_warning"), true));
+    page.rows.insert(page.rows.begin(), caution(text("video_filter_warning")));
     if (page.start >= 0) page.start++;
     addReset(page, tl("Reset all video filters"), tl("Set the video filter of every system back to Default?"), [this, on] {
         window.settings.clearSystemFilters();
@@ -450,8 +450,8 @@ BigScreen::Page BigScreen::corePage(const catalog::GameSystem& system, Surface o
                 changeCore(system, each, chosen.toString().toStdString());
             }));
         }
-        if (each.setting.description) if (const auto more = text(*each.setting.description); !more.isEmpty()) page.rows.push_back(note(more, true));
-        if (each.setting.needsRestart) page.rows.push_back(note(text(REOPEN), true));
+        if (each.setting.description) if (const auto more = text(*each.setting.description); !more.isEmpty()) page.rows.push_back(caution(more));
+        if (each.setting.needsRestart) page.rows.push_back(caution(text(REOPEN)));
         if (!isCache) continue;
         qint64 size = 0;
         QDirIterator files(folder, QDir::Files | QDir::Hidden, QDirIterator::Subdirectories);
@@ -477,7 +477,7 @@ BigScreen::Page BigScreen::corePage(const catalog::GameSystem& system, Surface o
         }, {}, name.isEmpty() ? text("core_settings_ds_username_none") : name);
         row.detail = text("core_settings_ds_username_description").toStdString();
         page.rows.push_back(std::move(row));
-        page.rows.push_back(note(text(REOPEN), true));
+        page.rows.push_back(caution(text(REOPEN)));
     }
     if (const auto controllers = controllerSettings(system); !controllers.empty()) {
         page.rows.push_back(heading(text("core_settings_category_controllers")));
@@ -770,7 +770,7 @@ BigScreen::Page BigScreen::statesSyncPage(Surface on) {
     for (const bool heavy : {false, true}) {
         const auto offered = systemsWithStates(heavy);
         page.rows.push_back(heading(text(heavy ? "settings_save_sync_heavy_states" : "settings_save_sync_light_states")));
-        if (heavy) page.rows.push_back(note(text("settings_save_sync_heavy_states_warning"), true));
+        if (heavy) page.rows.push_back(caution(text("settings_save_sync_heavy_states_warning")));
         else {
             const bool all = std::ranges::all_of(offered, [&](const auto& id) { return chosen.contains(id); });
             page.rows.push_back(action(text(all ? "settings_save_sync_light_states_all_off" : "settings_save_sync_light_states_all_on"), [this, on, offered, all] {

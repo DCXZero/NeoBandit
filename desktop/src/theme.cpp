@@ -202,6 +202,7 @@ const char* const STYLE = R"(
     QPushButton#tab { padding: 6px 16px; }
     QPushButton#tab:checked { color: @highlightedText; }
     QFrame#warning QLabel { color: @warning; }
+    QFrame#caution QLabel { color: @caution; }
     QLabel#sizeText { background: transparent; border: 1px solid transparent; padding: 4px 8px; }
     QListWidget#folders { border: 1px solid transparent; padding: 4px; }
     QTreeWidget { outline: 0; selection-background-color: @hover; selection-color: @text; }
@@ -260,6 +261,7 @@ QString styleOf(const Colors& c, bool dark) {
     QString style = STYLE;
     for (const auto& [name, color] : names) style.replace(name, QColor::fromRgb(color).name());
     style.replace("@warning", QColor::fromRgb(warningColors().text).name());
+    style.replace("@caution", QColor::fromRgb(warningColors(true).text).name());
     return style.replace("@check", dark ? "check-dark" : "check-light");
 }
 
@@ -270,6 +272,8 @@ QRgb pane = 0;
 
 // Tailwind CSS's reds: 950, 900, 200 and 400; 50, 200, 800 and 600.
 constexpr WarningColors WARNING_ON_DARK {0xff450a0a, 0xff7f1d1d, 0xfffecaca, 0xfff87171}, WARNING_ON_LIGHT {0xfffef2f2, 0xfffecaca, 0xff991b1b, 0xffdc2626};
+// The same steps of its yellows.
+constexpr WarningColors CAUTION_ON_DARK {0xff422006, 0xff713f12, 0xfffef08a, 0xfffacc15}, CAUTION_ON_LIGHT {0xfffefce8, 0xfffef08a, 0xff854d0e, 0xffca8a04};
 
 /** The thinnest line, about one point, in the screen's own pixels. */
 qreal thinLine(const QTransform& toScreen) { return std::max(1.0, std::floor(toScreen.m11() + 0.01)); }
@@ -329,8 +333,8 @@ void paintBoxes(QWidget& widget) {
         paintBox(painter, place, check->isChecked() ? shown.accent : shown.base, !usable ? shown.line : check->isChecked() || hovered ? shown.accent : shown.disabled, 4);
     } else if (name == "section") {
         box(pane, shown.line, 10);
-    } else if (name == "warning") {
-        const auto colors = warningColors();
+    } else if (name == "warning" || name == "caution") {
+        const auto colors = warningColors(name == "caution");
         box(colors.fill, colors.line, 8);
     } else if (name == "sizeText") {
         box(shown.raised, shown.line, 6);
@@ -510,7 +514,10 @@ void paintTint(QPainter& painter, const QWidget& window) {
     painter.drawPixmap(0, 0, found->second);
 }
 
-WarningColors warningColors() { return qGreen(shown.window) < 128 ? WARNING_ON_DARK : WARNING_ON_LIGHT; }
+WarningColors warningColors(bool caution) {
+    if (qGreen(shown.window) < 128) return caution ? CAUTION_ON_DARK : WARNING_ON_DARK;
+    return caution ? CAUTION_ON_LIGHT : WARNING_ON_LIGHT;
+}
 
 bool accentChanged() { return systemInUse && systemAccent() != *systemInUse; }
 

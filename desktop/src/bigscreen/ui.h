@@ -22,8 +22,9 @@ struct Look {
     Color base = solid(0x0072e4), onBase = WHITE, accent = solid(0x81b7ff);
     /** The window's color where the background tint is the strongest; the same: none. */
     Color tint = window;
-    /** Of a warning's box. */
-    Color warning = solid(0x450a0a), warningLine = solid(0x7f1d1d), warningText = solid(0xfecaca), warningIcon = solid(0xf87171);
+    /** Of a warning's box, and a caution's. */
+    Color warning = solid(0x450a0a), warningLine = solid(0x7f1d1d), warningText = solid(0xfecaca);
+    Color caution = solid(0x422006), cautionLine = solid(0x713f12), cautionText = solid(0xfef08a);
     bool dark = true;
 };
 
@@ -136,7 +137,7 @@ public:
     /** There's something to draw, and to use the buttons for. */
     bool isShown() const;
     /** The game is seen behind it only for its looks: nothing over its picture can be read. */
-    bool coversGame() const { return menu.depth > 0 && !menu.page.clear; }
+    bool coversGame() const { return menu.depth > 0 && !menu.page.clear && menu.opening.part >= 1; }
 
     /** An empty one: there isn't any. */
     void givePicture(const std::string& name, unsigned width, unsigned height, Pixels pixels);
@@ -187,7 +188,11 @@ private:
         float part = 1;
         /** Where it comes from: 1 is the right, or below. */
         float dx = 0, dy = 0;
+        /** Parts a second. */
+        float speed = 5.5f;
     };
+    /** Of what comes over the rest: only a fade, in a tenth of a second. */
+    static constexpr Entrance OPENING {0, 0, 0, 10};
     /** Things in rows and columns. */
     struct Grid {
         int focus = 0, columns = 1, count = 0;
@@ -225,6 +230,8 @@ private:
         float grow = 1;
         bool follow = false;
         Entrance entrance;
+        /** Of the whole surface, when there was none. */
+        Entrance opening;
         void open(int newDepth, Page newPage);
         bool move(int dy);
         /** To the row at the other end. */
@@ -315,7 +322,7 @@ private:
     /** Over [area]: the page's gamepad. Returns what's left for the rows. */
     Box drawGamepad(const Box& area, PageView& view);
     void drawRow(const Box& box, const Row& row, bool focus, float grow);
-    void drawWarning(const Box& box, const std::string& text, float size);
+    void drawWarning(const Box& box, const Row& row, float size);
     void drawButton(const Box& box, const Row& row, bool focus);
     void drawCard(const Box& box, const Row& row, bool focus);
     /** A state's. */
@@ -420,10 +427,11 @@ private:
         std::function<void(std::string)> done;
         char between;
         Keyboard keyboard;
+        Entrance opening = OPENING;
     };
     std::optional<Asked> asked;
     std::string toastText;
-    std::chrono::steady_clock::time_point toastEnd {};
+    std::chrono::steady_clock::time_point toastStart {}, toastEnd {};
     bool inGame = false;
 
     app::Controls::GamepadState gamepad;

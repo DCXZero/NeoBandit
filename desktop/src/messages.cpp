@@ -18,27 +18,28 @@ namespace app {
 
 namespace {
 
-/** The triangle of a warning's box, in the theme's colour of the moment. */
+/** The triangle of a warning's or a caution's box. */
 class WarningIcon : public QWidget {
 public:
-    WarningIcon() { setFixedSize(SIZE, SIZE); }
+    explicit WarningIcon(const QString& name) : name(name) { setFixedSize(SIZE, SIZE); }
 
 protected:
     void paintEvent(QPaintEvent*) override {
         const auto ratio = devicePixelRatioF();
-        auto picture = tinted(QImage(":/icons/warning.png").scaled((QSizeF(SIZE, SIZE) * ratio).toSize(), Qt::KeepAspectRatio, Qt::SmoothTransformation), QColor::fromRgb(warningColors().icon));
+        auto picture = QImage(":/icons/" + name + ".png").scaled((QSizeF(SIZE, SIZE) * ratio).toSize(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
         picture.setDevicePixelRatio(ratio);
         QPainter(this).drawImage(0, 0, picture);
     }
 
 private:
     static constexpr int SIZE = 20;
+    QString name;
 };
 
 void dress(QMessageBox& box) {
     box.setTextFormat(Qt::PlainText);
     const auto ratio = box.devicePixelRatioF();
-    auto picture = QPixmap(":/icons/caution.png").scaled(QSize(44, 44) * ratio, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+    auto picture = QPixmap(":/icons/warning.png").scaled(QSize(44, 44) * ratio, Qt::KeepAspectRatio, Qt::SmoothTransformation);
     picture.setDevicePixelRatio(ratio);
     box.setIconPixmap(picture);
     // In the middle of the text's height, and as far from it as from the window's edge: Qt puts it higher and to the left.
@@ -55,21 +56,25 @@ void dress(QMessageBox& box) {
     }
 }
 
-} // namespace
-
-QFrame* warningBox(const QString& text) {
+QFrame* boxOf(const QString& name, const QString& text) {
     auto* box = new QFrame;
-    box->setObjectName("warning");
+    box->setObjectName(name);
     auto* label = new QLabel(text);
     label->setTextFormat(Qt::PlainText);
     label->setWordWrap(true);
     auto* layout = new QHBoxLayout(box);
     layout->setContentsMargins(10, 8, 10, 8);
     layout->setSpacing(10);
-    layout->addWidget(new WarningIcon, 0, Qt::AlignTop);
+    layout->addWidget(new WarningIcon(name), 0, Qt::AlignTop);
     layout->addWidget(label, 1);
     return box;
 }
+
+} // namespace
+
+QFrame* warningBox(const QString& text) { return boxOf("warning", text); }
+
+QFrame* cautionBox(const QString& text) { return boxOf("caution", text); }
 
 void warn(QWidget* parent, const QString& text) {
     QMessageBox box(QMessageBox::NoIcon, "NeoBandit", text, QMessageBox::Ok, parent);

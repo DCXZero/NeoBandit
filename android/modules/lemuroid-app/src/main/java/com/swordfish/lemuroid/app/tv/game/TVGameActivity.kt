@@ -8,9 +8,9 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.gamemenu.GameMenuActivity
 import com.swordfish.lemuroid.app.shared.game.BaseGameActivity
 import com.swordfish.lemuroid.app.shared.game.BaseGameScreenViewModel
+import com.swordfish.lemuroid.app.shared.game.GameMessage
 import com.swordfish.lemuroid.common.coroutines.launchOnState
 import com.swordfish.lemuroid.common.coroutines.safeCollect
-import com.swordfish.lemuroid.common.displayToast
 import kotlinx.coroutines.flow.filter
 
 class TVGameActivity : BaseGameActivity() {
@@ -51,7 +51,7 @@ class TVGameActivity : BaseGameActivity() {
             .getEnabledInputsObservable()
             .filter { it.isEmpty() }
             .safeCollect {
-                displayToast(R.string.tv_game_message_missing_gamepad)
+                baseGameScreenViewModel.showMessage(GameMessage(getString(R.string.tv_game_message_missing_gamepad)))
             }
     }
 }

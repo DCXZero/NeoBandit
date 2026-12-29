@@ -151,6 +151,7 @@ private:
     // Rows. Those with a choice show their page again once it's made.
     static Row heading(const QString& text);
     static Row note(const QString& text, bool warning = false);
+    static Row caution(const QString& text);
     static Row action(const QString& text, std::function<void()> does, const QString& icon = {}, const QString& value = {});
     static Row link(const QString& text, std::function<void()> does, const QString& icon = {}, const QString& value = {});
     Row toggle(Surface on, const QString& text, bool now, std::function<void(bool)> set);

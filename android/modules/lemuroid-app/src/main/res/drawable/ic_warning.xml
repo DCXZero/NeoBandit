@@ -1,5 +1,10 @@
-<vector android:height="96dp" android:tint="#FFFFFF"
-    android:viewportHeight="24" android:viewportWidth="24"
-    android:width="96dp" xmlns:android="http://schemas.android.com/apk/res/android">
-    <path android:fillColor="@android:color/white" android:pathData="M1,21h22L12,2 1,21zM13,18h-2v-2h2v2zM13,14h-2v-4h2v4z"/>
+<!-- The desktop's warning.png -->
+<vector android:height="24dp" android:width="24dp"
+    android:viewportHeight="300" android:viewportWidth="300"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="#0A0A0A" android:pathData="M150,43L27,256H273Z"
+        android:strokeColor="#0A0A0A" android:strokeLineJoin="round" android:strokeWidth="54"/>
+    <path android:fillColor="#EF4444" android:pathData="M150,43L27,256H273Z"
+        android:strokeColor="#EF4444" android:strokeLineJoin="round" android:strokeWidth="30"/>
+    <path android:fillColor="#0A0A0A" android:pathData="M132,106a18,18 0 0,1 36,0L160,192a10,10 0 0,1 -20,0zM134,231a16,16 0 1,0 32,0a16,16 0 1,0 -32,0z"/>
 </vector>

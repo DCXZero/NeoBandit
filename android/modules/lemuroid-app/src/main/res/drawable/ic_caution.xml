@@ -1,0 +1,10 @@
+<!-- The desktop's caution.png -->
+<vector android:height="24dp" android:width="24dp"
+    android:viewportHeight="300" android:viewportWidth="300"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="#0A0A0A" android:pathData="M150,43L27,256H273Z"
+        android:strokeColor="#0A0A0A" android:strokeLineJoin="round" android:strokeWidth="54"/>
+    <path android:fillColor="#FACC15" android:pathData="M150,43L27,256H273Z"
+        android:strokeColor="#FACC15" android:strokeLineJoin="round" android:strokeWidth="30"/>
+    <path android:fillColor="#0A0A0A" android:pathData="M132,106a18,18 0 0,1 36,0L160,192a10,10 0 0,1 -20,0zM134,231a16,16 0 1,0 32,0a16,16 0 1,0 -32,0z"/>
+</vector>

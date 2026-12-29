@@ -226,6 +226,8 @@ fun MobileGameScreen(
             )
         }
 
+        GameMessageOverlay(viewModel, centered = touchControlsVisibleState.value)
+
         val isLoading =
             viewModel.loadingState
                 .collectAsState(true)

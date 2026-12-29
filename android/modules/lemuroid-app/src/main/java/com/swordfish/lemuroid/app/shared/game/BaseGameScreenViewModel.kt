@@ -52,6 +52,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.getAndUpdate
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -107,6 +108,18 @@ class BaseGameScreenViewModel(
     }
 
     private val sideEffects = GameViewModelSideEffects(viewModelScope)
+
+    /** What shows over the game now. */
+    val message: StateFlow<GameMessage?> get() = shownMessage
+    private val shownMessage = MutableStateFlow<GameMessage?>(null)
+
+    fun showMessage(message: GameMessage) {
+        shownMessage.value = message
+    }
+
+    /** It's gone from the screen. */
+    fun takeMessage(): GameMessage? = shownMessage.getAndUpdate { null }
+
     val retroGameView =
         GameViewModelRetroGameView(
             appContext,
@@ -205,7 +218,7 @@ class BaseGameScreenViewModel(
         if (gameData.autoSaveFromBackup) saves.onAutoSaveFromBackup()
         if (gameData.autoSaveCrashed) saves.onAutoSaveCrashed()
         gameData.unusablePatch?.let {
-            sideEffects.showToast(appContext.getString(R.string.game_toast_patch_unusable, it))
+            sideEffects.showMessage(appContext.getString(R.string.game_toast_patch_unusable, it))
         }
         viewModelScope.launch { saves.watchStart() }
         viewModelScope.launch {

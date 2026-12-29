@@ -37,6 +37,9 @@ fun TVGameScreen(viewModel: BaseGameScreenViewModel) {
         )
     }
 
+    com.swordfish.lemuroid.app.mobile.feature.game
+        .GameMessageOverlay(viewModel, centered = false)
+
     val isLoading =
         viewModel.loadingState
             .collectAsState(true)
