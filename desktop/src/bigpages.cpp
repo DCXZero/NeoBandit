@@ -464,7 +464,7 @@ void BigScreen::showExit() {
     run([this] {
         if (!levels(Surface::Popup).empty()) return;
         open(Surface::Popup, [this] {
-            return Page {.title = tls("Exit"), .rows = {action(tl("Desktop version"), [this] { window.setBigScreen(false); }, "fullscreen"),
+            return Page {.title = tls("Exit"), .rows = {action(tl("Desktop UI"), [this] { window.setBigScreen(false); }, "fullscreen"),
                                                    action(tl("Close NeoBandit"), [this] {
                                                        close(Surface::Popup);
                                                        window.close();
@@ -928,7 +928,7 @@ BigScreen::Page BigScreen::menuPage() {
     }
     rows.push_back(link(tl("Controls"), [this] { open(Surface::Menu, [this] { return controlsPage(Surface::Menu); }); }, "controls"));
     rows.push_back(link(tl("Settings"), [this] { open(Surface::Menu, [this] { return allSettingsPage(Surface::Menu); }); }, "settings"));
-    rows.push_back(action(whole ? tl("Desktop version") : tl("Full screen UI"), then([this] { window.switchUi(); }), "fullscreen"));
+    rows.push_back(action(whole ? tl("Desktop UI") : tl("Full screen UI"), then([this] { window.switchUi(); }), "fullscreen"));
     for (auto i = firstOnes; i < rows.size(); i++) rows[i].second = true;
     return page;
 }

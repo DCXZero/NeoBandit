@@ -20,7 +20,10 @@ Every system NeoBandit plays, and the core that emulates it.	כל המערכות
 Looking for games	מתבצע חיפוש משחקים
 Added to favorites	נוסף למועדפים
 Removed from favorites	הוסר מהמועדפים
-Desktop version	גרסת מחשב
+Desktop UI	ממשק מחשב
+Desktop UI start screen	מסך פתיחה (ממשק מחשב)
+Full screen UI start screen	מסך פתיחה (ממשק מסך מלא)
+Your controls and every system's settings are reset too.	גם הפקדים וההגדרות של כל המערכות יאופסו.
 Close NeoBandit	סגירת NeoBandit
 This game isn't there any more	המשחק הזה כבר לא נמצא שם
 Name of %1	שם עבור %1
@@ -406,7 +409,6 @@ Full screen UI (when a gamepad is on)	ממשק מסך מלא (כשבקר מופ�
 Add folder	הוספת תיקייה
 Each system can have artwork of its own, in Filter and artwork.	לכל מערכת יכולה להיות תמונה משלה, במסנן ותמונות.
 Choose the folder for screenshots	בחרו את התיקייה לצילומי מסך
-Screenshots folder	תיקיית צילומי מסך
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	השמירות שלכם, בכל מכשיר שמקושר לאותו חשבון: גם באפליקציית Android. הן בתיקייה נסתרת של NeoBandit ב-Drive שלכם, היחידה שהוא יכול לראות.
 When	מתי
 Answer Google's question in your browser.	ענו על השאלה של Google בדפדפן.

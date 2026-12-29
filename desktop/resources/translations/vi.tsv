@@ -20,7 +20,10 @@ Every system NeoBandit plays, and the core that emulates it.	Mọi hệ máy Neo
 Looking for games	Đang tìm trò chơi
 Added to favorites	Đã thêm vào mục yêu thích
 Removed from favorites	Đã xóa khỏi mục yêu thích
-Desktop version	Bản máy tính
+Desktop UI	Giao diện máy tính
+Desktop UI start screen	Màn hình khởi động (Giao diện máy tính)
+Full screen UI start screen	Màn hình khởi động (Giao diện toàn màn hình)
+Your controls and every system's settings are reset too.	Điều khiển và cài đặt của mọi hệ máy cũng được đặt lại.
 Close NeoBandit	Đóng NeoBandit
 This game isn't there any more	Trò chơi này không còn ở đó
 Name of %1	Tên của %1
@@ -406,7 +409,6 @@ Full screen UI (when a gamepad is on)	Giao diện toàn màn hình (khi có tay 
 Add folder	Thêm thư mục
 Each system can have artwork of its own, in Filter and artwork.	Mỗi hệ máy có thể có hình riêng, trong Bộ lọc và hình.
 Choose the folder for screenshots	Chọn thư mục cho ảnh chụp màn hình
-Screenshots folder	Thư mục ảnh chụp màn hình
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Bản lưu của bạn, trên mọi thiết bị liên kết cùng tài khoản: ứng dụng Android cũng có. Chúng nằm trong thư mục ẩn của NeoBandit trên Drive của bạn, nơi duy nhất nó thấy được.
 When	Khi nào
 Answer Google's question in your browser.	Trả lời câu hỏi của Google trong trình duyệt.

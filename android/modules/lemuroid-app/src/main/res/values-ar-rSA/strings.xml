@@ -41,7 +41,6 @@
     <string name="settings_bios_found">موجود</string>
     <string name="settings_title_reset_settings">إعادة تعيين جميع الإعدادات</string>
     <string name="settings_description_reset_settings">إعادة تعيين NeoBandit إلى إعدادات المصنع</string>
-    <string name="settings_title_advanced_settings">إعدادات متقدمة</string>
     <string name="settings_title_low_latency_audio">تفضيل صوت مباشر</string>
     <string name="settings_description_low_latency_audio">تقليل تأخير الصوت على الأجهزة المدعومة، قد يؤدي ذلك إلى زيادة اخطاء في الصوت</string>
     <string name="settings_title_enable_rumble">الاهتزاز</string>
@@ -194,8 +193,6 @@
     <string name="fast_forward_audio_names_lower">خفض الصوت</string>
     <string name="game_menu_fast_forward_speed">سرعة التقديم السريع</string>
     <string name="settings_category_library">المكتبة</string>
-    <string name="main_folder_not_set">غير محدد: اختر مكان مجلد NeoBandit</string>
-    <string name="main_folder_setting_title">مجلد NeoBandit</string>
     <string name="main_folder_card_title">إنشاء مجلد NeoBandit</string>
     <string name="main_folder_card_message">يحفظ مجلد NeoBandit الرئيسي ملفات ROM (اختياري) وملفات الحفظ والأغلفة.</string>
     <string name="main_folder_card_action">إنشاء مجلد</string>

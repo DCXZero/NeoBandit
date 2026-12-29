@@ -57,6 +57,26 @@ fun SaveSyncSettingsScreen(
                 enabled = !isSyncInProgress,
                 onClick = { saveSyncState.settingsActivity?.let { context.startActivity(Intent(context, it)) } },
             )
+            LemuroidSettingsMenuLink(
+                title = { Text(text = stringResource(id = R.string.settings_save_sync_refresh)) },
+                subtitle = {
+                    Text(
+                        text =
+                            stringResource(
+                                id = R.string.settings_save_sync_refresh_description,
+                                saveSyncState.lastSyncInfo,
+                            ),
+                    )
+                },
+                enabled = saveSyncState.isConfigured && !isSyncInProgress,
+                onClick = { SaveSyncWork.enqueueManualWork(context) },
+            )
+            LemuroidSettingsSwitch(
+                state = booleanPreferenceState(R.string.pref_key_save_sync_auto, default = true),
+                title = { Text(text = stringResource(id = R.string.settings_save_sync_enable_auto)) },
+                subtitle = { Text(text = stringResource(id = R.string.settings_save_sync_enable_auto_description)) },
+                enabled = saveSyncState.isConfigured && !isSyncInProgress,
+            )
             LemuroidSettingsSwitch(
                 state = booleanPreferenceState(R.string.pref_key_save_sync_enable, default = true),
                 title = { Text(text = stringResource(id = R.string.settings_save_sync_include_saves)) },
@@ -71,12 +91,6 @@ fun SaveSyncSettingsScreen(
                 },
                 enabled = saveSyncState.isConfigured && !isSyncInProgress,
             )
-            LemuroidSettingsSwitch(
-                state = booleanPreferenceState(R.string.pref_key_save_sync_auto, default = true),
-                title = { Text(text = stringResource(id = R.string.settings_save_sync_enable_auto)) },
-                subtitle = { Text(text = stringResource(id = R.string.settings_save_sync_enable_auto_description)) },
-                enabled = saveSyncState.isConfigured && !isSyncInProgress,
-            )
             SaveSyncStatesSetting(
                 state =
                     stringsSetPreferenceState(
@@ -86,20 +100,6 @@ fun SaveSyncSettingsScreen(
                 light = saveSyncState.lightStates,
                 heavy = saveSyncState.heavyStates,
                 enabled = saveSyncState.isConfigured && !isSyncInProgress,
-            )
-            LemuroidSettingsMenuLink(
-                title = { Text(text = stringResource(id = R.string.settings_save_sync_refresh)) },
-                subtitle = {
-                    Text(
-                        text =
-                            stringResource(
-                                id = R.string.settings_save_sync_refresh_description,
-                                saveSyncState.lastSyncInfo,
-                            ),
-                    )
-                },
-                enabled = saveSyncState.isConfigured && !isSyncInProgress,
-                onClick = { SaveSyncWork.enqueueManualWork(context) },
             )
         }
     }

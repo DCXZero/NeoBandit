@@ -41,7 +41,6 @@
     <string name="settings_bios_found">あり</string>
     <string name="settings_title_reset_settings">初期化</string>
     <string name="settings_description_reset_settings">NeoBanditを初期状態にリセットします</string>
-    <string name="settings_title_advanced_settings">詳細設定</string>
     <string name="settings_title_low_latency_audio">低遅延音声を優先</string>
     <string name="settings_description_low_latency_audio">対応デバイスで音声の遅延を軽減します。音声の乱れが発生する場合があります</string>
     <string name="settings_title_enable_rumble">振動</string>
@@ -196,8 +195,6 @@
     <string name="fast_forward_audio_names_lower">音量を下げる</string>
     <string name="game_menu_fast_forward_speed">早送りの速度</string>
     <string name="settings_category_library">ライブラリ</string>
-    <string name="main_folder_not_set">未設定です：NeoBandit フォルダの場所を選んでください</string>
-    <string name="main_folder_setting_title">NeoBandit フォルダ</string>
     <string name="main_folder_card_title">NeoBandit フォルダを作成</string>
     <string name="main_folder_card_message">メインの NeoBandit フォルダには ROM (任意)、セーブデータ、カバー画像が保存されます。</string>
     <string name="main_folder_card_action">フォルダを作成</string>

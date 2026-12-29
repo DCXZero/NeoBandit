@@ -37,12 +37,12 @@ import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.BatterySaver
-import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.Contrast
 import androidx.compose.material.icons.filled.DarkMode
+import androidx.compose.material.icons.filled.DeleteForever
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.FastForward
 import androidx.compose.material.icons.filled.Folder
@@ -58,10 +58,12 @@ import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.PictureInPicture
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.SaveAlt
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Timer
@@ -115,8 +117,11 @@ import com.swordfish.lemuroid.app.mobile.feature.gamemenu.framerateModeNames
 import com.swordfish.lemuroid.app.mobile.feature.main.AppUpdateRequests
 import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
+import com.swordfish.lemuroid.app.mobile.feature.settings.general.FactoryResetDialog
+import com.swordfish.lemuroid.app.mobile.feature.settings.general.FactoryResetWarning
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.ImportSavesDialog
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.graphicsApiNames
+import com.swordfish.lemuroid.app.mobile.feature.settings.general.rerunFirstLaunchSetup
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_PRESETS
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER_VIVID
@@ -159,7 +164,6 @@ private enum class TVSettingsCategory(
     GAMES(R.string.title_games, Icons.Filled.VideogameAsset),
     CONTROLS(R.string.settings_category_controls, Icons.Filled.SportsEsports),
     CLOUD_SAVES(R.string.settings_title_save_sync, Icons.Filled.Cloud, MainRoute.SETTINGS_SAVE_SYNC),
-    ADVANCED(R.string.settings_title_advanced_settings, Icons.Filled.Build, MainRoute.SETTINGS_ADVANCED),
     ABOUT(R.string.settings_title_about, Icons.Filled.Info, MainRoute.SETTINGS_ABOUT),
 }
 
@@ -269,20 +273,22 @@ internal fun SettingsScreen(
                 if (open != null) {
                     OpenedPage(open, actions, pages::close)
                 } else if (page != null) {
-                    // Its switches are read again after a factory reset.
-                    key(resets) {
-                        SettingsPage(page, actions) {
-                            categories.getValue(category).tryFocus()
-                            resets++
-                        }
-                    }
+                    SettingsPage(page, actions, onClose = {})
                 } else {
-                    LazyColumn(
-                        modifier = Modifier.fillMaxSize().focusRestorer(),
-                        state = rows,
-                        contentPadding = PaddingValues(10.dp),
-                        verticalArrangement = Arrangement.spacedBy(2.dp),
-                    ) { settingsRows(category, home, actions, pages) { choice = it } }
+                    val onReset = {
+                        actions.pages.settingsInteractor.resetAllSettings()
+                        categories.getValue(category).tryFocus()
+                        resets += 1
+                    }
+                    // They are read again after a factory reset.
+                    key(resets) {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize().focusRestorer(),
+                            state = rows,
+                            contentPadding = PaddingValues(10.dp),
+                            verticalArrangement = Arrangement.spacedBy(2.dp),
+                        ) { settingsRows(category, home, actions, pages, onReset) { choice = it } }
+                    }
                 }
             }
         }
@@ -334,10 +340,12 @@ private fun LazyListScope.settingsRows(
     home: TVHomeViewModel.HomeViewState,
     actions: TVActions,
     pages: TVPageState,
+    onReset: () -> Unit,
     onChoice: (TVChoice) -> Unit,
 ) {
     when (category) {
         TVSettingsCategory.GENERAL -> {
+            heading(R.string.settings_category_appearance)
             item("theme") { ThemeRow(onChoice) }
             item("color") { ThemeColorRow(onChoice) }
             item("tint") {
@@ -350,6 +358,8 @@ private fun LazyListScope.settingsRows(
                     default = true,
                 )
             }
+            item("language") { LanguageRow() }
+            heading(R.string.settings_category_start)
             item("start") {
                 val state =
                     indexPreferenceState(
@@ -373,17 +383,9 @@ private fun LazyListScope.settingsRows(
                     Icons.Filled.PlayArrow,
                 )
             }
-            item("language") { LanguageRow() }
             // GitHub version only.
             if (AppUpdater(actions.appContext).isSupported) {
-                item("update") {
-                    TVListRow(
-                        stringResource(R.string.settings_title_check_updates),
-                        { AppUpdateRequests.manualCheck.tryEmit(Unit) },
-                        supporting = stringResource(R.string.settings_description_check_updates),
-                        icon = Icons.Filled.Refresh,
-                    )
-                }
+                heading(R.string.settings_category_updates)
                 item("updates") {
                     val state =
                         indexPreferenceState(
@@ -399,10 +401,28 @@ private fun LazyListScope.settingsRows(
                         onChoice,
                     ) { state.value = it }
                 }
+                item("update") {
+                    TVListRow(
+                        stringResource(R.string.settings_title_check_updates),
+                        { AppUpdateRequests.manualCheck.tryEmit(Unit) },
+                        supporting = stringResource(R.string.settings_description_check_updates),
+                        icon = Icons.Filled.Refresh,
+                    )
+                }
             }
+            item("setup") { SetupRow() }
+            item("reset") { FactoryResetRow(onReset) }
         }
 
         TVSettingsCategory.LIBRARY -> {
+            heading(R.string.settings_category_games_folders)
+            item("roms") {
+                TVListRow(
+                    stringResource(R.string.tv_choose_roms_folder),
+                    actions.chooseRomsFolder,
+                    icon = Icons.Filled.Folder,
+                )
+            }
             item("rescan") {
                 // One row that changes, not two: the focus stays on it when the scan starts or ends.
                 val scanning = home.scanInProgress
@@ -426,16 +446,6 @@ private fun LazyListScope.settingsRows(
                     icon = if (scanning) Icons.Filled.Stop else Icons.Filled.Refresh,
                 )
             }
-            item("roms") {
-                TVListRow(
-                    stringResource(R.string.tv_choose_roms_folder),
-                    actions.chooseRomsFolder,
-                    icon = Icons.Filled.Folder,
-                )
-            }
-            item("downloads") {
-                PageRow(pages, MainRoute.SETTINGS_DOWNLOADS, Icons.Filled.Download, R.string.downloads_description)
-            }
             item("bios") {
                 PageRow(
                     pages,
@@ -444,6 +454,11 @@ private fun LazyListScope.settingsRows(
                     R.string.settings_description_display_bios_info,
                 )
             }
+            heading(R.string.settings_category_downloads)
+            item("downloads") {
+                PageRow(pages, MainRoute.SETTINGS_DOWNLOADS, Icons.Filled.Download, R.string.downloads_description)
+            }
+            heading(R.string.settings_category_artwork)
             item("artwork") {
                 val state =
                     indexPreferenceState(
@@ -468,10 +483,14 @@ private fun LazyListScope.settingsRows(
                 )
             }
             // It needs the system's file picker, which many TVs don't have.
-            if (TVHelper.isSAFSupported(actions.appContext)) item("import") { ImportSavesRow() }
+            if (TVHelper.isSAFSupported(actions.appContext)) {
+                heading(R.string.settings_category_other_emulators)
+                item("import") { ImportSavesRow() }
+            }
         }
 
         TVSettingsCategory.VIDEO_AND_SOUND -> {
+            heading(R.string.settings_category_picture)
             item("filter") {
                 val filterNames = stringListResource(R.array.pref_key_shader_filter_display_names)
                 val filter =
@@ -492,6 +511,7 @@ private fun LazyListScope.settingsRows(
                     Icons.Filled.Gradient,
                 )
             }
+            heading(R.string.settings_category_frame_rate)
             item("fps") {
                 // Off, FPS or Detailed, with a note on values devices don't let apps read.
                 val context = LocalContext.current
@@ -521,6 +541,7 @@ private fun LazyListScope.settingsRows(
                     Icons.Filled.BatterySaver,
                 )
             }
+            heading(R.string.settings_category_graphics)
             item("graphics") {
                 val api = indexPreferenceState(R.string.pref_key_graphics_api, GraphicsApi.AUTOMATIC, GraphicsApi.ALL)
                 ChoiceRow(
@@ -531,6 +552,7 @@ private fun LazyListScope.settingsRows(
                     onChoice,
                 ) { api.value = it }
             }
+            heading(R.string.settings_category_sound)
             item("volume") {
                 SliderRow(
                     R.string.pref_key_game_volume,
@@ -539,9 +561,18 @@ private fun LazyListScope.settingsRows(
                     SettingsManager.DEFAULT_GAME_VOLUME,
                 )
             }
+            item("latency") {
+                SwitchRow(
+                    R.string.pref_key_low_latency_audio,
+                    R.string.settings_title_low_latency_audio,
+                    R.string.settings_description_low_latency_audio,
+                    Icons.Filled.Speed,
+                )
+            }
         }
 
         TVSettingsCategory.GAMES -> {
+            heading(R.string.game_menu_state_autosave)
             item("autosave") {
                 SwitchRow(
                     R.string.pref_key_autosave,
@@ -566,6 +597,7 @@ private fun LazyListScope.settingsRows(
                     onChoice,
                 ) { state.value = it }
             }
+            heading(R.string.settings_category_fast_forward)
             item("ffspeed") {
                 val state =
                     indexPreferenceState(
@@ -582,6 +614,7 @@ private fun LazyListScope.settingsRows(
                 ) { state.value = it }
             }
             item("ffsound") { FastForwardSoundRows(onChoice) }
+            heading(R.string.about_cores)
             item("cores") {
                 PageRow(
                     pages,
@@ -593,6 +626,7 @@ private fun LazyListScope.settingsRows(
         }
 
         TVSettingsCategory.CONTROLS -> {
+            heading(R.string.core_settings_category_controllers)
             item("mapping") {
                 PageRow(
                     pages,
@@ -621,7 +655,7 @@ private fun LazyListScope.settingsRows(
         }
 
         // Only pages.
-        TVSettingsCategory.CLOUD_SAVES, TVSettingsCategory.ADVANCED, TVSettingsCategory.ABOUT -> {}
+        TVSettingsCategory.CLOUD_SAVES, TVSettingsCategory.ABOUT -> {}
     }
 }
 
@@ -713,6 +747,46 @@ private fun LanguageRow() {
         supporting = stringResource(R.string.settings_description_language),
         icon = Icons.Filled.Language,
     )
+}
+
+/** The name of the rows below it, as on the phone's cards. */
+private fun LazyListScope.heading(label: Int) {
+    item("heading$label", contentType = "heading") {
+        Text(
+            stringResource(label),
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 4.dp),
+            color = MaterialTheme.colorScheme.primary,
+            style = MaterialTheme.typography.titleSmall,
+        )
+    }
+}
+
+@Composable
+private fun SetupRow() {
+    val context = LocalContext.current
+    TVListRow(
+        stringResource(R.string.settings_title_first_launch_setup),
+        { rerunFirstLaunchSetup(context) },
+        modifier = Modifier.padding(top = 12.dp),
+        supporting = stringResource(R.string.settings_description_first_launch_setup),
+        icon = Icons.Filled.RestartAlt,
+    )
+}
+
+@Composable
+private fun FactoryResetRow(onReset: () -> Unit) {
+    var asked by remember { mutableStateOf(false) }
+    Column {
+        TVListRow(
+            stringResource(R.string.settings_title_reset_settings),
+            { asked = true },
+            supporting = stringResource(R.string.settings_description_reset_settings),
+            icon = Icons.Filled.DeleteForever,
+            danger = true,
+        )
+        FactoryResetWarning(Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 6.dp))
+    }
+    if (asked) FactoryResetDialog(onDismiss = { asked = false }, onReset = onReset)
 }
 
 @Composable
@@ -933,6 +1007,8 @@ internal fun TVListRow(
     leading: (@Composable BoxScope.() -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
     below: (@Composable () -> Unit)? = null,
+    /** Red: something is lost. */
+    danger: Boolean = false,
 ) {
     val colors = MaterialTheme.colorScheme
     ListItem(
@@ -956,7 +1032,7 @@ internal fun TVListRow(
         scale = ListItemDefaults.scale(focusedScale = 1f),
         colors =
             ListItemDefaults.colors(
-                contentColor = colors.onBackground,
+                contentColor = if (danger) colors.error else colors.onBackground,
                 focusedContainerColor = colors.primary,
                 focusedContentColor = colors.onPrimary,
             ),

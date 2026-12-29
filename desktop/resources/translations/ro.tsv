@@ -20,7 +20,10 @@ Every system NeoBandit plays, and the core that emulates it.	Toate sistemele pe 
 Looking for games	Se caută jocuri
 Added to favorites	Adăugat la favorite
 Removed from favorites	Scos de la favorite
-Desktop version	Versiune desktop
+Desktop UI	Interfață desktop
+Desktop UI start screen	Ecran de pornire (Interfață desktop)
+Full screen UI start screen	Ecran de pornire (Interfață pe tot ecranul)
+Your controls and every system's settings are reset too.	Se resetează și comenzile și setările fiecărui sistem.
 Close NeoBandit	Închide NeoBandit
 This game isn't there any more	Acest joc nu mai este acolo
 Name of %1	Numele pentru %1
@@ -406,7 +409,6 @@ Full screen UI (when a gamepad is on)	Interfață pe tot ecranul (când este por
 Add folder	Adaugă dosar
 Each system can have artwork of its own, in Filter and artwork.	Fiecare sistem poate avea propria imagine, în Filtru și imagini.
 Choose the folder for screenshots	Alege dosarul pentru capturi de ecran
-Screenshots folder	Dosarul capturilor de ecran
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Salvările tale, pe fiecare dispozitiv conectat la același cont: le are și aplicația Android. Sunt într-un dosar ascuns NeoBandit din Drive, singurul pe care îl poate vedea.
 When	Când
 Answer Google's question in your browser.	Răspunde la întrebarea Google în browser.

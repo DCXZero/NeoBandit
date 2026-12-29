@@ -20,7 +20,10 @@ Every system NeoBandit plays, and the core that emulates it.	NeoBandit'in çalı
 Looking for games	Oyunlar aranıyor
 Added to favorites	Favorilere eklendi
 Removed from favorites	Favorilerden kaldırıldı
-Desktop version	Masaüstü sürümü
+Desktop UI	Masaüstü arayüzü
+Desktop UI start screen	Başlangıç ekranı (Masaüstü arayüzü)
+Full screen UI start screen	Başlangıç ekranı (Tam ekran arayüzü)
+Your controls and every system's settings are reset too.	Kontrollerin ve tüm sistemlerin ayarları da sıfırlanır.
 Close NeoBandit	NeoBandit'i kapat
 This game isn't there any more	Bu oyun artık orada değil
 Name of %1	%1 için ad
@@ -406,7 +409,6 @@ Full screen UI (when a gamepad is on)	Tam ekran arayüzü (oyun kolu açıkken)
 Add folder	Klasör ekle
 Each system can have artwork of its own, in Filter and artwork.	Her sistemin kendi resmi olabilir: Filtre ve resimler.
 Choose the folder for screenshots	Ekran görüntüsü klasörünü seç
-Screenshots folder	Ekran görüntüsü klasörü
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Kayıtların, aynı hesaba bağlı her cihazda: Android uygulamasında da var. Drive'ında NeoBandit'in görebildiği tek yer olan gizli klasöründe dururlar.
 When	Ne zaman
 Answer Google's question in your browser.	Google'ın sorusunu tarayıcında yanıtla.

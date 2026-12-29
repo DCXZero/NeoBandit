@@ -20,7 +20,10 @@ Every system NeoBandit plays, and the core that emulates it.	Minden rendszer, am
 Looking for games	Játékok keresése
 Added to favorites	Hozzáadva a kedvencekhez
 Removed from favorites	Eltávolítva a kedvencekből
-Desktop version	Asztali verzió
+Desktop UI	Asztali felület
+Desktop UI start screen	Kezdőképernyő (Asztali felület)
+Full screen UI start screen	Kezdőképernyő (Teljes képernyős felület)
+Your controls and every system's settings are reset too.	A vezérlés és minden rendszer beállításai is visszaállnak.
 Close NeoBandit	A NeoBandit bezárása
 This game isn't there any more	Ez a játék már nincs ott
 Name of %1	%1 neve
@@ -406,7 +409,6 @@ Full screen UI (when a gamepad is on)	Teljes képernyős felület (ha be van kap
 Add folder	Mappa hozzáadása
 Each system can have artwork of its own, in Filter and artwork.	Minden rendszernek saját képe lehet itt: Szűrő és képek.
 Choose the folder for screenshots	Válaszd ki a képernyőképek mappáját
-Screenshots folder	Képernyőképek mappája
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	A mentéseid minden eszközön, amely ugyanahhoz a fiókhoz kapcsolódik: az androidos alkalmazásban is ott vannak. A Drive-od egy rejtett NeoBandit mappájában vannak, csak ezt láthatja.
 When	Mikor
 Answer Google's question in your browser.	Válaszolj a Google kérdésére a böngésződben.

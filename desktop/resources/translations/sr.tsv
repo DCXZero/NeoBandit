@@ -20,7 +20,10 @@ Every system NeoBandit plays, and the core that emulates it.	Сви систем
 Looking for games	Тражење игара
 Added to favorites	Додато у омиљене
 Removed from favorites	Уклоњено из омиљених
-Desktop version	Верзија за рачунар
+Desktop UI	Интерфејс за рачунар
+Desktop UI start screen	Почетни екран (Интерфејс за рачунар)
+Full screen UI start screen	Почетни екран (Интерфејс преко целог екрана)
+Your controls and every system's settings are reset too.	Ресетују се и контроле и подешавања сваког система.
 Close NeoBandit	Затвори NeoBandit
 This game isn't there any more	Ова игра више није тамо
 Name of %1	Назив: %1
@@ -406,7 +409,6 @@ Full screen UI (when a gamepad is on)	Интерфејс преко целог �
 Add folder	Додај фасциклу
 Each system can have artwork of its own, in Filter and artwork.	Сваки систем може имати своју слику, у Филтер и слике.
 Choose the folder for screenshots	Изаберите фасциклу за снимке екрана
-Screenshots folder	Фасцикла снимака екрана
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Ваше сачуване игре, на сваком уређају повезаном са истим налогом: има их и Android апликација. Оне су у скривеној фасцикли NeoBandit на вашем диску, једином месту које може да види.
 When	Када
 Answer Google's question in your browser.	Одговорите на Google-ово питање у прегледачу.

@@ -122,6 +122,11 @@ fun VideoAndSoundSettingsScreen(
                     Text(text = stringResource(R.string.settings_description_fast_forward_volume, volume.value * 10))
                 },
             )
+            LemuroidSettingsSwitch(
+                state = booleanPreferenceState(R.string.pref_key_low_latency_audio, false),
+                title = { Text(text = stringResource(id = R.string.settings_title_low_latency_audio)) },
+                subtitle = { Text(text = stringResource(id = R.string.settings_description_low_latency_audio)) },
+            )
         }
     }
 }

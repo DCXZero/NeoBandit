@@ -20,7 +20,10 @@ Every system NeoBandit plays, and the core that emulates it.	Tots els sistemes q
 Looking for games	S'estan cercant jocs
 Added to favorites	Afegit als preferits
 Removed from favorites	Tret dels preferits
-Desktop version	Versió d'escriptori
+Desktop UI	Interfície d'escriptori
+Desktop UI start screen	Pantalla d'inici (Interfície d'escriptori)
+Full screen UI start screen	Pantalla d'inici (Interfície de pantalla completa)
+Your controls and every system's settings are reset too.	També es restableixen els controls i la configuració de cada sistema.
 Close NeoBandit	Tanca NeoBandit
 This game isn't there any more	Aquest joc ja no hi és
 Name of %1	Nom de %1
@@ -406,7 +409,6 @@ Full screen UI (when a gamepad is on)	Interfície de pantalla completa (quan hi 
 Add folder	Afegeix una carpeta
 Each system can have artwork of its own, in Filter and artwork.	Cada sistema pot tenir la seva pròpia imatge, a Filtre i imatges.
 Choose the folder for screenshots	Tria la carpeta per a les captures
-Screenshots folder	Carpeta de les captures
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Les teves partides, a tots els dispositius vinculats al mateix compte: l'aplicació d'Android també les té. Són en una carpeta oculta de NeoBandit al teu Drive, l'única que pot veure.
 When	Quan
 Answer Google's question in your browser.	Respon la pregunta de Google al navegador.

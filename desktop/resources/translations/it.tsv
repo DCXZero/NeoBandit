@@ -20,7 +20,10 @@ Every system NeoBandit plays, and the core that emulates it.	Tutti i sistemi sup
 Looking for games	Ricerca dei giochi
 Added to favorites	Aggiunto ai preferiti
 Removed from favorites	Rimosso dai preferiti
-Desktop version	Versione desktop
+Desktop UI	Interfaccia desktop
+Desktop UI start screen	Schermata iniziale (Interfaccia desktop)
+Full screen UI start screen	Schermata iniziale (Interfaccia a schermo intero)
+Your controls and every system's settings are reset too.	Vengono ripristinati anche i controlli e le impostazioni di ogni sistema.
 Close NeoBandit	Chiudi NeoBandit
 This game isn't there any more	Questo gioco non c'è più
 Name of %1	Nome di %1
@@ -406,7 +409,6 @@ Full screen UI (when a gamepad is on)	Interfaccia a schermo intero (quando un co
 Add folder	Aggiungi cartella
 Each system can have artwork of its own, in Filter and artwork.	Ogni sistema può avere la propria immagine, in Filtro e immagini.
 Choose the folder for screenshots	Scegli la cartella per gli screenshot
-Screenshots folder	Cartella degli screenshot
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	I tuoi salvataggi, su ogni dispositivo collegato allo stesso account: li ha anche l'app Android. Sono in una cartella nascosta di NeoBandit nel tuo Drive, l'unica che può vedere.
 When	Quando
 Answer Google's question in your browser.	Rispondi alla domanda di Google nel browser.

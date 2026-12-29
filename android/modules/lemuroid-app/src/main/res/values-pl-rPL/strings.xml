@@ -41,7 +41,6 @@
     <string name="settings_bios_found">Znaleziono</string>
     <string name="settings_title_reset_settings">Przywróć ustawienia fabryczne</string>
     <string name="settings_description_reset_settings">Zresetuj NeoBandit do ustawień fabrycznych</string>
-    <string name="settings_title_advanced_settings">Ustawienia zaawansowane</string>
     <string name="settings_title_low_latency_audio">Preferuj dźwięk o niskim opóźnieniu</string>
     <string name="settings_description_low_latency_audio">Zmniejsza opóźnienie dźwięku na obsługiwanych urządzeniach; może zwiększyć występowanie błędów dźwięku</string>
     <string name="settings_title_enable_rumble">Wibracje</string>
@@ -195,8 +194,6 @@
     <string name="fast_forward_audio_names_lower">Ciszej</string>
     <string name="game_menu_fast_forward_speed">Szybkość przewijania</string>
     <string name="settings_category_library">Biblioteka</string>
-    <string name="main_folder_not_set">Nie ustawiono: wybierz, gdzie ma być folder NeoBandit</string>
-    <string name="main_folder_setting_title">Folder NeoBandit</string>
     <string name="main_folder_card_title">Utwórz folder NeoBandit</string>
     <string name="main_folder_card_message">Główny folder NeoBandit przechowuje twoje ROM-y (opcjonalnie), zapisy i okładki.</string>
     <string name="main_folder_card_action">Utwórz folder</string>

@@ -63,8 +63,6 @@
     <string name="fast_forward_audio_names_lower">Halkabb</string>
     <string name="game_menu_fast_forward_speed">Gyorsítás sebessége</string>
     <string name="settings_category_library">Könyvtár</string>
-    <string name="main_folder_not_set">Nincs beállítva: válaszd ki, hol legyen a NeoBandit mappa</string>
-    <string name="main_folder_setting_title">NeoBandit mappa</string>
     <string name="main_folder_card_title">NeoBandit mappa létrehozása</string>
     <string name="main_folder_card_message">A fő NeoBandit mappa tárolja a ROM-jaidat (nem kötelező), a mentéseket és a borítókat.</string>
     <string name="main_folder_card_action">Mappa létrehozása</string>
@@ -184,7 +182,6 @@
     <string name="settings_bios_found">Megvan</string>
     <string name="settings_title_reset_settings">Gyári visszaállítás</string>
     <string name="settings_description_reset_settings">A NeoBandit visszaállítása a gyári beállításokra</string>
-    <string name="settings_title_advanced_settings">Speciális beállítások</string>
     <string name="settings_title_low_latency_audio">Alacsony késleltetésű hang előnyben</string>
     <string name="settings_description_low_latency_audio">Csökkenti a hang késleltetését a támogatott eszközökön; több hanghibát okozhat</string>
     <string name="settings_title_enable_rumble">Rezgés</string>

@@ -84,8 +84,7 @@ QTreeWidgetItem* addSection(QTreeWidget* tree, const QString& name) {
 
 } // namespace
 
-AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
-    setWindowTitle(tl("About NeoBandit"));
+AboutPage::AboutPage() {
     auto* picture = new QLabel;
     const QPixmap raccoon(":/app.png");
     const auto ratio = devicePixelRatioF();
@@ -126,32 +125,44 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
     top->addWidget(picture, 0, Qt::AlignCenter);
     top->addLayout(texts, 1);
 
-    auto* bottom = new QHBoxLayout;
+    bottom = new QHBoxLayout;
     const auto button = [&](const QString& iconName, const QString& text, auto does) {
         auto* made = new QPushButton(text);
-        if (!iconName.isEmpty()) made->setIcon(icon(iconName));
+        made->setIcon(icon(iconName));
         made->setAutoDefault(false);
         connect(made, &QPushButton::clicked, this, does);
         bottom->addWidget(made);
-        return made;
     };
     button("website", text("about_website"), [] { QDesktopServices::openUrl(QUrl(WEBSITE)); });
     button("source", "GitHub", [] { QDesktopServices::openUrl(QUrl(PROJECT_PAGE)); });
     button("credits", tl("Credits"), [this] { showCredits(); });
     button("license", tl("License"), [this] { showLicense(); });
     bottom->addStretch();
-    button("", tl("Close"), [this] { close(); })->setDefault(true);
 
     auto* layout = new QVBoxLayout(this);
-    layout->setContentsMargins(24, 24, 24, 18);
+    layout->setContentsMargins(0, 0, 0, 0);
     layout->setSpacing(20);
     layout->addLayout(top, 1);
     layout->addLayout(bottom);
+}
+
+void AboutPage::addButton(QWidget* button) { bottom->addWidget(button); }
+
+AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
+    setWindowTitle(tl("About NeoBandit"));
+    auto* page = new AboutPage;
+    auto* closeButton = new QPushButton(tl("Close"));
+    connect(closeButton, &QPushButton::clicked, this, &QDialog::close);
+    page->addButton(closeButton);
+    closeButton->setDefault(true);
+    auto* layout = new QVBoxLayout(this);
+    layout->setContentsMargins(24, 24, 24, 18);
+    layout->addWidget(page);
     setMinimumSize(660, 390);
     resize(minimumSize());
 }
 
-void AboutDialog::showLicense() {
+void AboutPage::showLicense() {
     auto* tabs = new QTabWidget;
     const auto add = [&](const QString& name, const QString& file) {
         auto* shown = new QPlainTextEdit(resource(file));
@@ -164,7 +175,7 @@ void AboutDialog::showLicense() {
     showWindow(this, tl("License"), tabs, {860, 640});
 }
 
-void AboutDialog::showCredits() {
+void AboutPage::showCredits() {
     auto* tree = sectionList({tl("Project"), tl("By"), tl("Used for"), tl("License")});
     QTreeWidgetItem* section = nullptr;
     // "# Section", or: project, authors, use, licence and page, with tabs between them.

@@ -56,8 +56,6 @@
     <string name="fast_forward_audio_names_lower">Lower volume</string>
     <string name="game_menu_fast_forward_speed">Fast-forward speed</string>
     <string name="settings_category_library">Library</string>
-    <string name="main_folder_not_set">Not set: choose where the NeoBandit folder goes</string>
-    <string name="main_folder_setting_title">NeoBandit folder</string>
     <string name="main_folder_card_title">Create NeoBandit folder</string>
     <string name="main_folder_card_message">Main NeoBandit folder stores your roms (optional), saves and covers.</string>
     <string name="main_folder_card_action">Create folder</string>
@@ -163,7 +161,6 @@
     <string name="settings_title_reset_settings">Factory reset</string>
     <string name="settings_description_reset_settings">Reset NeoBandit to its factory settings</string>
 
-    <string name="settings_title_advanced_settings">Advanced settings</string>
     <string name="settings_title_low_latency_audio">Prefer low-latency audio</string>
     <string name="settings_description_low_latency_audio">Reduce audio latency on supported devices; might increase audio glitches</string>
 

@@ -20,7 +20,10 @@ Every system NeoBandit plays, and the core that emulates it.	Κάθε σύστη
 Looking for games	Αναζήτηση παιχνιδιών
 Added to favorites	Προστέθηκε στα αγαπημένα
 Removed from favorites	Αφαιρέθηκε από τα αγαπημένα
-Desktop version	Έκδοση υπολογιστή
+Desktop UI	Περιβάλλον υπολογιστή
+Desktop UI start screen	Οθόνη έναρξης (Περιβάλλον υπολογιστή)
+Full screen UI start screen	Οθόνη έναρξης (Περιβάλλον πλήρους οθόνης)
+Your controls and every system's settings are reset too.	Επαναφέρονται επίσης ο χειρισμός και οι ρυθμίσεις κάθε συστήματος.
 Close NeoBandit	Κλείσιμο του NeoBandit
 This game isn't there any more	Αυτό το παιχνίδι δεν υπάρχει πια εκεί
 Name of %1	Όνομα για %1
@@ -406,7 +409,6 @@ Full screen UI (when a gamepad is on)	Περιβάλλον πλήρους οθό
 Add folder	Προσθήκη φακέλου
 Each system can have artwork of its own, in Filter and artwork.	Κάθε σύστημα μπορεί να έχει τη δική του εικόνα, στο Φίλτρο και εικόνες.
 Choose the folder for screenshots	Επιλέξτε τον φάκελο για στιγμιότυπα
-Screenshots folder	Φάκελος στιγμιότυπων
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Οι αποθηκεύσεις σας, σε κάθε συσκευή συνδεδεμένη με τον ίδιο λογαριασμό: τις έχει και η εφαρμογή Android. Είναι σε έναν κρυφό φάκελο του NeoBandit στο Drive σας, τον μόνο που μπορεί να δει.
 When	Πότε
 Answer Google's question in your browser.	Απαντήστε στην ερώτηση της Google στο πρόγραμμα περιήγησης.

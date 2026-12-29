@@ -1046,22 +1046,21 @@ void MainWindow::chooseGame() {
 
 void MainWindow::showSettings(SettingsPage page) {
     SettingsDialog dialog(settings, data, drive, gamepads, playingSystem, hasTouch, this);
-    if (page == SettingsPage::Controls) dialog.showControls();
-    if (page == SettingsPage::Cores) dialog.showCores();
     connect(&dialog, &SettingsDialog::themeChanged, this, &MainWindow::updateTheme);
-    auto& controls = dialog.controls();
-    connect(&controls, &ControlsPage::changed, this, &MainWindow::updateControls);
-    auto* players = new PlayersPage(settings, keyboards, gamepads);
-    controls.setPlayers(players);
-    connect(players, &PlayersPage::changed, this, &MainWindow::updateControls);
-    connect(player.get(), &Player::gamepadsChanged, players, &PlayersPage::setGamepads);
-    connect(player.get(), &Player::gamepadUsed, players, &PlayersPage::showUsed);
-    connect(&keyboards, &Keyboards::key, players, [players](const QString& id, SDL_Scancode, bool down) { if (down) players->showUsed(id); });
-    connect(&controls, &ControlsPage::listen, this, [this](const QString& gamepad) { player->listenTo(gamepad.toStdString()); });
-    connect(player.get(), &Player::gamepadPressed, &controls, &ControlsPage::gamepadPressed);
-    connect(&controls, &ControlsPage::watch, this, [this](const QString& gamepad) { player->watchGamepad(gamepad.toStdString()); });
-    connect(player.get(), &Player::gamepadState, &controls, &ControlsPage::gamepadState);
-    connect(player.get(), &Player::gamepadsChanged, &controls, &ControlsPage::setGamepads);
+    connect(&dialog, &SettingsDialog::controlsMade, this, [this](ControlsPage* controls) {
+        connect(controls, &ControlsPage::changed, this, &MainWindow::updateControls);
+        auto* players = new PlayersPage(settings, keyboards, gamepads);
+        controls->setPlayers(players);
+        connect(players, &PlayersPage::changed, this, &MainWindow::updateControls);
+        connect(player.get(), &Player::gamepadsChanged, players, &PlayersPage::setGamepads);
+        connect(player.get(), &Player::gamepadUsed, players, &PlayersPage::showUsed);
+        connect(&keyboards, &Keyboards::key, players, [players](const QString& id, SDL_Scancode, bool down) { if (down) players->showUsed(id); });
+        connect(controls, &ControlsPage::listen, this, [this](const QString& gamepad) { player->listenTo(gamepad.toStdString()); });
+        connect(player.get(), &Player::gamepadPressed, controls, &ControlsPage::gamepadPressed);
+        connect(controls, &ControlsPage::watch, this, [this](const QString& gamepad) { player->watchGamepad(gamepad.toStdString()); });
+        connect(player.get(), &Player::gamepadState, controls, &ControlsPage::gamepadState);
+        connect(player.get(), &Player::gamepadsChanged, controls, &ControlsPage::setGamepads);
+    });
     connect(&dialog, &SettingsDialog::foldersChanged, this, [this] { library.scan(folders()); updateEmptyText(); });
     connect(&dialog, &SettingsDialog::lookForGames, this, [this] { rescan(); });
     connect(&library, &Library::scanFinished, &dialog, &SettingsDialog::updateBios);
@@ -1081,6 +1080,8 @@ void MainWindow::showSettings(SettingsPage page) {
     connect(&dialog, &SettingsDialog::coreOptionChanged, this, [this](const QString& core, const QString& key, const QString& value) {
         player->setOption(core.toStdString(), {key.toStdString(), value.toStdString()});
     });
+    if (page == SettingsPage::Controls) dialog.showControls();
+    if (page == SettingsPage::Cores) dialog.showCores();
     dialog.exec();
 }
 
@@ -1470,7 +1471,7 @@ void MainWindow::hintKeys(bool withUi) {
     if (!menu.empty()) keys = keyboardGame ? "Ctrl+" + keyName(menu.back()) : keyName(menu.front());
     if (!padMenu.empty()) keys = codeName(false, padMenu.front()).toStdString() + (keys.empty() ? "" : " / ") + keys;
     if (!keys.empty()) keys += ": " + tls("Menu");
-    if (withUi) keys += (keys.empty() ? "" : "\n") + (leave.empty() ? "Alt+Enter" : keyName(leave.front())) + ": " + tls("Desktop version");
+    if (withUi) keys += (keys.empty() ? "" : "\n") + (leave.empty() ? "Alt+Enter" : keyName(leave.front())) + ": " + tls("Desktop UI");
     player->hint({"fullscreen", keys});
 }
 

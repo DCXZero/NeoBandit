@@ -23,9 +23,7 @@ import com.swordfish.lemuroid.app.shared.settings.RomsFolder
 import com.swordfish.lemuroid.app.shared.settings.StorageFrameworkPickerLauncher
 import com.swordfish.lemuroid.app.shared.settings.launchPicker
 import com.swordfish.lemuroid.app.shared.storage.FolderPickerContract
-import com.swordfish.lemuroid.app.utils.android.ComposableLifecycle
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsList
-import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
 import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
 import com.swordfish.lemuroid.app.utils.android.stringListResource
 import com.swordfish.lemuroid.lib.storage.MainFolder
@@ -96,29 +94,6 @@ private fun useMainFolder(
     return chosen
 }
 
-/** Shows the NeoBandit folder (normally in storage root) and lets the user choose it again. */
-@Composable
-fun MainFolderSetting() {
-    val context = LocalContext.current
-    var isSet by remember { mutableStateOf(MainFolder(context).isSet()) }
-    ComposableLifecycle { _, _ -> isSet = MainFolder(context).isSet() }
-    val scope = rememberCoroutineScope()
-    val picker =
-        rememberMainFolderPicker {
-            isSet = true
-            // ROMs in NeoBandit/ROMS are then read from the new folder.
-            scope.launch { if (RomsFolder.isMainLocation(context)) RomsFolder.useMainFolder(context) }
-        }
-
-    LemuroidSettingsMenuLink(
-        title = { Text(text = stringResource(R.string.main_folder_setting_title)) },
-        subtitle = {
-            Text(text = if (isSet) MainFolder.FOLDER_NAME else stringResource(R.string.main_folder_not_set))
-        },
-        onClick = picker,
-    )
-}
-
 /**
  * "Select ROMS folder": NeoBandit/ROMS or a custom folder. One entry: the selected option shows
  * where ROMs are, and choosing "Custom folder" (again) opens the folder picker.
@@ -153,6 +128,8 @@ fun RomsFolderSettings(
             }
         }
 
+    // NeoBandit/ROMS needs the NeoBandit folder, which may not have been chosen yet.
+    val mainFolderPicker = rememberMainFolderPicker { scope.launch { useMainRomsFolder(context) } }
     val isCustom = values.getOrNull(location.value) == RomsFolder.LOCATION_CUSTOM
     val customName = currentCustomFolderName?.takeIf { isCustom }
     val items =
@@ -174,8 +151,13 @@ fun RomsFolderSettings(
         itemSubtitles = listOf(MAIN_ROMS_PATH, customName),
         onItemSelected = { index, _ ->
             when (values[index]) {
-                RomsFolder.LOCATION_MAIN -> scope.launch { useMainRomsFolder(context) }
-                RomsFolder.LOCATION_CUSTOM -> StorageFrameworkPickerLauncher.pickFolder(context)
+                RomsFolder.LOCATION_MAIN -> {
+                    if (MainFolder(context).isSet()) scope.launch { useMainRomsFolder(context) } else mainFolderPicker()
+                }
+
+                RomsFolder.LOCATION_CUSTOM -> {
+                    StorageFrameworkPickerLauncher.pickFolder(context)
+                }
             }
         },
     )

@@ -41,7 +41,6 @@
     <string name="settings_bios_found">Hittad</string>
     <string name="settings_title_reset_settings">Fabriksåterställning</string>
     <string name="settings_description_reset_settings">Återställ NeoBandit till fabriksinställningarna</string>
-    <string name="settings_title_advanced_settings">Avancerade inställningar</string>
     <string name="settings_title_low_latency_audio">Föredra ljud med låg fördröjning</string>
     <string name="settings_description_low_latency_audio">Minska ljudets fördröjning på enheter som stödjer detta; kan öka ljudbuggar</string>
     <string name="settings_title_enable_rumble">Vibration</string>
@@ -196,8 +195,6 @@
     <string name="fast_forward_audio_names_lower">Lägre volym</string>
     <string name="game_menu_fast_forward_speed">Snabbspolningshastighet</string>
     <string name="settings_category_library">Bibliotek</string>
-    <string name="main_folder_not_set">Inte vald: välj var NeoBandit-mappen ska ligga</string>
-    <string name="main_folder_setting_title">NeoBandit-mappen</string>
     <string name="main_folder_card_title">Skapa NeoBandit-mappen</string>
     <string name="main_folder_card_message">Huvudmappen NeoBandit innehåller dina ROM-filer (valfritt), sparfiler och omslag.</string>
     <string name="main_folder_card_action">Skapa mapp</string>

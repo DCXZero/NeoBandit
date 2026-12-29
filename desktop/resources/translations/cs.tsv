@@ -20,7 +20,10 @@ Every system NeoBandit plays, and the core that emulates it.	Všechny systémy, 
 Looking for games	Hledání her
 Added to favorites	Přidáno do oblíbených
 Removed from favorites	Odebráno z oblíbených
-Desktop version	Verze pro počítač
+Desktop UI	Rozhraní pro počítač
+Desktop UI start screen	Úvodní obrazovka (Rozhraní pro počítač)
+Full screen UI start screen	Úvodní obrazovka (Celoobrazovkové rozhraní)
+Your controls and every system's settings are reset too.	Obnoví se také ovládání a nastavení všech systémů.
 Close NeoBandit	Zavřít NeoBandit
 This game isn't there any more	Tato hra už tam není
 Name of %1	Název: %1
@@ -406,7 +409,6 @@ Full screen UI (when a gamepad is on)	Celoobrazovkové rozhraní (když je zapnu
 Add folder	Přidat složku
 Each system can have artwork of its own, in Filter and artwork.	Každý systém může mít vlastní obrázek, ve Filtr a obrázky.
 Choose the folder for screenshots	Vyberte složku pro snímky obrazovky
-Screenshots folder	Složka snímků obrazovky
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Vaše uložené pozice na každém zařízení propojeném se stejným účtem: má je i aplikace pro Android. Jsou ve skryté složce NeoBandit na vašem Disku, jediné, kterou aplikace vidí.
 When	Kdy
 Answer Google's question in your browser.	Odpovězte na dotaz Googlu v prohlížeči.

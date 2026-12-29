@@ -34,7 +34,6 @@
     <string name="settings_bios_found">נמצא</string>
     <string name="settings_title_reset_settings">איפוס להגדרות היצרן</string>
     <string name="settings_description_reset_settings">אפס את NeoBandit להגדרות היצרן</string>
-    <string name="settings_title_advanced_settings">הגדרות מתקדמות</string>
     <string name="settings_title_low_latency_audio">תעדף שמע מופחת השהייה (Low-latency)</string>
     <string name="settings_description_low_latency_audio">הפחת השהיית שמע במכשירים נתמכים; עשוי להגביר את השיבושים בשמע</string>
     <string name="settings_title_enable_rumble">רטט</string>
@@ -145,8 +144,6 @@
     <string name="fast_forward_audio_names_lower">עוצמה נמוכה יותר</string>
     <string name="game_menu_fast_forward_speed">מהירות הרצה מהירה</string>
     <string name="settings_category_library">ספרייה</string>
-    <string name="main_folder_not_set">לא הוגדרה: יש לבחור היכן תהיה תיקיית NeoBandit</string>
-    <string name="main_folder_setting_title">תיקיית NeoBandit</string>
     <string name="main_folder_card_title">יצירת תיקיית NeoBandit</string>
     <string name="main_folder_card_message">תיקיית NeoBandit הראשית שומרת את קובצי ה-ROM שלך (אופציונלי), את השמירות ואת העטיפות.</string>
     <string name="main_folder_card_action">יצירת תיקייה</string>

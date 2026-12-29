@@ -41,7 +41,6 @@
     <string name="settings_bios_found">Gevonden</string>
     <string name="settings_title_reset_settings">Fabrieksinstellingen herstellen</string>
     <string name="settings_description_reset_settings">NeoBandit terugzetten naar fabrieksinstellingen</string>
-    <string name="settings_title_advanced_settings">Geavanceerde instellingen</string>
     <string name="settings_title_low_latency_audio">Audio met lage latentie</string>
     <string name="settings_description_low_latency_audio">Vermindert audiovertraging op ondersteunde apparaten, maar kan zorgen voor audio-glitches</string>
     <string name="settings_title_enable_rumble">Trilling</string>
@@ -197,8 +196,6 @@
     <string name="fast_forward_audio_names_lower">Zachter</string>
     <string name="game_menu_fast_forward_speed">Snelheid vooruitspoelen</string>
     <string name="settings_category_library">Bibliotheek</string>
-    <string name="main_folder_not_set">Niet ingesteld: kies waar de NeoBandit-map komt</string>
-    <string name="main_folder_setting_title">NeoBandit-map</string>
     <string name="main_folder_card_title">NeoBandit-map maken</string>
     <string name="main_folder_card_message">In de hoofdmap NeoBandit staan je ROMs (optioneel), opslagbestanden en hoesjes.</string>
     <string name="main_folder_card_action">Map maken</string>

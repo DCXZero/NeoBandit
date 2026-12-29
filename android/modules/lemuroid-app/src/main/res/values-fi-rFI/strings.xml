@@ -41,7 +41,6 @@
     <string name="settings_bios_found">Löytyi</string>
     <string name="settings_title_reset_settings">Tehdasasetusten palautus</string>
     <string name="settings_description_reset_settings">Nollaa NeoBandit tehdasasetuksiinsa</string>
-    <string name="settings_title_advanced_settings">Edistyneet asetukset</string>
     <string name="settings_title_low_latency_audio">Suosi alhaisen latenssin ääntä</string>
     <string name="settings_description_low_latency_audio">Vähentää äänilatenssia tuetuissa laitteissa; voi lisätä ääniglitches</string>
     <string name="settings_title_enable_rumble">Kelaa</string>
@@ -189,8 +188,6 @@
     <string name="fast_forward_audio_names_lower">Hiljaisempi</string>
     <string name="game_menu_fast_forward_speed">Pikakelauksen nopeus</string>
     <string name="settings_category_library">Kirjasto</string>
-    <string name="main_folder_not_set">Ei asetettu: valitse NeoBandit-kansion sijainti</string>
-    <string name="main_folder_setting_title">NeoBandit-kansio</string>
     <string name="main_folder_card_title">Luo NeoBandit-kansio</string>
     <string name="main_folder_card_message">NeoBandit-pääkansiossa säilytetään ROM-tiedostosi (valinnainen), tallennukset ja kansikuvat.</string>
     <string name="main_folder_card_action">Luo kansio</string>

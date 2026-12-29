@@ -41,7 +41,6 @@
     <string name="settings_bios_found">Funnet</string>
     <string name="settings_title_reset_settings">Fabrikkgjennoppretting</string>
     <string name="settings_description_reset_settings">Tilbakestill NeoBandit til fabrikkinnstillinger</string>
-    <string name="settings_title_advanced_settings">Avanserte innstillinger</string>
     <string name="settings_title_low_latency_audio">Foretrekk lyd med lav forsinkelse</string>
     <string name="settings_description_low_latency_audio">Reduser lydforsinkelse på støttede enheter; kan øke lydfeil</string>
     <string name="settings_title_enable_rumble">Vibrasjon</string>
@@ -195,8 +194,6 @@
     <string name="fast_forward_audio_names_lower">Lavere volum</string>
     <string name="game_menu_fast_forward_speed">Hastighet for hurtigspoling</string>
     <string name="settings_category_library">Bibliotek</string>
-    <string name="main_folder_not_set">Ikke valgt: velg hvor NeoBandit-mappen skal ligge</string>
-    <string name="main_folder_setting_title">NeoBandit-mappen</string>
     <string name="main_folder_card_title">Opprett NeoBandit-mappen</string>
     <string name="main_folder_card_message">Hovedmappen NeoBandit lagrer ROM-filene dine (valgfritt), lagrede spill og omslag.</string>
     <string name="main_folder_card_action">Opprett mappe</string>

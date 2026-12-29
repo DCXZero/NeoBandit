@@ -41,7 +41,6 @@
     <string name="settings_bios_found">已找到</string>
     <string name="settings_title_reset_settings">恢复出厂</string>
     <string name="settings_description_reset_settings">重置 NeoBandit 为出厂设置</string>
-    <string name="settings_title_advanced_settings">高级设置</string>
     <string name="settings_title_low_latency_audio">偏好低延迟音频</string>
     <string name="settings_description_low_latency_audio">在支持的设备上减少音频延迟，可能会增加音频闪烁</string>
     <string name="settings_title_enable_rumble">振动</string>
@@ -195,8 +194,6 @@
     <string name="fast_forward_audio_names_lower">降低音量</string>
     <string name="game_menu_fast_forward_speed">快进速度</string>
     <string name="settings_category_library">游戏库</string>
-    <string name="main_folder_not_set">未设置：请选择 NeoBandit 文件夹的位置</string>
-    <string name="main_folder_setting_title">NeoBandit 文件夹</string>
     <string name="main_folder_card_title">创建 NeoBandit 文件夹</string>
     <string name="main_folder_card_message">NeoBandit 主文件夹用于存放你的 ROM（可选）、存档和封面。</string>
     <string name="main_folder_card_action">创建文件夹</string>

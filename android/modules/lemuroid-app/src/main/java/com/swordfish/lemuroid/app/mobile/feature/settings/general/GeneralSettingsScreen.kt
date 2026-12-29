@@ -30,11 +30,12 @@ import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
 import com.swordfish.lemuroid.app.utils.android.stringListResource
 import com.swordfish.lemuroid.ext.feature.update.AppUpdater
 
-/** NeoBandit: how the app looks, how it starts, its updates, and the advanced settings. */
+/** NeoBandit: how the app looks, how it starts, its updates, and its reset. */
 @Composable
 fun GeneralSettingsScreen(
     modifier: Modifier = Modifier,
     navController: NavController,
+    onReset: () -> Unit,
 ) {
     val context = LocalContext.current
     val updater = remember { AppUpdater(context.applicationContext) }
@@ -88,11 +89,6 @@ fun GeneralSettingsScreen(
             LemuroidCardSettingsGroup(
                 title = { Text(text = stringResource(id = R.string.settings_category_updates)) },
             ) {
-                LemuroidSettingsMenuLink(
-                    title = { Text(text = stringResource(id = R.string.settings_title_check_updates)) },
-                    subtitle = { Text(text = stringResource(id = R.string.settings_description_check_updates)) },
-                    onClick = { AppUpdateRequests.manualCheck.tryEmit(Unit) },
-                )
                 LemuroidSettingsList(
                     state =
                         indexPreferenceState(
@@ -103,8 +99,14 @@ fun GeneralSettingsScreen(
                     title = { Text(text = stringResource(id = R.string.settings_title_update_frequency)) },
                     items = stringListResource(R.array.pref_key_update_frequency_display_names),
                 )
+                LemuroidSettingsMenuLink(
+                    title = { Text(text = stringResource(id = R.string.settings_title_check_updates)) },
+                    subtitle = { Text(text = stringResource(id = R.string.settings_description_check_updates)) },
+                    onClick = { AppUpdateRequests.manualCheck.tryEmit(Unit) },
+                )
             }
         }
+        ResetSettings(onReset)
     }
 }
 

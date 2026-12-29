@@ -59,7 +59,7 @@ std::vector<std::pair<QVariant, QString>> graphicsApis() {
 }
 
 const QStringList& bigScreenStarts() {
-    static const QStringList names = {tl("Desktop version"), tl("Full screen UI (when a gamepad is on)"), tl("Full screen UI")};
+    static const QStringList names = {tl("Desktop UI"), tl("Full screen UI (when a gamepad is on)"), tl("Full screen UI")};
     return names;
 }
 

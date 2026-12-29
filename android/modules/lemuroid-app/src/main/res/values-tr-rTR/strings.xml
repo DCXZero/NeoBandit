@@ -41,7 +41,6 @@
     <string name="settings_bios_found">Bulundu</string>
     <string name="settings_title_reset_settings">Fabrika ayarlarına sıfırla</string>
     <string name="settings_description_reset_settings">NeoBandit\'i fabrika ayarlarına sıfırla</string>
-    <string name="settings_title_advanced_settings">Gelişmiş Ayarlar</string>
     <string name="settings_title_low_latency_audio">Düşük gecikmeli sesi tercih et</string>
     <string name="settings_description_low_latency_audio">Desteklenen cihazlarda ses gecikmesini azaltır ancak ses sorunları artabilir</string>
     <string name="settings_title_enable_rumble">Titreşim</string>
@@ -196,8 +195,6 @@ $SYSTEMS.
     <string name="fast_forward_audio_names_lower">Sesi kıs</string>
     <string name="game_menu_fast_forward_speed">Hızlı ileri sarma hızı</string>
     <string name="settings_category_library">Kitaplık</string>
-    <string name="main_folder_not_set">Ayarlanmadı: NeoBandit klasörünün yerini seçin</string>
-    <string name="main_folder_setting_title">NeoBandit klasörü</string>
     <string name="main_folder_card_title">NeoBandit klasörü oluştur</string>
     <string name="main_folder_card_message">Ana NeoBandit klasörü ROM\'larınızı (isteğe bağlı), kayıtlarınızı ve kapak görsellerini saklar.</string>
     <string name="main_folder_card_action">Klasör oluştur</string>

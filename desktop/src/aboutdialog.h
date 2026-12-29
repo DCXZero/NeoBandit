@@ -6,18 +6,29 @@
 
 #include "datafolder.h"
 
+class QHBoxLayout;
+
 namespace app {
 
 /** What this app is, with its licence and credits. */
-class AboutDialog : public QDialog {
-    Q_OBJECT
-
+class AboutPage : public QWidget {
 public:
-    explicit AboutDialog(QWidget* parent);
+    AboutPage();
+
+    /** After its own, at the end of their row. */
+    void addButton(QWidget* button);
 
 private:
     void showLicense();
     void showCredits();
+
+    QHBoxLayout* bottom;
+};
+
+/** The same, in a window. */
+class AboutDialog : public QDialog {
+public:
+    explicit AboutDialog(QWidget* parent);
 };
 
 /** The app's page. */

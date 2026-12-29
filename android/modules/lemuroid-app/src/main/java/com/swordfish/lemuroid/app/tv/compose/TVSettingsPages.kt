@@ -30,8 +30,6 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
 import com.swordfish.lemuroid.app.mobile.feature.settings.about.AboutScreen
-import com.swordfish.lemuroid.app.mobile.feature.settings.advanced.AdvancedSettingsScreen
-import com.swordfish.lemuroid.app.mobile.feature.settings.advanced.AdvancedSettingsViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.artwork.ArtworkSettingsScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.bios.BiosScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.bios.BiosSettingsViewModel
@@ -200,14 +198,6 @@ internal fun SettingsPage(
 
             MainRoute.SETTINGS_SAVE_SYNC -> {
                 SaveSyncSettingsScreen(viewModel = viewModel(factory = saveSync))
-            }
-
-            MainRoute.SETTINGS_ADVANCED -> {
-                AdvancedSettingsScreen(
-                    viewModel =
-                        viewModel(factory = AdvancedSettingsViewModel.Factory(context, sources.settingsInteractor)),
-                    onReset = onClose,
-                )
             }
 
             else -> {

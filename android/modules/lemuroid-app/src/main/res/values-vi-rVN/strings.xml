@@ -39,7 +39,6 @@
     <string name="settings_bios_found">Đã có</string>
     <string name="settings_title_reset_settings">Đặt lại dữ liệu gốc</string>
     <string name="settings_description_reset_settings">Đặt lại NeoBandit về cài đặt gốc</string>
-    <string name="settings_title_advanced_settings">Cài đặt nâng cao</string>
     <string name="settings_title_low_latency_audio">Ưu tiên âm thanh độ trễ thấp</string>
     <string name="settings_description_low_latency_audio">Giảm độ trễ âm thanh ở các thiết bị được hỗ trợ; có thể làm tăng lỗi âm thanh</string>
     <string name="settings_title_enable_rumble">Rumble</string>
@@ -177,8 +176,6 @@
     <string name="fast_forward_audio_names_lower">Giảm âm lượng</string>
     <string name="game_menu_fast_forward_speed">Tốc độ tua nhanh</string>
     <string name="settings_category_library">Thư viện</string>
-    <string name="main_folder_not_set">Chưa đặt: hãy chọn nơi đặt thư mục NeoBandit</string>
-    <string name="main_folder_setting_title">Thư mục NeoBandit</string>
     <string name="main_folder_card_title">Tạo thư mục NeoBandit</string>
     <string name="main_folder_card_message">Thư mục NeoBandit chính chứa ROM (không bắt buộc), dữ liệu lưu và ảnh bìa của bạn.</string>
     <string name="main_folder_card_action">Tạo thư mục</string>

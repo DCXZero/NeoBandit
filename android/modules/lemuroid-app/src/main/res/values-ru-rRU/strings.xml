@@ -41,7 +41,6 @@
     <string name="settings_bios_found">Найден</string>
     <string name="settings_title_reset_settings">Сбросить настройки</string>
     <string name="settings_description_reset_settings">Сброс настроек NeoBandit к начальным значениям</string>
-    <string name="settings_title_advanced_settings">Дополнительные настройки</string>
     <string name="settings_title_low_latency_audio">Звук с низкой задержкой</string>
     <string name="settings_description_low_latency_audio">Снижает задержку звука на поддерживаемых устройствах; может увеличить искажения звука</string>
     <string name="settings_title_enable_rumble">Вибрация</string>
@@ -197,8 +196,6 @@
     <string name="fast_forward_audio_names_lower">Тише</string>
     <string name="game_menu_fast_forward_speed">Скорость ускорения</string>
     <string name="settings_category_library">Библиотека</string>
-    <string name="main_folder_not_set">Не задана: выберите, где будет папка NeoBandit</string>
-    <string name="main_folder_setting_title">Папка NeoBandit</string>
     <string name="main_folder_card_title">Создать папку NeoBandit</string>
     <string name="main_folder_card_message">В основной папке NeoBandit хранятся ваши ROM (необязательно), сохранения и обложки.</string>
     <string name="main_folder_card_action">Создать папку</string>

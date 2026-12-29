@@ -56,8 +56,6 @@ import com.swordfish.lemuroid.app.mobile.feature.home.HomeViewModel
 import com.swordfish.lemuroid.app.mobile.feature.search.SearchScreen
 import com.swordfish.lemuroid.app.mobile.feature.search.SearchViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.about.AboutScreen
-import com.swordfish.lemuroid.app.mobile.feature.settings.advanced.AdvancedSettingsScreen
-import com.swordfish.lemuroid.app.mobile.feature.settings.advanced.AdvancedSettingsViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.artwork.ArtworkSettingsScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.bios.BiosScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.bios.BiosSettingsViewModel
@@ -397,7 +395,15 @@ class MainActivity :
                         )
                     }
                     composable(MainRoute.SETTINGS_GENERAL) {
-                        GeneralSettingsScreen(modifier = Modifier.padding(padding), navController = navController)
+                        GeneralSettingsScreen(
+                            modifier = Modifier.padding(padding),
+                            navController = navController,
+                            onReset = {
+                                settingsInteractor.resetAllSettings()
+                                // Its rows still show the old ones.
+                                navController.popBackStack()
+                            },
+                        )
                     }
                     composable(MainRoute.SETTINGS_LIBRARY) {
                         LibrarySettingsScreen(
@@ -425,20 +431,6 @@ class MainActivity :
                     }
                     composable(MainRoute.SETTINGS_CONTROLS) {
                         ControlsSettingsScreen(modifier = Modifier.padding(padding), navController = navController)
-                    }
-                    composable(MainRoute.SETTINGS_ADVANCED) {
-                        AdvancedSettingsScreen(
-                            modifier = Modifier.padding(padding),
-                            viewModel =
-                                viewModel(
-                                    factory =
-                                        AdvancedSettingsViewModel.Factory(
-                                            applicationContext,
-                                            settingsInteractor,
-                                        ),
-                                ),
-                            onReset = { navController.popBackStack() },
-                        )
                     }
                     composable(MainRoute.SETTINGS_ABOUT) {
                         AboutScreen(modifier = Modifier.padding(padding))

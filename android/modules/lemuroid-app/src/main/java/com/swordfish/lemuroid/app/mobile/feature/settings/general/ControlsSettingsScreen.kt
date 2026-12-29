@@ -31,7 +31,7 @@ fun ControlsSettingsScreen(
 ) {
     LemuroidSettingsPage(modifier = modifier) {
         LemuroidCardSettingsGroup(
-            title = { Text(text = stringResource(id = R.string.settings_category_general)) },
+            title = { Text(text = stringResource(id = R.string.core_settings_category_controllers)) },
         ) {
             LemuroidSettingsMenuLink(
                 title = { Text(text = stringResource(id = R.string.settings_title_gamepad_settings)) },

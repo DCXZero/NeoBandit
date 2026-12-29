@@ -20,7 +20,10 @@ Every system NeoBandit plays, and the core that emulates it.	Alle systemer NeoBa
 Looking for games	Leter etter spill
 Added to favorites	Lagt til i favoritter
 Removed from favorites	Fjernet fra favoritter
-Desktop version	Skrivebordsversjon
+Desktop UI	Skrivebordsvisning
+Desktop UI start screen	Startskjerm (Skrivebordsvisning)
+Full screen UI start screen	Startskjerm (Fullskjermvisning)
+Your controls and every system's settings are reset too.	Kontrollene og innstillingene for alle systemer tilbakestilles også.
 Close NeoBandit	Lukk NeoBandit
 This game isn't there any more	Dette spillet er ikke der lenger
 Name of %1	Navn på %1
@@ -406,7 +409,6 @@ Full screen UI (when a gamepad is on)	Fullskjermvisning (når en håndkontroll e
 Add folder	Legg til mappe
 Each system can have artwork of its own, in Filter and artwork.	Hvert system kan ha sitt eget bilde, i Filter og bilder.
 Choose the folder for screenshots	Velg mappen for skjermbilder
-Screenshots folder	Mappe for skjermbilder
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Lagringene dine, på alle enheter som er koblet til samme konto: Android-appen har dem også. De er i en skjult NeoBandit-mappe i Disken din, den eneste den kan se.
 When	Når
 Answer Google's question in your browser.	Svar på spørsmålet fra Google i nettleseren.

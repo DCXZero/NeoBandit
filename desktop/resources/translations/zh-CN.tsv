@@ -20,7 +20,10 @@ Every system NeoBandit plays, and the core that emulates it.	NeoBandit 能运行
 Looking for games	正在查找游戏
 Added to favorites	已添加到收藏
 Removed from favorites	已从收藏中移除
-Desktop version	桌面版
+Desktop UI	桌面界面
+Desktop UI start screen	启动界面（桌面界面）
+Full screen UI start screen	启动界面（全屏界面）
+Your controls and every system's settings are reset too.	控制和所有机种的设置也会重置。
 Close NeoBandit	关闭 NeoBandit
 This game isn't there any more	这个游戏已经不在那里了
 Name of %1	%1 的名称
@@ -406,7 +409,6 @@ Full screen UI (when a gamepad is on)	全屏界面（手柄开启时）
 Add folder	添加文件夹
 Each system can have artwork of its own, in Filter and artwork.	可在“滤镜和图片”中为每个机种单独设置图片。
 Choose the folder for screenshots	选择截图文件夹
-Screenshots folder	截图文件夹
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	在关联同一账号的每台设备上使用你的存档，Android 应用中也有。它们存放在云端硬盘中 NeoBandit 的隐藏文件夹里，它只能看到这个文件夹。
 When	时机
 Answer Google's question in your browser.	请在浏览器中回答 Google 的问题。

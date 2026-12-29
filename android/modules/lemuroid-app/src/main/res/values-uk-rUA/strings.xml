@@ -41,7 +41,6 @@
     <string name="settings_bios_found">Знайдено</string>
     <string name="settings_title_reset_settings">Відновлення заводських налаштувань</string>
     <string name="settings_description_reset_settings">Скинути Лемуроїд до заводських налаштувань</string>
-    <string name="settings_title_advanced_settings">Додаткові параметри</string>
     <string name="settings_title_low_latency_audio">Надавати перевагу звуку з низькою затримкою</string>
     <string name="settings_description_low_latency_audio">Зменшення затримки аудіо на підтримуваних пристроях; може збільшити збої аудіо</string>
     <string name="settings_title_enable_rumble">Вібрація</string>
@@ -195,8 +194,6 @@
     <string name="fast_forward_audio_names_lower">Тихіше</string>
     <string name="game_menu_fast_forward_speed">Швидкість прискорення</string>
     <string name="settings_category_library">Бібліотека</string>
-    <string name="main_folder_not_set">Не задано: виберіть, де буде папка NeoBandit</string>
-    <string name="main_folder_setting_title">Папка NeoBandit</string>
     <string name="main_folder_card_title">Створити папку NeoBandit</string>
     <string name="main_folder_card_message">В основній папці NeoBandit зберігаються ваші ROM (необов’язково), збереження й обкладинки.</string>
     <string name="main_folder_card_action">Створити папку</string>

@@ -20,7 +20,10 @@ Every system NeoBandit plays, and the core that emulates it.	NeoBandit에서 실
 Looking for games	게임 찾는 중
 Added to favorites	즐겨찾기에 추가됨
 Removed from favorites	즐겨찾기에서 제거됨
-Desktop version	데스크톱 버전
+Desktop UI	데스크톱 인터페이스
+Desktop UI start screen	시작 화면 (데스크톱 인터페이스)
+Full screen UI start screen	시작 화면 (전체 화면 인터페이스)
+Your controls and every system's settings are reset too.	컨트롤과 모든 기종의 설정도 초기화됩니다.
 Close NeoBandit	NeoBandit 닫기
 This game isn't there any more	이 게임은 더 이상 그곳에 없습니다
 Name of %1	%1의 이름
@@ -406,7 +409,6 @@ Full screen UI (when a gamepad is on)	전체 화면 인터페이스 (컨트롤�
 Add folder	폴더 추가
 Each system can have artwork of its own, in Filter and artwork.	필터와 아트워크에서 기종마다 다른 아트워크를 쓸 수 있습니다.
 Choose the folder for screenshots	스크린샷 폴더 선택
-Screenshots folder	스크린샷 폴더
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	같은 계정에 연결된 모든 기기에서 세이브를 사용하며, Android 앱에도 있습니다. Drive의 숨겨진 NeoBandit 폴더에 있으며, 앱은 그 폴더만 볼 수 있습니다.
 When	시점
 Answer Google's question in your browser.	브라우저에서 Google의 질문에 답하세요.

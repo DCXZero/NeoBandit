@@ -20,7 +20,10 @@ Every system NeoBandit plays, and the core that emulates it.	Kaikki NeoBanditin 
 Looking for games	Etsitään pelejä
 Added to favorites	Lisätty suosikkeihin
 Removed from favorites	Poistettu suosikeista
-Desktop version	Työpöytäversio
+Desktop UI	Työpöytäkäyttöliittymä
+Desktop UI start screen	Aloitusnäkymä (Työpöytäkäyttöliittymä)
+Full screen UI start screen	Aloitusnäkymä (Koko näytön käyttöliittymä)
+Your controls and every system's settings are reset too.	Myös ohjaimet ja kaikkien järjestelmien asetukset palautetaan.
 Close NeoBandit	Sulje NeoBandit
 This game isn't there any more	Tämä peli ei ole enää siellä
 Name of %1	Nimi: %1
@@ -406,7 +409,6 @@ Full screen UI (when a gamepad is on)	Koko näytön käyttöliittymä (kun ohjai
 Add folder	Lisää kansio
 Each system can have artwork of its own, in Filter and artwork.	Jokaisella järjestelmällä voi olla oma kuvansa kohdassa Suodatin ja kuvat.
 Choose the folder for screenshots	Valitse kansio kuvakaappauksille
-Screenshots folder	Kuvakaappauskansio
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	Tallennuksesi jokaisella laitteella, joka on linkitetty samaan tiliin: myös Android-sovelluksella on ne. Ne ovat Drivesi piilotetussa NeoBandit-kansiossa, ainoassa jonka se näkee.
 When	Milloin
 Answer Google's question in your browser.	Vastaa Googlen kysymykseen selaimessasi.

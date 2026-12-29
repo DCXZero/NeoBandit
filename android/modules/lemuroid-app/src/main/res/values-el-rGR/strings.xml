@@ -41,7 +41,6 @@
     <string name="settings_bios_found">Βρέθηκε</string>
     <string name="settings_title_reset_settings">Επαναφορά εργοστασιακών ρυθμίσεων</string>
     <string name="settings_description_reset_settings">Επαναφορά του NeoBandit στις εργοστασιακές του ρυθμίσεις</string>
-    <string name="settings_title_advanced_settings">Σύνθετες ρυθμίσεις</string>
     <string name="settings_title_low_latency_audio">Προτιμήστε low-latency ήχο</string>
     <string name="settings_description_low_latency_audio">Μείωση καθυστέρησης ήχου σε υποστηριζόμενες συσκευές; μπορεί να αυξήσει τα glitches στον ήχο</string>
     <string name="settings_title_enable_rumble">Δόνηση</string>
@@ -195,8 +194,6 @@
     <string name="fast_forward_audio_names_lower">Χαμηλότερη ένταση</string>
     <string name="game_menu_fast_forward_speed">Ταχύτητα γρήγορης προώθησης</string>
     <string name="settings_category_library">Βιβλιοθήκη</string>
-    <string name="main_folder_not_set">Δεν έχει οριστεί: επιλέξτε πού θα είναι ο φάκελος NeoBandit</string>
-    <string name="main_folder_setting_title">Φάκελος NeoBandit</string>
     <string name="main_folder_card_title">Δημιουργία φακέλου NeoBandit</string>
     <string name="main_folder_card_message">Ο κύριος φάκελος NeoBandit περιέχει τα ROM σας (προαιρετικά), τις αποθηκεύσεις και τα εξώφυλλα.</string>
     <string name="main_folder_card_action">Δημιουργία φακέλου</string>

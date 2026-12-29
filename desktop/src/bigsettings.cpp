@@ -115,14 +115,11 @@ BigScreen::Page BigScreen::generalPage(Surface on) {
     page.rows.push_back(heading(tl("When the app starts")));
     page.rows.push_back(choice(on, tl("Start in"), {{0, bigScreenStarts()[0]}, {1, bigScreenStarts()[1]}, {2, bigScreenStarts()[2]}}, settings.startBigScreen(),
                                [this](const QVariant& when) { window.settings.setStartBigScreen(when.toInt()); }));
-    page.rows.push_back(choice(on, tl("Start screen"), {{0, tl("Home")}, {1, tl("All games")}, {2, tl("Favorites")}, {3, tl("Systems")}}, settings.bigScreenTab(),
+    page.rows.push_back(choice(on, tl("Desktop UI start screen"), {{0, tl("All games")}, {1, tl("Favorites")}, {2, tl("Recent")}, {3, tl("Most played")}, {4, tl("Discover")}}, settings.startScreen(),
+                               [this](const QVariant& kind) { window.settings.setStartScreen(kind.toInt()); }));
+    page.rows.push_back(choice(on, tl("Full screen UI start screen"), {{0, tl("Home")}, {1, tl("All games")}, {2, tl("Favorites")}, {3, tl("Systems")}}, settings.bigScreenTab(),
                                [this](const QVariant& tab) { window.settings.setBigScreenTab(tab.toInt()); }));
     page.rows.push_back(toggle(on, tl("Open last game on launch"), settings.openLastGame(), [this](bool now) { window.settings.setOpenLastGame(now); }));
-
-    page.rows.push_back(heading(tl("Desktop version")));
-    page.rows.push_back(choice(on, tl("Start screen"), {{0, tl("All games")}, {1, tl("Favorites")}, {2, tl("Recent")}, {3, tl("Most played")}, {4, tl("Discover")}}, settings.startScreen(),
-                               [this](const QVariant& kind) { window.settings.setStartScreen(kind.toInt()); }));
-    page.rows.push_back(toggle(on, tl("Start games in full screen"), settings.startFullscreen(), [this](bool now) { window.settings.setStartFullscreen(now); }));
 
     page.rows.push_back(heading(tl("Screenshots")));
     const auto setScreenshots = [this, on](const QString& folder) {
@@ -152,6 +149,7 @@ BigScreen::Page BigScreen::generalPage(Surface on) {
     });
     reset.danger = true;
     page.rows.push_back(std::move(reset));
+    page.rows.push_back(note(tl("Your controls and every system's settings are reset too."), true));
     return page;
 }
 
@@ -192,14 +190,13 @@ BigScreen::Page BigScreen::libraryPage(Surface on) {
         toast(tl("Looking for games..."));
     }));
     page.rows.push_back(action(tl("Rebuild the library"), [this] { window.rebuildLibrary(); }));
-    page.rows.push_back(action(tl("Open the &NeoBandit folder").remove('&'), [this] { openPath(QString::fromStdString(window.data.root())); }));
     page.rows.push_back(note(tl("Games in %1, and in folders inside these, are found too. Those in a folder named after their system (\"PSX\", \"Dreamcast\", \"FBNeo\"...) are always recognized.").arg(native(window.data.roms()))));
 
     auto bios = link("BIOS", [this, on] { open(on, [this] { return biosPage(); }); });
     bios.detail = text("settings_description_display_bios_info").toStdString();
     page.rows.push_back(std::move(bios));
 
-    page.rows.push_back(heading(tl("Download resources")));
+    page.rows.push_back(heading(tl("Downloads")));
     page.rows.push_back(action(tl("Download all artwork"), [this] {
         window.covers.downloadAll(window.library.games());
         toast(tl("Downloading artwork..."));
@@ -244,6 +241,7 @@ BigScreen::Page BigScreen::videoPage(Surface on) {
     for (const auto& [id, name] : videoFilters()) filters.emplace_back(id, name);
     for (int i = 0; i < int(hdQualities().size()); i++) qualities.emplace_back(i, hdQualities()[i]);
     page.rows.push_back(choice(on, tl("Video filter"), filters, settings.filter(), change([](Settings& to, const QVariant& id) { to.setFilter(id.toString()); })));
+    page.rows.push_back(link(tl("Video filter per system"), [this, on] { open(on, [this, on] { return systemFiltersPage(on); }); }));
     page.rows.push_back(caution(text("video_filter_warning")));
     page.rows.push_back(choice(on, tl("HD mode quality"), qualities, settings.hdQuality(), change([](Settings& to, const QVariant& quality) { to.setHdQuality(quality.toInt()); })));
     auto immersive = toggle(on, text("settings_title_immersive_mode"), settings.immersive(), [this](bool now) {
@@ -252,7 +250,6 @@ BigScreen::Page BigScreen::videoPage(Surface on) {
     });
     immersive.detail = text("settings_description_immersive_mode").toStdString();
     page.rows.push_back(std::move(immersive));
-    page.rows.push_back(link(tl("Video filter per system"), [this, on] { open(on, [this, on] { return systemFiltersPage(on); }); }));
 
     page.rows.push_back(heading(tl("Frame rate")));
     for (const int fps : maxFpsChoices()) limits.emplace_back(fps, maxFpsName(fps));
@@ -324,6 +321,7 @@ BigScreen::Page BigScreen::gamesPage(Surface on) {
     auto lower = slider(tl("Fast-forward volume"), settings.fastForwardVolume(), change([](Settings& to, int volume) { to.setFastForwardVolume(volume); }));
     lower.disabled = settings.fastForwardSound() != "lower";
     page.rows.push_back(std::move(lower));
+    page.rows.push_back(heading(text("about_cores")));
     page.rows.push_back(link(tl("Core settings"), [this, on] {
         open(on, [this, on] {
             auto page = systemsPage(tl("Core settings"), on, [this](const auto& system, Surface where) { return corePage(system, where); });
@@ -334,6 +332,7 @@ BigScreen::Page BigScreen::gamesPage(Surface on) {
         });
     }));
     page.rows.push_back(heading(tl("Window")));
+    page.rows.push_back(toggle(on, tl("Start games in full screen"), settings.startFullscreen(), change([](Settings& to, bool now) { to.setStartFullscreen(now); })));
     page.rows.push_back(toggle(on, tl("Pause on focus loss"), settings.pauseInBackground(), change([](Settings& to, bool now) { to.setPauseInBackground(now); })));
     return page;
 }

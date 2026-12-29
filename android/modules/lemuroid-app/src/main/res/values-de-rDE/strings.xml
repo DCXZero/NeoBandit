@@ -41,7 +41,6 @@
     <string name="settings_bios_found">Gefunden</string>
     <string name="settings_title_reset_settings">Auf Werkseinstellungen zurücksetzen</string>
     <string name="settings_description_reset_settings">NeoBandit auf Werkseinstellungen zurücksetzen</string>
-    <string name="settings_title_advanced_settings">Erweiterte Einstellungen</string>
     <string name="settings_title_low_latency_audio">Bevorzuge latenzarmen Ton</string>
     <string name="settings_description_low_latency_audio">Reduziert die Audio-Latenz auf unterstützten Geräten; erhöht möglicherweise Audiofehler</string>
     <string name="settings_title_enable_rumble">Rumble</string>
@@ -195,8 +194,6 @@
     <string name="fast_forward_audio_names_lower">Leiser</string>
     <string name="game_menu_fast_forward_speed">Vorspul-Geschwindigkeit</string>
     <string name="settings_category_library">Bibliothek</string>
-    <string name="main_folder_not_set">Nicht festgelegt: wähle, wo der NeoBandit-Ordner liegen soll</string>
-    <string name="main_folder_setting_title">NeoBandit-Ordner</string>
     <string name="main_folder_card_title">NeoBandit-Ordner erstellen</string>
     <string name="main_folder_card_message">Im NeoBandit-Hauptordner liegen deine ROMs (optional), Spielstände und Cover.</string>
     <string name="main_folder_card_action">Ordner erstellen</string>

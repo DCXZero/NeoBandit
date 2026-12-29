@@ -34,8 +34,6 @@
     <string name="fast_forward_audio_names_lower">Sagter</string>
     <string name="game_menu_fast_forward_speed">Spoed van vinnig vorentoe</string>
     <string name="settings_category_library">Biblioteek</string>
-    <string name="main_folder_not_set">Nie gestel nie: kies waar die NeoBandit-vouer moet wees</string>
-    <string name="main_folder_setting_title">NeoBandit-vouer</string>
     <string name="main_folder_card_title">Skep die NeoBandit-vouer</string>
     <string name="main_folder_card_message">Die hoof-NeoBandit-vouer bevat jou ROM\'s (opsioneel), gestoorde speletjies en omslae.</string>
     <string name="main_folder_card_action">Skep vouer</string>
@@ -182,7 +180,6 @@
     <string name="settings_bios_found">Gevind</string>
     <string name="settings_title_reset_settings">Fabrieksterugstelling</string>
     <string name="settings_description_reset_settings">Stel NeoBandit terug na sy fabrieksinstellings</string>
-    <string name="settings_title_advanced_settings">Gevorderde instellings</string>
     <string name="settings_title_low_latency_audio">Verkies lae-latensie-klank</string>
     <string name="settings_description_low_latency_audio">Verminder klankvertraging op ondersteunde toestelle; kan meer klankfoute veroorsaak</string>
     <string name="settings_title_enable_rumble">Vibrasie</string>

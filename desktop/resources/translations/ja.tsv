@@ -20,7 +20,10 @@ Every system NeoBandit plays, and the core that emulates it.	NeoBandit で遊べ
 Looking for games	ゲームを検索中
 Added to favorites	お気に入りに追加しました
 Removed from favorites	お気に入りから削除しました
-Desktop version	デスクトップ版
+Desktop UI	デスクトップインターフェース
+Desktop UI start screen	起動時の画面（デスクトップインターフェース）
+Full screen UI start screen	起動時の画面（全画面インターフェース）
+Your controls and every system's settings are reset too.	操作とすべての機種の設定もリセットされます。
 Close NeoBandit	NeoBandit を終了
 This game isn't there any more	このゲームはもうそこにありません
 Name of %1	%1 の名前
@@ -406,7 +409,6 @@ Full screen UI (when a gamepad is on)	全画面インターフェース（コン
 Add folder	フォルダを追加
 Each system can have artwork of its own, in Filter and artwork.	フィルターとアートワークで、機種ごとに変えられます。
 Choose the folder for screenshots	スクリーンショットのフォルダを選択
-Screenshots folder	スクリーンショットのフォルダ
 Your saves, on every device linked to the same account: the Android app has them too. They are in a hidden folder of NeoBandit's in your Drive, the only one it can see.	同じアカウントにリンクしたすべての端末でセーブを使えます（Android アプリも同じ）。ドライブ内の NeoBandit の隠しフォルダにあり、アプリが見られるのはそこだけです。
 When	タイミング
 Answer Google's question in your browser.	ブラウザで Google の質問に答えてください。

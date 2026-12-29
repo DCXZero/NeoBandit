@@ -41,7 +41,6 @@
     <string name="settings_bios_found">Пронађен</string>
     <string name="settings_title_reset_settings">Фабричко ресетовање</string>
     <string name="settings_description_reset_settings">Ресетуј NeoBandit на фабричка подешавања</string>
-    <string name="settings_title_advanced_settings">Напредна подешавања</string>
     <string name="settings_title_low_latency_audio">Преферирај звук ниске латенције</string>
     <string name="settings_description_low_latency_audio">Смањи звучну латенцију на подржаним уређајима; може повећати звучне кварове</string>
     <string name="settings_title_enable_rumble">Тутњава</string>
@@ -195,8 +194,6 @@
     <string name="fast_forward_audio_names_lower">Тише</string>
     <string name="game_menu_fast_forward_speed">Брзина убрзавања</string>
     <string name="settings_category_library">Библиотека</string>
-    <string name="main_folder_not_set">Није подешено: изаберите где ће бити фасцикла NeoBandit</string>
-    <string name="main_folder_setting_title">Фасцикла NeoBandit</string>
     <string name="main_folder_card_title">Направи фасциклу NeoBandit</string>
     <string name="main_folder_card_message">Главна фасцикла NeoBandit чува ваше ROM-ове (опционо), сачуване игре и омоте.</string>
     <string name="main_folder_card_action">Направи фасциклу</string>

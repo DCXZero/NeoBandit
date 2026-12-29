@@ -41,7 +41,6 @@
     <string name="settings_bios_found">Găsit</string>
     <string name="settings_title_reset_settings">Resetare la valorile din fabrică</string>
     <string name="settings_description_reset_settings">Resetați NeoBandit la setările sale din fabrică</string>
-    <string name="settings_title_advanced_settings">Setări avansate</string>
     <string name="settings_title_low_latency_audio">Preferă audio cu latență mică</string>
     <string name="settings_description_low_latency_audio">Reduceți latența audio pe dispozitivele acceptate; poate crește numărul de glitch-uri</string>
     <string name="settings_title_enable_rumble">Vibrație de Controler</string>
@@ -183,8 +182,6 @@
     <string name="fast_forward_audio_names_lower">Volum redus</string>
     <string name="game_menu_fast_forward_speed">Viteza derulării rapide</string>
     <string name="settings_category_library">Bibliotecă</string>
-    <string name="main_folder_not_set">Nesetat: alege unde va fi dosarul NeoBandit</string>
-    <string name="main_folder_setting_title">Dosarul NeoBandit</string>
     <string name="main_folder_card_title">Creează dosarul NeoBandit</string>
     <string name="main_folder_card_message">Dosarul principal NeoBandit păstrează ROM-urile tale (opțional), salvările și coperțile.</string>
     <string name="main_folder_card_action">Creează dosarul</string>

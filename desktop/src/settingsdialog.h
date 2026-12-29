@@ -18,6 +18,7 @@ class QCheckBox;
 class QComboBox;
 class QListWidget;
 class QPushButton;
+class QStackedWidget;
 class QTreeWidget;
 class QVBoxLayout;
 
@@ -34,7 +35,6 @@ public:
     SettingsDialog(Settings& settings, const DataFolder& data, Drive& drive, const std::vector<Controls::Gamepad>& gamepads,
                    const lemuroid::catalog::GameSystem* playing, bool hasTouch, QWidget* parent);
 
-    ControlsPage& controls() { return *controlsPage; }
     /** Goes to their page. */
     void showControls();
     void showCores();
@@ -44,6 +44,8 @@ public:
     void changeEvent(QEvent* event) override;
 
 signals:
+    /** Before it's shown. */
+    void controlsMade(ControlsPage* controls);
     void foldersChanged();
     void lookForGames();
     void coversChanged();
@@ -63,9 +65,11 @@ signals:
     void coreOptionChanged(const QString& coreId, const QString& key, const QString& value);
 
 private:
+    void openPage(int row);
     QWidget* generalPage();
     QWidget* libraryPage();
     QWidget* gamesPage();
+    QWidget* controlsPage();
     QWidget* rumblePage();
     QWidget* touchPage();
     QWidget* videoPage();
@@ -73,6 +77,7 @@ private:
     QWidget* coresPage();
     QWidget* biosPage();
     QWidget* drivePage();
+    QWidget* aboutPage();
     QWidget* percentage(int value, const std::function<void(int)>& change);
     QComboBox* choice(const std::vector<std::pair<QVariant, QString>>& all, const QVariant& now, const std::function<void(const QVariant&)>& change);
     QComboBox* graphicsCardChoice();
@@ -82,12 +87,15 @@ private:
     /** Its core's settings as they came. */
     void resetSystem(const lemuroid::catalog::GameSystem& system);
 
+    QStackedWidget* pages;
+    /** What makes each page, until it's opened. */
+    std::vector<QWidget* (SettingsDialog::*)()> unmade;
     Settings& settings;
     QTreeWidget* biosTree = nullptr;
     QPushButton* biosRefresh = nullptr;
     const DataFolder& data;
     Drive& drive;
-    ControlsPage* controlsPage;
+    const std::vector<Controls::Gamepad>& gamepads;
     /** Of the game that is open, or null. */
     const lemuroid::catalog::GameSystem* playing;
     /** The computer has a touch screen. */

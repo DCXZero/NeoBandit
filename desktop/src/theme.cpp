@@ -216,6 +216,7 @@ const char* const STYLE = R"(
 
     QPushButton { background: transparent; border: 1px solid transparent; padding: 6px 14px; }
     QPushButton:disabled { color: @disabled; }
+    QPushButton#danger { color: @danger; }
     QPushButton#code { padding: 0 8px; min-height: 34px; }
     QDialogButtonBox { dialogbuttonbox-buttons-have-icons: 0; }
     QCheckBox { spacing: 8px; }
@@ -261,6 +262,7 @@ QString styleOf(const Colors& c, bool dark) {
     QString style = STYLE;
     for (const auto& [name, color] : names) style.replace(name, QColor::fromRgb(color).name());
     style.replace("@warning", QColor::fromRgb(warningColors().text).name());
+    style.replace("@danger", QColor::fromRgb(warningColors().icon).name());
     style.replace("@caution", QColor::fromRgb(warningColors(true).text).name());
     return style.replace("@check", dark ? "check-dark" : "check-light");
 }

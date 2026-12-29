@@ -31,7 +31,6 @@
     <string name="settings_bios_optional">Opcional</string>
     <string name="settings_bios_found">Trobat</string>
     <string name="settings_title_reset_settings">Restabliment de fàbrica</string>
-    <string name="settings_title_advanced_settings">Configuració avançada</string>
     <string name="settings_title_enable_rumble">Vibració</string>
     <string name="reset_settings_warning_message_title">Estàs segur?</string>
     <string name="settings_title_save_sync">Desats al núvol</string>
@@ -102,8 +101,6 @@
     <string name="fast_forward_audio_names_lower">Volum més baix</string>
     <string name="game_menu_fast_forward_speed">Velocitat d\'avançament ràpid</string>
     <string name="settings_category_library">Biblioteca</string>
-    <string name="main_folder_not_set">No definida: tria on va la carpeta NeoBandit</string>
-    <string name="main_folder_setting_title">Carpeta NeoBandit</string>
     <string name="main_folder_card_title">Crea la carpeta NeoBandit</string>
     <string name="main_folder_card_message">La carpeta principal NeoBandit desa les teves ROM (opcional), partides desades i caràtules.</string>
     <string name="main_folder_card_action">Crea la carpeta</string>
