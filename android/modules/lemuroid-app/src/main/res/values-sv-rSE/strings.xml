@@ -35,8 +35,10 @@
     <string name="settings_gamepad_reset_bindings_message">Återställ alla kontrollertilldelningar till standard?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Visa upptäckta och supporterade BIOS-filer</string>
-    <string name="settings_bios_category_detected">Upptäckta</string>
-    <string name="settings_bios_category_not_detected">Supporterade</string>
+    <string name="settings_bios_required">Krävs</string>
+    <string name="settings_bios_recommended">Rekommenderas</string>
+    <string name="settings_bios_optional">Valfri</string>
+    <string name="settings_bios_found">Hittad</string>
     <string name="settings_title_reset_settings">Fabriksåterställning</string>
     <string name="settings_description_reset_settings">Återställ NeoBandit till fabriksinställningarna</string>
     <string name="settings_title_advanced_settings">Avancerade inställningar</string>

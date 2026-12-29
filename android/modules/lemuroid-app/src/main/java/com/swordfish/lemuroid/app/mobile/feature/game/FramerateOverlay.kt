@@ -2,6 +2,7 @@ package com.swordfish.lemuroid.app.mobile.feature.game
 
 import android.os.SystemClock
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -40,7 +41,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.game.BaseGameScreenViewModel
 import com.swordfish.lemuroid.app.shared.game.PerformanceStats
@@ -54,8 +54,8 @@ import kotlin.math.roundToInt
  * second (lower in 30 fps mode and fast-forward) and the game's speed in percent (frames the core runs
  * per second against its normal framerate). Detailed adds CPU, GPU, RAM, temperatures and thermal
  * throttling from [PerformanceStats], as a table: dim labels, bright values; values the device doesn't
- * let apps read show a greyed NA. Values are coloured: yellow and red when high (or a slow game), green
- * at full speed. Updated once a second. Settings > Video and Sound > Show FPS.
+ * let apps read show a greyed NA. Values are coloured: yellow, orange and red when high (or a slow game), green
+ * at full speed and when cool. Updated once a second. Settings > Video and Sound > Show FPS.
  */
 @Composable
 internal fun FramerateCounter(
@@ -98,7 +98,7 @@ internal fun FramerateCounter(
     val (screenFps, speedPercent) = fps ?: return
     val textStyle =
         MaterialTheme.typography.labelSmall.copy(
-            color = Color.White,
+            color = WHITE,
             // Digits of one width: values don't jitter as they change.
             fontFeatureSettings = "tnum",
         )
@@ -108,7 +108,8 @@ internal fun FramerateCounter(
     ) {
         val panel =
             Modifier
-                .background(PANEL_COLOR, RoundedCornerShape(6.dp))
+                .background(PANEL_COLOR, PANEL_SHAPE)
+                .border(1.dp, PANEL_EDGE, PANEL_SHAPE)
                 .padding(horizontal = 8.dp, vertical = 5.dp)
         val columns = rememberColumns(textStyle)
         Column(modifier = panel.width(IntrinsicSize.Max)) {
@@ -173,7 +174,7 @@ private fun DeviceRows(
     fun AnnotatedString.Builder.number(
         value: Float?,
         unit: String,
-        color: Color = Color.White,
+        color: Color = WHITE,
         prefix: String = "",
     ) {
         if (value == null) {
@@ -297,23 +298,29 @@ private fun speedColor(percent: Int) =
 
 private fun usageColor(percent: Float?) =
     when {
-        percent == null || percent < 75f -> Color.White
+        percent == null || percent < 75f -> WHITE
         percent < 90f -> YELLOW
         else -> RED
     }
 
 private fun temperatureColor(celsius: Float?) =
     when {
-        celsius == null || celsius < 60f -> Color.White
-        celsius < 75f -> YELLOW
+        celsius == null || celsius < 60f -> GREEN
+        celsius < 70f -> YELLOW
+        celsius < 80f -> ORANGE
         else -> RED
     }
 
-// As on desktop: nearly black, and 10% of the game.
-private val PANEL_COLOR = Color(0xE6121214)
-private val GREEN = Color(0xFF30D158)
-private val YELLOW = Color(0xFFFFD60A)
-private val RED = Color(0xFFFF453A)
-private val LABEL = SpanStyle(color = Color.White.copy(alpha = 0.6f))
-private val GREYED = SpanStyle(color = Color.White.copy(alpha = 0.4f))
-private val UNIT = SpanStyle(color = Color.White.copy(alpha = 0.6f), fontSize = 0.8.em)
+// As on desktop (Player::fpsText and overlay.cpp), all Tailwind CSS's: neutral-950 with 10% of the game, an edge
+// that keeps it apart from a dark one, neutral-100, green-500, yellow-400, orange-400, red-500, neutral-400 and neutral-500.
+private val PANEL_COLOR = Color(0xE60A0A0A)
+private val PANEL_EDGE = Color.White.copy(alpha = 0.14f)
+private val PANEL_SHAPE = RoundedCornerShape(5.dp)
+private val WHITE = Color(0xFFF5F5F5)
+private val GREEN = Color(0xFF22C55E)
+private val YELLOW = Color(0xFFFACC15)
+private val ORANGE = Color(0xFFFB923C)
+private val RED = Color(0xFFEF4444)
+private val LABEL = SpanStyle(color = Color(0xFFA3A3A3))
+private val GREYED = SpanStyle(color = Color(0xFF737373))
+private val UNIT = LABEL

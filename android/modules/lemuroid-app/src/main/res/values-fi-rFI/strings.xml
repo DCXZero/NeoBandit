@@ -35,8 +35,10 @@
     <string name="settings_gamepad_reset_bindings_message">Palautetaanko kaikkien ohjainten näppäinmääritykset oletuksiin?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Näytä havaitut ja tuetut BIOS-tiedostot</string>
-    <string name="settings_bios_category_detected">Havaittu</string>
-    <string name="settings_bios_category_not_detected">Tuettu</string>
+    <string name="settings_bios_required">Pakollinen</string>
+    <string name="settings_bios_recommended">Suositeltu</string>
+    <string name="settings_bios_optional">Valinnainen</string>
+    <string name="settings_bios_found">Löytyi</string>
     <string name="settings_title_reset_settings">Tehdasasetusten palautus</string>
     <string name="settings_description_reset_settings">Nollaa NeoBandit tehdasasetuksiinsa</string>
     <string name="settings_title_advanced_settings">Edistyneet asetukset</string>

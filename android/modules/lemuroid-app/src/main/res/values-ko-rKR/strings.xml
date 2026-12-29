@@ -35,8 +35,10 @@
     <string name="settings_gamepad_reset_bindings_message">모든 컨트롤러 키 설정을 기본값으로 초기화할까요?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">인식된 BIOS 파일을 표시합니다</string>
-    <string name="settings_bios_category_detected">감지됨</string>
-    <string name="settings_bios_category_not_detected">지원됨</string>
+    <string name="settings_bios_required">필수</string>
+    <string name="settings_bios_recommended">권장</string>
+    <string name="settings_bios_optional">선택 사항</string>
+    <string name="settings_bios_found">있음</string>
     <string name="settings_title_reset_settings">설정 초기화</string>
     <string name="settings_description_reset_settings">NeoBandit을 초기 설정으로 되돌립니다</string>
     <string name="settings_title_advanced_settings">고급 설정</string>

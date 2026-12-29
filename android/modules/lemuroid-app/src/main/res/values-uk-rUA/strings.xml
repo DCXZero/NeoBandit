@@ -35,8 +35,10 @@
     <string name="settings_gamepad_reset_bindings_message">Скинути призначення кнопок усіх контролерів?</string>
     <string name="settings_title_display_bios_info">БІОС</string>
     <string name="settings_description_display_bios_info">Відображати знайдені та підтримувані файли BIOS</string>
-    <string name="settings_bios_category_detected">Знайдено</string>
-    <string name="settings_bios_category_not_detected">Підтримується</string>
+    <string name="settings_bios_required">Обов\'язковий</string>
+    <string name="settings_bios_recommended">Рекомендований</string>
+    <string name="settings_bios_optional">Необов\'язковий</string>
+    <string name="settings_bios_found">Знайдено</string>
     <string name="settings_title_reset_settings">Відновлення заводських налаштувань</string>
     <string name="settings_description_reset_settings">Скинути Лемуроїд до заводських налаштувань</string>
     <string name="settings_title_advanced_settings">Додаткові параметри</string>

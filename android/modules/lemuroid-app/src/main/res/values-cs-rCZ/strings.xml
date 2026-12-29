@@ -35,8 +35,10 @@
     <string name="settings_gamepad_reset_bindings_message">Obnovit všechna přiřazení ovladačů na výchozí?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Zobrazit detekované a podporované soubory BIOSu</string>
-    <string name="settings_bios_category_detected">Detekováno</string>
-    <string name="settings_bios_category_not_detected">Podporováno</string>
+    <string name="settings_bios_required">Vyžadován</string>
+    <string name="settings_bios_recommended">Doporučen</string>
+    <string name="settings_bios_optional">Volitelný</string>
+    <string name="settings_bios_found">Nalezen</string>
     <string name="settings_title_reset_settings">Obnovení továrního nastavení</string>
     <string name="settings_description_reset_settings">Resetovat NeoBandit do továrního nastavení</string>
     <string name="settings_title_advanced_settings">Pokročilé nastavení</string>

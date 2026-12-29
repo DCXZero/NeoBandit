@@ -155,8 +155,10 @@
 
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Display detected and supported BIOS files</string>
-    <string name="settings_bios_category_detected">Detected</string>
-    <string name="settings_bios_category_not_detected">Supported</string>
+    <string name="settings_bios_required">Required</string>
+    <string name="settings_bios_recommended">Recommended</string>
+    <string name="settings_bios_optional">Optional</string>
+    <string name="settings_bios_found">Found</string>
 
     <string name="settings_title_reset_settings">Factory reset</string>
     <string name="settings_description_reset_settings">Reset NeoBandit to its factory settings</string>

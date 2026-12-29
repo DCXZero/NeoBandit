@@ -35,8 +35,10 @@
     <string name="settings_gamepad_reset_bindings_message">Przywrócić domyślne przypisania wszystkich kontrolerów?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Wyświetl wykryte i obsługiwane pliki BIOS</string>
-    <string name="settings_bios_category_detected">Wykryte</string>
-    <string name="settings_bios_category_not_detected">Obsługiwane</string>
+    <string name="settings_bios_required">Wymagany</string>
+    <string name="settings_bios_recommended">Zalecany</string>
+    <string name="settings_bios_optional">Opcjonalny</string>
+    <string name="settings_bios_found">Znaleziono</string>
     <string name="settings_title_reset_settings">Przywróć ustawienia fabryczne</string>
     <string name="settings_description_reset_settings">Zresetuj NeoBandit do ustawień fabrycznych</string>
     <string name="settings_title_advanced_settings">Ustawienia zaawansowane</string>

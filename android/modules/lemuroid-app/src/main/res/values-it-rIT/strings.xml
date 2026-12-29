@@ -36,8 +36,10 @@
     <string name="settings_gamepad_reset_bindings_message">Ripristinare tutte le assegnazioni dei controller?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Visualizza i file BIOS rilevati e supportati</string>
-    <string name="settings_bios_category_detected">Rilevato</string>
-    <string name="settings_bios_category_not_detected">Supportato</string>
+    <string name="settings_bios_required">Richiesto</string>
+    <string name="settings_bios_recommended">Consigliato</string>
+    <string name="settings_bios_optional">Facoltativo</string>
+    <string name="settings_bios_found">Trovato</string>
     <string name="settings_title_reset_settings">Ripristino impostazioni di fabbrica</string>
     <string name="settings_description_reset_settings">Reimposta NeoBandit alle sue impostazioni di fabbrica</string>
     <string name="settings_title_advanced_settings">Impostazioni avanzate</string>

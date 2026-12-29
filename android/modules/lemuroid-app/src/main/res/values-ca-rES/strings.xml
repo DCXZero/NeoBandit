@@ -26,8 +26,10 @@
     <string name="settings_gamepad_category_enabled">Dispositius habilitats</string>
     <string name="settings_gamepad_category_general">General</string>
     <string name="settings_title_display_bios_info">BIOS</string>
-    <string name="settings_bios_category_detected">Detectat</string>
-    <string name="settings_bios_category_not_detected">Suportat</string>
+    <string name="settings_bios_required">Obligatori</string>
+    <string name="settings_bios_recommended">Recomanat</string>
+    <string name="settings_bios_optional">Opcional</string>
+    <string name="settings_bios_found">Trobat</string>
     <string name="settings_title_reset_settings">Restabliment de fàbrica</string>
     <string name="settings_title_advanced_settings">Configuració avançada</string>
     <string name="settings_title_enable_rumble">Vibració</string>

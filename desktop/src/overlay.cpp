@@ -53,19 +53,19 @@ QImage Overlay::drawn(const Notice& notice, int fontSize) {
     {
         QPainter painter(&picture);
         painter.setRenderHint(QPainter::Antialiasing);
-        // Nearly black, and 10% of the game; the edge keeps it apart from a dark one.
+        // Tailwind CSS's neutral-950, and 10% of the game; the edge keeps it apart from a dark one.
         const qreal line = std::max(1, fontSize / 16), corner = fontSize * 0.4;
         painter.setPen(QPen(QColor(255, 255, 255, 36), line));
-        painter.setBrush(QColor(18, 18, 20, 230));
+        painter.setBrush(QColor(10, 10, 10, 230));
         painter.drawRoundedRect(QRectF(picture.rect()).adjusted(line / 2, line / 2, -line / 2, -line / 2), corner, corner);
         if (iconSize > 0) {
             const auto image = tinted(QImage(QString::fromStdString(":/icons/" + notice.icon + ".png")).scaled(iconSize, iconSize, Qt::KeepAspectRatio, Qt::SmoothTransformation),
-                                      notice.problem ? QColor(0xf87171) : QColor(240, 240, 240));
+                                      notice.problem ? QColor(0xf87171) : QColor(245, 245, 245));
             painter.drawImage(side, above + (inside - iconSize) / 2, image);
         }
         painter.translate(side + iconSize + gap, above + (inside - textHeight) / 2);
         QAbstractTextDocumentLayout::PaintContext context;
-        context.palette.setColor(QPalette::Text, QColor(240, 240, 240));
+        context.palette.setColor(QPalette::Text, QColor(245, 245, 245));
         document.documentLayout()->draw(&painter, context);
         for (auto block = document.begin(); block.isValid(); block = block.next()) {
             if (block.text() != LINE) continue;

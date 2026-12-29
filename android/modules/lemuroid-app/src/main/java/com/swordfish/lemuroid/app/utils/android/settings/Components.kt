@@ -152,6 +152,7 @@ internal fun TVRowColors(
                 onSurface = colors.onPrimary,
                 onSurfaceVariant = colors.onPrimary,
                 outline = colors.onPrimary,
+                error = colors.onPrimary,
                 surfaceContainerHighest = Color.Transparent,
                 secondaryContainer = colors.onPrimary.copy(alpha = 0.3f),
             ),

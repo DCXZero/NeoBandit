@@ -35,8 +35,10 @@
     <string name="settings_gamepad_reset_bindings_message">将所有手柄按键映射恢复为默认？</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">显示检测到的和受支持的 BIOS 文件</string>
-    <string name="settings_bios_category_detected">已检测到</string>
-    <string name="settings_bios_category_not_detected">已支持</string>
+    <string name="settings_bios_required">必需</string>
+    <string name="settings_bios_recommended">推荐</string>
+    <string name="settings_bios_optional">可选</string>
+    <string name="settings_bios_found">已找到</string>
     <string name="settings_title_reset_settings">恢复出厂</string>
     <string name="settings_description_reset_settings">重置 NeoBandit 为出厂设置</string>
     <string name="settings_title_advanced_settings">高级设置</string>

@@ -176,8 +176,10 @@
     <string name="settings_gamepad_reset_bindings_message">Stel alle beheerderbindings terug na verstek?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Wys gevonde en ondersteunde BIOS-lêers</string>
-    <string name="settings_bios_category_detected">Gevind</string>
-    <string name="settings_bios_category_not_detected">Ondersteun</string>
+    <string name="settings_bios_required">Vereis</string>
+    <string name="settings_bios_recommended">Aanbeveel</string>
+    <string name="settings_bios_optional">Opsioneel</string>
+    <string name="settings_bios_found">Gevind</string>
     <string name="settings_title_reset_settings">Fabrieksterugstelling</string>
     <string name="settings_description_reset_settings">Stel NeoBandit terug na sy fabrieksinstellings</string>
     <string name="settings_title_advanced_settings">Gevorderde instellings</string>

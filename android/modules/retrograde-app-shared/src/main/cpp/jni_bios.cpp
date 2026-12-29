@@ -31,6 +31,8 @@ JNIEXPORT jstring JNICALL Java_com_swordfish_lemuroid_lib_bios_BiosManager_nativ
         } else {
             w.null();
         }
+        using bios::Need;
+        w.key("need").string(std::string(bios.need == Need::Required ? "Required" : bios.need == Need::Recommended ? "Recommended" : "Optional"));
         w.endObject();
     }
     w.endArray();

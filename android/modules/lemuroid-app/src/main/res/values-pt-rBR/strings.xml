@@ -35,8 +35,10 @@
     <string name="settings_gamepad_reset_bindings_message">Redefinir todos os mapeamentos dos controles?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Exibir arquivos BIOS detectados e suportados</string>
-    <string name="settings_bios_category_detected">Detectado</string>
-    <string name="settings_bios_category_not_detected">Suportado</string>
+    <string name="settings_bios_required">Obrigatório</string>
+    <string name="settings_bios_recommended">Recomendado</string>
+    <string name="settings_bios_optional">Opcional</string>
+    <string name="settings_bios_found">Encontrado</string>
     <string name="settings_title_reset_settings">Redefinição de fábrica</string>
     <string name="settings_description_reset_settings">Redefinir NeoBandit para suas configurações de fábrica</string>
     <string name="settings_title_advanced_settings">Configurações avançadas</string>

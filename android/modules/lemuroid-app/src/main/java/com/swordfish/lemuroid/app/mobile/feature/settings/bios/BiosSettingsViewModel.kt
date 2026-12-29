@@ -20,11 +20,11 @@ class BiosSettingsViewModel(
             override fun <T : ViewModel> create(modelClass: Class<T>): T = BiosSettingsViewModel(biosManager) as T
         }
 
-    val uiState =
-        flow { emit(biosManager.getBiosInfoAsync()) }
+    val files =
+        flow { emit(biosManager.listed()) }
             .stateIn(
                 viewModelScope,
                 SharingStarted.Lazily,
-                BiosManager.BiosInfo(emptyList(), emptyList()),
+                emptyList<BiosManager.Listed>(),
             )
 }

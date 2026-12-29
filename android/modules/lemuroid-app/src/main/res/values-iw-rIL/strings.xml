@@ -28,8 +28,10 @@
     <string name="settings_gamepad_reset_bindings_message">לאפס את כל מיפויי הבקרים לברירת המחדל?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">הצג קבצי BIOS שזוהו ונמצאו מתאימים</string>
-    <string name="settings_bios_category_detected">זוהה</string>
-    <string name="settings_bios_category_not_detected">נתמך</string>
+    <string name="settings_bios_required">נדרש</string>
+    <string name="settings_bios_recommended">מומלץ</string>
+    <string name="settings_bios_optional">אופציונלי</string>
+    <string name="settings_bios_found">נמצא</string>
     <string name="settings_title_reset_settings">איפוס להגדרות היצרן</string>
     <string name="settings_description_reset_settings">אפס את NeoBandit להגדרות היצרן</string>
     <string name="settings_title_advanced_settings">הגדרות מתקדמות</string>

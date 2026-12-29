@@ -35,20 +35,12 @@ class BiosManager(
         nativeDeleteBiosBefore(systemDirectory(), timestampMs)
     }
 
-    @Deprecated("Use the suspend variant")
-    fun getBiosInfo(): BiosInfo {
-        val listed = nativeListed(systemDirectory()).toList().chunked(2)
-        val (present, missing) = listed.partition { (_, found) -> found == 1 }
-        return BiosInfo(
-            present.map { (index) -> SUPPORTED_BIOS[index] },
-            missing.map { (index) -> SUPPORTED_BIOS[index] },
-        )
-    }
-
-    suspend fun getBiosInfoAsync(): BiosInfo =
+    /** NeoBandit: the BIOS list, the same in every version of the app. */
+    suspend fun listed(): List<Listed> =
         withContext(Dispatchers.IO) {
-            @Suppress("DEPRECATION")
-            getBiosInfo()
+            nativeListed(systemDirectory()).toList().chunked(2).map { (index, found) ->
+                Listed(SUPPORTED_BIOS[index], found == 1)
+            }
         }
 
     fun tryAddBiosAfter(
@@ -100,9 +92,9 @@ class BiosManager(
         size: Long,
     ): Boolean = nativeIsKnownBiosName(name, size)
 
-    data class BiosInfo(
-        val detected: List<Bios>,
-        val notDetected: List<Bios>,
+    data class Listed(
+        val bios: Bios,
+        val found: Boolean,
     )
 
     @Serializable
@@ -115,6 +107,7 @@ class BiosManager(
         val externalName: String?,
         val aliases: List<String>,
         val sizes: List<Long>?,
+        val need: Bios.Need,
     )
 
     companion object {
@@ -133,6 +126,7 @@ class BiosManager(
                     externalName = it.externalName,
                     aliases = it.aliases,
                     sizes = it.sizes?.toSet(),
+                    need = it.need,
                 )
             }
         }

@@ -35,8 +35,10 @@
     <string name="settings_gamepad_reset_bindings_message">Вратити сва додељивања контролера на подразумевано?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Прикажи детектоване и подржане BIOS датотеке</string>
-    <string name="settings_bios_category_detected">Детектовано</string>
-    <string name="settings_bios_category_not_detected">Подржано</string>
+    <string name="settings_bios_required">Обавезан</string>
+    <string name="settings_bios_recommended">Препоручен</string>
+    <string name="settings_bios_optional">Опциони</string>
+    <string name="settings_bios_found">Пронађен</string>
     <string name="settings_title_reset_settings">Фабричко ресетовање</string>
     <string name="settings_description_reset_settings">Ресетуј NeoBandit на фабричка подешавања</string>
     <string name="settings_title_advanced_settings">Напредна подешавања</string>

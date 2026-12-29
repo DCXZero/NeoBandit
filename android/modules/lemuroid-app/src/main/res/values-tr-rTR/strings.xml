@@ -35,8 +35,10 @@
     <string name="settings_gamepad_reset_bindings_message">Tüm kumanda atamaları varsayılana sıfırlansın mı?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Algılanan ve desteklenen BIOS dosyalarını göster</string>
-    <string name="settings_bios_category_detected">Algılanan</string>
-    <string name="settings_bios_category_not_detected">Desteklenenler</string>
+    <string name="settings_bios_required">Gerekli</string>
+    <string name="settings_bios_recommended">Önerilir</string>
+    <string name="settings_bios_optional">İsteğe bağlı</string>
+    <string name="settings_bios_found">Bulundu</string>
     <string name="settings_title_reset_settings">Fabrika ayarlarına sıfırla</string>
     <string name="settings_description_reset_settings">NeoBandit\'i fabrika ayarlarına sıfırla</string>
     <string name="settings_title_advanced_settings">Gelişmiş Ayarlar</string>

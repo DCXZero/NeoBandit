@@ -274,7 +274,7 @@ private const val THEME_FADE_MS = 400
 
 /**
  * NeoBandit: backgrounds and surfaces without a trace of colour, the same on the desktop (DARK and LIGHT in
- * theme.cpp): on dark, Tailwind CSS's neutral-900 and neutral-800 behind and for what's raised.
+ * theme.cpp): on dark, Tailwind CSS's neutral-900 and neutral-800 behind and for what's raised. And its red for errors.
  */
 private fun ColorScheme.plainBackground(darkTheme: Boolean): ColorScheme {
     val page = Color(if (darkTheme) 0xFF171717 else 0xFFF3F3F3)
@@ -291,6 +291,7 @@ private fun ColorScheme.plainBackground(darkTheme: Boolean): ColorScheme {
         surfaceContainerHigh = raised,
         surfaceContainerHighest = Color(if (darkTheme) 0xFF303030 else 0xFFE6E6E6),
         outlineVariant = SeededColors.gray(outlineVariant),
+        error = Color(if (darkTheme) 0xFFF87171 else 0xFFDC2626),
     )
 }
 

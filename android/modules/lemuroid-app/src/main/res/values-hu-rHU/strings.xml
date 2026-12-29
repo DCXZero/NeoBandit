@@ -178,8 +178,10 @@
     <string name="settings_title_immersive_mode">Magával ragadó mód</string>
     <string name="settings_description_immersive_mode">A játék hátterét dinamikusan a képernyőn látható színekkel színezi</string>
     <string name="settings_description_display_bios_info">Az észlelt és támogatott BIOS-fájlok megjelenítése</string>
-    <string name="settings_bios_category_detected">Észlelt</string>
-    <string name="settings_bios_category_not_detected">Támogatott</string>
+    <string name="settings_bios_required">Kötelező</string>
+    <string name="settings_bios_recommended">Ajánlott</string>
+    <string name="settings_bios_optional">Nem kötelező</string>
+    <string name="settings_bios_found">Megvan</string>
     <string name="settings_title_reset_settings">Gyári visszaállítás</string>
     <string name="settings_description_reset_settings">A NeoBandit visszaállítása a gyári beállításokra</string>
     <string name="settings_title_advanced_settings">Speciális beállítások</string>

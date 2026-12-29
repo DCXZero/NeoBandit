@@ -33,8 +33,10 @@
     <string name="settings_gamepad_reset_bindings_message">Đặt lại mọi gán nút của tay cầm về mặc định?</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Hiển thị các tệp BIOS được phát hiện và được hỗ trợ</string>
-    <string name="settings_bios_category_detected">Đã phát hiện</string>
-    <string name="settings_bios_category_not_detected">Được hỗ trợ</string>
+    <string name="settings_bios_required">Bắt buộc</string>
+    <string name="settings_bios_recommended">Nên có</string>
+    <string name="settings_bios_optional">Tùy chọn</string>
+    <string name="settings_bios_found">Đã có</string>
     <string name="settings_title_reset_settings">Đặt lại dữ liệu gốc</string>
     <string name="settings_description_reset_settings">Đặt lại NeoBandit về cài đặt gốc</string>
     <string name="settings_title_advanced_settings">Cài đặt nâng cao</string>

@@ -35,8 +35,10 @@
     <string name="settings_gamepad_reset_bindings_message">Επαναφορά όλων των αντιστοιχίσεων χειριστηρίων στις προεπιλογές;</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">Εμφάνιση εντοπισμένων και υποστηριζόμενων αρχείων BIOS</string>
-    <string name="settings_bios_category_detected">Ανιχνεύθηκαν</string>
-    <string name="settings_bios_category_not_detected">Υποστηριζόμενο</string>
+    <string name="settings_bios_required">Απαιτείται</string>
+    <string name="settings_bios_recommended">Συνιστάται</string>
+    <string name="settings_bios_optional">Προαιρετικό</string>
+    <string name="settings_bios_found">Βρέθηκε</string>
     <string name="settings_title_reset_settings">Επαναφορά εργοστασιακών ρυθμίσεων</string>
     <string name="settings_description_reset_settings">Επαναφορά του NeoBandit στις εργοστασιακές του ρυθμίσεις</string>
     <string name="settings_title_advanced_settings">Σύνθετες ρυθμίσεις</string>

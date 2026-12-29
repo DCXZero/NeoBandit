@@ -1137,7 +1137,8 @@ void Player::present() {
 
 /** As on Android: new pictures a second and the game's speed; and how busy the computer is. */
 std::string Player::fpsText(double seconds, uint32_t emulated, uint32_t pictures, double gameFps) {
-    constexpr const char *WHITE = "#f0f0f0", *GREEN = "#30d158", *YELLOW = "#ffd60a", *ORANGE = "#ff9f0a", *RED = "#ff453a", *DIM = "#a0a0a4";
+    // Tailwind CSS's neutral-100, green-500, yellow-400, orange-400, red-500 and neutral-400. The same in FramerateOverlay.kt.
+    constexpr const char *WHITE = "#f5f5f5", *GREEN = "#22c55e", *YELLOW = "#facc15", *ORANGE = "#fb923c", *RED = "#ef4444", *DIM = "#a3a3a3";
     const auto colored = [](const std::string& text, const char* color) { return "<span style=\"color:" + std::string(color) + "\">" + text + "</span>"; };
     const auto fps = std::lround(pictures / seconds);
     const auto speed = gameFps > 0 ? std::lround(emulated / seconds / gameFps * 100) : 0;
@@ -1150,7 +1151,7 @@ std::string Player::fpsText(double seconds, uint32_t emulated, uint32_t pictures
     };
     const auto degrees = [&](const std::optional<float>& value, float warm, float hot, float tooHot) {
         if (!value) return std::string();
-        return colored(std::to_string(std::lround(*value)) + "\u00b0C", *value < warm ? GREEN : *value < hot ? YELLOW : *value < tooHot ? ORANGE : RED);
+        return colored(std::to_string(std::lround(*value)), *value < warm ? GREEN : *value < hot ? YELLOW : *value < tooHot ? ORANGE : RED) + colored("\u00b0C", DIM);
     };
     // As on Android: the names on the left, then the values, each kind in a column with room for the widest
     // (fast-forward goes past 1000%), so that the panel keeps its size as they change.

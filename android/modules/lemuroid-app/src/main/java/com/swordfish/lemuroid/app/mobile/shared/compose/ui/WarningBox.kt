@@ -30,7 +30,6 @@ fun WarningBox(
     val background = if (dark) Color(0xFF450A0A) else Color(0xFFFEF2F2)
     val line = if (dark) Color(0xFF7F1D1D) else Color(0xFFFECACA)
     val content = if (dark) Color(0xFFFECACA) else Color(0xFF991B1B)
-    val icon = if (dark) Color(0xFFF87171) else Color(0xFFDC2626)
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
@@ -39,7 +38,7 @@ fun WarningBox(
         border = BorderStroke(1.dp, line),
     ) {
         Row(modifier = Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Icon(Icons.Filled.WarningAmber, contentDescription = null, tint = icon)
+            Icon(Icons.Filled.WarningAmber, contentDescription = null, tint = MaterialTheme.colorScheme.error)
             Text(text = text, style = MaterialTheme.typography.bodyMedium, color = content)
         }
     }

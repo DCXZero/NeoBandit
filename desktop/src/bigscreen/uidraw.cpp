@@ -819,7 +819,7 @@ void Ui::drawRow(const Box& box, const Row& row, bool focus, float grow) {
     if (focus) canvas.fill(box, look.base, ROUND);
     const float nameSize = 16 * grow, valueSize = 15 * grow, detailSize = 13 * grow, iconSize = std::round(24 * grow);
     const float shown = row.disabled ? 0.45f : 1;
-    const auto text = faded(focus ? look.onBase : row.danger ? red() : look.text, shown), quiet = faded(focus ? look.onBase : look.muted, shown);
+    const auto text = faded(focus ? look.onBase : row.danger && row.longest.empty() ? red() : look.text, shown), quiet = faded(focus ? look.onBase : look.muted, shown);
     const float middle = box.y + box.h / 2;
     if (!row.icon.empty()) {
         drawIcon(row.icon, {x, middle - iconSize / 2, iconSize, iconSize}, row.icon == "star" ? faded(STAR, shown) : text);
@@ -864,7 +864,7 @@ void Ui::drawRow(const Box& box, const Row& row, bool focus, float grow) {
         if (!row.longest.empty()) {
             const float wide = canvas.measure(row.longest, valueSize, false), center = right - wide / 2;
             if (row.found) drawPicture(look.dark ? "icon:found-dark" : "icon:found-light", {center - 11, middle - 11, 22, 22});
-            else canvas.text(center, middle, row.value, {.size = valueSize, .color = quiet, .side = Side::Center});
+            else canvas.text(center, middle, row.value, {.size = valueSize, .color = row.danger && !focus ? faded(red(), shown) : quiet, .side = Side::Center});
             right -= wide + 14;
         }
         if (row.more) {

@@ -35,8 +35,10 @@
     <string name="settings_gamepad_reset_bindings_message">هل تريد إعادة تعيين جميع ربط أزرار وحدات التحكم إلى الافتراضي؟</string>
     <string name="settings_title_display_bios_info">BIOS</string>
     <string name="settings_description_display_bios_info">عرض ملفات BIOS المكتشفة والمدعومة</string>
-    <string name="settings_bios_category_detected">تم الكشف</string>
-    <string name="settings_bios_category_not_detected">مدعومة</string>
+    <string name="settings_bios_required">مطلوب</string>
+    <string name="settings_bios_recommended">موصى به</string>
+    <string name="settings_bios_optional">اختياري</string>
+    <string name="settings_bios_found">موجود</string>
     <string name="settings_title_reset_settings">إعادة تعيين جميع الإعدادات</string>
     <string name="settings_description_reset_settings">إعادة تعيين NeoBandit إلى إعدادات المصنع</string>
     <string name="settings_title_advanced_settings">إعدادات متقدمة</string>

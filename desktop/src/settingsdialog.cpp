@@ -886,7 +886,7 @@ void SettingsDialog::updateBios() {
             label->setAlignment(Qt::AlignCenter);
             label->setToolTip(file.stateName());
             biosTree->setItemWidget(item, 3, label);
-        } else if (file.state == BiosFile::State::Required) item->setForeground(3, QColor(0xef4444));
+        } else if (file.state == BiosFile::State::Required) item->setForeground(3, QColor::fromRgb(warningColors().icon));
         else item->setForeground(3, palette().color(QPalette::PlaceholderText));
     }
     biosTree->setSortingEnabled(true);
