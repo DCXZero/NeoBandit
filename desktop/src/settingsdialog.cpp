@@ -82,7 +82,6 @@ SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, Drive
                                const catalog::GameSystem* playing, bool hasTouch, QWidget* parent)
         : QDialog(parent), settings(settings), data(data), drive(drive), controlsPage(new ControlsPage(settings, gamepads, playing)), playing(playing), hasTouch(hasTouch) {
     setWindowTitle(tl("Settings"));
-    // The controls need the most, and all of it fits on a 720p screen.
     const auto room = parentWidget()->screen()->availableSize();
     resize(std::min(1160, room.width() - 40), std::min(620, room.height() - 50));
     auto* pages = new QStackedWidget;
@@ -105,7 +104,8 @@ SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, Drive
     coresRow = names->count();
     add(tl("Core settings"), coresPage());
     controlsRow = names->count();
-    add(tl("Controls"), controlsPage);
+    // It fits, without scrolling, on a 720p screen that isn't enlarged.
+    add(tl("Controls"), scrolling(controlsPage));
     controlsPage->addTab(tl("Rumble"), rumblePage());
     if (hasTouch) controlsPage->addTab(tl("Touch controls"), touchPage());
     if (drive.available()) add(text("settings_title_save_sync"), drivePage());
@@ -665,6 +665,7 @@ QWidget* SettingsDialog::coresPage() {
         if (row >= 0 && systems[size_t(row)] != nullptr) showSystem(*systems[size_t(row)], contentLayout);
         contentLayout->addStretch();
         scroll->setWidget(content);
+        Card::evenOut(*this);
     };
     connect(list, &QListWidget::currentRowChanged, this, show);
     const auto now = std::ranges::find(systems, playing);
@@ -776,7 +777,6 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
             }));
         }
     }
-    Card::evenOut(*this);
 }
 
 /** What the cache takes, with a button to delete it. Turning it off deletes it too. */

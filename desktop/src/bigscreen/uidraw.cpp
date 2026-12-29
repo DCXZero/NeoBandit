@@ -1002,6 +1002,8 @@ void Ui::drawMenu() {
     const float w = canvas.width(), h = canvas.height();
     const auto& page = menu.page;
     const bool active = popup.depth == 0 && picker.depth == 0 && !asked;
+    menu.grow = h >= MENU_ROOM && w >= MENU_ROOM ? MENU_GROWS : 1;
+    menu.rowHigh = ROW * menu.grow;
     if (page.clear) {
         // A column at the side: the rest of the picture shows what it changes.
         const Box panel {0, 0, std::min(MENU_SIDE, w * 0.6f), h};
@@ -1037,8 +1039,6 @@ void Ui::drawMenu() {
     const float used = menuWidth() - (page.cards ? 2 * ROW_EDGE : 0), space = h * 0.022f;
     Box area {(w - used) / 2, bar.bottom() + space, used, h - bar.bottom() - FOOTER - 2 * space};
     // The first page fills the room between the bars, with higher rows, or is in its middle.
-    menu.grow = h >= MENU_ROOM && w >= MENU_ROOM ? MENU_GROWS : 1;
-    menu.rowHigh = ROW * menu.grow;
     if (menu.depth == 1) {
         const float all = layOut(menu, area.w), high = menu.rowHigh;
         std::array<int, 2> counts {};

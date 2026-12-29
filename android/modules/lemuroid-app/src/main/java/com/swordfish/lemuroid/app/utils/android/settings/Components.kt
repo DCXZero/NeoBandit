@@ -106,7 +106,7 @@ private class BackToTop(
         containerSize: Float,
     ): Float {
         val place = offset + scroll.value
-        if (place + size <= containerSize * FIRST_ROWS) return -scroll.value.toFloat()
+        if (place + size <= containerSize * FIRST_ROWS) return (-scroll.value).toFloat()
         return usual.calculateScrollDistance(offset, size, containerSize)
     }
 }
