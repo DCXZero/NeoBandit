@@ -806,23 +806,26 @@ void SettingsDialog::addShaderCache(const std::string& coreId, QCheckBox* on, Ca
 
 QWidget* SettingsDialog::biosPage() {
     auto* page = new QWidget;
-    auto* layout = new QVBoxLayout(page);
-    layout->addWidget(noteLabel(tl("Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.").arg(native(data.bios()))));
+    auto* card = new Card("BIOS");
+    pageLayout(page)->addWidget(card);
+    card->note(tl("Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.").arg(native(data.bios())));
     biosTree = new QTreeWidget;
     biosTree->setHeaderLabels({tl("File"), tl("For"), tl("Description"), ""});
     biosTree->setRootIsDecorated(false);
     biosTree->setObjectName("files");
+    biosTree->setFrameShape(QFrame::NoFrame);
     biosTree->setSelectionMode(QAbstractItemView::NoSelection);
-    // Each as wide as what it has.
+    // Each as wide as what it has, and the descriptions take the rest.
     biosTree->header()->setStretchLastSection(false);
-    for (int column = 0; column < 3; column++) biosTree->header()->setSectionResizeMode(column, QHeaderView::ResizeToContents);
+    for (const int column : {0, 1}) biosTree->header()->setSectionResizeMode(column, QHeaderView::ResizeToContents);
+    biosTree->header()->setSectionResizeMode(2, QHeaderView::Stretch);
     // Checks aren't counted: always as wide as the longest text, with the space that theme.cpp gives it.
     int widest = 0;
     using enum BiosFile::State;
     for (const auto state : {Found, Required, Recommended, Optional}) widest = std::max(widest, biosTree->fontMetrics().horizontalAdvance(BiosFile {{}, {}, {}, state}.stateName()));
     biosTree->header()->setSectionResizeMode(3, QHeaderView::Fixed);
     biosTree->header()->resizeSection(3, widest + 40);
-    layout->addWidget(biosTree, 1);
+    card->add(biosTree);
     auto* open = new QPushButton(tl("Open the BIOS folder"));
     connect(open, &QPushButton::clicked, this, [this] { QDesktopServices::openUrl(QUrl::fromLocalFile(QString::fromStdString(data.bios()))); });
     biosRefresh = new QPushButton(tl("Refresh"));
@@ -831,13 +834,9 @@ QWidget* SettingsDialog::biosPage() {
         biosRefresh->setEnabled(false);
         emit lookForGames();
     });
-    auto* buttons = new QHBoxLayout;
-    buttons->addWidget(open);
-    buttons->addWidget(biosRefresh);
-    buttons->addStretch();
-    layout->addLayout(buttons);
+    card->buttons({open, biosRefresh});
     updateBios();
-    return page;
+    return scrolling(page);
 }
 
 void SettingsDialog::changeEvent(QEvent* event) {

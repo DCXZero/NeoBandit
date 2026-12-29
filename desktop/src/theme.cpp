@@ -207,7 +207,8 @@ const char* const STYLE = R"(
     QTreeWidget { outline: 0; selection-background-color: @hover; selection-color: @text; }
     QTreeWidget::item { min-height: 28px; padding: 0 4px; border: 0; }
     QTreeWidget::item:selected { background: @hover; }
-    QTreeWidget#files::item { min-height: 24px; padding-right: 28px; }
+    QTreeWidget#files, QTreeWidget#files QHeaderView, QTreeWidget#files QHeaderView::section { background: transparent; }
+    QTreeWidget#files::item { min-height: 24px; padding-right: 20px; }
     QSplitter::handle { background: transparent; }
     QStatusBar { background: transparent; color: @muted; border-top: 1px solid transparent; }
     QStatusBar::item { border: 0; }

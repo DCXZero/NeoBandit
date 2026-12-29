@@ -3,6 +3,7 @@
 #include "card.h"
 
 #include <algorithm>
+#include <QGuiApplication>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QScrollArea>
@@ -54,6 +55,8 @@ void Card::evenOut(const QWidget& all) {
 
 void Card::heading(const QString& name) {
     auto* label = new QLabel("<b>" + name.toHtmlEscaped() + "</b>");
+    // By itself, a name in Latin letters is on the left in Arabic too.
+    if (QGuiApplication::isRightToLeft()) label->setAlignment(Qt::AlignRight | Qt::AlignAbsolute | Qt::AlignVCenter);
     // The accent colour, as on Android.
     label->setForegroundRole(QPalette::BrightText);
     rows->addWidget(label);
