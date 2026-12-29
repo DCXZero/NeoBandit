@@ -1,5 +1,5 @@
 title: NeoBandit
-description: Free and open-source multi-system game emulator. No ads, no tracking.
+description: Multi-system game emulator. Light, fast, feature-rich, easy to use. 30+ systems in one app. Free and open source. No ads, no tracking.
 defaults:
   - scope: {path: ""}
     values: {layout: default}
