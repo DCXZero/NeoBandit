@@ -9,7 +9,7 @@ description: What to try when something doesn't work in NeoBandit.
 
 **A game doesn't start.** Check if its system [needs a BIOS](../bios/). An arcade game may need another version of its files.
 
-**It's slow.** Turn HD mode off, lower the resolution in Core settings, or try 30 FPS mode. Nintendo DS, 3DS, PSP and Dreamcast need a fast device.
+**It's slow.** Turn HD mode off, set Internal resolution to Native, or try 30 FPS mode. Nintendo DS, 3DS, PSP and Dreamcast need a fast device.
 
 **The picture is black, or the app closes.** Change [Graphics API](../picture/) in Settings > Video and sound, and update your graphics driver.
 
