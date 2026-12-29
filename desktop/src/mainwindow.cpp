@@ -1214,7 +1214,7 @@ void MainWindow::setCoverSize(int size) {
     option.maximum = sizeSlider->maximum();
     option.sliderPosition = option.sliderValue = size;
     const auto handle = sizeSlider->style()->subControlRect(QStyle::CC_Slider, &option, QStyle::SC_SliderHandle, sizeSlider);
-    sizeText->setText(QString("%1 px").arg(size));
+    sizeText->setText(QString("%1 px").arg(grid->shownSize()));
     sizeText->adjustSize();
     sizeText->move(sizeSlider->mapTo(sizeText->parentWidget(), QPoint(handle.center().x() - sizeText->width() / 2, sizeSlider->height() + 4)));
     sizeText->show();
@@ -1222,7 +1222,14 @@ void MainWindow::setCoverSize(int size) {
     sizeTextTimer.start();
 }
 
-void MainWindow::changeCoverSize(int by) { sizeSlider->setValue(sizeSlider->value() + by); }
+/** As far as it takes to see it: the grid's covers only change with its columns. */
+void MainWindow::changeCoverSize(int by) {
+    const int before = grid->shownSize();
+    for (int last = -1; grid->shownSize() == before && last != sizeSlider->value();) {
+        last = sizeSlider->value();
+        sizeSlider->setValue(last + by);
+    }
+}
 
 /** The one chosen at the side, for the settings. */
 QString MainWindow::libraryPage() const {

@@ -139,18 +139,18 @@ bool GameFilter::lessThan(const QModelIndex& left, const QModelIndex& right) con
 }
 
 bool GameDelegate::fit(int width, int spacing) {
-    const int cell = coverSize + 2 * PADDING + spacing;
-    const int columns = std::max(1, (width - spacing) / cell);
-    return std::exchange(extra, list ? 0 : std::max(0, (width - spacing) / columns - cell)) != extra;
+    const int around = 2 * PADDING + spacing, room = width - spacing;
+    const int columns = std::max(1, int(std::lround(double(room) / (chosenSize + around))));
+    return std::exchange(coverSize, list ? chosenSize : std::max(room / columns - around, 1)) != coverSize;
 }
 
-void GameGrid::setView(bool list, int coverSize) {
-    delegate->setView(list, coverSize);
+void GameGrid::setView(bool list, int chosenSize) {
+    delegate->setView(list, chosenSize);
     setViewMode(list ? ListMode : IconMode);
     setResizeMode(Adjust);
     setMovement(Static);
     // Also asks for the sizes again.
-    setSpacing(list ? 1 : 4);
+    setSpacing(list ? 1 : 2);
     if (fit()) scheduleDelayedItemsLayout();
 }
 
@@ -257,7 +257,7 @@ QRect GameDelegate::starPlace(const QRect& item, const Game& game) const {
 QSize GameDelegate::sizeHint(const QStyleOptionViewItem& option, const QModelIndex&) const {
     // As wide as the window: the view sees to it.
     if (list) return {200, std::max(coverSize, option.fontMetrics.height() * 3) + 2 * ROW_PADDING};
-    return {coverSize + 2 * PADDING + extra, coverSize + 2 * PADDING + 6 + option.fontMetrics.height() * 3};
+    return {coverSize + 2 * PADDING, coverSize + 2 * PADDING + 6 + option.fontMetrics.height() * 3};
 }
 
 void GameDelegate::paint(QPainter* painter, const QStyleOptionViewItem& given, const QModelIndex& index) const {

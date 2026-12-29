@@ -76,8 +76,9 @@ class GameDelegate : public QStyledItemDelegate {
 
 public:
     GameDelegate(Covers& covers, QObject* parent) : QStyledItemDelegate(parent), covers(covers) {}
-    void setView(bool asList, int size) { list = asList; coverSize = size; }
-    /** Shares this width between the grid's columns. True: their size changed. */
+    void setView(bool asList, int size) { list = asList; chosenSize = size; }
+    int shownSize() const { return coverSize; }
+    /** The grid's covers fill this width, in as many columns as brings them the closest to the chosen size. True: their size changed. */
     bool fit(int width, int spacing);
     void paint(QPainter* painter, const QStyleOptionViewItem& option, const QModelIndex& index) const override;
     QSize sizeHint(const QStyleOptionViewItem& option, const QModelIndex& index) const override;
@@ -97,9 +98,8 @@ private:
     /** At the size they're drawn. */
     mutable QPixmap fullStar, emptyStar;
     mutable int starPixels = 0;
-    int coverSize = 160;
-    /** More room for each column. */
-    int extra = 0;
+    /** The user's, and the one they're drawn at: see fit(). */
+    int chosenSize = 160, coverSize = 160;
     bool list = false;
 };
 
@@ -112,7 +112,9 @@ signals:
 
 public:
     explicit GameGrid(GameDelegate* delegate);
-    void setView(bool list, int coverSize);
+    void setView(bool list, int chosenSize);
+    /** The covers' own, which the grid brings to fill its rows. */
+    int shownSize() const { return delegate->shownSize(); }
 
 protected:
     void resizeEvent(QResizeEvent* event) override;
