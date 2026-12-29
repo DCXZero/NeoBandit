@@ -1,8 +1,5 @@
 package com.swordfish.lemuroid.app.shared.game
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -18,7 +15,6 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.game.GameMessageOverlay
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberIsTV
 import com.swordfish.lemuroid.app.shared.game.viewmodel.GameViewModelRetroGameView
-import com.swordfish.lemuroid.app.shared.loading.LoadingLayer
 import com.swordfish.lemuroid.app.shared.loading.LoadingPanel
 import kotlinx.coroutines.delay
 
@@ -47,12 +43,9 @@ fun BaseGameScreen(
         }
         Box(modifier = Modifier.fillMaxSize()) {
             gameScreen(viewModel)
-            AnimatedVisibility(visible = showBusy, enter = fadeIn(), exit = fadeOut()) {
-                LoadingLayer(stringResource(R.string.game_busy))
-            }
             // Over all the rest. Between the touch controls, when they are there.
             val touchControls = remember { viewModel.isTouchControllerVisible() }.collectAsState(false)
-            GameMessageOverlay(viewModel, centered = touchControls.value && !rememberIsTV())
+            GameMessageOverlay(viewModel, showBusy, centered = touchControls.value && !rememberIsTV())
         }
     } else {
         val message = (gameState as? GameViewModelRetroGameView.GameState.Loading)?.message

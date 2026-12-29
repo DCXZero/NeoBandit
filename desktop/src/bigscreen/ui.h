@@ -120,8 +120,8 @@ public:
     bool usesGamepad() const { return !hasKeyboard() && !pointed; }
     /** [battery]: percent; -1: none. */
     void setStatus(const std::string& clock, int battery);
-    /** What the app is busy with, below; empty: nothing. */
-    void setActivity(const std::string& text);
+    /** What the app is busy with, below; empty: nothing. [done]: from 0 to 1; less: it isn't known. */
+    void setActivity(const std::string& text, float done);
     void addLetters(std::vector<uint8_t> font);
 
     /** [depth]: how many pages back leads out; 0: the surface goes away. */
@@ -359,7 +359,8 @@ private:
     /** [size]: without the zoom, if there's one. Returns how solid it is: 0, it isn't there yet. */
     float drawPicture(const std::string& name, const Box& box, Color tint = WHITE, float round = 0, std::pair<float, float> size = {});
     /** The loading animation (native/shared/src/loading): only its bar, or the raccoon over it, as wide as [box]. */
-    void drawLoadingBar(const Box& bar);
+    /** [done]: as in setActivity(). */
+    void drawLoadingBar(const Box& bar, float done = -1);
     void drawLoading(const Box& box);
     void drawIcon(const std::string& name, const Box& box, Color color) { drawPicture("icon:" + name, box, color); }
     void outline(const Box& box, float round, float opacity = 1);
@@ -398,6 +399,7 @@ private:
     int battery = -1;
     /** Of the loading animation, in seconds. */
     double loadingTime = 0;
+    float activityDone = -1;
     /** The mouse or a finger was used after the buttons. */
     bool pointed = false;
 

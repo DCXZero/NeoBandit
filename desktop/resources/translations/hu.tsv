@@ -328,7 +328,6 @@ Every game is checked again, which can take a while. Favorites, play time and sa
 Rebuild the library?	Újraépíted a könyvtárat?
 Rebuild	Újraépítés
 Close the game first: its saves are synced when it ends.	Előbb zárd be a játékot: a mentései a végén szinkronizálódnak.
-Skip	Kihagyás
 Choose RetroArch's folder, or its thumbnails folder	Válaszd ki a RetroArch mappáját vagy a bélyegképmappáját
 Importing artwork	Képek importálása
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	Ebben a mappában nincsenek RetroArch-képek. A RetroArch „thumbnails” mappájában vannak.

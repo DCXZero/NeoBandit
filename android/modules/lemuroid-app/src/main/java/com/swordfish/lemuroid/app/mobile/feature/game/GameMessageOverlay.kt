@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
@@ -30,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -37,15 +39,17 @@ import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.game.BaseGameScreenViewModel
 import com.swordfish.lemuroid.app.shared.game.GameMessage
+import com.swordfish.lemuroid.app.shared.loading.LoadingBar
 import kotlinx.coroutines.delay
 
 /**
  * NeoBandit: a message over the game, as on desktop (Player::drawTexts): with the look of the FPS overlay, in the
- * bottom left corner, or in the middle ([centered]) where the touch controls are.
+ * bottom left corner, or in the middle ([centered]) where the touch controls are. [busy]: the game waits meanwhile.
  */
 @Composable
 internal fun GameMessageOverlay(
     viewModel: BaseGameScreenViewModel,
+    busy: Boolean,
     centered: Boolean,
 ) {
     val message by viewModel.message.collectAsState()
@@ -54,12 +58,13 @@ internal fun GameMessageOverlay(
         delay(MESSAGE_MS)
         viewModel.takeMessage()
     }
-    GameMessageOverlay(message, centered)
+    GameMessageOverlay(message, busy, centered)
 }
 
 @Composable
 internal fun GameMessageOverlay(
     message: GameMessage?,
+    busy: Boolean,
     centered: Boolean,
 ) {
     // Still there while it fades out.
@@ -69,13 +74,42 @@ internal fun GameMessageOverlay(
         modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.displayCutout).padding(8.dp),
         contentAlignment = if (centered) Alignment.BottomCenter else Alignment.BottomStart,
     ) {
-        AnimatedVisibility(
-            visible = message != null,
-            enter = fadeIn(tween(FADE_IN_MS)),
-            exit = fadeOut(tween(FADE_OUT_MS)),
+        Column(
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start,
         ) {
-            last?.let { MessagePanel(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+            AnimatedVisibility(
+                visible = message != null,
+                enter = fadeIn(tween(FADE_IN_MS)),
+                exit = fadeOut(tween(FADE_OUT_MS)),
+            ) {
+                last?.let { MessagePanel(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+            }
+            AnimatedVisibility(
+                visible = busy,
+                enter = fadeIn(tween(FADE_IN_MS)),
+                exit = fadeOut(tween(FADE_IN_MS)),
+            ) {
+                BusyPanel()
+            }
         }
+    }
+}
+
+/** While the game is saved, loaded, restarted or closed: it stands still, and has to be seen. */
+@Composable
+private fun BusyPanel() {
+    Row(
+        modifier = Modifier.overlayPanel().padding(horizontal = 12.dp, vertical = 9.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        LoadingBar(dark = true)
+        Text(
+            text = stringResource(R.string.game_busy),
+            color = OVERLAY_TEXT,
+            style = MaterialTheme.typography.labelLarge,
+        )
     }
 }
 

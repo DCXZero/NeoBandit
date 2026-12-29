@@ -328,7 +328,6 @@ Every game is checked again, which can take a while. Favorites, play time and sa
 Rebuild the library?	De bibliotheek opnieuw opbouwen?
 Rebuild	Opnieuw opbouwen
 Close the game first: its saves are synced when it ends.	Sluit eerst de game: de saves worden gesynchroniseerd als hij stopt.
-Skip	Overslaan
 Choose RetroArch's folder, or its thumbnails folder	Kies de map van RetroArch, of de map met miniaturen
 Importing artwork	Afbeeldingen importeren
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	Er zijn geen afbeeldingen van RetroArch in die map. Ze staan in de map "thumbnails" van RetroArch.

@@ -67,6 +67,11 @@
         <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="o_mr1">shortEdges</item>
     </style>
 
+    <!-- NeoBandit: what Android 12+ shows while the app opens with the black theme (see AppNightMode). -->
+    <style name="LemuroidMaterialTheme.Black" parent="LemuroidMaterialTheme.Main">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+
     <style name="LemuroidMaterialTheme.Menu" parent="LemuroidMaterialTheme">
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>

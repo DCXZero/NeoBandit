@@ -328,7 +328,6 @@ Every game is checked again, which can take a while. Favorites, play time and sa
 Rebuild the library?	Kitaplık yeniden oluşturulsun mu?
 Rebuild	Yeniden oluştur
 Close the game first: its saves are synced when it ends.	Önce oyunu kapat: kayıtları oyun bitince eşitlenir.
-Skip	Atla
 Choose RetroArch's folder, or its thumbnails folder	RetroArch klasörünü veya küçük resim klasörünü seç
 Importing artwork	Resimler içe aktarılıyor
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	O klasörde RetroArch resmi yok. Resimler RetroArch'ın “thumbnails” klasöründedir.

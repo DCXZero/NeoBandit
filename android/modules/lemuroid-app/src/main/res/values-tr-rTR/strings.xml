@@ -13,6 +13,7 @@
     <string name="display_filter">Video filtresi</string>
     <string name="ok">Tamam</string>
     <string name="cancel">Vazgeç</string>
+    <string name="skip">Atla</string>
     <string name="settings">Ayarlar</string>
     <string name="save_sync">Yedeklemeyi Kaydet</string>
     <string name="back">Geri Gön</string>

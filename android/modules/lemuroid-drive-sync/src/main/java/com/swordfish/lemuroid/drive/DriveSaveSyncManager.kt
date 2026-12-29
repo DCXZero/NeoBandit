@@ -17,6 +17,8 @@ import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import com.swordfish.lemuroid.lib.storage.DocumentFolder
 import com.swordfish.lemuroid.lib.storage.MainFolder
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.job
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.io.ByteArrayOutputStream
@@ -78,7 +80,9 @@ open class DriveSaveSyncManager(
 
     override suspend fun sync(cores: Set<CoreID>): Unit =
         withContext(Dispatchers.IO) {
+            val job = coroutineContext.job
             synchronized(SYNC_LOCK) {
+                stopIfAsked = { job.ensureActive() }
                 val saveSyncResult =
                     runCatching {
                         performSaveSyncForCores(cores)
@@ -89,6 +93,12 @@ open class DriveSaveSyncManager(
                 }
             }
         }
+
+    /**
+     * Throws once the sync was cancelled: a game that was waiting for it starts, and nothing may write its saves
+     * then. Of the sync that has the lock.
+     */
+    private var stopIfAsked: () -> Unit = {}
 
     private fun performSaveSyncForCores(cores: Set<CoreID>) {
         val drive = DriveFactory(access).create() ?: return
@@ -176,6 +186,7 @@ open class DriveSaveSyncManager(
             .filter {
                 !isLocalBackup(it) && include(it)
             }.forEach {
+                stopIfAsked()
                 handleFileSync(drive, remoteFolderId, localTree, it, remoteFilesMap[it], localFilesMap)
             }
     }
@@ -333,6 +344,7 @@ open class DriveSaveSyncManager(
         path: String,
     ) {
         val data = download(drive, remoteFile) ?: return
+        stopIfAsked()
         Timber.i("Downloading file to $path")
         localTree.write(path, data, remoteFile.modifiedTime.value)
     }

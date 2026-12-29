@@ -31,7 +31,7 @@ dependencies {
     implementation(deps.libs.okHttp3)
     implementation(deps.libs.androidx.ktx.core)
     implementation(deps.libs.androidx.lifecycle.commonJava8)
-    implementation(deps.libs.material)
+    implementation(deps.libs.androidx.activity.activity)
     implementation(deps.libs.kotlinxCoroutinesAndroid)
 
     testImplementation("junit:junit:4.13.2")

@@ -17,7 +17,7 @@ object TVUpdateDialogs {
                 // Never takes the remote's focus from the screen (older Android gives it to any view).
                 isFocusable = false
                 descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
-                setContent { AppTheme(darkTheme = true) { AppUpdateDialogs() } }
+                setContent { AppTheme { AppUpdateDialogs() } }
             }
         activity.addContentView(view, ViewGroup.LayoutParams(0, 0))
     }

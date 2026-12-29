@@ -328,7 +328,6 @@ Every game is checked again, which can take a while. Favorites, play time and sa
 Rebuild the library?	Vols reconstruir la biblioteca?
 Rebuild	Reconstrueix
 Close the game first: its saves are synced when it ends.	Tanca primer el joc: les partides se sincronitzen quan acaba.
-Skip	Omet
 Choose RetroArch's folder, or its thumbnails folder	Tria la carpeta de RetroArch, o la seva carpeta de miniatures
 Importing artwork	S'estan important les imatges
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	No hi ha imatges de RetroArch en aquesta carpeta. Són a la carpeta "thumbnails" de RetroArch.

@@ -67,6 +67,8 @@ struct Row {
     bool disabled = false, danger = false;
     /** With danger, a note about something to know, with nothing to lose: yellow. */
     bool caution = false;
+    /** A note about something that goes on: it has the loading bar. */
+    bool busy = false;
     /** A note that's as clear as the rest. */
     bool strong = false;
     /** The one of the list in use. */

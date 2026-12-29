@@ -13,6 +13,7 @@
     <string name="display_filter">ビデオフィルター</string>
     <string name="ok">OK</string>
     <string name="cancel">キャンセル</string>
+    <string name="skip">スキップ</string>
     <string name="settings">設定</string>
     <string name="save_sync">セーブデータを同期</string>
     <string name="back">戻る</string>

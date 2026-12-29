@@ -1,19 +1,15 @@
 package com.swordfish.lemuroid.app.shared.game
 
 import android.app.Activity
-import android.app.AlertDialog
-import android.app.Dialog
+import android.content.Context
 import android.text.format.Formatter
-import androidx.activity.ComponentDialog
-import androidx.compose.ui.platform.ComposeView
 import com.swordfish.lemuroid.R
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
 import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor
-import com.swordfish.lemuroid.app.shared.loading.LoadingLayer
 import com.swordfish.lemuroid.app.shared.main.GameLaunchTaskHandler
-import com.swordfish.lemuroid.app.tv.compose.TVAppTheme
-import com.swordfish.lemuroid.app.tv.shared.TVHelper
+import com.swordfish.lemuroid.app.shared.savesync.SaveSyncWork
 import com.swordfish.lemuroid.common.displayToast
+import com.swordfish.lemuroid.lib.android.AppDialog
+import com.swordfish.lemuroid.lib.android.showAppDialog
 import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.lib.core.CoresSelection
 import com.swordfish.lemuroid.lib.library.CoreID
@@ -21,13 +17,17 @@ import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import com.swordfish.lemuroid.lib.storage.LowStorage
 import com.swordfish.lemuroid.lib.storage.MainFolder
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
@@ -61,12 +61,16 @@ class GameLauncher(
 
         val previousGameRunning = GameProcessLock.isHeldByAnotherProcess(activity.applicationContext)
 
+        val previous = pendingLaunch
         pendingLaunch =
             GlobalScope.launch {
                 var started = false
                 try {
+                    // One that was cancelled ends first: it takes its wait off the screen.
+                    previous?.join()
                     started = launch(activity, game, loadSave, leanback, previousGameRunning)
                 } finally {
+                    GameLaunchWait.current.value = null
                     if (!started && onAborted != null) {
                         withContext(NonCancellable + Dispatchers.Main) { onAborted() }
                     }
@@ -115,14 +119,40 @@ class GameLauncher(
 
     /**
      * NeoBandit: a Drive sync or saves import may be writing save files (e.g. the sync that runs when
-     * the app opens). Instead of refusing the game, it starts as soon as that work is done. Returns
+     * the app opens). Instead of refusing the game, it starts as soon as that work is done. A sync can
+     * be skipped, as on desktop; the rest can't: the game would start without its saves. Returns
      * false if it takes too long.
      */
     private suspend fun waitForSavesWork(activity: Activity): Boolean {
-        val blocked = PendingOperationsMonitor(activity.applicationContext).gameLaunchBlocked()
+        val context = activity.applicationContext
+        val monitor = PendingOperationsMonitor(context)
+        val blocked = monitor.gameLaunchBlocked()
         if (!blocked.first()) return true
-        toast(activity, R.string.game_launcher_waiting_saves)
-        return withTimeoutOrNull(SAVES_WORK_TIMEOUT_MS) { blocked.first { !it } } != null
+        val message = context.getString(R.string.game_launcher_waiting_saves)
+        return withTimeoutOrNull(SAVES_WORK_TIMEOUT_MS) {
+            combine(blocked, monitor.anySaveOperationInProgress()) { waits, syncing -> waits to syncing }
+                .onEach { (waits, syncing) ->
+                    if (waits && syncing) {
+                        waitingFor(message, R.string.skip) { SaveSyncWork.putOff(context) }
+                    } else if (waits) {
+                        waitingFor(message)
+                    }
+                }.first { (waits, _) -> !waits }
+        } != null
+    }
+
+    /** NeoBandit: what the layer over the app says until the next wait or the end of the launch. */
+    private fun waitingFor(
+        message: String,
+        action: Int = R.string.cancel,
+        onAction: () -> Unit = ::cancelLaunch,
+    ) {
+        GameLaunchWait.current.value = GameLaunchWait(message, action, onAction, ::cancelLaunch)
+    }
+
+    private fun cancelLaunch() {
+        GameLaunchWait.current.value = null
+        pendingLaunch?.cancel()
     }
 
     /**
@@ -146,20 +176,9 @@ class GameLauncher(
             }
         if (!confirmed) return false
 
-        val progress =
-            withContext(
-                Dispatchers.Main,
-            ) { GameLaunchHosts.alive(activity)?.let { showCoreDownloadProgress(it, coreID) } }
-        var error: Throwable? = null
-        try {
-            runCatching { coreUpdater.downloadCores(context, listOf(coreID)) }
-                .onFailure {
-                    error = it
-                    Timber.e(it, "Could not download core $coreID")
-                }
-        } finally {
-            withContext(Dispatchers.Main) { runCatching { progress?.dismiss() } }
-        }
+        waitingFor(context.getString(R.string.core_downloading, coreID.coreDisplayName))
+        val error = downloadCore(context, coreID)
+        GameLaunchWait.current.value = null
 
         val installed = runCatching { coreUpdater.coreStatus(context, listOf(coreID))[coreID]?.installed }.getOrNull()
         if (installed == false) {
@@ -178,17 +197,41 @@ class GameLauncher(
         return true
     }
 
+    /** Returns what went wrong. On its own: a cancelled one can take a while to notice, and nobody waits for it. */
+    @OptIn(DelicateCoroutinesApi::class)
+    private suspend fun downloadCore(
+        context: Context,
+        coreID: CoreID,
+    ): Throwable? {
+        // But the next one does: they write the same files.
+        coreDownload?.join()
+        val download =
+            GlobalScope.async(Dispatchers.IO) {
+                runCatching { coreUpdater.downloadCores(context, listOf(coreID)) }
+                    .onFailure { Timber.e(it, "Could not download core $coreID") }
+                    .exceptionOrNull()
+            }
+        coreDownload = download
+        return try {
+            download.await()
+        } catch (e: CancellationException) {
+            download.cancel()
+            throw e
+        }
+    }
+
     private fun showNoStorage(
         activity: Activity,
         message: String,
     ) {
-        if (activity.isFinishing || activity.isDestroyed) return
-        AlertDialog
-            .Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-            .setTitle(R.string.storage_full_title)
-            .setMessage(message)
-            .setPositiveButton(R.string.ok, null)
-            .show()
+        activity.showAppDialog(
+            AppDialog(
+                message = message,
+                title = activity.getString(R.string.storage_full_title),
+                confirm = activity.getString(R.string.ok),
+                dismiss = null,
+            ),
+        )
     }
 
     private suspend fun askToDownloadCore(
@@ -196,66 +239,41 @@ class GameLauncher(
         system: GameSystem,
         coreID: CoreID,
         sizeBytes: Long?,
-    ): Boolean =
-        suspendCancellableCoroutine { continuation ->
-            if (activity.isFinishing || activity.isDestroyed) {
-                continuation.resume(false)
-                return@suspendCancellableCoroutine
+    ): Boolean {
+        GameLaunchWait.current.value = null
+        val systemName = activity.getString(system.titleResId)
+        val message =
+            if (sizeBytes != null) {
+                activity.getString(
+                    R.string.core_download_message,
+                    systemName,
+                    coreID.coreDisplayName,
+                    Formatter.formatShortFileSize(activity, sizeBytes),
+                )
+            } else {
+                activity.getString(R.string.core_download_message_no_size, systemName, coreID.coreDisplayName)
             }
-            val systemName = activity.getString(system.titleResId)
-            val message =
-                if (sizeBytes != null) {
-                    activity.getString(
-                        R.string.core_download_message,
-                        systemName,
-                        coreID.coreDisplayName,
-                        Formatter.formatShortFileSize(activity, sizeBytes),
-                    )
-                } else {
-                    activity.getString(R.string.core_download_message_no_size, systemName, coreID.coreDisplayName)
-                }
+        return suspendCancellableCoroutine { continuation ->
             val answer = { value: Boolean -> if (continuation.isActive) continuation.resume(value) }
-            val dialog =
-                AlertDialog
-                    .Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                    .setTitle(R.string.core_download_title)
-                    .setMessage(message)
-                    .setPositiveButton(R.string.downloads_action) { _, _ -> answer(true) }
-                    .setNegativeButton(R.string.cancel) { _, _ -> answer(false) }
-                    .setOnCancelListener { answer(false) }
-                    // Closed without an answer (the screen was recreated): no download.
-                    .setOnDismissListener { answer(false) }
-                    .show()
-            continuation.invokeOnCancellation { runCatching { dialog.dismiss() } }
-        }
-
-    /** Over the whole app: nothing else can be done meanwhile. */
-    private fun showCoreDownloadProgress(
-        activity: Activity,
-        coreID: CoreID,
-    ): Dialog? {
-        if (activity.isFinishing || activity.isDestroyed) return null
-        val message = activity.getString(R.string.core_downloading, coreID.coreDisplayName)
-        val isTV = TVHelper.isTV(activity.applicationContext)
-        return ComponentDialog(activity, android.R.style.Theme_Translucent_NoTitleBar).apply {
-            setContentView(
-                ComposeView(activity).apply {
-                    setContent {
-                        if (isTV) {
-                            TVAppTheme { LoadingLayer(message) }
-                        } else {
-                            AppTheme { LoadingLayer(message) }
-                        }
-                    }
-                },
-            )
-            setCancelable(false)
-            show()
+            val close =
+                activity.showAppDialog(
+                    AppDialog(
+                        message = message,
+                        title = activity.getString(R.string.core_download_title),
+                        confirm = activity.getString(R.string.downloads_action),
+                        onConfirm = { answer(true) },
+                        dismiss = activity.getString(R.string.cancel),
+                        onDismiss = { answer(false) },
+                        // Closed without an answer (the screen was recreated): no download.
+                        onLost = { answer(false) },
+                    ),
+                )
+            continuation.invokeOnCancellation { activity.runOnUiThread(close) }
         }
     }
 
     private suspend fun waitForPreviousGame(activity: Activity): Boolean {
-        toast(activity, R.string.game_saving_previous)
+        waitingFor(activity.getString(R.string.game_saving_previous))
         return withTimeoutOrNull(PREVIOUS_GAME_TIMEOUT_MS) {
             while (GameProcessLock.isHeldByAnotherProcess(activity.applicationContext)) delay(POLL_MS)
             true
@@ -265,6 +283,9 @@ class GameLauncher(
     companion object {
         @Volatile
         private var pendingLaunch: Job? = null
+
+        @Volatile
+        private var coreDownload: Job? = null
 
         private const val PREVIOUS_GAME_TIMEOUT_MS = 20_000L
         private const val SAVES_WORK_TIMEOUT_MS = 120_000L

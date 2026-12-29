@@ -328,7 +328,6 @@ Every game is checked again, which can take a while. Favorites, play time and sa
 Rebuild the library?	Bygga om biblioteket?
 Rebuild	Bygg om
 Close the game first: its saves are synced when it ends.	Stäng spelet först: dess sparningar synkroniseras när det avslutas.
-Skip	Hoppa över
 Choose RetroArch's folder, or its thumbnails folder	Välj RetroArchs mapp, eller dess mapp med miniatyrer
 Importing artwork	Importerar bilder
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	Det finns inga bilder från RetroArch i den mappen. De finns i RetroArchs mapp "thumbnails".

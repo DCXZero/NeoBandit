@@ -89,6 +89,7 @@ import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberStringPrefere
 import com.swordfish.lemuroid.app.shared.GameInteractor
 import com.swordfish.lemuroid.app.shared.game.BaseGameActivity
 import com.swordfish.lemuroid.app.shared.game.GameLaunchHost
+import com.swordfish.lemuroid.app.shared.game.GameLaunchLayer
 import com.swordfish.lemuroid.app.shared.game.GameLauncher
 import com.swordfish.lemuroid.app.shared.input.InputDeviceManager
 import com.swordfish.lemuroid.app.shared.main.BusyActivity
@@ -204,6 +205,7 @@ class MainActivity :
                             MainScreen(navController)
                         }
                         AppUpdateDialogs()
+                        GameLaunchLayer()
                     }
                 }
             }
@@ -535,7 +537,7 @@ class MainActivity :
 
     override fun activity(): Activity = this
 
-    override fun isBusy(): Boolean = mainViewModel.state.value.operationInProgress ?: false
+    override fun isBusy(): Boolean = mainViewModel.state.value.operationInProgress != null
 
     // NeoBandit: the game screen's result through the activity result API (was onActivityResult).
     private val gameLauncher =
@@ -598,7 +600,7 @@ private const val START_SCREEN_SYSTEMS = "systems"
  * plain. A picture made once for the page's size, so it costs no battery. None on the black theme.
  */
 @Composable
-internal fun Modifier.tintedBackground(): Modifier {
+internal fun Modifier.tintedBackground(alpha: Float = 1f): Modifier {
     val background = MaterialTheme.colorScheme.background
     val tints = LocalBackgroundTint.current
     val most = if (tints) background.withHueOf(LocalTintColor.current) else background
@@ -611,10 +613,12 @@ internal fun Modifier.tintedBackground(): Modifier {
         value = if (empty) null else colors to withContext(Dispatchers.Default) { tintPicture(size, plain, most) }
     }
     return onSizeChanged { size = it }.drawBehind {
-        drawRect(plain)
-        val picture = tint?.takeIf { it.first == colors }?.second ?: return@drawBehind
+        val picture = tint?.takeIf { it.first == colors }?.second
+        // Under the picture too, unless what's behind has to show the same through both.
+        if (picture == null || alpha == 1f) drawRect(plain, alpha = alpha)
+        if (picture == null) return@drawBehind
         val whole = IntSize(this.size.width.roundToInt(), this.size.height.roundToInt())
-        drawImage(picture, dstSize = whole, filterQuality = FilterQuality.None)
+        drawImage(picture, dstSize = whole, alpha = alpha, filterQuality = FilterQuality.None)
     }
 }
 

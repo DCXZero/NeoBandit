@@ -328,7 +328,6 @@ Every game is checked again, which can take a while. Favorites, play time and sa
 Rebuild the library?	إعادة بناء المكتبة؟
 Rebuild	إعادة البناء
 Close the game first: its saves are synced when it ends.	أغلق اللعبة أولًا: يُزامن حفظها عند انتهائها.
-Skip	تخطٍ
 Choose RetroArch's folder, or its thumbnails folder	اختر مجلد RetroArch، أو مجلد صوره المصغرة
 Importing artwork	جارٍ استيراد الصور
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	لا توجد صور RetroArch في هذا المجلد. هي في مجلد "thumbnails" الخاص بـ RetroArch.

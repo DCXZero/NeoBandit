@@ -8,6 +8,7 @@ import androidx.core.content.FileProvider
 import com.swordfish.lemuroid.lib.core.NativeLibraries
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -102,6 +103,7 @@ class AppUpdater(
                                 while (true) {
                                     val count = input.read(buffer)
                                     if (count < 0) break
+                                    ensureActive()
                                     output.write(buffer, 0, count)
                                     done += count
                                     if (total != null) onProgress(done.toFloat() / total)

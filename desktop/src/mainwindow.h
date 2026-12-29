@@ -104,7 +104,7 @@ private:
     void rebuildLibrary();
     QStringList folders() const;
     void openLastGame();
-    void waitFor(const QString& text, std::atomic<bool>* cancelled, const std::function<void()>& task);
+    void waitFor(const QString& text, const std::function<void()>& task);
     /** Of another emulator: from its folder, or a ZIP file. */
     void chooseSaves(bool zip);
     void importSaves(const QString& source);
@@ -293,7 +293,10 @@ private:
     QAction* filterButton = nullptr;
     /** What the app is busy with, at the right of the status bar. */
     QWidget* activity = nullptr;
-    int gamesFound = 0, coversDone = 0, coversAll = 0, cheatsDone = 0, cheatsAll = 0, driveDone = 0, driveAll = 0;
+    int gamesFound = 0, coversDone = 0, coversAll = 0, cheatsDone = 0, cheatsAll = 0, driveDone = 0, driveAll = 0, coversImported = 0, coversToImport = 0;
+    /** While it runs. */
+    std::unique_ptr<QThread> coversImport;
+    std::atomic<bool> stopCoversImport {false};
     QActionGroup* slotActions = nullptr;
     /** Menu entries that show their key, with their text without it. */
     std::vector<std::pair<QAction*, Action>> keyedActions;

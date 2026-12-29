@@ -53,6 +53,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.main.CustomNameDialog
+import com.swordfish.lemuroid.app.mobile.feature.main.tintedBackground
 import com.swordfish.lemuroid.app.tv.compose.TVAppTheme
 import com.swordfish.lemuroid.app.tv.compose.TVListRow
 import com.swordfish.lemuroid.app.tv.shared.BaseTVActivity
@@ -182,7 +183,7 @@ private fun FolderPicker(
         runCatching { firstRow.requestFocus() }
     }
 
-    Row(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    Row(modifier = Modifier.fillMaxSize().tintedBackground()) {
         Column(
             modifier = Modifier.weight(0.4f).fillMaxHeight().padding(start = 48.dp, top = 48.dp, end = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),

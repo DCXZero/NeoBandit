@@ -13,6 +13,7 @@
     <string name="display_filter">Φίλτρο βίντεο</string>
     <string name="ok">Εντάξει</string>
     <string name="cancel">Ακύρωση</string>
+    <string name="skip">Παράλειψη</string>
     <string name="settings">Ρυθμίσεις</string>
     <string name="save_sync">Συγχρονισμός αρχείων αποθήκευσης</string>
     <string name="back">Πίσω</string>

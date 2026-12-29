@@ -54,5 +54,11 @@ TEST_CASE("covers: RetroArch's go to each system's folder, and what was there st
         cancelled = true;
         CHECK(app::importRetroArchCovers(from.path(), to.path(), cancelled).copied == 0);
     }
+    SUBCASE("says how far it is") {
+        int last = -1, files = 0;
+        app::importRetroArchCovers(from.path(), to.path(), cancelled, [&](int done, int all) { last = done, files = all; });
+        CHECK(last == 0);
+        CHECK(files >= 4);
+    }
     SUBCASE("another folder") { CHECK_FALSE(app::importRetroArchCovers(to.path(), to.path(), cancelled).found); }
 }

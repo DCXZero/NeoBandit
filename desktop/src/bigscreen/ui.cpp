@@ -154,9 +154,10 @@ void Ui::setStatus(const std::string& newClock, int newBattery) {
     changed = true;
 }
 
-void Ui::setActivity(const std::string& text) {
-    if (text == activity) return;
+void Ui::setActivity(const std::string& text, float done) {
+    if (text == activity && done == activityDone) return;
     activity = text;
+    activityDone = done;
     changed = true;
 }
 

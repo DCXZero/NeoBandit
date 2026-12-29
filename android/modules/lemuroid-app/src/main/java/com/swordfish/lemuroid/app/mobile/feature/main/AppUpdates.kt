@@ -14,6 +14,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -22,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
@@ -31,8 +34,10 @@ import com.swordfish.lemuroid.app.shared.loading.LoadingBar
 import com.swordfish.lemuroid.ext.feature.update.AppUpdater
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
 /** NeoBandit: asks the update dialog to check GitHub now (Settings > Check for updates). */
@@ -43,6 +48,10 @@ object AppUpdateRequests {
     // the screen being recreated) doesn't cancel a download.
     internal var state by mutableStateOf<UpdateState>(UpdateState.Idle)
     internal val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    internal var download: Job? = null
+
+    /** Asking GitHub, because the user wants to. */
+    val checking = MutableStateFlow(false)
 }
 
 internal sealed interface UpdateState {
@@ -59,7 +68,8 @@ internal sealed interface UpdateState {
 
     data class Downloading(
         val release: AppUpdater.Release,
-        val progress: Float?,
+        /** From 0 to 1, or null when it isn't known. */
+        val progress: State<Float?>,
     ) : UpdateState
 
     /** Downloaded ([apk] null: it failed): the screen in front opens the installer (or the release page). */
@@ -91,8 +101,13 @@ fun AppUpdateDialogs() {
     LaunchedEffect(Unit) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             AppUpdateRequests.manualCheck.collect {
-                Toast.makeText(context, R.string.update_checking, Toast.LENGTH_SHORT).show()
-                val release = updater.checkNow()
+                AppUpdateRequests.checking.value = true
+                val release =
+                    try {
+                        updater.checkNow()
+                    } finally {
+                        AppUpdateRequests.checking.value = false
+                    }
                 if (release != null) {
                     state = UpdateState.Available(release)
                 } else {
@@ -103,14 +118,18 @@ fun AppUpdateDialogs() {
     }
 
     fun startDownload(release: AppUpdater.Release) {
-        state = UpdateState.Downloading(release, null)
-        AppUpdateRequests.scope.launch {
-            val apk =
-                updater.download(release) { progress ->
-                    AppUpdateRequests.state = UpdateState.Downloading(release, progress)
-                }
-            AppUpdateRequests.state = UpdateState.Downloaded(release, apk)
-        }
+        val progress = mutableStateOf<Float?>(null)
+        state = UpdateState.Downloading(release, progress)
+        AppUpdateRequests.download =
+            AppUpdateRequests.scope.launch {
+                val apk = updater.download(release) { progress.value = it }
+                AppUpdateRequests.state = UpdateState.Downloaded(release, apk)
+            }
+    }
+
+    fun cancelDownload() {
+        AppUpdateRequests.download?.cancel()
+        state = UpdateState.Idle
     }
 
     // Handled once, by the screen in front when the download ends (or the next one shown).
@@ -166,16 +185,19 @@ fun AppUpdateDialogs() {
 
         is UpdateState.Downloading -> {
             AlertDialog(
-                onDismissRequest = {},
+                onDismissRequest = ::cancelDownload,
+                properties = DialogProperties(dismissOnClickOutside = false),
                 title = { Text(stringResource(R.string.update_downloading, current.release.version)) },
                 text = {
-                    val progress = current.progress
+                    val known by remember(current) { derivedStateOf { current.progress.value != null } }
                     LoadingBar(
                         modifier = Modifier.fillMaxWidth().height(6.dp),
-                        progress = if (progress != null) ({ progress }) else null,
+                        progress = if (known) ({ current.progress.value ?: 0f }) else null,
                     )
                 },
-                confirmButton = {},
+                confirmButton = {
+                    TextButton(onClick = ::cancelDownload) { Text(stringResource(R.string.cancel)) }
+                },
             )
         }
 

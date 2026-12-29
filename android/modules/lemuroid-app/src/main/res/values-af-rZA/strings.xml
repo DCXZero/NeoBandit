@@ -152,6 +152,7 @@
     <string name="display_filter">Videofilter</string>
     <string name="ok">Goed</string>
     <string name="cancel">Kanselleer</string>
+    <string name="skip">Slaan oor</string>
     <string name="settings">Instellings</string>
     <string name="save_sync">Stoorsinkronisering</string>
     <string name="back">Terug</string>

@@ -1,6 +1,7 @@
 package com.swordfish.lemuroid.app
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.content.Context
 import androidx.startup.AppInitializer
 import androidx.work.ListenableWorker
@@ -9,12 +10,15 @@ import coil.ImageLoaderFactory
 import com.google.android.material.color.DynamicColors
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.shared.covers.CoverUtils
+import com.swordfish.lemuroid.app.shared.showDialogOver
 import com.swordfish.lemuroid.app.shared.startup.GameProcessInitializer
 import com.swordfish.lemuroid.app.shared.startup.MainProcessInitializer
 import com.swordfish.lemuroid.app.shared.storage.LemuroidDocumentsProvider
 import com.swordfish.lemuroid.app.utils.android.isMainProcess
 import com.swordfish.lemuroid.common.coroutines.safeLaunch
 import com.swordfish.lemuroid.ext.feature.context.ContextHandler
+import com.swordfish.lemuroid.lib.android.AppDialog
+import com.swordfish.lemuroid.lib.android.AppDialogs
 import com.swordfish.lemuroid.lib.injection.HasWorkerInjector
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
@@ -29,12 +33,18 @@ import javax.inject.Inject
 class LemuroidApplication :
     DaggerApplication(),
     HasWorkerInjector,
-    ImageLoaderFactory {
+    ImageLoaderFactory,
+    AppDialogs {
     @Inject
     lateinit var workerInjector: DispatchingAndroidInjector<ListenableWorker>
 
     @Inject
     lateinit var retrogradeDb: dagger.Lazy<RetrogradeDatabase>
+
+    override fun showDialog(
+        activity: Activity,
+        dialog: AppDialog,
+    ) = showDialogOver(activity, dialog)
 
     @SuppressLint("CheckResult")
     override fun onCreate() {

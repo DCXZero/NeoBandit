@@ -328,7 +328,6 @@ Every game is checked again, which can take a while. Favorites, play time and sa
 Rebuild the library?	라이브러리를 다시 만들까요?
 Rebuild	다시 만들기
 Close the game first: its saves are synced when it ends.	먼저 게임을 닫으세요. 세이브는 게임이 끝날 때 동기화됩니다.
-Skip	건너뛰기
 Choose RetroArch's folder, or its thumbnails folder	RetroArch 폴더 또는 그 섬네일 폴더를 선택하세요
 Importing artwork	아트워크 가져오는 중
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	그 폴더에 RetroArch 아트워크가 없습니다. RetroArch의 “thumbnails” 폴더에 있습니다.

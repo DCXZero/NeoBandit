@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -18,6 +19,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.luminance
@@ -70,11 +73,21 @@ fun LoadingBar(
 
 /**
  * Over a game or the whole app while everything waits: on dark, what's behind the FPS and the messages, too;
- * on light, the page's color.
+ * on light, the page's color. [action]: the text of a button, which has the focus.
  */
 @Composable
-fun LoadingLayer(message: String) {
-    LoadingPanel(message, Modifier.background(Color(if (isDark()) DARK_LAYER else LIGHT_LAYER)))
+fun LoadingLayer(
+    message: String,
+    action: String? = null,
+    onAction: () -> Unit = {},
+) {
+    LoadingPanel(message, Modifier.background(Color(if (isDark()) DARK_LAYER else LIGHT_LAYER))) {
+        if (action != null) {
+            val focus = remember { FocusRequester() }
+            LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
+            OutlinedButton(onClick = onAction, modifier = Modifier.focusRequester(focus)) { Text(action) }
+        }
+    }
 }
 
 /** The large animation with a message, in the middle of the screen. */
@@ -82,6 +95,7 @@ fun LoadingLayer(message: String) {
 fun LoadingPanel(
     message: String,
     modifier: Modifier = Modifier,
+    below: @Composable () -> Unit = {},
 ) {
     Box(
         modifier = modifier.fillMaxSize(),
@@ -99,6 +113,7 @@ fun LoadingPanel(
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.titleMedium,
             )
+            below()
         }
     }
 }

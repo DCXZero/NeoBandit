@@ -328,7 +328,6 @@ Every game is checked again, which can take a while. Favorites, play time and sa
 Rebuild the library?	Rakennetaanko kirjasto uudelleen?
 Rebuild	Rakenna uudelleen
 Close the game first: its saves are synced when it ends.	Sulje ensin peli: sen tallennukset synkronoidaan, kun se päättyy.
-Skip	Ohita
 Choose RetroArch's folder, or its thumbnails folder	Valitse RetroArchin kansio tai sen pikkukuvakansio
 Importing artwork	Tuodaan kuvia
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	Kansiossa ei ole RetroArchin kuvia. Ne ovat RetroArchin kansiossa ”thumbnails”.

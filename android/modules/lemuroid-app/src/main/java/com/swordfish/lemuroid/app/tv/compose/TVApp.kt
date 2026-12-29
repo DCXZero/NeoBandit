@@ -85,9 +85,6 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.main.tintedBackground
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalDarkTheme
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_LIGHT
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_SYSTEM
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberStringPreference
 import com.swordfish.lemuroid.app.shared.GameInteractor
 import com.swordfish.lemuroid.app.shared.loading.LoadingBar
 import com.swordfish.lemuroid.app.tv.home.TVHomeViewModel
@@ -225,10 +222,7 @@ fun TVApp(
 /** The TV interface's theme: the app's theme (dark unless the light theme is chosen) for TV components. */
 @Composable
 fun TVAppTheme(content: @Composable () -> Unit) {
-    val themeChoice by rememberStringPreference(stringResource(R.string.pref_key_theme), THEME_SYSTEM)
-    AppTheme(darkTheme = themeChoice != THEME_LIGHT) {
-        TVTheme(content)
-    }
+    AppTheme { TVTheme(content) }
 }
 
 /** The app theme's colours (Material 3) for the TV components, which read their own theme. */

@@ -58,7 +58,7 @@ class GameLaunchTaskHandler(
 
     private fun rescheduleBackgroundWork(context: Context) {
         // Let's slightly delay the sync. Maybe the user wants to play another game.
-        SaveSyncWork.enqueueAutoWork(context, 5)
+        SaveSyncWork.enqueueAutoWork(context, SaveSyncWork.AFTER_GAME_MINUTES)
     }
 
     private fun handleUnsuccessfulGameFinish(

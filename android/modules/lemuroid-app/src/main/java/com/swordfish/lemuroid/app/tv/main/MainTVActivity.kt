@@ -8,6 +8,9 @@ import android.os.Build
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -16,9 +19,14 @@ import com.swordfish.lemuroid.app.mobile.feature.main.FirstLaunchSetup
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.CoreDownloads
 import com.swordfish.lemuroid.app.mobile.feature.shortcuts.ShortcutsGenerator
 import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppNightMode
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_SYSTEM
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberStringPreference
 import com.swordfish.lemuroid.app.shared.GameInteractor
 import com.swordfish.lemuroid.app.shared.game.BaseGameActivity
 import com.swordfish.lemuroid.app.shared.game.GameLaunchHost
+import com.swordfish.lemuroid.app.shared.game.GameLaunchLayer
 import com.swordfish.lemuroid.app.shared.game.GameLauncher
 import com.swordfish.lemuroid.app.shared.input.InputDeviceManager
 import com.swordfish.lemuroid.app.shared.main.BusyActivity
@@ -110,7 +118,12 @@ class MainTVActivity :
                         settingsInteractor,
                     ),
             )
-        setContent { TVApp(retrogradeDb, actions, viewModel.inProgress) }
+        setContent {
+            val themeChoice by rememberStringPreference(stringResource(R.string.pref_key_theme), THEME_SYSTEM)
+            LaunchedEffect(themeChoice) { AppNightMode.apply(this@MainTVActivity) }
+            TVApp(retrogradeDb, actions, viewModel.inProgress)
+            AppTheme { GameLaunchLayer() }
+        }
 
         // Asked once, not again each time the screen is recreated.
         if (savedInstanceState == null) ensureLegacyStoragePermissionsIfNeeded()

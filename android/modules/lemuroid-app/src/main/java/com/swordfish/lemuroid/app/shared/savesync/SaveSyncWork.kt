@@ -94,6 +94,7 @@ class SaveSyncWork(
     companion object {
         val UNIQUE_WORK_ID: String = SaveSyncWork::class.java.simpleName
         val UNIQUE_PERIODIC_WORK_ID: String = SaveSyncWork::class.java.simpleName + "Periodic"
+        const val AFTER_GAME_MINUTES = 5L
         private const val IS_AUTO = "IS_AUTO"
 
         fun enqueueManualWork(applicationContext: Context) {
@@ -128,6 +129,12 @@ class SaveSyncWork(
                     .setInitialDelay(delayMinutes, TimeUnit.MINUTES)
                     .build(),
             )
+        }
+
+        /** NeoBandit: stops the sync that runs, for a game to start; the next one is later. */
+        fun putOff(applicationContext: Context) {
+            cancelManualWork(applicationContext)
+            enqueueAutoWork(applicationContext, AFTER_GAME_MINUTES)
         }
 
         fun cancelManualWork(applicationContext: Context) {

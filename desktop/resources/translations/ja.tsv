@@ -328,7 +328,6 @@ Every game is checked again, which can take a while. Favorites, play time and sa
 Rebuild the library?	ライブラリを再構築しますか？
 Rebuild	再構築
 Close the game first: its saves are synced when it ends.	先にゲームを終了してください。セーブは終了時に同期されます。
-Skip	スキップ
 Choose RetroArch's folder, or its thumbnails folder	RetroArch のフォルダ、またはそのサムネイルのフォルダを選択
 Importing artwork	アートワークをインポート中
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	そのフォルダに RetroArch のアートワークはありません。RetroArch の「thumbnails」フォルダにあります。

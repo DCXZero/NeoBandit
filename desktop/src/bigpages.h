@@ -105,7 +105,8 @@ public:
     void askToOpen(const QString& path);
 
     /** What the app is busy with; empty: nothing. */
-    void setActivity(const QString& text);
+    /** [all]: 0 when it isn't known how much it is. */
+    void setActivity(const QString& text, int done, int all);
     /** The game at [path] opens once one is chosen. */
     void chooseSystem(const QString& path, const std::vector<const lemuroid::catalog::GameSystem*>& systems);
 
@@ -261,6 +262,7 @@ private:
     std::vector<lemuroid::cheats::fbneo::Variable> fbneoCheats;
     std::vector<lemuroid::catalog::CoreVariable> fbneoValues;
     QString activity;
+    int activityDone = 0, activityAll = 0;
     /** Whose names the buttons have in their page; null: any console's. */
     const lemuroid::catalog::GameSystem* namesOn = nullptr;
     /** QFontDatabase::WritingSystem: the ones looked for already. */

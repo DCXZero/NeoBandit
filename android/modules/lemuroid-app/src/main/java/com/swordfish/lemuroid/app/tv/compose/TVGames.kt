@@ -1066,7 +1066,7 @@ private val TILE_GAP = 12.dp
 
 /** The big tile's width for its height. */
 private const val HERO_SHAPE = 2.1f
-private val FAVORITE_COLOR = Color(0xFFFFC400)
+private val FAVORITE_COLOR = Color(0xFFFACC15)
 internal const val PAGE_SIZE = 30
 private const val SEARCH_DEBOUNCE_MS = 300L
 internal const val START_FOCUS_DELAY_MS = 100L

@@ -19,7 +19,9 @@ import com.swordfish.lemuroid.lib.core.NativeLibraries
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.catch
@@ -89,7 +91,14 @@ class CoreUpdaterImpl(
 
         // NeoBandit: a failed install is reported (it used to look like a success).
         if (installSession != null) {
-            val status = waitForCompletion(installSession, installManager)
+            val status =
+                try {
+                    waitForCompletion(installSession, installManager)
+                } catch (e: CancellationException) {
+                    // Google Play would go on with it.
+                    withContext(NonCancellable) { cancelPendingInstall(installManager, installSession) }
+                    throw e
+                }
             if (status != SplitInstallSessionStatus.INSTALLED) {
                 throw java.io.IOException("Core install ended with status $status")
             }

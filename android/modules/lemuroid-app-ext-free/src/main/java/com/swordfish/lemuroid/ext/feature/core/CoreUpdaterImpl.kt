@@ -29,6 +29,7 @@ import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.onEach
@@ -164,7 +165,16 @@ class CoreUpdaterImpl(
                 while (true) {
                     val entry = it.nextEntry ?: throw Exception("No library in $url")
                     if (entry.isDirectory || !entry.name.endsWith(".so")) continue
-                    destFile.outputStream().use { output -> it.copyTo(output) }
+                    destFile.outputStream().use { output ->
+                        val buffer = ByteArray(64 * 1024)
+                        while (true) {
+                            // It can be cancelled.
+                            ensureActive()
+                            val count = it.read(buffer)
+                            if (count < 0) break
+                            output.write(buffer, 0, count)
+                        }
+                    }
                     return@withContext
                 }
             }

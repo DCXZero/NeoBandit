@@ -13,6 +13,7 @@
     <string name="display_filter">Filtru video</string>
     <string name="ok">OK</string>
     <string name="cancel">Anulare</string>
+    <string name="skip">Omite</string>
     <string name="settings">Setări</string>
     <string name="save_sync">Salvează sincronizarea</string>
     <string name="back">Înapoi</string>

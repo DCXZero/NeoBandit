@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- NeoBandit: only a dialog, over the settings. Dark as the app's own XML theme. -->
-    <style name="DriveCodeTheme" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="android:windowIsTranslucent">true</item>
-        <item name="android:windowBackground">@android:color/transparent</item>
-    </style>
+    <!-- NeoBandit: only a dialog, over the settings, which has the app's theme (AppDialog). -->
+    <style name="DriveCodeTheme" parent="android:Theme.Translucent.NoTitleBar" />
 </resources>

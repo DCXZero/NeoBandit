@@ -6,6 +6,8 @@ import com.swordfish.lemuroid.lib.core.CoresRelease
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import retrofit2.Response
 import timber.log.Timber
@@ -55,6 +57,8 @@ class PPSSPPAssetsManager : CoreID.AssetsManager {
         zip.use { zipInputStream ->
             val rootPath = coreAssetsDirectory.canonicalPath + File.separator
             while (true) {
+                // It can be cancelled.
+                currentCoroutineContext().ensureActive()
                 val entry = zipInputStream.nextEntry ?: break
                 // libretro's PPSSPP.zip keeps everything inside a "PPSSPP/" folder.
                 val name = entry.name.removePrefix("$PPSSPP_ASSETS_FOLDER_NAME/")

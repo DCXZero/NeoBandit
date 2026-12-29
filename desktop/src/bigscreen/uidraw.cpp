@@ -50,7 +50,9 @@ constexpr float ZOOM = 0.04f;
 constexpr float RING_AWAY = 4, RING = 3;
 /** Behind the FPS and the messages, and over all that waits: Tailwind CSS's neutral-950, mostly solid. On light, what waits is under the page's color. */
 constexpr Color LAYER = faded(solid(0x0a0a0a), 0.9f), LIGHT_LAYER = faded(solid(0xf3f3f3), 0.9f);
-constexpr Color SHADE = 0x99000000, STAR = solid(0xffc800), RED = solid(0xf87171), DARK_RED = solid(0xdc2626);
+/** The loading bar in small places. */
+constexpr float BAR_WIDE = 48, BAR_HIGH = 5;
+constexpr Color SHADE = 0x99000000, STAR = solid(0xfacc15), RED = solid(0xf87171), DARK_RED = solid(0xdc2626);
 
 /** [turn]: 0 to 1, around the wheel of colors. */
 Color colorOf(float turn, float saturation, float lightness) {
@@ -155,11 +157,13 @@ float Ui::drawPicture(const std::string& name, const Box& box, Color tint, float
     return shown.opacity;
 }
 
-void Ui::drawLoadingBar(const Box& bar) {
+void Ui::drawLoadingBar(const Box& bar, float done) {
     namespace loading = lemuroid::loading;
-    const auto now = loading::at(loadingTime);
+    auto now = loading::at(loadingTime);
+    if (done >= 0) now.left = 0, now.right = std::min(done, 1.0f);
     const auto first = solid(look.dark ? loading::CYAN : loading::CYAN_ON_LIGHT), last = solid(loading::PURPLE);
     canvas.pill(bar, bar, soft(0.11f), soft(0.11f));
+    if (done == 0) return;
     const Box light {bar.x + bar.w * now.left, bar.y, std::max(bar.h, bar.w * (now.right - now.left)), bar.h};
     for (int i = loading::GLOWS - 1; i >= 0; i--) {
         const auto glow = loading::glow(i, !look.dark);
@@ -168,7 +172,7 @@ void Ui::drawLoadingBar(const Box& bar) {
     canvas.pill(light, bar, first, last);
     // As if it was made of glass.
     canvas.shine({light.x + bar.h * 0.12f, light.y + bar.h * 0.08f, light.w - bar.h * 0.24f, bar.h * 0.44f}, 0.65f, 0.13f);
-    moving = true;
+    moving |= done < 0;
 }
 
 void Ui::drawLoading(const Box& box) {
@@ -847,6 +851,13 @@ void Ui::drawRow(const Box& box, const Row& row, bool focus, float grow) {
     }
     if (row.kind == Row::Kind::Note) {
         if (row.danger) return drawWarning(box, row, 15 * grow);
+        if (row.busy) {
+            const float middle = box.y + box.h / 2;
+            drawLoadingBar({x, middle - BAR_HIGH / 2, BAR_WIDE, BAR_HIGH});
+            x += BAR_WIDE + 16;
+            canvas.text(x, middle, row.text, {.size = 15 * grow, .color = look.muted, .most = box.right() - x - 18});
+            return;
+        }
         canvas.paragraph(x, box.y + 6, box.w - 36, row.text, 15 * grow, row.strong ? look.text : look.muted);
         return;
     }
@@ -1244,8 +1255,8 @@ void Ui::drawFooter() {
         x -= 26;
     }
     if (inGame || activity.empty()) return;
-    constexpr float WIDE = 48, HIGH = 5, BEFORE = MARGIN + WIDE + 16;
-    drawLoadingBar({MARGIN, middle - HIGH / 2, WIDE, HIGH});
+    constexpr float BEFORE = MARGIN + BAR_WIDE + 16;
+    drawLoadingBar({MARGIN, middle - BAR_HIGH / 2, BAR_WIDE, BAR_HIGH}, activityDone);
     canvas.text(BEFORE, middle, activity, {.size = 15, .color = faded(color, 0.7f), .most = x - BEFORE});
 }
 

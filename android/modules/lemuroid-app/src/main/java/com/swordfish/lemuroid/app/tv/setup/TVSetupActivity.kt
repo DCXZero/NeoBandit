@@ -27,12 +27,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.main.FirstLaunchSetup
 import com.swordfish.lemuroid.app.mobile.feature.main.FirstLaunchSetupScreen
+import com.swordfish.lemuroid.app.mobile.feature.main.tintedBackground
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.focusOutline
 import com.swordfish.lemuroid.app.shared.library.DownloadSettings
@@ -64,7 +66,7 @@ class TVSetupActivity : ComponentActivity() {
                 done()
             }
             BackHandler(onBack = leaveEarly)
-            AppTheme(darkTheme = true) {
+            AppTheme {
                 if (!appFolderOnly && TVHelper.isSAFSupported(this)) {
                     FirstLaunchSetupScreen(onDone = { done() }, onBack = leaveEarly)
                 } else {
@@ -90,7 +92,11 @@ class TVSetupActivity : ComponentActivity() {
         val focus = remember { FocusRequester() }
         LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
 
-        Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Surface(
+            modifier = Modifier.fillMaxSize().tintedBackground(),
+            color = Color.Transparent,
+            contentColor = MaterialTheme.colorScheme.onBackground,
+        ) {
             Column(
                 modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(48.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),

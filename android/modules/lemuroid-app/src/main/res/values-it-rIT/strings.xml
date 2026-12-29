@@ -13,6 +13,7 @@
     <string name="display_filter">Filtro video</string>
     <string name="ok">OK</string>
     <string name="cancel">Annulla</string>
+    <string name="skip">Salta</string>
     <string name="settings">Impostazioni</string>
     <string name="save_sync">Sincronizza Salvataggi</string>
     <string name="back">Indietro</string>

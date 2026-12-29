@@ -328,7 +328,6 @@ Every game is checked again, which can take a while. Favorites, play time and sa
 Rebuild the library?	Zbudować bibliotekę od nowa?
 Rebuild	Zbuduj od nowa
 Close the game first: its saves are synced when it ends.	Najpierw zamknij grę: jej zapisy są synchronizowane po zakończeniu.
-Skip	Pomiń
 Choose RetroArch's folder, or its thumbnails folder	Wybierz folder RetroArch lub jego folder miniatur
 Importing artwork	Importowanie obrazów
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	W tym folderze nie ma obrazów z RetroArch. Są w folderze „thumbnails” programu RetroArch.

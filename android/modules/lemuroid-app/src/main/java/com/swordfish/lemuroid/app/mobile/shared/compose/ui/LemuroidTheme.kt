@@ -50,7 +50,7 @@ fun AppTheme(
     content: @Composable () -> Unit,
 ) {
     val themeChoice by rememberStringPreference(stringResource(R.string.pref_key_theme), THEME_SYSTEM)
-    val systemDark = isSystemInDarkTheme()
+    val systemDark = isSystemInDarkTheme() || rememberIsTV()
     val dark =
         darkTheme ?: when (themeChoice) {
             THEME_DARK, THEME_BLACK -> true
@@ -84,11 +84,7 @@ private fun AppColors(
             else -> baseColors.plainBackground(darkTheme)
         }
 
-    val isTV =
-        remember {
-            com.swordfish.lemuroid.app.tv.shared.TVHelper
-                .isTV(context)
-        }
+    val isTV = rememberIsTV()
 
     // NeoBandit: standard Material 3 colours (the main screens add the Background tint).
     // Switching theme, app color or pure black fades the colours instead of jumping.
@@ -374,25 +370,30 @@ fun ThemedSystemBars() {
 
 /**
  * NeoBandit: tells Android 12+ the Theme setting, so the window shown while the app opens (before
- * any of its own drawing) is already light or dark as chosen, instead of following the phone.
+ * any of its own drawing) is already light, dark or black as chosen, instead of following the phone.
  */
 object AppNightMode {
     private const val PREF_APPLIED = "app_theme_night_mode_applied"
 
-    fun apply(context: android.content.Context) {
+    fun apply(activity: android.app.Activity) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
-        val preferences = SharedPreferencesHelper.getSharedPreferences(context)
-        val choice = preferences.getString(context.getString(R.string.pref_key_theme), THEME_SYSTEM)
+        val preferences = SharedPreferencesHelper.getSharedPreferences(activity)
+        val choice = preferences.getString(activity.getString(R.string.pref_key_theme), THEME_SYSTEM)
+        // 0: the app's own.
+        val opening = if (choice == THEME_BLACK) R.style.LemuroidMaterialTheme_Black else 0
+        runCatching { activity.splashScreen.setSplashScreenTheme(opening) }
+        // A TV's is dark: they have no such setting.
+        val dark = choice == THEME_DARK || choice == THEME_BLACK || (choice != THEME_LIGHT && TVHelper.isTV(activity))
         val mode =
-            when (choice) {
-                THEME_DARK, THEME_BLACK -> android.app.UiModeManager.MODE_NIGHT_YES
-                THEME_LIGHT -> android.app.UiModeManager.MODE_NIGHT_NO
+            when {
+                dark -> android.app.UiModeManager.MODE_NIGHT_YES
+                choice == THEME_LIGHT -> android.app.UiModeManager.MODE_NIGHT_NO
                 else -> android.app.UiModeManager.MODE_NIGHT_AUTO
             }
         // Only when it changes: setting it again would restart the screen for nothing.
         if (preferences.getInt(PREF_APPLIED, -1) == mode) return
         runCatching {
-            context.getSystemService(android.app.UiModeManager::class.java)?.setApplicationNightMode(mode)
+            activity.getSystemService(android.app.UiModeManager::class.java)?.setApplicationNightMode(mode)
             preferences.edit().putInt(PREF_APPLIED, mode).apply()
         }
     }

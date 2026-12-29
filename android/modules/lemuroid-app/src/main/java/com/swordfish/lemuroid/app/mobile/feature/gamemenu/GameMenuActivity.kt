@@ -68,6 +68,7 @@ import com.swordfish.lemuroid.app.mobile.feature.gamemenu.coreoptions.GameMenuCo
 import com.swordfish.lemuroid.app.mobile.feature.gamemenu.states.GameMenuStatesScreen
 import com.swordfish.lemuroid.app.mobile.feature.gamemenu.states.GameMenuStatesViewModel
 import com.swordfish.lemuroid.app.mobile.feature.main.SCREEN_FADE_MS
+import com.swordfish.lemuroid.app.mobile.feature.main.tintedBackground
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberIsTV
@@ -382,8 +383,9 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                 modifier =
                     Modifier
                         .fillMaxHeight()
-                        .width(panelWidth),
-                color = MaterialTheme.colorScheme.surface.copy(alpha = MENU_ALPHA),
+                        .width(panelWidth)
+                        .tintedBackground(MENU_ALPHA),
+                color = androidx.compose.ui.graphics.Color.Transparent,
                 // A see-through colour isn't one of the theme's, so the text colour is set explicitly
                 // (otherwise it falls back to black, unreadable in dark mode).
                 contentColor = MaterialTheme.colorScheme.onSurface,

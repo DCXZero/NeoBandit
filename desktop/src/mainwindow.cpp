@@ -345,6 +345,10 @@ MainWindow::~MainWindow() {
     for (const auto& [_, screen] : screens) screen.view->disconnect(this);
     // Saves the game, while the window it draws in is still there.
     player.reset();
+    if (!coversImport) return;
+    coversImport->disconnect(this);
+    stopCoversImport = true;
+    coversImport->wait();
 }
 
 // The window
@@ -891,21 +895,20 @@ void MainWindow::downloadCheats() {
     cheatDownloads.start(library.games());
 }
 
-/** Does it on another thread, with nothing else starting meanwhile. [cancelled]: set by its button; null: there's none. */
-void MainWindow::waitFor(const QString& text, std::atomic<bool>* cancelled, const std::function<void()>& task) {
+/** Does it on another thread, with nothing else starting meanwhile. */
+void MainWindow::waitFor(const QString& text, const std::function<void()>& task) {
     auto* front = QApplication::activeWindow();
-    WaitDialog waiting(text, cancelled != nullptr ? tl("Cancel") : QString(), front != nullptr ? front : this);
+    WaitDialog waiting(text, QString(), front != nullptr ? front : this);
     waiting.setWindowTitle(NAME);
     waiting.setMinimumDuration(0);
     waiting.setWindowFlags(Qt::Dialog | Qt::CustomizeWindowHint | Qt::WindowTitleHint);
-    if (cancelled != nullptr) connect(&waiting, &WaitDialog::canceled, this, [cancelled] { *cancelled = true; });
     const std::unique_ptr<QThread> work(QThread::create(task));
     QEventLoop loop;
     connect(work.get(), &QThread::finished, &loop, &QEventLoop::quit);
     work->start();
     // Over the window's UI, one that keeps the rest from being used meanwhile.
     if (!bigScreen->isOn()) waiting.show();
-    else bigScreen->wait(text, cancelled != nullptr ? tl("Cancel") : QString(), [cancelled] { if (cancelled != nullptr) *cancelled = true; });
+    else bigScreen->wait(text, QString(), {});
     loop.exec();
     bigScreen->endWait();
     work->wait();
@@ -939,9 +942,9 @@ void MainWindow::syncDrive(const catalog::GameSystem* system, bool asked) {
     showActivity();
 }
 
-void MainWindow::waitForDrive(const catalog::GameSystem* system, const QString& text) {
+void MainWindow::waitForDrive(const catalog::GameSystem* system, const QString& message) {
     waitingForDrive = true;
-    WaitDialog waiting(text, tl("Skip"), this);
+    WaitDialog waiting(message, text("skip"), this);
     waiting.setWindowTitle(NAME);
     waiting.setMinimumDuration(400);
     bool skipped = false;
@@ -952,7 +955,7 @@ void MainWindow::waitForDrive(const catalog::GameSystem* system, const QString& 
     if (bigScreen->isOn()) {
         // Its own is instead of this one.
         waiting.reset();
-        bigScreen->wait(text, tl("Skip"), skip);
+        bigScreen->wait(message, text("skip"), skip);
     }
     QEventLoop loop;
     connect(&drive, &Drive::finished, &loop, &QEventLoop::quit);
@@ -980,15 +983,33 @@ void MainWindow::importCovers() {
 }
 
 void MainWindow::importCoversFrom(const QString& folder) {
-    CoversImport result;
-    std::atomic<bool> cancelled {false};
-    waitFor(tl("Importing artwork..."), &cancelled, [&] { result = importRetroArchCovers(folder, QString::fromStdString(data.covers()), cancelled); });
-    covers.retry();
-    if (!result.found) return tell(tl("There's no artwork from RetroArch in that folder. It's in RetroArch's \"thumbnails\" folder."), true);
-    QStringList lines {result.copied == 1 ? tl("Imported 1 picture.") : tl("Imported %1 pictures.").arg(result.copied)};
-    if (result.kept > 0) lines << tl("%1 were already here, and weren't replaced.").arg(result.kept);
-    if (result.failed > 0) lines << tl("%1 couldn't be copied. Is the disk full?").arg(result.failed);
-    tell(lines.join("\n\n"), result.failed > 0);
+    if (coversImport) return;
+    coversImported = coversToImport = 0;
+    const auto result = std::make_shared<CoversImport>();
+    coversImport.reset(QThread::create([this, folder, result, places = QString::fromStdString(data.covers())] {
+        *result = importRetroArchCovers(folder, places, stopCoversImport, [this](int done, int all) {
+            QMetaObject::invokeMethod(this, [this, done, all] {
+                coversImported = done;
+                coversToImport = all;
+                if (coversImport) showActivity();
+            }, Qt::QueuedConnection);
+        });
+    }));
+    connect(coversImport.get(), &QThread::finished, this, [this, result] {
+        coversImport->wait();
+        coversImport.reset();
+        showActivity();
+        covers.retry();
+        if (closing) return;
+        if (!result->found) return tell(tl("There's no artwork from RetroArch in that folder. It's in RetroArch's \"thumbnails\" folder."), true);
+        QStringList lines {result->copied == 1 ? tl("Imported 1 picture.") : tl("Imported %1 pictures.").arg(result->copied)};
+        if (result->kept > 0) lines << tl("%1 were already here, and weren't replaced.").arg(result->kept);
+        if (result->failed == 0) return mention(lines.join(' '));
+        lines << tl("%1 couldn't be copied. Is the disk full?").arg(result->failed);
+        tell(lines.join("\n\n"), true);
+    });
+    coversImport->start();
+    showActivity();
 }
 
 void MainWindow::chooseSaves(bool zip) {
@@ -1011,7 +1032,7 @@ void MainWindow::importSaves(const QString& source) {
 void MainWindow::doImportSaves(const QString& source) {
     ImportResult result;
     const auto games = library.games();
-    waitFor(tl("Importing saves..."), nullptr, [&] {
+    waitFor(tl("Importing saves..."), [&] {
         try {
             result = app::importSaves(source, data, library, games);
         } catch (const std::exception& problem) {
@@ -1822,7 +1843,7 @@ void MainWindow::updatePlay() {
 }
 
 void MainWindow::showActivity() {
-    const bool busy = updateAsked || library.scanning() || drive.syncing() || coversDone < coversAll || cheatsDone < cheatsAll;
+    const bool busy = updateAsked || library.scanning() || drive.syncing() || coversImport || coversDone < coversAll || cheatsDone < cheatsAll;
     auto* text = activity->findChild<QLabel*>();
     auto* bar = activity->findChild<LoadingBar*>();
     const bool scanning = library.scanning();
@@ -1837,6 +1858,10 @@ void MainWindow::showActivity() {
         text->setText(tl("Syncing with Google Drive"));
         bar->setRange(0, driveAll);
         bar->setValue(driveDone);
+    } else if (coversImport) {
+        text->setText(tl("Importing artwork..."));
+        bar->setRange(0, coversToImport);
+        bar->setValue(coversImported);
     } else if (cheatsDone < cheatsAll) {
         text->setText(tl("Downloading cheats: %1 of %2").arg(cheatsDone).arg(cheatsAll));
         bar->setRange(0, cheatsAll);
@@ -1847,7 +1872,7 @@ void MainWindow::showActivity() {
         bar->setValue(coversDone);
     }
     activity->setVisible(busy);
-    bigScreen->setActivity(busy ? text->text() : QString());
+    bigScreen->setActivity(busy ? text->text() : QString(), bar->value(), bar->maximum());
     emit activityChanged(busy ? text->text() : QString(), bar->value(), bar->maximum());
 }
 

@@ -5,6 +5,7 @@ import androidx.work.NetworkType
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.mobile.feature.main.AppUpdateRequests
 import com.swordfish.lemuroid.app.shared.cheats.CheatsDownloadWork
 import com.swordfish.lemuroid.app.shared.covers.CoversDownloadWork
 import com.swordfish.lemuroid.app.shared.covers.CoversImportWork
@@ -40,11 +41,14 @@ class PendingOperationsMonitor(
         SAVES_MOVE(SavesMoveWork.UNIQUE_WORK_ID, false, null),
     }
 
-    fun anyOperationInProgress(): Flow<Boolean> = operationNameInProgress().map { it != null }
-
     /** NeoBandit: the name of what's running, the first one in the order above; null when nothing is. */
+    fun operationNameInProgress(): Flow<Int?> =
+        combine(workNameInProgress(), AppUpdateRequests.checking) { work, checking ->
+            work ?: R.string.update_checking.takeIf { checking }
+        }
+
     @OptIn(FlowPreview::class)
-    fun operationNameInProgress(): Flow<Int?> {
+    private fun workNameInProgress(): Flow<Int?> {
         val shown = Operation.entries.filter { it.nameId != null }
         return combine(shown.map { operationInProgress(it) }) { running ->
             shown.filterIndexed { index, _ -> running[index] }.firstOrNull()?.nameId

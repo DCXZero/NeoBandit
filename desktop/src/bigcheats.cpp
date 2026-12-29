@@ -127,7 +127,8 @@ BigScreen::Page BigScreen::cheatsPage() {
     if (!cheats) return page;
     if (!cheatsReady) {
         page.rows.push_back(note(cheatsNews));
-        if (cheatsNews != tl("Looking for cheats...")) page.rows.push_back(action(tl("Try again"), [this] {
+        page.rows.back().busy = cheatsNews == tl("Looking for cheats...");
+        if (!page.rows.back().busy) page.rows.push_back(action(tl("Try again"), [this] {
             cheatsNews = tl("Looking for cheats...");
             show(Surface::Menu);
             cheats->load();
@@ -299,6 +300,7 @@ BigScreen::Page BigScreen::fbneoPage() {
     Page page {.title = tls("Cheats"), .subtitle = window.playingTitle.toStdString()};
     if (!cheatsReady) {
         page.rows.push_back(note(tl("Looking for cheats...")));
+        page.rows.back().busy = true;
         return page;
     }
     const auto options = fbneo::parseOptions(fbneoCheats);

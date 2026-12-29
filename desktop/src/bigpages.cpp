@@ -171,7 +171,7 @@ void BigScreen::prepare() {
     // A new one has none.
     if (!before) lettersFound.clear();
     updateLook();
-    setActivity(activity);
+    setActivity(activity, activityDone, activityAll);
 }
 
 void BigScreen::updateViews() {
@@ -273,9 +273,11 @@ void BigScreen::updateLibrary() {
     window.player->withBigScreen([library = std::move(library)](Ui& ui) mutable { ui.setLibrary(std::move(library)); });
 }
 
-void BigScreen::setActivity(const QString& text) {
+void BigScreen::setActivity(const QString& text, int done, int all) {
     activity = text;
-    if (on) window.player->withBigScreen([text = text.toStdString()](Ui& ui) { ui.setActivity(text); });
+    activityDone = done;
+    activityAll = all;
+    if (on) window.player->withBigScreen([text = text.toStdString(), part = all > 0 ? float(done) / float(all) : -1](Ui& ui) { ui.setActivity(text, part); });
 }
 
 void BigScreen::forgetCovers() {

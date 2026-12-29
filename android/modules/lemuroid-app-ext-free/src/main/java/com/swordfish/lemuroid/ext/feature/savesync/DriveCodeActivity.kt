@@ -5,21 +5,17 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.graphics.Typeface
 import android.net.Uri
 import android.os.Bundle
-import android.view.Gravity
 import android.view.WindowManager
-import android.widget.LinearLayout
-import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
+import androidx.activity.ComponentActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.swordfish.lemuroid.ext.R
+import com.swordfish.lemuroid.lib.android.AppDialog
+import com.swordfish.lemuroid.lib.android.showAppDialog
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -35,10 +31,10 @@ import com.swordfish.lemuroid.drive.R as DriveR
  * device. Google is only asked while this screen is visible, so it doesn't matter what Android does
  * with the app while the user is in the browser.
  */
-class DriveCodeActivity : AppCompatActivity() {
+class DriveCodeActivity : ComponentActivity() {
     private val account by lazy { DriveAccount.of(this) }
     private var code: GoogleDeviceSignIn.Code? = null
-    private var dialog: AlertDialog? = null
+    private var closeDialog: () -> Unit = {}
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -62,11 +58,6 @@ class DriveCodeActivity : AppCompatActivity() {
             outState.putStringArray(STATE_CODE, arrayOf(it.deviceCode, it.userCode, it.pageUrl))
             outState.putLongArray(STATE_TIMES, longArrayOf(it.expiresAt, it.intervalSeconds))
         }
-    }
-
-    override fun onDestroy() {
-        dialog?.dismiss()
-        super.onDestroy()
     }
 
     private fun readCode(state: Bundle): GoogleDeviceSignIn.Code? {
@@ -128,40 +119,21 @@ class DriveCodeActivity : AppCompatActivity() {
         }
 
     private fun showCode(code: GoogleDeviceSignIn.Code) {
-        dialog?.setOnDismissListener(null)
-        dialog?.dismiss()
+        closeDialog()
         val address = code.pageUrl.removePrefix("https://").removePrefix("www.")
-        val padding = (PADDING_DP * resources.displayMetrics.density).toInt()
-        val message = TextView(this).apply { text = getString(R.string.gdrive_code_message, address) }
-        val codeView =
-            TextView(this).apply {
-                text = code.userCode
-                textSize = CODE_TEXT_SP
-                typeface = Typeface.MONOSPACE
-                gravity = Gravity.CENTER
-                setTextIsSelectable(!isTv())
-                setPadding(0, padding, 0, 0)
-            }
-        message.textSize = MESSAGE_TEXT_SP
-        val content =
-            LinearLayout(this).apply {
-                orientation = LinearLayout.VERTICAL
-                setPadding(padding, padding / 2, padding, 0)
-                addView(message)
-                addView(codeView)
-            }
-        val builder =
-            MaterialAlertDialogBuilder(this)
-                .setTitle("Google Drive")
-                .setView(content)
-                .setNegativeButton(android.R.string.cancel) { _, _ -> finish() }
-                .setOnCancelListener { finish() }
-        if (!isTv()) builder.setPositiveButton(R.string.gdrive_code_open, null)
-        dialog =
-            builder.show().also {
-                // Set here so that it doesn't close the dialog.
-                it.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener { openPage(code) }
-            }
+        closeDialog =
+            showAppDialog(
+                AppDialog(
+                    message = getString(R.string.gdrive_code_message, address),
+                    title = "Google Drive",
+                    code = code.userCode,
+                    confirm = if (isTv()) null else getString(R.string.gdrive_code_open),
+                    onConfirm = { openPage(code) },
+                    staysOpen = true,
+                    dismiss = getString(android.R.string.cancel),
+                    onDismiss = ::finish,
+                ),
+            )
     }
 
     private fun openPage(code: GoogleDeviceSignIn.Code) {
@@ -187,8 +159,5 @@ class DriveCodeActivity : AppCompatActivity() {
         const val STATE_CODE = "code"
         const val STATE_TIMES = "times"
         const val SLOWER_SECONDS = 5L
-        const val PADDING_DP = 24
-        const val CODE_TEXT_SP = 28f
-        const val MESSAGE_TEXT_SP = 16f
     }
 }

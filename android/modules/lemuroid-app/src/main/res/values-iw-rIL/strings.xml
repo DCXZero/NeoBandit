@@ -13,6 +13,7 @@
     <string name="display_filter">מסנן וידאו</string>
     <string name="ok">בסדר</string>
     <string name="cancel">ביטול</string>
+    <string name="skip">דילוג</string>
     <string name="settings">הגדרות</string>
     <string name="save_sync">שמור סנכרון</string>
     <string name="settings_category_general">כללי</string>

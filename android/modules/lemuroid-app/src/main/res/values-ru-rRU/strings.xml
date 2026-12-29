@@ -13,6 +13,7 @@
     <string name="display_filter">Видеофильтр</string>
     <string name="ok">ОК</string>
     <string name="cancel">Отмена</string>
+    <string name="skip">Пропустить</string>
     <string name="settings">Настройки</string>
     <string name="save_sync">Сохранить синхронизацию</string>
     <string name="back">Назад</string>

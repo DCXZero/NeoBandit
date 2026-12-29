@@ -328,7 +328,6 @@ Every game is checked again, which can take a while. Favorites, play time and sa
 Rebuild the library?	重建游戏库？
 Rebuild	重建
 Close the game first: its saves are synced when it ends.	请先关闭游戏：存档会在游戏结束时同步。
-Skip	跳过
 Choose RetroArch's folder, or its thumbnails folder	选择 RetroArch 的文件夹，或其缩略图文件夹
 Importing artwork	正在导入图片
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	该文件夹中没有 RetroArch 的图片。图片位于 RetroArch 的“thumbnails”文件夹中。

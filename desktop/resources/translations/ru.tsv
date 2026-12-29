@@ -328,7 +328,6 @@ Every game is checked again, which can take a while. Favorites, play time and sa
 Rebuild the library?	Перестроить библиотеку?
 Rebuild	Перестроить
 Close the game first: its saves are synced when it ends.	Сначала закройте игру: её сохранения синхронизируются по завершении.
-Skip	Пропустить
 Choose RetroArch's folder, or its thumbnails folder	Выберите папку RetroArch или его папку миниатюр
 Importing artwork	Импорт изображений
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	В этой папке нет изображений RetroArch. Они находятся в папке «thumbnails» программы RetroArch.

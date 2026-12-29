@@ -73,7 +73,7 @@
             android:name="com.swordfish.lemuroid.app.shared.game.ExternalGameLauncherActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|mnc|colorMode|density|fontScale|fontWeightAdjustment|keyboard|layoutDirection|locale|mcc|navigation|smallestScreenSize|touchscreen|uiMode"
             android:exported="true"
-            android:theme="@style/LemuroidMaterialTheme.Game">
+            android:theme="@style/LemuroidMaterialTheme.Invisible">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -120,7 +120,7 @@
         <!-- TV activities -->
         <activity
             android:name=".app.tv.main.MainTVActivity"
-            android:configChanges="keyboard|keyboardHidden|navigation"
+            android:configChanges="keyboard|keyboardHidden|navigation|uiMode"
             android:exported="true"
             android:theme="@style/LemuroidMaterialTheme">
             <intent-filter>

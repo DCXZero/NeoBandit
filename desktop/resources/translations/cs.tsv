@@ -328,7 +328,6 @@ Every game is checked again, which can take a while. Favorites, play time and sa
 Rebuild the library?	Znovu sestavit knihovnu?
 Rebuild	Sestavit znovu
 Close the game first: its saves are synced when it ends.	Nejprve zavřete hru: její pozice se synchronizují po ukončení.
-Skip	Přeskočit
 Choose RetroArch's folder, or its thumbnails folder	Vyberte složku RetroArch nebo jeho složku s miniaturami
 Importing artwork	Import obrázků
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	V této složce nejsou obrázky z RetroArch. Jsou ve složce „thumbnails“ programu RetroArch.

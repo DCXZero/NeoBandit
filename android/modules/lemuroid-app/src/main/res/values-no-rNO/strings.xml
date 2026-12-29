@@ -13,6 +13,7 @@
     <string name="display_filter">Videofilter</string>
     <string name="ok">OK</string>
     <string name="cancel">Avbryt</string>
+    <string name="skip">Hopp over</string>
     <string name="settings">Innstillinger</string>
     <string name="save_sync">Lagre synkronisering</string>
     <string name="back">Tilbake</string>

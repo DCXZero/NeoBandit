@@ -13,6 +13,7 @@
     <string name="display_filter">Videószűrő</string>
     <string name="ok">OK</string>
     <string name="cancel">Mégse</string>
+    <string name="skip">Kihagyás</string>
     <string name="settings">Beállítások</string>
     <string name="save_sync">Mentés szinkronizáció</string>
     <string name="settings_category_general">Általános</string>
