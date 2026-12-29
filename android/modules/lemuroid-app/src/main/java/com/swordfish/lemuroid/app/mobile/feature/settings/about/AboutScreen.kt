@@ -90,9 +90,10 @@ private fun AboutHeader() {
     // A TV's page isn't high, and only scrolls to what has the focus.
     if (LocalTVSettingsPage.current) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            // Beside the icon, as much as there is over and under it.
+            modifier = Modifier.fillMaxWidth().padding(start = 54.dp, end = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(54.dp),
         ) {
             AppIcon()
             Column(modifier = Modifier.weight(1f)) { AboutTexts(TextAlign.Start) }
