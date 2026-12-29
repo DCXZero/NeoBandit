@@ -931,11 +931,15 @@ const std::vector<GameSystem>& allSystems() {
                             .key = "mupen64plus-43screensize",
                             .title = "setting_ppsspp_internal_resolution",
                             .values = {
+                                {"general", "controller_default"},
                                 {"320x240", "value_resolution_native_240p"},
                                 {"640x480", "value_scale_2x_480p"},
                                 {"960x720", "value_scale_3x_720p"},
+                                {"1440x1080", "value_scale_4_5x_1080p"},
                             },
                             .description = "setting_description_internal_resolution",
+                            .appValues = {"general"},
+                            .resolutions = {"320x240", "640x480", "960x720", "1440x1080"},
                             .needsRestart = true,
                         },
                         {
@@ -970,7 +974,7 @@ const std::vector<GameSystem>& allSystems() {
                         },
                     },
                     .defaultSettings = {
-                        {"mupen64plus-43screensize", "320x240"},
+                        {"mupen64plus-43screensize", "general"},
                         // NeoBandit: always the fastest CPU emulation (no longer a setting).
                         {"mupen64plus-cpucore", "dynamic_recompiler"},
                         // Widescreen uses its own resolution: the lowest, like 4:3.
@@ -989,6 +993,12 @@ const std::vector<GameSystem>& allSystems() {
                             .when = {"mupen64plus-43screensize", "960x720"},
                             .set = {
                                 {"mupen64plus-169screensize", "1280x720"},
+                            },
+                        },
+                        {
+                            .when = {"mupen64plus-43screensize", "1440x1080"},
+                            .set = {
+                                {"mupen64plus-169screensize", "1920x1080"},
                             },
                         },
                     },
@@ -1026,12 +1036,15 @@ const std::vector<GameSystem>& allSystems() {
                         },
                         {
                             .key = "pcsx_rearmed_neon_enhancement_enable",
-                            .title = "setting_pcsx_rearmed_neon_enhancement_enable",
+                            .title = "setting_ppsspp_internal_resolution",
                             .values = {
+                                {"general", "controller_default"},
                                 {"disabled", "value_resolution_native_240p"},
                                 {"enabled", "value_scale_2x_480p"},
                             },
                             .description = "setting_description_internal_resolution",
+                            .appValues = {"general"},
+                            .resolutions = {"disabled", "enabled", "enabled", "enabled"},
                         },
                         {
                             .key = "pcsx_rearmed_show_bios_bootlogo",
@@ -1046,6 +1059,7 @@ const std::vector<GameSystem>& allSystems() {
                     // NeoBandit: the fast CPU mode (dynamic recompiler) on, frame skipping off.
                     .defaultSettings = {
                         {"pcsx_rearmed_drc", "enabled"},
+                        {"pcsx_rearmed_neon_enhancement_enable", "general"},
                         {"pcsx_rearmed_frameskip_type", "disabled"},
                         // The second memory card per game too, like the first.
                         {"pcsx_rearmed_memcard2", "serial"},
@@ -1082,10 +1096,15 @@ const std::vector<GameSystem>& allSystems() {
                             .key = "ppsspp_internal_resolution",
                             .title = "setting_ppsspp_internal_resolution",
                             .values = {
+                                {"general", "controller_default"},
                                 {"480x272", "value_resolution_native_272p"},
                                 {"960x544", "value_scale_2x_544p"},
+                                {"1440x816", "value_scale_3x_816p"},
+                                {"1920x1088", "value_scale_4x_1088p"},
                             },
                             .description = "setting_description_internal_resolution",
+                            .appValues = {"general"},
+                            .resolutions = {"480x272", "960x544", "1440x816", "1920x1088"},
                             // With Vulkan. OpenGL changes it at once.
                             .needsRestart = true,
                         },
@@ -1115,9 +1134,9 @@ const std::vector<GameSystem>& allSystems() {
                         {"ppsspp_auto_frameskip", "disabled"},
                         {"ppsspp_frameskip", "0"},
                         {"ppsspp_frame_duplication", "enabled"},
-                        // NeoBandit: fastest CPU emulation and the PSP's own resolution.
+                        // NeoBandit: fastest CPU emulation.
                         {"ppsspp_cpu_core", "JIT"},
-                        {"ppsspp_internal_resolution", "480x272"},
+                        {"ppsspp_internal_resolution", "general"},
                     },
                     .heavyStates = true,
                     .supportsLibretroVFS = true,
@@ -1654,14 +1673,19 @@ const std::vector<GameSystem>& allSystems() {
                             .key = "reicast_internal_resolution",
                             .title = "setting_ppsspp_internal_resolution",
                             .values = {
+                                {"general", "controller_default"},
                                 {"640x480", "value_resolution_native_480p"},
                                 {"960x720", "value_scale_1_5x_720p"},
                                 {"1280x960", "value_scale_2x_960p"},
+                                {"1440x1080", "value_scale_2_25x_1080p"},
                             },
                             .description = "setting_description_internal_resolution",
+                            .appValues = {"general"},
+                            .resolutions = {"640x480", "640x480", "960x720", "1440x1080"},
                         },
                     },
                     .defaultSettings = {
+                        {"reicast_internal_resolution", "general"},
                         {"reicast_frame_skipping", "disabled"},
                         // NeoBandit: memory cards per game, for players 1 and 2.
                         {"reicast_per_content_vmus", "All VMUs"},
@@ -1888,10 +1912,15 @@ const std::vector<GameSystem>& allSystems() {
                             .key = "citra_resolution_factor",
                             .title = "setting_ppsspp_internal_resolution",
                             .values = {
+                                {"general", "controller_default"},
                                 {"1", "value_resolution_native_240p"},
                                 {"2", "value_scale_2x_480p"},
+                                {"3", "value_scale_3x_720p"},
+                                {"4", "value_scale_4x_960p"},
                             },
                             .description = "setting_description_internal_resolution",
+                            .appValues = {"general"},
+                            .resolutions = {"1", "2", "3", "4"},
                         },
                     },
                     // Azahar (Citra's successor). It picks Vulkan on Android by default;
@@ -1901,8 +1930,8 @@ const std::vector<GameSystem>& allSystems() {
                         // NeoBandit: screens top-bottom in portrait, left-right in landscape
                         // (the app swaps in the core's value, like the DS).
                         {"citra_layout_option", "auto"},
-                        // NeoBandit: the 3DS's own resolution and the fastest CPU emulation.
-                        {"citra_resolution_factor", "1"},
+                        // NeoBandit: the fastest CPU emulation.
+                        {"citra_resolution_factor", "general"},
                         {"citra_use_cpu_jit", "enabled"},
                         {"citra_shaders_accurate_mul", "disabled"},
                         {"citra_enable_touch_touchscreen", "enabled"},

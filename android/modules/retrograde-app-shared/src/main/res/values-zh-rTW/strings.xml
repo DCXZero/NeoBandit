@@ -32,7 +32,7 @@
     <string name="setting_mupen64plus_pak1">玩家 1 名稱</string>
     <string name="setting_mupen64plus_pak2">玩家 2 名稱</string>
     <string name="setting_ppsspp_cpu_core">動態重新編譯</string>
-    <string name="setting_ppsspp_internal_resolution">解析度</string>
+    <string name="setting_ppsspp_internal_resolution">內部解析度</string>
     <string name="setting_ppsspp_texture_scaling_level">紋理縮放等級</string>
     <string name="setting_fbneo_cpu_speed_adjust">CPU 速度</string>
     <string name="setting_melonds_screen_layout">屏幕佈局</string>
@@ -128,7 +128,6 @@
     <string name="setting_mgba_audio_low_pass_filter">音訊低通濾波</string>
     <string name="setting_mgba_audio_low_pass_range">濾波強度 (%)</string>
     <string name="setting_mupen64plus_msaa">反鋸齒 (MSAA)</string>
-    <string name="setting_pcsx_rearmed_neon_enhancement_enable">增強解析度</string>
     <string name="setting_pcsx_rearmed_show_bios_bootlogo">顯示 BIOS 開機標誌</string>
     <string name="setting_fbneo_neogeo_bios">Neo Geo BIOS</string>
     <string name="setting_fbneo_unibios_mode">Unibios 模式</string>
@@ -161,6 +160,8 @@
     <string name="value_psp_button_circle">○ 圈</string>
     <string name="setting_description_internal_resolution">高負載！\n需要效能強的裝置！\n遊戲可能變慢、更耗電並導致裝置過熱。</string>
     <string name="setting_description_demanding">中等效能影響\n在效能較弱的裝置上可能會使遊戲變慢。</string>
+    <string name="value_resolution_native">原生</string>
+    <string name="setting_note_internal_resolution">適用於 Nintendo 64、PlayStation、PSP、Dreamcast、Nintendo 3DS。每個主機可在「核心設定」中個別設定。</string>
     <string name="value_resolution_native_240p">原生 (240p)</string>
     <string name="value_resolution_native_272p">原生 (272p)</string>
     <string name="value_resolution_native_480p">原生 (480p)</string>

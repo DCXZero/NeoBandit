@@ -32,7 +32,7 @@
     <string name="setting_mupen64plus_pak1">Spiller 1 Pak</string>
     <string name="setting_mupen64plus_pak2">Spiller 2 Pak</string>
     <string name="setting_ppsspp_cpu_core">Dynamisk recompiler</string>
-    <string name="setting_ppsspp_internal_resolution">Opløsning</string>
+    <string name="setting_ppsspp_internal_resolution">Intern opløsning</string>
     <string name="setting_ppsspp_texture_scaling_level">Teksturskalering niveau</string>
     <string name="setting_fbneo_cpu_speed_adjust">CPU hastighed</string>
     <string name="setting_melonds_screen_layout">Skærme layout</string>
@@ -128,7 +128,6 @@
     <string name="setting_mgba_audio_low_pass_filter">Lavpasfilter for lyd</string>
     <string name="setting_mgba_audio_low_pass_range">Filterniveau (%)</string>
     <string name="setting_mupen64plus_msaa">Kantudjævning (MSAA)</string>
-    <string name="setting_pcsx_rearmed_neon_enhancement_enable">Forbedret opløsning</string>
     <string name="setting_pcsx_rearmed_show_bios_bootlogo">Vis BIOS-opstartslogo</string>
     <string name="setting_fbneo_neogeo_bios">Neo Geo BIOS</string>
     <string name="setting_fbneo_unibios_mode">Unibios-tilstand</string>
@@ -161,6 +160,8 @@
     <string name="value_psp_button_circle">○ Cirkel</string>
     <string name="setting_description_internal_resolution">Krævende!\nKræver en kraftig enhed!\nSpil kan blive langsommere, bruge mere batteri og overophede enheden.</string>
     <string name="setting_description_demanding">Moderat påvirkning af ydeevnen\nKan gøre spil langsommere på svagere enheder.</string>
+    <string name="value_resolution_native">Original</string>
+    <string name="setting_note_internal_resolution">Til Nintendo 64, PlayStation, PSP, Dreamcast og Nintendo 3DS. Hver kan have sin egen i Core-indstillinger.</string>
     <string name="value_resolution_native_240p">Original (240p)</string>
     <string name="value_resolution_native_272p">Original (272p)</string>
     <string name="value_resolution_native_480p">Original (480p)</string>

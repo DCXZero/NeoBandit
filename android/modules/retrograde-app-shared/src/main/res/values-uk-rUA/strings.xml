@@ -32,7 +32,7 @@
     <string name="setting_mupen64plus_pak1">Набір гравця 1</string>
     <string name="setting_mupen64plus_pak2">Набір гравця 2</string>
     <string name="setting_ppsspp_cpu_core">Динамічний рекомпілятор</string>
-    <string name="setting_ppsspp_internal_resolution">Роздільна здатність</string>
+    <string name="setting_ppsspp_internal_resolution">Внутрішня роздільна здатність</string>
     <string name="setting_ppsspp_texture_scaling_level">Рівень масштабування текстур</string>
     <string name="setting_fbneo_cpu_speed_adjust">Швидкість процесора</string>
     <string name="setting_melonds_screen_layout">Компонування екрана</string>
@@ -128,7 +128,6 @@
     <string name="setting_mgba_audio_low_pass_filter">Аудіофільтр низьких частот</string>
     <string name="setting_mgba_audio_low_pass_range">Рівень фільтра (%)</string>
     <string name="setting_mupen64plus_msaa">Згладжування (MSAA)</string>
-    <string name="setting_pcsx_rearmed_neon_enhancement_enable">Підвищена роздільність</string>
     <string name="setting_pcsx_rearmed_show_bios_bootlogo">Показувати завантажувальний логотип BIOS</string>
     <string name="setting_fbneo_neogeo_bios">Neo Geo BIOS</string>
     <string name="setting_fbneo_unibios_mode">Режим Unibios</string>
@@ -161,6 +160,8 @@
     <string name="value_psp_button_circle">○ Коло</string>
     <string name="setting_description_internal_resolution">Вимогливо!\nПотрібен потужний пристрій!\nІгри можуть сповільнюватися, більше витрачати батарею й перегрівати пристрій.</string>
     <string name="setting_description_demanding">Помірний вплив на продуктивність\nМоже сповільнити ігри на слабших пристроях.</string>
+    <string name="value_resolution_native">Рідна</string>
+    <string name="setting_note_internal_resolution">Для Nintendo 64, PlayStation, PSP, Dreamcast і Nintendo 3DS. Кожна може мати власну: Налаштування ядер.</string>
     <string name="value_resolution_native_240p">Рідна (240p)</string>
     <string name="value_resolution_native_272p">Рідна (272p)</string>
     <string name="value_resolution_native_480p">Рідна (480p)</string>

@@ -35,6 +35,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeDown
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Apps
+import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.BatterySaver
 import androidx.compose.material.icons.filled.Check
@@ -120,8 +121,11 @@ import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.FactoryResetDialog
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.FactoryResetWarning
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.ImportSavesDialog
+import com.swordfish.lemuroid.app.mobile.feature.settings.general.ResolutionWarnings
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.graphicsApiNames
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.rerunFirstLaunchSetup
+import com.swordfish.lemuroid.app.mobile.feature.settings.general.resolutionNames
+import com.swordfish.lemuroid.app.mobile.feature.settings.general.resolutionState
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_PRESETS
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER_VIVID
@@ -151,6 +155,7 @@ import androidx.compose.material3.Switch as M3Switch
 import androidx.compose.material3.Text as M3Text
 import androidx.compose.material3.TextButton as M3TextButton
 import androidx.tv.material3.LocalContentColor as TVLocalContentColor
+import com.swordfish.lemuroid.lib.R as SharedR
 
 private enum class TVSettingsCategory(
     val label: Int,
@@ -502,6 +507,18 @@ private fun LazyListScope.settingsRows(
                 PageRow(pages, MainRoute.SETTINGS_VIDEO_FILTER, Icons.Filled.AutoAwesome, trailing = {
                     RowValue(filterNames.getOrNull(filter.value).orEmpty())
                 })
+            }
+            item("resolution") {
+                val resolution = resolutionState()
+                ChoiceRow(
+                    stringResource(SharedR.string.setting_ppsspp_internal_resolution),
+                    resolutionNames(),
+                    resolution.value,
+                    Icons.Filled.AspectRatio,
+                    onChoice,
+                    note = stringResource(SharedR.string.setting_note_internal_resolution),
+                    extra = { ResolutionWarnings() },
+                ) { resolution.value = it }
             }
             item("immersive") {
                 SwitchRow(

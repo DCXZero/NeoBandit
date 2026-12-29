@@ -32,7 +32,7 @@
     <string name="setting_mupen64plus_pak1">Hráč 1 Pak</string>
     <string name="setting_mupen64plus_pak2">Hráč 2 Pak</string>
     <string name="setting_ppsspp_cpu_core">Dynamický rekompilátor</string>
-    <string name="setting_ppsspp_internal_resolution">Rozlišení</string>
+    <string name="setting_ppsspp_internal_resolution">Vnitřní rozlišení</string>
     <string name="setting_ppsspp_texture_scaling_level">Úroveň škálování textur</string>
     <string name="setting_fbneo_cpu_speed_adjust">Rychlost CPU</string>
     <string name="setting_melonds_screen_layout">Rozložení obrazovky</string>
@@ -128,7 +128,6 @@
     <string name="setting_mgba_audio_low_pass_filter">Zvukový filtr dolní propusti</string>
     <string name="setting_mgba_audio_low_pass_range">Úroveň filtru (%)</string>
     <string name="setting_mupen64plus_msaa">Vyhlazování hran (MSAA)</string>
-    <string name="setting_pcsx_rearmed_neon_enhancement_enable">Vylepšené rozlišení</string>
     <string name="setting_pcsx_rearmed_show_bios_bootlogo">Zobrazit spouštěcí logo BIOSu</string>
     <string name="setting_fbneo_neogeo_bios">Neo Geo BIOS</string>
     <string name="setting_fbneo_unibios_mode">Režim Unibios</string>
@@ -161,6 +160,8 @@
     <string name="value_psp_button_circle">○ Kolečko</string>
     <string name="setting_description_internal_resolution">Náročné!\nVyžaduje výkonné zařízení!\nHry se mohou zpomalit, víc vybíjet baterii a přehřívat zařízení.</string>
     <string name="setting_description_demanding">Mírný dopad na výkon\nMůže zpomalit hry na slabších zařízeních.</string>
+    <string name="value_resolution_native">Nativní</string>
+    <string name="setting_note_internal_resolution">Pro Nintendo 64, PlayStation, PSP, Dreamcast a Nintendo 3DS. Každý může mít vlastní v části Nastavení jader.</string>
     <string name="value_resolution_native_240p">Nativní (240p)</string>
     <string name="value_resolution_native_272p">Nativní (272p)</string>
     <string name="value_resolution_native_480p">Nativní (480p)</string>

@@ -176,6 +176,8 @@ private:
     QString currentFilter() const;
     /** The settings, to the player and the menus. */
     void updatePlay();
+    /** The resolution for all systems changed: tells the game that is open, if it follows it. */
+    void updateResolution();
     void showActivity();
     /** The places for states, with what they have. [toLoad]: with the autosaves. */
     std::vector<StateSlot> stateSlots(bool toLoad) const;

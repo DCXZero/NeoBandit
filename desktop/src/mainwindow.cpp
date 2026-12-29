@@ -1091,6 +1091,7 @@ void MainWindow::showSettings(SettingsPage page) {
     connect(&dialog, &SettingsDialog::importCovers, this, &MainWindow::importCovers);
     connect(&dialog, &SettingsDialog::downloadAllCheats, this, &MainWindow::downloadCheats);
     connect(&dialog, &SettingsDialog::playChanged, this, &MainWindow::updatePlay);
+    connect(&dialog, &SettingsDialog::resolutionChanged, this, &MainWindow::updateResolution);
     connect(&dialog, &SettingsDialog::checkForUpdates, this, [this] { checkForUpdates(true); });
     connect(&dialog, &SettingsDialog::linkDrive, this, &MainWindow::linkDrive);
     connect(&dialog, &SettingsDialog::syncDrive, this, [this] { syncDrive(nullptr, true); });
@@ -1801,6 +1802,14 @@ QString MainWindow::currentFilter() const {
 void MainWindow::setFpsMode(int mode) {
     settings.setFpsMode(mode);
     updatePlay();
+}
+
+void MainWindow::updateResolution() {
+    if (playingSystem == nullptr) return;
+    for (const auto& each : coreSettings(*playingSystem)) {
+        const auto chosen = each.chosen(settings);
+        if (!each.setting.resolutions.empty() && chosen == lemuroid::coreoptions::GENERAL) player->setOption(playingSystem->cores.front().coreId, {each.setting.key, each.inCore(settings, chosen)});
+    }
 }
 
 void MainWindow::updatePlay() {

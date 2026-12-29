@@ -5,6 +5,7 @@
 #ifndef LEMUROID_SHARED_COREOPTIONS_H
 #define LEMUROID_SHARED_COREOPTIONS_H
 
+#include <array>
 #include <optional>
 #include <string>
 #include <vector>
@@ -25,6 +26,15 @@ using catalog::ExposedSetting;
 inline constexpr const char* GAME = "{game}";
 /** The DS's and 3DS's screens layout value that follows the screen's orientation. */
 inline constexpr const char* SCREENS_LAYOUT_AUTO = "auto";
+
+/** The value of a system's internal resolution that follows the app's setting for all of them. */
+inline constexpr const char* GENERAL = "general";
+/** Where that setting is stored, and among the stored choices of optionsForCore(). */
+inline constexpr const char* RESOLUTION = "resolution";
+/** Its values; the first one is the default. */
+inline constexpr std::array<const char*, 4> RESOLUTIONS = {"native", "480p", "720p", "1080p"};
+/** What the core is told for [value] of [setting]: itself, or with GENERAL its step for [resolution]. */
+std::string coreValue(const ExposedSetting& setting, const std::string& value, const std::string& resolution);
 
 /** "cv_<core>_<key>": where the user's choice for [key] is stored (per core, shared by its consoles). */
 std::string preferenceKey(const std::string& key, const std::string& coreName);

@@ -3,6 +3,7 @@
 #include "doctest.h"
 #include "coreoptions/coreoptions.h"
 
+#include <algorithm>
 #include <stdexcept>
 
 using namespace lemuroid;
@@ -69,6 +70,31 @@ TEST_CASE("Options a game starts with") {
     CHECK(valueOf(linked, "mupen64plus-169screensize") == "960x540");
     auto unlinked = optionsForCore(n64, {}, std::nullopt);
     CHECK(valueOf(unlinked, "mupen64plus-169screensize") == "640x360");
+
+    // The internal resolution for all systems, and one of its own.
+    CHECK(valueOf(unlinked, "mupen64plus-43screensize") == "320x240");
+    auto general = optionsForCore(n64, {{RESOLUTION, "1080p", true}}, std::nullopt);
+    CHECK(valueOf(general, "mupen64plus-43screensize") == "1440x1080");
+    CHECK(valueOf(general, "mupen64plus-169screensize") == "1920x1080");
+    auto own = optionsForCore(n64, {{"cv_mupen64plus_next_gles3_mupen64plus-43screensize", "640x480", true}, {RESOLUTION, "1080p", true}}, std::nullopt);
+    CHECK(valueOf(own, "mupen64plus-43screensize") == "640x480");
+    CHECK(valueOf(optionsForCore(n64, {{RESOLUTION, "nonsense", true}}, std::nullopt), "mupen64plus-43screensize") == "320x240");
+    // Each step of every system that follows it is one of those offered.
+    int following = 0;
+    for (const auto* system : lemuroid::catalog::visibleSystems()) {
+        for (const auto& core : system->cores) {
+            for (const auto& setting : core.exposedSettings) {
+                if (setting.resolutions.empty()) continue;
+                following++;
+                CHECK(setting.resolutions.size() == RESOLUTIONS.size());
+                CHECK(valueOf(core.defaultSettings, setting.key) == GENERAL);
+                for (const auto& step : setting.resolutions) {
+                    CHECK(std::ranges::any_of(setting.values, [&](const auto& value) { return value.key == step; }));
+                }
+            }
+        }
+    }
+    CHECK(following == 5);
 
     // Per-game keys get the game's name, and are left out without a game.
     const auto& fbneo = configOf("FBNEO", "FBNEO");

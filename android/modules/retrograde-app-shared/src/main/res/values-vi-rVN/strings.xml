@@ -111,7 +111,6 @@
     <string name="setting_mgba_audio_low_pass_filter">Bộ lọc thông thấp âm thanh</string>
     <string name="setting_mgba_audio_low_pass_range">Mức lọc (%)</string>
     <string name="setting_mupen64plus_msaa">Khử răng cưa (MSAA)</string>
-    <string name="setting_pcsx_rearmed_neon_enhancement_enable">Độ phân giải nâng cao</string>
     <string name="setting_pcsx_rearmed_show_bios_bootlogo">Hiện logo khởi động BIOS</string>
     <string name="setting_fbneo_neogeo_bios">Neo Geo BIOS</string>
     <string name="setting_fbneo_unibios_mode">Chế độ Unibios</string>
@@ -144,6 +143,8 @@
     <string name="value_psp_button_circle">○ Tròn</string>
     <string name="setting_description_internal_resolution">Nặng!\nCần thiết bị mạnh!\nTrò chơi có thể chậm lại, tốn pin hơn và làm thiết bị quá nóng.</string>
     <string name="setting_description_demanding">Ảnh hưởng hiệu năng ở mức vừa\nCó thể làm chậm trò chơi trên thiết bị yếu hơn.</string>
+    <string name="value_resolution_native">Gốc</string>
+    <string name="setting_note_internal_resolution">Dành cho Nintendo 64, PlayStation, PSP, Dreamcast và Nintendo 3DS. Mỗi máy có thể có độ phân giải riêng trong Cài đặt lõi.</string>
     <string name="value_resolution_native_240p">Gốc (240p)</string>
     <string name="value_resolution_native_272p">Gốc (272p)</string>
     <string name="value_resolution_native_480p">Gốc (480p)</string>
@@ -153,7 +154,7 @@
     <string name="setting_mupen64plus_43screensize">Kích thước màn hình 4:3</string>
     <string name="setting_mupen64plus_cpucore">Biên dịch động</string>
     <string name="setting_ppsspp_cpu_core">Biên dịch động</string>
-    <string name="setting_ppsspp_internal_resolution">Độ phân giải</string>
+    <string name="setting_ppsspp_internal_resolution">Độ phân giải nội bộ</string>
     <string name="setting_melonds_jit_enable">Biên dịch động</string>
     <string name="setting_citra_resolution_factor">Tỷ lệ độ phân giải</string>
     <string name="value_stella_filter_svideo">S-Video</string>

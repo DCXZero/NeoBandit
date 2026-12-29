@@ -32,7 +32,7 @@
     <string name="setting_mupen64plus_pak1">Pak du joueur 1</string>
     <string name="setting_mupen64plus_pak2">Pak du joueur 2</string>
     <string name="setting_ppsspp_cpu_core">Recompilateur dynamique</string>
-    <string name="setting_ppsspp_internal_resolution">Résolution</string>
+    <string name="setting_ppsspp_internal_resolution">Résolution interne</string>
     <string name="setting_ppsspp_texture_scaling_level">Niveau d\'échelle des textures</string>
     <string name="setting_fbneo_cpu_speed_adjust">Vitesse du processeur</string>
     <string name="setting_melonds_screen_layout">Disposition des écrans</string>
@@ -128,7 +128,6 @@
     <string name="setting_mgba_audio_low_pass_filter">Filtre passe-bas audio</string>
     <string name="setting_mgba_audio_low_pass_range">Niveau du filtre (%)</string>
     <string name="setting_mupen64plus_msaa">Anticrénelage (MSAA)</string>
-    <string name="setting_pcsx_rearmed_neon_enhancement_enable">Résolution améliorée</string>
     <string name="setting_pcsx_rearmed_show_bios_bootlogo">Afficher le logo de démarrage du BIOS</string>
     <string name="setting_fbneo_neogeo_bios">Neo Geo BIOS</string>
     <string name="setting_fbneo_unibios_mode">Mode Unibios</string>
@@ -161,6 +160,8 @@
     <string name="value_psp_button_circle">○ Rond</string>
     <string name="setting_description_internal_resolution">Exigeant !\nNécessite un appareil puissant !\nLes jeux peuvent ralentir, consommer plus de batterie et faire chauffer l\'appareil.</string>
     <string name="setting_description_demanding">Impact modéré sur les performances\nPeut ralentir les jeux sur les appareils moins puissants.</string>
+    <string name="value_resolution_native">Native</string>
+    <string name="setting_note_internal_resolution">Pour Nintendo 64, PlayStation, PSP, Dreamcast et Nintendo 3DS. Chacune peut avoir la sienne dans Paramètres des cœurs.</string>
     <string name="value_resolution_native_240p">Native (240p)</string>
     <string name="value_resolution_native_272p">Native (272p)</string>
     <string name="value_resolution_native_480p">Native (480p)</string>

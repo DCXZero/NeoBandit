@@ -32,7 +32,7 @@
     <string name="setting_mupen64plus_pak1">Παίκτης 1 Pak</string>
     <string name="setting_mupen64plus_pak2">Παίκτης 2 Pak</string>
     <string name="setting_ppsspp_cpu_core">Δυναμικός αναμεταγλωττιστής</string>
-    <string name="setting_ppsspp_internal_resolution">Ανάλυση</string>
+    <string name="setting_ppsspp_internal_resolution">Εσωτερική ανάλυση</string>
     <string name="setting_ppsspp_texture_scaling_level">Επίπεδο Texture scaling</string>
     <string name="setting_fbneo_cpu_speed_adjust">Ταχύτητα CPU</string>
     <string name="setting_melonds_screen_layout">Διάταξη οθόνης</string>
@@ -128,7 +128,6 @@
     <string name="setting_mgba_audio_low_pass_filter">Χαμηλοπερατό φίλτρο ήχου</string>
     <string name="setting_mgba_audio_low_pass_range">Επίπεδο φίλτρου (%)</string>
     <string name="setting_mupen64plus_msaa">Εξομάλυνση (MSAA)</string>
-    <string name="setting_pcsx_rearmed_neon_enhancement_enable">Βελτιωμένη ανάλυση</string>
     <string name="setting_pcsx_rearmed_show_bios_bootlogo">Εμφάνιση λογότυπου εκκίνησης BIOS</string>
     <string name="setting_fbneo_neogeo_bios">Neo Geo BIOS</string>
     <string name="setting_fbneo_unibios_mode">Λειτουργία Unibios</string>
@@ -161,6 +160,8 @@
     <string name="value_psp_button_circle">○ Κύκλος</string>
     <string name="setting_description_internal_resolution">Απαιτητικό!\nΧρειάζεται ισχυρή συσκευή!\nΤα παιχνίδια μπορεί να καθυστερούν, να καταναλώνουν περισσότερη μπαταρία και να υπερθερμαίνουν τη συσκευή.</string>
     <string name="setting_description_demanding">Μέτρια επίδραση στην απόδοση\nΜπορεί να επιβραδύνει τα παιχνίδια σε πιο αδύναμες συσκευές.</string>
+    <string name="value_resolution_native">Εγγενής</string>
+    <string name="setting_note_internal_resolution">Για Nintendo 64, PlayStation, PSP, Dreamcast και Nintendo 3DS. Το καθένα μπορεί να έχει τη δική του στις Ρυθμίσεις πυρήνων.</string>
     <string name="value_resolution_native_240p">Εγγενής (240p)</string>
     <string name="value_resolution_native_272p">Εγγενής (272p)</string>
     <string name="value_resolution_native_480p">Εγγενής (480p)</string>

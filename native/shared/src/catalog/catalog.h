@@ -51,6 +51,11 @@ struct ExposedSetting {
     std::optional<std::vector<std::string>> offeredValues = std::nullopt;
     /** Values the app turns into core values itself (the screens layout's "auto"). */
     std::vector<std::string> appValues = {};
+    /**
+     * The core's values for each step of the app's own internal resolution setting (see
+     * coreoptions::RESOLUTIONS), which this one follows while its value is coreoptions::GENERAL.
+     */
+    std::vector<std::string> resolutions = {};
     /** The core reads it only when a game starts: a change shows after closing and opening it again. */
     bool needsRestart = false;
 };

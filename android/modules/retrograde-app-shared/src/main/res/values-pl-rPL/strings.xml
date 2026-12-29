@@ -32,7 +32,7 @@
     <string name="setting_mupen64plus_pak1">Pak gracza 1</string>
     <string name="setting_mupen64plus_pak2">Pak gracza 2</string>
     <string name="setting_ppsspp_cpu_core">Dynamiczny rekompilator</string>
-    <string name="setting_ppsspp_internal_resolution">Rozdzielczość</string>
+    <string name="setting_ppsspp_internal_resolution">Rozdzielczość wewnętrzna</string>
     <string name="setting_ppsspp_texture_scaling_level">Poziom skalowania tekstur</string>
     <string name="setting_fbneo_cpu_speed_adjust">Szybkość CPU</string>
     <string name="setting_melonds_screen_layout">Układ ekranów</string>
@@ -128,7 +128,6 @@
     <string name="setting_mgba_audio_low_pass_filter">Filtr dolnoprzepustowy dźwięku</string>
     <string name="setting_mgba_audio_low_pass_range">Poziom filtra (%)</string>
     <string name="setting_mupen64plus_msaa">Wygładzanie krawędzi (MSAA)</string>
-    <string name="setting_pcsx_rearmed_neon_enhancement_enable">Zwiększona rozdzielczość</string>
     <string name="setting_pcsx_rearmed_show_bios_bootlogo">Pokaż logo startowe BIOS-u</string>
     <string name="setting_fbneo_neogeo_bios">Neo Geo BIOS</string>
     <string name="setting_fbneo_unibios_mode">Tryb Unibios</string>
@@ -161,6 +160,8 @@
     <string name="value_psp_button_circle">○ Kółko</string>
     <string name="setting_description_internal_resolution">Wymagające!\nPotrzebne wydajne urządzenie!\nGry mogą zwolnić, zużywać więcej baterii i przegrzewać urządzenie.</string>
     <string name="setting_description_demanding">Umiarkowany wpływ na wydajność\nMoże spowolnić gry na słabszych urządzeniach.</string>
+    <string name="value_resolution_native">Natywna</string>
+    <string name="setting_note_internal_resolution">Dla Nintendo 64, PlayStation, PSP, Dreamcast i Nintendo 3DS. Każda może mieć własną: Ustawienia rdzeni.</string>
     <string name="value_resolution_native_240p">Natywna (240p)</string>
     <string name="value_resolution_native_272p">Natywna (272p)</string>
     <string name="value_resolution_native_480p">Natywna (480p)</string>

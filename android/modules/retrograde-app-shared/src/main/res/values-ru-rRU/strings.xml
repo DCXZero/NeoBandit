@@ -32,7 +32,7 @@
     <string name="setting_mupen64plus_pak1">Расширение Игрока 1</string>
     <string name="setting_mupen64plus_pak2">Расширение Игрока 2</string>
     <string name="setting_ppsspp_cpu_core">Динамический рекомпилятор</string>
-    <string name="setting_ppsspp_internal_resolution">Разрешение</string>
+    <string name="setting_ppsspp_internal_resolution">Внутреннее разрешение</string>
     <string name="setting_ppsspp_texture_scaling_level">Уровень масштабирования текстур</string>
     <string name="setting_fbneo_cpu_speed_adjust">Скорость ЦП</string>
     <string name="setting_melonds_screen_layout">Расположение экранов</string>
@@ -128,7 +128,6 @@
     <string name="setting_mgba_audio_low_pass_filter">Аудио фильтр низких частот</string>
     <string name="setting_mgba_audio_low_pass_range">Уровень фильтра (%)</string>
     <string name="setting_mupen64plus_msaa">Сглаживание (MSAA)</string>
-    <string name="setting_pcsx_rearmed_neon_enhancement_enable">Повышенное разрешение</string>
     <string name="setting_pcsx_rearmed_show_bios_bootlogo">Показывать загрузочный логотип BIOS</string>
     <string name="setting_fbneo_neogeo_bios">Neo Geo BIOS</string>
     <string name="setting_fbneo_unibios_mode">Режим Unibios</string>
@@ -161,6 +160,8 @@
     <string name="value_psp_button_circle">○ Круг</string>
     <string name="setting_description_internal_resolution">Ресурсоёмко!\nНужно мощное устройство!\nИгры могут замедляться, сильнее расходовать батарею и перегревать устройство.</string>
     <string name="setting_description_demanding">Умеренное влияние на производительность\nМожет замедлить игры на слабых устройствах.</string>
+    <string name="value_resolution_native">Родное</string>
+    <string name="setting_note_internal_resolution">Для Nintendo 64, PlayStation, PSP, Dreamcast и Nintendo 3DS. У каждой может быть своё: Настройки ядер.</string>
     <string name="value_resolution_native_240p">Родное (240p)</string>
     <string name="value_resolution_native_272p">Родное (272p)</string>
     <string name="value_resolution_native_480p">Родное (480p)</string>

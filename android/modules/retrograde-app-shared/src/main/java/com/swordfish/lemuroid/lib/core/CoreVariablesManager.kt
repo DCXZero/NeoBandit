@@ -24,7 +24,7 @@ class CoreVariablesManager(
                 sharedPreferences
                     .get()
                     .all
-                    .filterKeys { it.startsWith(prefix) }
+                    .filterKeys { it.startsWith(prefix) || it == RESOLUTION }
                     .mapNotNull { (key, value) ->
                         when (value) {
                             is Boolean -> NativeCoreOptions.Stored(key, if (value) "enabled" else "disabled", false)
@@ -38,6 +38,13 @@ class CoreVariablesManager(
         }
 
     companion object {
+        /**
+         * NeoBandit: where the internal resolution for all systems is stored, one of [RESOLUTIONS]: the
+         * systems whose own is "Default" follow it (coreoptions.h).
+         */
+        const val RESOLUTION = "resolution"
+        val RESOLUTIONS = listOf("native", "480p", "720p", "1080p")
+
         /** NeoBandit: core settings are kept per core (shared by its consoles), not per console. */
         fun computeSharedPreferenceKey(
             retroVariableName: String,

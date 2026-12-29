@@ -32,7 +32,7 @@
     <string name="setting_mupen64plus_pak1">Pelaaja 1 Pak</string>
     <string name="setting_mupen64plus_pak2">Pelaaja 2 Pak</string>
     <string name="setting_ppsspp_cpu_core">Dynaaminen kääntäjä</string>
-    <string name="setting_ppsspp_internal_resolution">Resoluutio</string>
+    <string name="setting_ppsspp_internal_resolution">Sisäinen resoluutio</string>
     <string name="setting_ppsspp_texture_scaling_level">Tekstuurin skaalaus taso</string>
     <string name="setting_fbneo_cpu_speed_adjust">Suorittimen nopeus</string>
     <string name="setting_melonds_screen_layout">Näytön asettelu</string>
@@ -128,7 +128,6 @@
     <string name="setting_mgba_audio_low_pass_filter">Äänen alipäästösuodin</string>
     <string name="setting_mgba_audio_low_pass_range">Suodatuksen taso (%)</string>
     <string name="setting_mupen64plus_msaa">Reunanpehmennys (MSAA)</string>
-    <string name="setting_pcsx_rearmed_neon_enhancement_enable">Parannettu resoluutio</string>
     <string name="setting_pcsx_rearmed_show_bios_bootlogo">Näytä BIOSin käynnistyslogo</string>
     <string name="setting_fbneo_neogeo_bios">Neo Geo BIOS</string>
     <string name="setting_fbneo_unibios_mode">Unibios-tila</string>
@@ -161,6 +160,8 @@
     <string name="value_psp_button_circle">○ Ympyrä</string>
     <string name="setting_description_internal_resolution">Raskas!\nVaatii tehokkaan laitteen!\nPelit voivat hidastua, kuluttaa enemmän akkua ja ylikuumentaa laitteen.</string>
     <string name="setting_description_demanding">Kohtalainen vaikutus suorituskykyyn\nVoi hidastaa pelejä heikommilla laitteilla.</string>
+    <string name="value_resolution_native">Alkuperäinen</string>
+    <string name="setting_note_internal_resolution">Järjestelmille Nintendo 64, PlayStation, PSP, Dreamcast ja Nintendo 3DS. Kullakin voi olla omansa kohdassa Ytimien asetukset.</string>
     <string name="value_resolution_native_240p">Alkuperäinen (240p)</string>
     <string name="value_resolution_native_272p">Alkuperäinen (272p)</string>
     <string name="value_resolution_native_480p">Alkuperäinen (480p)</string>

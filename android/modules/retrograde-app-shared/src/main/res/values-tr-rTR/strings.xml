@@ -32,7 +32,7 @@
     <string name="setting_mupen64plus_pak1">Pak Oyuncu 1</string>
     <string name="setting_mupen64plus_pak2">Pak Oyuncu 2</string>
     <string name="setting_ppsspp_cpu_core">Dinamik yeniden derleyici</string>
-    <string name="setting_ppsspp_internal_resolution">Çözünürlük</string>
+    <string name="setting_ppsspp_internal_resolution">Dahili çözünürlük</string>
     <string name="setting_ppsspp_texture_scaling_level">Doku ölçekleme seviyesi</string>
     <string name="setting_fbneo_cpu_speed_adjust">CPU hızı</string>
     <string name="setting_melonds_screen_layout">Ekran Düzeni</string>
@@ -128,7 +128,6 @@
     <string name="setting_mgba_audio_low_pass_filter">Ses alçak geçiren filtre</string>
     <string name="setting_mgba_audio_low_pass_range">Filtre düzeyi (%)</string>
     <string name="setting_mupen64plus_msaa">Kenar yumuşatma (MSAA)</string>
-    <string name="setting_pcsx_rearmed_neon_enhancement_enable">Gelişmiş çözünürlük</string>
     <string name="setting_pcsx_rearmed_show_bios_bootlogo">BIOS açılış logosunu göster</string>
     <string name="setting_fbneo_neogeo_bios">Neo Geo BIOS</string>
     <string name="setting_fbneo_unibios_mode">Unibios modu</string>
@@ -161,6 +160,8 @@
     <string name="value_psp_button_circle">○ Daire</string>
     <string name="setting_description_internal_resolution">Zorlu!\nGüçlü bir cihaz gerektirir!\nOyunlar yavaşlayabilir, daha fazla pil kullanabilir ve cihazı aşırı ısıtabilir.</string>
     <string name="setting_description_demanding">Orta düzeyde performans etkisi\nDaha zayıf cihazlarda oyunları yavaşlatabilir.</string>
+    <string name="value_resolution_native">Yerel</string>
+    <string name="setting_note_internal_resolution">Nintendo 64, PlayStation, PSP, Dreamcast ve Nintendo 3DS için. Her biri Çekirdek ayarları bölümünde kendi değerine sahip olabilir.</string>
     <string name="value_resolution_native_240p">Yerel (240p)</string>
     <string name="value_resolution_native_272p">Yerel (272p)</string>
     <string name="value_resolution_native_480p">Yerel (480p)</string>

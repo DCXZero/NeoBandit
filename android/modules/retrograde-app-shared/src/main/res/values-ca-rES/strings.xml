@@ -7,7 +7,7 @@
     <string name="controller_dos_auto">Automàtic</string>
     <!-- Core settings titles -->
     <string name="setting_mgba_color_correction">Correcció de color</string>
-    <string name="setting_ppsspp_internal_resolution">Resolució</string>
+    <string name="setting_ppsspp_internal_resolution">Resolució interna</string>
     <string name="setting_melonds_screen_layout">Disposició de pantalla</string>
     <!-- Core settings values. Duplicated here to ease the translation process. -->
     <string name="value_gambatte_mix_frames_disabled">Deshabilitat</string>
@@ -116,7 +116,6 @@
     <string name="setting_mgba_audio_low_pass_filter">Filtre passabaix d\'àudio</string>
     <string name="setting_mgba_audio_low_pass_range">Nivell del filtre (%)</string>
     <string name="setting_mupen64plus_msaa">Antialiàsing (MSAA)</string>
-    <string name="setting_pcsx_rearmed_neon_enhancement_enable">Resolució millorada</string>
     <string name="setting_pcsx_rearmed_show_bios_bootlogo">Mostra el logotip d\'arrencada de la BIOS</string>
     <string name="setting_fbneo_neogeo_bios">Neo Geo BIOS</string>
     <string name="setting_fbneo_unibios_mode">Mode d\'Unibios</string>
@@ -149,6 +148,8 @@
     <string name="value_psp_button_circle">○ Cercle</string>
     <string name="setting_description_internal_resolution">Exigent!\nCal un dispositiu potent!\nEls jocs poden anar més lents, gastar més bateria i escalfar el dispositiu.</string>
     <string name="setting_description_demanding">Impacte moderat en el rendiment\nPot alentir els jocs en dispositius menys potents.</string>
+    <string name="value_resolution_native">Nativa</string>
+    <string name="setting_note_internal_resolution">Per a Nintendo 64, PlayStation, PSP, Dreamcast i Nintendo 3DS. Cadascuna pot tenir la seva a Configuració dels nuclis.</string>
     <string name="value_resolution_native_240p">Nativa (240p)</string>
     <string name="value_resolution_native_272p">Nativa (272p)</string>
     <string name="value_resolution_native_480p">Nativa (480p)</string>

@@ -611,6 +611,13 @@ QWidget* SettingsDialog::videoPage() {
     picture->add(cautionBox(text("video_filter_warning")));
     picture->note(tl("Each system can have a filter of its own, in Filter and artwork."));
     picture->row(tl("HD mode quality"), choice(qualities, settings.hdQuality(), [this](const QVariant& quality) { settings.setHdQuality(quality.toInt()); }));
+    picture->row(text("setting_ppsspp_internal_resolution"), choice(resolutions(), settings.resolution(), [this](const QVariant& resolution) {
+        settings.setResolution(resolution.toString());
+        emit resolutionChanged();
+    }));
+    picture->add(cautionBox(text("setting_description_internal_resolution")));
+    picture->add(cautionBox(text(REOPEN)));
+    picture->note(text("setting_note_internal_resolution"));
     picture->add(check(text("settings_title_immersive_mode"), settings.immersive(), [this](bool on) { settings.setImmersive(on); }));
     picture->note(text("settings_description_immersive_mode") + ".");
     auto* graphics = new Card(tl("Graphics"));
@@ -794,7 +801,7 @@ void SettingsDialog::resetSystem(const catalog::GameSystem& system) {
     for (const auto& each : coreSettings(system)) {
         if (settings.coreChoice(each.key).isEmpty()) continue;
         settings.clearCoreChoice(each.key);
-        emit coreOptionChanged(coreId, QString::fromStdString(each.setting.key), QString::fromStdString(each.initial));
+        emit coreOptionChanged(coreId, QString::fromStdString(each.setting.key), QString::fromStdString(each.inCore(settings, each.initial)));
     }
     for (const auto& each : controllerSettings(system)) {
         each.choose(settings, each.kinds.front().first);
@@ -820,7 +827,7 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
         const auto current = each.chosen(settings);
         auto store = [this, each, coreId](const QString& value) {
             each.choose(settings, value.toStdString());
-            emit coreOptionChanged(coreId, QString::fromStdString(each.setting.key), value);
+            emit coreOptionChanged(coreId, QString::fromStdString(each.setting.key), QString::fromStdString(each.inCore(settings, value.toStdString())));
         };
 
         if (setting.section != section) {

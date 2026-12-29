@@ -30,6 +30,8 @@ const QStringList& fpsModes();
 std::vector<std::pair<QVariant, QString>> graphicsApis();
 /** By Settings::startBigScreen. */
 const QStringList& bigScreenStarts();
+/** Internal resolutions for all systems: Settings::resolution() and its name. */
+std::vector<std::pair<QVariant, QString>> resolutions();
 /** 0: as many as the screen shows. */
 const std::vector<int>& maxFpsChoices();
 QString maxFpsName(int fps);
@@ -57,6 +59,8 @@ struct CoreSetting {
     std::string chosen(const Settings& settings) const;
     /** The default isn't kept. */
     void choose(Settings& settings, const std::string& value) const;
+    /** What the core is told for [value]: "Default" is what's chosen for all systems. */
+    std::string inCore(const Settings& settings, const std::string& value) const;
 };
 std::vector<CoreSetting> coreSettings(const lemuroid::catalog::GameSystem& system);
 

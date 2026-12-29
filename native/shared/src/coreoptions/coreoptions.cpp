@@ -77,6 +77,13 @@ std::vector<const catalog::SystemCoreConfig*> configsOf(const std::string& coreI
 
 } // namespace
 
+std::string coreValue(const ExposedSetting& setting, const std::string& value, const std::string& resolution) {
+    if (value != GENERAL || setting.resolutions.empty()) return value;
+    const auto found = std::find(RESOLUTIONS.begin(), RESOLUTIONS.end(), resolution);
+    const size_t step = found == RESOLUTIONS.end() ? 0 : size_t(found - RESOLUTIONS.begin());
+    return setting.resolutions[std::min(step, setting.resolutions.size() - 1)];
+}
+
 std::string preferenceKey(const std::string& key, const std::string& coreName) {
     return prefix(coreName) + key;
 }
@@ -167,6 +174,12 @@ std::vector<CoreVariable> optionsForCore(
         put(custom, originalKey(value.preferenceKey, coreName), value.value);
     }
     for (const auto& variable : custom) put(chosen, variable.key, variable.value);
+
+    const auto general = std::find_if(stored.begin(), stored.end(), [](const auto& it) { return it.preferenceKey == RESOLUTION; });
+    const std::string resolution = general == stored.end() ? RESOLUTIONS.front() : general->value;
+    for (const auto& [key, setting] : settings) {
+        if (const std::string* value = get(chosen, setting->key)) put(chosen, setting->key, coreValue(*setting, *value, resolution));
+    }
 
     std::vector<CoreVariable> linked;
     for (const auto& link : config.linkedSettings) {

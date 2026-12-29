@@ -69,6 +69,9 @@ signals:
     void syncDrive();
     void resetAll();
     /** [value]: empty when it went back to its default. */
+    /** The one for all systems. */
+    void resolutionChanged();
+    /** [value]: the core's. */
     void coreOptionChanged(const QString& coreId, const QString& key, const QString& value);
 
 private:

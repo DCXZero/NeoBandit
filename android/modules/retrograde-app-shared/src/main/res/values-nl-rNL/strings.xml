@@ -32,7 +32,7 @@
     <string name="setting_mupen64plus_pak1">Speler 1 Pak</string>
     <string name="setting_mupen64plus_pak2">Speler 2 Pak</string>
     <string name="setting_ppsspp_cpu_core">Dynamische recompiler</string>
-    <string name="setting_ppsspp_internal_resolution">Resolutie</string>
+    <string name="setting_ppsspp_internal_resolution">Interne resolutie</string>
     <string name="setting_ppsspp_texture_scaling_level">Textuur schaal niveau</string>
     <string name="setting_fbneo_cpu_speed_adjust">CPU Snelheid</string>
     <string name="setting_melonds_screen_layout">Scherm lay-out</string>
@@ -128,7 +128,6 @@
     <string name="setting_mgba_audio_low_pass_filter">Audio-laagdoorlaatfilter</string>
     <string name="setting_mgba_audio_low_pass_range">Filtersterkte (%)</string>
     <string name="setting_mupen64plus_msaa">Anti-aliasing (MSAA)</string>
-    <string name="setting_pcsx_rearmed_neon_enhancement_enable">Verbeterde resolutie</string>
     <string name="setting_pcsx_rearmed_show_bios_bootlogo">BIOS-opstartlogo tonen</string>
     <string name="setting_fbneo_neogeo_bios">Neo Geo BIOS</string>
     <string name="setting_fbneo_unibios_mode">Unibios-modus</string>
@@ -161,6 +160,8 @@
     <string name="value_psp_button_circle">○ Cirkel</string>
     <string name="setting_description_internal_resolution">Zwaar!\nVereist een krachtig apparaat!\nGames kunnen trager lopen, meer batterij verbruiken en het apparaat oververhitten.</string>
     <string name="setting_description_demanding">Matige invloed op prestaties\nKan games vertragen op zwakkere apparaten.</string>
+    <string name="value_resolution_native">Native</string>
+    <string name="setting_note_internal_resolution">Voor Nintendo 64, PlayStation, PSP, Dreamcast en Nintendo 3DS. Elk systeem kan een eigen resolutie hebben in Core-instellingen.</string>
     <string name="value_resolution_native_240p">Native (240p)</string>
     <string name="value_resolution_native_272p">Native (272p)</string>
     <string name="value_resolution_native_480p">Native (480p)</string>

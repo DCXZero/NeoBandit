@@ -102,6 +102,9 @@ public:
     QString systemFilter(const QString& system) const { return store.value("video/filters/" + system).toString(); }
     void setSystemFilter(const QString& system, const QString& filter) { setOwn("video/filters/", system, filter); }
     void clearSystemFilters() { store.remove("video/filters"); }
+    /** One of coreoptions::RESOLUTIONS, for the systems without one of their own. */
+    QString resolution() const { return store.value("video/resolution", lemuroid::coreoptions::RESOLUTIONS.front()).toString(); }
+    void setResolution(const QString& resolution) { store.setValue("video/resolution", resolution); }
     /** 0 (low) to 2 (high): how much work HD mode gives the graphics card. */
     int hdQuality() const { return qBound(0, store.value("video/hdQuality", 2).toInt(), 2); }
     void setHdQuality(int quality) { store.setValue("video/hdQuality", quality); }
@@ -230,9 +233,9 @@ public:
         setSplitter(sizes);
     }
 
-    /** Core settings, under the same keys as on Android. */
+    /** Core settings, under the same keys as on Android, and the resolution for all systems. */
     std::vector<lemuroid::coreoptions::StoredValue> coreChoices() {
-        std::vector<lemuroid::coreoptions::StoredValue> choices;
+        std::vector<lemuroid::coreoptions::StoredValue> choices {{lemuroid::coreoptions::RESOLUTION, resolution().toStdString()}};
         store.beginGroup("cores");
         for (const auto& key : store.childKeys()) {
             choices.push_back({key.toStdString(), store.value(key).toString().toStdString()});

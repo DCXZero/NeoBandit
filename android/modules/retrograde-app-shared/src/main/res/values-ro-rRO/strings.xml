@@ -32,7 +32,7 @@
     <string name="setting_mupen64plus_pak1">Pachet Jucător 1</string>
     <string name="setting_mupen64plus_pak2">Pachet Jucător 2</string>
     <string name="setting_ppsspp_cpu_core">Recompilator dinamic</string>
-    <string name="setting_ppsspp_internal_resolution">Rezoluție</string>
+    <string name="setting_ppsspp_internal_resolution">Rezoluție internă</string>
     <string name="setting_ppsspp_texture_scaling_level">Nivel scalare textură</string>
     <string name="setting_fbneo_cpu_speed_adjust">Viteza procesorului</string>
     <string name="setting_melonds_screen_layout">Aspect ecran</string>
@@ -128,7 +128,6 @@
     <string name="setting_mgba_audio_low_pass_filter">Filtru trece-jos audio</string>
     <string name="setting_mgba_audio_low_pass_range">Nivelul filtrului (%)</string>
     <string name="setting_mupen64plus_msaa">Anti-aliasing (MSAA)</string>
-    <string name="setting_pcsx_rearmed_neon_enhancement_enable">Rezoluție îmbunătățită</string>
     <string name="setting_pcsx_rearmed_show_bios_bootlogo">Afișează logo-ul de pornire BIOS</string>
     <string name="setting_fbneo_neogeo_bios">Neo Geo BIOS</string>
     <string name="setting_fbneo_unibios_mode">Mod Unibios</string>
@@ -161,6 +160,8 @@
     <string name="value_psp_button_circle">○ Cerc</string>
     <string name="setting_description_internal_resolution">Solicitant!\nNecesită un dispozitiv puternic!\nJocurile pot încetini, consuma mai multă baterie și supraîncălzi dispozitivul.</string>
     <string name="setting_description_demanding">Impact moderat asupra performanței\nPoate încetini jocurile pe dispozitive mai slabe.</string>
+    <string name="value_resolution_native">Nativă</string>
+    <string name="setting_note_internal_resolution">Pentru Nintendo 64, PlayStation, PSP, Dreamcast și Nintendo 3DS. Fiecare poate avea propria rezoluție în Setările nucleelor.</string>
     <string name="value_resolution_native_240p">Nativă (240p)</string>
     <string name="value_resolution_native_272p">Nativă (272p)</string>
     <string name="value_resolution_native_480p">Nativă (480p)</string>

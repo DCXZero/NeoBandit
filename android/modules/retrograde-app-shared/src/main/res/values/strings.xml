@@ -37,7 +37,7 @@
     <string name="setting_mupen64plus_pak1">Player 1 Pak</string>
     <string name="setting_mupen64plus_pak2">Player 2 Pak</string>
     <string name="setting_ppsspp_cpu_core">Dynamic recompiler</string>
-    <string name="setting_ppsspp_internal_resolution">Resolution</string>
+    <string name="setting_ppsspp_internal_resolution">Internal resolution</string>
     <string name="setting_ppsspp_texture_scaling_level">Texture scaling level</string>
     <string name="setting_fbneo_cpu_speed_adjust">CPU speed</string>
     <string name="setting_melonds_screen_layout">Screens layout</string>
@@ -179,7 +179,6 @@
     <string name="setting_mgba_audio_low_pass_filter">Low-pass audio filter</string>
     <string name="setting_mgba_audio_low_pass_range">Filter level (%)</string>
     <string name="setting_mupen64plus_msaa">Anti-aliasing (MSAA)</string>
-    <string name="setting_pcsx_rearmed_neon_enhancement_enable">Enhanced resolution</string>
     <string name="setting_pcsx_rearmed_show_bios_bootlogo">Show BIOS boot logo</string>
     <string name="setting_fbneo_neogeo_bios">Neo Geo BIOS</string>
     <string name="setting_fbneo_unibios_mode">Unibios mode</string>
@@ -215,12 +214,19 @@
     <string name="value_scale_1_5x_720p" translatable="false">1.5x (720p)</string>
     <string name="value_scale_2x_960p" translatable="false">2x (960p)</string>
     <string name="value_scale_4x" translatable="false">4x</string>
+    <string name="value_scale_4_5x_1080p" translatable="false">4.5x (1080p)</string>
+    <string name="value_scale_3x_816p" translatable="false">3x (816p)</string>
+    <string name="value_scale_4x_1088p" translatable="false">4x (1088p)</string>
+    <string name="value_scale_2_25x_1080p" translatable="false">2.25x (1080p)</string>
+    <string name="value_scale_4x_960p" translatable="false">4x (960p)</string>
     <string name="setting_snes9x_overclock_superfx">SuperFX overclock</string>
     <string name="setting_ppsspp_button_preference">Confirm button</string>
     <string name="value_psp_button_cross">✕ Cross</string>
     <string name="value_psp_button_circle">○ Circle</string>
     <string name="setting_description_internal_resolution">Demanding!\nNeeds a powerful device!\nGames may slow down, use more battery and overheat the device.</string>
     <string name="setting_description_demanding">Moderate performance impact\nCan slow games on weaker devices.</string>
+    <string name="value_resolution_native">Native</string>
+    <string name="setting_note_internal_resolution">For Nintendo 64, PlayStation, PSP, Dreamcast and Nintendo 3DS. Each can have its own in Core settings.</string>
     <string name="value_resolution_native_240p">Native (240p)</string>
     <string name="value_resolution_native_272p">Native (272p)</string>
     <string name="value_resolution_native_480p">Native (480p)</string>

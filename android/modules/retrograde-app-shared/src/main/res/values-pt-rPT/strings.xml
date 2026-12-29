@@ -32,7 +32,7 @@
     <string name="setting_mupen64plus_pak1">Pak do Jogador 1</string>
     <string name="setting_mupen64plus_pak2">Pak do Jogador 2</string>
     <string name="setting_ppsspp_cpu_core">Re-compilador dinâmico</string>
-    <string name="setting_ppsspp_internal_resolution">Resolução</string>
+    <string name="setting_ppsspp_internal_resolution">Resolução interna</string>
     <string name="setting_ppsspp_texture_scaling_level">Nível de dimensionamento da textura</string>
     <string name="setting_fbneo_cpu_speed_adjust">Velocidade da CPU</string>
     <string name="setting_melonds_screen_layout">Layout das telas</string>
@@ -128,7 +128,6 @@
     <string name="setting_mgba_audio_low_pass_filter">Filtro passa-baixo de áudio</string>
     <string name="setting_mgba_audio_low_pass_range">Nível do filtro (%)</string>
     <string name="setting_mupen64plus_msaa">Antisserrilhado (MSAA)</string>
-    <string name="setting_pcsx_rearmed_neon_enhancement_enable">Resolução melhorada</string>
     <string name="setting_pcsx_rearmed_show_bios_bootlogo">Mostrar logótipo de arranque da BIOS</string>
     <string name="setting_fbneo_neogeo_bios">Neo Geo BIOS</string>
     <string name="setting_fbneo_unibios_mode">Modo Unibios</string>
@@ -161,6 +160,8 @@
     <string name="value_psp_button_circle">○ Círculo</string>
     <string name="setting_description_internal_resolution">Exigente!\nPrecisa de um dispositivo potente!\nOs jogos podem ficar lentos, gastar mais bateria e aquecer o dispositivo.</string>
     <string name="setting_description_demanding">Impacto moderado no desempenho\nPode tornar os jogos lentos em dispositivos mais fracos.</string>
+    <string name="value_resolution_native">Nativa</string>
+    <string name="setting_note_internal_resolution">Para Nintendo 64, PlayStation, PSP, Dreamcast e Nintendo 3DS. Cada uma pode ter a sua em Configurações dos núcleos.</string>
     <string name="value_resolution_native_240p">Nativa (240p)</string>
     <string name="value_resolution_native_272p">Nativa (272p)</string>
     <string name="value_resolution_native_480p">Nativa (480p)</string>

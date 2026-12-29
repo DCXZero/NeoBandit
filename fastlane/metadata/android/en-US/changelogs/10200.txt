@@ -5,9 +5,9 @@
 - Safer saves: backups of saves and autosaves
 - FBNeo arcade: cheats and saved high scores
 - Detailed performance overlay
-- Turbo buttons remembered for each game
 - Favorites and play time kept when changing folder
 - Better cheats: import GameHacking.org files
 - ROM hack patches
 - New settings and in-game menu
+- Internal resolution up to 1080p
 - Many fixes

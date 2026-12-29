@@ -32,6 +32,12 @@ const QStringList& hdQualities() {
     return names;
 }
 
+std::vector<std::pair<QVariant, QString>> resolutions() {
+    std::vector<std::pair<QVariant, QString>> all;
+    for (const QString value : coreoptions::RESOLUTIONS) all.emplace_back(value, all.empty() ? text("value_resolution_native") : value);
+    return all;
+}
+
 const std::vector<int>& maxFpsChoices() {
     // The usual screens' rates.
     static const std::vector<int> all = {0, 30, 60, 75, 90, 120, 144, 165, 240, PlaySettings::UNCAPPED};
@@ -148,6 +154,10 @@ std::string CoreSetting::chosen(const Settings& settings) const {
 void CoreSetting::choose(Settings& settings, const std::string& value) const {
     if (value == initial) settings.clearCoreChoice(key);
     else settings.setCoreChoice(key, QString::fromStdString(value));
+}
+
+std::string CoreSetting::inCore(const Settings& settings, const std::string& value) const {
+    return coreoptions::coreValue(setting, value, settings.resolution().toStdString());
 }
 
 QString BiosFile::stateName() const {

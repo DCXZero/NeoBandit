@@ -1,11 +1,15 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings.general
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.alorma.compose.settings.storage.memory.rememberMemoryIntSettingState
 import com.swordfish.lemuroid.R
@@ -14,6 +18,7 @@ import com.swordfish.lemuroid.app.mobile.feature.gamemenu.framerateModeNames
 import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
 import com.swordfish.lemuroid.app.mobile.feature.main.navigateToRoute
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.CautionBox
 import com.swordfish.lemuroid.app.shared.game.GraphicsApi
 import com.swordfish.lemuroid.app.shared.settings.OrientationSettings
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
@@ -26,6 +31,8 @@ import com.swordfish.lemuroid.app.utils.android.settings.booleanPreferenceState
 import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
 import com.swordfish.lemuroid.app.utils.android.settings.intPreferenceState
 import com.swordfish.lemuroid.app.utils.android.stringListResource
+import com.swordfish.lemuroid.lib.core.CoreVariablesManager
+import com.swordfish.lemuroid.lib.R as SharedR
 
 /** NeoBandit: how games look and sound: filter (HD mode included), orientation, position, FPS, volume. */
 @Composable
@@ -49,6 +56,20 @@ fun VideoAndSoundSettingsScreen(
                 title = { Text(text = stringResource(id = R.string.display_filter)) },
                 subtitle = { Text(text = filterNames.getOrElse(filter.value) { "" }) },
                 onClick = { navController.navigateToRoute(MainRoute.SETTINGS_VIDEO_FILTER) },
+            )
+            LemuroidSettingsList(
+                state = resolutionState(),
+                title = { Text(text = stringResource(id = SharedR.string.setting_ppsspp_internal_resolution)) },
+                items = resolutionNames(),
+                dialogHeader = {
+                    Column(
+                        modifier = Modifier.padding(bottom = 8.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        Text(text = stringResource(id = SharedR.string.setting_note_internal_resolution))
+                        ResolutionWarnings()
+                    }
+                },
             )
             LemuroidSettingsSwitch(
                 state = booleanPreferenceState(R.string.pref_key_enable_immersive_mode, false),
@@ -128,6 +149,27 @@ fun VideoAndSoundSettingsScreen(
                 subtitle = { Text(text = stringResource(id = R.string.settings_description_low_latency_audio)) },
             )
         }
+    }
+}
+
+/** NeoBandit: the internal resolution for all systems, by its place in [resolutionNames]. */
+@Composable
+fun resolutionState() =
+    indexPreferenceState(
+        CoreVariablesManager.RESOLUTION,
+        CoreVariablesManager.RESOLUTIONS.first(),
+        CoreVariablesManager.RESOLUTIONS,
+    )
+
+@Composable
+fun resolutionNames() =
+    listOf(stringResource(SharedR.string.value_resolution_native)) + CoreVariablesManager.RESOLUTIONS.drop(1)
+
+@Composable
+fun ResolutionWarnings() {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        CautionBox(text = stringResource(id = SharedR.string.setting_description_internal_resolution))
+        CautionBox(text = stringResource(id = R.string.core_settings_applies_after_reopening))
     }
 }
 

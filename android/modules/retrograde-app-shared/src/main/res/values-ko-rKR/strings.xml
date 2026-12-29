@@ -32,7 +32,7 @@
     <string name="setting_mupen64plus_pak1">플레이어 1 팩</string>
     <string name="setting_mupen64plus_pak2">플레이어 2 팩</string>
     <string name="setting_ppsspp_cpu_core">다이내믹 리컴파일러</string>
-    <string name="setting_ppsspp_internal_resolution">해상도</string>
+    <string name="setting_ppsspp_internal_resolution">내부 해상도</string>
     <string name="setting_ppsspp_texture_scaling_level">텍스쳐 스케일링 수준</string>
     <string name="setting_fbneo_cpu_speed_adjust">CPU 속도</string>
     <string name="setting_melonds_screen_layout">화면 구성</string>
@@ -128,7 +128,6 @@
     <string name="setting_mgba_audio_low_pass_filter">오디오 저역 통과 필터</string>
     <string name="setting_mgba_audio_low_pass_range">필터 강도 (%)</string>
     <string name="setting_mupen64plus_msaa">안티앨리어싱 (MSAA)</string>
-    <string name="setting_pcsx_rearmed_neon_enhancement_enable">향상된 해상도</string>
     <string name="setting_pcsx_rearmed_show_bios_bootlogo">BIOS 부팅 로고 표시</string>
     <string name="setting_fbneo_neogeo_bios">Neo Geo BIOS</string>
     <string name="setting_fbneo_unibios_mode">Unibios 모드</string>
@@ -161,6 +160,8 @@
     <string name="value_psp_button_circle">○ 동그라미</string>
     <string name="setting_description_internal_resolution">부담이 큽니다!\n성능 좋은 기기가 필요합니다!\n게임이 느려지고, 배터리를 더 쓰고, 기기가 과열될 수 있습니다.</string>
     <string name="setting_description_demanding">성능에 보통 수준의 영향\n성능이 낮은 기기에서는 게임이 느려질 수 있습니다.</string>
+    <string name="value_resolution_native">기본</string>
+    <string name="setting_note_internal_resolution">Nintendo 64, PlayStation, PSP, Dreamcast, Nintendo 3DS용입니다. 기기별 설정은 코어 설정에서 바꿀 수 있습니다.</string>
     <string name="value_resolution_native_240p">기본 (240p)</string>
     <string name="value_resolution_native_272p">기본 (272p)</string>
     <string name="value_resolution_native_480p">기본 (480p)</string>

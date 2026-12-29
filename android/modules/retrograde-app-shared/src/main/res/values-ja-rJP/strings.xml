@@ -32,7 +32,7 @@
     <string name="setting_mupen64plus_pak1">プレイヤー1パック</string>
     <string name="setting_mupen64plus_pak2">プレイヤー2パック</string>
     <string name="setting_ppsspp_cpu_core">Dynamic recompiler</string>
-    <string name="setting_ppsspp_internal_resolution">解像度</string>
+    <string name="setting_ppsspp_internal_resolution">内部解像度</string>
     <string name="setting_ppsspp_texture_scaling_level">テクスチャのスケーリングレベル</string>
     <string name="setting_fbneo_cpu_speed_adjust">CPU速度</string>
     <string name="setting_melonds_screen_layout">画面のレイアウト</string>
@@ -128,7 +128,6 @@
     <string name="setting_mgba_audio_low_pass_filter">音声ローパスフィルター</string>
     <string name="setting_mgba_audio_low_pass_range">フィルターの強さ (%)</string>
     <string name="setting_mupen64plus_msaa">アンチエイリアス (MSAA)</string>
-    <string name="setting_pcsx_rearmed_neon_enhancement_enable">高解像度化</string>
     <string name="setting_pcsx_rearmed_show_bios_bootlogo">BIOSの起動ロゴを表示</string>
     <string name="setting_fbneo_neogeo_bios">Neo Geo BIOS</string>
     <string name="setting_fbneo_unibios_mode">Unibiosモード</string>
@@ -161,6 +160,8 @@
     <string name="value_psp_button_circle">○ マル</string>
     <string name="setting_description_internal_resolution">高負荷！\n高性能な端末が必要です！\nゲームが遅くなったり、バッテリー消費が増えたり、端末が熱くなったりすることがあります。</string>
     <string name="setting_description_demanding">パフォーマンスへの影響：中\n性能の低い端末ではゲームが遅くなることがあります。</string>
+    <string name="value_resolution_native">ネイティブ</string>
+    <string name="setting_note_internal_resolution">Nintendo 64、PlayStation、PSP、Dreamcast、Nintendo 3DS用。機種ごとの設定は「コアの設定」で変更できます。</string>
     <string name="value_resolution_native_240p">ネイティブ (240p)</string>
     <string name="value_resolution_native_272p">ネイティブ (272p)</string>
     <string name="value_resolution_native_480p">ネイティブ (480p)</string>

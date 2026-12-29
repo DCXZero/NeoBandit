@@ -14,7 +14,7 @@
     <!-- Core settings titles -->
     <string name="setting_mgba_color_correction">תיקון צבעים</string>
     <string name="setting_mupen64plus_43screensize">גודל מסך 4:3</string>
-    <string name="setting_ppsspp_internal_resolution">רזולוציה</string>
+    <string name="setting_ppsspp_internal_resolution">רזולוציה פנימית</string>
     <!-- Core settings values. Duplicated here to ease the translation process. -->
 
     <!-- NeoBandit core settings -->
@@ -114,7 +114,6 @@
     <string name="setting_mgba_audio_low_pass_filter">מסנן מעביר נמוכים לשמע</string>
     <string name="setting_mgba_audio_low_pass_range">רמת הסינון (%)</string>
     <string name="setting_mupen64plus_msaa">החלקת קצוות (MSAA)</string>
-    <string name="setting_pcsx_rearmed_neon_enhancement_enable">רזולוציה משופרת</string>
     <string name="setting_pcsx_rearmed_show_bios_bootlogo">הצגת לוגו האתחול של ה-BIOS</string>
     <string name="setting_fbneo_neogeo_bios">Neo Geo BIOS</string>
     <string name="setting_fbneo_unibios_mode">מצב Unibios</string>
@@ -147,6 +146,8 @@
     <string name="value_psp_button_circle">○ עיגול</string>
     <string name="setting_description_internal_resolution">תובעני!\nדורש מכשיר חזק!\nמשחקים עלולים להאט, לצרוך יותר סוללה ולחמם את המכשיר.</string>
     <string name="setting_description_demanding">השפעה בינונית על הביצועים\nעלול להאט משחקים במכשירים חלשים יותר.</string>
+    <string name="value_resolution_native">מקורית</string>
+    <string name="setting_note_internal_resolution">עבור Nintendo 64, PlayStation, PSP, Dreamcast ו-Nintendo 3DS. לכל אחת יכולה להיות רזולוציה משלה תחת הגדרות ליבות.</string>
     <string name="value_resolution_native_240p">מקורית (240p)</string>
     <string name="value_resolution_native_272p">מקורית (272p)</string>
     <string name="value_resolution_native_480p">מקורית (480p)</string>

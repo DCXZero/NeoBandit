@@ -242,6 +242,13 @@ BigScreen::Page BigScreen::videoPage(Surface on) {
     page.rows.push_back(link(tl("Video filter per system"), [this, on] { open(on, [this, on] { return systemFiltersPage(on); }); }));
     page.rows.push_back(caution(text("video_filter_warning")));
     page.rows.push_back(choice(on, tl("HD mode quality"), qualities, settings.hdQuality(), change([](Settings& to, const QVariant& quality) { to.setHdQuality(quality.toInt()); })));
+    page.rows.push_back(choice(on, text("setting_ppsspp_internal_resolution"), resolutions(), settings.resolution(), [this](const QVariant& resolution) {
+        window.settings.setResolution(resolution.toString());
+        window.updateResolution();
+    }));
+    page.rows.back().detail = text("setting_note_internal_resolution").toStdString();
+    page.rows.push_back(caution(text("setting_description_internal_resolution")));
+    page.rows.push_back(caution(text(REOPEN)));
     auto immersive = toggle(on, text("settings_title_immersive_mode"), settings.immersive(), [this](bool now) {
         window.settings.setImmersive(now);
         window.updatePlay();
@@ -407,7 +414,7 @@ void BigScreen::addReset(Page& page, const QString& name, const QString& questio
 void BigScreen::changeCore(const catalog::GameSystem& system, const CoreSetting& setting, const std::string& value) {
     const auto& core = system.cores.front().coreId;
     setting.choose(window.settings, value);
-    window.player->setOption(core, {setting.setting.key, value});
+    window.player->setOption(core, {setting.setting.key, setting.inCore(window.settings, value)});
 }
 
 void BigScreen::resetCore(const catalog::GameSystem& system) {
