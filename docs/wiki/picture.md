@@ -31,7 +31,7 @@ Choose one for all systems, or one for each. During a game it's in the game's me
 
 ## Graphics API
 
-Leave it on **Automatic**. If games are black or crash, try another one: OpenGL, Vulkan or, on Windows, Direct3D 11 or 12.
+Leave it on **Automatic**. If games are black or crash, try another one: Vulkan, OpenGL or, on Windows, Direct3D 12 or 11.
 
 ## Others
 
