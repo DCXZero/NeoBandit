@@ -34,6 +34,6 @@ Settings > Games > Cloud saves links your Google account. Your saves are then th
 
 ## From other emulators
 
-Import saves brings them in from RetroArch, another emulator's folder or a .zip. On Android it's in Settings > Library, and on Windows and Linux in File > Import. A save has to have its game's name.
+Import saves brings them in from RetroArch, another emulator's folder or a .zip. It's in Settings > Library. A save has to have its game's name.
 
 To copy them yourself, put them in the `saves` folder: see [files and folders](../files/).
