@@ -45,16 +45,9 @@ class StorageFrameworkPickerLauncher : RetrogradeActivity() {
             val sharedPreferences = SharedPreferencesHelper.getLegacySharedPreferences(this)
             val preferenceKey = getString(com.swordfish.lemuroid.lib.R.string.pref_key_extenral_folder)
 
-            val currentValue: String? = sharedPreferences.getString(preferenceKey, null)
-
-            if (newValue.toString() != currentValue) {
-                updatePersistableUris(newValue)
-
-                sharedPreferences.edit().apply {
-                    this.putString(preferenceKey, newValue.toString())
-                    this.apply()
-                }
-            }
+            // Also for the same folder as before: its access can have been lost.
+            updatePersistableUris(newValue)
+            sharedPreferences.edit().putString(preferenceKey, newValue.toString()).apply()
 
             RomsFolder.onCustomFolderPicked(applicationContext)
             LibraryIndexScheduler.scheduleLibrarySync(applicationContext)
