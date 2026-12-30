@@ -19,7 +19,6 @@
   -->
 <resources>
     <string name="gdrive_missing_play_services">Google Drive benötigt Google Play Services, die auf Ihrem Gerät nicht unterstützt werden</string>
-    <string name="game_loading_download_core">Lade Kern herunter…</string>
     <string name="installing_core_notification_title">Aktualisiere Kerne mit Google Play</string>
     <string name="installing_core_notification_message">Betrachte die Google Play Store-App, um den aktuellen Status zu sehen</string>
     <string name="game_loader_error_load_core">Der Libretro-Kern wurde nicht geladen. Versuche Folgendes:\n

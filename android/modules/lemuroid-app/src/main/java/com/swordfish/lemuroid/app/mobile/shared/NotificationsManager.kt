@@ -118,8 +118,8 @@ class NotificationsManager(
         )
 
     /**
-     * NeoBandit: a notification left after a scan or import finishes, with its results. Tapping it
-     * opens the app; it can be swiped away.
+     * NeoBandit: a notification left after a library scan or a saves import, with its results. Tapping it opens
+     * the app; it can be swiped away. Other work only says it in the app (AppNotices.showInApp).
      */
     fun showResult(
         id: Int,
@@ -220,11 +220,7 @@ class NotificationsManager(
         const val COVERS_IMPORT_NOTIFICATION_ID = 6
         const val LIBRARY_RESULT_NOTIFICATION_ID = 7
         const val SAVES_IMPORT_RESULT_NOTIFICATION_ID = 8
-        const val COVERS_IMPORT_RESULT_NOTIFICATION_ID = 9
         const val COVERS_DOWNLOAD_NOTIFICATION_ID = 10
-        const val COVERS_DOWNLOAD_RESULT_NOTIFICATION_ID = 11
         const val CHEATS_DOWNLOAD_NOTIFICATION_ID = 12
-        const val CHEATS_DOWNLOAD_RESULT_NOTIFICATION_ID = 13
-        const val CORE_INSTALL_RESULT_NOTIFICATION_ID = 14
     }
 }

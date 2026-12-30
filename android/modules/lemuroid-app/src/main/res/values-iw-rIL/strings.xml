@@ -75,7 +75,7 @@
     <string name="game_menu_mute_audio">השתק</string>
     <string name="game_menu_fast_forward">העבר קדימה</string>
     <string name="game_menu_change_disk_disk">דיסק %1$s</string>
-    <string name="game_loading_preparing_game">מכין את המשחק…</string>
+    <string name="game_loading">טוען…</string>
     <string name="game_toast_load_state_failed">טעינת מצב משחק זו נכשלה</string>
     <string name="empty_view_default">אין שום דבר</string>
     <string name="core_settings_category_controllers">בקרי משחק</string>
@@ -225,8 +225,6 @@
     <string name="library_failed_title">סריקת הספרייה נכשלה</string>
     <string name="saves_import_result_title">השמירות יובאו</string>
     <string name="saves_import_failed_title">ייבוא השמירות נכשל</string>
-    <string name="covers_import_result_title">העטיפות יובאו</string>
-    <string name="covers_import_failed_title">ייבוא העטיפות נכשל</string>
     <string name="covers_import_notification_title">מתבצע ייבוא של עטיפות משחקים</string>
     <string name="covers_import_notification_message">מתבצעת העתקה של עטיפות לתיקיית NeoBandit</string>
     <string name="game_interactor_notification_permission_required">כדי להמשיך יש להפעיל התראות דרך מסך הבית</string>
@@ -285,7 +283,6 @@
     <string name="downloads_started">מוריד ברקע. עם \"רק ב-Wi-Fi\" ההורדה ממתינה לחיבור Wi-Fi.</string>
     <string name="covers_download_notification_title">מוריד עטיפות משחקים</string>
     <string name="covers_download_notification_message">מוריד את העטיפות של המשחקים שלך</string>
-    <string name="covers_download_result_title">העטיפות הורדו</string>
     <string name="covers_download_result">הורדו %1$d עטיפות.</string>
     <string name="reset_all_systems_title">איפוס כל המערכות</string>
     <string name="reset_all_systems_description">החזרת כל מערכת לברירת המחדל</string>
@@ -369,7 +366,6 @@
     <string name="downloads_cores_selected">להורדה: %1$d מתוך %2$d</string>
     <string name="cheats_download_notification_title">מוריד צ\'יטים</string>
     <string name="cheats_download_notification_message">מוריד את הצ\'יטים למשחקים שלך</string>
-    <string name="cheats_download_result_title">הצ\'יטים הורדו</string>
     <string name="cheats_download_result">הורדו צ\'יטים ל-%1$d משחקים.</string>
     <string name="cheats_import">ייבוא</string>
     <string name="cheats_export">ייצוא</string>

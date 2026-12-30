@@ -86,7 +86,7 @@
     <string name="game_menu_tilt_sensor">Датчик нахилу</string>
     <string name="game_menu_center_tilt">Центрувати нахил</string>
     <string name="game_menu_center_tilt_description">Тримайте пристрій так, як граєте, і натисніть. Гра продовжиться, і це положення стане центром.</string>
-    <string name="game_loading_preparing_game">Підготовка гри…</string>
+    <string name="game_loading">Завантаження…</string>
     <string name="game_toast_load_state_failed">Не вдається завантажити цей стан</string>
     <string name="game_toast_quick_save_loaded">Стан завантажено</string>
     <string name="game_toast_quick_save_saved">Стан збережено</string>
@@ -271,8 +271,6 @@
     <string name="library_failed_title">Помилка пошуку ігор</string>
     <string name="saves_import_result_title">Збереження імпортовано</string>
     <string name="saves_import_failed_title">Помилка імпорту збережень</string>
-    <string name="covers_import_result_title">Обкладинки імпортовано</string>
-    <string name="covers_import_failed_title">Помилка імпорту обкладинок</string>
     <string name="covers_import_notification_title">Імпорт обкладинок ігор</string>
     <string name="covers_import_notification_message">Копіювання обкладинок до папки NeoBandit</string>
     <string name="game_process_another_game_running">Закрийте поточну гру, перш ніж запускати іншу</string>
@@ -295,7 +293,6 @@
     <string name="downloads_started">Завантаження у фоні. З параметром \"Лише через Wi-Fi\" воно чекає на підключення до Wi-Fi.</string>
     <string name="covers_download_notification_title">Завантаження обкладинок ігор</string>
     <string name="covers_download_notification_message">Завантажуються обкладинки ваших ігор</string>
-    <string name="covers_download_result_title">Обкладинки завантажено</string>
     <string name="covers_download_result">Завантажено обкладинок: %1$d.</string>
     <string name="reset_all_systems_title">Скинути всі системи</string>
     <string name="reset_all_systems_description">Повернути для всіх систем значення за замовчуванням</string>
@@ -377,7 +374,6 @@
     <string name="downloads_cores_selected">До завантаження: %1$d з %2$d</string>
     <string name="cheats_download_notification_title">Завантаження читів</string>
     <string name="cheats_download_notification_message">Завантажуються чити для ваших ігор</string>
-    <string name="cheats_download_result_title">Чити завантажено</string>
     <string name="cheats_download_result">Завантажено чити для ігор: %1$d.</string>
     <string name="cheats_import">Імпорт</string>
     <string name="cheats_export">Експорт</string>

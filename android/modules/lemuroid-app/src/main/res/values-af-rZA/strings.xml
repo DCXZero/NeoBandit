@@ -122,8 +122,6 @@
     <string name="library_failed_title">Biblioteekskandering het misluk</string>
     <string name="saves_import_result_title">Gestoorde speletjies ingevoer</string>
     <string name="saves_import_failed_title">Invoer van gestoorde speletjies het misluk</string>
-    <string name="covers_import_result_title">Omslae ingevoer</string>
-    <string name="covers_import_failed_title">Invoer van omslae het misluk</string>
     <string name="covers_import_notification_title">Voer speletjie-omslae in</string>
     <string name="covers_import_notification_message">Kopieer omslae na die NeoBandit-vouer</string>
     <string name="game_interactor_notification_permission_required">Skakel asseblief kennisgewings by Tuis aan om voort te gaan</string>
@@ -218,7 +216,7 @@
     <string name="game_menu_tilt_sensor">Kantelsensor</string>
     <string name="game_menu_center_tilt">Sentreer kanteling</string>
     <string name="game_menu_center_tilt_description">Hou die toestel soos jy speel en tik dan. Die speletjie gaan voort met daardie posisie as die middel.</string>
-    <string name="game_loading_preparing_game">Berei speletjie voor…</string>
+    <string name="game_loading">Laai tans…</string>
     <string name="game_toast_load_state_failed">Kan nie hierdie toestand laai nie</string>
     <string name="game_toast_quick_save_loaded">Toestand gelaai</string>
     <string name="game_toast_quick_save_saved">Toestand gestoor</string>
@@ -279,7 +277,6 @@
     <string name="downloads_started">Laai in die agtergrond af. Met \"Slegs oor Wi-Fi\" wag dit vir \'n Wi-Fi-verbinding.</string>
     <string name="covers_download_notification_title">Laai speletjie-omslae af</string>
     <string name="covers_download_notification_message">Laai die omslae van jou speletjies af</string>
-    <string name="covers_download_result_title">Omslae afgelaai</string>
     <string name="covers_download_result">%1$d omslae afgelaai.</string>
     <string name="reset_all_systems_title">Stel alle stelsels terug</string>
     <string name="reset_all_systems_description">Stel elke stelsel terug na Verstek</string>
@@ -363,7 +360,6 @@
     <string name="downloads_cores_selected">%1$d van %2$d om af te laai</string>
     <string name="cheats_download_notification_title">Laai kullerkodes af</string>
     <string name="cheats_download_notification_message">Laai die kullerkodes vir jou speletjies af</string>
-    <string name="cheats_download_result_title">Kullerkodes afgelaai</string>
     <string name="cheats_download_result">Kullerkodes vir %1$d speletjies afgelaai.</string>
     <string name="cheats_import">Voer in</string>
     <string name="cheats_export">Voer uit</string>

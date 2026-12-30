@@ -86,7 +86,7 @@
     <string name="game_menu_tilt_sensor">Senzor de înclinare</string>
     <string name="game_menu_center_tilt">Centrează înclinarea</string>
     <string name="game_menu_center_tilt_description">Ține dispozitivul cum joci, apoi atinge. Jocul continuă cu acea poziție drept centru.</string>
-    <string name="game_loading_preparing_game">Se pregătește jocul…</string>
+    <string name="game_loading">Se încarcă…</string>
     <string name="game_toast_load_state_failed">Nu se poate încărca această stare</string>
     <string name="game_toast_quick_save_loaded">Starea a fost încărcată</string>
     <string name="game_toast_quick_save_saved">Starea a fost salvată</string>
@@ -258,8 +258,6 @@
     <string name="library_failed_title">Scanarea bibliotecii a eșuat</string>
     <string name="saves_import_result_title">Salvări importate</string>
     <string name="saves_import_failed_title">Importul salvărilor a eșuat</string>
-    <string name="covers_import_result_title">Coperți importate</string>
-    <string name="covers_import_failed_title">Importul coperților a eșuat</string>
     <string name="covers_import_notification_title">Se importă coperțile jocurilor</string>
     <string name="covers_import_notification_message">Se copiază coperțile în dosarul NeoBandit</string>
     <string name="game_interactor_notification_permission_required">Activează notificările din Acasă pentru a continua</string>
@@ -283,7 +281,6 @@
     <string name="downloads_started">Se descarcă în fundal. Cu \"Doar prin Wi-Fi\" așteaptă o conexiune Wi-Fi.</string>
     <string name="covers_download_notification_title">Se descarcă copertele jocurilor</string>
     <string name="covers_download_notification_message">Se descarcă copertele jocurilor tale</string>
-    <string name="covers_download_result_title">Coperte descărcate</string>
     <string name="covers_download_result">Au fost descărcate %1$d coperte.</string>
     <string name="reset_all_systems_title">Resetează toate sistemele</string>
     <string name="reset_all_systems_description">Readu fiecare sistem la Implicit</string>
@@ -365,7 +362,6 @@
     <string name="downloads_cores_selected">%1$d din %2$d de descărcat</string>
     <string name="cheats_download_notification_title">Se descarcă trucurile</string>
     <string name="cheats_download_notification_message">Se descarcă trucurile jocurilor tale</string>
-    <string name="cheats_download_result_title">Trucuri descărcate</string>
     <string name="cheats_download_result">S-au descărcat trucuri pentru %1$d jocuri.</string>
     <string name="cheats_import">Importă</string>
     <string name="cheats_export">Exportă</string>

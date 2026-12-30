@@ -86,7 +86,7 @@
     <string name="game_menu_tilt_sensor">Датчик наклона</string>
     <string name="game_menu_center_tilt">Центрировать наклон</string>
     <string name="game_menu_center_tilt_description">Держите устройство так, как играете, и нажмите. Игра продолжится, и это положение станет центром.</string>
-    <string name="game_loading_preparing_game">Подготовка игры…</string>
+    <string name="game_loading">Загрузка…</string>
     <string name="game_toast_load_state_failed">Не удалось загрузить состояние</string>
     <string name="game_toast_quick_save_loaded">Состояние загружено</string>
     <string name="game_toast_quick_save_saved">Состояние сохранено</string>
@@ -272,8 +272,6 @@
     <string name="library_failed_title">Ошибка поиска игр</string>
     <string name="saves_import_result_title">Сохранения импортированы</string>
     <string name="saves_import_failed_title">Ошибка импорта сохранений</string>
-    <string name="covers_import_result_title">Обложки импортированы</string>
-    <string name="covers_import_failed_title">Ошибка импорта обложек</string>
     <string name="covers_import_notification_title">Импорт обложек игр</string>
     <string name="covers_import_notification_message">Копирование обложек в папку NeoBandit</string>
     <string name="viewport_alignment_names_top">Сверху</string>
@@ -295,7 +293,6 @@
     <string name="downloads_started">Загрузка в фоне. С параметром \"Только по Wi-Fi\" она ждёт подключения к Wi-Fi.</string>
     <string name="covers_download_notification_title">Загрузка обложек игр</string>
     <string name="covers_download_notification_message">Загружаются обложки ваших игр</string>
-    <string name="covers_download_result_title">Обложки загружены</string>
     <string name="covers_download_result">Загружено обложек: %1$d.</string>
     <string name="reset_all_systems_title">Сбросить все системы</string>
     <string name="reset_all_systems_description">Вернуть для всех систем значение по умолчанию</string>
@@ -377,7 +374,6 @@
     <string name="downloads_cores_selected">К загрузке: %1$d из %2$d</string>
     <string name="cheats_download_notification_title">Загрузка читов</string>
     <string name="cheats_download_notification_message">Скачиваются читы для ваших игр</string>
-    <string name="cheats_download_result_title">Читы скачаны</string>
     <string name="cheats_download_result">Скачаны читы для игр: %1$d.</string>
     <string name="cheats_import">Импорт</string>
     <string name="cheats_export">Экспорт</string>

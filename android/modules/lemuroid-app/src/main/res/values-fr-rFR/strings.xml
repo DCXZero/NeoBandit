@@ -86,7 +86,7 @@
     <string name="game_menu_tilt_sensor">Capteur d\'inclinaison</string>
     <string name="game_menu_center_tilt">Centrer l\'inclinaison</string>
     <string name="game_menu_center_tilt_description">Tenez l\'appareil comme pour jouer, puis touchez. Le jeu reprend avec cette position comme centre.</string>
-    <string name="game_loading_preparing_game">Préparation du jeu…</string>
+    <string name="game_loading">Chargement…</string>
     <string name="game_toast_load_state_failed">Impossible de charger cet état de sauvegarde</string>
     <string name="game_toast_quick_save_loaded">État chargé</string>
     <string name="game_toast_quick_save_saved">État sauvegardé</string>
@@ -270,8 +270,6 @@
     <string name="library_failed_title">Échec de l’analyse de la bibliothèque</string>
     <string name="saves_import_result_title">Sauvegardes importées</string>
     <string name="saves_import_failed_title">Échec de l’importation des sauvegardes</string>
-    <string name="covers_import_result_title">Jaquettes importées</string>
-    <string name="covers_import_failed_title">Échec de l’importation des jaquettes</string>
     <string name="covers_import_notification_title">Importation des jaquettes</string>
     <string name="covers_import_notification_message">Copie des jaquettes dans le dossier NeoBandit</string>
     <string name="game_interactor_notification_permission_required">Activez les notifications depuis l’Accueil pour continuer</string>
@@ -295,7 +293,6 @@
     <string name="downloads_started">Téléchargement en arrière-plan. Avec \"Uniquement en Wi-Fi\", il attend une connexion Wi-Fi.</string>
     <string name="covers_download_notification_title">Téléchargement des jaquettes</string>
     <string name="covers_download_notification_message">Téléchargement des jaquettes de vos jeux</string>
-    <string name="covers_download_result_title">Jaquettes téléchargées</string>
     <string name="covers_download_result">%1$d jaquettes téléchargées.</string>
     <string name="reset_all_systems_title">Réinitialiser tous les systèmes</string>
     <string name="reset_all_systems_description">Remettre chaque système sur Par défaut</string>
@@ -377,7 +374,6 @@
     <string name="downloads_cores_selected">%1$d sur %2$d à télécharger</string>
     <string name="cheats_download_notification_title">Téléchargement des codes de triche</string>
     <string name="cheats_download_notification_message">Téléchargement des codes de triche de vos jeux</string>
-    <string name="cheats_download_result_title">Codes de triche téléchargés</string>
     <string name="cheats_download_result">Codes de triche téléchargés pour %1$d jeux.</string>
     <string name="cheats_import">Importer</string>
     <string name="cheats_export">Exporter</string>

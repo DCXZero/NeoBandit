@@ -86,7 +86,7 @@
     <string name="game_menu_tilt_sensor">Inclinar sensor</string>
     <string name="game_menu_center_tilt">Centrar inclinação</string>
     <string name="game_menu_center_tilt_description">Segure o dispositivo como quando joga e toque. O jogo continua com essa posição como centro.</string>
-    <string name="game_loading_preparing_game">Preparando o jogo…</string>
+    <string name="game_loading">A carregar…</string>
     <string name="game_toast_load_state_failed">Não é possível carregar este estado</string>
     <string name="game_toast_quick_save_loaded">Estado carregado</string>
     <string name="game_toast_quick_save_saved">Estado gravado</string>
@@ -270,8 +270,6 @@
     <string name="library_failed_title">Falha na pesquisa da biblioteca</string>
     <string name="saves_import_result_title">Jogos guardados importados</string>
     <string name="saves_import_failed_title">Falha ao importar jogos guardados</string>
-    <string name="covers_import_result_title">Capas importadas</string>
-    <string name="covers_import_failed_title">Falha ao importar capas</string>
     <string name="covers_import_notification_title">A importar capas dos jogos</string>
     <string name="covers_import_notification_message">A copiar capas para a pasta NeoBandit</string>
     <string name="game_interactor_notification_permission_required">Ative as notificações em Início para continuar</string>
@@ -295,7 +293,6 @@
     <string name="downloads_started">A transferir em segundo plano. Com \"Só por Wi-Fi\" aguarda uma ligação Wi-Fi.</string>
     <string name="covers_download_notification_title">A transferir capas dos jogos</string>
     <string name="covers_download_notification_message">A transferir as capas dos seus jogos</string>
-    <string name="covers_download_result_title">Capas transferidas</string>
     <string name="covers_download_result">Foram transferidas %1$d capas.</string>
     <string name="reset_all_systems_title">Repor todos os sistemas</string>
     <string name="reset_all_systems_description">Repor cada sistema em Predefinido</string>
@@ -377,7 +374,6 @@
     <string name="downloads_cores_selected">%1$d de %2$d por transferir</string>
     <string name="cheats_download_notification_title">A transferir batotas</string>
     <string name="cheats_download_notification_message">A transferir as batotas dos teus jogos</string>
-    <string name="cheats_download_result_title">Batotas transferidas</string>
     <string name="cheats_download_result">Batotas transferidas para %1$d jogos.</string>
     <string name="cheats_import">Importar</string>
     <string name="cheats_export">Exportar</string>

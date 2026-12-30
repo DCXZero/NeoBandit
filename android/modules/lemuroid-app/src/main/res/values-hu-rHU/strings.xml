@@ -153,8 +153,6 @@
     <string name="library_failed_title">A könyvtár átvizsgálása sikertelen</string>
     <string name="saves_import_result_title">Mentések importálva</string>
     <string name="saves_import_failed_title">A mentések importálása sikertelen</string>
-    <string name="covers_import_result_title">Borítók importálva</string>
-    <string name="covers_import_failed_title">A borítók importálása sikertelen</string>
     <string name="covers_import_notification_title">Játékborítók importálása</string>
     <string name="covers_import_notification_message">Borítók másolása a NeoBandit mappába</string>
     <string name="game_interactor_notification_permission_required">A folytatáshoz kapcsold be az értesítéseket a Kezdőlapon</string>
@@ -220,7 +218,7 @@
     <string name="game_menu_tilt_sensor">Döntésérzékelő</string>
     <string name="game_menu_center_tilt">Döntés középre állítása</string>
     <string name="game_menu_center_tilt_description">Tartsd úgy az eszközt, ahogy játszol, majd koppints. A játék folytatódik, és ez a helyzet lesz a közép.</string>
-    <string name="game_loading_preparing_game">Játék előkészítése…</string>
+    <string name="game_loading">Betöltés…</string>
     <string name="game_toast_load_state_failed">Ez az állapot nem tölthető be</string>
     <string name="game_toast_quick_save_loaded">Állapot betöltve</string>
     <string name="game_toast_quick_save_saved">Állapot mentve</string>
@@ -279,7 +277,6 @@
     <string name="downloads_started">Letöltés a háttérben. A \"Csak Wi-Fin\" beállítással Wi-Fi-kapcsolatra vár.</string>
     <string name="covers_download_notification_title">Játékborítók letöltése</string>
     <string name="covers_download_notification_message">A játékaid borítóinak letöltése</string>
-    <string name="covers_download_result_title">Borítók letöltve</string>
     <string name="covers_download_result">%1$d borító letöltve.</string>
     <string name="reset_all_systems_title">Összes rendszer visszaállítása</string>
     <string name="reset_all_systems_description">Minden rendszer visszaállítása Alapértelmezettre</string>
@@ -363,7 +360,6 @@
     <string name="downloads_cores_selected">%2$d-ből %1$d letöltendő</string>
     <string name="cheats_download_notification_title">Csalások letöltése</string>
     <string name="cheats_download_notification_message">A játékaid csalásainak letöltése</string>
-    <string name="cheats_download_result_title">Csalások letöltve</string>
     <string name="cheats_download_result">%1$d játék csalásai letöltve.</string>
     <string name="cheats_import">Importálás</string>
     <string name="cheats_export">Exportálás</string>

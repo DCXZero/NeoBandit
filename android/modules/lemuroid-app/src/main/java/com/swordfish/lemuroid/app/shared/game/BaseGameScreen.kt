@@ -25,7 +25,6 @@ fun BaseGameScreen(
     if (isGameReady) {
         gameScreen(viewModel)
     } else {
-        val message = (gameState as? GameViewModelRetroGameView.GameState.Loading)?.message
-        LoadingPanel(message = message ?: stringResource(R.string.game_loading_preparing_game))
+        LoadingPanel(message = stringResource(R.string.game_loading))
     }
 }

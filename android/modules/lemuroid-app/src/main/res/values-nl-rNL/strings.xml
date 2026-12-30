@@ -86,7 +86,7 @@
     <string name="game_menu_tilt_sensor">Kantelen Sensor</string>
     <string name="game_menu_center_tilt">Kanteling centreren</string>
     <string name="game_menu_center_tilt_description">Houd het apparaat vast zoals je speelt en tik. Het spel gaat verder met die positie als midden.</string>
-    <string name="game_loading_preparing_game">Spel voorbereiden…</string>
+    <string name="game_loading">Laden…</string>
     <string name="game_toast_load_state_failed">Kan deze status niet laden</string>
     <string name="game_toast_quick_save_loaded">State geladen</string>
     <string name="game_toast_quick_save_saved">State opgeslagen</string>
@@ -272,8 +272,6 @@
     <string name="library_failed_title">Doorzoeken van bibliotheek mislukt</string>
     <string name="saves_import_result_title">Opslagbestanden geïmporteerd</string>
     <string name="saves_import_failed_title">Importeren van opslagbestanden mislukt</string>
-    <string name="covers_import_result_title">Hoesjes geïmporteerd</string>
-    <string name="covers_import_failed_title">Importeren van hoesjes mislukt</string>
     <string name="covers_import_notification_title">Gamehoesjes importeren</string>
     <string name="covers_import_notification_message">Hoesjes kopiëren naar de NeoBandit-map</string>
     <string name="viewport_alignment_names_top">Boven</string>
@@ -295,7 +293,6 @@
     <string name="downloads_started">Wordt op de achtergrond gedownload. Met \"Alleen via wifi\" wacht het op een wifiverbinding.</string>
     <string name="covers_download_notification_title">Gamecovers downloaden</string>
     <string name="covers_download_notification_message">De covers van je games worden gedownload</string>
-    <string name="covers_download_result_title">Covers gedownload</string>
     <string name="covers_download_result">%1$d covers gedownload.</string>
     <string name="reset_all_systems_title">Alle systemen resetten</string>
     <string name="reset_all_systems_description">Elk systeem terugzetten op Standaard</string>
@@ -377,7 +374,6 @@
     <string name="downloads_cores_selected">%1$d van %2$d te downloaden</string>
     <string name="cheats_download_notification_title">Cheats downloaden</string>
     <string name="cheats_download_notification_message">De cheats van je spellen worden gedownload</string>
-    <string name="cheats_download_result_title">Cheats gedownload</string>
     <string name="cheats_download_result">Cheats gedownload voor %1$d spellen.</string>
     <string name="cheats_import">Importeren</string>
     <string name="cheats_export">Exporteren</string>

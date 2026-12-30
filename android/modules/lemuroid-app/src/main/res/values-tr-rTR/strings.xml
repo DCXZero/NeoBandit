@@ -86,7 +86,7 @@
     <string name="game_menu_tilt_sensor">Hareket Sensörü</string>
     <string name="game_menu_center_tilt">Eğimi ortala</string>
     <string name="game_menu_center_tilt_description">Cihazı oynadığınız gibi tutun ve dokunun. Oyun devam eder ve bu konum merkez olur.</string>
-    <string name="game_loading_preparing_game">Oyun hazırlanıyor… </string>
+    <string name="game_loading">Yükleniyor…</string>
     <string name="game_toast_load_state_failed">Bu kayıt yüklenemiyor</string>
     <string name="game_toast_quick_save_loaded">Durum yüklendi</string>
     <string name="game_toast_quick_save_saved">Durum kaydedildi</string>
@@ -270,8 +270,6 @@
     <string name="library_failed_title">Kitaplık taraması başarısız oldu</string>
     <string name="saves_import_result_title">Kayıtlar içe aktarıldı</string>
     <string name="saves_import_failed_title">Kayıtlar içe aktarılamadı</string>
-    <string name="covers_import_result_title">Kapak görselleri içe aktarıldı</string>
-    <string name="covers_import_failed_title">Kapak görselleri içe aktarılamadı</string>
     <string name="covers_import_notification_title">Oyun kapakları içe aktarılıyor</string>
     <string name="covers_import_notification_message">Kapak görselleri NeoBandit klasörüne kopyalanıyor</string>
     <string name="game_interactor_notification_permission_required">Devam etmek için lütfen Ana sayfadan bildirimleri açın</string>
@@ -295,7 +293,6 @@
     <string name="downloads_started">Arka planda indiriliyor. \"Yalnızca Wi-Fi ile\" seçiliyse Wi-Fi bağlantısını bekler.</string>
     <string name="covers_download_notification_title">Oyun kapakları indiriliyor</string>
     <string name="covers_download_notification_message">Oyunlarınızın kapakları indiriliyor</string>
-    <string name="covers_download_result_title">Kapaklar indirildi</string>
     <string name="covers_download_result">%1$d kapak indirildi.</string>
     <string name="reset_all_systems_title">Tüm sistemleri sıfırla</string>
     <string name="reset_all_systems_description">Her sistemi Varsayılan\'a döndür</string>
@@ -377,7 +374,6 @@
     <string name="downloads_cores_selected">%2$d çekirdekten %1$d indirilecek</string>
     <string name="cheats_download_notification_title">Hileler indiriliyor</string>
     <string name="cheats_download_notification_message">Oyunlarınızın hileleri indiriliyor</string>
-    <string name="cheats_download_result_title">Hileler indirildi</string>
     <string name="cheats_download_result">%1$d oyunun hileleri indirildi.</string>
     <string name="cheats_import">İçe aktar</string>
     <string name="cheats_export">Dışa aktar</string>

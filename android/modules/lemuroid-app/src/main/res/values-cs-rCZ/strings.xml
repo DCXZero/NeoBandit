@@ -86,7 +86,7 @@
     <string name="game_menu_tilt_sensor">Senzor naklonění</string>
     <string name="game_menu_center_tilt">Vycentrovat náklon</string>
     <string name="game_menu_center_tilt_description">Držte zařízení tak, jak hrajete, a klepněte. Hra pokračuje a tato poloha bude středem.</string>
-    <string name="game_loading_preparing_game">Připravuji hru…</string>
+    <string name="game_loading">Načítání…</string>
     <string name="game_toast_load_state_failed">Nelze načíst tento stav</string>
     <string name="game_toast_quick_save_loaded">Stav načten</string>
     <string name="game_toast_quick_save_saved">Stav uložen</string>
@@ -269,8 +269,6 @@
     <string name="library_failed_title">Prohledání knihovny se nezdařilo</string>
     <string name="saves_import_result_title">Uložené hry importovány</string>
     <string name="saves_import_failed_title">Import uložených her se nezdařil</string>
-    <string name="covers_import_result_title">Obaly importovány</string>
-    <string name="covers_import_failed_title">Import obalů se nezdařil</string>
     <string name="covers_import_notification_title">Importují se obaly her</string>
     <string name="covers_import_notification_message">Kopírování obalů do složky NeoBandit</string>
     <string name="game_interactor_notification_permission_required">Pro pokračování zapněte oznámení na Domovské obrazovce</string>
@@ -294,7 +292,6 @@
     <string name="downloads_started">Stahuje se na pozadí. S volbou \"Pouze přes Wi-Fi\" čeká na připojení k Wi-Fi.</string>
     <string name="covers_download_notification_title">Stahování obalů her</string>
     <string name="covers_download_notification_message">Stahují se obaly vašich her</string>
-    <string name="covers_download_result_title">Obaly staženy</string>
     <string name="covers_download_result">Staženo obalů: %1$d.</string>
     <string name="reset_all_systems_title">Obnovit všechny systémy</string>
     <string name="reset_all_systems_description">Vrátit každý systém na Výchozí</string>
@@ -376,7 +373,6 @@
     <string name="downloads_cores_selected">Ke stažení: %1$d z %2$d</string>
     <string name="cheats_download_notification_title">Stahování cheatů</string>
     <string name="cheats_download_notification_message">Stahují se cheaty pro tvé hry</string>
-    <string name="cheats_download_result_title">Cheaty staženy</string>
     <string name="cheats_download_result">Staženy cheaty pro hry: %1$d.</string>
     <string name="cheats_import">Importovat</string>
     <string name="cheats_export">Exportovat</string>

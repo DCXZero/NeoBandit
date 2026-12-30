@@ -19,7 +19,6 @@
   -->
 <resources>
     <string name="gdrive_missing_play_services">您的设备不支持 Google 云端硬盘所需要的 Google Play 服务</string>
-    <string name="game_loading_download_core">正在下载核心…</string>
     <string name="installing_core_notification_title">正在从 Play 更新核心</string>
     <string name="installing_core_notification_message">请检查 Google Play 商店应用以查看当前状态</string>
     <string name="game_loader_error_load_core">未加载 Libretro 核心。请尝试以下操作：\n

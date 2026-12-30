@@ -81,7 +81,7 @@
     <string name="game_menu_mute_audio">靜音</string>
     <string name="game_menu_fast_forward">快進</string>
     <string name="game_menu_change_disk_disk">光碟 %1$s</string>
-    <string name="game_loading_preparing_game">設置遊戲中…</string>
+    <string name="game_loading">載入中…</string>
     <string name="game_toast_load_state_failed">無法讀取這個遊戲存檔</string>
     <string name="empty_view_default">沒有任何項目</string>
     <string name="core_settings_category_controllers">控制器</string>
@@ -253,8 +253,6 @@
     <string name="library_failed_title">遊戲庫掃描失敗</string>
     <string name="saves_import_result_title">存檔已匯入</string>
     <string name="saves_import_failed_title">存檔匯入失敗</string>
-    <string name="covers_import_result_title">封面已匯入</string>
-    <string name="covers_import_failed_title">封面匯入失敗</string>
     <string name="covers_import_notification_title">正在匯入遊戲封面</string>
     <string name="covers_import_notification_message">正在將封面複製到 NeoBandit 資料夾</string>
     <string name="game_interactor_notification_permission_required">請在首頁開啟通知後繼續</string>
@@ -292,7 +290,6 @@
     <string name="downloads_started">正在背景下載。選擇「僅透過 Wi-Fi」時會等待 Wi-Fi 連線。</string>
     <string name="covers_download_notification_title">正在下載遊戲封面</string>
     <string name="covers_download_notification_message">正在下載你的遊戲封面</string>
-    <string name="covers_download_result_title">封面已下載</string>
     <string name="covers_download_result">已下載 %1$d 個封面。</string>
     <string name="reset_all_systems_title">重設所有系統</string>
     <string name="reset_all_systems_description">將每個系統恢復為預設</string>
@@ -374,7 +371,6 @@
     <string name="downloads_cores_selected">待下載 %1$d / %2$d</string>
     <string name="cheats_download_notification_title">正在下載金手指</string>
     <string name="cheats_download_notification_message">正在下載你遊戲的金手指</string>
-    <string name="cheats_download_result_title">金手指已下載</string>
     <string name="cheats_download_result">已下載 %1$d 個遊戲的金手指。</string>
     <string name="cheats_import">匯入</string>
     <string name="cheats_export">匯出</string>

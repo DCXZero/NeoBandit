@@ -19,7 +19,6 @@
   -->
 <resources>
     <string name="gdrive_missing_play_services">Google Drive requereix els serveis de Google Play que no són compatibles amb el vostre dispositiu</string>
-    <string name="game_loading_download_core">Descarregant Nucli…</string>
     <string name="installing_core_notification_title">Actualització dels nuclis des de Play</string>
     <string name="installing_core_notification_message">Reviseu l\'aplicació Google Play Store per veure l\'estat actual</string>
     <string name="game_loader_error_load_core">El nucli de Libretro no s\'ha carregat. Proveu el següent:\n

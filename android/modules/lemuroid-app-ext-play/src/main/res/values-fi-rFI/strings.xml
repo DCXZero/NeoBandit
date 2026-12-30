@@ -19,7 +19,6 @@
   -->
 <resources>
     <string name="gdrive_missing_play_services">Google Drive vaatii Google Play -palvelut, joita ei tueta laitteessasi</string>
-    <string name="game_loading_download_core">Ladataan Ydin…</string>
     <string name="installing_core_notification_title">Päivitetään ydintä pelistä</string>
     <string name="installing_core_notification_message">Tarkista Google Play Store -sovellus nähdäksesi nykyisen tilan</string>
     <string name="game_loader_error_load_core">Libretron ydintä ei ladattu. Kokeile seuraavia:\n

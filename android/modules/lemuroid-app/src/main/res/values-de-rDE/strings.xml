@@ -86,7 +86,7 @@
     <string name="game_menu_tilt_sensor">Neigungssensor</string>
     <string name="game_menu_center_tilt">Neigung zentrieren</string>
     <string name="game_menu_center_tilt_description">Halte das Gerät wie beim Spielen und tippe. Das Spiel läuft weiter, diese Haltung ist dann die Mitte.</string>
-    <string name="game_loading_preparing_game">Spiel wird vorbereitet…</string>
+    <string name="game_loading">Wird geladen…</string>
     <string name="game_toast_load_state_failed">Dieser Zustand kann nicht geladen werden</string>
     <string name="game_toast_quick_save_loaded">Zustand geladen</string>
     <string name="game_toast_quick_save_saved">Zustand gespeichert</string>
@@ -270,8 +270,6 @@
     <string name="library_failed_title">Durchsuchen der Bibliothek fehlgeschlagen</string>
     <string name="saves_import_result_title">Spielstände importiert</string>
     <string name="saves_import_failed_title">Import der Spielstände fehlgeschlagen</string>
-    <string name="covers_import_result_title">Cover importiert</string>
-    <string name="covers_import_failed_title">Import der Cover fehlgeschlagen</string>
     <string name="covers_import_notification_title">Spielcover werden importiert</string>
     <string name="covers_import_notification_message">Cover werden in den NeoBandit-Ordner kopiert</string>
     <string name="game_interactor_notification_permission_required">Bitte aktiviere Benachrichtigungen auf der Startseite, um fortzufahren</string>
@@ -295,7 +293,6 @@
     <string name="downloads_started">Wird im Hintergrund heruntergeladen. Mit \"Nur über WLAN\" wartet es auf eine WLAN-Verbindung.</string>
     <string name="covers_download_notification_title">Spielcover werden heruntergeladen</string>
     <string name="covers_download_notification_message">Die Cover deiner Spiele werden heruntergeladen</string>
-    <string name="covers_download_result_title">Cover heruntergeladen</string>
     <string name="covers_download_result">%1$d Cover heruntergeladen.</string>
     <string name="reset_all_systems_title">Alle Systeme zurücksetzen</string>
     <string name="reset_all_systems_description">Jedes System wieder auf Standard setzen</string>
@@ -377,7 +374,6 @@
     <string name="downloads_cores_selected">%1$d von %2$d zum Herunterladen</string>
     <string name="cheats_download_notification_title">Cheats werden heruntergeladen</string>
     <string name="cheats_download_notification_message">Die Cheats deiner Spiele werden heruntergeladen</string>
-    <string name="cheats_download_result_title">Cheats heruntergeladen</string>
     <string name="cheats_download_result">Cheats für %1$d Spiele heruntergeladen.</string>
     <string name="cheats_import">Importieren</string>
     <string name="cheats_export">Exportieren</string>

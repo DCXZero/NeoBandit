@@ -86,7 +86,7 @@
     <string name="game_menu_tilt_sensor">Lutnings Sensor</string>
     <string name="game_menu_center_tilt">Centrera lutning</string>
     <string name="game_menu_center_tilt_description">Håll enheten som när du spelar och tryck. Spelet fortsätter med den positionen som mitten.</string>
-    <string name="game_loading_preparing_game">Förbereder spel…</string>
+    <string name="game_loading">Läser in…</string>
     <string name="game_toast_load_state_failed">Kan inte ladda detta läge</string>
     <string name="game_toast_quick_save_loaded">Läget laddat</string>
     <string name="game_toast_quick_save_saved">Läget sparat</string>
@@ -271,8 +271,6 @@
     <string name="library_failed_title">Genomsökningen av biblioteket misslyckades</string>
     <string name="saves_import_result_title">Sparfiler importerade</string>
     <string name="saves_import_failed_title">Importen av sparfiler misslyckades</string>
-    <string name="covers_import_result_title">Omslag importerade</string>
-    <string name="covers_import_failed_title">Importen av omslag misslyckades</string>
     <string name="covers_import_notification_title">Importerar spelomslag</string>
     <string name="covers_import_notification_message">Kopierar omslag till NeoBandit-mappen</string>
     <string name="game_process_another_game_running">Stäng det aktuella spelet innan du startar ett annat</string>
@@ -295,7 +293,6 @@
     <string name="downloads_started">Laddar ned i bakgrunden. Med \"Endast via wifi\" väntar den på en wifi-anslutning.</string>
     <string name="covers_download_notification_title">Laddar ned spelomslag</string>
     <string name="covers_download_notification_message">Laddar ned omslagen till dina spel</string>
-    <string name="covers_download_result_title">Omslag nedladdade</string>
     <string name="covers_download_result">%1$d omslag har laddats ned.</string>
     <string name="reset_all_systems_title">Återställ alla system</string>
     <string name="reset_all_systems_description">Sätt tillbaka alla system till Standard</string>
@@ -377,7 +374,6 @@
     <string name="downloads_cores_selected">%1$d av %2$d att ladda ner</string>
     <string name="cheats_download_notification_title">Laddar ner fusk</string>
     <string name="cheats_download_notification_message">Laddar ner fusket för dina spel</string>
-    <string name="cheats_download_result_title">Fusk nedladdat</string>
     <string name="cheats_download_result">Fusk nedladdat för %1$d spel.</string>
     <string name="cheats_import">Importera</string>
     <string name="cheats_export">Exportera</string>

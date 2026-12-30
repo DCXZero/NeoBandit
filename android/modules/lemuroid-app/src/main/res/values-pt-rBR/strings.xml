@@ -86,7 +86,7 @@
     <string name="game_menu_tilt_sensor">Inclinar sensor</string>
     <string name="game_menu_center_tilt">Centralizar inclinação</string>
     <string name="game_menu_center_tilt_description">Segure o aparelho do jeito que você joga e toque. O jogo continua com essa posição como centro.</string>
-    <string name="game_loading_preparing_game">Preparando o jogo…</string>
+    <string name="game_loading">Carregando…</string>
     <string name="game_toast_load_state_failed">Não é possível carregar este estado</string>
     <string name="game_toast_quick_save_loaded">Estado carregado</string>
     <string name="game_toast_quick_save_saved">Estado salvo</string>
@@ -270,8 +270,6 @@
     <string name="library_failed_title">Falha na busca da biblioteca</string>
     <string name="saves_import_result_title">Saves importados</string>
     <string name="saves_import_failed_title">Falha ao importar saves</string>
-    <string name="covers_import_result_title">Capas importadas</string>
-    <string name="covers_import_failed_title">Falha ao importar capas</string>
     <string name="covers_import_notification_title">Importando capas dos jogos</string>
     <string name="covers_import_notification_message">Copiando capas para a pasta NeoBandit</string>
     <string name="game_interactor_notification_permission_required">Ative as notificações em Início para continuar</string>
@@ -295,7 +293,6 @@
     <string name="downloads_started">Baixando em segundo plano. Com \"Somente pelo Wi-Fi\" ele espera uma conexão Wi-Fi.</string>
     <string name="covers_download_notification_title">Baixando capas dos jogos</string>
     <string name="covers_download_notification_message">Baixando as capas dos seus jogos</string>
-    <string name="covers_download_result_title">Capas baixadas</string>
     <string name="covers_download_result">%1$d capas baixadas.</string>
     <string name="reset_all_systems_title">Redefinir todos os sistemas</string>
     <string name="reset_all_systems_description">Voltar cada sistema para Padrão</string>
@@ -377,7 +374,6 @@
     <string name="downloads_cores_selected">%1$d de %2$d para baixar</string>
     <string name="cheats_download_notification_title">Baixando trapaças</string>
     <string name="cheats_download_notification_message">Baixando as trapaças dos seus jogos</string>
-    <string name="cheats_download_result_title">Trapaças baixadas</string>
     <string name="cheats_download_result">Trapaças baixadas para %1$d jogos.</string>
     <string name="cheats_import">Importar</string>
     <string name="cheats_export">Exportar</string>

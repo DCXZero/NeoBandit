@@ -269,8 +269,6 @@
     <string name="library_failed_title">Kirjaston haku epäonnistui</string>
     <string name="saves_import_result_title">Tallennukset tuotu</string>
     <string name="saves_import_failed_title">Tallennusten tuonti epäonnistui</string>
-    <string name="covers_import_result_title">Kansikuvat tuotu</string>
-    <string name="covers_import_failed_title">Kansikuvien tuonti epäonnistui</string>
     <string name="covers_import_notification_title">Tuodaan pelien kansikuvia</string>
     <string name="covers_import_notification_message">Kopioidaan kansikuvia NeoBandit-kansioon</string>
     <string name="game_interactor_notification_permission_required">Ota ilmoitukset käyttöön Etusivulta jatkaaksesi</string>
@@ -279,7 +277,7 @@
     <string name="viewport_alignment_names_center">Keskellä</string>
     <string name="viewport_alignment_names_bottom">Alhaalla</string>
     <!-- NeoBandit -->
-    <string name="game_loading_preparing_game">Peliä valmistellaan…</string>
+    <string name="game_loading">Ladataan…</string>
     <string name="game_busy">Odota…</string>
     <string name="game_saving_previous">Viimeisintä peliä tallennetaan…</string>
     <string name="setup_microphone_message">Nintendo DS:lle ja kaikille peleille, jotka käyttävät sitä.</string>
@@ -296,7 +294,6 @@
     <string name="downloads_started">Ladataan taustalla. Asetuksella \"Vain Wi-Fin kautta\" odotetaan Wi-Fi-yhteyttä.</string>
     <string name="covers_download_notification_title">Ladataan kansikuvia</string>
     <string name="covers_download_notification_message">Ladataan pelien kansikuvia</string>
-    <string name="covers_download_result_title">Kansikuvat ladattu</string>
     <string name="covers_download_result">Ladattiin %1$d kansikuvaa.</string>
     <string name="reset_all_systems_title">Palauta kaikki järjestelmät</string>
     <string name="reset_all_systems_description">Palauta jokainen järjestelmä oletukseksi</string>
@@ -378,7 +375,6 @@
     <string name="downloads_cores_selected">Ladattavana %1$d / %2$d</string>
     <string name="cheats_download_notification_title">Ladataan huijauskoodeja</string>
     <string name="cheats_download_notification_message">Ladataan pelien huijauskoodeja</string>
-    <string name="cheats_download_result_title">Huijauskoodit ladattu</string>
     <string name="cheats_download_result">Huijauskoodit ladattu %1$d pelille.</string>
     <string name="cheats_import">Tuo</string>
     <string name="cheats_export">Vie</string>

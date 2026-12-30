@@ -19,7 +19,6 @@
   -->
 <resources>
     <string name="gdrive_missing_play_services">Google Drive를 사용하기 위해 필요한 Google Play 서비스가 이 장치에서 지원되지 않습니다</string>
-    <string name="game_loading_download_core">코어 다운로드 중…</string>
     <string name="installing_core_notification_title">Google Play에서 코어 업데이트 중</string>
     <string name="installing_core_notification_message">Google Play 스토어 앱에서 진행 상태를 확인할 수 있습니다</string>
     <string name="game_loader_error_load_core">Libretro 코어가 로드되지 않았습니다. 다음 조치를 취해보세요:\n

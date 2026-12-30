@@ -12,6 +12,7 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
 import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor.Operation
 import com.swordfish.lemuroid.app.shared.library.WorkReport
+import com.swordfish.lemuroid.app.shared.notices.AppNotices
 import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjection
 import dagger.Binds
 import dagger.android.AndroidInjector
@@ -51,14 +52,7 @@ class CoversImportWork(
             } else {
                 applicationContext.getString(R.string.import_covers_failed)
             }
-        NotificationsManager(applicationContext).showResult(
-            NotificationsManager.COVERS_IMPORT_RESULT_NOTIFICATION_ID,
-            applicationContext.getString(
-                if (copied != null) R.string.covers_import_result_title else R.string.covers_import_failed_title,
-            ),
-            message,
-            problem = copied == null,
-        )
+        AppNotices.showInApp(message, problem = copied == null)
         return Result.success()
     }
 

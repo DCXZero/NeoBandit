@@ -19,7 +19,6 @@
   -->
 <resources>
     <string name="gdrive_missing_play_services">O Google Drive exige serviços do Google Play que não são suportados no seu dispositivo</string>
-    <string name="game_loading_download_core">Baixando núcleo…</string>
     <string name="installing_core_notification_title">Atualizando núcleos do Play</string>
     <string name="installing_core_notification_message">Verifique o aplicativo Google Play Store para ver o estado atual</string>
     <string name="game_loader_error_load_core">O núcleo Libretro não foi carregado. Tente o seguinte:\n

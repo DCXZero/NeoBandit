@@ -86,7 +86,7 @@
     <string name="game_menu_tilt_sensor">Αισθητήρας Κλίσης</string>
     <string name="game_menu_center_tilt">Κεντράρισμα κλίσης</string>
     <string name="game_menu_center_tilt_description">Κρατήστε τη συσκευή όπως παίζετε και πατήστε. Το παιχνίδι συνεχίζει με αυτή τη θέση ως κέντρο.</string>
-    <string name="game_loading_preparing_game">Προετοιμασία παιχνιδιού…</string>
+    <string name="game_loading">Φόρτωση…</string>
     <string name="game_toast_load_state_failed">Αδυναμία φόρτωσης αυτού του state</string>
     <string name="game_toast_quick_save_loaded">Η κατάσταση φορτώθηκε</string>
     <string name="game_toast_quick_save_saved">Η κατάσταση αποθηκεύτηκε</string>
@@ -270,8 +270,6 @@
     <string name="library_failed_title">Η σάρωση της βιβλιοθήκης απέτυχε</string>
     <string name="saves_import_result_title">Οι αποθηκεύσεις εισήχθησαν</string>
     <string name="saves_import_failed_title">Η εισαγωγή αποθηκεύσεων απέτυχε</string>
-    <string name="covers_import_result_title">Τα εξώφυλλα εισήχθησαν</string>
-    <string name="covers_import_failed_title">Η εισαγωγή εξωφύλλων απέτυχε</string>
     <string name="covers_import_notification_title">Εισαγωγή εξωφύλλων παιχνιδιών</string>
     <string name="covers_import_notification_message">Αντιγραφή εξωφύλλων στον φάκελο NeoBandit</string>
     <string name="game_interactor_notification_permission_required">Ενεργοποιήστε τις ειδοποιήσεις από την Αρχική για να συνεχίσετε</string>
@@ -295,7 +293,6 @@
     <string name="downloads_started">Γίνεται λήψη στο παρασκήνιο. Με το \"Μόνο μέσω Wi-Fi\" περιμένει σύνδεση Wi-Fi.</string>
     <string name="covers_download_notification_title">Λήψη εξωφύλλων παιχνιδιών</string>
     <string name="covers_download_notification_message">Λήψη των εξωφύλλων των παιχνιδιών σας</string>
-    <string name="covers_download_result_title">Τα εξώφυλλα ελήφθησαν</string>
     <string name="covers_download_result">Ελήφθησαν %1$d εξώφυλλα.</string>
     <string name="reset_all_systems_title">Επαναφορά όλων των συστημάτων</string>
     <string name="reset_all_systems_description">Επαναφορά κάθε συστήματος στην Προεπιλογή</string>
@@ -377,7 +374,6 @@
     <string name="downloads_cores_selected">Για λήψη: %1$d από %2$d</string>
     <string name="cheats_download_notification_title">Λήψη κωδικών</string>
     <string name="cheats_download_notification_message">Λήψη κωδικών για τα παιχνίδια σας</string>
-    <string name="cheats_download_result_title">Οι κωδικοί λήφθηκαν</string>
     <string name="cheats_download_result">Λήφθηκαν κωδικοί για %1$d παιχνίδια.</string>
     <string name="cheats_import">Εισαγωγή</string>
     <string name="cheats_export">Εξαγωγή</string>

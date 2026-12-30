@@ -195,9 +195,7 @@ class GameViewModelRetroGameView(
     sealed interface GameState {
         data object Uninitialized : GameState
 
-        data class Loading(
-            val message: String,
-        ) : GameState
+        data object Loading : GameState
 
         data class Loaded(
             val gameData: GameLoader.GameData,
@@ -335,7 +333,7 @@ class GameViewModelRetroGameView(
                             retroViewData = retroViewData,
                         )
                     } else {
-                        GameState.Loading(getLoadingMessage(loadingState))
+                        GameState.Loading
                     }
             }
     }
@@ -459,21 +457,6 @@ class GameViewModelRetroGameView(
             ImmersiveMode(blendFactor = 0.05f)
         } else {
             null
-        }
-
-    private fun getLoadingMessage(loadingState: GameLoader.LoadingState): String =
-        when (loadingState) {
-            is GameLoader.LoadingState.LoadingCore -> {
-                appContext.getString(com.swordfish.lemuroid.ext.R.string.game_loading_download_core)
-            }
-
-            is GameLoader.LoadingState.LoadingGame -> {
-                appContext.getString(R.string.game_loading_preparing_game)
-            }
-
-            else -> {
-                ""
-            }
         }
 
     private fun saveRetroVariables(retroGameView: GLRetroView) {

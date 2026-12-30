@@ -19,7 +19,6 @@
   -->
 <resources>
     <string name="gdrive_missing_play_services">Google Drev kræver Google Play-tjenester, som ikke understøttes på din enhed</string>
-    <string name="game_loading_download_core">Downloader Kerne…</string>
     <string name="installing_core_notification_title">Opdaterer kerner fra Play</string>
     <string name="installing_core_notification_message">Tjek Google Play Butik appen for at se den aktuelle status</string>
     <string name="game_loader_error_load_core">Libretro kernen blev ikke indlæst. Prøv følgende:\n

@@ -87,7 +87,7 @@
     <string name="game_menu_tilt_sensor">Sensore Di Inclinazione</string>
     <string name="game_menu_center_tilt">Centra inclinazione</string>
     <string name="game_menu_center_tilt_description">Tieni il dispositivo come quando giochi, poi tocca. Il gioco riprende con quella posizione come centro.</string>
-    <string name="game_loading_preparing_game">Preparazione del gioco…</string>
+    <string name="game_loading">Caricamento…</string>
     <string name="game_toast_load_state_failed">Impossibile caricare questo stato</string>
     <string name="game_toast_quick_save_loaded">Stato caricato</string>
     <string name="game_toast_quick_save_saved">Stato salvato</string>
@@ -274,8 +274,6 @@
     <string name="library_failed_title">Scansione della libreria non riuscita</string>
     <string name="saves_import_result_title">Salvataggi importati</string>
     <string name="saves_import_failed_title">Importazione dei salvataggi non riuscita</string>
-    <string name="covers_import_result_title">Copertine importate</string>
-    <string name="covers_import_failed_title">Importazione delle copertine non riuscita</string>
     <string name="covers_import_notification_title">Importazione delle copertine</string>
     <string name="covers_import_notification_message">Copia delle copertine nella cartella NeoBandit</string>
     <string name="game_process_another_game_running">Chiudi il gioco in corso prima di avviarne un altro</string>
@@ -295,7 +293,6 @@
     <string name="downloads_started">Download in background. Con \"Solo in Wi-Fi\" attende una connessione Wi-Fi.</string>
     <string name="covers_download_notification_title">Download delle copertine</string>
     <string name="covers_download_notification_message">Download delle copertine dei tuoi giochi</string>
-    <string name="covers_download_result_title">Copertine scaricate</string>
     <string name="covers_download_result">%1$d copertine scaricate.</string>
     <string name="reset_all_systems_title">Ripristina tutti i sistemi</string>
     <string name="reset_all_systems_description">Riporta ogni sistema a Predefinito</string>
@@ -377,7 +374,6 @@
     <string name="downloads_cores_selected">%1$d di %2$d da scaricare</string>
     <string name="cheats_download_notification_title">Download dei trucchi</string>
     <string name="cheats_download_notification_message">Download dei trucchi dei tuoi giochi</string>
-    <string name="cheats_download_result_title">Trucchi scaricati</string>
     <string name="cheats_download_result">Trucchi scaricati per %1$d giochi.</string>
     <string name="cheats_import">Importa</string>
     <string name="cheats_export">Esporta</string>

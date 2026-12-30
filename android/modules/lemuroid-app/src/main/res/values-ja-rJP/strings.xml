@@ -270,8 +270,6 @@
     <string name="library_failed_title">ライブラリのスキャンに失敗しました</string>
     <string name="saves_import_result_title">セーブデータをインポートしました</string>
     <string name="saves_import_failed_title">セーブデータのインポートに失敗しました</string>
-    <string name="covers_import_result_title">カバー画像をインポートしました</string>
-    <string name="covers_import_failed_title">カバー画像のインポートに失敗しました</string>
     <string name="covers_import_notification_title">カバー画像をインポートしています</string>
     <string name="covers_import_notification_message">カバー画像を NeoBandit フォルダにコピーしています</string>
     <string name="game_interactor_notification_permission_required">続けるにはホームから通知を有効にしてください</string>
@@ -280,7 +278,7 @@
     <string name="viewport_alignment_names_center">中央</string>
     <string name="viewport_alignment_names_bottom">下</string>
     <!-- NeoBandit -->
-    <string name="game_loading_preparing_game">ゲームを準備しています…</string>
+    <string name="game_loading">読み込み中…</string>
     <string name="game_busy">お待ちください…</string>
     <string name="game_saving_previous">前回のゲームを保存しています…</string>
     <string name="setup_microphone_message">ニンテンドーDSや、マイクを使うすべてのゲームに。</string>
@@ -297,7 +295,6 @@
     <string name="downloads_started">バックグラウンドでダウンロードしています。「Wi-Fi のみ」の場合は Wi-Fi 接続を待ちます。</string>
     <string name="covers_download_notification_title">ゲームのカバーをダウンロード中</string>
     <string name="covers_download_notification_message">ゲームのカバーをダウンロードしています</string>
-    <string name="covers_download_result_title">カバーをダウンロードしました</string>
     <string name="covers_download_result">%1$d 件のカバーをダウンロードしました。</string>
     <string name="reset_all_systems_title">すべてのシステムをリセット</string>
     <string name="reset_all_systems_description">すべてのシステムをデフォルトに戻します</string>
@@ -379,7 +376,6 @@
     <string name="downloads_cores_selected">%2$d 個中 %1$d 個をダウンロード</string>
     <string name="cheats_download_notification_title">チートをダウンロード中</string>
     <string name="cheats_download_notification_message">ゲームのチートをダウンロードしています</string>
-    <string name="cheats_download_result_title">チートをダウンロードしました</string>
     <string name="cheats_download_result">%1$d 本のゲームのチートをダウンロードしました。</string>
     <string name="cheats_import">インポート</string>
     <string name="cheats_export">エクスポート</string>

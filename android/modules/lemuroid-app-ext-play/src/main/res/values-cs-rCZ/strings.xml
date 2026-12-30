@@ -19,7 +19,6 @@
   -->
 <resources>
     <string name="gdrive_missing_play_services">Google Disk vyžaduje Služby Google Play, které nejsou podporovány na vašem zařízení podporovány</string>
-    <string name="game_loading_download_core">Stahuji jádro…</string>
     <string name="installing_core_notification_title">Aktualizace jader z Play</string>
     <string name="installing_core_notification_message">Podívejte se na Google Play Store pro zobrazení aktuálního stavu</string>
     <string name="game_loader_error_load_core">Jádro Libretro nebylo načteno. Vyzkoušejte následující:\n

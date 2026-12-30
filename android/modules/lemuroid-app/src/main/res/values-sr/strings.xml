@@ -86,7 +86,7 @@
     <string name="game_menu_tilt_sensor">Сензор нагиба</string>
     <string name="game_menu_center_tilt">Центрирај нагиб</string>
     <string name="game_menu_center_tilt_description">Држите уређај као када играте, па додирните. Игра се наставља са тим положајем као центром.</string>
-    <string name="game_loading_preparing_game">Припрема игре…</string>
+    <string name="game_loading">Учитавање…</string>
     <string name="game_toast_load_state_failed">Не могу да учитам ово стање</string>
     <string name="game_toast_quick_save_loaded">Стање је учитано</string>
     <string name="game_toast_quick_save_saved">Стање је сачувано</string>
@@ -270,8 +270,6 @@
     <string name="library_failed_title">Претрага библиотеке није успела</string>
     <string name="saves_import_result_title">Сачуване игре су увезене</string>
     <string name="saves_import_failed_title">Увоз сачуваних игара није успео</string>
-    <string name="covers_import_result_title">Омоти су увезени</string>
-    <string name="covers_import_failed_title">Увоз омота није успео</string>
     <string name="covers_import_notification_title">Увоз омота игара</string>
     <string name="covers_import_notification_message">Копирање омота у фасциклу NeoBandit</string>
     <string name="game_interactor_notification_permission_required">Укључите обавештења са почетног екрана да бисте наставили</string>
@@ -295,7 +293,6 @@
     <string name="downloads_started">Преузимање у позадини. Са опцијом \"Само преко Wi-Fi мреже\" чека Wi-Fi везу.</string>
     <string name="covers_download_notification_title">Преузимање омота игара</string>
     <string name="covers_download_notification_message">Преузимају се омоти твојих игара</string>
-    <string name="covers_download_result_title">Омоти су преузети</string>
     <string name="covers_download_result">Преузето омота: %1$d.</string>
     <string name="reset_all_systems_title">Ресетуј све системе</string>
     <string name="reset_all_systems_description">Врати сваки систем на Подразумевано</string>
@@ -377,7 +374,6 @@
     <string name="downloads_cores_selected">За преузимање: %1$d од %2$d</string>
     <string name="cheats_download_notification_title">Преузимање варалица</string>
     <string name="cheats_download_notification_message">Преузимају се варалице за ваше игре</string>
-    <string name="cheats_download_result_title">Варалице преузете</string>
     <string name="cheats_download_result">Преузете варалице за игре: %1$d.</string>
     <string name="cheats_import">Увези</string>
     <string name="cheats_export">Извези</string>

@@ -86,7 +86,7 @@
     <string name="game_menu_tilt_sensor">Sensor de Tilt</string>
     <string name="game_menu_center_tilt">Centrar inclinación</string>
     <string name="game_menu_center_tilt_description">Sujeta el dispositivo como cuando juegas y toca. El juego continúa con esa posición como centro.</string>
-    <string name="game_loading_preparing_game">Preparando juego…</string>
+    <string name="game_loading">Cargando…</string>
     <string name="game_toast_load_state_failed">No es posible cargar este estado</string>
     <string name="game_toast_quick_save_loaded">Estado cargado</string>
     <string name="game_toast_quick_save_saved">Estado guardado</string>
@@ -271,8 +271,6 @@
     <string name="library_failed_title">Error al buscar juegos</string>
     <string name="saves_import_result_title">Partidas importadas</string>
     <string name="saves_import_failed_title">Error al importar partidas</string>
-    <string name="covers_import_result_title">Carátulas importadas</string>
-    <string name="covers_import_failed_title">Error al importar carátulas</string>
     <string name="covers_import_notification_title">Importando carátulas</string>
     <string name="covers_import_notification_message">Copiando carátulas a la carpeta NeoBandit</string>
     <string name="game_process_another_game_running">Cierra el juego actual antes de iniciar otro</string>
@@ -295,7 +293,6 @@
     <string name="downloads_started">Descargando en segundo plano. Con \"Solo con Wi-Fi\" espera a una conexión Wi-Fi.</string>
     <string name="covers_download_notification_title">Descargando portadas</string>
     <string name="covers_download_notification_message">Descargando las portadas de tus juegos</string>
-    <string name="covers_download_result_title">Portadas descargadas</string>
     <string name="covers_download_result">Se han descargado %1$d portadas.</string>
     <string name="reset_all_systems_title">Restablecer todos los sistemas</string>
     <string name="reset_all_systems_description">Volver a poner cada sistema en Predeterminado</string>
@@ -377,7 +374,6 @@
     <string name="downloads_cores_selected">%1$d de %2$d por descargar</string>
     <string name="cheats_download_notification_title">Descargando trucos</string>
     <string name="cheats_download_notification_message">Descargando los trucos de tus juegos</string>
-    <string name="cheats_download_result_title">Trucos descargados</string>
     <string name="cheats_download_result">Se descargaron trucos de %1$d juegos.</string>
     <string name="cheats_import">Importar</string>
     <string name="cheats_export">Exportar</string>

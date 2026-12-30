@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>    <string name="game_loading_download_core">Mag letöltése…</string>
-    <string name="installing_core_notification_title">Magok frissítése</string>
+<resources>    <string name="installing_core_notification_title">Magok frissítése</string>
     <string name="installing_core_notification_message">Ez eltarthat néhány percig</string>
     <string name="game_loader_error_load_core">A Libretro mag nem töltődött be. Ellenőrizd, hogy az eszköz csatlakozik-e az internethez, és vizsgáld át újra a könyvtárat. Ha a hiba megmarad, lehet, hogy ezt a magot nem támogatja az eszköz.</string>
     <!-- NeoBandit: signing in to Google Drive with a code; %1$s: the page's address. -->

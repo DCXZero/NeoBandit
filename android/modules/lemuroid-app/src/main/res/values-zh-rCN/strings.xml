@@ -86,7 +86,7 @@
     <string name="game_menu_tilt_sensor">倾斜传感器</string>
     <string name="game_menu_center_tilt">倾斜居中</string>
     <string name="game_menu_center_tilt_description">按你玩游戏时的姿势拿好设备再点按。游戏继续后，该姿势即为中心。</string>
-    <string name="game_loading_preparing_game">正在准备游戏…</string>
+    <string name="game_loading">正在加载…</string>
     <string name="game_toast_load_state_failed">无法加载此状态</string>
     <string name="game_toast_quick_save_loaded">状态已读取</string>
     <string name="game_toast_quick_save_saved">状态已保存</string>
@@ -270,8 +270,6 @@
     <string name="library_failed_title">游戏库扫描失败</string>
     <string name="saves_import_result_title">存档已导入</string>
     <string name="saves_import_failed_title">存档导入失败</string>
-    <string name="covers_import_result_title">封面已导入</string>
-    <string name="covers_import_failed_title">封面导入失败</string>
     <string name="covers_import_notification_title">正在导入游戏封面</string>
     <string name="covers_import_notification_message">正在将封面复制到 NeoBandit 文件夹</string>
     <string name="game_interactor_notification_permission_required">请在首页开启通知后继续</string>
@@ -295,7 +293,6 @@
     <string name="downloads_started">正在后台下载。选择“仅通过 Wi-Fi”时会等待 Wi-Fi 连接。</string>
     <string name="covers_download_notification_title">正在下载游戏封面</string>
     <string name="covers_download_notification_message">正在下载你的游戏封面</string>
-    <string name="covers_download_result_title">封面已下载</string>
     <string name="covers_download_result">已下载 %1$d 个封面。</string>
     <string name="reset_all_systems_title">重置所有系统</string>
     <string name="reset_all_systems_description">将每个系统恢复为默认</string>
@@ -377,7 +374,6 @@
     <string name="downloads_cores_selected">待下载 %1$d / %2$d</string>
     <string name="cheats_download_notification_title">正在下载金手指</string>
     <string name="cheats_download_notification_message">正在下载你游戏的金手指</string>
-    <string name="cheats_download_result_title">金手指已下载</string>
     <string name="cheats_download_result">已下载 %1$d 个游戏的金手指。</string>
     <string name="cheats_import">导入</string>
     <string name="cheats_export">导出</string>

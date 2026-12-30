@@ -86,7 +86,7 @@
     <string name="game_menu_tilt_sensor">Vipp sensor</string>
     <string name="game_menu_center_tilt">Sentrer helning</string>
     <string name="game_menu_center_tilt_description">Hold enheten slik du spiller, og trykk. Spillet fortsetter med den posisjonen som midten.</string>
-    <string name="game_loading_preparing_game">Klargjør spill…</string>
+    <string name="game_loading">Laster inn…</string>
     <string name="game_toast_load_state_failed">Kunne ikke laste inn denne hurtiglagringen</string>
     <string name="game_toast_quick_save_loaded">Hurtiglager lastet inn</string>
     <string name="game_toast_quick_save_saved">Hurtiglager lagret</string>
@@ -270,8 +270,6 @@
     <string name="library_failed_title">Gjennomsøkingen av biblioteket mislyktes</string>
     <string name="saves_import_result_title">Lagrede spill importert</string>
     <string name="saves_import_failed_title">Import av lagrede spill mislyktes</string>
-    <string name="covers_import_result_title">Omslag importert</string>
-    <string name="covers_import_failed_title">Import av omslag mislyktes</string>
     <string name="covers_import_notification_title">Importerer spillomslag</string>
     <string name="covers_import_notification_message">Kopierer omslag til NeoBandit-mappen</string>
     <string name="game_interactor_notification_permission_required">Slå på varsler fra Hjem for å fortsette</string>
@@ -295,7 +293,6 @@
     <string name="downloads_started">Laster ned i bakgrunnen. Med \"Bare over Wi-Fi\" venter den på en Wi-Fi-tilkobling.</string>
     <string name="covers_download_notification_title">Laster ned spillomslag</string>
     <string name="covers_download_notification_message">Laster ned omslagene til spillene dine</string>
-    <string name="covers_download_result_title">Omslag lastet ned</string>
     <string name="covers_download_result">Lastet ned %1$d omslag.</string>
     <string name="reset_all_systems_title">Tilbakestill alle systemer</string>
     <string name="reset_all_systems_description">Sett alle systemer tilbake til Standard</string>
@@ -377,7 +374,6 @@
     <string name="downloads_cores_selected">%1$d av %2$d skal lastes ned</string>
     <string name="cheats_download_notification_title">Laster ned juksekoder</string>
     <string name="cheats_download_notification_message">Laster ned juksekodene for spillene dine</string>
-    <string name="cheats_download_result_title">Juksekoder lastet ned</string>
     <string name="cheats_download_result">Juksekoder lastet ned for %1$d spill.</string>
     <string name="cheats_import">Importer</string>
     <string name="cheats_export">Eksporter</string>

@@ -86,7 +86,7 @@
     <string name="game_menu_tilt_sensor">مستشعر الميل</string>
     <string name="game_menu_center_tilt">توسيط الإمالة</string>
     <string name="game_menu_center_tilt_description">أمسك الجهاز بالطريقة التي تلعب بها ثم انقر. تستأنف اللعبة وتصبح تلك الوضعية هي المركز.</string>
-    <string name="game_loading_preparing_game">جاري إعداد اللعبة…</string>
+    <string name="game_loading">جارٍ التحميل…</string>
     <string name="game_toast_load_state_failed">لا يمكن تحميل هذه الحالة</string>
     <string name="game_toast_quick_save_loaded">حُمّلت الحالة</string>
     <string name="game_toast_quick_save_saved">حُفظت الحالة</string>
@@ -270,8 +270,6 @@
     <string name="library_failed_title">فشل فحص المكتبة</string>
     <string name="saves_import_result_title">تم استيراد ملفات الحفظ</string>
     <string name="saves_import_failed_title">فشل استيراد ملفات الحفظ</string>
-    <string name="covers_import_result_title">تم استيراد الأغلفة</string>
-    <string name="covers_import_failed_title">فشل استيراد الأغلفة</string>
     <string name="covers_import_notification_title">جارٍ استيراد أغلفة الألعاب</string>
     <string name="covers_import_notification_message">جارٍ نسخ الأغلفة إلى مجلد NeoBandit</string>
     <string name="game_interactor_notification_permission_required">يُرجى تفعيل الإشعارات من الصفحة الرئيسية للمتابعة</string>
@@ -295,7 +293,6 @@
     <string name="downloads_started">جارٍ التنزيل في الخلفية. مع خيار \"عبر Wi-Fi فقط\" ينتظر الاتصال بشبكة Wi-Fi.</string>
     <string name="covers_download_notification_title">جارٍ تنزيل أغلفة الألعاب</string>
     <string name="covers_download_notification_message">جارٍ تنزيل أغلفة ألعابك</string>
-    <string name="covers_download_result_title">تم تنزيل الأغلفة</string>
     <string name="covers_download_result">تم تنزيل %1$d غلاف.</string>
     <string name="reset_all_systems_title">إعادة تعيين جميع الأنظمة</string>
     <string name="reset_all_systems_description">إرجاع كل نظام إلى الافتراضي</string>
@@ -377,7 +374,6 @@
     <string name="downloads_cores_selected">للتنزيل: %1$d من %2$d</string>
     <string name="cheats_download_notification_title">جارٍ تنزيل أكواد الغش</string>
     <string name="cheats_download_notification_message">جارٍ تنزيل أكواد الغش لألعابك</string>
-    <string name="cheats_download_result_title">تم تنزيل أكواد الغش</string>
     <string name="cheats_download_result">تم تنزيل أكواد الغش لـ %1$d من الألعاب.</string>
     <string name="cheats_import">استيراد</string>
     <string name="cheats_export">تصدير</string>

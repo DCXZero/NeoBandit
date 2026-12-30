@@ -86,7 +86,7 @@
     <string name="game_menu_tilt_sensor">Czujnik Przechylenia</string>
     <string name="game_menu_center_tilt">Wyśrodkuj przechylenie</string>
     <string name="game_menu_center_tilt_description">Trzymaj urządzenie tak jak podczas gry i dotknij. Gra wznowi się, a ta pozycja stanie się środkiem.</string>
-    <string name="game_loading_preparing_game">Przygotowuję grę…</string>
+    <string name="game_loading">Wczytywanie…</string>
     <string name="game_toast_load_state_failed">Nie można załadować tego stanu</string>
     <string name="game_toast_quick_save_loaded">Stan wczytany</string>
     <string name="game_toast_quick_save_saved">Stan zapisany</string>
@@ -270,8 +270,6 @@
     <string name="library_failed_title">Skanowanie biblioteki nie powiodło się</string>
     <string name="saves_import_result_title">Zaimportowano zapisy</string>
     <string name="saves_import_failed_title">Import zapisów nie powiódł się</string>
-    <string name="covers_import_result_title">Zaimportowano okładki</string>
-    <string name="covers_import_failed_title">Import okładek nie powiódł się</string>
     <string name="covers_import_notification_title">Importowanie okładek gier</string>
     <string name="covers_import_notification_message">Kopiowanie okładek do folderu NeoBandit</string>
     <string name="game_interactor_notification_permission_required">Włącz powiadomienia na ekranie głównym, aby kontynuować</string>
@@ -295,7 +293,6 @@
     <string name="downloads_started">Pobieranie w tle. Przy opcji \"Tylko przez Wi-Fi\" czeka na połączenie Wi-Fi.</string>
     <string name="covers_download_notification_title">Pobieranie okładek gier</string>
     <string name="covers_download_notification_message">Pobieranie okładek Twoich gier</string>
-    <string name="covers_download_result_title">Pobrano okładki</string>
     <string name="covers_download_result">Pobrano okładek: %1$d.</string>
     <string name="reset_all_systems_title">Resetuj wszystkie systemy</string>
     <string name="reset_all_systems_description">Przywróć każdy system do Domyślnych</string>
@@ -377,7 +374,6 @@
     <string name="downloads_cores_selected">Do pobrania: %1$d z %2$d</string>
     <string name="cheats_download_notification_title">Pobieranie kodów</string>
     <string name="cheats_download_notification_message">Pobieranie kodów do twoich gier</string>
-    <string name="cheats_download_result_title">Kody pobrane</string>
     <string name="cheats_download_result">Pobrano kody do gier: %1$d.</string>
     <string name="cheats_import">Importuj</string>
     <string name="cheats_export">Eksportuj</string>

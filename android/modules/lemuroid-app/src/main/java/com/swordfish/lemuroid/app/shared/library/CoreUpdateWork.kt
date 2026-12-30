@@ -6,6 +6,7 @@ import androidx.work.WorkerParameters
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
 import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor.Operation
+import com.swordfish.lemuroid.app.shared.notices.AppNotices
 import com.swordfish.lemuroid.app.shared.startup.PREF_CORES_CHECKED
 import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.lib.core.CoresSelection
@@ -51,8 +52,6 @@ class CoreUpdateWork(
     private suspend fun update(report: WorkReport): Result {
         Timber.i("Starting core update/install work")
 
-        val notificationsManager = NotificationsManager(applicationContext)
-
         var cores: List<CoreID> = emptyList()
         var error: Throwable? = null
         try {
@@ -97,7 +96,7 @@ class CoreUpdateWork(
         // Cancelled, or replaced by a newer request (which includes these cores): nothing failed.
         if (isStopped) return Result.success()
 
-        // NeoBandit: cores left out for lack of storage get a notification saying so.
+        // NeoBandit: the user is told when cores are left out for lack of storage.
         val status = runCatching { coreUpdater.coreStatus(applicationContext, cores) }.getOrNull()
         status?.let {
             LibraryIndexScheduler.PendingCoreRequests.remove(
@@ -111,20 +110,10 @@ class CoreUpdateWork(
         val missing = status?.values?.count { !it.installed } ?: 0
         val askedFor = !inputData.getStringArray(KEY_CORES).isNullOrEmpty()
         if (missing > 0 && LowStorage.explains(applicationContext, error)) {
-            notificationsManager.showResult(
-                NotificationsManager.CORE_INSTALL_RESULT_NOTIFICATION_ID,
-                applicationContext.getString(R.string.storage_full_title),
-                applicationContext.getString(R.string.storage_full_cores),
-                problem = true,
-            )
+            AppNotices.showInApp(applicationContext.getString(R.string.storage_full_cores), problem = true)
         } else if (askedFor && (error != null || missing > 0)) {
             // Cores the user asked for: say they didn't download (they're tried again next time).
-            notificationsManager.showResult(
-                NotificationsManager.CORE_INSTALL_RESULT_NOTIFICATION_ID,
-                applicationContext.getString(com.swordfish.lemuroid.ext.R.string.installing_core_notification_title),
-                applicationContext.getString(R.string.core_download_failed),
-                problem = true,
-            )
+            AppNotices.showInApp(applicationContext.getString(R.string.core_download_failed), problem = true)
         }
 
         return Result.success()

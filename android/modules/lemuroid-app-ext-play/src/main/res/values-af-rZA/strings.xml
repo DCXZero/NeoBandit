@@ -19,7 +19,6 @@
   -->
 <resources>    <string name="gdrive_sign_in_failed">Google-aanmelding het misluk: %s (%s)</string>
     <string name="gdrive_missing_play_services">Google Drive benodig Google Play-dienste, wat nie op jou toestel ondersteun word nie</string>
-    <string name="game_loading_download_core">Laai kern af…</string>
     <string name="installing_core_notification_title">Dateer kerne op vanaf Play</string>
     <string name="installing_core_notification_message">Kyk in die Google Play Store-toep vir die huidige status</string>
     <string name="game_loader_error_load_core">Die Libretro-kern is nie gelaai nie. Probeer die volgende:\n\n\u2022 Skakel die internet aan en skandeer jou speletjies weer\n\u2022 Maak seker die Google Play Store is geïnstalleer en loop\n\u2022 Wag tot hangende take in die Google Play Store-toep klaar is</string>

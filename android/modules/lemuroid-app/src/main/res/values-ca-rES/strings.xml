@@ -56,7 +56,7 @@
     <string name="game_menu_mute_audio">Silencia</string>
     <string name="game_menu_fast_forward">Avança ràpid</string>
     <string name="game_menu_change_disk_disk">Disc %1$s</string>
-    <string name="game_loading_preparing_game">Preparant joc…</string>
+    <string name="game_loading">S\'està carregant…</string>
     <string name="game_toast_load_state_failed">No es pot carregar aquest estat</string>
     <string name="empty_view_default">Sense elements</string>
     <string name="core_settings_category_controllers">Comandaments</string>
@@ -188,8 +188,6 @@
     <string name="library_failed_title">Ha fallat la cerca a la biblioteca</string>
     <string name="saves_import_result_title">Partides importades</string>
     <string name="saves_import_failed_title">Ha fallat la importació de partides</string>
-    <string name="covers_import_result_title">Caràtules importades</string>
-    <string name="covers_import_failed_title">Ha fallat la importació de caràtules</string>
     <string name="covers_import_notification_title">S\'estan important les caràtules</string>
     <string name="covers_import_notification_message">S\'estan copiant caràtules a la carpeta NeoBandit</string>
     <string name="game_interactor_notification_permission_required">Activa les notificacions des d\'Inici per continuar</string>
@@ -279,7 +277,6 @@
     <string name="downloads_started">S\'està baixant en segon pla. Amb \"Només amb Wi-Fi\" espera una connexió Wi-Fi.</string>
     <string name="covers_download_notification_title">S\'estan baixant portades</string>
     <string name="covers_download_notification_message">S\'estan baixant les portades dels teus jocs</string>
-    <string name="covers_download_result_title">Portades baixades</string>
     <string name="covers_download_result">S\'han baixat %1$d portades.</string>
     <string name="reset_all_systems_title">Restableix tots els sistemes</string>
     <string name="reset_all_systems_description">Torna cada sistema a Predeterminat</string>
@@ -363,7 +360,6 @@
     <string name="downloads_cores_selected">%1$d de %2$d per baixar</string>
     <string name="cheats_download_notification_title">Baixant trucs</string>
     <string name="cheats_download_notification_message">Baixant els trucs dels teus jocs</string>
-    <string name="cheats_download_result_title">Trucs baixats</string>
     <string name="cheats_download_result">S\'han baixat trucs de %1$d jocs.</string>
     <string name="cheats_import">Importa</string>
     <string name="cheats_export">Exporta</string>

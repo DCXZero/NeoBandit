@@ -12,6 +12,7 @@ import com.swordfish.lemuroid.app.shared.library.DownloadSettings
 import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
 import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor.Operation
 import com.swordfish.lemuroid.app.shared.library.WorkReport
+import com.swordfish.lemuroid.app.shared.notices.AppNotices
 import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjection
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import com.swordfish.lemuroid.lib.storage.LowStorage
@@ -45,7 +46,6 @@ class CoversDownloadWork(
     }
 
     private suspend fun download(report: WorkReport): Result {
-        val notifications = NotificationsManager(applicationContext)
         val coverStore = CoverStore.get(applicationContext)
         var downloaded = 0
         var noStorage = false
@@ -78,9 +78,7 @@ class CoversDownloadWork(
 
         // Shown game artwork looks again, now that it's on the device.
         coverStore.forgetMainFolderListings()
-        notifications.showResult(
-            NotificationsManager.COVERS_DOWNLOAD_RESULT_NOTIFICATION_ID,
-            applicationContext.getString(R.string.covers_download_result_title),
+        AppNotices.showInApp(
             applicationContext.getString(R.string.covers_download_result, downloaded) +
                 if (noStorage) "\n" + applicationContext.getString(R.string.storage_full_covers) else "",
             problem = noStorage,

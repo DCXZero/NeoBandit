@@ -81,7 +81,7 @@
     <string name="game_menu_mute_audio">Tắt tiếng</string>
     <string name="game_menu_fast_forward">Tua nhanh</string>
     <string name="game_menu_change_disk_disk">Đĩa %1$s</string>
-    <string name="game_loading_preparing_game">Đang chuẩn bị trò chơi…</string>
+    <string name="game_loading">Đang tải…</string>
     <string name="game_toast_load_state_failed">Không thể tải trạng thái này</string>
     <string name="empty_view_default">Không có mục nào</string>
     <string name="core_settings_category_controllers">Điều khiển</string>
@@ -254,8 +254,6 @@
     <string name="library_failed_title">Quét thư viện thất bại</string>
     <string name="saves_import_result_title">Đã nhập dữ liệu lưu</string>
     <string name="saves_import_failed_title">Nhập dữ liệu lưu thất bại</string>
-    <string name="covers_import_result_title">Đã nhập ảnh bìa</string>
-    <string name="covers_import_failed_title">Nhập ảnh bìa thất bại</string>
     <string name="covers_import_notification_title">Đang nhập ảnh bìa trò chơi</string>
     <string name="covers_import_notification_message">Đang sao chép ảnh bìa vào thư mục NeoBandit</string>
     <string name="game_interactor_notification_permission_required">Vui lòng bật thông báo từ Trang chủ để tiếp tục</string>
@@ -293,7 +291,6 @@
     <string name="downloads_started">Đang tải trong nền. Với \"Chỉ qua Wi-Fi\", việc tải sẽ chờ kết nối Wi-Fi.</string>
     <string name="covers_download_notification_title">Đang tải ảnh bìa trò chơi</string>
     <string name="covers_download_notification_message">Đang tải ảnh bìa các trò chơi của bạn</string>
-    <string name="covers_download_result_title">Đã tải ảnh bìa</string>
     <string name="covers_download_result">Đã tải %1$d ảnh bìa.</string>
     <string name="reset_all_systems_title">Đặt lại mọi hệ máy</string>
     <string name="reset_all_systems_description">Đưa mọi hệ máy về Mặc định</string>
@@ -375,7 +372,6 @@
     <string name="downloads_cores_selected">Cần tải %1$d/%2$d</string>
     <string name="cheats_download_notification_title">Đang tải mã gian lận</string>
     <string name="cheats_download_notification_message">Đang tải mã gian lận cho trò chơi của bạn</string>
-    <string name="cheats_download_result_title">Đã tải mã gian lận</string>
     <string name="cheats_download_result">Đã tải mã gian lận cho %1$d trò chơi.</string>
     <string name="cheats_import">Nhập</string>
     <string name="cheats_export">Xuất</string>

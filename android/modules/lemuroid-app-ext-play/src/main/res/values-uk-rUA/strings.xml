@@ -19,7 +19,6 @@
   -->
 <resources>
     <string name="gdrive_missing_play_services">Google Drive вимагає сервіси Google Play, які не підтримуються на вашому пристрої</string>
-    <string name="game_loading_download_core">Завантаження ядра…</string>
     <string name="installing_core_notification_title">Оновлення ядер з Google Play</string>
     <string name="installing_core_notification_message">Перевірте додаток Google Play Store, щоб побачити поточний статус</string>
     <string name="game_loader_error_load_core">Ядро Libretro не було завантажене. Спробуйте наступне:\n

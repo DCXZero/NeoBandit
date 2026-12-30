@@ -88,7 +88,7 @@ class ExternalGameLauncherActivity :
             val progress by now.progress.collectAsState(null)
             LoadingLayer(now.message, stringResource(now.action), now.onAction, progress)
         } else {
-            LoadingLayer(stringResource(R.string.game_loading_preparing_game))
+            LoadingLayer(stringResource(R.string.game_loading))
         }
     }
 

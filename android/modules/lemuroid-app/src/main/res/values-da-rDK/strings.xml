@@ -86,7 +86,7 @@
     <string name="game_menu_tilt_sensor">Vippe Sensor</string>
     <string name="game_menu_center_tilt">Centrér hældning</string>
     <string name="game_menu_center_tilt_description">Hold enheden, som du spiller, og tryk. Spillet fortsætter med den position som midten.</string>
-    <string name="game_loading_preparing_game">Forbereder spillet…</string>
+    <string name="game_loading">Indlæser…</string>
     <string name="game_toast_load_state_failed">Kan ikke indlæse denne status</string>
     <string name="game_toast_quick_save_loaded">Status indlæst</string>
     <string name="game_toast_quick_save_saved">Status gemt</string>
@@ -270,8 +270,6 @@
     <string name="library_failed_title">Gennemsøgning af biblioteket mislykkedes</string>
     <string name="saves_import_result_title">Gemte spil importeret</string>
     <string name="saves_import_failed_title">Import af gemte spil mislykkedes</string>
-    <string name="covers_import_result_title">Covers importeret</string>
-    <string name="covers_import_failed_title">Import af covers mislykkedes</string>
     <string name="covers_import_notification_title">Importerer spilcovers</string>
     <string name="covers_import_notification_message">Kopierer covers til NeoBandit-mappen</string>
     <string name="game_interactor_notification_permission_required">Slå notifikationer til fra Start for at fortsætte</string>
@@ -295,7 +293,6 @@
     <string name="downloads_started">Downloader i baggrunden. Med \"Kun over Wi-Fi\" venter den på en Wi-Fi-forbindelse.</string>
     <string name="covers_download_notification_title">Downloader spilcovers</string>
     <string name="covers_download_notification_message">Downloader covers til dine spil</string>
-    <string name="covers_download_result_title">Covers downloadet</string>
     <string name="covers_download_result">Downloadede %1$d covers.</string>
     <string name="reset_all_systems_title">Nulstil alle systemer</string>
     <string name="reset_all_systems_description">Sæt alle systemer tilbage til Standard</string>
@@ -377,7 +374,6 @@
     <string name="downloads_cores_selected">%1$d af %2$d skal downloades</string>
     <string name="cheats_download_notification_title">Downloader snydekoder</string>
     <string name="cheats_download_notification_message">Downloader snydekoderne til dine spil</string>
-    <string name="cheats_download_result_title">Snydekoder downloadet</string>
     <string name="cheats_download_result">Snydekoder downloadet til %1$d spil.</string>
     <string name="cheats_import">Importér</string>
     <string name="cheats_export">Eksportér</string>

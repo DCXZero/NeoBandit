@@ -86,7 +86,7 @@
     <string name="game_menu_tilt_sensor">기울기 센서</string>
     <string name="game_menu_center_tilt">기울기 중앙 맞추기</string>
     <string name="game_menu_center_tilt_description">플레이할 때처럼 기기를 잡고 탭하세요. 게임이 다시 시작되고 그 자세가 중앙이 됩니다.</string>
-    <string name="game_loading_preparing_game">게임 준비 중…</string>
+    <string name="game_loading">불러오는 중…</string>
     <string name="game_toast_load_state_failed">이 상태저장을 열 수 없습니다</string>
     <string name="game_toast_quick_save_loaded">상태 불러옴</string>
     <string name="game_toast_quick_save_saved">상태 저장됨</string>
@@ -272,8 +272,6 @@
     <string name="library_failed_title">라이브러리 검색 실패</string>
     <string name="saves_import_result_title">세이브를 가져왔습니다</string>
     <string name="saves_import_failed_title">세이브 가져오기 실패</string>
-    <string name="covers_import_result_title">커버 이미지를 가져왔습니다</string>
-    <string name="covers_import_failed_title">커버 이미지 가져오기 실패</string>
     <string name="covers_import_notification_title">게임 커버 이미지 가져오는 중</string>
     <string name="covers_import_notification_message">커버 이미지를 NeoBandit 폴더로 복사하는 중</string>
     <string name="viewport_alignment_names_top">위</string>
@@ -295,7 +293,6 @@
     <string name="downloads_started">백그라운드에서 다운로드 중입니다. \"Wi-Fi에서만\"을 선택하면 Wi-Fi 연결을 기다립니다.</string>
     <string name="covers_download_notification_title">게임 커버 다운로드 중</string>
     <string name="covers_download_notification_message">게임 커버를 다운로드하고 있습니다</string>
-    <string name="covers_download_result_title">커버 다운로드 완료</string>
     <string name="covers_download_result">커버 %1$d개를 다운로드했습니다.</string>
     <string name="reset_all_systems_title">모든 시스템 초기화</string>
     <string name="reset_all_systems_description">모든 시스템을 기본값으로 되돌립니다</string>
@@ -377,7 +374,6 @@
     <string name="downloads_cores_selected">%2$d개 중 %1$d개 다운로드</string>
     <string name="cheats_download_notification_title">치트 다운로드 중</string>
     <string name="cheats_download_notification_message">게임의 치트를 다운로드하는 중</string>
-    <string name="cheats_download_result_title">치트 다운로드 완료</string>
     <string name="cheats_download_result">게임 %1$d개의 치트를 다운로드했습니다.</string>
     <string name="cheats_import">가져오기</string>
     <string name="cheats_export">내보내기</string>

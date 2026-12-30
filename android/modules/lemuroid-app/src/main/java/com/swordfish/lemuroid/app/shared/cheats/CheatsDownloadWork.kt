@@ -13,6 +13,7 @@ import com.swordfish.lemuroid.app.shared.library.DownloadSettings
 import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
 import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor.Operation
 import com.swordfish.lemuroid.app.shared.library.WorkReport
+import com.swordfish.lemuroid.app.shared.notices.AppNotices
 import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjection
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import com.swordfish.lemuroid.lib.storage.LowStorage
@@ -52,8 +53,6 @@ class CheatsDownloadWork(
         }
 
     private suspend fun download(report: WorkReport): Result {
-        val notifications = NotificationsManager(applicationContext)
-
         val store = CheatStore(applicationContext)
         var downloaded = 0
         var noStorage = false
@@ -106,9 +105,7 @@ class CheatsDownloadWork(
         // Stopped (e.g. Wi-Fi lost with Data saver on): carry on later, without a result yet.
         if (isStopped) return Result.retry()
 
-        notifications.showResult(
-            NotificationsManager.CHEATS_DOWNLOAD_RESULT_NOTIFICATION_ID,
-            applicationContext.getString(R.string.cheats_download_result_title),
+        AppNotices.showInApp(
             applicationContext.getString(R.string.cheats_download_result, downloaded) +
                 if (noStorage) "\n" + applicationContext.getString(R.string.storage_full_cheats) else "",
             problem = noStorage,

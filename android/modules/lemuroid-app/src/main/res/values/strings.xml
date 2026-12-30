@@ -228,7 +228,7 @@
     <string name="game_menu_center_tilt">Center tilt</string>
     <string name="game_menu_center_tilt_description">Hold the device the way you play, then tap. The game resumes with that position as the center.</string>
 
-    <string name="game_loading_preparing_game">Preparing game…</string>
+    <string name="game_loading">Loading…</string>
     <string name="game_toast_load_state_failed">State can\'t be loaded</string>
     <string name="game_toast_quick_save_loaded">State loaded</string>
     <string name="game_toast_quick_save_saved">State saved</string>
@@ -249,8 +249,6 @@
     <string name="library_failed_title">Library scan failed</string>
     <string name="saves_import_result_title">Saves imported</string>
     <string name="saves_import_failed_title">Saves import failed</string>
-    <string name="covers_import_result_title">Covers imported</string>
-    <string name="covers_import_failed_title">Covers import failed</string>
     <string name="covers_import_notification_title">Importing game covers</string>
     <string name="covers_import_notification_message">Copying covers into the NeoBandit folder</string>
     <string name="library_index_notification_message">This can take up to a few minutes</string>
@@ -368,7 +366,6 @@
     <string name="downloads_started">Downloading in the background. With \"Only over Wi-Fi\" it waits for a Wi-Fi connection.</string>
     <string name="covers_download_notification_title">Downloading game covers</string>
     <string name="covers_download_notification_message">Downloading the covers of your games</string>
-    <string name="covers_download_result_title">Covers downloaded</string>
     <string name="covers_download_result">Downloaded %1$d covers.</string>
     <string name="reset_all_systems_title">Reset all systems</string>
     <string name="reset_all_systems_description">Set every system back to Default</string>
@@ -449,7 +446,6 @@
     <string name="downloads_cores_selected">%1$d of %2$d to download</string>
     <string name="cheats_download_notification_title">Downloading cheats</string>
     <string name="cheats_download_notification_message">Downloading the cheats for your games</string>
-    <string name="cheats_download_result_title">Cheats downloaded</string>
     <string name="cheats_download_result">Downloaded cheats for %1$d games.</string>
     <string name="cheats_import">Import</string>
     <string name="cheats_export">Export</string>
