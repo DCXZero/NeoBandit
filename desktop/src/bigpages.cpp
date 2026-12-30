@@ -924,6 +924,10 @@ BigScreen::Page BigScreen::menuPage() {
     if (window.disks > 1) rows.push_back(action(tl("Disc"), [this] { open(Surface::Popup, [this] { return discsPage(); }); }, "disc", QString::number(window.disk + 1)));
     rows.push_back(link(tl("Cheats"), [this] { openCheats(); }, "cheats"));
     if (window.canFastForward) rows.push_back(withIcon(toggle(MENU, tl("Fast-forward"), window.fastForwardLocked, [this](bool now) { window.lockFastForward(now); }), "fast"));
+    if (window.canFastForward) rows.push_back(withIcon(choice(MENU, tl("Fast-forward speed"), fastForwardSpeeds(), window.settings.fastForwardSpeed(), [this](const QVariant& speed) {
+        window.settings.setFastForwardSpeed(speed.toInt());
+        window.updatePlay();
+    }), "fast"));
     rows.push_back(action(tl("Save a screenshot"), then([this] { window.player->saveScreenshot(); }), "camera"));
     rows.push_back(heading(""));
     QString filterName;
@@ -944,7 +948,6 @@ BigScreen::Page BigScreen::menuPage() {
         rows.push_back(link(tl("Core settings"), [this, system = window.playingSystem] { open(Surface::Menu, [this, system] { return corePage(*system, Surface::Menu); }); }, "games"));
     }
     rows.push_back(link(tl("Controls"), [this] { open(Surface::Menu, [this] { return controlsPage(Surface::Menu); }); }, "controls"));
-    rows.push_back(link(tl("Settings"), [this] { open(Surface::Menu, [this] { return allSettingsPage(Surface::Menu); }); }, "settings"));
     rows.push_back(action(whole ? tl("Desktop UI") : tl("Full screen UI"), then([this] { window.switchUi(); }), "fullscreen"));
     return page;
 }

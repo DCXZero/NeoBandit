@@ -163,6 +163,7 @@ private:
     Row slider(const QString& text, int now, std::function<void(int)> set);
     using Choices = std::vector<std::pair<QVariant, QString>>;
     Row choice(Surface on, const QString& text, const Choices& all, const QVariant& now, std::function<void(const QVariant&)> set);
+    static Choices fastForwardSpeeds() { return {{2, "x2"}, {4, "x4"}, {6, "x6"}, {8, "x8"}}; }
 
     // The settings, in the order of their categories.
     Page generalPage(Surface on);
@@ -171,11 +172,10 @@ private:
     Page gamesPage(Surface on);
     Page controlsPage(Surface on);
     Page drivePage(Surface on);
-    Page advancedPage(Surface on);
+    Page advancedPage();
     Page aboutPage(Surface on);
     Page aboutApp();
     Page categoryPage(int category, Surface on);
-    Page allSettingsPage(Surface on);
     /** Each with its own page. */
     Page systemsPage(const QString& title, Surface on, const std::function<Page(const lemuroid::catalog::GameSystem&, Surface)>& page);
     Page choicesPage(const QString& title, Surface on, const Choices& all, const std::function<QString(const QString&)>& now,

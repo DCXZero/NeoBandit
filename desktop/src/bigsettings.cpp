@@ -61,19 +61,9 @@ BigScreen::Page BigScreen::categoryPage(int chosen, Surface on) {
         case 2: return videoPage(on);
         case 3: return gamesPage(on);
         case 4: return controlsPage(on);
-        case 5: return advancedPage(on);
+        case 5: return advancedPage();
         default: return aboutPage(on);
     }
-}
-
-BigScreen::Page BigScreen::allSettingsPage(Surface on) {
-    Page page {.title = tls("Settings")};
-    // The controls and the core's are in the menu itself.
-    const std::pair<int, const char*> all[] = {{0, "settings"}, {1, "games"}, {2, "filter"}, {3, "play"}, {5, "build"}, {6, "credits"}};
-    for (const auto& [number, icon] : all) {
-        page.rows.push_back(link(QString::fromStdString(categoryPage(number, on).title), [this, number, on] { open(on, [this, number, on] { return categoryPage(number, on); }); }, icon));
-    }
-    return page;
 }
 
 BigScreen::Page BigScreen::generalPage(Surface on) {
@@ -143,13 +133,10 @@ BigScreen::Page BigScreen::generalPage(Surface on) {
     return page;
 }
 
-BigScreen::Page BigScreen::advancedPage(Surface on) {
+BigScreen::Page BigScreen::advancedPage() {
     Page page {.title = text("settings_category_advanced").toStdString()};
-    // Not over a running game.
-    if (on == Surface::Settings) {
-        page.rows.push_back(action(text("settings_title_first_launch_setup"), [this] { window.showSetup(true); }));
-        page.rows.back().detail = text("settings_description_first_launch_setup").toStdString();
-    }
+    page.rows.push_back(action(text("settings_title_first_launch_setup"), [this] { window.showSetup(true); }));
+    page.rows.back().detail = text("settings_description_first_launch_setup").toStdString();
     auto reset = action(tl("Reset all settings"), [this] {
         ask(tl("Reset all settings"), tl("Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept."), tl("Reset"), [this] {
             window.resetSettings();
@@ -218,7 +205,7 @@ BigScreen::Page BigScreen::libraryPage(Surface on) {
 
     page.rows.push_back(heading(tl("From other emulators")));
     // A running game would write over them.
-    if (on == Surface::Settings) page.rows.push_back(link(tl("Import saves"), [this, on] { browse(on, tl("The other emulator's folder, or a ZIP file"), {FOLDERS, "zip"}, [this](const QString& source) { window.importSaves(source); }); }));
+    page.rows.push_back(link(tl("Import saves"), [this, on] { browse(on, tl("The other emulator's folder, or a ZIP file"), {FOLDERS, "zip"}, [this](const QString& source) { window.importSaves(source); }); }));
     page.rows.push_back(link(tl("Import RetroArch artwork"), [this, on] { browse(on, tl("Choose RetroArch's folder, or its thumbnails folder"), {}, [this](const QString& folder) { window.importCoversFrom(folder); }); }));
 
     return page;
@@ -326,7 +313,7 @@ BigScreen::Page BigScreen::gamesPage(Surface on) {
         page.rows.back().detail = text("settings_description_save_sync").toStdString();
     }
     page.rows.push_back(heading(tl("Fast-forward")));
-    page.rows.push_back(choice(on, tl("Fast-forward speed"), {{2, "x2"}, {4, "x4"}, {6, "x6"}, {8, "x8"}}, settings.fastForwardSpeed(), change([](Settings& to, const QVariant& speed) { to.setFastForwardSpeed(speed.toInt()); })));
+    page.rows.push_back(choice(on, tl("Fast-forward speed"), fastForwardSpeeds(), settings.fastForwardSpeed(), change([](Settings& to, const QVariant& speed) { to.setFastForwardSpeed(speed.toInt()); })));
     page.rows.push_back(choice(on, tl("Audio while fast-forwarding"), {{"normal", tl("Normal")}, {"mute", tl("Mute")}, {"lower", tl("Lower volume")}}, settings.fastForwardSound(),
                                change([](Settings& to, const QVariant& sound) { to.setFastForwardSound(sound.toString()); })));
     auto lower = slider(tl("Fast-forward volume"), settings.fastForwardVolume(), change([](Settings& to, int volume) { to.setFastForwardVolume(volume); }));
