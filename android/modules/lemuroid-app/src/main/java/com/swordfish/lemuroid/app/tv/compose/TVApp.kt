@@ -36,7 +36,6 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -554,22 +553,13 @@ private fun TVHeader(
         }
     }
 
-    // The page follows the focus while it moves along the tabs, after a short pause so moving fast
-    // doesn't build every page on the way. Only Left and Right on the tabs switch: the switch
-    // happens when the key is let go, on the tab the focus is then on (the focus arriving on the
-    // tabs, from the page or on start, switches nothing). The tabs report losing the focus for an
-    // instant while it moves from one to another, so nothing here is reset on that.
+    // The page follows the focus along the tabs at once. While Left or Right is held down it waits for
+    // the key to be let go, so the pages on the way aren't built. Only those keys switch: the focus
+    // arriving on the tabs, from the page or on start, switches nothing.
     var focusedTab by remember { mutableStateOf<TVSection?>(null) }
-    var switchTo by remember { mutableStateOf<TVSection?>(null) }
-    var switchRequest by remember { mutableIntStateOf(0) }
+    val keys = remember { TabKeys() }
     val currentSelected by rememberUpdatedState(selected)
     val currentOnSelected by rememberUpdatedState(onSelected)
-    LaunchedEffect(switchRequest) {
-        val target = switchTo ?: return@LaunchedEffect
-        delay(SECTION_SWITCH_DELAY_MS)
-        if (target == currentSelected || !focus.tabsHaveFocus || focusedTab != target) return@LaunchedEffect
-        currentOnSelected(target, false)
-    }
     val rightToLeft = LocalLayoutDirection.current == LayoutDirection.Rtl
     val (tabStyle, tabPadding) = rememberTabLook()
     val mark = remember { TabMark() }
@@ -587,11 +577,11 @@ private fun TVHeader(
                     .tabMark(mark, selected, MaterialTheme.colorScheme.primary)
                     .onFocusChanged { focus.tabsHaveFocus = it.hasFocus }
                     .onPreviewKeyEvent { event ->
-                        if (event.type == KeyEventType.KeyUp &&
-                            (event.key == Key.DirectionLeft || event.key == Key.DirectionRight)
-                        ) {
-                            switchTo = focusedTab
-                            switchRequest++
+                        val along = event.key == Key.DirectionLeft || event.key == Key.DirectionRight
+                        keys.moving = along && event.type == KeyEventType.KeyDown
+                        keys.held = keys.moving && event.nativeKeyEvent.repeatCount > 0
+                        if (along && event.type == KeyEventType.KeyUp) {
+                            focusedTab?.takeIf { it != currentSelected }?.let { currentOnSelected(it, false) }
                         }
                         false
                     }
@@ -617,6 +607,9 @@ private fun TVHeader(
                             .onFocusChanged {
                                 if (it.isFocused) {
                                     focusedTab = item
+                                    if (keys.moving && !keys.held && item != currentSelected) {
+                                        currentOnSelected(item, false)
+                                    }
                                 } else if (focusedTab == item) {
                                     focusedTab = null
                                 }
@@ -632,6 +625,12 @@ private fun TVHeader(
         Spacer(Modifier.weight(1f))
         Text(rememberClock(), style = MaterialTheme.typography.titleMedium, color = muted, maxLines = 1)
     }
+}
+
+/** Whether Left or Right is moving the focus along the tabs now, and by being held down. */
+private class TabKeys {
+    var moving = false
+    var held = false
 }
 
 /** The tabs' texts and the room beside them: closer, and then smaller, where a language's names need it. */
@@ -794,6 +793,5 @@ private val TAB_GAP = 6.dp
 private val BESIDE_TABS = 240.dp
 private val FOOTER_HEIGHT = 40.dp
 private const val MINUTE_MS = 60_000L
-private const val SECTION_SWITCH_DELAY_MS = 60L
 private const val PAGE_FOCUS_DELAY_MS = 80L
 private const val PAGE_FOCUS_TRIES = 8
