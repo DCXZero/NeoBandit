@@ -63,15 +63,10 @@ fun VideoAndSoundSettingsScreen(
                 title = { Text(text = stringResource(id = SharedR.string.setting_ppsspp_internal_resolution)) },
                 items = resolutionNames(),
                 dialogHeader = {
-                    Column(
-                        modifier = Modifier.padding(bottom = 8.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        Text(text = stringResource(id = SharedR.string.setting_note_internal_resolution))
-                        ResolutionWarnings()
-                    }
+                    Text(text = stringResource(id = SharedR.string.setting_note_internal_resolution))
                 },
             )
+            ResolutionWarnings(SETTINGS_BOX_PADDING)
             LemuroidSettingsSwitch(
                 state = booleanPreferenceState(R.string.pref_key_enable_immersive_mode, false),
                 title = { Text(text = stringResource(id = R.string.settings_title_immersive_mode)) },
@@ -124,6 +119,7 @@ fun VideoAndSoundSettingsScreen(
                 title = { Text(text = stringResource(id = R.string.settings_title_graphics_api)) },
                 items = graphicsApiNames(),
             )
+            ReopenNotice(SETTINGS_BOX_PADDING)
         }
         LemuroidCardSettingsGroup(
             title = { Text(text = stringResource(id = R.string.settings_category_sound)) },
@@ -166,13 +162,23 @@ fun resolutionState() =
 fun resolutionNames() =
     listOf(stringResource(SharedR.string.value_resolution_native)) + CoreVariablesManager.RESOLUTIONS.drop(1)
 
+/** Under its setting, as on the desktop: seen without opening the choices. */
 @Composable
-fun ResolutionWarnings() {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+fun ResolutionWarnings(modifier: Modifier = Modifier) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         WarningBox(text = stringResource(id = SharedR.string.setting_description_internal_resolution))
-        CautionBox(text = stringResource(id = R.string.core_settings_applies_after_reopening))
+        ReopenNotice()
     }
 }
+
+/** NeoBandit: a running game keeps the old choice until it's opened again. */
+@Composable
+fun ReopenNotice(modifier: Modifier = Modifier) {
+    CautionBox(text = stringResource(id = R.string.core_settings_applies_after_reopening), modifier = modifier)
+}
+
+/** Around a warning box under a setting's row. */
+val SETTINGS_BOX_PADDING = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 8.dp)
 
 /** NeoBandit: in the order of [GraphicsApi.ALL]. */
 @Composable

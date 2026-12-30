@@ -52,6 +52,7 @@ import com.alorma.compose.settings.storage.memory.rememberMemoryIntSettingState
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.gamemenu.tilt.TiltConfigurationMenuEntry
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.WarningBox
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberIsTV
 import com.swordfish.lemuroid.app.shared.GameMenuContract
 import com.swordfish.lemuroid.app.shared.cheats.CheatStore
@@ -630,7 +631,7 @@ private fun RestartDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(text = stringResource(R.string.game_menu_restart)) },
-        text = { Text(text = stringResource(R.string.game_menu_restart_message)) },
+        text = { WarningBox(text = stringResource(R.string.game_menu_restart_message)) },
         confirmButton = {
             TextButton(onClick = onConfirm) { Text(text = stringResource(R.string.game_menu_restart)) }
         },

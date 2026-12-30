@@ -373,7 +373,7 @@ class BaseGameScreenViewModel(
         return framerateCounterState
     }
 
-    private val framerateCounterRightState = MutableStateFlow(false)
+    private val framerateCounterRightState = MutableStateFlow(SettingsManager.DEFAULT_FRAMERATE_RIGHT)
 
     /** The FPS overlay's corner: top right, or top left. */
     val framerateCounterRight: StateFlow<Boolean> = framerateCounterRightState

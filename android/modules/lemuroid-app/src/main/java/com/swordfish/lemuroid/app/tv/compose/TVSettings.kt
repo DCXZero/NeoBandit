@@ -122,7 +122,9 @@ import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.FactoryResetDialog
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.FactoryResetWarning
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.ImportSavesDialog
+import com.swordfish.lemuroid.app.mobile.feature.settings.general.ReopenNotice
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.ResolutionWarnings
+import com.swordfish.lemuroid.app.mobile.feature.settings.general.SETTINGS_BOX_PADDING
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.graphicsApiNames
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.rerunFirstLaunchSetup
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.resolutionNames
@@ -516,15 +518,17 @@ private fun LazyListScope.settingsRows(
             }
             item("resolution") {
                 val resolution = resolutionState()
-                ChoiceRow(
-                    stringResource(SharedR.string.setting_ppsspp_internal_resolution),
-                    resolutionNames(),
-                    resolution.value,
-                    Icons.Filled.AspectRatio,
-                    onChoice,
-                    note = stringResource(SharedR.string.setting_note_internal_resolution),
-                    extra = { ResolutionWarnings() },
-                ) { resolution.value = it }
+                Column {
+                    ChoiceRow(
+                        stringResource(SharedR.string.setting_ppsspp_internal_resolution),
+                        resolutionNames(),
+                        resolution.value,
+                        Icons.Filled.AspectRatio,
+                        onChoice,
+                        note = stringResource(SharedR.string.setting_note_internal_resolution),
+                    ) { resolution.value = it }
+                    ResolutionWarnings(SETTINGS_BOX_PADDING)
+                }
             }
             item("immersive") {
                 SwitchRow(
@@ -567,13 +571,16 @@ private fun LazyListScope.settingsRows(
             heading(R.string.settings_category_graphics)
             item("graphics") {
                 val api = indexPreferenceState(R.string.pref_key_graphics_api, GraphicsApi.AUTOMATIC, GraphicsApi.ALL)
-                ChoiceRow(
-                    stringResource(R.string.settings_title_graphics_api),
-                    graphicsApiNames(),
-                    api.value,
-                    Icons.Filled.Memory,
-                    onChoice,
-                ) { api.value = it }
+                Column {
+                    ChoiceRow(
+                        stringResource(R.string.settings_title_graphics_api),
+                        graphicsApiNames(),
+                        api.value,
+                        Icons.Filled.Memory,
+                        onChoice,
+                    ) { api.value = it }
+                    ReopenNotice(SETTINGS_BOX_PADDING)
+                }
             }
             heading(R.string.settings_category_sound)
             item("volume") {

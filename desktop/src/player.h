@@ -59,7 +59,7 @@ struct PlaySettings {
     float rumble = 0;
     AutoSave autoSave;
     enum class Fps { Off, Simple, Detailed } fps = Fps::Off;
-    bool fpsOnRight = false;
+    bool fpsOnRight = true;
     /** The picture's colors around it. */
     bool immersive = false;
     /** Made when there is one to save. */

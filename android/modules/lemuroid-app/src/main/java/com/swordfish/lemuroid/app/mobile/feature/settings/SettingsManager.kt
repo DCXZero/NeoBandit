@@ -136,7 +136,7 @@ class SettingsManager(
         }
 
     /** NeoBandit: the FPS overlay in the top right corner instead of the top left. */
-    suspend fun framerateRight() = booleanPreference(R.string.pref_key_framerate_right, false)
+    suspend fun framerateRight() = booleanPreference(R.string.pref_key_framerate_right, DEFAULT_FRAMERATE_RIGHT)
 
     /** NeoBandit: 30 fps mode, to save battery. */
     suspend fun halfFrameRate() = booleanPreference(R.string.pref_key_half_frame_rate, false)
@@ -215,6 +215,9 @@ class SettingsManager(
         const val GAME_VOLUME_STEPS = 10
         const val DEFAULT_GAME_VOLUME = 5
 
+        /** NeoBandit: the FPS overlay starts at the top right, as on the desktop. */
+        const val DEFAULT_FRAMERATE_RIGHT = true
+
         const val FAST_FORWARD_BUTTON_DEFAULT = "default"
         const val FAST_FORWARD_BUTTON_SHOW = "show"
         const val FAST_FORWARD_BUTTON_HIDE = "hide"
@@ -274,7 +277,7 @@ class SettingsManager(
         fun framerateRight(context: Context): Boolean =
             SharedPreferencesHelper
                 .getSharedPreferences(context)
-                .getBoolean(context.getString(R.string.pref_key_framerate_right), false)
+                .getBoolean(context.getString(R.string.pref_key_framerate_right), DEFAULT_FRAMERATE_RIGHT)
 
         fun setFramerateRight(
             context: Context,

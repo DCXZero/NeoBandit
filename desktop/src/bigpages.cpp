@@ -1013,6 +1013,7 @@ BigScreen::Page BigScreen::qualityPage() {
         row.marked = i == window.settings.hdQuality();
         page.rows.push_back(std::move(row));
     }
+    page.rows.push_back(caution(text("video_filter_warning")));
     return page;
 }
 

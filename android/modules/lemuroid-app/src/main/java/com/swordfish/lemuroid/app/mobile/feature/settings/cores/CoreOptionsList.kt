@@ -27,6 +27,8 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
 import com.alorma.compose.settings.storage.base.SettingValueState
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.mobile.feature.settings.general.ReopenNotice
+import com.swordfish.lemuroid.app.mobile.feature.settings.general.SETTINGS_BOX_PADDING
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.CautionBox
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.WarningBox
 import com.swordfish.lemuroid.app.shared.coreoptions.DSUsername
@@ -124,12 +126,11 @@ private fun CoreOptionRow(
             description,
             stringResource(R.string.core_settings_applies_after_reopening).takeIf { option.needsRestart() },
         )
-    // A setting with a description (a warning) is a list, so it's read before choosing.
     val values = option.getEntriesValues()
     // Two choices, one of them "disabled" (Genesis "low-pass"): a switch, stored as the core's value.
     val onIndex = values.indexOfFirst { it != "disabled" }
     val onOff = option.getKey() in ON_OFF_OPTIONS && values.size == 2 && "disabled" in values
-    if (description == null && NativeCoreOptions.isSwitch(values)) {
+    if (NativeCoreOptions.isSwitch(values)) {
         val booleanState = booleanPreferenceState(key, default == "enabled")
         DeleteShaderCacheWhenOff(coreID, option, booleanState)
         LemuroidSettingsSwitch(
@@ -137,25 +138,24 @@ private fun CoreOptionRow(
             title = { Text(text = option.getDisplayName(context)) },
             onLongClick = { confirmReset = true },
         )
-        Warnings(warnings, Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
-    } else if (description == null && onOff) {
+    } else if (onOff) {
         val indexState = indexPreferenceState(key, default, values)
         LemuroidSettingsSwitch(
             state = remember(indexState, onIndex) { OnOffState(indexState, onIndex) },
             title = { Text(text = option.getDisplayName(context)) },
             onLongClick = { confirmReset = true },
         )
-        Warnings(warnings, Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
     } else {
         val indexState = indexPreferenceState(key, default, values)
         LemuroidSettingsList(
             title = { Text(text = option.getDisplayName(context)) },
             items = option.getEntries(context),
             state = indexState,
-            subtitle = if (warnings.isEmpty()) null else ({ Warnings(warnings) }),
             onLongClick = { confirmReset = true },
         )
     }
+    // Under the row, as on the desktop: seen without opening the choices.
+    Warnings(warnings, SETTINGS_BOX_PADDING)
 
     // Without a stored choice each console's own default applies again (and a per-game option
     // follows each game). The shown value follows the removal.
@@ -288,6 +288,7 @@ private fun DSUsernameRow(resetAll: Int) {
         onLongClick = { confirmReset = true },
         onClick = { editing = true },
     )
+    ReopenNotice(SETTINGS_BOX_PADDING)
 
     if (editing) {
         var text by rememberSaveable { mutableStateOf(username) }
@@ -304,7 +305,6 @@ private fun DSUsernameRow(resetAll: Int) {
                             Text(text = stringResource(R.string.core_settings_ds_username_description))
                         },
                     )
-                    CautionBox(text = stringResource(R.string.core_settings_applies_after_reopening))
                 }
             },
             confirmButton = {
