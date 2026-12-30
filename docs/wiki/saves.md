@@ -8,7 +8,7 @@ description: Autosaves, save states, cloud saves and saves from other emulators.
 ## Two kinds
 
 - **The game's own saves:** what you save inside the game, as on the console. They work in other emulators too.
-- **Save states:** a picture of the exact moment, at any time. They may not load after a core is updated, or on another device with a different version, so save inside the game too.
+- **Save states:** a picture of the exact moment, at any time. They may not load after a core is updated, or on another device with a different version, so save inside the game too. MAME 2003-Plus states may not continue exactly on another device.
 
 ## Autosave
 
