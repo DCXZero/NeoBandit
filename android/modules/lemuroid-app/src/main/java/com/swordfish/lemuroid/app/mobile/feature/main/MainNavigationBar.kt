@@ -14,23 +14,32 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 
+/** [onHeight]: in pixels; 0 without it. */
 @Composable
 fun MainNavigationBar(
     currentRoute: MainRoute?,
     navController: NavHostController,
+    onHeight: (Int) -> Unit = {},
 ) {
+    // Nothing around it: Scaffold keeps the pages clear of the system's buttons only while its bottom bar is empty.
     AnimatedVisibility(
         visible = currentRoute?.showBottomNavigation != false,
+        modifier = Modifier.onSizeChanged { onHeight(it.height) },
         // NeoBandit: in step with the screen crossfade.
         enter = expandVertically(tween(SCREEN_FADE_MS)) + fadeIn(tween(SCREEN_FADE_MS)),
         exit = shrinkVertically(tween(SCREEN_FADE_MS)) + fadeOut(tween(SCREEN_FADE_MS)),
     ) {
+        DisposableEffect(Unit) {
+            onDispose { onHeight(0) }
+        }
         LemuroidNavigationBar(currentRoute, navController)
     }
 }

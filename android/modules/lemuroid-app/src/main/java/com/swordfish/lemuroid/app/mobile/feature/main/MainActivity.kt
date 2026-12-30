@@ -10,7 +10,6 @@ import androidx.activity.viewModels
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -307,9 +306,7 @@ class MainActivity :
                     )
                 },
                 bottomBar = {
-                    Box(modifier = Modifier.onSizeChanged { bottomBarHeight.intValue = it.height }) {
-                        MainNavigationBar(currentRoute, navController)
-                    }
+                    MainNavigationBar(currentRoute, navController, onHeight = { bottomBarHeight.intValue = it })
                 },
             ) { padding ->
                 NavHost(
