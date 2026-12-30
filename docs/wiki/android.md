@@ -11,7 +11,7 @@ It needs Android 7 or newer. The [download page](../../download/) says how to in
 
 The first time, NeoBandit asks for:
 
-- **The NeoBandit folder:** where your saves, covers and, if you want, your games are. Choose a place you can find again: it stays if you uninstall the app.
+- **The NeoBandit folder:** where your saves, covers and, if you want, your games are. It stays if you uninstall the app. Up to Android 10 the app creates it by itself, with your permission. On newer versions Android only lets you create it: choose a place you can find again.
 - **A theme** and its color.
 - **Your games folder:** the NeoBandit folder's `ROMS`, or any other.
 - **A video filter:** how games look on your screen.
@@ -28,9 +28,9 @@ A core is the emulator of a system. Some come with the app, and the others are d
 
 ## Android TV
 
-- Without a folder picker on the TV, NeoBandit uses a folder of its own, and shows where it is. Copy your games there, over USB or the network, into a folder for each system.
+- Many TVs have no folder picker. Up to Android 10, NeoBandit uses its own. On newer versions it uses a folder of its own, and shows where it is. Copy your games there, over USB or the network, into a folder for each system.
 - Gamepads are needed for most games.
-- Settings has what's used most. General > All settings opens the full list.
+- Settings has everything that makes sense on a TV.
 
 ## New games don't show up?
 

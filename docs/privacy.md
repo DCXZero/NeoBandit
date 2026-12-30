@@ -6,7 +6,7 @@ text: true
 
 # Privacy policy
 
-_Last updated: 28 December 2026_
+_Last updated: 30 December 2026_
 
 NeoBandit is a free, open-source emulator for Android, Android TV, Windows and Linux. It has no ads, no
 analytics and no tracking, and its developer does not collect, store or share any personal data. This
@@ -23,10 +23,10 @@ is listed below.
 Your games, saves, save states, BIOS files, covers, cheats and settings stay on your device.
 
 - **Android:** in the folders you choose (the NeoBandit folder and, optionally, a ROMs folder) and in the
-  app's own storage. NeoBandit only reads and writes the folders you pick with Android's folder picker. It
-  does not ask for "All files access". On some Android TV devices without a folder picker, it uses the
-  older storage permission to read your ROMs folder instead. If Android's own backup is turned on,
-  Android may keep NeoBandit's settings and games list, but not your games, saves or Google sign-in, in
+  app's own storage. NeoBandit only reads and writes the folders you pick, and the NeoBandit folder. It
+  does not ask for "All files access". On Android 10 and older, it uses the storage permission to create the
+  NeoBandit folder, and to open the folders you pick on Android TV devices without a folder picker.
+  If Android's own backup is turned on, Android may keep NeoBandit's settings and games list, but not your games, saves or Google sign-in, in
   your Google account.
 - **Windows and Linux:** in the NeoBandit folder in your Documents, and in the app's local data folder
   (AppData\Local\NeoBandit on Windows) for covers, the games list and logs of what the app did. The
@@ -114,8 +114,8 @@ On Android:
 - **Install apps (GitHub version only):** to install an update you chose to download.
 - **Notifications and foreground service:** to show progress, and keep working, while scanning games,
   downloading, importing or syncing saves, or saving a game in the background.
-- **Storage (older Android versions and some Android TV devices only):** to read your ROMs folder where
-  Android's folder picker isn't available.
+- **Storage (Android 10 and older only):** to create and use the NeoBandit
+  folder, and the folders you pick where Android's folder picker isn't available.
 - **Android TV home screen:** to show your recently played games as a channel on the TV home screen.
 - **Microphone (optional):** only for Nintendo DS games that use it. Audio is passed to the game and is
   never recorded or sent anywhere.
