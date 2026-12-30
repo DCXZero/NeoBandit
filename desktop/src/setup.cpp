@@ -10,10 +10,9 @@
 #include <QLabel>
 #include <QPainter>
 #include <QPainterPath>
-#include <QRegularExpression>
 #include <QPushButton>
+#include <QRegularExpression>
 #include <QStyle>
-#include <QScreen>
 #include <QSet>
 #include <QVariantAnimation>
 
@@ -179,7 +178,7 @@ private:
 /** A theme color: only its circle, or with its name where the color doesn't say what it is. */
 class ColorChoice : public QAbstractButton {
 public:
-    ColorChoice(const QString& name, const QColor& color, bool named, qreal scale, const QFont& font) : color(color), named(named), SIZE(qRound(36 * scale)) {
+    ColorChoice(const QString& name, const QColor& color, bool named, qreal scale, const QFont& font) : color(color), named(named), SIZE(qRound(36 * scale)), GAP(qRound(8 * scale)) {
         setFont(font);
         setText(name);
         setToolTip(named ? QString() : name);
@@ -188,7 +187,7 @@ public:
         setFocusPolicy(Qt::StrongFocus);
         setFixedSize(sizeHint());
     }
-    QSize sizeHint() const override { return {SIZE + (named ? fontMetrics().horizontalAdvance(text()) + 14 : 0), SIZE}; }
+    QSize sizeHint() const override { return {SIZE + (named ? fontMetrics().horizontalAdvance(text()) + 2 * GAP : 0), SIZE}; }
 
 protected:
     void paintEvent(QPaintEvent*) override {
@@ -207,13 +206,13 @@ protected:
         }
         if (!named) return;
         painter.setPen(palette().color(QPalette::Text));
-        painter.drawText(rect().adjusted(right ? 0 : SIZE + 8, 0, right ? -SIZE - 8 : 0, 0), Qt::AlignVCenter | Qt::AlignLeading, text());
+        painter.drawText(rect().adjusted(right ? 0 : SIZE + GAP, 0, right ? -SIZE - GAP : 0, 0), Qt::AlignVCenter | Qt::AlignLeading, text());
     }
 
 private:
     const QColor color;
     const bool named;
-    const int SIZE;
+    const int SIZE, GAP;
 };
 
 /** How far it is. */
@@ -349,6 +348,8 @@ void SetupPage::fit() {
     layout->setContentsMargins(sized(28), sized(24), sized(28), sized(24));
     for (auto* each : {backButton, nextButton}) fitButton(*each);
     fill();
+    // What had it may be gone, and Back would be the next one.
+    if (moving == nullptr) focusFirst();
 }
 
 void SetupPage::fitButton(QPushButton& button) const {

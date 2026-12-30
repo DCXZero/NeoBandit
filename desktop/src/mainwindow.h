@@ -370,8 +370,7 @@ private:
     CheatList cheatsOn;
     QElapsedTimer closingFor;
 
-    /** Null: it isn't open, or it's the full-screen UI's. */
-    /** Over the library, while it's open. */
+    /** Over the library. Null: it isn't open, or it's the full-screen UI's. */
     SetupPage* setupPage = nullptr;
     /** Of the library as it is now, once they are known. */
     std::optional<std::vector<NeededBios>> setupBios;

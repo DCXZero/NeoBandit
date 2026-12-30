@@ -1738,6 +1738,8 @@ bool MainWindow::eventFilter(QObject* object, QEvent* event) {
         else dropEvent(static_cast<QDropEvent*>(event));
         return true;
     }
+    // The menus are away, but not their shortcuts: a game would start over the setup.
+    if (type == QEvent::Shortcut && setupPage != nullptr && QApplication::activeModalWidget() == nullptr) return true;
     if (type == QEvent::KeyPress && object->isWindowType() && bigScreen->takesInput() && QApplication::activeModalWidget() == nullptr && QApplication::activePopupWidget() == nullptr) {
         const auto& key = *static_cast<QKeyEvent*>(event);
         // Escape is its Back.
