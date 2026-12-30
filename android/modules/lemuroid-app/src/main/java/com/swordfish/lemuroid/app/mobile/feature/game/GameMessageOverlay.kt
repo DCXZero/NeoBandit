@@ -137,7 +137,8 @@ private fun BusyPanel() {
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        LoadingBar(dark = true)
+        // Shorter where the text needs the room.
+        LoadingBar(Modifier.weight(1f, fill = false).size(BUSY_BAR_WIDE, 5.dp), dark = true)
         Text(
             text = stringResource(R.string.game_busy),
             color = OVERLAY_TEXT,
@@ -192,6 +193,7 @@ internal fun MessagePanel(
     }
 }
 
+private val BUSY_BAR_WIDE = 96.dp
 private const val MESSAGE_MS = 3000L
 private const val BUSY_OVERLAY_DELAY_MS = 150L
 private const val FADE_IN_MS = 100
