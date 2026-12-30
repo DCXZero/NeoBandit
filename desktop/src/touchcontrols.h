@@ -86,6 +86,8 @@ public:
     Wants takeWants() { return std::exchange(wants, {}); }
 
     bool shown() const { return visible; }
+    /** The game's bottom left corner, from that of the window, in pixels. None when the controls are over it. */
+    std::optional<std::pair<int, int>> gameCorner() const { return visible ? corner : std::pair(0, 0); }
     /** Its button is there, and lights up while it's on. */
     bool showsFastForward() const { return visible && fastForwards && settings.fastForwardButton; }
     void draw(libretrodroid::Graphics& graphics, bool fastForward);
@@ -117,6 +119,7 @@ private:
     float density = 1, aspectRatio = 0, opacity = 1;
 
     bool visible = false, keypadShown = false;
+    std::optional<std::pair<int, int>> corner = std::pair(0, 0);
     /** The keyboard plays a game with a touch screen: fingers are for that one. */
     bool keysUsed = false;
     lemuroid::touch::Engine engine;

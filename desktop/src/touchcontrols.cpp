@@ -214,6 +214,8 @@ void TouchControls::lay() {
     opacity = screen.settings.opacity;
     auto layout = touch::layOut(controller->touchControllerId, screen);
     const auto place = layout.viewport;
+    if (screen.landscape && screen.overGame) corner.reset();
+    else corner = {int(place.left), int(screen.height - place.bottom)};
     LibretroDroid::getInstance().setViewport({place.left / screen.width, place.top / screen.height, place.width() / screen.width, place.height() / screen.height});
     labels = touch::labels(layout);
     pictures.clear();

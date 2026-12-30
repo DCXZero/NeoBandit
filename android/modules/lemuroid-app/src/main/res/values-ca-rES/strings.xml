@@ -57,7 +57,6 @@
     <string name="game_menu_fast_forward">Avança ràpid</string>
     <string name="game_menu_change_disk_disk">Disc %1$s</string>
     <string name="game_loading_preparing_game">Preparant joc…</string>
-    <string name="game_toast_settings_button_using_gamepad">Comandament connectat\n%1$s: Menú</string>
     <string name="game_toast_load_state_failed">No es pot carregar aquest estat</string>
     <string name="empty_view_default">Sense elements</string>
     <string name="core_settings_category_controllers">Comandaments</string>
@@ -541,4 +540,25 @@
     <string name="setup_games_title">Tria la teva carpeta de jocs</string>
     <string name="setup_microphone">Micròfon</string>
     <string name="setup_next">Següent</string>
+
+    <string name="activity_covers">S\'estan baixant les caràtules: %1$s de %2$s</string>
+    <string name="activity_cheats">S\'estan baixant els trucs: %1$s de %2$s</string>
+    <string name="activity_amount">%1$s de %2$s</string>
+    <string name="activity_other">%1$s: %2$s</string>
+    <string name="activity_scan">S\'estan cercant jocs: %1$s</string>
+    <string name="activity_sync">S\'està sincronitzant amb Google Drive</string>
+    <string name="activity_artwork">S\'estan important les imatges</string>
+    <string name="notice_state_saved">Estat %1$s desat</string>
+    <string name="notice_state_loaded">Estat %1$s carregat</string>
+    <string name="notice_state_not_loaded">No es pot carregar l\'estat %1$s</string>
+    <string name="notice_autosave_loaded">Desament automàtic carregat</string>
+    <string name="notice_earlier_autosave_loaded">Desament automàtic anterior %1$s carregat</string>
+    <string name="notice_earlier_autosave_not_loaded">No es pot carregar el desament automàtic anterior %1$s</string>
+    <string name="notice_restarted">Joc reiniciat</string>
+    <string name="notice_sound_on">So activat</string>
+    <string name="notice_sound_off">So desactivat</string>
+    <string name="notice_connected">%1$s connectat</string>
+    <string name="notice_disconnected">%1$s desconnectat</string>
+    <string name="notice_player">Jugador %1$s</string>
+    <string name="notice_menu_shortcut">%1$s: Menú</string>
 </resources>

@@ -44,13 +44,14 @@ class CoreUpdaterImpl(
     override suspend fun downloadCores(
         context: Context,
         coreIDs: List<CoreID>,
+        onProgress: (done: Long, all: Long) -> Unit,
     ) {
         // NeoBandit: cores shipped inside the app (see lemuroid-included-cores) need no download.
         val includedLibraries = NativeLibraries.names(context)
         val coresToDownload = coreIDs.filter { it.libretroFileName !in includedLibraries }
 
         val installManager = SplitInstallManagerFactory.create(context)
-        val installSession = installCores(installManager, coresToDownload, context)
+        val installSession = installCores(installManager, coresToDownload, context, onProgress)
 
         try {
             cancelPendingInstalls(installManager, installSession)
@@ -86,14 +87,24 @@ class CoreUpdaterImpl(
         installManager: SplitInstallManager,
         coreIDs: List<CoreID>,
         context: Context,
+        onProgress: (done: Long, all: Long) -> Unit,
     ): Int? {
+        // PPSSPP's own files come after what Google Play downloads.
+        val sharedPreferences = SharedPreferencesHelper.getSharedPreferences(context.applicationContext)
+        val withAssets =
+            coreIDs.any { !CoreID.getAssetManager(it).assetsReady(directoriesManager, sharedPreferences) }
+        val assets = if (withAssets) CoresRelease.PPSSPP_ASSETS_SIZE else 0L
+        var fromPlay = 0L
         val installSession = requestCoresInstall(installManager, coreIDs)
 
         // NeoBandit: a failed install is reported (it used to look like a success).
         if (installSession != null) {
             val status =
                 try {
-                    waitForCompletion(installSession, installManager)
+                    waitForCompletion(installSession, installManager) { done, all ->
+                        fromPlay = all
+                        onProgress(done, if (all > 0) all + assets else 0L)
+                    }
                 } catch (e: CancellationException) {
                     // Google Play would go on with it.
                     withContext(NonCancellable) { cancelPendingInstall(installManager, installSession) }
@@ -106,7 +117,7 @@ class CoreUpdaterImpl(
 
         // NeoBandit: also when the core was already installed (a failed or outdated download of its
         // files is retried), and a failure is reported.
-        installAssets(context, coreIDs)
+        installAssets(context, coreIDs) { onProgress(fromPlay + it.coerceAtMost(assets), fromPlay + assets) }
 
         return installSession
     }
@@ -120,6 +131,7 @@ class CoreUpdaterImpl(
     private suspend fun waitForCompletion(
         sessionId: Int,
         installManager: SplitInstallManager,
+        onProgress: (done: Long, all: Long) -> Unit,
     ): Int? {
         // Id 0: nothing needed installing (the modules were there already).
         if (sessionId == 0) return SplitInstallSessionStatus.INSTALLED
@@ -128,6 +140,7 @@ class CoreUpdaterImpl(
             while (true) {
                 val state = runCatching { installManager.requestSessionState(sessionId) }.getOrNull()
                 log("Session status for id $sessionId updated to $state")
+                state?.let { onProgress(it.bytesDownloaded(), it.totalBytesToDownload()) }
                 if (state != null && state.hasTerminalStatus) return@withTimeoutOrNull state.status()
                 // NeoBandit: Google Play asks the user to approve large downloads. The dialog needs a
                 // screen: it's shown on the one in front, or once the app is opened again.
@@ -179,6 +192,7 @@ class CoreUpdaterImpl(
     private suspend fun installAssets(
         context: Context,
         coreIDs: List<CoreID>,
+        onDownloaded: (Long) -> Unit,
     ) {
         val sharedPreferences = SharedPreferencesHelper.getSharedPreferences(context.applicationContext)
         // One core failing doesn't stop the others; the first error is reported at the end.
@@ -188,7 +202,7 @@ class CoreUpdaterImpl(
                 CoreID
                     .getAssetManager(
                         coreID,
-                    ).retrieveAssetsIfNeeded(api, directoriesManager, sharedPreferences)
+                    ).retrieveAssetsIfNeeded(api, directoriesManager, sharedPreferences, onDownloaded)
             }.onFailure { if (error == null) error = it }
         }
         error?.let { throw it }

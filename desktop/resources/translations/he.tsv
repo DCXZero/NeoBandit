@@ -321,7 +321,6 @@ Play %1	הפעלת %1
 Play the last game again	הפעלת המשחק האחרון שוב
 Close the game first: its saves are synced when it ends.	סגרו קודם את המשחק: השמירות שלו מסתנכרנות כשהוא מסתיים.
 Choose RetroArch's folder, or its thumbnails folder	בחרו את התיקייה של RetroArch, או את תיקיית התמונות הממוזערות שלו
-Importing artwork	מתבצע ייבוא תמונות
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	אין תמונות של RetroArch בתיקייה הזו. הן בתיקיית "thumbnails" של RetroArch.
 Imported 1 picture.	תמונה אחת יובאה.
 Imported %1 pictures.	%1 תמונות יובאו.
@@ -350,11 +349,9 @@ Games in a folder named after their system ("PSX", "Dreamcast") open without ask
 State slot %1	חריץ מצב %1
 This game has a single disc	למשחק הזה יש רק דיסק אחד
 This system has no fast-forward	למערכת הזו אין הרצה מהירה
-Sound on	הקול פועל
 Earlier autosave %1	שמירה אוטומטית קודמת %1
 Only for %1	רק עבור %1
 Looking for games: %1	מתבצע חיפוש משחקים: %1
-Syncing with Google Drive	מתבצע סנכרון עם Google Drive
 Downloading cheats: %1 of %2	מתבצעת הורדת צ'יטים: %1 מתוך %2
 Downloading covers: %1 of %2	מתבצעת הורדת עטיפות: %1 מתוך %2
 The game isn't answering. Close it without saving?	המשחק לא מגיב. לסגור אותו בלי לשמור?
@@ -365,7 +362,6 @@ The graphics card's driver stopped working, so the game was closed.\nIf it happe
 Saved state %1	מצב %1 נשמר
 Loaded earlier autosave %1	שמירה אוטומטית קודמת %1 נטענה
 Earlier autosave %1 can't be loaded	אי אפשר לטעון את השמירה האוטומטית הקודמת %1
-Loaded autosave	השמירה האוטומטית נטענה
 Loaded state %1	מצב %1 נטען
 State %1 can't be loaded	אי אפשר לטעון את מצב %1
 Screenshot saved	צילום המסך נשמר
@@ -375,7 +371,6 @@ This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may
 Graphics driver crashed\nThe game was reopened	מנהל ההתקן הגרפי קרס\nהמשחק נפתח מחדש
 Graphics driver crashed\nThe game goes on	מנהל ההתקן הגרפי קרס\nהמשחק ממשיך
 Paused	מושהה
-Sound off	הקול כבוי
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	לחצו על כפתור בבקר, או על מקש במקלדת, כדי לראות מי מהם זה. כמה מהם יכולים להיות אותו שחקן.
 Press a button on a gamepad to see which one it is. Several can be the same player.	לחצו על כפתור בבקר כדי לראות מי מהם זה. כמה מהם יכולים להיות אותו שחקן.
 Keyboards	מקלדות
@@ -388,7 +383,6 @@ Game save couldn't be written	לא ניתן היה לכתוב את שמירת ה
 Save and autosave don't match\nStarting from the save	שמירת המשחק והשמירה האוטומטית אינן תואמות\nמתחילים משמירת המשחק
 Autosave kept crashing\nLoading an older one	השמירה האוטומטית קרסה שוב ושוב\nנטענת ישנה יותר
 Autosave kept crashing\nStarting without it	השמירה האוטומטית קרסה שוב ושוב\nמתחילים בלעדיה
-Game restarted	המשחק הופעל מחדש
 Same as screen	כמו המסך
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	ללא הגבלה לא ממתין למסך: פחות השהיה, אבל התמונה עלולה להיקרע. גם ההרצה המהירה עוברת את 60. ייכנס לתוקף לאחר פתיחת המשחק מחדש.
 By position	לפי מיקום

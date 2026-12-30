@@ -5,6 +5,7 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -15,6 +16,9 @@ import androidx.core.content.ContextCompat
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.library.CoreUpdateBroadcastReceiver
 import com.swordfish.lemuroid.app.shared.library.LibraryIndexBroadcastReceiver
+import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor.Operation
+import com.swordfish.lemuroid.app.shared.library.WorkProgress
+import com.swordfish.lemuroid.app.shared.notices.AppNotices
 
 class NotificationsManager(
     private val applicationContext: Context,
@@ -52,53 +56,66 @@ class NotificationsManager(
     }
 
     /** NeoBandit: shown while "Import Saves from other Emulators" runs, like the ROMs scan. */
-    fun savesImportNotification(): Notification {
+    fun savesImportNotification(progress: WorkProgress.Progress? = null): Notification =
+        progressNotification(
+            R.string.saves_import_notification_title,
+            R.string.saves_import_notification_message,
+            progress,
+        ).build()
+
+    fun coversDownloadNotification(progress: WorkProgress.Progress? = null): Notification =
+        progressNotification(
+            R.string.covers_download_notification_title,
+            R.string.covers_download_notification_message,
+            progress,
+        ).build()
+
+    fun cheatsDownloadNotification(progress: WorkProgress.Progress? = null): Notification =
+        progressNotification(
+            R.string.cheats_download_notification_title,
+            R.string.cheats_download_notification_message,
+            progress,
+        ).build()
+
+    fun coversImportNotification(progress: WorkProgress.Progress? = null): Notification =
+        progressNotification(
+            R.string.covers_import_notification_title,
+            R.string.covers_import_notification_message,
+            progress,
+            // Its files aren't something to count for the user.
+            text = { WorkProgress.percentOf(it.part ?: 0f) },
+        ).build()
+
+    /** With how much is done instead of the message, once it's known. */
+    private fun progressNotification(
+        title: Int,
+        message: Int,
+        progress: WorkProgress.Progress?,
+        text: (WorkProgress.Progress) -> String = { WorkProgress.amountOf(applicationContext, it) },
+    ): NotificationCompat.Builder {
         createDefaultNotificationChannel()
+        val part = progress?.part
         return NotificationCompat
             .Builder(applicationContext, DEFAULT_CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_lemuroid_tiny)
-            .setContentTitle(applicationContext.getString(R.string.saves_import_notification_title))
-            .setContentText(applicationContext.getString(R.string.saves_import_notification_message))
-            .setProgress(100, 0, true)
+            .setContentTitle(applicationContext.getString(title))
+            .setContentText(if (part != null) text(progress) else applicationContext.getString(message))
+            .setProgress(PROGRESS_MAX, ((part ?: 0f) * PROGRESS_MAX).toInt(), part == null)
+            .setOnlyAlertOnce(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)
-            .build()
     }
 
-    fun coversDownloadNotification(): Notification {
-        createDefaultNotificationChannel()
-        return NotificationCompat
-            .Builder(applicationContext, DEFAULT_CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_lemuroid_tiny)
-            .setContentTitle(applicationContext.getString(R.string.covers_download_notification_title))
-            .setContentText(applicationContext.getString(R.string.covers_download_notification_message))
-            .setProgress(100, 0, true)
-            .setPriority(NotificationCompat.PRIORITY_LOW)
-            .build()
-    }
-
-    fun cheatsDownloadNotification(): Notification {
-        createDefaultNotificationChannel()
-        return NotificationCompat
-            .Builder(applicationContext, DEFAULT_CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_lemuroid_tiny)
-            .setContentTitle(applicationContext.getString(R.string.cheats_download_notification_title))
-            .setContentText(applicationContext.getString(R.string.cheats_download_notification_message))
-            .setProgress(100, 0, true)
-            .setPriority(NotificationCompat.PRIORITY_LOW)
-            .build()
-    }
-
-    fun coversImportNotification(): Notification {
-        createDefaultNotificationChannel()
-        return NotificationCompat
-            .Builder(applicationContext, DEFAULT_CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_lemuroid_tiny)
-            .setContentTitle(applicationContext.getString(R.string.covers_import_notification_title))
-            .setContentText(applicationContext.getString(R.string.covers_import_notification_message))
-            .setProgress(100, 0, true)
-            .setPriority(NotificationCompat.PRIORITY_LOW)
-            .build()
-    }
+    private fun cancelAction(receiver: Class<out BroadcastReceiver>) =
+        NotificationCompat.Action(
+            null,
+            applicationContext.getString(R.string.cancel),
+            PendingIntent.getBroadcast(
+                applicationContext,
+                0,
+                Intent(applicationContext, receiver),
+                PendingIntent.FLAG_IMMUTABLE,
+            ),
+        )
 
     /**
      * NeoBandit: a notification left after a scan or import finishes, with its results. Tapping it
@@ -108,7 +125,11 @@ class NotificationsManager(
         id: Int,
         title: String,
         message: String,
+        problem: Boolean = false,
+        /** What the app itself shows, when it's on the screen (on TV that's all there is). */
+        inApp: String = message,
     ) {
+        AppNotices.showInApp(inApp, problem)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(applicationContext, Manifest.permission.POST_NOTIFICATIONS) !=
             PackageManager.PERMISSION_GRANTED
@@ -136,88 +157,29 @@ class NotificationsManager(
         NotificationManagerCompat.from(applicationContext).notify(id, notification)
     }
 
-    fun libraryIndexingNotification(): Notification {
-        createDefaultNotificationChannel()
+    fun libraryIndexingNotification(progress: WorkProgress.Progress? = null): Notification =
+        progressNotification(
+            R.string.library_index_notification_title,
+            R.string.library_index_notification_message,
+            progress,
+            text = { WorkProgress.textOf(applicationContext, Operation.LIBRARY_INDEX, it) },
+        ).addAction(cancelAction(LibraryIndexBroadcastReceiver::class.java)).build()
 
-        val broadcastIntent = Intent(applicationContext, LibraryIndexBroadcastReceiver::class.java)
-        val broadcastPendingIntent: PendingIntent =
-            PendingIntent.getBroadcast(
-                applicationContext,
-                0,
-                broadcastIntent,
-                PendingIntent.FLAG_IMMUTABLE,
-            )
+    fun installingCoresNotification(progress: WorkProgress.Progress? = null): Notification =
+        progressNotification(
+            com.swordfish.lemuroid.ext.R.string.installing_core_notification_title,
+            com.swordfish.lemuroid.ext.R.string.installing_core_notification_message,
+            progress,
+        ).addAction(cancelAction(CoreUpdateBroadcastReceiver::class.java)).build()
 
-        val builder =
-            NotificationCompat
-                .Builder(applicationContext, DEFAULT_CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_lemuroid_tiny)
-                .setContentTitle(applicationContext.getString(R.string.library_index_notification_title))
-                .setContentText(applicationContext.getString(R.string.library_index_notification_message))
-                .setProgress(100, 0, true)
-                .setPriority(NotificationCompat.PRIORITY_LOW)
-                .addAction(
-                    NotificationCompat.Action(
-                        null,
-                        applicationContext.getString(R.string.cancel),
-                        broadcastPendingIntent,
-                    ),
-                )
-
-        return builder.build()
-    }
-
-    fun installingCoresNotification(): Notification {
-        createDefaultNotificationChannel()
-
-        val broadcastIntent = Intent(applicationContext, CoreUpdateBroadcastReceiver::class.java)
-        val broadcastPendingIntent: PendingIntent =
-            PendingIntent.getBroadcast(
-                applicationContext,
-                0,
-                broadcastIntent,
-                PendingIntent.FLAG_IMMUTABLE,
-            )
-
-        val builder =
-            NotificationCompat
-                .Builder(applicationContext, DEFAULT_CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_lemuroid_tiny)
-                .setContentTitle(
-                    applicationContext.getString(
-                        com.swordfish.lemuroid.ext.R.string.installing_core_notification_title,
-                    ),
-                ).setContentText(
-                    applicationContext.getString(
-                        com.swordfish.lemuroid.ext.R.string.installing_core_notification_message,
-                    ),
-                ).setProgress(100, 0, true)
-                .setPriority(NotificationCompat.PRIORITY_LOW)
-                .addAction(
-                    NotificationCompat.Action(
-                        null,
-                        applicationContext.getString(R.string.cancel),
-                        broadcastPendingIntent,
-                    ),
-                )
-
-        return builder.build()
-    }
-
-    fun saveSyncNotification(): Notification {
-        createDefaultNotificationChannel()
-
-        val builder =
-            NotificationCompat
-                .Builder(applicationContext, DEFAULT_CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_lemuroid_tiny)
-                .setContentTitle(applicationContext.getString(R.string.save_sync_notification_title))
-                .setContentText(applicationContext.getString(R.string.save_sync_notification_message))
-                .setProgress(100, 0, true)
-                .setPriority(NotificationCompat.PRIORITY_LOW)
-
-        return builder.build()
-    }
+    fun saveSyncNotification(progress: WorkProgress.Progress? = null): Notification =
+        progressNotification(
+            R.string.save_sync_notification_title,
+            R.string.save_sync_notification_message,
+            progress,
+            // Its files aren't something to count for the user.
+            text = { WorkProgress.percentOf(it.part ?: 0f) },
+        ).build()
 
     /** Results stay visible in the status bar (the progress channel is the quietest kind), without sound. */
     private fun createResultsNotificationChannel() {
@@ -247,6 +209,8 @@ class NotificationsManager(
         const val EXTRA_FROM_NOTIFICATION = "from_notification"
         const val DEFAULT_CHANNEL_ID = "DEFAULT_CHANNEL_ID"
         const val RESULTS_CHANNEL_ID = "RESULTS_CHANNEL_ID"
+
+        private const val PROGRESS_MAX = 1000
 
         const val LIBRARY_INDEXING_NOTIFICATION_ID = 1
         const val SAVE_SYNC_NOTIFICATION_ID = 2

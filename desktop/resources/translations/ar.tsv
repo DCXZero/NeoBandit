@@ -321,7 +321,6 @@ Play %1	العب %1
 Play the last game again	شغّل آخر لعبة مجددًا
 Close the game first: its saves are synced when it ends.	أغلق اللعبة أولًا: يُزامن حفظها عند انتهائها.
 Choose RetroArch's folder, or its thumbnails folder	اختر مجلد RetroArch، أو مجلد صوره المصغرة
-Importing artwork	جارٍ استيراد الصور
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	لا توجد صور RetroArch في هذا المجلد. هي في مجلد "thumbnails" الخاص بـ RetroArch.
 Imported 1 picture.	استُوردت صورة واحدة.
 Imported %1 pictures.	الصور المستوردة: %1.
@@ -350,11 +349,9 @@ Games in a folder named after their system ("PSX", "Dreamcast") open without ask
 State slot %1	خانة الحالة %1
 This game has a single disc	لهذه اللعبة قرص واحد فقط
 This system has no fast-forward	هذا النظام لا يدعم التسريع
-Sound on	الصوت يعمل
 Earlier autosave %1	الحفظ التلقائي السابق %1
 Only for %1	لـ %1 فقط
 Looking for games: %1	جارٍ البحث عن الألعاب: %1
-Syncing with Google Drive	جارٍ المزامنة مع Google Drive
 Downloading cheats: %1 of %2	جارٍ تنزيل أكواد الغش: %1 من %2
 Downloading covers: %1 of %2	جارٍ تنزيل الأغلفة: %1 من %2
 The game isn't answering. Close it without saving?	اللعبة لا تستجيب. إغلاقها دون حفظ؟
@@ -365,7 +362,6 @@ The graphics card's driver stopped working, so the game was closed.\nIf it happe
 Saved state %1	حُفظت الحالة %1
 Loaded earlier autosave %1	حُمّل الحفظ التلقائي السابق %1
 Earlier autosave %1 can't be loaded	لا يمكن تحميل الحفظ التلقائي السابق %1
-Loaded autosave	حُمّل الحفظ التلقائي
 Loaded state %1	حُمّلت الحالة %1
 State %1 can't be loaded	لا يمكن تحميل الحالة %1
 Screenshot saved	حُفظت لقطة الشاشة
@@ -375,7 +371,6 @@ This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may
 Graphics driver crashed\nThe game was reopened	تعطل برنامج تشغيل الرسومات\nأُعيد فتح اللعبة
 Graphics driver crashed\nThe game goes on	تعطل برنامج تشغيل الرسومات\nاللعبة مستمرة
 Paused	متوقفة مؤقتًا
-Sound off	الصوت متوقف
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	اضغط زرًا في يد تحكم، أو مفتاحًا في لوحة مفاتيح، لترى أيها هي. يمكن لعدة أجهزة أن تكون اللاعب نفسه.
 Press a button on a gamepad to see which one it is. Several can be the same player.	اضغط زرًا في يد تحكم لترى أيها هي. يمكن لعدة أيدٍ أن تكون اللاعب نفسه.
 Keyboards	لوحات المفاتيح
@@ -388,7 +383,6 @@ Game save couldn't be written	تعذرت كتابة حفظ اللعبة
 Save and autosave don't match\nStarting from the save	حفظ اللعبة لا يطابق الحفظ التلقائي\nيبدأ من حفظ اللعبة
 Autosave kept crashing\nLoading an older one	استمر تعطل الحفظ التلقائي\nيُحمّل حفظ أقدم
 Autosave kept crashing\nStarting without it	استمر تعطل الحفظ التلقائي\nيبدأ بدونه
-Game restarted	أُعيد تشغيل اللعبة
 Same as screen	مثل الشاشة
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	«بلا حد» لا ينتظر الشاشة: تأخير أقل، لكن الصورة قد تتقطع. التسريع يتجاوز 60 أيضًا. يُطبَّق بعد إعادة فتح اللعبة.
 By position	حسب الموضع

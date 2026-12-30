@@ -219,7 +219,6 @@
     <string name="game_menu_center_tilt">Sentreer kanteling</string>
     <string name="game_menu_center_tilt_description">Hou die toestel soos jy speel en tik dan. Die speletjie gaan voort met daardie posisie as die middel.</string>
     <string name="game_loading_preparing_game">Berei speletjie voor…</string>
-    <string name="game_toast_settings_button_using_gamepad">Beheerder gekoppel\n%1$s: Kieslys</string>
     <string name="game_toast_load_state_failed">Kan nie hierdie toestand laai nie</string>
     <string name="game_toast_quick_save_loaded">Toestand gelaai</string>
     <string name="game_toast_quick_save_saved">Toestand gestoor</string>
@@ -540,4 +539,25 @@
     <string name="setup_games_title">Kies jou speletjiegids</string>
     <string name="setup_microphone">Mikrofoon</string>
     <string name="setup_next">Volgende</string>
+
+    <string name="activity_covers">Laai tans omslae af: %1$s van %2$s</string>
+    <string name="activity_cheats">Laai tans kodes af: %1$s van %2$s</string>
+    <string name="activity_amount">%1$s van %2$s</string>
+    <string name="activity_other">%1$s: %2$s</string>
+    <string name="activity_scan">Soek tans speletjies: %1$s</string>
+    <string name="activity_sync">Sinkroniseer tans met Google Drive</string>
+    <string name="activity_artwork">Voer tans prente in</string>
+    <string name="notice_state_saved">Toestand %1$s gestoor</string>
+    <string name="notice_state_loaded">Toestand %1$s gelaai</string>
+    <string name="notice_state_not_loaded">Toestand %1$s kan nie gelaai word nie</string>
+    <string name="notice_autosave_loaded">Outostoor gelaai</string>
+    <string name="notice_earlier_autosave_loaded">Vroeëre outostoor %1$s gelaai</string>
+    <string name="notice_earlier_autosave_not_loaded">Vroeëre outostoor %1$s kan nie gelaai word nie</string>
+    <string name="notice_restarted">Speletjie oorbegin</string>
+    <string name="notice_sound_on">Klank aan</string>
+    <string name="notice_sound_off">Klank af</string>
+    <string name="notice_connected">%1$s gekoppel</string>
+    <string name="notice_disconnected">%1$s ontkoppel</string>
+    <string name="notice_player">Speler %1$s</string>
+    <string name="notice_menu_shortcut">%1$s: Kieslys</string>
 </resources>

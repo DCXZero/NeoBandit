@@ -126,15 +126,10 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     createMenus();
     createToolbar();
     statusBar()->setSizeGripEnabled(false);
-    activity = new QWidget;
-    auto* activityLayout = new QHBoxLayout(activity);
-    activityLayout->setContentsMargins(0, 0, 12, 0);
-    activityLayout->setSpacing(10);
-    activityLayout->addStretch();
-    activityLayout->addWidget(new QLabel);
-    activityLayout->addWidget(new LoadingBar);
+    activity = new ActivityView;
     statusBar()->addPermanentWidget(activity);
-    activity->hide();
+    // The games don't move when it comes.
+    statusBar()->setMinimumHeight(activity->sizeHint().height() + 6);
     loading = new LoadingVeil(this);
 
     bigScreen = std::make_unique<BigScreen>(*this);
@@ -236,7 +231,12 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         }
         updateEmptyText();
     });
-    connect(&library, &Library::scanProgress, this, [this](int found) { gamesFound = found; showActivity(); });
+    connect(&library, &Library::scanProgress, this, [this](int found, int done, int all) {
+        gamesFound = found;
+        filesScanned = done;
+        filesToScan = all;
+        showActivity();
+    });
     connect(&library, &Library::scanFinished, this, [this](const QString& problem) {
         const auto count = library.games().size();
         showActivity();
@@ -909,11 +909,11 @@ void MainWindow::waitForScan() {
     if (!library.scanning()) return;
     QEventLoop loop;
     connect(&library, &Library::scanFinished, &loop, &QEventLoop::quit);
-    waitIn(loop, tl("Looking for games..."));
+    waitIn(loop, tl("Looking for games..."), true);
 }
 
-/** Until [loop] ends. */
-void MainWindow::waitIn(QEventLoop& loop, const QString& text) {
+/** Until [loop] ends. [counts]: how much of it is done is that of showActivity(). */
+void MainWindow::waitIn(QEventLoop& loop, const QString& text, bool counts) {
     auto* front = QApplication::activeWindow();
     WaitDialog waiting(text, QString(), front != nullptr ? front : this);
     waiting.setWindowTitle(NAME);
@@ -921,7 +921,11 @@ void MainWindow::waitIn(QEventLoop& loop, const QString& text) {
     waiting.setWindowFlags(Qt::Dialog | Qt::CustomizeWindowHint | Qt::WindowTitleHint);
     // Over the window's UI, one that keeps the rest from being used meanwhile.
     if (!bigScreen->isOn()) waiting.show();
-    else bigScreen->wait(text, QString(), {});
+    else bigScreen->wait(text, QString(), {}, counts);
+    if (counts) {
+        connect(this, &MainWindow::activityChanged, &waiting, [&waiting](const QString&, int done, int all) { waiting.setDone(done, all); });
+        waiting.setDone(activity->done(), activity->all());
+    }
     loop.exec();
     bigScreen->endWait();
 }
@@ -1095,11 +1099,12 @@ void MainWindow::waitForDrive(const catalog::GameSystem* system, const QString& 
     if (bigScreen->isOn()) {
         // Its own is instead of this one.
         waiting.reset();
-        bigScreen->wait(message, text("skip"), skip);
+        bigScreen->wait(message, text("skip"), skip, true);
     }
     QEventLoop loop;
     connect(&drive, &Drive::finished, &loop, &QEventLoop::quit);
     connect(&waiting, &WaitDialog::canceled, this, skip);
+    connect(this, &MainWindow::activityChanged, &waiting, [&waiting](const QString&, int done, int all) { waiting.setDone(done, all); });
     // The one that is running may be long. If it's sending what was played, it only has to end.
     const bool sending = unsynced && system == unsyncedSystem;
     if (drive.syncing() && !sending) {
@@ -1996,37 +2001,34 @@ void MainWindow::updatePlay() {
 }
 
 void MainWindow::showActivity() {
-    const bool busy = updateAsked || library.scanning() || drive.syncing() || coversImport || coversDone < coversAll || cheatsDone < cheatsAll;
-    auto* text = activity->findChild<QLabel*>();
-    auto* bar = activity->findChild<LoadingBar*>();
-    const bool scanning = library.scanning();
+    QString text;
+    int done = 0, all = 0;
     if (updateAsked) {
-        text->setText(app::text("update_checking"));
-        bar->setRange(0, 0);
-    } else if (scanning) {
-        text->setText(gamesFound > 0 ? tl("Looking for games: %1").arg(gamesFound) : tl("Looking for games"));
-        // It isn't known how many there are.
-        bar->setRange(0, 0);
+        text = app::text("update_checking");
+    } else if (library.scanning()) {
+        text = gamesFound > 0 ? tl("Looking for games: %1").arg(gamesFound) : tl("Looking for games");
+        done = filesScanned;
+        all = filesToScan;
     } else if (drive.syncing()) {
-        text->setText(tl("Syncing with Google Drive"));
-        bar->setRange(0, driveAll);
-        bar->setValue(driveDone);
+        text = tl("Syncing with Google Drive");
+        done = driveDone;
+        all = driveAll;
     } else if (coversImport) {
-        text->setText(tl("Importing artwork..."));
-        bar->setRange(0, coversToImport);
-        bar->setValue(coversImported);
+        text = tl("Importing artwork...");
+        done = coversImported;
+        all = coversToImport;
     } else if (cheatsDone < cheatsAll) {
-        text->setText(tl("Downloading cheats: %1 of %2").arg(cheatsDone).arg(cheatsAll));
-        bar->setRange(0, cheatsAll);
-        bar->setValue(cheatsDone);
-    } else {
-        text->setText(tl("Downloading covers: %1 of %2").arg(coversDone).arg(coversAll));
-        bar->setRange(0, std::max(1, coversAll));
-        bar->setValue(coversDone);
+        text = tl("Downloading cheats: %1 of %2").arg(cheatsDone).arg(cheatsAll);
+        done = cheatsDone;
+        all = cheatsAll;
+    } else if (coversDone < coversAll) {
+        text = tl("Downloading covers: %1 of %2").arg(coversDone).arg(coversAll);
+        done = coversDone;
+        all = coversAll;
     }
-    activity->setVisible(busy);
-    bigScreen->setActivity(busy ? text->text() : QString(), bar->value(), bar->maximum());
-    emit activityChanged(busy ? text->text() : QString(), bar->value(), bar->maximum());
+    activity->setActivity(text, done, all);
+    bigScreen->setActivity(text, done, all);
+    emit activityChanged(text, done, all);
 }
 
 void MainWindow::nextFilter() {

@@ -58,17 +58,21 @@ class InputDeviceManager(
     private fun <T> combineToMap(flows: List<Flow<Pair<InputDevice, T>>>): Flow<Map<InputDevice, T>> =
         if (flows.isEmpty()) flowOf(emptyMap()) else combine(flows) { it.toMap() }
 
-    fun getGamePadsPortMapperObservable(): Flow<(InputDevice?) -> Int?> {
-        return getEnabledInputsObservable().map { gamePads ->
-            // NeoBandit: a TV remote always plays as player 1 and takes no controller's place.
-            val (remotes, others) = gamePads.partition { it.getLemuroidInputDevice() is LemuroidInputDeviceRemote }
-            val portMappings =
-                others
-                    .mapIndexed { index, inputDevice -> inputDevice.id to index }
-                    .toMap() + remotes.associate { it.id to 0 }
-            return@map { inputDevice -> portMappings[inputDevice?.id] }
-        }
+    fun getGamePadsPortMapperObservable(): Flow<(InputDevice?) -> Int?> =
+        getEnabledInputsObservable().map { portsOf(it) }
+
+    /** Which player each of [gamePads] is, from 0. */
+    fun portsOf(gamePads: List<InputDevice>): (InputDevice?) -> Int? {
+        // NeoBandit: a TV remote always plays as player 1 and takes no controller's place.
+        val (remotes, others) = gamePads.partition { isRemote(it) }
+        val portMappings =
+            others
+                .mapIndexed { index, inputDevice -> inputDevice.id to index }
+                .toMap() + remotes.associate { it.id to 0 }
+        return { inputDevice -> portMappings[inputDevice?.id] }
     }
+
+    fun isRemote(inputDevice: InputDevice) = inputDevice.getLemuroidInputDevice() is LemuroidInputDeviceRemote
 
     private fun getBindingsFlow(inputDevice: InputDevice): Flow<Map<InputKey, RetroKey>> =
         flowSharedPreferences

@@ -321,7 +321,6 @@ Play %1	Pelaa: %1
 Play the last game again	Pelaa viimeisintä peliä uudelleen
 Close the game first: its saves are synced when it ends.	Sulje ensin peli: sen tallennukset synkronoidaan, kun se päättyy.
 Choose RetroArch's folder, or its thumbnails folder	Valitse RetroArchin kansio tai sen pikkukuvakansio
-Importing artwork	Tuodaan kuvia
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	Kansiossa ei ole RetroArchin kuvia. Ne ovat RetroArchin kansiossa ”thumbnails”.
 Imported 1 picture.	1 kuva tuotu.
 Imported %1 pictures.	%1 kuvaa tuotu.
@@ -350,11 +349,9 @@ Games in a folder named after their system ("PSX", "Dreamcast") open without ask
 State slot %1	Tilapaikka %1
 This game has a single disc	Tällä pelillä on vain yksi levy
 This system has no fast-forward	Tätä järjestelmää ei voi pikakelata
-Sound on	Ääni päällä
 Earlier autosave %1	Aiempi automaattitallennus %1
 Only for %1	Vain: %1
 Looking for games: %1	Etsitään pelejä: %1
-Syncing with Google Drive	Synkronoidaan Google Driven kanssa
 Downloading cheats: %1 of %2	Ladataan huijauskoodeja: %1/%2
 Downloading covers: %1 of %2	Ladataan kansikuvia: %1/%2
 The game isn't answering. Close it without saving?	Peli ei vastaa. Suljetaanko se tallentamatta?
@@ -365,7 +362,6 @@ The graphics card's driver stopped working, so the game was closed.\nIf it happe
 Saved state %1	Tila %1 tallennettu
 Loaded earlier autosave %1	Aiempi automaattitallennus %1 ladattu
 Earlier autosave %1 can't be loaded	Aiempaa automaattitallennusta %1 ei voi ladata
-Loaded autosave	Automaattitallennus ladattu
 Loaded state %1	Tila %1 ladattu
 State %1 can't be loaded	Tilaa %1 ei voi ladata
 Screenshot saved	Kuvakaappaus tallennettu
@@ -375,7 +371,6 @@ This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may
 Graphics driver crashed\nThe game was reopened	Näytönohjaimen ajuri kaatui\nPeli avattiin uudelleen
 Graphics driver crashed\nThe game goes on	Näytönohjaimen ajuri kaatui\nPeli jatkuu
 Paused	Tauolla
-Sound off	Ääni pois
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Paina ohjaimen painiketta tai näppäimistön näppäintä nähdäksesi, mikä se on. Useampi voi olla sama pelaaja.
 Press a button on a gamepad to see which one it is. Several can be the same player.	Paina ohjaimen painiketta nähdäksesi, mikä se on. Useampi voi olla sama pelaaja.
 Keyboards	Näppäimistöt
@@ -388,7 +383,6 @@ Game save couldn't be written	Pelin tallennusta ei voitu kirjoittaa
 Save and autosave don't match\nStarting from the save	Tallennus ja automaattitallennus eivät täsmää\nAloitetaan tallennuksesta
 Autosave kept crashing\nLoading an older one	Automaattitallennus kaatui toistuvasti\nLadataan vanhempi
 Autosave kept crashing\nStarting without it	Automaattitallennus kaatui toistuvasti\nAloitetaan ilman sitä
-Game restarted	Peli käynnistetty uudelleen
 Same as screen	Sama kuin näyttö
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Rajoittamaton ei odota näyttöä: vähemmän viivettä, mutta kuva voi repeillä. Myös pikakelaus ylittää 60. Tulee voimaan, kun peli avataan uudelleen.
 By position	Sijainnin mukaan

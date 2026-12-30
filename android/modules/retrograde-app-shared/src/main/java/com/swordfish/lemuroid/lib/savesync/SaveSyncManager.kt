@@ -18,7 +18,10 @@ abstract class SaveSyncManager {
 
     abstract fun getConfigInfo(): String
 
-    abstract suspend fun sync(cores: Set<CoreID>)
+    abstract suspend fun sync(
+        cores: Set<CoreID>,
+        onProgress: (done: Int, all: Int) -> Unit = { _, _ -> },
+    )
 
     abstract fun computeSavesSpace(): String
 

@@ -3,6 +3,7 @@ package com.swordfish.lemuroid.lib.core.assetsmanager
 import android.content.SharedPreferences
 import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.lib.core.CoresRelease
+import com.swordfish.lemuroid.lib.core.DownloadedZip
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import kotlinx.coroutines.Dispatchers
@@ -12,7 +13,6 @@ import kotlinx.coroutines.withContext
 import retrofit2.Response
 import timber.log.Timber
 import java.io.File
-import java.util.zip.ZipInputStream
 
 class PPSSPPAssetsManager : CoreID.AssetsManager {
     override suspend fun clearAssets(directoriesManager: DirectoriesManager) {
@@ -23,6 +23,7 @@ class PPSSPPAssetsManager : CoreID.AssetsManager {
         coreUpdaterApi: CoreUpdater.CoreManagerApi,
         directoriesManager: DirectoriesManager,
         sharedPreferences: SharedPreferences,
+        onDownloaded: (Long) -> Unit,
     ) {
         if (!updatedRequested(directoriesManager, sharedPreferences)) {
             return
@@ -30,7 +31,7 @@ class PPSSPPAssetsManager : CoreID.AssetsManager {
 
         try {
             val response = coreUpdaterApi.downloadZip(CoresRelease.PPSSPP_ASSETS_URL)
-            handleSuccess(directoriesManager, response, sharedPreferences)
+            handleSuccess(directoriesManager, response, sharedPreferences, onDownloaded)
         } catch (e: Throwable) {
             // NeoBandit: nothing half-extracted is kept, and the error is reported (the core then
             // counts as not installed, so the next launch tries again).
@@ -46,8 +47,9 @@ class PPSSPPAssetsManager : CoreID.AssetsManager {
 
     private suspend fun handleSuccess(
         directoriesManager: DirectoriesManager,
-        response: Response<ZipInputStream>,
+        response: Response<DownloadedZip>,
         sharedPreferences: SharedPreferences,
+        onDownloaded: (Long) -> Unit,
     ) {
         val zip = response.body() ?: throw java.io.IOException("Empty response for the PPSSPP files")
         val coreAssetsDirectory = getAssetsDirectory(directoriesManager)
@@ -59,6 +61,7 @@ class PPSSPPAssetsManager : CoreID.AssetsManager {
             while (true) {
                 // It can be cancelled.
                 currentCoroutineContext().ensureActive()
+                onDownloaded(zipInputStream.downloaded)
                 val entry = zipInputStream.nextEntry ?: break
                 // libretro's PPSSPP.zip keeps everything inside a "PPSSPP/" folder.
                 val name = entry.name.removePrefix("$PPSSPP_ASSETS_FOLDER_NAME/")

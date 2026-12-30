@@ -87,7 +87,6 @@
     <string name="game_menu_center_tilt">倾斜居中</string>
     <string name="game_menu_center_tilt_description">按你玩游戏时的姿势拿好设备再点按。游戏继续后，该姿势即为中心。</string>
     <string name="game_loading_preparing_game">正在准备游戏…</string>
-    <string name="game_toast_settings_button_using_gamepad">手柄已连接\n%1$s: 菜单</string>
     <string name="game_toast_load_state_failed">无法加载此状态</string>
     <string name="game_toast_quick_save_loaded">状态已读取</string>
     <string name="game_toast_quick_save_saved">状态已保存</string>
@@ -553,4 +552,25 @@
     <string name="setup_games_title">选择你的游戏文件夹</string>
     <string name="setup_microphone">麦克风</string>
     <string name="setup_next">下一个</string>
+
+    <string name="activity_covers">正在下载封面：%1$s/%2$s</string>
+    <string name="activity_cheats">正在下载金手指：%1$s/%2$s</string>
+    <string name="activity_amount">%1$s/%2$s</string>
+    <string name="activity_other">%1$s：%2$s</string>
+    <string name="activity_scan">正在查找游戏：%1$s</string>
+    <string name="activity_sync">正在与 Google 云端硬盘同步</string>
+    <string name="activity_artwork">正在导入图片</string>
+    <string name="notice_state_saved">状态 %1$s 已保存</string>
+    <string name="notice_state_loaded">状态 %1$s 已读取</string>
+    <string name="notice_state_not_loaded">无法读取状态 %1$s</string>
+    <string name="notice_autosave_loaded">自动存档已读取</string>
+    <string name="notice_earlier_autosave_loaded">较早的自动存档 %1$s 已读取</string>
+    <string name="notice_earlier_autosave_not_loaded">无法读取较早的自动存档 %1$s</string>
+    <string name="notice_restarted">游戏已重新启动</string>
+    <string name="notice_sound_on">声音已开启</string>
+    <string name="notice_sound_off">声音已关闭</string>
+    <string name="notice_connected">%1$s 已连接</string>
+    <string name="notice_disconnected">%1$s 已断开</string>
+    <string name="notice_player">玩家 %1$s</string>
+    <string name="notice_menu_shortcut">%1$s: 菜单</string>
 </resources>

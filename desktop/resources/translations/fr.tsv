@@ -321,7 +321,6 @@ Play %1	Jouer à %1
 Play the last game again	Rejouer au dernier jeu
 Close the game first: its saves are synced when it ends.	Fermez d'abord le jeu : ses sauvegardes sont synchronisées quand il se termine.
 Choose RetroArch's folder, or its thumbnails folder	Choisissez le dossier de RetroArch, ou son dossier de miniatures
-Importing artwork	Importation des illustrations
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	Il n'y a pas d'illustrations de RetroArch dans ce dossier. Elles sont dans le dossier « thumbnails » de RetroArch.
 Imported 1 picture.	1 image importée.
 Imported %1 pictures.	%1 images importées.
@@ -350,11 +349,9 @@ Games in a folder named after their system ("PSX", "Dreamcast") open without ask
 State slot %1	Emplacement d'état %1
 This game has a single disc	Ce jeu n'a qu'un seul disque
 This system has no fast-forward	Ce système n'a pas d'avance rapide
-Sound on	Son activé
 Earlier autosave %1	Sauvegarde auto précédente %1
 Only for %1	Seulement pour %1
 Looking for games: %1	Recherche de jeux : %1
-Syncing with Google Drive	Synchronisation avec Google Drive
 Downloading cheats: %1 of %2	Téléchargement des codes : %1 sur %2
 Downloading covers: %1 of %2	Téléchargement des jaquettes : %1 sur %2
 The game isn't answering. Close it without saving?	Le jeu ne répond pas. Le fermer sans sauvegarder ?
@@ -365,7 +362,6 @@ The graphics card's driver stopped working, so the game was closed.\nIf it happe
 Saved state %1	État %1 sauvegardé
 Loaded earlier autosave %1	Sauvegarde auto précédente %1 chargée
 Earlier autosave %1 can't be loaded	La sauvegarde auto précédente %1 ne peut pas être chargée
-Loaded autosave	Sauvegarde auto chargée
 Loaded state %1	État %1 chargé
 State %1 can't be loaded	L'état %1 ne peut pas être chargé
 Screenshot saved	Capture enregistrée
@@ -375,7 +371,6 @@ This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may
 Graphics driver crashed\nThe game was reopened	Le pilote graphique a planté\nLe jeu a été rouvert
 Graphics driver crashed\nThe game goes on	Le pilote graphique a planté\nLe jeu continue
 Paused	En pause
-Sound off	Son coupé
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Appuyez sur un bouton de manette, ou une touche de clavier, pour voir laquelle c'est. Plusieurs peuvent être le même joueur.
 Press a button on a gamepad to see which one it is. Several can be the same player.	Appuyez sur un bouton de manette pour voir laquelle c'est. Plusieurs peuvent être le même joueur.
 Keyboards	Claviers
@@ -388,7 +383,6 @@ Game save couldn't be written	La sauvegarde du jeu n'a pas pu être écrite
 Save and autosave don't match\nStarting from the save	La sauvegarde et la sauvegarde auto ne correspondent pas\nDémarrage depuis la sauvegarde
 Autosave kept crashing\nLoading an older one	La sauvegarde auto plantait sans cesse\nChargement d'une plus ancienne
 Autosave kept crashing\nStarting without it	La sauvegarde auto plantait sans cesse\nDémarrage sans elle
-Game restarted	Jeu redémarré
 Same as screen	Comme l'écran
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Illimité n'attend pas l'écran : moins de délai, mais l'image peut se déchirer. L'avance rapide dépasse aussi 60. S'applique après avoir rouvert le jeu.
 By position	Par position

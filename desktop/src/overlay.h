@@ -28,8 +28,8 @@ public:
         draw(graphics, {.icon = {}, .text = std::to_string(amount)}, Place::Everywhere, width, height);
     }
 
-    /** [opacity]: from 0 to 1. [past]: how far from the edge, for one that comes after others. Returns where the next one goes. */
-    int draw(Graphics& graphics, const Notice& notice, Place place, int width, int height, float opacity = 1, int past = 0);
+    /** [opacity]: from 0 to 1. [past]: how far from the edge, for one that comes after others. [left]: how far from the left edge, for BottomLeft. Returns where the next one goes. */
+    int draw(Graphics& graphics, const Notice& notice, Place place, int width, int height, float opacity = 1, int past = 0, int left = 0);
     /** Before the graphics it was drawn with are gone. */
     void forget() { picture.reset(); }
 

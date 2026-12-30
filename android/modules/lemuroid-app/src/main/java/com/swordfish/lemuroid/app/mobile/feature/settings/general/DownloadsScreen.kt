@@ -2,7 +2,6 @@ package com.swordfish.lemuroid.app.mobile.feature.settings.general
 
 import android.content.Context
 import android.text.format.Formatter
-import android.widget.Toast
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -37,6 +36,7 @@ import com.swordfish.lemuroid.app.shared.covers.CoversDownloadWork
 import com.swordfish.lemuroid.app.shared.library.DownloadSettings
 import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
 import com.swordfish.lemuroid.app.shared.loading.LoadingAnimation
+import com.swordfish.lemuroid.app.shared.notices.AppNotices
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
@@ -183,7 +183,7 @@ fun DownloadsScreen(
     val start = {
         started = true
         downloads.start(selectedCores.toList(), covers, cheats, wifiOnly)
-        Toast.makeText(context, R.string.downloads_started, Toast.LENGTH_LONG).show()
+        AppNotices.show(context, R.string.downloads_started)
         onStarted()
     }
     val canStart = !started && (covers || cheats || selectedCores.isNotEmpty())

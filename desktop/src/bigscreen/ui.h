@@ -121,7 +121,8 @@ public:
     /** [battery]: percent; -1: none. */
     void setStatus(const std::string& clock, int battery);
     /** What the app is busy with, below; empty: nothing. [done]: from 0 to 1; less: it isn't known. */
-    void setActivity(const std::string& text, float done);
+    /** [longest]: that its text and others get: it's as wide for all of them. */
+    void setActivity(const std::string& text, float done, std::vector<std::string> longest);
     void addLetters(std::vector<uint8_t> font);
 
     /** [depth]: how many pages back leads out; 0: the surface goes away. */
@@ -375,7 +376,7 @@ private:
     /** The loading animation (native/shared/src/loading): only its bar, or the raccoon over it, as wide as [box]. */
     /** [done]: as in setActivity(). */
     void drawLoadingBar(const Box& bar, float done = -1);
-    void drawLoading(const Box& box);
+    void drawLoading(const Box& box, float done = -1);
     void drawIcon(const std::string& name, const Box& box, Color color) { drawPicture("icon:" + name, box, color); }
     void outline(const Box& box, float round, float opacity = 1);
     /** Sets the page's places for this width. Returns its height. */
@@ -414,6 +415,7 @@ private:
     /** Of the loading animation, in seconds. */
     double loadingTime = 0;
     float activityDone = -1;
+    std::vector<std::string> activityLongest;
     /** The mouse or a finger was used after the buttons. */
     bool pointed = false;
 

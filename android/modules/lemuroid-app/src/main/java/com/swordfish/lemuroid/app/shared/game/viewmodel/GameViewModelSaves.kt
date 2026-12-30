@@ -18,6 +18,7 @@ import com.swordfish.lemuroid.lib.saves.StatesManager
 import com.swordfish.lemuroid.lib.saves.StatesPreviewManager
 import com.swordfish.lemuroid.lib.storage.NoStorageException
 import com.swordfish.libretrodroid.GLRetroView
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -119,6 +120,45 @@ class GameViewModelSaves(
         runCatching {
             takeScreenshotPreview(index)
         }
+        sideEffects.showMessage(
+            appContext.getString(R.string.notice_state_saved, (index + 1).toString()),
+            R.drawable.ic_menu_save,
+        )
+    }
+
+    /** What the player reads once the state of a slot is [loaded], or isn't. */
+    private fun tellLoaded(
+        index: Int,
+        loaded: Boolean,
+    ) {
+        val earlier = GameMenuHelper.autoSaveBackupIndex(index)
+        val text =
+            when {
+                index == GameMenuHelper.AUTOSAVE_SLOT -> {
+                    appContext.getString(
+                        if (loaded) R.string.notice_autosave_loaded else R.string.game_toast_autosave_failed,
+                    )
+                }
+
+                earlier != null -> {
+                    appContext.getString(
+                        if (loaded) {
+                            R.string.notice_earlier_autosave_loaded
+                        } else {
+                            R.string.notice_earlier_autosave_not_loaded
+                        },
+                        earlier.toString(),
+                    )
+                }
+
+                else -> {
+                    appContext.getString(
+                        if (loaded) R.string.notice_state_loaded else R.string.notice_state_not_loaded,
+                        (index + 1).toString(),
+                    )
+                }
+            }
+        sideEffects.showMessage(text, if (loaded) R.drawable.ic_menu_load else R.drawable.ic_warning)
     }
 
     suspend fun loadSlot(index: Int) {
@@ -144,17 +184,16 @@ class GameViewModelSaves(
                         loadSaveState(it)
                     }
 
-                if (!loaded) {
-                    sideEffects.showMessage(appContext.getString(R.string.game_toast_load_state_failed))
-                }
+                tellLoaded(index, loaded)
             }
+        } catch (e: IncompatibleStateException) {
+            Timber.w(e)
+            sideEffects.showMessage(appContext.getString(R.string.error_message_incompatible_state))
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Throwable) {
-            val errorMessageId =
-                when (e) {
-                    is IncompatibleStateException -> R.string.error_message_incompatible_state
-                    else -> R.string.game_toast_load_state_failed
-                }
-            sideEffects.showMessage(appContext.getString(errorMessageId))
+            Timber.w(e, "Could not load a state")
+            tellLoaded(index, loaded = false)
         }
     }
 
@@ -222,13 +261,19 @@ class GameViewModelSaves(
     }
 
     // On some cores unserialize fails with no reason. So we need to try multiple times.
-    suspend fun restoreAutoSaveAsync(saveState: SaveState) {
+    suspend fun restoreAutoSaveAsync(
+        saveState: SaveState,
+        notify: Boolean,
+    ) {
         // PPSSPP and Mupen64 initialize some state while rendering the first frame, so we have to wait before restoring
         // the autosave. Do not change thread here. Stick to the GL one to avoid issues with PPSSPP.
         try {
             if (!isAutoSaveEnabled()) return
             retroGameView.waitGLEvent<GLRetroView.GLRetroEvents.FrameRendered>()
-            if (restoreQuickSave(saveState)) return
+            if (restoreQuickSave(saveState)) {
+                if (notify) tellLoaded(GameMenuHelper.AUTOSAVE_SLOT, loaded = true)
+                return
+            }
             // NeoBandit: the core refused the autosave: its backups are tried, newest first.
             // The refused one isn't made the backup when this session's autosave replaces it.
             autoSaveBackupKept = true

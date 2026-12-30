@@ -321,7 +321,6 @@ Play %1	Hrát %1
 Play the last game again	Znovu hrát poslední hru
 Close the game first: its saves are synced when it ends.	Nejprve zavřete hru: její pozice se synchronizují po ukončení.
 Choose RetroArch's folder, or its thumbnails folder	Vyberte složku RetroArch nebo jeho složku s miniaturami
-Importing artwork	Import obrázků
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	V této složce nejsou obrázky z RetroArch. Jsou ve složce „thumbnails“ programu RetroArch.
 Imported 1 picture.	Importován 1 obrázek.
 Imported %1 pictures.	Importované obrázky: %1.
@@ -350,11 +349,9 @@ Games in a folder named after their system ("PSX", "Dreamcast") open without ask
 State slot %1	Pozice stavu %1
 This game has a single disc	Tato hra má jen jeden disk
 This system has no fast-forward	Tento systém neumí rychle vpřed
-Sound on	Zvuk zapnut
 Earlier autosave %1	Dřívější automatické uložení %1
 Only for %1	Jen pro %1
 Looking for games: %1	Hledání her: %1
-Syncing with Google Drive	Synchronizace s Diskem Google
 Downloading cheats: %1 of %2	Stahování cheatů: %1 z %2
 Downloading covers: %1 of %2	Stahování obalů: %1 z %2
 The game isn't answering. Close it without saving?	Hra neodpovídá. Zavřít ji bez uložení?
@@ -365,7 +362,6 @@ The graphics card's driver stopped working, so the game was closed.\nIf it happe
 Saved state %1	Stav %1 uložen
 Loaded earlier autosave %1	Dřívější automatické uložení %1 načteno
 Earlier autosave %1 can't be loaded	Dřívější automatické uložení %1 nelze načíst
-Loaded autosave	Automatické uložení načteno
 Loaded state %1	Stav %1 načten
 State %1 can't be loaded	Stav %1 nelze načíst
 Screenshot saved	Snímek obrazovky uložen
@@ -375,7 +371,6 @@ This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may
 Graphics driver crashed\nThe game was reopened	Ovladač grafiky spadl\nHra byla znovu otevřena
 Graphics driver crashed\nThe game goes on	Ovladač grafiky spadl\nHra pokračuje
 Paused	Pozastaveno
-Sound off	Zvuk vypnut
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Stiskněte tlačítko na ovladači nebo klávesu na klávesnici a uvidíte, která to je. Více jich může být stejný hráč.
 Press a button on a gamepad to see which one it is. Several can be the same player.	Stiskněte tlačítko na ovladači a uvidíte, který to je. Více jich může být stejný hráč.
 Keyboards	Klávesnice
@@ -388,7 +383,6 @@ Game save couldn't be written	Uloženou pozici hry se nepodařilo zapsat
 Save and autosave don't match\nStarting from the save	Uložená pozice a automatické uložení se neshodují\nZačíná se z uložené pozice
 Autosave kept crashing\nLoading an older one	Automatické uložení stále padalo\nNačítá se starší
 Autosave kept crashing\nStarting without it	Automatické uložení stále padalo\nSpouští se bez něj
-Game restarted	Hra restartována
 Same as screen	Jako obrazovka
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Bez omezení se nečeká na obrazovku: menší zpoždění, ale obraz se může trhat. I zrychlení překročí 60. Projeví se po opětovném otevření hry.
 By position	Podle polohy

@@ -113,12 +113,35 @@ class BaseGameScreenViewModel(
     val message: StateFlow<GameMessage?> get() = shownMessage
     private val shownMessage = MutableStateFlow<GameMessage?>(null)
 
+    /** When the message came on the screen: 0 before that. */
+    private var messageShownAt = 0L
+
+    /** One that nobody could read yet stays, above the new one. */
     fun showMessage(message: GameMessage) {
-        shownMessage.value = message
+        val before = shownMessage.value?.takeIf { isUnread() }
+        val lines =
+            before
+                ?.text
+                .orEmpty()
+                .lines()
+                .filter { it.isNotEmpty() && it !in message.text.lines() }
+        val icon = if (before?.isProblem == true && lines.isNotEmpty()) before.icon else message.icon
+        messageShownAt = 0
+        shownMessage.value =
+            message.copy(text = (lines.takeLast(MAX_UNREAD_LINES) + message.text).joinToString("\n"), icon = icon)
+    }
+
+    fun onMessageShown() {
+        messageShownAt = SystemClock.elapsedRealtime()
     }
 
     /** It's gone from the screen. */
     fun takeMessage(): GameMessage? = shownMessage.getAndUpdate { null }
+
+    /** The message that would go with the game before it's read, if there's one. */
+    fun takeUnreadMessage(): GameMessage? = if (isUnread()) takeMessage() else null
+
+    private fun isUnread() = messageShownAt == 0L || SystemClock.elapsedRealtime() - messageShownAt < READ_MS
 
     val retroGameView =
         GameViewModelRetroGameView(
@@ -223,7 +246,8 @@ class BaseGameScreenViewModel(
         viewModelScope.launch { saves.watchStart() }
         viewModelScope.launch {
             gameData.quickSaveData?.let {
-                saves.restoreAutoSaveAsync(it)
+                // With a backup loaded, its message says it.
+                saves.restoreAutoSaveAsync(it, notify = !gameData.autoSaveFromBackup)
             }
         }
         return result
@@ -451,6 +475,7 @@ class BaseGameScreenViewModel(
             try {
                 delay(appContext.longAnimationDuration().toLong())
                 retroGameView.retroGameViewFlow().reset()
+                sideEffects.showMessage(appContext.getString(R.string.notice_restarted), R.drawable.ic_menu_restart)
             } catch (e: Throwable) {
                 Timber.e(e, "Error in reset")
             }
@@ -591,3 +616,6 @@ class BaseGameScreenViewModel(
 
     fun sendMotionEvent(event: MotionEvent): Boolean = inputs.sendMotionEvent(event)
 }
+
+private const val READ_MS = 1000L
+private const val MAX_UNREAD_LINES = 3

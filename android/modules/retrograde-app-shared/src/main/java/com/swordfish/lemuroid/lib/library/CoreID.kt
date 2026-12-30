@@ -59,6 +59,8 @@ enum class CoreID {
             coreUpdaterApi: CoreUpdater.CoreManagerApi,
             directoriesManager: DirectoriesManager,
             sharedPreferences: SharedPreferences,
+            /** With how many bytes are here. */
+            onDownloaded: (Long) -> Unit = {},
         )
 
         suspend fun clearAssets(directoriesManager: DirectoriesManager)

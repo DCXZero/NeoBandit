@@ -321,7 +321,6 @@ Play %1	Играј %1
 Play the last game again	Поново играј последњу игру
 Close the game first: its saves are synced when it ends.	Прво затворите игру: њене сачуване игре се синхронизују када се заврши.
 Choose RetroArch's folder, or its thumbnails folder	Изаберите фасциклу RetroArch-а, или његову фасциклу са сличицама
-Importing artwork	Увоз слика
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	У тој фасцикли нема слика из RetroArch-а. Оне су у RetroArch-овој фасцикли „thumbnails“.
 Imported 1 picture.	Увезена је 1 слика.
 Imported %1 pictures.	Увезено слика: %1.
@@ -350,11 +349,9 @@ Games in a folder named after their system ("PSX", "Dreamcast") open without ask
 State slot %1	Место стања %1
 This game has a single disc	Ова игра има само један диск
 This system has no fast-forward	Овај систем нема убрзање
-Sound on	Звук је укључен
 Earlier autosave %1	Раније аутоматско чување %1
 Only for %1	Само за %1
 Looking for games: %1	Тражење игара: %1
-Syncing with Google Drive	Синхронизација са Google диском
 Downloading cheats: %1 of %2	Преузимање варалица: %1 од %2
 Downloading covers: %1 of %2	Преузимање омота: %1 од %2
 The game isn't answering. Close it without saving?	Игра не реагује. Затворити је без чувања?
@@ -365,7 +362,6 @@ The graphics card's driver stopped working, so the game was closed.\nIf it happe
 Saved state %1	Стање %1 је сачувано
 Loaded earlier autosave %1	Раније аутоматско чување %1 је учитано
 Earlier autosave %1 can't be loaded	Раније аутоматско чување %1 не може да се учита
-Loaded autosave	Аутоматско чување је учитано
 Loaded state %1	Стање %1 је учитано
 State %1 can't be loaded	Стање %1 не може да се учита
 Screenshot saved	Снимак екрана је сачуван
@@ -375,7 +371,6 @@ This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may
 Graphics driver crashed\nThe game was reopened	Графички драјвер се срушио\nИгра је поново отворена
 Graphics driver crashed\nThe game goes on	Графички драјвер се срушио\nИгра се наставља
 Paused	Паузирано
-Sound off	Звук је искључен
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Притисните дугме на контролеру или тастер на тастатури да видите који је то. Више њих може бити исти играч.
 Press a button on a gamepad to see which one it is. Several can be the same player.	Притисните дугме на контролеру да видите који је то. Више њих може бити исти играч.
 Keyboards	Тастатуре
@@ -388,7 +383,6 @@ Game save couldn't be written	Сачувана игра није могла да
 Save and autosave don't match\nStarting from the save	Сачувана игра и аутоматско чување се не поклапају\nКреће се од сачуване игре
 Autosave kept crashing\nLoading an older one	Аутоматско чување се стално рушило\nУчитава се старије
 Autosave kept crashing\nStarting without it	Аутоматско чување се стално рушило\nКреће се без њега
-Game restarted	Игра је поново покренута
 Same as screen	Као екран
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Без ограничења се не чека екран: мање кашњење, али слика може да се цепа. И убрзање прелази 60. Примењује се након поновног отварања игре.
 By position	По положају

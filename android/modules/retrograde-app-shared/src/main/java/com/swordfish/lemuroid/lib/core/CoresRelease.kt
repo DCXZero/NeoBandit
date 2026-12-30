@@ -31,7 +31,7 @@ object CoresRelease {
     }
 
     private const val PPSSPP_LIBRARY = "libppsspp_libretro_android.so"
-    private const val PPSSPP_ASSETS_SIZE = 10_202_198L
+    const val PPSSPP_ASSETS_SIZE = 10_202_198L
 
     private val DOWNLOAD_SIZES =
         mapOf(

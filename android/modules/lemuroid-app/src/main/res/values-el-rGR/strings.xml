@@ -87,7 +87,6 @@
     <string name="game_menu_center_tilt">Κεντράρισμα κλίσης</string>
     <string name="game_menu_center_tilt_description">Κρατήστε τη συσκευή όπως παίζετε και πατήστε. Το παιχνίδι συνεχίζει με αυτή τη θέση ως κέντρο.</string>
     <string name="game_loading_preparing_game">Προετοιμασία παιχνιδιού…</string>
-    <string name="game_toast_settings_button_using_gamepad">Το χειριστήριο συνδέθηκε\n%1$s: Μενού</string>
     <string name="game_toast_load_state_failed">Αδυναμία φόρτωσης αυτού του state</string>
     <string name="game_toast_quick_save_loaded">Η κατάσταση φορτώθηκε</string>
     <string name="game_toast_quick_save_saved">Η κατάσταση αποθηκεύτηκε</string>
@@ -554,4 +553,25 @@
     <string name="setup_games_title">Επιλέξτε τον φάκελο παιχνιδιών σας</string>
     <string name="setup_microphone">Μικρόφωνο</string>
     <string name="setup_next">Επόμενο</string>
+
+    <string name="activity_covers">Λήψη εξωφύλλων: %1$s από %2$s</string>
+    <string name="activity_cheats">Λήψη κωδικών: %1$s από %2$s</string>
+    <string name="activity_amount">%1$s από %2$s</string>
+    <string name="activity_other">%1$s: %2$s</string>
+    <string name="activity_scan">Αναζήτηση παιχνιδιών: %1$s</string>
+    <string name="activity_sync">Συγχρονισμός με το Google Drive</string>
+    <string name="activity_artwork">Εισαγωγή εικόνων</string>
+    <string name="notice_state_saved">Η κατάσταση %1$s αποθηκεύτηκε</string>
+    <string name="notice_state_loaded">Η κατάσταση %1$s φορτώθηκε</string>
+    <string name="notice_state_not_loaded">Η κατάσταση %1$s δεν μπορεί να φορτωθεί</string>
+    <string name="notice_autosave_loaded">Η αυτόματη αποθήκευση φορτώθηκε</string>
+    <string name="notice_earlier_autosave_loaded">Η προηγούμενη αυτόματη αποθήκευση %1$s φορτώθηκε</string>
+    <string name="notice_earlier_autosave_not_loaded">Η προηγούμενη αυτόματη αποθήκευση %1$s δεν μπορεί να φορτωθεί</string>
+    <string name="notice_restarted">Έγινε επανεκκίνηση του παιχνιδιού</string>
+    <string name="notice_sound_on">Ήχος ενεργός</string>
+    <string name="notice_sound_off">Ήχος ανενεργός</string>
+    <string name="notice_connected">Συνδέθηκε: %1$s</string>
+    <string name="notice_disconnected">Αποσυνδέθηκε: %1$s</string>
+    <string name="notice_player">Παίκτης %1$s</string>
+    <string name="notice_menu_shortcut">%1$s: Μενού</string>
 </resources>

@@ -47,6 +47,7 @@ import com.swordfish.lemuroid.lib.bios.BiosManager
 import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.lib.core.CoreVariablesManager
 import com.swordfish.lemuroid.lib.core.CoresSelection
+import com.swordfish.lemuroid.lib.core.DownloadedZip
 import com.swordfish.lemuroid.lib.game.GameLoader
 import com.swordfish.lemuroid.lib.injection.PerActivity
 import com.swordfish.lemuroid.lib.injection.PerApp
@@ -84,7 +85,6 @@ import retrofit2.Retrofit
 import java.io.InputStream
 import java.lang.reflect.Type
 import java.util.concurrent.TimeUnit
-import java.util.zip.ZipInputStream
 
 @Module
 abstract class LemuroidApplicationModule {
@@ -218,9 +218,9 @@ abstract class LemuroidApplicationModule {
                             annotations: Array<out Annotation>,
                             retrofit: Retrofit,
                         ): Converter<ResponseBody, *>? {
-                            if (type == ZipInputStream::class.java) {
-                                return Converter<ResponseBody, ZipInputStream> { responseBody ->
-                                    ZipInputStream(responseBody.byteStream())
+                            if (type == DownloadedZip::class.java) {
+                                return Converter<ResponseBody, DownloadedZip> { responseBody ->
+                                    DownloadedZip(responseBody.byteStream())
                                 }
                             }
                             if (type == InputStream::class.java) {

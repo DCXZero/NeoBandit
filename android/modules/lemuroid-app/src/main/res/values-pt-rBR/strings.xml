@@ -87,7 +87,6 @@
     <string name="game_menu_center_tilt">Centralizar inclinação</string>
     <string name="game_menu_center_tilt_description">Segure o aparelho do jeito que você joga e toque. O jogo continua com essa posição como centro.</string>
     <string name="game_loading_preparing_game">Preparando o jogo…</string>
-    <string name="game_toast_settings_button_using_gamepad">Controle conectado\n%1$s: Menu</string>
     <string name="game_toast_load_state_failed">Não é possível carregar este estado</string>
     <string name="game_toast_quick_save_loaded">Estado carregado</string>
     <string name="game_toast_quick_save_saved">Estado salvo</string>
@@ -555,4 +554,25 @@
     <string name="setup_games_title">Escolha sua pasta de jogos</string>
     <string name="setup_microphone">Microfone</string>
     <string name="setup_next">Próximo</string>
+
+    <string name="activity_covers">Baixando capas: %1$s de %2$s</string>
+    <string name="activity_cheats">Baixando trapaças: %1$s de %2$s</string>
+    <string name="activity_amount">%1$s de %2$s</string>
+    <string name="activity_other">%1$s: %2$s</string>
+    <string name="activity_scan">Procurando jogos: %1$s</string>
+    <string name="activity_sync">Sincronizando com o Google Drive</string>
+    <string name="activity_artwork">Importando imagens</string>
+    <string name="notice_state_saved">Estado %1$s salvo</string>
+    <string name="notice_state_loaded">Estado %1$s carregado</string>
+    <string name="notice_state_not_loaded">O estado %1$s não pode ser carregado</string>
+    <string name="notice_autosave_loaded">Salvamento automático carregado</string>
+    <string name="notice_earlier_autosave_loaded">Salvamento automático anterior %1$s carregado</string>
+    <string name="notice_earlier_autosave_not_loaded">O salvamento automático anterior %1$s não pode ser carregado</string>
+    <string name="notice_restarted">Jogo reiniciado</string>
+    <string name="notice_sound_on">Som ligado</string>
+    <string name="notice_sound_off">Som desligado</string>
+    <string name="notice_connected">%1$s conectado</string>
+    <string name="notice_disconnected">%1$s desconectado</string>
+    <string name="notice_player">Jogador %1$s</string>
+    <string name="notice_menu_shortcut">%1$s: Menu</string>
 </resources>

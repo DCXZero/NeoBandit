@@ -10,7 +10,8 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
 import com.swordfish.lemuroid.app.shared.library.DownloadSettings
 import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
-import com.swordfish.lemuroid.app.utils.android.createSyncForegroundInfo
+import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor.Operation
+import com.swordfish.lemuroid.app.shared.library.WorkReport
 import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjection
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import com.swordfish.lemuroid.lib.storage.LowStorage
@@ -35,20 +36,23 @@ class CoversDownloadWork(
 
     override suspend fun doWork(): Result {
         AndroidWorkerInjection.inject(this)
+        return WorkReport(
+            this,
+            Operation.COVERS_DOWNLOAD,
+            NotificationsManager.COVERS_DOWNLOAD_NOTIFICATION_ID,
+            NotificationsManager::coversDownloadNotification,
+        ).during(::download)
+    }
 
+    private suspend fun download(report: WorkReport): Result {
         val notifications = NotificationsManager(applicationContext)
-        setForegroundAsync(
-            createSyncForegroundInfo(
-                NotificationsManager.COVERS_DOWNLOAD_NOTIFICATION_ID,
-                notifications.coversDownloadNotification(),
-            ),
-        )
-
         val coverStore = CoverStore.get(applicationContext)
         var downloaded = 0
         var noStorage = false
         runCatching {
-            for (game in retrogradeDatabase.gameDao().selectAll()) {
+            val games = retrogradeDatabase.gameDao().selectAll()
+            for ((index, game) in games.withIndex()) {
+                report.tell(index, games.size)
                 if (isStopped) break
                 // NeoBandit: stop once the storage is full, and say so.
                 if (LowStorage.isLow(applicationContext)) {
@@ -79,6 +83,7 @@ class CoversDownloadWork(
             applicationContext.getString(R.string.covers_download_result_title),
             applicationContext.getString(R.string.covers_download_result, downloaded) +
                 if (noStorage) "\n" + applicationContext.getString(R.string.storage_full_covers) else "",
+            problem = noStorage,
         )
         return Result.success()
     }

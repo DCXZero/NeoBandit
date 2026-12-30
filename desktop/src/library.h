@@ -77,7 +77,8 @@ signals:
     void changed();
     /** Only this game, now a favorite or no longer one. */
     void favoriteChanged(int row);
-    void scanProgress(int found);
+    /** [found]: games. [done] of [all] the files are looked at; [all]: 0 until it's known. */
+    void scanProgress(int found, int done, int all);
     /** [problem]: a folder that couldn't be read, or empty. */
     void scanFinished(const QString& problem);
 

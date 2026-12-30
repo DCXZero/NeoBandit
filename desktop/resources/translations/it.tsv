@@ -321,7 +321,6 @@ Play %1	Gioca a %1
 Play the last game again	Gioca di nuovo all'ultimo gioco
 Close the game first: its saves are synced when it ends.	Chiudi prima il gioco: i suoi salvataggi si sincronizzano alla fine.
 Choose RetroArch's folder, or its thumbnails folder	Scegli la cartella di RetroArch, o la sua cartella delle miniature
-Importing artwork	Importazione delle immagini
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	In quella cartella non ci sono immagini di RetroArch. Sono nella cartella "thumbnails" di RetroArch.
 Imported 1 picture.	1 immagine importata.
 Imported %1 pictures.	%1 immagini importate.
@@ -350,11 +349,9 @@ Games in a folder named after their system ("PSX", "Dreamcast") open without ask
 State slot %1	Slot di stato %1
 This game has a single disc	Questo gioco ha un solo disco
 This system has no fast-forward	Questo sistema non ha l'avanti veloce
-Sound on	Audio attivo
 Earlier autosave %1	Salvataggio automatico precedente %1
 Only for %1	Solo per %1
 Looking for games: %1	Ricerca dei giochi: %1
-Syncing with Google Drive	Sincronizzazione con Google Drive
 Downloading cheats: %1 of %2	Download dei trucchi: %1 di %2
 Downloading covers: %1 of %2	Download delle copertine: %1 di %2
 The game isn't answering. Close it without saving?	Il gioco non risponde. Chiuderlo senza salvare?
@@ -365,7 +362,6 @@ The graphics card's driver stopped working, so the game was closed.\nIf it happe
 Saved state %1	Stato %1 salvato
 Loaded earlier autosave %1	Salvataggio automatico precedente %1 caricato
 Earlier autosave %1 can't be loaded	Impossibile caricare il salvataggio automatico precedente %1
-Loaded autosave	Salvataggio automatico caricato
 Loaded state %1	Stato %1 caricato
 State %1 can't be loaded	Impossibile caricare lo stato %1
 Screenshot saved	Screenshot salvato
@@ -375,7 +371,6 @@ This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may
 Graphics driver crashed\nThe game was reopened	Il driver grafico si è bloccato\nIl gioco è stato riaperto
 Graphics driver crashed\nThe game goes on	Il driver grafico si è bloccato\nIl gioco continua
 Paused	In pausa
-Sound off	Audio disattivato
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Premi un pulsante su un controller, o un tasto su una tastiera, per vedere qual è. Più di uno può essere lo stesso giocatore.
 Press a button on a gamepad to see which one it is. Several can be the same player.	Premi un pulsante su un controller per vedere qual è. Più di uno può essere lo stesso giocatore.
 Keyboards	Tastiere
@@ -388,7 +383,6 @@ Game save couldn't be written	Non è stato possibile scrivere il salvataggio del
 Save and autosave don't match\nStarting from the save	Il salvataggio e quello automatico non corrispondono\nSi parte dal salvataggio
 Autosave kept crashing\nLoading an older one	Il salvataggio automatico continuava a bloccarsi\nNe viene caricato uno precedente
 Autosave kept crashing\nStarting without it	Il salvataggio automatico continuava a bloccarsi\nSi parte senza
-Game restarted	Gioco riavviato
 Same as screen	Come lo schermo
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Illimitato non aspetta lo schermo: meno ritardo, ma l'immagine può spezzarsi. Anche l'avanzamento rapido supera 60. Si applica dopo aver riaperto il gioco.
 By position	Per posizione

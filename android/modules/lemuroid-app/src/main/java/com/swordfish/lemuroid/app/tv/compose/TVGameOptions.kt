@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.main.CustomNameDialog
 import com.swordfish.lemuroid.app.shared.GameInteractor
+import com.swordfish.lemuroid.app.shared.notices.AppNotices
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
@@ -139,12 +140,7 @@ internal fun GameOptionsDialog(
                             {
                                 runCatching { coverPicker.launch("image/*") }
                                     .onFailure {
-                                        android.widget.Toast
-                                            .makeText(
-                                                context,
-                                                R.string.tv_no_file_picker,
-                                                android.widget.Toast.LENGTH_LONG,
-                                            ).show()
+                                        AppNotices.show(context, R.string.tv_no_file_picker, problem = true)
                                     }
                             },
                             icon = Icons.Filled.Image,

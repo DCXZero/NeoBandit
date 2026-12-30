@@ -8,14 +8,8 @@ import com.swordfish.lemuroid.R
 data class GameMessage(
     val text: String,
     @DrawableRes val icon: Int = R.drawable.ic_warning,
+    /** The same text again is another message. */
     val since: Long = SystemClock.elapsedRealtime(),
 ) {
     val isProblem get() = icon == R.drawable.ic_warning
-
-    /** It just came: nobody has read it. */
-    fun isNew() = SystemClock.elapsedRealtime() - since < NEW_MS
-
-    private companion object {
-        const val NEW_MS = 1000L
-    }
 }

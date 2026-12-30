@@ -321,7 +321,6 @@ Play %1	執行 %1
 Play the last game again	再次執行上次的遊戲
 Close the game first: its saves are synced when it ends.	請先關閉遊戲：存檔會在遊戲結束時同步。
 Choose RetroArch's folder, or its thumbnails folder	選擇 RetroArch 的資料夾，或其縮圖資料夾
-Importing artwork	正在匯入圖片
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	該資料夾中沒有 RetroArch 的圖片。圖片位於 RetroArch 的「thumbnails」資料夾中。
 Imported 1 picture.	已匯入 1 張圖片。
 Imported %1 pictures.	已匯入 %1 張圖片。
@@ -350,11 +349,9 @@ Games in a folder named after their system ("PSX", "Dreamcast") open without ask
 State slot %1	狀態儲存格 %1
 This game has a single disc	此遊戲只有一張光碟
 This system has no fast-forward	此機種不支援快轉
-Sound on	聲音已開啟
 Earlier autosave %1	較早的自動存檔 %1
 Only for %1	僅限 %1
 Looking for games: %1	正在尋找遊戲：%1
-Syncing with Google Drive	正在與 Google 雲端硬碟同步
 Downloading cheats: %1 of %2	正在下載金手指：%1/%2
 Downloading covers: %1 of %2	正在下載封面：%1/%2
 The game isn't answering. Close it without saving?	遊戲沒有回應。不儲存就關閉？
@@ -365,7 +362,6 @@ The graphics card's driver stopped working, so the game was closed.\nIf it happe
 Saved state %1	狀態 %1 已儲存
 Loaded earlier autosave %1	較早的自動存檔 %1 已載入
 Earlier autosave %1 can't be loaded	無法載入較早的自動存檔 %1
-Loaded autosave	自動存檔已載入
 Loaded state %1	狀態 %1 已載入
 State %1 can't be loaded	無法載入狀態 %1
 Screenshot saved	螢幕截圖已儲存
@@ -375,7 +371,6 @@ This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may
 Graphics driver crashed\nThe game was reopened	顯示卡驅動程式當機\n遊戲已重新開啟
 Graphics driver crashed\nThe game goes on	顯示卡驅動程式當機\n遊戲繼續執行
 Paused	已暫停
-Sound off	聲音已關閉
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	按下手把上的按鍵或鍵盤上的鍵，即可看到是哪一個。多個裝置可以屬於同一玩家。
 Press a button on a gamepad to see which one it is. Several can be the same player.	按下手把上的按鍵，即可看到是哪一個。多個手把可以屬於同一玩家。
 Keyboards	鍵盤
@@ -388,7 +383,6 @@ Game save couldn't be written	無法寫入遊戲存檔
 Save and autosave don't match\nStarting from the save	遊戲存檔與自動存檔不一致\n從遊戲存檔開始
 Autosave kept crashing\nLoading an older one	自動存檔多次當機\n正在載入較早的存檔
 Autosave kept crashing\nStarting without it	自動存檔多次當機\n不使用它啟動
-Game restarted	遊戲已重新啟動
 Same as screen	與螢幕相同
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	無限制不等待螢幕：延遲更低，但畫面可能撕裂。快轉也會超過 60。重新開啟遊戲後生效。
 By position	依位置

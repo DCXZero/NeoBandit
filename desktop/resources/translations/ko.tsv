@@ -321,7 +321,6 @@ Play %1	%1 플레이
 Play the last game again	마지막 게임 다시 플레이
 Close the game first: its saves are synced when it ends.	먼저 게임을 닫으세요. 세이브는 게임이 끝날 때 동기화됩니다.
 Choose RetroArch's folder, or its thumbnails folder	RetroArch 폴더 또는 그 섬네일 폴더를 선택하세요
-Importing artwork	아트워크 가져오는 중
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	그 폴더에 RetroArch 아트워크가 없습니다. RetroArch의 “thumbnails” 폴더에 있습니다.
 Imported 1 picture.	이미지 1개를 가져왔습니다.
 Imported %1 pictures.	이미지 %1개를 가져왔습니다.
@@ -350,11 +349,9 @@ Games in a folder named after their system ("PSX", "Dreamcast") open without ask
 State slot %1	상태 슬롯 %1
 This game has a single disc	이 게임은 디스크가 하나뿐입니다
 This system has no fast-forward	이 기종은 빨리 감기를 지원하지 않습니다
-Sound on	소리 켜짐
 Earlier autosave %1	이전 자동 저장 %1
 Only for %1	%1만
 Looking for games: %1	게임 찾는 중: %1
-Syncing with Google Drive	Google Drive와 동기화 중
 Downloading cheats: %1 of %2	치트 다운로드 중: %1/%2
 Downloading covers: %1 of %2	커버 다운로드 중: %1/%2
 The game isn't answering. Close it without saving?	게임이 응답하지 않습니다. 저장하지 않고 닫을까요?
@@ -365,7 +362,6 @@ The graphics card's driver stopped working, so the game was closed.\nIf it happe
 Saved state %1	상태 %1 저장됨
 Loaded earlier autosave %1	이전 자동 저장 %1 불러옴
 Earlier autosave %1 can't be loaded	이전 자동 저장 %1을(를) 불러올 수 없음
-Loaded autosave	자동 저장 불러옴
 Loaded state %1	상태 %1 불러옴
 State %1 can't be loaded	상태 %1을(를) 불러올 수 없음
 Screenshot saved	스크린샷 저장됨
@@ -375,7 +371,6 @@ This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may
 Graphics driver crashed\nThe game was reopened	그래픽 드라이버가 중단됨\n게임을 다시 열었습니다
 Graphics driver crashed\nThe game goes on	그래픽 드라이버가 중단됨\n게임은 계속됩니다
 Paused	일시정지됨
-Sound off	소리 꺼짐
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	컨트롤러의 버튼이나 키보드의 키를 누르면 어느 것인지 표시됩니다. 여러 개가 같은 플레이어일 수 있습니다.
 Press a button on a gamepad to see which one it is. Several can be the same player.	컨트롤러의 버튼을 누르면 어느 것인지 표시됩니다. 여러 개가 같은 플레이어일 수 있습니다.
 Keyboards	키보드
@@ -388,7 +383,6 @@ Game save couldn't be written	게임의 세이브를 쓰지 못했습니다
 Save and autosave don't match\nStarting from the save	세이브와 자동 저장이 일치하지 않음\n세이브에서 시작
 Autosave kept crashing\nLoading an older one	자동 저장이 계속 중단됨\n더 오래된 것을 불러옴
 Autosave kept crashing\nStarting without it	자동 저장이 계속 중단됨\n자동 저장 없이 시작
-Game restarted	게임을 다시 시작함
 Same as screen	화면과 같게
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	제한 없음은 화면을 기다리지 않습니다. 지연은 줄지만 화면이 찢어져 보일 수 있습니다. 빨리 감기도 60을 넘습니다. 게임을 다시 열면 적용됩니다.
 By position	위치로 표시

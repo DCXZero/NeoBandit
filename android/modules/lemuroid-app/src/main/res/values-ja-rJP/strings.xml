@@ -86,7 +86,6 @@
     <string name="game_menu_tilt_sensor">傾斜センサー</string>
     <string name="game_menu_center_tilt">傾きを中央に合わせる</string>
     <string name="game_menu_center_tilt_description">プレイする時の持ち方でタップしてください。ゲームが再開し、その姿勢が中央になります。</string>
-    <string name="game_toast_settings_button_using_gamepad">ゲームパッドが接続されました\n%1$s: メニュー</string>
     <string name="game_toast_load_state_failed">この一時保存データを読み込めません</string>
     <string name="game_toast_quick_save_loaded">状態をロードしました</string>
     <string name="game_toast_quick_save_saved">状態を保存しました</string>
@@ -555,4 +554,25 @@
     <string name="setup_games_title">ゲームフォルダを選択</string>
     <string name="setup_microphone">マイク</string>
     <string name="setup_next">次へ</string>
+
+    <string name="activity_covers">カバーをダウンロード中: %1$s / %2$s</string>
+    <string name="activity_cheats">チートをダウンロード中: %1$s / %2$s</string>
+    <string name="activity_amount">%1$s / %2$s</string>
+    <string name="activity_other">%1$s: %2$s</string>
+    <string name="activity_scan">ゲームを検索中: %1$s</string>
+    <string name="activity_sync">Google ドライブと同期中</string>
+    <string name="activity_artwork">アートワークをインポート中</string>
+    <string name="notice_state_saved">状態 %1$s を保存しました</string>
+    <string name="notice_state_loaded">状態 %1$s をロードしました</string>
+    <string name="notice_state_not_loaded">状態 %1$s をロードできません</string>
+    <string name="notice_autosave_loaded">自動セーブをロードしました</string>
+    <string name="notice_earlier_autosave_loaded">以前の自動セーブ %1$s をロードしました</string>
+    <string name="notice_earlier_autosave_not_loaded">以前の自動セーブ %1$s をロードできません</string>
+    <string name="notice_restarted">ゲームを再起動しました</string>
+    <string name="notice_sound_on">音声オン</string>
+    <string name="notice_sound_off">音声オフ</string>
+    <string name="notice_connected">%1$s を接続しました</string>
+    <string name="notice_disconnected">%1$s の接続が切れました</string>
+    <string name="notice_player">プレイヤー %1$s</string>
+    <string name="notice_menu_shortcut">%1$s: メニュー</string>
 </resources>

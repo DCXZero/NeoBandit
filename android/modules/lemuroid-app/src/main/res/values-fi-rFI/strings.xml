@@ -86,7 +86,6 @@
     <string name="game_menu_tilt_sensor">Kallistus Anturi</string>
     <string name="game_menu_center_tilt">Keskitä kallistus</string>
     <string name="game_menu_center_tilt_description">Pidä laitetta kuten pelatessa ja napauta. Peli jatkuu ja tämä asento on keskikohta.</string>
-    <string name="game_toast_settings_button_using_gamepad">Peliohjain yhdistetty\n%1$s: Valikko</string>
     <string name="game_toast_load_state_failed">Tilaa ei voi ladata</string>
     <string name="game_toast_quick_save_loaded">Tila ladattu</string>
     <string name="game_toast_quick_save_saved">Tila tallennettu</string>
@@ -555,4 +554,25 @@
     <string name="setup_games_title">Valitse pelikansiosi</string>
     <string name="setup_microphone">Mikrofoni</string>
     <string name="setup_next">Seuraava</string>
+
+    <string name="activity_covers">Ladataan kansikuvia: %1$s/%2$s</string>
+    <string name="activity_cheats">Ladataan huijauskoodeja: %1$s/%2$s</string>
+    <string name="activity_amount">%1$s/%2$s</string>
+    <string name="activity_other">%1$s: %2$s</string>
+    <string name="activity_scan">Etsitään pelejä: %1$s</string>
+    <string name="activity_sync">Synkronoidaan Google Driven kanssa</string>
+    <string name="activity_artwork">Tuodaan kuvia</string>
+    <string name="notice_state_saved">Tila %1$s tallennettu</string>
+    <string name="notice_state_loaded">Tila %1$s ladattu</string>
+    <string name="notice_state_not_loaded">Tilaa %1$s ei voi ladata</string>
+    <string name="notice_autosave_loaded">Automaattitallennus ladattu</string>
+    <string name="notice_earlier_autosave_loaded">Aiempi automaattitallennus %1$s ladattu</string>
+    <string name="notice_earlier_autosave_not_loaded">Aiempaa automaattitallennusta %1$s ei voi ladata</string>
+    <string name="notice_restarted">Peli käynnistetty uudelleen</string>
+    <string name="notice_sound_on">Ääni päällä</string>
+    <string name="notice_sound_off">Ääni pois</string>
+    <string name="notice_connected">%1$s yhdistetty</string>
+    <string name="notice_disconnected">%1$s irrotettu</string>
+    <string name="notice_player">Pelaaja %1$s</string>
+    <string name="notice_menu_shortcut">%1$s: Valikko</string>
 </resources>

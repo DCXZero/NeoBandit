@@ -44,6 +44,7 @@ class QToolBar;
 
 namespace app {
 
+class ActivityView;
 class SetupPage;
 
 struct Options {
@@ -116,7 +117,7 @@ private:
     void doImportSaves(const QString& source, const std::function<void()>& then);
     /** The library as it is once it isn't looking for games any more. */
     void waitForScan();
-    void waitIn(QEventLoop& loop, const QString& text);
+    void waitIn(QEventLoop& loop, const QString& text, bool counts = false);
     void showNeededBios(const std::vector<NeededBios>& needed);
     void withNeededBios(const std::function<void(const std::vector<NeededBios>&)>& then);
     void checkBios();
@@ -311,8 +312,8 @@ private:
     QAction* fastButton = nullptr;
     QAction* filterButton = nullptr;
     /** What the app is busy with, at the right of the status bar. */
-    QWidget* activity = nullptr;
-    int gamesFound = 0, coversDone = 0, coversAll = 0, cheatsDone = 0, cheatsAll = 0, driveDone = 0, driveAll = 0, coversImported = 0, coversToImport = 0;
+    ActivityView* activity = nullptr;
+    int gamesFound = 0, filesScanned = 0, filesToScan = 0, coversDone = 0, coversAll = 0, cheatsDone = 0, cheatsAll = 0, driveDone = 0, driveAll = 0, coversImported = 0, coversToImport = 0;
     /** While it runs. */
     std::unique_ptr<QThread> coversImport;
     std::atomic<bool> stopCoversImport {false};

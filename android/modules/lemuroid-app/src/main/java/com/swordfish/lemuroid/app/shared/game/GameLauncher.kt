@@ -5,9 +5,11 @@ import android.content.Context
 import android.text.format.Formatter
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor
+import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor.Operation
+import com.swordfish.lemuroid.app.shared.library.WorkProgress
 import com.swordfish.lemuroid.app.shared.main.GameLaunchTaskHandler
+import com.swordfish.lemuroid.app.shared.notices.AppNotices
 import com.swordfish.lemuroid.app.shared.savesync.SaveSyncWork
-import com.swordfish.lemuroid.common.displayToast
 import com.swordfish.lemuroid.lib.android.AppDialog
 import com.swordfish.lemuroid.lib.android.showAppDialog
 import com.swordfish.lemuroid.lib.core.CoreUpdater
@@ -25,8 +27,12 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -50,7 +56,7 @@ class GameLauncher(
     ): Boolean {
         // Saves live in the NeoBandit folder: no playing while Android doesn't let us in.
         if (MainFolder(activity.applicationContext).checkAccess() == MainFolder.Access.LOST) {
-            activity.displayToast(R.string.main_folder_lost_title)
+            AppNotices.show(activity, R.string.main_folder_lost_title, problem = true)
             return false
         }
 
@@ -114,7 +120,7 @@ class GameLauncher(
         activity: Activity,
         stringId: Int,
     ) = withContext(Dispatchers.Main) {
-        GameLaunchHosts.alive(activity)?.displayToast(stringId)
+        GameLaunchHosts.alive(activity)?.let { AppNotices.show(it, stringId, problem = true) }
     }
 
     /**
@@ -129,13 +135,14 @@ class GameLauncher(
         val blocked = monitor.gameLaunchBlocked()
         if (!blocked.first()) return true
         val message = context.getString(R.string.game_launcher_waiting_saves)
+        val progress = WorkProgress.current.map { all -> SAVES_WORK.firstNotNullOfOrNull { all[it] } }
         return withTimeoutOrNull(SAVES_WORK_TIMEOUT_MS) {
             combine(blocked, monitor.anySaveOperationInProgress()) { waits, syncing -> waits to syncing }
                 .onEach { (waits, syncing) ->
                     if (waits && syncing) {
-                        waitingFor(message, R.string.skip) { SaveSyncWork.putOff(context) }
+                        waitingFor(message, R.string.skip, progress) { SaveSyncWork.putOff(context) }
                     } else if (waits) {
-                        waitingFor(message)
+                        waitingFor(message, progress = progress)
                     }
                 }.first { (waits, _) -> !waits }
         } != null
@@ -145,9 +152,10 @@ class GameLauncher(
     private fun waitingFor(
         message: String,
         action: Int = R.string.cancel,
+        progress: Flow<WorkProgress.Progress?> = flowOf(null),
         onAction: () -> Unit = ::cancelLaunch,
     ) {
-        GameLaunchWait.current.value = GameLaunchWait(message, action, onAction, ::cancelLaunch)
+        GameLaunchWait.current.value = GameLaunchWait(message, action, onAction, ::cancelLaunch, progress)
     }
 
     private fun cancelLaunch() {
@@ -176,8 +184,9 @@ class GameLauncher(
             }
         if (!confirmed) return false
 
-        waitingFor(context.getString(R.string.core_downloading, coreID.coreDisplayName))
-        val error = downloadCore(context, coreID)
+        val progress = MutableStateFlow<WorkProgress.Progress?>(null)
+        waitingFor(context.getString(R.string.core_downloading, coreID.coreDisplayName), progress = progress)
+        val error = downloadCore(context, coreID) { done, all -> progress.value = coreProgress(done, all) }
         GameLaunchWait.current.value = null
 
         val installed = runCatching { coreUpdater.coreStatus(context, listOf(coreID))[coreID]?.installed }.getOrNull()
@@ -189,7 +198,7 @@ class GameLauncher(
                 if (noStorage) {
                     showNoStorage(host, host.getString(R.string.storage_full_core, coreID.coreDisplayName))
                 } else {
-                    host.displayToast(R.string.core_download_failed)
+                    AppNotices.show(host, R.string.core_download_failed, problem = true)
                 }
             }
             return false
@@ -202,12 +211,13 @@ class GameLauncher(
     private suspend fun downloadCore(
         context: Context,
         coreID: CoreID,
+        onProgress: (done: Long, all: Long) -> Unit,
     ): Throwable? {
         // But the next one does: they write the same files.
         coreDownload?.join()
         val download =
             GlobalScope.async(Dispatchers.IO) {
-                runCatching { coreUpdater.downloadCores(context, listOf(coreID)) }
+                runCatching { coreUpdater.downloadCores(context, listOf(coreID), onProgress) }
                     .onFailure { Timber.e(it, "Could not download core $coreID") }
                     .exceptionOrNull()
             }
@@ -219,6 +229,12 @@ class GameLauncher(
             throw e
         }
     }
+
+    /** In steps that can be seen: it comes many times a second. */
+    private fun coreProgress(
+        done: Long,
+        all: Long,
+    ) = WorkProgress.Progress(if (done < all) done - done % CORE_STEP_BYTES else done, all, bytes = true)
 
     private fun showNoStorage(
         activity: Activity,
@@ -290,5 +306,7 @@ class GameLauncher(
         private const val PREVIOUS_GAME_TIMEOUT_MS = 20_000L
         private const val SAVES_WORK_TIMEOUT_MS = 120_000L
         private const val POLL_MS = 250L
+        private const val CORE_STEP_BYTES = 100_000L
+        private val SAVES_WORK = listOf(Operation.SAVES_SYNC, Operation.SAVES_IMPORT)
     }
 }

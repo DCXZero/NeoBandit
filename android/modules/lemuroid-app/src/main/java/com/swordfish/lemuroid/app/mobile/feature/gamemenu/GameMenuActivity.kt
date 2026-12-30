@@ -77,6 +77,7 @@ import com.swordfish.lemuroid.app.shared.cheats.FbneoCheats
 import com.swordfish.lemuroid.app.shared.coreoptions.LemuroidCoreOption
 import com.swordfish.lemuroid.app.shared.game.GameSystemBars
 import com.swordfish.lemuroid.app.shared.input.InputDeviceManager
+import com.swordfish.lemuroid.app.shared.notices.NoticeLayer
 import com.swordfish.lemuroid.app.utils.android.drawBehindSystemBars
 import com.swordfish.lemuroid.app.utils.android.settings.LocalCompactSettingsRowHeight
 import com.swordfish.lemuroid.app.utils.android.settings.LocalSettingsChoicePage
@@ -175,6 +176,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
 
         setContent {
             GameMenuScreen(gameMenuRequest)
+            NoticeLayer()
         }
     }
 

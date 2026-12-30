@@ -87,7 +87,6 @@
     <string name="game_menu_center_tilt">Centrér hældning</string>
     <string name="game_menu_center_tilt_description">Hold enheden, som du spiller, og tryk. Spillet fortsætter med den position som midten.</string>
     <string name="game_loading_preparing_game">Forbereder spillet…</string>
-    <string name="game_toast_settings_button_using_gamepad">Controller tilsluttet\n%1$s: Menu</string>
     <string name="game_toast_load_state_failed">Kan ikke indlæse denne status</string>
     <string name="game_toast_quick_save_loaded">Status indlæst</string>
     <string name="game_toast_quick_save_saved">Status gemt</string>
@@ -554,4 +553,25 @@
     <string name="setup_games_title">Vælg din spilmappe</string>
     <string name="setup_microphone">Mikrofon</string>
     <string name="setup_next">Næste</string>
+
+    <string name="activity_covers">Henter covers: %1$s af %2$s</string>
+    <string name="activity_cheats">Henter snydekoder: %1$s af %2$s</string>
+    <string name="activity_amount">%1$s af %2$s</string>
+    <string name="activity_other">%1$s: %2$s</string>
+    <string name="activity_scan">Leder efter spil: %1$s</string>
+    <string name="activity_sync">Synkroniserer med Google Drive</string>
+    <string name="activity_artwork">Importerer billeder</string>
+    <string name="notice_state_saved">Status %1$s gemt</string>
+    <string name="notice_state_loaded">Status %1$s indlæst</string>
+    <string name="notice_state_not_loaded">Status %1$s kan ikke indlæses</string>
+    <string name="notice_autosave_loaded">Autogem indlæst</string>
+    <string name="notice_earlier_autosave_loaded">Tidligere autogem %1$s indlæst</string>
+    <string name="notice_earlier_autosave_not_loaded">Tidligere autogem %1$s kan ikke indlæses</string>
+    <string name="notice_restarted">Spillet er genstartet</string>
+    <string name="notice_sound_on">Lyd til</string>
+    <string name="notice_sound_off">Lyd fra</string>
+    <string name="notice_connected">%1$s tilsluttet</string>
+    <string name="notice_disconnected">%1$s frakoblet</string>
+    <string name="notice_player">Spiller %1$s</string>
+    <string name="notice_menu_shortcut">%1$s: Menu</string>
 </resources>

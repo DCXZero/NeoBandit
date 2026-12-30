@@ -124,6 +124,8 @@ struct Page {
     bool dialog = false;
     /** The app is busy: the loading animation, under its title. */
     bool busy = false;
+    /** With how much is done of what goes on (setActivity()). */
+    bool counts = false;
     std::optional<GamepadView> gamepad = {};
     std::optional<Setup> setup = {};
 };

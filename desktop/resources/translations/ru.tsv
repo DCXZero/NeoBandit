@@ -321,7 +321,6 @@ Play %1	Играть в %1
 Play the last game again	Снова запустить последнюю игру
 Close the game first: its saves are synced when it ends.	Сначала закройте игру: её сохранения синхронизируются по завершении.
 Choose RetroArch's folder, or its thumbnails folder	Выберите папку RetroArch или его папку миниатюр
-Importing artwork	Импорт изображений
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	В этой папке нет изображений RetroArch. Они находятся в папке «thumbnails» программы RetroArch.
 Imported 1 picture.	Импортировано 1 изображение.
 Imported %1 pictures.	Импортировано изображений: %1.
@@ -350,11 +349,9 @@ Games in a folder named after their system ("PSX", "Dreamcast") open without ask
 State slot %1	Слот состояния %1
 This game has a single disc	У этой игры только один диск
 This system has no fast-forward	У этой системы нет перемотки
-Sound on	Звук включён
 Earlier autosave %1	Предыдущее автосохранение %1
 Only for %1	Только для %1
 Looking for games: %1	Поиск игр: %1
-Syncing with Google Drive	Синхронизация с Google Диском
 Downloading cheats: %1 of %2	Скачивание читов: %1 из %2
 Downloading covers: %1 of %2	Скачивание обложек: %1 из %2
 The game isn't answering. Close it without saving?	Игра не отвечает. Закрыть её без сохранения?
@@ -365,7 +362,6 @@ The graphics card's driver stopped working, so the game was closed.\nIf it happe
 Saved state %1	Состояние %1 сохранено
 Loaded earlier autosave %1	Предыдущее автосохранение %1 загружено
 Earlier autosave %1 can't be loaded	Не удаётся загрузить предыдущее автосохранение %1
-Loaded autosave	Автосохранение загружено
 Loaded state %1	Состояние %1 загружено
 State %1 can't be loaded	Не удаётся загрузить состояние %1
 Screenshot saved	Снимок экрана сохранён
@@ -375,7 +371,6 @@ This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may
 Graphics driver crashed\nThe game was reopened	Сбой графического драйвера\nИгра открыта заново
 Graphics driver crashed\nThe game goes on	Сбой графического драйвера\nИгра продолжается
 Paused	Пауза
-Sound off	Звук выключен
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Нажмите кнопку на геймпаде или клавишу на клавиатуре, чтобы увидеть, что это за устройство. Несколько устройств могут быть одним игроком.
 Press a button on a gamepad to see which one it is. Several can be the same player.	Нажмите кнопку на геймпаде, чтобы увидеть, какой это. Несколько могут быть одним игроком.
 Keyboards	Клавиатуры
@@ -388,7 +383,6 @@ Game save couldn't be written	Не удалось записать сохран�
 Save and autosave don't match\nStarting from the save	Сохранение игры и автосохранение не совпадают\nЗапуск с сохранения игры
 Autosave kept crashing\nLoading an older one	Автосохранение постоянно вызывало сбой\nЗагружается более старое
 Autosave kept crashing\nStarting without it	Автосохранение постоянно вызывало сбой\nЗапуск без него
-Game restarted	Игра перезапущена
 Same as screen	Как у экрана
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Без ограничений игра не ждёт экран: задержка меньше, но изображение может разрываться. Ускорение тоже превышает 60. Применяется после повторного открытия игры.
 By position	По расположению

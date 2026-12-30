@@ -87,7 +87,6 @@
     <string name="game_menu_center_tilt">Centrează înclinarea</string>
     <string name="game_menu_center_tilt_description">Ține dispozitivul cum joci, apoi atinge. Jocul continuă cu acea poziție drept centru.</string>
     <string name="game_loading_preparing_game">Se pregătește jocul…</string>
-    <string name="game_toast_settings_button_using_gamepad">Controler conectat\n%1$s: Meniu</string>
     <string name="game_toast_load_state_failed">Nu se poate încărca această stare</string>
     <string name="game_toast_quick_save_loaded">Starea a fost încărcată</string>
     <string name="game_toast_quick_save_saved">Starea a fost salvată</string>
@@ -543,4 +542,25 @@
     <string name="setup_games_title">Alege dosarul tău de jocuri</string>
     <string name="setup_microphone">Microfon</string>
     <string name="setup_next">Următorul</string>
+
+    <string name="activity_covers">Se descarcă coperțile: %1$s din %2$s</string>
+    <string name="activity_cheats">Se descarcă trucurile: %1$s din %2$s</string>
+    <string name="activity_amount">%1$s din %2$s</string>
+    <string name="activity_other">%1$s: %2$s</string>
+    <string name="activity_scan">Se caută jocuri: %1$s</string>
+    <string name="activity_sync">Se sincronizează cu Google Drive</string>
+    <string name="activity_artwork">Se importă imaginile</string>
+    <string name="notice_state_saved">Starea %1$s a fost salvată</string>
+    <string name="notice_state_loaded">Starea %1$s a fost încărcată</string>
+    <string name="notice_state_not_loaded">Starea %1$s nu poate fi încărcată</string>
+    <string name="notice_autosave_loaded">Salvarea automată a fost încărcată</string>
+    <string name="notice_earlier_autosave_loaded">Salvarea automată anterioară %1$s a fost încărcată</string>
+    <string name="notice_earlier_autosave_not_loaded">Salvarea automată anterioară %1$s nu poate fi încărcată</string>
+    <string name="notice_restarted">Joc repornit</string>
+    <string name="notice_sound_on">Sunet pornit</string>
+    <string name="notice_sound_off">Sunet oprit</string>
+    <string name="notice_connected">%1$s conectat</string>
+    <string name="notice_disconnected">%1$s deconectat</string>
+    <string name="notice_player">Jucătorul %1$s</string>
+    <string name="notice_menu_shortcut">%1$s: Meniu</string>
 </resources>

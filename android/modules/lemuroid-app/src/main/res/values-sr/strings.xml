@@ -87,7 +87,6 @@
     <string name="game_menu_center_tilt">Центрирај нагиб</string>
     <string name="game_menu_center_tilt_description">Држите уређај као када играте, па додирните. Игра се наставља са тим положајем као центром.</string>
     <string name="game_loading_preparing_game">Припрема игре…</string>
-    <string name="game_toast_settings_button_using_gamepad">Гејмпад је повезан\n%1$s: Мени</string>
     <string name="game_toast_load_state_failed">Не могу да учитам ово стање</string>
     <string name="game_toast_quick_save_loaded">Стање је учитано</string>
     <string name="game_toast_quick_save_saved">Стање је сачувано</string>
@@ -555,4 +554,25 @@
     <string name="setup_games_title">Изаберите фасциклу са играма</string>
     <string name="setup_microphone">Микрофон</string>
     <string name="setup_next">Следеће</string>
+
+    <string name="activity_covers">Преузимање омота: %1$s од %2$s</string>
+    <string name="activity_cheats">Преузимање варалица: %1$s од %2$s</string>
+    <string name="activity_amount">%1$s од %2$s</string>
+    <string name="activity_other">%1$s: %2$s</string>
+    <string name="activity_scan">Тражење игара: %1$s</string>
+    <string name="activity_sync">Синхронизација са Google диском</string>
+    <string name="activity_artwork">Увоз слика</string>
+    <string name="notice_state_saved">Стање %1$s је сачувано</string>
+    <string name="notice_state_loaded">Стање %1$s је учитано</string>
+    <string name="notice_state_not_loaded">Стање %1$s не може да се учита</string>
+    <string name="notice_autosave_loaded">Аутоматско чување је учитано</string>
+    <string name="notice_earlier_autosave_loaded">Раније аутоматско чување %1$s је учитано</string>
+    <string name="notice_earlier_autosave_not_loaded">Раније аутоматско чување %1$s не може да се учита</string>
+    <string name="notice_restarted">Игра је поново покренута</string>
+    <string name="notice_sound_on">Звук је укључен</string>
+    <string name="notice_sound_off">Звук је искључен</string>
+    <string name="notice_connected">Повезано: %1$s</string>
+    <string name="notice_disconnected">Прекинута веза: %1$s</string>
+    <string name="notice_player">Играч %1$s</string>
+    <string name="notice_menu_shortcut">%1$s: Мени</string>
 </resources>

@@ -321,7 +321,6 @@ Play %1	运行 %1
 Play the last game again	再次运行上次的游戏
 Close the game first: its saves are synced when it ends.	请先关闭游戏：存档会在游戏结束时同步。
 Choose RetroArch's folder, or its thumbnails folder	选择 RetroArch 的文件夹，或其缩略图文件夹
-Importing artwork	正在导入图片
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	该文件夹中没有 RetroArch 的图片。图片位于 RetroArch 的“thumbnails”文件夹中。
 Imported 1 picture.	已导入 1 张图片。
 Imported %1 pictures.	已导入 %1 张图片。
@@ -350,11 +349,9 @@ Games in a folder named after their system ("PSX", "Dreamcast") open without ask
 State slot %1	状态栏位 %1
 This game has a single disc	此游戏只有一张光盘
 This system has no fast-forward	此机种不支持快进
-Sound on	声音已开启
 Earlier autosave %1	较早的自动存档 %1
 Only for %1	仅限 %1
 Looking for games: %1	正在查找游戏：%1
-Syncing with Google Drive	正在与 Google 云端硬盘同步
 Downloading cheats: %1 of %2	正在下载金手指：%1/%2
 Downloading covers: %1 of %2	正在下载封面：%1/%2
 The game isn't answering. Close it without saving?	游戏没有响应。不保存就关闭？
@@ -365,7 +362,6 @@ The graphics card's driver stopped working, so the game was closed.\nIf it happe
 Saved state %1	状态 %1 已保存
 Loaded earlier autosave %1	较早的自动存档 %1 已读取
 Earlier autosave %1 can't be loaded	无法读取较早的自动存档 %1
-Loaded autosave	自动存档已读取
 Loaded state %1	状态 %1 已读取
 State %1 can't be loaded	无法读取状态 %1
 Screenshot saved	截图已保存
@@ -375,7 +371,6 @@ This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may
 Graphics driver crashed\nThe game was reopened	显卡驱动程序崩溃\n游戏已重新打开
 Graphics driver crashed\nThe game goes on	显卡驱动程序崩溃\n游戏继续运行
 Paused	已暂停
-Sound off	声音已关闭
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	按下手柄上的按键或键盘上的键，即可看到是哪一个。多个设备可以属于同一玩家。
 Press a button on a gamepad to see which one it is. Several can be the same player.	按下手柄上的按键，即可看到是哪一个。多个手柄可以属于同一玩家。
 Keyboards	键盘
@@ -388,7 +383,6 @@ Game save couldn't be written	无法写入游戏存档
 Save and autosave don't match\nStarting from the save	游戏存档与自动存档不一致\n从游戏存档开始
 Autosave kept crashing\nLoading an older one	自动存档多次崩溃\n正在读取较早的存档
 Autosave kept crashing\nStarting without it	自动存档多次崩溃\n不使用它启动
-Game restarted	游戏已重新启动
 Same as screen	与屏幕相同
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	无限制不等待屏幕：延迟更低，但画面可能撕裂。快进也会超过 60。重新打开游戏后生效。
 By position	按位置

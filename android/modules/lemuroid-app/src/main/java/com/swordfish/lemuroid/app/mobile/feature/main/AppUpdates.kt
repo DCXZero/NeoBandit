@@ -1,7 +1,6 @@
 package com.swordfish.lemuroid.app.mobile.feature.main
 
 import android.content.Context
-import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -31,6 +30,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.library.DownloadSettings
 import com.swordfish.lemuroid.app.shared.loading.LoadingBar
+import com.swordfish.lemuroid.app.shared.notices.AppNotices
 import com.swordfish.lemuroid.ext.feature.update.AppUpdater
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -113,7 +113,7 @@ fun AppUpdateDialogs() {
                     state = UpdateState.Available(release)
                 } else {
                     val message = if (result.isSuccess) R.string.update_up_to_date else R.string.update_check_failed
-                    Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                    AppNotices.show(context, message, problem = result.isFailure)
                 }
             }
         }
@@ -142,7 +142,7 @@ fun AppUpdateDialogs() {
         val apk = downloaded.apk
         val installed = apk != null && runCatching { context.startActivity(updater.installIntent(apk)) }.isSuccess
         if (!installed) {
-            Toast.makeText(context, R.string.update_download_failed, Toast.LENGTH_LONG).show()
+            AppNotices.show(context, R.string.update_download_failed, problem = true)
             openReleasePage(context, updater, downloaded.release)
         }
     }

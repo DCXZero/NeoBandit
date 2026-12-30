@@ -59,7 +59,8 @@ import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LemuroidViewMode
-import com.swordfish.lemuroid.app.shared.loading.LoadingBar
+import com.swordfish.lemuroid.app.shared.loading.WorkEdgeLine
+import com.swordfish.lemuroid.app.shared.loading.WorkEdgeText
 import com.swordfish.lemuroid.app.shared.savesync.SaveSyncWork
 
 @Composable
@@ -70,33 +71,23 @@ fun MainTopBar(
     mainUIState: MainViewModel.UiState,
 ) {
     Column {
-        LemuroidTopAppBar(
-            route = currentRoute,
-            navController = navController,
-            mainUIState = mainUIState,
-            onUpdateQueryString = onUpdateQueryString,
-        )
-
-        // Still there while it goes away.
-        var name by remember { mutableStateOf(mainUIState.operationInProgress) }
-        if (mainUIState.operationInProgress != null) name = mainUIState.operationInProgress
-        AnimatedVisibility(mainUIState.operationInProgress != null) {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
-                verticalAlignment = Alignment.CenterVertically,
+        Box {
+            LemuroidTopAppBar(
+                route = currentRoute,
+                navController = navController,
+                mainUIState = mainUIState,
+                onUpdateQueryString = onUpdateQueryString,
+            )
+            androidx.compose.animation.AnimatedVisibility(
+                visible = mainUIState.operationInProgress != null,
+                modifier = Modifier.align(Alignment.BottomCenter),
+                enter = fadeIn(tween(SCREEN_FADE_MS)),
+                exit = fadeOut(tween(SCREEN_FADE_MS)),
             ) {
-                LoadingBar()
-                Text(
-                    text = name?.let { stringResource(it) }.orEmpty(),
-                    modifier = Modifier.weight(1f, fill = false),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    style = MaterialTheme.typography.labelMedium,
-                )
+                WorkEdgeLine(mainUIState.operationInProgress)
             }
         }
+        WorkEdgeText(mainUIState.operationInProgress)
     }
 }
 

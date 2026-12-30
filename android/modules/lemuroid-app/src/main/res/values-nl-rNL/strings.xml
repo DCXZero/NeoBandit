@@ -87,7 +87,6 @@
     <string name="game_menu_center_tilt">Kanteling centreren</string>
     <string name="game_menu_center_tilt_description">Houd het apparaat vast zoals je speelt en tik. Het spel gaat verder met die positie als midden.</string>
     <string name="game_loading_preparing_game">Spel voorbereiden…</string>
-    <string name="game_toast_settings_button_using_gamepad">Gamepad verbonden\n%1$s: Menu</string>
     <string name="game_toast_load_state_failed">Kan deze status niet laden</string>
     <string name="game_toast_quick_save_loaded">State geladen</string>
     <string name="game_toast_quick_save_saved">State opgeslagen</string>
@@ -554,4 +553,25 @@
     <string name="setup_games_title">Kies je gamemap</string>
     <string name="setup_microphone">Microfoon</string>
     <string name="setup_next">Volgende</string>
+
+    <string name="activity_covers">Hoesjes downloaden: %1$s van %2$s</string>
+    <string name="activity_cheats">Cheats downloaden: %1$s van %2$s</string>
+    <string name="activity_amount">%1$s van %2$s</string>
+    <string name="activity_other">%1$s: %2$s</string>
+    <string name="activity_scan">Games zoeken: %1$s</string>
+    <string name="activity_sync">Synchroniseren met Google Drive</string>
+    <string name="activity_artwork">Afbeeldingen importeren</string>
+    <string name="notice_state_saved">State %1$s opgeslagen</string>
+    <string name="notice_state_loaded">State %1$s geladen</string>
+    <string name="notice_state_not_loaded">State %1$s kan niet worden geladen</string>
+    <string name="notice_autosave_loaded">Autosave geladen</string>
+    <string name="notice_earlier_autosave_loaded">Eerdere autosave %1$s geladen</string>
+    <string name="notice_earlier_autosave_not_loaded">Eerdere autosave %1$s kan niet worden geladen</string>
+    <string name="notice_restarted">Game herstart</string>
+    <string name="notice_sound_on">Geluid aan</string>
+    <string name="notice_sound_off">Geluid uit</string>
+    <string name="notice_connected">%1$s verbonden</string>
+    <string name="notice_disconnected">%1$s niet meer verbonden</string>
+    <string name="notice_player">Speler %1$s</string>
+    <string name="notice_menu_shortcut">%1$s: Menu</string>
 </resources>

@@ -11,7 +11,8 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
 import com.swordfish.lemuroid.app.shared.library.DownloadSettings
 import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
-import com.swordfish.lemuroid.app.utils.android.createSyncForegroundInfo
+import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor.Operation
+import com.swordfish.lemuroid.app.shared.library.WorkReport
 import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjection
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import com.swordfish.lemuroid.lib.storage.LowStorage
@@ -38,19 +39,20 @@ class CheatsDownloadWork(
     lateinit var retrogradeDatabase: RetrogradeDatabase
 
     // Downloads and file writes block: run them on the IO threads, not the CPU ones.
-    override suspend fun doWork(): Result = withContext(Dispatchers.IO) { download() }
-
-    private suspend fun download(): Result {
-        AndroidWorkerInjection.inject(this)
-        if (inputData.getBoolean(KEY_FBNEO_AFTER_SCAN, false)) return fbneoAfterScan()
-
-        val notifications = NotificationsManager(applicationContext)
-        setForegroundAsync(
-            createSyncForegroundInfo(
+    override suspend fun doWork(): Result =
+        withContext(Dispatchers.IO) {
+            AndroidWorkerInjection.inject(this@CheatsDownloadWork)
+            if (inputData.getBoolean(KEY_FBNEO_AFTER_SCAN, false)) return@withContext fbneoAfterScan()
+            WorkReport(
+                this@CheatsDownloadWork,
+                Operation.CHEATS_DOWNLOAD,
                 NotificationsManager.CHEATS_DOWNLOAD_NOTIFICATION_ID,
-                notifications.cheatsDownloadNotification(),
-            ),
-        )
+                NotificationsManager::cheatsDownloadNotification,
+            ).during(::download)
+        }
+
+    private suspend fun download(report: WorkReport): Result {
+        val notifications = NotificationsManager(applicationContext)
 
         val store = CheatStore(applicationContext)
         var downloaded = 0
@@ -62,7 +64,11 @@ class CheatsDownloadWork(
                         it,
                     )
                 }
-            for (game in otherGames) {
+            // FBNeo games get FBNeo's own cheat files (the core reads them as the game loads).
+            val missing = fbneoGames.filter { !FbneoCheats.isDownloaded(applicationContext, it) }
+            val all = otherGames.size + missing.size
+            for ((index, game) in otherGames.withIndex()) {
+                report.tell(index, all)
                 if (isStopped) break
                 // NeoBandit: stop once the storage is full, and say so.
                 if (LowStorage.isLow(applicationContext)) {
@@ -71,19 +77,19 @@ class CheatsDownloadWork(
                 }
                 if (store.downloadIfMissing(game)) downloaded++
             }
-            // FBNeo games get FBNeo's own cheat files (the core reads them as the game loads): many at
-            // once come from FBNeo's whole collection, downloaded once.
-            val missing = fbneoGames.filter { !FbneoCheats.isDownloaded(applicationContext, it) }
+            // Many at once come from FBNeo's whole collection, downloaded once.
+            val tellFbneo = { index: Int -> report.tell(otherGames.size + index, all) }
             val fromArchive =
                 if (!isStopped && !noStorage && missing.size >= FbneoCheats.ARCHIVE_THRESHOLD) {
-                    FbneoCheats.downloadFromArchive(applicationContext, missing)
+                    FbneoCheats.downloadFromArchive(applicationContext, missing, tellFbneo)
                 } else {
                     null
                 }
             if (fromArchive != null) {
                 downloaded += fromArchive
             } else {
-                for (game in missing) {
+                for ((index, game) in missing.withIndex()) {
+                    tellFbneo(index)
                     if (isStopped || noStorage) break
                     if (LowStorage.isLow(applicationContext)) {
                         noStorage = true
@@ -105,6 +111,7 @@ class CheatsDownloadWork(
             applicationContext.getString(R.string.cheats_download_result_title),
             applicationContext.getString(R.string.cheats_download_result, downloaded) +
                 if (noStorage) "\n" + applicationContext.getString(R.string.storage_full_cheats) else "",
+            problem = noStorage,
         )
         return Result.success()
     }
@@ -122,7 +129,7 @@ class CheatsDownloadWork(
             // Many at once (a new romset folder): FBNeo's whole collection, like Download resources.
             val fromArchive =
                 if (missing.size >= FbneoCheats.ARCHIVE_THRESHOLD && !LowStorage.isLow(applicationContext)) {
-                    FbneoCheats.downloadFromArchive(applicationContext, missing)
+                    FbneoCheats.downloadFromArchive(applicationContext, missing) {}
                 } else {
                     null
                 }

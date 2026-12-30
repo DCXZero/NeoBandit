@@ -42,6 +42,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.onCompletion
@@ -267,8 +268,9 @@ class GameViewModelInput(
             initializeControllerConfigsFlow()
         }
 
-        owner.launchOnState(Lifecycle.State.CREATED) {
-            initializeGamePadShortcutsFlow()
+        // While the game is on the screen: what's connected or not when it comes back isn't news.
+        owner.launchOnState(Lifecycle.State.STARTED) {
+            initializeGamePadNoticesFlow()
         }
 
         owner.launchOnState(Lifecycle.State.CREATED) {
@@ -295,24 +297,52 @@ class GameViewModelInput(
         }
     }
 
-    private suspend fun initializeGamePadShortcutsFlow() {
+    private var menuShortcutTold = false
+
+    /** Says which controllers come and go, as on desktop, and how to open the menu with them. */
+    private suspend fun initializeGamePadNoticesFlow() {
+        var before: List<InputDevice>? = null
         inputDeviceManager
-            .getGameShortcutsObservable()
-            .distinctUntilChanged()
-            .safeCollect { allShortcuts ->
-                allShortcuts.values
-                    .firstNotNullOfOrNull { shortcuts ->
-                        shortcuts.firstOrNull { it.type == GameShortcutType.MENU }
-                    }?.let {
-                        val message =
-                            appContext.resources.getString(
-                                R.string.game_toast_settings_button_using_gamepad,
-                                it.name,
-                            )
-                        sideEffects.showMessage(message, R.drawable.ic_gamepad)
-                    }
+            .getEnabledInputsObservable()
+            .map { devices -> devices.filter { !inputDeviceManager.isRemote(it) } }
+            .safeCollect { now ->
+                val known = before
+                before = now
+                if (known == null) {
+                    // The ones that were there as the game started.
+                    if (!menuShortcutTold) now.firstNotNullOfOrNull { menuShortcutOf(it) }?.let { tellGamePad(it) }
+                    menuShortcutTold = true
+                    return@safeCollect
+                }
+                known.filter { it.isNotIn(now) }.forEach {
+                    tellGamePad(appContext.getString(R.string.notice_disconnected, it.name))
+                }
+                val ports = inputDeviceManager.portsOf(now)
+                now.filter { it.isNotIn(known) }.forEach { device ->
+                    tellGamePad(
+                        listOfNotNull(
+                            appContext.getString(R.string.notice_connected, device.name),
+                            ports(device)?.let { appContext.getString(R.string.notice_player, (it + 1).toString()) },
+                            menuShortcutOf(device),
+                        ).joinToString("\n"),
+                    )
+                }
             }
     }
+
+    private fun InputDevice.isNotIn(devices: List<InputDevice>) = devices.none { it.descriptor == descriptor }
+
+    private fun tellGamePad(text: String) = sideEffects.showMessage(text, R.drawable.ic_gamepad)
+
+    private suspend fun menuShortcutOf(device: InputDevice): String? =
+        inputDeviceManager
+            .getGameShortcutsObservable()
+            .first()
+            .entries
+            .firstOrNull { it.key.descriptor == device.descriptor }
+            ?.value
+            ?.firstOrNull { it.type == GameShortcutType.MENU }
+            ?.let { appContext.getString(R.string.notice_menu_shortcut, it.name) }
 
     private suspend fun initializeGamePadKeysFlow() {
         val pressedKeys = mutableMapOf<InputDevice, MutableSet<Int>>()

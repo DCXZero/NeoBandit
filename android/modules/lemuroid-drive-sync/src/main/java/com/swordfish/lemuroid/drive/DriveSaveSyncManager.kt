@@ -78,14 +78,17 @@ open class DriveSaveSyncManager(
         }
     }
 
-    override suspend fun sync(cores: Set<CoreID>): Unit =
+    override suspend fun sync(
+        cores: Set<CoreID>,
+        onProgress: (done: Int, all: Int) -> Unit,
+    ): Unit =
         withContext(Dispatchers.IO) {
             val job = coroutineContext.job
             synchronized(SYNC_LOCK) {
                 stopIfAsked = { job.ensureActive() }
                 val saveSyncResult =
                     runCatching {
-                        performSaveSyncForCores(cores)
+                        performSaveSyncForCores(cores, onProgress)
                     }
 
                 saveSyncResult.onFailure {
@@ -100,16 +103,40 @@ open class DriveSaveSyncManager(
      */
     private var stopIfAsked: () -> Unit = {}
 
-    private fun performSaveSyncForCores(cores: Set<CoreID>) {
+    private fun performSaveSyncForCores(
+        cores: Set<CoreID>,
+        onProgress: (done: Int, all: Int) -> Unit,
+    ) {
         val drive = DriveFactory(access).create() ?: return
+        // What each folder has is found out first: how much there is to do is known then.
+        val files = mutableListOf<() -> Unit>()
+        // One that can't be read doesn't hold back the ones before it.
+        val problem = runCatching { listFiles(drive, cores, files) }.exceptionOrNull()
 
+        files.forEachIndexed { index, sync ->
+            stopIfAsked()
+            onProgress(index, files.size)
+            sync()
+        }
+        problem?.let { throw it }
+
+        lastSyncTimestamp = System.currentTimeMillis()
+    }
+
+    /** Adds to [files] what syncs each file. */
+    private fun listFiles(
+        drive: Drive,
+        cores: Set<CoreID>,
+        files: MutableList<() -> Unit>,
+    ) {
         // Battery saves and states live in the NeoBandit folder (saves/<system>, states/<system>), and
         // so do FBNeo's and MAME 2003-Plus's own save files (saves/fbneo, saves/mame/hi...).
         // NeoBandit: saves/core-saves-backup is left out: it's a copy of the core saves synced below.
         mainFolderTree(MainFolder.SAVES)?.let {
-            syncLocalAndRemoteFolder(drive, getOrCreateAppDataFolder("saves"), it, null) { path ->
-                !path.startsWith("${CoreSavesBackup.FOLDER}/")
-            }
+            files +=
+                filesToSync(drive, getOrCreateAppDataFolder("saves"), it, null) { path ->
+                    !path.startsWith("${CoreSavesBackup.FOLDER}/")
+                }
         }
 
         // Saves that the other cores write themselves (PSP SAVEDATA, 3DS, DOS...) are in app storage.
@@ -117,28 +144,28 @@ open class DriveSaveSyncManager(
         // (*.srm, they move to the NeoBandit folder), installed 3DS titles, PSP system files or files
         // over 50 MB.
         val coreSavesRoot = directoriesManager.getSavesDirectory()
-        syncLocalAndRemoteFolder(
-            drive,
-            getOrCreateAppDataFolder("core-saves"),
-            LocalTree.Files(coreSavesRoot) {
-                CoreSavesBackup.isCoreSave(it.relativeTo(coreSavesRoot).invariantSeparatorsPath, it.length())
-            },
-            null,
-        ) { path -> CoreSavesBackup.isCoreSave(path, 0) }
+        files +=
+            filesToSync(
+                drive,
+                getOrCreateAppDataFolder("core-saves"),
+                LocalTree.Files(coreSavesRoot) {
+                    CoreSavesBackup.isCoreSave(it.relativeTo(coreSavesRoot).invariantSeparatorsPath, it.length())
+                },
+                null,
+            ) { path -> CoreSavesBackup.isCoreSave(path, 0) }
 
         if (cores.isNotEmpty()) {
             mainFolderTree(MainFolder.STATES)?.let {
-                syncLocalAndRemoteFolder(drive, getOrCreateAppDataFolder("states"), it, systemFolders(cores))
+                files += filesToSync(drive, getOrCreateAppDataFolder("states"), it, systemFolders(cores))
             }
-            syncLocalAndRemoteFolder(
-                drive,
-                getOrCreateAppDataFolder("state-previews"),
-                LocalTree.Files(directoriesManager.getStatesPreviewDirectory()),
-                cores.map { it.coreName }.toSet(),
-            )
+            files +=
+                filesToSync(
+                    drive,
+                    getOrCreateAppDataFolder("state-previews"),
+                    LocalTree.Files(directoriesManager.getStatesPreviewDirectory()),
+                    cores.map { it.coreName }.toSet(),
+                )
         }
-
-        lastSyncTimestamp = System.currentTimeMillis()
     }
 
     override fun computeSavesSpace(): String {
@@ -170,24 +197,25 @@ open class DriveSaveSyncManager(
             .map { "${MainFolder.systemFolderName(it.id.dbname)}/" }
             .toSet()
 
-    private fun syncLocalAndRemoteFolder(
+    /** Each does one of the folder's files. */
+    private fun filesToSync(
         drive: Drive,
         remoteFolderId: String,
         localTree: LocalTree,
         prefixes: Set<String>?,
         include: (String) -> Boolean = { true },
-    ) {
+    ): List<() -> Unit> {
+        stopIfAsked()
         val remoteFiles = getRemoteFiles(drive, remoteFolderId)
         val remoteFilesMap = buildRemoteFileMap(remoteFiles)
         val localFilesMap = localTree.files()
 
         // NeoBandit: backups stay on the device (they change at every game session).
-        getFilteredKeys(remoteFilesMap.keys + localFilesMap.keys, prefixes)
+        return getFilteredKeys(remoteFilesMap.keys + localFilesMap.keys, prefixes)
             .filter {
                 !isLocalBackup(it) && include(it)
-            }.forEach {
-                stopIfAsked()
-                handleFileSync(drive, remoteFolderId, localTree, it, remoteFilesMap[it], localFilesMap)
+            }.map { path ->
+                { handleFileSync(drive, remoteFolderId, localTree, path, remoteFilesMap[path], localFilesMap) }
             }
     }
 

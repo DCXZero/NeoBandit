@@ -87,7 +87,6 @@
     <string name="game_menu_center_tilt">توسيط الإمالة</string>
     <string name="game_menu_center_tilt_description">أمسك الجهاز بالطريقة التي تلعب بها ثم انقر. تستأنف اللعبة وتصبح تلك الوضعية هي المركز.</string>
     <string name="game_loading_preparing_game">جاري إعداد اللعبة…</string>
-    <string name="game_toast_settings_button_using_gamepad">تم توصيل وحدة التحكم\n%1$s: القائمة</string>
     <string name="game_toast_load_state_failed">لا يمكن تحميل هذه الحالة</string>
     <string name="game_toast_quick_save_loaded">حُمّلت الحالة</string>
     <string name="game_toast_quick_save_saved">حُفظت الحالة</string>
@@ -558,4 +557,25 @@
     <string name="setup_games_title">اختر مجلد ألعابك</string>
     <string name="setup_microphone">الميكروفون</string>
     <string name="setup_next">التالي</string>
+
+    <string name="activity_covers">جارٍ تنزيل الأغلفة: %1$s من %2$s</string>
+    <string name="activity_cheats">جارٍ تنزيل أكواد الغش: %1$s من %2$s</string>
+    <string name="activity_amount">%1$s من %2$s</string>
+    <string name="activity_other">%1$s: %2$s</string>
+    <string name="activity_scan">جارٍ البحث عن الألعاب: %1$s</string>
+    <string name="activity_sync">جارٍ المزامنة مع Google Drive</string>
+    <string name="activity_artwork">جارٍ استيراد الصور</string>
+    <string name="notice_state_saved">حُفظت الحالة %1$s</string>
+    <string name="notice_state_loaded">حُمّلت الحالة %1$s</string>
+    <string name="notice_state_not_loaded">لا يمكن تحميل الحالة %1$s</string>
+    <string name="notice_autosave_loaded">حُمّل الحفظ التلقائي</string>
+    <string name="notice_earlier_autosave_loaded">حُمّل الحفظ التلقائي السابق %1$s</string>
+    <string name="notice_earlier_autosave_not_loaded">لا يمكن تحميل الحفظ التلقائي السابق %1$s</string>
+    <string name="notice_restarted">أُعيد تشغيل اللعبة</string>
+    <string name="notice_sound_on">الصوت يعمل</string>
+    <string name="notice_sound_off">الصوت متوقف</string>
+    <string name="notice_connected">اتصل %1$s</string>
+    <string name="notice_disconnected">انقطع %1$s</string>
+    <string name="notice_player">اللاعب %1$s</string>
+    <string name="notice_menu_shortcut">%1$s: القائمة</string>
 </resources>

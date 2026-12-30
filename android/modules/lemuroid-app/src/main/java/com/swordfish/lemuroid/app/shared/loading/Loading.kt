@@ -25,12 +25,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.swordfish.lemuroid.app.shared.library.WorkProgress
 
 /** While a game starts, or everything else waits, in dp. */
 internal const val LARGE_LOADING = 96
@@ -38,19 +40,24 @@ internal const val LARGE_LOADING = 96
 private const val DARK_LAYER = 0xE60A0A0A
 private const val LIGHT_LAYER = 0xE6F3F3F3
 
-/** NeoBandit: the raccoon looking around over its bar, [size] wide. For pages and dialogs; [LoadingBar] is for small places. */
+/**
+ * NeoBandit: the raccoon looking around over its bar, [size] wide. For pages and dialogs; [LoadingBar] is for small
+ * places. [progress]: from 0 to 1, when it's known.
+ */
 @Composable
 fun LoadingAnimation(
     modifier: Modifier = Modifier,
     size: Dp = 64.dp,
     dark: Boolean = isDark(),
+    progress: Float? = null,
 ) {
     val painter = rememberPainter(dark)
     val high = with(LocalDensity.current) { painter.highOf(size.toPx()).toDp() }
     val frame = frames()
     Canvas(modifier = modifier.size(size, high)) {
         frame.value
-        drawIntoCanvas { painter.drawRaccoon(it.nativeCanvas, this.size.width) }
+        val mirrored = layoutDirection == LayoutDirection.Rtl
+        drawIntoCanvas { painter.drawRaccoon(it.nativeCanvas, this.size.width, progress, mirrored) }
     }
 }
 
@@ -80,8 +87,9 @@ fun LoadingLayer(
     message: String,
     action: String? = null,
     onAction: () -> Unit = {},
+    progress: WorkProgress.Progress? = null,
 ) {
-    LoadingPanel(message, Modifier.background(Color(if (isDark()) DARK_LAYER else LIGHT_LAYER))) {
+    LoadingPanel(message, Modifier.background(Color(if (isDark()) DARK_LAYER else LIGHT_LAYER)), progress) {
         if (action != null) {
             val focus = remember { FocusRequester() }
             LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
@@ -95,6 +103,7 @@ fun LoadingLayer(
 fun LoadingPanel(
     message: String,
     modifier: Modifier = Modifier,
+    progress: WorkProgress.Progress? = null,
     below: @Composable () -> Unit = {},
 ) {
     Box(
@@ -106,13 +115,26 @@ fun LoadingPanel(
             verticalArrangement = Arrangement.spacedBy(28.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            LoadingAnimation(size = LARGE_LOADING.dp)
-            Text(
-                text = message,
-                color = MaterialTheme.colorScheme.onSurface,
-                textAlign = TextAlign.Center,
-                style = MaterialTheme.typography.titleMedium,
-            )
+            LoadingAnimation(size = LARGE_LOADING.dp, progress = progress?.part)
+            Column(
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text(
+                    text = message,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    textAlign = TextAlign.Center,
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                // Files that are synced or imported aren't something to count for the user.
+                if (progress != null && progress.bytes && progress.all > 0) {
+                    Text(
+                        text = WorkProgress.amountOf(LocalContext.current, progress),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            }
             below()
         }
     }

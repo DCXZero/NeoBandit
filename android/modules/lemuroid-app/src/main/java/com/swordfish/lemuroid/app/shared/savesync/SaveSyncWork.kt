@@ -14,7 +14,8 @@ import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
-import com.swordfish.lemuroid.app.utils.android.createSyncForegroundInfo
+import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor.Operation
+import com.swordfish.lemuroid.app.shared.library.WorkReport
 import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjection
 import com.swordfish.lemuroid.lib.library.findByName
 import com.swordfish.lemuroid.lib.savesync.SaveSyncManager
@@ -45,8 +46,6 @@ class SaveSyncWork(
             return Result.success()
         }
 
-        displayNotification()
-
         val coresToSync =
             settingsManager
                 .syncStatesCores()
@@ -54,7 +53,12 @@ class SaveSyncWork(
                 .toSet()
 
         try {
-            saveSyncManager.sync(coresToSync)
+            WorkReport(
+                this,
+                Operation.SAVES_SYNC,
+                NotificationsManager.SAVE_SYNC_NOTIFICATION_ID,
+                NotificationsManager::saveSyncNotification,
+            ).during { saveSyncManager.sync(coresToSync, it::tell) }
         } catch (e: Throwable) {
             Timber.e(e, "Error in saves sync")
         }
@@ -78,17 +82,6 @@ class SaveSyncWork(
         val isAutoSync = inputData.getBoolean(IS_AUTO, false)
         val isManualSync = !isAutoSync
         return (settingsManager.autoSaveSync() && isAutoSync) || isManualSync
-    }
-
-    private fun displayNotification() {
-        val notificationsManager = NotificationsManager(applicationContext)
-
-        val foregroundInfo =
-            createSyncForegroundInfo(
-                NotificationsManager.SAVE_SYNC_NOTIFICATION_ID,
-                notificationsManager.saveSyncNotification(),
-            )
-        setForegroundAsync(foregroundInfo)
     }
 
     companion object {

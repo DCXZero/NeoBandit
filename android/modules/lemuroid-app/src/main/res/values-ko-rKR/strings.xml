@@ -87,7 +87,6 @@
     <string name="game_menu_center_tilt">기울기 중앙 맞추기</string>
     <string name="game_menu_center_tilt_description">플레이할 때처럼 기기를 잡고 탭하세요. 게임이 다시 시작되고 그 자세가 중앙이 됩니다.</string>
     <string name="game_loading_preparing_game">게임 준비 중…</string>
-    <string name="game_toast_settings_button_using_gamepad">게임패드 연결됨\n%1$s: 메뉴</string>
     <string name="game_toast_load_state_failed">이 상태저장을 열 수 없습니다</string>
     <string name="game_toast_quick_save_loaded">상태 불러옴</string>
     <string name="game_toast_quick_save_saved">상태 저장됨</string>
@@ -553,4 +552,25 @@
     <string name="setup_games_title">게임 폴더 선택</string>
     <string name="setup_microphone">마이크</string>
     <string name="setup_next">다음</string>
+
+    <string name="activity_covers">커버 다운로드 중: %1$s/%2$s</string>
+    <string name="activity_cheats">치트 다운로드 중: %1$s/%2$s</string>
+    <string name="activity_amount">%1$s/%2$s</string>
+    <string name="activity_other">%1$s: %2$s</string>
+    <string name="activity_scan">게임 찾는 중: %1$s</string>
+    <string name="activity_sync">Google Drive와 동기화 중</string>
+    <string name="activity_artwork">아트워크 가져오는 중</string>
+    <string name="notice_state_saved">상태 %1$s 저장됨</string>
+    <string name="notice_state_loaded">상태 %1$s 불러옴</string>
+    <string name="notice_state_not_loaded">상태 %1$s을(를) 불러올 수 없음</string>
+    <string name="notice_autosave_loaded">자동 저장 불러옴</string>
+    <string name="notice_earlier_autosave_loaded">이전 자동 저장 %1$s 불러옴</string>
+    <string name="notice_earlier_autosave_not_loaded">이전 자동 저장 %1$s을(를) 불러올 수 없음</string>
+    <string name="notice_restarted">게임을 다시 시작함</string>
+    <string name="notice_sound_on">소리 켜짐</string>
+    <string name="notice_sound_off">소리 꺼짐</string>
+    <string name="notice_connected">%1$s 연결됨</string>
+    <string name="notice_disconnected">%1$s 연결 끊김</string>
+    <string name="notice_player">플레이어 %1$s</string>
+    <string name="notice_menu_shortcut">%1$s: 메뉴</string>
 </resources>

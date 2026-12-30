@@ -74,20 +74,26 @@ class SavesImporter(
     }
 
     /** Imports from a picked folder (tree uri) or a picked ZIP file (document uri). Null if nothing usable. */
-    suspend fun importFrom(uri: Uri): Result? =
+    suspend fun importFrom(
+        uri: Uri,
+        onProgress: (done: Int, all: Int) -> Unit,
+    ): Result? =
         withContext(Dispatchers.IO) {
             if (externalSavesStorage.importedSavesFolder() == null) return@withContext null
 
             // ZIP entries are unpacked to a temporary folder rather than kept in memory.
             val unpackDir = File(appContext.cacheDir, "saves-import").apply { deleteRecursively() }
             try {
-                importFiles(if (isZip(uri)) collectFromZip(uri, unpackDir) else collectFromFolder(uri))
+                importFiles(if (isZip(uri)) collectFromZip(uri, unpackDir) else collectFromFolder(uri), onProgress)
             } finally {
                 unpackDir.deleteRecursively()
             }
         }
 
-    private suspend fun importFiles(files: List<SourceFile>): Result? {
+    private suspend fun importFiles(
+        files: List<SourceFile>,
+        onProgress: (done: Int, all: Int) -> Unit,
+    ): Result? {
         if (files.isEmpty()) return null
 
         // Folder names and ROM extensions first; the game database only for what's left.
@@ -122,6 +128,7 @@ class SavesImporter(
             }
         }
         files.forEachIndexed { i, file ->
+            onProgress(i, files.size)
             val game = matches[i]?.let { library[it] }
             val system = game?.let { MainFolder.systemFolderName(it.systemId) } ?: guessedSystems[i]
             val target = targetFor(file.isState, system) ?: return@forEachIndexed

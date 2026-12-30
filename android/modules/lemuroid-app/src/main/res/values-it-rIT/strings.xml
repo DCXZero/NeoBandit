@@ -88,7 +88,6 @@
     <string name="game_menu_center_tilt">Centra inclinazione</string>
     <string name="game_menu_center_tilt_description">Tieni il dispositivo come quando giochi, poi tocca. Il gioco riprende con quella posizione come centro.</string>
     <string name="game_loading_preparing_game">Preparazione del gioco…</string>
-    <string name="game_toast_settings_button_using_gamepad">Controller collegato\n%1$s: Menu</string>
     <string name="game_toast_load_state_failed">Impossibile caricare questo stato</string>
     <string name="game_toast_quick_save_loaded">Stato caricato</string>
     <string name="game_toast_quick_save_saved">Stato salvato</string>
@@ -555,4 +554,25 @@
     <string name="setup_games_title">Scegli la cartella dei giochi</string>
     <string name="setup_microphone">Microfono</string>
     <string name="setup_next">Avanti</string>
+
+    <string name="activity_covers">Download delle copertine: %1$s di %2$s</string>
+    <string name="activity_cheats">Download dei trucchi: %1$s di %2$s</string>
+    <string name="activity_amount">%1$s di %2$s</string>
+    <string name="activity_other">%1$s: %2$s</string>
+    <string name="activity_scan">Ricerca dei giochi: %1$s</string>
+    <string name="activity_sync">Sincronizzazione con Google Drive</string>
+    <string name="activity_artwork">Importazione delle immagini</string>
+    <string name="notice_state_saved">Stato %1$s salvato</string>
+    <string name="notice_state_loaded">Stato %1$s caricato</string>
+    <string name="notice_state_not_loaded">Impossibile caricare lo stato %1$s</string>
+    <string name="notice_autosave_loaded">Salvataggio automatico caricato</string>
+    <string name="notice_earlier_autosave_loaded">Salvataggio automatico precedente %1$s caricato</string>
+    <string name="notice_earlier_autosave_not_loaded">Impossibile caricare il salvataggio automatico precedente %1$s</string>
+    <string name="notice_restarted">Gioco riavviato</string>
+    <string name="notice_sound_on">Audio attivo</string>
+    <string name="notice_sound_off">Audio disattivato</string>
+    <string name="notice_connected">%1$s collegato</string>
+    <string name="notice_disconnected">%1$s scollegato</string>
+    <string name="notice_player">Giocatore %1$s</string>
+    <string name="notice_menu_shortcut">%1$s: Menu</string>
 </resources>

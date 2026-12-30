@@ -321,7 +321,6 @@ Play %1	%1 spielen
 Play the last game again	Das letzte Spiel wieder spielen
 Close the game first: its saves are synced when it ends.	Schließe zuerst das Spiel: Seine Spielstände werden am Ende synchronisiert.
 Choose RetroArch's folder, or its thumbnails folder	Wähle den Ordner von RetroArch oder seinen Vorschaubilder-Ordner
-Importing artwork	Bilder werden importiert
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	In diesem Ordner sind keine Bilder von RetroArch. Sie sind im Ordner „thumbnails“ von RetroArch.
 Imported 1 picture.	1 Bild importiert.
 Imported %1 pictures.	%1 Bilder importiert.
@@ -350,11 +349,9 @@ Games in a folder named after their system ("PSX", "Dreamcast") open without ask
 State slot %1	Zustandsplatz %1
 This game has a single disc	Dieses Spiel hat nur eine Disc
 This system has no fast-forward	Dieses System hat kein Vorspulen
-Sound on	Ton an
 Earlier autosave %1	Früherer Autosave %1
 Only for %1	Nur für %1
 Looking for games: %1	Suche nach Spielen: %1
-Syncing with Google Drive	Synchronisierung mit Google Drive
 Downloading cheats: %1 of %2	Cheats werden heruntergeladen: %1 von %2
 Downloading covers: %1 of %2	Cover werden heruntergeladen: %1 von %2
 The game isn't answering. Close it without saving?	Das Spiel reagiert nicht. Ohne Speichern schließen?
@@ -365,7 +362,6 @@ The graphics card's driver stopped working, so the game was closed.\nIf it happe
 Saved state %1	Zustand %1 gespeichert
 Loaded earlier autosave %1	Früherer Autosave %1 geladen
 Earlier autosave %1 can't be loaded	Früherer Autosave %1 kann nicht geladen werden
-Loaded autosave	Autosave geladen
 Loaded state %1	Zustand %1 geladen
 State %1 can't be loaded	Zustand %1 kann nicht geladen werden
 Screenshot saved	Screenshot gespeichert
@@ -375,7 +371,6 @@ This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may
 Graphics driver crashed\nThe game was reopened	Grafiktreiber abgestürzt\nDas Spiel wurde neu geöffnet
 Graphics driver crashed\nThe game goes on	Grafiktreiber abgestürzt\nDas Spiel läuft weiter
 Paused	Pausiert
-Sound off	Ton aus
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Drücke eine Taste auf einem Gamepad oder einer Tastatur, um zu sehen, welche es ist. Mehrere können derselbe Spieler sein.
 Press a button on a gamepad to see which one it is. Several can be the same player.	Drücke eine Taste auf einem Gamepad, um zu sehen, welches es ist. Mehrere können derselbe Spieler sein.
 Keyboards	Tastaturen
@@ -388,7 +383,6 @@ Game save couldn't be written	Der Spielstand konnte nicht geschrieben werden
 Save and autosave don't match\nStarting from the save	Spielstand und Autosave passen nicht zusammen\nStart vom Spielstand
 Autosave kept crashing\nLoading an older one	Der Autosave stürzte immer wieder ab\nEin älterer wird geladen
 Autosave kept crashing\nStarting without it	Der Autosave stürzte immer wieder ab\nStart ohne ihn
-Game restarted	Spiel neu gestartet
 Same as screen	Wie der Bildschirm
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Unbegrenzt wartet nicht auf den Bildschirm: weniger Verzögerung, aber das Bild kann zerreißen. Auch der Schnelllauf geht über 60. Wirkt nach erneutem Öffnen des Spiels.
 By position	Nach Position

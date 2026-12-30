@@ -229,6 +229,14 @@ fun MobileGameScreen(
         if (!touchControlsVisibleState.value || !fastForwardButtonVisible.value) {
             FastForwardOverlay(fastForwardSpeed.value, right = !framerateRight.value)
         }
+
+        // Over all the rest. Controls that lie over the game leave only the middle free.
+        val overGame = isLandscape && touchConfig.overGame
+        GameNotices(
+            viewModel,
+            area = viewport.takeIf { controlsVisible && !overGame },
+            centered = controlsVisible && overGame,
+        )
     }
 }
 

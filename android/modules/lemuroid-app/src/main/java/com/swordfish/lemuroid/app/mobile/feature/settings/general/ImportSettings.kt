@@ -1,7 +1,6 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings.general
 
 import android.net.Uri
-import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -29,6 +28,7 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.WarningBox
 import com.swordfish.lemuroid.app.shared.covers.CoversImportWork
 import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor
+import com.swordfish.lemuroid.app.shared.notices.AppNotices
 import com.swordfish.lemuroid.app.shared.saves.SavesImportWork
 import com.swordfish.lemuroid.app.shared.settings.launchPicker
 import com.swordfish.lemuroid.app.shared.storage.FolderPickerContract
@@ -58,7 +58,7 @@ fun ImportSavesDialog(
         // Runs in the background like the library scan (same "working" animation and a
         // notification); the result is shown when it finishes.
         SavesImportWork.start(context, source)
-        Toast.makeText(context, R.string.import_saves_started, Toast.LENGTH_SHORT).show()
+        AppNotices.show(context, R.string.import_saves_started)
         onImportStarted()
     }
     val retroArch = rememberRetroArchFolderAccess { runImport(it) }

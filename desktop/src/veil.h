@@ -8,6 +8,8 @@
 
 namespace app {
 
+class LoadingBar;
+
 /**
  * Fades the whole app window out, to dark or light as the theme, with something in the middle. A window of its own: the game's picture
  * is one too, and nothing inside the app's window can be over it.
@@ -36,11 +38,14 @@ public:
     /** [button]: null: none. */
     WaitDialog(const QString& text, const QString& button, QWidget* window);
     void setVisible(bool visible) override;
+    /** [all]: 0 when it isn't known. */
+    void setDone(int done, int all);
 
 private:
     WaitDialog(const QString& text, const QString& button, Veil* veil);
 
     Veil* veil;
+    LoadingBar* bar;
 };
 
 /** While a game or the full-screen UI opens. Only the middle, with the raccoon, is drawn again. */

@@ -321,7 +321,6 @@ Play %1	%1 indítása
 Play the last game again	Az utolsó játék újra
 Close the game first: its saves are synced when it ends.	Előbb zárd be a játékot: a mentései a végén szinkronizálódnak.
 Choose RetroArch's folder, or its thumbnails folder	Válaszd ki a RetroArch mappáját vagy a bélyegképmappáját
-Importing artwork	Képek importálása
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	Ebben a mappában nincsenek RetroArch-képek. A RetroArch „thumbnails” mappájában vannak.
 Imported 1 picture.	1 kép importálva.
 Imported %1 pictures.	%1 kép importálva.
@@ -350,11 +349,9 @@ Games in a folder named after their system ("PSX", "Dreamcast") open without ask
 State slot %1	%1. állapothely
 This game has a single disc	Ennek a játéknak csak egy lemeze van
 This system has no fast-forward	Ez a rendszer nem gyorsítható
-Sound on	Hang be
 Earlier autosave %1	%1. korábbi automatikus mentés
 Only for %1	Csak ehhez: %1
 Looking for games: %1	Játékok keresése: %1
-Syncing with Google Drive	Szinkronizálás a Google Drive-val
 Downloading cheats: %1 of %2	Csalások letöltése: %1 / %2
 Downloading covers: %1 of %2	Borítók letöltése: %1 / %2
 The game isn't answering. Close it without saving?	A játék nem válaszol. Bezárod mentés nélkül?
@@ -365,7 +362,6 @@ The graphics card's driver stopped working, so the game was closed.\nIf it happe
 Saved state %1	%1. állapot mentve
 Loaded earlier autosave %1	%1. korábbi automatikus mentés betöltve
 Earlier autosave %1 can't be loaded	A(z) %1. korábbi automatikus mentés nem tölthető be
-Loaded autosave	Automatikus mentés betöltve
 Loaded state %1	%1. állapot betöltve
 State %1 can't be loaded	A(z) %1. állapot nem tölthető be
 Screenshot saved	Képernyőkép mentve
@@ -375,7 +371,6 @@ This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may
 Graphics driver crashed\nThe game was reopened	A grafikus illesztőprogram összeomlott\nA játék újra megnyílt
 Graphics driver crashed\nThe game goes on	A grafikus illesztőprogram összeomlott\nA játék folytatódik
 Paused	Szüneteltetve
-Sound off	Hang ki
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Nyomj meg egy gombot egy kontrolleren vagy billentyűzeten, hogy lásd, melyik az. Több is lehet ugyanaz a játékos.
 Press a button on a gamepad to see which one it is. Several can be the same player.	Nyomj meg egy gombot egy kontrolleren, hogy lásd, melyik az. Több is lehet ugyanaz a játékos.
 Keyboards	Billentyűzetek
@@ -388,7 +383,6 @@ Game save couldn't be written	A játék mentését nem sikerült kiírni
 Save and autosave don't match\nStarting from the save	A mentés és az automatikus mentés nem egyezik\nIndítás a mentésből
 Autosave kept crashing\nLoading an older one	Az automatikus mentés folyton összeomlott\nEgy régebbi betöltése
 Autosave kept crashing\nStarting without it	Az automatikus mentés folyton összeomlott\nIndítás nélküle
-Game restarted	Játék újraindítva
 Same as screen	Mint a képernyő
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	A korlátlan nem vár a képernyőre: kisebb késés, de a kép széttörhet. A gyorsítás is 60 fölé megy. A játék újbóli megnyitása után lép életbe.
 By position	Elhelyezkedés szerint

@@ -87,7 +87,6 @@
     <string name="game_menu_center_tilt">Центрировать наклон</string>
     <string name="game_menu_center_tilt_description">Держите устройство так, как играете, и нажмите. Игра продолжится, и это положение станет центром.</string>
     <string name="game_loading_preparing_game">Подготовка игры…</string>
-    <string name="game_toast_settings_button_using_gamepad">Контроллер подключён\n%1$s: Меню</string>
     <string name="game_toast_load_state_failed">Не удалось загрузить состояние</string>
     <string name="game_toast_quick_save_loaded">Состояние загружено</string>
     <string name="game_toast_quick_save_saved">Состояние сохранено</string>
@@ -556,4 +555,25 @@
     <string name="setup_games_title">Выберите папку с играми</string>
     <string name="setup_microphone">Микрофон</string>
     <string name="setup_next">Далее</string>
+
+    <string name="activity_covers">Скачивание обложек: %1$s из %2$s</string>
+    <string name="activity_cheats">Скачивание читов: %1$s из %2$s</string>
+    <string name="activity_amount">%1$s из %2$s</string>
+    <string name="activity_other">%1$s: %2$s</string>
+    <string name="activity_scan">Поиск игр: %1$s</string>
+    <string name="activity_sync">Синхронизация с Google Диском</string>
+    <string name="activity_artwork">Импорт изображений</string>
+    <string name="notice_state_saved">Состояние %1$s сохранено</string>
+    <string name="notice_state_loaded">Состояние %1$s загружено</string>
+    <string name="notice_state_not_loaded">Не удаётся загрузить состояние %1$s</string>
+    <string name="notice_autosave_loaded">Автосохранение загружено</string>
+    <string name="notice_earlier_autosave_loaded">Предыдущее автосохранение %1$s загружено</string>
+    <string name="notice_earlier_autosave_not_loaded">Не удаётся загрузить предыдущее автосохранение %1$s</string>
+    <string name="notice_restarted">Игра перезапущена</string>
+    <string name="notice_sound_on">Звук включён</string>
+    <string name="notice_sound_off">Звук выключен</string>
+    <string name="notice_connected">Подключено: %1$s</string>
+    <string name="notice_disconnected">Отключено: %1$s</string>
+    <string name="notice_player">Игрок %1$s</string>
+    <string name="notice_menu_shortcut">%1$s: Меню</string>
 </resources>

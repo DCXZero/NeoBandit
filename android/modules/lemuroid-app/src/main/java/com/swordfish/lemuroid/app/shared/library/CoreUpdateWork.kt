@@ -5,8 +5,8 @@ import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
+import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor.Operation
 import com.swordfish.lemuroid.app.shared.startup.PREF_CORES_CHECKED
-import com.swordfish.lemuroid.app.utils.android.createSyncForegroundInfo
 import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.lib.core.CoresSelection
 import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjection
@@ -40,18 +40,18 @@ class CoreUpdateWork(
 
     override suspend fun doWork(): Result {
         AndroidWorkerInjection.inject(this)
+        return WorkReport(
+            this,
+            Operation.CORE_UPDATE,
+            NotificationsManager.CORE_INSTALL_NOTIFICATION_ID,
+            NotificationsManager::installingCoresNotification,
+        ).during(::update)
+    }
 
+    private suspend fun update(report: WorkReport): Result {
         Timber.i("Starting core update/install work")
 
         val notificationsManager = NotificationsManager(applicationContext)
-
-        val foregroundInfo =
-            createSyncForegroundInfo(
-                NotificationsManager.CORE_INSTALL_NOTIFICATION_ID,
-                notificationsManager.installingCoresNotification(),
-            )
-
-        setForegroundAsync(foregroundInfo)
 
         var cores: List<CoreID> = emptyList()
         var error: Throwable? = null
@@ -78,7 +78,9 @@ class CoreUpdateWork(
                 }
             cores = (library + requested.orEmpty() + pending).distinct()
 
-            coreUpdater.downloadCores(applicationContext, cores)
+            coreUpdater.downloadCores(applicationContext, cores) { done, all ->
+                report.tell(WorkProgress.Progress(done, all, bytes = true))
+            }
         } catch (e: Throwable) {
             error = e
             Timber.e(e, "Core update work failed with exception: ${e.message}")
@@ -113,6 +115,7 @@ class CoreUpdateWork(
                 NotificationsManager.CORE_INSTALL_RESULT_NOTIFICATION_ID,
                 applicationContext.getString(R.string.storage_full_title),
                 applicationContext.getString(R.string.storage_full_cores),
+                problem = true,
             )
         } else if (askedFor && (error != null || missing > 0)) {
             // Cores the user asked for: say they didn't download (they're tried again next time).
@@ -120,6 +123,7 @@ class CoreUpdateWork(
                 NotificationsManager.CORE_INSTALL_RESULT_NOTIFICATION_ID,
                 applicationContext.getString(com.swordfish.lemuroid.ext.R.string.installing_core_notification_title),
                 applicationContext.getString(R.string.core_download_failed),
+                problem = true,
             )
         }
 

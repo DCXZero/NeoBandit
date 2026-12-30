@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.app.mobile.feature.game
 
+import android.graphics.RectF
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -29,36 +30,48 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.game.BaseGameScreenViewModel
 import com.swordfish.lemuroid.app.shared.game.GameMessage
 import com.swordfish.lemuroid.app.shared.loading.LoadingBar
 import kotlinx.coroutines.delay
+import kotlin.math.roundToInt
 
 /**
- * NeoBandit: a message over the game, as on desktop (Player::drawTexts): with the look of the FPS overlay, in the
- * bottom left corner, or in the middle ([centered]) where the touch controls are. [busy]: the game waits meanwhile.
+ * NeoBandit: the messages over the game, as on desktop (Player::drawTexts), with the look of the FPS overlay: in the
+ * bottom left corner of the screen or, with the touch controls, of the game's [area] (in pixels), right above
+ * them. [centered]: in the middle, where the touch controls are over the game.
  */
 @Composable
-internal fun GameMessageOverlay(
+internal fun GameNotices(
     viewModel: BaseGameScreenViewModel,
-    busy: Boolean,
-    centered: Boolean,
+    area: RectF? = null,
+    centered: Boolean = false,
 ) {
+    // NeoBandit: saving, loading or restarting freezes the game for a moment; say so.
+    val busy by viewModel.loadingState.collectAsState()
+    var showBusy by remember { mutableStateOf(false) }
+    LaunchedEffect(busy) {
+        if (busy) delay(BUSY_OVERLAY_DELAY_MS) // no flash for quick saves
+        showBusy = busy
+    }
     val message by viewModel.message.collectAsState()
     LaunchedEffect(message) {
         if (message == null) return@LaunchedEffect
+        viewModel.onMessageShown()
         delay(MESSAGE_MS)
         viewModel.takeMessage()
     }
-    GameMessageOverlay(message, busy, centered)
+    GameMessageOverlay(message, showBusy, centered, area)
 }
 
 @Composable
@@ -66,12 +79,17 @@ internal fun GameMessageOverlay(
     message: GameMessage?,
     busy: Boolean,
     centered: Boolean,
+    area: RectF? = null,
 ) {
     // Still there while it fades out.
     var last by remember { mutableStateOf(message) }
     if (message != null) last = message
     Box(
-        modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.displayCutout).padding(8.dp),
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .then(area?.let { Modifier.within(it) } ?: Modifier.windowInsetsPadding(WindowInsets.displayCutout))
+                .padding(8.dp),
         contentAlignment = if (centered) Alignment.BottomCenter else Alignment.BottomStart,
     ) {
         Column(
@@ -95,6 +113,21 @@ internal fun GameMessageOverlay(
         }
     }
 }
+
+/** Only in [area], in pixels. */
+private fun Modifier.within(area: RectF) =
+    layout { measurable, constraints ->
+        val placeable =
+            measurable.measure(
+                Constraints.fixed(
+                    area.width().roundToInt().coerceIn(0, constraints.maxWidth),
+                    area.height().roundToInt().coerceIn(0, constraints.maxHeight),
+                ),
+            )
+        layout(constraints.maxWidth, constraints.maxHeight) {
+            placeable.place(area.left.roundToInt(), area.top.roundToInt())
+        }
+    }
 
 /** While the game is saved, loaded, restarted or closed: it stands still, and has to be seen. */
 @Composable
@@ -129,7 +162,7 @@ internal fun FastForwardOverlay(
 }
 
 @Composable
-private fun MessagePanel(
+internal fun MessagePanel(
     message: GameMessage,
     modifier: Modifier = Modifier,
 ) {
@@ -160,5 +193,6 @@ private fun MessagePanel(
 }
 
 private const val MESSAGE_MS = 3000L
+private const val BUSY_OVERLAY_DELAY_MS = 150L
 private const val FADE_IN_MS = 100
 private const val FADE_OUT_MS = 300

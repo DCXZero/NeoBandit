@@ -2,9 +2,6 @@ package com.swordfish.lemuroid.app.shared.covers
 
 import android.content.Context
 import android.net.Uri
-import android.os.Handler
-import android.os.Looper
-import android.widget.Toast
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
@@ -13,7 +10,8 @@ import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
-import com.swordfish.lemuroid.app.utils.android.createSyncForegroundInfo
+import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor.Operation
+import com.swordfish.lemuroid.app.shared.library.WorkReport
 import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjection
 import dagger.Binds
 import dagger.android.AndroidInjector
@@ -33,13 +31,19 @@ class CoversImportWork(
         AndroidWorkerInjection.inject(this)
         val folder = inputData.getString(KEY_FOLDER)?.let { Uri.parse(it) } ?: return Result.failure()
 
-        val notification = NotificationsManager(applicationContext).coversImportNotification()
-        setForegroundAsync(createSyncForegroundInfo(NotificationsManager.COVERS_IMPORT_NOTIFICATION_ID, notification))
-
+        val report =
+            WorkReport(
+                this,
+                Operation.COVERS_IMPORT,
+                NotificationsManager.COVERS_IMPORT_NOTIFICATION_ID,
+                NotificationsManager::coversImportNotification,
+            )
         val copied =
-            runCatching { RetroArchCoversImporter(applicationContext).importFrom(folder) }
-                .onFailure { Timber.e(it, "Covers import failed") }
-                .getOrNull()
+            report.during {
+                runCatching { RetroArchCoversImporter(applicationContext).importFrom(folder, it::tell) }
+                    .onFailure { Timber.e(it, "Covers import failed") }
+                    .getOrNull()
+            }
 
         val message =
             if (copied != null) {
@@ -53,10 +57,8 @@ class CoversImportWork(
                 if (copied != null) R.string.covers_import_result_title else R.string.covers_import_failed_title,
             ),
             message,
+            problem = copied == null,
         )
-        Handler(Looper.getMainLooper()).post {
-            Toast.makeText(applicationContext, message, Toast.LENGTH_LONG).show()
-        }
         return Result.success()
     }
 

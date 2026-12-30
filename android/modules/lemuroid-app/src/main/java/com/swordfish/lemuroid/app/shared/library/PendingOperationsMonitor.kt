@@ -4,7 +4,6 @@ import android.content.Context
 import androidx.work.NetworkType
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
-import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.main.AppUpdateRequests
 import com.swordfish.lemuroid.app.shared.cheats.CheatsDownloadWork
 import com.swordfish.lemuroid.app.shared.covers.CoversDownloadWork
@@ -17,46 +16,47 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.map
-import com.swordfish.lemuroid.ext.R as ExtR
 
 class PendingOperationsMonitor(
     private val appContext: Context,
 ) {
-    /** NeoBandit: [nameId] is what the user sees while it runs, null for work that shows no progress. */
+    /** NeoBandit: [shown]: the user sees that it runs. */
     enum class Operation(
-        val uniqueId: String,
-        val isPeriodic: Boolean,
-        val nameId: Int?,
+        val uniqueIds: List<String>,
+        val shown: Boolean = true,
     ) {
-        LIBRARY_INDEX(LibraryIndexScheduler.LIBRARY_INDEX_WORK_ID, false, R.string.tv_scanning),
-        SAVES_IMPORT(SavesImportWork.UNIQUE_WORK_ID, false, R.string.saves_import_notification_title),
-        SAVES_SYNC_ONE_SHOT(SaveSyncWork.UNIQUE_WORK_ID, false, R.string.save_sync_notification_title),
-        SAVES_SYNC_PERIODIC(SaveSyncWork.UNIQUE_PERIODIC_WORK_ID, true, R.string.save_sync_notification_title),
-        CORE_UPDATE(LibraryIndexScheduler.CORE_UPDATE_WORK_ID, false, ExtR.string.installing_core_notification_title),
-        COVERS_IMPORT(CoversImportWork.UNIQUE_WORK_ID, false, R.string.covers_import_notification_title),
-        CHEATS_DOWNLOAD(CheatsDownloadWork.UNIQUE_WORK_ID, false, R.string.cheats_download_notification_title),
-        COVERS_DOWNLOAD(CoversDownloadWork.UNIQUE_WORK_ID, false, R.string.covers_download_notification_title),
+        LIBRARY_INDEX(listOf(LibraryIndexScheduler.LIBRARY_INDEX_WORK_ID)),
+        SAVES_IMPORT(listOf(SavesImportWork.UNIQUE_WORK_ID)),
+        SAVES_SYNC(listOf(SaveSyncWork.UNIQUE_WORK_ID, SaveSyncWork.UNIQUE_PERIODIC_WORK_ID)),
+        CORE_UPDATE(listOf(LibraryIndexScheduler.CORE_UPDATE_WORK_ID)),
+        COVERS_IMPORT(listOf(CoversImportWork.UNIQUE_WORK_ID)),
+        CHEATS_DOWNLOAD(listOf(CheatsDownloadWork.UNIQUE_WORK_ID)),
+        COVERS_DOWNLOAD(listOf(CoversDownloadWork.UNIQUE_WORK_ID)),
 
         // NeoBandit: saves left in app storage moving into the SAVES folder (at start-up): quick.
-        SAVES_MOVE(SavesMoveWork.UNIQUE_WORK_ID, false, null),
+        SAVES_MOVE(listOf(SavesMoveWork.UNIQUE_WORK_ID), shown = false),
     }
 
-    /** NeoBandit: the name of what's running, the first one in the order above; null when nothing is. */
-    fun operationNameInProgress(): Flow<Int?> =
-        combine(workNameInProgress(), AppUpdateRequests.checking) { work, checking ->
-            work ?: R.string.update_checking.takeIf { checking }
+    /** NeoBandit: what the user sees running: null is the check for updates. How far it is: [WorkProgress]. */
+    data class Running(
+        val operation: Operation?,
+    )
+
+    /** NeoBandit: what's running, the first one in the order above; null when nothing is. */
+    fun running(): Flow<Running?> =
+        combine(workInProgress(), AppUpdateRequests.checking) { work, checking ->
+            work?.let { Running(it) } ?: Running(null).takeIf { checking }
         }
 
     @OptIn(FlowPreview::class)
-    private fun workNameInProgress(): Flow<Int?> {
-        val shown = Operation.entries.filter { it.nameId != null }
+    private fun workInProgress(): Flow<Operation?> {
+        val shown = Operation.entries.filter { it.shown }
         return combine(shown.map { operationInProgress(it) }) { running ->
-            shown.filterIndexed { index, _ -> running[index] }.firstOrNull()?.nameId
+            shown.filterIndexed { index, _ -> running[index] }.firstOrNull()
         }.debounce(100)
     }
 
-    fun anySaveOperationInProgress(): Flow<Boolean> =
-        operationsInProgress(Operation.SAVES_SYNC_ONE_SHOT, Operation.SAVES_SYNC_PERIODIC)
+    fun anySaveOperationInProgress(): Flow<Boolean> = operationsInProgress(Operation.SAVES_SYNC)
 
     fun anyLibraryOperationInProgress(): Flow<Boolean> =
         operationsInProgress(
@@ -73,8 +73,7 @@ class PendingOperationsMonitor(
     fun gameLaunchBlocked(): Flow<Boolean> =
         operationsInProgress(
             Operation.SAVES_IMPORT,
-            Operation.SAVES_SYNC_ONE_SHOT,
-            Operation.SAVES_SYNC_PERIODIC,
+            Operation.SAVES_SYNC,
             Operation.SAVES_MOVE,
         )
 
@@ -93,10 +92,17 @@ class PendingOperationsMonitor(
     }
 
     private fun operationInProgress(operation: Operation): Flow<Boolean> =
-        WorkManager
-            .getInstance(appContext)
-            .getWorkInfosForUniqueWorkFlow(operation.uniqueId)
-            .map { if (operation.isPeriodic) isPeriodicJobRunning(it) else isJobRunning(it) }
+        combine(
+            operation.uniqueIds.map { id ->
+                WorkManager
+                    .getInstance(appContext)
+                    .getWorkInfosForUniqueWorkFlow(id)
+                    .map {
+                        val periodic = id == SaveSyncWork.UNIQUE_PERIODIC_WORK_ID
+                        if (periodic) isPeriodicJobRunning(it) else isJobRunning(it)
+                    }
+            },
+        ) { running -> running.any { it } }
 
     private fun isJobRunning(workInfos: List<WorkInfo>): Boolean {
         // NeoBandit: work waiting for a network (Wi-Fi, or offline) isn't running and mustn't

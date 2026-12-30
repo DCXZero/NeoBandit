@@ -71,7 +71,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -87,7 +86,9 @@ import com.swordfish.lemuroid.app.mobile.feature.main.tintedBackground
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalDarkTheme
 import com.swordfish.lemuroid.app.shared.GameInteractor
-import com.swordfish.lemuroid.app.shared.loading.LoadingBar
+import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor
+import com.swordfish.lemuroid.app.shared.loading.WorkStacked
+import com.swordfish.lemuroid.app.shared.notices.NoticeLayer
 import com.swordfish.lemuroid.app.tv.home.TVHomeViewModel
 import com.swordfish.lemuroid.common.paging.buildFlowPaging
 import com.swordfish.lemuroid.lib.library.MetaSystemID
@@ -213,10 +214,11 @@ internal val LocalTVFocus = staticCompositionLocalOf { TVFocus() }
 fun TVApp(
     retrogradeDb: RetrogradeDatabase,
     actions: TVActions,
-    inProgress: Flow<Int?>,
+    inProgress: Flow<PendingOperationsMonitor.Running?>,
 ) {
     TVAppTheme {
         TVContent(retrogradeDb, actions, inProgress)
+        NoticeLayer(bottom = FOOTER_HEIGHT, start = PAGE_MARGIN - NOTICE_GAP)
     }
 }
 
@@ -275,13 +277,13 @@ private fun TVTheme(content: @Composable () -> Unit) {
 private fun TVContent(
     retrogradeDb: RetrogradeDatabase,
     actions: TVActions,
-    inProgress: Flow<Int?>,
+    inProgress: Flow<PendingOperationsMonitor.Running?>,
 ) {
     val context = LocalContext.current
     val homeViewModel: TVHomeViewModel =
         viewModel(factory = TVHomeViewModel.Factory(retrogradeDb, context.applicationContext))
     val home by homeViewModel.getViewStates().collectAsState(TVHomeViewModel.HomeViewState())
-    val nameInProgress by inProgress.collectAsState(null)
+    val running by inProgress.collectAsState(null)
 
     var section by rememberSaveable { mutableStateOf(startSection(context)) }
     var confirmExit by remember { mutableStateOf(false) }
@@ -403,7 +405,7 @@ private fun TVContent(
                 }
             }
             val onStart = remember(section) { section == startSection(context) }
-            TVFooter(buttons, nameInProgress, backExits = onStart && openSystem == null && focus.tabsHaveFocus)
+            TVFooter(buttons, running, backExits = onStart && openSystem == null && focus.tabsHaveFocus)
         }
     }
 
@@ -715,11 +717,11 @@ private fun rememberClock(): String {
     return remember(now) { DateFormat.getTimeFormat(context).format(Date(now)) }
 }
 
-/** What's running ([inProgress]: its name) and what the buttons do here, at the bottom as in the desktop app. */
+/** What's running ([running]) and what the buttons do here, at the bottom as in the desktop app. */
 @Composable
 private fun TVFooter(
     buttons: TVButtons,
-    inProgress: Int?,
+    running: PendingOperationsMonitor.Running?,
     backExits: Boolean,
 ) {
     val focus = LocalTVFocus.current
@@ -754,21 +756,8 @@ private fun TVFooter(
         horizontalArrangement = Arrangement.spacedBy(20.dp),
     ) {
         // TVs don't show the app's notifications, which say it on phones.
-        Row(
-            modifier = Modifier.weight(1f),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            if (inProgress != null) {
-                LoadingBar()
-                Text(
-                    stringResource(inProgress),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+        Box(modifier = Modifier.weight(1f)) {
+            if (running != null) WorkStacked(running, MaterialTheme.typography.labelLarge)
         }
         hints.forEach { (button, text) ->
             Row(
@@ -807,6 +796,9 @@ private val TAB_GAP = 6.dp
 /** The icon, the two buttons, the clock, and the space between them. */
 private val BESIDE_TABS = 240.dp
 private val FOOTER_HEIGHT = 40.dp
+
+/** Around a notice already. */
+private val NOTICE_GAP = 8.dp
 private const val MINUTE_MS = 60_000L
 private const val PAGE_FOCUS_DELAY_MS = 80L
 private const val PAGE_FOCUS_TRIES = 8

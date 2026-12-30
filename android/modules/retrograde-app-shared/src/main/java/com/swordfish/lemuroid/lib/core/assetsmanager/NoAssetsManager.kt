@@ -12,6 +12,7 @@ class NoAssetsManager : CoreID.AssetsManager {
         coreUpdaterApi: CoreUpdater.CoreManagerApi,
         directoriesManager: DirectoriesManager,
         sharedPreferences: SharedPreferences,
+        onDownloaded: (Long) -> Unit,
     ) {
     }
 }

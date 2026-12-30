@@ -19,6 +19,7 @@ import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_SYSTEM
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberStringPreference
 import com.swordfish.lemuroid.app.shared.library.DownloadSettings
+import com.swordfish.lemuroid.app.shared.notices.NoticeLayer
 import com.swordfish.lemuroid.lib.android.RetrogradeComponentActivity
 import com.swordfish.lemuroid.lib.bios.BiosCheck
 import com.swordfish.lemuroid.lib.bios.BiosManager
@@ -62,6 +63,7 @@ class TVSetupActivity : RetrogradeComponentActivity() {
                 } else {
                     AppFolderScreen(onDone = { done() })
                 }
+                NoticeLayer()
             }
         }
     }

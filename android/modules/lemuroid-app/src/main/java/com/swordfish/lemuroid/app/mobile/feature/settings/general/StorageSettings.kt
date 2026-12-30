@@ -6,7 +6,6 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
-import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.AlertDialog
@@ -22,6 +21,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.alorma.compose.settings.storage.base.SettingValueState
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.shared.notices.AppNotices
 import com.swordfish.lemuroid.app.shared.saves.SavesMoveWork
 import com.swordfish.lemuroid.app.shared.settings.RomsFolder
 import com.swordfish.lemuroid.app.shared.settings.StorageFrameworkPickerLauncher
@@ -56,7 +56,7 @@ fun rememberMainFolderPicker(
         scope.launch {
             val chosen = withContext(Dispatchers.IO) { useMainFolder(context, uri) }
             if (!chosen) {
-                Toast.makeText(context, R.string.main_folder_failed, Toast.LENGTH_LONG).show()
+                AppNotices.show(context, R.string.main_folder_failed, problem = true)
                 return@launch
             }
             onChosen()
@@ -79,7 +79,7 @@ fun rememberMainFolderPicker(
             when {
                 granted -> use(FileFolders.treeUri(context, Environment.getExternalStorageDirectory()))
                 TVHelper.isSAFSupported(context) -> pick()
-                else -> Toast.makeText(context, R.string.storage_permission_denied, Toast.LENGTH_LONG).show()
+                else -> AppNotices.show(context, R.string.storage_permission_denied, problem = true)
             }
         }
     if (showExplanation) {
@@ -192,7 +192,7 @@ fun RomsFolderSettings(
 /** Uses NeoBandit/ROMS, or tells the user the NeoBandit folder has to be chosen first. */
 suspend fun useMainRomsFolder(context: Context) {
     if (!RomsFolder.useMainFolder(context)) {
-        Toast.makeText(context, R.string.main_folder_required, Toast.LENGTH_LONG).show()
+        AppNotices.show(context, R.string.main_folder_required, problem = true)
     }
 }
 

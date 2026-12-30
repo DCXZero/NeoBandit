@@ -28,7 +28,7 @@ namespace app {
 
 class Card;
 class Drive;
-class LoadingBar;
+class ActivityView;
 
 /** The settings. Each change is kept at once; the signals tell the parts that show it now. */
 class SettingsDialog : public QDialog {
@@ -102,9 +102,8 @@ private:
 
     QStackedWidget* pages;
     QLabel* activity;
-    LoadingBar* activityBar;
+    ActivityView* activityView;
     QTimer* mentioned;
-    QString lastMention;
     /** What makes each page, until it's opened. */
     std::vector<QWidget* (SettingsDialog::*)()> unmade;
     Settings& settings;

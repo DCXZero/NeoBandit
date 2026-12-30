@@ -87,7 +87,6 @@
     <string name="game_menu_center_tilt">Eğimi ortala</string>
     <string name="game_menu_center_tilt_description">Cihazı oynadığınız gibi tutun ve dokunun. Oyun devam eder ve bu konum merkez olur.</string>
     <string name="game_loading_preparing_game">Oyun hazırlanıyor… </string>
-    <string name="game_toast_settings_button_using_gamepad">Oyun kolu bağlandı\n%1$s: Menü</string>
     <string name="game_toast_load_state_failed">Bu kayıt yüklenemiyor</string>
     <string name="game_toast_quick_save_loaded">Durum yüklendi</string>
     <string name="game_toast_quick_save_saved">Durum kaydedildi</string>
@@ -554,4 +553,25 @@
     <string name="setup_games_title">Oyun klasörünü seç</string>
     <string name="setup_microphone">Mikrofon</string>
     <string name="setup_next">Sonraki</string>
+
+    <string name="activity_covers">Kapaklar indiriliyor: %1$s/%2$s</string>
+    <string name="activity_cheats">Hileler indiriliyor: %1$s/%2$s</string>
+    <string name="activity_amount">%1$s/%2$s</string>
+    <string name="activity_other">%1$s: %2$s</string>
+    <string name="activity_scan">Oyunlar aranıyor: %1$s</string>
+    <string name="activity_sync">Google Drive ile eşitleniyor</string>
+    <string name="activity_artwork">Resimler içe aktarılıyor</string>
+    <string name="notice_state_saved">Durum %1$s kaydedildi</string>
+    <string name="notice_state_loaded">Durum %1$s yüklendi</string>
+    <string name="notice_state_not_loaded">Durum %1$s yüklenemiyor</string>
+    <string name="notice_autosave_loaded">Otomatik kayıt yüklendi</string>
+    <string name="notice_earlier_autosave_loaded">Önceki otomatik kayıt %1$s yüklendi</string>
+    <string name="notice_earlier_autosave_not_loaded">Önceki otomatik kayıt %1$s yüklenemiyor</string>
+    <string name="notice_restarted">Oyun yeniden başlatıldı</string>
+    <string name="notice_sound_on">Ses açık</string>
+    <string name="notice_sound_off">Ses kapalı</string>
+    <string name="notice_connected">%1$s bağlandı</string>
+    <string name="notice_disconnected">%1$s bağlantısı kesildi</string>
+    <string name="notice_player">Oyuncu %1$s</string>
+    <string name="notice_menu_shortcut">%1$s: Menü</string>
 </resources>

@@ -163,10 +163,11 @@ void Ui::setStatus(const std::string& newClock, int newBattery) {
     changed = true;
 }
 
-void Ui::setActivity(const std::string& text, float done) {
+void Ui::setActivity(const std::string& text, float done, std::vector<std::string> longest) {
     if (text == activity && done == activityDone) return;
     activity = text;
     activityDone = done;
+    activityLongest = std::move(longest);
     changed = true;
 }
 

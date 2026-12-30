@@ -193,7 +193,7 @@ void Ui::drawLoadingBar(const Box& bar, float done) {
     moving |= done < 0;
 }
 
-void Ui::drawLoading(const Box& box) {
+void Ui::drawLoading(const Box& box, float done) {
     namespace loading = lemuroid::loading;
     const auto now = loading::at(loadingTime);
     const float size = box.w, x = box.x + size * now.headX, y = box.y + size * now.headY;
@@ -206,7 +206,7 @@ void Ui::drawLoading(const Box& box) {
         }
     }
     canvas.turnSince(mark, x + size * loading::TURN_X, y + size * loading::TURN_Y, now.turn);
-    drawLoadingBar({box.x, box.y + size * (loading::HEAD_HIGH + loading::GAP), size, size * loading::BAR_HIGH});
+    drawLoadingBar({box.x, box.y + size * (loading::HEAD_HIGH + loading::GAP), size, size * loading::BAR_HIGH}, done);
 }
 
 void Ui::givePicture(const std::string& name, unsigned width, unsigned height, Pixels pixels) {
@@ -1097,7 +1097,7 @@ void Ui::drawPopup(PageView& view, const std::function<void()>& close) {
         if (!view.page.subtitle.empty()) canvas.paragraph(box.x + 30, y, texts, view.page.subtitle, 14, look.muted);
     }
     canvas.outline(box, soft(0.1f), BIG_ROUND, 1);
-    if (view.page.busy) drawLoading({box.x + (w - LOADING) / 2, box.y + loadingTop, LOADING, LOADING * lemuroid::loading::HIGH});
+    if (view.page.busy) drawLoading({box.x + (w - LOADING) / 2, box.y + loadingTop, LOADING, LOADING * lemuroid::loading::HIGH}, view.page.counts ? activityDone : -1);
     drawPage({box.x + 12, box.y + top, w - 24, rows}, view, true);
 }
 
@@ -1460,9 +1460,15 @@ void Ui::drawFooter() {
         x -= 26;
     }
     if (inGame || activity.empty()) return;
-    constexpr float BEFORE = MARGIN + BAR_WIDE + 16;
-    drawLoadingBar({MARGIN, middle - BAR_HIGH / 2, BAR_WIDE, BAR_HIGH}, activityDone);
-    canvas.text(BEFORE, middle, activity, {.size = 15, .color = faded(color, 0.7f), .most = x - BEFORE});
+    // As wide for each of them, over its bar.
+    constexpr float SIZE = 14, PERCENT_GAP = 20;
+    const float last = PERCENT_GAP + canvas.widthOf("100%", SIZE, true);
+    float wide = 0;
+    for (const auto& each : activityLongest) wide = std::max(wide, canvas.widthOf(each, SIZE));
+    wide = std::min(wide + last, x - MARGIN);
+    canvas.text(MARGIN, middle - 7, activity, {.size = SIZE, .color = faded(color, 0.7f), .most = wide - last});
+    if (activityDone >= 0) canvas.text(MARGIN + wide, middle - 7, std::to_string(int(activityDone * 100)) + '%', {.size = SIZE, .color = color, .bold = true, .side = Side::Right});
+    drawLoadingBar({MARGIN, middle + 9, wide, BAR_HIGH}, activityDone);
 }
 
 void Ui::drawToast() {
@@ -1471,12 +1477,12 @@ void Ui::drawToast() {
     if (left <= 0) return toastText.clear();
     moving = true;
     const auto since = std::chrono::duration<float>(lastDraw - toastStart).count();
-    const float opacity = std::clamp(std::min(since * 10, left * 5), 0.0f, 1.0f), wide = std::min(canvas.width() - 200, canvas.widthOf(toastText, 16, true));
-    const Box box {(canvas.width() - wide) / 2 - 20, canvas.height() - FOOTER - 68, wide + 40, 44};
+    const float opacity = std::clamp(std::min(since * 10, left * 5), 0.0f, 1.0f), wide = std::min(canvas.width() - 2 * MARGIN - 32, canvas.widthOf(toastText, 16, true));
+    const Box box {MARGIN, canvas.height() - FOOTER - 60, wide + 32, 44};
     // As the FPS and a game's messages (overlay.cpp).
     canvas.fill(box, faded(LAYER, opacity), ROUND);
     canvas.outline(box, faded(WHITE, 0.14f * opacity), ROUND, 1);
-    canvas.text(canvas.width() / 2, box.y + 22, toastText, {.size = 16, .color = faded(solid(0xf5f5f5), opacity), .bold = true, .side = Side::Center, .most = wide + 1});
+    canvas.text(box.x + 16, box.y + 22, toastText, {.size = 16, .color = faded(solid(0xf5f5f5), opacity), .bold = true, .most = wide + 1});
 }
 
 void Ui::drawTab() {

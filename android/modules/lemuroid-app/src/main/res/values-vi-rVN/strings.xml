@@ -82,7 +82,6 @@
     <string name="game_menu_fast_forward">Tua nhanh</string>
     <string name="game_menu_change_disk_disk">Đĩa %1$s</string>
     <string name="game_loading_preparing_game">Đang chuẩn bị trò chơi…</string>
-    <string name="game_toast_settings_button_using_gamepad">Đã kết nối tay cầm\n%1$s: Menu</string>
     <string name="game_toast_load_state_failed">Không thể tải trạng thái này</string>
     <string name="empty_view_default">Không có mục nào</string>
     <string name="core_settings_category_controllers">Điều khiển</string>
@@ -551,4 +550,25 @@
     <string name="setup_games_title">Chọn thư mục trò chơi của bạn</string>
     <string name="setup_microphone">Micrô</string>
     <string name="setup_next">Tiếp theo</string>
+
+    <string name="activity_covers">Đang tải ảnh bìa: %1$s/%2$s</string>
+    <string name="activity_cheats">Đang tải mã gian lận: %1$s/%2$s</string>
+    <string name="activity_amount">%1$s/%2$s</string>
+    <string name="activity_other">%1$s: %2$s</string>
+    <string name="activity_scan">Đang tìm trò chơi: %1$s</string>
+    <string name="activity_sync">Đang đồng bộ với Google Drive</string>
+    <string name="activity_artwork">Đang nhập hình</string>
+    <string name="notice_state_saved">Đã lưu trạng thái %1$s</string>
+    <string name="notice_state_loaded">Đã tải trạng thái %1$s</string>
+    <string name="notice_state_not_loaded">Không tải được trạng thái %1$s</string>
+    <string name="notice_autosave_loaded">Đã tải bản tự động lưu</string>
+    <string name="notice_earlier_autosave_loaded">Đã tải bản tự động lưu trước đó %1$s</string>
+    <string name="notice_earlier_autosave_not_loaded">Không tải được bản tự động lưu trước đó %1$s</string>
+    <string name="notice_restarted">Đã khởi động lại trò chơi</string>
+    <string name="notice_sound_on">Bật tiếng</string>
+    <string name="notice_sound_off">Tắt tiếng</string>
+    <string name="notice_connected">Đã kết nối %1$s</string>
+    <string name="notice_disconnected">Đã ngắt kết nối %1$s</string>
+    <string name="notice_player">Người chơi %1$s</string>
+    <string name="notice_menu_shortcut">%1$s: Menu</string>
 </resources>

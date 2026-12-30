@@ -3,7 +3,6 @@ package com.swordfish.lemuroid.app.mobile.feature.gamemenu
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -96,6 +95,7 @@ import com.swordfish.lemuroid.app.shared.cheats.CheatSession
 import com.swordfish.lemuroid.app.shared.cheats.CheatStore
 import com.swordfish.lemuroid.app.shared.cheats.GameCrc
 import com.swordfish.lemuroid.app.shared.loading.LoadingBar
+import com.swordfish.lemuroid.app.shared.notices.AppNotices
 import com.swordfish.lemuroid.app.shared.settings.launchPicker
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.SystemID
@@ -244,12 +244,12 @@ fun GameMenuCheatsScreen(
                             }.getOrNull()
                         }
                     if (outcome == null) {
-                        Toast.makeText(context, R.string.cheats_import_invalid, Toast.LENGTH_LONG).show()
+                        AppNotices.show(context, R.string.cheats_import_invalid, problem = true)
                         return@withCheats
                     }
                     val (result, skipped) = outcome
                     if (result.second == 0) {
-                        Toast.makeText(context, R.string.cheats_import_none, Toast.LENGTH_LONG).show()
+                        AppNotices.show(context, R.string.cheats_import_none)
                         return@withCheats
                     }
                     update(result.first)
@@ -259,7 +259,7 @@ fun GameMenuCheatsScreen(
                         } else {
                             resources.getString(R.string.cheats_imported, result.second)
                         }
-                    Toast.makeText(context, message, if (skipped > 0) Toast.LENGTH_LONG else Toast.LENGTH_SHORT).show()
+                    AppNotices.show(context, message)
                 }
             }
         }
@@ -279,12 +279,11 @@ fun GameMenuCheatsScreen(
                                 null
                         }.getOrDefault(false)
                     }
-                Toast
-                    .makeText(
-                        context,
-                        if (done) R.string.cheats_exported else R.string.cheats_export_failed,
-                        Toast.LENGTH_SHORT,
-                    ).show()
+                AppNotices.show(
+                    context,
+                    if (done) R.string.cheats_exported else R.string.cheats_export_failed,
+                    problem = !done,
+                )
             }
         }
 
@@ -474,38 +473,30 @@ fun GameMenuCheatsScreen(
                                                     result == null -> {
                                                         val full =
                                                             withContext(Dispatchers.IO) { LowStorage.isLow(context) }
-                                                        Toast
-                                                            .makeText(
-                                                                context,
-                                                                if (full) {
-                                                                    R.string.storage_full_cheats
-                                                                } else {
-                                                                    R.string.cheats_download_failed
-                                                                },
-                                                                Toast.LENGTH_LONG,
-                                                            ).show()
+                                                        AppNotices.show(
+                                                            context,
+                                                            if (full) {
+                                                                R.string.storage_full_cheats
+                                                            } else {
+                                                                R.string.cheats_download_failed
+                                                            },
+                                                            problem = true,
+                                                        )
                                                     }
 
                                                     result.second == 0 -> {
-                                                        Toast
-                                                            .makeText(
-                                                                context,
-                                                                R.string.cheats_restore_none,
-                                                                Toast.LENGTH_SHORT,
-                                                            ).show()
+                                                        AppNotices.show(context, R.string.cheats_restore_none)
                                                     }
 
                                                     else -> {
                                                         update(result.first)
-                                                        Toast
-                                                            .makeText(
-                                                                context,
-                                                                resources.getString(
-                                                                    R.string.cheats_restored,
-                                                                    result.second,
-                                                                ),
-                                                                Toast.LENGTH_SHORT,
-                                                            ).show()
+                                                        AppNotices.show(
+                                                            context,
+                                                            resources.getString(
+                                                                R.string.cheats_restored,
+                                                                result.second,
+                                                            ),
+                                                        )
                                                     }
                                                 }
                                             }
@@ -993,5 +984,5 @@ private fun openGameHacking(
             Uri.parse("https://duckduckgo.com/?q=" + Uri.encode("!ducky site:gamehacking.org $name $systemName"))
         }
     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-        .onFailure { Toast.makeText(context, R.string.cheats_no_browser, Toast.LENGTH_SHORT).show() }
+        .onFailure { AppNotices.show(context, R.string.cheats_no_browser, problem = true) }
 }

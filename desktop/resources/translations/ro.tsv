@@ -321,7 +321,6 @@ Play %1	Joacă %1
 Play the last game again	Joacă din nou ultimul joc
 Close the game first: its saves are synced when it ends.	Închide mai întâi jocul: salvările lui se sincronizează la final.
 Choose RetroArch's folder, or its thumbnails folder	Alege dosarul RetroArch sau dosarul lui de miniaturi
-Importing artwork	Se importă imaginile
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	Nu există imagini RetroArch în acel dosar. Sunt în dosarul „thumbnails” al RetroArch.
 Imported 1 picture.	1 imagine importată.
 Imported %1 pictures.	Imagini importate: %1.
@@ -350,11 +349,9 @@ Games in a folder named after their system ("PSX", "Dreamcast") open without ask
 State slot %1	Slotul de stare %1
 This game has a single disc	Acest joc are un singur disc
 This system has no fast-forward	Acest sistem nu are derulare rapidă
-Sound on	Sunet pornit
 Earlier autosave %1	Salvarea automată anterioară %1
 Only for %1	Doar pentru %1
 Looking for games: %1	Se caută jocuri: %1
-Syncing with Google Drive	Se sincronizează cu Google Drive
 Downloading cheats: %1 of %2	Se descarcă trucurile: %1 din %2
 Downloading covers: %1 of %2	Se descarcă coperțile: %1 din %2
 The game isn't answering. Close it without saving?	Jocul nu răspunde. Îl închizi fără a salva?
@@ -365,7 +362,6 @@ The graphics card's driver stopped working, so the game was closed.\nIf it happe
 Saved state %1	Starea %1 a fost salvată
 Loaded earlier autosave %1	Salvarea automată anterioară %1 a fost încărcată
 Earlier autosave %1 can't be loaded	Salvarea automată anterioară %1 nu poate fi încărcată
-Loaded autosave	Salvarea automată a fost încărcată
 Loaded state %1	Starea %1 a fost încărcată
 State %1 can't be loaded	Starea %1 nu poate fi încărcată
 Screenshot saved	Captură salvată
@@ -375,7 +371,6 @@ This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may
 Graphics driver crashed\nThe game was reopened	Driverul grafic s-a blocat\nJocul a fost redeschis
 Graphics driver crashed\nThe game goes on	Driverul grafic s-a blocat\nJocul continuă
 Paused	În pauză
-Sound off	Sunet oprit
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Apasă un buton pe un controller sau o tastă pe o tastatură pentru a vedea care este. Mai multe pot fi același jucător.
 Press a button on a gamepad to see which one it is. Several can be the same player.	Apasă un buton pe un controller pentru a vedea care este. Mai multe pot fi același jucător.
 Keyboards	Tastaturi
@@ -388,7 +383,6 @@ Game save couldn't be written	Salvarea jocului nu a putut fi scrisă
 Save and autosave don't match\nStarting from the save	Salvarea jocului și cea automată nu se potrivesc\nSe pornește de la salvarea jocului
 Autosave kept crashing\nLoading an older one	Salvarea automată se bloca mereu\nSe încarcă una mai veche
 Autosave kept crashing\nStarting without it	Salvarea automată se bloca mereu\nSe pornește fără ea
-Game restarted	Joc repornit
 Same as screen	Ca ecranul
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Nelimitat nu așteaptă ecranul: întârziere mai mică, dar imaginea se poate rupe. Și derularea rapidă trece de 60. Se aplică după redeschiderea jocului.
 By position	După poziție

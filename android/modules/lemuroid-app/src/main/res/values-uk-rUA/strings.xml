@@ -87,7 +87,6 @@
     <string name="game_menu_center_tilt">Центрувати нахил</string>
     <string name="game_menu_center_tilt_description">Тримайте пристрій так, як граєте, і натисніть. Гра продовжиться, і це положення стане центром.</string>
     <string name="game_loading_preparing_game">Підготовка гри…</string>
-    <string name="game_toast_settings_button_using_gamepad">Ґеймпад під\'єднано\n%1$s: Меню</string>
     <string name="game_toast_load_state_failed">Не вдається завантажити цей стан</string>
     <string name="game_toast_quick_save_loaded">Стан завантажено</string>
     <string name="game_toast_quick_save_saved">Стан збережено</string>
@@ -556,4 +555,25 @@
     <string name="setup_games_title">Виберіть теку з іграми</string>
     <string name="setup_microphone">Мікрофон</string>
     <string name="setup_next">Далі</string>
+
+    <string name="activity_covers">Завантаження обкладинок: %1$s з %2$s</string>
+    <string name="activity_cheats">Завантаження читів: %1$s з %2$s</string>
+    <string name="activity_amount">%1$s з %2$s</string>
+    <string name="activity_other">%1$s: %2$s</string>
+    <string name="activity_scan">Пошук ігор: %1$s</string>
+    <string name="activity_sync">Синхронізація з Google Диском</string>
+    <string name="activity_artwork">Імпорт зображень</string>
+    <string name="notice_state_saved">Стан %1$s збережено</string>
+    <string name="notice_state_loaded">Стан %1$s завантажено</string>
+    <string name="notice_state_not_loaded">Не вдається завантажити стан %1$s</string>
+    <string name="notice_autosave_loaded">Автозбереження завантажено</string>
+    <string name="notice_earlier_autosave_loaded">Попереднє автозбереження %1$s завантажено</string>
+    <string name="notice_earlier_autosave_not_loaded">Не вдається завантажити попереднє автозбереження %1$s</string>
+    <string name="notice_restarted">Гру перезапущено</string>
+    <string name="notice_sound_on">Звук увімкнено</string>
+    <string name="notice_sound_off">Звук вимкнено</string>
+    <string name="notice_connected">Під\'єднано: %1$s</string>
+    <string name="notice_disconnected">Від\'єднано: %1$s</string>
+    <string name="notice_player">Гравець %1$s</string>
+    <string name="notice_menu_shortcut">%1$s: Меню</string>
 </resources>

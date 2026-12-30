@@ -962,22 +962,24 @@ void Player::drawTexts() {
     }
     // Paused, they're only drawn once.
     const auto opacity = [this, now](const Timed& each) { return paused ? 1 : each.opacity(now); };
-    // Not over the touch controls.
-    const auto side = touchControls->shown() ? Overlay::Place::Bottom : Overlay::Place::BottomLeft;
+    // In the game's corner, right above the touch controls; between them when they are over the game.
+    const auto corner = touchControls->gameCorner();
+    const auto side = corner ? Overlay::Place::BottomLeft : Overlay::Place::Bottom;
+    const auto [left, bottom] = corner.value_or(std::pair(0, 0));
     // The menu has its own.
     if (!menu) {
-        const int above = messageText.draw(graphics, message.notice, side, width, height, opacity(message));
-        hintText.draw(graphics, keysHint.notice, side, width, height, opacity(keysHint), above);
+        const int above = messageText.draw(graphics, message.notice, side, width, height, opacity(message), bottom, left);
+        hintText.draw(graphics, keysHint.notice, side, width, height, opacity(keysHint), above, left);
     }
     if (menu && ui->coversGame()) return ui->draw(graphics, unsigned(width), unsigned(height), density);
     // For as long as they're on, one under another in the corner that the FPS don't use.
-    const auto corner = play.fpsOnRight ? Overlay::Place::TopLeft : Overlay::Place::TopRight;
+    const auto top = play.fpsOnRight ? Overlay::Place::TopLeft : Overlay::Place::TopRight;
     int below = 0;
     // The button for it says so already.
     if (fast && !touchControls->showsFastForward()) {
-        below = speedText.draw(graphics, {"fast", "x" + std::to_string(play.fastForwardSpeed)}, corner, width, height);
+        below = speedText.draw(graphics, {"fast", "x" + std::to_string(play.fastForwardSpeed)}, top, width, height);
     }
-    if (play.muted) mutedText.draw(graphics, {"mute", tls("Sound off")}, corner, width, height, 1, below);
+    if (play.muted) mutedText.draw(graphics, {"mute", tls("Sound off")}, top, width, height, 1, below);
     if (play.fps != PlaySettings::Fps::Off) fpsOverlay.draw(graphics, {{}, fpsLine}, play.fpsOnRight ? Overlay::Place::TopRight : Overlay::Place::TopLeft, width, height);
     if (menu) ui->draw(graphics, unsigned(width), unsigned(height), density);
 }

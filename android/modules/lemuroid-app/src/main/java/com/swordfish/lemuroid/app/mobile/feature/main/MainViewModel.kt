@@ -24,8 +24,8 @@ class MainViewModel(
     }
 
     data class UiState(
-        /** What's running: its name. */
-        val operationInProgress: Int? = null,
+        /** What's running. */
+        val operationInProgress: PendingOperationsMonitor.Running? = null,
         val saveSyncEnabled: Boolean = false,
         val displaySearch: Boolean = false,
         val searchQuery: String = "",
@@ -33,7 +33,7 @@ class MainViewModel(
 
     private val currentRouteFlow = MutableStateFlow(MainRoute.HOME)
     private val saveSyncEnabledFlow = MutableStateFlow(false)
-    private val operationInProgressFlow = PendingOperationsMonitor(appContext).operationNameInProgress()
+    private val operationInProgressFlow = PendingOperationsMonitor(appContext).running()
     private val searchQueryFlow = MutableStateFlow("")
 
     val state = buildStateFlow()

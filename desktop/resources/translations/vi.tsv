@@ -321,7 +321,6 @@ Play %1	Chơi %1
 Play the last game again	Chơi lại trò chơi gần nhất
 Close the game first: its saves are synced when it ends.	Hãy đóng trò chơi trước: bản lưu được đồng bộ khi trò chơi kết thúc.
 Choose RetroArch's folder, or its thumbnails folder	Chọn thư mục của RetroArch, hoặc thư mục hình thu nhỏ của nó
-Importing artwork	Đang nhập hình
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	Không có hình của RetroArch trong thư mục đó. Chúng nằm trong thư mục “thumbnails” của RetroArch.
 Imported 1 picture.	Đã nhập 1 hình.
 Imported %1 pictures.	Đã nhập %1 hình.
@@ -350,11 +349,9 @@ Games in a folder named after their system ("PSX", "Dreamcast") open without ask
 State slot %1	Ô trạng thái %1
 This game has a single disc	Trò chơi này chỉ có một đĩa
 This system has no fast-forward	Hệ máy này không tua nhanh được
-Sound on	Bật tiếng
 Earlier autosave %1	Bản tự động lưu trước đó %1
 Only for %1	Chỉ cho %1
 Looking for games: %1	Đang tìm trò chơi: %1
-Syncing with Google Drive	Đang đồng bộ với Google Drive
 Downloading cheats: %1 of %2	Đang tải mã gian lận: %1/%2
 Downloading covers: %1 of %2	Đang tải ảnh bìa: %1/%2
 The game isn't answering. Close it without saving?	Trò chơi không phản hồi. Đóng mà không lưu?
@@ -365,7 +362,6 @@ The graphics card's driver stopped working, so the game was closed.\nIf it happe
 Saved state %1	Đã lưu trạng thái %1
 Loaded earlier autosave %1	Đã tải bản tự động lưu trước đó %1
 Earlier autosave %1 can't be loaded	Không tải được bản tự động lưu trước đó %1
-Loaded autosave	Đã tải bản tự động lưu
 Loaded state %1	Đã tải trạng thái %1
 State %1 can't be loaded	Không tải được trạng thái %1
 Screenshot saved	Đã lưu ảnh chụp màn hình
@@ -375,7 +371,6 @@ This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may
 Graphics driver crashed\nThe game was reopened	Trình điều khiển đồ họa gặp sự cố\nĐã mở lại trò chơi
 Graphics driver crashed\nThe game goes on	Trình điều khiển đồ họa gặp sự cố\nTrò chơi vẫn tiếp tục
 Paused	Đã tạm dừng
-Sound off	Tắt tiếng
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Nhấn một nút trên tay cầm, hoặc một phím trên bàn phím, để xem đó là cái nào. Nhiều cái có thể là cùng một người chơi.
 Press a button on a gamepad to see which one it is. Several can be the same player.	Nhấn một nút trên tay cầm để xem đó là cái nào. Nhiều cái có thể là cùng một người chơi.
 Keyboards	Bàn phím
@@ -388,7 +383,6 @@ Game save couldn't be written	Không ghi được bản lưu của trò chơi
 Save and autosave don't match\nStarting from the save	Bản lưu và bản tự động lưu không khớp\nBắt đầu từ bản lưu
 Autosave kept crashing\nLoading an older one	Bản tự động lưu liên tục gây lỗi\nĐang tải bản cũ hơn
 Autosave kept crashing\nStarting without it	Bản tự động lưu liên tục gây lỗi\nBắt đầu không dùng nó
-Game restarted	Đã khởi động lại trò chơi
 Same as screen	Như màn hình
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Không giới hạn sẽ không chờ màn hình: ít trễ hơn, nhưng hình có thể bị xé. Tua nhanh cũng vượt quá 60. Áp dụng sau khi mở lại trò chơi.
 By position	Theo vị trí

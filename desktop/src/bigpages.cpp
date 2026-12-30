@@ -25,6 +25,7 @@
 #include "keys.h"
 #include "mainwindow.h"
 #include "saves/saves.h"
+#include "loadingbar.h"
 #include "texts.h"
 #include "theme.h"
 #include "platform_sdl.h"
@@ -278,7 +279,12 @@ void BigScreen::setActivity(const QString& text, int done, int all) {
     activity = text;
     activityDone = done;
     activityAll = all;
-    if (on) window.player->withBigScreen([text = text.toStdString(), part = all > 0 ? float(done) / float(all) : -1](Ui& ui) { ui.setActivity(text, part); });
+    if (!on) return;
+    std::vector<std::string> longest;
+    if (!text.isEmpty()) for (const auto& each : activityTexts()) longest.push_back(each.toStdString());
+    window.player->withBigScreen([text = text.toStdString(), part = all > 0 ? float(done) / float(all) : -1, longest = std::move(longest)](Ui& ui) mutable {
+        ui.setActivity(text, part, std::move(longest));
+    });
 }
 
 void BigScreen::forgetCovers() {
@@ -556,12 +562,12 @@ void BigScreen::ask(const QString& title, const QString& text, const QString& do
     });
 }
 
-void BigScreen::wait(const QString& text, const QString& button, std::function<void()> does) {
+void BigScreen::wait(const QString& text, const QString& button, std::function<void()> does, bool counts) {
     // A button may be pressed when it's just over, with what it uses gone.
     waiting = std::make_shared<std::function<void()>>(std::move(does));
     const auto stop = [current = std::weak_ptr(waiting)] { if (const auto does = current.lock(); does && *does) (*does)(); };
-    open(Surface::Popup, [text, button, stop] {
-        Page page {.title = text.toStdString(), .dialog = true, .busy = true};
+    open(Surface::Popup, [text, button, stop, counts] {
+        Page page {.title = text.toStdString(), .dialog = true, .busy = true, .counts = counts};
         if (!button.isNull()) page.rows.push_back(action(button, stop));
         return page;
     }, stop);

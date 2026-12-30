@@ -321,7 +321,6 @@ Play %1	Παίξτε %1
 Play the last game again	Παίξτε ξανά το τελευταίο παιχνίδι
 Close the game first: its saves are synced when it ends.	Κλείστε πρώτα το παιχνίδι: οι αποθηκεύσεις του συγχρονίζονται όταν τελειώνει.
 Choose RetroArch's folder, or its thumbnails folder	Επιλέξτε τον φάκελο του RetroArch, ή τον φάκελο μικρογραφιών του
-Importing artwork	Εισαγωγή εικόνων
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	Δεν υπάρχουν εικόνες του RetroArch σε αυτόν τον φάκελο. Είναι στον φάκελο «thumbnails» του RetroArch.
 Imported 1 picture.	1 εικόνα εισήχθη.
 Imported %1 pictures.	%1 εικόνες εισήχθησαν.
@@ -350,11 +349,9 @@ Games in a folder named after their system ("PSX", "Dreamcast") open without ask
 State slot %1	Θέση κατάστασης %1
 This game has a single disc	Αυτό το παιχνίδι έχει μόνο έναν δίσκο
 This system has no fast-forward	Αυτό το σύστημα δεν έχει γρήγορη προώθηση
-Sound on	Ήχος ενεργός
 Earlier autosave %1	Προηγούμενη αυτόματη αποθήκευση %1
 Only for %1	Μόνο για %1
 Looking for games: %1	Αναζήτηση παιχνιδιών: %1
-Syncing with Google Drive	Συγχρονισμός με το Google Drive
 Downloading cheats: %1 of %2	Λήψη κωδικών: %1 από %2
 Downloading covers: %1 of %2	Λήψη εξωφύλλων: %1 από %2
 The game isn't answering. Close it without saving?	Το παιχνίδι δεν ανταποκρίνεται. Κλείσιμο χωρίς αποθήκευση;
@@ -365,7 +362,6 @@ The graphics card's driver stopped working, so the game was closed.\nIf it happe
 Saved state %1	Η κατάσταση %1 αποθηκεύτηκε
 Loaded earlier autosave %1	Η προηγούμενη αυτόματη αποθήκευση %1 φορτώθηκε
 Earlier autosave %1 can't be loaded	Η προηγούμενη αυτόματη αποθήκευση %1 δεν μπορεί να φορτωθεί
-Loaded autosave	Η αυτόματη αποθήκευση φορτώθηκε
 Loaded state %1	Η κατάσταση %1 φορτώθηκε
 State %1 can't be loaded	Η κατάσταση %1 δεν μπορεί να φορτωθεί
 Screenshot saved	Το στιγμιότυπο αποθηκεύτηκε
@@ -375,7 +371,6 @@ This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may
 Graphics driver crashed\nThe game was reopened	Το πρόγραμμα οδήγησης γραφικών κατέρρευσε\nΤο παιχνίδι άνοιξε ξανά
 Graphics driver crashed\nThe game goes on	Το πρόγραμμα οδήγησης γραφικών κατέρρευσε\nΤο παιχνίδι συνεχίζεται
 Paused	Σε παύση
-Sound off	Ήχος ανενεργός
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Πατήστε ένα κουμπί σε χειριστήριο, ή ένα πλήκτρο σε πληκτρολόγιο, για να δείτε ποιο είναι. Πολλά μπορούν να είναι ο ίδιος παίκτης.
 Press a button on a gamepad to see which one it is. Several can be the same player.	Πατήστε ένα κουμπί σε χειριστήριο για να δείτε ποιο είναι. Πολλά μπορούν να είναι ο ίδιος παίκτης.
 Keyboards	Πληκτρολόγια
@@ -388,7 +383,6 @@ Game save couldn't be written	Δεν ήταν δυνατή η εγγραφή τ�
 Save and autosave don't match\nStarting from the save	Η αποθήκευση και η αυτόματη αποθήκευση δεν ταιριάζουν\nΕκκίνηση από την αποθήκευση
 Autosave kept crashing\nLoading an older one	Η αυτόματη αποθήκευση κατέρρεε συνεχώς\nΦόρτωση παλαιότερης
 Autosave kept crashing\nStarting without it	Η αυτόματη αποθήκευση κατέρρεε συνεχώς\nΕκκίνηση χωρίς αυτήν
-Game restarted	Έγινε επανεκκίνηση του παιχνιδιού
 Same as screen	Ίδια με την οθόνη
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Το «Χωρίς όριο» δεν περιμένει την οθόνη: μικρότερη καθυστέρηση, αλλά η εικόνα μπορεί να σπάει. Και η γρήγορη προώθηση ξεπερνά τα 60. Ισχύει αφού ανοίξετε ξανά το παιχνίδι.
 By position	Κατά θέση

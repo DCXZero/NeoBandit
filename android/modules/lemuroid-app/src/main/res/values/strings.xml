@@ -229,8 +229,6 @@
     <string name="game_menu_center_tilt_description">Hold the device the way you play, then tap. The game resumes with that position as the center.</string>
 
     <string name="game_loading_preparing_game">Preparing game…</string>
-
-    <string name="game_toast_settings_button_using_gamepad">Gamepad connected\n%1$s: Menu</string>
     <string name="game_toast_load_state_failed">State can\'t be loaded</string>
     <string name="game_toast_quick_save_loaded">State loaded</string>
     <string name="game_toast_quick_save_saved">State saved</string>
@@ -605,4 +603,25 @@
     <string name="setup_games_title">Choose your games folder</string>
     <string name="setup_next">Next</string>
     <string name="setup_microphone">Microphone</string>
+
+    <string name="activity_covers">Downloading covers: %1$s of %2$s</string>
+    <string name="activity_cheats">Downloading cheats: %1$s of %2$s</string>
+    <string name="activity_amount">%1$s of %2$s</string>
+    <string name="activity_other">%1$s: %2$s</string>
+    <string name="activity_scan">Looking for games: %1$s</string>
+    <string name="activity_sync">Syncing with Google Drive</string>
+    <string name="activity_artwork">Importing artwork</string>
+    <string name="notice_state_saved">Saved state %1$s</string>
+    <string name="notice_state_loaded">Loaded state %1$s</string>
+    <string name="notice_state_not_loaded">State %1$s can\'t be loaded</string>
+    <string name="notice_autosave_loaded">Loaded autosave</string>
+    <string name="notice_earlier_autosave_loaded">Loaded earlier autosave %1$s</string>
+    <string name="notice_earlier_autosave_not_loaded">Earlier autosave %1$s can\'t be loaded</string>
+    <string name="notice_restarted">Game restarted</string>
+    <string name="notice_sound_on">Sound on</string>
+    <string name="notice_sound_off">Sound off</string>
+    <string name="notice_connected">%1$s connected</string>
+    <string name="notice_disconnected">%1$s disconnected</string>
+    <string name="notice_player">Player %1$s</string>
+    <string name="notice_menu_shortcut">%1$s: Menu</string>
 </resources>

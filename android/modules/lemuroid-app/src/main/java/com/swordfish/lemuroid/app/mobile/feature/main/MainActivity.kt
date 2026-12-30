@@ -10,6 +10,7 @@ import androidx.activity.viewModels
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -20,6 +21,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -33,6 +35,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntSize
 import androidx.lifecycle.lifecycleScope
@@ -91,6 +94,7 @@ import com.swordfish.lemuroid.app.shared.game.GameLauncher
 import com.swordfish.lemuroid.app.shared.input.InputDeviceManager
 import com.swordfish.lemuroid.app.shared.main.BusyActivity
 import com.swordfish.lemuroid.app.shared.main.GameLaunchTaskHandler
+import com.swordfish.lemuroid.app.shared.notices.NoticeLayer
 import com.swordfish.lemuroid.app.shared.settings.OrientationSettings
 import com.swordfish.lemuroid.app.shared.settings.SettingsInteractor
 import com.swordfish.lemuroid.app.tv.main.MainTVActivity
@@ -207,10 +211,14 @@ class MainActivity :
                         AppUpdateDialogs()
                         GameLaunchLayer()
                     }
+                    NoticeLayer(bottom = with(LocalDensity.current) { bottomBarHeight.intValue.toDp() })
                 }
             }
         }
     }
+
+    /** In pixels: the notices are above it. */
+    private val bottomBarHeight = mutableIntStateOf(0)
 
     /**
      * NeoBandit: with "Open last game on start", opening the app from the launcher starts the last
@@ -298,7 +306,11 @@ class MainActivity :
                         onUpdateQueryString = { mainViewModel.changeQueryString(it) },
                     )
                 },
-                bottomBar = { MainNavigationBar(currentRoute, navController) },
+                bottomBar = {
+                    Box(modifier = Modifier.onSizeChanged { bottomBarHeight.intValue = it.height }) {
+                        MainNavigationBar(currentRoute, navController)
+                    }
+                },
             ) { padding ->
                 NavHost(
                     modifier = Modifier.fillMaxSize(),

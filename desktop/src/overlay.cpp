@@ -79,7 +79,7 @@ QImage Overlay::drawn(const Notice& notice, int fontSize) {
     return picture;
 }
 
-int Overlay::draw(Graphics& graphics, const Notice& notice, Place place, int width, int height, float opacity, int past) {
+int Overlay::draw(Graphics& graphics, const Notice& notice, Place place, int width, int height, float opacity, int past, int left) {
     if (notice.text.empty() || width <= 0 || height <= 0) return past;
     // From a 720-line screen to a 4K one.
     const int fontSize = std::clamp(height / lines, 12, 48);
@@ -100,7 +100,7 @@ int Overlay::draw(Graphics& graphics, const Notice& notice, Place place, int wid
     }
     const int w = everywhere ? width : int(picture->width), h = everywhere ? height : int(picture->height);
     const int edge = fontSize / 2;
-    const int x = everywhere ? 0 : place == Place::Center || place == Place::Bottom ? (width - w) / 2 : place == Place::TopRight ? width - w - edge : edge;
+    const int x = everywhere ? 0 : place == Place::Center || place == Place::Bottom ? (width - w) / 2 : place == Place::TopRight ? width - w - edge : place == Place::BottomLeft ? left + edge : edge;
     const int y = everywhere ? 0 : place == Place::Center ? (height - h) / 2 : place == Place::BottomLeft || place == Place::Bottom ? edge + past : height - h - edge - past;
     graphics.drawOver(*picture, {x, y, unsigned(w), unsigned(h)}, opacity);
     return past + h + edge / 2;

@@ -87,7 +87,6 @@
     <string name="game_menu_center_tilt">Centrera lutning</string>
     <string name="game_menu_center_tilt_description">Håll enheten som när du spelar och tryck. Spelet fortsätter med den positionen som mitten.</string>
     <string name="game_loading_preparing_game">Förbereder spel…</string>
-    <string name="game_toast_settings_button_using_gamepad">Handkontroll ansluten\n%1$s: Meny</string>
     <string name="game_toast_load_state_failed">Kan inte ladda detta läge</string>
     <string name="game_toast_quick_save_loaded">Läget laddat</string>
     <string name="game_toast_quick_save_saved">Läget sparat</string>
@@ -554,4 +553,25 @@
     <string name="setup_games_title">Välj din spelmapp</string>
     <string name="setup_microphone">Mikrofon</string>
     <string name="setup_next">Nästa</string>
+
+    <string name="activity_covers">Hämtar omslag: %1$s av %2$s</string>
+    <string name="activity_cheats">Hämtar fusk: %1$s av %2$s</string>
+    <string name="activity_amount">%1$s av %2$s</string>
+    <string name="activity_other">%1$s: %2$s</string>
+    <string name="activity_scan">Letar efter spel: %1$s</string>
+    <string name="activity_sync">Synkroniserar med Google Drive</string>
+    <string name="activity_artwork">Importerar bilder</string>
+    <string name="notice_state_saved">Läge %1$s sparat</string>
+    <string name="notice_state_loaded">Läge %1$s laddat</string>
+    <string name="notice_state_not_loaded">Läge %1$s kan inte laddas</string>
+    <string name="notice_autosave_loaded">Autosparning laddad</string>
+    <string name="notice_earlier_autosave_loaded">Tidigare autosparning %1$s laddad</string>
+    <string name="notice_earlier_autosave_not_loaded">Tidigare autosparning %1$s kan inte laddas</string>
+    <string name="notice_restarted">Spelet har startats om</string>
+    <string name="notice_sound_on">Ljud på</string>
+    <string name="notice_sound_off">Ljud av</string>
+    <string name="notice_connected">%1$s ansluten</string>
+    <string name="notice_disconnected">%1$s frånkopplad</string>
+    <string name="notice_player">Spelare %1$s</string>
+    <string name="notice_menu_shortcut">%1$s: Meny</string>
 </resources>

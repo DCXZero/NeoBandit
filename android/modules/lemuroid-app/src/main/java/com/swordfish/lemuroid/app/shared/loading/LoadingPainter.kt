@@ -49,10 +49,12 @@ class LoadingPainter(
     /** The room that the raccoon needs around it. */
     fun aroundOf(size: Float) = glowOf(size * shape.barHigh)
 
-    /** From the corner of [canvas]. */
+    /** From the corner of [canvas]. [done]: from 0 to 1, when it's known: the bar shows it. */
     fun drawRaccoon(
         canvas: Canvas,
         size: Float,
+        done: Float? = null,
+        mirrored: Boolean = false,
     ) {
         NativeLoading.at(now(), moment)
         canvas.withTranslation(size * moment[2], size * moment[3]) {
@@ -68,7 +70,7 @@ class LoadingPainter(
             }
         }
         canvas.withTranslation(0f, size * (shape.headHigh + shape.gap)) {
-            drawBar(this, size, size * shape.barHigh, moment[0], moment[1])
+            drawBar(this, size, size * shape.barHigh, done, mirrored)
         }
     }
 

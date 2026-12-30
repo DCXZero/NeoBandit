@@ -321,7 +321,6 @@ Play %1	%1 oyna
 Play the last game again	Son oyunu yeniden oyna
 Close the game first: its saves are synced when it ends.	Önce oyunu kapat: kayıtları oyun bitince eşitlenir.
 Choose RetroArch's folder, or its thumbnails folder	RetroArch klasörünü veya küçük resim klasörünü seç
-Importing artwork	Resimler içe aktarılıyor
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	O klasörde RetroArch resmi yok. Resimler RetroArch'ın “thumbnails” klasöründedir.
 Imported 1 picture.	1 resim içe aktarıldı.
 Imported %1 pictures.	%1 resim içe aktarıldı.
@@ -350,11 +349,9 @@ Games in a folder named after their system ("PSX", "Dreamcast") open without ask
 State slot %1	Durum yuvası %1
 This game has a single disc	Bu oyunun tek diski var
 This system has no fast-forward	Bu sistemde hızlı ileri yok
-Sound on	Ses açık
 Earlier autosave %1	Önceki otomatik kayıt %1
 Only for %1	Yalnızca %1 için
 Looking for games: %1	Oyunlar aranıyor: %1
-Syncing with Google Drive	Google Drive ile eşitleniyor
 Downloading cheats: %1 of %2	Hileler indiriliyor: %1/%2
 Downloading covers: %1 of %2	Kapaklar indiriliyor: %1/%2
 The game isn't answering. Close it without saving?	Oyun yanıt vermiyor. Kaydetmeden kapatılsın mı?
@@ -365,7 +362,6 @@ The graphics card's driver stopped working, so the game was closed.\nIf it happe
 Saved state %1	Durum %1 kaydedildi
 Loaded earlier autosave %1	Önceki otomatik kayıt %1 yüklendi
 Earlier autosave %1 can't be loaded	Önceki otomatik kayıt %1 yüklenemiyor
-Loaded autosave	Otomatik kayıt yüklendi
 Loaded state %1	Durum %1 yüklendi
 State %1 can't be loaded	Durum %1 yüklenemiyor
 Screenshot saved	Ekran görüntüsü kaydedildi
@@ -375,7 +371,6 @@ This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may
 Graphics driver crashed\nThe game was reopened	Grafik sürücüsü çöktü\nOyun yeniden açıldı
 Graphics driver crashed\nThe game goes on	Grafik sürücüsü çöktü\nOyun devam ediyor
 Paused	Duraklatıldı
-Sound off	Ses kapalı
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Hangisi olduğunu görmek için bir oyun kolunun düğmesine veya bir klavyenin tuşuna bas. Birkaçı aynı oyuncu olabilir.
 Press a button on a gamepad to see which one it is. Several can be the same player.	Hangisi olduğunu görmek için bir oyun kolunun düğmesine bas. Birkaçı aynı oyuncu olabilir.
 Keyboards	Klavyeler
@@ -388,7 +383,6 @@ Game save couldn't be written	Oyunun kaydı yazılamadı
 Save and autosave don't match\nStarting from the save	Oyun kaydı ile otomatik kayıt eşleşmiyor\nOyun kaydından başlanıyor
 Autosave kept crashing\nLoading an older one	Otomatik kayıt sürekli çöküyordu\nDaha eskisi yükleniyor
 Autosave kept crashing\nStarting without it	Otomatik kayıt sürekli çöküyordu\nOnsuz başlanıyor
-Game restarted	Oyun yeniden başlatıldı
 Same as screen	Ekranla aynı
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Sınırsız ekranı beklemez: gecikme azalır ama görüntü yırtılabilir. Hızlı ileri sarma da 60'ı aşar. Oyun yeniden açıldıktan sonra uygulanır.
 By position	Konuma göre

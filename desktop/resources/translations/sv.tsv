@@ -321,7 +321,6 @@ Play %1	Spela %1
 Play the last game again	Spela det senaste spelet igen
 Close the game first: its saves are synced when it ends.	Stäng spelet först: dess sparningar synkroniseras när det avslutas.
 Choose RetroArch's folder, or its thumbnails folder	Välj RetroArchs mapp, eller dess mapp med miniatyrer
-Importing artwork	Importerar bilder
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	Det finns inga bilder från RetroArch i den mappen. De finns i RetroArchs mapp "thumbnails".
 Imported 1 picture.	1 bild importerad.
 Imported %1 pictures.	%1 bilder importerade.
@@ -350,11 +349,9 @@ Games in a folder named after their system ("PSX", "Dreamcast") open without ask
 State slot %1	Lägesplats %1
 This game has a single disc	Det här spelet har bara en skiva
 This system has no fast-forward	Det här systemet kan inte snabbspola
-Sound on	Ljud på
 Earlier autosave %1	Tidigare autosparning %1
 Only for %1	Bara för %1
 Looking for games: %1	Letar efter spel: %1
-Syncing with Google Drive	Synkroniserar med Google Drive
 Downloading cheats: %1 of %2	Hämtar fusk: %1 av %2
 Downloading covers: %1 of %2	Hämtar omslag: %1 av %2
 The game isn't answering. Close it without saving?	Spelet svarar inte. Stänga det utan att spara?
@@ -365,7 +362,6 @@ The graphics card's driver stopped working, so the game was closed.\nIf it happe
 Saved state %1	Läge %1 sparat
 Loaded earlier autosave %1	Tidigare autosparning %1 laddad
 Earlier autosave %1 can't be loaded	Tidigare autosparning %1 kan inte laddas
-Loaded autosave	Autosparning laddad
 Loaded state %1	Läge %1 laddat
 State %1 can't be loaded	Läge %1 kan inte laddas
 Screenshot saved	Skärmbild sparad
@@ -375,7 +371,6 @@ This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may
 Graphics driver crashed\nThe game was reopened	Grafikdrivrutinen kraschade\nSpelet öppnades igen
 Graphics driver crashed\nThe game goes on	Grafikdrivrutinen kraschade\nSpelet fortsätter
 Paused	Pausat
-Sound off	Ljud av
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Tryck på en knapp på en handkontroll, eller en tangent på ett tangentbord, för att se vilken det är. Flera kan vara samma spelare.
 Press a button on a gamepad to see which one it is. Several can be the same player.	Tryck på en knapp på en handkontroll för att se vilken det är. Flera kan vara samma spelare.
 Keyboards	Tangentbord
@@ -388,7 +383,6 @@ Game save couldn't be written	Spelets sparning kunde inte skrivas
 Save and autosave don't match\nStarting from the save	Sparningen och autosparningen stämmer inte överens\nStartar från sparningen
 Autosave kept crashing\nLoading an older one	Autosparningen kraschade hela tiden\nLaddar en äldre
 Autosave kept crashing\nStarting without it	Autosparningen kraschade hela tiden\nStartar utan den
-Game restarted	Spelet har startats om
 Same as screen	Samma som skärmen
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Obegränsat väntar inte på skärmen: mindre fördröjning, men bilden kan rivas. Snabbspolning går också över 60. Gäller när spelet har öppnats igen.
 By position	Efter placering

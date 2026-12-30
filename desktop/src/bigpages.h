@@ -117,7 +117,7 @@ public:
     /** [warning]: under the text, in red. */
     void ask(const QString& title, const QString& text, const QString& does, std::function<void()> then, const QString& warning = {});
     /** Until endWait(). [button]: null: there's none. */
-    void wait(const QString& text, const QString& button, std::function<void()> does);
+    void wait(const QString& text, const QString& button, std::function<void()> does, bool counts = false);
     void endWait();
 
     // The UI's (see Host): on its thread.

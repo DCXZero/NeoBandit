@@ -321,7 +321,6 @@ Play %1	Juga a %1
 Play the last game again	Torna a jugar a l'últim joc
 Close the game first: its saves are synced when it ends.	Tanca primer el joc: les partides se sincronitzen quan acaba.
 Choose RetroArch's folder, or its thumbnails folder	Tria la carpeta de RetroArch, o la seva carpeta de miniatures
-Importing artwork	S'estan important les imatges
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	No hi ha imatges de RetroArch en aquesta carpeta. Són a la carpeta "thumbnails" de RetroArch.
 Imported 1 picture.	1 imatge importada.
 Imported %1 pictures.	%1 imatges importades.
@@ -350,11 +349,9 @@ Games in a folder named after their system ("PSX", "Dreamcast") open without ask
 State slot %1	Ranura d'estat %1
 This game has a single disc	Aquest joc té un sol disc
 This system has no fast-forward	Aquest sistema no té avançament ràpid
-Sound on	So activat
 Earlier autosave %1	Desament automàtic anterior %1
 Only for %1	Només per a %1
 Looking for games: %1	S'estan cercant jocs: %1
-Syncing with Google Drive	S'està sincronitzant amb Google Drive
 Downloading cheats: %1 of %2	S'estan baixant els trucs: %1 de %2
 Downloading covers: %1 of %2	S'estan baixant les caràtules: %1 de %2
 The game isn't answering. Close it without saving?	El joc no respon. Vols tancar-lo sense desar?
@@ -365,7 +362,6 @@ The graphics card's driver stopped working, so the game was closed.\nIf it happe
 Saved state %1	Estat %1 desat
 Loaded earlier autosave %1	Desament automàtic anterior %1 carregat
 Earlier autosave %1 can't be loaded	No es pot carregar el desament automàtic anterior %1
-Loaded autosave	Desament automàtic carregat
 Loaded state %1	Estat %1 carregat
 State %1 can't be loaded	No es pot carregar l'estat %1
 Screenshot saved	Captura desada
@@ -375,7 +371,6 @@ This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may
 Graphics driver crashed\nThe game was reopened	El controlador gràfic ha fallat\nEl joc s'ha tornat a obrir
 Graphics driver crashed\nThe game goes on	El controlador gràfic ha fallat\nEl joc continua
 Paused	En pausa
-Sound off	So desactivat
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Prem un botó d'un comandament, o una tecla d'un teclat, per veure quin és. Diversos poden ser el mateix jugador.
 Press a button on a gamepad to see which one it is. Several can be the same player.	Prem un botó d'un comandament per veure quin és. Diversos poden ser el mateix jugador.
 Keyboards	Teclats
@@ -388,7 +383,6 @@ Game save couldn't be written	No s'ha pogut escriure la partida del joc
 Save and autosave don't match\nStarting from the save	La partida desada i el desament automàtic no coincideixen\nEs comença des de la partida desada
 Autosave kept crashing\nLoading an older one	El desament automàtic fallava sempre\nSe'n carrega un d'anterior
 Autosave kept crashing\nStarting without it	El desament automàtic fallava sempre\nEs comença sense
-Game restarted	Joc reiniciat
 Same as screen	Com la pantalla
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	«Sense límit» no espera la pantalla: menys retard, però la imatge es pot tallar. L'avanç ràpid també passa de 60. S'aplica després de tornar a obrir el joc.
 By position	Per posició

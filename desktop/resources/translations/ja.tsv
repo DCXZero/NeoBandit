@@ -321,7 +321,6 @@ Play %1	%1 をプレイ
 Play the last game again	最後のゲームをもう一度遊ぶ
 Close the game first: its saves are synced when it ends.	先にゲームを終了してください。セーブは終了時に同期されます。
 Choose RetroArch's folder, or its thumbnails folder	RetroArch のフォルダ、またはそのサムネイルのフォルダを選択
-Importing artwork	アートワークをインポート中
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	そのフォルダに RetroArch のアートワークはありません。RetroArch の「thumbnails」フォルダにあります。
 Imported 1 picture.	画像を 1 枚インポートしました。
 Imported %1 pictures.	画像を %1 枚インポートしました。
@@ -350,11 +349,9 @@ Games in a folder named after their system ("PSX", "Dreamcast") open without ask
 State slot %1	状態スロット %1
 This game has a single disc	このゲームのディスクは 1 枚だけです
 This system has no fast-forward	この機種では早送りできません
-Sound on	音声オン
 Earlier autosave %1	以前の自動セーブ %1
 Only for %1	%1 のみ
 Looking for games: %1	ゲームを検索中: %1
-Syncing with Google Drive	Google ドライブと同期中
 Downloading cheats: %1 of %2	チートをダウンロード中: %1 / %2
 Downloading covers: %1 of %2	カバーをダウンロード中: %1 / %2
 The game isn't answering. Close it without saving?	ゲームが応答しません。保存せずに終了しますか？
@@ -365,7 +362,6 @@ The graphics card's driver stopped working, so the game was closed.\nIf it happe
 Saved state %1	状態 %1 を保存しました
 Loaded earlier autosave %1	以前の自動セーブ %1 をロードしました
 Earlier autosave %1 can't be loaded	以前の自動セーブ %1 をロードできません
-Loaded autosave	自動セーブをロードしました
 Loaded state %1	状態 %1 をロードしました
 State %1 can't be loaded	状態 %1 をロードできません
 Screenshot saved	スクリーンショットを保存しました
@@ -375,7 +371,6 @@ This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may
 Graphics driver crashed\nThe game was reopened	グラフィックドライバーが停止しました\nゲームを開き直しました
 Graphics driver crashed\nThe game goes on	グラフィックドライバーが停止しました\nゲームは続行します
 Paused	一時停止中
-Sound off	音声オフ
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	コントローラーのボタンかキーボードのキーを押すと、どれか分かります。複数を同じプレイヤーにできます。
 Press a button on a gamepad to see which one it is. Several can be the same player.	コントローラーのボタンを押すと、どれか分かります。複数を同じプレイヤーにできます。
 Keyboards	キーボード
@@ -388,7 +383,6 @@ Game save couldn't be written	ゲームのセーブを書き込めませんで�
 Save and autosave don't match\nStarting from the save	セーブと自動セーブが一致しません\nセーブから始めます
 Autosave kept crashing\nLoading an older one	自動セーブで停止し続けました\n古いものをロードします
 Autosave kept crashing\nStarting without it	自動セーブで停止し続けました\n使わずに始めます
-Game restarted	ゲームを再起動しました
 Same as screen	画面と同じ
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	「無制限」は画面を待ちません。遅延は減りますが、映像がずれて見えることがあります。早送りも60を超えます。ゲームを開き直すと反映されます。
 By position	位置で表示

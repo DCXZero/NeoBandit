@@ -41,8 +41,10 @@ import com.swordfish.lemuroid.lib.storage.local.DocumentFileParser
 import dagger.Lazy
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.asFlow
+import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.firstOrNull
@@ -50,6 +52,8 @@ import kotlinx.coroutines.flow.flatMapConcat
 import kotlinx.coroutines.flow.flatMapMerge
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.mapNotNull
+import kotlinx.coroutines.flow.onCompletion
+import kotlinx.coroutines.flow.onEach
 import timber.log.Timber
 
 class LemuroidLibrary(
@@ -62,7 +66,39 @@ class LemuroidLibrary(
 ) {
     private val preferences by lazy { appContext.getSharedPreferences(LIBRARY_PREFS, Context.MODE_PRIVATE) }
 
-    suspend fun indexLibrary() {
+    /** How far a scan is. */
+    private class ScanCount(
+        /** Providers whose files aren't all listed yet. */
+        private var unlisted: Int,
+        private val onProgress: (found: Int, done: Int, all: Int) -> Unit,
+    ) {
+        private var found = 0
+        private var done = 0
+        private var listed = 0
+
+        @Synchronized
+        fun onListed(files: Int) {
+            listed += files
+        }
+
+        @Synchronized
+        fun onAllListed() {
+            unlisted--
+        }
+
+        @Synchronized
+        fun onDone(
+            files: Int,
+            game: Boolean,
+        ) {
+            done += files
+            if (game) found++
+            onProgress(found, done, if (unlisted == 0) listed else 0)
+        }
+    }
+
+    /** [onProgress]: the games found, and how many of the files are looked at; `all`: 0 until it's known. */
+    suspend fun indexLibrary(onProgress: (found: Int, done: Int, all: Int) -> Unit = { _, _, _ -> }) {
         val startedAtMs = System.currentTimeMillis()
 
         // NeoBandit: games not seen by this scan are removed only when the scan went through. A
@@ -74,7 +110,7 @@ class LemuroidLibrary(
         try {
             runCatching { retrogradedb.dataFileDao().deleteDuplicates() }
             biosFolderRead = indexBiosFolder(startedAtMs)
-            indexProviders(startedAtMs)
+            indexProviders(startedAtMs, onProgress)
         } catch (e: Throwable) {
             Timber.e(e, "Library indexing stopped due to exception")
             throw e
@@ -132,16 +168,20 @@ class LemuroidLibrary(
     }
 
     @OptIn(FlowPreview::class)
-    private suspend fun indexProviders(startedAtMs: Long) {
+    private suspend fun indexProviders(
+        startedAtMs: Long,
+        onProgress: (found: Int, done: Int, all: Int) -> Unit,
+    ) {
         val gameMetadata = gameMetadataProvider.get()
         val enabledProviders = storageProviderRegistry.get().enabledProviders
         val checkAgain = preferences.getInt(DATABASE_VERSION_KEY, 0) != gameMetadata.databaseVersion
         // NeoBandit: a folder that couldn't be read is reported after the files that were found are
         // added (otherwise the last batch would be dropped), and still stops the removal of games.
         val listingErrors = mutableListOf<Throwable>()
+        val count = ScanCount(enabledProviders.count(), onProgress)
         enabledProviders
             .asFlow()
-            .flatMapConcat { indexSingleProvider(it, startedAtMs, gameMetadata, listingErrors, checkAgain) }
+            .flatMapConcat { indexSingleProvider(it, startedAtMs, gameMetadata, listingErrors, checkAgain, count) }
             .collect()
         listingErrors.firstOrNull()?.let { throw it }
     }
@@ -153,15 +193,22 @@ class LemuroidLibrary(
         gameMetadata: GameMetadataProvider,
         listingErrors: MutableList<Throwable>,
         checkAgain: Boolean,
+        count: ScanCount,
     ): Flow<Unit> =
         provider
             .listBaseStorageFiles()
+            .onEach { count.onListed(it.size) }
+            .onCompletion { if (it == null) count.onAllListed() }
             .catch {
                 if (it is CancellationException) throw it
                 listingErrors.add(it)
-            }.flatMapConcat { StorageFilesMerger.mergeDataFiles(provider, it).asFlow() }
+            }
+            // The list doesn't wait for the files to be read: how many there are is known sooner. After the
+            // catch: an error here would drop the files that wait.
+            .buffer(Channel.UNLIMITED)
+            .flatMapConcat { StorageFilesMerger.mergeDataFiles(provider, it).asFlow() }
             .batchWithSizeAndTime(MAX_BUFFER_SIZE, MAX_TIME)
-            .flatMapMerge { processBatch(it, provider, startedAtMs, gameMetadata, checkAgain) }
+            .flatMapMerge { processBatch(it, provider, startedAtMs, gameMetadata, checkAgain, count) }
 
     private suspend fun processBatch(
         batch: List<GroupedStorageFiles>,
@@ -169,6 +216,7 @@ class LemuroidLibrary(
         startedAtMs: Long,
         gameMetadata: GameMetadataProvider,
         checkAgain: Boolean,
+        count: ScanCount,
     ) = flow<Unit> {
         val entries = batch.map { fetchEntriesFromDatabase(it) }
 
@@ -176,6 +224,7 @@ class LemuroidLibrary(
             entries
                 .filterIsInstance<ScanEntry.GameFile>()
                 .map {
+                    count.onDone(it.file.allFiles().size, game = true)
                     if (checkAgain) {
                         identifyAgain(it, provider, gameMetadata, startedAtMs)
                     } else {
@@ -187,7 +236,11 @@ class LemuroidLibrary(
         val newEntries =
             entries
                 .filterIsInstance<ScanEntry.File>()
-                .map { buildEntryFromMetadata(it.file, provider, gameMetadata, startedAtMs) }
+                .map { entry ->
+                    buildEntryFromMetadata(entry.file, provider, gameMetadata, startedAtMs).also {
+                        count.onDone(entry.file.allFiles().size, game = it is ScanEntry.GameFile)
+                    }
+                }
 
         handleNewEntries(newEntries, startedAtMs, provider)
     }

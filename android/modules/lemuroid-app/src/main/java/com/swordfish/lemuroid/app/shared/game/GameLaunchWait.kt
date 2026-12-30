@@ -13,8 +13,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
+import com.swordfish.lemuroid.app.shared.library.WorkProgress
 import com.swordfish.lemuroid.app.shared.loading.LoadingLayer
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 
 /**
@@ -28,6 +30,8 @@ class GameLaunchWait(
     val onAction: () -> Unit,
     /** Back: the game isn't opened. */
     val onCancel: () -> Unit,
+    /** How far it is, when it's known. */
+    val progress: Flow<WorkProgress.Progress?>,
 ) {
     companion object {
         val current = MutableStateFlow<GameLaunchWait?>(null)
@@ -52,7 +56,8 @@ fun GameLaunchLayer() {
             // The layer is what's between the app and the text.
             val window = (LocalView.current.parent as? DialogWindowProvider)?.window
             SideEffect { window?.setDimAmount(0f) }
-            LoadingLayer(now.message, stringResource(now.action), now.onAction)
+            val progress by now.progress.collectAsState(null)
+            LoadingLayer(now.message, stringResource(now.action), now.onAction, progress)
         }
     }
 }

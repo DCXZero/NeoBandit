@@ -346,7 +346,7 @@ void Library::scan(const QStringList& folders) {
     worker->setObjectName("Library scan");
     worker->start(QThread::LowPriority);
     // None yet, but it's looking.
-    emit scanProgress(0);
+    emit scanProgress(0, 0, 0);
 }
 
 /** On its own thread. */
@@ -426,6 +426,13 @@ QString Library::lookForGames(const QStringList& folders) {
         QSet<QString> seen;
         // Written at the end, all at once: a game that starts meanwhile can note its time.
         std::vector<QVariantList> games;
+        // All of them first: how much there is to do is known then.
+        struct Files {
+            QString above;
+            std::map<QString, std::vector<QFileInfo>> byFolder;
+        };
+        std::vector<Files> toRead;
+        int done = 0, all = 0;
         for (const auto& folder : folders) {
             const QFileInfo root(folder);
             if (!root.isDir() || !root.isReadable()) {
@@ -433,8 +440,7 @@ QString Library::lookForGames(const QStringList& folders) {
                 continue;
             }
             // Folder names inside the user's folder, and its own, tell the system; those above it don't.
-            const auto above = root.absolutePath();
-            std::map<QString, std::vector<QFileInfo>> byFolder;
+            auto& byFolder = toRead.emplace_back(Files {root.absolutePath(), {}}).byFolder;
             QDirIterator walk(root.absoluteFilePath(), QDir::Files | QDir::NoDotAndDotDot,
                               QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
             while (walk.hasNext() && !cancelled) {
@@ -443,9 +449,12 @@ QString Library::lookForGames(const QStringList& folders) {
                 if (extensions.contains(info.suffix().toLower()) ||
                     lemuroid::bios::isKnownBiosName(name.toStdString(), info.size())) {
                     byFolder[info.absolutePath()].push_back(info);
+                    all++;
                 }
             }
-            for (auto& [path, infos] : byFolder) {
+        }
+        for (const auto& [above, byFolder] : toRead) {
+            for (const auto& [path, infos] : byFolder) {
                 if (cancelled) break;
                 std::vector<lemuroid::filegroups::File> group;
                 group.reserve(infos.size());
@@ -459,6 +468,8 @@ QString Library::lookForGames(const QStringList& folders) {
                 }
                 for (const auto& game : lemuroid::filegroups::merge(group)) {
                     if (cancelled) break;
+                    emit scanProgress(found, done, all);
+                    done += 1 + int(game.data.size());
                     const auto& info = infos[game.primary];
                     const auto gamePath = info.absoluteFilePath();
                     // A folder inside another of the list.
@@ -466,7 +477,7 @@ QString Library::lookForGames(const QStringList& folders) {
                     const qint64 size = info.size(), modified = info.lastModified().toMSecsSinceEpoch();
                     if (const auto old = known.constFind(gamePath); old != known.constEnd() && old->size == size && old->modified == modified) {
                         seen.insert(gamePath);
-                        emit scanProgress(++found);
+                        found++;
                         continue;
                     }
                     if (const auto old = notGames.constFind(gamePath); old != notGames.constEnd() && old->size == size && old->modified == modified) continue;
@@ -496,7 +507,7 @@ QString Library::lookForGames(const QStringList& folders) {
                     games.push_back({gamePath, QString::fromStdString(system->id), title, toQt(identified->developer), cover,
                                      identified->score ? QVariant(*identified->score) : QVariant(), size, modified});
                     seen.insert(gamePath);
-                    emit scanProgress(++found);
+                    found++;
                 }
             }
         }

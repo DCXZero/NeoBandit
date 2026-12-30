@@ -321,7 +321,6 @@ Play %1	Jugar a %1
 Play the last game again	Jugar otra vez al último juego
 Close the game first: its saves are synced when it ends.	Cierra antes el juego: sus partidas se sincronizan al terminar.
 Choose RetroArch's folder, or its thumbnails folder	Elige la carpeta de RetroArch, o su carpeta de miniaturas
-Importing artwork	Importando imágenes
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	No hay imágenes de RetroArch en esa carpeta. Están en la carpeta "thumbnails" de RetroArch.
 Imported 1 picture.	1 imagen importada.
 Imported %1 pictures.	%1 imágenes importadas.
@@ -350,11 +349,9 @@ Games in a folder named after their system ("PSX", "Dreamcast") open without ask
 State slot %1	Ranura de estado %1
 This game has a single disc	Este juego tiene un solo disco
 This system has no fast-forward	Este sistema no tiene avance rápido
-Sound on	Sonido activado
 Earlier autosave %1	Autoguardado anterior %1
 Only for %1	Solo para %1
 Looking for games: %1	Buscando juegos: %1
-Syncing with Google Drive	Sincronizando con Google Drive
 Downloading cheats: %1 of %2	Descargando trucos: %1 de %2
 Downloading covers: %1 of %2	Descargando carátulas: %1 de %2
 The game isn't answering. Close it without saving?	El juego no responde. ¿Cerrarlo sin guardar?
@@ -365,7 +362,6 @@ The graphics card's driver stopped working, so the game was closed.\nIf it happe
 Saved state %1	Estado %1 guardado
 Loaded earlier autosave %1	Autoguardado anterior %1 cargado
 Earlier autosave %1 can't be loaded	El autoguardado anterior %1 no se puede cargar
-Loaded autosave	Autoguardado cargado
 Loaded state %1	Estado %1 cargado
 State %1 can't be loaded	El estado %1 no se puede cargar
 Screenshot saved	Captura guardada
@@ -375,7 +371,6 @@ This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may
 Graphics driver crashed\nThe game was reopened	El controlador gráfico falló\nEl juego se volvió a abrir
 Graphics driver crashed\nThe game goes on	El controlador gráfico falló\nEl juego continúa
 Paused	En pausa
-Sound off	Sonido desactivado
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Pulsa un botón de un mando, o una tecla de un teclado, para ver cuál es. Varios pueden ser el mismo jugador.
 Press a button on a gamepad to see which one it is. Several can be the same player.	Pulsa un botón de un mando para ver cuál es. Varios pueden ser el mismo jugador.
 Keyboards	Teclados
@@ -388,7 +383,6 @@ Game save couldn't be written	No se pudo escribir la partida del juego
 Save and autosave don't match\nStarting from the save	La partida y el autoguardado no coinciden\nSe empieza desde la partida
 Autosave kept crashing\nLoading an older one	El autoguardado fallaba una y otra vez\nSe carga uno anterior
 Autosave kept crashing\nStarting without it	El autoguardado fallaba una y otra vez\nSe empieza sin él
-Game restarted	Juego reiniciado
 Same as screen	Igual que la pantalla
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Sin límite no espera a la pantalla: menos retraso, pero la imagen puede cortarse. El avance rápido también pasa de 60. Se aplica al volver a abrir el juego.
 By position	Por posición

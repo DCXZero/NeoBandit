@@ -321,7 +321,6 @@ Play %1	Spill %1
 Play the last game again	Spill det siste spillet igjen
 Close the game first: its saves are synced when it ends.	Lukk spillet først: lagringene synkroniseres når det avsluttes.
 Choose RetroArch's folder, or its thumbnails folder	Velg mappen til RetroArch, eller miniatyrmappen dens
-Importing artwork	Importerer bilder
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	Det er ingen bilder fra RetroArch i den mappen. De er i mappen «thumbnails» til RetroArch.
 Imported 1 picture.	1 bilde importert.
 Imported %1 pictures.	%1 bilder importert.
@@ -350,11 +349,9 @@ Games in a folder named after their system ("PSX", "Dreamcast") open without ask
 State slot %1	Hurtiglagerplass %1
 This game has a single disc	Dette spillet har bare én plate
 This system has no fast-forward	Dette systemet kan ikke spole fremover
-Sound on	Lyd på
 Earlier autosave %1	Tidligere autolagring %1
 Only for %1	Bare for %1
 Looking for games: %1	Leter etter spill: %1
-Syncing with Google Drive	Synkroniserer med Google Drive
 Downloading cheats: %1 of %2	Laster ned juksekoder: %1 av %2
 Downloading covers: %1 of %2	Laster ned omslag: %1 av %2
 The game isn't answering. Close it without saving?	Spillet svarer ikke. Lukke det uten å lagre?
@@ -365,7 +362,6 @@ The graphics card's driver stopped working, so the game was closed.\nIf it happe
 Saved state %1	Hurtiglager %1 lagret
 Loaded earlier autosave %1	Tidligere autolagring %1 lastet inn
 Earlier autosave %1 can't be loaded	Tidligere autolagring %1 kan ikke lastes inn
-Loaded autosave	Autolagring lastet inn
 Loaded state %1	Hurtiglager %1 lastet inn
 State %1 can't be loaded	Hurtiglager %1 kan ikke lastes inn
 Screenshot saved	Skjermbilde lagret
@@ -375,7 +371,6 @@ This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may
 Graphics driver crashed\nThe game was reopened	Grafikkdriveren krasjet\nSpillet ble åpnet på nytt
 Graphics driver crashed\nThe game goes on	Grafikkdriveren krasjet\nSpillet fortsetter
 Paused	På pause
-Sound off	Lyd av
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Trykk på en knapp på en håndkontroll, eller en tast på et tastatur, for å se hvilken det er. Flere kan være samme spiller.
 Press a button on a gamepad to see which one it is. Several can be the same player.	Trykk på en knapp på en håndkontroll for å se hvilken det er. Flere kan være samme spiller.
 Keyboards	Tastaturer
@@ -388,7 +383,6 @@ Game save couldn't be written	Spillets lagring kunne ikke skrives
 Save and autosave don't match\nStarting from the save	Lagringen og autolagringen stemmer ikke overens\nStarter fra lagringen
 Autosave kept crashing\nLoading an older one	Autolagringen krasjet hele tiden\nLaster inn en eldre
 Autosave kept crashing\nStarting without it	Autolagringen krasjet hele tiden\nStarter uten den
-Game restarted	Spillet er startet på nytt
 Same as screen	Samme som skjermen
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Ubegrenset venter ikke på skjermen: mindre forsinkelse, men bildet kan rives opp. Hurtigspoling går også over 60. Gjelder når spillet åpnes igjen.
 By position	Etter plassering

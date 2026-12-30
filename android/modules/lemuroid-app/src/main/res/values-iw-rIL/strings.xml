@@ -76,7 +76,6 @@
     <string name="game_menu_fast_forward">העבר קדימה</string>
     <string name="game_menu_change_disk_disk">דיסק %1$s</string>
     <string name="game_loading_preparing_game">מכין את המשחק…</string>
-    <string name="game_toast_settings_button_using_gamepad">הבקר חובר\n%1$s: תפריט</string>
     <string name="game_toast_load_state_failed">טעינת מצב משחק זו נכשלה</string>
     <string name="empty_view_default">אין שום דבר</string>
     <string name="core_settings_category_controllers">בקרי משחק</string>
@@ -547,4 +546,25 @@
     <string name="setup_games_title">בחרו את תיקיית המשחקים שלכם</string>
     <string name="setup_microphone">מיקרופון</string>
     <string name="setup_next">הבא</string>
+
+    <string name="activity_covers">מתבצעת הורדת עטיפות: %1$s מתוך %2$s</string>
+    <string name="activity_cheats">מתבצעת הורדת צ\'יטים: %1$s מתוך %2$s</string>
+    <string name="activity_amount">%1$s מתוך %2$s</string>
+    <string name="activity_other">%1$s: %2$s</string>
+    <string name="activity_scan">מתבצע חיפוש משחקים: %1$s</string>
+    <string name="activity_sync">מתבצע סנכרון עם Google Drive</string>
+    <string name="activity_artwork">מתבצע ייבוא תמונות</string>
+    <string name="notice_state_saved">מצב %1$s נשמר</string>
+    <string name="notice_state_loaded">מצב %1$s נטען</string>
+    <string name="notice_state_not_loaded">אי אפשר לטעון את מצב %1$s</string>
+    <string name="notice_autosave_loaded">השמירה האוטומטית נטענה</string>
+    <string name="notice_earlier_autosave_loaded">שמירה אוטומטית קודמת %1$s נטענה</string>
+    <string name="notice_earlier_autosave_not_loaded">אי אפשר לטעון את השמירה האוטומטית הקודמת %1$s</string>
+    <string name="notice_restarted">המשחק הופעל מחדש</string>
+    <string name="notice_sound_on">הקול פועל</string>
+    <string name="notice_sound_off">הקול כבוי</string>
+    <string name="notice_connected">%1$s התחבר</string>
+    <string name="notice_disconnected">%1$s התנתק</string>
+    <string name="notice_player">שחקן %1$s</string>
+    <string name="notice_menu_shortcut">%1$s: תפריט</string>
 </resources>

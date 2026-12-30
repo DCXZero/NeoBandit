@@ -82,7 +82,6 @@
     <string name="game_menu_fast_forward">快進</string>
     <string name="game_menu_change_disk_disk">光碟 %1$s</string>
     <string name="game_loading_preparing_game">設置遊戲中…</string>
-    <string name="game_toast_settings_button_using_gamepad">手把已連接\n%1$s: 選單</string>
     <string name="game_toast_load_state_failed">無法讀取這個遊戲存檔</string>
     <string name="empty_view_default">沒有任何項目</string>
     <string name="core_settings_category_controllers">控制器</string>
@@ -550,4 +549,25 @@
     <string name="setup_games_title">選擇你的遊戲資料夾</string>
     <string name="setup_microphone">麥克風</string>
     <string name="setup_next">下一個</string>
+
+    <string name="activity_covers">正在下載封面：%1$s/%2$s</string>
+    <string name="activity_cheats">正在下載金手指：%1$s/%2$s</string>
+    <string name="activity_amount">%1$s/%2$s</string>
+    <string name="activity_other">%1$s：%2$s</string>
+    <string name="activity_scan">正在尋找遊戲：%1$s</string>
+    <string name="activity_sync">正在與 Google 雲端硬碟同步</string>
+    <string name="activity_artwork">正在匯入圖片</string>
+    <string name="notice_state_saved">狀態 %1$s 已儲存</string>
+    <string name="notice_state_loaded">狀態 %1$s 已載入</string>
+    <string name="notice_state_not_loaded">無法載入狀態 %1$s</string>
+    <string name="notice_autosave_loaded">自動存檔已載入</string>
+    <string name="notice_earlier_autosave_loaded">較早的自動存檔 %1$s 已載入</string>
+    <string name="notice_earlier_autosave_not_loaded">無法載入較早的自動存檔 %1$s</string>
+    <string name="notice_restarted">遊戲已重新啟動</string>
+    <string name="notice_sound_on">聲音已開啟</string>
+    <string name="notice_sound_off">聲音已關閉</string>
+    <string name="notice_connected">%1$s 已連接</string>
+    <string name="notice_disconnected">%1$s 已中斷連接</string>
+    <string name="notice_player">玩家 %1$s</string>
+    <string name="notice_menu_shortcut">%1$s: 選單</string>
 </resources>

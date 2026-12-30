@@ -321,7 +321,6 @@ Play %1	Speel %1
 Play the last game again	Speel die laaste speletjie weer
 Close the game first: its saves are synced when it ends.	Maak eers die speletjie toe: sy gestoorde lêers word gesinkroniseer wanneer dit eindig.
 Choose RetroArch's folder, or its thumbnails folder	Kies RetroArch se gids, of sy gids met duimnaelsketse
-Importing artwork	Voer tans prente in
 There's no artwork from RetroArch in that folder. It's in RetroArch's "thumbnails" folder.	Daar is geen prente van RetroArch in daardie gids nie. Dit is in RetroArch se gids "thumbnails".
 Imported 1 picture.	1 prent ingevoer.
 Imported %1 pictures.	%1 prente ingevoer.
@@ -350,11 +349,9 @@ Games in a folder named after their system ("PSX", "Dreamcast") open without ask
 State slot %1	Toestandgleuf %1
 This game has a single disc	Hierdie speletjie het net een skyf
 This system has no fast-forward	Hierdie stelsel kan nie vinnig vorentoe gaan nie
-Sound on	Klank aan
 Earlier autosave %1	Vroeëre outostoor %1
 Only for %1	Net vir %1
 Looking for games: %1	Soek tans speletjies: %1
-Syncing with Google Drive	Sinkroniseer tans met Google Drive
 Downloading cheats: %1 of %2	Laai tans kodes af: %1 van %2
 Downloading covers: %1 of %2	Laai tans omslae af: %1 van %2
 The game isn't answering. Close it without saving?	Die speletjie reageer nie. Maak dit toe sonder om te stoor?
@@ -365,7 +362,6 @@ The graphics card's driver stopped working, so the game was closed.\nIf it happe
 Saved state %1	Toestand %1 gestoor
 Loaded earlier autosave %1	Vroeëre outostoor %1 gelaai
 Earlier autosave %1 can't be loaded	Vroeëre outostoor %1 kan nie gelaai word nie
-Loaded autosave	Outostoor gelaai
 Loaded state %1	Toestand %1 gelaai
 State %1 can't be loaded	Toestand %1 kan nie gelaai word nie
 Screenshot saved	Skermskoot gestoor
@@ -375,7 +371,6 @@ This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may
 Graphics driver crashed\nThe game was reopened	Grafiese drywer het omgeval\nDie speletjie is weer oopgemaak
 Graphics driver crashed\nThe game goes on	Grafiese drywer het omgeval\nDie speletjie gaan voort
 Paused	Gepouseer
-Sound off	Klank af
 Press a button on a gamepad, or a key on a keyboard, to see which one it is. Several can be the same player.	Druk 'n knoppie op 'n speelkontrole, of 'n sleutel op 'n sleutelbord, om te sien watter een dit is. Verskeie kan dieselfde speler wees.
 Press a button on a gamepad to see which one it is. Several can be the same player.	Druk 'n knoppie op 'n speelkontrole om te sien watter een dit is. Verskeie kan dieselfde speler wees.
 Keyboards	Sleutelborde
@@ -388,7 +383,6 @@ Game save couldn't be written	Die speletjie se gestoorde lêer kon nie geskryf w
 Save and autosave don't match\nStarting from the save	Die stoor en die outostoor stem nie ooreen nie\nBegin vanaf die stoor
 Autosave kept crashing\nLoading an older one	Die outostoor het aanhou omval\nLaai 'n ouer een
 Autosave kept crashing\nStarting without it	Die outostoor het aanhou omval\nBegin daarsonder
-Game restarted	Speletjie oorbegin
 Same as screen	Dieselfde as skerm
 Uncapped doesn't wait for the screen: less delay, but the picture can tear. Fast-forward goes over 60 too. Applies after reopening the game.	Onbeperk wag nie vir die skerm nie: minder vertraging, maar die beeld kan skeur. Vinnig vorentoe gaan ook oor 60. Geld nadat die speletjie weer oopgemaak is.
 By position	Volgens posisie

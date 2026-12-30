@@ -1,16 +1,13 @@
 package com.swordfish.lemuroid.app.shared.library
 
 import android.content.Context
-import android.os.Handler
-import android.os.Looper
-import android.widget.Toast
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
 import com.swordfish.lemuroid.app.shared.cheats.CheatsDownloadWork
+import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor.Operation
 import com.swordfish.lemuroid.app.shared.settings.RomsFolder
-import com.swordfish.lemuroid.app.utils.android.createSyncForegroundInfo
 import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjection
 import com.swordfish.lemuroid.lib.library.LemuroidLibrary
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
@@ -49,16 +46,16 @@ class LibraryIndexWork(
 
     override suspend fun doWork(): Result {
         AndroidWorkerInjection.inject(this)
+        return WorkReport(
+            this,
+            Operation.LIBRARY_INDEX,
+            NotificationsManager.LIBRARY_INDEXING_NOTIFICATION_ID,
+            NotificationsManager::libraryIndexingNotification,
+        ).during(::scan)
+    }
 
+    private suspend fun scan(report: WorkReport): Result {
         val notificationsManager = NotificationsManager(applicationContext)
-
-        val foregroundInfo =
-            createSyncForegroundInfo(
-                NotificationsManager.LIBRARY_INDEXING_NOTIFICATION_ID,
-                notificationsManager.libraryIndexingNotification(),
-            )
-
-        setForegroundAsync(foregroundInfo)
 
         val gamesBefore = runCatching { retrogradeDatabase.gameDao().count() }.getOrDefault(0)
         val result =
@@ -67,10 +64,15 @@ class LibraryIndexWork(
                 // Housekeeping that fails doesn't stop the scan.
                 runCatching { RomsFolder.ensureNoMedia(applicationContext) }
                 runCatching { RomsFolder.createMissingSystemFolders(applicationContext) }
-                kotlin.runCatching { lemuroidLibrary.indexLibrary() }.also {
-                    // NeoBandit: after a complete scan only, so the library is up to date.
-                    if (it.isSuccess) removeUnusedPreviews()
-                }
+                kotlin
+                    .runCatching {
+                        lemuroidLibrary.indexLibrary { found, done, all ->
+                            report.tell(WorkProgress.Progress(done.toLong(), all.toLong(), found = found))
+                        }
+                    }.also {
+                        // NeoBandit: after a complete scan only, so the library is up to date.
+                        if (it.isSuccess) removeUnusedPreviews()
+                    }
             }
         if (result.isSuccess) {
             // NeoBandit: FBNeo reads a game's cheats only as it loads: get them before the first launch.
@@ -78,14 +80,18 @@ class LibraryIndexWork(
                 CheatsDownloadWork.startFbneoAfterScan(applicationContext)
             }
             val gamesAfter = runCatching { retrogradeDatabase.gameDao().count() }.getOrDefault(0)
-            notificationsManager.showResult(
-                NotificationsManager.LIBRARY_RESULT_NOTIFICATION_ID,
-                applicationContext.getString(R.string.library_result_title),
+            val title = applicationContext.getString(R.string.library_result_title)
+            val message =
                 applicationContext.getString(
                     R.string.library_result_message,
                     gamesAfter,
                     maxOf(gamesAfter - gamesBefore, 0),
-                ),
+                )
+            notificationsManager.showResult(
+                NotificationsManager.LIBRARY_RESULT_NOTIFICATION_ID,
+                title,
+                message,
+                inApp = title + "\n" + message,
             )
         }
 
@@ -93,19 +99,14 @@ class LibraryIndexWork(
             Timber.e(it, "Library indexing work terminated with an exception")
             // NeoBandit: say why, so a failed scan isn't silent.
             val message = "${it.javaClass.simpleName}: ${it.message}"
+            val title = applicationContext.getString(R.string.library_failed_title)
             notificationsManager.showResult(
                 NotificationsManager.LIBRARY_RESULT_NOTIFICATION_ID,
-                applicationContext.getString(R.string.library_failed_title),
+                title,
                 message,
+                problem = true,
+                inApp = title + "\n" + message,
             )
-            Handler(Looper.getMainLooper()).post {
-                Toast
-                    .makeText(
-                        applicationContext,
-                        applicationContext.getString(R.string.library_failed_title) + "\n" + message,
-                        Toast.LENGTH_LONG,
-                    ).show()
-            }
         }
 
         LibraryIndexScheduler.scheduleCoreUpdate(applicationContext)

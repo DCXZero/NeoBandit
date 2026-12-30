@@ -42,12 +42,18 @@ bool Veil::dark() const { return palette().color(QPalette::Window).lightness() <
 
 WaitDialog::WaitDialog(const QString& text, const QString& button, QWidget* window) : WaitDialog(text, button, new Veil(window)) {}
 
-WaitDialog::WaitDialog(const QString& text, const QString& button, Veil* veil) : QProgressDialog(text, button, 0, 0, veil), veil(veil) {
+WaitDialog::WaitDialog(const QString& text, const QString& button, Veil* veil) : QProgressDialog(text, button, 0, 0, veil), veil(veil), bar(new LoadingBar(LoadingBar::Kind::Raccoon)) {
     connect(this, &QObject::destroyed, veil, &QObject::deleteLater);
-    setBar(new LoadingBar(LoadingBar::Kind::Raccoon));
+    setBar(bar);
     setWindowModality(Qt::ApplicationModal);
     // Only the work's end closes it.
     setAutoClose(false);
+}
+
+// Not with setValue(), which lets other events come in between.
+void WaitDialog::setDone(int done, int all) {
+    bar->setRange(0, all);
+    bar->setValue(done);
 }
 
 void WaitDialog::setVisible(bool visible) {

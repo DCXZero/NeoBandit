@@ -402,7 +402,7 @@ abstract class BaseGameActivity : ImmersiveActivity() {
 
     private fun performSuccessfulActivityFinish() {
         // It would go with the game before it's read, e.g. that the storage is full.
-        baseGameScreenViewModel.takeMessage()?.takeIf { it.isNew() }?.let { displayToast(it.text) }
+        baseGameScreenViewModel.takeUnreadMessage()?.let { displayToast(it.text) }
         val resultIntent =
             Intent().apply {
                 putExtra(PLAY_GAME_RESULT_SESSION_DURATION, System.currentTimeMillis() - startGameTime)
@@ -524,14 +524,25 @@ abstract class BaseGameActivity : ImmersiveActivity() {
             if (data?.hasExtra(GameMenuContract.RESULT_CHANGE_DISK) == true) {
                 val index = data.getIntExtra(GameMenuContract.RESULT_CHANGE_DISK, 0)
                 baseGameScreenViewModel.retroGameView.retroGameView?.changeDisk(index)
+                showMessage(
+                    GameMessage(
+                        getString(R.string.game_menu_change_disk_disk, (index + 1).toString()),
+                        R.drawable.ic_menu_disk,
+                    ),
+                )
             }
             if (data?.hasExtra(GameMenuContract.RESULT_ENABLE_AUDIO) == true) {
-                baseGameScreenViewModel.retroGameView.retroGameView?.apply {
-                    this.audioEnabled =
-                        data.getBooleanExtra(
-                            GameMenuContract.RESULT_ENABLE_AUDIO,
-                            true,
-                        )
+                val on = data.getBooleanExtra(GameMenuContract.RESULT_ENABLE_AUDIO, true)
+                val gameView = baseGameScreenViewModel.retroGameView.retroGameView
+                if (gameView != null && gameView.audioEnabled != on) {
+                    gameView.audioEnabled = on
+                    showMessage(
+                        if (on) {
+                            GameMessage(getString(R.string.notice_sound_on), R.drawable.ic_sound_on)
+                        } else {
+                            GameMessage(getString(R.string.notice_sound_off), R.drawable.ic_sound_off)
+                        },
+                    )
                 }
             }
             // Always re-apply fast-forward: the speed or audio settings may have changed in the menu.

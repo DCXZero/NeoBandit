@@ -3,6 +3,8 @@
 #include "loadingbar.h"
 
 #include <QElapsedTimer>
+#include <QLabel>
+#include <QLocale>
 #include <QPainter>
 #include <QPixmap>
 #include <QTimerEvent>
@@ -11,6 +13,8 @@
 #include <cmath>
 
 #include "loading/loading.h"
+#include "translate.h"
+#include "texts.h"
 
 namespace app {
 
@@ -22,6 +26,10 @@ namespace {
 constexpr int BAR = 5, ROOM = 8, WIDE = 160;
 /** A dialog's raccoon. */
 constexpr int RACCOON = 64;
+/** In an ActivityView: before how much is done, and over the bar. */
+constexpr int PERCENT_GAP = 20, BAR_GAP = 3;
+
+QString percentOf(int done, int all) { return QLocale().toString(std::clamp(int(qint64(done) * 100 / all), 0, 100)) + QLocale().percent(); }
 
 /** The same for all of them. */
 double now() {
@@ -73,7 +81,7 @@ const QPixmap& headFor(int size) {
 
 qreal loadingHeight(qreal size) { return size * loading::HIGH; }
 
-void paintLoading(QPainter& painter, const QRectF& place, qreal size, bool dark) {
+void paintLoading(QPainter& painter, const QRectF& place, qreal size, bool dark, qreal done) {
     const auto moment = loading::at(now());
     const QPointF corner(place.center().x() - size / 2, place.center().y() - loadingHeight(size) / 2);
     painter.save();
@@ -91,13 +99,14 @@ void paintLoading(QPainter& painter, const QRectF& place, qreal size, bool dark)
     }
     painter.restore();
     const auto high = size * loading::BAR_HIGH;
-    paintBar(painter, {corner.x(), corner.y() + size * (loading::HEAD_HIGH + loading::GAP), size, high}, moment.left, moment.right, high * loading::GLOW_FAR, dark);
+    const bool known = done >= 0, mirrored = painter.layoutDirection() == Qt::RightToLeft;
+    const auto left = known ? (mirrored ? 1 - done : 0) : moment.left, right = known ? (mirrored ? 1 : done) : moment.right;
+    paintBar(painter, {corner.x(), corner.y() + size * (loading::HEAD_HIGH + loading::GAP), size, high}, left, right, high * loading::GLOW_FAR, dark);
     painter.restore();
 }
 
 LoadingBar::LoadingBar(Kind kind, QWidget* parent) : QProgressBar(parent), kind(kind) {
     setTextVisible(false);
-    if (kind == Kind::Bar) setFixedSize(sizeHint());
 }
 
 QSize LoadingBar::sizeHint() const {
@@ -110,12 +119,13 @@ void LoadingBar::paintEvent(QPaintEvent*) {
     QPainter painter(this);
     painter.setRenderHint(QPainter::Antialiasing);
     const bool dark = palette().color(QPalette::Window).lightness() < 128, known = maximum() > minimum();
+    const auto done = known ? std::clamp(qreal(value() - minimum()) / (maximum() - minimum()), 0.0, 1.0) : -1;
     if (kind == Kind::Raccoon) {
-        paintLoading(painter, rect(), RACCOON, dark);
+        painter.setLayoutDirection(layoutDirection());
+        paintLoading(painter, rect(), RACCOON, dark, done);
     } else {
         const auto bar = QRectF(rect()).adjusted(ROOM, ROOM, -ROOM, -ROOM);
         if (known) {
-            const auto done = std::clamp(qreal(value() - minimum()) / (maximum() - minimum()), 0.0, 1.0);
             const bool mirrored = layoutDirection() == Qt::RightToLeft;
             if (done > 0) paintBar(painter, bar, mirrored ? 1 - done : 0, mirrored ? 1 : done, ROOM, dark);
             else paintBar(painter, bar, 0, 0, ROOM, dark);
@@ -132,6 +142,49 @@ void LoadingBar::timerEvent(QTimerEvent* event) {
     if (event->timerId() != next.timerId()) return QProgressBar::timerEvent(event);
     next.stop();
     update();
+}
+
+ActivityView::ActivityView(QWidget* parent) : QWidget(parent), name(new QLabel(this)), percent(new QLabel(this)), bar(new LoadingBar(LoadingBar::Kind::Bar, this)) {
+    auto bold = percent->font();
+    bold.setWeight(QFont::DemiBold);
+    percent->setFont(bold);
+    percent->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+    hide();
+}
+
+void ActivityView::setActivity(const QString& text, int done, int all) {
+    if (isHidden() && !text.isEmpty()) {
+        // The language may be another one now.
+        longest = 0;
+        for (const auto& each : activityTexts()) longest = std::max(longest, name->fontMetrics().horizontalAdvance(each));
+        updateGeometry();
+    }
+    name->setText(text);
+    percent->setText(all > 0 ? percentOf(done, all) : QString());
+    bar->setRange(0, all);
+    bar->setValue(done);
+    setVisible(!text.isEmpty());
+}
+
+QSize ActivityView::sizeHint() const {
+    const int high = name->fontMetrics().height();
+    return {longest + PERCENT_GAP + percent->fontMetrics().horizontalAdvance(percentOf(1, 1)) + 2 * ROOM, high + BAR_GAP + BAR + ROOM};
+}
+
+void ActivityView::resizeEvent(QResizeEvent*) {
+    // The bar's room for its glow goes under the text.
+    const int high = name->fontMetrics().height(), wide = width() - 2 * ROOM, last = percent->fontMetrics().horizontalAdvance(percentOf(1, 1));
+    const bool mirrored = layoutDirection() == Qt::RightToLeft;
+    name->setGeometry(mirrored ? ROOM + last : ROOM, 0, wide - last, high);
+    percent->setGeometry(mirrored ? ROOM : ROOM + wide - last, 0, last, high);
+    bar->setGeometry(0, high + BAR_GAP - ROOM, width(), BAR + 2 * ROOM);
+    bar->lower();
+}
+
+QStringList activityTexts() {
+    const QString many = "8888";
+    return {text("update_checking"), tl("Looking for games: %1").arg(many), tl("Syncing with Google Drive"), tl("Importing artwork..."),
+            tl("Downloading cheats: %1 of %2").arg(many, many), tl("Downloading covers: %1 of %2").arg(many, many)};
 }
 
 } // namespace app

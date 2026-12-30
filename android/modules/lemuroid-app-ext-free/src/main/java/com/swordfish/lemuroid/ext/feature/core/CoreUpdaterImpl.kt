@@ -50,15 +50,27 @@ class CoreUpdaterImpl(
     override suspend fun downloadCores(
         context: Context,
         coreIDs: List<CoreID>,
+        onProgress: (done: Long, all: Long) -> Unit,
     ) {
         val sharedPreferences = SharedPreferencesHelper.getSharedPreferences(context.applicationContext)
         // NeoBandit: one core failing doesn't stop the others; the first error is reported at the end.
         var error: Throwable? = null
+        val missing = coreStatus(context, coreIDs).filterValues { !it.installed }
+        val sizes = missing.mapValues { it.value.sizeBytes ?: 0L }
+        // Without all the sizes, it isn't known.
+        val all = if (sizes.values.all { it > 0 }) sizes.values.sum() else 0L
+        var before = 0L
         coreIDs.forEach { coreID ->
             runCatching {
-                retrieveAssets(coreID, sharedPreferences)
-                retrieveFile(context, coreID)
+                var assets = 0L
+                val size = sizes[coreID] ?: 0L
+                retrieveAssets(coreID, sharedPreferences) {
+                    assets = it
+                    onProgress(before + it.coerceAtMost(size), all)
+                }
+                retrieveFile(context, coreID) { onProgress(before + (assets + it).coerceAtMost(size), all) }
             }.onFailure { if (error == null) error = it }
+            before += sizes[coreID] ?: 0L
         }
         error?.let { throw it }
     }
@@ -84,25 +96,28 @@ class CoreUpdaterImpl(
     private suspend fun retrieveFile(
         context: Context,
         coreID: CoreID,
+        onDownloaded: (Long) -> Unit,
     ) {
         findBundledLibrary(context, coreID)
             ?: File(File(directoriesManager.getCoresDirectory(), coresVersion), coreID.libretroFileName)
                 .takeIf { it.exists() }
-            ?: downloadCore(context, coreID)
+            ?: downloadCore(context, coreID, onDownloaded)
     }
 
     private suspend fun retrieveAssets(
         coreID: CoreID,
         sharedPreferences: SharedPreferences,
+        onDownloaded: (Long) -> Unit,
     ) {
         CoreID
             .getAssetManager(coreID)
-            .retrieveAssetsIfNeeded(api, directoriesManager, sharedPreferences)
+            .retrieveAssetsIfNeeded(api, directoriesManager, sharedPreferences, onDownloaded)
     }
 
     private suspend fun downloadCore(
         context: Context,
         coreID: CoreID,
+        onDownloaded: (Long) -> Unit,
     ): File {
         Timber.i("Downloading core $coreID")
 
@@ -137,7 +152,7 @@ class CoreUpdaterImpl(
         // NeoBandit: its own temporary name, as a game start and the core update may download it at once.
         val tempFile = File(coresDirectory, "$libFileName.${System.nanoTime()}.download")
         try {
-            downloadZippedLibrary(url, tempFile)
+            downloadZippedLibrary(url, tempFile, onDownloaded)
             if (!tempFile.renameTo(destFile)) throw IllegalStateException("Could not save $libFileName")
             return destFile
         } catch (e: Throwable) {
@@ -151,6 +166,7 @@ class CoreUpdaterImpl(
     private suspend fun downloadZippedLibrary(
         url: String,
         destFile: File,
+        onDownloaded: (Long) -> Unit,
     ) {
         val response = api.downloadZip(url)
 
@@ -173,6 +189,7 @@ class CoreUpdaterImpl(
                             val count = it.read(buffer)
                             if (count < 0) break
                             output.write(buffer, 0, count)
+                            onDownloaded(it.downloaded)
                         }
                     }
                     return@withContext

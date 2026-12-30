@@ -3,9 +3,6 @@ package com.swordfish.lemuroid.app.shared.saves
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.os.Handler
-import android.os.Looper
-import android.widget.Toast
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
@@ -14,7 +11,8 @@ import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
-import com.swordfish.lemuroid.app.utils.android.createSyncForegroundInfo
+import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor.Operation
+import com.swordfish.lemuroid.app.shared.library.WorkReport
 import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjection
 import com.swordfish.lemuroid.lib.storage.FileFolders
 import dagger.Binds
@@ -39,15 +37,20 @@ class SavesImportWork(
         AndroidWorkerInjection.inject(this)
         val folder = inputData.getString(KEY_FOLDER)?.let { Uri.parse(it) } ?: return Result.failure()
 
-        // Same kind of progress notification as the ROMs scan.
-        val notification = NotificationsManager(applicationContext).savesImportNotification()
-        setForegroundAsync(createSyncForegroundInfo(NotificationsManager.SAVES_IMPORT_NOTIFICATION_ID, notification))
-
+        val report =
+            WorkReport(
+                this,
+                Operation.SAVES_IMPORT,
+                NotificationsManager.SAVES_IMPORT_NOTIFICATION_ID,
+                NotificationsManager::savesImportNotification,
+            )
         val result =
             try {
-                runCatching { savesImporter.importFrom(folder) }
-                    .onFailure { Timber.e(it, "Saves import failed") }
-                    .getOrNull()
+                report.during {
+                    runCatching { savesImporter.importFrom(folder, it::tell) }
+                        .onFailure { Timber.e(it, "Saves import failed") }
+                        .getOrNull()
+                }
             } finally {
                 if (inputData.getBoolean(KEY_RELEASE_PERMISSION, false)) releasePermission(folder)
             }
@@ -73,10 +76,8 @@ class SavesImportWork(
                 if (result != null) R.string.saves_import_result_title else R.string.saves_import_failed_title,
             ),
             message,
+            problem = result == null,
         )
-        Handler(Looper.getMainLooper()).post {
-            Toast.makeText(applicationContext, message, Toast.LENGTH_LONG).show()
-        }
     }
 
     @dagger.Module(subcomponents = [Subcomponent::class])

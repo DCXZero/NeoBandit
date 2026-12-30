@@ -136,6 +136,7 @@ object FbneoCheats {
     fun downloadFromArchive(
         context: Context,
         games: List<Game>,
+        onGame: (index: Int) -> Unit,
     ): Int? {
         val file = archiveFile(context)
         // A failed refresh keeps using the archive already there.
@@ -144,7 +145,8 @@ object FbneoCheats {
         val folder = cheatsFolder(context)
         var added = 0
         try {
-            for (game in games) {
+            for ((index, game) in games.withIndex()) {
+                onGame(index)
                 val romset = romset(game) ?: continue
                 val parent = parentOf(romset)
                 if (hasOwnFile(folder, romset)) continue

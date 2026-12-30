@@ -87,7 +87,6 @@
     <string name="game_menu_center_tilt">Neigung zentrieren</string>
     <string name="game_menu_center_tilt_description">Halte das Gerät wie beim Spielen und tippe. Das Spiel läuft weiter, diese Haltung ist dann die Mitte.</string>
     <string name="game_loading_preparing_game">Spiel wird vorbereitet…</string>
-    <string name="game_toast_settings_button_using_gamepad">Controller verbunden\n%1$s: Menü</string>
     <string name="game_toast_load_state_failed">Dieser Zustand kann nicht geladen werden</string>
     <string name="game_toast_quick_save_loaded">Zustand geladen</string>
     <string name="game_toast_quick_save_saved">Zustand gespeichert</string>
@@ -554,4 +553,25 @@
     <string name="setup_games_title">Wähle deinen Spieleordner</string>
     <string name="setup_microphone">Mikrofon</string>
     <string name="setup_next">Weiter</string>
+
+    <string name="activity_covers">Cover werden heruntergeladen: %1$s von %2$s</string>
+    <string name="activity_cheats">Cheats werden heruntergeladen: %1$s von %2$s</string>
+    <string name="activity_amount">%1$s von %2$s</string>
+    <string name="activity_other">%1$s: %2$s</string>
+    <string name="activity_scan">Suche nach Spielen: %1$s</string>
+    <string name="activity_sync">Synchronisierung mit Google Drive</string>
+    <string name="activity_artwork">Bilder werden importiert</string>
+    <string name="notice_state_saved">Zustand %1$s gespeichert</string>
+    <string name="notice_state_loaded">Zustand %1$s geladen</string>
+    <string name="notice_state_not_loaded">Zustand %1$s kann nicht geladen werden</string>
+    <string name="notice_autosave_loaded">Autosave geladen</string>
+    <string name="notice_earlier_autosave_loaded">Früherer Autosave %1$s geladen</string>
+    <string name="notice_earlier_autosave_not_loaded">Früherer Autosave %1$s kann nicht geladen werden</string>
+    <string name="notice_restarted">Spiel neu gestartet</string>
+    <string name="notice_sound_on">Ton an</string>
+    <string name="notice_sound_off">Ton aus</string>
+    <string name="notice_connected">%1$s verbunden</string>
+    <string name="notice_disconnected">%1$s getrennt</string>
+    <string name="notice_player">Spieler %1$s</string>
+    <string name="notice_menu_shortcut">%1$s: Menü</string>
 </resources>

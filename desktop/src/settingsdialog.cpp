@@ -145,15 +145,14 @@ SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, Drive
     layout->addLayout(middle, 1);
     // What goes on in the main window, which is behind this one.
     activity = new QLabel;
-    activityBar = new LoadingBar;
-    activityBar->hide();
+    activityView = new ActivityView;
     mentioned = new QTimer(this);
     mentioned->setSingleShot(true);
-    connect(mentioned, &QTimer::timeout, this, [this] { if (activityBar->isHidden()) activity->clear(); });
+    connect(mentioned, &QTimer::timeout, this, [this] { activity->clear(); });
     auto* bottom = new QHBoxLayout;
     bottom->setSpacing(10);
     bottom->addWidget(activity);
-    bottom->addWidget(activityBar);
+    bottom->addWidget(activityView);
     bottom->addStretch();
     bottom->addWidget(buttons);
     layout->addLayout(bottom);
@@ -163,16 +162,13 @@ SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, Drive
 
 void SettingsDialog::showActivity(const QString& text, int done, int all) {
     // Nothing goes on: what was mentioned stays its time.
-    activity->setText(text.isEmpty() && mentioned->isActive() ? lastMention : text);
-    activityBar->setRange(0, all);
-    activityBar->setValue(done);
-    activityBar->setVisible(!text.isEmpty());
+    activityView->setActivity(text, done, all);
+    activity->setVisible(text.isEmpty());
 }
 
 void SettingsDialog::mention(const QString& text) {
-    lastMention = text;
+    activity->setText(text);
     mentioned->start(MENTION);
-    if (activityBar->isHidden()) activity->setText(text);
 }
 
 void SettingsDialog::openPage(int row) {
