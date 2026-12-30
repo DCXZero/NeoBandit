@@ -54,11 +54,6 @@ fun VideoFilterSettingsScreen(modifier: Modifier = Modifier) {
     val resetPrefix = stringResource(R.string.pref_key_shader_filter_system_prefix)
 
     LemuroidSettingsPage(modifier = modifier.fillMaxSize()) {
-        // NeoBandit: filters cost speed on every frame; heavy ones slow weak TVs and phones down.
-        CautionBox(
-            text = stringResource(R.string.video_filter_warning),
-            modifier = Modifier.padding(horizontal = 16.dp),
-        )
         LemuroidCardSettingsGroup(title = { Text(text = stringResource(id = R.string.display_filter)) }) {
             SettingsRadioRows(state = globalState, items = filterNames)
         }
@@ -82,6 +77,11 @@ fun VideoFilterSettingsScreen(modifier: Modifier = Modifier) {
                     ),
             )
         }
+        // NeoBandit: filters cost speed on every frame; heavy ones slow weak TVs and phones down.
+        CautionBox(
+            text = stringResource(R.string.video_filter_warning),
+            modifier = Modifier.padding(horizontal = 16.dp),
+        )
         LemuroidCardSettingsGroup(
             title = { Text(text = stringResource(id = R.string.settings_title_video_filter_per_system)) },
         ) {

@@ -60,7 +60,7 @@ struct Row {
     /** A picture's name (see Host), for a state's; "none": an empty place for one. */
     std::string picture = {};
     std::vector<Choice> choices = {};
-    /** Of the choices; a switch's 0 or 1; a slider's number. */
+    /** Of the choices; a switch's 0 or 1; a slider's number (shown as the choice of that number, if it has them). */
     int chosen = 0;
     int least = 0, most = 100, step = 1;
     std::string unit = {};

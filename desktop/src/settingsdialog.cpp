@@ -284,6 +284,29 @@ QWidget* SettingsDialog::percentage(int value, const std::function<void(int)>& c
     return widget;
 }
 
+/** One of [names], by its number. */
+QWidget* SettingsDialog::steps(const QStringList& names, int value, const std::function<void(int)>& change) {
+    auto* slider = new QSlider(Qt::Horizontal);
+    slider->setRange(0, int(names.size()) - 1);
+    slider->setPageStep(1);
+    slider->setValue(value);
+    auto* name = new QLabel(names[value]);
+    int wide = 0;
+    for (const auto& each : names) wide = std::max(wide, name->fontMetrics().horizontalAdvance(each));
+    name->setMinimumWidth(wide);
+    connect(slider, &QSlider::valueChanged, this, [this, name, names, change](int chosen) {
+        name->setText(names[chosen]);
+        change(chosen);
+        emit playChanged();
+    });
+    auto* widget = new QWidget;
+    auto* row = new QHBoxLayout(widget);
+    row->setContentsMargins(0, 0, 0, 0);
+    row->addWidget(slider, 1);
+    row->addWidget(name);
+    return widget;
+}
+
 /** A list of choices: what's stored and its name. */
 QComboBox* SettingsDialog::choice(const std::vector<std::pair<QVariant, QString>>& all, const QVariant& now, const std::function<void(const QVariant&)>& change) {
     auto* box = new ChoiceBox;
@@ -626,14 +649,18 @@ QComboBox* SettingsDialog::graphicsCardChoice() {
 
 QWidget* SettingsDialog::videoPage() {
     auto* picture = new Card(tl("Picture"));
-    std::vector<std::pair<QVariant, QString>> filters, qualities;
+    std::vector<std::pair<QVariant, QString>> filters;
     for (const auto& [id, name] : videoFilters()) filters.emplace_back(id, name);
-    for (int i = 0; i < int(hdQualities().size()); i++) qualities.emplace_back(i, hdQualities()[i]);
-    auto* filter = choice(filters, settings.filter(), [this](const QVariant& id) { settings.setFilter(id.toString()); });
+    auto* quality = steps(hdQualities(), settings.hdQuality(), [this](int chosen) { settings.setHdQuality(chosen); });
+    quality->setEnabled(settings.filter() == "hd");
+    auto* filter = choice(filters, settings.filter(), [this, quality](const QVariant& id) {
+        settings.setFilter(id.toString());
+        quality->setEnabled(id == "hd");
+    });
     picture->row(tl("Video filter"), filter);
+    picture->row(tl("HD mode quality"), quality);
     picture->add(cautionBox(text("video_filter_warning")));
     picture->note(tl("Each system can have a filter of its own, in Filter and artwork."));
-    picture->row(tl("HD mode quality"), choice(qualities, settings.hdQuality(), [this](const QVariant& quality) { settings.setHdQuality(quality.toInt()); }));
     picture->row(text("setting_ppsspp_internal_resolution"), choice(resolutions(), settings.resolution(), [this](const QVariant& resolution) {
         settings.setResolution(resolution.toString());
         emit resolutionChanged();

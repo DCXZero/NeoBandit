@@ -953,16 +953,19 @@ void Ui::drawRow(const Box& box, const Row& row, bool focus, float grow) {
         drawSwitch(right, middle, on, focus, shown);
         right -= 58;
     } else if (row.kind == Row::Kind::Slider) {
-        const auto number = std::to_string(row.chosen) + row.unit;
+        const auto number = row.choices.empty() ? std::to_string(row.chosen) + row.unit : row.choices[size_t(row.chosen)].text;
+        float room = 72;
+        for (const auto& each : row.choices) room = std::max(room, canvas.measure(each.text, valueSize, false) + 20);
         canvas.text(right, middle, number, {.size = valueSize, .color = quiet, .side = Side::Right});
         // Shorter in the menu, for the name to fit.
-        const float wide = std::clamp(right - 72 - 14 - x - canvas.measure(row.text, nameSize, true) - 2, 50.0f, 180.0f);
-        const Box bar {right - 72 - wide, middle - 2.5f, wide, 5};
+        const float wide = std::clamp(right - room - 14 - x - canvas.measure(row.text, nameSize, true) - 2, 50.0f, 180.0f);
+        const Box bar {right - room - wide, middle - 2.5f, wide, 5};
         sliderBar = bar;
         const float part = row.most > row.least ? float(row.chosen - row.least) / float(row.most - row.least) : 0;
         canvas.fill(bar, focus ? 0x50ffffff : solid(look.dark ? 0x555555 : 0xc0c0c0), 2.5f);
-        canvas.fill({bar.x, bar.y, bar.w * part, bar.h}, focus ? look.onBase : look.accent, 2.5f);
-        canvas.circle(bar.x + bar.w * part, middle, 8, focus ? look.onBase : look.accent);
+        const auto filled = faded(focus ? look.onBase : look.accent, shown);
+        canvas.fill({bar.x, bar.y, bar.w * part, bar.h}, filled, 2.5f);
+        canvas.circle(bar.x + bar.w * part, middle, 8, filled);
         right = bar.x - 14;
     } else {
         const auto* choice = row.kind == Row::Kind::Choice && size_t(row.chosen) < row.choices.size() ? &row.choices[size_t(row.chosen)]

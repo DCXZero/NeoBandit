@@ -164,6 +164,8 @@ private:
     static Row link(const QString& text, std::function<void()> does, const QString& icon = {}, const QString& value = {});
     Row toggle(Surface on, const QString& text, bool now, std::function<void(bool)> set);
     Row slider(const QString& text, int now, std::function<void(int)> set);
+    /** Only for HD mode: with another [filter] it does nothing. */
+    Row hdQuality(const QString& filter);
     Row choice(Surface on, const QString& text, const Choices& all, const QVariant& now, std::function<void(const QVariant&)> set);
 
     // The settings, in the order of their categories.
@@ -224,7 +226,6 @@ private:
     Page statesPage(bool toLoad);
     Row stateRow(const StateSlot& state, bool toLoad);
     Page filterPage();
-    Page qualityPage();
     Page discsPage();
     void openStates(bool toLoad);
     void openReset();

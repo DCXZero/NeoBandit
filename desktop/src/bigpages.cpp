@@ -617,6 +617,16 @@ BigScreen::Row BigScreen::slider(const QString& text, int now, std::function<voi
     return {.kind = Row::Kind::Slider, .text = plain(text), .chosen = now, .step = 10, .unit = " %", .set = std::move(set)};
 }
 
+BigScreen::Row BigScreen::hdQuality(const QString& filter) {
+    Row row {.kind = Row::Kind::Slider, .text = tls("HD mode quality"), .chosen = window.settings.hdQuality(), .most = int(hdQualities().size()) - 1, .disabled = filter != "hd"};
+    for (const auto& name : hdQualities()) row.choices.push_back({plain(name)});
+    row.set = [this](int quality) {
+        window.settings.setHdQuality(quality);
+        window.updatePlay();
+    };
+    return row;
+}
+
 BigScreen::Row BigScreen::choice(Surface surface, const QString& text, const Choices& all, const QVariant& now, std::function<void(const QVariant&)> set) {
     Row row {.kind = Row::Kind::Choice, .text = plain(text)};
     std::vector<QVariant> values;
@@ -935,7 +945,6 @@ BigScreen::Page BigScreen::menuPage() {
     QString filterName;
     for (const auto& [id, name] : videoFilters()) if (id == window.currentFilter()) filterName = name;
     rows.push_back(link(tl("Video filter"), to(&BigScreen::filterPage), "filter", filterName));
-    if (window.currentFilter() == "hd") rows.push_back(link(tl("HD mode quality"), to(&BigScreen::qualityPage), "quality", hdQualities()[window.settings.hdQuality()]));
     rows.push_back(withIcon(slider(tl("Volume"), window.settings.volume(), [this](int volume) {
         window.settings.setVolume(volume);
         window.updatePlay();
@@ -1002,6 +1011,7 @@ BigScreen::Page BigScreen::filterPage() {
         if (row.marked) page.start = int(page.rows.size());
         page.rows.push_back(std::move(row));
     }
+    page.rows.push_back(hdQuality(window.currentFilter()));
     page.rows.push_back(caution(text("video_filter_warning")));
     const auto system = QString::fromStdString(window.playingSystem->dbName);
     page.rows.push_back(toggle(Surface::Menu, tl("&Only for %1").remove('&').arg(systemName(*window.playingSystem)), !window.settings.systemFilter(system).isEmpty(), [this, system](bool now) {
@@ -1009,21 +1019,6 @@ BigScreen::Page BigScreen::filterPage() {
         window.settings.setSystemFilter(system, now ? window.settings.filter() : QString());
         window.updatePlay();
     }));
-    return page;
-}
-
-BigScreen::Page BigScreen::qualityPage() {
-    Page page {.title = tls("HD mode quality"), .subtitle = plain(window.playingTitle), .start = window.settings.hdQuality(), .clear = true};
-    for (int i = 0; i < int(hdQualities().size()); i++) {
-        auto row = action(hdQualities()[i], [this, i] {
-            window.settings.setHdQuality(i);
-            window.updatePlay();
-            show(Surface::Menu);
-        });
-        row.marked = i == window.settings.hdQuality();
-        page.rows.push_back(std::move(row));
-    }
-    page.rows.push_back(caution(text("video_filter_warning")));
     return page;
 }
 

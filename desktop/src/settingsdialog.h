@@ -92,6 +92,7 @@ private:
     QWidget* advancedPage();
     QWidget* aboutPage();
     QWidget* percentage(int value, const std::function<void(int)>& change);
+    QWidget* steps(const QStringList& names, int value, const std::function<void(int)>& change);
     QComboBox* choice(const std::vector<std::pair<QVariant, QString>>& all, const QVariant& now, const std::function<void(const QVariant&)>& change);
     QComboBox* graphicsCardChoice();
     QCheckBox* check(const QString& name, bool on, const std::function<void(bool)>& change);

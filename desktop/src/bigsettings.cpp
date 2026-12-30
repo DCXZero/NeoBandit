@@ -221,13 +221,12 @@ BigScreen::Page BigScreen::videoPage(Surface on) {
     };
     Page page {.title = tls("Video and sound")};
     page.rows.push_back(heading(tl("Picture")));
-    Choices filters, qualities, modes, limits;
+    Choices filters, modes, limits;
     for (const auto& [id, name] : videoFilters()) filters.emplace_back(id, name);
-    for (int i = 0; i < int(hdQualities().size()); i++) qualities.emplace_back(i, hdQualities()[i]);
     page.rows.push_back(choice(on, tl("Video filter"), filters, settings.filter(), change([](Settings& to, const QVariant& id) { to.setFilter(id.toString()); })));
+    page.rows.push_back(hdQuality(settings.filter()));
     page.rows.push_back(caution(text("video_filter_warning")));
     page.rows.push_back(link(tl("Video filter per system"), [this, on] { open(on, [this, on] { return systemFiltersPage(on); }); }));
-    page.rows.push_back(choice(on, tl("HD mode quality"), qualities, settings.hdQuality(), change([](Settings& to, const QVariant& quality) { to.setHdQuality(quality.toInt()); })));
     page.rows.push_back(choice(on, text("setting_ppsspp_internal_resolution"), resolutions(), settings.resolution(), [this](const QVariant& resolution) {
         window.settings.setResolution(resolution.toString());
         window.updateResolution();

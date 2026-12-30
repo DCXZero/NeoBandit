@@ -41,7 +41,7 @@ import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import kotlin.math.roundToInt
 
 /**
- * NeoBandit: the in-game Video filter. "Only for <console>" on top chooses whether the filters below
+ * NeoBandit: the in-game Video filter. "Only for <console>" chooses whether the filters above
  * set this console's own filter (Settings > Video filter per system) or the general Video filter.
  * A picked filter shows as selected at once and applies to the game when the menu closes, like
  * turning the switch on or off.
@@ -86,11 +86,45 @@ fun GameMenuVideoFilterScreen(
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState()),
     ) {
+        Column(modifier = Modifier.selectableGroup()) {
+            names.forEachIndexed { index, name ->
+                val value = values[index]
+                Row(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .height(56.dp)
+                            .selectable(
+                                role = Role.RadioButton,
+                                selected = value == current,
+                                onClick = {
+                                    preferences.edit { putString(if (perSystem) systemKey else globalKey, value) }
+                                    picks++
+                                    onFilterSelected()
+                                },
+                            ).padding(horizontal = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RadioButton(selected = value == current, onClick = null)
+                    Text(
+                        text = name,
+                        style = MaterialTheme.typography.bodyLarge,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(start = 16.dp),
+                    )
+                }
+            }
+        }
+        HorizontalDivider()
+        // NeoBandit: HD mode's quality (the same setting as in Settings), greyed out with another filter.
+        HdQualityRow(preferences, enabled = current == SettingsManager.HD_FILTER, onChanged = onFilterSelected)
         // NeoBandit: filters cost speed on every frame; heavy ones slow weak TVs and phones down.
         CautionBox(
             text = stringResource(R.string.video_filter_warning),
             modifier = Modifier.padding(16.dp),
         )
+        HorizontalDivider()
         Row(
             modifier =
                 Modifier
@@ -124,42 +158,6 @@ fun GameMenuVideoFilterScreen(
             )
             Switch(checked = perSystem, onCheckedChange = null)
         }
-        HorizontalDivider()
-        Column(modifier = Modifier.selectableGroup()) {
-            names.forEachIndexed { index, name ->
-                val value = values[index]
-                Row(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .height(56.dp)
-                            .selectable(
-                                role = Role.RadioButton,
-                                selected = value == current,
-                                onClick = {
-                                    preferences.edit { putString(if (perSystem) systemKey else globalKey, value) }
-                                    picks++
-                                    onFilterSelected()
-                                },
-                            ).padding(horizontal = 16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    RadioButton(selected = value == current, onClick = null)
-                    Text(
-                        text = name,
-                        style = MaterialTheme.typography.bodyLarge,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(start = 16.dp),
-                    )
-                }
-                // NeoBandit: HD mode's quality (the same setting as in Settings), always under HD mode;
-                // greyed out while another filter is chosen.
-                if (value == SettingsManager.HD_FILTER) {
-                    HdQualityRow(preferences, enabled = value == current, onChanged = onFilterSelected)
-                }
-            }
-        }
     }
 }
 
@@ -180,7 +178,7 @@ private fun HdQualityRow(
             stringResource(R.string.settings_hd_quality_high),
         )
     // A slim slider like the one in Settings > Video filter, with the chosen quality next to the title.
-    Column(modifier = Modifier.padding(start = 56.dp, end = 16.dp, bottom = 8.dp)) {
+    Column(modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = stringResource(R.string.settings_title_hd_quality),

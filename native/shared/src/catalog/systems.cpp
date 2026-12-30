@@ -1230,7 +1230,6 @@ const std::vector<GameSystem>& allSystems() {
                         // CoreSaveFolders): hi/, nvram/... there, not in another subfolder.
                         {"mame2003-plus_core_save_subfolder", "disabled"},
                     },
-                    .statesSupported = false,
                 },
             },
             .uniqueExtensions = {},

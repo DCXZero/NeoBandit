@@ -433,6 +433,13 @@ void MainWindow::createMenus() {
         filterActions->addAction(action);
     }
     filterMenu->addSeparator();
+    qualityMenu = filterMenu->addMenu(tl("&HD mode quality"));
+    qualityActions = new QActionGroup(this);
+    for (int i = 0; i < int(hdQualities().size()); i++) {
+        auto* action = qualityMenu->addAction(hdQualities()[i], this, [this, i] { settings.setHdQuality(i); updatePlay(); });
+        action->setCheckable(true);
+        qualityActions->addAction(action);
+    }
     // Its text and whether it's there: see updatePlay().
     systemFilterAction = filterMenu->addAction("", this, [this](bool on) {
         const auto system = QString::fromStdString(playingSystem->dbName);
@@ -441,13 +448,6 @@ void MainWindow::createMenus() {
         updatePlay();
     });
     systemFilterAction->setCheckable(true);
-    qualityMenu = viewMenu->addMenu(tl("&HD mode quality"));
-    qualityActions = new QActionGroup(this);
-    for (int i = 0; i < int(hdQualities().size()); i++) {
-        auto* action = qualityMenu->addAction(hdQualities()[i], this, [this, i] { settings.setHdQuality(i); updatePlay(); });
-        action->setCheckable(true);
-        qualityActions->addAction(action);
-    }
     auto* fpsMenu = viewMenu->addMenu(tl("Show &FPS"));
     fpsActions = new QActionGroup(this);
     for (int i = 0; i < int(fpsModes().size()); i++) {
