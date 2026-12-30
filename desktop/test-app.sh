@@ -151,7 +151,7 @@ play; grep -q "Autosave loaded" dáta/log.txt || fail "the same save: autosave n
 touch "$save"; play; grep -q "Autosave loaded" dáta/log.txt || fail "the same save with a new date: autosave not loaded"
 head -c 8192 /dev/urandom > "$save"; touch -d 2020-01-01 "$save"
 play; grep -q "Autosave loaded" dáta/log.txt && fail "a copied save: the autosave was loaded"
-grep -q "starting from the save" dáta/log.txt || fail "a copied save: not used"
+grep -q "Starting from the save" dáta/log.txt || fail "a copied save: not used"
 grep -h "Graphics:\|Sound:\|Screen:" "test.nes-1.log"
 rm -f picture.bmp
 [[ $failures == 0 ]] && echo "all checks passed"
