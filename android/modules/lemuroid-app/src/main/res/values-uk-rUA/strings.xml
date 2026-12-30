@@ -333,7 +333,7 @@
     <string name="about_version">Версія %1$s</string>
     <string name="about_developer">Автор: %1$s</string>
     <string name="about_description">Емулятор ігор для багатьох систем.\nЛегкий, швидкий, багатофункціональний і простий у користуванні.\nПонад 30 систем в одному застосунку.</string>
-    <string name="about_features">Збереження станів, чити, прискорення, відеофільтри та інше.\nБезкоштовно, з відкритим кодом. Без реклами й стеження.</string>
+    <string name="about_features">Збереження станів, чити, прискорення, відеофільтри.\nБезкоштовно, з відкритим кодом. Без реклами й стеження.</string>
     <string name="about_disclaimer">Не пов\'язаний із виробниками систем, які емулює. Назви є товарними знаками їхніх власників. Ігри та файли BIOS не входять до складу.</string>
     <string name="about_website">Вебсайт</string>
     <string name="about_wiki_description">Як користуватися NeoBandit</string>

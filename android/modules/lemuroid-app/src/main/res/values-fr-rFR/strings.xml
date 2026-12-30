@@ -334,7 +334,7 @@
     <string name="about_version">Version %1$s</string>
     <string name="about_developer">Par %1$s</string>
     <string name="about_description">Émulateur de jeux multisystème.\nLéger, rapide, complet et facile à utiliser.\nPlus de 30 systèmes dans une seule application.</string>
-    <string name="about_features">Sauvegardes d’état, codes de triche, avance rapide, filtres vidéo et plus encore.\nGratuit et open source. Sans publicité ni pistage.</string>
+    <string name="about_features">Sauvegardes d’état, codes de triche, avance rapide, filtres vidéo.\nGratuit et open source. Sans publicité ni pistage.</string>
     <string name="about_disclaimer">Sans lien avec les fabricants des systèmes émulés. Leurs noms sont des marques de leurs propriétaires. Aucun jeu ni fichier BIOS n\'est inclus.</string>
     <string name="about_website">Site web</string>
     <string name="about_wiki_description">Comment utiliser NeoBandit</string>

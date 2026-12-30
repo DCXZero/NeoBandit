@@ -58,6 +58,7 @@ class StorageFrameworkPickerLauncher : RetrogradeActivity() {
 
             RomsFolder.onCustomFolderPicked(applicationContext)
             LibraryIndexScheduler.scheduleLibrarySync(applicationContext)
+            setResult(RESULT_OK)
         }
         finish()
     }
@@ -92,8 +93,9 @@ class StorageFrameworkPickerLauncher : RetrogradeActivity() {
     }
 
     companion object {
-        fun pickFolder(context: Context) {
-            context.startActivity(Intent(context, StorageFrameworkPickerLauncher::class.java))
-        }
+        /** Its result is RESULT_OK once a folder was chosen. */
+        fun intent(context: Context) = Intent(context, StorageFrameworkPickerLauncher::class.java)
+
+        fun pickFolder(context: Context) = context.startActivity(intent(context))
     }
 }

@@ -315,7 +315,7 @@
     <string name="about_version">Versió %1$s</string>
     <string name="about_developer">Per %1$s</string>
     <string name="about_description">Emulador de jocs multisistema.\nLleuger, ràpid, complet i fàcil d’usar.\nMés de 30 sistemes en una sola aplicació.</string>
-    <string name="about_features">Estats desats, trucs, avanç ràpid, filtres de vídeo i més.\nGratuït i de codi obert. Sense anuncis ni seguiment.</string>
+    <string name="about_features">Estats desats, trucs, avanç ràpid, filtres de vídeo.\nGratuït i de codi obert. Sense anuncis ni seguiment.</string>
     <string name="about_disclaimer">Sense relació amb els fabricants dels sistemes que emula. Els noms són marques dels seus propietaris. No s\'inclouen jocs ni fitxers BIOS.</string>
     <string name="about_website">Lloc web</string>
     <string name="about_wiki_description">Com fer servir NeoBandit</string>

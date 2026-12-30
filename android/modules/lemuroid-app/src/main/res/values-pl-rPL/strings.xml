@@ -334,7 +334,7 @@
     <string name="about_version">Wersja %1$s</string>
     <string name="about_developer">Autor: %1$s</string>
     <string name="about_description">Emulator gier z wielu systemów.\nLekki, szybki, bogaty w funkcje i łatwy w użyciu.\nPonad 30 systemów w jednej aplikacji.</string>
-    <string name="about_features">Zapisy stanu, kody, przewijanie, filtry obrazu i więcej.\nDarmowa i otwartoźródłowa. Bez reklam i śledzenia.</string>
+    <string name="about_features">Zapisy stanu, kody, przewijanie, filtry obrazu.\nDarmowa i otwartoźródłowa. Bez reklam i śledzenia.</string>
     <string name="about_disclaimer">Bez związku z producentami emulowanych systemów. Nazwy są znakami towarowymi ich właścicieli. Nie zawiera gier ani plików BIOS.</string>
     <string name="about_website">Strona internetowa</string>
     <string name="about_wiki_description">Jak używać NeoBandit</string>

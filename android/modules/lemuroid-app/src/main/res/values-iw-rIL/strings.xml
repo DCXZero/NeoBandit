@@ -326,7 +326,7 @@
     <string name="about_version">גרסה %1$s</string>
     <string name="about_developer">מאת %1$s</string>
     <string name="about_description">אמולטור משחקים למערכות רבות.\nקל, מהיר, עשיר בתכונות ונוח לשימוש.\nיותר מ-30 מערכות באפליקציה אחת.</string>
-    <string name="about_features">מצבי שמירה, צ׳יטים, הרצה מהירה, מסנני וידאו ועוד.\nחינם ובקוד פתוח. ללא פרסומות וללא מעקב.</string>
+    <string name="about_features">מצבי שמירה, צ׳יטים, הרצה מהירה, מסנני וידאו.\nחינם ובקוד פתוח. ללא פרסומות וללא מעקב.</string>
     <string name="about_disclaimer">ללא קשר ליצרני המערכות המדומות. השמות הם סימנים מסחריים של בעליהם. לא כלולים משחקים או קובצי BIOS.</string>
     <string name="about_website">אתר</string>
     <string name="about_wiki_description">איך להשתמש ב-NeoBandit</string>

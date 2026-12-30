@@ -334,7 +334,7 @@
     <string name="about_version">Version %1$s</string>
     <string name="about_developer">Von %1$s</string>
     <string name="about_description">Spiele-Emulator für viele Systeme.\nLeicht, schnell, funktionsreich, einfach zu bedienen.\nÜber 30 Systeme in einer App.</string>
-    <string name="about_features">Speicherstände, Cheats, Vorspulen, Videofilter und mehr.\nKostenlos und quelloffen. Keine Werbung, kein Tracking.</string>
+    <string name="about_features">Speicherstände, Cheats, Vorspulen, Videofilter.\nKostenlos und quelloffen. Keine Werbung, kein Tracking.</string>
     <string name="about_disclaimer">Keine Verbindung zu den Herstellern der emulierten Systeme. Ihre Namen sind Marken ihrer Eigentümer. Spiele oder BIOS-Dateien sind nicht enthalten.</string>
     <string name="about_website">Website</string>
     <string name="about_wiki_description">So verwendest du NeoBandit</string>

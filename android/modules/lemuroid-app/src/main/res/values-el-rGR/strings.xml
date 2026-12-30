@@ -334,7 +334,7 @@
     <string name="about_version">Έκδοση %1$s</string>
     <string name="about_developer">Από %1$s</string>
     <string name="about_description">Εξομοιωτής παιχνιδιών πολλών συστημάτων.\nΕλαφρύς, γρήγορος, με πολλές λειτουργίες, εύκολος στη χρήση.\nΠάνω από 30 συστήματα σε μία εφαρμογή.</string>
-    <string name="about_features">Αποθηκευμένες καταστάσεις, cheats, γρήγορη προώθηση, φίλτρα βίντεο και άλλα.\nΔωρεάν και ανοιχτού κώδικα. Χωρίς διαφημίσεις, χωρίς παρακολούθηση.</string>
+    <string name="about_features">Αποθηκευμένες καταστάσεις, cheats, γρήγορη προώθηση, φίλτρα βίντεο.\nΔωρεάν και ανοιχτού κώδικα. Χωρίς διαφημίσεις, χωρίς παρακολούθηση.</string>
     <string name="about_disclaimer">Δεν σχετίζεται με τους κατασκευαστές των συστημάτων που εξομοιώνει. Τα ονόματα είναι σήματα των κατόχων τους. Δεν περιλαμβάνονται παιχνίδια ή αρχεία BIOS.</string>
     <string name="about_website">Ιστότοπος</string>
     <string name="about_wiki_description">Πώς να χρησιμοποιήσετε το NeoBandit</string>

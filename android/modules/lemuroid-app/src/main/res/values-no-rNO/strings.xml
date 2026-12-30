@@ -334,7 +334,7 @@
     <string name="about_version">Versjon %1$s</string>
     <string name="about_developer">Av %1$s</string>
     <string name="about_description">Spillemulator for mange systemer.\nLett, rask, full av funksjoner og enkel å bruke.\nOver 30 systemer i én app.</string>
-    <string name="about_features">Lagrede tilstander, juksekoder, spoling, videofiltre og mer.\nGratis og åpen kildekode. Ingen reklame, ingen sporing.</string>
+    <string name="about_features">Lagrede tilstander, juksekoder, spoling, videofiltre.\nGratis og åpen kildekode. Ingen reklame, ingen sporing.</string>
     <string name="about_disclaimer">Ikke tilknyttet produsentene av systemene den emulerer. Navnene er eiernes varemerker. Spill og BIOS-filer følger ikke med.</string>
     <string name="about_website">Nettsted</string>
     <string name="about_wiki_description">Slik bruker du NeoBandit</string>

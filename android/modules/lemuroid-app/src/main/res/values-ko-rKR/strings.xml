@@ -334,7 +334,7 @@
     <string name="about_version">버전 %1$s</string>
     <string name="about_developer">제작: %1$s</string>
     <string name="about_description">멀티 시스템 게임 에뮬레이터.\n가볍고 빠르며, 기능이 풍부하고 사용하기 쉽습니다.\n하나의 앱에 30개 이상의 시스템.</string>
-    <string name="about_features">상태 저장, 치트, 빨리 감기, 비디오 필터 등.\n무료 오픈 소스. 광고도 추적도 없습니다.</string>
+    <string name="about_features">상태 저장, 치트, 빨리 감기, 비디오 필터.\n무료 오픈 소스. 광고도 추적도 없습니다.</string>
     <string name="about_disclaimer">에뮬레이션하는 기종의 제조사와 관련이 없습니다. 이름은 각 소유자의 상표입니다. 게임이나 BIOS 파일은 포함되어 있지 않습니다.</string>
     <string name="about_website">웹사이트</string>
     <string name="about_wiki_description">NeoBandit 사용 방법</string>

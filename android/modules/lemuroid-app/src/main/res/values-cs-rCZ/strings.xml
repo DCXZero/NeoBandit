@@ -333,7 +333,7 @@
     <string name="about_version">Verze %1$s</string>
     <string name="about_developer">Autor: %1$s</string>
     <string name="about_description">Emulátor her pro více systémů.\nLehký, rychlý, plný funkcí a snadno použitelný.\nVíce než 30 systémů v jedné aplikaci.</string>
-    <string name="about_features">Uložené stavy, cheaty, zrychlení, filtry obrazu a další.\nZdarma a s otevřeným zdrojovým kódem. Bez reklam a sledování.</string>
+    <string name="about_features">Uložené stavy, cheaty, zrychlení, filtry obrazu.\nZdarma a s otevřeným zdrojovým kódem. Bez reklam a sledování.</string>
     <string name="about_disclaimer">Bez vazby na výrobce emulovaných systémů. Názvy jsou ochranné známky svých vlastníků. Hry ani soubory BIOS nejsou součástí.</string>
     <string name="about_website">Webové stránky</string>
     <string name="about_wiki_description">Jak používat NeoBandit</string>

@@ -383,7 +383,7 @@ private fun SetupHeader() {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Image(
-            painter = painterResource(R.drawable.loading_head),
+            painter = painterResource(R.drawable.setup_head),
             contentDescription = null,
             modifier = Modifier.size(40.dp),
         )
@@ -729,22 +729,16 @@ private fun GamesStep(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    // The picker is another activity: coming back, the folder says if one was chosen in it.
-    var before by rememberSaveable { mutableStateOf<String?>(null) }
-    ComposableLifecycle { _, event ->
-        if (event != Lifecycle.Event.ON_RESUME || before == null) return@ComposableLifecycle
-        val chosen = RomsFolder.current(context).orEmpty() != before
-        before = null
-        if (chosen) onChosen()
-    }
+    // The same folder as before counts too.
+    val picker =
+        rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            if (it.resultCode == Activity.RESULT_OK) onChosen()
+        }
     Texts(R.string.setup_games_title, stringResource(R.string.setup_games_message))
     SetupButtons {
         SetupButton(
             text = R.string.main_folder_lost_action,
-            onClick = {
-                before = RomsFolder.current(context).orEmpty()
-                StorageFrameworkPickerLauncher.pickFolder(context)
-            },
+            onClick = { picker.launch(StorageFrameworkPickerLauncher.intent(context)) },
             modifier = Modifier.focusRequester(focus),
             primary = true,
         )

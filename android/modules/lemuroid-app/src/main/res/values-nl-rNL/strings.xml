@@ -334,7 +334,7 @@
     <string name="about_version">Versie %1$s</string>
     <string name="about_developer">Door %1$s</string>
     <string name="about_description">Game-emulator voor meerdere systemen.\nLicht, snel, veelzijdig en makkelijk te gebruiken.\nMeer dan 30 systemen in één app.</string>
-    <string name="about_features">Opgeslagen standen, cheats, vooruitspoelen, videofilters en meer.\nGratis en open source. Geen advertenties, geen tracking.</string>
+    <string name="about_features">Opgeslagen standen, cheats, vooruitspoelen, videofilters.\nGratis en open source. Geen advertenties, geen tracking.</string>
     <string name="about_disclaimer">Niet verbonden aan de makers van de systemen die het emuleert. Hun namen zijn merken van hun eigenaren. Games en BIOS-bestanden zijn niet inbegrepen.</string>
     <string name="about_website">Website</string>
     <string name="about_wiki_description">Zo gebruik je NeoBandit</string>

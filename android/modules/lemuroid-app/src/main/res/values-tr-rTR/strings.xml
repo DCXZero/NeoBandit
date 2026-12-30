@@ -335,7 +335,7 @@ $SYSTEMS.
     <string name="about_version">Sürüm %1$s</string>
     <string name="about_developer">Geliştiren: %1$s</string>
     <string name="about_description">Çok sistemli oyun emülatörü.\nHafif, hızlı, zengin özellikli ve kullanımı kolay.\nTek uygulamada 30’dan fazla sistem.</string>
-    <string name="about_features">Durum kayıtları, hileler, hızlı ileri sarma, video filtreleri ve daha fazlası.\nÜcretsiz ve açık kaynak. Reklam yok, takip yok.</string>
+    <string name="about_features">Durum kayıtları, hileler, hızlı ileri sarma, video filtreleri.\nÜcretsiz ve açık kaynak. Reklam yok, takip yok.</string>
     <string name="about_disclaimer">Emüle ettiği sistemlerin üreticileriyle bağlantısı yoktur. Adlar sahiplerinin markalarıdır. Oyun veya BIOS dosyası içermez.</string>
     <string name="about_website">Web sitesi</string>
     <string name="about_wiki_description">NeoBandit nasıl kullanılır</string>

@@ -315,7 +315,7 @@
     <string name="about_version">Verzió: %1$s</string>
     <string name="about_developer">Készítette: %1$s</string>
     <string name="about_description">Többrendszeres játékemulátor.\nKönnyű, gyors, sokoldalú, egyszerűen használható.\nTöbb mint 30 rendszer egy alkalmazásban.</string>
-    <string name="about_features">Állásmentések, csalások, gyorsítás, videószűrők és sok más.\nIngyenes és nyílt forráskódú. Nincs reklám, nincs követés.</string>
+    <string name="about_features">Állásmentések, csalások, gyorsítás, videószűrők.\nIngyenes és nyílt forráskódú. Nincs reklám, nincs követés.</string>
     <string name="about_disclaimer">Nem áll kapcsolatban az emulált rendszerek gyártóival. A nevek a tulajdonosaik védjegyei. Játékokat és BIOS-fájlokat nem tartalmaz.</string>
     <string name="about_website">Webhely</string>
     <string name="about_wiki_description">A NeoBandit használata</string>

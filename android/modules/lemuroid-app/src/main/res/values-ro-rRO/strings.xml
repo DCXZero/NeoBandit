@@ -322,7 +322,7 @@
     <string name="about_version">Versiunea %1$s</string>
     <string name="about_developer">De %1$s</string>
     <string name="about_description">Emulator de jocuri pentru mai multe sisteme.\nUșor, rapid, plin de funcții și simplu de folosit.\nPeste 30 de sisteme într-o singură aplicație.</string>
-    <string name="about_features">Stări salvate, coduri, derulare rapidă, filtre video și altele.\nGratuită și cu sursă deschisă. Fără reclame, fără urmărire.</string>
+    <string name="about_features">Stări salvate, coduri, derulare rapidă, filtre video.\nGratuită și cu sursă deschisă. Fără reclame, fără urmărire.</string>
     <string name="about_disclaimer">Fără legătură cu producătorii sistemelor emulate. Numele sunt mărci ale proprietarilor lor. Nu sunt incluse jocuri sau fișiere BIOS.</string>
     <string name="about_website">Site web</string>
     <string name="about_wiki_description">Cum se folosește NeoBandit</string>

@@ -330,7 +330,7 @@
     <string name="about_version">Versio %1$s</string>
     <string name="about_developer">Tekijä: %1$s</string>
     <string name="about_description">Usean järjestelmän peliemulaattori.\nKevyt, nopea, monipuolinen ja helppokäyttöinen.\nYli 30 järjestelmää yhdessä sovelluksessa.</string>
-    <string name="about_features">Tilatallennukset, huijauskoodit, pikakelaus, videosuodattimet ja paljon muuta.\nIlmainen ja avoimen lähdekoodin. Ei mainoksia, ei seurantaa.</string>
+    <string name="about_features">Tilatallennukset, huijauskoodit, pikakelaus, videosuodattimet.\nIlmainen ja avoimen lähdekoodin. Ei mainoksia, ei seurantaa.</string>
     <string name="about_disclaimer">Ei yhteyttä emuloitujen järjestelmien valmistajiin. Nimet ovat omistajiensa tavaramerkkejä. Pelejä tai BIOS-tiedostoja ei sisälly mukaan.</string>
     <string name="about_website">Verkkosivusto</string>
     <string name="about_wiki_description">NeoBanditin käyttöohje</string>
