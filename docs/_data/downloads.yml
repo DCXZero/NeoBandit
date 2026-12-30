@@ -1,28 +1,21 @@
-# The download page. The first file of each system is the one its visitors get a button for.
-- system: Android
-  needs: Phones, tablets and TVs with Android 7 or newer.
-  files:
-    - name: Google Play
-      about: For most people. Updates by itself.
-      url: https://play.google.com/store/apps/details?id=app.dcxzero.lemuroids
-    - name: APK
-      about: For devices without Google Play. Most need the one ending in arm64-v8a.
-      url: https://github.com/DCXZero/NeoBandit/releases/latest
+# The download page. A file without a url shows "Coming soon". For a release, fill them in: links such as
+# https://github.com/DCXZero/NeoBandit/releases/latest/download/NeoBandit-windows-setup.exe
+# always give the last release's file, so they only have to be written once.
 - system: Windows
-  needs: 64-bit Windows 10 or 11, and a graphics driver with OpenGL 3 or newer.
+  needs: 64-bit Windows 10 or 11
   files:
     - name: Installer
       about: For most people. Installs it for you or for everyone, and updates the one you have.
-      url: https://github.com/DCXZero/NeoBandit/releases/latest
+      url:
     - name: Portable (.zip)
       about: Extract it anywhere and open NeoBandit.exe.
-      url: https://github.com/DCXZero/NeoBandit/releases/latest
+      url:
 - system: Linux
-  needs: A 64-bit Linux from 2024 on, such as Linux Mint 22 or Ubuntu 24.04, and a graphics driver with OpenGL 3 or newer.
+  needs: a 64-bit Linux from 2024 on, such as Linux Mint 22 or Ubuntu 24.04
   files:
     - name: AppImage
       about: For most people. Allow it to run in its Properties, then open it.
-      url: https://github.com/DCXZero/NeoBandit/releases/latest
+      url:
     - name: Portable (.tar.xz)
       about: Extract it anywhere and start neobandit.
-      url: https://github.com/DCXZero/NeoBandit/releases/latest
+      url:

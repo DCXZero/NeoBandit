@@ -6,12 +6,27 @@ description: Download NeoBandit for Android, Windows and Linux.
 <h1>Download</h1>
 <div id="yours" hidden></div>
 
+<div class="card platform" data-system="Android">
+<h2>Android</h2>
+<p class="quiet">Phones, tablets and TVs with Android 7 or newer.</p>
+<p>NeoBandit is in Google Play's closed test, which Google asks for before an app can be published. To install it:</p>
+<ol>
+  <li><a href="https://groups.google.com/g/lemuroid-s-closed-test">Join the test group</a>, with the Google account you use on your device.</li>
+  <li><a href="https://play.google.com/apps/testing/app.dcxzero.lemuroids">Become a tester</a>, with the same account.</li>
+  <li><a href="https://play.google.com/store/apps/details?id=app.dcxzero.lemuroids">Install NeoBandit from Google Play</a>.</li>
+</ol>
+<p>Please keep it installed for at least 14 days: Google counts them. If Google Play says the app isn't available, wait a few minutes after joining the group.</p>
+<table class="downloads"><tbody>
+  <tr><td>Google Play</td><td>Updates by itself.</td><td><span class="soon">Coming soon</span></td></tr>
+  <tr><td>APK</td><td>For devices without Google Play.</td><td><span class="soon">Coming soon</span></td></tr>
+</tbody></table>
+</div>
 {% for group in site.data.downloads %}
 <div class="card platform" data-system="{{ group.system }}">
 <h2>{{ group.system }}</h2>
-<p class="quiet">{{ group.needs }}</p>
+<p class="quiet">Needs {{ group.needs }}, and a graphics driver with OpenGL 3 or newer.</p>
 <table class="downloads"><tbody>
-  {% for file in group.files %}<tr><td>{{ file.name }}</td><td>{{ file.about }}</td><td><a class="btn btn-primary btn-sm" href="{{ file.url }}">Download</a></td></tr>
+  {% for file in group.files %}<tr><td>{{ file.name }}</td><td>{{ file.about }}</td>{% if file.url %}<td><a class="btn btn-primary btn-sm" href="{{ file.url }}">Download</a></td>{% else %}<td><span class="soon">Coming soon</span></td>{% endif %}</tr>
   {% endfor %}</tbody></table>
 </div>
 {% endfor %}
@@ -30,6 +45,7 @@ description: Download NeoBandit for Android, Windows and Linux.
   var cards = [].slice.call(document.querySelectorAll("[data-system]"));
   var own = cards.filter(function (card) { return system && card.dataset.system === system; })[0];
   if (!own) return;
+  var others = cards.filter(function (card) { return card !== own; });
   var top = document.getElementById("yours");
   var add = function (tag, look, text) {
     var made = document.createElement(tag);
@@ -38,10 +54,17 @@ description: Download NeoBandit for Android, Windows and Linux.
     return made;
   };
   var buttons = top.appendChild(add("div", "cta", ""));
-  var showAll = function (all) { cards.forEach(function (card) { card.hidden = !all; }); };
-  var file = own.querySelector("tr");
-  buttons.appendChild(add("a", "btn btn-primary", "Download for " + system)).href = file.querySelector("a").href;
-  top.appendChild(add("p", "fineprint", file.cells[0].textContent + ". " + own.querySelector(".quiet").textContent));
+  var showAll = function (all) { others.forEach(function (card) { card.hidden = !all; }); };
+  // Android's has steps to follow: its card is what to show.
+  if (system !== "Android") {
+    var file = own.querySelector("tr"), link = file.querySelector("a");
+    var main = buttons.appendChild(add(link ? "a" : "span", "btn btn-primary" + (link ? "" : " off"), link ? "Download for " + system : "NeoBandit for " + system + ": coming soon"));
+    if (link) main.href = link.href;
+    others.push(own);
+    top.appendChild(add("p", "fineprint", file.cells[0].textContent + ". " + own.querySelector(".quiet").textContent));
+  } else {
+    top.parentNode.insertBefore(buttons, own.nextSibling);
+  }
   var more = buttons.appendChild(add("button", "btn btn-ghost", "All downloads"));
   more.onclick = function () { showAll(true); more.remove(); };
   showAll(false);
