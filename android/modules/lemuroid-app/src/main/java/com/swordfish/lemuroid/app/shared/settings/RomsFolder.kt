@@ -4,11 +4,13 @@ import android.content.Context
 import android.net.Uri
 import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
+import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import com.swordfish.lemuroid.lib.storage.DocumentFolder
 import com.swordfish.lemuroid.lib.storage.MainFolder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import java.io.File
 
 /** "Select ROMS folder": NeoBandit/ROMS or a custom folder, with ES-DE style system subfolders. */
 object RomsFolder {
@@ -79,6 +81,18 @@ object RomsFolder {
                 }
             DocumentFolder(context.contentResolver, documentUri)
         }.getOrNull()
+    }
+
+    /**
+     * The app's own ROMs folder, with a folder per console: scanned too, and the only one on TVs where none can be
+     * chosen.
+     */
+    fun prepareAppFolder(context: Context): File {
+        val roms = DirectoriesManager(context.applicationContext).createInternalRomsDirectory()
+        // Folders from earlier versions in other capitals (e.g. "gba") are kept: no "GBA" next to them.
+        val existing = roms.list()?.map { it.lowercase() }?.toSet() ?: emptySet()
+        MainFolder.visibleRomFolders().filter { it.lowercase() !in existing }.forEach { File(roms, it).mkdirs() }
+        return roms
     }
 
     private const val PREF_NOMEDIA_DONE = "roms_folder_nomedia_done"

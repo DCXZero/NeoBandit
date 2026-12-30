@@ -8,6 +8,7 @@ import android.system.Os
 import android.system.OsConstants
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import com.swordfish.lemuroid.lib.nativelib.NativePatches
+import com.swordfish.lemuroid.lib.storage.FileFolders
 import com.swordfish.lemuroid.lib.storage.RomFiles
 import timber.log.Timber
 import java.io.File
@@ -118,7 +119,7 @@ class GamePatches(
     private fun placeOf(uri: Uri): String? =
         when {
             uri.scheme == "file" -> uri.path
-            uri.authority == EXTERNAL_STORAGE -> DocumentsContract.getDocumentId(uri)
+            uri.authority == EXTERNAL_STORAGE || FileFolders.file(uri) != null -> DocumentsContract.getDocumentId(uri)
             else -> null
         }
 

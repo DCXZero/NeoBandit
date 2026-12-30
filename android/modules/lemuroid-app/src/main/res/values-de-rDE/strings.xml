@@ -114,7 +114,6 @@
     <string name="game_loader_error_missing_bios">Es sieht so aus, als würde das benötigte BIOS fehlen, lege es in dein ROM-Verzeichnis und scanne erneut. Benötigte Dateien: %1$s</string>
     <string name="dialog_saf_not_found">Dieses Gerät unterstützt nicht die \"StorageAccessFrame\"-Dateiauswahl. Kopieren Sie unkomprimierte ROM-Dateien manuell nach %1$s und drücken Sie \"Rescan\".</string>
     <string name="system_grid_details">%1$s Spiele</string>
-    <string name="tv_folder_picker_title">Wähle ROMs Verzeichnis</string>
     <string name="tv_folder_picker_action_choose">Auswählen</string>
     <string name="folder_picker_new_folder">Neuer Ordner</string>
     <string name="folder_picker_new_folder_failed">Der Ordner konnte hier nicht erstellt werden.</string>
@@ -224,9 +223,7 @@
     <string name="tv_setup_app_folder_message">Dieser Fernseher hat keine Ordnerauswahl, daher verwendet NeoBandit einen eigenen Ordner. Kopiere deine Spiele in den Ordner der jeweiligen Konsole:</string>
     <string name="tv_setup_console_folder">konsole</string>
     <string name="tv_setup_app_folder_how">Zum Beispiel \"snes\" für Super Nintendo oder \"psx\" für PlayStation. Kopiere sie per USB von einem Computer oder mit adb push. Lege BIOS-Dateien in einen beliebigen dieser Ordner. Spielstände und Zustände werden ebenfalls im Ordner der App gespeichert und beim Deinstallieren der App gelöscht.</string>
-    <string name="tv_setup_browse_message">Dieser Fernseher kann auch einen Ordner verwenden, den du an anderer Stelle im Speicher auswählst.</string>
     <string name="tv_setup_scan">Nach Spielen suchen</string>
-    <string name="tv_setup_browse">Ordner wählen</string>
     <string name="settings_title_core_settings">Core-Einstellungen</string>
     <string name="settings_description_core_settings">Einstellungen der einzelnen Emulator-Cores, gemeinsam für alle Konsolen, die sie nutzen</string>
     <string name="core_settings_play_first">Spiele einmal ein Spiel mit diesem Core, damit seine Einstellungen hier erscheinen.</string>

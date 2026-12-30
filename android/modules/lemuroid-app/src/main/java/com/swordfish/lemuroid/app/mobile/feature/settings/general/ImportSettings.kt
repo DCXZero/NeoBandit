@@ -34,6 +34,7 @@ import com.swordfish.lemuroid.app.shared.settings.launchPicker
 import com.swordfish.lemuroid.app.shared.storage.FolderPickerContract
 import com.swordfish.lemuroid.app.shared.storage.RetroArchFolder
 import com.swordfish.lemuroid.app.shared.storage.rememberRetroArchFolderAccess
+import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
 import kotlinx.coroutines.launch
 
@@ -104,8 +105,11 @@ fun ImportSavesDialog(
                 }
                 if (only != ImportSource.RETROARCH) {
                     ImportSourceButton(R.string.import_source_folder) { choose { folder.launchPicker(context, null) } }
-                    ImportSourceButton(R.string.import_source_zip) {
-                        choose { zipFile.launchPicker(context, ZIP_TYPES) }
+                    // The app's own picker is only for folders.
+                    if (TVHelper.isSAFSupported(context)) {
+                        ImportSourceButton(R.string.import_source_zip) {
+                            choose { zipFile.launchPicker(context, ZIP_TYPES) }
+                        }
                     }
                 }
             }

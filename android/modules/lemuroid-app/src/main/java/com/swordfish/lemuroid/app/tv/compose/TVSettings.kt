@@ -487,8 +487,7 @@ private fun LazyListScope.settingsRows(
                     R.string.settings_description_artwork_per_system,
                 )
             }
-            // It needs the system's file picker, which many TVs don't have.
-            if (TVHelper.isSAFSupported(actions.appContext)) {
+            if (TVHelper.canPickFolders(actions.appContext)) {
                 heading(R.string.settings_category_other_emulators)
                 item("import") { ImportSavesRow() }
             }

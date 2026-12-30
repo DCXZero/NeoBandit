@@ -114,7 +114,6 @@
     <string name="game_loader_error_missing_bios">Делује као да Вам недостаје неопходни BIOS; ставите их у ваш ROM директоријум и поново скенирајте. Потребне датотеке: %1$s</string>
     <string name="dialog_saf_not_found">Овај уређај не подржава StorageAccessFramework бирач датотека. Молимо Вас да ручно копирате некомпримоване ROM датотеке у %1$s и притиснете Поново скенирај.</string>
     <string name="system_grid_details">%1$s игара</string>
-    <string name="tv_folder_picker_title">Изаберите директоријум са ROM-овима</string>
     <string name="tv_folder_picker_action_choose">Изаберите</string>
     <string name="folder_picker_new_folder">Нова фасцикла</string>
     <string name="folder_picker_new_folder_failed">Фасцикла није могла да се направи овде.</string>
@@ -224,9 +223,7 @@
     <string name="tv_setup_app_folder_message">Овај телевизор нема бирач фасцикли, па NeoBandit користи сопствену фасциклу. Копирајте игре у фасциклу сваке конзоле:</string>
     <string name="tv_setup_console_folder">конзола</string>
     <string name="tv_setup_app_folder_how">На пример „snes” за Super Nintendo или „psx” за PlayStation. Копирајте их са рачунара преко USB-а или помоћу adb push. BIOS датотеке ставите у било коју од ових фасцикли. Сачуване игре и стања се такође чувају у фасцикли апликације и бришу се ако деинсталирате апликацију.</string>
-    <string name="tv_setup_browse_message">Овај телевизор може да користи и фасциклу коју изаберете на другом месту у меморији.</string>
     <string name="tv_setup_scan">Потражи игре</string>
-    <string name="tv_setup_browse">Изабери фасциклу</string>
     <string name="settings_title_core_settings">Подешавања језгара</string>
     <string name="settings_description_core_settings">Подешавања сваког језгра емулатора, заједничка за конзоле које га користе</string>
     <string name="core_settings_play_first">Покрените једном игру са овим језгром да бисте овде видели његова подешавања.</string>

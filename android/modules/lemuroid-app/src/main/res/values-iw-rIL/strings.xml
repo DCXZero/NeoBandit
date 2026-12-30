@@ -178,9 +178,7 @@
     <string name="tv_setup_app_folder_message">לטלוויזיה הזו אין בורר תיקיות, ולכן NeoBandit משתמש בתיקייה משלו. יש להעתיק את המשחקים לתיקייה של כל קונסולה:</string>
     <string name="tv_setup_console_folder">קונסולה</string>
     <string name="tv_setup_app_folder_how">לדוגמה \"snes\" עבור Super Nintendo או \"psx\" עבור PlayStation. אפשר להעתיק אותם ממחשב דרך USB או באמצעות adb push. קובצי BIOS אפשר לשים בכל אחת מהתיקיות האלה. גם השמירות והמצבים נשמרים בתיקיית האפליקציה ונמחקים אם מסירים את האפליקציה.</string>
-    <string name="tv_setup_browse_message">הטלוויזיה הזו יכולה גם להשתמש בתיקייה שבוחרים במקום אחר באחסון שלה.</string>
     <string name="tv_setup_scan">חיפוש משחקים</string>
-    <string name="tv_setup_browse">בחירת תיקייה</string>
     <string name="settings_title_core_settings">הגדרות ליבות</string>
     <string name="settings_description_core_settings">ההגדרות של כל ליבת אמולציה, משותפות לקונסולות שמשתמשות בה</string>
     <string name="core_settings_play_first">יש להפעיל פעם אחת משחק עם הליבה הזו כדי לראות כאן את ההגדרות שלה.</string>
@@ -261,7 +259,6 @@
     <string name="game_loader_error_unsupported_architecture">המכשיר שלך לא תומך בליבה הזו.</string>
     <string name="game_loader_error_missing_bios">נראה שחסר ה-BIOS הנדרש. יש לשים אותו בתיקיית ה-ROM ולסרוק מחדש. קבצים נדרשים: %1$s</string>
     <string name="dialog_saf_not_found">המכשיר הזה לא תומך בבורר הקבצים StorageAccessFramework. יש להעתיק ידנית קובצי ROM לא דחוסים אל %1$s ולהקיש על סריקה מחדש.</string>
-    <string name="tv_folder_picker_title">בחירת תיקיית ROM</string>
     <string name="gamepad_binding_update_title">שיוך \"RetroPad %1$s\"</string>
     <string name="gamepad_binding_update_description">יש ללחוץ על כפתור ב-\"%1$s\"</string>
     <string name="shortcut_binding_update_title">שיוך \"קיצור דרך %1$s\"</string>

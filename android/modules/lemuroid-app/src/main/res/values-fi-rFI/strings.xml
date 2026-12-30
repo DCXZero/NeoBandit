@@ -113,7 +113,6 @@
     <string name="game_loader_error_missing_bios">Näyttää siltä, että sinulta puuttuu tarvittava BIOS, laita ne ROM-hakemistoosi ja rescan. Vaaditut tiedostot: %1$s</string>
     <string name="dialog_saf_not_found">Tämä laite ei tue StorageAccessFramework tiedostojen poimintaa. Kopioi manuaalisesti pakkaamattomat ROM tiedostot %1$s ja paina Rescania.</string>
     <string name="system_grid_details">%1$s peliä</string>
-    <string name="tv_folder_picker_title">Valitse ROMien Hakemisto</string>
     <string name="tv_folder_picker_action_choose">Valitse</string>
     <string name="folder_picker_new_folder">Uusi kansio</string>
     <string name="folder_picker_new_folder_failed">Kansiota ei voitu luoda tänne.</string>
@@ -218,9 +217,7 @@
     <string name="tv_setup_app_folder_message">Tässä televisiossa ei ole kansionvalitsinta, joten NeoBandit käyttää omaa kansiotaan. Kopioi pelisi kunkin konsolin kansioon:</string>
     <string name="tv_setup_console_folder">konsoli</string>
     <string name="tv_setup_app_folder_how">Esimerkiksi ”snes” Super Nintendolle tai ”psx” PlayStationille. Kopioi ne tietokoneelta USB:n kautta tai adb push -komennolla. Laita BIOS-tiedostot mihin tahansa näistä kansioista. Tallennukset ja tilat säilytetään myös sovelluksen kansiossa, ja ne poistetaan, jos poistat sovelluksen.</string>
-    <string name="tv_setup_browse_message">Tämä televisio voi myös käyttää kansiota, jonka valitset muualta sen tallennustilasta.</string>
     <string name="tv_setup_scan">Etsi pelejä</string>
-    <string name="tv_setup_browse">Valitse kansio</string>
     <string name="settings_title_core_settings">Ytimien asetukset</string>
     <string name="settings_description_core_settings">Kunkin emulaattoriytimen asetukset, yhteiset sitä käyttäville konsoleille</string>
     <string name="core_settings_play_first">Pelaa kerran peliä tällä ytimellä, niin sen asetukset näkyvät tässä.</string>

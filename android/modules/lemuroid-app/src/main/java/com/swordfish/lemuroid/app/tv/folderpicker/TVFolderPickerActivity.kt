@@ -5,6 +5,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
@@ -12,7 +13,6 @@ import android.os.storage.StorageManager
 import android.os.storage.StorageVolume
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
@@ -57,6 +57,7 @@ import com.swordfish.lemuroid.app.mobile.feature.main.tintedBackground
 import com.swordfish.lemuroid.app.tv.compose.TVAppTheme
 import com.swordfish.lemuroid.app.tv.compose.TVListRow
 import com.swordfish.lemuroid.app.tv.shared.BaseTVActivity
+import com.swordfish.lemuroid.lib.storage.FileFolders
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -64,40 +65,37 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 /**
- * NeoBandit: picks a ROMs folder by browsing storage, on TVs without Android's own folder picker
+ * NeoBandit: picks a folder by browsing storage, on TVs without Android's own folder picker
  * (Android 10 or older, with the storage permission). First the storage volumes (the device's own
- * storage, USB drives...), then their folders; Back goes up a folder.
+ * storage, USB drives...), then their folders; Back goes up a folder. Its result is as Android's (see [FileFolders]).
  */
 class TVFolderPickerActivity : BaseTVActivity() {
     // Bumped when the storage permission is granted, so the lists are read again.
     private var permissionVersion by mutableIntStateOf(0)
 
-    private val storagePermission =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            if (granted) permissionVersion++ else finish()
+    // Both are one question. Writing is for new folders, and for what the app keeps in the chosen one.
+    private val storagePermissions =
+        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
+            if (granted.values.all { it }) {
+                permissionVersion++
+            } else {
+                toast(R.string.storage_permission_denied)
+                finish()
+            }
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Browsing storage needs the storage permission (the main screen asks for it only on TVs
-        // without Android's folder picker).
-        val granted =
-            ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) ==
-                PackageManager.PERMISSION_GRANTED
-        if (!granted &&
-            Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q
-        ) {
-            storagePermission.launch(Manifest.permission.READ_EXTERNAL_STORAGE)
-        }
+        val allowed =
+            PERMISSIONS.all { ContextCompat.checkSelfPermission(this, it) == PackageManager.PERMISSION_GRANTED }
+        if (!allowed && savedInstanceState == null) storagePermissions.launch(PERMISSIONS)
         setContent {
             TVAppTheme {
                 FolderPicker(
+                    start = intent.getStringExtra(EXTRA_START),
                     permissionVersion = permissionVersion,
                     onChoose = { folder ->
-                        setResult(
-                            Activity.RESULT_OK,
-                            Intent().putExtra(RESULT_DIRECTORY_PATH, folder.absolutePath),
-                        )
+                        setResult(Activity.RESULT_OK, Intent().setData(FileFolders.treeUri(this, folder)))
                         finish()
                     },
                     onCancel = { finish() },
@@ -107,8 +105,28 @@ class TVFolderPickerActivity : BaseTVActivity() {
     }
 
     companion object {
-        const val RESULT_DIRECTORY_PATH = "RESULT_DIRECTORY_PATH"
+        private const val EXTRA_START = "EXTRA_START"
+        private val PERMISSIONS =
+            arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+
+        /** [start]: where to open it, as for Android's picker ("primary:RetroArch" in the device's storage). */
+        fun intent(
+            context: Context,
+            start: Uri?,
+        ): Intent {
+            val place = start?.lastPathSegment?.takeIf { it.startsWith(PRIMARY) }?.removePrefix(PRIMARY)
+            return Intent(context, TVFolderPickerActivity::class.java).putExtra(EXTRA_START, place)
+        }
+
+        private const val PRIMARY = "primary:"
     }
+}
+
+/** The folders from the device's storage down to [place] in it, as far as they exist. */
+private fun pathTo(place: String): List<String> {
+    val root = Environment.getExternalStorageDirectory()
+    val folders = place.split('/').filter { it.isNotEmpty() }.runningFold(root) { folder, name -> File(folder, name) }
+    return folders.takeWhile { it == root || it.isDirectory }.map { it.absolutePath }
 }
 
 private class PickerEntry(
@@ -118,13 +136,14 @@ private class PickerEntry(
 
 @Composable
 private fun FolderPicker(
+    start: String?,
     permissionVersion: Int,
     onChoose: (File) -> Unit,
     onCancel: () -> Unit,
 ) {
     val context = LocalContext.current
     // The folders opened, from the storage volume down; empty while choosing the storage.
-    var path by rememberSaveable { mutableStateOf(listOf<String>()) }
+    var path by rememberSaveable { mutableStateOf(start?.let { pathTo(it) }.orEmpty()) }
     val current = path.lastOrNull()?.let { File(it) }
 
     BackHandler {
@@ -151,12 +170,7 @@ private fun FolderPicker(
     }
     val entries = loaded.orEmpty()
 
-    // Making a folder needs a permission of its own. Android grants it with no question to who can read.
     var naming by remember { mutableStateOf(false) }
-    val writePermission =
-        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            if (granted) naming = true else context.toast(R.string.storage_permission_denied)
-        }
     val scope = rememberCoroutineScope()
     if (naming && current != null) {
         CustomNameDialog(
@@ -202,7 +216,7 @@ private fun FolderPicker(
                 )
             }
             Text(
-                text = stringResource(R.string.tv_folder_picker_title),
+                text = stringResource(R.string.main_folder_lost_action),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -225,7 +239,7 @@ private fun FolderPicker(
                     TVListRow(
                         headline = stringResource(R.string.folder_picker_new_folder),
                         icon = Icons.Default.CreateNewFolder,
-                        onClick = { writePermission.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE) },
+                        onClick = { naming = true },
                     )
                 }
             }

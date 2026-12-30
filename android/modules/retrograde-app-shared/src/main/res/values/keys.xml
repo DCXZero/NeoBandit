@@ -9,5 +9,4 @@
     <string name="pref_key_main_folder" translatable="false">main_folder</string>
     <string name="pref_key_main_folder_tree" translatable="false">main_folder_tree</string>
     <string name="pref_key_roms_location" translatable="false">roms_location</string>
-    <string name="pref_key_legacy_external_folder" translatable="false">legacy_external_folder</string>
 </resources>

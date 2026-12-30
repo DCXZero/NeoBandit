@@ -93,9 +93,7 @@
     <string name="tv_setup_app_folder_message">This TV has no folder picker, so NeoBandit uses its own folder. Copy your games into the folder of each console:</string>
     <string name="tv_setup_console_folder">console</string>
     <string name="tv_setup_app_folder_how">For example "snes" for Super Nintendo or "psx" for PlayStation. Copy them from a computer over USB, or with adb push. Put BIOS files in any of these folders. Saves and states are kept in the app\'s folder too, and are deleted if you uninstall the app.</string>
-    <string name="tv_setup_browse_message">This TV can also use a folder you choose elsewhere on its storage.</string>
     <string name="tv_setup_scan">Scan for games</string>
-    <string name="tv_setup_browse">Choose a folder</string>
     <string name="settings_title_core_settings">Core settings</string>
     <string name="settings_description_core_settings">Settings of each emulator core, shared by the consoles that use it</string>
     <string name="core_settings_play_first">Play a game with this core once to show its settings here.</string>
@@ -282,7 +280,6 @@
 
     <string name="system_grid_details">%1$s games</string>
 
-    <string name="tv_folder_picker_title">Select ROMs Directory</string>
     <string name="tv_folder_picker_action_choose">Select</string>
     <string name="folder_picker_new_folder">New folder</string>
     <string name="folder_picker_new_folder_failed">The folder couldn\'t be created here.</string>

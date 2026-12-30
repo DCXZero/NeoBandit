@@ -114,7 +114,6 @@
     <string name="game_loader_error_missing_bios">يبدو أنك فقدت BIOS المطلوب، ضعهم في مجلد ROMs الخاص بك وإعادة الفحص. الملفات المطلوبة: %1$s</string>
     <string name="dialog_saf_not_found">هذا الجهاز لا يدعم منتقي ملفات StorageAccessFramework. الرجاء نسخ ملفات ROM غير مضغوطة يدوياً إلى %1$s ثم اضغط على إعادة الفحص.</string>
     <string name="system_grid_details">%1$s ألعاب</string>
-    <string name="tv_folder_picker_title">حدد مجلد ROM</string>
     <string name="tv_folder_picker_action_choose">اختر</string>
     <string name="folder_picker_new_folder">مجلد جديد</string>
     <string name="folder_picker_new_folder_failed">تعذّر إنشاء المجلد هنا.</string>
@@ -223,9 +222,7 @@
     <string name="tv_setup_app_folder_message">لا يحتوي هذا التلفزيون على أداة لاختيار المجلدات، لذا يستخدم NeoBandit مجلده الخاص. انسخ ألعابك إلى مجلد كل جهاز:</string>
     <string name="tv_setup_console_folder">الجهاز</string>
     <string name="tv_setup_app_folder_how">مثلًا \"snes\" لجهاز Super Nintendo أو \"psx\" لجهاز PlayStation. انسخها من حاسوب عبر USB أو باستخدام adb push. ضع ملفات BIOS في أي من هذه المجلدات. تُحفظ ملفات الحفظ والحالات أيضًا في مجلد التطبيق وتُحذف إذا أزلت التطبيق.</string>
-    <string name="tv_setup_browse_message">يمكن لهذا التلفزيون أيضًا استخدام مجلد تختاره في مكان آخر من مساحة التخزين.</string>
     <string name="tv_setup_scan">البحث عن ألعاب</string>
-    <string name="tv_setup_browse">اختيار مجلد</string>
     <string name="settings_title_core_settings">إعدادات النوى</string>
     <string name="settings_description_core_settings">إعدادات كل نواة محاكاة، مشتركة بين الأجهزة التي تستخدمها</string>
     <string name="core_settings_play_first">شغّل لعبة بهذه النواة مرة واحدة لتظهر إعداداتها هنا.</string>

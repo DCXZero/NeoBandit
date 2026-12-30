@@ -9,6 +9,7 @@ import androidx.compose.ui.platform.LocalContext
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.settings.launchPicker
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
+import com.swordfish.lemuroid.lib.storage.FileFolders
 
 /**
  * Access to RetroArch's folder (normally "RetroArch" in phone storage), used to import saves and
@@ -29,8 +30,7 @@ object RetroArchFolder {
                 .getSharedPreferences(context)
                 .getString(context.getString(R.string.pref_key_retroarch_folder), null) ?: return null
         val uri = Uri.parse(value)
-        val stillAllowed = context.contentResolver.persistedUriPermissions.any { it.uri == uri && it.isReadPermission }
-        return uri.takeIf { stillAllowed }
+        return uri.takeIf { FileFolders.isAllowed(context, it) }
     }
 
     fun save(

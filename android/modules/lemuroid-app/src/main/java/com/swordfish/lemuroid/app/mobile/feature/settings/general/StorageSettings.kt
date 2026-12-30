@@ -1,10 +1,14 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings.general
 
+import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
+import android.os.Environment
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -23,9 +27,11 @@ import com.swordfish.lemuroid.app.shared.settings.RomsFolder
 import com.swordfish.lemuroid.app.shared.settings.StorageFrameworkPickerLauncher
 import com.swordfish.lemuroid.app.shared.settings.launchPicker
 import com.swordfish.lemuroid.app.shared.storage.FolderPickerContract
+import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsList
 import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
 import com.swordfish.lemuroid.app.utils.android.stringListResource
+import com.swordfish.lemuroid.lib.storage.FileFolders
 import com.swordfish.lemuroid.lib.storage.MainFolder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -35,9 +41,9 @@ import kotlinx.coroutines.withContext
 private val STORAGE_ROOT: Uri = Uri.parse("content://com.android.externalstorage.documents/document/primary%3A")
 
 /**
- * Returns a function that opens Android's folder picker to choose (or create) the NeoBandit folder.
- * Android only lets apps write to a folder in phone storage that the user picked, so this is a
- * one-time step. [onChosen] runs once it's set (callers then move existing files into it).
+ * Returns a function that makes the NeoBandit folder in the device's storage, up to Android 10. Newer versions only
+ * let apps write to a folder there that the user picked, so it opens the folder picker to choose (or create) it, as
+ * it always does to change the folder. [onChosen] runs once it's set (callers then move existing files into it).
  */
 @Composable
 fun rememberMainFolderPicker(
@@ -46,20 +52,36 @@ fun rememberMainFolderPicker(
 ): () -> Unit {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val launcher =
-        rememberLauncherForActivityResult(FolderPickerContract()) { uri ->
-            if (uri == null) return@rememberLauncherForActivityResult
-            scope.launch {
-                val chosen = withContext(Dispatchers.IO) { useMainFolder(context, uri) }
-                if (!chosen) {
-                    Toast.makeText(context, R.string.main_folder_failed, Toast.LENGTH_LONG).show()
-                    return@launch
-                }
-                onChosen()
+    val use = { uri: Uri ->
+        scope.launch {
+            val chosen = withContext(Dispatchers.IO) { useMainFolder(context, uri) }
+            if (!chosen) {
+                Toast.makeText(context, R.string.main_folder_failed, Toast.LENGTH_LONG).show()
+                return@launch
             }
+            onChosen()
         }
+        Unit
+    }
+    val launcher = rememberLauncherForActivityResult(FolderPickerContract()) { uri -> if (uri != null) use(uri) }
     // Android's picker can't create the folder for us: explain that first, then open the picker.
     var showExplanation by remember { mutableStateOf(false) }
+    val pick = {
+        if (explainFirst && !TVHelper.usesOwnFolderPicker(context)) {
+            showExplanation = true
+        } else {
+            launcher.launchPicker(context, STORAGE_ROOT)
+        }
+    }
+    // Up to Android 10 the storage permission is enough for the app to make the folder by itself.
+    val permission =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            when {
+                granted -> use(FileFolders.treeUri(context, Environment.getExternalStorageDirectory()))
+                TVHelper.isSAFSupported(context) -> pick()
+                else -> Toast.makeText(context, R.string.storage_permission_denied, Toast.LENGTH_LONG).show()
+            }
+        }
     if (showExplanation) {
         AlertDialog(
             onDismissRequest = { showExplanation = false },
@@ -78,7 +100,11 @@ fun rememberMainFolderPicker(
         )
     }
     return {
-        if (explainFirst) showExplanation = true else launcher.launchPicker(context, STORAGE_ROOT)
+        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q && !MainFolder(context).isSet()) {
+            permission.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+        } else {
+            pick()
+        }
     }
 }
 

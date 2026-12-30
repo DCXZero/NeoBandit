@@ -114,7 +114,6 @@
     <string name="game_loader_error_missing_bios">Φαίνεται ότι λείπουν τα απαιτούμενα από το BIOS, παρακαλώ προσθέστε τα στον φάκελο με τις ROMs και κάνετε επανασάρωση. Απαιτούμενα αρχεία: %1$s</string>
     <string name="dialog_saf_not_found">Αυτή η συσκευή δεν υποστηρίζει τον επιλογέα αρχείων StorageAccessframe. Παρακαλώ αντιγράψτε μη συμπιεσμένα αρχεία ROM στο %1$s και πατήστε Επανασάρωση.</string>
     <string name="system_grid_details">%1$s παιχνίδια</string>
-    <string name="tv_folder_picker_title">Επιλέξτε ένα φάκελο με ROMs</string>
     <string name="tv_folder_picker_action_choose">Επιλέξτε</string>
     <string name="folder_picker_new_folder">Νέος φάκελος</string>
     <string name="folder_picker_new_folder_failed">Δεν ήταν δυνατή η δημιουργία του φακέλου εδώ.</string>
@@ -224,9 +223,7 @@
     <string name="tv_setup_app_folder_message">Αυτή η τηλεόραση δεν έχει επιλογέα φακέλων, οπότε το NeoBandit χρησιμοποιεί δικό του φάκελο. Αντιγράψτε τα παιχνίδια σας στον φάκελο κάθε κονσόλας:</string>
     <string name="tv_setup_console_folder">κονσόλα</string>
     <string name="tv_setup_app_folder_how">Για παράδειγμα «snes» για Super Nintendo ή «psx» για PlayStation. Αντιγράψτε τα από υπολογιστή μέσω USB ή με adb push. Βάλτε τα αρχεία BIOS σε οποιονδήποτε από αυτούς τους φακέλους. Οι αποθηκεύσεις και οι καταστάσεις φυλάσσονται επίσης στον φάκελο της εφαρμογής και διαγράφονται αν απεγκαταστήσετε την εφαρμογή.</string>
-    <string name="tv_setup_browse_message">Αυτή η τηλεόραση μπορεί επίσης να χρησιμοποιήσει έναν φάκελο που θα επιλέξετε αλλού στον αποθηκευτικό της χώρο.</string>
     <string name="tv_setup_scan">Αναζήτηση παιχνιδιών</string>
-    <string name="tv_setup_browse">Επιλογή φακέλου</string>
     <string name="settings_title_core_settings">Ρυθμίσεις πυρήνων</string>
     <string name="settings_description_core_settings">Ρυθμίσεις κάθε πυρήνα εξομοίωσης, κοινές για τις κονσόλες που τον χρησιμοποιούν</string>
     <string name="core_settings_play_first">Ξεκινήστε μία φορά ένα παιχνίδι με αυτόν τον πυρήνα για να δείτε εδώ τις ρυθμίσεις του.</string>

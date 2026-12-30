@@ -114,7 +114,6 @@
     <string name="game_loader_error_missing_bios">Vypadá to, že vám chybí požadované BIOS soubory. Vložte je do složky s ROMkami a znovu naskenujte. Vyžadouvané soubory: %1$s</string>
     <string name="dialog_saf_not_found">Toto zařízení nepodporuje výběr souborů zapomocí StorageAccessFramework. Prosím, zkopírujte ručně nekomprimované ROM soubory do %1$s a znovu oskenujte.</string>
     <string name="system_grid_details">%1$s her</string>
-    <string name="tv_folder_picker_title">Zvolit složku s ROMkami</string>
     <string name="tv_folder_picker_action_choose">Zvolit</string>
     <string name="folder_picker_new_folder">Nová složka</string>
     <string name="folder_picker_new_folder_failed">Složku zde nelze vytvořit.</string>
@@ -223,9 +222,7 @@
     <string name="tv_setup_app_folder_message">Tato televize nemá výběr složek, proto NeoBandit používá vlastní složku. Zkopírujte hry do složky každé konzole:</string>
     <string name="tv_setup_console_folder">konzole</string>
     <string name="tv_setup_app_folder_how">Například „snes“ pro Super Nintendo nebo „psx“ pro PlayStation. Zkopírujte je z počítače přes USB nebo pomocí adb push. Soubory BIOS vložte do kterékoli z těchto složek. Uložené hry a stavy se také ukládají do složky aplikace a při odinstalaci aplikace se smažou.</string>
-    <string name="tv_setup_browse_message">Tato televize může také použít složku, kterou zvolíte jinde v úložišti.</string>
     <string name="tv_setup_scan">Hledat hry</string>
-    <string name="tv_setup_browse">Zvolit složku</string>
     <string name="settings_title_core_settings">Nastavení jader</string>
     <string name="settings_description_core_settings">Nastavení každého jádra emulátoru, společná pro konzole, které ho používají</string>
     <string name="core_settings_play_first">Spusťte s tímto jádrem jednou hru, aby se tu zobrazilo jeho nastavení.</string>

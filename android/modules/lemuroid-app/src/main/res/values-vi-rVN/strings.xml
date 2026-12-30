@@ -107,7 +107,6 @@
     <string name="game_loader_error_missing_bios">Có vẻ như bạn thiếu BIOS được yêu cầu, hãy đặt chúng trong thư mục chứa các ROM của bạn và quét lại. Các tệp được yêu cầu: %1$s</string>
     <string name="dialog_saf_not_found">Thiết bị này không hỗ trợ trình chọn tệp StorageAccessFramework. Vui lòng sao chép các tệp ROM đã giải nén vào %1$s theo cách thủ công và nhấn Quét lại.</string>
     <string name="system_grid_details">%1$s trò chơi</string>
-    <string name="tv_folder_picker_title">Chọn thư mục chứa ROM</string>
     <string name="tv_folder_picker_action_choose">Chọn</string>
     <string name="folder_picker_new_folder">Thư mục mới</string>
     <string name="folder_picker_new_folder_failed">Không thể tạo thư mục tại đây.</string>
@@ -208,9 +207,7 @@
     <string name="tv_setup_app_folder_message">TV này không có công cụ chọn thư mục, nên NeoBandit dùng thư mục riêng. Hãy sao chép trò chơi vào thư mục của từng hệ máy:</string>
     <string name="tv_setup_console_folder">hệ máy</string>
     <string name="tv_setup_app_folder_how">Ví dụ \"snes\" cho Super Nintendo hoặc \"psx\" cho PlayStation. Sao chép từ máy tính qua USB hoặc bằng adb push. Đặt tệp BIOS vào bất kỳ thư mục nào trong số này. Dữ liệu lưu và trạng thái cũng được giữ trong thư mục của ứng dụng và sẽ bị xóa nếu bạn gỡ ứng dụng.</string>
-    <string name="tv_setup_browse_message">TV này cũng có thể dùng một thư mục bạn chọn ở nơi khác trong bộ nhớ.</string>
     <string name="tv_setup_scan">Quét trò chơi</string>
-    <string name="tv_setup_browse">Chọn thư mục</string>
     <string name="settings_title_core_settings">Cài đặt lõi</string>
     <string name="settings_description_core_settings">Cài đặt của từng lõi giả lập, dùng chung cho các hệ máy sử dụng lõi đó</string>
     <string name="core_settings_play_first">Hãy chạy một trò chơi bằng lõi này một lần để thấy cài đặt của nó tại đây.</string>

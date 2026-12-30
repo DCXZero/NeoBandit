@@ -136,9 +136,7 @@
     <string name="tv_setup_app_folder_message">Aquest televisor no té selector de carpetes, així que NeoBandit fa servir la seva pròpia carpeta. Copia els jocs a la carpeta de cada consola:</string>
     <string name="tv_setup_console_folder">consola</string>
     <string name="tv_setup_app_folder_how">Per exemple, \"snes\" per a Super Nintendo o \"psx\" per a PlayStation. Copia\'ls des d\'un ordinador per USB o amb adb push. Posa els fitxers BIOS a qualsevol d\'aquestes carpetes. Les partides i els estats també es desen a la carpeta de l\'aplicació i s\'esborren si desinstal·les l\'aplicació.</string>
-    <string name="tv_setup_browse_message">Aquest televisor també pot fer servir una carpeta que triïs en un altre lloc de l\'emmagatzematge.</string>
     <string name="tv_setup_scan">Cerca jocs</string>
-    <string name="tv_setup_browse">Tria una carpeta</string>
     <string name="settings_title_core_settings">Configuració dels nuclis</string>
     <string name="settings_description_core_settings">Configuració de cada nucli d\'emulació, compartida per les consoles que el fan servir</string>
     <string name="core_settings_play_first">Juga un cop a un joc amb aquest nucli per veure aquí la seva configuració.</string>
@@ -243,7 +241,6 @@
     <string name="game_loader_error_missing_bios">Sembla que falta la BIOS necessària. Posa-la a la carpeta de ROM i torna a cercar. Fitxers necessaris: %1$s</string>
     <string name="dialog_saf_not_found">Aquest dispositiu no admet el selector de fitxers StorageAccessFramework. Copia manualment els fitxers ROM sense comprimir a %1$s i toca Torna a cercar.</string>
     <string name="system_grid_details">%1$s jocs</string>
-    <string name="tv_folder_picker_title">Selecciona la carpeta de ROM</string>
     <string name="tv_folder_picker_action_choose">Selecciona</string>
     <string name="folder_picker_new_folder">Carpeta nova</string>
     <string name="folder_picker_new_folder_failed">No s\'ha pogut crear la carpeta aquí.</string>

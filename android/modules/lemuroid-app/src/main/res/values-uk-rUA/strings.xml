@@ -114,7 +114,6 @@
     <string name="game_loader_error_missing_bios">Схоже, що у вас відсутній необхідний BIOS, помістіть його у папку з вашими ROM-ами і повторно проскануйте. Необхідні файли: %1$s</string>
     <string name="dialog_saf_not_found">Цей пристрій не підтримує вікно вибору файлів StorageAccessFramework. Будь ласка, скопіюйте розпаковані файли ROM в %1$s і натисніть \"Повторити сканування\".</string>
     <string name="system_grid_details">%1$s ігор</string>
-    <string name="tv_folder_picker_title">Вибрати директорію з ROM</string>
     <string name="tv_folder_picker_action_choose">Обрати</string>
     <string name="folder_picker_new_folder">Нова папка</string>
     <string name="folder_picker_new_folder_failed">Не вдалося створити папку тут.</string>
@@ -224,9 +223,7 @@
     <string name="tv_setup_app_folder_message">На цьому телевізорі немає вибору папок, тому NeoBandit використовує власну папку. Скопіюйте ігри до папки кожної консолі:</string>
     <string name="tv_setup_console_folder">консоль</string>
     <string name="tv_setup_app_folder_how">Наприклад, «snes» для Super Nintendo або «psx» для PlayStation. Скопіюйте їх з комп’ютера через USB або за допомогою adb push. Файли BIOS можна покласти в будь-яку з цих папок. Збереження й стани теж зберігаються в папці застосунку і видаляються разом із застосунком.</string>
-    <string name="tv_setup_browse_message">Цей телевізор також може використовувати папку, вибрану в іншому місці сховища.</string>
     <string name="tv_setup_scan">Знайти ігри</string>
-    <string name="tv_setup_browse">Вибрати папку</string>
     <string name="settings_title_core_settings">Налаштування ядер</string>
     <string name="settings_description_core_settings">Налаштування кожного ядра емуляції, спільні для консолей, які його використовують</string>
     <string name="core_settings_play_first">Запустіть гру з цим ядром хоча б раз, щоб тут з’явилися його налаштування.</string>

@@ -108,7 +108,6 @@
     <string name="game_loader_error_missing_bios">Se pare că nu ai BIOS necesar, pune-le în directorul ROM-uri și rescanează. Fișiere necesare: %1$s</string>
     <string name="dialog_saf_not_found">Acest dispozitiv nu acceptă selectorul de fișiere StorageAccessFramework copiați manual fișierele ROM necomprimate în %1$s și apăsați Rescan.</string>
     <string name="system_grid_details">Partide %1$s</string>
-    <string name="tv_folder_picker_title">Selectează directorul ROM-urilor</string>
     <string name="tv_folder_picker_action_choose">Selectați</string>
     <string name="folder_picker_new_folder">Dosar nou</string>
     <string name="folder_picker_new_folder_failed">Dosarul nu a putut fi creat aici.</string>
@@ -212,9 +211,7 @@
     <string name="tv_setup_app_folder_message">Acest televizor nu are selector de dosare, așa că NeoBandit folosește propriul dosar. Copiază jocurile în dosarul fiecărei console:</string>
     <string name="tv_setup_console_folder">consolă</string>
     <string name="tv_setup_app_folder_how">De exemplu „snes” pentru Super Nintendo sau „psx” pentru PlayStation. Copiază-le de pe un computer prin USB sau cu adb push. Pune fișierele BIOS în oricare dintre aceste dosare. Salvările și stările sunt păstrate și ele în dosarul aplicației și sunt șterse dacă dezinstalezi aplicația.</string>
-    <string name="tv_setup_browse_message">Acest televizor poate folosi și un dosar ales din altă parte a stocării.</string>
     <string name="tv_setup_scan">Caută jocuri</string>
-    <string name="tv_setup_browse">Alege un dosar</string>
     <string name="settings_title_core_settings">Setările nucleelor</string>
     <string name="settings_description_core_settings">Setările fiecărui nucleu de emulare, comune consolelor care îl folosesc</string>
     <string name="core_settings_play_first">Pornește o dată un joc cu acest nucleu pentru a-i vedea aici setările.</string>

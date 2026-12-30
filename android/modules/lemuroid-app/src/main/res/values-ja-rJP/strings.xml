@@ -114,7 +114,6 @@
 \n必要なファイル：%1$s</string>
     <string name="dialog_saf_not_found">このデバイスはStorageAccessFrameworkファイルピッカーをサポートしていません。非圧縮ROMファイルを手動で %1$s にコピーし、Rescanを押してください。</string>
     <string name="system_grid_details">%1$s ゲーム</string>
-    <string name="tv_folder_picker_title">ROMディレクトリを選択</string>
     <string name="tv_folder_picker_action_choose">選択</string>
     <string name="folder_picker_new_folder">新しいフォルダ</string>
     <string name="folder_picker_new_folder_failed">ここにフォルダを作成できませんでした。</string>
@@ -224,9 +223,7 @@
     <string name="tv_setup_app_folder_message">このテレビにはフォルダ選択がないため、NeoBandit は専用のフォルダを使います。ゲームを各機種のフォルダにコピーしてください:</string>
     <string name="tv_setup_console_folder">機種</string>
     <string name="tv_setup_app_folder_how">例えばスーパーファミコンは「snes」、PlayStation は「psx」です。パソコンから USB 経由、または adb push でコピーしてください。BIOS ファイルはこれらのどのフォルダに入れても構いません。セーブデータとステートもアプリのフォルダに保存され、アプリをアンインストールすると削除されます。</string>
-    <string name="tv_setup_browse_message">このテレビでは、ストレージ内の別の場所のフォルダを選ぶこともできます。</string>
     <string name="tv_setup_scan">ゲームを検索</string>
-    <string name="tv_setup_browse">フォルダを選択</string>
     <string name="settings_title_core_settings">コアの設定</string>
     <string name="settings_description_core_settings">各エミュレーターコアの設定。そのコアを使う機種で共通です</string>
     <string name="core_settings_play_first">このコアでゲームを一度起動すると、ここに設定が表示されます。</string>

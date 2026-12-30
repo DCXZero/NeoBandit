@@ -1,17 +1,13 @@
 package com.swordfish.lemuroid.app.tv.main
 
-import android.Manifest
 import android.app.Activity
 import android.content.Intent
-import android.content.pm.PackageManager
-import android.os.Build
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.res.stringResource
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.swordfish.lemuroid.R
@@ -24,7 +20,6 @@ import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_SYSTEM
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberStringPreference
 import com.swordfish.lemuroid.app.shared.GameInteractor
-import com.swordfish.lemuroid.app.shared.game.BaseGameActivity
 import com.swordfish.lemuroid.app.shared.game.GameLaunchHost
 import com.swordfish.lemuroid.app.shared.game.GameLaunchLayer
 import com.swordfish.lemuroid.app.shared.game.GameLauncher
@@ -41,7 +36,6 @@ import com.swordfish.lemuroid.app.tv.shared.BaseTVActivity
 import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.app.tv.shared.TVUpdateDialogs
 import com.swordfish.lemuroid.common.coroutines.safeLaunch
-import com.swordfish.lemuroid.common.displayToast
 import com.swordfish.lemuroid.lib.bios.BiosCheck
 import com.swordfish.lemuroid.lib.bios.BiosManager
 import com.swordfish.lemuroid.lib.core.CoreUpdater
@@ -127,8 +121,6 @@ class MainTVActivity :
             AppTheme { GameLaunchLayer() }
         }
 
-        // Asked once, not again each time the screen is recreated.
-        if (savedInstanceState == null) ensureLegacyStoragePermissionsIfNeeded()
         TVUpdateDialogs.attach(this)
 
         // NeoBandit: first launch on a TV opens the TV setup.
@@ -172,27 +164,6 @@ class MainTVActivity :
         lifecycleScope.safeLaunch {
             gameLaunchTaskHandler.handleGameFinish(false, this@MainTVActivity, resultCode, data)
         }
-    }
-
-    private fun ensureLegacyStoragePermissionsIfNeeded() {
-        // NeoBandit: only Android 10 and older read a ROMs folder with the storage permission; newer
-        // TVs without a folder picker use the app's own folder, which needs no permission.
-        if (TVHelper.isSAFSupported(this) || Build.VERSION.SDK_INT > Build.VERSION_CODES.Q || hasLegacyPermissions()) {
-            return
-        }
-
-        val requestPermission = ActivityResultContracts.RequestPermission()
-        val requestPermissionLauncher =
-            registerForActivityResult(requestPermission) { isGranted ->
-                // The app stays open: games in its own folder still work.
-                if (!isGranted) displayToast(R.string.storage_permission_denied)
-            }
-        requestPermissionLauncher.launch(Manifest.permission.READ_EXTERNAL_STORAGE)
-    }
-
-    private fun hasLegacyPermissions(): Boolean {
-        val result = ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE)
-        return result == PackageManager.PERMISSION_GRANTED
     }
 
     @dagger.Module

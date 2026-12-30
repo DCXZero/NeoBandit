@@ -73,7 +73,6 @@ class SettingsInteractor(
                 com.swordfish.lemuroid.lib.R.string.pref_key_main_folder,
                 com.swordfish.lemuroid.lib.R.string.pref_key_main_folder_tree,
                 com.swordfish.lemuroid.lib.R.string.pref_key_extenral_folder,
-                com.swordfish.lemuroid.lib.R.string.pref_key_legacy_external_folder,
                 com.swordfish.lemuroid.lib.R.string.pref_key_roms_location,
                 com.swordfish.lemuroid.lib.R.string.pref_key_saves_location,
                 com.swordfish.lemuroid.lib.R.string.pref_key_saves_custom_folder,

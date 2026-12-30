@@ -114,7 +114,6 @@
     <string name="game_loader_error_missing_bios">Görünüşe göre gerekli olan BIOS\'unuz eksik. ROM\'unuza ekleyin ve yeniden tarayın. Gerekli dosyalar: %1$s</string>
     <string name="dialog_saf_not_found">Bu cihaz StorageAccessFramework dosya seçicisini desteklemiyor. Lütfen sıkıştırılmamış ROM dosyalarını %1$s a koyun ve Yeniden taraya dokunun.</string>
     <string name="system_grid_details">%1$s oyunlar</string>
-    <string name="tv_folder_picker_title">ROMların konumunu seç</string>
     <string name="tv_folder_picker_action_choose">Seç</string>
     <string name="folder_picker_new_folder">Yeni klasör</string>
     <string name="folder_picker_new_folder_failed">Klasör burada oluşturulamadı.</string>
@@ -225,9 +224,7 @@ $SYSTEMS.
     <string name="tv_setup_app_folder_message">Bu TV\'de klasör seçici yok, bu yüzden NeoBandit kendi klasörünü kullanır. Oyunlarınızı her konsolun klasörüne kopyalayın:</string>
     <string name="tv_setup_console_folder">konsol</string>
     <string name="tv_setup_app_folder_how">Örneğin Super Nintendo için \"snes\", PlayStation için \"psx\". Bir bilgisayardan USB ile veya adb push ile kopyalayın. BIOS dosyalarını bu klasörlerden herhangi birine koyun. Kayıtlar ve durumlar da uygulamanın klasöründe tutulur ve uygulamayı kaldırırsanız silinir.</string>
-    <string name="tv_setup_browse_message">Bu TV, depolamasında başka bir yerde seçtiğiniz bir klasörü de kullanabilir.</string>
     <string name="tv_setup_scan">Oyunları tara</string>
-    <string name="tv_setup_browse">Klasör seç</string>
     <string name="settings_title_core_settings">Çekirdek ayarları</string>
     <string name="settings_description_core_settings">Her emülatör çekirdeğinin ayarları; onu kullanan konsollar tarafından paylaşılır</string>
     <string name="core_settings_play_first">Ayarlarını burada görmek için bu çekirdekle bir oyunu bir kez açın.</string>

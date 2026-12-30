@@ -8,7 +8,6 @@ import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.os.Build
 import com.swordfish.lemuroid.app.shared.settings.StorageFrameworkPickerLauncher
-import com.swordfish.lemuroid.app.tv.folderpicker.TVFolderPickerLauncher
 import com.swordfish.lemuroid.app.tv.setup.TVSetupActivity
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 
@@ -65,16 +64,22 @@ object TVHelper {
             (isTV(context) && (Build.VERSION.SDK_INT < Build.VERSION_CODES.P || lowRam)).also { lowEndTV = it }
         }
 
-    /** NeoBandit: "Choose ROMs folder" on a TV: the best picker this TV has. */
+    /**
+     * NeoBandit: TVs without Android's folder picker, on Android 10 or older: those let the app browse the storage by
+     * itself.
+     */
+    fun usesOwnFolderPicker(context: Context): Boolean =
+        Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q && !isSAFSupported(context)
+
+    /** NeoBandit: false on TVs without a picker on Android 11 or newer: games go in the app's own folder. */
+    fun canPickFolders(context: Context): Boolean = isSAFSupported(context) || usesOwnFolderPicker(context)
+
+    /** NeoBandit: "Choose ROMs folder" on a TV. */
     fun launchRomsFolderPicker(context: Context) {
-        when {
-            isSAFSupported(context) -> StorageFrameworkPickerLauncher.pickFolder(context)
-
-            // Android 10 and older can still browse storage with the storage permission.
-            Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q -> TVFolderPickerLauncher.pickFolder(context)
-
-            // No folder picker: games go in the app's own folder.
-            else -> TVSetupActivity.showAppFolder(context)
+        if (canPickFolders(context)) {
+            StorageFrameworkPickerLauncher.pickFolder(context)
+        } else {
+            TVSetupActivity.showAppFolder(context)
         }
     }
 }

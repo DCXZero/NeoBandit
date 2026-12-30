@@ -115,7 +115,6 @@
     <string name="game_loader_error_missing_bios">Sembra che manchi il BIOS richiesto, mettilo nella directory delle ROM e scansionala nuovamente. File necessari: %1$s</string>
     <string name="dialog_saf_not_found">Questo dispositivo non supporta il selettore di file StorageAccessFramework. Copiare manualmente i file ROM non compressi in %1$s e premere Scansiona.</string>
     <string name="system_grid_details">%1$s giochi</string>
-    <string name="tv_folder_picker_title">Seleziona cartella ROM</string>
     <string name="tv_folder_picker_action_choose">Seleziona</string>
     <string name="folder_picker_new_folder">Nuova cartella</string>
     <string name="folder_picker_new_folder_failed">Impossibile creare la cartella qui.</string>
@@ -229,9 +228,7 @@
     <string name="tv_setup_app_folder_message">Questa TV non ha un selettore di cartelle, quindi NeoBandit usa una sua cartella. Copia i tuoi giochi nella cartella di ogni console:</string>
     <string name="tv_setup_console_folder">console</string>
     <string name="tv_setup_app_folder_how">Ad esempio \"snes\" per Super Nintendo o \"psx\" per PlayStation. Copiali da un computer via USB o con adb push. Metti i file BIOS in una qualsiasi di queste cartelle. Anche salvataggi e stati restano nella cartella dell\'app e vengono eliminati se disinstalli l\'app.</string>
-    <string name="tv_setup_browse_message">Questa TV può anche usare una cartella scelta altrove nella sua memoria.</string>
     <string name="tv_setup_scan">Cerca giochi</string>
-    <string name="tv_setup_browse">Scegli una cartella</string>
     <string name="settings_title_core_settings">Impostazioni dei core</string>
     <string name="settings_description_core_settings">Impostazioni di ogni core di emulazione, condivise dalle console che lo usano</string>
     <string name="core_settings_play_first">Avvia una volta un gioco con questo core per vederne qui le impostazioni.</string>

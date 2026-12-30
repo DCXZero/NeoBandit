@@ -114,7 +114,6 @@
     <string name="game_loader_error_missing_bios">필요한 BIOS 파일이 없는 것 같습니다. ROM 디렉토리에 필요한 파일을 추가한 뒤 게임을 다시 검색해주세요. 필요한 파일: %1$s</string>
     <string name="dialog_saf_not_found">이 장치에서는 저장소 액세스 프레임워크 파일 선택기가 지원되지 않습니다. 압축되지 않은 ROM 파일을 %1$s에 복사한 뒤 게임을 다시 검색해주세요.</string>
     <string name="system_grid_details">%1$s개의 게임</string>
-    <string name="tv_folder_picker_title">ROM 디렉토리 선택</string>
     <string name="tv_folder_picker_action_choose">선택</string>
     <string name="folder_picker_new_folder">새 폴더</string>
     <string name="folder_picker_new_folder_failed">여기에 폴더를 만들 수 없습니다.</string>
@@ -226,9 +225,7 @@
     <string name="tv_setup_app_folder_message">이 TV에는 폴더 선택기가 없어서 NeoBandit이 자체 폴더를 사용합니다. 게임을 각 콘솔의 폴더에 복사하세요:</string>
     <string name="tv_setup_console_folder">콘솔</string>
     <string name="tv_setup_app_folder_how">예를 들어 슈퍼 패미컴은 \"snes\", PlayStation은 \"psx\"입니다. 컴퓨터에서 USB로 복사하거나 adb push를 사용하세요. BIOS 파일은 이 폴더 중 아무 곳에나 넣으면 됩니다. 세이브와 스테이트도 앱 폴더에 저장되며 앱을 제거하면 삭제됩니다.</string>
-    <string name="tv_setup_browse_message">이 TV는 저장공간의 다른 위치에 있는 폴더도 사용할 수 있습니다.</string>
     <string name="tv_setup_scan">게임 검색</string>
-    <string name="tv_setup_browse">폴더 선택</string>
     <string name="settings_title_core_settings">코어 설정</string>
     <string name="settings_description_core_settings">각 에뮬레이터 코어의 설정으로, 해당 코어를 사용하는 콘솔이 함께 사용합니다</string>
     <string name="core_settings_play_first">이 코어로 게임을 한 번 실행하면 여기에 설정이 표시됩니다.</string>

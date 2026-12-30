@@ -61,6 +61,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -88,6 +89,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
@@ -118,6 +120,7 @@ import com.swordfish.lemuroid.app.mobile.shared.compose.ui.panel
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberStringPreference
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.wallpaperColorsSupported
 import com.swordfish.lemuroid.app.shared.library.DownloadSettings
+import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
 import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor
 import com.swordfish.lemuroid.app.shared.loading.LoadingAnimation
 import com.swordfish.lemuroid.app.shared.settings.RomsFolder
@@ -134,11 +137,14 @@ import com.swordfish.lemuroid.lib.library.db.dao.SystemCount
 import com.swordfish.lemuroid.lib.library.metaSystemID
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.lemuroid.lib.storage.MainFolder
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
 
 /**
  * NeoBandit: first-launch setup, one page after another as on the desktop (SetupDialog in setup.cpp), on a layer
@@ -219,8 +225,20 @@ internal fun FirstLaunchSetupScreen(
 ) {
     val context = LocalContext.current
     val isTV = remember { TVHelper.isTV(context) }
-    // A TV has no permission to ask for, and is rarely on mobile data.
-    val steps = remember { SetupStep.entries.filter { !isTV || it != SetupStep.PERMISSIONS } }
+    val canPickFolders = remember { TVHelper.canPickFolders(context) }
+    val steps =
+        remember {
+            SetupStep.entries.filter {
+                when (it) {
+                    // A TV has no permission to ask for, and is rarely on mobile data.
+                    SetupStep.PERMISSIONS -> !isTV
+
+                    SetupStep.FOLDER, SetupStep.SAVES -> canPickFolders
+
+                    else -> true
+                }
+            }
+        }
     var index by rememberSaveable { mutableIntStateOf(0) }
     val step = steps[index]
     val reviewing by FirstLaunchSetup.reviewing.collectAsState()
@@ -295,7 +313,12 @@ internal fun FirstLaunchSetupScreen(
                         }
 
                         SetupStep.GAMES -> {
-                            GamesStep(contentFocus) { forwardFrom(SetupStep.GAMES) }
+                            val onChosen = { forwardFrom(SetupStep.GAMES) }
+                            if (canPickFolders) {
+                                GamesStep(contentFocus, onChosen)
+                            } else {
+                                AppFolderStep(contentFocus, onChosen)
+                            }
                         }
 
                         SetupStep.FILTER -> {
@@ -705,6 +728,62 @@ private fun GamesStep(
                 }
             },
         )
+    }
+}
+
+/** For TVs where no folder can be chosen: where to copy the games. */
+@Composable
+internal fun AppFolderStep(
+    focus: FocusRequester,
+    onScan: () -> Unit,
+) {
+    val context = LocalContext.current
+    // Folders are made off the main thread; the path shows once they exist.
+    val romsFolder by produceState<File?>(null) {
+        value = withContext(Dispatchers.IO) { runCatching { RomsFolder.prepareAppFolder(context) }.getOrNull() }
+    }
+    Texts(R.string.tv_setup_title, stringResource(R.string.tv_setup_app_folder_message))
+    Text(
+        text = (romsFolder?.absolutePath ?: "…") + "/<" + stringResource(R.string.tv_setup_console_folder) + ">",
+        modifier = Modifier.padding(top = 12.dp),
+        fontFamily = FontFamily.Monospace,
+        style = MaterialTheme.typography.bodyMedium,
+        textAlign = TextAlign.Center,
+    )
+    Text(
+        text = stringResource(R.string.tv_setup_app_folder_how),
+        modifier = Modifier.padding(top = 12.dp).widthIn(max = 480.dp),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+    )
+    SetupButtons {
+        SetupButton(
+            text = R.string.tv_setup_scan,
+            onClick = {
+                LibraryIndexScheduler.scheduleLibrarySync(context.applicationContext)
+                onScan()
+            },
+            modifier = Modifier.focusRequester(focus),
+            primary = true,
+        )
+    }
+}
+
+/** [AppFolderStep] by itself, from Settings. */
+@Composable
+internal fun AppFolderScreen(onDone: () -> Unit) {
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
+    Surface(
+        modifier = Modifier.fillMaxSize().tintedBackground(),
+        color = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground,
+    ) {
+        Column(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
+            SetupHeader()
+            Page { AppFolderStep(focus, onDone) }
+        }
     }
 }
 

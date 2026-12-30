@@ -30,6 +30,7 @@ import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsSwitch
 import com.swordfish.lemuroid.app.utils.android.settings.booleanPreferenceState
 import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
 import com.swordfish.lemuroid.app.utils.android.stringListResource
+import com.swordfish.lemuroid.lib.storage.FileFolders
 import com.swordfish.lemuroid.lib.storage.MainFolder
 
 /** NeoBandit: the games: rescanning, the ROMs folder, downloads, artwork, imports and BIOS files. */
@@ -158,8 +159,8 @@ private fun folderPath(
     uri: Uri,
 ): String? {
     val path =
-        when (uri.scheme) {
-            "content" -> {
+        when (val file = FileFolders.file(uri)) {
+            null -> {
                 // Only the phone's storage provider has "volume:path" IDs.
                 if (uri.authority != "com.android.externalstorage.documents") return null
                 val id = runCatching { DocumentsContract.getTreeDocumentId(uri) }.getOrNull() ?: return null
@@ -168,8 +169,8 @@ private fun folderPath(
                 if (volume == "primary") inVolume else "${volumeName(context, volume)}/$inVolume"
             }
 
-            "file" -> {
-                val full = uri.path.orEmpty()
+            else -> {
+                val full = file.path
                 val internal = Environment.getExternalStorageDirectory().path
                 val other = Regex("^/storage/([^/]+)(/.*)?$").find(full)
                 when {
@@ -186,12 +187,8 @@ private fun folderPath(
                     else -> full
                 }
             }
-
-            else -> {
-                null
-            }
         }
-    return path?.trim('/')?.takeIf { it.isNotEmpty() }
+    return path.trim('/').takeIf { it.isNotEmpty() }
 }
 
 /** The system's name for a storage volume ("SanDisk SD card", "USB drive"), else its ID. */

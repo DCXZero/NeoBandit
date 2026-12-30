@@ -106,7 +106,6 @@
     <string name="game_loader_error_missing_bios">您好像缺少了必要的BIOS，請將它們放在ROMs目錄中並重新掃描。所需文件: %1$s</string>
     <string name="dialog_saf_not_found">此設備不支援 StorageAccessFramework 文件選擇器。 請手動將未壓縮的 ROM 複製到 %1$s 並點擊重新掃描。</string>
     <string name="system_grid_details">%1$s 個遊戲</string>
-    <string name="tv_folder_picker_title">選擇 ROMs 目錄</string>
     <string name="tv_folder_picker_action_choose">選擇</string>
     <string name="folder_picker_new_folder">新增資料夾</string>
     <string name="folder_picker_new_folder_failed">無法在此處建立資料夾。</string>
@@ -207,9 +206,7 @@
     <string name="tv_setup_app_folder_message">這台電視沒有資料夾選擇器，因此 NeoBandit 會使用自己的資料夾。請將遊戲複製到對應主機的資料夾：</string>
     <string name="tv_setup_console_folder">主機</string>
     <string name="tv_setup_app_folder_how">例如超級任天堂為「snes」，PlayStation 為「psx」。可透過 USB 從電腦複製，或使用 adb push。BIOS 檔案可以放在其中任何一個資料夾。存檔和即時存檔也會保存在應用程式的資料夾中，解除安裝應用程式時會一併刪除。</string>
-    <string name="tv_setup_browse_message">這台電視也可以使用儲存空間中其他位置的資料夾。</string>
     <string name="tv_setup_scan">掃描遊戲</string>
-    <string name="tv_setup_browse">選擇資料夾</string>
     <string name="settings_title_core_settings">核心設定</string>
     <string name="settings_description_core_settings">各個模擬器核心的設定，由使用該核心的主機共用</string>
     <string name="core_settings_play_first">使用此核心執行一次遊戲後，這裡就會顯示它的設定。</string>

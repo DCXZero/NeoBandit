@@ -114,7 +114,6 @@
     <string name="game_loader_error_missing_bios">Parece que falta a BIOS necessária, coloque-a no directório das suas ROMs e tente novamente. Arquivos necessários: %1$s</string>
     <string name="dialog_saf_not_found">Este dispositivo não suporta o seleccionador de arquivo StorageAccessFramework. Por favor copie manualmente arquivos da ROM descomprimida para %1$s e faça o Rescan.</string>
     <string name="system_grid_details">%1$s jogos</string>
-    <string name="tv_folder_picker_title">Seleccionar directório de ROMs</string>
     <string name="tv_folder_picker_action_choose">Seleccionar</string>
     <string name="folder_picker_new_folder">Nova pasta</string>
     <string name="folder_picker_new_folder_failed">Não foi possível criar a pasta aqui.</string>
@@ -224,9 +223,7 @@
     <string name="tv_setup_app_folder_message">Esta TV não tem seletor de pastas, por isso o NeoBandit utiliza a sua própria pasta. Copie os seus jogos para a pasta de cada consola:</string>
     <string name="tv_setup_console_folder">consola</string>
     <string name="tv_setup_app_folder_how">Por exemplo, \"snes\" para Super Nintendo ou \"psx\" para PlayStation. Copie-os de um computador por USB ou com adb push. Coloque os ficheiros de BIOS em qualquer uma destas pastas. Os jogos guardados e estados também ficam na pasta da app e são eliminados se desinstalar a app.</string>
-    <string name="tv_setup_browse_message">Esta TV também pode utilizar uma pasta escolhida noutro local do armazenamento.</string>
     <string name="tv_setup_scan">Procurar jogos</string>
-    <string name="tv_setup_browse">Escolher uma pasta</string>
     <string name="settings_title_core_settings">Configurações dos núcleos</string>
     <string name="settings_description_core_settings">Configurações de cada núcleo de emulação, partilhadas pelas consolas que o utilizam</string>
     <string name="core_settings_play_first">Jogue uma vez um jogo com este núcleo para ver aqui as suas configurações.</string>

@@ -114,7 +114,6 @@
     <string name="game_loader_error_missing_bios">Wygląda na to, że brakuje Ci wymaganych plików BIOS. Umieść je w katalogu Twoich plików ROM i przeskanuj ponownie. Wymagane pliki: %1$s</string>
     <string name="dialog_saf_not_found">To urządzenie nie obsługuje selektora plików StorageAccessFramework. Proszę ręcznie skopiować nieskompresowane pliki ROM do %1$s i nacisnąć \"Skanuj ponownie\".</string>
     <string name="system_grid_details">%1$s gry/gier</string>
-    <string name="tv_folder_picker_title">Wybierz katalog plików ROM</string>
     <string name="tv_folder_picker_action_choose">Wybierz</string>
     <string name="folder_picker_new_folder">Nowy folder</string>
     <string name="folder_picker_new_folder_failed">Nie udało się utworzyć folderu w tym miejscu.</string>
@@ -224,9 +223,7 @@
     <string name="tv_setup_app_folder_message">Ten telewizor nie ma wyboru folderów, więc NeoBandit używa własnego folderu. Skopiuj gry do folderu każdej konsoli:</string>
     <string name="tv_setup_console_folder">konsola</string>
     <string name="tv_setup_app_folder_how">Na przykład „snes” dla Super Nintendo lub „psx” dla PlayStation. Skopiuj je z komputera przez USB lub poleceniem adb push. Pliki BIOS umieść w dowolnym z tych folderów. Zapisy i stany też są przechowywane w folderze aplikacji i zostaną usunięte po odinstalowaniu aplikacji.</string>
-    <string name="tv_setup_browse_message">Ten telewizor może też używać folderu wybranego w innym miejscu pamięci.</string>
     <string name="tv_setup_scan">Szukaj gier</string>
-    <string name="tv_setup_browse">Wybierz folder</string>
     <string name="settings_title_core_settings">Ustawienia rdzeni</string>
     <string name="settings_description_core_settings">Ustawienia każdego rdzenia emulatora, wspólne dla konsol, które go używają</string>
     <string name="core_settings_play_first">Uruchom raz grę z tym rdzeniem, aby zobaczyć tu jego ustawienia.</string>

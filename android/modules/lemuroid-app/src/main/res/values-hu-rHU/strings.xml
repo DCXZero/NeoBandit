@@ -99,9 +99,7 @@
     <string name="tv_setup_app_folder_message">Ezen a tévén nincs mappaválasztó, ezért a NeoBandit saját mappát használ. Másold a játékaidat az egyes konzolok mappájába:</string>
     <string name="tv_setup_console_folder">konzol</string>
     <string name="tv_setup_app_folder_how">Például „snes” a Super Nintendóhoz vagy „psx” a PlayStationhöz. Másold át őket számítógépről USB-n vagy adb push paranccsal. A BIOS-fájlokat bármelyik mappába teheted. A mentések és állapotok is az alkalmazás mappájában maradnak, és az alkalmazás eltávolításakor törlődnek.</string>
-    <string name="tv_setup_browse_message">Ez a tévé a tárhely máshol kiválasztott mappáját is használhatja.</string>
     <string name="tv_setup_scan">Játékok keresése</string>
-    <string name="tv_setup_browse">Mappa kiválasztása</string>
     <string name="settings_title_core_settings">Magok beállításai</string>
     <string name="settings_description_core_settings">Az egyes emulátormagok beállításai, közösek az őket használó konzoloknál</string>
     <string name="core_settings_play_first">Indíts el egyszer egy játékot ezzel a maggal, hogy itt megjelenjenek a beállításai.</string>
@@ -244,7 +242,6 @@
     <string name="game_loader_error_missing_bios">Úgy tűnik, hiányzik a szükséges BIOS. Tedd a ROM-mappádba, és keresd újra a játékokat. Szükséges fájlok: %1$s</string>
     <string name="dialog_saf_not_found">Ez az eszköz nem támogatja a StorageAccessFramework fájlválasztót. Másold kézzel a tömörítetlen ROM-fájlokat ide: %1$s, majd koppints az Újrakeresés gombra.</string>
     <string name="system_grid_details">%1$s játék</string>
-    <string name="tv_folder_picker_title">ROM-mappa kiválasztása</string>
     <string name="tv_folder_picker_action_choose">Kiválasztás</string>
     <string name="folder_picker_new_folder">Új mappa</string>
     <string name="folder_picker_new_folder_failed">A mappát nem sikerült itt létrehozni.</string>

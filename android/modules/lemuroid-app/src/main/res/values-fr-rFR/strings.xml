@@ -114,7 +114,6 @@
     <string name="game_loader_error_missing_bios">Il semble que vous n\'ayez pas le BIOS requis, mettez-les dans votre répertoire ROMs et effectuez un rescan. Fichiers requis : %1$s</string>
     <string name="dialog_saf_not_found">Cet appareil ne supporte pas le sélecteur de fichiers StorageAccessFramework. Veuillez copier manuellement les fichiers ROM décompressés dans %1$s et appuyer sur Rescancer.</string>
     <string name="system_grid_details">%1$s jeux</string>
-    <string name="tv_folder_picker_title">Sélectionnez le dossier contenant les ROMs</string>
     <string name="tv_folder_picker_action_choose">Sélectionner</string>
     <string name="folder_picker_new_folder">Nouveau dossier</string>
     <string name="folder_picker_new_folder_failed">Impossible de créer le dossier ici.</string>
@@ -224,9 +223,7 @@
     <string name="tv_setup_app_folder_message">Ce téléviseur n’a pas de sélecteur de dossier, NeoBandit utilise donc son propre dossier. Copiez vos jeux dans le dossier de chaque console :</string>
     <string name="tv_setup_console_folder">console</string>
     <string name="tv_setup_app_folder_how">Par exemple « snes » pour la Super Nintendo ou « psx » pour la PlayStation. Copiez-les depuis un ordinateur via USB ou avec adb push. Placez les fichiers BIOS dans n’importe lequel de ces dossiers. Les sauvegardes et états sont aussi conservés dans le dossier de l’appli et sont supprimés si vous désinstallez l’appli.</string>
-    <string name="tv_setup_browse_message">Ce téléviseur peut aussi utiliser un dossier choisi ailleurs dans son stockage.</string>
     <string name="tv_setup_scan">Rechercher des jeux</string>
-    <string name="tv_setup_browse">Choisir un dossier</string>
     <string name="settings_title_core_settings">Paramètres des cœurs</string>
     <string name="settings_description_core_settings">Paramètres de chaque cœur d’émulation, partagés par les consoles qui l’utilisent</string>
     <string name="core_settings_play_first">Lancez une fois un jeu avec ce cœur pour afficher ses paramètres ici.</string>

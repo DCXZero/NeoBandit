@@ -18,8 +18,8 @@ import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
  *   NeoBandit/covers/<system>/boxarts|screenshots|titles/
  *   NeoBandit/cheats/<system>/    cheat files, <game>.cht
  *
- * The user picks it once with Android's folder picker; without full file access Android doesn't let
- * apps create folders in storage root on their own.
+ * Up to Android 10 the app makes it. Newer versions don't let apps create folders in storage root on their own
+ * without full file access: the user picks it once with Android's folder picker.
  */
 class MainFolder(
     private val appContext: Context,
@@ -41,10 +41,7 @@ class MainFolder(
     fun checkAccess(): Access {
         val root = getRoot() ?: return Access.NOT_SET
         val tree = getTreeUri()?.let { Uri.parse(it) }
-        val hasPermission =
-            appContext.contentResolver.persistedUriPermissions.any {
-                (tree == null || it.uri == tree) && it.isReadPermission && it.isWritePermission
-            }
+        val hasPermission = tree != null && FileFolders.isAllowed(appContext, tree, write = true)
         if (!hasPermission) return Access.LOST
         val exists =
             runCatching {

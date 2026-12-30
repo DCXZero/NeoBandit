@@ -27,7 +27,6 @@ import com.swordfish.lemuroid.common.kotlin.isZipped
 import com.swordfish.lemuroid.lib.R
 import com.swordfish.lemuroid.lib.library.db.entity.DataFile
 import com.swordfish.lemuroid.lib.library.db.entity.Game
-import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.lemuroid.lib.storage.BaseStorageFile
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import com.swordfish.lemuroid.lib.storage.RomFiles
@@ -52,23 +51,14 @@ class LocalStorageProvider(
     override val enabledByDefault = true
 
     override fun listBaseStorageFiles(): Flow<List<BaseStorageFile>> {
-        val externalFolder = getExternalFolder()
-        val root = externalFolder ?: directoriesManager.getInternalRomsDirectory()
-        // NeoBandit: the app's own roms folder only exists where the user was told to copy games into
-        // it (TVs without a folder picker): missing, it simply holds no games. A missing external
-        // folder still stops the scan (see walkDirectory).
-        if (externalFolder == null && !root.exists()) return flowOf(emptyList())
+        // NeoBandit: only there where the user was told to copy games into it (TVs without a folder picker).
+        val root = directoriesManager.getInternalRomsDirectory()
+        if (!root.exists()) return flowOf(emptyList())
         return walkDirectory(root)
     }
 
     override fun getStorageFile(baseStorageFile: BaseStorageFile): StorageFile? =
         DocumentFileParser.parseDocumentFile(context, baseStorageFile)
-
-    private fun getExternalFolder(): File? {
-        val prefString = context.getString(R.string.pref_key_legacy_external_folder)
-        val preferenceManager = SharedPreferencesHelper.getLegacySharedPreferences(context)
-        return preferenceManager.getString(prefString, null)?.let { File(it) }
-    }
 
     private fun walkDirectory(rootDirectory: File): Flow<List<BaseStorageFile>> =
         flow {

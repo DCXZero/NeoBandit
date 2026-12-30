@@ -1,18 +1,17 @@
 package com.swordfish.lemuroid.app.shared.settings
 
-import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import androidx.activity.result.contract.ActivityResultContracts
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
-import com.swordfish.lemuroid.app.shared.storage.showDeviceStorage
+import com.swordfish.lemuroid.app.shared.storage.FolderPickerContract
 import com.swordfish.lemuroid.app.utils.android.displayErrorDialog
 import com.swordfish.lemuroid.lib.android.RetrogradeActivity
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
+import com.swordfish.lemuroid.lib.storage.FileFolders
 import javax.inject.Inject
 
 class StorageFrameworkPickerLauncher : RetrogradeActivity() {
@@ -23,18 +22,8 @@ class StorageFrameworkPickerLauncher : RetrogradeActivity() {
         super.onCreate(savedInstanceState)
 
         if (savedInstanceState == null) {
-            val intent =
-                Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
-                    .apply {
-                        this.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                        // Write access lets NeoBandit store saves next to the ROMs, if chosen in Settings.
-                        this.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
-                        this.addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
-                        this.addFlags(Intent.FLAG_GRANT_PREFIX_URI_PERMISSION)
-                        this.putExtra(Intent.EXTRA_LOCAL_ONLY, true)
-                    }.showDeviceStorage()
             try {
-                folderPicker.launch(intent)
+                folderPicker.launch(null)
             } catch (e: Exception) {
                 showStorageAccessFrameworkNotSupportedDialog()
             }
@@ -49,22 +38,16 @@ class StorageFrameworkPickerLauncher : RetrogradeActivity() {
 
     // NeoBandit: folder picker result through the activity result API (was onActivityResult).
     private val folderPicker =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            onFolderPicked(result.resultCode, result.data)
-        }
+        registerForActivityResult(FolderPickerContract()) { folder -> onFolderPicked(folder) }
 
-    private fun onFolderPicked(
-        resultCode: Int,
-        resultData: Intent?,
-    ) {
-        if (resultCode == Activity.RESULT_OK) {
+    private fun onFolderPicked(newValue: Uri?) {
+        if (newValue != null) {
             val sharedPreferences = SharedPreferencesHelper.getLegacySharedPreferences(this)
             val preferenceKey = getString(com.swordfish.lemuroid.lib.R.string.pref_key_extenral_folder)
 
             val currentValue: String? = sharedPreferences.getString(preferenceKey, null)
-            val newValue = resultData?.data
 
-            if (newValue != null && newValue.toString() != currentValue) {
+            if (newValue.toString() != currentValue) {
                 updatePersistableUris(newValue)
 
                 sharedPreferences.edit().apply {
@@ -73,7 +56,7 @@ class StorageFrameworkPickerLauncher : RetrogradeActivity() {
                 }
             }
 
-            if (newValue != null) RomsFolder.onCustomFolderPicked(applicationContext)
+            RomsFolder.onCustomFolderPicked(applicationContext)
             LibraryIndexScheduler.scheduleLibrarySync(applicationContext)
         }
         finish()
@@ -101,6 +84,8 @@ class StorageFrameworkPickerLauncher : RetrogradeActivity() {
                 contentResolver.releasePersistableUriPermission(it.uri, flags)
             }
 
+        // Those of the app's own picker have no access to keep.
+        if (FileFolders.file(uri) != null) return
         val readWrite = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
         runCatching { contentResolver.takePersistableUriPermission(uri, readWrite) }
             .onFailure { contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }

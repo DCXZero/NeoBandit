@@ -154,6 +154,7 @@ class DocumentFolder(
      */
     fun freeBytes(): Long? =
         runCatching {
+            FileFolders.file(uri)?.let { return StatFs(it.path).availableBytes }
             if (uri.authority != EXTERNAL_STORAGE_AUTHORITY) return null
             val volume = documentId.substringBefore(':')
             val root =

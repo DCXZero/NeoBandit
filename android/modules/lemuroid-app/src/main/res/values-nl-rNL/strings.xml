@@ -114,7 +114,6 @@
     <string name="game_loader_error_missing_bios">Het lijkt erop dat u de vereiste BIOS mist, plaats deze in uw ROM-map en herscan. Vereiste bestanden: %1$s</string>
     <string name="dialog_saf_not_found">Dit apparaat ondersteunt de StorageAccessFramework bestandskiezer niet. Kopieer handmatig ongecomprimeerde ROM bestanden in %1$s en druk op Rescan.</string>
     <string name="system_grid_details">%1$s games</string>
-    <string name="tv_folder_picker_title">Selecteer ROM-map</string>
     <string name="tv_folder_picker_action_choose">Selecteer</string>
     <string name="folder_picker_new_folder">Nieuwe map</string>
     <string name="folder_picker_new_folder_failed">De map kon hier niet worden gemaakt.</string>
@@ -226,9 +225,7 @@
     <string name="tv_setup_app_folder_message">Deze tv heeft geen mapkiezer, dus NeoBandit gebruikt een eigen map. Kopieer je games naar de map van elke console:</string>
     <string name="tv_setup_console_folder">console</string>
     <string name="tv_setup_app_folder_how">Bijvoorbeeld \"snes\" voor Super Nintendo of \"psx\" voor PlayStation. Kopieer ze vanaf een computer via USB of met adb push. Zet BIOS-bestanden in een van deze mappen. Opslagbestanden en states staan ook in de map van de app en worden verwijderd als je de app verwijdert.</string>
-    <string name="tv_setup_browse_message">Deze tv kan ook een map gebruiken die je ergens anders in de opslag kiest.</string>
     <string name="tv_setup_scan">Games zoeken</string>
-    <string name="tv_setup_browse">Een map kiezen</string>
     <string name="settings_title_core_settings">Core-instellingen</string>
     <string name="settings_description_core_settings">Instellingen van elke emulatorcore, gedeeld door de consoles die hem gebruiken</string>
     <string name="core_settings_play_first">Speel één keer een game met deze core om de instellingen hier te zien.</string>

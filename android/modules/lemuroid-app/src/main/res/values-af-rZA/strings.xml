@@ -69,9 +69,7 @@
     <string name="tv_setup_app_folder_message">Hierdie TV het geen vouerkieser nie, dus gebruik NeoBandit sy eie vouer. Kopieer jou speletjies na die vouer van elke konsole:</string>
     <string name="tv_setup_console_folder">konsole</string>
     <string name="tv_setup_app_folder_how">Byvoorbeeld \"snes\" vir Super Nintendo of \"psx\" vir PlayStation. Kopieer hulle van \'n rekenaar af via USB of met adb push. Sit BIOS-lêers in enige van hierdie vouers. Gestoorde speletjies en toestande word ook in die app se vouer gehou en word uitgevee as jy die app verwyder.</string>
-    <string name="tv_setup_browse_message">Hierdie TV kan ook \'n vouer gebruik wat jy elders in sy berging kies.</string>
     <string name="tv_setup_scan">Soek speletjies</string>
-    <string name="tv_setup_browse">Kies \'n vouer</string>
     <string name="settings_title_core_settings">Kerninstellings</string>
     <string name="settings_description_core_settings">Instellings van elke emulatorkern, gedeel deur die konsoles wat dit gebruik</string>
     <string name="core_settings_play_first">Speel een keer \'n speletjie met hierdie kern om sy instellings hier te sien.</string>
@@ -242,7 +240,6 @@
     <string name="game_loader_error_missing_bios">Dit lyk of die vereiste BIOS ontbreek. Sit dit in jou ROM-vouer en skandeer weer. Vereiste lêers: %1$s</string>
     <string name="dialog_saf_not_found">Hierdie toestel ondersteun nie die StorageAccessFramework-lêerkieser nie. Kopieer ongekomprimeerde ROM-lêers met die hand na %1$s en tik op Skandeer weer.</string>
     <string name="system_grid_details">%1$s speletjies</string>
-    <string name="tv_folder_picker_title">Kies ROM-vouer</string>
     <string name="tv_folder_picker_action_choose">Kies</string>
     <string name="folder_picker_new_folder">Nuwe gids</string>
     <string name="folder_picker_new_folder_failed">Die gids kon nie hier geskep word nie.</string>

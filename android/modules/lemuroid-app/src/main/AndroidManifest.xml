@@ -21,7 +21,7 @@
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
-    <!-- NeoBandit: "New folder" in the folder picker of TVs without Android's own. -->
+    <!-- NeoBandit: to make the NeoBandit folder, up to Android 10. -->
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="29" />
@@ -141,7 +141,6 @@
         <activity
             android:name=".app.tv.folderpicker.TVFolderPickerActivity"
             android:theme="@style/LemuroidMaterialTheme" />
-        <activity android:name=".app.tv.folderpicker.TVFolderPickerLauncher" />
         <activity
             android:name=".app.tv.setup.TVSetupActivity"
             android:theme="@style/LemuroidMaterialTheme" />
@@ -187,6 +186,14 @@
                 <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
             </intent-filter>
         </provider>
+
+        <!-- NeoBandit: folders of the app's own picker, for itself (without the filter, file managers don't list it). -->
+        <provider
+            android:name=".app.shared.storage.FileFoldersProvider"
+            android:authorities="${applicationId}.folders"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS" />
 
         <provider
             android:name="androidx.startup.InitializationProvider"

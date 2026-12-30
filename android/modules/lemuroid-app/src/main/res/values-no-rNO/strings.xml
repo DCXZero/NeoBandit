@@ -114,7 +114,6 @@
     <string name="game_loader_error_missing_bios">Det ser ut som om du mangler nødvendig BIOS. Legg dem i ROM-katalogen din og skann på nytt. Påkrevde filer: %1$s</string>
     <string name="dialog_saf_not_found">Denne enheten støtter ikke filvelgeren for tilgangsrammeverk for lagring. Kopier ukomprimerte ROM-filer manuelt til %1$s og trykk Skann på nytt.</string>
     <string name="system_grid_details">%1$s spill</string>
-    <string name="tv_folder_picker_title">Velg ROM katalog</string>
     <string name="tv_folder_picker_action_choose">Velg</string>
     <string name="folder_picker_new_folder">Ny mappe</string>
     <string name="folder_picker_new_folder_failed">Mappen kunne ikke opprettes her.</string>
@@ -224,9 +223,7 @@
     <string name="tv_setup_app_folder_message">Denne TV-en har ingen mappevelger, så NeoBandit bruker sin egen mappe. Kopier spillene dine til mappen for hver konsoll:</string>
     <string name="tv_setup_console_folder">konsoll</string>
     <string name="tv_setup_app_folder_how">For eksempel «snes» for Super Nintendo eller «psx» for PlayStation. Kopier dem fra en datamaskin via USB eller med adb push. Legg BIOS-filer i hvilken som helst av disse mappene. Lagrede spill og states ligger også i appens mappe og slettes hvis du avinstallerer appen.</string>
-    <string name="tv_setup_browse_message">Denne TV-en kan også bruke en mappe du velger et annet sted på lagringsplassen.</string>
     <string name="tv_setup_scan">Søk etter spill</string>
-    <string name="tv_setup_browse">Velg en mappe</string>
     <string name="settings_title_core_settings">Core-innstillinger</string>
     <string name="settings_description_core_settings">Innstillinger for hver emulator-core, delt av konsollene som bruker den</string>
     <string name="core_settings_play_first">Spill et spill med denne core-en én gang for å se innstillingene her.</string>

@@ -16,6 +16,7 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.shared.NotificationsManager
 import com.swordfish.lemuroid.app.utils.android.createSyncForegroundInfo
 import com.swordfish.lemuroid.lib.injection.AndroidWorkerInjection
+import com.swordfish.lemuroid.lib.storage.FileFolders
 import dagger.Binds
 import dagger.android.AndroidInjector
 import dagger.multibindings.ClassKey
@@ -105,7 +106,7 @@ class SavesImportWork(
             // The picker's access ends with the screen that asked: kept for the import, then given back
             // (unless the app already kept it, e.g. it's the NeoBandit folder).
             val resolver = context.contentResolver
-            val alreadyKept = resolver.persistedUriPermissions.any { it.uri == folder && it.isReadPermission }
+            val alreadyKept = FileFolders.isAllowed(context, folder)
             val taken = !alreadyKept && runCatching { resolver.takePersistableUriPermission(folder, READ) }.isSuccess
             WorkManager.getInstance(context.applicationContext).enqueueUniqueWork(
                 UNIQUE_WORK_ID,
