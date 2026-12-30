@@ -169,6 +169,9 @@ public class LibretroDroid {
 
     public static native float getDisplayAspectRatio();
 
+    /** NeoBandit: where the game's picture is on the screen: left, top, right and bottom, from 0 to 1. */
+    public static native float[] getPictureBounds();
+
     public static native Controller[][] getControllers();
     public static native void setControllerType(int port, int type);
 }

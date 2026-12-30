@@ -572,4 +572,9 @@
     <string name="notice_disconnected">Отключено: %1$s</string>
     <string name="notice_player">Игрок %1$s</string>
     <string name="notice_menu_shortcut">%1$s: Меню</string>
+    <string name="game_menu_resume">Продолжить</string>
+    <string name="game_menu_screenshot">Сохранить снимок экрана</string>
+    <string name="game_menu_quit_message">Несохранённый прогресс будет потерян.</string>
+    <string name="notice_screenshot_saved">Снимок экрана сохранён</string>
+    <string name="notice_screenshot_not_saved">Не удалось сохранить снимок экрана</string>
 </resources>

@@ -33,7 +33,6 @@ Documents	Documente
 Pictures	Imagini
 Disk	Unitate
 Choose this folder	Alege acest dosar
-Save a screenshot	Salvează o captură
 Close the game	Închide jocul
 Disc %1	Discul %1
 The core of %1 has no cheats.	Nucleul pentru %1 nu are trucuri.
@@ -339,7 +338,6 @@ State slot for gamepads	Slot de stare pentru controllere
 State slot for %1	Slot de stare pentru %1
 Show in its folder	Arată în dosar
 It's saved first, and continues from here the next time.	Este salvat mai întâi și data viitoare continuă de aici.
-Unsaved progress will be lost.	Progresul nesalvat se va pierde.
 Close %1?	Închizi %1?
 Getting your saves from Google Drive	Se aduc salvările tale din Google Drive
 Waiting for Google Drive	Se așteaptă Google Drive
@@ -364,8 +362,6 @@ Loaded earlier autosave %1	Salvarea automată anterioară %1 a fost încărcată
 Earlier autosave %1 can't be loaded	Salvarea automată anterioară %1 nu poate fi încărcată
 Loaded state %1	Starea %1 a fost încărcată
 State %1 can't be loaded	Starea %1 nu poate fi încărcată
-Screenshot saved	Captură salvată
-Screenshot not saved	Captura nu a putut fi salvată
 Choosing OpenGL in Settings, Video and sound may help.	Alegerea OpenGL în Setări, Video și sunet poate ajuta.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Driverul grafic al acestui calculator nu oferă OpenGL 3.\nActualizarea lui poate ajuta.
 Graphics driver crashed\nThe game was reopened	Driverul grafic s-a blocat\nJocul a fost redeschis
@@ -421,7 +417,6 @@ By	De
 For	Pentru
 Description	Descriere
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 este mai ușor și economisește bateria. Jocurile acestor console nu depășesc 60 (câteva ajung la 75), iar derularea rapidă arată cel mult 60. Viteza jocului nu se schimbă niciodată.
-Resume	Reluaţi
 Save	Salvare
 Load	Încărcare
 Add another	Adaugă încă unul

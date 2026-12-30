@@ -563,4 +563,9 @@
     <string name="notice_disconnected">%1$s התנתק</string>
     <string name="notice_player">שחקן %1$s</string>
     <string name="notice_menu_shortcut">%1$s: תפריט</string>
+    <string name="game_menu_resume">המשך</string>
+    <string name="game_menu_screenshot">שמירת צילום מסך</string>
+    <string name="game_menu_quit_message">התקדמות שלא נשמרה תאבד.</string>
+    <string name="notice_screenshot_saved">צילום המסך נשמר</string>
+    <string name="notice_screenshot_not_saved">לא ניתן היה לשמור את צילום המסך</string>
 </resources>

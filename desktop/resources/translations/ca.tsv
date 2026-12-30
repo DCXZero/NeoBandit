@@ -33,7 +33,6 @@ Documents	Documents
 Pictures	Imatges
 Disk	Disc
 Choose this folder	Tria aquesta carpeta
-Save a screenshot	Desa una captura
 Close the game	Tanca el joc
 Disc %1	Disc %1
 The core of %1 has no cheats.	El nucli de %1 no té trucs.
@@ -339,7 +338,6 @@ State slot for gamepads	Ranura d'estat per a comandaments
 State slot for %1	Ranura d'estat per a %1
 Show in its folder	Mostra a la seva carpeta
 It's saved first, and continues from here the next time.	Primer es desa, i la propera vegada continua des d'aquí.
-Unsaved progress will be lost.	Es perdrà el progrés no desat.
 Close %1?	Vols tancar %1?
 Getting your saves from Google Drive	S'estan recuperant les teves partides de Google Drive
 Waiting for Google Drive	S'està esperant Google Drive
@@ -364,8 +362,6 @@ Loaded earlier autosave %1	Desament automàtic anterior %1 carregat
 Earlier autosave %1 can't be loaded	No es pot carregar el desament automàtic anterior %1
 Loaded state %1	Estat %1 carregat
 State %1 can't be loaded	No es pot carregar l'estat %1
-Screenshot saved	Captura desada
-Screenshot not saved	No s'ha pogut desar la captura
 Choosing OpenGL in Settings, Video and sound may help.	Triar OpenGL a Configuració, Vídeo i so pot ajudar.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	El controlador gràfic d'aquest ordinador no ofereix OpenGL 3.\nActualitzar-lo pot ajudar.
 Graphics driver crashed\nThe game was reopened	El controlador gràfic ha fallat\nEl joc s'ha tornat a obrir
@@ -421,7 +417,6 @@ By	Per
 For	Per a
 Description	Descripció
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 és més lleuger i estalvia bateria. Els jocs d'aquestes consoles no passen de 60 (alguns arriben a 75), i l'avançament ràpid en mostra 60 com a màxim. La velocitat del joc no canvia mai.
-Resume	Reprèn
 Save	Desar
 Load	Carrega
 Add another	Afegeix-ne un altre

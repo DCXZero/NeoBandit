@@ -33,7 +33,6 @@ Documents	Asiakirjat
 Pictures	Kuvat
 Disk	Asema
 Choose this folder	Valitse tämä kansio
-Save a screenshot	Tallenna kuvakaappaus
 Close the game	Sulje peli
 Disc %1	Levy %1
 The core of %1 has no cheats.	Järjestelmän %1 ytimellä ei ole huijauskoodeja.
@@ -339,7 +338,6 @@ State slot for gamepads	Tilapaikka ohjaimille
 State slot for %1	Tilapaikka: %1
 Show in its folder	Näytä kansiossa
 It's saved first, and continues from here the next time.	Se tallennetaan ensin, ja se jatkuu tästä ensi kerralla.
-Unsaved progress will be lost.	Tallentamaton edistyminen menetetään.
 Close %1?	Suljetaanko %1?
 Getting your saves from Google Drive	Haetaan tallennuksiasi Google Drivesta
 Waiting for Google Drive	Odotetaan Google Drivea
@@ -364,8 +362,6 @@ Loaded earlier autosave %1	Aiempi automaattitallennus %1 ladattu
 Earlier autosave %1 can't be loaded	Aiempaa automaattitallennusta %1 ei voi ladata
 Loaded state %1	Tila %1 ladattu
 State %1 can't be loaded	Tilaa %1 ei voi ladata
-Screenshot saved	Kuvakaappaus tallennettu
-Screenshot not saved	Kuvakaappausta ei voitu tallentaa
 Choosing OpenGL in Settings, Video and sound may help.	OpenGL:n valitseminen kohdassa Asetukset, Kuva ja ääni voi auttaa.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Tämän tietokoneen grafiikka-ajuri ei tue OpenGL 3:a.\nAjurin päivittäminen voi auttaa.
 Graphics driver crashed\nThe game was reopened	Näytönohjaimen ajuri kaatui\nPeli avattiin uudelleen
@@ -421,7 +417,6 @@ By	Tekijä
 For	Kohde
 Description	Kuvaus
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 on kevyempi ja säästää akkua. Näiden konsolien pelit eivät ylitä 60:tä (muutama yltää 75:een), ja pikakelaus näyttää enintään 60. Pelin nopeus ei koskaan muutu.
-Resume	Jatka
 Save	Tallenna
 Load	Lataa
 Add another	Lisää toinen

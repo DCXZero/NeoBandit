@@ -33,7 +33,6 @@ Documents	Tài liệu
 Pictures	Hình ảnh
 Disk	Ổ đĩa
 Choose this folder	Chọn thư mục này
-Save a screenshot	Lưu ảnh chụp màn hình
 Close the game	Đóng trò chơi
 Disc %1	Đĩa %1
 The core of %1 has no cheats.	Lõi của %1 không có mã gian lận.
@@ -339,7 +338,6 @@ State slot for gamepads	Ô trạng thái cho tay cầm
 State slot for %1	Ô trạng thái cho %1
 Show in its folder	Hiện trong thư mục
 It's saved first, and continues from here the next time.	Trò chơi được lưu trước, và lần sau sẽ tiếp tục từ đây.
-Unsaved progress will be lost.	Tiến trình chưa lưu sẽ bị mất.
 Close %1?	Đóng %1?
 Getting your saves from Google Drive	Đang lấy bản lưu của bạn từ Google Drive
 Waiting for Google Drive	Đang chờ Google Drive
@@ -364,8 +362,6 @@ Loaded earlier autosave %1	Đã tải bản tự động lưu trước đó %1
 Earlier autosave %1 can't be loaded	Không tải được bản tự động lưu trước đó %1
 Loaded state %1	Đã tải trạng thái %1
 State %1 can't be loaded	Không tải được trạng thái %1
-Screenshot saved	Đã lưu ảnh chụp màn hình
-Screenshot not saved	Không lưu được ảnh chụp màn hình
 Choosing OpenGL in Settings, Video and sound may help.	Chọn OpenGL trong Cài đặt, Hình ảnh và âm thanh có thể giúp được.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Trình điều khiển đồ họa của máy tính này không có OpenGL 3.\nCập nhật nó có thể giúp được.
 Graphics driver crashed\nThe game was reopened	Trình điều khiển đồ họa gặp sự cố\nĐã mở lại trò chơi
@@ -421,7 +417,6 @@ By	Bởi
 For	Cho
 Description	Mô tả
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 nhẹ hơn và tiết kiệm pin. Trò chơi của các máy này không vượt quá 60 (một số ít đạt 75), và tua nhanh hiển thị tối đa 60. Tốc độ trò chơi không bao giờ thay đổi.
-Resume	Tiếp tục
 Save	Lưu
 Load	Tải
 Add another	Thêm một nút nữa

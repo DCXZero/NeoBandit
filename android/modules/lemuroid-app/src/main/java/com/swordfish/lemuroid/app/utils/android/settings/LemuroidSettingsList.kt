@@ -156,6 +156,7 @@ fun LemuroidSettingsList(
         subtitle = safeSubtitle,
         action = action,
         onLongClick = onLongClick,
+        value = if (choicePage != null && !useSelectedValueAsSubtitle) items.getOrNull(state.value) else null,
         onClick = {
             if (choicePage != null) {
                 choicePage(

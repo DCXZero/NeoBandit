@@ -33,7 +33,6 @@ Documents	文档
 Pictures	图片
 Disk	驱动器
 Choose this folder	选择此文件夹
-Save a screenshot	保存截图
 Close the game	关闭游戏
 Disc %1	光盘 %1
 The core of %1 has no cheats.	%1 的核心没有金手指。
@@ -339,7 +338,6 @@ State slot for gamepads	手柄使用的状态栏位
 State slot for %1	%1 使用的状态栏位
 Show in its folder	在文件夹中显示
 It's saved first, and continues from here the next time.	游戏会先保存，下次从这里继续。
-Unsaved progress will be lost.	未保存的进度会丢失。
 Close %1?	关闭 %1？
 Getting your saves from Google Drive	正在从 Google 云端硬盘获取你的存档
 Waiting for Google Drive	正在等待 Google 云端硬盘
@@ -364,8 +362,6 @@ Loaded earlier autosave %1	较早的自动存档 %1 已读取
 Earlier autosave %1 can't be loaded	无法读取较早的自动存档 %1
 Loaded state %1	状态 %1 已读取
 State %1 can't be loaded	无法读取状态 %1
-Screenshot saved	截图已保存
-Screenshot not saved	无法保存截图
 Choosing OpenGL in Settings, Video and sound may help.	在“设置”的“视频和声音”中选择 OpenGL 可能会有帮助。
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	这台电脑的显卡驱动程序不支持 OpenGL 3。\n更新驱动程序可能会有帮助。
 Graphics driver crashed\nThe game was reopened	显卡驱动程序崩溃\n游戏已重新打开
@@ -421,7 +417,6 @@ By	作者
 For	用于
 Description	说明
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 更轻量，也更省电。这些主机的游戏不超过 60（少数达到 75），快进时最多也只显示 60。游戏速度始终不变。
-Resume	继续
 Save	保存
 Load	载入
 Add another	再添加一个

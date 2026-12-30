@@ -33,7 +33,6 @@ Documents	ドキュメント
 Pictures	ピクチャ
 Disk	ドライブ
 Choose this folder	このフォルダを選択
-Save a screenshot	スクリーンショットを保存
 Close the game	ゲームを終了
 Disc %1	ディスク %1
 The core of %1 has no cheats.	%1 のコアにチートはありません。
@@ -339,7 +338,6 @@ State slot for gamepads	コントローラーの状態スロット
 State slot for %1	%1 の状態スロット
 Show in its folder	フォルダに表示
 It's saved first, and continues from here the next time.	先に保存され、次回はここから続きます。
-Unsaved progress will be lost.	保存していない進行状況は失われます。
 Close %1?	%1 を終了しますか？
 Getting your saves from Google Drive	Google ドライブからセーブを取得中
 Waiting for Google Drive	Google ドライブを待っています
@@ -364,8 +362,6 @@ Loaded earlier autosave %1	以前の自動セーブ %1 をロードしました
 Earlier autosave %1 can't be loaded	以前の自動セーブ %1 をロードできません
 Loaded state %1	状態 %1 をロードしました
 State %1 can't be loaded	状態 %1 をロードできません
-Screenshot saved	スクリーンショットを保存しました
-Screenshot not saved	スクリーンショットを保存できませんでした
 Choosing OpenGL in Settings, Video and sound may help.	設定の映像と音声で OpenGL を選ぶと直ることがあります。
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	このコンピューターのグラフィックドライバーは OpenGL 3 に対応していません。\nドライバーを更新すると直ることがあります。
 Graphics driver crashed\nThe game was reopened	グラフィックドライバーが停止しました\nゲームを開き直しました
@@ -421,7 +417,6 @@ By	作者
 For	対象
 Description	説明
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 は軽く、バッテリーを節約します。これらの機種のゲームは 60 を超えず（一部は 75）、早送りの表示も最大 60 です。ゲームの速度は変わりません。
-Resume	再開
 Save	保存
 Load	読み込み
 Add another	もう1つ追加

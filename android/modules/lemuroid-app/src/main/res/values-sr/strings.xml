@@ -571,4 +571,9 @@
     <string name="notice_disconnected">Прекинута веза: %1$s</string>
     <string name="notice_player">Играч %1$s</string>
     <string name="notice_menu_shortcut">%1$s: Мени</string>
+    <string name="game_menu_resume">Настави</string>
+    <string name="game_menu_screenshot">Сачувај снимак екрана</string>
+    <string name="game_menu_quit_message">Несачувани напредак биће изгубљен.</string>
+    <string name="notice_screenshot_saved">Снимак екрана је сачуван</string>
+    <string name="notice_screenshot_not_saved">Снимак екрана није могао да се сачува</string>
 </resources>

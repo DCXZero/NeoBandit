@@ -487,6 +487,9 @@ abstract class BaseGameActivity : ImmersiveActivity() {
                     baseGameScreenViewModel.loadSlot(data.getIntExtra(GameMenuContract.RESULT_LOAD, 0))
                 }
             }
+            if (data?.getBooleanExtra(GameMenuContract.RESULT_SCREENSHOT, false) == true) {
+                baseGameScreenViewModel.saveScreenshot()
+            }
             if (data?.getBooleanExtra(GameMenuContract.RESULT_QUIT, false) == true) {
                 baseGameScreenViewModel.requestFinish()
             }

@@ -571,4 +571,9 @@
     <string name="notice_disconnected">Odpojeno: %1$s</string>
     <string name="notice_player">Hráč %1$s</string>
     <string name="notice_menu_shortcut">%1$s: Nabídka</string>
+    <string name="game_menu_resume">Pokračovat</string>
+    <string name="game_menu_screenshot">Uložit snímek obrazovky</string>
+    <string name="game_menu_quit_message">Neuložený postup bude ztracen.</string>
+    <string name="notice_screenshot_saved">Snímek obrazovky uložen</string>
+    <string name="notice_screenshot_not_saved">Snímek obrazovky se nepodařilo uložit</string>
 </resources>

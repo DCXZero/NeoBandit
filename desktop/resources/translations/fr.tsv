@@ -33,7 +33,6 @@ Documents	Documents
 Pictures	Images
 Disk	Disque
 Choose this folder	Choisir ce dossier
-Save a screenshot	Enregistrer une capture
 Close the game	Fermer le jeu
 Disc %1	Disque %1
 The core of %1 has no cheats.	Le cœur de %1 n'a pas de codes de triche.
@@ -339,7 +338,6 @@ State slot for gamepads	Emplacement d'état pour les manettes
 State slot for %1	Emplacement d'état pour %1
 Show in its folder	Afficher dans son dossier
 It's saved first, and continues from here the next time.	Il est d'abord sauvegardé, et reprendra d'ici la prochaine fois.
-Unsaved progress will be lost.	La progression non sauvegardée sera perdue.
 Close %1?	Fermer %1 ?
 Getting your saves from Google Drive	Récupération de vos sauvegardes depuis Google Drive
 Waiting for Google Drive	En attente de Google Drive
@@ -364,8 +362,6 @@ Loaded earlier autosave %1	Sauvegarde auto précédente %1 chargée
 Earlier autosave %1 can't be loaded	La sauvegarde auto précédente %1 ne peut pas être chargée
 Loaded state %1	État %1 chargé
 State %1 can't be loaded	L'état %1 ne peut pas être chargé
-Screenshot saved	Capture enregistrée
-Screenshot not saved	La capture n'a pas pu être enregistrée
 Choosing OpenGL in Settings, Video and sound may help.	Choisir OpenGL dans Paramètres, Vidéo et son peut aider.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Le pilote graphique de cet ordinateur ne propose pas OpenGL 3.\nLe mettre à jour peut aider.
 Graphics driver crashed\nThe game was reopened	Le pilote graphique a planté\nLe jeu a été rouvert
@@ -421,7 +417,6 @@ By	Par
 For	Pour
 Description	Description
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 est plus léger et économise la batterie. Les jeux de ces consoles ne dépassent pas 60 (quelques-uns atteignent 75), et l'avance rapide en affiche 60 au maximum. La vitesse du jeu ne change jamais.
-Resume	Reprendre
 Save	Sauvegarder
 Load	Charger
 Add another	En ajouter un autre

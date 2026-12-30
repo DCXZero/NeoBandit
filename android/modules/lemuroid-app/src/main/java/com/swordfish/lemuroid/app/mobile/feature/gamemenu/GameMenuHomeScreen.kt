@@ -1,5 +1,6 @@
 package com.swordfish.lemuroid.app.mobile.feature.gamemenu
 
+import android.content.Context
 import android.content.Intent
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,10 +15,12 @@ import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.BatterySaver
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Code
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.ScreenRotation
 import androidx.compose.material.icons.filled.Sensors
 import androidx.compose.material.icons.filled.SmartButton
 import androidx.compose.material.icons.filled.Speed
+import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
@@ -79,8 +82,70 @@ fun GameMenuHomeScreen(
     onSetting: KFunction1<Intent.() -> Unit, Unit>,
 ) {
     Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-        // NeoBandit: grouped as the game (save, load, disk, restart, quit), picture and sound, the
-        // controls, then cheats and the core's own settings.
+        // NeoBandit: the order of every version's in-game menu: the game (resume, restart, close, states, disc,
+        // cheats, fast-forward, screenshot), picture and sound, then the controls and the core's own settings.
+        val context = LocalContext.current
+        val isTV = rememberIsTV()
+        LemuroidSettingsMenuLink(
+            title = { Text(text = stringResource(id = R.string.game_menu_resume)) },
+            icon = {
+                Icon(
+                    imageVector = Icons.Filled.PlayArrow,
+                    contentDescription = stringResource(id = R.string.game_menu_resume),
+                )
+            },
+            onClick = { onResult { } },
+        )
+
+        var confirmRestart by remember { mutableStateOf(false) }
+        LemuroidSettingsMenuLink(
+            title = { Text(text = stringResource(id = R.string.game_menu_restart)) },
+            icon = {
+                Icon(
+                    painterResource(R.drawable.ic_menu_restart),
+                    contentDescription = stringResource(id = R.string.game_menu_restart),
+                )
+            },
+            onClick = { confirmRestart = true },
+        )
+        if (confirmRestart) {
+            LosingProgressDialog(
+                title = R.string.game_menu_restart,
+                message = R.string.game_menu_restart_message,
+                onDismiss = { confirmRestart = false },
+                onConfirm = {
+                    confirmRestart = false
+                    onResult { putExtra(GameMenuContract.RESULT_RESET, true) }
+                },
+            )
+        }
+
+        // Asked only where closing loses what isn't saved.
+        val keepsPlace = gameMenuRequest.coreConfig.statesSupported && remember { autosaves(context) }
+        val quit = { onResult { putExtra(GameMenuContract.RESULT_QUIT, true) } }
+        var confirmQuit by remember { mutableStateOf(false) }
+        LemuroidSettingsMenuLink(
+            title = { Text(text = stringResource(id = R.string.game_menu_quit)) },
+            icon = {
+                Icon(
+                    painterResource(R.drawable.ic_menu_quit),
+                    contentDescription = stringResource(id = R.string.game_menu_quit),
+                )
+            },
+            onClick = { if (keepsPlace) quit() else confirmQuit = true },
+        )
+        if (confirmQuit) {
+            LosingProgressDialog(
+                title = R.string.game_menu_quit,
+                message = R.string.game_menu_quit_message,
+                onDismiss = { confirmQuit = false },
+                onConfirm = {
+                    confirmQuit = false
+                    quit()
+                },
+            )
+        }
+
         if (gameMenuRequest.coreConfig.statesSupported) {
             LemuroidSettingsMenuLink(
                 title = { Text(text = stringResource(id = R.string.game_menu_save)) },
@@ -123,38 +188,36 @@ fun GameMenuHomeScreen(
             )
         }
 
-        var confirmRestart by remember { mutableStateOf(false) }
-        LemuroidSettingsMenuLink(
-            title = { Text(text = stringResource(id = R.string.game_menu_restart)) },
-            icon = {
-                Icon(
-                    painterResource(R.drawable.ic_menu_restart),
-                    contentDescription = stringResource(id = R.string.game_menu_restart),
-                )
-            },
-            onClick = { confirmRestart = true },
-        )
-        if (confirmRestart) {
-            RestartDialog(
-                onDismiss = { confirmRestart = false },
-                onConfirm = {
-                    confirmRestart = false
-                    onResult { putExtra(GameMenuContract.RESULT_RESET, true) }
+        val coreID = gameMenuRequest.coreConfig.coreID
+        val showCheats = CheatStore.supports(coreID) || FbneoCheats.supports(coreID)
+        // FBNeo games without a cheat file: the row stays, greyed, saying so.
+        val noCheats = FbneoCheats.supports(coreID) && FbneoCheatSession.options().isEmpty()
+        if (showCheats) {
+            LemuroidSettingsMenuLink(
+                enabled = !noCheats,
+                title = { Text(text = stringResource(id = R.string.game_menu_cheats)) },
+                subtitle = if (noCheats) ({ Text(text = stringResource(id = R.string.cheats_none_short)) }) else null,
+                icon = {
+                    Icon(
+                        imageVector = Icons.Filled.Code,
+                        contentDescription = stringResource(id = R.string.game_menu_cheats),
+                    )
                 },
+                onClick = { navController.navigateToRoute(GameMenuRoute.CHEATS) },
             )
         }
 
+        if (gameMenuRequest.fastForwardSupported) FastForwardItems(gameMenuRequest, onSetting)
+
         LemuroidSettingsMenuLink(
-            title = { Text(text = stringResource(id = R.string.game_menu_quit)) },
+            title = { Text(text = stringResource(id = R.string.game_menu_screenshot)) },
             icon = {
                 Icon(
-                    painterResource(R.drawable.ic_menu_quit),
-                    contentDescription = stringResource(id = R.string.game_menu_quit),
+                    painterResource(R.drawable.ic_menu_camera),
+                    contentDescription = stringResource(id = R.string.game_menu_screenshot),
                 )
             },
-            onClick = {
-                onResult { putExtra(GameMenuContract.RESULT_QUIT, true) }
-            },
+            onClick = { onResult { putExtra(GameMenuContract.RESULT_SCREENSHOT, true) } },
         )
 
         MenuGroupDivider()
@@ -169,12 +232,21 @@ fun GameMenuHomeScreen(
                     contentDescription = stringResource(id = R.string.display_filter),
                 )
             },
+            value = currentVideoFilterName(gameMenuRequest.game.systemId),
             onClick = { navController.navigateToRoute(GameMenuRoute.VIDEO_FILTER) },
         )
 
         // NeoBandit: Volume opens a dialog with the volume (the same setting as in Settings) and Mute.
         var showVolumeDialog by remember { mutableStateOf(false) }
         var audioEnabled by remember { mutableStateOf(gameMenuRequest.audioEnabled) }
+        val volumeKey = stringResource(R.string.pref_key_game_volume)
+        // Read again when the dialog closes.
+        val volume =
+            remember(showVolumeDialog) {
+                SharedPreferencesHelper
+                    .getSharedPreferences(context)
+                    .getInt(volumeKey, SettingsManager.DEFAULT_GAME_VOLUME)
+            }
         LemuroidSettingsMenuLink(
             title = { Text(text = stringResource(id = R.string.settings_title_volume)) },
             icon = {
@@ -183,6 +255,12 @@ fun GameMenuHomeScreen(
                     contentDescription = stringResource(id = R.string.settings_title_volume),
                 )
             },
+            value =
+                if (audioEnabled) {
+                    stringResource(R.string.settings_description_fast_forward_volume, volume * 10)
+                } else {
+                    stringResource(R.string.game_menu_mute_audio)
+                },
             onClick = { showVolumeDialog = true },
         )
         if (showVolumeDialog) {
@@ -197,11 +275,9 @@ fun GameMenuHomeScreen(
         }
 
         // NeoBandit: TVs don't rotate and have no touch controls or tilt sensor.
-        val isTV = rememberIsTV()
         if (!isTV) OrientationItem(onSetting)
 
         // NeoBandit: FPS counter and 30 fps mode.
-        val frameRateContext = LocalContext.current
         // FPS overlay: Off, FPS or Detailed (the same setting as in Settings > Video and sound).
         FramerateModeItem(onSetting)
 
@@ -220,13 +296,13 @@ fun GameMenuHomeScreen(
                     remember {
                         SharedPreferencesHelper
                             .getSharedPreferences(
-                                frameRateContext,
+                                context,
                             ).getBoolean(halfFrameRateKey, false)
                     },
                 ),
             onCheckedChange = { enabled ->
                 SharedPreferencesHelper
-                    .getSharedPreferences(frameRateContext)
+                    .getSharedPreferences(context)
                     .edit()
                     .putBoolean(halfFrameRateKey, enabled)
                     .apply()
@@ -234,34 +310,23 @@ fun GameMenuHomeScreen(
             },
         )
 
-        // NeoBandit: controls: fast-forward (on/off, its on-screen button on phones, speed), then on
-        // phones the turbo button for this console, editing the touch controls and tilt.
-        if (gameMenuRequest.fastForwardSupported || !isTV) MenuGroupDivider()
-        if (gameMenuRequest.fastForwardSupported) FastForwardItems(gameMenuRequest, isTV, onSetting)
-        if (!isTV) TouchControlsItems(gameMenuRequest, onResult, onSetting)
-
-        // NeoBandit: the last group: cheats (for cores that apply them), then the core's settings.
-        val coreID = gameMenuRequest.coreConfig.coreID
-        val showCheats = CheatStore.supports(coreID) || FbneoCheats.supports(coreID)
-        // FBNeo games without a cheat file: the row stays, greyed, saying so.
-        val noCheats = FbneoCheats.supports(coreID) && FbneoCheatSession.options().isEmpty()
-        val showCoreSettings =
-            gameMenuRequest.advancedCoreOptions.isNotEmpty() || gameMenuRequest.coreOptions.isNotEmpty()
-        if (showCheats || showCoreSettings) MenuGroupDivider()
-        if (showCheats) {
+        MenuGroupDivider()
+        if (isTV) {
             LemuroidSettingsMenuLink(
-                enabled = !noCheats,
-                title = { Text(text = stringResource(id = R.string.game_menu_cheats)) },
-                subtitle = if (noCheats) ({ Text(text = stringResource(id = R.string.cheats_none_short)) }) else null,
+                title = { Text(text = stringResource(id = R.string.settings_title_gamepad_settings)) },
                 icon = {
                     Icon(
-                        imageVector = Icons.Filled.Code,
-                        contentDescription = stringResource(id = R.string.game_menu_cheats),
+                        imageVector = Icons.Filled.SportsEsports,
+                        contentDescription = stringResource(id = R.string.settings_title_gamepad_settings),
                     )
                 },
-                onClick = { navController.navigateToRoute(GameMenuRoute.CHEATS) },
+                onClick = { navController.navigateToRoute(GameMenuRoute.CONTROLLERS) },
             )
+        } else {
+            TouchControlsItems(gameMenuRequest, onResult, onSetting)
         }
+        val showCoreSettings =
+            gameMenuRequest.advancedCoreOptions.isNotEmpty() || gameMenuRequest.coreOptions.isNotEmpty()
         if (showCoreSettings) {
             LemuroidSettingsMenuLink(
                 title = { Text(text = stringResource(id = R.string.settings_title_core_settings)) },
@@ -359,7 +424,6 @@ private fun OrientationItem(onSetting: KFunction1<Intent.() -> Unit, Unit>) {
     LemuroidSettingsList(
         title = { Text(text = stringResource(id = R.string.game_menu_orientation)) },
         items = stringListResource(R.array.pref_key_game_orientation_display_names),
-        // NeoBandit: no value under/next to the title, which doesn't fit the one-line menu row.
         useSelectedValueAsSubtitle = false,
         icon = {
             Icon(
@@ -379,17 +443,12 @@ private fun OrientationItem(onSetting: KFunction1<Intent.() -> Unit, Unit>) {
     )
 }
 
-/**
- * NeoBandit: fast-forward on/off, the on-screen fast-forward button for this console (phones; TVs have
- * no touch controls) and the speed (the same setting as in Settings), used whenever fast-forward is on.
- */
+/** NeoBandit: fast-forward on/off and its speed (the same setting as in Settings), used whenever it is on. */
 @Composable
 private fun FastForwardItems(
     gameMenuRequest: GameMenuActivity.GameMenuRequest,
-    isTV: Boolean,
     onSetting: KFunction1<Intent.() -> Unit, Unit>,
 ) {
-    val context = LocalContext.current
     LemuroidSettingsSwitch(
         title = { Text(text = stringResource(id = R.string.game_menu_fast_forward)) },
         icon = {
@@ -420,20 +479,9 @@ private fun FastForwardItems(
         // Saved by the list; the game picks the new speed up when the menu closes.
         onItemSelected = { _, _ -> },
     )
-
-    if (!isTV) {
-        val systemId = gameMenuRequest.game.systemId
-        // The same per-console choice as Settings > Controls > Fast-forward and turbo touch buttons.
-        ButtonShownSwitch(
-            title = R.string.settings_title_fast_forward_button,
-            icon = rememberVectorPainter(Icons.Filled.SmartButton),
-            shown = remember { SettingsManager.fastForwardButtonShown(context, systemId) },
-            key = SettingsManager.fastForwardButtonSystemKey(context, systemId),
-        ) { onSetting { putExtra(GameMenuContract.RESULT_FAST_FORWARD_BUTTON_CHANGED, true) } }
-    }
 }
 
-/** NeoBandit: the turbo button for this console, editing the touch controls and tilt (phones). */
+/** NeoBandit: the fast-forward and turbo buttons for this console, editing the touch controls and tilt (phones). */
 @Composable
 private fun TouchControlsItems(
     gameMenuRequest: GameMenuActivity.GameMenuRequest,
@@ -442,7 +490,15 @@ private fun TouchControlsItems(
 ) {
     val context = LocalContext.current
     val systemId = gameMenuRequest.game.systemId
-    // The same per-console choice as Settings > Controls > Fast-forward and turbo touch buttons.
+    // The same per-console choices as Settings > Controls > Fast-forward and turbo touch buttons.
+    if (gameMenuRequest.fastForwardSupported) {
+        ButtonShownSwitch(
+            title = R.string.settings_title_fast_forward_button,
+            icon = rememberVectorPainter(Icons.Filled.SmartButton),
+            shown = remember { SettingsManager.fastForwardButtonShown(context, systemId) },
+            key = SettingsManager.fastForwardButtonSystemKey(context, systemId),
+        ) { onSetting { putExtra(GameMenuContract.RESULT_FAST_FORWARD_BUTTON_CHANGED, true) } }
+    }
     ButtonShownSwitch(
         title = R.string.settings_title_turbo_button,
         icon = rememberVectorPainter(Icons.Filled.Bolt),
@@ -622,21 +678,29 @@ internal fun framerateModeNames() =
         stringResource(R.string.framerate_mode_detailed),
     )
 
-/** NeoBandit: restarting loses what isn't saved. */
+/** NeoBandit: before restarting or closing a game, which loses what isn't saved. */
 @Composable
-private fun RestartDialog(
+private fun LosingProgressDialog(
+    title: Int,
+    message: Int,
     onDismiss: () -> Unit,
     onConfirm: () -> Unit,
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(text = stringResource(R.string.game_menu_restart)) },
-        text = { WarningBox(text = stringResource(R.string.game_menu_restart_message)) },
+        title = { Text(text = stringResource(title)) },
+        text = { WarningBox(text = stringResource(message)) },
         confirmButton = {
-            TextButton(onClick = onConfirm) { Text(text = stringResource(R.string.game_menu_restart)) }
+            TextButton(onClick = onConfirm) { Text(text = stringResource(title)) }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.cancel)) }
         },
     )
 }
+
+/** Whether closing the game saves its place (Settings > Games > Autosave on exit). */
+private fun autosaves(context: Context): Boolean =
+    SharedPreferencesHelper
+        .getSharedPreferences(context)
+        .getBoolean(context.getString(R.string.pref_key_autosave), true)

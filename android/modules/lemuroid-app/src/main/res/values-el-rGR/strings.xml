@@ -570,4 +570,9 @@
     <string name="notice_disconnected">Αποσυνδέθηκε: %1$s</string>
     <string name="notice_player">Παίκτης %1$s</string>
     <string name="notice_menu_shortcut">%1$s: Μενού</string>
+    <string name="game_menu_resume">Συνέχεια</string>
+    <string name="game_menu_screenshot">Αποθήκευση στιγμιότυπου</string>
+    <string name="game_menu_quit_message">Η μη αποθηκευμένη πρόοδος θα χαθεί.</string>
+    <string name="notice_screenshot_saved">Το στιγμιότυπο αποθηκεύτηκε</string>
+    <string name="notice_screenshot_not_saved">Δεν ήταν δυνατή η αποθήκευση του στιγμιότυπου</string>
 </resources>

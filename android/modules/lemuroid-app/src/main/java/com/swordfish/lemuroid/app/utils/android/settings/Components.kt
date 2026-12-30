@@ -58,8 +58,10 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.LayoutDirection
@@ -220,6 +222,8 @@ fun LemuroidSettingsMenuLink(
     subtitle: (@Composable () -> Unit)? = null,
     action: (@Composable () -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
+    /** In the in-game menu: what it's set to now, on the right if it fits there next to the whole title. */
+    value: String? = null,
     onClick: () -> Unit,
 ) {
     val compactHeight = LocalCompactSettingsRowHeight.current
@@ -234,7 +238,7 @@ fun LemuroidSettingsMenuLink(
                     .combinedClickable(enabled = enabled, onLongClick = onLongClick, onClick = onClick),
             colors = lemuroidSettingsColor(enabled),
             leadingContent = icon,
-            headlineContent = title,
+            headlineContent = { if (value == null) title() else TitleAndValue(title, value) },
             trailingContent =
                 trailing?.let { content ->
                     {
@@ -600,4 +604,37 @@ private val SLIDER_THUMB_SIZE = 18.dp
 private val SLIDER_TRACK_HEIGHT = 4.dp
 private val CARD_EDGE_PADDING = 6.dp
 private val ROW_VERTICAL_PADDING = 10.dp
+
+/** [title], and [value] at the end of the line only if both fit in it whole. */
+@Composable
+private fun TitleAndValue(
+    title: @Composable () -> Unit,
+    value: String,
+) {
+    Layout(
+        content = {
+            Box { title() }
+            Text(
+                text = value,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+            )
+        },
+    ) { (titleRow, valueText), constraints ->
+        val gap = TITLE_VALUE_GAP.roundToPx()
+        val valueWidth = valueText.maxIntrinsicWidth(constraints.maxHeight)
+        val fits = titleRow.maxIntrinsicWidth(constraints.maxHeight) + gap + valueWidth <= constraints.maxWidth
+        val placedTitle = titleRow.measure(constraints.copy(minWidth = 0, minHeight = 0))
+        val placedValue = if (fits) valueText.measure(Constraints()) else null
+        val width = if (constraints.hasBoundedWidth) constraints.maxWidth else placedTitle.width + gap + valueWidth
+        val height = maxOf(placedTitle.height, placedValue?.height ?: 0, constraints.minHeight)
+        layout(width, height) {
+            placedTitle.placeRelative(0, (height - placedTitle.height) / 2)
+            placedValue?.placeRelative(width - placedValue.width, (height - placedValue.height) / 2)
+        }
+    }
+}
+
+private val TITLE_VALUE_GAP = 12.dp
 private val COMPACT_VALUE_MAX_WIDTH = 160.dp

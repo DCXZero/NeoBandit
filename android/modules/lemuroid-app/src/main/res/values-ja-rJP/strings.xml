@@ -571,4 +571,9 @@
     <string name="notice_disconnected">%1$s の接続が切れました</string>
     <string name="notice_player">プレイヤー %1$s</string>
     <string name="notice_menu_shortcut">%1$s: メニュー</string>
+    <string name="game_menu_resume">再開</string>
+    <string name="game_menu_screenshot">スクリーンショットを保存</string>
+    <string name="game_menu_quit_message">保存していない進行状況は失われます。</string>
+    <string name="notice_screenshot_saved">スクリーンショットを保存しました</string>
+    <string name="notice_screenshot_not_saved">スクリーンショットを保存できませんでした</string>
 </resources>

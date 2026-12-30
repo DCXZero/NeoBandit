@@ -620,4 +620,9 @@
     <string name="notice_disconnected">%1$s disconnected</string>
     <string name="notice_player">Player %1$s</string>
     <string name="notice_menu_shortcut">%1$s: Menu</string>
+    <string name="game_menu_resume">Resume</string>
+    <string name="game_menu_screenshot">Save a screenshot</string>
+    <string name="game_menu_quit_message">Unsaved progress will be lost.</string>
+    <string name="notice_screenshot_saved">Screenshot saved</string>
+    <string name="notice_screenshot_not_saved">Screenshot not saved</string>
 </resources>

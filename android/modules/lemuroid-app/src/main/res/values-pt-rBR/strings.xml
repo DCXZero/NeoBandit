@@ -571,4 +571,9 @@
     <string name="notice_disconnected">%1$s desconectado</string>
     <string name="notice_player">Jogador %1$s</string>
     <string name="notice_menu_shortcut">%1$s: Menu</string>
+    <string name="game_menu_resume">Continuar</string>
+    <string name="game_menu_screenshot">Salvar uma captura</string>
+    <string name="game_menu_quit_message">O progresso não salvo será perdido.</string>
+    <string name="notice_screenshot_saved">Captura salva</string>
+    <string name="notice_screenshot_not_saved">A captura não pôde ser salva</string>
 </resources>

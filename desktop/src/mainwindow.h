@@ -266,6 +266,8 @@ private:
     QToolBar* toolbar = nullptr;
     /** Its buttons for the library, and for a game. */
     QList<QAction*> gameButtons;
+    /** Of states, in the menu and the toolbar. */
+    QList<QAction*> stateActions;
     /** For games with several. */
     QAction* discButton = nullptr;
     QAction* continueButton = nullptr;
@@ -306,6 +308,8 @@ private:
     QActionGroup* filterActions = nullptr;
     QActionGroup* qualityActions = nullptr;
     QActionGroup* fpsActions = nullptr;
+    QMenu* speedMenu = nullptr;
+    QActionGroup* speedActions = nullptr;
     QMenu* qualityMenu = nullptr;
     QMenu* filterMenu = nullptr;
     QMenu* recentMenu = nullptr;

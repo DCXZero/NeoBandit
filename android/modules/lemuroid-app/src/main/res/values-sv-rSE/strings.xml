@@ -570,4 +570,9 @@
     <string name="notice_disconnected">%1$s frånkopplad</string>
     <string name="notice_player">Spelare %1$s</string>
     <string name="notice_menu_shortcut">%1$s: Meny</string>
+    <string name="game_menu_resume">Återuppta</string>
+    <string name="game_menu_screenshot">Spara en skärmbild</string>
+    <string name="game_menu_quit_message">Osparade framsteg går förlorade.</string>
+    <string name="notice_screenshot_saved">Skärmbild sparad</string>
+    <string name="notice_screenshot_not_saved">Skärmbilden kunde inte sparas</string>
 </resources>

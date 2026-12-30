@@ -70,6 +70,8 @@ import com.swordfish.lemuroid.app.mobile.feature.gamemenu.states.GameMenuStatesV
 import com.swordfish.lemuroid.app.mobile.feature.main.SCREEN_FADE_MS
 import com.swordfish.lemuroid.app.mobile.feature.main.tintedBackground
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
+import com.swordfish.lemuroid.app.mobile.feature.settings.inputdevices.InputDevicesSettingsScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.inputdevices.InputDevicesSettingsViewModel
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberIsTV
 import com.swordfish.lemuroid.app.shared.GameMenuContract
@@ -334,6 +336,18 @@ class GameMenuActivity : RetrogradeComponentActivity() {
                                 onStateClicked = {
                                     onResult { putExtra(GameMenuContract.RESULT_LOAD, it) }
                                 },
+                            )
+                        }
+                        composable(GameMenuRoute.CONTROLLERS) {
+                            InputDevicesSettingsScreen(
+                                viewModel =
+                                    viewModel(
+                                        factory =
+                                            InputDevicesSettingsViewModel.Factory(
+                                                applicationContext,
+                                                inputDeviceManager,
+                                            ),
+                                    ),
                             )
                         }
                         composable(GameMenuRoute.OPTIONS) {

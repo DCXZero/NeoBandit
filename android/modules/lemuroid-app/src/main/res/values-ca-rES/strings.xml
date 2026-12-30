@@ -557,4 +557,9 @@
     <string name="notice_disconnected">%1$s desconnectat</string>
     <string name="notice_player">Jugador %1$s</string>
     <string name="notice_menu_shortcut">%1$s: Menú</string>
+    <string name="game_menu_resume">Reprèn</string>
+    <string name="game_menu_screenshot">Desa una captura</string>
+    <string name="game_menu_quit_message">Es perdrà el progrés no desat.</string>
+    <string name="notice_screenshot_saved">Captura desada</string>
+    <string name="notice_screenshot_not_saved">No s\'ha pogut desar la captura</string>
 </resources>

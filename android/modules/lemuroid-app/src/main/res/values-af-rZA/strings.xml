@@ -556,4 +556,9 @@
     <string name="notice_disconnected">%1$s ontkoppel</string>
     <string name="notice_player">Speler %1$s</string>
     <string name="notice_menu_shortcut">%1$s: Kieslys</string>
+    <string name="game_menu_resume">Hervat</string>
+    <string name="game_menu_screenshot">Stoor \'n skermskoot</string>
+    <string name="game_menu_quit_message">Ongestoorde vordering gaan verlore.</string>
+    <string name="notice_screenshot_saved">Skermskoot gestoor</string>
+    <string name="notice_screenshot_not_saved">Die skermskoot kon nie gestoor word nie</string>
 </resources>

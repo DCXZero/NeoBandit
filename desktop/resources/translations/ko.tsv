@@ -33,7 +33,6 @@ Documents	문서
 Pictures	사진
 Disk	드라이브
 Choose this folder	이 폴더 선택
-Save a screenshot	스크린샷 저장
 Close the game	게임 닫기
 Disc %1	디스크 %1
 The core of %1 has no cheats.	%1 코어에는 치트가 없습니다.
@@ -339,7 +338,6 @@ State slot for gamepads	컨트롤러용 상태 슬롯
 State slot for %1	%1용 상태 슬롯
 Show in its folder	폴더에서 보기
 It's saved first, and continues from here the next time.	먼저 저장되며, 다음에 여기서 이어집니다.
-Unsaved progress will be lost.	저장하지 않은 진행 상황은 사라집니다.
 Close %1?	%1을(를) 닫을까요?
 Getting your saves from Google Drive	Google Drive에서 세이브를 가져오는 중
 Waiting for Google Drive	Google Drive를 기다리는 중
@@ -364,8 +362,6 @@ Loaded earlier autosave %1	이전 자동 저장 %1 불러옴
 Earlier autosave %1 can't be loaded	이전 자동 저장 %1을(를) 불러올 수 없음
 Loaded state %1	상태 %1 불러옴
 State %1 can't be loaded	상태 %1을(를) 불러올 수 없음
-Screenshot saved	스크린샷 저장됨
-Screenshot not saved	스크린샷을 저장하지 못했습니다
 Choosing OpenGL in Settings, Video and sound may help.	설정의 화면 및 소리에서 OpenGL을 선택하면 도움이 될 수 있습니다.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	이 컴퓨터의 그래픽 드라이버는 OpenGL 3을 지원하지 않습니다.\n드라이버를 업데이트하면 도움이 될 수 있습니다.
 Graphics driver crashed\nThe game was reopened	그래픽 드라이버가 중단됨\n게임을 다시 열었습니다
@@ -421,7 +417,6 @@ By	제작
 For	대상
 Description	설명
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30은 더 가볍고 배터리를 아낍니다. 이 기종들의 게임은 60을 넘지 않으며(일부는 75), 빨리 감기도 최대 60으로 표시됩니다. 게임 속도는 바뀌지 않습니다.
-Resume	계속하기
 Save	저장
 Load	불러오기
 Add another	하나 더 추가

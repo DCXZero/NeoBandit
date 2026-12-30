@@ -21,42 +21,41 @@ suspend fun GLSurfaceView.takeScreenshot(
         }.getOrNull()
     }
 
-private suspend fun GLSurfaceView.takeScreenshot(maxResolution: Int): Bitmap? =
-    suspendCoroutine { cont ->
-        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.N) {
-            cont.resume(null)
-            return@suspendCoroutine
-        }
+/** NeoBandit: what's on the view, as large as it is. */
+suspend fun GLSurfaceView.takeFullScreenshot(retries: Int = 1): Bitmap? =
+    withContext(Dispatchers.Main) {
+        runCatchingWithRetry(retries) { copyPixels(width, height) }.getOrNull()
+    }
 
+private suspend fun GLSurfaceView.takeScreenshot(maxResolution: Int): Bitmap {
+    val outputScaling = maxResolution / maxOf(width, height).toFloat()
+    val inputScaling = outputScaling * 2
+    val input = copyPixels((width * inputScaling).roundToInt(), (height * inputScaling).roundToInt())
+    // This rescaling limits the artifacts introduced by shaders.
+    return Bitmap.createScaledBitmap(
+        input,
+        (width * outputScaling).roundToInt(),
+        (height * outputScaling).roundToInt(),
+        true,
+    )
+}
+
+private suspend fun GLSurfaceView.copyPixels(
+    toWidth: Int,
+    toHeight: Int,
+): Bitmap =
+    suspendCoroutine { cont ->
         queueEvent {
             try {
-                val outputScaling = maxResolution / maxOf(width, height).toFloat()
-                val inputScaling = outputScaling * 2
-
-                val inputBitmap =
-                    Bitmap.createBitmap(
-                        (width * inputScaling).roundToInt(),
-                        (height * inputScaling).roundToInt(),
-                        Bitmap.Config.ARGB_8888,
-                    )
-
+                val bitmap = Bitmap.createBitmap(toWidth, toHeight, Bitmap.Config.ARGB_8888)
                 val onCompleted = { result: Int ->
                     if (result == PixelCopy.SUCCESS) {
-                        // This rescaling limits the artifacts introduced by shaders.
-                        val outputBitmap =
-                            Bitmap.createScaledBitmap(
-                                inputBitmap,
-                                (width * outputScaling).roundToInt(),
-                                (height * outputScaling).roundToInt(),
-                                true,
-                            )
-
-                        cont.resume(outputBitmap)
+                        cont.resume(bitmap)
                     } else {
                         cont.resumeWithException(RuntimeException("Cannot take screenshot. Error code: $result"))
                     }
                 }
-                PixelCopy.request(this, inputBitmap, onCompleted, handler)
+                PixelCopy.request(this, bitmap, onCompleted, handler)
             } catch (e: Exception) {
                 cont.resumeWithException(e)
             }

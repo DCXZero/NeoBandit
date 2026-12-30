@@ -33,7 +33,6 @@ Documents	Belgeler
 Pictures	Resimler
 Disk	Sürücü
 Choose this folder	Bu klasörü seç
-Save a screenshot	Ekran görüntüsü kaydet
 Close the game	Oyunu kapat
 Disc %1	Disk %1
 The core of %1 has no cheats.	%1 çekirdeğinde hile yok.
@@ -339,7 +338,6 @@ State slot for gamepads	Oyun kolları için durum yuvası
 State slot for %1	%1 için durum yuvası
 Show in its folder	Klasöründe göster
 It's saved first, and continues from here the next time.	Önce kaydedilir ve bir dahaki sefere buradan devam eder.
-Unsaved progress will be lost.	Kaydedilmemiş ilerleme kaybolur.
 Close %1?	%1 kapatılsın mı?
 Getting your saves from Google Drive	Kayıtların Google Drive'dan alınıyor
 Waiting for Google Drive	Google Drive bekleniyor
@@ -364,8 +362,6 @@ Loaded earlier autosave %1	Önceki otomatik kayıt %1 yüklendi
 Earlier autosave %1 can't be loaded	Önceki otomatik kayıt %1 yüklenemiyor
 Loaded state %1	Durum %1 yüklendi
 State %1 can't be loaded	Durum %1 yüklenemiyor
-Screenshot saved	Ekran görüntüsü kaydedildi
-Screenshot not saved	Ekran görüntüsü kaydedilemedi
 Choosing OpenGL in Settings, Video and sound may help.	Ayarlar, Görüntü ve ses bölümünden OpenGL'i seçmek işe yarayabilir.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Bu bilgisayarın grafik sürücüsünde OpenGL 3 yok.\nSürücüyü güncellemek işe yarayabilir.
 Graphics driver crashed\nThe game was reopened	Grafik sürücüsü çöktü\nOyun yeniden açıldı
@@ -421,7 +417,6 @@ By	Yapan
 For	Şunun için
 Description	Açıklama
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 daha hafiftir ve pilden tasarruf eder. Bu konsolların oyunları 60'ı geçmez (birkaçı 75'e ulaşır), hızlı ileri de en fazla 60 gösterir. Oyunun hızı asla değişmez.
-Resume	Devam Et
 Save	Kaydet
 Load	Yükle
 Add another	Bir tane daha ekle

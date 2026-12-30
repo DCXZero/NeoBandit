@@ -33,7 +33,6 @@ Documents	Έγγραφα
 Pictures	Εικόνες
 Disk	Μονάδα δίσκου
 Choose this folder	Επιλογή αυτού του φακέλου
-Save a screenshot	Αποθήκευση στιγμιότυπου
 Close the game	Κλείσιμο του παιχνιδιού
 Disc %1	Δίσκος %1
 The core of %1 has no cheats.	Ο πυρήνας του %1 δεν έχει κωδικούς.
@@ -339,7 +338,6 @@ State slot for gamepads	Θέση κατάστασης για χειριστήρ�
 State slot for %1	Θέση κατάστασης για %1
 Show in its folder	Εμφάνιση στον φάκελό του
 It's saved first, and continues from here the next time.	Αποθηκεύεται πρώτα, και την επόμενη φορά συνεχίζει από εδώ.
-Unsaved progress will be lost.	Η μη αποθηκευμένη πρόοδος θα χαθεί.
 Close %1?	Κλείσιμο του %1;
 Getting your saves from Google Drive	Λήψη των αποθηκεύσεών σας από το Google Drive
 Waiting for Google Drive	Αναμονή για το Google Drive
@@ -364,8 +362,6 @@ Loaded earlier autosave %1	Η προηγούμενη αυτόματη αποθή
 Earlier autosave %1 can't be loaded	Η προηγούμενη αυτόματη αποθήκευση %1 δεν μπορεί να φορτωθεί
 Loaded state %1	Η κατάσταση %1 φορτώθηκε
 State %1 can't be loaded	Η κατάσταση %1 δεν μπορεί να φορτωθεί
-Screenshot saved	Το στιγμιότυπο αποθηκεύτηκε
-Screenshot not saved	Δεν ήταν δυνατή η αποθήκευση του στιγμιότυπου
 Choosing OpenGL in Settings, Video and sound may help.	Ίσως βοηθήσει η επιλογή OpenGL στις Ρυθμίσεις, Εικόνα και ήχος.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Το πρόγραμμα οδήγησης γραφικών αυτού του υπολογιστή δεν προσφέρει OpenGL 3.\nΗ ενημέρωσή του ίσως βοηθήσει.
 Graphics driver crashed\nThe game was reopened	Το πρόγραμμα οδήγησης γραφικών κατέρρευσε\nΤο παιχνίδι άνοιξε ξανά
@@ -421,7 +417,6 @@ By	Από
 For	Για
 Description	Περιγραφή
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	Τα 30 είναι πιο ελαφριά και εξοικονομούν μπαταρία. Τα παιχνίδια αυτών των κονσολών δεν ξεπερνούν τα 60 (λίγα φτάνουν τα 75), και η γρήγορη προώθηση δείχνει έως 60. Η ταχύτητα του παιχνιδιού δεν αλλάζει ποτέ.
-Resume	Συνέχεια
 Save	Αποθήκευση
 Load	Φόρτωση
 Add another	Προσθήκη ακόμη ενός

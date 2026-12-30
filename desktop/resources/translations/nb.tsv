@@ -33,7 +33,6 @@ Documents	Dokumenter
 Pictures	Bilder
 Disk	Disk
 Choose this folder	Velg denne mappen
-Save a screenshot	Lagre et skjermbilde
 Close the game	Lukk spillet
 Disc %1	Plate %1
 The core of %1 has no cheats.	Coren for %1 har ingen juksekoder.
@@ -339,7 +338,6 @@ State slot for gamepads	Hurtiglagerplass for håndkontroller
 State slot for %1	Hurtiglagerplass for %1
 Show in its folder	Vis i mappen
 It's saved first, and continues from here the next time.	Det lagres først, og fortsetter herfra neste gang.
-Unsaved progress will be lost.	Fremgang som ikke er lagret, går tapt.
 Close %1?	Lukke %1?
 Getting your saves from Google Drive	Henter lagringene dine fra Google Drive
 Waiting for Google Drive	Venter på Google Drive
@@ -364,8 +362,6 @@ Loaded earlier autosave %1	Tidligere autolagring %1 lastet inn
 Earlier autosave %1 can't be loaded	Tidligere autolagring %1 kan ikke lastes inn
 Loaded state %1	Hurtiglager %1 lastet inn
 State %1 can't be loaded	Hurtiglager %1 kan ikke lastes inn
-Screenshot saved	Skjermbilde lagret
-Screenshot not saved	Skjermbildet kunne ikke lagres
 Choosing OpenGL in Settings, Video and sound may help.	Det kan hjelpe å velge OpenGL i Innstillinger, Bilde og lyd.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Grafikkdriveren på denne datamaskinen tilbyr ikke OpenGL 3.\nDet kan hjelpe å oppdatere driveren.
 Graphics driver crashed\nThe game was reopened	Grafikkdriveren krasjet\nSpillet ble åpnet på nytt
@@ -421,7 +417,6 @@ By	Av
 For	For
 Description	Beskrivelse
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 er lettere og sparer batteri. Spill til disse konsollene går ikke over 60 (noen få når 75), og spoling fremover viser høyst 60. Spillets hastighet endres aldri.
-Resume	Fortsett
 Save	Lagre
 Load	Last inn
 Add another	Legg til en til

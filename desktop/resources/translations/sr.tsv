@@ -33,7 +33,6 @@ Documents	Документи
 Pictures	Слике
 Disk	Диск
 Choose this folder	Изабери ову фасциклу
-Save a screenshot	Сачувај снимак екрана
 Close the game	Затвори игру
 Disc %1	Диск %1
 The core of %1 has no cheats.	Језгро за %1 нема варалице.
@@ -339,7 +338,6 @@ State slot for gamepads	Место стања за контролере
 State slot for %1	Место стања за %1
 Show in its folder	Прикажи у фасцикли
 It's saved first, and continues from here the next time.	Прво се чува, и следећи пут се наставља одавде.
-Unsaved progress will be lost.	Несачувани напредак биће изгубљен.
 Close %1?	Затворити %1?
 Getting your saves from Google Drive	Преузимање сачуваних игара са Google диска
 Waiting for Google Drive	Чекање на Google диск
@@ -364,8 +362,6 @@ Loaded earlier autosave %1	Раније аутоматско чување %1 ј�
 Earlier autosave %1 can't be loaded	Раније аутоматско чување %1 не може да се учита
 Loaded state %1	Стање %1 је учитано
 State %1 can't be loaded	Стање %1 не може да се учита
-Screenshot saved	Снимак екрана је сачуван
-Screenshot not saved	Снимак екрана није могао да се сачува
 Choosing OpenGL in Settings, Video and sound may help.	Избор OpenGL-а у Подешавања, Слика и звук може да помогне.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Графички управљачки програм овог рачунара не нуди OpenGL 3.\nЊегово ажурирање може да помогне.
 Graphics driver crashed\nThe game was reopened	Графички драјвер се срушио\nИгра је поново отворена
@@ -421,7 +417,6 @@ By	Аутор
 For	За
 Description	Опис
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 је лакше и штеди батерију. Игре ових конзола не прелазе 60 (неколико достиже 75), а убрзање приказује највише 60. Брзина игре се никада не мења.
-Resume	Настави
 Save	Сачувај
 Load	Учитај
 Add another	Додај још један

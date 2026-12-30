@@ -567,4 +567,9 @@
     <string name="notice_disconnected">Đã ngắt kết nối %1$s</string>
     <string name="notice_player">Người chơi %1$s</string>
     <string name="notice_menu_shortcut">%1$s: Menu</string>
+    <string name="game_menu_resume">Tiếp tục</string>
+    <string name="game_menu_screenshot">Lưu ảnh chụp màn hình</string>
+    <string name="game_menu_quit_message">Tiến trình chưa lưu sẽ bị mất.</string>
+    <string name="notice_screenshot_saved">Đã lưu ảnh chụp màn hình</string>
+    <string name="notice_screenshot_not_saved">Không lưu được ảnh chụp màn hình</string>
 </resources>

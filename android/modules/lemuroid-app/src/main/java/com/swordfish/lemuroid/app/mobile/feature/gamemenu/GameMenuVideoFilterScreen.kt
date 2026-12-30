@@ -243,3 +243,15 @@ fun videoFilterSignature(
         )
     return "$filter|$quality"
 }
+
+/** NeoBandit: the filter games of [systemId] have now, by its name. */
+@Composable
+fun currentVideoFilterName(systemId: String): String {
+    val context = LocalContext.current
+    val preferences = SharedPreferencesHelper.getSharedPreferences(context)
+    val values = stringListResource(R.array.pref_key_shader_filter_values)
+    val own = preferences.getString(SettingsManager.screenFilterSystemKey(context, systemId), null)
+    val general = preferences.getString(stringResource(R.string.pref_key_shader_filter), null)
+    val current = listOf(own, general).firstOrNull { it in values } ?: SettingsManager.DEFAULT_SHADER_FILTER
+    return stringListResource(R.array.pref_key_shader_filter_display_names)[values.indexOf(current).coerceAtLeast(0)]
+}

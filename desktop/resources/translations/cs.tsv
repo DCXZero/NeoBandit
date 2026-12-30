@@ -33,7 +33,6 @@ Documents	Dokumenty
 Pictures	Obrázky
 Disk	Disk
 Choose this folder	Vybrat tuto složku
-Save a screenshot	Uložit snímek obrazovky
 Close the game	Zavřít hru
 Disc %1	Disk %1
 The core of %1 has no cheats.	Jádro systému %1 nemá cheaty.
@@ -339,7 +338,6 @@ State slot for gamepads	Pozice stavu pro ovladače
 State slot for %1	Pozice stavu pro %1
 Show in its folder	Zobrazit ve složce
 It's saved first, and continues from here the next time.	Nejprve se uloží a příště bude pokračovat odsud.
-Unsaved progress will be lost.	Neuložený postup bude ztracen.
 Close %1?	Zavřít %1?
 Getting your saves from Google Drive	Získávání uložených pozic z Disku Google
 Waiting for Google Drive	Čekání na Disk Google
@@ -364,8 +362,6 @@ Loaded earlier autosave %1	Dřívější automatické uložení %1 načteno
 Earlier autosave %1 can't be loaded	Dřívější automatické uložení %1 nelze načíst
 Loaded state %1	Stav %1 načten
 State %1 can't be loaded	Stav %1 nelze načíst
-Screenshot saved	Snímek obrazovky uložen
-Screenshot not saved	Snímek obrazovky se nepodařilo uložit
 Choosing OpenGL in Settings, Video and sound may help.	Může pomoci zvolit OpenGL v Nastavení, Obraz a zvuk.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Grafický ovladač tohoto počítače nenabízí OpenGL 3.\nMůže pomoci jeho aktualizace.
 Graphics driver crashed\nThe game was reopened	Ovladač grafiky spadl\nHra byla znovu otevřena
@@ -421,7 +417,6 @@ By	Autor
 For	Pro
 Description	Popis
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 je lehčí a šetří baterii. Hry pro tyto konzole nepřesahují 60 (několik dosáhne 75) a rychle vpřed ukáže nejvýše 60. Rychlost hry se nikdy nemění.
-Resume	Pokračovat
 Save	Uložit
 Load	Načíst
 Add another	Přidat další

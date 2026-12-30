@@ -570,4 +570,9 @@
     <string name="notice_disconnected">%1$s bağlantısı kesildi</string>
     <string name="notice_player">Oyuncu %1$s</string>
     <string name="notice_menu_shortcut">%1$s: Menü</string>
+    <string name="game_menu_resume">Devam Et</string>
+    <string name="game_menu_screenshot">Ekran görüntüsü kaydet</string>
+    <string name="game_menu_quit_message">Kaydedilmemiş ilerleme kaybolur.</string>
+    <string name="notice_screenshot_saved">Ekran görüntüsü kaydedildi</string>
+    <string name="notice_screenshot_not_saved">Ekran görüntüsü kaydedilemedi</string>
 </resources>

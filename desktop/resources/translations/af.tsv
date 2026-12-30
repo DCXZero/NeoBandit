@@ -33,7 +33,6 @@ Documents	Dokumente
 Pictures	Prente
 Disk	Skyf
 Choose this folder	Kies hierdie gids
-Save a screenshot	Stoor 'n skermskoot
 Close the game	Maak die speletjie toe
 Disc %1	Skyf %1
 The core of %1 has no cheats.	Die kern van %1 het geen kullerkodes nie.
@@ -339,7 +338,6 @@ State slot for gamepads	Toestandgleuf vir speelkontroles
 State slot for %1	Toestandgleuf vir %1
 Show in its folder	Wys in sy gids
 It's saved first, and continues from here the next time.	Dit word eers gestoor, en gaan volgende keer hiervandaan voort.
-Unsaved progress will be lost.	Ongestoorde vordering gaan verlore.
 Close %1?	Maak %1 toe?
 Getting your saves from Google Drive	Kry tans jou gestoorde speletjies van Google Drive af
 Waiting for Google Drive	Wag tans vir Google Drive
@@ -364,8 +362,6 @@ Loaded earlier autosave %1	Vroeëre outostoor %1 gelaai
 Earlier autosave %1 can't be loaded	Vroeëre outostoor %1 kan nie gelaai word nie
 Loaded state %1	Toestand %1 gelaai
 State %1 can't be loaded	Toestand %1 kan nie gelaai word nie
-Screenshot saved	Skermskoot gestoor
-Screenshot not saved	Die skermskoot kon nie gestoor word nie
 Choosing OpenGL in Settings, Video and sound may help.	Dit kan help om OpenGL in Instellings, Video en klank te kies.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Hierdie rekenaar se grafiese drywer bied nie OpenGL 3 nie.\nDit kan help om die drywer op te dateer.
 Graphics driver crashed\nThe game was reopened	Grafiese drywer het omgeval\nDie speletjie is weer oopgemaak
@@ -421,7 +417,6 @@ By	Deur
 For	Vir
 Description	Beskrywing
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 is ligter en spaar batterykrag. Speletjies van hierdie konsoles gaan nie bo 60 nie ('n paar bereik 75), en vinnig vorentoe wys hoogstens 60. Die speletjie se spoed verander nooit.
-Resume	Hervat
 Save	Stoor
 Load	Laai
 Add another	Voeg nog een by

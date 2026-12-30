@@ -559,4 +559,9 @@
     <string name="notice_disconnected">%1$s deconectat</string>
     <string name="notice_player">Jucătorul %1$s</string>
     <string name="notice_menu_shortcut">%1$s: Meniu</string>
+    <string name="game_menu_resume">Reluaţi</string>
+    <string name="game_menu_screenshot">Salvează o captură</string>
+    <string name="game_menu_quit_message">Progresul nesalvat se va pierde.</string>
+    <string name="notice_screenshot_saved">Captură salvată</string>
+    <string name="notice_screenshot_not_saved">Captura nu a putut fi salvată</string>
 </resources>

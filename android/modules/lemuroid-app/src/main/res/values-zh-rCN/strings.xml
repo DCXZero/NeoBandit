@@ -569,4 +569,9 @@
     <string name="notice_disconnected">%1$s 已断开</string>
     <string name="notice_player">玩家 %1$s</string>
     <string name="notice_menu_shortcut">%1$s: 菜单</string>
+    <string name="game_menu_resume">继续</string>
+    <string name="game_menu_screenshot">保存截图</string>
+    <string name="game_menu_quit_message">未保存的进度会丢失。</string>
+    <string name="notice_screenshot_saved">截图已保存</string>
+    <string name="notice_screenshot_not_saved">无法保存截图</string>
 </resources>

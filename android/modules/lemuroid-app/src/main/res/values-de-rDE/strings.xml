@@ -570,4 +570,9 @@
     <string name="notice_disconnected">%1$s getrennt</string>
     <string name="notice_player">Spieler %1$s</string>
     <string name="notice_menu_shortcut">%1$s: Menü</string>
+    <string name="game_menu_resume">Fortsetzen</string>
+    <string name="game_menu_screenshot">Screenshot speichern</string>
+    <string name="game_menu_quit_message">Nicht gespeicherter Fortschritt geht verloren.</string>
+    <string name="notice_screenshot_saved">Screenshot gespeichert</string>
+    <string name="notice_screenshot_not_saved">Der Screenshot konnte nicht gespeichert werden</string>
 </resources>

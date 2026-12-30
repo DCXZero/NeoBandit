@@ -389,14 +389,13 @@ void MainWindow::createMenus() {
     keyed(gameMenu->addAction(tl("Game &menu"), this, [this] { bigScreen->showMenu(); }), Action::Menu);
     pauseAction = keyed(gameMenu->addAction(tl("&Pause"), this, [this] { setPaused(!paused); }), Action::Pause);
     pauseAction->setCheckable(true);
-    fastForwardAction = keyed(gameMenu->addAction(tl("&Fast-forward"), this, &MainWindow::lockFastForward), Action::FastForwardToggle);
-    fastForwardAction->setCheckable(true);
-    muteAction = keyed(gameMenu->addAction(tl("M&ute"), this, &MainWindow::setMuted), Action::Mute);
-    muteAction->setCheckable(true);
+    gameMenu->addAction(tl("&Restart..."), this, [this] { bigScreen->askToReset(); });
+    gameMenu->addAction(tl("&Close game..."), QKeySequence("Ctrl+W"), this, [this] { bigScreen->askToClose(); });
     gameMenu->addSeparator();
-    gameMenu->addAction(tl("&Save state..."), this, [this] { bigScreen->showStates(false); });
-    gameMenu->addAction(tl("&Load state..."), this, [this] { bigScreen->showStates(true); });
+    stateActions << gameMenu->addAction(tl("&Save state..."), this, [this] { bigScreen->showStates(false); })
+                 << gameMenu->addAction(tl("&Load state..."), this, [this] { bigScreen->showStates(true); });
     slotMenu = gameMenu->addMenu("");
+    stateActions << slotMenu->menuAction();
     slotActions = new QActionGroup(this);
     for (int i = 0; i < lemuroid::saves::MAX_STATES; i++) {
         auto* action = slotMenu->addAction(tl("State %1").arg(i + 1), this, [this, i] { slot = i; });
@@ -405,14 +404,24 @@ void MainWindow::createMenus() {
         slotActions->addAction(action);
     }
     gameMenu->addSeparator();
-    keyed(gameMenu->addAction(tl("C&heats..."), this, [this] { bigScreen->showCheats(); }), Action::Cheats);
-    keyed(gameMenu->addAction(tl("Save a scree&nshot"), this, [this] { player->saveScreenshot(); }), Action::Screenshot);
     diskMenu = gameMenu->addMenu(tl("&Disc"));
     diskActions = new QActionGroup(this);
     setDisks(0, 0);
+    keyed(gameMenu->addAction(tl("C&heats..."), this, [this] { bigScreen->showCheats(); }), Action::Cheats);
+    fastForwardAction = keyed(gameMenu->addAction(tl("&Fast-forward"), this, &MainWindow::lockFastForward), Action::FastForwardToggle);
+    fastForwardAction->setCheckable(true);
+    speedMenu = gameMenu->addMenu(tl("Fast-forward speed"));
+    speedActions = new QActionGroup(this);
+    for (const auto& [speed, name] : BigScreen::fastForwardSpeeds()) {
+        auto* action = speedMenu->addAction(name, this, [this, speed = speed.toInt()] { settings.setFastForwardSpeed(speed); updatePlay(); });
+        action->setCheckable(true);
+        action->setData(speed);
+        speedActions->addAction(action);
+    }
+    keyed(gameMenu->addAction(tl("Save a scree&nshot"), this, [this] { player->saveScreenshot(); }), Action::Screenshot);
     gameMenu->addSeparator();
-    gameMenu->addAction(tl("&Restart..."), this, [this] { bigScreen->askToReset(); });
-    gameMenu->addAction(tl("&Close game..."), QKeySequence("Ctrl+W"), this, [this] { bigScreen->askToClose(); });
+    muteAction = keyed(gameMenu->addAction(tl("M&ute"), this, &MainWindow::setMuted), Action::Mute);
+    muteAction->setCheckable(true);
 
     auto* viewMenu = menuBar()->addMenu(tl("&View"));
     filterMenu = viewMenu->addMenu(tl("&Video filter"));
@@ -543,8 +552,8 @@ void MainWindow::createToolbar() {
     gameButtons << pauseButton << button("reset", tl("Restart"), tl("Start the game again"), [this] { bigScreen->askToReset(); })
                 << button("close", tl("Close"), tl("Close the game"), [this] { bigScreen->askToClose(); });
     toolbar->addSeparator();
-    gameButtons << button("save", tl("Save"), tl("Save state"), [this] { bigScreen->showStates(false); })
-                << button("load", tl("Load"), tl("Load state"), [this] { bigScreen->showStates(true); });
+    stateActions << button("save", tl("Save"), tl("Save state"), [this] { bigScreen->showStates(false); })
+                 << button("load", tl("Load"), tl("Load state"), [this] { bigScreen->showStates(true); });
     discButton = button("disc", tl("Disc"), tl("Change the disc"), [this, popup] { popup(diskMenu, discButton); });
     discButton->setVisible(false);
     toolbar->addSeparator();
@@ -839,6 +848,7 @@ void MainWindow::updateActions() {
     pauseAction->setChecked(paused);
     fastForwardAction->setChecked(fastForwardLocked);
     if (!canFastForward) fastForwardAction->setEnabled(false);
+    speedMenu->setEnabled(playing && canFastForward);
     muteAction->setChecked(muted);
     fastButton->setEnabled(playing && canFastForward);
     fastButton->setChecked(playing && fastForwardLocked);
@@ -849,6 +859,9 @@ void MainWindow::updateActions() {
     fullscreenAction->setChecked(fullscreen);
     discButton->setVisible(playing && disks > 1);
     for (auto* button : gameButtons) button->setEnabled(playing);
+    // Some cores have no states.
+    const bool states = playing && playingSystem != nullptr && playingSystem->cores.front().statesSupported;
+    for (auto* action : stateActions) action->setEnabled(states);
     pauseButton->setIcon(icon(paused ? "play" : "pause"));
     pauseButton->setIconText(paused ? tl("Resume") : tl("Pause"));
     pauseButton->setToolTip(paused ? tl("Resume") : tl("Pause"));
@@ -1992,6 +2005,7 @@ void MainWindow::updatePlay() {
         systemFilterAction->setChecked(!settings.systemFilter(QString::fromStdString(playingSystem->dbName)).isEmpty());
     }
     qualityActions->actions().at(settings.hdQuality())->setChecked(true);
+    for (auto* action : speedActions->actions()) if (action->data().toInt() == settings.fastForwardSpeed()) action->setChecked(true);
     qualityMenu->setEnabled(filter == "hd");
     fpsActions->actions().at(settings.fpsMode())->setChecked(true);
     auto play = settings.play();

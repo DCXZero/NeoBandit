@@ -33,7 +33,6 @@ Documents	Documenten
 Pictures	Afbeeldingen
 Disk	Schijf
 Choose this folder	Deze map kiezen
-Save a screenshot	Schermafbeelding opslaan
 Close the game	De game sluiten
 Disc %1	Disc %1
 The core of %1 has no cheats.	De core van %1 heeft geen cheats.
@@ -339,7 +338,6 @@ State slot for gamepads	Stateslot voor gamepads
 State slot for %1	Stateslot voor %1
 Show in its folder	In de map tonen
 It's saved first, and continues from here the next time.	Hij wordt eerst opgeslagen, en gaat de volgende keer hier verder.
-Unsaved progress will be lost.	Niet-opgeslagen voortgang gaat verloren.
 Close %1?	%1 sluiten?
 Getting your saves from Google Drive	Je saves ophalen van Google Drive
 Waiting for Google Drive	Wachten op Google Drive
@@ -364,8 +362,6 @@ Loaded earlier autosave %1	Eerdere autosave %1 geladen
 Earlier autosave %1 can't be loaded	Eerdere autosave %1 kan niet worden geladen
 Loaded state %1	State %1 geladen
 State %1 can't be loaded	State %1 kan niet worden geladen
-Screenshot saved	Schermafbeelding opgeslagen
-Screenshot not saved	De schermafbeelding kon niet worden opgeslagen
 Choosing OpenGL in Settings, Video and sound may help.	OpenGL kiezen in Instellingen, Beeld en geluid kan helpen.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Het grafische stuurprogramma van deze computer biedt geen OpenGL 3.\nHet bijwerken kan helpen.
 Graphics driver crashed\nThe game was reopened	Grafisch stuurprogramma gecrasht\nDe game is opnieuw geopend
@@ -421,7 +417,6 @@ By	Door
 For	Voor
 Description	Beschrijving
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 is lichter en spaart de accu. Games van deze consoles gaan niet boven 60 (enkele halen 75), en vooruitspoelen toont er hooguit 60. De snelheid van de game verandert nooit.
-Resume	Hervatten
 Save	Opslaan
 Load	Laden
 Add another	Nog een toevoegen

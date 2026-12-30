@@ -33,7 +33,6 @@ Documents	Документи
 Pictures	Зображення
 Disk	Диск
 Choose this folder	Вибрати цю теку
-Save a screenshot	Зберегти знімок екрана
 Close the game	Закрити гру
 Disc %1	Диск %1
 The core of %1 has no cheats.	Ядро системи %1 не має читів.
@@ -339,7 +338,6 @@ State slot for gamepads	Слот стану для геймпадів
 State slot for %1	Слот стану для %1
 Show in its folder	Показати в теці
 It's saved first, and continues from here the next time.	Спочатку вона збережеться і наступного разу продовжиться звідси.
-Unsaved progress will be lost.	Незбережений прогрес буде втрачено.
 Close %1?	Закрити %1?
 Getting your saves from Google Drive	Отримання збережень із Google Диска
 Waiting for Google Drive	Очікування Google Диска
@@ -364,8 +362,6 @@ Loaded earlier autosave %1	Попереднє автозбереження %1 з
 Earlier autosave %1 can't be loaded	Не вдається завантажити попереднє автозбереження %1
 Loaded state %1	Стан %1 завантажено
 State %1 can't be loaded	Не вдається завантажити стан %1
-Screenshot saved	Знімок екрана збережено
-Screenshot not saved	Не вдалося зберегти знімок екрана
 Choosing OpenGL in Settings, Video and sound may help.	Може допомогти вибір OpenGL у розділі Налаштування, Відео та звук.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	Графічний драйвер цього комп'ютера не підтримує OpenGL 3.\nМоже допомогти його оновлення.
 Graphics driver crashed\nThe game was reopened	Збій графічного драйвера\nГру відкрито знову
@@ -421,7 +417,6 @@ By	Автор
 For	Для
 Description	Опис
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 легше й заощаджує заряд. Ігри цих консолей не перевищують 60 (деякі сягають 75), а перемотування показує щонайбільше 60. Швидкість гри ніколи не змінюється.
-Resume	Поновити
 Save	Зберегти
 Load	Завантажити
 Add another	Додати ще

@@ -556,4 +556,9 @@
     <string name="notice_disconnected">%1$s leválasztva</string>
     <string name="notice_player">%1$s. játékos</string>
     <string name="notice_menu_shortcut">%1$s: Menü</string>
+    <string name="game_menu_resume">Folytatás</string>
+    <string name="game_menu_screenshot">Képernyőkép mentése</string>
+    <string name="game_menu_quit_message">A nem mentett haladás elvész.</string>
+    <string name="notice_screenshot_saved">Képernyőkép mentve</string>
+    <string name="notice_screenshot_not_saved">A képernyőképet nem sikerült menteni</string>
 </resources>

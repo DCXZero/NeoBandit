@@ -569,4 +569,9 @@
     <string name="notice_disconnected">%1$s 연결 끊김</string>
     <string name="notice_player">플레이어 %1$s</string>
     <string name="notice_menu_shortcut">%1$s: 메뉴</string>
+    <string name="game_menu_resume">계속하기</string>
+    <string name="game_menu_screenshot">스크린샷 저장</string>
+    <string name="game_menu_quit_message">저장하지 않은 진행 상황은 사라집니다.</string>
+    <string name="notice_screenshot_saved">스크린샷 저장됨</string>
+    <string name="notice_screenshot_not_saved">스크린샷을 저장하지 못했습니다</string>
 </resources>

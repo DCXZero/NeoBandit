@@ -33,7 +33,6 @@ Documents	Documentos
 Pictures	Imagens
 Disk	Disco
 Choose this folder	Escolher esta pasta
-Save a screenshot	Salvar uma captura
 Close the game	Fechar o jogo
 Disc %1	Disco %1
 The core of %1 has no cheats.	O núcleo de %1 não tem trapaças.
@@ -339,7 +338,6 @@ State slot for gamepads	Slot de estado para controles
 State slot for %1	Slot de estado para %1
 Show in its folder	Mostrar na pasta
 It's saved first, and continues from here the next time.	Ele é salvo antes, e continua daqui na próxima vez.
-Unsaved progress will be lost.	O progresso não salvo será perdido.
 Close %1?	Fechar %1?
 Getting your saves from Google Drive	Buscando seus saves no Google Drive
 Waiting for Google Drive	Aguardando o Google Drive
@@ -364,8 +362,6 @@ Loaded earlier autosave %1	Salvamento automático anterior %1 carregado
 Earlier autosave %1 can't be loaded	O salvamento automático anterior %1 não pode ser carregado
 Loaded state %1	Estado %1 carregado
 State %1 can't be loaded	O estado %1 não pode ser carregado
-Screenshot saved	Captura salva
-Screenshot not saved	A captura não pôde ser salva
 Choosing OpenGL in Settings, Video and sound may help.	Escolher OpenGL em Configurações, Vídeo e som, pode ajudar.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	O driver de vídeo deste computador não oferece OpenGL 3.\nAtualizar o driver pode ajudar.
 Graphics driver crashed\nThe game was reopened	O driver de vídeo travou\nO jogo foi reaberto
@@ -421,7 +417,6 @@ By	Por
 For	Para
 Description	Descrição
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 é mais leve e economiza bateria. Os jogos destes consoles não passam de 60 (alguns chegam a 75), e o avanço rápido mostra 60 no máximo. A velocidade do jogo nunca muda.
-Resume	Continuar
 Save	Salvar
 Load	Carregar
 Add another	Adicionar outro

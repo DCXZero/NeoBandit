@@ -33,7 +33,6 @@ Documents	المستندات
 Pictures	الصور
 Disk	القرص
 Choose this folder	اختيار هذا المجلد
-Save a screenshot	حفظ لقطة شاشة
 Close the game	إغلاق اللعبة
 Disc %1	القرص %1
 The core of %1 has no cheats.	نواة %1 ليس لها أكواد غش.
@@ -339,7 +338,6 @@ State slot for gamepads	خانة الحالة لأيدي التحكم
 State slot for %1	خانة الحالة لـ %1
 Show in its folder	إظهار في مجلده
 It's saved first, and continues from here the next time.	تُحفظ أولًا، وتتابع من هنا في المرة القادمة.
-Unsaved progress will be lost.	سيُفقد التقدم غير المحفوظ.
 Close %1?	إغلاق %1؟
 Getting your saves from Google Drive	جارٍ جلب حفظك من Google Drive
 Waiting for Google Drive	في انتظار Google Drive
@@ -364,8 +362,6 @@ Loaded earlier autosave %1	حُمّل الحفظ التلقائي السابق %
 Earlier autosave %1 can't be loaded	لا يمكن تحميل الحفظ التلقائي السابق %1
 Loaded state %1	حُمّلت الحالة %1
 State %1 can't be loaded	لا يمكن تحميل الحالة %1
-Screenshot saved	حُفظت لقطة الشاشة
-Screenshot not saved	تعذر حفظ لقطة الشاشة
 Choosing OpenGL in Settings, Video and sound may help.	قد يفيد اختيار OpenGL من الإعدادات، الصورة والصوت.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	تعريف الرسوميات في هذا الحاسوب لا يوفر OpenGL 3.\nقد يفيد تحديث التعريف.
 Graphics driver crashed\nThe game was reopened	تعطل برنامج تشغيل الرسومات\nأُعيد فتح اللعبة
@@ -421,7 +417,6 @@ By	من
 For	لـ
 Description	الوصف
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 أخف ويوفر البطارية. ألعاب هذه الأجهزة لا تتجاوز 60 (قليل منها يبلغ 75)، والتسريع يعرض 60 كحد أقصى. سرعة اللعبة لا تتغير أبدًا.
-Resume	استئناف
 Save	حفظ
 Load	تحميل
 Add another	إضافة آخر

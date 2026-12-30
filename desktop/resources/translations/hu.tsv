@@ -33,7 +33,6 @@ Documents	Dokumentumok
 Pictures	Képek
 Disk	Meghajtó
 Choose this folder	E mappa kiválasztása
-Save a screenshot	Képernyőkép mentése
 Close the game	A játék bezárása
 Disc %1	%1. lemez
 The core of %1 has no cheats.	A(z) %1 magjához nincsenek csalások.
@@ -339,7 +338,6 @@ State slot for gamepads	Állapothely kontrollerekhez
 State slot for %1	Állapothely ehhez: %1
 Show in its folder	Megjelenítés a mappájában
 It's saved first, and continues from here the next time.	Előbb menti, és legközelebb innen folytatódik.
-Unsaved progress will be lost.	A nem mentett haladás elvész.
 Close %1?	Bezárod: %1?
 Getting your saves from Google Drive	Mentések lekérése a Google Drive-ról
 Waiting for Google Drive	Várakozás a Google Drive-ra
@@ -364,8 +362,6 @@ Loaded earlier autosave %1	%1. korábbi automatikus mentés betöltve
 Earlier autosave %1 can't be loaded	A(z) %1. korábbi automatikus mentés nem tölthető be
 Loaded state %1	%1. állapot betöltve
 State %1 can't be loaded	A(z) %1. állapot nem tölthető be
-Screenshot saved	Képernyőkép mentve
-Screenshot not saved	A képernyőképet nem sikerült menteni
 Choosing OpenGL in Settings, Video and sound may help.	Segíthet, ha az OpenGL-t választod itt: Beállítások, Kép és hang.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	A számítógép grafikus illesztőprogramja nem támogatja az OpenGL 3-at.\nA frissítése segíthet.
 Graphics driver crashed\nThe game was reopened	A grafikus illesztőprogram összeomlott\nA játék újra megnyílt
@@ -421,7 +417,6 @@ By	Készítette
 For	Ehhez
 Description	Leírás
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	A 30 könnyebb és kíméli az akkumulátort. E konzolok játékai nem lépik túl a 60-at (néhány eléri a 75-öt), és a gyorsítás legfeljebb 60-at mutat. A játék sebessége sosem változik.
-Resume	Folytatás
 Save	Mentés
 Load	Betöltés
 Add another	Még egy hozzáadása

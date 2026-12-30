@@ -570,4 +570,9 @@
     <string name="notice_disconnected">%1$s frakoblet</string>
     <string name="notice_player">Spiller %1$s</string>
     <string name="notice_menu_shortcut">%1$s: Meny</string>
+    <string name="game_menu_resume">Fortsett</string>
+    <string name="game_menu_screenshot">Lagre et skjermbilde</string>
+    <string name="game_menu_quit_message">Fremgang som ikke er lagret, går tapt.</string>
+    <string name="notice_screenshot_saved">Skjermbilde lagret</string>
+    <string name="notice_screenshot_not_saved">Skjermbildet kunne ikke lagres</string>
 </resources>

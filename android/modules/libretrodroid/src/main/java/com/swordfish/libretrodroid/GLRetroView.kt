@@ -301,6 +301,9 @@ class GLRetroView(
         return PointF(x, y)
     }
 
+    /** NeoBandit: where the game's picture is in this view, from 0 to 1. */
+    fun pictureBounds(): RectF = LibretroDroid.getPictureBounds().let { RectF(it[0], it[1], it[2], it[3]) }
+
     fun serializeState(useEmulationThread: Boolean = true): ByteArray {
         return runOnEmulationThread(useEmulationThread) {
             LibretroDroid.serializeState()

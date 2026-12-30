@@ -33,7 +33,6 @@ Documents	מסמכים
 Pictures	תמונות
 Disk	כונן
 Choose this folder	בחירת התיקייה הזו
-Save a screenshot	שמירת צילום מסך
 Close the game	סגירת המשחק
 Disc %1	דיסק %1
 The core of %1 has no cheats.	לליבה של %1 אין צ'יטים.
@@ -339,7 +338,6 @@ State slot for gamepads	חריץ מצב לבקרים
 State slot for %1	חריץ מצב עבור %1
 Show in its folder	הצגה בתיקייה
 It's saved first, and continues from here the next time.	המשחק נשמר קודם, וימשיך מכאן בפעם הבאה.
-Unsaved progress will be lost.	התקדמות שלא נשמרה תאבד.
 Close %1?	לסגור את %1?
 Getting your saves from Google Drive	מתקבלות השמירות שלכם מ-Google Drive
 Waiting for Google Drive	ממתין ל-Google Drive
@@ -364,8 +362,6 @@ Loaded earlier autosave %1	שמירה אוטומטית קודמת %1 נטענה
 Earlier autosave %1 can't be loaded	אי אפשר לטעון את השמירה האוטומטית הקודמת %1
 Loaded state %1	מצב %1 נטען
 State %1 can't be loaded	אי אפשר לטעון את מצב %1
-Screenshot saved	צילום המסך נשמר
-Screenshot not saved	לא ניתן היה לשמור את צילום המסך
 Choosing OpenGL in Settings, Video and sound may help.	בחירת OpenGL בהגדרות, וידאו וקול עשויה לעזור.
 This computer's graphics driver doesn't offer OpenGL 3.\nUpdating the driver may help.	מנהל ההתקן הגרפי של המחשב הזה לא תומך ב-OpenGL 3.\nעדכון שלו עשוי לעזור.
 Graphics driver crashed\nThe game was reopened	מנהל ההתקן הגרפי קרס\nהמשחק נפתח מחדש
@@ -421,7 +417,6 @@ By	מאת
 For	עבור
 Description	תיאור
 30 is lighter and saves battery. Games of these consoles don't go over 60 (a few reach 75), and fast-forward shows 60 at most. The game's speed never changes.	30 קל יותר וחוסך סוללה. משחקים של הקונסולות האלה לא עוברים 60 (מעטים מגיעים ל-75), והרצה מהירה מציגה לכל היותר 60. מהירות המשחק לא משתנה אף פעם.
-Resume	המשך
 Save	שמור
 Load	טען
 Add another	הוספת עוד אחד

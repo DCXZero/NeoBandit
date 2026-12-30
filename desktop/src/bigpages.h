@@ -132,6 +132,9 @@ public:
     void showExit() override;
     void askPicture(const std::string& name, unsigned width, unsigned height) override;
 
+    using Choices = std::vector<std::pair<QVariant, QString>>;
+    static Choices fastForwardSpeeds() { return {{2, "x2"}, {4, "x4"}, {6, "x6"}, {8, "x8"}}; }
+
 private:
     struct Level {
         std::function<Page()> make;
@@ -161,9 +164,7 @@ private:
     static Row link(const QString& text, std::function<void()> does, const QString& icon = {}, const QString& value = {});
     Row toggle(Surface on, const QString& text, bool now, std::function<void(bool)> set);
     Row slider(const QString& text, int now, std::function<void(int)> set);
-    using Choices = std::vector<std::pair<QVariant, QString>>;
     Row choice(Surface on, const QString& text, const Choices& all, const QVariant& now, std::function<void(const QVariant&)> set);
-    static Choices fastForwardSpeeds() { return {{2, "x2"}, {4, "x4"}, {6, "x6"}, {8, "x8"}}; }
 
     // The settings, in the order of their categories.
     Page generalPage(Surface on);

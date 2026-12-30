@@ -837,6 +837,18 @@ JNIEXPORT void JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_setViewpor
     LibretroDroid::getInstance().setViewportAlignment(viewportAlignment);
 }
 
+// NeoBandit: where the picture is on screen: left, top, right and bottom, from 0 to 1.
+JNIEXPORT jfloatArray JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_getPictureBounds(
+    JNIEnv* env,
+    jclass obj
+) {
+    const auto bounds = LibretroDroid::getInstance().getPictureBounds();
+    const jfloat places[] = {(bounds.left + 1) / 2, (bounds.top + 1) / 2, (bounds.right + 1) / 2, (bounds.bottom + 1) / 2};
+    jfloatArray result = env->NewFloatArray(4);
+    if (result != nullptr) env->SetFloatArrayRegion(result, 0, 4, places);
+    return result;
+}
+
 // NeoBandit: the shape of the picture on screen (width / height).
 JNIEXPORT jfloat JNICALL Java_com_swordfish_libretrodroid_LibretroDroid_getDisplayAspectRatio(
     JNIEnv* env,

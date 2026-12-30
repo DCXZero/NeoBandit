@@ -60,7 +60,7 @@ import timber.log.Timber
 
 class BaseGameScreenViewModel(
     private val appContext: Context,
-    game: Game,
+    private val game: Game,
     private val settingsManager: SettingsManager,
     inputDeviceManager: InputDeviceManager,
     controllerConfigsManager: ControllerConfigsManager,
@@ -309,6 +309,24 @@ class BaseGameScreenViewModel(
             val cheats = NativeCheats.codesForCore(systemCoreConfig.coreID.name, enabled)
             runCatching { retroGameView.retroGameViewFlow().setCheats(cheats) }
                 .onFailure { Timber.e(it, "Could not apply cheats") }
+        }
+    }
+
+    /** NeoBandit: a picture of the game, for the gallery. */
+    fun saveScreenshot() {
+        val view = retroGameView.retroGameView ?: return
+        viewModelScope.launch {
+            val saved =
+                runCatching { Screenshots.save(appContext, view, game) }
+                    .onFailure { Timber.e(it, "Could not save a screenshot") }
+                    .isSuccess
+            showMessage(
+                if (saved) {
+                    GameMessage(appContext.getString(R.string.notice_screenshot_saved), R.drawable.ic_menu_camera)
+                } else {
+                    GameMessage(appContext.getString(R.string.notice_screenshot_not_saved))
+                },
+            )
         }
     }
 
