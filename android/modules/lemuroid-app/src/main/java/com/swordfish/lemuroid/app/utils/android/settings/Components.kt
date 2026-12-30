@@ -50,6 +50,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
@@ -60,6 +61,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -406,6 +408,7 @@ fun LemuroidSettingsSlider(
     subtitle: @Composable () -> Unit = { },
     icon: (@Composable () -> Unit)? = null,
     valueLabels: List<String> = emptyList(),
+    onValueChange: (Int) -> Unit = {},
 ) {
     val defaultColors = ListItemDefaults.colors(containerColor = Color.Transparent)
     val disabledColors =
@@ -418,32 +421,8 @@ fun LemuroidSettingsSlider(
         )
     val colors = if (enabled) defaultColors else disabledColors
 
-    val compactHeight = LocalCompactSettingsRowHeight.current
-    if (compactHeight != null) {
-        // One row: icon, title with the current value under it, and the slider on the right.
-        ListItem(
-            modifier = modifier.height(compactHeight),
-            colors = colors,
-            leadingContent = icon,
-            headlineContent = title,
-            supportingContent =
-                valueLabels.getOrNull(state.value)?.let { label -> { Text(text = label) } },
-            trailingContent = {
-                SlimSlider(
-                    modifier = Modifier.width(COMPACT_SLIDER_WIDTH),
-                    value = state.value.toFloat(),
-                    onValueChange = { state.value = it.roundToInt() },
-                    valueRange = valueRange,
-                    steps = steps,
-                    enabled = enabled,
-                )
-            },
-        )
-        return
-    }
-
-    if (LocalTVSettingsPage.current) {
-        TVSlider(modifier, state, steps, enabled, valueRange, title, icon, valueLabels)
+    if (LocalCompactSettingsRowHeight.current != null || LocalTVSettingsPage.current) {
+        SliderRow(modifier, state, steps, enabled, valueRange, title, icon, valueLabels, onValueChange)
         return
     }
 
@@ -477,9 +456,12 @@ fun LemuroidSettingsSlider(
     }
 }
 
-/** On a page of the TV interface: a row, and Left and Right change it while it has the focus. */
+/**
+ * In the TV interface and the in-game menu: one row, and Left and Right change it while it has the
+ * focus (Material's slider would take Up and Down too).
+ */
 @Composable
-private fun TVSlider(
+private fun SliderRow(
     modifier: Modifier,
     state: SettingValueState<Int>,
     steps: Int,
@@ -488,11 +470,20 @@ private fun TVSlider(
     title: @Composable () -> Unit,
     icon: (@Composable () -> Unit)?,
     valueLabels: List<String>,
+    onValueChange: (Int) -> Unit,
 ) {
     val rightToLeft = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val compact = LocalCompactSettingsRowHeight.current != null
+    val value = valueLabels.getOrNull(state.value)
+    val change = { next: Int ->
+        if (next != state.value) {
+            state.value = next
+            onValueChange(next)
+        }
+    }
     SettingsRow(
         modifier =
-            modifier.onPreviewKeyEvent { event ->
+            modifier.then(compactRowModifier()).onPreviewKeyEvent { event ->
                 val more = if (rightToLeft) Key.DirectionLeft else Key.DirectionRight
                 val less = if (rightToLeft) Key.DirectionRight else Key.DirectionLeft
                 if (!enabled || event.type != KeyEventType.KeyDown || (event.key != more && event.key != less)) {
@@ -500,25 +491,51 @@ private fun TVSlider(
                 }
                 val next = state.value + if (event.key == more) 1 else -1
                 // At either end the key moves on.
-                (next.toFloat() in valueRange).also { if (it) state.value = next }
+                (next.toFloat() in valueRange).also { if (it) change(next) }
             },
         enabled = enabled,
         icon = icon,
         title = title,
-        subtitle = valueLabels.getOrNull(state.value)?.let { { Text(text = it) } },
+        subtitle = value?.takeIf { !compact }?.let { { Text(text = it) } },
         trailing = {
             SlimSlider(
                 // The row has the focus.
-                modifier = Modifier.width(TV_SLIDER_WIDTH).focusProperties { canFocus = false },
+                modifier =
+                    Modifier
+                        .width(if (compact) COMPACT_SLIDER_WIDTH else TV_SLIDER_WIDTH)
+                        .focusProperties { canFocus = false },
                 value = state.value.toFloat(),
-                onValueChange = { state.value = it.roundToInt() },
+                onValueChange = { change(it.roundToInt()) },
                 valueRange = valueRange,
                 steps = steps,
                 enabled = enabled,
+                // Too close to each other there.
+                ticks = !compact,
             )
+            if (compact && value != null) SliderValue(value, valueLabels)
         },
         onClick = {},
     )
+}
+
+/** As wide as the longest of [all], so the slider stays in place. */
+@Composable
+private fun SliderValue(
+    value: String,
+    all: List<String>,
+) {
+    Box(contentAlignment = Alignment.CenterEnd) {
+        val style = MaterialTheme.typography.bodyMedium
+        all.forEach { each ->
+            val shown = each == value
+            Text(
+                text = each,
+                style = style,
+                maxLines = 1,
+                modifier = if (shown) Modifier else Modifier.alpha(0f).clearAndSetSemantics { },
+            )
+        }
+    }
 }
 
 /** NeoBandit: a slim slider (thin track, round handle) instead of Material's thick one. */
@@ -531,6 +548,7 @@ fun SlimSlider(
     valueRange: ClosedFloatingPointRange<Float>,
     steps: Int,
     enabled: Boolean,
+    ticks: Boolean = true,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     // Material 3 only takes a custom thumb and track with a SliderState; it follows [value].
@@ -556,6 +574,12 @@ fun SlimSlider(
                 enabled = enabled,
                 thumbTrackGapSize = 0.dp,
                 drawStopIndicator = null,
+                drawTick = {
+                    offset,
+                    color,
+                    ->
+                    if (ticks) drawCircle(color, SliderDefaults.TickSize.toPx() / 2, offset)
+                },
             )
         },
     )
@@ -596,7 +620,7 @@ private fun lemuroidSettingsColor(enabled: Boolean): ListItemColors {
     )
 }
 
-private val COMPACT_SLIDER_WIDTH = 140.dp
+private val COMPACT_SLIDER_WIDTH = 104.dp
 private val TV_SLIDER_WIDTH = 200.dp
 private val ROW_MIN_HEIGHT = 48.dp
 private val SLIDER_HEIGHT = 32.dp

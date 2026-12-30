@@ -1,7 +1,6 @@
 package com.swordfish.lemuroid.app.mobile.feature.gamemenu
 
 import android.content.Context
-import android.content.SharedPreferences
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,7 +18,6 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -34,11 +32,11 @@ import androidx.core.content.edit
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.CautionBox
-import com.swordfish.lemuroid.app.utils.android.settings.SlimSlider
+import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsSlider
+import com.swordfish.lemuroid.app.utils.android.settings.intPreferenceState
 import com.swordfish.lemuroid.app.utils.android.stringListResource
 import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
-import kotlin.math.roundToInt
 
 /**
  * NeoBandit: the in-game Video filter. "Only for <console>" chooses whether the filters above
@@ -118,7 +116,7 @@ fun GameMenuVideoFilterScreen(
         }
         HorizontalDivider()
         // NeoBandit: HD mode's quality (the same setting as in Settings), greyed out with another filter.
-        HdQualityRow(preferences, enabled = current == SettingsManager.HD_FILTER, onChanged = onFilterSelected)
+        HdQualityRow(enabled = current == SettingsManager.HD_FILTER, onChanged = onFilterSelected)
         // NeoBandit: filters cost speed on every frame; heavy ones slow weak TVs and phones down.
         CautionBox(
             text = stringResource(R.string.video_filter_warning),
@@ -163,54 +161,28 @@ fun GameMenuVideoFilterScreen(
 
 @Composable
 private fun HdQualityRow(
-    preferences: SharedPreferences,
     enabled: Boolean,
     onChanged: () -> Unit,
 ) {
-    val key = stringResource(R.string.pref_key_hd_mode_quality)
-    var quality by remember {
-        mutableIntStateOf(preferences.getInt(key, SettingsManager.DEFAULT_HD_MODE_QUALITY).coerceIn(0, 2))
-    }
-    val names =
-        listOf(
-            stringResource(R.string.settings_hd_quality_low),
-            stringResource(R.string.settings_hd_quality_mid),
-            stringResource(R.string.settings_hd_quality_high),
-        )
-    // A slim slider like the one in Settings > Video filter, with the chosen quality next to the title.
-    Column(modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = stringResource(R.string.settings_title_hd_quality),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (enabled) 1f else DISABLED_ALPHA),
-                modifier = Modifier.weight(1f),
-            )
-            Text(
-                text = names[quality],
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary.copy(alpha = if (enabled) 1f else DISABLED_ALPHA),
-            )
-        }
-        SlimSlider(
-            modifier = Modifier.fillMaxWidth(),
-            value = quality.toFloat(),
-            onValueChange = {
-                val index = it.roundToInt().coerceIn(0, names.lastIndex)
-                if (index != quality) {
-                    quality = index
-                    preferences.edit { putInt(key, index) }
-                    onChanged()
-                }
-            },
-            valueRange = 0f..names.lastIndex.toFloat(),
-            steps = names.size - 2,
-            enabled = enabled,
-        )
-    }
+    LemuroidSettingsSlider(
+        enabled = enabled,
+        state =
+            intPreferenceState(
+                key = stringResource(R.string.pref_key_hd_mode_quality),
+                default = SettingsManager.DEFAULT_HD_MODE_QUALITY,
+            ),
+        steps = 1,
+        valueRange = 0f..2f,
+        title = { Text(text = stringResource(R.string.settings_title_hd_quality)) },
+        valueLabels =
+            listOf(
+                stringResource(R.string.settings_hd_quality_low),
+                stringResource(R.string.settings_hd_quality_mid),
+                stringResource(R.string.settings_hd_quality_high),
+            ),
+        onValueChange = { onChanged() },
+    )
 }
-
-private const val DISABLED_ALPHA = 0.38f
 
 private const val LAST_SUFFIX = "_last"
 

@@ -3,14 +3,12 @@ package com.swordfish.lemuroid.app.mobile.feature.gamemenu
 import android.content.Context
 import android.content.Intent
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.BatterySaver
 import androidx.compose.material.icons.filled.Bolt
@@ -23,7 +21,6 @@ import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
@@ -36,18 +33,15 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.alorma.compose.settings.storage.memory.rememberMemoryBooleanSettingState
@@ -63,14 +57,13 @@ import com.swordfish.lemuroid.app.shared.cheats.FbneoCheatSession
 import com.swordfish.lemuroid.app.shared.cheats.FbneoCheats
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsList
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
+import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsSlider
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsSwitch
-import com.swordfish.lemuroid.app.utils.android.settings.SlimSlider
-import com.swordfish.lemuroid.app.utils.android.settings.booleanPreferenceState
 import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
+import com.swordfish.lemuroid.app.utils.android.settings.intPreferenceState
 import com.swordfish.lemuroid.app.utils.android.stringListResource
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.touchinput.radial.sensors.TiltConfiguration
-import kotlin.math.roundToInt
 import kotlin.reflect.KFunction1
 
 @Composable
@@ -236,43 +229,7 @@ fun GameMenuHomeScreen(
             onClick = { navController.navigateToRoute(GameMenuRoute.VIDEO_FILTER) },
         )
 
-        // NeoBandit: Volume opens a dialog with the volume (the same setting as in Settings) and Mute.
-        var showVolumeDialog by remember { mutableStateOf(false) }
-        var audioEnabled by remember { mutableStateOf(gameMenuRequest.audioEnabled) }
-        val volumeKey = stringResource(R.string.pref_key_game_volume)
-        // Read again when the dialog closes.
-        val volume =
-            remember(showVolumeDialog) {
-                SharedPreferencesHelper
-                    .getSharedPreferences(context)
-                    .getInt(volumeKey, SettingsManager.DEFAULT_GAME_VOLUME)
-            }
-        LemuroidSettingsMenuLink(
-            title = { Text(text = stringResource(id = R.string.settings_title_volume)) },
-            icon = {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.VolumeUp,
-                    contentDescription = stringResource(id = R.string.settings_title_volume),
-                )
-            },
-            value =
-                if (audioEnabled) {
-                    stringResource(R.string.settings_description_fast_forward_volume, volume * 10)
-                } else {
-                    stringResource(R.string.game_menu_mute_audio)
-                },
-            onClick = { showVolumeDialog = true },
-        )
-        if (showVolumeDialog) {
-            VolumeDialog(
-                muted = !audioEnabled,
-                onDismiss = { showVolumeDialog = false },
-                onDone = { muted ->
-                    audioEnabled = !muted
-                    onSetting { putExtra(GameMenuContract.RESULT_ENABLE_AUDIO, !muted) }
-                },
-            )
-        }
+        VolumeItems(gameMenuRequest.audioEnabled, onSetting)
 
         // NeoBandit: TVs don't rotate and have no touch controls or tilt sensor.
         if (!isTV) OrientationItem(onSetting)
@@ -348,70 +305,40 @@ private fun MenuGroupDivider() {
     HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 }
 
-/** NeoBandit: the in-game Volume dialog: a volume slider and Mute. */
+/** NeoBandit: the volume (the same setting as in Settings) and Mute, until the game is closed. */
 @Composable
-private fun VolumeDialog(
-    muted: Boolean,
-    onDismiss: () -> Unit,
-    onDone: (Boolean) -> Unit,
+private fun VolumeItems(
+    audioEnabled: Boolean,
+    onSetting: KFunction1<Intent.() -> Unit, Unit>,
 ) {
-    val context = LocalContext.current
-    val preferences = remember { SharedPreferencesHelper.getSharedPreferences(context) }
-    val key = stringResource(R.string.pref_key_game_volume)
-    var volume by remember {
-        mutableFloatStateOf(preferences.getInt(key, SettingsManager.DEFAULT_GAME_VOLUME).toFloat())
-    }
-    var mute by remember { mutableStateOf(muted) }
-    AlertDialog(
-        onDismissRequest = onDismiss,
+    LemuroidSettingsSlider(
+        enabled = true,
+        state =
+            intPreferenceState(
+                key = stringResource(R.string.pref_key_game_volume),
+                default = SettingsManager.DEFAULT_GAME_VOLUME,
+            ),
+        steps = 9,
+        valueRange = 0f..10f,
         title = { Text(text = stringResource(R.string.settings_title_volume)) },
-        text = {
-            Column {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    SlimSlider(
-                        modifier = Modifier.weight(1f),
-                        enabled = !mute,
-                        value = volume,
-                        onValueChange = { volume = it },
-                        valueRange = 0f..10f,
-                        steps = 9,
-                    )
-                    Text(
-                        modifier = Modifier.width(56.dp).padding(start = 8.dp),
-                        text =
-                            stringResource(
-                                R.string.settings_description_fast_forward_volume,
-                                volume.roundToInt() * 10,
-                            ),
-                    )
-                }
-                Row(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .toggleable(value = mute, role = Role.Checkbox) { mute = it },
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Checkbox(checked = mute, onCheckedChange = null)
-                    Text(
-                        modifier = Modifier.padding(start = 8.dp),
-                        text = stringResource(R.string.game_menu_mute_audio),
-                    )
-                }
-            }
+        icon = {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                contentDescription = stringResource(id = R.string.settings_title_volume),
+            )
         },
-        confirmButton = {
-            TextButton(
-                onClick = {
-                    preferences.edit().putInt(key, volume.roundToInt()).apply()
-                    onDismiss()
-                    onDone(mute)
-                },
-            ) { Text(text = stringResource(R.string.ok)) }
+        valueLabels = (0..10).map { stringResource(R.string.settings_description_fast_forward_volume, it * 10) },
+    )
+    LemuroidSettingsSwitch(
+        title = { Text(text = stringResource(id = R.string.game_menu_mute_audio)) },
+        icon = {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.VolumeOff,
+                contentDescription = stringResource(id = R.string.game_menu_mute_audio),
+            )
         },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.cancel)) }
-        },
+        state = rememberMemoryBooleanSettingState(!audioEnabled),
+        onCheckedChange = { muted -> onSetting { putExtra(GameMenuContract.RESULT_ENABLE_AUDIO, !muted) } },
     )
 }
 
