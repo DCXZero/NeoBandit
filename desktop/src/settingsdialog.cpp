@@ -537,7 +537,7 @@ QWidget* SettingsDialog::drivePage() {
     return scrolling(page);
 }
 
-/** As the Help menu. */
+/** The app, and where to get help. */
 QWidget* SettingsDialog::aboutPage() {
     Card* app = new AboutCard;
     auto* wiki = plainButton("Wiki");

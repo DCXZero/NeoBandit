@@ -219,7 +219,7 @@ Touch screen	Aanraakscherm
 Mouse	Muis
 On consoles without a stick, the left stick's keys move the d-pad.	Op consoles zonder stick bewegen de toetsen van de linkerstick de d-pad.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	DOS-games krijgen elke toets behalve die voor volledig scherm: houd Ctrl ingedrukt voor die van de app (Ctrl+F1 voor het menu).
-Change them in Tools > Settings > Controls.	Wijzig ze in Extra > Instellingen > Besturing.
+Change them in Settings > Controls.	Wijzig ze in Instellingen > Besturing.
 Any console	Elke console
 Names as on	Namen zoals op
 Set every key back to its default, the shortcuts' too?	Elke toets terugzetten op standaard, ook die van de sneltoetsen?
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	Kies de map van de
 Saves from a ZIP file	Saves uit een ZIP-bestand
 Choose the ZIP file with the saves	Kies het ZIP-bestand met de saves
 ZIP files	ZIP-bestanden
-RetroArch artwork	Afbeeldingen van RetroArch
 Open the NeoBandit folder	De NeoBandit-map openen
 State %1	State %1
 Bigger covers	Grotere hoesjes
 Smaller covers	Kleinere hoesjes
 Toolbar	Werkbalk
 Full screen UI	Volledig-schermweergave
-Tools	Extra
 Keys	Toetsen
 Show the log	Het logboek tonen
 None yet	Nog geen
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	Geïmporteerd: %1 saves en %2 states.
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 bestanden horen bij geen bekend systeem: zet ze in een map met de naam ervan ("gba", "psx"...).
 %1 files were skipped: older copies, or a format that can't be used.	%1 bestanden overgeslagen: oudere kopieën, of een formaat dat niet kan worden gebruikt.
 The saves they replaced are kept next to them, as ".backup1".	De vervangen saves blijven ernaast staan, als ".backup1".
-State slot for gamepads	Stateslot voor gamepads
-State slot for %1	Stateslot voor %1
 Show in its folder	In de map tonen
 It's saved first, and continues from here the next time.	Hij wordt eerst opgeslagen, en gaat de volgende keer hier verder.
 Close %1?	%1 sluiten?

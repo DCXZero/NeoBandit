@@ -201,7 +201,6 @@ private:
     void showActivity();
     /** The places for states, with what they have. [toLoad]: with the autosaves. */
     std::vector<StateSlot> stateSlots(bool toLoad) const;
-    void setSlot(int chosen);
     void setDisks(int current, int all);
     void setMuted(bool mute);
     void lockFastForward(bool lock);
@@ -290,7 +289,6 @@ private:
     GameDelegate* delegate = nullptr;
 
     QMenu* gameMenu = nullptr;
-    QMenu* slotMenu = nullptr;
     /** Only for games with several. */
     QMenu* diskMenu = nullptr;
     QActionGroup* diskActions = nullptr;
@@ -307,9 +305,6 @@ private:
     QAction* listAction = nullptr;
     QActionGroup* filterActions = nullptr;
     QActionGroup* qualityActions = nullptr;
-    QActionGroup* fpsActions = nullptr;
-    QMenu* speedMenu = nullptr;
-    QActionGroup* speedActions = nullptr;
     QMenu* qualityMenu = nullptr;
     QMenu* filterMenu = nullptr;
     QMenu* recentMenu = nullptr;
@@ -321,7 +316,6 @@ private:
     /** While it runs. */
     std::unique_ptr<QThread> coversImport;
     std::atomic<bool> stopCoversImport {false};
-    QActionGroup* slotActions = nullptr;
     /** Menu entries that show their key, with their text without it. */
     std::vector<std::pair<QAction*, Action>> keyedActions;
     QStringList keyedTexts;

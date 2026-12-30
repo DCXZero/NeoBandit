@@ -321,7 +321,7 @@ QString keysHelp(const Bindings& keys) {
     row(tl("Touch screen"), tl("Mouse"));
     return text + "</table><p>" + tl("On consoles without a stick, the left stick's keys move the d-pad.") + "<br>" +
            tl("DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).") + "<br>" +
-           tl("Change them in Tools > Settings > Controls.").toHtmlEscaped() + "</p>";
+           tl("Change them in Settings > Controls.").toHtmlEscaped() + "</p>";
 }
 
 ControlsPage::ControlsPage(Settings& settings, const std::vector<Controls::Gamepad>& gamepads, const catalog::GameSystem* system, QWidget* parent)

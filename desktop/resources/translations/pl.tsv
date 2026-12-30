@@ -219,7 +219,7 @@ Touch screen	Ekran dotykowy
 Mouse	Mysz
 On consoles without a stick, the left stick's keys move the d-pad.	Na konsolach bez gałki klawisze lewej gałki poruszają krzyżakiem.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	Gry DOS otrzymują wszystkie klawisze oprócz pełnego ekranu: przytrzymaj Ctrl dla klawiszy aplikacji (Ctrl+F1 otwiera menu).
-Change them in Tools > Settings > Controls.	Zmienisz je w Narzędzia > Ustawienia > Sterowanie.
+Change them in Settings > Controls.	Zmienisz je w Ustawienia > Sterowanie.
 Any console	Dowolna konsola
 Names as on	Nazwy jak na
 Set every key back to its default, the shortcuts' too?	Przywrócić domyślne wszystkie klawisze, także skrótów?
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	Wybierz folder inn
 Saves from a ZIP file	Zapisy z pliku ZIP
 Choose the ZIP file with the saves	Wybierz plik ZIP z zapisami
 ZIP files	Pliki ZIP
-RetroArch artwork	Obrazy z RetroArch
 Open the NeoBandit folder	Otwórz folder NeoBandit
 State %1	Stan %1
 Bigger covers	Większe okładki
 Smaller covers	Mniejsze okładki
 Toolbar	Pasek narzędzi
 Full screen UI	Interfejs pełnoekranowy
-Tools	Narzędzia
 Keys	Klawisze
 Show the log	Pokaż dziennik
 None yet	Jeszcze brak
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	Zaimportowano: zapisy %1, stany %2.
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	Pliki, które nie należą do żadnego znanego systemu: %1. Umieść je w folderze o jego nazwie („gba”, „psx”...).
 %1 files were skipped: older copies, or a format that can't be used.	Pominięte pliki: %1. To starsze kopie lub format, którego nie można użyć.
 The saves they replaced are kept next to them, as ".backup1".	Zastąpione zapisy zostały obok jako „.backup1”.
-State slot for gamepads	Miejsce stanu dla kontrolerów
-State slot for %1	Miejsce stanu dla %1
 Show in its folder	Pokaż w folderze
 It's saved first, and continues from here the next time.	Najpierw zostanie zapisana i następnym razem będzie kontynuowana stąd.
 Close %1?	Zamknąć: %1?

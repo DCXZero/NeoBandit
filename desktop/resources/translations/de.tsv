@@ -219,7 +219,7 @@ Touch screen	Touchscreen
 Mouse	Maus
 On consoles without a stick, the left stick's keys move the d-pad.	Auf Konsolen ohne Stick bewegen die Tasten des linken Sticks das Steuerkreuz.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	DOS-Spiele bekommen alle Tasten außer der für Vollbild: Halte Strg für die der App (Strg+F1 für das Menü).
-Change them in Tools > Settings > Controls.	Ändere sie unter Werkzeuge > Einstellungen > Steuerung.
+Change them in Settings > Controls.	Ändere sie unter Einstellungen > Steuerung.
 Any console	Jede Konsole
 Names as on	Namen wie auf
 Set every key back to its default, the shortcuts' too?	Alle Tasten auf den Standard zurücksetzen, auch die Kurzbefehle?
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	Wähle den Ordner 
 Saves from a ZIP file	Spielstände aus einer ZIP-Datei
 Choose the ZIP file with the saves	Wähle die ZIP-Datei mit den Spielständen
 ZIP files	ZIP-Dateien
-RetroArch artwork	Bilder von RetroArch
 Open the NeoBandit folder	NeoBandit-Ordner öffnen
 State %1	Zustand %1
 Bigger covers	Größere Cover
 Smaller covers	Kleinere Cover
 Toolbar	Symbolleiste
 Full screen UI	Vollbild-Oberfläche
-Tools	Werkzeuge
 Keys	Tasten
 Show the log	Protokoll anzeigen
 None yet	Noch keine
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	Importiert: %1 Spielstände und %2 Zustände.
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 Dateien gehören zu keinem bekannten System: Lege sie in einen Ordner mit dessen Namen („gba“, „psx“...).
 %1 files were skipped: older copies, or a format that can't be used.	%1 Dateien übersprungen: ältere Kopien oder ein nicht verwendbares Format.
 The saves they replaced are kept next to them, as ".backup1".	Die ersetzten Spielstände bleiben mit der Endung „.backup1“ daneben.
-State slot for gamepads	Zustandsplatz für Gamepads
-State slot for %1	Zustandsplatz für %1
 Show in its folder	Im Ordner anzeigen
 It's saved first, and continues from here the next time.	Es wird vorher gespeichert und geht nächstes Mal hier weiter.
 Close %1?	%1 schließen?

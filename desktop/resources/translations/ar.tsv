@@ -219,7 +219,7 @@ Touch screen	شاشة اللمس
 Mouse	الفأرة
 On consoles without a stick, the left stick's keys move the d-pad.	على الأجهزة التي بلا عصا، تحرك مفاتيح العصا اليسرى الأسهم.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	تتلقى ألعاب DOS كل المفاتيح عدا مفتاح ملء الشاشة: اضغط مطولًا على Ctrl لمفاتيح التطبيق (Ctrl+F1 للقائمة).
-Change them in Tools > Settings > Controls.	غيّرها من الأدوات > الإعدادات > التحكم.
+Change them in Settings > Controls.	غيّرها من الإعدادات > التحكم.
 Any console	أي جهاز
 Names as on	الأسماء كما في
 Set every key back to its default, the shortcuts' too?	إعادة كل المفاتيح إلى قيمها الافتراضية، بما فيها الاختصارات؟
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	اختر مجلد 
 Saves from a ZIP file	حفظ من ملف ZIP
 Choose the ZIP file with the saves	اختر ملف ZIP الذي فيه الحفظ
 ZIP files	ملفات ZIP
-RetroArch artwork	صور RetroArch
 Open the NeoBandit folder	فتح مجلد NeoBandit
 State %1	الحالة %1
 Bigger covers	أغلفة أكبر
 Smaller covers	أغلفة أصغر
 Toolbar	شريط الأدوات
 Full screen UI	واجهة ملء الشاشة
-Tools	الأدوات
 Keys	المفاتيح
 Show the log	إظهار السجل
 None yet	لا شيء بعد
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	استُورد: الحفظ %1، الحالات
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	ملفات لا تخص أي نظام معروف: %1. ضعها في مجلد باسم نظامها ("gba"، "psx"...).
 %1 files were skipped: older copies, or a format that can't be used.	ملفات متجاوزة: %1. نسخ أقدم، أو صيغة لا يمكن استخدامها.
 The saves they replaced are kept next to them, as ".backup1".	ما استُبدل من الحفظ يبقى بجانبه باسم ".backup1".
-State slot for gamepads	خانة الحالة لأيدي التحكم
-State slot for %1	خانة الحالة لـ %1
 Show in its folder	إظهار في مجلده
 It's saved first, and continues from here the next time.	تُحفظ أولًا، وتتابع من هنا في المرة القادمة.
 Close %1?	إغلاق %1؟

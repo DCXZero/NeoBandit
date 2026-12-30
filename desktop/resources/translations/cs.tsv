@@ -219,7 +219,7 @@ Touch screen	Dotyková obrazovka
 Mouse	Myš
 On consoles without a stick, the left stick's keys move the d-pad.	Na konzolích bez páčky ovládají klávesy levé páčky směrový kříž.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	Hry pro DOS dostávají všechny klávesy kromě té pro celou obrazovku: pro klávesy aplikace držte Ctrl (Ctrl+F1 pro nabídku).
-Change them in Tools > Settings > Controls.	Změníte je v Nástroje > Nastavení > Ovládání.
+Change them in Settings > Controls.	Změníte je v Nastavení > Ovládání.
 Any console	Libovolná konzole
 Names as on	Názvy jako na
 Set every key back to its default, the shortcuts' too?	Vrátit všechny klávesy na výchozí, i ty pro zkratky?
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	Vyberte složku ji
 Saves from a ZIP file	Uložené pozice ze souboru ZIP
 Choose the ZIP file with the saves	Vyberte soubor ZIP s uloženými pozicemi
 ZIP files	Soubory ZIP
-RetroArch artwork	Obrázky z RetroArch
 Open the NeoBandit folder	Otevřít složku NeoBandit
 State %1	Stav %1
 Bigger covers	Větší obaly
 Smaller covers	Menší obaly
 Toolbar	Panel nástrojů
 Full screen UI	Celoobrazovkové rozhraní
-Tools	Nástroje
 Keys	Klávesy
 Show the log	Zobrazit protokol
 None yet	Zatím žádné
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	Importováno: pozice %1, stavy %2.
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	Soubory, které nepatří žádnému známému systému: %1. Dejte je do složky s jeho názvem („gba“, „psx“...).
 %1 files were skipped: older copies, or a format that can't be used.	Přeskočené soubory: %1. Jde o starší kopie nebo formát, který nelze použít.
 The saves they replaced are kept next to them, as ".backup1".	Nahrazené pozice zůstaly vedle jako „.backup1“.
-State slot for gamepads	Pozice stavu pro ovladače
-State slot for %1	Pozice stavu pro %1
 Show in its folder	Zobrazit ve složce
 It's saved first, and continues from here the next time.	Nejprve se uloží a příště bude pokračovat odsud.
 Close %1?	Zavřít %1?

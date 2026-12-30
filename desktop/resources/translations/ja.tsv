@@ -219,7 +219,7 @@ Touch screen	タッチ画面
 Mouse	マウス
 On consoles without a stick, the left stick's keys move the d-pad.	スティックのない機種では、左スティックのキーで十字キーを動かします。
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	DOS のゲームには全画面以外のすべてのキーが送られます。アプリのキーは Ctrl を押しながら使います（メニューは Ctrl+F1）。
-Change them in Tools > Settings > Controls.	ツール > 設定 > 操作 で変更できます。
+Change them in Settings > Controls.	設定 > 操作 で変更できます。
 Any console	すべての機種
 Names as on	名前の表示
 Set every key back to its default, the shortcuts' too?	ショートカットも含め、すべてのキーを既定に戻しますか？
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	ほかのエミュ
 Saves from a ZIP file	ZIP ファイルのセーブ
 Choose the ZIP file with the saves	セーブの入った ZIP ファイルを選択
 ZIP files	ZIP ファイル
-RetroArch artwork	RetroArch のアートワーク
 Open the NeoBandit folder	NeoBandit フォルダを開く
 State %1	状態 %1
 Bigger covers	カバーを大きく
 Smaller covers	カバーを小さく
 Toolbar	ツールバー
 Full screen UI	全画面インターフェース
-Tools	ツール
 Keys	キー
 Show the log	ログを表示
 None yet	まだありません
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	インポート完了: セーブ %1、状態 %
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 個のファイルは機種が不明です。機種名のフォルダ（「gba」「psx」など）に入れてください。
 %1 files were skipped: older copies, or a format that can't be used.	%1 個のファイルをスキップしました。古いコピーか、使えない形式です。
 The saves they replaced are kept next to them, as ".backup1".	置き換えたセーブは「.backup1」として隣に残ります。
-State slot for gamepads	コントローラーの状態スロット
-State slot for %1	%1 の状態スロット
 Show in its folder	フォルダに表示
 It's saved first, and continues from here the next time.	先に保存され、次回はここから続きます。
 Close %1?	%1 を終了しますか？

@@ -219,7 +219,7 @@ Touch screen	Écran tactile
 Mouse	Souris
 On consoles without a stick, the left stick's keys move the d-pad.	Sur les consoles sans stick, les touches du stick gauche bougent la croix directionnelle.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	Les jeux DOS reçoivent toutes les touches sauf celle du plein écran : maintenez Ctrl pour celles de l'application (Ctrl+F1 pour le menu).
-Change them in Tools > Settings > Controls.	Changez-les dans Outils > Paramètres > Commandes.
+Change them in Settings > Controls.	Changez-les dans Paramètres > Commandes.
 Any console	Toutes les consoles
 Names as on	Noms comme sur
 Set every key back to its default, the shortcuts' too?	Remettre toutes les touches par défaut, celles des raccourcis aussi ?
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	Choisissez le doss
 Saves from a ZIP file	Sauvegardes d'un fichier ZIP
 Choose the ZIP file with the saves	Choisissez le fichier ZIP contenant les sauvegardes
 ZIP files	Fichiers ZIP
-RetroArch artwork	Illustrations de RetroArch
 Open the NeoBandit folder	Ouvrir le dossier de NeoBandit
 State %1	État %1
 Bigger covers	Jaquettes plus grandes
 Smaller covers	Jaquettes plus petites
 Toolbar	Barre d'outils
 Full screen UI	Interface plein écran
-Tools	Outils
 Keys	Touches
 Show the log	Afficher le journal
 None yet	Aucun pour l'instant
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	Importés : %1 sauvegardes et %2 états.
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 fichiers ne sont d'aucun système connu : mettez-les dans un dossier à son nom (« gba », « psx »...).
 %1 files were skipped: older copies, or a format that can't be used.	%1 fichiers ignorés : copies plus anciennes, ou format inutilisable.
 The saves they replaced are kept next to them, as ".backup1".	Les sauvegardes remplacées sont gardées à côté, avec la fin « .backup1 ».
-State slot for gamepads	Emplacement d'état pour les manettes
-State slot for %1	Emplacement d'état pour %1
 Show in its folder	Afficher dans son dossier
 It's saved first, and continues from here the next time.	Il est d'abord sauvegardé, et reprendra d'ici la prochaine fois.
 Close %1?	Fermer %1 ?

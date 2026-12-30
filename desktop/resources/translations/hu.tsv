@@ -219,7 +219,7 @@ Touch screen	Érintőképernyő
 Mouse	Egér
 On consoles without a stick, the left stick's keys move the d-pad.	Kar nélküli konzolokon a bal kar billentyűi az iránypadot mozgatják.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	A DOS-játékok a teljes képernyő kivételével minden billentyűt megkapnak: az alkalmazáséihoz tartsd nyomva a Ctrl-t (Ctrl+F1 a menü).
-Change them in Tools > Settings > Controls.	Itt módosíthatod: Eszközök > Beállítások > Vezérlés.
+Change them in Settings > Controls.	Itt módosíthatod: Beállítások > Vezérlés.
 Any console	Bármely konzol
 Names as on	Nevek, mint ezen:
 Set every key back to its default, the shortcuts' too?	Minden billentyűt visszaállítasz, a gyorsparancsokét is?
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	Válaszd ki a más
 Saves from a ZIP file	Mentések ZIP-fájlból
 Choose the ZIP file with the saves	Válaszd ki a mentéseket tartalmazó ZIP-fájlt
 ZIP files	ZIP-fájlok
-RetroArch artwork	RetroArch-képek
 Open the NeoBandit folder	A NeoBandit mappa megnyitása
 State %1	%1. állapot
 Bigger covers	Nagyobb borítók
 Smaller covers	Kisebb borítók
 Toolbar	Eszköztár
 Full screen UI	Teljes képernyős felület
-Tools	Eszközök
 Keys	Billentyűk
 Show the log	A napló megjelenítése
 None yet	Még nincs
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	Importálva: %1 mentés és %2 állapot.
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 fájl egyik ismert rendszerhez sem tartozik: tedd őket a rendszer nevét viselő mappába („gba”, „psx”...).
 %1 files were skipped: older copies, or a format that can't be used.	%1 fájl kihagyva: régebbi másolatok vagy nem használható formátum.
 The saves they replaced are kept next to them, as ".backup1".	A lecserélt mentések mellettük maradtak „.backup1” néven.
-State slot for gamepads	Állapothely kontrollerekhez
-State slot for %1	Állapothely ehhez: %1
 Show in its folder	Megjelenítés a mappájában
 It's saved first, and continues from here the next time.	Előbb menti, és legközelebb innen folytatódik.
 Close %1?	Bezárod: %1?

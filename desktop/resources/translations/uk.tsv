@@ -219,7 +219,7 @@ Touch screen	Сенсорний екран
 Mouse	Миша
 On consoles without a stick, the left stick's keys move the d-pad.	На консолях без стіка клавіші лівого стіка керують хрестовиною.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	Ігри DOS отримують усі клавіші, крім повноекранної: утримуйте Ctrl для клавіш застосунку (Ctrl+F1 — меню).
-Change them in Tools > Settings > Controls.	Змінити їх можна в розділі Інструменти > Налаштування > Керування.
+Change them in Settings > Controls.	Змінити їх можна в розділі Налаштування > Керування.
 Any console	Будь-яка консоль
 Names as on	Назви як на
 Set every key back to its default, the shortcuts' too?	Повернути всі клавіші до типових, зокрема швидких дій?
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	Виберіть �
 Saves from a ZIP file	Збереження із ZIP-файлу
 Choose the ZIP file with the saves	Виберіть ZIP-файл зі збереженнями
 ZIP files	ZIP-файли
-RetroArch artwork	Зображення RetroArch
 Open the NeoBandit folder	Відкрити теку NeoBandit
 State %1	Стан %1
 Bigger covers	Більші обкладинки
 Smaller covers	Менші обкладинки
 Toolbar	Панель інструментів
 Full screen UI	Повноекранний інтерфейс
-Tools	Інструменти
 Keys	Клавіші
 Show the log	Показати журнал
 None yet	Ще немає
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	Імпортовано: збережень %1,
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	Файли, що не належать жодній відомій системі: %1. Помістіть їх у теку з її назвою («gba», «psx»...).
 %1 files were skipped: older copies, or a format that can't be used.	Пропущено файлів: %1. Це старіші копії або непридатний формат.
 The saves they replaced are kept next to them, as ".backup1".	Замінені збереження залишилися поруч як «.backup1».
-State slot for gamepads	Слот стану для геймпадів
-State slot for %1	Слот стану для %1
 Show in its folder	Показати в теці
 It's saved first, and continues from here the next time.	Спочатку вона збережеться і наступного разу продовжиться звідси.
 Close %1?	Закрити %1?

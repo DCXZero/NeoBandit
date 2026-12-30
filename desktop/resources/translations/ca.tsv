@@ -219,7 +219,7 @@ Touch screen	Pantalla tàctil
 Mouse	Ratolí
 On consoles without a stick, the left stick's keys move the d-pad.	A les consoles sense palanca, les tecles de la palanca esquerra mouen la creueta.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	Els jocs de DOS reben totes les tecles menys la de pantalla completa: mantén Ctrl per a les de l'aplicació (Ctrl+F1 per al menú).
-Change them in Tools > Settings > Controls.	Canvia-les a Eines > Configuració > Controls.
+Change them in Settings > Controls.	Canvia-les a Configuració > Controls.
 Any console	Qualsevol consola
 Names as on	Noms com a
 Set every key back to its default, the shortcuts' too?	Vols tornar totes les tecles al valor predeterminat, també les de les dreceres?
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	Tria la carpeta de
 Saves from a ZIP file	Partides d'un fitxer ZIP
 Choose the ZIP file with the saves	Tria el fitxer ZIP amb les partides
 ZIP files	Fitxers ZIP
-RetroArch artwork	Imatges de RetroArch
 Open the NeoBandit folder	Obre la carpeta de NeoBandit
 State %1	Estat %1
 Bigger covers	Caràtules més grans
 Smaller covers	Caràtules més petites
 Toolbar	Barra d'eines
 Full screen UI	Interfície de pantalla completa
-Tools	Eines
 Keys	Tecles
 Show the log	Mostra el registre
 None yet	Encara cap
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	Importats: %1 partides i %2 estats.
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 fitxers no són de cap sistema conegut: posa'ls en una carpeta amb el seu nom ("gba", "psx"...).
 %1 files were skipped: older copies, or a format that can't be used.	%1 fitxers omesos: còpies més antigues, o un format que no es pot fer servir.
 The saves they replaced are kept next to them, as ".backup1".	Les partides substituïdes es conserven al costat, com a ".backup1".
-State slot for gamepads	Ranura d'estat per a comandaments
-State slot for %1	Ranura d'estat per a %1
 Show in its folder	Mostra a la seva carpeta
 It's saved first, and continues from here the next time.	Primer es desa, i la propera vegada continua des d'aquí.
 Close %1?	Vols tancar %1?

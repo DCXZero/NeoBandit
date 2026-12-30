@@ -219,7 +219,7 @@ Touch screen	Dokunmatik ekran
 Mouse	Fare
 On consoles without a stick, the left stick's keys move the d-pad.	Çubuğu olmayan konsollarda sol çubuğun tuşları yön tuşlarını oynatır.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	DOS oyunları tam ekran tuşu dışındaki her tuşu alır: uygulamanınkiler için Ctrl'yi basılı tut (menü için Ctrl+F1).
-Change them in Tools > Settings > Controls.	Araçlar > Ayarlar > Kontroller bölümünden değiştir.
+Change them in Settings > Controls.	Ayarlar > Kontroller bölümünden değiştir.
 Any console	Herhangi bir konsol
 Names as on	Adlar şunun gibi:
 Set every key back to its default, the shortcuts' too?	Kısayollarınki dahil tüm tuşlar varsayılana dönsün mü?
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	Diğer emülatör�
 Saves from a ZIP file	ZIP dosyasından kayıtlar
 Choose the ZIP file with the saves	Kayıtların olduğu ZIP dosyasını seç
 ZIP files	ZIP dosyaları
-RetroArch artwork	RetroArch resimleri
 Open the NeoBandit folder	NeoBandit klasörünü aç
 State %1	Durum %1
 Bigger covers	Daha büyük kapaklar
 Smaller covers	Daha küçük kapaklar
 Toolbar	Araç çubuğu
 Full screen UI	Tam ekran arayüzü
-Tools	Araçlar
 Keys	Tuşlar
 Show the log	Günlüğü göster
 None yet	Henüz yok
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	İçe aktarıldı: %1 kayıt ve %2 durum.
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 dosya bilinen bir sisteme ait değil: onları sistemin adını taşıyan bir klasöre koy (“gba”, “psx”...).
 %1 files were skipped: older copies, or a format that can't be used.	%1 dosya atlandı: daha eski kopyalar veya kullanılamayan bir biçim.
 The saves they replaced are kept next to them, as ".backup1".	Yerine geçilen kayıtlar yanında “.backup1” olarak kalır.
-State slot for gamepads	Oyun kolları için durum yuvası
-State slot for %1	%1 için durum yuvası
 Show in its folder	Klasöründe göster
 It's saved first, and continues from here the next time.	Önce kaydedilir ve bir dahaki sefere buradan devam eder.
 Close %1?	%1 kapatılsın mı?

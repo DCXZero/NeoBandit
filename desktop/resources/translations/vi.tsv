@@ -219,7 +219,7 @@ Touch screen	Màn hình cảm ứng
 Mouse	Chuột
 On consoles without a stick, the left stick's keys move the d-pad.	Trên máy không có cần, các phím của cần trái sẽ di chuyển D-pad.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	Trò chơi DOS nhận mọi phím trừ phím toàn màn hình: giữ Ctrl để dùng phím của ứng dụng (Ctrl+F1 để mở menu).
-Change them in Tools > Settings > Controls.	Thay đổi trong Công cụ > Cài đặt > Điều khiển.
+Change them in Settings > Controls.	Thay đổi trong Cài đặt > Điều khiển.
 Any console	Mọi máy
 Names as on	Tên như trên
 Set every key back to its default, the shortcuts' too?	Đưa mọi phím về mặc định, kể cả phím tắt?
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	Chọn thư mục 
 Saves from a ZIP file	Bản lưu từ tệp ZIP
 Choose the ZIP file with the saves	Chọn tệp ZIP chứa bản lưu
 ZIP files	Tệp ZIP
-RetroArch artwork	Hình của RetroArch
 Open the NeoBandit folder	Mở thư mục NeoBandit
 State %1	Trạng thái %1
 Bigger covers	Ảnh bìa lớn hơn
 Smaller covers	Ảnh bìa nhỏ hơn
 Toolbar	Thanh công cụ
 Full screen UI	Giao diện toàn màn hình
-Tools	Công cụ
 Keys	Phím
 Show the log	Hiện nhật ký
 None yet	Chưa có
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	Đã nhập: %1 bản lưu và %2 trạng thá
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 tệp không thuộc hệ máy nào đã biết: đặt chúng vào thư mục mang tên hệ máy (“gba”, “psx”...).
 %1 files were skipped: older copies, or a format that can't be used.	Đã bỏ qua %1 tệp: bản sao cũ hơn, hoặc định dạng không dùng được.
 The saves they replaced are kept next to them, as ".backup1".	Bản lưu bị thay thế được giữ bên cạnh, dưới dạng “.backup1”.
-State slot for gamepads	Ô trạng thái cho tay cầm
-State slot for %1	Ô trạng thái cho %1
 Show in its folder	Hiện trong thư mục
 It's saved first, and continues from here the next time.	Trò chơi được lưu trước, và lần sau sẽ tiếp tục từ đây.
 Close %1?	Đóng %1?

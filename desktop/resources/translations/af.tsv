@@ -219,7 +219,7 @@ Touch screen	Raakskerm
 Mouse	Muis
 On consoles without a stick, the left stick's keys move the d-pad.	Op konsoles sonder 'n stok beweeg die linkerstok se sleutels die d-pad.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	DOS-speletjies kry elke sleutel behalwe dié vir volskerm: hou Ctrl vir die toepassing s'n (Ctrl+F1 vir die kieslys).
-Change them in Tools > Settings > Controls.	Verander dit in Gereedskap > Instellings > Kontroles.
+Change them in Settings > Controls.	Verander dit in Instellings > Kontroles.
 Any console	Enige konsole
 Names as on	Name soos op
 Set every key back to its default, the shortcuts' too?	Stel elke sleutel terug na sy verstek, ook die kortpaaie s'n?
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	Kies die ander emu
 Saves from a ZIP file	Gestoorde speletjies uit 'n ZIP-lêer
 Choose the ZIP file with the saves	Kies die ZIP-lêer met die gestoorde speletjies
 ZIP files	ZIP-lêers
-RetroArch artwork	RetroArch-prente
 Open the NeoBandit folder	Maak die NeoBandit-gids oop
 State %1	Toestand %1
 Bigger covers	Groter omslae
 Smaller covers	Kleiner omslae
 Toolbar	Nutsbalk
 Full screen UI	Volskermkoppelvlak
-Tools	Gereedskap
 Keys	Sleutels
 Show the log	Wys die log
 None yet	Nog geen
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	Ingevoer: %1 gestoorde speletjies en %2 toesta
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 lêers is van geen bekende stelsel nie: sit dit in 'n gids met sy naam ("gba", "psx"...).
 %1 files were skipped: older copies, or a format that can't be used.	%1 lêers is oorgeslaan: ouer kopieë, of 'n formaat wat nie gebruik kan word nie.
 The saves they replaced are kept next to them, as ".backup1".	Die gestoorde speletjies wat hulle vervang het, word langsaan gehou, as ".backup1".
-State slot for gamepads	Toestandgleuf vir speelkontroles
-State slot for %1	Toestandgleuf vir %1
 Show in its folder	Wys in sy gids
 It's saved first, and continues from here the next time.	Dit word eers gestoor, en gaan volgende keer hiervandaan voort.
 Close %1?	Maak %1 toe?

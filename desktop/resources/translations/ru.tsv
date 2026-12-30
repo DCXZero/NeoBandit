@@ -219,7 +219,7 @@ Touch screen	Сенсорный экран
 Mouse	Мышь
 On consoles without a stick, the left stick's keys move the d-pad.	На консолях без стика клавиши левого стика управляют крестовиной.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	Игры DOS получают все клавиши, кроме полноэкранной: удерживайте Ctrl для клавиш приложения (Ctrl+F1 — меню).
-Change them in Tools > Settings > Controls.	Изменить их можно в разделе Инструменты > Настройки > Управление.
+Change them in Settings > Controls.	Изменить их можно в разделе Настройки > Управление.
 Any console	Любая консоль
 Names as on	Названия как на
 Set every key back to its default, the shortcuts' too?	Вернуть все клавиши к значениям по умолчанию, включая быстрые действия?
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	Выберите �
 Saves from a ZIP file	Сохранения из ZIP-файла
 Choose the ZIP file with the saves	Выберите ZIP-файл с сохранениями
 ZIP files	ZIP-файлы
-RetroArch artwork	Изображения RetroArch
 Open the NeoBandit folder	Открыть папку NeoBandit
 State %1	Состояние %1
 Bigger covers	Обложки крупнее
 Smaller covers	Обложки мельче
 Toolbar	Панель инструментов
 Full screen UI	Полноэкранный интерфейс
-Tools	Инструменты
 Keys	Клавиши
 Show the log	Показать журнал
 None yet	Пока нет
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	Импортировано: сохранени
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	Файлы, не относящиеся ни к одной известной системе: %1. Поместите их в папку с её названием («gba», «psx»...).
 %1 files were skipped: older copies, or a format that can't be used.	Пропущено файлов: %1. Это старые копии или неподдерживаемый формат.
 The saves they replaced are kept next to them, as ".backup1".	Заменённые сохранения остались рядом как «.backup1».
-State slot for gamepads	Слот состояния для геймпадов
-State slot for %1	Слот состояния для %1
 Show in its folder	Показать в папке
 It's saved first, and continues from here the next time.	Сначала она сохранится и в следующий раз продолжится отсюда.
 Close %1?	Закрыть %1?

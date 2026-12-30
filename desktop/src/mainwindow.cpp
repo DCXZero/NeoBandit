@@ -374,19 +374,17 @@ void MainWindow::createMenus() {
     file->addSeparator();
     file->addAction(tl("&Add games folder..."), this, &MainWindow::addGamesFolder);
     rescanAction = file->addAction(tl("Re&scan library"), QKeySequence(Qt::Key_F5), this, [this] { rescan(); });
-    auto* importMenu = file->addMenu(tl("&Import"));
-    importMenu->addAction(tl("Saves from a &folder..."), this, [this] { chooseSaves(false); });
-    importMenu->addAction(tl("Saves from a &ZIP file..."), this, [this] { chooseSaves(true); });
-    importMenu->addAction(tl("&RetroArch artwork..."), this, &MainWindow::importCovers);
-    file->addSeparator();
     file->addAction(tl("Open the &NeoBandit folder"), this, [this] {
         QDesktopServices::openUrl(QUrl::fromLocalFile(QString::fromStdString(data.root())));
     });
+    file->addSeparator();
+    file->addAction(tl("S&ettings..."), QKeySequence("Ctrl+,"), this, [this] { showSettings(); });
     file->addSeparator();
     file->addAction(tl("E&xit"), this, &QWidget::close);
 
     gameMenu = menuBar()->addMenu(tl("&Game"));
     keyed(gameMenu->addAction(tl("Game &menu"), this, [this] { bigScreen->showMenu(); }), Action::Menu);
+    gameMenu->addSeparator();
     pauseAction = keyed(gameMenu->addAction(tl("&Pause"), this, [this] { setPaused(!paused); }), Action::Pause);
     pauseAction->setCheckable(true);
     gameMenu->addAction(tl("&Restart..."), this, [this] { bigScreen->askToReset(); });
@@ -394,37 +392,18 @@ void MainWindow::createMenus() {
     gameMenu->addSeparator();
     stateActions << gameMenu->addAction(tl("&Save state..."), this, [this] { bigScreen->showStates(false); })
                  << gameMenu->addAction(tl("&Load state..."), this, [this] { bigScreen->showStates(true); });
-    slotMenu = gameMenu->addMenu("");
-    stateActions << slotMenu->menuAction();
-    slotActions = new QActionGroup(this);
-    for (int i = 0; i < lemuroid::saves::MAX_STATES; i++) {
-        auto* action = slotMenu->addAction(tl("State %1").arg(i + 1), this, [this, i] { slot = i; });
-        action->setCheckable(true);
-        action->setChecked(i == 0);
-        slotActions->addAction(action);
-    }
-    gameMenu->addSeparator();
     diskMenu = gameMenu->addMenu(tl("&Disc"));
     diskActions = new QActionGroup(this);
     setDisks(0, 0);
-    keyed(gameMenu->addAction(tl("C&heats..."), this, [this] { bigScreen->showCheats(); }), Action::Cheats);
+    gameMenu->addSeparator();
     fastForwardAction = keyed(gameMenu->addAction(tl("&Fast-forward"), this, &MainWindow::lockFastForward), Action::FastForwardToggle);
     fastForwardAction->setCheckable(true);
-    speedMenu = gameMenu->addMenu(tl("Fast-forward speed"));
-    speedActions = new QActionGroup(this);
-    for (const auto& [speed, name] : BigScreen::fastForwardSpeeds()) {
-        auto* action = speedMenu->addAction(name, this, [this, speed = speed.toInt()] { settings.setFastForwardSpeed(speed); updatePlay(); });
-        action->setCheckable(true);
-        action->setData(speed);
-        speedActions->addAction(action);
-    }
-    keyed(gameMenu->addAction(tl("Save a scree&nshot"), this, [this] { player->saveScreenshot(); }), Action::Screenshot);
-    gameMenu->addSeparator();
     muteAction = keyed(gameMenu->addAction(tl("M&ute"), this, &MainWindow::setMuted), Action::Mute);
     muteAction->setCheckable(true);
+    keyed(gameMenu->addAction(tl("Save a scree&nshot"), this, [this] { player->saveScreenshot(); }), Action::Screenshot);
 
-    auto* viewMenu = menuBar()->addMenu(tl("&View"));
-    filterMenu = viewMenu->addMenu(tl("&Video filter"));
+    // Of the toolbar's button.
+    filterMenu = new QMenu(this);
     filterActions = new QActionGroup(this);
     for (const auto& [id, name] : videoFilters()) {
         auto* action = filterMenu->addAction(name, this, [this, id = id] { setFilter(id); });
@@ -448,16 +427,8 @@ void MainWindow::createMenus() {
         updatePlay();
     });
     systemFilterAction->setCheckable(true);
-    auto* fpsMenu = viewMenu->addMenu(tl("Show &FPS"));
-    fpsActions = new QActionGroup(this);
-    for (int i = 0; i < int(fpsModes().size()); i++) {
-        auto* action = fpsMenu->addAction(fpsModes()[i], this, [this, i] { setFpsMode(i); });
-        action->setCheckable(true);
-        fpsActions->addAction(action);
-    }
-    fpsMenu->addSeparator();
-    keyed(fpsMenu->addAction(tl("&Next"), this, [this] { setFpsMode((settings.fpsMode() + 1) % int(fpsModes().size())); }), Action::ShowFps);
-    viewMenu->addSeparator();
+
+    auto* viewMenu = menuBar()->addMenu(tl("&View"));
     auto* views = new QActionGroup(this);
     for (auto* action : {gridAction, listAction}) {
         action->setCheckable(true);
@@ -468,6 +439,7 @@ void MainWindow::createMenus() {
         connect(action, &QAction::triggered, this, [this, action] { setListView(action == listAction); });
     }
     viewMenu->addAction(detailsAction);
+    viewMenu->addSeparator();
     viewMenu->addAction(tl("&Bigger covers"), QKeySequence("Ctrl++"), this, [this] { changeCoverSize(20); });
     viewMenu->addAction(tl("S&maller covers"), QKeySequence("Ctrl+-"), this, [this] { changeCoverSize(-20); });
     viewMenu->addSeparator();
@@ -480,32 +452,17 @@ void MainWindow::createMenus() {
     fullscreenAction = keyed(viewMenu->addAction(tl("Full screen U&I"), this, &MainWindow::switchUi), Action::FullScreen);
     fullscreenAction->setCheckable(true);
 
-    auto* tools = menuBar()->addMenu(tl("&Tools"));
-    tools->addAction(tl("&Settings..."), QKeySequence("Ctrl+,"), this, [this] { showSettings(); });
-    tools->addAction(tl("&Controls..."), this, [this] { showSettings(SettingsPage::Controls); });
-    tools->addSeparator();
-    tools->addAction(tl("Download all &artwork"), this, &MainWindow::downloadArtwork);
-    tools->addAction(tl("Download all c&heats"), this, &MainWindow::downloadCheats);
-    tools->addAction(text("bios_check_title"), this, &MainWindow::checkBios);
-
     auto* help = menuBar()->addMenu(tl("&Help"));
     keysAction = help->addAction(tl("&Keys"), QKeySequence(Qt::Key_F1), this, &MainWindow::showKeys);
     help->addAction("&Wiki", this, [] { QDesktopServices::openUrl(QUrl(WIKI)); });
     help->addAction(text("about_report_problem"), this, [] { QDesktopServices::openUrl(QUrl(PROBLEMS_PAGE)); });
-    help->addAction(tl("Copy version info"), this, [this] {
-        QGuiApplication::clipboard()->setText(versionReport());
-        mention(tl("Copied"));
-    });
     help->addSeparator();
-    help->addAction(tl("Emulated &systems"), this, [this] { showSystems(this, data); });
     help->addAction(tl("Check for &updates"), this, [this] { checkForUpdates(true); });
-    help->addAction(tl("Show the &log"), this, [this] { showInFolder(QString::fromStdString(data.logFile())); });
-    help->addSeparator();
     help->addAction(tl("&About"), this, &MainWindow::showAbout);
     // As the toolbar's buttons.
-    for (auto* menu : {file, gameMenu, viewMenu, tools, help}) connect(menu, &QMenu::aboutToShow, this, [this] { bigScreen->closeMenu(); });
+    for (auto* menu : {file, gameMenu, viewMenu, help}) connect(menu, &QMenu::aboutToShow, this, [this] { bigScreen->closeMenu(); });
     // With the menu bar hidden (full screen) their shortcuts still work.
-    for (auto* menu : {file, gameMenu, viewMenu, tools}) for (auto* action : menu->actions()) if (!action->shortcut().isEmpty()) addAction(action);
+    for (auto* menu : {file, gameMenu, viewMenu}) for (auto* action : menu->actions()) if (!action->shortcut().isEmpty()) addAction(action);
 }
 
 /** The last ones that are still in the library. */
@@ -848,7 +805,6 @@ void MainWindow::updateActions() {
     pauseAction->setChecked(paused);
     fastForwardAction->setChecked(fastForwardLocked);
     if (!canFastForward) fastForwardAction->setEnabled(false);
-    speedMenu->setEnabled(playing && canFastForward);
     muteAction->setChecked(muted);
     fastButton->setEnabled(playing && canFastForward);
     fastButton->setChecked(playing && fastForwardLocked);
@@ -1340,11 +1296,6 @@ void MainWindow::updateControls() {
         const auto& codes = keyboard.of(does);
         action->setText(keyedTexts[qsizetype(i)] + (codes.empty() ? QString() : '\t' + QString::fromStdString(keyName(codes.front())).replace('&', "&&")));
     }
-    QStringList names;
-    for (const auto does : {Action::SaveState, Action::LoadState}) {
-        if (!keyboard.of(does).empty()) names << QString::fromStdString(keyName(keyboard.of(does).front())).replace('&', "&&");
-    }
-    slotMenu->setTitle(names.isEmpty() ? tl("State sl&ot for gamepads") : tl("State sl&ot for %1").arg(names.join(" + ")));
 }
 
 void MainWindow::showKeys() {
@@ -1648,7 +1599,7 @@ void MainWindow::gameStarted(const QString& path, const QString& systemId, const
     playingTitle = game != nullptr ? game->title : title;
     // Every game starts with its cheats off.
     cheatsOn.clear();
-    setSlot(0);
+    slot = 0;
     setWindowTitle(playingTitle + " - " + NAME);
     statusBar()->hide();
     if (!playingPath.isEmpty()) library.setPlayed(playingPath);
@@ -1839,7 +1790,7 @@ void MainWindow::run(Action action, bool down) {
         case Action::SaveState: player->saveState(slot); break;
         case Action::LoadState: player->loadState(slot); break;
         case Action::NextSlot:
-            setSlot((slot + 1) % lemuroid::saves::MAX_STATES);
+            slot = (slot + 1) % lemuroid::saves::MAX_STATES;
             player->tell({"save", tl("State slot %1").arg(slot + 1).toStdString()});
             break;
         case Action::NextFilter: nextFilter(); break;
@@ -1870,11 +1821,6 @@ void MainWindow::setMuted(bool mute) {
     updateActions();
     // Off, its sign shows for as long as it lasts.
     if (!muted) player->tell({"sound", tls("Sound on")});
-}
-
-void MainWindow::setSlot(int chosen) {
-    slot = chosen;
-    slotActions->actions().at(slot)->setChecked(true);
 }
 
 void MainWindow::setDisks(int current, int all) {
@@ -2005,9 +1951,7 @@ void MainWindow::updatePlay() {
         systemFilterAction->setChecked(!settings.systemFilter(QString::fromStdString(playingSystem->dbName)).isEmpty());
     }
     qualityActions->actions().at(settings.hdQuality())->setChecked(true);
-    for (auto* action : speedActions->actions()) if (action->data().toInt() == settings.fastForwardSpeed()) action->setChecked(true);
     qualityMenu->setEnabled(filter == "hd");
-    fpsActions->actions().at(settings.fpsMode())->setChecked(true);
     auto play = settings.play();
     play.muted = muted;
     player->setPlay(play);

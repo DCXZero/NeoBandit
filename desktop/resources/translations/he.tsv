@@ -219,7 +219,7 @@ Touch screen	מסך מגע
 Mouse	עכבר
 On consoles without a stick, the left stick's keys move the d-pad.	בקונסולות בלי סטיק, המקשים של הסטיק השמאלי מזיזים את כפתורי הכיוון.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	משחקי DOS מקבלים כל מקש חוץ מזה של מסך מלא: החזיקו Ctrl עבור אלה של האפליקציה (Ctrl+F1 לתפריט).
-Change them in Tools > Settings > Controls.	אפשר לשנות אותם בכלים > הגדרות > פקדים.
+Change them in Settings > Controls.	אפשר לשנות אותם בהגדרות > פקדים.
 Any console	כל קונסולה
 Names as on	שמות כמו ב-
 Set every key back to its default, the shortcuts' too?	להחזיר כל מקש לברירת המחדל, גם את אלה של קיצורי הדרך?
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	בחרו את הת
 Saves from a ZIP file	שמירות מקובץ ZIP
 Choose the ZIP file with the saves	בחרו את קובץ ה-ZIP עם השמירות
 ZIP files	קובצי ZIP
-RetroArch artwork	התמונות של RetroArch
 Open the NeoBandit folder	פתיחת תיקיית NeoBandit
 State %1	מצב %1
 Bigger covers	עטיפות גדולות יותר
 Smaller covers	עטיפות קטנות יותר
 Toolbar	סרגל כלים
 Full screen UI	ממשק מסך מלא
-Tools	כלים
 Keys	מקשים
 Show the log	הצגת היומן
 None yet	עוד אין
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	יובאו: %1 שמירות ו-%2 מצבים.
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 קבצים לא שייכים לאף מערכת מוכרת: שימו אותם בתיקייה בשם שלה ("gba", "psx"...).
 %1 files were skipped: older copies, or a format that can't be used.	%1 קבצים דולגו: עותקים ישנים יותר, או פורמט שאי אפשר להשתמש בו.
 The saves they replaced are kept next to them, as ".backup1".	השמירות שהוחלפו נשארות לידם, בתור ".backup1".
-State slot for gamepads	חריץ מצב לבקרים
-State slot for %1	חריץ מצב עבור %1
 Show in its folder	הצגה בתיקייה
 It's saved first, and continues from here the next time.	המשחק נשמר קודם, וימשיך מכאן בפעם הבאה.
 Close %1?	לסגור את %1?

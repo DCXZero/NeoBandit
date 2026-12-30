@@ -219,7 +219,7 @@ Touch screen	Berøringsskjerm
 Mouse	Mus
 On consoles without a stick, the left stick's keys move the d-pad.	På konsoller uten spak flytter tastene for venstre spak styrekorset.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	DOS-spill får alle taster unntatt den for fullskjerm: hold Ctrl for appens (Ctrl+F1 for menyen).
-Change them in Tools > Settings > Controls.	Endre dem i Verktøy > Innstillinger > Kontroller.
+Change them in Settings > Controls.	Endre dem i Innstillinger > Kontroller.
 Any console	Alle konsoller
 Names as on	Navn som på
 Set every key back to its default, the shortcuts' too?	Sette alle taster tilbake til standard, også snarveienes?
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	Velg mappen til de
 Saves from a ZIP file	Lagringer fra en ZIP-fil
 Choose the ZIP file with the saves	Velg ZIP-filen med lagringene
 ZIP files	ZIP-filer
-RetroArch artwork	Bilder fra RetroArch
 Open the NeoBandit folder	Åpne NeoBandit-mappen
 State %1	Hurtiglager %1
 Bigger covers	Større omslag
 Smaller covers	Mindre omslag
 Toolbar	Verktøylinje
 Full screen UI	Fullskjermvisning
-Tools	Verktøy
 Keys	Taster
 Show the log	Vis loggen
 None yet	Ingen ennå
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	Importert: %1 lagringer og %2 hurtiglagringer.
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 filer hører ikke til noe kjent system: legg dem i en mappe med navnet på det («gba», «psx»...).
 %1 files were skipped: older copies, or a format that can't be used.	%1 filer ble hoppet over: eldre kopier, eller et format som ikke kan brukes.
 The saves they replaced are kept next to them, as ".backup1".	Lagringene de erstattet, beholdes ved siden av, som «.backup1».
-State slot for gamepads	Hurtiglagerplass for håndkontroller
-State slot for %1	Hurtiglagerplass for %1
 Show in its folder	Vis i mappen
 It's saved first, and continues from here the next time.	Det lagres først, og fortsetter herfra neste gang.
 Close %1?	Lukke %1?

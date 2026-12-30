@@ -219,7 +219,7 @@ Touch screen	Touchskærm
 Mouse	Mus
 On consoles without a stick, the left stick's keys move the d-pad.	På konsoller uden stick flytter venstre sticks taster d-pad'en.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	DOS-spil får alle taster undtagen den til fuld skærm: Hold Ctrl for appens (Ctrl+F1 for menuen).
-Change them in Tools > Settings > Controls.	Skift dem i Værktøjer > Indstillinger > Styring.
+Change them in Settings > Controls.	Skift dem i Indstillinger > Styring.
 Any console	Alle konsoller
 Names as on	Navne som på
 Set every key back to its default, the shortcuts' too?	Sæt alle taster tilbage til standard, også genvejenes?
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	Vælg den anden em
 Saves from a ZIP file	Gemte spil fra en ZIP-fil
 Choose the ZIP file with the saves	Vælg ZIP-filen med de gemte spil
 ZIP files	ZIP-filer
-RetroArch artwork	Billeder fra RetroArch
 Open the NeoBandit folder	Åbn NeoBandit-mappen
 State %1	Status %1
 Bigger covers	Større covers
 Smaller covers	Mindre covers
 Toolbar	Værktøjslinje
 Full screen UI	Fuldskærmsvisning
-Tools	Værktøjer
 Keys	Taster
 Show the log	Vis loggen
 None yet	Ingen endnu
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	Importeret: %1 gemte spil og %2 statusser.
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 filer hører ikke til noget kendt system: Læg dem i en mappe med dets navn ("gba", "psx"...).
 %1 files were skipped: older copies, or a format that can't be used.	%1 filer blev sprunget over: ældre kopier eller et format, der ikke kan bruges.
 The saves they replaced are kept next to them, as ".backup1".	De erstattede gemte spil beholdes ved siden af som ".backup1".
-State slot for gamepads	Statusplads til controllere
-State slot for %1	Statusplads til %1
 Show in its folder	Vis i mappen
 It's saved first, and continues from here the next time.	Det gemmes først og fortsætter herfra næste gang.
 Close %1?	Luk %1?

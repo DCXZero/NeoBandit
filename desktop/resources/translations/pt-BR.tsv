@@ -219,7 +219,7 @@ Touch screen	Tela de toque
 Mouse	Mouse
 On consoles without a stick, the left stick's keys move the d-pad.	Em consoles sem analógico, as teclas do analógico esquerdo movem o direcional.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	Jogos de DOS recebem todas as teclas menos a de tela cheia: segure Ctrl para as do aplicativo (Ctrl+F1 para o menu).
-Change them in Tools > Settings > Controls.	Mude-as em Ferramentas > Configurações > Controles.
+Change them in Settings > Controls.	Mude-as em Configurações > Controles.
 Any console	Qualquer console
 Names as on	Nomes como no
 Set every key back to its default, the shortcuts' too?	Voltar todas as teclas ao padrão, as dos atalhos também?
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	Escolha a pasta do
 Saves from a ZIP file	Saves de um arquivo ZIP
 Choose the ZIP file with the saves	Escolha o arquivo ZIP com os saves
 ZIP files	Arquivos ZIP
-RetroArch artwork	Imagens do RetroArch
 Open the NeoBandit folder	Abrir a pasta do NeoBandit
 State %1	Estado %1
 Bigger covers	Capas maiores
 Smaller covers	Capas menores
 Toolbar	Barra de ferramentas
 Full screen UI	Interface de tela cheia
-Tools	Ferramentas
 Keys	Teclas
 Show the log	Mostrar o registro
 None yet	Nenhum ainda
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	Importados: %1 saves e %2 estados.
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 arquivos não são de nenhum sistema conhecido: coloque-os em uma pasta com o nome dele ("gba", "psx"...).
 %1 files were skipped: older copies, or a format that can't be used.	%1 arquivos ignorados: cópias mais antigas, ou um formato que não pode ser usado.
 The saves they replaced are kept next to them, as ".backup1".	Os saves que substituíram ficam ao lado, como ".backup1".
-State slot for gamepads	Slot de estado para controles
-State slot for %1	Slot de estado para %1
 Show in its folder	Mostrar na pasta
 It's saved first, and continues from here the next time.	Ele é salvo antes, e continua daqui na próxima vez.
 Close %1?	Fechar %1?

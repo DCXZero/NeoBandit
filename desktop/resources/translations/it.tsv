@@ -219,7 +219,7 @@ Touch screen	Touch screen
 Mouse	Mouse
 On consoles without a stick, the left stick's keys move the d-pad.	Sulle console senza levetta, i tasti della levetta sinistra muovono la croce direzionale.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	I giochi DOS ricevono tutti i tasti tranne quello dello schermo intero: tieni premuto Ctrl per quelli dell'app (Ctrl+F1 per il menu).
-Change them in Tools > Settings > Controls.	Cambiali in Strumenti > Impostazioni > Controlli.
+Change them in Settings > Controls.	Cambiali in Impostazioni > Controlli.
 Any console	Qualsiasi console
 Names as on	Nomi come su
 Set every key back to its default, the shortcuts' too?	Riportare tutti i tasti ai valori predefiniti, anche quelli delle scorciatoie?
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	Scegli la cartella
 Saves from a ZIP file	Salvataggi da un file ZIP
 Choose the ZIP file with the saves	Scegli il file ZIP con i salvataggi
 ZIP files	File ZIP
-RetroArch artwork	Immagini di RetroArch
 Open the NeoBandit folder	Apri la cartella di NeoBandit
 State %1	Stato %1
 Bigger covers	Copertine più grandi
 Smaller covers	Copertine più piccole
 Toolbar	Barra degli strumenti
 Full screen UI	Interfaccia a schermo intero
-Tools	Strumenti
 Keys	Tasti
 Show the log	Mostra il registro
 None yet	Ancora nessuno
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	Importati: %1 salvataggi e %2 stati.
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 file non sono di alcun sistema noto: mettili in una cartella con il suo nome ("gba", "psx"...).
 %1 files were skipped: older copies, or a format that can't be used.	%1 file ignorati: copie più vecchie, o un formato non utilizzabile.
 The saves they replaced are kept next to them, as ".backup1".	I salvataggi sostituiti restano accanto, come ".backup1".
-State slot for gamepads	Slot di stato per i controller
-State slot for %1	Slot di stato per %1
 Show in its folder	Mostra nella sua cartella
 It's saved first, and continues from here the next time.	Prima viene salvato, e la prossima volta riprende da qui.
 Close %1?	Chiudere %1?

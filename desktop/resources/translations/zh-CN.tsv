@@ -219,7 +219,7 @@ Touch screen	触摸屏
 Mouse	鼠标
 On consoles without a stick, the left stick's keys move the d-pad.	在没有摇杆的主机上，左摇杆的按键控制方向键。
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	DOS 游戏会接收除全屏键以外的所有按键：按住 Ctrl 可使用应用的按键（Ctrl+F1 打开菜单）。
-Change them in Tools > Settings > Controls.	可在“工具 > 设置 > 控制”中更改。
+Change them in Settings > Controls.	可在“设置 > 控制”中更改。
 Any console	任意主机
 Names as on	名称样式
 Set every key back to its default, the shortcuts' too?	将所有按键恢复为默认值，包括快捷键？
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	选择其他模拟
 Saves from a ZIP file	ZIP 文件中的存档
 Choose the ZIP file with the saves	选择包含存档的 ZIP 文件
 ZIP files	ZIP 文件
-RetroArch artwork	RetroArch 的图片
 Open the NeoBandit folder	打开 NeoBandit 文件夹
 State %1	状态 %1
 Bigger covers	放大封面
 Smaller covers	缩小封面
 Toolbar	工具栏
 Full screen UI	全屏界面
-Tools	工具
 Keys	按键
 Show the log	显示日志
 None yet	暂无
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	已导入：%1 个存档和 %2 个状态。
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 个文件不属于任何已知机种：请将它们放入以机种命名的文件夹（“gba”、“psx”等）。
 %1 files were skipped: older copies, or a format that can't be used.	已跳过 %1 个文件：较旧的副本，或无法使用的格式。
 The saves they replaced are kept next to them, as ".backup1".	被替换的存档以“.backup1”保留在旁边。
-State slot for gamepads	手柄使用的状态栏位
-State slot for %1	%1 使用的状态栏位
 Show in its folder	在文件夹中显示
 It's saved first, and continues from here the next time.	游戏会先保存，下次从这里继续。
 Close %1?	关闭 %1？

@@ -219,7 +219,7 @@ Touch screen	Ecran tactil
 Mouse	Mouse
 On consoles without a stick, the left stick's keys move the d-pad.	Pe consolele fără manetă, tastele manetei stângi mișcă d-pad-ul.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	Jocurile DOS primesc toate tastele, mai puțin cea pentru tot ecranul: ține apăsat Ctrl pentru cele ale aplicației (Ctrl+F1 pentru meniu).
-Change them in Tools > Settings > Controls.	Schimbă-le în Instrumente > Setări > Comenzi.
+Change them in Settings > Controls.	Schimbă-le în Setări > Comenzi.
 Any console	Orice consolă
 Names as on	Nume ca pe
 Set every key back to its default, the shortcuts' too?	Readuci toate tastele la valorile implicite, inclusiv pe cele ale scurtăturilor?
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	Alege dosarul celu
 Saves from a ZIP file	Salvări dintr-un fișier ZIP
 Choose the ZIP file with the saves	Alege fișierul ZIP cu salvările
 ZIP files	Fișiere ZIP
-RetroArch artwork	Imagini din RetroArch
 Open the NeoBandit folder	Deschide dosarul NeoBandit
 State %1	Starea %1
 Bigger covers	Coperți mai mari
 Smaller covers	Coperți mai mici
 Toolbar	Bară de instrumente
 Full screen UI	Interfață pe tot ecranul
-Tools	Instrumente
 Keys	Taste
 Show the log	Arată jurnalul
 None yet	Încă niciuna
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	Importate: salvări %1, stări %2.
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	Fișiere care nu aparțin niciunui sistem cunoscut: %1. Pune-le într-un dosar cu numele lui („gba”, „psx”...).
 %1 files were skipped: older copies, or a format that can't be used.	Fișiere omise: %1. Sunt copii mai vechi sau un format care nu poate fi folosit.
 The saves they replaced are kept next to them, as ".backup1".	Salvările înlocuite rămân alături, ca „.backup1”.
-State slot for gamepads	Slot de stare pentru controllere
-State slot for %1	Slot de stare pentru %1
 Show in its folder	Arată în dosar
 It's saved first, and continues from here the next time.	Este salvat mai întâi și data viitoare continuă de aici.
 Close %1?	Închizi %1?

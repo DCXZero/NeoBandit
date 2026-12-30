@@ -219,7 +219,7 @@ Touch screen	Οθόνη αφής
 Mouse	Ποντίκι
 On consoles without a stick, the left stick's keys move the d-pad.	Σε κονσόλες χωρίς μοχλό, τα πλήκτρα του αριστερού μοχλού κινούν τον σταυρό.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	Τα παιχνίδια DOS λαμβάνουν όλα τα πλήκτρα εκτός από της πλήρους οθόνης: κρατήστε Ctrl για αυτά της εφαρμογής (Ctrl+F1 για το μενού).
-Change them in Tools > Settings > Controls.	Αλλάξτε τα στο Εργαλεία > Ρυθμίσεις > Χειρισμός.
+Change them in Settings > Controls.	Αλλάξτε τα στο Ρυθμίσεις > Χειρισμός.
 Any console	Κάθε κονσόλα
 Names as on	Ονόματα όπως σε
 Set every key back to its default, the shortcuts' too?	Επαναφορά κάθε πλήκτρου στην προεπιλογή, και των συντομεύσεων;
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	Επιλέξτε �
 Saves from a ZIP file	Αποθηκεύσεις από αρχείο ZIP
 Choose the ZIP file with the saves	Επιλέξτε το αρχείο ZIP με τις αποθηκεύσεις
 ZIP files	Αρχεία ZIP
-RetroArch artwork	Εικόνες του RetroArch
 Open the NeoBandit folder	Άνοιγμα του φακέλου NeoBandit
 State %1	Κατάσταση %1
 Bigger covers	Μεγαλύτερα εξώφυλλα
 Smaller covers	Μικρότερα εξώφυλλα
 Toolbar	Γραμμή εργαλείων
 Full screen UI	Περιβάλλον πλήρους οθόνης
-Tools	Εργαλεία
 Keys	Πλήκτρα
 Show the log	Εμφάνιση του αρχείου καταγραφής
 None yet	Κανένα ακόμα
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	Εισήχθησαν: %1 αποθηκεύσε�
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 αρχεία δεν ανήκουν σε κανένα γνωστό σύστημα: βάλτε τα σε φάκελο με το όνομά του («gba», «psx»...).
 %1 files were skipped: older copies, or a format that can't be used.	%1 αρχεία παραλείφθηκαν: παλαιότερα αντίγραφα, ή μορφή που δεν μπορεί να χρησιμοποιηθεί.
 The saves they replaced are kept next to them, as ".backup1".	Οι αποθηκεύσεις που αντικαταστάθηκαν μένουν δίπλα, ως «.backup1».
-State slot for gamepads	Θέση κατάστασης για χειριστήρια
-State slot for %1	Θέση κατάστασης για %1
 Show in its folder	Εμφάνιση στον φάκελό του
 It's saved first, and continues from here the next time.	Αποθηκεύεται πρώτα, και την επόμενη φορά συνεχίζει από εδώ.
 Close %1?	Κλείσιμο του %1;

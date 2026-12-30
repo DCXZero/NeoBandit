@@ -219,7 +219,7 @@ Touch screen	Ecrã tátil
 Mouse	Rato
 On consoles without a stick, the left stick's keys move the d-pad.	Em consolas sem analógico, as teclas do analógico esquerdo movem o direcional.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	Os jogos de DOS recebem todas as teclas menos a de ecrã inteiro: mantém Ctrl para as da aplicação (Ctrl+F1 para o menu).
-Change them in Tools > Settings > Controls.	Muda-as em Ferramentas > Configurações > Controlos.
+Change them in Settings > Controls.	Muda-as em Configurações > Controlos.
 Any console	Qualquer consola
 Names as on	Nomes como na
 Set every key back to its default, the shortcuts' too?	Repor todas as teclas, também as dos atalhos?
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	Escolhe a pasta do
 Saves from a ZIP file	Gravações de um ficheiro ZIP
 Choose the ZIP file with the saves	Escolhe o ficheiro ZIP com as gravações
 ZIP files	Ficheiros ZIP
-RetroArch artwork	Imagens do RetroArch
 Open the NeoBandit folder	Abrir a pasta do NeoBandit
 State %1	Estado %1
 Bigger covers	Capas maiores
 Smaller covers	Capas menores
 Toolbar	Barra de ferramentas
 Full screen UI	Interface de ecrã inteiro
-Tools	Ferramentas
 Keys	Teclas
 Show the log	Mostrar o registo
 None yet	Ainda nenhum
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	Importados: %1 gravações e %2 estados.
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 ficheiros não são de nenhum sistema conhecido: coloca-os numa pasta com o nome dele ("gba", "psx"...).
 %1 files were skipped: older copies, or a format that can't be used.	%1 ficheiros ignorados: cópias mais antigas, ou um formato que não pode ser usado.
 The saves they replaced are kept next to them, as ".backup1".	As gravações substituídas ficam ao lado, como ".backup1".
-State slot for gamepads	Ranhura de estado para comandos
-State slot for %1	Ranhura de estado para %1
 Show in its folder	Mostrar na pasta
 It's saved first, and continues from here the next time.	É gravado primeiro, e continua daqui da próxima vez.
 Close %1?	Fechar %1?

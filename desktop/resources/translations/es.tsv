@@ -219,7 +219,7 @@ Touch screen	Pantalla táctil
 Mouse	Ratón
 On consoles without a stick, the left stick's keys move the d-pad.	En las consolas sin palanca, las teclas de la palanca izquierda mueven la cruceta.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	Los juegos de DOS reciben todas las teclas menos la de pantalla completa: mantén Ctrl para las de la aplicación (Ctrl+F1 para el menú).
-Change them in Tools > Settings > Controls.	Cámbialas en Herramientas > Configuración > Controles.
+Change them in Settings > Controls.	Cámbialas en Configuración > Controles.
 Any console	Cualquier consola
 Names as on	Nombres como en
 Set every key back to its default, the shortcuts' too?	¿Devolver todas las teclas a su valor por defecto, también las de los atajos?
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	Elige la carpeta d
 Saves from a ZIP file	Partidas de un archivo ZIP
 Choose the ZIP file with the saves	Elige el archivo ZIP con las partidas
 ZIP files	Archivos ZIP
-RetroArch artwork	Imágenes de RetroArch
 Open the NeoBandit folder	Abrir la carpeta de NeoBandit
 State %1	Estado %1
 Bigger covers	Carátulas más grandes
 Smaller covers	Carátulas más pequeñas
 Toolbar	Barra de herramientas
 Full screen UI	Interfaz a pantalla completa
-Tools	Herramientas
 Keys	Teclas
 Show the log	Mostrar el registro
 None yet	Ninguno aún
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	Importados: %1 partidas y %2 estados.
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 archivos no son de ningún sistema conocido: ponlos en una carpeta con su nombre ("gba", "psx"...).
 %1 files were skipped: older copies, or a format that can't be used.	%1 archivos omitidos: copias más antiguas, o un formato que no se puede usar.
 The saves they replaced are kept next to them, as ".backup1".	Las partidas que reemplazaron se conservan a su lado, como ".backup1".
-State slot for gamepads	Ranura de estado para mandos
-State slot for %1	Ranura de estado para %1
 Show in its folder	Mostrar en su carpeta
 It's saved first, and continues from here the next time.	Antes se guarda, y la próxima vez continúa desde aquí.
 Close %1?	¿Cerrar %1?

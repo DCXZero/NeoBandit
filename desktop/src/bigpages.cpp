@@ -967,7 +967,7 @@ BigScreen::Row BigScreen::stateRow(const StateSlot& state, bool toLoad) {
     auto row = action(state.name, [this, toLoad, number = state.slot] {
         close(Surface::Menu);
         if (!window.playing) return;
-        if (number >= 0) window.setSlot(number);
+        if (number >= 0) window.slot = number;
         toLoad ? window.player->loadState(number) : window.player->saveState(number);
     });
     row.detail = plain(state.when);

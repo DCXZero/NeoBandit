@@ -219,7 +219,7 @@ Touch screen	Екран на додир
 Mouse	Миш
 On consoles without a stick, the left stick's keys move the d-pad.	На конзолама без палице, тастери леве палице померају крстић.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	DOS игре добијају све тастере осим оног за цео екран: држите Ctrl за тастере апликације (Ctrl+F1 за мени).
-Change them in Tools > Settings > Controls.	Промените их у Алатке > Подешавања > Контроле.
+Change them in Settings > Controls.	Промените их у Подешавања > Контроле.
 Any console	Било која конзола
 Names as on	Називи као на
 Set every key back to its default, the shortcuts' too?	Вратити све тастере на подразумеване, и оне за пречице?
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	Изаберите
 Saves from a ZIP file	Сачуване игре из ZIP датотеке
 Choose the ZIP file with the saves	Изаберите ZIP датотеку са сачуваним играма
 ZIP files	ZIP датотеке
-RetroArch artwork	Слике из RetroArch-а
 Open the NeoBandit folder	Отвори фасциклу NeoBandit
 State %1	Стање %1
 Bigger covers	Већи омоти
 Smaller covers	Мањи омоти
 Toolbar	Трака са алаткама
 Full screen UI	Интерфејс преко целог екрана
-Tools	Алатке
 Keys	Тастери
 Show the log	Прикажи дневник
 None yet	Још нема
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	Увезено: сачуваних игара 
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	Датотеке које не припадају ниједном познатом систему: %1. Ставите их у фасциклу са његовим називом („gba“, „psx“...).
 %1 files were skipped: older copies, or a format that can't be used.	Прескочених датотека: %1. То су старије копије или формат који не може да се користи.
 The saves they replaced are kept next to them, as ".backup1".	Замењене сачуване игре остају поред, као „.backup1“.
-State slot for gamepads	Место стања за контролере
-State slot for %1	Место стања за %1
 Show in its folder	Прикажи у фасцикли
 It's saved first, and continues from here the next time.	Прво се чува, и следећи пут се наставља одавде.
 Close %1?	Затворити %1?

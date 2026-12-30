@@ -219,7 +219,7 @@ Touch screen	Pekskärm
 Mouse	Mus
 On consoles without a stick, the left stick's keys move the d-pad.	På konsoler utan spak flyttar vänster spaks tangenter styrkorset.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	DOS-spel får alla tangenter utom den för helskärm: håll Ctrl för appens (Ctrl+F1 för menyn).
-Change them in Tools > Settings > Controls.	Ändra dem i Verktyg > Inställningar > Kontroller.
+Change them in Settings > Controls.	Ändra dem i Inställningar > Kontroller.
 Any console	Alla konsoler
 Names as on	Namn som på
 Set every key back to its default, the shortcuts' too?	Återställa alla tangenter till standard, även genvägarnas?
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	Välj den andra em
 Saves from a ZIP file	Sparningar från en ZIP-fil
 Choose the ZIP file with the saves	Välj ZIP-filen med sparningarna
 ZIP files	ZIP-filer
-RetroArch artwork	Bilder från RetroArch
 Open the NeoBandit folder	Öppna NeoBandit-mappen
 State %1	Läge %1
 Bigger covers	Större omslag
 Smaller covers	Mindre omslag
 Toolbar	Verktygsfält
 Full screen UI	Helskärmsgränssnitt
-Tools	Verktyg
 Keys	Tangenter
 Show the log	Visa loggen
 None yet	Inga än
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	Importerat: %1 sparningar och %2 lägen.
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 filer hör inte till något känt system: lägg dem i en mapp med dess namn ("gba", "psx"...).
 %1 files were skipped: older copies, or a format that can't be used.	%1 filer hoppades över: äldre kopior, eller ett format som inte kan användas.
 The saves they replaced are kept next to them, as ".backup1".	Sparningarna de ersatte behålls bredvid, som ".backup1".
-State slot for gamepads	Lägesplats för handkontroller
-State slot for %1	Lägesplats för %1
 Show in its folder	Visa i mappen
 It's saved first, and continues from here the next time.	Det sparas först, och fortsätter härifrån nästa gång.
 Close %1?	Stänga %1?

@@ -219,7 +219,7 @@ Touch screen	Kosketusnäyttö
 Mouse	Hiiri
 On consoles without a stick, the left stick's keys move the d-pad.	Konsoleissa, joissa ei ole tikkua, vasemman tikun näppäimet liikuttavat ristiohjainta.
 DOS games get every key except the full screen one: hold Ctrl for the app's (Ctrl+F1 for the menu).	DOS-pelit saavat kaikki näppäimet paitsi koko näytön näppäimen: pidä Ctrl painettuna sovelluksen näppäimiä varten (Ctrl+F1 avaa valikon).
-Change them in Tools > Settings > Controls.	Muuta niitä kohdassa Työkalut > Asetukset > Ohjaimet.
+Change them in Settings > Controls.	Muuta niitä kohdassa Asetukset > Ohjaimet.
 Any console	Mikä tahansa konsoli
 Names as on	Nimet kuten
 Set every key back to its default, the shortcuts' too?	Palautetaanko kaikki näppäimet oletuksiin, myös pikanäppäimet?
@@ -292,14 +292,12 @@ Choose the other emulator's folder, or the one with its saves	Valitse toisen emu
 Saves from a ZIP file	Tallennukset ZIP-tiedostosta
 Choose the ZIP file with the saves	Valitse ZIP-tiedosto, jossa tallennukset ovat
 ZIP files	ZIP-tiedostot
-RetroArch artwork	Kuvat RetroArchista
 Open the NeoBandit folder	Avaa NeoBandit-kansio
 State %1	Tila %1
 Bigger covers	Suuremmat kansikuvat
 Smaller covers	Pienemmät kansikuvat
 Toolbar	Työkalupalkki
 Full screen UI	Koko näytön käyttöliittymä
-Tools	Työkalut
 Keys	Näppäimet
 Show the log	Näytä loki
 None yet	Ei vielä yhtään
@@ -334,8 +332,6 @@ Imported: %1 saves and %2 states.	Tuotu: %1 tallennusta ja %2 tilaa.
 %1 files are of no known system: put them in a folder named after it ("gba", "psx"...).	%1 tiedostoa ei kuulu millekään tunnetulle järjestelmälle: laita ne sen nimiseen kansioon (”gba”, ”psx”...).
 %1 files were skipped: older copies, or a format that can't be used.	%1 tiedostoa ohitettu: vanhempia kopioita tai muoto, jota ei voi käyttää.
 The saves they replaced are kept next to them, as ".backup1".	Korvatut tallennukset säilytetään vieressä päätteellä ”.backup1”.
-State slot for gamepads	Tilapaikka ohjaimille
-State slot for %1	Tilapaikka: %1
 Show in its folder	Näytä kansiossa
 It's saved first, and continues from here the next time.	Se tallennetaan ensin, ja se jatkuu tästä ensi kerralla.
 Close %1?	Suljetaanko %1?
