@@ -75,7 +75,6 @@ Remove this folder?	Прибрати цю теку?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Якщо прибрати теку звідси, файли не видаляться, а обране й час гри залишаться.
 Remove	Прибрати
 Add a folder	Додати теку
-Rebuild the library	Перебудувати бібліотеку
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Ігри в %1 і в теках усередині теж знаходяться. Ігри в теці з назвою своєї системи («PSX», «Dreamcast», «FBNeo»...) розпізнаються завжди.
 Download it as games are shown	Завантажувати в міру показу ігор
 Download all artwork	Завантажити всі зображення
@@ -302,7 +301,6 @@ Smaller covers	Менші обкладинки
 Toolbar	Панель інструментів
 Full screen UI	Повноекранний інтерфейс
 Tools	Інструменти
-Rebuild library	Перебудувати бібліотеку
 Keys	Клавіші
 Show the log	Показати журнал
 None yet	Ще немає
@@ -321,9 +319,6 @@ Nothing matches "%1".	Нічого не знайдено за запитом «%
 Nothing here yet.	Тут поки нічого немає.
 Play %1	Грати в %1
 Play the last game again	Знову запустити останню гру
-Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Усі ігри перевіряються знову, це може тривати якийсь час. Обране, час гри та збереження залишаться.
-Rebuild the library?	Перебудувати бібліотеку?
-Rebuild	Перебудувати
 Close the game first: its saves are synced when it ends.	Спочатку закрийте гру: її збереження синхронізуються після завершення.
 Choose RetroArch's folder, or its thumbnails folder	Виберіть теку RetroArch або його теку мініатюр
 Importing artwork	Імпорт зображень

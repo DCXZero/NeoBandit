@@ -75,7 +75,6 @@ Remove this folder?	Odebrat tuto složku?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Odebrání složky odsud nesmaže žádný soubor a oblíbené i herní čas zůstanou zachovány.
 Remove	Odebrat
 Add a folder	Přidat složku
-Rebuild the library	Znovu sestavit knihovnu
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Hry v %1 a ve složkách uvnitř se najdou také. Ty ve složce s názvem svého systému („PSX“, „Dreamcast“, „FBNeo“...) se vždy rozpoznají.
 Download it as games are shown	Stahovat při zobrazení her
 Download all artwork	Stáhnout všechny obrázky
@@ -302,7 +301,6 @@ Smaller covers	Menší obaly
 Toolbar	Panel nástrojů
 Full screen UI	Celoobrazovkové rozhraní
 Tools	Nástroje
-Rebuild library	Znovu sestavit knihovnu
 Keys	Klávesy
 Show the log	Zobrazit protokol
 None yet	Zatím žádné
@@ -321,9 +319,6 @@ Nothing matches "%1".	Nic neodpovídá „%1“.
 Nothing here yet.	Zatím tu nic není.
 Play %1	Hrát %1
 Play the last game again	Znovu hrát poslední hru
-Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Všechny hry se znovu zkontrolují, což může chvíli trvat. Oblíbené, herní čas a uložené pozice zůstanou zachovány.
-Rebuild the library?	Znovu sestavit knihovnu?
-Rebuild	Sestavit znovu
 Close the game first: its saves are synced when it ends.	Nejprve zavřete hru: její pozice se synchronizují po ukončení.
 Choose RetroArch's folder, or its thumbnails folder	Vyberte složku RetroArch nebo jeho složku s miniaturami
 Importing artwork	Import obrázků

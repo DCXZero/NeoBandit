@@ -75,7 +75,6 @@ Remove this folder?	Eltávolítod ezt a mappát?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Egy mappa eltávolítása innen nem töröl fájlt, a kedvencek és a játékidő is megmaradnak.
 Remove	Eltávolítás
 Add a folder	Mappa hozzáadása
-Rebuild the library	A könyvtár újraépítése
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	A(z) %1 mappában és a benne lévő mappákban lévő játékokat is megtalálja. A rendszerük nevét viselő mappában lévőket („PSX”, „Dreamcast”, „FBNeo”...) mindig felismeri.
 Download it as games are shown	Letöltés a játékok megjelenésekor
 Download all artwork	Minden kép letöltése
@@ -302,7 +301,6 @@ Smaller covers	Kisebb borítók
 Toolbar	Eszköztár
 Full screen UI	Teljes képernyős felület
 Tools	Eszközök
-Rebuild library	Könyvtár újraépítése
 Keys	Billentyűk
 Show the log	A napló megjelenítése
 None yet	Még nincs
@@ -321,9 +319,6 @@ Nothing matches "%1".	Nincs találat erre: „%1”.
 Nothing here yet.	Itt még nincs semmi.
 Play %1	%1 indítása
 Play the last game again	Az utolsó játék újra
-Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Minden játékot újra ellenőriz, ami eltarthat egy ideig. A kedvencek, a játékidő és a mentések megmaradnak.
-Rebuild the library?	Újraépíted a könyvtárat?
-Rebuild	Újraépítés
 Close the game first: its saves are synced when it ends.	Előbb zárd be a játékot: a mentései a végén szinkronizálódnak.
 Choose RetroArch's folder, or its thumbnails folder	Válaszd ki a RetroArch mappáját vagy a bélyegképmappáját
 Importing artwork	Képek importálása

@@ -75,7 +75,6 @@ Remove this folder?	Remover esta pasta?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Remover uma pasta daqui não exclui nenhum arquivo, e os favoritos e o tempo de jogo são mantidos.
 Remove	Remover
 Add a folder	Adicionar uma pasta
-Rebuild the library	Reconstruir a biblioteca
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Jogos em %1, e nas pastas dentro destas, também são encontrados. Os que estão em uma pasta com o nome do sistema ("PSX", "Dreamcast", "FBNeo"...) são sempre reconhecidos.
 Download it as games are shown	Baixar conforme os jogos aparecem
 Download all artwork	Baixar todas as imagens
@@ -302,7 +301,6 @@ Smaller covers	Capas menores
 Toolbar	Barra de ferramentas
 Full screen UI	Interface de tela cheia
 Tools	Ferramentas
-Rebuild library	Reconstruir biblioteca
 Keys	Teclas
 Show the log	Mostrar o registro
 None yet	Nenhum ainda
@@ -321,9 +319,6 @@ Nothing matches "%1".	Nada corresponde a "%1".
 Nothing here yet.	Nada aqui ainda.
 Play %1	Jogar %1
 Play the last game again	Jogar o último jogo de novo
-Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Todos os jogos são verificados de novo, o que pode demorar. Favoritos, tempo de jogo e saves são mantidos.
-Rebuild the library?	Reconstruir a biblioteca?
-Rebuild	Reconstruir
 Close the game first: its saves are synced when it ends.	Feche o jogo primeiro: os saves são sincronizados quando ele termina.
 Choose RetroArch's folder, or its thumbnails folder	Escolha a pasta do RetroArch, ou a pasta de miniaturas dele
 Importing artwork	Importando imagens

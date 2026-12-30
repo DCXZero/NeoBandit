@@ -75,7 +75,6 @@ Remove this folder?	Уклонити ову фасциклу?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Уклањање фасцикле одавде не брише ниједну датотеку, а омиљене и време играња остају.
 Remove	Уклони
 Add a folder	Додај фасциклу
-Rebuild the library	Поново изгради библиотеку
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Проналазе се и игре у %1 и у фасциклама унутар ње. Оне у фасцикли са називом свог система („PSX“, „Dreamcast“, „FBNeo“...) увек се препознају.
 Download it as games are shown	Преузимај их како се игре приказују
 Download all artwork	Преузми све слике
@@ -302,7 +301,6 @@ Smaller covers	Мањи омоти
 Toolbar	Трака са алаткама
 Full screen UI	Интерфејс преко целог екрана
 Tools	Алатке
-Rebuild library	Поново изгради библиотеку
 Keys	Тастери
 Show the log	Прикажи дневник
 None yet	Још нема
@@ -321,9 +319,6 @@ Nothing matches "%1".	Ништа не одговара упиту „%1“.
 Nothing here yet.	Овде још нема ничега.
 Play %1	Играј %1
 Play the last game again	Поново играј последњу игру
-Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Све игре се поново проверавају, што може да потраје. Омиљене, време играња и сачуване игре остају.
-Rebuild the library?	Поново изградити библиотеку?
-Rebuild	Изгради поново
 Close the game first: its saves are synced when it ends.	Прво затворите игру: њене сачуване игре се синхронизују када се заврши.
 Choose RetroArch's folder, or its thumbnails folder	Изаберите фасциклу RetroArch-а, или његову фасциклу са сличицама
 Importing artwork	Увоз слика

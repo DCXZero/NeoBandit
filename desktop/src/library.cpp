@@ -130,6 +130,23 @@ void createTables(Database& database) {
                    "rules TEXT NOT NULL)");
 }
 
+/**
+ * With another game database than last time, marks every game as changed, to be read again: it may know them better.
+ * Those in a drive that isn't plugged in are once it is, and a scan that's stopped goes on next time.
+ */
+void checkAgainWithNew(Database& library, const QString& gameDatabase) {
+    const auto crc = files::crc32Of(gameDatabase.toStdString());
+    if (!crc) return;
+    const auto version = int32_t(*crc);
+    auto last = library.query("PRAGMA user_version");
+    if (last.next() && last.value(0).toInt() == version) return;
+    last.finish();
+    library.begin();
+    library.query("UPDATE games SET modified = -1");
+    library.query("PRAGMA user_version = " + QString::number(version));
+    library.commit();
+}
+
 QString playedKey(const Game& game) { return QString::fromStdString(game.system->id) + '/' + game.fileName; }
 
 /** What a scan reads of a file to know the game in it. */
@@ -316,17 +333,16 @@ void Library::addPlayTime(const QString& path, qint64 seconds) {
     }
 }
 
-void Library::scan(const QStringList& folders, bool everything) {
+void Library::scan(const QStringList& folders) {
     if (worker) {
         // Started over with the new folders once the running one stops.
         nextFolders = folders;
-        nextEverything = everything;
         scanAgain = true;
         cancelled = true;
         return;
     }
     cancelled = false;
-    worker.reset(QThread::create([this, folders, everything] { runScan(folders, everything); }));
+    worker.reset(QThread::create([this, folders] { runScan(folders); }));
     worker->setObjectName("Library scan");
     worker->start(QThread::LowPriority);
     // None yet, but it's looking.
@@ -334,10 +350,10 @@ void Library::scan(const QStringList& folders, bool everything) {
 }
 
 /** On its own thread. */
-void Library::runScan(const QStringList& folders, bool everything) {
+void Library::runScan(const QStringList& folders) {
     QString problem;
     try {
-        problem = lookForGames(folders, everything);
+        problem = lookForGames(folders);
     } catch (const std::exception& error) {
         logLine(std::string("The games couldn't be looked for: ") + error.what());
     }
@@ -348,7 +364,7 @@ void Library::runScan(const QStringList& folders, bool everything) {
         emit changed();
         if (scanAgain) {
             scanAgain = false;
-            scan(nextFolders, nextEverything);
+            scan(nextFolders);
         } else {
             emit scanFinished(problem);
         }
@@ -376,7 +392,7 @@ void Library::sortBios() const {
 }
 
 /** Returns a folder that couldn't be read, or nothing. */
-QString Library::lookForGames(const QStringList& folders, bool everything) {
+QString Library::lookForGames(const QStringList& folders) {
     QElapsedTimer time;
     time.start();
     QString problem;
@@ -389,10 +405,10 @@ QString Library::lookForGames(const QStringList& folders, bool everything) {
         struct Known {
             qint64 size, modified;
         };
+        checkAgainWithNew(library, this->database);
         QHash<QString, Known> known;
         auto rows = library.query("SELECT path, size, modified FROM games");
-        // No file has a size below 0: with [everything], all are read again.
-        while (rows.next()) known.insert(rows.value(0).toString(), {everything ? -1 : rows.value(1).toLongLong(), rows.value(2).toLongLong()});
+        while (rows.next()) known.insert(rows.value(0).toString(), {rows.value(1).toLongLong(), rows.value(2).toLongLong()});
         rows.finish();
         QHash<QString, Known> notGames;
         // The app and its database say what's a game; the folder names below the user's, sometimes of which system.

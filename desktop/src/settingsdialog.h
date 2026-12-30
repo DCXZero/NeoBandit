@@ -55,7 +55,6 @@ signals:
     void controlsMade(ControlsPage* controls);
     void foldersChanged();
     void lookForGames();
-    void rebuildLibrary();
     void checkBios();
     void runSetup();
     void coversChanged();

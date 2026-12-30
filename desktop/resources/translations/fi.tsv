@@ -75,7 +75,6 @@ Remove this folder?	Poistetaanko tämä kansio?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Kansion poistaminen tästä ei poista tiedostoja, ja suosikit ja peliaika säilyvät.
 Remove	Poista luettelosta
 Add a folder	Lisää kansio
-Rebuild the library	Rakenna kirjasto uudelleen
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Myös kansion %1 ja sen alikansioiden pelit löytyvät. Järjestelmänsä nimisessä kansiossa (”PSX”, ”Dreamcast”, ”FBNeo”...) olevat tunnistetaan aina.
 Download it as games are shown	Lataa ne, kun pelejä näytetään
 Download all artwork	Lataa kaikki kuvat
@@ -302,7 +301,6 @@ Smaller covers	Pienemmät kansikuvat
 Toolbar	Työkalupalkki
 Full screen UI	Koko näytön käyttöliittymä
 Tools	Työkalut
-Rebuild library	Rakenna kirjasto uudelleen
 Keys	Näppäimet
 Show the log	Näytä loki
 None yet	Ei vielä yhtään
@@ -321,9 +319,6 @@ Nothing matches "%1".	Mikään ei vastaa hakua ”%1”.
 Nothing here yet.	Täällä ei ole vielä mitään.
 Play %1	Pelaa: %1
 Play the last game again	Pelaa viimeisintä peliä uudelleen
-Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Kaikki pelit tarkistetaan uudelleen, mikä voi kestää hetken. Suosikit, peliaika ja tallennukset säilyvät.
-Rebuild the library?	Rakennetaanko kirjasto uudelleen?
-Rebuild	Rakenna uudelleen
 Close the game first: its saves are synced when it ends.	Sulje ensin peli: sen tallennukset synkronoidaan, kun se päättyy.
 Choose RetroArch's folder, or its thumbnails folder	Valitse RetroArchin kansio tai sen pikkukuvakansio
 Importing artwork	Tuodaan kuvia

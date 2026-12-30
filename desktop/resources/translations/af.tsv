@@ -75,7 +75,6 @@ Remove this folder?	Verwyder hierdie gids?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Om 'n gids hier te verwyder, skrap geen lêer nie, en gunstelinge en speeltyd word behou.
 Remove	Verwyder
 Add a folder	Voeg 'n gids by
-Rebuild the library	Herbou die biblioteek
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Speletjies in %1, en in gidse daarbinne, word ook gevind. Dié in 'n gids met hul stelsel se naam ("PSX", "Dreamcast", "FBNeo"...) word altyd herken.
 Download it as games are shown	Laai dit af soos speletjies gewys word
 Download all artwork	Laai alle prente af
@@ -302,7 +301,6 @@ Smaller covers	Kleiner omslae
 Toolbar	Nutsbalk
 Full screen UI	Volskermkoppelvlak
 Tools	Gereedskap
-Rebuild library	Herbou biblioteek
 Keys	Sleutels
 Show the log	Wys die log
 None yet	Nog geen
@@ -321,9 +319,6 @@ Nothing matches "%1".	Niks pas by "%1" nie.
 Nothing here yet.	Nog niks hier nie.
 Play %1	Speel %1
 Play the last game again	Speel die laaste speletjie weer
-Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Elke speletjie word weer nagegaan, wat 'n rukkie kan neem. Gunstelinge, speeltyd en gestoorde speletjies word behou.
-Rebuild the library?	Herbou die biblioteek?
-Rebuild	Herbou
 Close the game first: its saves are synced when it ends.	Maak eers die speletjie toe: sy gestoorde lêers word gesinkroniseer wanneer dit eindig.
 Choose RetroArch's folder, or its thumbnails folder	Kies RetroArch se gids, of sy gids met duimnaelsketse
 Importing artwork	Voer tans prente in

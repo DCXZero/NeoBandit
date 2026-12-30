@@ -75,7 +75,6 @@ Remove this folder?	إزالة هذا المجلد؟
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	إزالة مجلد من هنا لا تحذف أي ملف، وتبقى المفضلة ووقت اللعب.
 Remove	إزالة
 Add a folder	إضافة مجلد
-Rebuild the library	إعادة بناء المكتبة
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	يُعثر أيضًا على الألعاب في %1 وفي المجلدات داخله. الألعاب في مجلد باسم نظامها ("PSX"، "Dreamcast"، "FBNeo"...) تُعرف دائمًا.
 Download it as games are shown	تنزيلها عند عرض الألعاب
 Download all artwork	تنزيل كل الصور
@@ -302,7 +301,6 @@ Smaller covers	أغلفة أصغر
 Toolbar	شريط الأدوات
 Full screen UI	واجهة ملء الشاشة
 Tools	الأدوات
-Rebuild library	إعادة بناء المكتبة
 Keys	المفاتيح
 Show the log	إظهار السجل
 None yet	لا شيء بعد
@@ -321,9 +319,6 @@ Nothing matches "%1".	لا شيء يطابق "%1".
 Nothing here yet.	لا شيء هنا بعد.
 Play %1	العب %1
 Play the last game again	شغّل آخر لعبة مجددًا
-Every game is checked again, which can take a while. Favorites, play time and saves are kept.	تُفحص كل الألعاب من جديد، وقد يستغرق ذلك بعض الوقت. تبقى المفضلة ووقت اللعب والحفظ.
-Rebuild the library?	إعادة بناء المكتبة؟
-Rebuild	إعادة البناء
 Close the game first: its saves are synced when it ends.	أغلق اللعبة أولًا: يُزامن حفظها عند انتهائها.
 Choose RetroArch's folder, or its thumbnails folder	اختر مجلد RetroArch، أو مجلد صوره المصغرة
 Importing artwork	جارٍ استيراد الصور

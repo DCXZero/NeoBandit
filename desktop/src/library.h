@@ -58,8 +58,8 @@ public:
 
     const std::vector<Game>& games() const { return list; }
 
-    /** Looks for new, changed and missing games, on another thread. [everything]: reads the games it knows again too. */
-    void scan(const QStringList& folders, bool everything = false);
+    /** Looks for new, changed and missing games, on another thread. Those it knows are read again when the app brings a new game database. */
+    void scan(const QStringList& folders);
     bool scanning() const { return worker != nullptr; }
 
     void setFavorite(const QString& path, bool favorite);
@@ -86,10 +86,10 @@ private:
     void loadPlayed();
     void savePlayed(const Game& game);
     void sort();
-    void runScan(const QStringList& folders, bool everything);
+    void runScan(const QStringList& folders);
     void copyBios(const QString& path, const lemuroid::bios::Match& match) const;
     void sortBios() const;
-    QString lookForGames(const QStringList& folders, bool everything);
+    QString lookForGames(const QStringList& folders);
 
     const QString file, playedFile, database, biosFolder;
     /** By system and file name, those that aren't in the library now too. */
@@ -98,7 +98,7 @@ private:
     std::unique_ptr<QThread> worker;
     std::atomic<bool> cancelled { false };
     QStringList nextFolders;
-    bool scanAgain = false, nextEverything = false;
+    bool scanAgain = false;
 };
 
 } // namespace app

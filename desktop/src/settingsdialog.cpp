@@ -404,11 +404,6 @@ QWidget* SettingsDialog::generalPage() {
 }
 
 QWidget* SettingsDialog::advancedPage() {
-    auto* library = new Card;
-    auto* rebuild = plainButton(tl("Rebuild the library"));
-    connect(rebuild, &QPushButton::clicked, this, &SettingsDialog::rebuildLibrary);
-    library->note(tl("Every game is checked again, which can take a while. Favorites, play time and saves are kept."));
-    library->buttons({rebuild});
     auto* setup = plainButton(text("settings_title_first_launch_setup"));
     connect(setup, &QPushButton::clicked, this, [this] {
         // It changes what this window shows.
@@ -432,7 +427,7 @@ QWidget* SettingsDialog::advancedPage() {
     resets->buttons({reset});
     auto* page = new QWidget;
     auto* layout = pageLayout(page);
-    for (auto* card : {library, start, resets}) layout->addWidget(card);
+    for (auto* card : {start, resets}) layout->addWidget(card);
     // Not over a running game.
     start->setVisible(playing == nullptr);
     layout->addStretch();

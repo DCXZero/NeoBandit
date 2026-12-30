@@ -75,7 +75,6 @@ Remove this folder?	להסיר את התיקייה הזו?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	הסרת תיקייה מכאן לא מוחקת אף קובץ, והמועדפים וזמן המשחק נשמרים.
 Remove	הסרה
 Add a folder	הוספת תיקייה
-Rebuild the library	בניית הספרייה מחדש
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	גם משחקים ב-%1 ובתיקיות שבתוכה נמצאים. משחקים בתיקייה בשם המערכת שלהם ("PSX", "Dreamcast", "FBNeo"...) מזוהים תמיד.
 Download it as games are shown	הורדה כשמשחקים מוצגים
 Download all artwork	הורדת כל התמונות
@@ -302,7 +301,6 @@ Smaller covers	עטיפות קטנות יותר
 Toolbar	סרגל כלים
 Full screen UI	ממשק מסך מלא
 Tools	כלים
-Rebuild library	בניית הספרייה מחדש
 Keys	מקשים
 Show the log	הצגת היומן
 None yet	עוד אין
@@ -321,9 +319,6 @@ Nothing matches "%1".	שום דבר לא תואם ל-"%1".
 Nothing here yet.	עוד אין כאן כלום.
 Play %1	הפעלת %1
 Play the last game again	הפעלת המשחק האחרון שוב
-Every game is checked again, which can take a while. Favorites, play time and saves are kept.	כל המשחקים נבדקים שוב, וזה עשוי לקחת זמן. המועדפים, זמן המשחק והשמירות נשארים.
-Rebuild the library?	לבנות את הספרייה מחדש?
-Rebuild	בנייה מחדש
 Close the game first: its saves are synced when it ends.	סגרו קודם את המשחק: השמירות שלו מסתנכרנות כשהוא מסתיים.
 Choose RetroArch's folder, or its thumbnails folder	בחרו את התיקייה של RetroArch, או את תיקיית התמונות הממוזערות שלו
 Importing artwork	מתבצע ייבוא תמונות

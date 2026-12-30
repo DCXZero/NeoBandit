@@ -75,7 +75,6 @@ Remove this folder?	移除此資料夾？
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	從這裡移除資料夾不會刪除任何檔案，我的最愛和遊戲時間也會保留。
 Remove	移除
 Add a folder	新增資料夾
-Rebuild the library	重建遊戲庫
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	%1 及其子資料夾中的遊戲也會被找到。放在以機種命名的資料夾（「PSX」、「Dreamcast」、「FBNeo」等）中的遊戲一定能辨識。
 Download it as games are shown	顯示遊戲時下載
 Download all artwork	下載所有圖片
@@ -302,7 +301,6 @@ Smaller covers	縮小封面
 Toolbar	工具列
 Full screen UI	全螢幕介面
 Tools	工具
-Rebuild library	重建遊戲庫
 Keys	按鍵
 Show the log	顯示記錄
 None yet	尚無
@@ -321,9 +319,6 @@ Nothing matches "%1".	沒有符合「%1」的內容。
 Nothing here yet.	這裡還沒有內容。
 Play %1	執行 %1
 Play the last game again	再次執行上次的遊戲
-Every game is checked again, which can take a while. Favorites, play time and saves are kept.	所有遊戲都會重新檢查，可能需要一些時間。我的最愛、遊戲時間和存檔都會保留。
-Rebuild the library?	重建遊戲庫？
-Rebuild	重建
 Close the game first: its saves are synced when it ends.	請先關閉遊戲：存檔會在遊戲結束時同步。
 Choose RetroArch's folder, or its thumbnails folder	選擇 RetroArch 的資料夾，或其縮圖資料夾
 Importing artwork	正在匯入圖片

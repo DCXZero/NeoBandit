@@ -51,7 +51,6 @@ import kotlinx.coroutines.flow.flatMapMerge
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.mapNotNull
 import timber.log.Timber
-import java.util.Locale
 
 class LemuroidLibrary(
     private val appContext: Context,
@@ -61,6 +60,8 @@ class LemuroidLibrary(
     private val biosManager: BiosManager,
     private val customCoverManager: CustomCoverManager,
 ) {
+    private val preferences by lazy { appContext.getSharedPreferences(LIBRARY_PREFS, Context.MODE_PRIVATE) }
+
     suspend fun indexLibrary() {
         val startedAtMs = System.currentTimeMillis()
 
@@ -79,40 +80,11 @@ class LemuroidLibrary(
             throw e
         }
         cleanUp(startedAtMs, removeBios = biosFolderRead)
-        runCatching { fillInScores() }.onFailure { Timber.w(it, "Could not fill in game scores") }
+        // Only now: a scan that stopped before the end checks them again next time.
+        preferences.edit().putInt(DATABASE_VERSION_KEY, gameMetadataProvider.get().databaseVersion).apply()
 
         val executionTime = System.currentTimeMillis() - startedAtMs
         Timber.i("Library indexing completed in: $executionTime ms")
-    }
-
-    /**
-     * NeoBandit: games already in the library get their score from the bundled database once per
-     * database version (new games get it while scanning). Matched by file name, then by name, so
-     * no file is read.
-     */
-    private suspend fun fillInScores() {
-        val prefs = appContext.getSharedPreferences(SCORES_PREFS, Context.MODE_PRIVATE)
-        if (prefs.getInt(SCORES_VERSION_KEY, 0) >= SCORES_VERSION) return
-        val scores = gameMetadataProvider.get().gameScores()
-        if (scores.isNotEmpty()) {
-            val byRomName = HashMap<Pair<String, String>, Int>()
-            val byName = HashMap<Pair<String, String>, Int>()
-            scores.forEach { entry ->
-                entry.romName?.let { byRomName[entry.system to it.lowercase(Locale.US)] = entry.score }
-                entry.name?.let { byName[entry.system to it.lowercase(Locale.US)] = entry.score }
-            }
-            val games = retrogradedb.gameDao().selectAll()
-            retrogradedb.runInTransaction {
-                games.forEach { game ->
-                    val score =
-                        byRomName[game.systemId to game.fileName.lowercase(Locale.US)]
-                            ?: byName[game.systemId to game.title.lowercase(Locale.US)]
-                    // No match keeps the score the scan found (e.g. by CRC for a renamed file).
-                    if (score != null && score != game.score) retrogradedb.gameDao().updateScore(game.id, score)
-                }
-            }
-        }
-        prefs.edit().putInt(SCORES_VERSION_KEY, SCORES_VERSION).apply()
     }
 
     /**
@@ -163,12 +135,13 @@ class LemuroidLibrary(
     private suspend fun indexProviders(startedAtMs: Long) {
         val gameMetadata = gameMetadataProvider.get()
         val enabledProviders = storageProviderRegistry.get().enabledProviders
+        val checkAgain = preferences.getInt(DATABASE_VERSION_KEY, 0) != gameMetadata.databaseVersion
         // NeoBandit: a folder that couldn't be read is reported after the files that were found are
         // added (otherwise the last batch would be dropped), and still stops the removal of games.
         val listingErrors = mutableListOf<Throwable>()
         enabledProviders
             .asFlow()
-            .flatMapConcat { indexSingleProvider(it, startedAtMs, gameMetadata, listingErrors) }
+            .flatMapConcat { indexSingleProvider(it, startedAtMs, gameMetadata, listingErrors, checkAgain) }
             .collect()
         listingErrors.firstOrNull()?.let { throw it }
     }
@@ -179,6 +152,7 @@ class LemuroidLibrary(
         startedAtMs: Long,
         gameMetadata: GameMetadataProvider,
         listingErrors: MutableList<Throwable>,
+        checkAgain: Boolean,
     ): Flow<Unit> =
         provider
             .listBaseStorageFiles()
@@ -187,20 +161,27 @@ class LemuroidLibrary(
                 listingErrors.add(it)
             }.flatMapConcat { StorageFilesMerger.mergeDataFiles(provider, it).asFlow() }
             .batchWithSizeAndTime(MAX_BUFFER_SIZE, MAX_TIME)
-            .flatMapMerge { processBatch(it, provider, startedAtMs, gameMetadata) }
+            .flatMapMerge { processBatch(it, provider, startedAtMs, gameMetadata, checkAgain) }
 
     private suspend fun processBatch(
         batch: List<GroupedStorageFiles>,
         provider: StorageProvider,
         startedAtMs: Long,
         gameMetadata: GameMetadataProvider,
+        checkAgain: Boolean,
     ) = flow<Unit> {
         val entries = batch.map { fetchEntriesFromDatabase(it) }
 
         val existingEntries =
             entries
                 .filterIsInstance<ScanEntry.GameFile>()
-                .map { reassignArcadeGame(it, gameMetadata) }
+                .map {
+                    if (checkAgain) {
+                        identifyAgain(it, provider, gameMetadata, startedAtMs)
+                    } else {
+                        reassignArcadeGame(it, gameMetadata)
+                    }
+                }
         handleExistingEntries(existingEntries, startedAtMs)
 
         val newEntries =
@@ -229,23 +210,55 @@ class LemuroidLibrary(
         if (metadata.system != SystemID.FBNEO.dbname) return entry
 
         Timber.i("Moving ${game.fileName} from MAME 2003-Plus to FBNeo")
-        val updatedGame =
+        return update(
+            entry,
             game.copy(
                 systemId = metadata.system,
                 title = metadata.name ?: game.title,
                 developer = metadata.developer ?: game.developer,
                 coverFrontUrl = metadata.thumbnail,
                 score = metadata.score,
-            )
-        retrogradedb.gameDao().updateSystemMetadata(
-            updatedGame.id,
-            updatedGame.systemId,
-            updatedGame.title,
-            updatedGame.developer,
-            updatedGame.coverFrontUrl,
-            updatedGame.score,
+            ),
         )
-        return entry.copy(game = updatedGame)
+    }
+
+    /**
+     * NeoBandit: reads a game of the library again, as a new game database may know it better. Its
+     * favorite, play time, own name and cover stay; one that can't be read or identified is left as it is.
+     */
+    private suspend fun identifyAgain(
+        entry: ScanEntry.GameFile,
+        provider: StorageProvider,
+        gameMetadata: GameMetadataProvider,
+        startedAtMs: Long,
+    ): ScanEntry.GameFile {
+        val game = entry.game
+        val found = buildEntryFromMetadata(entry.file, provider, gameMetadata, startedAtMs) as? ScanEntry.GameFile
+        val identified = found?.game ?: return entry
+        val updated =
+            game.copy(
+                systemId = identified.systemId,
+                title = identified.title,
+                developer = identified.developer,
+                coverFrontUrl = identified.coverFrontUrl,
+                score = identified.score,
+            )
+        return if (updated == game) entry else update(entry, updated)
+    }
+
+    private fun update(
+        entry: ScanEntry.GameFile,
+        game: Game,
+    ): ScanEntry.GameFile {
+        retrogradedb.gameDao().updateSystemMetadata(
+            game.id,
+            game.systemId,
+            game.title,
+            game.developer,
+            game.coverFrontUrl,
+            game.score,
+        )
+        return entry.copy(game = game)
     }
 
     private fun fetchEntriesFromDatabase(storageFile: GroupedStorageFiles): ScanEntry {
@@ -539,11 +552,10 @@ class LemuroidLibrary(
     }
 
     companion object {
-        private const val SCORES_PREFS = "neobandit_library"
-        private const val SCORES_VERSION_KEY = "scores_version"
+        private const val LIBRARY_PREFS = "neobandit_library"
 
-        /** Bump when the bundled database gets new scores, so existing libraries are updated. */
-        private const val SCORES_VERSION = 1
+        /** The game database the whole library was last checked with. */
+        private const val DATABASE_VERSION_KEY = "database_version"
 
         // We batch database updates to avoid unnecessary UI updates.
         const val MAX_BUFFER_SIZE = 200

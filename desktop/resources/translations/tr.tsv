@@ -75,7 +75,6 @@ Remove this folder?	Bu klasör kaldırılsın mı?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Bir klasörü buradan kaldırmak dosya silmez; favoriler ve oynama süresi korunur.
 Remove	Kaldır
 Add a folder	Klasör ekle
-Rebuild the library	Kitaplığı yeniden oluştur
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	%1 klasöründeki ve onun içindeki klasörlerdeki oyunlar da bulunur. Sisteminin adını taşıyan klasördekiler (“PSX”, “Dreamcast”, “FBNeo”...) her zaman tanınır.
 Download it as games are shown	Oyunlar gösterildikçe indir
 Download all artwork	Tüm resimleri indir
@@ -302,7 +301,6 @@ Smaller covers	Daha küçük kapaklar
 Toolbar	Araç çubuğu
 Full screen UI	Tam ekran arayüzü
 Tools	Araçlar
-Rebuild library	Kitaplığı yeniden oluştur
 Keys	Tuşlar
 Show the log	Günlüğü göster
 None yet	Henüz yok
@@ -321,9 +319,6 @@ Nothing matches "%1".	“%1” ile eşleşen yok.
 Nothing here yet.	Burada henüz bir şey yok.
 Play %1	%1 oyna
 Play the last game again	Son oyunu yeniden oyna
-Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Tüm oyunlar yeniden denetlenir, bu biraz sürebilir. Favoriler, oynama süresi ve kayıtlar korunur.
-Rebuild the library?	Kitaplık yeniden oluşturulsun mu?
-Rebuild	Yeniden oluştur
 Close the game first: its saves are synced when it ends.	Önce oyunu kapat: kayıtları oyun bitince eşitlenir.
 Choose RetroArch's folder, or its thumbnails folder	RetroArch klasörünü veya küçük resim klasörünü seç
 Importing artwork	Resimler içe aktarılıyor

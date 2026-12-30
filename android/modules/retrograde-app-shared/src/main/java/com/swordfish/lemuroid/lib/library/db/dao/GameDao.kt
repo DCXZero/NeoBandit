@@ -136,12 +136,6 @@ interface GameDao {
     @Query("SELECT id, score FROM games WHERE lastPlayedAt IS NULL")
     fun selectNotPlayedScores(): Flow<List<GameIdScore>>
 
-    @Query("UPDATE games SET score = :score WHERE id = :id")
-    fun updateScore(
-        id: Int,
-        score: Int?,
-    )
-
     @Query("SELECT * FROM games WHERE id IN (:ids)")
     suspend fun selectByIds(ids: List<Int>): List<Game>
 

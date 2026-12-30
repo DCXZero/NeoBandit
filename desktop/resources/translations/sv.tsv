@@ -75,7 +75,6 @@ Remove this folder?	Ta bort den här mappen?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Att ta bort en mapp här raderar inga filer, och favoriter och speltid behålls.
 Remove	Ta bort från listan
 Add a folder	Lägg till en mapp
-Rebuild the library	Bygg om biblioteket
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Spel i %1, och i mappar inuti den, hittas också. De i en mapp med systemets namn ("PSX", "Dreamcast", "FBNeo"...) känns alltid igen.
 Download it as games are shown	Hämta dem när spel visas
 Download all artwork	Hämta alla bilder
@@ -302,7 +301,6 @@ Smaller covers	Mindre omslag
 Toolbar	Verktygsfält
 Full screen UI	Helskärmsgränssnitt
 Tools	Verktyg
-Rebuild library	Bygg om biblioteket
 Keys	Tangenter
 Show the log	Visa loggen
 None yet	Inga än
@@ -321,9 +319,6 @@ Nothing matches "%1".	Inget matchar "%1".
 Nothing here yet.	Inget här än.
 Play %1	Spela %1
 Play the last game again	Spela det senaste spelet igen
-Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Alla spel kontrolleras igen, vilket kan ta en stund. Favoriter, speltid och sparningar behålls.
-Rebuild the library?	Bygga om biblioteket?
-Rebuild	Bygg om
 Close the game first: its saves are synced when it ends.	Stäng spelet först: dess sparningar synkroniseras när det avslutas.
 Choose RetroArch's folder, or its thumbnails folder	Välj RetroArchs mapp, eller dess mapp med miniatyrer
 Importing artwork	Importerar bilder

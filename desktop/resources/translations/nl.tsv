@@ -75,7 +75,6 @@ Remove this folder?	Deze map verwijderen?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Een map hier verwijderen wist geen bestanden, en favorieten en speeltijd blijven bewaard.
 Remove	Verwijderen uit lijst
 Add a folder	Map toevoegen
-Rebuild the library	De bibliotheek opnieuw opbouwen
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Games in %1, en in mappen daarbinnen, worden ook gevonden. Die in een map met de naam van hun systeem ("PSX", "Dreamcast", "FBNeo"...) worden altijd herkend.
 Download it as games are shown	Downloaden als games worden getoond
 Download all artwork	Alle afbeeldingen downloaden
@@ -302,7 +301,6 @@ Smaller covers	Kleinere hoesjes
 Toolbar	Werkbalk
 Full screen UI	Volledig-schermweergave
 Tools	Extra
-Rebuild library	Bibliotheek opnieuw opbouwen
 Keys	Toetsen
 Show the log	Het logboek tonen
 None yet	Nog geen
@@ -321,9 +319,6 @@ Nothing matches "%1".	Niets komt overeen met "%1".
 Nothing here yet.	Hier is nog niets.
 Play %1	%1 spelen
 Play the last game again	De laatste game weer spelen
-Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Elke game wordt opnieuw gecontroleerd, wat even kan duren. Favorieten, speeltijd en saves blijven bewaard.
-Rebuild the library?	De bibliotheek opnieuw opbouwen?
-Rebuild	Opnieuw opbouwen
 Close the game first: its saves are synced when it ends.	Sluit eerst de game: de saves worden gesynchroniseerd als hij stopt.
 Choose RetroArch's folder, or its thumbnails folder	Kies de map van RetroArch, of de map met miniaturen
 Importing artwork	Afbeeldingen importeren

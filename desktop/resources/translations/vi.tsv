@@ -75,7 +75,6 @@ Remove this folder?	Gỡ thư mục này?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Gỡ thư mục ở đây không xóa tệp nào, mục yêu thích và thời gian chơi vẫn được giữ.
 Remove	Gỡ
 Add a folder	Thêm thư mục
-Rebuild the library	Dựng lại thư viện
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Trò chơi trong %1 và các thư mục con cũng được tìm thấy. Trò chơi trong thư mục mang tên hệ máy (“PSX”, “Dreamcast”, “FBNeo”...) luôn được nhận ra.
 Download it as games are shown	Tải xuống khi trò chơi được hiển thị
 Download all artwork	Tải xuống mọi hình
@@ -302,7 +301,6 @@ Smaller covers	Ảnh bìa nhỏ hơn
 Toolbar	Thanh công cụ
 Full screen UI	Giao diện toàn màn hình
 Tools	Công cụ
-Rebuild library	Dựng lại thư viện
 Keys	Phím
 Show the log	Hiện nhật ký
 None yet	Chưa có
@@ -321,9 +319,6 @@ Nothing matches "%1".	Không có gì khớp với “%1”.
 Nothing here yet.	Chưa có gì ở đây.
 Play %1	Chơi %1
 Play the last game again	Chơi lại trò chơi gần nhất
-Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Mọi trò chơi được kiểm tra lại, có thể mất một lúc. Mục yêu thích, thời gian chơi và bản lưu vẫn được giữ.
-Rebuild the library?	Dựng lại thư viện?
-Rebuild	Dựng lại
 Close the game first: its saves are synced when it ends.	Hãy đóng trò chơi trước: bản lưu được đồng bộ khi trò chơi kết thúc.
 Choose RetroArch's folder, or its thumbnails folder	Chọn thư mục của RetroArch, hoặc thư mục hình thu nhỏ của nó
 Importing artwork	Đang nhập hình

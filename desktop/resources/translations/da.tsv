@@ -75,7 +75,6 @@ Remove this folder?	Fjern denne mappe?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	At fjerne en mappe her sletter ingen filer, og favoritter og spilletid beholdes.
 Remove	Fjern
 Add a folder	Tilføj en mappe
-Rebuild the library	Genopbyg biblioteket
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Spil i %1 og i mapper inde i den findes også. Dem i en mappe med navn efter deres system ("PSX", "Dreamcast", "FBNeo"...) genkendes altid.
 Download it as games are shown	Hent dem, når spil vises
 Download all artwork	Hent alle billeder
@@ -302,7 +301,6 @@ Smaller covers	Mindre covers
 Toolbar	Værktøjslinje
 Full screen UI	Fuldskærmsvisning
 Tools	Værktøjer
-Rebuild library	Genopbyg bibliotek
 Keys	Taster
 Show the log	Vis loggen
 None yet	Ingen endnu
@@ -321,9 +319,6 @@ Nothing matches "%1".	Intet passer til "%1".
 Nothing here yet.	Intet her endnu.
 Play %1	Spil %1
 Play the last game again	Spil det seneste spil igen
-Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Alle spil tjekkes igen, hvilket kan tage lidt tid. Favoritter, spilletid og gemte spil beholdes.
-Rebuild the library?	Genopbyg biblioteket?
-Rebuild	Genopbyg
 Close the game first: its saves are synced when it ends.	Luk spillet først: Dets gemte spil synkroniseres, når det slutter.
 Choose RetroArch's folder, or its thumbnails folder	Vælg RetroArchs mappe eller dens mappe med miniaturer
 Importing artwork	Importerer billeder

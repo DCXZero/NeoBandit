@@ -2,10 +2,10 @@ package com.swordfish.lemuroid.metadata.libretrodb
 
 import com.swordfish.lemuroid.lib.library.metadata.GameMetadata
 import com.swordfish.lemuroid.lib.library.metadata.GameMetadataProvider
-import com.swordfish.lemuroid.lib.library.metadata.GameScore
 import com.swordfish.lemuroid.lib.nativelib.NativeLibraryScan
 import com.swordfish.lemuroid.lib.storage.StorageFile
 import com.swordfish.lemuroid.metadata.libretrodb.db.LibretroDBManager
+import com.swordfish.lemuroid.metadata.libretrodb.db.LibretroDatabase
 import com.swordfish.lemuroid.metadata.libretrodb.db.entity.LibretroRom
 import timber.log.Timber
 
@@ -17,14 +17,7 @@ import timber.log.Timber
 class LibretroDBMetadataProvider(
     private val ovgdbManager: LibretroDBManager,
 ) : GameMetadataProvider {
-    override suspend fun gameScores(): List<GameScore> =
-        ovgdbManager.dbInstance.gameDao().selectScores().flatMap { row ->
-            val system = row.system ?: return@flatMap emptyList()
-            // The library stores FBNeo's title for arcade games and the No-Intro name otherwise.
-            listOfNotNull(row.title, row.name).distinct().map { name ->
-                GameScore(system = system, romName = row.romName, name = name, score = row.score)
-            }
-        }
+    override val databaseVersion = LibretroDatabase.VERSION
 
     override suspend fun retrieveMetadata(storageFile: StorageFile): GameMetadata? {
         val dao = ovgdbManager.dbInstance.gameDao()

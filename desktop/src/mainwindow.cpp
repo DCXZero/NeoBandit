@@ -478,7 +478,6 @@ void MainWindow::createMenus() {
     tools->addAction(tl("Download all &artwork"), this, &MainWindow::downloadArtwork);
     tools->addAction(tl("Download all c&heats"), this, &MainWindow::downloadCheats);
     tools->addAction(text("bios_check_title"), this, &MainWindow::checkBios);
-    tools->addAction(tl("&Rebuild library"), this, &MainWindow::rebuildLibrary);
 
     auto* help = menuBar()->addMenu(tl("&Help"));
     keysAction = help->addAction(tl("&Keys"), QKeySequence(Qt::Key_F1), this, &MainWindow::showKeys);
@@ -866,21 +865,13 @@ QStringList MainWindow::folders() const {
     return all;
 }
 
-void MainWindow::rescan(bool everything) {
-    library.scan(folders(), everything);
+void MainWindow::rescan() {
+    library.scan(folders());
     // There may be a connection now.
     covers.retry();
     updateEmptyText();
     // Also there: it's looking for them.
     if (library.games().empty()) bigScreen->updateLibrary();
-}
-
-void MainWindow::rebuildLibrary() {
-    const QString text = tl("Every game is checked again, which can take a while. Favorites, play time and saves are kept.");
-    if (bigScreen->isOpen()) return bigScreen->ask(tl("Rebuild the library?"), text, tl("Rebuild"), [this] { rescan(true); });
-    // Over the settings, when it's there that it was asked.
-    auto* over = QApplication::activeModalWidget();
-    if (confirm(over != nullptr ? over : this, tl("Rebuild library"), tl("Rebuild the library?") + "\n\n" + text, tl("Rebuild"))) rescan(true);
 }
 
 void MainWindow::openLastGame() {
@@ -1248,8 +1239,7 @@ void MainWindow::showSettings(SettingsPage page) {
     connect(this, &MainWindow::activityChanged, &dialog, &SettingsDialog::showActivity);
     connect(this, &MainWindow::mentioned, &dialog, &SettingsDialog::mention);
     showActivity();
-    connect(&dialog, &SettingsDialog::lookForGames, this, [this] { rescan(); });
-    connect(&dialog, &SettingsDialog::rebuildLibrary, this, &MainWindow::rebuildLibrary);
+    connect(&dialog, &SettingsDialog::lookForGames, this, &MainWindow::rescan);
     connect(&library, &Library::scanFinished, &dialog, &SettingsDialog::updateBios);
     connect(&dialog, &SettingsDialog::checkBios, this, &MainWindow::checkBios);
     connect(&dialog, &SettingsDialog::runSetup, this, [this] { QTimer::singleShot(0, this, [this] { showSetup(true); }); });

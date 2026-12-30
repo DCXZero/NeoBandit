@@ -75,7 +75,6 @@ Remove this folder?	Vols treure aquesta carpeta?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Treure una carpeta d'aquí no suprimeix cap fitxer, i es conserven els preferits i el temps de joc.
 Remove	Treu
 Add a folder	Afegeix una carpeta
-Rebuild the library	Reconstrueix la biblioteca
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	També es troben els jocs de %1 i de les carpetes de dins d'aquestes. Els d'una carpeta amb el nom del seu sistema ("PSX", "Dreamcast", "FBNeo"...) sempre es reconeixen.
 Download it as games are shown	Baixa-les a mesura que es mostren els jocs
 Download all artwork	Baixa totes les imatges
@@ -302,7 +301,6 @@ Smaller covers	Caràtules més petites
 Toolbar	Barra d'eines
 Full screen UI	Interfície de pantalla completa
 Tools	Eines
-Rebuild library	Reconstrueix la biblioteca
 Keys	Tecles
 Show the log	Mostra el registre
 None yet	Encara cap
@@ -321,9 +319,6 @@ Nothing matches "%1".	Res no coincideix amb "%1".
 Nothing here yet.	Encara no hi ha res aquí.
 Play %1	Juga a %1
 Play the last game again	Torna a jugar a l'últim joc
-Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Es tornen a comprovar tots els jocs, i pot trigar. Es conserven els preferits, el temps de joc i les partides.
-Rebuild the library?	Vols reconstruir la biblioteca?
-Rebuild	Reconstrueix
 Close the game first: its saves are synced when it ends.	Tanca primer el joc: les partides se sincronitzen quan acaba.
 Choose RetroArch's folder, or its thumbnails folder	Tria la carpeta de RetroArch, o la seva carpeta de miniatures
 Importing artwork	S'estan important les imatges

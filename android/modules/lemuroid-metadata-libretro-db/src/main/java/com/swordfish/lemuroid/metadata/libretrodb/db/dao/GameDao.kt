@@ -24,17 +24,4 @@ interface GameDao {
 
     @Query("SELECT * FROM games WHERE serial = :serial LIMIT 1")
     suspend fun findBySerial(serial: String): LibretroRom?
-
-    /** NeoBandit: every game with a score. */
-    @Query("SELECT system, romName, name, title, score FROM games WHERE score IS NOT NULL")
-    suspend fun selectScores(): List<LibretroScore>
 }
-
-/** NeoBandit: a scored game's system, file and names. */
-data class LibretroScore(
-    val system: String?,
-    val romName: String?,
-    val name: String?,
-    val title: String?,
-    val score: Int,
-)

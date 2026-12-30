@@ -75,7 +75,6 @@ Remove this folder?	Убрать эту папку?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Если убрать папку отсюда, файлы не удалятся, а избранное и время игры останутся.
 Remove	Убрать
 Add a folder	Добавить папку
-Rebuild the library	Перестроить библиотеку
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Игры в %1 и во вложенных папках тоже находятся. Игры в папке с названием своей системы («PSX», «Dreamcast», «FBNeo»...) распознаются всегда.
 Download it as games are shown	Скачивать по мере показа игр
 Download all artwork	Скачать все изображения
@@ -302,7 +301,6 @@ Smaller covers	Обложки мельче
 Toolbar	Панель инструментов
 Full screen UI	Полноэкранный интерфейс
 Tools	Инструменты
-Rebuild library	Перестроить библиотеку
 Keys	Клавиши
 Show the log	Показать журнал
 None yet	Пока нет
@@ -321,9 +319,6 @@ Nothing matches "%1".	Ничего не найдено по запросу «%1�
 Nothing here yet.	Здесь пока ничего нет.
 Play %1	Играть в %1
 Play the last game again	Снова запустить последнюю игру
-Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Все игры проверяются заново, это может занять время. Избранное, время игры и сохранения останутся.
-Rebuild the library?	Перестроить библиотеку?
-Rebuild	Перестроить
 Close the game first: its saves are synced when it ends.	Сначала закройте игру: её сохранения синхронизируются по завершении.
 Choose RetroArch's folder, or its thumbnails folder	Выберите папку RetroArch или его папку миниатюр
 Importing artwork	Импорт изображений

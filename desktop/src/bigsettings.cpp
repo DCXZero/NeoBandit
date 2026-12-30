@@ -145,9 +145,6 @@ BigScreen::Page BigScreen::generalPage(Surface on) {
 
 BigScreen::Page BigScreen::advancedPage(Surface on) {
     Page page {.title = text("settings_category_advanced").toStdString()};
-    auto rebuild = action(tl("Rebuild the library"), [this] { window.rebuildLibrary(); });
-    rebuild.detail = tls("Every game is checked again, which can take a while. Favorites, play time and saves are kept.");
-    page.rows.push_back(std::move(rebuild));
     // Not over a running game.
     if (on == Surface::Settings) {
         page.rows.push_back(action(text("settings_title_first_launch_setup"), [this] { window.showSetup(true); }));

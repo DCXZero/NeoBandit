@@ -105,8 +105,7 @@ private:
     void updateSidebar();
     void updateEmptyText();
     void updateActions();
-    void rescan(bool everything = false);
-    void rebuildLibrary();
+    void rescan();
     QStringList folders() const;
     void openLastGame();
     void waitFor(const QString& text, const std::function<void()>& task);

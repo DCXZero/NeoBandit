@@ -75,7 +75,6 @@ Remove this folder?	このフォルダを外しますか？
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	ここからフォルダを外してもファイルは削除されず、お気に入りとプレイ時間も残ります。
 Remove	外す
 Add a folder	フォルダを追加
-Rebuild the library	ライブラリを再構築
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	%1 とその中のフォルダにあるゲームも見つかります。機種名のフォルダ（「PSX」「Dreamcast」「FBNeo」など）にあるものは必ず認識されます。
 Download it as games are shown	ゲームの表示に合わせてダウンロード
 Download all artwork	すべてのアートワークをダウンロード
@@ -302,7 +301,6 @@ Smaller covers	カバーを小さく
 Toolbar	ツールバー
 Full screen UI	全画面インターフェース
 Tools	ツール
-Rebuild library	ライブラリを再構築
 Keys	キー
 Show the log	ログを表示
 None yet	まだありません
@@ -321,9 +319,6 @@ Nothing matches "%1".	「%1」に一致するものはありません。
 Nothing here yet.	まだ何もありません。
 Play %1	%1 をプレイ
 Play the last game again	最後のゲームをもう一度遊ぶ
-Every game is checked again, which can take a while. Favorites, play time and saves are kept.	すべてのゲームを調べ直すため、時間がかかることがあります。お気に入り、プレイ時間、セーブは残ります。
-Rebuild the library?	ライブラリを再構築しますか？
-Rebuild	再構築
 Close the game first: its saves are synced when it ends.	先にゲームを終了してください。セーブは終了時に同期されます。
 Choose RetroArch's folder, or its thumbnails folder	RetroArch のフォルダ、またはそのサムネイルのフォルダを選択
 Importing artwork	アートワークをインポート中

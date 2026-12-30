@@ -75,7 +75,6 @@ Remove this folder?	Αφαίρεση αυτού του φακέλου;
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Η αφαίρεση ενός φακέλου από εδώ δεν διαγράφει κανένα αρχείο, και τα αγαπημένα και ο χρόνος παιχνιδιού διατηρούνται.
 Remove	Αφαίρεση
 Add a folder	Προσθήκη φακέλου
-Rebuild the library	Αναδόμηση της βιβλιοθήκης
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Βρίσκονται επίσης τα παιχνίδια στο %1 και στους φακέλους μέσα του. Όσα είναι σε φάκελο με το όνομα του συστήματός τους («PSX», «Dreamcast», «FBNeo»...) αναγνωρίζονται πάντα.
 Download it as games are shown	Λήψη καθώς εμφανίζονται τα παιχνίδια
 Download all artwork	Λήψη όλων των εικόνων
@@ -302,7 +301,6 @@ Smaller covers	Μικρότερα εξώφυλλα
 Toolbar	Γραμμή εργαλείων
 Full screen UI	Περιβάλλον πλήρους οθόνης
 Tools	Εργαλεία
-Rebuild library	Αναδόμηση βιβλιοθήκης
 Keys	Πλήκτρα
 Show the log	Εμφάνιση του αρχείου καταγραφής
 None yet	Κανένα ακόμα
@@ -321,9 +319,6 @@ Nothing matches "%1".	Τίποτα δεν ταιριάζει με «%1».
 Nothing here yet.	Τίποτα εδώ ακόμα.
 Play %1	Παίξτε %1
 Play the last game again	Παίξτε ξανά το τελευταίο παιχνίδι
-Every game is checked again, which can take a while. Favorites, play time and saves are kept.	Κάθε παιχνίδι ελέγχεται ξανά, και αυτό μπορεί να πάρει λίγη ώρα. Τα αγαπημένα, ο χρόνος παιχνιδιού και οι αποθηκεύσεις διατηρούνται.
-Rebuild the library?	Αναδόμηση της βιβλιοθήκης;
-Rebuild	Αναδόμηση
 Close the game first: its saves are synced when it ends.	Κλείστε πρώτα το παιχνίδι: οι αποθηκεύσεις του συγχρονίζονται όταν τελειώνει.
 Choose RetroArch's folder, or its thumbnails folder	Επιλέξτε τον φάκελο του RetroArch, ή τον φάκελο μικρογραφιών του
 Importing artwork	Εισαγωγή εικόνων
