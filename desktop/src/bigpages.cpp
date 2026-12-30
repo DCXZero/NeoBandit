@@ -909,8 +909,10 @@ BigScreen::Page BigScreen::menuPage() {
         row.icon = icon;
         return row;
     };
-    // In a card each: what's done while playing, how it's seen and heard, what's set, and what ends it.
+    // In a card each: what's done while playing, how it's seen and heard, and what's set.
     rows.push_back(action(tl("Resume"), then([this] { if (window.paused) window.setPaused(false); }), "play"));
+    rows.push_back(action(tl("Restart"), [this] { openReset(); }, "reset"));
+    rows.push_back(action(tl("Close game"), [this] { openClose(); }, "close"));
     rows.push_back(link(tl("Save state"), [this] { openStates(false); }, "save"));
     rows.push_back(link(tl("Load state"), [this] { openStates(true); }, "load"));
     if (window.disks > 1) rows.push_back(action(tl("Disc"), [this] { open(Surface::Popup, [this] { return discsPage(); }); }, "disc", QString::number(window.disk + 1)));
@@ -938,9 +940,6 @@ BigScreen::Page BigScreen::menuPage() {
     rows.push_back(link(tl("Controls"), [this] { open(Surface::Menu, [this] { return controlsPage(Surface::Menu); }); }, "controls"));
     rows.push_back(link(tl("Settings"), [this] { open(Surface::Menu, [this] { return allSettingsPage(Surface::Menu); }); }, "settings"));
     rows.push_back(action(whole ? tl("Desktop UI") : tl("Full screen UI"), then([this] { window.switchUi(); }), "fullscreen"));
-    rows.push_back(heading(""));
-    rows.push_back(action(tl("Restart"), [this] { openReset(); }, "reset"));
-    rows.push_back(action(tl("Close game"), [this] { openClose(); }, "close"));
     return page;
 }
 
