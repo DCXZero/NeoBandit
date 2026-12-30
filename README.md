@@ -9,18 +9,13 @@ Free and open source. No ads, no tracking.
 
 ## Download
 
-NeoBandit is currently in Google Play's closed testing stage.<br>
-Help it get published on Google Play Store by joining the test and installing the app:<br>
+| | |
+|---|---|
+| **Android and Android TV** (7 or newer) | [Google Play](https://play.google.com/store/apps/details?id=app.dcxzero.lemuroids), or the [APK](https://github.com/DCXZero/NeoBandit/releases/latest) |
+| **Windows** (10 or 11, 64-bit) | [Installer or portable .zip](https://github.com/DCXZero/NeoBandit/releases/latest) |
+| **Linux** (64-bit, from 2024 on) | [AppImage or portable .tar.xz](https://github.com/DCXZero/NeoBandit/releases/latest) |
 
-1. Join the Google test group:<br>
-   https://groups.google.com/g/lemuroid-s-closed-test
-2. **Become a tester** and install the app:<br>
-   https://play.google.com/apps/testing/app.dcxzero.lemuroids
-3. Install NeoBandit from PlayStore.<br>
-   https://play.google.com/store/apps/details?id=app.dcxzero.lemuroids
-
-You need to join both links to join the closed test and install the app.<br>
-If Play Store says the app isn't available, wait a few minutes after joining the group and try again.
+How to install each one: [the download page](https://dcxzero.github.io/NeoBandit/download/).
 
 ## Screenshots
 
@@ -62,14 +57,16 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 **Controls**
 - Touch controls
 - Gamepads with button remapping and rumble
+- Keyboard on Windows and Linux
 - Local multiplayer
-- Tilt sensor
+- Tilt sensor on Android
 
 **App**
 - Full Android TV support
-- Light, dark, pure black and wallpaper color themes
+- Windows and Linux: a normal window, or a full screen UI made for gamepads and TVs
+- Light, dark and pure black themes, with your wallpaper's colors on Android
 - 30 languages
-- Data saver: downloads over Wi-Fi only
+- Data saver on Android: downloads over Wi-Fi only
 
 ## Supported systems
 

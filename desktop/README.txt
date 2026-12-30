@@ -1,5 +1,5 @@
-NeoBandit for Windows and Linux (test version)
-==============================================
+NeoBandit for Windows and Linux
+===============================
 
 START
 1. Windows: open NeoBandit-windows-setup.exe, or extract the zip and open NeoBandit.exe.

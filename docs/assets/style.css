@@ -184,12 +184,10 @@ td:last-child, th:last-child { padding-right: 0; }
 #yours p { margin: 14px 0 0; }
 [hidden] { display: none !important; }
 button.btn { font-family: inherit; cursor: pointer; }
-.btn.off, .btn.off:hover { background: var(--surface-2); color: var(--text-2); transform: none; }
 .platform h2 { margin: 0 0 2px; }
 .platform table { margin-top: 6px; }
 .downloads td:first-child { width: 25%; font-weight: 600; }
 .downloads td:last-child { width: 140px; text-align: right; white-space: nowrap; }
-.soon { display: inline-block; background: var(--surface-2); color: var(--text-2); border-radius: 999px; padding: 3px 12px; font-size: 14px; }
 
 /* Wiki */
 .wiki { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 48px; align-items: start; }
