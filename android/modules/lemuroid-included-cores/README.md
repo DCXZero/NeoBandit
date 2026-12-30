@@ -21,9 +21,10 @@ Emulator cores shipped inside NeoBandit (all other cores are downloaded when fir
 | ProSystem | Atari 7800 | GPL-2.0 |
 | vecx | Vectrex | GPL-3.0 |
 
-The first five `.so` files are in `src/main/jniLibs`: unmodified libretro nightly builds from
-[buildbot.libretro.com](https://buildbot.libretro.com/nightly/android/) (2026-11-24), built by the libretro
-project from each core's public source code. The 64-bit builds use 16 KB page alignment (required by Google Play).
+The first five `.so` files are in `src/main/jniLibs`, the same ones as in this repository's `cores` branch
+(`CoresRelease.VERSION`): unmodified builds by the libretro project from
+[buildbot.libretro.com](https://buildbot.libretro.com/nightly/android/), or our own with `scripts/build-cores.sh`,
+at the versions in `scripts/cores.txt`. The 64-bit builds use 16 KB page alignment (required by Google Play).
 The others aren't stored in git: the build downloads them from this repository's `cores` branch
 (`CoresRelease.VERSION`), checked against its SHA256SUMS, like the Play modules (see `buildSrc/PlayCores.kt`).
 All other cores are downloaded on demand: in the APK build from this repository's `cores` branch

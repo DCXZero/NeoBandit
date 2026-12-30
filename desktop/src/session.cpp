@@ -157,13 +157,17 @@ void Session::startCore(const std::string& coresFolder,
     const auto own = saves::coreSavesInMainFolder(file.config->coreId);
     const auto coreSaves = own ? data.saves(*own) : data.saves("cores");
 
+    // PPSSPP's own files (fixes for games, fonts) come with the app, beside the cores. It uses no BIOS.
+    const bool ownFiles = file.config->coreId == "PPSSPP" && files::exists(files::join(coresFolder, "PPSSPP/compat.ini"));
+    const auto systemFolder = ownFiles ? coresFolder : data.bios();
+
     // Before anything of the core runs: a start that crashes is noticed by the next one.
     prepareAutoSave();
 
     libretrodroid::ImmersiveMode::Config immersive;
     // As on Android: slower, so that flashes don't fill the screen.
     immersive.blendFactor = 0.05f;
-    engine().create(3, native(corePath), native(data.bios()), native(coreSaves), variables,
+    engine().create(3, native(corePath), native(systemFolder), native(coreSaves), variables,
                     shaderConfig(file.system->id, filter), refreshRate, false, false, file.config->supportsMicrophone,
                     file.config->skipDuplicateFrames, immersive, "en");
     // The player turns it on.

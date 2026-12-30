@@ -209,7 +209,7 @@ These are the licences of the other projects in it, and of the emulators (cores)
 The source code:
 - NeoBandit's: https://github.com/DCXZero/NeoBandit
 - Qt, SDL and Dear ImGui are used unchanged; desktop/build-qt.sh and desktop/CMakeLists.txt say which version.
-- The cores are built by libretro, https://buildbot.libretro.com, from the pages written next to their names. "NeoBandit > About > Credits" has them too.
+- The cores are built by libretro (https://buildbot.libretro.com) or by NeoBandit (scripts/build-cores.sh), from the pages written next to their names. scripts/cores.txt has their versions.
 Some of the cores can't be sold or used commercially: FinalBurn Neo, Genesis Plus GX, MAME 2003-Plus, PicoDrive and Snes9x.""")
 
     writer.heading("In the app")

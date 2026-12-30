@@ -2,7 +2,8 @@
 # Makes the downloads: the app, every core, the game database and the readme.
 #   desktop/package.sh NEOBANDIT.EXE CORES_FOLDER OUTPUT.zip                    Windows; installer/neobandit.iss makes the installer of it
 #   desktop/package.sh NEOBANDIT CORES_FOLDER OUTPUT.tar.xz OUTPUT.AppImage     Linux
-# One or more outputs. Cores come from libretro's build server and are kept in CORES_FOLDER for the next time.
+# One or more outputs. The cores are the ones of every release: the folder CoresRelease.VERSION of the "cores" branch
+# (scripts/cores.txt has their versions). They are kept in CORES_FOLDER for the next time.
 # The AppImage needs mksquashfs. NEOBANDIT_TEST_ICON=ON: with the red icon.
 set -euo pipefail
 
@@ -18,28 +19,33 @@ case "$EXE" in
     *.exe) SYSTEM=windows LIBRARY=dll ;;
     *) SYSTEM=linux LIBRARY=so ;;
 esac
-export LIBRARY
-SERVER="https://buildbot.libretro.com/nightly/$SYSTEM/x86_64/latest"
+VERSION="$(sed -nE 's/^ *const val VERSION = "(.+)"$/\1/p' \
+    "$REPO/android/modules/retrograde-app-shared/src/main/java/com/swordfish/lemuroid/lib/core/CoresRelease.kt")"
+[[ -n "$VERSION" ]] || { echo "CoresRelease.VERSION not found" >&2; exit 1; }
+SERVER="https://github.com/DCXZero/NeoBandit/raw/cores/$VERSION"
+CORES="$CORES/$VERSION"
 
 # The catalog's cores: lines such as {"STELLA", "stella", "Stella", "lib..."}. Desktops have one mupen64plus_next.
 mapfile -t names < <(sed -nE 's/^ *\{"[A-Z0-9_]+", "([a-z0-9_]+)", .*_libretro_android\.so"\},$/\1/p' \
     "$REPO/native/shared/src/catalog/systems.cpp" | sed 's/_gles3$//')
 [[ ${#names[@]} -ge 28 ]] || { echo "Only ${#names[@]} cores found in the catalog" >&2; exit 1; }
 
-mkdir -p "$CORES" "$WORK/zips"
+mkdir -p "$CORES"
+files=("${names[@]/#/$SYSTEM-x86_64-}")
+files=("${files[@]/%/_libretro.$LIBRARY.zip}" ppsspp-assets.zip) # PPSSPP's own files
 download() {
-    [[ -f "$2/$1_libretro.$LIBRARY" ]] && return
-    curl -sfL --retry 4 -o "$3/$1.zip" "$4/$1_libretro.$LIBRARY.zip" && unzip -oq "$3/$1.zip" -d "$2"
+    [[ -f "$1/$2" ]] || curl -sfL --retry 4 -o "$1/$2" "$3/$2"
 }
 export -f download
-printf '%s\n' "${names[@]}" | xargs -P 8 -I{} bash -c 'download "$@"' _ {} "$CORES" "$WORK/zips" "$SERVER" || true
-for name in "${names[@]}"; do
-    [[ -f "$CORES/${name}_libretro.$LIBRARY" ]] || { echo "Missing core: $name" >&2; exit 1; }
+curl -sfL --retry 4 -o "$CORES/SHA256SUMS" "$SERVER/SHA256SUMS"
+printf '%s\n' "${files[@]}" | xargs -P 8 -I{} bash -c 'download "$@"' _ "$CORES" {} "$SERVER" || true
+for file in "${files[@]}"; do
+    (cd "$CORES" && grep -F "  $file" SHA256SUMS | sha256sum -c --quiet) || { echo "Missing or wrong core: $file" >&2; exit 1; }
 done
 
 APP="$WORK/NeoBandit"
 mkdir -p "$APP/cores" "$APP/data"
-for name in "${names[@]}"; do cp "$CORES/${name}_libretro.$LIBRARY" "$APP/cores/"; done
+for file in "${files[@]}"; do unzip -oq "$CORES/$file" -d "$APP/cores"; done
 cp "$REPO/android/modules/lemuroid-metadata-libretro-db/src/main/assets/"{libretro-db.sqlite,covers.txt} "$APP/data/"
 cp "$REPO/COPYING" "$APP/LICENSE.txt"
 if [[ $SYSTEM == windows ]]; then

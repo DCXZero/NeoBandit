@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# NeoBandit: builds the headless runner, downloads a few Linux libretro cores from the libretro
-# buildbot, makes the test ROMs and runs every check (pictures, sound, input, states, save memory,
+# NeoBandit: builds the headless runner, downloads a few of our Linux cores (CoresRelease.VERSION) and
+# libretro's 2048, makes the test ROMs and runs every check (pictures, sound, input, states, save memory,
 # all shaders on OpenGL ES 2 and 3, and on Vulkan where there is a driver for it; Mesa's lavapipe needs
 # no graphics card). Its validation layer, if it's there, finds what a driver lets through. Needs cmake, ninja, python3, curl, unzip and Mesa EGL/GLES.
 #
@@ -26,11 +26,16 @@ cmake -S "$HERE/.." -B "$BUILD" "${CMAKE_ARGS[@]}" > /dev/null
 ninja -C "$BUILD" > /dev/null
 RUNNER="$BUILD/lemuroid-headless"
 
+REPO="$HERE/../../../../../../../.."
+VERSION="$(sed -nE 's/^ *const val VERSION = "(.+)"$/\1/p' \
+    "$REPO/android/modules/retrograde-app-shared/src/main/java/com/swordfish/lemuroid/lib/core/CoresRelease.kt")"
 for core in fceumm gambatte mgba 2048 snes9x genesis_plus_gx picodrive mednafen_pce_fast mednafen_wswan \
     pcsx_rearmed; do
     if [[ ! -f "$WORK/cores/${core}_libretro.so" ]]; then
-        curl -sfL -o "$WORK/cores/$core.zip" \
-            "https://buildbot.libretro.com/nightly/linux/x86_64/latest/${core}_libretro.so.zip"
+        url="https://github.com/DCXZero/NeoBandit/raw/cores/$VERSION/linux-x86_64-${core}_libretro.so.zip"
+        # Only for tests: not one of the app's.
+        [[ "$core" == 2048 ]] && url=https://buildbot.libretro.com/nightly/linux/x86_64/latest/2048_libretro.so.zip
+        curl -sfL -o "$WORK/cores/$core.zip" "$url"
         unzip -oq "$WORK/cores/$core.zip" -d "$WORK/cores" && rm "$WORK/cores/$core.zip"
     fi
 done

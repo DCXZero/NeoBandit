@@ -4,7 +4,7 @@
 # name                repository                                                  commit
 a5200                 https://github.com/libretro/a5200.git                       5ebcb901d46b49cee77bae03f047c72b9441c39b
 azahar                https://github.com/azahar-emu/azahar.git                    5f885223e336d9059835cc37255a3999f7dcb042
-dosbox_pure           https://codeberg.org/schelling/dosbox-pure.git              main
+dosbox_pure           https://codeberg.org/schelling/dosbox-pure.git              9f82967
 fbneo                 https://github.com/libretro/FBNeo.git                       d426fa93977493da2e32303a67f17ddfa8290014
 fceumm                https://github.com/libretro/libretro-fceumm.git             61d40c753596cea0895701c3a8d27c50714b21b3
 flycast               https://github.com/flyinghead/flycast.git                   105342d53fc181493cd372c8f1ebf5c49621ed1a

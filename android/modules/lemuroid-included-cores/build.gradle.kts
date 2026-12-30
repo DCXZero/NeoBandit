@@ -1,6 +1,6 @@
 // NeoBandit: emulator cores shipped inside the app, so most systems work without a download:
 // - in git (src/main/jniLibs): FCEUmm (NES), Snes9x (SNES), Gambatte (GB/GBC), mGBA (GBA),
-//   PCSX ReARMed (PS1), libretro buildbot nightlies (buildbot.libretro.com/nightly/android) from 2026-11-24;
+//   PCSX ReARMed (PS1), the same files as in the cores branch (CoresRelease.VERSION);
 // - fetched at build time from the cores release like the Play modules (buildSrc/PlayCores.kt): see
 //   fetchedCores below.
 // The others are downloaded on demand (Google Play in the
