@@ -20,6 +20,7 @@
     <string name="close">Sulje</string>
     <string name="game_page_search_suggestion">Etsi pelejä</string>
     <string name="settings_category_general">Yleiset</string>
+    <string name="settings_category_advanced">Lisäasetukset</string>
     <string name="settings_title_enable_autosave">Autosave state</string>
     <string name="settings_description_enable_autosave">Tallenna tila poistuttaessa pelivalikosta</string>
     <string name="settings_title_enable_touch_feedback">Värinä kosketettaessa</string>
@@ -532,6 +533,9 @@
     <string name="setup_filter_hd">Pehmeät reunat</string>
     <string name="setup_filter_sharp">Terävät pikselit</string>
     <string name="setup_filter_auto">Kuin alkuperäiset näytöt</string>
+    <string name="setup_filter_scale2x">Pehmeämmät pikselit</string>
+    <string name="setup_filter_crt">Kuin vanha televisio</string>
+    <string name="setup_filter_lcd">Kuin käsikonsoli</string>
     <string name="setup_saves_title">Tuo tallennuksesi</string>
     <string name="setup_saves_message">Jatka siitä, mihin jäit RetroArchissa tai muussa emulaattorissa.</string>
     <string name="setup_saves_retroarch">Tuo RetroArchista</string>

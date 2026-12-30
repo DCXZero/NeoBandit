@@ -28,6 +28,7 @@ import androidx.core.content.edit
 import com.alorma.compose.settings.storage.base.SettingValueState
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.CautionBox
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.WarningBox
 import com.swordfish.lemuroid.app.shared.coreoptions.DSUsername
 import com.swordfish.lemuroid.app.shared.coreoptions.LemuroidCoreOption
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsList
@@ -45,6 +46,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.swordfish.lemuroid.lib.R as SharedR
 
 /**
  * NeoBandit: a core's settings, in sections (a line between them), then "Reset to defaults".
@@ -244,7 +246,8 @@ private fun Warnings(
 ) {
     if (warnings.isEmpty()) return
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        warnings.forEach { CautionBox(text = it) }
+        val demanding = stringResource(SharedR.string.setting_description_internal_resolution)
+        warnings.forEach { if (it == demanding) WarningBox(text = it) else CautionBox(text = it) }
     }
 }
 

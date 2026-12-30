@@ -325,6 +325,7 @@ private:
     /** Over [area]: the page's gamepad. Returns what's left for the rows. */
     Box drawGamepad(const Box& area, PageView& view);
     void drawRow(const Box& box, const Row& row, bool focus, float grow);
+    void drawSwitch(float right, float middle, bool on, bool focus, float opacity);
     void drawWarning(const Box& box, const Row& row, float size);
     void drawButton(const Box& box, const Row& row, bool focus);
     void drawCard(const Box& box, const Row& row, bool focus);
@@ -457,8 +458,11 @@ private:
     std::string lastDevice;
 
     std::map<std::string, Shown> pictures;
-    /** The screen's size when its background was last drawn. */
-    std::pair<float, float> tintSize;
+    /** By name: which one of them was drawn last, of all its sizes. */
+    std::map<std::string, std::string> lastSizes;
+    std::pair<unsigned, unsigned> windowSize;
+    /** For how much longer the window counts as changing its size, in seconds. */
+    float resizing = 0;
     uint64_t frame = 0;
     std::vector<Hit> hits;
     std::vector<ScrollArea> areas;

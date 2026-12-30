@@ -139,14 +139,30 @@ float Ui::drawPicture(const std::string& name, const Box& box, Color tint, float
     const auto width = unsigned(std::lround((size.first > 0 ? size.first : box.w) * canvas.scale()));
     const auto height = unsigned(std::lround((size.second > 0 ? size.second : box.h) * canvas.scale()));
     if (width == 0 || height == 0) return 0;
-    auto& shown = pictures[name + '@' + std::to_string(width) + 'x' + std::to_string(height)];
-    shown.used = frame;
-    if (!shown.asked) {
-        shown.asked = true;
-        host.askPicture(name, width, height);
+    const auto key = name + '@' + std::to_string(width) + 'x' + std::to_string(height);
+    auto found = pictures.find(key);
+    // Not for each of the sizes that a window goes through.
+    if (found == pictures.end() && resizing <= 0) found = pictures.try_emplace(key).first;
+    if (found != pictures.end()) {
+        found->second.used = frame;
+        if (!std::exchange(found->second.asked, true)) host.askPicture(name, width, height);
     }
     // draw() makes the texture before the next frame.
-    if (!shown.picture) return 0;
+    if (found == pictures.end() || !found->second.picture) {
+        // Until then, the one of the last size.
+        const auto last = lastSizes.find(name);
+        const auto other = last == lastSizes.end() ? pictures.end() : pictures.find(last->second);
+        if (other == pictures.end() || !other->second.picture) return 0;
+        const auto& instead = *other->second.picture;
+        if (std::abs(float(instead.width * height) / float(instead.height * width) - 1) > 0.05f) return 0;
+        other->second.used = frame;
+        // It has nothing to appear from.
+        if (found != pictures.end()) found->second.opacity = other->second.opacity;
+        canvas.picture(instead, box, faded(tint, other->second.opacity), round);
+        return other->second.opacity;
+    }
+    auto& shown = found->second;
+    if (!name.starts_with("tint:")) lastSizes[name] = key;
     // The buttons' and icons' come with their text.
     const bool atOnce = name.starts_with("icon:") || name == "loading" || name.starts_with("button:") || name.starts_with("tint:");
     if (shown.opacity < 1) {
@@ -228,6 +244,7 @@ void Ui::freePictures() {
 
 void Ui::forgetGraphics() {
     pictures.clear();
+    lastSizes.clear();
     canvas.forget();
     changed = true;
 }
@@ -698,7 +715,8 @@ float Ui::layOut(PageView& view, float wide) {
         view.places.push_back({float(column) * (each + GAP), tops[column], each, high});
         tops[column] += high + 2;
     }
-    return std::max(tops[0], tops[1]);
+    // Nothing comes after the last one.
+    return std::max({0.0f, tops[0] - 2, tops[1] - 2});
 }
 
 /** Lit from inside: the picture's own shades still show. */
@@ -843,6 +861,12 @@ void Ui::drawScrollbar(const Box& place, const Glide& glide, float shown) {
     canvas.fill({place.x, place.y + (place.h - high) * glide.now / glide.most, place.w, high}, soft(0.3f), place.w / 2);
 }
 
+/** [focus]: on the accent's color. */
+void Ui::drawSwitch(float right, float middle, bool on, bool focus, float opacity) {
+    canvas.fill({right - 44, middle - 12, 44, 24}, faded(on ? (focus ? look.onBase : look.accent) : solid(look.dark ? 0x5a5a5a : 0xa0a0a0), opacity), 12);
+    canvas.circle(on ? right - 12 : right - 32, middle, 9, on ? (focus ? look.base : look.dark ? BLACK : WHITE) : WHITE);
+}
+
 void Ui::drawRow(const Box& box, const Row& row, bool focus, float grow) {
     float x = box.x + 18;
     if (row.kind == Row::Kind::Heading) {
@@ -885,8 +909,7 @@ void Ui::drawRow(const Box& box, const Row& row, bool focus, float grow) {
     float right = box.right() - 18;
     if (row.kind == Row::Kind::Switch && !row.check) {
         const bool on = row.chosen != 0;
-        canvas.fill({right - 44, middle - 12, 44, 24}, faded(on ? (focus ? look.onBase : look.accent) : solid(look.dark ? 0x5a5a5a : 0xa0a0a0), shown), 12);
-        canvas.circle(on ? right - 12 : right - 32, middle, 9, on ? (focus ? look.base : look.dark ? BLACK : WHITE) : WHITE);
+        drawSwitch(right, middle, on, focus, shown);
         right -= 58;
     } else if (row.kind == Row::Kind::Slider) {
         const auto number = std::to_string(row.chosen) + row.unit;
@@ -1068,7 +1091,6 @@ void Ui::drawSetupStep(PageView& view, bool active) {
     const auto countOf = [&](Part part) { return float(std::ranges::count(rows, part, &Row::part)); };
     const float cards = countOf(Part::Card), swatches = countOf(Part::Color);
     const bool drawn = std::ranges::any_of(rows, [](const Row& row) { return row.part == Part::Card && row.picture.empty(); });
-    const float cardWide = drawn ? 214 : 270, pictureHigh = drawn ? 108 : (270 - 20) * 432 / 672.0f, cardHigh = pictureHigh + (drawn ? 54 : 78);
     const auto found = std::ranges::find(rows, Part::Notice, &Row::part);
     const auto* notice = found == rows.end() ? nullptr : &*found;
     const auto wideOf = [&](const Row& row) { return std::max(120.0f, canvas.widthOf(row.text, 17, true) + 2 * EDGE); };
@@ -1076,13 +1098,24 @@ void Ui::drawSetupStep(PageView& view, bool active) {
     const float noticeText = notice != nullptr ? NOTICE - 3 * NOTICE_EDGE - wideOf(*notice) : 0;
 
     const float texts = std::min(760.0f, w - 2 * MARGIN), titleHigh = canvas.heightOf(view.page.title, texts, 32, true), textHigh = canvas.heightOf(view.page.subtitle, texts, 17);
+    const float head = 96, buttons = bottom - 22 - HIGH, room = buttons - 12 - head - titleHigh - 10 - textHigh - 30;
+    // Four next to each other, or three over the others.
+    const float inRow = cards > 4 ? 3 : std::max(1.0f, cards), cardRows = std::ceil(cards / inRow), under = drawn ? 54 : 78;
+    const float pictureHigh = drawn ? 108 : std::min(160.0f, (room - (cardRows - 1) * GAP) / std::max(1.0f, cardRows) - under);
+    const float cardWide = drawn ? 214 : pictureHigh * 672 / 432 + 20, cardHigh = pictureHigh + under;
+    const float cardsHigh = cardRows * (cardHigh + GAP) - GAP;
     const float lines = std::ceil(std::max(0.0f, swatches - (std::fmod(swatches, SWATCHES) == 1 ? 1 : 0)) / SWATCHES);
     const bool named = swatches > 0 && std::fmod(swatches, SWATCHES) == 1;
-    const float inside = cards > 0 ? cardHigh + (swatches > 0 ? 28 + (lines + (named ? 1.0f : 0.0f)) * (SWATCH + 10) : 0)
+    // Under them: the one that has a name, and the switch.
+    constexpr float BESIDE = 36, TRACK = 44;
+    const auto wideInLine = [&](const Row& row) { return canvas.widthOf(row.text, 16) + (row.part == Part::Switch ? 14 + TRACK + 12 : SWATCH + 12); };
+    const bool switches = countOf(Part::Switch) > 0;
+    float inLine = -BESIDE;
+    for (const auto& each : rows) if (each.part == Part::Switch || (each.part == Part::Color && !each.text.empty())) inLine += wideInLine(each) + BESIDE;
+    const float inside = cards > 0 ? cardsHigh + (swatches > 0 ? 28 + (lines + (named || switches ? 1.0f : 0.0f)) * (SWATCH + 10) : 0)
                                    : notice != nullptr ? std::max(HIGH, 26 + canvas.heightOf(notice->detail, noticeText, 15)) + 2 * NOTICE_EDGE
                                    : countOf(Part::Primary) + countOf(Part::Button) > 0 ? HIGH : 0;
     const float all = titleHigh + 10 + textHigh + (inside > 0 ? 30 + inside : 0);
-    const float buttons = bottom - 22 - HIGH, head = 96;
     float y = head + std::max(0.0f, (buttons - 12 - head - all) / 2);
     y += canvas.paragraph((w - texts) / 2, y, texts, view.page.title, 32, look.text, true, true) + 10;
     y += canvas.paragraph((w - texts) / 2, y, texts, view.page.subtitle, 17, look.muted, false, true) + 30;
@@ -1090,18 +1123,25 @@ void Ui::drawSetupStep(PageView& view, bool active) {
     float row = 0, middleWide = 0;
     for (const auto& each : rows) if (each.part == Part::Primary || each.part == Part::Button) middleWide += wideOf(each) + 12;
     float x = (w - middleWide + 12) / 2;
-    float card = 0;
+    float lineX = (w - inLine) / 2;
+    int card = 0;
     view.places.clear();
     for (const auto& each : rows) {
         switch (each.part) {
             case Part::Card:
-                view.places.push_back({(w - cards * (cardWide + GAP) + GAP) / 2 + card++ * (cardWide + GAP), y, cardWide, cardHigh});
+                view.places.push_back({(w - inRow * (cardWide + GAP) + GAP) / 2 + float(card % int(inRow)) * (cardWide + GAP), y + float(card / int(inRow)) * (cardHigh + GAP), cardWide, cardHigh});
+                card++;
+                break;
+            case Part::Switch:
+                view.places.push_back({lineX, y + cardsHigh + 28 + lines * (SWATCH + 10), wideInLine(each), SWATCH});
                 break;
             case Part::Color: {
-                const float top = y + cardHigh + 28, line = std::floor(row / SWATCHES);
-                const float wide = each.text.empty() ? SWATCH : SWATCH + 12 + canvas.widthOf(each.text, 16);
-                const float left = each.text.empty() ? (w - SWATCHES * (SWATCH + 10) + 10) / 2 + std::fmod(row, SWATCHES) * (SWATCH + 10) : (w - wide) / 2;
-                view.places.push_back({left, top + line * (SWATCH + 10), wide, SWATCH});
+                const float top = y + cardsHigh + 28;
+                if (each.text.empty()) view.places.push_back({(w - SWATCHES * (SWATCH + 10) + 10) / 2 + std::fmod(row, SWATCHES) * (SWATCH + 10), top + std::floor(row / SWATCHES) * (SWATCH + 10), SWATCH, SWATCH});
+                else {
+                    view.places.push_back({lineX, top + lines * (SWATCH + 10), wideInLine(each), SWATCH});
+                    lineX = view.places.back().right() + BESIDE;
+                }
                 row++;
                 break;
             }
@@ -1132,6 +1172,10 @@ void Ui::drawSetupStep(PageView& view, bool active) {
             if (each.marked) canvas.outline({box.x + 1, box.y + 1, SWATCH - 2, SWATCH - 2}, look.text, SWATCH / 2 - 1, 2);
             if (!each.text.empty()) canvas.text(box.x + SWATCH + 8, middle, each.text, {.size = 16, .color = look.text});
             if (focus) outline(box, SWATCH / 2, 1);
+        } else if (each.part == Part::Switch) {
+            canvas.text(box.x + 6, box.y + SWATCH / 2, each.text, {.size = 16, .color = faded(look.text, each.disabled ? 0.45f : 1)});
+            drawSwitch(box.right() - 6, box.y + SWATCH / 2, each.marked, false, each.disabled ? 0.45f : 1);
+            if (focus) outline(box, ROUND, 1);
         } else {
             const bool primary = each.part == Part::Primary || each.part == Part::Next;
             canvas.fill(box, primary ? look.base : soft(0.09f), ROUND);
@@ -1183,12 +1227,7 @@ Color Ui::withTint(Color color) const {
 void Ui::drawBackground(Color color) {
     const Box screen {0, 0, canvas.width(), canvas.height()};
     if (look.tint == look.window) return canvas.fill(screen, color);
-    // The picture's colors are without bands (see app::tintPicture). Until it's there, and while the window changes its size, they are only blended.
-    const std::pair size {screen.w * canvas.scale(), screen.h * canvas.scale()};
-    if (std::exchange(tintSize, size) != size) {
-        moving = true;
-        return canvas.background(color, withTint(color), app::tintAt);
-    }
+    // The picture's colors are without bands (see app::tintPicture). Until it's there they are only blended.
     const auto name = "tint:" + std::to_string(color & 0xffffff) + ':' + std::to_string(withTint(color) & 0xffffff);
     if (drawPicture(name, screen, faded(WHITE, float(color >> 24) / 255)) == 0) canvas.background(color, withTint(color), app::tintAt);
 }
@@ -1237,7 +1276,7 @@ void Ui::drawMenu() {
     drawStatus(middle, right);
 
     // Cards are where the rows have their texts.
-    const float used = menuWidth() - (page.cards ? 2 * ROW_EDGE : 0), space = h * 0.022f;
+    const float used = menuWidth() - (page.cards ? 2 * ROW_EDGE : 0), space = h * 0.036f;
     Box area {(w - used) / 2, bar.bottom() + space, used, h - bar.bottom() - FOOTER - 2 * space};
     // The first page fills the room between the bars, with higher rows, or is in its middle.
     if (menu.depth == 1) {
@@ -1460,6 +1499,9 @@ void Ui::draw(libretrodroid::Graphics& graphics, unsigned width, unsigned height
     frame++;
     loadingTime += step;
     moving = changed = false;
+    if (std::exchange(windowSize, std::pair(width, height)) != std::pair(width, height)) resizing = frame > 1 ? 0.15f : 0;
+    else resizing -= step;
+    moving = resizing > 0;
 
     // A few each time: no frame takes long.
     int left = 8;

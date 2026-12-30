@@ -20,6 +20,7 @@
     <string name="close">إغلاق</string>
     <string name="game_page_search_suggestion">البحث عن الألعاب</string>
     <string name="settings_category_general">عام</string>
+    <string name="settings_category_advanced">متقدم</string>
     <string name="settings_title_enable_autosave">حفظ تلقائي للحالة</string>
     <string name="settings_description_enable_autosave">حفظ الحالة عند الخروج من قائمة اللعبة</string>
     <string name="settings_title_enable_touch_feedback">اهتزاز عند اللمس</string>
@@ -539,6 +540,9 @@
     <string name="setup_filter_hd">حواف ناعمة</string>
     <string name="setup_filter_sharp">بكسلات واضحة</string>
     <string name="setup_filter_auto">مثل الشاشات الأصلية</string>
+    <string name="setup_filter_scale2x">بكسلات أنعم</string>
+    <string name="setup_filter_crt">مثل تلفاز قديم</string>
+    <string name="setup_filter_lcd">مثل جهاز محمول</string>
     <string name="setup_saves_title">استورد ملفات الحفظ</string>
     <string name="setup_saves_message">تابع من حيث توقفت في RetroArch أو أي محاكي آخر.</string>
     <string name="setup_saves_retroarch">استيراد من RetroArch</string>

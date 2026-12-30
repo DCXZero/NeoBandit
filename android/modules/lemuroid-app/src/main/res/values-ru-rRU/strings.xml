@@ -20,6 +20,7 @@
     <string name="close">Закрыть</string>
     <string name="game_page_search_suggestion">Поиск игр</string>
     <string name="settings_category_general">Общие</string>
+    <string name="settings_category_advanced">Дополнительно</string>
     <string name="settings_title_enable_autosave">Автосохранение</string>
     <string name="settings_description_enable_autosave">Сохранять состояние при выходе через меню игры</string>
     <string name="settings_title_enable_touch_feedback">Вибрация при нажатии</string>
@@ -538,6 +539,9 @@
     <string name="setup_filter_hd">Сглаженные края</string>
     <string name="setup_filter_sharp">Чёткие пиксели</string>
     <string name="setup_filter_auto">Как на оригинальных экранах</string>
+    <string name="setup_filter_scale2x">Более гладкие пиксели</string>
+    <string name="setup_filter_crt">Как старый телевизор</string>
+    <string name="setup_filter_lcd">Как портативная консоль</string>
     <string name="setup_saves_title">Импортируйте сохранения</string>
     <string name="setup_saves_message">Продолжите с того места, где остановились в RetroArch или другом эмуляторе.</string>
     <string name="setup_saves_retroarch">Импорт из RetroArch</string>

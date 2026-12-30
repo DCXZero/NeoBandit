@@ -92,7 +92,7 @@ struct Row {
     /** For the gamepad's left button, as Page::optionsText says. */
     std::function<void()> options = {};
     /** What it is in a setup's page. A notice has its title in [value], and [text] is its button's. */
-    enum class Part { None, Card, Color, Button, Primary, Notice, Previous, Skip, Next } part = Part::None;
+    enum class Part { None, Card, Color, Switch, Button, Primary, Notice, Previous, Skip, Next } part = Part::None;
     /** Of a Card without a picture: the page's, what's on it and texts, for a drawing of the theme. Of a Color: its own. */
     std::vector<Color> colors = {};
 

@@ -171,6 +171,7 @@ private:
     Page gamesPage(Surface on);
     Page controlsPage(Surface on);
     Page drivePage(Surface on);
+    Page advancedPage(Surface on);
     Page aboutPage(Surface on);
     Page aboutApp();
     Page categoryPage(int category, Surface on);

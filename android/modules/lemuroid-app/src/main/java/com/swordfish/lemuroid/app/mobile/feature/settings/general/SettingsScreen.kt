@@ -2,7 +2,7 @@ package com.swordfish.lemuroid.app.mobile.feature.settings.general
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
-import androidx.compose.material.icons.filled.Cloud
+import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material.icons.filled.Tune
@@ -26,7 +26,6 @@ import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
 @Composable
 fun SettingsScreen(
     modifier: Modifier = Modifier,
-    isSaveSyncSupported: Boolean,
     navController: NavController,
 ) {
     LemuroidSettingsPage(modifier = modifier) {
@@ -70,14 +69,13 @@ fun SettingsScreen(
                 R.string.settings_title_gamepad_settings,
                 R.string.settings_title_enable_rumble,
             )
-            if (isSaveSyncSupported) {
-                Category(
-                    navController,
-                    MainRoute.SETTINGS_SAVE_SYNC,
-                    Icons.Filled.Cloud,
-                    R.string.settings_description_save_sync,
-                )
-            }
+            Category(
+                navController,
+                MainRoute.SETTINGS_ADVANCED,
+                Icons.Filled.Build,
+                R.string.settings_title_first_launch_setup,
+                R.string.settings_title_reset_settings,
+            )
             Category(
                 navController,
                 MainRoute.SETTINGS_ABOUT,

@@ -162,10 +162,10 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         gamepads = now;
         bigScreen->refresh();
         if (!now.empty() && settings.startBigScreen() == 1 && !options.frames && launches == 0 && options.game.empty() && !settings.openLastGame() && isActiveWindow() &&
-            QApplication::activeModalWidget() == setupDialog && !running.hasExpired(STARTING)) setBigScreen(true);
+            QApplication::activeModalWidget() == nullptr && !running.hasExpired(STARTING)) setBigScreen(true);
     });
     connect(player.get(), &Player::gamepadPressed, bigScreen.get(), &BigScreen::gamepadPressed);
-    connect(player.get(), &Player::bigScreenWanted, this, [this] { if (launches == 0 && QApplication::activeModalWidget() == setupDialog) setBigScreen(true); });
+    connect(player.get(), &Player::bigScreenWanted, this, [this] { if (launches == 0 && QApplication::activeModalWidget() == nullptr) setBigScreen(true); });
     connect(player.get(), &Player::bigScreenUsed, this, [this] {
         cursorAway = true;
         updateCursor();
@@ -245,7 +245,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         emit mentioned(result);
         updateEmptyText();
         setupBios.reset();
-        if (setupDialog != nullptr) findSetupBios();
+        if (setupPage != nullptr) findSetupBios();
         // Also when nothing changed: it isn't looking any more.
         if (count == 0) bigScreen->updateLibrary();
         // Its list of BIOS files.
@@ -308,7 +308,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         } else if (bigScreen->isOpen()) {
             if (asked || launches == 0) bigScreen->ask(tl("NeoBandit %1 is available").arg(version), tl("Open its page to download it? It opens your browser."), tl("Open its page"),
                                                              [page] { QDesktopServices::openUrl(QUrl(page)); });
-        } else if ((asked || (launches == 0 && QApplication::activeModalWidget() == nullptr)) &&
+        } else if ((asked || (launches == 0 && setupPage == nullptr && QApplication::activeModalWidget() == nullptr)) &&
                    QMessageBox::question(parent, NAME, tl("NeoBandit %1 is available").arg(version) + ". " + tl("Open its page to download it?")) == QMessageBox::Yes) {
             QDesktopServices::openUrl(QUrl(page));
         }
@@ -878,7 +878,9 @@ void MainWindow::rescan(bool everything) {
 void MainWindow::rebuildLibrary() {
     const QString text = tl("Every game is checked again, which can take a while. Favorites, play time and saves are kept.");
     if (bigScreen->isOpen()) return bigScreen->ask(tl("Rebuild the library?"), text, tl("Rebuild"), [this] { rescan(true); });
-    if (confirm(this, tl("Rebuild library"), tl("Rebuild the library?") + "\n\n" + text, tl("Rebuild"))) rescan(true);
+    // Over the settings, when it's there that it was asked.
+    auto* over = QApplication::activeModalWidget();
+    if (confirm(over != nullptr ? over : this, tl("Rebuild library"), tl("Rebuild the library?") + "\n\n" + text, tl("Rebuild"))) rescan(true);
 }
 
 void MainWindow::openLastGame() {
@@ -996,34 +998,55 @@ void MainWindow::showSetup(bool again) {
     setupAgain = again;
     if (bigScreen->isOn()) return bigScreen->showSetup(again);
     // Something is being asked: the next time.
-    if (setupDialog != nullptr || QApplication::activeModalWidget() != nullptr) return;
-    SetupDialog dialog(settings, library, this);
-    setupDialog = &dialog;
-    connect(&dialog, &SetupDialog::themeChanged, this, &MainWindow::updateTheme);
-    connect(&dialog, &SetupDialog::filterChanged, this, &MainWindow::updatePlay);
-    connect(&dialog, &SetupDialog::chooseGames, this, [this, &dialog] {
-        const auto folder = QFileDialog::getExistingDirectory(&dialog, text("setup_games_title"));
+    if (setupPage != nullptr || playing || QApplication::activeModalWidget() != nullptr) return;
+    setupPage = new SetupPage(settings, library, again);
+    connect(setupPage, &SetupPage::themeChanged, this, &MainWindow::updateTheme);
+    connect(setupPage, &SetupPage::filterChanged, this, &MainWindow::updatePlay);
+    // It may have moved to the other UI meanwhile.
+    const auto next = [this, asked = QPointer(setupPage)] { if (asked != nullptr && asked == setupPage) setupPage->next(); };
+    connect(setupPage, &SetupPage::chooseGames, this, [this, next] {
+        const auto folder = QFileDialog::getExistingDirectory(this, text("setup_games_title"));
         if (folder.isEmpty()) return;
         addFolder(folder);
-        dialog.next();
+        next();
     });
-    connect(&dialog, &SetupDialog::importSaves, this, [this, &dialog](const QString& source) {
-        const auto from = source.isEmpty() ? QFileDialog::getExistingDirectory(&dialog, tl("Choose the other emulator's folder, or the one with its saves")) : source;
-        if (!from.isEmpty()) importSaves(from, [&dialog] { dialog.next(); });
+    connect(setupPage, &SetupPage::importSaves, this, [this, next](const QString& source) {
+        const auto from = source.isEmpty() ? QFileDialog::getExistingDirectory(this, tl("Choose the other emulator's folder, or the one with its saves")) : source;
+        if (!from.isEmpty()) importSaves(from, next);
     });
-    connect(&dialog, &SetupDialog::showBios, this, [this] { if (setupBios) showNeededBios(*setupBios); });
+    connect(setupPage, &SetupPage::showBios, this, [this] { if (setupBios) showNeededBios(*setupBios); });
+    connect(setupPage, &SetupPage::finished, this, [this] {
+        settings.setSetupDone(true);
+        closeSetup();
+    });
+    showBars(false);
+    pages->addWidget(setupPage);
+    pages->setCurrentWidget(setupPage);
     findSetupBios();
-    dialog.exec();
-    setupDialog = nullptr;
-    if (!dialog.left()) settings.setSetupDone(true);
+}
+
+void MainWindow::closeSetup() {
+    auto* page = std::exchange(setupPage, nullptr);
+    pages->setCurrentIndex(0);
+    pages->removeWidget(page);
+    // It may be its own button that did.
+    page->deleteLater();
+    if (!fullscreen) showBars(true);
+    grid->setFocus();
+}
+
+void MainWindow::showBars(bool shown) {
+    menuBar()->setVisible(shown);
+    toolbar->setVisible(shown && settings.toolbar());
+    statusBar()->setVisible(shown && !playing);
 }
 
 void MainWindow::findSetupBios() {
     if (setupBios) {
-        if (setupDialog != nullptr) setupDialog->setBios(setupBios);
+        if (setupPage != nullptr) setupPage->setBios(setupBios);
         return;
     }
-    if (setupDialog != nullptr) setupDialog->setBios({});
+    if (setupPage != nullptr) setupPage->setBios({});
     // It comes back when the games are known.
     if (library.scanning() || findingBios) return;
     findingBios = true;
@@ -1034,7 +1057,7 @@ void MainWindow::findSetupBios() {
             // More were found meanwhile.
             if (library.scanning()) return;
             setupBios = needed;
-            if (setupDialog != nullptr) setupDialog->setBios(setupBios);
+            if (setupPage != nullptr) setupPage->setBios(setupBios);
             else if (bigScreen->inSetup()) bigScreen->refresh();
         }, Qt::QueuedConnection);
     });
@@ -1226,6 +1249,7 @@ void MainWindow::showSettings(SettingsPage page) {
     connect(this, &MainWindow::mentioned, &dialog, &SettingsDialog::mention);
     showActivity();
     connect(&dialog, &SettingsDialog::lookForGames, this, [this] { rescan(); });
+    connect(&dialog, &SettingsDialog::rebuildLibrary, this, &MainWindow::rebuildLibrary);
     connect(&library, &Library::scanFinished, &dialog, &SettingsDialog::updateBios);
     connect(&dialog, &SettingsDialog::checkBios, this, &MainWindow::checkBios);
     connect(&dialog, &SettingsDialog::runSetup, this, [this] { QTimer::singleShot(0, this, [this] { showSetup(true); }); });
@@ -2036,14 +2060,10 @@ void MainWindow::setFullscreen(bool full) {
         // The app may be closed from here.
         if (!options.frames && !known) settings.setWindowGeometry(saveGeometry());
         wasMaximized = isMaximized();
-        menuBar()->hide();
-        toolbar->hide();
-        statusBar()->hide();
+        showBars(false);
         showFullScreen();
     } else {
-        menuBar()->show();
-        toolbar->setVisible(settings.toolbar());
-        statusBar()->setVisible(!playing);
+        showBars(true);
         // Qt thinks that it already left, and would do nothing: this reminds it.
         if (!known) showFullScreen();
         if (wasMaximized) showMaximized();
@@ -2070,8 +2090,8 @@ void MainWindow::setBigScreen(bool on) {
     const bool wasForGame = std::exchange(untilGameEnds, false);
     if (on == bigScreen->isOn()) return;
     // It goes on in the other one.
-    const bool inSetup = setupDialog != nullptr || bigScreen->inSetup();
-    if (setupDialog != nullptr) setupDialog->leave();
+    const bool inSetup = setupPage != nullptr || bigScreen->inSetup();
+    if (setupPage != nullptr) closeSetup();
     if (inSetup) QTimer::singleShot(0, this, [this] { showSetup(setupAgain); });
     if (on) {
         cursorAway = true;
@@ -2181,7 +2201,7 @@ void MainWindow::closeEvent(QCloseEvent* event) {
 
 bool MainWindow::takesDrop(QDropEvent& event) const {
     const auto urls = event.mimeData()->urls();
-    if (urls.isEmpty() || !urls.first().isLocalFile() || bigScreen->isWaiting()) {
+    if (urls.isEmpty() || !urls.first().isLocalFile() || bigScreen->isWaiting() || setupPage != nullptr) {
         event.ignore();
         return false;
     }

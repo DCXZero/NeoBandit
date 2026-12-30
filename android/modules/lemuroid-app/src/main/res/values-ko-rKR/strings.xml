@@ -20,6 +20,7 @@
     <string name="close">닫기</string>
     <string name="game_page_search_suggestion">게임 검색</string>
     <string name="settings_category_general">일반</string>
+    <string name="settings_category_advanced">고급</string>
     <string name="settings_title_enable_autosave">상태 자동 저장</string>
     <string name="settings_description_enable_autosave">게임 메뉴를 통해 종료 시 상태저장 생성</string>
     <string name="settings_title_enable_touch_feedback">터치 시 진동</string>
@@ -535,6 +536,9 @@
     <string name="setup_filter_hd">부드러운 윤곽</string>
     <string name="setup_filter_sharp">깔끔한 픽셀</string>
     <string name="setup_filter_auto">원래 화면처럼</string>
+    <string name="setup_filter_scale2x">더 부드러운 픽셀</string>
+    <string name="setup_filter_crt">옛날 TV처럼</string>
+    <string name="setup_filter_lcd">휴대용 게임기처럼</string>
     <string name="setup_saves_title">세이브 가져오기</string>
     <string name="setup_saves_message">RetroArch나 다른 에뮬레이터에서 하던 곳부터 이어서 하세요.</string>
     <string name="setup_saves_retroarch">RetroArch에서 가져오기</string>

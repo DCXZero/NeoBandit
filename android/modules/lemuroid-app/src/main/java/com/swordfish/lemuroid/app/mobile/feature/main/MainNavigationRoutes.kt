@@ -99,6 +99,12 @@ enum class MainRoute(
         parent = SETTINGS,
         showBottomNavigation = false,
     ),
+    SETTINGS_ADVANCED(
+        route = "settings/advanced",
+        titleId = R.string.settings_category_advanced,
+        parent = SETTINGS,
+        showBottomNavigation = false,
+    ),
     SETTINGS_CORES(
         route = "settings/cores",
         titleId = R.string.settings_title_core_settings,
@@ -156,7 +162,7 @@ enum class MainRoute(
     SETTINGS_SAVE_SYNC(
         route = "settings/savesync",
         titleId = R.string.settings_title_save_sync,
-        parent = SETTINGS,
+        parent = SETTINGS_GAMES,
         showBottomNavigation = false,
     ),
     ;

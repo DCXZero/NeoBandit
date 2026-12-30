@@ -69,6 +69,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -110,6 +111,7 @@ import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_PRESETS
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER_VIVID
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalDarkTheme
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalPureBlack
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_BLACK
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_DARK
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_LIGHT
@@ -127,6 +129,7 @@ import com.swordfish.lemuroid.app.shared.settings.RomsFolder
 import com.swordfish.lemuroid.app.shared.settings.StorageFrameworkPickerLauncher
 import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.app.utils.android.ComposableLifecycle
+import com.swordfish.lemuroid.app.utils.android.settings.booleanPreferenceState
 import com.swordfish.lemuroid.app.utils.android.stringListResource
 import com.swordfish.lemuroid.common.displayDetailsSettingsScreen
 import com.swordfish.lemuroid.lib.bios.BiosCheck
@@ -568,13 +571,39 @@ private fun ThemeStep() {
         }
     }
     // They have no color of their own, so these say what they are.
-    if (wallpaperColorsSupported()) {
-        FlowRow(horizontalArrangement = Arrangement.Center) {
+    FlowRow(horizontalArrangement = Arrangement.Center, itemVerticalAlignment = Alignment.CenterVertically) {
+        if (wallpaperColorsSupported()) {
             for ((id, name) in WALLPAPER_COLORS) {
                 val sample = remember(dark) { appColorSample(context, id, dark) }
                 Swatch(sample, stringResource(name), color == id, labelled = true) { choose(id) }
             }
         }
+        TintSwitch()
+    }
+}
+
+@Composable
+private fun TintSwitch() {
+    val tint = booleanPreferenceState(R.string.pref_key_background_tint, true)
+    // The black theme's background is always plain.
+    val enabled = !LocalPureBlack.current
+    Row(
+        modifier =
+            Modifier
+                .padding(horizontal = 8.dp)
+                .setupFocusOutline(CORNERS)
+                .clip(CORNERS)
+                .toggleable(value = tint.value, enabled = enabled, role = Role.Switch) { tint.value = it }
+                .padding(horizontal = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(R.string.settings_title_background_tint),
+            modifier = Modifier.alpha(if (enabled) 1f else 0.4f),
+            style = MaterialTheme.typography.labelLarge,
+        )
+        Switch(checked = tint.value, onCheckedChange = null, enabled = enabled)
     }
 }
 
@@ -797,10 +826,11 @@ private fun FilterStep() {
     val names = stringListResource(R.array.pref_key_shader_filter_display_names)
 
     Texts(R.string.setup_filter_title, stringResource(R.string.setup_filter_message))
-    Cards(columns = FILTERS.size) { size ->
+    Cards(columns = 3) { size ->
         for (choice in FILTERS) {
             Card(
-                name = names[values.indexOf(choice.id)],
+                // Its text says what's in the brackets.
+                name = names[values.indexOf(choice.id)].split('(', '（').first().trim(),
                 about = stringResource(choice.about),
                 selected = filter == choice.id,
                 onClick = { preferences.edit { putString(key, choice.id) } },
@@ -1004,11 +1034,15 @@ private class FilterChoice(
     val picture: Int,
 )
 
+/** All but Smooth: next to HD mode there's little to see in a small picture, and six fill their rows. */
 private val FILTERS =
     listOf(
         FilterChoice(SettingsManager.HD_FILTER, R.string.setup_filter_hd, R.drawable.setup_filter_hd),
         FilterChoice("sharp", R.string.setup_filter_sharp, R.drawable.setup_filter_sharp),
         FilterChoice("auto", R.string.setup_filter_auto, R.drawable.setup_filter_auto),
+        FilterChoice("scale2x", R.string.setup_filter_scale2x, R.drawable.setup_filter_scale2x),
+        FilterChoice("crt", R.string.setup_filter_crt, R.drawable.setup_filter_crt),
+        FilterChoice("lcd", R.string.setup_filter_lcd, R.drawable.setup_filter_lcd),
     )
 
 private val THEMES =

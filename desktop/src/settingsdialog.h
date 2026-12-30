@@ -55,6 +55,7 @@ signals:
     void controlsMade(ControlsPage* controls);
     void foldersChanged();
     void lookForGames();
+    void rebuildLibrary();
     void checkBios();
     void runSetup();
     void coversChanged();
@@ -89,6 +90,7 @@ private:
     QWidget* coresPage();
     QWidget* biosPage();
     QWidget* drivePage();
+    QWidget* advancedPage();
     QWidget* aboutPage();
     QWidget* percentage(int value, const std::function<void(int)>& change);
     QComboBox* choice(const std::vector<std::pair<QVariant, QString>>& all, const QVariant& now, const std::function<void(const QVariant&)>& change);
@@ -117,7 +119,7 @@ private:
     /** The computer has a touch screen. */
     const bool hasTouch;
     QListWidget* names;
-    int controlsRow = 0, coresRow = 0;
+    int controlsRow = 0, driveRow = 0, coresRow = 0;
 };
 
 } // namespace app

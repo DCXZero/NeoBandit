@@ -17,6 +17,7 @@
     <string name="settings">Beállítások</string>
     <string name="save_sync">Mentés szinkronizáció</string>
     <string name="settings_category_general">Általános</string>
+    <string name="settings_category_advanced">Speciális</string>
     <string name="settings_title_enable_autosave">Automatikus mentés</string>
     <string name="settings_title_enable_touch_feedback">Érintéskor vibrálás</string>
     <string name="settings_title_tilt_sensitivity">Döntés-szenzor érzékenység</string>
@@ -517,6 +518,9 @@
     <string name="setup_filter_hd">Sima élek</string>
     <string name="setup_filter_sharp">Tiszta pixelek</string>
     <string name="setup_filter_auto">Mint az eredeti kijelzők</string>
+    <string name="setup_filter_scale2x">Simább pixelek</string>
+    <string name="setup_filter_crt">Mint egy régi tévé</string>
+    <string name="setup_filter_lcd">Mint egy kézikonzol</string>
     <string name="setup_saves_title">Importáld a mentéseidet</string>
     <string name="setup_saves_message">Folytasd ott, ahol a RetroArchban vagy más emulátorban abbahagytad.</string>
     <string name="setup_saves_retroarch">Importálás a RetroArchból</string>

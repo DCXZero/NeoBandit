@@ -20,6 +20,7 @@
     <string name="close">Lukk</string>
     <string name="game_page_search_suggestion">Søk etter spill</string>
     <string name="settings_category_general">Generelt</string>
+    <string name="settings_category_advanced">Avansert</string>
     <string name="settings_title_enable_autosave">Automatisk lagring av tilstand</string>
     <string name="settings_description_enable_autosave">Lagre status når du avslutter via spillmenyen</string>
     <string name="settings_title_enable_touch_feedback">Vibrer ved berøring</string>
@@ -536,6 +537,9 @@
     <string name="setup_filter_hd">Glatte kanter</string>
     <string name="setup_filter_sharp">Skarpe piksler</string>
     <string name="setup_filter_auto">Som de originale skjermene</string>
+    <string name="setup_filter_scale2x">Mykere piksler</string>
+    <string name="setup_filter_crt">Som en gammel TV</string>
+    <string name="setup_filter_lcd">Som en håndholdt konsoll</string>
     <string name="setup_saves_title">Importer lagringene dine</string>
     <string name="setup_saves_message">Fortsett der du slapp i RetroArch eller en annen emulator.</string>
     <string name="setup_saves_retroarch">Importer fra RetroArch</string>

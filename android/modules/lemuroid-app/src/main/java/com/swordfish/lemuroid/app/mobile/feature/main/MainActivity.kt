@@ -61,6 +61,7 @@ import com.swordfish.lemuroid.app.mobile.feature.settings.bios.BiosScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.bios.BiosSettingsViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.cores.CoreSettingsScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.fastforward.TouchButtonsSettingsScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.general.AdvancedSettingsScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.ControlsSettingsScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.CoreDownloads
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.GamesSettingsScreen
@@ -396,7 +397,6 @@ class MainActivity :
                     composable(MainRoute.SETTINGS) {
                         SettingsScreen(
                             modifier = Modifier.padding(padding),
-                            isSaveSyncSupported = saveSyncManager.isSupported(),
                             navController = navController,
                         )
                     }
@@ -404,11 +404,6 @@ class MainActivity :
                         GeneralSettingsScreen(
                             modifier = Modifier.padding(padding),
                             navController = navController,
-                            onReset = {
-                                settingsInteractor.resetAllSettings()
-                                // Its rows still show the old ones.
-                                navController.popBackStack()
-                            },
                         )
                     }
                     composable(MainRoute.SETTINGS_LIBRARY) {
@@ -433,7 +428,20 @@ class MainActivity :
                         VideoAndSoundSettingsScreen(modifier = Modifier.padding(padding), navController = navController)
                     }
                     composable(MainRoute.SETTINGS_GAMES) {
-                        GamesSettingsScreen(modifier = Modifier.padding(padding), navController = navController)
+                        GamesSettingsScreen(
+                            modifier = Modifier.padding(padding),
+                            isSaveSyncSupported = saveSyncManager.isSupported(),
+                            navController = navController,
+                        )
+                    }
+                    composable(MainRoute.SETTINGS_ADVANCED) {
+                        AdvancedSettingsScreen(
+                            modifier = Modifier.padding(padding),
+                            onReset = {
+                                settingsInteractor.resetAllSettings()
+                                navController.popBackStack()
+                            },
+                        )
                     }
                     composable(MainRoute.SETTINGS_CONTROLS) {
                         ControlsSettingsScreen(modifier = Modifier.padding(padding), navController = navController)

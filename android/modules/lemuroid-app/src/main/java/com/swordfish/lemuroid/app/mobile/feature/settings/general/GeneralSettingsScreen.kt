@@ -30,12 +30,11 @@ import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
 import com.swordfish.lemuroid.app.utils.android.stringListResource
 import com.swordfish.lemuroid.ext.feature.update.AppUpdater
 
-/** NeoBandit: how the app looks, how it starts, its updates, and its reset. */
+/** NeoBandit: how the app looks, how it starts, and its updates. */
 @Composable
 fun GeneralSettingsScreen(
     modifier: Modifier = Modifier,
     navController: NavController,
-    onReset: () -> Unit,
 ) {
     val context = LocalContext.current
     val updater = remember { AppUpdater(context.applicationContext) }
@@ -106,7 +105,6 @@ fun GeneralSettingsScreen(
                 )
             }
         }
-        ResetSettings(onReset)
     }
 }
 

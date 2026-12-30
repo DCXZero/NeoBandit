@@ -20,6 +20,7 @@
     <string name="close">Zavřít</string>
     <string name="game_page_search_suggestion">Hledat hry</string>
     <string name="settings_category_general">Obecné</string>
+    <string name="settings_category_advanced">Pokročilé</string>
     <string name="settings_title_enable_autosave">Stav automatického uložení</string>
     <string name="settings_description_enable_autosave">Uložit stav při ukončení v nabídce hry</string>
     <string name="settings_title_enable_touch_feedback">Vibrace při dotyku</string>
@@ -537,6 +538,9 @@
     <string name="setup_filter_hd">Hladké hrany</string>
     <string name="setup_filter_sharp">Čisté pixely</string>
     <string name="setup_filter_auto">Jako původní obrazovky</string>
+    <string name="setup_filter_scale2x">Hladší pixely</string>
+    <string name="setup_filter_crt">Jako stará televize</string>
+    <string name="setup_filter_lcd">Jako kapesní konzole</string>
     <string name="setup_saves_title">Importujte uložené hry</string>
     <string name="setup_saves_message">Pokračujte tam, kde jste skončili v RetroArch nebo jiném emulátoru.</string>
     <string name="setup_saves_retroarch">Importovat z RetroArch</string>

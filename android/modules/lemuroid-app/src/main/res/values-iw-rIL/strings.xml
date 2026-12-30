@@ -17,6 +17,7 @@
     <string name="settings">הגדרות</string>
     <string name="save_sync">שמור סנכרון</string>
     <string name="settings_category_general">כללי</string>
+    <string name="settings_category_advanced">מתקדם</string>
     <string name="settings_title_enable_autosave">מצב שמירה אוטומטית</string>
     <string name="settings_title_enable_touch_feedback">רטט במגע</string>
     <string name="settings_title_tilt_sensitivity">רגישות חיישן ההטייה</string>
@@ -529,6 +530,9 @@
     <string name="setup_filter_hd">קצוות חלקים</string>
     <string name="setup_filter_sharp">פיקסלים חדים</string>
     <string name="setup_filter_auto">כמו המסכים המקוריים</string>
+    <string name="setup_filter_scale2x">פיקסלים חלקים יותר</string>
+    <string name="setup_filter_crt">כמו טלוויזיה ישנה</string>
+    <string name="setup_filter_lcd">כמו קונסולה ניידת</string>
     <string name="setup_saves_title">ייבוא השמירות שלכם</string>
     <string name="setup_saves_message">המשיכו מהמקום שבו עצרתם ב-RetroArch או באמולטור אחר.</string>
     <string name="setup_saves_retroarch">ייבוא מ-RetroArch</string>

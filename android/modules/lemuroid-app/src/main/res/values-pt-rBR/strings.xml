@@ -20,6 +20,7 @@
     <string name="close">Fechar</string>
     <string name="game_page_search_suggestion">Pesquisar jogos</string>
     <string name="settings_category_general">Geral</string>
+    <string name="settings_category_advanced">Avançado</string>
     <string name="settings_title_enable_autosave">Estado de salvamento automático</string>
     <string name="settings_description_enable_autosave">Salvar estado quando sair pelo menu do jogo</string>
     <string name="settings_title_enable_touch_feedback">Vibrar no toque</string>
@@ -537,6 +538,9 @@
     <string name="setup_filter_hd">Bordas suaves</string>
     <string name="setup_filter_sharp">Pixels nítidos</string>
     <string name="setup_filter_auto">Como as telas originais</string>
+    <string name="setup_filter_scale2x">Pixels mais suaves</string>
+    <string name="setup_filter_crt">Como uma TV antiga</string>
+    <string name="setup_filter_lcd">Como um portátil</string>
     <string name="setup_saves_title">Importe seus saves</string>
     <string name="setup_saves_message">Continue de onde parou no RetroArch ou em outro emulador.</string>
     <string name="setup_saves_retroarch">Importar do RetroArch</string>

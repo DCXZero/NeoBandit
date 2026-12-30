@@ -19,6 +19,7 @@
     <string name="back">Torna</string>
     <string name="close">Tanca</string>
     <string name="settings_category_general">General</string>
+    <string name="settings_category_advanced">Avançat</string>
     <string name="settings_title_enable_autosave">Estat de desat automàtic</string>
     <string name="settings_title_enable_touch_feedback">Vibrar en tocar</string>
     <string name="settings_title_gamepad_settings">Comandaments físics</string>
@@ -518,6 +519,9 @@
     <string name="setup_filter_hd">Vores suaus</string>
     <string name="setup_filter_sharp">Píxels nets</string>
     <string name="setup_filter_auto">Com les pantalles originals</string>
+    <string name="setup_filter_scale2x">Píxels més suaus</string>
+    <string name="setup_filter_crt">Com un televisor antic</string>
+    <string name="setup_filter_lcd">Com una consola portàtil</string>
     <string name="setup_saves_title">Importa les teves partides</string>
     <string name="setup_saves_message">Continua on ho vas deixar a RetroArch o en un altre emulador.</string>
     <string name="setup_saves_retroarch">Importa de RetroArch</string>

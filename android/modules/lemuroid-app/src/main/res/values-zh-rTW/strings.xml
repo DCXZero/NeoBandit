@@ -20,6 +20,7 @@
     <string name="close">關閉</string>
     <string name="game_page_search_suggestion">搜尋遊戲</string>
     <string name="settings_category_general">一般設定</string>
+    <string name="settings_category_advanced">進階</string>
     <string name="settings_title_enable_autosave">自動儲存</string>
     <string name="settings_description_enable_autosave">透過遊戲選單退出時保存狀態</string>
     <string name="settings_title_enable_touch_feedback">觸控時震動</string>
@@ -532,6 +533,9 @@
     <string name="setup_filter_hd">平滑邊緣</string>
     <string name="setup_filter_sharp">清晰像素</string>
     <string name="setup_filter_auto">還原原始螢幕</string>
+    <string name="setup_filter_scale2x">更平滑的像素</string>
+    <string name="setup_filter_crt">像老式電視</string>
+    <string name="setup_filter_lcd">像掌機</string>
     <string name="setup_saves_title">匯入您的存檔</string>
     <string name="setup_saves_message">從 RetroArch 或其他模擬器中斷的地方繼續。</string>
     <string name="setup_saves_retroarch">從 RetroArch 匯入</string>

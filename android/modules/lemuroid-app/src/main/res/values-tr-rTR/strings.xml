@@ -20,6 +20,7 @@
     <string name="close">Kapat</string>
     <string name="game_page_search_suggestion">Oyun ara</string>
     <string name="settings_category_general">Genel</string>
+    <string name="settings_category_advanced">Gelişmiş</string>
     <string name="settings_title_enable_autosave">Durumu otomatik kaydet</string>
     <string name="settings_description_enable_autosave">Oyun menüsü aracılığıyla çıkıldığında durumu kaydet</string>
     <string name="settings_title_enable_touch_feedback">Dokunurken titret</string>
@@ -537,6 +538,9 @@ $SYSTEMS.
     <string name="setup_filter_hd">Yumuşak kenarlar</string>
     <string name="setup_filter_sharp">Net pikseller</string>
     <string name="setup_filter_auto">Orijinal ekranlar gibi</string>
+    <string name="setup_filter_scale2x">Daha yumuşak pikseller</string>
+    <string name="setup_filter_crt">Eski bir TV gibi</string>
+    <string name="setup_filter_lcd">El konsolu gibi</string>
     <string name="setup_saves_title">Kayıtlarınızı içe aktarın</string>
     <string name="setup_saves_message">RetroArch\'ta veya başka bir emülatörde kaldığınız yerden devam edin.</string>
     <string name="setup_saves_retroarch">RetroArch\'tan içe aktar</string>

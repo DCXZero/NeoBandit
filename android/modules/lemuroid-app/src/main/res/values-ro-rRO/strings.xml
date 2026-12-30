@@ -20,6 +20,7 @@
     <string name="close">Închide</string>
     <string name="game_page_search_suggestion">Caută jocuri</string>
     <string name="settings_category_general">Setări generale</string>
+    <string name="settings_category_advanced">Avansat</string>
     <string name="settings_title_enable_autosave">Autosalvare in curs</string>
     <string name="settings_description_enable_autosave">Salvează starea la ieșirea din meniul jocului</string>
     <string name="settings_title_enable_touch_feedback">Vibrează la atingere</string>
@@ -525,6 +526,9 @@
     <string name="setup_filter_hd">Margini netede</string>
     <string name="setup_filter_sharp">Pixeli clari</string>
     <string name="setup_filter_auto">Ca ecranele originale</string>
+    <string name="setup_filter_scale2x">Pixeli mai fini</string>
+    <string name="setup_filter_crt">Ca un televizor vechi</string>
+    <string name="setup_filter_lcd">Ca o consolă portabilă</string>
     <string name="setup_saves_title">Importă-ți salvările</string>
     <string name="setup_saves_message">Continuă de unde ai rămas în RetroArch sau în alt emulator.</string>
     <string name="setup_saves_retroarch">Importă din RetroArch</string>

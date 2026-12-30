@@ -22,6 +22,7 @@
     <string name="game_page_search_suggestion">Search games</string>
 
     <string name="settings_category_general">General</string>
+    <string name="settings_category_advanced">Advanced</string>
     <string name="settings_category_fast_forward">Fast-forward</string>
     <string name="settings_title_fast_forward_speed">Fast-forward speed</string>
     <string name="settings_title_fast_forward_audio">Audio while fast-forwarding</string>
@@ -588,6 +589,9 @@
     <string name="setup_filter_hd">Smooth edges</string>
     <string name="setup_filter_sharp">Clean pixels</string>
     <string name="setup_filter_auto">Like the original screens</string>
+    <string name="setup_filter_scale2x">Smoother pixels</string>
+    <string name="setup_filter_crt">Like an old TV</string>
+    <string name="setup_filter_lcd">Like a handheld</string>
     <string name="setup_saves_title">Import your saves</string>
     <string name="setup_saves_message">Continue where you left off in RetroArch or another emulator.</string>
     <string name="setup_saves_retroarch">Import from RetroArch</string>

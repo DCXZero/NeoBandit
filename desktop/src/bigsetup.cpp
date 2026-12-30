@@ -77,6 +77,13 @@ BigScreen::Page BigScreen::setupPage() {
             };
             for (const auto& [id, _, sample] : accentColors()) swatch(id, {}, sample);
             if (systemHasAccent()) swatch("system", tl("Follow system"), systemAccentSample());
+            auto& tint = add(Part::Switch, tl("Background tint"), [this] {
+                window.settings.setBackgroundTint(!window.settings.backgroundTint());
+                window.updateTheme();
+                show(Surface::Popup);
+            });
+            tint.marked = settings.backgroundTint();
+            tint.disabled = settings.theme() == "black";
             break;
         }
         case SetupStep::Games:

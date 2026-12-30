@@ -19,6 +19,7 @@ import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
 import com.swordfish.lemuroid.app.mobile.feature.main.navigateToRoute
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.CautionBox
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.WarningBox
 import com.swordfish.lemuroid.app.shared.game.GraphicsApi
 import com.swordfish.lemuroid.app.shared.settings.OrientationSettings
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
@@ -168,7 +169,7 @@ fun resolutionNames() =
 @Composable
 fun ResolutionWarnings() {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        CautionBox(text = stringResource(id = SharedR.string.setting_description_internal_resolution))
+        WarningBox(text = stringResource(id = SharedR.string.setting_description_internal_resolution))
         CautionBox(text = stringResource(id = R.string.core_settings_applies_after_reopening))
     }
 }

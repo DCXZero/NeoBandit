@@ -20,6 +20,7 @@
     <string name="close">Stäng</string>
     <string name="game_page_search_suggestion">Sök efter spel</string>
     <string name="settings_category_general">Allmänt</string>
+    <string name="settings_category_advanced">Avancerat</string>
     <string name="settings_title_enable_autosave">Automatisk lägessparning</string>
     <string name="settings_description_enable_autosave">Spara tillståndet vid avslutning från spelmenyn</string>
     <string name="settings_title_enable_touch_feedback">Vibrera vid tryck</string>
@@ -536,6 +537,9 @@
     <string name="setup_filter_hd">Mjuka kanter</string>
     <string name="setup_filter_sharp">Skarpa pixlar</string>
     <string name="setup_filter_auto">Som originalskärmarna</string>
+    <string name="setup_filter_scale2x">Mjukare pixlar</string>
+    <string name="setup_filter_crt">Som en gammal TV</string>
+    <string name="setup_filter_lcd">Som en handhållen konsol</string>
     <string name="setup_saves_title">Importera dina sparfiler</string>
     <string name="setup_saves_message">Fortsätt där du slutade i RetroArch eller en annan emulator.</string>
     <string name="setup_saves_retroarch">Importera från RetroArch</string>

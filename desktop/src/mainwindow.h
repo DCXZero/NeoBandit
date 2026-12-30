@@ -44,7 +44,7 @@ class QToolBar;
 
 namespace app {
 
-class SetupDialog;
+class SetupPage;
 
 struct Options {
     std::string game;
@@ -123,6 +123,10 @@ private:
     void checkBios();
     /** First-launch setup, in the UI that is on. [again]: the user asked for it. */
     void showSetup(bool again);
+    /** The library is back. */
+    void closeSetup();
+    /** The menus, the toolbar and the status bar. */
+    void showBars(bool shown);
     /** For its last page: setupBios, on another thread. */
     void findSetupBios();
     void importCovers();
@@ -367,7 +371,8 @@ private:
     QElapsedTimer closingFor;
 
     /** Null: it isn't open, or it's the full-screen UI's. */
-    SetupDialog* setupDialog = nullptr;
+    /** Over the library, while it's open. */
+    SetupPage* setupPage = nullptr;
     /** Of the library as it is now, once they are known. */
     std::optional<std::vector<NeededBios>> setupBios;
     bool findingBios = false, setupAgain = false;

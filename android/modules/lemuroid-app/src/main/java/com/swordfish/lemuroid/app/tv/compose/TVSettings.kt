@@ -38,6 +38,7 @@ import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.BatterySaver
+import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.CloudSync
@@ -168,7 +169,7 @@ private enum class TVSettingsCategory(
     VIDEO_AND_SOUND(R.string.settings_category_video_and_sound, Icons.Filled.Tv),
     GAMES(R.string.title_games, Icons.Filled.VideogameAsset),
     CONTROLS(R.string.settings_category_controls, Icons.Filled.SportsEsports),
-    CLOUD_SAVES(R.string.settings_title_save_sync, Icons.Filled.Cloud, MainRoute.SETTINGS_SAVE_SYNC),
+    ADVANCED(R.string.settings_category_advanced, Icons.Filled.Build),
     ABOUT(R.string.settings_title_about, Icons.Filled.Info, MainRoute.SETTINGS_ABOUT),
 }
 
@@ -238,11 +239,7 @@ internal fun SettingsScreen(
                     }.focusGroup(),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            val shown =
-                TVSettingsCategory.entries.filter {
-                    it != TVSettingsCategory.CLOUD_SAVES || actions.saveSyncManager.isSupported()
-                }
-            shown.forEach { each ->
+            TVSettingsCategory.entries.forEach { each ->
                 CategoryRow(
                     each,
                     selected = each == category,
@@ -427,19 +424,10 @@ private fun LazyListScope.settingsRows(
                     )
                 }
             }
-            item("setup") { SetupRow() }
-            item("reset") { FactoryResetRow(onReset) }
         }
 
         TVSettingsCategory.LIBRARY -> {
             heading(R.string.settings_category_games_folders)
-            item("roms") {
-                TVListRow(
-                    stringResource(R.string.tv_choose_roms_folder),
-                    actions.chooseRomsFolder,
-                    icon = Icons.Filled.Folder,
-                )
-            }
             item("rescan") {
                 // One row that changes, not two: the focus stays on it when the scan starts or ends.
                 val scanning = home.scanInProgress
@@ -461,6 +449,13 @@ private fun LazyListScope.settingsRows(
                             },
                         ),
                     icon = if (scanning) Icons.Filled.Stop else Icons.Filled.Refresh,
+                )
+            }
+            item("roms") {
+                TVListRow(
+                    stringResource(R.string.tv_choose_roms_folder),
+                    actions.chooseRomsFolder,
+                    icon = Icons.Filled.Folder,
                 )
             }
             item("bios") {
@@ -625,6 +620,16 @@ private fun LazyListScope.settingsRows(
                     onChoice,
                 ) { state.value = it }
             }
+            if (actions.saveSyncManager.isSupported()) {
+                item("cloud") {
+                    PageRow(
+                        pages,
+                        MainRoute.SETTINGS_SAVE_SYNC,
+                        Icons.Filled.Cloud,
+                        R.string.settings_description_save_sync,
+                    )
+                }
+            }
             heading(R.string.settings_category_fast_forward)
             item("ffspeed") {
                 val state =
@@ -682,8 +687,13 @@ private fun LazyListScope.settingsRows(
             }
         }
 
-        // Only pages.
-        TVSettingsCategory.CLOUD_SAVES, TVSettingsCategory.ABOUT -> {}
+        TVSettingsCategory.ADVANCED -> {
+            item("setup") { SetupRow() }
+            item("reset") { FactoryResetRow(onReset) }
+        }
+
+        // Only a page.
+        TVSettingsCategory.ABOUT -> {}
     }
 }
 
@@ -795,7 +805,6 @@ private fun SetupRow() {
     TVListRow(
         stringResource(R.string.settings_title_first_launch_setup),
         { rerunFirstLaunchSetup(context) },
-        modifier = Modifier.padding(top = 12.dp),
         supporting = stringResource(R.string.settings_description_first_launch_setup),
         icon = Icons.Filled.RestartAlt,
     )

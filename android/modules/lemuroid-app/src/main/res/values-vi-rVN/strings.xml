@@ -20,6 +20,7 @@
     <string name="close">Đóng</string>
     <string name="game_page_search_suggestion">Tìm trò chơi</string>
     <string name="settings_category_general">Cài đặt chung</string>
+    <string name="settings_category_advanced">Nâng cao</string>
     <string name="settings_title_enable_autosave">Tự động lưu trạng thái</string>
     <string name="settings_description_enable_autosave">Lưu trạng thái khi thoát bằng menu trò chơi</string>
     <string name="settings_title_enable_touch_feedback">Rung khi chạm</string>
@@ -533,6 +534,9 @@
     <string name="setup_filter_hd">Viền mượt</string>
     <string name="setup_filter_sharp">Điểm ảnh sắc nét</string>
     <string name="setup_filter_auto">Như màn hình gốc</string>
+    <string name="setup_filter_scale2x">Điểm ảnh mịn hơn</string>
+    <string name="setup_filter_crt">Như TV cũ</string>
+    <string name="setup_filter_lcd">Như máy cầm tay</string>
     <string name="setup_saves_title">Nhập bản lưu của bạn</string>
     <string name="setup_saves_message">Chơi tiếp từ chỗ đã dừng trong RetroArch hoặc trình giả lập khác.</string>
     <string name="setup_saves_retroarch">Nhập từ RetroArch</string>

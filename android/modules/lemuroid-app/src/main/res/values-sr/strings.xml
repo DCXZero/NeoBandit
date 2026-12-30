@@ -20,6 +20,7 @@
     <string name="close">Затвори</string>
     <string name="game_page_search_suggestion">Претражите игре</string>
     <string name="settings_category_general">Опште</string>
+    <string name="settings_category_advanced">Напредно</string>
     <string name="settings_title_enable_autosave">Стање аутоматског чувања</string>
     <string name="settings_description_enable_autosave">Сачувај стање када излазим преко менија игре</string>
     <string name="settings_title_enable_touch_feedback">Вибрирај на додир</string>
@@ -537,6 +538,9 @@
     <string name="setup_filter_hd">Глатке ивице</string>
     <string name="setup_filter_sharp">Јасни пиксели</string>
     <string name="setup_filter_auto">Као оригинални екрани</string>
+    <string name="setup_filter_scale2x">Глаткији пиксели</string>
+    <string name="setup_filter_crt">Као стари телевизор</string>
+    <string name="setup_filter_lcd">Као преносива конзола</string>
     <string name="setup_saves_title">Увезите сачуване игре</string>
     <string name="setup_saves_message">Наставите где сте стали у RetroArch-у или другом емулатору.</string>
     <string name="setup_saves_retroarch">Увези из RetroArch-а</string>

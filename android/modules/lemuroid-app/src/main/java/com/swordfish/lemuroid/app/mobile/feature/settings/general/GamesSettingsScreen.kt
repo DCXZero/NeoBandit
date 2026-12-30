@@ -20,10 +20,11 @@ import com.swordfish.lemuroid.app.utils.android.settings.indexPreferenceState
 import com.swordfish.lemuroid.app.utils.android.settings.intPreferenceState
 import com.swordfish.lemuroid.app.utils.android.stringListResource
 
-/** NeoBandit: autosave, fast-forward and the cores' settings. */
+/** NeoBandit: autosave, cloud saves, fast-forward and the cores' settings. */
 @Composable
 fun GamesSettingsScreen(
     modifier: Modifier = Modifier,
+    isSaveSyncSupported: Boolean,
     navController: NavController,
 ) {
     LemuroidSettingsPage(modifier = modifier) {
@@ -45,6 +46,13 @@ fun GamesSettingsScreen(
                 title = { Text(text = stringResource(id = R.string.settings_title_periodic_autosave)) },
                 items = stringListResource(R.array.pref_key_periodic_autosave_display_names),
             )
+            if (isSaveSyncSupported) {
+                LemuroidSettingsMenuLink(
+                    title = { Text(text = stringResource(id = R.string.settings_title_save_sync)) },
+                    subtitle = { Text(text = stringResource(id = R.string.settings_description_save_sync)) },
+                    onClick = { navController.navigateToRoute(MainRoute.SETTINGS_SAVE_SYNC) },
+                )
+            }
         }
         FastForwardSettings()
         LemuroidCardSettingsGroup(

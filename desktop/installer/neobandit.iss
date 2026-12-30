@@ -74,6 +74,97 @@ Type: files; Name: "{localappdata}\NeoBandit\log.txt"
 Type: files; Name: "{localappdata}\NeoBandit\log-crash.txt"
 Type: dirifempty; Name: "{localappdata}\NeoBandit"
 
+[Code]
+// "Browse..." opens Windows' own folder window, the app's too, instead of Inno Setup's tree.
+type
+  // Only what's used of them: the others keep their places.
+  IShellItem = interface(IUnknown)
+    '{43826D1E-E718-42EE-BC55-A1E261C37BFE}'
+    procedure BindToHandler;
+    procedure GetParent;
+    function GetDisplayName(Kind: Cardinal): NativeInt; safecall;
+  end;
+
+  IFileDialog = interface(IUnknown)
+    '{42F85136-DB7E-439C-85F1-E4075D135FC8}'
+    procedure Show(Owner: HWND); safecall;
+    procedure SetFileTypes;
+    procedure SetFileTypeIndex;
+    procedure GetFileTypeIndex;
+    procedure Advise;
+    procedure Unadvise;
+    procedure SetOptions(Options: Cardinal); safecall;
+    function GetOptions: Cardinal; safecall;
+    procedure SetDefaultFolder;
+    procedure SetFolder(Folder: IShellItem); safecall;
+    procedure GetFolder;
+    procedure GetCurrentSelection;
+    procedure SetFileName;
+    procedure GetFileName;
+    procedure SetTitle;
+    procedure SetOkButtonLabel;
+    procedure SetFileNameLabel;
+    function GetResult: IShellItem; safecall;
+  end;
+
+function SHCreateItemFromParsingName(Path: String; Context: NativeInt; var Kind: TGUID; out Item: IShellItem): HResult;
+  external 'SHCreateItemFromParsingName@shell32.dll stdcall';
+procedure CoTaskMemFree(Memory: NativeInt);
+  external 'CoTaskMemFree@ole32.dll stdcall';
+
+const
+  FOS_PICKFOLDERS = $20;
+  FOS_FORCEFILESYSTEM = $40;
+  SIGDN_FILESYSPATH = $80058000;
+
+// Asks for a folder, starting in Start. Empty: none was chosen.
+function AskFolder(Start: String): String;
+var
+  Dialog: IFileDialog;
+  Item: IShellItem;
+  Kind: TGUID;
+  Name: NativeInt;
+begin
+  Result := '';
+  Dialog := IFileDialog(CreateComObject(StringToGUID('{DC1C5A9C-E88A-4DDE-A5A1-60F82A20AEF7}')));
+  Dialog.SetOptions(Dialog.GetOptions or FOS_PICKFOLDERS or FOS_FORCEFILESYSTEM);
+  Kind := StringToGUID('{43826D1E-E718-42EE-BC55-A1E261C37BFE}');
+  if SHCreateItemFromParsingName(Start, 0, Kind, Item) = 0 then Dialog.SetFolder(Item);
+  try
+    Dialog.Show(WizardForm.Handle);
+  except
+    // Canceled.
+    exit;
+  end;
+  Name := Dialog.GetResult.GetDisplayName(SIGDN_FILESYSPATH);
+  Result := CastIntegerToString(Name);
+  CoTaskMemFree(Name);
+end;
+
+procedure BrowseClick(Sender: TObject);
+var
+  Start, Folder: String;
+begin
+  // The nearest one that exists.
+  Start := RemoveBackslashUnlessRoot(WizardForm.DirEdit.Text);
+  while (Start <> '') and not DirExists(Start) and (ExtractFileDir(Start) <> Start) do Start := ExtractFileDir(Start);
+  try
+    Folder := AskFolder(Start);
+  except
+    Folder := Start;
+    if not BrowseForFolder(SetupMessage(msgBrowseDialogLabel), Folder, True) then exit;
+  end;
+  if Folder = '' then exit;
+  // In a folder of its own, never among other files.
+  if CompareText(ExtractFileName(Folder), 'NeoBandit') <> 0 then Folder := AddBackslash(Folder) + 'NeoBandit';
+  WizardForm.DirEdit.Text := Folder;
+end;
+
+procedure InitializeWizard;
+begin
+  WizardForm.DirBrowseButton.OnClick := @BrowseClick;
+end;
+
 [Languages]
 ; The app's. The ones in languages\ are Inno Setup's unofficial translations; what they lack is in English.
 Name: en; MessagesFile: "compiler:Default.isl"

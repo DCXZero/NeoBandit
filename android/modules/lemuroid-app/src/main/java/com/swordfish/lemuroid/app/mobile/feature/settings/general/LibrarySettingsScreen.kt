@@ -59,7 +59,6 @@ fun LibrarySettingsScreen(
         LemuroidCardSettingsGroup(
             title = { Text(text = stringResource(id = R.string.settings_category_games_folders)) },
         ) {
-            RomsFolderSettings(enabled = !indexingInProgress, currentCustomFolderName = currentDirectoryName)
             if (scanInProgress) {
                 LemuroidSettingsMenuLink(
                     title = { Text(text = stringResource(id = R.string.stop)) },
@@ -74,6 +73,7 @@ fun LibrarySettingsScreen(
                     enabled = !indexingInProgress,
                 )
             }
+            RomsFolderSettings(enabled = !indexingInProgress, currentCustomFolderName = currentDirectoryName)
             LemuroidSettingsMenuLink(
                 title = { Text(text = stringResource(id = R.string.settings_title_display_bios_info)) },
                 subtitle = {

@@ -156,7 +156,7 @@ void BigScreen::start(const std::optional<bigscreen::Where>& place) {
     prepare();
     updateLibrary();
     std::vector<bigscreen::Category> categories {{tls("General"), "settings"}, {tls("Library"), "games"}, {tls("Video and sound"), "filter"}, {tls("Games"), "play"},
-                                                 {tls("Controls"), "controls"}, {tls("Cloud saves"), "save"}, {tls("About"), "credits"}};
+                                                 {tls("Controls"), "controls"}, {text("settings_category_advanced").toStdString(), "build"}, {tls("About"), "credits"}};
     window.player->withBigScreen([categories = std::move(categories)](Ui& ui) mutable { ui.setCategories(std::move(categories)); });
     window.player->withBigScreen([place = place.value_or(bigscreen::Where {bigscreen::Tab(window.settings.bigScreenTab()), {}, {}, {}})](Ui& ui) { ui.goTo(place); });
     updateViews();
@@ -608,7 +608,7 @@ BigScreen::Row BigScreen::toggle(Surface surface, const QString& text, bool now,
 }
 
 BigScreen::Row BigScreen::slider(const QString& text, int now, std::function<void(int)> set) {
-    return {.kind = Row::Kind::Slider, .text = plain(text), .chosen = now, .step = 5, .unit = " %", .set = std::move(set)};
+    return {.kind = Row::Kind::Slider, .text = plain(text), .chosen = now, .step = 10, .unit = " %", .set = std::move(set)};
 }
 
 BigScreen::Row BigScreen::choice(Surface surface, const QString& text, const Choices& all, const QVariant& now, std::function<void(const QVariant&)> set) {

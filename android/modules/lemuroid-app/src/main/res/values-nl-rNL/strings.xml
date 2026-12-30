@@ -20,6 +20,7 @@
     <string name="close">Sluiten</string>
     <string name="game_page_search_suggestion">Spellen zoeken</string>
     <string name="settings_category_general">Algemeen</string>
+    <string name="settings_category_advanced">Geavanceerd</string>
     <string name="settings_title_enable_autosave">Status automatisch opslaan</string>
     <string name="settings_description_enable_autosave">Sla voortgang op bij het afsluiten via het spelmenu</string>
     <string name="settings_title_enable_touch_feedback">Trillen bij aanraking</string>
@@ -536,6 +537,9 @@
     <string name="setup_filter_hd">Vloeiende randen</string>
     <string name="setup_filter_sharp">Scherpe pixels</string>
     <string name="setup_filter_auto">Zoals de originele schermen</string>
+    <string name="setup_filter_scale2x">Zachtere pixels</string>
+    <string name="setup_filter_crt">Als een oude tv</string>
+    <string name="setup_filter_lcd">Als een handheld</string>
     <string name="setup_saves_title">Importeer je saves</string>
     <string name="setup_saves_message">Ga verder waar je was gebleven in RetroArch of een andere emulator.</string>
     <string name="setup_saves_retroarch">Importeren uit RetroArch</string>

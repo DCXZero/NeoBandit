@@ -9,6 +9,9 @@
         <file>gamecontrollerdb.txt</file>
         <file>loading.png</file>
         <file>setup/auto.png</file>
+        <file>setup/crt.png</file>
+        <file>setup/lcd.png</file>
+        <file>setup/scale2x.png</file>
         <file>setup/hd.png</file>
         <file>setup/sharp.png</file>
         <file>touch/alt_down.png</file>
@@ -136,6 +139,7 @@
         <file>buttons/xbox/start.png</file>
         <file>buttons/xbox/west.png</file>
         <file>icons/arrow.png</file>
+        <file>icons/build.png</file>
         <file>icons/camera.png</file>
         <file>icons/cheats.png</file>
         <file>icons/check-dark.png</file>

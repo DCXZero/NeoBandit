@@ -23,29 +23,37 @@ import com.swordfish.lemuroid.app.tv.setup.TVSetupActivity
 import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
+import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
 
-/** NeoBandit: the setup again, and the factory reset: below everything else in General. */
+/** NeoBandit: the setup again, and the factory reset. */
 @Composable
-fun ResetSettings(onReset: () -> Unit) {
+fun AdvancedSettingsScreen(
+    modifier: Modifier = Modifier,
+    onReset: () -> Unit,
+) {
     val context = LocalContext.current
     var asked by rememberSaveable { mutableStateOf(false) }
-    LemuroidCardSettingsGroup {
-        LemuroidSettingsMenuLink(
-            title = { Text(text = stringResource(id = R.string.settings_title_first_launch_setup)) },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_first_launch_setup)) },
-            onClick = { rerunFirstLaunchSetup(context) },
-        )
-        LemuroidSettingsMenuLink(
-            title = {
-                Text(
-                    text = stringResource(id = R.string.settings_title_reset_settings),
-                    color = MaterialTheme.colorScheme.error,
-                )
-            },
-            subtitle = { Text(text = stringResource(id = R.string.settings_description_reset_settings)) },
-            onClick = { asked = true },
-        )
-        FactoryResetWarning(Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp))
+    LemuroidSettingsPage(modifier = modifier) {
+        LemuroidCardSettingsGroup {
+            LemuroidSettingsMenuLink(
+                title = { Text(text = stringResource(id = R.string.settings_title_first_launch_setup)) },
+                subtitle = { Text(text = stringResource(id = R.string.settings_description_first_launch_setup)) },
+                onClick = { rerunFirstLaunchSetup(context) },
+            )
+        }
+        LemuroidCardSettingsGroup {
+            LemuroidSettingsMenuLink(
+                title = {
+                    Text(
+                        text = stringResource(id = R.string.settings_title_reset_settings),
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                },
+                subtitle = { Text(text = stringResource(id = R.string.settings_description_reset_settings)) },
+                onClick = { asked = true },
+            )
+            FactoryResetWarning(Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp))
+        }
     }
     if (asked) FactoryResetDialog(onDismiss = { asked = false }, onReset = onReset)
 }

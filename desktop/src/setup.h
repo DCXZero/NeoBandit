@@ -2,7 +2,7 @@
 // NeoBandit.
 #pragma once
 
-#include <QDialog>
+#include <QWidget>
 
 #include <optional>
 #include <vector>
@@ -44,21 +44,20 @@ const std::vector<SetupFilter>& setupFilters();
 /** Which systems' games don't start: empty if all of them do. */
 QString missingBiosText(const std::vector<NeededBios>& needed);
 
-/** In a window over the app's. The full-screen UI has its own (BigScreen::showSetup). */
-class SetupDialog : public QDialog {
+/** It takes the whole main window, larger in a larger one. The full-screen UI has its own (BigScreen::showSetup). */
+class SetupPage : public QWidget {
     Q_OBJECT
 
 public:
-    SetupDialog(Settings& settings, const Library& library, QWidget* parent);
+    /** [again]: opened by the user, who may leave it from its first step. */
+    SetupPage(Settings& settings, const Library& library, bool again);
 
     void next();
     /** Those of the library's games, once they are known; nothing: they are being looked for. */
     void setBios(const std::optional<std::vector<NeededBios>>& needed);
-    /** Without being over: it goes on in the other UI. */
-    void leave();
-    bool left() const { return leaving; }
 
 signals:
+    void finished();
     void themeChanged();
     void filterChanged();
     void chooseGames();
@@ -68,9 +67,15 @@ signals:
 
 protected:
     void keyPressEvent(QKeyEvent* event) override;
+    void resizeEvent(QResizeEvent* event) override;
 
 private:
     void show(SetupStep step);
+    void back();
+    /** Everything as large as the window has room for. */
+    void fit();
+    void fitButton(QPushButton& button) const;
+    int sized(int size) const { return qRound(size * scale); }
     void fill();
     /** All but what's behind it, as a picture. */
     QPixmap pictured();
@@ -81,16 +86,19 @@ private:
     QWidget* filters();
     QWidget* ready();
     /** Next to each other, in the middle. */
-    static QWidget* row(const std::vector<QWidget*>& all, int space);
+    QWidget* row(const std::vector<QWidget*>& all, int space);
     QPushButton* button(const QString& name, bool primary, const std::function<void()>& does);
 
     Settings& settings;
     const Library& library;
+    const bool again;
     SetupStep step = SetupStep::Theme;
     std::optional<std::vector<NeededBios>> needed;
-    bool leaving = false;
-    QLabel *title, *about;
-    QVBoxLayout* middle;
+    /** 1: as it's drawn in a window of 960 x 600. */
+    qreal scale = 0;
+    QLabel *picture, *name, *title, *about;
+    QHBoxLayout* top;
+    QVBoxLayout *layout, *middle;
     QWidget *page, *content = nullptr, *dots;
     /** Over all of it, while one step goes and the next comes. */
     QWidget* moving = nullptr;

@@ -111,23 +111,25 @@ SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, Drive
     // Its rows are measured before it's shown, and the style makes them taller.
     names->ensurePolished();
     // Each is made when it's opened: all of them at once take a while, most of it for those of every system.
-    const auto add = [this](const QString& name, QWidget* (SettingsDialog::*make)()) {
-        names->addItem(name);
+    const auto add = [this](const QString& name, QWidget* (SettingsDialog::*make)(), bool inside = false) {
+        names->addItem(inside ? "\u2003" + name : name);
         pages->addWidget(new QWidget);
         unmade.push_back(make);
     };
-    // As on Android, with the pages that are inside others there next to them.
+    // As on Android, with the pages that are inside others there under them.
     add(tl("General"), &SettingsDialog::generalPage);
     add(tl("Library"), &SettingsDialog::libraryPage);
-    add("BIOS", &SettingsDialog::biosPage);
+    add("BIOS", &SettingsDialog::biosPage, true);
     add(tl("Video and sound"), &SettingsDialog::videoPage);
-    add(tl("Filter and artwork"), &SettingsDialog::bySystemPage);
+    add(tl("Filter and artwork"), &SettingsDialog::bySystemPage, true);
     add(tl("Games"), &SettingsDialog::gamesPage);
+    driveRow = names->count();
+    if (drive.available()) add(text("settings_title_save_sync"), &SettingsDialog::drivePage, true);
     coresRow = names->count();
-    add(tl("Core settings"), &SettingsDialog::coresPage);
+    add(tl("Core settings"), &SettingsDialog::coresPage, true);
     controlsRow = names->count();
     add(tl("Controls"), &SettingsDialog::controlsPage);
-    if (drive.available()) add(text("settings_title_save_sync"), &SettingsDialog::drivePage);
+    add(text("settings_category_advanced"), &SettingsDialog::advancedPage);
     add(text("settings_title_about"), &SettingsDialog::aboutPage);
     connect(names, &QListWidget::currentRowChanged, this, &SettingsDialog::openPage);
     names->setFixedWidth(std::max(150, names->sizeHintForColumn(0) + 12));
@@ -201,6 +203,9 @@ QWidget* SettingsDialog::controlsPage() {
 
 QWidget* SettingsDialog::libraryPage() {
     auto* games = new Card(tl("Games folders"));
+    auto* rescanButton = plainButton(tl("Rescan"));
+    connect(rescanButton, &QPushButton::clicked, this, &SettingsDialog::lookForGames);
+    games->row(text("settings_description_rescan"), rescanButton);
     auto* folders = new QListWidget;
     folders->setObjectName("folders");
     for (const auto& folder : settings.gameFolders()) folders->addItem(QDir::toNativeSeparators(folder));
@@ -228,9 +233,7 @@ QWidget* SettingsDialog::libraryPage() {
         delete folders->takeItem(folders->currentRow());
         save();
     });
-    auto* rescanButton = new QPushButton(tl("Rescan"));
-    connect(rescanButton, &QPushButton::clicked, this, &SettingsDialog::lookForGames);
-    games->buttons({addButton, removeButton, rescanButton});
+    games->buttons({addButton, removeButton});
     games->note(tl("Games in %1, and in folders inside these, are found too. Those in a folder named after their system (\"PSX\", \"Dreamcast\", \"FBNeo\"...) are always recognized.").arg(native(data.roms())) + ' ' +
                 tl("Removing a folder here doesn't delete any file, and favorites and play time are kept."));
 
@@ -262,14 +265,17 @@ QWidget* SettingsDialog::libraryPage() {
     return scrolling(page);
 }
 
-/** A slider from 0 to 100, with its number. */
+/** A slider from 0 to 100 in tens, with its number. */
 QWidget* SettingsDialog::percentage(int value, const std::function<void(int)>& change) {
     auto* slider = new QSlider(Qt::Horizontal);
-    slider->setRange(0, 100);
-    slider->setValue(value);
+    constexpr int STEP = 10;
+    slider->setRange(0, 100 / STEP);
+    slider->setPageStep(1);
+    slider->setValue(qRound(double(value) / STEP));
     auto* number = new QLabel(QString::number(value) + " %");
     number->setMinimumWidth(number->fontMetrics().horizontalAdvance("100 %"));
-    connect(slider, &QSlider::valueChanged, this, [this, number, change](int chosen) {
+    connect(slider, &QSlider::valueChanged, this, [this, number, change](int step) {
+        const int chosen = step * STEP;
         number->setText(QString::number(chosen) + " %");
         change(chosen);
         emit playChanged();
@@ -357,13 +363,6 @@ QWidget* SettingsDialog::generalPage() {
                                      [this](const QVariant& kind) { settings.setStartScreen(kind.toInt()); }));
     start->row(tl("Full screen UI start screen"), choice({{0, tl("Home")}, {1, tl("All games")}, {2, tl("Favorites")}, {3, tl("Systems")}}, settings.bigScreenTab(), [this](const QVariant& tab) { settings.setBigScreenTab(tab.toInt()); }));
     start->add(check(tl("Open last game on launch"), settings.openLastGame(), [this](bool on) { settings.setOpenLastGame(on); }));
-    auto* setup = plainButton(text("settings_title_first_launch_setup"));
-    connect(setup, &QPushButton::clicked, this, [this] {
-        // It changes what this window shows.
-        close();
-        emit runSetup();
-    });
-    start->buttons({setup});
     auto* screenshots = new QLineEdit(QDir::toNativeSeparators(settings.screenshots()));
     screenshots->setReadOnly(true);
     auto* open = new QPushButton(tl("Open"));
@@ -397,6 +396,28 @@ QWidget* SettingsDialog::generalPage() {
     auto* now = plainButton(tl("Check for updates now"));
     connect(now, &QPushButton::clicked, this, &SettingsDialog::checkForUpdates);
     updates->buttons({now});
+    auto* page = new QWidget;
+    auto* layout = pageLayout(page);
+    for (auto* card : {look, start, pictures, updates}) layout->addWidget(card);
+    layout->addStretch();
+    return scrolling(page);
+}
+
+QWidget* SettingsDialog::advancedPage() {
+    auto* library = new Card;
+    auto* rebuild = plainButton(tl("Rebuild the library"));
+    connect(rebuild, &QPushButton::clicked, this, &SettingsDialog::rebuildLibrary);
+    library->note(tl("Every game is checked again, which can take a while. Favorites, play time and saves are kept."));
+    library->buttons({rebuild});
+    auto* setup = plainButton(text("settings_title_first_launch_setup"));
+    connect(setup, &QPushButton::clicked, this, [this] {
+        // It changes what this window shows.
+        close();
+        emit runSetup();
+    });
+    auto* start = new Card;
+    start->note(text("settings_description_first_launch_setup"));
+    start->buttons({setup});
     auto* reset = plainButton(tl("Reset all settings..."));
     reset->setObjectName("danger");
     connect(reset, &QPushButton::clicked, this, [this] {
@@ -411,7 +432,9 @@ QWidget* SettingsDialog::generalPage() {
     resets->buttons({reset});
     auto* page = new QWidget;
     auto* layout = pageLayout(page);
-    for (auto* card : {look, start, pictures, updates, resets}) layout->addWidget(card);
+    for (auto* card : {library, start, resets}) layout->addWidget(card);
+    // Not over a running game.
+    start->setVisible(playing == nullptr);
     layout->addStretch();
     return scrolling(page);
 }
@@ -538,12 +561,17 @@ QWidget* SettingsDialog::gamesPage() {
     saves->row(tl("Autosave while playing"), choice({{0, tl("Off")}, {5, tl("Every 5 minutes")}, {10, tl("Every 10 minutes")}, {15, tl("Every 15 minutes")},
                                                    {20, tl("Every 20 minutes")}, {25, tl("Every 25 minutes")}, {30, tl("Every 30 minutes")}}, settings.autoSaveMinutes(),
                                                   [this](const QVariant& minutes) { settings.setAutoSaveMinutes(minutes.toInt()); }));
+    if (drive.available()) {
+        auto* cloud = plainButton(text("settings_title_save_sync"));
+        connect(cloud, &QPushButton::clicked, this, [this] { names->setCurrentRow(driveRow); });
+        saves->row(text("settings_description_save_sync"), cloud);
+    }
     auto* window = new Card(tl("Window"));
     window->add(check(tl("Start games in full screen"), settings.startFullscreen(), [this](bool on) { settings.setStartFullscreen(on); }));
     window->add(check(tl("Pause on focus loss"), settings.pauseInBackground(), [this](bool on) { settings.setPauseInBackground(on); }));
     auto* page = new QWidget;
     auto* layout = pageLayout(page);
-    for (auto* card : {saves, fast, window}) layout->addWidget(card);
+    for (auto* card : {window, saves, fast}) layout->addWidget(card);
     layout->addStretch();
     return scrolling(page);
 }
@@ -619,7 +647,7 @@ QWidget* SettingsDialog::videoPage() {
         settings.setResolution(resolution.toString());
         emit resolutionChanged();
     }));
-    picture->add(cautionBox(text("setting_description_internal_resolution")));
+    picture->add(warningBox(text("setting_description_internal_resolution")));
     picture->add(cautionBox(text(REOPEN)));
     picture->note(text("setting_note_internal_resolution"));
     picture->add(check(text("settings_title_immersive_mode"), settings.immersive(), [this](bool on) { settings.setImmersive(on); }));
@@ -856,7 +884,7 @@ void SettingsDialog::showSystem(const catalog::GameSystem& system, QVBoxLayout* 
             connect(choice, &QComboBox::activated, this, [choice, store] { store(choice->currentData().toString()); });
             card->row(QString(name).replace('&', "&&"), choice);
         }
-        if (setting.description) if (const auto more = text(*setting.description); !more.isEmpty()) card->add(cautionBox(more));
+        if (setting.description) if (const auto more = text(*setting.description); !more.isEmpty()) card->add(isDemanding(setting) ? warningBox(more) : cautionBox(more));
         if (setting.needsRestart) card->add(cautionBox(text(REOPEN)));
     }
     if (core->id == "MELONDS") {

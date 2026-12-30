@@ -61,7 +61,7 @@ BigScreen::Page BigScreen::categoryPage(int chosen, Surface on) {
         case 2: return videoPage(on);
         case 3: return gamesPage(on);
         case 4: return controlsPage(on);
-        case 5: return drivePage(on);
+        case 5: return advancedPage(on);
         default: return aboutPage(on);
     }
 }
@@ -69,7 +69,7 @@ BigScreen::Page BigScreen::categoryPage(int chosen, Surface on) {
 BigScreen::Page BigScreen::allSettingsPage(Surface on) {
     Page page {.title = tls("Settings")};
     // The controls and the core's are in the menu itself.
-    const std::pair<int, const char*> all[] = {{0, "settings"}, {1, "games"}, {2, "filter"}, {3, "play"}, {5, "save"}, {6, "credits"}};
+    const std::pair<int, const char*> all[] = {{0, "settings"}, {1, "games"}, {2, "filter"}, {3, "play"}, {5, "build"}, {6, "credits"}};
     for (const auto& [number, icon] : all) {
         page.rows.push_back(link(QString::fromStdString(categoryPage(number, on).title), [this, number, on] { open(on, [this, number, on] { return categoryPage(number, on); }); }, icon));
     }
@@ -120,7 +120,6 @@ BigScreen::Page BigScreen::generalPage(Surface on) {
     page.rows.push_back(choice(on, tl("Full screen UI start screen"), {{0, tl("Home")}, {1, tl("All games")}, {2, tl("Favorites")}, {3, tl("Systems")}}, settings.bigScreenTab(),
                                [this](const QVariant& tab) { window.settings.setBigScreenTab(tab.toInt()); }));
     page.rows.push_back(toggle(on, tl("Open last game on launch"), settings.openLastGame(), [this](bool now) { window.settings.setOpenLastGame(now); }));
-    if (on == Surface::Settings) page.rows.push_back(action(text("settings_title_first_launch_setup"), [this] { window.showSetup(true); }));
 
     page.rows.push_back(heading(tl("Screenshots")));
     const auto setScreenshots = [this, on](const QString& folder) {
@@ -141,7 +140,19 @@ BigScreen::Page BigScreen::generalPage(Surface on) {
     page.rows.push_back(choice(on, tl("Check for updates"), {{0, tl("Never")}, {1, tl("Daily")}, {7, tl("Weekly")}, {30, tl("Monthly")}}, settings.updateDays(), [this](const QVariant& days) { window.settings.setUpdateDays(days.toInt()); }));
     page.rows.push_back(action(tl("Check for updates now"), [this] { window.checkForUpdates(true); }));
 
-    page.rows.push_back(heading(""));
+    return page;
+}
+
+BigScreen::Page BigScreen::advancedPage(Surface on) {
+    Page page {.title = text("settings_category_advanced").toStdString()};
+    auto rebuild = action(tl("Rebuild the library"), [this] { window.rebuildLibrary(); });
+    rebuild.detail = tls("Every game is checked again, which can take a while. Favorites, play time and saves are kept.");
+    page.rows.push_back(std::move(rebuild));
+    // Not over a running game.
+    if (on == Surface::Settings) {
+        page.rows.push_back(action(text("settings_title_first_launch_setup"), [this] { window.showSetup(true); }));
+        page.rows.back().detail = text("settings_description_first_launch_setup").toStdString();
+    }
     auto reset = action(tl("Reset all settings"), [this] {
         ask(tl("Reset all settings"), tl("Set every setting back to its default, the controls and the systems' included?\n\nYour games folders, favorites, play time, saves and covers are kept."), tl("Reset"), [this] {
             window.resetSettings();
@@ -157,17 +168,12 @@ BigScreen::Page BigScreen::generalPage(Surface on) {
 BigScreen::Page BigScreen::libraryPage(Surface on) {
     auto& settings = window.settings;
     Page page {.title = tls("Library")};
-    // Not over a running one.
-    if (on == Surface::Settings) {
-        auto any = link(tl("Open game"), [this, on] {
-            QStringList kinds;
-            for (const auto& extension : gameExtensions()) kinds << QString::fromStdString(extension);
-            browse(on, tl("Open game"), kinds, [this](const QString& path) { window.openGame(path); });
-        });
-        any.detail = tls("Play a game from anywhere");
-        page.rows.push_back(std::move(any));
-    }
     page.rows.push_back(heading(tl("Games folders")));
+    page.rows.push_back(action(tl("Rescan"), [this] {
+        window.rescan();
+        toast(tl("Looking for games..."));
+    }));
+    page.rows.back().detail = text("settings_description_rescan").toStdString();
     for (const auto& folder : settings.gameFolders()) {
         auto row = action(QDir::toNativeSeparators(folder), [this, on, folder] {
             ask(tl("Remove this folder?"), QDir::toNativeSeparators(folder) + "\n\n" + tl("Removing a folder here doesn't delete any file, and favorites and play time are kept."), tl("Remove"), [this, on, folder] {
@@ -186,11 +192,6 @@ BigScreen::Page BigScreen::libraryPage(Surface on) {
             show(on);
         });
     }));
-    page.rows.push_back(action(tl("Rescan"), [this] {
-        window.rescan();
-        toast(tl("Looking for games..."));
-    }));
-    page.rows.push_back(action(tl("Rebuild the library"), [this] { window.rebuildLibrary(); }));
     page.rows.push_back(note(tl("Games in %1, and in folders inside these, are found too. Those in a folder named after their system (\"PSX\", \"Dreamcast\", \"FBNeo\"...) are always recognized.").arg(native(window.data.roms()))));
 
     auto bios = link("BIOS", [this, on] { open(on, [this, on] { return biosPage(on); }); });
@@ -248,7 +249,7 @@ BigScreen::Page BigScreen::videoPage(Surface on) {
         window.updateResolution();
     }));
     page.rows.back().detail = text("setting_note_internal_resolution").toStdString();
-    page.rows.push_back(caution(text("setting_description_internal_resolution")));
+    page.rows.push_back(note(text("setting_description_internal_resolution"), true));
     page.rows.push_back(caution(text(REOPEN)));
     auto immersive = toggle(on, text("settings_title_immersive_mode"), settings.immersive(), [this](bool now) {
         window.settings.setImmersive(now);
@@ -313,6 +314,9 @@ BigScreen::Page BigScreen::gamesPage(Surface on) {
         };
     };
     Page page {.title = tls("Games")};
+    page.rows.push_back(heading(tl("Window")));
+    page.rows.push_back(toggle(on, tl("Start games in full screen"), settings.startFullscreen(), change([](Settings& to, bool now) { to.setStartFullscreen(now); })));
+    page.rows.push_back(toggle(on, tl("Pause on focus loss"), settings.pauseInBackground(), change([](Settings& to, bool now) { to.setPauseInBackground(now); })));
     page.rows.push_back(heading(tl("Autosave")));
     auto save = toggle(on, tl("Autosave on exit"), settings.autoSave(), change([](Settings& to, bool now) { to.setAutoSave(now); }));
     save.detail = tls("Games continue from where you left them. What you save inside the game is always kept.");
@@ -320,6 +324,10 @@ BigScreen::Page BigScreen::gamesPage(Surface on) {
     Choices minutes {{0, tl("Off")}};
     for (int i = 5; i <= 30; i += 5) minutes.emplace_back(i, tl("Every %1 minutes").arg(i));
     page.rows.push_back(choice(on, tl("Autosave while playing"), minutes, settings.autoSaveMinutes(), change([](Settings& to, const QVariant& value) { to.setAutoSaveMinutes(value.toInt()); })));
+    if (window.drive.available()) {
+        page.rows.push_back(link(tl("Cloud saves"), [this, on] { open(on, [this, on] { return drivePage(on); }); }));
+        page.rows.back().detail = text("settings_description_save_sync").toStdString();
+    }
     page.rows.push_back(heading(tl("Fast-forward")));
     page.rows.push_back(choice(on, tl("Fast-forward speed"), {{2, "x2"}, {4, "x4"}, {6, "x6"}, {8, "x8"}}, settings.fastForwardSpeed(), change([](Settings& to, const QVariant& speed) { to.setFastForwardSpeed(speed.toInt()); })));
     page.rows.push_back(choice(on, tl("Audio while fast-forwarding"), {{"normal", tl("Normal")}, {"mute", tl("Mute")}, {"lower", tl("Lower volume")}}, settings.fastForwardSound(),
@@ -337,9 +345,6 @@ BigScreen::Page BigScreen::gamesPage(Surface on) {
             return page;
         });
     }));
-    page.rows.push_back(heading(tl("Window")));
-    page.rows.push_back(toggle(on, tl("Start games in full screen"), settings.startFullscreen(), change([](Settings& to, bool now) { to.setStartFullscreen(now); })));
-    page.rows.push_back(toggle(on, tl("Pause on focus loss"), settings.pauseInBackground(), change([](Settings& to, bool now) { to.setPauseInBackground(now); })));
     return page;
 }
 
@@ -455,7 +460,7 @@ BigScreen::Page BigScreen::corePage(const catalog::GameSystem& system, Surface o
                 changeCore(system, each, chosen.toString().toStdString());
             }));
         }
-        if (each.setting.description) if (const auto more = text(*each.setting.description); !more.isEmpty()) page.rows.push_back(caution(more));
+        if (each.setting.description) if (const auto more = text(*each.setting.description); !more.isEmpty()) page.rows.push_back(isDemanding(each.setting) ? note(more, true) : caution(more));
         if (each.setting.needsRestart) page.rows.push_back(caution(text(REOPEN)));
         if (!isCache) continue;
         qint64 size = 0;

@@ -152,6 +152,7 @@
     <string name="close">Maak toe</string>
     <string name="game_page_search_suggestion">Soek speletjies</string>
     <string name="settings_category_general">Algemeen</string>
+    <string name="settings_category_advanced">Gevorderd</string>
     <string name="settings_title_enable_autosave">Outostoor by uitgaan</string>
     <string name="settings_description_enable_autosave">Stoor outomaties wanneer jy die speletjie toemaak of NeoBandit verlaat</string>
     <string name="settings_title_enable_touch_feedback">Vibreer by aanraking</string>
@@ -517,6 +518,9 @@
     <string name="setup_filter_hd">Gladde rande</string>
     <string name="setup_filter_sharp">Skoon pixels</string>
     <string name="setup_filter_auto">Soos die oorspronklike skerms</string>
+    <string name="setup_filter_scale2x">Gladder pixels</string>
+    <string name="setup_filter_crt">Soos \'n ou TV</string>
+    <string name="setup_filter_lcd">Soos \'n handkonsole</string>
     <string name="setup_saves_title">Voer jou stoorlêers in</string>
     <string name="setup_saves_message">Gaan voort waar jy in RetroArch of \'n ander emulator opgehou het.</string>
     <string name="setup_saves_retroarch">Voer in vanaf RetroArch</string>

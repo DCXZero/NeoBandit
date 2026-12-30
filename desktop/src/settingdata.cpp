@@ -136,6 +136,8 @@ void ControllerSetting::choose(Settings& settings, const QString& kind) const {
 
 bool hasCoreSettings(const catalog::GameSystem& system) { return !coreSettings(system).empty() || !controllerSettings(system).empty(); }
 
+bool isDemanding(const catalog::ExposedSetting& setting) { return setting.description == "setting_description_internal_resolution"; }
+
 QString CoreSetting::name() const {
     const auto name = text(setting.title);
     return name.isEmpty() ? QString::fromStdString(setting.key) : name;

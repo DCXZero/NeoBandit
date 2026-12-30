@@ -77,6 +77,8 @@ struct ControllerSetting {
 std::vector<ControllerSetting> controllerSettings(const lemuroid::catalog::GameSystem& system);
 /** Of the core or of the controllers. */
 bool hasCoreSettings(const lemuroid::catalog::GameSystem& system);
+/** Its description is a warning: only powerful computers can. */
+bool isDemanding(const lemuroid::catalog::ExposedSetting& setting);
 
 struct BiosFile {
     QString name, system, description;
