@@ -1,0 +1,32 @@
+# The cores of this version of NeoBandit, the same on every release (Windows, Linux, Android, Switch, Xbox).
+# They only change with an app update: never take whatever is newest. More in Notion, "Reference: Cores".
+#
+# name                repository                                                  commit
+a5200                 https://github.com/libretro/a5200.git                       5ebcb901d46b49cee77bae03f047c72b9441c39b
+azahar                https://github.com/azahar-emu/azahar.git                    5f885223e336d9059835cc37255a3999f7dcb042
+dosbox_pure           https://codeberg.org/schelling/dosbox-pure.git              main
+fbneo                 https://github.com/libretro/FBNeo.git                       d426fa93977493da2e32303a67f17ddfa8290014
+fceumm                https://github.com/libretro/libretro-fceumm.git             61d40c753596cea0895701c3a8d27c50714b21b3
+flycast               https://github.com/flyinghead/flycast.git                   105342d53fc181493cd372c8f1ebf5c49621ed1a
+freeintv              https://github.com/libretro/FreeIntv.git                    73d7dc863e0cadc798c0cdf110901dd0a0ed8c36
+gambatte              https://github.com/libretro/gambatte-libretro.git           5ab5012179b54dd2f8c142f324d3e714c98cecac
+gearcoleco            https://github.com/drhelius/Gearcoleco.git                  e8d9ed7ab1fc7f8003b3c9ae0e5bfe7c782cf761
+genesis_plus_gx       https://github.com/libretro/Genesis-Plus-GX.git             5d0164bc3f6795c84bc1f0035554743d14604acc
+handy                 https://github.com/libretro/libretro-handy.git              bc55d462f0b2d6b073ea93dc552ebd73cec60fd1
+mame2003_plus         https://github.com/libretro/mame2003-plus-libretro.git      a5b964d727f9079fa15f1e86d4d24fa5e245d094
+mednafen_ngp          https://github.com/libretro/beetle-ngp-libretro.git         a50d5ac288a81f2104ddf43195a4efdd15c72227
+mednafen_pce_fast     https://github.com/libretro/beetle-pce-fast-libretro.git    2e08e70fdb558ad865b738d48ffab5b03c4716e7
+mednafen_vb           https://github.com/libretro/beetle-vb-libretro.git          3d8052cfee21bf3987545edc684c37f150155d4f
+mednafen_wswan        https://github.com/libretro/beetle-wswan-libretro.git       77d26500ac23f7d30ecfd4014a9ce2bdcbe67963
+melondsds             https://github.com/JesseTG/melonds-ds.git                   f394adbacb5722ee97c1b37c8064da9a25818310
+mgba                  https://github.com/libretro/mgba.git                        0756cfb071bf1031b60777cfa02efa360a015c32
+mupen64plus_next      https://github.com/libretro/mupen64plus-libretro-nx.git     8623e490a8773fcb6c10f424cebbdb0ac44e88ea
+neocd                 https://github.com/libretro/neocd_libretro.git              b1e04c738cb48a1dae0574b8877f6a116d270ca1
+pcsx_rearmed          https://github.com/libretro/pcsx_rearmed.git                e18c57469424764a191275868fa292da5899cb42
+picodrive             https://github.com/libretro/picodrive.git                   dbdec263599e9aed2a845899ee7e2c32ee74ef0c
+pokemini              https://github.com/libretro/PokeMini.git                    132111b76343559860532a1ccc094f93f1ed5650
+ppsspp                https://github.com/hrydgard/ppsspp.git                      facf1f401c5fe1cf56c66463352c80ec1f2f7419
+prosystem             https://github.com/libretro/prosystem-libretro.git          8a88014287c7a01cd568067e5a557d0a2b2a051f
+snes9x                https://github.com/libretro/snes9x.git                      af870e0e46e02c64818d02db221040cc06d4aafc
+stella                https://github.com/stella-emu/stella.git                    8dd560091d22f9867cd9192880aa28570ed4d6db
+vecx                  https://github.com/libretro/libretro-vecx.git               dccff5402a16d1ea7c112095a8e42632bf149506

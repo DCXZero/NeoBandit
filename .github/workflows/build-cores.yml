@@ -1,0 +1,121 @@
+# NeoBandit: builds cores at their versions in scripts/cores.txt and puts them in a folder of the "cores" branch.
+# Only when started by hand (GitHub > Actions > "Cores" > "Run workflow").
+name: Cores
+
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: Folder of the cores branch (CoresRelease.VERSION)
+        required: true
+      builds:
+        description: What to build, such as "fceumm:android stella:linux"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    outputs:
+      builds: ${{ steps.list.outputs.builds }}
+    steps:
+      - id: list
+        env:
+          BUILDS: ${{ inputs.builds }}
+        run: |
+          echo "builds=$(jq -cn --arg b "$BUILDS" '$b | split(" ") | map(select(. != "") | split(":") | {core: .[0], platform: .[1]})')" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: ${{ matrix.core }} (${{ matrix.platform }})
+    needs: list
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.list.outputs.builds) }}
+    # Only PPSSPP needs Visual Studio: its makefile has nothing for MinGW with every renderer.
+    runs-on: ${{ matrix.core == 'ppsspp' && matrix.platform == 'windows' && 'windows-latest' || 'ubuntu-24.04' }}
+    timeout-minutes: 120
+    env:
+      CORE: ${{ matrix.core }}
+      PLATFORM: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install the compiler
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q
+          case "$PLATFORM" in
+            linux) sudo apt-get install -yq --no-install-recommends ninja-build gcc-14 g++-14 libgl-dev libegl-dev libx11-dev libudev-dev ;;
+            windows) sudo apt-get install -yq --no-install-recommends ninja-build g++-mingw-w64-x86-64-posix libz-mingw-w64-dev ;;
+            android)
+              sudo apt-get install -yq --no-install-recommends ninja-build
+              yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;29.0.14206865" > /dev/null
+              echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/29.0.14206865" >> "$GITHUB_ENV" ;;
+          esac
+      - name: Build
+        if: runner.os == 'Linux' && matrix.platform != 'switch'
+        run: scripts/build-cores.sh "$CORE" "$PLATFORM" work out
+      # libretro's own image, with the compiler and libraries RetroArch is built with.
+      - name: Build for Switch
+        if: matrix.platform == 'switch'
+        run: |
+          docker run --rm --user root -v "$PWD:$PWD" -w "$PWD" -e CORE reallibretroretroarch/libretro-build-libnx-devkitpro:v4-10-0 bash -lc '
+            git config --global --add safe.directory "*"
+            missing=; for tool in git zip cmake make python3 perl; do command -v $tool > /dev/null || missing="$missing $tool"; done
+            if [ -n "$missing" ]; then echo "Installing$missing"; apt-get update -q && apt-get install -yq --no-install-recommends $missing; fi
+            scripts/build-cores.sh "$CORE" switch work out'
+      - name: Set up MSYS2
+        if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          path-type: inherit
+          install: make git zip
+      - name: Build with Visual Studio
+        if: runner.os == 'Windows'
+        shell: msys2 {0}
+        run: |
+          read -r repo commit < <(awk '$1 == "ppsspp" {print $2, $3}' scripts/cores.txt | tr -d '\r')
+          mkdir out
+          git clone -q --filter=blob:none --no-checkout "$repo" work
+          cd work
+          git checkout -q "$commit"
+          git submodule -q update --init --recursive --depth 1 || git submodule -q update --init --recursive
+          visual_studio="$(sh libretro/VSWhere.sh -latest -property installationPath)"
+          make -C libretro -j4 platform=windows_msvc2019_desktop_x64 VsInstallRoot="$(cygpath -u "$visual_studio")"
+          cd libretro
+          zip -q -X -9 ../../out/windows-x86_64-ppsspp_libretro.dll.zip ppsspp_libretro.dll
+      - uses: actions/upload-artifact@v7
+        with:
+          retention-days: 7
+          name: core-${{ matrix.core }}-${{ matrix.platform }}
+          path: out/*.zip
+
+  publish:
+    name: Put them in the cores branch
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: cores
+          filter: blob:none
+          sparse-checkout: ${{ inputs.folder }}
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: core-*
+          merge-multiple: true
+          path: ${{ inputs.folder }}
+      - env:
+          FOLDER: ${{ inputs.folder }}
+        run: |
+          cd "$FOLDER"
+          sha256sum *.zip > SHA256SUMS
+          git add .
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Cores $FOLDER: built from scripts/cores.txt"
+          git push -q origin HEAD:refs/heads/cores
