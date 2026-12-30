@@ -224,6 +224,9 @@ private:
         Glide scroll;
         /** Of the rows, from the page's corner; as they were last drawn. */
         std::vector<Box> places;
+        /** Its rows are in cards, one for each heading; and where these are. */
+        bool grouped = false;
+        std::vector<Box> groups;
         /** Of a row with one line. */
         float rowHigh = ROW;
         /** Its letters and rows are bigger than they usually are. */
@@ -260,6 +263,8 @@ private:
         std::function<void()> focus;
         /** Null: the same as Accept. */
         std::function<void()> does;
+        /** Of a slider: to there. */
+        std::function<void(float x)> slide = {};
     };
     struct ScrollArea {
         Box box;
@@ -285,6 +290,7 @@ private:
     void nextView();
     void leap(int by);
     void useRow(PageView& view, int change);
+    void slideTo(Row& row, int number);
     void pick(int choice);
     void pressKey(Keyboard& keyboard, bool search);
     void moveKey(Keyboard& keyboard, int dx, int dy, bool search);
@@ -341,7 +347,7 @@ private:
     void drawMenu();
     /** Of what's in the game's menu, in the middle of the screen. */
     float menuWidth() const;
-    /** From the window's edges to its texts, also in the bars. */
+    /** From the window's edges to what's in it, also in the bars. */
     float menuMargin() const;
     /** Of the bars at the top and the bottom. */
     Color barColor() const;
@@ -472,8 +478,11 @@ private:
         bool dragged = false;
         Glide* glide = nullptr;
         bool sideways = false;
+        std::function<void(float x)> slide = {};
     };
     std::optional<Held> held;
+    /** Of the last slider drawn. */
+    Box sliderBar {};
     bool changed = true, moving = false;
     float step = 0;
     std::chrono::steady_clock::time_point lastDraw {};

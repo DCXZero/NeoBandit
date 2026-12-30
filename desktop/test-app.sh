@@ -125,9 +125,9 @@ for api in "${apis[@]}"; do
     done
     filter=hd more="immersive=true" run apis "$api" --restart --frames 200 games/test.nes
     look $? immersive apis "$api" 2
-    # Its core draws by itself, with OpenGL, Vulkan or Direct3D 11, which is also what cores get with 12.
+    # Its core draws by itself, only with OpenGL.
     run apis "$api" --frames 200 games/empty.vec
-    look $? "empty.vec, wants ${api#* }," apis "$([[ $api == 4* ]] && echo "3 Direct3D 11" || echo "$api")" 2
+    look $? "empty.vec, wants ${api#* }," apis "1 OpenGL" 2
     # The picture isn't the same as without them.
     run apis "$api" --restart --frames 200 --touch games/test.nes
     look $? "touch controls" apis "$api" $(($(colours "hd-${api#* }.bmp") + 1))

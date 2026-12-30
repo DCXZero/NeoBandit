@@ -118,6 +118,8 @@ struct Page {
     bool clear = false;
     /** Its rows are pictures side by side, with their texts under them. */
     bool cards = false;
+    /** In the game's menu: long names, or two columns, that need more room. */
+    bool wide = false;
     /** A question or some news: its rows are buttons side by side, under its notes. */
     bool dialog = false;
     /** The app is busy: the loading animation, under its title. */

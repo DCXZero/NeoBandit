@@ -34,7 +34,8 @@ mkdir -p "$CORES"
 files=("${names[@]/#/$SYSTEM-x86_64-}")
 files=("${files[@]/%/_libretro.$LIBRARY.zip}" ppsspp-assets.zip) # PPSSPP's own files
 download() {
-    [[ -f "$1/$2" ]] || curl -sfL --retry 4 -o "$1/$2" "$3/$2"
+    # Named only when it's whole: a cut one isn't taken for a core the next time.
+    [[ -f "$1/$2" ]] || { curl -sfL --retry 4 -o "$1/$2.part" "$3/$2" && mv "$1/$2.part" "$1/$2"; }
 }
 export -f download
 curl -sfL --retry 4 -o "$CORES/SHA256SUMS" "$SERVER/SHA256SUMS"

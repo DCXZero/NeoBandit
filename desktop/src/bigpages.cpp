@@ -909,18 +909,15 @@ BigScreen::Page BigScreen::menuPage() {
         row.icon = icon;
         return row;
     };
-    // In each column, in the order of Android's menu.
+    // In a card each: what's done while playing, how it's seen and heard, what's set, and what ends it.
     rows.push_back(action(tl("Resume"), then([this] { if (window.paused) window.setPaused(false); }), "play"));
     rows.push_back(link(tl("Save state"), [this] { openStates(false); }, "save"));
     rows.push_back(link(tl("Load state"), [this] { openStates(true); }, "load"));
     if (window.disks > 1) rows.push_back(action(tl("Disc"), [this] { open(Surface::Popup, [this] { return discsPage(); }); }, "disc", QString::number(window.disk + 1)));
     rows.push_back(link(tl("Cheats"), [this] { openCheats(); }, "cheats"));
-    rows.push_back(action(tl("Save a screenshot"), then([this] { window.player->saveScreenshot(); }), "camera"));
     if (window.canFastForward) rows.push_back(withIcon(toggle(MENU, tl("Fast-forward"), window.fastForwardLocked, [this](bool now) { window.lockFastForward(now); }), "fast"));
-    rows.push_back(action(tl("Restart"), [this] { openReset(); }, "reset"));
-    rows.push_back(action(tl("Close game"), [this] { openClose(); }, "close"));
-    // Beside them: how it's seen, and what's set.
-    const auto firstOnes = rows.size();
+    rows.push_back(action(tl("Save a screenshot"), then([this] { window.player->saveScreenshot(); }), "camera"));
+    rows.push_back(heading(""));
     QString filterName;
     for (const auto& [id, name] : videoFilters()) if (id == window.currentFilter()) filterName = name;
     rows.push_back(link(tl("Video filter"), to(&BigScreen::filterPage), "filter", filterName));
@@ -933,6 +930,7 @@ BigScreen::Page BigScreen::menuPage() {
     Choices fps;
     for (int i = 0; i < int(fpsModes().size()); i++) fps.emplace_back(i, fpsModes()[i]);
     rows.push_back(withIcon(choice(MENU, tl("Show FPS"), fps, window.settings.fpsMode(), [this](const QVariant& mode) { window.setFpsMode(mode.toInt()); }), "fps"));
+    rows.push_back(heading(""));
     if (window.hasTouch && window.settings.touchControls()) rows.push_back(action(tl("Edit touch controls"), then([this] { window.editTouchControls(); }), "touch"));
     if (hasCoreSettings(*window.playingSystem)) {
         rows.push_back(link(tl("Core settings"), [this, system = window.playingSystem] { open(Surface::Menu, [this, system] { return corePage(*system, Surface::Menu); }); }, "games"));
@@ -940,7 +938,9 @@ BigScreen::Page BigScreen::menuPage() {
     rows.push_back(link(tl("Controls"), [this] { open(Surface::Menu, [this] { return controlsPage(Surface::Menu); }); }, "controls"));
     rows.push_back(link(tl("Settings"), [this] { open(Surface::Menu, [this] { return allSettingsPage(Surface::Menu); }); }, "settings"));
     rows.push_back(action(whole ? tl("Desktop UI") : tl("Full screen UI"), then([this] { window.switchUi(); }), "fullscreen"));
-    for (auto i = firstOnes; i < rows.size(); i++) rows[i].second = true;
+    rows.push_back(heading(""));
+    rows.push_back(action(tl("Restart"), [this] { openReset(); }, "reset"));
+    rows.push_back(action(tl("Close game"), [this] { openClose(); }, "close"));
     return page;
 }
 

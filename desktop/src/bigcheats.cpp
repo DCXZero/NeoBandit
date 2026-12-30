@@ -123,7 +123,7 @@ CheatList BigScreen::cheatsShown(bool own) const {
 }
 
 BigScreen::Page BigScreen::cheatsPage() {
-    Page page {.title = tls("Cheats"), .subtitle = window.playingTitle.toStdString(), .optionsText = tls("Options")};
+    Page page {.title = tls("Cheats"), .subtitle = window.playingTitle.toStdString(), .optionsText = tls("Options"), .wide = true};
     if (!cheats) return page;
     if (!cheatsReady) {
         page.rows.push_back(note(cheatsNews));
@@ -198,7 +198,7 @@ BigScreen::Page BigScreen::cheatOptionsPage(const lemuroid::cheats::Cheat& cheat
 
 /** Several at once. */
 BigScreen::Page BigScreen::selectCheatsPage() {
-    Page page {.title = tls("Select"), .subtitle = tls("Cheats")};
+    Page page {.title = tls("Select"), .subtitle = tls("Cheats"), .wide = true};
     if (!cheats) return page;
     CheatList shown;
     for (const bool own : {true, false}) for (auto& cheat : cheatsShown(own)) shown.push_back(std::move(cheat));
@@ -298,7 +298,7 @@ void BigScreen::editCheat(const std::optional<lemuroid::cheats::Cheat>& cheat) {
 
 BigScreen::Page BigScreen::fbneoPage() {
     namespace fbneo = lemuroid::cheats::fbneo;
-    Page page {.title = tls("Cheats"), .subtitle = window.playingTitle.toStdString()};
+    Page page {.title = tls("Cheats"), .subtitle = window.playingTitle.toStdString(), .wide = true};
     if (!cheatsReady) {
         page.rows.push_back(note(tl("Looking for cheats...")));
         page.rows.back().busy = true;

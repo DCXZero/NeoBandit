@@ -557,13 +557,7 @@ void Ui::useRow(PageView& view, int change) {
             row->chosen = row->chosen == 0;
             host.run([set = row->set, on = row->chosen] { set(on); });
             break;
-        case Row::Kind::Slider: {
-            const int to = std::clamp(row->chosen + change * row->step, row->least, row->most);
-            if (to == row->chosen) return;
-            row->chosen = to;
-            host.run([set = row->set, to] { set(to); });
-            break;
-        }
+        case Row::Kind::Slider: slideTo(*row, row->chosen + change * row->step); break;
         case Row::Kind::Choice: {
             if (change != 0) return;
             picking = *row;
@@ -579,6 +573,14 @@ void Ui::useRow(PageView& view, int change) {
         }
         default: break;
     }
+}
+
+void Ui::slideTo(Row& row, int number) {
+    const int to = std::clamp(number, row.least, row.most);
+    if (to == row.chosen) return;
+    row.chosen = to;
+    changed = true;
+    host.run([set = row.set, to] { set(to); });
 }
 
 void Ui::pick(int choice) {
@@ -802,9 +804,18 @@ void Ui::pointer(Pointer what, float x, float y) {
         case Pointer::Down:
             pointed = true;
             held = Held {x, y, x, y};
+            for (auto each = hits.rbegin(); each != hits.rend(); ++each) {
+                if (!each->box.has(x, y)) continue;
+                if (!each->slide) break;
+                if (each->focus) each->focus();
+                held->slide = each->slide;
+                held->slide(x);
+                break;
+            }
             break;
         case Pointer::Move: {
             if (!held) return;
+            if (held->slide) return held->slide(x);
             if (!held->dragged) {
                 const float dx = x - held->x, dy = y - held->y;
                 if (std::hypot(dx, dy) < 12) return;
@@ -824,7 +835,7 @@ void Ui::pointer(Pointer what, float x, float y) {
         }
         case Pointer::Up: {
             const auto was = std::exchange(held, std::nullopt);
-            if (!was || was->dragged) return;
+            if (!was || was->dragged || was->slide) return;
             for (auto each = hits.rbegin(); each != hits.rend(); ++each) {
                 if (!each->box.has(x, y)) continue;
                 // They may change the list they are in.
@@ -854,7 +865,7 @@ void Ui::optionsAt(float x, float y) {
 }
 
 void Ui::hold() {
-    if (!held || held->dragged || writing() != nullptr) return;
+    if (!held || held->dragged || held->slide || writing() != nullptr) return;
     for (auto each = hits.rbegin(); each != hits.rend(); ++each) {
         if (!each->box.has(held->x, held->y)) continue;
         if (!each->focus || each->does) return;

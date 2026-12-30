@@ -29,11 +29,13 @@ constexpr float ROUND = 8, BIG_ROUND = ROUND + 4, SMALL_ROUND = ROUND - 3;
 constexpr float TITLE = 26, UNDER_TITLE = 54, TOP = 12;
 /** Between a row's edge and what it has in it. */
 constexpr float ROW_EDGE = 18;
-/** Of the game's menu: its top bar, the column over a clear picture, and how wide its pages are, all the same: what the widest one, in two columns, needs. A gamepad's picture needs more. */
-constexpr float MENU_BAR = 88, MENU_SIDE = 400, MENU_WIDE = 1040, MENU_GAMEPAD = 1360;
-/** A row in the game's menu, as the window has room for them. */
-constexpr float LEAST_ROW = 46, MOST_ROW = 64;
-/** How much bigger its rows and letters are than elsewhere, and the least room for it. */
+/** For a line between rows. */
+constexpr float LINE_ROOM = 15;
+/** Of the game's menu: its top bar, the column over a clear picture, and how wide its pages are: most, those with long names or two columns, and with a gamepad's picture. */
+constexpr float MENU_BAR = 100, MENU_SIDE = 400, MENU_USUAL = 760, MENU_WIDE = 1040, MENU_GAMEPAD = 1360;
+/** Of a card with rows: around them, and between it and the next. */
+constexpr float GROUP_EDGE = 6, GROUP_GAP = 12;
+/** How much bigger its letters are than elsewhere, and the least room for it. */
 constexpr float MENU_GROWS = 1.125f, MENU_ROOM = 640;
 /** Letters of a game's menu in a small window: pixels of a unit at least, for each of the screen's density. */
 constexpr float LEAST_SCALE = 1.13f;
@@ -662,6 +664,7 @@ float Ui::layOut(PageView& view, float wide) {
     constexpr float LEAST_COLUMN = 440, LEAST_CARD = 180;
     const auto& rows = view.page.rows;
     view.places.clear();
+    view.groups.clear();
     if (view.page.cards) {
         const auto [columns, each] = columnsOf(wide, LEAST_CARD, canvas.scale());
         const float high = (each - 16) * 0.75f + 66;
@@ -704,16 +707,44 @@ float Ui::layOut(PageView& view, float wide) {
         return view.places.empty() ? 0 : view.places.back().bottom() + 6;
     }
     const bool two = wide >= 2 * LEAST_COLUMN + GAP && std::ranges::any_of(rows, &Row::second);
-    const float each = two ? (wide - GAP) / 2 : wide;
+    const float each = two ? (wide - GAP) / 2 : wide, edge = view.grouped ? GROUP_EDGE : 0, inside = each - 2 * edge;
     std::array<float, 2> tops {};
+    // Where the card of each column starts, while there's one.
+    std::array<std::optional<float>, 2> starts;
+    const auto endGroup = [&](size_t column) {
+        if (!starts[column]) return;
+        const float bottom = tops[column] - 2 + edge;
+        view.groups.push_back({float(column) * (each + GAP), *starts[column], each, bottom - *starts[column]});
+        tops[column] = bottom + GROUP_GAP;
+        starts[column].reset();
+    };
+    bool second = !rows.empty() && rows.front().second;
     for (const auto& row : rows) {
         const size_t column = two && row.second ? 1 : 0;
-        const float high = row.kind == Row::Kind::Heading ? 38 * grow : row.kind == Row::Kind::Note ? highOf(row, each) + (row.danger ? 8 : 0) :
-                           row.detail.empty() ? view.rowHigh : 42 * grow + canvas.heightOf(row.detail, each * 0.68f, 13 * grow);
+        if (row.kind == Row::Kind::Heading && row.text.empty()) {
+            // Only a new card, or a line.
+            const float high = view.grouped ? 0 : LINE_ROOM;
+            endGroup(column);
+            view.places.push_back({float(column) * (each + GAP), tops[column], each, high});
+            tops[column] += high;
+            continue;
+        }
+        if (row.kind == Row::Kind::Heading || std::exchange(second, row.second) != row.second) endGroup(column);
+        if (view.grouped && row.kind != Row::Kind::Heading && !starts[column]) {
+            starts[column] = tops[column];
+            tops[column] += edge;
+        }
+        const float high = row.kind == Row::Kind::Heading ? 38 * grow : row.kind == Row::Kind::Note ? highOf(row, inside) + (row.danger ? 8 : 0) :
+                           row.detail.empty() ? view.rowHigh : 42 * grow + canvas.heightOf(row.detail, inside * 0.68f, 13 * grow);
         // A warning is a box: it doesn't touch the row before it.
         if (row.danger && row.kind == Row::Kind::Note && tops[column] > 0) tops[column] += 6;
-        view.places.push_back({float(column) * (each + GAP), tops[column], each, high});
+        view.places.push_back({float(column) * (each + GAP) + edge, tops[column], inside, high});
         tops[column] += high + 2;
+    }
+    if (view.grouped) {
+        endGroup(0);
+        endGroup(1);
+        return std::max({0.0f, tops[0] - GROUP_GAP, tops[1] - GROUP_GAP});
     }
     // Nothing comes after the last one.
     return std::max({0.0f, tops[0] - 2, tops[1] - 2});
@@ -840,6 +871,7 @@ void Ui::drawPage(const Box& whole, PageView& view, bool active) {
     glide(view.scroll);
     scrolls(area, view.scroll, false);
     canvas.clip(area);
+    for (const auto& group : view.groups) canvas.fill({area.x + group.x, area.y + group.y - view.scroll.now, group.w, group.h}, look.dark ? faded(panelColor(), 0.65f) : faded(WHITE, 0.8f), BIG_ROUND);
     for (int i = 0; i < int(rows.size()); i++) {
         const auto& place = view.places[size_t(i)];
         const Box box {area.x + place.x, area.y + place.y - view.scroll.now, place.w, place.h};
@@ -850,9 +882,17 @@ void Ui::drawPage(const Box& whole, PageView& view, bool active) {
         if (!rows[size_t(i)].canFocus()) continue;
         const float top = std::max(box.y, area.y);
         hit({box.x, top, box.w, std::min(box.bottom(), area.bottom()) - top}, [&view, i] { view.focus = i; });
+        if (rows[size_t(i)].kind != Row::Kind::Slider || rows[size_t(i)].disabled) continue;
+        hits.push_back({{sliderBar.x - 12, top, sliderBar.w + 24, hits.back().box.h}, hits.back().focus, {}, [this, &view, i, bar = sliderBar](float x) {
+            if (size_t(i) >= view.page.rows.size()) return;
+            auto& row = view.page.rows[size_t(i)];
+            if (row.kind != Row::Kind::Slider) return;
+            const float steps = float(row.most - row.least) / float(row.step);
+            slideTo(row, row.least + int(std::lround(std::clamp((x - bar.x) / bar.w, 0.0f, 1.0f) * steps)) * row.step);
+        }});
     }
     canvas.unclip();
-    drawScrollbar({area.right() + 2, area.y, 4, area.h}, view.scroll, area.h);
+    drawScrollbar({area.right() + (view.grouped ? 8 : 2), area.y, 4, area.h}, view.scroll, area.h);
 }
 
 void Ui::drawScrollbar(const Box& place, const Glide& glide, float shown) {
@@ -870,6 +910,7 @@ void Ui::drawSwitch(float right, float middle, bool on, bool focus, float opacit
 void Ui::drawRow(const Box& box, const Row& row, bool focus, float grow) {
     float x = box.x + 18;
     if (row.kind == Row::Kind::Heading) {
+        if (row.text.empty() && box.h > 0) canvas.fill({x, box.y + box.h / 2, box.w - 36, 1}, soft(0.12f));
         canvas.text(x, box.y + 24 * grow, row.text, {.size = 14 * grow, .color = look.accent, .bold = true, .most = box.w - 36});
         return;
     }
@@ -917,6 +958,7 @@ void Ui::drawRow(const Box& box, const Row& row, bool focus, float grow) {
         // Shorter in the menu, for the name to fit.
         const float wide = std::clamp(right - 72 - 14 - x - canvas.measure(row.text, nameSize, true) - 2, 50.0f, 180.0f);
         const Box bar {right - 72 - wide, middle - 2.5f, wide, 5};
+        sliderBar = bar;
         const float part = row.most > row.least ? float(row.chosen - row.least) / float(row.most - row.least) : 0;
         canvas.fill(bar, focus ? 0x50ffffff : solid(look.dark ? 0x555555 : 0xc0c0c0), 2.5f);
         canvas.fill({bar.x, bar.y, bar.w * part, bar.h}, focus ? look.onBase : look.accent, 2.5f);
@@ -1232,16 +1274,16 @@ void Ui::drawBackground(Color color) {
     if (drawPicture(name, screen, faded(WHITE, float(color >> 24) / 255)) == 0) canvas.background(color, withTint(color), app::tintAt);
 }
 
-float Ui::menuWidth() const { return std::min(canvas.width() - 2 * (std::min(MARGIN, canvas.width() * 0.04f) - ROW_EDGE), menu.page.gamepad ? MENU_GAMEPAD : MENU_WIDE); }
+float Ui::menuWidth() const { return std::min(canvas.width() - 2 * std::min(MARGIN, canvas.width() * 0.025f), menu.page.gamepad ? MENU_GAMEPAD : menu.page.wide || menu.page.cards ? MENU_WIDE : MENU_USUAL); }
 
-float Ui::menuMargin() const { return (canvas.width() - menuWidth()) / 2 + ROW_EDGE; }
+float Ui::menuMargin() const { return (canvas.width() - menuWidth()) / 2; }
 
 void Ui::drawMenu() {
     const float w = canvas.width(), h = canvas.height();
     const auto& page = menu.page;
     const bool active = popup.depth == 0 && picker.depth == 0 && !asked;
     menu.grow = h >= MENU_ROOM && w >= MENU_ROOM ? MENU_GROWS : 1;
-    menu.rowHigh = ROW * menu.grow;
+    menu.grouped = !page.clear;
     if (page.clear) {
         // A column at the side: the rest of the picture shows what it changes.
         const Box panel {0, 0, std::min(MENU_SIDE, w * 0.6f), h};
@@ -1263,7 +1305,7 @@ void Ui::drawMenu() {
     const float middle = bar.h / 2, right = w - menuMargin();
     float x = menuMargin();
     if (!page.picture.empty() || !page.otherPicture.empty()) {
-        const float size = bar.h - 24;
+        const float size = bar.h - 20;
         const Box place {x, middle - size / 2, size, size};
         const auto there = pictures.find(page.picture + '@' + std::to_string(std::lround(place.w * canvas.scale())) + 'x' + std::to_string(std::lround(place.h * canvas.scale())));
         if (there == pictures.end() || there->second.opacity < 1) drawPicture(page.otherPicture, place);
@@ -1271,24 +1313,12 @@ void Ui::drawMenu() {
         x = place.right() + 18;
     }
     const float most = right - 170 - x;
-    canvas.text(x, page.subtitle.empty() ? middle : middle - 13, page.title, {.size = 24, .color = look.text, .bold = true, .most = most});
-    canvas.text(x, middle + 15, page.subtitle, {.size = 15, .color = look.muted, .most = most});
+    canvas.text(x, page.subtitle.empty() ? middle : middle - 13, page.title, {.size = 26, .color = look.text, .bold = true, .most = most});
+    canvas.text(x, middle + 16, page.subtitle, {.size = 15, .color = look.muted, .most = most});
     drawStatus(middle, right);
 
-    // Cards are where the rows have their texts.
-    const float used = menuWidth() - (page.cards ? 2 * ROW_EDGE : 0), space = h * 0.036f;
-    Box area {(w - used) / 2, bar.bottom() + space, used, h - bar.bottom() - FOOTER - 2 * space};
-    // The first page fills the room between the bars, with higher rows, or is in its middle.
-    if (menu.depth == 1) {
-        const float all = layOut(menu, area.w), high = menu.rowHigh;
-        std::array<int, 2> counts {};
-        for (const auto& place : menu.places) counts[place.x > 0 ? 1 : 0]++;
-        const int count = std::max({1, counts[0], counts[1]});
-        menu.rowHigh = std::clamp(std::floor(high + (area.h - all) / float(count)), LEAST_ROW, MOST_ROW);
-        const float over = std::max(0.0f, (area.h - all - (menu.rowHigh - high) * float(count)) / 2);
-        area.y += over;
-        area.h -= over;
-    }
+    const float space = std::min(GAP, h * 0.036f);
+    const Box area {(w - menuWidth()) / 2, bar.bottom() + space, menuWidth(), h - bar.bottom() - FOOTER - 2 * space};
     entering(menu.entrance, [&] { drawPage(area, menu, active); });
 }
 

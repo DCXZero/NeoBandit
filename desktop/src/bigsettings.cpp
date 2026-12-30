@@ -238,8 +238,8 @@ BigScreen::Page BigScreen::videoPage(Surface on) {
     for (const auto& [id, name] : videoFilters()) filters.emplace_back(id, name);
     for (int i = 0; i < int(hdQualities().size()); i++) qualities.emplace_back(i, hdQualities()[i]);
     page.rows.push_back(choice(on, tl("Video filter"), filters, settings.filter(), change([](Settings& to, const QVariant& id) { to.setFilter(id.toString()); })));
-    page.rows.push_back(link(tl("Video filter per system"), [this, on] { open(on, [this, on] { return systemFiltersPage(on); }); }));
     page.rows.push_back(caution(text("video_filter_warning")));
+    page.rows.push_back(link(tl("Video filter per system"), [this, on] { open(on, [this, on] { return systemFiltersPage(on); }); }));
     page.rows.push_back(choice(on, tl("HD mode quality"), qualities, settings.hdQuality(), change([](Settings& to, const QVariant& quality) { to.setHdQuality(quality.toInt()); })));
     page.rows.push_back(choice(on, text("setting_ppsspp_internal_resolution"), resolutions(), settings.resolution(), [this](const QVariant& resolution) {
         window.settings.setResolution(resolution.toString());
@@ -546,7 +546,7 @@ BigScreen::Page BigScreen::biosPage(Surface on) {
 
 BigScreen::Page BigScreen::controlsPage(Surface on) {
     auto& settings = window.settings;
-    Page page {.title = tls("Controls")};
+    Page page {.title = tls("Controls"), .wide = true};
     page.rows.push_back(heading(tl("Who plays with what")));
     if (!window.gamepads.empty()) page.rows.push_back(note(tl("Press a button on a gamepad to see which one it is. Several can be the same player.")));
     const auto player = [&](const QString& name, const QString& automatic, std::optional<int> now, std::function<void(std::optional<int>)> set) {
@@ -638,7 +638,7 @@ BigScreen::Page BigScreen::controlsPage(Surface on) {
 BigScreen::Page BigScreen::buttonsPage(const QString& gamepad, const QString& name, Surface on) {
     const bool keyboard = gamepad.isEmpty();
     const auto bindings = keyboard ? window.settings.keyboard() : window.settings.gamepad(gamepad);
-    Page page {.title = name.toStdString(), .subtitle = tls("Buttons in games"), .optionsText = tls("Options")};
+    Page page {.title = name.toStdString(), .subtitle = tls("Buttons in games"), .optionsText = tls("Options"), .wide = true};
     if (!keyboard) {
         bigscreen::GamepadView view {.id = gamepad.toStdString(), .shapes = gamepadShapes()};
         const auto labels = faceLabels(namesOn, bindings);

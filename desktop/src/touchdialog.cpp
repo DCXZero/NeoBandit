@@ -24,12 +24,14 @@ TouchDialog::TouchDialog(Settings& settings, const lemuroid::catalog::Controller
     setWindowTitle(tl(EDIT_TOUCH));
     auto* card = new Card;
     std::vector<std::pair<QSlider*, float touch::Settings::*>> sliders;
-    const auto add = [&](const char* name, float touch::Settings::*value, float least = 0) {
+    // The opacity in steps of 10%. The others are exact: where the controls go.
+    const auto add = [&](const char* name, float touch::Settings::*value, float least = 0, int steps = 100) {
         auto* slider = new QSlider(Qt::Horizontal);
-        slider->setRange(int(least * 100), 100);
-        slider->setValue(qRound(now.*value * 100));
-        connect(slider, &QSlider::valueChanged, this, [this, value](int chosen) {
-            now.*value = float(chosen) / 100;
+        slider->setRange(qRound(least * float(steps)), steps);
+        if (steps <= 10) slider->setPageStep(1);
+        slider->setValue(qRound(now.*value * float(steps)));
+        connect(slider, &QSlider::valueChanged, this, [this, value, steps](int chosen) {
+            now.*value = float(chosen) / float(steps);
             this->settings.setTouchPlace(key, now);
             emit changed();
         });
@@ -39,7 +41,7 @@ TouchDialog::TouchDialog(Settings& settings, const lemuroid::catalog::Controller
     add("touch_edit_size", &touch::Settings::scale);
     add("touch_edit_margin_x", &touch::Settings::marginX);
     add("touch_edit_margin_y", &touch::Settings::marginY);
-    add("touch_edit_opacity", &touch::Settings::opacity, touch::MIN_OPACITY);
+    add("touch_edit_opacity", &touch::Settings::opacity, touch::MIN_OPACITY, 10);
     if (controller.allowTouchRotation) add("touch_edit_rotation", &touch::Settings::rotation);
     const auto check = [&](const char* name, bool on, void (Settings::*set)(bool)) {
         auto* box = new QCheckBox(text(name));
@@ -59,7 +61,7 @@ TouchDialog::TouchDialog(Settings& settings, const lemuroid::catalog::Controller
         now = touch::defaultSettings(0, 0, 0);
         for (const auto& [slider, value] : sliders) {
             const QSignalBlocker quiet(slider);
-            slider->setValue(qRound(now.*value * 100));
+            slider->setValue(qRound(now.*value * float(slider->maximum())));
         }
         this->settings.setTouchPlace(key, now);
         emit changed();

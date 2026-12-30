@@ -327,6 +327,8 @@ private fun MenuEditTouchControls(
                     Slider(
                         value = touchControllerSettings.opacity,
                         valueRange = TouchControllerSettingsManager.MIN_OPACITY..1f,
+                        // In steps of 10%. The others are exact: where the controls go.
+                        steps = 8,
                         onValueChange = {
                             viewModel.updateTouchControllerSettings(
                                 touchControllerSettings.copy(opacity = it),
