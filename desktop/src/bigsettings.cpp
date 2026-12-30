@@ -224,7 +224,7 @@ BigScreen::Page BigScreen::videoPage(Surface on) {
     Choices filters, modes, limits;
     for (const auto& [id, name] : videoFilters()) filters.emplace_back(id, name);
     page.rows.push_back(choice(on, tl("Video filter"), filters, settings.filter(), change([](Settings& to, const QVariant& id) { to.setFilter(id.toString()); })));
-    page.rows.push_back(hdQuality(settings.filter()));
+    page.rows.push_back(hdQuality(settings.usesHd()));
     page.rows.push_back(caution(text("video_filter_warning")));
     page.rows.push_back(link(tl("Video filter per system"), [this, on] { open(on, [this, on] { return systemFiltersPage(on); }); }));
     page.rows.push_back(choice(on, text("setting_ppsspp_internal_resolution"), resolutions(), settings.resolution(), [this](const QVariant& resolution) {

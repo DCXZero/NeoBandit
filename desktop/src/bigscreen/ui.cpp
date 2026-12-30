@@ -538,7 +538,7 @@ void Ui::move(int dx, int dy) {
                 if (category + dy < 0) onTabs = true;
                 else if (dy != 0 && category + dy < int(categories.size())) host.openCategory(category += dy);
             } else if (dy != 0) settings.move(dy);
-            else if (dx < 0 && (settings.row() == nullptr || settings.row()->kind != Row::Kind::Slider)) back();
+            else if (dx < 0 && (settings.row() == nullptr || settings.row()->kind != Row::Kind::Slider || settings.row()->disabled)) back();
             else useRow(settings, dx);
             break;
     }

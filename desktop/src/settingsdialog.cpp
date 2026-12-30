@@ -652,11 +652,10 @@ QWidget* SettingsDialog::videoPage() {
     std::vector<std::pair<QVariant, QString>> filters;
     for (const auto& [id, name] : videoFilters()) filters.emplace_back(id, name);
     auto* quality = steps(hdQualities(), settings.hdQuality(), [this](int chosen) { settings.setHdQuality(chosen); });
-    quality->setEnabled(settings.filter() == "hd");
-    auto* filter = choice(filters, settings.filter(), [this, quality](const QVariant& id) {
-        settings.setFilter(id.toString());
-        quality->setEnabled(id == "hd");
-    });
+    quality->setEnabled(settings.usesHd());
+    // The systems' own filters are in another page.
+    connect(this, &SettingsDialog::playChanged, quality, [this, quality] { quality->setEnabled(settings.usesHd()); });
+    auto* filter = choice(filters, settings.filter(), [this](const QVariant& id) { settings.setFilter(id.toString()); });
     picture->row(tl("Video filter"), filter);
     picture->row(tl("HD mode quality"), quality);
     picture->add(cautionBox(text("video_filter_warning")));

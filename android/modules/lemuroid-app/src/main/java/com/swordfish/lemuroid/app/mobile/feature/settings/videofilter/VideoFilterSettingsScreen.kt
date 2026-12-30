@@ -30,9 +30,9 @@ import com.swordfish.lemuroid.app.utils.android.stringListResource
 import com.swordfish.lemuroid.lib.library.GameSystem
 
 /**
- * NeoBandit: "Video filter": the warning, the general filter (and HD mode quality), then each
- * system, which uses the general filter ("Default") or its own. Games apply it when they start; the in-game menu changes this system's own choice when
- * it has one.
+ * NeoBandit: "Video filter": the general filter, HD mode quality and the warning, then each system,
+ * which uses the general filter ("Default") or its own. Games apply it when they start; the in-game
+ * menu changes this system's own choice when it has one.
  */
 @Composable
 fun VideoFilterSettingsScreen(modifier: Modifier = Modifier) {
@@ -53,14 +53,28 @@ fun VideoFilterSettingsScreen(modifier: Modifier = Modifier) {
 
     val resetPrefix = stringResource(R.string.pref_key_shader_filter_system_prefix)
 
+    val systemStates =
+        key(resetCount) {
+            systems.map {
+                indexPreferenceState(
+                    SettingsManager.screenFilterSystemKey(context, it.id.dbname),
+                    SettingsManager.SYSTEM_DEFAULT,
+                    systemValues,
+                )
+            }
+        }
+    val usesHd =
+        filterValues.getOrNull(globalState.value) == SettingsManager.HD_FILTER ||
+            systemStates.any { systemValues.getOrNull(it.value) == SettingsManager.HD_FILTER }
+
     LemuroidSettingsPage(modifier = modifier.fillMaxSize()) {
         LemuroidCardSettingsGroup(title = { Text(text = stringResource(id = R.string.display_filter)) }) {
             SettingsRadioRows(state = globalState, items = filterNames)
         }
         LemuroidCardSettingsGroup(title = { Text(text = stringResource(id = R.string.hd_mode_title)) }) {
-            // The HD mode quality is used (and can be changed) while HD mode is the chosen filter.
+            // Used (and can be changed) while HD mode is the filter of all systems, or of any.
             LemuroidSettingsSlider(
-                enabled = filterValues.getOrNull(globalState.value) == SettingsManager.HD_FILTER,
+                enabled = usesHd,
                 state =
                     intPreferenceState(
                         key = stringResource(id = R.string.pref_key_hd_mode_quality),
@@ -89,19 +103,12 @@ fun VideoFilterSettingsScreen(modifier: Modifier = Modifier) {
                 resetPreferencesWithPrefix(context, resetPrefix)
                 resetCount++
             })
-            key(resetCount) {
-                systems.forEach { system ->
-                    LemuroidSettingsList(
-                        state =
-                            indexPreferenceState(
-                                SettingsManager.screenFilterSystemKey(context, system.id.dbname),
-                                SettingsManager.SYSTEM_DEFAULT,
-                                systemValues,
-                            ),
-                        title = { Text(text = stringResource(id = system.titleResId)) },
-                        items = systemNames,
-                    )
-                }
+            systems.forEachIndexed { index, system ->
+                LemuroidSettingsList(
+                    state = systemStates[index],
+                    title = { Text(text = stringResource(id = system.titleResId)) },
+                    items = systemNames,
+                )
             }
         }
     }

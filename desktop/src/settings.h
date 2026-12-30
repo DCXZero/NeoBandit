@@ -10,6 +10,7 @@
 #include <QStandardPaths>
 #include <QStringList>
 
+#include <algorithm>
 #include <map>
 #include <optional>
 #include <vector>
@@ -116,6 +117,13 @@ public:
     QString systemFilter(const QString& system) const { return store.value("video/filters/" + system).toString(); }
     void setSystemFilter(const QString& system, const QString& filter) { setOwn("video/filters/", system, filter); }
     void clearSystemFilters() { store.remove("video/filters"); }
+    /** For all systems, or as the own one of any. */
+    bool usesHd() {
+        store.beginGroup("video/filters");
+        const auto systems = store.childKeys();
+        store.endGroup();
+        return filter() == "hd" || std::ranges::any_of(systems, [this](const QString& system) { return systemFilter(system) == "hd"; });
+    }
     /** One of coreoptions::RESOLUTIONS, for the systems without one of their own. */
     QString resolution() const { return store.value("video/resolution", lemuroid::coreoptions::RESOLUTIONS.front()).toString(); }
     void setResolution(const QString& resolution) { store.setValue("video/resolution", resolution); }
